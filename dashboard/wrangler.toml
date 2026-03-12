@@ -1,9 +1,12 @@
 name = "physproof-dash"
 main = "src/index.js"
-compatibility_date = "2024-01-01"
+compatibility_date = "2025-12-01"
 workers_dev = true
-account_id = "0e9177e2217d7e43ef702b28ef906314"
+account_id = "f147199da519d1151f96b3d40046da07"
+
+# Custom domain (physproof.thisness.us) is configured in Cloudflare dashboard
+# Workers > physproof-dash > Settings > Domains & Routes
 
 [[kv_namespaces]]
 binding = "PHYSPROOF"
-id = "3997ceb3dec04d4b87bfbaaa20262a23"
+id = "90152179d9ea4543b3854343fcab86ab"
