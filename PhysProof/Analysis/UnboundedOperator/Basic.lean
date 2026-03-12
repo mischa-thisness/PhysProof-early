@@ -1,0 +1,166 @@
+/-
+Copyright (c) 2026 PhysProof Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PhysProof Contributors
+-/
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Topology.Algebra.Module.Basic
+
+/-!
+# Unbounded Linear Operators on Hilbert Spaces
+
+This file defines unbounded linear operators on Hilbert spaces and their
+basic properties. Unlike bounded (continuous) operators which are defined
+on the entire space, unbounded operators are defined only on a dense
+subspace (their domain).
+
+## Main definitions
+
+* `PhysProof.UnboundedOperator` — an unbounded linear operator consisting
+  of a dense domain submodule and a linear map from that domain into the
+  ambient Hilbert space.
+* `PhysProof.UnboundedOperator.graph` — the graph of an unbounded operator
+  as a submodule of H × H.
+* `PhysProof.UnboundedOperator.IsClosed` — an operator is closed if its
+  graph is closed in H × H.
+* `PhysProof.UnboundedOperator.IsClosable` — an operator is closable if
+  the closure of its graph is itself a graph of an operator.
+* `PhysProof.UnboundedOperator.IsCore` — a subspace is a core for an
+  operator if restricting and then closing recovers the full operator.
+
+## References
+
+* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Chapter VIII
+-/
+
+noncomputable section
+
+namespace PhysProof
+
+open scoped InnerProductSpace ComplexConjugate
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+/-- An unbounded linear operator on a Hilbert space.
+
+An unbounded operator T on a Hilbert space H consists of:
+- A dense subspace D(T) ⊆ H (the domain)
+- A linear map T : D(T) → H
+
+Unlike bounded (continuous) operators, T is not defined on all of H
+and is not required to be continuous. Examples from physics:
+- Position operator: (x̂ψ)(x) = xψ(x), domain = {ψ ∈ L² | xψ ∈ L²}
+- Momentum operator: (p̂ψ)(x) = -iℏψ'(x), domain = {ψ ∈ L² | ψ' ∈ L²}
+- Hamiltonians: H = -Δ + V, domain depends on V -/
+structure UnboundedOperator (H : Type*) [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] where
+  /-- The domain of the operator, a ℂ-submodule of H -/
+  domain : Submodule ℂ H
+  /-- The domain is dense in H -/
+  domain_dense : Dense (domain : Set H)
+  /-- The operator as a ℂ-linear map from the domain to H -/
+  toFun : domain →ₗ[ℂ] H
+
+namespace UnboundedOperator
+
+variable (T : UnboundedOperator H)
+
+/-- Coerce an unbounded operator to a function from its domain to H. -/
+instance : CoeFun (UnboundedOperator H) (fun T => T.domain → H) :=
+  ⟨fun T => T.toFun⟩
+
+/-- The graph of an unbounded operator T, as a submodule of H × H.
+The graph is {(x, Tx) | x ∈ D(T)}. -/
+def graph : Submodule ℂ (H × H) where
+  carrier := { p | ∃ (x : T.domain), (↑x, T.toFun x) = p }
+  add_mem' := by
+    intro a b ha hb
+    obtain ⟨xa, hxa⟩ := ha
+    obtain ⟨xb, hxb⟩ := hb
+    exact ⟨xa + xb, by
+      simp only [map_add, Submodule.coe_add]
+      rw [← hxa, ← hxb]
+      simp [Prod.mk_add_mk]⟩
+  zero_mem' := ⟨0, by simp⟩
+  smul_mem' := by
+    intro c p hp
+    obtain ⟨x, hx⟩ := hp
+    exact ⟨c • x, by
+      simp only [map_smul, Submodule.coe_smul]
+      rw [← hx]
+      simp [Prod.smul_mk]⟩
+
+/-- An unbounded operator is closed if its graph is a closed subset of H × H. -/
+def IsClosed (T : UnboundedOperator H) : Prop :=
+  _root_.IsClosed (T.graph : Set (H × H))
+
+/-- An unbounded operator is closable if whenever (0, y) lies in the
+closure of its graph, then y = 0. This is the standard criterion:
+it ensures the closure of the graph is still a graph (i.e., single-valued). -/
+def IsClosable (T : UnboundedOperator H) : Prop :=
+  ∀ (y : H), ((0 : H), y) ∈ closure (T.graph : Set (H × H)) → y = 0
+
+/-- A subspace S of the domain is a core for T if T is the closure of
+its restriction to S. Equivalently, S is a core if the closure of
+{(x, Tx) | x ∈ S} equals the graph of T.
+
+Cores are important in physics because one often defines an operator on
+a convenient dense subspace (e.g., smooth compactly supported functions)
+and then takes the closure. -/
+def IsCore (T : UnboundedOperator H) (S : Submodule ℂ H) (hST : S ≤ T.domain) : Prop :=
+  closure ({ p : H × H | ∃ (x : S), ((x : H), T.toFun ⟨x, hST x.property⟩) = p })
+    = (T.graph : Set (H × H))
+  -- SORRY STATUS: N/A (this is a Prop definition, no proof needed)
+
+/-- An unbounded operator T extends another operator S.
+This means the graph of S is contained in the graph of T,
+i.e., D(S) ⊆ D(T) and Tx = Sx for all x ∈ D(S). -/
+def IsExtensionOf (T S : UnboundedOperator H) : Prop :=
+  (S.graph : Set (H × H)) ⊆ (T.graph : Set (H × H))
+
+/-- Two unbounded operators are equal if they have the same graph. -/
+theorem ext {S T : UnboundedOperator H}
+    (h : (S.graph : Set (H × H)) = (T.graph : Set (H × H))) : S = T := by
+  sorry
+  -- SORRY STATUS: Structural equality from graph equality
+  -- DIFFICULTY: Medium (Lean plumbing — dependent types make this fiddly)
+  -- STRATEGY: Extract domain set equality, lift to Submodule equality, then use
+  --   dependent rewrite for toFun. The math is trivial but the Lean proof requires
+  --   careful handling of subtypes and dependent equality (HEq/cast).
+
+/-- The restriction of T to a submodule S of its domain. -/
+def restrict (T : UnboundedOperator H) (S : Submodule ℂ H) (hST : S ≤ T.domain)
+    (hS_dense : Dense (S : Set H)) : UnboundedOperator H where
+  domain := S
+  domain_dense := hS_dense
+  toFun := T.toFun.comp (Submodule.inclusion hST)
+
+/-- Every closed operator is closable. -/
+theorem IsClosed.isClosable (hT : T.IsClosed) : T.IsClosable := by
+  intro y hy
+  -- If the graph is closed, closure of graph = graph
+  rw [hT.closure_eq] at hy
+  -- So (0, y) ∈ graph means ∃ x ∈ domain, (↑x, T x) = (0, y)
+  obtain ⟨x, hx⟩ := hy
+  -- From the pair equality: ↑x = 0 and T x = y
+  have hx1 : (↑x : H) = 0 := congr_arg Prod.fst hx
+  have hx2 : T.toFun x = y := congr_arg Prod.snd hx
+  -- Since T is linear, T(0) = 0, and ↑x = 0 means x = 0 in the submodule
+  rw [← hx2]
+  have : x = 0 := by
+    ext
+    exact hx1
+  rw [this, map_zero]
+
+/-- A bounded linear map can be viewed as an unbounded operator with domain = ⊤. -/
+def ofContinuousLinearMap (f : H →L[ℂ] H) : UnboundedOperator H where
+  domain := ⊤
+  domain_dense := by
+    rw [Submodule.top_coe]
+    exact dense_univ
+  toFun := f.toLinearMap.comp (Submodule.subtype ⊤)
+
+end UnboundedOperator
+
+end PhysProof

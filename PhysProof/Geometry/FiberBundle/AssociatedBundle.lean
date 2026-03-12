@@ -1,0 +1,151 @@
+import Mathlib
+import PhysProof.Geometry.FiberBundle.PrincipalBundle
+import PhysProof.Geometry.FiberBundle.Connection
+
+/-!
+# Associated Vector Bundles
+
+Given a principal G-bundle P -> M and a representation rho : G -> GL(V) of G on
+a vector space V, the associated bundle P x_G V is a vector bundle over M with
+fiber V. This is the construction that turns gauge fields into matter fields.
+
+## Main definitions
+
+* `AssociatedBundle` -- the associated bundle P x_G F with the quotient construction
+* `AssocSection` -- sections of P x_G F
+* `EquivariantMap` -- G-equivariant maps P -> F
+
+## Physics background
+
+The matter fields in gauge theory are sections of associated bundles:
+- G = U(1), V = C: the electron field in QED (complex line bundle)
+- G = SU(2), V = C^2: weak isospin doublet
+- G = SU(3), V = C^3: color triplet (quark fields in QCD)
+- G = G, V = g (adjoint): the gauge field itself
+
+## References
+
+* Atiyah, *Geometry of Yang-Mills Fields* (Lezioni Fermiane, 1979)
+* Lawson-Michelsohn, *Spin Geometry*, Chapter I
+* Nakahara, Chapter 9
+-/
+
+noncomputable section
+
+namespace PhysProof
+
+/-!
+### The associated bundle construction
+-/
+
+/-- The total space of the associated bundle P x_G F.
+
+    Mathematically this is the quotient (P × F) / ~ where
+    (p, v) ~ (p·g, ρ(g⁻¹)(v)) for all g ∈ G.
+
+    We use a sorry'd placeholder type since the full quotient construction
+    requires proving that the equivalence relation is well-behaved. -/
+def AssocTotalSpace
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    (_PB : PrincipalBundle G P M)
+    (_F : Type*) (_rho : G → _F → _F) : Type* :=
+  sorry
+
+/-- The canonical projection of the associated bundle -/
+def assocProjection
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : Type*) (rho : G → F → F) :
+    AssocTotalSpace PB F rho → M :=
+  sorry
+
+/-!
+### Sections of the associated bundle
+-/
+
+/-- A section of the associated bundle P x_G V -> M. -/
+structure AssocSection
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : Type*) (rho : G → F → F) where
+  toFun : M → AssocTotalSpace PB F rho
+  is_section : ∀ x : M, assocProjection PB F rho (toFun x) = x
+
+/-- G-equivariant maps P -> V. -/
+structure EquivariantMap
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : Type*) (rho : G → F → F) where
+  toFun : P → F
+  equivariant : ∀ (p : P) (g : G),
+    toFun (PB.rightAction.act p g) = rho g (toFun p)
+
+/-- Sections of P x_G V biject with equivariant maps P -> V.
+
+    This is a fundamental theorem of gauge theory: matter fields (sections
+    of the associated bundle) correspond to G-equivariant functions on P. -/
+theorem sections_equiv_equivariant_maps
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : Type*) (rho : G → F → F) :
+    Nonempty ((AssocSection PB F rho) ≃ (EquivariantMap PB F rho)) := by
+  sorry
+  -- SORRY STATUS: Standard bijection in gauge theory.
+  -- DIFFICULTY: Medium — requires local sections and equivariance conditions.
+  -- REFERENCE: Atiyah, Geometry of Yang-Mills Fields, Ch. 1
+
+/-!
+### The adjoint bundle
+-/
+
+-- The adjoint bundle: the associated bundle P x_G g where G acts on g by Ad.
+-- The adjoint bundle is a vector bundle whose fibre is the Lie algebra g.
+-- Sections of Ad(P) are the infinitesimal gauge transformations.
+-- The gauge field (connection) 1-form A takes values in the adjoint bundle.
+
+/-- The adjoint action Ad : G -> Aut(g) as a placeholder function. -/
+noncomputable def adjointAction
+    (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
+    G → LieAlgebraOf G → LieAlgebraOf G :=
+  sorry
+
+/-- The adjoint bundle Ad(P) = P x_G g. -/
+def AdjointBundle
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    (_PB : PrincipalBundle G P M) : Type* :=
+  sorry
+
+/-!
+### Covariant derivative on associated bundles
+-/
+
+/-- The covariant derivative on sections of an associated vector bundle,
+    induced by a connection on the principal bundle P (placeholder). -/
+def CovariantDerivativeAssoc
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : Type*) [AddCommGroup F] [Module ℝ F]
+    (_rho : G → F → F)
+    (_omega : ConnectionForm G P M PB) :
+    Type* :=
+  sorry -- The type of covariant derivatives on sections of the associated bundle
+
+/-!
+### Frame bundles
+-/
+
+/-- The frame bundle of a vector bundle (placeholder). -/
+def FrameBundle (_E : Type*) [TopologicalSpace _E]
+    (_n : ℕ) (_M : Type*) [TopologicalSpace _M] : Type* :=
+  sorry
+
+end PhysProof
+
+end

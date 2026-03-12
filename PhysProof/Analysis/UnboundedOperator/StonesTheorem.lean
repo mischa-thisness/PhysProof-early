@@ -1,0 +1,208 @@
+/-
+Copyright (c) 2026 PhysProof Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PhysProof Contributors
+-/
+import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
+
+/-!
+# Stone's Theorem: Self-Adjoint Operators and Unitary Groups
+
+This file states Stone's theorem, which establishes a bijective
+correspondence between self-adjoint operators on a Hilbert space and
+strongly continuous one-parameter unitary groups.
+
+## Main results
+
+* `PhysProof.StronglyContUnitaryGroup` — definition of a strongly continuous
+  one-parameter unitary group U(t).
+* `PhysProof.stones_theorem_forward` — every self-adjoint A generates
+  a unitary group U(t) = e^{itA}.
+* `PhysProof.stones_theorem_reverse` — every strongly continuous unitary
+  group has a self-adjoint generator.
+* `PhysProof.stones_theorem` — the full bijective correspondence.
+
+## Physics context
+
+Stone's theorem is the mathematical foundation of quantum dynamics:
+- The Hamiltonian H (energy observable) is a self-adjoint operator
+- Time evolution is given by U(t) = e^{-iHt/ℏ} (Schrödinger picture)
+- Stone's theorem guarantees this is a valid unitary evolution
+- Conversely, any unitary evolution comes from a Hamiltonian
+
+The theorem also underlies:
+- Symmetries in QM (e.g., translations ↔ momentum, rotations ↔ angular momentum)
+- Noether's theorem in the quantum setting
+- The relationship between observables and symmetry generators
+
+## References
+
+* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Theorem VIII.7-8
+* Stone, M.H. (1932), *On one-parameter unitary groups in Hilbert space*
+-/
+
+noncomputable section
+
+namespace PhysProof
+
+open scoped InnerProductSpace ComplexConjugate
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+/-- A unitary operator on a Hilbert space: a bounded linear map U
+satisfying U*U = I and UU* = I (equivalently, U preserves inner products
+and is surjective). -/
+structure UnitaryOp (H : Type*) [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] where
+  /-- The unitary operator as a continuous linear map -/
+  toClm : H →L[ℂ] H
+  /-- U preserves inner products -/
+  inner_preserving : ∀ (x y : H), @inner ℂ H _ (toClm x) (toClm y) = @inner ℂ H _ x y
+  /-- U is surjective -/
+  surjective : Function.Surjective toClm
+
+namespace UnitaryOp
+
+/-- The identity is unitary. -/
+def one : UnitaryOp H where
+  toClm := ContinuousLinearMap.id ℂ H
+  inner_preserving := by intro x y; simp
+  surjective := Function.surjective_id
+
+/-- Composition of unitary operators is unitary. -/
+def comp (U V : UnitaryOp H) : UnitaryOp H where
+  toClm := U.toClm.comp V.toClm
+  inner_preserving := by
+    intro x y
+    simp only [ContinuousLinearMap.comp_apply]
+    rw [U.inner_preserving, V.inner_preserving]
+  surjective := U.surjective.comp V.surjective
+
+end UnitaryOp
+
+/-- A strongly continuous one-parameter unitary group is a homomorphism
+U : ℝ → U(H) from the additive group of reals to unitary operators,
+which is continuous in the strong operator topology.
+
+This means:
+1. U(0) = I
+2. U(s + t) = U(s) U(t) for all s, t ∈ ℝ
+3. For each x ∈ H, the map t ↦ U(t)x is continuous ℝ → H -/
+structure StronglyContUnitaryGroup (H : Type*) [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] where
+  /-- The one-parameter family of unitary operators -/
+  U : ℝ → UnitaryOp H
+  /-- U(0) = I -/
+  map_zero : U 0 = UnitaryOp.one
+  /-- Group homomorphism property: U(s + t) = U(s) ∘ U(t) -/
+  map_add : ∀ (s t : ℝ), (U (s + t)).toClm = ((U s).toClm).comp (U t).toClm
+  /-- Strong continuity: for each x, t ↦ U(t)x is continuous -/
+  strong_continuity : ∀ (x : H), Continuous (fun t => (U t).toClm x)
+
+namespace StronglyContUnitaryGroup
+
+variable (G : StronglyContUnitaryGroup H)
+
+/-- The generator of a strongly continuous unitary group.
+
+The generator A is defined by:
+  D(A) = {x ∈ H | lim_{t→0} (U(t)x - x)/(it) exists}
+  Ax = lim_{t→0} (U(t)x - x)/(it)
+
+Stone's theorem shows that A is self-adjoint. -/
+def generator : UnboundedOperator H where
+  domain := {
+    carrier := { x : H | ∃ (y : H), Filter.Tendsto
+        (fun (t : ℝ) => ((t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm x - x))
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds y) }
+    add_mem' := by
+      sorry
+      -- SORRY STATUS: Domain is a submodule — add_mem
+      -- DIFFICULTY: Easy-Medium
+      -- STRATEGY: If limits exist for x and y, the limit exists for x + y
+    zero_mem' := by
+      sorry
+      -- SORRY STATUS: Domain is a submodule — zero_mem
+      -- DIFFICULTY: Easy
+      -- STRATEGY: (U(t)0 - 0)/(it) = 0 → 0 for all t
+    smul_mem' := by
+      sorry
+      -- SORRY STATUS: Domain is a submodule — smul_mem
+      -- DIFFICULTY: Easy-Medium
+      -- STRATEGY: If limit exists for x, it exists for cx by linearity
+  }
+  domain_dense := by
+    sorry
+    -- SORRY STATUS: Domain of generator is dense
+    -- DIFFICULTY: Hard
+    -- STRATEGY: Use Garding vectors: for f in C_c^infty(R), the vector
+    --   x_f = integral of f(t) U(t)x dt lies in D(A). These vectors are dense.
+    -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8
+  toFun := by
+    sorry
+    -- SORRY STATUS: Generator as linear map
+    -- DIFFICULTY: Medium
+    -- STRATEGY: Map x to y where y is the limit from the domain definition.
+    --   Linearity follows from linearity of the limit.
+
+end StronglyContUnitaryGroup
+
+/-- **Stone's Theorem (Forward Direction).**
+
+Every self-adjoint operator A generates a strongly continuous
+one-parameter unitary group U(t) = e^{itA}, defined via the
+spectral theorem as U(t) = ∫ e^{itλ} dE(λ). -/
+theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
+    (E : SpectralMeasure A hsa) :
+    ∃ (G : StronglyContUnitaryGroup H),
+      -- The generator of G is A
+      sorry := by
+  sorry
+  -- SORRY STATUS: Forward direction of Stone's theorem
+  -- DIFFICULTY: Hard
+  -- STRATEGY:
+  --   1. Define U(t) = ∫ e^{itλ} dE(λ) using the PVM functional calculus
+  --   2. Show each U(t) is unitary: U(t)*U(t) = ∫ |e^{itλ}|² dE(λ) = I
+  --   3. Show the group property: U(s+t) = U(s)U(t) using multiplicativity
+  --   4. Show strong continuity: ‖U(t)x - x‖² = ∫ |e^{itλ} - 1|² d⟨x,E(λ)x⟩ → 0
+  --   5. Show the generator of U is A (by differentiation under the integral)
+  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.7
+  -- ESTIMATED EFFORT: 2-3 weeks
+
+/-- **Stone's Theorem (Reverse Direction).**
+
+The generator of any strongly continuous one-parameter unitary group
+is a self-adjoint operator. -/
+theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) :
+    (StronglyContUnitaryGroup.generator G).IsSelfAdjoint := by
+  sorry
+  -- SORRY STATUS: Reverse direction of Stone's theorem
+  -- DIFFICULTY: Hard
+  -- STRATEGY:
+  --   1. Show the generator A is symmetric: easy from ⟨U(t)x, y⟩ = ⟨x, U(-t)y⟩
+  --   2. Show Ran(A ± iI) = H: for any y, x_± = ∓i ∫₀^{±∞} e^{∓t} U(t)y dt
+  --      solves (A ± i)x_± = y
+  --   3. By the deficiency index theorem, A is self-adjoint
+  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8
+
+/-- **Stone's Theorem (Full Bijection).**
+
+There is a bijective correspondence between:
+(1) Self-adjoint operators on H (possibly unbounded)
+(2) Strongly continuous one-parameter unitary groups on H
+
+given by A ↦ (t ↦ e^{itA}) with inverse G ↦ generator(G). -/
+theorem stones_theorem :
+    ∃ (Φ : { A : UnboundedOperator H // A.IsSelfAdjoint } ≃
+           StronglyContUnitaryGroup H), True := by
+  sorry
+  -- SORRY STATUS: Full Stone's theorem as an equivalence
+  -- DIFFICULTY: Very Hard
+  -- STRATEGY: Combine forward and reverse, prove they are mutual inverses.
+  --   The hard part is showing that e^{itA} has generator A (not just some
+  --   extension of A), and that the generator of a group generates back
+  --   that same group.
+  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.7-8
+  -- ESTIMATED EFFORT: 3-6 weeks total with forward and reverse
+
+end PhysProof

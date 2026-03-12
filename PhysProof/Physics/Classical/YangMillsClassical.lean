@@ -1,0 +1,169 @@
+import Mathlib
+import PhysProof.Foundations.Convention
+
+/-!
+# Classical Yang-Mills Theory
+
+This file formalises the classical Yang-Mills gauge theory on a
+4-dimensional Riemannian (or Lorentzian) manifold M with compact
+simple structure group G.
+
+## Mathematical setup
+
+- `Connection` : a Lie-algebra-valued 1-form A on M (working in a trivial
+  bundle in a local patch; the global definition requires principal bundles)
+- `FieldStrength` (curvature) : Fmunu = d_mu A_nu - d_nu A_mu + [A_mu, A_nu]
+- `yangMillsAction` : S[A] = -(1/2g^2) integral Tr(F wedge star F)
+- `isYangMillsSolution` : the Euler-Lagrange equation D star F = 0
+- `bianchi_identity` : DF = 0 (automatic from F = dA + A wedge A)
+
+## Index notation
+
+Spacetime indices mu, nu in {0,1,2,3}; Lie algebra indices a,b,c range over
+a basis of g.  We use the mostly-plus (-,+,+,+) metric signature.
+
+## Sorry status
+
+All proofs and most definitions are `sorry`-filled stubs.
+
+## References
+
+- Yang & Mills (1954), *Conservation of Isotopic Spin and Isotopic Gauge Invariance*
+- Jaffe & Witten (2000), *Yang-Mills Existence and Mass Gap* (Clay problem statement)
+- Bleecker, *Gauge Theory and Variational Principles*
+-/
+
+namespace PhysProof
+
+-- ============================================================
+-- Gauge group / Lie algebra (abstract)
+-- ============================================================
+
+/-- A compact simple Lie group -- the structure group of Yang-Mills theory.
+
+    Examples: SU(2), SU(3), SO(3), G2, ...
+    The Yang-Mills mass gap problem is stated for any such group.
+
+    We define this as a Prop class with separate TopologicalSpace and Group instances. -/
+class YMGaugeGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop where
+  /-- G has continuous group operations. -/
+  topGroup : IsTopologicalGroup G
+  /-- G is compact. -/
+  isCompact : CompactSpace G
+  /-- G is simple (no proper normal subgroups). -/
+  isSimple : IsSimpleGroup G
+  /-- G is connected. -/
+  isConnected : ConnectedSpace G
+
+/-- The Lie algebra g associated to G (placeholder type). -/
+noncomputable def ymLieAlgebra (G : Type*) [TopologicalSpace G] [Group G]
+    [YMGaugeGroup G] : Type* :=
+  sorry
+  -- SORRY STATUS: Placeholder -- needs the correct definition
+
+-- ============================================================
+-- Connection (gauge field)
+-- ============================================================
+
+/-- A Yang-Mills connection (gauge field) in a fixed local frame.
+
+    In flat space with a trivial G-bundle, a connection is a
+    smooth map A : R^4 -> (R^4 ->L[R] g) = a g-valued 1-form. -/
+noncomputable def GaugeField (gAlg : Type*) [AddCommGroup gAlg] [Module ℝ gAlg]
+    [TopologicalSpace gAlg] :=
+  (Fin 4 → ℝ) → (Fin 4 → gAlg)
+  -- A_mu(x) for mu in {0,1,2,3}
+
+/-- The field-strength tensor F_mu_nu = d_mu A_nu - d_nu A_mu + [A_mu, A_nu].
+
+    This is the curvature of the connection A. -/
+noncomputable def fieldStrength {gAlg : Type*} [AddCommGroup gAlg] [Module ℝ gAlg]
+    [TopologicalSpace gAlg] [LieRing gAlg] [LieAlgebra ℝ gAlg]
+    (A : GaugeField gAlg) :
+    (Fin 4 → ℝ) → (Fin 4 → Fin 4 → gAlg) :=
+  fun x mu nu =>
+    fderiv ℝ (fun y => A y nu) x (Pi.single mu 1) -
+    fderiv ℝ (fun y => A y mu) x (Pi.single nu 1) +
+    ⁅A x mu, A x nu⁆
+
+/-- The field strength is antisymmetric: F_{mu nu} = -F_{nu mu}. -/
+theorem fieldStrength_antisymm {gAlg : Type*} [AddCommGroup gAlg] [Module ℝ gAlg]
+    [TopologicalSpace gAlg] [LieRing gAlg] [LieAlgebra ℝ gAlg]
+    (A : GaugeField gAlg) (x : Fin 4 → ℝ) (mu nu : Fin 4) :
+    fieldStrength A x mu nu = -(fieldStrength A x nu mu) := by
+  sorry
+
+-- ============================================================
+-- Yang-Mills action
+-- ============================================================
+
+/-- The Yang-Mills action functional.
+
+    S[A] = -(1/(2g^2)) integral_M Tr(F^mu_nu F_mu_nu) dvol -/
+noncomputable def yangMillsAction {gAlg : Type*} [AddCommGroup gAlg] [Module ℝ gAlg]
+    [TopologicalSpace gAlg] [LieRing gAlg] [LieAlgebra ℝ gAlg]
+    (killingForm : gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ)
+    (g : ℝ) (_hg : 0 < g)
+    (A : GaugeField gAlg) : ℝ :=
+  sorry
+
+-- ============================================================
+-- Gauge transformations
+-- ============================================================
+
+/-- A gauge transformation applied to a connection (placeholder).
+    Under a gauge transformation g, the connection transforms as:
+      A_mu -> g A_mu g^{-1} - (d_mu g) g^{-1}  -/
+noncomputable def gaugeTransform {G : Type*} [TopologicalSpace G] [Group G]
+    {gAlg : Type*} [AddCommGroup gAlg] [Module ℝ gAlg] [TopologicalSpace gAlg]
+    (_gauge : (Fin 4 → ℝ) → G)
+    (A : GaugeField gAlg) : GaugeField gAlg :=
+  sorry
+
+/-- The Yang-Mills action is gauge-invariant. -/
+theorem yangMillsAction_gauge_invariant {gAlg : Type*} [AddCommGroup gAlg] [Module ℝ gAlg]
+    [TopologicalSpace gAlg] [LieRing gAlg] [LieAlgebra ℝ gAlg]
+    {G : Type*} [TopologicalSpace G] [Group G]
+    (killingForm : gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ) (g_coupling : ℝ) (hg : 0 < g_coupling)
+    (gauge : (Fin 4 → ℝ) → G) (A : GaugeField gAlg) :
+    yangMillsAction killingForm g_coupling hg (gaugeTransform gauge A) =
+    yangMillsAction killingForm g_coupling hg A := by
+  sorry
+
+-- ============================================================
+-- Yang-Mills equations (Euler-Lagrange)
+-- ============================================================
+
+/-- The covariant exterior derivative D_A applied to a g-valued form. -/
+noncomputable def covariantDerivative {gAlg : Type*} [AddCommGroup gAlg] [Module ℝ gAlg]
+    [TopologicalSpace gAlg] [LieRing gAlg] [LieAlgebra ℝ gAlg]
+    (A : GaugeField gAlg) (omega : (Fin 4 → ℝ) → gAlg) :
+    (Fin 4 → ℝ) → (Fin 4 → gAlg) :=
+  fun x mu =>
+    fderiv ℝ omega x (Pi.single mu 1) + ⁅A x mu, omega x⁆
+
+/-- A connection A satisfies the Yang-Mills equations iff D_A star F_A = 0. -/
+def isYangMillsSolution {gAlg : Type*} [AddCommGroup gAlg] [Module ℝ gAlg]
+    [TopologicalSpace gAlg] [LieRing gAlg] [LieAlgebra ℝ gAlg]
+    (A : GaugeField gAlg) : Prop :=
+  ∀ x : Fin 4 → ℝ, ∀ nu : Fin 4,
+    (∑ mu : Fin 4,
+      covariantDerivative A (fun y => fieldStrength A y mu nu) x mu) = 0
+
+-- ============================================================
+-- Bianchi identity
+-- ============================================================
+
+/-- The Bianchi identity: D_A F_A = 0.
+
+    This is an algebraic identity (F = dA + A wedge A and d^2 = 0, Jacobi) and
+    holds for *every* connection A, not just Yang-Mills solutions. -/
+theorem bianchi_identity {gAlg : Type*} [AddCommGroup gAlg] [Module ℝ gAlg]
+    [TopologicalSpace gAlg] [LieRing gAlg] [LieAlgebra ℝ gAlg]
+    (A : GaugeField gAlg) (x : Fin 4 → ℝ) (mu nu rho : Fin 4) :
+    (covariantDerivative A (fun y => fieldStrength A y nu rho) x mu) +
+    (covariantDerivative A (fun y => fieldStrength A y rho mu) x nu) +
+    (covariantDerivative A (fun y => fieldStrength A y mu nu) x rho) = 0 := by
+  sorry
+
+end PhysProof

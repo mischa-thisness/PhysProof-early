@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""
+update-sorry.py — Update a sorry entry in .sorry-db
+Used by Claude Code at end of session to record progress.
+
+Usage:
+  python3 scripts/update-sorry.py <name> --status done
+  python3 scripts/update-sorry.py <name> --status stuck --notes "Got stuck on coercion"
+  python3 scripts/update-sorry.py <name> --status ready --strategy "Use bounded transform"
+  python3 scripts/update-sorry.py <name> --attempts 3
+  python3 scripts/update-sorry.py <name> --blocks "stones_theorem,spectral_theorem"
+  python3 scripts/update-sorry.py <name> --blocked-by "spectrum_real"
+  python3 scripts/update-sorry.py <name> --difficulty hard
+  python3 scripts/update-sorry.py <name> --tags "phase-1,spectral-theory"
+
+  python3 scripts/update-sorry.py --list                # list all sorrys with index
+  python3 scripts/update-sorry.py --list-ready          # list ready sorrys only
+"""
+
+import json
+import sys
+import argparse
+from datetime import datetime
+
+def load_db():
+    with open('.sorry-db') as f:
+        return json.load(f)
+
+def save_db(db):
+    with open('.sorry-db', 'w') as f:
+        json.dump(db, f, indent=2)
+
+def find_sorry(db, name):
+    """Find sorry by name (exact or substring match)."""
+    sorrys = db.get('sorrys', [])
+    # Exact match first
+    for i, s in enumerate(sorrys):
+        if s['name'] == name:
+            return i, s
+    # Substring match
+    matches = [(i, s) for i, s in enumerate(sorrys) if name.lower() in s['name'].lower()]
+    if len(matches) == 1:
+        return matches[0]
+    if len(matches) > 1:
+        print(f"Ambiguous name '{name}'. Matches:")
+        for i, s in matches:
+            print(f"  [{i}] {s['name']} ({s['file']}:{s['line']})")
+        sys.exit(1)
+    print(f"No sorry found matching '{name}'")
+    sys.exit(1)
+
+def recount_stats(db):
+    sorrys = db.get('sorrys', [])
+    db['stats'] = {
+        'total': len([s for s in sorrys if s.get('status') != 'done']),
+        'done': len([s for s in sorrys if s.get('status') == 'done']),
+        'ready': len([s for s in sorrys if s.get('status') in ('open', 'ready')]),
+        'blocked': len([s for s in sorrys if s.get('status') == 'blocked']),
+        'stuck': len([s for s in sorrys if s.get('status') == 'stuck']),
+        'in_progress': len([s for s in sorrys if s.get('status') == 'in-progress']),
+    }
+
+def main():
+    parser = argparse.ArgumentParser(description='Update .sorry-db entries')
+    parser.add_argument('name', nargs='?', help='Sorry name (exact or substring)')
+    parser.add_argument('--status', choices=['open', 'ready', 'blocked', 'in-progress', 'stuck', 'done'])
+    parser.add_argument('--notes', help='Attempt notes')
+    parser.add_argument('--strategy', help='Proof strategy')
+    parser.add_argument('--difficulty', choices=['trivial', 'easy', 'medium', 'hard', 'very-hard'])
+    parser.add_argument('--attempts', type=int, help='Set attempt count')
+    parser.add_argument('--bump', action='store_true', help='Increment attempt count by 1')
+    parser.add_argument('--blocks', help='Comma-separated list of sorrys this unblocks')
+    parser.add_argument('--blocked-by', help='Comma-separated list of sorrys blocking this')
+    parser.add_argument('--tags', help='Comma-separated tags')
+    parser.add_argument('--reference', help='Reference (textbook, paper)')
+    parser.add_argument('--list', action='store_true', help='List all sorrys')
+    parser.add_argument('--list-ready', action='store_true', help='List ready sorrys')
+    args = parser.parse_args()
+
+    db = load_db()
+    sorrys = db.get('sorrys', [])
+
+    if args.list or args.list_ready:
+        for i, s in enumerate(sorrys):
+            status = s.get('status', 'open')
+            if args.list_ready and status not in ('open', 'ready'):
+                continue
+            diff = s.get('difficulty', '?')
+            blocks = len(s.get('blocks', []))
+            marker = '✅' if status == 'done' else '❌' if status == 'stuck' else '⏳' if status == 'blocked' else '◯'
+            print(f"  {marker} [{i}] {s['name']:40s}  {status:12s}  {diff:10s}  blocks:{blocks}")
+        return
+
+    if not args.name:
+        parser.print_help()
+        return
+
+    idx, sorry = find_sorry(db, args.name)
+
+    if args.status:
+        sorry['status'] = args.status
+        if args.status == 'done':
+            sorry['last_attempt'] = datetime.now().isoformat()
+            print(f"🎉 Marked '{sorry['name']}' as DONE!")
+        elif args.status == 'stuck':
+            print(f"📌 Marked '{sorry['name']}' as stuck")
+        else:
+            print(f"Updated '{sorry['name']}' status → {args.status}")
+
+    if args.notes:
+        sorry['last_attempt_notes'] = args.notes
+        sorry['last_attempt'] = datetime.now().isoformat()
+
+    if args.strategy:
+        sorry['strategy'] = args.strategy
+
+    if args.difficulty:
+        sorry['difficulty'] = args.difficulty
+
+    if args.attempts is not None:
+        sorry['attempts'] = args.attempts
+
+    if args.bump:
+        sorry['attempts'] = sorry.get('attempts', 0) + 1
+        sorry['last_attempt'] = datetime.now().isoformat()
+
+    if args.blocks:
+        sorry['blocks'] = [b.strip() for b in args.blocks.split(',')]
+
+    if args.blocked_by:
+        sorry['blocked_by'] = [b.strip() for b in args.blocked_by.split(',')]
+        if sorry['status'] == 'open':
+            sorry['status'] = 'blocked'
+
+    if args.tags:
+        sorry['tags'] = [t.strip() for t in args.tags.split(',')]
+
+    if args.reference:
+        sorry['reference'] = args.reference
+
+    sorrys[idx] = sorry
+    db['sorrys'] = sorrys
+    recount_stats(db)
+    save_db(db)
+
+    stats = db['stats']
+    print(f"  DB: {stats['total']} open, {stats['done']} done, {stats['ready']} ready")
+
+if __name__ == '__main__':
+    main()

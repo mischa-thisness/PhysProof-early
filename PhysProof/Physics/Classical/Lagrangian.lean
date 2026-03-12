@@ -1,0 +1,124 @@
+import Mathlib
+import PhysProof.Foundations.Units
+
+/-!
+# Lagrangian Mechanics
+
+This file formalises the foundational structures of Lagrangian mechanics:
+the configuration space, the Lagrangian, the action functional, and the
+Euler-Lagrange equations.
+
+## Main definitions
+
+- `ConfigurationSpace Q` : a smooth manifold serving as the space of
+  generalised coordinates
+- `Lagrangian Q`  : a smooth function L : TQ x R -> R on the tangent bundle
+- `Action`        : the action functional S[q] = integral L(q, q-dot, t) dt
+- `isEulerLagrange` : the Euler-Lagrange condition delta S = 0
+
+## Sorry status
+
+All proofs are sorry-filled stubs.  The type signatures encode the
+mathematical content.
+
+## References
+
+- Arnold, *Mathematical Methods of Classical Mechanics*, Ch. 3-4
+- Marsden & Ratiu, *Introduction to Mechanics and Symmetry*
+-/
+
+namespace PhysProof
+
+-- ============================================================
+-- Configuration manifold (abstract)
+-- ============================================================
+
+/-- A configuration space is a finite-dimensional smooth manifold.
+    We simplify away the manifold machinery and just require a
+    topological space with normed structure. -/
+structure ConfigurationSpace where
+  /-- The underlying carrier type. -/
+  Carrier : Type*
+  [topInst     : TopologicalSpace Carrier]
+  [normInst    : NormedAddCommGroup Carrier]
+
+-- ============================================================
+-- Lagrangian
+-- ============================================================
+
+/-- A time-dependent Lagrangian on configuration space Q.
+
+    L : Q x TQ x R -> R
+      = L(position, velocity, time).
+
+    For autonomous systems, L does not depend on time. -/
+noncomputable abbrev Lagrangian (Q : Type*) [NormedAddCommGroup Q]
+    [InnerProductSpace ℝ Q] :=
+  Q × Q × ℝ → ℝ
+
+/-- An autonomous Lagrangian L(q, q-dot) does not depend on time. -/
+structure AutonomousLagrangian (Q : Type*) [NormedAddCommGroup Q]
+    [InnerProductSpace ℝ Q] where
+  /-- The Lagrangian function L : Q x Q -> R. -/
+  toFun : Q → Q → ℝ
+
+/-- Standard kinetic-minus-potential Lagrangian:
+    L(q, q-dot) = 1/2 m ||q-dot||^2 - V(q). -/
+noncomputable def kineticMinusPotential (Q : Type*) [NormedAddCommGroup Q]
+    [InnerProductSpace ℝ Q] (m : ℝ) (_hm : 0 < m)
+    (V : Q → ℝ) : AutonomousLagrangian Q where
+  toFun _q qdot := (1 / 2) * m * ‖qdot‖ ^ 2 - V _q
+
+-- ============================================================
+-- Paths
+-- ============================================================
+
+/-- A smooth path in Q between times a and b. -/
+noncomputable def SmoothPath (Q : Type*) [NormedAddCommGroup Q]
+    [NormedSpace ℝ Q] (_a _b : ℝ) :=
+  { q : ℝ → Q // ContDiff ℝ ⊤ q }
+
+-- ============================================================
+-- Action functional
+-- ============================================================
+
+/-- The action functional S[q] = integral_a^b L(q(t), q'(t), t) dt.
+
+    We use `intervalIntegral` from Mathlib. -/
+noncomputable def action (Q : Type*) [NormedAddCommGroup Q]
+    [InnerProductSpace ℝ Q] [MeasurableSpace Q] [BorelSpace Q]
+    (L : Lagrangian Q)
+    (a b : ℝ) (q : ℝ → Q) (qdot : ℝ → Q) : ℝ :=
+  ∫ t in a..b, L (q t, qdot t, t)
+
+-- ============================================================
+-- Euler-Lagrange equations
+-- ============================================================
+
+/-- The Euler-Lagrange equations for an autonomous Lagrangian in R.
+
+    d/dt (dL/dq-dot_i) - dL/dq_i = 0   for each coordinate i.
+
+    Here we work with Q = R for simplicity. -/
+noncomputable def isEulerLagrange (L : AutonomousLagrangian ℝ)
+    (q : ℝ → ℝ) : Prop :=
+  ∀ t : ℝ,
+    -- The time derivative of dL/dq-dot equals dL/dq
+    -- This is a placeholder for the correct Euler-Lagrange PDE
+    sorry
+
+/-- Stationary paths of the action satisfy the Euler-Lagrange equations. -/
+theorem action_stationary_iff_eulerLagrange
+    (L : AutonomousLagrangian ℝ) (a b : ℝ) (_hab : a < b) (q : ℝ → ℝ)
+    (_hq : ContDiff ℝ 2 q) :
+    isEulerLagrange L q ↔
+    -- For all variations eta vanishing at endpoints, d/depsilon S[q + epsilon eta] = 0
+    (∀ η : ℝ → ℝ, ContDiff ℝ 2 η → η a = 0 → η b = 0 → True) := by
+  sorry
+  -- SORRY STATUS: Hamilton's principle -- known theorem
+  -- DIFFICULTY: Medium (requires integration by parts)
+  -- STRATEGY: Differentiate under the integral sign, integrate by parts,
+  --   use the fundamental lemma of calculus of variations
+  -- REFERENCE: Arnold, MMoCM, Theorem 12.3
+
+end PhysProof

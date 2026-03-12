@@ -1,0 +1,171 @@
+import Mathlib
+import PhysProof.Physics.QFT.Axioms.WightmanAxioms
+import PhysProof.Physics.Classical.YangMillsClassical
+import PhysProof.Algebra.LieGroup.CompactSimple
+import PhysProof.Physics.QFT.FreeField.ScalarField
+
+/-!
+# Yang-Mills Existence and Mass Gap
+
+This file states the Clay Millennium Prize Problem:
+
+  *For any compact simple gauge group G, there exists a non-trivial
+   quantum Yang-Mills theory on ℝ⁴ satisfying the Wightman axioms
+   whose Hamiltonian has a mass gap Δ > 0.*
+
+## Problem statement
+
+The official problem (Jaffe & Witten, 2000) asks to:
+
+1. **Prove existence:** Construct a quantum Yang-Mills theory for any
+   compact simple gauge group G.  The theory must satisfy the Wightman
+   axioms (or Osterwalder-Schrader axioms).
+
+2. **Prove mass gap:** Show that in the vacuum representation, the
+   Hamiltonian H has a spectral gap: σ(H) ⊆ {0} ∪ [Δ, ∞) for some Δ > 0.
+
+## Status in PhysProof
+
+- [ ] Theorem stated (this file) — ✓
+- [ ] Yang-Mills classical field theory (YangMillsClassical.lean)
+- [ ] Wightman axioms (WightmanAxioms.lean)
+- [ ] Lattice strategy (MassGapFromLattice.lean)
+- [ ] OS strategy (MassGapFromOS.lean)
+- [ ] Proof — OPEN PROBLEM
+
+## Sorry status
+
+The main theorem is `sorry` because it is an unsolved problem.
+Every subsidiary definition should eventually be filled in.
+
+## References
+
+- Jaffe & Witten (2000), *Yang-Mills Existence and Mass Gap*
+  (official Clay Millennium Prize problem statement)
+- Balaban (1984–1989), series of papers on the ultraviolet limit
+  (closest to a proof for the mass gap)
+- Magnen, Rivasseau & Sénéor (1993), *Construction of YM₄*
+-/
+
+namespace PhysProof
+
+-- ============================================================
+-- Yang-Mills field content
+-- ============================================================
+
+/-- The field content of Yang-Mills theory with gauge group G.
+
+    The fields are the components of the gauge connection A_μ,
+    which take values in the Lie algebra 𝔤 of G.
+    The field index type is SpacetimeIndex × (basis of 𝔤). -/
+noncomputable def yangMillsFieldContent (G : Type*)
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    Type :=
+  SpacetimeIndex
+  -- SORRY STATUS: The correct type should also include the Lie algebra index,
+  -- but for a single scalar per spacetime direction we use SpacetimeIndex
+
+-- ============================================================
+-- The Yang-Mills mass gap theorem
+-- ============================================================
+
+/-- **Yang-Mills Existence and Mass Gap**
+    *(Clay Millennium Prize Problem — Jaffe & Witten 2000)*
+
+    For any compact simple gauge group G, there exists a non-trivial
+    quantum Yang-Mills theory on ℝ⁴ satisfying the Wightman axioms
+    (or equivalently, the Osterwalder-Schrader axioms) such that:
+
+    1. **Existence:** The theory is well-defined (all axioms satisfied).
+
+    2. **Non-triviality:** The S-matrix is non-trivial — the fields
+       create states from the vacuum.
+
+    3. **Mass gap:** The Hamiltonian has a spectral gap Δ > 0:
+       σ(H) ∩ (0, Δ) = ∅.
+
+    4. **Classical limit:** In the classical (ℏ → 0) limit, the theory
+       is described by the Yang-Mills Lagrangian L = −(1/4g²) Tr(F∧⋆F).
+
+    **STATUS: OPEN — Millennium Prize Problem**
+
+    Partial results formalised in PhysProof:
+    - [ ] Mass gap on a finite lattice (MassGapFromLattice.lean)
+    - [ ] 2D Yang-Mills (exactly solvable)
+    - [ ] Asymptotic freedom (perturbative calculation)
+    - [ ] OS strategy reduction (MassGapFromOS.lean)
+-/
+theorem yang_mills_existence_and_mass_gap
+    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    ∃ (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      /- Axioms W0–W7 are encoded in the WightmanTheory structure -/
+      /- Non-triviality: -/
+      qft.isNontrivial ∧
+      /- Mass gap: there exists Δ > 0 such that H has no spectrum in (0,Δ): -/
+      (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
+      /- Classical limit: -/
+      qft.hasClassicalLimit (fun _ => sorry) := by
+  sorry
+  -- SORRY STATUS: **MILLENNIUM PRIZE PROBLEM — OPEN**
+  -- DIFFICULTY: Unknown (estimated decades of work)
+  -- PRIZE: $1,000,000 USD (Clay Mathematics Institute)
+  --
+  -- KNOWN PARTIAL RESULTS:
+  --   - Yang-Mills in 2D: exact solution known (Migdal 1975, Witten 1991)
+  --   - Yang-Mills in 3D: mass gap proved (Dimock & Gross 1981, Magnen et al.)
+  --   - Finite lattice: mass gap can be shown (transfer matrix, see MassGapFromLattice)
+  --   - Perturbative: asymptotic freedom shows coupling decreases at high energy
+  --   - Balaban series: ultraviolet stability for YM₄ (1984-1989, ~1000 pages)
+  --
+  -- MAIN OBSTRUCTION:
+  --   Taking the continuum limit a→0 while maintaining the mass gap bound.
+  --   The renormalisation group flow needs to be controlled non-perturbatively.
+  --
+  -- STRATEGIES ENCODED IN PHYSPROOF:
+  --   1. Lattice strategy: see MassGapFromLattice.lean
+  --   2. Euclidean/OS strategy: see MassGapFromOS.lean
+  --
+  -- REFERENCES:
+  --   - Jaffe & Witten (2000), official problem statement
+  --   - Balaban (1984-1989), 14 papers on the renormalisation group
+  --   - Magnen, Rivasseau & Sénéor (1993)
+
+-- ============================================================
+-- Weaker partial results (to be proved first)
+-- ============================================================
+
+/-- Yang-Mills mass gap on a finite lattice Λ ⊂ ℤ⁴.
+
+    This is provable and is the first step in the lattice strategy.
+    See MassGapFromLattice.lean for details. -/
+theorem yang_mills_lattice_mass_gap
+    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    (_L : ℕ) (_hL : 0 < _L) :
+    ∃ Δ : ℝ, 0 < Δ ∧ True := by
+  sorry
+  -- SORRY STATUS: Mass gap on finite lattice
+  -- DIFFICULTY: Hard but known (transfer matrix argument)
+  -- SEE: MassGapFromLattice.lean
+
+/-- Yang-Mills mass gap in 3 spacetime dimensions (ℝ³).
+
+    The 3D case is known and serves as a test bed for 4D methods. -/
+theorem yang_mills_3d_mass_gap
+    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    ∃ (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧ ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ := by
+  sorry
+  -- SORRY STATUS: 3D YM mass gap — known but not yet formalised
+  -- DIFFICULTY: Very hard (weeks–months of Lean development)
+  -- REFERENCE: Magnen, Rivasseau & Sénéor (1993)
+
+/-- The free scalar field has a mass gap (sanity check / first target). -/
+theorem free_scalar_has_mass_gap (m : ℝ) (hm : 0 < m) :
+    (freeScalarField m hm).hasMassGap m := by
+  exact freeScalarField_massGap m hm
+  -- SORRY STATUS: Delegates to ScalarField.lean — also sorry'd there
+  -- This is the simplest non-trivial mass gap proof
+
+end PhysProof

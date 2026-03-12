@@ -1,0 +1,79 @@
+# PhysProof Makefile — Continuous Learning Tooling
+#
+# Usage:
+#   make session       Prepare for a new Claude Code session
+#   make build         Build the full project with error analysis
+#   make check F=...   Build a single module (e.g. F=Analysis.UnboundedOperator.Basic)
+#   make scan          Update the sorry database
+#   make targets       Show highest-impact proof targets
+#   make stats         Full project statistics
+#   make end           Wrap up session (scan + commit + summary)
+#   make sorry-list    List all sorry's with status
+#   make sorry-ready   List ready-to-attempt sorry's
+
+.PHONY: help session build check scan targets stats end sorry-list sorry-ready clean
+
+help:
+	@echo "PhysProof Commands"
+	@echo "────────────────────────────────────"
+	@echo "  make session       Prepare new Claude Code session"
+	@echo "  make build         Build + error analysis"
+	@echo "  make check F=...   Build single module"
+	@echo "  make scan          Update .sorry-db"
+	@echo "  make targets       Show top proof targets"
+	@echo "  make stats         Project statistics"
+	@echo "  make end           Wrap up session"
+	@echo "  make sorry-list    List all sorry entries"
+	@echo "  make sorry-ready   List ready sorry entries"
+	@echo "  make clean         Clean build artifacts"
+
+session:
+	@bash scripts/start-session.sh
+
+build:
+	@bash scripts/lean-oracle.sh
+
+check:
+ifndef F
+	$(error Usage: make check F=Analysis.UnboundedOperator.Basic)
+endif
+	@bash scripts/lean-oracle.sh $(F)
+
+scan:
+	@bash scripts/sorry-scan.sh
+
+targets: scan
+	@python3 scripts/next-target.py
+
+stats: scan
+	@echo ""
+	@echo "═══ PhysProof Statistics ═══"
+	@echo ""
+	@echo "  Files:       $$(find PhysProof -name '*.lean' 2>/dev/null | wc -l || echo '?')"
+	@echo "  Lines:       $$(find PhysProof -name '*.lean' -exec cat {} + 2>/dev/null | wc -l || echo '?')"
+	@echo "  Definitions: $$(grep -rcE '^\s*(def|noncomputable def|structure|class) ' --include='*.lean' PhysProof/ 2>/dev/null | awk -F: '{s+=$$2}END{print s}' || echo '?')"
+	@echo "  Theorems:    $$(grep -rcE '^\s*(theorem|lemma) ' --include='*.lean' PhysProof/ 2>/dev/null | awk -F: '{s+=$$2}END{print s}' || echo '?')"
+	@echo "  Sessions:    $$(ls JOURNAL/session-*.md 2>/dev/null | wc -l || echo 0)"
+	@echo ""
+	@python3 -c "\
+import json; \
+f=open('.sorry-db'); db=json.load(f); s=db.get('stats',{}); \
+print('  Sorry breakdown:'); \
+for k in ['total','done','ready','blocked','stuck','in_progress']: \
+    v=s.get(k,0); bar='█'*v+'░'*(max(s.values())-v) if s.values() else ''; \
+    print(f'    {k:14s} {v:3d}  {bar}') \
+" 2>/dev/null || echo "  (run make scan)"
+	@echo ""
+
+end:
+	@bash scripts/end-session.sh "$(or $(MSG),session update)"
+
+sorry-list:
+	@python3 scripts/update-sorry.py --list
+
+sorry-ready:
+	@python3 scripts/update-sorry.py --list-ready
+
+clean:
+	@lake clean 2>/dev/null || true
+	@rm -f .last-build-output .sorry-db.tmp .session-briefing.md
