@@ -1,0 +1,72 @@
+#!/bin/bash
+# emit.sh — Push a live activity event to the PhysProof dashboard
+#
+# Called BY Claude Code DURING sessions to show work in real-time.
+# Add these calls throughout your session workflow.
+#
+# Usage:
+#   ./scripts/emit.sh attempt "spectrum_real" "Trying orthogonal complement approach"
+#   ./scripts/emit.sh error "spectrum_real" "Type mismatch: expected Set ℝ, got Set ℂ"
+#   ./scripts/emit.sh insight "spectrum_real" "Mathlib's Submodule.isClosed_orthogonal is the key lemma"
+#   ./scripts/emit.sh proved "spectrum_real" "47 lines, used bounded transform strategy"
+#   ./scripts/emit.sh stuck "spectral_theorem" "Need distribution theory on manifolds first"
+#   ./scripts/emit.sh code "spectrum_real" "theorem spectrum_real (T : UnboundedOperator H) ..."
+#   ./scripts/emit.sh strategy "spectral_theorem" "Plan: bounded transform B=T(1+T²)^{-1/2}, apply Mathlib bounded spectral thm, lift back"
+#   ./scripts/emit.sh milestone "spectral_theorem" "First spectral theorem for unbounded operators in any proof assistant"
+#   ./scripts/emit.sh build "clean" "All 47 files compile, 89 sorry's remaining"
+#   ./scripts/emit.sh build "broken" "3 errors in UnboundedOperator/Adjoint.lean"
+#   ./scripts/emit.sh session_start "003" "Target: prove spectrum_real and start spectral measures"
+#   ./scripts/emit.sh session_end "003" "Proved spectrum_real, learned orthogonal complement pattern"
+
+set -uo pipefail
+
+# Load env
+if [ -f .env ]; then
+    export $(grep -v '^#' .env | xargs) 2>/dev/null
+fi
+
+DASH_URL="${PHYSPROOF_DASH_URL:-}"
+SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"
+
+EVENT_TYPE="${1:-note}"
+TARGET="${2:-}"
+MESSAGE="${3:-}"
+
+if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then
+    # Silently skip if dashboard not configured — don't interrupt Claude Code's flow
+    exit 0
+fi
+
+# Get git context
+GIT_HASH=$(git rev-parse --short HEAD 2>/dev/null || echo "")
+BRANCH=$(git branch --show-current 2>/dev/null || echo "")
+
+# Build event payload
+PAYLOAD=$(python3 -c "
+import json, sys
+from datetime import datetime
+
+event = {
+    'type': sys.argv[1],
+    'target': sys.argv[2],
+    'message': sys.argv[3],
+    'timestamp': datetime.now().isoformat(),
+    'git_hash': '$GIT_HASH',
+    'branch': '$BRANCH',
+}
+print(json.dumps(event))
+" "$EVENT_TYPE" "$TARGET" "$MESSAGE" 2>/dev/null)
+
+[ -z "$PAYLOAD" ] && exit 0
+
+# Push to dashboard (fire-and-forget, never block Claude Code)
+curl -s -X POST "${DASH_URL}/api/event" \
+    -H "Content-Type: application/json" \
+    -H "X-Sync-Key: ${SYNC_KEY}" \
+    -d "$PAYLOAD" \
+    --max-time 3 \
+    > /dev/null 2>&1 &
+
+# Also append to local activity log
+mkdir -p JOURNAL
+echo "[$(date '+%H:%M:%S')] $EVENT_TYPE | $TARGET | $MESSAGE" >> JOURNAL/activity.log

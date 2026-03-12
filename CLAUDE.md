@@ -751,30 +751,31 @@ grep -r "IsSelfAdjoint" ~/.elan/toolchains/leanprover-lean4-v4.*/lib/lean4/libra
 - **Theorem Proving in Lean4:** https://lean-lang.org/theorem_proving_in_lean4/
 
 
+
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-12T14:32:50-06:00 -->
+<!-- Last updated: 2026-03-12T14:42:51-06:00 -->
 
 ## Current Project State
 
 ### Build
-warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:159:8: declaration uses `sorry`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:155:8: declaration uses `sorry`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:176:8: declaration uses `sorry`
+warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:195:8: declaration uses `sorry`
+✔ [8166/8167] Built PhysProof (18s)
 Build completed successfully (8167 jobs).
 
 ### Sorry Stats
-- Open: 322
+- Open: 323
 - Done: 0
-- Ready: 322
+- Ready: 323
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-(none yet)
+3baaa57 session 001: bootstrap skeleton (35 files, 322 sorry), prove IsClosed.isClosable + minkowski metric lemmas
 
 ### Sessions Completed
-       1 sessions
+       2 sessions
 
 ### Accumulated Lessons
 Append generalizable insights here after each session.

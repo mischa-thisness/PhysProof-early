@@ -1,9 +1,9 @@
 {
-  "generated": "2026-03-12T14:32:50.948817",
+  "generated": "2026-03-12T14:42:51.177932",
   "stats": {
-    "total": 322,
+    "total": 323,
     "done": 0,
-    "ready": 322,
+    "ready": 323,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0
@@ -187,7 +187,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
-      "line": 98,
+      "line": 110,
       "name": "def adjoint",
       "status": "open",
       "difficulty": "medium",
@@ -203,7 +203,23 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
-      "line": 152,
+      "line": 117,
+      "name": "def adjoint",
+      "status": "open",
+      "difficulty": "medium",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "strategy": " For y \u2208 D(T*), the functional x \u21a6 \u27e8y, Tx\u27e9 extends to a",
+      "reference": " Reed & Simon Vol I, Section VIII.2",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "line": 164,
       "name": "theorem IsSelfAdjoint.isSymmetric",
       "status": "open",
       "difficulty": "easy",
@@ -219,7 +235,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
-      "line": 165,
+      "line": 177,
       "name": "theorem IsSelfAdjoint.isClosed",
       "status": "open",
       "difficulty": "medium",
@@ -235,7 +251,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
-      "line": 183,
+      "line": 195,
       "name": "theorem hellinger_toeplitz",
       "status": "open",
       "difficulty": "medium",
@@ -251,7 +267,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
-      "line": 195,
+      "line": 207,
       "name": "theorem le_adjoint_adjoint",
       "status": "open",
       "difficulty": "medium",

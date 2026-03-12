@@ -94,15 +94,27 @@ def adjoint : UnboundedOperator H where
     --   is always dense when T is closable, but may not be dense in general.
     --   For a densely defined operator, D(T*) is dense iff T is closable.
     -- REFERENCE: Reed & Simon Vol I, Theorem VIII.1
-  toFun := by
-    sorry
-    -- SORRY STATUS: Define T*y as the Riesz representative of x ↦ ⟨y, Tx⟩
-    -- DIFFICULTY: Medium
-    -- STRATEGY: For y ∈ D(T*), the functional x ↦ ⟨y, Tx⟩ extends to a
-    --   bounded linear functional on H. By Riesz representation, there
-    --   exists a unique z with ⟨y, Tx⟩ = ⟨z, x⟩. Define T*y = z.
-    --   Linearity of T* follows from linearity of inner product.
-    -- REFERENCE: Reed & Simon Vol I, Section VIII.2
+  toFun :=
+    -- For y ∈ D(T*), y.property gives ∃ z, ∀ x ∈ D(T), ⟨y, Tx⟩ = ⟨z, x⟩
+    -- We extract z = T*y via Classical.choose. Uniqueness follows from density.
+    { toFun := fun y => y.property.choose
+      map_add' := by
+        intro a b
+        -- T*(a+b) = T*a + T*b follows from:
+        -- inner(T*(a+b), x) = inner(a+b, Tx) = inner(a, Tx) + inner(b, Tx)
+        --                    = inner(T*a, x) + inner(T*b, x) = inner(T*a + T*b, x)
+        -- By density of D(T), T*(a+b) = T*a + T*b
+        have ha := a.property.choose_spec
+        have hb := b.property.choose_spec
+        have hab := (a + b).property.choose_spec
+        sorry
+        -- SORRY STATUS: Linearity of T* (add)
+        -- DIFFICULTY: Medium — need dense extensionality: ⟨z,x⟩ = ⟨w,x⟩ ∀ x∈D(T) dense → z = w
+      map_smul' := by
+        intro c y
+        have hy := y.property.choose_spec
+        have hcy := (c • y).property.choose_spec
+        sorry }
 
 /-- An unbounded operator T is symmetric if T ⊆ T*, i.e., D(T) ⊆ D(T*)
 and ⟨Tx, y⟩ = ⟨x, Ty⟩ for all x, y ∈ D(T).
