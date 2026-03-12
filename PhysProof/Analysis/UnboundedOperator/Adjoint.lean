@@ -100,21 +100,21 @@ def adjoint : UnboundedOperator H where
     { toFun := fun y => y.property.choose
       map_add' := by
         intro a b
-        -- T*(a+b) = T*a + T*b follows from:
-        -- inner(T*(a+b), x) = inner(a+b, Tx) = inner(a, Tx) + inner(b, Tx)
-        --                    = inner(T*a, x) + inner(T*b, x) = inner(T*a + T*b, x)
-        -- By density of D(T), T*(a+b) = T*a + T*b
-        have ha := a.property.choose_spec
-        have hb := b.property.choose_spec
-        have hab := (a + b).property.choose_spec
-        sorry
-        -- SORRY STATUS: Linearity of T* (add)
-        -- DIFFICULTY: Medium — need dense extensionality: ⟨z,x⟩ = ⟨w,x⟩ ∀ x∈D(T) dense → z = w
+        apply T.domain_dense.eq_of_inner_left ℂ
+        intro v hv
+        have hab := (a + b).property.choose_spec (⟨v, hv⟩ : T.domain)
+        have ha := a.property.choose_spec (⟨v, hv⟩ : T.domain)
+        have hb := b.property.choose_spec (⟨v, hv⟩ : T.domain)
+        rw [inner_add_left, ← ha, ← hb, ← inner_add_left]
+        exact hab.symm
       map_smul' := by
         intro c y
-        have hy := y.property.choose_spec
-        have hcy := (c • y).property.choose_spec
-        sorry }
+        apply T.domain_dense.eq_of_inner_left ℂ
+        intro v hv
+        have hcy := (c • y).property.choose_spec (⟨v, hv⟩ : T.domain)
+        have hy := y.property.choose_spec (⟨v, hv⟩ : T.domain)
+        rw [inner_smul_left, ← hy, ← inner_smul_left]
+        exact hcy.symm }
 
 /-- An unbounded operator T is symmetric if T ⊆ T*, i.e., D(T) ⊆ D(T*)
 and ⟨Tx, y⟩ = ⟨x, Ty⟩ for all x, y ∈ D(T).
@@ -155,18 +155,20 @@ def IsEssSelfAdjoint (T : UnboundedOperator H) : Prop :=
 T = T* implies T ⊆ T*. -/
 theorem IsSelfAdjoint.isSymmetric {T : UnboundedOperator H}
     (hsa : T.IsSelfAdjoint) : T.IsSymmetric := by
-  -- IsSelfAdjoint means T.IsExtensionOf T.adjoint ∧ T.adjoint.IsExtensionOf T
-  -- IsSymmetric means ∀ x y : T.domain, ⟨Tx, y⟩ = ⟨x, Ty⟩
-  -- The second component (T.adjoint.IsExtensionOf T) means graph(T) ⊆ graph(T.adjoint)
-  -- i.e., for x ∈ D(T), x ∈ D(T*) and T*x = Tx
-  -- Then ⟨Tx, y⟩ = ⟨T*x, y⟩ (since Tx = T*x) and by definition of adjoint,
-  -- ⟨T*x, y⟩ = ⟨x, Ty⟩ when y ∈ D(T)
-  sorry
-  -- SORRY STATUS: Mathematically clear but blocked on adjoint definition
-  -- DIFFICULTY: Easy once adjoint.toFun is defined (currently sorry)
-  -- STRATEGY: Unfold IsSelfAdjoint, use graph inclusion to get T*x = Tx,
-  --   then use the defining property of T* to conclude ⟨Tx, y⟩ = ⟨x, Ty⟩.
-  -- BLOCKED BY: adjoint.toFun (line 97-105)
+  intro x y
+  -- hsa.2 : graph(T) ⊆ graph(T*), so x ∈ D(T) implies x ∈ D(T*) with T*x = Tx
+  have hx_in_graph : (↑x, T.toFun x) ∈ (T.graph : Set (H × H)) := ⟨x, rfl⟩
+  obtain ⟨z, hz⟩ := hsa.2 hx_in_graph
+  have hz1 : (↑z : H) = ↑x := congr_arg Prod.fst hz
+  have hz2 : T.adjoint.toFun z = T.toFun x := congr_arg Prod.snd hz
+  -- z ∈ D(T*) gives: ∀ u ∈ D(T), inner(↑z, Tu) = inner(T*z, ↑u)
+  have spec := z.property.choose_spec y
+  -- Rewrite ↑z → ↑x on LHS only (RHS has dependent Exists.choose)
+  conv at spec => lhs; rw [hz1]
+  -- Now replace z.property.choose with T.toFun x (T.adjoint.toFun z ≡ z.property.choose)
+  have hzc : z.property.choose = T.toFun x := hz2
+  rw [hzc] at spec
+  exact spec.symm
 
 /-- Every self-adjoint operator is closed.
 

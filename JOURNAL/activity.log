@@ -6,3 +6,30 @@
 [14:41:52] code | adjoint | toFun := { toFun := fun y => y.property.choose, map_add' := sorry, map_smul' := sorry } -- T*y = Classical.choose of the witness z s.t. inner(y,Tx) = inner(z,x). Definition is RIGHT, linearity proofs need dense extensionality lemma.
 [14:41:52] insight | adjoint | Key blocker for linearity: need a lemma 'if inner(z,x) = inner(w,x) for all x in dense D(T), then z=w'. This is inner_eq_zero_of_forall_dual + density. Mathlib has inner_eq_zero_iff but not the dense-subset version. Should prove as a helper lemma next session.
 [14:42:30] session_end | 002 | Defined adjoint.toFun via Classical.choose (correct construction). Linearity sorry'd — needs dense extensionality helper lemma. 323 open sorry's, 3 proved total. Next: prove eq_of_inner_eq_on_dense helper, then complete adjoint linearity.
+[14:48:01] session_start | 002 | Testing live dashboard emit after worker v2 deploy
+[14:50:16] session_start | 002 | Proving adjoint.toFun — the keystone that unlocks spectral theory
+[14:50:16] strategy | adjoint | Define T*y via Classical.choose on existential from adjointDomain. Linearity needs dense extensionality helper.
+[14:50:16] code | adjoint | toFun := { toFun := fun y => y.property.choose, ... } -- T*y = unique z s.t. inner(y,Tx) = inner(z,x) for all x in D(T)
+[14:50:16] insight | adjoint | Key blocker: need dense inner product extensionality — if inner(z,x) = inner(w,x) for all x in dense D(T), then z=w. Not in Mathlib. Proof: inner(z-w,x)=0 on dense set implies z-w in (dense)^perp = {0}.
+[14:50:16] build | clean | 35 files, 0 errors, 323 open sorrys. Full skeleton compiles.
+[14:56:03] session_start | 003 | Resuming: fix dashboard endpoints, then prove dense extensionality helper → adjoint linearity → IsSelfAdjoint.isSymmetric → spectrum_real
+[14:56:41] strategy | eq_of_inner_eq_on_dense | Plan: prove helper lemma — if inner(z,x)=inner(w,x) for all x in dense submodule D, then z=w. Proof chain: inner(z-w,x)=0 for x in D → inner(z-w,x)=0 for all x by density+continuity → z-w=0 by inner product nondegeneracy.
+[16:13:41] insight | dashboard | Dashboard fixed: merged /api/event and /api/events endpoints into existing worker. Graph view preserved. Deploy via make deploy (Cloudflare Global API Key from 1Password, thisness.us zone account).
+[16:14:05] insight | eq_of_inner_eq_on_dense | Mathlib ALREADY HAS IT! Dense.eq_of_inner_left in Analysis.InnerProductSpace.Continuous: if inner(x,v) = inner(y,v) for all v in dense S, then x = y. No custom helper needed.
+[16:15:53] attempt | adjoint_linearity | Attempt 1: using Mathlib's Dense.eq_of_inner_left to prove map_add' and map_smul' for adjoint operator. The key: if inner(z,x) = inner(w,x) for all x in dense D(T), then z=w.
+[16:19:00] proved | adjoint_linearity | map_add' and map_smul' for T* proved\! Used Dense.eq_of_inner_left from Mathlib — no custom helper needed. Key: exact hab.symm handles defeq where rw fails (↑(a+b) vs ↑a+↑b).
+[16:19:01] code | adjoint_linearity | map_add' := by
+  intro a b
+  apply T.domain_dense.eq_of_inner_left ℂ
+  intro v hv
+  have hab := (a + b).property.choose_spec (⟨v, hv⟩ : T.domain)
+  have ha := a.property.choose_spec (⟨v, hv⟩ : T.domain)
+  have hb := b.property.choose_spec (⟨v, hv⟩ : T.domain)
+  rw [inner_add_left, ← ha, ← hb, ← inner_add_left]
+  exact hab.symm
+[16:19:08] strategy | IsSelfAdjoint.isSymmetric | Now that adjoint linearity is proved, attack IsSelfAdjoint.isSymmetric. T=T* means graph(T)=graph(T*). For x,y in D(T): inner(Tx,y) = inner(T*x,y) (since Tx=T*x) = inner(x,Ty) (by adjoint definition, since y in D(T) subset D(T*)).
+[16:22:33] proved | IsSelfAdjoint.isSymmetric | Proved! Key technique: conv at spec => lhs; rw [hz1] to avoid dependent rewrite on Exists.choose. Then hzc : z.property.choose = T.toFun x works by defeq (T.adjoint.toFun z ≡ z.property.choose).
+[16:22:35] insight | dependent_rewrite | Lean4 gotcha: rw on terms containing Exists.choose fails when the existential proof depends on the rewritten variable. Fix: use conv to target only the non-dependent side, or use exact (which handles defeq).
+[16:25:23] strategy | spectrum_real | Plan: prove key estimate |Im(z)|·‖x‖ ≤ ‖(T-z)x‖ via Cauchy-Schwarz. Inner((T-z)x, x) = inner(Tx,x) - conj(z)·‖x‖². Since inner(Tx,x) is real by symmetry, Im of this = Im(z)·‖x‖². Then |inner| ≥ |Im| gives the bound.
+[16:26:57] attempt | spectrum_real | Attempt 1: Cauchy-Schwarz approach. Step 1: inner((T-z)x, x) = inner(Tx,x) - conj(z)*inner(x,x). Step 2: inner(Tx,x) real by symmetry. Step 3: |Im(z)|*‖x‖² ≤ ‖inner((T-z)x,x)‖ ≤ ‖(T-z)x‖*‖x‖.
+[16:27:09] session_end | 003 | Proved 3 sorry's: adjoint map_add', adjoint map_smul' (Dense.eq_of_inner_left from Mathlib), IsSelfAdjoint.isSymmetric (conv trick for dependent Exists.choose rewrite). Fixed dashboard endpoints. Next: spectrum_real via Cauchy-Schwarz estimate.

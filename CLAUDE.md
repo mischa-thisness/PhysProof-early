@@ -78,7 +78,21 @@ lake env lean --run Mathlib/Tactic/Find.lean  # or use LeanSearch web tool
 
 # Run all tests
 lake build PhysProof.Test
+
+# Deploy dashboard to physproof.thisness.us (requires 1Password auth)
+make deploy
 ```
+
+### Dashboard
+
+Live at **https://physproof.thisness.us/** — 3 views: graph (`/`), table (`/table`), live feed (`/live`).
+
+- **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)
+- **Deploy**: `make deploy` — uses Cloudflare API via 1Password (NOT `wrangler deploy`)
+- **Data sync**: `make end` auto-pushes sorry-db + session data; `scripts/emit.sh` pushes live events
+- **Account**: Zone account `0e9177e2217d7e43ef702b28ef906314` (thisness.us), NOT the wrangler OAuth account
+- **KV**: `PHYSPROOF` namespace `3997ceb3dec04d4b87bfbaaa20262a23`
+- **Do NOT use `npx wrangler deploy`** — it targets the wrong Cloudflare account
 
 ## Directory Structure
 
@@ -752,8 +766,9 @@ grep -r "IsSelfAdjoint" ~/.elan/toolchains/leanprover-lean4-v4.*/lib/lean4/libra
 
 
 
+
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-12T14:42:51-06:00 -->
+<!-- Last updated: 2026-03-12T16:27:53-06:00 -->
 
 ## Current Project State
 
@@ -765,9 +780,9 @@ warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:195:8: declarat
 Build completed successfully (8167 jobs).
 
 ### Sorry Stats
-- Open: 323
-- Done: 0
-- Ready: 323
+- Open: 322
+- Done: 1
+- Ready: 322
 - Blocked: 0
 - Stuck: 0
 
@@ -775,7 +790,7 @@ Build completed successfully (8167 jobs).
 3baaa57 session 001: bootstrap skeleton (35 files, 322 sorry), prove IsClosed.isClosable + minkowski metric lemmas
 
 ### Sessions Completed
-       2 sessions
+       3 sessions
 
 ### Accumulated Lessons
 Append generalizable insights here after each session.
@@ -794,6 +809,10 @@ Claude Code reads this at the start of every session via the session briefing.
 - No unbounded operator library — our `UnboundedOperator` structure fills this gap
 - `FiberBundle` API is designed for type families `E : B → Type*`, not simple `P → M` projections — principal bundles need a standalone structure
 - No `LieGroup` with the old simple `[LieGroup G]` syntax — current API requires model-with-corners parameters
+- `Dense.eq_of_inner_left` in `Analysis.InnerProductSpace.Continuous` — key for adjoint linearity proofs
+- `exact` handles defeq where `rw` fails: `↑(a+b)` vs `↑a+↑b`, `T.adjoint.toFun z` vs `z.property.choose`
+- Dependent rewrite on `Exists.choose`: use `conv at spec => lhs; rw [...]` to target only the non-dependent side
+- Dashboard deploy: `make deploy` (Cloudflare Global API Key, thisness.us zone). NOT `npx wrangler deploy` (wrong account)
 <!-- Example:
 - Inner product convention: Mathlib is linear in first argument, physics convention 
   is linear in second. We use Mathlib's convention in code, physics in comments.

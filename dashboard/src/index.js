@@ -210,6 +210,69 @@ body {
   background: var(--bg2); border: 1px solid var(--border);
 }
 .nav-link:hover { color: var(--amber); border-color: var(--amber); }
+.nav-link.active { color: var(--amber); border-color: var(--amber); background: #BA751711; }
+.pp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+.pp-header h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
+.pp-subtitle { font-size: 11px; color: #999; margin-top: 4px; }
+.pp-sync { font-size: 9px; color: #666; margin-top: 4px; }
+.pp-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 20px; }
+.pp-stat { background: var(--bg1); border-radius: 6px; padding: 10px 8px; text-align: center; border: 1px solid var(--border); }
+.pp-stat-value { font-size: 22px; font-weight: 700; }
+.pp-stat-label { font-size: 10px; color: #999; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+@media (max-width: 640px) { .pp-stats { grid-template-columns: repeat(3, 1fr); } }
+`;
+
+// Logo SVG (Wheeler U-loop + mass gap turnstile)
+const LOGO_SVG = '<svg viewBox="-2 -2 104 100" width="56" height="54" style="flex-shrink:0;overflow:visible"><path d="M 20 18 V 60 A 30 30 0 0 0 80 60 V 22" fill="none" stroke="#eee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="40" x2="40" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/><line x1="60" y1="40" x2="80" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/><circle cx="20" cy="11" r="10" fill="#eee"/><circle cx="80" cy="11" r="10" fill="none" stroke="#eee" stroke-width="5"/></svg>';
+
+// Alffa text mark
+const ALFFA_SVG = '<svg viewBox="-2 -8 270 72" height="22" style="opacity:0.45"><g fill="none" stroke="#eee" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="39" r="4" fill="#E07A5F" stroke="none"/><circle cx="24" cy="40" r="3.5" fill="#E07A5F" stroke="none"/><circle cx="40" cy="38" r="4.2" fill="#E07A5F" stroke="none"/><g transform="translate(11,0)"><path d="M 80 24 C 74 14, 55 15, 55 30 C 55 44, 68 49, 79 42 C 87 37, 84 27, 80 24" stroke-width="5"/><path d="M 82 14 C 81 26, 79 38, 85 54" stroke-width="5"/><path d="M 101 2 C 98 14, 100 34, 104 54" stroke-width="5"/><path d="M 134 -2 C 126 -5, 115 3, 118 17 C 120 31, 122 43, 124 56" stroke-width="5"/><path d="M 108 24 C 117 20, 130 21, 138 26" stroke-width="4.5"/><path d="M 166 1 C 158 -3, 147 5, 149 19 C 151 33, 153 44, 155 56" stroke-width="5"/><path d="M 141 26 C 150 22, 162 23, 170 28" stroke-width="4.5"/><path d="M 204 26 C 198 16, 179 17, 178 32 C 177 45, 189 51, 202 44 C 209 40, 207 30, 204 26" stroke-width="5"/><path d="M 206 16 C 205 28, 203 40, 208 55" stroke-width="5"/></g></svg>';
+
+// Shared header builder for Table and Live views (called from JS with data)
+const SHARED_HEADER_JS = `
+function buildHeader(syncTime, buildStatus, activeView) {
+  var navLinks = [
+    { href: '/', label: 'Graph', id: 'graph' },
+    { href: '/table', label: 'Table', id: 'table' },
+    { href: '/live', label: 'Live', id: 'live' },
+  ];
+  var navHtml = navLinks.map(function(n) {
+    return '<a href="' + n.href + '" class="nav-link' + (n.id === activeView ? ' active' : '') + '">' + n.label + '</a>';
+  }).join('');
+  var syncHtml = '';
+  if (syncTime) {
+    var bs = buildStatus || 'unknown';
+    var bsColor = bs === 'clean' ? 'var(--green)' : 'var(--red)';
+    syncHtml = '<span style="color:' + bsColor + '">&bull;</span> Last synced ' + relTime(syncTime) + ' &middot; build: ' + esc(bs);
+  } else {
+    syncHtml = '&#9675; no sync yet';
+  }
+  return '<div class="pp-header">'
+    + '<div style="display:flex;align-items:center;gap:14px">'
+    + '${LOGO_SVG}'
+    + '<div>'
+    + '<h1 style="display:flex;align-items:center;gap:10px">PhysProof ${ALFFA_SVG}</h1>'
+    + '<div class="pp-subtitle">Formalizing physics in type theory &mdash; making Wheeler\\u2019s \\u201cit from bit\\u201d formally tractable</div>'
+    + '<div class="pp-sync">' + syncHtml + '</div>'
+    + '</div>'
+    + '</div>'
+    + '<div style="display:flex;gap:6px">' + navHtml + '</div>'
+    + '</div>';
+}
+function buildStats(stats) {
+  var s = stats || {};
+  var items = [
+    { label: "Modules", value: s.modules || 0, color: "#aaa" },
+    { label: "Sorry\\'s", value: s.total || 0, color: "#E24B4A" },
+    { label: "Proven", value: s.done || 0, color: "#1D9E75" },
+    { label: "Ready", value: s.ready || 0, color: "#BA7517" },
+    { label: "Blocked", value: s.blocked || 0, color: "#5F5E5A" },
+    { label: "Milestones", value: s.milestones || 0, color: "#993556" },
+  ];
+  return '<div class="pp-stats">' + items.map(function(i) {
+    return '<div class="pp-stat"><div class="pp-stat-value" style="color:'+i.color+'">'+i.value+'</div><div class="pp-stat-label">'+i.label+'</div></div>';
+  }).join('') + '</div>';
+}
 `;
 
 // ============================================================
@@ -226,33 +289,6 @@ const TABLE_HTML = `<!DOCTYPE html>
   ${SHARED_CSS}
 
   body { padding: 24px; max-width: 960px; margin: 0 auto; }
-  h1 { font-size: 20px; font-weight: 700; color: #eee; letter-spacing: -0.02em; }
-  .subtitle { font-size: 10px; color: var(--text3); margin-top: 2px; }
-  .sync-badge {
-    font-size: 9px; padding: 3px 8px; border-radius: 4px;
-    background: var(--bg1); border: 1px solid var(--border); color: var(--text3);
-  }
-  .sync-badge.live { border-color: #1D9E7544; color: var(--green); }
-  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-
-  .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 20px; }
-  .stat {
-    background: var(--bg1); border-radius: 6px; padding: 12px 8px;
-    text-align: center; border: 1px solid var(--border);
-  }
-  .stat-value { font-size: 24px; font-weight: 700; }
-  .stat-label { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 3px; }
-
-  .phases { display: flex; gap: 3px; margin-bottom: 20px; }
-  .phase { flex: 1; }
-  .phase-label { font-size: 9px; font-weight: 600; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
-  .phase-bar { height: 24px; background: var(--bg1); border-radius: 4px; overflow: hidden; position: relative; }
-  .phase-fill { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
-  .phase-pct {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    font-size: 10px; font-weight: 600;
-  }
-  .phase-sub { font-size: 9px; color: var(--text3); margin-top: 2px; }
 
   .chart-container { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); padding: 16px; margin-bottom: 20px; }
   .chart-title { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
@@ -314,6 +350,7 @@ const TABLE_HTML = `<!DOCTYPE html>
 
 <script>
 ${SHARED_JS}
+${SHARED_HEADER_JS}
 
 var currentFilter = 'all';
 
@@ -327,15 +364,6 @@ function render(data) {
   var sorrys = db.sorrys || [];
   var buildStatus = (state && state.build_status) || 'unknown';
 
-  // Phase breakdown
-  var phaseStats = {};
-  for (var p = 1; p <= 5; p++) phaseStats[p] = { total: 0, done: 0 };
-  sorrys.forEach(function(s) {
-    var p = getPhase(s.file);
-    phaseStats[p].total += s.sorry || 1;
-    if (s.status === 'done') phaseStats[p].done += s.sorry || 1;
-  });
-
   // Filtered sorrys
   var filtered = sorrys.filter(function(s) {
     if (currentFilter === 'all') return s.status !== 'done';
@@ -347,45 +375,8 @@ function render(data) {
   var app = document.getElementById('app');
   app.className = '';
   app.innerHTML =
-    '<div class="header">'
-    + '<div style="display:flex;align-items:center;gap:12px">'
-    + '<div>'
-    + '<h1>PhysProof</h1>'
-    + '<div class="subtitle">Lean4 proof system for the Yang-Mills mass gap &middot; ' + sorrys.length + ' modules tracked</div>'
-    + '</div>'
-    + '</div>'
-    + '<div style="display:flex;gap:6px;align-items:center">'
-    + '<a href="/" class="nav-link">Graph</a>'
-    + '<a href="/live" class="nav-link">Live</a>'
-    + '<span class="sync-badge ' + (lastSync ? 'live' : '') + '">'
-    + (lastSync ? '&bull; synced ' + relTime(lastSync) : '&cir; no sync yet')
-    + '</span>'
-    + '</div>'
-    + '</div>'
-
-    + '<div class="stats">'
-    + '<div class="stat"><div class="stat-value" style="color:var(--text)">' + (stats.total || 0) + '</div><div class="stat-label">Open</div></div>'
-    + '<div class="stat"><div class="stat-value" style="color:var(--green)">' + (stats.done || 0) + '</div><div class="stat-label">Proven</div></div>'
-    + '<div class="stat"><div class="stat-value" style="color:var(--amber)">' + (stats.ready || 0) + '</div><div class="stat-label">Ready</div></div>'
-    + '<div class="stat"><div class="stat-value" style="color:var(--gray)">' + (stats.blocked || 0) + '</div><div class="stat-label">Blocked</div></div>'
-    + '<div class="stat"><div class="stat-value" style="color:var(--red)">' + (stats.stuck || 0) + '</div><div class="stat-label">Stuck</div></div>'
-    + '<div class="stat"><div class="stat-value" style="color:' + (buildStatus === 'clean' ? 'var(--green)' : 'var(--red)') + '">' + (buildStatus === 'clean' ? '&check;' : '&cross;') + '</div><div class="stat-label">Build</div></div>'
-    + '</div>'
-
-    + '<div class="phases">'
-    + [1,2,3,4,5].map(function(p) {
-        var ps = phaseStats[p];
-        var pct = ps.total > 0 ? Math.round((ps.done / ps.total) * 100) : 0;
-        return '<div class="phase">'
-          + '<div class="phase-label" style="color:' + PHASE_COLORS[p] + '">' + PHASE_NAMES[p] + '</div>'
-          + '<div class="phase-bar">'
-          + '<div class="phase-fill" style="width:' + pct + '%;background:' + PHASE_COLORS[p] + '"></div>'
-          + '<span class="phase-pct" style="color:' + (pct > 50 ? '#fff' : '#666') + '">' + pct + '%</span>'
-          + '</div>'
-          + '<div class="phase-sub">' + ps.done + '/' + ps.total + '</div>'
-          + '</div>';
-      }).join('')
-    + '</div>'
+    buildHeader(lastSync, buildStatus, 'table')
+    + buildStats({ modules: sorrys.length, total: stats.total || 0, done: stats.done || 0, ready: stats.ready || 0, blocked: stats.blocked || 0, milestones: 8 })
 
     + (chartData.length > 1 ? renderChart(chartData) : '')
 
@@ -509,13 +500,6 @@ const GRAPH_HTML = `<!DOCTYPE html>
   .stat-value { font-size: 22px; font-weight: 700; }
   .stat-label { font-size: 10px; color: #999; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
 
-  .phases { display: flex; gap: 2px; margin-bottom: 24px; }
-  .phase { flex: 1; }
-  .phase-label { font-size: 10px; font-weight: 600; margin-bottom: 3px; letter-spacing: 0.05em; text-transform: uppercase; }
-  .phase-bar { height: 28px; background: var(--bg2); border-radius: 4px; overflow: hidden; position: relative; }
-  .phase-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
-  .phase-pct { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 11px; font-weight: 600; }
-  .phase-sub { font-size: 10px; color: #999; margin-top: 2px; }
 
   .main-3col { display: grid; grid-template-columns: 1fr 320px; gap: 12px; }
   .right-sidebar { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 220px); }
@@ -532,7 +516,7 @@ const GRAPH_HTML = `<!DOCTYPE html>
   .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; font-size: 11px; }
   .detail-grid .k { color: var(--text3); }
   .detail-grid .v { color: #aaa; }
-  .detail-file { font-size: 10px; color: #444; margin-bottom: 10px; }
+  .detail-file { font-size: 10px; color: #444; margin-bottom: 10px; word-break: break-all; }
   .dep-title { font-size: 10px; font-weight: 600; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
   .dep-item { font-size: 11px; color: var(--text2); display: flex; align-items: center; gap: 4px; margin-bottom: 2px; }
   .millennium-box { margin-top: 12px; padding: 10px; border-radius: 6px; background: #99355611; border: 1px solid #99355633; font-size: 11px; color: #993556; line-height: 1.5; }
@@ -569,14 +553,14 @@ const GRAPH_HTML = `<!DOCTYPE html>
 <div class="header">
   <div style="display:flex;align-items:center;gap:14px">
     <svg viewBox="-2 -2 104 100" width="56" height="54" style="flex-shrink:0;overflow:visible">
-      <path d="M 20 18 V 60 A 30 30 0 0 0 80 60 V 18" fill="none" stroke="#eee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 20 18 V 60 A 30 30 0 0 0 80 60 V 22" fill="none" stroke="#eee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
       <line x1="20" y1="40" x2="40" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/>
       <line x1="60" y1="40" x2="80" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="20" cy="11" r="8" fill="#eee"/>
-      <circle cx="80" cy="11" r="8" fill="none" stroke="#eee" stroke-width="5"/>
+      <circle cx="20" cy="11" r="10" fill="#eee"/>
+      <circle cx="80" cy="11" r="10" fill="none" stroke="#eee" stroke-width="5"/>
     </svg>
     <div>
-      <h1 style="display:flex;align-items:center;gap:10px">PhysProof <svg viewBox="0 0 250 62" height="22" style="opacity:0.45"><g fill="none" stroke="#eee" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="39" r="4" fill="#E07A5F" stroke="none"/><circle cx="24" cy="40" r="3.5" fill="#E07A5F" stroke="none"/><circle cx="40" cy="38" r="4.2" fill="#E07A5F" stroke="none"/><path d="M 80 24 C 74 14, 55 15, 55 30 C 55 44, 68 49, 79 42 C 87 37, 84 27, 80 24" stroke-width="5"/><path d="M 82 14 C 81 26, 79 38, 85 54" stroke-width="5"/><path d="M 101 2 C 98 14, 100 34, 104 54" stroke-width="5"/><path d="M 134 -2 C 126 -5, 115 3, 118 17 C 120 31, 122 43, 124 56" stroke-width="5"/><path d="M 108 24 C 117 20, 130 21, 138 26" stroke-width="4.5"/><path d="M 166 1 C 158 -3, 147 5, 149 19 C 151 33, 153 44, 155 56" stroke-width="5"/><path d="M 141 26 C 150 22, 162 23, 170 28" stroke-width="4.5"/><path d="M 204 26 C 198 16, 179 17, 178 32 C 177 45, 189 51, 202 44 C 209 40, 207 30, 204 26" stroke-width="5"/><path d="M 206 16 C 205 28, 203 40, 208 55" stroke-width="5"/></g></svg></h1>
+      <h1 style="display:flex;align-items:center;gap:10px">PhysProof <svg viewBox="-2 -8 270 72" height="22" style="opacity:0.45"><g fill="none" stroke="#eee" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="39" r="4" fill="#E07A5F" stroke="none"/><circle cx="24" cy="40" r="3.5" fill="#E07A5F" stroke="none"/><circle cx="40" cy="38" r="4.2" fill="#E07A5F" stroke="none"/><g transform="translate(11,0)"><path d="M 80 24 C 74 14, 55 15, 55 30 C 55 44, 68 49, 79 42 C 87 37, 84 27, 80 24" stroke-width="5"/><path d="M 82 14 C 81 26, 79 38, 85 54" stroke-width="5"/><path d="M 101 2 C 98 14, 100 34, 104 54" stroke-width="5"/><path d="M 134 -2 C 126 -5, 115 3, 118 17 C 120 31, 122 43, 124 56" stroke-width="5"/><path d="M 108 24 C 117 20, 130 21, 138 26" stroke-width="4.5"/><path d="M 166 1 C 158 -3, 147 5, 149 19 C 151 33, 153 44, 155 56" stroke-width="5"/><path d="M 141 26 C 150 22, 162 23, 170 28" stroke-width="4.5"/><path d="M 204 26 C 198 16, 179 17, 178 32 C 177 45, 189 51, 202 44 C 209 40, 207 30, 204 26" stroke-width="5"/><path d="M 206 16 C 205 28, 203 40, 208 55" stroke-width="5"/></g></svg></h1>
       <div class="subtitle">Formalizing physics in type theory &mdash; making Wheeler&rsquo;s &ldquo;it from bit&rdquo; formally tractable &nbsp;<a href="#" onclick="document.getElementById('claude-md-modal').style.display='flex';return false" style="color:var(--amber);text-decoration:none;font-size:9px;border:1px solid var(--amber);padding:1px 5px;border-radius:3px;opacity:0.7">CLAUDE.md</a></div>
       <div class="last-sync" id="last-sync-info"></div>
     </div>
@@ -588,7 +572,6 @@ const GRAPH_HTML = `<!DOCTYPE html>
 </div>
 
 <div id="stats-row"></div>
-<div id="phase-bar"></div>
 
 <div class="main-3col">
   <div class="graph-wrap">
@@ -849,27 +832,6 @@ function renderStats() {
   }).join("") + '</div>';
 }
 
-function renderPhases() {
-  var phaseStats = {};
-  for (var p = 1; p <= 5; p++) phaseStats[p] = { total: 0, done: 0 };
-  NODES.forEach(function(n) {
-    phaseStats[n.phase].total += n.sorry;
-    if (n.status === "done") phaseStats[n.phase].done += n.sorry;
-  });
-  document.getElementById("phase-bar").innerHTML = '<div class="phases">' + [1,2,3,4,5].map(function(p) {
-    var ps = phaseStats[p];
-    var pct = ps.total > 0 ? Math.round((ps.done / ps.total) * 100) : 0;
-    return '<div class="phase">'
-      + '<div class="phase-label" style="color:'+PHASE_COLORS[p]+'">'+PHASE_NAMES[p]+'</div>'
-      + '<div class="phase-bar">'
-      + '<div class="phase-fill" style="width:'+pct+'%;background:'+PHASE_COLORS[p]+'"></div>'
-      + '<span class="phase-pct" style="color:'+(pct > 50 ? '#fff' : '#888')+'">'+pct+'%</span>'
-      + '</div>'
-      + '<div class="phase-sub">'+ps.done+'/'+ps.total+" sorry's</div>"
-      + '</div>';
-  }).join("") + '</div>';
-}
-
 function renderGraph() {
   var W = 900, colW = 115, rowH = 72, offX = 20, offY = 30;
   var nodeW = 105, nodeH = 42;
@@ -883,14 +845,37 @@ function renderGraph() {
     { p:3, y:430, h:200 }, { p:4, y:635, h:100 }, { p:5, y:740, h:90 },
   ];
 
+  // Compute phase stats for inline progress bars
+  var phaseStats = {};
+  for (var pp = 1; pp <= 5; pp++) phaseStats[pp] = { total: 0, done: 0 };
+  NODES.forEach(function(n) {
+    phaseStats[n.phase].total += n.sorry;
+    if (n.status === "done") phaseStats[n.phase].done += n.sorry;
+  });
+
   var svgH = 870;
   var svg = '<svg viewBox="0 0 '+W+' '+svgH+'" style="background:#0a0a0a;border-radius:8px;border:1px solid #1a1a1a">';
 
   phaseBgs.forEach(function(b) {
-    svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="'+PHASE_COLORS[b.p]+'" opacity="0.07"/>';
-    svg += '<text x="'+(W-6)+'" y="'+(b.y+14)+'" text-anchor="end" font-size="9" fill="'+PHASE_COLORS[b.p]+'" opacity="0.85"'
+    var ps = phaseStats[b.p];
+    var pct = ps.total > 0 ? Math.round((ps.done / ps.total) * 100) : 0;
+    var pctW = ps.total > 0 ? (ps.done / ps.total) * 100 : 0;
+    var phC = PHASE_COLORS[b.p];
+    svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="'+phC+'" opacity="0.07"/>';
+    // Phase title
+    svg += '<text x="6" y="'+(b.y+14)+'" font-size="9" fill="'+phC+'" opacity="0.85"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600" letter-spacing="0.08em">'
       + 'PHASE '+b.p+': '+PHASE_NAMES[b.p].toUpperCase()+'</text>';
+    // Progress bar (right-aligned)
+    var barW = 120, barH = 8, barX = W - barW - 6, barY = b.y + 5;
+    svg += '<rect x="'+barX+'" y="'+barY+'" width="'+barW+'" height="'+barH+'" rx="3" fill="#1a1a1a"/>';
+    if (pctW > 0) {
+      svg += '<rect x="'+barX+'" y="'+barY+'" width="'+(barW * pctW / 100)+'" height="'+barH+'" rx="3" fill="'+phC+'" opacity="0.7"/>';
+    }
+    // Count + percent label
+    svg += '<text x="'+(barX - 4)+'" y="'+(barY + 7)+'" text-anchor="end" font-size="8" fill="'+phC+'" opacity="0.7"'
+      + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="500">'
+      + ps.done+'/'+ps.total+' · '+pct+'%</text>';
   });
 
   EDGES.forEach(function(e) {
@@ -1053,7 +1038,6 @@ function renderCriticalPath() {
 
 function renderAll() {
   renderStats();
-  renderPhases();
   renderGraph();
   renderDetail();
   renderLegend();
@@ -1107,25 +1091,6 @@ ${SHARED_CSS}
 body { overflow-x: hidden; }
 .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
 
-.header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-.logo { font-size: 13px; font-weight: 700; color: #fff; letter-spacing: 0.1em; }
-.logo span { color: var(--purple); }
-.tagline { font-size: 10px; color: var(--text3); margin-top: 4px; }
-.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; animation: pulse 2s infinite; margin-right: 6px; }
-@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
-.sync-info { font-size: 9px; color: var(--text3); text-align: right; }
-
-.stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 20px; }
-.stat { background: var(--bg1); border: 1px solid var(--border); border-radius: 6px; padding: 12px 8px; text-align: center; }
-.stat-val { font-size: 28px; font-weight: 700; line-height: 1; }
-.stat-label { font-size: 8px; color: var(--text3); text-transform: uppercase; letter-spacing: .08em; margin-top: 6px; }
-
-.phases { display: flex; gap: 3px; margin-bottom: 20px; }
-.phase { flex: 1; }
-.phase-name { font-size: 8px; color: var(--text3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
-.phase-track { height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; }
-.phase-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
-.phase-pct { font-size: 9px; color: var(--text3); margin-top: 2px; text-align: center; }
 
 .main { display: grid; grid-template-columns: 1fr 340px; gap: 16px; }
 @media(max-width:800px) { .main { grid-template-columns: 1fr; } }
@@ -1200,6 +1165,7 @@ body { overflow-x: hidden; }
 
 <script>
 ${SHARED_JS}
+${SHARED_HEADER_JS}
 
 var ICONS = {
   attempt:'\\u25b6', error:'\\u2717', insight:'\\u2726', proved:'\\u2713', stuck:'\\u23f8',
@@ -1245,40 +1211,8 @@ function render(data) {
   sorrys.forEach(function(s) { var p = getPhase(s.file); ps[p].total += (s.sorry || 1); if (s.status === 'done') ps[p].done += (s.sorry || 1); });
 
   document.getElementById('app').innerHTML =
-    '<div class="header">'
-    + '<div>'
-    + '<div class="logo">PHYS<span>PROOF</span></div>'
-    + '<div class="tagline">AI-assisted formal proof system for the Yang-Mills mass gap &middot; Lean4</div>'
-    + '</div>'
-    + '<div style="display:flex;gap:6px;align-items:center">'
-    + '<a href="/" class="nav-link">Graph</a>'
-    + '<a href="/table" class="nav-link">Table</a>'
-    + '<div class="sync-info">'
-    + (state && state.synced_at ? '<span class="live-dot"></span>synced ' + relTime(state.synced_at) : '&#9675; awaiting first sync')
-    + (state && state.git_hash ? '<br>' + esc(state.git_hash) : '')
-    + '</div>'
-    + '</div>'
-    + '</div>'
-
-    + '<div class="stats">'
-    + '<div class="stat"><div class="stat-val" style="color:var(--text)">' + (st.total || 0) + '</div><div class="stat-label">Open sorry\'s</div></div>'
-    + '<div class="stat"><div class="stat-val" style="color:var(--green)">' + (st.done || 0) + '</div><div class="stat-label">Proven</div></div>'
-    + '<div class="stat"><div class="stat-val" style="color:var(--amber)">' + (st.ready || 0) + '</div><div class="stat-label">Ready</div></div>'
-    + '<div class="stat"><div class="stat-val" style="color:var(--gray)">' + (st.blocked || 0) + '</div><div class="stat-label">Blocked</div></div>'
-    + '<div class="stat"><div class="stat-val" style="color:var(--red)">' + (st.stuck || 0) + '</div><div class="stat-label">Stuck</div></div>'
-    + '<div class="stat"><div class="stat-val" style="color:' + (state && state.build_status === 'clean' ? 'var(--green)' : 'var(--red)') + '">' + (state && state.build_status === 'clean' ? '&#10003;' : '&#10007;') + '</div><div class="stat-label">Build</div></div>'
-    + '</div>'
-
-    + '<div class="phases">'
-    + [1,2,3,4,5].map(function(p) {
-        var pct = ps[p].total > 0 ? Math.round(ps[p].done / ps[p].total * 100) : 0;
-        return '<div class="phase">'
-          + '<div class="phase-name" style="color:' + PHASE_COLORS[p] + '">' + PHASE_NAMES[p] + '</div>'
-          + '<div class="phase-track"><div class="phase-fill" style="width:' + pct + '%;background:' + PHASE_COLORS[p] + '"></div></div>'
-          + '<div class="phase-pct">' + ps[p].done + '/' + ps[p].total + '</div>'
-          + '</div>';
-      }).join('')
-    + '</div>'
+    buildHeader(state && state.synced_at, state && state.build_status, 'live')
+    + buildStats({ modules: sorrys.length, total: st.total || 0, done: st.done || 0, ready: st.ready || 0, blocked: st.blocked || 0, milestones: 8 })
 
     + '<div class="main">'
     + '<div class="feed">'
