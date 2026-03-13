@@ -16,12 +16,17 @@ Claude Code reads this at the start of every session via the session briefing.
 - `fin_cases` for finite matrix/index computations (Fin 4, etc.) — brute-force but reliable
 - `closure_eq` for closed-set arguments — if you know a set is closed, `hT.closure_eq` rewrites `closure S = S`
 - For `Submodule` proofs: prove `add_mem'`, `zero_mem'`, `smul_mem'` individually using `obtain` to destructure existentials
+- Submodule vs Set membership for `rw`: `hsa.1 : (↑T.domain : Set H) = ↑T.adjointDomain` can't rewrite `x ∈ T.domain`. Use `change x ∈ (T.domain : Set H)` first to expose Set coercion, then `rw`.
+- `RCLike.conj_eq_iff_im` bypasses `starRingEnd ℂ` vs `conj` plumbing: directly gives `conj z = z ↔ im z = 0`
+- Cauchy-Schwarz: `norm_inner_le_norm` (NOT `abs_inner_le_norm`)
 
 ## Proof Strategies That DON'T Work
 
 - `split` directly on `Matrix.of` goals — need `diagonal_apply` first to expose the `if`
 - Proving theorems that depend on sorry'd definitions (e.g., `adjoint.toFun` is sorry → can't prove `IsSelfAdjoint.isSymmetric`). Must prove bottom-up.
 - `▸` rewrite with `congr_arg Prod.fst` on subtype membership — the types don't match up cleanly
+- `simp [Complex.conj_im]` on `(starRingEnd ℂ z).im` — simp applies `inner_conj_symm` first, losing the conj structure. Use `simp only` or manual rewrites.
+- `hsa.1 ▸ u.property` for Submodule membership — `hsa.1` is about Set coercions, `u.property` is Submodule-level. Use `change` first.
 
 ## Mathlib Gaps Discovered
 

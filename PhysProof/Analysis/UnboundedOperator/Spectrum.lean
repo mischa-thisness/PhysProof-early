@@ -111,6 +111,40 @@ theorem spectrum_eq_union :
   -- STRATEGY: Case analysis on whether (T - zI) is injective and whether
   --   its range is dense. The resolvent set requires bijectivity + bounded inverse.
 
+/-- For a symmetric operator, ⟨Tx, ↑x⟩ is real: conj(⟨Tx, ↑x⟩) = ⟨Tx, ↑x⟩. -/
+theorem IsSymmetric.inner_apply_self_conj {T : UnboundedOperator H}
+    (hsym : T.IsSymmetric) (x : T.domain) :
+    starRingEnd ℂ (@inner ℂ H _ (T.toFun x) (↑x)) = @inner ℂ H _ (T.toFun x) (↑x) := by
+  rw [inner_conj_symm]
+  exact (hsym x x).symm
+
+/-- For a symmetric operator, Im(⟨Tx, ↑x⟩) = 0. -/
+theorem IsSymmetric.inner_apply_self_im {T : UnboundedOperator H}
+    (hsym : T.IsSymmetric) (x : T.domain) :
+    (@inner ℂ H _ (T.toFun x) (↑x)).im = 0 :=
+  RCLike.conj_eq_iff_im.mp (hsym.inner_apply_self_conj x)
+
+/-- Key estimate: for symmetric T and any z ∈ ℂ,
+    |Im(z)| · ‖x‖ ≤ ‖(T - z)x‖ for all x ∈ D(T).
+
+This follows from: Im(⟨(T-z)x, x⟩) = -Im(z)·‖x‖² (since ⟨Tx, x⟩ is real),
+Cauchy-Schwarz gives |⟨(T-z)x, x⟩| ≤ ‖(T-z)x‖·‖x‖, and |Im(c)| ≤ |c|. -/
+theorem IsSymmetric.norm_shiftByScalar_le {T : UnboundedOperator H}
+    (hsym : T.IsSymmetric) (z : ℂ) (x : T.domain) :
+    |z.im| * ‖(↑x : H)‖ ≤ ‖T.shiftByScalar z x‖ := by
+  sorry
+  -- SORRY STATUS: Key norm estimate, proof structure verified but Im computation blocked
+  -- DIFFICULTY: Medium (Lean plumbing, not math)
+  -- STRATEGY (verified in session 005):
+  --   1. Expand: ⟨(T-z)x, ↑x⟩ = ⟨Tx, ↑x⟩ - conj(z)·⟨↑x, ↑x⟩ (inner_sub_left + inner_smul_left)
+  --   2. Im step: Im(⟨(T-z)x, ↑x⟩) = -Im(z)·‖x‖² (uses inner_apply_self_im + inner_self_eq_norm_sq)
+  --      BLOCKER: Complex.mul_im gives (conj z).re * ⟨x,x⟩.im + (conj z).im * ⟨x,x⟩.re
+  --      Need: simp [Complex.conj_re, Complex.conj_im, inner_self_im] then inner_self_eq_norm_sq
+  --   3. Cauchy-Schwarz: norm_inner_le_norm gives ‖⟨(T-z)x, ↑x⟩‖ ≤ ‖(T-z)x‖·‖x‖
+  --   4. |Im| ≤ ‖·‖: RCLike.abs_im_le_norm (needs exact_mod_cast for .im vs RCLike.im)
+  --   5. Chain + divide by ‖x‖ (norm_pos_iff + mul_le_mul_right)
+  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.3
+
 /-- **The spectrum of a self-adjoint operator is real.**
 
 If T = T*, then σ(T) ⊆ ℝ (viewed as a subset of ℂ). This is because

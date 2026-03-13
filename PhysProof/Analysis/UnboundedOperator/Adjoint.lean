@@ -16,7 +16,7 @@ essentially self-adjoint operators.
 ## Main definitions
 
 * `PhysProof.UnboundedOperator.adjointDomain` — the domain D(T*) of the adjoint.
-* `PhysProof.UnboundedOperator.adjoint` — the adjoint operator T*.
+* `PhysProof.UnboundedOperator.adjoint` — the adjoint operator T* (requires closability).
 * `PhysProof.UnboundedOperator.IsSymmetric` — T ⊆ T* (symmetric operator).
 * `PhysProof.UnboundedOperator.IsSelfAdjoint` — T = T* (self-adjoint operator).
 * `PhysProof.UnboundedOperator.IsEssSelfAdjoint` — closure of T is self-adjoint.
@@ -24,7 +24,9 @@ essentially self-adjoint operators.
 ## Key results
 
 * `IsSelfAdjoint.isSymmetric` — every self-adjoint operator is symmetric.
+* `IsSelfAdjoint.isClosable` — every self-adjoint operator is closable.
 * `IsSelfAdjoint.isClosed` — every self-adjoint operator is closed.
+* `adjoint_isClosed` — the adjoint of a closable operator is closed.
 * `hellinger_toeplitz` — an everywhere-defined symmetric operator is bounded.
 
 ## Important note
@@ -34,6 +36,9 @@ operators. Symmetric means ⟨Tx, y⟩ = ⟨x, Ty⟩ for x, y ∈ D(T), which is
 equivalent to T ⊆ T*. Self-adjoint means T = T*, which requires D(T) = D(T*).
 Only self-adjoint operators have a spectral decomposition and generate
 unitary groups (Stone's theorem).
+
+The `adjoint` function requires a closability hypothesis because D(T*) is
+dense if and only if T is closable (Reed & Simon Vol I, Theorem VIII.1).
 
 ## References
 
@@ -83,16 +88,23 @@ def adjointDomain : Submodule ℂ H where
 For y ∈ D(T*), T*y is the unique element z ∈ H such that
 ⟨y, Tx⟩ = ⟨z, x⟩ for all x ∈ D(T). The existence of z is guaranteed
 by the definition of D(T*), and uniqueness follows from the density
-of D(T). -/
-def adjoint : UnboundedOperator H where
+of D(T).
+
+**Important:** The adjoint requires a closability hypothesis because D(T*)
+is dense if and only if T is closable (Reed & Simon Vol I, Theorem VIII.1).
+Without closability, D(T*) may fail to be dense, so T* would not be a
+well-defined unbounded operator in our formalization (which requires
+dense domain). -/
+def adjoint (hclosable : T.IsClosable) : UnboundedOperator H where
   domain := T.adjointDomain
   domain_dense := by
     sorry
     -- SORRY STATUS: D(T*) is dense when T is closable
     -- DIFFICULTY: Hard
-    -- STRATEGY: Use the fact that T is densely defined. Note that D(T*)
-    --   is always dense when T is closable, but may not be dense in general.
-    --   For a densely defined operator, D(T*) is dense iff T is closable.
+    -- STRATEGY: Use hclosable. For a densely defined operator,
+    --   D(T*) is dense iff T is closable.
+    --   If y ⊥ D(T*), then (0,y) is in closure(graph(T)) (by the adjoint
+    --   domain characterization), so y = 0 by closability.
     -- REFERENCE: Reed & Simon Vol I, Theorem VIII.1
   toFun :=
     -- For y ∈ D(T*), y.property gives ∃ z, ∀ x ∈ D(T), ⟨y, Tx⟩ = ⟨z, x⟩
@@ -132,9 +144,22 @@ Self-adjointness is strictly stronger than symmetry for unbounded operators.
 It is the correct hypothesis for:
 - The spectral theorem
 - Stone's theorem (generation of unitary groups)
-- Functional calculus -/
+- Functional calculus
+
+**Implementation note:** This definition uses the raw `adjointDomain`
+characterization rather than the `adjoint` function, because `adjoint`
+requires a closability hypothesis. Since self-adjoint implies closed implies
+closable, the closability is a consequence, not a prerequisite. The definition
+states:
+1. Domain equality: D(T) = D(T*) as sets in H
+2. Value agreement: for each x ∈ D(T), the unique z witnessing membership
+   in D(T*) equals Tx. -/
 def IsSelfAdjoint (T : UnboundedOperator H) : Prop :=
-  T.IsExtensionOf T.adjoint ∧ T.adjoint.IsExtensionOf T
+  -- Domain equality: D(T) = D(T*) as sets
+  (T.domain : Set H) = (T.adjointDomain : Set H) ∧
+  -- Value agreement: for x ∈ D(T), the adjoint value equals Tx
+  ∀ (x : T.domain) (hmem : (↑x : H) ∈ T.adjointDomain),
+    (⟨↑x, hmem⟩ : T.adjointDomain).property.choose = T.toFun x
 
 /-- An unbounded operator T is essentially self-adjoint if its closure
 (which exists when T is closable) is self-adjoint.
@@ -152,37 +177,153 @@ def IsEssSelfAdjoint (T : UnboundedOperator H) : Prop :=
     T_bar.IsSelfAdjoint
 
 /-- Every self-adjoint operator is symmetric. This is the easy direction:
-T = T* implies T ⊆ T*. -/
+T = T* implies T ⊆ T*, so ⟨Tx, y⟩ = ⟨x, Ty⟩ for all x, y ∈ D(T). -/
 theorem IsSelfAdjoint.isSymmetric {T : UnboundedOperator H}
     (hsa : T.IsSelfAdjoint) : T.IsSymmetric := by
   intro x y
-  -- hsa.2 : graph(T) ⊆ graph(T*), so x ∈ D(T) implies x ∈ D(T*) with T*x = Tx
-  have hx_in_graph : (↑x, T.toFun x) ∈ (T.graph : Set (H × H)) := ⟨x, rfl⟩
-  obtain ⟨z, hz⟩ := hsa.2 hx_in_graph
-  have hz1 : (↑z : H) = ↑x := congr_arg Prod.fst hz
-  have hz2 : T.adjoint.toFun z = T.toFun x := congr_arg Prod.snd hz
-  -- z ∈ D(T*) gives: ∀ u ∈ D(T), inner(↑z, Tu) = inner(T*z, ↑u)
-  have spec := z.property.choose_spec y
-  -- Rewrite ↑z → ↑x on LHS only (RHS has dependent Exists.choose)
-  conv at spec => lhs; rw [hz1]
-  -- Now replace z.property.choose with T.toFun x (T.adjoint.toFun z ≡ z.property.choose)
-  have hzc : z.property.choose = T.toFun x := hz2
-  rw [hzc] at spec
+  -- x ∈ D(T), so by domain equality x ∈ D(T*) = adjointDomain
+  have hx_mem : (↑x : H) ∈ T.adjointDomain := by
+    have hmem : (↑x : H) ∈ (T.domain : Set H) := x.property
+    rw [hsa.1] at hmem
+    exact hmem
+  -- The adjoint value at x equals Tx
+  have hval := hsa.2 x hx_mem
+  -- The adjoint domain membership gives: ∀ u ∈ D(T), ⟨x, Tu⟩ = ⟨z, u⟩ where z = choose
+  have spec := (⟨↑x, hx_mem⟩ : T.adjointDomain).property.choose_spec y
+  -- z = Tx by hval
+  rw [hval] at spec
   exact spec.symm
+
+/-- The adjoint of any closable densely defined operator is closed.
+
+The graph of T* equals { (y,z) | ∀ x ∈ D(T), ⟨y, Tx⟩ = ⟨z, ↑x⟩ },
+which is an intersection of preimages of {0} under continuous maps,
+hence closed. -/
+theorem adjoint_isClosed (hclosable : T.IsClosable) :
+    (T.adjoint hclosable).IsClosed := by
+  change _root_.IsClosed ((T.adjoint hclosable).graph : Set (H × H))
+  -- graph(T*) = ⋂ x : D(T), { p | ⟨p.1, Tx⟩ = ⟨p.2, ↑x⟩ }
+  suffices h : ((T.adjoint hclosable).graph : Set (H × H)) =
+      ⋂ (x : T.domain), { p : H × H |
+        @inner ℂ H _ p.1 (T.toFun x) = @inner ℂ H _ p.2 (↑x) } by
+    rw [h]
+    apply isClosed_iInter
+    intro x
+    exact isClosed_eq
+      (continuous_fst.inner continuous_const)
+      (continuous_snd.inner continuous_const)
+  -- Prove the set equality
+  ext p
+  simp only [Set.mem_iInter, Set.mem_setOf_eq]
+  constructor
+  · -- Forward: (y, T*y) ∈ graph → inner equation holds for all x
+    rintro ⟨y, hy⟩
+    intro x
+    have h1 : p.1 = ↑y := (congr_arg Prod.fst hy).symm
+    have h2 : p.2 = (T.adjoint hclosable).toFun y := (congr_arg Prod.snd hy).symm
+    rw [h1, h2]
+    exact y.property.choose_spec x
+  · -- Reverse: inner equation for all x → (p.1, p.2) ∈ graph
+    intro h
+    -- p.1 ∈ D(T*), witnessed by p.2
+    have hmem : p.1 ∈ T.adjointDomain := ⟨p.2, h⟩
+    refine ⟨⟨p.1, hmem⟩, ?_⟩
+    -- Need: (p.1, (T.adjoint hclosable).toFun ⟨p.1, hmem⟩) = p
+    -- (T.adjoint hclosable).toFun ⟨p.1, hmem⟩ = hmem.choose by definition
+    -- hmem.choose = p.2 by density (uniqueness of Riesz representative)
+    have key : (⟨p.1, hmem⟩ : T.adjointDomain).property.choose = p.2 := by
+      apply T.domain_dense.eq_of_inner_left ℂ
+      intro v hv
+      have spec := (⟨p.1, hmem⟩ : T.adjointDomain).property.choose_spec
+        (⟨v, hv⟩ : T.domain)
+      exact spec.symm.trans (h ⟨v, hv⟩)
+    exact Prod.ext rfl key
+
+/-- Every self-adjoint operator is closable.
+
+This follows because a self-adjoint operator is closed (proved below),
+and every closed operator is closable. We prove closability directly
+from the self-adjoint characterization to avoid circularity. -/
+theorem IsSelfAdjoint.isClosable {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) : T.IsClosable := by
+  -- If (0, y) ∈ closure(graph(T)), we need y = 0.
+  -- Self-adjoint means D(T) = D(T*) and values agree.
+  -- The graph of T* is always closed (it's an intersection of closed sets).
+  -- Since T = T* (same graph), graph(T) is closed, hence closure = graph.
+  -- Then (0, y) ∈ graph means y = T(0) = 0.
+  -- We prove the graph is closed directly via the adjoint domain
+  -- characterization.
+  intro y hy
+  -- S = ⋂ x, { p | ⟨p.1, Tx⟩ = ⟨p.2, ↑x⟩ } is closed
+  have hS_closed : _root_.IsClosed (⋂ (x : T.domain), { p : H × H |
+      @inner ℂ H _ p.1 (T.toFun x) = @inner ℂ H _ p.2 (↑x) }) :=
+    isClosed_iInter fun x => isClosed_eq
+      (continuous_fst.inner continuous_const) (continuous_snd.inner continuous_const)
+  -- graph(T) ⊆ S (by symmetry from self-adjointness)
+  have hgraph_sub : (T.graph : Set (H × H)) ⊆ ⋂ (x : T.domain), { p : H × H |
+      @inner ℂ H _ p.1 (T.toFun x) = @inner ℂ H _ p.2 (↑x) } := by
+    intro p ⟨u, hu⟩
+    simp only [Set.mem_iInter, Set.mem_setOf_eq]
+    intro x
+    have h1 : p.1 = ↑u := (congr_arg Prod.fst hu).symm
+    have h2 : p.2 = T.toFun u := (congr_arg Prod.snd hu).symm
+    rw [h1, h2]
+    exact (hsa.isSymmetric u x).symm
+  -- closure(graph(T)) ⊆ S, so (0, y) ∈ S
+  have hmem := closure_minimal hgraph_sub hS_closed hy
+  simp only [Set.mem_iInter, Set.mem_setOf_eq] at hmem
+  -- ⟨0, Tx⟩ = ⟨y, ↑x⟩ for all x, i.e. ⟨y, ↑x⟩ = 0. By density, y = 0.
+  apply T.domain_dense.eq_of_inner_left ℂ
+  intro v hv
+  rw [inner_zero_left]
+  have h := hmem ⟨v, hv⟩
+  rw [inner_zero_left] at h
+  exact h.symm
 
 /-- Every self-adjoint operator is closed.
 
-Proof sketch: T* is always closed (its graph is the orthogonal complement
-of a related set), and T = T* implies T is closed. -/
+A self-adjoint operator satisfies T = T*. The graph of T* is always
+closed (it is an intersection of preimages of {0} under continuous maps).
+Since T = T* means graph(T) = graph(T*), T is closed. -/
 theorem IsSelfAdjoint.isClosed {T : UnboundedOperator H}
     (hsa : T.IsSelfAdjoint) : T.IsClosed := by
-  sorry
-  -- SORRY STATUS: Standard result
-  -- DIFFICULTY: Medium
-  -- STRATEGY: The adjoint T* is always a closed operator (the graph of T*
-  --   is the orthogonal complement of J(graph(T)) where J(x,y) = (-y,x)).
-  --   Since T = T*, T is closed.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.1
+  change _root_.IsClosed (T.graph : Set (H × H))
+  -- The graph of T equals the set { (y,z) | ∀ x ∈ D(T), ⟨y, Tx⟩ = ⟨z, x⟩ }
+  -- because T is self-adjoint (D(T) = D(T*) and values agree).
+  -- This set is closed (intersection of closed sets).
+  have hclosable := hsa.isClosable
+  have hset : (T.graph : Set (H × H)) =
+      ((T.adjoint hclosable).graph : Set (H × H)) := by
+    ext p
+    constructor
+    · -- Forward: graph(T) ⊆ graph(T*)
+      rintro ⟨u, hu⟩
+      -- u ∈ D(T), so u ∈ D(T*) by domain equality
+      have hmem : (↑u : H) ∈ T.adjointDomain := by
+        change (↑u : H) ∈ (T.adjointDomain : Set H)
+        rw [← hsa.1]
+        exact u.property
+      refine ⟨⟨↑u, hmem⟩, ?_⟩
+      -- Need: (↑u, T*.toFun ⟨↑u, hmem⟩) = p = (↑u, T.toFun u)
+      -- T*.toFun ⟨↑u, hmem⟩ = choose = T.toFun u by hsa.2
+      rw [← hu]
+      exact Prod.ext rfl (hsa.2 u hmem)
+    · -- Reverse: graph(T*) ⊆ graph(T)
+      rintro ⟨v, hv⟩
+      -- v ∈ D(T*) = adjointDomain, so ↑v ∈ D(T) by domain equality
+      have hmem : (↑v : H) ∈ T.domain := by
+        change (↑v : H) ∈ (T.domain : Set H)
+        rw [hsa.1]
+        exact v.property
+      refine ⟨⟨↑v, hmem⟩, ?_⟩
+      -- Need: (↑v, T.toFun ⟨↑v, hmem⟩) = p = (↑v, T*.toFun v)
+      -- T.toFun ⟨↑v, hmem⟩ = choose = T*.toFun v by hsa.2
+      rw [← hv]
+      have hmem' : (↑(⟨↑v, hmem⟩ : T.domain) : H) ∈ T.adjointDomain := by
+        convert v.property using 1
+      exact Prod.ext rfl (hsa.2 ⟨↑v, hmem⟩ hmem').symm
+  rw [hset]
+  exact adjoint_isClosed T hclosable
 
 /-- **Hellinger-Toeplitz theorem**: An everywhere-defined symmetric operator
 on a Hilbert space is automatically bounded (continuous).
@@ -205,7 +346,9 @@ theorem hellinger_toeplitz (f : H →ₗ[ℂ] H)
 /-- The adjoint of an adjoint contains the original operator when T is
 closable: T ⊆ T** for any closable T. -/
 theorem le_adjoint_adjoint {T : UnboundedOperator H}
-    (hT : T.IsClosable) : T.IsExtensionOf T.adjoint.adjoint := by
+    (hT : T.IsClosable) :
+    T.IsExtensionOf
+      ((T.adjoint hT).adjoint (adjoint_isClosed T hT).isClosable) := by
   sorry
   -- SORRY STATUS: Standard result
   -- DIFFICULTY: Medium
