@@ -1,7 +1,7 @@
-// PhysProof Dashboard — Cloudflare Worker
-// Serves three views and accepts sync from local Claude Code sessions.
+// PhysProof Dashboard — Cloudflare Worker (SPA)
+// Serves a single-page app and accepts sync from local Claude Code sessions.
 //
-// Views:
+// Views (all served by SPA_HTML, routed client-side):
 //   GET  /              → dependency graph (master view)
 //   GET  /table         → sorry database table
 //   GET  /live          → live activity feed
@@ -105,17 +105,25 @@ export default {
           return Response.json({ error: "unauthorized" }, { status: 401, headers: corsHeaders });
         }
         const body = await request.json();
+        // Support bulk: { sessions: [...] } or single: { session_id, ... }
+        const entries = Array.isArray(body.sessions) ? body.sessions : [body];
         const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
-        sessions.push({
-          id: body.session_id || sessions.length + 1,
-          summary: body.summary || "",
-          goal: body.goal || "",
-          result: body.result || "",
-          sorrys_proved: body.sorrys_proved || 0,
-          timestamp: new Date().toISOString(),
-        });
+        for (const item of entries) {
+          const sid = String(item.session_id || item.id || sessions.length + 1);
+          const entry = {
+            id: sid,
+            summary: item.summary || "",
+            goal: item.goal || "",
+            result: item.result || "",
+            markdown: item.markdown || "",
+            sorrys_proved: item.sorrys_proved || 0,
+            timestamp: new Date().toISOString(),
+          };
+          const idx = sessions.findIndex(s => String(s.id) === sid || String(s.session_id) === sid);
+          if (idx >= 0) { sessions[idx] = entry; } else { sessions.push(entry); }
+        }
         await env.PHYSPROOF.put("sessions", JSON.stringify(sessions.slice(-100)));
-        return Response.json({ ok: true }, { headers: corsHeaders });
+        return Response.json({ ok: true, count: entries.length }, { headers: corsHeaders });
       }
 
       if (path === "/api/claude-md") {
@@ -123,18 +131,10 @@ export default {
         return new Response(claudeMd, { headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" } });
       }
 
-      // === Dashboard Views ===
+      // === SPA — serve for all dashboard routes ===
 
-      if (path === "/" || path === "/index.html") {
-        return new Response(GRAPH_HTML, { headers: { "Content-Type": "text/html; charset=utf-8" } });
-      }
-
-      if (path === "/table") {
-        return new Response(TABLE_HTML, { headers: { "Content-Type": "text/html; charset=utf-8" } });
-      }
-
-      if (path === "/live") {
-        return new Response(LIVE_HTML, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+      if (path === "/" || path === "/index.html" || path === "/table" || path === "/live") {
+        return new Response(SPA_HTML, { headers: { "Content-Type": "text/html; charset=utf-8" } });
       }
 
       return new Response("Not found", { status: 404 });
@@ -153,14 +153,338 @@ function defaultState() {
   };
 }
 
+// Logo SVG (Wheeler U-loop + mass gap turnstile)
+const LOGO_SVG = '<svg viewBox="-2 -2 104 100" width="56" height="54" style="flex-shrink:0;overflow:visible"><path d="M 20 18 V 60 A 30 30 0 0 0 80 60 V 22" fill="none" stroke="#eee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="40" x2="40" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/><line x1="60" y1="40" x2="80" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/><circle cx="20" cy="11" r="10" fill="#eee"/><circle cx="80" cy="11" r="10" fill="none" stroke="#eee" stroke-width="5"/></svg>';
+
+// Alffa text mark
+const ALFFA_SVG = '<svg viewBox="-2 -8 270 72" height="22" style="opacity:0.45"><g fill="none" stroke="#eee" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="39" r="4" fill="#E07A5F" stroke="none"/><circle cx="24" cy="40" r="3.5" fill="#E07A5F" stroke="none"/><circle cx="40" cy="38" r="4.2" fill="#E07A5F" stroke="none"/><g transform="translate(11,0)"><path d="M 80 24 C 74 14, 55 15, 55 30 C 55 44, 68 49, 79 42 C 87 37, 84 27, 80 24" stroke-width="5"/><path d="M 82 14 C 81 26, 79 38, 85 54" stroke-width="5"/><path d="M 101 2 C 98 14, 100 34, 104 54" stroke-width="5"/><path d="M 134 -2 C 126 -5, 115 3, 118 17 C 120 31, 122 43, 124 56" stroke-width="5"/><path d="M 108 24 C 117 20, 130 21, 138 26" stroke-width="4.5"/><path d="M 166 1 C 158 -3, 147 5, 149 19 C 151 33, 153 44, 155 56" stroke-width="5"/><path d="M 141 26 C 150 22, 162 23, 170 28" stroke-width="4.5"/><path d="M 204 26 C 198 16, 179 17, 178 32 C 177 45, 189 51, 202 44 C 209 40, 207 30, 204 26" stroke-width="5"/><path d="M 206 16 C 205 28, 203 40, 208 55" stroke-width="5"/></g></svg>';
+
 // ============================================================
-// Shared JS — injected into all three views
+// SPA — Single Page Application
 // ============================================================
 
-const SHARED_JS = `
+const SPA_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 88'><path d='M 20 18 V 60 A 30 30 0 0 0 80 60 V 22' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><line x1='20' y1='40' x2='40' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><line x1='60' y1='40' x2='80' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><circle cx='20' cy='11' r='9' fill='white'/><circle cx='80' cy='11' r='9' fill='none' stroke='white' stroke-width='4'/></svg>">
+<title>PhysProof — Dependency Graph</title>
+<style>
+/* === Shared CSS === */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0d0d0d; --bg1: #111; --bg2: #1a1a1a;
+  --border: #222; --text: #ccc; --text2: #888; --text3: #555;
+  --green: #1D9E75; --amber: #BA7517; --red: #E24B4A;
+  --blue: #185FA5; --purple: #534AB7; --coral: #D85A30;
+  --pink: #993556; --gray: #5F5E5A; --cyan: #06b6d4;
+}
+body {
+  background: var(--bg); color: var(--text);
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  padding: 20px; min-height: 100vh;
+}
+.nav-link {
+  font-size: 10px; color: #999; text-decoration: none;
+  padding: 4px 10px; border-radius: 4px;
+  background: var(--bg2); border: 1px solid var(--border);
+  cursor: pointer;
+}
+.nav-link:hover { color: var(--amber); border-color: var(--amber); }
+.nav-link.active { color: var(--amber); border-color: var(--amber); background: #BA751711; }
+.pp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+.pp-header h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
+.pp-subtitle { font-size: 11px; color: #999; margin-top: 4px; }
+.pp-sync { font-size: 9px; color: #666; margin-top: 4px; }
+.pp-stats { display: flex; gap: 18px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; }
+.pp-stat { display: flex; align-items: baseline; gap: 5px; }
+.pp-stat-value { font-size: 14px; font-weight: 700; }
+.pp-stat-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; }
+.pp-stat-sub { font-size: 10px; color: var(--text3); margin-left: 2px; }
+.pp-stat-sep { color: var(--border); font-size: 12px; user-select: none; opacity: 0.5; }
+.pp-progress { display: flex; align-items: center; gap: 8px; }
+.pp-progress-bar { width: 80px; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.pp-progress-fill { height: 100%; border-radius: 2px; transition: width .3s; }
+.pp-progress-pct { font-size: 10px; color: var(--text2); font-weight: 600; }
+@media (max-width: 640px) { .pp-stats { gap: 12px; } .pp-progress-bar { width: 50px; } }
+
+/* === Logo Tooltip === */
+.logo-wrap { position: relative; cursor: pointer; flex-shrink: 0; }
+@keyframes rainbow-border {
+  0% { border-color: #E24B4A; }
+  16% { border-color: #D85A30; }
+  33% { border-color: #BA7517; }
+  50% { border-color: #1D9E75; }
+  66% { border-color: #185FA5; }
+  83% { border-color: #534AB7; }
+  100% { border-color: #E24B4A; }
+}
+.logo-tooltip {
+  display: none; position: absolute; top: 100%; left: 0; z-index: 1000;
+  margin-top: 10px; width: 520px;
+  background: var(--bg1); border: 3px solid var(--amber); border-radius: 10px;
+  padding: 20px 24px; font-size: 11.5px; line-height: 1.65; color: var(--text);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  animation: rainbow-border 4s linear infinite;
+}
+.logo-tooltip.visible { display: block; }
+.logo-tooltip strong { color: #eee; }
+.logo-tooltip p { margin-bottom: 12px; }
+.logo-tooltip p:last-child { margin-bottom: 0; }
+
+/* === Alffa Video Popup === */
+.alffa-wrap { cursor: pointer; display: inline-flex; }
+.alffa-video-popup {
+  display: none; position: fixed; z-index: 1000;
+  width: 533px; aspect-ratio: 4/3;
+  background: #000; border: 3px solid var(--amber); border-radius: 10px;
+  overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  animation: rainbow-border 4s linear infinite;
+}
+.alffa-video-popup.visible { display: block; }
+#alffa-video-content { width: 100%; height: 100%; }
+#alffa-video-content iframe { width: 100%; height: 100%; border: none; }
+.alffa-video-close {
+  position: absolute; top: 6px; right: 6px; z-index: 1001;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(0,0,0,0.7); border: 2px solid #999; color: #ccc;
+  font-size: 14px; line-height: 22px; text-align: center;
+  cursor: pointer; display: none;
+}
+.alffa-video-popup.pinned .alffa-video-close { display: block; }
+.alffa-video-close:hover { border-color: var(--red); color: var(--red); }
+
+/* === Graph View CSS === */
+.header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
+.subtitle { font-size: 11px; color: #999; margin-top: 4px; }
+.last-sync { font-size: 9px; color: #666; margin-top: 4px; }
+
+.stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 20px; }
+.stat { background: var(--bg1); border-radius: 6px; padding: 10px 8px; text-align: center; border: 1px solid var(--border); }
+.stat-value { font-size: 22px; font-weight: 700; }
+.stat-label { font-size: 10px; color: #999; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+
+.main-3col { display: grid; grid-template-columns: 1fr 360px; gap: 12px; align-items: start; }
+.right-sidebar { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.lessons-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--bg2); padding: 12px; overflow-y: auto; flex: 1; min-height: 0; }
+.panel-title { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.graph-wrap svg { width: 100%; display: block; }
+.detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--bg2); flex-shrink: 0; height: 870px; overflow-y: auto; }
+.detail-panel::-webkit-scrollbar { width: 4px; }
+.detail-panel::-webkit-scrollbar-track { background: transparent; }
+.detail-panel::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+.detail-empty { padding: 16px; color: var(--text3); font-size: 13px; text-align: center; font-style: italic; height: 100%; display: flex; align-items: center; justify-content: center; }
+.detail-content { padding: 16px; }
+.detail-section { margin-bottom: 12px; }
+.detail-section-title { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; padding-bottom: 3px; border-bottom: 1px solid #1a1a1a; }
+.detail-section-body { font-size: 11px; color: #999; line-height: 1.55; }
+.detail-link { display: flex; align-items: center; gap: 6px; font-size: 10px; margin-bottom: 3px; }
+.detail-link a { color: var(--amber); text-decoration: none; line-height: 1.4; }
+.detail-link a:hover { text-decoration: underline; }
+.detail-link-badge { font-size: 8px; padding: 1px 4px; border-radius: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; flex-shrink: 0; }
+.detail-link-badge.paper { background: #1a2a3a; color: #5b9bd5; }
+.detail-link-badge.wiki { background: #1a2a1a; color: #6bbd6b; }
+.detail-link-badge.mathlib { background: #2a1a2a; color: #bb7bdb; }
+.detail-link-badge.lean { background: #2a2a1a; color: #dbbb5b; }
+.detail-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.detail-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.detail-name { font-size: 15px; font-weight: 700; color: #eee; }
+.detail-badge { font-size: 9px; padding: 2px 6px; border-radius: 3px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; font-size: 11px; }
+.detail-grid .k { color: var(--text3); }
+.detail-grid .v { color: #aaa; }
+.detail-file { font-size: 10px; color: #444; margin-bottom: 10px; word-break: break-all; }
+.dep-title { font-size: 10px; font-weight: 600; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+.dep-item { font-size: 11px; color: var(--text2); display: flex; align-items: center; gap: 4px; margin-bottom: 2px; }
+.millennium-box { margin-top: 12px; padding: 10px; border-radius: 6px; background: #99355611; border: 1px solid #99355633; font-size: 11px; color: #993556; line-height: 1.5; }
+
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; margin-bottom: 4px; }
+.legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--text3); }
+.legend-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.legend-ms { width: 12px; height: 7px; border-radius: 2px; border: 1px dashed #99355688; display: inline-block; }
+
+.critical-path { margin-top: 16px; }
+.cp-title { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+.cp-items { display: flex; gap: 2px; align-items: center; flex-wrap: wrap; }
+.cp-node { font-size: 9px; padding: 3px 6px; border-radius: 3px; font-weight: 600; white-space: nowrap; }
+.cp-arrow { color: #333; font-size: 10px; }
+
+.modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:100; align-items:center; justify-content:center; }
+.modal-content { background:#111; border:1px solid #333; border-radius:8px; width:90%; max-width:800px; max-height:85vh; overflow-y:auto; padding:20px; position:relative; }
+.modal-close { position:absolute; top:8px; right:12px; font-size:18px; color:#666; cursor:pointer; background:none; border:none; font-family:inherit; }
+.modal-close:hover { color:#ccc; }
+.modal-body { font-size:11px; color:#bbb; line-height:1.7; white-space:pre-wrap; }
+.modal-body h1,.modal-body h2,.modal-body h3 { color:#eee; margin:12px 0 4px; }
+.modal-body code { color:var(--green); background:#1a1a1a; padding:1px 4px; border-radius:2px; }
+.workflow { margin-top: 20px; padding: 12px; border-radius: 6px; background: var(--bg1); border: 1px solid var(--bg2); font-size: 10px; color: #444; line-height: 1.6; }
+.workflow .wf-label { color: var(--text3); font-weight: 600; }
+
+@media (max-width: 700px) {
+  .main-3col { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* === Table View CSS === */
+.chart-container { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); padding: 16px; margin-bottom: 20px; }
+.chart-title { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+.chart-svg { width: 100%; }
+
+.table-container { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 20px; }
+.table-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+}
+.table-title { font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.05em; }
+.table-filter { display: flex; gap: 4px; }
+.filter-btn {
+  font-size: 9px; padding: 2px 8px; border-radius: 3px;
+  background: var(--bg2); border: 1px solid var(--border); color: var(--text3);
+  cursor: pointer; font-family: inherit;
+}
+.filter-btn.active { border-color: var(--amber); color: var(--amber); background: #BA751711; }
+
+.sorry-row {
+  display: grid; grid-template-columns: 24px 1fr 80px 70px 50px 50px;
+  align-items: center; padding: 8px 16px; border-bottom: 1px solid #1a1a1a11;
+  font-size: 11px; transition: background 0.15s;
+}
+.sorry-row:hover { background: #ffffff04; }
+.sorry-dot { width: 8px; height: 8px; border-radius: 50%; }
+.sorry-name { color: #ddd; font-weight: 500; }
+.sorry-file { color: var(--text3); font-size: 9px; }
+.sorry-diff { font-size: 9px; color: var(--text3); }
+.sorry-status { font-size: 9px; padding: 2px 6px; border-radius: 3px; text-align: center; font-weight: 600; }
+.sorry-count { font-size: 10px; color: var(--text3); text-align: right; }
+.sorry-blocks { font-size: 10px; color: var(--text3); text-align: right; }
+
+.sessions { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); padding: 16px; margin-bottom: 20px; }
+.session-entry { padding: 8px 0; border-bottom: 1px solid #1a1a1a; font-size: 11px; }
+.session-entry:last-child { border: none; }
+.session-id { color: var(--purple); font-weight: 600; }
+.session-time { color: var(--text3); font-size: 9px; }
+
+.table-workflow {
+  padding: 12px 16px; border-radius: 6px;
+  background: var(--bg1); border: 1px solid var(--border);
+  font-size: 10px; color: var(--text3); line-height: 1.7;
+}
+.table-workflow code { color: var(--green); }
+.loading { text-align: center; padding: 60px; color: var(--text3); }
+.error { text-align: center; padding: 60px; color: var(--red); }
+
+@media (max-width: 640px) {
+  .sorry-row { grid-template-columns: 20px 1fr 60px 50px; }
+  .sorry-file, .sorry-count, .sorry-blocks { display: none; }
+}
+
+/* === Live View CSS === */
+.live-container { width: 100%; }
+
+.main { display: grid; grid-template-columns: 280px 1fr; gap: 16px; height: calc(100vh - 60px); }
+@media(max-width:800px) { .main { grid-template-columns: 1fr; } .journal-panel { display: none; } }
+
+.journal-panel { display: flex; flex-direction: column; gap: 0; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; }
+.journal-panel::-webkit-scrollbar { width: 4px; }
+.journal-panel::-webkit-scrollbar-track { background: transparent; }
+.journal-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.journal-header { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; position: sticky; top: 0; background: var(--bg1); z-index: 1; }
+.journal-entry { border-bottom: 1px solid #ffffff06; transition: background .15s; }
+.journal-entry:last-child { border-bottom: none; }
+.journal-entry-header { padding: 10px 16px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.journal-entry-header:hover { background: #ffffff06; }
+.journal-chevron { font-size: 8px; color: var(--text3); transition: transform .2s; flex-shrink: 0; }
+.journal-entry.open .journal-chevron { transform: rotate(90deg); }
+.journal-id { font-size: 11px; font-weight: 600; color: var(--purple); }
+.journal-goal-short { font-size: 10px; color: var(--text2); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.journal-meta { display: flex; gap: 8px; align-items: center; font-size: 9px; color: var(--text3); flex-shrink: 0; }
+.journal-badge { background: var(--green); color: #000; font-size: 8px; font-weight: 700; padding: 1px 5px; border-radius: 3px; }
+.journal-content { display: none; padding: 0 16px 12px; font-size: 11px; line-height: 1.6; color: var(--text); }
+.journal-entry.open .journal-content { display: block; }
+.journal-content h1,.journal-content h2,.journal-content h3 { color: #eee; margin: 10px 0 4px; }
+.journal-content ul,.journal-content ol { margin: 4px 0 4px 16px; }
+.journal-content li { margin: 2px 0; }
+.journal-content code { background: #1a1a1a; padding: 1px 4px; border-radius: 3px; font-size: 10px; }
+.journal-content pre { background: #1a1a1a; border: 1px solid #333; border-radius: 4px; padding: 8px; overflow-x: auto; font-size: 10px; line-height: 1.4; margin: 6px 0; }
+.journal-empty { padding: 20px 16px; font-size: 10px; color: var(--text3); text-align: center; line-height: 1.6; }
+
+.feed { background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; }
+.feed-header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--bg1); z-index: 1; }
+.feed-title { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; }
+.feed::-webkit-scrollbar { width: 4px; }
+.feed::-webkit-scrollbar-track { background: transparent; }
+.feed::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.event { padding: 10px 16px; border-bottom: 1px solid #ffffff06; transition: background .15s; }
+.event:hover { background: #ffffff03; }
+.event-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.event-icon { width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; }
+.event-type { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.event-target { font-size: 11px; color: var(--text); font-weight: 500; }
+.event-time { font-size: 9px; color: var(--text3); margin-left: auto; white-space: nowrap; }
+.event-message { font-size: 11px; color: var(--text2); line-height: 1.5; padding-left: 26px; }
+.event-code { font-size: 10px; color: var(--cyan); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; margin: 6px 0 0 26px; white-space: pre-wrap; word-break: break-all; max-height: 120px; overflow-y: auto; }
+.event-branch { font-size: 8px; color: var(--text3); padding-left: 26px; margin-top: 2px; }
+
+.ev-attempt .event-icon { background: #185FA520; color: var(--blue); }
+.ev-error .event-icon { background: #E24B4A20; color: var(--red); }
+.ev-insight .event-icon { background: #534AB720; color: var(--purple); }
+.ev-proved .event-icon { background: #1D9E7520; color: var(--green); }
+.ev-stuck .event-icon { background: #BA751720; color: var(--amber); }
+.ev-code .event-icon { background: #06b6d420; color: var(--cyan); }
+.ev-strategy .event-icon { background: #99355620; color: var(--pink); }
+.ev-milestone .event-icon { background: #D85A3020; color: var(--coral); }
+.ev-build .event-icon { background: #55555520; color: var(--text2); }
+.ev-session_start .event-icon { background: #534AB720; color: var(--purple); }
+.ev-session_end .event-icon { background: #1D9E7520; color: var(--green); }
+.ev-note .event-icon { background: #55555520; color: var(--text3); }
+
+.ev-proved { background: #1D9E7508; border-left: 2px solid var(--green); }
+.ev-milestone { background: #D85A3008; border-left: 2px solid var(--coral); }
+.ev-error .event-message { color: #b91c1c; }
+
+.sorry-item { padding: 8px 14px; border-bottom: 1px solid #ffffff04; display: grid; grid-template-columns: 8px 1fr auto; gap: 8px; align-items: center; font-size: 10px; }
+.sorry-meta { color: var(--text3); font-size: 9px; }
+
+.footer { margin-top: 20px; padding: 12px 16px; background: var(--bg1); border: 1px solid var(--border); border-radius: 6px; font-size: 10px; color: var(--text3); line-height: 1.7; }
+.footer code { color: var(--green); }
+
+.empty { padding: 40px; text-align: center; color: var(--text3); font-size: 11px; }
+</style>
+</head>
+<body>
+
+<!-- Static shell: header, stats, modal — never re-rendered on navigation -->
+<div id="header"></div>
+<div id="content"></div>
+
+<div id="claude-md-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-content">
+    <button class="modal-close" onclick="document.getElementById('claude-md-modal').style.display='none'">&times;</button>
+    <div class="modal-body" id="claude-md-body">Loading CLAUDE.md...</div>
+  </div>
+</div>
+
+<div class="alffa-video-popup" id="alffa-video-popup"><button class="alffa-video-close" id="alffa-video-close">&times;</button><div id="alffa-video-content"></div></div>
+
+<div id="journal-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-content">
+    <button class="modal-close" onclick="document.getElementById('journal-modal').style.display='none'">&times;</button>
+    <div id="journal-modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// Shared constants and helpers
+// ============================================================
+
 var STATUS_COLORS = {
   done: "#1D9E75", ready: "#BA7517", open: "#888780",
   blocked: "#5F5E5A", stuck: "#E24B4A", "in-progress": "#185FA5",
+  planned: "#4A4A6A",
 };
 var PHASE_COLORS = { 1: "#1D9E75", 2: "#534AB7", 3: "#D85A30", 4: "#185FA5", 5: "#993556" };
 var PHASE_NAMES = { 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize" };
@@ -184,528 +508,688 @@ function relTime(iso) {
   return Math.floor(h / 24) + "d ago";
 }
 function esc(s) { return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-`;
 
-// ============================================================
-// Shared CSS — common root variables matching graph view palette
-// ============================================================
-
-const SHARED_CSS = `
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-* { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
-  --bg: #0d0d0d; --bg1: #111; --bg2: #1a1a1a;
-  --border: #222; --text: #ccc; --text2: #888; --text3: #555;
-  --green: #1D9E75; --amber: #BA7517; --red: #E24B4A;
-  --blue: #185FA5; --purple: #534AB7; --coral: #D85A30;
-  --pink: #993556; --gray: #5F5E5A; --cyan: #06b6d4;
+function toggleJournal(sid) {
+  var el = document.getElementById('je-' + sid);
+  if (el) el.classList.toggle('open');
 }
-body {
-  background: var(--bg); color: var(--text);
-  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-}
-.nav-link {
-  font-size: 10px; color: #999; text-decoration: none;
-  padding: 4px 10px; border-radius: 4px;
-  background: var(--bg2); border: 1px solid var(--border);
-}
-.nav-link:hover { color: var(--amber); border-color: var(--amber); }
-.nav-link.active { color: var(--amber); border-color: var(--amber); background: #BA751711; }
-.pp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
-.pp-header h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
-.pp-subtitle { font-size: 11px; color: #999; margin-top: 4px; }
-.pp-sync { font-size: 9px; color: #666; margin-top: 4px; }
-.pp-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 20px; }
-.pp-stat { background: var(--bg1); border-radius: 6px; padding: 10px 8px; text-align: center; border: 1px solid var(--border); }
-.pp-stat-value { font-size: 22px; font-weight: 700; }
-.pp-stat-label { font-size: 10px; color: #999; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
-@media (max-width: 640px) { .pp-stats { grid-template-columns: repeat(3, 1fr); } }
-`;
 
-// Logo SVG (Wheeler U-loop + mass gap turnstile)
-const LOGO_SVG = '<svg viewBox="-2 -2 104 100" width="56" height="54" style="flex-shrink:0;overflow:visible"><path d="M 20 18 V 60 A 30 30 0 0 0 80 60 V 22" fill="none" stroke="#eee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="40" x2="40" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/><line x1="60" y1="40" x2="80" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/><circle cx="20" cy="11" r="10" fill="#eee"/><circle cx="80" cy="11" r="10" fill="none" stroke="#eee" stroke-width="5"/></svg>';
-
-// Alffa text mark
-const ALFFA_SVG = '<svg viewBox="-2 -8 270 72" height="22" style="opacity:0.45"><g fill="none" stroke="#eee" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="39" r="4" fill="#E07A5F" stroke="none"/><circle cx="24" cy="40" r="3.5" fill="#E07A5F" stroke="none"/><circle cx="40" cy="38" r="4.2" fill="#E07A5F" stroke="none"/><g transform="translate(11,0)"><path d="M 80 24 C 74 14, 55 15, 55 30 C 55 44, 68 49, 79 42 C 87 37, 84 27, 80 24" stroke-width="5"/><path d="M 82 14 C 81 26, 79 38, 85 54" stroke-width="5"/><path d="M 101 2 C 98 14, 100 34, 104 54" stroke-width="5"/><path d="M 134 -2 C 126 -5, 115 3, 118 17 C 120 31, 122 43, 124 56" stroke-width="5"/><path d="M 108 24 C 117 20, 130 21, 138 26" stroke-width="4.5"/><path d="M 166 1 C 158 -3, 147 5, 149 19 C 151 33, 153 44, 155 56" stroke-width="5"/><path d="M 141 26 C 150 22, 162 23, 170 28" stroke-width="4.5"/><path d="M 204 26 C 198 16, 179 17, 178 32 C 177 45, 189 51, 202 44 C 209 40, 207 30, 204 26" stroke-width="5"/><path d="M 206 16 C 205 28, 203 40, 208 55" stroke-width="5"/></g></svg>';
-
-// Shared header builder for Table and Live views (called from JS with data)
-const SHARED_HEADER_JS = `
-function buildHeader(syncTime, buildStatus, activeView) {
-  var navLinks = [
-    { href: '/', label: 'Graph', id: 'graph' },
-    { href: '/table', label: 'Table', id: 'table' },
-    { href: '/live', label: 'Live', id: 'live' },
-  ];
-  var navHtml = navLinks.map(function(n) {
-    return '<a href="' + n.href + '" class="nav-link' + (n.id === activeView ? ' active' : '') + '">' + n.label + '</a>';
-  }).join('');
-  var syncHtml = '';
-  if (syncTime) {
-    var bs = buildStatus || 'unknown';
-    var bsColor = bs === 'clean' ? 'var(--green)' : 'var(--red)';
-    syncHtml = '<span style="color:' + bsColor + '">&bull;</span> Last synced ' + relTime(syncTime) + ' &middot; build: ' + esc(bs);
+function showSessionModal(idx) {
+  var sessions = (appData && appData.sessions) || [];
+  var s = sessions[idx];
+  if (!s) return;
+  var modal = document.getElementById('journal-modal');
+  var body = document.getElementById('journal-modal-body');
+  if (s.markdown) {
+    body.innerHTML = '<div class="modal-body">' + renderMd(s.markdown) + '</div>';
   } else {
-    syncHtml = '&#9675; no sync yet';
+    var html = '<div style="margin-bottom:16px;display:flex;align-items:center;gap:10px">'
+      + '<span style="font-size:16px;font-weight:700;color:var(--purple)">Session #' + esc(String(s.id || s.session_id || '?')) + '</span>'
+      + (s.sorrys_proved ? '<span class="journal-badge" style="font-size:9px;padding:2px 7px">' + s.sorrys_proved + ' proved</span>' : '')
+      + '<span style="font-size:10px;color:var(--text3);margin-left:auto">' + (s.timestamp ? new Date(s.timestamp).toLocaleString() : '') + '</span>'
+      + '</div>';
+    if (s.goal) {
+      html += '<div style="margin-bottom:12px"><div style="font-size:9px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Goal</div>'
+        + '<div style="font-size:12px;color:var(--text);line-height:1.6">' + esc(s.goal) + '</div></div>';
+    }
+    if (s.summary) {
+      html += '<div style="margin-bottom:12px"><div style="font-size:9px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Summary</div>'
+        + '<div style="font-size:12px;color:var(--text2);line-height:1.6">' + esc(s.summary) + '</div></div>';
+    }
+    body.innerHTML = html;
   }
-  return '<div class="pp-header">'
-    + '<div style="display:flex;align-items:center;gap:14px">'
-    + '${LOGO_SVG}'
-    + '<div>'
-    + '<h1 style="display:flex;align-items:center;gap:10px">PhysProof ${ALFFA_SVG}</h1>'
-    + '<div class="pp-subtitle">Formalizing physics in type theory &mdash; making Wheeler\\u2019s \\u201cit from bit\\u201d formally tractable</div>'
-    + '<div class="pp-sync">' + syncHtml + '</div>'
-    + '</div>'
-    + '</div>'
-    + '<div style="display:flex;gap:6px">' + navHtml + '</div>'
-    + '</div>';
+  modal.style.display = 'flex';
 }
-function buildStats(stats) {
-  var s = stats || {};
-  var items = [
-    { label: "Modules", value: s.modules || 0, color: "#aaa" },
-    { label: "Sorry\\'s", value: s.total || 0, color: "#E24B4A" },
-    { label: "Proven", value: s.done || 0, color: "#1D9E75" },
-    { label: "Ready", value: s.ready || 0, color: "#BA7517" },
-    { label: "Blocked", value: s.blocked || 0, color: "#5F5E5A" },
-    { label: "Milestones", value: s.milestones || 0, color: "#993556" },
-  ];
-  return '<div class="pp-stats">' + items.map(function(i) {
-    return '<div class="pp-stat"><div class="pp-stat-value" style="color:'+i.color+'">'+i.value+'</div><div class="pp-stat-label">'+i.label+'</div></div>';
-  }).join('') + '</div>';
-}
-`;
-
-// ============================================================
-// TABLE VIEW — sorry database table
-// ============================================================
-
-const TABLE_HTML = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhysProof — Sorry Database</title>
-<style>
-  ${SHARED_CSS}
-
-  body { padding: 24px; max-width: 960px; margin: 0 auto; }
-
-  .chart-container { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); padding: 16px; margin-bottom: 20px; }
-  .chart-title { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
-  .chart-svg { width: 100%; }
-
-  .table-container { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 20px; }
-  .table-header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 16px; border-bottom: 1px solid var(--border);
-  }
-  .table-title { font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.05em; }
-  .table-filter { display: flex; gap: 4px; }
-  .filter-btn {
-    font-size: 9px; padding: 2px 8px; border-radius: 3px;
-    background: var(--bg2); border: 1px solid var(--border); color: var(--text3);
-    cursor: pointer; font-family: inherit;
-  }
-  .filter-btn.active { border-color: var(--amber); color: var(--amber); background: #BA751711; }
-
-  .sorry-row {
-    display: grid; grid-template-columns: 24px 1fr 80px 70px 50px 50px;
-    align-items: center; padding: 8px 16px; border-bottom: 1px solid #1a1a1a11;
-    font-size: 11px; transition: background 0.15s;
-  }
-  .sorry-row:hover { background: #ffffff04; }
-  .sorry-dot { width: 8px; height: 8px; border-radius: 50%; }
-  .sorry-name { color: #ddd; font-weight: 500; }
-  .sorry-file { color: var(--text3); font-size: 9px; }
-  .sorry-diff { font-size: 9px; color: var(--text3); }
-  .sorry-status { font-size: 9px; padding: 2px 6px; border-radius: 3px; text-align: center; font-weight: 600; }
-  .sorry-count { font-size: 10px; color: var(--text3); text-align: right; }
-  .sorry-blocks { font-size: 10px; color: var(--text3); text-align: right; }
-
-  .sessions { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); padding: 16px; margin-bottom: 20px; }
-  .session-entry { padding: 8px 0; border-bottom: 1px solid #1a1a1a; font-size: 11px; }
-  .session-entry:last-child { border: none; }
-  .session-id { color: var(--purple); font-weight: 600; }
-  .session-time { color: var(--text3); font-size: 9px; }
-
-  .workflow {
-    padding: 12px 16px; border-radius: 6px;
-    background: var(--bg1); border: 1px solid var(--border);
-    font-size: 10px; color: var(--text3); line-height: 1.7;
-  }
-  .workflow code { color: var(--green); }
-  .loading { text-align: center; padding: 60px; color: var(--text3); }
-  .error { text-align: center; padding: 60px; color: var(--red); }
-
-  @media (max-width: 640px) {
-    .stats { grid-template-columns: repeat(3, 1fr); }
-    .sorry-row { grid-template-columns: 20px 1fr 60px 50px; }
-    .sorry-file, .sorry-count, .sorry-blocks { display: none; }
-  }
-</style>
-</head>
-<body>
-
-<div id="app" class="loading">Loading PhysProof state...</div>
-
-<script>
-${SHARED_JS}
-${SHARED_HEADER_JS}
-
-var currentFilter = 'all';
-
-function render(data) {
-  var state = data.state;
-  var sessions = data.sessions;
-  var history = data.history;
-  var lastSync = data.lastSync;
-  var db = (state && state.sorry_db) || { stats: {}, sorrys: [] };
-  var stats = db.stats || {};
-  var sorrys = db.sorrys || [];
-  var buildStatus = (state && state.build_status) || 'unknown';
-
-  // Filtered sorrys
-  var filtered = sorrys.filter(function(s) {
-    if (currentFilter === 'all') return s.status !== 'done';
-    return s.status === currentFilter;
-  });
-
-  var chartData = (history || []).slice(-40);
-
-  var app = document.getElementById('app');
-  app.className = '';
-  app.innerHTML =
-    buildHeader(lastSync, buildStatus, 'table')
-    + buildStats({ modules: sorrys.length, total: stats.total || 0, done: stats.done || 0, ready: stats.ready || 0, blocked: stats.blocked || 0, milestones: 8 })
-
-    + (chartData.length > 1 ? renderChart(chartData) : '')
-
-    + '<div class="table-container">'
-    + '<div class="table-header">'
-    + '<div class="table-title">Sorry Database (' + filtered.length + ')</div>'
-    + '<div class="table-filter">'
-    + ['all','open','ready','blocked','stuck','done'].map(function(f) {
-        return '<button class="filter-btn ' + (currentFilter === f ? 'active' : '') + '" onclick="setFilter(\\''+f+'\\')">'+f+'</button>';
-      }).join('')
-    + '</div>'
-    + '</div>'
-    + filtered.slice(0, 50).map(function(s) {
-        var sc = STATUS_COLORS[s.status] || '#555';
-        return '<div class="sorry-row">'
-          + '<div class="sorry-dot" style="background:'+sc+'"></div>'
-          + '<div>'
-          + '<div class="sorry-name">'+esc(s.name || 'unknown')+'</div>'
-          + '<div class="sorry-file">'+esc(s.file || '')+'</div>'
-          + '</div>'
-          + '<div class="sorry-status" style="background:'+sc+'22;color:'+sc+'">'+ esc(s.status)+'</div>'
-          + '<div class="sorry-diff">'+esc(s.difficulty || '?')+'</div>'
-          + '<div class="sorry-count">'+(s.attempts || 0)+' att</div>'
-          + '<div class="sorry-blocks">'+((s.blocks || []).length)+'&rarr;</div>'
-          + '</div>';
-      }).join('')
-    + (filtered.length > 50 ? '<div style="padding:8px 16px;font-size:10px;color:#555">...and ' + (filtered.length - 50) + ' more</div>' : '')
-    + '</div>'
-
-    + (sessions && sessions.length > 0 ? '<div class="sessions"><div class="chart-title">Recent Sessions</div>'
-      + sessions.slice(-5).reverse().map(function(s) {
-          return '<div class="session-entry">'
-            + '<span class="session-id">#'+(s.id||'?')+'</span> '
-            + '<span class="session-time">'+relTime(s.timestamp)+'</span>'
-            + (s.sorrys_proved > 0 ? '<span style="color:var(--green);font-size:10px"> +'+s.sorrys_proved+' proven</span>' : '')
-            + '<div style="color:var(--text2);margin-top:2px">'+esc(s.summary || s.goal || '')+'</div>'
-            + '</div>';
-        }).join('')
-      + '</div>' : '')
-
-    + '<div class="workflow">'
-    + '<strong style="color:var(--text2)">WORKFLOW:</strong> '
-    + '<code>make session</code> &rarr; Claude Code reads briefing &rarr; picks top sorry &rarr; '
-    + 'edit / <code>lake build</code> / fix &rarr; '
-    + '<code>update-sorry.py</code> &rarr; journal &rarr; '
-    + '<code>make end</code> &rarr; <code>push-dashboard.sh</code> syncs here'
-    + '</div>';
-}
-
-function renderChart(data) {
-  var W = 880, H = 140, PAD = 40;
-  var plotW = W - PAD * 2, plotH = H - PAD;
-  var maxVal = Math.max.apply(null, data.map(function(d) { return Math.max(d.total || 0, d.done || 0); }).concat([1]));
-
-  function x(i) { return PAD + (i / (data.length - 1)) * plotW; }
-  function y(v) { return H - PAD/2 - (v / maxVal) * plotH; }
-
-  var totalLine = data.map(function(d, i) { return (i === 0 ? 'M' : 'L') + x(i).toFixed(1) + ' ' + y(d.total).toFixed(1); }).join(' ');
-  var doneLine = data.map(function(d, i) { return (i === 0 ? 'M' : 'L') + x(i).toFixed(1) + ' ' + y(d.done).toFixed(1); }).join(' ');
-  var doneArea = doneLine + ' L' + x(data.length-1).toFixed(1) + ' ' + y(0).toFixed(1) + ' L' + x(0).toFixed(1) + ' ' + y(0).toFixed(1) + ' Z';
-
-  return '<div class="chart-container">'
-    + '<div class="chart-title">Progress over time</div>'
-    + '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart-svg">'
-    + '<path d="' + doneArea + '" fill="#1D9E7515"/>'
-    + '<path d="' + totalLine + '" fill="none" stroke="#E24B4A" stroke-width="1.5" opacity="0.6"/>'
-    + '<path d="' + doneLine + '" fill="none" stroke="#1D9E75" stroke-width="1.5"/>'
-    + (data.length > 0
-        ? '<circle cx="' + x(data.length-1).toFixed(1) + '" cy="' + y(data[data.length-1].done).toFixed(1) + '" r="3" fill="#1D9E75"/>'
-        + '<circle cx="' + x(data.length-1).toFixed(1) + '" cy="' + y(data[data.length-1].total).toFixed(1) + '" r="3" fill="#E24B4A"/>'
-        : '')
-    + '<text x="' + (W-PAD) + '" y="15" text-anchor="end" font-size="9" fill="#E24B4A" font-family="JetBrains Mono">open</text>'
-    + '<text x="' + (W-PAD) + '" y="27" text-anchor="end" font-size="9" fill="#1D9E75" font-family="JetBrains Mono">proven</text>'
-    + '</svg>'
-    + '</div>';
-}
-
-function setFilter(f) {
-  currentFilter = f;
-  fetchAndRender();
-}
-
-async function fetchAndRender() {
-  try {
-    var resp = await fetch('/api/state');
-    var data = await resp.json();
-    render(data);
-  } catch (err) {
-    document.getElementById('app').className = 'error';
-    document.getElementById('app').textContent = 'Failed to load: ' + err.message;
-  }
-}
-
-fetchAndRender();
-setInterval(fetchAndRender, 30000);
-</script>
-</body>
-</html>`;
-
-// ============================================================
-// GRAPH VIEW — dependency graph (master view)
-// ============================================================
-
-const GRAPH_HTML = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhysProof — Dependency Graph</title>
-<style>
-  ${SHARED_CSS}
-
-  body { padding: 20px; min-height: 100vh; }
-  .header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
-  h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
-  .subtitle { font-size: 11px; color: #999; margin-top: 4px; }
-  .last-sync { font-size: 9px; color: #666; margin-top: 4px; }
-
-  .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 20px; }
-  .stat { background: var(--bg1); border-radius: 6px; padding: 10px 8px; text-align: center; border: 1px solid var(--border); }
-  .stat-value { font-size: 22px; font-weight: 700; }
-  .stat-label { font-size: 10px; color: #999; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
-
-
-  .main-3col { display: grid; grid-template-columns: 1fr 320px; gap: 12px; }
-  .right-sidebar { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 220px); }
-  .lessons-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--bg2); padding: 12px; overflow-y: auto; flex: 1; min-height: 0; }
-  .panel-title { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-  .graph-wrap svg { width: 100%; display: block; }
-  .detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--bg2); flex-shrink: 0; }
-  .detail-empty { padding: 16px; color: var(--text3); font-size: 13px; text-align: center; font-style: italic; }
-  .detail-content { padding: 16px; }
-  .detail-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-  .detail-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .detail-name { font-size: 15px; font-weight: 700; color: #eee; }
-  .detail-badge { font-size: 9px; padding: 2px 6px; border-radius: 3px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; font-size: 11px; }
-  .detail-grid .k { color: var(--text3); }
-  .detail-grid .v { color: #aaa; }
-  .detail-file { font-size: 10px; color: #444; margin-bottom: 10px; word-break: break-all; }
-  .dep-title { font-size: 10px; font-weight: 600; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
-  .dep-item { font-size: 11px; color: var(--text2); display: flex; align-items: center; gap: 4px; margin-bottom: 2px; }
-  .millennium-box { margin-top: 12px; padding: 10px; border-radius: 6px; background: #99355611; border: 1px solid #99355633; font-size: 11px; color: #993556; line-height: 1.5; }
-
-  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; margin-bottom: 4px; }
-  .legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--text3); }
-  .legend-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-  .legend-ms { width: 12px; height: 7px; border-radius: 2px; border: 1px dashed #99355688; display: inline-block; }
-
-  .critical-path { margin-top: 16px; }
-  .cp-title { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
-  .cp-items { display: flex; gap: 2px; align-items: center; flex-wrap: wrap; }
-  .cp-node { font-size: 9px; padding: 3px 6px; border-radius: 3px; font-weight: 600; white-space: nowrap; }
-  .cp-arrow { color: #333; font-size: 10px; }
-
-  .modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:100; align-items:center; justify-content:center; }
-  .modal-content { background:#111; border:1px solid #333; border-radius:8px; width:90%; max-width:800px; max-height:85vh; overflow-y:auto; padding:20px; position:relative; }
-  .modal-close { position:absolute; top:8px; right:12px; font-size:18px; color:#666; cursor:pointer; background:none; border:none; font-family:inherit; }
-  .modal-close:hover { color:#ccc; }
-  .modal-body { font-size:11px; color:#bbb; line-height:1.7; white-space:pre-wrap; }
-  .modal-body h1,.modal-body h2,.modal-body h3 { color:#eee; margin:12px 0 4px; }
-  .modal-body code { color:var(--green); background:#1a1a1a; padding:1px 4px; border-radius:2px; }
-  .workflow { margin-top: 20px; padding: 12px; border-radius: 6px; background: var(--bg1); border: 1px solid var(--bg2); font-size: 10px; color: #444; line-height: 1.6; }
-  .workflow .wf-label { color: var(--text3); font-weight: 600; }
-
-  @media (max-width: 700px) {
-    .main-3col { grid-template-columns: 1fr; }
-    .stats { grid-template-columns: repeat(3, 1fr); }
-  }
-</style>
-</head>
-<body>
-
-<div class="header">
-  <div style="display:flex;align-items:center;gap:14px">
-    <svg viewBox="-2 -2 104 100" width="56" height="54" style="flex-shrink:0;overflow:visible">
-      <path d="M 20 18 V 60 A 30 30 0 0 0 80 60 V 22" fill="none" stroke="#eee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="20" y1="40" x2="40" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/>
-      <line x1="60" y1="40" x2="80" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/>
-      <circle cx="20" cy="11" r="10" fill="#eee"/>
-      <circle cx="80" cy="11" r="10" fill="none" stroke="#eee" stroke-width="5"/>
-    </svg>
-    <div>
-      <h1 style="display:flex;align-items:center;gap:10px">PhysProof <svg viewBox="-2 -8 270 72" height="22" style="opacity:0.45"><g fill="none" stroke="#eee" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="39" r="4" fill="#E07A5F" stroke="none"/><circle cx="24" cy="40" r="3.5" fill="#E07A5F" stroke="none"/><circle cx="40" cy="38" r="4.2" fill="#E07A5F" stroke="none"/><g transform="translate(11,0)"><path d="M 80 24 C 74 14, 55 15, 55 30 C 55 44, 68 49, 79 42 C 87 37, 84 27, 80 24" stroke-width="5"/><path d="M 82 14 C 81 26, 79 38, 85 54" stroke-width="5"/><path d="M 101 2 C 98 14, 100 34, 104 54" stroke-width="5"/><path d="M 134 -2 C 126 -5, 115 3, 118 17 C 120 31, 122 43, 124 56" stroke-width="5"/><path d="M 108 24 C 117 20, 130 21, 138 26" stroke-width="4.5"/><path d="M 166 1 C 158 -3, 147 5, 149 19 C 151 33, 153 44, 155 56" stroke-width="5"/><path d="M 141 26 C 150 22, 162 23, 170 28" stroke-width="4.5"/><path d="M 204 26 C 198 16, 179 17, 178 32 C 177 45, 189 51, 202 44 C 209 40, 207 30, 204 26" stroke-width="5"/><path d="M 206 16 C 205 28, 203 40, 208 55" stroke-width="5"/></g></svg></h1>
-      <div class="subtitle">Formalizing physics in type theory &mdash; making Wheeler&rsquo;s &ldquo;it from bit&rdquo; formally tractable &nbsp;<a href="#" onclick="document.getElementById('claude-md-modal').style.display='flex';return false" style="color:var(--amber);text-decoration:none;font-size:9px;border:1px solid var(--amber);padding:1px 5px;border-radius:3px;opacity:0.7">CLAUDE.md</a></div>
-      <div class="last-sync" id="last-sync-info"></div>
-    </div>
-  </div>
-  <div style="display:flex;gap:6px">
-    <a href="/table" class="nav-link">Table</a>
-    <a href="/live" class="nav-link">Live</a>
-  </div>
-</div>
-
-<div id="stats-row"></div>
-
-<div class="main-3col">
-  <div class="graph-wrap">
-    <div id="graph-svg"></div>
-    <div id="legend"></div>
-    <div id="critical-path"></div>
-  </div>
-  <div class="right-sidebar">
-    <div class="detail-panel" id="detail-panel">
-      <div class="detail-empty">Click a node to inspect</div>
-    </div>
-    <div class="lessons-panel" id="lessons-panel">
-      <div class="panel-title">Lessons Learned</div>
-      <div id="lessons-content" style="font-size:10px;color:#999;line-height:1.6">Loading...</div>
-    </div>
-  </div>
-</div>
-
-<div class="workflow">
-  <span class="wf-label">WORKFLOW: </span>
-  <span style="color:var(--green)">make session</span> &rarr; Claude Code reads briefing &rarr; picks top sorry &rarr;
-  edit/<span style="color:var(--amber)">lake build</span>/fix loop &rarr;
-  <span style="color:var(--purple)">update-sorry.py</span> &rarr; journal &rarr;
-  <span style="color:var(--coral)">make end</span>
-</div>
-
-<div id="claude-md-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
-  <div class="modal-content">
-    <button class="modal-close" onclick="document.getElementById('claude-md-modal').style.display='none'">&times;</button>
-    <div class="modal-body" id="claude-md-body">Loading CLAUDE.md...</div>
-  </div>
-</div>
-
-<script>
-${SHARED_JS}
 
 var STATUS_ICONS = {
   done: "\\u2713", ready: "\\u25C9", open: "\\u25CB",
   blocked: "\\u23F8", stuck: "\\u2717", "in-progress": "\\u27F3",
+  planned: "\\u25A1",
 };
 
-var DIFF_STARS = {
-  millennium: "\\u2605\\u2605\\u2605\\u2605\\u2605",
-  "very-hard": "\\u2605\\u2605\\u2605\\u2605",
-  hard: "\\u2605\\u2605\\u2605",
-  medium: "\\u2605\\u2605",
-  easy: "\\u2605",
+// ============================================================
+// Global state
+// ============================================================
+
+var appData = null;
+var currentView = 'graph';
+var logoTooltipVisible = false;
+var logoHoverTimer = null;
+var alffaVideoVisible = false;
+var alffaVideoPinned = false;
+var alffaHoverTimer = null;
+var currentFilter = 'all';
+var selectedNode = null;
+var claudeMdLoaded = false;
+
+var VIEW_TITLES = {
+  graph: 'PhysProof \\u2014 Dependency Graph',
+  table: 'PhysProof \\u2014 Sorry Database',
+  live: 'PhysProof \\u2014 Live Activity',
 };
+var VIEW_IDS = { '/': 'graph', '/table': 'table', '/live': 'live' };
+
+// ============================================================
+// Graph data (static node definitions)
+// ============================================================
 
 var NODES = [
-  // Phase 1: Foundations
-  { id:"units", label:"Units & Dimensions", phase:1, status:"open", difficulty:"easy", x:0, y:0, blocks:["ym_action"], blockedBy:[], sorry:2, file:"Foundations/Units.lean" },
-  { id:"unbounded_basic", label:"Unbounded Operators", phase:1, status:"open", difficulty:"hard", x:1, y:0, blocks:["adjoint"], blockedBy:[], sorry:5, file:"Analysis/UnboundedOperator/Basic.lean" },
-  { id:"adjoint", label:"Adjoint & Self-Adjoint", phase:1, status:"open", difficulty:"hard", x:2, y:0, blocks:["spectrum"], blockedBy:["unbounded_basic"], sorry:4, file:"Analysis/UnboundedOperator/Adjoint.lean" },
-  { id:"spectrum", label:"Spectrum", phase:1, status:"open", difficulty:"medium", x:3, y:0, blocks:["spectral_measure"], blockedBy:["adjoint"], sorry:3, file:"Analysis/UnboundedOperator/Spectrum.lean" },
-  { id:"spectral_measure", label:"Spectral Measures", phase:1, status:"open", difficulty:"very-hard", x:4, y:0, blocks:["spectral_thm"], blockedBy:["spectrum"], sorry:4, file:"Analysis/UnboundedOperator/SpectralMeasure.lean" },
-  { id:"spectral_thm", label:"Spectral Theorem", phase:1, status:"blocked", difficulty:"very-hard", x:5, y:0, blocks:["stones_thm","mass_gap_def"], blockedBy:["spectral_measure"], sorry:1, file:"Analysis/UnboundedOperator/SpectralTheorem.lean", milestone:true },
-  { id:"stones_thm", label:"Stone's Theorem", phase:1, status:"blocked", difficulty:"hard", x:6, y:0, blocks:["schrodinger","ovd"], blockedBy:["spectral_thm"], sorry:1, file:"Analysis/UnboundedOperator/StonesTheorem.lean", milestone:true },
-  { id:"schwartz", label:"Schwartz Space", phase:1, status:"open", difficulty:"medium", x:3, y:1.3, blocks:["tempered_dist"], blockedBy:[], sorry:2, file:"Analysis/Distribution/SchwartzSpace.lean" },
-  { id:"tempered_dist", label:"Tempered Distributions", phase:1, status:"open", difficulty:"hard", x:4, y:1.3, blocks:["ovd"], blockedBy:["schwartz"], sorry:3, file:"Analysis/Distribution/TemperedDistribution.lean" },
-  { id:"ovd", label:"Op-Valued Distributions", phase:1, status:"blocked", difficulty:"very-hard", x:5.5, y:1.3, blocks:["wightman"], blockedBy:["stones_thm","tempered_dist"], sorry:2, file:"Analysis/Distribution/OperatorValuedDistribution.lean" },
-  { id:"gaussian", label:"Gaussian Measures", phase:1, status:"open", difficulty:"hard", x:1, y:1.3, blocks:["refl_pos"], blockedBy:[], sorry:2, file:"Analysis/FunctionalIntegral/GaussianMeasure.lean" },
-  { id:"refl_pos", label:"Reflection Positivity", phase:1, status:"blocked", difficulty:"hard", x:2, y:1.3, blocks:["os_axioms"], blockedBy:["gaussian"], sorry:2, file:"Analysis/FunctionalIntegral/ReflectionPositivity.lean" },
+  // Phase 1: Foundations & Analysis
+  { id:"units", label:"Units & Dimensions", phase:1, status:"open", difficulty:"easy", x:0, y:0, blocks:["ym_action","phys_constants"], blockedBy:[], sorry:1, file:"Foundations/Units.lean" },
+  { id:"phys_constants", label:"Physical Constants", phase:1, status:"open", difficulty:"easy", x:0, y:0.6, blocks:[], blockedBy:["units"], sorry:9, file:"Foundations/PhysicalConstants.lean" },
+  { id:"convention", label:"Conventions", phase:1, status:"open", difficulty:"easy", x:0, y:1.2, blocks:[], blockedBy:[], sorry:2, file:"Foundations/Convention.lean" },
+  { id:"unbounded_basic", label:"Unbounded Operators", phase:1, status:"open", difficulty:"hard", x:1, y:0, blocks:["adjoint","semigroup"], blockedBy:[], sorry:1, file:"Analysis/UnboundedOperator/Basic.lean" },
+  { id:"adjoint", label:"Adjoint & Self-Adjoint", phase:1, status:"open", difficulty:"hard", x:2, y:0, blocks:["spectrum"], blockedBy:["unbounded_basic"], sorry:5, file:"Analysis/UnboundedOperator/Adjoint.lean" },
+  { id:"spectrum", label:"Spectrum", phase:1, status:"open", difficulty:"medium", x:3, y:0, blocks:["pvm_bridge"], blockedBy:["adjoint"], sorry:5, file:"Analysis/UnboundedOperator/Spectrum.lean" },
+  { id:"pvm_bridge", label:"PVM Bridge", phase:1, status:"planned", difficulty:"very-hard", x:4, y:0, blocks:["spectral_measure"], blockedBy:["spectrum"], sorry:0, file:"Analysis/SpectralTheory/PVMBridge.lean", milestone:true },
+  { id:"spectral_measure", label:"Spectral Measures", phase:1, status:"open", difficulty:"very-hard", x:5, y:0, blocks:["spectral_thm"], blockedBy:["pvm_bridge"], sorry:7, file:"Analysis/UnboundedOperator/SpectralMeasure.lean" },
+  { id:"spectral_thm", label:"Spectral Theorem", phase:1, status:"open", difficulty:"very-hard", x:6, y:0, blocks:["stones_thm","mass_gap_def"], blockedBy:["spectral_measure"], sorry:2, file:"Analysis/UnboundedOperator/SpectralTheorem.lean", milestone:true },
+  { id:"stones_thm", label:"Stone\u2019s Theorem", phase:1, status:"open", difficulty:"hard", x:7, y:0, blocks:["schrodinger","ovd"], blockedBy:["spectral_thm"], sorry:8, file:"Analysis/UnboundedOperator/StonesTheorem.lean", milestone:true },
+  { id:"semigroup", label:"C\u2080-Semigroups", phase:1, status:"open", difficulty:"hard", x:1, y:0.6, blocks:[], blockedBy:["unbounded_basic"], sorry:11, file:"Analysis/UnboundedOperator/Semigroup.lean" },
+  { id:"schwartz", label:"Schwartz Space", phase:1, status:"planned", difficulty:"medium", x:3, y:1.3, blocks:["tempered_dist"], blockedBy:[], sorry:0, file:"Analysis/Distribution/SchwartzSpace.lean" },
+  { id:"tempered_dist", label:"Tempered Distributions", phase:1, status:"planned", difficulty:"hard", x:4, y:1.3, blocks:["ovd"], blockedBy:["schwartz"], sorry:0, file:"Analysis/Distribution/TemperedDistribution.lean" },
+  { id:"ovd", label:"Op-Valued Distributions", phase:1, status:"planned", difficulty:"very-hard", x:5.5, y:1.3, blocks:["wightman"], blockedBy:["stones_thm","tempered_dist"], sorry:0, file:"Analysis/Distribution/OperatorValuedDistribution.lean" },
+  { id:"gaussian", label:"Gaussian Measures", phase:1, status:"planned", difficulty:"hard", x:1, y:1.3, blocks:["refl_pos"], blockedBy:[], sorry:0, file:"Analysis/FunctionalIntegral/GaussianMeasure.lean" },
+  { id:"refl_pos", label:"Reflection Positivity", phase:1, status:"planned", difficulty:"hard", x:2, y:1.3, blocks:["os_axioms"], blockedBy:["gaussian"], sorry:0, file:"Analysis/FunctionalIntegral/ReflectionPositivity.lean" },
+  { id:"poincare", label:"Poincar\u00e9 Group", phase:1, status:"planned", difficulty:"hard", x:0, y:1.9, blocks:["wightman"], blockedBy:[], sorry:0, file:"Physics/QFT/Axioms/PoincareGroup.lean" },
 
   // Phase 2: Classical Gauge
-  { id:"matrix_lie", label:"Matrix Lie Groups", phase:2, status:"open", difficulty:"medium", x:0, y:3, blocks:["compact_simple"], blockedBy:[], sorry:3, file:"Algebra/LieGroup/MatrixLieGroup.lean" },
-  { id:"compact_simple", label:"Compact Simple Groups", phase:2, status:"open", difficulty:"medium", x:1, y:3, blocks:["principal_bundle","ym_mass_gap"], blockedBy:["matrix_lie"], sorry:2, file:"Algebra/LieGroup/CompactSimple.lean" },
-  { id:"principal_bundle", label:"Principal G-Bundles", phase:2, status:"open", difficulty:"hard", x:2, y:3, blocks:["connection"], blockedBy:["compact_simple"], sorry:5, file:"Geometry/FiberBundle/PrincipalBundle.lean", milestone:true },
-  { id:"connection", label:"Connections", phase:2, status:"blocked", difficulty:"hard", x:3, y:3, blocks:["curvature"], blockedBy:["principal_bundle"], sorry:3, file:"Geometry/FiberBundle/Connection.lean" },
-  { id:"curvature", label:"Curvature 2-Form", phase:2, status:"blocked", difficulty:"medium", x:4, y:3, blocks:["ym_action"], blockedBy:["connection"], sorry:2, file:"Geometry/FiberBundle/Curvature.lean" },
-  { id:"hodge", label:"Hodge Star", phase:2, status:"open", difficulty:"medium", x:3, y:4, blocks:["ym_action"], blockedBy:[], sorry:2, file:"Geometry/Riemannian/HodgeStar.lean" },
-  { id:"ym_action", label:"Yang-Mills Action", phase:2, status:"blocked", difficulty:"hard", x:5, y:3, blocks:["ym_equations"], blockedBy:["curvature","hodge","units"], sorry:2, file:"Physics/Classical/YangMillsClassical.lean", milestone:true },
-  { id:"ym_equations", label:"Yang-Mills Equations", phase:2, status:"blocked", difficulty:"medium", x:6, y:3, blocks:["ym_mass_gap"], blockedBy:["ym_action"], sorry:2, file:"Physics/Classical/YangMillsClassical.lean" },
-  { id:"lagrangian", label:"Lagrangian Mechanics", phase:2, status:"open", difficulty:"hard", x:0, y:4, blocks:["noether"], blockedBy:[], sorry:3, file:"Physics/Classical/Lagrangian.lean" },
-  { id:"noether", label:"Noether's Theorem", phase:2, status:"blocked", difficulty:"medium", x:1, y:4, blocks:[], blockedBy:["lagrangian"], sorry:1, file:"Physics/Classical/Noether.lean" },
+  { id:"matrix_lie", label:"Matrix Lie Groups", phase:2, status:"open", difficulty:"medium", x:0, y:3, blocks:["compact_simple","representations"], blockedBy:[], sorry:20, file:"Algebra/LieGroup/MatrixLieGroup.lean" },
+  { id:"compact_simple", label:"Compact Simple Groups", phase:2, status:"open", difficulty:"medium", x:1, y:3, blocks:["principal_bundle","ym_mass_gap"], blockedBy:["matrix_lie"], sorry:28, file:"Algebra/LieGroup/CompactSimple.lean" },
+  { id:"representations", label:"Representations", phase:2, status:"open", difficulty:"medium", x:1, y:3.6, blocks:[], blockedBy:["matrix_lie"], sorry:24, file:"Algebra/LieGroup/Representations.lean" },
+  { id:"principal_bundle", label:"Principal G-Bundles", phase:2, status:"open", difficulty:"hard", x:2, y:3, blocks:["connection","associated_bundle"], blockedBy:["compact_simple"], sorry:5, file:"Geometry/FiberBundle/PrincipalBundle.lean", milestone:true },
+  { id:"connection", label:"Connections", phase:2, status:"open", difficulty:"hard", x:3, y:3, blocks:["curvature","gauge_transform"], blockedBy:["principal_bundle"], sorry:8, file:"Geometry/FiberBundle/Connection.lean" },
+  { id:"curvature", label:"Curvature 2-Form", phase:2, status:"open", difficulty:"medium", x:4, y:3, blocks:["ym_action"], blockedBy:["connection"], sorry:18, file:"Geometry/FiberBundle/Curvature.lean" },
+  { id:"associated_bundle", label:"Associated Bundle", phase:2, status:"open", difficulty:"medium", x:2, y:3.6, blocks:[], blockedBy:["principal_bundle"], sorry:8, file:"Geometry/FiberBundle/AssociatedBundle.lean" },
+  { id:"gauge_transform", label:"Gauge Transformations", phase:2, status:"open", difficulty:"hard", x:3, y:3.6, blocks:[], blockedBy:["connection"], sorry:16, file:"Geometry/FiberBundle/GaugeTransformation.lean" },
+  { id:"hodge", label:"Hodge Star", phase:2, status:"planned", difficulty:"medium", x:4, y:3.6, blocks:["ym_action"], blockedBy:[], sorry:0, file:"Geometry/Riemannian/HodgeStar.lean" },
+  { id:"ym_action", label:"Yang-Mills Action", phase:2, status:"open", difficulty:"hard", x:5, y:3, blocks:["ym_equations","maxwell"], blockedBy:["curvature","hodge","units"], sorry:7, file:"Physics/Classical/YangMillsClassical.lean", milestone:true },
+  { id:"ym_equations", label:"Yang-Mills Equations", phase:2, status:"open", difficulty:"medium", x:6, y:3, blocks:["ym_mass_gap"], blockedBy:["ym_action"], sorry:0, file:"Physics/Classical/YangMillsClassical.lean" },
+  { id:"lagrangian", label:"Lagrangian Mechanics", phase:2, status:"open", difficulty:"hard", x:0, y:4.2, blocks:["noether","hamiltonian"], blockedBy:[], sorry:3, file:"Physics/Classical/Lagrangian.lean" },
+  { id:"hamiltonian", label:"Hamiltonian Mechanics", phase:2, status:"open", difficulty:"medium", x:0.8, y:4.8, blocks:[], blockedBy:["lagrangian"], sorry:4, file:"Physics/Classical/Hamiltonian.lean" },
+  { id:"noether", label:"Noether\u2019s Theorem", phase:2, status:"open", difficulty:"medium", x:1.6, y:4.2, blocks:[], blockedBy:["lagrangian"], sorry:4, file:"Physics/Classical/Noether.lean" },
+  { id:"maxwell", label:"Maxwell / U(1) Gauge", phase:2, status:"open", difficulty:"medium", x:5, y:4.2, blocks:[], blockedBy:["ym_action"], sorry:7, file:"Physics/Classical/Maxwell.lean" },
 
   // Phase 3: Axiomatic QFT
-  { id:"wightman", label:"Wightman Axioms", phase:3, status:"blocked", difficulty:"very-hard", x:2, y:5.5, blocks:["free_field","mass_gap_def","os_recon","ym_mass_gap"], blockedBy:["ovd"], sorry:7, file:"Physics/QFT/Axioms/WightmanAxioms.lean", milestone:true },
-  { id:"mass_gap_def", label:"Mass Gap Definition", phase:3, status:"blocked", difficulty:"medium", x:3, y:6.5, blocks:["ym_mass_gap"], blockedBy:["spectral_thm","wightman"], sorry:1, file:"Physics/QFT/Axioms/WightmanAxioms.lean" },
-  { id:"os_axioms", label:"OS Axioms", phase:3, status:"blocked", difficulty:"hard", x:0, y:5.5, blocks:["os_recon"], blockedBy:["refl_pos"], sorry:5, file:"Physics/QFT/Axioms/OsterwalderSchrader.lean" },
-  { id:"os_recon", label:"OS Reconstruction", phase:3, status:"blocked", difficulty:"very-hard", x:1, y:6.5, blocks:["continuum"], blockedBy:["os_axioms","wightman"], sorry:1, file:"Physics/QFT/Axioms/Reconstruction.lean", milestone:true },
-  { id:"free_field", label:"Free Scalar Field", phase:3, status:"blocked", difficulty:"hard", x:4, y:5.5, blocks:[], blockedBy:["wightman"], sorry:3, file:"Physics/QFT/FreeField/ScalarField.lean" },
-  { id:"fock", label:"Fock Space", phase:3, status:"open", difficulty:"hard", x:5, y:5.5, blocks:["free_field"], blockedBy:[], sorry:3, file:"Physics/QFT/FreeField/FockSpace.lean" },
-  { id:"schrodinger", label:"Schr\\u00f6dinger Eq.", phase:3, status:"blocked", difficulty:"medium", x:6, y:5.5, blocks:[], blockedBy:["stones_thm"], sorry:1, file:"Physics/Quantum/SchrodingerEquation.lean" },
-  { id:"epstein_glaser", label:"Epstein-Glaser", phase:3, status:"open", difficulty:"very-hard", x:5, y:6.5, blocks:[], blockedBy:[], sorry:2, file:"Physics/QFT/Renormalization/EpsteinGlaser.lean" },
+  { id:"hilbert_qm", label:"Hilbert Space QM", phase:3, status:"open", difficulty:"medium", x:6, y:6.0, blocks:["schrodinger","harmonic_osc"], blockedBy:[], sorry:10, file:"Physics/Quantum/HilbertSpaceQM.lean" },
+  { id:"schrodinger", label:"Schr\u00f6dinger Eq.", phase:3, status:"open", difficulty:"medium", x:7, y:5.5, blocks:[], blockedBy:["stones_thm","hilbert_qm"], sorry:6, file:"Physics/Quantum/SchrodingerEquation.lean" },
+  { id:"harmonic_osc", label:"Harmonic Oscillator", phase:3, status:"open", difficulty:"medium", x:7, y:6.0, blocks:[], blockedBy:["hilbert_qm"], sorry:10, file:"Physics/Quantum/HarmonicOscillator.lean" },
+  { id:"wightman", label:"Wightman Axioms", phase:3, status:"open", difficulty:"very-hard", x:2, y:5.5, blocks:["free_field","mass_gap_def","os_recon","ym_mass_gap"], blockedBy:["ovd","poincare"], sorry:6, file:"Physics/QFT/Axioms/WightmanAxioms.lean", milestone:true },
+  { id:"mass_gap_def", label:"Mass Gap Definition", phase:3, status:"open", difficulty:"medium", x:3, y:6.5, blocks:["ym_mass_gap"], blockedBy:["spectral_thm","wightman"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean" },
+  { id:"os_axioms", label:"OS Axioms", phase:3, status:"open", difficulty:"hard", x:0, y:5.5, blocks:["os_recon"], blockedBy:["refl_pos"], sorry:3, file:"Physics/QFT/Axioms/OsterwalderSchrader.lean" },
+  { id:"os_recon", label:"OS Reconstruction", phase:3, status:"open", difficulty:"very-hard", x:1, y:6.5, blocks:["continuum"], blockedBy:["os_axioms","wightman"], sorry:8, file:"Physics/QFT/Axioms/Reconstruction.lean", milestone:true },
+  { id:"haag_kastler", label:"Haag-Kastler AQFT", phase:3, status:"open", difficulty:"hard", x:0, y:6.5, blocks:[], blockedBy:[], sorry:5, file:"Physics/QFT/Axioms/HaagKastler.lean" },
+  { id:"fock", label:"Fock Space", phase:3, status:"open", difficulty:"hard", x:5, y:5.5, blocks:["free_field"], blockedBy:[], sorry:19, file:"Physics/QFT/FreeField/FockSpace.lean" },
+  { id:"free_field", label:"Free Scalar Field", phase:3, status:"open", difficulty:"hard", x:4, y:5.5, blocks:[], blockedBy:["wightman","fock"], sorry:17, file:"Physics/QFT/FreeField/ScalarField.lean" },
+  { id:"epstein_glaser", label:"Epstein-Glaser", phase:3, status:"planned", difficulty:"very-hard", x:5, y:6.5, blocks:[], blockedBy:[], sorry:0, file:"Physics/QFT/Renormalization/EpsteinGlaser.lean" },
 
-  // Phase 4: Lattice
-  { id:"lattice", label:"Lattice Gauge Theory", phase:4, status:"open", difficulty:"hard", x:0, y:8, blocks:["wilson"], blockedBy:[], sorry:3, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean" },
-  { id:"wilson", label:"Wilson Action", phase:4, status:"blocked", difficulty:"medium", x:1, y:8, blocks:["transfer"], blockedBy:["lattice"], sorry:2, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean" },
-  { id:"transfer", label:"Transfer Matrix", phase:4, status:"blocked", difficulty:"hard", x:2, y:8, blocks:["lattice_gap"], blockedBy:["wilson"], sorry:2, file:"Physics/QFT/Constructive/TransferMatrix.lean" },
-  { id:"lattice_gap", label:"Lattice Mass Gap", phase:4, status:"blocked", difficulty:"hard", x:3, y:8, blocks:["continuum"], blockedBy:["transfer"], sorry:1, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", milestone:true },
-  { id:"continuum", label:"Continuum Limit", phase:4, status:"blocked", difficulty:"very-hard", x:4.5, y:8, blocks:["ym_mass_gap"], blockedBy:["lattice_gap","os_recon"], sorry:1, file:"Physics/QFT/Constructive/ContinuumLimit.lean" },
+  // Phase 4: Lattice & Targets
+  { id:"lattice", label:"Lattice Gauge Theory", phase:4, status:"planned", difficulty:"hard", x:0, y:8, blocks:["wilson"], blockedBy:[], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean" },
+  { id:"wilson", label:"Wilson Action", phase:4, status:"planned", difficulty:"medium", x:1, y:8, blocks:["transfer"], blockedBy:["lattice"], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean" },
+  { id:"transfer", label:"Transfer Matrix", phase:4, status:"planned", difficulty:"hard", x:2, y:8, blocks:["lattice_gap"], blockedBy:["wilson"], sorry:0, file:"Physics/QFT/Constructive/TransferMatrix.lean" },
+  { id:"lattice_gap", label:"Lattice Mass Gap", phase:4, status:"planned", difficulty:"hard", x:3, y:8, blocks:["continuum"], blockedBy:["transfer"], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", milestone:true },
+  { id:"continuum", label:"Continuum Limit", phase:4, status:"planned", difficulty:"very-hard", x:4.5, y:8, blocks:["ym_mass_gap"], blockedBy:["lattice_gap","os_recon"], sorry:0, file:"Physics/QFT/Constructive/ContinuumLimit.lean" },
+  { id:"mass_gap_lattice", label:"Lattice Strategy", phase:4, status:"open", difficulty:"hard", x:5.5, y:8, blocks:["ym_mass_gap"], blockedBy:[], sorry:10, file:"Targets/MassGapFromLattice.lean" },
+  { id:"mass_gap_os", label:"Euclidean Strategy", phase:4, status:"open", difficulty:"hard", x:6.5, y:8, blocks:["ym_mass_gap"], blockedBy:[], sorry:14, file:"Targets/MassGapFromOS.lean" },
 
   // Phase 5: The Prize
-  { id:"ym_mass_gap", label:"Yang-Mills Mass Gap", phase:5, status:"blocked", difficulty:"millennium", x:3, y:9.5, blocks:[], blockedBy:["wightman","mass_gap_def","ym_equations","compact_simple","continuum"], sorry:1, file:"Targets/YangMillsMassGap.lean", milestone:true },
+  { id:"ym_mass_gap", label:"Yang-Mills Mass Gap", phase:5, status:"blocked", difficulty:"millennium", x:3, y:9.5, blocks:[], blockedBy:["wightman","mass_gap_def","ym_equations","compact_simple","continuum"], sorry:5, file:"Targets/YangMillsMassGap.lean", milestone:true },
 ];
 
 var NODE_REFS = {
-  units: { desc: "Type-safe dimensional analysis preventing unit errors in physics formulas", ref: "Buckingham pi theorem", url: "https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem" },
-  unbounded_basic: { desc: "Linear operators not defined on the full Hilbert space; foundation of quantum mechanics", ref: "Reed & Simon Vol. I, Ch. VIII", url: "https://en.wikipedia.org/wiki/Unbounded_operator" },
-  adjoint: { desc: "Self-adjointness ensures real eigenvalues and spectral decomposition; symmetric != self-adjoint for unbounded ops", ref: "Reed & Simon Vol. II, Ch. X", url: "https://en.wikipedia.org/wiki/Self-adjoint_operator" },
-  spectrum: { desc: "Resolvent set and spectral decomposition for unbounded operators", ref: "Reed & Simon Vol. I, Thm VII.11", url: "https://en.wikipedia.org/wiki/Spectrum_(functional_analysis)" },
-  spectral_measure: { desc: "Projection-valued measures assigning orthogonal projections to Borel sets", ref: "Reed & Simon Vol. I, Ch. VII", url: "https://en.wikipedia.org/wiki/Projection-valued_measure" },
-  spectral_thm: { desc: "Every self-adjoint operator has a unique spectral decomposition T = \\u222b \\u03bb dE(\\u03bb)", ref: "Reed & Simon Vol. I, Thm VIII.4", url: "https://en.wikipedia.org/wiki/Spectral_theorem" },
-  stones_thm: { desc: "Bijection between self-adjoint operators and strongly continuous unitary groups U(t) = e^{itA}", ref: "Reed & Simon Vol. I, Thm VIII.7", url: "https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups" },
-  schwartz: { desc: "Rapidly decreasing smooth functions; natural domain for Fourier transforms", ref: "Rudin, Functional Analysis Ch. 7", url: "https://en.wikipedia.org/wiki/Schwartz_space" },
-  tempered_dist: { desc: "Continuous linear functionals on Schwartz space; includes Dirac delta", ref: "Reed & Simon Vol. I, Ch. V", url: "https://en.wikipedia.org/wiki/Tempered_distribution" },
-  ovd: { desc: "Maps from test functions to operators on Hilbert space; quantum fields are these", ref: "Streater & Wightman, Ch. 3", url: "https://en.wikipedia.org/wiki/Wightman_axioms#Operator-valued_distributions" },
-  gaussian: { desc: "Probability measures on infinite-dimensional spaces; basis for path integrals", ref: "Glimm & Jaffe, Ch. 3", url: "https://en.wikipedia.org/wiki/Gaussian_measure" },
-  refl_pos: { desc: "Euclidean time reflection symmetry ensuring unitarity of the reconstructed theory", ref: "Osterwalder & Schrader (1973)", url: "https://en.wikipedia.org/wiki/Schwinger_function#Osterwalder%E2%80%93Schrader_axioms" },
-  matrix_lie: { desc: "SU(n), SO(n) as smooth manifolds with group structure; gauge symmetry groups", ref: "Hall, Lie Groups Ch. 1-3", url: "https://en.wikipedia.org/wiki/Matrix_group" },
-  compact_simple: { desc: "Classification of compact simple Lie groups; constrains which gauge theories exist", ref: "Knapp, Representation Theory", url: "https://en.wikipedia.org/wiki/Simple_Lie_group#Compact" },
-  principal_bundle: { desc: "Fiber bundle with structure group G acting freely on fibers; geometric home of gauge fields", ref: "Nakahara, Ch. 9", url: "https://en.wikipedia.org/wiki/Principal_bundle" },
-  connection: { desc: "Ehresmann connection: Lie-algebra-valued 1-form on the total space encoding parallel transport", ref: "Nakahara, Ch. 10", url: "https://en.wikipedia.org/wiki/Connection_(principal_bundle)" },
-  curvature: { desc: "Curvature 2-form F = dA + A\\u2227A; measures failure of parallel transport to commute", ref: "Nakahara, Ch. 10.3", url: "https://en.wikipedia.org/wiki/Curvature_form" },
-  hodge: { desc: "Hodge dual maps k-forms to (n-k)-forms using the metric; needed for Yang-Mills action", ref: "Nakahara, Ch. 7.9", url: "https://en.wikipedia.org/wiki/Hodge_star_operator" },
-  ym_action: { desc: "S[A] = (1/4g\\u00b2) \\u222b Tr(F\\u2227\\u22c6F); the classical Yang-Mills functional", ref: "Jaffe & Witten (2000)", url: "https://www.claymath.org/millennium/yang-mills-the-maths-gap/" },
-  ym_equations: { desc: "Euler-Lagrange equations d_A \\u22c6F = 0 plus Bianchi identity d_A F = 0", ref: "Donaldson & Kronheimer, Ch. 2", url: "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_equations" },
-  lagrangian: { desc: "Action principle and Euler-Lagrange equations from calculus of variations", ref: "Arnold, Mathematical Methods of Classical Mechanics", url: "https://en.wikipedia.org/wiki/Lagrangian_mechanics" },
-  noether: { desc: "Every continuous symmetry yields a conserved quantity; energy, momentum, charge", ref: "Noether (1918)", url: "https://en.wikipedia.org/wiki/Noether%27s_theorem" },
-  wightman: { desc: "7 axioms defining a relativistic QFT: Hilbert space, Poincar\\u00e9 covariance, locality, spectrum condition, vacuum, completeness, temperedness", ref: "Streater & Wightman (1964)", url: "https://en.wikipedia.org/wiki/Wightman_axioms" },
-  mass_gap_def: { desc: "Spectral gap \\u0394 > 0 of the Hamiltonian: spectrum is {0} \\u222a [\\u0394, \\u221e)", ref: "Jaffe & Witten (2000), p.3", url: "https://www.claymath.org/millennium/yang-mills-the-maths-gap/" },
-  os_axioms: { desc: "Euclidean axioms equivalent to Wightman via Wick rotation; often easier to verify", ref: "Osterwalder & Schrader (1973, 1975)", url: "https://en.wikipedia.org/wiki/Schwinger_function" },
-  os_recon: { desc: "Reconstruct Minkowski QFT from Euclidean correlators satisfying OS axioms", ref: "Osterwalder & Schrader (1975)", url: "https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_theorem" },
-  free_field: { desc: "Free massive scalar: first complete Wightman theory. Proves the axioms are satisfiable", ref: "Reed & Simon Vol. II, Ch. X.7", url: "https://en.wikipedia.org/wiki/Free_field" },
-  fock: { desc: "Symmetric/antisymmetric tensor algebra over single-particle Hilbert space", ref: "Reed & Simon Vol. II, Ch. X.7", url: "https://en.wikipedia.org/wiki/Fock_space" },
-  schrodinger: { desc: "i\\u0127 \\u2202\\u03c8/\\u2202t = H\\u03c8; time evolution from Stone's theorem applied to the Hamiltonian", ref: "Reed & Simon Vol. II, Ch. X", url: "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation" },
-  epstein_glaser: { desc: "Causal perturbation theory: renormalization as extension of distributions, no cutoffs needed", ref: "Epstein & Glaser (1973)", url: "https://en.wikipedia.org/wiki/Causal_perturbation_theory" },
-  lattice: { desc: "Regularize gauge theory on a discrete spacetime lattice; preserves gauge invariance exactly", ref: "Wilson (1974)", url: "https://en.wikipedia.org/wiki/Lattice_gauge_theory" },
-  wilson: { desc: "Wilson's lattice action using path-ordered exponentials around plaquettes", ref: "Wilson (1974), Phys. Rev. D 10", url: "https://en.wikipedia.org/wiki/Wilson_action" },
-  transfer: { desc: "Transfer matrix connects Euclidean lattice to Hamiltonian formulation", ref: "Kogut & Susskind (1975)", url: "https://en.wikipedia.org/wiki/Transfer-matrix_method" },
-  lattice_gap: { desc: "Mass gap on finite lattice: spectral gap of the transfer matrix", ref: "Balaban (1984-1989) series", url: "https://en.wikipedia.org/wiki/Lattice_gauge_theory#Mass_gap" },
-  continuum: { desc: "Taking lattice spacing a \\u2192 0 while preserving the mass gap; requires asymptotic freedom", ref: "Balaban (1989)", url: "https://en.wikipedia.org/wiki/Continuum_limit" },
-  ym_mass_gap: { desc: "Clay Millennium Problem: prove existence of a QYM theory with mass gap \\u0394 > 0 for any compact simple G", ref: "Jaffe & Witten (2000)", url: "https://www.claymath.org/millennium/yang-mills-the-maths-gap/" },
+  units: {
+    desc: "Type-safe dimensional analysis preventing unit errors in physics formulas",
+    relevance: "The Yang-Mills action S[A] = (1/4g\u00b2) \u222b Tr(F\u2227\u22c6F) involves coupling constants, field strengths, and integration measures that must be dimensionally consistent. Type-safe units prevent errors in the Lagrangian, Hamiltonian, and mass gap definition (\u0394 has dimensions of energy/mass).",
+    diffRationale: "Lean4 already has lean-units on Reservoir and a formal arXiv paper proving dimensions form an abelian group. PhysLean defines SI base units with NormedSpace structure. This is mostly integration work, not new mathematics.",
+    ref: "Buckingham pi theorem", url: "https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem",
+    links: [
+      { title: "Formalizing Dimensional Analysis in Lean (arXiv:2509.13142)", url: "https://arxiv.org/abs/2509.13142", type: "paper" },
+      { title: "lean-units: Compile-time dimensional analysis for Lean 4", url: "https://reservoir.lean-lang.org/@ecyrbe/lean-units", type: "lean" },
+      { title: "PhysLean: Digitalizing Physics in Lean 4", url: "https://physlean.com/", type: "lean" },
+      { title: "Buckingham pi theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem", type: "wiki" },
+    ]
+  },
+  unbounded_basic: {
+    desc: "Linear operators not defined on the full Hilbert space; foundation of quantum mechanics",
+    relevance: "Every physically meaningful quantum observable (position, momentum, Hamiltonian) is an unbounded operator. The Yang-Mills Hamiltonian H is unbounded and its spectral properties (mass gap = inf of positive spectrum) cannot even be stated without a rigorous unbounded operator theory.",
+    diffRationale: "Mathlib has LinearPMap (partial linear maps) and basic adjoint theory, but no dedicated unbounded operator library with closed operators, cores, or graph norms. Domain management creates pervasive dependent-type challenges with no existing solution to build on.",
+    ref: "Reed & Simon Vol. I, Ch. VIII", url: "https://en.wikipedia.org/wiki/Unbounded_operator",
+    links: [
+      { title: "Mathlib: InnerProductSpace.LinearPMap", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html", type: "mathlib" },
+      { title: "Mathlib: LinearPMap (partial linear maps)", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/LinearPMap.html", type: "mathlib" },
+      { title: "Unbounded operator (Wikipedia)", url: "https://en.wikipedia.org/wiki/Unbounded_operator", type: "wiki" },
+      { title: "Tao: Spectral theorem for unbounded symmetric operators", url: "https://terrytao.wordpress.com/2011/12/20/the-spectral-theorem-and-its-converses-for-unbounded-symmetric-operators/", type: "wiki" },
+      { title: "Spectral Theory Lecture Notes (Schnaubelt, KIT)", url: "https://iana.math.kit.edu/downloads/iana3/schnaubelt/Skripten/st-skript.pdf", type: "paper" },
+    ]
+  },
+  adjoint: {
+    desc: "Self-adjointness ensures real eigenvalues and spectral decomposition; symmetric \u2260 self-adjoint for unbounded ops",
+    relevance: "Self-adjointness of the Hamiltonian is the fundamental requirement for both the spectral theorem (needed to define the mass gap) and Stone\u2019s theorem (needed for unitary time evolution). The distinction between symmetric and self-adjoint is critical: only self-adjoint operators generate unitary groups and have unique spectral decompositions.",
+    diffRationale: "Mathlib has LinearPMap.adjoint and IsFormalAdjoint with basic properties, but proving self-adjointness requires the Riesz representation theorem applied to adjoint domains, and the symmetric-vs-self-adjoint distinction creates subtle domain equality proofs notoriously difficult in dependent type theory.",
+    ref: "Reed & Simon Vol. II, Ch. X", url: "https://en.wikipedia.org/wiki/Self-adjoint_operator",
+    links: [
+      { title: "Mathlib: InnerProductSpace.LinearPMap (adjoint)", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html", type: "mathlib" },
+      { title: "Self-adjoint operator (Wikipedia)", url: "https://en.wikipedia.org/wiki/Self-adjoint_operator", type: "wiki" },
+      { title: "Mathlib: InnerProductSpace.Positive", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Positive.html", type: "mathlib" },
+      { title: "nLab: self-adjoint operator", url: "https://ncatlab.org/nlab/show/self-adjoint+operator", type: "wiki" },
+    ]
+  },
+  spectrum: {
+    desc: "Resolvent set and spectral decomposition for unbounded operators",
+    relevance: "The mass gap is defined spectrally: \u0394 > 0 means the Hamiltonian\u2019s spectrum is {0} \u222a [\u0394, \u221e). The resolvent set, spectral decomposition into point/continuous/residual spectrum, and reality of the spectrum for self-adjoint operators are all prerequisites for the millennium problem statement.",
+    diffRationale: "Mathlib already has spectrum and resolventSet for Banach algebras with key results (resolvent set is open, spectrum is nonempty). Extending to unbounded operators requires defining the resolvent via (T - \u03bb)\u207b\u00b9 as a bounded operator, which is moderate since the algebraic framework exists.",
+    ref: "Reed & Simon Vol. I, Thm VII.11", url: "https://en.wikipedia.org/wiki/Spectrum_(functional_analysis)",
+    links: [
+      { title: "Mathlib: Spectrum.Basic (resolventSet, spectrum)", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Spectrum/Basic.html", type: "mathlib" },
+      { title: "Mathlib: InnerProductSpace.Spectrum", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html", type: "mathlib" },
+      { title: "Spectrum (functional analysis) \u2014 Wikipedia", url: "https://en.wikipedia.org/wiki/Spectrum_(functional_analysis)", type: "wiki" },
+      { title: "Mathlib: InnerProductSpace.Rayleigh", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Rayleigh.html", type: "mathlib" },
+    ]
+  },
+  spectral_measure: {
+    desc: "Projection-valued measures assigning orthogonal projections to Borel sets",
+    relevance: "PVMs are the mathematical language of quantum measurement and key ingredient of the spectral theorem. The mass gap definition requires the spectral measure E of the Hamiltonian: \u0394 > 0 iff E((0, \u0394)) = 0. Without PVMs, neither the spectral theorem nor the mass gap can be formally stated.",
+    diffRationale: "Mathlib has no projection-valued measures at all. Building PVMs requires: orthogonal projections as a Boolean algebra, \u03c3-additivity in the strong operator topology, multiplicativity E(A \u2229 B) = E(A)E(B), and integration of scalar functions against PVMs. This is foundational infrastructure that no proof assistant has formalized.",
+    ref: "Reed & Simon Vol. I, Ch. VII", url: "https://en.wikipedia.org/wiki/Projection-valued_measure",
+    links: [
+      { title: "Projection-valued measure (Wikipedia)", url: "https://en.wikipedia.org/wiki/Projection-valued_measure", type: "wiki" },
+      { title: "Spectral theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spectral_theorem", type: "wiki" },
+      { title: "Mathlib: MeasureSpaceDef (measure theory foundations)", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html", type: "mathlib" },
+      { title: "Spectral Theorem for Unbounded Self-Adjoint Operators (Springer)", url: "https://link.springer.com/chapter/10.1007/978-1-4614-7116-5_10", type: "paper" },
+    ]
+  },
+  spectral_thm: {
+    desc: "Every self-adjoint operator has a unique spectral decomposition T = \u222b \u03bb dE(\u03bb)",
+    relevance: "THE foundational result connecting operator theory to quantum physics. It allows defining functions of the Hamiltonian (e\u207b\u2071\u1d57\u1d34 for time evolution, E([0,\u0394]) for mass gap projections), and is a hard prerequisite for both Stone\u2019s theorem and the mass gap definition.",
+    diffRationale: "Mathlib has spectral theory for bounded self-adjoint operators but NOT the unbounded version. The proof requires either the bounded transform or Cayley transform, both needing PVMs (themselves unformalized). This is a ~1000-line textbook proof with no existing formalization in any proof assistant.",
+    ref: "Reed & Simon Vol. I, Thm VIII.4", url: "https://en.wikipedia.org/wiki/Spectral_theorem",
+    links: [
+      { title: "Spectral theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spectral_theorem", type: "wiki" },
+      { title: "Tao: Spectral theorem for unbounded symmetric operators", url: "https://terrytao.wordpress.com/2011/12/20/the-spectral-theorem-and-its-converses-for-unbounded-symmetric-operators/", type: "wiki" },
+      { title: "Mathlib: InnerProductSpace.Spectrum (bounded case)", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html", type: "mathlib" },
+      { title: "Stone\u2019s theorem and spectral theorem (lecture notes)", url: "https://math.ou.edu/~cremling/teaching/lecturenotes/fa-new/ln13.pdf", type: "paper" },
+    ]
+  },
+  stones_thm: {
+    desc: "Bijection between self-adjoint operators and strongly continuous unitary groups U(t) = e\u207b\u2071\u1d57\u1d2c",
+    relevance: "Establishes the correspondence between self-adjoint operators (observables/Hamiltonians) and time evolution U(t) = e\u207b\u2071\u1d57\u1d2c. Essential for Yang-Mills because it connects the Hamiltonian\u2019s spectral gap (mass gap) to the dynamical time evolution of the quantum field theory.",
+    diffRationale: "Forward direction follows from the spectral theorem via e\u207b\u2071\u1d57\u1d2c = \u222b e\u207b\u2071\u1d57\u03bb dE(\u03bb), inheriting its very-hard dependency. Reverse requires proving the generator is self-adjoint (not merely symmetric), involving graph closure arguments. No formalization exists in any proof assistant.",
+    ref: "Reed & Simon Vol. I, Thm VIII.7", url: "https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups",
+    links: [
+      { title: "Stone\u2019s theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups", type: "wiki" },
+      { title: "Stone\u2019s theorem lecture notes (OU)", url: "https://math.ou.edu/~cremling/teaching/lecturenotes/fa-new/ln13.pdf", type: "paper" },
+      { title: "Mathlib overview: available analysis", url: "https://leanprover-community.github.io/mathlib-overview.html", type: "mathlib" },
+    ]
+  },
+  schwartz: {
+    desc: "Rapidly decreasing smooth functions; natural domain for Fourier transforms",
+    relevance: "Schwartz space S(\u211d\u207f) is the test function space for tempered distributions. Quantum fields in the Wightman axioms are operator-valued tempered distributions taking Schwartz functions as inputs. Without formalized Schwartz space, the Wightman axioms cannot be stated.",
+    diffRationale: "Mathlib ALREADY HAS SchwartzSpace with seminorms and locally convex topology. Moritz Doll\u2019s arXiv paper (2510.24060) further formalizes Schwartz functions and tempered distributions in Lean4 including the Fourier transform extension to L\u00b2. Primarily integration work on existing foundations.",
+    ref: "Rudin, Functional Analysis Ch. 7", url: "https://en.wikipedia.org/wiki/Schwartz_space",
+    links: [
+      { title: "Mathlib: SchwartzSpace", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace.html", type: "mathlib" },
+      { title: "Doll: Formalizing Schwartz functions (arXiv:2510.24060)", url: "https://arxiv.org/abs/2510.24060", type: "paper" },
+      { title: "Schwartz space (Wikipedia)", url: "https://en.wikipedia.org/wiki/Schwartz_space", type: "wiki" },
+      { title: "Doll\u2019s Lean4 formal_schwartz branch", url: "https://github.com/mcdoll/mathlib4/tree/formal_schwartz", type: "lean" },
+    ]
+  },
+  tempered_dist: {
+    desc: "Continuous linear functionals on Schwartz space; includes Dirac delta",
+    relevance: "Quantum fields in the Wightman framework are operator-valued tempered distributions: maps from S(\u211d\u207f) to operators on Hilbert space. The Wightman axioms require fields to be tempered so their Fourier transforms exist (needed for the positive energy/spectrum condition axiom).",
+    diffRationale: "Doll\u2019s formalization (arXiv:2510.24060) provides Schwartz functions and tempered distributions in Lean4 including Sobolev spaces. However, this is on a branch (not Mathlib main), and the nuclear topology on S and completeness of S\u2019 needed for Wightman go beyond what\u2019s been formalized.",
+    ref: "Reed & Simon Vol. I, Ch. V", url: "https://en.wikipedia.org/wiki/Distribution_(mathematics)#Tempered_distributions_and_Fourier_transform",
+    links: [
+      { title: "Doll: Formalizing tempered distributions (arXiv:2510.24060)", url: "https://arxiv.org/abs/2510.24060", type: "paper" },
+      { title: "Tempered distribution (Wikipedia)", url: "https://en.wikipedia.org/wiki/Distribution_(mathematics)#Tempered_distributions_and_Fourier_transform", type: "wiki" },
+      { title: "Mathlib: SchwartzSpace (foundation)", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace.html", type: "mathlib" },
+      { title: "Doll\u2019s Lean4 source code", url: "https://github.com/mcdoll/mathlib4/tree/formal_schwartz", type: "lean" },
+    ]
+  },
+  ovd: {
+    desc: "Maps from test functions to operators on Hilbert space; quantum fields are these",
+    relevance: "Quantum fields ARE operator-valued distributions: for each test function f \u2208 S(\u211d\u2074), the quantum field \u03c6(f) is an unbounded operator on Hilbert space. This is Wightman Axiom W3 and is the mathematical object the entire Yang-Mills problem is about \u2014 proving a specific OVD exists and has a mass gap.",
+    diffRationale: "Requires combining three independently hard formalizations: tempered distributions (partial), unbounded operators (no library), and strong operator topology on unbounded operators (absent from Mathlib). No proof assistant has formalized OVDs. Domain management for \u03c6(f)\u03c6(g) on dense invariant domains is a dependent-type nightmare.",
+    ref: "Streater & Wightman, Ch. 3", url: "https://en.wikipedia.org/wiki/Wightman_axioms",
+    links: [
+      { title: "Wightman axioms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wightman_axioms", type: "wiki" },
+      { title: "Wightman QFT (Scholarpedia)", url: "http://www.scholarpedia.org/article/Wightman_quantum_field_theory", type: "wiki" },
+      { title: "Wightman axioms (nLab)", url: "https://ncatlab.org/nlab/show/Wightman+axioms", type: "wiki" },
+      { title: "Axioms of Relativistic QFT (LMU lecture notes)", url: "https://www.mathematik.uni-muenchen.de/~schotten/LNP-cft-pdf/08_978-3-540-68625-5_Ch08_23-08-08.pdf", type: "paper" },
+    ]
+  },
+  gaussian: {
+    desc: "Probability measures on infinite-dimensional spaces; basis for path integrals",
+    relevance: "The Euclidean path integral for Yang-Mills is formally a Gaussian measure perturbed by the interaction. Constructive QFT (Glimm-Jaffe program) builds the Yang-Mills measure as a limit of Gaussians on finite-dimensional approximations. Gaussian measures are the mathematical foundation for making the path integral rigorous.",
+    diffRationale: "Degenne\u2019s Brownian motion project (arXiv:2511.20118) has formalized Gaussian measures on Banach/Hilbert spaces in Lean4 including the Kolmogorov extension theorem, but this is being migrated to Mathlib and is not yet merged. Cameron-Martin theory and infinite-dimensional integration-by-parts are missing.",
+    ref: "Glimm & Jaffe, Ch. 3", url: "https://en.wikipedia.org/wiki/Gaussian_measure",
+    links: [
+      { title: "Degenne: Formalization of Brownian motion (arXiv:2511.20118)", url: "https://arxiv.org/abs/2511.20118", type: "paper" },
+      { title: "Brownian motion Lean4 formalization (GitHub)", url: "https://github.com/RemyDegenne/brownian-motion", type: "lean" },
+      { title: "Gaussian measure (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gaussian_measure", type: "wiki" },
+      { title: "Brownian motion blueprint (Lean4)", url: "https://remydegenne.github.io/brownian-motion/blueprint/", type: "lean" },
+    ]
+  },
+  refl_pos: {
+    desc: "Euclidean time reflection symmetry ensuring unitarity of the reconstructed theory",
+    relevance: "Reflection positivity is the key OS axiom enabling reconstruction of a unitary Minkowski QFT from Euclidean correlators. For Yang-Mills, the most promising constructive approach (Balaban, Glimm-Jaffe) works in Euclidean space and needs reflection positivity to recover a physical Hilbert space with a self-adjoint Hamiltonian whose spectrum defines the mass gap.",
+    diffRationale: "No proof assistant has formalized reflection positivity. It requires Gaussian measures on function spaces (partial), a time-reflection operator \u0398 on Euclidean path space, the OS positivity condition \u27e8\u0398f, f\u27e9 \u2265 0, and a GNS-like Hilbert space construction as a quotient. The interplay between measure theory, operator theory, and geometric time-reflection is highly non-trivial.",
+    ref: "Osterwalder & Schrader (1973)", url: "https://en.wikipedia.org/wiki/Schwinger_function",
+    links: [
+      { title: "Neeb & Olafsson: Reflection Positivity (arXiv:1802.09037)", url: "https://arxiv.org/abs/1802.09037", type: "paper" },
+      { title: "Jaffe: Reflection Positivity Then and Now (arXiv:1802.07880)", url: "https://arxiv.org/abs/1802.07880", type: "paper" },
+      { title: "OS axioms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Schwinger_function", type: "wiki" },
+      { title: "Jaffe: Constructive QFT Perspective (arXiv:1203.3991)", url: "https://arxiv.org/abs/1203.3991", type: "paper" },
+      { title: "Jaffe & Witten: Quantum Yang-Mills Theory (Clay)", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf", type: "paper" },
+    ]
+  },
+  matrix_lie: {
+    desc: "SU(n), SO(n) as smooth manifolds with group structure; gauge symmetry groups",
+    relevance: "Matrix Lie groups serve as the gauge symmetry groups in Yang-Mills theory. The Clay problem requires a compact simple Lie group G, and all such groups are matrix Lie groups \u2014 making their formalization the algebraic foundation of the entire proof.",
+    diffRationale: "Mathlib4 has the LieGroup typeclass, GL(n) as a Lie group instance, and algebraic groups U(n)/SU(n)/SL(n)/O(n) as matrix subgroups. Medium difficulty comes from bridging these: proving matrix subgroups inherit smooth manifold structure and satisfy LieGroup, which requires submanifold theory Mathlib has only partially.",
+    ref: "Hall, Lie Groups Ch. 1-3", url: "https://en.wikipedia.org/wiki/Matrix_group",
+    links: [
+      { title: "Mathlib: LieGroup typeclass", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/Algebra/LieGroup.html", type: "mathlib" },
+      { title: "Mathlib: UnitsOfNormedAlgebra (GL(n) instance)", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/Instances/UnitsOfNormedAlgebra.html", type: "mathlib" },
+      { title: "Mathlib: UnitaryGroup", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/UnitaryGroup.html", type: "mathlib" },
+      { title: "Wikipedia: Matrix group", url: "https://en.wikipedia.org/wiki/Matrix_group", type: "wiki" },
+    ]
+  },
+  compact_simple: {
+    desc: "Classification of compact simple Lie groups; constrains which gauge theories exist",
+    relevance: "The Clay problem statement literally requires \u2018a compact simple non-abelian Lie group G\u2019 as gauge group. The classification (A\u2099, B\u2099, C\u2099, D\u2099, E\u2086, E\u2087, E\u2088, F\u2084, G\u2082) constrains which gauge theories exist and is needed to universally quantify the theorem.",
+    diffRationale: "Mathlib4 has semisimple/simple Lie algebra definitions, Killing form, root systems, Cartan matrices, and Weyl groups. But the full Dynkin classification is not complete, and the bridge from compact simple Lie GROUPS to simple Lie ALGEBRAS (via the Lie group-algebra correspondence) is missing.",
+    ref: "Knapp, Representation Theory", url: "https://en.wikipedia.org/wiki/Simple_Lie_group#Compact",
+    links: [
+      { title: "Mathlib: Semisimple Lie algebras", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Semisimple/Basic.html", type: "mathlib" },
+      { title: "Mathlib: Killing form", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Killing.html", type: "mathlib" },
+      { title: "Mathlib: Root systems and Cartan matrices", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/RootSystem/CartanMatrix.html", type: "mathlib" },
+      { title: "Classification of compact simple Lie groups (Wikipedia)", url: "https://en.wikipedia.org/wiki/Simple_Lie_group#Compact", type: "wiki" },
+    ]
+  },
+  principal_bundle: {
+    desc: "Fiber bundle with structure group G acting freely on fibers; geometric home of gauge fields",
+    relevance: "Principal G-bundles are the geometric stage on which gauge theory is performed. A gauge field (connection) lives on a principal bundle, curvature is the bundle\u2019s curvature 2-form, and gauge transformations are bundle automorphisms. Without principal bundles, the Yang-Mills action cannot be stated.",
+    diffRationale: "Mathlib4 has topological/smooth fiber bundles and vector bundles, but NO principal bundle definition. The FiberBundle API uses type families E : B \u2192 Type* rather than projections P \u2192 M, making principal bundles non-trivial. Must define free right G-action, equivariant trivializations, and smooth structure \u2014 significant original work.",
+    ref: "Nakahara, Ch. 9", url: "https://en.wikipedia.org/wiki/Principal_bundle",
+    links: [
+      { title: "Mathlib: FiberBundle.Basic", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Basic.html", type: "mathlib" },
+      { title: "Mathlib: Smooth vector bundles", url: "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/Geometry/Manifold/VectorBundle", type: "mathlib" },
+      { title: "Principal bundle (Wikipedia)", url: "https://en.wikipedia.org/wiki/Principal_bundle", type: "wiki" },
+      { title: "nLab: Connection on a bundle", url: "https://ncatlab.org/nlab/show/connection+on+a+bundle", type: "wiki" },
+    ]
+  },
+  connection: {
+    desc: "Ehresmann connection: Lie-algebra-valued 1-form on the total space encoding parallel transport",
+    relevance: "A connection on a principal G-bundle IS the gauge field. The gauge potential A\u03bc in Yang-Mills is the local representative of an Ehresmann connection. Without connections, there is no gauge field to write an action for.",
+    diffRationale: "Requires combining partially-available pieces: Lie-algebra-valued differential forms (exterior algebra exists but not diff forms on manifolds), the adjoint representation Ad : G \u2192 Aut(\ud835\udd24), and fundamental vector fields. Mathlib4 recently added CovariantDerivative for vector bundles, but principal connections need the full Ehresmann machinery on the total space.",
+    ref: "Nakahara, Ch. 10", url: "https://en.wikipedia.org/wiki/Connection_(principal_bundle)",
+    links: [
+      { title: "Mathlib: CovariantDerivative on vector bundles", url: "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/Geometry/Manifold/VectorBundle/CovariantDerivative", type: "mathlib" },
+      { title: "Mathlib: Lie algebra of a Lie group", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/GroupLieAlgebra.html", type: "mathlib" },
+      { title: "Connection (principal bundle) \u2014 Wikipedia", url: "https://en.wikipedia.org/wiki/Connection_(principal_bundle)", type: "wiki" },
+      { title: "Kobayashi & Nomizu: Foundations of Diff. Geometry Vol. I, Ch. II", url: "https://onlinelibrary.wiley.com/doi/book/10.1002/9781119500438", type: "paper" },
+    ]
+  },
+  curvature: {
+    desc: "Curvature 2-form F = dA + A\u2227A; measures failure of parallel transport to commute",
+    relevance: "The curvature F appears directly in the Yang-Mills action S[A] = (1/4g\u00b2) \u222b Tr(F\u2227\u22c6F) and in the field equations d_A \u22c6F = 0. It encodes all gauge-invariant physical information about the connection and is the non-abelian generalization of the electromagnetic field tensor.",
+    diffRationale: "Given upstream connection definitions, curvature is derived via the structure equation. Medium difficulty reflects that computing F = dA + [A,A] requires exterior derivatives of Lie-algebra-valued forms and the Lie bracket \u2014 straightforward given upstream definitions but needing careful formalization of the wedge product for \ud835\udd24-valued forms.",
+    ref: "Nakahara, Ch. 10.3", url: "https://en.wikipedia.org/wiki/Curvature_form",
+    links: [
+      { title: "Mathlib: ExteriorAlgebra.Basic", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/ExteriorAlgebra/Basic.html", type: "mathlib" },
+      { title: "Curvature form (Wikipedia)", url: "https://en.wikipedia.org/wiki/Curvature_form", type: "wiki" },
+      { title: "nLab: Yang-Mills theory", url: "https://ncatlab.org/nlab/show/Yang-Mills+theory", type: "wiki" },
+      { title: "Nakahara: Geometry, Topology and Physics, Ch. 10.3", url: "https://www.taylorfrancis.com/books/mono/10.1201/9781315275826/geometry-topology-physics-mikio-nakahara", type: "paper" },
+    ]
+  },
+  hodge: {
+    desc: "Hodge dual maps k-forms to (n-k)-forms using the metric; needed for Yang-Mills action",
+    relevance: "The Hodge star is essential for the Yang-Mills action: S[A] = \u222b Tr(F\u2227\u22c6F). Without it, the Yang-Mills equations d_A \u22c6F = 0 cannot be formulated. It encodes the Riemannian metric of spacetime into the differential form language.",
+    diffRationale: "Mathlib4 has exterior algebras with wedge products and grading, inner product spaces, and Riemannian manifolds, but NO Hodge star operator. The definition is straightforward (use the metric to identify k-forms with (n-k)-forms via the volume form), but requires connecting exterior powers with the fiber metric \u2014 bridging algebraic and geometric sides currently separate in Mathlib.",
+    ref: "Nakahara, Ch. 7.9", url: "https://en.wikipedia.org/wiki/Hodge_star_operator",
+    links: [
+      { title: "Mathlib: ExteriorAlgebra.Basic", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/ExteriorAlgebra/Basic.html", type: "mathlib" },
+      { title: "Mathlib: Riemannian vector bundles", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/VectorBundle/Riemannian.html", type: "mathlib" },
+      { title: "Hodge star operator (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hodge_star_operator", type: "wiki" },
+      { title: "Mathlib: ExteriorPower.Pairing", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/ExteriorPower/Pairing.html", type: "mathlib" },
+    ]
+  },
+  ym_action: {
+    desc: "S[A] = (1/4g\u00b2) \u222b Tr(F\u2227\u22c6F); the classical Yang-Mills functional",
+    relevance: "THE defining functional of Yang-Mills theory. Classical field equations arise as its Euler-Lagrange equations, and the quantum theory (whose existence is the Millennium Problem) is formally defined by the path integral over this action. Every downstream component derives from this functional.",
+    diffRationale: "Sits at the confluence of multiple missing Mathlib components: curvature F requires connections on principal bundles (absent), Hodge star (absent), integration of bundle-valued forms on manifolds (requires combining measure theory with manifold theory), and the Killing form trace. Each dependency is individually substantial.",
+    ref: "Jaffe & Witten (2000)", url: "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+    links: [
+      { title: "nLab: Yang-Mills theory (action functional)", url: "https://ncatlab.org/nlab/show/Yang-Mills+theory", type: "wiki" },
+      { title: "Jaffe & Witten: Quantum Yang-Mills Theory (Clay, PDF)", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf", type: "paper" },
+      { title: "Donaldson & Kronheimer: Geometry of 4-Manifolds, Ch. 2", url: "https://global.oup.com/academic/product/the-geometry-of-4-manifolds-9780198502692", type: "paper" },
+      { title: "Yang-Mills theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory", type: "wiki" },
+    ]
+  },
+  ym_equations: {
+    desc: "Euler-Lagrange equations d_A \u22c6F = 0 plus Bianchi identity d_A F = 0",
+    relevance: "The Yang-Mills equations are the equations of motion for gauge fields. Classical solutions (instantons, monopoles, flat connections) are the starting point for the quantum theory. They encode gauge covariance and are the non-abelian generalization of Maxwell\u2019s equations.",
+    diffRationale: "Medium because once the Yang-Mills action is defined, the equations are its Euler-Lagrange equations. The covariant exterior derivative d_A on ad(P)-valued forms is a standard construction. The Bianchi identity d_A F = 0 follows from d\u00b2 = 0 and the Jacobi identity. Main work is defining d_A properly.",
+    ref: "Donaldson & Kronheimer, Ch. 2", url: "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_equations",
+    links: [
+      { title: "Yang-Mills equations (Wikipedia)", url: "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_equations", type: "wiki" },
+      { title: "nLab: Yang-Mills theory (equations of motion)", url: "https://ncatlab.org/nlab/show/Yang-Mills+theory", type: "wiki" },
+      { title: "Yang-Mills existence and mass gap (Wikipedia)", url: "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap", type: "wiki" },
+    ]
+  },
+  lagrangian: {
+    desc: "Action principle and Euler-Lagrange equations from calculus of variations",
+    relevance: "The Yang-Mills action IS a Lagrangian: the field equations are its Euler-Lagrange equations. Lagrangian mechanics provides the variational framework turning the action functional into field equations, and Noether\u2019s theorem (which depends on this formalism) gives conserved currents from gauge symmetry.",
+    diffRationale: "Hard because formalizing calculus of variations requires functional derivatives (Fr\u00e9chet derivatives on infinite-dimensional function spaces). Mathlib4 has Fr\u00e9chet derivatives on normed spaces but not variational calculus. PhysLean has begun work (EulerLagrange.lean) but the field-theoretic (infinite-dimensional) case is not covered.",
+    ref: "Arnold, Mathematical Methods of Classical Mechanics", url: "https://en.wikipedia.org/wiki/Lagrangian_mechanics",
+    links: [
+      { title: "PhysLean: Euler-Lagrange equations", url: "https://github.com/HEPLean/PhysLean/tree/master/PhysLean/ClassicalMechanics", type: "lean" },
+      { title: "PhysLean: Variational calculus", url: "https://github.com/HEPLean/PhysLean/tree/master/PhysLean/Mathematics/VariationalCalculus", type: "lean" },
+      { title: "Mathlib: Fr\u00e9chet derivative", url: "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/Analysis/Calculus/FDeriv", type: "mathlib" },
+      { title: "Lagrangian mechanics (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lagrangian_mechanics", type: "wiki" },
+    ]
+  },
+  noether: {
+    desc: "Every continuous symmetry yields a conserved quantity; energy, momentum, charge",
+    relevance: "Gauge invariance of the Yang-Mills action implies conservation of the non-abelian charge current. In the quantum theory, this becomes the Ward-Takahashi identities constraining correlation functions. Translation invariance gives energy-momentum conservation essential for defining the mass gap spectrally.",
+    diffRationale: "Medium because the particle mechanics version is a straightforward application of Euler-Lagrange plus chain rule. The hard field-theoretic version (jet bundles, gauge symmetries) can be deferred. Given PhysLean\u2019s EulerLagrange.lean, the particle version should be achievable.",
+    ref: "Noether (1918)", url: "https://en.wikipedia.org/wiki/Noether%27s_theorem",
+    links: [
+      { title: "PhysLean: Classical mechanics Lagrangian module", url: "https://github.com/HEPLean/PhysLean/tree/master/PhysLean/ClassicalMechanics/Lagrangian", type: "lean" },
+      { title: "nLab: Noether\u2019s theorem (jet bundle formulation)", url: "https://ncatlab.org/nlab/show/Noether%27s+theorem", type: "wiki" },
+      { title: "Noether\u2019s theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Noether%27s_theorem", type: "wiki" },
+      { title: "HEPLean/PhysLean (arXiv:2405.08863)", url: "https://arxiv.org/abs/2405.08863", type: "paper" },
+    ]
+  },
+  wightman: {
+    desc: "7 axioms defining a relativistic QFT: Hilbert space, Poincar\u00e9 covariance, locality, spectrum condition, vacuum, completeness, temperedness",
+    relevance: "The Wightman axioms are the formal mathematical definition of a relativistic QFT. The Clay Millennium Problem literally asks for a Wightman theory (or equivalent OS theory) for Yang-Mills \u2014 they are the target language in which the mass gap theorem must be stated.",
+    diffRationale: "Requires operator-valued tempered distributions (not in Mathlib), the Poincar\u00e9 group acting unitarily with positive-energy spectral condition, and a domain for field operator products \u2014 each a substantial gap requiring unbounded operator theory, distribution theory, and Lie group representations.",
+    ref: "Streater & Wightman (1964)", url: "https://en.wikipedia.org/wiki/Wightman_axioms",
+    links: [
+      { title: "Wightman axioms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wightman_axioms", type: "wiki" },
+      { title: "Wightman axioms (nLab)", url: "https://ncatlab.org/nlab/show/Wightman+axioms", type: "wiki" },
+      { title: "Jaffe & Witten: Quantum Yang-Mills Theory (Clay, PDF)", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf", type: "paper" },
+      { title: "LeanMillenniumPrizeProblems (Lean4)", url: "https://github.com/lean-dojo/LeanMillenniumPrizeProblems", type: "lean" },
+      { title: "Wightman QFT (Scholarpedia)", url: "http://www.scholarpedia.org/article/Wightman_quantum_field_theory", type: "wiki" },
+    ]
+  },
+  mass_gap_def: {
+    desc: "Spectral gap \u0394 > 0 of the Hamiltonian: spectrum is {0} \u222a [\u0394, \u221e)",
+    relevance: "The mass gap is the central quantity of the Millennium Problem \u2014 the statement asks to prove the Hamiltonian\u2019s spectrum has the form {0} \u222a [\u0394, \u221e) with \u0394 > 0. Without a rigorous spectral definition, the theorem statement itself cannot be expressed.",
+    diffRationale: "For bounded self-adjoint operators, Mathlib already has spectrum and spectral theory. Medium difficulty arises from needing to extend to unbounded operators via projection-valued measures \u2014 the definitions are straightforward once spectral measure machinery exists, but that machinery is the bottleneck.",
+    ref: "Jaffe & Witten (2000), p.3", url: "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+    links: [
+      { title: "Mass gap (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mass_gap", type: "wiki" },
+      { title: "Yang-Mills mass gap (nLab)", url: "https://ncatlab.org/nlab/show/mass+gap", type: "wiki" },
+      { title: "Mathlib: InnerProductSpace.Spectrum", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html", type: "mathlib" },
+      { title: "Yang-Mills existence and mass gap (Wikipedia)", url: "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap", type: "wiki" },
+    ]
+  },
+  os_axioms: {
+    desc: "Euclidean axioms equivalent to Wightman via Wick rotation; often easier to verify",
+    relevance: "The OS axioms provide the Euclidean formulation of QFT, the natural setting for lattice gauge theory and constructive methods. All practical approaches to the mass gap (Balaban\u2019s program, lattice Monte Carlo) work in Euclidean space and must satisfy OS axioms to guarantee a valid Minkowski QFT via reconstruction.",
+    diffRationale: "Requires formalizing Schwinger functions as distributions on (\u211d\u1d48)\u207f with analyticity, symmetry, clustering, and reflection positivity properties. Reflection positivity is particularly subtle \u2014 it involves a quadratic form via time-reflection that must be shown positive, connecting to measure theory on distributional spaces not available in Mathlib.",
+    ref: "Osterwalder & Schrader (1973, 1975)", url: "https://en.wikipedia.org/wiki/Schwinger_function",
+    links: [
+      { title: "Schwinger function / OS axioms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Schwinger_function", type: "wiki" },
+      { title: "OS theorem (nLab)", url: "https://ncatlab.org/nlab/show/Osterwalder-Schrader+theorem", type: "wiki" },
+      { title: "Jaffe: Constructive QFT (arXiv:1203.3991)", url: "https://arxiv.org/abs/1203.3991", type: "paper" },
+      { title: "Jaffe: Constructive Quantum Field Theory", url: "https://www.arthurjaffe.com/Assets/pdf/CQFT.pdf", type: "paper" },
+    ]
+  },
+  os_recon: {
+    desc: "Reconstruct Minkowski QFT from Euclidean correlators satisfying OS axioms",
+    relevance: "The reconstruction theorem is the bridge from Euclidean to Minkowski physics \u2014 the mechanism by which lattice gauge theory results can yield a genuine relativistic QFT. Without it, lattice mass gap results cannot produce the Millennium Problem\u2019s conclusion.",
+    diffRationale: "Involves analytic continuation from Euclidean to Minkowski (Wick rotation t \u2192 -it), requiring that Schwinger functions satisfying OS0-OS4 plus a growth condition analytically continue to Wightman distributions. The original OS proof had a gap requiring the extra condition E0\u2019. Formalizing this delicate interplay of distribution theory and analytic continuation is a multi-month effort.",
+    ref: "Osterwalder & Schrader (1975)", url: "https://ncatlab.org/nlab/show/Osterwalder-Schrader+theorem",
+    links: [
+      { title: "OS theorem (nLab)", url: "https://ncatlab.org/nlab/show/Osterwalder-Schrader+theorem", type: "wiki" },
+      { title: "Hamiltonian Renormalisation from OS Reconstruction (arXiv:1711.05685)", url: "https://arxiv.org/abs/1711.05685", type: "paper" },
+      { title: "Glimm & Jaffe: Quantum Physics (Functional Integral)", url: "https://books.google.com/books/about/Quantum_Physics.html?id=VSjjBwAAQBAJ", type: "paper" },
+      { title: "Summers: Perspective on Constructive QFT (arXiv:1203.3991)", url: "https://arxiv.org/pdf/1203.3991", type: "paper" },
+    ]
+  },
+  free_field: {
+    desc: "Free massive scalar: first complete Wightman theory. Proves the axioms are satisfiable",
+    relevance: "The simplest non-trivial Wightman theory and essential test case \u2014 if our formalization cannot construct the free field and prove it satisfies the axioms, the framework is broken. It provides the mass gap = m example and the Fock space structure that interacting theories perturb around.",
+    diffRationale: "Construction requires the symmetric Fock space over the mass-shell Hilbert space L\u00b2(H_m), creation/annihilation operators as unbounded operators, smearing with test functions for OVDs, and verifying all 7 Wightman axioms. Each step touches analysis infrastructure (Sobolev spaces, distributional kernels, oscillatory integrals) that Mathlib lacks.",
+    ref: "Reed & Simon Vol. II, Ch. X.7", url: "https://en.wikipedia.org/wiki/Free_field",
+    links: [
+      { title: "Wightman axioms \u2014 free field (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wightman_axioms", type: "wiki" },
+      { title: "QFT Wightman axioms (Oxford lecture notes)", url: "https://users.ox.ac.uk/~mert2060/GeomQuant/Wightman-Axioms.pdf", type: "paper" },
+      { title: "Ford: Quantum Field Theory I \u2014 Free Fields", url: "https://nicf.net/articles/qft-free-fields/", type: "wiki" },
+      { title: "Fock space (Encyclopedia of Mathematics)", url: "https://encyclopediaofmath.org/wiki/Fock_space", type: "wiki" },
+    ]
+  },
+  fock: {
+    desc: "Symmetric/antisymmetric tensor algebra over single-particle Hilbert space",
+    relevance: "Fock space is the Hilbert space of multi-particle quantum states and natural habitat for free quantum fields. The vacuum, particle number operator, creation/annihilation operators, and free-field Hamiltonian all live here. It is the starting point for perturbative and constructive approaches to interacting QFT.",
+    diffRationale: "Building bosonic Fock space F(H) = \u2102 \u2295 H \u2295 Sym\u00b2(H) \u2295 ... requires completed symmetric tensor products of Hilbert spaces and direct sum completion. Mathlib has tensor products and exterior algebras but NOT symmetric tensor products of Hilbert spaces with their inner product, nor infinite direct sums with Fock inner product. Creation/annihilation operators are unbounded, adding another dependency.",
+    ref: "Reed & Simon Vol. II, Ch. X.7", url: "https://en.wikipedia.org/wiki/Fock_space",
+    links: [
+      { title: "Fock space (Wikipedia)", url: "https://en.wikipedia.org/wiki/Fock_space", type: "wiki" },
+      { title: "Fock space (Encyclopedia of Mathematics)", url: "https://encyclopediaofmath.org/wiki/Fock_space", type: "wiki" },
+      { title: "Mathlib overview: Algebra (tensor products, exterior algebra)", url: "https://leanprover-community.github.io/mathlib-overview.html", type: "mathlib" },
+      { title: "Fock Space: A Model of Linear Exponential Types (Blute et al.)", url: "https://www.math.mcgill.ca/rags/fock/fock.pdf", type: "paper" },
+    ]
+  },
+  schrodinger: {
+    desc: "i\u0127 \u2202\u03c8/\u2202t = H\u03c8; time evolution from Stone\u2019s theorem applied to the Hamiltonian",
+    relevance: "Governs time evolution in QM and QFT. Via Stone\u2019s theorem, it establishes the correspondence between self-adjoint Hamiltonians and unitary time evolution \u2014 the mechanism making the mass gap (a spectral property of H) physically meaningful as the decay rate of correlations.",
+    diffRationale: "The rigorous statement via Stone\u2019s theorem requires Mathlib\u2019s existing semigroup theory plus the spectral theorem for unbounded self-adjoint operators. The equation itself is a definition once Stone\u2019s theorem is available, but that theorem is the substantial prerequisite.",
+    ref: "Reed & Simon Vol. II, Ch. X", url: "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation",
+    links: [
+      { title: "Stone\u2019s theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups", type: "wiki" },
+      { title: "Stone\u2019s theorem lecture notes (OU)", url: "https://math.ou.edu/~cremling/teaching/lecturenotes/fa-new/ln13.pdf", type: "paper" },
+      { title: "Mathlib: InnerProductSpace.LinearPMap", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html", type: "mathlib" },
+    ]
+  },
+  epstein_glaser: {
+    desc: "Causal perturbation theory: renormalization as extension of distributions, no cutoffs needed",
+    relevance: "Provides a mathematically rigorous framework for renormalization avoiding ill-defined manipulations. For Yang-Mills, it offers a rigorous perturbative expansion respecting causality and Lorentz covariance \u2014 essential for connecting the perturbative regime (asymptotic freedom) to the non-perturbative mass gap.",
+    diffRationale: "Core construction requires extending distributions defined away from diagonals to all of spacetime \u2014 a subtle problem involving H\u00f6rmander\u2019s scaling degree and causal factorization. Demands tempered distributions on \u211d\u207f (not in Mathlib), wavefront set analysis, and the inductive Bogoliubov-Epstein-Glaser construction, each a research-level formalization project.",
+    ref: "Epstein & Glaser (1973)", url: "https://en.wikipedia.org/wiki/Causal_perturbation_theory",
+    links: [
+      { title: "Causal perturbation theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Causal_perturbation_theory", type: "wiki" },
+      { title: "Causal perturbation theory (nLab)", url: "https://ncatlab.org/nlab/show/causal+perturbation+theory", type: "wiki" },
+      { title: "Multiplicative Renormalization in CPT (arXiv:2512.09918)", url: "https://arxiv.org/abs/2512.09918", type: "paper" },
+      { title: "Prange: Epstein-Glaser Renormalization (DESY thesis)", url: "https://www.physik.uni-hamburg.de/th2/ag-fredenhagen/dokumente/desy-thesis-00-047.pdf", type: "paper" },
+    ]
+  },
+  lattice: {
+    desc: "Regularize gauge theory on a discrete spacetime lattice; preserves gauge invariance exactly",
+    relevance: "The primary regularization scheme for non-perturbative Yang-Mills. By discretizing spacetime with spacing a, it provides a well-defined finite-dimensional approximation where the functional integral becomes an ordinary integral over compact group variables. Starting point for Balaban\u2019s constructive program and the lattice-to-continuum mass gap strategy.",
+    diffRationale: "Requires a lattice structure (\u2124\u1d48) with link variables in compact Lie group G, parallel transport via path-ordered products, gauge transformations at vertices, and Wilson loops. Lean4/Mathlib has compact groups and finite products but lacks the combinatorial lattice infrastructure and partition function formulation.",
+    ref: "Wilson (1974)", url: "https://en.wikipedia.org/wiki/Lattice_gauge_theory",
+    links: [
+      { title: "Lattice gauge theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lattice_gauge_theory", type: "wiki" },
+      { title: "Lattice gauge theories (Scholarpedia)", url: "http://www.scholarpedia.org/article/Lattice_gauge_theories", type: "wiki" },
+      { title: "Tong: Lattice Gauge Theory (Cambridge lectures)", url: "https://www.damtp.cam.ac.uk/user/tong/gaugetheory/4lattice.pdf", type: "paper" },
+      { title: "Wilson: Origins of Lattice Gauge Theory (arXiv:hep-lat/0412043)", url: "https://arxiv.org/abs/hep-lat/0412043", type: "paper" },
+    ]
+  },
+  wilson: {
+    desc: "Wilson\u2019s lattice action using path-ordered exponentials around plaquettes",
+    relevance: "The standard lattice discretization of Yang-Mills: S_W = \u03b2 \u2211 (1 - (1/N) Re Tr U_p). Converges to the continuum Yang-Mills action as a \u2192 0. Its properties (gauge invariance, positive definiteness, correct classical limit) are prerequisites for the lattice mass gap program.",
+    diffRationale: "A finite sum of traces of products of group elements, computationally well-defined. Mathlib has matrix groups, traces, and finite sums. Medium difficulty from proving the correct classical limit (expanding U = exp(iaA) and matching the continuum F\u00b2 term) and gauge invariance under vertex transformations.",
+    ref: "Wilson (1974), Phys. Rev. D 10", url: "https://en.wikipedia.org/wiki/Wilson_action",
+    links: [
+      { title: "Wilson action (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wilson_action", type: "wiki" },
+      { title: "Wilson loop (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wilson_loop", type: "wiki" },
+      { title: "Tong: Lattice Gauge Theory (Wilson action derivation)", url: "https://www.damtp.cam.ac.uk/user/tong/gaugetheory/4lattice.pdf", type: "paper" },
+      { title: "Kogut: Lattice Gauge Theory and Spin Systems (Rev. Mod. Phys.)", url: "https://scalettar.physics.ucdavis.edu/p219a/RevModPhys.51.659.pdf", type: "paper" },
+    ]
+  },
+  transfer: {
+    desc: "Transfer matrix connects Euclidean lattice to Hamiltonian formulation",
+    relevance: "Connects the Euclidean lattice partition function to the Hamiltonian via Z = Tr(T\u207f), with eigenvalues exp(-E_n). The mass gap on the lattice equals -log(\u03bb\u2081/\u03bb\u2080) where \u03bb\u2080, \u03bb\u2081 are the two largest eigenvalues. This is how Euclidean lattice data yields spectral (Hamiltonian) information \u2014 the crucial bridge in the lattice strategy.",
+    diffRationale: "Constructing the transfer matrix requires defining the Hilbert space of states on a spatial lattice slice (L\u00b2 of gauge configurations on links), decomposing the Wilson action into spatial/temporal plaquettes, and proving T is a positive self-adjoint trace-class operator. Gauge invariance constraints (Gauss\u2019s law) complicate the Hilbert space structure.",
+    ref: "Kogut & Susskind (1975)", url: "https://en.wikipedia.org/wiki/Transfer-matrix_method",
+    links: [
+      { title: "Tong: Lattice Gauge Theory (transfer matrix)", url: "https://www.damtp.cam.ac.uk/user/tong/gaugetheory/4lattice.pdf", type: "paper" },
+      { title: "Kogut: Lattice Gauge Theory (Rev. Mod. Phys. 51, 659)", url: "https://scalettar.physics.ucdavis.edu/p219a/RevModPhys.51.659.pdf", type: "paper" },
+      { title: "Transfer-matrix method (Wikipedia)", url: "https://en.wikipedia.org/wiki/Transfer-matrix_method", type: "wiki" },
+      { title: "Spectral calculations with MPS for SU(2) lattice gauge (Phys. Rev. X)", url: "https://journals.aps.org/prx/abstract/10.1103/PhysRevX.7.041046", type: "paper" },
+    ]
+  },
+  lattice_gap: {
+    desc: "Mass gap on finite lattice: spectral gap of the transfer matrix",
+    relevance: "Proving a spectral gap for the transfer matrix on a finite lattice is a concrete, well-posed stepping stone. On a finite lattice with coupling g, the transfer matrix has discrete spectrum and the gap can be bounded below using cluster expansions. This must be established before the much harder continuum limit.",
+    diffRationale: "Requires cluster expansion methods (Glimm-Jaffe-Spencer) or Balaban\u2019s renormalization group to control the gap uniformly in lattice volume. Even on a finite lattice, the Hilbert space is infinite-dimensional (L\u00b2 of gauge fields), so the gap is not automatic. Formalizing cluster expansions \u2014 combinatorial estimates on polymer activities \u2014 is substantial.",
+    ref: "Balaban (1984-1989) series", url: "https://en.wikipedia.org/wiki/Lattice_gauge_theory",
+    links: [
+      { title: "Chatterjee: Mass gap implies quark confinement (WHCGP)", url: "https://web.math.ucsb.edu/~drm/WHCGP/beam-confinement-3-WHCGP-trans.pdf", type: "paper" },
+      { title: "Douglas: Status of Yang-Mills Millennium Problem (Clay)", url: "https://www.claymath.org/library/annual_report/douglas_quantum_yang_mills.pdf", type: "paper" },
+      { title: "Existence and Mass Gap in QYM Theory (MDPI survey)", url: "https://www.mdpi.com/2813-9542/2/1/2", type: "paper" },
+      { title: "Quantum computation of mass gap (arXiv:2512.21282)", url: "https://arxiv.org/html/2512.21282", type: "paper" },
+    ]
+  },
+  continuum: {
+    desc: "Taking lattice spacing a \u2192 0 while preserving the mass gap; requires asymptotic freedom",
+    relevance: "THE core technical challenge of the lattice strategy. Asymptotic freedom tells us g(a) \u2192 0 as a \u2192 0, and the question is whether \u0394(a) converges to \u0394 > 0. This is what Balaban\u2019s 10-paper series (1984-1989) partially established for 3D. Extending to 4D is essentially the Millennium Problem.",
+    diffRationale: "One of the hardest formalizations in the project. Requires Balaban\u2019s multi-scale renormalization group: block-spin transformations, background field expansions, cluster expansions at each scale, and uniform bounds on effective actions. The mathematical content spans ~500 pages of dense analysis. In Lean4, this means formalizing the entire RG framework plus detailed Gaussian integral estimates.",
+    ref: "Balaban (1989)", url: "https://en.wikipedia.org/wiki/Continuum_limit",
+    links: [
+      { title: "Balaban: RG approach to lattice gauge theories (Comm. Math. Phys. 1984)", url: "https://link.springer.com/article/10.1007/BF01215223", type: "paper" },
+      { title: "Balaban: UV stability of 3D lattice gauge theories", url: "https://link.springer.com/article/10.1007/BF01229380", type: "paper" },
+      { title: "Dimock: The RG According to Balaban, I (Rev. Math. Phys.)", url: "https://www.worldscientific.com/doi/10.1142/S0129055X13300100", type: "paper" },
+      { title: "Lattice gauge theories (Scholarpedia, continuum limit)", url: "http://www.scholarpedia.org/article/Lattice_gauge_theories", type: "wiki" },
+    ]
+  },
+  ym_mass_gap: {
+    desc: "Clay Millennium Problem: prove existence of a QYM theory with mass gap \u0394 > 0 for any compact simple G",
+    relevance: "This IS the target theorem \u2014 the Clay Millennium Prize Problem ($1,000,000). For any compact simple gauge group G, prove that quantum Yang-Mills theory on \u211d\u2074 exists as a non-trivial Wightman QFT with Hamiltonian spectral gap \u0394 > 0. Everything in PhysProof exists to formalize this statement and provide scaffolding toward its resolution.",
+    diffRationale: "An open Millennium Prize Problem \u2014 unsolved in 25+ years since Jaffe-Witten\u2019s formulation. The difficulty is not merely formalization but the underlying mathematics. Even stating it precisely in Lean4 requires the full stack (Wightman axioms, gauge theory, spectral theory). Proving it would require completing Balaban\u2019s program in 4D or an entirely new approach. The \u2018millennium\u2019 rating reflects this is beyond current mathematical knowledge.",
+    ref: "Jaffe & Witten (2000)", url: "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+    links: [
+      { title: "Clay Mathematics Institute: Yang-Mills problem", url: "https://www.claymath.org/millennium/yang-mills-the-maths-gap/", type: "wiki" },
+      { title: "Jaffe & Witten: Quantum Yang-Mills Theory (official statement, PDF)", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf", type: "paper" },
+      { title: "Yang-Mills existence and mass gap (Wikipedia)", url: "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap", type: "wiki" },
+      { title: "LeanMillenniumPrizeProblems (Lean4 formalization)", url: "https://github.com/lean-dojo/LeanMillenniumPrizeProblems", type: "lean" },
+      { title: "PhysLean: Digitalising physics in Lean 4", url: "https://github.com/HEPLean/PhysLean", type: "lean" },
+      { title: "Tooby-Smith: Interactive Theorem Provers in Physics (Adv. Sci. 2025)", url: "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202517294", type: "paper" },
+    ]
+  },
+  pvm_bridge: {
+    desc: "Bridge between Mathlib's CFC and projection-valued measures for the unbounded spectral theorem",
+    relevance: "Mathlib has CFC (Continuous Functional Calculus) for C*-algebras but NOT projection-valued measures. This phase builds PVMs directly and shows CFC-compatible bounded operators admit a PVM, creating the base case for the unbounded spectral theorem via bounded transform.",
+    diffRationale: "500\u20131500 lines estimated. Must build PVM infrastructure from scratch (no Mathlib support), then connect to CFC. PR #36520 (compact self-adjoint spectral theorem) opened March 2026 may help but is not merged.",
+    ref: "Reed & Simon Vol. I, Ch. VII", url: "https://en.wikipedia.org/wiki/Projection-valued_measure",
+    links: [
+      { title: "Mathlib PR #36520: Compact self-adjoint spectral theorem", url: "https://github.com/leanprover-community/mathlib4/pull/36520", type: "mathlib" },
+      { title: "Projection-valued measure (Wikipedia)", url: "https://en.wikipedia.org/wiki/Projection-valued_measure", type: "wiki" },
+      { title: "Borel functional calculus (Wikipedia)", url: "https://en.wikipedia.org/wiki/Borel_functional_calculus", type: "wiki" },
+    ]
+  },
+  poincare: {
+    desc: "The Poincar\u00e9 group: semidirect product of Lorentz group and spacetime translations",
+    relevance: "The Wightman axioms require a strongly continuous unitary representation of the Poincar\u00e9 group. Without formalizing this symmetry group, the axioms cannot even be stated. The spectral condition (positive energy) is defined via the translation subgroup's spectrum.",
+    diffRationale: "Mathlib has Lorentz group basics via PhysLean. Need: semidirect product structure, covering group (SL(2,\u2102) \u22c9 \u211d\u2074), strongly continuous unitary representations, and the spectral condition on the translation generators.",
+    ref: "Streater & Wightman Ch. 1", url: "https://en.wikipedia.org/wiki/Poincar%C3%A9_group",
+    links: [
+      { title: "Poincar\u00e9 group (Wikipedia)", url: "https://en.wikipedia.org/wiki/Poincar%C3%A9_group", type: "wiki" },
+      { title: "PhysLean: Lorentz group formalization", url: "https://physlean.com/", type: "lean" },
+      { title: "Wightman axioms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wightman_axioms", type: "wiki" },
+    ]
+  },
+  phys_constants: {
+    desc: "Fundamental physical constants (\u210f, c, G) as typed quantities with dimensional analysis",
+    relevance: "The Yang-Mills action and mass gap definition use coupling constants and physical units. Type-safe constants prevent dimensional errors throughout the formalization.",
+    diffRationale: "Straightforward once Units.lean is complete. Define constants with correct dimensions and verify basic relations.",
+    ref: "NIST CODATA fundamental constants",
+    links: [{ title: "NIST CODATA constants", url: "https://physics.nist.gov/cuu/Constants/", type: "wiki" }]
+  },
+  convention: {
+    desc: "Metric signature conventions and index notation for relativistic physics",
+    relevance: "Consistent sign conventions (-,+,+,+) vs (+,-,-,-) affect every formula in QFT. Formalizing the choice prevents sign errors.",
+    diffRationale: "Simple definitions. The main challenge is ensuring downstream code uses the convention consistently.",
+    ref: "Peskin & Schroeder conventions",
+    links: [{ title: "Metric signature (Wikipedia)", url: "https://en.wikipedia.org/wiki/Metric_signature", type: "wiki" }]
+  },
+  semigroup: {
+    desc: "Strongly continuous one-parameter semigroups and the Hille-Yosida generation theorem",
+    relevance: "C\u2080-semigroups provide the mathematical framework for time evolution in dissipative quantum systems. The Hille-Yosida theorem characterizes which unbounded operators generate semigroups.",
+    diffRationale: "Mathlib has no C\u2080-semigroup library. Must build: strong continuity, infinitesimal generators, resolvent estimates, and the full Hille-Yosida theorem.",
+    ref: "Engel & Nagel: One-Parameter Semigroups",
+    links: [
+      { title: "C\u2080-semigroup (Wikipedia)", url: "https://en.wikipedia.org/wiki/C0-semigroup", type: "wiki" },
+      { title: "Hille-Yosida theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hille%E2%80%93Yosida_theorem", type: "wiki" },
+    ]
+  },
+  representations: {
+    desc: "Adjoint, fundamental, and tensor product representations of Lie groups",
+    relevance: "Yang-Mills theory requires the adjoint representation for gauge fields and fundamental representations for matter fields. The structure constants and Killing form come from representation theory.",
+    diffRationale: "Mathlib has abstract representation theory but not concrete matrix representations of SU(n)/SO(n). Must bridge abstract and concrete.",
+    ref: "Hall: Lie Groups, Lie Algebras, Ch. 4",
+    links: [
+      { title: "Representation theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Representation_theory", type: "wiki" },
+      { title: "Adjoint representation (Wikipedia)", url: "https://en.wikipedia.org/wiki/Adjoint_representation", type: "wiki" },
+    ]
+  },
+  associated_bundle: {
+    desc: "Associated bundle P \u00d7_G F construction for vector bundles from principal bundles",
+    relevance: "Matter fields in Yang-Mills theory live in associated bundles. The construction P \u00d7_G V (where V is a representation of G) gives the vector bundle where fermion/boson fields take values.",
+    diffRationale: "Requires careful handling of the quotient by the diagonal G-action. Mathlib has FiberBundle but not the associated bundle construction.",
+    ref: "Husem\u00f6ller: Fibre Bundles, Ch. 4",
+    links: [{ title: "Associated bundle (Wikipedia)", url: "https://en.wikipedia.org/wiki/Associated_bundle", type: "wiki" }]
+  },
+  gauge_transform: {
+    desc: "Gauge group, gauge orbits, and gauge equivalence of connections",
+    relevance: "Physical observables in Yang-Mills theory must be gauge-invariant. The gauge group acts on connections, and the Yang-Mills action is invariant under this action. The mass gap must be defined on gauge orbits.",
+    diffRationale: "Requires proving the gauge group is an infinite-dimensional Lie group acting smoothly on connections. Domain management for the transformed operators is nontrivial.",
+    ref: "Donaldson & Kronheimer: Geometry of 4-Manifolds",
+    links: [{ title: "Gauge transformation (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gauge_transformation", type: "wiki" }]
+  },
+  hamiltonian: {
+    desc: "Hamiltonian mechanics via Legendre transform from Lagrangian formalism",
+    relevance: "The Hamiltonian generates time evolution and its spectrum defines the mass gap. The Legendre transform connects the Lagrangian (action principle) to the Hamiltonian (energy operator).",
+    diffRationale: "Moderate. Requires formalizing the Legendre transform and canonical Poisson brackets on cotangent bundles.",
+    ref: "Arnold: Mathematical Methods of Classical Mechanics",
+    links: [{ title: "Hamiltonian mechanics (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hamiltonian_mechanics", type: "wiki" }]
+  },
+  maxwell: {
+    desc: "Maxwell's equations as U(1) Yang-Mills theory \u2014 the abelian special case",
+    relevance: "Electromagnetism is the simplest gauge theory (G = U(1)). It serves as a concrete test case: the free photon field is a Wightman QFT with mass gap = 0. Verifying Maxwell as a special case of Yang-Mills validates the general framework.",
+    diffRationale: "Should follow directly from YangMillsClassical.lean by specializing G = U(1). The abelian case simplifies many formulas (F = dA, no A \u2227 A term).",
+    ref: "Jackson: Classical Electrodynamics",
+    links: [{ title: "Maxwell's equations (Wikipedia)", url: "https://en.wikipedia.org/wiki/Maxwell%27s_equations", type: "wiki" }]
+  },
+  hilbert_qm: {
+    desc: "Hilbert space formulation of quantum mechanics: states, observables, Born rule",
+    relevance: "The mathematical framework for all quantum physics. States are vectors in H, observables are self-adjoint operators, and measurement probabilities come from the Born rule |<\u03c6|\u03c8>|\u00b2.",
+    diffRationale: "Mostly definitional work building on Mathlib's InnerProductSpace. The Born rule and measurement postulates need careful formalization.",
+    ref: "von Neumann: Mathematical Foundations of QM",
+    links: [{ title: "Mathematical formulation of QM (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mathematical_formulation_of_quantum_mechanics", type: "wiki" }]
+  },
+  harmonic_osc: {
+    desc: "Quantum harmonic oscillator with creation/annihilation operators and Fock space",
+    relevance: "The harmonic oscillator is the building block of free quantum field theory. Creation/annihilation operators (a\u2020, a) and the number operator N = a\u2020a form the basis of second quantization.",
+    diffRationale: "Requires proving the CCR algebra [a, a\u2020] = 1 and diagonalizing the Hamiltonian H = \u210f\u03c9(N + 1/2) on Fock space.",
+    ref: "Sakurai: Modern Quantum Mechanics, Ch. 2",
+    links: [{ title: "Quantum harmonic oscillator (Wikipedia)", url: "https://en.wikipedia.org/wiki/Quantum_harmonic_oscillator", type: "wiki" }]
+  },
+  haag_kastler: {
+    desc: "Algebraic quantum field theory: local observables as C*-algebras on spacetime regions",
+    relevance: "Alternative axiomatization of QFT complementing Wightman. Local algebras A(O) assigned to spacetime regions satisfy isotony, locality, and covariance. Provides operator-algebraic tools for proving structural theorems.",
+    diffRationale: "Mathlib has C*-algebras and von Neumann algebras. Need to formalize: net of local algebras, Haag-Kastler axioms, and connection to Wightman framework.",
+    ref: "Haag: Local Quantum Physics",
+    links: [{ title: "Local quantum field theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Local_quantum_field_theory", type: "wiki" }]
+  },
+  mass_gap_lattice: {
+    desc: "Lattice approach to proving the Yang-Mills mass gap via discrete approximation",
+    relevance: "One of the main attack strategies: prove the mass gap on a finite lattice, then take the continuum limit. Wilson's lattice gauge theory provides a non-perturbative definition.",
+    diffRationale: "Hard. Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. No existing formalization to build on.",
+    ref: "Wilson (1974), Creutz: Quarks, Gluons and Lattices",
+    links: [{ title: "Lattice gauge theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lattice_gauge_theory", type: "wiki" }]
+  },
+  mass_gap_os: {
+    desc: "Euclidean approach to the mass gap via Osterwalder-Schrader reconstruction",
+    relevance: "Alternative strategy: construct the Euclidean (imaginary time) theory, verify OS axioms including reflection positivity, then reconstruct the Minkowski QFT via the OS reconstruction theorem.",
+    diffRationale: "Hard. Requires Euclidean functional integrals, reflection positivity, and the full OS reconstruction theorem. More analytical than the lattice approach.",
+    ref: "Glimm & Jaffe: Quantum Physics, Ch. 6-8",
+    links: [{ title: "Osterwalder-Schrader axioms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms", type: "wiki" }]
+  },
 };
 
 // Build edges from blocks
@@ -716,49 +1200,17 @@ NODES.forEach(function(n) {
   });
 });
 
-var selectedNode = null;
+var DIFF_STARS = {
+  millennium: "\\u2605\\u2605\\u2605\\u2605\\u2605",
+  "very-hard": "\\u2605\\u2605\\u2605\\u2605",
+  hard: "\\u2605\\u2605\\u2605",
+  medium: "\\u2605\\u2605",
+  easy: "\\u2605",
+};
 
-// Merge live data from API — updates status, difficulty, and sorry count
-function mergeApiData(sorrys) {
-  if (!sorrys || !sorrys.length) return;
-  var fileMap = {};
-  sorrys.forEach(function(s) {
-    var f = (s.file || "").replace(/^PhysProof\\//, "");
-    if (!fileMap[f]) fileMap[f] = { total: 0, done: 0, statuses: [], difficulties: [] };
-    fileMap[f].total++;
-    if (s.status === "done") fileMap[f].done++;
-    fileMap[f].statuses.push(s.status);
-    if (s.difficulty) fileMap[f].difficulties.push(s.difficulty);
-  });
-  var diffOrder = ["trivial","easy","medium","hard","very-hard","millennium"];
-  NODES.forEach(function(n) {
-    var fm = fileMap[n.file];
-    if (fm) {
-      n.sorry = fm.total - fm.done;
-      // Derive node status from sorry statuses
-      if (fm.done === fm.total) {
-        n.status = "done";
-      } else if (fm.statuses.indexOf("stuck") >= 0) {
-        n.status = "stuck";
-      } else if (fm.statuses.indexOf("in-progress") >= 0) {
-        n.status = "in-progress";
-      } else if (fm.statuses.indexOf("ready") >= 0) {
-        n.status = "ready";
-      } else if (fm.statuses.every(function(st) { return st === "blocked" || st === "done"; })) {
-        n.status = "blocked";
-      }
-      // Use highest difficulty from file
-      var maxDiff = 0;
-      fm.difficulties.forEach(function(d) {
-        var idx = diffOrder.indexOf(d);
-        if (idx > maxDiff) maxDiff = idx;
-      });
-      if (fm.difficulties.length > 0) n.difficulty = diffOrder[maxDiff];
-    }
-  });
-}
-
-function trunc(s, n) { return s.length > n ? s.slice(0, n-1) + "\\u2026" : s; }
+// ============================================================
+// Markdown renderer (for CLAUDE.md modal and lessons)
+// ============================================================
 
 function renderMd(src) {
   var lines = (src||"").split("\\n"), out = [], inCode = false, inList = false, listTag = "";
@@ -811,69 +1263,455 @@ function inlineMd(s) {
   return s;
 }
 
-function renderStats() {
-  var totalSorry = 0, doneSorry = 0, milestones = 0, statusCounts = {};
-  NODES.forEach(function(n) {
-    totalSorry += n.sorry;
-    if (n.status === "done") doneSorry += n.sorry;
-    if (n.milestone) milestones++;
-    statusCounts[n.status] = (statusCounts[n.status] || 0) + 1;
-  });
-  var items = [
-    { label: "Modules", value: NODES.length, color: "#aaa" },
-    { label: "Sorry's", value: totalSorry, color: "#E24B4A" },
-    { label: "Proven", value: doneSorry, color: "#1D9E75" },
-    { label: "Ready", value: (statusCounts["ready"]||0) + (statusCounts["open"]||0), color: "#BA7517" },
-    { label: "Blocked", value: statusCounts["blocked"]||0, color: "#5F5E5A" },
-    { label: "Milestones", value: milestones, color: "#993556" },
+function trunc(s, n) { return s.length > n ? s.slice(0, n-1) + "\\u2026" : s; }
+
+// ============================================================
+// Header & Stats rendering (static shell — rendered once, updated on data refresh)
+// ============================================================
+
+function renderHeader() {
+  // Skip re-render while popups are visible to avoid nuking them mid-use
+  if (logoTooltipVisible || alffaVideoPinned) return;
+  var navLinks = [
+    { href: '/', label: 'Graph', id: 'graph' },
+    { href: '/table', label: 'Table', id: 'table' },
+    { href: '/live', label: 'Live', id: 'live' },
   ];
-  document.getElementById("stats-row").innerHTML = '<div class="stats">' + items.map(function(s) {
-    return '<div class="stat"><div class="stat-value" style="color:'+s.color+'">'+s.value+'</div><div class="stat-label">'+s.label+'</div></div>';
-  }).join("") + '</div>';
+  var navHtml = navLinks.map(function(n) {
+    return '<a href="' + n.href + '" class="nav-link' + (n.id === currentView ? ' active' : '') + '" data-nav="' + n.id + '">' + n.label + '</a>';
+  }).join('');
+
+  var syncHtml = '';
+  if (appData) {
+    var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
+    var buildStatus = (appData.state && appData.state.build_status) || 'unknown';
+    if (syncTime) {
+      var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
+      syncHtml = '<span style="color:' + bsColor + '">&bull;</span> Last synced ' + relTime(syncTime) + ' &middot; build: ' + esc(buildStatus);
+    } else {
+      syncHtml = '&#9675; no sync yet';
+    }
+  } else {
+    syncHtml = '&#9675; loading...';
+  }
+
+  document.getElementById('header').innerHTML =
+    '<div class="pp-header">'
+    + '<div style="display:flex;align-items:center;gap:14px">'
+    + '<div class="logo-wrap" id="logo-wrap">${LOGO_SVG}<div class="logo-tooltip" id="logo-tooltip">'
+    + '<p><strong>1. The U-loop</strong> \u2014 The overall shape references John Archibald Wheeler\u2019s \u201Cparticipatory universe\u201D diagram: a U where the observer at one end looks back at the origin, creating a self-referential loop. Wheeler argued reality is a closed circuit between observer and observed. The loop is continuous but open at the top \u2014 it reaches <em>toward</em> closure without claiming completion, mirroring the subtitle\u2019s \u201Ctoward a formally tractable, constructive \u2018it from bit.\u2019\u201D</p>'
+    + '<p><strong>Filled dot (left) = \u201CBit\u201D</strong> \u2014 Represents constructive proof, type theory, formal information. It\u2019s solid because proofs in constructive type theory are <em>witnesses</em> \u2014 complete computational objects you can run, not just existence claims. The line merges seamlessly into it: in a constructive foundation, the formal system is self-contained and self-justifying.</p>'
+    + '<p><strong>Open dot (right) = \u201CIt\u201D</strong> \u2014 Represents physics, physical reality. It\u2019s hollow because reality is what the formalization reaches toward but doesn\u2019t claim to <em>be</em>. The line meets it from outside without penetrating the interior \u2014 foundational physics is the target, not the starting material. The openness also signals the empirical: physics always has room for the next observation to reshape the structure.</p>'
+    + '<p><strong>The gapped turnstile</strong> \u2014 The two horizontal bars form a broken turnstile symbol (\u22A2), which in logic and type theory means \u201Cproves\u201D or \u201Cthe context entails the term.\u201D The gap between them serves double duty:</p>'
+    + '<p>\u2022 It\u2019s the <strong>mass gap</strong> (\u0394 > 0) from the Yang-Mills problem \u2014 the spectral gap between vacuum and the first excited state, the sharpest open challenge where this program meets irreducible physics</p>'
+    + '<p>\u2022 It represents the <strong>constructive gap</strong> \u2014 the space between what type theory can currently formalize (classical gauge fields, categorical quantum mechanics) and what remains unconstructed (non-perturbative QFT, renormalization, confinement). The project lives in this gap, working to narrow it</p>'
+    + '</div></div>'
+    + '<div>'
+    + '<h1 style="display:flex;align-items:center;gap:10px">PhysProof <span class="alffa-wrap" id="alffa-wrap">${ALFFA_SVG}</span></h1>'
+    + '<div class="pp-subtitle">Formalizing foundational physics in computational type theory &mdash; toward a formally tractable, constructive \\u201cit from bit\\u201d &nbsp;<a href="#" onclick="document.getElementById(\\u0027claude-md-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="color:var(--amber);text-decoration:none;font-size:9px;border:1px solid var(--amber);padding:1px 5px;border-radius:3px;opacity:0.7">CLAUDE.md</a></div>'
+    + '<div id="stats-inline"></div>'
+    + '</div>'
+    + '</div>'
+    + '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">'
+    + '<div style="display:flex;gap:6px">' + navHtml + '</div>'
+    + '<div class="pp-sync">' + syncHtml + '</div>'
+    + '</div>'
+    + '</div>';
+
+  // Bind nav click handlers (pushState)
+  document.querySelectorAll('[data-nav]').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      var viewId = el.getAttribute('data-nav');
+      navigateTo(viewId);
+    });
+  });
+
+  // Logo tooltip: show after 1.43s hover, persist while hovering
+  var logoWrap = document.getElementById('logo-wrap');
+  var logoTip = document.getElementById('logo-tooltip');
+  if (logoWrap && logoTip) {
+    // Restore state after re-render
+    if (logoTooltipVisible) logoTip.classList.add('visible');
+    logoWrap.addEventListener('mouseenter', function() {
+      logoHoverTimer = setTimeout(function() {
+        logoTooltipVisible = true;
+        logoTip.classList.add('visible');
+      }, 1430);
+    });
+    logoWrap.addEventListener('mouseleave', function() {
+      clearTimeout(logoHoverTimer);
+      logoHoverTimer = null;
+      logoTooltipVisible = false;
+      logoTip.classList.remove('visible');
+    });
+  }
+
+  // Alffa video: hover 1.43s to show, click to pin, close button to dismiss
+  var alffaWrap = document.getElementById('alffa-wrap');
+  var alffaPopup = document.getElementById('alffa-video-popup');
+  var alffaContent = document.getElementById('alffa-video-content');
+  var alffaClose = document.getElementById('alffa-video-close');
+  var alffaCursorX = 0, alffaCursorY = 0;
+
+  function showAlffaVideo() {
+    var popW = 533, popH = 400;
+    var left = alffaCursorX + 16;
+    var top = alffaCursorY - popH / 2;
+    if (left + popW > window.innerWidth) left = alffaCursorX - popW - 16;
+    if (top < 8) top = 8;
+    if (top + popH > window.innerHeight - 8) top = window.innerHeight - popH - 8;
+    alffaPopup.style.left = left + 'px';
+    alffaPopup.style.top = top + 'px';
+    // Make visible FIRST, then insert iframe so autoplay fires while visible
+    alffaPopup.classList.add('visible');
+    alffaVideoVisible = true;
+    requestAnimationFrame(function() {
+      alffaContent.innerHTML = '<iframe src="https://www.youtube.com/embed/ROW78Gybjm0?autoplay=1&mute=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+    });
+  }
+
+  function hideAlffaVideo() {
+    clearTimeout(alffaHoverTimer);
+    alffaHoverTimer = null;
+    alffaVideoVisible = false;
+    alffaVideoPinned = false;
+    alffaPopup.classList.remove('visible', 'pinned');
+    alffaContent.innerHTML = '';
+  }
+
+  if (alffaWrap) {
+    alffaWrap.addEventListener('mousemove', function(e) {
+      alffaCursorX = e.clientX;
+      alffaCursorY = e.clientY;
+    });
+    alffaWrap.addEventListener('mouseenter', function(e) {
+      if (alffaVideoPinned) return;
+      alffaCursorX = e.clientX;
+      alffaCursorY = e.clientY;
+      alffaHoverTimer = setTimeout(showAlffaVideo, 1430);
+    });
+    alffaWrap.addEventListener('mouseleave', function() {
+      if (alffaVideoPinned) return;
+      clearTimeout(alffaHoverTimer);
+      alffaHoverTimer = null;
+      if (alffaVideoVisible) {
+        alffaVideoVisible = false;
+        alffaPopup.classList.remove('visible');
+        alffaContent.innerHTML = '';
+      }
+    });
+    // Click to pin
+    alffaWrap.addEventListener('click', function() {
+      if (alffaVideoVisible && !alffaVideoPinned) {
+        alffaVideoPinned = true;
+        alffaPopup.classList.add('pinned');
+      } else if (!alffaVideoVisible) {
+        alffaCursorX = alffaWrap.getBoundingClientRect().right;
+        alffaCursorY = alffaWrap.getBoundingClientRect().top;
+        showAlffaVideo();
+        alffaVideoPinned = true;
+        alffaPopup.classList.add('pinned');
+      }
+    });
+  }
+  if (alffaClose) {
+    alffaClose.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hideAlffaVideo();
+    });
+  }
+}
+
+function renderStats() {
+  if (!appData) return;
+  var state = appData.state;
+  var db = (state && state.sorry_db) || { stats: {}, sorrys: [] };
+  var st = db.stats || {};
+  var sorrys = db.sorrys || [];
+
+  // Compute stats from sorry_db (source of truth), aggregated per file
+  var totalSorry = 0, doneSorry = 0, moduleCount = 0, fileStatusCounts = {};
+  if (sorrys.length > 0) {
+    var fileMap = {};
+    sorrys.forEach(function(s) {
+      var f = (s.file || "").replace(/^PhysProof\\//, "");
+      if (!fileMap[f]) fileMap[f] = { total: 0, done: 0, statuses: [] };
+      fileMap[f].total++;
+      if (s.status === "done") fileMap[f].done++;
+      fileMap[f].statuses.push(s.status);
+    });
+    var files = Object.keys(fileMap);
+    moduleCount = files.length;
+    files.forEach(function(f) {
+      var fm = fileMap[f];
+      totalSorry += fm.total - fm.done;
+      doneSorry += fm.done;
+      // Derive module-level status (same logic as mergeApiData)
+      var status;
+      if (fm.done === fm.total) {
+        status = "done";
+      } else if (fm.statuses.indexOf("stuck") >= 0) {
+        status = "stuck";
+      } else if (fm.statuses.indexOf("in-progress") >= 0) {
+        status = "in-progress";
+      } else if (fm.statuses.indexOf("ready") >= 0) {
+        status = "ready";
+      } else if (fm.statuses.every(function(st) { return st === "blocked" || st === "done"; })) {
+        status = "blocked";
+      } else {
+        status = "open";
+      }
+      fileStatusCounts[status] = (fileStatusCounts[status] || 0) + 1;
+    });
+  } else {
+    // Fallback to NODES if no API data yet (exclude planned nodes)
+    var seen = {};
+    NODES.forEach(function(n) {
+      if (n.status === "planned") return;
+      if (!seen[n.file]) { seen[n.file] = true; moduleCount++; }
+      totalSorry += n.sorry;
+      if (n.status === "done") doneSorry += n.sorry;
+      var s = n.status || "open";
+      fileStatusCounts[s] = (fileStatusCounts[s] || 0) + 1;
+    });
+  }
+  // Milestones are a curated designation, only in NODES
+  var milestones = 0, milestoneDone = 0;
+  NODES.forEach(function(n) { if (n.milestone) { milestones++; if (n.status === "done") milestoneDone++; } });
+  var readyCount = (fileStatusCounts["ready"]||0) + (fileStatusCounts["open"]||0);
+  var blockedCount = fileStatusCounts["blocked"]||0;
+  var stuckCount = fileStatusCounts["stuck"]||0;
+  var inProgressCount = fileStatusCounts["in-progress"]||0;
+  var doneModules = fileStatusCounts["done"]||0;
+  var totalAllSorry = totalSorry + doneSorry;
+  var pct = totalAllSorry > 0 ? Math.round(doneSorry / totalAllSorry * 100) : 0;
+  var sessionCount = (appData.sessions || []).length;
+  var eventCount = (appData.events || []).length;
+
+  var sep = '<span class="pp-stat-sep">|</span>';
+  var html = '<div class="pp-stats">';
+  // Proof completion
+  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--green)">'+doneSorry+'</div><div class="pp-stat-label">proven</div></div>';
+  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text3)">/</div></div>';
+  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--red)">'+totalSorry+'</div><div class="pp-stat-label">open</div></div>';
+  html += sep;
+  // Modules
+  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text)">'+moduleCount+'</div><div class="pp-stat-label">modules</div></div>';
+  html += sep;
+  // Work status
+  if (inProgressCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--blue)">'+inProgressCount+'</div><div class="pp-stat-label">in progress</div></div>'; html += sep; }
+  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--amber)">'+readyCount+'</div><div class="pp-stat-label">ready</div></div>';
+  if (blockedCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--gray)">'+blockedCount+'</div><div class="pp-stat-label">blocked</div></div>'; }
+  if (stuckCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--red)">'+stuckCount+'</div><div class="pp-stat-label">stuck</div></div>'; }
+  html += sep;
+  // Activity
+  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--pink)">'+milestones+'</div><div class="pp-stat-label">milestones</div></div>';
+  html += sep;
+  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--purple)">'+sessionCount+'</div><div class="pp-stat-label">sessions</div></div>';
+  html += '</div>';
+
+  var target = document.getElementById('stats-inline') || document.getElementById('stats-row');
+  if (target) target.innerHTML = html;
+}
+
+// ============================================================
+// Graph View
+// ============================================================
+
+function mergeApiData(sorrys) {
+  if (!sorrys || !sorrys.length) return;
+  var fileMap = {};
+  sorrys.forEach(function(s) {
+    var f = (s.file || "").replace(/^PhysProof\\//, "");
+    if (!fileMap[f]) fileMap[f] = { total: 0, done: 0, statuses: [], difficulties: [] };
+    fileMap[f].total++;
+    if (s.status === "done") fileMap[f].done++;
+    fileMap[f].statuses.push(s.status);
+    if (s.difficulty) fileMap[f].difficulties.push(s.difficulty);
+  });
+  var diffOrder = ["trivial","easy","medium","hard","very-hard","millennium"];
+  NODES.forEach(function(n) {
+    var fm = fileMap[n.file];
+    if (fm) {
+      n.sorry = fm.total - fm.done;
+      if (fm.done === fm.total) {
+        n.status = "done";
+      } else if (fm.statuses.indexOf("stuck") >= 0) {
+        n.status = "stuck";
+      } else if (fm.statuses.indexOf("in-progress") >= 0) {
+        n.status = "in-progress";
+      } else if (fm.statuses.indexOf("ready") >= 0) {
+        n.status = "ready";
+      } else if (fm.statuses.every(function(st) { return st === "blocked" || st === "done"; })) {
+        n.status = "blocked";
+      }
+      var maxDiff = 0;
+      fm.difficulties.forEach(function(d) {
+        var idx = diffOrder.indexOf(d);
+        if (idx > maxDiff) maxDiff = idx;
+      });
+      if (fm.difficulties.length > 0) n.difficulty = diffOrder[maxDiff];
+    }
+  });
+}
+
+function renderGraphView() {
+  var content = document.getElementById('content');
+
+  var html = '<div class="main-3col">'
+    + '<div class="graph-wrap">'
+    + '<div id="graph-svg"></div>'
+    + '<div id="legend"></div>'
+    + '<div id="critical-path"></div>'
+    + '</div>'
+    + '<div class="right-sidebar">'
+    + '<div class="detail-panel" id="detail-panel">'
+    + '<div class="detail-empty">Click a node to inspect</div>'
+    + '</div>'
+    + '</div>'
+    + '</div>'
+    + '<div class="workflow">'
+    + '<span class="wf-label">WORKFLOW: </span>'
+    + '<span style="color:var(--green)">make session</span> &rarr; Claude Code reads briefing &rarr; picks top sorry &rarr; '
+    + 'edit/<span style="color:var(--amber)">lake build</span>/fix loop &rarr; '
+    + '<span style="color:var(--purple)">update-sorry.py</span> &rarr; journal &rarr; '
+    + '<span style="color:var(--coral)">make end</span>'
+    + '</div>';
+
+  content.innerHTML = html;
+
+  renderGraph();
+  renderDetail();
+  renderLegend();
+  renderCriticalPath();
 }
 
 function renderGraph() {
-  var W = 900, colW = 115, rowH = 72, offX = 20, offY = 30;
-  var nodeW = 105, nodeH = 42;
-  var phaseYOffset = { 1:0, 2:20, 3:40, 4:60, 5:70 };
+  var graphEl = document.getElementById("graph-svg");
+  if (!graphEl) return;
 
-  function gx(n) { return offX + n.x * colW + colW / 2; }
-  function gy(n) { return (phaseYOffset[n.phase] || 0) + offY + n.y * rowH + 18; }
+  // Responsive sizing based on container width
+  var containerW = graphEl.parentElement ? graphEl.parentElement.clientWidth : window.innerWidth;
+  var compact = containerW < 700;
+  var mid = !compact && containerW < 1000;
 
-  var phaseBgs = [
-    { p:1, y:0, h:210 }, { p:2, y:215, h:210 },
-    { p:3, y:430, h:200 }, { p:4, y:635, h:100 }, { p:5, y:740, h:90 },
-  ];
+  var nodeW = compact ? 100 : 120;
+  var nodeH = compact ? 40 : 46;
+  var colW = compact ? 112 : (mid ? 126 : 140);
+  var rowH = compact ? 62 : (mid ? 72 : 82);
+  var offX = compact ? 10 : 30;
+  var offY = compact ? 28 : 36;
+  var pad = compact ? 10 : 16;
+  var labelLen = compact ? 14 : 19;
+  var fontSize = compact ? 7 : 8;
 
-  // Compute phase stats for inline progress bars
+  // Determine max columns that fit
+  var maxCols = Math.max(2, Math.floor((containerW - offX * 2) / colW));
+
+  // Build responsive positions: re-flow nodes per phase if needed
+  var layoutNodes = NODES.map(function(n) {
+    return { id: n.id, phase: n.phase, ox: n.x, oy: n.y, lx: n.x, ly: n.y };
+  });
+
+  // Find the original max x across all nodes
+  var origMaxX = 0;
+  NODES.forEach(function(n) { if (n.x > origMaxX) origMaxX = n.x; });
+
+  // If viewport can fit all columns, use original positions
+  // Otherwise, re-flow each phase's nodes into maxCols columns
+  if (maxCols < origMaxX + 1) {
+    // Group nodes by phase
+    var phaseNodes = {};
+    layoutNodes.forEach(function(ln) {
+      if (!phaseNodes[ln.phase]) phaseNodes[ln.phase] = [];
+      phaseNodes[ln.phase].push(ln);
+    });
+    [1,2,3,4,5].forEach(function(p) {
+      var pn = phaseNodes[p];
+      if (!pn) return;
+      // Sort by original y then x to preserve reading order
+      pn.sort(function(a, b) { return a.oy - b.oy || a.ox - b.ox; });
+      // Assign to rows of maxCols width
+      pn.forEach(function(ln, i) {
+        ln.lx = i % maxCols;
+        ln.ly = Math.floor(i / maxCols);
+      });
+    });
+  }
+
+  // Build a lookup from node id to layout position
+  var layoutMap = {};
+  layoutNodes.forEach(function(ln) { layoutMap[ln.id] = ln; });
+
+  // Auto-compute phase bounds from layout positions
+  var phaseMeta = {};
+  layoutNodes.forEach(function(ln) {
+    if (!phaseMeta[ln.phase]) phaseMeta[ln.phase] = { minY: ln.ly, maxY: ln.ly, maxX: ln.lx };
+    if (ln.ly < phaseMeta[ln.phase].minY) phaseMeta[ln.phase].minY = ln.ly;
+    if (ln.ly > phaseMeta[ln.phase].maxY) phaseMeta[ln.phase].maxY = ln.ly;
+    if (ln.lx > phaseMeta[ln.phase].maxX) phaseMeta[ln.phase].maxX = ln.lx;
+  });
+
+  // Compute cumulative Y offsets so phases stack with gaps
+  var phaseGap = compact ? 16 : 24;
+  var phaseYStart = {};
+  var cumY = 0;
+  [1,2,3,4,5].forEach(function(p) {
+    var m = phaseMeta[p];
+    if (!m) return;
+    phaseYStart[p] = cumY;
+    var rows = m.maxY - m.minY;
+    cumY += offY + rows * rowH + nodeH + pad * 2 + phaseGap;
+  });
+
+  function gx(n) {
+    var ln = layoutMap[n.id];
+    return offX + ln.lx * colW + colW / 2;
+  }
+  function gy(n) {
+    var ln = layoutMap[n.id];
+    var m = phaseMeta[n.phase];
+    return phaseYStart[n.phase] + offY + pad + (ln.ly - m.minY) * rowH + nodeH / 2;
+  }
+
+  var maxLX = 0;
+  layoutNodes.forEach(function(ln) { if (ln.lx > maxLX) maxLX = ln.lx; });
+  var W = offX * 2 + (maxLX + 1) * colW;
+  var svgH = cumY - phaseGap + 10;
+
+  var phaseBgs = [1,2,3,4,5].map(function(p) {
+    var m = phaseMeta[p];
+    if (!m) return null;
+    var rows = m.maxY - m.minY;
+    return { p: p, y: phaseYStart[p], h: offY + rows * rowH + nodeH + pad * 2 };
+  }).filter(Boolean);
+
   var phaseStats = {};
   for (var pp = 1; pp <= 5; pp++) phaseStats[pp] = { total: 0, done: 0 };
   NODES.forEach(function(n) {
+    if (n.status === "planned") return;
     phaseStats[n.phase].total += n.sorry;
     if (n.status === "done") phaseStats[n.phase].done += n.sorry;
   });
 
-  var svgH = 870;
-  var svg = '<svg viewBox="0 0 '+W+' '+svgH+'" style="background:#0a0a0a;border-radius:8px;border:1px solid #1a1a1a">';
+  var svg = '<svg viewBox="0 0 '+W+' '+svgH+'" style="background:#0c0c0c;border-radius:8px">';
 
   phaseBgs.forEach(function(b) {
     var ps = phaseStats[b.p];
     var pct = ps.total > 0 ? Math.round((ps.done / ps.total) * 100) : 0;
     var pctW = ps.total > 0 ? (ps.done / ps.total) * 100 : 0;
     var phC = PHASE_COLORS[b.p];
-    svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="'+phC+'" opacity="0.07"/>';
-    // Phase title
-    svg += '<text x="6" y="'+(b.y+14)+'" font-size="9" fill="'+phC+'" opacity="0.85"'
+    svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="'+phC+'" opacity="0.12"/>';
+    svg += '<text x="6" y="'+(b.y+14)+'" font-size="9" fill="'+phC+'" opacity="1"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600" letter-spacing="0.08em">'
       + 'PHASE '+b.p+': '+PHASE_NAMES[b.p].toUpperCase()+'</text>';
-    // Progress bar (right-aligned)
     var barW = 120, barH = 8, barX = W - barW - 6, barY = b.y + 5;
     svg += '<rect x="'+barX+'" y="'+barY+'" width="'+barW+'" height="'+barH+'" rx="3" fill="#1a1a1a"/>';
     if (pctW > 0) {
       svg += '<rect x="'+barX+'" y="'+barY+'" width="'+(barW * pctW / 100)+'" height="'+barH+'" rx="3" fill="'+phC+'" opacity="0.7"/>';
     }
-    // Count + percent label
-    svg += '<text x="'+(barX - 4)+'" y="'+(barY + 7)+'" text-anchor="end" font-size="8" fill="'+phC+'" opacity="0.7"'
+    svg += '<text x="'+(barX - 4)+'" y="'+(barY + 7)+'" text-anchor="end" font-size="8" fill="'+phC+'" opacity="0.9"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="500">'
       + ps.done+'/'+ps.total+' · '+pct+'%</text>';
   });
@@ -884,12 +1722,18 @@ function renderGraph() {
     if (!from || !to) return;
     var x1 = gx(from), y1 = gy(from), x2 = gx(to), y2 = gy(to);
     var isSelected = selectedNode && (selectedNode.id === e.from || selectedNode.id === e.to);
-    var dx = x2 - x1, dy = y2 - y1;
-    var mx = x1 + dx * 0.5;
-    var curveOff = Math.abs(dy) > 100 ? dx * 0.15 : 0;
-    svg += '<path d="M'+x1+' '+(y1+nodeH/2)+' C'+(mx+curveOff)+' '+(y1+nodeH/2)+', '+(mx-curveOff)+' '+(y2-nodeH/2)+', '+x2+' '+(y2-nodeH/2)+'"'
-      + ' fill="none" stroke="'+(isSelected ? '#BA7517' : '#333')+'"'
-      + ' stroke-width="'+(isSelected ? 1.2 : 0.5)+'" opacity="'+(isSelected ? 0.9 : 0.4)+'"/>';
+    var dy = y2 - y1;
+    // Vertical exit/entry points
+    var ey1 = y1 + nodeH/2, ey2 = y2 - nodeH/2;
+    // For same-row or close nodes, use side exits
+    if (Math.abs(dy) < rowH * 0.3) {
+      ey1 = y1; ey2 = y2;
+    }
+    var mx = (x1 + x2) / 2;
+    var my = (ey1 + ey2) / 2;
+    svg += '<path d="M'+x1+' '+ey1+' C'+x1+' '+my+', '+x2+' '+my+', '+x2+' '+ey2+'"'
+      + ' fill="none" stroke="'+(isSelected ? '#BA7517' : '#555')+'"'
+      + ' stroke-width="'+(isSelected ? 1.5 : 0.8)+'" opacity="'+(isSelected ? 1 : 0.5)+'"/>';
   });
 
   NODES.forEach(function(n) {
@@ -906,32 +1750,34 @@ function renderGraph() {
 
     if (n.milestone) {
       svg += '<rect x="'+(px-nodeW/2-2)+'" y="'+(py-nodeH/2-2)+'" width="'+(nodeW+4)+'" height="'+(nodeH+4)+'" rx="7"'
-        + ' fill="none" stroke="'+phColor+'" stroke-width="1.5" opacity="0.4"'
+        + ' fill="none" stroke="'+phColor+'" stroke-width="1.5" opacity="0.6"'
         + (n.id === "ym_mass_gap" ? '' : ' stroke-dasharray="3 2"') + '/>';
     }
 
+    var isPlanned = n.status === "planned";
     svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5"'
-      + ' fill="'+(isSelected ? '#1e1e1e' : '#151515')+'"'
-      + ' stroke="'+(isSelected ? sc : '#3a3a3a')+'" stroke-width="'+(isSelected ? 1.5 : 0.8)+'"/>';
+      + ' fill="'+(isSelected ? '#222' : (isPlanned ? '#131318' : '#191919'))+'"'
+      + ' stroke="'+(isSelected ? sc : (isPlanned ? '#3a3a50' : '#4a4a4a'))+'"'
+      + ' stroke-width="'+(isSelected ? 1.5 : 1)+'"'
+      + (isPlanned ? ' stroke-dasharray="4 2"' : '') +'/>';
+    svg += '<circle cx="'+(px-nodeW/2+10)+'" cy="'+(py-6)+'" r="4" fill="'+sc+'"/>';
 
-    svg += '<circle cx="'+(px-nodeW/2+10)+'" cy="'+(py-5)+'" r="4" fill="'+sc+'"/>';
-
-    svg += '<text x="'+(px-nodeW/2+19)+'" y="'+(py-2)+'" font-size="7.5" fill="#e0e0e0"'
+    svg += '<text x="'+(px-nodeW/2+19)+'" y="'+(py-3)+'" font-size="'+fontSize+'" fill="'+(isPlanned ? '#888' : '#eee')+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="'+(n.milestone ? 600 : 400)+'">'
-      + esc(trunc(n.label, 16)) + '</text>';
+      + esc(trunc(n.label, labelLen)) + '</text>';
 
-    svg += '<text x="'+(px+nodeW/2-6)+'" y="'+(py+14)+'" font-size="7" fill="#888" text-anchor="end"'
-      + ' font-family="\\'JetBrains Mono\\', monospace">'+n.sorry+' sorry</text>';
+    svg += '<text x="'+(px+nodeW/2-6)+'" y="'+(py+15)+'" font-size="7" fill="'+(isPlanned ? '#666' : '#999')+'" text-anchor="end"'
+      + ' font-family="\\'JetBrains Mono\\', monospace">'+(isPlanned ? 'planned' : n.sorry+' sorry')+'</text>';
 
     var diffLabel = {millennium:"\\u2605\\u2605\\u2605\\u2605\\u2605", "very-hard":"\\u2605\\u2605\\u2605\\u2605", hard:"\\u2605\\u2605\\u2605", medium:"\\u2605\\u2605", easy:"\\u2605"};
-    svg += '<text x="'+(px-nodeW/2+10)+'" y="'+(py+14)+'" font-size="6.5" fill="#777"'
+    svg += '<text x="'+(px-nodeW/2+10)+'" y="'+(py+15)+'" font-size="6.5" fill="#999"'
       + ' font-family="\\'JetBrains Mono\\', monospace">'+(diffLabel[n.difficulty] || "\\u2605")+'</text>';
 
     svg += '</g>';
   });
 
   svg += '</svg>';
-  document.getElementById("graph-svg").innerHTML = svg;
+  graphEl.innerHTML = svg;
 
   document.querySelectorAll("[data-id]").forEach(function(el) {
     el.addEventListener("click", function() {
@@ -949,6 +1795,7 @@ function renderGraph() {
 
 function renderDetail() {
   var panel = document.getElementById("detail-panel");
+  if (!panel) return;
   if (!selectedNode) {
     panel.innerHTML = '<div class="detail-empty">Click a node to inspect</div>';
     return;
@@ -957,16 +1804,20 @@ function renderDetail() {
   var sc = STATUS_COLORS[n.status] || "#555";
   var blockedByNodes = NODES.filter(function(x){return (n.blockedBy||[]).indexOf(x.id) >= 0;});
   var blocksNodes = NODES.filter(function(x){return (n.blocks||[]).indexOf(x.id) >= 0;});
+  var nref = NODE_REFS[n.id];
 
   var html = '<div class="detail-content">';
+
+  // Header
   html += '<div class="detail-header">';
   html += '<span class="detail-dot" style="background:'+sc+'"></span>';
-  html += '<span class="detail-name">'+esc(n.label)+'</span>';
+  html += '<span class="detail-name" style="flex:1">'+esc(n.label)+'</span>';
   html += '<span class="detail-badge" style="background:'+PHASE_COLORS[n.phase]+'22;color:'+PHASE_COLORS[n.phase]+'">Phase '+n.phase+'</span>';
   html += '</div>';
 
+  // Status grid
   html += '<div class="detail-grid">';
-  [["Status", n.status], ["Difficulty", n.difficulty], ["Sorry's", n.sorry], ["File", (n.file||"").split("/").pop()]].forEach(function(kv) {
+  [["Status", n.status], ["Difficulty", n.difficulty], ["Sorry\u2019s", n.sorry], ["File", (n.file||"").split("/").pop()]].forEach(function(kv) {
     html += '<div><span class="k">'+kv[0]+': </span><span class="v">'+esc(String(kv[1]))+'</span></div>';
   });
   html += '</div>';
@@ -975,17 +1826,37 @@ function renderDetail() {
     html += '<div class="detail-file">PhysProof/'+esc(n.file)+'</div>';
   }
 
-  var nref = NODE_REFS[n.id];
+  // Description box with source
   if (nref) {
-    html += '<div style="margin-bottom:10px;padding:8px;border-radius:4px;background:#1a1a1a;border:1px solid #2a2a2a">';
+    html += '<div style="margin-bottom:12px;padding:8px;border-radius:4px;background:#1a1a1a;border:1px solid #2a2a2a">';
     html += '<div style="font-size:10px;color:#ccc;line-height:1.5;margin-bottom:4px">'+esc(nref.desc)+'</div>';
     html += '<div style="font-size:9px"><span style="color:#777">Source: </span>';
     html += '<a href="'+nref.url+'" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:none">'+esc(nref.ref)+'</a></div>';
     html += '</div>';
   }
 
+  // Relevance section
+  if (nref && nref.relevance) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title" style="color:var(--amber)">Why this matters</div>';
+    html += '<div class="detail-section-body">'+esc(nref.relevance)+'</div>';
+    html += '</div>';
+  }
+
+  // Difficulty rationale section
+  if (nref && nref.diffRationale) {
+    var diffColors = { millennium:"#993556", "very-hard":"#E24B4A", hard:"#BA7517", medium:"#5b9bd5", easy:"#1D9E75" };
+    var dc = diffColors[n.difficulty] || "#999";
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title" style="color:'+dc+'">Why '+esc(n.difficulty)+'</div>';
+    html += '<div class="detail-section-body">'+esc(nref.diffRationale)+'</div>';
+    html += '</div>';
+  }
+
+  // Dependencies
   if (blockedByNodes.length > 0) {
-    html += '<div style="margin-bottom:8px"><div class="dep-title" style="color:var(--red)">Blocked by</div>';
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title" style="color:var(--red)">Blocked by</div>';
     blockedByNodes.forEach(function(bn) {
       html += '<div class="dep-item"><span style="color:'+STATUS_COLORS[bn.status]+'">'+(STATUS_ICONS[bn.status]||"")+'</span> '+esc(bn.label)+'</div>';
     });
@@ -993,13 +1864,28 @@ function renderDetail() {
   }
 
   if (blocksNodes.length > 0) {
-    html += '<div><div class="dep-title" style="color:var(--green)">Unblocks</div>';
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title" style="color:var(--green)">Unblocks</div>';
     blocksNodes.forEach(function(bn) {
       html += '<div class="dep-item"><span style="color:'+STATUS_COLORS[bn.status]+'">'+(STATUS_ICONS[bn.status]||"")+'</span> '+esc(bn.label)+'</div>';
     });
     html += '</div>';
   }
 
+  // Research links
+  if (nref && nref.links && nref.links.length > 0) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title" style="color:#888">Research &amp; references</div>';
+    nref.links.forEach(function(link) {
+      html += '<div class="detail-link">';
+      html += '<span class="detail-link-badge '+esc(link.type)+'">'+esc(link.type)+'</span>';
+      html += '<a href="'+link.url+'" target="_blank" rel="noopener">'+esc(link.title)+'</a>';
+      html += '</div>';
+    });
+    html += '</div>';
+  }
+
+  // Millennium special box
   if (n.id === "ym_mass_gap") {
     html += '<div class="millennium-box">Clay Millennium Prize Problem #6. Worth $1,000,000. '
       + 'Every dependency must be discharged first. Then this sorry requires a mathematical breakthrough '
@@ -1008,9 +1894,12 @@ function renderDetail() {
 
   html += '</div>';
   panel.innerHTML = html;
+  panel.scrollTop = 0;
 }
 
 function renderLegend() {
+  var legendEl = document.getElementById("legend");
+  if (!legendEl) return;
   var html = '<div class="legend">';
   Object.keys(STATUS_COLORS).forEach(function(s) {
     html += '<div class="legend-item"><span class="legend-dot" style="background:'+STATUS_COLORS[s]+'"></span>'+s+'</div>';
@@ -1019,11 +1908,13 @@ function renderLegend() {
   html += '<div class="legend-item" style="margin-left:8px;color:#999">\\u2605 = difficulty</div>';
   html += '<div class="legend-item" style="color:#999">N sorry = open proofs</div>';
   html += '</div>';
-  document.getElementById("legend").innerHTML = html;
+  legendEl.innerHTML = html;
 }
 
 function renderCriticalPath() {
-  var path = ["unbounded_basic","adjoint","spectrum","spectral_measure","spectral_thm","stones_thm","ovd","wightman","ym_mass_gap"];
+  var cpEl = document.getElementById("critical-path");
+  if (!cpEl) return;
+  var path = ["unbounded_basic","adjoint","spectrum","pvm_bridge","spectral_measure","spectral_thm","stones_thm","ovd","wightman","ym_mass_gap"];
   var html = '<div class="critical-path"><div class="cp-title">Critical path \\u2192 Yang-Mills</div><div class="cp-items">';
   path.forEach(function(id, i) {
     var n = NODES.find(function(x){return x.id===id;});
@@ -1033,139 +1924,109 @@ function renderCriticalPath() {
     if (i < path.length - 1) html += '<span class="cp-arrow">\\u2192</span>';
   });
   html += '</div></div>';
-  document.getElementById("critical-path").innerHTML = html;
+  cpEl.innerHTML = html;
 }
 
-function renderAll() {
-  renderStats();
-  renderGraph();
-  renderDetail();
-  renderLegend();
-  renderCriticalPath();
+// ============================================================
+// Table View
+// ============================================================
+
+function renderTableView() {
+  if (!appData) return;
+  var state = appData.state;
+  var sessions = appData.sessions;
+  var history = appData.history;
+  var db = (state && state.sorry_db) || { stats: {}, sorrys: [] };
+  var stats = db.stats || {};
+  var sorrys = db.sorrys || [];
+
+  var filtered = sorrys.filter(function(s) {
+    if (currentFilter === 'all') return s.status !== 'done';
+    return s.status === currentFilter;
+  });
+
+  var chartData = (history || []).slice(-40);
+
+  var content = document.getElementById('content');
+  var html = '<div style="max-width:960px;margin:0 auto">';
+
+  // Chart
+  if (chartData.length > 1) {
+    html += renderChart(chartData);
+  }
+
+  // Table
+  html += '<div class="table-container">'
+    + '<div class="table-header">'
+    + '<div class="table-title">Sorry Database (' + filtered.length + ')</div>'
+    + '<div class="table-filter">'
+    + ['all','open','ready','blocked','stuck','done'].map(function(f) {
+        return '<button class="filter-btn ' + (currentFilter === f ? 'active' : '') + '" data-filter="'+f+'">'+f+'</button>';
+      }).join('')
+    + '</div>'
+    + '</div>'
+    + filtered.slice(0, 50).map(function(s) {
+        var sc = STATUS_COLORS[s.status] || '#555';
+        return '<div class="sorry-row">'
+          + '<div class="sorry-dot" style="background:'+sc+'"></div>'
+          + '<div>'
+          + '<div class="sorry-name">'+esc(s.name || 'unknown')+'</div>'
+          + '<div class="sorry-file">'+esc(s.file || '')+'</div>'
+          + '</div>'
+          + '<div class="sorry-status" style="background:'+sc+'22;color:'+sc+'">'+ esc(s.status)+'</div>'
+          + '<div class="sorry-diff">'+esc(s.difficulty || '?')+'</div>'
+          + '<div class="sorry-count">'+(s.attempts || 0)+' att</div>'
+          + '<div class="sorry-blocks">'+((s.blocks || []).length)+'&rarr;</div>'
+          + '</div>';
+      }).join('')
+    + (filtered.length > 50 ? '<div style="padding:8px 16px;font-size:10px;color:#555">...and ' + (filtered.length - 50) + ' more</div>' : '')
+    + '</div>';
+
+
+  html += '</div>';
+  content.innerHTML = html;
+
+  // Bind filter buttons
+  document.querySelectorAll('[data-filter]').forEach(function(el) {
+    el.addEventListener('click', function() {
+      currentFilter = el.getAttribute('data-filter');
+      renderTableView();
+      renderStats();
+    });
+  });
 }
 
-fetch("/api/state").then(function(r){return r.json();}).then(function(data) {
-  if (data && data.state && data.state.sorry_db && data.state.sorry_db.sorrys) {
-    mergeApiData(data.state.sorry_db.sorrys);
-  }
-  var ls = data && data.lastSync;
-  var lsEl = document.getElementById("last-sync-info");
-  if (ls) {
-    var ago = Math.floor((Date.now() - new Date(ls).getTime()) / 60000);
-    var agoStr = ago < 1 ? "just now" : ago < 60 ? ago+"m ago" : Math.floor(ago/60)+"h ago";
-    lsEl.innerHTML = "\\u25cf Last synced "+agoStr+" &middot; build: "+(data.state.build_status||"?");
-    lsEl.style.color = data.state.build_status === "clean" ? "#1D9E75" : "#E24B4A";
-  }
-  var lessons = (data && data.state && data.state.lessons) || "";
-  var lc = document.getElementById("lessons-content");
-  if (lessons.trim()) {
-    lc.innerHTML = renderMd(lessons);
-  } else {
-    lc.innerHTML = '<div style="color:#777;font-style:italic">No lessons synced yet. Run push-dashboard.sh after creating JOURNAL/lessons-learned.md</div>';
-  }
-  renderAll();
-}).catch(function() {
-  renderAll();
-});
-fetch("/api/claude-md").then(function(r){return r.text();}).then(function(txt){
-  var el=document.getElementById("claude-md-body");
-  el.innerHTML=renderMd(txt);
-}).catch(function(){});
-</script>
-</body>
-</html>`;
+function renderChart(data) {
+  var W = 880, H = 140, PAD = 40;
+  var plotW = W - PAD * 2, plotH = H - PAD;
+  var maxVal = Math.max.apply(null, data.map(function(d) { return Math.max(d.total || 0, d.done || 0); }).concat([1]));
+
+  function x(i) { return PAD + (i / (data.length - 1)) * plotW; }
+  function y(v) { return H - PAD/2 - (v / maxVal) * plotH; }
+
+  var totalLine = data.map(function(d, i) { return (i === 0 ? 'M' : 'L') + x(i).toFixed(1) + ' ' + y(d.total).toFixed(1); }).join(' ');
+  var doneLine = data.map(function(d, i) { return (i === 0 ? 'M' : 'L') + x(i).toFixed(1) + ' ' + y(d.done).toFixed(1); }).join(' ');
+  var doneArea = doneLine + ' L' + x(data.length-1).toFixed(1) + ' ' + y(0).toFixed(1) + ' L' + x(0).toFixed(1) + ' ' + y(0).toFixed(1) + ' Z';
+
+  return '<div class="chart-container">'
+    + '<div class="chart-title">Progress over time</div>'
+    + '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart-svg">'
+    + '<path d="' + doneArea + '" fill="#1D9E7515"/>'
+    + '<path d="' + totalLine + '" fill="none" stroke="#E24B4A" stroke-width="1.5" opacity="0.6"/>'
+    + '<path d="' + doneLine + '" fill="none" stroke="#1D9E75" stroke-width="1.5"/>'
+    + (data.length > 0
+        ? '<circle cx="' + x(data.length-1).toFixed(1) + '" cy="' + y(data[data.length-1].done).toFixed(1) + '" r="3" fill="#1D9E75"/>'
+        + '<circle cx="' + x(data.length-1).toFixed(1) + '" cy="' + y(data[data.length-1].total).toFixed(1) + '" r="3" fill="#E24B4A"/>'
+        : '')
+    + '<text x="' + (W-PAD) + '" y="15" text-anchor="end" font-size="9" fill="#E24B4A" font-family="JetBrains Mono">open</text>'
+    + '<text x="' + (W-PAD) + '" y="27" text-anchor="end" font-size="9" fill="#1D9E75" font-family="JetBrains Mono">proven</text>'
+    + '</svg>'
+    + '</div>';
+}
 
 // ============================================================
-// LIVE VIEW — real-time activity feed
+// Live View
 // ============================================================
-
-const LIVE_HTML = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PhysProof — Live Activity</title>
-<style>
-${SHARED_CSS}
-
-body { overflow-x: hidden; }
-.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
-
-
-.main { display: grid; grid-template-columns: 1fr 340px; gap: 16px; }
-@media(max-width:800px) { .main { grid-template-columns: 1fr; } }
-
-.feed { background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; max-height: 680px; overflow-y: auto; }
-.feed-header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--bg1); z-index: 1; }
-.feed-title { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; }
-.feed::-webkit-scrollbar { width: 4px; }
-.feed::-webkit-scrollbar-track { background: transparent; }
-.feed::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-
-.event { padding: 10px 16px; border-bottom: 1px solid #ffffff06; transition: background .15s; }
-.event:hover { background: #ffffff03; }
-.event-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-.event-icon { width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; }
-.event-type { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
-.event-target { font-size: 11px; color: var(--text); font-weight: 500; }
-.event-time { font-size: 9px; color: var(--text3); margin-left: auto; white-space: nowrap; }
-.event-message { font-size: 11px; color: var(--text2); line-height: 1.5; padding-left: 26px; }
-.event-code { font-size: 10px; color: var(--cyan); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; margin: 6px 0 0 26px; white-space: pre-wrap; word-break: break-all; max-height: 120px; overflow-y: auto; }
-.event-branch { font-size: 8px; color: var(--text3); padding-left: 26px; margin-top: 2px; }
-
-.ev-attempt .event-icon { background: #185FA520; color: var(--blue); }
-.ev-error .event-icon { background: #E24B4A20; color: var(--red); }
-.ev-insight .event-icon { background: #534AB720; color: var(--purple); }
-.ev-proved .event-icon { background: #1D9E7520; color: var(--green); }
-.ev-stuck .event-icon { background: #BA751720; color: var(--amber); }
-.ev-code .event-icon { background: #06b6d420; color: var(--cyan); }
-.ev-strategy .event-icon { background: #99355620; color: var(--pink); }
-.ev-milestone .event-icon { background: #D85A3020; color: var(--coral); }
-.ev-build .event-icon { background: #55555520; color: var(--text2); }
-.ev-session_start .event-icon { background: #534AB720; color: var(--purple); }
-.ev-session_end .event-icon { background: #1D9E7520; color: var(--green); }
-.ev-note .event-icon { background: #55555520; color: var(--text3); }
-
-.ev-proved { background: #1D9E7508; border-left: 2px solid var(--green); }
-.ev-milestone { background: #D85A3008; border-left: 2px solid var(--coral); }
-.ev-error .event-message { color: #b91c1c; }
-
-.sidebar { display: flex; flex-direction: column; gap: 12px; }
-.panel { background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-.panel-header { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; }
-
-.sorry-item { padding: 8px 14px; border-bottom: 1px solid #ffffff04; display: grid; grid-template-columns: 8px 1fr auto; gap: 8px; align-items: center; font-size: 10px; }
-.sorry-dot { width: 8px; height: 8px; border-radius: 50%; }
-.sorry-name { color: var(--text); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sorry-meta { color: var(--text3); font-size: 9px; }
-.sorry-status { font-size: 8px; padding: 2px 6px; border-radius: 3px; font-weight: 600; }
-
-.journey { padding: 10px 14px; }
-.journey-title { font-size: 10px; color: var(--green); font-weight: 600; margin-bottom: 8px; }
-.journey-step { display: flex; gap: 8px; padding: 4px 0; font-size: 10px; color: var(--text2); }
-.journey-step::before { content: ''; width: 2px; background: var(--border); flex-shrink: 0; margin-top: 4px; }
-.journey-step.j-proved::before { background: var(--green); }
-.journey-step.j-error::before { background: var(--red); }
-.journey-step.j-insight::before { background: var(--purple); }
-.journey-step.j-attempt::before { background: var(--blue); }
-
-.lesson { padding: 8px 14px; border-bottom: 1px solid #ffffff04; font-size: 10px; color: var(--text2); line-height: 1.5; }
-.lesson-tag { font-size: 8px; color: var(--purple); font-weight: 600; text-transform: uppercase; margin-bottom: 2px; }
-
-.footer { margin-top: 20px; padding: 12px 16px; background: var(--bg1); border: 1px solid var(--border); border-radius: 6px; font-size: 10px; color: var(--text3); line-height: 1.7; }
-.footer code { color: var(--green); }
-
-.empty { padding: 40px; text-align: center; color: var(--text3); font-size: 11px; }
-</style>
-</head>
-<body>
-<div class="container" id="app">
-  <div class="empty">Connecting to PhysProof...</div>
-</div>
-
-<script>
-${SHARED_JS}
-${SHARED_HEADER_JS}
 
 var ICONS = {
   attempt:'\\u25b6', error:'\\u2717', insight:'\\u2726', proved:'\\u2713', stuck:'\\u23f8',
@@ -1183,39 +2044,50 @@ var TYPE_COLORS = {
   stuck:'var(--amber)'
 };
 
-function render(data) {
-  var state = data.state;
-  var events = data.events || [];
-  var sessions = data.sessions || [];
+function renderLiveView() {
+  if (!appData) return;
+  var state = appData.state;
+  var events = appData.events || [];
+  var sessions = appData.sessions || [];
   var db = (state && state.sorry_db) || { stats: {}, sorrys: [] };
-  var st = db.stats || {};
   var sorrys = db.sorrys || [];
   var evts = events.slice().reverse();
 
-  // Build proof journeys
-  var journeys = {};
-  events.forEach(function(e) {
-    if (!e.target) return;
-    if (!journeys[e.target]) journeys[e.target] = [];
-    journeys[e.target].push(e);
-  });
-  var provedJourneys = Object.entries(journeys)
-    .filter(function(pair) { return pair[1].some(function(e) { return e.type === 'proved'; }); })
-    .slice(-3);
+  var content = document.getElementById('content');
+  var html = '<div class="live-container">';
 
-  var insights = evts.filter(function(e) { return e.type === 'insight'; }).slice(0, 5);
+  // Journal panel (left column)
+  html += '<div class="main">';
 
-  // Phase stats
-  var ps = {};
-  for (var p = 1; p <= 5; p++) ps[p] = { total: 0, done: 0 };
-  sorrys.forEach(function(s) { var p = getPhase(s.file); ps[p].total += (s.sorry || 1); if (s.status === 'done') ps[p].done += (s.sorry || 1); });
+  html += '<div class="journal-panel">'
+    + '<div class="journal-header">Session journal</div>';
+  if (sessions.length === 0) {
+    html += '<div class="journal-empty">No sessions recorded yet.<br>Push via <code>POST /api/session</code></div>';
+  } else {
+    var revSessions = sessions.slice().reverse();
+    html += revSessions.map(function(s, ri) {
+      var isFirst = ri === 0;
+      var sid = esc(String(s.id || s.session_id || '?'));
+      var hasContent = !!(s.markdown);
+      return '<div class="journal-entry' + (isFirst ? ' open' : '') + '" id="je-' + sid + '">'
+        + '<div class="journal-entry-header" onclick="toggleJournal(&#39;' + sid + '&#39;)">'
+        + '<span class="journal-chevron">&#9654;</span>'
+        + '<span class="journal-id">#' + sid + '</span>'
+        + '<span class="journal-goal-short">' + esc(s.goal || '') + '</span>'
+        + '<span class="journal-meta">'
+        + (s.sorrys_proved ? '<span class="journal-badge">' + s.sorrys_proved + ' proved</span>' : '')
+        + '<span>' + relTime(s.timestamp) + '</span>'
+        + '</span>'
+        + '</div>'
+        + '<div class="journal-content">'
+        + (hasContent ? renderMd(s.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(s.summary || 'No content') + '</div>')
+        + '</div>'
+        + '</div>';
+    }).join('');
+  }
+  html += '</div>';
 
-  document.getElementById('app').innerHTML =
-    buildHeader(state && state.synced_at, state && state.build_status, 'live')
-    + buildStats({ modules: sorrys.length, total: st.total || 0, done: st.done || 0, ready: st.ready || 0, blocked: st.blocked || 0, milestones: 8 })
-
-    + '<div class="main">'
-    + '<div class="feed">'
+  html += '<div class="feed">'
     + '<div class="feed-header">'
     + '<div class="feed-title">Live proof activity</div>'
     + '<div style="font-size:9px;color:var(--text3)">' + evts.length + ' events</div>'
@@ -1234,90 +2106,114 @@ function render(data) {
           + (e.branch ? '<div class="event-branch">&#9095; ' + esc(e.branch) + ' ' + esc(e.git_hash || '') + '</div>' : '')
           + '</div>';
       }).join('')
-    + '</div>'
-
-    + '<div class="sidebar">'
-    + (provedJourneys.length > 0
-        ? '<div class="panel">'
-        + '<div class="panel-header">Proof journeys</div>'
-        + provedJourneys.map(function(pair) {
-            var target = pair[0], evs = pair[1];
-            return '<div class="journey">'
-              + '<div class="journey-title">&#10003; ' + esc(target) + '</div>'
-              + evs.map(function(e) {
-                  return '<div class="journey-step j-' + esc(e.type) + '">'
-                    + '<span style="color:var(--text3);min-width:32px">' + relTime(e.timestamp) + '</span> '
-                    + (e.message ? esc(e.message).substring(0, 80) : '(' + esc(e.type) + ')')
-                    + '</div>';
-                }).join('')
-              + '</div>';
-          }).join('')
-        + '</div>'
-        : '')
-
-    + (insights.length > 0
-        ? '<div class="panel">'
-        + '<div class="panel-header">Discoveries</div>'
-        + insights.map(function(e) {
-            return '<div class="lesson">'
-              + '<div class="lesson-tag">' + esc(e.target || 'general') + '</div>'
-              + esc(e.message || '')
-              + '</div>';
-          }).join('')
-        + '</div>'
-        : '')
-
-    + '<div class="panel">'
-    + '<div class="panel-header">Sorry database (' + sorrys.filter(function(s) { return s.status !== 'done'; }).length + ')</div>'
-    + sorrys.filter(function(s) { return s.status !== 'done'; }).slice(0, 15).map(function(s) {
-        return '<div class="sorry-item">'
-          + '<div class="sorry-dot" style="background:' + (STATUS_COLORS[s.status] || '#555') + '"></div>'
-          + '<div>'
-          + '<div class="sorry-name">' + esc(s.name || '?') + '</div>'
-          + '<div class="sorry-meta">' + esc(s.difficulty || '?') + ' &middot; ' + (s.attempts || 0) + ' att &middot; ' + ((s.blocks || []).length) + '&rarr;</div>'
-          + '</div>'
-          + '<div class="sorry-status" style="background:' + (STATUS_COLORS[s.status] || '#555') + '22;color:' + (STATUS_COLORS[s.status] || '#555') + '">' + esc(s.status) + '</div>'
-          + '</div>';
-      }).join('')
-    + '</div>'
-
-    + (sessions && sessions.length > 0
-        ? '<div class="panel">'
-        + '<div class="panel-header">Sessions</div>'
-        + sessions.slice(-5).reverse().map(function(s) {
-            return '<div class="sorry-item" style="grid-template-columns:1fr auto">'
-              + '<div>'
-              + '<div class="sorry-name">#' + esc(String(s.session_id || s.id || '?')) + '</div>'
-              + '<div class="sorry-meta">' + esc((s.summary || s.goal || '').substring(0, 60)) + '</div>'
-              + '</div>'
-              + '<div style="font-size:9px;color:var(--text3)">' + relTime(s.timestamp) + '</div>'
-              + '</div>';
-          }).join('')
-        + '</div>'
-        : '')
-
-    + '</div>'
-    + '</div>'
-
-    + '<div class="footer">'
-    + '<strong style="color:var(--text2)">Emit from Claude Code:</strong> '
-    + '<code>./scripts/emit.sh attempt "target" "message"</code> &middot; '
-    + '<code>proved</code> &middot; <code>error</code> &middot; <code>insight</code> &middot; '
-    + '<code>strategy</code> &middot; <code>code</code> &middot; <code>stuck</code> &middot; <code>milestone</code>'
     + '</div>';
+
+  html += '</div>';
+
+
+  html += '</div>';
+  content.innerHTML = html;
 }
 
-async function fetchAndRender() {
-  try {
-    var r = await fetch('/api/state');
-    var d = await r.json();
-    render(d);
-  } catch(e) {
-    document.getElementById('app').innerHTML = '<div class="empty" style="color:var(--red)">Failed: ' + esc(e.message) + '</div>';
+// ============================================================
+// Router & Navigation
+// ============================================================
+
+function navigateTo(viewId) {
+  if (viewId === currentView) return;
+  currentView = viewId;
+  var pathMap = { graph: '/', table: '/table', live: '/live' };
+  history.pushState({ view: viewId }, '', pathMap[viewId]);
+  document.title = VIEW_TITLES[viewId] || 'PhysProof';
+  renderHeader();
+  renderStats();
+  renderCurrentView();
+}
+
+function renderCurrentView() {
+  if (currentView === 'graph') {
+    renderGraphView();
+  } else if (currentView === 'table') {
+    renderTableView();
+  } else if (currentView === 'live') {
+    renderLiveView();
   }
 }
-fetchAndRender();
-setInterval(fetchAndRender, 15000);
+
+// Handle browser back/forward
+window.addEventListener('popstate', function(e) {
+  var viewId = 'graph';
+  if (e.state && e.state.view) {
+    viewId = e.state.view;
+  } else {
+    // Derive from current URL
+    viewId = VIEW_IDS[window.location.pathname] || 'graph';
+  }
+  currentView = viewId;
+  document.title = VIEW_TITLES[viewId] || 'PhysProof';
+  renderHeader();
+  renderStats();
+  renderCurrentView();
+});
+
+// ============================================================
+// Data fetching & initialization
+// ============================================================
+
+async function fetchData() {
+  try {
+    var resp = await fetch('/api/state');
+    appData = await resp.json();
+
+    // Merge API data into graph NODES
+    if (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) {
+      mergeApiData(appData.state.sorry_db.sorrys);
+    }
+
+    renderHeader();
+    renderStats();
+    renderCurrentView();
+  } catch (err) {
+    document.getElementById('content').innerHTML =
+      '<div class="error">Failed to load: ' + esc(err.message) + '</div>';
+  }
+}
+
+function loadClaudeMd() {
+  if (claudeMdLoaded) return;
+  claudeMdLoaded = true;
+  fetch("/api/claude-md").then(function(r){return r.text();}).then(function(txt){
+    var el = document.getElementById("claude-md-body");
+    if (el) el.innerHTML = renderMd(txt);
+  }).catch(function(){});
+}
+
+// Determine initial view from URL
+currentView = VIEW_IDS[window.location.pathname] || 'graph';
+document.title = VIEW_TITLES[currentView] || 'PhysProof';
+
+// Replace initial history state so popstate works correctly
+history.replaceState({ view: currentView }, '', window.location.pathname);
+
+// Initial render with loading state
+renderHeader();
+document.getElementById('content').innerHTML = '<div class="loading">Loading PhysProof state...</div>';
+
+// Fetch data and render
+fetchData();
+loadClaudeMd();
+
+// Periodic refresh — fetches data and re-renders current view
+setInterval(fetchData, 30000);
+
+// Re-render graph on resize (debounced)
+var resizeTimer = null;
+window.addEventListener('resize', function() {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function() {
+    if (currentView === 'graph') renderGraph();
+  }, 200);
+});
 </script>
 </body>
 </html>`;

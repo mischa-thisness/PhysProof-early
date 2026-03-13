@@ -1,0 +1,94 @@
+#!/bin/bash
+# deploy-dashboard.sh — Deploy the dashboard worker to Cloudflare
+#
+# Uses the Cloudflare Global API Key (from 1Password) to deploy to the
+# thisness.us zone account where physproof.thisness.us is routed.
+#
+# Usage: ./scripts/deploy-dashboard.sh
+#        make deploy
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+WORKER_FILE="$PROJECT_DIR/dashboard/src/index.js"
+
+ACCOUNT_ID="0e9177e2217d7e43ef702b28ef906314"
+KV_NAMESPACE_ID="3997ceb3dec04d4b87bfbaaa20262a23"
+WORKER_NAME="physproof-dash"
+CF_EMAIL="cloudflare+mischa@thisness.us"
+DOMAIN="physproof.thisness.us"
+
+if [ ! -f "$WORKER_FILE" ]; then
+    echo "Error: $WORKER_FILE not found"
+    exit 1
+fi
+
+# Get API key from 1Password
+echo "-> Fetching Cloudflare API key from 1Password..."
+CF_API_KEY=$(op read "op://OpenClaw/buzlgp6tlch7m26crxckb6kjcq/Global API Key" 2>/dev/null)
+if [ -z "$CF_API_KEY" ]; then
+    echo "Error: Could not read Cloudflare Global API Key from 1Password."
+    echo "  Run: op signin"
+    exit 1
+fi
+
+# Deploy worker as ES module
+echo "-> Deploying $WORKER_NAME to account $ACCOUNT_ID..."
+
+METADATA="{\"main_module\":\"index.js\",\"bindings\":[{\"type\":\"kv_namespace\",\"name\":\"PHYSPROOF\",\"namespace_id\":\"$KV_NAMESPACE_ID\"}]}"
+
+RESPONSE=$(curl -s -w "\n%{http_code}" -X PUT \
+    -H "X-Auth-Email: $CF_EMAIL" \
+    -H "X-Auth-Key: $CF_API_KEY" \
+    -F "metadata=$METADATA;type=application/json" \
+    -F "index.js=@$WORKER_FILE;type=application/javascript+module" \
+    "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/scripts/$WORKER_NAME")
+
+HTTP_CODE=$(echo "$RESPONSE" | tail -1)
+BODY=$(echo "$RESPONSE" | sed '$d')
+
+if [ "$HTTP_CODE" = "200" ]; then
+    echo "-> Deployed successfully to https://$DOMAIN/"
+else
+    echo "Error: Deploy failed (HTTP $HTTP_CODE)"
+    echo "$BODY" | python3 -c "
+import sys, json
+try:
+    data = json.load(sys.stdin)
+    for e in data.get('errors', []):
+        print(f\"  {e.get('message')} [{e.get('code')}]\")
+except:
+    print(sys.stdin.read())
+" 2>/dev/null
+    exit 1
+fi
+
+# Sync CLAUDE.md to KV so dashboard always has latest
+if [ -f "$PROJECT_DIR/CLAUDE.md" ]; then
+    echo "-> Syncing CLAUDE.md to KV..."
+    curl -s -X PUT \
+        -H "X-Auth-Email: $CF_EMAIL" \
+        -H "X-Auth-Key: $CF_API_KEY" \
+        -H "Content-Type: text/plain" \
+        --data-binary "@$PROJECT_DIR/CLAUDE.md" \
+        "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/storage/kv/namespaces/$KV_NAMESPACE_ID/values/claude-md" > /dev/null 2>&1 \
+        && echo "   CLAUDE.md synced" \
+        || echo "   Warning: CLAUDE.md sync failed"
+fi
+
+# Verify deployment
+echo "-> Verifying..."
+sleep 2
+TITLE=$(curl -s -H "Cache-Control: no-cache" "https://$DOMAIN/?_v=$(date +%s)" 2>/dev/null | grep -o '<title>[^<]*</title>' | head -1)
+echo "   $TITLE"
+
+if echo "$TITLE" | grep -q "Dependency Graph"; then
+    echo "-> Dashboard live at https://$DOMAIN/"
+else
+    echo "Warning: Unexpected title. May need a moment to propagate."
+fi
+
+# Always push all session journals after deploy
+echo "-> Syncing session journals..."
+bash "$SCRIPT_DIR/push-dashboard.sh" 2>/dev/null || echo "   Journal sync skipped"

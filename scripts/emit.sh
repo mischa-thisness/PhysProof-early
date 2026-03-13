@@ -59,8 +59,16 @@ print(json.dumps(event))
 
 [ -z "$PAYLOAD" ] && exit 0
 
+# Resolve DNS via Cloudflare to avoid local DNS overrides
+DASH_HOST=$(echo "$DASH_URL" | sed 's|https://||;s|/.*||')
+DASH_IP=$(dig +short "$DASH_HOST" @1.1.1.1 2>/dev/null | head -1)
+RESOLVE_OPT=""
+if [ -n "$DASH_IP" ]; then
+    RESOLVE_OPT="--resolve ${DASH_HOST}:443:${DASH_IP}"
+fi
+
 # Push to dashboard (fire-and-forget, never block Claude Code)
-curl -s -X POST "${DASH_URL}/api/event" \
+curl -s $RESOLVE_OPT -X POST "${DASH_URL}/api/event" \
     -H "Content-Type: application/json" \
     -H "X-Sync-Key: ${SYNC_KEY}" \
     -d "$PAYLOAD" \

@@ -1,20 +1,14 @@
 #!/bin/bash
-# push-dashboard.sh — Push current state to the Cloudflare dashboard
+# push-dashboard.sh — Push current state to the PhysProof dashboard
 #
 # Usage: ./scripts/push-dashboard.sh
 # Called automatically by end-session.sh, or run manually.
 #
-# Requires:
-#   PHYSPROOF_DASH_URL  — your worker URL (e.g. https://physproof-dash.you.workers.dev)
-#   PHYSPROOF_SYNC_KEY  — the sync key you set with `wrangler secret put SYNC_KEY`
+# Requires .env in project root (git-ignored):
+#   PHYSPROOF_DASH_URL=https://physproof.thisness.us
+#   PHYSPROOF_SYNC_KEY=<sync key>
 #
-# Set these in your shell profile (~/.bashrc or ~/.zshrc):
-#   export PHYSPROOF_DASH_URL="https://physproof-dash.your-subdomain.workers.dev"
-#   export PHYSPROOF_SYNC_KEY="your-secret-key-here"
-#
-# Or create a .env file in the project root (git-ignored):
-#   PHYSPROOF_DASH_URL=https://physproof-dash.your-subdomain.workers.dev
-#   PHYSPROOF_SYNC_KEY=your-secret-key-here
+# To deploy code changes to the dashboard itself, use: make deploy
 
 set -euo pipefail
 
@@ -41,7 +35,7 @@ echo "→ Syncing to dashboard..."
 
 # Gather state
 BUILD_STATUS="unknown"
-if lake build 2>&1 | grep -q "error:"; then
+if lake build 2>&1 | grep -qE "^error:|: error:"; then
     BUILD_STATUS="broken"
 else
     BUILD_STATUS="clean"
@@ -90,6 +84,7 @@ RESOLVE_OPT=""
 if [ -n "$DASH_IP" ]; then
     RESOLVE_OPT="--resolve ${DASH_HOST}:443:${DASH_IP}"
 fi
+export _RESOLVE_OPT="$RESOLVE_OPT"
 
 # Push to worker
 RESPONSE=$(curl -s -w "\n%{http_code}" $RESOLVE_OPT -X POST "${DASH_URL}/api/sync" \
@@ -106,30 +101,42 @@ else
     echo "  ❌ Sync failed (HTTP $HTTP_CODE): $BODY"
 fi
 
-# Also push session summary if there's a recent journal
-LATEST_SESSION=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
-if [ -n "$LATEST_SESSION" ]; then
-    SESSION_ID=$(echo "$LATEST_SESSION" | grep -oP '\d+' | tail -1)
-    GOAL=$(grep -A1 "^## Goal" "$LATEST_SESSION" 2>/dev/null | tail -1 | head -c 200 || echo "")
-    SUMMARY=$(grep -A1 "^## What I" "$LATEST_SESSION" 2>/dev/null | tail -1 | head -c 200 || echo "")
+# Push ALL session journals with full markdown content (single bulk request)
+python3 -c "
+import json, glob, re, os, subprocess, sys
 
-    # Count new proofs this session
-    PROVED=$(grep -c "done\|proved\|proven" "$LATEST_SESSION" 2>/dev/null || echo 0)
+files = sorted(glob.glob('JOURNAL/session-*.md'))
+if not files:
+    sys.exit(0)
 
-    SESSION_PAYLOAD=$(python3 -c "
-import json
-print(json.dumps({
-    'session_id': '$SESSION_ID',
-    'goal': '''$GOAL'''[:200],
-    'summary': '''$SUMMARY'''[:200],
-    'sorrys_proved': int('$PROVED'),
-}))
-" 2>/dev/null || echo "")
+dash_url = os.environ.get('PHYSPROOF_DASH_URL', '')
+sync_key = os.environ.get('PHYSPROOF_SYNC_KEY', '')
 
-    if [ -n "$SESSION_PAYLOAD" ]; then
-        curl -s $RESOLVE_OPT -X POST "${DASH_URL}/api/session" \
-            -H "Content-Type: application/json" \
-            -H "X-Sync-Key: ${SYNC_KEY}" \
-            -d "$SESSION_PAYLOAD" > /dev/null 2>&1 || true
-    fi
-fi
+entries = []
+for path in files:
+    m = re.search(r'session-(\d+)', path)
+    if not m:
+        continue
+    sid = m.group(1)
+    with open(path) as f:
+        content = f.read()
+    goal = ''
+    gm = re.search(r'^## Goal\s*\n(.+)', content, re.MULTILINE)
+    if gm:
+        goal = gm.group(1).strip()[:200]
+    proved = len(re.findall(r'done|proved|proven', content, re.IGNORECASE))
+    entries.append({
+        'session_id': sid,
+        'goal': goal,
+        'markdown': content,
+        'sorrys_proved': proved,
+    })
+
+payload = json.dumps({'sessions': entries})
+cmd = ['curl', '-s', '-X', 'POST', dash_url + '/api/session',
+       '-H', 'Content-Type: application/json',
+       '-H', 'X-Sync-Key: ' + sync_key,
+       '-d', payload]
+r = subprocess.run(cmd, capture_output=True, timeout=30)
+print(f'  Pushed {len(entries)} session journals (bulk)')
+" 2>/dev/null || echo "  Session journal push skipped"

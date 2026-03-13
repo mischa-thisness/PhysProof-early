@@ -29,31 +29,12 @@ source ~/.profile
 lake new PhysProof math
 cd PhysProof
 
-# The lakefile.toml should depend on Mathlib and PhysLean
+# The lakefile.toml should depend on Mathlib
 ```
 
 ### lakefile.toml
 
-```toml
-[package]
-name = "PhysProof"
-version = "0.1.0"
-leanOptions = [
-  { name = "autoImplicit", value = "false" }
-]
-
-[[require]]
-name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4"
-rev = "main"
-
-[[require]]
-name = "PhysLean"
-git = "https://github.com/HEPLean/PhysLean"
-rev = "main"
-```
-
-After creating `lakefile.toml`:
+Current config: Mathlib v4.29.0-rc6, `autoImplicit = false`, `relaxedAutoImplicit = false`.
 
 ```bash
 lake update
@@ -86,6 +67,7 @@ make deploy
 ### Dashboard
 
 Live at **https://physproof.thisness.us/** — 3 views: graph (`/`), table (`/table`), live feed (`/live`).
+Graph shows 55 nodes across 5 phases (35 existing files + 14 planned). Nodes with `status:"planned"` render with dashed borders for files not yet created. All 35 actual Lean files are represented.
 
 - **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)
 - **Deploy**: `make deploy` — uses Cloudflare API via 1Password (NOT `wrangler deploy`)
@@ -101,6 +83,10 @@ PhysProof/
 ├── lakefile.toml
 ├── lean-toolchain
 ├── PhysProof.lean                              # Root import file
+├── Makefile                                    # make build/session/end/deploy/scan/targets
+├── scripts/                                    # Session tooling, sorry scanner, dashboard sync
+├── JOURNAL/                                    # Session logs, lessons-learned.md, activity.log
+├── dashboard/                                  # Cloudflare Worker (physproof.thisness.us)
 │
 ├── PhysProof/
 │   ├── Foundations/
@@ -109,41 +95,32 @@ PhysProof/
 │   │   └── Convention.lean                     # Metric signature, index conventions
 │   │
 │   ├── Analysis/
-│   │   ├── UnboundedOperator/
-│   │   │   ├── Basic.lean                      # Core definitions
-│   │   │   ├── Adjoint.lean                    # Adjoint operator, self-adjointness
-│   │   │   ├── Spectrum.lean                   # Resolvent, spectrum for unbounded ops
-│   │   │   ├── SpectralMeasure.lean            # Projection-valued measures
-│   │   │   ├── SpectralTheorem.lean            # T = ∫ λ dE(λ)
-│   │   │   ├── StonesTheorem.lean              # U(t) = e^{-iHt}
-│   │   │   └── Semigroup.lean                  # C₀-semigroups, Hille-Yosida
-│   │   ├── Distribution/
-│   │   │   ├── SchwartzSpace.lean              # Extend Mathlib's Schwartz stub
-│   │   │   ├── TemperedDistribution.lean       # S'(ℝⁿ)
-│   │   │   └── OperatorValuedDistribution.lean # Maps test functions to operators
-│   │   └── FunctionalIntegral/
-│   │       ├── GaussianMeasure.lean            # Gaussian measures on Hilbert spaces
-│   │       └── ReflectionPositivity.lean       # OS reflection positivity
+│   │   └── UnboundedOperator/
+│   │       ├── Basic.lean                      # Core definitions
+│   │       ├── Adjoint.lean                    # Adjoint operator, self-adjointness
+│   │       ├── Spectrum.lean                   # Resolvent, spectrum for unbounded ops
+│   │       ├── SpectralMeasure.lean            # Projection-valued measures
+│   │       ├── SpectralTheorem.lean            # T = ∫ λ dE(λ)
+│   │       ├── StonesTheorem.lean              # U(t) = e^{-iHt}
+│   │       └── Semigroup.lean                  # C₀-semigroups, Hille-Yosida
+│   │   # PLANNED: Distribution/ (Schwartz, tempered, operator-valued)
+│   │   # PLANNED: FunctionalIntegral/ (Gaussian measures, reflection positivity)
 │   │
 │   ├── Geometry/
-│   │   ├── FiberBundle/
-│   │   │   ├── PrincipalBundle.lean            # Principal G-bundle
-│   │   │   ├── Connection.lean                 # Ehresmann connection
-│   │   │   ├── Curvature.lean                  # Curvature 2-form
-│   │   │   ├── GaugeTransformation.lean        # Gauge group, gauge orbits
-│   │   │   └── AssociatedBundle.lean           # P ×_G F
-│   │   └── Riemannian/
-│   │       ├── Connection.lean                 # Levi-Civita
-│   │       ├── Curvature.lean                  # Riemann tensor
-│   │       └── HodgeStar.lean                  # Hodge dual
+│   │   └── FiberBundle/
+│   │       ├── PrincipalBundle.lean            # Principal G-bundle
+│   │       ├── Connection.lean                 # Ehresmann connection
+│   │       ├── Curvature.lean                  # Curvature 2-form
+│   │       ├── GaugeTransformation.lean        # Gauge group, gauge orbits
+│   │       └── AssociatedBundle.lean           # P ×_G F
+│   │   # PLANNED: Riemannian/ (Levi-Civita, Riemann tensor, Hodge dual)
 │   │
 │   ├── Algebra/
-│   │   ├── LieGroup/
-│   │   │   ├── MatrixLieGroup.lean             # SU(n), SO(n) as Lie groups
-│   │   │   ├── CompactSimple.lean              # Classification
-│   │   │   └── Representations.lean            # Adjoint rep, fundamental rep
-│   │   └── HopfAlgebra/
-│   │       └── ConnesKreimer.lean              # Rooted trees, renormalization
+│   │   └── LieGroup/
+│   │       ├── MatrixLieGroup.lean             # SU(n), SO(n) as Lie groups
+│   │       ├── CompactSimple.lean              # Classification
+│   │       └── Representations.lean            # Adjoint rep, fundamental rep
+│   │   # PLANNED: HopfAlgebra/ (Connes-Kreimer renormalization)
 │   │
 │   ├── Physics/
 │   │   ├── Classical/
@@ -162,36 +139,36 @@ PhysProof/
 │   │       │   ├── OsterwalderSchrader.lean    # Euclidean axioms
 │   │       │   ├── HaagKastler.lean            # Algebraic QFT
 │   │       │   └── Reconstruction.lean         # OS → Wightman
-│   │       ├── FreeField/
-│   │       │   ├── ScalarField.lean            # Free massive scalar
-│   │       │   └── FockSpace.lean              # Bosonic/fermionic Fock space
-│   │       ├── Gauge/
-│   │       │   ├── QuantizedYangMills.lean      # Gauge-fixed quantization
-│   │       │   ├── BRST.lean                    # BRST cohomology
-│   │       │   └── AnomalyCancellation.lean     # Builds on PhysLean
-│   │       ├── Renormalization/
-│   │       │   ├── EpsteinGlaser.lean           # Causal perturbation theory
-│   │       │   └── HopfAlgebraRenorm.lean       # Connes-Kreimer
-│   │       └── Constructive/
-│   │           ├── LatticeGaugeTheory.lean      # Wilson lattice formulation
-│   │           ├── TransferMatrix.lean          # Lattice Hamiltonian
-│   │           └── ContinuumLimit.lean          # a → 0 limit
+│   │       └── FreeField/
+│   │           ├── ScalarField.lean            # Free massive scalar
+│   │           └── FockSpace.lean              # Bosonic/fermionic Fock space
+│   │       # PLANNED: Gauge/ (quantized YM, BRST, anomaly cancellation)
+│   │       # PLANNED: Renormalization/ (Epstein-Glaser, Connes-Kreimer)
+│   │       # PLANNED: Constructive/ (lattice gauge, transfer matrix, continuum limit)
 │   │
 │   └── Targets/
 │       ├── YangMillsMassGap.lean                # THE THEOREM STATEMENT
 │       ├── MassGapFromLattice.lean              # Lattice strategy
 │       └── MassGapFromOS.lean                   # Euclidean strategy
-│
-└── Test/
-    ├── UnboundedOperatorTest.lean
-    ├── SpectrumTest.lean
-    ├── PrincipalBundleTest.lean
-    └── WightmanTest.lean
 ```
 
-## Build Order (Dependency-Critical Path)
+## Build Order (Parallel Tracks)
 
-Build files in this exact order. Each phase must `lake build` successfully before starting the next.
+Phases are organized into three parallel tracks that converge at Phase 3.
+
+```
+Track A (Analysis):     1A → 1B → 1C → 1.5 → 1D → 1E ──────────┐
+Track B (Geometry):     2A → 2B → 2C ────────────────────────────┤
+Track C (Prerequisites): 2.5 (Poincaré) + 2.7 (OVD) ────────────┤
+                                                                  ├→ Phase 3 → Phase 4 → Phase 5
+```
+
+**Key dependency facts:**
+- Phase 4 (free field) does NOT depend on Phase 2 (geometry). The free field uses: one-particle Hilbert space → Fock space → field operators → Wightman. No bundles or connections needed.
+- Phase 2 feeds only into Phase 5 (the Yang-Mills theorem statement).
+- Tracks A, B, and C can be developed independently and in parallel.
+
+Each phase must `lake build` successfully before starting the next phase in its track.
 
 ### Phase 0: Project Skeleton
 
@@ -310,9 +287,29 @@ theorem resolvent_identity (λ μ : ℂ) (hλ : λ ∈ T.resolventSet) (hμ : μ
     T.resolvent λ - T.resolvent μ = (μ - λ) • (T.resolvent λ).comp (T.resolvent μ)
 ```
 
+### Phase 1.5: Bounded Spectral Theorem / PVM Bridge
+
+**Goal:** Build the bridge between Mathlib's CFC (Continuous Functional Calculus) for C*-algebras and the projection-valued measures needed for the unbounded spectral theorem.
+
+**Why this phase exists:** The original plan assumed Mathlib had the bounded self-adjoint spectral theorem. It does NOT. What exists:
+- Continuous Functional Calculus (CFC) for C*-algebras
+- Finite-dimensional spectral theorem
+- PR #36520 (compact self-adjoint spectral theorem) — opened March 2026
+
+What we need to build:
+1. **Projection-valued measures (PVMs)** — σ-additive multiplicative maps from Borel sets to orthogonal projections
+2. **Bounded self-adjoint spectral theorem** — from CFC, or build PVMs directly
+3. **Borel functional calculus** for bounded operators (extends CFC from continuous to Borel functions)
+
+**Estimated:** 500–1500 lines.
+
+**Strategy:** Build PVMs directly, then show CFC-compatible bounded operators admit a PVM. This becomes the base case for Phase 1D's unbounded spectral theorem via the bounded transform.
+
 ### Phase 1D: Spectral Measures and the Spectral Theorem
 
 **Files:** `SpectralMeasure.lean`, `SpectralTheorem.lean`
+
+**Depends on:** Phase 1.5 (PVM infrastructure).
 
 This is the hardest single piece of Phase 1. The spectral theorem for unbounded self-adjoint operators is a ~1000-line proof in textbooks.
 
@@ -444,16 +441,44 @@ theorem bianchi_identity (A : ConnectionForm G PB) :
   sorry -- Follows from d² = 0 and Jacobi identity
 ```
 
+### Phase 2.5: Poincaré Group (Track C)
+
+**Goal:** Build the Poincaré group with proper semidirect product structure.
+
+**Why this phase exists:** `PoincareGroup` was defined as a direct product `RestrictedLorentzGroup × MinkowskiSpace`, but the Poincaré group is a SEMIDIRECT product ℝ⁴ ⋊ SO⁺(1,3). The group law is (a,Λ)·(b,Λ') = (a + Λb, ΛΛ'). PhysLean has the Lorentz group but NOT the Poincaré group or its representations.
+
+**What to build:**
+1. SL(2,ℂ) as the universal cover of SO⁺(1,3)
+2. Semidirect product structure with ℝ⁴ (NOT direct product)
+3. Unitary representation theory on Hilbert spaces (for Wightman axiom W2)
+
+**Depends on:** Mathlib's `LieGroup`, `SemidirectProduct` types.
+
+### Phase 2.7: Operator-Valued Distributions (Track C)
+
+**Goal:** Build the type of operator-valued tempered distributions required for Wightman axiom W4.
+
+**Why this phase exists:** The Wightman axioms require fields as operator-valued tempered distributions. Currently `WightmanAxioms.lean` uses `SchwartzSpace4 → (H →L[ℂ] H)` (bounded operators), but physical field operators are UNBOUNDED. No phase previously addressed building the OVD type.
+
+**What to build:**
+1. `OperatorValuedDistribution H` — a continuous linear map from `SchwartzSpace4` to unbounded operators on H
+2. Domain axioms — all field operators share a common dense invariant domain
+3. Compatibility with Poincaré covariance
+
+**Depends on:** Phase 1A-1B (unbounded operators), Mathlib's `SchwartzMap` and tempered distributions.
+
 ### Phase 3: Wightman Axioms
 
 **File:** `PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean`
+
+**Depends on:** All three tracks converge here. Track A (spectral theory) for energy-momentum, Track B (geometry) for classical limit, Track C (Poincaré + OVD) for axioms W2, W4.
 
 This is where everything converges. The Wightman axioms are the formal definition of a quantum field theory. Every upstream module exists to make these axioms expressible.
 
 **Implementation order within this file:**
 1. Define `MinkowskiSpace` (ℝ⁴ with metric signature (-,+,+,+))
-2. Define `LorentzGroup` and `PoincareGroup` (use PhysLean's existing defs if possible)
-3. Define `OperatorValuedDistribution` (requires Phase 1 + distribution theory)
+2. Define `LorentzGroup` and `PoincareGroup` (use Phase 2.5's semidirect product)
+3. Define `OperatorValuedDistribution` (use Phase 2.7's infrastructure)
 4. Define `WightmanTheory` structure with all 7 axioms
 5. Define `WightmanTheory.hasMassGap`
 6. Define `WightmanTheory.isNontrivial`
@@ -463,7 +488,35 @@ This is where everything converges. The Wightman axioms are the formal definitio
 
 **Goal:** Construct the free massive scalar field and prove it satisfies the Wightman axioms. This is the first complete proof target — a real theorem, not a `sorry`.
 
-**File:** `PhysProof/Physics/QFT/FreeField/ScalarField.lean`
+**Depends on:** Track A (spectral theory, Stone's theorem) and Phase 3 (Wightman axioms). Does NOT depend on Track B (geometry) at all. The free field goes: one-particle Hilbert space → Fock space → field operators → Wightman verification. No bundles or connections needed.
+
+**Files:** `ScalarField.lean`, `FockSpace.lean`
+
+#### Phase 4A: Fock Space + Creation/Annihilation
+
+Build the symmetric (bosonic) Fock space over a one-particle Hilbert space h:
+- `BoseFockSpace h = ⊕_{n=0}^∞ h^{⊗_s n}`
+- Creation operator `a†(f)` and annihilation operator `a(f)`
+- CCR: `[a(f), a†(g)] = ⟨f, g⟩`
+- Vacuum vector and vacuum norm
+
+#### Phase 4B: Free Hamiltonian Self-Adjointness
+
+- Define `H = ∫ ω_p a†(p) a(p) d³p/(2π)³` (second quantization of the one-particle energy)
+- Prove H is self-adjoint on a natural domain
+- This requires Phase 1B (self-adjointness) and Phase 1E (Stone's theorem for dynamics)
+
+#### Phase 4C: Spectrum of Free Hamiltonian (Mass Gap = m)
+
+- Prove `σ(H) = {0} ∪ [m, ∞)` where m is the particle mass
+- Vacuum has eigenvalue 0, single-particle states have energy ≥ m, n-particle states ≥ nm
+- The mass gap is exactly m
+
+#### Phase 4D: Full Wightman Axiom Verification
+
+- Construct the free scalar field as a `WightmanTheory`
+- Verify all 7 axioms (W0-W7) for the free field
+- **This would be the FIRST complete Wightman axiom verification in any proof assistant**
 
 ```lean
 /-- The free massive scalar field of mass m > 0 on Minkowski space -/
@@ -606,114 +659,6 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
   sorry -- spectrum of 0 is {0}, no positive spectrum
 ```
 
-## How to Work With Claude Code
-
-### Session Pattern
-
-Each Claude Code session should:
-
-1. **State the target file and goal** at the top
-2. **Run `lake build` first** to verify the project compiles
-3. **Implement one definition or theorem at a time**
-4. **Run `lake build PhysProof.Module.File` after each change**
-5. **Fix type errors immediately** — don't accumulate them
-6. **Commit working states** with descriptive messages
-
-### Typical Prompt
-
-```
-Working on PhysProof/Analysis/UnboundedOperator/Adjoint.lean
-
-Current state: Basic.lean compiles with UnboundedOperator defined.
-Goal: Define the adjoint of an unbounded operator.
-
-Steps:
-1. Define the adjoint domain D(T*)
-2. Prove D(T*) is a submodule (needs Riesz representation for existence)
-3. Define T* : D(T*) → H using Riesz
-4. Prove T* is an UnboundedOperator (need to show D(T*) is dense when T is closable)
-
-Start with step 1. Make it typecheck. Then move to step 2.
-```
-
-### When You Get Stuck
-
-If a definition or proof won't typecheck after 3 attempts:
-
-1. **Leave a `sorry`** with a detailed comment
-2. **Move to the next definition** that doesn't depend on it
-3. **Open an issue** in the repo describing the problem
-4. **Check Zulip** (leanprover.zulipchat.com) — someone may have solved this
-
-### Mathlib Search Techniques
-
-```bash
-# Search for a keyword in Mathlib
-grep -r "IsSelfAdjoint" ~/.elan/toolchains/leanprover-lean4-v4.*/lib/lean4/library/ \
-  $(lake env printPaths | grep mathlib | head -1)
-
-# Use LeanSearch (if available)
-# In Lean file:
-#check @IsSelfAdjoint  -- see if Mathlib has it
-
-# Search Mathlib docs online:
-# https://leanprover-community.github.io/mathlib4_docs/
-```
-
-## Milestone Checklist
-
-### Milestone 0: Skeleton (Week 1-2)
-- [ ] All files created with correct imports
-- [ ] All type signatures written
-- [ ] `lake build` succeeds
-- [ ] README.md with project description
-- [ ] Git repo initialized, pushed to GitHub
-
-### Milestone 1: Unbounded Operators (Month 1-3)
-- [ ] `UnboundedOperator` definition compiles
-- [ ] Adjoint operator defined
-- [ ] Self-adjointness defined and basic lemmas proven
-- [ ] Spectrum defined for unbounded operators
-- [ ] At least one concrete example (multiplication operator on L²)
-- [ ] `lake build PhysProof.Analysis.UnboundedOperator` succeeds clean
-
-### Milestone 2: Spectral Theory (Month 3-6)
-- [ ] Projection-valued measures defined
-- [ ] Spectral theorem stated (may be `sorry` proof)
-- [ ] Mass gap defined in spectral language
-- [ ] Stone's theorem stated
-- [ ] Bounded operator spectral theorem connected to Mathlib's
-
-### Milestone 3: Gauge Theory (Month 4-8)
-- [ ] Principal bundles defined (building on Mathlib fiber bundles)
-- [ ] Connection 1-form defined
-- [ ] Curvature 2-form defined
-- [ ] Yang-Mills action functional defined
-- [ ] Yang-Mills equations stated
-- [ ] Bianchi identity stated
-
-### Milestone 4: Wightman Axioms (Month 6-10)
-- [ ] All 7 Wightman axioms formalized
-- [ ] Mass gap defined as property of a Wightman theory
-- [ ] Yang-Mills mass gap theorem *stated* (with `sorry` proof)
-- [ ] Free scalar field constructed (at least partially)
-- [ ] OS axioms stated
-- [ ] OS reconstruction theorem stated
-
-### Milestone 5: Lattice Gauge Theory (Month 8-14)
-- [ ] Lattice gauge theory setup
-- [ ] Wilson action defined
-- [ ] Transfer matrix constructed
-- [ ] Mass gap on finite lattice stated
-- [ ] Continuum limit framework stated
-
-### Milestone 6: First Real Proofs (Month 10-18)
-- [ ] At least one Wightman axiom proven for the free field
-- [ ] Bianchi identity proven
-- [ ] Hellinger-Toeplitz theorem proven
-- [ ] Spectrum of self-adjoint operator is real — proven
-- [ ] Some connection between lattice and continuum formulated
-
 ## Known Gotchas
 
 ### Lean4/Mathlib Specific
@@ -740,32 +685,8 @@ grep -r "IsSelfAdjoint" ~/.elan/toolchains/leanprover-lean4-v4.*/lib/lean4/libra
 
 ## References
 
-### Essential Textbooks (for the math behind the code)
-
-- **Reed & Simon, Methods of Modern Mathematical Physics, Vol. I-IV** — the bible for unbounded operators, spectral theory, scattering theory
-- **Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View** — constructive QFT, OS axioms, lattice methods
-- **Haag, Local Quantum Physics** — algebraic QFT, Haag-Kastler axioms
-- **Nakahara, Geometry, Topology and Physics** — fiber bundles, connections, gauge theory from the differential geometry side
-- **Zinn-Justin, Quantum Field Theory and Critical Phenomena** — path integrals, renormalization, lattice methods
-- **Streater & Wightman, PCT, Spin and Statistics, and All That** — the original Wightman axioms book
-
-### Key Papers
-
-- Osterwalder & Schrader (1973, 1975) — Euclidean axioms and reconstruction
-- Jaffe & Witten (2000) — official Clay Millennium Problem statement
-- Tooby-Smith (2024) — PhysLean/HepLean: formalization of physics index notation in Lean4
-- Balaban (1984-1989) — series of papers on the continuum limit of lattice gauge theory (closest to a proof of the mass gap)
-
-### Lean4 Resources
-
-- **Mathlib docs:** https://leanprover-community.github.io/mathlib4_docs/
-- **Lean4 manual:** https://lean-lang.org/lean4/doc/
-- **Lean Zulip:** https://leanprover.zulipchat.com/
-- **PhysLean:** https://physlean.com/
-- **Theorem Proving in Lean4:** https://lean-lang.org/theorem_proving_in_lean4/
-
-
-
+See [docs/references.md](docs/references.md) for textbooks, key papers, and Lean4 resources.
+Key: Reed & Simon (unbounded ops), Glimm & Jaffe (constructive QFT), Jaffe & Witten (Clay problem statement), Mathlib docs, Lean Zulip.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
 <!-- Last updated: 2026-03-12T16:27:53-06:00 -->
@@ -780,17 +701,21 @@ warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:195:8: declarat
 Build completed successfully (8167 jobs).
 
 ### Sorry Stats
-- Open: 322
-- Done: 1
-- Ready: 322
+- Open: 316
+- Done: 4
+- Ready: 316
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-3baaa57 session 001: bootstrap skeleton (35 files, 322 sorry), prove IsClosed.isClosable + minkowski metric lemmas
+- `functionalCalculus_polynomial` (SpectralTheorem.lean)
+- `LieAlgebraOf` (Connection.lean)
+- `TangentData` (Connection.lean)
+- `horizontalSpace` (Connection.lean)
+- 3baaa57 session 001: bootstrap skeleton (35 files), prove IsClosed.isClosable + minkowski metric lemmas
 
 ### Sessions Completed
-       3 sessions
+       4 sessions
 
 ### Accumulated Lessons
 Append generalizable insights here after each session.

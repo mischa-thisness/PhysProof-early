@@ -127,23 +127,45 @@ theorem IsSymmetric.inner_apply_self_im {T : UnboundedOperator H}
 /-- Key estimate: for symmetric T and any z ∈ ℂ,
     |Im(z)| · ‖x‖ ≤ ‖(T - z)x‖ for all x ∈ D(T).
 
-This follows from: Im(⟨(T-z)x, x⟩) = -Im(z)·‖x‖² (since ⟨Tx, x⟩ is real),
+This follows from: Im(⟨(T-z)x, x⟩) = Im(z)·‖x‖² (since ⟨Tx, x⟩ is real
+and the inner product is conjugate-linear in the first argument),
 Cauchy-Schwarz gives |⟨(T-z)x, x⟩| ≤ ‖(T-z)x‖·‖x‖, and |Im(c)| ≤ |c|. -/
 theorem IsSymmetric.norm_shiftByScalar_le {T : UnboundedOperator H}
     (hsym : T.IsSymmetric) (z : ℂ) (x : T.domain) :
     |z.im| * ‖(↑x : H)‖ ≤ ‖T.shiftByScalar z x‖ := by
-  sorry
-  -- SORRY STATUS: Key norm estimate, proof structure verified but Im computation blocked
-  -- DIFFICULTY: Medium (Lean plumbing, not math)
-  -- STRATEGY (verified in session 005):
-  --   1. Expand: ⟨(T-z)x, ↑x⟩ = ⟨Tx, ↑x⟩ - conj(z)·⟨↑x, ↑x⟩ (inner_sub_left + inner_smul_left)
-  --   2. Im step: Im(⟨(T-z)x, ↑x⟩) = -Im(z)·‖x‖² (uses inner_apply_self_im + inner_self_eq_norm_sq)
-  --      BLOCKER: Complex.mul_im gives (conj z).re * ⟨x,x⟩.im + (conj z).im * ⟨x,x⟩.re
-  --      Need: simp [Complex.conj_re, Complex.conj_im, inner_self_im] then inner_self_eq_norm_sq
-  --   3. Cauchy-Schwarz: norm_inner_le_norm gives ‖⟨(T-z)x, ↑x⟩‖ ≤ ‖(T-z)x‖·‖x‖
-  --   4. |Im| ≤ ‖·‖: RCLike.abs_im_le_norm (needs exact_mod_cast for .im vs RCLike.im)
-  --   5. Chain + divide by ‖x‖ (norm_pos_iff + mul_le_mul_right)
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.3
+  -- Handle x = 0 trivially
+  by_cases hx : (↑x : H) = 0
+  · simp [hx, shiftByScalar, show T.toFun x = 0 from by
+      have : x = 0 := Subtype.ext hx; simp [this]]
+  -- Step 1: Compute ⟨(T-z)x, ↑x⟩ = ⟨Tx, ↑x⟩ - conj(z)·⟨↑x, ↑x⟩
+  have inner_expand : @inner ℂ H _ (T.shiftByScalar z x) (↑x) =
+      @inner ℂ H _ (T.toFun x) (↑x) - starRingEnd ℂ z * @inner ℂ H _ (↑x) (↑x) := by
+    simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk]
+    rw [inner_sub_left, inner_smul_left]
+  -- Step 2: |Im(⟨(T-z)x, x⟩)| = |z.im| * ‖x‖²
+  have him : (@inner ℂ H _ (↑x : H) (↑x)).im = 0 := inner_self_im (𝕜 := ℂ) _
+  have hre : (@inner ℂ H _ (↑x : H) (↑x)).re = ‖(↑x : H)‖ ^ 2 :=
+    inner_self_eq_norm_sq (𝕜 := ℂ) _
+  have im_eq : (@inner ℂ H _ (T.shiftByScalar z x) (↑x)).im =
+      z.im * ‖(↑x : H)‖ ^ 2 := by
+    rw [inner_expand, Complex.sub_im, Complex.mul_im, starRingEnd_apply]
+    simp only [Complex.star_def, Complex.conj_re, Complex.conj_im]
+    rw [hsym.inner_apply_self_im x, him, hre]
+    ring
+  -- Step 3: |z.im| * ‖x‖² ≤ ‖(T-z)x‖ * ‖x‖ via Cauchy-Schwarz
+  have key : |z.im| * ‖(↑x : H)‖ ^ 2 ≤ ‖T.shiftByScalar z x‖ * ‖(↑x : H)‖ :=
+    calc |z.im| * ‖(↑x : H)‖ ^ 2
+        = |(@inner ℂ H _ (T.shiftByScalar z x) (↑x)).im| := by
+          rw [im_eq]; symm; rw [abs_mul]
+          congr 1; exact abs_of_nonneg (sq_nonneg _)
+      _ ≤ ‖@inner ℂ H _ (T.shiftByScalar z x) (↑x)‖ :=
+          Complex.abs_im_le_norm _
+      _ ≤ ‖T.shiftByScalar z x‖ * ‖(↑x : H)‖ :=
+          norm_inner_le_norm _ _
+  -- Step 4: Cancel ‖x‖ from both sides (‖x‖ > 0)
+  have hxn : (0 : ℝ) < ‖(↑x : H)‖ := norm_pos_iff.mpr hx
+  rw [sq, ← mul_assoc] at key
+  exact le_of_mul_le_mul_right key hxn
 
 /-- **The spectrum of a self-adjoint operator is real.**
 

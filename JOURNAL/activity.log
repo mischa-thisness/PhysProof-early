@@ -33,3 +33,20 @@
 [16:25:23] strategy | spectrum_real | Plan: prove key estimate |Im(z)|·‖x‖ ≤ ‖(T-z)x‖ via Cauchy-Schwarz. Inner((T-z)x, x) = inner(Tx,x) - conj(z)·‖x‖². Since inner(Tx,x) is real by symmetry, Im of this = Im(z)·‖x‖². Then |inner| ≥ |Im| gives the bound.
 [16:26:57] attempt | spectrum_real | Attempt 1: Cauchy-Schwarz approach. Step 1: inner((T-z)x, x) = inner(Tx,x) - conj(z)*inner(x,x). Step 2: inner(Tx,x) real by symmetry. Step 3: |Im(z)|*‖x‖² ≤ ‖inner((T-z)x,x)‖ ≤ ‖(T-z)x‖*‖x‖.
 [16:27:09] session_end | 003 | Proved 3 sorry's: adjoint map_add', adjoint map_smul' (Dense.eq_of_inner_left from Mathlib), IsSelfAdjoint.isSymmetric (conv trick for dependent Exists.choose rewrite). Fixed dashboard endpoints. Next: spectrum_real via Cauchy-Schwarz estimate.
+[12:25:10] session_start | 005 | Target: re-apply session 004 proofs, advance Phase 1B/1C
+[12:25:10] proved | IsSelfAdjoint.isClosable | closure(graph) ⊆ closed adjoint-equation set, density gives y=0
+[12:25:10] proved | IsSelfAdjoint.isClosed | graph(T)=graph(T*) via domain equality + value agreement
+[12:25:10] proved | inner_apply_self_conj | conj(⟨Tx,↑x⟩) = ⟨Tx,↑x⟩ for symmetric T
+[12:25:10] proved | inner_apply_self_im | Im(⟨Tx,↑x⟩) = 0 via RCLike.conj_eq_iff_im
+[12:25:11] stuck | norm_shiftByScalar_le | Im computation blocked by starRingEnd/conj coercion mismatch — detailed sorry left
+[12:25:11] insight | norm_shiftByScalar_le | Use change to bridge Submodule/Set membership; RCLike.conj_eq_iff_im bypasses star/conj plumbing
+[12:25:11] build | clean | 8167 jobs, 315 open sorry's (down from 316)
+[12:25:11] session_end | 005 | 4 lemmas proven, 1 detailed sorry. 316→315 open.
+[12:38:57] session_start | Session 006: Dashboard journal + norm_shiftByScalar_le | 
+[12:44:27] proof_attempt | norm_shiftByScalar_le | 
+[12:54:46] proof_complete | norm_shiftByScalar_le proved — key estimate for spectrum_real | 
+[13:08:23] session_start | 006 | Dashboard full-journal sync + prove norm_shiftByScalar_le (key estimate for spectrum_real)
+[13:08:23] strategy | norm_shiftByScalar_le | Plan: expand inner((T-z)x, x) = inner(Tx,x) - conj(z)*inner(x,x). Im computation: z.im*‖x‖² (sign + from conjugate-linear-in-first convention). Chain |Im| ≤ ‖inner‖ ≤ ‖(T-z)x‖*‖x‖ via Cauchy-Schwarz. Cancel ‖x‖.
+[13:08:23] insight | norm_shiftByScalar_le | starRingEnd ℂ z = star z = conj z for ℂ. After Complex.mul_im + conj_re/conj_im, use congr 1 to target specific |·| in abs_of_nonneg (rw matches wrong occurrence). Sign is +z.im not -z.im due to Mathlib conjugate-linear-in-first convention.
+[13:08:23] proved | norm_shiftByScalar_le | |z.im|*‖x‖ ≤ ‖(T-z)x‖ for symmetric T. 35 lines. Key steps: inner_sub_left + inner_smul_left for expansion, ring for Im simplification, Complex.abs_im_le_norm + norm_inner_le_norm for Cauchy-Schwarz chain, le_of_mul_le_mul_right to cancel ‖x‖.
+[13:08:23] build | clean | 8167 jobs, 0 errors. norm_shiftByScalar_le unblocks spectrum_real (SA operators have real spectrum).

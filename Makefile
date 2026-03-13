@@ -11,7 +11,7 @@
 #   make sorry-list    List all sorry's with status
 #   make sorry-ready   List ready-to-attempt sorry's
 
-.PHONY: help session build check scan targets stats end sorry-list sorry-ready clean
+.PHONY: help session build check scan targets stats end sorry-list sorry-ready deploy clean
 
 help:
 	@echo "PhysProof Commands"
@@ -25,6 +25,7 @@ help:
 	@echo "  make end           Wrap up session"
 	@echo "  make sorry-list    List all sorry entries"
 	@echo "  make sorry-ready   List ready sorry entries"
+	@echo "  make deploy        Deploy dashboard to physproof.thisness.us"
 	@echo "  make clean         Clean build artifacts"
 
 session:
@@ -73,6 +74,9 @@ sorry-list:
 
 sorry-ready:
 	@python3 scripts/update-sorry.py --list-ready
+
+deploy:
+	@bash scripts/deploy-dashboard.sh
 
 clean:
 	@lake clean 2>/dev/null || true
