@@ -688,38 +688,10 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 See [docs/references.md](docs/references.md) for textbooks, key papers, and Lean4 resources.
 Key: Reed & Simon (unbounded ops), Glimm & Jaffe (constructive QFT), Jaffe & Witten (Clay problem statement), Mathlib docs, Lean Zulip.
 
-<!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-12T16:27:53-06:00 -->
+## Accumulated Lessons
 
-## Current Project State
+Append generalizable insights here after each session. This section is hand-maintained (above the auto-generated marker).
 
-### Build
-warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:155:8: declaration uses `sorry`
-warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:176:8: declaration uses `sorry`
-warning: PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:195:8: declaration uses `sorry`
-✔ [8166/8167] Built PhysProof (18s)
-Build completed successfully (8167 jobs).
-
-### Sorry Stats
-- Open: 316
-- Done: 4
-- Ready: 316
-- Blocked: 0
-- Stuck: 0
-
-### Recently Proven
-- `functionalCalculus_polynomial` (SpectralTheorem.lean)
-- `LieAlgebraOf` (Connection.lean)
-- `TangentData` (Connection.lean)
-- `horizontalSpace` (Connection.lean)
-- 3baaa57 session 001: bootstrap skeleton (35 files), prove IsClosed.isClosable + minkowski metric lemmas
-
-### Sessions Completed
-       4 sessions
-
-### Accumulated Lessons
-Append generalizable insights here after each session.
-Claude Code reads this at the start of every session via the session briefing.
 - Mathlib v4.29.0-rc6: `SmoothManifoldWithCorners` → `IsManifold`, `TopologicalGroup` → `IsTopologicalGroup`, `mul_left_inv` → `inv_mul_cancel`
 - `Matrix.diagonal` unfolds to `Matrix.of` — use `Matrix.diagonal_apply` lemma before `split`/`simp`
 - Transpose `ᵀ` and conjugate transpose `ᴴ` notation doesn't work inside subtype definitions — use `Matrix.transpose A.val` / `Matrix.conjTranspose A.val`
@@ -738,10 +710,44 @@ Claude Code reads this at the start of every session via the session briefing.
 - `exact` handles defeq where `rw` fails: `↑(a+b)` vs `↑a+↑b`, `T.adjoint.toFun z` vs `z.property.choose`
 - Dependent rewrite on `Exists.choose`: use `conv at spec => lhs; rw [...]` to target only the non-dependent side
 - Dashboard deploy: `make deploy` (Cloudflare Global API Key, thisness.us zone). NOT `npx wrangler deploy` (wrong account)
-<!-- Example:
-- Inner product convention: Mathlib is linear in first argument, physics convention 
-  is linear in second. We use Mathlib's convention in code, physics in comments.
-- Every operator composition requires explicit domain management — the domain of AB 
-  is NOT just the intersection of domains.
--->
+- `congr 1` to target specific `|·|` occurrence when `rw [abs_of_nonneg]` matches the wrong absolute value in a product
+- `nlinarith` handles `|a| * ‖x‖ ≤ 0` with `abs_pos` and `norm_nonneg` — cleaner than manual case splits
+- For adjointDomain membership: provide explicit Riesz witness (e.g., `conj(z)•y`) to avoid invoking Riesz representation theorem
+- `congr_arg starRingEnd` + `map_mul` + `starRingEnd_self_apply` + `inner_conj_symm` cleanly flips inner product conjugate-linear/linear arguments
+- `Dense.eq_of_inner_left` also works for Exists.choose uniqueness: if both `choose` and your explicit witness satisfy `∀ x ∈ D(T), ⟪w, ↑x⟫ = ⟪w', ↑x⟫`, density forces them equal
+- Inner product sign convention: Mathlib is conjugate-linear in FIRST argument. So `⟪z•x, y⟫ = conj(z)*⟪x,y⟫` and `⟪x, z•y⟫ = z*⟪x,y⟫`. Im(⟪(T-z)x, x⟩) = +z.im*‖x‖² (not -z.im).
 
+<!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
+<!-- Last updated: 2026-03-13T13:42:44-06:00 -->
+
+## Current Project State
+
+### Build
+warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:159:8: declaration uses `sorry`
+Build completed successfully (8167 jobs).
+
+### Sorry Stats
+- Open: 315
+- Done: 1
+- Ready: 315
+- Blocked: 0
+- Stuck: 0
+
+### Recently Proven
+- `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
+- `IsSymmetric.shiftByScalar_injective (Spectrum.lean)` — session 006
+- `IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero (Spectrum.lean)` — session 006
+- `IsSelfAdjoint.isClosable (Adjoint.lean)` — session 005
+- `IsSymmetric.inner_apply_self_conj (Spectrum.lean)` — session 005
+- `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
+
+### Sessions Completed
+       6 sessions
+
+### Next Priority
+1. **Close spectrum_real**: Prove surjectivity (closed range from T closed + bounded below) and construct bounded inverse (`LinearMap.mkContinuous`).
+2. **Prove residualSpectrum_empty_of_isSelfAdjoint**: Uses same orthogonal complement pattern.
+3. Consider `hellinger_toeplitz` (closed graph theorem) or `resolvent_identity` (algebraic).

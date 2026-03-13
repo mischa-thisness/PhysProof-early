@@ -124,6 +124,29 @@ $LESSONS
    d. If you learned something generalizable, append to \`JOURNAL/lessons-learned.md\`
 BRIEF
 
+# 8. Create journal skeleton if it doesn't exist
+if [ ! -f "$SESSION_FILE" ]; then
+    cat > "$SESSION_FILE" << JOURNAL
+# Session $SESSION_ID — $(date '+%Y-%m-%d')
+
+## Goal
+[What sorry you targeted]
+
+## What I proved
+
+## What I built
+
+## What I learned
+
+## Files modified
+
+## Sorry status changes
+
+## Next session should
+JOURNAL
+    echo "→ Created journal skeleton: $SESSION_FILE"
+fi
+
 echo ""
 echo "  Build:    $([ "$ERRORS" -eq 0 ] && echo "✅ Clean" || echo "❌ $ERRORS errors")"
 echo "  Sorry's:  $TOTAL open, $DONE done, $READY ready"
@@ -135,5 +158,5 @@ echo "═══ Start Claude Code with: ═══"
 echo ""
 echo "  Read .session-briefing.md and CLAUDE.md."
 echo "  Pick the highest-impact ready sorry and work on it."
-echo "  When done, write your journal to $SESSION_FILE."
+echo "  When done, fill in $SESSION_FILE."
 echo ""

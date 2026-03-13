@@ -167,6 +167,95 @@ theorem IsSymmetric.norm_shiftByScalar_le {T : UnboundedOperator H}
   rw [sq, ← mul_assoc] at key
   exact le_of_mul_le_mul_right key hxn
 
+/-- For symmetric T and z with Im(z) ≠ 0, (T - zI) is injective. -/
+theorem IsSymmetric.shiftByScalar_injective {T : UnboundedOperator H}
+    (hsym : T.IsSymmetric) {z : ℂ} (hz : z.im ≠ 0) :
+    Function.Injective (T.shiftByScalar z) := by
+  intro x y hxy
+  have hsub : T.shiftByScalar z (x - y) = 0 := by
+    simp only [map_sub, hxy, sub_self]
+  have est := hsym.norm_shiftByScalar_le z (x - y)
+  rw [hsub, norm_zero] at est
+  -- |z.im| * ‖x - y‖ ≤ 0, but |z.im| > 0 and ‖·‖ ≥ 0, so ‖x - y‖ = 0
+  have hnorm : ‖(↑(x - y) : H)‖ = 0 := by
+    nlinarith [abs_pos.mpr hz, norm_nonneg (↑(x - y) : H)]
+  have hsub_zero : (↑(x - y) : H) = 0 := norm_eq_zero.mp hnorm
+  have : (↑x : H) = ↑y := by
+    rwa [Submodule.coe_sub, sub_eq_zero] at hsub_zero
+  exact Subtype.ext this
+
+/-- If y is orthogonal to the range of (T-z) for a self-adjoint T with z.im ≠ 0,
+then y ∈ D(T) and (T - conj(z))y = 0, hence y = 0 by the norm estimate. -/
+theorem IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero
+    {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) {z : ℂ} (hz : z.im ≠ 0)
+    (y : H) (hy : ∀ x : T.domain, @inner ℂ H _ (T.shiftByScalar z x) y = 0) :
+    y = 0 := by
+  -- Step 1: From hy, deduce ⟪Tx, y⟫ = conj(z)·⟪x, y⟫ for all x ∈ D(T)
+  have hfun : ∀ x : T.domain,
+      @inner ℂ H _ (T.toFun x) y = starRingEnd ℂ z * @inner ℂ H _ (↑x) y := by
+    intro x
+    have := hy x
+    simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at this
+    rwa [inner_sub_left, inner_smul_left, sub_eq_zero] at this
+  -- Step 2: y ∈ D(T*) via explicit witness w = conj(z)·y
+  -- From hfun: ⟪Tx, y⟫ = conj(z)·⟪↑x, y⟫. Taking conjugates:
+  -- ⟪y, Tx⟫ = z·⟪y, ↑x⟫ = ⟪conj(z)•y, ↑x⟫ (by inner_smul_left).
+  have hy_adj : ∀ x : T.domain,
+      @inner ℂ H _ y (T.toFun x) = @inner ℂ H _ (starRingEnd ℂ z • y) (↑x) := by
+    intro x
+    -- ⟪conj(z)•y, ↑x⟫ = conj(conj(z)) * ⟪y, ↑x⟫ = z * ⟪y, ↑x⟫
+    rw [inner_smul_left, starRingEnd_apply, starRingEnd_apply, Complex.star_def,
+        Complex.conj_conj]
+    -- Goal: ⟪y, Tx⟫ = z * ⟪y, ↑x⟫
+    -- From hfun: ⟪Tx, y⟫ = conj(z) * ⟪↑x, y⟫. Apply conj to both sides.
+    have h1 := congr_arg (starRingEnd ℂ) (hfun x)
+    simp only [map_mul, starRingEnd_self_apply, inner_conj_symm] at h1
+    exact h1
+  have hy_mem : y ∈ T.adjointDomain :=
+    ⟨starRingEnd ℂ z • y, hy_adj⟩
+  -- Step 3: By self-adjointness D(T*) = D(T), so y ∈ D(T)
+  have hy_dom : y ∈ (T.domain : Set H) := by
+    rw [hsa.1]; exact hy_mem
+  -- Step 4: The adjoint value (= T*y) equals Ty, and also equals conj(z)•y
+  -- So (T - conj(z))y = 0. By norm estimate, y = 0.
+  -- Get y as element of T.domain
+  set y' : T.domain := ⟨y, hy_dom⟩
+  -- T*y = conj(z)•y (the witness from adjointDomain)
+  -- By SA, Ty = T*y = conj(z)•y
+  -- So (T - conj(z))y = 0, i.e., shiftByScalar (conj z) y' = 0
+  have hTy : T.toFun y' = starRingEnd ℂ z • y := by
+    -- hsa.2 gives: (⟨y, hy_mem⟩ : adjointDomain).property.choose = T.toFun y'
+    -- (⟨y, hy_mem⟩ : adjointDomain).property is hy_mem : ∃ w, ∀ x, ⟪y, Tx⟫ = ⟪w, ↑x⟫
+    -- choose picks some w₀ satisfying this. We know conj(z)•y also satisfies it.
+    -- By density, w₀ = conj(z)•y. Then hsa.2 gives T y' = w₀ = conj(z)•y.
+    have hval := hsa.2 y' hy_mem
+    -- hval : (⟨y, hy_mem⟩ : adjointDomain).property.choose = T.toFun y'
+    -- Exists.choose_spec gives: ∀ x, ⟪y, Tx⟫ = ⟪choose, ↑x⟫
+    have hspec : ∀ x : T.domain,
+        @inner ℂ H _ y (T.toFun x) =
+        @inner ℂ H _ (⟨y, hy_mem⟩ : T.adjointDomain).property.choose (↑x) :=
+      (⟨y, hy_mem⟩ : T.adjointDomain).property.choose_spec
+    -- conj(z)•y also satisfies: ∀ x, ⟪y, Tx⟫ = ⟪conj(z)•y, ↑x⟫
+    -- By density: choose = conj(z)•y
+    have huniq : (⟨y, hy_mem⟩ : T.adjointDomain).property.choose = starRingEnd ℂ z • y := by
+      refine T.domain_dense.eq_of_inner_left ℂ (fun v hv => ?_)
+      have hv_dom : v ∈ (T.domain : Set H) := hv
+      set v' : T.domain := ⟨v, hv_dom⟩
+      rw [← hspec v', hy_adj v']
+    rw [← huniq, hval]
+  have hshift : T.shiftByScalar (starRingEnd ℂ z) y' = 0 := by
+    show T.toFun y' - starRingEnd ℂ z • (↑y' : H) = 0
+    rw [hTy, sub_self]
+  -- conj(z).im = -z.im ≠ 0
+  have hzbar_im : (starRingEnd ℂ z).im ≠ 0 := by
+    rw [starRingEnd_apply, Complex.star_def, Complex.conj_im]
+    exact neg_ne_zero.mpr hz
+  have est := hsa.isSymmetric.norm_shiftByScalar_le (starRingEnd ℂ z) y'
+  rw [hshift, norm_zero] at est
+  have : ‖(↑y' : H)‖ = 0 := by
+    nlinarith [abs_pos.mpr hzbar_im, norm_nonneg (↑y' : H)]
+  exact norm_eq_zero.mp this
+
 /-- **The spectrum of a self-adjoint operator is real.**
 
 If T = T*, then σ(T) ⊆ ℝ (viewed as a subset of ℂ). This is because
@@ -175,14 +264,42 @@ which implies (T-z) is bounded below and has closed range. Since T = T*,
 the range is also dense, hence surjective. -/
 theorem spectrum_real {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) :
     T.spectrum ⊆ { z : ℂ | z.im = 0 } := by
-  sorry
-  -- SORRY STATUS: Fundamental theorem of spectral theory
-  -- DIFFICULTY: Medium-Hard
-  -- STRATEGY: For z with Im(z) ≠ 0, show (T - zI) has bounded inverse.
-  --   Key estimate: ‖(T - z)x‖² = ‖(T - Re(z))x‖² + (Im(z))²‖x‖²
-  --   using the symmetry of T. This gives ‖(T - z)x‖ ≥ |Im(z)| ‖x‖.
-  --   Injectivity + closed range + dense range (from SA) → bijective → z ∈ ρ(T).
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.3
+  -- Contrapositive: if z.im ≠ 0, then z ∈ resolventSet (so z ∉ spectrum)
+  intro z hz_spec
+  simp only [Set.mem_setOf_eq]
+  by_contra hz_im
+  apply hz_spec
+  -- z ∉ spectrum means z ∈ resolventSet
+  -- Need: bijectivity of (T - z) and bounded inverse
+  show z ∈ T.resolventSet
+  have hsym := hsa.isSymmetric
+  have hinj := hsym.shiftByScalar_injective hz_im
+  have hest : ∀ x : T.domain, |z.im| * ‖(↑x : H)‖ ≤ ‖T.shiftByScalar z x‖ :=
+    hsym.norm_shiftByScalar_le z
+  -- The hard part: surjectivity of (T - z)
+  -- Range is dense (orthogonal complement = {0}) + range is closed (bounded below + T closed)
+  have hsurj : Function.Surjective (T.shiftByScalar z) := by
+    sorry
+    -- SORRY STATUS: Surjectivity of (T-z) for SA operator with z.im ≠ 0
+    -- DIFFICULTY: Hard
+    -- STRATEGY: Two steps:
+    --   (a) Range is dense: if ⟪(T-z)x, y⟫=0 ∀x∈D(T), then y∈D(T*) = D(T)
+    --       and (T-conj(z))y = 0, so y = 0 by norm estimate (conj(z).im = -z.im ≠ 0).
+    --   (b) Range is closed: T is closed (self-adjoint), T-z is closed, bounded below
+    --       linear map with closed graph has closed range.
+    --   Dense + closed = all of H.
+  -- Construct bounded inverse R
+  have hbij : Function.Bijective (T.shiftByScalar z) := ⟨hinj, hsurj⟩
+  constructor
+  · exact hbij
+  · -- Construct R : H →L[ℂ] H, the bounded resolvent operator
+    sorry
+    -- SORRY STATUS: Construction of bounded inverse
+    -- DIFFICULTY: Medium
+    -- STRATEGY: From bijectivity, define R(y) = x where (T-z)x = y.
+    --   Linearity: from linearity of (T-z) and injectivity.
+    --   Boundedness: ‖R(y)‖ = ‖x‖ ≤ (1/|z.im|)·‖(T-z)x‖ = (1/|z.im|)·‖y‖.
+    --   Use ContinuousLinearMap.mkOfBound or LinearMap.mkContinuous.
 
 /-- **First resolvent identity.**
 

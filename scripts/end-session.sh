@@ -52,15 +52,30 @@ else
     BUILD_STATUS="✅ Build clean"
 fi
 
-# 6. Stage and commit
+# 6. Validate session journal exists
+LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+if [ -n "$LATEST_JOURNAL" ]; then
+    JOURNAL_SIZE=$(wc -c < "$LATEST_JOURNAL" | tr -d ' ')
+    if [ "$JOURNAL_SIZE" -lt 200 ]; then
+        echo "  ⚠  Journal $LATEST_JOURNAL looks incomplete ($JOURNAL_SIZE bytes)"
+        echo "     Please fill it in before ending the session."
+    else
+        echo "  ✅ Journal: $LATEST_JOURNAL ($JOURNAL_SIZE bytes)"
+    fi
+else
+    echo "  ⚠  No session journal found in JOURNAL/"
+fi
+
+# 7. Stage and commit
 echo "→ Committing..."
 git add -A
 git commit -m "$MSG" 2>/dev/null || echo "  (nothing to commit)"
 
-# 7. Push dashboard
-bash scripts/push-dashboard.sh 2>/dev/null || true
+# 8. Push to remote (post-commit hook handles dashboard sync)
+echo "→ Pushing to remote..."
+git push origin main 2>/dev/null || echo "  (push failed or no remote)"
 
-# 8. Summary
+# 9. Summary
 echo ""
 echo "╔══════════════════════════════════════════╗"
 echo "║   Session Complete                       ║"

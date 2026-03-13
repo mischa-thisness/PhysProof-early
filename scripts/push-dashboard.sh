@@ -33,12 +33,14 @@ fi
 
 echo "→ Syncing to dashboard..."
 
-# Gather state
+# Gather state (skip lake build if SKIP_BUILD is set — used by post-commit hook)
 BUILD_STATUS="unknown"
-if lake build 2>&1 | grep -qE "^error:|: error:"; then
-    BUILD_STATUS="broken"
-else
-    BUILD_STATUS="clean"
+if [ -z "${SKIP_BUILD:-}" ]; then
+    if lake build 2>&1 | grep -qE "^error:|: error:"; then
+        BUILD_STATUS="broken"
+    else
+        BUILD_STATUS="clean"
+    fi
 fi
 
 GIT_HASH=$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")
