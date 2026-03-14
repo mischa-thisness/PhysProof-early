@@ -5,6 +5,7 @@ Authors: PhysProof Contributors
 -/
 import PhysProof.Analysis.UnboundedOperator.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.Topology.Algebra.Module.Basic
 
 /-!
@@ -244,7 +245,7 @@ theorem IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero
       rw [← hspec v', hy_adj v']
     rw [← huniq, hval]
   have hshift : T.shiftByScalar (starRingEnd ℂ z) y' = 0 := by
-    show T.toFun y' - starRingEnd ℂ z • (↑y' : H) = 0
+    change T.toFun y' - starRingEnd ℂ z • (↑y' : H) = 0
     rw [hTy, sub_self]
   -- conj(z).im = -z.im ≠ 0
   have hzbar_im : (starRingEnd ℂ z).im ≠ 0 := by
@@ -264,42 +265,112 @@ which implies (T-z) is bounded below and has closed range. Since T = T*,
 the range is also dense, hence surjective. -/
 theorem spectrum_real {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) :
     T.spectrum ⊆ { z : ℂ | z.im = 0 } := by
-  -- Contrapositive: if z.im ≠ 0, then z ∈ resolventSet (so z ∉ spectrum)
+  -- Contrapositive: if z.im ≠ 0, then z ∈ resolventSet
   intro z hz_spec
   simp only [Set.mem_setOf_eq]
   by_contra hz_im
   apply hz_spec
-  -- z ∉ spectrum means z ∈ resolventSet
-  -- Need: bijectivity of (T - z) and bounded inverse
-  show z ∈ T.resolventSet
+  -- z ∈ resolventSet
   have hsym := hsa.isSymmetric
   have hinj := hsym.shiftByScalar_injective hz_im
   have hest : ∀ x : T.domain, |z.im| * ‖(↑x : H)‖ ≤ ‖T.shiftByScalar z x‖ :=
     hsym.norm_shiftByScalar_le z
-  -- The hard part: surjectivity of (T - z)
-  -- Range is dense (orthogonal complement = {0}) + range is closed (bounded below + T closed)
+  have him_pos : (0 : ℝ) < |z.im| := abs_pos.mpr hz_im
+  -- === Step 1: Range of (T-z) is closed ===
+  set K := LinearMap.range (T.shiftByScalar z) with hK_def
+  have hK_closed : _root_.IsClosed (K : Set H) := IsSeqClosed.isClosed (fun u p hu hlim => by
+    -- Extract preimages: (T-z)(x_n) = u_n
+    choose x hx using fun n => LinearMap.mem_range.mp (hu n)
+    -- x_n is Cauchy (bounded below estimate)
+    have hcauchy : CauchySeq (fun n => (↑(x n) : H)) := by
+      rw [Metric.cauchySeq_iff']
+      intro ε hε
+      obtain ⟨N, hN⟩ := Metric.cauchySeq_iff'.mp hlim.cauchySeq
+        (|z.im| * ε) (mul_pos him_pos hε)
+      exact ⟨N, fun m hm => by
+        have hNm := hN m hm
+        rw [dist_eq_norm] at hNm ⊢
+        rw [norm_sub_rev] at hNm
+        have est := hest (x N - x m)
+        rw [map_sub, hx N, hx m, Submodule.coe_sub] at est
+        -- |z.im| * ‖x_N - x_m‖ ≤ ‖u_N - u_m‖ < |z.im| * ε ⇒ ‖x‖ < ε
+        rw [norm_sub_rev (↑(x m) : H) (↑(x N) : H)]
+        nlinarith [lt_of_le_of_lt est hNm]⟩
+    -- x_n converges in complete space
+    obtain ⟨x₀, hx₀⟩ := cauchySeq_tendsto_of_complete hcauchy
+    -- T(x_n) = u_n + z·x_n converges to p + z·x₀
+    have hTx_eq : ∀ n, T.toFun (x n) = u n + z • (↑(x n) : H) := fun n => by
+      have h := hx n
+      simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at h
+      -- h : T.toFun (x n) - z • ↑(x n) = u n
+      exact sub_eq_iff_eq_add.mp h
+    have hTx_conv : Filter.Tendsto (fun n => T.toFun (x n))
+        Filter.atTop (nhds (p + z • x₀)) := by
+      simp_rw [hTx_eq]
+      exact hlim.add (hx₀.const_smul z)
+    -- (x_n, T(x_n)) → (x₀, p+z·x₀). T closed ⇒ limit in graph.
+    have hgraph_mem : (x₀, p + z • x₀) ∈ (T.graph : Set (H × H)) := by
+      have hmem_closure : (x₀, p + z • x₀) ∈ closure (T.graph : Set (H × H)) :=
+        mem_closure_of_tendsto (hx₀.prodMk_nhds hTx_conv)
+          (by filter_upwards with n; exact ⟨x n, rfl⟩)
+      rwa [hsa.isClosed.closure_eq] at hmem_closure
+    -- Extract: x₀ ∈ D(T) and T(x₀) = p + z·x₀
+    obtain ⟨w, hw⟩ := hgraph_mem
+    have hw1 : (↑w : H) = x₀ := congr_arg Prod.fst hw
+    have hw2 : T.toFun w = p + z • x₀ := congr_arg Prod.snd hw
+    -- (T-z)(w) = T(w) - z·w = (p + z·x₀) - z·x₀ = p
+    exact LinearMap.mem_range.mpr ⟨w, by
+      simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk]
+      rw [hw2, hw1, add_sub_cancel_right]⟩)
+  -- === Step 2: Orthogonal complement of K is trivial ===
+  have hK_orth : Kᗮ = ⊥ := by
+    rw [Submodule.eq_bot_iff]
+    intro y hy
+    apply hsa.range_shiftByScalar_orthogonal_eq_zero hz_im
+    intro v
+    exact (K.mem_orthogonal y).mp hy (T.shiftByScalar z v)
+      (LinearMap.mem_range.mpr ⟨v, rfl⟩)
+  -- === Step 3: Closed + trivial orthogonal complement ⇒ K = ⊤ ===
+  have hK_top : K = ⊤ := by
+    haveI : CompleteSpace K := hK_closed.completeSpace_coe
+    exact Submodule.orthogonal_eq_bot_iff.mp hK_orth
+  -- === Step 4: K = ⊤ gives surjectivity ===
   have hsurj : Function.Surjective (T.shiftByScalar z) := by
-    sorry
-    -- SORRY STATUS: Surjectivity of (T-z) for SA operator with z.im ≠ 0
-    -- DIFFICULTY: Hard
-    -- STRATEGY: Two steps:
-    --   (a) Range is dense: if ⟪(T-z)x, y⟫=0 ∀x∈D(T), then y∈D(T*) = D(T)
-    --       and (T-conj(z))y = 0, so y = 0 by norm estimate (conj(z).im = -z.im ≠ 0).
-    --   (b) Range is closed: T is closed (self-adjoint), T-z is closed, bounded below
-    --       linear map with closed graph has closed range.
-    --   Dense + closed = all of H.
-  -- Construct bounded inverse R
+    intro y
+    have hy_mem : y ∈ K := hK_top.symm ▸ Submodule.mem_top
+    exact LinearMap.mem_range.mp hy_mem
+  -- === Step 5: Construct bounded inverse ===
   have hbij : Function.Bijective (T.shiftByScalar z) := ⟨hinj, hsurj⟩
   constructor
   · exact hbij
-  · -- Construct R : H →L[ℂ] H, the bounded resolvent operator
-    sorry
-    -- SORRY STATUS: Construction of bounded inverse
-    -- DIFFICULTY: Medium
-    -- STRATEGY: From bijectivity, define R(y) = x where (T-z)x = y.
-    --   Linearity: from linearity of (T-z) and injectivity.
-    --   Boundedness: ‖R(y)‖ = ‖x‖ ≤ (1/|z.im|)·‖(T-z)x‖ = (1/|z.im|)·‖y‖.
-    --   Use ContinuousLinearMap.mkOfBound or LinearMap.mkContinuous.
+  · -- Define inverse map: for each y, the unique x with (T-z)x = y
+    have hinv : ∀ y : H, ∃! x : T.domain, T.shiftByScalar z x = y :=
+      fun y => ⟨(hsurj y).choose, (hsurj y).choose_spec,
+        fun x' hx' => hinj (hx'.trans (hsurj y).choose_spec.symm)⟩
+    -- R as a linear map
+    set R_fun : H → T.domain := fun y => (hinv y).choose with hR_def
+    have hR_spec : ∀ y, T.shiftByScalar z (R_fun y) = y :=
+      fun y => (hinv y).choose_spec.1
+    -- R is linear (injectivity transfers linearity from (T-z))
+    have hR_add : ∀ y₁ y₂ : H, R_fun (y₁ + y₂) = R_fun y₁ + R_fun y₂ :=
+      fun y₁ y₂ => hinj (by rw [map_add, hR_spec, hR_spec, hR_spec])
+    have hR_smul : ∀ (c : ℂ) (y : H), R_fun (c • y) = c • R_fun y :=
+      fun c y => hinj (by rw [map_smul, hR_spec, hR_spec])
+    -- Bound: ‖R(y)‖ ≤ (1/|z.im|) ‖y‖
+    have hR_bound : ∀ y : H, ‖(↑(R_fun y) : H)‖ ≤ (1 / |z.im|) * ‖y‖ := by
+      intro y
+      have est := hest (R_fun y)
+      rw [hR_spec] at est
+      rw [one_div]
+      exact (le_inv_mul_iff₀ him_pos).mpr est
+    -- Package as ContinuousLinearMap
+    set R_linmap : H →ₗ[ℂ] H :=
+      { toFun := fun y => ↑(R_fun y)
+        map_add' := fun y₁ y₂ => by rw [hR_add]; exact Submodule.coe_add _ _
+        map_smul' := fun c y => by
+          rw [RingHom.id_apply, hR_smul]; exact Submodule.coe_smul _ _ }
+    exact ⟨R_linmap.mkContinuous (1 / |z.im|) hR_bound, fun y => by
+      exact ⟨R_fun y, hR_spec y, rfl⟩⟩
 
 /-- **First resolvent identity.**
 
@@ -322,12 +393,81 @@ theorem resolvent_identity {T : UnboundedOperator H}
 /-- Self-adjoint operators have empty residual spectrum. -/
 theorem residualSpectrum_empty_of_isSelfAdjoint {T : UnboundedOperator H}
     (hsa : T.IsSelfAdjoint) : T.residualSpectrum = ∅ := by
-  sorry
-  -- SORRY STATUS: Standard result for self-adjoint operators
-  -- DIFFICULTY: Medium
-  -- STRATEGY: If T = T* and (T-z) is injective, then Ran(T-z)⊥ = Ker(T*-z̄) = {0}
-  --   Hence Ran(T-z) is dense.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.3
+  ext z
+  simp only [residualSpectrum, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+  intro _hz_not_eigen
+  -- Show: range of (T-z) is dense
+  -- If y ⊥ Ran(T-z) for all x, use SA orthogonal argument
+  intro hdense_neg
+  -- hdense_neg : ¬Dense (Set.range (T.shiftByScalar z))
+  -- We'll derive a contradiction by showing the range IS dense
+  apply hdense_neg
+  -- Dense means closure = univ. Use: range⊥ = ⊥ → closure(range) = ⊤
+  rw [dense_iff_closure_eq]
+  -- closure(range) as Submodule = topologicalClosure(LinearMap.range)
+  -- Use: K.topologicalClosure⊥ = K⊥ = ⊥ → topologicalClosure = ⊤ → closure = univ
+  set K := LinearMap.range (T.shiftByScalar z)
+  -- K⊥ = ⊥: any y ⊥ range is zero
+  have hK_orth : Kᗮ = ⊥ := by
+    rw [Submodule.eq_bot_iff]
+    intro y hy
+    -- Two cases: z.im = 0 or z.im ≠ 0
+    by_cases hz_im : z.im = 0
+    · -- z is real. y ⊥ range(T-z) ⇒ y ∈ D(T*) with T*y = conj(z)y = zy.
+      -- By SA, Ty = zy, so (T-z)y = 0. z ∉ pointSpectrum ⇒ y = 0.
+      have hfun : ∀ v : T.domain,
+          @inner ℂ H _ (T.toFun v) y = starRingEnd ℂ z * @inner ℂ H _ (↑v) y := by
+        intro v
+        have := (K.mem_orthogonal y).mp hy (T.shiftByScalar z v)
+          (LinearMap.mem_range.mpr ⟨v, rfl⟩)
+        simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at this
+        rwa [inner_sub_left, inner_smul_left, sub_eq_zero] at this
+      -- y ∈ D(T*) with witness conj(z)•y (same pattern as range_shiftByScalar_orthogonal_eq_zero)
+      have hy_adj : ∀ v : T.domain,
+          @inner ℂ H _ y (T.toFun v) = @inner ℂ H _ (starRingEnd ℂ z • y) (↑v) := by
+        intro v
+        rw [inner_smul_left, starRingEnd_apply, Complex.star_def, Complex.conj_conj]
+        -- Goal: ⟪y, Tv⟫ = z * ⟪y, ↑v⟫
+        have h1 := congr_arg (starRingEnd ℂ) (hfun v)
+        simp only [map_mul, starRingEnd_self_apply, inner_conj_symm] at h1
+        exact h1
+      have hy_mem : y ∈ T.adjointDomain := ⟨starRingEnd ℂ z • y, hy_adj⟩
+      have hy_dom : y ∈ (T.domain : Set H) := by rw [hsa.1]; exact hy_mem
+      set y' : T.domain := ⟨y, hy_dom⟩
+      -- T(y') = conj(z)•y. Since z.im = 0, conj(z) = z.
+      have hTy : T.toFun y' = starRingEnd ℂ z • y := by
+        have hval := hsa.2 y' hy_mem
+        have hspec := (⟨y, hy_mem⟩ : T.adjointDomain).property.choose_spec
+        have huniq : (⟨y, hy_mem⟩ : T.adjointDomain).property.choose = starRingEnd ℂ z • y :=
+          T.domain_dense.eq_of_inner_left ℂ (fun v hv => by
+            rw [← hspec ⟨v, hv⟩, hy_adj ⟨v, hv⟩])
+        rw [← huniq, hval]
+      -- conj(z) = z when z.im = 0
+      have hconj_eq : starRingEnd ℂ z = z :=
+        RCLike.conj_eq_iff_im.mpr hz_im
+      -- (T-z)(y') = 0
+      have hshift : T.shiftByScalar z y' = 0 := by
+        simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk]
+        rw [hTy, hconj_eq, sub_self]
+      -- z ∉ pointSpectrum ⇒ y' = 0 ⇒ y = 0
+      have : y' = 0 := by
+        by_contra hy'_ne
+        exact _hz_not_eigen ⟨y', hy'_ne, hshift⟩
+      exact congr_arg Subtype.val this
+    · exact hsa.range_shiftByScalar_orthogonal_eq_zero hz_im y
+        (fun v => (K.mem_orthogonal y).mp hy _ (LinearMap.mem_range.mpr ⟨v, rfl⟩))
+  -- topologicalClosure(K)⊥ = K⊥ = ⊥
+  have hcl_orth : K.topologicalClosureᗮ = ⊥ := by
+    rw [Submodule.orthogonal_closure]; exact hK_orth
+  -- topologicalClosure is complete (closed in complete space)
+  haveI : CompleteSpace K.topologicalClosure :=
+    isClosed_closure.completeSpace_coe
+  have hcl_top : K.topologicalClosure = ⊤ :=
+    Submodule.orthogonal_eq_bot_iff.mp hcl_orth
+  -- Dense follows: topologicalClosure = ⊤ means closure = univ
+  have h := SetLike.ext'_iff.mp hcl_top
+  simp only [Submodule.topologicalClosure_coe, Submodule.top_coe] at h
+  exact h
 
 /-- The resolvent set is open (equivalently, the spectrum is closed). -/
 theorem resolventSet_isOpen {T : UnboundedOperator H} :
