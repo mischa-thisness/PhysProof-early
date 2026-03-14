@@ -262,6 +262,8 @@ body {
 .pp-header h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .pp-subtitle { font-size: 11px; color: #999; margin-top: 4px; }
 .pp-sync { font-size: 9px; color: #666; }
+.srht-link { color: #999; text-decoration: none; transition: color 0.2s; }
+.srht-link:hover { color: var(--amber); }
 .claude-spinner { display: inline-block; width: 1em; text-align: center; font-weight: bold; }
 .pp-stats { display: flex; gap: 18px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; }
 .pp-stat { display: flex; align-items: baseline; gap: 5px; }
@@ -1444,7 +1446,8 @@ function renderHeader() {
     if (syncTime) {
       bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
       isRecent = (Date.now() - new Date(syncTime).getTime()) < 600000;
-      syncHtml = 'Last synced ' + relTime(syncTime) + ' | build: ' + esc(buildStatus);
+      syncHtml = 'Last synced ' + relTime(syncTime) + ' | build: ' + esc(buildStatus)
+        + ' | <a href=https://git.sr.ht/~thisness-us/PhysProof-alpha target=_blank class=srht-link><svg width=10 height=10 viewBox="0 0 16 16" style="vertical-align:middle;margin-right:3px"><circle cx=8 cy=8 r=7 fill=none stroke=currentColor stroke-width=2></circle></svg>sr.ht</a>';
     } else {
       syncHtml = '&#9675; no sync yet';
     }
