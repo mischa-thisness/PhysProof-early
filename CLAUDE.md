@@ -728,7 +728,7 @@ Append generalizable insights here after each session. This section is hand-main
 - Session journals: always create `JOURNAL/session-NNN.md` (dashboard reads from there), `push-dashboard.sh` auto-bridges `.claude/sessions/` if missing
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-14T15:06:44-06:00 -->
+<!-- Last updated: 2026-03-14T16:43:43-06:00 -->
 
 ## Current Project State
 
@@ -740,9 +740,9 @@ warning: PhysProof/Targets/MassGapFromOS.lean:159:8: declaration uses `sorry`
 Build completed successfully (8167 jobs).
 
 ### Sorry Stats
-- Open: 169
-- Done: 4
-- Ready: 169
+- Open: 142
+- Done: 1
+- Ready: 142
 - Blocked: 0
 - Stuck: 0
 
@@ -760,9 +760,11 @@ Build completed successfully (8167 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       13 sessions
+       15 sessions
 
 ### Next Priority
-1. Fill resolventSet_isOpen remaining sorrys
-2. Fill adjoint_dense WithLp 2 plumbing
-3. Start Phase 1.5 (PVM bridge)
+1. Target the Semigroup.lean `generator` inner sorrys (zero_mem', add_mem', smul_mem')
+2. Look at resolventSet_isOpen remaining sorrys in Spectrum.lean
+3. Fill `expMap` and `killingForm` in MatrixLieGroup.lean
+4. Explore FockSpace.lean `vacuum` definition
+5. Consider definition-level sorrys in WightmanAxioms.lean (`PoincareCover`, `wightmanFunction`, `hasClassicalLimit`)
