@@ -72,20 +72,71 @@ instance : SMul ℤ Dimension where
   smul n d := ⟨n • d.length, n • d.mass, n • d.time,
                 n • d.current, n • d.temperature, n • d.amount, n • d.luminosity⟩
 
+@[ext] theorem Dimension.ext {a b : Dimension}
+    (h1 : a.length = b.length) (h2 : a.mass = b.mass) (h3 : a.time = b.time)
+    (h4 : a.current = b.current) (h5 : a.temperature = b.temperature)
+    (h6 : a.amount = b.amount) (h7 : a.luminosity = b.luminosity) : a = b := by
+  cases a; cases b; simp_all
+
+/-- Unfold simp set for Dimension operations -/
+@[simp] theorem Dimension.add_length (a b : Dimension) : (a + b).length = a.length + b.length := rfl
+@[simp] theorem Dimension.add_mass (a b : Dimension) : (a + b).mass = a.mass + b.mass := rfl
+@[simp] theorem Dimension.add_time (a b : Dimension) : (a + b).time = a.time + b.time := rfl
+@[simp] theorem Dimension.add_current (a b : Dimension) : (a + b).current = a.current + b.current := rfl
+@[simp] theorem Dimension.add_temperature (a b : Dimension) : (a + b).temperature = a.temperature + b.temperature := rfl
+@[simp] theorem Dimension.add_amount (a b : Dimension) : (a + b).amount = a.amount + b.amount := rfl
+@[simp] theorem Dimension.add_luminosity (a b : Dimension) : (a + b).luminosity = a.luminosity + b.luminosity := rfl
+@[simp] theorem Dimension.neg_length (a : Dimension) : (-a).length = -a.length := rfl
+@[simp] theorem Dimension.neg_mass (a : Dimension) : (-a).mass = -a.mass := rfl
+@[simp] theorem Dimension.neg_time (a : Dimension) : (-a).time = -a.time := rfl
+@[simp] theorem Dimension.neg_current (a : Dimension) : (-a).current = -a.current := rfl
+@[simp] theorem Dimension.neg_temperature (a : Dimension) : (-a).temperature = -a.temperature := rfl
+@[simp] theorem Dimension.neg_amount (a : Dimension) : (-a).amount = -a.amount := rfl
+@[simp] theorem Dimension.neg_luminosity (a : Dimension) : (-a).luminosity = -a.luminosity := rfl
+@[simp] theorem Dimension.zero_length : (0 : Dimension).length = 0 := rfl
+@[simp] theorem Dimension.zero_mass : (0 : Dimension).mass = 0 := rfl
+@[simp] theorem Dimension.zero_time : (0 : Dimension).time = 0 := rfl
+@[simp] theorem Dimension.zero_current : (0 : Dimension).current = 0 := rfl
+@[simp] theorem Dimension.zero_temperature : (0 : Dimension).temperature = 0 := rfl
+@[simp] theorem Dimension.zero_amount : (0 : Dimension).amount = 0 := rfl
+@[simp] theorem Dimension.zero_luminosity : (0 : Dimension).luminosity = 0 := rfl
+@[simp] theorem Dimension.nsmul_length (n : ℕ) (a : Dimension) : (n • a).length = n • a.length := rfl
+@[simp] theorem Dimension.nsmul_mass (n : ℕ) (a : Dimension) : (n • a).mass = n • a.mass := rfl
+@[simp] theorem Dimension.nsmul_time (n : ℕ) (a : Dimension) : (n • a).time = n • a.time := rfl
+@[simp] theorem Dimension.nsmul_current (n : ℕ) (a : Dimension) : (n • a).current = n • a.current := rfl
+@[simp] theorem Dimension.nsmul_temperature (n : ℕ) (a : Dimension) : (n • a).temperature = n • a.temperature := rfl
+@[simp] theorem Dimension.nsmul_amount (n : ℕ) (a : Dimension) : (n • a).amount = n • a.amount := rfl
+@[simp] theorem Dimension.nsmul_luminosity (n : ℕ) (a : Dimension) : (n • a).luminosity = n • a.luminosity := rfl
+@[simp] theorem Dimension.zsmul_length (n : ℤ) (a : Dimension) : (n • a).length = n • a.length := rfl
+@[simp] theorem Dimension.zsmul_mass (n : ℤ) (a : Dimension) : (n • a).mass = n • a.mass := rfl
+@[simp] theorem Dimension.zsmul_time (n : ℤ) (a : Dimension) : (n • a).time = n • a.time := rfl
+@[simp] theorem Dimension.zsmul_current (n : ℤ) (a : Dimension) : (n • a).current = n • a.current := rfl
+@[simp] theorem Dimension.zsmul_temperature (n : ℤ) (a : Dimension) : (n • a).temperature = n • a.temperature := rfl
+@[simp] theorem Dimension.zsmul_amount (n : ℤ) (a : Dimension) : (n • a).amount = n • a.amount := rfl
+@[simp] theorem Dimension.zsmul_luminosity (n : ℤ) (a : Dimension) : (n • a).luminosity = n • a.luminosity := rfl
+@[simp] theorem Dimension.sub_length (a b : Dimension) : (a - b).length = a.length - b.length := rfl
+@[simp] theorem Dimension.sub_mass (a b : Dimension) : (a - b).mass = a.mass - b.mass := rfl
+@[simp] theorem Dimension.sub_time (a b : Dimension) : (a - b).time = a.time - b.time := rfl
+@[simp] theorem Dimension.sub_current (a b : Dimension) : (a - b).current = a.current - b.current := rfl
+@[simp] theorem Dimension.sub_temperature (a b : Dimension) : (a - b).temperature = a.temperature - b.temperature := rfl
+@[simp] theorem Dimension.sub_amount (a b : Dimension) : (a - b).amount = a.amount - b.amount := rfl
+@[simp] theorem Dimension.sub_luminosity (a b : Dimension) : (a - b).luminosity = a.luminosity - b.luminosity := rfl
+
 instance : AddCommGroup Dimension where
-  add_assoc := by sorry -- SORRY STATUS: Routine algebra on ℤ components
-  zero_add := by sorry -- SORRY STATUS: Routine algebra on ℤ components
-  add_zero := by sorry -- SORRY STATUS: Routine algebra on ℤ components
-  add_comm := by sorry -- SORRY STATUS: Routine algebra on ℤ components
-  neg_add_cancel := by sorry -- SORRY STATUS: Routine algebra on ℤ components
+  add_assoc a b c := by ext <;> simp <;> ring
+  zero_add a := by ext <;> simp
+  add_zero a := by ext <;> simp
+  add_comm a b := by ext <;> simp <;> ring
+  neg_add_cancel a := by ext <;> simp
   nsmul := (· • ·)
   zsmul := (· • ·)
-  nsmul_zero := by sorry -- SORRY STATUS: Routine algebra on ℤ components
-  nsmul_succ := by sorry -- SORRY STATUS: Routine algebra on ℤ components
-  sub_eq_add_neg := by sorry -- SORRY STATUS: Routine algebra on ℤ components
-  zsmul_zero' := by sorry -- SORRY STATUS: Routine algebra on ℤ components
-  zsmul_succ' := by sorry -- SORRY STATUS: Routine algebra on ℤ components
-  zsmul_neg' := by sorry -- SORRY STATUS: Routine algebra on ℤ components
+  nsmul_zero a := by ext <;> simp
+  nsmul_succ n a := by ext <;> simp <;> ring
+  sub_eq_add_neg a b := by ext <;> simp [sub_eq_add_neg]
+  zsmul_zero' a := by ext <;> simp
+  zsmul_succ' n a := by ext <;> simp <;> ring
+  zsmul_neg' n a := by
+    ext <;> change -(↑(n + 1) : ℤ) * _ = -(↑(n + 1) * _) <;> ring
 
 -- ============================================================
 -- Common dimensions
