@@ -31,6 +31,15 @@ if [ -z "$SYNC_KEY" ]; then
     exit 0
 fi
 
+# Reject non-HTTPS URLs to avoid sending SYNC_KEY in plaintext
+case "$DASH_URL" in
+    https://*) ;;
+    *)
+        echo "⚠ PHYSPROOF_DASH_URL must use https://. Skipping."
+        exit 0
+        ;;
+esac
+
 echo "→ Syncing to dashboard..."
 
 # Gather state (skip lake build if SKIP_BUILD is set — used by post-commit hook)
@@ -79,6 +88,16 @@ if [ -z "$PAYLOAD" ]; then
     exit 1
 fi
 
+# Cloudflare KV values have a 25MB limit, but large payloads are slow and wasteful.
+# Warn at 512KB, fail at 2MB.
+PAYLOAD_SIZE=${#PAYLOAD}
+if [ "$PAYLOAD_SIZE" -gt 2097152 ]; then
+    echo "  ❌ Payload too large (${PAYLOAD_SIZE} bytes > 2MB). Truncate CLAUDE.md or sorry-db."
+    exit 1
+elif [ "$PAYLOAD_SIZE" -gt 524288 ]; then
+    echo "  ⚠ Large payload (${PAYLOAD_SIZE} bytes). Consider trimming CLAUDE.md."
+fi
+
 # Resolve DNS via Cloudflare to avoid local DNS overrides
 DASH_HOST=$(echo "$DASH_URL" | sed 's|https://||;s|/.*||')
 DASH_IP=$(dig +short "$DASH_HOST" @1.1.1.1 2>/dev/null | head -1)
@@ -103,61 +122,8 @@ else
     echo "  ❌ Sync failed (HTTP $HTTP_CODE): $BODY"
 fi
 
-# Bridge .claude/sessions/ → JOURNAL/ for any sessions with content but no JOURNAL entry
-python3 -c "
-import glob, re, os
-
-# Find highest existing JOURNAL session number
-journal_files = sorted(glob.glob('JOURNAL/session-*.md'))
-existing_ids = set()
-max_id = 0
-for f in journal_files:
-    m = re.search(r'session-(\d+)', f)
-    if m:
-        sid = int(m.group(1))
-        existing_ids.add(sid)
-        max_id = max(max_id, sid)
-
-# Check .claude/sessions/ for substantive sessions not in JOURNAL
-claude_sessions = sorted(glob.glob('.claude/sessions/2026-*.md'))
-bridged = 0
-for path in claude_sessions:
-    with open(path) as f:
-        content = f.read()
-    # Skip trivial sessions (< 500 bytes or no progress logged)
-    if len(content) < 500:
-        continue
-    # Extract session number from content (e.g., 'Session 009')
-    m = re.search(r'Session\s+(\d+)', content)
-    if not m:
-        continue
-    sid = int(m.group(1))
-    if sid in existing_ids:
-        continue
-    # This session has no JOURNAL entry — bridge it
-    journal_path = f'JOURNAL/session-{sid:03d}.md'
-    if not os.path.exists(journal_path):
-        # Convert .claude/sessions/ format to JOURNAL format
-        # Extract goal from ## Goals section
-        goal_m = re.search(r'^## Goals?\s*\n(.+?)(?=\n##|\Z)', content, re.MULTILINE | re.DOTALL)
-        goal = goal_m.group(1).strip().split('\n')[0] if goal_m else 'Session ' + str(sid)
-        # Write a JOURNAL entry with the full content
-        date_m = re.search(r'(\d{4}-\d{2}-\d{2})', os.path.basename(path))
-        date = date_m.group(1) if date_m else ''
-        with open(journal_path, 'w') as out:
-            out.write(f'# Session {sid:03d} — {date}\n\n')
-            out.write(f'## Goal\n{goal}\n\n')
-            out.write(f'## Session Log\n\n')
-            # Include progress from .claude/sessions/ content
-            progress_m = re.search(r'^## Progress\s*\n(.+?)(?=\n## Session End|\Z)', content, re.MULTILINE | re.DOTALL)
-            if progress_m:
-                out.write(progress_m.group(1).strip() + '\n')
-        print(f'  Bridged .claude/sessions/ → JOURNAL/session-{sid:03d}.md')
-        bridged += 1
-
-if bridged:
-    print(f'  {bridged} new journal(s) bridged from .claude/sessions/')
-" 2>/dev/null || true
+# Bridge .claude/sessions/ → JOURNAL/ (delegated to single source of truth)
+python3 scripts/bridge-journals.py 2>/dev/null || true
 
 # Push ALL session journals with full markdown content (single bulk request)
 echo "→ Pushing session journals..."

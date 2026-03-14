@@ -53,13 +53,18 @@ if [ "$HTTP_CODE" = "200" ]; then
 else
     echo "Error: Deploy failed (HTTP $HTTP_CODE)"
     echo "$BODY" | python3 -c "
-import sys, json
+import sys, json, re
 try:
     data = json.load(sys.stdin)
     for e in data.get('errors', []):
-        print(f\"  {e.get('message')} [{e.get('code')}]\")
+        msg = e.get('message', '')
+        # Scrub any auth tokens/keys that might appear in error messages
+        msg = re.sub(r'[A-Za-z0-9]{32,}', '[REDACTED]', msg)
+        print(f\"  {msg} [{e.get('code')}]\")
 except:
-    print(sys.stdin.read())
+    raw = sys.stdin.read()
+    raw = re.sub(r'[A-Za-z0-9]{32,}', '[REDACTED]', raw)
+    print(raw)
 " 2>/dev/null
     exit 1
 fi

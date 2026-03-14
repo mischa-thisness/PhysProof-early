@@ -37,11 +37,18 @@ if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then
     exit 0
 fi
 
+# Reject non-HTTPS URLs to avoid sending SYNC_KEY in plaintext
+case "$DASH_URL" in
+    https://*) ;;
+    *) exit 0 ;;
+esac
+
 # Get git context
 GIT_HASH=$(git rev-parse --short HEAD 2>/dev/null || echo "")
 BRANCH=$(git branch --show-current 2>/dev/null || echo "")
 
 # Build event payload
+EMIT_ERR=$(mktemp)
 PAYLOAD=$(python3 -c "
 import json, sys
 from datetime import datetime
@@ -55,9 +62,18 @@ event = {
     'branch': '$BRANCH',
 }
 print(json.dumps(event))
-" "$EVENT_TYPE" "$TARGET" "$MESSAGE" 2>/dev/null)
+" "$EVENT_TYPE" "$TARGET" "$MESSAGE" 2>"$EMIT_ERR")
 
-[ -z "$PAYLOAD" ] && exit 0
+if [ -z "$PAYLOAD" ]; then
+    # Log failure for debugging (don't print to stdout — avoid interrupting Claude Code)
+    if [ -s "$EMIT_ERR" ]; then
+        mkdir -p JOURNAL
+        echo "[$(date '+%H:%M:%S')] emit_error | $EVENT_TYPE | $(cat "$EMIT_ERR" | head -1)" >> JOURNAL/activity.log
+    fi
+    rm -f "$EMIT_ERR"
+    exit 0
+fi
+rm -f "$EMIT_ERR"
 
 # Resolve DNS via Cloudflare to avoid local DNS overrides
 DASH_HOST=$(echo "$DASH_URL" | sed 's|https://||;s|/.*||')

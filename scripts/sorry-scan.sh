@@ -219,8 +219,10 @@ db = {
     'sorrys': entries
 }
 
-with open(db_file, 'w') as f:
+tmp_file = db_file + '.tmp'
+with open(tmp_file, 'w') as f:
     json.dump(db, f, indent=2)
+os.replace(tmp_file, db_file)
 
 print(f"Sorry database updated: {len(open_entries)} declarations, {total_sorry_tokens} sorry tokens, {len(done_entries)} done")
 if done_entries:

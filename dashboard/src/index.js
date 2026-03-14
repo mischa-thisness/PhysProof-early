@@ -29,6 +29,21 @@ export default {
       return new Response(null, { headers: corsHeaders });
     }
 
+    // Auth helper — returns error Response or null if authorized
+    function checkAuth() {
+      if (!env.SYNC_KEY) {
+        return Response.json(
+          { error: "SYNC_KEY not configured — set it via: wrangler secret put SYNC_KEY" },
+          { status: 500, headers: corsHeaders }
+        );
+      }
+      const key = request.headers.get("X-Sync-Key");
+      if (key !== env.SYNC_KEY) {
+        return Response.json({ error: "unauthorized" }, { status: 401, headers: corsHeaders });
+      }
+      return null;
+    }
+
     try {
       // === API Routes ===
 
@@ -47,10 +62,8 @@ export default {
       }
 
       if (path === "/api/event" && request.method === "POST") {
-        const key = request.headers.get("X-Sync-Key");
-        if (key !== env.SYNC_KEY) {
-          return Response.json({ error: "unauthorized" }, { status: 401, headers: corsHeaders });
-        }
+        const authErr = checkAuth();
+        if (authErr) return authErr;
         const event = await request.json();
         event.received_at = new Date().toISOString();
         const events = await env.PHYSPROOF.get("events", "json") || [];
@@ -71,10 +84,8 @@ export default {
       }
 
       if (path === "/api/sync" && request.method === "POST") {
-        const key = request.headers.get("X-Sync-Key");
-        if (key !== env.SYNC_KEY) {
-          return Response.json({ error: "unauthorized" }, { status: 401, headers: corsHeaders });
-        }
+        const authErr = checkAuth();
+        if (authErr) return authErr;
         const body = await request.json();
         const state = {
           sorry_db: body.sorry_db,
@@ -99,10 +110,8 @@ export default {
       }
 
       if (path === "/api/session" && request.method === "POST") {
-        const key = request.headers.get("X-Sync-Key");
-        if (key !== env.SYNC_KEY) {
-          return Response.json({ error: "unauthorized" }, { status: 401, headers: corsHeaders });
-        }
+        const authErr = checkAuth();
+        if (authErr) return authErr;
         const body = await request.json();
         // Support bulk: { sessions: [...] } or single: { session_id, ... }
         const entries = Array.isArray(body.sessions) ? body.sessions : [body];
@@ -1440,8 +1449,8 @@ function renderHeader() {
   }
 
   var liveDot = isRecent
-    ? '<span id="claude-spinner" style="color:' + bsColor + ';font-size:13px;margin-right:4px;vertical-align:middle" class="claude-spinner">\u00b7</span>'
-    : '<span style="color:#555;font-size:10px;margin-right:4px;vertical-align:middle">&bull;</span>';
+    ? '<span id="claude-spinner" style="font-size:13px;margin-right:2px;margin-left:-2px;vertical-align:middle" class="claude-spinner">\u00b7</span>'
+    : '<span style="color:#555;font-size:10px;margin-right:2px;margin-left:-2px;vertical-align:middle">&bull;</span>';
   var navHtml = navLinks.map(function(n) {
     var label = n.label;
     if (n.id === 'live') label = liveDot + label;
@@ -1482,16 +1491,18 @@ function renderHeader() {
     });
   });
 
-  // Claude spinner for live indicator
+  // Claude spinner for live indicator (rainbow)
   (function() {
     var el = document.getElementById('claude-spinner');
     if (!el) return;
     var frames = ['\u00b7', '\u2722', '\u2733', '\u2217', '\u273b', '\u273d'];
+    var colors = ['#FF4444', '#FF8822', '#FFCC00', '#22DD77', '#3399FF', '#AA55FF'];
     var i = 0;
     if (window._claudeSpinnerTimer) clearInterval(window._claudeSpinnerTimer);
     window._claudeSpinnerTimer = setInterval(function() {
       i = (i + 1) % frames.length;
       el.textContent = frames[i];
+      el.style.color = colors[i];
     }, 140);
   })();
 
