@@ -581,12 +581,16 @@ function getPhase(file) {
 }
 function relTime(iso) {
   if (!iso) return "never";
-  var m = Math.floor((Date.now() - new Date(iso)) / 60000);
-  if (m < 1) return "just now";
-  if (m < 60) return m + "m ago";
+  var d = new Date(iso);
+  var m = Math.floor((Date.now() - d) / 60000);
+  var time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  if (m < 1) return time + " \u00b7 just now";
+  if (m < 60) return time + " \u00b7 " + m + "m ago";
   var h = Math.floor(m / 60);
-  if (h < 24) return h + "h ago";
-  return Math.floor(h / 24) + "d ago";
+  if (h < 24) return time + " \u00b7 " + h + "h ago";
+  var days = Math.floor(h / 24);
+  var date = d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+  return date + " \u00b7 " + time;
 }
 function esc(s) { return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
@@ -1821,6 +1825,25 @@ function renderGraph() {
       });
     });
   }
+
+  // Resolve overlapping nodes: ensure minimum vertical spacing per column
+  // Minimum ly gap = nodeH / rowH (so center-to-center >= nodeH pixels)
+  var minGap = (nodeH + 4) / rowH;  // +4px breathing room
+  var colGroups = {};
+  layoutNodes.forEach(function(ln) {
+    var key = ln.phase + ':' + ln.lx;
+    if (!colGroups[key]) colGroups[key] = [];
+    colGroups[key].push(ln);
+  });
+  Object.keys(colGroups).forEach(function(key) {
+    var col = colGroups[key];
+    if (col.length < 2) return;
+    col.sort(function(a, b) { return a.ly - b.ly; });
+    for (var i = 1; i < col.length; i++) {
+      var needed = col[i - 1].ly + minGap;
+      if (col[i].ly < needed) col[i].ly = needed;
+    }
+  });
 
   // Build a lookup from node id to layout position
   var layoutMap = {};

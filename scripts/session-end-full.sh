@@ -7,7 +7,8 @@
 #   3. Bridge .claude/sessions/ → JOURNAL/
 #   4. Git commit + push
 #   5. Dashboard sync (sorry-db + sessions + state)
-#   6. Emit session_end event
+#   6. SourceHut sync (Lean + journals only)
+#   7. Emit session_end event
 #
 # Usage: make end MSG="session 010: prove spectrum_real"
 #        bash scripts/session-end-full.sh "session 010: prove spectrum_real"
@@ -22,7 +23,7 @@ echo "║   Session End — Full Pipeline            ║"
 echo "╚══════════════════════════════════════════╝"
 
 # ── 1. Sorry scan ──
-echo "→ [1/6] Scanning sorry's..."
+echo "→ [1/7] Scanning sorry's..."
 BEFORE_DONE=$(python3 -c "
 import json
 try:
@@ -48,11 +49,11 @@ READY="${READY//[!0-9]/}"; READY="${READY:-0}"
 echo "  Sorry: $TOTAL open, $DONE done, $READY ready"
 
 # ── 2. Update CLAUDE.md ──
-echo "→ [2/6] Updating CLAUDE.md..."
+echo "→ [2/7] Updating CLAUDE.md..."
 bash scripts/update-claude-context.sh 2>/dev/null || echo "  (update failed)"
 
 # ── 3. Bridge sessions ──
-echo "→ [3/6] Bridging session journals..."
+echo "→ [3/7] Bridging session journals..."
 python3 scripts/bridge-journals.py 2>/dev/null || true
 
 LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
@@ -61,18 +62,22 @@ if [ -n "$LATEST_JOURNAL" ]; then
 fi
 
 # ── 4. Git commit + push ──
-echo "→ [4/6] Committing..."
+echo "→ [4/7] Committing..."
 git add -A 2>/dev/null || true
 git commit -m "$MSG" 2>/dev/null && echo "  Committed" || echo "  (nothing to commit)"
 echo "→ Pushing..."
 git push origin main 2>/dev/null && echo "  Pushed" || echo "  (push failed or no remote)"
 
 # ── 5. Dashboard sync ──
-echo "→ [5/6] Syncing dashboard..."
+echo "→ [5/7] Syncing dashboard..."
 SKIP_BUILD=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
 
-# ── 6. Emit session_end ──
-echo "→ [6/6] Emitting session_end..."
+# ── 6. SourceHut sync ──
+echo "→ [6/7] Syncing to SourceHut..."
+bash scripts/sync-sourcehut.sh 2>&1 | sed 's/^/  /' || true
+
+# ── 7. Emit session_end ──
+echo "→ [7/7] Emitting session_end..."
 # Extract session ID from latest journal filename
 SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
 bash scripts/emit.sh session_end "$SID" "$MSG" 2>/dev/null || true

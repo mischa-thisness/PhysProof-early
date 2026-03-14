@@ -11,7 +11,7 @@
 #   make sorry-list    List all sorry's with status
 #   make sorry-ready   List ready-to-attempt sorry's
 
-.PHONY: help session build check scan targets stats end sorry-list sorry-ready deploy clean
+.PHONY: help session build check scan targets stats end sorry-list sorry-ready deploy sync-srht clean
 
 help:
 	@echo "PhysProof Commands"
@@ -26,6 +26,7 @@ help:
 	@echo "  make sorry-list    List all sorry entries"
 	@echo "  make sorry-ready   List ready sorry entries"
 	@echo "  make deploy        Deploy dashboard to physproof.thisness.us"
+	@echo "  make sync-srht     Sync Lean+journals to SourceHut"
 	@echo "  make clean         Clean build artifacts"
 
 session:
@@ -67,7 +68,7 @@ for k in ['total','done','ready','blocked','stuck','in_progress']: \
 	@echo ""
 
 end:
-	@bash scripts/end-session.sh "$(or $(MSG),session update)"
+	@bash scripts/session-end-full.sh "$(or $(MSG),session update)"
 
 sorry-list:
 	@python3 scripts/update-sorry.py --list
@@ -77,6 +78,9 @@ sorry-ready:
 
 deploy:
 	@bash scripts/deploy-dashboard.sh
+
+sync-srht:
+	@bash scripts/sync-sourcehut.sh
 
 clean:
 	@lake clean 2>/dev/null || true
