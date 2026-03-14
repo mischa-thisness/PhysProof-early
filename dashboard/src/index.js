@@ -54,7 +54,9 @@ export default {
         const events = await env.PHYSPROOF.get("events", "json") || [];
         return Response.json({
           state: state || defaultState(),
-          sessions: sessions.slice(-10),
+          sessions: sessions.slice(-30),
+          sessionCount: sessions.length,
+          totalSessionProven: sessions.reduce((a, s) => a + (s.sorrys_proved || 0), 0),
           history: history.slice(-100),
           events: events.slice(-200),
           lastSync: await env.PHYSPROOF.get("last-sync"),
@@ -181,30 +183,30 @@ function defaultState() {
   };
 }
 
-// Logo SVG (Wheeler U-loop + mass gap turnstile)
-const LOGO_SVG = '<svg viewBox="-4 -4 108 108" width="88" height="85" style="flex-shrink:0;overflow:visible">'
-// Left vertical + right vertical (white)
-+ '<line x1="20" y1="18" x2="20" y2="55" stroke="#eee" stroke-width="7" stroke-linecap="round"/>'
-+ '<line x1="80" y1="22" x2="80" y2="55" stroke="#eee" stroke-width="7" stroke-linecap="round"/>'
-// Striated rainbow arch — 6 concentric semicircles with shared center
-+ '<path d="M 17 55 A 33 33 0 0 0 83 55" fill="none" stroke="#FF4444" stroke-width="1.8"/>'
-+ '<path d="M 18 55 A 32 32 0 0 0 82 55" fill="none" stroke="#FF8822" stroke-width="1.8"/>'
-+ '<path d="M 19 55 A 31 31 0 0 0 81 55" fill="none" stroke="#FFCC00" stroke-width="1.8"/>'
-+ '<path d="M 20 55 A 30 30 0 0 0 80 55" fill="none" stroke="#22DD77" stroke-width="1.8"/>'
-+ '<path d="M 21 55 A 29 29 0 0 0 79 55" fill="none" stroke="#3399FF" stroke-width="1.8"/>'
-+ '<path d="M 22 55 A 28 28 0 0 0 78 55" fill="none" stroke="#AA55FF" stroke-width="1.8"/>'
-// Turnstile bars (white)
-+ '<line x1="20" y1="40" x2="40" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/>'
-+ '<line x1="60" y1="40" x2="80" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/>'
+// Logo SVG v2 (Wheeler U-loop + mass gap turnstile)
+const LOGO_SVG = '<svg viewBox="0 0 108 108" width="88" height="85" fill="none" style="flex-shrink:0;overflow:visible">'
+// Left vertical + right vertical
++ '<path d="M24 22V59" stroke="#EEEEEE" stroke-width="7" stroke-linecap="square"/>'
++ '<path d="M84 26V59" stroke="#EEEEEE" stroke-width="7" stroke-linecap="square"/>'
+// Striated rainbow arch — 6 concentric arcs
++ '<path d="M21 61C21 69.7521 24.4768 78.1458 30.6655 84.3345C36.8542 90.5232 45.2479 94 54 94C62.7521 94 71.1458 90.5232 77.3345 84.3345C83.5232 78.1458 87 69.7521 87 61" stroke="#FF4444" stroke-width="1.8"/>'
++ '<path d="M22 61C22 69.4869 25.3714 77.6263 31.3726 83.6274C37.3737 89.6286 45.5131 93 54 93C62.4869 93 70.6263 89.6286 76.6274 83.6274C82.6286 77.6263 86 69.4869 86 61" stroke="#FF8822" stroke-width="1.8"/>'
++ '<path d="M23 61C23 69.2217 26.2661 77.1067 32.0797 82.9203C37.8933 88.7339 45.7783 92 54 92C62.2217 92 70.1067 88.7339 75.9203 82.9203C81.7339 77.1067 85 69.2217 85 61" stroke="#FFCC00" stroke-width="1.8"/>'
++ '<path d="M24 61C24 68.9565 27.1607 76.5871 32.7868 82.2132C38.4129 87.8393 46.0435 91 54 91C61.9565 91 69.5871 87.8393 75.2132 82.2132C80.8393 76.5871 84 68.9565 84 61" stroke="#22DD77" stroke-width="1.8"/>'
++ '<path d="M25 61C25 68.6913 28.0553 76.0675 33.4939 81.5061C38.9325 86.9447 46.3087 90 54 90C61.6913 90 69.0675 86.9447 74.5061 81.5061C79.9447 76.0675 83 68.6913 83 61" stroke="#3399FF" stroke-width="1.8"/>'
++ '<path d="M26 61C26 68.4261 28.95 75.548 34.201 80.799C39.452 86.05 46.5739 89 54 89C61.4261 89 68.548 86.05 73.799 80.799C79.05 75.548 82 68.4261 82 61" stroke="#AA55FF" stroke-width="1.8"/>'
+// Turnstile bars
++ '<path d="M24 42H44" stroke="#EEEEEE" stroke-width="7" stroke-linecap="square"/>'
++ '<path d="M64 42H84" stroke="#EEEEEE" stroke-width="7" stroke-linecap="square"/>'
 // Filled dot (bit) and hollow dot (it)
-+ '<circle cx="20" cy="11" r="10" fill="#eee"/>'
-+ '<circle cx="80" cy="11" r="10" fill="none" stroke="#eee" stroke-width="5"/>'
++ '<path d="M24 25C29.5228 25 34 20.5228 34 15C34 9.47715 29.5228 5 24 5C18.4772 5 14 9.47715 14 15C14 20.5228 18.4772 25 24 25Z" fill="#EEEEEE"/>'
++ '<path d="M84 6.25C88.8325 6.25 92.75 10.1675 92.75 15C92.75 19.8325 88.8325 23.75 84 23.75C79.1675 23.75 75.25 19.8325 75.25 15C75.25 10.1675 79.1675 6.25 84 6.25Z" stroke="#EEEEEE" stroke-width="2.5"/>'
 // 4-pointed star sparks in turnstile gap (hidden, animated by JS)
 + '<g id="logo-sparks" style="opacity:0">'
-+ '<path d="M 46 40 C 46 38.5,47 37,47 37 C 47 37,48 38.5,48 40 C 48 41.5,47 43,47 43 C 47 43,46 41.5,46 40 Z" fill="#FF4444" class="logo-spark" style="transform-origin:47px 40px"/>'
-+ '<path d="M 49 38 C 49 36.8,50 35.5,50 35.5 C 50 35.5,51 36.8,51 38 C 51 39.2,50 40.5,50 40.5 C 50 40.5,49 39.2,49 38 Z" fill="#FFCC00" class="logo-spark" style="transform-origin:50px 38px"/>'
-+ '<path d="M 52 40.5 C 52 39,53 37.5,53 37.5 C 53 37.5,54 39,54 40.5 C 54 42,53 43.5,53 43.5 C 53 43.5,52 42,52 40.5 Z" fill="#3399FF" class="logo-spark" style="transform-origin:53px 40.5px"/>'
-+ '<path d="M 49 42 C 49 41,50 39.5,50 39.5 C 50 39.5,51 41,51 42 C 51 43,50 44.5,50 44.5 C 50 44.5,49 43,49 42 Z" fill="#22DD77" class="logo-spark" style="transform-origin:50px 42px"/>'
++ '<path d="M50 42C50 40.5 51 39 51 39C51 39 52 40.5 52 42C52 43.5 51 45 51 45C51 45 50 43.5 50 42Z" fill="#FF4444" class="logo-spark" style="transform-origin:51px 42px"/>'
++ '<path d="M53 40C53 38.8 54 37.5 54 37.5C54 37.5 55 38.8 55 40C55 41.2 54 42.5 54 42.5C54 42.5 53 41.2 53 40Z" fill="#FFCC00" class="logo-spark" style="transform-origin:54px 40px"/>'
++ '<path d="M56 42.5C56 41 57 39.5 57 39.5C57 39.5 58 41 58 42.5C58 44 57 45.5 57 45.5C57 45.5 56 44 56 42.5Z" fill="#3399FF" class="logo-spark" style="transform-origin:57px 42.5px"/>'
++ '<path d="M53 44C53 43 54 41.5 54 41.5C54 41.5 55 43 55 44C55 45 54 46.5 54 46.5C54 46.5 53 45 53 44Z" fill="#22DD77" class="logo-spark" style="transform-origin:54px 44px"/>'
 + '</g>'
 + '</svg>';
 
@@ -686,19 +688,19 @@ var NODES = [
   // Phase 2: Classical Gauge
   { id:"matrix_lie", label:"Matrix Lie Groups", phase:2, status:"open", difficulty:"medium", x:0, y:3, blocks:["compact_simple","representations"], blockedBy:[], sorry:20, file:"Algebra/LieGroup/MatrixLieGroup.lean" },
   { id:"compact_simple", label:"Compact Simple Groups", phase:2, status:"open", difficulty:"medium", x:1, y:3, blocks:["principal_bundle","ym_mass_gap"], blockedBy:["matrix_lie"], sorry:28, file:"Algebra/LieGroup/CompactSimple.lean" },
-  { id:"representations", label:"Representations", phase:2, status:"open", difficulty:"medium", x:1, y:3.6, blocks:[], blockedBy:["matrix_lie"], sorry:24, file:"Algebra/LieGroup/Representations.lean" },
+  { id:"representations", label:"Representations", phase:2, status:"open", difficulty:"medium", x:1, y:4, blocks:[], blockedBy:["matrix_lie"], sorry:24, file:"Algebra/LieGroup/Representations.lean" },
   { id:"principal_bundle", label:"Principal G-Bundles", phase:2, status:"open", difficulty:"hard", x:2, y:3, blocks:["connection","associated_bundle"], blockedBy:["compact_simple"], sorry:5, file:"Geometry/FiberBundle/PrincipalBundle.lean", milestone:true },
   { id:"connection", label:"Connections", phase:2, status:"open", difficulty:"hard", x:3, y:3, blocks:["curvature","gauge_transform"], blockedBy:["principal_bundle"], sorry:8, file:"Geometry/FiberBundle/Connection.lean" },
   { id:"curvature", label:"Curvature 2-Form", phase:2, status:"open", difficulty:"medium", x:4, y:3, blocks:["ym_action"], blockedBy:["connection"], sorry:18, file:"Geometry/FiberBundle/Curvature.lean" },
-  { id:"associated_bundle", label:"Associated Bundle", phase:2, status:"open", difficulty:"medium", x:2, y:3.6, blocks:[], blockedBy:["principal_bundle"], sorry:8, file:"Geometry/FiberBundle/AssociatedBundle.lean" },
-  { id:"gauge_transform", label:"Gauge Transformations", phase:2, status:"open", difficulty:"hard", x:3, y:3.6, blocks:[], blockedBy:["connection"], sorry:16, file:"Geometry/FiberBundle/GaugeTransformation.lean" },
-  { id:"hodge", label:"Hodge Star", phase:2, status:"planned", difficulty:"medium", x:4, y:3.6, blocks:["ym_action"], blockedBy:[], sorry:0, file:"Geometry/Riemannian/HodgeStar.lean" },
+  { id:"associated_bundle", label:"Associated Bundle", phase:2, status:"open", difficulty:"medium", x:2, y:4, blocks:[], blockedBy:["principal_bundle"], sorry:8, file:"Geometry/FiberBundle/AssociatedBundle.lean" },
+  { id:"gauge_transform", label:"Gauge Transformations", phase:2, status:"open", difficulty:"hard", x:3, y:4, blocks:[], blockedBy:["connection"], sorry:16, file:"Geometry/FiberBundle/GaugeTransformation.lean" },
+  { id:"hodge", label:"Hodge Star", phase:2, status:"planned", difficulty:"medium", x:4, y:4, blocks:["ym_action"], blockedBy:[], sorry:0, file:"Geometry/Riemannian/HodgeStar.lean" },
   { id:"ym_action", label:"Yang-Mills Action", phase:2, status:"open", difficulty:"hard", x:5, y:3, blocks:["ym_equations","maxwell"], blockedBy:["curvature","hodge","units"], sorry:7, file:"Physics/Classical/YangMillsClassical.lean", milestone:true },
   { id:"ym_equations", label:"Yang-Mills Equations", phase:2, status:"open", difficulty:"medium", x:6, y:3, blocks:["ym_mass_gap"], blockedBy:["ym_action"], sorry:0, file:"Physics/Classical/YangMillsClassical.lean" },
-  { id:"lagrangian", label:"Lagrangian Mechanics", phase:2, status:"open", difficulty:"hard", x:0, y:4.2, blocks:["noether","hamiltonian"], blockedBy:[], sorry:3, file:"Physics/Classical/Lagrangian.lean" },
-  { id:"hamiltonian", label:"Hamiltonian Mechanics", phase:2, status:"open", difficulty:"medium", x:0.8, y:4.8, blocks:[], blockedBy:["lagrangian"], sorry:4, file:"Physics/Classical/Hamiltonian.lean" },
-  { id:"noether", label:"Noether\u2019s Theorem", phase:2, status:"open", difficulty:"medium", x:1.6, y:4.2, blocks:[], blockedBy:["lagrangian"], sorry:4, file:"Physics/Classical/Noether.lean" },
-  { id:"maxwell", label:"Maxwell / U(1) Gauge", phase:2, status:"open", difficulty:"medium", x:5, y:4.2, blocks:[], blockedBy:["ym_action"], sorry:7, file:"Physics/Classical/Maxwell.lean" },
+  { id:"lagrangian", label:"Lagrangian Mechanics", phase:2, status:"open", difficulty:"hard", x:0, y:5, blocks:["noether","hamiltonian"], blockedBy:[], sorry:3, file:"Physics/Classical/Lagrangian.lean" },
+  { id:"hamiltonian", label:"Hamiltonian Mechanics", phase:2, status:"open", difficulty:"medium", x:1, y:6, blocks:[], blockedBy:["lagrangian"], sorry:4, file:"Physics/Classical/Hamiltonian.lean" },
+  { id:"noether", label:"Noether\u2019s Theorem", phase:2, status:"open", difficulty:"medium", x:2, y:5, blocks:[], blockedBy:["lagrangian"], sorry:4, file:"Physics/Classical/Noether.lean" },
+  { id:"maxwell", label:"Maxwell / U(1) Gauge", phase:2, status:"open", difficulty:"medium", x:5, y:5, blocks:[], blockedBy:["ym_action"], sorry:7, file:"Physics/Classical/Maxwell.lean" },
 
   // Phase 3: Axiomatic QFT
   { id:"hilbert_qm", label:"Hilbert Space QM", phase:3, status:"open", difficulty:"medium", x:6, y:6.0, blocks:["schrodinger","harmonic_osc"], blockedBy:[], sorry:10, file:"Physics/Quantum/HilbertSpaceQM.lean" },
@@ -729,7 +731,7 @@ var NODES = [
   { id:"leandojo_audit", label:"LeanDojo Audit", phase:5, status:"done", difficulty:"easy", x:5.5, y:10.3, blocks:["clustering","stress_tensor","local_op_assign","short_distance","ope","finite_mass"], blockedBy:[], sorry:0, file:"Audit/LeanDojo/Comparison.lean", audit:true },
   { id:"clustering", label:"Clustering Property", phase:5, status:"planned", difficulty:"medium", x:1, y:10.3, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
   { id:"stress_tensor", label:"Stress-Energy Tensor", phase:5, status:"planned", difficulty:"medium", x:2.2, y:10.3, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
-  { id:"local_op_assign", label:"Local Operator Map", phase:5, status:"planned", difficulty:"hard", x:3.4, y:10.3, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
+  { id:"local_op_assign", label:"Local Operator Map", phase:5, status:"planned", difficulty:"hard", x:3.4, y:10.5, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
   { id:"short_distance", label:"Short-Distance Agreement", phase:5, status:"planned", difficulty:"medium", x:5.5, y:11.2, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
   { id:"ope", label:"Operator Product Expansion", phase:5, status:"planned", difficulty:"medium", x:6.7, y:10.3, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
   { id:"finite_mass", label:"Finite Mass (m < \u221e)", phase:5, status:"planned", difficulty:"easy", x:4.5, y:11.2, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Targets/YangMillsMassGap.lean", audit:true },
@@ -1639,8 +1641,8 @@ function renderStats() {
   // Compute stats from sorry_db (source of truth), aggregated per file
   var totalSorry = 0, doneSorry = 0, moduleCount = 0, fileStatusCounts = {};
   // Sum proven count from session journals (more accurate than sorry-db scanner)
-  var sessionProven = 0;
-  (appData.sessions || []).forEach(function(s) { sessionProven += (s.sorrys_proved || 0); });
+  var sessionProven = appData.totalSessionProven || 0;
+  if (!sessionProven) { (appData.sessions || []).forEach(function(s) { sessionProven += (s.sorrys_proved || 0); }); }
   if (sorrys.length > 0) {
     var fileMap = {};
     sorrys.forEach(function(s) {
@@ -1697,7 +1699,7 @@ function renderStats() {
   var provenCount = Math.max(doneSorry, sessionProven);
   var totalAllSorry = totalSorry + provenCount;
   var pct = totalAllSorry > 0 ? Math.round(provenCount / totalAllSorry * 100) : 0;
-  var sessionCount = (appData.sessions || []).length;
+  var sessionCount = appData.sessionCount || (appData.sessions || []).length;
   var eventCount = (appData.events || []).length;
 
   // Velocity: average proofs per session
@@ -1805,7 +1807,7 @@ function mergeApiData(sorrys) {
         n.status = "stuck";
       } else if (fm.statuses.indexOf("in-progress") >= 0) {
         n.status = "in-progress";
-      } else if (fm.statuses.indexOf("ready") >= 0) {
+      } else if (fm.statuses.indexOf("open") >= 0 || fm.statuses.indexOf("ready") >= 0) {
         n.status = "ready";
       } else if (fm.statuses.every(function(st) { return st === "blocked" || st === "done"; })) {
         n.status = "blocked";
@@ -1816,6 +1818,10 @@ function mergeApiData(sorrys) {
         if (idx > maxDiff) maxDiff = idx;
       });
       if (fm.difficulties.length > 0) n.difficulty = diffOrder[maxDiff];
+    } else if (n.status !== "planned" && n.sorry > 0) {
+      // File not in sorry-db means all sorrys were eliminated
+      n.sorry = 0;
+      n.status = "done";
     }
   });
 }
@@ -1855,7 +1861,7 @@ function renderGraph() {
   var nodeW = compact ? 100 : 120;
   var nodeH = compact ? 40 : 46;
   var colW = compact ? 112 : (mid ? 126 : 140);
-  var rowH = compact ? 62 : (mid ? 72 : 82);
+  var rowH = nodeH + (colW - nodeW);
   var offX = compact ? 10 : 30;
   var offY = compact ? 28 : 36;
   var pad = compact ? 10 : 16;
@@ -1898,7 +1904,7 @@ function renderGraph() {
 
   // Resolve overlapping nodes: ensure minimum vertical spacing per column
   // Minimum ly gap = nodeH / rowH (so center-to-center >= nodeH pixels)
-  var minGap = (nodeH + 4) / rowH;  // +4px breathing room
+  var minGap = 1;  // minimum 1 full rowH between nodes in same column
   var colGroups = {};
   layoutNodes.forEach(function(ln) {
     var key = ln.phase + ':' + ln.lx;

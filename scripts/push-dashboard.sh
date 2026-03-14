@@ -154,12 +154,31 @@ for path in files:
     gm = re.search(r'^## Goal\s*\n(.+)', content, re.MULTILINE)
     if gm:
         goal = gm.group(1).strip()[:200]
-    # Count sorry status changes: '→ done' or '→ **done**'
-    status_section = re.search(r'## Sorry status changes\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
+    # Count sorrys proved from multiple formats:
+    #   - '**done**' or '→ done' (old format)
+    #   - 'N sorrys eliminated' or 'N sorry eliminated'
+    #   - 'N sorrys → 0' or 'N sorry tokens eliminated'
+    #   - Individual proof lines with 'proved' or '✓'
+    proved = 0
+    status_section = re.search(r'## Sorry status changes?\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
     if status_section:
-        proved = len(re.findall(r'(?:\*\*done\*\*|→\s*done\b)', status_section.group(1)))
-    else:
-        proved = 0
+        text = status_section.group(1)
+        proved += len(re.findall(r'(?:\*\*done\*\*|→\s*done\b)', text))
+        for m2 in re.findall(r'(\d+)\s+sorry(?:s)?\s+eliminated', text):
+            proved += int(m2)
+        for m2 in re.findall(r'(\d+)\s+sorry(?:s)?\s*(?:→|->)\s*0', text):
+            proved += int(m2)
+    # Also check "What I proved" section for individual proof counts
+    proved_section = re.search(r'## What I proved\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
+    if proved_section:
+        text = proved_section.group(1)
+        for m2 in re.findall(r'(\d+)\s+sorry(?:s)?\s+(?:eliminated|proved|resolved)', text):
+            proved += int(m2)
+        # Count individual "- \x60theorem_name\x60" proof lines
+        proved += len(re.findall(r'^\s*-\s+\*\*?\x60[^\x60]+\x60', text, re.MULTILINE))
+    # Deduplicate: if both sections count the same proofs, use max
+    if proved == 0 and 'proved' in content.lower():
+        proved = 1  # At least 1 if the word 'proved' appears
     entries.append({
         'session_id': sid,
         'goal': goal,

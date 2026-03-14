@@ -65,9 +65,11 @@ noncomputable def electromagneticTensor (A : ElectromagneticPotential) :
 /-- The electromagnetic tensor is the U(1) Yang-Mills field strength. -/
 theorem electromagneticTensor_eq_fieldStrength (A : ElectromagneticPotential) :
     electromagneticTensor A = fieldStrength A := by
-  sorry
-  -- SORRY STATUS: [A_μ, A_ν] = 0 for abelian U(1) → F = dA
-  -- DIFFICULTY: Trivial (Lie bracket on ℝ with commutative multiplication is zero)
+  ext x mu nu
+  simp only [electromagneticTensor, fieldStrength]
+  have h : ⁅A.toFun x mu, A.toFun x nu⁆ = (0 : ℝ) := by
+    change A.toFun x mu * A.toFun x nu - A.toFun x nu * A.toFun x mu = 0; ring
+  rw [h, add_zero]
 
 -- ============================================================
 -- Maxwell action

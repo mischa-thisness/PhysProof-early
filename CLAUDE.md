@@ -728,25 +728,28 @@ Append generalizable insights here after each session. This section is hand-main
 - Session journals: always create `JOURNAL/session-NNN.md` (dashboard reads from there), `push-dashboard.sh` auto-bridges `.claude/sessions/` if missing
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-14T14:43:38-06:00 -->
+<!-- Last updated: 2026-03-14T15:06:44-06:00 -->
 
 ## Current Project State
 
 ### Build
 warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:159:8: declaration uses `sorry`
-✔ [8166/8167] Built PhysProof (29s)
 Build completed successfully (8167 jobs).
 
 ### Sorry Stats
-- Open: 171
-- Done: 2
-- Ready: 171
+- Open: 169
+- Done: 4
+- Ready: 169
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- 9 sorrys in MatrixLieGroup.lean — session 013
+- `spectrum_eq_union` — session 012
+- `resolvent_identity` — session 012
 - `spectrum_real (Spectrum.lean)` — session 009
 - `residualSpectrum_empty_of_isSelfAdjoint (Spectrum.lean)` — session 009
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006

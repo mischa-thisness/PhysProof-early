@@ -121,10 +121,9 @@ def generator : UnboundedOperator H where
       -- DIFFICULTY: Easy-Medium
       -- STRATEGY: If limits exist for x and y, the limit exists for x + y
     zero_mem' := by
-      sorry
-      -- SORRY STATUS: Domain is a submodule — zero_mem
-      -- DIFFICULTY: Easy
-      -- STRATEGY: (U(t)0 - 0)/(it) = 0 → 0 for all t
+      refine ⟨0, ?_⟩
+      simp only [ContinuousLinearMap.map_zero, sub_zero, smul_zero]
+      exact tendsto_const_nhds
     smul_mem' := by
       sorry
       -- SORRY STATUS: Domain is a submodule — smul_mem

@@ -74,11 +74,19 @@ theorem stationary_states_orthogonal (T : Observable H)
     (φ₁ φ₂ : H) (E₁ E₂ : ℝ) (hE : E₁ ≠ E₂)
     (h₁ : isStationaryState T φ₁ E₁) (h₂ : isStationaryState T φ₂ E₂) :
     inner (𝕜 := ℂ) φ₁ φ₂ = 0 := by
-  sorry
-  -- SORRY STATUS: Eigenvectors of self-adjoint operators at distinct
-  -- eigenvalues are orthogonal
-  -- DIFFICULTY: Easy — inner product calculation using self-adjointness
-  -- REFERENCE: Reed & Simon Vol. I, Cor. to Thm VI.5
+  have h_adj_eq : ContinuousLinearMap.adjoint T.op = T.op := by
+    rw [← ContinuousLinearMap.star_eq_adjoint]; exact T.isSelfAdj
+  have h_inner : inner (𝕜 := ℂ) (T.op φ₁) φ₂ = inner (𝕜 := ℂ) φ₁ (T.op φ₂) := by
+    have h1 := ContinuousLinearMap.adjoint_inner_left T.op φ₂ φ₁
+    rw [h_adj_eq] at h1; exact h1
+  rw [h₁, h₂] at h_inner
+  simp only [inner_smul_left, inner_smul_right, Complex.conj_ofReal] at h_inner
+  have h_sub : ((E₁ : ℂ) - (E₂ : ℂ)) * inner (𝕜 := ℂ) φ₁ φ₂ = 0 := by
+    rw [sub_mul]; exact sub_eq_zero.mpr h_inner
+  rcases mul_eq_zero.mp h_sub with h | h
+  · exfalso; apply hE
+    exact_mod_cast (sub_eq_zero.mp h : (E₁ : ℂ) = E₂)
+  · exact h
 
 -- ============================================================
 -- Position-space Schrödinger equation
