@@ -22,7 +22,7 @@ Requirements for initial release. Fully separate Cloudflare Worker — own KV na
 - [ ] **GRAPH-04**: Resolution triggers ripple animation propagating along outgoing edges to dependent nodes
 - [ ] **GRAPH-05**: Click any node to open detail sidebar showing sorry metadata, strategy, difficulty, Lean4 source snippet
 - [ ] **GRAPH-06**: Graph updates in real-time when WebSocket events arrive (node status changes, new nodes)
-- [ ] **GRAPH-07**: Proof tree view showing theorem → lemma → sorry hierarchy as a separate DAG visualization
+- [ ] **GRAPH-07**: Proof tree view showing theorem -> lemma -> sorry hierarchy as a separate DAG visualization
 
 ### Live Intelligence Feed
 
@@ -43,14 +43,14 @@ Requirements for initial release. Fully separate Cloudflare Worker — own KV na
 
 ### Proof Showcase
 
-- [ ] **SHOW-01**: Solved proofs display before/after diff (sorry placeholder → actual proof)
+- [ ] **SHOW-01**: Solved proofs display before/after diff (sorry placeholder -> actual proof)
 - [ ] **SHOW-02**: Each solved proof includes a natural language narrative explaining the proof approach
 - [ ] **SHOW-03**: Lean4 code is syntax-highlighted in the proof display
 
 ### Visual Design
 
 - [ ] **VIS-01**: Academic visual style with Computer Modern Serif font, warm cream paper palette
-- [ ] **VIS-02**: Responsive CSS grid layout — full experience on mobile and desktop
+- [ ] **VIS-02**: Responsive CSS grid layout -- full experience on mobile and desktop
 - [ ] **VIS-03**: Phase progress overview bars showing proved/total per phase (Analysis, Geometry, Algebra, Physics, QFT, Targets)
 - [ ] **VIS-04**: Graph uses ResizeObserver for dynamic sizing (not viewBox scaling)
 
@@ -62,7 +62,7 @@ Requirements for initial release. Fully separate Cloudflare Worker — own KV na
 - [ ] **INFRA-04**: Own event emission pipeline (independent of v1's emit.sh and push-dashboard.sh)
 - [ ] **INFRA-05**: Deploy pipeline supports Durable Object bindings and migrations
 - [ ] **INFRA-06**: API token authentication for all write/control endpoints; reads are public
-- [ ] **INFRA-07**: Zero coupling to v1 dashboard code — can be developed, deployed, and broken independently
+- [ ] **INFRA-07**: Zero coupling to v1 dashboard code -- can be developed, deployed, and broken independently
 
 ## v2 Requirements
 
@@ -75,7 +75,7 @@ Deferred to future iteration.
 
 ### Advanced Control
 
-- **CTRL-V2-01**: Automated session triggering from dashboard (webhook → Claude)
+- **CTRL-V2-01**: Automated session triggering from dashboard (webhook -> Claude)
 - **CTRL-V2-02**: Multi-project support (beyond PhysProof)
 
 ## Out of Scope
@@ -84,61 +84,61 @@ Deferred to future iteration.
 |---------|--------|
 | OAuth/SSO authentication | Single-user control, API token sufficient |
 | WebGL/3D graph | Visual noise at 50-100 nodes, SVG clearer for academic style |
-| Chat/comments | Not a collaboration tool — session journals are the record |
+| Chat/comments | Not a collaboration tool -- session journals are the record |
 | Email/push notifications | WebSocket is the notification channel |
 | Persistent user accounts | Public read, token for write, no user model needed |
 | Mobile native app | Web responsive is sufficient |
 | Graph scaling beyond 100 nodes | Optimized for current project scope |
-| Sharing KV namespace with v1 | Full isolation — own KV, own data pipeline |
+| Sharing KV namespace with v1 | Full isolation -- own KV, own data pipeline |
 | Reusing v1's sorry-scan.sh or emit.sh | v2 scans Lean files independently |
-| Same Worker as v1 | Separate Worker — zero blast radius on v1 |
+| Same Worker as v1 | Separate Worker -- zero blast radius on v1 |
 
 ## Traceability
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| RT-01 | TBD | Pending |
-| RT-02 | TBD | Pending |
-| RT-03 | TBD | Pending |
-| RT-04 | TBD | Pending |
-| GRAPH-01 | TBD | Pending |
-| GRAPH-02 | TBD | Pending |
-| GRAPH-03 | TBD | Pending |
-| GRAPH-04 | TBD | Pending |
-| GRAPH-05 | TBD | Pending |
-| GRAPH-06 | TBD | Pending |
-| GRAPH-07 | TBD | Pending |
-| FEED-01 | TBD | Pending |
-| FEED-02 | TBD | Pending |
-| FEED-03 | TBD | Pending |
-| FEED-04 | TBD | Pending |
-| FEED-05 | TBD | Pending |
-| FEED-06 | TBD | Pending |
-| CTRL-01 | TBD | Pending |
-| CTRL-02 | TBD | Pending |
-| CTRL-03 | TBD | Pending |
-| CTRL-04 | TBD | Pending |
-| CTRL-05 | TBD | Pending |
-| SHOW-01 | TBD | Pending |
-| SHOW-02 | TBD | Pending |
-| SHOW-03 | TBD | Pending |
-| VIS-01 | TBD | Pending |
-| VIS-02 | TBD | Pending |
-| VIS-03 | TBD | Pending |
-| VIS-04 | TBD | Pending |
-| INFRA-01 | TBD | Pending |
-| INFRA-02 | TBD | Pending |
-| INFRA-03 | TBD | Pending |
-| INFRA-04 | TBD | Pending |
-| INFRA-05 | TBD | Pending |
-| INFRA-06 | TBD | Pending |
-| INFRA-07 | TBD | Pending |
+| RT-01 | Phase 1 | Pending |
+| RT-02 | Phase 1 | Pending |
+| RT-03 | Phase 1 | Pending |
+| RT-04 | Phase 1 | Pending |
+| GRAPH-01 | Phase 2 | Pending |
+| GRAPH-02 | Phase 2 | Pending |
+| GRAPH-03 | Phase 2 | Pending |
+| GRAPH-04 | Phase 2 | Pending |
+| GRAPH-05 | Phase 2 | Pending |
+| GRAPH-06 | Phase 2 | Pending |
+| GRAPH-07 | Phase 5 | Pending |
+| FEED-01 | Phase 4 | Pending |
+| FEED-02 | Phase 4 | Pending |
+| FEED-03 | Phase 4 | Pending |
+| FEED-04 | Phase 4 | Pending |
+| FEED-05 | Phase 4 | Pending |
+| FEED-06 | Phase 4 | Pending |
+| CTRL-01 | Phase 5 | Pending |
+| CTRL-02 | Phase 5 | Pending |
+| CTRL-03 | Phase 5 | Pending |
+| CTRL-04 | Phase 5 | Pending |
+| CTRL-05 | Phase 5 | Pending |
+| SHOW-01 | Phase 5 | Pending |
+| SHOW-02 | Phase 5 | Pending |
+| SHOW-03 | Phase 5 | Pending |
+| VIS-01 | Phase 3 | Pending |
+| VIS-02 | Phase 3 | Pending |
+| VIS-03 | Phase 3 | Pending |
+| VIS-04 | Phase 2 | Pending |
+| INFRA-01 | Phase 1 | Pending |
+| INFRA-02 | Phase 1 | Pending |
+| INFRA-03 | Phase 1 | Pending |
+| INFRA-04 | Phase 1 | Pending |
+| INFRA-05 | Phase 1 | Pending |
+| INFRA-06 | Phase 1 | Pending |
+| INFRA-07 | Phase 1 | Pending |
 
 **Coverage:**
 - v1 requirements: 36 total
-- Mapped to phases: 0
-- Unmapped: 36
+- Mapped to phases: 36
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-14*
-*Last updated: 2026-03-14 after initial definition*
+*Last updated: 2026-03-14 after roadmap creation*
