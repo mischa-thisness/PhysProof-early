@@ -47,7 +47,7 @@ namespace PhysProof
     requires proving that the equivalence relation is well-behaved. -/
 def AssocTotalSpace
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (_PB : PrincipalBundle G P M)
     (_F : Type*) (_rho : G → _F → _F) : Type* :=
   sorry
@@ -55,7 +55,7 @@ def AssocTotalSpace
 /-- The canonical projection of the associated bundle -/
 def assocProjection
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (F : Type*) (rho : G → F → F) :
     AssocTotalSpace PB F rho → M :=
@@ -68,7 +68,7 @@ def assocProjection
 /-- A section of the associated bundle P x_G V -> M. -/
 structure AssocSection
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (F : Type*) (rho : G → F → F) where
   toFun : M → AssocTotalSpace PB F rho
@@ -77,12 +77,12 @@ structure AssocSection
 /-- G-equivariant maps P -> V. -/
 structure EquivariantMap
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (F : Type*) (rho : G → F → F) where
   toFun : P → F
   equivariant : ∀ (p : P) (g : G),
-    toFun (PB.rightAction.act p g) = rho g (toFun p)
+    toFun (g • p) = rho g (toFun p)
 
 /-- Sections of P x_G V biject with equivariant maps P -> V.
 
@@ -90,7 +90,7 @@ structure EquivariantMap
     of the associated bundle) correspond to G-equivariant functions on P. -/
 theorem sections_equiv_equivariant_maps
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (F : Type*) (rho : G → F → F) :
     Nonempty ((AssocSection PB F rho) ≃ (EquivariantMap PB F rho)) := by
@@ -117,7 +117,7 @@ noncomputable def adjointAction
 /-- The adjoint bundle Ad(P) = P x_G g. -/
 def AdjointBundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (_PB : PrincipalBundle G P M) : Type* :=
   sorry
 
@@ -129,7 +129,7 @@ def AdjointBundle
     induced by a connection on the principal bundle P (placeholder). -/
 def CovariantDerivativeAssoc
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (F : Type*) [AddCommGroup F] [Module ℝ F]
     (_rho : G → F → F)

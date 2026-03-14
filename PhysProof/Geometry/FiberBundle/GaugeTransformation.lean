@@ -26,7 +26,7 @@ noncomputable section
 namespace PhysProof
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-variable {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+variable {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
 variable {PB : PrincipalBundle G P M}
 
 /-!
@@ -106,7 +106,7 @@ def GaugeEquivalent (ω₁ ω₂ : ConnectionForm G P M PB) : Prop :=
 
 /-- Gauge equivalence is an equivalence relation. -/
 theorem gaugeEquivalent_equiv :
-    Equivalence (@GaugeEquivalent G _ _ _ P M _ _ PB) where
+    Equivalence (@GaugeEquivalent G _ _ _ P M _ _ _ PB) where
   refl := fun ω => ⟨GaugeTransformation.one', by sorry⟩
   symm := fun ⟨f, hf⟩ => ⟨f.inv', by sorry⟩
   trans := fun ⟨f₁, hf₁⟩ ⟨f₂, hf₂⟩ => ⟨f₁.comp' f₂, by sorry⟩

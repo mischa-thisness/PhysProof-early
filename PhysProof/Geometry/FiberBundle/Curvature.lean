@@ -79,7 +79,7 @@ structure LieAlgValued2Form
     For G = SU(N): the bracket term is the non-abelian self-interaction -/
 def CurvatureForm
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (ω : ConnectionForm G P M PB) : LieAlgValued2Form G P where
   apply := fun _p _u _v =>
@@ -99,7 +99,7 @@ def CurvatureForm
     by the structure equation and reproduction axiom, these cancel. -/
 theorem CurvatureForm.is_horizontal
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (ω : ConnectionForm G P M PB) (_p : P)
     (_u _v : TangentData P)
@@ -114,7 +114,7 @@ theorem CurvatureForm.is_horizontal
     This is the global version of the gauge transformation law for the field strength. -/
 theorem CurvatureForm.equivariant
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (ω : ConnectionForm G P M PB) (_g : G) (_p : P)
     (_u _v : TangentData P) :
@@ -138,7 +138,7 @@ theorem CurvatureForm.equivariant
     (Unlike A which transforms affinely, F transforms homogeneously.) -/
 def localFieldStrength
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (ω : ConnectionForm G P M PB)
     (_U : Set M)
@@ -153,7 +153,7 @@ def localFieldStrength
     where A ∧ A is the Lie bracket-valued form (A ∧ A)(u,v) = [A(u), A(v)]. -/
 theorem localFieldStrength_eq_dA_plus_AwedgeA
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (ω : ConnectionForm G P M PB)
     (U : Set M)
@@ -173,7 +173,7 @@ theorem localFieldStrength_eq_dA_plus_AwedgeA
     D_ω acts on 𝔤-valued k-forms valued in any representation of G. -/
 def covariantExteriorDerivative
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (_ω : ConnectionForm G P M PB)
     (_α : LieAlgValued2Form G P) :
@@ -195,7 +195,7 @@ def covariantExteriorDerivative
     For G = U(1): this is the homogeneous Maxwell equation dF = 0. -/
 theorem bianchi_identity_bundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (ω : ConnectionForm G P M PB) :
     covariantExteriorDerivative PB ω (CurvatureForm PB ω) = sorry := by -- 0
@@ -233,7 +233,7 @@ def KillingFormPlaceholder (G : Type*) [Group G] [TopologicalSpace G] [IsTopolog
 
 noncomputable def yangMillsActionBundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (_g_metric : RiemannianMetricPlaceholder M)
     (_killingForm : KillingFormPlaceholder G)
@@ -244,7 +244,7 @@ noncomputable def yangMillsActionBundle
 /-- The Yang-Mills equation: D_A ⋆F_A = 0. -/
 def IsYangMillsBundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (_PB : PrincipalBundle G P M)
     (_ω : ConnectionForm G P M _PB)
     (_g_metric : RiemannianMetricPlaceholder M)
@@ -254,7 +254,7 @@ def IsYangMillsBundle
 /-- A self-dual connection (instanton): ⋆F = F. -/
 def IsSelfDualBundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (_PB : PrincipalBundle G P M)
     (_ω : ConnectionForm G P M _PB)
     (_g_metric : RiemannianMetricPlaceholder M) : Prop :=
@@ -263,7 +263,7 @@ def IsSelfDualBundle
 /-- Anti-self-dual connection: ⋆F = -F. -/
 def IsAntiSelfDualBundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (_PB : PrincipalBundle G P M)
     (_ω : ConnectionForm G P M _PB)
     (_g_metric : RiemannianMetricPlaceholder M) : Prop :=
@@ -272,7 +272,7 @@ def IsAntiSelfDualBundle
 /-- Instantons are Yang-Mills connections. -/
 theorem selfDual_is_yangMills
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (ω : ConnectionForm G P M PB)
     (g_metric : RiemannianMetricPlaceholder M) (killingForm : KillingFormPlaceholder G)
@@ -284,7 +284,7 @@ theorem selfDual_is_yangMills
     S_YM[A] >= 8pi^2 |k|. -/
 theorem yangMills_topological_bound
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (ω : ConnectionForm G P M PB)
     (g_metric : RiemannianMetricPlaceholder M) (killingForm : KillingFormPlaceholder G)

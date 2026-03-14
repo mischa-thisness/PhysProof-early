@@ -79,7 +79,7 @@ structure LieAlgValued1Form
 /-- The fundamental vector field associated to ξ ∈ 𝔤. -/
 def fundamentalVectorField
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (ξ : LieAlgebraOf G) (p : P) : TangentData P :=
   sorry
@@ -87,7 +87,7 @@ def fundamentalVectorField
 /-- The connection 1-form on a principal bundle. -/
 structure ConnectionForm
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    (P M : Type*) [TopologicalSpace P] [TopologicalSpace M]
+    (P M : Type*) [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M) where
   /-- The 1-form ω on P with values in 𝔤 -/
   form : LieAlgValued1Form G P
@@ -105,7 +105,7 @@ def LieAlgebraOf.zero (G : Type*) [Group G] [TopologicalSpace G]
 namespace ConnectionForm
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-variable {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+variable {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
 variable {PB : PrincipalBundle G P M}
 
 /-- The horizontal subspace at p ∈ P: the kernel of the connection form.
@@ -155,7 +155,7 @@ end ConnectionForm
 /-- A horizontal path in P is a smooth path that lifts a path in M horizontally. -/
 structure HorizontalPath
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB)
     (γ : Set.Icc (0 : ℝ) 1 → M) where
@@ -169,7 +169,7 @@ structure HorizontalPath
 /-- Parallel transport along a path. -/
 def parallelTransport
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB)
     (γ : Set.Icc (0 : ℝ) 1 → M) (p₀ : P)
@@ -179,7 +179,7 @@ def parallelTransport
 /-- The holonomy element of a loop γ based at x. -/
 noncomputable def holonomy
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB)
     (γ : Set.Icc (0 : ℝ) 1 → M)
@@ -190,7 +190,7 @@ noncomputable def holonomy
 /-- The holonomy group of a connection at a point. -/
 def holonomyGroup
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB) (p : P) : Set G :=
   sorry
