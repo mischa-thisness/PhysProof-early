@@ -79,3 +79,18 @@
 [13:32:26] attempt | adjoint_dense | Investigating D(T*) dense when T closable — reading Adjoint.lean
 [13:32:44] strategy | adjoint_dense | Proof plan: y⊥D(T*) → (0,y)∈closure(graph(T)) via graph⊥ characterization → closability gives y=0. Needs ~50-100 lines.
 [13:33:57] build | clean | 179 declarations, 289 sorry tokens. 3 sorrys eliminated this session (trivial rep, Jacobi, spectrum_eq_union, resolvent_identity).
+[13:35:11] session_end | 012 | session 012: proved spectrum_eq_union, resolvent_identity, trivial rep + Jacobi; investigated adjoint_dense
+[13:37:18] session_start | 013 | Continuing from session 012. Ready for next targets.
+[13:41:33] session_start | 013 | Session 013 started. Targets: resolventSet_isOpen, mechanical sorrys, adjoint_dense.
+[13:42:31] attempt | mechanical_sorrys | Scanning for quick-win sorrys across codebase
+[13:44:25] attempt | adjoint_dense | Starting proof: D(T*) dense when T closable. Using graph⊥ characterization.
+[13:50:54] strategy | adjoint_dense | Reduced to targeted sorry: (0,y)∈closure(graph(T)) from y⊥D(T*). Needs WithLp 2 (H×H) + double orthogonal complement. Outer structure proved.
+[13:51:01] attempt | resolventSet_isOpen | Starting Neumann series proof for open resolvent set
+[13:55:02] strategy | resolventSet_isOpen | Proof skeleton complete. Main case: Neumann series via isUnit_one_sub_of_norm_lt_one. Remaining sorry: verify R_w = (1-S)^{-1}∘R₀ satisfies resolventSet definition.
+[13:56:13] proved | mechanical_sorrys | Subagent proved 5 sorrys in MatrixLieGroup.lean: SU(n) det/conjTranspose closure, SU(n) inv det, SO(n) det closure + transpose det
+[13:56:52] build | clean | 178 declarations, 284 sorry tokens. Session 013: proved 5 MatrixLieGroup sorrys, structured adjoint_dense + resolventSet_isOpen proofs.
+[13:57:47] attempt | mechanical_sorrys_2 | Round 2: SU(n) inv unitary, SO(n) mul/inv transpose closure
+[13:59:07] attempt | spectrum_eq_union | testing node spinner
+[14:02:35] proved | matrix_group_complete | 4 more sorrys: SU(n) inv unitary + inv_mul_cancel, SO(n) mul/inv transpose + inv_mul_cancel. Key: mul_eq_one_comm + conjTranspose_conjTranspose/transpose_transpose
+[14:05:17] attempt | resolventSet_isOpen_inner | Filling in the Neumann series resolvent construction
+[14:07:11] strategy | resolventSet_isOpen | Proof skeleton fully structured with Neumann series. R_w = (1-S)^{-1} R₀ constructed. 4 targeted sorry tokens remain (algebra verification).

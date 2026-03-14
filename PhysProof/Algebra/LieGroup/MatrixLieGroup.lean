@@ -64,8 +64,9 @@ namespace SpecialUnitaryGroup
 instance instGroup (n : ℕ) : Group (SpecialUnitaryGroup n) where
   mul A B := ⟨A.val * B.val, by
     constructor
-    · sorry -- (AB)† = B†A†, then A†A = 1, B†B = 1
-    · sorry -- det(AB) = det(A)det(B) = 1
+    · rw [Matrix.conjTranspose_mul, Matrix.mul_assoc,
+        ← Matrix.mul_assoc B.val, B.prop.1, Matrix.one_mul, A.prop.1]
+    · simp [Matrix.det_mul, A.prop.2, B.prop.2]
     ⟩
   one := ⟨1, by
     constructor
@@ -74,8 +75,9 @@ instance instGroup (n : ℕ) : Group (SpecialUnitaryGroup n) where
     ⟩
   inv A := ⟨Matrix.conjTranspose A.val, by
     constructor
-    · sorry -- (A†)† A† = A A† ... need rearrangement
-    · sorry -- det(A†) = conj(det A) = conj(1) = 1
+    · rw [Matrix.conjTranspose_conjTranspose]
+      exact mul_eq_one_comm.mp A.prop.1
+    · simp [Matrix.det_conjTranspose, A.prop.2]
     ⟩
   mul_assoc := by
     intro ⟨A, _⟩ ⟨B, _⟩ ⟨C, _⟩
@@ -95,9 +97,8 @@ instance instGroup (n : ℕ) : Group (SpecialUnitaryGroup n) where
   inv_mul_cancel := by
     intro ⟨A, hA⟩
     apply Subtype.ext
-    sorry -- Need A† * A = 1, which follows from A * A† = 1 for square matrices with det ≠ 0.
-    -- SORRY STATUS: For unitary matrices, A†A = AA† = 1.
-    -- DIFFICULTY: Easy.
+    change A.conjTranspose * A = 1
+    exact mul_eq_one_comm.mp hA.1
 
 /-- SU(n) has a topology as a subspace of Mₙ(ℂ) ≅ ℂ^{n²} -/
 instance (n : ℕ) : TopologicalSpace (SpecialUnitaryGroup n) :=
@@ -230,8 +231,9 @@ namespace SpecialOrthogonalGroup
 instance instGroup (n : ℕ) : Group (SpecialOrthogonalGroup n) where
   mul A B := ⟨A.val * B.val, by
     constructor
-    · sorry -- (AB)ᵀ = BᵀAᵀ, then use A Aᵀ = 1, B Bᵀ = 1
-    · sorry -- det(AB) = det(A)det(B) = 1
+    · rw [Matrix.transpose_mul, Matrix.mul_assoc,
+        ← Matrix.mul_assoc B.val, B.prop.1, Matrix.one_mul, A.prop.1]
+    · simp [Matrix.det_mul, A.prop.2, B.prop.2]
     ⟩
   one := ⟨1, by
     constructor
@@ -240,8 +242,8 @@ instance instGroup (n : ℕ) : Group (SpecialOrthogonalGroup n) where
     ⟩
   inv A := ⟨Matrix.transpose A.val, by
     constructor
-    · sorry -- (Aᵀ)ᵀ Aᵀ ... rearrangement
-    · sorry -- det(Aᵀ) = det(A) = 1
+    · rw [Matrix.transpose_transpose]; exact mul_eq_one_comm.mp A.prop.1
+    · rw [Matrix.det_transpose]; exact A.prop.2
     ⟩
   mul_assoc := by
     intro ⟨A, _⟩ ⟨B, _⟩ ⟨C, _⟩
@@ -261,9 +263,8 @@ instance instGroup (n : ℕ) : Group (SpecialOrthogonalGroup n) where
   inv_mul_cancel := by
     intro ⟨A, hA⟩
     apply Subtype.ext
-    sorry -- Need Aᵀ * A = 1 from A * Aᵀ = 1 for orthogonal matrices.
-    -- SORRY STATUS: For orthogonal matrices, AᵀA = AAᵀ = 1.
-    -- DIFFICULTY: Easy.
+    change A.transpose * A = 1
+    exact mul_eq_one_comm.mp hA.1
 
 /-- SO(n) has a topology as a subspace of Mₙ(ℝ) -/
 instance (n : ℕ) : TopologicalSpace (SpecialOrthogonalGroup n) :=

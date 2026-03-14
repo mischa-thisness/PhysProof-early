@@ -278,6 +278,8 @@ body {
 .pp-progress-fill { height: 100%; border-radius: 2px; transition: width .3s; }
 .pp-progress-pct { font-size: 10px; color: var(--text2); font-weight: 600; }
 @media (max-width: 640px) { .pp-stats { gap: 12px; } .pp-progress-bar { width: 50px; } }
+@keyframes node-pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.7; } }
+@keyframes node-spin-color { 0% { fill:#FF4444; } 17% { fill:#FF8822; } 33% { fill:#FFCC00; } 50% { fill:#22DD77; } 67% { fill:#3399FF; } 83% { fill:#AA55FF; } }
 
 /* === Logo Tooltip === */
 .logo-wrap { position: relative; cursor: pointer; flex-shrink: 0; }
@@ -1692,22 +1694,63 @@ function renderStats() {
   var sessionCount = (appData.sessions || []).length;
   var eventCount = (appData.events || []).length;
 
+  // Velocity: average proofs per session
+  var velocity = sessionCount > 0 ? (provenCount / sessionCount).toFixed(1) : '0';
+
+  // Current session activity: find the most recent non-session_end event
+  var currentActivity = '';
+  var events = appData.events || [];
+  for (var ei = events.length - 1; ei >= 0; ei--) {
+    var ev = events[ei];
+    if (ev.type === 'session_end') break; // no active session
+    if (ev.type === 'attempt' || ev.type === 'strategy' || ev.type === 'code' || ev.type === 'proved' || ev.type === 'stuck' || ev.type === 'error') {
+      var evTarget = ev.target || '';
+      if (ev.type === 'proved') {
+        currentActivity = '<span style="color:var(--green)">\u2713</span> Proved <span style="color:var(--amber)">' + esc(evTarget) + '</span>';
+      } else if (ev.type === 'stuck') {
+        currentActivity = '<span style="color:var(--red)">\u2717</span> Stuck on <span style="color:var(--amber)">' + esc(evTarget) + '</span>';
+      } else if (ev.type === 'error') {
+        currentActivity = '<span style="color:var(--red)">\u26a0</span> Error in <span style="color:var(--amber)">' + esc(evTarget) + '</span>';
+      } else {
+        currentActivity = 'Proving <span style="color:var(--amber)">' + esc(evTarget) + '</span>';
+      }
+      break;
+    }
+  }
+
   var sep = '<span class="pp-stat-sep">|</span>';
   var html = '<div class="pp-stats">';
-  // Sorrys: proven / open (tight grouping)
-  html += '<div class="pp-stat" style="gap:3px"><div class="pp-stat-value" style="color:var(--green)">'+provenCount+'</div><div class="pp-stat-value" style="color:var(--text3);font-size:14px">/</div><div class="pp-stat-value" style="color:var(--red)">'+totalSorry+'</div><div class="pp-stat-label">sorrys proved / open</div></div>';
+
+  // 1. Progress bar + sorrys proved / open
+  html += '<div class="pp-stat" style="gap:3px">'
+    + '<div class="pp-stat-value" style="color:var(--green)">' + provenCount + '</div>'
+    + '<div class="pp-stat-value" style="color:var(--text3);font-size:14px">/</div>'
+    + '<div class="pp-stat-value" style="color:var(--red)">' + totalAllSorry + '</div>'
+    + '<div class="pp-stat-label">proved</div>'
+    + '<div class="pp-progress">'
+    + '<div class="pp-progress-bar"><div class="pp-progress-fill" style="width:' + pct + '%;background:var(--green)"></div></div>'
+    + '<div class="pp-progress-pct">' + pct + '%</div>'
+    + '</div>'
+    + '</div>';
   html += sep;
-  // Ready to attempt
-  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--amber)">'+readyCount+'</div><div class="pp-stat-label">ready to attempt</div></div>';
-  if (blockedCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--gray)">'+blockedCount+'</div><div class="pp-stat-label">blocked</div></div>'; }
-  if (stuckCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--red)">'+stuckCount+'</div><div class="pp-stat-label">stuck</div></div>'; }
-  if (inProgressCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--blue)">'+inProgressCount+'</div><div class="pp-stat-label">in progress</div></div>'; }
+
+  // 2. Unblocked count (replaces "ready to attempt")
+  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--amber)">' + readyCount + '</div><div class="pp-stat-label">unblocked</div></div>';
+  if (blockedCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--gray)">' + blockedCount + '</div><div class="pp-stat-label">blocked</div></div>'; }
+  if (stuckCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--red)">' + stuckCount + '</div><div class="pp-stat-label">stuck</div></div>'; }
+  if (inProgressCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--blue)">' + inProgressCount + '</div><div class="pp-stat-label">in progress</div></div>'; }
   html += sep;
-  // Project scope
-  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text)">'+moduleCount+'</div><div class="pp-stat-label">lean files</div></div>';
-  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--pink)">'+milestones+'</div><div class="pp-stat-label">milestones</div></div>';
-  html += sep;
-  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--purple)">'+sessionCount+'</div><div class="pp-stat-label">sessions</div></div>';
+
+  // 3. Velocity
+  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--purple)">' + velocity + '</div><div class="pp-stat-label">proofs / session</div></div>';
+  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
+
+  // 4. Current session activity
+  if (currentActivity) {
+    html += sep;
+    html += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">' + currentActivity + '</div></div>';
+  }
+
   html += '</div>';
 
   var target = document.getElementById('stats-inline') || document.getElementById('stats-row');
@@ -1899,13 +1942,30 @@ function renderGraph() {
     return { p: p, y: phaseYStart[p], h: offY + rows * rowH + nodeH + pad * 2 };
   }).filter(Boolean);
 
+  // Phase progress: count sorry tokens from sorry-db (total = open + done per file)
   var phaseStats = {};
   for (var pp = 1; pp <= 5; pp++) phaseStats[pp] = { total: 0, done: 0 };
-  NODES.forEach(function(n) {
-    if (n.status === "planned") return;
-    phaseStats[n.phase].total += n.sorry;
-    if (n.status === "done") phaseStats[n.phase].done += n.sorry;
-  });
+  var apiSorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+  if (apiSorrys.length > 0) {
+    // Build file→phase lookup from NODES
+    var filePhase = {};
+    NODES.forEach(function(n) { if (n.file) filePhase[n.file] = n.phase; });
+    apiSorrys.forEach(function(s) {
+      var f = (s.file || '').replace('PhysProof' + '/', '');
+      var phase = filePhase[f];
+      if (!phase) return;
+      var sc = s.sorry_count || 1;
+      phaseStats[phase].total += sc;
+      if (s.status === 'done') phaseStats[phase].done += sc;
+    });
+  } else {
+    // Fallback to NODES static data
+    NODES.forEach(function(n) {
+      if (n.status === 'planned') return;
+      phaseStats[n.phase].total += n.sorry;
+      if (n.status === 'done') phaseStats[n.phase].done += n.sorry;
+    });
+  }
 
   var svg = '<svg viewBox="0 0 '+W+' '+svgH+'" style="background:#0c0c0c;border-radius:8px">';
 
@@ -1983,6 +2043,39 @@ function renderGraph() {
   // Phase labels on top of edges
   svg += phaseLabelsHtml;
 
+  // Detect active node from live events — find most recent proof-activity event
+  // that occurred after the last session_end (i.e. during the current session)
+  var activeNodeFile = null;
+  var activeEventType = null;
+  var evts = appData ? (appData.events || []) : [];
+  for (var ai = evts.length - 1; ai >= 0; ai--) {
+    var aev = evts[ai];
+    if (aev.type === 'session_end') break;
+    if (aev.target && (aev.type === 'attempt' || aev.type === 'strategy' || aev.type === 'code' || aev.type === 'proved' || aev.type === 'stuck' || aev.type === 'error')) {
+      // Match event target to a sorry-db entry to find the file
+      var sorrys = (appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+      for (var si = 0; si < sorrys.length; si++) {
+        if (sorrys[si].decl_name === aev.target || (sorrys[si].name && sorrys[si].name.indexOf(aev.target) >= 0)) {
+          activeNodeFile = (sorrys[si].file || '').replace('PhysProof' + '/', '');
+          break;
+        }
+      }
+      // Fallback: match target against node labels/ids directly
+      if (!activeNodeFile) {
+        for (var ni = 0; ni < NODES.length; ni++) {
+          var nid = NODES[ni].id.replace(/_/g, '');
+          var tgt = aev.target.replace(/_/g, '').toLowerCase();
+          if (nid === tgt || (NODES[ni].file && NODES[ni].file.toLowerCase().indexOf(tgt) >= 0)) {
+            activeNodeFile = NODES[ni].file;
+            break;
+          }
+        }
+      }
+      activeEventType = aev.type;
+      break;
+    }
+  }
+
   NODES.forEach(function(n) {
     var px = gx(n), py = gy(n);
     var sc = STATUS_COLORS[n.status] || "#555";
@@ -1993,7 +2086,17 @@ function renderGraph() {
     var opacity = !selectedNode ? 1 : (isSelected || isConnected) ? 1 : 0.55;
     var phColor = PHASE_COLORS[n.phase];
 
+    var isActive = activeNodeFile && n.file === activeNodeFile;
+
     svg += '<g data-id="'+n.id+'" style="cursor:pointer" opacity="'+opacity+'">';
+
+    // Pulsing glow for the node currently being worked on
+    if (isActive) {
+      var glowColor = activeEventType === 'proved' ? '#1D9E75' : activeEventType === 'stuck' || activeEventType === 'error' ? '#E24B4A' : '#BA7517';
+      svg += '<rect x="'+(px-nodeW/2-4)+'" y="'+(py-nodeH/2-4)+'" width="'+(nodeW+8)+'" height="'+(nodeH+8)+'" rx="8"'
+        + ' fill="none" stroke="'+glowColor+'" stroke-width="2"'
+        + ' style="animation:node-pulse 2s ease-in-out infinite"/>';
+    }
 
     if (n.milestone) {
       svg += '<rect x="'+(px-nodeW/2-2)+'" y="'+(py-nodeH/2-2)+'" width="'+(nodeW+4)+'" height="'+(nodeH+4)+'" rx="7"'
@@ -2014,11 +2117,16 @@ function renderGraph() {
       + ' stroke-width="'+nodeStrokeW+'"'
       + nodeDash +'/>';
 
-    // Status indicator: diamond for audit, circle for normal
-    if (isAudit) {
-      svg += '<polygon points="'+(px-nodeW/2+10)+','+(py-10)+' '+(px-nodeW/2+14)+','+(py-6)+' '+(px-nodeW/2+10)+','+(py-2)+' '+(px-nodeW/2+6)+','+(py-6)+'" fill="'+sc+'"/>';
+    // Status indicator: diamond for audit, spinner for active, circle for normal
+    var dotCx = px-nodeW/2+10, dotCy = py-6;
+    if (isActive && !isAudit) {
+      svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="12" class="node-spinner"'
+        + ' style="animation:node-spin-color 0.84s steps(1) infinite"'
+        + '>\u2733</text>';
+    } else if (isAudit) {
+      svg += '<polygon points="'+dotCx+','+(dotCy-4)+' '+(dotCx+4)+','+dotCy+' '+dotCx+','+(dotCy+4)+' '+(dotCx-4)+','+dotCy+'" fill="'+sc+'"/>';
     } else {
-      svg += '<circle cx="'+(px-nodeW/2+10)+'" cy="'+(py-6)+'" r="4" fill="'+sc+'"/>';
+      svg += '<circle cx="'+dotCx+'" cy="'+dotCy+'" r="4" fill="'+sc+'"/>';
     }
 
     svg += '<text x="'+(px-nodeW/2+19)+'" y="'+(py-3)+'" font-size="'+fontSize+'" fill="'+(isAudit ? '#D97706' : isPlanned ? '#888' : '#eee')+'"'
@@ -2052,6 +2160,18 @@ function renderGraph() {
       renderDetail();
     });
   });
+
+  // Animate node spinner characters (rainbow symbol cycle)
+  if (window._nodeSpinnerTimer) clearInterval(window._nodeSpinnerTimer);
+  var nodeSpinners = graphEl.querySelectorAll('.node-spinner');
+  if (nodeSpinners.length > 0) {
+    var nsFrames = ['\u00b7', '\u2722', '\u2733', '\u2217', '\u273b', '\u273d'];
+    var nsIdx = 0;
+    window._nodeSpinnerTimer = setInterval(function() {
+      nsIdx = (nsIdx + 1) % nsFrames.length;
+      nodeSpinners.forEach(function(s) { s.textContent = nsFrames[nsIdx]; });
+    }, 140);
+  }
 }
 
 function renderDetail() {

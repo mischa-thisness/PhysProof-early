@@ -1,8 +1,8 @@
 {
-  "generated": "2026-03-14T13:34:58.309829",
+  "generated": "2026-03-14T14:09:30.306327",
   "stats": {
     "total": 178,
-    "total_sorry_tokens": 288,
+    "total_sorry_tokens": 282,
     "done": 1,
     "ready": 178,
     "blocked": 0,
@@ -138,10 +138,10 @@
       "decl_name": "instGroup",
       "status": "open",
       "difficulty": "medium",
-      "sorry_count": 12,
+      "sorry_count": 2,
       "description": "SU(n) is a group under matrix multiplication",
       "strategy": "",
-      "reference": "",
+      "reference": "Br\u00f6cker-tom Dieck, Theorem III.1.1",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
@@ -152,7 +152,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 116,
+      "line": 117,
       "name": "theorem connected",
       "kind": "theorem",
       "decl_name": "connected",
@@ -172,7 +172,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 149,
+      "line": 150,
       "name": "def expMap",
       "kind": "def",
       "decl_name": "expMap",
@@ -192,7 +192,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 167,
+      "line": 168,
       "name": "def T",
       "kind": "def",
       "decl_name": "T",
@@ -212,7 +212,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 191,
+      "line": 192,
       "name": "def killingForm",
       "kind": "def",
       "decl_name": "killingForm",
@@ -232,7 +232,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 196,
+      "line": 197,
       "name": "theorem killingForm_negative_definite",
       "kind": "theorem",
       "decl_name": "killingForm_negative_definite",
@@ -252,7 +252,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 322,
+      "line": 323,
       "name": "theorem det_surjective_onto_U1",
       "kind": "theorem",
       "decl_name": "det_surjective_onto_U1",
@@ -432,7 +432,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
-      "line": 335,
+      "line": 354,
       "name": "theorem hellinger_toeplitz",
       "kind": "theorem",
       "decl_name": "hellinger_toeplitz",
@@ -452,7 +452,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
-      "line": 348,
+      "line": 367,
       "name": "theorem le_adjoint_adjoint",
       "kind": "theorem",
       "decl_name": "le_adjoint_adjoint",
@@ -672,14 +672,14 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
-      "line": 544,
+      "line": 548,
       "name": "theorem resolventSet_isOpen",
       "kind": "theorem",
       "decl_name": "resolventSet_isOpen",
       "status": "open",
       "difficulty": "medium",
-      "sorry_count": 1,
-      "description": "The resolvent set is open (equivalently, the spectrum is closed).",
+      "sorry_count": 5,
+      "description": "The resolvent set is open (equivalently, the spectrum is closed).  The proof uses the Neumann series: if z\u2080 \u2208 \u03c1(T) with resolvent R\u2080 = R(z\u2080), then for w with \u2016w - z\u2080\u2016 < 1/\u2016R\u2080\u2016, the operator I - (w-z\u2080)",
       "strategy": " Neumann series argument: if \u2016(w-z) R(z)\u2016 < 1, then",
       "reference": " Reed & Simon Vol I, Theorem VI.5",
       "estimated_lines": 0,

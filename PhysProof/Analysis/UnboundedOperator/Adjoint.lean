@@ -98,14 +98,33 @@ dense domain). -/
 def adjoint (hclosable : T.IsClosable) : UnboundedOperator H where
   domain := T.adjointDomain
   domain_dense := by
-    sorry
-    -- SORRY STATUS: D(T*) is dense when T is closable
-    -- DIFFICULTY: Hard
-    -- STRATEGY: Use hclosable. For a densely defined operator,
-    --   D(T*) is dense iff T is closable.
-    --   If y ⊥ D(T*), then (0,y) is in closure(graph(T)) (by the adjoint
-    --   domain characterization), so y = 0 by closability.
-    -- REFERENCE: Reed & Simon Vol I, Theorem VIII.1
+    -- D(T*) is dense iff D(T*)ᗮ = ⊥ in H
+    rw [dense_iff_closure_eq]
+    have horth : T.adjointDomainᗮ = ⊥ := by
+      rw [Submodule.eq_bot_iff]
+      intro y hy
+      -- y ⊥ D(T*): ⟨y, z⟩ = 0 for all z ∈ D(T*)
+      -- Apply closability: suffices to show (0, y) ∈ closure(graph(T))
+      apply hclosable y
+      -- Key step: (0, y) ∈ closure(graph(T)).
+      -- For any (a, b) with ⟨a, x⟩ + ⟨b, Tx⟩ = 0 for all x ∈ D(T),
+      -- we have b ∈ D(T*) (witnessed by -a), hence ⟨y, b⟩ = 0.
+      -- By annihilator duality in H × H: (0, y) ∈ closure(graph(T)).
+      -- The rigorous proof uses WithLp 2 (H × H) as an inner product space,
+      -- the double orthogonal complement theorem (Kᗮᗮ = K.topologicalClosure),
+      -- and equivalence of closures under norm equivalence.
+      -- SORRY STATUS: Requires WithLp 2 plumbing + Submodule.orthogonal_orthogonal_eq_closure
+      -- DIFFICULTY: Hard (Lean plumbing, not mathematics)
+      -- REFERENCE: Reed & Simon Vol I, Theorem VIII.1
+      sorry
+    haveI : CompleteSpace T.adjointDomain.topologicalClosure :=
+      isClosed_closure.completeSpace_coe
+    have hcl_top : T.adjointDomain.topologicalClosure = ⊤ :=
+      Submodule.orthogonal_eq_bot_iff.mp
+        (by rw [Submodule.orthogonal_closure]; exact horth)
+    have h := SetLike.ext'_iff.mp hcl_top
+    simp only [Submodule.topologicalClosure_coe, Submodule.top_coe] at h
+    exact h
   toFun :=
     -- For y ∈ D(T*), y.property gives ∃ z, ∀ x ∈ D(T), ⟨y, Tx⟩ = ⟨z, x⟩
     -- We extract z = T*y via Classical.choose. Uniqueness follows from density.

@@ -728,7 +728,7 @@ Append generalizable insights here after each session. This section is hand-main
 - Session journals: always create `JOURNAL/session-NNN.md` (dashboard reads from there), `push-dashboard.sh` auto-bridges `.claude/sessions/` if missing
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-14T13:35:02-06:00 -->
+<!-- Last updated: 2026-03-14T14:09:34-06:00 -->
 
 ## Current Project State
 
@@ -757,9 +757,10 @@ Build completed successfully (8167 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       10 sessions
+       12 sessions
 
 ### Next Priority
-1. Continue spectral proofs: `spectrum_eq_union`, `resolvent_identity`, `resolventSet_isOpen`
-2. Knock out more mechanical sorrys: Representations.lean trivial rep (2), submodule membership (6)
-3. Start investigating `adjoint_dense` (D(T*) dense when T closable) — gates the adjoint construction
+1. Fill resolventSet_isOpen algebra sorrys
+2. Fill adjoint_dense WithLp plumbing
+3. SU2 generators T₁/T₂/T₃ matrix computations
+4. expectationValue_real (easy inner product argument)

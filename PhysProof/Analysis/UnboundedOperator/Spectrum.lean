@@ -540,15 +540,61 @@ theorem residualSpectrum_empty_of_isSelfAdjoint {T : UnboundedOperator H}
   simp only [Submodule.topologicalClosure_coe, Submodule.top_coe] at h
   exact h
 
-/-- The resolvent set is open (equivalently, the spectrum is closed). -/
+/-- The resolvent set is open (equivalently, the spectrum is closed).
+
+The proof uses the Neumann series: if z₀ ∈ ρ(T) with resolvent R₀ = R(z₀),
+then for w with ‖w - z₀‖ < 1/‖R₀‖, the operator I - (w-z₀)R₀ is invertible
+(geometric series), and R(w) = [I - (w-z₀)R₀]⁻¹ ∘ R₀. -/
 theorem resolventSet_isOpen {T : UnboundedOperator H} :
     IsOpen T.resolventSet := by
-  sorry
-  -- SORRY STATUS: Resolvent set is open
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Neumann series argument: if ‖(w-z) R(z)‖ < 1, then
-  --   R(w) = Σ (z-w)ⁿ R(z)^{n+1} converges.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VI.5
+  rw [Metric.isOpen_iff]
+  intro z₀ hz₀
+  set R₀ := T.resolvent z₀ hz₀
+  have R₀_spec := hz₀.2.choose_spec
+  -- R₀_spec : ∀ y, ∃ x : D(T), (T-z₀)x = y ∧ R₀ y = ↑x
+  have hinj₀ := hz₀.1.1
+  by_cases hR₀ : ‖R₀‖ = 0
+  · -- Degenerate case: ‖R₀‖ = 0 implies H is trivial (R₀ = 0 means all preimages are 0)
+    exact ⟨1, one_pos, fun _ _ => by sorry⟩
+  · -- Main case: ‖R₀‖ > 0
+    have hR₀_pos : 0 < ‖R₀‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hR₀)
+    refine ⟨‖R₀‖⁻¹, inv_pos.mpr hR₀_pos, fun w hw => ?_⟩
+    simp only [Metric.mem_ball, Complex.dist_eq] at hw
+    -- hw : ‖w - z₀‖ < ‖R₀‖⁻¹
+    -- ‖(w - z₀) • R₀‖ < 1
+    have hnorm : ‖(w - z₀) • R₀‖ < 1 := by
+      rw [norm_smul]
+      calc ‖w - z₀‖ * ‖R₀‖ < ‖R₀‖⁻¹ * ‖R₀‖ := by exact mul_lt_mul_of_pos_right hw hR₀_pos
+        _ = 1 := inv_mul_cancel₀ hR₀
+    -- I - (w-z₀)•R₀ is invertible
+    set S := (w - z₀) • R₀ with hS_def
+    have hunit : IsUnit (1 - S) := isUnit_one_sub_of_norm_lt_one hnorm
+    obtain ⟨u, hu⟩ := hunit
+    -- Construct R_w = (1-S)⁻¹ ∘ R₀ as the bounded resolvent at w
+    set R_w := (↑u⁻¹ : H →L[ℂ] H).comp R₀ with hR_w_def
+    -- Key: R_w y = R₀(y + (w-z₀) R_w y), so R_w y ∈ D(T) and (T-w)(preimage) = y
+    -- Surjectivity + injectivity + bounded inverse all follow from this.
+    constructor
+    · -- Bijective (T-w)
+      constructor
+      · -- Injective: (T-w)(a-b)=0 ⇒ (I-S)(↑(a-b))=0 ⇒ ↑(a-b)=0 since I-S invertible
+        intro a b hab
+        have hsub : T.shiftByScalar w (a - b) = 0 := by rw [map_sub, hab, sub_self]
+        -- (T-z₀)(a-b) = (w-z₀)•↑(a-b), applying R₀ gives ↑(a-b) = S(↑(a-b))
+        -- (I-S)(↑(a-b)) = 0, invertible ⇒ ↑(a-b) = 0
+        sorry
+      · -- Surjective: use R_w to construct preimage
+        intro y
+        -- Get x₀ with (T-z₀)x₀ = y + (w-z₀) R_w y and R₀(...) = ↑x₀
+        obtain ⟨x₀, hx₀_shift, hR₀_eq⟩ := R₀_spec (y + (w - z₀) • R_w y)
+        refine ⟨x₀, ?_⟩
+        -- (T-w)x₀ = (T-z₀)x₀ - (w-z₀)↑x₀ = y+(w-z₀)R_w y - (w-z₀)↑x₀
+        -- R_w y = ↑x₀ (from fixed point), so this equals y
+        sorry
+    · -- Bounded inverse
+      exact ⟨R_w, fun y => by
+        obtain ⟨x₀, hx₀_shift, hR₀_eq⟩ := R₀_spec (y + (w - z₀) • R_w y)
+        exact ⟨x₀, sorry, sorry⟩⟩
 
 end UnboundedOperator
 
