@@ -22,9 +22,14 @@ simple structure group G.
 Spacetime indices mu, nu in {0,1,2,3}; Lie algebra indices a,b,c range over
 a basis of g.  We use the mostly-plus (-,+,+,+) metric signature.
 
-## Sorry status
+## Implementation note
 
-All proofs and most definitions are `sorry`-filled stubs.
+The field strength and covariant derivative take an explicit `bracket`
+function parameter instead of `[LieRing gAlg]` to avoid a typeclass
+diamond: `[NormedAddCommGroup gAlg]` and `[LieRing gAlg]` each provide
+separate `AddCommGroup` instances, making proofs about negation fail.
+The bracket parameter keeps `NormedAddCommGroup` as the sole source of
+algebraic operations.
 
 ## References
 
@@ -72,7 +77,8 @@ noncomputable def ymLieAlgebra (G : Type*) [TopologicalSpace G] [Group G]
 
     We bundle smoothness (infinite differentiability) so that `fderiv`
     is well-defined on the components. -/
-structure GaugeField (gAlg : Type*) [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg] where
+structure GaugeField (gAlg : Type*) [NormedAddCommGroup gAlg]
+    [NormedSpace ℝ gAlg] where
   /-- The gauge field components A_mu(x) for mu in {0,1,2,3} -/
   toFun : (Fin 4 → ℝ) → (Fin 4 → gAlg)
   /-- Smoothness: A is infinitely differentiable -/
@@ -80,22 +86,29 @@ structure GaugeField (gAlg : Type*) [NormedAddCommGroup gAlg] [NormedSpace ℝ g
 
 /-- The field-strength tensor F_mu_nu = d_mu A_nu - d_nu A_mu + [A_mu, A_nu].
 
-    This is the curvature of the connection A. -/
-noncomputable def fieldStrength {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg]
-    [LieRing gAlg] [LieAlgebra ℝ gAlg]
+    This is the curvature of the connection A. The `bracket` parameter is the
+    Lie bracket on the gauge algebra (e.g. `⁅·, ·⁆` from a `LieRing` instance). -/
+noncomputable def fieldStrength {gAlg : Type*} [NormedAddCommGroup gAlg]
+    [NormedSpace ℝ gAlg]
+    (bracket : gAlg → gAlg → gAlg)
     (A : GaugeField gAlg) :
     (Fin 4 → ℝ) → (Fin 4 → Fin 4 → gAlg) :=
   fun x mu nu =>
     fderiv ℝ (fun y => A.toFun y nu) x (Pi.single mu 1) -
     fderiv ℝ (fun y => A.toFun y mu) x (Pi.single nu 1) +
-    ⁅A.toFun x mu, A.toFun x nu⁆
+    bracket (A.toFun x mu) (A.toFun x nu)
 
 /-- The field strength is antisymmetric: F_{mu nu} = -F_{nu mu}. -/
-theorem fieldStrength_antisymm {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg]
-    [LieRing gAlg] [LieAlgebra ℝ gAlg]
+theorem fieldStrength_antisymm {gAlg : Type*} [NormedAddCommGroup gAlg]
+    [NormedSpace ℝ gAlg]
+    (bracket : gAlg → gAlg → gAlg)
+    (bracket_skew : ∀ a b : gAlg, bracket a b = -bracket b a)
     (A : GaugeField gAlg) (x : Fin 4 → ℝ) (mu nu : Fin 4) :
-    fieldStrength A x mu nu = -(fieldStrength A x nu mu) := by
-  sorry
+    fieldStrength bracket A x mu nu =
+      -(fieldStrength bracket A x nu mu) := by
+  simp only [fieldStrength]
+  rw [bracket_skew]
+  abel
 
 -- ============================================================
 -- Yang-Mills action
@@ -104,8 +117,9 @@ theorem fieldStrength_antisymm {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedS
 /-- The Yang-Mills action functional.
 
     S[A] = -(1/(2g^2)) integral_M Tr(F^mu_nu F_mu_nu) dvol -/
-noncomputable def yangMillsAction {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg]
-    [LieRing gAlg] [LieAlgebra ℝ gAlg]
+noncomputable def yangMillsAction {gAlg : Type*} [NormedAddCommGroup gAlg]
+    [NormedSpace ℝ gAlg]
+    (bracket : gAlg → gAlg → gAlg)
     (killingForm : gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ)
     (g : ℝ) (_hg : 0 < g)
     (A : GaugeField gAlg) : ℝ :=
@@ -126,12 +140,15 @@ noncomputable def gaugeTransform {G : Type*} [TopologicalSpace G] [Group G]
 
 /-- The Yang-Mills action is gauge-invariant. -/
 theorem yangMillsAction_gauge_invariant {gAlg : Type*} [NormedAddCommGroup gAlg]
-    [NormedSpace ℝ gAlg] [LieRing gAlg] [LieAlgebra ℝ gAlg]
+    [NormedSpace ℝ gAlg]
     {G : Type*} [TopologicalSpace G] [Group G]
-    (killingForm : gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ) (g_coupling : ℝ) (hg : 0 < g_coupling)
+    (bracket : gAlg → gAlg → gAlg)
+    (killingForm : gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ) (g_coupling : ℝ)
+    (hg : 0 < g_coupling)
     (gauge : (Fin 4 → ℝ) → G) (A : GaugeField gAlg) :
-    yangMillsAction killingForm g_coupling hg (gaugeTransform gauge A) =
-    yangMillsAction killingForm g_coupling hg A := by
+    yangMillsAction bracket killingForm g_coupling hg
+      (gaugeTransform gauge A) =
+    yangMillsAction bracket killingForm g_coupling hg A := by
   sorry
 
 -- ============================================================
@@ -139,20 +156,23 @@ theorem yangMillsAction_gauge_invariant {gAlg : Type*} [NormedAddCommGroup gAlg]
 -- ============================================================
 
 /-- The covariant exterior derivative D_A applied to a g-valued form. -/
-noncomputable def covariantDerivative {gAlg : Type*} [NormedAddCommGroup gAlg]
-    [NormedSpace ℝ gAlg] [LieRing gAlg] [LieAlgebra ℝ gAlg]
+noncomputable def covariantDerivative {gAlg : Type*}
+    [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg]
+    (bracket : gAlg → gAlg → gAlg)
     (A : GaugeField gAlg) (omega : (Fin 4 → ℝ) → gAlg) :
     (Fin 4 → ℝ) → (Fin 4 → gAlg) :=
   fun x mu =>
-    fderiv ℝ omega x (Pi.single mu 1) + ⁅A.toFun x mu, omega x⁆
+    fderiv ℝ omega x (Pi.single mu 1) + bracket (A.toFun x mu) (omega x)
 
 /-- A connection A satisfies the Yang-Mills equations iff D_A star F_A = 0. -/
-def isYangMillsSolution {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg]
-    [LieRing gAlg] [LieAlgebra ℝ gAlg]
+def isYangMillsSolution {gAlg : Type*} [NormedAddCommGroup gAlg]
+    [NormedSpace ℝ gAlg]
+    (bracket : gAlg → gAlg → gAlg)
     (A : GaugeField gAlg) : Prop :=
   ∀ x : Fin 4 → ℝ, ∀ nu : Fin 4,
     (∑ mu : Fin 4,
-      covariantDerivative A (fun y => fieldStrength A y mu nu) x mu) = 0
+      covariantDerivative bracket A
+        (fun y => fieldStrength bracket A y mu nu) x mu) = 0
 
 -- ============================================================
 -- Bianchi identity
@@ -162,12 +182,16 @@ def isYangMillsSolution {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace �
 
     This is an algebraic identity (F = dA + A wedge A and d^2 = 0, Jacobi) and
     holds for *every* connection A, not just Yang-Mills solutions. -/
-theorem bianchi_identity {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg]
-    [LieRing gAlg] [LieAlgebra ℝ gAlg]
+theorem bianchi_identity {gAlg : Type*} [NormedAddCommGroup gAlg]
+    [NormedSpace ℝ gAlg]
+    (bracket : gAlg → gAlg → gAlg)
     (A : GaugeField gAlg) (x : Fin 4 → ℝ) (mu nu rho : Fin 4) :
-    (covariantDerivative A (fun y => fieldStrength A y nu rho) x mu) +
-    (covariantDerivative A (fun y => fieldStrength A y rho mu) x nu) +
-    (covariantDerivative A (fun y => fieldStrength A y mu nu) x rho) = 0 := by
+    (covariantDerivative bracket A
+      (fun y => fieldStrength bracket A y nu rho) x mu) +
+    (covariantDerivative bracket A
+      (fun y => fieldStrength bracket A y rho mu) x nu) +
+    (covariantDerivative bracket A
+      (fun y => fieldStrength bracket A y mu nu) x rho) = 0 := by
   sorry
 
 end PhysProof

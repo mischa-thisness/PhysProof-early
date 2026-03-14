@@ -62,14 +62,19 @@ noncomputable def electromagneticTensor (A : ElectromagneticPotential) :
     fderiv ℝ (fun y => A.toFun y ν) x (Pi.single μ 1) -
     fderiv ℝ (fun y => A.toFun y μ) x (Pi.single ν 1)
 
+/-- The U(1) Lie bracket: commutator on ℝ, which is always zero. -/
+noncomputable def u1Bracket : ℝ → ℝ → ℝ := fun a b => ⁅a, b⁆
+
+theorem u1Bracket_eq_zero (a b : ℝ) : u1Bracket a b = 0 := by
+  simp [u1Bracket, Bracket.bracket]
+  ring
+
 /-- The electromagnetic tensor is the U(1) Yang-Mills field strength. -/
 theorem electromagneticTensor_eq_fieldStrength (A : ElectromagneticPotential) :
-    electromagneticTensor A = fieldStrength A := by
+    electromagneticTensor A = fieldStrength u1Bracket A := by
   ext x mu nu
   simp only [electromagneticTensor, fieldStrength]
-  have h : ⁅A.toFun x mu, A.toFun x nu⁆ = (0 : ℝ) := by
-    change A.toFun x mu * A.toFun x nu - A.toFun x nu * A.toFun x mu = 0; ring
-  rw [h, add_zero]
+  rw [u1Bracket_eq_zero, add_zero]
 
 -- ============================================================
 -- Maxwell action
