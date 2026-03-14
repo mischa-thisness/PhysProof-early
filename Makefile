@@ -68,7 +68,7 @@ for k in ['total','done','ready','blocked','stuck','in_progress']: \
 	@echo ""
 
 end:
-	@bash scripts/session-end-full.sh "$(or $(MSG),session update)"
+	@bash scripts/end-session.sh "$(or $(MSG),session update)"
 
 sorry-list:
 	@python3 scripts/update-sorry.py --list

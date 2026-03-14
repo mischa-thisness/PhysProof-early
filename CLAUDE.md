@@ -71,7 +71,7 @@ Graph shows 55 nodes across 5 phases (35 existing files + 14 planned). Clicking 
 
 - **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)
 - **Deploy**: `make deploy` — uses Cloudflare API via 1Password (NOT `wrangler deploy`)
-- **Session end**: ALWAYS run `make end` (or `bash scripts/session-end-full.sh "msg"`) at end of every session. This is the SINGLE entry point that updates everything: sorry scan → CLAUDE.md → bridge `.claude/sessions/` → JOURNAL/ → git commit/push → dashboard sync (sorry-db + sessions + state). The `/session-end` skill alone only updates `.claude/sessions/` — it does NOT sync the dashboard.
+- **Session end**: ALWAYS run `make end` (or `bash scripts/end-session.sh "msg"`) at end of every session. This is the SINGLE entry point that updates everything: sorry scan → CLAUDE.md → bridge `.claude/sessions/` → JOURNAL/ → git commit/push → dashboard sync (sorry-db + sessions + state) → SourceHut sync. The `/session-end` skill alone only updates `.claude/sessions/` — it does NOT sync the dashboard.
 - **Data sync**: `push-dashboard.sh` syncs sorry-db (graph nodes) + session journals (journal list) + build status (status bar). Auto-bridges `.claude/sessions/` → `JOURNAL/` for missing entries. Post-commit hook runs this in background. `emit.sh` pushes live events during sessions.
 - **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration (not raw tokens). Each entry has `sorry_count`, `description`, `strategy`, `kind`.
 - **Session journals**: `push-dashboard.sh` bulk-POSTs all `JOURNAL/session-*.md` with full markdown. Proved count extracted from `## Sorry status changes` section. Sessions in `.claude/sessions/` are auto-bridged to `JOURNAL/` format.
