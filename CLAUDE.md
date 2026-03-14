@@ -728,21 +728,21 @@ Append generalizable insights here after each session. This section is hand-main
 - Session journals: always create `JOURNAL/session-NNN.md` (dashboard reads from there), `push-dashboard.sh` auto-bridges `.claude/sessions/` if missing
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-13T21:18:42-06:00 -->
+<!-- Last updated: 2026-03-14T10:56:01-06:00 -->
 
 ## Current Project State
 
 ### Build
 warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:159:8: declaration uses `sorry`
+✔ [8166/8167] Built PhysProof (24s)
 Build completed successfully (8167 jobs).
 
 ### Sorry Stats
-- Open: 184
+- Open: 183
 - Done: 0
-- Ready: 184
+- Ready: 183
 - Blocked: 0
 - Stuck: 0
 
@@ -757,7 +757,9 @@ Build completed successfully (8167 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       9 sessions
+       10 sessions
 
 ### Next Priority
-(check latest journal)
+1. Continue spectral proofs: `spectrum_eq_union`, `resolvent_identity`, `resolventSet_isOpen`
+2. Knock out more mechanical sorrys: Representations.lean trivial rep (2), submodule membership (6)
+3. Start investigating `adjoint_dense` (D(T*) dense when T closable) — gates the adjoint construction

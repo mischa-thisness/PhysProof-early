@@ -98,23 +98,29 @@ $LESSONS
 ## Goal
 [What sorry you targeted]
 
-## What I tried
-[Approaches attempted, in order]
+## What I proved
+[Theorems completed with strategy summaries]
+
+## What I advanced but didn't complete
+[Work-in-progress: partial proofs, blockers, proof sketches left as sorry]
+
+## Files modified
+[List of files changed with brief description]
+
+## Sorry status changes
+[Which sorrys changed status: open→done, open→stuck, new→open, etc.]
 
 ## What worked / what didn't
-[Key technical details]
+[Approaches that succeeded vs failed — technical details future sessions need]
 
 ## What I learned
 [Generalizable insights about Lean4, Mathlib, or physics formalization]
 
-## Files modified
-[List of files changed]
-
-## Sorry status changes
-[Which sorrys changed status: open→done, open→stuck, etc.]
-
 ## Next session should
-[Concrete next steps]
+[Concrete next steps with specific proof strategies]
+
+## Feedback / changes to CLAUDE.md
+[New lessons, gotchas, or corrections to add to CLAUDE.md accumulated lessons]
 \`\`\`
 
    c. Update \`.sorry-db\`: change status/attempts/notes for any sorry you touched:
@@ -134,18 +140,30 @@ if [ ! -f "$SESSION_FILE" ]; then
 
 ## What I proved
 
-## What I built
-
-## What I learned
+## What I advanced but didn't complete
 
 ## Files modified
 
 ## Sorry status changes
 
+## What worked / what didn't
+
+## What I learned
+
 ## Next session should
+
+## Feedback / changes to CLAUDE.md
 JOURNAL
     echo "→ Created journal skeleton: $SESSION_FILE"
 fi
+
+# 9. Sync dashboard (sorry-db, sessions, build status)
+echo "→ Syncing dashboard..."
+SKIP_BUILD=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
+
+# 10. Emit session_start event to dashboard
+echo "→ Emitting session_start to dashboard..."
+bash scripts/emit.sh session_start "$SESSION_ID" "Starting session $SESSION_ID" 2>/dev/null || true
 
 echo ""
 echo "  Build:    $([ "$ERRORS" -eq 0 ] && echo "✅ Clean" || echo "❌ $ERRORS errors")"
@@ -158,5 +176,6 @@ echo "═══ Start Claude Code with: ═══"
 echo ""
 echo "  Read .session-briefing.md and CLAUDE.md."
 echo "  Pick the highest-impact ready sorry and work on it."
+echo "  Emit progress: ./scripts/emit.sh <type> <target> <message>"
 echo "  When done, fill in $SESSION_FILE."
 echo ""

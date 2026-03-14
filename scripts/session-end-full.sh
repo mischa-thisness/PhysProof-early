@@ -59,6 +59,13 @@ for f in journal_files:
 
 claude_sessions = sorted(glob.glob('.claude/sessions/2026-*.md'))
 bridged = 0
+
+def extract_section(content, heading):
+    \"\"\"Extract content under a ## heading, stopping at next ## or end.\"\"\"
+    pattern = r'^## ' + re.escape(heading) + r'\s*\n(.+?)(?=\n## |\Z)'
+    m = re.search(pattern, content, re.MULTILINE | re.DOTALL)
+    return m.group(1).strip() if m else ''
+
 for path in claude_sessions:
     with open(path) as f:
         content = f.read()
@@ -69,14 +76,43 @@ for path in claude_sessions:
     if sid in existing_ids: continue
     journal_path = f'JOURNAL/session-{sid:03d}.md'
     if not os.path.exists(journal_path):
-        goal_m = re.search(r'^## Goals?\s*\n(.+?)(?=\n##|\Z)', content, re.MULTILINE | re.DOTALL)
-        goal = goal_m.group(1).strip().split('\n')[0] if goal_m else f'Session {sid}'
         date_m = re.search(r'(\d{4}-\d{2}-\d{2})', os.path.basename(path))
         date = date_m.group(1) if date_m else ''
+
+        # Extract all sections from .claude/sessions/ format
+        goal = extract_section(content, 'Goal') or extract_section(content, 'Goals')
+        if not goal: goal = f'Session {sid}'
+        else: goal = goal.split('\n')[0]
+
+        progress = extract_section(content, 'Progress')
+        files = extract_section(content, 'Files modified') or extract_section(content, 'Files changed')
+        advanced = extract_section(content, 'What I advanced') or extract_section(content, 'In progress')
+        worked = extract_section(content, 'What worked')
+        learned = extract_section(content, 'What I learned') or extract_section(content, 'Lessons')
+        sorry = extract_section(content, 'Sorry status')
+        next_s = extract_section(content, 'Next session')
+        feedback = extract_section(content, 'Feedback') or extract_section(content, 'Changes to CLAUDE')
+
         with open(journal_path, 'w') as out:
-            out.write(f'# Session {sid:03d} — {date}\n\n## Goal\n{goal}\n\n## Session Log\n\n')
-            progress_m = re.search(r'^## Progress\s*\n(.+?)(?=\n## Session End|\Z)', content, re.MULTILINE | re.DOTALL)
-            if progress_m: out.write(progress_m.group(1).strip() + '\n')
+            out.write(f'# Session {sid:03d} — {date}\n\n')
+            out.write(f'## Goal\n{goal}\n\n')
+            out.write(f'## What I proved\n')
+            if progress: out.write(f'{progress}\n\n')
+            else: out.write('\n')
+            if advanced:
+                out.write(f'## What I advanced but didn\'t complete\n{advanced}\n\n')
+            if files:
+                out.write(f'## Files modified\n{files}\n\n')
+            if sorry:
+                out.write(f'## Sorry status changes\n{sorry}\n\n')
+            if worked:
+                out.write(f'## What worked / what didn\'t\n{worked}\n\n')
+            if learned:
+                out.write(f'## What I learned\n{learned}\n\n')
+            if next_s:
+                out.write(f'## Next session should\n{next_s}\n\n')
+            if feedback:
+                out.write(f'## Feedback / changes to CLAUDE.md\n{feedback}\n\n')
         print(f'  Bridged session {sid:03d}')
         bridged += 1
 if bridged == 0: print('  All sessions already in JOURNAL/')
