@@ -1425,9 +1425,27 @@ function inlineMd(s) {
   s = s.replace(/\\*([^*]+)\\*/g, "<em>$1</em>");
   s = s.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '<a href="$2" style="color:var(--amber);text-decoration:underline" target="_blank">$1</a>');
   // Make .lean file paths clickable — opens the file viewer modal
+  // Build lookup from bare filename → full path using NODES data
+  if (!inlineMd._fileMap) {
+    inlineMd._fileMap = {};
+    NODES.forEach(function(n) {
+      if (n.file) {
+        var basename = n.file.split('/').pop();
+        inlineMd._fileMap[basename] = 'PhysProof/' + n.file;
+      }
+    });
+  }
   var leanPathRe = new RegExp('((?:PhysProof)?' + '[A-Z][A-Za-z0-9]*(?:[/\\\\\\\\][A-Za-z0-9]+)*\\\\.lean)', 'g');
   s = s.replace(leanPathRe, function(m) {
-    var p = m.indexOf('PhysProof') === 0 ? m : 'PhysProof' + '/' + m;
+    var p;
+    if (m.indexOf('PhysProof') === 0) {
+      p = m;
+    } else if (m.indexOf('/') === -1 && inlineMd._fileMap[m]) {
+      // Bare filename like "Semigroup.lean" — resolve via node lookup
+      p = inlineMd._fileMap[m];
+    } else {
+      p = 'PhysProof/' + m;
+    }
     return '<a href="#" onclick="openLeanFile(\\'' + p + '\\');return false" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + m + '</a>';
   });
   return s;
