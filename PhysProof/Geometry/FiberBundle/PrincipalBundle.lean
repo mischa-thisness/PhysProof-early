@@ -96,11 +96,15 @@ theorem fiber_nonempty (x : M) : (PB.proj ⁻¹' {x}).Nonempty := by
     A torsor has a unique g in G connecting any two points. -/
 theorem fiber_is_torsor (p q : P) (hpq : PB.proj p = PB.proj q) :
     ∃! g : G, g • p = q := by
-  sorry
-  -- SORRY STATUS: Combines action_free and action_transitive.
-  -- DIFFICULTY: Easy -- uniqueness from freeness, existence from transitivity.
-  -- STRATEGY: Use action_transitive for existence; if g1 . p = g2 . p = q,
-  --           then (g2^{-1} * g1) . p = p, so g2^{-1} * g1 = 1 by action_free.
+  obtain ⟨g, hg⟩ := PB.action_transitive p q hpq
+  exact ⟨g, hg, fun g' hg' => by
+    have h1 : (g⁻¹ * g') • p = p := by
+      rw [mul_smul, hg']
+      rw [← hg, ← mul_smul, inv_mul_cancel, one_smul]
+    have h2 := PB.action_free p _ h1
+    calc g' = g * (g⁻¹ * g') := by group
+    _ = g * 1 := by rw [h2]
+    _ = g := by group⟩
 
 /-- The stabilizer of any point is trivial (immediate from freeness).
     This is a direct consequence of the freeness axiom `action_free`. -/

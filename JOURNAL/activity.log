@@ -94,3 +94,6 @@
 [14:02:35] proved | matrix_group_complete | 4 more sorrys: SU(n) inv unitary + inv_mul_cancel, SO(n) mul/inv transpose + inv_mul_cancel. Key: mul_eq_one_comm + conjTranspose_conjTranspose/transpose_transpose
 [14:05:17] attempt | resolventSet_isOpen_inner | Filling in the Neumann series resolvent construction
 [14:07:11] strategy | resolventSet_isOpen | Proof skeleton fully structured with Neumann series. R_w = (1-S)^{-1} R₀ constructed. 4 targeted sorry tokens remain (algebra verification).
+[14:09:44] session_end | 013 | session 013: 9 MatrixLieGroup sorrys eliminated, structured adjoint_dense + resolventSet_isOpen proofs
+[14:11:34] session_start | 014 | Session 014 started.
+[14:12:34] attempt | parallel_blitz | Session 014: 4 parallel tracks — resolventSet_isOpen algebra, SU2 generators, HilbertSpaceQM sorrys, more MatrixLieGroup

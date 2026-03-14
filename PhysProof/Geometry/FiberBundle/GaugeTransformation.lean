@@ -37,7 +37,7 @@ variable {PB : PrincipalBundle G P M}
 def GaugeTransformation.comp'
     (f₁ f₂ : GaugeTransformation PB) : GaugeTransformation PB where
   toFun := f₁.toFun ∘ f₂.toFun
-  continuous_toFun := sorry
+  continuous_toFun := f₁.continuous_toFun.comp f₂.continuous_toFun
   covers_id := by
     intro p; simp [Function.comp, f₁.covers_id, f₂.covers_id]
   equivariant := by

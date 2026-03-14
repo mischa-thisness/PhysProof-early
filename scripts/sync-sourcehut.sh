@@ -10,7 +10,7 @@ set -euo pipefail
 REMOTE="sourcehut"
 REF="refs/sourcehut-sync"
 MAIN="main"
-KEEP_PATTERN='^(PhysProof/.*\.lean$|PhysProof\.lean$|lakefile\.toml$|lean-toolchain$|lake-manifest\.json$|JOURNAL/.*\.md$|README\.md$|CLAUDE\.md$|\.sorry-db$|Makefile$|docs/(phase-audit|linearpmap).*\.md$|\.github/workflows/lean_action_ci\.yml$|SETUP-INSTRUCTIONS\.md$)'
+KEEP_PATTERN='^(PhysProof/.*\.lean$|PhysProof\.lean$|lakefile\.toml$|lean-toolchain$|lake-manifest\.json$|JOURNAL/.*\.md$|README\.md$|CLAUDE\.md$|\.sorry-db$|Makefile$|\.github/workflows/lean_action_ci\.yml$|SETUP-INSTRUCTIONS\.md$)'
 
 # Check remote exists
 if ! git remote get-url "$REMOTE" >/dev/null 2>&1; then

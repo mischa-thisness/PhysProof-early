@@ -1422,6 +1422,12 @@ function inlineMd(s) {
   s = s.replace(/\\*\\*([^*]+)\\*\\*/g, "<strong style=\\"color:#eee\\">$1</strong>");
   s = s.replace(/\\*([^*]+)\\*/g, "<em>$1</em>");
   s = s.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '<a href="$2" style="color:var(--amber);text-decoration:underline" target="_blank">$1</a>');
+  // Make .lean file paths clickable — opens the file viewer modal
+  var leanPathRe = new RegExp('((?:PhysProof)?' + '[A-Z][A-Za-z0-9]*(?:[/\\\\\\\\][A-Za-z0-9]+)*\\\\.lean)', 'g');
+  s = s.replace(leanPathRe, function(m) {
+    var p = m.indexOf('PhysProof') === 0 ? m : 'PhysProof' + '/' + m;
+    return '<a href="#" onclick="openLeanFile(\\'' + p + '\\');return false" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + m + '</a>';
+  });
   return s;
 }
 

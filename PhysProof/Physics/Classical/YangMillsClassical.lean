@@ -95,7 +95,9 @@ theorem fieldStrength_antisymm {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedS
     [LieRing gAlg] [LieAlgebra ℝ gAlg]
     (A : GaugeField gAlg) (x : Fin 4 → ℝ) (mu nu : Fin 4) :
     fieldStrength A x mu nu = -(fieldStrength A x nu mu) := by
-  sorry
+  simp only [fieldStrength]
+  rw [LieRing.lie_comm]
+  ring
 
 -- ============================================================
 -- Yang-Mills action

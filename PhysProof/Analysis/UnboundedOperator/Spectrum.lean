@@ -572,29 +572,68 @@ theorem resolventSet_isOpen {T : UnboundedOperator H} :
     obtain ⟨u, hu⟩ := hunit
     -- Construct R_w = (1-S)⁻¹ ∘ R₀ as the bounded resolvent at w
     set R_w := (↑u⁻¹ : H →L[ℂ] H).comp R₀ with hR_w_def
-    -- Key: R_w y = R₀(y + (w-z₀) R_w y), so R_w y ∈ D(T) and (T-w)(preimage) = y
-    -- Surjectivity + injectivity + bounded inverse all follow from this.
+    -- Key: u.val ∘ u⁻¹.val = id (unit property)
+    have hu_inv : ∀ v : H, (↑u : H →L[ℂ] H) ((↑u⁻¹ : H →L[ℂ] H) v) = v := by
+      intro v; show ((↑u : H →L[ℂ] H) * ↑u⁻¹) v = v; simp [u.mul_inv]
+    have hu_inv' : ∀ v : H, (↑u⁻¹ : H →L[ℂ] H) ((↑u : H →L[ℂ] H) v) = v := by
+      intro v; show ((↑u⁻¹ : H →L[ℂ] H) * ↑u) v = v; simp [u.inv_mul]
+    -- u.val = 1 - S
+    have hu_eq : (↑u : H →L[ℂ] H) = 1 - S := hu
+    -- Key: R_w y = R₀(y + (w-z₀)•R_w y), proven from unit property
+    have hR_w_fp : ∀ y : H, R_w y = R₀ (y + (w - z₀) • R_w y) := by
+      intro y
+      have h1 : (↑u : H →L[ℂ] H) (R_w y) = R₀ y := by
+        simp only [hR_w_def, ContinuousLinearMap.comp_apply]; exact hu_inv (R₀ y)
+      rw [hu_eq] at h1
+      simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.one_apply,
+        hS_def, ContinuousLinearMap.smul_apply] at h1
+      -- h1 : R_w y - (w-z₀) • R₀(R_w y) = R₀ y
+      -- Goal: R_w y = R₀(y + (w-z₀)•R_w y) = R₀ y + (w-z₀)•R₀(R_w y)
+      rw [map_add, map_smul]
+      linarith [h1]
+    -- Surjectivity with bounded inverse
+    have hsurj : ∀ y : H, ∃ x₀ : T.domain,
+        T.shiftByScalar w x₀ = y ∧ R_w y = (↑x₀ : H) := by
+      intro y
+      obtain ⟨x₀, hx₀_shift, hR₀_eq⟩ := R₀_spec (y + (w - z₀) • R_w y)
+      have hRx₀ : R_w y = (↑x₀ : H) := (hR_w_fp y).trans hR₀_eq
+      refine ⟨x₀, ?_, hRx₀⟩
+      -- (T-w)x₀ = y: expand and use hRx₀
+      simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at hx₀_shift ⊢
+      -- hx₀_shift : T.toFun x₀ - z₀ • ↑x₀ = y + (w-z₀) • R_w y
+      rw [hRx₀] at hx₀_shift
+      -- Now hx₀_shift : T.toFun x₀ - z₀ • ↑x₀ = y + (w-z₀) • ↑x₀
+      linarith [hx₀_shift]
     constructor
-    · -- Bijective (T-w)
+    · -- Bijective
       constructor
-      · -- Injective: (T-w)(a-b)=0 ⇒ (I-S)(↑(a-b))=0 ⇒ ↑(a-b)=0 since I-S invertible
+      · -- Injective: (T-w)(a-b)=0 ⇒ ... ⇒ (I-S)(↑(a-b))=0 ⇒ ↑(a-b)=0
         intro a b hab
         have hsub : T.shiftByScalar w (a - b) = 0 := by rw [map_sub, hab, sub_self]
-        -- (T-z₀)(a-b) = (w-z₀)•↑(a-b), applying R₀ gives ↑(a-b) = S(↑(a-b))
-        -- (I-S)(↑(a-b)) = 0, invertible ⇒ ↑(a-b) = 0
-        sorry
-      · -- Surjective: use R_w to construct preimage
-        intro y
-        -- Get x₀ with (T-z₀)x₀ = y + (w-z₀) R_w y and R₀(...) = ↑x₀
-        obtain ⟨x₀, hx₀_shift, hR₀_eq⟩ := R₀_spec (y + (w - z₀) • R_w y)
-        refine ⟨x₀, ?_⟩
-        -- (T-w)x₀ = (T-z₀)x₀ - (w-z₀)↑x₀ = y+(w-z₀)R_w y - (w-z₀)↑x₀
-        -- R_w y = ↑x₀ (from fixed point), so this equals y
-        sorry
+        -- Derive (T-z₀)(a-b) = (w-z₀)•↑(a-b)
+        have hrel : T.shiftByScalar z₀ (a - b) = (w - z₀) • (↑(a - b) : H) := by
+          simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at hsub ⊢
+          have : T.toFun (a - b) - w • (↑(a - b) : H) = 0 := hsub
+          have h := sub_eq_zero.mp this
+          rw [h, sub_smul]; ring_nf
+        -- Apply R₀ to both sides
+        obtain ⟨xab, hxab_shift, hxab_R⟩ := R₀_spec (T.shiftByScalar z₀ (a - b))
+        have hxab_eq : xab = a - b := hinj₀ (by rw [hxab_shift])
+        -- ↑(a-b) = R₀((w-z₀)•↑(a-b)) = (w-z₀)•R₀(↑(a-b)) = S(↑(a-b))
+        have hfp : (↑(a - b) : H) = S (↑(a - b) : H) := by
+          conv_lhs => rw [show (↑(a - b) : H) = ↑xab from congr_arg _ hxab_eq.symm]
+          rw [← hxab_R, hrel, hS_def, ContinuousLinearMap.smul_apply, map_smul]
+        -- (1-S)(↑(a-b)) = 0
+        have hzero : (↑u : H →L[ℂ] H) (↑(a - b) : H) = 0 := by
+          rw [hu_eq]; simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.one_apply]
+          rw [hfp]; abel
+        -- u invertible: u(v)=0 ⇒ v = u⁻¹(0) = 0
+        have : (↑(a - b) : H) = 0 := by rw [← hu_inv' (↑(a - b) : H), hzero, map_zero]
+        exact Subtype.ext (Submodule.coe_eq_zero.mp this)
+      · -- Surjective
+        intro y; exact ⟨(hsurj y).choose, (hsurj y).choose_spec.1⟩
     · -- Bounded inverse
-      exact ⟨R_w, fun y => by
-        obtain ⟨x₀, hx₀_shift, hR₀_eq⟩ := R₀_spec (y + (w - z₀) • R_w y)
-        exact ⟨x₀, sorry, sorry⟩⟩
+      exact ⟨R_w, fun y => ⟨(hsurj y).choose, (hsurj y).choose_spec⟩⟩
 
 end UnboundedOperator
 
