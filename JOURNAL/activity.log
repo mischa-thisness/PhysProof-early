@@ -69,3 +69,13 @@
 [20:44:48] attempt | residualSpectrum_empty | Using same orthogonal complement pattern as spectrum_real
 [20:49:30] proved | residualSpectrum_empty | PROVEN — SA operators have empty residual spectrum. Both z.im=0 (eigenvalue argument + pointSpectrum exclusion) and z.im≠0 (reuses range_shiftByScalar_orthogonal_eq_zero) cases handled.
 [20:53:16] session_end | 009 | Proved spectrum_real + residualSpectrum_empty. 2 major sorrys closed. Build clean.
+[13:12:10] session_start | 012 | Target: spectral proofs (spectrum_eq_union, resolvent_identity), mechanical sorrys, adjoint_dense investigation
+[13:13:56] attempt | trivial_rep | Proving map_one' and map_mul' for LieGroupRep.trivial
+[13:17:31] proved | trivial_rep | 3 sorrys eliminated: trivial rep map_one/map_mul (rfl) + Jacobi identity (leibniz_lie)
+[13:17:38] attempt | spectrum_eq_union | Starting proof: spectrum = point ∪ continuous ∪ residual. Set-theoretic case analysis.
+[13:20:22] proved | spectrum_eq_union | Proved spectrum decomposition (point ∪ continuous ∪ residual). 1 narrow sorry remains: bijective→bounded inverse needs closed graph thm
+[13:20:30] attempt | resolvent_identity | Starting first resolvent identity: R(z) - R(w) = (w-z) R(z) R(w)
+[13:32:18] proved | resolvent_identity | First resolvent identity proved! Fixed sign: (w-z)→(z-w) for (T-z)^{-1} convention. Used injectivity + abel.
+[13:32:26] attempt | adjoint_dense | Investigating D(T*) dense when T closable — reading Adjoint.lean
+[13:32:44] strategy | adjoint_dense | Proof plan: y⊥D(T*) → (0,y)∈closure(graph(T)) via graph⊥ characterization → closability gives y=0. Needs ~50-100 lines.
+[13:33:57] build | clean | 179 declarations, 289 sorry tokens. 3 sorrys eliminated this session (trivial rep, Jacobi, spectrum_eq_union, resolvent_identity).

@@ -58,6 +58,7 @@ export default {
           history: history.slice(-100),
           events: events.slice(-200),
           lastSync: await env.PHYSPROOF.get("last-sync"),
+          lastActivity: await env.PHYSPROOF.get("last-activity"),
         }, { headers: corsHeaders });
       }
 
@@ -69,6 +70,7 @@ export default {
         const events = await env.PHYSPROOF.get("events", "json") || [];
         events.push(event);
         await env.PHYSPROOF.put("events", JSON.stringify(events.slice(-500)));
+        await env.PHYSPROOF.put("last-activity", event.received_at);
         return Response.json({ ok: true }, { headers: corsHeaders });
       }
 
@@ -264,7 +266,7 @@ body {
 .pp-sync { font-size: 9px; color: #666; }
 .srht-link { color: #999; text-decoration: none; transition: color 0.2s; }
 .srht-link:hover { color: var(--amber); }
-.claude-spinner { display: inline-block; width: 1em; text-align: center; font-weight: bold; }
+.claude-spinner { display: inline-block; width: 13px; text-align: center; font-weight: bold; line-height: 13px; vertical-align: middle; }
 .pp-stats { display: flex; gap: 18px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; }
 .pp-stat { display: flex; align-items: baseline; gap: 5px; }
 .pp-stat-value { font-size: 14px; font-weight: 700; }
@@ -1439,11 +1441,16 @@ function renderHeader() {
   var bsColor = 'var(--green)';
   if (appData) {
     var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
+    var activityTime = appData.lastActivity;
+    var latestTime = syncTime;
+    if (activityTime && (!syncTime || new Date(activityTime) > new Date(syncTime))) {
+      latestTime = activityTime;
+    }
     var buildStatus = (appData.state && appData.state.build_status) || 'unknown';
-    if (syncTime) {
+    if (latestTime) {
       bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
-      isRecent = (Date.now() - new Date(syncTime).getTime()) < 600000;
-      syncHtml = 'Last synced ' + relTime(syncTime) + ' | build: ' + esc(buildStatus)
+      isRecent = (Date.now() - new Date(latestTime).getTime()) < 600000;
+      syncHtml = 'Last activity ' + relTime(latestTime) + ' | build: ' + esc(buildStatus)
         + ' | <a href=https://git.sr.ht/~thisness-us/PhysProof-alpha target=_blank class=srht-link><svg width=10 height=10 viewBox="0 0 16 16" style="vertical-align:middle;margin-right:3px"><circle cx=8 cy=8 r=7 fill=none stroke=currentColor stroke-width=2></circle></svg>sr.ht</a>';
     } else {
       syncHtml = '&#9675; no sync yet';

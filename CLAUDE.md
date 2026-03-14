@@ -728,21 +728,21 @@ Append generalizable insights here after each session. This section is hand-main
 - Session journals: always create `JOURNAL/session-NNN.md` (dashboard reads from there), `push-dashboard.sh` auto-bridges `.claude/sessions/` if missing
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-14T10:56:01-06:00 -->
+<!-- Last updated: 2026-03-14T13:35:02-06:00 -->
 
 ## Current Project State
 
 ### Build
 warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:159:8: declaration uses `sorry`
-✔ [8166/8167] Built PhysProof (24s)
 Build completed successfully (8167 jobs).
 
 ### Sorry Stats
-- Open: 183
-- Done: 0
-- Ready: 183
+- Open: 178
+- Done: 1
+- Ready: 178
 - Blocked: 0
 - Stuck: 0
 

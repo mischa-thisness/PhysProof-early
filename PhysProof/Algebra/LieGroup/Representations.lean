@@ -56,8 +56,8 @@ def trivial (G V : Type*)
     [AddCommGroup V] [Module ℂ V] : LieGroupRep G V where
   ρ := {
     toFun := fun _ => LinearMap.id
-    map_one' := by sorry
-    map_mul' := by sorry
+    map_one' := rfl
+    map_mul' := fun _ _ => rfl
   }
 
 /-- A representation is irreducible if V has no proper G-invariant subspaces. -/
@@ -149,7 +149,8 @@ def adjointAlgRep
     intro X Y
     ext Z
     simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.comp_apply, LinearMap.sub_apply]
-    sorry -- Jacobi identity
+    rw [eq_comm, sub_eq_iff_eq_add]
+    exact leibniz_lie X Y Z
 
 /-!
 ### The fundamental (standard) representation

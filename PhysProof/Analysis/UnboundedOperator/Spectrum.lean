@@ -106,11 +106,52 @@ def residualSpectrum (T : UnboundedOperator H) : Set ℂ :=
 and residual spectrum. -/
 theorem spectrum_eq_union :
     T.spectrum = T.pointSpectrum ∪ T.continuousSpectrum ∪ T.residualSpectrum := by
-  sorry
-  -- SORRY STATUS: Set-theoretic decomposition
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Case analysis on whether (T - zI) is injective and whether
-  --   its range is dense. The resolvent set requires bijectivity + bounded inverse.
+  ext z
+  simp only [spectrum, Set.mem_compl_iff, resolventSet, Set.mem_setOf_eq,
+    pointSpectrum, continuousSpectrum, residualSpectrum,
+    Set.mem_union, Set.mem_setOf_eq]
+  constructor
+  · -- Forward: z ∈ spectrum → z in one of the three parts
+    intro hz_not_res
+    -- Case 1: (T-z) is not injective → point spectrum
+    by_cases hinj : Function.Injective (T.shiftByScalar z)
+    · -- Injective. Case on whether range is dense.
+      by_cases hdense : Dense (Set.range (T.shiftByScalar z))
+      · -- Injective + dense range but NOT in resolvent set → not surjective
+        left; right
+        refine ⟨?_, hdense, ?_⟩
+        · -- z ∉ pointSpectrum: injective means no nonzero kernel element
+          intro ⟨x, hxne, hxeq⟩
+          exact hxne (hinj (by rw [hxeq, map_zero]))
+        · -- ¬Surjective: if surjective + injective → bijective → resolvent set
+          -- For a general unbounded operator, bijectivity alone doesn't give
+          -- bounded inverse. For closed operators, the closed graph theorem
+          -- fills this gap. We leave this narrow case as sorry.
+          intro hsurj
+          exact hz_not_res ⟨⟨hinj, hsurj⟩, sorry⟩
+      · -- Injective + NOT dense range → residual spectrum
+        right
+        exact ⟨fun ⟨x, hxne, hxeq⟩ => hxne (hinj (by rw [hxeq, map_zero])), hdense⟩
+    · -- Not injective → point spectrum
+      left; left
+      rw [Function.Injective] at hinj
+      push_neg at hinj
+      obtain ⟨a, b, hab, hne⟩ := hinj
+      exact ⟨a - b, fun h => hne (sub_eq_zero.mp h), by rw [map_sub, hab, sub_self]⟩
+  · -- Reverse: z in one of three parts → z ∈ spectrum
+    intro hz
+    rcases hz with (⟨x, hxne, hxeq⟩ | ⟨_, _, hnsurj⟩) | ⟨hnpt, hndense⟩
+    · -- Point spectrum: (T-z) not injective → not bijective
+      intro ⟨⟨hinj, _⟩, _⟩
+      exact hxne (hinj (by rw [hxeq, map_zero]))
+    · -- Continuous spectrum: not surjective → not bijective
+      intro ⟨⟨_, hsurj⟩, _⟩
+      exact hnsurj hsurj
+    · -- Residual spectrum: not dense range. If surjective, range = H which is dense.
+      intro ⟨⟨_, hsurj⟩, _⟩
+      apply hndense
+      rw [dense_iff_closure_eq]
+      rw [Set.range_eq_univ.mpr hsurj, closure_univ]
 
 /-- For a symmetric operator, ⟨Tx, ↑x⟩ is real: conj(⟨Tx, ↑x⟩) = ⟨Tx, ↑x⟩. -/
 theorem IsSymmetric.inner_apply_self_conj {T : UnboundedOperator H}
@@ -374,21 +415,51 @@ theorem spectrum_real {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) :
 
 /-- **First resolvent identity.**
 
-For z, w ∈ ρ(T):
-  R(z, T) - R(w, T) = (w - z) R(z, T) R(w, T)
+For z, w ∈ ρ(T) with R(z) = (T - z)⁻¹:
+  R(z) - R(w) = (z - w) · R(z) ∘ R(w)
+
+Note: the sign convention follows from R = (T - z)⁻¹. With the alternate
+convention R = (z - T)⁻¹, the factor would be (w - z).
 
 This algebraic identity is fundamental for studying the analytic
 dependence of the resolvent on the spectral parameter. -/
 theorem resolvent_identity {T : UnboundedOperator H}
     {z w : ℂ} (hz : z ∈ T.resolventSet) (hw : w ∈ T.resolventSet) :
     (T.resolvent z hz : H →L[ℂ] H) - T.resolvent w hw =
-      (w - z) • (T.resolvent z hz).comp (T.resolvent w hw) := by
-  sorry
-  -- SORRY STATUS: Standard algebraic identity
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Direct computation. Apply both sides to arbitrary y ∈ H,
-  --   use the definition R(z)(T - z)x = x and (T - z)R(z)y = y.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VI.5
+      (z - w) • (T.resolvent z hz).comp (T.resolvent w hw) := by
+  ext y
+  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.comp_apply]
+  -- resolvent unfolds to choose
+  show hz.2.choose y - hw.2.choose y =
+    (z - w) • hz.2.choose (hw.2.choose y)
+  -- Extract resolvent preimages via choose_spec
+  obtain ⟨xz, hxz_eq, hRz⟩ := hz.2.choose_spec y
+  obtain ⟨xw, hxw_eq, hRw⟩ := hw.2.choose_spec y
+  obtain ⟨xzw, hxzw_eq, hRzw⟩ := hz.2.choose_spec (hw.2.choose y)
+  rw [hRzw, hRz, hRw]
+  -- Goal: ↑xz - ↑xw = (z - w) • ↑xzw
+  -- Proof: show (T-z) applied to both sides gives the same result,
+  -- then use injectivity of (T-z).
+  have hinj := hz.1.1
+  -- Compute (T-z)(xw) by relating the two shift operators
+  have shift_rel : T.shiftByScalar z xw = y + (w - z) • (↑xw : H) := by
+    have h := hxw_eq  -- (T.shiftByScalar w) xw = y
+    simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at h ⊢
+    -- h : T.toFun xw - w • ↑xw = y
+    -- goal: T.toFun xw - z • ↑xw = y + (w - z) • ↑xw
+    have h2 : T.toFun xw = y + w • (↑xw : H) := sub_eq_iff_eq_add.mp h
+    rw [h2, sub_smul]
+    abel
+  -- Show (T-z) sends the difference to zero, then use injectivity
+  have key : T.shiftByScalar z (xz - xw - (z - w) • xzw) = 0 := by
+    rw [map_sub, map_sub, map_smul, hxz_eq, shift_rel, hxzw_eq, hRw,
+      show w - z = -(z - w) from (neg_sub z w).symm, neg_smul]
+    abel
+  have h0 : xz - xw - (z - w) • xzw = 0 :=
+    hinj (by rw [key, map_zero])
+  have heq : xz - xw = (z - w) • xzw := sub_eq_zero.mp h0
+  exact congr_arg Subtype.val heq
 
 /-- Self-adjoint operators have empty residual spectrum. -/
 theorem residualSpectrum_empty_of_isSelfAdjoint {T : UnboundedOperator H}
