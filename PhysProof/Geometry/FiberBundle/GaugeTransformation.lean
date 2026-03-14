@@ -59,14 +59,32 @@ noncomputable def GaugeTransformation.inv'
   covers_id := by sorry
   equivariant := by sorry
 
+/-- Extensionality for gauge transformations: two gauge transformations
+    with the same underlying function are equal. -/
+theorem GaugeTransformation.ext' (f₁ f₂ : GaugeTransformation PB)
+    (h : f₁.toFun = f₂.toFun) : f₁ = f₂ := by
+  cases f₁; cases f₂; simp only [GaugeTransformation.mk.injEq] at h ⊢; exact h
+
 /-- Gauge transformations form a group. -/
 noncomputable instance : Group (GaugeTransformation PB) where
   one := GaugeTransformation.one'
   mul f₁ f₂ := f₁.comp' f₂
   inv := GaugeTransformation.inv'
-  mul_assoc := by sorry
-  one_mul := by sorry
-  mul_one := by sorry
+  mul_assoc := by
+    intro f₁ f₂ f₃
+    apply GaugeTransformation.ext'
+    change (f₁.toFun ∘ f₂.toFun) ∘ f₃.toFun = f₁.toFun ∘ (f₂.toFun ∘ f₃.toFun)
+    exact Function.comp_assoc f₁.toFun f₂.toFun f₃.toFun
+  one_mul := by
+    intro f
+    apply GaugeTransformation.ext'
+    change _root_.id ∘ f.toFun = f.toFun
+    exact Function.id_comp f.toFun
+  mul_one := by
+    intro f
+    apply GaugeTransformation.ext'
+    change f.toFun ∘ _root_.id = f.toFun
+    exact Function.comp_id f.toFun
   inv_mul_cancel := by sorry
 
 /-!

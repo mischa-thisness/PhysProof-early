@@ -728,21 +728,21 @@ Append generalizable insights here after each session. This section is hand-main
 - Session journals: always create `JOURNAL/session-NNN.md` (dashboard reads from there), `push-dashboard.sh` auto-bridges `.claude/sessions/` if missing
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-14T14:09:34-06:00 -->
+<!-- Last updated: 2026-03-14T14:43:38-06:00 -->
 
 ## Current Project State
 
 ### Build
 warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:159:8: declaration uses `sorry`
+✔ [8166/8167] Built PhysProof (29s)
 Build completed successfully (8167 jobs).
 
 ### Sorry Stats
-- Open: 178
-- Done: 1
-- Ready: 178
+- Open: 171
+- Done: 2
+- Ready: 171
 - Blocked: 0
 - Stuck: 0
 
@@ -757,10 +757,9 @@ Build completed successfully (8167 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       12 sessions
+       13 sessions
 
 ### Next Priority
-1. Fill resolventSet_isOpen algebra sorrys
-2. Fill adjoint_dense WithLp plumbing
-3. SU2 generators T₁/T₂/T₃ matrix computations
-4. expectationValue_real (easy inner product argument)
+1. Fill resolventSet_isOpen remaining sorrys
+2. Fill adjoint_dense WithLp 2 plumbing
+3. Start Phase 1.5 (PVM bridge)

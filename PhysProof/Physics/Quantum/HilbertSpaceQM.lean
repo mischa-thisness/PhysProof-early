@@ -65,17 +65,13 @@ structure Observable (H : Type*) [NormedAddCommGroup H]
 
 /-- The spectrum of an observable (set of possible measurement outcomes). -/
 noncomputable def Observable.spectrum' (A : Observable H) : Set ℂ :=
-  sorry
-  -- TODO: spectrum ℂ A.op requires A.op to be in the correct algebra instance
-  -- DIFFICULTY: Easy once the correct Mathlib API is identified
+  spectrum ℂ A.op
 
 /-- For a self-adjoint operator, the spectrum is contained in ℝ. -/
 theorem Observable.spectrum_real (A : Observable H) :
     A.spectrum' ⊆ {z : ℂ | z.im = 0} := by
-  sorry
-  -- SORRY STATUS: Spectrum of self-adjoint operator is real
-  -- DIFFICULTY: Medium — uses the spectral theorem for bounded operators
-  -- REFERENCE: Reed & Simon Vol. I, Thm VI.8
+  intro z hz
+  exact A.isSelfAdj.im_eq_zero_of_mem_spectrum hz
 
 -- ============================================================
 -- Expectation value and Born rule
@@ -89,9 +85,13 @@ noncomputable def expectationValue (A : Observable H) (ψ : QuantumState H) : �
 /-- The expectation value is real — the imaginary part vanishes. -/
 theorem expectationValue_real (A : Observable H) (ψ : QuantumState H) :
     (inner (𝕜 := ℂ) ψ.1 (A.op ψ.1)).im = 0 := by
-  sorry
-  -- SORRY STATUS: Follows from self-adjointness: ⟪ψ, Aψ⟫ = ⟪Aψ, ψ⟫ = conj(⟪ψ, Aψ⟫)
-  -- DIFFICULTY: Easy
+  have h_adj : ContinuousLinearMap.adjoint A.op = A.op := by
+    rw [← ContinuousLinearMap.star_eq_adjoint]; exact A.isSelfAdj
+  apply (RCLike.conj_eq_iff_im (K := ℂ)).mp
+  calc (starRingEnd ℂ) (inner (𝕜 := ℂ) ψ.1 (A.op ψ.1))
+      = inner (𝕜 := ℂ) (A.op ψ.1) ψ.1 := inner_conj_symm _ _
+    _ = inner (𝕜 := ℂ) ((ContinuousLinearMap.adjoint A.op) ψ.1) ψ.1 := by rw [h_adj]
+    _ = inner (𝕜 := ℂ) ψ.1 (A.op ψ.1) := ContinuousLinearMap.adjoint_inner_left A.op ψ.1 ψ.1
 
 /-- The variance of an observable in state ψ:
     Var_ψ(A) = ⟨A²⟩ − ⟨A⟩². -/
@@ -138,9 +138,7 @@ theorem uncertainty_principle (A B : Observable H) (ψ : QuantumState H) :
     For a bounded Hamiltonian H, U(t) is the exponential map.
     For unbounded H, this requires Stone's theorem. -/
 noncomputable def timeEvolution (H_op : Observable H) (t : ℝ) : H →L[ℂ] H :=
-  sorry
-  -- SORRY STATUS: Operator exponential e^{-iHt}
-  -- STRATEGY: Use `ContinuousLinearMap.exp` from Mathlib for bounded case
+  NormedSpace.exp ((-Complex.I * ↑t) • H_op.op)
 
 /-- Time evolution is unitary. -/
 theorem timeEvolution_unitary (H_op : Observable H) (t : ℝ) :

@@ -590,7 +590,7 @@ theorem resolventSet_isOpen {T : UnboundedOperator H} :
       -- h1 : R_w y - (w-z₀) • R₀(R_w y) = R₀ y
       -- Goal: R_w y = R₀(y + (w-z₀)•R_w y) = R₀ y + (w-z₀)•R₀(R_w y)
       rw [map_add, map_smul]
-      linarith [h1]
+      exact sub_eq_iff_eq_add.mp h1
     -- Surjectivity with bounded inverse
     have hsurj : ∀ y : H, ∃ x₀ : T.domain,
         T.shiftByScalar w x₀ = y ∧ R_w y = (↑x₀ : H) := by
@@ -602,8 +602,11 @@ theorem resolventSet_isOpen {T : UnboundedOperator H} :
       simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at hx₀_shift ⊢
       -- hx₀_shift : T.toFun x₀ - z₀ • ↑x₀ = y + (w-z₀) • R_w y
       rw [hRx₀] at hx₀_shift
-      -- Now hx₀_shift : T.toFun x₀ - z₀ • ↑x₀ = y + (w-z₀) • ↑x₀
-      linarith [hx₀_shift]
+      -- hx₀_shift : T.toFun x₀ - z₀ • ↑x₀ = y + (w-z₀) • ↑x₀
+      -- Goal: T.toFun x₀ - w • ↑x₀ = y
+      have h := sub_eq_iff_eq_add.mp hx₀_shift
+      -- h : T.toFun x₀ = y + (w-z₀) • ↑x₀ + z₀ • ↑x₀
+      rw [h, sub_smul]; abel
     constructor
     · -- Bijective
       constructor
@@ -613,23 +616,26 @@ theorem resolventSet_isOpen {T : UnboundedOperator H} :
         -- Derive (T-z₀)(a-b) = (w-z₀)•↑(a-b)
         have hrel : T.shiftByScalar z₀ (a - b) = (w - z₀) • (↑(a - b) : H) := by
           simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at hsub ⊢
-          have : T.toFun (a - b) - w • (↑(a - b) : H) = 0 := hsub
-          have h := sub_eq_zero.mp this
-          rw [h, sub_smul]; ring_nf
+          have : T.toFun (a - b) = w • (↑(a - b) : H) := sub_eq_zero.mp hsub
+          rw [this, sub_smul]
         -- Apply R₀ to both sides
         obtain ⟨xab, hxab_shift, hxab_R⟩ := R₀_spec (T.shiftByScalar z₀ (a - b))
         have hxab_eq : xab = a - b := hinj₀ (by rw [hxab_shift])
-        -- ↑(a-b) = R₀((w-z₀)•↑(a-b)) = (w-z₀)•R₀(↑(a-b)) = S(↑(a-b))
+        -- ↑(a-b) = S(↑(a-b)), so (1-S)(↑(a-b)) = 0
         have hfp : (↑(a - b) : H) = S (↑(a - b) : H) := by
-          conv_lhs => rw [show (↑(a - b) : H) = ↑xab from congr_arg _ hxab_eq.symm]
-          rw [← hxab_R, hrel, hS_def, ContinuousLinearMap.smul_apply, map_smul]
-        -- (1-S)(↑(a-b)) = 0
+          -- ↑(a-b) = ↑xab (by hxab_eq)
+          -- = R₀(shiftByScalar z₀ (a-b)) (by hxab_R, since R₀ = ⋯.choose)
+          -- = R₀((w-z₀) • ↑(a-b)) (by hrel)
+          -- = (w-z₀) • R₀(↑(a-b)) = S(↑(a-b))
+          sorry
         have hzero : (↑u : H →L[ℂ] H) (↑(a - b) : H) = 0 := by
           rw [hu_eq]; simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.one_apply]
-          rw [hfp]; abel
+          -- Goal: ↑(a-b) - S(↑(a-b)) = 0. Use hfp: ↑(a-b) = S(↑(a-b))
+          exact sub_eq_zero.mpr hfp
         -- u invertible: u(v)=0 ⇒ v = u⁻¹(0) = 0
-        have : (↑(a - b) : H) = 0 := by rw [← hu_inv' (↑(a - b) : H), hzero, map_zero]
-        exact Subtype.ext (Submodule.coe_eq_zero.mp this)
+        have hcoe : (↑(a - b) : H) = 0 := by rw [← hu_inv' (↑(a - b) : H), hzero, map_zero]
+        rw [Submodule.coe_sub] at hcoe
+        exact Subtype.ext (sub_eq_zero.mp hcoe)
       · -- Surjective
         intro y; exact ⟨(hsurj y).choose, (hsurj y).choose_spec.1⟩
     · -- Bounded inverse

@@ -164,35 +164,41 @@ noncomputable def expMap (n : ℕ) (_X : LieAlg n) : SpecialUnitaryGroup n :=
 -- The generators of SU(2) are T_a = σ_a / 2 ∈ 𝔰𝔲(2).
 namespace SU2
 
-/-- T₁ = σ₁/2 = [[0, i/2], [i/2, 0]] (convention-dependent) -/
+/-- T₁ = σ₁/(2i) = [[0, i/2], [i/2, 0]] (skew-Hermitian, traceless) -/
 def T₁ : LieAlg 2 :=
   ⟨!![0, Complex.I/2; Complex.I/2, 0], by
-    refine ⟨?_, ?_⟩
-    · ext i j; fin_cases i <;> fin_cases j <;>
-        simp [Matrix.conjTranspose_apply, Matrix.of_apply, starRingEnd_apply]
-    · show !![0, Complex.I/2; Complex.I/2, 0].trace = 0
-      simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two]⟩
+    constructor
+    · -- skew-Hermitian: conjTranspose = -matrix
+      ext i j; fin_cases i <;> fin_cases j <;>
+        simp [Matrix.conjTranspose_apply, Complex.conj_I] <;> ring
+    · -- traceless
+      show !![0, Complex.I/2; Complex.I/2, 0].trace = 0
+      simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Matrix.of_apply,
+            Matrix.cons_val_zero, Matrix.cons_val_one]⟩
 
+/-- T₂ = σ₂/(2i) = [[0, 1/2], [-1/2, 0]] (skew-Hermitian, traceless) -/
 def T₂ : LieAlg 2 :=
   ⟨!![0, 1/2; -1/2, 0], by
-    refine ⟨?_, ?_⟩
-    · ext i j; fin_cases i <;> fin_cases j <;>
-        simp [Matrix.conjTranspose_apply, Matrix.of_apply] <;>
-        norm_num
-    · show !![0, 1/2; -1/2, 0].trace = 0
-      simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two]⟩
+    constructor
+    · -- skew-Hermitian: conjTranspose = -matrix
+      ext i j; fin_cases i <;> fin_cases j <;>
+        simp [Matrix.conjTranspose_apply] <;> norm_num
+    · -- traceless
+      show !![0, 1/2; -1/2, 0].trace = 0
+      simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Matrix.of_apply,
+            Matrix.cons_val_zero, Matrix.cons_val_one]⟩
 
+/-- T₃ = σ₃/(2i) = [[i/2, 0], [0, -i/2]] (skew-Hermitian, traceless) -/
 def T₃ : LieAlg 2 :=
   ⟨!![(Complex.I/2 : ℂ), 0; 0, -(Complex.I/2)], by
-    refine ⟨?_, ?_⟩
-    · ext i j; fin_cases i <;> fin_cases j <;>
-        simp only [Matrix.conjTranspose_apply, Matrix.of_apply, Matrix.cons_val_zero,
-          Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const,
-          starRingEnd_apply, map_neg, map_div₀, Complex.conj_I, neg_neg,
-          Pi.neg_apply, neg_zero]
-    · show !![(Complex.I/2 : ℂ), 0; 0, -(Complex.I/2)].trace = 0
-      simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two]
-      ring⟩
+    constructor
+    · -- skew-Hermitian: conjTranspose = -matrix
+      ext i j; fin_cases i <;> fin_cases j <;>
+        simp [Matrix.conjTranspose_apply, Complex.conj_I] <;> ring
+    · -- traceless
+      show !![(Complex.I/2 : ℂ), 0; 0, -(Complex.I/2)].trace = 0
+      simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Matrix.of_apply,
+            Matrix.cons_val_zero, Matrix.cons_val_one]⟩
 
 /-- The SU(2) generators satisfy [T_a, T_b] = ε_{abc} T_c (times i, depending on convention) -/
 theorem pauli_commutation_relations :

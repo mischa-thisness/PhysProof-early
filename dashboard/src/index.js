@@ -1703,24 +1703,38 @@ function renderStats() {
   // Velocity: average proofs per session
   var velocity = sessionCount > 0 ? (provenCount / sessionCount).toFixed(1) : '0';
 
-  // Current session activity: find the most recent non-session_end event
+  // Current session activity: collect all active work from current session
   var currentActivity = '';
   var events = appData.events || [];
+  // Walk backwards to find current session events
+  var sessionEvents = [];
   for (var ei = events.length - 1; ei >= 0; ei--) {
-    var ev = events[ei];
-    if (ev.type === 'session_end') break; // no active session
-    if (ev.type === 'attempt' || ev.type === 'strategy' || ev.type === 'code' || ev.type === 'proved' || ev.type === 'stuck' || ev.type === 'error') {
-      var evTarget = ev.target || '';
-      if (ev.type === 'proved') {
-        currentActivity = '<span style="color:var(--green)">\u2713</span> Proved <span style="color:var(--amber)">' + esc(evTarget) + '</span>';
-      } else if (ev.type === 'stuck') {
-        currentActivity = '<span style="color:var(--red)">\u2717</span> Stuck on <span style="color:var(--amber)">' + esc(evTarget) + '</span>';
-      } else if (ev.type === 'error') {
-        currentActivity = '<span style="color:var(--red)">\u26a0</span> Error in <span style="color:var(--amber)">' + esc(evTarget) + '</span>';
-      } else {
-        currentActivity = 'Proving <span style="color:var(--amber)">' + esc(evTarget) + '</span>';
-      }
-      break;
+    if (events[ei].type === 'session_end') break;
+    sessionEvents.unshift(events[ei]);
+  }
+  // Find the most recent event per target (dedup) and the latest overall message
+  var latestByTarget = {};
+  var latestEvent = null;
+  for (var sei = 0; sei < sessionEvents.length; sei++) {
+    var sev = sessionEvents[sei];
+    if (sev.type === 'attempt' || sev.type === 'strategy' || sev.type === 'code' || sev.type === 'proved' || sev.type === 'stuck' || sev.type === 'error') {
+      if (sev.target) latestByTarget[sev.target] = sev;
+      latestEvent = sev;
+    }
+  }
+  if (latestEvent) {
+    // Use the message if descriptive, otherwise fall back to target
+    var desc = (latestEvent.message && latestEvent.message.length > 10) ? esc(latestEvent.message) : esc(latestEvent.target || '');
+    var activeTargets = Object.keys(latestByTarget);
+    var targetCount = activeTargets.length;
+    if (latestEvent.type === 'proved') {
+      currentActivity = '<span style="color:var(--green)">\u2713</span> ' + desc;
+    } else if (latestEvent.type === 'stuck') {
+      currentActivity = '<span style="color:var(--red)">\u2717</span> ' + desc;
+    } else if (latestEvent.type === 'error') {
+      currentActivity = '<span style="color:var(--red)">\u26a0</span> ' + desc;
+    } else {
+      currentActivity = desc;
     }
   }
 
@@ -2049,36 +2063,53 @@ function renderGraph() {
   // Phase labels on top of edges
   svg += phaseLabelsHtml;
 
-  // Detect active node from live events — find most recent proof-activity event
-  // that occurred after the last session_end (i.e. during the current session)
-  var activeNodeFile = null;
-  var activeEventType = null;
+  // Detect ALL active nodes from current session events
+  // Collects every target being worked on and maps each to a graph node file
+  var activeFiles = {};  // file -> event type
   var evts = appData ? (appData.events || []) : [];
+  var allSorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+
+  // Helper: resolve a target name to a node file
+  function resolveTargetFile(target) {
+    if (!target) return null;
+    // Match against sorry-db decl_name or name
+    for (var si = 0; si < allSorrys.length; si++) {
+      if (allSorrys[si].decl_name === target || (allSorrys[si].name && allSorrys[si].name.indexOf(target) >= 0)) {
+        return (allSorrys[si].file || '').replace('PhysProof' + '/', '');
+      }
+    }
+    // Fallback: match against node ids/files
+    for (var ni = 0; ni < NODES.length; ni++) {
+      var nid = NODES[ni].id.replace(/_/g, '');
+      var tgt = target.replace(/_/g, '').toLowerCase();
+      if (nid === tgt || (NODES[ni].file && NODES[ni].file.toLowerCase().indexOf(tgt) >= 0)) {
+        return NODES[ni].file;
+      }
+    }
+    return null;
+  }
+
+  // Walk current session events and collect all active targets
   for (var ai = evts.length - 1; ai >= 0; ai--) {
-    var aev = evts[ai];
-    if (aev.type === 'session_end') break;
-    if (aev.target && (aev.type === 'attempt' || aev.type === 'strategy' || aev.type === 'code' || aev.type === 'proved' || aev.type === 'stuck' || aev.type === 'error')) {
-      // Match event target to a sorry-db entry to find the file
-      var sorrys = (appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
-      for (var si = 0; si < sorrys.length; si++) {
-        if (sorrys[si].decl_name === aev.target || (sorrys[si].name && sorrys[si].name.indexOf(aev.target) >= 0)) {
-          activeNodeFile = (sorrys[si].file || '').replace('PhysProof' + '/', '');
-          break;
-        }
+    if (evts[ai].type === 'session_end') break;
+  }
+  var sessionStart = ai + 1;
+  for (var ai2 = sessionStart; ai2 < evts.length; ai2++) {
+    var aev = evts[ai2];
+    if (!(aev.type === 'attempt' || aev.type === 'strategy' || aev.type === 'code' || aev.type === 'proved' || aev.type === 'stuck' || aev.type === 'error')) continue;
+
+    // Try resolving the target directly
+    var file = resolveTargetFile(aev.target);
+    if (file) {
+      activeFiles[file] = aev.type;
+    }
+    // Also scan the message for sorry/decl names (handles batch events like "parallel_blitz")
+    if (aev.message) {
+      var words = aev.message.split(/[\s,;—]+/);
+      for (var wi = 0; wi < words.length; wi++) {
+        var wf = resolveTargetFile(words[wi]);
+        if (wf) activeFiles[wf] = activeFiles[wf] || aev.type;
       }
-      // Fallback: match target against node labels/ids directly
-      if (!activeNodeFile) {
-        for (var ni = 0; ni < NODES.length; ni++) {
-          var nid = NODES[ni].id.replace(/_/g, '');
-          var tgt = aev.target.replace(/_/g, '').toLowerCase();
-          if (nid === tgt || (NODES[ni].file && NODES[ni].file.toLowerCase().indexOf(tgt) >= 0)) {
-            activeNodeFile = NODES[ni].file;
-            break;
-          }
-        }
-      }
-      activeEventType = aev.type;
-      break;
     }
   }
 
@@ -2092,13 +2123,14 @@ function renderGraph() {
     var opacity = !selectedNode ? 1 : (isSelected || isConnected) ? 1 : 0.55;
     var phColor = PHASE_COLORS[n.phase];
 
-    var isActive = activeNodeFile && n.file === activeNodeFile;
+    var isActive = !!activeFiles[n.file];
 
     svg += '<g data-id="'+n.id+'" style="cursor:pointer" opacity="'+opacity+'">';
 
     // Pulsing glow for the node currently being worked on
     if (isActive) {
-      var glowColor = activeEventType === 'proved' ? '#1D9E75' : activeEventType === 'stuck' || activeEventType === 'error' ? '#E24B4A' : '#BA7517';
+      var aft = activeFiles[n.file];
+      var glowColor = aft === 'proved' ? '#1D9E75' : aft === 'stuck' || aft === 'error' ? '#E24B4A' : '#BA7517';
       svg += '<rect x="'+(px-nodeW/2-4)+'" y="'+(py-nodeH/2-4)+'" width="'+(nodeW+8)+'" height="'+(nodeH+8)+'" rx="8"'
         + ' fill="none" stroke="'+glowColor+'" stroke-width="2"'
         + ' style="animation:node-pulse 2s ease-in-out infinite"/>';

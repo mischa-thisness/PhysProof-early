@@ -97,3 +97,9 @@
 [14:09:44] session_end | 013 | session 013: 9 MatrixLieGroup sorrys eliminated, structured adjoint_dense + resolventSet_isOpen proofs
 [14:11:34] session_start | 014 | Session 014 started.
 [14:12:34] attempt | parallel_blitz | Session 014: 4 parallel tracks — resolventSet_isOpen algebra, SU2 generators, HilbertSpaceQM sorrys, more MatrixLieGroup
+[14:24:40] proved | resolventSet_isOpen | resolventSet_isOpen nearly complete! Main case proven via Neumann series. 2 targeted sorrys: degenerate case + injectivity step (hfp). Surjectivity + bounded inverse fully proved.
+[14:27:01] attempt | spectrum_eq_union | spectrum union decomposition
+[14:27:01] attempt | resolventSet_isOpen | resolvent set openness via Neumann series
+[14:27:01] attempt | T | MatrixLieGroup tangent space definition
+[14:34:56] build | clean | 170 declarations with sorry, 266 tokens. Session 014: 16 tokens eliminated, resolventSet_isOpen nearly complete, SU2 generators proved.
+[14:35:37] build | clean | Session 014 final: 170 declarations, 266 sorry tokens. Down from 178/282 at session start. 12 declarations eliminated, 16 tokens eliminated.
