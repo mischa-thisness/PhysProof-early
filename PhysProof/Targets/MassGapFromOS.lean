@@ -63,7 +63,7 @@ noncomputable def YMConfigSpace (G : Type*)
     S_E[A] = (1/4g^2) integral_{R^4} Tr(F_{mu nu} F_{mu nu}) d^4x. -/
 noncomputable def yangMillsEuclideanAction {G : Type*}
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
-    {gAlg : Type*} [AddCommGroup gAlg] [Module ℝ gAlg] [TopologicalSpace gAlg]
+    {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg]
     [LieRing gAlg] [LieAlgebra ℝ gAlg]
     (killingForm : gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ)
     (g : ℝ) (hg : 0 < g)

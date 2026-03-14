@@ -584,15 +584,12 @@ function getPhase(file) {
 function relTime(iso) {
   if (!iso) return "never";
   var d = new Date(iso);
-  var m = Math.floor((Date.now() - d) / 60000);
-  var time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-  if (m < 1) return time + " \u00b7 just now";
-  if (m < 60) return time + " \u00b7 " + m + "m ago";
-  var h = Math.floor(m / 60);
-  if (h < 24) return time + " \u00b7 " + h + "h ago";
-  var days = Math.floor(h / 24);
-  var date = d.toLocaleDateString([], { month: 'short', day: 'numeric' });
-  return date + " \u00b7 " + time;
+  var h = Math.floor((Date.now() - d) / 3600000);
+  if (h >= 24) {
+    var date = d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+    return date + " " + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  }
+  return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 }
 function esc(s) { return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 

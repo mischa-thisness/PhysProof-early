@@ -59,8 +59,8 @@ noncomputable def ElectromagneticPotential :=
 noncomputable def electromagneticTensor (A : ElectromagneticPotential) :
     (Fin 4 → ℝ) → (Fin 4 → Fin 4 → ℝ) :=
   fun x μ ν =>
-    fderiv ℝ (fun y => A y ν) x (Pi.single μ 1) -
-    fderiv ℝ (fun y => A y μ) x (Pi.single ν 1)
+    fderiv ℝ (fun y => A.toFun y ν) x (Pi.single μ 1) -
+    fderiv ℝ (fun y => A.toFun y μ) x (Pi.single ν 1)
 
 /-- The electromagnetic tensor is the U(1) Yang-Mills field strength. -/
 theorem electromagneticTensor_eq_fieldStrength (A : ElectromagneticPotential) :
@@ -109,7 +109,7 @@ noncomputable def isMaxwellSolution (A : ElectromagneticPotential)
 
     These are *not* equations of motion; they follow from F = dA. -/
 theorem maxwellBianchi (A : ElectromagneticPotential)
-    (_hA : ContDiff ℝ 2 (fun x => (A x : Fin 4 → ℝ)))
+    (_hA : ContDiff ℝ 2 (fun x => (A.toFun x : Fin 4 → ℝ)))
     (x : Fin 4 → ℝ) (μ ν ρ : Fin 4) :
     fderiv ℝ (fun y => electromagneticTensor A y ν ρ) x (Pi.single μ 1) +
     fderiv ℝ (fun y => electromagneticTensor A y ρ μ) x (Pi.single ν 1) +
@@ -148,10 +148,13 @@ theorem maxwell_3plus1 (A : ElectromagneticPotential) (J : FourCurrent) :
 /-- Gauge invariance of Maxwell theory: A_μ → A_μ + ∂_μ χ leaves F_μν unchanged. -/
 theorem maxwell_gauge_invariance (A : ElectromagneticPotential)
     (χ : (Fin 4 → ℝ) → ℝ) (_hχ : ContDiff ℝ 2 χ) :
-    electromagneticTensor (fun x μ => A x μ + fderiv ℝ χ x (Pi.single μ 1)) =
+    electromagneticTensor
+      (⟨fun x μ => A.toFun x μ + fderiv ℝ χ x (Pi.single μ 1), sorry⟩) =
     electromagneticTensor A := by
   sorry
   -- SORRY STATUS: ∂_μ∂_ν χ − ∂_ν∂_μ χ = 0 by equality of mixed partials
   -- DIFFICULTY: Easy (Schwarz symmetry of Hessian)
+  -- NOTE: The smoothness proof (first sorry in the structure) requires showing
+  --   that A.toFun + ∂χ is smooth, which follows from A.smooth and _hχ.
 
 end PhysProof

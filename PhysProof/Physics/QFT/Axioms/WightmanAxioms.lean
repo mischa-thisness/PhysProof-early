@@ -47,9 +47,17 @@ namespace PhysProof
 /-- Minkowski spacetime R^4 with the (-,+,+,+) metric. -/
 abbrev MinkowskiSpace := Fin 4 → ℝ
 
-/-- The (restricted) Lorentz group SO+(1,3) (placeholder type). -/
-noncomputable def RestrictedLorentzGroup : Type :=
-  sorry
+/-- The restricted Lorentz group SO⁺(1,3): real 4×4 matrices Λ satisfying
+    Λᵀ η Λ = η (preserves Minkowski metric), det Λ = 1 (proper),
+    Λ₀₀ > 0 (orthochronous).
+
+    This is the connected component of the identity in O(1,3).
+    `minkowskiMetric` is defined in `Convention.lean`. -/
+def RestrictedLorentzGroup : Type :=
+  { Λ : Matrix (Fin 4) (Fin 4) ℝ //
+    Λ.transpose * minkowskiMetric * Λ = minkowskiMetric ∧
+    Λ.det = 1 ∧
+    0 < Λ 0 0 }
 
 /-- The Poincare group: semidirect product ℝ⁴ ⋊ SO+(1,3).
 
@@ -57,9 +65,10 @@ The group law is (a, Λ) · (b, Λ') = (a + Λ·b, Λ·Λ'), NOT a direct produc
 The translation component transforms under the Lorentz factor, making this
 a semidirect product rather than a direct product.
 
-NOTE: RestrictedLorentzGroup is still sorry'd, so the Lorentz action on
-MinkowskiSpace cannot yet be expressed. The semidirect structure is represented
-by the fields; the group instance with the correct multiplication law is TODO. -/
+NOTE: RestrictedLorentzGroup is defined as a subtype of matrices but does not
+yet have a Group instance, so the Lorentz action on MinkowskiSpace cannot yet
+be expressed. The semidirect structure is represented by the fields; the group
+instance with the correct multiplication law is TODO. -/
 structure PoincareGroup where
   /-- Translation component a ∈ ℝ⁴ -/
   translation : MinkowskiSpace
