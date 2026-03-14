@@ -65,7 +65,7 @@ The Lean build system (`lake build`, 8167 jobs) is the project's test suite — 
 ## Constraints
 
 - **Platform**: Must run as Cloudflare Worker — no separate hosting, no Node.js server
-- **Coexistence**: v1 dashboard remains at `/` and `/live`; v2 at `/gsd`
+- **Full isolation**: Completely separate Worker from v1 dashboard — own KV namespace, own deploy, own data pipeline. Only shared artifact is the Lean source files in `PhysProof/`. Zero coupling to v1 code, scripts, or infrastructure.
 - **No build step**: Vanilla JS + D3, inlined in Worker response (no bundler, no npm for frontend)
 - **Cloudflare limits**: Workers have 128MB memory, 30s CPU time (50ms on free plan); Durable Objects for WebSocket state
 - **Auth model**: API token in header for write ops; reads are public
@@ -81,6 +81,8 @@ The Lean build system (`lake build`, 8167 jobs) is the project's test suite — 
 | KV queue for solver control | Claude reads KV at session start; no need for direct webhook | — Pending |
 | Vanilla JS, no framework | Runs directly in Worker response, no build step, matches v1 approach | — Pending |
 | API token auth (not Cloudflare Access) | Simpler, sufficient for single-user control | — Pending |
+| Separate Worker from v1 | Zero blast radius — v2 can break without affecting v1 journal/dashboard | — Pending |
+| Own KV namespace | Full data isolation — own sorry scanner reads Lean files directly | — Pending |
 
 ---
 *Last updated: 2026-03-14 after initialization*
