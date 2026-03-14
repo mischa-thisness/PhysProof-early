@@ -34,11 +34,15 @@ Claude Code reads this at the start of every session via the session briefing.
 - `FiberBundle` API is designed for type families `E : B → Type*`, not simple `P → M` projections — principal bundles need a standalone structure
 - No `LieGroup` with the old simple `[LieGroup G]` syntax — current API requires model-with-corners parameters
 
+## Typeclass Diamonds
+
+- `[NormedAddCommGroup gAlg] [LieRing gAlg]` creates two incompatible `AddCommGroup` instances. The `Neg` from each path differs, making `lie_skew` unusable in proofs about `fieldStrength`. Fix: ensure `LieRing` extends the same `AddCommGroup` as `NormedAddCommGroup`, or use a combined class like `NormedLieAlgebra`.
+
 ## Physics Formalization Gotchas
 
 <!-- Example:
-- Inner product convention: Mathlib is linear in first argument, physics convention 
+- Inner product convention: Mathlib is linear in first argument, physics convention
   is linear in second. We use Mathlib's convention in code, physics in comments.
-- Every operator composition requires explicit domain management — the domain of AB 
+- Every operator composition requires explicit domain management — the domain of AB
   is NOT just the intersection of domains.
 -->
