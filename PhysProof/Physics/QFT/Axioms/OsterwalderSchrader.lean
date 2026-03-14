@@ -66,9 +66,9 @@ abbrev EuclideanSpace4 := EuclideanSpace ℝ (Fin 4)
 
 /-- Time reflection θ : ℝ⁴ → ℝ⁴, θ(τ, x⃗) = (−τ, x⃗). -/
 noncomputable def timeReflection : EuclideanSpace4 → EuclideanSpace4 :=
-  fun x => sorry -- Negate the 0th coordinate, keep the rest
-  -- SORRY STATUS: Needs careful Fin 4 manipulation
-  -- The correct definition is: fun i => if i = 0 then -x 0 else x i
+  fun x =>
+    let e := WithLp.equiv 2 (∀ _ : Fin 4, ℝ)
+    e.symm (Function.update (e x) 0 (-(e x 0)))
 
 /-- The positive half-space {(τ, x⃗) : τ > 0}. -/
 noncomputable def positiveHalfSpace : Set EuclideanSpace4 :=

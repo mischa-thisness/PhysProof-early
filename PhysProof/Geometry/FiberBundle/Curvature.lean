@@ -225,11 +225,17 @@ theorem bianchi_identity_bundle
 -- - The topological lower bound: S_YM[A] >= 8 pi^2 |k| where k = c_2(P) in Z is the
 --   instanton number (Chern class)
 
-/-- Placeholder type for a Riemannian metric on M. -/
-def RiemannianMetricPlaceholder (_M : Type*) : Type* := sorry
+/-- Placeholder type for a Riemannian metric on M.
+    A Riemannian metric assigns a positive-definite inner product to each
+    tangent space. We represent it as a bilinear form on coordinate tuples. -/
+def RiemannianMetricPlaceholder (_M : Type*) : Type :=
+  (ℕ → ℝ) → (ℕ → ℝ) → ℝ
 
-/-- Placeholder type for a Killing form on the Lie algebra. -/
-def KillingFormPlaceholder (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] : Type* := sorry
+/-- Placeholder type for a Killing form on the Lie algebra.
+    The Killing form B : 𝔤 × 𝔤 → ℝ is the trace form B(X,Y) = Tr(ad(X) ∘ ad(Y)).
+    For compact simple groups, B is negative definite. -/
+def KillingFormPlaceholder (_G : Type*) [Group _G] [TopologicalSpace _G] [IsTopologicalGroup _G] : Type :=
+  (ℕ → ℝ) → (ℕ → ℝ) → ℝ
 
 noncomputable def yangMillsActionBundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]

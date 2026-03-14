@@ -60,11 +60,18 @@ class YMGaugeGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop where
   /-- G is connected. -/
   isConnected : ConnectedSpace G
 
-/-- The Lie algebra g associated to G (placeholder type). -/
+/-- The Lie algebra g associated to G.
+
+    Mathematically, Lie(G) = T₁G is the tangent space at the identity.
+    We use `ℕ → ℝ` as a placeholder representing Lie algebra elements
+    by their coordinates in some basis, matching the representation
+    in `LieAlgebraOf G` from Connection.lean.
+
+    TODO: Replace with `TangentSpace I (1 : G)` once G has a
+    `SmoothManifoldWithCorners` instance. -/
 noncomputable def ymLieAlgebra (G : Type*) [TopologicalSpace G] [Group G]
-    [YMGaugeGroup G] : Type* :=
-  sorry
-  -- SORRY STATUS: Placeholder -- needs the correct definition
+    [YMGaugeGroup G] : Type :=
+  ℕ → ℝ
 
 -- ============================================================
 -- Connection (gauge field)

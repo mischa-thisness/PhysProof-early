@@ -68,9 +68,10 @@ structure ActionSymmetry {Q : Type*} [NormedAddCommGroup Q]
 noncomputable def NoetherCharge {Q : Type*} [NormedAddCommGroup Q]
     [InnerProductSpace ℝ Q] (L : AutonomousLagrangian Q)
     (sym : ActionSymmetry L) (q qdot : Q) : ℝ :=
-  sorry
-  -- SORRY STATUS: Missing gauge term contribution and
-  -- correct formalisation of dL/d q-dot as the fibre derivative
+  -- J = (∂L/∂q̇)(q, q̇) · ξ(q) where ξ = dφ_s/ds|_{s=0} is the
+  -- infinitesimal generator of the symmetry.
+  -- The gauge term contribution (for quasi-symmetries) is omitted.
+  fderiv ℝ (L.toFun q) qdot (deriv (fun s => sym.flow s q) 0)
 
 -- ============================================================
 -- Main theorem

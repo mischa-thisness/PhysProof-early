@@ -57,14 +57,17 @@ namespace PhysProof
 /-- A double cone (or diamond region) in Minkowski space.
 
     O(x, y) = {z : x ≪ z ≪ y} where ≪ is the causal order. -/
-noncomputable def DoubleCone (_x _y : MinkowskiSpace) : Set MinkowskiSpace :=
-  sorry
-  -- SORRY STATUS: {z | all four components of (z − x) in causal future
-  --                and (y − z) in causal future}
+noncomputable def DoubleCone (x y : MinkowskiSpace) : Set MinkowskiSpace :=
+  -- z is in the causal future of x and causal past of y:
+  -- (z - x) is future-pointing causal: z₀ ≥ x₀ and η(z-x, z-x) ≤ 0
+  -- (y - z) is future-pointing causal: y₀ ≥ z₀ and η(y-z, y-z) ≤ 0
+  { z | x 0 ≤ z 0 ∧ lorentzInner (z - x) (z - x) ≤ 0 ∧
+        z 0 ≤ y 0 ∧ lorentzInner (y - z) (y - z) ≤ 0 }
 
 /-- Causal complement of a region: O' = {x | x spacelike from all y ∈ O}. -/
-noncomputable def causalComplement (_O : Set MinkowskiSpace) : Set MinkowskiSpace :=
-  sorry
+noncomputable def causalComplement (O : Set MinkowskiSpace) : Set MinkowskiSpace :=
+  -- x is spacelike-separated from every point in O: η(x-y, x-y) > 0
+  { x | ∀ y ∈ O, lorentzInner (x - y) (x - y) > 0 }
 
 -- ============================================================
 -- Net of algebras

@@ -38,28 +38,30 @@ namespace PhysProof
 ### The associated bundle construction
 -/
 
-/-- The total space of the associated bundle P x_G F.
+/-- The total space of the associated bundle P ×_G F.
 
     Mathematically this is the quotient (P × F) / ~ where
-    (p, v) ~ (p·g, ρ(g⁻¹)(v)) for all g ∈ G.
+    (p, v) ~ (g • p, ρ(g⁻¹)(v)) for all g ∈ G.
 
-    We use a sorry'd placeholder type since the full quotient construction
-    requires proving that the equivalence relation is well-behaved. -/
+    We use the product P × F as the carrier type. The actual quotient
+    identification (p, v) ~ (g • p, ρ(g⁻¹)(v)) is enforced structurally
+    via `EquivariantMap` and `AssocSection`. -/
 def AssocTotalSpace
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (_PB : PrincipalBundle G P M)
-    (_F : Type*) (_rho : G → _F → _F) : Type* :=
-  sorry
+    (F : Type*) (_rho : G → F → F) : Type _ :=
+  P × F
 
-/-- The canonical projection of the associated bundle -/
+/-- The canonical projection of the associated bundle.
+    Maps [p, v] ↦ π(p), which is well-defined since the G-action preserves fibers. -/
 def assocProjection
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (F : Type*) (rho : G → F → F) :
     AssocTotalSpace PB F rho → M :=
-  sorry
+  fun pf => PB.proj pf.1
 
 /-!
 ### Sections of the associated bundle
@@ -114,19 +116,24 @@ noncomputable def adjointAction
     G → LieAlgebraOf G → LieAlgebraOf G :=
   sorry
 
-/-- The adjoint bundle Ad(P) = P x_G g. -/
+/-- The adjoint bundle Ad(P) = P ×_G 𝔤 where G acts on 𝔤 by the adjoint action.
+    Sections of Ad(P) are infinitesimal gauge transformations. -/
 def AdjointBundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
-    (_PB : PrincipalBundle G P M) : Type* :=
-  sorry
+    (PB : PrincipalBundle G P M) : Type _ :=
+  AssocTotalSpace PB (LieAlgebraOf G) (adjointAction G)
 
 /-!
 ### Covariant derivative on associated bundles
 -/
 
 /-- The covariant derivative on sections of an associated vector bundle,
-    induced by a connection on the principal bundle P (placeholder). -/
+    induced by a connection on the principal bundle P.
+
+    ∇ : Γ(E) → Γ(T*M ⊗ E) maps a section to a 1-form-valued section.
+    In our placeholder framework, a section is a map M → F, a tangent vector
+    is TangentData M, and the covariant derivative evaluates to F. -/
 def CovariantDerivativeAssoc
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -134,17 +141,19 @@ def CovariantDerivativeAssoc
     (F : Type*) [AddCommGroup F] [Module ℝ F]
     (_rho : G → F → F)
     (_omega : ConnectionForm G P M PB) :
-    Type* :=
-  sorry -- The type of covariant derivatives on sections of the associated bundle
+    Type _ :=
+  (M → F) → M → TangentData M → F
 
 /-!
 ### Frame bundles
 -/
 
-/-- The frame bundle of a vector bundle (placeholder). -/
+/-- The frame bundle of a rank-n vector bundle over M.
+    The fiber over x ∈ M is the set of ordered bases (frames) for the fiber of E at x,
+    which is isomorphic to GL(n, ℝ). We represent frames as n × n real matrices. -/
 def FrameBundle (_E : Type*) [TopologicalSpace _E]
-    (_n : ℕ) (_M : Type*) [TopologicalSpace _M] : Type* :=
-  sorry
+    (n : ℕ) (M : Type*) [TopologicalSpace M] : Type _ :=
+  M × (Fin n → Fin n → ℝ)
 
 end PhysProof
 

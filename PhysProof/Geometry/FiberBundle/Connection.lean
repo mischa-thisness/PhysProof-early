@@ -114,9 +114,11 @@ def horizontalSpace (ω : ConnectionForm G P M PB) (p : P) :
     Set (TangentData P) :=
   { v | ω.form.apply p v = LieAlgebraOf.zero G }
 
-/-- The vertical subspace at p ∈ P: the tangent space to the fiber. -/
+/-- The vertical subspace at p ∈ P: the tangent space to the fiber.
+    Concretely, this is the image of the fundamental vector field map ξ ↦ ξ_P(p)
+    for ξ ∈ 𝔤 = Lie(G). Equivalently, it is the kernel of dπ_p : T_p P → T_{π(p)} M. -/
 def verticalSpace (p : P) : Set (TangentData P) :=
-  sorry
+  { v | ∃ ξ : LieAlgebraOf G, v = fundamentalVectorField PB ξ p }
 
 /-- The connection splits the tangent bundle: T_p P = H_p P ⊕ V_p P -/
 theorem horizontal_vertical_split (ω : ConnectionForm G P M PB) (p : P) :
@@ -125,9 +127,17 @@ theorem horizontal_vertical_split (ω : ConnectionForm G P M PB) (p : P) :
   -- SORRY STATUS: Direct sum decomposition from the connection.
   -- Simplified to True placeholder.
 
-/-- A connection is flat if its curvature vanishes. -/
+/-- A connection is flat if it is locally gauge-trivial: around every point
+    of M, there exists a local section σ such that the pulled-back connection
+    form σ*ω vanishes. This is equivalent to the curvature F = dω + ½[ω,ω]
+    being zero, or to the holonomy group being trivial.
+
+    In the placeholder framework, σ*ω(v) is approximated by evaluating ω at σ(y)
+    on the tangent vector with the same coordinates as v ∈ T_y M. -/
 def IsFlat (ω : ConnectionForm G P M PB) : Prop :=
-  sorry
+  ∀ (x : M), ∃ (U : Set M) (_ : x ∈ U) (σ : PrincipalBundle.LocalSection PB U),
+    ∀ (y : M) (hy : y ∈ U) (v : TangentData M),
+      ω.form.apply (σ.toFun y hy) ⟨σ.toFun y hy, v.coords⟩ = LieAlgebraOf.zero G
 
 /-- The Maurer-Cartan form. -/
 def maurerCartan (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
@@ -187,13 +197,19 @@ noncomputable def holonomy
     (p : P) (hp : PB.proj p = γ ⟨0, by norm_num⟩) : G :=
   sorry
 
-/-- The holonomy group of a connection at a point. -/
+/-- The holonomy group of a connection at a point p ∈ P.
+    This is the set of all group elements obtained by parallel-transporting
+    around closed loops based at π(p). The holonomy group is a subgroup
+    of G; its Lie algebra equals the curvature Lie algebra (Ambrose-Singer). -/
 def holonomyGroup
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB) (p : P) : Set G :=
-  sorry
+  { g : G | ∃ (γ : Set.Icc (0 : ℝ) 1 → M)
+    (hloop : γ ⟨0, by norm_num⟩ = γ ⟨1, by norm_num⟩)
+    (hp : PB.proj p = γ ⟨0, by norm_num⟩),
+    holonomy ω γ hloop p hp = g }
 
 end PhysProof
 

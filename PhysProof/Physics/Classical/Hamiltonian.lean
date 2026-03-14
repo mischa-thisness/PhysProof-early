@@ -86,12 +86,14 @@ noncomputable def lagrangianToHamiltonian {Q : Type*} [NormedAddCommGroup Q]
     Equivalently: ẋ = X_H(x) where X_H is the Hamiltonian vector field
     and the symplectic structure on T*Q is the canonical one. -/
 noncomputable def isHamiltonFlow {Q : Type*} [NormedAddCommGroup Q]
-    [InnerProductSpace ℝ Q] (H : Q × Q → ℝ) (_q _p : ℝ → Q) : Prop :=
-  sorry
-  -- SORRY STATUS: q̇ = ∂H/∂p and ṗ = -∂H/∂q
-  -- The correct statement requires identifying gradients via the inner product:
-  --   HasDerivAt q (∇_p H(q(t), p(t))) t ∧ HasDerivAt p (-∇_q H(q(t), p(t))) t
-  -- where ∇_p H is the Riesz representation of fderiv ℝ (fun p' => H (q t, p')) (p t).
+    [InnerProductSpace ℝ Q] (H : Q × Q → ℝ) (q p : ℝ → Q) : Prop :=
+  ∀ t : ℝ,
+    -- q̇ᵢ = ∂H/∂pᵢ: the velocity is the gradient of H w.r.t. momentum
+    (∀ v : Q, inner (𝕜 := ℝ) (deriv q t) v =
+      fderiv ℝ (fun p' => H (q t, p')) (p t) v) ∧
+    -- ṗᵢ = -∂H/∂qᵢ: the force is minus the gradient of H w.r.t. position
+    (∀ v : Q, inner (𝕜 := ℝ) (deriv p t) v =
+      -(fderiv ℝ (fun q' => H (q', p t)) (q t) v))
 
 /-- Hamilton's equations and the Euler-Lagrange equations are equivalent
     under the Legendre transform (when L is strongly convex in velocities). -/

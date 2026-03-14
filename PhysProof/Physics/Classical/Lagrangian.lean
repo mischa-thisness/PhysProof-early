@@ -103,9 +103,11 @@ noncomputable def action (Q : Type*) [NormedAddCommGroup Q]
 noncomputable def isEulerLagrange (L : AutonomousLagrangian ℝ)
     (q : ℝ → ℝ) : Prop :=
   ∀ t : ℝ,
-    -- The time derivative of dL/dq-dot equals dL/dq
-    -- This is a placeholder for the correct Euler-Lagrange PDE
-    sorry
+    -- d/dt (∂L/∂q̇) = ∂L/∂q evaluated along the trajectory q
+    -- ∂L/∂q̇ at (q(t), q̇(t)) is: deriv (L.toFun (q t)) (deriv q t)
+    -- ∂L/∂q at (q(t), q̇(t)) is: deriv (fun x => L.toFun x (deriv q t)) (q t)
+    deriv (fun s => deriv (L.toFun (q s)) (deriv q s)) t =
+    deriv (fun x => L.toFun x (deriv q t)) (q t)
 
 /-- Stationary paths of the action satisfy the Euler-Lagrange equations. -/
 theorem action_stationary_iff_eulerLagrange
