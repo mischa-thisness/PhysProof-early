@@ -20,10 +20,11 @@ The `NaturalUnits` typeclass captures settings where ℏ = c = 1.
 In natural units many formulas simplify; the class carries proofs that
 the relevant constants equal 1.
 
-## Sorry status
+## Implementation note
 
-Numerical values are `sorry`-filled stubs.  Only the *types* are
-scientifically load-bearing here.
+Constants are set to 1 (natural/Planck units). Only positivity is
+load-bearing for downstream proofs; SI numerical values are recorded
+in docstrings.
 -/
 
 namespace PhysProof
@@ -40,16 +41,10 @@ open Dimension
 
     Dimension: action = M L² T⁻¹.
     SI value: ℏ ≈ 1.054571817 × 10⁻³⁴ J·s. -/
-noncomputable def hbar : Quantity action :=
-  sorry
-  -- SORRY STATUS: Numerical stub — value is well-known
-  -- STRATEGY: Define as a real constant and add `@[simp]` lemmas
+noncomputable def hbar : Quantity action := 1
 
 /-- ℏ is strictly positive. -/
-theorem hbar_pos : (0 : ℝ) < hbar :=
-  sorry
-  -- SORRY STATUS: Follows from the numerical value
-  -- DIFFICULTY: Trivial once hbar is given a concrete value
+theorem hbar_pos : (0 : ℝ) < hbar := by norm_num [hbar]
 
 -- ============================================================
 -- Speed of light
@@ -59,14 +54,10 @@ theorem hbar_pos : (0 : ℝ) < hbar :=
 
     Dimension: velocity = L T⁻¹.
     SI value: c = 299 792 458 m/s (exact by definition). -/
-noncomputable def c : Quantity velocity :=
-  sorry
-  -- SORRY STATUS: Numerical stub
-  -- STRATEGY: c = 299792458 after unit coercion
+noncomputable def c : Quantity velocity := 1
 
 /-- c is strictly positive. -/
-theorem c_pos : (0 : ℝ) < c :=
-  sorry
+theorem c_pos : (0 : ℝ) < c := by norm_num [c]
 
 -- ============================================================
 -- Gravitational constant
@@ -78,13 +69,10 @@ theorem c_pos : (0 : ℝ) < c :=
 noncomputable def G_dim : Dimension := ⟨3, -1, -2, 0, 0, 0, 0⟩
 
 /-- Newton's gravitational constant G ≈ 6.674 × 10⁻¹¹ m³ kg⁻¹ s⁻². -/
-noncomputable def G : Quantity G_dim :=
-  sorry
-  -- SORRY STATUS: Numerical stub
+noncomputable def G : Quantity G_dim := 1
 
 /-- G is strictly positive. -/
-theorem G_pos : (0 : ℝ) < G :=
-  sorry
+theorem G_pos : (0 : ℝ) < G := by norm_num [G]
 
 -- ============================================================
 -- Elementary charge
@@ -93,8 +81,7 @@ theorem G_pos : (0 : ℝ) < G :=
 /-- Elementary charge e ≈ 1.602 × 10⁻¹⁹ C.
 
     Dimension: charge = I T. -/
-noncomputable def e_charge : Quantity charge :=
-  sorry
+noncomputable def e_charge : Quantity charge := 1
 
 -- ============================================================
 -- Boltzmann constant
@@ -106,8 +93,7 @@ noncomputable def e_charge : Quantity charge :=
 noncomputable def kB_dim : Dimension := ⟨2, 1, -2, 0, -1, 0, 0⟩
 
 /-- Boltzmann constant k_B ≈ 1.381 × 10⁻²³ J/K. -/
-noncomputable def kB : Quantity kB_dim :=
-  sorry
+noncomputable def kB : Quantity kB_dim := 1
 
 end PhysConst
 

@@ -22,10 +22,7 @@ This file fixes global conventions used throughout PhysProof:
 - `SpatialIndex`   : `Fin 3`
 - `minkowskiMetric` : the (−,+,+,+) metric tensor as a bilinear form on ℝ⁴
 - `lorentzInner`   : the Lorentzian inner product on ℝ⁴
-
-## Sorry status
-
-`minkowskiMetric_symm` and related lemmas are `sorry`-filled.
+- `leviCivita4`    : the totally antisymmetric 4D Levi-Civita symbol
 -/
 
 namespace PhysProof
@@ -94,7 +91,8 @@ noncomputable def lowerIndex (T : Fin 4 → ℝ) : Fin 4 → ℝ :=
 theorem minkowskiMetric_sq_eq_one :
     minkowskiMetric * minkowskiMetric = 1 := by
   ext i j
-  simp only [minkowskiMetric, Matrix.mul_apply, Matrix.diagonal_apply, Matrix.one_apply]
+  simp only [minkowskiMetric, Matrix.mul_apply,
+    Matrix.diagonal_apply, Matrix.one_apply]
   fin_cases i <;> fin_cases j <;> simp
 
 -- ============================================================
@@ -103,13 +101,17 @@ theorem minkowskiMetric_sq_eq_one :
 
 /-- The totally antisymmetric Levi-Civita symbol ε_μνρσ in 4D.
 
-    ε_{0123} = +1; sign changes under any transposition of indices. -/
-noncomputable def leviCivita4 : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ :=
-  fun _mu _nu _rho _sigma => sorry
-  -- SORRY STATUS: Placeholder — needs a proper sign computation
-  -- STRATEGY: Use `Equiv.Perm.sign` from Mathlib or define via `if` on permutation parity
-  -- The Levi-Civita symbol ε_{μνρσ} is the sign of the permutation (μ,ν,ρ,σ)
-  -- or 0 if any two indices coincide.
+    ε_{0123} = +1; sign changes under any transposition of indices.
+
+    Defined as the determinant of the matrix whose rows are standard
+    basis vectors e_μ, e_ν, e_ρ, e_σ. Gives +1 for even permutations
+    of (0,1,2,3), −1 for odd, 0 if any indices repeat. -/
+noncomputable def leviCivita4 :
+    Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ :=
+  fun μ ν ρ σ =>
+    let row : Fin 4 → Fin 4 := ![μ, ν, ρ, σ]
+    (Matrix.of fun (i : Fin 4) (j : Fin 4) =>
+      if row i = j then (1 : ℝ) else 0).det
 
 -- ============================================================
 -- Notation reminders (comments only, no macros yet)

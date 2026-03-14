@@ -137,8 +137,12 @@ noncomputable def electricField (A : ElectromagneticPotential)
     Bᵢ = (1/2) ε_{ijk} F_{jk}  (i,j,k ∈ {1,2,3}). -/
 noncomputable def magneticField (A : ElectromagneticPotential)
     (x : Fin 4 → ℝ) : Fin 3 → ℝ :=
-  sorry
-  -- SORRY STATUS: Needs Levi-Civita symbol in 3D
+  -- B_i = (1/2) ε_{ijk} F_{jk} for spatial indices j,k ∈ {1,2,3}
+  -- Explicitly: B₁ = F₂₃, B₂ = F₃₁, B₃ = F₁₂ (cyclic)
+  fun i => match i.val with
+    | 0 => electromagneticTensor A x 2 3
+    | 1 => electromagneticTensor A x 3 1
+    | _ => electromagneticTensor A x 1 2
 
 /-- In 3+1 form, the Maxwell equations become:
     ∇·E = ρ,  ∇×B − ∂E/∂t = J,  ∇·B = 0,  ∇×E + ∂B/∂t = 0. -/
