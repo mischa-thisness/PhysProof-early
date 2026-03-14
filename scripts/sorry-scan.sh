@@ -188,7 +188,7 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
 
         entries.append(entry)
 
-# Mark old entries that disappeared as done
+# Mark old entries that disappeared as done, and preserve already-done entries
 for (old_file, old_name), old_entry in old_db.items():
     if not any((s['name'] == old_name or s.get('decl_name', '') == old_name) for s in entries if s['file'] == old_file):
         if old_entry.get('status') != 'done':
@@ -196,7 +196,8 @@ for (old_file, old_name), old_entry in old_db.items():
             old_entry['last_attempt'] = datetime.now().isoformat()
             if 'sorry_count' not in old_entry:
                 old_entry['sorry_count'] = 1
-            entries.append(old_entry)
+        # Always preserve done entries (both newly-done and previously-done)
+        entries.append(old_entry)
 
 # Sort by file then line
 entries.sort(key=lambda e: (e.get('file', ''), e.get('line', 0)))
