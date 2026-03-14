@@ -9,8 +9,8 @@ set -euo pipefail
 
 mkdir -p JOURNAL
 
-# Determine session number
-SESSION_NUM=$(ls JOURNAL/session-*.md 2>/dev/null | wc -l || echo 0)
+# Determine session number (use highest existing + 1, not count)
+SESSION_NUM=$(ls JOURNAL/session-*.md 2>/dev/null | sed 's/.*session-0*//' | sed 's/\.md//' | sort -n | tail -1 || echo 0)
 SESSION_NUM=$((SESSION_NUM + 1))
 SESSION_ID=$(printf '%03d' $SESSION_NUM)
 SESSION_FILE="JOURNAL/session-${SESSION_ID}.md"
