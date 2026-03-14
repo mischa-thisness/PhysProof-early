@@ -68,3 +68,4 @@
 [20:42:22] proved | spectrum_real | FULLY PROVEN — ~100 lines. Closed range (IsSeqClosed + bounded-below + graph-closed) + orthogonal complement = bot + orthogonal_eq_bot_iff → range = top. Bounded inverse via le_inv_mul_iff₀ + LinearMap.mkContinuous.
 [20:44:48] attempt | residualSpectrum_empty | Using same orthogonal complement pattern as spectrum_real
 [20:49:30] proved | residualSpectrum_empty | PROVEN — SA operators have empty residual spectrum. Both z.im=0 (eigenvalue argument + pointSpectrum exclusion) and z.im≠0 (reuses range_shiftByScalar_orthogonal_eq_zero) cases handled.
+[20:53:16] session_end | 009 | Proved spectrum_real + residualSpectrum_empty. 2 major sorrys closed. Build clean.

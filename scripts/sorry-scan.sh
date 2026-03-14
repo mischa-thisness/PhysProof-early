@@ -1,162 +1,232 @@
 #!/bin/bash
 # sorry-scan.sh — Scans all .lean files and generates/updates .sorry-db
+# Groups sorrys by parent declaration (theorem/def/lemma/etc.)
 # Usage: ./scripts/sorry-scan.sh
-# Run after every session to track progress.
 
 set -euo pipefail
 
-OUTFILE=".sorry-db"
-TMPFILE=".sorry-db.tmp"
 LEAN_DIR="PhysProof"
-
-# Find the lean source directory
 if [ ! -d "$LEAN_DIR" ]; then
-    # Try common alternatives
     for d in physproof src lib; do
         if [ -d "$d" ]; then LEAN_DIR="$d"; break; fi
     done
 fi
-
-if [ ! -d "$LEAN_DIR" ]; then
-    echo "ERROR: Cannot find Lean source directory. Run from project root."
-    exit 1
-fi
+[ ! -d "$LEAN_DIR" ] && echo "ERROR: Cannot find Lean source directory." && exit 1
 
 echo "Scanning $LEAN_DIR/ for sorry's..."
 
-# Collect all sorry occurrences with context
-declare -a entries=()
-count=0
-
-while IFS= read -r match; do
-    file=$(echo "$match" | cut -d: -f1)
-    linenum=$(echo "$match" | cut -d: -f2)
-    line_content=$(echo "$match" | cut -d: -f3-)
-
-    # Skip sorry mentions in comments and string literals
-    stripped=$(echo "$line_content" | sed 's/^[[:space:]]*//')
-    if [[ "$stripped" == --* ]] || [[ "$stripped" == /-* ]]; then continue; fi
-    if echo "$stripped" | grep -qE 'SORRY STATUS|sorry-db|sorry-scan|\.sorry'; then continue; fi
-
-    # Extract the enclosing definition name (look backwards)
-    name=$(head -n "$linenum" "$file" 2>/dev/null | \
-        grep -oE '(theorem|def|noncomputable def|lemma|instance|structure|class)\s+[A-Za-z_][A-Za-z0-9_.:]*' | \
-        tail -1 | \
-        sed 's/\(theorem\|def\|noncomputable def\|lemma\|instance\|structure\|class\)\s\+//' || echo "unknown")
-
-    [ -z "$name" ] && name="unknown_line_${linenum}"
-
-    # Extract metadata from nearby comments (within 8 lines after sorry)
-    context=$(sed -n "${linenum},$((linenum+8))p" "$file" 2>/dev/null || echo "")
-    
-    difficulty="unknown"
-    strategy=""
-    reference=""
-    
-    if echo "$context" | grep -qi "trivial"; then difficulty="trivial"
-    elif echo "$context" | grep -qi "easy"; then difficulty="easy"  
-    elif echo "$context" | grep -qi "very.hard\|very hard"; then difficulty="very-hard"
-    elif echo "$context" | grep -qi "medium"; then difficulty="medium"
-    elif echo "$context" | grep -qi "hard"; then difficulty="hard"
-    fi
-
-    strategy=$(echo "$context" | sed -n 's/.*STRATEGY:\s*//p' | head -1 | sed 's/"/\\"/g' || echo "")
-    reference=$(echo "$context" | sed -n 's/.*REFERENCE:\s*//p' | head -1 | sed 's/"/\\"/g' || echo "")
-
-    count=$((count + 1))
-    entries+=("$(printf '{"file":"%s","line":%d,"name":"%s","difficulty":"%s","strategy":"%s","reference":"%s"}' \
-        "$file" "$linenum" "$name" "$difficulty" "$strategy" "$reference")")
-
-done < <(grep -rn 'sorry' --include='*.lean' "$LEAN_DIR/" 2>/dev/null | grep -v '^\s*--' || true)
-
-# Build fresh scan as JSON
-python3 - "$OUTFILE" "$count" "${entries[@]+"${entries[@]}"}" << 'PYEOF'
-import json, sys, os
+python3 - "$LEAN_DIR" ".sorry-db" << 'PYEOF'
+import json, re, os, sys, glob
 from datetime import datetime
 
-old_file = sys.argv[1]
-count = int(sys.argv[2])
-raw_entries = sys.argv[3:]
+lean_dir = sys.argv[1]
+db_file = sys.argv[2]
 
-# Parse raw entries
-new_sorrys = []
-for raw in raw_entries:
-    try:
-        entry = json.loads(raw)
-        new_sorrys.append({
-            "file": entry["file"],
-            "line": entry["line"],
-            "name": entry["name"],
-            "status": "open",
-            "difficulty": entry.get("difficulty", "unknown"),
-            "estimated_lines": 0,
-            "blocked_by": [],
-            "blocks": [],
-            "attempts": 0,
-            "last_attempt": None,
-            "last_attempt_notes": "",
-            "strategy": entry.get("strategy", ""),
-            "reference": entry.get("reference", ""),
-            "tags": []
-        })
-    except json.JSONDecodeError:
-        continue
+DECL_RE = re.compile(
+    r'^(theorem|def|noncomputable\s+def|lemma|instance|structure|class)\s+'
+    r'([A-Za-z_][A-Za-z0-9_.:\'\u00b7]*)',
+    re.MULTILINE
+)
 
-# Load existing db to preserve manual annotations
+# Load old db for preserving annotations
 old_db = {}
-if os.path.exists(old_file):
+if os.path.exists(db_file):
     try:
-        with open(old_file) as f:
-            old_data = json.load(f)
-        for s in old_data.get("sorrys", []):
-            key = s["name"]
-            old_db[key] = s
+        with open(db_file) as f:
+            for s in json.load(f).get("sorrys", []):
+                key = (s.get("file", ""), s.get("name", ""))
+                old_db[key] = s
     except (json.JSONDecodeError, KeyError):
         pass
 
-# Merge: new scan provides locations, old db preserves annotations
-for s in new_sorrys:
-    key = s["name"]
-    if key in old_db:
-        old = old_db[key]
-        # Preserve manually-set fields
-        for field in ["status", "difficulty", "estimated_lines", "blocked_by",
-                      "blocks", "attempts", "last_attempt", "last_attempt_notes",
-                      "strategy", "reference", "tags"]:
-            if field in old and old[field]:
-                # Don't overwrite with empty
-                if old[field] != s.get(field, ""):
-                    s[field] = old[field]
+entries = []  # grouped by (file, declaration)
 
-# Mark sorrys that existed before but are gone now as "done"
-done_count = 0
-for name, old_entry in old_db.items():
-    if not any(s["name"] == name for s in new_sorrys):
-        if old_entry.get("status") != "done":
-            old_entry["status"] = "done"
-            old_entry["last_attempt"] = datetime.now().isoformat()
-            new_sorrys.append(old_entry)
-            done_count += 1
+for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=True)):
+    with open(filepath) as f:
+        lines = f.readlines()
+        content = ''.join(lines)
+
+    # Find all declarations with their line numbers
+    decls = []
+    for m in DECL_RE.finditer(content):
+        kind = m.group(1).replace('noncomputable ', '')
+        name = m.group(2)
+        line = content[:m.start()].count('\n') + 1
+        decls.append((line, kind, name))
+
+    # Find all sorry occurrences (not in comments)
+    sorry_lines = []
+    in_block_comment = False
+    for i, line_text in enumerate(lines, 1):
+        stripped = line_text.strip()
+        if '/-' in stripped:
+            in_block_comment = True
+        if '-/' in stripped:
+            in_block_comment = False
+            continue
+        if in_block_comment:
+            continue
+        if stripped.startswith('--'):
+            continue
+        # Skip sorry mentions in comment suffixes, string literals, and metadata
+        code_part = line_text.split('--')[0]  # strip line comments
+        if 'sorry' in code_part:
+            # Skip if it's in a string or metadata reference
+            if any(skip in code_part for skip in ['sorry-db', 'sorry-scan', '.sorry', 'SORRY STATUS']):
+                continue
+            # Count actual sorry tokens (not substrings of other words)
+            for m in re.finditer(r'\bsorry\b', code_part):
+                sorry_lines.append(i)
+
+    if not sorry_lines:
+        continue
+
+    # Group sorry lines by enclosing declaration
+    groups = {}  # name -> {info}
+    for sl in sorry_lines:
+        # Find enclosing declaration (last decl before this line)
+        enclosing = None
+        for dl, dk, dn in reversed(decls):
+            if dl <= sl:
+                enclosing = (dl, dk, dn)
+                break
+        if enclosing is None:
+            enclosing = (1, 'unknown', f'unknown_line_{sl}')
+
+        dl, dk, dn = enclosing
+        key = dn
+        if key not in groups:
+            groups[key] = {
+                'kind': dk,
+                'name': dn,
+                'file': filepath,
+                'line': dl,
+                'sorry_count': 0,
+                'sorry_lines': [],
+            }
+        groups[key]['sorry_count'] += 1
+        groups[key]['sorry_lines'].append(sl)
+
+    # Extract metadata for each group
+    for name, g in groups.items():
+        # Get the declaration line and extract a description
+        decl_line_idx = g['line'] - 1
+        decl_text = lines[decl_line_idx].strip() if decl_line_idx < len(lines) else ''
+
+        # Look for docstring above the declaration (up to 10 lines back)
+        description = ''
+        for i in range(max(0, decl_line_idx - 10), decl_line_idx):
+            l = lines[i].strip()
+            if l.startswith('/--'):
+                # Collect docstring
+                doc_lines = []
+                for j in range(i, min(len(lines), decl_line_idx)):
+                    doc_lines.append(lines[j].strip())
+                    if '-/' in lines[j]:
+                        break
+                description = ' '.join(doc_lines)
+                description = re.sub(r'/--\s*', '', description)
+                description = re.sub(r'\s*-/.*', '', description)
+                description = description[:200]
+                break
+
+        # Look for SORRY STATUS / DIFFICULTY / STRATEGY in nearby lines
+        context_start = min(g['sorry_lines']) - 1
+        context_end = min(context_start + 12, len(lines))
+        context = ''.join(lines[context_start:context_end])
+
+        difficulty = 'unknown'
+        for d, pattern in [('trivial', r'trivial'), ('easy', r'\beasy\b'),
+                           ('very-hard', r'very.hard'), ('hard', r'\bhard\b'),
+                           ('medium', r'medium')]:
+            if re.search(pattern, context, re.IGNORECASE):
+                difficulty = d
+                break
+
+        strategy = ''
+        sm = re.search(r'STRATEGY:\s*(.+)', context)
+        if sm:
+            strategy = sm.group(1).strip()[:300]
+
+        reference = ''
+        rm = re.search(r'REFERENCE:\s*(.+)', context)
+        if rm:
+            reference = rm.group(1).strip()[:200]
+
+        entry = {
+            'file': g['file'],
+            'line': g['line'],
+            'name': f"{g['kind']} {g['name']}",
+            'kind': g['kind'],
+            'decl_name': g['name'],
+            'status': 'open',
+            'difficulty': difficulty,
+            'sorry_count': g['sorry_count'],
+            'description': description,
+            'strategy': strategy,
+            'reference': reference,
+            'estimated_lines': 0,
+            'blocked_by': [],
+            'blocks': [],
+            'attempts': 0,
+            'last_attempt': None,
+            'last_attempt_notes': '',
+            'tags': [],
+        }
+
+        # Preserve old annotations
+        old_key = (g['file'], entry['name'])
+        # Also try old format (name without kind prefix)
+        old_key2 = (g['file'], g['name'])
+        old = old_db.get(old_key) or old_db.get(old_key2)
+        if old:
+            for field in ['status', 'difficulty', 'estimated_lines', 'blocked_by',
+                          'blocks', 'attempts', 'last_attempt', 'last_attempt_notes',
+                          'strategy', 'reference', 'tags']:
+                if field in old and old[field]:
+                    entry[field] = old[field]
+
+        entries.append(entry)
+
+# Mark old entries that disappeared as done
+for (old_file, old_name), old_entry in old_db.items():
+    if not any((s['name'] == old_name or s.get('decl_name', '') == old_name) for s in entries if s['file'] == old_file):
+        if old_entry.get('status') != 'done':
+            old_entry['status'] = 'done'
+            old_entry['last_attempt'] = datetime.now().isoformat()
+            if 'sorry_count' not in old_entry:
+                old_entry['sorry_count'] = 1
+            entries.append(old_entry)
+
+# Sort by file then line
+entries.sort(key=lambda e: (e.get('file', ''), e.get('line', 0)))
+
+open_entries = [s for s in entries if s['status'] != 'done']
+done_entries = [s for s in entries if s['status'] == 'done']
+total_sorry_tokens = sum(s.get('sorry_count', 1) for s in open_entries)
 
 db = {
-    "generated": datetime.now().isoformat(),
-    "stats": {
-        "total": len([s for s in new_sorrys if s["status"] != "done"]),
-        "done": len([s for s in new_sorrys if s["status"] == "done"]),
-        "ready": len([s for s in new_sorrys if s["status"] in ("open", "ready")]),
-        "blocked": len([s for s in new_sorrys if s["status"] == "blocked"]),
-        "stuck": len([s for s in new_sorrys if s["status"] == "stuck"]),
-        "in_progress": len([s for s in new_sorrys if s["status"] == "in-progress"]),
+    'generated': datetime.now().isoformat(),
+    'stats': {
+        'total': len(open_entries),
+        'total_sorry_tokens': total_sorry_tokens,
+        'done': len(done_entries),
+        'ready': len([s for s in entries if s['status'] in ('open', 'ready')]),
+        'blocked': len([s for s in entries if s['status'] == 'blocked']),
+        'stuck': len([s for s in entries if s['status'] == 'stuck']),
+        'in_progress': len([s for s in entries if s['status'] == 'in-progress']),
     },
-    "sorrys": new_sorrys
+    'sorrys': entries
 }
 
-with open(old_file, "w") as f:
+with open(db_file, 'w') as f:
     json.dump(db, f, indent=2)
 
-print(f"Sorry database updated: {db['stats']['total']} open, {db['stats']['done']} done, {db['stats']['ready']} ready")
-if done_count > 0:
-    print(f"  {done_count} sorry's newly resolved since last scan!")
+print(f"Sorry database updated: {len(open_entries)} declarations, {total_sorry_tokens} sorry tokens, {len(done_entries)} done")
+if done_entries:
+    new_done = [s for s in done_entries if s.get('last_attempt', '').startswith(datetime.now().strftime('%Y-%m-%d'))]
+    if new_done:
+        print(f"  {len(new_done)} newly resolved today!")
 PYEOF
 
-echo "Database written to $OUTFILE"
+echo "Database written to .sorry-db"

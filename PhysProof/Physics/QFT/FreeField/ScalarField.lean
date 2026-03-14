@@ -126,7 +126,7 @@ noncomputable instance (m : ℝ) (hm : 0 < m) :
 
     f̃(p⃗) = ∫ f(x) e^{ip·x} d⁴x |_{p₀=ω_p}   (positive frequency part). -/
 noncomputable def massShellRestriction (_m : ℝ) (_hm : 0 < _m)
-    (_f : SchwartzMap ℝ (Fin 4 → ℝ)) :
+    (_f : SchwartzSpace4) :
     OneParticleSpace _m _hm :=
   sorry
   -- SORRY STATUS: Restriction of the Fourier transform to the mass shell
@@ -137,7 +137,7 @@ noncomputable def massShellRestriction (_m : ℝ) (_hm : 0 < _m)
     φ(f) maps n-particle states to superpositions of (n−1)- and
     (n+1)-particle states. -/
 noncomputable def freeScalarFieldOp (m : ℝ) (hm : 0 < m)
-    (f : SchwartzMap ℝ (Fin 4 → ℝ)) :
+    (f : SchwartzSpace4) :
     ScalarFockSpace m hm → ScalarFockSpace m hm :=
   fun Ψ =>
     BoseFockSpace.annihilation (OneParticleSpace m hm)

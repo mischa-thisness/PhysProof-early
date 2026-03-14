@@ -66,12 +66,15 @@ make deploy
 
 ### Dashboard
 
-Live at **https://physproof.thisness.us/** — 3 views: graph (`/`), table (`/table`), live feed (`/live`).
-Graph shows 55 nodes across 5 phases (35 existing files + 14 planned). Nodes with `status:"planned"` render with dashed borders for files not yet created. All 35 actual Lean files are represented.
+Live at **https://physproof.thisness.us/** — 2 views: graph (`/`), live feed (`/live`).
+Graph shows 55 nodes across 5 phases (35 existing files + 14 planned). Clicking a node shows its sorry details inline (no separate table view). Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
 
 - **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)
 - **Deploy**: `make deploy` — uses Cloudflare API via 1Password (NOT `wrangler deploy`)
-- **Data sync**: `make end` auto-pushes sorry-db + session data; `scripts/emit.sh` pushes live events
+- **Session end**: ALWAYS run `make end` (or `bash scripts/session-end-full.sh "msg"`) at end of every session. This is the SINGLE entry point that updates everything: sorry scan → CLAUDE.md → bridge `.claude/sessions/` → JOURNAL/ → git commit/push → dashboard sync (sorry-db + sessions + state). The `/session-end` skill alone only updates `.claude/sessions/` — it does NOT sync the dashboard.
+- **Data sync**: `push-dashboard.sh` syncs sorry-db (graph nodes) + session journals (journal list) + build status (status bar). Auto-bridges `.claude/sessions/` → `JOURNAL/` for missing entries. Post-commit hook runs this in background. `emit.sh` pushes live events during sessions.
+- **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration (not raw tokens). Each entry has `sorry_count`, `description`, `strategy`, `kind`.
+- **Session journals**: `push-dashboard.sh` bulk-POSTs all `JOURNAL/session-*.md` with full markdown. Proved count extracted from `## Sorry status changes` section. Sessions in `.claude/sessions/` are auto-bridged to `JOURNAL/` format.
 - **Account**: Zone account `0e9177e2217d7e43ef702b28ef906314` (thisness.us), NOT the wrangler OAuth account
 - **KV**: `PHYSPROOF` namespace `3997ceb3dec04d4b87bfbaaa20262a23`
 - **Do NOT use `npx wrangler deploy`** — it targets the wrong Cloudflare account
@@ -683,11 +686,6 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 4. **Physicist's bra-ket vs. Lean types:** |ψ⟩ is a vector in H. ⟨φ| is a continuous linear functional H → ℂ. ⟨φ|A|ψ⟩ is the inner product ⟨φ, Aψ⟩. Don't try to formalize bra-ket notation directly — work with Mathlib's inner product and dual spaces.
 
-## References
-
-See [docs/references.md](docs/references.md) for textbooks, key papers, and Lean4 resources.
-Key: Reed & Simon (unbounded ops), Glimm & Jaffe (constructive QFT), Jaffe & Witten (Clay problem statement), Mathlib docs, Lean Zulip.
-
 ## Accumulated Lessons
 
 Append generalizable insights here after each session. This section is hand-maintained (above the auto-generated marker).
@@ -716,9 +714,21 @@ Append generalizable insights here after each session. This section is hand-main
 - `congr_arg starRingEnd` + `map_mul` + `starRingEnd_self_apply` + `inner_conj_symm` cleanly flips inner product conjugate-linear/linear arguments
 - `Dense.eq_of_inner_left` also works for Exists.choose uniqueness: if both `choose` and your explicit witness satisfy `∀ x ∈ D(T), ⟪w, ↑x⟫ = ⟪w', ↑x⟫`, density forces them equal
 - Inner product sign convention: Mathlib is conjugate-linear in FIRST argument. So `⟪z•x, y⟫ = conj(z)*⟪x,y⟫` and `⟪x, z•y⟫ = z*⟪x,y⟫`. Im(⟪(T-z)x, x⟩) = +z.im*‖x‖² (not -z.im).
+- `_root_.IsClosed` needed in `UnboundedOperator` namespace — our `IsClosed` (graph closed) shadows the topological one
+- `IsSeqClosed.isClosed` for closed range proof in normed spaces (metric → sequential → seq-closed implies closed)
+- `Metric.cauchySeq_iff'` gives `dist (u n) (u N)` — subtraction order is `u n - u N`, use `norm_sub_rev` to match `‖u N - u n‖`
+- `le_inv_mul_iff₀` (not `inv_mul_le_iff₀`) for `a ≤ c⁻¹ * b ↔ c * a ≤ b`
+- `filter_upwards with n` replaces deprecated `Filter.eventually_of_forall` in Mathlib v4.29
+- `sub_eq_iff_eq_add` for vector space equations (`Tx - zx = y → Tx = y + zx`) — `linarith` doesn't work on H-valued terms
+- `mem_closure_of_tendsto` + `IsClosed.closure_eq` for graph closedness arguments (limit in closed set)
+- `RCLike.conj_eq_iff_im` for `conj(z) = z ↔ z.im = 0`
+- `Submodule.orthogonal_closure`: `K.topologicalClosureᗮ = Kᗮ` — key for density via orthogonal complement
+- `Submodule.orthogonal_eq_bot_iff` needs import `Mathlib.Analysis.InnerProductSpace.Projection.Submodule`
+- Closed subspace orthogonal argument: `IsClosed K → CompleteSpace K → Kᗮ = ⊥ → K = ⊤` (via `orthogonal_eq_bot_iff`)
+- Session journals: always create `JOURNAL/session-NNN.md` (dashboard reads from there), `push-dashboard.sh` auto-bridges `.claude/sessions/` if missing
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-13T13:42:44-06:00 -->
+<!-- Last updated: 2026-03-13T21:18:42-06:00 -->
 
 ## Current Project State
 
@@ -730,13 +740,15 @@ warning: PhysProof/Targets/MassGapFromOS.lean:159:8: declaration uses `sorry`
 Build completed successfully (8167 jobs).
 
 ### Sorry Stats
-- Open: 315
-- Done: 1
-- Ready: 315
+- Open: 184
+- Done: 0
+- Ready: 184
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `spectrum_real (Spectrum.lean)` — session 009
+- `residualSpectrum_empty_of_isSelfAdjoint (Spectrum.lean)` — session 009
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 - `IsSymmetric.shiftByScalar_injective (Spectrum.lean)` — session 006
 - `IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero (Spectrum.lean)` — session 006
@@ -745,9 +757,7 @@ Build completed successfully (8167 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       6 sessions
+       9 sessions
 
 ### Next Priority
-1. **Close spectrum_real**: Prove surjectivity (closed range from T closed + bounded below) and construct bounded inverse (`LinearMap.mkContinuous`).
-2. **Prove residualSpectrum_empty_of_isSelfAdjoint**: Uses same orthogonal complement pattern.
-3. Consider `hellinger_toeplitz` (closed graph theorem) or `resolvent_identity` (algebraic).
+(check latest journal)

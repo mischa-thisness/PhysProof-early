@@ -3,7 +3,6 @@
 //
 // Views (all served by SPA_HTML, routed client-side):
 //   GET  /              → dependency graph (master view)
-//   GET  /table         → sorry database table
 //   GET  /live          → live activity feed
 //
 // API:
@@ -110,6 +109,8 @@ export default {
         const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
         for (const item of entries) {
           const sid = String(item.session_id || item.id || sessions.length + 1);
+          const idx = sessions.findIndex(s => String(s.id) === sid || String(s.session_id) === sid);
+          const existing = idx >= 0 ? sessions[idx] : null;
           const entry = {
             id: sid,
             summary: item.summary || "",
@@ -117,11 +118,11 @@ export default {
             result: item.result || "",
             markdown: item.markdown || "",
             sorrys_proved: item.sorrys_proved || 0,
-            timestamp: new Date().toISOString(),
+            timestamp: existing ? existing.timestamp : new Date().toISOString(),
           };
-          const idx = sessions.findIndex(s => String(s.id) === sid || String(s.session_id) === sid);
           if (idx >= 0) { sessions[idx] = entry; } else { sessions.push(entry); }
         }
+        sessions.sort(function(a, b) { return String(a.id).localeCompare(String(b.id)); });
         await env.PHYSPROOF.put("sessions", JSON.stringify(sessions.slice(-100)));
         return Response.json({ ok: true, count: entries.length }, { headers: corsHeaders });
       }
@@ -131,9 +132,17 @@ export default {
         return new Response(claudeMd, { headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" } });
       }
 
+      if (path === "/api/file") {
+        const filePath = url.searchParams.get("path");
+        if (!filePath) return new Response("Missing path", { status: 400, headers: corsHeaders });
+        const content = await env.PHYSPROOF.get("lean-file:" + filePath);
+        if (!content) return new Response("File not found", { status: 404, headers: corsHeaders });
+        return new Response(content, { headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
       // === SPA — serve for all dashboard routes ===
 
-      if (path === "/" || path === "/index.html" || path === "/table" || path === "/live") {
+      if (path === "/" || path === "/index.html" || path === "/live") {
         return new Response(SPA_HTML, { headers: { "Content-Type": "text/html; charset=utf-8" } });
       }
 
@@ -154,10 +163,34 @@ function defaultState() {
 }
 
 // Logo SVG (Wheeler U-loop + mass gap turnstile)
-const LOGO_SVG = '<svg viewBox="-2 -2 104 100" width="56" height="54" style="flex-shrink:0;overflow:visible"><path d="M 20 18 V 60 A 30 30 0 0 0 80 60 V 22" fill="none" stroke="#eee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="40" x2="40" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/><line x1="60" y1="40" x2="80" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/><circle cx="20" cy="11" r="10" fill="#eee"/><circle cx="80" cy="11" r="10" fill="none" stroke="#eee" stroke-width="5"/></svg>';
+const LOGO_SVG = '<svg viewBox="-4 -4 108 108" width="88" height="85" style="flex-shrink:0;overflow:visible">'
+// Left vertical + right vertical (white)
++ '<line x1="20" y1="18" x2="20" y2="55" stroke="#eee" stroke-width="7" stroke-linecap="round"/>'
++ '<line x1="80" y1="22" x2="80" y2="55" stroke="#eee" stroke-width="7" stroke-linecap="round"/>'
+// Striated rainbow arch — 6 concentric semicircles with shared center
++ '<path d="M 17 55 A 33 33 0 0 0 83 55" fill="none" stroke="#FF4444" stroke-width="1.8"/>'
++ '<path d="M 18 55 A 32 32 0 0 0 82 55" fill="none" stroke="#FF8822" stroke-width="1.8"/>'
++ '<path d="M 19 55 A 31 31 0 0 0 81 55" fill="none" stroke="#FFCC00" stroke-width="1.8"/>'
++ '<path d="M 20 55 A 30 30 0 0 0 80 55" fill="none" stroke="#22DD77" stroke-width="1.8"/>'
++ '<path d="M 21 55 A 29 29 0 0 0 79 55" fill="none" stroke="#3399FF" stroke-width="1.8"/>'
++ '<path d="M 22 55 A 28 28 0 0 0 78 55" fill="none" stroke="#AA55FF" stroke-width="1.8"/>'
+// Turnstile bars (white)
++ '<line x1="20" y1="40" x2="40" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/>'
++ '<line x1="60" y1="40" x2="80" y2="40" stroke="#eee" stroke-width="7" stroke-linecap="round"/>'
+// Filled dot (bit) and hollow dot (it)
++ '<circle cx="20" cy="11" r="10" fill="#eee"/>'
++ '<circle cx="80" cy="11" r="10" fill="none" stroke="#eee" stroke-width="5"/>'
+// 4-pointed star sparks in turnstile gap (hidden, animated by JS)
++ '<g id="logo-sparks" style="opacity:0">'
++ '<path d="M 46 40 C 46 38.5,47 37,47 37 C 47 37,48 38.5,48 40 C 48 41.5,47 43,47 43 C 47 43,46 41.5,46 40 Z" fill="#FF4444" class="logo-spark" style="transform-origin:47px 40px"/>'
++ '<path d="M 49 38 C 49 36.8,50 35.5,50 35.5 C 50 35.5,51 36.8,51 38 C 51 39.2,50 40.5,50 40.5 C 50 40.5,49 39.2,49 38 Z" fill="#FFCC00" class="logo-spark" style="transform-origin:50px 38px"/>'
++ '<path d="M 52 40.5 C 52 39,53 37.5,53 37.5 C 53 37.5,54 39,54 40.5 C 54 42,53 43.5,53 43.5 C 53 43.5,52 42,52 40.5 Z" fill="#3399FF" class="logo-spark" style="transform-origin:53px 40.5px"/>'
++ '<path d="M 49 42 C 49 41,50 39.5,50 39.5 C 50 39.5,51 41,51 42 C 51 43,50 44.5,50 44.5 C 50 44.5,49 43,49 42 Z" fill="#22DD77" class="logo-spark" style="transform-origin:50px 42px"/>'
++ '</g>'
++ '</svg>';
 
 // Alffa text mark
-const ALFFA_SVG = '<svg viewBox="-2 -8 270 72" height="22" style="opacity:0.45"><g fill="none" stroke="#eee" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="39" r="4" fill="#E07A5F" stroke="none"/><circle cx="24" cy="40" r="3.5" fill="#E07A5F" stroke="none"/><circle cx="40" cy="38" r="4.2" fill="#E07A5F" stroke="none"/><g transform="translate(11,0)"><path d="M 80 24 C 74 14, 55 15, 55 30 C 55 44, 68 49, 79 42 C 87 37, 84 27, 80 24" stroke-width="5"/><path d="M 82 14 C 81 26, 79 38, 85 54" stroke-width="5"/><path d="M 101 2 C 98 14, 100 34, 104 54" stroke-width="5"/><path d="M 134 -2 C 126 -5, 115 3, 118 17 C 120 31, 122 43, 124 56" stroke-width="5"/><path d="M 108 24 C 117 20, 130 21, 138 26" stroke-width="4.5"/><path d="M 166 1 C 158 -3, 147 5, 149 19 C 151 33, 153 44, 155 56" stroke-width="5"/><path d="M 141 26 C 150 22, 162 23, 170 28" stroke-width="4.5"/><path d="M 204 26 C 198 16, 179 17, 178 32 C 177 45, 189 51, 202 44 C 209 40, 207 30, 204 26" stroke-width="5"/><path d="M 206 16 C 205 28, 203 40, 208 55" stroke-width="5"/></g></svg>';
+const ALFFA_SVG = '<svg viewBox="45 -8 230 72" height="14" style="opacity:0.55"><g fill="none" stroke="#c45" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(11,0)"><path d="M 80 24 C 74 14, 55 15, 55 30 C 55 44, 68 49, 79 42 C 87 37, 84 27, 80 24" stroke-width="5"/><path d="M 82 14 C 81 26, 79 38, 85 54" stroke-width="5"/><path d="M 101 2 C 98 14, 100 34, 104 54" stroke-width="5"/><path d="M 134 -2 C 126 -5, 115 3, 118 17 C 120 31, 122 43, 124 56" stroke-width="5"/><path d="M 108 24 C 117 20, 130 21, 138 26" stroke-width="4.5"/><path d="M 166 1 C 158 -3, 147 5, 149 19 C 151 33, 153 44, 155 56" stroke-width="5"/><path d="M 141 26 C 150 22, 162 23, 170 28" stroke-width="4.5"/><path d="M 204 26 C 198 16, 179 17, 178 32 C 177 45, 189 51, 202 44 C 209 40, 207 30, 204 26" stroke-width="5"/><path d="M 206 16 C 205 28, 203 40, 208 55" stroke-width="5"/></g></svg>';
 
 // ============================================================
 // SPA — Single Page Application
@@ -188,20 +221,35 @@ body {
 }
 .nav-link {
   font-size: 10px; color: #999; text-decoration: none;
-  padding: 4px 10px; border-radius: 4px;
+  padding: 4px 12px; border-radius: 4px;
+  display: inline-flex; align-items: center; justify-content: center;
   background: var(--bg2); border: 1px solid var(--border);
   cursor: pointer;
 }
 .nav-link:hover { color: var(--amber); border-color: var(--amber); }
 .nav-link.active { color: var(--amber); border-color: var(--amber); background: #BA751711; }
+@keyframes spark-in {
+  0% { transform: scale(0); opacity: 0; }
+  40% { transform: scale(1.3); opacity: 1; }
+  60% { transform: scale(1); opacity: 1; }
+  80% { transform: scale(1.1); opacity: 1; fill: #fff; }
+  100% { transform: scale(0); opacity: 0; }
+}
+.logo-spark-active .logo-spark { animation: spark-in 0.6s ease-out forwards; }
+.logo-spark-active .logo-spark:nth-child(1) { animation-delay: 0s; }
+.logo-spark-active .logo-spark:nth-child(2) { animation-delay: 0.15s; }
+.logo-spark-active .logo-spark:nth-child(3) { animation-delay: 0.3s; }
+.logo-spark-active .logo-spark:nth-child(4) { animation-delay: 0.45s; }
 .pp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
 .pp-header h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .pp-subtitle { font-size: 11px; color: #999; margin-top: 4px; }
-.pp-sync { font-size: 9px; color: #666; margin-top: 4px; }
+.pp-sync { font-size: 9px; color: #666; }
+@keyframes gentle-strobe { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+.sync-dot-live { animation: gentle-strobe 2s ease-in-out infinite; }
 .pp-stats { display: flex; gap: 18px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; }
 .pp-stat { display: flex; align-items: baseline; gap: 5px; }
 .pp-stat-value { font-size: 14px; font-weight: 700; }
-.pp-stat-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; }
+.pp-stat-label { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; }
 .pp-stat-sub { font-size: 10px; color: var(--text3); margin-left: 2px; }
 .pp-stat-sep { color: var(--border); font-size: 12px; user-select: none; opacity: 0.5; }
 .pp-progress { display: flex; align-items: center; gap: 8px; }
@@ -233,6 +281,24 @@ body {
 .logo-tooltip strong { color: #eee; }
 .logo-tooltip p { margin-bottom: 12px; }
 .logo-tooltip p:last-child { margin-bottom: 0; }
+.tooltip-close { position: absolute; top: 8px; right: 10px; font-size: 16px; color: #666; cursor: pointer; background: none; border: none; font-family: inherit; z-index: 1; }
+.tooltip-close:hover { color: var(--red); }
+.strachey-wrap { position: relative; display: inline; cursor: pointer; }
+.strachey-dots { color: var(--text3); letter-spacing: 2px; }
+.strachey-dots:hover { color: var(--text2); }
+.strachey-tooltip {
+  display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); z-index: 1000;
+  margin-top: 10px; width: 520px;
+  background: var(--bg1); border: 3px solid var(--amber); border-radius: 10px;
+  padding: 20px 24px; font-size: 11.5px; line-height: 1.65; color: var(--text);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  animation: rainbow-border 4s linear infinite;
+  font-style: italic;
+}
+.strachey-tooltip.visible { display: block; }
+.strachey-tooltip .strachey-attr { font-style: normal; margin-top: 12px; color: var(--text2); }
+.strachey-tooltip .strachey-attr a { color: var(--text2); text-decoration: none; border-bottom: 1px solid var(--border); }
+@media(max-width:640px) { .strachey-tooltip { width: 300px; } }
 
 /* === Alffa Video Popup === */
 .alffa-wrap { cursor: pointer; display: inline-flex; }
@@ -251,9 +317,8 @@ body {
   width: 26px; height: 26px; border-radius: 50%;
   background: rgba(0,0,0,0.7); border: 2px solid #999; color: #ccc;
   font-size: 14px; line-height: 22px; text-align: center;
-  cursor: pointer; display: none;
+  cursor: pointer;
 }
-.alffa-video-popup.pinned .alffa-video-close { display: block; }
 .alffa-video-close:hover { border-color: var(--red); color: var(--red); }
 
 /* === Graph View CSS === */
@@ -267,12 +332,13 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .stat-value { font-size: 22px; font-weight: 700; }
 .stat-label { font-size: 10px; color: #999; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
 
-.main-3col { display: grid; grid-template-columns: 1fr 360px; gap: 12px; align-items: start; }
+.main-3col { display: grid; grid-template-columns: 1fr 360px; gap: 12px; align-items: stretch; }
 .right-sidebar { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 12px; }
 .lessons-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--bg2); padding: 12px; overflow-y: auto; flex: 1; min-height: 0; }
 .panel-title { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.graph-wrap { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); overflow: hidden; }
 .graph-wrap svg { width: 100%; display: block; }
-.detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--bg2); flex-shrink: 0; height: 870px; overflow-y: auto; }
+.detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; overflow-y: auto; }
 .detail-panel::-webkit-scrollbar { width: 4px; }
 .detail-panel::-webkit-scrollbar-track { background: transparent; }
 .detail-panel::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
@@ -301,7 +367,7 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .dep-item { font-size: 11px; color: var(--text2); display: flex; align-items: center; gap: 4px; margin-bottom: 2px; }
 .millennium-box { margin-top: 12px; padding: 10px; border-radius: 6px; background: #99355611; border: 1px solid #99355633; font-size: 11px; color: #993556; line-height: 1.5; }
 
-.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; margin-bottom: 4px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; margin-bottom: 4px; justify-content: center; padding: 0 16px; }
 .legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--text3); }
 .legend-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 .legend-ms { width: 12px; height: 7px; border-radius: 2px; border: 1px dashed #99355688; display: inline-block; }
@@ -314,12 +380,17 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 
 .modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:100; align-items:center; justify-content:center; }
 .modal-content { background:#111; border:1px solid #333; border-radius:8px; width:90%; max-width:800px; max-height:85vh; overflow-y:auto; padding:20px; position:relative; }
-.modal-close { position:absolute; top:8px; right:12px; font-size:18px; color:#666; cursor:pointer; background:none; border:none; font-family:inherit; }
+.modal-close { position:absolute; top:8px; right:12px; font-size:18px; color:#666; cursor:pointer; background:none; border:none; font-family:inherit; z-index:1; }
 .modal-close:hover { color:#ccc; }
+.lean-copy { font-size:12px; color:#666; cursor:pointer; background:none; border:1px solid var(--border); padding:2px 6px; border-radius:3px; font-family:inherit; }
+.lean-copy:hover { color:var(--green); border-color:var(--green); }
+#lean-file-body pre { background:var(--bg1) !important; border-radius:6px; padding:16px; overflow-x:auto; }
+#lean-file-body code { background:none !important; }
+.lean-file-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-right:30px; }
 .modal-body { font-size:11px; color:#bbb; line-height:1.7; white-space:pre-wrap; }
 .modal-body h1,.modal-body h2,.modal-body h3 { color:#eee; margin:12px 0 4px; }
 .modal-body code { color:var(--green); background:#1a1a1a; padding:1px 4px; border-radius:2px; }
-.workflow { margin-top: 20px; padding: 12px; border-radius: 6px; background: var(--bg1); border: 1px solid var(--bg2); font-size: 10px; color: #444; line-height: 1.6; }
+.workflow { margin-top: 20px; padding: 12px 0; font-size: 10px; color: #444; line-height: 1.6; }
 .workflow .wf-label { color: var(--text3); font-weight: 600; }
 
 @media (max-width: 700px) {
@@ -327,63 +398,13 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
   .stats { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* === Table View CSS === */
-.chart-container { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); padding: 16px; margin-bottom: 20px; }
-.chart-title { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
-.chart-svg { width: 100%; }
-
-.table-container { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 20px; }
-.table-header {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 12px 16px; border-bottom: 1px solid var(--border);
-}
-.table-title { font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.05em; }
-.table-filter { display: flex; gap: 4px; }
-.filter-btn {
-  font-size: 9px; padding: 2px 8px; border-radius: 3px;
-  background: var(--bg2); border: 1px solid var(--border); color: var(--text3);
-  cursor: pointer; font-family: inherit;
-}
-.filter-btn.active { border-color: var(--amber); color: var(--amber); background: #BA751711; }
-
-.sorry-row {
-  display: grid; grid-template-columns: 24px 1fr 80px 70px 50px 50px;
-  align-items: center; padding: 8px 16px; border-bottom: 1px solid #1a1a1a11;
-  font-size: 11px; transition: background 0.15s;
-}
-.sorry-row:hover { background: #ffffff04; }
-.sorry-dot { width: 8px; height: 8px; border-radius: 50%; }
-.sorry-name { color: #ddd; font-weight: 500; }
-.sorry-file { color: var(--text3); font-size: 9px; }
-.sorry-diff { font-size: 9px; color: var(--text3); }
-.sorry-status { font-size: 9px; padding: 2px 6px; border-radius: 3px; text-align: center; font-weight: 600; }
-.sorry-count { font-size: 10px; color: var(--text3); text-align: right; }
-.sorry-blocks { font-size: 10px; color: var(--text3); text-align: right; }
-
-.sessions { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); padding: 16px; margin-bottom: 20px; }
-.session-entry { padding: 8px 0; border-bottom: 1px solid #1a1a1a; font-size: 11px; }
-.session-entry:last-child { border: none; }
-.session-id { color: var(--purple); font-weight: 600; }
-.session-time { color: var(--text3); font-size: 9px; }
-
-.table-workflow {
-  padding: 12px 16px; border-radius: 6px;
-  background: var(--bg1); border: 1px solid var(--border);
-  font-size: 10px; color: var(--text3); line-height: 1.7;
-}
-.table-workflow code { color: var(--green); }
 .loading { text-align: center; padding: 60px; color: var(--text3); }
 .error { text-align: center; padding: 60px; color: var(--red); }
-
-@media (max-width: 640px) {
-  .sorry-row { grid-template-columns: 20px 1fr 60px 50px; }
-  .sorry-file, .sorry-count, .sorry-blocks { display: none; }
-}
 
 /* === Live View CSS === */
 .live-container { width: 100%; }
 
-.main { display: grid; grid-template-columns: 280px 1fr; gap: 16px; height: calc(100vh - 60px); }
+.main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: calc(100vh - 60px); }
 @media(max-width:800px) { .main { grid-template-columns: 1fr; } .journal-panel { display: none; } }
 
 .journal-panel { display: flex; flex-direction: column; gap: 0; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; }
@@ -467,6 +488,17 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
   </div>
 </div>
 
+<div id="lean-file-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-content" style="position:relative">
+    <button class="modal-close" onclick="document.getElementById('lean-file-modal').style.display='none'">&times;</button>
+    <div class="lean-file-header">
+      <div id="lean-file-title" style="font-size:12px;color:var(--amber);font-weight:600"></div>
+      <button class="lean-copy" id="lean-copy-btn" title="Copy to clipboard">Copy</button>
+    </div>
+    <div class="modal-body" id="lean-file-body" style="font-size:12px;line-height:1.6">Loading...</div>
+  </div>
+</div>
+
 <div class="alffa-video-popup" id="alffa-video-popup"><button class="alffa-video-close" id="alffa-video-close">&times;</button><div id="alffa-video-content"></div></div>
 
 <div id="journal-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
@@ -486,7 +518,7 @@ var STATUS_COLORS = {
   blocked: "#5F5E5A", stuck: "#E24B4A", "in-progress": "#185FA5",
   planned: "#4A4A6A",
 };
-var PHASE_COLORS = { 1: "#1D9E75", 2: "#534AB7", 3: "#D85A30", 4: "#185FA5", 5: "#993556" };
+var PHASE_COLORS = { 1: "#FF4444", 2: "#FF8822", 3: "#FFCC00", 4: "#22DD77", 5: "#AA55FF" };
 var PHASE_NAMES = { 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize" };
 
 function getPhase(file) {
@@ -555,19 +587,20 @@ var appData = null;
 var currentView = 'graph';
 var logoTooltipVisible = false;
 var logoHoverTimer = null;
+var stracheyVisible = false;
+var stracheyHoverTimer = null;
 var alffaVideoVisible = false;
 var alffaVideoPinned = false;
 var alffaHoverTimer = null;
-var currentFilter = 'all';
 var selectedNode = null;
+var FOOTER_QUOTE = '<div style="text-align:justify;padding:24px 0 12px;font-size:10px;color:#555;font-style:italic;line-height:1.7">&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<br>&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" style="color:#666;text-decoration:none;border-bottom:1px solid #444">Christopher Strachey</a></div>';
 var claudeMdLoaded = false;
 
 var VIEW_TITLES = {
   graph: 'PhysProof \\u2014 Dependency Graph',
-  table: 'PhysProof \\u2014 Sorry Database',
   live: 'PhysProof \\u2014 Live Activity',
 };
-var VIEW_IDS = { '/': 'graph', '/table': 'table', '/live': 'live' };
+var VIEW_IDS = { '/': 'graph', '/live': 'live' };
 
 // ============================================================
 // Graph data (static node definitions)
@@ -1200,6 +1233,15 @@ NODES.forEach(function(n) {
   });
 });
 
+// Critical path edge set for highlighting
+var CRITICAL_PATH = ["unbounded_basic","adjoint","spectrum","pvm_bridge","spectral_measure","spectral_thm","stones_thm","ovd","wightman","ym_mass_gap"];
+var CRITICAL_EDGES = {};
+for (var ci = 0; ci < CRITICAL_PATH.length - 1; ci++) {
+  CRITICAL_EDGES[CRITICAL_PATH[ci] + '->' + CRITICAL_PATH[ci+1]] = true;
+}
+var CRITICAL_NODES = {};
+CRITICAL_PATH.forEach(function(id) { CRITICAL_NODES[id] = true; });
+
 var DIFF_STARS = {
   millennium: "\\u2605\\u2605\\u2605\\u2605\\u2605",
   "very-hard": "\\u2605\\u2605\\u2605\\u2605",
@@ -1271,23 +1313,21 @@ function trunc(s, n) { return s.length > n ? s.slice(0, n-1) + "\\u2026" : s; }
 
 function renderHeader() {
   // Skip re-render while popups are visible to avoid nuking them mid-use
-  if (logoTooltipVisible || alffaVideoPinned) return;
+  if (logoTooltipVisible || alffaVideoPinned || stracheyVisible) return;
   var navLinks = [
     { href: '/', label: 'Graph', id: 'graph' },
-    { href: '/table', label: 'Table', id: 'table' },
     { href: '/live', label: 'Live', id: 'live' },
   ];
-  var navHtml = navLinks.map(function(n) {
-    return '<a href="' + n.href + '" class="nav-link' + (n.id === currentView ? ' active' : '') + '" data-nav="' + n.id + '">' + n.label + '</a>';
-  }).join('');
-
   var syncHtml = '';
+  var isRecent = false;
+  var bsColor = 'var(--green)';
   if (appData) {
     var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
     var buildStatus = (appData.state && appData.state.build_status) || 'unknown';
     if (syncTime) {
-      var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
-      syncHtml = '<span style="color:' + bsColor + '">&bull;</span> Last synced ' + relTime(syncTime) + ' &middot; build: ' + esc(buildStatus);
+      bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
+      isRecent = (Date.now() - new Date(syncTime).getTime()) < 600000;
+      syncHtml = 'Last synced ' + relTime(syncTime) + ' | build: ' + esc(buildStatus);
     } else {
       syncHtml = '&#9675; no sync yet';
     }
@@ -1295,11 +1335,18 @@ function renderHeader() {
     syncHtml = '&#9675; loading...';
   }
 
+  var liveDot = isRecent ? '<span style="color:' + bsColor + ';font-size:16px;margin-right:5px;vertical-align:middle" class="sync-dot-live">&bull;</span>' : '';
+  var navHtml = navLinks.map(function(n) {
+    var label = n.label;
+    if (n.id === 'live') label = liveDot + label;
+    return '<a href="' + n.href + '" class="nav-link' + (n.id === currentView ? ' active' : '') + '" data-nav="' + n.id + '">' + label + '</a>';
+  }).join('');
+
   document.getElementById('header').innerHTML =
     '<div class="pp-header">'
-    + '<div style="display:flex;align-items:center;gap:14px">'
-    + '<div class="logo-wrap" id="logo-wrap">${LOGO_SVG}<div class="logo-tooltip" id="logo-tooltip">'
-    + '<p><strong>1. The U-loop</strong> \u2014 The overall shape references John Archibald Wheeler\u2019s \u201Cparticipatory universe\u201D diagram: a U where the observer at one end looks back at the origin, creating a self-referential loop. Wheeler argued reality is a closed circuit between observer and observed. The loop is continuous but open at the top \u2014 it reaches <em>toward</em> closure without claiming completion, mirroring the subtitle\u2019s \u201Ctoward a formally tractable, constructive \u2018it from bit.\u2019\u201D</p>'
+    + '<div style="display:flex;align-items:flex-start;gap:14px">'
+    + '<div class="logo-wrap" id="logo-wrap" style="margin-top:6px">${LOGO_SVG}<div class="logo-tooltip" id="logo-tooltip"><button class="tooltip-close" id="logo-tooltip-close">&times;</button>'
+    + '<p><strong>1. The U-loop</strong> \u2014 The overall shape references John Archibald Wheeler\u2019s \u201Cparticipatory universe\u201D diagram: a U where the observer at one end looks back at the origin, creating a self-referential loop. Wheeler argued reality is a closed circuit between observer and observed. The loop is continuous but open at the top \u2014 it reaches <em>toward</em> closure without claiming completion, mirroring the subtitle\u2019s \u201Ctoward a tractable, constructive \u2018it from bit.\u2019\u201D</p>'
     + '<p><strong>Filled dot (left) = \u201CBit\u201D</strong> \u2014 Represents constructive proof, type theory, formal information. It\u2019s solid because proofs in constructive type theory are <em>witnesses</em> \u2014 complete computational objects you can run, not just existence claims. The line merges seamlessly into it: in a constructive foundation, the formal system is self-contained and self-justifying.</p>'
     + '<p><strong>Open dot (right) = \u201CIt\u201D</strong> \u2014 Represents physics, physical reality. It\u2019s hollow because reality is what the formalization reaches toward but doesn\u2019t claim to <em>be</em>. The line meets it from outside without penetrating the interior \u2014 foundational physics is the target, not the starting material. The openness also signals the empirical: physics always has room for the next observation to reshape the structure.</p>'
     + '<p><strong>The gapped turnstile</strong> \u2014 The two horizontal bars form a broken turnstile symbol (\u22A2), which in logic and type theory means \u201Cproves\u201D or \u201Cthe context entails the term.\u201D The gap between them serves double duty:</p>'
@@ -1307,14 +1354,14 @@ function renderHeader() {
     + '<p>\u2022 It represents the <strong>constructive gap</strong> \u2014 the space between what type theory can currently formalize (classical gauge fields, categorical quantum mechanics) and what remains unconstructed (non-perturbative QFT, renormalization, confinement). The project lives in this gap, working to narrow it</p>'
     + '</div></div>'
     + '<div>'
-    + '<h1 style="display:flex;align-items:center;gap:10px">PhysProof <span class="alffa-wrap" id="alffa-wrap">${ALFFA_SVG}</span></h1>'
-    + '<div class="pp-subtitle">Formalizing foundational physics in computational type theory &mdash; toward a formally tractable, constructive \\u201cit from bit\\u201d &nbsp;<a href="#" onclick="document.getElementById(\\u0027claude-md-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="color:var(--amber);text-decoration:none;font-size:9px;border:1px solid var(--amber);padding:1px 5px;border-radius:3px;opacity:0.7">CLAUDE.md</a></div>'
+    + '<h1 style="display:flex;align-items:flex-start;gap:2px">PhysProof<span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span></h1>'
+    + '<div class="pp-subtitle">Formalizing foundational physics in computational type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive \\u201cit from bit\\u201d &nbsp;<a href="#" onclick="document.getElementById(\\u0027claude-md-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="color:var(--amber);text-decoration:none;font-size:9px;border:1px solid var(--amber);padding:1px 5px;border-radius:3px;opacity:0.7">CLAUDE.md</a></div>'
     + '<div id="stats-inline"></div>'
     + '</div>'
     + '</div>'
-    + '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">'
-    + '<div style="display:flex;gap:6px">' + navHtml + '</div>'
+    + '<div style="display:flex;align-items:center;gap:12px">'
     + '<div class="pp-sync">' + syncHtml + '</div>'
+    + '<div style="display:flex;gap:6px">' + navHtml + '</div>'
     + '</div>'
     + '</div>';
 
@@ -1327,43 +1374,83 @@ function renderHeader() {
     });
   });
 
-  // Logo tooltip: show after 1.43s hover, persist while hovering
+  // Logo tooltip: click to toggle
   var logoWrap = document.getElementById('logo-wrap');
   var logoTip = document.getElementById('logo-tooltip');
+  var logoClose = document.getElementById('logo-tooltip-close');
+  var sparkTimer = null;
+  function triggerSparks() {
+    var sparks = document.getElementById('logo-sparks');
+    if (!sparks) return;
+    sparks.style.opacity = '1';
+    sparks.classList.add('logo-spark-active');
+    setTimeout(function() {
+      sparks.classList.remove('logo-spark-active');
+      sparks.style.opacity = '0';
+    }, 1200);
+  }
+  function cancelSparks() {
+    clearTimeout(sparkTimer);
+    sparkTimer = null;
+    var sparks = document.getElementById('logo-sparks');
+    if (sparks) { sparks.classList.remove('logo-spark-active'); sparks.style.opacity = '0'; }
+  }
   if (logoWrap && logoTip) {
-    // Restore state after re-render
     if (logoTooltipVisible) logoTip.classList.add('visible');
-    logoWrap.addEventListener('mouseenter', function() {
-      logoHoverTimer = setTimeout(function() {
-        logoTooltipVisible = true;
-        logoTip.classList.add('visible');
-      }, 1430);
+    logoWrap.addEventListener('click', function() {
+      logoTooltipVisible = !logoTooltipVisible;
+      logoTip.classList.toggle('visible');
+      if (logoTooltipVisible) {
+        sparkTimer = setTimeout(triggerSparks, 4300);
+      } else {
+        cancelSparks();
+      }
     });
-    logoWrap.addEventListener('mouseleave', function() {
-      clearTimeout(logoHoverTimer);
-      logoHoverTimer = null;
+  }
+  if (logoClose) {
+    logoClose.addEventListener('click', function(e) {
+      e.stopPropagation();
       logoTooltipVisible = false;
       logoTip.classList.remove('visible');
+      cancelSparks();
     });
   }
 
-  // Alffa video: hover 1.43s to show, click to pin, close button to dismiss
+  // Strachey quote: click to toggle
+  var stracheyWrap = document.getElementById('strachey-wrap');
+  var stracheyTip = document.getElementById('strachey-tooltip');
+  var stracheyClose = document.getElementById('strachey-tooltip-close');
+  if (stracheyWrap && stracheyTip) {
+    if (stracheyVisible) stracheyTip.classList.add('visible');
+    stracheyWrap.addEventListener('click', function() {
+      stracheyVisible = !stracheyVisible;
+      stracheyTip.classList.toggle('visible');
+    });
+  }
+  if (stracheyClose) {
+    stracheyClose.addEventListener('click', function(e) {
+      e.stopPropagation();
+      stracheyVisible = false;
+      stracheyTip.classList.remove('visible');
+    });
+  }
+
+  // Alffa video: click to toggle
   var alffaWrap = document.getElementById('alffa-wrap');
   var alffaPopup = document.getElementById('alffa-video-popup');
   var alffaContent = document.getElementById('alffa-video-content');
   var alffaClose = document.getElementById('alffa-video-close');
-  var alffaCursorX = 0, alffaCursorY = 0;
 
   function showAlffaVideo() {
+    var rect = alffaWrap.getBoundingClientRect();
     var popW = 533, popH = 400;
-    var left = alffaCursorX + 16;
-    var top = alffaCursorY - popH / 2;
-    if (left + popW > window.innerWidth) left = alffaCursorX - popW - 16;
-    if (top < 8) top = 8;
+    var left = rect.right + 16;
+    var top = rect.top;
+    if (left + popW > window.innerWidth) left = rect.left - popW - 16;
     if (top + popH > window.innerHeight - 8) top = window.innerHeight - popH - 8;
+    if (top < 8) top = 8;
     alffaPopup.style.left = left + 'px';
     alffaPopup.style.top = top + 'px';
-    // Make visible FIRST, then insert iframe so autoplay fires while visible
     alffaPopup.classList.add('visible');
     alffaVideoVisible = true;
     requestAnimationFrame(function() {
@@ -1372,47 +1459,15 @@ function renderHeader() {
   }
 
   function hideAlffaVideo() {
-    clearTimeout(alffaHoverTimer);
-    alffaHoverTimer = null;
     alffaVideoVisible = false;
-    alffaVideoPinned = false;
-    alffaPopup.classList.remove('visible', 'pinned');
+    alffaPopup.classList.remove('visible');
     alffaContent.innerHTML = '';
   }
 
   if (alffaWrap) {
-    alffaWrap.addEventListener('mousemove', function(e) {
-      alffaCursorX = e.clientX;
-      alffaCursorY = e.clientY;
-    });
-    alffaWrap.addEventListener('mouseenter', function(e) {
-      if (alffaVideoPinned) return;
-      alffaCursorX = e.clientX;
-      alffaCursorY = e.clientY;
-      alffaHoverTimer = setTimeout(showAlffaVideo, 1430);
-    });
-    alffaWrap.addEventListener('mouseleave', function() {
-      if (alffaVideoPinned) return;
-      clearTimeout(alffaHoverTimer);
-      alffaHoverTimer = null;
-      if (alffaVideoVisible) {
-        alffaVideoVisible = false;
-        alffaPopup.classList.remove('visible');
-        alffaContent.innerHTML = '';
-      }
-    });
-    // Click to pin
     alffaWrap.addEventListener('click', function() {
-      if (alffaVideoVisible && !alffaVideoPinned) {
-        alffaVideoPinned = true;
-        alffaPopup.classList.add('pinned');
-      } else if (!alffaVideoVisible) {
-        alffaCursorX = alffaWrap.getBoundingClientRect().right;
-        alffaCursorY = alffaWrap.getBoundingClientRect().top;
-        showAlffaVideo();
-        alffaVideoPinned = true;
-        alffaPopup.classList.add('pinned');
-      }
+      if (alffaVideoVisible) { hideAlffaVideo(); }
+      else { showAlffaVideo(); }
     });
   }
   if (alffaClose) {
@@ -1432,6 +1487,9 @@ function renderStats() {
 
   // Compute stats from sorry_db (source of truth), aggregated per file
   var totalSorry = 0, doneSorry = 0, moduleCount = 0, fileStatusCounts = {};
+  // Sum proven count from session journals (more accurate than sorry-db scanner)
+  var sessionProven = 0;
+  (appData.sessions || []).forEach(function(s) { sessionProven += (s.sorrys_proved || 0); });
   if (sorrys.length > 0) {
     var fileMap = {};
     sorrys.forEach(function(s) {
@@ -1484,28 +1542,26 @@ function renderStats() {
   var stuckCount = fileStatusCounts["stuck"]||0;
   var inProgressCount = fileStatusCounts["in-progress"]||0;
   var doneModules = fileStatusCounts["done"]||0;
-  var totalAllSorry = totalSorry + doneSorry;
-  var pct = totalAllSorry > 0 ? Math.round(doneSorry / totalAllSorry * 100) : 0;
+  // Use session journal proven count (accurate) over sorry-db done count (misses new lemmas)
+  var provenCount = Math.max(doneSorry, sessionProven);
+  var totalAllSorry = totalSorry + provenCount;
+  var pct = totalAllSorry > 0 ? Math.round(provenCount / totalAllSorry * 100) : 0;
   var sessionCount = (appData.sessions || []).length;
   var eventCount = (appData.events || []).length;
 
   var sep = '<span class="pp-stat-sep">|</span>';
   var html = '<div class="pp-stats">';
-  // Proof completion
-  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--green)">'+doneSorry+'</div><div class="pp-stat-label">proven</div></div>';
-  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text3)">/</div></div>';
-  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--red)">'+totalSorry+'</div><div class="pp-stat-label">open</div></div>';
+  // Sorrys: proven / open (tight grouping)
+  html += '<div class="pp-stat" style="gap:3px"><div class="pp-stat-value" style="color:var(--green)">'+provenCount+'</div><div class="pp-stat-value" style="color:var(--text3);font-size:14px">/</div><div class="pp-stat-value" style="color:var(--red)">'+totalSorry+'</div><div class="pp-stat-label">sorrys proved / open</div></div>';
   html += sep;
-  // Modules
-  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text)">'+moduleCount+'</div><div class="pp-stat-label">modules</div></div>';
-  html += sep;
-  // Work status
-  if (inProgressCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--blue)">'+inProgressCount+'</div><div class="pp-stat-label">in progress</div></div>'; html += sep; }
-  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--amber)">'+readyCount+'</div><div class="pp-stat-label">ready</div></div>';
+  // Ready to attempt
+  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--amber)">'+readyCount+'</div><div class="pp-stat-label">ready to attempt</div></div>';
   if (blockedCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--gray)">'+blockedCount+'</div><div class="pp-stat-label">blocked</div></div>'; }
   if (stuckCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--red)">'+stuckCount+'</div><div class="pp-stat-label">stuck</div></div>'; }
+  if (inProgressCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--blue)">'+inProgressCount+'</div><div class="pp-stat-label">in progress</div></div>'; }
   html += sep;
-  // Activity
+  // Project scope
+  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text)">'+moduleCount+'</div><div class="pp-stat-label">lean files</div></div>';
   html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--pink)">'+milestones+'</div><div class="pp-stat-label">milestones</div></div>';
   html += sep;
   html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--purple)">'+sessionCount+'</div><div class="pp-stat-label">sessions</div></div>';
@@ -1524,9 +1580,11 @@ function mergeApiData(sorrys) {
   var fileMap = {};
   sorrys.forEach(function(s) {
     var f = (s.file || "").replace(/^PhysProof\\//, "");
-    if (!fileMap[f]) fileMap[f] = { total: 0, done: 0, statuses: [], difficulties: [] };
+    var sc = s.sorry_count || 1;
+    if (!fileMap[f]) fileMap[f] = { total: 0, done: 0, tokens: 0, doneTokens: 0, statuses: [], difficulties: [] };
     fileMap[f].total++;
-    if (s.status === "done") fileMap[f].done++;
+    fileMap[f].tokens += sc;
+    if (s.status === "done") { fileMap[f].done++; fileMap[f].doneTokens += sc; }
     fileMap[f].statuses.push(s.status);
     if (s.difficulty) fileMap[f].difficulties.push(s.difficulty);
   });
@@ -1534,7 +1592,7 @@ function mergeApiData(sorrys) {
   NODES.forEach(function(n) {
     var fm = fileMap[n.file];
     if (fm) {
-      n.sorry = fm.total - fm.done;
+      n.sorry = fm.tokens - fm.doneTokens;
       if (fm.done === fm.total) {
         n.status = "done";
       } else if (fm.statuses.indexOf("stuck") >= 0) {
@@ -1563,20 +1621,12 @@ function renderGraphView() {
     + '<div class="graph-wrap">'
     + '<div id="graph-svg"></div>'
     + '<div id="legend"></div>'
-    + '<div id="critical-path"></div>'
     + '</div>'
     + '<div class="right-sidebar">'
     + '<div class="detail-panel" id="detail-panel">'
     + '<div class="detail-empty">Click a node to inspect</div>'
     + '</div>'
     + '</div>'
-    + '</div>'
-    + '<div class="workflow">'
-    + '<span class="wf-label">WORKFLOW: </span>'
-    + '<span style="color:var(--green)">make session</span> &rarr; Claude Code reads briefing &rarr; picks top sorry &rarr; '
-    + 'edit/<span style="color:var(--amber)">lake build</span>/fix loop &rarr; '
-    + '<span style="color:var(--purple)">update-sorry.py</span> &rarr; journal &rarr; '
-    + '<span style="color:var(--coral)">make end</span>'
     + '</div>';
 
   content.innerHTML = html;
@@ -1584,7 +1634,6 @@ function renderGraphView() {
   renderGraph();
   renderDetail();
   renderLegend();
-  renderCriticalPath();
 }
 
 function renderGraph() {
@@ -1697,44 +1746,70 @@ function renderGraph() {
 
   var svg = '<svg viewBox="0 0 '+W+' '+svgH+'" style="background:#0c0c0c;border-radius:8px">';
 
+  // Phase tinted backgrounds (drawn first, behind everything)
+  phaseBgs.forEach(function(b) {
+    var phC = PHASE_COLORS[b.p];
+    svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="'+phC+'" opacity="0.12"/>';
+  });
+
+  // Edges drawn next (see below), then phase labels drawn on top after edges
+  var phaseLabelsHtml = '';
   phaseBgs.forEach(function(b) {
     var ps = phaseStats[b.p];
     var pct = ps.total > 0 ? Math.round((ps.done / ps.total) * 100) : 0;
     var pctW = ps.total > 0 ? (ps.done / ps.total) * 100 : 0;
     var phC = PHASE_COLORS[b.p];
-    svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="'+phC+'" opacity="0.12"/>';
-    svg += '<text x="6" y="'+(b.y+14)+'" font-size="9" fill="'+phC+'" opacity="1"'
+    var phLabel = 'PHASE '+b.p+': '+PHASE_NAMES[b.p].toUpperCase();
+    var lblW = phLabel.length * 8.5 + 16;
+    phaseLabelsHtml += '<rect x="0" y="'+(b.y)+'" width="'+lblW+'" height="26" fill="#0c0c0c" opacity="0.9"/>';
+    phaseLabelsHtml += '<text x="8" y="'+(b.y+18)+'" font-size="14" fill="'+phC+'" opacity="1"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600" letter-spacing="0.08em">'
-      + 'PHASE '+b.p+': '+PHASE_NAMES[b.p].toUpperCase()+'</text>';
-    var barW = 120, barH = 8, barX = W - barW - 6, barY = b.y + 5;
-    svg += '<rect x="'+barX+'" y="'+barY+'" width="'+barW+'" height="'+barH+'" rx="3" fill="#1a1a1a"/>';
+      + phLabel+'</text>';
+    var barW = 140, barH = 8, barX = W - barW - 8, barY = b.y + 7;
+    phaseLabelsHtml += '<rect x="'+(barX-6)+'" y="'+(b.y)+'" width="'+(barW+20)+'" height="26" fill="#0c0c0c" opacity="0.9"/>';
+    phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+barW+'" height="'+barH+'" rx="3" fill="#1a1a1a"/>';
     if (pctW > 0) {
-      svg += '<rect x="'+barX+'" y="'+barY+'" width="'+(barW * pctW / 100)+'" height="'+barH+'" rx="3" fill="'+phC+'" opacity="0.7"/>';
+      phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+(barW * pctW / 100)+'" height="'+barH+'" rx="3" fill="'+phC+'" opacity="0.7"/>';
     }
-    svg += '<text x="'+(barX - 4)+'" y="'+(barY + 7)+'" text-anchor="end" font-size="8" fill="'+phC+'" opacity="0.9"'
+    phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + 9)+'" text-anchor="end" font-size="14" fill="'+phC+'" opacity="0.9"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="500">'
       + ps.done+'/'+ps.total+' · '+pct+'%</text>';
   });
 
-  EDGES.forEach(function(e) {
+  // Helper to compute edge path
+  function edgePath(e) {
     var from = NODES.find(function(n){return n.id===e.from;});
     var to = NODES.find(function(n){return n.id===e.to;});
-    if (!from || !to) return;
+    if (!from || !to) return null;
     var x1 = gx(from), y1 = gy(from), x2 = gx(to), y2 = gy(to);
-    var isSelected = selectedNode && (selectedNode.id === e.from || selectedNode.id === e.to);
     var dy = y2 - y1;
-    // Vertical exit/entry points
     var ey1 = y1 + nodeH/2, ey2 = y2 - nodeH/2;
-    // For same-row or close nodes, use side exits
-    if (Math.abs(dy) < rowH * 0.3) {
-      ey1 = y1; ey2 = y2;
-    }
-    var mx = (x1 + x2) / 2;
-    var my = (ey1 + ey2) / 2;
-    svg += '<path d="M'+x1+' '+ey1+' C'+x1+' '+my+', '+x2+' '+my+', '+x2+' '+ey2+'"'
-      + ' fill="none" stroke="'+(isSelected ? '#BA7517' : '#555')+'"'
+    if (Math.abs(dy) < rowH * 0.3) { ey1 = y1; ey2 = y2; }
+    var mx = (x1 + x2) / 2, my = (ey1 + ey2) / 2;
+    return 'M'+x1+' '+ey1+' C'+x1+' '+my+', '+x2+' '+my+', '+x2+' '+ey2;
+  }
+  // Render normal edges first (underneath)
+  EDGES.forEach(function(e) {
+    var isCritical = !!(CRITICAL_EDGES[e.from + '->' + e.to] || CRITICAL_EDGES[e.to + '->' + e.from]);
+    if (isCritical) return;
+    var d = edgePath(e);
+    if (!d) return;
+    var isSelected = selectedNode && (selectedNode.id === e.from || selectedNode.id === e.to);
+    svg += '<path d="'+d+'" fill="none" stroke="'+(isSelected ? '#BA7517' : '#555')+'"'
       + ' stroke-width="'+(isSelected ? 1.5 : 0.8)+'" opacity="'+(isSelected ? 1 : 0.5)+'"/>';
   });
+  // Render critical path edges on top — bright blue with glow
+  EDGES.forEach(function(e) {
+    var isCritical = !!(CRITICAL_EDGES[e.from + '->' + e.to] || CRITICAL_EDGES[e.to + '->' + e.from]);
+    if (!isCritical) return;
+    var d = edgePath(e);
+    if (!d) return;
+    svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="6" opacity="0.15"/>';
+    svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="2.5" opacity="0.9"/>';
+  });
+
+  // Phase labels on top of edges
+  svg += phaseLabelsHtml;
 
   NODES.forEach(function(n) {
     var px = gx(n), py = gy(n);
@@ -1755,10 +1830,13 @@ function renderGraph() {
     }
 
     var isPlanned = n.status === "planned";
+    var isCriticalNode = !!CRITICAL_NODES[n.id];
+    var nodeStroke = isSelected ? sc : isPlanned ? '#3a3a50' : isCriticalNode ? '#3B82F6' : '#4a4a4a';
+    var nodeStrokeW = isSelected ? 1.5 : isCriticalNode ? 1.5 : 1;
     svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5"'
       + ' fill="'+(isSelected ? '#222' : (isPlanned ? '#131318' : '#191919'))+'"'
-      + ' stroke="'+(isSelected ? sc : (isPlanned ? '#3a3a50' : '#4a4a4a'))+'"'
-      + ' stroke-width="'+(isSelected ? 1.5 : 1)+'"'
+      + ' stroke="'+nodeStroke+'"'
+      + ' stroke-width="'+nodeStrokeW+'"'
       + (isPlanned ? ' stroke-dasharray="4 2"' : '') +'/>';
     svg += '<circle cx="'+(px-nodeW/2+10)+'" cy="'+(py-6)+'" r="4" fill="'+sc+'"/>';
 
@@ -1817,14 +1895,14 @@ function renderDetail() {
 
   // Status grid
   html += '<div class="detail-grid">';
-  [["Status", n.status], ["Difficulty", n.difficulty], ["Sorry\u2019s", n.sorry], ["File", (n.file||"").split("/").pop()]].forEach(function(kv) {
+  [["Status", n.status], ["Difficulty", n.difficulty], ["Sorry\u2019s", n.sorry]].forEach(function(kv) {
     html += '<div><span class="k">'+kv[0]+': </span><span class="v">'+esc(String(kv[1]))+'</span></div>';
   });
+  if (n.file) {
+    html += '<div><span class="k">File: </span><a href="#" class="lean-file-link" data-file="PhysProof/'+esc(n.file)+'" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--border)">'+esc((n.file||"").split("/").pop())+'</a></div>';
+  }
   html += '</div>';
 
-  if (n.file) {
-    html += '<div class="detail-file">PhysProof/'+esc(n.file)+'</div>';
-  }
 
   // Description box with source
   if (nref) {
@@ -1885,6 +1963,81 @@ function renderDetail() {
     html += '</div>';
   }
 
+  // Sorrys in this file
+  if (n.file && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) {
+    var nodePath = n.file.replace(/\\.lean$/, '');
+    var fileSorrys = appData.state.sorry_db.sorrys.filter(function(s) {
+      if (!s.file || s.status === 'done') return false;
+      var sf = s.file.replace(/\\.lean$/, '');
+      return sf.indexOf(nodePath) >= 0;
+    });
+    if (fileSorrys.length > 0) {
+      var totalTokens = fileSorrys.reduce(function(a, s) { return a + (s.sorry_count || 1); }, 0);
+      var withStrategy = fileSorrys.filter(function(s) { return s.strategy; }).length;
+      var withRef = fileSorrys.filter(function(s) { return s.reference; }).length;
+      var thms = fileSorrys.filter(function(s) { return s.kind === 'theorem'; }).length;
+      var defs = fileSorrys.filter(function(s) { return s.kind === 'def'; }).length;
+
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title" style="color:var(--cyan)">Open sorrys (' + totalTokens + ' sorry tokens in ' + fileSorrys.length + ' declarations)</div>';
+
+      // Summary badges
+      html += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">';
+      if (thms) html += '<span style="font-size:8px;padding:2px 6px;border-radius:3px;background:#185FA522;color:#3399FF">'+thms+' theorems</span>';
+      if (defs) html += '<span style="font-size:8px;padding:2px 6px;border-radius:3px;background:#534AB722;color:#AA55FF">'+defs+' definitions</span>';
+      if (withStrategy) html += '<span style="font-size:8px;padding:2px 6px;border-radius:3px;background:#1D9E7522;color:#22DD77">'+withStrategy+' have strategy</span>';
+      if (withRef) html += '<span style="font-size:8px;padding:2px 6px;border-radius:3px;background:#BA751722;color:var(--amber)">'+withRef+' have references</span>';
+      var needsResearch = fileSorrys.filter(function(s) { return !s.strategy && !s.reference; }).length;
+      if (needsResearch) html += '<span style="font-size:8px;padding:2px 6px;border-radius:3px;background:#E24B4A22;color:var(--red)">'+needsResearch+' need research</span>';
+      html += '</div>';
+
+      fileSorrys.forEach(function(s) {
+        var sSc = STATUS_COLORS[s.status] || '#555';
+        var count = s.sorry_count || 1;
+        var kindColor = s.kind === 'theorem' ? '#3399FF' : (s.kind === 'def' ? '#AA55FF' : '#888');
+        var kindLabel = s.kind === 'theorem' ? 'thm' : (s.kind === 'def' ? 'def' : (s.kind || '?'));
+
+        html += '<div style="margin-bottom:8px;padding:6px 8px;background:#0d0d0d;border-radius:4px;border-left:2px solid '+sSc+'">';
+
+        // Header row: kind badge, name, sorry count, difficulty
+        html += '<div style="display:flex;align-items:center;gap:5px;font-size:10px;margin-bottom:3px">';
+        html += '<span style="font-size:7px;padding:1px 4px;border-radius:2px;background:'+kindColor+'22;color:'+kindColor+';font-weight:700;text-transform:uppercase;flex-shrink:0">'+kindLabel+'</span>';
+        html += '<span style="font-family:monospace;color:#ddd;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+esc(s.name || '')+'">'+esc(s.name || 'unknown')+'</span>';
+        if (count > 1) {
+          html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:var(--amber);color:#000;font-weight:700;flex-shrink:0">'+count+'</span>';
+        }
+        if (s.difficulty && s.difficulty !== 'unknown') {
+          var diffColors = {easy:'#22DD77','medium':'#FFCC00','hard':'#FF8822','very-hard':'#FF4444','millennium':'#AA55FF'};
+          html += '<span style="font-size:7px;color:'+(diffColors[s.difficulty]||'#888')+';flex-shrink:0;font-weight:600">'+esc(s.difficulty)+'</span>';
+        }
+        html += '</div>';
+
+        // Description
+        if (s.description) {
+          html += '<div style="font-size:9px;color:var(--text2);line-height:1.5;margin-top:2px">'+esc(s.description)+'</div>';
+        }
+
+        // Strategy
+        if (s.strategy) {
+          html += '<div style="font-size:9px;color:#22DD77;line-height:1.4;margin-top:4px"><span style="font-weight:600;color:#22DD77aa">Strategy:</span> '+esc(s.strategy)+'</div>';
+        }
+
+        // Reference
+        if (s.reference) {
+          html += '<div style="font-size:9px;color:var(--amber);line-height:1.4;margin-top:2px"><span style="font-weight:600;color:#BA7517aa">Ref:</span> '+esc(s.reference)+'</div>';
+        }
+
+        // Estimated lines
+        if (s.estimated_lines && s.estimated_lines > 0) {
+          html += '<div style="font-size:8px;color:var(--text3);margin-top:2px">~'+s.estimated_lines+' lines est.</div>';
+        }
+
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+  }
+
   // Millennium special box
   if (n.id === "ym_mass_gap") {
     html += '<div class="millennium-box">Clay Millennium Prize Problem #6. Worth $1,000,000. '
@@ -1895,7 +2048,68 @@ function renderDetail() {
   html += '</div>';
   panel.innerHTML = html;
   panel.scrollTop = 0;
+
+  // Bind lean file links
+  panel.querySelectorAll('.lean-file-link').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      openLeanFile(el.getAttribute('data-file'));
+    });
+  });
+
 }
+
+var shikiHighlighter = null;
+function openLeanFile(filePath) {
+  var modal = document.getElementById('lean-file-modal');
+  var body = document.getElementById('lean-file-body');
+  var title = document.getElementById('lean-file-title');
+  title.textContent = filePath;
+  body.innerHTML = '<span style="color:#666">Loading...</span>';
+  modal.style.display = 'flex';
+
+  fetch('/api/file?path=' + encodeURIComponent(filePath))
+    .then(function(r) {
+      if (!r.ok) throw new Error('File not found');
+      return r.text();
+    })
+    .then(function(code) {
+      // Store raw code for copy button
+      body.setAttribute('data-raw', code);
+      // Try Shiki highlighting
+      if (shikiHighlighter) {
+        body.innerHTML = shikiHighlighter.codeToHtml(code, { lang: 'lean4', theme: 'github-dark' });
+        return;
+      }
+      // Load Shiki on first use
+      body.innerHTML = '<span style="color:#666">Loading syntax highlighter...</span>';
+      import('https://esm.sh/shiki@3.4.2').then(function(mod) {
+        return mod.createHighlighter({ themes: ['github-dark'], langs: ['lean4'] });
+      }).then(function(hl) {
+        shikiHighlighter = hl;
+        body.innerHTML = hl.codeToHtml(code, { lang: 'lean4', theme: 'github-dark' });
+      }).catch(function() {
+        // Fallback: plain pre
+        body.innerHTML = '<pre style="color:#ccc;white-space:pre-wrap">' + esc(code) + '</pre>';
+      });
+    })
+    .catch(function(err) {
+      body.innerHTML = '<span style="color:var(--red)">' + esc(err.message) + '</span>';
+    });
+}
+
+// Copy button handler
+document.getElementById('lean-copy-btn').addEventListener('click', function() {
+  var raw = document.getElementById('lean-file-body').getAttribute('data-raw');
+  if (raw) {
+    navigator.clipboard.writeText(raw).then(function() {
+      var btn = document.getElementById('lean-copy-btn');
+      btn.textContent = 'Copied!';
+      btn.style.color = 'var(--green)';
+      setTimeout(function() { btn.textContent = 'Copy'; btn.style.color = ''; }, 1500);
+    });
+  }
+});
 
 function renderLegend() {
   var legendEl = document.getElementById("legend");
@@ -1907,122 +2121,12 @@ function renderLegend() {
   html += '<div class="legend-item"><span class="legend-ms"></span>milestone</div>';
   html += '<div class="legend-item" style="margin-left:8px;color:#999">\\u2605 = difficulty</div>';
   html += '<div class="legend-item" style="color:#999">N sorry = open proofs</div>';
+  html += '<div class="legend-item" style="margin-left:8px"><span style="display:inline-block;width:18px;height:2.5px;background:#3B82F6;border-radius:1px;vertical-align:middle"></span> critical path</div>';
+  html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:1.5px;background:#BA7517;border-radius:1px;vertical-align:middle"></span> selected</div>';
   html += '</div>';
   legendEl.innerHTML = html;
 }
 
-function renderCriticalPath() {
-  var cpEl = document.getElementById("critical-path");
-  if (!cpEl) return;
-  var path = ["unbounded_basic","adjoint","spectrum","pvm_bridge","spectral_measure","spectral_thm","stones_thm","ovd","wightman","ym_mass_gap"];
-  var html = '<div class="critical-path"><div class="cp-title">Critical path \\u2192 Yang-Mills</div><div class="cp-items">';
-  path.forEach(function(id, i) {
-    var n = NODES.find(function(x){return x.id===id;});
-    if (!n) return;
-    var sc = STATUS_COLORS[n.status];
-    html += '<div class="cp-node" style="background:'+sc+'22;color:'+sc+';border:1px solid '+sc+'44">'+esc(trunc(n.label, 12))+'</div>';
-    if (i < path.length - 1) html += '<span class="cp-arrow">\\u2192</span>';
-  });
-  html += '</div></div>';
-  cpEl.innerHTML = html;
-}
-
-// ============================================================
-// Table View
-// ============================================================
-
-function renderTableView() {
-  if (!appData) return;
-  var state = appData.state;
-  var sessions = appData.sessions;
-  var history = appData.history;
-  var db = (state && state.sorry_db) || { stats: {}, sorrys: [] };
-  var stats = db.stats || {};
-  var sorrys = db.sorrys || [];
-
-  var filtered = sorrys.filter(function(s) {
-    if (currentFilter === 'all') return s.status !== 'done';
-    return s.status === currentFilter;
-  });
-
-  var chartData = (history || []).slice(-40);
-
-  var content = document.getElementById('content');
-  var html = '<div style="max-width:960px;margin:0 auto">';
-
-  // Chart
-  if (chartData.length > 1) {
-    html += renderChart(chartData);
-  }
-
-  // Table
-  html += '<div class="table-container">'
-    + '<div class="table-header">'
-    + '<div class="table-title">Sorry Database (' + filtered.length + ')</div>'
-    + '<div class="table-filter">'
-    + ['all','open','ready','blocked','stuck','done'].map(function(f) {
-        return '<button class="filter-btn ' + (currentFilter === f ? 'active' : '') + '" data-filter="'+f+'">'+f+'</button>';
-      }).join('')
-    + '</div>'
-    + '</div>'
-    + filtered.slice(0, 50).map(function(s) {
-        var sc = STATUS_COLORS[s.status] || '#555';
-        return '<div class="sorry-row">'
-          + '<div class="sorry-dot" style="background:'+sc+'"></div>'
-          + '<div>'
-          + '<div class="sorry-name">'+esc(s.name || 'unknown')+'</div>'
-          + '<div class="sorry-file">'+esc(s.file || '')+'</div>'
-          + '</div>'
-          + '<div class="sorry-status" style="background:'+sc+'22;color:'+sc+'">'+ esc(s.status)+'</div>'
-          + '<div class="sorry-diff">'+esc(s.difficulty || '?')+'</div>'
-          + '<div class="sorry-count">'+(s.attempts || 0)+' att</div>'
-          + '<div class="sorry-blocks">'+((s.blocks || []).length)+'&rarr;</div>'
-          + '</div>';
-      }).join('')
-    + (filtered.length > 50 ? '<div style="padding:8px 16px;font-size:10px;color:#555">...and ' + (filtered.length - 50) + ' more</div>' : '')
-    + '</div>';
-
-
-  html += '</div>';
-  content.innerHTML = html;
-
-  // Bind filter buttons
-  document.querySelectorAll('[data-filter]').forEach(function(el) {
-    el.addEventListener('click', function() {
-      currentFilter = el.getAttribute('data-filter');
-      renderTableView();
-      renderStats();
-    });
-  });
-}
-
-function renderChart(data) {
-  var W = 880, H = 140, PAD = 40;
-  var plotW = W - PAD * 2, plotH = H - PAD;
-  var maxVal = Math.max.apply(null, data.map(function(d) { return Math.max(d.total || 0, d.done || 0); }).concat([1]));
-
-  function x(i) { return PAD + (i / (data.length - 1)) * plotW; }
-  function y(v) { return H - PAD/2 - (v / maxVal) * plotH; }
-
-  var totalLine = data.map(function(d, i) { return (i === 0 ? 'M' : 'L') + x(i).toFixed(1) + ' ' + y(d.total).toFixed(1); }).join(' ');
-  var doneLine = data.map(function(d, i) { return (i === 0 ? 'M' : 'L') + x(i).toFixed(1) + ' ' + y(d.done).toFixed(1); }).join(' ');
-  var doneArea = doneLine + ' L' + x(data.length-1).toFixed(1) + ' ' + y(0).toFixed(1) + ' L' + x(0).toFixed(1) + ' ' + y(0).toFixed(1) + ' Z';
-
-  return '<div class="chart-container">'
-    + '<div class="chart-title">Progress over time</div>'
-    + '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart-svg">'
-    + '<path d="' + doneArea + '" fill="#1D9E7515"/>'
-    + '<path d="' + totalLine + '" fill="none" stroke="#E24B4A" stroke-width="1.5" opacity="0.6"/>'
-    + '<path d="' + doneLine + '" fill="none" stroke="#1D9E75" stroke-width="1.5"/>'
-    + (data.length > 0
-        ? '<circle cx="' + x(data.length-1).toFixed(1) + '" cy="' + y(data[data.length-1].done).toFixed(1) + '" r="3" fill="#1D9E75"/>'
-        + '<circle cx="' + x(data.length-1).toFixed(1) + '" cy="' + y(data[data.length-1].total).toFixed(1) + '" r="3" fill="#E24B4A"/>'
-        : '')
-    + '<text x="' + (W-PAD) + '" y="15" text-anchor="end" font-size="9" fill="#E24B4A" font-family="JetBrains Mono">open</text>'
-    + '<text x="' + (W-PAD) + '" y="27" text-anchor="end" font-size="9" fill="#1D9E75" font-family="JetBrains Mono">proven</text>'
-    + '</svg>'
-    + '</div>';
-}
 
 // ============================================================
 // Live View
@@ -2122,7 +2226,7 @@ function renderLiveView() {
 function navigateTo(viewId) {
   if (viewId === currentView) return;
   currentView = viewId;
-  var pathMap = { graph: '/', table: '/table', live: '/live' };
+  var pathMap = { graph: '/', live: '/live' };
   history.pushState({ view: viewId }, '', pathMap[viewId]);
   document.title = VIEW_TITLES[viewId] || 'PhysProof';
   renderHeader();
@@ -2133,8 +2237,6 @@ function navigateTo(viewId) {
 function renderCurrentView() {
   if (currentView === 'graph') {
     renderGraphView();
-  } else if (currentView === 'table') {
-    renderTableView();
   } else if (currentView === 'live') {
     renderLiveView();
   }
@@ -2170,9 +2272,12 @@ async function fetchData() {
       mergeApiData(appData.state.sorry_db.sorrys);
     }
 
+    // Preserve scroll position across data refreshes
+    var scrollY = window.scrollY;
     renderHeader();
     renderStats();
     renderCurrentView();
+    window.scrollTo(0, scrollY);
   } catch (err) {
     document.getElementById('content').innerHTML =
       '<div class="error">Failed to load: ' + esc(err.message) + '</div>';

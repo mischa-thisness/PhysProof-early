@@ -1,133 +1,67 @@
-# PhysProof Live Dashboard — Setup Guide
+# PhysProof Dashboard
+
+Live at **https://physproof.thisness.us/**
 
 ## Architecture
 
 ```
-Your machine                          Cloudflare Edge (free tier)
+Your machine                          Cloudflare Edge
 ───────────────                       ─────────────────────────
 Claude Code session                   Worker (physproof-dash)
-  → make end                            ├─ GET  /         → dashboard
-  → push-dashboard.sh                  ├─ GET  /api/state → JSON state
-    → curl POST ────────────────────►  ├─ POST /api/sync  → receive updates
+  → make end                            ├─ GET  /         → dependency graph
+  → push-dashboard.sh                   ├─ GET  /table    → sorry database
+    → curl POST ────────────────────►   ├─ GET  /live     → activity feed
+  → emit.sh (during session)            ├─ POST /api/sync → receive state
+    → curl POST ────────────────────►   ├─ POST /api/event→ receive events
                                         └─ KV store       → persist data
-                                              │
-                                              ▼
-                                        Browser (anywhere)
-                                        physproof-dash.YOUR.workers.dev
 ```
 
-Auto-refreshes every 30 seconds. Free tier handles this easily.
-
-## Step 1: Deploy the Worker (one-time, ~5 minutes)
+## Deploying
 
 ```bash
-# Install wrangler if you don't have it
-npm install -g wrangler
-
-# Login to Cloudflare
-wrangler login
-
-# Create the project directory (or use the one from the download)
-cd physproof-dash
-
-# Create KV namespace
-npx wrangler kv namespace create PHYSPROOF
-# Output: "id = abcd1234..."
-# Copy that id into wrangler.toml
-
-# Set your sync key (choose any random string)
-npx wrangler secret put SYNC_KEY
-# Enter a strong random string when prompted. Save it — you'll need it locally.
-
-# Deploy
-npx wrangler deploy
-
-# Output: https://physproof-dash.YOUR-SUBDOMAIN.workers.dev
+make deploy    # uses Cloudflare API via 1Password
 ```
 
-## Step 2: Configure your local project (one-time)
+This runs `scripts/deploy-dashboard.sh` which:
+1. Reads the Global API Key from 1Password
+2. Uploads `dashboard/src/index.js` as an ES module to the zone account
+3. Binds the PHYSPROOF KV namespace
+4. Verifies the deployment
 
-In your PhysProof project root, create `.env`:
+**Do NOT use `npx wrangler deploy`** — the wrangler OAuth token targets a different
+Cloudflare account than the one hosting the `thisness.us` zone.
+
+## Cloudflare Config
+
+| Setting | Value |
+|---------|-------|
+| Account | `0e9177e2217d7e43ef702b28ef906314` (thisness.us zone account) |
+| Worker | `physproof-dash` |
+| KV namespace | `PHYSPROOF` (`3997ceb3dec04d4b87bfbaaa20262a23`) |
+| Domain | `physproof.thisness.us` (CNAME → workers.dev, route on zone) |
+| Secret | `SYNC_KEY` (set via API, value in `.env`) |
+
+## Data Sync
+
+State is pushed automatically:
+- **`make end`** → `push-dashboard.sh` → POST `/api/sync` (sorry-db, build status, lessons)
+- **`emit.sh`** → POST `/api/event` (live activity events during sessions)
+
+Config in `.env` (git-ignored):
+```
+PHYSPROOF_DASH_URL=https://physproof.thisness.us
+PHYSPROOF_SYNC_KEY=<secret>
+```
+
+## Local Development
 
 ```bash
-PHYSPROOF_DASH_URL=https://physproof-dash.YOUR-SUBDOMAIN.workers.dev
-PHYSPROOF_SYNC_KEY=the-same-key-you-entered-above
+cd dashboard
+npx wrangler dev    # local dev server (uses wrangler.toml, works despite account mismatch)
 ```
-
-Copy `push-dashboard.sh` into your scripts directory:
-
-```bash
-cp /path/to/physproof-dash/scripts/push-dashboard.sh scripts/push-dashboard.sh
-chmod +x scripts/push-dashboard.sh
-```
-
-Add `.env` to `.gitignore`:
-
-```bash
-echo ".env" >> .gitignore
-```
-
-## Step 3: Wire it into the session workflow
-
-Add the push to your `end-session.sh` — append this line at the end,
-just before the summary output:
-
-```bash
-# Push to live dashboard
-bash scripts/push-dashboard.sh 2>/dev/null || true
-```
-
-Or update the Makefile `end` target:
-
-```makefile
-end:
-	@bash scripts/end-session.sh "$(or $(MSG),session update)"
-	@bash scripts/push-dashboard.sh 2>/dev/null || true
-```
-
-## Step 4: Use it
-
-```bash
-# After any session:
-make end MSG="session 5: proved spectrum_real"
-# → scans sorry's
-# → commits
-# → pushes to dashboard
-# → dashboard updates within 30s for anyone watching
-
-# Or push manually anytime:
-./scripts/push-dashboard.sh
-```
-
-Open your dashboard URL in any browser. It auto-refreshes.
-
-## What the dashboard shows
-
-- **Stats bar**: open sorry's, proven, ready, blocked, stuck, build status
-- **Phase progress**: per-phase completion bars (Foundations → Prize)
-- **Progress chart**: sorry count over time (open vs proven)
-- **Sorry table**: filterable list of all sorry's with status, difficulty, attempts
-- **Session log**: recent Claude Code session summaries
-- **Sync indicator**: when data was last pushed from your machine
-
-## Custom domain (optional)
-
-In Cloudflare dashboard → Workers → physproof-dash → Triggers → Custom Domains:
-Add `physproof.yourdomain.com` (domain must be on Cloudflare DNS).
 
 ## Security
 
-- The dashboard (GET /) is public — anyone with the URL can view progress
-- The sync endpoint (POST /api/sync) requires the SYNC_KEY header
-- No code or proof content is transmitted — only sorry metadata and stats
-- To make the dashboard private, add Cloudflare Access (free for up to 50 users)
-
-## Cost
-
-Free. Cloudflare Workers free tier gives you:
-- 100,000 requests/day (dashboard + API combined)
-- 1GB KV storage
-- 10ms CPU per request
-
-A dashboard refreshing every 30s from one browser = ~2,880 requests/day. 
-You'd need 35 simultaneous viewers to hit the limit.
+- Dashboard views are public (anyone with the URL can view)
+- Sync/event endpoints require `X-Sync-Key` header
+- No source code is transmitted — only sorry metadata, stats, and activity events

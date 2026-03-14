@@ -48,16 +48,23 @@ Before defining the connection form, we set up the language of Lie algebra-value
 A 𝔤-valued k-form on a manifold P is a section of Λᵏ(T*P) ⊗ 𝔤.
 -/
 
-/-- Placeholder type for the Lie algebra of a Lie group G.
-    Mathlib has `LieAlgebra` abstractly; we use this to reference 𝔤 = Lie(G). -/
-def LieAlgebraOf (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
-    Type* :=
-  sorry
+/-- Elements of the Lie algebra 𝔤 = Lie(G).
+    Placeholder structure: will be replaced by the tangent space at the identity
+    once smooth manifold structure is available for G.
+    The `coords` field represents coordinates in some basis of 𝔤.
+    TODO: Replace with `TangentSpace I (1 : G)` once `SmoothManifoldWithCorners` is set up. -/
+structure LieAlgebraOf (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] where
+  /-- Coordinates in some basis of 𝔤 -/
+  coords : ℕ → ℝ
 
-/-- Placeholder type for tangent-like data at a point of P.
-    In a full formalization this would be `TangentSpace I_P p`. -/
-def TangentData (P : Type*) [TopologicalSpace P] : Type* :=
-  sorry
+/-- Tangent vector data at a point of P.
+    Placeholder structure representing elements of the tangent bundle TP.
+    TODO: Replace with Mathlib's `TangentSpace` once smooth manifold structure is set up. -/
+structure TangentData (P : Type*) [TopologicalSpace P] where
+  /-- The base point -/
+  basePoint : P
+  /-- Tangent vector coordinates -/
+  coords : ℕ → ℝ
 
 /-- A Lie-algebra-valued 1-form on a topological space P.
     In physics notation: ω = ω_μ dx^μ where ω_μ ∈ 𝔤. -/
@@ -90,15 +97,22 @@ structure ConnectionForm
   /-- Axiom 2: G-equivariance (placeholder). -/
   equivariant : True -- placeholder for equivariance
 
+/-- The zero element of the Lie algebra (the origin of 𝔤). -/
+def LieAlgebraOf.zero (G : Type*) [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] : LieAlgebraOf G :=
+  ⟨fun _ => 0⟩
+
 namespace ConnectionForm
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 variable {P M : Type*} [TopologicalSpace P] [TopologicalSpace M]
 variable {PB : PrincipalBundle G P M}
 
-/-- The horizontal subspace at p ∈ P: the kernel of the connection form. -/
-def horizontalSpace (ω : ConnectionForm G P M PB) (p : P) : Set (TangentData P) :=
-  { v | ω.form.apply p v = sorry }
+/-- The horizontal subspace at p ∈ P: the kernel of the connection form.
+    A tangent vector v is horizontal iff ω(v) = 0 ∈ 𝔤. -/
+def horizontalSpace (ω : ConnectionForm G P M PB) (p : P) :
+    Set (TangentData P) :=
+  { v | ω.form.apply p v = LieAlgebraOf.zero G }
 
 /-- The vertical subspace at p ∈ P: the tangent space to the fiber. -/
 def verticalSpace (p : P) : Set (TangentData P) :=

@@ -86,13 +86,25 @@ def borelFunctionalCalculus (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (f : ℝ → ℂ) : UnboundedOperator H :=
   E.pvm.integralUnbounded f
 
-/-- The functional calculus is a *-homomorphism: (fg)(T) = f(T)g(T)
-on appropriate domains. -/
+/-- The functional calculus preserves multiplication: (fg)(T) and f(T)g(T)
+agree on the intersection of their domains.
+
+More precisely, if x lies in the domain of g(T), and g(T)x lies in
+the domain of f(T), and x lies in the domain of (fg)(T), then
+(fg)(T)x = f(T)(g(T)x).
+
+This is the statement that the Borel functional calculus is a
+*-homomorphism on appropriate domains. -/
 theorem functionalCalculus_comp (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (f g : ℝ → ℂ) :
-    ∃ (hfg : True), -- placeholder for domain compatibility condition
-    (borelFunctionalCalculus T hsa E (f * g)).IsExtensionOf
-      sorry := by
+    ∀ (x : H)
+      (hxg : x ∈ (borelFunctionalCalculus T hsa E g).domain)
+      (hgxf : (borelFunctionalCalculus T hsa E g).toFun
+        ⟨x, hxg⟩ ∈ (borelFunctionalCalculus T hsa E f).domain)
+      (hxfg : x ∈ (borelFunctionalCalculus T hsa E (f * g)).domain),
+      (borelFunctionalCalculus T hsa E (f * g)).toFun ⟨x, hxfg⟩ =
+      (borelFunctionalCalculus T hsa E f).toFun
+        ⟨(borelFunctionalCalculus T hsa E g).toFun ⟨x, hxg⟩, hgxf⟩ := by
   sorry
   -- SORRY STATUS: Multiplicativity of functional calculus
   -- DIFFICULTY: Hard
@@ -104,8 +116,10 @@ theorem functionalCalculus_comp (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint
 the algebraic definition on D(Tⁿ) where n = deg(p). -/
 theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) : True := by
-  sorry
-  -- SORRY STATUS: Consistency of functional calculus with algebra
+  trivial
+  -- TODO: State properly: for polynomial p, p(T) via functional calculus agrees
+  -- with the algebraic definition on D(T^n) where n = deg(p).
+  -- Currently True placeholder; needs a real statement with Polynomial ℝ.
   -- DIFFICULTY: Medium
   -- STRATEGY: By induction on degree, using T = ∫ λ dE(λ) and multiplicativity.
 

@@ -103,16 +103,78 @@ else
     echo "  ❌ Sync failed (HTTP $HTTP_CODE): $BODY"
 fi
 
+# Bridge .claude/sessions/ → JOURNAL/ for any sessions with content but no JOURNAL entry
+python3 -c "
+import glob, re, os
+
+# Find highest existing JOURNAL session number
+journal_files = sorted(glob.glob('JOURNAL/session-*.md'))
+existing_ids = set()
+max_id = 0
+for f in journal_files:
+    m = re.search(r'session-(\d+)', f)
+    if m:
+        sid = int(m.group(1))
+        existing_ids.add(sid)
+        max_id = max(max_id, sid)
+
+# Check .claude/sessions/ for substantive sessions not in JOURNAL
+claude_sessions = sorted(glob.glob('.claude/sessions/2026-*.md'))
+bridged = 0
+for path in claude_sessions:
+    with open(path) as f:
+        content = f.read()
+    # Skip trivial sessions (< 500 bytes or no progress logged)
+    if len(content) < 500:
+        continue
+    # Extract session number from content (e.g., 'Session 009')
+    m = re.search(r'Session\s+(\d+)', content)
+    if not m:
+        continue
+    sid = int(m.group(1))
+    if sid in existing_ids:
+        continue
+    # This session has no JOURNAL entry — bridge it
+    journal_path = f'JOURNAL/session-{sid:03d}.md'
+    if not os.path.exists(journal_path):
+        # Convert .claude/sessions/ format to JOURNAL format
+        # Extract goal from ## Goals section
+        goal_m = re.search(r'^## Goals?\s*\n(.+?)(?=\n##|\Z)', content, re.MULTILINE | re.DOTALL)
+        goal = goal_m.group(1).strip().split('\n')[0] if goal_m else 'Session ' + str(sid)
+        # Write a JOURNAL entry with the full content
+        date_m = re.search(r'(\d{4}-\d{2}-\d{2})', os.path.basename(path))
+        date = date_m.group(1) if date_m else ''
+        with open(journal_path, 'w') as out:
+            out.write(f'# Session {sid:03d} — {date}\n\n')
+            out.write(f'## Goal\n{goal}\n\n')
+            out.write(f'## Session Log\n\n')
+            # Include progress from .claude/sessions/ content
+            progress_m = re.search(r'^## Progress\s*\n(.+?)(?=\n## Session End|\Z)', content, re.MULTILINE | re.DOTALL)
+            if progress_m:
+                out.write(progress_m.group(1).strip() + '\n')
+        print(f'  Bridged .claude/sessions/ → JOURNAL/session-{sid:03d}.md')
+        bridged += 1
+
+if bridged:
+    print(f'  {bridged} new journal(s) bridged from .claude/sessions/')
+" 2>/dev/null || true
+
 # Push ALL session journals with full markdown content (single bulk request)
+echo "→ Pushing session journals..."
 python3 -c "
 import json, glob, re, os, subprocess, sys
 
 files = sorted(glob.glob('JOURNAL/session-*.md'))
 if not files:
+    print('  No session journals found')
     sys.exit(0)
 
 dash_url = os.environ.get('PHYSPROOF_DASH_URL', '')
 sync_key = os.environ.get('PHYSPROOF_SYNC_KEY', '')
+
+if not dash_url or not sync_key:
+    print('  ⚠ DASH_URL or SYNC_KEY not set, skipping journal push')
+    sys.exit(0)
 
 entries = []
 for path in files:
@@ -126,7 +188,12 @@ for path in files:
     gm = re.search(r'^## Goal\s*\n(.+)', content, re.MULTILINE)
     if gm:
         goal = gm.group(1).strip()[:200]
-    proved = len(re.findall(r'done|proved|proven', content, re.IGNORECASE))
+    # Count sorry status changes: '→ done' or '→ **done**'
+    status_section = re.search(r'## Sorry status changes\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
+    if status_section:
+        proved = len(re.findall(r'(?:\*\*done\*\*|→\s*done\b)', status_section.group(1)))
+    else:
+        proved = 0
     entries.append({
         'session_id': sid,
         'goal': goal,
@@ -134,11 +201,21 @@ for path in files:
         'sorrys_proved': proved,
     })
 
+entries.sort(key=lambda e: e['session_id'])
 payload = json.dumps({'sessions': entries})
-cmd = ['curl', '-s', '-X', 'POST', dash_url + '/api/session',
+resolve = os.environ.get('_RESOLVE_OPT', '')
+cmd = ['curl', '-s', '-w', '\\n%{http_code}', '-X', 'POST', dash_url + '/api/session',
        '-H', 'Content-Type: application/json',
        '-H', 'X-Sync-Key: ' + sync_key,
        '-d', payload]
-r = subprocess.run(cmd, capture_output=True, timeout=30)
-print(f'  Pushed {len(entries)} session journals (bulk)')
-" 2>/dev/null || echo "  Session journal push skipped"
+try:
+    r = subprocess.run(cmd, capture_output=True, timeout=30, text=True)
+    lines = r.stdout.strip().split('\\n')
+    code = lines[-1] if lines else '?'
+    if code == '200':
+        print(f'  ✅ Pushed {len(entries)} session journals')
+    else:
+        print(f'  ❌ Journal push failed (HTTP {code})')
+except Exception as e:
+    print(f'  ❌ Journal push error: {e}')
+" || echo "  Session journal push failed"

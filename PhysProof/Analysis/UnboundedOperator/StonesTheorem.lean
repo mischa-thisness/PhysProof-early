@@ -155,8 +155,8 @@ spectral theorem as U(t) = ∫ e^{itλ} dE(λ). -/
 theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
     (E : SpectralMeasure A hsa) :
     ∃ (G : StronglyContUnitaryGroup H),
-      -- The generator of G is A
-      sorry := by
+      -- The generator of G equals A (same domain and action)
+      G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator := by
   sorry
   -- SORRY STATUS: Forward direction of Stone's theorem
   -- DIFFICULTY: Hard
@@ -166,6 +166,9 @@ theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
   --   3. Show the group property: U(s+t) = U(s)U(t) using multiplicativity
   --   4. Show strong continuity: ‖U(t)x - x‖² = ∫ |e^{itλ} - 1|² d⟨x,E(λ)x⟩ → 0
   --   5. Show the generator of U is A (by differentiation under the integral)
+  -- NOTE: G.generator has sorry'd toFun, so the IsExtensionOf statement is
+  --   well-typed but unprovable until generator.toFun is filled in. This is
+  --   the correct dependency chain: fill generator first, then prove this.
   -- REFERENCE: Reed & Simon Vol I, Theorem VIII.7
   -- ESTIMATED EFFORT: 2-3 weeks
 

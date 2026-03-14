@@ -51,9 +51,23 @@ abbrev MinkowskiSpace := Fin 4 → ℝ
 noncomputable def RestrictedLorentzGroup : Type :=
   sorry
 
-/-- The Poincare group: semidirect product of R^4 with the Lorentz group. -/
-noncomputable def PoincareGroup : Type :=
-  RestrictedLorentzGroup × MinkowskiSpace
+/-- The Poincare group: semidirect product ℝ⁴ ⋊ SO+(1,3).
+
+The group law is (a, Λ) · (b, Λ') = (a + Λ·b, Λ·Λ'), NOT a direct product.
+The translation component transforms under the Lorentz factor, making this
+a semidirect product rather than a direct product.
+
+NOTE: RestrictedLorentzGroup is still sorry'd, so the Lorentz action on
+MinkowskiSpace cannot yet be expressed. The semidirect structure is represented
+by the fields; the group instance with the correct multiplication law is TODO. -/
+structure PoincareGroup where
+  /-- Translation component a ∈ ℝ⁴ -/
+  translation : MinkowskiSpace
+  /-- Lorentz transformation Λ ∈ SO+(1,3) -/
+  lorentz : RestrictedLorentzGroup
+  -- TODO: Group instance with semidirect product law
+  -- (a, Λ) · (b, Λ') = (a + Λ·b, Λ·Λ')
+  -- Requires: RestrictedLorentzGroup to have Group instance and an action on MinkowskiSpace
 
 /-- The universal cover of the Poincare group. -/
 noncomputable def PoincareCover : Type :=

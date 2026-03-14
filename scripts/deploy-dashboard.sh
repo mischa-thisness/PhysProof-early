@@ -77,6 +77,41 @@ if [ -f "$PROJECT_DIR/CLAUDE.md" ]; then
         || echo "   Warning: CLAUDE.md sync failed"
 fi
 
+# Sync Lean files to KV (bulk write)
+echo "-> Syncing Lean files to KV..."
+LEAN_PAYLOAD=$(find "$PROJECT_DIR/PhysProof" -name "*.lean" -type f 2>/dev/null | python3 -c "
+import sys, json, base64, os
+entries = []
+for line in sys.stdin:
+    fpath = line.strip()
+    if not fpath: continue
+    rel = os.path.relpath(fpath, '$PROJECT_DIR')
+    try:
+        with open(fpath, 'r') as f:
+            content = f.read()
+        entries.append({'key': 'lean-file:' + rel, 'value': content, 'base64': False})
+    except: pass
+# KV bulk write expects base64-encoded values
+out = []
+for e in entries:
+    out.append({'key': e['key'], 'value': base64.b64encode(e['value'].encode()).decode(), 'base64': True})
+print(json.dumps(out))
+" 2>/dev/null)
+
+if [ -n "$LEAN_PAYLOAD" ] && [ "$LEAN_PAYLOAD" != "[]" ]; then
+    LEAN_COUNT=$(echo "$LEAN_PAYLOAD" | python3 -c "import sys,json; print(len(json.load(sys.stdin)))")
+    curl -s -X PUT \
+        -H "X-Auth-Email: $CF_EMAIL" \
+        -H "X-Auth-Key: $CF_API_KEY" \
+        -H "Content-Type: application/json" \
+        -d "$LEAN_PAYLOAD" \
+        "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/storage/kv/namespaces/$KV_NAMESPACE_ID/bulk" > /dev/null 2>&1 \
+        && echo "   $LEAN_COUNT Lean files synced" \
+        || echo "   Warning: Lean file sync failed"
+else
+    echo "   No Lean files found"
+fi
+
 # Verify deployment
 echo "-> Verifying..."
 sleep 2

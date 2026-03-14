@@ -113,7 +113,7 @@ noncomputable def yangMillsAction {gAlg : Type*} [AddCommGroup gAlg] [Module ℝ
 
 /-- A gauge transformation applied to a connection (placeholder).
     Under a gauge transformation g, the connection transforms as:
-      A_mu -> g A_mu g^{-1} - (d_mu g) g^{-1}  -/
+      A_mu -> g A_mu g^{-1} - (d_mu g) g^{-1} -/
 noncomputable def gaugeTransform {G : Type*} [TopologicalSpace G] [Group G]
     {gAlg : Type*} [AddCommGroup gAlg] [Module ℝ gAlg] [TopologicalSpace gAlg]
     (_gauge : (Fin 4 → ℝ) → G)
