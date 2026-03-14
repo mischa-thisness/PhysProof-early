@@ -43,7 +43,7 @@ esac
 echo "→ Syncing to dashboard..."
 
 # Gather state (skip lake build if SKIP_BUILD is set — used by post-commit hook)
-BUILD_STATUS="unknown"
+BUILD_STATUS="${BUILD_STATUS:-unknown}"
 if [ -z "${SKIP_BUILD:-}" ]; then
     if lake build 2>&1 | grep -qE "^error:|: error:"; then
         BUILD_STATUS="broken"
@@ -127,7 +127,11 @@ python3 scripts/bridge-journals.py 2>/dev/null || true
 
 # Push ALL session journals with full markdown content (single bulk request)
 echo "→ Pushing session journals..."
-python3 -c "
+# Use a temp file for the Python script to avoid bash double-quote escaping
+# issues with embedded \\n in curl -w and split() arguments.
+PUSH_SCRIPT=$(mktemp /tmp/physproof-push-XXXXXX.py)
+trap "rm -f '$PUSH_SCRIPT'" EXIT
+cat > "$PUSH_SCRIPT" << 'PUSH_PY'
 import json, glob, re, os, subprocess, sys
 
 files = sorted(glob.glob('JOURNAL/session-*.md'))
@@ -189,13 +193,13 @@ for path in files:
 entries.sort(key=lambda e: e['session_id'])
 payload = json.dumps({'sessions': entries})
 resolve = os.environ.get('_RESOLVE_OPT', '')
-cmd = ['curl', '-s', '-w', '\\n%{http_code}', '-X', 'POST', dash_url + '/api/session',
+cmd = ['curl', '-s', '-w', '\n%{http_code}', '-X', 'POST', dash_url + '/api/session',
        '-H', 'Content-Type: application/json',
        '-H', 'X-Sync-Key: ' + sync_key,
        '-d', payload]
 try:
     r = subprocess.run(cmd, capture_output=True, timeout=30, text=True)
-    lines = r.stdout.strip().split('\\n')
+    lines = r.stdout.strip().split('\n')
     code = lines[-1] if lines else '?'
     if code == '200':
         print(f'  ✅ Pushed {len(entries)} session journals')
@@ -203,4 +207,5 @@ try:
         print(f'  ❌ Journal push failed (HTTP {code})')
 except Exception as e:
     print(f'  ❌ Journal push error: {e}')
-" || echo "  Session journal push failed"
+PUSH_PY
+python3 "$PUSH_SCRIPT" || echo "  Session journal push failed"

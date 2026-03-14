@@ -70,7 +70,7 @@ git push origin main 2>/dev/null && echo "  Pushed" || echo "  (push failed or n
 
 # ── 5. Dashboard sync ──
 echo "→ [5/7] Syncing dashboard..."
-SKIP_BUILD=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
+SKIP_BUILD=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
 
 # ── 6. SourceHut sync ──
 echo "→ [6/7] Syncing to SourceHut..."
