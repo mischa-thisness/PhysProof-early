@@ -123,6 +123,13 @@ var src_default = {
         if (!content) return new Response("File not found", { status: 404, headers: corsHeaders });
         return new Response(content, { headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" } });
       }
+      if (path === "/api/blueprint") {
+        const filePath = url.searchParams.get("path");
+        if (!filePath) return new Response("Missing path", { status: 400, headers: corsHeaders });
+        const content = await env.PHYSPROOF.get("blueprint:" + filePath);
+        if (!content) return new Response("Blueprint not found", { status: 404, headers: corsHeaders });
+        return new Response(content, { headers: { ...corsHeaders, "Content-Type": "text/html; charset=utf-8" } });
+      }
       if (path === "/" || path === "/index.html" || path === "/live") {
         return new Response(SPA_HTML, { headers: { "Content-Type": "text/html; charset=utf-8" } });
       }
@@ -149,6 +156,7 @@ var SPA_HTML = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 88'><path d='M 20 18 V 60 A 30 30 0 0 0 80 60 V 22' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><line x1='20' y1='40' x2='40' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><line x1='60' y1='40' x2='80' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><circle cx='20' cy='11' r='9' fill='white'/><circle cx='80' cy='11' r='9' fill='none' stroke='white' stroke-width='4'/></svg>">
 <title>PhysProof \u2014 Dependency Graph</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
 <style>
 /* === Shared CSS === */
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
@@ -190,8 +198,7 @@ body {
 .pp-header h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .pp-subtitle { font-size: 11px; color: #999; margin-top: 4px; }
 .pp-sync { font-size: 9px; color: #666; }
-@keyframes gentle-strobe { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-.sync-dot-live { animation: gentle-strobe 2s ease-in-out infinite; }
+.claude-spinner { display: inline-block; width: 1em; text-align: center; font-weight: bold; }
 .pp-stats { display: flex; gap: 18px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; }
 .pp-stat { display: flex; align-items: baseline; gap: 5px; }
 .pp-stat-value { font-size: 14px; font-weight: 700; }
@@ -335,6 +342,30 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .lean-file-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-right:30px; }
 .modal-body { font-size:11px; color:#bbb; line-height:1.7; white-space:pre-wrap; }
 .modal-body h1,.modal-body h2,.modal-body h3 { color:#eee; margin:12px 0 4px; }
+.bp-title { font-size:18px; color:#eee; font-weight:700; margin:0 0 8px; }
+.bp-section { font-size:13px; color:var(--amber); font-weight:600; margin:16px 0 6px; text-transform:uppercase; letter-spacing:0.04em; }
+.bp-text { font-size:11px; color:#bbb; line-height:1.6; margin:2px 0; white-space:normal; }
+.bp-bullet { font-size:11px; color:#999; line-height:1.5; padding:2px 0 2px 12px; border-left:2px solid var(--border); margin:2px 0; white-space:normal; }
+.bp-bullet .bp-name { color:var(--cyan); font-size:10px; }
+.bp-inline { color:var(--cyan); font-size:10px; background:#1a1a1a; padding:1px 3px; border-radius:2px; }
+.bp-spacer { height:6px; }
+.bp-divider { border-top:1px solid var(--border); margin:16px 0; }
+.bp-decl { margin:10px 0; padding:10px 12px; background:#0d0d0d; border-radius:6px; border-left:3px solid var(--border); }
+.bp-decl-open { border-left-color:var(--amber); }
+.bp-decl-head { display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap; }
+.bp-kind { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; }
+.bp-decl-name { font-size:13px; font-weight:600; color:#eee; font-family:monospace; }
+.bp-proved { font-size:8px; padding:2px 6px; border-radius:3px; background:#22DD7722; color:#22DD77; font-weight:600; }
+.bp-sorry { font-size:8px; padding:2px 6px; border-radius:3px; background:#FF882222; color:#FF8822; font-weight:600; }
+.bp-complete { font-size:8px; padding:2px 6px; border-radius:3px; background:#55555522; color:#888; font-weight:600; }
+.bp-doc { font-size:11px; color:#bbb; line-height:1.5; margin:4px 0; white-space:normal; }
+.bp-doc-detail { font-size:10px; color:#888; margin:4px 0; }
+.bp-sig { font-size:10px; color:#ccc; background:#0a0a0a; padding:8px 10px; border-radius:4px; overflow-x:auto; line-height:1.5; margin:6px 0; white-space:pre-wrap; word-break:break-word; }
+.bp-open-box { margin:6px 0; padding:8px 10px; background:#FF882208; border:1px solid #FF882233; border-radius:4px; }
+.bp-diff { font-size:9px; font-weight:600; }
+.bp-strategy { font-size:10px; color:#22DD77cc; line-height:1.5; margin-top:4px; white-space:normal; }
+.bp-ref { font-size:10px; color:var(--amber); line-height:1.4; margin-top:2px; white-space:normal; }
+.bp-desc { font-size:10px; color:#999; line-height:1.4; margin-top:2px; white-space:normal; }
 .modal-body code { color:var(--green); background:#1a1a1a; padding:1px 4px; border-radius:2px; }
 .workflow { margin-top: 20px; padding: 12px 0; font-size: 10px; color: #444; line-height: 1.6; }
 .workflow .wf-label { color: var(--text3); font-weight: 600; }
@@ -445,6 +476,14 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
   </div>
 </div>
 
+<div id="blueprint-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-content" style="position:relative">
+    <button class="modal-close" onclick="document.getElementById('blueprint-modal').style.display='none'">&times;</button>
+    <div id="blueprint-title" style="font-size:14px;color:var(--amber);font-weight:600;margin-bottom:12px"></div>
+    <div class="modal-body" id="blueprint-body" style="font-size:12px;line-height:1.6">Loading...</div>
+  </div>
+</div>
+
 <div class="alffa-video-popup" id="alffa-video-popup"><button class="alffa-video-close" id="alffa-video-close">&times;</button><div id="alffa-video-content"></div></div>
 
 <div id="journal-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
@@ -540,6 +579,7 @@ var alffaVideoPinned = false;
 var alffaHoverTimer = null;
 var selectedNode = null;
 var FOOTER_QUOTE = '<div style="text-align:justify;padding:24px 0 12px;font-size:10px;color:#555;font-style:italic;line-height:1.7">&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<br>&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" style="color:#666;text-decoration:none;border-bottom:1px solid #444">Christopher Strachey</a></div>';
+var WHEELER_QUOTE = '<div style="text-align:center;padding:32px 0 16px;font-size:11px;color:#555;font-style:italic">&ldquo;If you haven\\u2019t found something strange during the day, it hasn\\u2019t been much of a day.&rdquo;<br><span style="font-style:normal;color:#444">&mdash; John Archibald Wheeler</span></div>';
 var claudeMdLoaded = false;
 
 var VIEW_TITLES = {
@@ -613,6 +653,15 @@ var NODES = [
 
   // Phase 5: The Prize
   { id:"ym_mass_gap", label:"Yang-Mills Mass Gap", phase:5, status:"blocked", difficulty:"millennium", x:3, y:9.5, blocks:[], blockedBy:["wightman","mass_gap_def","ym_equations","compact_simple","continuum"], sorry:5, file:"Targets/YangMillsMassGap.lean", milestone:true },
+
+  // Audit: LeanDojo comparison \u2014 Clay completeness gaps
+  { id:"leandojo_audit", label:"LeanDojo Audit", phase:5, status:"done", difficulty:"easy", x:5.5, y:10.3, blocks:["clustering","stress_tensor","local_op_assign","short_distance","ope","finite_mass"], blockedBy:[], sorry:0, file:"Audit/LeanDojo/Comparison.lean", audit:true },
+  { id:"clustering", label:"Clustering Property", phase:5, status:"planned", difficulty:"medium", x:1, y:10.3, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
+  { id:"stress_tensor", label:"Stress-Energy Tensor", phase:5, status:"planned", difficulty:"medium", x:2.2, y:10.3, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
+  { id:"local_op_assign", label:"Local Operator Map", phase:5, status:"planned", difficulty:"hard", x:3.4, y:10.3, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
+  { id:"short_distance", label:"Short-Distance Agreement", phase:5, status:"planned", difficulty:"medium", x:5.5, y:11.2, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
+  { id:"ope", label:"Operator Product Expansion", phase:5, status:"planned", difficulty:"medium", x:6.7, y:10.3, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
+  { id:"finite_mass", label:"Finite Mass (m < \u221E)", phase:5, status:"planned", difficulty:"easy", x:4.5, y:11.2, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Targets/YangMillsMassGap.lean", audit:true },
 ];
 
 var NODE_REFS = {
@@ -1050,6 +1099,58 @@ var NODE_REFS = {
       { title: "Tooby-Smith: Interactive Theorem Provers in Physics (Adv. Sci. 2025)", url: "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202517294", type: "paper" },
     ]
   },
+  leandojo_audit: {
+    desc: "Side-by-side comparison of PhysProof vs LeanDojo's LeanMillenniumPrizeProblems formalization",
+    relevance: "Identifies 7 Clay completeness gaps by comparing our formalization against lean-dojo's sorry-free parameterized Yang-Mills statement. Drives Phase 5 gap-closure work.",
+    diffRationale: "Already complete. Ported LeanDojo's Mathlib v4.26 code to v4.29.0-rc6 and documented structural differences.",
+    ref: "LeanDojo (2025)", url: "https://github.com/lean-dojo/LeanMillenniumPrizeProblems",
+    links: [
+      { title: "LeanMillenniumPrizeProblems (GitHub)", url: "https://github.com/lean-dojo/LeanMillenniumPrizeProblems", type: "lean" },
+      { title: "LeanDojo: Theorem Proving with Retrieval-Augmented Language Models", url: "https://leandojo.org/", type: "paper" },
+    ]
+  },
+  clustering: {
+    desc: "Correlation decay |\u27E8\u03A9, O(x)O(y)\u03A9\u27E9| \u2264 e^{-C|x-y|} controlled by mass gap (Clay \xA74)",
+    relevance: "Clay explicitly requires clustering as a consequence of the mass gap. LeanDojo formalizes it; PhysProof does not yet have it.",
+    diffRationale: "Medium. Requires spectral measure infrastructure and exponential decay estimates.",
+    ref: "Jaffe & Witten \xA74", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+    links: []
+  },
+  stress_tensor: {
+    desc: "Symmetric conserved T_\u03BC\u03BD with H = \u222B T\u2080\u2080 d\xB3x (Clay requirement)",
+    relevance: "Clay requires the stress-energy tensor connecting the Hamiltonian to local energy density. PhysProof has energyMomentumOp but not T_\u03BC\u03BD.",
+    diffRationale: "Medium. Needs distributional conservation law and connection to Hamiltonian.",
+    ref: "Jaffe & Witten \xA74", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+    links: []
+  },
+  local_op_assign: {
+    desc: "Injective map from gauge-invariant polynomials in F_\u03BC\u03BD to quantum operators (Clay \xA74)",
+    relevance: "Connects classical gauge theory (Phase 2) to quantum theory (Phase 3). Clay requires this correspondence explicitly.",
+    diffRationale: "Hard. Requires both gauge theory infrastructure and operator-valued distributions.",
+    ref: "Jaffe & Witten \xA74", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+    links: []
+  },
+  short_distance: {
+    desc: "Quantum correlators match perturbative predictions at small scales (Clay \xA74)",
+    relevance: "Asymptotic freedom means the theory is perturbatively accessible at short distances. Clay requires this agreement.",
+    diffRationale: "Medium. Requires perturbative QFT infrastructure not yet built.",
+    ref: "Jaffe & Witten \xA74", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+    links: []
+  },
+  ope: {
+    desc: "Operator product expansion with finite-support coefficients",
+    relevance: "Standard QFT structure. LeanDojo includes it; less central to Clay statement but good completeness.",
+    diffRationale: "Medium. Can defer \u2014 not required for the core mass gap statement.",
+    ref: "Wilson (1969)", url: "https://en.wikipedia.org/wiki/Operator_product_expansion",
+    links: []
+  },
+  finite_mass: {
+    desc: "The supremum of mass gaps is finite: sSup {\u0394 | hasMassGap \u0394} < \u221E",
+    relevance: "Ensures the mass gap is a finite physical mass, not an artifact. LeanDojo includes this; PhysProof does not.",
+    diffRationale: "Easy once spectral infrastructure exists. Follows from spectral measure properties.",
+    ref: "Jaffe & Witten \xA74", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+    links: []
+  },
   pvm_bridge: {
     desc: "Bridge between Mathlib's CFC and projection-valued measures for the unbounded spectral theorem",
     relevance: "Mathlib has CFC (Continuous Functional Calculus) for C*-algebras but NOT projection-valued measures. This phase builds PVMs directly and shows CFC-compatible bounded operators admit a PVM, creating the base case for the unbounded spectral theorem via bounded transform.",
@@ -1187,6 +1288,8 @@ for (var ci = 0; ci < CRITICAL_PATH.length - 1; ci++) {
 }
 var CRITICAL_NODES = {};
 CRITICAL_PATH.forEach(function(id) { CRITICAL_NODES[id] = true; });
+var AUDIT_NODES = {};
+NODES.forEach(function(n) { if (n.audit) AUDIT_NODES[n.id] = true; });
 
 var DIFF_STARS = {
   millennium: "\\u2605\\u2605\\u2605\\u2605\\u2605",
@@ -1281,7 +1384,9 @@ function renderHeader() {
     syncHtml = '&#9675; loading...';
   }
 
-  var liveDot = isRecent ? '<span style="color:' + bsColor + ';font-size:16px;margin-right:5px;vertical-align:middle" class="sync-dot-live">&bull;</span>' : '';
+  var liveDot = isRecent
+    ? '<span id="claude-spinner" style="color:' + bsColor + ';font-size:13px;margin-right:4px;vertical-align:middle" class="claude-spinner">\xB7</span>'
+    : '<span style="color:#555;font-size:10px;margin-right:4px;vertical-align:middle">&bull;</span>';
   var navHtml = navLinks.map(function(n) {
     var label = n.label;
     if (n.id === 'live') label = liveDot + label;
@@ -1291,7 +1396,7 @@ function renderHeader() {
   document.getElementById('header').innerHTML =
     '<div class="pp-header">'
     + '<div style="display:flex;align-items:flex-start;gap:14px">'
-    + '<div class="logo-wrap" id="logo-wrap" style="margin-top:6px">${LOGO_SVG}<div class="logo-tooltip" id="logo-tooltip"><button class="tooltip-close" id="logo-tooltip-close">&times;</button>'
+    + '<div style="display:flex;flex-direction:column;align-items:center;margin-top:6px"><div class="logo-wrap" id="logo-wrap">${LOGO_SVG}<div class="logo-tooltip" id="logo-tooltip"><button class="tooltip-close" id="logo-tooltip-close">&times;</button>'
     + '<p><strong>1. The U-loop</strong> \u2014 The overall shape references John Archibald Wheeler\u2019s \u201Cparticipatory universe\u201D diagram: a U where the observer at one end looks back at the origin, creating a self-referential loop. Wheeler argued reality is a closed circuit between observer and observed. The loop is continuous but open at the top \u2014 it reaches <em>toward</em> closure without claiming completion, mirroring the subtitle\u2019s \u201Ctoward a tractable, constructive \u2018it from bit.\u2019\u201D</p>'
     + '<p><strong>Filled dot (left) = \u201CBit\u201D</strong> \u2014 Represents constructive proof, type theory, formal information. It\u2019s solid because proofs in constructive type theory are <em>witnesses</em> \u2014 complete computational objects you can run, not just existence claims. The line merges seamlessly into it: in a constructive foundation, the formal system is self-contained and self-justifying.</p>'
     + '<p><strong>Open dot (right) = \u201CIt\u201D</strong> \u2014 Represents physics, physical reality. It\u2019s hollow because reality is what the formalization reaches toward but doesn\u2019t claim to <em>be</em>. The line meets it from outside without penetrating the interior \u2014 foundational physics is the target, not the starting material. The openness also signals the empirical: physics always has room for the next observation to reshape the structure.</p>'
@@ -1299,9 +1404,11 @@ function renderHeader() {
     + '<p>\u2022 It\u2019s the <strong>mass gap</strong> (\u0394 > 0) from the Yang-Mills problem \u2014 the spectral gap between vacuum and the first excited state, the sharpest open challenge where this program meets irreducible physics</p>'
     + '<p>\u2022 It represents the <strong>constructive gap</strong> \u2014 the space between what type theory can currently formalize (classical gauge fields, categorical quantum mechanics) and what remains unconstructed (non-perturbative QFT, renormalization, confinement). The project lives in this gap, working to narrow it</p>'
     + '</div></div>'
+    + '<a href="#" onclick="document.getElementById(\\u0027claude-md-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF) border-box;letter-spacing:0.5px;margin-top:-20px;position:relative;z-index:1;display:inline-block"><span style="background:linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">CLAUDE.md</span></a>'
+    + '</div>'
     + '<div>'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px">PhysProof<span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span></h1>'
-    + '<div class="pp-subtitle">Formalizing foundational physics in computational type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive \\u201cit from bit\\u201d &nbsp;<a href="#" onclick="document.getElementById(\\u0027claude-md-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="color:var(--amber);text-decoration:none;font-size:9px;border:1px solid var(--amber);padding:1px 5px;border-radius:3px;opacity:0.7">CLAUDE.md</a></div>'
+    + '<div class="pp-subtitle">Formalizing foundational physics in computational type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive \\u201cit from bit\\u201d</div>'
     + '<div id="stats-inline"></div>'
     + '</div>'
     + '</div>'
@@ -1319,6 +1426,19 @@ function renderHeader() {
       navigateTo(viewId);
     });
   });
+
+  // Claude spinner for live indicator
+  (function() {
+    var el = document.getElementById('claude-spinner');
+    if (!el) return;
+    var frames = ['\xB7', '\u2722', '\u2733', '\u2217', '\u273B', '\u273D'];
+    var i = 0;
+    if (window._claudeSpinnerTimer) clearInterval(window._claudeSpinnerTimer);
+    window._claudeSpinnerTimer = setInterval(function() {
+      i = (i + 1) % frames.length;
+      el.textContent = frames[i];
+    }, 140);
+  })();
 
   // Logo tooltip: click to toggle
   var logoWrap = document.getElementById('logo-wrap');
@@ -1573,7 +1693,8 @@ function renderGraphView() {
     + '<div class="detail-empty">Click a node to inspect</div>'
     + '</div>'
     + '</div>'
-    + '</div>';
+    + '</div>'
+    + WHEELER_QUOTE;
 
   content.innerHTML = html;
 
@@ -1737,7 +1858,8 @@ function renderGraph() {
   // Render normal edges first (underneath)
   EDGES.forEach(function(e) {
     var isCritical = !!(CRITICAL_EDGES[e.from + '->' + e.to] || CRITICAL_EDGES[e.to + '->' + e.from]);
-    if (isCritical) return;
+    var isAuditEdge = !!(AUDIT_NODES[e.from] || AUDIT_NODES[e.to]);
+    if (isCritical || isAuditEdge) return;
     var d = edgePath(e);
     if (!d) return;
     var isSelected = selectedNode && (selectedNode.id === e.from || selectedNode.id === e.to);
@@ -1752,6 +1874,14 @@ function renderGraph() {
     if (!d) return;
     svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="6" opacity="0.15"/>';
     svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="2.5" opacity="0.9"/>';
+  });
+  // Render audit edges \u2014 dashed amber
+  EDGES.forEach(function(e) {
+    var isAuditEdge = !!(AUDIT_NODES[e.from] || AUDIT_NODES[e.to]);
+    if (!isAuditEdge) return;
+    var d = edgePath(e);
+    if (!d) return;
+    svg += '<path d="'+d+'" fill="none" stroke="#D97706" stroke-width="1" opacity="0.5" stroke-dasharray="4 3"/>';
   });
 
   // Phase labels on top of edges
@@ -1777,24 +1907,35 @@ function renderGraph() {
 
     var isPlanned = n.status === "planned";
     var isCriticalNode = !!CRITICAL_NODES[n.id];
-    var nodeStroke = isSelected ? sc : isPlanned ? '#3a3a50' : isCriticalNode ? '#3B82F6' : '#4a4a4a';
-    var nodeStrokeW = isSelected ? 1.5 : isCriticalNode ? 1.5 : 1;
+    var isAudit = !!n.audit;
+    var nodeStroke = isSelected ? sc : isAudit ? '#D97706' : isPlanned ? '#3a3a50' : isCriticalNode ? '#3B82F6' : '#4a4a4a';
+    var nodeStrokeW = isSelected ? 1.5 : isAudit ? 1.2 : isCriticalNode ? 1.5 : 1;
+    var nodeFill = isSelected ? '#222' : isAudit ? '#15120d' : isPlanned ? '#131318' : '#191919';
+    var nodeDash = isAudit ? ' stroke-dasharray="5 2"' : isPlanned ? ' stroke-dasharray="4 2"' : '';
     svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5"'
-      + ' fill="'+(isSelected ? '#222' : (isPlanned ? '#131318' : '#191919'))+'"'
+      + ' fill="'+nodeFill+'"'
       + ' stroke="'+nodeStroke+'"'
       + ' stroke-width="'+nodeStrokeW+'"'
-      + (isPlanned ? ' stroke-dasharray="4 2"' : '') +'/>';
-    svg += '<circle cx="'+(px-nodeW/2+10)+'" cy="'+(py-6)+'" r="4" fill="'+sc+'"/>';
+      + nodeDash +'/>';
 
-    svg += '<text x="'+(px-nodeW/2+19)+'" y="'+(py-3)+'" font-size="'+fontSize+'" fill="'+(isPlanned ? '#888' : '#eee')+'"'
+    // Status indicator: diamond for audit, circle for normal
+    if (isAudit) {
+      svg += '<polygon points="'+(px-nodeW/2+10)+','+(py-10)+' '+(px-nodeW/2+14)+','+(py-6)+' '+(px-nodeW/2+10)+','+(py-2)+' '+(px-nodeW/2+6)+','+(py-6)+'" fill="'+sc+'"/>';
+    } else {
+      svg += '<circle cx="'+(px-nodeW/2+10)+'" cy="'+(py-6)+'" r="4" fill="'+sc+'"/>';
+    }
+
+    svg += '<text x="'+(px-nodeW/2+19)+'" y="'+(py-3)+'" font-size="'+fontSize+'" fill="'+(isAudit ? '#D97706' : isPlanned ? '#888' : '#eee')+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="'+(n.milestone ? 600 : 400)+'">'
       + esc(trunc(n.label, labelLen)) + '</text>';
 
-    svg += '<text x="'+(px+nodeW/2-6)+'" y="'+(py+15)+'" font-size="7" fill="'+(isPlanned ? '#666' : '#999')+'" text-anchor="end"'
-      + ' font-family="\\'JetBrains Mono\\', monospace">'+(isPlanned ? 'planned' : n.sorry+' sorry')+'</text>';
+    // Bottom-right label: audit gap/done vs sorry count
+    var bottomRight = isAudit ? (n.status === 'done' ? '\\u2713 audit' : 'gap') : (isPlanned ? 'planned' : n.sorry+' sorry');
+    svg += '<text x="'+(px+nodeW/2-6)+'" y="'+(py+15)+'" font-size="7" fill="'+(isAudit ? '#92400E' : isPlanned ? '#666' : '#999')+'" text-anchor="end"'
+      + ' font-family="\\'JetBrains Mono\\', monospace">'+bottomRight+'</text>';
 
     var diffLabel = {millennium:"\\u2605\\u2605\\u2605\\u2605\\u2605", "very-hard":"\\u2605\\u2605\\u2605\\u2605", hard:"\\u2605\\u2605\\u2605", medium:"\\u2605\\u2605", easy:"\\u2605"};
-    svg += '<text x="'+(px-nodeW/2+10)+'" y="'+(py+15)+'" font-size="6.5" fill="#999"'
+    svg += '<text x="'+(px-nodeW/2+10)+'" y="'+(py+15)+'" font-size="6.5" fill="'+(isAudit ? '#92400E' : '#999')+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace">'+(diffLabel[n.difficulty] || "\\u2605")+'</text>';
 
     svg += '</g>';
@@ -1835,7 +1976,7 @@ function renderDetail() {
   // Header
   html += '<div class="detail-header">';
   html += '<span class="detail-dot" style="background:'+sc+'"></span>';
-  html += '<span class="detail-name" style="flex:1">'+esc(n.label)+'</span>';
+  html += '<a href="#" class="detail-name blueprint-link" data-file="PhysProof/'+esc(n.file || '')+'" style="flex:1;color:#eee;text-decoration:none;border-bottom:1px dashed var(--border)">'+esc(n.label)+'</a>';
   html += '<span class="detail-badge" style="background:'+PHASE_COLORS[n.phase]+'22;color:'+PHASE_COLORS[n.phase]+'">Phase '+n.phase+'</span>';
   html += '</div>';
 
@@ -2003,6 +2144,61 @@ function renderDetail() {
     });
   });
 
+  // Bind blueprint links (node title)
+  panel.querySelectorAll('.blueprint-link').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      openBlueprint(el.getAttribute('data-file'));
+    });
+  });
+}
+
+function openBlueprint(filePath) {
+  var modal = document.getElementById('blueprint-modal');
+  var body = document.getElementById('blueprint-body');
+  var title = document.getElementById('blueprint-title');
+  var shortName = filePath.split('/').pop().replace('.lean', '');
+  title.textContent = shortName + ' \u2014 Blueprint';
+  body.innerHTML = '<span style="color:#666">Loading blueprint...</span>';
+  modal.style.display = 'flex';
+
+  fetch('/api/blueprint?path=' + encodeURIComponent(filePath))
+    .then(function(r) {
+      if (!r.ok) throw new Error('Blueprint not found');
+      return r.text();
+    })
+    .then(function(bpHtml) {
+      body.innerHTML = bpHtml;
+      // Render KaTeX math in $...$ spans
+      if (!window.katex) {
+        var s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js';
+        s.onload = function() { renderBlueprintMath(body); };
+        document.head.appendChild(s);
+      } else {
+        renderBlueprintMath(body);
+      }
+    })
+    .catch(function(err) {
+      body.innerHTML = '<span style="color:var(--red)">' + esc(err.message) + '</span>';
+    });
+}
+
+function renderBlueprintMath(container) {
+  container.querySelectorAll('.bp-math').forEach(function(el) {
+    var tex = el.getAttribute('data-tex');
+    if (tex && window.katex) {
+      try { window.katex.render(tex, el, { throwOnError: false, displayMode: false }); }
+      catch(e) { /* keep text fallback */ }
+    }
+  });
+  container.querySelectorAll('.bp-math-block').forEach(function(el) {
+    var tex = el.getAttribute('data-tex');
+    if (tex && window.katex) {
+      try { window.katex.render(tex, el, { throwOnError: false, displayMode: true }); }
+      catch(e) { /* keep text fallback */ }
+    }
+  });
 }
 
 var shikiHighlighter = null;
@@ -2069,6 +2265,7 @@ function renderLegend() {
   html += '<div class="legend-item" style="color:#999">N sorry = open proofs</div>';
   html += '<div class="legend-item" style="margin-left:8px"><span style="display:inline-block;width:18px;height:2.5px;background:#3B82F6;border-radius:1px;vertical-align:middle"></span> critical path</div>';
   html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:1.5px;background:#BA7517;border-radius:1px;vertical-align:middle"></span> selected</div>';
+  html += '<div class="legend-item" style="margin-left:8px"><span style="display:inline-block;width:18px;height:1.5px;background:#D97706;border-radius:1px;vertical-align:middle;border-top:1px dashed #D97706"></span> audit gap</div>';
   html += '</div>';
   legendEl.innerHTML = html;
 }
@@ -2162,6 +2359,7 @@ function renderLiveView() {
 
 
   html += '</div>';
+  html += WHEELER_QUOTE;
   content.innerHTML = html;
 }
 

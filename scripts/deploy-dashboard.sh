@@ -112,6 +112,31 @@ else
     echo "   No Lean files found"
 fi
 
+# Generate and sync blueprints
+echo "-> Generating blueprints..."
+BP_JSON=$(python3 "$SCRIPT_DIR/generate-blueprints.py" 2>/dev/null)
+if [ -n "$BP_JSON" ] && [ "$BP_JSON" != "{}" ]; then
+    BP_PAYLOAD=$(python3 -c "
+import json, sys, base64
+bps = json.loads(sys.stdin.read())
+entries = []
+for path, html in bps.items():
+    entries.append({'key': 'blueprint:' + path, 'value': base64.b64encode(html.encode()).decode(), 'base64': True})
+print(json.dumps(entries))
+" <<< "$BP_JSON" 2>/dev/null)
+    BP_COUNT=$(echo "$BP_PAYLOAD" | python3 -c "import sys,json; print(len(json.load(sys.stdin)))" 2>/dev/null)
+    curl -s -X PUT \
+        -H "X-Auth-Email: $CF_EMAIL" \
+        -H "X-Auth-Key: $CF_API_KEY" \
+        -H "Content-Type: application/json" \
+        -d "$BP_PAYLOAD" \
+        "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/storage/kv/namespaces/$KV_NAMESPACE_ID/bulk" > /dev/null 2>&1 \
+        && echo "   $BP_COUNT blueprints synced" \
+        || echo "   Warning: Blueprint sync failed"
+else
+    echo "   No blueprints generated"
+fi
+
 # Verify deployment
 echo "-> Verifying..."
 sleep 2
