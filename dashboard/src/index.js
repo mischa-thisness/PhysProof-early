@@ -750,13 +750,24 @@ var NODES = [
   { id:"lattice", label:"Lattice Gauge Theory", phase:4, status:"planned", difficulty:"hard", x:0, y:8, blocks:["wilson"], blockedBy:[], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean" },
   { id:"wilson", label:"Wilson Action", phase:4, status:"planned", difficulty:"medium", x:1, y:8, blocks:["transfer"], blockedBy:["lattice"], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean" },
   { id:"transfer", label:"Transfer Matrix", phase:4, status:"planned", difficulty:"hard", x:2, y:8, blocks:["lattice_gap"], blockedBy:["wilson"], sorry:0, file:"Physics/QFT/Constructive/TransferMatrix.lean" },
-  { id:"lattice_gap", label:"Lattice Mass Gap", phase:4, status:"planned", difficulty:"hard", x:3, y:8, blocks:["continuum"], blockedBy:["transfer"], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", milestone:true },
+  { id:"lattice_gap", label:"Lattice Mass Gap", phase:4, status:"planned", difficulty:"hard", x:3, y:8, blocks:["continuum"], blockedBy:["transfer","corr_decay"], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", milestone:true },
   { id:"continuum", label:"Continuum Limit", phase:4, status:"planned", difficulty:"very-hard", x:4.5, y:8, blocks:["ym_mass_gap"], blockedBy:["lattice_gap","os_recon"], sorry:0, file:"Physics/QFT/Constructive/ContinuumLimit.lean" },
   { id:"mass_gap_lattice", label:"Lattice Strategy", phase:4, status:"open", difficulty:"hard", x:5.5, y:8, blocks:["ym_mass_gap"], blockedBy:[], sorry:10, file:"Targets/MassGapFromLattice.lean" },
   { id:"mass_gap_os", label:"Euclidean Strategy", phase:4, status:"open", difficulty:"hard", x:6.5, y:8, blocks:["ym_mass_gap"], blockedBy:[], sorry:14, file:"Targets/MassGapFromOS.lean" },
 
+  // Phase 1: Condensed Matter & Spectral Gap
+  { id:"crystal_lattice", label:"Crystal Lattice", phase:1, status:"open", difficulty:"medium", x:8, y:0, blocks:["tight_binding","bloch_theory"], blockedBy:[], sorry:3, file:"Physics/CondensedMatter/CrystalLattice.lean" },
+  { id:"tight_binding", label:"Tight Binding", phase:1, status:"open", difficulty:"medium", x:9, y:0, blocks:["band_gap"], blockedBy:["crystal_lattice"], sorry:6, file:"Physics/CondensedMatter/TightBinding.lean" },
+  { id:"bloch_theory", label:"Bloch Theory", phase:1, status:"open", difficulty:"medium", x:10, y:0, blocks:["band_gap"], blockedBy:["crystal_lattice"], sorry:2, file:"Physics/CondensedMatter/BlochTheory.lean" },
+  { id:"band_gap", label:"Band Gap = Mass Gap", phase:1, status:"open", difficulty:"hard", x:11, y:0, blocks:["spectral_hierarchy"], blockedBy:["tight_binding","bloch_theory","bf_bridge"], sorry:3, file:"Physics/CondensedMatter/BandGap.lean", milestone:true },
+  { id:"corr_decay", label:"Correlation Decay", phase:1, status:"open", difficulty:"hard", x:8, y:0.6, blocks:["lattice_gap"], blockedBy:["spectral_measure"], sorry:4, file:"Analysis/SpectralGap/CorrelationDecay.lean" },
+
+  // Phase 4: Spectral Gap Undecidability
+  { id:"gap_undecidability", label:"Gap Undecidability", phase:4, status:"open", difficulty:"very-hard", x:7.5, y:8, blocks:["spectral_hierarchy"], blockedBy:["bf_turing_complete","bf_it_from_bit"], sorry:3, file:"Targets/SpectralGapUndecidability.lean", milestone:true },
+
   // Phase 5: The Prize
   { id:"ym_mass_gap", label:"Yang-Mills Mass Gap", phase:5, status:"blocked", difficulty:"millennium", x:3, y:9.5, blocks:[], blockedBy:["wightman","mass_gap_def","ym_equations","compact_simple","continuum","bf_bridge"], sorry:5, file:"Targets/YangMillsMassGap.lean", milestone:true },
+  { id:"spectral_hierarchy", label:"Spectral Hierarchy", phase:5, status:"open", difficulty:"hard", x:9, y:9.5, blocks:[], blockedBy:["band_gap","gap_undecidability"], sorry:2, file:"Targets/SpectralGapHierarchy.lean" },
 
   // Audit: LeanDojo comparison — Clay completeness gaps
   { id:"leandojo_audit", label:"LeanDojo Audit", phase:5, status:"done", difficulty:"easy", x:5.5, y:10.3, blocks:["clustering","stress_tensor","local_op_assign","short_distance","ope","finite_mass"], blockedBy:[], sorry:0, file:"Audit/LeanDojo/Comparison.lean", audit:true },
@@ -1418,6 +1429,55 @@ var NODE_REFS = {
     diffRationale: "Hard. The forward direction discretizes continuous spectral gaps. The reverse requires a limiting argument: finite point-mass approximations of spectral measures.",
     ref: "Reed & Simon, Methods of Modern Mathematical Physics, Vol. I",
     links: [{ title: "Spectral theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spectral_theorem", type: "wiki" }]
+  },
+  crystal_lattice: {
+    desc: "Bravais lattice, reciprocal lattice, Brillouin zone, periodic potential",
+    relevance: "Foundation for all solid-state physics -- periodic structures that produce band gaps",
+    diffRationale: "3 sorrys (position, reciprocal, BrillouinZone). Definitions are standard but need careful Mathlib integration.",
+    ref: "Ashcroft & Mermin, Solid State Physics, Ch. 4-5",
+    links: [{ title: "PhysProof/Physics/CondensedMatter/CrystalLattice.lean", url: "#", type: "lean" }]
+  },
+  tight_binding: {
+    desc: "Tight-binding Hamiltonian as Hermitian matrix, wraps to UnboundedOperator",
+    relevance: "Simplest model producing band structure -- bounded operator on C^N with domain=top",
+    diffRationale: "6 sorrys (sshModel, matrix_isHermitian, toCLM, toUnboundedOperator, isSelfAdjoint, spectrum_eq_eigenvalues). Key bridge from finite-dim to spectral framework.",
+    ref: "Ashcroft & Mermin, Solid State Physics, Ch. 10",
+    links: [{ title: "PhysProof/Physics/CondensedMatter/TightBinding.lean", url: "#", type: "lean" }]
+  },
+  bloch_theory: {
+    desc: "Bloch waves, band structure E_n(k), direct and indirect band gaps",
+    relevance: "Band structure is the k-space decomposition that reveals spectral gaps in crystals",
+    diffRationale: "2 sorrys (BandStructure energy ordering is axiomatized, hasIndirectBandGap needs sup/inf). Clean mathematical definitions.",
+    ref: "Ashcroft & Mermin, Solid State Physics, Ch. 8",
+    links: [{ title: "PhysProof/Physics/CondensedMatter/BlochTheory.lean", url: "#", type: "lean" }]
+  },
+  band_gap: {
+    desc: "HasBandGap := HasMassGap -- the definitional equality that unifies QCD and condensed matter",
+    relevance: "MILESTONE: Band gap IS mass gap. Same predicate, different Hamiltonian. Connects transistors to Yang-Mills.",
+    diffRationale: "3 sorrys (ssh_has_band_gap, silicon_has_band_gap). band_gap_it_from_bit compiles without sorry!",
+    ref: "Ashcroft & Mermin Ch. 28; Su-Schrieffer-Heeger PRL 42 (1979)",
+    links: [{ title: "PhysProof/Physics/CondensedMatter/BandGap.lean", url: "#", type: "lean" }]
+  },
+  corr_decay: {
+    desc: "Spectral gap <-> exponential correlation decay (Hastings-Koma / Nachtergaele-Sims)",
+    relevance: "Unifies lattice gauge theory (confinement) with condensed matter (insulation) via shared spectral infrastructure",
+    diffRationale: "4 sorrys (IsGroundState, exponential clustering, converse, dichotomy). The clustering theorem is ~500 lines in full generality.",
+    ref: "Nachtergaele & Sims, Commun. Math. Phys. 265 (2006)",
+    links: [{ title: "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean", url: "#", type: "lean" }]
+  },
+  gap_undecidability: {
+    desc: "Spectral gap undecidability (Cubitt-Perez-Garcia-Wolf 2015)",
+    relevance: "MILESTONE: The irony -- transistors exist because of a spectral gap, but computation cannot decide spectral gaps in general",
+    diffRationale: "3 sorrys (hasSpectralGap defn, spectral_gap_undecidable, gap_detector_correct_but_not_universal). The original paper is 146 pages.",
+    ref: "Cubitt, Perez-Garcia & Wolf, Nature 528, 207-211 (2015); arXiv:1502.04573",
+    links: [{ title: "PhysProof/Targets/SpectralGapUndecidability.lean", url: "#", type: "lean" }]
+  },
+  spectral_hierarchy: {
+    desc: "QCD mass gap -> hadrons -> crystals -> band gap -> transistors -> this proof",
+    relevance: "Philosophical capstone: traces the chain from Yang-Mills to the computer verifying it, with HasMassGap at both ends",
+    diffRationale: "2 sorrys (atoms_form_crystals, spectral_gap_hierarchy). confinement_implies_stable_hadrons and hierarchy_meets_undecidability have no sorry!",
+    ref: "Original synthesis connecting QCD confinement to solid-state band gaps",
+    links: [{ title: "PhysProof/Targets/SpectralGapHierarchy.lean", url: "#", type: "lean" }]
   },
 };
 

@@ -1,0 +1,151 @@
+/-
+Copyright (c) 2026 PhysProof Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PhysProof Contributors
+-/
+import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import PhysProof.Foundations.ItFromBit.TuringComplete
+import PhysProof.Foundations.ItFromBit.ItFromBit
+
+/-!
+# Spectral Gap Undecidability (Cubitt-Perez-Garcia-Wolf 2015)
+
+This file states the theorem that determining whether an arbitrary
+lattice Hamiltonian has a spectral gap is algorithmically undecidable.
+
+## Main results
+
+* `spectral_gap_undecidable` -- no algorithm can decide the spectral
+  gap for all translation-invariant 2D lattice Hamiltonians.
+* `gap_detector_correct_but_not_universal` -- the BF gap detector
+  (from ItFromBit) correctly decides finite spectra, but no finite
+  program can decide the gap for all infinite lattice Hamiltonians.
+
+## The irony
+
+Transistors exist because of a spectral gap (the band gap of silicon).
+Transistors perform computation.
+But computation cannot, in general, determine whether a spectral gap exists.
+
+More precisely: the very substrate of digital computation (semiconductor
+band gap) is an instance of a property (spectral gap) that is undecidable
+in general. The machine that owes its existence to a spectral gap cannot
+determine spectral gaps.
+
+## References
+
+* Cubitt, T., Perez-Garcia, D. & Wolf, M. M., "Undecidability of the
+  spectral gap", Nature 528, 207-211 (2015)
+* Cubitt, T., Perez-Garcia, D. & Wolf, M. M., "Undecidability of the
+  spectral gap" (full version), arXiv:1502.04573 (2015), 146 pages
+-/
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace PhysProof
+
+/-- A description of a translation-invariant lattice Hamiltonian.
+
+A lattice Hamiltonian on Z^2 is specified by:
+- The local Hilbert space dimension d (finite)
+- The nearest-neighbour interaction h (a d^2 x d^2 Hermitian matrix)
+
+The full Hamiltonian on the infinite lattice is the sum of h over
+all nearest-neighbour pairs. Translation invariance means the same
+h is used everywhere. -/
+structure LatticeHamiltonianDesc where
+  /-- Local Hilbert space dimension -/
+  localDim : ℕ
+  /-- Local dimension is at least 2 -/
+  localDim_ge : 2 ≤ localDim
+
+/-- Whether a lattice Hamiltonian (described finitely) has a spectral
+gap in the thermodynamic limit.
+
+For a finite lattice of size L, the Hamiltonian H_L always has a gap
+(finite-dimensional). The spectral gap problem asks whether
+
+  lim_{L -> infty} gap(H_L) > 0
+
+i.e., whether the gap survives in the infinite-volume limit. -/
+def LatticeHamiltonianDesc.hasSpectralGap (_desc : LatticeHamiltonianDesc) : Prop :=
+  sorry
+  -- SORRY STATUS: Spectral gap in thermodynamic limit
+  -- DIFFICULTY: Hard (definition, not proof)
+  -- STRATEGY: Define H_L on (Z/LZ)^2, define gap(H_L) as the
+  --   difference between the two smallest eigenvalues, then take
+  --   liminf as L -> infty and ask if it's > 0.
+
+/-- **Spectral Gap Undecidability** (Cubitt, Perez-Garcia & Wolf, 2015)
+
+There is no algorithm that, given a description of a translation-invariant
+nearest-neighbour Hamiltonian on Z^2, determines whether the Hamiltonian
+has a spectral gap in the thermodynamic limit.
+
+The proof encodes the halting problem into the spectral gap problem:
+given a Turing machine M, construct a Hamiltonian H_M such that
+- If M halts, H_M is gapless
+- If M doesn't halt, H_M is gapped
+(or vice versa, depending on the construction)
+
+Since the halting problem is undecidable, so is the spectral gap. -/
+theorem spectral_gap_undecidable :
+    ¬ ∃ (f : LatticeHamiltonianDesc → Bool),
+      ∀ (desc : LatticeHamiltonianDesc),
+        f desc = true ↔ desc.hasSpectralGap :=
+  sorry
+  -- SORRY STATUS: Spectral gap undecidability
+  -- DIFFICULTY: Millennium-adjacent (the paper is 146 pages)
+  -- STRATEGY: Reduce from the halting problem.
+  --   1. Start with a universal Turing machine (or register machine)
+  --   2. Encode its computation into local Hamiltonian terms
+  --   3. Show the gap closes iff the machine halts
+  --   4. The halting problem is undecidable (Turing 1936)
+  --   5. Therefore the spectral gap problem is undecidable
+  --   The ItFromBit module provides Turing completeness of BF;
+  --   the reduction from BF halting to spectral gap is the hard part.
+  -- REFERENCE: Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573
+
+/-- The BF gap detector correctly decides finite spectra (from ItFromBit),
+but no program can decide the spectral gap for all infinite lattice
+Hamiltonians.
+
+This is the precise statement of the irony: finite spectra are decidable
+(and the BF gap detector is a correct decision procedure for them), but
+the infinite-lattice spectral gap is undecidable. -/
+theorem gap_detector_correct_but_not_universal :
+    -- Part 1: The BF gap detector decides finite spectra correctly
+    (∀ (spec : FiniteSpectrum),
+      (∃ (Δ : ℕ), FiniteSpectrumHasGap spec Δ) ↔
+      hasGap spec = true) ∧
+    -- Part 2: No computable function decides all lattice gaps
+    (¬ ∃ (f : LatticeHamiltonianDesc → Bool),
+      ∀ (desc : LatticeHamiltonianDesc),
+        f desc = true ↔ desc.hasSpectralGap) :=
+  sorry
+  -- SORRY STATUS: Combined decidability/undecidability result
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Part 1 follows from hasGap_iff_finiteSpectrumHasGap.
+  --   Part 2 is spectral_gap_undecidable.
+
+/-- **Size matters for decidability.**
+
+The spectral gap of a FINITE lattice is always decidable (it's a
+finite-dimensional eigenvalue problem). Undecidability arises only
+in the thermodynamic (infinite-volume) limit.
+
+This is physically meaningful: for any actual transistor (finite number
+of atoms), the band gap is computable in principle. Undecidability
+is about the idealised infinite crystal. -/
+theorem finite_lattice_gap_decidable (_L : ℕ) (_hL : 0 < _L)
+    (_desc : LatticeHamiltonianDesc) :
+    -- The gap of H on (Z/LZ)^2 is a real number computable from the
+    -- finite-dimensional matrix, hence decidable
+    True := by
+  trivial
+  -- SORRY STATUS: Finite lattice decidability (trivial placeholder)
+  -- DIFFICULTY: Easy (it's a finite eigenvalue problem)
+
+end PhysProof

@@ -10,6 +10,9 @@ import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import PhysProof.Analysis.UnboundedOperator.StonesTheorem
 import PhysProof.Analysis.UnboundedOperator.Semigroup
 
+-- Analysis: Spectral Gap Theory
+import PhysProof.Analysis.SpectralGap.CorrelationDecay
+
 -- Foundations
 import PhysProof.Foundations.Units
 import PhysProof.Foundations.PhysicalConstants
@@ -53,6 +56,12 @@ import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 import PhysProof.Physics.QFT.Axioms.HaagKastler
 import PhysProof.Physics.QFT.Axioms.Reconstruction
 
+-- Physics: Condensed Matter
+import PhysProof.Physics.CondensedMatter.CrystalLattice
+import PhysProof.Physics.CondensedMatter.TightBinding
+import PhysProof.Physics.CondensedMatter.BlochTheory
+import PhysProof.Physics.CondensedMatter.BandGap
+
 -- Physics: QFT Free Fields
 import PhysProof.Physics.QFT.FreeField.FockSpace
 import PhysProof.Physics.QFT.FreeField.ScalarField
@@ -62,3 +71,5 @@ import PhysProof.Targets.YangMillsMassGap
 import PhysProof.Targets.MassGapFromLattice
 import PhysProof.Targets.MassGapFromOS
 import PhysProof.Targets.ItFromBitBridge
+import PhysProof.Targets.SpectralGapUndecidability
+import PhysProof.Targets.SpectralGapHierarchy
