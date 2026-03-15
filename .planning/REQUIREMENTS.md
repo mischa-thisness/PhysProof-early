@@ -56,13 +56,13 @@ Requirements for initial release. Fully separate Cloudflare Worker — own KV na
 
 ### Infrastructure
 
-- [ ] **INFRA-01**: Completely separate Cloudflare Worker (own name, own wrangler.toml, own deploy script)
-- [ ] **INFRA-02**: Own KV namespace (not sharing v1's `PHYSPROOF` namespace)
+- [x] **INFRA-01**: Completely separate Cloudflare Worker (own name, own wrangler.toml, own deploy script)
+- [x] **INFRA-02**: Own KV namespace (not sharing v1's `PHYSPROOF` namespace)
 - [ ] **INFRA-03**: Own sorry/proof scanner that reads Lean source files directly (independent of v1's sorry-scan.sh and .sorry-db)
 - [ ] **INFRA-04**: Own event emission pipeline (independent of v1's emit.sh and push-dashboard.sh)
-- [ ] **INFRA-05**: Deploy pipeline supports Durable Object bindings and migrations
-- [ ] **INFRA-06**: API token authentication for all write/control endpoints; reads are public
-- [ ] **INFRA-07**: Zero coupling to v1 dashboard code -- can be developed, deployed, and broken independently
+- [x] **INFRA-05**: Deploy pipeline supports Durable Object bindings and migrations
+- [x] **INFRA-06**: API token authentication for all write/control endpoints; reads are public
+- [x] **INFRA-07**: Zero coupling to v1 dashboard code -- can be developed, deployed, and broken independently
 
 ## v2 Requirements
 
@@ -126,13 +126,13 @@ Deferred to future iteration.
 | VIS-02 | Phase 3 | Pending |
 | VIS-03 | Phase 3 | Pending |
 | VIS-04 | Phase 2 | Pending |
-| INFRA-01 | Phase 1 | Pending |
-| INFRA-02 | Phase 1 | Pending |
+| INFRA-01 | Phase 1 | Complete |
+| INFRA-02 | Phase 1 | Complete |
 | INFRA-03 | Phase 1 | Pending |
 | INFRA-04 | Phase 1 | Pending |
-| INFRA-05 | Phase 1 | Pending |
-| INFRA-06 | Phase 1 | Pending |
-| INFRA-07 | Phase 1 | Pending |
+| INFRA-05 | Phase 1 | Complete |
+| INFRA-06 | Phase 1 | Complete |
+| INFRA-07 | Phase 1 | Complete |
 
 **Coverage:**
 - v1 requirements: 36 total
