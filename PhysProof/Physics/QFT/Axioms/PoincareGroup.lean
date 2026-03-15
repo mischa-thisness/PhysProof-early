@@ -33,9 +33,9 @@ unitary representations needed for the Wightman axioms.
 ## Main definitions
 
 * `PhysProof.lorentzAction` — action of SO⁺(1,3) on ℝ⁴
-* `PhysProof.PoincareGroup'` — the Poincare group as semidirect product
+* `PhysProof.PoincareGroup` — the Poincare group as semidirect product
 * `PhysProof.SL2C` — SL(2,ℂ) as the universal cover of SO⁺(1,3)
-* `PhysProof.PoincareCover'` — universal cover of the Poincare group
+* `PhysProof.PoincareCover` — universal cover of the Poincare group
 * `PhysProof.PoincareRep` — unitary representation on Hilbert space
 
 ## References
@@ -51,16 +51,15 @@ namespace PhysProof
 open Matrix
 
 /-- Minkowski spacetime ℝ⁴ with the (-,+,+,+) metric.
-    This is the same type as in WightmanAxioms but defined here to
-    avoid circular imports. -/
-abbrev MinkowskiSpace'' := Fin 4 → ℝ
+    Canonical definition — imported by WightmanAxioms and HaagKastler. -/
+abbrev MinkowskiSpace := Fin 4 → ℝ
 
 /-- The restricted Lorentz group SO⁺(1,3): real 4×4 matrices Λ satisfying
     Λᵀ η Λ = η (preserves Minkowski metric), det Λ = 1 (proper),
     Λ₀₀ > 0 (orthochronous).
 
     This is the connected component of the identity in O(1,3). -/
-def RestrictedLorentzGroup' : Type :=
+def RestrictedLorentzGroup : Type :=
   { Λ : Matrix (Fin 4) (Fin 4) ℝ //
     Λ.transpose * minkowskiMetric * Λ = minkowskiMetric ∧
     Λ.det = 1 ∧
@@ -68,12 +67,12 @@ def RestrictedLorentzGroup' : Type :=
 
 /-- The action of the restricted Lorentz group on Minkowski space
     by matrix multiplication: Λ · x = Λx. -/
-def lorentzAction (Λ : RestrictedLorentzGroup') (x : MinkowskiSpace'') : MinkowskiSpace'' :=
+def lorentzAction (Λ : RestrictedLorentzGroup) (x : MinkowskiSpace) : MinkowskiSpace :=
   fun i => ∑ j, Λ.val i j * x j
 
 /-- The restricted Lorentz group has a group structure
     (matrix multiplication). -/
-instance : Group RestrictedLorentzGroup' where
+instance : Group RestrictedLorentzGroup where
   mul := fun Λ₁ Λ₂ => ⟨Λ₁.val * Λ₂.val, by
     exact ⟨by sorry, by sorry, by sorry⟩⟩
   mul_assoc := by sorry
@@ -82,7 +81,7 @@ instance : Group RestrictedLorentzGroup' where
   mul_one := by sorry
   inv := fun Λ => ⟨Λ.val⁻¹, by exact ⟨by sorry, by sorry, by sorry⟩⟩
   inv_mul_cancel := by sorry
-  -- SORRY STATUS: Group instance for RestrictedLorentzGroup'
+  -- SORRY STATUS: Group instance for RestrictedLorentzGroup
   -- DIFFICULTY: Medium
   -- STRATEGY: All properties follow from matrix multiplication properties
   --   and the fact that det(ΛΛ') = det(Λ)det(Λ') = 1,
@@ -90,7 +89,7 @@ instance : Group RestrictedLorentzGroup' where
   -- REFERENCE: Hall, Lie Groups, Ch. 1
 
 /-- The restricted Lorentz group acts on Minkowski space. -/
-instance : MulAction RestrictedLorentzGroup' MinkowskiSpace'' where
+instance : MulAction RestrictedLorentzGroup MinkowskiSpace where
   smul := lorentzAction
   one_smul := by sorry
   mul_smul := by sorry
@@ -102,9 +101,9 @@ instance : MulAction RestrictedLorentzGroup' MinkowskiSpace'' where
     We define this directly as a product type with a custom group structure,
     rather than using Mathlib's `SemidirectProduct`, to avoid needing
     intermediate `DistribMulAction` instances on the sorry'd Group. -/
-def PoincareGroup' : Type := MinkowskiSpace'' × RestrictedLorentzGroup'
+def PoincareGroup : Type := MinkowskiSpace × RestrictedLorentzGroup
 
-instance : Group PoincareGroup' where
+instance : Group PoincareGroup where
   mul := fun ⟨a, Λ₁⟩ ⟨b, Λ₂⟩ => ⟨a + lorentzAction Λ₁ b, Λ₁ * Λ₂⟩
   mul_assoc := by sorry
   one := ⟨0, 1⟩
@@ -138,7 +137,7 @@ instance : Group SL2C where
   -- STRATEGY: Standard matrix group properties.
 
 /-- The covering map SL(2,ℂ) → SO⁺(1,3). -/
-def sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup' := by
+def sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup := by
   sorry
   -- SORRY STATUS: 2-to-1 covering map
   -- DIFFICULTY: Hard
@@ -148,10 +147,10 @@ def sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup' := by
   -- REFERENCE: Weinberg Vol. I, Appendix C
 
 /-- The universal cover of the Poincare group: ℝ⁴ ⋊ SL(2,ℂ). -/
-def PoincareCover' : Type :=
-  MinkowskiSpace'' × SL2C
+def PoincareCover : Type :=
+  MinkowskiSpace × SL2C
 
-instance : Group PoincareCover' where
+instance : Group PoincareCover where
   mul := fun ⟨a, A⟩ ⟨b, B⟩ =>
     ⟨a + lorentzAction (sl2c_to_lorentz A) b, A * B⟩
   mul_assoc := by sorry
@@ -170,12 +169,12 @@ instance : Group PoincareCover' where
 structure PoincareRep (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] where
   /-- The representation map -/
-  rep : PoincareCover' → (H →L[ℂ] H)
+  rep : PoincareCover → (H →L[ℂ] H)
   /-- It's a group homomorphism -/
   map_mul : ∀ g₁ g₂, rep (g₁ * g₂) = (rep g₁).comp (rep g₂)
   map_one : rep 1 = ContinuousLinearMap.id ℂ H
   /-- Each U(g) is unitary: ⟨U(g)x, U(g)y⟩ = ⟨x, y⟩ -/
-  isUnitary : ∀ (g : PoincareCover') (x y : H),
+  isUnitary : ∀ (g : PoincareCover) (x y : H),
     @inner ℂ H _ (rep g x) (rep g y) = @inner ℂ H _ x y
 
 end PhysProof

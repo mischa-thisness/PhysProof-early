@@ -18,6 +18,7 @@ links:
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 
@@ -55,6 +56,10 @@ open MeasureTheory
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
+/-- Bounded operators on a Hilbert space form a C*-algebra.
+    All component instances exist in Mathlib; this bundles them. -/
+noncomputable instance : CStarAlgebra (H →L[ℂ] H) := {}
+
 /-- A bounded self-adjoint operator on a Hilbert space. -/
 structure BoundedSelfAdjoint (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] where
@@ -65,23 +70,26 @@ namespace BoundedSelfAdjoint
 
 variable (T : BoundedSelfAdjoint H)
 
-/-- The spectrum of a bounded self-adjoint operator is real. -/
+/-- The spectrum of a bounded self-adjoint operator is real.
+    Proof: self-adjointness in the inner product sense implies `IsSelfAdjoint`
+    (star = adjoint = self), then apply Mathlib's C*-algebra spectral result. -/
 theorem spectrum_real : ∀ z ∈ spectrum ℂ T.toClm, z.im = 0 := by
-  sorry
-  -- SORRY STATUS: Spectrum is real for bounded self-adjoint
-  -- DIFFICULTY: Medium
-  -- STRATEGY: If z = a + bi with b ≠ 0, show (T - z)⁻¹ exists using
-  --   ‖(T-z)x‖² = ‖(T-a)x‖² + b²‖x‖² ≥ b²‖x‖².
-  -- REFERENCE: Reed & Simon Vol. I, Thm VII.3
+  have hsa : IsSelfAdjoint T.toClm := by
+    change star T.toClm = T.toClm
+    ext x
+    apply @ext_inner_right ℂ H
+    intro y
+    simp only [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_left]
+    exact (T.self_adjoint x y).symm
+  intro z hz
+  exact hsa.im_eq_zero_of_mem_spectrum hz
 
 /-- The spectrum of a bounded self-adjoint operator is contained in
     [-‖T‖, ‖T‖]. -/
-theorem spectrum_bounded : ∀ z ∈ spectrum ℂ T.toClm,
+theorem spectrum_bounded [Nontrivial H] : ∀ z ∈ spectrum ℂ T.toClm,
     ‖z‖ ≤ ‖T.toClm‖ := by
-  sorry
-  -- SORRY STATUS: Spectrum contained in [-‖T‖, ‖T‖]
-  -- DIFFICULTY: Easy
-  -- STRATEGY: Standard spectral radius formula.
+  intro z hz
+  exact spectrum.norm_le_norm_of_mem hz
 
 end BoundedSelfAdjoint
 

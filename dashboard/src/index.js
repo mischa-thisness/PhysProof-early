@@ -433,6 +433,11 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .lean-file-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-right:30px; }
 .modal-body { font-size:11px; color:#bbb; line-height:1.7; white-space:pre-wrap; }
 .modal-body h1,.modal-body h2,.modal-body h3 { color:#eee; margin:12px 0 4px; }
+#wheeler-essay-modal .modal-body { white-space:normal; }
+#wheeler-essay-modal h2 { margin:0 0 2px; }
+#wheeler-essay-modal h3 { margin:0 0 4px; }
+#wheeler-essay-modal p { margin:0 0 8px; }
+#wheeler-essay-modal ol { margin-top:0; }
 .bp-title { font-size:18px; color:#eee; font-weight:700; margin:0 0 8px; }
 .bp-section { font-size:13px; color:var(--amber); font-weight:600; margin:16px 0 6px; text-transform:uppercase; letter-spacing:0.04em; }
 .bp-text { font-size:11px; color:#bbb; line-height:1.6; margin:2px 0; white-space:normal; }

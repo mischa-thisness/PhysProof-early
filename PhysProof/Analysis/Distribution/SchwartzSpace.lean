@@ -15,6 +15,7 @@ links:
 -/
 
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
@@ -62,14 +63,13 @@ instance (n : ℕ) : AddCommGroup (SchwartzSpace n) :=
 instance (n : ℕ) : Module ℝ (SchwartzSpace n) :=
   inferInstance
 
-/-- The Schwartz space is dense in L²(ℝⁿ).
-    This is fundamental for defining tempered distributions as the dual. -/
-theorem schwartzSpace_dense_in_L2 (n : ℕ) :
-    Dense (Set.range (fun (f : SchwartzSpace n) => (f : EuclideanSpace ℝ (Fin n) → ℝ))) := by
-  sorry
-  -- SORRY STATUS: Schwartz functions are dense in L²
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Use that C_c^∞ ⊂ S(ℝⁿ) ⊂ L² and C_c^∞ is dense in L².
-  -- REFERENCE: Reed & Simon Vol. I, Thm V.13
+/-- Schwartz functions are dense in Lp(ℝⁿ) for 1 ≤ p < ∞.
+    In particular, this covers L²(ℝⁿ) (p = 2), which is fundamental
+    for defining tempered distributions as the dual of Schwartz space. -/
+theorem schwartzSpace_denseRange_toLp (n : ℕ)
+    {p : ENNReal} (hp : p ≠ ⊤) [Fact (1 ≤ p)] :
+    DenseRange (SchwartzMap.toLpCLM ℝ ℝ p
+      (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) :=
+  SchwartzMap.denseRange_toLpCLM hp
 
 end PhysProof
