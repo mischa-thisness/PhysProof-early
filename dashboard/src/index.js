@@ -753,7 +753,7 @@ function buildNodes(apiNodes, sorrys) {
     apiNodes.forEach(function(n) {
       var node = {};
       Object.keys(n).forEach(function(k) { node[k] = n[k]; });
-      node.file = (node.file || "").replace(/^PhysProof\//, "");
+      node.file = (node.file || "").replace(/^PhysProof\\//, "");
       node.sorry = node.sorry || 0;
       node.status = node.status || "open";
       node.phase = node.phase || 0;
