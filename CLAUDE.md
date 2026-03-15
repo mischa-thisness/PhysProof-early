@@ -6,31 +6,17 @@ You are building **PhysProof**, a Lean4 library that formalizes physics from fir
 
 ## Core Principles
 
-1. **Everything must typecheck.** Run `lake build` after every meaningful change. A file that doesn't compile is worthless. If you can't make something typecheck, leave a `sorry` with a `-- TODO:` comment explaining exactly what's needed.
+1. **Everything must typecheck.** Run `lake build <Target>` or `lean path/to/File.lean` for fast iteration after every meaningful change, followed by a full project `lake build` when done. A file that doesn't compile is worthless. If you can't make something typecheck, leave a `sorry` with a `-- TODO:` comment explaining exactly what's needed.
 
-2. **Mathlib-first.** Before defining anything, search Mathlib for existing definitions. Use `exact?`, `apply?`, `search_proof`, and grep the Mathlib source. Never redefine something Mathlib already has. When extending Mathlib types, use the same naming conventions and code style.
+2. **Mathlib-first.** Before defining anything, search Mathlib for existing definitions. Use `exact?`, `apply?`, and actively use your file search tools (e.g., `grep_search`) in `.lake/packages/mathlib/`, or run `Mathlib/Tactic/Find.lean`. Never redefine something Mathlib already has. When extending Mathlib types, use the same naming conventions and code style.
 
-3. **Physics drives architecture.** We build top-down from the Yang-Mills mass gap statement, filling in dependencies as needed. Every module exists because something above it needs it.
+3. **Physics drives architecture.** We build top-down from the Yang-Mills mass gap statement, filling in dependencies as needed. Every module exists because something above it needs it. Do not introduce new cross-module imports without consulting the **Build Order** section below to avoid cyclical or cross-track pollution.
 
-4. **Typed `sorry` is a feature.** A `sorry` with the correct type signature is scientifically valuable — it tells the type checker (and the world) the exact shape of what's missing. Document every `sorry` with its mathematical name, difficulty estimate, and known proof strategy.
+4. **Typed `sorry` is a feature.** A `sorry` with the correct type signature is scientifically valuable — it tells the type checker (and the world) the exact shape of what's missing. Document every `sorry` using the exact template in the **Sorry Documentation** section. *Warning: When leaving a `sorry` in a definition (rather than a theorem), use `opaque` or `noncomputable def` to prevent downstream computation errors.*
 
-5. **Test with `#check` and `example`.** After every definition, write `#check` statements and small `example` proofs to verify the types make sense. After every theorem, try to instantiate it on a concrete case (e.g., prove something about ℝ² before proving it for general manifolds).
+5. **Test with `#check` and `example`.** After every definition, write `#check` statements and small `example` proofs to verify the types make sense, and **read the compiler output** to confirm Lean's inferred types match your physics expectations. After every theorem, try to instantiate it on a concrete case.
 
 ## Environment Setup
-
-### Initial Setup (run once)
-
-```bash
-# Install Lean4 via elan
-curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
-source ~/.profile
-
-# Create the project
-lake new PhysProof math
-cd PhysProof
-
-# The lakefile.toml should depend on Mathlib
-```
 
 ### lakefile.toml
 
@@ -71,9 +57,10 @@ Graph shows 55 nodes across 5 phases (35 existing files + 14 planned). Clicking 
 
 - **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)
 - **Deploy**: `make deploy` — uses Cloudflare API via 1Password (NOT `wrangler deploy`)
-- **Session end**: ALWAYS run `make end` (or `bash scripts/end-session.sh "msg"`) at end of every session. This is the SINGLE entry point that updates everything: sorry scan → CLAUDE.md → bridge `.claude/sessions/` → JOURNAL/ → git commit/push → dashboard sync (sorry-db + sessions + state) → SourceHut sync. The `/session-end` skill alone only updates `.claude/sessions/` — it does NOT sync the dashboard.
-- **Data sync**: `push-dashboard.sh` syncs sorry-db (graph nodes) + session journals (journal list) + build status (status bar). Auto-bridges `.claude/sessions/` → `JOURNAL/` for missing entries. Post-commit hook runs this in background. `emit.sh` pushes live events during sessions.
-- **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration (not raw tokens). Each entry has `sorry_count`, `description`, `strategy`, `kind`.
+- **Session end**: ALWAYS run `make end` (or `bash scripts/end-session.sh "msg"`) at end of every session. This is the SINGLE entry point that updates everything: sorry scan (`sorry-scan.sh`, `next-target.py`, `update-sorry.py`) → bridge `.claude/sessions/` (`bridge-journals.py`) → JOURNAL/ → git commit/push → dashboard sync (`push-dashboard.sh`, `deploy-dashboard.sh`) → SourceHut sync. The `/session-end` skill alone only updates `.claude/sessions/` — it does NOT sync the dashboard.
+- **Data sync**: `push-dashboard.sh` syncs sorry-db (graph nodes) + session journals (journal list) + build status (status bar). Auto-bridges `.claude/sessions/` → `JOURNAL/` for missing entries using `bridge-journals.py`. Post-commit hook runs this in background. `emit.sh` pushes live events during sessions.
+- **Diagnostics tools**: Use `lean-oracle.sh` for rich build feedback on specific modules (e.g. `make check F=Analysis.UnboundedOperator.Basic`).
+- **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration (not raw tokens). `update-sorry.py` allows command-line manipulation (via `make sorry-list`/`sorry-ready`).
 - **Session journals**: `push-dashboard.sh` bulk-POSTs all `JOURNAL/session-*.md` with full markdown. Proved count extracted from `## Sorry status changes` section. Sessions in `.claude/sessions/` are auto-bridged to `JOURNAL/` format.
 
 ## Directory Structure
@@ -85,8 +72,9 @@ PhysProof/
 ├── PhysProof.lean                              # Root import file
 ├── Makefile                                    # make build/session/end/deploy/scan/targets
 ├── scripts/                                    # Session tooling, sorry scanner, dashboard sync
-├── JOURNAL/                                    # Session logs, lessons-learned.md, activity.log
-├── dashboard/                                  # Cloudflare Worker (physproof.thisness.us)
+├── JOURNAL/                                    # Session logs, activity.log
+├── dashboard/                                  # Cloudflare Worker dashboard backend
+├── dashboard-v2/                               # New front-end dashboard
 │
 ├── PhysProof/
 │   ├── Foundations/
@@ -110,8 +98,17 @@ PhysProof/
 │   │       ├── SpectralTheorem.lean            # T = ∫ λ dE(λ)
 │   │       ├── StonesTheorem.lean              # U(t) = e^{-iHt}
 │   │       └── Semigroup.lean                  # C₀-semigroups, Hille-Yosida
-│   │   # PLANNED: Distribution/ (Schwartz, tempered, operator-valued)
-│   │   # PLANNED: FunctionalIntegral/ (Gaussian measures, reflection positivity)
+│   │   ├── Distribution/
+│   │   │   ├── SchwartzSpace.lean              # Schwartz space functions
+│   │   │   ├── TemperedDistribution.lean       # Continuous linear functionals on Schwartz space
+│   │   │   └── OperatorValuedDistribution.lean # Tempered distributions valued in operators
+│   │   ├── FunctionalIntegral/
+│   │   │   ├── GaussianMeasure.lean            # Measure theory for infinite-dimensional spaces
+│   │   │   └── ReflectionPositivity.lean       # Osterwalder-Schrader reflection positivity
+│   │   ├── SpectralGap/
+│   │   │   └── CorrelationDecay.lean           # Spectral gap implies exponential decay
+│   │   └── SpectralTheory/
+│   │       └── PVMBridge.lean                  # Projection-Valued Measures bridge
 │   │
 │   ├── Geometry/
 │   │   └── FiberBundle/
@@ -120,7 +117,8 @@ PhysProof/
 │   │       ├── Curvature.lean                  # Curvature 2-form
 │   │       ├── GaugeTransformation.lean        # Gauge group, gauge orbits
 │   │       └── AssociatedBundle.lean           # P ×_G F
-│   │   # PLANNED: Riemannian/ (Levi-Civita, Riemann tensor, Hodge dual)
+│   │   └── Riemannian/
+│   │       └── HodgeStar.lean                  # Hodge star operator and differential forms
 │   │
 │   ├── Algebra/
 │   │   └── LieGroup/
@@ -130,6 +128,11 @@ PhysProof/
 │   │   # PLANNED: HopfAlgebra/ (Connes-Kreimer renormalization)
 │   │
 │   ├── Physics/
+│   │   ├── CondensedMatter/
+│   │   │   ├── BandGap.lean                    # Energy bands and gaps in solids
+│   │   │   ├── BlochTheory.lean                # Bloch's theorem for periodic potentials
+│   │   │   ├── CrystalLattice.lean             # Symmetries of crystal lattices
+│   │   │   └── TightBinding.lean               # Tight-binding models
 │   │   ├── Classical/
 │   │   │   ├── Lagrangian.lean                 # Action, Euler-Lagrange
 │   │   │   ├── Hamiltonian.lean                # Legendre transform
@@ -145,13 +148,17 @@ PhysProof/
 │   │       │   ├── WightmanAxioms.lean         # THE 7 AXIOMS
 │   │       │   ├── OsterwalderSchrader.lean    # Euclidean axioms
 │   │       │   ├── HaagKastler.lean            # Algebraic QFT
-│   │       │   └── Reconstruction.lean         # OS → Wightman
-│   │       └── FreeField/
-│   │           ├── ScalarField.lean            # Free massive scalar
-│   │           └── FockSpace.lean              # Bosonic/fermionic Fock space
+│   │       │   ├── Reconstruction.lean         # OS → Wightman
+│   │       │   └── PoincareGroup.lean          # 4D Poincaré group representation
+│   │       ├── FreeField/
+│   │       │   ├── ScalarField.lean            # Free massive scalar
+│   │       │   └── FockSpace.lean              # Bosonic/fermionic Fock space
+│   │       ├── Constructive/
+│   │       │   ├── ContinuumLimit.lean         # Taking the limit a → 0
+│   │       │   ├── LatticeGaugeTheory.lean     # Wilson actions and lattice fields
+│   │       │   └── TransferMatrix.lean         # Hamiltonian formulation from lattice
 │   │       # PLANNED: Gauge/ (quantized YM, BRST, anomaly cancellation)
 │   │       # PLANNED: Renormalization/ (Epstein-Glaser, Connes-Kreimer)
-│   │       # PLANNED: Constructive/ (lattice gauge, transfer matrix, continuum limit)
 │   │
 │   └── Targets/
 │       ├── YangMillsMassGap.lean                # THE THEOREM STATEMENT
@@ -304,7 +311,7 @@ theorem resolvent_identity (λ μ : ℂ) (hλ : λ ∈ T.resolventSet) (hμ : μ
 - Finite-dimensional spectral theorem
 - PR #36520 (compact self-adjoint spectral theorem) — opened March 2026
 
-What we need to build:
+What we need to build / resolve `sorry`s for:
 1. **Projection-valued measures (PVMs)** — σ-additive multiplicative maps from Borel sets to orthogonal projections
 2. **Bounded self-adjoint spectral theorem** — from CFC, or build PVMs directly
 3. **Borel functional calculus** for bounded operators (extends CFC from continuous to Borel functions)
@@ -455,7 +462,7 @@ theorem bianchi_identity (A : ConnectionForm G PB) :
 
 **Why this phase exists:** `PoincareGroup` was defined as a direct product `RestrictedLorentzGroup × MinkowskiSpace`, but the Poincaré group is a SEMIDIRECT product ℝ⁴ ⋊ SO⁺(1,3). The group law is (a,Λ)·(b,Λ') = (a + Λb, ΛΛ'). PhysLean has the Lorentz group but NOT the Poincaré group or its representations.
 
-**What to build:**
+**What to build / resolve `sorry`s for:**
 1. SL(2,ℂ) as the universal cover of SO⁺(1,3)
 2. Semidirect product structure with ℝ⁴ (NOT direct product)
 3. Unitary representation theory on Hilbert spaces (for Wightman axiom W2)
@@ -468,7 +475,7 @@ theorem bianchi_identity (A : ConnectionForm G PB) :
 
 **Why this phase exists:** The Wightman axioms require fields as operator-valued tempered distributions. Currently `WightmanAxioms.lean` uses `SchwartzSpace4 → (H →L[ℂ] H)` (bounded operators), but physical field operators are UNBOUNDED. No phase previously addressed building the OVD type.
 
-**What to build:**
+**What to build / resolve `sorry`s for:**
 1. `OperatorValuedDistribution H` — a continuous linear map from `SchwartzSpace4` to unbounded operators on H
 2. Domain axioms — all field operators share a common dense invariant domain
 3. Compatibility with Poincaré covariance
@@ -691,18 +698,6 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 4. **Physicist's bra-ket vs. Lean types:** |ψ⟩ is a vector in H. ⟨φ| is a continuous linear functional H → ℂ. ⟨φ|A|ψ⟩ is the inner product ⟨φ, Aψ⟩. Don't try to formalize bra-ket notation directly — work with Mathlib's inner product and dual spaces.
 
-## Accumulated Lessons
-
-Key entries for quick reference:
-
-- Inner product: Mathlib is conjugate-linear in FIRST arg, linear in second
-- `import Mathlib` is catch-all but slow (~60s). Narrow imports for iterated files
-- `_root_.IsClosed` needed in `UnboundedOperator` namespace (shadows topological one)
-- Dashboard deploy: `make deploy` (NOT `npx wrangler deploy` — wrong account)
-- Session end: always `make end` (NOT just `/session-end` — that skips dashboard sync)
-
-<!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-15T12:56:37-06:00 -->
 
 ## Current Project State
 
@@ -741,3 +736,43 @@ Build completed successfully (8181 jobs).
 2. Verify dashboard renders correctly with nodes from .sorry-db
 3. Resume proof work: SpectralMeasure.lean (7 sorrys, 50% complete) or Semigroup.lean domain_dense
 4. Consider creating stub files for high-priority planned nodes (PVMBridge, PoincareGroup) to move them from FALLBACK_NODES into source
+
+<!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
+<!-- Last updated: 2026-03-15T14:30:43-06:00 -->
+
+## Current Project State
+
+### Build
+warning: PhysProof/Targets/MassGapFromOS.lean:164:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:164:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:164:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:175:8: declaration uses `sorry`
+Build completed successfully (8193 jobs).
+
+### Sorry Stats
+- Open: 201
+- Done: 44
+- Ready: 201
+- Blocked: 0
+- Stuck: 0
+
+### Recently Proven
+- 9 sorrys in MatrixLieGroup.lean — session 013
+- `spectrum_eq_union` — session 012
+- `resolvent_identity` — session 012
+- `spectrum_real (Spectrum.lean)` — session 009
+- `residualSpectrum_empty_of_isSelfAdjoint (Spectrum.lean)` — session 009
+- `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
+- `IsSymmetric.shiftByScalar_injective (Spectrum.lean)` — session 006
+- `IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero (Spectrum.lean)` — session 006
+- `IsSelfAdjoint.isClosable (Adjoint.lean)` — session 005
+- `IsSymmetric.inner_apply_self_conj (Spectrum.lean)` — session 005
+- `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
+
+### Sessions Completed
+       21 sessions
+
+### Next Priority
+1. Unify PoincareGroup type names with WightmanAxioms
+2. Start filling sorrys in PVMBridge.lean (critical path bottleneck)
+3. Fill SchwartzSpace.lean sorrys (easiest -- Mathlib wrappers)

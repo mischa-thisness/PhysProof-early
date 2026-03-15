@@ -63,7 +63,7 @@ export default {
           state: state || defaultState(),
           sessions: safeSessions.slice(-30),
           sessionCount: safeSessions.length,
-          totalSessionProven: safeSessions.reduce((a, s) => a + (s.sorrys_proved || 0), 0),
+          totalSessionProven: 0,
           history: safeHistory.slice(-100),
           events: safeEvents.slice(-200),
           lastSync,
@@ -637,7 +637,7 @@ function showSessionModal(idx) {
   } else {
     var html = '<div style="margin-bottom:16px;display:flex;align-items:center;gap:10px">'
       + '<span style="font-size:16px;font-weight:700;color:var(--purple)">Session #' + esc(String(s.id || s.session_id || '?')) + '</span>'
-      + (s.sorrys_proved ? '<span class="journal-badge" style="font-size:9px;padding:2px 7px">' + s.sorrys_proved + ' proved</span>' : '')
+      + ''
       + '<span style="font-size:10px;color:var(--text3);margin-left:auto">' + (s.timestamp ? new Date(s.timestamp).toLocaleString() : '') + '</span>'
       + '</div>';
     if (s.goal) {
@@ -1140,9 +1140,8 @@ function renderStats() {
 
   // Compute stats from sorry_db (source of truth), aggregated per file
   var totalSorry = 0, doneSorry = 0, moduleCount = 0, fileStatusCounts = {};
-  // Sum proven count from session journals (more accurate than sorry-db scanner)
-  var sessionProven = appData.totalSessionProven || 0;
-  if (!sessionProven) { (appData.sessions || []).forEach(function(s) { sessionProven += (s.sorrys_proved || 0); }); }
+  // Proven count comes from sorry-db scanner (source of truth)
+  var sessionProven = 0;
   if (sorrys.length > 0) {
     var fileMap = {};
     sorrys.forEach(function(s) {
@@ -2092,7 +2091,7 @@ function renderLiveView() {
         + '<span class="journal-id">#' + sid + '</span>'
         + '<span class="journal-goal-short">' + esc(s.goal || '') + '</span>'
         + '<span class="journal-meta">'
-        + (s.sorrys_proved ? '<span class="journal-badge">' + s.sorrys_proved + ' proved</span>' : '')
+        + ''
         + '<span>' + relTime(s.timestamp) + '</span>'
         + '</span>'
         + '</div>'
@@ -2191,6 +2190,8 @@ async function fetchData() {
     document.querySelectorAll('.journal-entry.open').forEach(function(el) {
       openEntries[el.id] = true;
     });
+    var journalPanel = document.querySelector('.journal-panel');
+    var journalScrollTop = journalPanel ? journalPanel.scrollTop : 0;
     renderHeader();
     renderStats();
     renderCurrentView();
@@ -2200,6 +2201,9 @@ async function fetchData() {
       if (el) el.classList.add('open');
     });
     window.scrollTo(0, scrollY);
+    // Restore journal panel internal scroll position
+    var restoredPanel = document.querySelector('.journal-panel');
+    if (restoredPanel) restoredPanel.scrollTop = journalScrollTop;
   } catch (err) {
     document.getElementById('content').innerHTML =
       '<div class="error">Failed to load: ' + esc(err.message) + '</div>';

@@ -8,14 +8,7 @@ is how the project shows its intelligence.
 
 Call `./scripts/emit.sh` at these moments:
 
-**Session lifecycle:**
-```bash
-# At session start
-./scripts/emit.sh session_start "NNN" "Target: [what you're working on]"
-
-# At session end
-./scripts/emit.sh session_end "NNN" "Proved X, learned Y, next: Z"
-```
+**Note on session boundaries:** `session_start` and `session_end` events are automatically emitted by `start-session.sh` and `end-session.sh`. Do not emit them manually.
 
 **During proof work (the interesting part):**
 ```bash
@@ -36,14 +29,16 @@ Call `./scripts/emit.sh` at these moments:
 
 # When you prove something (the victory)
 ./scripts/emit.sh proved "theorem_name" "38 lines. Used Submodule.isClosed_orthogonal from Mathlib. The key was redefining graph as a Submodule, not a Set."
+# NOTE: Also remember to run `python3 scripts/update-sorry.py "theorem_name" --status done`
 
 # When you get stuck (honest about limitations)
 ./scripts/emit.sh stuck "theorem_name" "Blocked: need spectral measures for unbounded operators. Mathlib only has bounded case. This is a 800+ line dependency."
+# NOTE: Also remember to run `python3 scripts/update-sorry.py "theorem_name" --status stuck --notes "Blocked: ..."`
 
 # When you hit a project milestone
 ./scripts/emit.sh milestone "spectral_theorem" "First spectral theorem for unbounded self-adjoint operators formalized in any proof assistant"
 
-# After each build
+# After each build (lake build or ./scripts/lean-oracle.sh Module.Name)
 ./scripts/emit.sh build "clean" "47 files, 0 errors, 84 sorry's"
 ./scripts/emit.sh build "broken" "2 errors in Adjoint.lean: missing import for InnerProductSpace.ProdL2"
 ```
@@ -67,6 +62,15 @@ Keep snippets to the interesting 3-10 lines, not entire files.
 intelligence. A clean success log is boring. An error → insight → fix sequence
 shows real reasoning.
 
+### Target naming conventions
+
+For named theorems or definitions, use the exact name (e.g., `"spectrum_real"`).
+For un-named targets like instance declarations, use a descriptive slug or file location (e.g., `"scalar_field_instances"` or `"Module.Name:Line"`).
+
+### Note on dashboard updates
+
+Live dashboard updates do **not** require running `make deploy`. The `emit.sh` script directly pushes events to the dashboard's API. `make deploy` should only be used when updating the dashboard infrastructure itself.
+
 ### Emission frequency
 
 - **strategy**: once per sorry target (when you choose your approach)
@@ -75,6 +79,6 @@ shows real reasoning.
 - **error**: every interesting type error (not typos — real mathematical mismatches)
 - **insight**: whenever you learn something transferable
 - **proved/stuck**: once per sorry (the outcome)
-- **build**: after each `lake build` that changes status (clean→broken or broken→clean)
+- **build**: after each `lake build` or `lean-oracle.sh` run that changes status (clean→broken or broken→clean)
 
 Aim for 10-20 events per session. Enough to tell the story, not so many it's noise.

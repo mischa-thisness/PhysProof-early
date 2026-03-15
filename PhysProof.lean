@@ -10,6 +10,18 @@ import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import PhysProof.Analysis.UnboundedOperator.StonesTheorem
 import PhysProof.Analysis.UnboundedOperator.Semigroup
 
+-- Analysis: Distribution Pipeline
+import PhysProof.Analysis.Distribution.SchwartzSpace
+import PhysProof.Analysis.Distribution.TemperedDistribution
+import PhysProof.Analysis.Distribution.OperatorValuedDistribution
+
+-- Analysis: Spectral Theory Bridge
+import PhysProof.Analysis.SpectralTheory.PVMBridge
+
+-- Analysis: Functional Integrals
+import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
+import PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity
+
 -- Analysis: Spectral Gap Theory
 import PhysProof.Analysis.SpectralGap.CorrelationDecay
 
@@ -25,6 +37,9 @@ import PhysProof.Foundations.ItFromBit.GapDetector
 import PhysProof.Foundations.ItFromBit.TuringComplete
 import PhysProof.Foundations.ItFromBit.GapCorrectness
 import PhysProof.Foundations.ItFromBit.ItFromBit
+
+-- Geometry: Riemannian
+import PhysProof.Geometry.Riemannian.HodgeStar
 
 -- Geometry: Fiber Bundles & Gauge Theory
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
@@ -51,6 +66,7 @@ import PhysProof.Physics.Quantum.SchrodingerEquation
 import PhysProof.Physics.Quantum.HarmonicOscillator
 
 -- Physics: QFT Axioms
+import PhysProof.Physics.QFT.Axioms.PoincareGroup
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 import PhysProof.Physics.QFT.Axioms.HaagKastler
@@ -61,6 +77,14 @@ import PhysProof.Physics.CondensedMatter.CrystalLattice
 import PhysProof.Physics.CondensedMatter.TightBinding
 import PhysProof.Physics.CondensedMatter.BlochTheory
 import PhysProof.Physics.CondensedMatter.BandGap
+
+-- Physics: QFT Renormalization
+import PhysProof.Physics.QFT.Renormalization.EpsteinGlaser
+
+-- Physics: QFT Constructive
+import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
+import PhysProof.Physics.QFT.Constructive.TransferMatrix
+import PhysProof.Physics.QFT.Constructive.ContinuumLimit
 
 -- Physics: QFT Free Fields
 import PhysProof.Physics.QFT.FreeField.FockSpace

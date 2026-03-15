@@ -181,7 +181,7 @@ for path in files:
         'session_id': sid,
         'goal': goal,
         'markdown': content,
-        'sorrys_proved': proved,
+        'sorrys_proved': 0,
     })
 
 entries.sort(key=lambda e: e['session_id'])
