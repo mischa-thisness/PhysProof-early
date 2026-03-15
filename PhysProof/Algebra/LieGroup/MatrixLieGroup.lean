@@ -400,12 +400,32 @@ def UnitaryGroup (n : ℕ) : Type :=
     Its kernel is SU(n), giving the short exact sequence:
     1 → SU(n) → U(n) → U(1) → 1
     as Lie groups. -/
-theorem det_surjective_onto_U1 (n : ℕ) (_hn : 1 ≤ n) :
+theorem det_surjective_onto_U1 (n : ℕ) (hn : 1 ≤ n) :
     ∀ z : ℂ, ‖z‖ = 1 →
     ∃ A : UnitaryGroup n, (A.val).det = z := by
-  sorry
-  -- SORRY STATUS: Take diag(z, 1, ..., 1) and verify it's unitary.
-  -- DIFFICULTY: Easy.
+  intro z hz
+  have hz_conj : z * starRingEnd ℂ z = 1 := by
+    have h := RCLike.mul_conj (K := ℂ) z
+    simp only [hz, one_pow, RCLike.ofReal_one] at h; exact h
+  set d : Fin n → ℂ := fun i => if i.val = 0 then z else 1
+  refine ⟨⟨Matrix.diagonal d, ?_⟩, ?_⟩
+  · -- Unitarity: D * D† = 1
+    rw [Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal]
+    ext i j
+    simp only [Matrix.diagonal_apply, Matrix.one_apply]
+    split_ifs with hij
+    · subst hij; simp only [Pi.star_apply, d]
+      split_ifs
+      · exact hz_conj
+      · simp [star_one]
+    · rfl
+  · -- det(D) = z
+    rw [Matrix.det_diagonal]
+    rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ (⟨0, by omega⟩ : Fin n))]
+    rw [show d ⟨0, by omega⟩ = z from if_pos rfl]
+    suffices h : ∏ i ∈ Finset.univ.erase ⟨0, by omega⟩, d i = 1 by rw [h, mul_one]
+    exact Finset.prod_eq_one fun i hi =>
+      if_neg (by intro h; exact Finset.ne_of_mem_erase hi (Fin.ext h))
 
 /-!
 ### Relationship between the groups

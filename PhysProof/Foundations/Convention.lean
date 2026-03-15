@@ -50,7 +50,7 @@ abbrev SpatialIndex := Fin 3
     This is a non-degenerate symmetric bilinear form on ℝ⁴ of
     signature (1, 3).  It is *not* an inner product in Mathlib's
     sense because it is not positive-definite. -/
-noncomputable def minkowskiMetric : Matrix (Fin 4) (Fin 4) ℝ :=
+def minkowskiMetric : Matrix (Fin 4) (Fin 4) ℝ :=
   Matrix.diagonal (fun i =>
     if i = 0 then -1 else 1)
 
@@ -72,7 +72,7 @@ theorem minkowskiMetric_signature :
 
 /-- The Lorentzian inner product on ℝ⁴:
     ⟪x, y⟫_L = −x₀y₀ + x₁y₁ + x₂y₂ + x₃y₃. -/
-noncomputable def lorentzInner (x y : Fin 4 → ℝ) : ℝ :=
+def lorentzInner (x y : Fin 4 → ℝ) : ℝ :=
   dotProduct (minkowskiMetric.mulVec x) y
 
 /-- Raising and lowering indices via the metric.
@@ -80,10 +80,10 @@ noncomputable def lorentzInner (x y : Fin 4 → ℝ) : ℝ :=
     For a covariant tensor T_μ, the contravariant version is
     T^μ = η^{μν} T_ν where η^{μν} = (η_{μν})^{-1} = η_{μν}
     (the Minkowski metric is its own inverse). -/
-noncomputable def raiseIndex (T : Fin 4 → ℝ) : Fin 4 → ℝ :=
+def raiseIndex (T : Fin 4 → ℝ) : Fin 4 → ℝ :=
   minkowskiMetric.mulVec T
 
-noncomputable def lowerIndex (T : Fin 4 → ℝ) : Fin 4 → ℝ :=
+def lowerIndex (T : Fin 4 → ℝ) : Fin 4 → ℝ :=
   minkowskiMetric.mulVec T
 
 /-- The Minkowski metric squares to the identity:
@@ -106,7 +106,7 @@ theorem minkowskiMetric_sq_eq_one :
     Defined as the determinant of the matrix whose rows are standard
     basis vectors e_μ, e_ν, e_ρ, e_σ. Gives +1 for even permutations
     of (0,1,2,3), −1 for odd, 0 if any indices repeat. -/
-noncomputable def leviCivita4 :
+def leviCivita4 :
     Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ :=
   fun μ ν ρ σ =>
     let row : Fin 4 → Fin 4 := ![μ, ν, ρ, σ]

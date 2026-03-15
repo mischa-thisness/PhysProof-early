@@ -153,7 +153,7 @@ theorem maxwellBianchi (A : ElectromagneticPotential)
       fderiv ℝ (fun z => fderiv ℝ (fun u => A.toFun u α) z w) x v := by
     intro α v w
     rw [clm_key, clm_key]
-    exact ((hAcomp α).contDiffAt.isSymmSndFDerivAt (by simp)).eq w v
+    exact ((hAcomp α).contDiffAt.isSymmSndFDerivAt (by decide)).eq w v
   -- Expand F_μν = ∂_μ A_ν − ∂_ν A_μ under an outer derivative using linearity of fderiv
   have expand : ∀ (a b : Fin 4) (dir : Fin 4 → ℝ),
       fderiv ℝ (fun y => electromagneticTensor A y a b) x dir =
@@ -204,14 +204,58 @@ theorem maxwell_3plus1 (A : ElectromagneticPotential) (J : FourCurrent) :
 
 /-- Gauge invariance of Maxwell theory: A_μ → A_μ + ∂_μ χ leaves F_μν unchanged. -/
 theorem maxwell_gauge_invariance (A : ElectromagneticPotential)
-    (χ : (Fin 4 → ℝ) → ℝ) (_hχ : ContDiff ℝ 2 χ) :
+    (χ : (Fin 4 → ℝ) → ℝ) (hχ : ContDiff ℝ ⊤ χ) :
     electromagneticTensor
-      (⟨fun x μ => A.toFun x μ + fderiv ℝ χ x (Pi.single μ 1), sorry⟩) =
+      (⟨fun x μ => A.toFun x μ + fderiv ℝ χ x (Pi.single μ 1), by
+        -- Smoothness of (x, μ) ↦ A(x)(μ) + (fderiv χ x)(e_μ)
+        apply contDiff_pi.mpr; intro μ
+        -- Each component: x ↦ A(x)(μ) + fderiv χ x (e_μ) is C^∞
+        apply ContDiff.add ((contDiff_pi.mp A.smooth) μ)
+        -- x ↦ fderiv χ x (e_μ) is C^∞ because χ is C^∞
+        exact (hχ.fderiv_right le_top).clm_apply contDiff_const⟩) =
     electromagneticTensor A := by
-  sorry
-  -- SORRY STATUS: ∂_μ∂_ν χ − ∂_ν∂_μ χ = 0 by equality of mixed partials
-  -- DIFFICULTY: Easy (Schwarz symmetry of Hessian)
-  -- NOTE: The smoothness proof (first sorry in the structure) requires showing
-  --   that A.toFun + ∂χ is smooth, which follows from A.smooth and _hχ.
+  ext x μ ν
+  simp only [electromagneticTensor]
+  -- Goal: fderiv(A_ν + ∂_ν χ)(x)(e_μ) - fderiv(A_μ + ∂_μ χ)(x)(e_ν)
+  --     = fderiv(A_ν)(x)(e_μ) - fderiv(A_μ)(x)(e_ν)
+  -- Suffices: fderiv(∂_ν χ)(x)(e_μ) = fderiv(∂_μ χ)(x)(e_ν) (Schwarz)
+  have hAcomp : ∀ α : Fin 4, ContDiff ℝ ⊤ (fun y => A.toFun y α) :=
+    fun α => (contDiff_pi.mp A.smooth) α
+  have hχ_fderiv : ContDiff ℝ ⊤ (fderiv ℝ χ) := hχ.fderiv_right le_top
+  have hg_diff : ∀ α : Fin 4, Differentiable ℝ
+      (fun y => fderiv ℝ χ y (Pi.single α 1)) :=
+    fun α => (hχ_fderiv.differentiable (by decide)).clm_apply (differentiable_const _)
+  -- Rewrite fderiv of the sum
+  have key_ν : fderiv ℝ (fun y => A.toFun y ν + fderiv ℝ χ y (Pi.single ν 1)) x =
+      fderiv ℝ (fun y => A.toFun y ν) x +
+      fderiv ℝ (fun y => fderiv ℝ χ y (Pi.single ν 1)) x :=
+    fderiv_add ((hAcomp ν).differentiable (by decide) |>.differentiableAt)
+      (hg_diff ν).differentiableAt
+  have key_μ : fderiv ℝ (fun y => A.toFun y μ + fderiv ℝ χ y (Pi.single μ 1)) x =
+      fderiv ℝ (fun y => A.toFun y μ) x +
+      fderiv ℝ (fun y => fderiv ℝ χ y (Pi.single μ 1)) x :=
+    fderiv_add ((hAcomp μ).differentiable (by decide) |>.differentiableAt)
+      (hg_diff μ).differentiableAt
+  rw [key_ν, key_μ]
+  simp only [ContinuousLinearMap.add_apply]
+  -- Cancel the A terms: goal becomes
+  -- ∂_μ(∂_ν χ)(x) - ∂_ν(∂_μ χ)(x) = 0 by Schwarz
+  -- Use clm_key + Schwarz pattern from maxwellBianchi
+  have clm_key : ∀ (v w : Fin 4 → ℝ),
+      fderiv ℝ (fun z => fderiv ℝ χ z v) x w =
+      fderiv ℝ (fderiv ℝ χ) x w v := by
+    intro v w
+    have hc := (hχ_fderiv.differentiable (by decide)).differentiableAt (x := x)
+    have hu := differentiableAt_const v (x := x) (𝕜 := ℝ)
+    have h := congrFun (congrArg DFunLike.coe (fderiv_clm_apply hc hu)) w
+    rw [h, (hasFDerivAt_const v x).fderiv]
+    simp [ContinuousLinearMap.flip_apply]
+  have schwarz : ∀ (v w : Fin 4 → ℝ),
+      fderiv ℝ (fun z => fderiv ℝ χ z v) x w =
+      fderiv ℝ (fun z => fderiv ℝ χ z w) x v := by
+    intro v w
+    rw [clm_key, clm_key]
+    exact (hχ.contDiffAt.isSymmSndFDerivAt (by decide)).eq w v
+  linarith [schwarz (Pi.single ν 1) (Pi.single μ 1)]
 
 end PhysProof

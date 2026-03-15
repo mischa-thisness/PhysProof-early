@@ -116,19 +116,33 @@ def generator : UnboundedOperator H where
         (fun (t : ℝ) => ((t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm x - x))
         (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds y) }
     add_mem' := by
-      sorry
-      -- SORRY STATUS: Domain is a submodule — add_mem
-      -- DIFFICULTY: Easy-Medium
-      -- STRATEGY: If limits exist for x and y, the limit exists for x + y
+      intro x₁ x₂ ⟨y₁, hy₁⟩ ⟨y₂, hy₂⟩
+      refine ⟨y₁ + y₂, ?_⟩
+      have heq : ∀ t : ℝ,
+          ((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm (x₁ + x₂) - (x₁ + x₂))
+          = ((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm x₁ - x₁)
+          + ((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm x₂ - x₂) := by
+        intro t
+        rw [(G.U t).toClm.map_add x₁ x₂,
+            show (G.U t).toClm x₁ + (G.U t).toClm x₂ - (x₁ + x₂)
+                = ((G.U t).toClm x₁ - x₁) + ((G.U t).toClm x₂ - x₂) from by abel,
+            smul_add]
+      simp_rw [heq]
+      exact Filter.Tendsto.add hy₁ hy₂
     zero_mem' := by
       refine ⟨0, ?_⟩
       simp only [ContinuousLinearMap.map_zero, sub_zero, smul_zero]
       exact tendsto_const_nhds
     smul_mem' := by
-      sorry
-      -- SORRY STATUS: Domain is a submodule — smul_mem
-      -- DIFFICULTY: Easy-Medium
-      -- STRATEGY: If limit exists for x, it exists for cx by linearity
+      intro c x ⟨y, hy⟩
+      refine ⟨c • y, ?_⟩
+      have heq : ∀ t : ℝ,
+          ((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm (c • x) - c • x)
+          = c • (((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm x - x)) := by
+        intro t
+        rw [(G.U t).toClm.map_smul c x, ← smul_sub, smul_comm]
+      simp_rw [heq]
+      exact Filter.Tendsto.const_smul hy c
   }
   domain_dense := by
     sorry
@@ -137,12 +151,49 @@ def generator : UnboundedOperator H where
     -- STRATEGY: Use Garding vectors: for f in C_c^infty(R), the vector
     --   x_f = integral of f(t) U(t)x dt lies in D(A). These vectors are dense.
     -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8
-  toFun := by
-    sorry
-    -- SORRY STATUS: Generator as linear map
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Map x to y where y is the limit from the domain definition.
-    --   Linearity follows from linearity of the limit.
+  toFun := {
+    toFun := fun x => x.property.choose
+    map_add' := fun x₁ x₂ => by
+      have h1 := x₁.property.choose_spec
+      have h2 := x₂.property.choose_spec
+      have h12 := (x₁ + x₂).property.choose_spec
+      have heq : ∀ t : ℝ,
+          ((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm (↑(x₁ + x₂) : H) - ↑(x₁ + x₂))
+          = ((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm (↑x₁ : H) - ↑x₁)
+          + ((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm (↑x₂ : H) - ↑x₂) := by
+        intro t
+        simp only [Submodule.coe_add]
+        rw [(G.U t).toClm.map_add (↑x₁ : H) (↑x₂ : H),
+            show (G.U t).toClm (↑x₁ : H) + (G.U t).toClm (↑x₂ : H) - (↑x₁ + ↑x₂)
+                = ((G.U t).toClm (↑x₁ : H) - ↑x₁) + ((G.U t).toClm (↑x₂ : H) - ↑x₂)
+                from by abel,
+            smul_add]
+      have hsum : Filter.Tendsto
+          (fun t : ℝ => ((↑t : ℂ) * Complex.I)⁻¹ •
+            ((G.U t).toClm (↑(x₁ + x₂) : H) - ↑(x₁ + x₂)))
+          (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
+          (nhds (x₁.property.choose + x₂.property.choose)) := by
+        simp_rw [heq]
+        exact Filter.Tendsto.add h1 h2
+      exact tendsto_nhds_unique h12 hsum
+    map_smul' := fun c x => by
+      have hx := x.property.choose_spec
+      have hcx := (c • x).property.choose_spec
+      have heq : ∀ t : ℝ,
+          ((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm (↑(c • x) : H) - ↑(c • x))
+          = c • (((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm (↑x : H) - ↑x)) := by
+        intro t
+        simp only [Submodule.coe_smul]
+        rw [(G.U t).toClm.map_smul c (↑x : H), ← smul_sub, smul_comm]
+      have hsmul : Filter.Tendsto
+          (fun t : ℝ => ((↑t : ℂ) * Complex.I)⁻¹ •
+            ((G.U t).toClm (↑(c • x) : H) - ↑(c • x)))
+          (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
+          (nhds (c • x.property.choose)) := by
+        simp_rw [heq]
+        exact Filter.Tendsto.const_smul hx c
+      exact tendsto_nhds_unique hcx hsmul
+  }
 
 end StronglyContUnitaryGroup
 

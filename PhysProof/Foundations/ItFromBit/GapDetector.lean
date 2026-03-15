@@ -275,7 +275,7 @@ theorem parse_bitmap : bfParse gapDetectorBitmapStr = some gapDetectorBitmapAST 
   sorry
   -- SORRY STATUS: Parser roundtrip for bitmap gap detector
   -- DIFFICULTY: Easy (once bitmap AST is defined)
-  -- STRATEGY: Same as parse_unary
+  -- STRATEGY: native_decide (blocked by gapDetectorBitmapAST sorry)
 
 /-! ## 8. Demonstrations -/
 

@@ -147,11 +147,13 @@ export const SPA_HTML = `<!DOCTYPE html>
     }
 
     .phase-label {
-      font-size: 11px;
-      fill: #888;
-      font-weight: 600;
+      font-size: 16px;
+      fill: #555;
+      font-weight: 700;
       text-anchor: middle;
       pointer-events: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
 
     @keyframes pulse {
@@ -375,6 +377,14 @@ export const SPA_HTML = `<!DOCTYPE html>
     .decl-node text {
       font-size: 8px;
       fill: #666;
+    }
+
+    .cluster-enclosure {
+      fill-opacity: 0.08;
+      stroke-opacity: 0.35;
+      stroke-width: 2;
+      stroke-dasharray: 6 3;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -666,7 +676,7 @@ export const SPA_HTML = `<!DOCTYPE html>
         var entries = fileMap[file];
         var moduleId = file.replace(/\\.lean\$/, '').replace(/\\//g, '.');
         var parts = file.split('/');
-        var label = parts[parts.length - 1];
+        var label = parts[parts.length - 1].replace(/\\.lean$/, '');
         var phase = classifyPhase(file);
         var total = entries.length;
         var openCount = 0;
@@ -761,6 +771,12 @@ export const SPA_HTML = `<!DOCTYPE html>
           if (d.status === 'in-progress') cls += ' node-in-progress';
           return cls;
         });
+
+      entered.append('circle')
+        .attr('class', 'hit-area')
+        .attr('r', function(d) { return nodeRadius(d); })
+        .attr('fill', 'transparent')
+        .attr('stroke', 'none');
 
       entered.append('circle')
         .attr('class', 'outline-circle')
@@ -937,12 +953,25 @@ export const SPA_HTML = `<!DOCTYPE html>
         }
       }
 
+      // Draw cluster enclosure
+      var enclosureId = 'cluster-enc-' + fileNode.id.replace(/\\./g, '-');
+      var encColor = phaseColors[fileNode.phase] || '#999';
+      hullGroup.append('circle')
+        .attr('id', enclosureId)
+        .attr('class', 'cluster-enclosure')
+        .attr('cx', fileNode.x || 0)
+        .attr('cy', fileNode.y || 0)
+        .attr('r', 60)
+        .attr('fill', encColor)
+        .attr('stroke', encColor);
+
       // Store expansion state
       window._expandedNodes[fileNode.id] = {
         originalNode: fileNode,
         declNodes: declNodes,
         hiddenEdges: hiddenEdges,
-        clusterLinks: clusterLinks
+        clusterLinks: clusterLinks,
+        enclosureId: enclosureId
       };
 
       // Update global references
@@ -1030,6 +1059,11 @@ export const SPA_HTML = `<!DOCTYPE html>
           .style('display', null);
       });
 
+      // Remove cluster enclosure
+      if (state.enclosureId) {
+        hullGroup.select('#' + state.enclosureId).remove();
+      }
+
       // Clean up expansion state
       delete window._expandedNodes[fileNodeId];
 
@@ -1047,9 +1081,13 @@ export const SPA_HTML = `<!DOCTYPE html>
         .strength(function(d) { return d._isClusterLink ? 0.8 : 0.4; }));
       graphSimulation.alpha(0.2).restart();
 
-      // If sidebar was showing this file, hide it
+      // If sidebar was showing this file, close it directly (no re-collapse)
       if (window._sidebarNodeId === fileNodeId) {
-        hideSidebar();
+        var sb = document.getElementById('detail-sidebar');
+        sb.classList.remove('visible');
+        sb.classList.add('hidden');
+        window._sidebarNodeId = null;
+        window._sidebarExpandedFileId = null;
       }
     }
 
@@ -1059,6 +1097,7 @@ export const SPA_HTML = `<!DOCTYPE html>
 
     // ===== Detail Sidebar =====
     window._sidebarNodeId = null;
+    window._sidebarExpandedFileId = null;
 
     function renderSorryItem(sorry, startExpanded) {
       var isOpen = sorry.status === 'open';
@@ -1159,12 +1198,26 @@ export const SPA_HTML = `<!DOCTYPE html>
       sidebar.classList.add('visible');
       sidebar.classList.remove('hidden');
       window._sidebarNodeId = node.id;
+
+      // Track which file was expanded for auto-collapse on sidebar close
+      if (mode === 'file' && window._expandedNodes && window._expandedNodes[node.id]) {
+        window._sidebarExpandedFileId = node.id;
+      } else if (mode === 'declaration' && node.parentFileId) {
+        window._sidebarExpandedFileId = node.parentFileId;
+      }
     }
 
     function hideSidebar() {
       var sidebar = document.getElementById('detail-sidebar');
       sidebar.classList.remove('visible');
       sidebar.classList.add('hidden');
+
+      // Auto-collapse all expanded nodes when sidebar closes
+      var allExpanded = Object.keys(window._expandedNodes || {});
+      for (var ci = 0; ci < allExpanded.length; ci++) {
+        collapseNode(allExpanded[ci]);
+      }
+      window._sidebarExpandedFileId = null;
       window._sidebarNodeId = null;
     }
 
@@ -1269,6 +1322,13 @@ export const SPA_HTML = `<!DOCTYPE html>
               return d.status === 'in-progress' ? 'node node-in-progress' : 'node';
             });
 
+          // Invisible hit area (fills entire circle for easy clicking)
+          g.append('circle')
+            .attr('class', 'hit-area')
+            .attr('r', function(d) { return nodeRadius(d); })
+            .attr('fill', 'transparent')
+            .attr('stroke', 'none');
+
           // Outer circle (outline)
           g.append('circle')
             .attr('class', 'outline-circle')
@@ -1300,8 +1360,8 @@ export const SPA_HTML = `<!DOCTYPE html>
       // ===== Force Simulation =====
       graphSimulation = d3.forceSimulation(graphNodes)
         .force('link', d3.forceLink(graphLinks).id(function(d) { return d.id; }).distance(80).strength(0.4))
-        .force('charge', d3.forceManyBody().strength(-200).distanceMax(400))
-        .force('collide', d3.forceCollide().radius(function(d) { return nodeRadius(d) + 5; }))
+        .force('charge', d3.forceManyBody().strength(-250).distanceMax(400))
+        .force('collide', d3.forceCollide().radius(function(d) { return nodeRadius(d) + 25; }))
         .force('center', d3.forceCenter(graphWidth / 2, graphHeight / 2))
         .force('x', d3.forceX(function(d) {
           var pos = phasePositions[d.phase];
@@ -1335,6 +1395,29 @@ export const SPA_HTML = `<!DOCTYPE html>
           graphDefs.select('#fill-' + d._clipIndex + ' rect')
             .attr('y', fillY);
         });
+
+        // Update cluster enclosure positions
+        var expIds = Object.keys(window._expandedNodes || {});
+        for (var ei = 0; ei < expIds.length; ei++) {
+          var es = window._expandedNodes[expIds[ei]];
+          if (!es || !es.enclosureId) continue;
+          var dn = es.declNodes;
+          var ecx = 0, ecy = 0, ec = 0, md = 0;
+          for (var di = 0; di < dn.length; di++) {
+            if (dn[di].x != null) { ecx += dn[di].x; ecy += dn[di].y; ec++; }
+          }
+          if (ec > 0) {
+            ecx /= ec; ecy /= ec;
+            for (var dj = 0; dj < dn.length; dj++) {
+              if (dn[dj].x != null) {
+                var dd = Math.sqrt((dn[dj].x - ecx) * (dn[dj].x - ecx) + (dn[dj].y - ecy) * (dn[dj].y - ecy));
+                if (dd > md) md = dd;
+              }
+            }
+            hullGroup.select('#' + es.enclosureId)
+              .attr('cx', ecx).attr('cy', ecy).attr('r', md + 25);
+          }
+        }
 
         // Update convex hulls
         updateHulls();

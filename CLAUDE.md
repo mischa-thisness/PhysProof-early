@@ -75,9 +75,6 @@ Graph shows 55 nodes across 5 phases (35 existing files + 14 planned). Clicking 
 - **Data sync**: `push-dashboard.sh` syncs sorry-db (graph nodes) + session journals (journal list) + build status (status bar). Auto-bridges `.claude/sessions/` → `JOURNAL/` for missing entries. Post-commit hook runs this in background. `emit.sh` pushes live events during sessions.
 - **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration (not raw tokens). Each entry has `sorry_count`, `description`, `strategy`, `kind`.
 - **Session journals**: `push-dashboard.sh` bulk-POSTs all `JOURNAL/session-*.md` with full markdown. Proved count extracted from `## Sorry status changes` section. Sessions in `.claude/sessions/` are auto-bridged to `JOURNAL/` format.
-- **Account**: Zone account `0e9177e2217d7e43ef702b28ef906314` (thisness.us), NOT the wrangler OAuth account
-- **KV**: `PHYSPROOF` namespace `3997ceb3dec04d4b87bfbaaa20262a23`
-- **Do NOT use `npx wrangler deploy`** — it targets the wrong Cloudflare account
 
 ## Directory Structure
 
@@ -717,31 +714,30 @@ warning: PhysProof/Targets/MassGapFromOS.lean:159:8: declaration uses `sorry`
 Build completed successfully (8174 jobs).
 
 ### Sorry Stats
-- Open: 142
-- Done: 37
-- Ready: 142
+- Open: 139
+- Done: 40
+- Ready: 139
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `UnboundedOperator.ext` (Basic.lean) — session 020
+- `maxwell_gauge_invariance` (Maxwell.lean) — session 020
+- `det_surjective_onto_U1` (MatrixLieGroup.lean) — session 020
+- StonesTheorem generator `add_mem'`/`smul_mem'`/`toFun` — session 020
+- Convention.lean: 5 `noncomputable` removed — session 020
 - 9 sorrys in MatrixLieGroup.lean — session 013
 - `spectrum_eq_union` — session 012
 - `resolvent_identity` — session 012
 - `spectrum_real (Spectrum.lean)` — session 009
 - `residualSpectrum_empty_of_isSelfAdjoint (Spectrum.lean)` — session 009
-- `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
-- `IsSymmetric.shiftByScalar_injective (Spectrum.lean)` — session 006
-- `IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero (Spectrum.lean)` — session 006
-- `IsSelfAdjoint.isClosable (Adjoint.lean)` — session 005
-- `IsSymmetric.inner_apply_self_conj (Spectrum.lean)` — session 005
-- `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       18 sessions
+       20 sessions
 
 ### Next Priority
 1. Fill Semigroup.lean `domain_dense` (needs Bochner integral approximate identities)
 2. Close the last sorry in Spectrum.lean `spectrum_eq_union` (closed graph theorem gap)
 3. Attack SpectralMeasure.lean (7 sorrys, 50% complete)
-4. Consider StonesTheorem.lean (8 sorrys)
+4. Consider StonesTheorem.lean `domain_dense` (4 sorrys remain)
 5. Build actual FockSpace construction to unblock Phase 4

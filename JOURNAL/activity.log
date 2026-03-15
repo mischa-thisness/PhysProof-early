@@ -149,3 +149,11 @@
 [22:04:47] milestone | adjoint_complete | First fully sorry-free module in the Analysis track: Adjoint.lean (adjoint operator, self-adjointness, Hellinger-Toeplitz theorem, T⊆T**). 0 sorrys remaining.
 [22:05:07] build | clean | Build passes: 8174 jobs, 0 errors. Sorry rescan in progress.
 [22:05:29] session_end | 019 | 7 sorrys resolved. Adjoint.lean is SORRY-FREE (first complete Analysis module). resolventSet_isOpen closed. generator.toFun defined. expMap unitarity proved. 142 open, 37 done.
+[10:31:07] proof_progress | convention | Removed 5 unnecessary noncomputable annotations from Convention.lean (verified compiles)
+[10:34:25] proof_progress | basic_ext | Agent filled UnboundedOperator.ext theorem (graph equality → structural equality)
+[10:34:25] proof_progress | maxwell_gauge | Agent filled maxwell_gauge_invariance (Schwarz symmetry)
+[10:47:30] proof_done | det_surjective_onto_U1 | Proved: diag(z,1,...,1) construction with unitarity via mul_conj
+[10:47:30] proof_done | convention_noncomp | Removed 5 unnecessary noncomputable from Convention.lean
+[11:15:00] proof_done | stones_generator_subs | StonesTheorem: filled add_mem', smul_mem', toFun for generator (3 sorrys)
+[11:20:00] build | clean | Full build: 8174 jobs, 0 errors. 139 open, 40 done.
+[11:25:00] session_end | 020 | 3 declarations resolved + 3 StonesTheorem sorrys filled + Convention cleanup. Crashed mid-session, resumed and completed.

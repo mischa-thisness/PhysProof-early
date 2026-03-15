@@ -1,6 +1,6 @@
 /-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Copyright (c) 2026 PhysProof Contributors.
+Released under CC0 1.0 Universal. See LICENSE file.
 Authors: PhysProof Contributors
 -/
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -122,12 +122,40 @@ def IsExtensionOf (T S : UnboundedOperator H) : Prop :=
 /-- Two unbounded operators are equal if they have the same graph. -/
 theorem ext {S T : UnboundedOperator H}
     (h : (S.graph : Set (H × H)) = (T.graph : Set (H × H))) : S = T := by
-  sorry
-  -- SORRY STATUS: Structural equality from graph equality
-  -- DIFFICULTY: Medium (Lean plumbing — dependent types make this fiddly)
-  -- STRATEGY: Extract domain set equality, lift to Submodule equality, then use
-  --   dependent rewrite for toFun. The math is trivial but the Lean proof requires
-  --   careful handling of subtypes and dependent equality (HEq/cast).
+  -- Step 1: Show the domains are equal as sets
+  have hdom_set : (S.domain : Set H) = (T.domain : Set H) := by
+    ext x
+    constructor
+    · intro hx
+      have hmem : (x, S.toFun ⟨x, hx⟩) ∈ (T.graph : Set (H × H)) := by
+        rw [← h]; exact ⟨⟨x, hx⟩, rfl⟩
+      obtain ⟨⟨y, hy⟩, heq⟩ := hmem
+      have : y = x := congr_arg Prod.fst heq
+      rw [← this]; exact hy
+    · intro hx
+      have hmem : (x, T.toFun ⟨x, hx⟩) ∈ (S.graph : Set (H × H)) := by
+        rw [h]; exact ⟨⟨x, hx⟩, rfl⟩
+      obtain ⟨⟨y, hy⟩, heq⟩ := hmem
+      have : y = x := congr_arg Prod.fst heq
+      rw [← this]; exact hy
+  -- Step 2: Lift to Submodule equality
+  have hdom : S.domain = T.domain := SetLike.ext' hdom_set
+  -- Step 3: Destructure and use domain equality
+  obtain ⟨Sd, Sd_dense, Sf⟩ := S
+  obtain ⟨Td, Td_dense, Tf⟩ := T
+  simp only at hdom
+  subst hdom
+  -- Now Sd = Td, so Sf and Tf are both linear maps from the same domain
+  simp only [mk.injEq, heq_eq_eq, true_and]
+  ext ⟨x, hx⟩
+  -- (x, Sf ⟨x, hx⟩) is in graph S = graph T, so it matches some (y, Tf y)
+  have hmem : (x, Sf ⟨x, hx⟩) ∈ (graph { domain := Sd, domain_dense := Td_dense, toFun := Tf } : Set (H × H)) := by
+    rw [← h]; exact ⟨⟨x, hx⟩, rfl⟩
+  obtain ⟨⟨y, hy⟩, heq⟩ := hmem
+  have hfst : y = x := congr_arg Prod.fst heq
+  have hsnd : Tf ⟨y, hy⟩ = Sf ⟨x, hx⟩ := congr_arg Prod.snd heq
+  subst hfst
+  exact hsnd.symm
 
 /-- The restriction of T to a submodule S of its domain. -/
 def restrict (T : UnboundedOperator H) (S : Submodule ℂ H) (hST : S ≤ T.domain)
