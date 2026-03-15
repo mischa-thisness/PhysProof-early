@@ -54,7 +54,8 @@ if [ -n "$UK" ]; then
     UK_COUNT=$(echo "$UK" | wc -l)
     echo "🔍 UNKNOWN IDENTIFIERS ($UK_COUNT)"
     echo "$UK" | while IFS= read -r line; do
-        ident=$(echo "$line" | grep -oP "unknown identifier '\\K[^']+" || echo "?")
+        ident=$(echo "$line" | sed -n "s/.*unknown identifier '\\([^']*\\)'.*/\\1/p")
+        ident=${ident:-?}
         file=$(echo "$line" | cut -d: -f1)
         lnum=$(echo "$line" | cut -d: -f2)
         echo "   $ident  ($file:$lnum)"
@@ -79,7 +80,8 @@ if [ -n "$FS" ]; then
     FS_COUNT=$(echo "$FS" | wc -l)
     echo "🏗️  MISSING INSTANCES ($FS_COUNT)"
     echo "$FS" | while IFS= read -r line; do
-        inst=$(echo "$line" | grep -oP "failed to synthesize\s+\K[^\n]+" | head -1 || echo "?")
+        inst=$(echo "$line" | sed -n 's/.*failed to synthesize[[:space:]]*//p' | head -1)
+        inst=${inst:-?}
         echo "   $inst"
     done | head -5
     echo "   Fix: Add instance to variable block, or import providing module"

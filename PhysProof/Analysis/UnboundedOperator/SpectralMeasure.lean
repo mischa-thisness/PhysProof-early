@@ -179,9 +179,9 @@ structure SpectralMeasure {H : Type*} [NormedAddCommGroup H]
   /-- The projection-valued measure -/
   pvm : ProjectionValuedMeasure H
   /-- The PVM is supported on the spectrum of T -/
-  support_spectrum : ∀ (S : Set ℝ), S ⊆ { t : ℝ | (t : ℂ) ∉ T.spectrum }ᶜ →
+  support_spectrum : ∀ (S : Set ℝ), S ⊆ { t : ℝ | (t : ℂ) ∉ T.spectrum } →
     pvm.proj S = OrthogonalProjection.zero
-    -- Note: This says E(S) = 0 for S outside the spectrum
+    -- E(S) = 0 for S disjoint from the spectrum
   /-- The graph of T equals the graph of ∫ t dE(t).
   This is the strong form of T = ∫ t dE(t), expressing equality of
   unbounded operators as equality of their graphs. -/

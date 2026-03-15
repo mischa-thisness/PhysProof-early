@@ -688,47 +688,16 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 ## Accumulated Lessons
 
-Append generalizable insights here after each session. This section is hand-maintained (above the auto-generated marker).
+See `JOURNAL/lessons-learned.md` for the full list. Key entries for quick reference:
 
-- Mathlib v4.29.0-rc6: `SmoothManifoldWithCorners` → `IsManifold`, `TopologicalGroup` → `IsTopologicalGroup`, `mul_left_inv` → `inv_mul_cancel`
-- `Matrix.diagonal` unfolds to `Matrix.of` — use `Matrix.diagonal_apply` lemma before `split`/`simp`
-- Transpose `ᵀ` and conjugate transpose `ᴴ` notation doesn't work inside subtype definitions — use `Matrix.transpose A.val` / `Matrix.conjTranspose A.val`
-- `import Mathlib` is a safe catch-all for skeleton files but slow (~60s). Narrow imports for files you iterate on.
-- `autoImplicit = false` catches bugs early but means every variable needs explicit declaration
-- `fin_cases` for finite matrix/index computations (Fin 4, etc.) — brute-force but reliable
-- `closure_eq` for closed-set arguments — if you know a set is closed, `hT.closure_eq` rewrites `closure S = S`
-- For `Submodule` proofs: prove `add_mem'`, `zero_mem'`, `smul_mem'` individually using `obtain` to destructure existentials
-- `split` directly on `Matrix.of` goals — need `diagonal_apply` first to expose the `if`
-- Proving theorems that depend on sorry'd definitions (e.g., `adjoint.toFun` is sorry → can't prove `IsSelfAdjoint.isSymmetric`). Must prove bottom-up.
-- `▸` rewrite with `congr_arg Prod.fst` on subtype membership — the types don't match up cleanly
-- No unbounded operator library — our `UnboundedOperator` structure fills this gap
-- `FiberBundle` API is designed for type families `E : B → Type*`, not simple `P → M` projections — principal bundles need a standalone structure
-- No `LieGroup` with the old simple `[LieGroup G]` syntax — current API requires model-with-corners parameters
-- `Dense.eq_of_inner_left` in `Analysis.InnerProductSpace.Continuous` — key for adjoint linearity proofs
-- `exact` handles defeq where `rw` fails: `↑(a+b)` vs `↑a+↑b`, `T.adjoint.toFun z` vs `z.property.choose`
-- Dependent rewrite on `Exists.choose`: use `conv at spec => lhs; rw [...]` to target only the non-dependent side
-- Dashboard deploy: `make deploy` (Cloudflare Global API Key, thisness.us zone). NOT `npx wrangler deploy` (wrong account)
-- `congr 1` to target specific `|·|` occurrence when `rw [abs_of_nonneg]` matches the wrong absolute value in a product
-- `nlinarith` handles `|a| * ‖x‖ ≤ 0` with `abs_pos` and `norm_nonneg` — cleaner than manual case splits
-- For adjointDomain membership: provide explicit Riesz witness (e.g., `conj(z)•y`) to avoid invoking Riesz representation theorem
-- `congr_arg starRingEnd` + `map_mul` + `starRingEnd_self_apply` + `inner_conj_symm` cleanly flips inner product conjugate-linear/linear arguments
-- `Dense.eq_of_inner_left` also works for Exists.choose uniqueness: if both `choose` and your explicit witness satisfy `∀ x ∈ D(T), ⟪w, ↑x⟫ = ⟪w', ↑x⟫`, density forces them equal
-- Inner product sign convention: Mathlib is conjugate-linear in FIRST argument. So `⟪z•x, y⟫ = conj(z)*⟪x,y⟫` and `⟪x, z•y⟫ = z*⟪x,y⟫`. Im(⟪(T-z)x, x⟩) = +z.im*‖x‖² (not -z.im).
-- `_root_.IsClosed` needed in `UnboundedOperator` namespace — our `IsClosed` (graph closed) shadows the topological one
-- `IsSeqClosed.isClosed` for closed range proof in normed spaces (metric → sequential → seq-closed implies closed)
-- `Metric.cauchySeq_iff'` gives `dist (u n) (u N)` — subtraction order is `u n - u N`, use `norm_sub_rev` to match `‖u N - u n‖`
-- `le_inv_mul_iff₀` (not `inv_mul_le_iff₀`) for `a ≤ c⁻¹ * b ↔ c * a ≤ b`
-- `filter_upwards with n` replaces deprecated `Filter.eventually_of_forall` in Mathlib v4.29
-- `sub_eq_iff_eq_add` for vector space equations (`Tx - zx = y → Tx = y + zx`) — `linarith` doesn't work on H-valued terms
-- `mem_closure_of_tendsto` + `IsClosed.closure_eq` for graph closedness arguments (limit in closed set)
-- `RCLike.conj_eq_iff_im` for `conj(z) = z ↔ z.im = 0`
-- `Submodule.orthogonal_closure`: `K.topologicalClosureᗮ = Kᗮ` — key for density via orthogonal complement
-- `Submodule.orthogonal_eq_bot_iff` needs import `Mathlib.Analysis.InnerProductSpace.Projection.Submodule`
-- Closed subspace orthogonal argument: `IsClosed K → CompleteSpace K → Kᗮ = ⊥ → K = ⊤` (via `orthogonal_eq_bot_iff`)
-- Session journals: always create `JOURNAL/session-NNN.md` (dashboard reads from there), `push-dashboard.sh` auto-bridges `.claude/sessions/` if missing
+- Inner product: Mathlib is conjugate-linear in FIRST arg, linear in second
+- `import Mathlib` is catch-all but slow (~60s). Narrow imports for iterated files
+- `_root_.IsClosed` needed in `UnboundedOperator` namespace (shadows topological one)
+- Dashboard deploy: `make deploy` (NOT `npx wrangler deploy` — wrong account)
+- Session end: always `make end` (NOT just `/session-end` — that skips dashboard sync)
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-14T17:03:55-06:00 -->
+<!-- Last updated: 2026-03-14T18:01:25-06:00 -->
 
 ## Current Project State
 
@@ -740,9 +709,9 @@ warning: PhysProof/Targets/MassGapFromOS.lean:159:8: declaration uses `sorry`
 Build completed successfully (8167 jobs).
 
 ### Sorry Stats
-- Open: 142
-- Done: 1
-- Ready: 142
+- Open: 139
+- Done: 27
+- Ready: 139
 - Blocked: 0
 - Stuck: 0
 

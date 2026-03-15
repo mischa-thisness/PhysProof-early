@@ -18,7 +18,9 @@ Usage:
 """
 
 import json
+import os
 import sys
+import tempfile
 import argparse
 from datetime import datetime
 
@@ -27,8 +29,10 @@ def load_db():
         return json.load(f)
 
 def save_db(db):
-    with open('.sorry-db', 'w') as f:
-        json.dump(db, f, indent=2)
+    with tempfile.NamedTemporaryFile('w', dir='.', suffix='.sorry-db.tmp', delete=False) as tmp:
+        json.dump(db, tmp, indent=2)
+        tmp_path = tmp.name
+    os.replace(tmp_path, '.sorry-db')
 
 def find_sorry(db, name):
     """Find sorry by name (exact or substring match)."""

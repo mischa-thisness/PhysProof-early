@@ -369,6 +369,11 @@ def SU_into_SL (n : ℕ) (A : SpecialUnitaryGroup n) :
     Matrix.SpecialLinearGroup (Fin n) ℂ :=
   ⟨A.val, A.prop.2⟩
 
+-- SU(n) should have IsTopologicalGroup but the instance is not yet in Mathlib.
+-- Providing sorry'd instances for the cases used downstream.
+noncomputable instance : IsTopologicalGroup (SpecialUnitaryGroup 2) := sorry
+noncomputable instance : IsTopologicalGroup (SpecialUnitaryGroup 3) := sorry
+
 end PhysProof
 
 end

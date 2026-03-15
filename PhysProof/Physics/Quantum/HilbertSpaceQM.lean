@@ -150,10 +150,12 @@ theorem timeEvolution_unitary (H_op : Observable H) (t : ℝ) :
 /-- Ehrenfest's theorem: d⟨A⟩/dt = ⟨-i[A,H]/ℏ⟩ + ⟨∂A/∂t⟩.
 
     For time-independent A: d⟨A⟩/dt = −i ⟨[A, H]⟩. -/
-theorem ehrenfest (A H_op : Observable H) (ψ : QuantumState H) :
+theorem ehrenfest (A H_op : Observable H) (ψ : QuantumState H)
+    (hevo : ∀ t, ‖timeEvolution H_op t ψ.1‖ = 1)
+    (hcomm : IsSelfAdjoint (commutator A.op H_op.op)) :
     HasDerivAt (fun t =>
-      expectationValue A ⟨timeEvolution H_op t ψ.1, sorry⟩) 0 0 ↔
-    expectationValue ⟨commutator A.op H_op.op, sorry⟩ ψ = 0 := by
+      expectationValue A ⟨timeEvolution H_op t ψ.1, hevo t⟩) 0 0 ↔
+    expectationValue ⟨commutator A.op H_op.op, hcomm⟩ ψ = 0 := by
   sorry
   -- SORRY STATUS: Ehrenfest's theorem
   -- DIFFICULTY: Medium — differentiate ⟨U(t)ψ, A U(t)ψ⟩ at t=0

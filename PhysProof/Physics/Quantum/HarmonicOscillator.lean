@@ -33,26 +33,8 @@ namespace PhysProof
 -- Abstract Fock space
 -- ============================================================
 
-/-- Bosonic Fock space over a one-particle Hilbert space h.
-
-    F(h) = ⊕_{n=0}^∞ h^{⊗_sym n}  (symmetric tensor powers).
-
-    We use the completion of the algebraic direct sum. -/
-noncomputable def BosonicFockSpace (h : Type*) [NormedAddCommGroup h]
-    [InnerProductSpace ℂ h] [CompleteSpace h] : Type* :=
-  sorry
-  -- SORRY STATUS: Need the symmetric Fock space construction
-  -- STRATEGY: Use `DirectSum` over Fin n → h with symmetrisation projector,
-  --   take completion. Mathlib may have `TensorAlgebra` or `SymmetricAlgebra`.
-  -- DIFFICULTY: Hard — not yet in Mathlib (as of 2024)
-
-/-- Fermionic Fock space over a one-particle Hilbert space h.
-
-    F_f(h) = ⊕_{n=0}^∞ h^{⊗_anti n}  (antisymmetric tensor powers). -/
-noncomputable def FermionicFockSpace (h : Type*) [NormedAddCommGroup h]
-    [InnerProductSpace ℂ h] [CompleteSpace h] : Type* :=
-  sorry
-  -- SORRY STATUS: Same as bosonic but with antisymmetric projector
+-- NOTE: Bosonic and fermionic Fock spaces are defined in
+-- PhysProof.Physics.QFT.FreeField.FockSpace as `BoseFockSpace` and `FermiFockSpace`.
 
 -- ============================================================
 -- Harmonic oscillator in L²(ℝ) — concrete model

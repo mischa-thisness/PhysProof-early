@@ -114,8 +114,7 @@ instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
 -/
 
 /-- The exceptional Lie group G2: the automorphism group of the octonions. -/
-def G₂ : Type :=
-  sorry
+opaque G₂ : Type := sorry
 
 /-- G2 is a compact simple Lie group -/
 instance : TopologicalSpace G₂ := sorry
@@ -129,8 +128,7 @@ instance : CompactSimpleLieGroup G₂ where
   smooth_structure := trivial
 
 /-- The exceptional Lie group E8: the largest exceptional simple group. -/
-def E₈ : Type :=
-  sorry
+opaque E₈ : Type := sorry
 
 /-- E8 is a compact simple Lie group -/
 instance : TopologicalSpace E₈ := sorry

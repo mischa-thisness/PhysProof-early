@@ -22,7 +22,7 @@ def bridge():
         if m:
             existing_ids.add(int(m.group(1)))
 
-    claude_sessions = sorted(glob.glob('.claude/sessions/2026-*.md'))
+    claude_sessions = sorted(glob.glob('.claude/sessions/2*-*.md'))
     bridged = 0
 
     for path in claude_sessions:

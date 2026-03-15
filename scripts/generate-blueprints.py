@@ -30,7 +30,12 @@ if os.path.isfile(sorry_db_path):
         for s in db.get("sorrys", []):
             key = s.get("decl_name") or s.get("name", "")
             if key:
-                SORRY_DB[key.split(".")[-1]] = s
+                SORRY_DB[key] = s
+                # Also store by short name for fallback lookup, but don't
+                # overwrite if a full key already claimed that short name
+                short = key.split(".")[-1]
+                if short not in SORRY_DB:
+                    SORRY_DB[short] = s
 
 
 def esc(text):
@@ -234,9 +239,9 @@ def parse_lean_file(filepath):
                 if re.match(r"^(noncomputable\s+)?(theorem|def|structure|class|instance|abbrev)\s", t):
                     break
 
-            # Check sorry-db for proven status
+            # Check sorry-db for proven status (try full name first, then short)
             short_name = name.split(".")[-1] if "." in name else name
-            db_entry = SORRY_DB.get(short_name, {})
+            db_entry = SORRY_DB.get(name) or SORRY_DB.get(short_name, {})
             is_proved = db_entry.get("status") == "done"
 
             blocks.append(("declaration", {

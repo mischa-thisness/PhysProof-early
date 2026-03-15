@@ -96,7 +96,7 @@ operator (but not necessarily self-adjoint or even symmetric). -/
 def generator : UnboundedOperator H where
   domain := {
     carrier := { x : H | ∃ (y : H), Filter.Tendsto
-        (fun t : ℝ => (t⁻¹ : ℝ) • (S.T ⟨t, sorry⟩ x - x))
+        (fun t : ℝ => if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ x - x) else 0)
         (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds y) }
     add_mem' := by
       sorry
@@ -151,7 +151,7 @@ evolution equations du/dt = Au. -/
 theorem hille_yosida :
     ∀ (A : UnboundedOperator H),
     (∃ (S : C0Semigroup H), S.IsContraction ∧
-      ∀ (x : S.generator.domain), S.generator.toFun x = A.toFun sorry) ↔
+      (S.generator.graph : Set (H × H)) = (A.graph : Set (H × H))) ↔
     (A.IsClosed ∧
      ∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet) := by
   sorry
@@ -178,7 +178,7 @@ often easier to verify than resolvent bounds. -/
 theorem lumer_phillips :
     ∀ (A : UnboundedOperator H),
     (∃ (S : C0Semigroup H), S.IsContraction ∧
-      ∀ (x : S.generator.domain), S.generator.toFun x = A.toFun sorry) ↔
+      (S.generator.graph : Set (H × H)) = (A.graph : Set (H × H))) ↔
     (A.IsClosed ∧
      (∀ (x : A.domain), ((@inner ℂ H _ (A.toFun x) (↑x : H)) : ℂ).re ≤ 0) ∧
      ∃ (r : ℝ), 0 < r ∧ Function.Surjective (A.shiftByScalar (-(r : ℂ)))) := by

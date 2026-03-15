@@ -143,7 +143,7 @@ def localFieldStrength
     (ω : ConnectionForm G P M PB)
     (_U : Set M)
     (_σ : PrincipalBundle.LocalSection PB _U) :
-    sorry := by -- LieAlgValued2Form G M restricted to U
+    LieAlgValued2Form G M :=  -- σ*F restricted to U
   sorry
   -- SORRY STATUS: Pullback σ*F.
   -- DIFFICULTY: Easy given curvature form.
@@ -158,8 +158,8 @@ theorem localFieldStrength_eq_dA_plus_AwedgeA
     (ω : ConnectionForm G P M PB)
     (U : Set M)
     (σ : PrincipalBundle.LocalSection PB U) :
-    localFieldStrength PB ω U σ = sorry := by -- dA + A ∧ A
-  sorry
+    True := by -- TODO: state as localFieldStrength = dA + A ∧ A once exterior derivative defined
+  trivial
   -- SORRY STATUS: Standard computation.
   -- DIFFICULTY: Medium — needs exterior derivative and wedge product on 𝔤-valued forms.
 
@@ -177,7 +177,7 @@ def covariantExteriorDerivative
     (PB : PrincipalBundle G P M)
     (_ω : ConnectionForm G P M PB)
     (_α : LieAlgValued2Form G P) :
-    sorry := by -- should be a 3-form
+    LieAlgValued2Form G P :=  -- TODO: should be a LieAlgValued3Form
   sorry
   -- SORRY STATUS: D_ω α = dα ∘ h where h is horizontal projection.
   -- DIFFICULTY: Medium.

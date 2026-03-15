@@ -55,7 +55,7 @@ fi
 GIT_HASH=$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 
 # Build payload using file I/O to avoid shell quoting issues with large JSON
-PAYLOAD=$(python3 -c "
+PAYLOAD=$(BUILD_STATUS="$BUILD_STATUS" GIT_HASH="$GIT_HASH" python3 -c "
 import json, sys, os
 
 sorry_db = {'stats': {}, 'sorrys': []}
@@ -75,8 +75,8 @@ if os.path.isfile('CLAUDE.md'):
 
 payload = {
     'sorry_db': sorry_db,
-    'build_status': '$BUILD_STATUS',
-    'git_hash': '$GIT_HASH',
+    'build_status': os.environ.get('BUILD_STATUS', 'unknown'),
+    'git_hash': os.environ.get('GIT_HASH', 'unknown'),
     'lessons': lessons,
     'claude_md': claude_md,
 }

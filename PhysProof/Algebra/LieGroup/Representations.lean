@@ -221,9 +221,7 @@ theorem character_orthogonality
 ### Specific representations for Yang-Mills
 -/
 
--- SU(n) should have IsTopologicalGroup but the instance is not in Mathlib.
--- We provide a sorry'd instance for SU(3) to allow the gluon representation.
-noncomputable instance : IsTopologicalGroup (SpecialUnitaryGroup 3) := sorry
+-- IsTopologicalGroup instances for SU(n) are in MatrixLieGroup.lean.
 
 /-- The quark color representation: SU(3) acting on C^3. -/
 def quarkColorRep : LieGroupRep (SpecialUnitaryGroup 3) (EuclideanSpace ℂ (Fin 3)) :=

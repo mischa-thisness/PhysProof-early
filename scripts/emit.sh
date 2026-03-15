@@ -49,8 +49,9 @@ BRANCH=$(git branch --show-current 2>/dev/null || echo "")
 
 # Build event payload
 EMIT_ERR=$(mktemp)
-PAYLOAD=$(python3 -c "
-import json, sys
+trap "rm -f '$EMIT_ERR'" EXIT
+PAYLOAD=$(GIT_HASH="$GIT_HASH" BRANCH="$BRANCH" python3 -c "
+import json, sys, os
 from datetime import datetime
 
 event = {
@@ -58,8 +59,8 @@ event = {
     'target': sys.argv[2],
     'message': sys.argv[3],
     'timestamp': datetime.now().isoformat(),
-    'git_hash': '$GIT_HASH',
-    'branch': '$BRANCH',
+    'git_hash': os.environ.get('GIT_HASH', ''),
+    'branch': os.environ.get('BRANCH', ''),
 }
 print(json.dumps(event))
 " "$EVENT_TYPE" "$TARGET" "$MESSAGE" 2>"$EMIT_ERR")

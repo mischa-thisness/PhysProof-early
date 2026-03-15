@@ -122,8 +122,9 @@ Convention notes for PhysProof contributors:
 
 1.  INNER PRODUCT
     In all Lean code, ⟪x, y⟫ means Mathlib's `inner x y`, which is
-    linear in x.  In physics docstrings we write ⟨φ|ψ⟩ (Dirac) which
-    is linear in |ψ⟩; the translation is ⟪φ, ψ⟫ = ⟨φ|ψ⟩.
+    conjugate-linear in x (first arg) and linear in y (second arg).
+    In physics docstrings we write ⟨φ|ψ⟩ (Dirac) which is linear in
+    |ψ⟩; the translation is ⟪φ, ψ⟫ = ⟨φ|ψ⟩.
 
 2.  METRIC SIGNATURE
     We use (−, +, +, +).  The alternative (+, −, −, −) appears in

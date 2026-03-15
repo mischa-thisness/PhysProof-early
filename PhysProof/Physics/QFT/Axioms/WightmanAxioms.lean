@@ -78,9 +78,9 @@ structure PoincareGroup where
   -- (a, Λ) · (b, Λ') = (a + Λ·b, Λ·Λ')
   -- Requires: RestrictedLorentzGroup to have Group instance and an action on MinkowskiSpace
 
-/-- The universal cover of the Poincare group. -/
-noncomputable def PoincareCover : Type :=
-  sorry
+/-- The universal cover of the Poincare group.
+    TODO: Build as SL(2,ℂ) ⋊ ℝ⁴ once RestrictedLorentzGroup has Group instance. -/
+opaque PoincareCover : Type := sorry
 
 -- ============================================================
 -- Operator-valued distributions

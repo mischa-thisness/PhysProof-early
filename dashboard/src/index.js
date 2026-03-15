@@ -48,25 +48,36 @@ export default {
       // === API Routes ===
 
       if (path === "/api/state") {
-        const state = await env.PHYSPROOF.get("current-state", "json");
-        const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
-        const history = await env.PHYSPROOF.get("history", "json") || [];
-        const events = await env.PHYSPROOF.get("events", "json") || [];
+        const [state, sessions, history, events, lastSync, lastActivity] = await Promise.all([
+          env.PHYSPROOF.get("current-state", "json"),
+          env.PHYSPROOF.get("sessions", "json"),
+          env.PHYSPROOF.get("history", "json"),
+          env.PHYSPROOF.get("events", "json"),
+          env.PHYSPROOF.get("last-sync"),
+          env.PHYSPROOF.get("last-activity"),
+        ]);
+        const safeSessions = sessions || [];
+        const safeHistory = history || [];
+        const safeEvents = events || [];
         return Response.json({
           state: state || defaultState(),
-          sessions: sessions.slice(-30),
-          sessionCount: sessions.length,
-          totalSessionProven: sessions.reduce((a, s) => a + (s.sorrys_proved || 0), 0),
-          history: history.slice(-100),
-          events: events.slice(-200),
-          lastSync: await env.PHYSPROOF.get("last-sync"),
-          lastActivity: await env.PHYSPROOF.get("last-activity"),
+          sessions: safeSessions.slice(-30),
+          sessionCount: safeSessions.length,
+          totalSessionProven: safeSessions.reduce((a, s) => a + (s.sorrys_proved || 0), 0),
+          history: safeHistory.slice(-100),
+          events: safeEvents.slice(-200),
+          lastSync,
+          lastActivity,
         }, { headers: corsHeaders });
       }
 
       if (path === "/api/event" && request.method === "POST") {
         const authErr = checkAuth();
         if (authErr) return authErr;
+        const contentLength = parseInt(request.headers.get("content-length") || "0");
+        if (contentLength > 1024 * 1024) {
+          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: corsHeaders });
+        }
         const event = await request.json();
         event.received_at = new Date().toISOString();
         const events = await env.PHYSPROOF.get("events", "json") || [];
@@ -90,6 +101,10 @@ export default {
       if (path === "/api/sync" && request.method === "POST") {
         const authErr = checkAuth();
         if (authErr) return authErr;
+        const contentLength = parseInt(request.headers.get("content-length") || "0");
+        if (contentLength > 1024 * 1024) {
+          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: corsHeaders });
+        }
         const body = await request.json();
         const state = {
           sorry_db: body.sorry_db,
@@ -116,6 +131,10 @@ export default {
       if (path === "/api/session" && request.method === "POST") {
         const authErr = checkAuth();
         if (authErr) return authErr;
+        const contentLength = parseInt(request.headers.get("content-length") || "0");
+        if (contentLength > 1024 * 1024) {
+          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: corsHeaders });
+        }
         const body = await request.json();
         // Support bulk: { sessions: [...] } or single: { session_id, ... }
         const entries = Array.isArray(body.sessions) ? body.sessions : [body];
@@ -167,10 +186,10 @@ export default {
         return new Response(SPA_HTML, { headers: { "Content-Type": "text/html; charset=utf-8" } });
       }
 
-      return new Response("Not found", { status: 404 });
+      return new Response("Not found", { status: 404, headers: corsHeaders });
 
     } catch (err) {
-      return Response.json({ error: err.message }, { status: 500, headers: corsHeaders });
+      return Response.json({ error: "Internal server error" }, { status: 500, headers: corsHeaders });
     }
   }
 };

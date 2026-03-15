@@ -1,5 +1,4 @@
 import Mathlib
-import PhysProof.Physics.Quantum.HarmonicOscillator
 
 /-!
 # Fock Space
@@ -50,8 +49,7 @@ namespace PhysProof
 
     Placeholder opaque type. The correct construction would be the
     Hilbert-space direct sum of symmetric tensor powers. -/
-@[nolint unusedArguments]
-def BoseFockSpace (h : Type*) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+opaque BoseFockSpace (h : Type*) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [CompleteSpace h] : Type := sorry
 
 namespace BoseFockSpace
@@ -86,9 +84,12 @@ noncomputable def annihilation (f : h) :
     BoseFockSpace h → BoseFockSpace h :=
   sorry
 
-/-- The creation operator is the adjoint of the annihilation operator. -/
+/-- The creation operator is the adjoint of the annihilation operator:
+    ⟨a†(f)Φ, Ψ⟩ = ⟨Φ, a(f)Ψ⟩ for all Φ, Ψ in appropriate domains.
+    TODO: State properly once unbounded operator adjoint interface
+    from Analysis.UnboundedOperator.Adjoint is connected. -/
 theorem creation_adjoint (_f : h) :
-    True := by  -- placeholder for adjoint statement
+    True := by
   trivial
 
 /-- **Canonical Commutation Relations (CCR):**
@@ -110,8 +111,7 @@ end BoseFockSpace
     F_-(h) = C + h + h^{tensor_a 2} + ... + h^{tensor_a n} + ...
 
     Placeholder opaque type. -/
-@[nolint unusedArguments]
-def FermiFockSpace (h : Type*) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+opaque FermiFockSpace (h : Type*) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [CompleteSpace h] : Type := sorry
 
 namespace FermiFockSpace

@@ -34,7 +34,7 @@ def score_sorry(s):
     diff = DIFFICULTY_SCORES.get(s.get('difficulty', 'unknown'), 4)
     attempts = s.get('attempts', 0)
     stuck = 5 if s.get('status') == 'stuck' else 0
-    has_strategy = -2 if s.get('strategy') else 0  # bonus for having a strategy
+    has_strategy = 2 if s.get('strategy') else 0  # bonus for having a strategy
     return blocks * 10 - diff * 3 - attempts * 2 - stuck + has_strategy
 
 def check_unblocked(sorry, all_sorrys):
