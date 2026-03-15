@@ -1,0 +1,273 @@
+/-
+Copyright (c) 2026 PhysProof Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PhysProof Contributors
+-/
+import PhysProof.Foundations.ItFromBit.Brainfuck
+
+/-!
+# Brainfuck: Fuel-Bounded Interpreter
+
+This file defines a computable, fuel-bounded interpreter for Brainfuck and
+proves it faithful to the small-step operational semantics in `Brainfuck.lean`.
+
+## Main definitions
+
+* `bfExecOne` — execute a single BF instruction (computational counterpart of `BFStep`)
+* `bfRun` — execute a program with a fuel bound
+* `bfRunOnInput` — convenience wrapper: program × input → output
+
+## Main results
+
+* `bfExecOne_implies_step` — if `bfExecOne` produces a result, the corresponding
+  `BFStep` holds (sorry-free, exhaustive case split)
+* `bfRun_agrees_with_step` — if `bfRun` terminates, there exists a `BFMultiStep`
+  derivation connecting the initial and final configurations
+
+## "It from Bit" context
+
+The interpreter bridges the gap between the declarative semantics (what steps
+*are* valid) and executable computation (what the machine *actually does*).
+Proving faithfulness ensures that our computational notion of "running a
+program" exactly matches the formal semantics — a prerequisite for any
+metatheoretic reasoning about Brainfuck computations.
+-/
+
+set_option autoImplicit false
+
+namespace PhysProof
+
+/-! ## 1. Single-Step Execution -/
+
+/-- Execute a single BF instruction. Computational counterpart of `BFStep`.
+
+Takes a program (list of instructions) and a machine state, returns
+`some (remaining_program, new_state)` if an instruction was executed,
+or `none` if the program is empty (halted).
+
+Each case mirrors exactly one constructor of `BFStep`. -/
+def bfExecOne (prog : List BFInstruction) (s : BFState) :
+    Option (List BFInstruction × BFState) :=
+  match prog with
+  | [] => none
+  | BFInstruction.moveRight :: rest =>
+    some (rest, { s with pointer := s.pointer + 1 })
+  | BFInstruction.moveLeft :: rest =>
+    some (rest, { s with pointer := s.pointer - 1 })
+  | BFInstruction.increment :: rest =>
+    some (rest, s.write (s.current + 1))
+  | BFInstruction.decrement :: rest =>
+    some (rest, s.write (s.current - 1))
+  | BFInstruction.output :: rest =>
+    some (rest, { s with outputBuf := s.outputBuf ++ [s.current] })
+  | BFInstruction.input :: rest =>
+    match s.inputBuf with
+    | b :: bs => some (rest, { (s.write b) with inputBuf := bs })
+    | [] => some (rest, s.write 0)
+  | BFInstruction.loop body :: rest =>
+    if s.current == 0 then
+      some (rest, s)
+    else
+      some (body ++ [BFInstruction.loop body] ++ rest, s)
+
+/-! ## 2. Fuel-Bounded Execution -/
+
+/-- Execute a BF program with a fuel bound.
+
+Returns `some finalState` if the program halts within `fuel` steps,
+or `none` if fuel is exhausted before halting.
+
+This is the main execution function — it iterates `bfExecOne` until
+either the program list is empty (halted) or fuel runs out. -/
+def bfRun (prog : List BFInstruction) (s : BFState) : Nat → Option BFState
+  | 0 => if prog.isEmpty then some s else none
+  | fuel + 1 =>
+    match bfExecOne prog s with
+    | none => some s  -- halted (empty program)
+    | some (prog', s') => bfRun prog' s' fuel
+
+/-! ## 3. Convenience Wrapper -/
+
+/-- Run a BF program on an input byte list and extract the output.
+
+Creates an initial state with the given input, runs the program with
+the specified fuel, and extracts `outputBuf` from the final state. -/
+def bfRunOnInput (prog : List BFInstruction) (inp : List UInt8) (fuel : Nat) :
+    Option (List UInt8) :=
+  (bfRun prog (BFState.initial inp) fuel).map BFState.outputBuf
+
+/-! ## 4. Faithfulness: Single Step -/
+
+/-- `bfExecOne` on a non-empty program always returns `some`. -/
+private theorem bfExecOne_cons_isSome (i : BFInstruction) (rest : List BFInstruction)
+    (s : BFState) : (bfExecOne (i :: rest) s).isSome = true := by
+  cases i with
+  | moveRight => simp [bfExecOne]
+  | moveLeft => simp [bfExecOne]
+  | increment => simp [bfExecOne]
+  | decrement => simp [bfExecOne]
+  | output => simp [bfExecOne]
+  | input => simp [bfExecOne]; split <;> simp
+  | loop body => simp [bfExecOne]; split <;> simp
+
+/-- Auxiliary: `body ++ [x] ++ rest = body ++ x :: rest`. -/
+private theorem append_singleton_append (body : List BFInstruction)
+    (x : BFInstruction) (rest : List BFInstruction) :
+    body ++ [x] ++ rest = body ++ (x :: rest) := by
+  simp [List.append_assoc]
+
+/-- If `bfExecOne` produces a result, the corresponding `BFStep` holds.
+
+This is the key soundness theorem: every computational step corresponds
+to a valid step in the operational semantics. The proof is a complete
+case analysis on all instruction types with no `sorry`. -/
+theorem bfExecOne_implies_step (prog : List BFInstruction) (s : BFState)
+    (prog' : List BFInstruction) (s' : BFState)
+    (h : bfExecOne prog s = some (prog', s')) :
+    BFStep (prog, s) (prog', s') := by
+  match prog with
+  | [] => simp [bfExecOne] at h
+  | BFInstruction.moveRight :: rest =>
+    simp [bfExecOne] at h
+    obtain ⟨h1, h2⟩ := h
+    subst h1; subst h2
+    exact BFStep.moveRight rest s
+  | BFInstruction.moveLeft :: rest =>
+    simp [bfExecOne] at h
+    obtain ⟨h1, h2⟩ := h
+    subst h1; subst h2
+    exact BFStep.moveLeft rest s
+  | BFInstruction.increment :: rest =>
+    simp [bfExecOne] at h
+    obtain ⟨h1, h2⟩ := h
+    subst h1; subst h2
+    exact BFStep.increment rest s
+  | BFInstruction.decrement :: rest =>
+    simp [bfExecOne] at h
+    obtain ⟨h1, h2⟩ := h
+    subst h1; subst h2
+    exact BFStep.decrement rest s
+  | BFInstruction.output :: rest =>
+    simp [bfExecOne] at h
+    obtain ⟨h1, h2⟩ := h
+    subst h1; subst h2
+    exact BFStep.output rest s
+  | BFInstruction.input :: rest =>
+    simp [bfExecOne] at h
+    match hib : s.inputBuf with
+    | b :: bs =>
+      rw [hib] at h
+      simp at h
+      obtain ⟨h1, h2⟩ := h
+      subst h1; subst h2
+      exact BFStep.input_nonempty rest s b bs hib
+    | [] =>
+      rw [hib] at h
+      simp at h
+      obtain ⟨h1, h2⟩ := h
+      subst h1; subst h2
+      exact BFStep.input_empty rest s hib
+  | BFInstruction.loop body :: rest =>
+    simp only [bfExecOne] at h
+    by_cases hcurr : s.current == 0
+    · rw [if_pos hcurr] at h
+      simp at h
+      obtain ⟨h1, h2⟩ := h
+      subst h1; subst h2
+      have hcurr_prop : s.current = 0 := by
+        exact (beq_iff_eq (α := UInt8)).mp hcurr
+      exact BFStep.loop_zero body rest s hcurr_prop
+    · rw [if_neg hcurr] at h
+      simp only [Option.some.injEq, Prod.mk.injEq] at h
+      obtain ⟨h1, h2⟩ := h
+      subst h2; subst h1
+      have hcurr_prop : s.current ≠ 0 := by
+        intro heq
+        apply hcurr
+        exact (beq_iff_eq (α := UInt8)).mpr heq
+      -- Goal: BFStep (...) (body ++ BFInstruction.loop body :: rest, s)
+      -- BFStep.loop_nonzero gives: body ++ [BFInstruction.loop body] ++ rest
+      -- Show these are equal:
+      show BFStep (BFInstruction.loop body :: rest, s)
+                  (body ++ [BFInstruction.loop body] ++ rest, s)
+      exact BFStep.loop_nonzero body rest s hcurr_prop
+
+/-! ## 5. Faithfulness: Multi-Step -/
+
+/-- If `bfRun` terminates, there exists a `BFMultiStep` derivation.
+
+If `bfRun prog s fuel = some s'`, then there exists `n ≤ fuel` such that
+`BFMultiStep n (prog, s) ([], s')`. This connects the computable interpreter
+to the inductive semantics, establishing that every successful execution
+trace has a corresponding derivation tree. -/
+theorem bfRun_agrees_with_step (prog : List BFInstruction) (s : BFState)
+    (fuel : Nat) (finalState : BFState)
+    (h : bfRun prog s fuel = some finalState) :
+    ∃ n : Nat, n ≤ fuel ∧ BFMultiStep n (prog, s) ([], finalState) := by
+  induction fuel generalizing prog s with
+  | zero =>
+    simp only [bfRun] at h
+    by_cases hempty : prog.isEmpty
+    · rw [if_pos hempty] at h
+      have hprog : prog = [] := by
+        cases prog with
+        | nil => rfl
+        | cons _ _ => simp [List.isEmpty] at hempty
+      subst hprog
+      have heq : s = finalState := by simpa using h
+      subst heq
+      exact ⟨0, Nat.le_refl 0, BFMultiStep.refl ([], s)⟩
+    · rw [if_neg hempty] at h
+      exact absurd h (by simp)
+  | succ n ih =>
+    unfold bfRun at h
+    match hexec : bfExecOne prog s with
+    | none =>
+      rw [hexec] at h
+      have hprog : prog = [] := by
+        cases prog with
+        | nil => rfl
+        | cons i rest =>
+          have := bfExecOne_cons_isSome i rest s
+          rw [hexec] at this
+          simp at this
+      subst hprog
+      have heq : s = finalState := by simpa using h
+      subst heq
+      exact ⟨0, Nat.zero_le _, BFMultiStep.refl ([], s)⟩
+    | some (prog'', s'') =>
+      rw [hexec] at h
+      have hrun : bfRun prog'' s'' n = some finalState := by simpa using h
+      have hstep := bfExecOne_implies_step prog s prog'' s'' hexec
+      obtain ⟨m, hle, hmulti⟩ := ih prog'' s'' hrun
+      exact ⟨m + 1, by omega,
+             BFMultiStep.step m (prog, s) (prog'', s'') ([], finalState) hstep hmulti⟩
+
+/-! ## 6. Demonstrations -/
+
+-- Helper: parse and run a BF program
+private def runBF (src : String) (inp : List UInt8 := []) (fuel : Nat := 1000) :
+    Option (List UInt8) :=
+  match bfParse src with
+  | some prog => bfRunOnInput prog inp fuel
+  | none => none
+
+-- Also expose the full state for inspection
+private def runBFState (src : String) (inp : List UInt8 := []) (fuel : Nat := 1000) :
+    Option BFState :=
+  match bfParse src with
+  | some prog => bfRun prog (BFState.initial inp) fuel
+  | none => none
+
+-- Demo 1: `+++` on empty tape → cell 0 = 3
+#eval do
+  let s ← runBFState "+++"
+  return s.tape 0  -- expected: 3
+
+-- Demo 2: `,.` (echo) with input [42] → output [42]
+#eval runBF ",." [42]  -- expected: some [42]
+
+-- Demo 3: `+++[.-]` → output [3, 2, 1]
+#eval runBF "+++[.-]"  -- expected: some [3, 2, 1]
+
+end PhysProof
