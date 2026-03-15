@@ -1495,7 +1495,7 @@ function renderGraph() {
     apiSorrys.forEach(function(s) {
       var f = (s.file || '').replace('PhysProof' + '/', '');
       var phase = filePhase[f];
-      if (!phase) return;
+      if (phase === undefined || phase === null) return;
       var sc = s.sorry_count || 1;
       phaseStats[phase].total += sc;
       if (s.status === 'done') phaseStats[phase].done += sc;
