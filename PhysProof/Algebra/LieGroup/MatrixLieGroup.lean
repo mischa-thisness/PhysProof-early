@@ -209,19 +209,64 @@ theorem pauli_commutation_relations :
 
 end SU2
 
-/-- The Killing form on 𝔰𝔲(n): κ(X, Y) = Tr(ad_X ∘ ad_Y) = -2n Tr(XY).
+/-- The Killing form on 𝔰𝔲(n): κ(X, Y) = Tr(ad_X ∘ ad_Y) = 2n Tr(XY).
     This is negative definite (as expected for a compact simple Lie algebra),
-    so 𝔰𝔲(n) is the Lie algebra of a compact simple Lie group. -/
-noncomputable def killingForm (n : ℕ) (_X _Y : LieAlg n) : ℝ :=
-  sorry
-  -- -2n * (Matrix.trace (X.val * Y.val)).re
+    so 𝔰𝔲(n) is the Lie algebra of a compact simple Lie group.
+    Note: For X ∈ 𝔰𝔲(n), Tr(X²) = -Σ|Xᵢⱼ|² ≤ 0, so κ(X,X) = 2n·Tr(X²) ≤ 0. -/
+noncomputable def killingForm (n : ℕ) (X Y : LieAlg n) : ℝ :=
+  2 * (n : ℝ) * (Matrix.trace (X.val * Y.val)).re
 
 /-- The Killing form is negative definite on 𝔰𝔲(n) -/
-theorem killingForm_negative_definite (n : ℕ) (_hn : 2 ≤ n) :
+theorem killingForm_negative_definite (n : ℕ) (hn : 2 ≤ n) :
     ∀ X : LieAlg n, X.val ≠ 0 → killingForm n X X < 0 := by
-  sorry
-  -- SORRY STATUS: κ(X,X) = -2n Tr(X²) = -2n Tr(-X†X) = 2n Σ|X_{ij}|²
-  -- DIFFICULTY: Medium.
+  intro X hX
+  unfold killingForm
+  -- We need: 2 * n * Re(Tr(X²)) < 0
+  -- Key: X† = -X (skew-Hermitian), so X * X = -(X * X†)
+  -- and Tr(X * X†) > 0 when X ≠ 0
+  have hskew : X.val.conjTranspose = -X.val := X.prop.1
+  -- Step 1: Rewrite X * X using skew-Hermitian property
+  -- The second factor X = -X† (from X† = -X, so X = -(-X) = X, but -X† = -(-X) = X)
+  -- Actually: X† = -X implies X = -(X†) by neg_eq_iff_eq_neg
+  have hX_eq : X.val = -X.val.conjTranspose := by rw [hskew, neg_neg]
+  have hXX_eq : X.val * X.val = -(X.val * X.val.conjTranspose) := by
+    conv_lhs => rw [show (X.val * X.val : Matrix _ _ ℂ) =
+      X.val * (-X.val.conjTranspose) from by rw [← hX_eq]]
+    rw [mul_neg]
+  -- Step 2: Tr(X²) = -Tr(X * X†)
+  have htrace_eq : Matrix.trace (X.val * X.val) = -Matrix.trace (X.val * X.val.conjTranspose) := by
+    rw [hXX_eq, Matrix.trace_neg]
+  -- Step 3: Show Tr(X * X†) ≠ 0 (since X ≠ 0)
+  have htrace_ne : (X.val * X.val.conjTranspose).trace ≠ 0 := by
+    intro heq
+    apply hX
+    open scoped ComplexOrder in
+    exact (Matrix.trace_mul_conjTranspose_self_eq_zero_iff).mp heq
+  -- Step 4: The final inequality
+  rw [htrace_eq, Complex.neg_re]
+  -- Goal: 2 * ↑n * (-(X.val * X.val†).trace.re) < 0
+  have hn_pos : (0 : ℝ) < 2 * (n : ℝ) := by positivity
+  -- Suffices: (X.val * X.val†).trace.re > 0
+  suffices h : 0 < (X.val * X.val.conjTranspose).trace.re by nlinarith
+  -- Tr(X * X†) is nonneg (X·X† is positive semidefinite) and nonzero, hence positive
+  open scoped ComplexOrder in
+  have hpsd : (X.val * X.val.conjTranspose).PosSemidef :=
+    Matrix.posSemidef_self_mul_conjTranspose X.val
+  open scoped ComplexOrder in
+  have htrace_nonneg : 0 ≤ (X.val * X.val.conjTranspose).trace := hpsd.trace_nonneg
+  -- Extract: Re(trace) ≥ 0 and Im(trace) = 0
+  open scoped ComplexOrder in
+  have hre_nonneg : 0 ≤ (X.val * X.val.conjTranspose).trace.re :=
+    (RCLike.nonneg_iff.mp htrace_nonneg).1
+  -- Since Im = 0 and trace ≠ 0, we have Re ≠ 0
+  open scoped ComplexOrder in
+  have him_zero : (X.val * X.val.conjTranspose).trace.im = 0 :=
+    (RCLike.nonneg_iff.mp htrace_nonneg).2
+  have hre_ne : (X.val * X.val.conjTranspose).trace.re ≠ 0 := by
+    intro hre_eq
+    apply htrace_ne
+    exact Complex.ext hre_eq him_zero
+  exact lt_of_le_of_ne hre_nonneg (Ne.symm hre_ne)
 
 end SpecialUnitaryGroup
 

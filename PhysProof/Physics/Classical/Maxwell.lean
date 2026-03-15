@@ -121,10 +121,56 @@ theorem maxwellBianchi (A : ElectromagneticPotential)
     fderiv ℝ (fun y => electromagneticTensor A y ν ρ) x (Pi.single μ 1) +
     fderiv ℝ (fun y => electromagneticTensor A y ρ μ) x (Pi.single ν 1) +
     fderiv ℝ (fun y => electromagneticTensor A y μ ν) x (Pi.single ρ 1) = 0 := by
-  sorry
-  -- SORRY STATUS: Homogeneous Maxwell = Bianchi for U(1)
-  -- DIFFICULTY: Easy — second derivatives of A cancel by symmetry of d²
-  -- REFERENCE: Jackson §11.6
+  -- Each component A_α is C^∞ (from GaugeField.smooth)
+  have hAcomp : ∀ α : Fin 4, ContDiff ℝ ⊤ (fun y => A.toFun y α) :=
+    fun α => (contDiff_pi.mp A.smooth) α
+  -- fderiv of each A_α is differentiable (C^∞ implies fderiv is C^∞)
+  have hfderiv_diff : ∀ α : Fin 4, Differentiable ℝ (fderiv ℝ (fun y => A.toFun y α)) :=
+    fun α => ((hAcomp α).fderiv_right le_top).differentiable one_ne_zero
+  -- Each directional first derivative y ↦ fderiv(A_α)(y)(v) is differentiable at x
+  have hcomp_diffAt : ∀ (α : Fin 4) (v : Fin 4 → ℝ),
+      DifferentiableAt ℝ (fun y => fderiv ℝ (fun z => A.toFun z α) y v) x :=
+    fun α v => ((hfderiv_diff α).clm_apply (differentiable_const v)).differentiableAt
+  -- Key lemma: directional second derivative via CLM product rule + const simplification
+  -- ∂_w(∂_v A_α)(x) = fderiv(fderiv(A_α)) x w v
+  have clm_key : ∀ (α : Fin 4) (v w : Fin 4 → ℝ),
+      fderiv ℝ (fun z => fderiv ℝ (fun u => A.toFun u α) z v) x w =
+      fderiv ℝ (fderiv ℝ (fun u => A.toFun u α)) x w v := by
+    intro α v w
+    have hc := (hfderiv_diff α).differentiableAt (x := x)
+    have hu := differentiableAt_const v (x := x) (𝕜 := ℝ)
+    -- Apply the CLM product rule pointwise: fderiv(c · u) = c.comp(fderiv u) + (fderiv c).flip(u)
+    have h := congrFun (congrArg DFunLike.coe (fderiv_clm_apply hc hu)) w
+    rw [h]
+    -- Since u is constant, fderiv(const v) = 0, so the comp term vanishes
+    have hconst : HasFDerivAt (fun _ : Fin 4 → ℝ => v)
+        (0 : (Fin 4 → ℝ) →L[ℝ] (Fin 4 → ℝ)) x := hasFDerivAt_const v x
+    rw [hconst.fderiv]
+    simp [ContinuousLinearMap.flip_apply]
+  -- Schwarz theorem: ∂_w ∂_v A_α = ∂_v ∂_w A_α (symmetry of mixed partials, A_α is C^∞)
+  have schwarz : ∀ (α : Fin 4) (v w : Fin 4 → ℝ),
+      fderiv ℝ (fun z => fderiv ℝ (fun u => A.toFun u α) z v) x w =
+      fderiv ℝ (fun z => fderiv ℝ (fun u => A.toFun u α) z w) x v := by
+    intro α v w
+    rw [clm_key, clm_key]
+    exact ((hAcomp α).contDiffAt.isSymmSndFDerivAt (by simp)).eq w v
+  -- Expand F_μν = ∂_μ A_ν − ∂_ν A_μ under an outer derivative using linearity of fderiv
+  have expand : ∀ (a b : Fin 4) (dir : Fin 4 → ℝ),
+      fderiv ℝ (fun y => electromagneticTensor A y a b) x dir =
+      fderiv ℝ (fun z => fderiv ℝ (fun u => A.toFun u b) z (Pi.single a 1)) x dir -
+      fderiv ℝ (fun z => fderiv ℝ (fun u => A.toFun u a) z (Pi.single b 1)) x dir := by
+    intro a b dir
+    show (fderiv ℝ (fun y => fderiv ℝ (fun u => A.toFun u b) y (Pi.single a 1) -
+                             fderiv ℝ (fun u => A.toFun u a) y (Pi.single b 1)) x) dir = _
+    rw [fderiv_fun_sub (hcomp_diffAt b _) (hcomp_diffAt a _)]
+    rfl
+  -- Expand all three terms: each splits into two directional second derivatives
+  rw [expand ν ρ, expand ρ μ, expand μ ν]
+  -- The 6 terms cancel pairwise by Schwarz:
+  --   ∂_μ∂_ν A_ρ − ∂_μ∂_ρ A_ν + ∂_ν∂_ρ A_μ − ∂_ν∂_μ A_ρ + ∂_ρ∂_μ A_ν − ∂_ρ∂_ν A_μ = 0
+  linarith [schwarz ρ (Pi.single ν 1) (Pi.single μ 1),
+            schwarz ν (Pi.single ρ 1) (Pi.single μ 1),
+            schwarz μ (Pi.single ν 1) (Pi.single ρ 1)]
 
 -- ============================================================
 -- Electric and magnetic fields

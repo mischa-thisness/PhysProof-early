@@ -99,20 +99,46 @@ def generator : UnboundedOperator H where
         (fun t : ℝ => if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ x - x) else 0)
         (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds y) }
     add_mem' := by
-      sorry
-      -- SORRY STATUS: Domain is a submodule — add_mem
-      -- DIFFICULTY: Easy-Medium
-      -- STRATEGY: If limits exist for x and y, the limit exists for x + y
+      -- If limits exist for x₁ → y₁ and x₂ → y₂, the limit for x₁+x₂ is y₁+y₂
+      intro x₁ x₂ ⟨y₁, hy₁⟩ ⟨y₂, hy₂⟩
+      refine ⟨y₁ + y₂, ?_⟩
+      have heq : ∀ t : ℝ,
+          (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ (x₁ + x₂) - (x₁ + x₂)) else 0)
+          = (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ x₁ - x₁) else 0)
+          + (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ x₂ - x₂) else 0) := by
+        intro t
+        by_cases h : 0 ≤ t
+        · simp only [dif_pos h]
+          rw [(S.T ⟨t, h⟩).map_add x₁ x₂]
+          rw [show S.T ⟨t, h⟩ x₁ + S.T ⟨t, h⟩ x₂ - (x₁ + x₂)
+              = (S.T ⟨t, h⟩ x₁ - x₁) + (S.T ⟨t, h⟩ x₂ - x₂) from by abel]
+          rw [smul_add]
+        · simp [dif_neg h]
+      simp_rw [heq]
+      exact Filter.Tendsto.add hy₁ hy₂
     zero_mem' := by
-      sorry
-      -- SORRY STATUS: Domain is a submodule — zero_mem
-      -- DIFFICULTY: Easy
-      -- STRATEGY: (T(t)0 - 0)/t = 0 → 0 for all t
+      -- T(t)0 = 0 by linearity, so (t⁻¹ • (T(t)0 - 0)) = 0 for all t
+      exact ⟨0, by
+        have : (fun t : ℝ => if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ 0 - 0) else 0)
+            = fun _ => 0 := by
+          ext t
+          simp [sub_self, smul_zero]
+        rw [this]
+        exact tendsto_const_nhds⟩
     smul_mem' := by
-      sorry
-      -- SORRY STATUS: Domain is a submodule — smul_mem
-      -- DIFFICULTY: Easy-Medium
-      -- STRATEGY: If limit exists for x, it exists for cx by linearity
+      -- If the limit exists for x → y, then for c•x the limit is c•y
+      intro c x ⟨y, hy⟩
+      refine ⟨c • y, ?_⟩
+      have heq : ∀ t : ℝ,
+          (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ (c • x) - c • x) else 0)
+          = c • (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ x - x) else 0) := by
+        intro t
+        by_cases h : 0 ≤ t
+        · simp only [dif_pos h]
+          rw [(S.T ⟨t, h⟩).map_smul c x, ← smul_sub, smul_comm (t⁻¹ : ℝ) c]
+        · simp [dif_neg h, smul_zero]
+      simp_rw [heq]
+      exact Filter.Tendsto.const_smul hy c
   }
   domain_dense := by
     sorry

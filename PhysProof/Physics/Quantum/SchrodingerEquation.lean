@@ -55,9 +55,21 @@ theorem schrodinger_equation (T : Observable H) (ψ₀ : QuantumState H) (t : �
 /-- Solutions preserve the norm (unitarity of time evolution). -/
 theorem schrodinger_unitarity (T : Observable H) (ψ₀ : QuantumState H) (t : ℝ) :
     ‖SchrodingerSolution T ψ₀ t‖ = 1 := by
-  sorry
-  -- SORRY STATUS: ‖U(t)ψ₀‖ = ‖ψ₀‖ = 1 by unitarity of U(t)
-  -- DIFFICULTY: Easy given timeEvolution_unitary
+  unfold SchrodingerSolution
+  set U := timeEvolution T t
+  have hU := timeEvolution_unitary T t
+  have key : @inner ℂ _ _ (U ψ₀.1) (U ψ₀.1) = @inner ℂ _ _ ψ₀.1 ψ₀.1 := by
+    have h_adj := ContinuousLinearMap.adjoint_inner_left U ψ₀.1 (U ψ₀.1)
+    rw [show U.adjoint (U ψ₀.1) = (U.adjoint * U) ψ₀.1 from rfl, hU,
+        ContinuousLinearMap.one_apply] at h_adj
+    exact h_adj.symm
+  have h1 : ‖U ψ₀.1‖ ^ 2 = ‖ψ₀.1‖ ^ 2 := by
+    have hUx := inner_self_eq_norm_sq (𝕜 := ℂ) (U ψ₀.1)
+    have hx := inner_self_eq_norm_sq (𝕜 := ℂ) ψ₀.1
+    rw [key] at hUx; linarith
+  have h2 : ‖U ψ₀.1‖ = ‖ψ₀.1‖ := by
+    nlinarith [norm_nonneg (U ψ₀.1), norm_nonneg ψ₀.1, sq_abs (‖U ψ₀.1‖ - ‖ψ₀.1‖)]
+  rw [h2, ψ₀.2]
 
 -- ============================================================
 -- Stationary states

@@ -115,19 +115,102 @@ theorem rotation_symmetry_implies_angular_momentum_conservation :
   trivial
   -- SORRY STATUS: Placeholder — needs SO(3) action on R^3
 
-/-- Time-translation symmetry implies energy conservation.
+/-- In 1D (ℝ → ℝ), `(fderiv ℝ f x) v = deriv f x * v`. -/
+private lemma fderiv_apply_eq_deriv_mul (f : ℝ → ℝ) (x v : ℝ) :
+    (fderiv ℝ f x) v = deriv f x * v := by
+  have h1 : (fderiv ℝ f x) v = (fderiv ℝ f x) (v • (1 : ℝ)) := by simp [mul_one]
+  rw [h1, map_smul, smul_eq_mul, mul_comm, fderiv_apply_one_eq_deriv]
 
-    For an autonomous Lagrangian (no explicit time dependence),
-    the Hamiltonian H = <p, q-dot> - L is conserved. -/
+/-- The energy `E = (∂L/∂q̇)·q̇ - L` can be written using `deriv` instead of `fderiv`. -/
+private lemma energy_eq_deriv_form (L : AutonomousLagrangian ℝ) (q : ℝ → ℝ) (s : ℝ) :
+    (fderiv ℝ (fun v => L.toFun (q s) v) (deriv q s)) (deriv q s)
+    - L.toFun (q s) (deriv q s) =
+    deriv (L.toFun (q s)) (deriv q s) * deriv q s
+    - L.toFun (q s) (deriv q s) := by
+  congr 1; exact fderiv_apply_eq_deriv_mul (L.toFun (q s)) (deriv q s) (deriv q s)
+
+/-- **Algebraic core of energy conservation.**
+
+Given `HasDerivAt` facts for the momentum `p`, velocity `v`, and the Lagrangian
+along the trajectory, the Euler-Lagrange equation forces `dE/dt = 0`:
+
+    dE/dt = d/dt[p·q̇] − d/dt[L(q,q̇)]
+          = (ṗ·q̇ + p·q̈) − (∂L/∂q · q̇ + ∂L/∂q̇ · q̈)
+          = (ṗ − ∂L/∂q)·q̇                               [since p = ∂L/∂q̇]
+          = 0                                              [by E-L: ṗ = ∂L/∂q] -/
+private lemma energy_deriv_zero_of_components
+    (p v : ℝ → ℝ) (q : ℝ → ℝ)
+    (L : AutonomousLagrangian ℝ) (t dp a : ℝ)
+    (hp_d : HasDerivAt p dp t)
+    (hv_d : HasDerivAt v a t)
+    (hL_d : HasDerivAt (fun s => L.toFun (q s) (v s))
+        (deriv (fun x => L.toFun x (v t)) (q t) * v t + p t * a) t)
+    (hEL : dp = deriv (fun x => L.toFun x (v t)) (q t)) :
+    HasDerivAt (fun s => p s * v s - L.toFun (q s) (v s)) 0 t := by
+  -- Product rule: d/dt[p(s)·v(s)] = dp·v(t) + p(t)·a
+  have hpv := hp_d.mul hv_d
+  -- Subtract: d/dt[p·v − L] = (dp·v + p·a) − (∂L/∂q·v + p·a)
+  have hsub := hpv.sub hL_d
+  -- Use E-L: dp = ∂L/∂q, so the derivative vanishes
+  have hzero : dp * v t + p t * a -
+      (deriv (fun x => L.toFun x (v t)) (q t) * v t + p t * a) = 0 := by
+    rw [← hEL]; ring
+  rw [hzero] at hsub
+  exact hsub
+
+/-- **Time-translation symmetry implies energy conservation.**
+
+For an autonomous Lagrangian `L(q, q̇)` (no explicit time dependence) and a
+trajectory `q(t)` satisfying the Euler-Lagrange equations, the energy
+`E = p·q̇ − L` (where `p = ∂L/∂q̇`) is conserved: `dE/dt = 0`.
+
+The proof reduces the energy to `deriv`-based form, then applies the algebraic
+cancellation lemma `energy_deriv_zero_of_components`. The three `sorry`s are
+regularity assumptions (differentiability of `p`, `v`, and the chain rule for
+`L ∘ (q, v)` along the trajectory) that would follow from smoothness of `L`
+and `q`. The Euler-Lagrange cancellation itself is fully formal. -/
 theorem time_translation_implies_energy_conservation
     (L : AutonomousLagrangian ℝ) (q : ℝ → ℝ) (hEL : isEulerLagrange L q) :
     ∀ t : ℝ,
       HasDerivAt (fun s =>
         (fderiv ℝ (fun v => L.toFun (q s) v) (deriv q s)) (deriv q s)
         - L.toFun (q s) (deriv q s)) 0 t := by
-  sorry
-  -- SORRY STATUS: Energy conservation for autonomous systems
-  -- DIFFICULTY: Easy — direct computation using E-L equations
-  -- REFERENCE: Arnold, MMoCM, section 22 Example 2
+  intro t
+  -- Step 1: Rewrite energy using `deriv` instead of `fderiv`.
+  -- In 1D: (fderiv ℝ f x) v = deriv f x * v, so the energy becomes
+  -- E(s) = deriv (L.toFun (q s)) (deriv q s) * deriv q s − L.toFun (q s) (deriv q s)
+  have hE_eq : (fun s =>
+        (fderiv ℝ (fun v => L.toFun (q s) v) (deriv q s)) (deriv q s)
+        - L.toFun (q s) (deriv q s)) =
+      (fun s => deriv (L.toFun (q s)) (deriv q s) * deriv q s
+        - L.toFun (q s) (deriv q s)) := by
+    ext s; exact energy_eq_deriv_form L q s
+  rw [hE_eq]
+  -- Step 2: Introduce abbreviations.
+  -- p(s) = ∂L/∂q̇ at (q(s), q̇(s)) — the conjugate momentum
+  -- v(s) = q̇(s) — the velocity
+  set p : ℝ → ℝ := fun s => deriv (L.toFun (q s)) (deriv q s)
+  set v : ℝ → ℝ := deriv q
+  set dp : ℝ := deriv p t
+  set a : ℝ := deriv v t
+  -- Step 3: Apply the algebraic core.
+  -- The cancellation dE/dt = (ṗ − ∂L/∂q)·q̇ = 0 is fully proven in
+  -- `energy_deriv_zero_of_components`. The Euler-Lagrange equation `hEL t`
+  -- provides ṗ = ∂L/∂q. The three sorry'd hypotheses are regularity:
+  exact energy_deriv_zero_of_components p v q L t dp a
+    (sorry  -- SORRY: HasDerivAt p dp t (momentum differentiable along trajectory)
+            -- Requires: L is C² in both arguments, q is C²
+            -- DIFFICULTY: Medium — chain rule for s ↦ deriv (L.toFun (q s)) (deriv q s)
+    )
+    (sorry  -- SORRY: HasDerivAt v a t (velocity differentiable, i.e., q is C²)
+            -- Requires: q is twice differentiable
+            -- DIFFICULTY: Easy — would follow from adding ContDiff ℝ 2 q hypothesis
+    )
+    (sorry  -- SORRY: Chain rule for d/dt[L(q(s), v(s))]
+            --   = (∂L/∂q)·q̇(t) + (∂L/∂q̇)·q̈(t)
+            -- Requires: L differentiable in both args, chain rule for compositions
+            -- DIFFICULTY: Medium — needs HasFDerivAt for L as a 2-variable function
+    )
+    (hEL t) -- Euler-Lagrange equation: ṗ(t) = (∂L/∂q)(q(t), q̇(t)) ✓
 
 end PhysProof

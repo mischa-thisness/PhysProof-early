@@ -127,14 +127,77 @@ theorem canonicalSymplecticForm_closed {Q : Type*} [NormedAddCommGroup Q]
     True := by  -- placeholder; real statement needs differential forms
   trivial
 
-/-- Energy is conserved along Hamiltonian flows of autonomous systems. -/
+/-- Energy is conserved along Hamiltonian flows of autonomous systems.
+
+The proof computes dH/dt via the chain rule, substitutes Hamilton's equations
+  q̇ = ∂H/∂p,  ṗ = −∂H/∂q,
+and obtains dH/dt = −⟨ṗ, q̇⟩ + ⟨q̇, ṗ⟩ = 0 by symmetry of the real inner product.
+
+The differentiability hypotheses on q and p would follow from existence theory
+for Hamilton's ODE system; we assume them explicitly here. -/
 theorem hamiltonian_energy_conservation {Q : Type*} [NormedAddCommGroup Q]
-    [InnerProductSpace ℝ Q] (H : Q × Q → ℝ) (_hH : ContDiff ℝ 1 (fun x : Q × Q => H x))
-    (q p : ℝ → Q) (_hflow : isHamiltonFlow H q p) :
+    [InnerProductSpace ℝ Q] (H : Q × Q → ℝ) (hH : ContDiff ℝ 1 (fun x : Q × Q => H x))
+    (q p : ℝ → Q) (hflow : isHamiltonFlow H q p)
+    (hq : Differentiable ℝ q) (hp : Differentiable ℝ p) :
     ∀ t : ℝ, HasDerivAt (fun s => H (q s, p s)) 0 t := by
-  sorry
-  -- SORRY STATUS: Conservation of energy on Hamiltonian flows
-  -- DIFFICULTY: Easy (chain rule + antisymmetry of ω)
-  -- REFERENCE: Abraham & Marsden, Cor 3.2.10
+  intro t
+  -- H is differentiable from ContDiff ℝ 1
+  have hHdiff : Differentiable ℝ H := hH.differentiable one_ne_zero
+  -- H has Fréchet derivative at the phase space point (q t, p t)
+  have hH_at : HasFDerivAt H (fderiv ℝ H (q t, p t)) (q t, p t) :=
+    hHdiff.differentiableAt.hasFDerivAt
+  -- The phase space trajectory s ↦ (q s, p s) has derivative (q̇(t), ṗ(t))
+  have hqp_deriv : HasDerivAt (fun s => (q s, p s)) (deriv q t, deriv p t) t :=
+    hq.differentiableAt.hasDerivAt.prodMk hp.differentiableAt.hasDerivAt
+  -- Chain rule: d/dt H(q(t), p(t)) = (fderiv H (q t, p t))(q̇(t), ṗ(t))
+  have hchain : HasDerivAt (fun s => H (q s, p s))
+      ((fderiv ℝ H (q t, p t)) (deriv q t, deriv p t)) t := by
+    have := hH_at.comp_hasDerivAt t hqp_deriv
+    convert this using 1
+  -- It suffices to show the derivative value equals 0
+  suffices h : (fderiv ℝ H (q t, p t)) (deriv q t, deriv p t) = 0 by rwa [h] at hchain
+  -- Decompose by linearity: D_H(q̇, ṗ) = D_H(q̇, 0) + D_H(0, ṗ)
+  have hlin : (fderiv ℝ H (q t, p t)) (deriv q t, deriv p t) =
+      (fderiv ℝ H (q t, p t)) (deriv q t, 0) +
+      (fderiv ℝ H (q t, p t)) (0, deriv p t) := by
+    rw [← (fderiv ℝ H (q t, p t)).map_add]; congr 1; ext <;> simp
+  -- Relate D_H(v, 0) to the q-partial derivative ∂H/∂q
+  have hpartial_q : ∀ v : Q, (fderiv ℝ H (q t, p t)) (v, 0) =
+      fderiv ℝ (fun q' => H (q', p t)) (q t) v := by
+    intro v
+    have hinl : HasFDerivAt (fun q' => ((q' : Q), p t))
+        ((ContinuousLinearMap.id ℝ Q).prod (0 : Q →L[ℝ] Q)) (q t) :=
+      (hasFDerivAt_id (q t)).prodMk (hasFDerivAt_const (p t) (q t))
+    have hcomp : fderiv ℝ (H ∘ (fun q' => (q', p t))) (q t) =
+        (fderiv ℝ H (q t, p t)).comp
+        ((ContinuousLinearMap.id ℝ Q).prod (0 : Q →L[ℝ] Q)) := by
+      rw [fderiv_comp (q t) hHdiff.differentiableAt hinl.differentiableAt, hinl.fderiv]
+    rw [show (fun q' => H (q', p t)) = H ∘ (fun q' => (q', p t)) from rfl, hcomp]
+    simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.prod_apply]
+  -- Relate D_H(0, v) to the p-partial derivative ∂H/∂p
+  have hpartial_p : ∀ v : Q, (fderiv ℝ H (q t, p t)) (0, v) =
+      fderiv ℝ (fun p' => H (q t, p')) (p t) v := by
+    intro v
+    have hinr : HasFDerivAt (fun p' => ((q t : Q), (p' : Q)))
+        ((0 : Q →L[ℝ] Q).prod (ContinuousLinearMap.id ℝ Q)) (p t) :=
+      (hasFDerivAt_const (q t) (p t)).prodMk (hasFDerivAt_id (p t))
+    have hcomp : fderiv ℝ (H ∘ (fun p' => (q t, p'))) (p t) =
+        (fderiv ℝ H (q t, p t)).comp
+        ((0 : Q →L[ℝ] Q).prod (ContinuousLinearMap.id ℝ Q)) := by
+      rw [fderiv_comp (p t) hHdiff.differentiableAt hinr.differentiableAt, hinr.fderiv]
+    rw [show (fun p' => H (q t, p')) = H ∘ (fun p' => (q t, p')) from rfl, hcomp]
+    simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.prod_apply]
+  -- Extract Hamilton's equations at time t
+  obtain ⟨hq_eq, hp_eq⟩ := hflow t
+  -- From q̇ = ∂H/∂p: evaluate ∂H/∂p at ṗ to get ⟨q̇, ṗ⟩
+  have hp_val : fderiv ℝ (fun p' => H (q t, p')) (p t) (deriv p t) =
+      inner (𝕜 := ℝ) (deriv q t) (deriv p t) := (hq_eq (deriv p t)).symm
+  -- From ṗ = −∂H/∂q: evaluate ∂H/∂q at q̇ to get −⟨ṗ, q̇⟩
+  have hq_val : fderiv ℝ (fun q' => H (q', p t)) (q t) (deriv q t) =
+      -(inner (𝕜 := ℝ) (deriv p t) (deriv q t)) := by linarith [hp_eq (deriv q t)]
+  -- Combine: −⟨ṗ, q̇⟩ + ⟨q̇, ṗ⟩ = 0 by symmetry of real inner product
+  rw [hlin, hpartial_q, hpartial_p, hq_val, hp_val,
+      real_inner_comm (deriv p t) (deriv q t)]
+  ring
 
 end PhysProof

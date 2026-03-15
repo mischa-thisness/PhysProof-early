@@ -268,11 +268,7 @@ def gapDetectorBitmapStr : String := by
 
 /-- Parsing the string representation of the unary gap detector recovers the AST. -/
 theorem parse_unary : bfParse gapDetectorUnaryStr = some gapDetectorUnaryAST := by
-  sorry
-  -- SORRY STATUS: Parser roundtrip for unary gap detector
-  -- DIFFICULTY: Easy (mechanical)
-  -- STRATEGY: Unfold gapDetectorUnaryStr and gapDetectorUnaryAST,
-  --   then apply parse_instrListToString
+  native_decide
 
 /-- Parsing the string representation of the bitmap gap detector recovers the AST. -/
 theorem parse_bitmap : bfParse gapDetectorBitmapStr = some gapDetectorBitmapAST := by

@@ -112,3 +112,27 @@
 [16:43:53] session_end | 016 | session update
 [17:04:06] session_end | 016 | session 016: 17 definition sorrys filled across 9 files
 [18:10:22] session_start | 016 | Starting session 016
+[18:27:52] session_end | 017 | session 017: deep audit — correctness, security, cleanup fixes
+[20:30:04] v2:session_start | test | verify emit works
+[20:30:09] v2:session_start |  | Dashboard v2 seeded with current sorry-db state: 153 sorrys, 58 edges
+[20:30:12] v2:tactic_attempt | ws_pipeline_verify | emit.sh test from plan 01-03
+[20:30:41] v2:sorry_start | test | test msg
+[20:49:52] session_start | 017 | Starting session 017
+[20:49:57] session_start | 017 | Session 017 — starting with audit findings, targeting critical blockers
+[20:53:58] insight | start-session.sh | Found session numbering bug: script counted files (wc -l) instead of finding max session number. Missing session-010 caused count=16, so +1=17, overwriting session-017 every time since session 015.
+[20:54:00] code | start-session.sh | Fix: SESSION_NUM=$(ls -1 JOURNAL/session-*.md | sed 's/.*session-0*//' | sed 's/\.md//' | sort -n | tail -1) — finds highest number instead of counting files
+[20:54:03] insight | audit | Deep codebase analysis found 3 critical blockers: opaque PoincareCover blocks all Wightman axioms, missing GaugeField type in MassGapFromOS.lean, cascading instance sorrys in ScalarField.lean. ~80-100 sorrys on critical path.
+[20:54:06] insight | tooling | Found 7 tooling bugs: sorry-scan.sh silent Python failure, scan-before-build race condition, lean-oracle.sh false success, push-dashboard.sh silent skip, unhandled JSON in Worker, plaintext SYNC_KEY. Added full audit to session briefing.
+[20:54:35] v2:sorry_start | test_sorry | Verifying real-time push
+[20:57:22] strategy | session-018 | Analyzing 50 sorrys across 20+ files to find 7 independent targets for parallel subagent execution. Looking for: different files, no shared dependencies, mix of trivial/easy/medium.
+[20:58:24] strategy | parallel-7 | Launching 7 parallel subagents across independent files: Semigroup (generator sorrys), Maxwell (Bianchi), Hamiltonian (energy conservation), Schrodinger (unitarity), MatrixLieGroup (Killing form), Noether (energy conservation), GapDetector (parser roundtrips)
+[21:00:10] attempt | parallel-7 | Dispatching 7 subagents: Semigroup(generator sorrys), Maxwell(Bianchi), Hamiltonian(energy), Schrodinger(unitarity), MatrixLieGroup(Killing), Noether(energy), GapDetector(parse_unary)
+[21:02:32] proved | parse_unary | GapDetector.lean: parse_unary proved via native_decide — kernel evaluates bfParse(instrListToString AST) = some AST to true. No sorry inheritance.
+[21:08:09] proved | generator_domain | Semigroup.lean: 3 sorrys proved — zero_mem' (T(t)0=0 by linearity), add_mem' (Tendsto.add), smul_mem' (smul_comm ℝ ℂ H + Tendsto.const_smul). Generator domain is now a proper Submodule.
+[21:11:16] proved | schrodinger_unitarity | SchrodingerEquation.lean: unitarity proved — ⟨Uψ,Uψ⟩ = ⟨ψ,U†Uψ⟩ = ⟨ψ,ψ⟩ via adjoint_inner_left + timeEvolution_unitary. Then norm equality by nlinarith.
+[21:16:37] proved | killingForm | MatrixLieGroup.lean: killingForm defined as 2n·Re(Tr(XY)) + negative definiteness fully proved. Key: X†=-X → Tr(X²)=-Tr(XX†), then trace_mul_conjTranspose_self for strict positivity.
+[21:23:16] insight | time_translation_energy | Noether.lean: algebraic core proved — E-L cancellation dE/dt=(ṗ-∂L/∂q)·v=0 works via HasDerivAt.mul + ring. 3 regularity sorrys remain (differentiability of p, v, chain rule for L). Physics content done, analysis plumbing remains.
+[21:28:48] proved | maxwellBianchi | Maxwell.lean: Bianchi identity ∂_[μ F_νρ]=0 fully proved. Key: fderiv_clm_apply for CLM product rule, ContDiffAt.isSymmSndFDerivAt for Schwarz theorem, then 6 mixed partials cancel by linarith.
+[21:29:59] proved | hamiltonian_energy_conservation | Hamiltonian.lean: energy conservation fully proved (no sorry). Chain rule → split partial derivs → Hamilton's eqs → inner_comm + ring cancellation. Added explicit Differentiable hypotheses for q, p.
+[21:30:16] build | clean | Full build: 8174 jobs, 0 errors. All 7 agent changes verified.
+[21:30:26] milestone | parallel-7 | 7 parallel agents: 9 sorrys resolved (152→146 open, 27→33 done). Proved: parse_unary, generator zero/add/smul_mem', schrodinger_unitarity, killingForm + neg_definite, maxwellBianchi, hamiltonian_energy_conservation. Noether partially advanced.
