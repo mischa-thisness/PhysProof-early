@@ -18,9 +18,9 @@ Requirements for initial release. Fully separate Cloudflare Worker — own KV na
 
 - [x] **GRAPH-01**: D3 force-layout graph renders all sorry-db nodes (~55-100) with zoom, pan, and drag
 - [x] **GRAPH-02**: Nodes are color-coded by status: red (sorry), green (proved), amber (in-progress), dashed border (planned)
-- [ ] **GRAPH-03**: Nodes transition from hollow to filled when sorry resolves, with smooth animation
-- [ ] **GRAPH-04**: Resolution triggers ripple animation propagating along outgoing edges to dependent nodes
-- [ ] **GRAPH-05**: Click any node to open detail sidebar showing sorry metadata, strategy, difficulty, Lean4 source snippet
+- [x] **GRAPH-03**: Nodes transition from hollow to filled when sorry resolves, with smooth animation
+- [x] **GRAPH-04**: Resolution triggers ripple animation propagating along outgoing edges to dependent nodes
+- [x] **GRAPH-05**: Click any node to open detail sidebar showing sorry metadata, strategy, difficulty, Lean4 source snippet
 - [ ] **GRAPH-06**: Graph updates in real-time when WebSocket events arrive (node status changes, new nodes)
 - [ ] **GRAPH-07**: Proof tree view showing theorem -> lemma -> sorry hierarchy as a separate DAG visualization
 
@@ -103,9 +103,9 @@ Deferred to future iteration.
 | RT-04 | Phase 1 | Pending |
 | GRAPH-01 | Phase 2 | Complete |
 | GRAPH-02 | Phase 2 | Complete |
-| GRAPH-03 | Phase 2 | Pending |
-| GRAPH-04 | Phase 2 | Pending |
-| GRAPH-05 | Phase 2 | Pending |
+| GRAPH-03 | Phase 2 | Complete |
+| GRAPH-04 | Phase 2 | Complete |
+| GRAPH-05 | Phase 2 | Complete |
 | GRAPH-06 | Phase 2 | Pending |
 | GRAPH-07 | Phase 5 | Pending |
 | FEED-01 | Phase 4 | Pending |
@@ -141,4 +141,4 @@ Deferred to future iteration.
 
 ---
 *Requirements defined: 2026-03-14*
-*Last updated: 2026-03-14 after roadmap creation*
+*Last updated: 2026-03-15 after plan 02-02 completion*

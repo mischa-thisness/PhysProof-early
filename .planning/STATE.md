@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-03-15T04:05:46.000Z"
-last_activity: 2026-03-15 -- Plan 02-01 complete, D3 force-directed graph with phase clustering and interactions
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-03-15T04:16:45.000Z"
+last_activity: 2026-03-15 -- Plan 02-02 complete, sidebar + expand/collapse + animations
 progress:
   total_phases: 5
   completed_phases: 1
   total_plans: 6
-  completed_plans: 4
-  percent: 67
+  completed_plans: 5
+  percent: 83
 ---
 
 # Project State
@@ -26,29 +26,29 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 ## Current Position
 
 Phase: 2 of 5 (Dependency Graph)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: Executing
-Last activity: 2026-03-15 -- Plan 02-01 complete, D3 force-directed graph with phase clustering and interactions
+Last activity: 2026-03-15 -- Plan 02-02 complete, sidebar + expand/collapse + animations
 
-Progress: [######....] 67%
+Progress: [########..] 83%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 4.3 min
-- Total execution time: 0.28 hours
+- Total plans completed: 5
+- Average duration: 4.6 min
+- Total execution time: 0.38 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 - Infrastructure | 3/3 | 13 min | 4.3 min |
-| 2 - Dependency Graph | 1/3 | 4 min | 4 min |
+| 2 - Dependency Graph | 2/3 | 10 min | 5 min |
 
 **Recent Trend:**
-- Last 5 plans: 10 min, 3 min, 4 min
-- Trend: accelerating
+- Last 5 plans: 10 min, 3 min, 4 min, 6 min
+- Trend: steady
 
 *Updated after each plan completion*
 
@@ -73,6 +73,11 @@ Recent decisions affecting current work:
 - [02-01]: Phase clustering via forceX/forceY with 8 focal positions in circular arrangement
 - [02-01]: ClipPath-based fill percentage circles for proved/total ratio per file
 - [02-01]: Removed max-width: 960px from body for full-width graph rendering
+- [02-02]: Sidebar is pure HTML (position: fixed) outside SVG -- avoids zoom-transform issues
+- [02-02]: nodeElements/linkElements promoted to globals for rerenderNodes() access
+- [02-02]: Intra-cluster links (distance 15, strength 0.8) for tight declaration grouping
+- [02-02]: Ripple cascade uses reverse adjacency (target -> importers) matching edge semantics
+- [02-02]: Animation functions exposed globally for WebSocket integration and console testing
 
 ### Pending Todos
 
@@ -86,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T04:05:46Z
-Stopped at: Completed 02-01-PLAN.md
-Resume file: .planning/phases/02-dependency-graph/02-01-SUMMARY.md
+Last session: 2026-03-15T04:16:45Z
+Stopped at: Completed 02-02-PLAN.md
+Resume file: .planning/phases/02-dependency-graph/02-02-SUMMARY.md

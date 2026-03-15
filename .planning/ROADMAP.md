@@ -106,7 +106,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Infrastructure Foundation | 3/3 | Complete | 2026-03-15 |
-| 2. Dependency Graph | 1/3 | In Progress | - |
+| 2. Dependency Graph | 2/3 | In Progress | - |
 | 3. Visual Design + Layout | 0/2 | Not started | - |
 | 4. Live Intelligence Feed | 0/2 | Not started | - |
 | 5. Solver Control + Proof Showcase | 0/3 | Not started | - |
