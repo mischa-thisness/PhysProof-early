@@ -56,7 +56,7 @@ abbrev FiniteSpectrum := List Nat
 /-! ## 2. Boolean Gap Detector (`hasGap`) -/
 
 /-- Compute the minimum of a non-empty list of natural numbers via foldl. -/
-private def listMinNat (xs : List Nat) : Option Nat :=
+def listMinNat (xs : List Nat) : Option Nat :=
   match xs with
   | [] => none
   | x :: rest => some (rest.foldl Nat.min x)
