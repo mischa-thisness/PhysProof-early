@@ -25,7 +25,7 @@ PhysProof does all three. Even the `sorry`'d skeleton is a scientific contributi
 | Definitions & structures | 271 |
 | Theorems & lemmas | 133 |
 | Open sorrys | 139 (precisely typed) |
-| Development sessions | 15 |
+| Development sessions | 16 |
 | Build status | Clean (`lake build` succeeds) |
 | Lean version | 4.29.0-rc6 |
 | Mathlib | v4.29.0-rc6 |

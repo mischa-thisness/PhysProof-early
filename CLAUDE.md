@@ -697,7 +697,7 @@ See `JOURNAL/lessons-learned.md` for the full list. Key entries for quick refere
 - Session end: always `make end` (NOT just `/session-end` — that skips dashboard sync)
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-14T18:01:25-06:00 -->
+<!-- Last updated: 2026-03-14T18:27:42-06:00 -->
 
 ## Current Project State
 
@@ -729,11 +729,11 @@ Build completed successfully (8167 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       15 sessions
+       16 sessions
 
 ### Next Priority
 1. Target the Semigroup.lean `generator` inner sorrys (zero_mem', add_mem', smul_mem')
 2. Look at resolventSet_isOpen remaining sorrys in Spectrum.lean
 3. Fill `expMap` and `killingForm` in MatrixLieGroup.lean
-4. Explore FockSpace.lean `vacuum` definition
-5. Consider definition-level sorrys in WightmanAxioms.lean (`PoincareCover`, `wightmanFunction`, `hasClassicalLimit`)
+4. Sweep remaining trivial targets (maxwellAction, OS_timeSemigroup, global_section_iff_trivial)
+5. Consider FockSpace.lean `vacuum` definition
