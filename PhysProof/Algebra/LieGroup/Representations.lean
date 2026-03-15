@@ -173,16 +173,24 @@ def adjointAlgRep
 ### The fundamental (standard) representation
 -/
 
-/-- The fundamental representation of SU(n). -/
+/-- The action of SU(n) on ℂⁿ via matrix-vector multiplication,
+    bridging through WithLp for EuclideanSpace. -/
+private def suAction (n : ℕ) (A : SpecialUnitaryGroup n) :
+    EuclideanSpace ℂ (Fin n) →ₗ[ℂ] EuclideanSpace ℂ (Fin n) :=
+  ((WithLp.linearEquiv 2 ℂ (Fin n → ℂ)).symm.toLinearMap).comp
+    ((Matrix.toLin' A.val).comp (WithLp.linearEquiv 2 ℂ (Fin n → ℂ)).toLinearMap)
+
+@[simp] private theorem SpecialUnitaryGroup.one_val' (n : ℕ) :
+    (1 : SpecialUnitaryGroup n).val = 1 := rfl
+@[simp] private theorem SpecialUnitaryGroup.mul_val' (n : ℕ) (A B : SpecialUnitaryGroup n) :
+    (A * B).val = A.val * B.val := rfl
+
+/-- The fundamental representation of SU(n) on ℂⁿ. -/
 def fundamentalRepSU (n : ℕ) : LieGroupRep (SpecialUnitaryGroup n) (EuclideanSpace ℂ (Fin n)) where
   ρ := {
-    toFun := fun _A => {
-      toFun := fun _v => sorry  -- A.val *v v, but EuclideanSpace coercion issues
-      map_add' := by sorry
-      map_smul' := by sorry
-    }
-    map_one' := by sorry
-    map_mul' := by sorry
+    toFun := suAction n
+    map_one' := by ext v i; simp [suAction]
+    map_mul' := fun A B => by ext v; simp [suAction, Matrix.toLin'_apply, Matrix.mulVec_mulVec]
   }
 
 /-- The fundamental representation of SU(n) is irreducible. -/
@@ -190,16 +198,16 @@ theorem fundamentalRepSU_irreducible (n : ℕ) (_hn : 1 ≤ n) :
     (fundamentalRepSU n).IsIrreducible := by
   sorry
 
-/-- The anti-fundamental representation of SU(n). -/
+/-- The anti-fundamental representation of SU(n): acts by conjugate transpose. -/
 def antiFundamentalRepSU (n : ℕ) : LieGroupRep (SpecialUnitaryGroup n) (EuclideanSpace ℂ (Fin n)) where
   ρ := {
-    toFun := fun _A => {
-      toFun := fun _v => sorry  -- conjTranspose A.val *v v
-      map_add' := by sorry
-      map_smul' := by sorry
-    }
-    map_one' := by sorry
+    toFun := fun A =>
+      ((WithLp.linearEquiv 2 ℂ (Fin n → ℂ)).symm.toLinearMap).comp
+        ((Matrix.toLin' A.val.conjTranspose).comp
+          (WithLp.linearEquiv 2 ℂ (Fin n → ℂ)).toLinearMap)
+    map_one' := by ext v i; simp [Matrix.toLin'_apply, Matrix.conjTranspose_one]
     map_mul' := by sorry
+      -- conjTranspose reverses: (AB)† = B†A†, then mulVec_mulVec
   }
 
 /-!

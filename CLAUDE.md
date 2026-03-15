@@ -738,7 +738,7 @@ Build completed successfully (8181 jobs).
 4. Consider creating stub files for high-priority planned nodes (PVMBridge, PoincareGroup) to move them from FALLBACK_NODES into source
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-15T16:10:31-06:00 -->
+<!-- Last updated: 2026-03-15T17:10:08-06:00 -->
 
 ## Current Project State
 
@@ -750,9 +750,9 @@ warning: PhysProof/Targets/MassGapFromOS.lean:175:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 196
-- Done: 51
-- Ready: 196
+- Open: 192
+- Done: 55
+- Ready: 192
 - Blocked: 0
 - Stuck: 0
 
@@ -770,9 +770,7 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       21 sessions
+       23 sessions
 
 ### Next Priority
-1. Unify PoincareGroup type names with WightmanAxioms
-2. Start filling sorrys in PVMBridge.lean (critical path bottleneck)
-3. Fill SchwartzSpace.lean sorrys (easiest -- Mathlib wrappers)
+(check latest journal)

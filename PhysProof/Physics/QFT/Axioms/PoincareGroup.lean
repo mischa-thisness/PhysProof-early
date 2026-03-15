@@ -69,7 +69,7 @@ def RestrictedLorentzGroup : Type :=
 /-- The action of the restricted Lorentz group on Minkowski space
     by matrix multiplication: Λ · x = Λx. -/
 def lorentzAction (Λ : RestrictedLorentzGroup) (x : MinkowskiSpace) : MinkowskiSpace :=
-  fun i => ∑ j, Λ.val i j * x j
+  Λ.val.mulVec x
 
 /-- The restricted Lorentz group has a group structure
     (matrix multiplication). -/
@@ -115,35 +115,52 @@ instance : Group RestrictedLorentzGroup where
   -- These require Cauchy-Schwarz on Minkowski metric — genuinely hard.
   -- REFERENCE: Hall, Lie Groups, Ch. 1
 
+@[simp] theorem RestrictedLorentzGroup.mul_val (a b : RestrictedLorentzGroup) :
+    (a * b).val = a.val * b.val := rfl
+@[simp] theorem RestrictedLorentzGroup.one_val :
+    (1 : RestrictedLorentzGroup).val = 1 := rfl
+@[simp] theorem RestrictedLorentzGroup.inv_val (a : RestrictedLorentzGroup) :
+    (a⁻¹).val = a.val⁻¹ := rfl
+
 /-- The restricted Lorentz group acts on Minkowski space. -/
 instance : MulAction RestrictedLorentzGroup MinkowskiSpace where
   smul := lorentzAction
-  one_smul := by sorry
-  mul_smul := by sorry
-  -- SORRY STATUS: MulAction proofs
-  -- DIFFICULTY: Easy (matrix-vector product identities)
-  -- STRATEGY: Unfold lorentzAction, use Finset.sum lemmas
+  one_smul := fun x => by
+    show lorentzAction 1 x = x
+    exact one_mulVec x
+  mul_smul := fun a b x => by
+    show lorentzAction (a * b) x = lorentzAction a (lorentzAction b x)
+    exact (mulVec_mulVec x a.val b.val).symm
 
-/-- The Poincare group as a proper semidirect product ℝ⁴ ⋊ SO⁺(1,3).
-
-    The group law is (a, Λ) · (b, Λ') = (a + Λ·b, Λ·Λ').
-
-    We define this directly as a product type with a custom group structure,
-    rather than using Mathlib's `SemidirectProduct`, to avoid needing
-    intermediate `DistribMulAction` instances on the sorry'd Group. -/
+/-- The Poincare group as a proper semidirect product ℝ⁴ ⋊ SO⁺(1,3). -/
 def PoincareGroup : Type := MinkowskiSpace × RestrictedLorentzGroup
 
 instance : Group PoincareGroup where
   mul := fun ⟨a, Λ₁⟩ ⟨b, Λ₂⟩ => ⟨a + lorentzAction Λ₁ b, Λ₁ * Λ₂⟩
-  mul_assoc := by sorry
+  mul_assoc := fun ⟨a, Λ₁⟩ ⟨b, Λ₂⟩ ⟨c, Λ₃⟩ => by
+    show (⟨a + lorentzAction Λ₁ b + lorentzAction (Λ₁ * Λ₂) c, Λ₁ * Λ₂ * Λ₃⟩ : PoincareGroup) =
+         ⟨a + lorentzAction Λ₁ (b + lorentzAction Λ₂ c), Λ₁ * (Λ₂ * Λ₃)⟩
+    congr 1
+    · simp only [lorentzAction, RestrictedLorentzGroup.mul_val, mulVec_add,
+                  ← mulVec_mulVec, add_assoc]
+    · exact mul_assoc Λ₁ Λ₂ Λ₃
   one := ⟨0, 1⟩
-  one_mul := by sorry
-  mul_one := by sorry
+  one_mul := fun ⟨a, Λ⟩ => by
+    show (⟨0 + lorentzAction 1 a, 1 * Λ⟩ : PoincareGroup) = ⟨a, Λ⟩
+    congr 1
+    · simp [lorentzAction, RestrictedLorentzGroup.one_val, one_mulVec]
+    · exact one_mul Λ
+  mul_one := fun ⟨a, Λ⟩ => by
+    show (⟨a + lorentzAction Λ 0, Λ * 1⟩ : PoincareGroup) = ⟨a, Λ⟩
+    congr 1
+    · simp [lorentzAction, mulVec_zero]
+    · exact mul_one Λ
   inv := fun ⟨a, Λ⟩ => ⟨-lorentzAction Λ⁻¹ a, Λ⁻¹⟩
-  inv_mul_cancel := by sorry
-  -- SORRY STATUS: Semidirect product group laws
-  -- DIFFICULTY: Medium (arithmetic on Pi types + lorentzAction unfolding)
-  -- All 4 proofs follow from RestrictedLorentzGroup Group + MulAction instances
+  inv_mul_cancel := fun ⟨a, Λ⟩ => by
+    show (⟨-lorentzAction Λ⁻¹ a + lorentzAction Λ⁻¹ a, Λ⁻¹ * Λ⟩ : PoincareGroup) = ⟨0, 1⟩
+    congr 1
+    · simp
+    · exact inv_mul_cancel Λ
 
 /-- SL(2,ℂ): the special linear group of 2×2 complex matrices with determinant 1.
     This is the universal (double) cover of SO⁺(1,3).
@@ -167,15 +184,34 @@ def PoincareCover : Type :=
 instance : Group PoincareCover where
   mul := fun ⟨a, A⟩ ⟨b, B⟩ =>
     ⟨a + lorentzAction (sl2c_to_lorentz A) b, A * B⟩
-  mul_assoc := by sorry
+  mul_assoc := fun ⟨a, A⟩ ⟨b, B⟩ ⟨c, C⟩ => by
+    show (⟨a + lorentzAction (sl2c_to_lorentz A) b +
+           lorentzAction (sl2c_to_lorentz (A * B)) c, A * B * C⟩ : PoincareCover) =
+         ⟨a + lorentzAction (sl2c_to_lorentz A) (b + lorentzAction (sl2c_to_lorentz B) c),
+          A * (B * C)⟩
+    congr 1
+    · simp only [lorentzAction, map_mul, RestrictedLorentzGroup.mul_val,
+                  mulVec_add, ← mulVec_mulVec, add_assoc]
+    · exact mul_assoc A B C
   one := ⟨0, 1⟩
-  one_mul := by sorry
-  mul_one := by sorry
+  one_mul := fun ⟨a, A⟩ => by
+    show (⟨0 + lorentzAction (sl2c_to_lorentz 1) a, 1 * A⟩ : PoincareCover) = ⟨a, A⟩
+    congr 1
+    · simp [lorentzAction, map_one, RestrictedLorentzGroup.one_val, one_mulVec]
+    · exact one_mul A
+  mul_one := fun ⟨a, A⟩ => by
+    show (⟨a + lorentzAction (sl2c_to_lorentz A) 0, A * 1⟩ : PoincareCover) = ⟨a, A⟩
+    congr 1
+    · simp [lorentzAction, mulVec_zero]
+    · exact mul_one A
   inv := fun ⟨a, A⟩ =>
     ⟨-lorentzAction (sl2c_to_lorentz A⁻¹) a, A⁻¹⟩
-  inv_mul_cancel := by sorry
-  -- SORRY STATUS: Semidirect product group laws for Poincare cover
-  -- DIFFICULTY: Medium (same as PoincareGroup but via sl2c_to_lorentz homomorphism)
+  inv_mul_cancel := fun ⟨a, A⟩ => by
+    show (⟨-lorentzAction (sl2c_to_lorentz A⁻¹) a +
+           lorentzAction (sl2c_to_lorentz A⁻¹) a, A⁻¹ * A⟩ : PoincareCover) = ⟨0, 1⟩
+    congr 1
+    · simp
+    · exact inv_mul_cancel A
 
 /-- A strongly continuous unitary representation of the Poincare cover
     on a Hilbert space H. This is what Wightman axiom W2 requires. -/

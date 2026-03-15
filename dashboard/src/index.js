@@ -695,6 +695,12 @@ function relTime(iso) {
   return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 }
 function esc(s) { return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function renderInline(s) {
+  var h = esc(s);
+  h = h.replace(/\\[([^\\]]+)\\]\\((https?:\\/\\/[^)]+)\\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">$1</a>');
+  h = h.replace(/\\*\\*([^*]+)\\*\\*/g, '<strong>$1</strong>');
+  return h;
+}
 
 function toggleJournal(sid) {
   var el = document.getElementById('je-' + sid);
@@ -1024,7 +1030,7 @@ function renderHeader() {
     + '<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha" target="_blank" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;letter-spacing:0.5px;margin-top:2px;display:inline-flex;align-items:center;gap:3px;color:#999"><svg width=10 height=10 viewBox="0 0 16 16" style="vertical-align:middle"><circle cx=8 cy=8 r=7 fill=none stroke=currentColor stroke-width=2></circle></svg>sr.ht</a>'
     + '</div>'
     + '<div>'
-    + '<h1 style="display:flex;align-items:flex-start;gap:2px">PhysProof<span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span></h1>'
+    + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(\\u0027PhysProof.lean\\u0027);return false" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span></h1>'
     + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="document.getElementById(\\u0027wheeler-essay-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:#666">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive \\u201cit from bit\\u201d</div>'
     + '<div id="stats-inline"></div>'
     + '</div>'
@@ -1900,17 +1906,17 @@ function renderDetail() {
 
         // Description
         if (s.description) {
-          html += '<div style="font-size:9px;color:var(--text2);line-height:1.5;margin-top:2px">'+esc(s.description)+'</div>';
+          html += '<div style="font-size:9px;color:var(--text2);line-height:1.5;margin-top:2px">'+renderInline(s.description)+'</div>';
         }
 
         // Strategy
         if (s.strategy) {
-          html += '<div style="font-size:9px;color:#22DD77;line-height:1.4;margin-top:4px"><span style="font-weight:600;color:#22DD77aa">Strategy:</span> '+esc(s.strategy)+'</div>';
+          html += '<div style="font-size:9px;color:#22DD77;line-height:1.4;margin-top:4px"><span style="font-weight:600;color:#22DD77aa">Strategy:</span> '+renderInline(s.strategy)+'</div>';
         }
 
         // Reference
         if (s.reference) {
-          html += '<div style="font-size:9px;color:var(--amber);line-height:1.4;margin-top:2px"><span style="font-weight:600;color:#BA7517aa">Ref:</span> '+esc(s.reference)+'</div>';
+          html += '<div style="font-size:9px;color:var(--amber);line-height:1.4;margin-top:2px"><span style="font-weight:600;color:#BA7517aa">Ref:</span> '+renderInline(s.reference)+'</div>';
         }
 
         // Estimated lines
@@ -2208,7 +2214,7 @@ window.addEventListener('popstate', function(e) {
 
 async function fetchData() {
   try {
-    var resp = await fetch('/api/state');
+    var resp = await fetch('/api/state?include=sessions,events');
     appData = await resp.json();
 
     // Build NODES from API @dashboard data + fallbacks + layout
