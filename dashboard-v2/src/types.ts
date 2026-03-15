@@ -1,0 +1,91 @@
+import type { WebSocketRoom } from './durable-objects/websocket-room';
+
+/**
+ * Worker environment bindings.
+ *
+ * PHYSPROOF_GSD: KV namespace for sorry-db state, events, and solver queue.
+ * WEBSOCKET_ROOM: Durable Object namespace for WebSocket broadcast room.
+ * SYNC_KEY: API token for authenticated write endpoints (set via wrangler secret).
+ */
+export interface Env {
+  PHYSPROOF_GSD: KVNamespace;
+  WEBSOCKET_ROOM: DurableObjectNamespace<WebSocketRoom>;
+  SYNC_KEY: string;
+}
+
+/**
+ * Full event taxonomy for the PhysProof dashboard.
+ *
+ * Core proof events: sorry_start, tactic_attempt, tactic_fail, sorry_resolved, insight
+ * Session lifecycle: session_start, session_end, session_narrative, build_start, build_complete
+ * Solver control: queue_updated, target_assigned, priority_changed
+ */
+export type EventType =
+  // Core proof events
+  | 'sorry_start'
+  | 'tactic_attempt'
+  | 'tactic_fail'
+  | 'sorry_resolved'
+  | 'insight'
+  // Session lifecycle
+  | 'session_start'
+  | 'session_end'
+  | 'session_narrative'
+  | 'build_start'
+  | 'build_complete'
+  // Solver control
+  | 'queue_updated'
+  | 'target_assigned'
+  | 'priority_changed';
+
+/**
+ * A dashboard event emitted by Claude sessions or the sorry scanner.
+ */
+export interface DashboardEvent {
+  type: EventType;
+  target?: string;
+  message: string;
+  timestamp: string;
+  received_at?: string;
+  git_hash?: string;
+  branch?: string;
+  session_id?: string;
+  metadata?: Record<string, unknown>;
+}
+
+/**
+ * A single sorry entry in the sorry-db.
+ */
+export interface SorryEntry {
+  name: string;
+  file: string;
+  line: number;
+  kind: string;
+  sorry_count: number;
+  description?: string;
+  strategy?: string;
+  difficulty?: string;
+  status: string;
+}
+
+/**
+ * A dependency edge between two Lean modules.
+ */
+export interface Edge {
+  source: string;
+  target: string;
+}
+
+/**
+ * The full sorry-db state blob stored in KV under the "state" key.
+ */
+export interface SorryDBState {
+  sorry_db: {
+    stats: {
+      open: number;
+      done: number;
+    };
+    sorrys: SorryEntry[];
+    edges: Edge[];
+  };
+}

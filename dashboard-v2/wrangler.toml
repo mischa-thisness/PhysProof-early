@@ -1,0 +1,21 @@
+name = "physproof-v2"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+account_id = "0e9177e2217d7e43ef702b28ef906314"
+workers_dev = false
+
+[[routes]]
+pattern = "gsd.physproof.thisness.us"
+custom_domain = true
+
+[[kv_namespaces]]
+binding = "PHYSPROOF_GSD"
+id = "TBD_AFTER_CREATE"
+
+[[durable_objects.bindings]]
+name = "WEBSOCKET_ROOM"
+class_name = "WebSocketRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["WebSocketRoom"]
