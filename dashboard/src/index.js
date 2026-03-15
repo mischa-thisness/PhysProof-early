@@ -2713,11 +2713,20 @@ async function fetchData() {
       mergeApiData(appData.state.sorry_db.sorrys);
     }
 
-    // Preserve scroll position across data refreshes
+    // Preserve scroll position and open journal entries across data refreshes
     var scrollY = window.scrollY;
+    var openEntries = {};
+    document.querySelectorAll('.journal-entry.open').forEach(function(el) {
+      openEntries[el.id] = true;
+    });
     renderHeader();
     renderStats();
     renderCurrentView();
+    // Restore open journal entries
+    Object.keys(openEntries).forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    });
     window.scrollTo(0, scrollY);
   } catch (err) {
     document.getElementById('content').innerHTML =
