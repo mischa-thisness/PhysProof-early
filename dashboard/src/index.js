@@ -354,8 +354,8 @@ body {
   animation: rainbow-border 4s linear infinite;
 }
 .alffa-video-popup.visible { display: block; }
-#alffa-video-content { width: 100%; height: 100%; }
-#alffa-video-content iframe { width: 100%; height: 100%; border: none; }
+#alffa-video-content, #wheeler-video-content { width: 100%; height: 100%; }
+#alffa-video-content iframe, #wheeler-video-content iframe { width: 100%; height: 100%; border: none; }
 .alffa-video-close {
   position: absolute; top: 6px; right: 6px; z-index: 1001;
   width: 26px; height: 26px; border-radius: 50%;
@@ -576,6 +576,7 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 </div>
 
 <div class="alffa-video-popup" id="alffa-video-popup"><button class="alffa-video-close" id="alffa-video-close">&times;</button><div id="alffa-video-content"></div></div>
+<div class="alffa-video-popup" id="wheeler-video-popup"><button class="alffa-video-close" id="wheeler-video-close">&times;</button><div id="wheeler-video-content"></div></div>
 
 <div id="journal-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content">
@@ -673,7 +674,7 @@ var alffaVideoPinned = false;
 var alffaHoverTimer = null;
 var selectedNode = null;
 var FOOTER_QUOTE = '<div style="text-align:justify;padding:24px 0 12px;font-size:10px;color:#555;font-style:italic;line-height:1.7">&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<br>&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" style="color:#666;text-decoration:none;border-bottom:1px solid #444">Christopher Strachey</a></div>';
-var WHEELER_QUOTE = '<div style="text-align:center;padding:32px 0 16px;font-size:11px;color:#555;font-style:italic">&ldquo;If you haven\\u2019t found something strange during the day, it hasn\\u2019t been much of a day.&rdquo;<br><span style="font-style:normal;color:#444">&mdash; John Archibald Wheeler</span></div>';
+var WHEELER_QUOTE = '<div class="wheeler-quote-wrap" style="text-align:center;padding:32px 0 16px;font-size:11px;color:#555;font-style:italic;cursor:pointer">&ldquo;If you haven\\u2019t found something strange during the day, it hasn\\u2019t been much of a day.&rdquo;<br><span style="font-style:normal;color:#444">&mdash; John Archibald Wheeler</span></div>';
 var claudeMdLoaded = false;
 
 var VIEW_TITLES = {
@@ -1561,7 +1562,7 @@ function renderHeader() {
       bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
       isRecent = (Date.now() - new Date(latestTime).getTime()) < 600000;
       syncHtml = 'Last activity ' + relTime(latestTime) + ' | build: ' + esc(buildStatus)
-        + ' | <a href=https://git.sr.ht/~thisness-us/PhysProof-alpha target=_blank class=srht-link><svg width=10 height=10 viewBox="0 0 16 16" style="vertical-align:middle;margin-right:3px"><circle cx=8 cy=8 r=7 fill=none stroke=currentColor stroke-width=2></circle></svg>sr.ht</a>';
+;
     } else {
       syncHtml = '&#9675; no sync yet';
     }
@@ -1590,6 +1591,7 @@ function renderHeader() {
     + '<p>\u2022 It represents the <strong>constructive gap</strong> \u2014 the space between what type theory can currently formalize (classical gauge fields, categorical quantum mechanics) and what remains unconstructed (non-perturbative QFT, renormalization, confinement). The project lives in this gap, working to narrow it</p>'
     + '</div></div>'
     + '<a href="#" onclick="document.getElementById(\\u0027claude-md-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF) border-box;letter-spacing:0.5px;margin-top:-20px;position:relative;z-index:1;display:inline-block"><span style="background:linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">CLAUDE.md</span></a>'
+    + '<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha" target="_blank" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;letter-spacing:0.5px;margin-top:2px;display:inline-flex;align-items:center;gap:3px;color:#999"><svg width=10 height=10 viewBox="0 0 16 16" style="vertical-align:middle"><circle cx=8 cy=8 r=7 fill=none stroke=currentColor stroke-width=2></circle></svg>sr.ht</a>'
     + '</div>'
     + '<div>'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px">PhysProof<span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span></h1>'
@@ -1598,7 +1600,6 @@ function renderHeader() {
     + '</div>'
     + '</div>'
     + '<div style="display:flex;align-items:center;gap:12px">'
-    + '<div class="pp-sync">' + syncHtml + '</div>'
     + '<div style="display:flex;gap:6px">' + navHtml + '</div>'
     + '</div>'
     + '</div>';
@@ -1727,6 +1728,50 @@ function renderHeader() {
     alffaClose.addEventListener('click', function(e) {
       e.stopPropagation();
       hideAlffaVideo();
+    });
+  }
+
+  // Wheeler quote video: click to toggle
+  var wheelerPopup = document.getElementById('wheeler-video-popup');
+  var wheelerContent = document.getElementById('wheeler-video-content');
+  var wheelerClose = document.getElementById('wheeler-video-close');
+  var wheelerVideoVisible = false;
+
+  function showWheelerVideo(quoteEl) {
+    var rect = quoteEl.getBoundingClientRect();
+    var popW = 533, popH = 400;
+    var left = Math.max(8, rect.left + (rect.width - popW) / 2);
+    var top = rect.top - popH - 12;
+    if (top < 8) top = rect.bottom + 12;
+    if (left + popW > window.innerWidth - 8) left = window.innerWidth - popW - 8;
+    wheelerPopup.style.left = left + 'px';
+    wheelerPopup.style.top = top + 'px';
+    wheelerPopup.classList.add('visible');
+    wheelerVideoVisible = true;
+    requestAnimationFrame(function() {
+      wheelerContent.innerHTML = '<iframe src="https://www.youtube.com/embed/ITH8jip-3VA?autoplay=1&mute=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+    });
+  }
+
+  function hideWheelerVideo() {
+    wheelerVideoVisible = false;
+    wheelerPopup.classList.remove('visible');
+    wheelerContent.innerHTML = '';
+  }
+
+  document.addEventListener('click', function(e) {
+    var quoteEl = e.target.closest('.wheeler-quote-wrap');
+    if (quoteEl) {
+      if (wheelerVideoVisible) { hideWheelerVideo(); }
+      else { showWheelerVideo(quoteEl); }
+      return;
+    }
+  });
+
+  if (wheelerClose) {
+    wheelerClose.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hideWheelerVideo();
     });
   }
 }
@@ -1867,10 +1912,18 @@ function renderStats() {
   html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--purple)">' + velocity + '</div><div class="pp-stat-label">proofs / session</div></div>';
   html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
 
-  // 4. Current session activity
-  if (currentActivity) {
+  // 4. Last activity + build status
+  var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
+  var activityTime = appData.lastActivity;
+  var latestTime = syncTime;
+  if (activityTime && (!syncTime || new Date(activityTime) > new Date(syncTime))) {
+    latestTime = activityTime;
+  }
+  var buildStatus = (appData.state && appData.state.build_status) || 'unknown';
+  if (latestTime) {
+    var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
     html += sep;
-    html += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">' + currentActivity + '</div></div>';
+    html += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">Last activity ' + relTime(latestTime) + ' | build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span></div></div>';
   }
 
   html += '</div>';
@@ -2261,7 +2314,7 @@ function renderGraph() {
       + ' stroke-width="'+nodeStrokeW+'"'
       + nodeDash +'/>';
 
-    // Status indicator: diamond for audit, spinner for active, circle for normal
+    // Status indicator: diamond for audit, spinner for active, glyph for normal
     var dotCx = px-nodeW/2+10, dotCy = py-6;
     if (isActive && !isAudit) {
       svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="12" class="node-spinner"'
@@ -2270,7 +2323,8 @@ function renderGraph() {
     } else if (isAudit) {
       svg += '<polygon points="'+dotCx+','+(dotCy-4)+' '+(dotCx+4)+','+dotCy+' '+dotCx+','+(dotCy+4)+' '+(dotCx-4)+','+dotCy+'" fill="'+sc+'"/>';
     } else {
-      svg += '<circle cx="'+dotCx+'" cy="'+dotCy+'" r="4" fill="'+sc+'"/>';
+      var statusIcon = STATUS_ICONS[n.status] || '\u25CF';
+      svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="10" fill="'+sc+'">'+statusIcon+'</text>';
     }
 
     svg += '<text x="'+(px-nodeW/2+19)+'" y="'+(py-3)+'" font-size="'+fontSize+'" fill="'+(isAudit ? '#D97706' : isPlanned ? '#888' : '#eee')+'"'
@@ -2335,7 +2389,7 @@ function renderDetail() {
 
   // Header
   html += '<div class="detail-header">';
-  html += '<span class="detail-dot" style="background:'+sc+'"></span>';
+  html += '<span style="color:'+sc+';font-size:13px;margin-right:4px">'+(STATUS_ICONS[n.status] || '\u25CF')+'</span>';
   html += '<a href="#" class="detail-name blueprint-link" data-file="PhysProof/'+esc(n.file || '')+'" style="flex:1;color:#eee;text-decoration:none;border-bottom:1px dashed var(--border)">'+esc(n.label)+'</a>';
   html += '<span class="detail-badge" style="background:'+PHASE_COLORS[n.phase]+'22;color:'+PHASE_COLORS[n.phase]+'">Phase '+n.phase+'</span>';
   html += '</div>';
@@ -2618,9 +2672,10 @@ function renderLegend() {
   if (!legendEl) return;
   var html = '<div class="legend">';
   Object.keys(STATUS_COLORS).forEach(function(s) {
-    html += '<div class="legend-item"><span class="legend-dot" style="background:'+STATUS_COLORS[s]+'"></span>'+s+'</div>';
+    var icon = STATUS_ICONS[s] || '\u25CF';
+    html += '<div class="legend-item"><span style="color:'+STATUS_COLORS[s]+';font-size:11px">' + icon + '</span>'+s+'</div>';
   });
-  html += '<div class="legend-item"><span class="legend-ms"></span>milestone</div>';
+  html += '<div class="legend-item"><span style="color:#993556;font-size:9px;letter-spacing:-2px">\u25A1\u25A1</span>milestone</div>';
   html += '<div class="legend-item" style="margin-left:8px;color:#999">\\u2605 = difficulty</div>';
   html += '<div class="legend-item" style="color:#999">N sorry = open proofs</div>';
   html += '<div class="legend-item" style="margin-left:8px"><span style="display:inline-block;width:18px;height:2.5px;background:#3B82F6;border-radius:1px;vertical-align:middle"></span> critical path</div>';

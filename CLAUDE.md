@@ -705,7 +705,7 @@ See `JOURNAL/lessons-learned.md` for the full list. Key entries for quick refere
 - Session end: always `make end` (NOT just `/session-end` — that skips dashboard sync)
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-14T18:27:42-06:00 -->
+<!-- Last updated: 2026-03-14T22:07:07-06:00 -->
 
 ## Current Project State
 
@@ -714,12 +714,12 @@ warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:159:8: declaration uses `sorry`
-Build completed successfully (8167 jobs).
+Build completed successfully (8174 jobs).
 
 ### Sorry Stats
-- Open: 139
-- Done: 27
-- Ready: 139
+- Open: 142
+- Done: 37
+- Ready: 142
 - Blocked: 0
 - Stuck: 0
 
@@ -737,11 +737,11 @@ Build completed successfully (8167 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       16 sessions
+       18 sessions
 
 ### Next Priority
-1. Target the Semigroup.lean `generator` inner sorrys (zero_mem', add_mem', smul_mem')
-2. Look at resolventSet_isOpen remaining sorrys in Spectrum.lean
-3. Fill `expMap` and `killingForm` in MatrixLieGroup.lean
-4. Sweep remaining trivial targets (maxwellAction, OS_timeSemigroup, global_section_iff_trivial)
-5. Consider FockSpace.lean `vacuum` definition
+1. Fill Semigroup.lean `domain_dense` (needs Bochner integral approximate identities)
+2. Close the last sorry in Spectrum.lean `spectrum_eq_union` (closed graph theorem gap)
+3. Attack SpectralMeasure.lean (7 sorrys, 50% complete)
+4. Consider StonesTheorem.lean (8 sorrys)
+5. Build actual FockSpace construction to unblock Phase 4
