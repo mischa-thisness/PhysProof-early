@@ -738,7 +738,7 @@ Build completed successfully (8181 jobs).
 4. Consider creating stub files for high-priority planned nodes (PVMBridge, PoincareGroup) to move them from FALLBACK_NODES into source
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-15T15:44:09-06:00 -->
+<!-- Last updated: 2026-03-15T16:10:31-06:00 -->
 
 ## Current Project State
 
@@ -750,9 +750,9 @@ warning: PhysProof/Targets/MassGapFromOS.lean:175:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 197
-- Done: 50
-- Ready: 197
+- Open: 196
+- Done: 51
+- Ready: 196
 - Blocked: 0
 - Stuck: 0
 

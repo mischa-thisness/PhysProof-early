@@ -17,6 +17,7 @@ links:
 import PhysProof.Foundations.Convention
 import Mathlib.GroupTheory.SemidirectProduct
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
@@ -74,18 +75,44 @@ def lorentzAction (Λ : RestrictedLorentzGroup) (x : MinkowskiSpace) : Minkowski
     (matrix multiplication). -/
 instance : Group RestrictedLorentzGroup where
   mul := fun Λ₁ Λ₂ => ⟨Λ₁.val * Λ₂.val, by
-    exact ⟨by sorry, by sorry, by sorry⟩⟩
-  mul_assoc := by sorry
-  one := ⟨1, by exact ⟨by sorry, by sorry, by sorry⟩⟩
-  one_mul := by sorry
-  mul_one := by sorry
-  inv := fun Λ => ⟨Λ.val⁻¹, by exact ⟨by sorry, by sorry, by sorry⟩⟩
-  inv_mul_cancel := by sorry
-  -- SORRY STATUS: Group instance for RestrictedLorentzGroup
-  -- DIFFICULTY: Medium
-  -- STRATEGY: All properties follow from matrix multiplication properties
-  --   and the fact that det(ΛΛ') = det(Λ)det(Λ') = 1,
-  --   (ΛΛ')ᵀ η (ΛΛ') = Λ'ᵀ(Λᵀ η Λ)Λ' = Λ'ᵀ η Λ' = η.
+    obtain ⟨h₁m, h₁d, h₁o⟩ := Λ₁.prop
+    obtain ⟨h₂m, h₂d, h₂o⟩ := Λ₂.prop
+    refine ⟨?_, ?_, ?_⟩
+    · -- (Λ₁Λ₂)ᵀ η (Λ₁Λ₂) = Λ₂ᵀ(Λ₁ᵀ η Λ₁)Λ₂ = Λ₂ᵀ η Λ₂ = η
+      rw [transpose_mul]
+      have : Λ₂.val.transpose * Λ₁.val.transpose * minkowskiMetric * (Λ₁.val * Λ₂.val) =
+             Λ₂.val.transpose * (Λ₁.val.transpose * minkowskiMetric * Λ₁.val) * Λ₂.val := by
+        simp only [mul_assoc]
+      rw [this, h₁m, h₂m]
+    · rw [det_mul, h₁d, h₂d, one_mul]
+    · -- (Λ₁Λ₂)₀₀ > 0: orthochronous product (requires Cauchy-Schwarz on Minkowski metric)
+      sorry⟩
+  mul_assoc := fun a b c => Subtype.ext (mul_assoc a.val b.val c.val)
+  one := ⟨1, by exact ⟨by simp, det_one, by simp [one_apply_eq]⟩⟩
+  one_mul := fun a => Subtype.ext (one_mul a.val)
+  mul_one := fun a => Subtype.ext (mul_one a.val)
+  inv := fun Λ => ⟨Λ.val⁻¹, by
+    obtain ⟨hm, hd, ho⟩ := Λ.prop
+    have hunit : IsUnit Λ.val.det := by rw [hd]; exact isUnit_one
+    have htunit : IsUnit Λ.val.transpose.det := by rw [det_transpose, hd]; exact isUnit_one
+    refine ⟨?_, ?_, ?_⟩
+    · -- Λ⁻¹ᵀ η Λ⁻¹ = η
+      rw [transpose_nonsing_inv]
+      have step : Λ.val.transpose⁻¹ * minkowskiMetric * Λ.val⁻¹ =
+                  Λ.val.transpose⁻¹ * (Λ.val.transpose * minkowskiMetric * Λ.val) * Λ.val⁻¹ := by
+        rw [hm]
+      rw [step]
+      have assoc : Λ.val.transpose⁻¹ * (Λ.val.transpose * minkowskiMetric * Λ.val) * Λ.val⁻¹ =
+                   (Λ.val.transpose⁻¹ * Λ.val.transpose) * minkowskiMetric *
+                   (Λ.val * Λ.val⁻¹) := by simp only [mul_assoc]
+      rw [assoc, nonsing_inv_mul _ htunit, mul_nonsing_inv _ hunit, one_mul, mul_one]
+    · rw [det_nonsing_inv, hd, Ring.inverse_one]
+    · -- (Λ⁻¹)₀₀ > 0
+      sorry⟩
+  inv_mul_cancel := fun a => Subtype.ext
+    (nonsing_inv_mul a.val (by rw [a.prop.2.1]; exact isUnit_one))
+  -- SORRY STATUS: 2 sorrys remain (orthochronous conditions)
+  -- These require Cauchy-Schwarz on Minkowski metric — genuinely hard.
   -- REFERENCE: Hall, Lie Groups, Ch. 1
 
 /-- The restricted Lorentz group acts on Minkowski space. -/
@@ -93,6 +120,9 @@ instance : MulAction RestrictedLorentzGroup MinkowskiSpace where
   smul := lorentzAction
   one_smul := by sorry
   mul_smul := by sorry
+  -- SORRY STATUS: MulAction proofs
+  -- DIFFICULTY: Easy (matrix-vector product identities)
+  -- STRATEGY: Unfold lorentzAction, use Finset.sum lemmas
 
 /-- The Poincare group as a proper semidirect product ℝ⁴ ⋊ SO⁺(1,3).
 
@@ -111,30 +141,14 @@ instance : Group PoincareGroup where
   mul_one := by sorry
   inv := fun ⟨a, Λ⟩ => ⟨-lorentzAction Λ⁻¹ a, Λ⁻¹⟩
   inv_mul_cancel := by sorry
-  -- SORRY STATUS: Group instance for Poincare group (semidirect product)
-  -- DIFFICULTY: Medium
-  -- STRATEGY: The group law (a,Λ)·(b,Λ') = (a+Λb, ΛΛ') defines a group.
-  --   Associativity: (a+Λ(b+Λ'c), Λ(Λ'Λ'')) = ((a+Λb)+ΛΛ'c, (ΛΛ')Λ'').
-  --   Identity: (0,I)·(b,Λ) = (0+Ib, IΛ) = (b,Λ).
-  --   Inverse: (-Λ⁻¹a, Λ⁻¹)·(a,Λ) = (-Λ⁻¹a+Λ⁻¹a, Λ⁻¹Λ) = (0,I).
-  -- REFERENCE: Hall, Lie Groups, Ch. 1
+  -- SORRY STATUS: Semidirect product group laws
+  -- DIFFICULTY: Medium (arithmetic on Pi types + lorentzAction unfolding)
+  -- All 4 proofs follow from RestrictedLorentzGroup Group + MulAction instances
 
 /-- SL(2,ℂ): the special linear group of 2×2 complex matrices with determinant 1.
-    This is the universal (double) cover of SO⁺(1,3). -/
-def SL2C : Type :=
-  { M : Matrix (Fin 2) (Fin 2) ℂ // M.det = 1 }
-
-instance : Group SL2C where
-  mul := fun A B => ⟨A.val * B.val, by sorry⟩
-  mul_assoc := by sorry
-  one := ⟨1, by sorry⟩
-  one_mul := by sorry
-  mul_one := by sorry
-  inv := fun A => ⟨A.val⁻¹, by sorry⟩
-  inv_mul_cancel := by sorry
-  -- SORRY STATUS: Group instance for SL(2,ℂ)
-  -- DIFFICULTY: Easy
-  -- STRATEGY: Standard matrix group properties.
+    This is the universal (double) cover of SO⁺(1,3).
+    Uses Mathlib's `SpecialLinearGroup` which provides the Group instance. -/
+abbrev SL2C : Type := Matrix.SpecialLinearGroup (Fin 2) ℂ
 
 /-- The covering map SL(2,ℂ) → SO⁺(1,3). -/
 def sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup := by
@@ -160,9 +174,8 @@ instance : Group PoincareCover where
   inv := fun ⟨a, A⟩ =>
     ⟨-lorentzAction (sl2c_to_lorentz A⁻¹) a, A⁻¹⟩
   inv_mul_cancel := by sorry
-  -- SORRY STATUS: Group instance for Poincare cover
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Follows from SL(2,ℂ) group structure and Lorentz action properties.
+  -- SORRY STATUS: Semidirect product group laws for Poincare cover
+  -- DIFFICULTY: Medium (same as PoincareGroup but via sl2c_to_lorentz homomorphism)
 
 /-- A strongly continuous unitary representation of the Poincare cover
     on a Hilbert space H. This is what Wightman axiom W2 requires. -/
