@@ -637,10 +637,336 @@ export const SPA_HTML = `<!DOCTYPE html>
       return { nodes: nodes, links: links };
     }
 
-    // ===== Expand/Collapse Placeholders (replaced by expandNode/collapseNode below) =====
+    // ===== Expand/Collapse =====
     window._expandedNodes = {};
-    var expandNode = function(fileNode) {};
-    var collapseNode = function(fileNodeId) {};
+
+    function createClipForNode(d) {
+      var r = nodeRadius(d);
+      var clipId = 'fill-' + _nextClipIndex;
+      var fillY = r - 2 * r * d.fillRatio;
+      var clip = graphDefs.append('clipPath').attr('id', clipId);
+      clip.append('rect')
+        .attr('x', -r)
+        .attr('y', fillY)
+        .attr('width', 2 * r)
+        .attr('height', 2 * r)
+        .attr('class', 'fill-rect');
+      d._clipIndex = _nextClipIndex;
+      _nextClipIndex++;
+    }
+
+    function rerenderNodes() {
+      if (!nodeGroup || !linkGroup || !graphSimulation) return;
+
+      // Re-join node data
+      nodeElements = nodeGroup.selectAll('.node')
+        .data(graphNodes, function(d) { return d.id; });
+
+      // Remove exiting nodes
+      nodeElements.exit().remove();
+
+      // Enter new nodes
+      var entered = nodeElements.enter().append('g')
+        .attr('class', function(d) {
+          var cls = d.isDeclarationNode ? 'node decl-node' : 'node';
+          if (d.status === 'in-progress') cls += ' node-in-progress';
+          return cls;
+        });
+
+      entered.append('circle')
+        .attr('class', 'outline-circle')
+        .attr('r', function(d) { return nodeRadius(d); })
+        .attr('fill', 'none')
+        .attr('stroke', function(d) { return statusColor(d); })
+        .attr('stroke-width', function(d) { return d.isDeclarationNode ? 1.5 : 2; })
+        .attr('stroke-dasharray', function(d) {
+          return d.status === 'planned' ? '4 3' : null;
+        });
+
+      entered.append('circle')
+        .attr('class', 'fill-circle')
+        .attr('r', function(d) { return nodeRadius(d); })
+        .attr('fill', function(d) { return statusColor(d); })
+        .attr('opacity', 0.7)
+        .attr('clip-path', function(d) { return 'url(#fill-' + d._clipIndex + ')'; });
+
+      entered.append('text')
+        .attr('dy', function(d) { return nodeRadius(d) + 14; })
+        .attr('text-anchor', 'middle')
+        .text(function(d) { return d.label; });
+
+      // Merge enter + update selections
+      nodeElements = entered.merge(nodeElements);
+
+      // Re-apply click handler
+      nodeElements.on('click', function(event, d) {
+        event.stopPropagation();
+        if (d.isDeclarationNode) {
+          showSidebar(d, 'declaration');
+        } else {
+          expandNode(d);
+          showSidebar(d, 'file');
+        }
+      });
+
+      // Re-apply double-click handler for collapse
+      nodeElements.on('dblclick', function(event, d) {
+        event.stopPropagation();
+        if (d.isDeclarationNode && d.parentFileId) {
+          collapseNode(d.parentFileId);
+        }
+      });
+
+      // Re-apply drag
+      nodeElements.call(d3.drag()
+        .on('start', function(event, d) {
+          if (!event.active) graphSimulation.alphaTarget(0.3).restart();
+          d.fx = d.x;
+          d.fy = d.y;
+        })
+        .on('drag', function(event, d) {
+          d.fx = event.x;
+          d.fy = event.y;
+        })
+        .on('end', function(event, d) {
+          if (!event.active) graphSimulation.alphaTarget(0);
+          d.fx = null;
+          d.fy = null;
+        }));
+
+      // Re-join link data
+      linkElements = linkGroup.selectAll('line')
+        .data(graphLinks, function(d) {
+          var srcId = typeof d.source === 'object' ? d.source.id : d.source;
+          var tgtId = typeof d.target === 'object' ? d.target.id : d.target;
+          return srcId + '->' + tgtId;
+        });
+
+      linkElements.exit().remove();
+
+      var enteredLinks = linkElements.enter().append('line')
+        .attr('stroke', '#bbb')
+        .attr('stroke-width', 1.5)
+        .attr('stroke-opacity', 0.6);
+
+      linkElements = enteredLinks.merge(linkElements);
+    }
+
+    function expandNode(fileNode) {
+      if (!fileNode || !fileNode.id) return;
+      if (window._expandedNodes[fileNode.id]) return; // already expanded
+
+      var entries = fileNode.sorrys || [];
+      if (entries.length === 0) return;
+
+      // Cap at 12 visible declaration nodes
+      var showEntries = entries;
+      var summaryNode = null;
+      if (entries.length > 12) {
+        showEntries = entries.slice(0, 11);
+        summaryNode = {
+          id: fileNode.id + '::_more',
+          parentFileId: fileNode.id,
+          isDeclarationNode: true,
+          isSummaryNode: true,
+          label: '+' + (entries.length - 11) + ' more',
+          fullName: fileNode.id + '::_more',
+          x: fileNode.x + (Math.random() - 0.5) * 20,
+          y: fileNode.y + (Math.random() - 0.5) * 20,
+          status: 'sorry',
+          sorry: {},
+          phase: fileNode.phase,
+          totalDeclarations: entries.length - 11,
+          sorryCount: 0,
+          provedCount: 0,
+          fillRatio: 0,
+          sorrys: entries.slice(11),
+          file: fileNode.file
+        };
+      }
+
+      // Create declaration nodes
+      var declNodes = [];
+      showEntries.forEach(function(sorry) {
+        var dn = {
+          id: fileNode.id + '::' + sorry.name,
+          parentFileId: fileNode.id,
+          isDeclarationNode: true,
+          label: sorry.name ? sorry.name.split('.').pop() : '(unnamed)',
+          fullName: sorry.name,
+          x: fileNode.x + (Math.random() - 0.5) * 20,
+          y: fileNode.y + (Math.random() - 0.5) * 20,
+          status: sorry.status === 'open' ? 'sorry' : 'proved',
+          sorry: sorry,
+          phase: fileNode.phase,
+          totalDeclarations: 1,
+          sorryCount: sorry.status === 'open' ? 1 : 0,
+          provedCount: sorry.status !== 'open' ? 1 : 0,
+          fillRatio: sorry.status !== 'open' ? 1 : 0,
+          sorrys: [sorry],
+          file: fileNode.file
+        };
+        declNodes.push(dn);
+      });
+      if (summaryNode) {
+        declNodes.push(summaryNode);
+      }
+
+      // Remove file node from the nodes array
+      var fileNodeIndex = graphNodes.indexOf(fileNode);
+      if (fileNodeIndex !== -1) {
+        graphNodes.splice(fileNodeIndex, 1);
+      }
+
+      // Remove clipPath for the file node
+      graphDefs.select('#fill-' + fileNode._clipIndex).remove();
+
+      // Hide edges connected to this file node
+      var hiddenEdges = [];
+      linkGroup.selectAll('line').each(function(d, i) {
+        var srcId = typeof d.source === 'object' ? d.source.id : d.source;
+        var tgtId = typeof d.target === 'object' ? d.target.id : d.target;
+        if (srcId === fileNode.id || tgtId === fileNode.id) {
+          d3.select(this).style('display', 'none');
+          hiddenEdges.push(d);
+        }
+      });
+
+      // Add declaration nodes
+      declNodes.forEach(function(dn) {
+        createClipForNode(dn);
+        graphNodes.push(dn);
+      });
+
+      // Create intra-cluster links for tight clustering
+      var clusterLinks = [];
+      for (var i = 0; i < declNodes.length; i++) {
+        for (var j = i + 1; j < declNodes.length; j++) {
+          var cl = { source: declNodes[i].id, target: declNodes[j].id, _isClusterLink: true };
+          clusterLinks.push(cl);
+          graphLinks.push(cl);
+        }
+      }
+
+      // Store expansion state
+      window._expandedNodes[fileNode.id] = {
+        originalNode: fileNode,
+        declNodes: declNodes,
+        hiddenEdges: hiddenEdges,
+        clusterLinks: clusterLinks
+      };
+
+      // Update global references
+      window._graphNodes = graphNodes;
+      window._graphLinks = graphLinks;
+
+      // Re-render and restart simulation
+      rerenderNodes();
+
+      // Update simulation with new nodes
+      graphSimulation.nodes(graphNodes);
+      graphSimulation.force('link', d3.forceLink(graphLinks)
+        .id(function(d) { return d.id; })
+        .distance(function(d) { return d._isClusterLink ? 15 : 80; })
+        .strength(function(d) { return d._isClusterLink ? 0.8 : 0.4; }));
+      graphSimulation.alpha(0.3).restart();
+    }
+
+    function collapseNode(fileNodeId) {
+      var state = window._expandedNodes[fileNodeId];
+      if (!state) return;
+
+      var declNodes = state.declNodes;
+      var originalNode = state.originalNode;
+
+      // Calculate centroid of declaration cluster
+      var cx = 0, cy = 0, count = 0;
+      declNodes.forEach(function(dn) {
+        if (dn.x != null && dn.y != null) {
+          cx += dn.x;
+          cy += dn.y;
+          count++;
+        }
+      });
+      if (count > 0) {
+        originalNode.x = cx / count;
+        originalNode.y = cy / count;
+      }
+
+      // Remove declaration nodes from graphNodes
+      graphNodes = graphNodes.filter(function(d) {
+        return d.parentFileId !== fileNodeId;
+      });
+
+      // Remove cluster links from graphLinks
+      graphLinks = graphLinks.filter(function(d) {
+        return !d._isClusterLink ||
+          !(declNodes.some(function(dn) {
+            var srcId = typeof d.source === 'object' ? d.source.id : d.source;
+            var tgtId = typeof d.target === 'object' ? d.target.id : d.target;
+            return srcId === dn.id || tgtId === dn.id;
+          }));
+      });
+
+      // Remove clipPaths for declaration nodes
+      declNodes.forEach(function(dn) {
+        graphDefs.select('#fill-' + dn._clipIndex).remove();
+      });
+
+      // Recalculate file node stats from sorrys (in case a sorry resolved while expanded)
+      var entries = originalNode.sorrys || [];
+      var openCount = 0, provedCount = 0, hasInProgress = false;
+      entries.forEach(function(e) {
+        if (e.status === 'open') openCount++;
+        else provedCount++;
+        if (e.status === 'in-progress') hasInProgress = true;
+      });
+      originalNode.sorryCount = openCount;
+      originalNode.provedCount = provedCount;
+      originalNode.totalDeclarations = entries.length;
+      originalNode.fillRatio = entries.length > 0 ? provedCount / entries.length : 0;
+      if (provedCount === entries.length) originalNode.status = 'proved';
+      else if (openCount === entries.length) originalNode.status = 'sorry';
+      else if (hasInProgress) originalNode.status = 'in-progress';
+      else originalNode.status = 'partial';
+
+      // Re-add original file node
+      createClipForNode(originalNode);
+      graphNodes.push(originalNode);
+
+      // Restore hidden edges
+      state.hiddenEdges.forEach(function(d) {
+        linkGroup.selectAll('line')
+          .filter(function(ld) { return ld === d; })
+          .style('display', null);
+      });
+
+      // Clean up expansion state
+      delete window._expandedNodes[fileNodeId];
+
+      // Update global references
+      window._graphNodes = graphNodes;
+      window._graphLinks = graphLinks;
+
+      // Re-render and restart simulation
+      rerenderNodes();
+
+      graphSimulation.nodes(graphNodes);
+      graphSimulation.force('link', d3.forceLink(graphLinks)
+        .id(function(d) { return d.id; })
+        .distance(function(d) { return d._isClusterLink ? 15 : 80; })
+        .strength(function(d) { return d._isClusterLink ? 0.8 : 0.4; }));
+      graphSimulation.alpha(0.2).restart();
+
+      // If sidebar was showing this file, hide it
+      if (window._sidebarNodeId === fileNodeId) {
+        hideSidebar();
+      }
+    }
+
+    // Expose globally for console testing
+    window._expandNode = expandNode;
+    window._collapseNode = collapseNode;
 
     // ===== Detail Sidebar =====
     window._sidebarNodeId = null;
@@ -766,6 +1092,8 @@ export const SPA_HTML = `<!DOCTYPE html>
     var graphSvg, graphGroup, hullGroup, linkGroup, nodeGroup, graphDefs;
     var graphSimulation, graphNodes, graphLinks;
     var graphWidth, graphHeight;
+    var nodeElements, linkElements;
+    var _nextClipIndex = 0;
 
     // ===== Graph Initialization =====
     function initGraph(state) {
@@ -822,6 +1150,7 @@ export const SPA_HTML = `<!DOCTYPE html>
           .attr('class', 'fill-rect');
         d._clipIndex = i;
       });
+      _nextClipIndex = graphNodes.length;
 
       // Main group (zoom target)
       graphGroup = graphSvg.append('g');
@@ -832,7 +1161,7 @@ export const SPA_HTML = `<!DOCTYPE html>
       nodeGroup = graphGroup.append('g').attr('class', 'node-layer');
 
       // Render edges
-      var linkElements = linkGroup.selectAll('line')
+      linkElements = linkGroup.selectAll('line')
         .data(graphLinks)
         .join('line')
         .attr('stroke', '#bbb')
@@ -843,7 +1172,7 @@ export const SPA_HTML = `<!DOCTYPE html>
         });
 
       // Render nodes
-      var nodeElements = nodeGroup.selectAll('.node')
+      nodeElements = nodeGroup.selectAll('.node')
         .data(graphNodes, function(d) { return d.id; })
         .join(function(enter) {
           var g = enter.append('g')
@@ -1016,6 +1345,14 @@ export const SPA_HTML = `<!DOCTYPE html>
           // File node: expand into declarations AND show sidebar
           expandNode(d);
           showSidebar(d, 'file');
+        }
+      });
+
+      // ===== Double-click to Collapse =====
+      nodeElements.on('dblclick', function(event, d) {
+        event.stopPropagation();
+        if (d.isDeclarationNode && d.parentFileId) {
+          collapseNode(d.parentFileId);
         }
       });
 
