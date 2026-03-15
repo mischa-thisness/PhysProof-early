@@ -119,15 +119,23 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
 
     # Find all sorry occurrences (not in comments)
     sorry_lines = []
-    in_block_comment = False
+    comment_depth = 0
     for i, line_text in enumerate(lines, 1):
         stripped = line_text.strip()
-        if '/-' in stripped:
-            in_block_comment = True
-        if '-/' in stripped:
-            in_block_comment = False
+        # Track nested block comments: /- can nest inside /- ... -/
+        opens = stripped.count('/-')
+        closes = stripped.count('-/')
+        if opens > 0 or closes > 0:
+            comment_depth = max(0, comment_depth + opens - closes)
+        if comment_depth > 0:
             continue
-        if in_block_comment:
+        # Skip lines that are entirely within block comment transitions
+        if opens > 0 and closes > 0 and opens == closes:
+            # Line like "/- comment -/ sorry" — conservatively skip
+            # (sorry on same line as block comment is rare in Lean)
+            continue
+        if opens > 0 or (closes > 0 and comment_depth == 0 and opens == 0):
+            # Line that opens or only closes a comment — skip
             continue
         if stripped.startswith('--'):
             continue

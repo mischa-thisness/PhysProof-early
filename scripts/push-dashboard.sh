@@ -14,7 +14,9 @@ set -euo pipefail
 
 # Load .env if present
 if [ -f .env ]; then
-    export $(grep -v '^#' .env | xargs)
+    set -a
+    source .env
+    set +a
 fi
 
 DASH_URL="${PHYSPROOF_DASH_URL:-}"
@@ -116,8 +118,10 @@ else
     echo "  ❌ Sync failed (HTTP $HTTP_CODE): $BODY"
 fi
 
-# Bridge .claude/sessions/ → JOURNAL/ (delegated to single source of truth)
-python3 scripts/bridge-journals.py 2>/dev/null || true
+# Bridge .claude/sessions/ → JOURNAL/ (skip if already done by caller)
+if [ -z "${SKIP_BRIDGE:-}" ]; then
+    python3 scripts/bridge-journals.py 2>/dev/null || true
+fi
 
 # Push ALL session journals with full markdown content (single bulk request)
 echo "-> Pushing session journals..."

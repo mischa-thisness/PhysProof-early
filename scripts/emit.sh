@@ -22,7 +22,9 @@ set -uo pipefail
 
 # Load env
 if [ -f .env ]; then
-    export $(grep -v '^#' .env | xargs) 2>/dev/null
+    set -a
+    source .env 2>/dev/null
+    set +a
 fi
 
 DASH_URL="${PHYSPROOF_DASH_URL:-}"

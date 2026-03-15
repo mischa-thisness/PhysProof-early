@@ -156,4 +156,4 @@ fi
 
 # Always push all session journals after deploy
 echo "-> Syncing session journals..."
-bash "$SCRIPT_DIR/push-dashboard.sh" 2>/dev/null || echo "   Journal sync skipped"
+SKIP_BUILD=1 BUILD_STATUS=clean bash "$SCRIPT_DIR/push-dashboard.sh" 2>/dev/null || echo "   Journal sync skipped"

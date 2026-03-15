@@ -48,14 +48,18 @@ export default {
       // === API Routes ===
 
       if (path === "/api/state") {
-        const [state, sessions, history, events, lastSync, lastActivity] = await Promise.all([
+        const include = url.searchParams.get("include") || "";
+        const wantSessions = include.includes("sessions");
+        const wantEvents = include.includes("events");
+        const fetches = [
           env.PHYSPROOF.get("current-state", "json"),
-          env.PHYSPROOF.get("sessions", "json"),
+          wantSessions ? env.PHYSPROOF.get("sessions", "json") : Promise.resolve(null),
           env.PHYSPROOF.get("history", "json"),
-          env.PHYSPROOF.get("events", "json"),
+          wantEvents ? env.PHYSPROOF.get("events", "json") : Promise.resolve(null),
           env.PHYSPROOF.get("last-sync"),
           env.PHYSPROOF.get("last-activity"),
-        ]);
+        ];
+        const [state, sessions, history, events, lastSync, lastActivity] = await Promise.all(fetches);
         const safeSessions = sessions || [];
         const safeHistory = history || [];
         const safeEvents = events || [];
@@ -74,11 +78,11 @@ export default {
       if (path === "/api/event" && request.method === "POST") {
         const authErr = checkAuth();
         if (authErr) return authErr;
-        const contentLength = parseInt(request.headers.get("content-length") || "0");
-        if (contentLength > 1024 * 1024) {
+        const eventBody = await request.text();
+        if (eventBody.length > 100 * 1024) {
           return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: corsHeaders });
         }
-        const event = await request.json();
+        const event = JSON.parse(eventBody);
         event.received_at = new Date().toISOString();
         const events = await env.PHYSPROOF.get("events", "json") || [];
         events.push(event);
@@ -101,11 +105,11 @@ export default {
       if (path === "/api/sync" && request.method === "POST") {
         const authErr = checkAuth();
         if (authErr) return authErr;
-        const contentLength = parseInt(request.headers.get("content-length") || "0");
-        if (contentLength > 1024 * 1024) {
+        const rawBody = await request.text();
+        if (rawBody.length > 2 * 1024 * 1024) {
           return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: corsHeaders });
         }
-        const body = await request.json();
+        const body = JSON.parse(rawBody);
         const state = {
           sorry_db: body.sorry_db,
           build_status: body.build_status || "unknown",
@@ -131,11 +135,11 @@ export default {
       if (path === "/api/session" && request.method === "POST") {
         const authErr = checkAuth();
         if (authErr) return authErr;
-        const contentLength = parseInt(request.headers.get("content-length") || "0");
-        if (contentLength > 1024 * 1024) {
+        const rawBody = await request.text();
+        if (rawBody.length > 2 * 1024 * 1024) {
           return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: corsHeaders });
         }
-        const body = await request.json();
+        const body = JSON.parse(rawBody);
         // Support bulk: { sessions: [...] } or single: { session_id, ... }
         const entries = Array.isArray(body.sessions) ? body.sessions : [body];
         const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
@@ -166,7 +170,9 @@ export default {
 
       if (path === "/api/file") {
         const filePath = url.searchParams.get("path");
-        if (!filePath) return new Response("Missing path", { status: 400, headers: corsHeaders });
+        if (!filePath || !/^PhysProof\/[\w/]+\.lean$/.test(filePath)) {
+          return new Response("Invalid path", { status: 400, headers: corsHeaders });
+        }
         const content = await env.PHYSPROOF.get("lean-file:" + filePath);
         if (!content) return new Response("File not found", { status: 404, headers: corsHeaders });
         return new Response(content, { headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" } });
@@ -189,7 +195,9 @@ export default {
       return new Response("Not found", { status: 404, headers: corsHeaders });
 
     } catch (err) {
-      return Response.json({ error: "Internal server error" }, { status: 500, headers: corsHeaders });
+      const status = err instanceof SyntaxError ? 400 : 500;
+      const message = err instanceof SyntaxError ? "Invalid JSON" : "Internal server error";
+      return Response.json({ error: message }, { status, headers: corsHeaders });
     }
   }
 };

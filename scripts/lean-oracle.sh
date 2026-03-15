@@ -16,10 +16,12 @@ echo "=== Lean Oracle ===  $(date '+%H:%M:%S')"
 if [ -n "$MODULE" ]; then
     TARGET="PhysProof.$MODULE"
     echo "Target: $TARGET"
-    OUTPUT=$(lake build "$TARGET" 2>&1 || true)
+    BUILD_EXIT=0
+    OUTPUT=$(lake build "$TARGET" 2>&1) || BUILD_EXIT=$?
 else
     echo "Target: full project"
-    OUTPUT=$(lake build 2>&1 || true)
+    BUILD_EXIT=0
+    OUTPUT=$(lake build 2>&1) || BUILD_EXIT=$?
 fi
 
 # Save raw output
@@ -31,7 +33,7 @@ WARNINGS=$(echo "$OUTPUT" | grep -c "warning:" 2>/dev/null || echo 0)
 SORRY_WARNS=$(echo "$OUTPUT" | grep -c "uses 'sorry'" 2>/dev/null || echo 0)
 
 echo ""
-if [ "$ERRORS" -eq 0 ]; then
+if [ "$ERRORS" -eq 0 ] && [ "$BUILD_EXIT" -eq 0 ]; then
     echo "✅ COMPILES  ($WARNINGS warnings, $SORRY_WARNS sorry's)"
     echo ""
     if [ "$SORRY_WARNS" -gt 0 ]; then

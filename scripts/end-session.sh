@@ -33,7 +33,9 @@ except: print(0)
 " 2>/dev/null || echo 0)
 BEFORE_DONE="${BEFORE_DONE//[!0-9]/}"; BEFORE_DONE="${BEFORE_DONE:-0}"
 
-bash scripts/sorry-scan.sh 2>/dev/null || echo "  (scan failed)"
+if ! bash scripts/sorry-scan.sh 2>.sorry-scan-errors; then
+    echo "  (scan failed — see .sorry-scan-errors)"
+fi
 
 AFTER=$(python3 -c "
 import json
@@ -63,7 +65,9 @@ fi
 
 # ── 4. Git commit + push ──
 echo "-> [4/7] Committing..."
-git add -A 2>/dev/null || true
+git add PhysProof/ CLAUDE.md .sorry-db JOURNAL/ scripts/ dashboard/ dashboard-v2/ \
+    Makefile lakefile.toml lean-toolchain PhysProof.lean README.md \
+    .claude/sessions/ docs/ .devlog/ 2>/dev/null || true
 git commit -m "$MSG" 2>/dev/null && echo "  Committed" || echo "  (nothing to commit)"
 
 echo "-> [4b/7] Pushing to Forgejo..."
@@ -75,7 +79,7 @@ fi
 
 # ── 5. Dashboard sync ──
 echo "-> [5/7] Syncing dashboard..."
-SKIP_BUILD=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
+SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
 
 # Verify dashboard state matches local
 DASH_HASH=$(curl -s "${PHYSPROOF_DASH_URL:-https://physproof.thisness.us}/api/state" 2>/dev/null | python3 -c "import json,sys; print(json.load(sys.stdin).get('state',{}).get('git_hash','?'))" 2>/dev/null || echo "?")
@@ -84,7 +88,7 @@ if [ "$DASH_HASH" = "$LOCAL_HASH" ]; then
     echo "  ✅ Dashboard hash matches local ($LOCAL_HASH)"
 else
     echo "  ⚠ Dashboard hash ($DASH_HASH) ≠ local ($LOCAL_HASH) — re-syncing..."
-    SKIP_BUILD=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>/dev/null || true
+    SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>/dev/null || true
 fi
 
 # ── 6. SourceHut sync ──
