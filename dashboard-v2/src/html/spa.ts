@@ -217,6 +217,165 @@ export const SPA_HTML = `<!DOCTYPE html>
       color: #999;
       text-align: center;
     }
+
+    /* ===== Detail Sidebar ===== */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 380px;
+      max-width: 90vw;
+      height: 100vh;
+      background: #faf8f5;
+      border-left: 1px solid #d4c9b8;
+      padding: 1.5rem;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 100;
+      box-shadow: -4px 0 12px rgba(0,0,0,0.08);
+    }
+
+    .sidebar.visible {
+      transform: translateX(0);
+    }
+
+    .sidebar-close {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.8rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #666;
+      padding: 0.3rem 0.5rem;
+      line-height: 1;
+    }
+
+    .sidebar-close:hover {
+      color: #333;
+    }
+
+    .sidebar h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      padding-right: 2rem;
+    }
+
+    .sidebar-meta {
+      font-size: 0.8rem;
+      color: #666;
+      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid #e0d6c8;
+    }
+
+    .sidebar-actions {
+      margin-bottom: 0.8rem;
+    }
+
+    .sidebar-actions button {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid #d4c9b8;
+      border-radius: 3px;
+      background: #fff;
+      cursor: pointer;
+      color: #555;
+    }
+
+    .sidebar-actions button:hover {
+      background: #f5f0e8;
+    }
+
+    .sorry-item {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f0ebe3;
+      cursor: pointer;
+    }
+
+    .sorry-item:hover {
+      background: #f5f0e8;
+    }
+
+    .sorry-item .sorry-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .sorry-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .sorry-status-dot.open { background: #c62828; }
+    .sorry-status-dot.done { background: #2e7d32; }
+
+    .sorry-name {
+      font-family: monospace;
+      font-size: 0.8rem;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sorry-line {
+      font-size: 0.7rem;
+      color: #999;
+    }
+
+    .sorry-detail {
+      display: none;
+      padding: 0.5rem 0 0.5rem 1rem;
+      font-size: 0.8rem;
+      color: #444;
+      border-left: 2px solid #e0d6c8;
+      margin: 0.3rem 0;
+    }
+
+    .sorry-detail.expanded {
+      display: block;
+    }
+
+    .sorry-detail dt {
+      font-weight: 600;
+      color: #666;
+      margin-top: 0.4rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sorry-detail dd {
+      margin: 0.1rem 0 0.3rem 0;
+    }
+
+    .sorry-detail pre {
+      background: #f5f0e8;
+      padding: 0.4rem;
+      border-radius: 3px;
+      font-size: 0.75rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Declaration node styles (smaller than file nodes) */
+    .decl-node circle {
+      stroke-width: 1.5;
+    }
+
+    .decl-node text {
+      font-size: 8px;
+      fill: #666;
+    }
   </style>
 </head>
 <body>
@@ -250,6 +409,14 @@ export const SPA_HTML = `<!DOCTYPE html>
   <div id="feed">
     <div class="feed-header">Live Feed</div>
     <div class="feed-empty" id="feedEmpty">Waiting for events...</div>
+  </div>
+
+  <div id="detail-sidebar" class="sidebar hidden">
+    <button class="sidebar-close" id="sidebarClose">&times;</button>
+    <h2 id="sidebar-title"></h2>
+    <div class="sidebar-meta" id="sidebarMeta"></div>
+    <div class="sidebar-actions" id="sidebarActions"></div>
+    <div class="sidebar-sorrys" id="sidebarSorrys"></div>
   </div>
 
   <footer>
@@ -469,6 +636,131 @@ export const SPA_HTML = `<!DOCTYPE html>
 
       return { nodes: nodes, links: links };
     }
+
+    // ===== Expand/Collapse Placeholders (replaced by expandNode/collapseNode below) =====
+    window._expandedNodes = {};
+    var expandNode = function(fileNode) {};
+    var collapseNode = function(fileNodeId) {};
+
+    // ===== Detail Sidebar =====
+    window._sidebarNodeId = null;
+
+    function renderSorryItem(sorry, startExpanded) {
+      var isOpen = sorry.status === 'open';
+      var dotClass = isOpen ? 'open' : 'done';
+      var shortName = sorry.name ? sorry.name.split('.').pop() : '(unnamed)';
+      var line = sorry.line != null ? 'L' + sorry.line : '';
+
+      var itemDiv = document.createElement('div');
+      itemDiv.className = 'sorry-item';
+
+      var headerDiv = document.createElement('div');
+      headerDiv.className = 'sorry-header';
+      headerDiv.innerHTML =
+        '<span class="sorry-status-dot ' + dotClass + '"></span>' +
+        '<span class="sorry-name" title="' + (sorry.name || '') + '">' + shortName + '</span>' +
+        '<span class="sorry-line">' + line + '</span>';
+
+      var detailDiv = document.createElement('div');
+      detailDiv.className = 'sorry-detail' + (startExpanded ? ' expanded' : '');
+
+      var dl = document.createElement('dl');
+      if (sorry.description) {
+        dl.innerHTML += '<dt>Description</dt><dd>' + sorry.description + '</dd>';
+      }
+      if (sorry.strategy) {
+        dl.innerHTML += '<dt>Strategy</dt><dd>' + sorry.strategy + '</dd>';
+      }
+      if (sorry.difficulty) {
+        dl.innerHTML += '<dt>Difficulty</dt><dd>' + sorry.difficulty + '</dd>';
+      }
+      if (sorry.kind) {
+        dl.innerHTML += '<dt>Kind</dt><dd>' + sorry.kind + '</dd>';
+      }
+      if (sorry.sorry_count != null) {
+        dl.innerHTML += '<dt>Sorry Count</dt><dd>' + sorry.sorry_count + '</dd>';
+      }
+      detailDiv.appendChild(dl);
+
+      headerDiv.onclick = function(e) {
+        e.stopPropagation();
+        detailDiv.classList.toggle('expanded');
+      };
+
+      itemDiv.appendChild(headerDiv);
+      itemDiv.appendChild(detailDiv);
+      return itemDiv;
+    }
+
+    function showSidebar(node, mode) {
+      var sidebar = document.getElementById('detail-sidebar');
+      var title = document.getElementById('sidebar-title');
+      var meta = document.getElementById('sidebarMeta');
+      var actions = document.getElementById('sidebarActions');
+      var sorrysDiv = document.getElementById('sidebarSorrys');
+
+      // Clear previous content
+      sorrysDiv.innerHTML = '';
+      actions.innerHTML = '';
+
+      if (mode === 'file') {
+        title.textContent = node.label || node.id;
+        var pct = (node.fillRatio * 100).toFixed(0);
+        meta.innerHTML =
+          '<div><strong>Phase:</strong> ' + node.phase + '</div>' +
+          '<div><strong>File:</strong> ' + (node.file || node.id) + '</div>' +
+          '<div><strong>Declarations:</strong> ' + node.totalDeclarations + '</div>' +
+          '<div><strong>Proved:</strong> ' + node.provedCount + ' / Open: ' + node.sorryCount + '</div>' +
+          '<div><strong>Fill:</strong> ' + pct + '%</div>';
+
+        // Show collapse button if this file is currently expanded
+        if (window._expandedNodes && window._expandedNodes[node.id]) {
+          var colBtn = document.createElement('button');
+          colBtn.textContent = 'Collapse';
+          colBtn.onclick = function() { collapseNode(node.id); };
+          actions.appendChild(colBtn);
+        }
+
+        // Render each sorry entry
+        var entries = node.sorrys || [];
+        entries.forEach(function(sorry) {
+          sorrysDiv.appendChild(renderSorryItem(sorry, false));
+        });
+      } else if (mode === 'declaration') {
+        var sorry = node.sorry || (node.sorrys && node.sorrys[0]) || {};
+        var shortName = node.label || (sorry.name ? sorry.name.split('.').pop() : '(unnamed)');
+        title.textContent = shortName;
+
+        meta.innerHTML =
+          '<div><strong>Status:</strong> ' + (node.status || 'unknown') + '</div>' +
+          '<div><strong>File:</strong> ' + (node.file || (sorry.file || '')) + '</div>' +
+          (sorry.line != null ? '<div><strong>Line:</strong> ' + sorry.line + '</div>' : '') +
+          (sorry.kind ? '<div><strong>Kind:</strong> ' + sorry.kind + '</div>' : '');
+
+        // Render the single sorry pre-expanded
+        sorrysDiv.appendChild(renderSorryItem(sorry, true));
+      }
+
+      sidebar.classList.add('visible');
+      sidebar.classList.remove('hidden');
+      window._sidebarNodeId = node.id;
+    }
+
+    function hideSidebar() {
+      var sidebar = document.getElementById('detail-sidebar');
+      sidebar.classList.remove('visible');
+      sidebar.classList.add('hidden');
+      window._sidebarNodeId = null;
+    }
+
+    // Escape key dismisses sidebar
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') hideSidebar();
+    });
+
+    // X button click dismisses sidebar (set up immediately -- element exists in DOM)
+    var _sidebarCloseBtn = document.getElementById('sidebarClose');
+    if (_sidebarCloseBtn) _sidebarCloseBtn.onclick = hideSidebar;
 
     // ===== Graph Globals =====
     var graphSvg, graphGroup, hullGroup, linkGroup, nodeGroup, graphDefs;
@@ -713,6 +1005,28 @@ export const SPA_HTML = `<!DOCTYPE html>
         .on('start', dragStarted)
         .on('drag', dragged)
         .on('end', dragEnded));
+
+      // ===== Node Click Handler =====
+      nodeElements.on('click', function(event, d) {
+        event.stopPropagation();
+        if (d.isDeclarationNode) {
+          // Declaration node: show declaration-level sidebar
+          showSidebar(d, 'declaration');
+        } else {
+          // File node: expand into declarations AND show sidebar
+          expandNode(d);
+          showSidebar(d, 'file');
+        }
+      });
+
+      // ===== SVG Background Click (dismiss sidebar) =====
+      graphSvg.on('click', function(event) {
+        // Only dismiss if click was directly on the SVG or the graphGroup background
+        var target = event.target;
+        if (target === graphSvg.node() || target === graphGroup.node()) {
+          hideSidebar();
+        }
+      });
 
       // ===== ResizeObserver =====
       var resizeObserver = new ResizeObserver(function(entries) {
