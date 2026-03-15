@@ -26,7 +26,7 @@ bash scripts/sorry-scan.sh 2>/dev/null || echo "  (scan had issues)"
 # 2. Build
 echo "→ Building project..."
 BUILD_OUT=$(lake build 2>&1 || true)
-ERRORS=$(echo "$BUILD_OUT" | grep -c "error:" 2>/dev/null || echo 0)
+ERRORS=$(echo "$BUILD_OUT" | grep -c "error:" 2>/dev/null || true)
 
 # 3. Stats
 SORRY_COUNT=$(grep -rc 'sorry' --include='*.lean' PhysProof/ 2>/dev/null | awk -F: '{s+=$2}END{print s}' || echo "?")
