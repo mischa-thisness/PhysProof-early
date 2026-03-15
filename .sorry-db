@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-15T14:58:42.608079",
+  "generated": "2026-03-15T15:00:45.558450",
   "stats": {
     "total": 201,
     "total_sorry_tokens": 308,
@@ -4980,7 +4980,7 @@
           "type": "mathlib"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 28
     },
     {
@@ -5041,7 +5041,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 20
     },
     {
@@ -5069,7 +5069,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 2
     },
     {
@@ -5121,7 +5121,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 4
     },
     {
@@ -5173,7 +5173,7 @@
           "type": "paper"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 3
     },
     {
@@ -5200,7 +5200,7 @@
           "type": "lean"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 4
     },
     {
@@ -5383,7 +5383,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 7
     },
     {
@@ -5417,7 +5417,7 @@
           "type": "mathlib"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 2
     },
     {
@@ -5493,7 +5493,7 @@
           "type": "mathlib"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 4
     },
     {
@@ -5562,7 +5562,7 @@
       "diffRationale": "Medium. Requires symbolic tracing of BF execution.",
       "ref": "Standard program verification technique",
       "url": "https://en.wikipedia.org/wiki/Formal_verification",
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 3
     },
     {
@@ -5635,7 +5635,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 1
     },
     {
@@ -5653,7 +5653,7 @@
       "diffRationale": "Hard. The register machine model is easy. The compilation and simulation theorem require detailed tape-region encoding proofs.",
       "ref": "Boehm (1964); Mueller (1993), BF Turing completeness",
       "url": "https://en.wikipedia.org/wiki/Turing_completeness",
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 2
     },
     {
@@ -5744,7 +5744,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 2
     },
     {
@@ -5777,7 +5777,7 @@
           "type": "mathlib"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 5
     },
     {
@@ -5804,7 +5804,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 12
     },
     {
@@ -5829,7 +5829,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 12
     },
     {
@@ -5863,7 +5863,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 4
     },
     {
@@ -5913,7 +5913,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 1
     },
     {
@@ -5964,7 +5964,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 2
     },
     {
@@ -5989,7 +5989,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 4
     },
     {
@@ -6025,7 +6025,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 5
     },
     {
@@ -6052,7 +6052,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 5
     },
     {
@@ -6075,7 +6075,7 @@
       "diffRationale": "3 sorrys (ssh_has_band_gap, silicon_has_band_gap). band_gap_it_from_bit compiles without sorry!",
       "ref": "Ashcroft & Mermin Ch. 28; Su-Schrieffer-Heeger PRL 42 (1979)",
       "url": "https://en.wikipedia.org/wiki/Band_gap",
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 2
     },
     {
@@ -6095,7 +6095,7 @@
       "diffRationale": "2 sorrys (BandStructure energy ordering is axiomatized, hasIndirectBandGap needs sup/inf). Clean mathematical definitions.",
       "ref": "Ashcroft & Mermin, Solid State Physics, Ch. 8",
       "url": "https://en.wikipedia.org/wiki/Bloch%27s_theorem",
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 1
     },
     {
@@ -6134,7 +6134,7 @@
       "diffRationale": "6 sorrys (sshModel, matrix_isHermitian, toCLM, toUnboundedOperator, isSelfAdjoint, spectrum_eq_eigenvalues). Key bridge from finite-dim to spectral framework.",
       "ref": "Ashcroft & Mermin, Solid State Physics, Ch. 10",
       "url": "https://en.wikipedia.org/wiki/Tight_binding",
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 6
     },
     {
@@ -6184,7 +6184,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 1
     },
     {
@@ -6243,7 +6243,7 @@
           "type": "paper"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 7
     },
     {
@@ -6280,7 +6280,7 @@
           "type": "paper"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 3
     },
     {
@@ -6308,7 +6308,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 3
     },
     {
@@ -6336,7 +6336,7 @@
           "type": "paper"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 3
     },
     {
@@ -6388,7 +6388,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 7
     },
     {
@@ -6410,7 +6410,7 @@
       "diffRationale": "Requires cluster expansion methods (Glimm-Jaffe-Spencer) or Balaban's RG to control the gap uniformly in lattice volume.",
       "ref": "Balaban (1984-1989) series",
       "url": "https://en.wikipedia.org/wiki/Lattice_gauge_theory",
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 7
     },
     {
@@ -6437,7 +6437,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 5
     },
     {
@@ -6493,7 +6493,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 15
     },
     {
@@ -6541,7 +6541,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 7
     },
     {
@@ -6598,7 +6598,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 3
     },
     {
@@ -6627,7 +6627,7 @@
           "type": "wiki"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 2
     },
     {
@@ -6696,7 +6696,7 @@
       "diffRationale": "2 sorrys (atoms_form_crystals, spectral_gap_hierarchy). confinement_implies_stable_hadrons and hierarchy_meets_undecidability have no sorry!",
       "ref": "Original synthesis connecting QCD confinement to solid-state band gaps",
       "url": "https://en.wikipedia.org/wiki/Spectral_gap",
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 2
     },
     {
@@ -6725,7 +6725,7 @@
           "type": "paper"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 3
     },
     {
@@ -6761,7 +6761,7 @@
           "type": "paper"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 4
     }
   ]

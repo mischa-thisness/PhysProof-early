@@ -295,7 +295,7 @@ for s in entries:
         phase_stats[pk]['open'] += 1
         phase_stats[pk]['open_tokens'] += sc
 
-# ── Derive node status from sorry data (authoritative) ──
+# ── Derive node status from sorry data + dependency graph (authoritative) ──
 # Group sorry statuses by file
 file_sorry_statuses = {}
 for s in entries:
@@ -304,11 +304,13 @@ for s in entries:
         file_sorry_statuses[f] = []
     file_sorry_statuses[f].append(s.get('status', 'open'))
 
+# Pass 1: derive base status from sorry data (ignoring dependencies)
+node_by_id = {}
 for n in all_nodes:
+    node_by_id[n.get('id', '')] = n
     f = n.get('file', '')
     statuses = file_sorry_statuses.get(f, [])
     if not statuses:
-        # No sorrys in this file — it's done (all proved) or has no declarations
         n['status'] = 'done'
         n['sorry_count'] = 0
     else:
@@ -322,12 +324,27 @@ for n in all_nodes:
         elif 'blocked' in statuses and all(s in ('blocked', 'done') for s in statuses):
             n['status'] = 'blocked'
         else:
-            n['status'] = 'ready'
-        # Count open sorry tokens for this node's file
+            n['status'] = 'open'  # tentative — may become 'ready' or 'blocked' after dep check
         n['sorry_count'] = sum(
             s.get('sorry_count', 1) for s in entries
             if s.get('file') == f and s.get('status') != 'done'
         )
+
+# Pass 2: check dependencies to distinguish open → ready or blocked
+# A node is 'ready' if all its blockedBy dependencies are 'done'
+# A node is 'blocked' if any blockedBy dependency is not 'done'
+for n in all_nodes:
+    if n['status'] != 'open':
+        continue  # only reclassify 'open' nodes
+    blocked_by = n.get('blockedBy', [])
+    if not blocked_by:
+        n['status'] = 'ready'  # no dependencies → ready
+    else:
+        all_deps_done = all(
+            node_by_id.get(dep, {}).get('status') == 'done'
+            for dep in blocked_by
+        )
+        n['status'] = 'ready' if all_deps_done else 'blocked'
 
 db = {
     'generated': datetime.now().isoformat(),
