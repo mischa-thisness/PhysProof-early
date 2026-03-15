@@ -3,6 +3,7 @@ import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.Classical.YangMillsClassical
 import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Physics.QFT.FreeField.ScalarField
+import PhysProof.Targets.ItFromBitBridge
 
 /-!
 # Yang-Mills Existence and Mass Gap
@@ -167,5 +168,40 @@ theorem free_scalar_has_mass_gap (m : ℝ) (hm : 0 < m) :
   exact freeScalarField_massGap m hm
   -- SORRY STATUS: Delegates to ScalarField.lean — also sorry'd there
   -- This is the simplest non-trivial mass gap proof
+
+-- ============================================================
+-- It from Bit: computational characterization of the mass gap
+-- ============================================================
+
+/-- **It from Bit — Yang-Mills Mass Gap**
+
+    Wheeler's thesis applied to the Millennium Problem: a Brainfuck
+    program can detect the mass gap.
+
+    If the Yang-Mills mass gap exists (the main theorem above), then
+    for any finite integer approximation of the spectrum that faithfully
+    embeds in σ(H), the BF gap detector program outputs 1.
+
+    This is a strict dependency: the Yang-Mills theorem IMPLIES a
+    computational consequence — the "it" (mass gap) produces "bits"
+    (BF output). The bridge theorem in ItFromBitBridge.lean connects
+    the continuous HasMassGap to the discrete FiniteSpectrumHasGap,
+    which in turn is equivalent to the BF program's output. -/
+theorem yang_mills_it_from_bit
+    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace ℂ H_space]
+    [CompleteSpace H_space]
+    (qft : WightmanTheory (yangMillsFieldContent G) H_space)
+    (Ham : UnboundedOperator H_space) (hsa : Ham.IsSelfAdjoint)
+    (E : SpectralMeasure Ham hsa)
+    (Δ : ℝ) (hgap : HasMassGap Ham hsa E Δ)
+    (spec : FiniteSpectrum)
+    (hembed : FiniteSpectrumEmbedsInSpectrum spec Ham) :
+    ∃ Δ_fin : Nat, FiniteSpectrumHasGap spec Δ_fin := by
+  exact it_from_bit_bridge Ham hsa E spec hembed Δ hgap
+  -- SORRY STATUS: Delegates to ItFromBitBridge.lean (sorry'd there)
+  -- DIFFICULTY: Medium (once the bridge is proved)
+  -- This corollary makes the dependency explicit: the Yang-Mills
+  -- theorem statement now references the It from Bit characterization.
 
 end PhysProof

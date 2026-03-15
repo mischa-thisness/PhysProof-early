@@ -694,7 +694,7 @@ var NODES = [
   { id:"bf_turing_complete", label:"Turing Completeness", phase:0, status:"open", difficulty:"hard", x:1, y:-2.9, blocks:[], blockedBy:["bf_syntax"], sorry:2, file:"Foundations/ItFromBit/TuringComplete.lean" },
   { id:"bf_gap_correctness", label:"Gap Correctness", phase:0, status:"open", difficulty:"medium", x:3, y:-3.5, blocks:["bf_it_from_bit"], blockedBy:["bf_gap_detector"], sorry:3, file:"Foundations/ItFromBit/GapCorrectness.lean" },
   { id:"bf_it_from_bit", label:"It from Bit", phase:0, status:"open", difficulty:"medium", x:4, y:-3.5, blocks:["bf_bridge"], blockedBy:["bf_gap_correctness"], sorry:1, file:"Foundations/ItFromBit/ItFromBit.lean", milestone:true },
-  { id:"bf_bridge", label:"It\u2194Bit Bridge", phase:0, status:"open", difficulty:"hard", x:5, y:-3.5, blocks:[], blockedBy:["bf_it_from_bit","spectral_measure"], sorry:2, file:"Targets/ItFromBitBridge.lean", milestone:true },
+  { id:"bf_bridge", label:"It\u2194Bit Bridge", phase:0, status:"open", difficulty:"hard", x:5, y:-3.5, blocks:["ym_mass_gap"], blockedBy:["bf_it_from_bit","spectral_measure"], sorry:2, file:"Targets/ItFromBitBridge.lean", milestone:true },
 
   // Phase 1: Foundations & Analysis
   { id:"units", label:"Units & Dimensions", phase:1, status:"open", difficulty:"easy", x:0, y:0, blocks:["ym_action","phys_constants"], blockedBy:[], sorry:1, file:"Foundations/Units.lean" },
@@ -755,7 +755,7 @@ var NODES = [
   { id:"mass_gap_os", label:"Euclidean Strategy", phase:4, status:"open", difficulty:"hard", x:6.5, y:8, blocks:["ym_mass_gap"], blockedBy:[], sorry:14, file:"Targets/MassGapFromOS.lean" },
 
   // Phase 5: The Prize
-  { id:"ym_mass_gap", label:"Yang-Mills Mass Gap", phase:5, status:"blocked", difficulty:"millennium", x:3, y:9.5, blocks:[], blockedBy:["wightman","mass_gap_def","ym_equations","compact_simple","continuum"], sorry:5, file:"Targets/YangMillsMassGap.lean", milestone:true },
+  { id:"ym_mass_gap", label:"Yang-Mills Mass Gap", phase:5, status:"blocked", difficulty:"millennium", x:3, y:9.5, blocks:[], blockedBy:["wightman","mass_gap_def","ym_equations","compact_simple","continuum","bf_bridge"], sorry:5, file:"Targets/YangMillsMassGap.lean", milestone:true },
 
   // Audit: LeanDojo comparison — Clay completeness gaps
   { id:"leandojo_audit", label:"LeanDojo Audit", phase:5, status:"done", difficulty:"easy", x:5.5, y:10.3, blocks:["clustering","stress_tensor","local_op_assign","short_distance","ope","finite_mass"], blockedBy:[], sorry:0, file:"Audit/LeanDojo/Comparison.lean", audit:true },
