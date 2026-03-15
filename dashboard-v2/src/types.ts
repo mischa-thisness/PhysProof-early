@@ -77,15 +77,37 @@ export interface Edge {
 }
 
 /**
+ * Per-phase statistics from the sorry scanner.
+ * Tracks open/proved counts and file count for each proof domain
+ * (Analysis, Geometry, Algebra, Foundations, Physics/*, Targets).
+ */
+export interface PhaseStats {
+  open: number;
+  proved: number;
+  files: number;
+}
+
+/**
  * The full sorry-db state blob stored in KV under the "state" key.
+ *
+ * Extended with optional fields that the scanner may provide:
+ * - stats.total, stats.files_scanned: aggregate counts
+ * - stats.by_file: per-file open/proved breakdown
+ * - stats.by_phase: per-phase open/proved/files breakdown
+ * - proofs: array of proved theorem bodies for display
  */
 export interface SorryDBState {
   sorry_db: {
     stats: {
       open: number;
       done: number;
+      total?: number;
+      files_scanned?: number;
+      by_file?: Record<string, { open: number; proved: number }>;
+      by_phase?: Record<string, PhaseStats>;
     };
     sorrys: SorryEntry[];
     edges: Edge[];
+    proofs?: Array<{ name: string; file: string; body: string }>;
   };
 }
