@@ -721,38 +721,34 @@ var NODE_LAYOUT = {
 };
 
 // Fallback nodes for planned files not yet in source.
-// When source files with @dashboard blocks are created, these are overridden by API data.
 var FALLBACK_NODES = [
-  { id:"pvm_bridge", label:"PVM Bridge", phase:1, status:"planned", difficulty:"very-hard", blocks:["spectral_measure"], blockedBy:["spectrum"], sorry:0, file:"Analysis/SpectralTheory/PVMBridge.lean", milestone:true, desc:"Bridge between Mathlib CFC and projection-valued measures for the unbounded spectral theorem", relevance:"Mathlib has CFC for C*-algebras but NOT PVMs. This builds PVMs directly and shows CFC-compatible bounded operators admit a PVM.", diffRationale:"500-1500 lines estimated. Must build PVM infrastructure from scratch.", ref:"Reed & Simon Vol. I, Ch. VII", url:"https://en.wikipedia.org/wiki/Projection-valued_measure" },
-  { id:"schwartz", label:"Schwartz Space", phase:1, status:"planned", difficulty:"medium", blocks:["tempered_dist"], blockedBy:[], sorry:0, file:"Analysis/Distribution/SchwartzSpace.lean", desc:"Rapidly decreasing smooth functions; natural domain for Fourier transforms", relevance:"Schwartz space is the test function space for tempered distributions. Wightman fields take Schwartz functions as inputs.", diffRationale:"Mathlib ALREADY HAS SchwartzSpace. Primarily integration work.", ref:"Rudin, Functional Analysis Ch. 7", url:"https://en.wikipedia.org/wiki/Schwartz_space" },
-  { id:"tempered_dist", label:"Tempered Distributions", phase:1, status:"planned", difficulty:"hard", blocks:["ovd"], blockedBy:["schwartz"], sorry:0, file:"Analysis/Distribution/TemperedDistribution.lean", desc:"Continuous linear functionals on Schwartz space; includes Dirac delta", relevance:"Quantum fields are operator-valued tempered distributions.", diffRationale:"Doll's formalization provides foundation but nuclear topology needed for Wightman goes beyond.", ref:"Reed & Simon Vol. I, Ch. V", url:"https://en.wikipedia.org/wiki/Distribution_(mathematics)" },
-  { id:"ovd", label:"Op-Valued Distributions", phase:1, status:"planned", difficulty:"very-hard", blocks:["wightman"], blockedBy:["stones_thm","tempered_dist"], sorry:0, file:"Analysis/Distribution/OperatorValuedDistribution.lean", desc:"Maps from test functions to operators on Hilbert space; quantum fields are these", relevance:"Quantum fields ARE OVDs. This is Wightman Axiom W3.", diffRationale:"Requires combining tempered distributions, unbounded operators, and strong operator topology. No proof assistant has formalized OVDs.", ref:"Streater & Wightman, Ch. 3", url:"https://en.wikipedia.org/wiki/Wightman_axioms" },
-  { id:"gaussian", label:"Gaussian Measures", phase:1, status:"planned", difficulty:"hard", blocks:["refl_pos"], blockedBy:[], sorry:0, file:"Analysis/FunctionalIntegral/GaussianMeasure.lean", desc:"Probability measures on infinite-dimensional spaces; basis for path integrals", relevance:"The Euclidean path integral is a Gaussian measure perturbed by interaction.", diffRationale:"Degenne's Brownian motion project has Gaussian measures in Lean4 but not yet in Mathlib.", ref:"Glimm & Jaffe, Ch. 3", url:"https://en.wikipedia.org/wiki/Gaussian_measure" },
-  { id:"refl_pos", label:"Reflection Positivity", phase:1, status:"planned", difficulty:"hard", blocks:["os_axioms"], blockedBy:["gaussian"], sorry:0, file:"Analysis/FunctionalIntegral/ReflectionPositivity.lean", desc:"Euclidean time reflection symmetry ensuring unitarity of the reconstructed theory", relevance:"Key OS axiom enabling reconstruction of unitary Minkowski QFT from Euclidean correlators.", diffRationale:"No proof assistant has formalized reflection positivity. Requires Gaussian measures on function spaces and GNS construction.", ref:"Osterwalder & Schrader (1973)", url:"https://en.wikipedia.org/wiki/Schwinger_function" },
-  { id:"poincare", label:"Poincar\u00e9 Group", phase:1, status:"planned", difficulty:"hard", blocks:["wightman"], blockedBy:[], sorry:0, file:"Physics/QFT/Axioms/PoincareGroup.lean", desc:"Semidirect product R4 x| SO+(1,3) with unitary representations", relevance:"Wightman axiom W2 requires a unitary representation of the Poincare group.", diffRationale:"PhysLean has the Lorentz group but NOT the Poincare group or its representations.", ref:"Weinberg, The Quantum Theory of Fields, Vol. I", url:"https://en.wikipedia.org/wiki/Poincar%C3%A9_group" },
-  { id:"hodge", label:"Hodge Star", phase:2, status:"planned", difficulty:"medium", blocks:["ym_action"], blockedBy:[], sorry:0, file:"Geometry/Riemannian/HodgeStar.lean", desc:"Hodge dual maps k-forms to (n-k)-forms using the metric", relevance:"Essential for Yang-Mills action S[A] = int Tr(F ^ *F).", diffRationale:"Mathlib has exterior algebras but NO Hodge star.", ref:"Nakahara, Ch. 7.9", url:"https://en.wikipedia.org/wiki/Hodge_star_operator" },
-  { id:"epstein_glaser", label:"Epstein-Glaser", phase:3, status:"planned", difficulty:"very-hard", blocks:[], blockedBy:[], sorry:0, file:"Physics/QFT/Renormalization/EpsteinGlaser.lean", desc:"Causal perturbation theory: renormalization as extension of distributions", relevance:"Rigorous framework for renormalization avoiding ill-defined manipulations.", diffRationale:"Requires tempered distributions, wavefront set analysis, inductive Bogoliubov-Epstein-Glaser construction.", ref:"Epstein & Glaser (1973)", url:"https://en.wikipedia.org/wiki/Causal_perturbation_theory" },
-  { id:"lattice", label:"Lattice Gauge Theory", phase:4, status:"planned", difficulty:"hard", blocks:["wilson"], blockedBy:[], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", desc:"Regularize gauge theory on a discrete spacetime lattice", relevance:"Primary regularization scheme for non-perturbative Yang-Mills.", diffRationale:"Requires lattice structure with link variables in compact Lie group G.", ref:"Wilson (1974)", url:"https://en.wikipedia.org/wiki/Lattice_gauge_theory" },
-  { id:"wilson", label:"Wilson Action", phase:4, status:"planned", difficulty:"medium", blocks:["transfer"], blockedBy:["lattice"], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", desc:"Wilson lattice action using path-ordered exponentials around plaquettes", relevance:"Standard lattice discretization converging to continuum Yang-Mills as a -> 0.", diffRationale:"Finite sum of traces of products of group elements. Medium from proving correct classical limit.", ref:"Wilson (1974)", url:"https://en.wikipedia.org/wiki/Wilson_action" },
-  { id:"transfer", label:"Transfer Matrix", phase:4, status:"planned", difficulty:"hard", blocks:["lattice_gap"], blockedBy:["wilson"], sorry:0, file:"Physics/QFT/Constructive/TransferMatrix.lean", desc:"Transfer matrix connects Euclidean lattice to Hamiltonian formulation", relevance:"Connects partition function to Hamiltonian via Z = Tr(T^n). Mass gap = -log(lambda1/lambda0).", diffRationale:"Requires Hilbert space of lattice states, Wilson action decomposition, positive self-adjoint trace-class operator.", ref:"Kogut & Susskind (1975)", url:"https://en.wikipedia.org/wiki/Transfer-matrix_method" },
-  { id:"lattice_gap", label:"Lattice Mass Gap", phase:4, status:"planned", difficulty:"hard", blocks:["continuum"], blockedBy:["transfer","corr_decay"], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", milestone:true, desc:"Mass gap on finite lattice: spectral gap of the transfer matrix", relevance:"Concrete stepping stone: prove spectral gap for transfer matrix on finite lattice.", diffRationale:"Requires cluster expansion methods or Balaban's RG to control gap uniformly in volume.", ref:"Balaban (1984-1989)", url:"https://en.wikipedia.org/wiki/Lattice_gauge_theory" },
-  { id:"continuum", label:"Continuum Limit", phase:4, status:"planned", difficulty:"very-hard", blocks:["ym_mass_gap"], blockedBy:["lattice_gap","os_recon"], sorry:0, file:"Physics/QFT/Constructive/ContinuumLimit.lean", desc:"Taking lattice spacing a -> 0 while preserving the mass gap", relevance:"THE core technical challenge. Asymptotic freedom + gap preservation = Millennium Problem.", diffRationale:"Requires Balaban's multi-scale RG: ~500 pages of dense analysis.", ref:"Balaban (1989)", url:"https://en.wikipedia.org/wiki/Continuum_limit" },
-  { id:"leandojo_audit", label:"LeanDojo Audit", phase:5, status:"done", difficulty:"easy", blocks:["clustering","stress_tensor","local_op_assign","short_distance","ope","finite_mass"], blockedBy:[], sorry:0, file:"Audit/LeanDojo/Comparison.lean", audit:true, desc:"Side-by-side comparison of PhysProof vs LeanDojo formalization", relevance:"Identifies 7 Clay completeness gaps.", diffRationale:"Already complete.", ref:"LeanDojo (2025)", url:"https://github.com/lean-dojo/LeanMillenniumPrizeProblems" },
-  { id:"clustering", label:"Clustering Property", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Correlation decay controlled by mass gap (Clay requirement)", relevance:"Clay explicitly requires clustering as a consequence of the mass gap.", diffRationale:"Medium. Requires spectral measure infrastructure.", ref:"Jaffe & Witten \u00a74", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
-  { id:"stress_tensor", label:"Stress-Energy Tensor", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Symmetric conserved T_uv with H = int T_00 d3x", relevance:"Clay requires stress-energy tensor connecting Hamiltonian to local energy density.", diffRationale:"Medium. Needs distributional conservation law.", ref:"Jaffe & Witten \u00a74", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
-  { id:"local_op_assign", label:"Local Operator Map", phase:5, status:"planned", difficulty:"hard", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Injective map from gauge-invariant polynomials to quantum operators", relevance:"Connects classical gauge theory to quantum theory.", diffRationale:"Hard. Requires gauge theory + OVD infrastructure.", ref:"Jaffe & Witten \u00a74", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
-  { id:"short_distance", label:"Short-Distance Agreement", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Quantum correlators match perturbative predictions at small scales", relevance:"Asymptotic freedom means perturbative accessibility at short distances.", diffRationale:"Medium. Requires perturbative QFT infrastructure.", ref:"Jaffe & Witten \u00a74", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
-  { id:"ope", label:"Operator Product Expansion", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"OPE with finite-support coefficients", relevance:"Standard QFT structure. LeanDojo includes it.", diffRationale:"Medium. Can defer.", ref:"Wilson (1969)", url:"https://en.wikipedia.org/wiki/Operator_product_expansion" },
-  { id:"finite_mass", label:"Finite Mass (m < \u221e)", phase:5, status:"planned", difficulty:"easy", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Targets/YangMillsMassGap.lean", audit:true, desc:"The supremum of mass gaps is finite", relevance:"Ensures the mass gap is a finite physical mass.", diffRationale:"Easy once spectral infrastructure exists.", ref:"Jaffe & Witten \u00a74", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" }
+  { id:"pvm_bridge", label:"PVM Bridge", phase:1, status:"planned", difficulty:"very-hard", blocks:["spectral_measure"], blockedBy:["spectrum"], sorry:0, file:"Analysis/SpectralTheory/PVMBridge.lean", milestone:true, desc:"Bridge between Mathlib CFC and projection-valued measures", relevance:"Mathlib has CFC but NOT PVMs.", diffRationale:"500-1500 lines.", ref:"Reed & Simon Vol. I, Ch. VII", url:"https://en.wikipedia.org/wiki/Projection-valued_measure" },
+  { id:"schwartz", label:"Schwartz Space", phase:1, status:"planned", difficulty:"medium", blocks:["tempered_dist"], blockedBy:[], sorry:0, file:"Analysis/Distribution/SchwartzSpace.lean", desc:"Rapidly decreasing smooth functions", relevance:"Test function space for tempered distributions.", diffRationale:"Mathlib HAS SchwartzSpace.", ref:"Rudin Ch. 7", url:"https://en.wikipedia.org/wiki/Schwartz_space" },
+  { id:"tempered_dist", label:"Tempered Distributions", phase:1, status:"planned", difficulty:"hard", blocks:["ovd"], blockedBy:["schwartz"], sorry:0, file:"Analysis/Distribution/TemperedDistribution.lean", desc:"Continuous linear functionals on Schwartz space", relevance:"Quantum fields are operator-valued tempered distributions.", diffRationale:"Nuclear topology needed.", ref:"Reed & Simon Vol. I, Ch. V", url:"https://en.wikipedia.org/wiki/Distribution_(mathematics)" },
+  { id:"ovd", label:"Op-Valued Distributions", phase:1, status:"planned", difficulty:"very-hard", blocks:["wightman"], blockedBy:["stones_thm","tempered_dist"], sorry:0, file:"Analysis/Distribution/OperatorValuedDistribution.lean", desc:"Maps from test functions to operators", relevance:"Quantum fields ARE OVDs.", diffRationale:"No proof assistant has formalized OVDs.", ref:"Streater & Wightman, Ch. 3", url:"https://en.wikipedia.org/wiki/Wightman_axioms" },
+  { id:"gaussian", label:"Gaussian Measures", phase:1, status:"planned", difficulty:"hard", blocks:["refl_pos"], blockedBy:[], sorry:0, file:"Analysis/FunctionalIntegral/GaussianMeasure.lean", desc:"Probability measures on infinite-dimensional spaces", relevance:"Path integral foundation.", diffRationale:"Degenne has Gaussian measures in Lean4.", ref:"Glimm & Jaffe, Ch. 3", url:"https://en.wikipedia.org/wiki/Gaussian_measure" },
+  { id:"refl_pos", label:"Reflection Positivity", phase:1, status:"planned", difficulty:"hard", blocks:["os_axioms"], blockedBy:["gaussian"], sorry:0, file:"Analysis/FunctionalIntegral/ReflectionPositivity.lean", desc:"Euclidean time reflection symmetry", relevance:"Key OS axiom.", diffRationale:"No formalization exists.", ref:"Osterwalder & Schrader (1973)", url:"https://en.wikipedia.org/wiki/Schwinger_function" },
+  { id:"poincare", label:"Poincar\u00e9 Group", phase:1, status:"planned", difficulty:"hard", blocks:["wightman"], blockedBy:[], sorry:0, file:"Physics/QFT/Axioms/PoincareGroup.lean", desc:"Semidirect product R4 x| SO+(1,3)", relevance:"Wightman axiom W2.", diffRationale:"PhysLean has Lorentz but not Poincare.", ref:"Weinberg Vol. I", url:"https://en.wikipedia.org/wiki/Poincar%C3%A9_group" },
+  { id:"hodge", label:"Hodge Star", phase:2, status:"planned", difficulty:"medium", blocks:["ym_action"], blockedBy:[], sorry:0, file:"Geometry/Riemannian/HodgeStar.lean", desc:"Hodge dual maps k-forms to (n-k)-forms", relevance:"Essential for YM action.", diffRationale:"Mathlib has no Hodge star.", ref:"Nakahara Ch. 7.9", url:"https://en.wikipedia.org/wiki/Hodge_star_operator" },
+  { id:"epstein_glaser", label:"Epstein-Glaser", phase:3, status:"planned", difficulty:"very-hard", blocks:[], blockedBy:[], sorry:0, file:"Physics/QFT/Renormalization/EpsteinGlaser.lean", desc:"Causal perturbation theory", relevance:"Rigorous renormalization.", diffRationale:"Requires wavefront set analysis.", ref:"Epstein & Glaser (1973)", url:"https://en.wikipedia.org/wiki/Causal_perturbation_theory" },
+  { id:"lattice", label:"Lattice Gauge Theory", phase:4, status:"planned", difficulty:"hard", blocks:["wilson"], blockedBy:[], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", desc:"Gauge theory on discrete lattice", relevance:"Non-perturbative regularization.", diffRationale:"Requires lattice infrastructure.", ref:"Wilson (1974)", url:"https://en.wikipedia.org/wiki/Lattice_gauge_theory" },
+  { id:"wilson", label:"Wilson Action", phase:4, status:"planned", difficulty:"medium", blocks:["transfer"], blockedBy:["lattice"], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", desc:"Lattice action using plaquettes", relevance:"Standard discretization.", diffRationale:"Finite sum of traces.", ref:"Wilson (1974)", url:"https://en.wikipedia.org/wiki/Wilson_action" },
+  { id:"transfer", label:"Transfer Matrix", phase:4, status:"planned", difficulty:"hard", blocks:["lattice_gap"], blockedBy:["wilson"], sorry:0, file:"Physics/QFT/Constructive/TransferMatrix.lean", desc:"Connects Euclidean lattice to Hamiltonian", relevance:"Mass gap = -log(lambda1/lambda0).", diffRationale:"Requires lattice Hilbert space.", ref:"Kogut & Susskind (1975)", url:"https://en.wikipedia.org/wiki/Transfer-matrix_method" },
+  { id:"lattice_gap", label:"Lattice Mass Gap", phase:4, status:"planned", difficulty:"hard", blocks:["continuum"], blockedBy:["transfer","corr_decay"], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", milestone:true, desc:"Spectral gap of transfer matrix", relevance:"Stepping stone.", diffRationale:"Requires cluster expansions.", ref:"Balaban (1984-1989)", url:"https://en.wikipedia.org/wiki/Lattice_gauge_theory" },
+  { id:"continuum", label:"Continuum Limit", phase:4, status:"planned", difficulty:"very-hard", blocks:["ym_mass_gap"], blockedBy:["lattice_gap","os_recon"], sorry:0, file:"Physics/QFT/Constructive/ContinuumLimit.lean", desc:"Lattice spacing a -> 0", relevance:"THE core challenge.", diffRationale:"~500 pages of analysis.", ref:"Balaban (1989)", url:"https://en.wikipedia.org/wiki/Continuum_limit" },
+  { id:"leandojo_audit", label:"LeanDojo Audit", phase:5, status:"done", difficulty:"easy", blocks:["clustering","stress_tensor","local_op_assign","short_distance","ope","finite_mass"], blockedBy:[], sorry:0, file:"Audit/LeanDojo/Comparison.lean", audit:true, desc:"PhysProof vs LeanDojo comparison", relevance:"Identifies 7 gaps.", diffRationale:"Complete.", ref:"LeanDojo (2025)", url:"https://github.com/lean-dojo/LeanMillenniumPrizeProblems" },
+  { id:"clustering", label:"Clustering Property", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Correlation decay from mass gap", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
+  { id:"stress_tensor", label:"Stress-Energy Tensor", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Conserved T_uv", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
+  { id:"local_op_assign", label:"Local Operator Map", phase:5, status:"planned", difficulty:"hard", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Gauge-invariant polynomials to operators", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
+  { id:"short_distance", label:"Short-Distance Agreement", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Match perturbative predictions", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
+  { id:"ope", label:"Operator Product Expansion", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"OPE with finite coefficients", ref:"Wilson (1969)", url:"https://en.wikipedia.org/wiki/Operator_product_expansion" },
+  { id:"finite_mass", label:"Finite Mass (m < \u221e)", phase:5, status:"planned", difficulty:"easy", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Targets/YangMillsMassGap.lean", audit:true, desc:"Mass gap is finite", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" }
 ];
 
-// NODES starts empty — built from API data + fallbacks by buildNodes()
 var NODES = [];
 
-// Build NODES from API @dashboard data + fallback planned nodes + layout
 function buildNodes(apiNodes, sorrys) {
   var nodeMap = {};
-  // 1. Load API nodes (extracted from @dashboard blocks in Lean source files)
   if (apiNodes && apiNodes.length) {
     apiNodes.forEach(function(n) {
       var node = {};
@@ -766,7 +762,6 @@ function buildNodes(apiNodes, sorrys) {
       nodeMap[node.id] = node;
     });
   }
-  // 2. Add fallback nodes not already present (planned files, audit nodes)
   FALLBACK_NODES.forEach(function(n) {
     if (!nodeMap[n.id]) {
       var node = {};
@@ -774,29 +769,17 @@ function buildNodes(apiNodes, sorrys) {
       nodeMap[n.id] = node;
     }
   });
-  // 3. Apply layout coordinates
   Object.keys(nodeMap).forEach(function(id) {
     var layout = NODE_LAYOUT[id];
-    if (layout) {
-      nodeMap[id].x = layout.x;
-      nodeMap[id].y = layout.y;
-    }
+    if (layout) { nodeMap[id].x = layout.x; nodeMap[id].y = layout.y; }
   });
-  // 4. Convert to array
   NODES = [];
   Object.keys(nodeMap).forEach(function(id) { NODES.push(nodeMap[id]); });
-  // 5. Merge sorry data (updates sorry counts and statuses from .sorry-db)
-  if (sorrys && sorrys.length) {
-    mergeApiData(sorrys);
-  }
-  // 6. Rebuild edges from blocks/blockedBy
+  if (sorrys && sorrys.length) { mergeApiData(sorrys); }
   EDGES = [];
   NODES.forEach(function(n) {
-    (n.blocks || []).forEach(function(tid) {
-      EDGES.push({ from: n.id, to: tid });
-    });
+    (n.blocks || []).forEach(function(tid) { EDGES.push({ from: n.id, to: tid }); });
   });
-  // 7. Rebuild auxiliary indexes
   CRITICAL_NODES = {};
   CRITICAL_PATH.forEach(function(id) { CRITICAL_NODES[id] = true; });
   CRITICAL_PATH_ITFROMBIT.forEach(function(id) { CRITICAL_NODES[id] = true; });
@@ -804,7 +787,7 @@ function buildNodes(apiNodes, sorrys) {
   NODES.forEach(function(n) { if (n.audit) AUDIT_NODES[n.id] = true; });
 }
 
-// Critical path definitions (static — rendering concern)
+// Critical path definitions
 var CRITICAL_PATH = ["unbounded_basic","adjoint","spectrum","pvm_bridge","spectral_measure","spectral_thm","stones_thm","ovd","wightman","ym_mass_gap"];
 var CRITICAL_PATH_ITFROMBIT = ["bf_syntax","bf_interpreter","bf_gap_detector","bf_gap_correctness","bf_it_from_bit","bf_bridge","ym_mass_gap"];
 var CRITICAL_EDGES = {};
@@ -1755,7 +1738,7 @@ function renderDetail() {
   var sc = STATUS_COLORS[n.status] || "#555";
   var blockedByNodes = NODES.filter(function(x){return (n.blockedBy||[]).indexOf(x.id) >= 0;});
   var blocksNodes = NODES.filter(function(x){return (n.blocks||[]).indexOf(x.id) >= 0;});
-  var nref = n;  // metadata now lives on the node itself (from @dashboard blocks in Lean source)
+  var nref = n;  // metadata now on node itself (from @dashboard blocks)
 
   var html = '<div class="detail-content">';
 
