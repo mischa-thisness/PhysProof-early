@@ -46,12 +46,12 @@ Plans:
   2. Nodes are visually distinct by status: red fill for sorry, green fill for proved, amber fill for in-progress, dashed border for planned -- and clicking any node opens a sidebar with its metadata, strategy, difficulty, and Lean4 source
   3. When a sorry resolves (via WebSocket event), the node smoothly transitions from hollow/red to filled/green with a ripple animation propagating along outgoing edges
   4. The graph container uses ResizeObserver for dynamic sizing and the graph updates in real time when WebSocket events arrive without full page reload
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: D3 force simulation, node/edge rendering, zoom/pan/drag
-- [ ] 02-02: Color-coded status, fill transitions, ripple animation, click-to-inspect sidebar
-- [ ] 02-03: Real-time graph updates via WebSocket, ResizeObserver sizing
+- [ ] 02-01-PLAN.md -- D3 force simulation with phase clustering, node/edge rendering with fill-percentage circles, convex hull outlines, zoom/pan/drag
+- [ ] 02-02-PLAN.md -- Click-to-inspect detail sidebar with sorry list and inline expansion, fill transition animation, ripple cascade, amber pulse
+- [ ] 02-03-PLAN.md -- Real-time graph updates via WebSocket event handling, ResizeObserver dynamic sizing, deploy and human verification
 
 ### Phase 3: Visual Design + Layout
 **Goal**: The dashboard has a cohesive academic visual identity with Computer Modern typography, warm paper palette, responsive layout that works fully on mobile and desktop, and phase progress overview bars
