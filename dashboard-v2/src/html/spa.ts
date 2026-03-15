@@ -1062,6 +1062,141 @@ export const SPA_HTML = `<!DOCTYPE html>
       window._graphSimulation = graphSimulation;
     }
 
+    // ===== Animation Choreography =====
+
+    function animateFillTransition(node, durationMs) {
+      if (!node || node._clipIndex == null) return;
+      var r = nodeRadius(node);
+      var newY = r - 2 * r * node.fillRatio;
+      var clipRect = graphDefs.select('#fill-' + node._clipIndex + ' rect');
+
+      // Animate the clipPath rect to reveal new fill level
+      clipRect.transition()
+        .duration(durationMs || 1500)
+        .attr('y', newY);
+
+      // Transition the circle colors to match new status
+      var newColor = statusColor(node);
+      var nodeEl = nodeGroup.selectAll('.node')
+        .filter(function(d) { return d.id === node.id; });
+
+      nodeEl.select('.outline-circle')
+        .transition()
+        .duration(durationMs || 1500)
+        .attr('stroke', newColor);
+
+      nodeEl.select('.fill-circle')
+        .transition()
+        .duration(durationMs || 1500)
+        .attr('fill', newColor);
+
+      // If fully proved, celebrate with a brief scale pulse
+      if (node.fillRatio >= 1) {
+        nodeEl.transition()
+          .duration(300)
+          .attr('transform', function(d) {
+            return 'translate(' + d.x + ',' + d.y + ') scale(1.2)';
+          })
+          .transition()
+          .duration(300)
+          .attr('transform', function(d) {
+            return 'translate(' + d.x + ',' + d.y + ') scale(1)';
+          });
+      }
+    }
+
+    function triggerRipple(sourceNodeId) {
+      if (!graphNodes || !graphLinks) return;
+
+      // Build reverse adjacency: for each node that is a target,
+      // find which nodes import it (source depends on target, so
+      // ripple goes target -> source, i.e. to the importers)
+      var reverseAdj = {};
+      graphLinks.forEach(function(link) {
+        var tgtId = typeof link.target === 'object' ? link.target.id : link.target;
+        var srcId = typeof link.source === 'object' ? link.source.id : link.source;
+        if (!reverseAdj[tgtId]) reverseAdj[tgtId] = [];
+        reverseAdj[tgtId].push({ importerId: srcId, link: link });
+      });
+
+      // BFS from sourceNodeId through reverse adjacency
+      var visited = {};
+      var queue = [{ id: sourceNodeId, depth: 0 }];
+      visited[sourceNodeId] = true;
+      var rippleQueue = []; // { link, depth }
+
+      while (queue.length > 0) {
+        var current = queue.shift();
+        var neighbors = reverseAdj[current.id] || [];
+        for (var i = 0; i < neighbors.length; i++) {
+          var neighbor = neighbors[i];
+          if (!visited[neighbor.importerId]) {
+            visited[neighbor.importerId] = true;
+            rippleQueue.push({ link: neighbor.link, depth: current.depth + 1 });
+            queue.push({ id: neighbor.importerId, depth: current.depth + 1 });
+          }
+        }
+      }
+
+      // Stagger ripple effects at 300ms per depth level
+      rippleQueue.forEach(function(item) {
+        var delay = item.depth * 300;
+        var linkEl = linkGroup.selectAll('line')
+          .filter(function(d) { return d === item.link; });
+
+        setTimeout(function() {
+          // Glow filter
+          linkEl.attr('filter', 'url(#glow)');
+          setTimeout(function() {
+            linkEl.attr('filter', null);
+          }, 600);
+
+          // Green color wave
+          linkEl.attr('stroke', '#4caf50')
+            .transition()
+            .duration(600)
+            .attr('stroke', '#bbb');
+
+          // Thickness pulse
+          linkEl.transition()
+            .duration(300)
+            .attr('stroke-width', 4)
+            .transition()
+            .duration(300)
+            .attr('stroke-width', 1.5);
+        }, delay);
+      });
+    }
+
+    function updateNodeStatus(nodeId, newStatus) {
+      if (!graphNodes) return;
+      var node = null;
+      for (var i = 0; i < graphNodes.length; i++) {
+        if (graphNodes[i].id === nodeId) {
+          node = graphNodes[i];
+          break;
+        }
+      }
+      if (!node) return;
+
+      var oldStatus = node.status;
+      node.status = newStatus;
+
+      var nodeEl = nodeGroup.selectAll('.node')
+        .filter(function(d) { return d.id === nodeId; });
+
+      if (newStatus === 'in-progress') {
+        nodeEl.classed('node-in-progress', true);
+      } else if (oldStatus === 'in-progress') {
+        nodeEl.classed('node-in-progress', false);
+      }
+    }
+
+    // Expose animation functions globally for WebSocket handler (Plan 02-03) and console testing
+    window._animateFillTransition = animateFillTransition;
+    window._triggerRipple = triggerRipple;
+    window._updateNodeStatus = updateNodeStatus;
+
     // ===== State Loading =====
     async function loadState() {
       try {
