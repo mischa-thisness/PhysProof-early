@@ -24,7 +24,7 @@ PhysProof does all three. Even the `sorry`'d skeleton is a scientific contributi
 | Lines of Lean | 12532 |
 | Definitions & structures | 375 |
 | Theorems & lemmas | 176 |
-| Open sorrys | 197 (precisely typed) |
+| Open sorrys | 147 (precisely typed) |
 | Development sessions | 21 |
 | Build status | Clean (`lake build` succeeds) |
 | Lean version | 4.29.0-rc6 |

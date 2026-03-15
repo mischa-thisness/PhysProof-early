@@ -26,8 +26,10 @@ import json
 try:
     with open('.sorry-db') as f:
         s = json.load(f).get('stats', {})
-    print(f\"- Open: {s.get('total', '?')}\")
-    print(f\"- Done: {s.get('done', '?')}\")
+    total = s.get('total', 0)
+    done = s.get('done', 0)
+    print(f\"- Open: {total - done}\")
+    print(f\"- Done: {done}\")
     print(f\"- Ready: {s.get('ready', '?')}\")
     print(f\"- Blocked: {s.get('blocked', '?')}\")
     print(f\"- Stuck: {s.get('stuck', '?')}\")
@@ -112,7 +114,13 @@ echo "CLAUDE.md updated with current project state."
 if [ -f README.md ] && grep -q "Open sorrys" README.md; then
     LEAN_FILES=$(find PhysProof -name "*.lean" | wc -l | tr -d ' ')
     LEAN_LINES=$(find PhysProof -name "*.lean" -exec cat {} + 2>/dev/null | wc -l | tr -d ' ')
-    OPEN_SORRYS=$(python3 -c "import json; print(json.load(open('.sorry-db')).get('stats',{}).get('total','?'))" 2>/dev/null || echo "?")
+    OPEN_SORRYS=$(python3 -c "
+import json
+s = json.load(open('.sorry-db')).get('stats',{})
+total = s.get('total', 0)
+done = s.get('done', 0)
+print(total - done)
+" 2>/dev/null || echo "?")
     DEF_COUNT=$(grep -rE "^(noncomputable )?def |^structure |^class |^instance " PhysProof/ --include="*.lean" 2>/dev/null | wc -l | tr -d ' ')
     THM_COUNT=$(grep -rE "^(protected )?theorem |^(protected )?lemma " PhysProof/ --include="*.lean" 2>/dev/null | wc -l | tr -d ' ')
     sed -i '' "s/| Lean source files | .*/| Lean source files | $LEAN_FILES |/" README.md 2>/dev/null || true
