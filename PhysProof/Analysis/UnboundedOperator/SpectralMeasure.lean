@@ -1,8 +1,20 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: spectral_measure
+label: Spectral Measures
+phase: 1
+difficulty: very-hard
+blocks: spectral_thm
+blockedBy: pvm_bridge
+desc: Projection-valued measures for self-adjoint operators; the mathematical foundation for quantum measurement
+relevance: The spectral measure E of the Hamiltonian H defines quantum measurement: E(S) projects onto states with energy in S. The mass gap condition E((0,Δ)) = 0 is stated directly in terms of spectral measures. Without PVMs, the mass gap has no precise definition.
+diffRationale: Mathlib has no projection-valued measure infrastructure. Requires: σ-additive multiplicative orthogonal-projection-valued set functions, integration with respect to PVMs, and the link to unbounded operators via ⟨Tx,y⟩ = ∫λ d⟨E(λ)x,y⟩. Roughly 500-1000 lines of new infrastructure.
+ref: Reed & Simon Vol. I, Ch. VII
+url: https://en.wikipedia.org/wiki/Projection-valued_measure
+links:
+  - Projection-valued measure (Wikipedia) | https://en.wikipedia.org/wiki/Projection-valued_measure | wiki
+  - Spectral theorem (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theorem | wiki
 -/
+
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.Analysis.InnerProductSpace.Basic

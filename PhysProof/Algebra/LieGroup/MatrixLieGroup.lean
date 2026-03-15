@@ -1,3 +1,20 @@
+/- @dashboard
+id: matrix_lie
+label: Matrix Lie Groups
+phase: 2
+difficulty: medium
+blocks: compact_simple, representations
+blockedBy:
+desc: SU(n), SO(n), Sp(n) as matrix Lie groups with smooth manifold structure
+relevance: The gauge group of Yang-Mills theory is a compact simple Lie group. SU(3) for QCD, SU(2)×U(1) for electroweak. Matrix Lie groups provide the concrete representations needed for the Yang-Mills action.
+diffRationale: Mathlib has LieGroup and LieAlgebra abstractly, plus some matrix group basics. Need to prove SU(n), SO(n) are Lie groups with correct Lie algebras. Moderate — mostly connecting existing pieces.
+ref: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1-3
+url: https://en.wikipedia.org/wiki/Matrix_group
+links:
+  - Mathlib: LieGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/Instances/UnitsOfNormedAlgebra.html | mathlib
+  - Matrix group (Wikipedia) | https://en.wikipedia.org/wiki/Matrix_group | wiki
+-/
+
 import Mathlib
 
 /-!

@@ -1,3 +1,19 @@
+/- @dashboard
+id: associated_bundle
+label: Associated Bundle
+phase: 2
+difficulty: medium
+blocks:
+blockedBy: principal_bundle
+desc: Associated vector bundles P ×_G F for representing matter fields
+relevance: Matter fields in Yang-Mills theory are sections of associated bundles. The covariant derivative ∇_A acts on these sections. Quarks live in the fundamental representation bundle P ×_{SU(3)} ℂ³.
+diffRationale: Once principal bundles exist, associated bundles are a quotient construction. Mathlib has quotient types. Medium — primarily type-theoretic plumbing.
+ref: Kobayashi & Nomizu, Vol. I, Ch. I
+url: https://en.wikipedia.org/wiki/Associated_bundle
+links:
+  - Associated bundle (Wikipedia) | https://en.wikipedia.org/wiki/Associated_bundle | wiki
+-/
+
 import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection

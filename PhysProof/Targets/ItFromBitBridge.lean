@@ -1,8 +1,20 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: bf_bridge
+label: It<->Bit Bridge
+phase: 0
+difficulty: hard
+blocks: ym_mass_gap
+blockedBy: bf_it_from_bit, spectral_measure
+milestone: true
+desc: Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory)
+relevance: The forward direction: a continuous mass gap implies the BF detector finds a gap. The reverse: if BF finds gaps in all finite approximations, the continuous spectrum has a gap. This is the formal "It <-> Bit" at the level of spectral theory.
+diffRationale: Hard. The forward direction discretizes continuous spectral gaps. The reverse requires a limiting argument: finite point-mass approximations of spectral measures.
+ref: Reed & Simon, Methods of Modern Mathematical Physics, Vol. I
+url: https://en.wikipedia.org/wiki/Spectral_theorem
+links:
+  - Spectral theorem (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theorem | wiki
 -/
+
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 

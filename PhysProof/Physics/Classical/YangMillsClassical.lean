@@ -1,3 +1,37 @@
+/- @dashboard
+id: ym_action
+label: Yang-Mills Action
+phase: 2
+difficulty: hard
+blocks: ym_equations, maxwell
+blockedBy: curvature, hodge, units
+milestone: true
+desc: S[A] = (1/4g²) ∫_M Tr(F∧⋆F) — the Yang-Mills action functional for gauge connections
+relevance: THE central object. The Yang-Mills action defines the classical field theory whose quantization is the millennium problem. All of classical gauge theory (Maxwell, QCD, electroweak) is a special case.
+diffRationale: Requires Hodge star, Killing form trace, and integration of Lie-algebra-valued forms on Riemannian manifolds. Each component requires substantial infrastructure.
+ref: Yang & Mills, Phys. Rev. 96 (1954)
+url: https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory
+links:
+  - Yang-Mills theory (Wikipedia) | https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory | wiki
+  - Clay: Yang-Mills and Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | wiki
+-/
+
+/- @dashboard
+id: ym_equations
+label: Yang-Mills Equations
+phase: 2
+difficulty: medium
+blocks: ym_mass_gap
+blockedBy: ym_action
+desc: d_A ⋆F_A = 0 — the Euler-Lagrange equations for the Yang-Mills action
+relevance: The Yang-Mills equations are the equations of motion for gauge fields. Classical solutions (instantons, monopoles) provide non-perturbative information about the quantum theory.
+diffRationale: Once the action is defined, the equations are the variational derivative δS/δA = 0. Medium — standard calculus of variations on manifolds.
+ref: Yang & Mills, Phys. Rev. 96 (1954)
+url: https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_equations
+links:
+  - Yang-Mills equations (Wikipedia) | https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_equations | wiki
+-/
+
 import Mathlib
 import PhysProof.Foundations.Convention
 

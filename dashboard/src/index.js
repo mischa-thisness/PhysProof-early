@@ -684,868 +684,149 @@ var VIEW_TITLES = {
 var VIEW_IDS = { '/': 'graph', '/live': 'live' };
 
 // ============================================================
-// Graph data (static node definitions)
+// Graph data — layout, fallbacks & node builder
 // ============================================================
 
-var NODES = [
-  // Phase 0: Primordial Computation (It from Bit)
-  { id:"bf_syntax", label:"BF Syntax & Semantics", phase:0, status:"open", difficulty:"medium", x:0, y:-3.5, blocks:["bf_interpreter","bf_turing_complete"], blockedBy:[], sorry:1, file:"Foundations/ItFromBit/Brainfuck.lean" },
-  { id:"bf_interpreter", label:"BF Interpreter", phase:0, status:"done", difficulty:"medium", x:1, y:-3.5, blocks:["bf_gap_detector"], blockedBy:["bf_syntax"], sorry:0, file:"Foundations/ItFromBit/Interpreter.lean" },
-  { id:"bf_gap_detector", label:"Gap Detector BF", phase:0, status:"open", difficulty:"hard", x:2, y:-3.5, blocks:["bf_gap_correctness"], blockedBy:["bf_interpreter"], sorry:4, file:"Foundations/ItFromBit/GapDetector.lean" },
-  { id:"bf_turing_complete", label:"Turing Completeness", phase:0, status:"open", difficulty:"hard", x:1, y:-2.9, blocks:[], blockedBy:["bf_syntax"], sorry:2, file:"Foundations/ItFromBit/TuringComplete.lean" },
-  { id:"bf_gap_correctness", label:"Gap Correctness", phase:0, status:"open", difficulty:"medium", x:3, y:-3.5, blocks:["bf_it_from_bit"], blockedBy:["bf_gap_detector"], sorry:3, file:"Foundations/ItFromBit/GapCorrectness.lean" },
-  { id:"bf_it_from_bit", label:"It from Bit", phase:0, status:"open", difficulty:"medium", x:4, y:-3.5, blocks:["bf_bridge"], blockedBy:["bf_gap_correctness"], sorry:1, file:"Foundations/ItFromBit/ItFromBit.lean", milestone:true },
-  { id:"bf_bridge", label:"It\u2194Bit Bridge", phase:0, status:"open", difficulty:"hard", x:5, y:-3.5, blocks:["ym_mass_gap"], blockedBy:["bf_it_from_bit","spectral_measure"], sorry:2, file:"Targets/ItFromBitBridge.lean", milestone:true },
-
-  // Phase 1: Foundations & Analysis
-  { id:"units", label:"Units & Dimensions", phase:1, status:"open", difficulty:"easy", x:0, y:0, blocks:["ym_action","phys_constants"], blockedBy:[], sorry:1, file:"Foundations/Units.lean" },
-  { id:"phys_constants", label:"Physical Constants", phase:1, status:"open", difficulty:"easy", x:0, y:0.6, blocks:[], blockedBy:["units"], sorry:9, file:"Foundations/PhysicalConstants.lean" },
-  { id:"convention", label:"Conventions", phase:1, status:"open", difficulty:"easy", x:0, y:1.2, blocks:[], blockedBy:[], sorry:2, file:"Foundations/Convention.lean" },
-  { id:"unbounded_basic", label:"Unbounded Operators", phase:1, status:"open", difficulty:"hard", x:1, y:0, blocks:["adjoint","semigroup"], blockedBy:[], sorry:1, file:"Analysis/UnboundedOperator/Basic.lean" },
-  { id:"adjoint", label:"Adjoint & Self-Adjoint", phase:1, status:"open", difficulty:"hard", x:2, y:0, blocks:["spectrum"], blockedBy:["unbounded_basic"], sorry:5, file:"Analysis/UnboundedOperator/Adjoint.lean" },
-  { id:"spectrum", label:"Spectrum", phase:1, status:"open", difficulty:"medium", x:3, y:0, blocks:["pvm_bridge"], blockedBy:["adjoint"], sorry:5, file:"Analysis/UnboundedOperator/Spectrum.lean" },
-  { id:"pvm_bridge", label:"PVM Bridge", phase:1, status:"planned", difficulty:"very-hard", x:4, y:0, blocks:["spectral_measure"], blockedBy:["spectrum"], sorry:0, file:"Analysis/SpectralTheory/PVMBridge.lean", milestone:true },
-  { id:"spectral_measure", label:"Spectral Measures", phase:1, status:"open", difficulty:"very-hard", x:5, y:0, blocks:["spectral_thm"], blockedBy:["pvm_bridge"], sorry:7, file:"Analysis/UnboundedOperator/SpectralMeasure.lean" },
-  { id:"spectral_thm", label:"Spectral Theorem", phase:1, status:"open", difficulty:"very-hard", x:6, y:0, blocks:["stones_thm","mass_gap_def"], blockedBy:["spectral_measure"], sorry:2, file:"Analysis/UnboundedOperator/SpectralTheorem.lean", milestone:true },
-  { id:"stones_thm", label:"Stone\u2019s Theorem", phase:1, status:"open", difficulty:"hard", x:7, y:0, blocks:["schrodinger","ovd"], blockedBy:["spectral_thm"], sorry:8, file:"Analysis/UnboundedOperator/StonesTheorem.lean", milestone:true },
-  { id:"semigroup", label:"C\u2080-Semigroups", phase:1, status:"open", difficulty:"hard", x:1, y:0.6, blocks:[], blockedBy:["unbounded_basic"], sorry:11, file:"Analysis/UnboundedOperator/Semigroup.lean" },
-  { id:"schwartz", label:"Schwartz Space", phase:1, status:"planned", difficulty:"medium", x:3, y:1.3, blocks:["tempered_dist"], blockedBy:[], sorry:0, file:"Analysis/Distribution/SchwartzSpace.lean" },
-  { id:"tempered_dist", label:"Tempered Distributions", phase:1, status:"planned", difficulty:"hard", x:4, y:1.3, blocks:["ovd"], blockedBy:["schwartz"], sorry:0, file:"Analysis/Distribution/TemperedDistribution.lean" },
-  { id:"ovd", label:"Op-Valued Distributions", phase:1, status:"planned", difficulty:"very-hard", x:5.5, y:1.3, blocks:["wightman"], blockedBy:["stones_thm","tempered_dist"], sorry:0, file:"Analysis/Distribution/OperatorValuedDistribution.lean" },
-  { id:"gaussian", label:"Gaussian Measures", phase:1, status:"planned", difficulty:"hard", x:1, y:1.3, blocks:["refl_pos"], blockedBy:[], sorry:0, file:"Analysis/FunctionalIntegral/GaussianMeasure.lean" },
-  { id:"refl_pos", label:"Reflection Positivity", phase:1, status:"planned", difficulty:"hard", x:2, y:1.3, blocks:["os_axioms"], blockedBy:["gaussian"], sorry:0, file:"Analysis/FunctionalIntegral/ReflectionPositivity.lean" },
-  { id:"poincare", label:"Poincar\u00e9 Group", phase:1, status:"planned", difficulty:"hard", x:0, y:1.9, blocks:["wightman"], blockedBy:[], sorry:0, file:"Physics/QFT/Axioms/PoincareGroup.lean" },
-
-  // Phase 2: Classical Gauge
-  { id:"matrix_lie", label:"Matrix Lie Groups", phase:2, status:"open", difficulty:"medium", x:0, y:3, blocks:["compact_simple","representations"], blockedBy:[], sorry:20, file:"Algebra/LieGroup/MatrixLieGroup.lean" },
-  { id:"compact_simple", label:"Compact Simple Groups", phase:2, status:"open", difficulty:"medium", x:1, y:3, blocks:["principal_bundle","ym_mass_gap"], blockedBy:["matrix_lie"], sorry:28, file:"Algebra/LieGroup/CompactSimple.lean" },
-  { id:"representations", label:"Representations", phase:2, status:"open", difficulty:"medium", x:1, y:4, blocks:[], blockedBy:["matrix_lie"], sorry:24, file:"Algebra/LieGroup/Representations.lean" },
-  { id:"principal_bundle", label:"Principal G-Bundles", phase:2, status:"open", difficulty:"hard", x:2, y:3, blocks:["connection","associated_bundle"], blockedBy:["compact_simple"], sorry:5, file:"Geometry/FiberBundle/PrincipalBundle.lean", milestone:true },
-  { id:"connection", label:"Connections", phase:2, status:"open", difficulty:"hard", x:3, y:3, blocks:["curvature","gauge_transform"], blockedBy:["principal_bundle"], sorry:8, file:"Geometry/FiberBundle/Connection.lean" },
-  { id:"curvature", label:"Curvature 2-Form", phase:2, status:"open", difficulty:"medium", x:4, y:3, blocks:["ym_action"], blockedBy:["connection"], sorry:18, file:"Geometry/FiberBundle/Curvature.lean" },
-  { id:"associated_bundle", label:"Associated Bundle", phase:2, status:"open", difficulty:"medium", x:2, y:4, blocks:[], blockedBy:["principal_bundle"], sorry:8, file:"Geometry/FiberBundle/AssociatedBundle.lean" },
-  { id:"gauge_transform", label:"Gauge Transformations", phase:2, status:"open", difficulty:"hard", x:3, y:4, blocks:[], blockedBy:["connection"], sorry:16, file:"Geometry/FiberBundle/GaugeTransformation.lean" },
-  { id:"hodge", label:"Hodge Star", phase:2, status:"planned", difficulty:"medium", x:4, y:4, blocks:["ym_action"], blockedBy:[], sorry:0, file:"Geometry/Riemannian/HodgeStar.lean" },
-  { id:"ym_action", label:"Yang-Mills Action", phase:2, status:"open", difficulty:"hard", x:5, y:3, blocks:["ym_equations","maxwell"], blockedBy:["curvature","hodge","units"], sorry:7, file:"Physics/Classical/YangMillsClassical.lean", milestone:true },
-  { id:"ym_equations", label:"Yang-Mills Equations", phase:2, status:"open", difficulty:"medium", x:6, y:3, blocks:["ym_mass_gap"], blockedBy:["ym_action"], sorry:0, file:"Physics/Classical/YangMillsClassical.lean" },
-  { id:"lagrangian", label:"Lagrangian Mechanics", phase:2, status:"open", difficulty:"hard", x:0, y:5, blocks:["noether","hamiltonian"], blockedBy:[], sorry:3, file:"Physics/Classical/Lagrangian.lean" },
-  { id:"hamiltonian", label:"Hamiltonian Mechanics", phase:2, status:"open", difficulty:"medium", x:1, y:6, blocks:[], blockedBy:["lagrangian"], sorry:4, file:"Physics/Classical/Hamiltonian.lean" },
-  { id:"noether", label:"Noether\u2019s Theorem", phase:2, status:"open", difficulty:"medium", x:2, y:5, blocks:[], blockedBy:["lagrangian"], sorry:4, file:"Physics/Classical/Noether.lean" },
-  { id:"maxwell", label:"Maxwell / U(1) Gauge", phase:2, status:"open", difficulty:"medium", x:5, y:5, blocks:[], blockedBy:["ym_action"], sorry:7, file:"Physics/Classical/Maxwell.lean" },
-
-  // Phase 3: Axiomatic QFT
-  { id:"hilbert_qm", label:"Hilbert Space QM", phase:3, status:"open", difficulty:"medium", x:6, y:6.0, blocks:["schrodinger","harmonic_osc"], blockedBy:[], sorry:10, file:"Physics/Quantum/HilbertSpaceQM.lean" },
-  { id:"schrodinger", label:"Schr\u00f6dinger Eq.", phase:3, status:"open", difficulty:"medium", x:7, y:5.5, blocks:[], blockedBy:["stones_thm","hilbert_qm"], sorry:6, file:"Physics/Quantum/SchrodingerEquation.lean" },
-  { id:"harmonic_osc", label:"Harmonic Oscillator", phase:3, status:"open", difficulty:"medium", x:7, y:6.0, blocks:[], blockedBy:["hilbert_qm"], sorry:10, file:"Physics/Quantum/HarmonicOscillator.lean" },
-  { id:"wightman", label:"Wightman Axioms", phase:3, status:"open", difficulty:"very-hard", x:2, y:5.5, blocks:["free_field","mass_gap_def","os_recon","ym_mass_gap"], blockedBy:["ovd","poincare"], sorry:6, file:"Physics/QFT/Axioms/WightmanAxioms.lean", milestone:true },
-  { id:"mass_gap_def", label:"Mass Gap Definition", phase:3, status:"open", difficulty:"medium", x:3, y:6.5, blocks:["ym_mass_gap"], blockedBy:["spectral_thm","wightman"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean" },
-  { id:"os_axioms", label:"OS Axioms", phase:3, status:"open", difficulty:"hard", x:0, y:5.5, blocks:["os_recon"], blockedBy:["refl_pos"], sorry:3, file:"Physics/QFT/Axioms/OsterwalderSchrader.lean" },
-  { id:"os_recon", label:"OS Reconstruction", phase:3, status:"open", difficulty:"very-hard", x:1, y:6.5, blocks:["continuum"], blockedBy:["os_axioms","wightman"], sorry:8, file:"Physics/QFT/Axioms/Reconstruction.lean", milestone:true },
-  { id:"haag_kastler", label:"Haag-Kastler AQFT", phase:3, status:"open", difficulty:"hard", x:0, y:6.5, blocks:[], blockedBy:[], sorry:5, file:"Physics/QFT/Axioms/HaagKastler.lean" },
-  { id:"fock", label:"Fock Space", phase:3, status:"open", difficulty:"hard", x:5, y:5.5, blocks:["free_field"], blockedBy:[], sorry:19, file:"Physics/QFT/FreeField/FockSpace.lean" },
-  { id:"free_field", label:"Free Scalar Field", phase:3, status:"open", difficulty:"hard", x:4, y:5.5, blocks:[], blockedBy:["wightman","fock"], sorry:17, file:"Physics/QFT/FreeField/ScalarField.lean" },
-  { id:"epstein_glaser", label:"Epstein-Glaser", phase:3, status:"planned", difficulty:"very-hard", x:5, y:6.5, blocks:[], blockedBy:[], sorry:0, file:"Physics/QFT/Renormalization/EpsteinGlaser.lean" },
-
-  // Phase 4: Lattice & Targets
-  { id:"lattice", label:"Lattice Gauge Theory", phase:4, status:"planned", difficulty:"hard", x:0, y:8, blocks:["wilson"], blockedBy:[], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean" },
-  { id:"wilson", label:"Wilson Action", phase:4, status:"planned", difficulty:"medium", x:1, y:8, blocks:["transfer"], blockedBy:["lattice"], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean" },
-  { id:"transfer", label:"Transfer Matrix", phase:4, status:"planned", difficulty:"hard", x:2, y:8, blocks:["lattice_gap"], blockedBy:["wilson"], sorry:0, file:"Physics/QFT/Constructive/TransferMatrix.lean" },
-  { id:"lattice_gap", label:"Lattice Mass Gap", phase:4, status:"planned", difficulty:"hard", x:3, y:8, blocks:["continuum"], blockedBy:["transfer","corr_decay"], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", milestone:true },
-  { id:"continuum", label:"Continuum Limit", phase:4, status:"planned", difficulty:"very-hard", x:4.5, y:8, blocks:["ym_mass_gap"], blockedBy:["lattice_gap","os_recon"], sorry:0, file:"Physics/QFT/Constructive/ContinuumLimit.lean" },
-  { id:"mass_gap_lattice", label:"Lattice Strategy", phase:4, status:"open", difficulty:"hard", x:5.5, y:8, blocks:["ym_mass_gap"], blockedBy:[], sorry:10, file:"Targets/MassGapFromLattice.lean" },
-  { id:"mass_gap_os", label:"Euclidean Strategy", phase:4, status:"open", difficulty:"hard", x:6.5, y:8, blocks:["ym_mass_gap"], blockedBy:[], sorry:14, file:"Targets/MassGapFromOS.lean" },
-
-  // Phase 1: Condensed Matter & Spectral Gap
-  { id:"crystal_lattice", label:"Crystal Lattice", phase:1, status:"open", difficulty:"medium", x:8, y:0, blocks:["tight_binding","bloch_theory"], blockedBy:[], sorry:3, file:"Physics/CondensedMatter/CrystalLattice.lean" },
-  { id:"tight_binding", label:"Tight Binding", phase:1, status:"open", difficulty:"medium", x:9, y:0, blocks:["band_gap"], blockedBy:["crystal_lattice"], sorry:6, file:"Physics/CondensedMatter/TightBinding.lean" },
-  { id:"bloch_theory", label:"Bloch Theory", phase:1, status:"open", difficulty:"medium", x:10, y:0, blocks:["band_gap"], blockedBy:["crystal_lattice"], sorry:2, file:"Physics/CondensedMatter/BlochTheory.lean" },
-  { id:"band_gap", label:"Band Gap = Mass Gap", phase:1, status:"open", difficulty:"hard", x:11, y:0, blocks:["spectral_hierarchy"], blockedBy:["tight_binding","bloch_theory","bf_bridge"], sorry:3, file:"Physics/CondensedMatter/BandGap.lean", milestone:true },
-  { id:"corr_decay", label:"Correlation Decay", phase:1, status:"open", difficulty:"hard", x:8, y:0.6, blocks:["lattice_gap"], blockedBy:["spectral_measure"], sorry:4, file:"Analysis/SpectralGap/CorrelationDecay.lean" },
-
-  // Phase 4: Spectral Gap Undecidability
-  { id:"gap_undecidability", label:"Gap Undecidability", phase:4, status:"open", difficulty:"very-hard", x:7.5, y:8, blocks:["spectral_hierarchy"], blockedBy:["bf_turing_complete","bf_it_from_bit"], sorry:3, file:"Targets/SpectralGapUndecidability.lean", milestone:true },
-
-  // Phase 5: The Prize
-  { id:"ym_mass_gap", label:"Yang-Mills Mass Gap", phase:5, status:"blocked", difficulty:"millennium", x:3, y:9.5, blocks:[], blockedBy:["wightman","mass_gap_def","ym_equations","compact_simple","continuum","bf_bridge"], sorry:5, file:"Targets/YangMillsMassGap.lean", milestone:true },
-  { id:"spectral_hierarchy", label:"Spectral Hierarchy", phase:5, status:"open", difficulty:"hard", x:9, y:9.5, blocks:[], blockedBy:["band_gap","gap_undecidability"], sorry:2, file:"Targets/SpectralGapHierarchy.lean" },
-
-  // Audit: LeanDojo comparison — Clay completeness gaps
-  { id:"leandojo_audit", label:"LeanDojo Audit", phase:5, status:"done", difficulty:"easy", x:5.5, y:10.3, blocks:["clustering","stress_tensor","local_op_assign","short_distance","ope","finite_mass"], blockedBy:[], sorry:0, file:"Audit/LeanDojo/Comparison.lean", audit:true },
-  { id:"clustering", label:"Clustering Property", phase:5, status:"planned", difficulty:"medium", x:1, y:10.3, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
-  { id:"stress_tensor", label:"Stress-Energy Tensor", phase:5, status:"planned", difficulty:"medium", x:2.2, y:10.3, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
-  { id:"local_op_assign", label:"Local Operator Map", phase:5, status:"planned", difficulty:"hard", x:3.4, y:10.5, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
-  { id:"short_distance", label:"Short-Distance Agreement", phase:5, status:"planned", difficulty:"medium", x:5.5, y:11.2, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
-  { id:"ope", label:"Operator Product Expansion", phase:5, status:"planned", difficulty:"medium", x:6.7, y:10.3, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true },
-  { id:"finite_mass", label:"Finite Mass (m < \u221e)", phase:5, status:"planned", difficulty:"easy", x:4.5, y:11.2, blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Targets/YangMillsMassGap.lean", audit:true },
-];
-
-var NODE_REFS = {
-  units: {
-    desc: "Type-safe dimensional analysis preventing unit errors in physics formulas",
-    relevance: "The Yang-Mills action S[A] = (1/4g\u00b2) \u222b Tr(F\u2227\u22c6F) involves coupling constants, field strengths, and integration measures that must be dimensionally consistent. Type-safe units prevent errors in the Lagrangian, Hamiltonian, and mass gap definition (\u0394 has dimensions of energy/mass).",
-    diffRationale: "Lean4 already has lean-units on Reservoir and a formal arXiv paper proving dimensions form an abelian group. PhysLean defines SI base units with NormedSpace structure. This is mostly integration work, not new mathematics.",
-    ref: "Buckingham pi theorem", url: "https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem",
-    links: [
-      { title: "Formalizing Dimensional Analysis in Lean (arXiv:2509.13142)", url: "https://arxiv.org/abs/2509.13142", type: "paper" },
-      { title: "lean-units: Compile-time dimensional analysis for Lean 4", url: "https://reservoir.lean-lang.org/@ecyrbe/lean-units", type: "lean" },
-      { title: "PhysLean: Digitalizing Physics in Lean 4", url: "https://physlean.com/", type: "lean" },
-      { title: "Buckingham pi theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem", type: "wiki" },
-    ]
-  },
-  unbounded_basic: {
-    desc: "Linear operators not defined on the full Hilbert space; foundation of quantum mechanics",
-    relevance: "Every physically meaningful quantum observable (position, momentum, Hamiltonian) is an unbounded operator. The Yang-Mills Hamiltonian H is unbounded and its spectral properties (mass gap = inf of positive spectrum) cannot even be stated without a rigorous unbounded operator theory.",
-    diffRationale: "Mathlib has LinearPMap (partial linear maps) and basic adjoint theory, but no dedicated unbounded operator library with closed operators, cores, or graph norms. Domain management creates pervasive dependent-type challenges with no existing solution to build on.",
-    ref: "Reed & Simon Vol. I, Ch. VIII", url: "https://en.wikipedia.org/wiki/Unbounded_operator",
-    links: [
-      { title: "Mathlib: InnerProductSpace.LinearPMap", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html", type: "mathlib" },
-      { title: "Mathlib: LinearPMap (partial linear maps)", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/LinearPMap.html", type: "mathlib" },
-      { title: "Unbounded operator (Wikipedia)", url: "https://en.wikipedia.org/wiki/Unbounded_operator", type: "wiki" },
-      { title: "Tao: Spectral theorem for unbounded symmetric operators", url: "https://terrytao.wordpress.com/2011/12/20/the-spectral-theorem-and-its-converses-for-unbounded-symmetric-operators/", type: "wiki" },
-      { title: "Spectral Theory Lecture Notes (Schnaubelt, KIT)", url: "https://iana.math.kit.edu/downloads/iana3/schnaubelt/Skripten/st-skript.pdf", type: "paper" },
-    ]
-  },
-  adjoint: {
-    desc: "Self-adjointness ensures real eigenvalues and spectral decomposition; symmetric \u2260 self-adjoint for unbounded ops",
-    relevance: "Self-adjointness of the Hamiltonian is the fundamental requirement for both the spectral theorem (needed to define the mass gap) and Stone\u2019s theorem (needed for unitary time evolution). The distinction between symmetric and self-adjoint is critical: only self-adjoint operators generate unitary groups and have unique spectral decompositions.",
-    diffRationale: "Mathlib has LinearPMap.adjoint and IsFormalAdjoint with basic properties, but proving self-adjointness requires the Riesz representation theorem applied to adjoint domains, and the symmetric-vs-self-adjoint distinction creates subtle domain equality proofs notoriously difficult in dependent type theory.",
-    ref: "Reed & Simon Vol. II, Ch. X", url: "https://en.wikipedia.org/wiki/Self-adjoint_operator",
-    links: [
-      { title: "Mathlib: InnerProductSpace.LinearPMap (adjoint)", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html", type: "mathlib" },
-      { title: "Self-adjoint operator (Wikipedia)", url: "https://en.wikipedia.org/wiki/Self-adjoint_operator", type: "wiki" },
-      { title: "Mathlib: InnerProductSpace.Positive", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Positive.html", type: "mathlib" },
-      { title: "nLab: self-adjoint operator", url: "https://ncatlab.org/nlab/show/self-adjoint+operator", type: "wiki" },
-    ]
-  },
-  spectrum: {
-    desc: "Resolvent set and spectral decomposition for unbounded operators",
-    relevance: "The mass gap is defined spectrally: \u0394 > 0 means the Hamiltonian\u2019s spectrum is {0} \u222a [\u0394, \u221e). The resolvent set, spectral decomposition into point/continuous/residual spectrum, and reality of the spectrum for self-adjoint operators are all prerequisites for the millennium problem statement.",
-    diffRationale: "Mathlib already has spectrum and resolventSet for Banach algebras with key results (resolvent set is open, spectrum is nonempty). Extending to unbounded operators requires defining the resolvent via (T - \u03bb)\u207b\u00b9 as a bounded operator, which is moderate since the algebraic framework exists.",
-    ref: "Reed & Simon Vol. I, Thm VII.11", url: "https://en.wikipedia.org/wiki/Spectrum_(functional_analysis)",
-    links: [
-      { title: "Mathlib: Spectrum.Basic (resolventSet, spectrum)", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Spectrum/Basic.html", type: "mathlib" },
-      { title: "Mathlib: InnerProductSpace.Spectrum", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html", type: "mathlib" },
-      { title: "Spectrum (functional analysis) \u2014 Wikipedia", url: "https://en.wikipedia.org/wiki/Spectrum_(functional_analysis)", type: "wiki" },
-      { title: "Mathlib: InnerProductSpace.Rayleigh", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Rayleigh.html", type: "mathlib" },
-    ]
-  },
-  spectral_measure: {
-    desc: "Projection-valued measures assigning orthogonal projections to Borel sets",
-    relevance: "PVMs are the mathematical language of quantum measurement and key ingredient of the spectral theorem. The mass gap definition requires the spectral measure E of the Hamiltonian: \u0394 > 0 iff E((0, \u0394)) = 0. Without PVMs, neither the spectral theorem nor the mass gap can be formally stated.",
-    diffRationale: "Mathlib has no projection-valued measures at all. Building PVMs requires: orthogonal projections as a Boolean algebra, \u03c3-additivity in the strong operator topology, multiplicativity E(A \u2229 B) = E(A)E(B), and integration of scalar functions against PVMs. This is foundational infrastructure that no proof assistant has formalized.",
-    ref: "Reed & Simon Vol. I, Ch. VII", url: "https://en.wikipedia.org/wiki/Projection-valued_measure",
-    links: [
-      { title: "Projection-valued measure (Wikipedia)", url: "https://en.wikipedia.org/wiki/Projection-valued_measure", type: "wiki" },
-      { title: "Spectral theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spectral_theorem", type: "wiki" },
-      { title: "Mathlib: MeasureSpaceDef (measure theory foundations)", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.html", type: "mathlib" },
-      { title: "Spectral Theorem for Unbounded Self-Adjoint Operators (Springer)", url: "https://link.springer.com/chapter/10.1007/978-1-4614-7116-5_10", type: "paper" },
-    ]
-  },
-  spectral_thm: {
-    desc: "Every self-adjoint operator has a unique spectral decomposition T = \u222b \u03bb dE(\u03bb)",
-    relevance: "THE foundational result connecting operator theory to quantum physics. It allows defining functions of the Hamiltonian (e\u207b\u2071\u1d57\u1d34 for time evolution, E([0,\u0394]) for mass gap projections), and is a hard prerequisite for both Stone\u2019s theorem and the mass gap definition.",
-    diffRationale: "Mathlib has spectral theory for bounded self-adjoint operators but NOT the unbounded version. The proof requires either the bounded transform or Cayley transform, both needing PVMs (themselves unformalized). This is a ~1000-line textbook proof with no existing formalization in any proof assistant.",
-    ref: "Reed & Simon Vol. I, Thm VIII.4", url: "https://en.wikipedia.org/wiki/Spectral_theorem",
-    links: [
-      { title: "Spectral theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spectral_theorem", type: "wiki" },
-      { title: "Tao: Spectral theorem for unbounded symmetric operators", url: "https://terrytao.wordpress.com/2011/12/20/the-spectral-theorem-and-its-converses-for-unbounded-symmetric-operators/", type: "wiki" },
-      { title: "Mathlib: InnerProductSpace.Spectrum (bounded case)", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html", type: "mathlib" },
-      { title: "Stone\u2019s theorem and spectral theorem (lecture notes)", url: "https://math.ou.edu/~cremling/teaching/lecturenotes/fa-new/ln13.pdf", type: "paper" },
-    ]
-  },
-  stones_thm: {
-    desc: "Bijection between self-adjoint operators and strongly continuous unitary groups U(t) = e\u207b\u2071\u1d57\u1d2c",
-    relevance: "Establishes the correspondence between self-adjoint operators (observables/Hamiltonians) and time evolution U(t) = e\u207b\u2071\u1d57\u1d2c. Essential for Yang-Mills because it connects the Hamiltonian\u2019s spectral gap (mass gap) to the dynamical time evolution of the quantum field theory.",
-    diffRationale: "Forward direction follows from the spectral theorem via e\u207b\u2071\u1d57\u1d2c = \u222b e\u207b\u2071\u1d57\u03bb dE(\u03bb), inheriting its very-hard dependency. Reverse requires proving the generator is self-adjoint (not merely symmetric), involving graph closure arguments. No formalization exists in any proof assistant.",
-    ref: "Reed & Simon Vol. I, Thm VIII.7", url: "https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups",
-    links: [
-      { title: "Stone\u2019s theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups", type: "wiki" },
-      { title: "Stone\u2019s theorem lecture notes (OU)", url: "https://math.ou.edu/~cremling/teaching/lecturenotes/fa-new/ln13.pdf", type: "paper" },
-      { title: "Mathlib overview: available analysis", url: "https://leanprover-community.github.io/mathlib-overview.html", type: "mathlib" },
-    ]
-  },
-  schwartz: {
-    desc: "Rapidly decreasing smooth functions; natural domain for Fourier transforms",
-    relevance: "Schwartz space S(\u211d\u207f) is the test function space for tempered distributions. Quantum fields in the Wightman axioms are operator-valued tempered distributions taking Schwartz functions as inputs. Without formalized Schwartz space, the Wightman axioms cannot be stated.",
-    diffRationale: "Mathlib ALREADY HAS SchwartzSpace with seminorms and locally convex topology. Moritz Doll\u2019s arXiv paper (2510.24060) further formalizes Schwartz functions and tempered distributions in Lean4 including the Fourier transform extension to L\u00b2. Primarily integration work on existing foundations.",
-    ref: "Rudin, Functional Analysis Ch. 7", url: "https://en.wikipedia.org/wiki/Schwartz_space",
-    links: [
-      { title: "Mathlib: SchwartzSpace", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace.html", type: "mathlib" },
-      { title: "Doll: Formalizing Schwartz functions (arXiv:2510.24060)", url: "https://arxiv.org/abs/2510.24060", type: "paper" },
-      { title: "Schwartz space (Wikipedia)", url: "https://en.wikipedia.org/wiki/Schwartz_space", type: "wiki" },
-      { title: "Doll\u2019s Lean4 formal_schwartz branch", url: "https://github.com/mcdoll/mathlib4/tree/formal_schwartz", type: "lean" },
-    ]
-  },
-  tempered_dist: {
-    desc: "Continuous linear functionals on Schwartz space; includes Dirac delta",
-    relevance: "Quantum fields in the Wightman framework are operator-valued tempered distributions: maps from S(\u211d\u207f) to operators on Hilbert space. The Wightman axioms require fields to be tempered so their Fourier transforms exist (needed for the positive energy/spectrum condition axiom).",
-    diffRationale: "Doll\u2019s formalization (arXiv:2510.24060) provides Schwartz functions and tempered distributions in Lean4 including Sobolev spaces. However, this is on a branch (not Mathlib main), and the nuclear topology on S and completeness of S\u2019 needed for Wightman go beyond what\u2019s been formalized.",
-    ref: "Reed & Simon Vol. I, Ch. V", url: "https://en.wikipedia.org/wiki/Distribution_(mathematics)#Tempered_distributions_and_Fourier_transform",
-    links: [
-      { title: "Doll: Formalizing tempered distributions (arXiv:2510.24060)", url: "https://arxiv.org/abs/2510.24060", type: "paper" },
-      { title: "Tempered distribution (Wikipedia)", url: "https://en.wikipedia.org/wiki/Distribution_(mathematics)#Tempered_distributions_and_Fourier_transform", type: "wiki" },
-      { title: "Mathlib: SchwartzSpace (foundation)", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace.html", type: "mathlib" },
-      { title: "Doll\u2019s Lean4 source code", url: "https://github.com/mcdoll/mathlib4/tree/formal_schwartz", type: "lean" },
-    ]
-  },
-  ovd: {
-    desc: "Maps from test functions to operators on Hilbert space; quantum fields are these",
-    relevance: "Quantum fields ARE operator-valued distributions: for each test function f \u2208 S(\u211d\u2074), the quantum field \u03c6(f) is an unbounded operator on Hilbert space. This is Wightman Axiom W3 and is the mathematical object the entire Yang-Mills problem is about \u2014 proving a specific OVD exists and has a mass gap.",
-    diffRationale: "Requires combining three independently hard formalizations: tempered distributions (partial), unbounded operators (no library), and strong operator topology on unbounded operators (absent from Mathlib). No proof assistant has formalized OVDs. Domain management for \u03c6(f)\u03c6(g) on dense invariant domains is a dependent-type nightmare.",
-    ref: "Streater & Wightman, Ch. 3", url: "https://en.wikipedia.org/wiki/Wightman_axioms",
-    links: [
-      { title: "Wightman axioms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wightman_axioms", type: "wiki" },
-      { title: "Wightman QFT (Scholarpedia)", url: "http://www.scholarpedia.org/article/Wightman_quantum_field_theory", type: "wiki" },
-      { title: "Wightman axioms (nLab)", url: "https://ncatlab.org/nlab/show/Wightman+axioms", type: "wiki" },
-      { title: "Axioms of Relativistic QFT (LMU lecture notes)", url: "https://www.mathematik.uni-muenchen.de/~schotten/LNP-cft-pdf/08_978-3-540-68625-5_Ch08_23-08-08.pdf", type: "paper" },
-    ]
-  },
-  gaussian: {
-    desc: "Probability measures on infinite-dimensional spaces; basis for path integrals",
-    relevance: "The Euclidean path integral for Yang-Mills is formally a Gaussian measure perturbed by the interaction. Constructive QFT (Glimm-Jaffe program) builds the Yang-Mills measure as a limit of Gaussians on finite-dimensional approximations. Gaussian measures are the mathematical foundation for making the path integral rigorous.",
-    diffRationale: "Degenne\u2019s Brownian motion project (arXiv:2511.20118) has formalized Gaussian measures on Banach/Hilbert spaces in Lean4 including the Kolmogorov extension theorem, but this is being migrated to Mathlib and is not yet merged. Cameron-Martin theory and infinite-dimensional integration-by-parts are missing.",
-    ref: "Glimm & Jaffe, Ch. 3", url: "https://en.wikipedia.org/wiki/Gaussian_measure",
-    links: [
-      { title: "Degenne: Formalization of Brownian motion (arXiv:2511.20118)", url: "https://arxiv.org/abs/2511.20118", type: "paper" },
-      { title: "Brownian motion Lean4 formalization (GitHub)", url: "https://github.com/RemyDegenne/brownian-motion", type: "lean" },
-      { title: "Gaussian measure (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gaussian_measure", type: "wiki" },
-      { title: "Brownian motion blueprint (Lean4)", url: "https://remydegenne.github.io/brownian-motion/blueprint/", type: "lean" },
-    ]
-  },
-  refl_pos: {
-    desc: "Euclidean time reflection symmetry ensuring unitarity of the reconstructed theory",
-    relevance: "Reflection positivity is the key OS axiom enabling reconstruction of a unitary Minkowski QFT from Euclidean correlators. For Yang-Mills, the most promising constructive approach (Balaban, Glimm-Jaffe) works in Euclidean space and needs reflection positivity to recover a physical Hilbert space with a self-adjoint Hamiltonian whose spectrum defines the mass gap.",
-    diffRationale: "No proof assistant has formalized reflection positivity. It requires Gaussian measures on function spaces (partial), a time-reflection operator \u0398 on Euclidean path space, the OS positivity condition \u27e8\u0398f, f\u27e9 \u2265 0, and a GNS-like Hilbert space construction as a quotient. The interplay between measure theory, operator theory, and geometric time-reflection is highly non-trivial.",
-    ref: "Osterwalder & Schrader (1973)", url: "https://en.wikipedia.org/wiki/Schwinger_function",
-    links: [
-      { title: "Neeb & Olafsson: Reflection Positivity (arXiv:1802.09037)", url: "https://arxiv.org/abs/1802.09037", type: "paper" },
-      { title: "Jaffe: Reflection Positivity Then and Now (arXiv:1802.07880)", url: "https://arxiv.org/abs/1802.07880", type: "paper" },
-      { title: "OS axioms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Schwinger_function", type: "wiki" },
-      { title: "Jaffe: Constructive QFT Perspective (arXiv:1203.3991)", url: "https://arxiv.org/abs/1203.3991", type: "paper" },
-      { title: "Jaffe & Witten: Quantum Yang-Mills Theory (Clay)", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf", type: "paper" },
-    ]
-  },
-  matrix_lie: {
-    desc: "SU(n), SO(n) as smooth manifolds with group structure; gauge symmetry groups",
-    relevance: "Matrix Lie groups serve as the gauge symmetry groups in Yang-Mills theory. The Clay problem requires a compact simple Lie group G, and all such groups are matrix Lie groups \u2014 making their formalization the algebraic foundation of the entire proof.",
-    diffRationale: "Mathlib4 has the LieGroup typeclass, GL(n) as a Lie group instance, and algebraic groups U(n)/SU(n)/SL(n)/O(n) as matrix subgroups. Medium difficulty comes from bridging these: proving matrix subgroups inherit smooth manifold structure and satisfy LieGroup, which requires submanifold theory Mathlib has only partially.",
-    ref: "Hall, Lie Groups Ch. 1-3", url: "https://en.wikipedia.org/wiki/Matrix_group",
-    links: [
-      { title: "Mathlib: LieGroup typeclass", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/Algebra/LieGroup.html", type: "mathlib" },
-      { title: "Mathlib: UnitsOfNormedAlgebra (GL(n) instance)", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/Instances/UnitsOfNormedAlgebra.html", type: "mathlib" },
-      { title: "Mathlib: UnitaryGroup", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/UnitaryGroup.html", type: "mathlib" },
-      { title: "Wikipedia: Matrix group", url: "https://en.wikipedia.org/wiki/Matrix_group", type: "wiki" },
-    ]
-  },
-  compact_simple: {
-    desc: "Classification of compact simple Lie groups; constrains which gauge theories exist",
-    relevance: "The Clay problem statement literally requires \u2018a compact simple non-abelian Lie group G\u2019 as gauge group. The classification (A\u2099, B\u2099, C\u2099, D\u2099, E\u2086, E\u2087, E\u2088, F\u2084, G\u2082) constrains which gauge theories exist and is needed to universally quantify the theorem.",
-    diffRationale: "Mathlib4 has semisimple/simple Lie algebra definitions, Killing form, root systems, Cartan matrices, and Weyl groups. But the full Dynkin classification is not complete, and the bridge from compact simple Lie GROUPS to simple Lie ALGEBRAS (via the Lie group-algebra correspondence) is missing.",
-    ref: "Knapp, Representation Theory", url: "https://en.wikipedia.org/wiki/Simple_Lie_group#Compact",
-    links: [
-      { title: "Mathlib: Semisimple Lie algebras", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Semisimple/Basic.html", type: "mathlib" },
-      { title: "Mathlib: Killing form", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Killing.html", type: "mathlib" },
-      { title: "Mathlib: Root systems and Cartan matrices", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/RootSystem/CartanMatrix.html", type: "mathlib" },
-      { title: "Classification of compact simple Lie groups (Wikipedia)", url: "https://en.wikipedia.org/wiki/Simple_Lie_group#Compact", type: "wiki" },
-    ]
-  },
-  principal_bundle: {
-    desc: "Fiber bundle with structure group G acting freely on fibers; geometric home of gauge fields",
-    relevance: "Principal G-bundles are the geometric stage on which gauge theory is performed. A gauge field (connection) lives on a principal bundle, curvature is the bundle\u2019s curvature 2-form, and gauge transformations are bundle automorphisms. Without principal bundles, the Yang-Mills action cannot be stated.",
-    diffRationale: "Mathlib4 has topological/smooth fiber bundles and vector bundles, but NO principal bundle definition. The FiberBundle API uses type families E : B \u2192 Type* rather than projections P \u2192 M, making principal bundles non-trivial. Must define free right G-action, equivariant trivializations, and smooth structure \u2014 significant original work.",
-    ref: "Nakahara, Ch. 9", url: "https://en.wikipedia.org/wiki/Principal_bundle",
-    links: [
-      { title: "Mathlib: FiberBundle.Basic", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Basic.html", type: "mathlib" },
-      { title: "Mathlib: Smooth vector bundles", url: "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/Geometry/Manifold/VectorBundle", type: "mathlib" },
-      { title: "Principal bundle (Wikipedia)", url: "https://en.wikipedia.org/wiki/Principal_bundle", type: "wiki" },
-      { title: "nLab: Connection on a bundle", url: "https://ncatlab.org/nlab/show/connection+on+a+bundle", type: "wiki" },
-    ]
-  },
-  connection: {
-    desc: "Ehresmann connection: Lie-algebra-valued 1-form on the total space encoding parallel transport",
-    relevance: "A connection on a principal G-bundle IS the gauge field. The gauge potential A\u03bc in Yang-Mills is the local representative of an Ehresmann connection. Without connections, there is no gauge field to write an action for.",
-    diffRationale: "Requires combining partially-available pieces: Lie-algebra-valued differential forms (exterior algebra exists but not diff forms on manifolds), the adjoint representation Ad : G \u2192 Aut(\ud835\udd24), and fundamental vector fields. Mathlib4 recently added CovariantDerivative for vector bundles, but principal connections need the full Ehresmann machinery on the total space.",
-    ref: "Nakahara, Ch. 10", url: "https://en.wikipedia.org/wiki/Connection_(principal_bundle)",
-    links: [
-      { title: "Mathlib: CovariantDerivative on vector bundles", url: "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/Geometry/Manifold/VectorBundle/CovariantDerivative", type: "mathlib" },
-      { title: "Mathlib: Lie algebra of a Lie group", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/GroupLieAlgebra.html", type: "mathlib" },
-      { title: "Connection (principal bundle) \u2014 Wikipedia", url: "https://en.wikipedia.org/wiki/Connection_(principal_bundle)", type: "wiki" },
-      { title: "Kobayashi & Nomizu: Foundations of Diff. Geometry Vol. I, Ch. II", url: "https://onlinelibrary.wiley.com/doi/book/10.1002/9781119500438", type: "paper" },
-    ]
-  },
-  curvature: {
-    desc: "Curvature 2-form F = dA + A\u2227A; measures failure of parallel transport to commute",
-    relevance: "The curvature F appears directly in the Yang-Mills action S[A] = (1/4g\u00b2) \u222b Tr(F\u2227\u22c6F) and in the field equations d_A \u22c6F = 0. It encodes all gauge-invariant physical information about the connection and is the non-abelian generalization of the electromagnetic field tensor.",
-    diffRationale: "Given upstream connection definitions, curvature is derived via the structure equation. Medium difficulty reflects that computing F = dA + [A,A] requires exterior derivatives of Lie-algebra-valued forms and the Lie bracket \u2014 straightforward given upstream definitions but needing careful formalization of the wedge product for \ud835\udd24-valued forms.",
-    ref: "Nakahara, Ch. 10.3", url: "https://en.wikipedia.org/wiki/Curvature_form",
-    links: [
-      { title: "Mathlib: ExteriorAlgebra.Basic", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/ExteriorAlgebra/Basic.html", type: "mathlib" },
-      { title: "Curvature form (Wikipedia)", url: "https://en.wikipedia.org/wiki/Curvature_form", type: "wiki" },
-      { title: "nLab: Yang-Mills theory", url: "https://ncatlab.org/nlab/show/Yang-Mills+theory", type: "wiki" },
-      { title: "Nakahara: Geometry, Topology and Physics, Ch. 10.3", url: "https://www.taylorfrancis.com/books/mono/10.1201/9781315275826/geometry-topology-physics-mikio-nakahara", type: "paper" },
-    ]
-  },
-  hodge: {
-    desc: "Hodge dual maps k-forms to (n-k)-forms using the metric; needed for Yang-Mills action",
-    relevance: "The Hodge star is essential for the Yang-Mills action: S[A] = \u222b Tr(F\u2227\u22c6F). Without it, the Yang-Mills equations d_A \u22c6F = 0 cannot be formulated. It encodes the Riemannian metric of spacetime into the differential form language.",
-    diffRationale: "Mathlib4 has exterior algebras with wedge products and grading, inner product spaces, and Riemannian manifolds, but NO Hodge star operator. The definition is straightforward (use the metric to identify k-forms with (n-k)-forms via the volume form), but requires connecting exterior powers with the fiber metric \u2014 bridging algebraic and geometric sides currently separate in Mathlib.",
-    ref: "Nakahara, Ch. 7.9", url: "https://en.wikipedia.org/wiki/Hodge_star_operator",
-    links: [
-      { title: "Mathlib: ExteriorAlgebra.Basic", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/ExteriorAlgebra/Basic.html", type: "mathlib" },
-      { title: "Mathlib: Riemannian vector bundles", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/VectorBundle/Riemannian.html", type: "mathlib" },
-      { title: "Hodge star operator (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hodge_star_operator", type: "wiki" },
-      { title: "Mathlib: ExteriorPower.Pairing", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/ExteriorPower/Pairing.html", type: "mathlib" },
-    ]
-  },
-  ym_action: {
-    desc: "S[A] = (1/4g\u00b2) \u222b Tr(F\u2227\u22c6F); the classical Yang-Mills functional",
-    relevance: "THE defining functional of Yang-Mills theory. Classical field equations arise as its Euler-Lagrange equations, and the quantum theory (whose existence is the Millennium Problem) is formally defined by the path integral over this action. Every downstream component derives from this functional.",
-    diffRationale: "Sits at the confluence of multiple missing Mathlib components: curvature F requires connections on principal bundles (absent), Hodge star (absent), integration of bundle-valued forms on manifolds (requires combining measure theory with manifold theory), and the Killing form trace. Each dependency is individually substantial.",
-    ref: "Jaffe & Witten (2000)", url: "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
-    links: [
-      { title: "nLab: Yang-Mills theory (action functional)", url: "https://ncatlab.org/nlab/show/Yang-Mills+theory", type: "wiki" },
-      { title: "Jaffe & Witten: Quantum Yang-Mills Theory (Clay, PDF)", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf", type: "paper" },
-      { title: "Donaldson & Kronheimer: Geometry of 4-Manifolds, Ch. 2", url: "https://global.oup.com/academic/product/the-geometry-of-4-manifolds-9780198502692", type: "paper" },
-      { title: "Yang-Mills theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory", type: "wiki" },
-    ]
-  },
-  ym_equations: {
-    desc: "Euler-Lagrange equations d_A \u22c6F = 0 plus Bianchi identity d_A F = 0",
-    relevance: "The Yang-Mills equations are the equations of motion for gauge fields. Classical solutions (instantons, monopoles, flat connections) are the starting point for the quantum theory. They encode gauge covariance and are the non-abelian generalization of Maxwell\u2019s equations.",
-    diffRationale: "Medium because once the Yang-Mills action is defined, the equations are its Euler-Lagrange equations. The covariant exterior derivative d_A on ad(P)-valued forms is a standard construction. The Bianchi identity d_A F = 0 follows from d\u00b2 = 0 and the Jacobi identity. Main work is defining d_A properly.",
-    ref: "Donaldson & Kronheimer, Ch. 2", url: "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_equations",
-    links: [
-      { title: "Yang-Mills equations (Wikipedia)", url: "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_equations", type: "wiki" },
-      { title: "nLab: Yang-Mills theory (equations of motion)", url: "https://ncatlab.org/nlab/show/Yang-Mills+theory", type: "wiki" },
-      { title: "Yang-Mills existence and mass gap (Wikipedia)", url: "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap", type: "wiki" },
-    ]
-  },
-  lagrangian: {
-    desc: "Action principle and Euler-Lagrange equations from calculus of variations",
-    relevance: "The Yang-Mills action IS a Lagrangian: the field equations are its Euler-Lagrange equations. Lagrangian mechanics provides the variational framework turning the action functional into field equations, and Noether\u2019s theorem (which depends on this formalism) gives conserved currents from gauge symmetry.",
-    diffRationale: "Hard because formalizing calculus of variations requires functional derivatives (Fr\u00e9chet derivatives on infinite-dimensional function spaces). Mathlib4 has Fr\u00e9chet derivatives on normed spaces but not variational calculus. PhysLean has begun work (EulerLagrange.lean) but the field-theoretic (infinite-dimensional) case is not covered.",
-    ref: "Arnold, Mathematical Methods of Classical Mechanics", url: "https://en.wikipedia.org/wiki/Lagrangian_mechanics",
-    links: [
-      { title: "PhysLean: Euler-Lagrange equations", url: "https://github.com/HEPLean/PhysLean/tree/master/PhysLean/ClassicalMechanics", type: "lean" },
-      { title: "PhysLean: Variational calculus", url: "https://github.com/HEPLean/PhysLean/tree/master/PhysLean/Mathematics/VariationalCalculus", type: "lean" },
-      { title: "Mathlib: Fr\u00e9chet derivative", url: "https://github.com/leanprover-community/mathlib4/tree/master/Mathlib/Analysis/Calculus/FDeriv", type: "mathlib" },
-      { title: "Lagrangian mechanics (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lagrangian_mechanics", type: "wiki" },
-    ]
-  },
-  noether: {
-    desc: "Every continuous symmetry yields a conserved quantity; energy, momentum, charge",
-    relevance: "Gauge invariance of the Yang-Mills action implies conservation of the non-abelian charge current. In the quantum theory, this becomes the Ward-Takahashi identities constraining correlation functions. Translation invariance gives energy-momentum conservation essential for defining the mass gap spectrally.",
-    diffRationale: "Medium because the particle mechanics version is a straightforward application of Euler-Lagrange plus chain rule. The hard field-theoretic version (jet bundles, gauge symmetries) can be deferred. Given PhysLean\u2019s EulerLagrange.lean, the particle version should be achievable.",
-    ref: "Noether (1918)", url: "https://en.wikipedia.org/wiki/Noether%27s_theorem",
-    links: [
-      { title: "PhysLean: Classical mechanics Lagrangian module", url: "https://github.com/HEPLean/PhysLean/tree/master/PhysLean/ClassicalMechanics/Lagrangian", type: "lean" },
-      { title: "nLab: Noether\u2019s theorem (jet bundle formulation)", url: "https://ncatlab.org/nlab/show/Noether%27s+theorem", type: "wiki" },
-      { title: "Noether\u2019s theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Noether%27s_theorem", type: "wiki" },
-      { title: "HEPLean/PhysLean (arXiv:2405.08863)", url: "https://arxiv.org/abs/2405.08863", type: "paper" },
-    ]
-  },
-  wightman: {
-    desc: "7 axioms defining a relativistic QFT: Hilbert space, Poincar\u00e9 covariance, locality, spectrum condition, vacuum, completeness, temperedness",
-    relevance: "The Wightman axioms are the formal mathematical definition of a relativistic QFT. The Clay Millennium Problem literally asks for a Wightman theory (or equivalent OS theory) for Yang-Mills \u2014 they are the target language in which the mass gap theorem must be stated.",
-    diffRationale: "Requires operator-valued tempered distributions (not in Mathlib), the Poincar\u00e9 group acting unitarily with positive-energy spectral condition, and a domain for field operator products \u2014 each a substantial gap requiring unbounded operator theory, distribution theory, and Lie group representations.",
-    ref: "Streater & Wightman (1964)", url: "https://en.wikipedia.org/wiki/Wightman_axioms",
-    links: [
-      { title: "Wightman axioms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wightman_axioms", type: "wiki" },
-      { title: "Wightman axioms (nLab)", url: "https://ncatlab.org/nlab/show/Wightman+axioms", type: "wiki" },
-      { title: "Jaffe & Witten: Quantum Yang-Mills Theory (Clay, PDF)", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf", type: "paper" },
-      { title: "LeanMillenniumPrizeProblems (Lean4)", url: "https://github.com/lean-dojo/LeanMillenniumPrizeProblems", type: "lean" },
-      { title: "Wightman QFT (Scholarpedia)", url: "http://www.scholarpedia.org/article/Wightman_quantum_field_theory", type: "wiki" },
-    ]
-  },
-  mass_gap_def: {
-    desc: "Spectral gap \u0394 > 0 of the Hamiltonian: spectrum is {0} \u222a [\u0394, \u221e)",
-    relevance: "The mass gap is the central quantity of the Millennium Problem \u2014 the statement asks to prove the Hamiltonian\u2019s spectrum has the form {0} \u222a [\u0394, \u221e) with \u0394 > 0. Without a rigorous spectral definition, the theorem statement itself cannot be expressed.",
-    diffRationale: "For bounded self-adjoint operators, Mathlib already has spectrum and spectral theory. Medium difficulty arises from needing to extend to unbounded operators via projection-valued measures \u2014 the definitions are straightforward once spectral measure machinery exists, but that machinery is the bottleneck.",
-    ref: "Jaffe & Witten (2000), p.3", url: "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
-    links: [
-      { title: "Mass gap (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mass_gap", type: "wiki" },
-      { title: "Yang-Mills mass gap (nLab)", url: "https://ncatlab.org/nlab/show/mass+gap", type: "wiki" },
-      { title: "Mathlib: InnerProductSpace.Spectrum", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html", type: "mathlib" },
-      { title: "Yang-Mills existence and mass gap (Wikipedia)", url: "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap", type: "wiki" },
-    ]
-  },
-  os_axioms: {
-    desc: "Euclidean axioms equivalent to Wightman via Wick rotation; often easier to verify",
-    relevance: "The OS axioms provide the Euclidean formulation of QFT, the natural setting for lattice gauge theory and constructive methods. All practical approaches to the mass gap (Balaban\u2019s program, lattice Monte Carlo) work in Euclidean space and must satisfy OS axioms to guarantee a valid Minkowski QFT via reconstruction.",
-    diffRationale: "Requires formalizing Schwinger functions as distributions on (\u211d\u1d48)\u207f with analyticity, symmetry, clustering, and reflection positivity properties. Reflection positivity is particularly subtle \u2014 it involves a quadratic form via time-reflection that must be shown positive, connecting to measure theory on distributional spaces not available in Mathlib.",
-    ref: "Osterwalder & Schrader (1973, 1975)", url: "https://en.wikipedia.org/wiki/Schwinger_function",
-    links: [
-      { title: "Schwinger function / OS axioms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Schwinger_function", type: "wiki" },
-      { title: "OS theorem (nLab)", url: "https://ncatlab.org/nlab/show/Osterwalder-Schrader+theorem", type: "wiki" },
-      { title: "Jaffe: Constructive QFT (arXiv:1203.3991)", url: "https://arxiv.org/abs/1203.3991", type: "paper" },
-      { title: "Jaffe: Constructive Quantum Field Theory", url: "https://www.arthurjaffe.com/Assets/pdf/CQFT.pdf", type: "paper" },
-    ]
-  },
-  os_recon: {
-    desc: "Reconstruct Minkowski QFT from Euclidean correlators satisfying OS axioms",
-    relevance: "The reconstruction theorem is the bridge from Euclidean to Minkowski physics \u2014 the mechanism by which lattice gauge theory results can yield a genuine relativistic QFT. Without it, lattice mass gap results cannot produce the Millennium Problem\u2019s conclusion.",
-    diffRationale: "Involves analytic continuation from Euclidean to Minkowski (Wick rotation t \u2192 -it), requiring that Schwinger functions satisfying OS0-OS4 plus a growth condition analytically continue to Wightman distributions. The original OS proof had a gap requiring the extra condition E0\u2019. Formalizing this delicate interplay of distribution theory and analytic continuation is a multi-month effort.",
-    ref: "Osterwalder & Schrader (1975)", url: "https://ncatlab.org/nlab/show/Osterwalder-Schrader+theorem",
-    links: [
-      { title: "OS theorem (nLab)", url: "https://ncatlab.org/nlab/show/Osterwalder-Schrader+theorem", type: "wiki" },
-      { title: "Hamiltonian Renormalisation from OS Reconstruction (arXiv:1711.05685)", url: "https://arxiv.org/abs/1711.05685", type: "paper" },
-      { title: "Glimm & Jaffe: Quantum Physics (Functional Integral)", url: "https://books.google.com/books/about/Quantum_Physics.html?id=VSjjBwAAQBAJ", type: "paper" },
-      { title: "Summers: Perspective on Constructive QFT (arXiv:1203.3991)", url: "https://arxiv.org/pdf/1203.3991", type: "paper" },
-    ]
-  },
-  free_field: {
-    desc: "Free massive scalar: first complete Wightman theory. Proves the axioms are satisfiable",
-    relevance: "The simplest non-trivial Wightman theory and essential test case \u2014 if our formalization cannot construct the free field and prove it satisfies the axioms, the framework is broken. It provides the mass gap = m example and the Fock space structure that interacting theories perturb around.",
-    diffRationale: "Construction requires the symmetric Fock space over the mass-shell Hilbert space L\u00b2(H_m), creation/annihilation operators as unbounded operators, smearing with test functions for OVDs, and verifying all 7 Wightman axioms. Each step touches analysis infrastructure (Sobolev spaces, distributional kernels, oscillatory integrals) that Mathlib lacks.",
-    ref: "Reed & Simon Vol. II, Ch. X.7", url: "https://en.wikipedia.org/wiki/Free_field",
-    links: [
-      { title: "Wightman axioms \u2014 free field (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wightman_axioms", type: "wiki" },
-      { title: "QFT Wightman axioms (Oxford lecture notes)", url: "https://users.ox.ac.uk/~mert2060/GeomQuant/Wightman-Axioms.pdf", type: "paper" },
-      { title: "Ford: Quantum Field Theory I \u2014 Free Fields", url: "https://nicf.net/articles/qft-free-fields/", type: "wiki" },
-      { title: "Fock space (Encyclopedia of Mathematics)", url: "https://encyclopediaofmath.org/wiki/Fock_space", type: "wiki" },
-    ]
-  },
-  fock: {
-    desc: "Symmetric/antisymmetric tensor algebra over single-particle Hilbert space",
-    relevance: "Fock space is the Hilbert space of multi-particle quantum states and natural habitat for free quantum fields. The vacuum, particle number operator, creation/annihilation operators, and free-field Hamiltonian all live here. It is the starting point for perturbative and constructive approaches to interacting QFT.",
-    diffRationale: "Building bosonic Fock space F(H) = \u2102 \u2295 H \u2295 Sym\u00b2(H) \u2295 ... requires completed symmetric tensor products of Hilbert spaces and direct sum completion. Mathlib has tensor products and exterior algebras but NOT symmetric tensor products of Hilbert spaces with their inner product, nor infinite direct sums with Fock inner product. Creation/annihilation operators are unbounded, adding another dependency.",
-    ref: "Reed & Simon Vol. II, Ch. X.7", url: "https://en.wikipedia.org/wiki/Fock_space",
-    links: [
-      { title: "Fock space (Wikipedia)", url: "https://en.wikipedia.org/wiki/Fock_space", type: "wiki" },
-      { title: "Fock space (Encyclopedia of Mathematics)", url: "https://encyclopediaofmath.org/wiki/Fock_space", type: "wiki" },
-      { title: "Mathlib overview: Algebra (tensor products, exterior algebra)", url: "https://leanprover-community.github.io/mathlib-overview.html", type: "mathlib" },
-      { title: "Fock Space: A Model of Linear Exponential Types (Blute et al.)", url: "https://www.math.mcgill.ca/rags/fock/fock.pdf", type: "paper" },
-    ]
-  },
-  schrodinger: {
-    desc: "i\u0127 \u2202\u03c8/\u2202t = H\u03c8; time evolution from Stone\u2019s theorem applied to the Hamiltonian",
-    relevance: "Governs time evolution in QM and QFT. Via Stone\u2019s theorem, it establishes the correspondence between self-adjoint Hamiltonians and unitary time evolution \u2014 the mechanism making the mass gap (a spectral property of H) physically meaningful as the decay rate of correlations.",
-    diffRationale: "The rigorous statement via Stone\u2019s theorem requires Mathlib\u2019s existing semigroup theory plus the spectral theorem for unbounded self-adjoint operators. The equation itself is a definition once Stone\u2019s theorem is available, but that theorem is the substantial prerequisite.",
-    ref: "Reed & Simon Vol. II, Ch. X", url: "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation",
-    links: [
-      { title: "Stone\u2019s theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups", type: "wiki" },
-      { title: "Stone\u2019s theorem lecture notes (OU)", url: "https://math.ou.edu/~cremling/teaching/lecturenotes/fa-new/ln13.pdf", type: "paper" },
-      { title: "Mathlib: InnerProductSpace.LinearPMap", url: "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html", type: "mathlib" },
-    ]
-  },
-  epstein_glaser: {
-    desc: "Causal perturbation theory: renormalization as extension of distributions, no cutoffs needed",
-    relevance: "Provides a mathematically rigorous framework for renormalization avoiding ill-defined manipulations. For Yang-Mills, it offers a rigorous perturbative expansion respecting causality and Lorentz covariance \u2014 essential for connecting the perturbative regime (asymptotic freedom) to the non-perturbative mass gap.",
-    diffRationale: "Core construction requires extending distributions defined away from diagonals to all of spacetime \u2014 a subtle problem involving H\u00f6rmander\u2019s scaling degree and causal factorization. Demands tempered distributions on \u211d\u207f (not in Mathlib), wavefront set analysis, and the inductive Bogoliubov-Epstein-Glaser construction, each a research-level formalization project.",
-    ref: "Epstein & Glaser (1973)", url: "https://en.wikipedia.org/wiki/Causal_perturbation_theory",
-    links: [
-      { title: "Causal perturbation theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Causal_perturbation_theory", type: "wiki" },
-      { title: "Causal perturbation theory (nLab)", url: "https://ncatlab.org/nlab/show/causal+perturbation+theory", type: "wiki" },
-      { title: "Multiplicative Renormalization in CPT (arXiv:2512.09918)", url: "https://arxiv.org/abs/2512.09918", type: "paper" },
-      { title: "Prange: Epstein-Glaser Renormalization (DESY thesis)", url: "https://www.physik.uni-hamburg.de/th2/ag-fredenhagen/dokumente/desy-thesis-00-047.pdf", type: "paper" },
-    ]
-  },
-  lattice: {
-    desc: "Regularize gauge theory on a discrete spacetime lattice; preserves gauge invariance exactly",
-    relevance: "The primary regularization scheme for non-perturbative Yang-Mills. By discretizing spacetime with spacing a, it provides a well-defined finite-dimensional approximation where the functional integral becomes an ordinary integral over compact group variables. Starting point for Balaban\u2019s constructive program and the lattice-to-continuum mass gap strategy.",
-    diffRationale: "Requires a lattice structure (\u2124\u1d48) with link variables in compact Lie group G, parallel transport via path-ordered products, gauge transformations at vertices, and Wilson loops. Lean4/Mathlib has compact groups and finite products but lacks the combinatorial lattice infrastructure and partition function formulation.",
-    ref: "Wilson (1974)", url: "https://en.wikipedia.org/wiki/Lattice_gauge_theory",
-    links: [
-      { title: "Lattice gauge theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lattice_gauge_theory", type: "wiki" },
-      { title: "Lattice gauge theories (Scholarpedia)", url: "http://www.scholarpedia.org/article/Lattice_gauge_theories", type: "wiki" },
-      { title: "Tong: Lattice Gauge Theory (Cambridge lectures)", url: "https://www.damtp.cam.ac.uk/user/tong/gaugetheory/4lattice.pdf", type: "paper" },
-      { title: "Wilson: Origins of Lattice Gauge Theory (arXiv:hep-lat/0412043)", url: "https://arxiv.org/abs/hep-lat/0412043", type: "paper" },
-    ]
-  },
-  wilson: {
-    desc: "Wilson\u2019s lattice action using path-ordered exponentials around plaquettes",
-    relevance: "The standard lattice discretization of Yang-Mills: S_W = \u03b2 \u2211 (1 - (1/N) Re Tr U_p). Converges to the continuum Yang-Mills action as a \u2192 0. Its properties (gauge invariance, positive definiteness, correct classical limit) are prerequisites for the lattice mass gap program.",
-    diffRationale: "A finite sum of traces of products of group elements, computationally well-defined. Mathlib has matrix groups, traces, and finite sums. Medium difficulty from proving the correct classical limit (expanding U = exp(iaA) and matching the continuum F\u00b2 term) and gauge invariance under vertex transformations.",
-    ref: "Wilson (1974), Phys. Rev. D 10", url: "https://en.wikipedia.org/wiki/Wilson_action",
-    links: [
-      { title: "Wilson action (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wilson_action", type: "wiki" },
-      { title: "Wilson loop (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wilson_loop", type: "wiki" },
-      { title: "Tong: Lattice Gauge Theory (Wilson action derivation)", url: "https://www.damtp.cam.ac.uk/user/tong/gaugetheory/4lattice.pdf", type: "paper" },
-      { title: "Kogut: Lattice Gauge Theory and Spin Systems (Rev. Mod. Phys.)", url: "https://scalettar.physics.ucdavis.edu/p219a/RevModPhys.51.659.pdf", type: "paper" },
-    ]
-  },
-  transfer: {
-    desc: "Transfer matrix connects Euclidean lattice to Hamiltonian formulation",
-    relevance: "Connects the Euclidean lattice partition function to the Hamiltonian via Z = Tr(T\u207f), with eigenvalues exp(-E_n). The mass gap on the lattice equals -log(\u03bb\u2081/\u03bb\u2080) where \u03bb\u2080, \u03bb\u2081 are the two largest eigenvalues. This is how Euclidean lattice data yields spectral (Hamiltonian) information \u2014 the crucial bridge in the lattice strategy.",
-    diffRationale: "Constructing the transfer matrix requires defining the Hilbert space of states on a spatial lattice slice (L\u00b2 of gauge configurations on links), decomposing the Wilson action into spatial/temporal plaquettes, and proving T is a positive self-adjoint trace-class operator. Gauge invariance constraints (Gauss\u2019s law) complicate the Hilbert space structure.",
-    ref: "Kogut & Susskind (1975)", url: "https://en.wikipedia.org/wiki/Transfer-matrix_method",
-    links: [
-      { title: "Tong: Lattice Gauge Theory (transfer matrix)", url: "https://www.damtp.cam.ac.uk/user/tong/gaugetheory/4lattice.pdf", type: "paper" },
-      { title: "Kogut: Lattice Gauge Theory (Rev. Mod. Phys. 51, 659)", url: "https://scalettar.physics.ucdavis.edu/p219a/RevModPhys.51.659.pdf", type: "paper" },
-      { title: "Transfer-matrix method (Wikipedia)", url: "https://en.wikipedia.org/wiki/Transfer-matrix_method", type: "wiki" },
-      { title: "Spectral calculations with MPS for SU(2) lattice gauge (Phys. Rev. X)", url: "https://journals.aps.org/prx/abstract/10.1103/PhysRevX.7.041046", type: "paper" },
-    ]
-  },
-  lattice_gap: {
-    desc: "Mass gap on finite lattice: spectral gap of the transfer matrix",
-    relevance: "Proving a spectral gap for the transfer matrix on a finite lattice is a concrete, well-posed stepping stone. On a finite lattice with coupling g, the transfer matrix has discrete spectrum and the gap can be bounded below using cluster expansions. This must be established before the much harder continuum limit.",
-    diffRationale: "Requires cluster expansion methods (Glimm-Jaffe-Spencer) or Balaban\u2019s renormalization group to control the gap uniformly in lattice volume. Even on a finite lattice, the Hilbert space is infinite-dimensional (L\u00b2 of gauge fields), so the gap is not automatic. Formalizing cluster expansions \u2014 combinatorial estimates on polymer activities \u2014 is substantial.",
-    ref: "Balaban (1984-1989) series", url: "https://en.wikipedia.org/wiki/Lattice_gauge_theory",
-    links: [
-      { title: "Chatterjee: Mass gap implies quark confinement (WHCGP)", url: "https://web.math.ucsb.edu/~drm/WHCGP/beam-confinement-3-WHCGP-trans.pdf", type: "paper" },
-      { title: "Douglas: Status of Yang-Mills Millennium Problem (Clay)", url: "https://www.claymath.org/library/annual_report/douglas_quantum_yang_mills.pdf", type: "paper" },
-      { title: "Existence and Mass Gap in QYM Theory (MDPI survey)", url: "https://www.mdpi.com/2813-9542/2/1/2", type: "paper" },
-      { title: "Quantum computation of mass gap (arXiv:2512.21282)", url: "https://arxiv.org/html/2512.21282", type: "paper" },
-    ]
-  },
-  continuum: {
-    desc: "Taking lattice spacing a \u2192 0 while preserving the mass gap; requires asymptotic freedom",
-    relevance: "THE core technical challenge of the lattice strategy. Asymptotic freedom tells us g(a) \u2192 0 as a \u2192 0, and the question is whether \u0394(a) converges to \u0394 > 0. This is what Balaban\u2019s 10-paper series (1984-1989) partially established for 3D. Extending to 4D is essentially the Millennium Problem.",
-    diffRationale: "One of the hardest formalizations in the project. Requires Balaban\u2019s multi-scale renormalization group: block-spin transformations, background field expansions, cluster expansions at each scale, and uniform bounds on effective actions. The mathematical content spans ~500 pages of dense analysis. In Lean4, this means formalizing the entire RG framework plus detailed Gaussian integral estimates.",
-    ref: "Balaban (1989)", url: "https://en.wikipedia.org/wiki/Continuum_limit",
-    links: [
-      { title: "Balaban: RG approach to lattice gauge theories (Comm. Math. Phys. 1984)", url: "https://link.springer.com/article/10.1007/BF01215223", type: "paper" },
-      { title: "Balaban: UV stability of 3D lattice gauge theories", url: "https://link.springer.com/article/10.1007/BF01229380", type: "paper" },
-      { title: "Dimock: The RG According to Balaban, I (Rev. Math. Phys.)", url: "https://www.worldscientific.com/doi/10.1142/S0129055X13300100", type: "paper" },
-      { title: "Lattice gauge theories (Scholarpedia, continuum limit)", url: "http://www.scholarpedia.org/article/Lattice_gauge_theories", type: "wiki" },
-    ]
-  },
-  ym_mass_gap: {
-    desc: "Clay Millennium Problem: prove existence of a QYM theory with mass gap \u0394 > 0 for any compact simple G",
-    relevance: "This IS the target theorem \u2014 the Clay Millennium Prize Problem ($1,000,000). For any compact simple gauge group G, prove that quantum Yang-Mills theory on \u211d\u2074 exists as a non-trivial Wightman QFT with Hamiltonian spectral gap \u0394 > 0. Everything in PhysProof exists to formalize this statement and provide scaffolding toward its resolution.",
-    diffRationale: "An open Millennium Prize Problem \u2014 unsolved in 25+ years since Jaffe-Witten\u2019s formulation. The difficulty is not merely formalization but the underlying mathematics. Even stating it precisely in Lean4 requires the full stack (Wightman axioms, gauge theory, spectral theory). Proving it would require completing Balaban\u2019s program in 4D or an entirely new approach. The \u2018millennium\u2019 rating reflects this is beyond current mathematical knowledge.",
-    ref: "Jaffe & Witten (2000)", url: "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
-    links: [
-      { title: "Clay Mathematics Institute: Yang-Mills problem", url: "https://www.claymath.org/millennium/yang-mills-the-maths-gap/", type: "wiki" },
-      { title: "Jaffe & Witten: Quantum Yang-Mills Theory (official statement, PDF)", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf", type: "paper" },
-      { title: "Yang-Mills existence and mass gap (Wikipedia)", url: "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap", type: "wiki" },
-      { title: "LeanMillenniumPrizeProblems (Lean4 formalization)", url: "https://github.com/lean-dojo/LeanMillenniumPrizeProblems", type: "lean" },
-      { title: "PhysLean: Digitalising physics in Lean 4", url: "https://github.com/HEPLean/PhysLean", type: "lean" },
-      { title: "Tooby-Smith: Interactive Theorem Provers in Physics (Adv. Sci. 2025)", url: "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202517294", type: "paper" },
-    ]
-  },
-  leandojo_audit: {
-    desc: "Side-by-side comparison of PhysProof vs LeanDojo's LeanMillenniumPrizeProblems formalization",
-    relevance: "Identifies 7 Clay completeness gaps by comparing our formalization against lean-dojo's sorry-free parameterized Yang-Mills statement. Drives Phase 5 gap-closure work.",
-    diffRationale: "Already complete. Ported LeanDojo's Mathlib v4.26 code to v4.29.0-rc6 and documented structural differences.",
-    ref: "LeanDojo (2025)", url: "https://github.com/lean-dojo/LeanMillenniumPrizeProblems",
-    links: [
-      { title: "LeanMillenniumPrizeProblems (GitHub)", url: "https://github.com/lean-dojo/LeanMillenniumPrizeProblems", type: "lean" },
-      { title: "LeanDojo: Theorem Proving with Retrieval-Augmented Language Models", url: "https://leandojo.org/", type: "paper" },
-    ]
-  },
-  clustering: {
-    desc: "Correlation decay |⟨Ω, O(x)O(y)Ω⟩| ≤ e^{-C|x-y|} controlled by mass gap (Clay §4)",
-    relevance: "Clay explicitly requires clustering as a consequence of the mass gap. LeanDojo formalizes it; PhysProof does not yet have it.",
-    diffRationale: "Medium. Requires spectral measure infrastructure and exponential decay estimates.",
-    ref: "Jaffe & Witten §4", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
-    links: []
-  },
-  stress_tensor: {
-    desc: "Symmetric conserved T_μν with H = ∫ T₀₀ d³x (Clay requirement)",
-    relevance: "Clay requires the stress-energy tensor connecting the Hamiltonian to local energy density. PhysProof has energyMomentumOp but not T_μν.",
-    diffRationale: "Medium. Needs distributional conservation law and connection to Hamiltonian.",
-    ref: "Jaffe & Witten §4", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
-    links: []
-  },
-  local_op_assign: {
-    desc: "Injective map from gauge-invariant polynomials in F_μν to quantum operators (Clay §4)",
-    relevance: "Connects classical gauge theory (Phase 2) to quantum theory (Phase 3). Clay requires this correspondence explicitly.",
-    diffRationale: "Hard. Requires both gauge theory infrastructure and operator-valued distributions.",
-    ref: "Jaffe & Witten §4", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
-    links: []
-  },
-  short_distance: {
-    desc: "Quantum correlators match perturbative predictions at small scales (Clay §4)",
-    relevance: "Asymptotic freedom means the theory is perturbatively accessible at short distances. Clay requires this agreement.",
-    diffRationale: "Medium. Requires perturbative QFT infrastructure not yet built.",
-    ref: "Jaffe & Witten §4", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
-    links: []
-  },
-  ope: {
-    desc: "Operator product expansion with finite-support coefficients",
-    relevance: "Standard QFT structure. LeanDojo includes it; less central to Clay statement but good completeness.",
-    diffRationale: "Medium. Can defer — not required for the core mass gap statement.",
-    ref: "Wilson (1969)", url: "https://en.wikipedia.org/wiki/Operator_product_expansion",
-    links: []
-  },
-  finite_mass: {
-    desc: "The supremum of mass gaps is finite: sSup {Δ | hasMassGap Δ} < ∞",
-    relevance: "Ensures the mass gap is a finite physical mass, not an artifact. LeanDojo includes this; PhysProof does not.",
-    diffRationale: "Easy once spectral infrastructure exists. Follows from spectral measure properties.",
-    ref: "Jaffe & Witten §4", url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
-    links: []
-  },
-  pvm_bridge: {
-    desc: "Bridge between Mathlib's CFC and projection-valued measures for the unbounded spectral theorem",
-    relevance: "Mathlib has CFC (Continuous Functional Calculus) for C*-algebras but NOT projection-valued measures. This phase builds PVMs directly and shows CFC-compatible bounded operators admit a PVM, creating the base case for the unbounded spectral theorem via bounded transform.",
-    diffRationale: "500\u20131500 lines estimated. Must build PVM infrastructure from scratch (no Mathlib support), then connect to CFC. PR #36520 (compact self-adjoint spectral theorem) opened March 2026 may help but is not merged.",
-    ref: "Reed & Simon Vol. I, Ch. VII", url: "https://en.wikipedia.org/wiki/Projection-valued_measure",
-    links: [
-      { title: "Mathlib PR #36520: Compact self-adjoint spectral theorem", url: "https://github.com/leanprover-community/mathlib4/pull/36520", type: "mathlib" },
-      { title: "Projection-valued measure (Wikipedia)", url: "https://en.wikipedia.org/wiki/Projection-valued_measure", type: "wiki" },
-      { title: "Borel functional calculus (Wikipedia)", url: "https://en.wikipedia.org/wiki/Borel_functional_calculus", type: "wiki" },
-    ]
-  },
-  poincare: {
-    desc: "The Poincar\u00e9 group: semidirect product of Lorentz group and spacetime translations",
-    relevance: "The Wightman axioms require a strongly continuous unitary representation of the Poincar\u00e9 group. Without formalizing this symmetry group, the axioms cannot even be stated. The spectral condition (positive energy) is defined via the translation subgroup's spectrum.",
-    diffRationale: "Mathlib has Lorentz group basics via PhysLean. Need: semidirect product structure, covering group (SL(2,\u2102) \u22c9 \u211d\u2074), strongly continuous unitary representations, and the spectral condition on the translation generators.",
-    ref: "Streater & Wightman Ch. 1", url: "https://en.wikipedia.org/wiki/Poincar%C3%A9_group",
-    links: [
-      { title: "Poincar\u00e9 group (Wikipedia)", url: "https://en.wikipedia.org/wiki/Poincar%C3%A9_group", type: "wiki" },
-      { title: "PhysLean: Lorentz group formalization", url: "https://physlean.com/", type: "lean" },
-      { title: "Wightman axioms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wightman_axioms", type: "wiki" },
-    ]
-  },
-  phys_constants: {
-    desc: "Fundamental physical constants (\u210f, c, G) as typed quantities with dimensional analysis",
-    relevance: "The Yang-Mills action and mass gap definition use coupling constants and physical units. Type-safe constants prevent dimensional errors throughout the formalization.",
-    diffRationale: "Straightforward once Units.lean is complete. Define constants with correct dimensions and verify basic relations.",
-    ref: "NIST CODATA fundamental constants",
-    links: [{ title: "NIST CODATA constants", url: "https://physics.nist.gov/cuu/Constants/", type: "wiki" }]
-  },
-  convention: {
-    desc: "Metric signature conventions and index notation for relativistic physics",
-    relevance: "Consistent sign conventions (-,+,+,+) vs (+,-,-,-) affect every formula in QFT. Formalizing the choice prevents sign errors.",
-    diffRationale: "Simple definitions. The main challenge is ensuring downstream code uses the convention consistently.",
-    ref: "Peskin & Schroeder conventions",
-    links: [{ title: "Metric signature (Wikipedia)", url: "https://en.wikipedia.org/wiki/Metric_signature", type: "wiki" }]
-  },
-  semigroup: {
-    desc: "Strongly continuous one-parameter semigroups and the Hille-Yosida generation theorem",
-    relevance: "C\u2080-semigroups provide the mathematical framework for time evolution in dissipative quantum systems. The Hille-Yosida theorem characterizes which unbounded operators generate semigroups.",
-    diffRationale: "Mathlib has no C\u2080-semigroup library. Must build: strong continuity, infinitesimal generators, resolvent estimates, and the full Hille-Yosida theorem.",
-    ref: "Engel & Nagel: One-Parameter Semigroups",
-    links: [
-      { title: "C\u2080-semigroup (Wikipedia)", url: "https://en.wikipedia.org/wiki/C0-semigroup", type: "wiki" },
-      { title: "Hille-Yosida theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hille%E2%80%93Yosida_theorem", type: "wiki" },
-    ]
-  },
-  representations: {
-    desc: "Adjoint, fundamental, and tensor product representations of Lie groups",
-    relevance: "Yang-Mills theory requires the adjoint representation for gauge fields and fundamental representations for matter fields. The structure constants and Killing form come from representation theory.",
-    diffRationale: "Mathlib has abstract representation theory but not concrete matrix representations of SU(n)/SO(n). Must bridge abstract and concrete.",
-    ref: "Hall: Lie Groups, Lie Algebras, Ch. 4",
-    links: [
-      { title: "Representation theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Representation_theory", type: "wiki" },
-      { title: "Adjoint representation (Wikipedia)", url: "https://en.wikipedia.org/wiki/Adjoint_representation", type: "wiki" },
-    ]
-  },
-  associated_bundle: {
-    desc: "Associated bundle P \u00d7_G F construction for vector bundles from principal bundles",
-    relevance: "Matter fields in Yang-Mills theory live in associated bundles. The construction P \u00d7_G V (where V is a representation of G) gives the vector bundle where fermion/boson fields take values.",
-    diffRationale: "Requires careful handling of the quotient by the diagonal G-action. Mathlib has FiberBundle but not the associated bundle construction.",
-    ref: "Husem\u00f6ller: Fibre Bundles, Ch. 4",
-    links: [{ title: "Associated bundle (Wikipedia)", url: "https://en.wikipedia.org/wiki/Associated_bundle", type: "wiki" }]
-  },
-  gauge_transform: {
-    desc: "Gauge group, gauge orbits, and gauge equivalence of connections",
-    relevance: "Physical observables in Yang-Mills theory must be gauge-invariant. The gauge group acts on connections, and the Yang-Mills action is invariant under this action. The mass gap must be defined on gauge orbits.",
-    diffRationale: "Requires proving the gauge group is an infinite-dimensional Lie group acting smoothly on connections. Domain management for the transformed operators is nontrivial.",
-    ref: "Donaldson & Kronheimer: Geometry of 4-Manifolds",
-    links: [{ title: "Gauge transformation (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gauge_transformation", type: "wiki" }]
-  },
-  hamiltonian: {
-    desc: "Hamiltonian mechanics via Legendre transform from Lagrangian formalism",
-    relevance: "The Hamiltonian generates time evolution and its spectrum defines the mass gap. The Legendre transform connects the Lagrangian (action principle) to the Hamiltonian (energy operator).",
-    diffRationale: "Moderate. Requires formalizing the Legendre transform and canonical Poisson brackets on cotangent bundles.",
-    ref: "Arnold: Mathematical Methods of Classical Mechanics",
-    links: [{ title: "Hamiltonian mechanics (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hamiltonian_mechanics", type: "wiki" }]
-  },
-  maxwell: {
-    desc: "Maxwell's equations as U(1) Yang-Mills theory \u2014 the abelian special case",
-    relevance: "Electromagnetism is the simplest gauge theory (G = U(1)). It serves as a concrete test case: the free photon field is a Wightman QFT with mass gap = 0. Verifying Maxwell as a special case of Yang-Mills validates the general framework.",
-    diffRationale: "Should follow directly from YangMillsClassical.lean by specializing G = U(1). The abelian case simplifies many formulas (F = dA, no A \u2227 A term).",
-    ref: "Jackson: Classical Electrodynamics",
-    links: [{ title: "Maxwell's equations (Wikipedia)", url: "https://en.wikipedia.org/wiki/Maxwell%27s_equations", type: "wiki" }]
-  },
-  hilbert_qm: {
-    desc: "Hilbert space formulation of quantum mechanics: states, observables, Born rule",
-    relevance: "The mathematical framework for all quantum physics. States are vectors in H, observables are self-adjoint operators, and measurement probabilities come from the Born rule |<\u03c6|\u03c8>|\u00b2.",
-    diffRationale: "Mostly definitional work building on Mathlib's InnerProductSpace. The Born rule and measurement postulates need careful formalization.",
-    ref: "von Neumann: Mathematical Foundations of QM",
-    links: [{ title: "Mathematical formulation of QM (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mathematical_formulation_of_quantum_mechanics", type: "wiki" }]
-  },
-  harmonic_osc: {
-    desc: "Quantum harmonic oscillator with creation/annihilation operators and Fock space",
-    relevance: "The harmonic oscillator is the building block of free quantum field theory. Creation/annihilation operators (a\u2020, a) and the number operator N = a\u2020a form the basis of second quantization.",
-    diffRationale: "Requires proving the CCR algebra [a, a\u2020] = 1 and diagonalizing the Hamiltonian H = \u210f\u03c9(N + 1/2) on Fock space.",
-    ref: "Sakurai: Modern Quantum Mechanics, Ch. 2",
-    links: [{ title: "Quantum harmonic oscillator (Wikipedia)", url: "https://en.wikipedia.org/wiki/Quantum_harmonic_oscillator", type: "wiki" }]
-  },
-  haag_kastler: {
-    desc: "Algebraic quantum field theory: local observables as C*-algebras on spacetime regions",
-    relevance: "Alternative axiomatization of QFT complementing Wightman. Local algebras A(O) assigned to spacetime regions satisfy isotony, locality, and covariance. Provides operator-algebraic tools for proving structural theorems.",
-    diffRationale: "Mathlib has C*-algebras and von Neumann algebras. Need to formalize: net of local algebras, Haag-Kastler axioms, and connection to Wightman framework.",
-    ref: "Haag: Local Quantum Physics",
-    links: [{ title: "Local quantum field theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Local_quantum_field_theory", type: "wiki" }]
-  },
-  mass_gap_lattice: {
-    desc: "Lattice approach to proving the Yang-Mills mass gap via discrete approximation",
-    relevance: "One of the main attack strategies: prove the mass gap on a finite lattice, then take the continuum limit. Wilson's lattice gauge theory provides a non-perturbative definition.",
-    diffRationale: "Hard. Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. No existing formalization to build on.",
-    ref: "Wilson (1974), Creutz: Quarks, Gluons and Lattices",
-    links: [{ title: "Lattice gauge theory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lattice_gauge_theory", type: "wiki" }]
-  },
-  mass_gap_os: {
-    desc: "Euclidean approach to the mass gap via Osterwalder-Schrader reconstruction",
-    relevance: "Alternative strategy: construct the Euclidean (imaginary time) theory, verify OS axioms including reflection positivity, then reconstruct the Minkowski QFT via the OS reconstruction theorem.",
-    diffRationale: "Hard. Requires Euclidean functional integrals, reflection positivity, and the full OS reconstruction theorem. More analytical than the lattice approach.",
-    ref: "Glimm & Jaffe: Quantum Physics, Ch. 6-8",
-    links: [{ title: "Osterwalder-Schrader axioms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms", type: "wiki" }]
-  },
-  bf_syntax: {
-    desc: "Brainfuck instruction set, machine state, small-step operational semantics, and a total recursive-descent parser with well-founded recursion",
-    relevance: "Wheeler\u2019s \u201cIt from Bit\u201d thesis: every physical quantity derives from binary choices. BF is the minimal Turing-complete language operating on bytes \u2014 the computational substrate grounding the connection between computation and the mass gap.",
-    diffRationale: "Medium. Defining the inductive types and step relation is straightforward. The parser requires well-founded recursion on list length. Step determinism proof is a mechanical case split.",
-    ref: "M\u00fcller (1993), BF specification; Wheeler (1990), \u201cInformation, Physics, Quantum\u201d",
-    links: [{ title: "Wheeler: It from Bit (1990)", url: "https://philpapers.org/rec/WHEIFB", type: "paper" }]
-  },
-  bf_interpreter: {
-    desc: "Fuel-bounded BF interpreter with soundness proof: every interpreter step corresponds to a formal BFStep derivation",
-    relevance: "Bridges the gap between executable computation and formal semantics. The soundness proof (fully sorry-free) ensures that #eval demonstrations are logically meaningful, not just empirically correct.",
-    diffRationale: "Medium. The interpreter mirrors BFStep constructors. Soundness is a case split on instruction type. Run-agrees-with-step uses induction on fuel.",
-    ref: "Standard interpreter correctness technique"
-  },
-  bf_gap_detector: {
-    desc: "Concrete 95-character BF program that detects spectral gaps in finite spectra, with unary and bitmap encodings",
-    relevance: "The \u201cbit\u201d in \u201cIt from Bit\u201d: a BF program that computes whether a finite spectrum has a mass gap. Verified on 4 test spectra via #eval. Uses 2/1 sentinel encoding for clean read-loop termination.",
-    diffRationale: "Hard. Designing a correct BF program for gap detection requires creative algorithm design within severe constraints. The bitmap variant (sorry\u2019d) requires bit manipulation in BF.",
-    ref: "Wheeler (1990); Clay Mathematics Institute, Yang-Mills problem"
-  },
-  bf_turing_complete: {
-    desc: "Register machine model and (sorry\u2019d) compilation to BF, establishing BF as a universal model of computation",
-    relevance: "Turing completeness means BF can simulate any computation \u2014 including, in principle, the full Yang-Mills mass gap calculation. The \u201cbit\u201d substrate is computationally universal.",
-    diffRationale: "Hard. The register machine model is easy. The compilation and simulation theorem require detailed tape-region encoding proofs.",
-    ref: "B\u00f6hm (1964); M\u00fcller (1993), BF Turing completeness"
-  },
-  bf_gap_correctness: {
-    desc: "Sorry\u2019d theorems asserting the BF programs correctly compute hasGap: the formal connection between the executable BF code and the boolean specification",
-    relevance: "The correctness theorems are the formal bridge between \u201cthe BF program outputs 1\u201d and \u201chasGap returns true.\u201d Without these, the BF program is just an empirical demo.",
-    diffRationale: "Medium. Requires symbolic tracing of BF execution. The unary detector is a linear scan; the bitmap detector involves UInt8 bit operations.",
-    ref: "Standard program verification technique"
-  },
-  bf_it_from_bit: {
-    desc: "The philosophical capstone: FiniteSpectrumHasGap \u2194 hasGap (proved), and the meta-theorem connecting physics to BF computation (sorry\u2019d)",
-    relevance: "Wheeler\u2019s thesis made literal: the \u201cit\u201d (spectral gap) emerges from \u201cbits\u201d (a BF computation). The type of the meta-theorem \u2014 checked by Lean\u2019s kernel, itself bit manipulation \u2014 IS the proof that physics can be reduced to computation.",
-    diffRationale: "Medium. The hasGap_iff proof requires careful handling of the \u0394\u22652 edge case. The meta-theorem chains two sorry\u2019d correctness results.",
-    ref: "Wheeler (1990), \u201cInformation, Physics, Quantum: The Search for Links\u201d",
-    links: [{ title: "Wheeler: It from Bit (1990)", url: "https://philpapers.org/rec/WHEIFB", type: "paper" }, { title: "Clay: Yang-Mills Mass Gap", url: "https://www.claymath.org/millennium/yang-mills-the-maths-gap/", type: "wiki" }]
-  },
-  bf_bridge: {
-    desc: "Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory)",
-    relevance: "The forward direction: a continuous mass gap implies the BF detector finds a gap. The reverse: if BF finds gaps in all finite approximations, the continuous spectrum has a gap. This is the formal \u201cIt \u2194 Bit\u201d at the level of spectral theory.",
-    diffRationale: "Hard. The forward direction discretizes continuous spectral gaps. The reverse requires a limiting argument: finite point-mass approximations of spectral measures.",
-    ref: "Reed & Simon, Methods of Modern Mathematical Physics, Vol. I",
-    links: [{ title: "Spectral theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spectral_theorem", type: "wiki" }]
-  },
-  crystal_lattice: {
-    desc: "Bravais lattice, reciprocal lattice, Brillouin zone, periodic potential",
-    relevance: "Foundation for all solid-state physics -- periodic structures that produce band gaps",
-    diffRationale: "3 sorrys (position, reciprocal, BrillouinZone). Definitions are standard but need careful Mathlib integration.",
-    ref: "Ashcroft & Mermin, Solid State Physics, Ch. 4-5",
-    links: [{ title: "PhysProof/Physics/CondensedMatter/CrystalLattice.lean", url: "#", type: "lean" }]
-  },
-  tight_binding: {
-    desc: "Tight-binding Hamiltonian as Hermitian matrix, wraps to UnboundedOperator",
-    relevance: "Simplest model producing band structure -- bounded operator on C^N with domain=top",
-    diffRationale: "6 sorrys (sshModel, matrix_isHermitian, toCLM, toUnboundedOperator, isSelfAdjoint, spectrum_eq_eigenvalues). Key bridge from finite-dim to spectral framework.",
-    ref: "Ashcroft & Mermin, Solid State Physics, Ch. 10",
-    links: [{ title: "PhysProof/Physics/CondensedMatter/TightBinding.lean", url: "#", type: "lean" }]
-  },
-  bloch_theory: {
-    desc: "Bloch waves, band structure E_n(k), direct and indirect band gaps",
-    relevance: "Band structure is the k-space decomposition that reveals spectral gaps in crystals",
-    diffRationale: "2 sorrys (BandStructure energy ordering is axiomatized, hasIndirectBandGap needs sup/inf). Clean mathematical definitions.",
-    ref: "Ashcroft & Mermin, Solid State Physics, Ch. 8",
-    links: [{ title: "PhysProof/Physics/CondensedMatter/BlochTheory.lean", url: "#", type: "lean" }]
-  },
-  band_gap: {
-    desc: "HasBandGap := HasMassGap -- the definitional equality that unifies QCD and condensed matter",
-    relevance: "MILESTONE: Band gap IS mass gap. Same predicate, different Hamiltonian. Connects transistors to Yang-Mills.",
-    diffRationale: "3 sorrys (ssh_has_band_gap, silicon_has_band_gap). band_gap_it_from_bit compiles without sorry!",
-    ref: "Ashcroft & Mermin Ch. 28; Su-Schrieffer-Heeger PRL 42 (1979)",
-    links: [{ title: "PhysProof/Physics/CondensedMatter/BandGap.lean", url: "#", type: "lean" }]
-  },
-  corr_decay: {
-    desc: "Spectral gap <-> exponential correlation decay (Hastings-Koma / Nachtergaele-Sims)",
-    relevance: "Unifies lattice gauge theory (confinement) with condensed matter (insulation) via shared spectral infrastructure",
-    diffRationale: "4 sorrys (IsGroundState, exponential clustering, converse, dichotomy). The clustering theorem is ~500 lines in full generality.",
-    ref: "Nachtergaele & Sims, Commun. Math. Phys. 265 (2006)",
-    links: [{ title: "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean", url: "#", type: "lean" }]
-  },
-  gap_undecidability: {
-    desc: "Spectral gap undecidability (Cubitt-Perez-Garcia-Wolf 2015)",
-    relevance: "MILESTONE: The irony -- transistors exist because of a spectral gap, but computation cannot decide spectral gaps in general",
-    diffRationale: "3 sorrys (hasSpectralGap defn, spectral_gap_undecidable, gap_detector_correct_but_not_universal). The original paper is 146 pages.",
-    ref: "Cubitt, Perez-Garcia & Wolf, Nature 528, 207-211 (2015); arXiv:1502.04573",
-    links: [{ title: "PhysProof/Targets/SpectralGapUndecidability.lean", url: "#", type: "lean" }]
-  },
-  spectral_hierarchy: {
-    desc: "QCD mass gap -> hadrons -> crystals -> band gap -> transistors -> this proof",
-    relevance: "Philosophical capstone: traces the chain from Yang-Mills to the computer verifying it, with HasMassGap at both ends",
-    diffRationale: "2 sorrys (atoms_form_crystals, spectral_gap_hierarchy). confinement_implies_stable_hadrons and hierarchy_meets_undecidability have no sorry!",
-    ref: "Original synthesis connecting QCD confinement to solid-state band gaps",
-    links: [{ title: "PhysProof/Targets/SpectralGapHierarchy.lean", url: "#", type: "lean" }]
-  },
+// Layout coordinates (rendering concern only — kept in dashboard)
+var NODE_LAYOUT = {
+  bf_syntax:{x:0,y:-3.5}, bf_interpreter:{x:1,y:-3.5}, bf_gap_detector:{x:2,y:-3.5},
+  bf_turing_complete:{x:1,y:-2.9}, bf_gap_correctness:{x:3,y:-3.5}, bf_it_from_bit:{x:4,y:-3.5},
+  bf_bridge:{x:5,y:-3.5},
+  units:{x:0,y:0}, phys_constants:{x:0,y:0.6}, convention:{x:0,y:1.2},
+  unbounded_basic:{x:1,y:0}, adjoint:{x:2,y:0}, spectrum:{x:3,y:0},
+  pvm_bridge:{x:4,y:0}, spectral_measure:{x:5,y:0}, spectral_thm:{x:6,y:0},
+  stones_thm:{x:7,y:0}, semigroup:{x:1,y:0.6},
+  schwartz:{x:3,y:1.3}, tempered_dist:{x:4,y:1.3}, ovd:{x:5.5,y:1.3},
+  gaussian:{x:1,y:1.3}, refl_pos:{x:2,y:1.3}, poincare:{x:0,y:1.9},
+  matrix_lie:{x:0,y:3}, compact_simple:{x:1,y:3}, representations:{x:1,y:4},
+  principal_bundle:{x:2,y:3}, connection:{x:3,y:3}, curvature:{x:4,y:3},
+  associated_bundle:{x:2,y:4}, gauge_transform:{x:3,y:4}, hodge:{x:4,y:4},
+  ym_action:{x:5,y:3}, ym_equations:{x:6,y:3},
+  lagrangian:{x:0,y:5}, hamiltonian:{x:1,y:6}, noether:{x:2,y:5}, maxwell:{x:5,y:5},
+  hilbert_qm:{x:6,y:6}, schrodinger:{x:7,y:5.5}, harmonic_osc:{x:7,y:6},
+  wightman:{x:2,y:5.5}, mass_gap_def:{x:3,y:6.5},
+  os_axioms:{x:0,y:5.5}, os_recon:{x:1,y:6.5}, haag_kastler:{x:0,y:6.5},
+  fock:{x:5,y:5.5}, free_field:{x:4,y:5.5}, epstein_glaser:{x:5,y:6.5},
+  lattice:{x:0,y:8}, wilson:{x:1,y:8}, transfer:{x:2,y:8},
+  lattice_gap:{x:3,y:8}, continuum:{x:4.5,y:8},
+  mass_gap_lattice:{x:5.5,y:8}, mass_gap_os:{x:6.5,y:8},
+  crystal_lattice:{x:8,y:0}, tight_binding:{x:9,y:0}, bloch_theory:{x:10,y:0},
+  band_gap:{x:11,y:0}, corr_decay:{x:8,y:0.6},
+  gap_undecidability:{x:7.5,y:8},
+  ym_mass_gap:{x:3,y:9.5}, spectral_hierarchy:{x:9,y:9.5},
+  leandojo_audit:{x:5.5,y:10.3},
+  clustering:{x:1,y:10.3}, stress_tensor:{x:2.2,y:10.3},
+  local_op_assign:{x:3.4,y:10.5}, short_distance:{x:5.5,y:11.2},
+  ope:{x:6.7,y:10.3}, finite_mass:{x:4.5,y:11.2}
 };
 
-// Build edges from blocks
-var EDGES = [];
-NODES.forEach(function(n) {
-  (n.blocks || []).forEach(function(tid) {
-    EDGES.push({ from: n.id, to: tid });
-  });
-});
+// Fallback nodes for planned files not yet in source.
+// When source files with @dashboard blocks are created, these are overridden by API data.
+var FALLBACK_NODES = [
+  { id:"pvm_bridge", label:"PVM Bridge", phase:1, status:"planned", difficulty:"very-hard", blocks:["spectral_measure"], blockedBy:["spectrum"], sorry:0, file:"Analysis/SpectralTheory/PVMBridge.lean", milestone:true, desc:"Bridge between Mathlib CFC and projection-valued measures for the unbounded spectral theorem", relevance:"Mathlib has CFC for C*-algebras but NOT PVMs. This builds PVMs directly and shows CFC-compatible bounded operators admit a PVM.", diffRationale:"500-1500 lines estimated. Must build PVM infrastructure from scratch.", ref:"Reed & Simon Vol. I, Ch. VII", url:"https://en.wikipedia.org/wiki/Projection-valued_measure" },
+  { id:"schwartz", label:"Schwartz Space", phase:1, status:"planned", difficulty:"medium", blocks:["tempered_dist"], blockedBy:[], sorry:0, file:"Analysis/Distribution/SchwartzSpace.lean", desc:"Rapidly decreasing smooth functions; natural domain for Fourier transforms", relevance:"Schwartz space is the test function space for tempered distributions. Wightman fields take Schwartz functions as inputs.", diffRationale:"Mathlib ALREADY HAS SchwartzSpace. Primarily integration work.", ref:"Rudin, Functional Analysis Ch. 7", url:"https://en.wikipedia.org/wiki/Schwartz_space" },
+  { id:"tempered_dist", label:"Tempered Distributions", phase:1, status:"planned", difficulty:"hard", blocks:["ovd"], blockedBy:["schwartz"], sorry:0, file:"Analysis/Distribution/TemperedDistribution.lean", desc:"Continuous linear functionals on Schwartz space; includes Dirac delta", relevance:"Quantum fields are operator-valued tempered distributions.", diffRationale:"Doll's formalization provides foundation but nuclear topology needed for Wightman goes beyond.", ref:"Reed & Simon Vol. I, Ch. V", url:"https://en.wikipedia.org/wiki/Distribution_(mathematics)" },
+  { id:"ovd", label:"Op-Valued Distributions", phase:1, status:"planned", difficulty:"very-hard", blocks:["wightman"], blockedBy:["stones_thm","tempered_dist"], sorry:0, file:"Analysis/Distribution/OperatorValuedDistribution.lean", desc:"Maps from test functions to operators on Hilbert space; quantum fields are these", relevance:"Quantum fields ARE OVDs. This is Wightman Axiom W3.", diffRationale:"Requires combining tempered distributions, unbounded operators, and strong operator topology. No proof assistant has formalized OVDs.", ref:"Streater & Wightman, Ch. 3", url:"https://en.wikipedia.org/wiki/Wightman_axioms" },
+  { id:"gaussian", label:"Gaussian Measures", phase:1, status:"planned", difficulty:"hard", blocks:["refl_pos"], blockedBy:[], sorry:0, file:"Analysis/FunctionalIntegral/GaussianMeasure.lean", desc:"Probability measures on infinite-dimensional spaces; basis for path integrals", relevance:"The Euclidean path integral is a Gaussian measure perturbed by interaction.", diffRationale:"Degenne's Brownian motion project has Gaussian measures in Lean4 but not yet in Mathlib.", ref:"Glimm & Jaffe, Ch. 3", url:"https://en.wikipedia.org/wiki/Gaussian_measure" },
+  { id:"refl_pos", label:"Reflection Positivity", phase:1, status:"planned", difficulty:"hard", blocks:["os_axioms"], blockedBy:["gaussian"], sorry:0, file:"Analysis/FunctionalIntegral/ReflectionPositivity.lean", desc:"Euclidean time reflection symmetry ensuring unitarity of the reconstructed theory", relevance:"Key OS axiom enabling reconstruction of unitary Minkowski QFT from Euclidean correlators.", diffRationale:"No proof assistant has formalized reflection positivity. Requires Gaussian measures on function spaces and GNS construction.", ref:"Osterwalder & Schrader (1973)", url:"https://en.wikipedia.org/wiki/Schwinger_function" },
+  { id:"poincare", label:"Poincar\u00e9 Group", phase:1, status:"planned", difficulty:"hard", blocks:["wightman"], blockedBy:[], sorry:0, file:"Physics/QFT/Axioms/PoincareGroup.lean", desc:"Semidirect product R4 x| SO+(1,3) with unitary representations", relevance:"Wightman axiom W2 requires a unitary representation of the Poincare group.", diffRationale:"PhysLean has the Lorentz group but NOT the Poincare group or its representations.", ref:"Weinberg, The Quantum Theory of Fields, Vol. I", url:"https://en.wikipedia.org/wiki/Poincar%C3%A9_group" },
+  { id:"hodge", label:"Hodge Star", phase:2, status:"planned", difficulty:"medium", blocks:["ym_action"], blockedBy:[], sorry:0, file:"Geometry/Riemannian/HodgeStar.lean", desc:"Hodge dual maps k-forms to (n-k)-forms using the metric", relevance:"Essential for Yang-Mills action S[A] = int Tr(F ^ *F).", diffRationale:"Mathlib has exterior algebras but NO Hodge star.", ref:"Nakahara, Ch. 7.9", url:"https://en.wikipedia.org/wiki/Hodge_star_operator" },
+  { id:"epstein_glaser", label:"Epstein-Glaser", phase:3, status:"planned", difficulty:"very-hard", blocks:[], blockedBy:[], sorry:0, file:"Physics/QFT/Renormalization/EpsteinGlaser.lean", desc:"Causal perturbation theory: renormalization as extension of distributions", relevance:"Rigorous framework for renormalization avoiding ill-defined manipulations.", diffRationale:"Requires tempered distributions, wavefront set analysis, inductive Bogoliubov-Epstein-Glaser construction.", ref:"Epstein & Glaser (1973)", url:"https://en.wikipedia.org/wiki/Causal_perturbation_theory" },
+  { id:"lattice", label:"Lattice Gauge Theory", phase:4, status:"planned", difficulty:"hard", blocks:["wilson"], blockedBy:[], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", desc:"Regularize gauge theory on a discrete spacetime lattice", relevance:"Primary regularization scheme for non-perturbative Yang-Mills.", diffRationale:"Requires lattice structure with link variables in compact Lie group G.", ref:"Wilson (1974)", url:"https://en.wikipedia.org/wiki/Lattice_gauge_theory" },
+  { id:"wilson", label:"Wilson Action", phase:4, status:"planned", difficulty:"medium", blocks:["transfer"], blockedBy:["lattice"], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", desc:"Wilson lattice action using path-ordered exponentials around plaquettes", relevance:"Standard lattice discretization converging to continuum Yang-Mills as a -> 0.", diffRationale:"Finite sum of traces of products of group elements. Medium from proving correct classical limit.", ref:"Wilson (1974)", url:"https://en.wikipedia.org/wiki/Wilson_action" },
+  { id:"transfer", label:"Transfer Matrix", phase:4, status:"planned", difficulty:"hard", blocks:["lattice_gap"], blockedBy:["wilson"], sorry:0, file:"Physics/QFT/Constructive/TransferMatrix.lean", desc:"Transfer matrix connects Euclidean lattice to Hamiltonian formulation", relevance:"Connects partition function to Hamiltonian via Z = Tr(T^n). Mass gap = -log(lambda1/lambda0).", diffRationale:"Requires Hilbert space of lattice states, Wilson action decomposition, positive self-adjoint trace-class operator.", ref:"Kogut & Susskind (1975)", url:"https://en.wikipedia.org/wiki/Transfer-matrix_method" },
+  { id:"lattice_gap", label:"Lattice Mass Gap", phase:4, status:"planned", difficulty:"hard", blocks:["continuum"], blockedBy:["transfer","corr_decay"], sorry:0, file:"Physics/QFT/Constructive/LatticeGaugeTheory.lean", milestone:true, desc:"Mass gap on finite lattice: spectral gap of the transfer matrix", relevance:"Concrete stepping stone: prove spectral gap for transfer matrix on finite lattice.", diffRationale:"Requires cluster expansion methods or Balaban's RG to control gap uniformly in volume.", ref:"Balaban (1984-1989)", url:"https://en.wikipedia.org/wiki/Lattice_gauge_theory" },
+  { id:"continuum", label:"Continuum Limit", phase:4, status:"planned", difficulty:"very-hard", blocks:["ym_mass_gap"], blockedBy:["lattice_gap","os_recon"], sorry:0, file:"Physics/QFT/Constructive/ContinuumLimit.lean", desc:"Taking lattice spacing a -> 0 while preserving the mass gap", relevance:"THE core technical challenge. Asymptotic freedom + gap preservation = Millennium Problem.", diffRationale:"Requires Balaban's multi-scale RG: ~500 pages of dense analysis.", ref:"Balaban (1989)", url:"https://en.wikipedia.org/wiki/Continuum_limit" },
+  { id:"leandojo_audit", label:"LeanDojo Audit", phase:5, status:"done", difficulty:"easy", blocks:["clustering","stress_tensor","local_op_assign","short_distance","ope","finite_mass"], blockedBy:[], sorry:0, file:"Audit/LeanDojo/Comparison.lean", audit:true, desc:"Side-by-side comparison of PhysProof vs LeanDojo formalization", relevance:"Identifies 7 Clay completeness gaps.", diffRationale:"Already complete.", ref:"LeanDojo (2025)", url:"https://github.com/lean-dojo/LeanMillenniumPrizeProblems" },
+  { id:"clustering", label:"Clustering Property", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Correlation decay controlled by mass gap (Clay requirement)", relevance:"Clay explicitly requires clustering as a consequence of the mass gap.", diffRationale:"Medium. Requires spectral measure infrastructure.", ref:"Jaffe & Witten \u00a74", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
+  { id:"stress_tensor", label:"Stress-Energy Tensor", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Symmetric conserved T_uv with H = int T_00 d3x", relevance:"Clay requires stress-energy tensor connecting Hamiltonian to local energy density.", diffRationale:"Medium. Needs distributional conservation law.", ref:"Jaffe & Witten \u00a74", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
+  { id:"local_op_assign", label:"Local Operator Map", phase:5, status:"planned", difficulty:"hard", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Injective map from gauge-invariant polynomials to quantum operators", relevance:"Connects classical gauge theory to quantum theory.", diffRationale:"Hard. Requires gauge theory + OVD infrastructure.", ref:"Jaffe & Witten \u00a74", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
+  { id:"short_distance", label:"Short-Distance Agreement", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Quantum correlators match perturbative predictions at small scales", relevance:"Asymptotic freedom means perturbative accessibility at short distances.", diffRationale:"Medium. Requires perturbative QFT infrastructure.", ref:"Jaffe & Witten \u00a74", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
+  { id:"ope", label:"Operator Product Expansion", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"OPE with finite-support coefficients", relevance:"Standard QFT structure. LeanDojo includes it.", diffRationale:"Medium. Can defer.", ref:"Wilson (1969)", url:"https://en.wikipedia.org/wiki/Operator_product_expansion" },
+  { id:"finite_mass", label:"Finite Mass (m < \u221e)", phase:5, status:"planned", difficulty:"easy", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Targets/YangMillsMassGap.lean", audit:true, desc:"The supremum of mass gaps is finite", relevance:"Ensures the mass gap is a finite physical mass.", diffRationale:"Easy once spectral infrastructure exists.", ref:"Jaffe & Witten \u00a74", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" }
+];
 
-// Critical path edge set for highlighting
+// NODES starts empty — built from API data + fallbacks by buildNodes()
+var NODES = [];
+
+// Build NODES from API @dashboard data + fallback planned nodes + layout
+function buildNodes(apiNodes, sorrys) {
+  var nodeMap = {};
+  // 1. Load API nodes (extracted from @dashboard blocks in Lean source files)
+  if (apiNodes && apiNodes.length) {
+    apiNodes.forEach(function(n) {
+      var node = {};
+      Object.keys(n).forEach(function(k) { node[k] = n[k]; });
+      node.file = (node.file || "").replace(/^PhysProof\//, "");
+      node.sorry = node.sorry || 0;
+      node.status = node.status || "open";
+      node.phase = node.phase || 0;
+      node.blocks = node.blocks || [];
+      node.blockedBy = node.blockedBy || [];
+      nodeMap[node.id] = node;
+    });
+  }
+  // 2. Add fallback nodes not already present (planned files, audit nodes)
+  FALLBACK_NODES.forEach(function(n) {
+    if (!nodeMap[n.id]) {
+      var node = {};
+      Object.keys(n).forEach(function(k) { node[k] = n[k]; });
+      nodeMap[n.id] = node;
+    }
+  });
+  // 3. Apply layout coordinates
+  Object.keys(nodeMap).forEach(function(id) {
+    var layout = NODE_LAYOUT[id];
+    if (layout) {
+      nodeMap[id].x = layout.x;
+      nodeMap[id].y = layout.y;
+    }
+  });
+  // 4. Convert to array
+  NODES = [];
+  Object.keys(nodeMap).forEach(function(id) { NODES.push(nodeMap[id]); });
+  // 5. Merge sorry data (updates sorry counts and statuses from .sorry-db)
+  if (sorrys && sorrys.length) {
+    mergeApiData(sorrys);
+  }
+  // 6. Rebuild edges from blocks/blockedBy
+  EDGES = [];
+  NODES.forEach(function(n) {
+    (n.blocks || []).forEach(function(tid) {
+      EDGES.push({ from: n.id, to: tid });
+    });
+  });
+  // 7. Rebuild auxiliary indexes
+  CRITICAL_NODES = {};
+  CRITICAL_PATH.forEach(function(id) { CRITICAL_NODES[id] = true; });
+  CRITICAL_PATH_ITFROMBIT.forEach(function(id) { CRITICAL_NODES[id] = true; });
+  AUDIT_NODES = {};
+  NODES.forEach(function(n) { if (n.audit) AUDIT_NODES[n.id] = true; });
+}
+
+// Critical path definitions (static — rendering concern)
 var CRITICAL_PATH = ["unbounded_basic","adjoint","spectrum","pvm_bridge","spectral_measure","spectral_thm","stones_thm","ovd","wightman","ym_mass_gap"];
 var CRITICAL_PATH_ITFROMBIT = ["bf_syntax","bf_interpreter","bf_gap_detector","bf_gap_correctness","bf_it_from_bit","bf_bridge","ym_mass_gap"];
 var CRITICAL_EDGES = {};
 for (var ci = 0; ci < CRITICAL_PATH.length - 1; ci++) {
-  CRITICAL_EDGES[CRITICAL_PATH[ci] + '->' + CRITICAL_PATH[ci+1]] = true;
+  CRITICAL_EDGES[CRITICAL_PATH[ci] + "->" + CRITICAL_PATH[ci+1]] = true;
 }
 for (var ci = 0; ci < CRITICAL_PATH_ITFROMBIT.length - 1; ci++) {
-  CRITICAL_EDGES[CRITICAL_PATH_ITFROMBIT[ci] + '->' + CRITICAL_PATH_ITFROMBIT[ci+1]] = true;
+  CRITICAL_EDGES[CRITICAL_PATH_ITFROMBIT[ci] + "->" + CRITICAL_PATH_ITFROMBIT[ci+1]] = true;
 }
-// Cross-path critical edge: spectral_measure feeds into bf_bridge
 CRITICAL_EDGES["spectral_measure->bf_bridge"] = true;
 var CRITICAL_NODES = {};
-CRITICAL_PATH.forEach(function(id) { CRITICAL_NODES[id] = true; });
-CRITICAL_PATH_ITFROMBIT.forEach(function(id) { CRITICAL_NODES[id] = true; });
 var AUDIT_NODES = {};
-NODES.forEach(function(n) { if (n.audit) AUDIT_NODES[n.id] = true; });
+var EDGES = [];
 
 var DIFF_STARS = {
-  millennium: "\\u2605\\u2605\\u2605\\u2605\\u2605",
-  "very-hard": "\\u2605\\u2605\\u2605\\u2605",
-  hard: "\\u2605\\u2605\\u2605",
-  medium: "\\u2605\\u2605",
-  easy: "\\u2605",
+  millennium: "\u2605\u2605\u2605\u2605\u2605",
+  "very-hard": "\u2605\u2605\u2605\u2605",
+  hard: "\u2605\u2605\u2605",
+  medium: "\u2605\u2605",
+  easy: "\u2605",
 };
 
-// ============================================================
-// Markdown renderer (for CLAUDE.md modal and lessons)
-// ============================================================
-
-function renderMd(src) {
-  var lines = (src||"").split("\\n"), out = [], inCode = false, inList = false, listTag = "";
-  for (var i = 0; i < lines.length; i++) {
-    var L = lines[i];
-    if (L.match(/^\`\`\`/)) {
-      if (inCode) { out.push("</code></pre>"); inCode = false; }
-      else { if (inList) { out.push("</" + listTag + ">"); inList = false; } out.push('<pre style="background:#1a1a1a;border:1px solid #333;border-radius:4px;padding:8px;overflow-x:auto;font-size:11px;line-height:1.5;margin:6px 0"><code>'); inCode = true; }
-      continue;
-    }
-    if (inCode) { out.push(esc(L) + "\\n"); continue; }
-    if (!L.trim()) { if (inList) { out.push("</" + listTag + ">"); inList = false; } out.push("<br>"); continue; }
-    var hm = L.match(/^(#{1,6})\\s+(.*)/);
-    if (hm) {
-      if (inList) { out.push("</" + listTag + ">"); inList = false; }
-      var hl = hm[1].length, sz = [22,18,15,13,12,11][hl-1];
-      out.push('<div style="font-size:'+sz+'px;font-weight:700;color:#eee;margin:12px 0 6px">' + inlineMd(hm[2]) + "</div>");
-      continue;
-    }
-    if (L.match(/^\\s*[-*+]\\s/)) {
-      if (!inList || listTag !== "ul") { if (inList) out.push("</" + listTag + ">"); out.push('<ul style="margin:4px 0 4px 16px;color:#bbb">'); inList = true; listTag = "ul"; }
-      out.push("<li>" + inlineMd(L.replace(/^\\s*[-*+]\\s+/, "")) + "</li>");
-      continue;
-    }
-    var olm = L.match(/^\\s*\\d+[.)]\\s/);
-    if (olm) {
-      if (!inList || listTag !== "ol") { if (inList) out.push("</" + listTag + ">"); out.push('<ol style="margin:4px 0 4px 16px;color:#bbb">'); inList = true; listTag = "ol"; }
-      out.push("<li>" + inlineMd(L.replace(/^\\s*\\d+[.)]\\s+/, "")) + "</li>");
       continue;
     }
     if (L.match(/^>/)) {
@@ -2443,7 +1724,7 @@ function renderDetail() {
   var sc = STATUS_COLORS[n.status] || "#555";
   var blockedByNodes = NODES.filter(function(x){return (n.blockedBy||[]).indexOf(x.id) >= 0;});
   var blocksNodes = NODES.filter(function(x){return (n.blocks||[]).indexOf(x.id) >= 0;});
-  var nref = NODE_REFS[n.id];
+  var nref = n;  // metadata now lives on the node itself (from @dashboard blocks in Lean source)
 
   var html = '<div class="detail-content">';
 
@@ -2886,10 +2167,9 @@ async function fetchData() {
     var resp = await fetch('/api/state');
     appData = await resp.json();
 
-    // Merge API data into graph NODES
-    if (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) {
-      mergeApiData(appData.state.sorry_db.sorrys);
-    }
+    // Build NODES from API @dashboard data + fallbacks + layout
+    var sdb = (appData && appData.state && appData.state.sorry_db) || {};
+    buildNodes(sdb.nodes || [], sdb.sorrys || []);
 
     // Preserve scroll position and open journal entries across data refreshes
     var scrollY = window.scrollY;

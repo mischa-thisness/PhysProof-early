@@ -1,8 +1,17 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: crystal_lattice
+label: Crystal Lattice
+phase: 1
+difficulty: medium
+blocks: tight_binding, bloch_theory
+blockedBy:
+desc: Bravais lattice, reciprocal lattice, Brillouin zone, periodic potential
+relevance: Foundation for all solid-state physics -- periodic structures that produce band gaps
+diffRationale: 3 sorrys (position, reciprocal, BrillouinZone). Definitions are standard but need careful Mathlib integration.
+ref: Ashcroft & Mermin, Solid State Physics, Ch. 4-5
+url: https://en.wikipedia.org/wiki/Bravais_lattice
 -/
+
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 

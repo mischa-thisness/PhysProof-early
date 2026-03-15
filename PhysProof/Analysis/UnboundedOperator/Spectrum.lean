@@ -1,8 +1,22 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: spectrum
+label: Spectrum
+phase: 1
+difficulty: medium
+blocks: pvm_bridge
+blockedBy: adjoint
+desc: Resolvent set and spectral decomposition for unbounded operators
+relevance: The mass gap is defined spectrally: Δ > 0 means the Hamiltonian's spectrum is {0} ∪ [Δ, ∞). The resolvent set, spectral decomposition into point/continuous/residual spectrum, and reality of the spectrum for self-adjoint operators are all prerequisites for the millennium problem statement.
+diffRationale: Mathlib already has spectrum and resolventSet for Banach algebras with key results (resolvent set is open, spectrum is nonempty). Extending to unbounded operators requires defining the resolvent via (T - λ)⁻¹ as a bounded operator, which is moderate since the algebraic framework exists.
+ref: Reed & Simon Vol. I, Thm VII.11
+url: https://en.wikipedia.org/wiki/Spectrum_(functional_analysis)
+links:
+  - Mathlib: Spectrum.Basic (resolventSet, spectrum) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Spectrum/Basic.html | mathlib
+  - Mathlib: InnerProductSpace.Spectrum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html | mathlib
+  - Spectrum (functional analysis) — Wikipedia | https://en.wikipedia.org/wiki/Spectrum_(functional_analysis) | wiki
+  - Mathlib: InnerProductSpace.Rayleigh | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Rayleigh.html | mathlib
 -/
+
 import PhysProof.Analysis.UnboundedOperator.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule

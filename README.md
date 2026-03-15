@@ -20,12 +20,12 @@ PhysProof does all three. Even the `sorry`'d skeleton is a scientific contributi
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | 42 |
-| Lines of Lean | 9432 |
-| Definitions & structures | 300 |
-| Theorems & lemmas | 148 |
-| Open sorrys | 139 (precisely typed) |
-| Development sessions | 19 |
+| Lean source files | 49 |
+| Lines of Lean | 11118 |
+| Definitions & structures | 323 |
+| Theorems & lemmas | 164 |
+| Open sorrys | 160 (precisely typed) |
+| Development sessions | 20 |
 | Build status | Clean (`lake build` succeeds) |
 | Lean version | 4.29.0-rc6 |
 | Mathlib | v4.29.0-rc6 |

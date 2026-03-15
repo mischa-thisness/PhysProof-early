@@ -1,8 +1,19 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: corr_decay
+label: Correlation Decay
+phase: 1
+difficulty: hard
+blocks: lattice_gap
+blockedBy: spectral_measure
+desc: Spectral gap <-> exponential correlation decay (Hastings-Koma / Nachtergaele-Sims)
+relevance: Unifies lattice gauge theory (confinement) with condensed matter (insulation) via shared spectral infrastructure
+diffRationale: 4 sorrys (IsGroundState, exponential clustering, converse, dichotomy). The clustering theorem is ~500 lines in full generality.
+ref: Nachtergaele & Sims, Commun. Math. Phys. 265 (2006)
+url: https://en.wikipedia.org/wiki/Spectral_gap
+links:
+  - PhysProof/Analysis/SpectralGap/CorrelationDecay.lean | # | lean
 -/
+
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 

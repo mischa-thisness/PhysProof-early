@@ -1,3 +1,20 @@
+/- @dashboard
+id: hilbert_qm
+label: Hilbert Space QM
+phase: 3
+difficulty: medium
+blocks: schrodinger, harmonic_osc
+blockedBy:
+desc: States as vectors, observables as self-adjoint operators, Born rule for measurement
+relevance: Quantum mechanics on Hilbert spaces is the foundation of QFT. The Wightman axioms require a Hilbert space with a vacuum vector and a unitary representation of the Poincaré group. Understanding QM is prerequisite to understanding QFT.
+diffRationale: Mathlib has InnerProductSpace, orthogonal projections, and spectral theory for bounded operators. Need to connect these to physical concepts (states, observables, measurements). Medium integration work.
+ref: von Neumann, Mathematical Foundations of Quantum Mechanics
+url: https://en.wikipedia.org/wiki/Mathematical_formulation_of_quantum_mechanics
+links:
+  - Mathematical formulation of QM (Wikipedia) | https://en.wikipedia.org/wiki/Mathematical_formulation_of_quantum_mechanics | wiki
+  - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+-/
+
 import Mathlib
 
 /-!

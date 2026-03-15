@@ -1,3 +1,21 @@
+/- @dashboard
+id: ym_mass_gap
+label: Yang-Mills Mass Gap
+phase: 5
+difficulty: millennium
+blocks:
+blockedBy: wightman, mass_gap_def, ym_equations, compact_simple, continuum, bf_bridge
+milestone: true
+desc: THE Clay Millennium Prize Problem: existence of a non-trivial Yang-Mills QFT with mass gap > 0
+relevance: The ultimate target of the entire project. Worth $1,000,000. Every module, every theorem, every sorry exists because of this problem. The formal statement in Lean is itself a contribution to mathematics — it pins down what "mass gap" means rigorously.
+diffRationale: Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. The sorry here represents a mathematical breakthrough that doesn't exist yet.
+ref: Jaffe & Witten, Clay Millennium Problem Statement
+url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+links:
+  - Clay: Yang-Mills and Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | wiki
+  - Jaffe & Witten problem statement | https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf | paper
+-/
+
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.Classical.YangMillsClassical

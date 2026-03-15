@@ -1,3 +1,37 @@
+/- @dashboard
+id: wightman
+label: Wightman Axioms
+phase: 3
+difficulty: very-hard
+blocks: free_field, mass_gap_def, os_recon, ym_mass_gap
+blockedBy: ovd, poincare
+milestone: true
+desc: The 7 Wightman axioms defining a rigorous quantum field theory on Minkowski spacetime
+relevance: THE axioms. A solution to the Yang-Mills mass gap problem IS a Wightman theory satisfying specific properties. Every other module exists to make these axioms expressible and to construct theories satisfying them.
+diffRationale: Requires: Poincaré group with unitary representations, operator-valued tempered distributions, spectral condition for energy-momentum, locality/microcausality. Each axiom requires substantial infrastructure. Very hard — no complete formalization exists in any proof assistant.
+ref: Streater & Wightman, PCT, Spin and Statistics, and All That
+url: https://en.wikipedia.org/wiki/Wightman_axioms
+links:
+  - Wightman axioms (Wikipedia) | https://en.wikipedia.org/wiki/Wightman_axioms | wiki
+  - Streater & Wightman (book) | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | paper
+-/
+
+/- @dashboard
+id: mass_gap_def
+label: Mass Gap Definition
+phase: 3
+difficulty: medium
+blocks: ym_mass_gap
+blockedBy: spectral_thm, wightman
+desc: Δ > 0 such that spectrum(H) = {0} ∪ [Δ,∞) — the precise spectral condition for a mass gap
+relevance: This IS the target: define what it means for a QFT to have a mass gap. The definition requires the Hamiltonian (from Wightman axioms) and the spectral theorem (to define the spectrum).
+diffRationale: The definition itself is simple once the spectral theorem and Wightman axioms exist. The difficulty is in the prerequisites, not in this definition.
+ref: Jaffe & Witten, Clay Millennium Problem Statement
+url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+links:
+  - Clay: Yang-Mills and Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | wiki
+-/
+
 import Mathlib
 import PhysProof.Foundations.Convention
 import PhysProof.Physics.Quantum.HilbertSpaceQM

@@ -1,3 +1,19 @@
+/- @dashboard
+id: gauge_transform
+label: Gauge Transformations
+phase: 2
+difficulty: hard
+blocks:
+blockedBy: connection
+desc: Gauge group as bundle automorphisms, gauge orbits, and gauge-invariant observables
+relevance: Gauge invariance is the defining symmetry of Yang-Mills theory. Physical observables must be gauge-invariant. The Yang-Mills path integral must be defined on gauge orbits A/G, not on connections A directly (Gribov problem).
+diffRationale: Gauge group is infinite-dimensional (sections of Ad(P)). Proving it acts freely on irreducible connections requires Sobolev completions. Hard functional-analytic content.
+ref: Donaldson & Kronheimer, Geometry of 4-Manifolds, Ch. 4
+url: https://en.wikipedia.org/wiki/Gauge_transformation
+links:
+  - Gauge transformation (Wikipedia) | https://en.wikipedia.org/wiki/Gauge_transformation | wiki
+-/
+
 import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection

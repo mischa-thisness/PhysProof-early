@@ -1,8 +1,21 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: stones_thm
+label: Stone's Theorem
+phase: 1
+difficulty: hard
+blocks: schrodinger, ovd
+blockedBy: spectral_thm
+milestone: true
+desc: Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}
+relevance: Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.
+diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction requires showing the generator of a unitary group is self-adjoint, which needs Garding vectors and graph closure arguments.
+ref: Reed & Simon Vol. I, Thm VIII.7
+url: https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups
+links:
+  - Stone's theorem (Wikipedia) | https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups | wiki
+  - Mathlib: Unitization | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Unitization.html | mathlib
 -/
+
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 
 /-!

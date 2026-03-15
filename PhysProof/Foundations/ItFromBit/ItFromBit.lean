@@ -1,8 +1,21 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: bf_it_from_bit
+label: It from Bit
+phase: 0
+difficulty: medium
+blocks: bf_bridge
+blockedBy: bf_gap_correctness
+milestone: true
+desc: The philosophical capstone: FiniteSpectrumHasGap <-> hasGap (proved), and the meta-theorem connecting physics to BF computation
+relevance: Wheeler's thesis made literal: the "it" (spectral gap) emerges from "bits" (a BF computation).
+diffRationale: Medium. The hasGap_iff proof requires careful handling of the Delta>=2 edge case.
+ref: Wheeler (1990), "Information, Physics, Quantum: The Search for Links"
+url: https://philpapers.org/rec/WHEIFB
+links:
+  - Wheeler: It from Bit (1990) | https://philpapers.org/rec/WHEIFB | paper
+  - Clay: Yang-Mills Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | wiki
 -/
+
 import PhysProof.Foundations.ItFromBit.GapCorrectness
 
 /-!

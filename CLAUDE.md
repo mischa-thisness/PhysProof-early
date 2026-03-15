@@ -702,21 +702,21 @@ See `JOURNAL/lessons-learned.md` for the full list. Key entries for quick refere
 - Session end: always `make end` (NOT just `/session-end` — that skips dashboard sync)
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-15T11:28:00-06:00 -->
+<!-- Last updated: 2026-03-15T12:56:37-06:00 -->
 
 ## Current Project State
 
 ### Build
-warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:148:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:159:8: declaration uses `sorry`
-Build completed successfully (8174 jobs).
+warning: PhysProof/Targets/SpectralGapUndecidability.lean:130:8: declaration uses `sorry`
+⚠ [8179/8181] Replayed PhysProof.Targets.SpectralGapHierarchy
+warning: PhysProof/Targets/SpectralGapHierarchy.lean:72:8: declaration uses `sorry`
+warning: PhysProof/Targets/SpectralGapHierarchy.lean:96:8: declaration uses `sorry`
+Build completed successfully (8181 jobs).
 
 ### Sorry Stats
-- Open: 139
-- Done: 40
-- Ready: 139
+- Open: 160
+- Done: 44
+- Ready: 160
 - Blocked: 0
 - Stuck: 0
 
@@ -734,11 +734,10 @@ Build completed successfully (8174 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       19 sessions
+       20 sessions
 
 ### Next Priority
-1. Fill Semigroup.lean `domain_dense` (needs Bochner integral approximate identities)
-2. Close Spectrum.lean `spectrum_eq_union` (closed graph theorem gap)
-3. Attack SpectralMeasure.lean (7 sorrys, 50% complete)
-4. Consider StonesTheorem `domain_dense` (Hard — Garding vectors)
-5. Build actual FockSpace construction to unblock Phase 4
+1. Deploy dashboard with `make deploy` to push the new API-driven node rendering live
+2. Verify dashboard renders correctly with nodes from .sorry-db
+3. Resume proof work: SpectralMeasure.lean (7 sorrys, 50% complete) or Semigroup.lean domain_dense
+4. Consider creating stub files for high-priority planned nodes (PVMBridge, PoincareGroup) to move them from FALLBACK_NODES into source

@@ -1,3 +1,19 @@
+/- @dashboard
+id: maxwell
+label: Maxwell / U(1) Gauge
+phase: 2
+difficulty: medium
+blocks:
+blockedBy: ym_action
+desc: Maxwell's equations as U(1) Yang-Mills theory — the simplest gauge theory
+relevance: Maxwell's equations are Yang-Mills with gauge group U(1). This is the validation case: if our framework can't reproduce classical electromagnetism, it can't handle non-abelian gauge theories. Also historically important — Yang-Mills generalizes Maxwell.
+diffRationale: Once the Yang-Mills framework exists, Maxwell is the special case G=U(1). The curvature becomes dA (no A∧A term since U(1) is abelian). Medium — mostly instantiation.
+ref: Jackson, Classical Electrodynamics, Ch. 6
+url: https://en.wikipedia.org/wiki/Maxwell%27s_equations
+links:
+  - Maxwell's equations (Wikipedia) | https://en.wikipedia.org/wiki/Maxwell%27s_equations | wiki
+-/
+
 import Mathlib
 import PhysProof.Physics.Classical.YangMillsClassical
 import PhysProof.Foundations.Convention

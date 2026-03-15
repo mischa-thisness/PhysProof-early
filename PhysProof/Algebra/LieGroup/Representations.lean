@@ -1,3 +1,20 @@
+/- @dashboard
+id: representations
+label: Representations
+phase: 2
+difficulty: medium
+blocks:
+blockedBy: matrix_lie
+desc: Lie group representations: adjoint, fundamental, and their decomposition
+relevance: Yang-Mills fields transform in the adjoint representation of the gauge group. Matter fields transform in fundamental representations. The Yang-Mills action uses the Killing form (from the adjoint representation) to define ‖F‖².
+diffRationale: Mathlib has Representation and basic rep theory. Need: adjoint representation on the Lie algebra, fundamental representation, and the Killing form. Moderate integration work.
+ref: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 4-7
+url: https://en.wikipedia.org/wiki/Representation_theory
+links:
+  - Mathlib: Representation | https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Basic.html | mathlib
+  - Representation theory (Wikipedia) | https://en.wikipedia.org/wiki/Representation_theory | wiki
+-/
+
 import Mathlib
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Algebra.LieGroup.CompactSimple

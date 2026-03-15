@@ -1,3 +1,19 @@
+/- @dashboard
+id: curvature
+label: Curvature 2-Form
+phase: 2
+difficulty: medium
+blocks: ym_action
+blockedBy: connection
+desc: Curvature F = dω + ω∧ω as a Lie-algebra-valued 2-form, Bianchi identity d_ω F = 0
+relevance: The Yang-Mills field strength F_A = dA + A∧A is the curvature of the connection. The Yang-Mills action is S[A] = ∫ Tr(F∧⋆F). The Bianchi identity d_A F = 0 is one of the Yang-Mills equations (the topological one).
+diffRationale: Once connections exist, curvature is a standard construction. The Bianchi identity follows from d²=0 and the Jacobi identity. Medium difficulty given connection infrastructure.
+ref: Kobayashi & Nomizu, Vol. I, Ch. II
+url: https://en.wikipedia.org/wiki/Curvature_form
+links:
+  - Curvature form (Wikipedia) | https://en.wikipedia.org/wiki/Curvature_form | wiki
+-/
+
 import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection

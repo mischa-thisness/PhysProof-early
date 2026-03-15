@@ -1,3 +1,22 @@
+/- @dashboard
+id: units
+label: Units & Dimensions
+phase: 1
+difficulty: easy
+blocks: ym_action, phys_constants
+blockedBy:
+desc: Type-safe dimensional analysis preventing unit errors in physics formulas
+relevance: The Yang-Mills action S[A] = (1/4g²) ∫ Tr(F∧⋆F) involves coupling constants, field strengths, and integration measures that must be dimensionally consistent. Type-safe units prevent errors in the Lagrangian, Hamiltonian, and mass gap definition (Δ has dimensions of energy/mass).
+diffRationale: Lean4 already has lean-units on Reservoir and a formal arXiv paper proving dimensions form an abelian group. PhysLean defines SI base units with NormedSpace structure. This is mostly integration work, not new mathematics.
+ref: Buckingham pi theorem
+url: https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem
+links:
+  - Formalizing Dimensional Analysis in Lean (arXiv:2509.13142) | https://arxiv.org/abs/2509.13142 | paper
+  - lean-units: Compile-time dimensional analysis for Lean 4 | https://reservoir.lean-lang.org/@ecyrbe/lean-units | lean
+  - PhysLean: Digitalizing Physics in Lean 4 | https://physlean.com/ | lean
+  - Buckingham pi theorem (Wikipedia) | https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem | wiki
+-/
+
 import Mathlib
 
 /-!

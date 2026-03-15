@@ -1,3 +1,19 @@
+/- @dashboard
+id: harmonic_osc
+label: Harmonic Oscillator
+phase: 3
+difficulty: medium
+blocks:
+blockedBy: hilbert_qm
+desc: Creation/annihilation operators, Fock space for a single mode, number operator spectrum
+relevance: The harmonic oscillator is the building block of free field theory. Each momentum mode of a free field IS a harmonic oscillator. The Fock space of a free field is the tensor product of oscillator Fock spaces.
+diffRationale: The algebraic approach (a, a†, [a,a†]=1) is clean in Lean. The hard part is proving the number operator is self-adjoint on the natural domain and that its spectrum is exactly ℕ.
+ref: Sakurai, Modern Quantum Mechanics, Ch. 2
+url: https://en.wikipedia.org/wiki/Quantum_harmonic_oscillator
+links:
+  - Quantum harmonic oscillator (Wikipedia) | https://en.wikipedia.org/wiki/Quantum_harmonic_oscillator | wiki
+-/
+
 import Mathlib
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 

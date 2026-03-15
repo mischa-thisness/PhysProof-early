@@ -1,8 +1,23 @@
-/-
-Copyright (c) 2026 PhysProof Contributors.
-Released under CC0 1.0 Universal. See LICENSE file.
-Authors: PhysProof Contributors
+/- @dashboard
+id: unbounded_basic
+label: Unbounded Operators
+phase: 1
+difficulty: hard
+blocks: adjoint, semigroup
+blockedBy:
+desc: Linear operators not defined on the full Hilbert space; foundation of quantum mechanics
+relevance: Every physically meaningful quantum observable (position, momentum, Hamiltonian) is an unbounded operator. The Yang-Mills Hamiltonian H is unbounded and its spectral properties (mass gap = inf of positive spectrum) cannot even be stated without a rigorous unbounded operator theory.
+diffRationale: Mathlib has LinearPMap (partial linear maps) and basic adjoint theory, but no dedicated unbounded operator library with closed operators, cores, or graph norms. Domain management creates pervasive dependent-type challenges with no existing solution to build on.
+ref: Reed & Simon Vol. I, Ch. VIII
+url: https://en.wikipedia.org/wiki/Unbounded_operator
+links:
+  - Mathlib: InnerProductSpace.LinearPMap | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html | mathlib
+  - Mathlib: LinearPMap (partial linear maps) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/LinearPMap.html | mathlib
+  - Unbounded operator (Wikipedia) | https://en.wikipedia.org/wiki/Unbounded_operator | wiki
+  - Tao: Spectral theorem for unbounded symmetric operators | https://terrytao.wordpress.com/2011/12/20/the-spectral-theorem-and-its-converses-for-unbounded-symmetric-operators/ | wiki
+  - Spectral Theory Lecture Notes (Schnaubelt, KIT) | https://iana.math.kit.edu/downloads/iana3/schnaubelt/Skripten/st-skript.pdf | paper
 -/
+
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Topology.Algebra.Module.Basic

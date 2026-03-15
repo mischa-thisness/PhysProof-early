@@ -1,3 +1,19 @@
+/- @dashboard
+id: lagrangian
+label: Lagrangian Mechanics
+phase: 2
+difficulty: hard
+blocks: noether, hamiltonian
+blockedBy:
+desc: Action functional, Euler-Lagrange equations, and variational principles
+relevance: The Lagrangian framework is the language of modern physics. The Yang-Mills action is a Lagrangian, and its Euler-Lagrange equations give the Yang-Mills equations. Noether's theorem connects symmetries to conservation laws.
+diffRationale: Requires calculus of variations on function spaces, which Mathlib doesn't have. Need Fréchet derivatives of functionals, critical points, and the fundamental lemma of calculus of variations.
+ref: Arnold, Mathematical Methods of Classical Mechanics, Ch. 1-3
+url: https://en.wikipedia.org/wiki/Lagrangian_mechanics
+links:
+  - Lagrangian mechanics (Wikipedia) | https://en.wikipedia.org/wiki/Lagrangian_mechanics | wiki
+-/
+
 import Mathlib
 import PhysProof.Foundations.Units
 

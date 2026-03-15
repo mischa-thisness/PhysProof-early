@@ -1,7 +1,17 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: bf_syntax
+label: BF Syntax & Semantics
+phase: 0
+difficulty: medium
+blocks: bf_interpreter, bf_turing_complete
+blockedBy:
+desc: Brainfuck instruction set, machine state, small-step operational semantics, and a total recursive-descent parser with well-founded recursion
+relevance: Wheeler's "It from Bit" thesis: every physical quantity derives from binary choices. BF is the minimal Turing-complete language operating on bytes -- the computational substrate grounding the connection between computation and the mass gap.
+diffRationale: Medium. Defining the inductive types and step relation is straightforward. The parser requires well-founded recursion on list length. Step determinism proof is a mechanical case split.
+ref: Mueller (1993), BF specification; Wheeler (1990), "Information, Physics, Quantum"
+url: https://en.wikipedia.org/wiki/Brainfuck
+links:
+  - Wheeler: It from Bit (1990) | https://philpapers.org/rec/WHEIFB | paper
 -/
 
 /-!

@@ -1,3 +1,19 @@
+/- @dashboard
+id: convention
+label: Conventions
+phase: 1
+difficulty: easy
+blocks:
+blockedBy:
+desc: Metric signature, index conventions, and Levi-Civita symbol for spacetime
+relevance: Consistent conventions (mostly-minus vs mostly-plus metric) affect every formula. The Yang-Mills action requires a specific metric signature choice.
+diffRationale: Pure bookkeeping — matrix definitions and sign conventions. No deep mathematics required.
+ref: Peskin & Schroeder, Appendix
+url: https://en.wikipedia.org/wiki/Sign_convention
+links:
+  - Sign convention (Wikipedia) | https://en.wikipedia.org/wiki/Sign_convention | wiki
+-/
+
 import Mathlib
 
 /-!

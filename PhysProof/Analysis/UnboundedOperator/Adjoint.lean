@@ -1,8 +1,22 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: adjoint
+label: Adjoint & Self-Adjoint
+phase: 1
+difficulty: hard
+blocks: spectrum
+blockedBy: unbounded_basic
+desc: Self-adjointness ensures real eigenvalues and spectral decomposition; symmetric ≠ self-adjoint for unbounded ops
+relevance: Self-adjointness of the Hamiltonian is the fundamental requirement for both the spectral theorem (needed to define the mass gap) and Stone's theorem (needed for unitary time evolution). The distinction between symmetric and self-adjoint is critical: only self-adjoint operators generate unitary groups and have unique spectral decompositions.
+diffRationale: Mathlib has LinearPMap.adjoint and IsFormalAdjoint with basic properties, but proving self-adjointness requires the Riesz representation theorem applied to adjoint domains, and the symmetric-vs-self-adjoint distinction creates subtle domain equality proofs notoriously difficult in dependent type theory.
+ref: Reed & Simon Vol. II, Ch. X
+url: https://en.wikipedia.org/wiki/Self-adjoint_operator
+links:
+  - Mathlib: InnerProductSpace.LinearPMap (adjoint) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html | mathlib
+  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
+  - Mathlib: InnerProductSpace.Positive | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Positive.html | mathlib
+  - nLab: self-adjoint operator | https://ncatlab.org/nlab/show/self-adjoint+operator | wiki
 -/
+
 import PhysProof.Analysis.UnboundedOperator.Basic
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.InnerProductSpace.ProdL2

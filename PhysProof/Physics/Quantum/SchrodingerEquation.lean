@@ -1,3 +1,19 @@
+/- @dashboard
+id: schrodinger
+label: Schrödinger Eq.
+phase: 3
+difficulty: medium
+blocks:
+blockedBy: stones_thm, hilbert_qm
+desc: iℏ∂ψ/∂t = Hψ as a consequence of Stone's theorem for unitary time evolution
+relevance: The Schrödinger equation is Stone's theorem applied to quantum mechanics. The connection H → U(t) = e^{-iHt} is precisely what Stone's theorem provides. The mass gap controls the exponential decay rate of time-evolved states.
+diffRationale: Once Stone's theorem is proved, the Schrödinger equation is essentially a definition/corollary. The difficulty is in proving well-posedness for specific Hamiltonians (Kato-Rellich for Coulomb potentials).
+ref: Reed & Simon Vol. II, Ch. X
+url: https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation
+links:
+  - Schrödinger equation (Wikipedia) | https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation | wiki
+-/
+
 import Mathlib
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Foundations.PhysicalConstants

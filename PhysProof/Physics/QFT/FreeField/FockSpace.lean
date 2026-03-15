@@ -1,3 +1,20 @@
+/- @dashboard
+id: fock
+label: Fock Space
+phase: 3
+difficulty: hard
+blocks: free_field
+blockedBy:
+desc: Bosonic/fermionic Fock space, creation/annihilation operators, CCR/CAR
+relevance: Free QFTs live on Fock space. The free Yang-Mills field (before interaction) is constructed on a Fock space. Creation/annihilation operators build multi-particle states from the vacuum, and the CCR encode quantum mechanics of fields.
+diffRationale: Symmetric/antisymmetric tensor products of Hilbert spaces, direct sums, and unbounded creation/annihilation operators. Hard because domain issues are pervasive and the CCR are operator-valued distributions.
+ref: Reed & Simon Vol. II, Ch. X.7
+url: https://en.wikipedia.org/wiki/Fock_space
+links:
+  - Fock space (Wikipedia) | https://en.wikipedia.org/wiki/Fock_space | wiki
+  - Mathlib: DirectSum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/DirectSum/Basic.html | mathlib
+-/
+
 import Mathlib
 
 /-!

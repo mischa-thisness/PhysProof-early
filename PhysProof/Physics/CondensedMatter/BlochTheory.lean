@@ -1,8 +1,17 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: bloch_theory
+label: Bloch Theory
+phase: 1
+difficulty: medium
+blocks: band_gap
+blockedBy: crystal_lattice
+desc: Bloch waves, band structure E_n(k), direct and indirect band gaps
+relevance: Band structure is the k-space decomposition that reveals spectral gaps in crystals
+diffRationale: 2 sorrys (BandStructure energy ordering is axiomatized, hasIndirectBandGap needs sup/inf). Clean mathematical definitions.
+ref: Ashcroft & Mermin, Solid State Physics, Ch. 8
+url: https://en.wikipedia.org/wiki/Bloch%27s_theorem
 -/
+
 import PhysProof.Physics.CondensedMatter.CrystalLattice
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2

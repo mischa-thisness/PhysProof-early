@@ -1,8 +1,17 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: bf_gap_detector
+label: Gap Detector BF
+phase: 0
+difficulty: hard
+blocks: bf_gap_correctness
+blockedBy: bf_interpreter
+desc: Concrete 95-character BF program that detects spectral gaps in finite spectra, with unary and bitmap encodings
+relevance: The "bit" in "It from Bit": a BF program that computes whether a finite spectrum has a mass gap. Verified on 4 test spectra via #eval.
+diffRationale: Hard. Designing a correct BF program for gap detection requires creative algorithm design within severe constraints.
+ref: Wheeler (1990); Clay Mathematics Institute, Yang-Mills problem
+url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
 -/
+
 import PhysProof.Foundations.ItFromBit.Brainfuck
 import PhysProof.Foundations.ItFromBit.Interpreter
 

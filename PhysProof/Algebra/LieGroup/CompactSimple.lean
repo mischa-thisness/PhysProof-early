@@ -1,3 +1,20 @@
+/- @dashboard
+id: compact_simple
+label: Compact Simple Groups
+phase: 2
+difficulty: medium
+blocks: principal_bundle, ym_mass_gap
+blockedBy: matrix_lie
+desc: Classification of compact simple Lie groups (A-D-E-F-G series)
+relevance: The Yang-Mills theorem statement quantifies over ALL compact simple gauge groups G. The classification (SU, SO, Sp, plus exceptionals G₂, F₄, E₆, E₇, E₈) is needed to make this quantifier precise.
+diffRationale: The full classification is deep (Killing-Cartan theory), but we only need the statement, not the proof. The exceptional groups can be defined as opaque types satisfying CompactSimpleLieGroup.
+ref: Knapp, Lie Groups Beyond an Introduction, Ch. VI
+url: https://en.wikipedia.org/wiki/Simple_Lie_group
+links:
+  - Simple Lie group (Wikipedia) | https://en.wikipedia.org/wiki/Simple_Lie_group | wiki
+  - Mathlib: SimpleGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/SimpleGroup.html | mathlib
+-/
+
 import Mathlib
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
 

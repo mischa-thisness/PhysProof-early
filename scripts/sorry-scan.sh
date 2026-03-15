@@ -22,6 +22,64 @@ from datetime import datetime
 lean_dir = sys.argv[1]
 db_file = sys.argv[2]
 
+# ── @dashboard block parser ──
+DASHBOARD_RE = re.compile(r'/- @dashboard\s*\n(.*?)-/', re.DOTALL)
+
+def parse_dashboard_block(block_text, filepath):
+    """Parse a /- @dashboard ... -/ block into a node dict."""
+    node = {'file': filepath}
+    links = []
+    in_links = False
+
+    for line in block_text.strip().split('\n'):
+        line = line.rstrip()
+
+        # Links section: lines starting with "  - "
+        if in_links:
+            m = re.match(r'\s+-\s+(.+)\s*\|\s*(\S+)\s*\|\s*(\S+)', line)
+            if m:
+                links.append({'title': m.group(1).strip(), 'url': m.group(2).strip(), 'type': m.group(3).strip()})
+                continue
+            # Non-link line while in links section means links ended
+            if line.strip() and not line.startswith('  '):
+                in_links = False
+            else:
+                continue
+
+        # Key: value pairs
+        m = re.match(r'^(\w+):\s*(.*)', line)
+        if m:
+            key, val = m.group(1), m.group(2).strip()
+            if key == 'links':
+                in_links = True
+                continue
+            elif key == 'phase':
+                node[key] = int(val) if val else 0
+            elif key in ('blocks', 'blockedBy'):
+                node[key] = [x.strip() for x in val.split(',') if x.strip()] if val else []
+            elif key == 'milestone':
+                node[key] = val.lower() == 'true'
+            elif key == 'audit':
+                node[key] = val.lower() == 'true'
+            else:
+                node[key] = val
+
+    if links:
+        node['links'] = links
+
+    return node
+
+def extract_dashboard_nodes(filepath, content):
+    """Extract all @dashboard blocks from a file."""
+    nodes = []
+    for m in DASHBOARD_RE.finditer(content):
+        node = parse_dashboard_block(m.group(1), filepath)
+        if 'id' in node:
+            nodes.append(node)
+    return nodes
+
+# ── sorry scanner ──
+
 DECL_RE = re.compile(
     r'^(theorem|def|noncomputable\s+def|lemma|instance|structure|class)\s+'
     r'([A-Za-z_][A-Za-z0-9_.:\'\u00b7]*)',
@@ -40,11 +98,16 @@ if os.path.exists(db_file):
         pass
 
 entries = []  # grouped by (file, declaration)
+all_nodes = []  # @dashboard nodes extracted from source files
 
 for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=True)):
     with open(filepath) as f:
         lines = f.readlines()
         content = ''.join(lines)
+
+    # Extract @dashboard metadata blocks
+    file_nodes = extract_dashboard_nodes(filepath, content)
+    all_nodes.extend(file_nodes)
 
     # Find all declarations with their line numbers
     decls = []
@@ -217,7 +280,8 @@ db = {
         'stuck': len([s for s in entries if s['status'] == 'stuck']),
         'in_progress': len([s for s in entries if s['status'] == 'in-progress']),
     },
-    'sorrys': entries
+    'sorrys': entries,
+    'nodes': all_nodes
 }
 
 tmp_file = db_file + '.tmp'
@@ -225,7 +289,7 @@ with open(tmp_file, 'w') as f:
     json.dump(db, f, indent=2)
 os.replace(tmp_file, db_file)
 
-print(f"Sorry database updated: {len(open_entries)} declarations, {total_sorry_tokens} sorry tokens, {len(done_entries)} done")
+print(f"Sorry database updated: {len(open_entries)} declarations, {total_sorry_tokens} sorry tokens, {len(done_entries)} done, {len(all_nodes)} dashboard nodes")
 if done_entries:
     new_done = [s for s in done_entries if s.get('last_attempt', '').startswith(datetime.now().strftime('%Y-%m-%d'))]
     if new_done:

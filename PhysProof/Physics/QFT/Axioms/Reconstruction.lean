@@ -1,3 +1,21 @@
+/- @dashboard
+id: os_recon
+label: OS Reconstruction
+phase: 3
+difficulty: very-hard
+blocks: continuum
+blockedBy: os_axioms, wightman
+milestone: true
+desc: Osterwalder-Schrader reconstruction theorem: Euclidean axioms → Wightman axioms
+relevance: THE bridge between lattice/Euclidean approaches and Minkowski QFT. If we prove the mass gap on a lattice (Euclidean), OS reconstruction gives us a Wightman theory with a mass gap. This is the likely attack strategy for the millennium problem.
+diffRationale: Very hard. The reconstruction involves analytic continuation from imaginary to real time, which requires careful control of distributions and tempered growth conditions. ~1000+ lines of hard analysis.
+ref: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975)
+url: https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms
+links:
+  - Osterwalder-Schrader axioms (Wikipedia) | https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms | wiki
+  - Glimm & Jaffe: Quantum Physics, Ch. 6 | https://link.springer.com/book/10.1007/978-1-4612-4728-9 | paper
+-/
+
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader

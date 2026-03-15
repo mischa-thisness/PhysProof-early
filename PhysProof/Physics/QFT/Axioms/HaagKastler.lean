@@ -1,3 +1,19 @@
+/- @dashboard
+id: haag_kastler
+label: Haag-Kastler AQFT
+phase: 3
+difficulty: hard
+blocks:
+blockedBy:
+desc: Algebraic QFT: local net of C*-algebras indexed by spacetime regions
+relevance: Alternative axiomatic framework emphasizing observables rather than fields. Has advantages for gauge theories where fields are not observable. Connects to the mass gap via the split property and nuclearity conditions.
+diffRationale: Mathlib has C*-algebras and von Neumann algebras. Need to formalize: net of local algebras, Haag-Kastler axioms, and connection to Wightman framework.
+ref: Haag: Local Quantum Physics
+url: https://en.wikipedia.org/wiki/Local_quantum_field_theory
+links:
+  - Local quantum field theory (Wikipedia) | https://en.wikipedia.org/wiki/Local_quantum_field_theory | wiki
+-/
+
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 

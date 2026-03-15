@@ -1,3 +1,19 @@
+/- @dashboard
+id: os_axioms
+label: OS Axioms
+phase: 3
+difficulty: hard
+blocks: os_recon
+blockedBy: refl_pos
+desc: Euclidean axioms: reflection positivity, Euclidean invariance, regularity
+relevance: The Osterwalder-Schrader axioms provide an equivalent formulation of QFT in Euclidean (imaginary time) signature. This is where functional integrals and lattice gauge theory live. The OS reconstruction theorem recovers Wightman from OS.
+diffRationale: Requires Euclidean functional integrals, Schwinger functions, and the OS positivity condition. Hard because functional integrals on infinite-dimensional spaces require measure theory beyond Mathlib's current scope.
+ref: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), 42 (1975)
+url: https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms
+links:
+  - Osterwalder-Schrader axioms (Wikipedia) | https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms | wiki
+-/
+
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 

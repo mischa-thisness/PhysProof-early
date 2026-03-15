@@ -1,3 +1,21 @@
+/- @dashboard
+id: principal_bundle
+label: Principal G-Bundles
+phase: 2
+difficulty: hard
+blocks: connection, associated_bundle
+blockedBy: compact_simple
+milestone: true
+desc: Principal fiber bundles with structure group G and free transitive G-action on fibers
+relevance: Yang-Mills theory is formulated on a principal G-bundle P → M. The gauge field (connection) lives on P, and the curvature (field strength) is a geometric object on P. Without principal bundles, the Yang-Mills equations have no geometric meaning.
+diffRationale: Mathlib has FiberBundle, VectorBundle, SmoothFiberBundle but not PrincipalBundle. Need: free right G-action on total space, fiber transitivity, local triviality equivariance. Hard due to smooth structure requirements.
+ref: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I, Ch. I-II
+url: https://en.wikipedia.org/wiki/Principal_bundle
+links:
+  - Mathlib: FiberBundle | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Basic.html | mathlib
+  - Principal bundle (Wikipedia) | https://en.wikipedia.org/wiki/Principal_bundle | wiki
+-/
+
 import Mathlib
 
 /-!

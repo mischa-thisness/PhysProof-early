@@ -1,3 +1,19 @@
+/- @dashboard
+id: mass_gap_lattice
+label: Lattice Strategy
+phase: 4
+difficulty: hard
+blocks: ym_mass_gap
+blockedBy:
+desc: Lattice approach to proving the Yang-Mills mass gap via discrete approximation
+relevance: One of the main attack strategies: prove the mass gap on a finite lattice, then take the continuum limit. Wilson's lattice gauge theory provides a non-perturbative definition.
+diffRationale: Hard. Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. No existing formalization to build on.
+ref: Wilson (1974), Creutz: Quarks, Gluons and Lattices
+url: https://en.wikipedia.org/wiki/Lattice_gauge_theory
+links:
+  - Lattice gauge theory (Wikipedia) | https://en.wikipedia.org/wiki/Lattice_gauge_theory | wiki
+-/
+
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.Classical.YangMillsClassical

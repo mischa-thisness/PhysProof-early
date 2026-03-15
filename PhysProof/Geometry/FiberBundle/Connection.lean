@@ -1,3 +1,20 @@
+/- @dashboard
+id: connection
+label: Connections
+phase: 2
+difficulty: hard
+blocks: curvature, gauge_transform
+blockedBy: principal_bundle
+desc: Ehresmann connections as Lie-algebra-valued 1-forms on principal bundles
+relevance: The Yang-Mills gauge field IS a connection on a principal bundle. The connection 1-form ω satisfies equivariance R_g*ω = Ad(g⁻¹)∘ω and reproduces fundamental vector fields. The Yang-Mills action is defined in terms of the connection's curvature.
+diffRationale: Requires Lie-algebra-valued differential forms on manifolds. Mathlib has differential forms and Lie algebras separately but not the tensor product. Equivariance conditions involve smooth group actions on jet bundles.
+ref: Kobayashi & Nomizu, Vol. I, Ch. II
+url: https://en.wikipedia.org/wiki/Connection_(principal_bundle)
+links:
+  - Connection on a principal bundle (Wikipedia) | https://en.wikipedia.org/wiki/Connection_(principal_bundle) | wiki
+  - Mathlib: CotangentBundle | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/MFDeriv/Basic.html | mathlib
+-/
+
 import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 

@@ -1,8 +1,17 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: bf_interpreter
+label: BF Interpreter
+phase: 0
+difficulty: medium
+blocks: bf_gap_detector
+blockedBy: bf_syntax
+desc: Fuel-bounded BF interpreter with soundness proof: every interpreter step corresponds to a formal BFStep derivation
+relevance: Bridges the gap between executable computation and formal semantics. The soundness proof ensures that #eval demonstrations are logically meaningful, not just empirically correct.
+diffRationale: Medium. The interpreter mirrors BFStep constructors. Soundness is a case split on instruction type.
+ref: Standard interpreter correctness technique
+url: https://en.wikipedia.org/wiki/Brainfuck
 -/
+
 import PhysProof.Foundations.ItFromBit.Brainfuck
 
 /-!

@@ -1,8 +1,20 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: gap_undecidability
+label: Gap Undecidability
+phase: 4
+difficulty: very-hard
+blocks: spectral_hierarchy
+blockedBy: bf_turing_complete, bf_it_from_bit
+milestone: true
+desc: Spectral gap undecidability (Cubitt-Perez-Garcia-Wolf 2015)
+relevance: MILESTONE: The irony -- transistors exist because of a spectral gap, but computation cannot decide spectral gaps in general
+diffRationale: 3 sorrys. The original paper is 146 pages.
+ref: Cubitt, Perez-Garcia & Wolf, Nature 528, 207-211 (2015); arXiv:1502.04573
+url: https://arxiv.org/abs/1502.04573
+links:
+  - Cubitt et al. (Nature 2015) | https://www.nature.com/articles/nature16059 | paper
 -/
+
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Foundations.ItFromBit.TuringComplete
 import PhysProof.Foundations.ItFromBit.ItFromBit

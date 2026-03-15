@@ -1,8 +1,17 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: spectral_hierarchy
+label: Spectral Hierarchy
+phase: 5
+difficulty: hard
+blocks:
+blockedBy: band_gap, gap_undecidability
+desc: QCD mass gap -> hadrons -> crystals -> band gap -> transistors -> this proof
+relevance: Philosophical capstone: traces the chain from Yang-Mills to the computer verifying it, with HasMassGap at both ends
+diffRationale: 2 sorrys (atoms_form_crystals, spectral_gap_hierarchy). confinement_implies_stable_hadrons and hierarchy_meets_undecidability have no sorry!
+ref: Original synthesis connecting QCD confinement to solid-state band gaps
+url: https://en.wikipedia.org/wiki/Spectral_gap
 -/
+
 import PhysProof.Physics.CondensedMatter.BandGap
 import PhysProof.Targets.SpectralGapUndecidability
 

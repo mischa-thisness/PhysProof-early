@@ -1,8 +1,18 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: band_gap
+label: Band Gap = Mass Gap
+phase: 1
+difficulty: hard
+blocks: spectral_hierarchy
+blockedBy: tight_binding, bloch_theory, bf_bridge
+milestone: true
+desc: HasBandGap := HasMassGap -- the definitional equality that unifies QCD and condensed matter
+relevance: MILESTONE: Band gap IS mass gap. Same predicate, different Hamiltonian. Connects transistors to Yang-Mills.
+diffRationale: 3 sorrys (ssh_has_band_gap, silicon_has_band_gap). band_gap_it_from_bit compiles without sorry!
+ref: Ashcroft & Mermin Ch. 28; Su-Schrieffer-Heeger PRL 42 (1979)
+url: https://en.wikipedia.org/wiki/Band_gap
 -/
+
 import PhysProof.Physics.CondensedMatter.BlochTheory
 import PhysProof.Physics.CondensedMatter.TightBinding
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure

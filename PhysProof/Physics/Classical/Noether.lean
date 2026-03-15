@@ -1,3 +1,19 @@
+/- @dashboard
+id: noether
+label: Noether's Theorem
+phase: 2
+difficulty: medium
+blocks:
+blockedBy: lagrangian
+desc: Continuous symmetries of the action yield conserved currents and charges
+relevance: Gauge invariance (the symmetry of Yang-Mills theory) produces conserved color charges via Noether's theorem. Energy-momentum conservation comes from spacetime translation invariance. These conservation laws constrain the mass gap.
+diffRationale: The classical Noether theorem is a direct calculation once Lagrangian mechanics exists. The quantum version (Ward identities) is harder and deferred.
+ref: Noether, Nachr. d. König. Gesellsch. d. Wiss. zu Göttingen (1918)
+url: https://en.wikipedia.org/wiki/Noether%27s_theorem
+links:
+  - Noether's theorem (Wikipedia) | https://en.wikipedia.org/wiki/Noether%27s_theorem | wiki
+-/
+
 import Mathlib
 import PhysProof.Physics.Classical.Lagrangian
 import PhysProof.Physics.Classical.Hamiltonian

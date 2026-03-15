@@ -1,8 +1,17 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: bf_turing_complete
+label: Turing Completeness
+phase: 0
+difficulty: hard
+blocks:
+blockedBy: bf_syntax
+desc: Register machine model and (sorry'd) compilation to BF, establishing BF as a universal model of computation
+relevance: Turing completeness means BF can simulate any computation -- including, in principle, the full Yang-Mills mass gap calculation.
+diffRationale: Hard. The register machine model is easy. The compilation and simulation theorem require detailed tape-region encoding proofs.
+ref: Boehm (1964); Mueller (1993), BF Turing completeness
+url: https://en.wikipedia.org/wiki/Turing_completeness
 -/
+
 import PhysProof.Foundations.ItFromBit.Brainfuck
 
 /-!

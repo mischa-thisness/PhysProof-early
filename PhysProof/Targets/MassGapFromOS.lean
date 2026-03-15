@@ -1,3 +1,19 @@
+/- @dashboard
+id: mass_gap_os
+label: Euclidean Strategy
+phase: 4
+difficulty: hard
+blocks: ym_mass_gap
+blockedBy:
+desc: Euclidean approach to the mass gap via Osterwalder-Schrader reconstruction
+relevance: Alternative strategy: construct the Euclidean (imaginary time) theory, verify OS axioms including reflection positivity, then reconstruct the Minkowski QFT via the OS reconstruction theorem.
+diffRationale: Hard. Requires Euclidean functional integrals, reflection positivity, and the full OS reconstruction theorem. More analytical than the lattice approach.
+ref: Glimm & Jaffe: Quantum Physics, Ch. 6-8
+url: https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms
+links:
+  - Osterwalder-Schrader axioms (Wikipedia) | https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms | wiki
+-/
+
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader

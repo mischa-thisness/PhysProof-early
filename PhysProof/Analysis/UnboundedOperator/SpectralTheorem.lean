@@ -1,8 +1,21 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: spectral_thm
+label: Spectral Theorem
+phase: 1
+difficulty: very-hard
+blocks: stones_thm, mass_gap_def
+blockedBy: spectral_measure
+milestone: true
+desc: T = ∫ λ dE(λ) — the spectral theorem for unbounded self-adjoint operators
+relevance: THE central theorem. Without it, the mass gap of the Yang-Mills Hamiltonian cannot be rigorously defined. Every physical observable's measurement theory rests on this theorem.
+diffRationale: The spectral theorem for unbounded self-adjoint operators is a ~1000-line proof in textbooks. Strategy: bounded transform B = T(I+T²)^{-1/2}, apply Mathlib's CFC for bounded operators, lift back. No existing formalization in any proof assistant.
+ref: Reed & Simon Vol. I, Thm VIII.4
+url: https://en.wikipedia.org/wiki/Spectral_theorem
+links:
+  - Spectral theorem (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theorem | wiki
+  - Mathlib: ContinuousFunctionalCalculus | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/ContinuousFunction/FunctionalCalculus.html | mathlib
 -/
+
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 
 /-!

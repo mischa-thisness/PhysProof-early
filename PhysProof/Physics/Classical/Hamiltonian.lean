@@ -1,3 +1,19 @@
+/- @dashboard
+id: hamiltonian
+label: Hamiltonian Mechanics
+phase: 2
+difficulty: medium
+blocks:
+blockedBy: lagrangian
+desc: Legendre transform, Hamilton's equations, and symplectic structure
+relevance: The Hamiltonian generates time evolution in both classical and quantum mechanics. The Yang-Mills Hamiltonian is the operator whose spectrum defines the mass gap. Canonical quantization starts from Hamiltonian mechanics.
+diffRationale: Once Lagrangian mechanics exists, the Legendre transform is a standard construction. Symplectic geometry has some Mathlib support. Medium integration work.
+ref: Arnold, Mathematical Methods of Classical Mechanics, Ch. 8-9
+url: https://en.wikipedia.org/wiki/Hamiltonian_mechanics
+links:
+  - Hamiltonian mechanics (Wikipedia) | https://en.wikipedia.org/wiki/Hamiltonian_mechanics | wiki
+-/
+
 import Mathlib
 import PhysProof.Physics.Classical.Lagrangian
 

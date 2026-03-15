@@ -1,3 +1,19 @@
+/- @dashboard
+id: phys_constants
+label: Physical Constants
+phase: 1
+difficulty: easy
+blocks:
+blockedBy: units
+desc: Fundamental constants (ℏ, c, G) as typed physical quantities with dimensional safety
+relevance: Natural units (ℏ=c=1) simplify QFT calculations. Typed constants prevent dimensional errors in the Yang-Mills Lagrangian and mass gap definition.
+diffRationale: Straightforward definitions wrapping real numbers with unit types. PhysLean has examples to follow.
+ref: CODATA fundamental constants
+url: https://en.wikipedia.org/wiki/Physical_constant
+links:
+  - CODATA recommended values | https://physics.nist.gov/cuu/Constants/ | wiki
+-/
+
 import Mathlib
 import PhysProof.Foundations.Units
 

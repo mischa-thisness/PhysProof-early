@@ -157,3 +157,8 @@
 [11:15:00] proof_done | stones_generator_subs | StonesTheorem: filled add_mem', smul_mem', toFun for generator (3 sorrys)
 [11:20:00] build | clean | Full build: 8174 jobs, 0 errors. 139 open, 40 done.
 [11:25:00] session_end | 020 | 3 declarations resolved + 3 StonesTheorem sorrys filled + Convention cleanup. Crashed mid-session, resumed and completed.
+[12:30:45] session_start | 021 | Starting session 021
+[12:30:50] session_start | 021 | Metadata migration: move node defs from dashboard JS into Lean source files, remove license headers, sync sorry-db
+[12:41:04] strategy | 021 | 3 parallel agents: license removal, @dashboard blocks, dashboard JS refactor. Scanner extended to extract @dashboard metadata.
+[12:41:20] insight | 021 | License stripper finishing (21/21 files), @dashboard metadata at ~75% (30/39 files), dashboard JS refactor starting
+[12:54:55] milestone | 021 | Metadata migration complete: 51 @dashboard nodes in source, licenses removed, dashboard reads from API, build clean

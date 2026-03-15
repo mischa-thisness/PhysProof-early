@@ -1,8 +1,17 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: tight_binding
+label: Tight Binding
+phase: 1
+difficulty: medium
+blocks: band_gap
+blockedBy: crystal_lattice
+desc: Tight-binding Hamiltonian as Hermitian matrix, wraps to UnboundedOperator
+relevance: Simplest model producing band structure -- bounded operator on C^N with domain=top
+diffRationale: 6 sorrys (sshModel, matrix_isHermitian, toCLM, toUnboundedOperator, isSelfAdjoint, spectrum_eq_eigenvalues). Key bridge from finite-dim to spectral framework.
+ref: Ashcroft & Mermin, Solid State Physics, Ch. 10
+url: https://en.wikipedia.org/wiki/Tight_binding
 -/
+
 import PhysProof.Physics.CondensedMatter.CrystalLattice
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.Analysis.InnerProductSpace.Basic

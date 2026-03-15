@@ -1,8 +1,20 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: semigroup
+label: C₀-Semigroups
+phase: 1
+difficulty: hard
+blocks:
+blockedBy: unbounded_basic
+desc: Strongly continuous one-parameter semigroups and the Hille-Yosida generation theorem
+relevance: C₀-semigroups generalize unitary groups to dissipative systems. The Hille-Yosida theorem characterizes which operators generate semigroups. Used in constructive QFT for Euclidean (imaginary time) evolution.
+diffRationale: Mathlib has no C₀-semigroup theory. Requires: strong continuity, infinitesimal generator, Hille-Yosida resolvent conditions, and the exponential formula. Substantial (~800 lines) but well-documented in textbooks.
+ref: Engel & Nagel, One-Parameter Semigroups, Ch. II
+url: https://en.wikipedia.org/wiki/C0-semigroup
+links:
+  - C₀-semigroup (Wikipedia) | https://en.wikipedia.org/wiki/C0-semigroup | wiki
+  - Hille-Yosida theorem (Wikipedia) | https://en.wikipedia.org/wiki/Hille%E2%80%93Yosida_theorem | wiki
 -/
+
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.Analysis.SpecialFunctions.Exp
 

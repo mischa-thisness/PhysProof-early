@@ -1,8 +1,17 @@
-/-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PhysProof Contributors
+/- @dashboard
+id: bf_gap_correctness
+label: Gap Correctness
+phase: 0
+difficulty: medium
+blocks: bf_it_from_bit
+blockedBy: bf_gap_detector
+desc: Sorry'd theorems asserting the BF programs correctly compute hasGap: the formal connection between executable BF code and boolean specification
+relevance: The correctness theorems are the formal bridge between "the BF program outputs 1" and "hasGap returns true."
+diffRationale: Medium. Requires symbolic tracing of BF execution.
+ref: Standard program verification technique
+url: https://en.wikipedia.org/wiki/Formal_verification
 -/
+
 import PhysProof.Foundations.ItFromBit.GapDetector
 
 /-!
