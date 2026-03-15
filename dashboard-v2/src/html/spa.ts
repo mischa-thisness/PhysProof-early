@@ -285,9 +285,24 @@ export const SPA_HTML = `<!DOCTYPE html>
       } catch {}
     }
 
+    // Load recent events on page load
+    async function loadRecentEvents() {
+      try {
+        const res = await fetch('/api/events');
+        const events = await res.json();
+        if (Array.isArray(events) && events.length > 0) {
+          // Show most recent 50, oldest first so newest ends up on top
+          const recent = events.slice(-50);
+          recent.forEach(ev => dashWS.addEvent(ev));
+          dashWS.lastSeen = Date.now();
+        }
+      } catch {}
+    }
+
     // Initialize
     loadState();
     const dashWS = new DashboardWS();
+    loadRecentEvents();
     dashWS.connect();
   </script>
 </body>

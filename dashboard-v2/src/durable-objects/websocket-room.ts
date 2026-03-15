@@ -21,9 +21,19 @@ export class WebSocketRoom extends DurableObject<Env> {
   }
 
   /**
-   * Handle WebSocket upgrade requests.
+   * Handle incoming requests: WebSocket upgrades and broadcast POSTs.
    */
   async fetch(request: Request): Promise<Response> {
+    const url = new URL(request.url);
+
+    // Internal broadcast route (called by Worker event handler)
+    if (url.pathname === '/broadcast' && request.method === 'POST') {
+      const event = await request.json();
+      await this.broadcast(event as object);
+      return Response.json({ ok: true });
+    }
+
+    // WebSocket upgrade
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
 

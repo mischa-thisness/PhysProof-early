@@ -23,10 +23,14 @@ export async function handleEventPost(
   // Persist to KV
   await env.PHYSPROOF_GSD.put(key, JSON.stringify(event));
 
-  // Broadcast via Durable Object
+  // Broadcast via Durable Object (must use fetch — can't call methods on stubs)
   const id = env.WEBSOCKET_ROOM.idFromName('default');
   const room = env.WEBSOCKET_ROOM.get(id);
-  await room.broadcast(event);
+  await room.fetch(new Request('https://do/broadcast', {
+    method: 'POST',
+    body: JSON.stringify(event),
+    headers: { 'Content-Type': 'application/json' },
+  }));
 
   return Response.json({ ok: true });
 }
