@@ -827,6 +827,37 @@ var DIFF_STARS = {
   easy: "\u2605",
 };
 
+// ============================================================
+// Markdown renderer (for CLAUDE.md modal and lessons)
+// ============================================================
+
+function renderMd(src) {
+  var lines = (src||"").split("\\n"), out = [], inCode = false, inList = false, listTag = "";
+  for (var i = 0; i < lines.length; i++) {
+    var L = lines[i];
+    if (L.match(/^\`\`\`/)) {
+      if (inCode) { out.push("</code></pre>"); inCode = false; }
+      else { if (inList) { out.push("</" + listTag + ">"); inList = false; } out.push('<pre style="background:#1a1a1a;border:1px solid #333;border-radius:4px;padding:8px;overflow-x:auto;font-size:11px;line-height:1.5;margin:6px 0"><code>'); inCode = true; }
+      continue;
+    }
+    if (inCode) { out.push(esc(L) + "\\n"); continue; }
+    if (!L.trim()) { if (inList) { out.push("</" + listTag + ">"); inList = false; } out.push("<br>"); continue; }
+    var hm = L.match(/^(#{1,6})\\s+(.*)/);
+    if (hm) {
+      if (inList) { out.push("</" + listTag + ">"); inList = false; }
+      var hl = hm[1].length, sz = [22,18,15,13,12,11][hl-1];
+      out.push('<div style="font-size:'+sz+'px;font-weight:700;color:#eee;margin:12px 0 6px">' + inlineMd(hm[2]) + "</div>");
+      continue;
+    }
+    if (L.match(/^\\s*[-*+]\\s/)) {
+      if (!inList || listTag !== "ul") { if (inList) out.push("</" + listTag + ">"); out.push('<ul style="margin:4px 0 4px 16px;color:#bbb">'); inList = true; listTag = "ul"; }
+      out.push("<li>" + inlineMd(L.replace(/^\\s*[-*+]\\s+/, "")) + "</li>");
+      continue;
+    }
+    var olm = L.match(/^\\s*\\d+[.)]\\s/);
+    if (olm) {
+      if (!inList || listTag !== "ol") { if (inList) out.push("</" + listTag + ">"); out.push('<ol style="margin:4px 0 4px 16px;color:#bbb">'); inList = true; listTag = "ol"; }
+      out.push("<li>" + inlineMd(L.replace(/^\\s*\\d+[.)]\\s+/, "")) + "</li>");
       continue;
     }
     if (L.match(/^>/)) {
