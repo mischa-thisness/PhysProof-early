@@ -555,7 +555,27 @@ theorem resolventSet_isOpen {T : UnboundedOperator H} :
   have hinj₀ := hz₀.1.1
   by_cases hR₀ : ‖R₀‖ = 0
   · -- Degenerate case: ‖R₀‖ = 0 implies H is trivial (R₀ = 0 means all preimages are 0)
-    exact ⟨1, one_pos, fun _ _ => by sorry⟩
+    refine ⟨1, one_pos, fun w _ => ?_⟩
+    -- R₀ = 0 from norm zero
+    have hR₀_zero : R₀ = 0 := (ContinuousLinearMap.opNorm_zero_iff R₀).mp hR₀
+    -- Convenient form: R₀ y = ↑x for each preimage
+    have R₀_spec' : ∀ y : H, ∃ x : T.domain,
+        T.shiftByScalar z₀ x = y ∧ R₀ y = (↑x : H) := R₀_spec
+    -- Every y : H is 0
+    have hH_trivial : ∀ y : H, y = 0 := by
+      intro y
+      obtain ⟨x, hx_shift, hx_R⟩ := R₀_spec' y
+      have hR₀y : R₀ y = 0 := by rw [hR₀_zero]; simp
+      rw [hR₀y] at hx_R
+      have hx_zero : x = 0 := Subtype.ext hx_R.symm
+      rw [hx_zero, map_zero] at hx_shift
+      exact hx_shift.symm
+    haveI : Subsingleton H := subsingleton_of_forall_eq 0 hH_trivial
+    haveI : Subsingleton T.domain := ⟨fun a b => Subtype.ext (Subsingleton.elim _ _)⟩
+    exact ⟨⟨fun _ _ _ => Subsingleton.elim _ _,
+            fun y => ⟨0, by rw [map_zero, Subsingleton.elim y 0]⟩⟩,
+           0, fun y => ⟨0, by rw [map_zero, Subsingleton.elim y 0],
+                            by simp⟩⟩
   · -- Main case: ‖R₀‖ > 0
     have hR₀_pos : 0 < ‖R₀‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hR₀)
     refine ⟨‖R₀‖⁻¹, inv_pos.mpr hR₀_pos, fun w hw => ?_⟩
@@ -620,14 +640,17 @@ theorem resolventSet_isOpen {T : UnboundedOperator H} :
           rw [this, sub_smul]
         -- Apply R₀ to both sides
         obtain ⟨xab, hxab_shift, hxab_R⟩ := R₀_spec (T.shiftByScalar z₀ (a - b))
+        -- Convert hxab_R to use R₀ (definitionally equal to hz₀.2.choose)
+        change R₀ (T.shiftByScalar z₀ (a - b)) = ↑xab at hxab_R
         have hxab_eq : xab = a - b := hinj₀ (by rw [hxab_shift])
         -- ↑(a-b) = S(↑(a-b)), so (1-S)(↑(a-b)) = 0
         have hfp : (↑(a - b) : H) = S (↑(a - b) : H) := by
-          -- ↑(a-b) = ↑xab (by hxab_eq)
-          -- = R₀(shiftByScalar z₀ (a-b)) (by hxab_R, since R₀ = ⋯.choose)
-          -- = R₀((w-z₀) • ↑(a-b)) (by hrel)
-          -- = (w-z₀) • R₀(↑(a-b)) = S(↑(a-b))
-          sorry
+          -- Chain: ↑(a-b) = ↑xab = R₀((T-z₀)(a-b)) = R₀((w-z₀)•↑(a-b))
+          --      = (w-z₀) • R₀(↑(a-b)) = S(↑(a-b))
+          have h1 : (↑xab : H) = ↑(a - b) := congr_arg Subtype.val hxab_eq
+          have h2 : R₀ ((w - z₀) • (↑(a - b) : H)) = ↑(a - b) := by
+            rw [← hrel, hxab_R, h1]
+          rw [hS_def, ContinuousLinearMap.smul_apply, ← map_smul R₀ (w - z₀), h2]
         have hzero : (↑u : H →L[ℂ] H) (↑(a - b) : H) = 0 := by
           rw [hu_eq]; simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.one_apply]
           -- Goal: ↑(a-b) - S(↑(a-b)) = 0. Use hfp: ↑(a-b) = S(↑(a-b))

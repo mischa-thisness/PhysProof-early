@@ -147,11 +147,57 @@ def generator : UnboundedOperator H where
     -- STRATEGY: Use approximate identities: for x ∈ H,
     --   x_ε = (1/ε) ∫₀ᵉ T(t)x dt lies in D(A) and x_ε → x as ε → 0.
     -- REFERENCE: Pazy, Theorem 1.2.4
-  toFun := by
-    sorry
-    -- SORRY STATUS: Generator as linear map
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Map x ↦ lim_{t→0+} (T(t)x - x)/t; linearity from linearity of T(t).
+  toFun := {
+    toFun := fun x => x.property.choose
+    map_add' := fun x₁ x₂ => by
+      -- The limit for x₁ + x₂ tends to both (x₁+x₂).property.choose and
+      -- x₁.property.choose + x₂.property.choose. By uniqueness of limits
+      -- in a Hausdorff space, these are equal.
+      have h1 := x₁.property.choose_spec  -- Tendsto ... (nhds y₁)
+      have h2 := x₂.property.choose_spec  -- Tendsto ... (nhds y₂)
+      have h12 := (x₁ + x₂).property.choose_spec  -- Tendsto ... (nhds y₁₂)
+      -- Show the filter for x₁+x₂ also tends to y₁ + y₂
+      have heq : ∀ t : ℝ,
+          (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ (↑(x₁ + x₂) : H) - ↑(x₁ + x₂)) else 0)
+          = (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ (↑x₁ : H) - ↑x₁) else 0)
+          + (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ (↑x₂ : H) - ↑x₂) else 0) := by
+        intro t
+        by_cases h : 0 ≤ t
+        · simp only [dif_pos h, Submodule.coe_add]
+          rw [(S.T ⟨t, h⟩).map_add (↑x₁ : H) (↑x₂ : H)]
+          rw [show S.T ⟨t, h⟩ (↑x₁ : H) + S.T ⟨t, h⟩ (↑x₂ : H) - (↑x₁ + ↑x₂)
+              = (S.T ⟨t, h⟩ (↑x₁ : H) - ↑x₁) + (S.T ⟨t, h⟩ (↑x₂ : H) - ↑x₂) from by abel]
+          rw [smul_add]
+        · simp [dif_neg h]
+      have hsum : Filter.Tendsto
+          (fun t : ℝ => if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ (↑(x₁ + x₂) : H) - ↑(x₁ + x₂)) else 0)
+          (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+          (nhds (x₁.property.choose + x₂.property.choose)) := by
+        simp_rw [heq]
+        exact Filter.Tendsto.add h1 h2
+      exact tendsto_nhds_unique h12 hsum
+    map_smul' := fun c x => by
+      -- The limit for c • x tends to both (c • x).property.choose and
+      -- c • x.property.choose. By uniqueness of limits, these are equal.
+      have hx := x.property.choose_spec  -- Tendsto ... (nhds y)
+      have hcx := (c • x).property.choose_spec  -- Tendsto ... (nhds y_cx)
+      -- Show the filter for c • x also tends to c • y
+      have heq : ∀ t : ℝ,
+          (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ (↑(c • x) : H) - ↑(c • x)) else 0)
+          = c • (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ (↑x : H) - ↑x) else 0) := by
+        intro t
+        by_cases h : 0 ≤ t
+        · simp only [dif_pos h, Submodule.coe_smul]
+          rw [(S.T ⟨t, h⟩).map_smul c (↑x : H), ← smul_sub, smul_comm (t⁻¹ : ℝ) c]
+        · simp [dif_neg h, smul_zero]
+      have hsmul : Filter.Tendsto
+          (fun t : ℝ => if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ (↑(c • x) : H) - ↑(c • x)) else 0)
+          (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+          (nhds (c • x.property.choose)) := by
+        simp_rw [heq]
+        exact Filter.Tendsto.const_smul hx c
+      exact tendsto_nhds_unique hcx hsmul
+  }
 
 /-- The generator of a C₀-semigroup is a closed operator. -/
 theorem generator_isClosed : S.generator.IsClosed := by

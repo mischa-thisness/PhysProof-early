@@ -5,6 +5,9 @@ Authors: PhysProof Contributors
 -/
 import PhysProof.Analysis.UnboundedOperator.Basic
 import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+import Mathlib.Analysis.Normed.Operator.Banach
 
 /-!
 # Adjoint of an Unbounded Operator
@@ -106,17 +109,50 @@ def adjoint (hclosable : T.IsClosable) : UnboundedOperator H where
       -- y ⊥ D(T*): ⟨y, z⟩ = 0 for all z ∈ D(T*)
       -- Apply closability: suffices to show (0, y) ∈ closure(graph(T))
       apply hclosable y
-      -- Key step: (0, y) ∈ closure(graph(T)).
-      -- For any (a, b) with ⟨a, x⟩ + ⟨b, Tx⟩ = 0 for all x ∈ D(T),
-      -- we have b ∈ D(T*) (witnessed by -a), hence ⟨y, b⟩ = 0.
-      -- By annihilator duality in H × H: (0, y) ∈ closure(graph(T)).
-      -- The rigorous proof uses WithLp 2 (H × H) as an inner product space,
-      -- the double orthogonal complement theorem (Kᗮᗮ = K.topologicalClosure),
-      -- and equivalence of closures under norm equivalence.
-      -- SORRY STATUS: Requires WithLp 2 plumbing + Submodule.orthogonal_orthogonal_eq_closure
-      -- DIFFICULTY: Hard (Lean plumbing, not mathematics)
-      -- REFERENCE: Reed & Simon Vol I, Theorem VIII.1
-      sorry
+      -- Key step: (0, y) ∈ closure(graph(T)) in H × H.
+      -- Transfer to WithLp 2 (H × H), use Kᗮᗮ = K.topologicalClosure, transfer back.
+      -- The graph in WithLp 2 (H × H) as a submodule
+      set G : Submodule ℂ (WithLp 2 (H × H)) :=
+        T.graph.map (WithLp.linearEquiv 2 ℂ (H × H)).symm.toLinearMap with hG_def
+      -- Transfer closure via the homeomorphism
+      have hset : (T.graph : Set (H × H)) =
+          (WithLp.homeomorphProd 2 H H) '' (G : Set (WithLp 2 (H × H))) := by
+        ext p; constructor
+        · intro ⟨x, hx⟩
+          exact ⟨WithLp.toLp 2 (↑x, T.toFun x),
+            Submodule.mem_map_of_mem (⟨x, rfl⟩ : (↑x, T.toFun x) ∈ T.graph),
+            by simp [WithLp.homeomorphProd, ← hx]⟩
+        · rintro ⟨w, hw, rfl⟩
+          obtain ⟨q, hq, rfl⟩ := Submodule.mem_map.mp hw
+          obtain ⟨x, hx⟩ := hq
+          exact ⟨x, by simp [WithLp.homeomorphProd, ← hx]⟩
+      rw [hset, ← (WithLp.homeomorphProd 2 H H).image_closure]
+      refine ⟨WithLp.toLp 2 ((0 : H), y), ?_, rfl⟩
+      -- Show WithLp.toLp 2 (0, y) ∈ closure(G) = Gᗮᗮ
+      rw [← Submodule.topologicalClosure_coe, ← Submodule.orthogonal_orthogonal_eq_closure,
+        SetLike.mem_coe, Submodule.mem_orthogonal]
+      intro w hw
+      -- w ∈ Gᗮ: for all v ∈ G, ⟨v, w⟩_{WithLp 2} = 0
+      -- For x ∈ D(T): toLp(x, Tx) ∈ G, so ⟨x, w.fst⟩ + ⟨Tx, w.snd⟩ = 0.
+      -- So w.snd ∈ D(T*) (witnessed by -w.fst).
+      have hw_adj : w.snd ∈ T.adjointDomain := by
+        refine ⟨-w.fst, fun x => ?_⟩
+        have hmemG : WithLp.toLp 2 ((↑x : H), T.toFun x) ∈ G :=
+          Submodule.mem_map_of_mem (⟨x, rfl⟩ : (↑x, T.toFun x) ∈ T.graph)
+        have h := hw _ hmemG
+        simp only [WithLp.prod_inner_apply, WithLp.ofLp_fst, WithLp.ofLp_snd] at h
+        -- h : ⟨↑x, w.fst⟩ + ⟨Tx, w.snd⟩ = 0 (conjugate-linear in 1st arg)
+        -- Need: ⟨w.snd, Tx⟩ = ⟨-w.fst, ↑x⟩
+        -- Conjugate h: ⟨w.fst, ↑x⟩ + ⟨w.snd, Tx⟩ = 0
+        have hc := congr_arg (starRingEnd ℂ) h
+        simp only [map_add, inner_conj_symm, map_zero] at hc
+        rw [inner_neg_left]
+        linear_combination hc
+      -- ⟨w, toLp(0,y)⟩ = ⟨w.fst, 0⟩ + ⟨w.snd, y⟩ = 0 + 0 = 0
+      simp only [WithLp.prod_inner_apply, WithLp.ofLp_fst, WithLp.ofLp_snd,
+        inner_zero_right, zero_add]
+      -- w.snd ∈ D(T*) and y ⊥ D(T*)
+      exact (Submodule.mem_orthogonal _ y |>.mp hy) w.snd hw_adj
     haveI : CompleteSpace T.adjointDomain.topologicalClosure :=
       isClosed_closure.completeSpace_coe
     have hcl_top : T.adjointDomain.topologicalClosure = ⊤ :=
@@ -354,26 +390,78 @@ position and momentum. -/
 theorem hellinger_toeplitz (f : H →ₗ[ℂ] H)
     (hsym : ∀ (x y : H), @inner ℂ H _ (f x) y = @inner ℂ H _ x (f y)) :
     ∃ (C : ℝ), ∀ (x : H), ‖f x‖ ≤ C * ‖x‖ := by
-  sorry
-  -- SORRY STATUS: Classical theorem, proof by closed graph theorem
-  -- DIFFICULTY: Medium-Hard
-  -- STRATEGY: The graph of f is closed: if (xₙ, f(xₙ)) → (x, y), then
-  --   ⟨y, z⟩ = lim ⟨f(xₙ), z⟩ = lim ⟨xₙ, f(z)⟩ = ⟨x, f(z)⟩ = ⟨f(x), z⟩,
-  --   so y = f(x). By the closed graph theorem, f is bounded.
-  -- REFERENCE: Reed & Simon Vol I, Theorem III.12
+  -- Use the sequential closed graph theorem to show f is continuous.
+  have hcont : Continuous f := by
+    apply LinearMap.continuous_of_seq_closed_graph
+    intro u x y hux hfuy
+    -- If uₙ → x and f(uₙ) → y, show y = f(x).
+    -- For any z: ⟨y, z⟩ = lim ⟨f(uₙ), z⟩ = lim ⟨uₙ, f(z)⟩ = ⟨x, f(z)⟩ = ⟨f(x), z⟩.
+    -- By inner product injectivity, y = f(x).
+    have key : ∀ z : H, @inner ℂ H _ y z = @inner ℂ H _ (f x) z := by
+      intro z
+      -- ⟨f(uₙ), z⟩ → ⟨y, z⟩ by continuity of inner product
+      have t1 : Filter.Tendsto (fun n => @inner ℂ H _ (f (u n)) z) Filter.atTop
+          (nhds (@inner ℂ H _ y z)) :=
+        Filter.Tendsto.inner hfuy tendsto_const_nhds
+      -- ⟨f(uₙ), z⟩ = ⟨uₙ, f(z)⟩ by symmetry
+      simp_rw [hsym _ z] at t1
+      -- ⟨uₙ, f(z)⟩ → ⟨x, f(z)⟩
+      have t2 : Filter.Tendsto (fun n => @inner ℂ H _ (u n) (f z)) Filter.atTop
+          (nhds (@inner ℂ H _ x (f z))) :=
+        Filter.Tendsto.inner hux tendsto_const_nhds
+      -- By uniqueness of limits: ⟨y, z⟩ = ⟨x, f(z)⟩ = ⟨f(x), z⟩
+      have := tendsto_nhds_unique t1 t2
+      rw [this, (hsym x z).symm]
+    -- y = f(x) by inner product separation
+    have hdense : Dense (Set.univ : Set H) := dense_univ
+    exact (hdense.eq_of_inner_left ℂ (fun v _ => (key v).symm)).symm
+  -- f is continuous, so it is bounded: ‖f x‖ ≤ ‖f‖ * ‖x‖
+  let F : H →L[ℂ] H := ⟨f, hcont⟩
+  exact ⟨‖F‖, fun x => F.le_opNorm x⟩
 
 /-- The adjoint of an adjoint contains the original operator when T is
 closable: T ⊆ T** for any closable T. -/
 theorem le_adjoint_adjoint {T : UnboundedOperator H}
     (hT : T.IsClosable) :
-    T.IsExtensionOf
-      ((T.adjoint hT).adjoint (adjoint_isClosed T hT).isClosable) := by
-  sorry
-  -- SORRY STATUS: Standard result
-  -- DIFFICULTY: Medium
-  -- STRATEGY: For x ∈ D(T), y ∈ D(T*): ⟨T*y, x⟩ = ⟨y, Tx⟩, so x ∈ D(T**)
-  --   and T**x = Tx.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.1
+    ((T.adjoint hT).adjoint (adjoint_isClosed T hT).isClosable).IsExtensionOf T := by
+  set Ts := T.adjoint hT
+  set Tss := Ts.adjoint (adjoint_isClosed T hT).isClosable
+  intro p hp
+  obtain ⟨x, hx⟩ := hp
+  -- Step 1: ↑x ∈ Ts.adjointDomain, witnessed by T.toFun x
+  have hmem : (↑x : H) ∈ Ts.adjointDomain := by
+    refine ⟨T.toFun x, fun y => ?_⟩
+    have spec := y.property.choose_spec x
+    -- spec : ⟨↑y, Tx⟩ = ⟨y.property.choose, ↑x⟩ where y.property.choose = Ts.toFun y def'ly
+    -- conjugate: ⟨Tx, ↑y⟩ = ⟨↑x, y.property.choose⟩
+    -- Since Ts.toFun y = y.property.choose, goal ⟨↑x, Ts.toFun y⟩ = ⟨Tx, ↑y⟩ follows
+    have h := congr_arg (starRingEnd ℂ) spec
+    rw [inner_conj_symm, inner_conj_symm] at h
+    exact h.symm
+  -- Step 2: Tss.toFun ⟨↑x, hmem⟩ = T.toFun x
+  refine ⟨⟨↑x, hmem⟩, ?_⟩
+  rw [← hx]; congr 1
+  -- Tss.toFun = hmem.choose definitionally
+  change hmem.choose = T.toFun x
+  apply Ts.domain_dense.eq_of_inner_left ℂ
+  intro v hv
+  -- hmem.choose_spec at ⟨v,hv⟩: ⟨↑x, Ts.toFun ⟨v,hv⟩⟩ = ⟨hmem.choose, v⟩
+  have h1 := hmem.choose_spec (⟨v, hv⟩ : Ts.domain)
+  -- (⟨v,hv⟩ : T.adjointDomain).property.choose_spec x:
+  --   ⟨v, Tx⟩ = ⟨(⟨v,hv⟩).property.choose, ↑x⟩
+  -- where (⟨v,hv⟩).property.choose = Ts.toFun ⟨v,hv⟩ definitionally
+  have h2 := (⟨v, hv⟩ : T.adjointDomain).property.choose_spec x
+  -- conjugate h2: ⟨Tx, v⟩ = ⟨↑x, Ts.toFun ⟨v,hv⟩⟩ = h1.LHS
+  have h3 := congr_arg (starRingEnd ℂ) h2
+  rw [inner_conj_symm, inner_conj_symm] at h3
+  -- h3: ⟨Tx, v⟩ = ⟨↑x, (⟨v,hv⟩).property.choose⟩
+  -- h1: ⟨↑x, Ts.toFun ⟨v,hv⟩⟩ = ⟨hmem.choose, v⟩
+  -- Since Ts.toFun ⟨v,hv⟩ = (⟨v,hv⟩).property.choose:
+  -- h3 = h1.LHS, so h3.symm.trans h1 gives ⟨hmem.choose, v⟩ = ⟨Tx, v⟩... backwards
+  -- Actually: ⟨Tx, v⟩ = h3 RHS = ⟨↑x, choose⟩ = h1 LHS
+  -- h1: h1.LHS = ⟨hmem.choose, v⟩
+  -- So ⟨Tx, v⟩ = ⟨hmem.choose, v⟩, i.e., ⟨hmem.choose, v⟩ = ⟨Tx, v⟩
+  rw [← h1, h3, show Ts.toFun ⟨v, hv⟩ = (⟨v, hv⟩ : T.adjointDomain).property.choose from rfl]
 
 end UnboundedOperator
 

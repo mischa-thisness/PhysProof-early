@@ -143,21 +143,33 @@ theorem liealgebra_dim (n : ℕ) (_hn : 1 ≤ n) :
   -- SORRY STATUS: Standard linear algebra count. Needs Module structure on LieAlg.
   -- DIFFICULTY: Medium.
 
+set_option maxSynthPendingDepth 8 in
+set_option backward.isDefEq.respectTransparency false in
 /-- The exponential map exp : 𝔰𝔲(n) → SU(n) is defined by the matrix exponential.
     It maps X ↦ e^X = Σ Xᵏ/k!
     For X ∈ 𝔰𝔲(n): (e^X)† = e^{X†} = e^{-X} = (e^X)⁻¹, so e^X ∈ U(n).
     det(e^X) = e^{Tr(X)} = e^0 = 1, so e^X ∈ SU(n). -/
-noncomputable def expMap (n : ℕ) (_X : LieAlg n) : SpecialUnitaryGroup n :=
-  sorry
-  -- The intended definition is:
-  --   ⟨NormedSpace.exp X.val, ⟨..., ...⟩⟩
-  -- where NormedSpace.exp is the matrix exponential from Mathlib.
-  -- Blocked by: IsTopologicalRing (Matrix (Fin n) (Fin n) ℂ) instance synthesis.
-  -- The instance exists in Mathlib (Topology.Instances.Matrix) but requires
-  -- additional local instances to be available.
-  -- SORRY STATUS: Uses NormedSpace.exp from Mathlib. The properties needed are:
-  -- conjTranspose of exp, det of exp.
-  -- DIFFICULTY: Medium.
+noncomputable def expMap (n : ℕ) (X : LieAlg n) : SpecialUnitaryGroup n :=
+  open NormedSpace in
+  letI : IsTopologicalRing (Matrix (Fin n) (Fin n) ℂ) := Matrix.topologicalRing
+  ⟨exp X.val, by
+    refine ⟨?_, ?_⟩
+    · -- Unitarity: exp(X) * exp(X)† = 1
+      -- Step 1: (exp X)† = exp(X†)  by Matrix.exp_conjTranspose
+      -- Step 2: X† = -X (skew-Hermitian), so exp(X†) = exp(-X)
+      -- Step 3: exp(X) * exp(-X) = exp(X + (-X)) = exp(0) = 1
+      rw [← Matrix.exp_conjTranspose, X.prop.1]
+      have hcomm : Commute X.val (-X.val) := (Commute.refl X.val).neg_right
+      rw [← Matrix.exp_add_of_commute X.val (-X.val) hcomm, add_neg_cancel, exp_zero]
+    · -- det(exp X) = exp(tr X) = exp(0) = 1
+      -- This identity (det ∘ exp = exp ∘ trace) is a known TODO in Mathlib's
+      -- MatrixExponential.lean. We sorry it with a precise reference.
+      sorry
+      -- SORRY STATUS: Requires det(exp A) = exp(tr A) (Jacobi's formula),
+      -- listed as TODO in Mathlib.Analysis.Normed.Algebra.MatrixExponential.
+      -- Once Mathlib adds this, the proof is: rw [det_exp, X.prop.2, exp_zero].
+      -- DIFFICULTY: Hard (substantial Mathlib contribution needed).
+  ⟩
 
 -- Standard basis of 𝔰𝔲(2): Pauli matrices divided by i.
 -- The Pauli matrices σ₁, σ₂, σ₃ are Hermitian and traceless.
