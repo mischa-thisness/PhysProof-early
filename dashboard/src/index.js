@@ -594,12 +594,14 @@ var STATUS_COLORS = {
   blocked: "#5F5E5A", stuck: "#E24B4A", "in-progress": "#185FA5",
   planned: "#4A4A6A",
 };
-var PHASE_COLORS = { 1: "#FF4444", 2: "#FF8822", 3: "#FFCC00", 4: "#22DD77", 5: "#AA55FF" };
-var PHASE_NAMES = { 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize" };
+var PHASE_COLORS = { 0: "#C0C0C0", 1: "#FF4444", 2: "#FF8822", 3: "#FFCC00", 4: "#22DD77", 5: "#AA55FF" };
+var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize" };
 
 function getPhase(file) {
   if (!file) return 1;
   var f = file.toLowerCase();
+  if (f.includes("itfrombit")) return 0;
+  if (f.includes("itfrombitbridge")) return 0;
   if (f.includes("target") || f.includes("massgap")) return 5;
   if (f.includes("lattice") || f.includes("continuum") || f.includes("transfer") || f.includes("wilson")) return 4;
   if (f.includes("qft") || f.includes("wightman") || f.includes("osterwalder") || f.includes("fock") || f.includes("freefield") || f.includes("free_field") || f.includes("brst") || f.includes("renorm") || f.includes("schrodinger")) return 3;
@@ -685,6 +687,15 @@ var VIEW_IDS = { '/': 'graph', '/live': 'live' };
 // ============================================================
 
 var NODES = [
+  // Phase 0: Primordial Computation (It from Bit)
+  { id:"bf_syntax", label:"BF Syntax & Semantics", phase:0, status:"open", difficulty:"medium", x:0, y:-3.5, blocks:["bf_interpreter","bf_turing_complete"], blockedBy:[], sorry:1, file:"Foundations/ItFromBit/Brainfuck.lean" },
+  { id:"bf_interpreter", label:"BF Interpreter", phase:0, status:"done", difficulty:"medium", x:1, y:-3.5, blocks:["bf_gap_detector"], blockedBy:["bf_syntax"], sorry:0, file:"Foundations/ItFromBit/Interpreter.lean" },
+  { id:"bf_gap_detector", label:"Gap Detector BF", phase:0, status:"open", difficulty:"hard", x:2, y:-3.5, blocks:["bf_gap_correctness"], blockedBy:["bf_interpreter"], sorry:4, file:"Foundations/ItFromBit/GapDetector.lean" },
+  { id:"bf_turing_complete", label:"Turing Completeness", phase:0, status:"open", difficulty:"hard", x:1, y:-2.9, blocks:[], blockedBy:["bf_syntax"], sorry:2, file:"Foundations/ItFromBit/TuringComplete.lean" },
+  { id:"bf_gap_correctness", label:"Gap Correctness", phase:0, status:"open", difficulty:"medium", x:3, y:-3.5, blocks:["bf_it_from_bit"], blockedBy:["bf_gap_detector"], sorry:3, file:"Foundations/ItFromBit/GapCorrectness.lean" },
+  { id:"bf_it_from_bit", label:"It from Bit", phase:0, status:"open", difficulty:"medium", x:4, y:-3.5, blocks:["bf_bridge"], blockedBy:["bf_gap_correctness"], sorry:1, file:"Foundations/ItFromBit/ItFromBit.lean", milestone:true },
+  { id:"bf_bridge", label:"It\u2194Bit Bridge", phase:0, status:"open", difficulty:"hard", x:5, y:-3.5, blocks:[], blockedBy:["bf_it_from_bit","spectral_measure"], sorry:2, file:"Targets/ItFromBitBridge.lean", milestone:true },
+
   // Phase 1: Foundations & Analysis
   { id:"units", label:"Units & Dimensions", phase:1, status:"open", difficulty:"easy", x:0, y:0, blocks:["ym_action","phys_constants"], blockedBy:[], sorry:1, file:"Foundations/Units.lean" },
   { id:"phys_constants", label:"Physical Constants", phase:1, status:"open", difficulty:"easy", x:0, y:0.6, blocks:[], blockedBy:["units"], sorry:9, file:"Foundations/PhysicalConstants.lean" },
@@ -1362,6 +1373,51 @@ var NODE_REFS = {
     ref: "Glimm & Jaffe: Quantum Physics, Ch. 6-8",
     links: [{ title: "Osterwalder-Schrader axioms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms", type: "wiki" }]
   },
+  bf_syntax: {
+    desc: "Brainfuck instruction set, machine state, small-step operational semantics, and a total recursive-descent parser with well-founded recursion",
+    relevance: "Wheeler\u2019s \u201cIt from Bit\u201d thesis: every physical quantity derives from binary choices. BF is the minimal Turing-complete language operating on bytes \u2014 the computational substrate grounding the connection between computation and the mass gap.",
+    diffRationale: "Medium. Defining the inductive types and step relation is straightforward. The parser requires well-founded recursion on list length. Step determinism proof is a mechanical case split.",
+    ref: "M\u00fcller (1993), BF specification; Wheeler (1990), \u201cInformation, Physics, Quantum\u201d",
+    links: [{ title: "Wheeler: It from Bit (1990)", url: "https://philpapers.org/rec/WHEIFB", type: "paper" }]
+  },
+  bf_interpreter: {
+    desc: "Fuel-bounded BF interpreter with soundness proof: every interpreter step corresponds to a formal BFStep derivation",
+    relevance: "Bridges the gap between executable computation and formal semantics. The soundness proof (fully sorry-free) ensures that #eval demonstrations are logically meaningful, not just empirically correct.",
+    diffRationale: "Medium. The interpreter mirrors BFStep constructors. Soundness is a case split on instruction type. Run-agrees-with-step uses induction on fuel.",
+    ref: "Standard interpreter correctness technique"
+  },
+  bf_gap_detector: {
+    desc: "Concrete 95-character BF program that detects spectral gaps in finite spectra, with unary and bitmap encodings",
+    relevance: "The \u201cbit\u201d in \u201cIt from Bit\u201d: a BF program that computes whether a finite spectrum has a mass gap. Verified on 4 test spectra via #eval. Uses 2/1 sentinel encoding for clean read-loop termination.",
+    diffRationale: "Hard. Designing a correct BF program for gap detection requires creative algorithm design within severe constraints. The bitmap variant (sorry\u2019d) requires bit manipulation in BF.",
+    ref: "Wheeler (1990); Clay Mathematics Institute, Yang-Mills problem"
+  },
+  bf_turing_complete: {
+    desc: "Register machine model and (sorry\u2019d) compilation to BF, establishing BF as a universal model of computation",
+    relevance: "Turing completeness means BF can simulate any computation \u2014 including, in principle, the full Yang-Mills mass gap calculation. The \u201cbit\u201d substrate is computationally universal.",
+    diffRationale: "Hard. The register machine model is easy. The compilation and simulation theorem require detailed tape-region encoding proofs.",
+    ref: "B\u00f6hm (1964); M\u00fcller (1993), BF Turing completeness"
+  },
+  bf_gap_correctness: {
+    desc: "Sorry\u2019d theorems asserting the BF programs correctly compute hasGap: the formal connection between the executable BF code and the boolean specification",
+    relevance: "The correctness theorems are the formal bridge between \u201cthe BF program outputs 1\u201d and \u201chasGap returns true.\u201d Without these, the BF program is just an empirical demo.",
+    diffRationale: "Medium. Requires symbolic tracing of BF execution. The unary detector is a linear scan; the bitmap detector involves UInt8 bit operations.",
+    ref: "Standard program verification technique"
+  },
+  bf_it_from_bit: {
+    desc: "The philosophical capstone: FiniteSpectrumHasGap \u2194 hasGap (proved), and the meta-theorem connecting physics to BF computation (sorry\u2019d)",
+    relevance: "Wheeler\u2019s thesis made literal: the \u201cit\u201d (spectral gap) emerges from \u201cbits\u201d (a BF computation). The type of the meta-theorem \u2014 checked by Lean\u2019s kernel, itself bit manipulation \u2014 IS the proof that physics can be reduced to computation.",
+    diffRationale: "Medium. The hasGap_iff proof requires careful handling of the \u0394\u22652 edge case. The meta-theorem chains two sorry\u2019d correctness results.",
+    ref: "Wheeler (1990), \u201cInformation, Physics, Quantum: The Search for Links\u201d",
+    links: [{ title: "Wheeler: It from Bit (1990)", url: "https://philpapers.org/rec/WHEIFB", type: "paper" }, { title: "Clay: Yang-Mills Mass Gap", url: "https://www.claymath.org/millennium/yang-mills-the-maths-gap/", type: "wiki" }]
+  },
+  bf_bridge: {
+    desc: "Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory)",
+    relevance: "The forward direction: a continuous mass gap implies the BF detector finds a gap. The reverse: if BF finds gaps in all finite approximations, the continuous spectrum has a gap. This is the formal \u201cIt \u2194 Bit\u201d at the level of spectral theory.",
+    diffRationale: "Hard. The forward direction discretizes continuous spectral gaps. The reverse requires a limiting argument: finite point-mass approximations of spectral measures.",
+    ref: "Reed & Simon, Methods of Modern Mathematical Physics, Vol. I",
+    links: [{ title: "Spectral theorem (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spectral_theorem", type: "wiki" }]
+  },
 };
 
 // Build edges from blocks
@@ -1926,7 +1982,7 @@ function renderGraph() {
       if (!phaseNodes[ln.phase]) phaseNodes[ln.phase] = [];
       phaseNodes[ln.phase].push(ln);
     });
-    [1,2,3,4,5].forEach(function(p) {
+    [0,1,2,3,4,5].forEach(function(p) {
       var pn = phaseNodes[p];
       if (!pn) return;
       // Sort by original y then x to preserve reading order
@@ -1975,7 +2031,7 @@ function renderGraph() {
   var phaseGap = compact ? 16 : 24;
   var phaseYStart = {};
   var cumY = 0;
-  [1,2,3,4,5].forEach(function(p) {
+  [0,1,2,3,4,5].forEach(function(p) {
     var m = phaseMeta[p];
     if (!m) return;
     phaseYStart[p] = cumY;
@@ -1998,7 +2054,7 @@ function renderGraph() {
   var W = offX * 2 + (maxLX + 1) * colW;
   var svgH = cumY - phaseGap + 10;
 
-  var phaseBgs = [1,2,3,4,5].map(function(p) {
+  var phaseBgs = [0,1,2,3,4,5].map(function(p) {
     var m = phaseMeta[p];
     if (!m) return null;
     var rows = m.maxY - m.minY;
@@ -2007,7 +2063,7 @@ function renderGraph() {
 
   // Phase progress: count sorry tokens from sorry-db (total = open + done per file)
   var phaseStats = {};
-  for (var pp = 1; pp <= 5; pp++) phaseStats[pp] = { total: 0, done: 0 };
+  for (var pp = 0; pp <= 5; pp++) phaseStats[pp] = { total: 0, done: 0 };
   var apiSorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
   if (apiSorrys.length > 0) {
     // Build file→phase lookup from NODES
