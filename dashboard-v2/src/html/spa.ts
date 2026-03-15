@@ -6,9 +6,17 @@
  * - Status indicator (green/amber/red dot)
  * - Catch-up on reconnect via lastSeen timestamp
  * - Basic sorry stats display from /api/state
+ * - D3 force-directed dependency graph with phase clustering
  * - Live event feed panel
  *
- * Minimal academic styling -- Phase 3 does the full visual design.
+ * D3 graph features:
+ * - File-level nodes (~42) with color-coded status
+ * - Fill-percentage circles (proved/total ratio)
+ * - Phase clustering with convex hull outlines
+ * - Edges with directional indication
+ * - Zoom, pan, and drag interactions
+ * - ResizeObserver for dynamic sizing
+ * - Variable node sizing by declaration count
  */
 export const SPA_HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -16,6 +24,7 @@ export const SPA_HTML = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PhysProof GSD Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -25,7 +34,6 @@ export const SPA_HTML = `<!DOCTYPE html>
       color: #2c2c2c;
       line-height: 1.6;
       padding: 1.5rem;
-      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -93,6 +101,66 @@ export const SPA_HTML = `<!DOCTYPE html>
 
     .stat-value.open { color: #c62828; }
     .stat-value.done { color: #2e7d32; }
+
+    #graph-container {
+      width: 100%;
+      height: 65vh;
+      min-height: 400px;
+      position: relative;
+      border: 1px solid #e0d6c8;
+      border-radius: 4px;
+      background: #fff;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    #graph-container svg {
+      display: block;
+    }
+
+    #graph-loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #999;
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    .node text {
+      font-size: 10px;
+      fill: #555;
+      pointer-events: none;
+    }
+
+    .node:hover circle {
+      stroke-width: 3;
+    }
+
+    .node { cursor: pointer; }
+
+    .hull {
+      fill-opacity: 0.06;
+      stroke-opacity: 0.3;
+      stroke-width: 1.5;
+    }
+
+    .phase-label {
+      font-size: 11px;
+      fill: #888;
+      font-weight: 600;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    .node-in-progress circle.fill-circle {
+      animation: pulse 2s ease-in-out infinite;
+    }
 
     #feed {
       border: 1px solid #e0d6c8;
@@ -175,6 +243,10 @@ export const SPA_HTML = `<!DOCTYPE html>
     </div>
   </div>
 
+  <div id="graph-container">
+    <div id="graph-loading">Loading graph...</div>
+  </div>
+
   <div id="feed">
     <div class="feed-header">Live Feed</div>
     <div class="feed-empty" id="feedEmpty">Waiting for events...</div>
@@ -185,6 +257,7 @@ export const SPA_HTML = `<!DOCTYPE html>
   </footer>
 
   <script>
+    // ===== WebSocket Client =====
     class DashboardWS {
       constructor() {
         this.ws = null;
@@ -194,59 +267,59 @@ export const SPA_HTML = `<!DOCTYPE html>
       }
 
       connect() {
-        const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        var proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
         this.ws = new WebSocket(proto + '//' + location.host + '/ws');
 
-        this.ws.onopen = () => {
-          this.attempt = 0;
-          this.setIndicator('green', 'connected');
-          if (this.lastSeen > 0) {
-            this.ws.send(JSON.stringify({ type: 'catch-up', lastSeen: this.lastSeen }));
+        this.ws.onopen = function() {
+          dashWS.attempt = 0;
+          dashWS.setIndicator('green', 'connected');
+          if (dashWS.lastSeen > 0) {
+            dashWS.ws.send(JSON.stringify({ type: 'catch-up', lastSeen: dashWS.lastSeen }));
           }
         };
 
-        this.ws.onmessage = (e) => {
+        this.ws.onmessage = function(e) {
           try {
-            const data = JSON.parse(e.data);
-            this.lastSeen = Date.now();
+            var data = JSON.parse(e.data);
+            dashWS.lastSeen = Date.now();
             if (data.type === 'catch-up' && Array.isArray(data.events)) {
-              data.events.forEach(ev => this.addEvent(ev));
+              data.events.forEach(function(ev) { dashWS.addEvent(ev); });
             } else {
-              this.addEvent(data);
+              dashWS.addEvent(data);
             }
-          } catch {}
+          } catch(err) {}
         };
 
-        this.ws.onclose = () => {
-          this.setIndicator('amber', 'reconnecting');
-          const delay = Math.min(1000 * Math.pow(2, this.attempt), this.maxDelay);
-          this.attempt++;
-          setTimeout(() => this.connect(), delay);
+        this.ws.onclose = function() {
+          dashWS.setIndicator('amber', 'reconnecting');
+          var delay = Math.min(1000 * Math.pow(2, dashWS.attempt), dashWS.maxDelay);
+          dashWS.attempt++;
+          setTimeout(function() { dashWS.connect(); }, delay);
         };
 
-        this.ws.onerror = () => {
-          this.setIndicator('red', 'error');
-          if (this.ws) this.ws.close();
+        this.ws.onerror = function() {
+          dashWS.setIndicator('red', 'error');
+          if (dashWS.ws) dashWS.ws.close();
         };
       }
 
       setIndicator(color, label) {
-        const dot = document.getElementById('wsDot');
-        const lbl = document.getElementById('wsLabel');
+        var dot = document.getElementById('wsDot');
+        var lbl = document.getElementById('wsLabel');
         dot.className = 'ws-dot ' + color;
         lbl.textContent = label;
       }
 
       addEvent(event) {
-        const feed = document.getElementById('feed');
-        const empty = document.getElementById('feedEmpty');
+        var feed = document.getElementById('feed');
+        var empty = document.getElementById('feedEmpty');
         if (empty) empty.remove();
 
-        const item = document.createElement('div');
+        var item = document.createElement('div');
         item.className = 'feed-item';
 
-        const time = event.received_at || event.timestamp || '';
-        const timeStr = time ? new Date(time).toLocaleTimeString() : '';
+        var time = event.received_at || event.timestamp || '';
+        var timeStr = time ? new Date(time).toLocaleTimeString() : '';
 
         item.innerHTML =
           '<span class="time">' + timeStr + '</span>' +
@@ -254,54 +327,464 @@ export const SPA_HTML = `<!DOCTYPE html>
           (event.target ? '<strong>' + event.target + '</strong> ' : '') +
           (event.message || '');
 
-        // Insert after header (position 1)
-        const header = feed.querySelector('.feed-header');
+        var header = feed.querySelector('.feed-header');
         if (header && header.nextSibling) {
           feed.insertBefore(item, header.nextSibling);
         } else {
           feed.appendChild(item);
         }
 
-        // Keep feed manageable (max 200 items)
-        const items = feed.querySelectorAll('.feed-item');
+        var items = feed.querySelectorAll('.feed-item');
         if (items.length > 200) {
           items[items.length - 1].remove();
         }
       }
     }
 
-    // Load initial state
+    // ===== Phase Configuration =====
+    var phasePositions = {
+      'Analysis':          { x: 0.5,  y: 0.2  },
+      'Geometry':          { x: 0.85, y: 0.35 },
+      'Algebra':           { x: 0.85, y: 0.65 },
+      'Foundations':       { x: 0.15, y: 0.35 },
+      'Physics/Classical': { x: 0.15, y: 0.65 },
+      'Physics/Quantum':   { x: 0.35, y: 0.8  },
+      'Physics/QFT':       { x: 0.65, y: 0.8  },
+      'Targets':           { x: 0.5,  y: 0.95 }
+    };
+
+    var phaseColors = {
+      'Analysis':          '#5c6bc0',
+      'Geometry':          '#26a69a',
+      'Algebra':           '#8d6e63',
+      'Foundations':       '#78909c',
+      'Physics/Classical': '#7e57c2',
+      'Physics/Quantum':   '#ef5350',
+      'Physics/QFT':       '#ff7043',
+      'Targets':           '#ffa726'
+    };
+
+    function statusColor(d) {
+      if (d.status === 'proved') return '#2e7d32';
+      if (d.status === 'in-progress') return '#ff9800';
+      if (d.status === 'planned') return '#888';
+      return '#c62828';
+    }
+
+    function nodeRadius(d) {
+      return Math.max(8, Math.min(25, 5 + Math.sqrt(d.totalDeclarations) * 3));
+    }
+
+    // ===== Graph Data Model =====
+    function classifyPhase(filePath) {
+      if (!filePath) return 'Targets';
+      var fp = filePath.replace(/\\\\/g, '/');
+      if (fp.indexOf('Analysis/') !== -1) return 'Analysis';
+      if (fp.indexOf('Geometry/') !== -1) return 'Geometry';
+      if (fp.indexOf('Algebra/') !== -1) return 'Algebra';
+      if (fp.indexOf('Foundations/') !== -1) return 'Foundations';
+      if (fp.indexOf('Physics/Classical') !== -1 || fp.indexOf('Classical/') !== -1) return 'Physics/Classical';
+      if (fp.indexOf('Physics/Quantum') !== -1 || fp.indexOf('Quantum/') !== -1) return 'Physics/Quantum';
+      if (fp.indexOf('Physics/QFT') !== -1 || fp.indexOf('QFT/') !== -1) return 'Physics/QFT';
+      if (fp.indexOf('Targets/') !== -1) return 'Targets';
+      return 'Foundations';
+    }
+
+    function buildGraphData(state) {
+      var sorrys = (state && state.sorry_db && state.sorry_db.sorrys) || [];
+      var rawEdges = (state && state.sorry_db && state.sorry_db.edges) || [];
+
+      // Group sorrys by file
+      var fileMap = {};
+      sorrys.forEach(function(s) {
+        if (!fileMap[s.file]) {
+          fileMap[s.file] = [];
+        }
+        fileMap[s.file].push(s);
+      });
+
+      // Build file-level nodes
+      var nodes = [];
+      var nodeIds = {};
+      Object.keys(fileMap).forEach(function(file) {
+        var entries = fileMap[file];
+        var moduleId = file.replace(/\\.lean\$/, '').replace(/\\//g, '.');
+        var parts = file.split('/');
+        var label = parts[parts.length - 1];
+        var phase = classifyPhase(file);
+        var total = entries.length;
+        var openCount = 0;
+        var provedCount = 0;
+        var hasInProgress = false;
+        entries.forEach(function(e) {
+          if (e.status === 'open') {
+            openCount++;
+          } else {
+            provedCount++;
+          }
+          if (e.status === 'in-progress') hasInProgress = true;
+        });
+        var fillRatio = total > 0 ? provedCount / total : 0;
+        var status;
+        if (provedCount === total) {
+          status = 'proved';
+        } else if (openCount === total) {
+          status = 'sorry';
+        } else if (hasInProgress) {
+          status = 'in-progress';
+        } else {
+          status = 'partial';
+        }
+
+        var node = {
+          id: moduleId,
+          file: file,
+          label: label,
+          phase: phase,
+          totalDeclarations: total,
+          sorryCount: openCount,
+          provedCount: provedCount,
+          fillRatio: fillRatio,
+          status: status,
+          sorrys: entries
+        };
+        nodes.push(node);
+        nodeIds[moduleId] = true;
+      });
+
+      // Map edges to file-level node IDs, deduplicate
+      var edgeSet = {};
+      var links = [];
+      rawEdges.forEach(function(e) {
+        var srcId = e.source.replace(/\\.lean\$/, '').replace(/\\//g, '.');
+        var tgtId = e.target.replace(/\\.lean\$/, '').replace(/\\//g, '.');
+        if (srcId === tgtId) return;
+        if (!nodeIds[srcId] || !nodeIds[tgtId]) return;
+        var key = srcId + '->' + tgtId;
+        if (!edgeSet[key]) {
+          edgeSet[key] = true;
+          links.push({ source: srcId, target: tgtId });
+        }
+      });
+
+      return { nodes: nodes, links: links };
+    }
+
+    // ===== Graph Globals =====
+    var graphSvg, graphGroup, hullGroup, linkGroup, nodeGroup, graphDefs;
+    var graphSimulation, graphNodes, graphLinks;
+    var graphWidth, graphHeight;
+
+    // ===== Graph Initialization =====
+    function initGraph(state) {
+      var container = document.getElementById('graph-container');
+      var loading = document.getElementById('graph-loading');
+
+      var data = buildGraphData(state);
+      graphNodes = data.nodes;
+      graphLinks = data.links;
+
+      if (graphNodes.length === 0) {
+        if (loading) loading.textContent = 'No data to display';
+        return;
+      }
+
+      // Remove loading text
+      if (loading) loading.remove();
+
+      // Container dimensions
+      graphWidth = container.clientWidth;
+      graphHeight = container.clientHeight;
+
+      // Create SVG
+      graphSvg = d3.select('#graph-container').append('svg')
+        .attr('width', graphWidth)
+        .attr('height', graphHeight);
+
+      // Defs for glow filter and clipPaths
+      graphDefs = graphSvg.append('defs');
+
+      // Glow filter
+      var filter = graphDefs.append('filter')
+        .attr('id', 'glow')
+        .attr('x', '-50%').attr('y', '-50%')
+        .attr('width', '200%').attr('height', '200%');
+      filter.append('feGaussianBlur')
+        .attr('stdDeviation', '3')
+        .attr('result', 'coloredBlur');
+      var feMerge = filter.append('feMerge');
+      feMerge.append('feMergeNode').attr('in', 'coloredBlur');
+      feMerge.append('feMergeNode').attr('in', 'SourceGraphic');
+
+      // ClipPaths for fill percentage per node
+      graphNodes.forEach(function(d, i) {
+        var r = nodeRadius(d);
+        var clipId = 'fill-' + i;
+        var fillY = r - 2 * r * d.fillRatio;
+        var clip = graphDefs.append('clipPath').attr('id', clipId);
+        clip.append('rect')
+          .attr('x', -r)
+          .attr('y', fillY)
+          .attr('width', 2 * r)
+          .attr('height', 2 * r)
+          .attr('class', 'fill-rect');
+        d._clipIndex = i;
+      });
+
+      // Main group (zoom target)
+      graphGroup = graphSvg.append('g');
+
+      // Layer order: hulls (back), links (middle), nodes (front)
+      hullGroup = graphGroup.append('g').attr('class', 'hull-layer');
+      linkGroup = graphGroup.append('g').attr('class', 'link-layer');
+      nodeGroup = graphGroup.append('g').attr('class', 'node-layer');
+
+      // Render edges
+      var linkElements = linkGroup.selectAll('line')
+        .data(graphLinks)
+        .join('line')
+        .attr('stroke', '#bbb')
+        .attr('stroke-width', 1.5)
+        .attr('stroke-opacity', 0.6)
+        .each(function(d, i) {
+          d3.select(this).attr('id', 'edge-' + i);
+        });
+
+      // Render nodes
+      var nodeElements = nodeGroup.selectAll('.node')
+        .data(graphNodes, function(d) { return d.id; })
+        .join(function(enter) {
+          var g = enter.append('g')
+            .attr('class', function(d) {
+              return d.status === 'in-progress' ? 'node node-in-progress' : 'node';
+            });
+
+          // Outer circle (outline)
+          g.append('circle')
+            .attr('class', 'outline-circle')
+            .attr('r', function(d) { return nodeRadius(d); })
+            .attr('fill', 'none')
+            .attr('stroke', function(d) { return statusColor(d); })
+            .attr('stroke-width', 2)
+            .attr('stroke-dasharray', function(d) {
+              return d.status === 'planned' ? '4 3' : null;
+            });
+
+          // Inner fill circle (clipped)
+          g.append('circle')
+            .attr('class', 'fill-circle')
+            .attr('r', function(d) { return nodeRadius(d); })
+            .attr('fill', function(d) { return statusColor(d); })
+            .attr('opacity', 0.7)
+            .attr('clip-path', function(d) { return 'url(#fill-' + d._clipIndex + ')'; });
+
+          // Label text
+          g.append('text')
+            .attr('dy', function(d) { return nodeRadius(d) + 14; })
+            .attr('text-anchor', 'middle')
+            .text(function(d) { return d.label; });
+
+          return g;
+        });
+
+      // ===== Force Simulation =====
+      graphSimulation = d3.forceSimulation(graphNodes)
+        .force('link', d3.forceLink(graphLinks).id(function(d) { return d.id; }).distance(80).strength(0.4))
+        .force('charge', d3.forceManyBody().strength(-200).distanceMax(400))
+        .force('collide', d3.forceCollide().radius(function(d) { return nodeRadius(d) + 5; }))
+        .force('center', d3.forceCenter(graphWidth / 2, graphHeight / 2))
+        .force('x', d3.forceX(function(d) {
+          var pos = phasePositions[d.phase];
+          return pos ? pos.x * graphWidth : graphWidth / 2;
+        }).strength(0.15))
+        .force('y', d3.forceY(function(d) {
+          var pos = phasePositions[d.phase];
+          return pos ? pos.y * graphHeight : graphHeight / 2;
+        }).strength(0.15))
+        .alphaDecay(0.02)
+        .velocityDecay(0.4)
+        .on('tick', ticked);
+
+      // ===== Tick Handler =====
+      function ticked() {
+        // Update edge positions
+        linkElements
+          .attr('x1', function(d) { return d.source.x; })
+          .attr('y1', function(d) { return d.source.y; })
+          .attr('x2', function(d) { return d.target.x; })
+          .attr('y2', function(d) { return d.target.y; });
+
+        // Update node positions
+        nodeElements
+          .attr('transform', function(d) { return 'translate(' + d.x + ',' + d.y + ')'; });
+
+        // Update clipPath rects for fill percentage (follow node positions)
+        graphNodes.forEach(function(d) {
+          var r = nodeRadius(d);
+          var fillY = r - 2 * r * d.fillRatio;
+          graphDefs.select('#fill-' + d._clipIndex + ' rect')
+            .attr('y', fillY);
+        });
+
+        // Update convex hulls
+        updateHulls();
+      }
+
+      // ===== Convex Hulls =====
+      function updateHulls() {
+        var phaseGroups = {};
+        graphNodes.forEach(function(d) {
+          if (!phaseGroups[d.phase]) phaseGroups[d.phase] = [];
+          phaseGroups[d.phase].push(d);
+        });
+
+        var hullData = [];
+        Object.keys(phaseGroups).forEach(function(phase) {
+          var phaseNodes = phaseGroups[phase];
+          if (phaseNodes.length < 3) return;
+          var points = phaseNodes.map(function(d) { return [d.x, d.y]; });
+          var hull = d3.polygonHull(points);
+          if (hull) {
+            // Expand hull outward from centroid by 25px padding
+            var cx = d3.mean(hull, function(p) { return p[0]; });
+            var cy = d3.mean(hull, function(p) { return p[1]; });
+            var expanded = hull.map(function(pt) {
+              var dx = pt[0] - cx;
+              var dy = pt[1] - cy;
+              var dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist === 0) return pt;
+              var pad = 25;
+              return [pt[0] + (dx / dist) * pad, pt[1] + (dy / dist) * pad];
+            });
+            hullData.push({ phase: phase, hull: expanded, cx: cx, cy: cy });
+          }
+        });
+
+        var hullLine = d3.line().curve(d3.curveCatmullRomClosed);
+
+        // Hull paths
+        hullGroup.selectAll('path.hull')
+          .data(hullData, function(d) { return d.phase; })
+          .join('path')
+          .attr('class', 'hull')
+          .attr('d', function(d) { return hullLine(d.hull); })
+          .attr('fill', function(d) { return phaseColors[d.phase] || '#999'; })
+          .attr('stroke', function(d) { return phaseColors[d.phase] || '#999'; });
+
+        // Phase labels at centroid
+        hullGroup.selectAll('text.phase-label')
+          .data(hullData, function(d) { return d.phase; })
+          .join('text')
+          .attr('class', 'phase-label')
+          .attr('x', function(d) { return d.cx; })
+          .attr('y', function(d) { return d.cy - 30; })
+          .text(function(d) { return d.phase; });
+      }
+
+      // ===== Zoom & Pan =====
+      var zoom = d3.zoom()
+        .scaleExtent([0.3, 4])
+        .on('zoom', function(event) {
+          graphGroup.attr('transform', event.transform);
+        });
+
+      graphSvg.call(zoom);
+      graphSvg.on('dblclick.zoom', null);
+
+      // ===== Drag =====
+      function dragStarted(event, d) {
+        if (!event.active) graphSimulation.alphaTarget(0.3).restart();
+        d.fx = d.x;
+        d.fy = d.y;
+      }
+
+      function dragged(event, d) {
+        d.fx = event.x;
+        d.fy = event.y;
+      }
+
+      function dragEnded(event, d) {
+        if (!event.active) graphSimulation.alphaTarget(0);
+        d.fx = null;
+        d.fy = null;
+      }
+
+      nodeElements.call(d3.drag()
+        .on('start', dragStarted)
+        .on('drag', dragged)
+        .on('end', dragEnded));
+
+      // ===== ResizeObserver =====
+      var resizeObserver = new ResizeObserver(function(entries) {
+        for (var i = 0; i < entries.length; i++) {
+          var rect = entries[i].contentRect;
+          if (rect.width !== graphWidth || rect.height !== graphHeight) {
+            graphWidth = rect.width;
+            graphHeight = rect.height;
+            requestAnimationFrame(function() {
+              graphSvg.attr('width', graphWidth).attr('height', graphHeight);
+              graphSimulation
+                .force('center', d3.forceCenter(graphWidth / 2, graphHeight / 2))
+                .force('x', d3.forceX(function(d) {
+                  var pos = phasePositions[d.phase];
+                  return pos ? pos.x * graphWidth : graphWidth / 2;
+                }).strength(0.15))
+                .force('y', d3.forceY(function(d) {
+                  var pos = phasePositions[d.phase];
+                  return pos ? pos.y * graphHeight : graphHeight / 2;
+                }).strength(0.15))
+                .alpha(0.3)
+                .restart();
+            });
+          }
+        }
+      });
+      resizeObserver.observe(container);
+
+      // Store state globally for WebSocket updates
+      window._graphState = state;
+      window._graphNodes = graphNodes;
+      window._graphLinks = graphLinks;
+      window._graphSimulation = graphSimulation;
+    }
+
+    // ===== State Loading =====
     async function loadState() {
       try {
-        const res = await fetch('/api/state');
-        const state = await res.json();
-        const stats = state?.sorry_db?.stats || {};
-        document.getElementById('statOpen').textContent = stats.open ?? '--';
-        document.getElementById('statDone').textContent = stats.done ?? '--';
+        var res = await fetch('/api/state');
+        var state = await res.json();
+        var stats = (state && state.sorry_db && state.sorry_db.stats) || {};
+        document.getElementById('statOpen').textContent = stats.open != null ? stats.open : '--';
+        document.getElementById('statDone').textContent = stats.done != null ? stats.done : '--';
         document.getElementById('statTotal').textContent =
           (stats.open != null && stats.done != null)
             ? (stats.open + stats.done)
             : '--';
-      } catch {}
+
+        // Initialize graph with loaded state
+        initGraph(state);
+      } catch(err) {
+        var loading = document.getElementById('graph-loading');
+        if (loading) loading.textContent = 'Failed to load graph data';
+      }
     }
 
     // Load recent events on page load
     async function loadRecentEvents() {
       try {
-        const res = await fetch('/api/events');
-        const events = await res.json();
+        var res = await fetch('/api/events');
+        var events = await res.json();
         if (Array.isArray(events) && events.length > 0) {
-          // Show most recent 50, oldest first so newest ends up on top
-          const recent = events.slice(-50);
-          recent.forEach(ev => dashWS.addEvent(ev));
+          var recent = events.slice(-50);
+          recent.forEach(function(ev) { dashWS.addEvent(ev); });
           dashWS.lastSeen = Date.now();
         }
-      } catch {}
+      } catch(err) {}
     }
 
     // Initialize
     loadState();
-    const dashWS = new DashboardWS();
+    var dashWS = new DashboardWS();
     loadRecentEvents();
     dashWS.connect();
   </script>
