@@ -269,6 +269,32 @@ open_entries = [s for s in entries if s['status'] != 'done']
 done_entries = [s for s in entries if s['status'] == 'done']
 total_sorry_tokens = sum(s.get('sorry_count', 1) for s in open_entries)
 
+# ── Phase stats (authoritative, computed from nodes + sorrys) ──
+# Build file → phase mapping from @dashboard nodes
+file_to_phase = {}
+for n in all_nodes:
+    f = n.get('file', '')
+    if f and 'phase' in n:
+        file_to_phase[f] = n['phase']
+
+phase_stats = {}
+for p in range(6):
+    phase_stats[str(p)] = {'open': 0, 'done': 0, 'open_tokens': 0, 'done_tokens': 0}
+
+for s in entries:
+    f = s.get('file', '')
+    phase = file_to_phase.get(f)
+    if phase is None:
+        continue
+    pk = str(phase)
+    sc = s.get('sorry_count', 1)
+    if s.get('status') == 'done':
+        phase_stats[pk]['done'] += 1
+        phase_stats[pk]['done_tokens'] += sc
+    else:
+        phase_stats[pk]['open'] += 1
+        phase_stats[pk]['open_tokens'] += sc
+
 db = {
     'generated': datetime.now().isoformat(),
     'stats': {
@@ -279,6 +305,7 @@ db = {
         'blocked': len([s for s in entries if s['status'] == 'blocked']),
         'stuck': len([s for s in entries if s['status'] == 'stuck']),
         'in_progress': len([s for s in entries if s['status'] == 'in-progress']),
+        'phases': phase_stats,
     },
     'sorrys': entries,
     'nodes': all_nodes

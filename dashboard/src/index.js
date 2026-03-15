@@ -578,6 +578,69 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 <div class="alffa-video-popup" id="alffa-video-popup"><button class="alffa-video-close" id="alffa-video-close">&times;</button><div id="alffa-video-content"></div></div>
 <div class="alffa-video-popup" id="wheeler-video-popup"><button class="alffa-video-close" id="wheeler-video-close">&times;</button><div id="wheeler-video-content"></div></div>
 
+<div id="wheeler-essay-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-content" style="max-width:700px">
+    <button class="modal-close" onclick="document.getElementById('wheeler-essay-modal').style.display='none'">&times;</button>
+    <div class="modal-body" style="font-size:12px;line-height:1.7">
+      <h2 style="color:var(--amber);margin-bottom:4px">THE UNIVERSE AS A COMPUTER</h2>
+      <div style="font-size:10px;color:var(--text3);margin-bottom:16px">John Archibald Wheeler &middot; c. 1980</div>
+      <h3>Possible Meanings of the Metaphor</h3>
+      <p style="color:var(--text2);font-size:11px;line-height:1.8;margin-bottom:16px"><em>NOTE: Such metaphors tend to be at once useful and misleading. They are understood only intuitively, vaguely, partially, ambiguously, and abstractly by their authors and users. They are apt to be polysemous&mdash;possessed of multiple and complex meanings, both relevant and irrelevant. Moreover, in the present instance the utilitarian and natural meaning of the very words universe and computer is unknown to an indefinite degree! Physicists who are trying to conceive a new cosmology based in part on the metaphor of the universe as a computer may find the following list clarifying, heuristic, provocative, useful for self-criticism or discussion, &amp;c. It is a partial list that needs to be extended, systematized, edited, explained, and illuminated by examples and corollaries.</em></p>
+      <ol style="padding-left:20px;color:var(--text)">
+        <li>May be more or less similar or identical to a Turing machine or serial computer, or be wholly or partly 1-dimensional.</li>
+        <li>May comprise the equivalent of serial computers operating, either independently or interdependently, in a parallel array.</li>
+        <li>May resemble more nearly a completely parallel computer whose elements are not sub-computers.</li>
+        <li>May represent a hybrid serial and parallel computer.</li>
+        <li>May represent a hierarchy, network, and/or series of many serial or parallel computers.</li>
+        <li>May represent an infinite or finite set of computers.</li>
+        <li>May represent a computer of infinite size, complexity, subdivisibility (componentry), age, lifespan, sophistication, perfection, power, connectivity, programming, knowledge, intelligence, dimensionality, activity, strangeness, and/or the like.</li>
+        <li>May (or physics may) reduce to pure mathematics, numbers, or &lsquo;order&rsquo;.</li>
+        <li>May use or reduce entirely to information, symbols, computer-like rules, states, decisions, operations, markers, pointers, arrays, structures, programs, sets, and/or the like.</li>
+        <li>May be like a computer in being instructible and programmable&mdash;or re-instructible, re-programmable, controllable, and manipulable.</li>
+        <li>May reduce to a computer at a higher, lower, or ultimate level (scale).</li>
+        <li>May be treated as equivalent to a computer if the treatment is sufficiently elaborate, universal, clever, and/or absolute.</li>
+        <li>May represent a set of (finitely or infinitely) homogeneous or heterogeneous computers.</li>
+        <li>May represent a digital or binary computer.</li>
+        <li>May represent an analogue computer of finite, infinite, or infinitesimal self-similarity.</li>
+        <li>May be mechanical in the sense of being possessed of machinelike entities or phenomena&mdash;or of parts, operations, laws, &amp;c that are surprisingly or absolutely simple, regular, interchangeable, interlocking, perfect, universal, reliable, deterministic, knowable, predictable, finite, utilitarian, teleological, rational, constructible, symmetric, efficient, irreducible, repetitive, and/or the like.</li>
+        <li>May behave like a computer on occasion or in special situations.</li>
+        <li>May use a (central or omnipresent) model of itself.</li>
+        <li>May be simulated by a computer with arbitrarily great accuracy.</li>
+        <li>May represent a superficial pattern projected, in effect, on a background&mdash;or something like a program or simulation of a universe that is running on an independent and truly real computer but is not itself real or fundamental.</li>
+        <li>All natural phenomena, entities, and systems (be they trees, rocks, molecules, bacteria, men, societies, rivers, stars, diseases, clouds, or whatever) may be computers or computer-like (have programs, perform computations, use circuitry, possess memory, use languages, process information, use Boolean logic, or the like).</li>
+        <li>May be clock-like or use universally or locally synchronized parts or processes.</li>
+        <li>All known laws may be controlled or created by higher laws (possibly arranged in a hierarchy or network).</li>
+        <li>The universe or all physical phenomena may be reducible to computation or a single great calculation.</li>
+        <li>May reduce to or be controlled by, or be expressible as, pure (Boolean or non-Boolean) logic.</li>
+        <li>May be a mind, mind-like, or thought-like, or be reducible to or treatable by pure thought.</li>
+        <li>May possess a (finite or infinite) computer-like or other memory; or memories and memory processes may exist in all natural phenomena (trees, rocks, genomes, &amp;c).</li>
+        <li>May wholly or in part consist of cellular automata, or be a single great or infinite cellular automaton.</li>
+        <li>Physical processes, phenomena, entities, events, quantities, laws, states, and relationships (such as apparent movement, mass, fundamental physical constants, particle populations, 3-space, spacetime, volcanoes, and ocean waves) may be representational, programmatic, or computational illusions&mdash;or be infinitely ambiguous&mdash;rather than truly fundamental or real; and per se, may be alterable or transcendable by gaining knowledge of and control over their &lsquo;programs&rsquo; or an equivalent. Put otherwise, all phenomena, &amp;c may appear or behave as they do because of internal programs, self-models, rules, or computation to which man can gain access.</li>
+        <li>May be a lattice&mdash;or spacetime may be wholly quantized.</li>
+        <li>All quantum numbers may reduce to a single quantum number.</li>
+        <li>May essentially represent but a single, individual particle, event, or computer (that somehow generates the illusion of a multifarious world); or a single iterative or recursive operation repeating itself forever or toward a finite future destiny.</li>
+        <li>May represent more or less homogeneous or heterogeneous iterative or recursive processes, entities, phenomena, laws, quanta, measurements, disturbances, &amp;c.</li>
+        <li>It may be possible to show that information and computation are fundamentally indistinguishable and hence equivalent, or that all of the following must in a similar way be equivalent: information, computation, energy, mass, space, time, and/or the like.</li>
+        <li>May be an asynchronous computer (computer with asynchronous parts).</li>
+        <li>May be a computer that functions statistically and indeterministically.</li>
+        <li>May be more or less lifelike (possessed of biological features such as homeostasis, growth, self-reproduction, self-evolution, competition, purpose, or memory).</li>
+        <li>As science progresses and becomes more complex, difficult, mathematical, and abstract, reliance on the computer may become total; and this may make a purely computational representation of the universe expedient, and justify present-day steps in that direction.</li>
+        <li>No one knows how simple, powerful, universal, natural, and/or complex computers might ultimately become&mdash;and it might be in these ultimate senses that the universe is or resembles a &lsquo;computer&rsquo;. (It might even be possible to devise revolutionary types of computers by studying and applying computational or computer-like properties of the universe.)</li>
+        <li>May function in ways similar or identical to such computer or mental processes as generalization, recognition, categorization, error correction, time sequence retention, induction, symbolic logic, analogical reasoning, and/or the like.</li>
+        <li>May use holonomical memory, correlations, or laws, something like a computer&rsquo;s content-addressable memory, and/or the like.</li>
+        <li>May represent an anastomotic network of everywhere diverging, converging, and interacting causes and effects, and in this way resemble a computer&rsquo;s structure and functioning.</li>
+        <li>May be in some profound sense a function of the mind, and hence half-mental; or respond in entirely different ways dependent on how it is &lsquo;addressed&rsquo;.</li>
+        <li>Local phenomena may be controlled from a distance or by larger systems.</li>
+        <li>May represent a great hierarchical network of specialized &lsquo;administrators&rsquo; or &lsquo;administrative&rsquo; processes, functions, systems, laws, constraints, &amp;c. Also, may contain things analogous to questions, answers, experiments, orders, requests, negotiations, conversations, messages, traffic cops, supervisors, inspectors, translators, arbitrators, pioneers, &amp;c.</li>
+        <li>May be totally finitistic&mdash;or finite everywhere and in every way.</li>
+        <li>May be &lsquo;centralized&rsquo; and &lsquo;centralistically&rsquo; controlled.</li>
+        <li>All that exists in the universe (including relationships, entities, interactions, laws, &amp;c that are conventionally thought of as being inert, static, or time-invariant) may in fact be time-asymmetric or an uninterrupted process of change or of cosmoplastic or cosmopoietic interadjustments and interchanges; in this &lsquo;everywhere-always-novel universe&rsquo; work and information-processing could be omnipresent and quintessential.</li>
+      </ol>
+      <div style="margin-top:16px;text-align:right;font-size:10px;color:var(--text3);font-style:italic">&mdash; THE UNIVERSE AS A COMPUTER</div>
+    </div>
+  </div>
+</div>
+
 <div id="journal-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content">
     <button class="modal-close" onclick="document.getElementById('journal-modal').style.display='none'">&times;</button>
@@ -950,7 +1013,7 @@ function renderHeader() {
     + '</div>'
     + '<div>'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px">PhysProof<span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span></h1>'
-    + '<div class="pp-subtitle">Formalizing foundational physics in computational type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive \\u201cit from bit\\u201d</div>'
+    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="document.getElementById(\\u0027wheeler-essay-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:#666">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive \\u201cit from bit\\u201d</div>'
     + '<div id="stats-inline"></div>'
     + '</div>'
     + '</div>'
@@ -1484,24 +1547,18 @@ function renderGraph() {
     return { p: p, y: phaseYStart[p], h: offY + rows * rowH + nodeH + pad * 2 };
   }).filter(Boolean);
 
-  // Phase progress: count sorry tokens from sorry-db (total = open + done per file)
+  // Phase progress: read from sorry_db.stats.phases (authoritative, computed by sorry-scan.sh)
   var phaseStats = {};
   for (var pp = 0; pp <= 5; pp++) phaseStats[pp] = { total: 0, done: 0 };
-  var apiSorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
-  if (apiSorrys.length > 0) {
-    // Build file→phase lookup from NODES
-    var filePhase = {};
-    NODES.forEach(function(n) { if (n.file) filePhase[n.file] = n.phase; });
-    apiSorrys.forEach(function(s) {
-      var f = (s.file || '').replace('PhysProof' + '/', '');
-      var phase = filePhase[f];
-      if (phase === undefined || phase === null) return;
-      var sc = s.sorry_count || 1;
-      phaseStats[phase].total += sc;
-      if (s.status === 'done') phaseStats[phase].done += sc;
-    });
+  var apiPhases = (apiStats && apiStats.phases) || {};
+  if (Object.keys(apiPhases).length > 0) {
+    for (var pp = 0; pp <= 5; pp++) {
+      var ap = apiPhases[String(pp)] || {};
+      phaseStats[pp].done = ap.done_tokens || 0;
+      phaseStats[pp].total = (ap.open_tokens || 0) + (ap.done_tokens || 0);
+    }
   } else {
-    // Fallback to NODES static data
+    // Fallback: compute from NODES if sorry-db has no phase stats yet
     NODES.forEach(function(n) {
       if (n.status === 'planned') return;
       phaseStats[n.phase].total += n.sorry;
