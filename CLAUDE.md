@@ -702,7 +702,7 @@ See `JOURNAL/lessons-learned.md` for the full list. Key entries for quick refere
 - Session end: always `make end` (NOT just `/session-end` — that skips dashboard sync)
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-14T22:07:07-06:00 -->
+<!-- Last updated: 2026-03-15T11:28:00-06:00 -->
 
 ## Current Project State
 
@@ -721,23 +721,24 @@ Build completed successfully (8174 jobs).
 - Stuck: 0
 
 ### Recently Proven
-- `UnboundedOperator.ext` (Basic.lean) — session 020
-- `maxwell_gauge_invariance` (Maxwell.lean) — session 020
-- `det_surjective_onto_U1` (MatrixLieGroup.lean) — session 020
-- StonesTheorem generator `add_mem'`/`smul_mem'`/`toFun` — session 020
-- Convention.lean: 5 `noncomputable` removed — session 020
 - 9 sorrys in MatrixLieGroup.lean — session 013
 - `spectrum_eq_union` — session 012
 - `resolvent_identity` — session 012
 - `spectrum_real (Spectrum.lean)` — session 009
 - `residualSpectrum_empty_of_isSelfAdjoint (Spectrum.lean)` — session 009
+- `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
+- `IsSymmetric.shiftByScalar_injective (Spectrum.lean)` — session 006
+- `IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero (Spectrum.lean)` — session 006
+- `IsSelfAdjoint.isClosable (Adjoint.lean)` — session 005
+- `IsSymmetric.inner_apply_self_conj (Spectrum.lean)` — session 005
+- `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       20 sessions
+       19 sessions
 
 ### Next Priority
 1. Fill Semigroup.lean `domain_dense` (needs Bochner integral approximate identities)
-2. Close the last sorry in Spectrum.lean `spectrum_eq_union` (closed graph theorem gap)
+2. Close Spectrum.lean `spectrum_eq_union` (closed graph theorem gap)
 3. Attack SpectralMeasure.lean (7 sorrys, 50% complete)
-4. Consider StonesTheorem.lean `domain_dense` (4 sorrys remain)
+4. Consider StonesTheorem `domain_dense` (Hard — Garding vectors)
 5. Build actual FockSpace construction to unblock Phase 4
