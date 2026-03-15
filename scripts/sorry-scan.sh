@@ -295,6 +295,40 @@ for s in entries:
         phase_stats[pk]['open'] += 1
         phase_stats[pk]['open_tokens'] += sc
 
+# ── Derive node status from sorry data (authoritative) ──
+# Group sorry statuses by file
+file_sorry_statuses = {}
+for s in entries:
+    f = s.get('file', '')
+    if f not in file_sorry_statuses:
+        file_sorry_statuses[f] = []
+    file_sorry_statuses[f].append(s.get('status', 'open'))
+
+for n in all_nodes:
+    f = n.get('file', '')
+    statuses = file_sorry_statuses.get(f, [])
+    if not statuses:
+        # No sorrys in this file — it's done (all proved) or has no declarations
+        n['status'] = 'done'
+        n['sorry_count'] = 0
+    else:
+        done_count = statuses.count('done')
+        if done_count == len(statuses):
+            n['status'] = 'done'
+        elif 'stuck' in statuses:
+            n['status'] = 'stuck'
+        elif 'in-progress' in statuses:
+            n['status'] = 'in-progress'
+        elif 'blocked' in statuses and all(s in ('blocked', 'done') for s in statuses):
+            n['status'] = 'blocked'
+        else:
+            n['status'] = 'ready'
+        # Count open sorry tokens for this node's file
+        n['sorry_count'] = sum(
+            s.get('sorry_count', 1) for s in entries
+            if s.get('file') == f and s.get('status') != 'done'
+        )
+
 db = {
     'generated': datetime.now().isoformat(),
     'stats': {
