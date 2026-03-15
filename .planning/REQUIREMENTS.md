@@ -11,7 +11,7 @@ Requirements for initial release. Fully separate Cloudflare Worker — own KV na
 
 - [ ] **RT-01**: Dashboard receives events via WebSocket push (Durable Objects), not polling
 - [ ] **RT-02**: Client auto-reconnects on WebSocket disconnect with exponential backoff
-- [ ] **RT-03**: New event pipeline with enriched event types (attempt, failure, insight, resolution, session_narrative, build_status)
+- [x] **RT-03**: New event pipeline with enriched event types (attempt, failure, insight, resolution, session_narrative, build_status)
 - [ ] **RT-04**: Event ingestion API endpoint accepts events from Claude sessions and broadcasts to all connected clients
 
 ### Dependency Graph
@@ -58,8 +58,8 @@ Requirements for initial release. Fully separate Cloudflare Worker — own KV na
 
 - [x] **INFRA-01**: Completely separate Cloudflare Worker (own name, own wrangler.toml, own deploy script)
 - [x] **INFRA-02**: Own KV namespace (not sharing v1's `PHYSPROOF` namespace)
-- [ ] **INFRA-03**: Own sorry/proof scanner that reads Lean source files directly (independent of v1's sorry-scan.sh and .sorry-db)
-- [ ] **INFRA-04**: Own event emission pipeline (independent of v1's emit.sh and push-dashboard.sh)
+- [x] **INFRA-03**: Own sorry/proof scanner that reads Lean source files directly (independent of v1's sorry-scan.sh and .sorry-db)
+- [x] **INFRA-04**: Own event emission pipeline (independent of v1's emit.sh and push-dashboard.sh)
 - [x] **INFRA-05**: Deploy pipeline supports Durable Object bindings and migrations
 - [x] **INFRA-06**: API token authentication for all write/control endpoints; reads are public
 - [x] **INFRA-07**: Zero coupling to v1 dashboard code -- can be developed, deployed, and broken independently
@@ -99,7 +99,7 @@ Deferred to future iteration.
 |-------------|-------|--------|
 | RT-01 | Phase 1 | Pending |
 | RT-02 | Phase 1 | Pending |
-| RT-03 | Phase 1 | Pending |
+| RT-03 | Phase 1 | Complete |
 | RT-04 | Phase 1 | Pending |
 | GRAPH-01 | Phase 2 | Pending |
 | GRAPH-02 | Phase 2 | Pending |
@@ -128,8 +128,8 @@ Deferred to future iteration.
 | VIS-04 | Phase 2 | Pending |
 | INFRA-01 | Phase 1 | Complete |
 | INFRA-02 | Phase 1 | Complete |
-| INFRA-03 | Phase 1 | Pending |
-| INFRA-04 | Phase 1 | Pending |
+| INFRA-03 | Phase 1 | Complete |
+| INFRA-04 | Phase 1 | Complete |
 | INFRA-05 | Phase 1 | Complete |
 | INFRA-06 | Phase 1 | Complete |
 | INFRA-07 | Phase 1 | Complete |

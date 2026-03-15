@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-03-15T02:25:30Z"
-last_activity: 2026-03-15 -- Plan 01-01 complete, v2 Worker deployed to gsd.physproof.thisness.us
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-03-15T02:31:00Z"
+last_activity: 2026-03-15 -- Plan 01-02 complete, v2 data pipeline established (scanner + emit + seed)
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
-  percent: 0
+  completed_plans: 2
+  percent: 66
 ---
 
 # Project State
@@ -26,28 +26,28 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 ## Current Position
 
 Phase: 1 of 5 (Infrastructure Foundation)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: Executing
-Last activity: 2026-03-15 -- Plan 01-01 complete, v2 Worker deployed to gsd.physproof.thisness.us
+Last activity: 2026-03-15 -- Plan 01-02 complete, v2 data pipeline established (scanner + emit + seed)
 
-Progress: [###.......] 33%
+Progress: [######....] 66%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 10 min
-- Total execution time: 0.17 hours
+- Total plans completed: 2
+- Average duration: 6.5 min
+- Total execution time: 0.22 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1 - Infrastructure | 1/3 | 10 min | 10 min |
+| 1 - Infrastructure | 2/3 | 13 min | 6.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 10 min
-- Trend: first plan
+- Last 5 plans: 10 min, 3 min
+- Trend: accelerating
 
 *Updated after each plan completion*
 
@@ -64,6 +64,9 @@ Recent decisions affecting current work:
 - [01-01]: KV namespace PHYSPROOF_GSD (ID 9531f4e3ab9d4ceab1c642ae6d78ba86) created, separate from v1
 - [01-01]: Cloudflare Access bypass policy required for public access (Zero Trust default deny blocks new hostnames)
 - [01-01]: Event keys use ISO timestamp + UUID suffix for collision resistance
+- [01-02]: Scanner extracts 153 sorrys, 58 dependency edges, 212 proved theorem bodies
+- [01-02]: emit.sh uses UTC ISO timestamps for consistency with Worker-side received_at
+- [01-02]: Phase classification by top-level directory (Analysis, Geometry, Physics/*, etc.)
 
 ### Pending Todos
 
@@ -77,6 +80,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T02:25:30Z
-Stopped at: Completed 01-01-PLAN.md
-Resume file: .planning/phases/01-infrastructure-foundation/01-02-PLAN.md
+Last session: 2026-03-15T02:31:00Z
+Stopped at: Completed 01-02-PLAN.md
+Resume file: .planning/phases/01-infrastructure-foundation/01-03-PLAN.md
