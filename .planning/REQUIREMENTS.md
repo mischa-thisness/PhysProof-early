@@ -16,8 +16,8 @@ Requirements for initial release. Fully separate Cloudflare Worker — own KV na
 
 ### Dependency Graph
 
-- [ ] **GRAPH-01**: D3 force-layout graph renders all sorry-db nodes (~55-100) with zoom, pan, and drag
-- [ ] **GRAPH-02**: Nodes are color-coded by status: red (sorry), green (proved), amber (in-progress), dashed border (planned)
+- [x] **GRAPH-01**: D3 force-layout graph renders all sorry-db nodes (~55-100) with zoom, pan, and drag
+- [x] **GRAPH-02**: Nodes are color-coded by status: red (sorry), green (proved), amber (in-progress), dashed border (planned)
 - [ ] **GRAPH-03**: Nodes transition from hollow to filled when sorry resolves, with smooth animation
 - [ ] **GRAPH-04**: Resolution triggers ripple animation propagating along outgoing edges to dependent nodes
 - [ ] **GRAPH-05**: Click any node to open detail sidebar showing sorry metadata, strategy, difficulty, Lean4 source snippet
@@ -101,8 +101,8 @@ Deferred to future iteration.
 | RT-02 | Phase 1 | Pending |
 | RT-03 | Phase 1 | Complete |
 | RT-04 | Phase 1 | Pending |
-| GRAPH-01 | Phase 2 | Pending |
-| GRAPH-02 | Phase 2 | Pending |
+| GRAPH-01 | Phase 2 | Complete |
+| GRAPH-02 | Phase 2 | Complete |
 | GRAPH-03 | Phase 2 | Pending |
 | GRAPH-04 | Phase 2 | Pending |
 | GRAPH-05 | Phase 2 | Pending |

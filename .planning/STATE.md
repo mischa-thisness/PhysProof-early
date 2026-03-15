@@ -35,18 +35,19 @@ Progress: [######....] 67%
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 6.5 min
-- Total execution time: 0.22 hours
+- Total plans completed: 4
+- Average duration: 4.3 min
+- Total execution time: 0.28 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1 - Infrastructure | 2/3 | 13 min | 6.5 min |
+| 1 - Infrastructure | 3/3 | 13 min | 4.3 min |
+| 2 - Dependency Graph | 1/3 | 4 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 10 min, 3 min
+- Last 5 plans: 10 min, 3 min, 4 min
 - Trend: accelerating
 
 *Updated after each plan completion*
@@ -67,6 +68,11 @@ Recent decisions affecting current work:
 - [01-02]: Scanner extracts 153 sorrys, 58 dependency edges, 212 proved theorem bodies
 - [01-02]: emit.sh uses UTC ISO timestamps for consistency with Worker-side received_at
 - [01-02]: Phase classification by top-level directory (Analysis, Geometry, Physics/*, etc.)
+- [02-01]: D3 v7.9.0 from jsDelivr CDN inline in SPA template (no build step)
+- [02-01]: SVG rendering for <100 nodes (enables DOM events, CSS transitions, filters)
+- [02-01]: Phase clustering via forceX/forceY with 8 focal positions in circular arrangement
+- [02-01]: ClipPath-based fill percentage circles for proved/total ratio per file
+- [02-01]: Removed max-width: 960px from body for full-width graph rendering
 
 ### Pending Todos
 
@@ -80,6 +86,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T03:30:31.371Z
-Stopped at: Phase 2 context gathered
-Resume file: .planning/phases/02-dependency-graph/02-CONTEXT.md
+Last session: 2026-03-15T04:05:46Z
+Stopped at: Completed 02-01-PLAN.md
+Resume file: .planning/phases/02-dependency-graph/02-01-SUMMARY.md
