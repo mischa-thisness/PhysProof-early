@@ -120,6 +120,15 @@ None -- no external service configuration required.
 - Ready for Plan 02 (detail sidebar with click-to-inspect) and Plan 03 (real-time animations)
 - Global state (`window._graphState`, `window._graphNodes`, `window._graphSimulation`) exposed for WebSocket update integration in Plan 03
 
+## Self-Check: PASSED
+
+- [x] dashboard-v2/src/types.ts exists
+- [x] dashboard-v2/src/html/spa.ts exists
+- [x] 02-01-SUMMARY.md exists
+- [x] Commit 5da3f19 exists (Task 1: types)
+- [x] Commit c4d7010 exists (Task 2: graph)
+- [x] TypeScript compiles clean (npx tsc --noEmit)
+
 ---
 *Phase: 02-dependency-graph*
 *Completed: 2026-03-15*
