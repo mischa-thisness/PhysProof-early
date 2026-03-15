@@ -693,7 +693,7 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 ## Accumulated Lessons
 
-See `JOURNAL/lessons-learned.md` for the full list. Key entries for quick reference:
+Key entries for quick reference:
 
 - Inner product: Mathlib is conjugate-linear in FIRST arg, linear in second
 - `import Mathlib` is catch-all but slow (~60s). Narrow imports for iterated files

@@ -53,14 +53,6 @@ fi
 cp "$SCRIPT_DIR/Makefile" Makefile
 echo "   ✓ Makefile"
 
-# Install lessons-learned if not exists
-if [ ! -f "JOURNAL/lessons-learned.md" ]; then
-    cp "$SCRIPT_DIR/JOURNAL/lessons-learned.md" JOURNAL/lessons-learned.md
-    echo "   ✓ JOURNAL/lessons-learned.md (new)"
-else
-    echo "   ○ JOURNAL/lessons-learned.md (kept existing)"
-fi
-
 # Add to .gitignore
 echo "→ Updating .gitignore..."
 touch .gitignore

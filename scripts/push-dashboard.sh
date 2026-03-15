@@ -63,11 +63,6 @@ if os.path.isfile('.sorry-db'):
     with open('.sorry-db') as f:
         sorry_db = json.load(f)
 
-lessons = ''
-if os.path.isfile('JOURNAL/lessons-learned.md'):
-    with open('JOURNAL/lessons-learned.md') as f:
-        lessons = ''.join(f.readlines()[:100])[:2000]
-
 claude_md = ''
 if os.path.isfile('CLAUDE.md'):
     with open('CLAUDE.md') as f:
@@ -77,7 +72,6 @@ payload = {
     'sorry_db': sorry_db,
     'build_status': os.environ.get('BUILD_STATUS', 'unknown'),
     'git_hash': os.environ.get('GIT_HASH', 'unknown'),
-    'lessons': lessons,
     'claude_md': claude_md,
 }
 print(json.dumps(payload))

@@ -52,11 +52,7 @@ if [ -n "$PREV_FILE" ]; then
     PREV_JOURNAL=$(cat "$PREV_FILE")
 fi
 
-# 6. Lessons learned
-LESSONS=""
-if [ -f "JOURNAL/lessons-learned.md" ]; then
-    LESSONS=$(cat JOURNAL/lessons-learned.md)
-fi
+# 6. (Lessons learned removed)
 
 # 7. Write briefing
 cat > .session-briefing.md << BRIEF
@@ -167,9 +163,6 @@ YangMillsMassGap.lean (7 sorrys)
 ## Previous session
 $PREV_JOURNAL
 
-## Accumulated lessons
-$LESSONS
-
 ## Your instructions for this session
 
 1. **Read this briefing** — you now have full context
@@ -214,8 +207,6 @@ $LESSONS
    c. Update \`.sorry-db\`: change status/attempts/notes for any sorry you touched:
       \`python3 scripts/update-sorry.py <name> --status done\`
       \`python3 scripts/update-sorry.py <name> --status stuck --notes "reason"\`
-
-   d. If you learned something generalizable, append to \`JOURNAL/lessons-learned.md\`
 BRIEF
 
 # 8. Create journal skeleton if it doesn't exist
@@ -239,8 +230,6 @@ if [ ! -f "$SESSION_FILE" ]; then
 ## What I learned
 
 ## Next session should
-
-## Feedback / changes to CLAUDE.md
 JOURNAL
     echo "-> Created journal skeleton: $SESSION_FILE"
 fi
