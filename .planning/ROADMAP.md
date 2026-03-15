@@ -21,21 +21,21 @@ Decimal phases appear between their surrounding integers in numeric order.
 ## Phase Details
 
 ### Phase 1: Infrastructure Foundation
-**Goal**: A fully isolated v2 Worker is deployed and serving a page at physproof.thisness.us/gsd with WebSocket real-time push, its own KV namespace, its own sorry scanner, its own event pipeline, and API token auth for writes
+**Goal**: A fully isolated v2 Worker is deployed and serving a page at gsd.physproof.thisness.us with WebSocket real-time push, its own KV namespace, its own sorry scanner, its own event pipeline, and API token auth for writes
 **Depends on**: Nothing (first phase)
 **Requirements**: INFRA-01, INFRA-02, INFRA-03, INFRA-04, INFRA-05, INFRA-06, INFRA-07, RT-01, RT-02, RT-03, RT-04
 **Success Criteria** (what must be TRUE):
-  1. Visiting physproof.thisness.us/gsd loads a page served by the v2 Worker (completely separate from the v1 dashboard at /)
+  1. Visiting gsd.physproof.thisness.us loads a page served by the v2 Worker (completely separate from the v1 dashboard at /)
   2. Browser opens a WebSocket connection to a Durable Object and receives broadcast events in real time when events are POSTed to the ingestion API
   3. WebSocket auto-reconnects after disconnect (simulated by redeploying) with exponential backoff and receives catch-up events on reconnect
   4. The v2 sorry scanner independently reads Lean source files and produces node data without depending on v1's sorry-scan.sh or .sorry-db
   5. Write/control API endpoints reject requests without a valid API token; read endpoints work without authentication
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: Worker scaffold, routing, KV namespace, deploy pipeline with DO bindings
-- [ ] 01-02: Durable Object WebSocket room, event ingestion API, client reconnection
-- [ ] 01-03: Sorry scanner, event pipeline, API token auth
+- [ ] 01-01-PLAN.md -- Worker scaffold, TypeScript project, Durable Object WebSocket room, API routing with auth, SPA HTML, KV namespace, deploy to production
+- [ ] 01-02-PLAN.md -- Sorry scanner (sorrys + edges + proof bodies), emit script, KV seed script, data pipeline
+- [ ] 01-03-PLAN.md -- WebSocket end-to-end verification, reconnection testing, human verification of real-time experience
 
 ### Phase 2: Dependency Graph
 **Goal**: Users see an interactive D3 force-directed graph of all sorry/proof nodes with color-coded status, smooth animations on state changes, and a detail sidebar on click -- all updating in real time via WebSocket
