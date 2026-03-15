@@ -95,7 +95,14 @@ PhysProof/
 │   ├── Foundations/
 │   │   ├── Units.lean                          # Dimensional analysis type system
 │   │   ├── PhysicalConstants.lean              # ℏ, c, G as typed quantities
-│   │   └── Convention.lean                     # Metric signature, index conventions
+│   │   ├── Convention.lean                     # Metric signature, index conventions
+│   │   └── ItFromBit/
+│   │       ├── Brainfuck.lean                  # BF syntax, semantics, parser
+│   │       ├── Interpreter.lean                # Fuel-bounded BF interpreter
+│   │       ├── GapDetector.lean                # BF programs for spectral gap detection
+│   │       ├── TuringComplete.lean             # BF Turing completeness (RM simulation)
+│   │       ├── GapCorrectness.lean             # BF programs compute hasGap correctly
+│   │       └── ItFromBit.lean                  # Wheeler's "It from Bit" capstone
 │   │
 │   ├── Analysis/
 │   │   └── UnboundedOperator/
@@ -152,7 +159,8 @@ PhysProof/
 │   └── Targets/
 │       ├── YangMillsMassGap.lean                # THE THEOREM STATEMENT
 │       ├── MassGapFromLattice.lean              # Lattice strategy
-│       └── MassGapFromOS.lean                   # Euclidean strategy
+│       ├── MassGapFromOS.lean                   # Euclidean strategy
+│       └── ItFromBitBridge.lean                 # Bridge: BF gap detection ↔ HasMassGap
 ```
 
 ## Build Order (Parallel Tracks)

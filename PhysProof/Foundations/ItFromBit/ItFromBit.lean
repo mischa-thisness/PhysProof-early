@@ -1,0 +1,263 @@
+/-
+Copyright (c) 2026 PhysProof Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PhysProof Contributors
+-/
+import PhysProof.Foundations.ItFromBit.GapCorrectness
+
+/-!
+# It from Bit: The Capstone Meta-theorem
+
+> "Every *it* — every particle, every field of force, even the spacetime
+> continuum itself — derives its function, its meaning, its very existence
+> entirely — even if in some contexts indirectly — from the apparatus-elicited
+> answers to yes-or-no questions, binary choices, *bits*."
+> — John Archibald Wheeler, *Information, Physics, Quantum* (1990)
+
+This file is the philosophical capstone of the "It from Bit" module.
+It connects a propositional (Prop-valued) notion of spectral gap to the
+boolean decision procedure `hasGap`, and states the meta-theorem connecting
+physics to BF computation.
+
+## The layered irony
+
+We have built, bottom-up:
+1. A **Brainfuck interpreter** — the simplest Turing-complete language,
+   operating on a tape of bytes (bits, almost literally).
+2. A **gap detector** — a concrete BF program that reads a spectrum
+   encoded on the tape and outputs 1 or 0: gap or no gap.
+3. A **correctness proof** (sorry'd) — asserting that the BF program
+   faithfully computes the mathematical predicate `hasGap`.
+
+Now we close the loop: we connect the mathematical predicate (`hasGap`)
+to a propositional statement (`FiniteSpectrumHasGap`) and state the
+meta-theorem `it_from_bit`:
+
+> A finite spectrum has a spectral gap (a physical property, an "it")
+> **if and only if** a Brainfuck program outputs `[1]` (a binary
+> computation, a "bit").
+
+The punchline: Wheeler's grand metaphysical thesis about the
+informational substrate of reality is, in this finite toy model,
+a *theorem*. Not metaphor. Not philosophy. A theorem in Lean 4,
+mechanically checkable by a computer — which is itself, of course,
+just a very elaborate bit-shuffling machine.
+
+## Main definitions
+
+* `FiniteSpectrumHasGap` — propositional version of spectral gap
+* `hasGap_iff_finiteSpectrumHasGap` — equivalence between Bool and Prop
+* `it_from_bit` — the capstone meta-theorem connecting physics to BF
+
+## References
+
+* Wheeler, J. A. (1990), "Information, Physics, Quantum: The Search for Links"
+* Cubitt, T., Perez-Garcia, D., Wolf, M. (2015), "Undecidability of the
+  spectral gap" (Nature, 528, 207–211) — for the undecidable case
+-/
+
+set_option autoImplicit false
+
+namespace PhysProof
+
+/-! ## 1. Propositional Spectral Gap -/
+
+/-- A finite spectrum has a spectral gap of width Δ (propositional version).
+
+This captures the physical notion: the ground state (0) is present,
+there is a gap of width at least Δ ≥ 2 above the ground state (no energy
+levels in the interval {1, ..., Δ-1}), and at least one excited state
+exists at energy ≥ Δ.
+
+The requirement Δ ≥ 2 (rather than Δ > 0 or Δ > 1) ensures the gap is
+nontrivial: there must be at least one missing energy level between the
+ground state and the first excited state. This aligns precisely with
+`hasGap`, which checks that the minimum positive energy level is > 1. -/
+def FiniteSpectrumHasGap (spec : FiniteSpectrum) (Δ : Nat) : Prop :=
+    0 ∈ spec ∧ Δ ≥ 2 ∧ (∀ e ∈ spec, e = 0 ∨ Δ ≤ e) ∧ (∃ e ∈ spec, Δ ≤ e)
+
+/-! ## 2. Auxiliary lemmas for `List.foldl Nat.min` -/
+
+/-- `foldl Nat.min x xs ≤ x` — the fold-minimum is at most the initial value. -/
+private theorem foldl_min_le_init (x : Nat) (xs : List Nat) :
+    xs.foldl Nat.min x ≤ x := by
+  induction xs generalizing x with
+  | nil => exact Nat.le_refl _
+  | cons y ys ih => exact Nat.le_trans (ih _) (Nat.min_le_left x y)
+
+/-- `foldl Nat.min x xs ≤ y` for any `y ∈ xs`. -/
+private theorem foldl_min_le_of_mem (x : Nat) {y : Nat} {xs : List Nat}
+    (hy : y ∈ xs) : xs.foldl Nat.min x ≤ y := by
+  induction xs generalizing x with
+  | nil => simp at hy
+  | cons z zs ih =>
+    simp only [List.foldl]
+    rcases List.mem_cons.mp hy with rfl | hmem
+    · exact Nat.le_trans (foldl_min_le_init _ _) (Nat.min_le_right x y)
+    · exact ih (x := Nat.min x z) hmem
+
+/-- The result of `foldl Nat.min x xs` is either `x` or some element of `xs`. -/
+private theorem foldl_min_mem_or_eq (x : Nat) (xs : List Nat) :
+    xs.foldl Nat.min x = x ∨ xs.foldl Nat.min x ∈ xs := by
+  induction xs generalizing x with
+  | nil => exact Or.inl rfl
+  | cons y ys ih =>
+    simp only [List.foldl]
+    rcases ih (Nat.min x y) with heq | hmem
+    · rw [heq]; simp only [Nat.min_def]; split
+      · exact Or.inl rfl
+      · exact Or.inr (List.Mem.head _)
+    · exact Or.inr (List.Mem.tail _ hmem)
+
+/-- If `lb ≤ x` and `∀ y ∈ xs, lb ≤ y`, then `lb ≤ foldl Nat.min x xs`. -/
+private theorem le_foldl_min (x : Nat) (xs : List Nat) (lb : Nat)
+    (hx : lb ≤ x) (hxs : ∀ y ∈ xs, lb ≤ y) :
+    lb ≤ xs.foldl Nat.min x := by
+  rcases foldl_min_mem_or_eq x xs with heq | hmem
+  · rw [heq]; exact hx
+  · exact hxs _ hmem
+
+/-! ## 3. Extraction lemma -/
+
+/-- Extract the three conditions from `hasGap spec = true`:
+ground state present, positive elements form a nonempty list `p :: ps`,
+and their fold-minimum is > 1. -/
+private theorem hasGap_extract (spec : FiniteSpectrum) (hgap : hasGap spec = true) :
+    ∃ p ps,
+      0 ∈ spec ∧
+      spec.filter (· > 0) = p :: ps ∧
+      ps.foldl Nat.min p > 1 := by
+  unfold hasGap at hgap; dsimp only at hgap
+  split at hgap
+  · rename_i m heq1 heq2 heq3
+    simp only [decide_eq_true_eq] at hgap
+    have h0 : 0 ∈ spec := by simp at heq1; exact heq1
+    change listMinNat (spec.filter fun x => decide (x > 0)) = some m at heq3
+    match hf : spec.filter (· > 0) with
+    | p :: ps =>
+      rw [hf] at heq3; simp [listMinNat] at heq3; subst heq3
+      exact ⟨p, ps, h0, hf, hgap⟩
+    | [] =>
+      rw [hf] at heq3; simp [listMinNat] at heq3
+  · simp at hgap
+
+/-! ## 4. The Equivalence Theorem -/
+
+/-- The boolean `hasGap` agrees with the propositional `FiniteSpectrumHasGap`.
+
+This is the key bridge between the decidable computation and the
+mathematical statement. The proof proceeds by:
+- **Forward direction**: If `hasGap spec = true`, extract the minimum
+  positive element `m > 1`. Use `Δ = 2` (since every positive element
+  is at least 2, the minimum positive > 1 implies all positives ≥ 2).
+- **Reverse direction**: If `FiniteSpectrumHasGap spec Δ` holds with
+  `Δ ≥ 2`, every positive element of `spec` is ≥ Δ ≥ 2 > 1`, so the
+  fold-minimum of positives is > 1, and `hasGap` returns true. -/
+theorem hasGap_iff_finiteSpectrumHasGap (spec : FiniteSpectrum) :
+    hasGap spec = true ↔ ∃ Δ : Nat, FiniteSpectrumHasGap spec Δ := by
+  constructor
+  · -- Forward: hasGap spec = true → ∃ Δ, FiniteSpectrumHasGap spec Δ
+    intro hgap
+    obtain ⟨p, ps, h0, hf, hmin⟩ := hasGap_extract spec hgap
+    -- Use Δ = 2: every positive element ≥ 2 because min(positives) > 1
+    refine ⟨2, h0, Nat.le_refl 2, ?_, ?_⟩
+    · -- ∀ e ∈ spec, e = 0 ∨ 2 ≤ e
+      intro e he
+      by_cases he0 : e = 0
+      · exact Or.inl he0
+      · right
+        have epos : e > 0 := Nat.pos_of_ne_zero he0
+        have emem : e ∈ spec.filter (· > 0) :=
+          List.mem_filter.mpr ⟨he, by simp; omega⟩
+        rw [hf] at emem
+        rcases List.mem_cons.mp emem with rfl | hmem
+        · -- e = p: foldl ≤ e and foldl > 1
+          have := foldl_min_le_init e ps; omega
+        · -- e ∈ ps: foldl ≤ e and foldl > 1
+          have := foldl_min_le_of_mem p hmem; omega
+    · -- ∃ e ∈ spec, 2 ≤ e
+      have hp_mem : p ∈ spec :=
+        (List.mem_filter.mp (by rw [hf]; exact List.Mem.head _)).1
+      exact ⟨p, hp_mem, by have := foldl_min_le_init p ps; omega⟩
+  · -- Reverse: ∃ Δ, FiniteSpectrumHasGap spec Δ → hasGap spec = true
+    rintro ⟨Δ, h0, hge2, hall, ⟨e, hemem, hle⟩⟩
+    unfold hasGap; dsimp only
+    have hc0 : spec.contains 0 = true := by simp; exact h0
+    have emem_filt : e ∈ spec.filter (· > 0) :=
+      List.mem_filter.mpr ⟨hemem, by simp; omega⟩
+    match hf : spec.filter (· > 0) with
+    | [] => simp [hf] at emem_filt
+    | q :: qs =>
+      rw [hc0]
+      simp only [List.isEmpty, Bool.not_false, listMinNat, hf, decide_eq_true_eq]
+      -- All elements of q :: qs are ≥ 2 (and thus > 1)
+      have hall_filt : ∀ x ∈ q :: qs, x ≥ 2 := by
+        intro x hx
+        rw [← hf] at hx
+        have ⟨hxspec, hxpos⟩ := List.mem_filter.mp hx
+        simp at hxpos
+        rcases hall x hxspec with rfl | hge
+        · omega
+        · omega
+      have hq_ge2 : q ≥ 2 := hall_filt q (List.Mem.head _)
+      have hqs_ge2 : ∀ y ∈ qs, y ≥ 2 := fun y hy => hall_filt y (List.Mem.tail _ hy)
+      have := le_foldl_min q qs 2 hq_ge2 hqs_ge2
+      omega
+
+/-! ## 5. The Meta-Theorem: It from Bit -/
+
+/-- **It from Bit: The Meta-Theorem**
+
+> *"It from bit. Otherwise put, every 'it' — every particle, every field
+> of force, even the spacetime continuum itself — derives its function,
+> its meaning, its very existence entirely — even if in some contexts
+> indirectly — from the apparatus-elicited answers to yes-or-no questions,
+> binary choices, bits."*
+> — John Archibald Wheeler (1990)
+
+This theorem captures Wheeler's thesis in miniature. A finite spectrum —
+a toy model of a physical system's energy levels — has a spectral gap
+(a physical property, an "it") if and only if a Brainfuck program, the
+simplest Turing-complete language operating on a tape of bytes, outputs
+the bit pattern `[1]`.
+
+The correspondence is:
+- **Encode** the spectrum as a unary byte sequence on the BF tape
+- **Run** the gap detector BF program
+- **Read** the output: `[1]` means gap, anything else means no gap
+
+The proof composes two results:
+1. `hasGap_iff_finiteSpectrumHasGap`: the propositional gap ↔ the boolean `hasGap`
+2. `gapDetectorUnary_correct`: the boolean `hasGap` ↔ the BF program output
+
+Together: physics (spectral gap) ↔ computation (BF output).
+
+The philosophical bite: in this finite model, the "it" (spectral gap)
+literally *is* a "bit" (the BF output byte). Wheeler's metaphor becomes
+a formal theorem. The deepest irony is that the proof itself — this very
+Lean file — is just more bit manipulation on a physical computer, which
+is just more physics, which is just more bits, which is just more... -/
+theorem it_from_bit (spec : FiniteSpectrum) (fuel : Nat)
+    (hfuel : spec.length + 4 ≤ fuel) :
+    (∃ Δ : Nat, FiniteSpectrumHasGap spec Δ) ↔
+    bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+      some [1] := by
+  sorry
+  -- SORRY STATUS: It from Bit meta-theorem
+  -- DIFFICULTY: Medium (given the two component theorems)
+  -- STRATEGY: Compose hasGap_iff_finiteSpectrumHasGap with
+  --   gapDetectorUnary_correct. The forward direction:
+  --   ∃ Δ, FiniteSpectrumHasGap spec Δ
+  --   → hasGap spec = true              (by hasGap_iff_finiteSpectrumHasGap.mpr)
+  --   → bfRunOnInput ... = some [1]     (by gapDetectorUnary_correct, unfolding if-then)
+  --   The reverse direction:
+  --   bfRunOnInput ... = some [1]
+  --   → hasGap spec = true              (by gapDetectorUnary_correct + output analysis)
+  --   → ∃ Δ, FiniteSpectrumHasGap spec Δ (by hasGap_iff_finiteSpectrumHasGap.mp)
+  --   Note: the fuel hypothesis hfuel is passed to gapDetectorUnary_correct.
+  --   The main subtlety is handling the conditional in the correctness theorem:
+  --   gapDetectorUnary_correct gives output = some [if hasGap spec then 1 else 0],
+  --   so we need to case-split on hasGap spec to equate with some [1].
+  -- REFERENCE: This is the compositional payoff of the entire module.
+
+end PhysProof

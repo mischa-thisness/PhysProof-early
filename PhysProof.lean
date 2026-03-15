@@ -15,6 +15,14 @@ import PhysProof.Foundations.Units
 import PhysProof.Foundations.PhysicalConstants
 import PhysProof.Foundations.Convention
 
+-- Foundations: It from Bit
+import PhysProof.Foundations.ItFromBit.Brainfuck
+import PhysProof.Foundations.ItFromBit.Interpreter
+import PhysProof.Foundations.ItFromBit.GapDetector
+import PhysProof.Foundations.ItFromBit.TuringComplete
+import PhysProof.Foundations.ItFromBit.GapCorrectness
+import PhysProof.Foundations.ItFromBit.ItFromBit
+
 -- Geometry: Fiber Bundles & Gauge Theory
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection
@@ -53,3 +61,4 @@ import PhysProof.Physics.QFT.FreeField.ScalarField
 import PhysProof.Targets.YangMillsMassGap
 import PhysProof.Targets.MassGapFromLattice
 import PhysProof.Targets.MassGapFromOS
+import PhysProof.Targets.ItFromBitBridge
