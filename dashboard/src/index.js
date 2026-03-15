@@ -1430,12 +1430,19 @@ NODES.forEach(function(n) {
 
 // Critical path edge set for highlighting
 var CRITICAL_PATH = ["unbounded_basic","adjoint","spectrum","pvm_bridge","spectral_measure","spectral_thm","stones_thm","ovd","wightman","ym_mass_gap"];
+var CRITICAL_PATH_ITFROMBIT = ["bf_syntax","bf_interpreter","bf_gap_detector","bf_gap_correctness","bf_it_from_bit","bf_bridge","ym_mass_gap"];
 var CRITICAL_EDGES = {};
 for (var ci = 0; ci < CRITICAL_PATH.length - 1; ci++) {
   CRITICAL_EDGES[CRITICAL_PATH[ci] + '->' + CRITICAL_PATH[ci+1]] = true;
 }
+for (var ci = 0; ci < CRITICAL_PATH_ITFROMBIT.length - 1; ci++) {
+  CRITICAL_EDGES[CRITICAL_PATH_ITFROMBIT[ci] + '->' + CRITICAL_PATH_ITFROMBIT[ci+1]] = true;
+}
+// Cross-path critical edge: spectral_measure feeds into bf_bridge
+CRITICAL_EDGES["spectral_measure->bf_bridge"] = true;
 var CRITICAL_NODES = {};
 CRITICAL_PATH.forEach(function(id) { CRITICAL_NODES[id] = true; });
+CRITICAL_PATH_ITFROMBIT.forEach(function(id) { CRITICAL_NODES[id] = true; });
 var AUDIT_NODES = {};
 NODES.forEach(function(n) { if (n.audit) AUDIT_NODES[n.id] = true; });
 
