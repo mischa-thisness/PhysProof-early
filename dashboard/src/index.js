@@ -583,10 +583,10 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
     <button class="modal-close" onclick="document.getElementById('wheeler-essay-modal').style.display='none'">&times;</button>
     <div class="modal-body" style="font-size:12px;line-height:1.7">
       <h2 style="color:var(--amber);margin-bottom:4px">THE UNIVERSE AS A COMPUTER</h2>
-      <div style="font-size:10px;color:var(--text3);margin-bottom:16px">John Archibald Wheeler &middot; c. 1980</div>
+      <div style="font-size:10px;color:var(--text3);margin-bottom:16px">John Archibald Wheeler &middot; c. 1980?</div>
       <h3>Possible Meanings of the Metaphor</h3>
       <p style="color:var(--text2);font-size:11px;line-height:1.8;margin-bottom:16px"><em>NOTE: Such metaphors tend to be at once useful and misleading. They are understood only intuitively, vaguely, partially, ambiguously, and abstractly by their authors and users. They are apt to be polysemous&mdash;possessed of multiple and complex meanings, both relevant and irrelevant. Moreover, in the present instance the utilitarian and natural meaning of the very words universe and computer is unknown to an indefinite degree! Physicists who are trying to conceive a new cosmology based in part on the metaphor of the universe as a computer may find the following list clarifying, heuristic, provocative, useful for self-criticism or discussion, &amp;c. It is a partial list that needs to be extended, systematized, edited, explained, and illuminated by examples and corollaries.</em></p>
-      <ol style="padding-left:20px;color:var(--text)">
+      <ol style="padding-left:20px;color:var(--text);margin-top:0">
         <li>May be more or less similar or identical to a Turing machine or serial computer, or be wholly or partly 1-dimensional.</li>
         <li>May comprise the equivalent of serial computers operating, either independently or interdependently, in a parallel array.</li>
         <li>May resemble more nearly a completely parallel computer whose elements are not sub-computers.</li>
@@ -636,7 +636,6 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
         <li>May be &lsquo;centralized&rsquo; and &lsquo;centralistically&rsquo; controlled.</li>
         <li>All that exists in the universe (including relationships, entities, interactions, laws, &amp;c that are conventionally thought of as being inert, static, or time-invariant) may in fact be time-asymmetric or an uninterrupted process of change or of cosmoplastic or cosmopoietic interadjustments and interchanges; in this &lsquo;everywhere-always-novel universe&rsquo; work and information-processing could be omnipresent and quintessential.</li>
       </ol>
-      <div style="margin-top:16px;text-align:right;font-size:10px;color:var(--text3);font-style:italic">&mdash; THE UNIVERSE AS A COMPUTER</div>
     </div>
   </div>
 </div>
@@ -1201,76 +1200,28 @@ function renderStats() {
   var st = db.stats || {};
   var sorrys = db.sorrys || [];
 
-  // Compute stats from sorry_db (source of truth), aggregated per file
-  var totalSorry = 0, doneSorry = 0, moduleCount = 0, fileStatusCounts = {};
-  // Proven count comes from sorry-db scanner (source of truth)
-  var sessionProven = 0;
-  if (sorrys.length > 0) {
-    var fileMap = {};
-    sorrys.forEach(function(s) {
-      var f = (s.file || "").replace(/^PhysProof\\//, "");
-      if (!fileMap[f]) fileMap[f] = { total: 0, done: 0, statuses: [] };
-      fileMap[f].total++;
-      if (s.status === "done") fileMap[f].done++;
-      fileMap[f].statuses.push(s.status);
-    });
-    var files = Object.keys(fileMap);
-    moduleCount = files.length;
-    files.forEach(function(f) {
-      var fm = fileMap[f];
-      totalSorry += fm.total - fm.done;
-      doneSorry += fm.done;
-      // Derive module-level status (same logic as mergeApiData)
-      var status;
-      if (fm.done === fm.total) {
-        status = "done";
-      } else if (fm.statuses.indexOf("stuck") >= 0) {
-        status = "stuck";
-      } else if (fm.statuses.indexOf("in-progress") >= 0) {
-        status = "in-progress";
-      } else if (fm.statuses.indexOf("ready") >= 0) {
-        status = "ready";
-      } else if (fm.statuses.every(function(st) { return st === "blocked" || st === "done"; })) {
-        status = "blocked";
-      } else {
-        status = "open";
-      }
-      fileStatusCounts[status] = (fileStatusCounts[status] || 0) + 1;
-    });
-  } else {
-    // Fallback to NODES if no API data yet (exclude planned nodes)
-    var seen = {};
-    NODES.forEach(function(n) {
-      if (n.status === "planned") return;
-      if (!seen[n.file]) { seen[n.file] = true; moduleCount++; }
-      totalSorry += n.sorry;
-      if (n.status === "done") doneSorry += n.sorry;
-      var s = n.status || "open";
-      fileStatusCounts[s] = (fileStatusCounts[s] || 0) + 1;
-    });
-  }
-  // Milestones are a curated designation, only in NODES
-  var milestones = 0, milestoneDone = 0;
-  NODES.forEach(function(n) { if (n.milestone) { milestones++; if (n.status === "done") milestoneDone++; } });
-  var blockedCount = fileStatusCounts["blocked"]||0;
-  var stuckCount = fileStatusCounts["stuck"]||0;
-  var inProgressCount = fileStatusCounts["in-progress"]||0;
-  var doneModules = fileStatusCounts["done"]||0;
-
-  // Authoritative stats from .sorry-db (generated by sorry-scan.sh from Lean source)
-  var apiStats = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.stats) || {};
-  var readyCount = apiStats.ready || (fileStatusCounts["ready"]||0) + (fileStatusCounts["open"]||0);
-  var provenCount = apiStats.done || Math.max(doneSorry, sessionProven);
-  var totalAllSorry = (apiStats.total || totalSorry) + provenCount;
+  // ── All stats from .sorry-db (single source of truth, generated by sorry-scan.sh) ──
+  var apiStats = st || {};
+  var provenCount = apiStats.done || 0;
+  var readyCount = apiStats.ready || 0;
+  var blockedCount = apiStats.blocked || 0;
+  var stuckCount = apiStats.stuck || 0;
+  var inProgressCount = apiStats.in_progress || 0;
+  var totalOpen = apiStats.total || 0;
+  var totalAllSorry = totalOpen + provenCount;
   var pct = totalAllSorry > 0 ? Math.round(provenCount / totalAllSorry * 100) : 0;
-  // Session count: use highest session ID (not file count, which may have gaps)
+
+  // Session count: highest session ID from journals (handles gaps like missing session-010)
   var sessionsList = appData.sessions || [];
-  var sessionCount = 0;
-  if (appData.sessionCount) sessionCount = appData.sessionCount;
+  var sessionCount = appData.sessionCount || 0;
   sessionsList.forEach(function(s) {
     var sid = parseInt(s.session_id || s.id || '0', 10);
     if (sid > sessionCount) sessionCount = sid;
   });
+
+  // Milestones counted from NODES (curated designation, not in sorry-db)
+  var milestones = 0, milestoneDone = 0;
+  NODES.forEach(function(n) { if (n.milestone) { milestones++; if (n.status === "done") milestoneDone++; } });
   var eventCount = (appData.events || []).length;
 
   // Velocity: average proofs per session
@@ -1550,7 +1501,8 @@ function renderGraph() {
   // Phase progress: read from sorry_db.stats.phases (authoritative, computed by sorry-scan.sh)
   var phaseStats = {};
   for (var pp = 0; pp <= 5; pp++) phaseStats[pp] = { total: 0, done: 0 };
-  var apiPhases = (apiStats && apiStats.phases) || {};
+  var _db = (appData && appData.state && appData.state.sorry_db) || {};
+  var apiPhases = ((_db.stats || {}).phases) || {};
   if (Object.keys(apiPhases).length > 0) {
     for (var pp = 0; pp <= 5; pp++) {
       var ap = apiPhases[String(pp)] || {};
