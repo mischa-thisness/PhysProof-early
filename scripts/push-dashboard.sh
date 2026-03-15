@@ -40,7 +40,7 @@ case "$DASH_URL" in
         ;;
 esac
 
-echo "→ Syncing to dashboard..."
+echo "-> Syncing to dashboard..."
 
 # Gather state (skip lake build if SKIP_BUILD is set — used by post-commit hook)
 BUILD_STATUS="${BUILD_STATUS:-unknown}"
@@ -126,7 +126,7 @@ fi
 python3 scripts/bridge-journals.py 2>/dev/null || true
 
 # Push ALL session journals with full markdown content (single bulk request)
-echo "→ Pushing session journals..."
+echo "-> Pushing session journals..."
 # Use a temp file for the Python script to avoid bash double-quote escaping
 # issues with embedded \\n in curl -w and split() arguments.
 PUSH_SCRIPT=$(mktemp /tmp/physproof-push-XXXXXX.py)

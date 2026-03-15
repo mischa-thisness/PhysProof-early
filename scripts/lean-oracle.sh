@@ -11,7 +11,7 @@ set -uo pipefail
 
 MODULE=${1:-""}
 
-echo "═══ Lean Oracle ═══  $(date '+%H:%M:%S')"
+echo "=== Lean Oracle ===  $(date '+%H:%M:%S')"
 
 if [ -n "$MODULE" ]; then
     TARGET="PhysProof.$MODULE"
@@ -45,7 +45,7 @@ echo "❌ $ERRORS ERRORS  ($WARNINGS warnings)"
 echo ""
 
 # Categorize errors
-echo "─── Error Categories ───"
+echo "------ Error Categories ------"
 echo ""
 
 # 1. Unknown identifiers
@@ -114,4 +114,4 @@ if [ -n "$OTHER" ]; then
     echo ""
 fi
 
-echo "─── Full error log: cat .last-build-output ───"
+echo "------ Full error log: cat .last-build-output ------"

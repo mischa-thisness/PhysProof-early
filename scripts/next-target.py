@@ -103,16 +103,16 @@ def main():
         return
 
     stats = db.get('stats', {})
-    print(f"{'═'*60}")
+    print(f"{'='*60}")
     print(f"  Top {len(targets)} proof targets")
-    print(f"  Total: {stats.get('total',0)} open │ {stats.get('done',0)} done │ {stats.get('stuck',0)} stuck")
-    print(f"{'═'*60}\n")
+    print(f"  Total: {stats.get('total',0)} open | {stats.get('done',0)} done | {stats.get('stuck',0)} stuck")
+    print(f"{'='*60}\n")
 
     for i, t in enumerate(targets):
         marker = "→" if i == 0 else " "
         print(f" {marker} {i+1}. {t['name']}")
         print(f"      {t['file']}:{t['line']}")
-        print(f"      Difficulty: {t['difficulty']}  │  Unblocks: {t['blocks']}  │  Attempts: {t['attempts']}")
+        print(f"      Difficulty: {t['difficulty']}  |  Unblocks: {t['blocks']}  |  Attempts: {t['attempts']}")
         if t['strategy']:
             s = t['strategy'][:90] + ('...' if len(t['strategy']) > 90 else '')
             print(f"      Strategy: {s}")

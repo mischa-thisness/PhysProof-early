@@ -16,16 +16,16 @@ SESSION_NUM=$((SESSION_NUM + 1))
 SESSION_ID=$(printf '%03d' $SESSION_NUM)
 SESSION_FILE="JOURNAL/session-${SESSION_ID}.md"
 
-echo "╔══════════════════════════════════════════╗"
-echo "║   PhysProof Session $SESSION_ID                 ║"
-echo "╚══════════════════════════════════════════╝"
+echo "+==========================================+"
+echo "|   PhysProof Session $SESSION_ID                 |"
+echo "+==========================================+"
 
 # 1. Scan sorrys
-echo "→ Scanning sorry's..."
+echo "-> Scanning sorry's..."
 bash scripts/sorry-scan.sh 2>/dev/null || echo "  (scan had issues)"
 
 # 2. Build
-echo "→ Building project..."
+echo "-> Building project..."
 BUILD_OUT=$(lake build 2>&1 || true)
 ERRORS=$(echo "$BUILD_OUT" | grep -c "error:" 2>/dev/null || true)
 
@@ -126,12 +126,12 @@ These sorrys are in TYPE positions and will cause downstream failures when defin
 
 \`\`\`
 YangMillsMassGap.lean (7 sorrys)
-├─ WightmanAxioms.lean (4) ← BLOCKED by PoincareCover opaque
-│  └─ needs: Poincare semidirect product + Group instance
-├─ ScalarField.lean (18) ← BLOCKED by instance sorrys
-│  └─ FockSpace.lean (19) ← creation/annihilation operators
-├─ YangMillsClassical.lean (4) ← yangMillsAction incomplete
-└─ CompactSimple.lean (28) ← exceptional group classification
++-- WightmanAxioms.lean (4) <-- BLOCKED by PoincareCover opaque
+|   +-- needs: Poincare semidirect product + Group instance
++-- ScalarField.lean (18) <-- BLOCKED by instance sorrys
+|   +-- FockSpace.lean (19) <-- creation/annihilation operators
++-- YangMillsClassical.lean (4) <-- yangMillsAction incomplete
++-- CompactSimple.lean (28) <-- exceptional group classification
 \`\`\`
 
 ~80-100 sorrys on critical path to a meaningful theorem statement.
@@ -242,15 +242,15 @@ if [ ! -f "$SESSION_FILE" ]; then
 
 ## Feedback / changes to CLAUDE.md
 JOURNAL
-    echo "→ Created journal skeleton: $SESSION_FILE"
+    echo "-> Created journal skeleton: $SESSION_FILE"
 fi
 
 # 9. Sync dashboard (sorry-db, sessions, build status)
-echo "→ Syncing dashboard..."
+echo "-> Syncing dashboard..."
 SKIP_BUILD=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
 
 # 10. Emit session_start event to dashboard
-echo "→ Emitting session_start to dashboard..."
+echo "-> Emitting session_start to dashboard..."
 bash scripts/emit.sh session_start "$SESSION_ID" "Starting session $SESSION_ID" 2>/dev/null || true
 
 echo ""
@@ -260,7 +260,7 @@ echo "  Journal:  $SESSION_FILE"
 echo ""
 echo "Briefing written to .session-briefing.md"
 echo ""
-echo "═══ Start Claude Code with: ═══"
+echo "=== Start Claude Code with: ==="
 echo ""
 echo "  Read .session-briefing.md and CLAUDE.md."
 echo "  Pick the highest-impact ready sorry and work on it."
