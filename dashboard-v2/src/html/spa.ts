@@ -505,6 +505,95 @@ export const SPA_HTML = `<!DOCTYPE html>
         if (items.length > 200) {
           items[items.length - 1].remove();
         }
+
+        // --- Graph update logic ---
+        if (!graphNodes || !graphNodes.length) return;
+
+        if (event.type === 'sorry_resolved' && event.target) {
+          // Find which file-level node contains this sorry
+          var fileNode = null;
+          for (var gi = 0; gi < graphNodes.length; gi++) {
+            var gn = graphNodes[gi];
+            if (gn.sorrys && gn.sorrys.some(function(s) { return s.name === event.target; })) {
+              fileNode = gn;
+              break;
+            }
+          }
+
+          if (fileNode) {
+            // Update the sorry status in the node data
+            var sorry = null;
+            for (var si = 0; si < fileNode.sorrys.length; si++) {
+              if (fileNode.sorrys[si].name === event.target) {
+                sorry = fileNode.sorrys[si];
+                break;
+              }
+            }
+            if (sorry) sorry.status = 'done';
+
+            // Recalculate file node stats
+            var proved = 0;
+            for (var pi = 0; pi < fileNode.sorrys.length; pi++) {
+              if (fileNode.sorrys[pi].status !== 'open') proved++;
+            }
+            fileNode.provedCount = proved;
+            fileNode.sorryCount = fileNode.totalDeclarations - proved;
+            fileNode.fillRatio = fileNode.totalDeclarations > 0 ? proved / fileNode.totalDeclarations : 0;
+
+            // Update overall status
+            if (fileNode.sorryCount === 0) {
+              fileNode.status = 'proved';
+            } else if (fileNode.provedCount > 0) {
+              fileNode.status = 'partial';
+            }
+
+            // Animate fill transition (1.5s)
+            window._animateFillTransition(fileNode, 1500);
+
+            // Trigger ripple cascade to downstream dependents
+            window._triggerRipple(fileNode.id);
+
+            // If sidebar is showing this node, refresh its content
+            if (window._sidebarNodeId === fileNode.id) {
+              showSidebar(fileNode, 'file');
+            }
+          }
+        }
+
+        if (event.type === 'sorry_start' && event.target) {
+          // Mark sorry as in-progress
+          var targetNode = null;
+          for (var ti = 0; ti < graphNodes.length; ti++) {
+            var tn = graphNodes[ti];
+            if (tn.sorrys && tn.sorrys.some(function(s) { return s.name === event.target; })) {
+              targetNode = tn;
+              break;
+            }
+          }
+          if (targetNode) {
+            var targetSorry = null;
+            for (var tsi = 0; tsi < targetNode.sorrys.length; tsi++) {
+              if (targetNode.sorrys[tsi].name === event.target) {
+                targetSorry = targetNode.sorrys[tsi];
+                break;
+              }
+            }
+            if (targetSorry) targetSorry.status = 'in-progress';
+            targetNode.status = 'in-progress';
+            window._updateNodeStatus(targetNode.id, 'in-progress');
+          }
+        }
+
+        if (event.type === 'state_refresh') {
+          // Reload state from API and rebuild graph
+          fetch('/api/state')
+            .then(function(res) { return res.json(); })
+            .then(function(state) {
+              window._graphState = state;
+              initGraph(state);
+            })
+            .catch(function() {});
+        }
       }
     }
 
