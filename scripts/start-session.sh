@@ -174,73 +174,15 @@ $PREV_JOURNAL
 3. **Otherwise**: pick the top-ranked ready sorry from the targets above
 4. **Work loop**: edit → \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) → emit events → fix → repeat
 5. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session (strategy, attempt, code, error, insight, proved, stuck, build). Aim for 10-20 events per session.
-5. **When done** (proved something OR got stuck), do ALL of these:
-   a. \`git add -A && git commit -m "session $SESSION_ID: [what you did]"\`
-   b. Write \`$SESSION_FILE\` with this template:
-
-\`\`\`markdown
-# Session $SESSION_ID — $(date '+%Y-%m-%d')
-
-## Goal
-[What sorry you targeted]
-
-## What I proved
-[Theorems completed with strategy summaries]
-
-## What I advanced but didn't complete
-[Work-in-progress: partial proofs, blockers, proof sketches left as sorry]
-
-## Files modified
-[List of files changed with brief description]
-
-## Sorry status changes
-[Which sorrys changed status: open→done, open→stuck, new→open, etc.]
-
-## What worked / what didn't
-[Approaches that succeeded vs failed — technical details future sessions need]
-
-## What I learned
-[Generalizable insights about Lean4, Mathlib, or physics formalization]
-
-## Next session should
-[Concrete next steps with specific proof strategies]
-
-## Feedback / changes to CLAUDE.md
-[New lessons, gotchas, or corrections to add to CLAUDE.md accumulated lessons]
-\`\`\`
-
-   c. Update \`.sorry-db\`: change status/attempts/notes for any sorry you touched:
-      \`python3 scripts/update-sorry.py <name> --status done\`
-      \`python3 scripts/update-sorry.py <name> --status stuck --notes "reason"\`
+5. **Before ending**, write \`$SESSION_FILE\` using the template in \`JOURNAL/TEMPLATE.md\`.
+   Update \`.sorry-db\` for any sorry you touched:
+   \`python3 scripts/update-sorry.py <name> --status done\`
 6. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
    This handles: sorry scan → CLAUDE.md update → journal bridge → git commit/push → dashboard sync → SourceHut sync.
    **NEVER manually git commit/push or sync dashboard/SourceHut separately.**
 BRIEF
 
-# 8. Create journal skeleton if it doesn't exist
-if [ ! -f "$SESSION_FILE" ]; then
-    cat > "$SESSION_FILE" << JOURNAL
-# Session $SESSION_ID — $(date '+%Y-%m-%d')
-
-## Goal
-[What sorry you targeted]
-
-## What I proved
-
-## What I advanced but didn't complete
-
-## Files modified
-
-## Sorry status changes
-
-## What worked / what didn't
-
-## What I learned
-
-## Next session should
-JOURNAL
-    echo "-> Created journal skeleton: $SESSION_FILE"
-fi
+# 8. Journal file is created by Claude at session end (not as an empty skeleton)
 
 # 9. Sync dashboard (sorry-db, sessions, build status)
 echo "-> Syncing dashboard..."

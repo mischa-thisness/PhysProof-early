@@ -15,6 +15,33 @@ Continue batch easy sorrys (maxwellAction, FockSpace, Curvature cluster) and beg
   - Final construction (hard — CFC.rpow for C^{1/2}, composition T ∘ C^{1/2}, boundedness + self-adjointness)
 - Turned 1 monolithic sorry into 3 well-typed targeted sorrys with clear proof strategies
 
+## The strange thing I learned today
+You can't define a function on a type that doesn't exist yet.
+
+That sounds obvious, but here's the twist: in Lean 4, you can declare a type as `opaque BoseFockSpace := sorry` — meaning "this type exists, trust me, but I won't tell you what it is." The type checker accepts this. You can even write type signatures involving it. But you can NEVER define a function that actually computes anything on it, because there are no constructors, no pattern matching, no way in.
+
+The Fock space — the Hilbert space where quantum field theory lives — is declared this way in PhysProof. So `creation` (the operator that creates a particle) and `annihilation` (the operator that destroys one) are permanently sorry'd. Not because the math is hard, but because the type is opaque. The sorry-db calls them "trivial." They are trivial — once you open the box. But the box is welded shut.
+
+This is actually a deep point about formalization: a type signature without a construction is a promise without a plan. The type `BoseFockSpace h` says "there exists a Hilbert space built from symmetric tensor powers of h." But until someone builds the infinite direct sum, completes it, and proves it's a Hilbert space (~500 lines), the creation operator is a function with no domain to act on. You can state the CCR `[a(f), a†(g)] = ⟨f,g⟩` perfectly — the types all line up — but you can't prove it, because you can't unfold either side.
+
+In physics, we write `a†|0⟩ = |1⟩` and move on. In Lean, someone has to build `|0⟩` first.
+
+## How this connects to the mass gap
+The bounded transform `B = T(I + T²)^{-1/2}` is the key trick that reduces the unbounded spectral theorem (what we need for the mass gap) to the bounded spectral theorem (what Mathlib almost has).
+
+Every physical Hamiltonian is unbounded — the energy of a quantum system has no upper limit. But bounded operators are mathematically tame: they live in a C*-algebra, they have a continuous functional calculus, Mathlib knows how to work with them. The bounded transform takes your wild unbounded Hamiltonian H and squishes it into a bounded operator B with `‖B‖ ≤ 1`, preserving all spectral information.
+
+Today we proved the first step: showing that `i` and `-i` are in the resolvent set. This sounds trivial — the spectrum of a self-adjoint operator is real, and `i` is not real. Three lines of Lean. But those three lines connect the imaginary unit (algebra) to the resolvent (analysis) to the spectrum (physics). The resolvent `R(i) = (H - i)⁻¹` exists as a bounded operator, and composing `R(i)` with `R(-i)` gives `(I + H²)⁻¹` — the taming device. From here, the CFC computes the square root, and we have our bounded transform.
+
+The mass gap is a statement about the spectrum of an unbounded operator. The bounded transform is how we access that spectrum using tools built for bounded operators. Today we laid the foundation.
+
+## It from Bit
+The resolvent `R(z) = (H - z)⁻¹` is an oracle: ask it "what happens at energy z?" and it answers with a bounded operator. If the answer is well-defined (z is in the resolvent set), then z is NOT an energy the system can have. If the answer blows up (z is in the spectrum), then z IS a possible energy.
+
+The mass gap question becomes: is there a gap in where the oracle breaks down? Can you find a strip `(0, Δ)` on the real line where the oracle always gives a calm, bounded answer — meaning no particle can have energy in that range?
+
+Today we confirmed the oracle works at `z = i` (imaginary energy, always calm for self-adjoint systems). Next we need to probe the real line and find where it first breaks.
+
 ## Files modified
 - `PhysProof/Physics/Classical/Maxwell.lean` — filled `maxwellAction` with Bochner integral definition
 - `PhysProof/Analysis/SpectralTheory/PVMBridge.lean` — structured `boundedTransform` with sub-sorrys, proved resolvent set membership
@@ -25,20 +52,15 @@ Continue batch easy sorrys (maxwellAction, FockSpace, Curvature cluster) and beg
 - Net change: 1 sorry resolved (maxwellAction)
 
 ## What worked / what didn't
-- **Worked:** Bochner integral `∫ x : Fin 4 → ℝ, ...` typechecks without needing explicit MeasureSpace instance — Mathlib infers it from `Fin 4 → ℝ`
+- **Worked:** Bochner integral `∫ x : Fin 4 → ℝ, ...` typechecks without needing explicit MeasureSpace instance — Mathlib infers it
 - **Worked:** `spectrum_real` + `simp` cleanly proves i, -i are in resolvent set (3 lines each)
-- **Didn't work:** FockSpace creation/annihilation — `opaque BoseFockSpace := sorry` makes these UNFILLABLE. The "trivial" rating is conditional on "once Fock space is concrete", which it isn't.
-- **Didn't work:** Curvature.lean cluster (6 sorrys) — all depend on placeholder types (`LieAlgebraOf`, `TangentData`, no Hodge star on Lie-algebra-valued forms). The "easy" ratings are aspirational.
-- **Key insight:** ~15 of 36 "easy/trivial" sorrys in the batch table are actually blocked by opaque types or missing infrastructure. The sorry-db difficulty ratings need a "blocked" flag to distinguish "easy once unblocked" from "genuinely easy now".
-
-## What I learned
-- `spectrum_real` is in `namespace UnboundedOperator` (inside `namespace PhysProof`), requiring `UnboundedOperator.spectrum_real` from PVMBridge.lean
-- Bochner integral on `Fin n → ℝ` "just works" in Lean 4 Mathlib — MeasureSpace instance is automatically inferred
-- Many "easy/trivial" sorrys are conditionally easy — blocked by opaque types or placeholder infrastructure
+- **Didn't work:** FockSpace creation/annihilation — `opaque BoseFockSpace := sorry` makes these UNFILLABLE
+- **Didn't work:** Curvature.lean cluster — all depend on placeholder types with no algebraic structure
+- **Key insight:** ~15 of 36 "easy/trivial" sorrys are actually blocked by opaque types or missing infrastructure
 
 ## Next session should
-1. Fill `hC_sa` (C is self-adjoint) — prove R(z)* = R(z-bar) for self-adjoint T, then compose
+1. Fill `hC_sa` (C is self-adjoint) — prove R(z)* = R(z-bar) for self-adjoint T
 2. Fill `hC_pos` (C is positive) — use R(-i)* = R(i) to show <x, Cx> = ||R(i)x||^2
-3. Tackle CFC.rpow application for C^{1/2} (requires NonnegSpectrumClass instance)
-4. Add "blocked_by_infrastructure" flag to sorry-db to distinguish genuinely easy from conditionally easy
-5. Consider making FockSpace concrete (not opaque) to unblock creation/annihilation/CCR cluster
+3. Tackle CFC.rpow application for C^{1/2}
+4. Add "blocked_by_infrastructure" flag to sorry-db
+5. Consider making FockSpace concrete (not opaque) to unblock creation/annihilation/CCR

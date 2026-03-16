@@ -16,6 +16,29 @@ Batch resolve 9 easy/trivial sorrys across condensed matter and lattice gauge th
 ## What I advanced but didn't complete
 - `wilsonAction_gauge_invariant` — fixed the type-position sorry in the hypothesis (replaced `sorry : Fin L → Fin d → ℤ` with the actual shifted site function), but body proof remains sorry'd because `wilsonAction` itself is still sorry'd
 
+## The strange thing I learned today
+Here's something that would surprise most people: proving that a matrix is "Hermitian" (symmetric under conjugate-transpose) is genuinely tricky in a proof assistant — even though physicists do it on napkins.
+
+The SSH model is a 1D chain of atoms with alternating bond strengths: strong-weak-strong-weak. Its Hamiltonian is a matrix where `H[i][j] = t1` if atoms i,j share a strong bond, `t2` for a weak bond, and `0` otherwise. Dead simple, right?
+
+But to prove `H = H*` (Hermitian), you need to show that the pattern of bonds is symmetric: if there's a strong bond from atom 3 to atom 4, there's also one from 4 to 3. The bond type depends on `min(i,j) mod 2` — whether the smaller-numbered atom sits at an even or odd position. And `min(i,j) = min(j,i)` is literally the statement that "it doesn't matter which direction you look at a bond from."
+
+The proof came down to two facts: `Or.comm` (the logical tautology "A or B iff B or A" — adjacency is symmetric) and `Nat.min_comm` (minimum is commutative — bond type doesn't depend on direction). Two commutativity lemmas, one from logic, one from arithmetic, combining to prove a fact about quantum mechanics. Math is all one thing.
+
+## How this connects to the mass gap
+The SSH model is the simplest system with a spectral gap — a "band gap" between its valence and conduction energy bands. When the two hopping amplitudes t1 and t2 differ, the gap is exactly `2|t1 - t2|`. This band gap IS a mass gap: it's the same `HasMassGap` predicate applied to the tight-binding Hamiltonian wrapped as an `UnboundedOperator`.
+
+Today we built the full pipeline: `sshModel` → `toMatrix` → `toCLM` → `toUnboundedOperator`. A 2N-site crystal chain now lives in the same type-theoretic universe as the Yang-Mills Hamiltonian. The spectral gap framework doesn't care whether your operator acts on a 4-dimensional vector space or an infinite-dimensional Fock space — `HasMassGap` is `HasMassGap`.
+
+The Wilson loop we defined (`wilsonLoop`) does the same thing from the gauge theory side: it computes the trace of a path-ordered product of group elements around a closed loop on a lattice. When `⟨W(C)⟩ ~ exp(-σ · Area(C))`, that's confinement — and confinement implies a mass gap. Two roads to the same destination.
+
+## It from Bit
+The Wilson loop is pure information theory wearing a physics costume. Given a gauge configuration (a database of group elements assigned to edges), the Wilson loop is a query: "what happens to a test charge transported around this closed path?" The answer is a single group element — and its trace is a single complex number.
+
+Confinement — the mass gap in QCD — reduces to a statistical question about these numbers: does the average shrink exponentially with the area of the loop? The entire Yang-Mills mass gap problem can be restated as: for large random loops on a lattice with group-valued edge weights drawn from the Wilson measure, does the expected trace decay exponentially?
+
+A million-dollar question about the universe, encoded as a statistics problem about random matrices on a graph. It from Bit.
+
 ## Files modified
 - `PhysProof/Physics/CondensedMatter/CrystalLattice.lean` — filled `position`
 - `PhysProof/Physics/CondensedMatter/BlochTheory.lean` — filled `hasIndirectBandGap`
@@ -38,17 +61,10 @@ Batch resolve 9 easy/trivial sorrys across condensed matter and lattice gauge th
 - Net: 186 → 178 open, 71 → 79 done
 
 ## What worked / what didn't
-- **Worked:** `Matrix.toEuclideanLin` + `continuous_of_finiteDimensional` for `toCLM`. Much simpler than fighting with `toEuclideanCLM` which needs explicit named type arguments `(n := Fin N) (𝕜 := ℂ)` due to section variable handling.
 - **Worked:** `propext Or.comm` + `Nat.min_comm` to unify branching structure in `sshModel` hermiticity — after `simp only` with these, `split_ifs <;> simp` closes all goals.
 - **Worked:** `by_cases` + `if_neg` + `Ne.symm` for `matrix_isHermitian` — cleaner than `split_ifs` which produces awkwardly-named hypotheses.
-- **Didn't work:** `Matrix.toEuclideanCLM H.toMatrix` — `StarAlgEquiv` coercion didn't fire without explicit type arguments. Error: "Function expected at Matrix.toEuclideanCLM".
-- **Didn't work:** `split_ifs with h1 h2` for 4-way case split — hypothesis naming was unpredictable, causing `Unknown identifier 'h2.symm'`.
-
-## What I learned
-- `Matrix.toEuclideanCLM` takes `n` and `𝕜` as explicit section variables. Must use `(n := Fin N) (𝕜 := ℂ)` or the simpler `toEuclideanLin` + manual CLM construction.
-- `split_ifs with h1 h2 ...` naming is sequential across ALL branches, not per-branch. Prefer `by_cases` for cleaner control.
-- Type-position sorrys (sorry in a hypothesis or parameter type) are qualitatively worse than body sorrys — they make theorem statements ill-formed.
-- `List.foldl` is the right combinator for path-ordered products (Wilson loops) — preserves order and has the right fold direction for group multiplication.
+- **Didn't work:** `Matrix.toEuclideanCLM H.toMatrix` — `StarAlgEquiv` coercion didn't fire without explicit type arguments. Used `toEuclideanLin` + `continuous_of_finiteDimensional` instead.
+- **Didn't work:** `split_ifs with h1 h2` for 4-way case split — hypothesis naming was unpredictable.
 
 ## Next session should
 1. Fill `wilsonAction` (medium) — unblocks `wilsonAction_gauge_invariant` body proof
