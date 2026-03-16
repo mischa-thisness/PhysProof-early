@@ -3,7 +3,7 @@
 ## Goal
 Batch resolve 9 easy/trivial sorrys across condensed matter and lattice gauge theory files. Fix tooling bugs in start-session.sh, end-session.sh, and next-target.py.
 
-## What I proved
+## What we proved
 - `BravaisLattice.position` — lattice site position as `∑ i, (n i : ℝ) • L.basis i`
 - `hasIndirectBandGap` — indirect band gap as `0 < Δ ∧ ∀ k₁ k₂, E_{n+1}(k₁) - E_n(k₂) ≥ Δ`
 - `sshModel` — SSH model with alternating hoppings t1/t2 and full hermiticity proof via `propext Or.comm` + `Nat.min_comm` + `Complex.conj_ofReal`
@@ -13,10 +13,10 @@ Batch resolve 9 easy/trivial sorrys across condensed matter and lattice gauge th
 - `plaquetteVariable` — product of 4 link variables U_{x,μ} · U_{x+μ̂,ν} · U_{x+ν̂,μ}⁻¹ · U_{x,ν}⁻¹ with lattice shift helper
 - `wilsonLoop` — `tr (loop.foldl (· * config ·) 1)`
 
-## What I advanced but didn't complete
+## What we advanced but didn't complete
 - `wilsonAction_gauge_invariant` — fixed the type-position sorry in the hypothesis (replaced `sorry : Fin L → Fin d → ℤ` with the actual shifted site function), but body proof remains sorry'd because `wilsonAction` itself is still sorry'd
 
-## The strange thing I learned today
+## The strange thing we learned today
 Here's something that would surprise most people: proving that a matrix is "Hermitian" (symmetric under conjugate-transpose) is genuinely tricky in a proof assistant — even though physicists do it on napkins.
 
 The SSH model is a 1D chain of atoms with alternating bond strengths: strong-weak-strong-weak. Its Hamiltonian is a matrix where `H[i][j] = t1` if atoms i,j share a strong bond, `t2` for a weak bond, and `0` otherwise. Dead simple, right?

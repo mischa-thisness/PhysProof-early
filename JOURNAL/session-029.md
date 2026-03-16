@@ -3,19 +3,19 @@
 ## Goal
 Continue batch easy sorrys (maxwellAction, FockSpace, Curvature cluster) and begin PVMBridge boundedTransform (critical path).
 
-## What I proved
+## What we proved
 - `maxwellAction` — defined as `-(1/4) ∫ F_μν F^μν` using Bochner integral + Minkowski metric contraction from Convention.lean. 4 lines, clean build.
 - `boundedTransform` steps 1-2 — proved `i` and `-i` are in the resolvent set for self-adjoint operators via `UnboundedOperator.spectrum_real` and `simp` on imaginary parts.
 - `boundedTransform` step 3 — defined `C = R(-i) ∘ R(i) : H →L[ℂ] H` as the bounded inverse of `(I + T²)`.
 
-## What I advanced but didn't complete
+## What we advanced but didn't complete
 - `boundedTransform` steps 4-6 — structured the proof into 3 targeted sub-sorrys:
   - `hC_sa : IsSelfAdjoint C` (medium — needs R(z)* = R(z̄))
   - `hC_pos` (medium — needs ⟨x, Cx⟩ = ‖R(i)x‖² ≥ 0)
   - Final construction (hard — CFC.rpow for C^{1/2}, composition T ∘ C^{1/2}, boundedness + self-adjointness)
 - Turned 1 monolithic sorry into 3 well-typed targeted sorrys with clear proof strategies
 
-## The strange thing I learned today
+## The strange thing we learned today
 You can't define a function on a type that doesn't exist yet.
 
 That sounds obvious, but here's the twist: in Lean 4, you can declare a type as `opaque BoseFockSpace := sorry` — meaning "this type exists, trust me, but I won't tell you what it is." The type checker accepts this. You can even write type signatures involving it. But you can NEVER define a function that actually computes anything on it, because there are no constructors, no pattern matching, no way in.

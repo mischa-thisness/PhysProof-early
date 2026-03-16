@@ -3,13 +3,13 @@
 ## Goal
 What sorry you targeted and why
 
-## What I proved
+## What we proved
 Theorems completed with strategy summaries
 
-## What I advanced but didn't complete
+## What we advanced but didn't complete
 Work-in-progress: partial proofs, blockers, proof sketches left as sorry
 
-## The strange thing I learned today
+## The strange thing we learned today
 Something surprising or counterintuitive from this session, explained so a
 curious high schooler could follow it. The best entries reveal why math isn't
 what people think it is — why a "trivial" fact takes 100 lines, why two things
