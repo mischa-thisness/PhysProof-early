@@ -700,7 +700,7 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T14:57:21-06:00 -->
+<!-- Last updated: 2026-03-16T15:41:37-06:00 -->
 
 ## Current Project State
 
@@ -712,9 +712,9 @@ warning: PhysProof/Targets/MassGapFromOS.lean:219:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 164
-- Done: 93
-- Ready: 164
+- Open: 154
+- Done: 104
+- Ready: 154
 - Blocked: 0
 - Stuck: 0
 
@@ -732,7 +732,9 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       31 sessions
+       32 sessions
 
 ### Next Priority
-Target Phase 2 (Geometry) and ensure the `PrincipalBundle` and `Connection` structures correctly utilize `SmoothManifoldWithCorners` to avoid unification failures in the Yang-Mills action.
+1. **Continue Phase 2 Geometry**: Clear `adjointAction` in AssociatedBundle.lean, `fundamentalVectorField` in Connection.lean, `horizontalLift` and `parallelTransport` (these need smooth structure).
+2. **Phase 4 Free Field**: Clear `massShellRestriction` and remaining ScalarField.lean sorrys. The `OneParticleSpace` instances (`NormedAddCommGroup`, `InnerProductSpace`, `CompleteSpace`) should inherit from Mathlib's `Lp` instances.
+3. **Fock space CCR**: The `ccr` theorem in FockSpace.lean (`[a(f)

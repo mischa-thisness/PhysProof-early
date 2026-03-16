@@ -296,7 +296,7 @@ body {
 .srht-link { color: #999; text-decoration: none; transition: color 0.2s; }
 .srht-link:hover { color: var(--amber); }
 .claude-spinner { display: inline-block; width: 13px; text-align: center; font-weight: bold; line-height: 13px; vertical-align: middle; }
-.pp-stats { display: flex; gap: 18px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; margin-left: 6px; }
+.pp-stats { display: flex; gap: 18px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; margin-left: 18px; }
 .pp-stat { display: flex; align-items: baseline; gap: 5px; }
 .pp-stat-value { font-size: 14px; font-weight: 700; }
 .pp-stat-label { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -2360,10 +2360,10 @@ window.addEventListener('resize', function() {
     transition: background 0.2s, color 0.2s;
   }
   .hyp-panel-toggle:hover { background: var(--amber); color: #000; }
-  .hyp-panel-toggle.open { right: 380px; }
+  .hyp-panel-toggle.open { right: 320px; }
   .hyp-panel {
-    position: fixed; top: 0; right: -380px; z-index: 9998;
-    width: 380px; height: 100vh;
+    position: fixed; top: 0; right: -320px; z-index: 9998;
+    width: 320px; height: 100vh;
     background: var(--bg1); border-left: 1px solid var(--border);
     transition: right 0.25s ease;
     overflow: hidden;
@@ -2384,10 +2384,10 @@ window.addEventListener('resize', function() {
   }
   #hypothesis-container > iframe,
   #hypothesis-container > div {
-    width: 111% !important; height: 111% !important;
+    width: 125% !important; height: 125% !important;
     border: none !important;
     filter: invert(0.92) hue-rotate(180deg);
-    transform: scale(0.9);
+    transform: scale(0.8);
     transform-origin: top left;
   }
 </style>

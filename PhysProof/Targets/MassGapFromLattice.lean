@@ -109,29 +109,40 @@ structure LatticePlaquette (N : ℕ) where
 noncomputable def LatticeGaugeField (G : Type*) [Group G] (N : ℕ) :=
   LatticeLink N → G
 
-/-- The plaquette holonomy. -/
+/-- Shift a lattice site by one step in direction d (periodic boundary conditions). -/
+def shiftSite {N : ℕ} (s : LatticeSite N) (d : Fin 4) : LatticeSite N :=
+  fun i => if i = d then
+    ⟨((s d).val + 1) % N, Nat.mod_lt _ (by have := (s d).isLt; omega)⟩
+  else s i
+
+/-- The plaquette holonomy: the ordered product of link variables around
+    a plaquette U_p = U(x,μ) · U(x+μ̂,ν) · U(x+ν̂,μ)⁻¹ · U(x,ν)⁻¹.
+    This approximates exp(ia²F_μν) in the continuum limit. -/
 noncomputable def plaquetteHolonomy {G : Type*} [Group G] {N : ℕ}
     (U : LatticeGaugeField G N) (p : LatticePlaquette N) : G :=
-  sorry
-  -- SORRY STATUS: Plaquette holonomy definition
-  -- DIFFICULTY: Medium
-  -- STRATEGY: U(x,mu) * U(x+mu,nu) * U(x+nu,mu)^{-1} * U(x,nu)^{-1}
-  -- REFERENCE: [Wilson (1974), Confinement of Quarks](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
+  let x := p.site
+  let μ := p.dir1
+  let ν := p.dir2
+  U ⟨x, μ⟩ * U ⟨shiftSite x μ, ν⟩ * (U ⟨shiftSite x ν, μ⟩)⁻¹ * (U ⟨x, ν⟩)⁻¹
 
 -- ============================================================
 -- Wilson action
 -- ============================================================
 
-/-- The Wilson plaquette action (placeholder -- uses sorry instead of sum
-    because LatticePlaquette does not have Fintype). -/
+/-- The Wilson plaquette action.
+
+    S_W[U] = β Σ_{x,μ<ν} (1 - (1/n) Tr(U_p))
+
+    where the sum is over all lattice sites and ordered direction pairs μ < ν,
+    β = 2N/g² is the inverse coupling, and Tr is the trace in the fundamental
+    representation of dimension n. -/
 noncomputable def wilsonAction {G : Type*} [Group G] {N : ℕ}
-    (β : ℝ) (_trace : G → ℝ) (_n : ℕ)
-    (_U : LatticeGaugeField G N) : ℝ :=
-  sorry
-  -- SORRY STATUS: Wilson plaquette action
-  -- DIFFICULTY: Trivial (once LatticePlaquette has Fintype)
-  -- STRATEGY: S = beta * sum_plaquettes (1 - (1/n) Re Tr U_plaquette)
-  -- REFERENCE: [Creutz, Quarks, Gluons and Lattices](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
+    (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (U : LatticeGaugeField G N) : ℝ :=
+  β * ∑ x : LatticeSite N, ∑ μ : Fin 4, ∑ ν : Fin 4,
+    if h : μ < ν then
+      1 - (1 / (n : ℝ)) * trace (plaquetteHolonomy U ⟨x, μ, ν, ne_of_lt h⟩)
+    else 0
 
 /-- The Wilson action reduces to the Yang-Mills action in the continuum limit. -/
 theorem wilsonAction_continuum_limit {G : Type*}

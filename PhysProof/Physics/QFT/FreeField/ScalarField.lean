@@ -98,16 +98,13 @@ theorem onShellEnergy_pos (m : ℝ) (hm : 0 < m)
   apply Real.sqrt_pos.mpr
   positivity
 
-/-- The Lorentz-invariant measure on the mass shell:
-    dΩ_m = d³p / (2ω_p(2π)³). -/
-noncomputable def massShellMeasure (_m : ℝ) (_hm : 0 < _m) :
+/-- The Lorentz-invariant mass shell measure: dΩ_m with density
+    1/(2ω_p) relative to Lebesgue measure d³p on ℝ³,
+    where ω_p = √(|p|² + m²) is the on-shell energy. -/
+noncomputable def massShellMeasure (m : ℝ) (hm : 0 < m) :
     MeasureTheory.Measure (EuclideanSpace ℝ (Fin 3)) :=
-  sorry
-  -- SORRY STATUS: Lorentz-invariant mass shell measure
-  -- DIFFICULTY: unknown
-  -- STRATEGY: Absolute continuity w.r.t. Lebesgue measure with density
-  --   1 / (2 * onShellEnergy m hm p)
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+  MeasureTheory.volume.withDensity
+    (fun p => .ofReal (1 / (2 * onShellEnergy m hm p)))
 
 -- ============================================================
 -- One-particle Hilbert space

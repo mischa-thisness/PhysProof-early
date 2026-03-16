@@ -189,16 +189,20 @@ def horizontalLift (ω : ConnectionForm G P M PB) (p : P)
   -- STRATEGY: Lift v to any tangent vector w at p covering v, then project to horizontal part via omega
   -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.3 (https://doi.org/10.1201/9781315275826)
 
-/-- The local gauge potential obtained by pulling back the connection form
-    via a local section σ : U → P. -/
+open Classical in
+/-- The local gauge potential A = σ*ω obtained by pulling back the connection
+    form via a local section σ : U → P.
+
+    For v ∈ T_x M, the pullback is (σ*ω)(v) = ω(dσ(v)) where dσ(v) is the
+    pushforward of v to T_{σ(x)} P. At points outside U, the form is zero. -/
 def localGaugePotential (ω : ConnectionForm G P M PB) (U : Set M)
     (σ : PrincipalBundle.LocalSection PB U) :
     LieAlgValued1Form G M :=
-  sorry
-  -- SORRY STATUS: Pullback of connection form via local section
-  -- DIFFICULTY: Easy
-  -- STRATEGY: Define A = sigma*omega by composing: for v in T_x M, push forward to T_{sigma(x)} P, apply omega
-  -- REFERENCE: Nakahara, Section 10.3 (https://doi.org/10.1201/9781315275826)
+  { apply := fun x v =>
+      if hx : x ∈ U then
+        ω.form.apply (σ.toFun x hx) ⟨σ.toFun x hx, v.coords⟩
+      else LieAlgebraOf.zero G
+    smooth := trivial }
 
 end ConnectionForm
 

@@ -113,6 +113,22 @@ structure PrincipalBundle (G : Type*) [Group G] [TopologicalSpace G] [IsTopologi
   action_transitive : ∀ (p q : P),
     proj p = proj q -> ∃ g : G, g • p = q
 
+/-!
+### Local sections and gauge choices
+-/
+
+/-- A local section of a principal bundle over a set U ⊆ M.
+    In physics: a choice of gauge in the region U. -/
+structure PrincipalBundle.LocalSection
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P : Type*} [TopologicalSpace P] [MulAction G P]
+    {M : Type*} [TopologicalSpace M]
+    (PB : PrincipalBundle G P M) (U : Set M) where
+  /-- The section map sigma : U -> P -/
+  toFun : ∀ x ∈ U, P
+  /-- sigma(x) lies in the fiber over x -/
+  in_fiber : ∀ (x : M) (hx : x ∈ U), PB.proj (toFun x hx) = x
+
 namespace PrincipalBundle
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -151,19 +167,18 @@ theorem stabilizer_trivial {G : Type*} [Group G] [TopologicalSpace G] [IsTopolog
     For local sections sigma_U and sigma_V, the transition function g_{UV}(x) is the unique
     group element such that g_{UV}(x) . sigma_U(x) = sigma_V(x). -/
 def transitionFunction (U V : Set M)
-    (sigma_U : ∀ x ∈ U, P) (sigma_V : ∀ x ∈ V, P) : ∀ x ∈ U ∩ V, G := by
+    (sigma_U : LocalSection PB U)
+    (sigma_V : LocalSection PB V) : ∀ x ∈ U ∩ V, G := by
   intro x hx
-  exact (PB.fiber_is_torsor (sigma_U x hx.1) (sigma_V x hx.2)
-    (by sorry)).choose
-  -- SORRY STATUS: Needs proof that both sections lie in the same fiber
-  -- DIFFICULTY: Easy
-  -- STRATEGY: Expand definitions and use the section property in_fiber
-  -- REFERENCE: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I, Ch. I
+  exact (PB.fiber_is_torsor (sigma_U.toFun x hx.1) (sigma_V.toFun x hx.2)
+    (by rw [sigma_U.in_fiber x hx.1, sigma_V.in_fiber x hx.2])).choose
 
 /-- The transition function satisfies the cocycle condition:
     g_{UV}(x) . g_{VW}(x) = g_{UW}(x) on triple overlaps -/
 theorem transition_cocycle (U V W : Set M)
-    (sigma_U : ∀ x ∈ U, P) (sigma_V : ∀ x ∈ V, P) (sigma_W : ∀ x ∈ W, P) :
+    (sigma_U : LocalSection PB U)
+    (sigma_V : LocalSection PB V)
+    (sigma_W : LocalSection PB W) :
     ∀ (x : M) (hx : x ∈ U ∩ V ∩ W),
       let g_UV := PB.transitionFunction U V sigma_U sigma_V x ⟨hx.1.1, hx.1.2⟩
       let g_VW := PB.transitionFunction V W sigma_V sigma_W x ⟨hx.1.2, hx.2⟩
@@ -176,22 +191,6 @@ theorem transition_cocycle (U V W : Set M)
   -- REFERENCE: Nakahara, Geometry, Topology and Physics, Ch. 9, Section 9.1 (https://doi.org/10.1201/9781315275826)
 
 end PrincipalBundle
-
-/-!
-### Local sections and gauge choices
--/
-
-/-- A local section of a principal bundle over a set U ⊆ M.
-    In physics: a choice of gauge in the region U. -/
-structure PrincipalBundle.LocalSection
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P : Type*} [TopologicalSpace P] [MulAction G P]
-    {M : Type*} [TopologicalSpace M]
-    (PB : PrincipalBundle G P M) (U : Set M) where
-  /-- The section map sigma : U -> P -/
-  toFun : ∀ x ∈ U, P
-  /-- sigma(x) lies in the fiber over x -/
-  in_fiber : ∀ (x : M) (hx : x ∈ U), PB.proj (toFun x hx) = x
 
 /-- A global section exists if and only if the bundle is trivial.
     This is a classical theorem in algebraic topology.

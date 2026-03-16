@@ -143,11 +143,9 @@ theorem spectral_gap_hierarchy
     -- Both gaps exist and are instances of the same predicate
     HasMassGap Ham_qcd hsa_qcd E_qcd Δ_qcd ∧
     HasMassGap Ham_crystal hsa_crystal E_crystal Δ_band :=
-  sorry
-  -- SORRY STATUS: Spectral gap hierarchy (connecting the dots)
-  -- DIFFICULTY: Easy (given the hypotheses, this is trivial -- just And.intro)
-  -- STRATEGY: Both hypotheses ARE HasMassGap. HasBandGap = HasMassGap by definition.
-  -- REFERENCE: [Jaffe & Witten, Clay Millennium Problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+  -- HasBandGap is definitionally HasMassGap (abbrev), so both hypotheses
+  -- directly provide the two conjuncts.
+  ⟨hgap_qcd, hgap_band⟩
 
 /-- **The hierarchy meets undecidability.**
 

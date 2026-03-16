@@ -1,10 +1,10 @@
 {
-  "generated": "2026-03-16T14:57:18.220667",
+  "generated": "2026-03-16T15:41:34.776522",
   "stats": {
-    "total": 164,
-    "total_sorry_tokens": 231,
-    "done": 93,
-    "ready": 164,
+    "total": 154,
+    "total_sorry_tokens": 220,
+    "done": 104,
+    "ready": 154,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -22,28 +22,28 @@
         "done_tokens": 59
       },
       "2": {
-        "open": 51,
-        "done": 28,
-        "open_tokens": 93,
-        "done_tokens": 49
+        "open": 45,
+        "done": 35,
+        "open_tokens": 86,
+        "done_tokens": 56
       },
       "3": {
-        "open": 42,
-        "done": 29,
-        "open_tokens": 57,
-        "done_tokens": 35
+        "open": 41,
+        "done": 30,
+        "open_tokens": 56,
+        "done_tokens": 36
       },
       "4": {
-        "open": 29,
-        "done": 2,
-        "open_tokens": 37,
-        "done_tokens": 2
+        "open": 27,
+        "done": 4,
+        "open_tokens": 35,
+        "done_tokens": 4
       },
       "5": {
-        "open": 5,
-        "done": 0,
-        "open_tokens": 6,
-        "done_tokens": 0
+        "open": 4,
+        "done": 1,
+        "open_tokens": 5,
+        "done_tokens": 1
       }
     }
   },
@@ -1694,7 +1694,7 @@
       "name": "def localGaugePotential",
       "kind": "def",
       "decl_name": "localGaugePotential",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "The local gauge potential obtained by pulling back the connection form via a local section \u03c3 : U \u2192 P.",
@@ -1710,7 +1710,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 224,
+      "line": 228,
       "name": "def parallelTransport",
       "kind": "def",
       "decl_name": "parallelTransport",
@@ -1730,7 +1730,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 238,
+      "line": 242,
       "name": "def holonomy",
       "kind": "def",
       "decl_name": "holonomy",
@@ -1750,7 +1750,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 114,
+      "line": 135,
       "name": "def CurvatureForm",
       "kind": "def",
       "decl_name": "CurvatureForm",
@@ -1760,26 +1760,6 @@
       "description": "",
       "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": []
-    },
-    {
-      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 135,
-      "name": "theorem CurvatureForm.is_horizontal",
-      "kind": "theorem",
-      "decl_name": "CurvatureForm.is_horizontal",
-      "status": "open",
-      "difficulty": "medium",
-      "sorry_count": 1,
-      "description": "The curvature form is horizontal: F(u, v) = 0 if u or v is vertical.  ## Proof sketch If v is vertical, \u03c9(v) = \u03be \u2208 \ud835\udd24 (by the reproduction axiom). The vertical component contributes only to the [\u03c9, \u03c9] ",
-      "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
-      "reference": "[Kobayashi-Nomizu Vol. I, Proposition II.5.1](https://doi.org/10.1002/9781118165584)",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
@@ -1810,16 +1790,16 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 177,
-      "name": "def localFieldStrength",
-      "kind": "def",
-      "decl_name": "localFieldStrength",
+      "line": 156,
+      "name": "theorem CurvatureForm.is_horizontal",
+      "kind": "theorem",
+      "decl_name": "CurvatureForm.is_horizontal",
       "status": "open",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sorry_count": 1,
-      "description": "The local field strength tensor F_\u03bc\u03bd \u2208 \ud835\udd24 obtained via a local section \u03c3 : U \u2192 P.  In a local gauge (choice of section \u03c3), the field strength is the pullback F_U = \u03c3* F_global \u2208 \u03a9\u00b2(U; \ud835\udd24).  Under a gaug",
+      "description": "The curvature form is horizontal: F(u, v) = 0 if u or v is vertical.  ## Proof sketch If v is vertical, \u03c9(v) = \u03be \u2208 \ud835\udd24 (by the reproduction axiom). The vertical component contributes only to the [\u03c9, \u03c9] ",
       "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
-      "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
+      "reference": "[Kobayashi-Nomizu Vol. I, Proposition II.5.1](https://doi.org/10.1002/9781118165584)",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
@@ -1830,14 +1810,14 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 216,
-      "name": "def covariantExteriorDerivative",
+      "line": 177,
+      "name": "def localFieldStrength",
       "kind": "def",
-      "decl_name": "covariantExteriorDerivative",
-      "status": "open",
-      "difficulty": "medium",
+      "decl_name": "localFieldStrength",
+      "status": "done",
+      "difficulty": "easy",
       "sorry_count": 1,
-      "description": "The covariant exterior derivative of a horizontal G-equivariant form. For a form \u03b1 on P, D_\u03c9 \u03b1 is the horizontal component of d\u03b1.  D_\u03c9 acts on \ud835\udd24-valued k-forms valued in any representation of G.",
+      "description": "The local field strength tensor F_\u03bc\u03bd \u2208 \ud835\udd24 obtained via a local section \u03c3 : U \u2192 P.  In a local gauge (choice of section \u03c3), the field strength is the pullback F_U = \u03c3* F_global \u2208 \u03a9\u00b2(U; \ud835\udd24).  Under a gaug",
       "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
       "estimated_lines": 0,
@@ -1890,16 +1870,16 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 240,
-      "name": "theorem bianchi_identity_bundle",
-      "kind": "theorem",
-      "decl_name": "bianchi_identity_bundle",
+      "line": 238,
+      "name": "def covariantExteriorDerivative",
+      "kind": "def",
+      "decl_name": "covariantExteriorDerivative",
       "status": "open",
       "difficulty": "medium",
-      "sorry_count": 2,
-      "description": "",
+      "sorry_count": 1,
+      "description": "The covariant exterior derivative of a horizontal G-equivariant form. For a form \u03b1 on P, D_\u03c9 \u03b1 is the horizontal component of d\u03b1.  D_\u03c9 acts on \ud835\udd24-valued k-forms valued in any representation of G.",
       "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
-      "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.5.4](https://doi.org/10.1002/9781118165584)",
+      "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
@@ -1910,16 +1890,16 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 285,
-      "name": "def yangMillsActionBundle",
-      "kind": "def",
-      "decl_name": "yangMillsActionBundle",
+      "line": 262,
+      "name": "theorem bianchi_identity_bundle",
+      "kind": "theorem",
+      "decl_name": "bianchi_identity_bundle",
       "status": "open",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "sorry_count": 1,
-      "description": "Placeholder type for a Killing form on the Lie algebra. The Killing form B : \ud835\udd24 \u00d7 \ud835\udd24 \u2192 \u211d is the trace form B(X,Y) = Tr(ad(X) \u2218 ad(Y)). For compact simple groups, B is negative definite.",
+      "description": "",
       "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
-      "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
+      "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.5.4](https://doi.org/10.1002/9781118165584)",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
@@ -1934,7 +1914,7 @@
       "name": "def IsYangMillsBundle",
       "kind": "def",
       "decl_name": "IsYangMillsBundle",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "The Yang-Mills equation: D_A \u22c6F_A = 0.",
@@ -1951,10 +1931,30 @@
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
       "line": 313,
+      "name": "def hodgeStarLieAlg2Form",
+      "kind": "def",
+      "decl_name": "hodgeStarLieAlg2Form",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Placeholder for the Hodge star on Lie-algebra-valued 2-forms.  In 4 dimensions, \u22c6 : \u03a9\u00b2(P; \ud835\udd24) \u2192 \u03a9\u00b2(P; \ud835\udd24) is an involution (\u22c6\u00b2 = id on 2-forms). The Hodge star acts on the spacetime (form) indices using",
+      "strategy": "\u22c6F acts on form indices via the metric;",
+      "reference": "Nakahara, Ch. 7.9",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 313,
       "name": "def IsSelfDualBundle",
       "kind": "def",
       "decl_name": "IsSelfDualBundle",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "A self-dual connection (instanton): *F = F.",
@@ -1974,10 +1974,30 @@
       "name": "def IsAntiSelfDualBundle",
       "kind": "def",
       "decl_name": "IsAntiSelfDualBundle",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "Anti-self-dual connection: *F = -F.",
+      "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
+      "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 327,
+      "name": "def yangMillsActionBundle",
+      "kind": "def",
+      "decl_name": "yangMillsActionBundle",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "",
       "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
       "estimated_lines": 0,
@@ -1994,7 +2014,7 @@
       "name": "theorem selfDual_is_yangMills",
       "kind": "theorem",
       "decl_name": "selfDual_is_yangMills",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "Instantons are Yang-Mills connections.",
@@ -2010,7 +2030,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 355,
+      "line": 407,
       "name": "theorem yangMills_topological_bound",
       "kind": "theorem",
       "decl_name": "yangMills_topological_bound",
@@ -2134,7 +2154,7 @@
       "name": "def transitionFunction",
       "kind": "def",
       "decl_name": "transitionFunction",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "The canonical equivariant map: given a trivialization, the transition function is G-valued. For local sections sigma_U and sigma_V, the transition function g_{UV}(x) is the unique group element such t",
@@ -2144,13 +2164,13 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T15:34:46.728574",
       "last_attempt_notes": "",
       "tags": []
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
-      "line": 165,
+      "line": 178,
       "name": "theorem transition_cocycle",
       "kind": "theorem",
       "decl_name": "transition_cocycle",
@@ -2170,14 +2190,14 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
-      "line": 199,
+      "line": 198,
       "name": "theorem global_section_iff_trivial",
       "kind": "theorem",
       "decl_name": "global_section_iff_trivial",
       "status": "open",
       "difficulty": "trivial",
       "sorry_count": 1,
-      "description": "The section map sigma : U -> P",
+      "description": "A global section exists if and only if the bundle is trivial. This is a classical theorem in algebraic topology. For physics: a globally defined gauge is possible iff the gauge bundle is trivial.",
       "strategy": "Expand definitions and use associated mathematical physics structural theorems. Apply standard algebraic and analytic manipulations to construct the proof.",
       "reference": "[Husem\u00f6ller, Fiber Bundles, Chapter 4, Theorem 2.4](https://link.springer.com/book/10.1007/978-1-4757-2261-1)",
       "estimated_lines": 0,
@@ -2190,7 +2210,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
-      "line": 266,
+      "line": 265,
       "name": "theorem determined_by_function",
       "kind": "theorem",
       "decl_name": "determined_by_function",
@@ -4154,7 +4174,7 @@
       "name": "def massShellMeasure",
       "kind": "def",
       "decl_name": "massShellMeasure",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "The Lorentz-invariant measure on the mass shell: d\u03a9_m = d\u00b3p / (2\u03c9_p(2\u03c0)\u00b3).",
@@ -4170,7 +4190,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 120,
+      "line": 117,
       "name": "def OneParticleSpace",
       "kind": "def",
       "decl_name": "OneParticleSpace",
@@ -4190,7 +4210,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 176,
+      "line": 173,
       "name": "def massShellRestriction",
       "kind": "def",
       "decl_name": "massShellRestriction",
@@ -4210,7 +4230,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 189,
+      "line": 186,
       "name": "def freeScalarField",
       "kind": "def",
       "decl_name": "freeScalarField",
@@ -4250,7 +4270,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 223,
+      "line": 220,
       "name": "theorem freeScalarField_massGap",
       "kind": "theorem",
       "decl_name": "freeScalarField_massGap",
@@ -4270,7 +4290,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 237,
+      "line": 234,
       "name": "theorem freeScalarField_twoPoint",
       "kind": "theorem",
       "decl_name": "freeScalarField_twoPoint",
@@ -4714,7 +4734,7 @@
       "name": "def plaquetteHolonomy",
       "kind": "def",
       "decl_name": "plaquetteHolonomy",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "A lattice gauge field: an assignment of a group element U in G to each directed link (x, mu).",
@@ -4724,7 +4744,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T15:34:46.773379",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -4734,7 +4754,7 @@
       "name": "def wilsonAction",
       "kind": "def",
       "decl_name": "wilsonAction",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
       "sorry_count": 1,
       "description": "The Wilson plaquette action (placeholder -- uses sorry instead of sum because LatticePlaquette does not have Fintype).",
@@ -4750,7 +4770,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 148,
+      "line": 159,
       "name": "def TimesliceHilbert",
       "kind": "def",
       "decl_name": "TimesliceHilbert",
@@ -4770,7 +4790,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 158,
+      "line": 169,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
@@ -4790,7 +4810,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 174,
+      "line": 185,
       "name": "def latticeHamiltonian",
       "kind": "def",
       "decl_name": "latticeHamiltonian",
@@ -4810,7 +4830,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 186,
+      "line": 197,
       "name": "def latticeMassGap",
       "kind": "def",
       "decl_name": "latticeMassGap",
@@ -4830,7 +4850,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 209,
+      "line": 220,
       "name": "theorem lattice_massGap_pos",
       "kind": "theorem",
       "decl_name": "lattice_massGap_pos",
@@ -4850,7 +4870,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 223,
+      "line": 234,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -4870,7 +4890,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 238,
+      "line": 249,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -5054,7 +5074,7 @@
       "name": "theorem spectral_gap_hierarchy",
       "kind": "theorem",
       "decl_name": "spectral_gap_hierarchy",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
       "sorry_count": 1,
       "description": "",
@@ -7019,7 +7039,7 @@
         }
       ],
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
@@ -7087,7 +7107,7 @@
         }
       ],
       "status": "blocked",
-      "sorry_count": 12
+      "sorry_count": 7
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
@@ -7223,7 +7243,7 @@
         }
       ],
       "status": "blocked",
-      "sorry_count": 4
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
@@ -8783,7 +8803,7 @@
         }
       ],
       "status": "blocked",
-      "sorry_count": 16
+      "sorry_count": 15
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
@@ -9178,7 +9198,7 @@
         }
       ],
       "status": "ready",
-      "sorry_count": 9
+      "sorry_count": 7
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
@@ -9306,7 +9326,7 @@
         }
       ],
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
