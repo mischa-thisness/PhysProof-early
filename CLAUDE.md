@@ -700,7 +700,7 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T15:41:37-06:00 -->
+<!-- Last updated: 2026-03-16T15:54:44-06:00 -->
 
 ## Current Project State
 
@@ -732,9 +732,10 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       32 sessions
+       33 sessions
 
 ### Next Priority
-1. **Continue Phase 2 Geometry**: Clear `adjointAction` in AssociatedBundle.lean, `fundamentalVectorField` in Connection.lean, `horizontalLift` and `parallelTransport` (these need smooth structure).
-2. **Phase 4 Free Field**: Clear `massShellRestriction` and remaining ScalarField.lean sorrys. The `OneParticleSpace` instances (`NormedAddCommGroup`, `InnerProductSpace`, `CompleteSpace`) should inherit from Mathlib's `Lp` instances.
-3. **Fock space CCR**: The `ccr` theorem in FockSpace.lean (`[a(f)
+1. **Continue batch-clearing easy/trivial sorrys** — 21 remain, focus on the genuinely achievable ones (not the mislabeled millennium problems).
+2. **Consider reverting creation/annihilation from axiom to sorry'd def** — these should have bodies showing the actual formulas.
+3. **The Noether theorem** (`time_translation_implies_energy_conservation`) is 80% proven — only 3 regularity sorrys remain. Adding a `ContDiff ℝ 2 q` hypothesis would close the velocity sorry immediately.
+4. **The CCR** (`[a
