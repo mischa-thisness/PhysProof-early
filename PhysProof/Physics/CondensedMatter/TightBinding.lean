@@ -78,6 +78,7 @@ import PhysProof.Physics.CondensedMatter.CrystalLattice
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.LinearAlgebra.Matrix.Hermitian
+import Mathlib.Analysis.CStarAlgebra.Matrix
 
 set_option autoImplicit false
 
@@ -110,11 +111,18 @@ The chain has 2N sites with hopping pattern:
   --t1--t2--t1--t2--t1--t2--
 
 When t1 /= t2, there is a band gap of size 2|t1 - t2|. -/
-def sshModel (N : ℕ) (t1 t2 : ℝ) : TightBindingHamiltonian (2 * N) :=
-  sorry
-  -- SORRY STATUS: SSH model construction
-  -- DIFFICULTY: Easy
-  -- STRATEGY: Set hopping(2k, 2k+1) = t1, hopping(2k+1, 2k+2) = t2
+def sshModel (N : ℕ) (t1 t2 : ℝ) : TightBindingHamiltonian (2 * N) where
+  hopping := fun i j =>
+    if j.val = i.val + 1 ∨ i.val = j.val + 1 then
+      if (min i.val j.val) % 2 = 0 then (t1 : ℂ) else (t2 : ℂ)
+    else 0
+  onsite := fun _ => 0
+  hermitian := fun i j => by
+    have h1 : (i.val = j.val + 1 ∨ j.val = i.val + 1) =
+              (j.val = i.val + 1 ∨ i.val = j.val + 1) := propext Or.comm
+    have h2 : min j.val i.val = min i.val j.val := Nat.min_comm j.val i.val
+    simp only [h1, h2]
+    split_ifs <;> simp [Complex.conj_ofReal, map_zero]
 
 /-- The tight-binding Hamiltonian as a Hermitian matrix on C^N. -/
 def TightBindingHamiltonian.toMatrix {N : ℕ}
@@ -124,23 +132,22 @@ def TightBindingHamiltonian.toMatrix {N : ℕ}
 /-- The matrix of a tight-binding Hamiltonian is Hermitian. -/
 theorem TightBindingHamiltonian.matrix_isHermitian {N : ℕ}
     (H : TightBindingHamiltonian N) :
-    H.toMatrix.IsHermitian :=
-  sorry
-  -- SORRY STATUS: Hermiticity of tight-binding matrix
-  -- DIFFICULTY: Easy
-  -- STRATEGY: Unfold toMatrix, use H.hermitian and onsite being real
-  -- REFERENCE: [Ashcroft & Mermin, Solid State Physics, Ch. 10](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
+    H.toMatrix.IsHermitian := by
+  ext i j
+  simp only [Matrix.conjTranspose_apply, toMatrix, Matrix.of_apply]
+  rw [star_add, H.hermitian i j]
+  congr 1
+  by_cases hij : j = i
+  · subst hij; simp [Complex.conj_ofReal]
+  · rw [if_neg hij, if_neg (Ne.symm hij), star_zero]
 
 /-- The tight-binding Hamiltonian as a continuous linear map on C^N.
 Since the space is finite-dimensional, this is automatically bounded. -/
 def TightBindingHamiltonian.toCLM {N : ℕ}
     (H : TightBindingHamiltonian N) :
     EuclideanSpace ℂ (Fin N) →L[ℂ] EuclideanSpace ℂ (Fin N) :=
-  sorry
-  -- SORRY STATUS: Matrix to CLM conversion
-  -- DIFFICULTY: Easy
-  -- STRATEGY: Use Matrix.toLin' composed with the toMatrix
-  -- REFERENCE: [Mathlib: Matrix.toLin'](https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/ToLin.html)
+  ⟨Matrix.toEuclideanLin H.toMatrix,
+   (Matrix.toEuclideanLin H.toMatrix).continuous_of_finiteDimensional⟩
 
 /-- The tight-binding Hamiltonian as an UnboundedOperator with domain = top.
 
@@ -151,12 +158,7 @@ def TightBindingHamiltonian.toUnboundedOperator {N : ℕ}
     (H : TightBindingHamiltonian N)
     [Fact (0 < N)] :
     UnboundedOperator (EuclideanSpace ℂ (Fin N)) :=
-  sorry
-  -- SORRY STATUS: Wrap CLM as UnboundedOperator
-  -- DIFFICULTY: Easy
-  -- STRATEGY: Set domain = top, domain_dense is trivial for top,
-  --   toFun is the CLM restricted to the (trivial) submodule inclusion
-  -- REFERENCE: [Reed & Simon Vol. I, unbounded operators](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  UnboundedOperator.ofContinuousLinearMap H.toCLM
 
 /-- The wrapped UnboundedOperator is self-adjoint.
 (Self-adjointness for bounded operators with full domain

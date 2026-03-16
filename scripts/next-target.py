@@ -35,7 +35,11 @@ def score_sorry(s):
     attempts = s.get('attempts', 0)
     stuck = 5 if s.get('status') == 'stuck' else 0
     has_strategy = 2 if s.get('strategy') else 0  # bonus for having a strategy
-    return blocks * 10 - diff * 3 - attempts * 2 - stuck + has_strategy
+    # Definition/structure/instance sorrys cascade worse than theorem sorrys
+    # because downstream code depends on their *values*, not just their types
+    is_def = s.get('kind', '') in ('def', 'structure', 'class', 'instance')
+    def_bonus = 5 if is_def else 0
+    return blocks * 10 - diff * 3 - attempts * 2 - stuck + has_strategy + def_bonus
 
 def check_unblocked(sorry, all_sorrys):
     """Check if all blockers are resolved."""

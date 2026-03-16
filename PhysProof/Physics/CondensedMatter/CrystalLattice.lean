@@ -94,11 +94,7 @@ def LatticeSiteVec (d : ℕ) := Fin d → ℤ
 /-- The position of a lattice site in ℝ^d. -/
 def BravaisLattice.position {d : ℕ} (_L : BravaisLattice d)
     (_n : LatticeSiteVec d) : EuclideanSpace ℝ (Fin d) :=
-  sorry
-  -- SORRY STATUS: Lattice site position
-  -- DIFFICULTY: Easy
-  -- STRATEGY: sum_i n_i * a_i
-  -- REFERENCE: [Ashcroft & Mermin, Solid State Physics, Ch. 4](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
+  Finset.univ.sum fun i : Fin d => ((_n i : ℤ) : ℝ) • _L.basis i
 
 /-- The reciprocal lattice, defined by b_i · a_j = 2π δ_{ij}. -/
 def ReciprocalLattice (d : ℕ) (_L : BravaisLattice d) :=

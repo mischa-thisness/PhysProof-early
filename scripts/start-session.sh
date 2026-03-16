@@ -22,7 +22,9 @@ echo "+==========================================+"
 
 # 1. Scan sorrys
 echo "-> Scanning sorry's..."
-bash scripts/sorry-scan.sh 2>/dev/null || echo "  (scan had issues)"
+if ! bash scripts/sorry-scan.sh 2>.sorry-scan-errors; then
+    echo "  (scan failed — see .sorry-scan-errors)"
+fi
 
 # 2. Build
 echo "-> Building project..."
@@ -73,92 +75,94 @@ $([ "$ERRORS" -eq 0 ] && echo "✅ Project compiles" || echo "❌ $ERRORS build 
 ## Top proof targets
 $TARGETS
 
-## Codebase Audit Findings (from deep analysis 2026-03-14)
+## Batch targets (easy/trivial sorrys grouped by file)
 
-### Critical: Type-Position Sorrys (cascading risk)
+$(python3 -c "
+import json, os
+try:
+    with open('.sorry-db') as f:
+        db = json.load(f)
+    sorrys = db.get('sorrys', [])
+    easy = [s for s in sorrys
+            if s.get('status') != 'done'
+            and s.get('difficulty') in ('trivial', 'easy')]
+    if not easy:
+        print('No trivial/easy sorrys remaining.')
+    else:
+        # Group by file basename
+        by_file = {}
+        for s in easy:
+            basename = os.path.basename(s.get('file', ''))
+            by_file.setdefault(basename, []).append(s)
+        # Sort files by cluster size descending
+        clusters = sorted(by_file.items(), key=lambda x: -len(x[1]))
+        print(f'{len(easy)} easy/trivial sorrys across {len(clusters)} files:')
+        print()
+        print('| File | Line | Sorry | Difficulty |')
+        print('|------|------|-------|------------|')
+        shown = 0
+        for fname, group in clusters:
+            for s in sorted(group, key=lambda x: x.get('line', 0)):
+                if shown >= 15:
+                    break
+                decl = s.get('decl_name', s.get('name', '?'))
+                print(f'| \`{fname}\` | {s.get(\"line\",\"?\")} | {decl} | {s.get(\"difficulty\",\"?\")} |')
+                shown += 1
+            if shown >= 15:
+                remaining = len(easy) - shown
+                if remaining > 0:
+                    print(f'| ... | | +{remaining} more | |')
+                break
+except Exception as e:
+    print(f'(batch target generation failed: {e})')
+" 2>/dev/null || echo "(sorry-db not available — run make scan)")
 
-These sorrys are in TYPE positions and will cause downstream failures when definitions are actually used:
+## Codebase Audit (dynamic)
 
-| Location | Impact |
-|----------|--------|
-| \`WightmanAxioms.lean:83\` — \`opaque PoincareCover : Type := sorry\` | **Blocks ALL Wightman axiom verification** — W2 covariance can't compile |
-| \`CompactSimple.lean:117,131\` — \`opaque G₂/E₈ : Type := sorry\` | Blocks exceptional group theory |
-| \`ScalarField.lean:87-98\` — Instance sorrys via \`by sorry\` | Cascades to FockSpace → YangMillsMassGap |
-| \`SpectralMeasure.lean:140-163\` — \`sorry\` in domain carrier set | Makes integralUnbounded fragile |
+$(python3 -c "
+import json, os
+try:
+    with open('.sorry-db') as f:
+        db = json.load(f)
+    sorrys = db.get('sorrys', [])
+    open_s = [s for s in sorrys if s.get('status') != 'done']
+    done_s = [s for s in sorrys if s.get('status') == 'done']
 
-### Critical: Missing Definition — \`GaugeField\`
+    # Definition sorrys (cascade risk)
+    def_sorrys = [s for s in open_s if s.get('kind') in ('def', 'structure', 'class', 'instance')]
+    thm_sorrys = [s for s in open_s if s.get('kind') in ('theorem', 'lemma')]
 
-\`MassGapFromOS.lean:70\` references \`GaugeField\` which is **never defined anywhere** in the codebase. Would be a compile error without sorry.
+    # Group by difficulty
+    by_diff = {}
+    for s in open_s:
+        d = s.get('difficulty', 'unknown')
+        by_diff[d] = by_diff.get(d, 0) + 1
 
-### Critical: Poincare Group Bottleneck
+    # Top files by sorry count
+    by_file = {}
+    for s in open_s:
+        f = os.path.basename(s.get('file', ''))
+        by_file[f] = by_file.get(f, 0) + s.get('sorry_count', 1)
+    top_files = sorted(by_file.items(), key=lambda x: -x[1])[:8]
 
-\`WightmanAxioms.lean:72-83\` defines \`PoincareGroup\` but:
-- No \`Group\` instance (no multiplication law)
-- Uses direct product instead of semidirect product \`ℝ⁴ ⋊ SO⁺(1,3)\`
-- \`PoincareCover\` is \`opaque ... := sorry\`
-- **Everything downstream of Wightman axioms is blocked by this**
-
-### Architecture: Completion by Module
-
-| Module | Completion | Sorrys | Risk | Next Step |
-|--------|-----------|--------|------|-----------|
-| Basic.lean | 95% | 1 | Low | Done |
-| Adjoint.lean | 95% | 3 | Low | hellinger_toeplitz, le_adjoint_adjoint |
-| Spectrum.lean | 95% | 4 | Low | resolventSet_isOpen (1 remain) |
-| SpectralMeasure.lean | 50% | 7 | Med | integralUnbounded definition |
-| SpectralTheorem.lean | 5% | 2 | HIGH | Entire proof needed |
-| StonesTheorem.lean | 50% | 8 | Med | Unitary group construction |
-| Semigroup.lean | 50% | 8 | Med | generator inner sorrys |
-| WightmanAxioms.lean | 40% | 4 | HIGH | PoincareCover structure |
-| YangMillsMassGap.lean | 5% | 7 | HIGH | Depends on everything |
-| MassGapFromOS.lean | 10% | 15 | CRIT | Missing GaugeField |
-| MassGapFromLattice.lean | 20% | 12 | CRIT | Transfer matrix, continuum limit |
-| ScalarField.lean | 30% | 18 | HIGH | Instances, mass shell measure |
-| FockSpace.lean | 20% | 19 | HIGH | Creation/annihilation operators |
-| CompactSimple.lean | 10% | 28 | CRIT | Exceptional groups (G₂, E₈) |
-| Representations.lean | 15% | 21 | HIGH | Adjoint rep, gluon rep |
-
-### Critical Path: Minimum sorrys to resolve for YangMillsMassGap
-
-\`\`\`
-YangMillsMassGap.lean (7 sorrys)
-+-- WightmanAxioms.lean (4) <-- BLOCKED by PoincareCover opaque
-|   +-- needs: Poincare semidirect product + Group instance
-+-- ScalarField.lean (18) <-- BLOCKED by instance sorrys
-|   +-- FockSpace.lean (19) <-- creation/annihilation operators
-+-- YangMillsClassical.lean (4) <-- yangMillsAction incomplete
-+-- CompactSimple.lean (28) <-- exceptional group classification
-\`\`\`
-
-~80-100 sorrys on critical path to a meaningful theorem statement.
-
-### Dead Code
-
-- \`raiseIndex\`/\`lowerIndex\` in \`Convention.lean:83-86\` — never referenced
-- \`legendreTransform\` in \`Hamiltonian.lean:39\` — defined but unused
-- \`canonicalSymplecticForm\` in \`Hamiltonian.lean:118\` — dead code
-
-### Unnecessary \`noncomputable\`
-
-\`minkowskiMetric\`, \`lorentzInner\`, \`leviCivita4\` in \`Convention.lean\` — these are computable matrix/Fin operations.
-
-### Tooling Bugs to Fix
-
-1. **sorry-scan.sh** silently succeeds even if Python crashes — add exit code check
-2. **This script** scans BEFORE building — should build first, then scan
-3. **lean-oracle.sh:19** prints "COMPILES" even on build failures (\`|| true\` swallows errors)
-4. **push-dashboard.sh** silently skips sync on missing .env
-5. **end-session.sh:73** doesn't check dashboard sync exit code
-6. **dashboard/src/index.js:81,108,138** — no JSON parse error handling, Worker crashes on malformed input
-7. **SYNC_KEY in .env** — plaintext in repo, should be 1Password-only
-
-### Data Inconsistencies
-
-| What | Says | Actually |
-|------|------|----------|
-| README line count | 7,157 | 8,849 |
-| .planning/STATE.md | Phase 1 "Executing 66%" | Planning files deleted from git |
-| lessons-learned.md | Empty template | Real lessons in .session-briefing.md |
+    print('### Sorry breakdown')
+    print()
+    print('| Difficulty | Count |')
+    print('|-----------|-------|')
+    for d in ['trivial', 'easy', 'medium', 'hard', 'very-hard', 'unknown']:
+        if d in by_diff:
+            print(f'| {d} | {by_diff[d]} |')
+    print()
+    print(f'Definition/instance sorrys (cascade risk): {len(def_sorrys)}')
+    print(f'Theorem/lemma sorrys: {len(thm_sorrys)}')
+    print()
+    print('### Top files by open sorry tokens')
+    print()
+    for f, c in top_files:
+        print(f'- \`{f}\`: {c} tokens')
+except Exception as e:
+    print(f'(audit generation failed: {e})')
+" 2>/dev/null || echo "(sorry-db not available — run make scan)")
 
 ## Previous session
 $PREV_JOURNAL

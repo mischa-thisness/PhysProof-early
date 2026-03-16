@@ -140,13 +140,13 @@ structure Plaquette (d : ℕ) (L : ℕ) where
     around a plaquette U_p = U_{x,μ} U_{x+μ̂,ν} U_{x+ν̂,μ}⁻¹ U_{x,ν}⁻¹. -/
 def plaquetteVariable {L : ℕ}
     (config : GaugeConfig d L G)
-    (p : Plaquette d L) : G := by
-  sorry
-  -- SORRY STATUS: Product of 4 link variables around plaquette
-  -- DIFFICULTY: easy
-  -- STRATEGY: Direct product of link variables in the correct order:
-  --   U_p = U_{x,mu} * U_{x+mu,nu} * U_{x+nu,mu}^{-1} * U_{x,nu}^{-1}
-  -- REFERENCE: Wilson, Phys. Rev. D 10, 2445 (1974)
+    (p : Plaquette d L) : G :=
+  let shift (s : Fin L → Fin d → ℤ) (dir : Fin d) : Fin L → Fin d → ℤ :=
+    fun l dim => s l dim + if dim = dir then 1 else 0
+  config ⟨p.site, p.dir1⟩ *
+    config ⟨shift p.site p.dir1, p.dir2⟩ *
+    (config ⟨shift p.site p.dir2, p.dir1⟩)⁻¹ *
+    (config ⟨p.site, p.dir2⟩)⁻¹
 
 /-- The Wilson action for a lattice gauge theory with gauge group G.
 
@@ -178,14 +178,14 @@ theorem wilsonAction_gauge_invariant {L : ℕ}
     (β : ℝ) (tr : G → ℂ) (dimRep : ℕ)
     (config config' : GaugeConfig d L G) (g : GaugeTransformLattice d L G)
     (hconfig' : ∀ ℓ : LatticeLinkVar d L,
-      config' ℓ = g ℓ.site * config ℓ * (g (sorry : Fin L → Fin d → ℤ))⁻¹) :
+      config' ℓ = g ℓ.site * config ℓ *
+        (g (fun l dim => ℓ.site l dim + if dim = ℓ.direction then 1 else 0))⁻¹) :
     wilsonAction d G β tr dimRep config' = wilsonAction d G β tr dimRep config := by
   sorry
-  -- SORRY STATUS: Gauge invariance of Wilson action
-  -- DIFFICULTY: easy
+  -- SORRY STATUS: Gauge invariance of Wilson action (body blocked by wilsonAction sorry)
+  -- DIFFICULTY: easy (once wilsonAction is filled)
   -- STRATEGY: Plaquette variable U_p transforms as g(x) U_p g(x)^{-1},
   --   so Tr(U_p) is invariant by cyclic property of trace.
-  -- REFERENCE: Creutz, Quarks, Gluons and Lattices, Ch. 6
 
 /-- The Wilson loop: trace of the path-ordered product of link
     variables around a closed loop C on the lattice.
@@ -196,13 +196,8 @@ theorem wilsonAction_gauge_invariant {L : ℕ}
 def wilsonLoop {L : ℕ}
     (tr : G → ℂ)
     (config : GaugeConfig d L G)
-    (loop : List (LatticeLinkVar d L)) : ℂ := by
-  sorry
-  -- SORRY STATUS: Wilson loop observable
-  -- DIFFICULTY: easy
-  -- STRATEGY: Product of link variables along the loop, then trace:
-  --   W(C) = Tr(product_{l in loop} config(l))
-  -- REFERENCE: Wilson, Phys. Rev. D 10, 2445 (1974)
+    (loop : List (LatticeLinkVar d L)) : ℂ :=
+  tr (loop.foldl (fun acc l => acc * config l) 1)
 
 /-- The lattice mass gap: spectral gap of the transfer matrix.
     The mass gap on a lattice of spacing a is defined as

@@ -68,7 +68,14 @@ echo "-> [4/7] Committing..."
 git add PhysProof/ CLAUDE.md .sorry-db JOURNAL/ scripts/ dashboard/ dashboard-v2/ \
     Makefile lakefile.toml lean-toolchain PhysProof.lean README.md \
     .claude/sessions/ docs/ .devlog/ 2>/dev/null || true
-git commit -m "$MSG" 2>/dev/null && echo "  Committed" || echo "  (nothing to commit)"
+COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && echo "  Committed" || {
+    if echo "$COMMIT_OUTPUT" | grep -q "nothing to commit"; then
+        echo "  (nothing to commit)"
+    else
+        echo "  Commit failed:"
+        echo "$COMMIT_OUTPUT" | sed 's/^/    /'
+    fi
+}
 
 echo "-> [4b/7] Pushing to Forgejo..."
 if git push origin main 2>&1; then

@@ -112,10 +112,7 @@ all k-points of the gap between the top of band n and the bottom
 of band n+1. -/
 def hasIndirectBandGap {d : ℕ} {L : BravaisLattice d}
     (bs : BandStructure d L) (n : ℕ) (Δ : ℝ) : Prop :=
-  sorry
-  -- SORRY STATUS: Indirect band gap definition
-  -- DIFFICULTY: easy
-  -- STRATEGY: Δ > 0 ∧ inf_k E_{n+1}(k) - sup_k E_n(k) ≥ Δ
-  -- REFERENCE: [Asbóth et al., A Short Course on Topological Insulators](https://link.springer.com/book/10.1007/978-3-319-25607-8); Ashcroft & Mermin, Solid State Physics, Ch. 8
+  0 < Δ ∧ ∀ (k₁ k₂ : EuclideanSpace ℝ (Fin d)),
+    bs.energy (n + 1) k₁ - bs.energy n k₂ ≥ Δ
 
 end PhysProof
