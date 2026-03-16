@@ -1,10 +1,10 @@
 {
-  "generated": "2026-03-16T15:54:41.948575",
+  "generated": "2026-03-16T16:01:47.160883",
   "stats": {
-    "total": 154,
-    "total_sorry_tokens": 220,
-    "done": 104,
-    "ready": 154,
+    "total": 162,
+    "total_sorry_tokens": 230,
+    "done": 96,
+    "ready": 162,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -16,10 +16,10 @@
         "done_tokens": 1
       },
       "1": {
-        "open": 25,
-        "done": 33,
-        "open_tokens": 26,
-        "done_tokens": 59
+        "open": 30,
+        "done": 28,
+        "open_tokens": 31,
+        "done_tokens": 47
       },
       "2": {
         "open": 45,
@@ -28,10 +28,10 @@
         "done_tokens": 56
       },
       "3": {
-        "open": 41,
-        "done": 30,
-        "open_tokens": 56,
-        "done_tokens": 36
+        "open": 44,
+        "done": 27,
+        "open_tokens": 61,
+        "done_tokens": 33
       },
       "4": {
         "open": 27,
@@ -454,7 +454,7 @@
       "name": "def wightmanFunction",
       "kind": "def",
       "decl_name": "wightmanFunction",
-      "status": "done",
+      "status": "open",
       "difficulty": "medium",
       "sorry_count": 1,
       "description": "The n-point Wightman function: W_n(f\u2081,...,f\u2099) = \u27e8\u03a9, \u03c6(f\u2081)...\u03c6(f\u2099)\u03a9\u27e9. Requires the vacuum vector to be in the common domain.",
@@ -464,17 +464,17 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": "",
+      "last_attempt": null,
       "last_attempt_notes": "",
       "tags": []
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 122,
+      "line": 120,
       "name": "def adjoint",
       "kind": "def",
       "decl_name": "adjoint",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
       "description": "The adjoint of an OVD: \u03c6*(f) is defined by \u27e8x, \u03c6*(f)y\u27e9 = \u27e8\u03c6(f\u0304)x, y\u27e9 where f\u0304 is the complex conjugate of f.",
@@ -484,7 +484,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": "",
+      "last_attempt": null,
       "last_attempt_notes": "",
       "tags": []
     },
@@ -850,13 +850,13 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 149,
+      "line": 151,
       "name": "def boundedTransform",
       "kind": "def",
       "decl_name": "boundedTransform",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
-      "sorry_count": 3,
+      "sorry_count": 1,
       "description": "The bounded transform: for self-adjoint T, the operator B = T(I + T\u00b2)^{-1/2} is a bounded self-adjoint operator with \u2016B\u2016 \u2264 1.  This is the key tool for reducing the unbounded spectral theorem to the b",
       "strategy": "(I + T\u00b2) is positive self-adjoint, so (I + T\u00b2)^{-1/2}",
       "reference": "[Schm\u00fcdgen, Unbounded Self-adjoint Operators, Prop. 10.3](https://scholar.google.com/scholar?q=Schm%C3%BCdgen%2C%20Unbounded%20Self-adjoint%20Operators%2C%20Prop.%2010.3)",
@@ -1030,14 +1030,14 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 159,
+      "line": 156,
       "name": "def integralBounded",
       "kind": "def",
       "decl_name": "integralBounded",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "Integration of a bounded measurable function with respect to a PVM, yielding a bounded linear operator: \u222b f dE.  For a bounded measurable f : \u211d \u2192 \u2102, the integral \u222b f dE is defined as the unique bounde",
+      "description": "The scalar-valued measure \u03bc_{x,y}(S) = \u27e8x, E(S) y\u27e9 associated to vectors x, y \u2208 H. When x = y, this is a positive measure giving the probability distribution of measurement outcomes.",
       "strategy": " Approximate f by simple functions, use the PVM to define",
       "reference": "[Reed & Simon Vol I, Theorem VII.2](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
       "estimated_lines": 0,
@@ -1050,14 +1050,14 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 173,
+      "line": 169,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
-      "sorry_count": 6,
-      "description": "Integration of an unbounded measurable function with respect to a PVM, yielding an unbounded operator: \u222b f dE.  The domain of \u222b f dE is {x \u2208 H | \u222b |f|\u00b2 d\u03bc_{x,x} < \u221e}.",
+      "sorry_count": 1,
+      "description": "Integration of an unbounded measurable function with respect to a PVM, yielding an unbounded operator: \u222b f dE.  Domain: D(\u222b f dE) = {x \u2208 H | \u222b |f(\u03bb)|\u00b2 d\u27e8x, E(\u03bb)x\u27e9 < \u221e}.",
       "strategy": " Use monotone convergence for the scalar measures to show",
       "reference": "[Reed & Simon, Methods of Modern Mathematical Physics Vol. I: Functional Analysis](https://scholar.google.com/scholar?q=Reed%20%26%20Simon%2C%20Methods%20of%20Modern%20Mathematical%20Physics%20Vol.%20I%3A%20Functional%20Analysis)",
       "estimated_lines": 0,
@@ -3370,21 +3370,21 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 231,
+      "line": 235,
       "name": "def wightmanFunction",
       "kind": "def",
       "decl_name": "wightmanFunction",
-      "status": "done",
+      "status": "open",
       "difficulty": "unknown",
       "sorry_count": 1,
-      "description": "The Wightman n-point function (vacuum expectation value): W(x1, ..., xn) = <Omega, phi(x1) ... phi(xn) Omega>.",
+      "description": "The Wightman n-point function (vacuum expectation value): W_n(x\u2081, ..., x\u2099) = \u27e8\u03a9, \u03c6_{\u03b1\u2081}(x\u2081) \u00b7\u00b7\u00b7 \u03c6_{\u03b1\u2099}(x\u2099) \u03a9\u27e9.  These distributions encode all physical information of the QFT (Wightman reconstruction ",
       "strategy": "Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS construction for state representations or OS reconstruction for Euclidean fields.",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": "",
+      "last_attempt": null,
       "last_attempt_notes": "",
       "tags": []
     },
@@ -4070,7 +4070,47 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 162,
+      "line": 140,
+      "name": "def creation",
+      "kind": "def",
+      "decl_name": "creation",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 2,
+      "description": "Creation operator a\u2020(f) on F\u208a(h) for f \u2208 h.  (a\u2020(f)\u03c8)_n = \u221a(n+1) \u00b7 S_n(f \u2297 \u03c8_{n-1}) where S_n is the symmetrization projection onto the n-particle sector.",
+      "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
+      "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-03-16T13:09:49.954949",
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 151,
+      "name": "def annihilation",
+      "kind": "def",
+      "decl_name": "annihilation",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 2,
+      "description": "Annihilation operator a(f) on F\u208a(h) for f \u2208 h.  (a(f)\u03c8)_n = \u221a(n+1) \u00b7 \u27e8f, \u03c8_{n+1}(\u00b7, ...)\u27e9 (contraction with f in the first slot of the (n+1)-particle sector).",
+      "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
+      "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-03-16T13:09:53.694654",
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 168,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -4090,47 +4130,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 215,
-      "name": "def creation",
-      "kind": "def",
-      "decl_name": "creation",
-      "status": "done",
-      "difficulty": "trivial",
-      "sorry_count": 1,
-      "description": "Fermionic creation operator c^dag(f).",
-      "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
-      "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-03-16T13:09:49.954949",
-      "last_attempt_notes": "",
-      "tags": []
-    },
-    {
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 225,
-      "name": "def annihilation",
-      "kind": "def",
-      "decl_name": "annihilation",
-      "status": "done",
-      "difficulty": "trivial",
-      "sorry_count": 1,
-      "description": "Fermionic annihilation operator c(f).",
-      "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
-      "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-03-16T13:09:53.694654",
-      "last_attempt_notes": "",
-      "tags": []
-    },
-    {
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 235,
+      "line": 241,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -4150,7 +4150,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 247,
+      "line": 253,
       "name": "theorem pauli_exclusion",
       "kind": "theorem",
       "decl_name": "pauli_exclusion",
@@ -5473,8 +5473,8 @@
           "type": "book"
         }
       ],
-      "status": "done",
-      "sorry_count": 0
+      "status": "blocked",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/Distribution/SchwartzSpace.lean",
@@ -5809,7 +5809,7 @@
           "type": "book"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 2
     },
     {
@@ -5878,8 +5878,8 @@
           "type": "book"
         }
       ],
-      "status": "ready",
-      "sorry_count": 2
+      "status": "blocked",
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
@@ -6142,8 +6142,8 @@
           "type": "source"
         }
       ],
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -6207,7 +6207,7 @@
           "type": "source"
         }
       ],
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 1
     },
     {
@@ -8307,8 +8307,8 @@
           "type": "mathlib"
         }
       ],
-      "status": "done",
-      "sorry_count": 0
+      "status": "blocked",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -8365,8 +8365,8 @@
           "type": "mathlib"
         }
       ],
-      "status": "done",
-      "sorry_count": 0
+      "status": "blocked",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
@@ -8736,7 +8736,7 @@
         }
       ],
       "status": "ready",
-      "sorry_count": 13
+      "sorry_count": 17
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",

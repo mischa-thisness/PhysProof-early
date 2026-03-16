@@ -107,13 +107,23 @@ variable {n : ℕ} {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] 
 
 /-- The n-point Wightman function: W_n(f₁,...,fₙ) = ⟨Ω, φ(f₁)...φ(fₙ)Ω⟩.
     Requires the vacuum vector to be in the common domain. -/
-axiom wightmanFunction (φ : OperatorValuedDistribution n H)
-    (Ω : φ.commonDomain) (fs : List (SchwartzSpace n)) : ℂ
+noncomputable def wightmanFunction (φ : OperatorValuedDistribution n H)
+    (Ω : φ.commonDomain) (fs : List (SchwartzSpace n)) : ℂ :=
+  sorry
+  -- SORRY STATUS: Iterated application of field operators to vacuum
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Fold over fs: W(f₁,...,fₙ) = ⟨Ω, φ(f₁)(φ(f₂)(...(φ(fₙ)Ω)))⟩
+  -- REFERENCE: Streater & Wightman, PCT, Ch. 3
 
 /-- The adjoint of an OVD: φ*(f) is defined by ⟨x, φ*(f)y⟩ = ⟨φ(f̄)x, y⟩
     where f̄ is the complex conjugate of f. -/
-axiom adjoint (φ : OperatorValuedDistribution n H) :
-    OperatorValuedDistribution n H
+noncomputable def adjoint (φ : OperatorValuedDistribution n H) :
+    OperatorValuedDistribution n H :=
+  sorry
+  -- SORRY STATUS: OVD adjoint via sesquilinear duality
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Define fieldMap of φ* via Riesz representation on each test function
+  -- REFERENCE: Streater & Wightman, PCT, Ch. 3
 
 /-- Hermiticity: φ = φ* (real scalar field). -/
 def IsHermitian (φ : OperatorValuedDistribution n H) : Prop :=

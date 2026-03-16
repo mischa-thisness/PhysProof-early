@@ -700,7 +700,7 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T15:54:44-06:00 -->
+<!-- Last updated: 2026-03-16T16:01:49-06:00 -->
 
 ## Current Project State
 
@@ -712,9 +712,9 @@ warning: PhysProof/Targets/MassGapFromOS.lean:219:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 154
-- Done: 104
-- Ready: 154
+- Open: 162
+- Done: 96
+- Ready: 162
 - Blocked: 0
 - Stuck: 0
 
@@ -732,10 +732,10 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       33 sessions
+       34 sessions
 
 ### Next Priority
-1. **Continue batch-clearing easy/trivial sorrys** — 21 remain, focus on the genuinely achievable ones (not the mislabeled millennium problems).
-2. **Consider reverting creation/annihilation from axiom to sorry'd def** — these should have bodies showing the actual formulas.
-3. **The Noether theorem** (`time_translation_implies_energy_conservation`) is 80% proven — only 3 regularity sorrys remain. Adding a `ContDiff ℝ 2 q` hypothesis would close the velocity sorry immediately.
-4. **The CCR** (`[a
+1. **Continue batch-clearing easy/trivial sorrys** from the 21 remaining easy targets.
+2. **The CCR theorem** (`[a, a†] = 1`) in HarmonicOscillator.lean is now properly set up with sorry'd `creationOp`/`annihilationOp` definitions — it should be provable by expanding definitions and applying Leibniz rule.
+3. **Noether's theorem** is 80% proved — 3 regularity sorrys remain.
+4. **Consider adding "axiomatized" category to sorry-db** to properly track the 5 theorem axioms separately from proven resu

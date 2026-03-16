@@ -148,7 +148,13 @@ theorem bounded_spectral_theorem (T : BoundedSelfAdjoint H) :
     to the bounded case. We state this as an axiom to bridge the gap
     until Mathlib's Continuous Functional Calculus properly supports
     unbounded domains and positive-definite operator ordering. -/
-axiom boundedTransform (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
-    BoundedSelfAdjoint H
+noncomputable def boundedTransform (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) : BoundedSelfAdjoint H :=
+  sorry
+  -- SORRY STATUS: B = T(I + T²)^{-1/2}, the bounded transform
+  -- DIFFICULTY: Hard (requires CFC or explicit spectral construction)
+  -- STRATEGY: Use spectral theorem to define via functional calculus:
+  --   B = f(T) where f(λ) = λ(1 + λ²)^{-1/2}
+  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
 
 end PhysProof

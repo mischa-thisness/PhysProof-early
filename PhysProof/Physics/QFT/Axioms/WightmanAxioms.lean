@@ -228,11 +228,20 @@ noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*}
 -- ============================================================
 
 /-- The Wightman n-point function (vacuum expectation value):
-    W(x1, ..., xn) = <Omega, phi(x1) ... phi(xn) Omega>. -/
-axiom wightmanFunction {FI : Type*}
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    W_n(x₁, ..., xₙ) = ⟨Ω, φ_{α₁}(x₁) ··· φ_{αₙ}(xₙ) Ω⟩.
+
+    These distributions encode all physical information of the QFT
+    (Wightman reconstruction theorem). -/
+noncomputable def wightmanFunction {FI : Type*}
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H]
     (qft : WightmanTheory FI H)
     (n : ℕ) (_alpha : Fin n → FI) :
-    (Fin n → MinkowskiSpace) → ℂ
+    (Fin n → MinkowskiSpace) → ℂ :=
+  sorry
+  -- SORRY STATUS: Wightman n-point function
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Apply field operators to vacuum and take inner product
+  -- REFERENCE: Streater & Wightman, PCT, Ch. 3
 
 end PhysProof

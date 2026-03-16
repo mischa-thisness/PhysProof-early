@@ -133,20 +133,26 @@ theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
 -- Creation and annihilation operators
 -- ============================================================
 
-/-- Creation operator a^dag(f) on F_+(h) for f in h. -/
-axiom creation (f : h) : BoseFockSpace h → BoseFockSpace h
+/-- Creation operator a†(f) on F₊(h) for f ∈ h.
+
+    (a†(f)ψ)_n = √(n+1) · S_n(f ⊗ ψ_{n-1})
+    where S_n is the symmetrization projection onto the n-particle sector. -/
+noncomputable def creation (f : h) : BoseFockSpace h → BoseFockSpace h :=
+  sorry
   -- SORRY STATUS: Creation operator on bosonic Fock space
   -- DIFFICULTY: trivial (once Fock space is concrete)
   -- STRATEGY: (a^dag(f) psi)_n = sqrt(n+1) * S_n(f tensor psi_{n-1})
-  --   where S_n is the symmetrization projection
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
-/-- Annihilation operator a(f) on F_+(h) for f in h. -/
-axiom annihilation (f : h) : BoseFockSpace h → BoseFockSpace h
+/-- Annihilation operator a(f) on F₊(h) for f ∈ h.
+
+    (a(f)ψ)_n = √(n+1) · ⟨f, ψ_{n+1}(·, ...)⟩
+    (contraction with f in the first slot of the (n+1)-particle sector). -/
+noncomputable def annihilation (f : h) : BoseFockSpace h → BoseFockSpace h :=
+  sorry
   -- SORRY STATUS: Annihilation operator on bosonic Fock space
   -- DIFFICULTY: trivial (once Fock space is concrete)
   -- STRATEGY: (a(f) psi)_n = sqrt(n+1) * <f, psi_{n+1}(., ...)>
-  --   (contraction with f in first slot)
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- The creation operator is the adjoint of the annihilation operator:

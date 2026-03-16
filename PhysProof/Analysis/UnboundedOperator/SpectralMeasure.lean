@@ -150,14 +150,29 @@ def scalarMeasure (E : ProjectionValuedMeasure H) (x y : H) : Set ℝ → ℂ :=
   fun S => @inner ℂ H _ x ((E.proj S).toClm y)
 
 /-- Integration of a bounded measurable function with respect to a PVM,
-    yielding a bounded linear operator: ∫ f dE. -/
-axiom integralBounded (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) : H →L[ℂ] H
+    yielding a bounded linear operator: ∫ f dE.
+
+    For x, y ∈ H: ⟨x, (∫ f dE) y⟩ = ∫ f(λ) d⟨x, E(λ)y⟩. -/
+noncomputable def integralBounded (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
+    H →L[ℂ] H :=
+  sorry
+  -- SORRY STATUS: PVM integration for bounded functions
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Define via Bochner integral of f w.r.t. scalar measures μ_{x,y}
+  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
 
 /-- Integration of an unbounded measurable function with respect to a PVM,
-    yielding an unbounded operator: ∫ f dE. -/
-axiom integralUnbounded (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) :
-    UnboundedOperator H
+    yielding an unbounded operator: ∫ f dE.
+
+    Domain: D(∫ f dE) = {x ∈ H | ∫ |f(λ)|² d⟨x, E(λ)x⟩ < ∞}. -/
+noncomputable def integralUnbounded (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) : UnboundedOperator H :=
+  sorry
+  -- SORRY STATUS: PVM integration for unbounded functions
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Domain is {x | ∫ |f|² dμ_{x,x} < ∞}, operator via polarization
+  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.5
 
 end ProjectionValuedMeasure
 
