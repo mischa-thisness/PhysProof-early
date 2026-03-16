@@ -398,7 +398,9 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .detail-content { padding: 16px; }
 .detail-section { margin-bottom: 12px; }
 .detail-section-title { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; padding-bottom: 3px; border-bottom: 1px solid #1a1a1a; }
-.detail-section-body { font-size: 11px; color: #999; line-height: 1.55; }
+.detail-section-body { font-size: 11px; color: #999; line-height: 1.55; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+.detail-prose { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+.code-block { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace; }
 .detail-link { display: flex; align-items: center; gap: 6px; font-size: 10px; margin-bottom: 3px; }
 .detail-link a { color: var(--amber); text-decoration: none; line-height: 1.4; }
 .detail-link a:hover { text-decoration: underline; }
@@ -896,43 +898,57 @@ var DIFF_STARS = {
 // ============================================================
 
 function renderMd(src) {
-  var lines = (src||"").split("\\n"), out = [], inCode = false, inList = false, listTag = "";
+  var lines = (src||"").split("\\n"), out = [], inCode = false, inList = false, listTag = "", paraLines = [];
+  function flushPara() {
+    if (paraLines.length > 0) {
+      out.push('<p style="margin:6px 0;color:#bbb;line-height:1.6">' + inlineMd(paraLines.join(" ")) + "</p>");
+      paraLines = [];
+    }
+  }
   for (var i = 0; i < lines.length; i++) {
     var L = lines[i];
     if (L.match(/^\`\`\`/)) {
+      flushPara();
       if (inCode) { out.push("</code></pre>"); inCode = false; }
-      else { if (inList) { out.push("</" + listTag + ">"); inList = false; } out.push('<pre style="background:#1a1a1a;border:1px solid #333;border-radius:4px;padding:8px;overflow-x:auto;font-size:11px;line-height:1.5;margin:6px 0"><code>'); inCode = true; }
+      else { if (inList) { out.push("</" + listTag + ">"); inList = false; } out.push('<pre style="background:#1a1a1a;border:1px solid #333;border-radius:4px;padding:8px;overflow-x:auto;font-size:11px;line-height:1.5;margin:6px 0" class="code-block"><code>'); inCode = true; }
       continue;
     }
     if (inCode) { out.push(esc(L) + "\\n"); continue; }
-    if (!L.trim()) { if (inList) { out.push("</" + listTag + ">"); inList = false; } out.push("<br>"); continue; }
+    if (!L.trim()) { flushPara(); if (inList) { out.push("</" + listTag + ">"); inList = false; } continue; }
     var hm = L.match(/^(#{1,6})\\s+(.*)/);
     if (hm) {
+      flushPara();
       if (inList) { out.push("</" + listTag + ">"); inList = false; }
-      var hl = hm[1].length, sz = [22,18,15,13,12,11][hl-1];
-      out.push('<div style="font-size:'+sz+'px;font-weight:700;color:#eee;margin:12px 0 6px">' + inlineMd(hm[2]) + "</div>");
+      var hl = hm[1].length, sz = [16,14,13,12,11,11][hl-1];
+      var mt = hl <= 2 ? 14 : 10;
+      out.push('<div style="font-size:'+sz+'px;font-weight:600;color:#eee;margin:'+mt+'px 0 4px">' + inlineMd(hm[2]) + "</div>");
       continue;
     }
     if (L.match(/^\\s*[-*+]\\s/)) {
+      flushPara();
       if (!inList || listTag !== "ul") { if (inList) out.push("</" + listTag + ">"); out.push('<ul style="margin:4px 0 4px 16px;color:#bbb">'); inList = true; listTag = "ul"; }
       out.push("<li>" + inlineMd(L.replace(/^\\s*[-*+]\\s+/, "")) + "</li>");
       continue;
     }
     var olm = L.match(/^\\s*\\d+[.)]\\s/);
     if (olm) {
+      flushPara();
       if (!inList || listTag !== "ol") { if (inList) out.push("</" + listTag + ">"); out.push('<ol style="margin:4px 0 4px 16px;color:#bbb">'); inList = true; listTag = "ol"; }
       out.push("<li>" + inlineMd(L.replace(/^\\s*\\d+[.)]\\s+/, "")) + "</li>");
       continue;
     }
     if (L.match(/^>/)) {
+      flushPara();
       if (inList) { out.push("</" + listTag + ">"); inList = false; }
       out.push('<div style="border-left:3px solid #333;padding-left:10px;color:#999;margin:4px 0">' + inlineMd(L.replace(/^>+\\s?/, "")) + "</div>");
       continue;
     }
-    if (L.match(/^[-*_]{3,}\\s*$/)) { if (inList) { out.push("</" + listTag + ">"); inList = false; } out.push('<hr style="border:none;border-top:1px solid #333;margin:8px 0">'); continue; }
-    if (inList) { out.push("</" + listTag + ">"); inList = false; }
-    out.push('<div style="margin:4px 0;color:#bbb;line-height:1.6">' + inlineMd(L) + "</div>");
+    if (L.match(/^[-*_]{3,}\\s*$/)) { flushPara(); if (inList) { out.push("</" + listTag + ">"); inList = false; } out.push('<hr style="border:none;border-top:1px solid #333;margin:8px 0">'); continue; }
+    if (inList) { flushPara(); out.push("</" + listTag + ">"); inList = false; }
+    // Accumulate consecutive text lines into a paragraph
+    paraLines.push(L);
   }
+  flushPara();
   if (inCode) out.push("</code></pre>");
   if (inList) out.push("</" + listTag + ">");
   return out.join("");
@@ -1796,39 +1812,37 @@ function renderDetail() {
   html += '</div>';
 
 
-  // Unified body (from merged @dashboard block)
+  // Description card — always shown
+  if (nref && nref.desc) {
+    html += '<div class="detail-prose" style="margin-bottom:12px;padding:8px 10px;border-radius:4px;background:#1a1a1a;border:1px solid #2a2a2a">';
+    html += '<div style="font-size:11px;color:#ccc;line-height:1.55">'+renderInline(nref.desc)+'</div>';
+    html += '</div>';
+  }
+
+  // Why this matters
+  if (nref && nref.relevance) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title" style="color:var(--amber)">Why this matters</div>';
+    html += '<div class="detail-section-body">'+renderInline(nref.relevance)+'</div>';
+    html += '</div>';
+  }
+
+  // Why <difficulty>
+  if (nref && nref.diffRationale) {
+    var diffColors = { millennium:"#993556", "very-hard":"#E24B4A", hard:"#BA7517", medium:"#5b9bd5", easy:"#1D9E75" };
+    var dc = diffColors[n.difficulty] || "#999";
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title" style="color:'+dc+'">Why '+esc(n.difficulty)+'</div>';
+    html += '<div class="detail-section-body">'+renderInline(nref.diffRationale)+'</div>';
+    html += '</div>';
+  }
+
+  // Body — full markdown documentation from @dashboard block
   if (nref && nref.body) {
     html += '<div class="detail-section" style="margin-bottom:12px">';
-    html += '<div style="font-size:11px;line-height:1.6">'+renderMd(nref.body)+'</div>';
+    html += '<div class="detail-section-title" style="color:#888">Documentation</div>';
+    html += '<div class="detail-prose" style="font-size:11px;line-height:1.6">'+renderMd(nref.body)+'</div>';
     html += '</div>';
-    // Compact source reference
-    if (nref.ref && nref.url) {
-      html += '<div style="font-size:9px;margin-bottom:8px"><span style="color:#777">Source: </span>';
-      html += '<a href="'+nref.url+'" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:none">'+esc(nref.ref)+'</a></div>';
-    }
-  } else if (nref) {
-    // Fallback for nodes without body: show desc + relevance + diffRationale
-    html += '<div style="margin-bottom:12px;padding:8px;border-radius:4px;background:#1a1a1a;border:1px solid #2a2a2a">';
-    html += '<div style="font-size:10px;color:#ccc;line-height:1.5;margin-bottom:4px">'+esc(nref.desc)+'</div>';
-    if (nref.ref && nref.url) {
-      html += '<div style="font-size:9px"><span style="color:#777">Source: </span>';
-      html += '<a href="'+nref.url+'" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:none">'+esc(nref.ref)+'</a></div>';
-    }
-    html += '</div>';
-    if (nref.relevance) {
-      html += '<div class="detail-section">';
-      html += '<div class="detail-section-title" style="color:var(--amber)">Why this matters</div>';
-      html += '<div class="detail-section-body">'+esc(nref.relevance)+'</div>';
-      html += '</div>';
-    }
-    if (nref.diffRationale) {
-      var diffColors = { millennium:"#993556", "very-hard":"#E24B4A", hard:"#BA7517", medium:"#5b9bd5", easy:"#1D9E75" };
-      var dc = diffColors[n.difficulty] || "#999";
-      html += '<div class="detail-section">';
-      html += '<div class="detail-section-title" style="color:'+dc+'">Why '+esc(n.difficulty)+'</div>';
-      html += '<div class="detail-section-body">'+esc(nref.diffRationale)+'</div>';
-      html += '</div>';
-    }
   }
 
   // Dependencies
@@ -1836,7 +1850,11 @@ function renderDetail() {
     html += '<div class="detail-section">';
     html += '<div class="detail-section-title" style="color:var(--red)">Blocked by</div>';
     blockedByNodes.forEach(function(bn) {
-      html += '<div class="dep-item"><span style="color:'+STATUS_COLORS[bn.status]+'">'+(STATUS_ICONS[bn.status]||"")+'</span> '+esc(bn.label)+'</div>';
+      html += '<div class="dep-item">';
+      html += '<span style="color:'+STATUS_COLORS[bn.status]+'">'+(STATUS_ICONS[bn.status]||"")+'</span> ';
+      html += '<a href="#" class="dep-nav-link" data-node-id="'+esc(bn.id)+'" style="color:var(--text2);text-decoration:none;border-bottom:1px dashed #333">'+esc(bn.label)+'</a>';
+      if (bn.sorry > 0) html += ' <span style="font-size:8px;color:#666">('+bn.sorry+' sorry'+(bn.sorry!==1?'s':'')+')</span>';
+      html += '</div>';
     });
     html += '</div>';
   }
@@ -1845,21 +1863,41 @@ function renderDetail() {
     html += '<div class="detail-section">';
     html += '<div class="detail-section-title" style="color:var(--green)">Unblocks</div>';
     blocksNodes.forEach(function(bn) {
-      html += '<div class="dep-item"><span style="color:'+STATUS_COLORS[bn.status]+'">'+(STATUS_ICONS[bn.status]||"")+'</span> '+esc(bn.label)+'</div>';
+      html += '<div class="dep-item">';
+      html += '<span style="color:'+STATUS_COLORS[bn.status]+'">'+(STATUS_ICONS[bn.status]||"")+'</span> ';
+      html += '<a href="#" class="dep-nav-link" data-node-id="'+esc(bn.id)+'" style="color:var(--text2);text-decoration:none;border-bottom:1px dashed #333">'+esc(bn.label)+'</a>';
+      if (bn.sorry > 0) html += ' <span style="font-size:8px;color:#666">('+bn.sorry+' sorry'+(bn.sorry!==1?'s':'')+')</span>';
+      html += '</div>';
     });
     html += '</div>';
   }
 
-  // Research links
-  if (nref && nref.links && nref.links.length > 0) {
+  // References — unified: primary source (ref/url) + research links
+  var hasRef = nref && nref.ref;
+  var hasLinks = nref && nref.links && nref.links.length > 0;
+  if (hasRef || hasLinks) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" style="color:#888">Research &amp; references</div>';
-    nref.links.forEach(function(link) {
+    html += '<div class="detail-section-title" style="color:#888">References</div>';
+    // Primary source reference
+    if (hasRef) {
       html += '<div class="detail-link">';
-      html += '<span class="detail-link-badge '+esc(link.type)+'">'+esc(link.type)+'</span>';
-      html += '<a href="'+link.url+'" target="_blank" rel="noopener">'+esc(link.title)+'</a>';
+      html += '<span class="detail-link-badge" style="background:#2a2a1a;color:#dbbb5b">source</span>';
+      if (nref.url) {
+        html += '<a href="'+nref.url+'" target="_blank" rel="noopener">'+esc(nref.ref)+'</a>';
+      } else {
+        html += '<span style="color:var(--amber)">'+esc(nref.ref)+'</span>';
+      }
       html += '</div>';
-    });
+    }
+    // Additional research links
+    if (hasLinks) {
+      nref.links.forEach(function(link) {
+        html += '<div class="detail-link">';
+        html += '<span class="detail-link-badge '+esc(link.type)+'">'+esc(link.type)+'</span>';
+        html += '<a href="'+link.url+'" target="_blank" rel="noopener">'+esc(link.title)+'</a>';
+        html += '</div>';
+      });
+    }
     html += '</div>';
   }
 
@@ -1962,6 +2000,20 @@ function renderDetail() {
     el.addEventListener('click', function(e) {
       e.preventDefault();
       openBlueprint(el.getAttribute('data-file'));
+    });
+  });
+
+  // Bind dependency navigation links
+  panel.querySelectorAll('.dep-nav-link').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      var nodeId = el.getAttribute('data-node-id');
+      var target = NODES.find(function(n) { return n.id === nodeId; });
+      if (target) {
+        selectedNode = target;
+        renderDetail();
+        renderGraph();
+      }
     });
   });
 }
