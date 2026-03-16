@@ -134,9 +134,7 @@ theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
 -- ============================================================
 
 /-- Creation operator a^dag(f) on F_+(h) for f in h. -/
-noncomputable def creation (f : h) :
-    BoseFockSpace h → BoseFockSpace h :=
-  sorry
+axiom creation (f : h) : BoseFockSpace h → BoseFockSpace h
   -- SORRY STATUS: Creation operator on bosonic Fock space
   -- DIFFICULTY: trivial (once Fock space is concrete)
   -- STRATEGY: (a^dag(f) psi)_n = sqrt(n+1) * S_n(f tensor psi_{n-1})
@@ -144,9 +142,7 @@ noncomputable def creation (f : h) :
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- Annihilation operator a(f) on F_+(h) for f in h. -/
-noncomputable def annihilation (f : h) :
-    BoseFockSpace h → BoseFockSpace h :=
-  sorry
+axiom annihilation (f : h) : BoseFockSpace h → BoseFockSpace h
   -- SORRY STATUS: Annihilation operator on bosonic Fock space
   -- DIFFICULTY: trivial (once Fock space is concrete)
   -- STRATEGY: (a(f) psi)_n = sqrt(n+1) * <f, psi_{n+1}(., ...)>

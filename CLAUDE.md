@@ -700,21 +700,21 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T11:18:17-06:00 -->
+<!-- Last updated: 2026-03-16T13:12:21-06:00 -->
 
 ## Current Project State
 
 ### Build
 warning: PhysProof/Targets/MassGapFromOS.lean:208:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:208:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:208:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:219:8: declaration uses `sorry`
+✔ [8192/8193] Built PhysProof (2.1s)
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 177
-- Done: 80
-- Ready: 177
+- Open: 174
+- Done: 83
+- Ready: 174
 - Blocked: 0
 - Stuck: 0
 
@@ -732,11 +732,7 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       28 sessions
+       30 sessions
 
 ### Next Priority
-1. Fill `hC_sa` (C is self-adjoint) — prove R(z)* = R(z-bar) for self-adjoint T
-2. Fill `hC_pos` (C is positive) — use R(-i)* = R(i) to show <x, Cx> = ||R(i)x||^2
-3. Tackle CFC.rpow application for C^{1/2}
-4. Add "blocked_by_infrastructure" flag to sorry-db
-5. Consider making FockSpace concrete (not opaque) to unblock creation/annihilation/CCR
+Target the `PVMBridge` and prove `0 ≤ C` (where $C = (I + T^2)^{-1}$) to safely unblock the Mathlib Continuous Functional Calculus `rpow` operations.

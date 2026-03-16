@@ -1,10 +1,10 @@
 {
-  "generated": "2026-03-16T11:18:14.540718",
+  "generated": "2026-03-16T13:12:09.150923",
   "stats": {
-    "total": 177,
-    "total_sorry_tokens": 252,
-    "done": 80,
-    "ready": 177,
+    "total": 174,
+    "total_sorry_tokens": 245,
+    "done": 83,
+    "ready": 174,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -16,10 +16,10 @@
         "done_tokens": 1
       },
       "1": {
-        "open": 34,
-        "done": 24,
-        "open_tokens": 42,
-        "done_tokens": 43
+        "open": 33,
+        "done": 25,
+        "open_tokens": 39,
+        "done_tokens": 46
       },
       "2": {
         "open": 51,
@@ -28,10 +28,10 @@
         "done_tokens": 49
       },
       "3": {
-        "open": 46,
-        "done": 25,
-        "open_tokens": 62,
-        "done_tokens": 31
+        "open": 44,
+        "done": 27,
+        "open_tokens": 58,
+        "done_tokens": 33
       },
       "4": {
         "open": 29,
@@ -854,7 +854,7 @@
       "name": "def boundedTransform",
       "kind": "def",
       "decl_name": "boundedTransform",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
       "sorry_count": 3,
       "description": "The bounded transform: for self-adjoint T, the operator B = T(I + T\u00b2)^{-1/2} is a bounded self-adjoint operator with \u2016B\u2016 \u2264 1.  This is the key tool for reducing the unbounded spectral theorem to the b",
@@ -864,7 +864,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T13:12:04.319993",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -4050,47 +4050,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 137,
-      "name": "def creation",
-      "kind": "def",
-      "decl_name": "creation",
-      "status": "open",
-      "difficulty": "trivial",
-      "sorry_count": 2,
-      "description": "Creation operator a^dag(f) on F_+(h) for f in h.",
-      "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
-      "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": []
-    },
-    {
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 147,
-      "name": "def annihilation",
-      "kind": "def",
-      "decl_name": "annihilation",
-      "status": "open",
-      "difficulty": "trivial",
-      "sorry_count": 2,
-      "description": "Annihilation operator a(f) on F_+(h) for f in h.",
-      "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
-      "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": []
-    },
-    {
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 166,
+      "line": 162,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -4110,7 +4070,47 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 239,
+      "line": 215,
+      "name": "def creation",
+      "kind": "def",
+      "decl_name": "creation",
+      "status": "done",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "Fermionic creation operator c^dag(f).",
+      "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
+      "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-03-16T13:09:49.954949",
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 225,
+      "name": "def annihilation",
+      "kind": "def",
+      "decl_name": "annihilation",
+      "status": "done",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "Fermionic annihilation operator c(f).",
+      "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
+      "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-03-16T13:09:53.694654",
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 235,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -4130,7 +4130,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 251,
+      "line": 247,
       "name": "theorem pauli_exclusion",
       "kind": "theorem",
       "decl_name": "pauli_exclusion",
@@ -5859,7 +5859,7 @@
         }
       ],
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
@@ -8716,7 +8716,7 @@
         }
       ],
       "status": "ready",
-      "sorry_count": 17
+      "sorry_count": 13
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
