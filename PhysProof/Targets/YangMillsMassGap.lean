@@ -96,16 +96,6 @@ Both converge to the same theorem statement in this file.
 - [x] OS strategy scaffold (`MassGapFromOS.lean`)
 - [x] It from Bit bridge (`ItFromBitBridge.lean`)
 - [ ] Proof -- **OPEN PROBLEM** (Prize: $1,000,000 USD)
-
-## References
-
-* [Jaffe & Witten (2000), official problem statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf)
-* [Jaffe & Witten, Clay Institute page](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
-* [Balaban (1984-1989), ultraviolet stability for YM_4](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
-* [Magnen, Rivasseau & Seneor (1993), Construction of YM_4](https://en.wikipedia.org/wiki/Constructive_quantum_field_theory)
-* [Gross & Wilczek (1973), asymptotic freedom](https://en.wikipedia.org/wiki/Asymptotic_freedom)
-* [Wilson (1974), lattice gauge theory](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
-* [Cubitt, Perez-Garcia & Wolf (2015), spectral gap undecidability](https://arxiv.org/abs/1502.04573)
 -/
 
 import Mathlib

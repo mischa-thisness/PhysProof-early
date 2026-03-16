@@ -63,11 +63,6 @@ whose spectrum encodes the mass gap) to unitary time evolution of the quantum
 field theory. The mass gap Δ > 0 directly controls the decay rate of
 correlations: ‖U(t)ψ - ψ_vac⟨ψ_vac, ψ⟩‖ decays like e^{-Δ|t|}, which is
 the physical manifestation of massive particles.
-
-## References
-
-* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Thm VIII.7-8](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
-* [Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 6](https://doi.org/10.1007/978-94-007-4753-1)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem

@@ -50,12 +50,6 @@ The unbounded spectral theorem (in SpectralTheorem.lean) uses the
 bounded transform: for self-adjoint T, define B = T(I + T^2)^{-1/2},
 which is a bounded self-adjoint operator with norm(B) <= 1. Apply THIS
 file's bounded spectral theorem to B, then lift back to T.
-
-## References
-
-* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VII](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
-* [Schmudgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 4-5](https://doi.org/10.1007/978-94-007-4753-1)
-* [Mathlib CFC documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.html)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure

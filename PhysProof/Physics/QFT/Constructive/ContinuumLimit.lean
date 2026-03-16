@@ -51,12 +51,6 @@ but did not complete the mass gap. This remains the frontier.
 * `AsymptoticFreedom` -- g(a) -> 0 as a -> 0+
 * `ContinuumLimitExists` -- Schwinger functions converge as a -> 0
 * `ContinuumMassGap` -- the mass gap Delta survives the limit
-
-## References
-
-* [Balaban, Commun. Math. Phys. 95-122 (1984-1989)](https://link.springer.com/article/10.1007/BF01215223)
-* [Jaffe & Witten, Clay Millennium Problem Statement](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
-* [Glimm & Jaffe, *Quantum Physics*](https://doi.org/10.1007/978-1-4612-4728-9)
 -/
 
 import PhysProof.Physics.QFT.Constructive.TransferMatrix

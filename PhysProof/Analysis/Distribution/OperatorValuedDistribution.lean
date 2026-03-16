@@ -55,12 +55,6 @@ The key subtlety is the common dense invariant domain D contained in H:
 
 This domain requirement is essential for defining Wightman functions
 <Omega, phi(f_1) ... phi(f_n) Omega>.
-
-## References
-
-* [Streater & Wightman, *PCT, Spin and Statistics, and All That*, Ch. 3](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
-* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II, Ch. X](https://doi.org/10.1016/B978-0-12-585002-5.X5001-8)
-* [Glimm & Jaffe, *Quantum Physics: A Functional Integral Point of View*](https://doi.org/10.1007/978-1-4612-4728-9)
 -/
 
 import PhysProof.Analysis.Distribution.TemperedDistribution

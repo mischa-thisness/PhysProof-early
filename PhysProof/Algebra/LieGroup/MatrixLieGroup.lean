@@ -52,12 +52,6 @@ Mathlib has:
 - `Matrix.specialOrthogonalGroup` (or similar)
 
 We build on these and add Lie group structure where Mathlib is incomplete.
-
-## References
-
-* [Fulton & Harris, *Representation Theory: A First Course*, Appendix](https://doi.org/10.1007/978-1-4612-0979-9)
-* [Hall, *Lie Groups, Lie Algebras, and Representations*](https://doi.org/10.1007/978-3-319-13467-3)
-* [Brocker & tom Dieck, *Representations of Compact Lie Groups*](https://doi.org/10.1007/978-3-662-12918-0)
 -/
 
 import Mathlib

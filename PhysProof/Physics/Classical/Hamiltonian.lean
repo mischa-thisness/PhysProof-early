@@ -45,12 +45,6 @@ defines the mass gap Delta -- the central quantity in the Clay Millennium
 Problem. Canonical quantization of Yang-Mills theory begins by passing
 from the Lagrangian to the Hamiltonian via the Legendre transform defined
 here, then promoting Poisson brackets to commutators.
-
-## References
-
-- [Abraham & Marsden, *Foundations of Mechanics*](https://doi.org/10.1090/chel/364), Ch. 3
-- [Arnold, *Mathematical Methods of Classical Mechanics*](https://doi.org/10.1007/978-1-4757-2063-1), Ch. 8
-- [Rockafellar, *Convex Analysis*](https://press.princeton.edu/books/paperback/9780691015866/convex-analysis) (Legendre/Fenchel duality)
 -/
 
 import Mathlib

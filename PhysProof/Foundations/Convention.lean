@@ -50,11 +50,6 @@ Yang-Mills action S[A] = (1/4g^2) integral Tr(F wedge *F). The Hodge
 star and the trace over the Lie algebra both depend on the metric, so
 a consistent convention is essential for the correct sign of the mass
 gap and the positivity of the Hamiltonian.
-
-## References
-
-* [Peskin & Schroeder, *Introduction to Quantum Field Theory*, Appendix](https://doi.org/10.1201/9780429503559)
-* [Weinberg, *The Quantum Theory of Fields*, Vol. I, Ch. 2](https://doi.org/10.1017/CBO9781139644167)
 -/
 
 import Mathlib

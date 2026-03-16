@@ -62,12 +62,6 @@ finite spectra. The [undecidability result](https://arxiv.org/abs/1502.04573)
 of Cubitt-Perez-Garcia-Wolf shows that no such program can work for
 *infinite* lattice Hamiltonians -- but for finite approximations, the
 gap detector is provably correct.
-
-## References
-
-* [Wheeler, J. A. (1990), "Information, Physics, Quantum"](https://philpapers.org/rec/WHEIFB)
-* [Mueller, U. (1993), Brainfuck language specification](https://en.wikipedia.org/wiki/Brainfuck)
-* [Cubitt, Perez-Garcia & Wolf (2015), "Undecidability of the spectral gap"](https://arxiv.org/abs/1502.04573)
 -/
 
 import PhysProof.Foundations.ItFromBit.Brainfuck
@@ -289,12 +283,8 @@ def gapDetectorBitmapAST : List BFInstruction := by
   -- REFERENCE: [BF bit manipulation algorithms](https://en.wikipedia.org/wiki/Brainfuck)
 
 /-- The gap detector bitmap BF program as a string. -/
-def gapDetectorBitmapStr : String := by
-  exact sorry
-  -- SORRY STATUS: Derived from gapDetectorBitmapAST
-  -- DIFFICULTY: Trivial (once AST is defined)
-  -- STRATEGY: instrListToString gapDetectorBitmapAST
-  -- REFERENCE: [BF pretty-printer in Brainfuck.lean](https://en.wikipedia.org/wiki/Brainfuck)
+def gapDetectorBitmapStr : String :=
+  instrListToString gapDetectorBitmapAST
 
 /-! ## 7. Parser Roundtrip Theorems -/
 

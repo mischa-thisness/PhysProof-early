@@ -54,13 +54,6 @@ loops C, the theory exhibits confinement with string tension sigma.
 * `wilsonAction` -- S_W = beta sum_p (1 - (1/N) Re Tr U_p)
 * `wilsonLoop` -- Tr(product_{l in C} U_l) for a closed loop C
 * `LatticeMassGap` -- spectral gap of the transfer matrix
-
-## References
-
-* Wilson, [Phys. Rev. D 10, 2445 (1974)](https://doi.org/10.1103/PhysRevD.10.2445)
-* Creutz, *Quarks, Gluons and Lattices*
-* Kogut, [Rev. Mod. Phys. 51, 659 (1979)](https://doi.org/10.1103/RevModPhys.51.659)
-* [Montvay & Munster, *Quantum Fields on a Lattice*](https://doi.org/10.1017/CBO9780511470783)
 -/
 
 /- @dashboard

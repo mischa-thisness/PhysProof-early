@@ -51,12 +51,6 @@ self-interaction term [A, A] vanishes -- this is why electromagnetism is
 linear while the strong and weak forces (SU(3), SU(2)) are not. Yang and
 Mills (1954) discovered their theory by asking: what if we replace U(1)
 with a non-abelian group?
-
-## References
-
-- [Jackson, *Classical Electrodynamics*](https://en.wikipedia.org/wiki/Classical_Electrodynamics_(book)), Ch. 11-12
-- [Bleecker, *Gauge Theory and Variational Principles*](https://store.doverpublications.com/products/9780486445464), Ch. 2
-- [Baez & Muniain, *Gauge Fields, Knots and Gravity*](https://doi.org/10.1142/2324), Part II
 -/
 
 import Mathlib

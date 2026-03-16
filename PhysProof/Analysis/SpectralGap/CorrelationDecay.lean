@@ -64,14 +64,6 @@ exponential decay of correlations between spatially separated observables.
 In lattice gauge theory (the constructive approach to Yang-Mills), the
 spectral gap of the transfer matrix equals the mass gap, and exponential
 clustering corresponds to confinement (the Wilson area law).
-
-## References
-
-* [Hastings, *Lieb-Schultz-Mattis in higher dimensions*, PRB 69 (2004)](https://arxiv.org/abs/cond-mat/0305505)
-* [Hastings & Koma, *Spectral gap and exponential decay of correlations*,
-  Commun. Math. Phys. 265 (2006)](https://arxiv.org/abs/math-ph/0507008)
-* [Nachtergaele & Sims, *Lieb-Robinson bounds and the exponential
-  clustering theorem*, Commun. Math. Phys. 265 (2006)](https://arxiv.org/abs/math-ph/0506030)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure

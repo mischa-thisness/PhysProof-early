@@ -54,12 +54,6 @@ the relevant constants equal 1.
 Constants are set to 1 (natural/Planck units). Only positivity is
 load-bearing for downstream proofs; SI numerical values are recorded
 in docstrings.
-
-## References
-
-* [CODATA Recommended Values of the Fundamental Physical Constants (NIST)](https://physics.nist.gov/cuu/Constants/)
-* [Natural units (Wikipedia)](https://en.wikipedia.org/wiki/Natural_units)
-* [Planck units (Wikipedia)](https://en.wikipedia.org/wiki/Planck_units)
 -/
 
 import Mathlib

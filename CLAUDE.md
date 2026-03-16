@@ -700,21 +700,21 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T16:01:49-06:00 -->
+<!-- Last updated: 2026-03-16T17:36:14-06:00 -->
 
 ## Current Project State
 
 ### Build
-warning: PhysProof/Targets/MassGapFromOS.lean:208:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:208:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:208:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:219:8: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:201:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:201:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:212:8: declaration uses `sorry`
+✔ [8192/8193] Built PhysProof (2.4s)
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 162
-- Done: 96
-- Ready: 162
+- Open: 159
+- Done: 100
+- Ready: 159
 - Blocked: 0
 - Stuck: 0
 
@@ -732,10 +732,9 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       34 sessions
+       35 sessions
 
 ### Next Priority
-1. **Continue batch-clearing easy/trivial sorrys** from the 21 remaining easy targets.
-2. **The CCR theorem** (`[a, a†] = 1`) in HarmonicOscillator.lean is now properly set up with sorry'd `creationOp`/`annihilationOp` definitions — it should be provable by expanding definitions and applying Leibniz rule.
-3. **Noether's theorem** is 80% proved — 3 regularity sorrys remain.
-4. **Consider adding "axiomatized" category to sorry-db** to properly track the 5 theorem axioms separately from proven resu
+1. **Noether energy conservation**: Add `ContDiff ℝ 2 q` hypothesis and prove the 3 regularity sorrys (lines 235, 240, 245). The "easy" one (line 240) is `HasDerivAt (deriv q) (deriv (deriv q) t) t` from C². The other two need chain rule machinery.
+2. **Continue clearing easy sorrys**: `hodgeStar_squared_2forms_4d` (needs general `hodgeStar_hodgeStar` first — medium), `adjointAction` (needs smooth structure).
+3. **Fock space CCR** (FockSpace.lean): blocked by opaque `BoseFockSpace` — consider ma

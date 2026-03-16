@@ -41,12 +41,6 @@ where H is the Hamiltonian operator (self-adjoint, possibly unbounded).
 `schrodinger_unitarity` and `stationary_states_orthogonal` are fully proven.
 Remaining proofs (`schrodinger_equation`, `born_rule_preserved`,
 `hydrogen_hamiltonian_selfadjoint`) are `sorry`-filled.
-
-## References
-
-- [Reed & Simon, *Methods of Modern Mathematical Physics*](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics), Vol. II, Ch. X
-- [Teschl, *Mathematical Methods in Quantum Mechanics*](https://doi.org/10.1090/gsm/157)
-- [Griffiths, *Introduction to Quantum Mechanics*](https://doi.org/10.1017/9781316995433), Ch. 2
 -/
 
 import Mathlib

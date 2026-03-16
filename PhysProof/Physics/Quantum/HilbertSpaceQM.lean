@@ -44,12 +44,6 @@ observables, and the Born rule for measurement probabilities.
 `stationary_states_orthogonal` (in SchrodingerEquation.lean) is fully proven.
 Remaining proofs (`uncertainty_principle`, `timeEvolution_unitary`, `ehrenfest`)
 are `sorry`-filled.
-
-## References
-
-- [Reed & Simon, *Methods of Modern Mathematical Physics*](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics), Vol. I, Ch. VIII
-- [Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280)
-- [von Neumann, *Mathematical Foundations of Quantum Mechanics*](https://press.princeton.edu/books/hardcover/9780691178561/mathematical-foundations-of-quantum-mechanics)
 -/
 
 import Mathlib

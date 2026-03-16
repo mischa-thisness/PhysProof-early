@@ -52,12 +52,6 @@ sd(T) - 4n + 1 derivatives of delta functions at the diagonal.
 * `scalingDegree` -- Steinmann scaling degree of a distribution
 * `distribution_extension_exists` -- extension of distributions across diagonals
 * `timeOrderedProduct` -- inductively defined T-products (Bogoliubov construction)
-
-## References
-
-* Epstein & Glaser, [Ann. Inst. Henri Poincare A 19 (1973)](https://doi.org/10.1007/BF01645738)
-* Scharf, *Finite Quantum Electrodynamics* (2nd ed., 1995)
-* [Bogolubov et al., *General Principles of QFT*](https://doi.org/10.1007/978-94-009-0491-0)
 -/
 
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv

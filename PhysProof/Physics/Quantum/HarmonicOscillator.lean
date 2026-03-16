@@ -39,12 +39,6 @@ variable particle number.
 ## Sorry status
 
 All proofs are `sorry`-filled.
-
-## References
-
-- [Reed & Simon, *Methods of Modern Mathematical Physics*](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics), Vol. I, section VIII.5
-- [Folland, *Quantum Field Theory: A Tourist Guide for Mathematicians*](https://bookstore.ams.org/surv-149), Ch. 4
-- [Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280), Ch. 2
 -/
 
 import Mathlib
@@ -89,17 +83,83 @@ noncomputable def annihilationOp : (ℝ → ℂ) → (ℝ → ℂ) :=
   fun ψ x =>
     (1 / Real.sqrt 2) • (positionOp ψ x + Complex.I * momentumOp ψ x)
 
+-- ============================================================
+-- Commutation relations
+-- ============================================================
+
+/-- I·(-I·z) = z for complex numbers. -/
+private lemma I_neg_I_mul (z : ℂ) : Complex.I * (-Complex.I * z) = z := by
+  rw [← mul_assoc, mul_neg, Complex.I_mul_I, neg_neg, one_mul]
+
+/-- Product rule: d/dx((↑x)·ψ(x)) = ψ(x) + (↑x)·ψ'(x). -/
+private theorem hasDerivAt_ofReal_mul {x : ℝ} (ψ : ℝ → ℂ)
+    (hψ : DifferentiableAt ℝ ψ x) :
+    HasDerivAt (fun (y : ℝ) => (↑y : ℂ) * ψ y) (ψ x + ↑x * deriv ψ x) x := by
+  have h1 : HasDerivAt (fun (y : ℝ) => (↑y : ℂ)) 1 x := by
+    have := Complex.ofRealCLM.hasDerivAt (x := x)
+    rwa [show Complex.ofRealCLM 1 = (1 : ℂ) from rfl] at this
+  simpa [one_mul] using h1.mul hψ.hasDerivAt
+
+/-- The position-momentum commutation relation: [x̂, p̂]ψ(x) = iψ(x).
+    This is the fundamental CCR in position representation. -/
+theorem xp_commutator (ψ : ℝ → ℂ) (hψ : Differentiable ℝ ψ) (x : ℝ) :
+    positionOp (momentumOp ψ) x - momentumOp (positionOp ψ) x = Complex.I * ψ x := by
+  -- Unfold to: (↑x)*(-I*ψ'(x)) - (-I * deriv(y ↦ (↑y)*ψ(y))(x))
+  unfold positionOp momentumOp
+  rw [(hasDerivAt_ofReal_mul ψ (hψ x)).deriv]
+  ring
+
 /-- The canonical commutation relation (CCR): [a, a†] = 1.
 
-    That is, a a† ψ − a† a ψ = ψ for all ψ in the common domain. -/
-theorem ccr (ψ : ℝ → ℂ) (hψ : ContDiff ℝ 1 ψ) (x : ℝ) :
+    That is, a a† ψ − a† a ψ = ψ for all ψ in the common domain.
+    Requires C² since computing a(a†ψ) differentiates a†ψ, which involves ψ'. -/
+theorem ccr (ψ : ℝ → ℂ) (hψ : ContDiff ℝ 2 ψ) (x : ℝ) :
     annihilationOp (creationOp ψ) x - creationOp (annihilationOp ψ) x = ψ x := by
-  sorry
-  -- SORRY STATUS: [x-hat, p-hat] = i hbar implies [a, a-dagger] = 1 (in natural units hbar=1)
-  -- DIFFICULTY: Easy -- expand definitions and use Leibniz rule
-  -- STRATEGY: Expand creationOp and annihilationOp, simplify using positionOp/momentumOp,
-  --   the key identity is [x, -i d/dx] = i applied pointwise
-  -- REFERENCE: [Reed & Simon Vol. I, section VIII.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  -- Differentiability
+  have hψ1 : Differentiable ℝ ψ := (hψ.of_le one_le_two).differentiable one_ne_zero
+  have hψ2 : Differentiable ℝ (deriv ψ) := by
+    have h := (contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1) (f := ψ)).mp
+    -- (1 : ℕ∞) + 1 = 2 definitionally
+    exact (h hψ).2.2.differentiable one_ne_zero
+  -- Unfold all operator definitions
+  unfold annihilationOp creationOp positionOp momentumOp
+  -- HasDerivAt for the I*(-I*ψ') component
+  have h_IIψ' : HasDerivAt (fun (y : ℝ) => Complex.I * (-Complex.I * deriv ψ y))
+      (Complex.I * (-Complex.I * deriv (deriv ψ) x)) x :=
+    ((hψ2 x).hasDerivAt.const_mul (-Complex.I)).const_mul Complex.I
+  -- HasDerivAt for creation/annihilation inner functions
+  have hprod := hasDerivAt_ofReal_mul ψ (hψ1 x)
+  have h_cr := (hprod.sub h_IIψ').const_smul (1 / Real.sqrt 2 : ℝ)
+  have h_an := (hprod.add h_IIψ').const_smul (1 / Real.sqrt 2 : ℝ)
+  -- Extract derivative equalities with exact lambda forms matching the goal
+  have eq_cr : deriv (fun (y : ℝ) => (1 / Real.sqrt 2 : ℝ) •
+      ((↑y : ℂ) * ψ y - Complex.I * (-Complex.I * deriv ψ y))) x =
+      (1 / Real.sqrt 2 : ℝ) • ((ψ x + ↑x * deriv ψ x) -
+      Complex.I * (-Complex.I * deriv (deriv ψ) x)) := h_cr.deriv
+  have eq_an : deriv (fun (y : ℝ) => (1 / Real.sqrt 2 : ℝ) •
+      ((↑y : ℂ) * ψ y + Complex.I * (-Complex.I * deriv ψ y))) x =
+      (1 / Real.sqrt 2 : ℝ) • ((ψ x + ↑x * deriv ψ x) +
+      Complex.I * (-Complex.I * deriv (deriv ψ) x)) := h_an.deriv
+  -- Beta reduce and substitute
+  dsimp only at *
+  rw [eq_cr, eq_an]
+  -- Pure algebra: I*(-I*z)=z, and (1/√2)²=1/2
+  simp only [I_neg_I_mul]
+  -- Convert ℝ-smul to ℂ-mul so ring can handle everything
+  simp only [Complex.real_smul]
+  -- Key: (↑(1/√2))² = 1/2 in ℂ
+  have hc : (↑(1 / Real.sqrt 2) : ℂ) * ↑(1 / Real.sqrt 2) = 1 / 2 := by
+    rw [← Complex.ofReal_mul, div_mul_div_comm, one_mul,
+      Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+    push_cast; ring
+  -- The x², ψ', ψ'' terms cancel; only 2·c²·ψ(x) remains = ψ(x) since c²=1/2
+  set c := (↑(1 / Real.sqrt 2) : ℂ)
+  -- Normalize and substitute c² = 1/2
+  -- After converting smul to mul, the x², ψ', ψ'' terms cancel
+  ring_nf
+  -- Goal: c² * ψ x * 2 = ψ x, where c = ↑(1/√2) so c² = 1/2
+  rw [sq, hc]
+  ring
 
 /-- The number operator N = a†a. -/
 noncomputable def numberOp : (ℝ → ℂ) → (ℝ → ℂ) :=
@@ -108,7 +168,7 @@ noncomputable def numberOp : (ℝ → ℂ) → (ℝ → ℂ) :=
 /-- The harmonic oscillator Hamiltonian H = ω(N + 1/2) in natural units.
 
     H = ω(a†a + 1/2). -/
-noncomputable def HO_Hamiltonian (ω : ℝ) (hω : 0 < ω) : (ℝ → ℂ) → (ℝ → ℂ) :=
+noncomputable def HO_Hamiltonian (ω : ℝ) (_hω : 0 < ω) : (ℝ → ℂ) → (ℝ → ℂ) :=
   fun ψ x => ω • (numberOp ψ x + (1/2) • ψ x)
 
 -- ============================================================

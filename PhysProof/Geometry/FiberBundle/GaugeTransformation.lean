@@ -43,12 +43,6 @@ nontrivial topology for non-Abelian G.
 * `gaugeActionOnConnection` -- action of gauge transformations on connections
 * `GaugeOrbit` -- the orbit of a connection under gauge transformations
 * `GaugeEquivalent` -- two connections related by a gauge transformation
-
-## References
-
-* [Singer, *Some remarks on the Gribov ambiguity* (1978)](https://doi.org/10.1007/BF01609471)
-* [Donaldson & Kronheimer, *The Geometry of Four-Manifolds*, Chapter 4](https://doi.org/10.1093/oso/9780198535539.001.0001)
-* [Atiyah & Bott, *The Yang-Mills Equations over Riemann Surfaces* (1983)](https://doi.org/10.1098/rsta.1983.0017)
 -/
 
 import Mathlib

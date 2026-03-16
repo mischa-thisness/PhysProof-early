@@ -59,13 +59,6 @@ sufficiently nice properties yields Wightman fields.
 ## Sorry status
 
 All definitions are stubs. C*-algebra machinery uses Mathlib's `CStarAlgebra`.
-
-## References
-
-- Haag & Kastler (1964), *An Algebraic Approach to Quantum Field Theory*
-- [Haag, *Local Quantum Physics*](https://doi.org/10.1007/978-3-642-61458-3) (2nd ed., 1996)
-- Brunetti, Fredenhagen & Rejzner (2016), *Quantum gravity from the point of view of locally covariant QFT*
-- [Streater & Wightman, *PCT, Spin and Statistics*](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
 -/
 
 import Mathlib

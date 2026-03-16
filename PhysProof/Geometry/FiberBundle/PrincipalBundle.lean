@@ -55,12 +55,6 @@ to Mathlib's `FiberBundle` via the fiber family `fun x => proj ⁻¹' {x}`.
 The G-action uses Mathlib's `MulAction G P` (left action notation `g • p`) rather
 than a custom right action structure. This integrates better with Mathlib's existing
 group action infrastructure.
-
-## References
-
-* [Nakahara, *Geometry, Topology and Physics*, Chapter 9](https://doi.org/10.1201/9781315275826)
-* [Kobayashi & Nomizu, *Foundations of Differential Geometry*, Vol. I](https://doi.org/10.1002/9781118165584)
-* [Husemoller, *Fiber Bundles*](https://doi.org/10.1007/978-1-4757-2261-1)
 -/
 
 import Mathlib

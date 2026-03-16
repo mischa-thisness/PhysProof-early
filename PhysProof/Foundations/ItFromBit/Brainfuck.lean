@@ -57,12 +57,6 @@ problem asks whether a spectral gap exists. This file provides the
 computational substrate: if such a gap exists, a BF program can detect it
 (see `ItFromBit.lean`). The chain runs: BF syntax -> interpreter ->
 gap detector -> correctness -> It from Bit -> bridge to `HasMassGap`.
-
-## References
-
-* [Mueller, U. (1993), Brainfuck language specification](https://en.wikipedia.org/wiki/Brainfuck)
-* [Wheeler, J. A. (1990), "Information, Physics, Quantum: The Search for Links"](https://philpapers.org/rec/WHEIFB)
-* [Boehm, C. (1964), "On a family of Turing machines"](https://en.wikipedia.org/wiki/Turing_completeness)
 -/
 
 set_option autoImplicit false

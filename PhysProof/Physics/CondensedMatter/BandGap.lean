@@ -71,12 +71,6 @@ Both gaps are literally the same predicate: `HasMassGap`.
 The [SSH model](https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model)
 (Su-Schrieffer-Heeger, 1979) is the simplest system with a topologically
 protected band gap. It serves as the concrete test case for `HasBandGap`.
-
-## References
-
-* [Ashcroft & Mermin, *Solid State Physics*, Ch. 28](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
-* [Su, Schrieffer & Heeger, PRL 42, 1698 (1979)](https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model)
-* [Jaffe & Witten, Clay Millennium Problem Statement](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
 -/
 
 import PhysProof.Physics.CondensedMatter.BlochTheory

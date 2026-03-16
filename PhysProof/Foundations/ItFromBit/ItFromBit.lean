@@ -79,11 +79,6 @@ formal theorem about the [Millennium Prize Problem](https://en.wikipedia.org/wik
 The [undecidability result](https://arxiv.org/abs/1502.04573) adds a
 twist: while finite spectra are decidable (this file), the general
 spectral gap problem for infinite lattice Hamiltonians is not.
-
-## References
-
-* [Wheeler, J. A. (1990), "Information, Physics, Quantum: The Search for Links"](https://philpapers.org/rec/WHEIFB)
-* [Cubitt, T., Perez-Garcia, D., Wolf, M. (2015), "Undecidability of the spectral gap"](https://arxiv.org/abs/1502.04573)
 -/
 
 import PhysProof.Foundations.ItFromBit.GapCorrectness

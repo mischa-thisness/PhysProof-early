@@ -58,13 +58,6 @@ and various GUT groups (SU(5), SO(10), E6, E8).
 The Standard Model gauge group is SU(3) x SU(2) x U(1).
 Grand unified theories (GUTs) use larger compact simple groups.
 The Yang-Mills mass gap problem requires a compact simple gauge group.
-
-## References
-
-* [Adams, *Lectures on Lie Groups*](https://doi.org/10.1201/9781315276335)
-* [Brocker & tom Dieck, *Representations of Compact Lie Groups*](https://doi.org/10.1007/978-3-662-12918-0)
-* [Knapp, *Lie Groups Beyond an Introduction*](https://doi.org/10.1007/978-1-4757-2453-0)
-* [Bourbaki, *Groupes et algebres de Lie*, Chapters 4-6](https://doi.org/10.1007/978-3-540-34491-9)
 -/
 
 import Mathlib

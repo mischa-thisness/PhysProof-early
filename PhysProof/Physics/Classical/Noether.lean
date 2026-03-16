@@ -47,12 +47,6 @@ Energy-momentum conservation comes from spacetime translation invariance.
 The quantum version of Noether's theorem -- Ward identities -- constrains
 the structure of the quantum theory and plays a key role in proving
 renormalizability.
-
-## References
-
-- [Noether (1918), *Invariante Variationsprobleme*](https://en.wikipedia.org/wiki/Noether%27s_theorem#Historical_context)
-- [Arnold, *Mathematical Methods of Classical Mechanics*](https://doi.org/10.1007/978-1-4757-2063-1), Ch. 4, section 22
-- [Olver, *Applications of Lie Groups to Differential Equations*](https://doi.org/10.1007/978-1-4684-0274-2), Ch. 4
 -/
 
 import Mathlib

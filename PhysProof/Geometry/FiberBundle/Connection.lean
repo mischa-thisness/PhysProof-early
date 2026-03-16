@@ -58,12 +58,6 @@ In Yang-Mills theory:
 - omega is the Yang-Mills potential, written in local coordinates as A = A_mu dx^mu
   where A_mu in g (Lie algebra valued)
 - The curvature F = dA + A wedge A is the field strength tensor (electromagnetic field for U(1))
-
-## References
-
-* [Kobayashi & Nomizu, *Foundations of Differential Geometry*, Vol. I, Chapter II](https://doi.org/10.1002/9781118165584)
-* [Nakahara, *Geometry, Topology and Physics*, Chapter 10](https://doi.org/10.1201/9781315275826)
-* [Bleecker, *Gauge Theory and Variational Principles*, Chapter 1](https://doi.org/10.1007/978-1-4612-1148-8)
 -/
 
 import Mathlib

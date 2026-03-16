@@ -50,13 +50,6 @@ diamond: `[NormedAddCommGroup gAlg]` and `[LieRing gAlg]` each provide
 separate `AddCommGroup` instances, making proofs about negation fail.
 The bracket parameter keeps `NormedAddCommGroup` as the sole source of
 algebraic operations.
-
-## References
-
-- [Yang & Mills (1954), *Conservation of Isotopic Spin and Isotopic Gauge Invariance*](https://doi.org/10.1103/PhysRev.96.191)
-- [Jaffe & Witten (2000), *Yang-Mills Existence and Mass Gap*](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf) (Clay problem statement)
-- [Bleecker, *Gauge Theory and Variational Principles*](https://store.doverpublications.com/products/9780486445464)
-- [Peskin & Schroeder, *An Introduction to Quantum Field Theory*](https://doi.org/10.1201/9780429503559), Ch. 15-16
 -/
 
 /- @dashboard

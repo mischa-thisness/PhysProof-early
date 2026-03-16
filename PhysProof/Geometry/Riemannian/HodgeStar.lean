@@ -49,12 +49,6 @@ minima of the Yang-Mills action in each topological sector.
 The Yang-Mills action is S[A] = (1/4g^2) int Tr(F wedge *F) where F is the
 curvature 2-form. The Yang-Mills equation is d_A *F = 0. In 4 dimensions,
 * maps 2-forms to 2-forms (self-duality), which is central to instantons.
-
-## References
-
-* [Nakahara, *Geometry, Topology and Physics*, Ch. 7.9](https://doi.org/10.1201/9781315275826)
-* [Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Ch. 4](https://doi.org/10.1007/978-1-4757-1799-0)
-* [Griffiths & Harris, *Principles of Algebraic Geometry*, Ch. 0.7](https://doi.org/10.1002/9781118032527)
 -/
 
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic

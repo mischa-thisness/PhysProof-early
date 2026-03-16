@@ -72,13 +72,6 @@ The proof roadmap:
     <- ym_wightman_from_os
     <- OS reconstruction + ym_exponential_decay
     <- YMEuclideanMeasure (existence) + reflection positivity
-
-## References
-
-* [Osterwalder & Schrader (1973, 1975)](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms)
-* [Glimm & Jaffe, *Quantum Physics*, Ch. 19](https://en.wikipedia.org/wiki/Constructive_quantum_field_theory)
-* Magnen, Rivasseau & Seneor (1993), *Construction of YM_4 with an infrared cutoff*
-* [Balaban (1984-1989), ultraviolet stability](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
 -/
 
 import Mathlib

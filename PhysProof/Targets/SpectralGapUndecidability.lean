@@ -74,13 +74,6 @@ unprovable -- it means there is no *uniform* algorithm. The specific
 structure of Yang-Mills (gauge symmetry, asymptotic freedom) may well
 allow a proof. This is the deepest tension in the project: the general
 problem is undecidable, but specific instances can be resolved.
-
-## References
-
-* [Cubitt, Perez-Garcia & Wolf, "Undecidability of the spectral gap",
-  Nature 528, 207-211 (2015)](https://www.nature.com/articles/nature16059)
-* [Cubitt, Perez-Garcia & Wolf, full version, arXiv:1502.04573 (146 pages)](https://arxiv.org/abs/1502.04573)
-* [Jaffe & Witten, Clay Millennium Problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure

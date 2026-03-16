@@ -56,12 +56,6 @@ operator, and the mass gap is defined as the infimum of its positive spectrum.
 Without a rigorous unbounded operator library -- including closed operators,
 cores, and graph topology -- none of the spectral theory (Phases 1C-1E) can
 even be stated.
-
-## References
-
-* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VIII](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
-* [Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 1](https://doi.org/10.1007/978-94-007-4753-1)
-* [Kato, *Perturbation Theory for Linear Operators*, Ch. III-IV](https://doi.org/10.1007/978-3-642-66282-9)
 -/
 
 import Mathlib.Analysis.InnerProductSpace.Basic

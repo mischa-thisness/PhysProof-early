@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Build the PhysProof semantic search index.
+
+Reads all .lean files under PhysProof/, chunks them by declaration blocks
+(including docstrings and comments), and POSTs the chunks to the dashboard
+API for embedding via Workers AI and storage in KV.
+
+Usage:
+  python3 scripts/build-search-index.py
+
+Requires .env with PHYSPROOF_DASH_URL and PHYSPROOF_SYNC_KEY.
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+LEAN_DIR = PROJECT_ROOT / "PhysProof"
+ENV_FILE = PROJECT_ROOT / ".env"
+
+
+def load_env() -> dict[str, str]:
+    env = {}
+    if ENV_FILE.exists():
+        for line in ENV_FILE.read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if "=" in line:
+                key, _, value = line.partition("=")
+                env[key.strip()] = value.strip()
+    return env
+
+
+# Patterns that start a new Lean declaration block
+DECL_RE = re.compile(
+    r"^(theorem|lemma|def|noncomputable\s+def|opaque|abbrev|"
+    r"structure|class|instance|axiom|inductive)\s+"
+)
+
+
+def chunk_lean_file(filepath: Path, relative_path: str) -> list[dict]:
+    """Split a Lean file into chunks by declaration blocks.
+
+    Each chunk includes the declaration's preceding docstring/comments,
+    the signature, and the body. File-level header comments (module docs,
+    imports) are emitted as a separate chunk.
+    """
+    text = filepath.read_text(encoding="utf-8")
+    lines = text.split("\n")
+    chunks: list[dict] = []
+
+    # Find first declaration line
+    first_decl_line = None
+    for i, line in enumerate(lines):
+        if DECL_RE.match(line.lstrip()):
+            first_decl_line = i
+            break
+
+    # File header: everything before the first declaration
+    if first_decl_line and first_decl_line > 0:
+        header_text = "\n".join(lines[:first_decl_line]).strip()
+        if len(header_text) > 50:
+            chunks.append(
+                {
+                    "text": header_text[:2000],
+                    "file": relative_path,
+                    "lineStart": 1,
+                    "lineEnd": first_decl_line,
+                    "name": relative_path.replace(".lean", "").split("/")[-1]
+                    + " (module)",
+                }
+            )
+
+    # Locate all declaration start positions
+    block_starts: list[tuple[int, int, str]] = []  # (doc_start, decl_line, name)
+    for i, line in enumerate(lines):
+        stripped = line.lstrip()
+        m = DECL_RE.match(stripped)
+        if not m:
+            continue
+
+        # Walk backwards to find preceding docstring or comment block
+        doc_start = i
+        j = i - 1
+        in_block_comment = False
+        while j >= 0:
+            prev = lines[j].strip()
+            if prev.endswith("-/"):
+                in_block_comment = True
+                doc_start = j
+            if in_block_comment:
+                if prev.startswith("/-"):
+                    doc_start = j
+                    in_block_comment = False
+                j -= 1
+                continue
+            if prev.startswith("--"):
+                doc_start = j
+                j -= 1
+                continue
+            if prev == "":
+                # Allow one blank line between comment and declaration
+                if j == i - 1:
+                    j -= 1
+                    continue
+                break
+            break
+
+        # Extract declaration name
+        rest = stripped[m.end() :]
+        name_match = re.match(r"(\S+)", rest)
+        name = name_match.group(1) if name_match else "(anonymous)"
+
+        block_starts.append((min(doc_start, i), i, name))
+
+    # Create chunks from block boundaries
+    for idx, (doc_start, _decl_line, name) in enumerate(block_starts):
+        if idx + 1 < len(block_starts):
+            end_line = block_starts[idx + 1][0]
+        else:
+            end_line = len(lines)
+
+        block_text = "\n".join(lines[doc_start:end_line]).strip()
+        if len(block_text) > 30:
+            chunks.append(
+                {
+                    "text": block_text[:2000],
+                    "file": relative_path,
+                    "lineStart": doc_start + 1,
+                    "lineEnd": end_line,
+                    "name": name,
+                }
+            )
+
+    # If no declarations found, treat entire file as one chunk
+    if not block_starts and len(text.strip()) > 50:
+        chunks.append(
+            {
+                "text": text[:2000],
+                "file": relative_path,
+                "lineStart": 1,
+                "lineEnd": len(lines),
+                "name": relative_path.replace(".lean", "").split("/")[-1],
+            }
+        )
+
+    return chunks
+
+
+def main() -> None:
+    env = load_env()
+    # Shell env vars override .env file
+    dash_url = os.environ.get("PHYSPROOF_DASH_URL", env.get("PHYSPROOF_DASH_URL", ""))
+    sync_key = os.environ.get("PHYSPROOF_SYNC_KEY", env.get("PHYSPROOF_SYNC_KEY", ""))
+
+    if not dash_url or not sync_key:
+        print("Error: PHYSPROOF_DASH_URL and PHYSPROOF_SYNC_KEY must be set in .env")
+        sys.exit(1)
+
+    # Collect all .lean files
+    lean_files = sorted(LEAN_DIR.rglob("*.lean"))
+    print(f"Found {len(lean_files)} Lean files")
+
+    all_chunks: list[dict] = []
+    for filepath in lean_files:
+        relative = str(filepath.relative_to(PROJECT_ROOT))
+        file_chunks = chunk_lean_file(filepath, relative)
+        all_chunks.extend(file_chunks)
+        print(f"  {relative}: {len(file_chunks)} chunks")
+
+    print(f"\nTotal chunks: {len(all_chunks)}")
+
+    # POST to dashboard via curl (urllib blocked by Cloudflare bot detection)
+    payload = json.dumps({"chunks": all_chunks})
+    result = subprocess.run(
+        [
+            "curl", "-s", "-w", "\n%{http_code}",
+            "-X", "POST",
+            f"{dash_url}/api/search-index",
+            "-H", "Content-Type: application/json",
+            "-H", f"X-Sync-Key: {sync_key}",
+            "--data-binary", "@-",
+            "--max-time", "120",
+        ],
+        input=payload.encode("utf-8"),
+        capture_output=True,
+    )
+
+    output = result.stdout.decode("utf-8").strip()
+    lines = output.rsplit("\n", 1)
+    body = lines[0] if len(lines) > 1 else output
+    status = lines[1] if len(lines) > 1 else "0"
+
+    if result.returncode != 0 or not status.startswith("2"):
+        print(f"\nError {status}: {body}")
+        sys.exit(1)
+
+    try:
+        resp = json.loads(body)
+        print(f"\nIndex built successfully: {resp}")
+    except json.JSONDecodeError:
+        print(f"\nIndex built (status {status})")
+
+
+if __name__ == "__main__":
+    main()

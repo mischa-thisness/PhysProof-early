@@ -41,12 +41,6 @@ Ad-invariant bilinear form on a simple Lie algebra.
 * `LieAlgRep` -- representation of a Lie algebra g on a module V
 * `adjointRep` -- the adjoint representation Ad : G -> GL(g)
 * `fundamentalRep` -- the standard matrix representation
-
-## References
-
-* [Fulton & Harris, *Representation Theory: A First Course*](https://doi.org/10.1007/978-1-4612-0979-9)
-* [Hall, *Lie Groups, Lie Algebras, and Representations*, Chapter 4](https://doi.org/10.1007/978-3-319-13467-3)
-* [Knapp, *Lie Groups Beyond an Introduction*](https://doi.org/10.1007/978-1-4757-2453-0)
 -/
 
 import Mathlib

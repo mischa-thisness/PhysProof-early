@@ -56,11 +56,6 @@ Yang-Mills Hamiltonian H has the form σ(H) = {0} ∪ [Δ, ∞) with Δ > 0.
 The resolvent R(z, H) = (H - zI)⁻¹ is the main analytic tool for studying
 this spectrum -- the resolvent identity and its norm estimates control how
 the spectrum can be approximated and computed.
-
-## References
-
-* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VII-VIII](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
-* [Kato, *Perturbation Theory for Linear Operators*, Ch. V](https://doi.org/10.1007/978-3-642-66282-9)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.Adjoint

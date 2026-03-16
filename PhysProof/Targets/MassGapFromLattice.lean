@@ -63,15 +63,6 @@ provable (finite-dimensional Hilbert space), but the continuum limit
 requires controlling [asymptotic freedom](https://en.wikipedia.org/wiki/Asymptotic_freedom)
 non-perturbatively. [Balaban's 14 papers](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
 (1984-1989) made the most progress toward this goal.
-
-## References
-
-* [Wilson (1974), *Confinement of Quarks*](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
-* Kogut & Susskind (1975), Hamiltonian formulation of lattice gauge theory
-* Osterwalder & Seiler (1978), lattice reflection positivity
-* [Seiler (1982), mass gap on finite lattice](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
-* [Balaban (1984-1989), ultraviolet stability](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
-* [Creutz, *Quarks, Gluons and Lattices*](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
 -/
 
 import Mathlib

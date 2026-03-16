@@ -60,11 +60,6 @@ This file contains the formal definition of the mass gap: `HasMassGap T hsa E Δ
 states that 0 < Δ, that E((0, Δ)) = 0 (no spectrum between vacuum and first
 excitation), and that E([Δ, ∞)) ≠ 0 (excited states exist). This is the precise
 mathematical formulation at the heart of the Clay Millennium Problem.
-
-## References
-
-* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VII-VIII](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
-* [Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 4-5](https://doi.org/10.1007/978-94-007-4753-1)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.Spectrum

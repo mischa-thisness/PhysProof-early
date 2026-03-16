@@ -58,12 +58,6 @@ where f^{abc} are the SU(3) structure constants.
 
 The Yang-Mills action S[A] = (1/4g^2) int F_mu_nu^a F^{mu nu,a} d^4x is the starting point
 for the millennium problem.
-
-## References
-
-* [Atiyah & Bott, *The Yang-Mills Equations over Riemann Surfaces* (1983)](https://doi.org/10.1098/rsta.1983.0017)
-* [Donaldson & Kronheimer, *The Geometry of Four-Manifolds*](https://doi.org/10.1093/oso/9780198535539.001.0001)
-* [Nakahara, *Geometry, Topology and Physics*, Chapter 10](https://doi.org/10.1201/9781315275826)
 -/
 
 import Mathlib

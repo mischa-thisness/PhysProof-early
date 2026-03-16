@@ -63,13 +63,6 @@ decay rate, and OS reconstruction gives a Wightman theory with mass gap Delta.
 ## Sorry status
 
 All proofs are `sorry`-filled. The theorem statements are the contribution.
-
-## References
-
-- [Osterwalder & Schrader (1973)](https://doi.org/10.1007/BF01645738), *Axioms for Euclidean Green's Functions I*
-- Osterwalder & Schrader (1975), *Axioms for Euclidean Green's Functions II*
-- [Glimm & Jaffe, *Quantum Physics*](https://doi.org/10.1007/978-1-4612-4728-9), Ch. 6-7
-- Simon, *The P(phi)_2 Euclidean (Quantum) Field Theory*, Ch. II
 -/
 
 import Mathlib

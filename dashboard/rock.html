@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhysProof Rock</title>
+<style>
+  body { margin: 0; background: #0d0d0d; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  svg { max-width: 600px; width: 100%; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Rock gradient -->
+    <radialGradient id="rock-grad" cx="45%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#5a5a48"/>
+      <stop offset="40%" stop-color="#3d3d30"/>
+      <stop offset="100%" stop-color="#252520"/>
+    </radialGradient>
+    <!-- Rock highlight -->
+    <radialGradient id="rock-hi" cx="35%" cy="25%" r="40%">
+      <stop offset="0%" stop-color="#7a7a60" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#3d3d30" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Bead gradient -->
+    <radialGradient id="bead-grad" cx="40%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#e8dcc8"/>
+      <stop offset="70%" stop-color="#c4b89a"/>
+      <stop offset="100%" stop-color="#a89878"/>
+    </radialGradient>
+    <!-- Spacer bead gradient -->
+    <radialGradient id="spacer-grad" cx="40%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#8b5e6b"/>
+      <stop offset="100%" stop-color="#5a3040"/>
+    </radialGradient>
+    <!-- Glitter goo gradient -->
+    <radialGradient id="goo-grad" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#2a6b4a" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#1a4a32" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0f2a1a" stop-opacity="0.15"/>
+    </radialGradient>
+    <!-- Sparkle filter -->
+    <filter id="sparkle-blur">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="goo-blur">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- === ROCK === -->
+  <!-- Shadow — irregular to match rock shape -->
+  <path d="M70 338 Q120 355 200 350 Q280 358 340 348 Q400 340 440 345 Q450 350 420 355 Q350 365 250 362 Q150 365 90 355 Z"
+        fill="#0a0a08" opacity="0.45" filter="url(#goo-blur)"/>
+
+  <!-- Main rock body — very jagged, broken, irregular -->
+  <path d="M92 198 L78 180 L72 158 L75 140 L82 122 L98 105 L108 95
+           L122 84 L138 78 L152 72 L168 80 L178 70 L198 74 L212 66
+           L232 62 L248 58 L262 64 L278 60 L298 68 L312 62 L332 72
+           L348 78 L358 88 L372 92 L388 102 L398 115 L410 128
+           L420 138 L430 155 L438 172 L445 192 L448 210 L445 228
+           L438 248 L428 262 L415 278 L402 290 L388 302 L372 312
+           L358 320 L342 328 L322 332 L305 338 L285 342 L262 345
+           L242 342 L222 340 L202 335 L182 328 L165 320 L148 308
+           L132 295 L118 280 L108 265 L98 248 L88 232 L82 218 Z"
+        fill="url(#rock-grad)" stroke="#1a1a12" stroke-width="1.5"/>
+
+  <!-- Rock highlight layer -->
+  <path d="M92 198 L78 180 L72 158 L75 140 L82 122 L98 105 L108 95
+           L122 84 L138 78 L152 72 L168 80 L178 70 L198 74 L212 66
+           L232 62 L248 58 L262 64 L278 60 L298 68 L312 62 L332 72
+           L348 78 L358 88 L372 92 L388 102 L398 115 L410 128
+           L420 138 L430 155 L438 172 L445 192 L448 210 L445 228
+           L438 248 L428 262 L415 278 L402 290 L388 302 L372 312
+           L358 320 L342 328 L322 332 L305 338 L285 342 L262 345
+           L242 342 L222 340 L202 335 L182 328 L165 320 L148 308
+           L132 295 L118 280 L108 265 L98 248 L88 232 L82 218 Z"
+        fill="url(#rock-hi)"/>
+
+  <!-- Large angular facets — flat planes catching light -->
+  <path d="M138 78 L178 70 L198 74 L185 115 L155 108 L130 100 Z" fill="#4a4a38" opacity="0.18"/>
+  <path d="M278 60 L312 62 L332 72 L348 78 L335 110 L300 100 L282 88 Z" fill="#3a3a2a" opacity="0.15"/>
+  <path d="M420 138 L438 172 L445 192 L448 210 L435 195 L425 160 Z" fill="#4a4a38" opacity="0.12"/>
+  <path d="M82 218 L88 232 L98 248 L108 265 L95 250 L80 225 Z" fill="#3a3a2a" opacity="0.1"/>
+  <path d="M232 62 L262 64 L278 60 L268 90 L245 88 L235 80 Z" fill="#454535" opacity="0.1"/>
+  <path d="M388 302 L372 312 L358 320 L342 328 L355 305 L380 290 Z" fill="#353528" opacity="0.1"/>
+  <path d="M148 308 L165 320 L182 328 L170 310 L145 298 Z" fill="#3a3a2a" opacity="0.08"/>
+
+  <!-- Deep cracks — jagged lines -->
+  <path d="M140 90 L158 125 L150 160 L155 195 L148 218" fill="none" stroke="#12120c" stroke-width="1.4" opacity="0.55"/>
+  <path d="M315 70 L328 108 L320 148 L325 185 L318 220 L325 248" fill="none" stroke="#12120c" stroke-width="1.2" opacity="0.5"/>
+  <path d="M200 328 L235 310 L265 315 L298 308 L325 318" fill="none" stroke="#12120c" stroke-width="1.0" opacity="0.4"/>
+  <path d="M425 158 L412 195 L418 232 L408 260" fill="none" stroke="#12120c" stroke-width="0.9" opacity="0.35"/>
+  <path d="M82 165 L100 190 L92 225 L102 252" fill="none" stroke="#12120c" stroke-width="0.8" opacity="0.35"/>
+  <path d="M248 62 L255 100 L248 138" fill="none" stroke="#12120c" stroke-width="0.7" opacity="0.3"/>
+  <path d="M390 108 L378 140 L385 172" fill="none" stroke="#12120c" stroke-width="0.7" opacity="0.3"/>
+  <path d="M118 280 L140 268 L158 282" fill="none" stroke="#12120c" stroke-width="0.6" opacity="0.25"/>
+
+  <!-- Micro fractures and grain -->
+  <path d="M175 88 L205 98 L228 88 L250 95" fill="none" stroke="#2a2a1e" stroke-width="0.6" opacity="0.4"/>
+  <path d="M345 92 L368 112 L392 125" fill="none" stroke="#2a2a1e" stroke-width="0.5" opacity="0.35"/>
+  <path d="M115 235 L148 228 L178 242 L205 232 L225 245" fill="none" stroke="#2a2a1e" stroke-width="0.5" opacity="0.3"/>
+  <path d="M335 258 L362 248 L388 268 L402 258" fill="none" stroke="#2a2a1e" stroke-width="0.5" opacity="0.25"/>
+  <path d="M218 96 L245 110 L272 102 L295 112" fill="none" stroke="#2a2a1e" stroke-width="0.4" opacity="0.3"/>
+  <path d="M155 268 L188 258 L218 272 L248 262" fill="none" stroke="#2a2a1e" stroke-width="0.4" opacity="0.25"/>
+  <path d="M300 270 L328 260 L350 275" fill="none" stroke="#2a2a1e" stroke-width="0.4" opacity="0.22"/>
+  <path d="M108 140 L128 148 L142 138" fill="none" stroke="#2a2a1e" stroke-width="0.3" opacity="0.25"/>
+  <path d="M398 180 L418 188 L430 178" fill="none" stroke="#2a2a1e" stroke-width="0.3" opacity="0.2"/>
+
+  <!-- Chipped edge highlights — bright angular edges -->
+  <path d="M98 105 L122 84 L138 78 L152 72" fill="none" stroke="#6a6a55" stroke-width="1.2" opacity="0.3"/>
+  <path d="M232 62 L248 58 L262 64 L278 60 L298 68" fill="none" stroke="#6a6a55" stroke-width="0.9" opacity="0.25"/>
+  <path d="M398 115 L410 128 L420 138" fill="none" stroke="#5a5a48" stroke-width="0.8" opacity="0.22"/>
+  <path d="M72 158 L75 140 L82 122" fill="none" stroke="#5a5a48" stroke-width="0.7" opacity="0.2"/>
+  <path d="M168 80 L178 70 L198 74" fill="none" stroke="#5a5a48" stroke-width="0.6" opacity="0.18"/>
+  <path d="M358 88 L372 92 L388 102" fill="none" stroke="#5a5a48" stroke-width="0.6" opacity="0.15"/>
+
+  <!-- Mineral speckles and pits -->
+  <circle cx="175" cy="125" r="2.0" fill="#4a4a38" opacity="0.3"/>
+  <circle cx="295" cy="135" r="2.5" fill="#3a3a2a" opacity="0.25"/>
+  <circle cx="385" cy="195" r="2.0" fill="#4a4a38" opacity="0.2"/>
+  <circle cx="125" cy="248" r="1.8" fill="#3a3a2a" opacity="0.25"/>
+  <circle cx="348" cy="275" r="1.5" fill="#4a4a38" opacity="0.2"/>
+  <circle cx="238" cy="308" r="2.0" fill="#3a3a2a" opacity="0.2"/>
+  <circle cx="158" cy="178" r="1.2" fill="#5a5a48" opacity="0.22"/>
+  <circle cx="405" cy="242" r="1.5" fill="#4a4a38" opacity="0.15"/>
+  <circle cx="215" cy="140" r="1.0" fill="#555545" opacity="0.2"/>
+  <circle cx="365" cy="145" r="1.3" fill="#4a4a3a" opacity="0.18"/>
+  <circle cx="110" cy="195" r="0.8" fill="#555545" opacity="0.15"/>
+  <circle cx="420" cy="215" r="1.0" fill="#4a4a38" opacity="0.12"/>
+
+
+  <!-- === LIPSTICK AROUND ROUND HOLE === -->
+  <g id="glitter-goo">
+    <!-- Lipstick ring smeared all around the hole -->
+    <circle cx="252" cy="280" r="32" fill="#8b1a3a" opacity="0.45" filter="url(#goo-blur)"/>
+    <circle cx="252" cy="280" r="28" fill="#6b1230" opacity="0.35" filter="url(#goo-blur)"/>
+    <!-- Bright lipstick ring -->
+    <circle cx="252" cy="280" r="26" fill="none" stroke="#d4365c" stroke-width="8" opacity="0.4"/>
+    <!-- Glossy highlight ring -->
+    <circle cx="252" cy="280" r="24" fill="none" stroke="#ff6b8a" stroke-width="3" opacity="0.25"/>
+    <!-- Inner shimmer -->
+    <circle cx="252" cy="280" r="20" fill="none" stroke="#ff88aa" stroke-width="1.5" opacity="0.15"/>
+
+    <!-- Dark round hole -->
+    <circle cx="252" cy="280" r="16" fill="#080805" opacity="0.85"/>
+    <circle cx="252" cy="280" r="13" fill="#040403" opacity="0.9"/>
+    <circle cx="252" cy="281" r="9" fill="#020201"/>
+
+    <!-- Messy lipstick swirls around the hole -->
+    <!-- Outer swirl — clockwise arc -->
+    <path d="M225 258 Q200 250 192 268 Q185 290 198 308 Q215 328 242 330 Q270 332 295 318 Q318 302 322 278 Q325 255 308 242 Q290 232 270 238"
+          fill="none" stroke="#d4365c" stroke-width="4.5" opacity="0.35" stroke-linecap="round"/>
+    <!-- Second swirl — tighter, offset -->
+    <path d="M268 254 Q295 250 305 268 Q312 288 298 305 Q280 320 258 318 Q235 315 225 298 Q218 280 230 265"
+          fill="none" stroke="#c42850" stroke-width="3.5" opacity="0.3" stroke-linecap="round"/>
+    <!-- Wild smudge arcs — messy finger swipes -->
+    <path d="M220 262 Q190 248 178 258 Q168 272 178 290" fill="none" stroke="#d4365c" stroke-width="5" opacity="0.3" stroke-linecap="round"/>
+    <path d="M282 258 Q312 245 325 258 Q335 275 325 295" fill="none" stroke="#d4365c" stroke-width="4.5" opacity="0.28" stroke-linecap="round"/>
+    <path d="M238 302 Q225 325 235 335 Q248 340 268 332 Q285 322 278 305" fill="none" stroke="#c42850" stroke-width="4" opacity="0.25" stroke-linecap="round"/>
+    <path d="M245 255 Q238 235 248 225 Q260 220 272 228 Q280 240 272 255" fill="none" stroke="#d4365c" stroke-width="3.5" opacity="0.25" stroke-linecap="round"/>
+    <!-- Splatter flicks -->
+    <path d="M195 255 Q185 248 180 242" fill="none" stroke="#d4365c" stroke-width="2.5" opacity="0.3" stroke-linecap="round"/>
+    <path d="M315 252 Q325 245 332 240" fill="none" stroke="#d4365c" stroke-width="2" opacity="0.28" stroke-linecap="round"/>
+    <path d="M215 325 Q205 335 198 340" fill="none" stroke="#c42850" stroke-width="2" opacity="0.22" stroke-linecap="round"/>
+    <path d="M295 322 Q305 332 312 338" fill="none" stroke="#c42850" stroke-width="2" opacity="0.22" stroke-linecap="round"/>
+    <path d="M175 285 Q165 288 158 285" fill="none" stroke="#d4365c" stroke-width="2" opacity="0.2" stroke-linecap="round"/>
+    <path d="M330 280 Q340 282 348 278" fill="none" stroke="#d4365c" stroke-width="2" opacity="0.2" stroke-linecap="round"/>
+    <!-- Glossy highlights on the swirls -->
+    <path d="M228 260 Q205 252 195 265 Q188 282 198 302" fill="none" stroke="#ff6b8a" stroke-width="2" opacity="0.2" stroke-linecap="round"/>
+    <path d="M278 256 Q300 250 310 265 Q316 282 305 300" fill="none" stroke="#ff6b8a" stroke-width="1.8" opacity="0.18" stroke-linecap="round"/>
+    <path d="M240 300 Q230 318 240 328 Q255 335 272 325" fill="none" stroke="#ff6b8a" stroke-width="1.5" opacity="0.16" stroke-linecap="round"/>
+    <path d="M248 258 Q242 242 252 232 Q265 228 275 238" fill="none" stroke="#ff6b8a" stroke-width="1.5" opacity="0.16" stroke-linecap="round"/>
+
+    <!-- Glitter particles all around the hole — pinks, golds, warm -->
+    <!-- Top -->
+    <circle cx="245" cy="255" r="1.8" fill="#ff4488" opacity="0.9"><animate attributeName="opacity" values="0.9;0.2;0.9" dur="1.3s" repeatCount="indefinite"/></circle>
+    <circle cx="260" cy="252" r="1.3" fill="#ffaa44" opacity="0.7"><animate attributeName="opacity" values="0.7;0.1;0.7" dur="1.9s" repeatCount="indefinite"/></circle>
+    <circle cx="240" cy="245" r="1.0" fill="#ffdd66" opacity="0.6"><animate attributeName="opacity" values="0.6;0.1;0.6" dur="2.2s" repeatCount="indefinite"/></circle>
+    <!-- Top-right -->
+    <circle cx="278" cy="260" r="1.6" fill="#ff66aa" opacity="0.85"><animate attributeName="opacity" values="0.85;0.15;0.85" dur="1.5s" repeatCount="indefinite"/></circle>
+    <circle cx="292" cy="258" r="1.2" fill="#ffcc88" opacity="0.7"><animate attributeName="opacity" values="0.7;0.2;0.7" dur="2.0s" repeatCount="indefinite"/></circle>
+    <!-- Right -->
+    <circle cx="285" cy="278" r="1.7" fill="#ff4488" opacity="0.85"><animate attributeName="opacity" values="0.85;0.2;0.85" dur="1.4s" repeatCount="indefinite"/></circle>
+    <circle cx="300" cy="282" r="1.4" fill="#ffaa44" opacity="0.7"><animate attributeName="opacity" values="0.7;0.1;0.7" dur="1.8s" repeatCount="indefinite"/></circle>
+    <!-- Bottom-right -->
+    <circle cx="275" cy="298" r="1.5" fill="#ff5588" opacity="0.8"><animate attributeName="opacity" values="0.8;0.15;0.8" dur="1.6s" repeatCount="indefinite"/></circle>
+    <circle cx="284" cy="312" r="1.3" fill="#ffdd66" opacity="0.7"><animate attributeName="opacity" values="0.7;0.1;0.7" dur="2.1s" repeatCount="indefinite"/></circle>
+    <!-- Bottom -->
+    <circle cx="255" cy="305" r="1.8" fill="#ff4466" opacity="0.9"><animate attributeName="opacity" values="0.9;0.15;0.9" dur="1.3s" repeatCount="indefinite"/></circle>
+    <circle cx="260" cy="318" r="1.2" fill="#ff88aa" opacity="0.7"><animate attributeName="opacity" values="0.7;0.2;0.7" dur="2.0s" repeatCount="indefinite"/></circle>
+    <!-- Bottom-left -->
+    <circle cx="232" cy="300" r="1.6" fill="#ff66aa" opacity="0.85"><animate attributeName="opacity" values="0.85;0.1;0.85" dur="1.5s" repeatCount="indefinite"/></circle>
+    <circle cx="222" cy="314" r="1.4" fill="#ffcc88" opacity="0.7"><animate attributeName="opacity" values="0.7;0.15;0.7" dur="1.9s" repeatCount="indefinite"/></circle>
+    <!-- Left -->
+    <circle cx="222" cy="278" r="1.7" fill="#ff4488" opacity="0.85"><animate attributeName="opacity" values="0.85;0.2;0.85" dur="1.4s" repeatCount="indefinite"/></circle>
+    <circle cx="205" cy="280" r="1.3" fill="#ffaa44" opacity="0.7"><animate attributeName="opacity" values="0.7;0.1;0.7" dur="2.0s" repeatCount="indefinite"/></circle>
+    <!-- Top-left -->
+    <circle cx="228" cy="262" r="1.5" fill="#ff5588" opacity="0.8"><animate attributeName="opacity" values="0.8;0.15;0.8" dur="1.6s" repeatCount="indefinite"/></circle>
+    <circle cx="212" cy="258" r="1.2" fill="#ffdd66" opacity="0.7"><animate attributeName="opacity" values="0.7;0.1;0.7" dur="2.2s" repeatCount="indefinite"/></circle>
+    <!-- Sparkle stars around the ring -->
+    <text x="245" y="250" font-size="5" fill="#ffccdd" opacity="0.8" text-anchor="middle"><animate attributeName="opacity" values="0.8;0;0.8" dur="1.5s" repeatCount="indefinite"/>&#x2726;</text>
+    <text x="290" y="268" font-size="5" fill="#ffaacc" opacity="0.8" text-anchor="middle"><animate attributeName="opacity" values="0;0.9;0" dur="1.8s" repeatCount="indefinite"/>&#x2726;</text>
+    <text x="295" y="290" font-size="4" fill="#ffddaa" opacity="0.7" text-anchor="middle"><animate attributeName="opacity" values="0.7;0;0.7" dur="1.6s" repeatCount="indefinite"/>&#x2726;</text>
+    <text x="280" y="315" font-size="5" fill="#ffbb88" opacity="0.8" text-anchor="middle"><animate attributeName="opacity" values="0.8;0;0.8" dur="2.0s" repeatCount="indefinite"/>&#x2726;</text>
+    <text x="252" y="320" font-size="4" fill="#ff88bb" opacity="0.7" text-anchor="middle"><animate attributeName="opacity" values="0;0.8;0" dur="2.2s" repeatCount="indefinite"/>&#x2726;</text>
+    <text x="218" y="312" font-size="5" fill="#ffccaa" opacity="0.8" text-anchor="middle"><animate attributeName="opacity" values="0.8;0;0.8" dur="1.7s" repeatCount="indefinite"/>&#x2726;</text>
+    <text x="208" y="270" font-size="4" fill="#ffaadd" opacity="0.7" text-anchor="middle"><animate attributeName="opacity" values="0;0.8;0" dur="2.4s" repeatCount="indefinite"/>&#x2726;</text>
+    <text x="260" y="248" font-size="4" fill="#ff88cc" opacity="0.7" text-anchor="middle"><animate attributeName="opacity" values="0.7;0;0.7" dur="1.9s" repeatCount="indefinite"/>&#x2726;</text>
+  </g>
+
+  <!-- === FRIENDSHIP BRACELET === -->
+  <g id="bracelet">
+    <!-- String (behind beads) — generated by JS to match bead curve exactly -->
+    <path id="bracelet-string" fill="none" stroke="#3a2020" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Left spacer beads (stacked discs) -->
+    <g transform="translate(65,146) rotate(-20)">
+      <ellipse cx="0" cy="-6" rx="6" ry="3" fill="#6b3a4a" stroke="#4a2030" stroke-width="0.5"/>
+      <ellipse cx="0" cy="-2" rx="6" ry="3" fill="#8b4a5a" stroke="#5a2840" stroke-width="0.5"/>
+      <ellipse cx="0" cy="2" rx="6" ry="3" fill="#7b4050" stroke="#4a2838" stroke-width="0.5"/>
+      <ellipse cx="0" cy="6" rx="6" ry="3" fill="#6b3848" stroke="#4a2030" stroke-width="0.5"/>
+    </g>
+
+    <!-- Right spacer beads (stacked discs) -->
+    <g transform="translate(435,146) rotate(20)">
+      <ellipse cx="0" cy="-6" rx="6" ry="3" fill="#6b3a4a" stroke="#4a2030" stroke-width="0.5"/>
+      <ellipse cx="0" cy="-2" rx="6" ry="3" fill="#8b4a5a" stroke="#5a2840" stroke-width="0.5"/>
+      <ellipse cx="0" cy="2" rx="6" ry="3" fill="#7b4050" stroke="#4a2838" stroke-width="0.5"/>
+      <ellipse cx="0" cy="6" rx="6" ry="3" fill="#6b3848" stroke="#4a2030" stroke-width="0.5"/>
+    </g>
+
+    <!-- Letter beads (generated by JS) -->
+    <g id="bead-group"></g>
+  </g>
+
+  <!-- Subtle vignette overlay -->
+  <rect width="500" height="380" fill="url(#rock-grad)" opacity="0" pointer-events="none"/>
+</svg>
+
+<script>
+// Dynamic bead text - fetches last proof from PhysProof dashboard
+var DEFAULT_TEXT = 'PHYSPROOF';
+
+function createBeads(text) {
+  var group = document.getElementById('bead-group');
+  group.innerHTML = '';
+  var stringEl = document.getElementById('bracelet-string');
+  var chars = text.toUpperCase().split('');
+  var n = chars.length;
+
+  // Bracelet arc — beads droop down in a catenary-like arch
+  var startX = 85, endX = 418;
+  var topY = 145;   // height at the edges
+  var bottomY = 210; // deepest sag at center
+  var droopAmount = bottomY - topY;
+
+  for (var i = 0; i < n; i++) {
+    var t = (i + 0.5) / n;
+    var x = startX + t * (endX - startX);
+    // Parabolic droop: deepest at center (t=0.5), flat at edges
+    var sag = droopAmount * Math.sin(t * Math.PI);
+    var y = topY + sag;
+    // Rotation follows the slope of the curve (derivative of sin)
+    var slope = droopAmount * Math.PI * Math.cos(t * Math.PI) / (endX - startX);
+    var rot = Math.atan(slope) * (180 / Math.PI);
+
+    var bead = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    bead.setAttribute('transform', 'translate(' + x + ',' + y + ') rotate(' + rot + ')');
+
+    // Bead body
+    var circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', '0');
+    circle.setAttribute('cy', '0');
+    circle.setAttribute('r', '13');
+    circle.setAttribute('fill', 'url(#bead-grad)');
+    circle.setAttribute('stroke', '#8a7a60');
+    circle.setAttribute('stroke-width', '0.8');
+    bead.appendChild(circle);
+
+    // Bead highlight
+    var hi = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    hi.setAttribute('cx', '-3');
+    hi.setAttribute('cy', '-4');
+    hi.setAttribute('r', '5');
+    hi.setAttribute('fill', '#f0e8d8');
+    hi.setAttribute('opacity', '0.25');
+    bead.appendChild(hi);
+
+    // String hole (subtle)
+    var hole = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    hole.setAttribute('cx', '0');
+    hole.setAttribute('cy', '0');
+    hole.setAttribute('r', '2');
+    hole.setAttribute('fill', '#5a5040');
+    hole.setAttribute('opacity', '0.3');
+    bead.appendChild(hole);
+
+    // Letter
+    var letter = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    letter.setAttribute('x', '0');
+    letter.setAttribute('y', '1.5');
+    letter.setAttribute('text-anchor', 'middle');
+    letter.setAttribute('dominant-baseline', 'middle');
+    letter.setAttribute('font-family', "'Arial Black', 'Helvetica Neue', sans-serif");
+    letter.setAttribute('font-size', '11');
+    letter.setAttribute('font-weight', '800');
+    letter.setAttribute('fill', '#2a2a20');
+    letter.setAttribute('opacity', '0.85');
+    letter.textContent = chars[i];
+    bead.appendChild(letter);
+
+    group.appendChild(bead);
+  }
+
+  // Generate string path matching the exact bead curve
+  var pts = [];
+  var steps = 40;
+  for (var j = 0; j <= steps; j++) {
+    var st = j / steps;
+    var sx = startX + st * (endX - startX);
+    var sy = topY + droopAmount * Math.sin(st * Math.PI);
+    pts.push((j === 0 ? 'M' : 'L') + sx.toFixed(1) + ' ' + sy.toFixed(1));
+  }
+  // Extend string to spacer bead positions
+  stringEl.setAttribute('d', 'M60 143 L' + (startX).toFixed(1) + ' ' + topY + ' ' + pts.join(' ') + ' L440 143');
+}
+
+// Fetch last proof from PhysProof API
+function fetchLastProof() {
+  fetch('https://physproof.thisness.us/api/state')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      // Path: data.state.sorry_db.sorrys
+      var sorrys = (data.state && data.state.sorry_db && data.state.sorry_db.sorrys) || [];
+      var done = sorrys.filter(function(s) {
+        return s.status === 'done' && s.name && !s.name.startsWith('unknown');
+      });
+      // Sort by last_attempt descending
+      done.sort(function(a, b) {
+        return (b.last_attempt || '').localeCompare(a.last_attempt || '');
+      });
+      if (done.length > 0) {
+        // Strip kind prefix (def, theorem, etc.) and extract short name
+        var name = done[0].name || '';
+        var parts = name.split(' ');
+        var ident = parts.length > 1 ? parts.slice(1).join(' ') : parts[0];
+        // Use last segment after dots, convert camelCase/snake_case to spaced
+        var short = ident.split('.').pop()
+          .replace(/_/g, ' ')
+          .replace(/([a-z])([A-Z])/g, '$1 $2');
+        // Truncate to fit beads
+        if (short.length > 18) short = short.substring(0, 18);
+        if (short.length > 0) {
+          createBeads(short);
+          return;
+        }
+      }
+      createBeads(DEFAULT_TEXT);
+    })
+    .catch(function() {
+      createBeads(DEFAULT_TEXT);
+    });
+}
+
+// Init
+fetchLastProof();
+// Refresh every 30 seconds
+setInterval(fetchLastProof, 30000);
+</script>
+</body>
+</html>

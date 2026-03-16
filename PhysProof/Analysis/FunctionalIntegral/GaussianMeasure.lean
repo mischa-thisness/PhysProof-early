@@ -49,12 +49,6 @@ measure (for the free part e^{-S_0}) perturbed by the interaction. Making this
 rigorous requires Gaussian measures on infinite-dimensional function spaces.
 The Cameron-Martin theorem characterises which translations preserve absolute
 continuity -- essential for understanding symmetries of the path integral.
-
-## References
-
-* [Glimm & Jaffe, *Quantum Physics: A Functional Integral Point of View*, Ch. 3](https://doi.org/10.1007/978-1-4612-4728-9)
-* [Bogachev, *Gaussian Measures*, AMS Surveys and Monographs 62](https://bookstore.ams.org/surv-62)
-* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II](https://doi.org/10.1016/B978-0-12-585002-5.X5001-8)
 -/
 
 import Mathlib.MeasureTheory.Measure.MeasureSpace

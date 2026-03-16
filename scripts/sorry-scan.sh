@@ -119,6 +119,11 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
     file_nodes = extract_dashboard_nodes(filepath, content)
     all_nodes.extend(file_nodes)
 
+    # Count axiom declarations in this file
+    axiom_count = len(re.findall(r'^axiom\s+', content, re.MULTILINE))
+    for fn in file_nodes:
+        fn['axiom_count'] = axiom_count
+
     # Find all declarations with their line numbers
     decls = []
     for m in DECL_RE.finditer(content):
@@ -387,7 +392,7 @@ os.replace(tmp_file, db_file)
 
 print(f"Sorry database updated: {len(open_entries)} declarations, {total_sorry_tokens} sorry tokens, {len(done_entries)} done, {len(all_nodes)} dashboard nodes")
 if done_entries:
-    new_done = [s for s in done_entries if s.get('last_attempt', '').startswith(datetime.now().strftime('%Y-%m-%d'))]
+    new_done = [s for s in done_entries if (s.get('last_attempt') or '').startswith(datetime.now().strftime('%Y-%m-%d'))]
     if new_done:
         print(f"  {len(new_done)} newly resolved today!")
 PYEOF

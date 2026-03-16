@@ -66,12 +66,6 @@ operator spectral framework used for the
 [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/).
 The `toUnboundedOperator` wrapper shows that `HasMassGap` applies
 uniformly from a 2-site SSH chain to infinite-dimensional QFT Hamiltonians.
-
-## References
-
-* [Ashcroft & Mermin, *Solid State Physics*, Ch. 10](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
-* [Kittel, *Introduction to Solid State Physics*, Ch. 9](https://en.wikipedia.org/wiki/Introduction_to_Solid_State_Physics)
-* [Su, Schrieffer & Heeger, PRL 42, 1698 (1979)](https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model)
 -/
 
 import PhysProof.Physics.CondensedMatter.CrystalLattice

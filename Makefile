@@ -47,6 +47,9 @@ scan:
 targets: scan
 	@python3 scripts/next-target.py
 
+search-index:
+	@python3 scripts/build-search-index.py
+
 stats: scan
 	@echo ""
 	@echo "═══ PhysProof Statistics ═══"

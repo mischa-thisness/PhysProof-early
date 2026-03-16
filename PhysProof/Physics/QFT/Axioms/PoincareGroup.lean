@@ -51,12 +51,6 @@ while half-integer-spin representations require the double cover SL(2,C).
 * `PhysProof.SL2C` -- SL(2,C) as the universal cover of SO+(1,3)
 * `PhysProof.PoincareCover` -- universal cover R^4 x| SL(2,C)
 * `PhysProof.PoincareRep` -- unitary representation on Hilbert space
-
-## References
-
-* [Weinberg, *The Quantum Theory of Fields*](https://doi.org/10.1017/CBO9781139644167), Vol. I, Ch. 2
-* Varadarajan, *Geometry of Quantum Theory*, Ch. IX
-* [Streater & Wightman, *PCT, Spin and Statistics*](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
 -/
 
 import PhysProof.Foundations.Convention

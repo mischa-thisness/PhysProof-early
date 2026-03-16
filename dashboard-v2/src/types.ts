@@ -11,6 +11,33 @@ export interface Env {
   PHYSPROOF_GSD: KVNamespace;
   WEBSOCKET_ROOM: DurableObjectNamespace<WebSocketRoom>;
   SYNC_KEY: string;
+  AI: Ai;
+}
+
+/**
+ * A text chunk from a Lean source file, used for search indexing.
+ */
+export interface SearchChunk {
+  text: string;
+  file: string;
+  lineStart: number;
+  lineEnd: number;
+  name?: string;
+}
+
+/**
+ * A search chunk with its embedding vector.
+ */
+export interface SearchIndexEntry extends SearchChunk {
+  embedding: number[];
+}
+
+/**
+ * The full search index stored in KV under the "search-index" key.
+ */
+export interface SearchIndex {
+  chunks: SearchIndexEntry[];
+  built_at: string;
 }
 
 /**

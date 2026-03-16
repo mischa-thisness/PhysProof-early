@@ -61,11 +61,6 @@ Both are spectral gaps of Hamiltonians -- `HasMassGap` applied to different
 operators. The lattice structure defined here feeds into `TightBinding.lean`
 and `BlochTheory.lean`, which establish band gaps as instances of the
 same `HasMassGap` predicate used for Yang-Mills.
-
-## References
-
-* [Ashcroft & Mermin, *Solid State Physics*, Ch. 4-5](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
-* [Kittel, *Introduction to Solid State Physics*, Ch. 1-2](https://en.wikipedia.org/wiki/Introduction_to_Solid_State_Physics)
 -/
 
 import Mathlib.Analysis.InnerProductSpace.Basic

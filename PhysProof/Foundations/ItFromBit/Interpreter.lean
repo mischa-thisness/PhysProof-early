@@ -55,11 +55,6 @@ question is reduced to a finite spectrum, this interpreter runs the BF
 program that answers it -- connecting the
 [Millennium Prize Problem](https://en.wikipedia.org/wiki/Millennium_Prize_Problems)
 to concrete computation.
-
-## References
-
-* [Mueller, U. (1993), Brainfuck language specification](https://en.wikipedia.org/wiki/Brainfuck)
-* [Wheeler, J. A. (1990), "Information, Physics, Quantum"](https://philpapers.org/rec/WHEIFB)
 -/
 
 import PhysProof.Foundations.ItFromBit.Brainfuck

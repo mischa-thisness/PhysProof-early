@@ -56,12 +56,6 @@ The reverse direction is equally powerful: if a BF program finds a gap in
 *every* finite approximation, the continuous operator must have a mass gap.
 This is Wheeler's thesis made rigorous at the level of
 [spectral theory](https://en.wikipedia.org/wiki/Spectral_theorem).
-
-## References
-
-* [Wheeler, J. A. (1990), "Information, Physics, Quantum"](https://philpapers.org/rec/WHEIFB)
-* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
-* [Jaffe & Witten, Clay Millennium Problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
 -/
 
 import PhysProof.Foundations.ItFromBit.ItFromBit

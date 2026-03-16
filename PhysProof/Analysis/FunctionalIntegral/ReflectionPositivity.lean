@@ -54,13 +54,6 @@ the positive-time half-space {tau > 0},
 This positivity allows constructing a physical Hilbert space via
 GNS-like quotient construction, and the Hamiltonian is the generator
 of tau-translations on this space.
-
-## References
-
-* [Osterwalder & Schrader, Commun. Math. Phys. 31 (1973)](https://doi.org/10.1007/BF01645738)
-* [Osterwalder & Schrader, Commun. Math. Phys. 42 (1975)](https://doi.org/10.1007/BF01608978)
-* [Glimm & Jaffe, *Quantum Physics*, Ch. 6](https://doi.org/10.1007/978-1-4612-4728-9)
-* [Neeb & Olafsson, *Reflection Positivity*, arXiv:1802.09037](https://arxiv.org/abs/1802.09037)
 -/
 
 import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure

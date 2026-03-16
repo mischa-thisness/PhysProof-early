@@ -62,11 +62,6 @@ It lets us decompose the Hamiltonian's spectrum and ask whether
 problem statement is not even well-defined. The Borel functional calculus
 further enables defining e^{-iHt} (time evolution) and e^{-βH} (partition
 function), both essential for constructive QFT approaches.
-
-## References
-
-* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Thm VIII.4](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
-* [Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Thm 5.9](https://doi.org/10.1007/978-94-007-4753-1)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure

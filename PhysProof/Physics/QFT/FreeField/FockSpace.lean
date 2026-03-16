@@ -61,12 +61,6 @@ For fermions, the canonical anti-commutation relations (CAR):
 
 All are `sorry`-filled stubs -- the Fock space construction is not yet
 in Mathlib. We use sorry'd opaque types as placeholders.
-
-## References
-
-- [Reed & Simon, *Methods of Modern Mathematical Physics*](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics) Vol. II, X.7
-- Folland, *Quantum Field Theory: A Tourist Guide*, Ch. 4
-- [Glimm & Jaffe, *Quantum Physics*](https://doi.org/10.1007/978-1-4612-4728-9), Ch. 3
 -/
 
 import Mathlib

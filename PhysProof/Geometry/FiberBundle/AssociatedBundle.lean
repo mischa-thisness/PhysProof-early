@@ -50,13 +50,6 @@ The matter fields in gauge theory are sections of associated bundles:
 - G = SU(2), V = C^2: weak isospin doublet
 - G = SU(3), V = C^3: color triplet (quark fields in QCD)
 - G = G, V = g (adjoint): the gauge field itself
-
-## References
-
-* [Atiyah, *Geometry of Yang-Mills Fields* (Lezioni Fermiane, 1979)](https://mathscinet.ams.org/mathscinet-getitem?mr=554924)
-* [Lawson & Michelsohn, *Spin Geometry*, Chapter I](https://doi.org/10.1515/9781400883912)
-* [Nakahara, *Geometry, Topology and Physics*, Chapter 9](https://doi.org/10.1201/9781315275826)
-* [Kobayashi & Nomizu, *Foundations of Differential Geometry*, Vol. I](https://doi.org/10.1002/9781118165584)
 -/
 
 import Mathlib

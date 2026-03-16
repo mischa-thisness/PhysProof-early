@@ -2,15 +2,18 @@
  * PhysProof v2 Worker entry point.
  *
  * Routes:
- *   GET  /           -> SPA HTML page
- *   GET  /ws         -> WebSocket upgrade to Durable Object
- *   POST /api/event  -> Ingest event (authed) -> KV + DO broadcast
- *   GET  /api/events -> List recent events (public)
- *   GET  /api/state  -> Read sorry-db state (public)
- *   POST /api/state  -> Write sorry-db state (authed)
+ *   GET  /                 -> SPA HTML page
+ *   GET  /ws               -> WebSocket upgrade to Durable Object
+ *   POST /api/event        -> Ingest event (authed) -> KV + DO broadcast
+ *   GET  /api/events       -> List recent events (public)
+ *   GET  /api/state        -> Read sorry-db state (public)
+ *   POST /api/state        -> Write sorry-db state (authed)
+ *   GET  /api/search?q=... -> Semantic search over Lean codebase (public)
+ *   POST /api/search-index -> Rebuild search index (authed)
  */
 import type { Env } from './types';
 import { handleEventPost, handleEventsGet } from './api/events';
+import { handleSearchGet, handleSearchIndexPost } from './api/search';
 import { handleStateGet, handleStatePost } from './api/state';
 import { SPA_HTML } from './html/spa';
 
@@ -103,6 +106,18 @@ export default {
         const authErr = requireAuth();
         if (authErr) return authErr;
         return withCors(await handleStatePost(request, env));
+      }
+
+      // GET /api/search -- semantic search over Lean codebase (public)
+      if (path === '/api/search' && request.method === 'GET') {
+        return withCors(await handleSearchGet(request, env));
+      }
+
+      // POST /api/search-index -- rebuild search index (authed)
+      if (path === '/api/search-index' && request.method === 'POST') {
+        const authErr = requireAuth();
+        if (authErr) return authErr;
+        return withCors(await handleSearchIndexPost(request, env));
       }
 
       // Default: serve SPA

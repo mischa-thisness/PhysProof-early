@@ -47,12 +47,6 @@ Lagrangian with the gauge connection A as the dynamical variable and the
 field strength F as a generalised velocity. The Yang-Mills equations are
 precisely the Euler-Lagrange equations for this action. Every concept
 here -- action, stationarity, Euler-Lagrange -- carries over directly.
-
-## References
-
-- [Arnold, *Mathematical Methods of Classical Mechanics*](https://doi.org/10.1007/978-1-4757-2063-1), Ch. 3-4
-- [Marsden & Ratiu, *Introduction to Mechanics and Symmetry*](https://doi.org/10.1007/978-0-387-21792-5)
-- [Goldstein, Poole & Safko, *Classical Mechanics*](https://en.wikipedia.org/wiki/Classical_Mechanics_(Goldstein))
 -/
 
 import Mathlib

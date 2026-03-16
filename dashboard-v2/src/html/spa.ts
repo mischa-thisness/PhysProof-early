@@ -386,6 +386,133 @@ export const SPA_HTML = `<!DOCTYPE html>
       stroke-dasharray: 6 3;
       pointer-events: none;
     }
+
+    /* ===== Search Bar ===== */
+    .graph-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      gap: 1rem;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 0.4rem;
+      flex: 1;
+      max-width: 480px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 0.4rem 0.7rem;
+      border: 1px solid #d4c9b8;
+      border-radius: 3px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.85rem;
+      background: #fff;
+      color: #2c2c2c;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-bar input:focus {
+      border-color: #8b7355;
+    }
+
+    .search-bar input::placeholder {
+      color: #aaa;
+      font-style: italic;
+    }
+
+    .search-bar button {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid #d4c9b8;
+      border-radius: 3px;
+      background: #f5f0e8;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: #555;
+      white-space: nowrap;
+    }
+
+    .search-bar button:hover {
+      background: #ebe4d8;
+    }
+
+    .graph-toolbar .graph-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #999;
+    }
+
+    /* ===== Search Results in Sidebar ===== */
+    .search-result-item {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #f0ebe3;
+      cursor: pointer;
+    }
+
+    .search-result-item:hover {
+      background: #f5f0e8;
+    }
+
+    .search-result-name {
+      font-family: monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #2c2c2c;
+    }
+
+    .search-result-file {
+      font-size: 0.7rem;
+      color: #888;
+      margin-top: 0.15rem;
+    }
+
+    .search-result-snippet {
+      font-size: 0.75rem;
+      color: #555;
+      margin-top: 0.3rem;
+      line-height: 1.4;
+      max-height: 4.8em;
+      overflow: hidden;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: monospace;
+      background: #f5f0e8;
+      padding: 0.3rem 0.5rem;
+      border-radius: 3px;
+      border-left: 2px solid #d4c9b8;
+    }
+
+    .search-result-score {
+      font-size: 0.65rem;
+      color: #aaa;
+      margin-top: 0.2rem;
+    }
+
+    .search-loading,
+    .search-empty {
+      text-align: center;
+      color: #999;
+      font-style: italic;
+      padding: 2rem 0;
+    }
+
+    .search-clear {
+      font-size: 0.75rem;
+      color: #888;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-left: 0.5rem;
+    }
+
+    .search-clear:hover {
+      color: #555;
+    }
   </style>
 </head>
 <body>
@@ -410,6 +537,14 @@ export const SPA_HTML = `<!DOCTYPE html>
       <span class="stat-value" id="statTotal">--</span>
       <span class="stat-label">Total</span>
     </div>
+  </div>
+
+  <div class="graph-toolbar">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search definitions, theorems, comments...">
+      <button id="searchBtn">Search</button>
+    </div>
+    <span class="graph-label">Dependency Graph</span>
   </div>
 
   <div id="graph-container">
@@ -1219,6 +1354,7 @@ export const SPA_HTML = `<!DOCTYPE html>
       }
       window._sidebarExpandedFileId = null;
       window._sidebarNodeId = null;
+      window._searchMode = false;
     }
 
     // Escape key dismisses sidebar
@@ -1483,6 +1619,7 @@ export const SPA_HTML = `<!DOCTYPE html>
 
       graphSvg.call(zoom);
       graphSvg.on('dblclick.zoom', null);
+      window._graphZoom = zoom;
 
       // ===== Drag =====
       function dragStarted(event, d) {
@@ -1705,6 +1842,171 @@ export const SPA_HTML = `<!DOCTYPE html>
     window._animateFillTransition = animateFillTransition;
     window._triggerRipple = triggerRipple;
     window._updateNodeStatus = updateNodeStatus;
+
+    // ===== Semantic Search =====
+    window._searchMode = false;
+
+    function escapeHtml(str) {
+      var div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function showSearchResults(results, query) {
+      var sidebar = document.getElementById('detail-sidebar');
+      var title = document.getElementById('sidebar-title');
+      var meta = document.getElementById('sidebarMeta');
+      var actions = document.getElementById('sidebarActions');
+      var sorrysDiv = document.getElementById('sidebarSorrys');
+
+      window._searchMode = true;
+      sorrysDiv.innerHTML = '';
+      actions.innerHTML = '';
+
+      title.textContent = 'Search Results';
+
+      meta.innerHTML = '<div>' + results.length + ' results for \\u201c' +
+        escapeHtml(query) + '\\u201d' +
+        '<span class="search-clear" id="searchClearLink">clear</span></div>';
+
+      document.getElementById('searchClearLink').onclick = function() {
+        clearSearch();
+      };
+
+      if (results.length === 0) {
+        sorrysDiv.innerHTML = '<div class="search-empty">No results found</div>';
+      } else {
+        results.forEach(function(r) {
+          var item = document.createElement('div');
+          item.className = 'search-result-item';
+
+          var snippet = r.text || '';
+          if (snippet.length > 300) snippet = snippet.substring(0, 300) + '...';
+
+          item.innerHTML =
+            '<div class="search-result-name">' + escapeHtml(r.name || '(unnamed)') + '</div>' +
+            '<div class="search-result-file">' + escapeHtml(r.file) + ':' + r.lineStart + '\\u2013' + r.lineEnd + '</div>' +
+            '<div class="search-result-snippet">' + escapeHtml(snippet) + '</div>' +
+            '<div class="search-result-score">relevance: ' + (r.score * 100).toFixed(1) + '%</div>';
+
+          item.onclick = function() {
+            navigateToSearchResult(r);
+          };
+
+          sorrysDiv.appendChild(item);
+        });
+      }
+
+      sidebar.classList.add('visible');
+      sidebar.classList.remove('hidden');
+      window._sidebarNodeId = '__search__';
+    }
+
+    function navigateToSearchResult(result) {
+      if (!graphNodes || !graphSvg || !nodeGroup) return;
+
+      // Find the graph node matching this file
+      var moduleId = result.file.replace(/\\.lean$/, '').replace(/\\//g, '.');
+      var node = null;
+      for (var i = 0; i < graphNodes.length; i++) {
+        if (graphNodes[i].id === moduleId || graphNodes[i].file === result.file) {
+          node = graphNodes[i];
+          break;
+        }
+      }
+
+      if (node && window._graphZoom) {
+        // Zoom to node
+        var scale = 2;
+        var x = -node.x * scale + graphWidth / 2;
+        var y = -node.y * scale + graphHeight / 2;
+        graphSvg.transition()
+          .duration(750)
+          .call(window._graphZoom.transform, d3.zoomIdentity.translate(x, y).scale(scale));
+
+        // Highlight node briefly
+        var nodeEl = nodeGroup.selectAll('.node')
+          .filter(function(d) { return d.id === node.id; });
+        nodeEl.select('.outline-circle')
+          .attr('stroke', '#1565c0')
+          .attr('stroke-width', 4)
+          .transition()
+          .delay(1500)
+          .duration(500)
+          .attr('stroke', statusColor(node))
+          .attr('stroke-width', 2);
+      }
+    }
+
+    function clearSearch() {
+      window._searchMode = false;
+      document.getElementById('searchInput').value = '';
+      hideSidebar();
+
+      // Remove any lingering node highlights
+      if (nodeGroup) {
+        nodeGroup.selectAll('.node .outline-circle')
+          .attr('stroke-width', 2)
+          .each(function(d) {
+            d3.select(this).attr('stroke', statusColor(d));
+          });
+      }
+    }
+
+    async function performSearch(query) {
+      if (!query || !query.trim()) {
+        if (window._searchMode) clearSearch();
+        return;
+      }
+
+      var sidebar = document.getElementById('detail-sidebar');
+      var title = document.getElementById('sidebar-title');
+      var meta = document.getElementById('sidebarMeta');
+      var actions = document.getElementById('sidebarActions');
+      var sorrysDiv = document.getElementById('sidebarSorrys');
+
+      // Show loading state
+      title.textContent = 'Searching\\u2026';
+      meta.innerHTML = '';
+      actions.innerHTML = '';
+      sorrysDiv.innerHTML = '<div class="search-loading">Searching\\u2026</div>';
+      sidebar.classList.add('visible');
+      sidebar.classList.remove('hidden');
+
+      try {
+        var res = await fetch('/api/search?q=' + encodeURIComponent(query.trim()) + '&limit=15');
+        var data = await res.json();
+        if (data.message && (!data.results || data.results.length === 0)) {
+          title.textContent = 'Search';
+          sorrysDiv.innerHTML = '<div class="search-empty">' + escapeHtml(data.message) + '</div>';
+          window._searchMode = true;
+          window._sidebarNodeId = '__search__';
+        } else {
+          showSearchResults(data.results || [], query.trim());
+        }
+      } catch(err) {
+        sorrysDiv.innerHTML = '<div class="search-empty">Search failed: ' + escapeHtml(err.message || 'unknown error') + '</div>';
+        title.textContent = 'Search Error';
+      }
+    }
+
+    // Wire up search bar
+    document.getElementById('searchBtn').onclick = function() {
+      var query = document.getElementById('searchInput').value;
+      performSearch(query);
+    };
+
+    document.getElementById('searchInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        performSearch(this.value);
+      }
+      if (e.key === 'Escape') {
+        if (window._searchMode) {
+          clearSearch();
+          e.stopPropagation();
+        }
+      }
+    });
 
     // ===== State Loading =====
     async function loadState() {

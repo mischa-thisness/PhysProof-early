@@ -66,12 +66,6 @@ creates the stable matter that builds the computers that verify
 atoms; atoms form crystals; crystal band gaps (~1 eV) enable semiconductors;
 semiconductors enable transistors; transistors enable Lean 4; Lean 4
 verifies `HasMassGap`. Both ends are the same predicate.
-
-## References
-
-* [Cubitt, Perez-Garcia & Wolf (2015), "Undecidability of the spectral gap"](https://doi.org/10.1038/nature16059)
-* [Jaffe & Witten, Clay Millennium Problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
-* [Ashcroft & Mermin, *Solid State Physics*](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
 -/
 
 import PhysProof.Physics.CondensedMatter.BandGap

@@ -65,12 +65,6 @@ complement of the vacuum decays like e^{-Δt}. The Osterwalder-Schrader
 reconstruction theorem uses this Euclidean semigroup to recover the
 Minkowski QFT, making semigroup theory essential for the constructive
 approach to Yang-Mills.
-
-## References
-
-* [Engel & Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Ch. II](https://doi.org/10.1007/b97696)
-* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II, Ch. X](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
-* [Pazy, *Semigroups of Linear Operators and Applications to PDEs*](https://doi.org/10.1007/978-1-4612-5561-1)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.Spectrum

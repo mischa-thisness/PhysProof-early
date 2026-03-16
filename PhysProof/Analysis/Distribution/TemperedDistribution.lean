@@ -52,12 +52,6 @@ distributions: for each test function f in S(ℝ⁴), the quantum field
 phi(f) is an (unbounded) operator on Hilbert space. The temperedness
 ensures that Fourier transforms exist, which is needed for the
 spectral condition (positive energy).
-
-## References
-
-* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. V](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
-* [Rudin, *Functional Analysis*, Ch. 6-7](https://doi.org/10.1007/978-3-642-61497-2)
-* [Hormander, *The Analysis of Linear Partial Differential Operators I*](https://doi.org/10.1007/978-3-642-61497-2)
 -/
 
 import PhysProof.Analysis.Distribution.SchwartzSpace

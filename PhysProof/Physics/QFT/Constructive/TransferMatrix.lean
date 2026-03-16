@@ -45,12 +45,6 @@ essential for the OS reconstruction to work.
 * `transferMatrix` -- the transfer matrix T
 * `transferMatrix_positive` -- T is a positive operator
 * `partitionFunction` -- Z = Tr(T^{N_t})
-
-## References
-
-* Kogut & Susskind, [Phys. Rev. D 11, 395 (1975)](https://doi.org/10.1103/PhysRevD.11.395)
-* Kogut, [Rev. Mod. Phys. 51, 659 (1979)](https://doi.org/10.1103/RevModPhys.51.659), Section IV
-* [Montvay & Munster, *Quantum Fields on a Lattice*](https://doi.org/10.1017/CBO9780511470783), Ch. 4
 -/
 
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory

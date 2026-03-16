@@ -63,12 +63,6 @@ theorem does not apply, Stone's theorem does not give unitary time evolution,
 and the mass gap cannot be defined. Proving self-adjointness of interacting
 quantum field theory Hamiltonians is one of the major open challenges in
 constructive QFT.
-
-## References
-
-* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VIII](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
-* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II, Ch. X](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
-* [Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 1-3](https://doi.org/10.1007/978-94-007-4753-1)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.Basic

@@ -41,12 +41,6 @@ The Schwartz space is the first link in the chain:
   --> Wightman axioms --> Yang-Mills existence and mass gap.
 Every quantum field in the Wightman framework is tested against Schwartz
 functions, making S(ℝ⁴) the universal test function space for QFT.
-
-## References
-
-* [Rudin, *Functional Analysis*, Ch. 7](https://doi.org/10.1007/978-3-642-61497-2)
-* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. V](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
-* [Hormander, *The Analysis of Linear Partial Differential Operators I*](https://doi.org/10.1007/978-3-642-61497-2)
 -/
 
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv

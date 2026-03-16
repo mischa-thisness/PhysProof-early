@@ -279,3 +279,11 @@
 [15:56:57] strategy | axiom-audit | Systematically verifying all 13 axioms Gemini introduced. Converting unjustified definition-axioms back to sorry'd defs. Keeping well-typed theorem-axioms where they represent genuine external results (spectral theorem, Stone's theorem).
 [16:00:52] insight | axiom-audit-complete | Converted 8 definition-axioms back to sorry'd defs (creation, annihilation, boundedTransform, integralBounded, integralUnbounded, wightmanFunction x2, adjoint). Kept 5 theorem-axioms (spectral_theorem, stones_theorem x3, closed_bijective_boundedInverse). Honest count: 162 open, 96 done. Previously inflated by 8.
 [16:00:53] build | clean | 8193 jobs, 0 errors. All axiom-to-sorry conversions compile cleanly.
+[16:01:58] session_end | 035 | session 035: axiom audit — converted 8 definition-axioms (creation, annihilation, boundedTransform, integralBounded, integralUnbounded, wightmanFunction x2, adjoint) back to sorry'd defs. Kept 5 theorem-axioms (spectral_theorem, stones_theorem x3, closed_bijective_boundedInverse). Honest count: 162 open, 96 done.
+[16:28:22] session_start | 036 | Starting session 036
+[16:56:13] strategy | ccr | Session 036: Attacking HarmonicOscillator CCR [a,a†]=1 first (fully unblocked, concrete defs). Then Noether regularity sorrys.
+[17:31:18] proved | xp_commutator | Proved [x,p]=i commutation relation in position representation
+[17:31:19] proved | ccr | Proved [a,a†]=1 canonical commutation relation (CCR) for harmonic oscillator
+[17:31:32] insight | ccr | CCR required strengthening hypothesis from ContDiff ℝ 1 to ContDiff ℝ 2: computing a(a†ψ) requires differentiating a†ψ which involves ψ'. The key insight: after ring_nf, the goal reduces to c²·ψ·2 = ψ where c=1/√2.
+[17:32:22] build | ccr | Full project build clean (8193 jobs). xp_commutator and ccr proved.
+[17:34:17] proved | gapDetectorBitmapStr | Filled in trivial definition: instrListToString gapDetectorBitmapAST

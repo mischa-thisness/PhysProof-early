@@ -64,12 +64,6 @@ they ensure that the BF program faithfully detects the same spectral gap
 that appears in the [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
 problem. Without correctness, the "bit" side of "It from Bit" would be
 merely empirical, not formal.
-
-## References
-
-* [Wheeler, J. A. (1990), "Information, Physics, Quantum"](https://philpapers.org/rec/WHEIFB)
-* [Mueller, U. (1993), Brainfuck language specification](https://en.wikipedia.org/wiki/Brainfuck)
-* [Carneiro (2019), "Formalizing computability theory"](https://arxiv.org/abs/1810.08380)
 -/
 
 import PhysProof.Foundations.ItFromBit.GapDetector

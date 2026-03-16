@@ -49,12 +49,6 @@ Type-safe units catch sign and dimension errors at compile time.
 The `Dimension` type forms a complete `AddCommGroup`, with all algebraic
 laws (associativity, commutativity, inverses) fully proved. The simp lemmas
 for component access are registered for automation.
-
-## References
-
-* [Buckingham, *On physically similar systems*, Phys. Rev. 4 (1914)](https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem)
-* [Formalizing Dimensional Analysis in Lean, arXiv:2509.13142](https://arxiv.org/abs/2509.13142)
-* [International System of Units (Wikipedia)](https://en.wikipedia.org/wiki/International_System_of_Units)
 -/
 
 import Mathlib

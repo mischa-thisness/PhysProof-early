@@ -277,6 +277,20 @@ body {
 }
 .nav-link:hover { color: var(--amber); border-color: var(--amber); }
 .nav-link.active { color: var(--amber); border-color: var(--amber); background: #BA751711; }
+.search-bar { display: flex; gap: 4px; align-items: center; }
+.search-bar input { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; color: var(--text); font-family: inherit; font-size: 10px; padding: 4px 10px; width: 220px; outline: none; transition: border-color 0.2s; }
+.search-bar input:focus { border-color: var(--amber); }
+.search-bar input::placeholder { color: var(--text3); font-style: italic; }
+.search-bar button { font-size: 9px; color: #999; background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 4px 10px; cursor: pointer; font-family: inherit; }
+.search-bar button:hover { color: var(--amber); border-color: var(--amber); }
+.search-result-item { padding: 10px 12px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; }
+.search-result-item:hover { background: var(--bg2); }
+.search-result-name { font-size: 12px; font-weight: 700; color: #eee; }
+.search-result-file { font-size: 9px; color: var(--text3); margin-top: 2px; }
+.search-result-snippet { font-size: 10px; color: var(--text2); margin-top: 6px; line-height: 1.5; max-height: 60px; overflow: hidden; padding: 6px 8px; background: var(--bg2); border-radius: 4px; border-left: 2px solid var(--border); white-space: pre-wrap; word-break: break-word; }
+.search-result-score { font-size: 8px; color: var(--text3); margin-top: 3px; }
+.search-clear-link { font-size: 9px; color: var(--amber); cursor: pointer; margin-left: 6px; }
+.search-clear-link:hover { text-decoration: underline; }
 @keyframes spark-in {
   0% { transform: scale(0); opacity: 0; }
   40% { transform: scale(1.3); opacity: 1; }
@@ -308,6 +322,7 @@ body {
 .pp-progress-pct { font-size: 10px; color: var(--text2); font-weight: 600; }
 @media (max-width: 640px) { .pp-stats { gap: 12px; } .pp-progress-bar { width: 50px; } }
 @keyframes node-pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.7; } }
+@keyframes proven-glow { 0%,100% { opacity: 0.35; stroke-width: 1.5; } 50% { opacity: 1; stroke-width: 2.5; } }
 @keyframes node-spin-color { 0% { fill:#FF4444; } 17% { fill:#FF8822; } 33% { fill:#FFCC00; } 50% { fill:#22DD77; } 67% { fill:#3399FF; } 83% { fill:#AA55FF; } }
 
 /* === Logo Tooltip === */
@@ -1057,7 +1072,9 @@ function renderHeader() {
     + '<div id="stats-inline"></div>'
     + '</div>'
     + '</div>'
-    + '<div style="display:flex;gap:6px;margin-left:auto">' + navHtml + '</div>'
+    + '<div style="display:flex;gap:8px;margin-left:auto;align-items:center">'
+    + '<div class="search-bar"><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026"><button id="searchBtn">\u2315</button></div>'
+    + navHtml + '</div>'
     + '</div>';
 
   // Bind nav click handlers (pushState)
@@ -1068,6 +1085,9 @@ function renderHeader() {
       navigateTo(viewId);
     });
   });
+
+  // Bind search bar handlers
+  bindSearchBar();
 
   // Claude spinner for live indicator (rainbow)
   (function() {
@@ -1557,7 +1577,89 @@ function renderGraph() {
     });
   }
 
-  var svg = '<svg viewBox="0 0 '+W+' '+svgH+'" style="background:#0c0c0c;border-radius:8px">';
+  var svg = '<svg viewBox="0 0 '+W+' '+svgH+'" style="background:#0c0c0c;border-radius:8px">'
+    + '<defs>'
+    // schwartz: Gaussian bell curves (rapidly decreasing functions)
+    + '<pattern id="pp-schwartz" patternUnits="userSpaceOnUse" width="32" height="18">'
+    + '<path d="M0 16 Q8 16 12 4 Q16 -2 20 4 Q24 16 32 16" fill="none" stroke="#1D9E75" stroke-width="0.9" opacity="0.25"/>'
+    + '<path d="M4 17 Q10 17 14 8 Q16 4 18 8 Q22 17 28 17" fill="none" stroke="#1D9E75" stroke-width="0.5" opacity="0.12"/>'
+    + '</pattern>'
+    // adjoint: mirror-reflected waves (T = T*, self-adjointness)
+    + '<pattern id="pp-adjoint" patternUnits="userSpaceOnUse" width="24" height="20">'
+    + '<path d="M0 10 Q6 2 12 10 Q18 18 24 10" fill="none" stroke="#1D9E75" stroke-width="0.8" opacity="0.22"/>'
+    + '<path d="M0 10 Q6 18 12 10 Q18 2 24 10" fill="none" stroke="#1D9E75" stroke-width="0.8" opacity="0.22"/>'
+    + '</pattern>'
+    // unbounded_basic: diverging rays (unbounded operators extend to infinity)
+    + '<pattern id="pp-unbounded_basic" patternUnits="userSpaceOnUse" width="20" height="20">'
+    + '<line x1="10" y1="10" x2="0" y2="0" stroke="#1D9E75" stroke-width="0.6" opacity="0.20"/>'
+    + '<line x1="10" y1="10" x2="20" y2="0" stroke="#1D9E75" stroke-width="0.6" opacity="0.20"/>'
+    + '<line x1="10" y1="10" x2="0" y2="20" stroke="#1D9E75" stroke-width="0.6" opacity="0.15"/>'
+    + '<line x1="10" y1="10" x2="20" y2="20" stroke="#1D9E75" stroke-width="0.6" opacity="0.15"/>'
+    + '<circle cx="10" cy="10" r="1.5" fill="#1D9E75" opacity="0.18"/>'
+    + '</pattern>'
+    // spectrum: spectral emission lines (like hydrogen spectrum)
+    + '<pattern id="pp-spectrum" patternUnits="userSpaceOnUse" width="30" height="6">'
+    + '<line x1="3" y1="0" x2="3" y2="6" stroke="#D4A017" stroke-width="1.2" opacity="0.20"/>'
+    + '<line x1="8" y1="0" x2="8" y2="6" stroke="#D4A017" stroke-width="0.7" opacity="0.18"/>'
+    + '<line x1="12" y1="0" x2="12" y2="6" stroke="#D4A017" stroke-width="0.5" opacity="0.15"/>'
+    + '<line x1="15" y1="0" x2="15" y2="6" stroke="#D4A017" stroke-width="0.4" opacity="0.12"/>'
+    + '<line x1="24" y1="0" x2="24" y2="6" stroke="#D4A017" stroke-width="0.9" opacity="0.18"/>'
+    + '</pattern>'
+    // convention: Minkowski light cone (crossed diagonals)
+    + '<pattern id="pp-convention" patternUnits="userSpaceOnUse" width="18" height="18">'
+    + '<line x1="0" y1="0" x2="18" y2="18" stroke="#1D9E75" stroke-width="0.5" opacity="0.18"/>'
+    + '<line x1="18" y1="0" x2="0" y2="18" stroke="#1D9E75" stroke-width="0.5" opacity="0.18"/>'
+    + '<line x1="9" y1="0" x2="9" y2="18" stroke="#1D9E75" stroke-width="0.3" opacity="0.10"/>'
+    + '</pattern>'
+    // bf_interpreter: binary tape cells (Turing machine)
+    + '<pattern id="pp-bf_interpreter" patternUnits="userSpaceOnUse" width="16" height="10">'
+    + '<rect x="1" y="1" width="6" height="8" rx="1" fill="none" stroke="#1D9E75" stroke-width="0.6" opacity="0.22"/>'
+    + '<rect x="9" y="1" width="6" height="8" rx="1" fill="#1D9E75" opacity="0.08"/>'
+    + '<rect x="9" y="1" width="6" height="8" rx="1" fill="none" stroke="#1D9E75" stroke-width="0.6" opacity="0.22"/>'
+    + '<text x="4" y="7.5" font-size="5" fill="#1D9E75" text-anchor="middle" opacity="0.25">0</text>'
+    + '<text x="12" y="7.5" font-size="5" fill="#1D9E75" text-anchor="middle" opacity="0.25">1</text>'
+    + '</pattern>'
+    // phys_constants: Bohr model orbits (atomic structure)
+    + '<pattern id="pp-phys_constants" patternUnits="userSpaceOnUse" width="24" height="24">'
+    + '<circle cx="12" cy="12" r="4" fill="none" stroke="#1D9E75" stroke-width="0.5" opacity="0.18"/>'
+    + '<circle cx="12" cy="12" r="8" fill="none" stroke="#1D9E75" stroke-width="0.4" opacity="0.14"/>'
+    + '<circle cx="12" cy="12" r="11" fill="none" stroke="#1D9E75" stroke-width="0.3" opacity="0.10"/>'
+    + '<circle cx="12" cy="12" r="1.2" fill="#1D9E75" opacity="0.22"/>'
+    + '</pattern>'
+    // units: ruler tick marks (dimensional analysis)
+    + '<pattern id="pp-units" patternUnits="userSpaceOnUse" width="14" height="10">'
+    + '<line x1="0" y1="10" x2="0" y2="4" stroke="#1D9E75" stroke-width="0.8" opacity="0.22"/>'
+    + '<line x1="7" y1="10" x2="7" y2="6" stroke="#1D9E75" stroke-width="0.5" opacity="0.15"/>'
+    + '<line x1="3.5" y1="10" x2="3.5" y2="8" stroke="#1D9E75" stroke-width="0.3" opacity="0.10"/>'
+    + '<line x1="10.5" y1="10" x2="10.5" y2="8" stroke="#1D9E75" stroke-width="0.3" opacity="0.10"/>'
+    + '</pattern>'
+    // bloch_theory: crystal lattice (periodic Bravais dots)
+    + '<pattern id="pp-bloch_theory" patternUnits="userSpaceOnUse" width="14" height="14">'
+    + '<circle cx="0" cy="0" r="1.2" fill="#1D9E75" opacity="0.22"/>'
+    + '<circle cx="14" cy="0" r="1.2" fill="#1D9E75" opacity="0.22"/>'
+    + '<circle cx="0" cy="14" r="1.2" fill="#1D9E75" opacity="0.22"/>'
+    + '<circle cx="14" cy="14" r="1.2" fill="#1D9E75" opacity="0.22"/>'
+    + '<circle cx="7" cy="7" r="1.2" fill="#1D9E75" opacity="0.22"/>'
+    + '<line x1="0" y1="0" x2="7" y2="7" stroke="#1D9E75" stroke-width="0.3" opacity="0.12"/>'
+    + '<line x1="14" y1="0" x2="7" y2="7" stroke="#1D9E75" stroke-width="0.3" opacity="0.12"/>'
+    + '<line x1="0" y1="14" x2="7" y2="7" stroke="#1D9E75" stroke-width="0.3" opacity="0.12"/>'
+    + '<line x1="14" y1="14" x2="7" y2="7" stroke="#1D9E75" stroke-width="0.3" opacity="0.12"/>'
+    + '</pattern>'
+    // Fallback for any future proven node
+    + '<pattern id="pp-proven" patternUnits="userSpaceOnUse" width="28" height="14">'
+    + '<path d="M0 7 Q7 0 14 7 Q21 14 28 7" fill="none" stroke="#1D9E75" stroke-width="0.9" opacity="0.22"/>'
+    + '<path d="M0 11 Q7 4 14 11 Q21 18 28 11" fill="none" stroke="#1D9E75" stroke-width="0.5" opacity="0.14"/>'
+    + '</pattern>'
+    // Axiomatized fallback
+    + '<pattern id="pp-axiom" patternUnits="userSpaceOnUse" width="12" height="12">'
+    + '<path d="M6 0 L12 6 L6 12 L0 6 Z" fill="none" stroke="#D4A017" stroke-width="0.5" opacity="0.18"/>'
+    + '</pattern>'
+    // Glow filter for proven nodes
+    + '<filter id="proven-glow-filter" x="-40%" y="-40%" width="180%" height="180%">'
+    + '<feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="blur"/>'
+    + '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>'
+    + '</filter>'
+    + '</defs>';
 
   // Phase tinted backgrounds (drawn first, behind everything)
   phaseBgs.forEach(function(b) {
@@ -1601,33 +1703,22 @@ function renderGraph() {
     var mx = (x1 + x2) / 2, my = (ey1 + ey2) / 2;
     return 'M'+x1+' '+ey1+' C'+x1+' '+my+', '+x2+' '+my+', '+x2+' '+ey2;
   }
-  // Render normal edges first (underneath)
+  // Edges: hidden by default, revealed on node selection
   EDGES.forEach(function(e) {
-    var isCritical = !!(CRITICAL_EDGES[e.from + '->' + e.to] || CRITICAL_EDGES[e.to + '->' + e.from]);
-    var isAuditEdge = !!(AUDIT_NODES[e.from] || AUDIT_NODES[e.to]);
-    if (isCritical || isAuditEdge) return;
     var d = edgePath(e);
     if (!d) return;
     var isSelected = selectedNode && (selectedNode.id === e.from || selectedNode.id === e.to);
-    svg += '<path d="'+d+'" fill="none" stroke="'+(isSelected ? '#BA7517' : '#555')+'"'
-      + ' stroke-width="'+(isSelected ? 1.5 : 0.8)+'" opacity="'+(isSelected ? 1 : 0.5)+'"/>';
-  });
-  // Render critical path edges on top — bright blue with glow
-  EDGES.forEach(function(e) {
+    if (!isSelected) return; // hide edges unless connected to selected node
     var isCritical = !!(CRITICAL_EDGES[e.from + '->' + e.to] || CRITICAL_EDGES[e.to + '->' + e.from]);
-    if (!isCritical) return;
-    var d = edgePath(e);
-    if (!d) return;
-    svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="6" opacity="0.15"/>';
-    svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="2.5" opacity="0.9"/>';
-  });
-  // Render audit edges — dashed amber
-  EDGES.forEach(function(e) {
     var isAuditEdge = !!(AUDIT_NODES[e.from] || AUDIT_NODES[e.to]);
-    if (!isAuditEdge) return;
-    var d = edgePath(e);
-    if (!d) return;
-    svg += '<path d="'+d+'" fill="none" stroke="#D97706" stroke-width="1" opacity="0.5" stroke-dasharray="4 3"/>';
+    if (isCritical) {
+      svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="4" opacity="0.12"/>';
+      svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="2" opacity="0.9"/>';
+    } else if (isAuditEdge) {
+      svg += '<path d="'+d+'" fill="none" stroke="#D97706" stroke-width="1.2" opacity="0.7" stroke-dasharray="4 3"/>';
+    } else {
+      svg += '<path d="'+d+'" fill="none" stroke="#BA7517" stroke-width="1.5" opacity="0.8"/>';
+    }
   });
 
   // Phase labels on top of edges
@@ -1743,8 +1834,26 @@ function renderGraph() {
       + esc(trunc(n.label, labelLen)) + '</text>';
 
     // Bottom-right label: audit gap/done vs sorry count
-    var bottomRight = isAudit ? (n.status === 'done' ? '\\u2713 audit' : 'gap') : (isPlanned ? 'planned' : n.sorry+' sorry');
-    svg += '<text x="'+(px+nodeW/2-6)+'" y="'+(py+15)+'" font-size="7" fill="'+(isAudit ? '#92400E' : isPlanned ? '#666' : '#999')+'" text-anchor="end"'
+    var isProven = !isAudit && !isPlanned && n.status === 'done' && n.sorry === 0 && !n.axiom_count;
+    var isAxiomatized = !isAudit && !isPlanned && n.status === 'done' && n.sorry === 0 && n.axiom_count > 0;
+    var bottomRight = isAudit ? (n.status === 'done' ? '\u2713 audit' : 'gap') : isPlanned ? 'planned' : isProven ? 'proven' : isAxiomatized ? 'axiomatized' : n.sorry+' sorry';
+    var bottomColor = isAudit ? '#92400E' : isPlanned ? '#666' : isProven ? '#1D9E75' : isAxiomatized ? '#D4A017' : '#999';
+    // Physics pattern background for proven/axiomatized nodes
+    if (isProven) {
+      var patId = 'pp-' + n.id;
+      var patRef = 'url(#' + patId + ')';
+      svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5" fill="'+patRef+'"/>';
+      // Animated glowing border
+      svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5"'
+        + ' fill="none" stroke="#22FFAA" stroke-width="2" filter="url(#proven-glow-filter)"'
+        + ' style="animation:proven-glow 2.5s ease-in-out infinite"/>';
+    } else if (isAxiomatized) {
+      var axPatId = 'pp-' + n.id;
+      svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5" fill="url(#'+axPatId+')"/>';
+      svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5" fill="none" stroke="#D4A017" stroke-width="1.4" opacity="0.5" stroke-dasharray="3 1.5"/>';
+    }
+    svg += '<text x="'+(px+nodeW/2-6)+'" y="'+(py+15)+'" font-size="7" fill="'+bottomColor+'" text-anchor="end"'
+      + ' font-weight="'+(isProven || isAxiomatized ? '700' : '400')+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace">'+bottomRight+'</text>';
 
     var diffLabel = {millennium:"\\u2605\\u2605\\u2605\\u2605\\u2605", "very-hard":"\\u2605\\u2605\\u2605\\u2605", hard:"\\u2605\\u2605\\u2605", medium:"\\u2605\\u2605", easy:"\\u2605"};
@@ -1807,9 +1916,18 @@ function renderDetail() {
 
   // Status grid
   html += '<div class="detail-grid">';
-  [["Status", n.status], ["Difficulty", n.difficulty], ["Sorry\u2019s", n.sorry]].forEach(function(kv) {
+  var sorryDisplay;
+  if (n.status === 'done' && n.sorry === 0 && !n.axiom_count) {
+    sorryDisplay = '<span style="color:#1D9E75;font-weight:700">\u2713 Proven</span>';
+  } else if (n.status === 'done' && n.sorry === 0 && n.axiom_count > 0) {
+    sorryDisplay = '<span style="color:#D4A017;font-weight:700">\u26A1 Axiomatized</span> <span style="font-size:9px;color:#888">(' + n.axiom_count + ' axiom' + (n.axiom_count !== 1 ? 's' : '') + ')</span>';
+  } else {
+    sorryDisplay = String(n.sorry);
+  }
+  [["Status", n.status], ["Difficulty", n.difficulty]].forEach(function(kv) {
     html += '<div><span class="k">'+kv[0]+': </span><span class="v">'+esc(String(kv[1]))+'</span></div>';
   });
+  html += '<div><span class="k">Sorry\u2019s: </span><span class="v">'+sorryDisplay+'</span></div>';
   if (n.file) {
     html += '<div><span class="k">File: </span><a href="#" class="lean-file-link" data-file="PhysProof/'+esc(n.file)+'" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--border)">'+esc((n.file||"").split("/").pop())+'</a></div>';
   }
@@ -2022,6 +2140,111 @@ function renderDetail() {
   });
 }
 
+// ===== Semantic Search =====
+var _searchMode = false;
+var SEARCH_API = 'https://gsd.physproof.thisness.us/api/search';
+
+function showSearchResults(results, query) {
+  var panel = document.getElementById('detail-panel');
+  if (!panel) return;
+  _searchMode = true;
+
+  var html = '<div class="detail-content">';
+  html += '<div class="detail-header">';
+  html += '<span class="detail-name" style="flex:1">Search Results</span>';
+  html += '<span class="search-clear-link" id="searchClear">clear</span>';
+  html += '</div>';
+  html += '<div style="font-size:10px;color:var(--text3);margin-bottom:10px">' + results.length + ' results for \u201c' + esc(query) + '\u201d</div>';
+
+  if (results.length === 0) {
+    html += '<div class="detail-empty" style="height:auto;padding:24px 0">No results found</div>';
+  } else {
+    results.forEach(function(r) {
+      var snippet = r.text || '';
+      if (snippet.length > 250) snippet = snippet.substring(0, 250) + '\u2026';
+      html += '<div class="search-result-item" data-search-file="' + esc(r.file) + '">';
+      html += '<div class="search-result-name">' + esc(r.name || '(unnamed)') + '</div>';
+      html += '<div class="search-result-file">' + esc(r.file) + ':' + r.lineStart + '\u2013' + r.lineEnd + '</div>';
+      html += '<div class="search-result-snippet">' + esc(snippet) + '</div>';
+      html += '<div class="search-result-score">relevance: ' + (r.score * 100).toFixed(1) + '%</div>';
+      html += '</div>';
+    });
+  }
+  html += '</div>';
+  panel.innerHTML = html;
+  panel.scrollTop = 0;
+
+  // Bind clear
+  var clearEl = document.getElementById('searchClear');
+  if (clearEl) clearEl.onclick = function() { clearSearch(); };
+
+  // Bind result clicks — navigate to matching graph node
+  panel.querySelectorAll('.search-result-item').forEach(function(el) {
+    el.addEventListener('click', function() {
+      var file = el.getAttribute('data-search-file');
+      navigateToSearchFile(file);
+    });
+  });
+}
+
+function navigateToSearchFile(filePath) {
+  // Strip leading PhysProof/ and .lean extension to match node file paths
+  var normalized = filePath.replace(/^PhysProof\\//, '').replace(/\\.lean$/, '');
+  var target = NODES.find(function(n) {
+    var nFile = (n.file || '').replace(/\\.lean$/, '');
+    return nFile === normalized || n.file === filePath;
+  });
+  if (target) {
+    selectedNode = target;
+    _searchMode = false;
+    renderDetail();
+    renderGraph();
+  }
+}
+
+function clearSearch() {
+  _searchMode = false;
+  var input = document.getElementById('searchInput');
+  if (input) input.value = '';
+  selectedNode = null;
+  renderDetail();
+}
+
+function performSearch(query) {
+  if (!query || !query.trim()) {
+    if (_searchMode) clearSearch();
+    return;
+  }
+  var panel = document.getElementById('detail-panel');
+  if (panel) panel.innerHTML = '<div class="detail-empty">Searching\u2026</div>';
+
+  fetch(SEARCH_API + '?q=' + encodeURIComponent(query.trim()) + '&limit=15')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data.message && (!data.results || data.results.length === 0)) {
+        panel.innerHTML = '<div class="detail-empty">' + esc(data.message) + '</div>';
+        _searchMode = true;
+      } else {
+        showSearchResults(data.results || [], query.trim());
+      }
+    })
+    .catch(function(err) {
+      panel.innerHTML = '<div class="detail-empty">Search failed: ' + esc(err.message || 'unknown') + '</div>';
+    });
+}
+
+function bindSearchBar() {
+  var btn = document.getElementById('searchBtn');
+  var input = document.getElementById('searchInput');
+  if (btn) btn.onclick = function() { performSearch(input ? input.value : ''); };
+  if (input) {
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') performSearch(input.value);
+      if (e.key === 'Escape' && _searchMode) { clearSearch(); e.stopPropagation(); }
+    });
+  }
+}
+
 function openBlueprint(filePath) {
   var modal = document.getElementById('blueprint-modal');
   var body = document.getElementById('blueprint-body');
@@ -2133,6 +2356,8 @@ function renderLegend() {
   html += '<div class="legend-item"><span style="color:#993556;font-size:9px;letter-spacing:-2px">\u25A1\u25A1</span>milestone</div>';
   html += '<div class="legend-item" style="margin-left:8px;color:#999">\\u2605 = difficulty</div>';
   html += '<div class="legend-item" style="color:#999">N sorry = open proofs</div>';
+  html += '<div class="legend-item"><span style="color:#1D9E75;font-weight:700">\u2713</span> proven</div>';
+  html += '<div class="legend-item"><span style="color:#D4A017">\u26A1</span> axiomatized</div>';
   html += '<div class="legend-item" style="margin-left:8px"><span style="display:inline-block;width:18px;height:2.5px;background:#3B82F6;border-radius:1px;vertical-align:middle"></span> critical path</div>';
   html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:1.5px;background:#BA7517;border-radius:1px;vertical-align:middle"></span> selected</div>';
   html += '<div class="legend-item" style="margin-left:8px"><span style="display:inline-block;width:18px;height:1.5px;background:#D97706;border-radius:1px;vertical-align:middle;border-top:1px dashed #D97706"></span> audit gap</div>';

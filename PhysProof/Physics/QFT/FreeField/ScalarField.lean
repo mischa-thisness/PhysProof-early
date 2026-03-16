@@ -61,13 +61,6 @@ analysis of the free Hamiltonian.
 ## Sorry status
 
 Everything is sorry'd. The construction is completely known and standard.
-
-## References
-
-- [Reed & Simon, *Methods of Modern Mathematical Physics*](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics) Vol. II, X.7
-- Folland, *Quantum Field Theory: A Tourist Guide*, Ch. 4-5
-- [Glimm & Jaffe, *Quantum Physics*](https://doi.org/10.1007/978-1-4612-4728-9), Ch. 3
-- [Streater & Wightman, *PCT, Spin and Statistics*](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
 -/
 
 import Mathlib

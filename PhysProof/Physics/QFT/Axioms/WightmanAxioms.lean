@@ -57,14 +57,6 @@ of a QFT must produce a structure satisfying these axioms.
 ## Sorry status
 
 All axiom instances are `sorry`-filled; the structures are the contribution.
-
-## References
-
-- [Streater & Wightman, *PCT, Spin and Statistics, and All That*](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that) (1964)
-- Wightman (1956), *Quantum Field Theory in Terms of Vacuum Expectation Values*
-- [Haag, *Local Quantum Physics*](https://doi.org/10.1007/978-3-642-61458-3), Ch. II
-- [Bogolubov et al., *General Principles of QFT*](https://doi.org/10.1007/978-94-009-0491-0)
-- [Jaffe & Witten, *Yang-Mills and Mass Gap* (Clay)](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
 -/
 
 /- @dashboard

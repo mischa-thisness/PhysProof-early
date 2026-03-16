@@ -59,12 +59,6 @@ The band gap in condensed matter is the physical analogue of the
 theory. Proving a spectral gap in a lattice Hamiltonian is a key
 step toward the Yang-Mills mass gap — both involve showing the
 spectrum of a Hamiltonian has a gap above the ground state.
-
-## References
-
-* [Ashcroft & Mermin, *Solid State Physics*, Ch. 8](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
-* [Kittel, *Introduction to Solid State Physics*, Ch. 7](https://en.wikipedia.org/wiki/Introduction_to_Solid_State_Physics)
-* [Asbóth et al., *A Short Course on Topological Insulators*](https://link.springer.com/book/10.1007/978-3-319-25607-8)
 -/
 
 import PhysProof.Physics.CondensedMatter.CrystalLattice

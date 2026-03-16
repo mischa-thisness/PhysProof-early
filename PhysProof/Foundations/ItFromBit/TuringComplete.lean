@@ -65,12 +65,6 @@ into lattice Hamiltonians relies on computational universality. BF's Turing
 completeness means the [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
 calculation is, in principle, within its reach -- even if in practice
 undecidability limits what any program can determine.
-
-## References
-
-* [Minsky, M. (1961), "Recursive unsolvability of Post's problem of 'Tag'"](https://en.wikipedia.org/wiki/Counter_machine)
-* [Mueller, U. (1993), Brainfuck language specification](https://en.wikipedia.org/wiki/Brainfuck)
-* [Boehm, C. (1964), "On a family of Turing machines"](https://en.wikipedia.org/wiki/Turing_completeness)
 -/
 
 import PhysProof.Foundations.ItFromBit.Brainfuck
