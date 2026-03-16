@@ -65,7 +65,7 @@ fi
 
 # ── 4. Git commit + push ──
 echo "-> [4/7] Committing..."
-git add PhysProof/ CLAUDE.md .sorry-db JOURNAL/ scripts/ dashboard/ dashboard-v2/ \
+git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db JOURNAL/ scripts/ dashboard/ dashboard-v2/ \
     Makefile lakefile.toml lean-toolchain PhysProof.lean README.md \
     .claude/sessions/ docs/ .devlog/ 2>/dev/null || true
 COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && echo "  Committed" || {

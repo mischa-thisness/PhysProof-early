@@ -700,7 +700,7 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T13:20:00-06:00 -->
+<!-- Last updated: 2026-03-16T13:23:04-06:00 -->
 
 ## Current Project State
 
