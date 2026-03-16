@@ -11,42 +11,63 @@ diffRationale: Requires: mass shell measure, one-particle Hilbert space, Fock sp
 ref: Reed & Simon Vol. II, Ch. X.7
 url: https://en.wikipedia.org/wiki/Free_field
 links:
+  - Free field (Wikipedia) | https://en.wikipedia.org/wiki/Free_field | wiki
+  - Klein-Gordon equation (Wikipedia) | https://en.wikipedia.org/wiki/Klein%E2%80%93Gordon_equation | wiki
+  - Wightman axioms (Wikipedia) | https://en.wikipedia.org/wiki/Wightman_axioms | wiki
+  - Mass shell (Wikipedia) | https://en.wikipedia.org/wiki/On_shell_and_off_shell | wiki
+  - Propagator (Wikipedia) | https://en.wikipedia.org/wiki/Propagator | wiki
+  - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | paper
+  - Streater & Wightman, PCT, Spin and Statistics | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | paper
+  - MeasureTheory.Lp (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Function/LpSpace.html | mathlib
+  - SchwartzMap (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Schwartz/Basic.html | mathlib
 ---
 # Free Massive Scalar Field
 
-The free massive scalar field of mass m > 0 is the simplest example
-of a Wightman QFT.  It is constructed explicitly and serves as the
-first non-trivial verification target.
+The free massive scalar field of mass m > 0 is the simplest non-trivial
+example of a Wightman quantum field theory. It describes a single species
+of spinless, non-interacting relativistic particle satisfying the
+Klein-Gordon equation (square + m^2) phi = 0.
 
-## Construction outline
+This is the first complete QFT construction target: proving it satisfies
+all 7 Wightman axioms would be the first complete Wightman axiom
+verification in any proof assistant. While the result is standard in
+textbooks, the formalization requires substantial infrastructure: Fock
+space, mass shell measures, operator-valued distributions, and spectral
+analysis of the free Hamiltonian.
 
-1. **One-particle space:** h = L²(mass shell, dΩ_m) where the mass shell is
-   Ωₘ = {p ∈ ℝ⁴ : p₀ = √(|p⃗|² + m²), p₀ > 0} and dΩ_m = d³p / (2ω_p).
+## Construction pipeline
 
-2. **Fock space:** F_+(h) = bosonic Fock space over h.
+1. **Mass shell:** Omega_m = {p in R^4 : p_0 = sqrt(|p|^2 + m^2), p_0 > 0}
+   with Lorentz-invariant measure d Omega_m = d^3 p / (2 omega_p).
 
-3. **Vacuum:** |0⟩ = vacuum of F_+(h).
+2. **One-particle space:** h = L^2(Omega_m, d Omega_m) -- square-integrable
+   functions on the mass shell.
 
-4. **Field operator:** φ(f) = a(f̃) + a†(f̃) where f̃ is the Fourier
-   transform of f restricted to the mass shell.
+3. **Fock space:** F_+(h) = bosonic Fock space over h.
 
-5. **Hamiltonian:** H = ∫ ω_p a†(p) a(p) d³p / (2π)³.
+4. **Field operator:** phi(f) = a(f_tilde) + a^dagger(f_tilde) where
+   f_tilde is the Fourier transform of f restricted to the mass shell.
+   This is the Segal quantization of the classical field.
+
+5. **Hamiltonian:** H = integral omega_p a^dagger(p) a(p) d^3p / (2 pi)^3.
+   Spectrum: sigma(H) = {0} union [m, infinity). Mass gap = m.
 
 ## Main theorems (all sorry'd)
 
-- `freeScalarField_wightman` : the free scalar field satisfies all 7 axioms
-- `freeScalarField_massGap`  : the mass gap equals m
-- `freeScalarField_spectrum` : σ(H) = {0} ∪ [m, ∞)
+- `freeScalarField`           : WightmanTheory construction
+- `freeScalarField_massGap`   : the mass gap equals m
+- `freeScalarField_twoPoint`  : 2-point function = Pauli-Jordan propagator
 
 ## Sorry status
 
-Everything is sorry'd.  The construction is completely known.
+Everything is sorry'd. The construction is completely known and standard.
 
 ## References
 
-- Reed & Simon, *MMoMP* Vol. II, §X.7
-- Folland, *Quantum Field Theory*, Ch. 4–5
-- Glimm & Jaffe, *Quantum Physics*, Ch. 3
+- [Reed & Simon, *Methods of Modern Mathematical Physics*](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics) Vol. II, X.7
+- Folland, *Quantum Field Theory: A Tourist Guide*, Ch. 4-5
+- [Glimm & Jaffe, *Quantum Physics*](https://doi.org/10.1007/978-1-4612-4728-9), Ch. 3
+- [Streater & Wightman, *PCT, Spin and Statistics*](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
 -/
 
 import Mathlib
@@ -82,9 +103,11 @@ theorem onShellEnergy_pos (m : ℝ) (hm : 0 < m)
 noncomputable def massShellMeasure (_m : ℝ) (_hm : 0 < _m) :
     MeasureTheory.Measure (EuclideanSpace ℝ (Fin 3)) :=
   sorry
-  -- SORRY STATUS: dΩ_m = d³p / (2ω_p)  (Lorentz-invariant)
+  -- SORRY STATUS: Lorentz-invariant mass shell measure
+  -- DIFFICULTY: unknown
   -- STRATEGY: Absolute continuity w.r.t. Lebesgue measure with density
   --   1 / (2 * onShellEnergy m hm p)
+  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 -- ============================================================
 -- One-particle Hilbert space
@@ -101,14 +124,26 @@ noncomputable instance (m : ℝ) (hm : 0 < m) :
     NormedAddCommGroup (OneParticleSpace m hm) := by
   unfold OneParticleSpace
   sorry
+  -- SORRY STATUS: NormedAddCommGroup for one-particle space L^2(d Omega_m)
+  -- DIFFICULTY: unknown
+  -- STRATEGY: Inherit from Mathlib's MeasureTheory.Lp instance
+  -- REFERENCE: Folland, Quantum Field Theory, Ch. 4
 
 noncomputable instance (m : ℝ) (hm : 0 < m) :
     InnerProductSpace ℂ (OneParticleSpace m hm) := by
   sorry
+  -- SORRY STATUS: InnerProductSpace for one-particle space
+  -- DIFFICULTY: unknown
+  -- STRATEGY: L^2 inner product with mass shell measure
+  -- REFERENCE: Folland, Quantum Field Theory, Ch. 4
 
 noncomputable instance (m : ℝ) (hm : 0 < m) :
     CompleteSpace (OneParticleSpace m hm) := by
   sorry
+  -- SORRY STATUS: Completeness of one-particle space
+  -- DIFFICULTY: unknown
+  -- STRATEGY: L^2 spaces are complete (Riesz-Fischer)
+  -- REFERENCE: Folland, Quantum Field Theory, Ch. 4
 
 -- ============================================================
 -- Free scalar Fock space
@@ -143,7 +178,9 @@ noncomputable def massShellRestriction (_m : ℝ) (_hm : 0 < _m)
     OneParticleSpace _m _hm :=
   sorry
   -- SORRY STATUS: Restriction of the Fourier transform to the mass shell
-  -- STRATEGY: (f̃|_{Ω_m})(p⃗) = ∫ f(x) e^{i(ω_p t - p⃗·x⃗)} d⁴x
+  -- DIFFICULTY: unknown
+  -- STRATEGY: (f_tilde|_{Omega_m})(p) = integral f(x) e^{i(omega_p t - p*x)} d^4 x
+  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- The free scalar field operator φ(f) = a(f̃) + a†(conj f̃).
 
@@ -169,8 +206,11 @@ noncomputable def freeScalarFieldOp (m : ℝ) (hm : 0 < m)
 noncomputable def scalarHamiltonian (_m : ℝ) (_hm : 0 < _m) :
     ScalarFockSpace _m _hm → ScalarFockSpace _m _hm :=
   sorry
-  -- SORRY STATUS: Integral of ω_p N_p over momentum space
-  -- DIFFICULTY: Hard — requires second-quantised operators
+  -- SORRY STATUS: Free scalar field Hamiltonian
+  -- DIFFICULTY: hard
+  -- STRATEGY: Second quantization of the one-particle energy:
+  --   H = d Gamma(omega) = integral omega_p a^dag(p) a(p) d^3 p / (2 pi)^3
+  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 -- ============================================================
 -- Free scalar field as a Wightman theory
@@ -191,9 +231,11 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
   spectralCondition := sorry
   fieldOps := fun _ => sorry
   covariance := trivial
-  locality := trivial
+  locality := by sorry -- Free scalar field locality: [φ(f), φ(g)] = 0 for spacelike supports
   -- SORRY STATUS: Full Wightman theory construction for free scalar
-  -- DIFFICULTY: Hard (known, but large)
+  -- DIFFICULTY: trivial (structure fields), hard (individual sorrys within)
+  -- STRATEGY: Construct each axiom from Fock space infrastructure
+  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7; Glimm & Jaffe Ch. 3
 
 /-- **The free scalar field satisfies the Wightman axioms.**
 
@@ -212,12 +254,12 @@ theorem freeScalarField_isWightman (_m : ℝ) (_hm : 0 < _m) :
 theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m) :
     (freeScalarField m hm).hasMassGap m := by
   sorry
-  -- SORRY STATUS: Spectrum of the free Hamiltonian
-  -- DIFFICULTY: Medium — known result
+  -- SORRY STATUS: Free scalar field has mass gap m
+  -- DIFFICULTY: medium
   -- STRATEGY:
-  --   1. Show H|0⟩ = 0 (vacuum has zero energy)
-  --   2. Show H|p⃗⟩ = ω_p|p⃗⟩ ≥ m (single-particle spectrum ≥ m)
-  --   3. Show multi-particle states have energy ≥ 2m
+  --   1. Show H|0> = 0 (vacuum has zero energy)
+  --   2. Show H|p> = omega_p |p> >= m (single-particle spectrum >= m)
+  --   3. Show multi-particle states have energy >= 2m
   --   4. Conclude the gap is exactly m
   -- REFERENCE: Reed & Simon Vol. II, Prop X.45
 
@@ -226,10 +268,12 @@ theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m) :
 theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
     (_x _y : MinkowskiSpace) :
     wightmanFunction (freeScalarField m hm) 2 (fun _ => ()) ![_x, _y] =
-    sorry := by  -- ∫ e^{-ip(x-y)} / (p² + m²) dp
+    sorry := by  -- integral e^{-ip(x-y)} / (p^2 + m^2) dp
   sorry
-  -- SORRY STATUS: Two-point function for free scalar
-  -- DIFFICULTY: Medium — standard QFT calculation
-  -- REFERENCE: Folland, QFT, §4.3
+  -- SORRY STATUS: Two-point function for free scalar field
+  -- DIFFICULTY: medium
+  -- STRATEGY: Compute <0|phi(x)phi(y)|0> = integral e^{-ip(x-y)} d Omega_m(p)
+  --   which gives the Pauli-Jordan propagator Delta_m(x-y)
+  -- REFERENCE: Folland, Quantum Field Theory, Section 4.3
 
 end PhysProof
