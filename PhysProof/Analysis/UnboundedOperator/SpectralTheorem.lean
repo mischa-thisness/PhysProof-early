@@ -8,11 +8,18 @@ blockedBy: spectral_measure
 milestone: true
 desc: T = ∫ λ dE(λ) — the spectral theorem for unbounded self-adjoint operators
 relevance: THE central theorem. Without it, the mass gap of the Yang-Mills Hamiltonian cannot be rigorously defined. Every physical observable's measurement theory rests on this theorem.
-diffRationale: The spectral theorem for unbounded self-adjoint operators is a ~1000-line proof in textbooks. Strategy: bounded transform B = T(I+T²)^{-1/2}, apply Mathlib's CFC for bounded operators, lift back. No existing formalization in any proof assistant.
+diffRationale: The spectral theorem for unbounded self-adjoint operators is a ~1000-line proof in textbooks. Strategy: bounded transform B = T(I+T²)^{-1/2}, apply Mathlib's CFC for bounded operators, lift back. No existing formalization in any proof assistant. 2 open sorrys remain (spectral_theorem, functionalCalculus_comp).
 ref: Reed & Simon Vol. I, Thm VIII.4
 url: https://en.wikipedia.org/wiki/Spectral_theorem
 links:
+  - Spectral theorem (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theorem | wiki
+  - Borel functional calculus (Wikipedia) | https://en.wikipedia.org/wiki/Borel_functional_calculus | wiki
+  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
   - Mathlib: ContinuousFunctionalCalculus | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/ContinuousFunction/FunctionalCalculus.html | mathlib
+  - Mathlib: Analysis.InnerProductSpace.Spectrum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html | mathlib
+  - nLab: spectral theorem | https://ncatlab.org/nlab/show/spectral+theorem | edu
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
 ---
 # The Spectral Theorem for Unbounded Self-Adjoint Operators
 
@@ -24,21 +31,42 @@ projection-valued measure giving its spectral decomposition T = ∫ λ dE(λ).
 ## Main results
 
 * `spectral_theorem` — existence and uniqueness of the spectral measure.
-* `spectral_theorem_functional_calculus` — the Borel functional calculus
+* `borelFunctionalCalculus` — the Borel functional calculus
   f(T) = ∫ f(λ) dE(λ) for measurable functions f.
+* `functionalCalculus_comp` — the functional calculus preserves
+  multiplication: (fg)(T) = f(T)g(T) on appropriate domains.
+* `functionalCalculus_polynomial` — polynomial functional calculus
+  agrees with algebraic composition (placeholder).
 
 ## Strategy
 
 The proof strategy is via the **bounded transform**: given an unbounded
-self-adjoint operator T, the operator B = T(I + T²)^{-1/2} is a bounded
+self-adjoint operator T, the operator B = T(I + T^2)^{-1/2} is a bounded
 self-adjoint operator with ‖B‖ ≤ 1. One applies Mathlib's existing
 spectral theory for bounded self-adjoint operators to B, then lifts
 the spectral measure back to T via the inverse of the bounded transform.
 
+1. Define B = T(I + T^2)^{-1/2}, show B is bounded self-adjoint with ‖B‖ ≤ 1
+2. Apply Mathlib's spectral theory for bounded self-adjoint operators to B
+3. The spectral measure of B is supported on [-1, 1]
+4. The map t ↦ t/sqrt(1-t^2) maps [-1,1]\{±1} -> ℝ bijectively
+5. Push forward E_B through this map to get E_T
+6. Verify T = ∫ λ dE_T(λ)
+7. Prove uniqueness via Stone-Weierstrass
+
+## Connection to Yang-Mills
+
+The spectral theorem is the mathematical foundation for defining the mass gap.
+It lets us decompose the Hamiltonian's spectrum and ask whether
+σ(H) = {0} ∪ [Δ, ∞) for some Δ > 0. Without it, the Yang-Mills mass gap
+problem statement is not even well-defined. The Borel functional calculus
+further enables defining e^{-iHt} (time evolution) and e^{-βH} (partition
+function), both essential for constructive QFT approaches.
+
 ## References
 
-* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Theorem VIII.4
-* Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 5
+* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Thm VIII.4](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
+* [Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Thm 5.9](https://doi.org/10.1007/978-94-007-4753-1)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
@@ -71,18 +99,19 @@ distribution of measurement outcomes for the observable T. -/
 theorem spectral_theorem (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
     ∃! (E : SpectralMeasure T hsa), True := by
   sorry
-  -- SORRY STATUS: The spectral theorem — hardest proof in Phase 1
-  -- DIFFICULTY: Very Hard (estimated 1000-2000 lines when fully formalized)
+  -- SORRY STATUS: The spectral theorem -- hardest proof in Phase 1
+  -- DIFFICULTY: very-hard (estimated 1000-2000 lines when fully formalized)
   -- STRATEGY: Bounded transform approach:
-  --   1. Define B = T(I + T²)^{-1/2}, show B is bounded self-adjoint with ‖B‖ ≤ 1
+  --   1. Define B = T(I + T^2)^{-1/2}, show B is bounded self-adjoint with ‖B‖ ≤ 1
   --   2. Apply Mathlib's spectral theory for bounded self-adjoint operators to B
   --   3. The spectral measure of B is supported on [-1, 1]
-  --   4. The map φ: t ↦ t/√(1-t²) maps [-1,1]\{±1} → ℝ bijectively
-  --   5. Push forward E_B through φ to get E_T
+  --   4. The map t ↦ t/sqrt(1-t^2) maps [-1,1]\{±1} -> ℝ bijectively
+  --   5. Push forward E_B through this map to get E_T
   --   6. Verify T = ∫ λ dE_T(λ)
   --   7. Prove uniqueness via Stone-Weierstrass
   -- REFERENCE: Schmüdgen, Unbounded Self-adjoint Operators on Hilbert Space, Theorem 5.9
-  -- DEPENDENCIES: Mathlib bounded spectral theory, SpectralMeasure.lean
+  --   (https://doi.org/10.1007/978-94-007-4753-1)
+  -- DEPENDENCIES: Mathlib bounded spectral theory (CFC), SpectralMeasure.lean, PVMBridge.lean
   -- ESTIMATED EFFORT: 4-8 weeks for experienced Lean4 developer
 
 /-- **Borel Functional Calculus for Unbounded Self-Adjoint Operators.**
@@ -118,10 +147,12 @@ theorem functionalCalculus_comp (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint
         ⟨(borelFunctionalCalculus T hsa E g).toFun ⟨x, hxg⟩, hgxf⟩ := by
   sorry
   -- SORRY STATUS: Multiplicativity of functional calculus
-  -- DIFFICULTY: Hard
+  -- DIFFICULTY: hard
   -- STRATEGY: Use the multiplicativity of the PVM: E(S ∩ T) = E(S)E(T)
   --   to show ∫ fg dE = (∫ f dE)(∫ g dE) on the common domain.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.5
+  --   Reduce to simple functions, where multiplicativity is immediate from
+  --   E(S)E(T) = E(S ∩ T), then pass to limits.
+  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.5 (https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
 
 /-- For polynomial p, p(T) defined via functional calculus agrees with
 the algebraic definition on D(Tⁿ) where n = deg(p). -/

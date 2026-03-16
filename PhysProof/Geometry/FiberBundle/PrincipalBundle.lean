@@ -12,13 +12,30 @@ diffRationale: Mathlib has FiberBundle, VectorBundle, SmoothFiberBundle but not 
 ref: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I, Ch. I-II
 url: https://en.wikipedia.org/wiki/Principal_bundle
 links:
+  - Wikipedia: Principal bundle | https://en.wikipedia.org/wiki/Principal_bundle | wikipedia
+  - Wikipedia: Fiber bundle | https://en.wikipedia.org/wiki/Fiber_bundle | wikipedia
+  - Wikipedia: G-torsor | https://en.wikipedia.org/wiki/Torsor_(algebraic_geometry) | wikipedia
+  - nLab: Principal bundle | https://ncatlab.org/nlab/show/principal+bundle | nlab
+  - nLab: G-torsor | https://ncatlab.org/nlab/show/torsor | nlab
   - Mathlib: FiberBundle | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Basic.html | mathlib
+  - Mathlib: MulAction | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Defs.html | mathlib
+  - Kobayashi & Nomizu, Foundations of Differential Geometry | https://doi.org/10.1002/9781118165584 | textbook
+  - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
 ---
 # Principal Bundles
 
 A principal G-bundle is a fiber bundle P -> M where the fiber is a Lie group G acting
 freely and transitively on each fiber. This is the geometric foundation for gauge theories:
 the connection on P encodes the gauge field, and gauge transformations are bundle automorphisms.
+
+## Connection to Yang-Mills
+
+The principal bundle is THE starting point of Yang-Mills theory. All of gauge theory
+lives on a principal G-bundle: the gauge potential (connection 1-form) is a geometric
+object on P, the field strength (curvature 2-form) measures the failure of horizontal
+distributions to be integrable, and gauge transformations are bundle automorphisms
+covering the identity on M. The choice of structure group G (e.g., SU(3) for QCD,
+SU(2) x U(1) for electroweak) determines the physics.
 
 ## Main definitions
 
@@ -41,8 +58,9 @@ group action infrastructure.
 
 ## References
 
-* Nakahara, *Geometry, Topology and Physics*, Chapter 9
-* Kobayashi & Nomizu, *Foundations of Differential Geometry*, Vol. I
+* [Nakahara, *Geometry, Topology and Physics*, Chapter 9](https://doi.org/10.1201/9781315275826)
+* [Kobayashi & Nomizu, *Foundations of Differential Geometry*, Vol. I](https://doi.org/10.1002/9781118165584)
+* [Husemoller, *Fiber Bundles*](https://doi.org/10.1007/978-1-4757-2261-1)
 -/
 
 import Mathlib
@@ -137,8 +155,10 @@ def transitionFunction (U V : Set M)
   intro x hx
   exact (PB.fiber_is_torsor (sigma_U x hx.1) (sigma_V x hx.2)
     (by sorry)).choose
-  -- SORRY STATUS: Needs proof that both sections lie in the same fiber.
-  -- DIFFICULTY: Easy -- follows from the section property.
+  -- SORRY STATUS: Needs proof that both sections lie in the same fiber
+  -- DIFFICULTY: Easy
+  -- STRATEGY: Expand definitions and use the section property in_fiber
+  -- REFERENCE: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I, Ch. I
 
 /-- The transition function satisfies the cocycle condition:
     g_{UV}(x) . g_{VW}(x) = g_{UW}(x) on triple overlaps -/
@@ -150,9 +170,10 @@ theorem transition_cocycle (U V W : Set M)
       let g_UW := PB.transitionFunction U W sigma_U sigma_W x ⟨hx.1.1, hx.2⟩
       g_UV * g_VW = g_UW := by
   sorry
-  -- SORRY STATUS: Classical cocycle condition in fiber bundle theory.
-  -- DIFFICULTY: Medium -- requires working with the unique g from fiber_is_torsor.
-  -- REFERENCE: Nakahara, Chapter 9, Section 9.1
+  -- SORRY STATUS: Classical cocycle condition in fiber bundle theory
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Use the unique g from fiber_is_torsor; show g_UV * g_VW sends sigma_U(x) to sigma_W(x), matching g_UW by uniqueness
+  -- REFERENCE: Nakahara, Geometry, Topology and Physics, Ch. 9, Section 9.1 (https://doi.org/10.1201/9781315275826)
 
 end PrincipalBundle
 
@@ -183,10 +204,11 @@ theorem global_section_iff_trivial
     (∃ sigma : M -> P, ∀ x : M, PB.proj (sigma x) = x) ↔
     ∃ (_ : Homeomorph P (M × G)), True := by
   sorry
-  -- SORRY STATUS: Classical result in fiber bundle theory.
-  -- DIFFICULTY: Hard -- the nontrivial direction requires constructing the trivialization
-  --             from the section: phi(p) = (pi(p), g) where g . sigma(pi(p)) = p.
-  -- REFERENCE: Husemoller, Fiber Bundles, Chapter 4, Theorem 2.4
+  -- SORRY STATUS: Classical result in fiber bundle theory
+  -- DIFFICULTY: Trivial (forward direction) / Hard (reverse direction)
+  -- STRATEGY: Forward: given trivialization, compose with projection to get section.
+  --   Reverse: construct trivialization phi(p) = (pi(p), g) where g . sigma(pi(p)) = p
+  -- REFERENCE: Husemoller, Fiber Bundles, Ch. 4, Theorem 2.4 (https://doi.org/10.1007/978-1-4757-2261-1)
 
 /-!
 ### Morphisms of principal bundles
@@ -244,11 +266,12 @@ variable {PB : PrincipalBundle G P M}
 theorem determined_by_function (f : GaugeTransformation PB) :
     ∃ phi : M -> G, ∀ p : P, f.toFun p = (phi (PB.proj p)) • p := by
   sorry
-  -- SORRY STATUS: Uses fiber_is_torsor and equivariance.
-  -- DIFFICULTY: Medium.
+  -- SORRY STATUS: Uses fiber_is_torsor and equivariance
+  -- DIFFICULTY: Medium
   -- STRATEGY: For each x in M, pick any p0 in the fiber over x.
-  --           Then f(p0) is also in the fiber, so f(p0) = g . p0 for unique g.
-  --           Define phi(x) = g. Equivariance shows this is well-defined.
+  --   Then f(p0) is also in the fiber (by covers_id), so f(p0) = g . p0 for unique g.
+  --   Define phi(x) = g. Equivariance shows this is independent of the choice of p0.
+  -- REFERENCE: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I (https://doi.org/10.1002/9781118165584)
 
 end GaugeTransformation
 

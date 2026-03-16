@@ -7,10 +7,19 @@ blocks: refl_pos
 blockedBy:
 desc: Probability measures on infinite-dimensional spaces; basis for path integrals
 relevance: The Euclidean path integral for Yang-Mills is formally a Gaussian measure perturbed by the interaction. Constructive QFT builds the Yang-Mills measure as a limit of Gaussians on finite-dimensional approximations.
-diffRationale: Degenne's Brownian motion project has formalized Gaussian measures on Banach/Hilbert spaces in Lean4 but this is not yet in Mathlib.
+diffRationale: 2 sorrys (charFunction, cameron_martin). Degenne's Brownian motion project has formalized Gaussian measures on Banach/Hilbert spaces in Lean4 but this is not yet in Mathlib.
 ref: Glimm & Jaffe, Ch. 3
 url: https://en.wikipedia.org/wiki/Gaussian_measure
 links:
+  - Gaussian measure (Wikipedia) | https://en.wikipedia.org/wiki/Gaussian_measure | wiki
+  - Abstract Wiener space (Wikipedia) | https://en.wikipedia.org/wiki/Abstract_Wiener_space | wiki
+  - Gaussian measure (nLab) | https://ncatlab.org/nlab/show/Gaussian+measure | nlab
+  - Cameron-Martin theorem (Wikipedia) | https://en.wikipedia.org/wiki/Cameron%E2%80%93Martin_theorem | wiki
+  - Mathlib: MeasureSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/MeasureSpace.html | mathlib
+  - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+  - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | book
+  - Bogachev, Gaussian Measures (AMS) | https://bookstore.ams.org/surv-62 | book
+  - Feldman-Hajek theorem (Wikipedia) | https://en.wikipedia.org/wiki/Feldman%E2%80%93H%C3%A1jek_theorem | wiki
 ---
 # Gaussian Measures on Hilbert Spaces
 
@@ -20,21 +29,32 @@ quantum field theory and the path integral formulation.
 
 ## Main definitions
 
-* `PhysProof.GaussianMeasure` — Gaussian measure on a Hilbert space
-* `PhysProof.GaussianMeasure.covariance` — covariance operator
-* `PhysProof.CameronMartinSpace` — Cameron-Martin space
-* `PhysProof.cameron_martin` — Cameron-Martin theorem
+* `PhysProof.GaussianMeasure` -- Gaussian measure on a Hilbert space
+* `PhysProof.GaussianMeasure.covariance` -- covariance operator
+* `PhysProof.CameronMartinSpace` -- Cameron-Martin space
+* `PhysProof.cameron_martin` -- Cameron-Martin theorem
+
+## Connection to Yang-Mills
+
+The constructive approach to Yang-Mills works in Euclidean space, where the
+path integral is a Gaussian measure mu_C with covariance C = (-Delta + m^2)^{-1}
+perturbed by the interaction term. The Yang-Mills measure is constructed as
+a limit of lattice Gaussians, and the mass gap manifests as exponential
+decay of the covariance at large distances.
 
 ## Physics context
 
-The Euclidean path integral ∫ e^{-S[φ]} Dφ is formally a Gaussian measure
-(for the free part e^{-S₀}) perturbed by the interaction. Making this
+The Euclidean path integral integral e^{-S[phi]} D phi is formally a Gaussian
+measure (for the free part e^{-S_0}) perturbed by the interaction. Making this
 rigorous requires Gaussian measures on infinite-dimensional function spaces.
+The Cameron-Martin theorem characterises which translations preserve absolute
+continuity -- essential for understanding symmetries of the path integral.
 
 ## References
 
-* Glimm & Jaffe, *Quantum Physics: A Functional Integral Point of View*, Ch. 3
-* Bogachev, *Gaussian Measures*, AMS
+* [Glimm & Jaffe, *Quantum Physics: A Functional Integral Point of View*, Ch. 3](https://doi.org/10.1007/978-1-4612-4728-9)
+* [Bogachev, *Gaussian Measures*, AMS Surveys and Monographs 62](https://bookstore.ams.org/surv-62)
+* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II](https://doi.org/10.1016/B978-0-12-585002-5.X5001-8)
 -/
 
 import Mathlib.MeasureTheory.Measure.MeasureSpace
@@ -75,6 +95,7 @@ structure GaussianMeasure (H : Type*) [NormedAddCommGroup H]
     -- STRATEGY: Define via finite-dimensional approximations and
     --   Kolmogorov extension theorem.
     -- REFERENCE: Bogachev, Gaussian Measures, Ch. 2
+    --   https://bookstore.ams.org/surv-62
 
 /-- The Cameron-Martin space of a Gaussian measure:
     the set of translations that preserve absolute continuity. -/
@@ -98,5 +119,6 @@ theorem cameron_martin {H : Type*} [NormedAddCommGroup H]
   -- STRATEGY: Use Feldman-Hajek theorem for equivalence/singularity
   --   of translated Gaussian measures.
   -- REFERENCE: Bogachev, Gaussian Measures, Thm 2.6.1
+  --   https://bookstore.ams.org/surv-62
 
 end PhysProof

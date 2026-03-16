@@ -11,28 +11,37 @@ diffRationale: 6 sorrys (sshModel, matrix_isHermitian, toCLM, toUnboundedOperato
 ref: Ashcroft & Mermin, Solid State Physics, Ch. 10
 url: https://en.wikipedia.org/wiki/Tight_binding
 links:
-  - Matrix.IsHermitian | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Hermitian.html | mathlib
-  - Su-Schrieffer-Heeger model (Wikipedia) | https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model | wiki
-  - Hubbard model (Wikipedia) | https://en.wikipedia.org/wiki/Hubbard_model | wiki
+  - Tight binding | https://en.wikipedia.org/wiki/Tight_binding | wiki
+  - Hubbard model | https://en.wikipedia.org/wiki/Hubbard_model | wiki
+  - LCAO method | https://en.wikipedia.org/wiki/Linear_combination_of_atomic_orbitals | wiki
+  - Su-Schrieffer-Heeger model | https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model | wiki
+  - Band gap | https://en.wikipedia.org/wiki/Band_gap | wiki
+  - Mathlib: Matrix.IsHermitian | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Hermitian.html | mathlib
+  - Mathlib: ContinuousLinearMap | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Basic.html | mathlib
+  - Ashcroft & Mermin, Solid State Physics | https://en.wikipedia.org/wiki/Ashcroft_and_Mermin | edu
 ---
 # Tight-Binding Hamiltonian
 
-This file defines the tight-binding Hamiltonian on a crystal lattice --
-the simplest model that produces band structure and band gaps.
+This file defines the [tight-binding](https://en.wikipedia.org/wiki/Tight_binding)
+Hamiltonian on a crystal lattice -- the simplest model that produces
+[band structure](https://en.wikipedia.org/wiki/Electronic_band_structure) and
+[band gaps](https://en.wikipedia.org/wiki/Band_gap).
 
 ## Main definitions
 
 * `PhysProof.TightBindingHamiltonian` -- a tight-binding Hamiltonian
-  specified by hopping integrals and on-site energies.
+  specified by hopping integrals and on-site energies
+* `PhysProof.sshModel` -- the [SSH model](https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model) with alternating hoppings
 * `PhysProof.TightBindingHamiltonian.toMatrix` -- the Hamiltonian as
-  a Hermitian matrix.
+  a Hermitian matrix
 * `PhysProof.TightBindingHamiltonian.toUnboundedOperator` -- wrapped
-  as an UnboundedOperator with domain = top.
+  as an UnboundedOperator with domain = top
 
 ## Physics context
 
-The tight-binding model approximates electrons in a crystal as hopping
-between atomic orbitals on lattice sites:
+The [tight-binding model](https://en.wikipedia.org/wiki/Tight_binding)
+approximates electrons in a crystal as hopping between atomic orbitals
+on lattice sites (the [LCAO method](https://en.wikipedia.org/wiki/Linear_combination_of_atomic_orbitals)):
 
   H = - sum_{<i,j>} t_{ij} |i><j| + sum_i V_i |i><i|
 
@@ -43,14 +52,26 @@ instance of the spectral gap framework.
 
 The key insight for PhysProof: a tight-binding Hamiltonian is a
 BOUNDED operator, so it wraps into UnboundedOperator with domain = top.
-Its spectral gap (= band gap) is exactly HasMassGap applied to this
-operator. No new spectral theory needed -- the existing infrastructure
-handles it directly.
+Its [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))
+(= band gap) is exactly `HasMassGap` applied to this operator.
+
+The [Hubbard model](https://en.wikipedia.org/wiki/Hubbard_model)
+generalizes tight-binding by adding electron-electron interactions, but
+the non-interacting case here already captures band gaps.
+
+## Connection to Yang-Mills
+
+This file bridges finite-dimensional linear algebra to the unbounded
+operator spectral framework used for the
+[Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/).
+The `toUnboundedOperator` wrapper shows that `HasMassGap` applies
+uniformly from a 2-site SSH chain to infinite-dimensional QFT Hamiltonians.
 
 ## References
 
-* Ashcroft & Mermin, *Solid State Physics*, Ch. 10
-* Kittel, *Introduction to Solid State Physics*, Ch. 9
+* [Ashcroft & Mermin, *Solid State Physics*, Ch. 10](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
+* [Kittel, *Introduction to Solid State Physics*, Ch. 9](https://en.wikipedia.org/wiki/Introduction_to_Solid_State_Physics)
+* [Su, Schrieffer & Heeger, PRL 42, 1698 (1979)](https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model)
 -/
 
 import PhysProof.Physics.CondensedMatter.CrystalLattice
@@ -108,6 +129,7 @@ theorem TightBindingHamiltonian.matrix_isHermitian {N : ℕ}
   -- SORRY STATUS: Hermiticity of tight-binding matrix
   -- DIFFICULTY: Easy
   -- STRATEGY: Unfold toMatrix, use H.hermitian and onsite being real
+  -- REFERENCE: [Ashcroft & Mermin, Solid State Physics, Ch. 10](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
 
 /-- The tight-binding Hamiltonian as a continuous linear map on C^N.
 Since the space is finite-dimensional, this is automatically bounded. -/
@@ -118,6 +140,7 @@ def TightBindingHamiltonian.toCLM {N : ℕ}
   -- SORRY STATUS: Matrix to CLM conversion
   -- DIFFICULTY: Easy
   -- STRATEGY: Use Matrix.toLin' composed with the toMatrix
+  -- REFERENCE: [Mathlib: Matrix.toLin'](https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/ToLin.html)
 
 /-- The tight-binding Hamiltonian as an UnboundedOperator with domain = top.
 
@@ -133,6 +156,7 @@ def TightBindingHamiltonian.toUnboundedOperator {N : ℕ}
   -- DIFFICULTY: Easy
   -- STRATEGY: Set domain = top, domain_dense is trivial for top,
   --   toFun is the CLM restricted to the (trivial) submodule inclusion
+  -- REFERENCE: [Reed & Simon Vol. I, unbounded operators](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
 
 /-- The wrapped UnboundedOperator is self-adjoint.
 (Self-adjointness for bounded operators with full domain
@@ -160,5 +184,6 @@ theorem TightBindingHamiltonian.spectrum_eq_eigenvalues {N : ℕ}
   -- DIFFICULTY: Medium
   -- STRATEGY: Standard finite-dimensional spectral theorem.
   --   Every Hermitian matrix is diagonalizable with real eigenvalues.
+  -- REFERENCE: [Axler, Linear Algebra Done Right, Ch. 7](https://en.wikipedia.org/wiki/Spectral_theorem)
 
 end PhysProof

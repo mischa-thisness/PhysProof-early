@@ -7,10 +7,18 @@ blocks: wightman
 blockedBy: stones_thm, tempered_dist
 desc: Maps from test functions to operators on Hilbert space; quantum fields are these
 relevance: Quantum fields ARE operator-valued distributions: for each test function f in S(R^4), the quantum field phi(f) is an unbounded operator on Hilbert space. This is Wightman Axiom W3 and is the mathematical object the entire Yang-Mills problem is about.
-diffRationale: Requires combining three independently hard formalizations: tempered distributions, unbounded operators, and strong operator topology on unbounded operators. No proof assistant has formalized OVDs.
+diffRationale: 2 sorrys (wightmanFunction, adjoint). Requires combining three independently hard formalizations: tempered distributions, unbounded operators, and strong operator topology on unbounded operators. No proof assistant has formalized OVDs.
 ref: Streater & Wightman, Ch. 3
 url: https://en.wikipedia.org/wiki/Wightman_axioms
 links:
+  - Operator-valued distribution (Wikipedia) | https://en.wikipedia.org/wiki/Operator-valued_distribution | wiki
+  - Operator-valued distribution (nLab) | https://ncatlab.org/nlab/show/operator-valued+distribution | nlab
+  - Wightman axioms (Wikipedia) | https://en.wikipedia.org/wiki/Wightman_axioms | wiki
+  - Mathlib: ContinuousLinearMap | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Basic.html | mathlib
+  - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+  - Streater & Wightman, PCT Spin and Statistics | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | book
+  - Reed & Simon Vol. II | https://doi.org/10.1016/B978-0-12-585002-5.X5001-8 | book
+  - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | book
 ---
 # Operator-Valued Tempered Distributions
 
@@ -20,30 +28,39 @@ subject to continuity and domain conditions.
 
 ## Main definitions
 
-* `PhysProof.OperatorValuedDistribution` — maps from S(ℝⁿ) to unbounded operators
-* `PhysProof.OperatorValuedDistribution.wightmanFunction` — the n-point function
-* `PhysProof.OperatorValuedDistribution.adjoint` — adjoint OVD
-* `PhysProof.OperatorValuedDistribution.IsHermitian` — hermiticity condition
+* `PhysProof.OperatorValuedDistribution` -- maps from S(ℝⁿ) to unbounded operators
+* `PhysProof.OperatorValuedDistribution.wightmanFunction` -- the n-point function
+* `PhysProof.OperatorValuedDistribution.adjoint` -- adjoint OVD
+* `PhysProof.OperatorValuedDistribution.IsHermitian` -- hermiticity condition
+
+## Connection to Yang-Mills
+
+Operator-valued distributions are the mathematical type of quantum fields.
+The Yang-Mills millennium problem asks for the *existence* of an OVD
+phi : S(ℝ⁴) --> operators on H satisfying the Wightman axioms, whose
+classical limit is the Yang-Mills Lagrangian, and whose Hamiltonian
+(extracted from the OVD via the reconstruction theorem) has a mass gap.
 
 ## Physics context
 
 In the Wightman axioms, quantum fields are operator-valued tempered
-distributions. For each test function f ∈ S(ℝ⁴), the field operator
-φ(f) is an unbounded operator on the Hilbert space of states.
+distributions. For each test function f in S(ℝ⁴), the field operator
+phi(f) is an unbounded operator on the Hilbert space of states.
 
-The key subtlety is the common dense invariant domain D ⊂ H:
-- All operators φ(f) are defined on D
-- Products φ(f₁)φ(f₂)...φ(fₙ) are defined on D
+The key subtlety is the common dense invariant domain D contained in H:
+- All operators phi(f) are defined on D
+- Products phi(f_1) phi(f_2) ... phi(f_n) are defined on D
 - D is dense in H
-- The vacuum Ω ∈ D
+- The vacuum vector Omega is in D
 
 This domain requirement is essential for defining Wightman functions
-⟨Ω, φ(f₁)...φ(fₙ)Ω⟩.
+<Omega, phi(f_1) ... phi(f_n) Omega>.
 
 ## References
 
-* Streater & Wightman, *PCT, Spin and Statistics, and All That*, Ch. 3
-* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II, Ch. X
+* [Streater & Wightman, *PCT, Spin and Statistics, and All That*, Ch. 3](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
+* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II, Ch. X](https://doi.org/10.1016/B978-0-12-585002-5.X5001-8)
+* [Glimm & Jaffe, *Quantum Physics: A Functional Integral Point of View*](https://doi.org/10.1007/978-1-4612-4728-9)
 -/
 
 import PhysProof.Analysis.Distribution.TemperedDistribution
@@ -98,6 +115,7 @@ def wightmanFunction (φ : OperatorValuedDistribution n H)
   -- STRATEGY: Induction on the list length, applying field operators
   --   one by one using domain_invariant to stay in the common domain.
   -- REFERENCE: Streater & Wightman, Ch. 3
+  --   https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
 
 /-- The adjoint of an OVD: φ*(f) is defined by ⟨x, φ*(f)y⟩ = ⟨φ(f̄)x, y⟩
     where f̄ is the complex conjugate of f. -/
@@ -109,6 +127,7 @@ def adjoint (φ : OperatorValuedDistribution n H) :
   -- STRATEGY: Define φ*(f) on D using the inner product identity.
   --   Domain invariance and weak continuity must be re-established.
   -- REFERENCE: Streater & Wightman, Ch. 3
+  --   https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
 
 /-- Hermiticity: φ = φ* (real scalar field). -/
 def IsHermitian (φ : OperatorValuedDistribution n H) : Prop :=

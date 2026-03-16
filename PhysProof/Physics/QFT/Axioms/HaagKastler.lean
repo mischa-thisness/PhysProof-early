@@ -11,51 +11,61 @@ diffRationale: Mathlib has C*-algebras and von Neumann algebras. Need to formali
 ref: Haag: Local Quantum Physics
 url: https://en.wikipedia.org/wiki/Local_quantum_field_theory
 links:
+  - Local quantum field theory (Wikipedia) | https://en.wikipedia.org/wiki/Local_quantum_field_theory | wiki
+  - Haag-Kastler axioms (nLab) | https://ncatlab.org/nlab/show/Haag-Kastler+axioms | wiki
+  - Haag's theorem (Wikipedia) | https://en.wikipedia.org/wiki/Haag%27s_theorem | wiki
+  - Haag, Local Quantum Physics | https://doi.org/10.1007/978-3-642-61458-3 | paper
+  - Streater & Wightman, PCT, Spin and Statistics | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | paper
+  - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | paper
+  - CStarAlgebra (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Basic.html | mathlib
+  - StarAlgHom (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/StarAlgHom.html | mathlib
+  - GNS construction (Wikipedia) | https://en.wikipedia.org/wiki/Gelfand%E2%80%93Naimark%E2%80%93Segal_construction | wiki
 ---
 # Haag-Kastler Axioms (Algebraic Quantum Field Theory)
 
-The Haag-Kastler axioms (also called algebraic QFT or AQFT) provide
-an alternative axiomatisation of QFT based on algebras of local
-observables rather than field operators.
+The Haag-Kastler axioms (also called AQFT) reformulate quantum field theory
+in purely algebraic terms: instead of field operators phi(x) acting on a
+Hilbert space, one assigns a C*-algebra A(O) of observables to each open
+region O of Minkowski spacetime. The net O -> A(O) encodes both the causal
+structure and the quantum nature of the theory.
 
-## Key idea
+This framework has several advantages over the Wightman approach:
+- **Gauge invariance** is built in: only gauge-invariant observables appear.
+- **Superselection sectors** emerge naturally from inequivalent representations
+  of the net (the DHR theory of Doplicher, Haag, and Roberts).
+- **Haag's theorem** shows that the interaction picture fails for relativistic
+  QFT -- AQFT avoids this by never relying on a fixed Fock representation.
 
-Instead of assigning a field φ(f) to each test function f, one assigns
-a C*-algebra 𝒜(O) to each open region O ⊆ Minkowski space.  The net
-of algebras O ↦ 𝒜(O) encodes locality and causality.
+The Haag-Kastler and Wightman frameworks are related but not equivalent:
+under suitable regularity conditions (Wightman -> Borchers -> Haag-Kastler),
+a Wightman theory gives rise to a local net, and conversely a net with
+sufficiently nice properties yields Wightman fields.
 
 ## The Haag-Kastler axioms
 
-**HK1 — Isotony:** If O₁ ⊆ O₂ then 𝒜(O₁) ⊆ 𝒜(O₂).
-
-**HK2 — Locality:** If O₁ and O₂ are spacelike separated then
-    [𝒜(O₁), 𝒜(O₂)] = {0} (algebras commute).
-
-**HK3 — Covariance:** The Poincaré group acts by automorphisms:
-    α_{(a,Λ)} : 𝒜(O) → 𝒜(ΛO + a).
-
-**HK4 — Vacuum:** There is a pure state ω on 𝒜 (the vacuum state)
-    invariant under Poincaré automorphisms.
-
-**HK5 — Spectrum condition:** In the GNS representation of ω, the
-    energy-momentum spectrum lies in the forward light cone.
+**HK1 -- Isotony:** If O_1 c O_2 then A(O_1) embeds into A(O_2).
+**HK2 -- Locality (Einstein causality):** Spacelike-separated algebras commute.
+**HK3 -- Covariance:** The Poincare group acts by automorphisms on the net.
+**HK4 -- Vacuum:** A Poincare-invariant state omega on the quasilocal algebra.
+**HK5 -- Spectrum condition:** Positive energy in the GNS representation of omega.
 
 ## Main definitions
 
-- `LocalAlgebra`   : a net of C*-algebras indexed by open regions
-- `HKTheory`       : structure packaging all 5 HK axioms
-- `hkHasMassGap`   : mass gap as a spectral gap of the Hamiltonian in the GNS rep
+- `LocalAlgebraNet`  : a net of C*-algebras indexed by open regions
+- `HKTheory`         : structure packaging all 5 HK axioms
+- `GNS_Hilbert`      : GNS Hilbert space from a state on a C*-algebra
+- `HKTheory.hasMassGap` : mass gap via spectral gap in the GNS representation
 
 ## Sorry status
 
-All definitions are stubs.  C*-algebra machinery uses Mathlib's
-`CStarAlgebra`.
+All definitions are stubs. C*-algebra machinery uses Mathlib's `CStarAlgebra`.
 
 ## References
 
 - Haag & Kastler (1964), *An Algebraic Approach to Quantum Field Theory*
-- Haag, *Local Quantum Physics* (2nd ed., 1996)
+- [Haag, *Local Quantum Physics*](https://doi.org/10.1007/978-3-642-61458-3) (2nd ed., 1996)
 - Brunetti, Fredenhagen & Rejzner (2016), *Quantum gravity from the point of view of locally covariant QFT*
+- [Streater & Wightman, *PCT, Spin and Statistics*](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
 -/
 
 import Mathlib
@@ -155,9 +165,11 @@ structure HKTheory where
 noncomputable def GNS_Hilbert (𝒜 : Type*) [CStarAlgebra 𝒜]
     (_ω : 𝒜 → ℂ) : Type* :=
   sorry
-  -- SORRY STATUS: GNS Hilbert space
-  -- STRATEGY: Quotient 𝒜 by the left ideal {a : ω(a*a) = 0}, complete
-  -- DIFFICULTY: Hard — Mathlib may have parts of this
+  -- SORRY STATUS: GNS Hilbert space construction
+  -- DIFFICULTY: hard
+  -- STRATEGY: Quotient A by the left ideal {a : omega(a*a) = 0}, complete
+  --   the resulting pre-Hilbert space to obtain H_omega
+  -- REFERENCE: Haag, Local Quantum Physics, Ch. III
 
 -- ============================================================
 -- Mass gap in algebraic QFT
@@ -168,7 +180,9 @@ noncomputable def GNS_Hilbert (𝒜 : Type*) [CStarAlgebra 𝒜]
 noncomputable def HKTheory.hasMassGap (_hk : HKTheory) (_Δ : ℝ) : Prop :=
   sorry
   -- SORRY STATUS: Spectral gap of the GNS Hamiltonian
+  -- DIFFICULTY: unknown
   -- STRATEGY: Same as Wightman mass gap, applied to the GNS Hilbert space
+  -- REFERENCE: Haag, Local Quantum Physics, Ch. V
 
 -- ============================================================
 -- Equivalence of Haag-Kastler and Wightman frameworks

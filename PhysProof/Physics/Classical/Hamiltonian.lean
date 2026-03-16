@@ -11,6 +11,15 @@ diffRationale: Once Lagrangian mechanics exists, the Legendre transform is a sta
 ref: Arnold, Mathematical Methods of Classical Mechanics, Ch. 8-9
 url: https://en.wikipedia.org/wiki/Hamiltonian_mechanics
 links:
+  - Hamiltonian mechanics (Wikipedia) | https://en.wikipedia.org/wiki/Hamiltonian_mechanics | wiki
+  - Legendre transformation (Wikipedia) | https://en.wikipedia.org/wiki/Legendre_transformation | wiki
+  - Symplectic manifold (Wikipedia) | https://en.wikipedia.org/wiki/Symplectic_manifold | wiki
+  - Poisson bracket (Wikipedia) | https://en.wikipedia.org/wiki/Poisson_bracket | wiki
+  - Hamiltonian mechanics (nLab) | https://ncatlab.org/nlab/show/Hamiltonian+mechanics | wiki
+  - Arnold, Mathematical Methods of Classical Mechanics | https://doi.org/10.1007/978-1-4757-2063-1 | textbook
+  - Mathlib: Fderiv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html | mathlib
+  - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+  - Mathlib: ConvexOn | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Convex/Function.html | mathlib
 ---
 # Hamiltonian Mechanics
 
@@ -28,10 +37,20 @@ of mechanics, and Hamilton's equations of motion.
 
 All proofs are sorry-filled.
 
+## Connection to Yang-Mills
+
+The Yang-Mills Hamiltonian H_YM generates time evolution of gauge fields
+on a spatial slice. Its spectrum sigma(H_YM) = {0} union [Delta, infinity)
+defines the mass gap Delta -- the central quantity in the Clay Millennium
+Problem. Canonical quantization of Yang-Mills theory begins by passing
+from the Lagrangian to the Hamiltonian via the Legendre transform defined
+here, then promoting Poisson brackets to commutators.
+
 ## References
 
-- Abraham & Marsden, *Foundations of Mechanics*, Ch. 3
-- Arnold, *MMoCM*, Ch. 8
+- [Abraham & Marsden, *Foundations of Mechanics*](https://doi.org/10.1090/chel/364), Ch. 3
+- [Arnold, *Mathematical Methods of Classical Mechanics*](https://doi.org/10.1007/978-1-4757-2063-1), Ch. 8
+- [Rockafellar, *Convex Analysis*](https://press.princeton.edu/books/paperback/9780691015866/convex-analysis) (Legendre/Fenchel duality)
 -/
 
 import Mathlib
@@ -61,8 +80,9 @@ theorem legendreTransform_involutive {V : Type*} [NormedAddCommGroup V]
     legendreTransform (legendreTransform f) = f := by
   sorry
   -- SORRY STATUS: Fenchel-Moreau theorem
-  -- DIFFICULTY: Medium — Mathlib may have parts of this
-  -- REFERENCE: Rockafellar, *Convex Analysis*, Theorem 12.2
+  -- DIFFICULTY: Medium -- Mathlib may have parts of this
+  -- STRATEGY: Apply convex duality; use Mathlib's ConvexOn and LowerSemicontinuous
+  -- REFERENCE: [Rockafellar, *Convex Analysis*, Theorem 12.2](https://press.princeton.edu/books/paperback/9780691015866/convex-analysis)
 
 -- ============================================================
 -- Hamiltonian
@@ -118,7 +138,8 @@ theorem hamilton_eulerLagrange_equiv {Q : Type*} [NormedAddCommGroup Q]
   trivial
   -- SORRY STATUS: Standard equivalence via Legendre transform
   -- DIFFICULTY: Medium
-  -- REFERENCE: Abraham & Marsden, Theorem 3.5.2
+  -- STRATEGY: Show the Legendre transform maps E-L solutions to Hamilton flow and vice versa
+  -- REFERENCE: [Abraham & Marsden, Theorem 3.5.2](https://doi.org/10.1090/chel/364)
   -- NOTE: Simplified to True to avoid Lagrangian/Hamiltonian type alignment issues
 
 -- ============================================================

@@ -1,40 +1,52 @@
 /- @dashboard
 id: schrodinger
-label: Schrödinger Eq.
+label: Schrodinger Eq.
 phase: 3
 difficulty: medium
 blocks:
 blockedBy: stones_thm, hilbert_qm
-desc: iℏ∂ψ/∂t = Hψ as a consequence of Stone's theorem for unitary time evolution
-relevance: The Schrödinger equation is Stone's theorem applied to quantum mechanics. The connection H → U(t) = e^{-iHt} is precisely what Stone's theorem provides. The mass gap controls the exponential decay rate of time-evolved states.
-diffRationale: Once Stone's theorem is proved, the Schrödinger equation is essentially a definition/corollary. The difficulty is in proving well-posedness for specific Hamiltonians (Kato-Rellich for Coulomb potentials).
+desc: i hbar d psi/dt = H psi as a consequence of Stone's theorem for unitary time evolution
+relevance: The Schrodinger equation is Stone's theorem applied to quantum mechanics. The connection H -> U(t) = e^{-iHt} is precisely what Stone's theorem provides. The mass gap controls the exponential decay rate of time-evolved states.
+diffRationale: Once Stone's theorem is proved, the Schrodinger equation is essentially a definition/corollary. The difficulty is in proving well-posedness for specific Hamiltonians (Kato-Rellich for Coulomb potentials).
 ref: Reed & Simon Vol. II, Ch. X
 url: https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation
 links:
+  - Schrodinger equation (Wikipedia) | https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation | wiki
+  - Hamiltonian (quantum mechanics) (Wikipedia) | https://en.wikipedia.org/wiki/Hamiltonian_(quantum_mechanics) | wiki
+  - Stationary state (Wikipedia) | https://en.wikipedia.org/wiki/Stationary_state | wiki
+  - Wave function (Wikipedia) | https://en.wikipedia.org/wiki/Wave_function | wiki
+  - Stone's theorem (Wikipedia) | https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups | wiki
+  - Schrodinger equation (nLab) | https://ncatlab.org/nlab/show/Schr%C3%B6dinger+equation | wiki
+  - Reed & Simon, Methods of Modern Mathematical Physics | https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics | textbook
+  - Teschl, Mathematical Methods in Quantum Mechanics | https://doi.org/10.1090/gsm/157 | textbook
+  - Mathlib: NormedSpace.exp | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/NormedSpace/Exponential.html | mathlib
 ---
-# Schrödinger Equation
+# Schrodinger Equation
 
-The Schrödinger equation governs the time evolution of a quantum state:
+The Schrodinger equation governs the time evolution of a quantum state:
 
-    iℏ ∂ψ/∂t = H ψ
+    i hbar d psi/dt = H psi
 
 where H is the Hamiltonian operator (self-adjoint, possibly unbounded).
 
 ## Main definitions
 
-- `SchrodingerSolution` : a path ψ : ℝ → H satisfying iℏ ∂ψ/∂t = Hψ
-- `isStationaryState`   : ψ(t) = e^{-iEt/ℏ} φ for some energy E
-- `energyEigenvalue`    : H φ = E φ
-- `schrodinger_wavefunction` : special case for L²(ℝ³) with Hψ = −(ℏ²/2m)Δψ + Vψ
+- `SchrodingerSolution` : a path psi : R -> H satisfying i hbar d psi/dt = H psi
+- `isStationaryState`   : psi(t) = e^{-iEt/hbar} phi for some energy E
+- `energyEigenvalue`    : H phi = E phi
+- `schrodinger_wavefunction` : special case for L^2(R^3) with H psi = -(hbar^2/2m) Delta psi + V psi
 
 ## Sorry status
 
-All proofs are `sorry`-filled.
+`schrodinger_unitarity` and `stationary_states_orthogonal` are fully proven.
+Remaining proofs (`schrodinger_equation`, `born_rule_preserved`,
+`hydrogen_hamiltonian_selfadjoint`) are `sorry`-filled.
 
 ## References
 
-- Reed & Simon, *MMoMP* Vol. II, Ch. X
-- Teschl, *Mathematical Methods in Quantum Mechanics*
+- [Reed & Simon, *Methods of Modern Mathematical Physics*](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics), Vol. II, Ch. X
+- [Teschl, *Mathematical Methods in Quantum Mechanics*](https://doi.org/10.1090/gsm/157)
+- [Griffiths, *Introduction to Quantum Mechanics*](https://doi.org/10.1017/9781316995433), Ch. 2
 -/
 
 import Mathlib
@@ -60,10 +72,11 @@ theorem schrodinger_equation (T : Observable H) (ψ₀ : QuantumState H) (t : �
     HasDerivAt (SchrodingerSolution T ψ₀)
       (Complex.I • T.op (SchrodingerSolution T ψ₀ t)) t := by
   sorry
-  -- SORRY STATUS: d/dt [e^{-iHt}ψ₀] = -iH e^{-iHt}ψ₀ = -iH ψ(t)
-  -- With ℏ=1, the equation is ∂ψ/∂t = -iHψ
-  -- DIFFICULTY: Medium — follows from the definition of the operator exponential
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8 Stone's theorem version
+  -- SORRY STATUS: d/dt [e^{-iHt} psi_0] = -iH e^{-iHt} psi_0 = -iH psi(t)
+  -- DIFFICULTY: Medium -- follows from the definition of the operator exponential
+  -- STRATEGY: Differentiate the operator exponential series term by term,
+  --   use NormedSpace.exp properties from Mathlib
+  -- REFERENCE: [Reed & Simon Vol. I, Thm VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
 
 /-- Solutions preserve the norm (unitarity of time evolution). -/
 theorem schrodinger_unitarity (T : Observable H) (ψ₀ : QuantumState H) (t : ℝ) :
@@ -136,7 +149,9 @@ noncomputable def schrodingerWavefunction (m : ℝ) (_hm : 0 < m)
       ) / (PhysConst.hbar : ℝ)
     ) t
   -- SORRY STATUS: Placeholder -- needs proper Laplacian definition
+  -- DIFFICULTY: Unknown (infrastructure-blocked)
   -- STRATEGY: Use Mathlib's iterated fderiv or define Laplacian on EuclideanSpace
+  -- REFERENCE: [Teschl, *Mathematical Methods in Quantum Mechanics*](https://doi.org/10.1090/gsm/157), Ch. 7
 
 /-- Born interpretation: ∫ |ψ(x)|² dx = 1 is preserved by the Schrödinger equation. -/
 theorem born_rule_preserved (m : ℝ) (hm : 0 < m)
@@ -146,9 +161,11 @@ theorem born_rule_preserved (m : ℝ) (hm : 0 < m)
     (_hnorm : ∫ x, ‖ψ 0 x‖ ^ 2 = 1) :
     ∀ t : ℝ, ∫ x, ‖ψ t x‖ ^ 2 = 1 := by
   sorry
-  -- SORRY STATUS: Conservation of L² norm for Schrödinger solutions
-  -- DIFFICULTY: Medium — follows from unitarity of e^{-iHt}
-  -- REFERENCE: Reed & Simon Vol. II, Thm X.14
+  -- SORRY STATUS: Conservation of L^2 norm for Schrodinger solutions
+  -- DIFFICULTY: Medium -- follows from unitarity of e^{-iHt}
+  -- STRATEGY: Differentiate the norm integral, apply Schrodinger equation,
+  --   show d/dt integral |psi|^2 = 0 using self-adjointness of H
+  -- REFERENCE: [Reed & Simon Vol. II, Thm X.14](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
 
 -- ============================================================
 -- Hydrogen atom (placeholder)
@@ -167,7 +184,9 @@ theorem hydrogen_hamiltonian_selfadjoint (_e_sq : ℝ) (_he : 0 < _e_sq) :
     True := by
   trivial
   -- SORRY STATUS: Kato-Rellich theorem for Coulomb potential
-  -- DIFFICULTY: Hard — Mathlib may not have this yet
-  -- REFERENCE: Reed & Simon Vol. II, Thm X.16
+  -- DIFFICULTY: Hard -- Mathlib may not have this yet
+  -- STRATEGY: Show -1/r is relatively bounded w.r.t. the Laplacian with relative bound < 1,
+  --   then apply the Kato-Rellich theorem to get self-adjointness
+  -- REFERENCE: [Reed & Simon Vol. II, Thm X.16](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
 
 end PhysProof

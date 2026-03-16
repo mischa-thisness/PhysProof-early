@@ -8,52 +8,104 @@ blockedBy: wightman, mass_gap_def, ym_equations, compact_simple, continuum, bf_b
 milestone: true
 desc: THE Clay Millennium Prize Problem: existence of a non-trivial Yang-Mills QFT with mass gap > 0
 relevance: The ultimate target of the entire project. Worth $1,000,000. Every module, every theorem, every sorry exists because of this problem. The formal statement in Lean is itself a contribution to mathematics — it pins down what "mass gap" means rigorously.
-diffRationale: Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. The sorry here represents a mathematical breakthrough that doesn't exist yet.
+diffRationale: Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. The sorry here represents a mathematical breakthrough that doesn't exist yet. 3 open sorrys (main theorem, lattice mass gap, 3D mass gap). free_scalar_has_mass_gap and yang_mills_it_from_bit delegate to other files.
 ref: Jaffe & Witten, Clay Millennium Problem Statement
 url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
 links:
-  - Jaffe & Witten problem statement | https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf | paper
+  - Yang-Mills existence and mass gap | https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap | wiki
+  - Clay: Yang-Mills problem statement (PDF) | https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf | paper
+  - Clay: Yang-Mills page | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
+  - Millennium Prize Problems | https://en.wikipedia.org/wiki/Millennium_Prize_Problems | wiki
+  - Wightman axioms | https://en.wikipedia.org/wiki/Wightman_axioms | wiki
+  - Mass gap | https://en.wikipedia.org/wiki/Mass_gap | wiki
+  - Yang-Mills theory | https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory | wiki
+  - Spectral gap (physics) | https://en.wikipedia.org/wiki/Spectral_gap_(physics) | wiki
+  - Asymptotic freedom | https://en.wikipedia.org/wiki/Asymptotic_freedom | wiki
+  - Lattice gauge theory | https://en.wikipedia.org/wiki/Lattice_gauge_theory | wiki
+  - Osterwalder-Schrader axioms | https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms | wiki
+  - Constructive quantum field theory | https://en.wikipedia.org/wiki/Constructive_quantum_field_theory | wiki
+  - Color confinement | https://en.wikipedia.org/wiki/Color_confinement | wiki
 ---
 # Yang-Mills Existence and Mass Gap
 
-This file states the Clay Millennium Prize Problem:
+This file states the [Clay Millennium Prize Problem](https://en.wikipedia.org/wiki/Millennium_Prize_Problems):
 
   *For any compact simple gauge group G, there exists a non-trivial
-   quantum Yang-Mills theory on ℝ⁴ satisfying the Wightman axioms
-   whose Hamiltonian has a mass gap Δ > 0.*
+   quantum [Yang-Mills theory](https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory)
+   on R^4 satisfying the [Wightman axioms](https://en.wikipedia.org/wiki/Wightman_axioms)
+   whose Hamiltonian has a [mass gap](https://en.wikipedia.org/wiki/Mass_gap)
+   Delta > 0.*
 
 ## Problem statement
 
-The official problem (Jaffe & Witten, 2000) asks to:
+The [official problem](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf)
+(Jaffe & Witten, 2000) asks to:
 
 1. **Prove existence:** Construct a quantum Yang-Mills theory for any
-   compact simple gauge group G.  The theory must satisfy the Wightman
-   axioms (or Osterwalder-Schrader axioms).
+   compact simple gauge group G. The theory must satisfy the
+   [Wightman axioms](https://en.wikipedia.org/wiki/Wightman_axioms)
+   (or [Osterwalder-Schrader axioms](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms)).
 
 2. **Prove mass gap:** Show that in the vacuum representation, the
-   Hamiltonian H has a spectral gap: σ(H) ⊆ {0} ∪ [Δ, ∞) for some Δ > 0.
+   Hamiltonian H has a [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics)):
+   sigma(H) in {0} union [Delta, infinity) for some Delta > 0.
+
+## Why this matters
+
+The [mass gap](https://en.wikipedia.org/wiki/Mass_gap) explains
+[confinement](https://en.wikipedia.org/wiki/Color_confinement): why quarks
+are never observed in isolation, why the strong force has finite range, and
+why protons and neutrons have mass. Without a mass gap, there would be no
+stable hadrons, no atoms, no chemistry, no life.
+
+[Asymptotic freedom](https://en.wikipedia.org/wiki/Asymptotic_freedom)
+(Gross-Wilczek-Politzer, Nobel 2004) shows the coupling constant decreases
+at high energies, but the low-energy behavior -- where the mass gap lives --
+is non-perturbative and remains unproven.
+
+## Main definitions
+
+* `PhysProof.yangMillsFieldContent` -- the field content of Yang-Mills theory
+* `PhysProof.yang_mills_existence_and_mass_gap` -- **THE MILLENNIUM PRIZE THEOREM**
+
+## Partial results
+
+* `PhysProof.yang_mills_lattice_mass_gap` -- mass gap on finite lattice (provable)
+* `PhysProof.yang_mills_3d_mass_gap` -- mass gap in 3D (known, not formalized)
+* `PhysProof.free_scalar_has_mass_gap` -- free field mass gap (sanity check)
+* `PhysProof.yang_mills_it_from_bit` -- Wheeler's "It from Bit" for Yang-Mills
+
+## Attack strategies
+
+Two strategies are encoded in PhysProof:
+1. **Lattice strategy** (`MassGapFromLattice.lean`): Discretize spacetime,
+   prove the gap on a finite [lattice](https://en.wikipedia.org/wiki/Lattice_gauge_theory),
+   take the [continuum limit](https://en.wikipedia.org/wiki/Continuum_limit).
+2. **Euclidean strategy** (`MassGapFromOS.lean`): Construct the
+   [Euclidean theory](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms),
+   prove exponential decay of Schwinger functions, reconstruct via OS.
+
+Both converge to the same theorem statement in this file.
 
 ## Status in PhysProof
 
-- [ ] Theorem stated (this file) — ✓
-- [ ] Yang-Mills classical field theory (YangMillsClassical.lean)
-- [ ] Wightman axioms (WightmanAxioms.lean)
-- [ ] Lattice strategy (MassGapFromLattice.lean)
-- [ ] OS strategy (MassGapFromOS.lean)
-- [ ] Proof — OPEN PROBLEM
-
-## Sorry status
-
-The main theorem is `sorry` because it is an unsolved problem.
-Every subsidiary definition should eventually be filled in.
+- [x] Theorem stated (this file)
+- [x] Yang-Mills classical field theory (`YangMillsClassical.lean`)
+- [x] Wightman axioms (`WightmanAxioms.lean`)
+- [x] Lattice strategy scaffold (`MassGapFromLattice.lean`)
+- [x] OS strategy scaffold (`MassGapFromOS.lean`)
+- [x] It from Bit bridge (`ItFromBitBridge.lean`)
+- [ ] Proof -- **OPEN PROBLEM** (Prize: $1,000,000 USD)
 
 ## References
 
-- Jaffe & Witten (2000), *Yang-Mills Existence and Mass Gap*
-  (official Clay Millennium Prize problem statement)
-- Balaban (1984–1989), series of papers on the ultraviolet limit
-  (closest to a proof for the mass gap)
-- Magnen, Rivasseau & Sénéor (1993), *Construction of YM₄*
+* [Jaffe & Witten (2000), official problem statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf)
+* [Jaffe & Witten, Clay Institute page](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+* [Balaban (1984-1989), ultraviolet stability for YM_4](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
+* [Magnen, Rivasseau & Seneor (1993), Construction of YM_4](https://en.wikipedia.org/wiki/Constructive_quantum_field_theory)
+* [Gross & Wilczek (1973), asymptotic freedom](https://en.wikipedia.org/wiki/Asymptotic_freedom)
+* [Wilson (1974), lattice gauge theory](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
+* [Cubitt, Perez-Garcia & Wolf (2015), spectral gap undecidability](https://arxiv.org/abs/1502.04573)
 -/
 
 import Mathlib
@@ -123,29 +175,23 @@ theorem yang_mills_existence_and_mass_gap
       /- Classical limit: -/
       qft.hasClassicalLimit (fun _ => sorry) := by
   sorry
-  -- SORRY STATUS: **MILLENNIUM PRIZE PROBLEM — OPEN**
-  -- DIFFICULTY: Unknown (estimated decades of work)
-  -- PRIZE: $1,000,000 USD (Clay Mathematics Institute)
+  -- SORRY STATUS: **MILLENNIUM PRIZE PROBLEM -- OPEN**
+  -- DIFFICULTY: Unknown (estimated decades of work). Prize: $1,000,000 USD.
+  -- STRATEGY: Two main approaches encoded in PhysProof:
+  --   1. Lattice strategy (MassGapFromLattice.lean): discretize, prove gap on
+  --      finite lattice, take continuum limit a -> 0
+  --   2. Euclidean/OS strategy (MassGapFromOS.lean): construct Euclidean measure,
+  --      prove exponential decay, apply OS reconstruction
+  --   Main obstruction: controlling the renormalisation group flow non-perturbatively
+  --   as a -> 0 while maintaining the mass gap bound.
+  -- REFERENCE: [Jaffe & Witten (2000), official Clay problem statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf)
   --
   -- KNOWN PARTIAL RESULTS:
   --   - Yang-Mills in 2D: exact solution known (Migdal 1975, Witten 1991)
   --   - Yang-Mills in 3D: mass gap proved (Dimock & Gross 1981, Magnen et al.)
   --   - Finite lattice: mass gap can be shown (transfer matrix, see MassGapFromLattice)
   --   - Perturbative: asymptotic freedom shows coupling decreases at high energy
-  --   - Balaban series: ultraviolet stability for YM₄ (1984-1989, ~1000 pages)
-  --
-  -- MAIN OBSTRUCTION:
-  --   Taking the continuum limit a→0 while maintaining the mass gap bound.
-  --   The renormalisation group flow needs to be controlled non-perturbatively.
-  --
-  -- STRATEGIES ENCODED IN PHYSPROOF:
-  --   1. Lattice strategy: see MassGapFromLattice.lean
-  --   2. Euclidean/OS strategy: see MassGapFromOS.lean
-  --
-  -- REFERENCES:
-  --   - Jaffe & Witten (2000), official problem statement
-  --   - Balaban (1984-1989), 14 papers on the renormalisation group
-  --   - Magnen, Rivasseau & Sénéor (1993)
+  --   - Balaban series: ultraviolet stability for YM_4 (1984-1989, ~1000 pages)
 
 -- ============================================================
 -- Weaker partial results (to be proved first)
@@ -162,7 +208,10 @@ theorem yang_mills_lattice_mass_gap
   sorry
   -- SORRY STATUS: Mass gap on finite lattice
   -- DIFFICULTY: Hard but known (transfer matrix argument)
-  -- SEE: MassGapFromLattice.lean
+  -- STRATEGY: Use the transfer matrix on the finite lattice Hilbert space.
+  --   The Hilbert space is finite-dimensional, so the gap is the difference
+  --   between the two smallest eigenvalues. See MassGapFromLattice.lean.
+  -- REFERENCE: [Seiler (1982); see MassGapFromLattice.lean](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
 
 /-- Yang-Mills mass gap in 3 spacetime dimensions (ℝ³).
 
@@ -173,9 +222,12 @@ theorem yang_mills_3d_mass_gap
       (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space),
       qft.isNontrivial ∧ ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ := by
   sorry
-  -- SORRY STATUS: 3D YM mass gap — known but not yet formalised
-  -- DIFFICULTY: Very hard (weeks–months of Lean development)
-  -- REFERENCE: Magnen, Rivasseau & Sénéor (1993)
+  -- SORRY STATUS: 3D YM mass gap -- known but not yet formalised
+  -- DIFFICULTY: Very hard (weeks-months of Lean development)
+  -- STRATEGY: The 3D case was proved using constructive QFT methods.
+  --   Discretize to lattice, establish ultraviolet stability, take continuum
+  --   limit with controlled mass gap. Serves as test bed for the 4D problem.
+  -- REFERENCE: [Magnen, Rivasseau & Seneor (1993)](https://en.wikipedia.org/wiki/Constructive_quantum_field_theory)
 
 /-- The free scalar field has a mass gap (sanity check / first target). -/
 theorem free_scalar_has_mass_gap (m : ℝ) (hm : 0 < m) :

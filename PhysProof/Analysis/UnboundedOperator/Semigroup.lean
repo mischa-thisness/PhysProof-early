@@ -7,11 +7,18 @@ blocks:
 blockedBy: unbounded_basic
 desc: Strongly continuous one-parameter semigroups and the Hille-Yosida generation theorem
 relevance: C₀-semigroups generalize unitary groups to dissipative systems. The Hille-Yosida theorem characterizes which operators generate semigroups. Used in constructive QFT for Euclidean (imaginary time) evolution.
-diffRationale: Mathlib has no C₀-semigroup theory. Requires: strong continuity, infinitesimal generator, Hille-Yosida resolvent conditions, and the exponential formula. Substantial (~800 lines) but well-documented in textbooks.
+diffRationale: Mathlib has no C₀-semigroup theory. Requires: strong continuity, infinitesimal generator, Hille-Yosida resolvent conditions, and the exponential formula. Substantial (~800 lines) but well-documented in textbooks. 4 open sorrys remain (generator domain_dense, generator_isClosed, hille_yosida, lumer_phillips).
 ref: Engel & Nagel, One-Parameter Semigroups, Ch. II
 url: https://en.wikipedia.org/wiki/C0-semigroup
 links:
+  - C0-semigroup (Wikipedia) | https://en.wikipedia.org/wiki/C0-semigroup | wiki
   - Hille-Yosida theorem (Wikipedia) | https://en.wikipedia.org/wiki/Hille%E2%80%93Yosida_theorem | wiki
+  - Unbounded operator (Wikipedia) | https://en.wikipedia.org/wiki/Unbounded_operator | wiki
+  - Resolvent formalism (Wikipedia) | https://en.wikipedia.org/wiki/Resolvent_formalism | wiki
+  - Mathlib: Analysis.SpecialFunctions.Exp | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Exp.html | mathlib
+  - Mathlib: Algebra.Algebra.Spectrum.Basic | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Spectrum/Basic.html | mathlib
+  - Engel & Nagel, *One-Parameter Semigroups for Linear Evolution Equations* | https://doi.org/10.1007/b97696 | source
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. II | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
 ---
 # C₀-Semigroups and the Hille-Yosida Theorem
 
@@ -21,20 +28,27 @@ generators of contraction semigroups.
 
 ## Main definitions
 
-* `PhysProof.C0Semigroup` — a strongly continuous one-parameter semigroup.
-* `PhysProof.C0Semigroup.generator` — the infinitesimal generator.
-* `PhysProof.C0Semigroup.IsContraction` — a contraction semigroup.
+* `PhysProof.C0Semigroup` — a strongly continuous one-parameter semigroup
+  T(t) with T(0) = I and T(s+t) = T(s)T(t) for t >= 0.
+* `PhysProof.C0Semigroup.IsContraction` — ‖T(t)‖ <= 1 for all t >= 0.
+* `PhysProof.C0Semigroup.growthBound` — the infimum w such that
+  ‖T(t)‖ <= M e^{wt}.
+* `PhysProof.C0Semigroup.generator` — the infinitesimal generator
+  Ax = lim_{t->0+} (T(t)x - x)/t.
 
 ## Main results
 
-* `hille_yosida` — characterization of generators of contraction semigroups.
-* `lumer_phillips` — characterization via dissipativity.
+* `generator_isClosed` — the generator of a C₀-semigroup is closed.
+* `hille_yosida` — A generates a contraction semigroup iff A is closed
+  and (0, ∞) ⊆ ρ(A) with ‖R(r,A)‖ <= 1/r.
+* `lumer_phillips` — A generates a contraction semigroup iff A is closed,
+  dissipative (Re⟨Ax, x⟩ <= 0), and Ran(A - rI) = H for some r > 0.
 
 ## Physics context
 
 C₀-semigroups generalize unitary groups (Stone's theorem) to dissipative
 systems. While unitary evolution U(t) = e^{-iHt} conserves probability,
-semigroup evolution T(t) = e^{-Ht} with H ≥ 0 describes:
+semigroup evolution T(t) = e^{-Ht} with H >= 0 describes:
 - Heat equation evolution (diffusion)
 - Euclidean quantum field theory (Wick-rotated time)
 - Open quantum systems (Lindblad evolution)
@@ -42,11 +56,21 @@ semigroup evolution T(t) = e^{-Ht} with H ≥ 0 describes:
 
 The Hille-Yosida theorem is the non-unitary analog of Stone's theorem.
 
+## Connection to Yang-Mills
+
+In Euclidean quantum field theory, one Wick-rotates time t -> -it to obtain
+the heat semigroup e^{-tH} from the unitary group e^{-iHt}. The mass gap
+Δ > 0 implies that the semigroup e^{-tH} restricted to the orthogonal
+complement of the vacuum decays like e^{-Δt}. The Osterwalder-Schrader
+reconstruction theorem uses this Euclidean semigroup to recover the
+Minkowski QFT, making semigroup theory essential for the constructive
+approach to Yang-Mills.
+
 ## References
 
-* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II, Ch. X
-* Engel & Nagel, *One-Parameter Semigroups for Linear Evolution Equations*
-* Pazy, *Semigroups of Linear Operators and Applications to PDEs*
+* [Engel & Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Ch. II](https://doi.org/10.1007/b97696)
+* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II, Ch. X](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
+* [Pazy, *Semigroups of Linear Operators and Applications to PDEs*](https://doi.org/10.1007/978-1-4612-5561-1)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.Spectrum
@@ -152,10 +176,12 @@ def generator : UnboundedOperator H where
   domain_dense := by
     sorry
     -- SORRY STATUS: Domain of generator is dense
-    -- DIFFICULTY: Hard
-    -- STRATEGY: Use approximate identities: for x ∈ H,
-    --   x_ε = (1/ε) ∫₀ᵉ T(t)x dt lies in D(A) and x_ε → x as ε → 0.
-    -- REFERENCE: Pazy, Theorem 1.2.4
+    -- DIFFICULTY: hard
+    -- STRATEGY: Use approximate identities: for x in H,
+    --   x_e = (1/e) integral_0^e T(t)x dt lies in D(A) and x_e -> x as e -> 0.
+    --   The key is that A(x_e) = (1/e)(T(e)x - x) by the fundamental theorem
+    --   of calculus for the semigroup, so the limit defining A exists.
+    -- REFERENCE: Pazy, Theorem 1.2.4 (https://doi.org/10.1007/978-1-4612-5561-1)
   toFun := {
     toFun := fun x => x.property.choose
     map_add' := fun x₁ x₂ => by
@@ -211,11 +237,12 @@ def generator : UnboundedOperator H where
 /-- The generator of a C₀-semigroup is a closed operator. -/
 theorem generator_isClosed : S.generator.IsClosed := by
   sorry
-  -- SORRY STATUS: Standard result
-  -- DIFFICULTY: Medium
-  -- STRATEGY: If (xₙ, Axₙ) → (x, y) in graph norm, show x ∈ D(A) and Ax = y
-  --   using T(t)xₙ - xₙ = ∫₀ᵗ T(s)Axₙ ds → ∫₀ᵗ T(s)y ds, then differentiate.
-  -- REFERENCE: Pazy, Theorem 1.2.4
+  -- SORRY STATUS: Generator of a C₀-semigroup is closed
+  -- DIFFICULTY: medium
+  -- STRATEGY: If (x_n, Ax_n) -> (x, y) in graph norm, show x in D(A) and Ax = y
+  --   using T(t)x_n - x_n = integral_0^t T(s)Ax_n ds -> integral_0^t T(s)y ds,
+  --   then differentiate at t = 0 to get Ax = y.
+  -- REFERENCE: Pazy, Theorem 1.2.4 (https://doi.org/10.1007/978-1-4612-5561-1)
 
 end C0Semigroup
 
@@ -236,15 +263,17 @@ theorem hille_yosida :
     (A.IsClosed ∧
      ∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet) := by
   sorry
-  -- SORRY STATUS: Hille-Yosida theorem — major result
-  -- DIFFICULTY: Very Hard (estimated 800+ lines fully formalized)
+  -- SORRY STATUS: Hille-Yosida theorem -- major result
+  -- DIFFICULTY: very-hard (estimated 800+ lines fully formalized)
   -- STRATEGY:
-  --   Forward: Given semigroup T(t), show R(r,A)x = ∫₀^∞ e^{-rt} T(t)x dt
-  --     converges for r > 0 and satisfies the resolvent bound.
+  --   Forward: Given semigroup T(t), show R(r,A)x = integral_0^infty e^{-rt} T(t)x dt
+  --     converges for r > 0 and satisfies the resolvent bound ‖R(r,A)‖ <= 1/r.
   --   Reverse: Construct semigroup via Yosida approximation:
   --     A_n = nA R(n,A) (bounded operators), T_n(t) = e^{tA_n}
-  --     Show T_n(t)x → T(t)x and the limit is a C₀-contraction semigroup.
-  -- REFERENCE: Pazy, Theorem 1.3.1
+  --     Show T_n(t)x -> T(t)x and the limit is a C₀-contraction semigroup.
+  --     Key estimates: ‖A_n x - Ax‖ -> 0 for x in D(A), ‖T_n(t)‖ <= 1.
+  -- REFERENCE: Pazy, Theorem 1.3.1 (https://doi.org/10.1007/978-1-4612-5561-1)
+  -- ESTIMATED EFFORT: 3-5 weeks
   -- ESTIMATED EFFORT: 3-5 weeks
 
 /-- **Lumer-Phillips Theorem.**
@@ -265,9 +294,11 @@ theorem lumer_phillips :
      ∃ (r : ℝ), 0 < r ∧ Function.Surjective (A.shiftByScalar (-(r : ℂ)))) := by
   sorry
   -- SORRY STATUS: Lumer-Phillips theorem
-  -- DIFFICULTY: Hard
+  -- DIFFICULTY: hard
   -- STRATEGY: Derive from Hille-Yosida using the equivalence of dissipativity
-  --   and the resolvent bound via the numerical range.
-  -- REFERENCE: Pazy, Theorem 1.4.3
+  --   and the resolvent bound via the numerical range. Key step: dissipativity
+  --   Re⟨Ax, x⟩ <= 0 implies ‖(A - rI)x‖ >= r‖x‖ for r > 0, giving the
+  --   resolvent bound. Surjectivity of (A - rI) for one r > 0 extends to all.
+  -- REFERENCE: Pazy, Theorem 1.4.3 (https://doi.org/10.1007/978-1-4612-5561-1)
 
 end PhysProof

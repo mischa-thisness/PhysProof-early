@@ -11,29 +11,53 @@ diffRationale: Core construction requires extending distributions defined away f
 ref: Epstein & Glaser (1973)
 url: https://en.wikipedia.org/wiki/Causal_perturbation_theory
 links:
+  - Causal perturbation theory (Wikipedia) | https://en.wikipedia.org/wiki/Causal_perturbation_theory | wiki
+  - Causal perturbation theory (nLab) | https://ncatlab.org/nlab/show/causal+perturbation+theory | wiki
+  - Renormalization (Wikipedia) | https://en.wikipedia.org/wiki/Renormalization | wiki
+  - Distribution (mathematics) (Wikipedia) | https://en.wikipedia.org/wiki/Distribution_(mathematics) | wiki
+  - Bogoliubov's edge-of-the-wedge theorem (Wikipedia) | https://en.wikipedia.org/wiki/Edge-of-the-wedge_theorem | wiki
+  - Streater & Wightman, PCT, Spin and Statistics | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | paper
+  - Bogolubov et al., General Principles of QFT | https://doi.org/10.1007/978-94-009-0491-0 | paper
+  - SchwartzMap (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Schwartz/Basic.html | mathlib
+  - Schwartz space deriv (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace/Deriv.html | mathlib
 ---
-# Epstein-Glaser Renormalization
+# Epstein-Glaser Renormalization (Causal Perturbation Theory)
 
-Causal perturbation theory (Epstein-Glaser) provides a mathematically
-rigorous approach to renormalization in quantum field theory.
+The Epstein-Glaser approach (1973) provides a mathematically rigorous framework
+for perturbative renormalization in quantum field theory. Unlike traditional
+methods that introduce UV cutoffs and perform dubious subtractions of
+infinities, the EG method constructs the renormalized theory directly:
 
-The key idea: instead of introducing UV cutoffs and taking limits,
-define time-ordered products inductively using causality and Lorentz
-covariance, with renormalization arising as the ambiguity in extending
-distributions from the complement of diagonals to all of spacetime.
+**Core idea:** Time-ordered products T_n(x_1,...,x_n) of field operators are
+defined inductively using causality. When all arguments are causally ordered
+(no two points spacelike-separated), the T-product is uniquely determined.
+The non-trivial step is extending T_n to coincident points (the diagonals
+x_i = x_j), where the traditional approach encounters UV divergences.
+
+**Renormalization = distribution extension:** The T-products away from
+diagonals are well-defined distributions on R^{4n} \ diagonals. Extending
+them to all of R^{4n} is a mathematically well-posed problem in distribution
+theory. The extension exists (by a theorem of Hormander) but is not unique --
+the ambiguity is precisely the renormalization freedom, parameterized by
+finitely many constants at each order (the renormalization conditions).
+
+The Steinmann scaling degree sd(T) controls the singularity: if sd(T) < 4n,
+the extension is unique; otherwise there is an ambiguity of order
+sd(T) - 4n + 1 derivatives of delta functions at the diagonal.
 
 ## Main definitions
 
-* `PhysProof.causallyPrecedes` — causal ordering on Minkowski spacetime
-* `PhysProof.spacelikeSeparated` — spacelike separation of points
-* `PhysProof.scalingDegree` — Steinmann scaling degree of a distribution
-* `PhysProof.distribution_extension_exists` — extension of distributions across diagonals
-* `PhysProof.timeOrderedProduct` — inductively defined T-products
+* `causallyPrecedes` -- causal ordering on Minkowski spacetime
+* `spacelikeSeparated` -- spacelike separation of spacetime points
+* `scalingDegree` -- Steinmann scaling degree of a distribution
+* `distribution_extension_exists` -- extension of distributions across diagonals
+* `timeOrderedProduct` -- inductively defined T-products (Bogoliubov construction)
 
 ## References
 
-* Epstein & Glaser, Ann. Inst. Henri Poincaré A 19 (1973)
-* Scharf, *Finite Quantum Electrodynamics*
+* Epstein & Glaser, [Ann. Inst. Henri Poincare A 19 (1973)](https://doi.org/10.1007/BF01645738)
+* Scharf, *Finite Quantum Electrodynamics* (2nd ed., 1995)
+* [Bogolubov et al., *General Principles of QFT*](https://doi.org/10.1007/978-94-009-0491-0)
 -/
 
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
@@ -60,8 +84,8 @@ def spacelikeSeparated (x y : Fin 4 → ℝ) : Prop :=
 def scalingDegree (T : (Fin 4 → ℝ) → ℝ) : ℕ := by
   sorry
   -- SORRY STATUS: Scaling degree definition
-  -- DIFFICULTY: Hard
-  -- STRATEGY: sd(T) = inf {ω | lim_{λ→0} λ^ω T(λ·) = 0 in S'}.
+  -- DIFFICULTY: hard
+  -- STRATEGY: sd(T) = inf {omega | lim_{lambda -> 0} lambda^omega T(lambda *) = 0 in S'}
   -- REFERENCE: Epstein & Glaser (1973), Def. 4
 
 /-- Extension of a distribution defined on ℝⁿ \ {0} to all of ℝⁿ.
@@ -77,10 +101,10 @@ theorem distribution_extension_exists
     (T : (Fin 4 → ℝ) → ℝ) (sd : ℕ) :
     ∃ (T' : (Fin 4 → ℝ) → ℝ), ∀ x : Fin 4 → ℝ, x ≠ 0 → T' x = T x := by
   sorry
-  -- SORRY STATUS: Distribution extension theorem
-  -- DIFFICULTY: Very hard (core of EG renormalization)
+  -- SORRY STATUS: Distribution extension theorem (core of EG renormalization)
+  -- DIFFICULTY: very-hard
   -- STRATEGY: Use Hormander's scaling degree to control the singularity,
-  --   then subtract Taylor polynomial terms to define the extension.
+  --   then subtract Taylor polynomial terms to define the extension
   -- REFERENCE: Epstein & Glaser (1973), Thm 5
 
 /-- The time-ordered product of n field operators, defined inductively
@@ -88,10 +112,10 @@ theorem distribution_extension_exists
 def timeOrderedProduct (n : ℕ) : sorry := by
   sorry
   -- SORRY STATUS: Inductive construction of T-products
-  -- DIFFICULTY: Very hard
+  -- DIFFICULTY: very-hard
   -- STRATEGY: Bogoliubov's inductive definition using causal factorization:
-  --   T(x₁,...,xₙ) = T(xᵢ∈I) · T(xⱼ∈J) when I ≻ J (causal ordering).
-  --   Renormalization = extending to coincident points.
-  -- REFERENCE: Scharf, Finite QED, Ch. 3
+  --   T(x_1,...,x_n) = T(x_i in I) * T(x_j in J) when I causally precedes J.
+  --   Renormalization = extending to coincident points via distribution extension.
+  -- REFERENCE: Scharf, Finite Quantum Electrodynamics, Ch. 3
 
 end PhysProof

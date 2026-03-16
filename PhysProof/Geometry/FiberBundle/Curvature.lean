@@ -11,38 +11,59 @@ diffRationale: Once connections exist, curvature is a standard construction. The
 ref: Kobayashi & Nomizu, Vol. I, Ch. II
 url: https://en.wikipedia.org/wiki/Curvature_form
 links:
+  - Wikipedia: Curvature form | https://en.wikipedia.org/wiki/Curvature_form | wikipedia
+  - Wikipedia: Yang-Mills theory | https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory | wikipedia
+  - Wikipedia: Bianchi identity | https://en.wikipedia.org/wiki/Bianchi_identity | wikipedia
+  - Wikipedia: Instanton | https://en.wikipedia.org/wiki/Instanton | wikipedia
+  - nLab: Curvature | https://ncatlab.org/nlab/show/curvature | nlab
+  - nLab: Bianchi identity | https://ncatlab.org/nlab/show/Bianchi+identity | nlab
+  - Kobayashi & Nomizu, Foundations of Differential Geometry | https://doi.org/10.1002/9781118165584 | textbook
+  - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
+  - Donaldson & Kronheimer, Geometry of Four-Manifolds | https://doi.org/10.1093/oso/9780198535539.001.0001 | textbook
 ---
 # Curvature of a Connection
 
-The curvature of a connection ω on a principal G-bundle is the 𝔤-valued 2-form
-F = Dω where D is the exterior covariant derivative. In terms of local data,
-F = dA + A ∧ A where A = σ*ω is the local gauge potential.
+The curvature of a connection omega on a principal G-bundle is the g-valued 2-form
+F = D(omega) where D is the exterior covariant derivative. In terms of local data,
+F = dA + A wedge A where A = sigma*omega is the local gauge potential.
+
+## Connection to Yang-Mills
+
+The curvature F = dA + A wedge A IS the Yang-Mills field strength. This is the
+central object of the entire theory:
+- The Yang-Mills action is S[A] = (1/2) int Tr(F wedge *F)
+- The Bianchi identity D_A F = 0 is the "topological" Yang-Mills equation
+  (for U(1), this is the homogeneous Maxwell equation dF = 0)
+- The dynamical Yang-Mills equation D_A *F = 0 comes from varying the action
+  (for U(1), this is the source-free Maxwell equation d*F = 0)
+- Self-dual instantons (F = *F) are absolute minima of the action in each
+  topological sector, saturating the Bogomolny bound S >= 8pi^2|k|
 
 ## Main definitions
 
-* `CurvatureForm` — the curvature 2-form F ∈ Ω²(P; 𝔤)
-* `LocalFieldStrength` — the local field strength F_μν = ∂_μA_ν - ∂_νA_μ + [A_μ, A_ν]
-* `YangMillsCurvature` — Yang-Mills curvature with its G-equivariance property
-* `BianchiIdentity` — D_A F_A = 0 (the Bianchi identity, always satisfied)
-* `YangMillsEquation` — D_A ⋆F_A = 0 (the Yang-Mills equation, equations of motion)
-* `YangMillsAction` — the Yang-Mills action functional S[A] = ∫ ‖F‖²
+* `CurvatureForm` -- the curvature 2-form F in Omega^2(P; g)
+* `LocalFieldStrength` -- the local field strength F_mu_nu = d_mu A_nu - d_nu A_mu + [A_mu, A_nu]
+* `YangMillsCurvature` -- Yang-Mills curvature with its G-equivariance property
+* `BianchiIdentity` -- D_A F_A = 0 (the Bianchi identity, always satisfied)
+* `YangMillsEquation` -- D_A *F_A = 0 (the Yang-Mills equation, equations of motion)
+* `YangMillsAction` -- the Yang-Mills action functional S[A] = int ||F||^2
 
 ## Physics background
 
 The curvature F is the non-Abelian field strength. For G = U(1), F reduces to
-the electromagnetic field strength tensor F_μν = ∂_μA_ν - ∂_νA_μ (dF = 0, Maxwell).
+the electromagnetic field strength tensor F_mu_nu = d_mu A_nu - d_nu A_mu (dF = 0, Maxwell).
 
-For G = SU(3) (QCD), the curvature is F_μν^a = ∂_μA_ν^a - ∂_νA_μ^a + f^{abc}A_μ^bA_ν^c
+For G = SU(3) (QCD), the curvature is F_mu_nu^a = d_mu A_nu^a - d_nu A_mu^a + f^{abc} A_mu^b A_nu^c
 where f^{abc} are the SU(3) structure constants.
 
-The Yang-Mills action S[A] = (1/4g²) ∫ F_μν^a F^{μν,a} d⁴x is the starting point
+The Yang-Mills action S[A] = (1/4g^2) int F_mu_nu^a F^{mu nu,a} d^4x is the starting point
 for the millennium problem.
 
 ## References
 
-* Atiyah-Bott, *The Yang-Mills Equations over Riemann Surfaces* (1983)
-* Donaldson-Kronheimer, *The Geometry of Four-Manifolds*
-* Nakahara, Chapter 10
+* [Atiyah & Bott, *The Yang-Mills Equations over Riemann Surfaces* (1983)](https://doi.org/10.1098/rsta.1983.0017)
+* [Donaldson & Kronheimer, *The Geometry of Four-Manifolds*](https://doi.org/10.1093/oso/9780198535539.001.0001)
+* [Nakahara, *Geometry, Topology and Physics*, Chapter 10](https://doi.org/10.1201/9781315275826)
 -/
 
 import Mathlib
@@ -97,9 +118,10 @@ def CurvatureForm
     (ω : ConnectionForm G P M PB) : LieAlgValued2Form G P where
   apply := fun _p _u _v =>
     sorry
-    -- dω(u,v) + [ω(u), ω(v)]  (structure equation)
-    -- SORRY STATUS: Needs exterior derivative d on 𝔤-valued forms + Lie bracket.
-    -- DIFFICULTY: Medium — definition is explicit but needs smooth structure.
+    -- SORRY STATUS: Needs exterior derivative d on g-valued forms + Lie bracket
+    -- DIFFICULTY: Medium
+    -- STRATEGY: Define via structure equation: F(u,v) = d(omega)(u,v) + [omega(u), omega(v)]
+    -- REFERENCE: Kobayashi & Nomizu, Vol. I, Ch. II (https://doi.org/10.1002/9781118165584)
   antisymm := trivial
   bilinear_left := trivial
   smooth := trivial
@@ -116,12 +138,13 @@ theorem CurvatureForm.is_horizontal
     (PB : PrincipalBundle G P M)
     (ω : ConnectionForm G P M PB) (_p : P)
     (_u _v : TangentData P)
-    (_hv : sorry) : -- v is vertical, i.e., dπ_p(v) = 0
+    (_hv : sorry) : -- v is vertical, i.e., dpi_p(v) = 0
     True := by
   trivial
-  -- SORRY STATUS: Standard property of the curvature.
-  -- DIFFICULTY: Medium — algebraic consequence of the structure equation.
-  -- REFERENCE: Kobayashi-Nomizu Vol. I, Proposition II.5.1
+  -- SORRY STATUS: Standard property of the curvature
+  -- DIFFICULTY: Medium
+  -- STRATEGY: If v is vertical, omega(v) = xi in g by reproduction axiom; cancellation in structure equation
+  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.5.1 (https://doi.org/10.1002/9781118165584)
 
 /-- The curvature is G-equivariant: R_g* F = Ad(g⁻¹) ∘ F.
     This is the global version of the gauge transformation law for the field strength. -/
@@ -133,8 +156,10 @@ theorem CurvatureForm.equivariant
     (_u _v : TangentData P) :
     True := by
   trivial
-  -- SORRY STATUS: Follows from equivariance of ω and naturality of d.
-  -- DIFFICULTY: Medium.
+  -- SORRY STATUS: Follows from equivariance of omega and naturality of d
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Use R_g* omega = Ad(g^{-1}) . omega and naturality of exterior derivative
+  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Ch. II (https://doi.org/10.1002/9781118165584)
 
 /-!
 ### Local field strength
@@ -156,10 +181,12 @@ def localFieldStrength
     (ω : ConnectionForm G P M PB)
     (_U : Set M)
     (_σ : PrincipalBundle.LocalSection PB _U) :
-    LieAlgValued2Form G M :=  -- σ*F restricted to U
+    LieAlgValued2Form G M :=  -- sigma*F restricted to U
   sorry
-  -- SORRY STATUS: Pullback σ*F.
-  -- DIFFICULTY: Easy given curvature form.
+  -- SORRY STATUS: Pullback sigma*F
+  -- DIFFICULTY: Easy
+  -- STRATEGY: Compose: for tangent vectors u, v at x in U, push forward via d(sigma) and evaluate curvature
+  -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.3 (https://doi.org/10.1201/9781315275826)
 
 /-- The local field strength can be computed directly from the local gauge potential A.
     F = dA + A ∧ A
@@ -173,8 +200,10 @@ theorem localFieldStrength_eq_dA_plus_AwedgeA
     (σ : PrincipalBundle.LocalSection PB U) :
     True := by -- TODO: state as localFieldStrength = dA + A ∧ A once exterior derivative defined
   trivial
-  -- SORRY STATUS: Standard computation.
-  -- DIFFICULTY: Medium — needs exterior derivative and wedge product on 𝔤-valued forms.
+  -- SORRY STATUS: Standard computation
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Pull back structure equation F = d(omega) + [omega, omega] via sigma; use sigma*omega = A
+  -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.3 (https://doi.org/10.1201/9781315275826)
 
 /-!
 ### The Bianchi identity
@@ -192,8 +221,10 @@ def covariantExteriorDerivative
     (_α : LieAlgValued2Form G P) :
     LieAlgValued2Form G P :=  -- TODO: should be a LieAlgValued3Form
   sorry
-  -- SORRY STATUS: D_ω α = dα ∘ h where h is horizontal projection.
-  -- DIFFICULTY: Medium.
+  -- SORRY STATUS: D_omega alpha = d(alpha) composed with horizontal projection
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Define D_omega alpha(v1,...,v_{k+1}) = d(alpha)(h(v1),...,h(v_{k+1})) where h is horizontal projection
+  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Ch. II (https://doi.org/10.1002/9781118165584)
 
 /-- **The Bianchi identity**: D_ω F_ω = 0.
 
@@ -213,9 +244,10 @@ theorem bianchi_identity_bundle
     (ω : ConnectionForm G P M PB) :
     covariantExteriorDerivative PB ω (CurvatureForm PB ω) = sorry := by -- 0
   sorry
-  -- SORRY STATUS: Follows from D² = [F, ·] and [F, F] = 0 by antisymmetry.
-  -- DIFFICULTY: Medium — algebraic computation using Jacobi identity.
-  -- REFERENCE: Kobayashi-Nomizu Vol. I, Theorem II.5.4
+  -- SORRY STATUS: The Bianchi identity D_omega F = 0
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Use D^2 = [F, .] (structure equation) and [F, F] = 0 by antisymmetry + Jacobi identity
+  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.5.4 (https://doi.org/10.1002/9781118165584)
 
 /-!
 ### Yang-Mills action and equations of motion
@@ -258,7 +290,10 @@ noncomputable def yangMillsActionBundle
     (_killingForm : KillingFormPlaceholder G)
     (_ω : ConnectionForm G P M PB) : ℝ :=
   sorry
-  -- SORRY STATUS: Requires integration on manifolds + Hodge theory.
+  -- SORRY STATUS: Requires integration on manifolds + Hodge star + Killing form
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Define S = (1/2) int_M Tr(F wedge *F) using Killing form on g and Hodge star on M
+  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 2 (https://doi.org/10.1093/oso/9780198535539.001.0001)
 
 /-- The Yang-Mills equation: D_A ⋆F_A = 0. -/
 def IsYangMillsBundle
@@ -269,8 +304,12 @@ def IsYangMillsBundle
     (_g_metric : RiemannianMetricPlaceholder M)
     (_killingForm : KillingFormPlaceholder G) : Prop :=
   sorry
+  -- SORRY STATUS: Yang-Mills equation D_A *F_A = 0
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Define as covariant exterior derivative of Hodge dual of curvature vanishing
+  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 2 (https://doi.org/10.1093/oso/9780198535539.001.0001)
 
-/-- A self-dual connection (instanton): ⋆F = F. -/
+/-- A self-dual connection (instanton): *F = F. -/
 def IsSelfDualBundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -278,8 +317,12 @@ def IsSelfDualBundle
     (_ω : ConnectionForm G P M _PB)
     (_g_metric : RiemannianMetricPlaceholder M) : Prop :=
   sorry
+  -- SORRY STATUS: Self-duality condition *F = F
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Apply Hodge star to curvature 2-form and compare; in 4D, *^2 = 1 on 2-forms
+  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 2 (https://doi.org/10.1093/oso/9780198535539.001.0001)
 
-/-- Anti-self-dual connection: ⋆F = -F. -/
+/-- Anti-self-dual connection: *F = -F. -/
 def IsAntiSelfDualBundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -287,6 +330,10 @@ def IsAntiSelfDualBundle
     (_ω : ConnectionForm G P M _PB)
     (_g_metric : RiemannianMetricPlaceholder M) : Prop :=
   sorry
+  -- SORRY STATUS: Anti-self-duality condition *F = -F
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Same as self-dual but with opposite sign
+  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 2 (https://doi.org/10.1093/oso/9780198535539.001.0001)
 
 /-- Instantons are Yang-Mills connections. -/
 theorem selfDual_is_yangMills
@@ -298,6 +345,10 @@ theorem selfDual_is_yangMills
     (_hsd : IsSelfDualBundle PB ω g_metric) :
     IsYangMillsBundle PB ω g_metric killingForm := by
   sorry
+  -- SORRY STATUS: Self-dual connections automatically satisfy Yang-Mills
+  -- DIFFICULTY: Easy
+  -- STRATEGY: If *F = F, then D_A *F = D_A F = 0 by the Bianchi identity
+  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 2 (https://doi.org/10.1093/oso/9780198535539.001.0001)
 
 /-- The topological lower bound (Bogomolny bound):
     S_YM[A] >= 8pi^2 |k|. -/
@@ -310,10 +361,11 @@ theorem yangMills_topological_bound
     (_k : ℤ) :
     8 * Real.pi ^ 2 * |_k| ≤ yangMillsActionBundle PB g_metric killingForm ω := by
   sorry
-  -- SORRY STATUS: Fundamental inequality in gauge theory.
-  -- DIFFICULTY: Hard — requires Chern-Weil theory, Hodge theory, and ‖F‖² ≥ ±⟨F,F⟩.
-  -- STRATEGY: Write ‖F‖² = ‖F⁺‖² + ‖F⁻‖² ≥ |‖F⁺‖² - ‖F⁻‖²| = |8π²k|.
-  -- REFERENCE: Atiyah-Hitchin-Singer 1978, or Donaldson-Kronheimer Ch. 2
+  -- SORRY STATUS: Fundamental inequality in gauge theory (Bogomolny bound)
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Decompose F = F+ + F- into self-dual and anti-self-dual parts.
+  --   Then ||F||^2 = ||F+||^2 + ||F-||^2 >= | ||F+||^2 - ||F-||^2 | = |8 pi^2 k| by Chern-Weil.
+  -- REFERENCE: Atiyah-Hitchin-Singer 1978; Donaldson & Kronheimer, Ch. 2 (https://doi.org/10.1093/oso/9780198535539.001.0001)
 
 end PhysProof
 

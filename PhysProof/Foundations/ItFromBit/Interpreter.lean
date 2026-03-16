@@ -7,30 +7,36 @@ blocks: bf_gap_detector
 blockedBy: bf_syntax
 desc: Fuel-bounded BF interpreter with soundness proof: every interpreter step corresponds to a formal BFStep derivation
 relevance: Bridges the gap between executable computation and formal semantics. The soundness proof ensures that #eval demonstrations are logically meaningful, not just empirically correct.
-diffRationale: Medium. The interpreter mirrors BFStep constructors. Soundness is a case split on instruction type.
+diffRationale: Medium. The interpreter mirrors BFStep constructors. Soundness is a case split on instruction type. All sorrys are resolved -- this file is complete.
 ref: Standard interpreter correctness technique
 url: https://en.wikipedia.org/wiki/Brainfuck
 links:
-  - Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
-  - Operational semantics (Wikipedia) | https://en.wikipedia.org/wiki/Operational_semantics | wiki
-  - Bisimulation (Wikipedia) | https://en.wikipedia.org/wiki/Bisimulation | wiki
+  - Brainfuck | https://en.wikipedia.org/wiki/Brainfuck | wiki
+  - Operational semantics | https://en.wikipedia.org/wiki/Operational_semantics | wiki
+  - Bisimulation | https://en.wikipedia.org/wiki/Bisimulation | wiki
+  - Turing completeness | https://en.wikipedia.org/wiki/Turing_completeness | wiki
+  - It from bit | https://en.wikipedia.org/wiki/It_from_bit | wiki
+  - Mathlib: Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
+  - Formal verification | https://en.wikipedia.org/wiki/Formal_verification | wiki
 ---
 # Brainfuck: Fuel-Bounded Interpreter
 
-This file defines a computable, fuel-bounded interpreter for Brainfuck and
-proves it faithful to the small-step operational semantics in `Brainfuck.lean`.
+This file defines a computable, fuel-bounded interpreter for
+[Brainfuck](https://en.wikipedia.org/wiki/Brainfuck) and proves it faithful
+to the small-step [operational semantics](https://en.wikipedia.org/wiki/Operational_semantics)
+in `Brainfuck.lean`.
 
 ## Main definitions
 
-* `bfExecOne` — execute a single BF instruction (computational counterpart of `BFStep`)
-* `bfRun` — execute a program with a fuel bound
-* `bfRunOnInput` — convenience wrapper: program × input → output
+* `PhysProof.bfExecOne` -- execute a single BF instruction (computational counterpart of `BFStep`)
+* `PhysProof.bfRun` -- execute a program with a fuel bound
+* `PhysProof.bfRunOnInput` -- convenience wrapper: program x input -> output
 
 ## Main results
 
-* `bfExecOne_implies_step` — if `bfExecOne` produces a result, the corresponding
+* `PhysProof.bfExecOne_implies_step` -- if `bfExecOne` produces a result, the corresponding
   `BFStep` holds (sorry-free, exhaustive case split)
-* `bfRun_agrees_with_step` — if `bfRun` terminates, there exists a `BFMultiStep`
+* `PhysProof.bfRun_agrees_with_step` -- if `bfRun` terminates, there exists a `BFMultiStep`
   derivation connecting the initial and final configurations
 
 ## "It from Bit" context
@@ -38,8 +44,22 @@ proves it faithful to the small-step operational semantics in `Brainfuck.lean`.
 The interpreter bridges the gap between the declarative semantics (what steps
 *are* valid) and executable computation (what the machine *actually does*).
 Proving faithfulness ensures that our computational notion of "running a
-program" exactly matches the formal semantics — a prerequisite for any
-metatheoretic reasoning about Brainfuck computations.
+program" exactly matches the [formal semantics](https://en.wikipedia.org/wiki/Formal_verification)
+-- a prerequisite for any metatheoretic reasoning about BF computations.
+
+## Connection to Yang-Mills
+
+The interpreter is the execution engine that powers the gap detector BF
+program. When the [mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+question is reduced to a finite spectrum, this interpreter runs the BF
+program that answers it -- connecting the
+[Millennium Prize Problem](https://en.wikipedia.org/wiki/Millennium_Prize_Problems)
+to concrete computation.
+
+## References
+
+* [Mueller, U. (1993), Brainfuck language specification](https://en.wikipedia.org/wiki/Brainfuck)
+* [Wheeler, J. A. (1990), "Information, Physics, Quantum"](https://philpapers.org/rec/WHEIFB)
 -/
 
 import PhysProof.Foundations.ItFromBit.Brainfuck

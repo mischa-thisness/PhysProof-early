@@ -7,13 +7,19 @@ blocks: pvm_bridge
 blockedBy: adjoint
 desc: Resolvent set and spectral decomposition for unbounded operators
 relevance: The mass gap is defined spectrally: Δ > 0 means the Hamiltonian's spectrum is {0} ∪ [Δ, ∞). The resolvent set, spectral decomposition into point/continuous/residual spectrum, and reality of the spectrum for self-adjoint operators are all prerequisites for the millennium problem statement.
-diffRationale: Mathlib already has spectrum and resolventSet for Banach algebras with key results (resolvent set is open, spectrum is nonempty). Extending to unbounded operators requires defining the resolvent via (T - λ)⁻¹ as a bounded operator, which is moderate since the algebraic framework exists.
+diffRationale: Mathlib already has spectrum and resolventSet for Banach algebras with key results (resolvent set is open, spectrum is nonempty). Extending to unbounded operators requires defining the resolvent via (T - λ)⁻¹ as a bounded operator, which is moderate since the algebraic framework exists. 1 sorry remains (bounded inverse construction in spectrum_eq_union).
 ref: Reed & Simon Vol. I, Thm VII.11
 url: https://en.wikipedia.org/wiki/Spectrum_(functional_analysis)
 links:
+  - Spectrum — functional analysis (Wikipedia) | https://en.wikipedia.org/wiki/Spectrum_(functional_analysis) | wiki
+  - Resolvent formalism (Wikipedia) | https://en.wikipedia.org/wiki/Resolvent_formalism | wiki
+  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
   - Mathlib: Spectrum.Basic (resolventSet, spectrum) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Spectrum/Basic.html | mathlib
   - Mathlib: InnerProductSpace.Spectrum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html | mathlib
   - Mathlib: InnerProductSpace.Rayleigh | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Rayleigh.html | mathlib
+  - Mathlib: InnerProductSpace.Projection.Submodule | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Projection/Submodule.html | mathlib
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Kato, *Perturbation Theory for Linear Operators* | https://doi.org/10.1007/978-3-642-66282-9 | source
 ---
 # Spectrum and Resolvent for Unbounded Operators
 
@@ -23,6 +29,8 @@ into point, continuous, and residual spectrum.
 
 ## Main definitions
 
+* `PhysProof.UnboundedOperator.shiftByScalar` — the shifted operator (T - zI)
+  restricted to the domain of T.
 * `PhysProof.UnboundedOperator.resolventSet` — the resolvent set ρ(T).
 * `PhysProof.UnboundedOperator.resolvent` — the resolvent operator R(z, T).
 * `PhysProof.UnboundedOperator.spectrum` — the spectrum σ(T) = ℂ \ ρ(T).
@@ -32,15 +40,27 @@ into point, continuous, and residual spectrum.
 
 ## Key results
 
+* `spectrum_eq_union` — σ(T) = σ_p(T) ∪ σ_c(T) ∪ σ_r(T).
+* `IsSymmetric.inner_apply_self_conj` — ⟨Tx, x⟩ is real for symmetric T.
+* `IsSymmetric.norm_shiftByScalar_le` — |Im(z)| ‖x‖ ≤ ‖(T-z)x‖ for symmetric T.
 * `spectrum_real` — the spectrum of a self-adjoint operator is real.
-* `resolvent_identity` — the first resolvent identity.
+* `resolvent_identity` — the first resolvent identity R(z) - R(w) = (z-w) R(z) R(w).
 * `residualSpectrum_empty_of_isSelfAdjoint` — self-adjoint operators have
   empty residual spectrum.
+* `resolventSet_isOpen` — the resolvent set is open (via Neumann series).
+
+## Connection to Yang-Mills
+
+The mass gap is a spectral property: it asserts that the spectrum of the
+Yang-Mills Hamiltonian H has the form σ(H) = {0} ∪ [Δ, ∞) with Δ > 0.
+The resolvent R(z, H) = (H - zI)⁻¹ is the main analytic tool for studying
+this spectrum -- the resolvent identity and its norm estimates control how
+the spectrum can be approximated and computed.
 
 ## References
 
-* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VIII
-* Kato, *Perturbation Theory for Linear Operators*, Ch. V
+* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VII-VIII](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
+* [Kato, *Perturbation Theory for Linear Operators*, Ch. V](https://doi.org/10.1007/978-3-642-66282-9)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.Adjoint
@@ -140,6 +160,11 @@ theorem spectrum_eq_union :
           -- fills this gap. We leave this narrow case as sorry.
           intro hsurj
           exact hz_not_res ⟨⟨hinj, hsurj⟩, sorry⟩
+          -- SORRY STATUS: Construct bounded inverse from bijective (T - zI)
+          -- DIFFICULTY: medium
+          -- STRATEGY: For closed operators, apply the closed graph theorem.
+          --   For general operators, this case may require an IsClosed hypothesis.
+          -- REFERENCE: Kato, Perturbation Theory for Linear Operators, Ch. III §5
       · -- Injective + NOT dense range → residual spectrum
         right
         exact ⟨fun ⟨x, hxne, hxeq⟩ => hxne (hinj (by rw [hxeq, map_zero])), hdense⟩

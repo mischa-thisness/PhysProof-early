@@ -11,29 +11,52 @@ diffRationale: PhysLean has the Lorentz group but NOT the Poincare group or its 
 ref: Weinberg, The Quantum Theory of Fields, Vol. I
 url: https://en.wikipedia.org/wiki/Poincar%C3%A9_group
 links:
+  - Poincare group (Wikipedia) | https://en.wikipedia.org/wiki/Poincar%C3%A9_group | wiki
+  - Representation theory of the Poincare group (Wikipedia) | https://en.wikipedia.org/wiki/Representation_theory_of_the_Poincar%C3%A9_group | wiki
+  - Wigner's classification (Wikipedia) | https://en.wikipedia.org/wiki/Wigner%27s_classification | wiki
+  - Lorentz group (Wikipedia) | https://en.wikipedia.org/wiki/Lorentz_group | wiki
+  - Streater & Wightman, PCT, Spin and Statistics | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | paper
+  - Haag, Local Quantum Physics | https://doi.org/10.1007/978-3-642-61458-3 | paper
+  - SemidirectProduct (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/SemidirectProduct.html | mathlib
+  - SpecialLinearGroup (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/SpecialLinearGroup.html | mathlib
+  - ContinuousLinearMap (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Basic.html | mathlib
 ---
 # The Poincare Group
 
-The Poincare group is the symmetry group of Minkowski spacetime:
-the semidirect product ℝ⁴ ⋊ SO⁺(1,3) with the group law
-(a, Λ) · (b, Λ') = (a + Λ·b, Λ·Λ').
+The Poincare group ISO(1,3) is the symmetry group of Minkowski spacetime:
+the 10-dimensional group of isometries preserving the Minkowski metric
+eta = diag(-1,+1,+1,+1). It is the semidirect product R^4 x| SO+(1,3)
+with group law (a, Lambda) * (b, Lambda') = (a + Lambda*b, Lambda*Lambda').
 
-This file provides the proper group structure (not the placeholder
-in WightmanAxioms.lean), the universal cover via SL(2,ℂ), and
-unitary representations needed for the Wightman axioms.
+In quantum field theory, the Poincare group plays a foundational role through
+Wigner's classification (1939): every elementary particle corresponds to an
+irreducible unitary representation of the Poincare group, labelled by mass
+m >= 0 and spin s (or helicity for massless particles). The Wightman axiom W2
+requires a strongly continuous unitary representation U(a, Lambda) on the
+Hilbert space of states.
+
+The restricted Lorentz group SO+(1,3) (proper orthochronous transformations)
+is not simply connected -- its fundamental group is Z/2. The universal cover
+is SL(2,C), the group of 2x2 complex matrices with determinant 1. The
+covering map SL(2,C) -> SO+(1,3) is 2-to-1 and corresponds to the spin-
+statistics connection: integer-spin representations factor through SO+(1,3),
+while half-integer-spin representations require the double cover SL(2,C).
 
 ## Main definitions
 
-* `PhysProof.lorentzAction` — action of SO⁺(1,3) on ℝ⁴
-* `PhysProof.PoincareGroup` — the Poincare group as semidirect product
-* `PhysProof.SL2C` — SL(2,ℂ) as the universal cover of SO⁺(1,3)
-* `PhysProof.PoincareCover` — universal cover of the Poincare group
-* `PhysProof.PoincareRep` — unitary representation on Hilbert space
+* `PhysProof.MinkowskiSpace` -- R^4 with (-,+,+,+) metric
+* `PhysProof.RestrictedLorentzGroup` -- SO+(1,3) as a matrix group
+* `PhysProof.lorentzAction` -- action of SO+(1,3) on R^4
+* `PhysProof.PoincareGroup` -- the Poincare group as semidirect product
+* `PhysProof.SL2C` -- SL(2,C) as the universal cover of SO+(1,3)
+* `PhysProof.PoincareCover` -- universal cover R^4 x| SL(2,C)
+* `PhysProof.PoincareRep` -- unitary representation on Hilbert space
 
 ## References
 
-* Weinberg, *The Quantum Theory of Fields*, Vol. I, Ch. 2
+* [Weinberg, *The Quantum Theory of Fields*](https://doi.org/10.1017/CBO9781139644167), Vol. I, Ch. 2
 * Varadarajan, *Geometry of Quantum Theory*, Ch. IX
+* [Streater & Wightman, *PCT, Spin and Statistics*](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
 -/
 
 import PhysProof.Foundations.Convention
@@ -167,12 +190,13 @@ abbrev SL2C : Type := Matrix.SpecialLinearGroup (Fin 2) ℂ
 /-- The covering map SL(2,ℂ) → SO⁺(1,3). -/
 def sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup := by
   sorry
-  -- SORRY STATUS: 2-to-1 covering map
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Use the correspondence between 2×2 Hermitian matrices
-  --   and Minkowski vectors: X = x⁰I + x¹σ₁ + x²σ₂ + x³σ₃,
-  --   then Λ(A)·X = AXA†.
-  -- REFERENCE: Weinberg Vol. I, Appendix C
+  -- SORRY STATUS: 2-to-1 covering map SL(2,C) -> SO+(1,3)
+  -- DIFFICULTY: hard
+  -- STRATEGY: Use the correspondence between 2x2 Hermitian matrices
+  --   and Minkowski vectors: X = x^0 I + x^1 sigma_1 + x^2 sigma_2 + x^3 sigma_3,
+  --   then Lambda(A) * X = A X A^dagger. The map A -> Lambda(A) is a
+  --   surjective group homomorphism with kernel {+I, -I}.
+  -- REFERENCE: Weinberg, The Quantum Theory of Fields, Vol. I, Appendix C
 
 /-- The universal cover of the Poincare group: ℝ⁴ ⋊ SL(2,ℂ). -/
 def PoincareCover : Type :=

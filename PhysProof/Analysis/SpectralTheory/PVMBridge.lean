@@ -8,11 +8,19 @@ blockedBy: spectral_measure
 milestone: true
 desc: Bridge between Mathlib CFC and projection-valued measures for the unbounded spectral theorem
 relevance: Mathlib has CFC for C*-algebras but NOT projection-valued measures. This builds PVMs directly and shows CFC-compatible bounded operators admit a PVM, creating the base case for the unbounded spectral theorem via bounded transform.
-diffRationale: 500-1500 lines estimated. Must build PVM infrastructure from scratch (no Mathlib support), then connect to CFC. PR #36520 (compact self-adjoint spectral theorem) opened March 2026 may help.
+diffRationale: 3 sorrys (spectralPVM, bounded_spectral_theorem, boundedTransform). 500-1500 lines estimated. Must build PVM infrastructure from scratch (no Mathlib support), then connect to CFC. PR #36520 (compact self-adjoint spectral theorem) opened March 2026 may help.
 ref: Reed & Simon Vol. I, Ch. VII
 url: https://en.wikipedia.org/wiki/Projection-valued_measure
 links:
+  - Projection-valued measure (Wikipedia) | https://en.wikipedia.org/wiki/Projection-valued_measure | wiki
+  - Borel functional calculus (Wikipedia) | https://en.wikipedia.org/wiki/Borel_functional_calculus | wiki
+  - Continuous functional calculus (Wikipedia) | https://en.wikipedia.org/wiki/Continuous_functional_calculus | wiki
+  - Spectral theorem (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theorem | wiki
   - Mathlib PR #36520: Compact self-adjoint spectral theorem | https://github.com/leanprover-community/mathlib4/pull/36520 | mathlib
+  - Mathlib: CFC | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.html | mathlib
+  - Mathlib: ContinuousLinearMap.adjoint | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Adjoint.html | mathlib
+  - Reed & Simon Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | book
+  - Schmudgen, Unbounded Self-adjoint Operators | https://doi.org/10.1007/978-94-007-4753-1 | book
 ---
 # PVM Bridge: Connecting CFC to Projection-Valued Measures
 
@@ -22,21 +30,32 @@ for the spectral theorem for unbounded self-adjoint operators.
 
 ## Main definitions
 
-* `PhysProof.BoundedSelfAdjoint` — bounded self-adjoint operators
-* `PhysProof.spectralPVM` — PVM for a bounded self-adjoint operator
-* `PhysProof.bounded_spectral_theorem` — T = ∫ λ dE(λ) for bounded T
+* `PhysProof.BoundedSelfAdjoint` -- bounded self-adjoint operators
+* `PhysProof.spectralPVM` -- PVM for a bounded self-adjoint operator
+* `PhysProof.bounded_spectral_theorem` -- T = integral lambda dE(lambda) for bounded T
+* `PhysProof.boundedTransform` -- B = T(I + T^2)^{-1/2}, reduces unbounded to bounded
+
+## Connection to Yang-Mills
+
+The spectral theorem is the mathematical foundation of the mass gap: the
+Hamiltonian H of a QFT is a self-adjoint operator, and the mass gap is
+the infimum of its positive spectrum. The PVM E gives H = integral lambda dE(lambda),
+and the mass gap Delta > 0 means E((0, Delta)) = 0. This file provides
+the bounded base case; the unbounded spectral theorem (SpectralTheorem.lean)
+lifts it via the bounded transform to handle physical Hamiltonians.
 
 ## Strategy
 
 The unbounded spectral theorem (in SpectralTheorem.lean) uses the
-bounded transform: for self-adjoint T, define B = T(I + T²)^{-1/2},
-which is a bounded self-adjoint operator with ‖B‖ ≤ 1. Apply THIS
+bounded transform: for self-adjoint T, define B = T(I + T^2)^{-1/2},
+which is a bounded self-adjoint operator with norm(B) <= 1. Apply THIS
 file's bounded spectral theorem to B, then lift back to T.
 
 ## References
 
-* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VII
-* Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 4-5
+* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VII](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
+* [Schmudgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 4-5](https://doi.org/10.1007/978-94-007-4753-1)
+* [Mathlib CFC documentation](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.html)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
@@ -106,6 +125,7 @@ def spectralPVM (T : BoundedSelfAdjoint H) :
   --      E((-∞, λ]) using strong limits of polynomial approximations
   --      to the indicator function.
   -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
+  --   https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
 
 /-- The bounded spectral theorem: T = ∫ λ dE(λ).
     For bounded self-adjoint T, the spectral PVM satisfies
@@ -118,6 +138,7 @@ theorem bounded_spectral_theorem (T : BoundedSelfAdjoint H) :
   -- DIFFICULTY: Very hard
   -- STRATEGY: Follows from construction of spectralPVM.
   -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
+  --   https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
 
 /-- The bounded transform: for self-adjoint T, the operator
     B = T(I + T²)^{-1/2} is a bounded self-adjoint operator
@@ -134,5 +155,6 @@ def boundedTransform (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
   --   exists by the bounded spectral theorem. B = T ∘ (I + T²)^{-1/2}
   --   is bounded because ‖Bx‖² = ⟨x, T²(I+T²)^{-1}x⟩ ≤ ‖x‖².
   -- REFERENCE: Schmüdgen, Unbounded Self-adjoint Operators, Prop. 10.3
+  --   https://doi.org/10.1007/978-94-007-4753-1
 
 end PhysProof

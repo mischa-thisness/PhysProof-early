@@ -738,7 +738,7 @@ Build completed successfully (8181 jobs).
 4. Consider creating stub files for high-priority planned nodes (PVMBridge, PoincareGroup) to move them from FALLBACK_NODES into source
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-15T21:40:22-06:00 -->
+<!-- Last updated: 2026-03-15T22:15:00-06:00 -->
 
 ## Current Project State
 
@@ -747,9 +747,9 @@ scripts/update-claude-context.sh: line 21: lake: command not found
 build not run
 
 ### Sorry Stats
-- Open: 188
-- Done: 65
-- Ready: 188
+- Open: 186
+- Done: 71
+- Ready: 186
 - Blocked: 0
 - Stuck: 0
 
@@ -767,10 +767,10 @@ build not run
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       25 sessions
+       26 sessions
 
 ### Next Priority
-1. Continue critical path: SpectralMeasure.lean `integralBounded` (PVM bridge bottleneck)
-2. Prove easy condensed matter sorrys: `BravaisLattice.position`, `hasIndirectBandGap`, `TightBindingHamiltonian` instances
-3. Fix Spectrum.lean `resolventSet_isOpen` — may need adding `IsClosed` hypothesis and invoking closed graph theorem
-4. Re-run `/analyze sorry.db` comparison
+1. Batch easy sorrys: TightBinding.lean (4 trivial/easy), LatticeGaugeTheory.lean (3 easy), CondensedMatter definitions
+2. Unify dual `hasMassGap` definitions (eigenvalue-based -> spectral/PVM-based)
+3. Begin PVMBridge `boundedTransform` using Mathlib's `CFC.rpow`
+4. Consider migrating `fieldOps` to unbounded operators using existing `OperatorValuedDistribution`

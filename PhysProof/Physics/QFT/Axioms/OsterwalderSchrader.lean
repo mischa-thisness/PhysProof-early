@@ -9,48 +9,65 @@ desc: Euclidean axioms: reflection positivity, Euclidean invariance, regularity
 relevance: The Osterwalder-Schrader axioms provide an equivalent formulation of QFT in Euclidean (imaginary time) signature. This is where functional integrals and lattice gauge theory live. The OS reconstruction theorem recovers Wightman from OS.
 diffRationale: Requires Euclidean functional integrals, Schwinger functions, and the OS positivity condition. Hard because functional integrals on infinite-dimensional spaces require measure theory beyond Mathlib's current scope.
 ref: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), 42 (1975)
-url: https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms
+url: https://en.wikipedia.org/wiki/Schwinger_function#Osterwalder%E2%80%93Schrader_axioms
 links:
+  - Schwinger function / OS axioms (Wikipedia) | https://en.wikipedia.org/wiki/Schwinger_function#Osterwalder%E2%80%93Schrader_axioms | wiki
+  - Osterwalder-Schrader theorem (nLab) | https://ncatlab.org/nlab/show/Osterwalder-Schrader+theorem | wiki
+  - Reflection positivity (Wikipedia) | https://en.wikipedia.org/wiki/Reflection_positivity | wiki
+  - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | paper
+  - Streater & Wightman, PCT, Spin and Statistics | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | paper
+  - Bogolubov et al., General Principles of QFT | https://doi.org/10.1007/978-94-009-0491-0 | paper
+  - Jaffe & Witten, Clay Problem Statement | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
+  - SchwartzMap (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Schwartz/Basic.html | mathlib
+  - EuclideanSpace (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/PiL2.html | mathlib
 ---
 # Osterwalder-Schrader Axioms
 
-The Osterwalder-Schrader (OS) axioms are the Euclidean counterpart of the
-Wightman axioms.  They are often easier to work with because the Euclidean
-theory replaces the Lorentzian time t with imaginary time τ = it, making
-the exponential e^{-Hτ} a contraction semigroup instead of a unitary group.
+The Osterwalder-Schrader (OS) axioms reformulate quantum field theory in
+Euclidean signature, replacing Minkowski time t with imaginary time tau = it.
+This "Wick rotation" transforms the oscillatory unitary group e^{-iHt} into
+the decaying contraction semigroup e^{-H*tau}, which is far better behaved
+analytically. Nearly all rigorous constructions of interacting QFTs (phi^4 in
+2D and 3D, Gross-Neveu, etc.) work in the Euclidean framework first.
 
-The key additional axiom is **reflection positivity**, which is the Euclidean
-substitute for unitarity.
+The key insight is **reflection positivity** (OS2): the Euclidean time
+reflection tau -> -tau induces a positive-semidefinite inner product on
+observables localized in the future half-space {tau > 0}. This is the
+Euclidean substitute for Hilbert-space unitarity, and it is what makes
+the OS reconstruction theorem possible.
+
+For the Yang-Mills mass gap problem, the OS axioms are central: the most
+promising attack strategy is to construct the Euclidean theory via lattice
+gauge theory, prove exponential decay of correlations (the Euclidean mass
+gap), and then invoke OS reconstruction to obtain the physical Minkowski
+theory.
 
 ## The OS axioms (Osterwalder-Schrader 1973/1975)
 
-**OS0 — Schwinger functions:** There exists a sequence of tempered
-    distributions S_n ∈ S'(ℝ^{4n}) (the Schwinger functions / Euclidean
+**OS0 -- Schwinger functions:** There exists a sequence of tempered
+    distributions S_n in S'(R^{4n}) (the Schwinger functions / Euclidean
     n-point functions).
 
-**OS1 — Euclidean covariance:** The Schwinger functions are covariant
-    under the Euclidean group E(4) = O(4) ⋊ ℝ⁴.
+**OS1 -- Euclidean covariance:** The Schwinger functions are covariant
+    under the Euclidean group E(4) = O(4) x| R^4.
 
-**OS2 — Reflection positivity (OS):** For test functions supported in
-    the positive-time half-space {τ > 0}, the Euclidean inner product
+**OS2 -- Reflection positivity:** For test functions supported in
+    the positive-time half-space {tau > 0}, the Euclidean inner product
     defined by the Schwinger functions is positive semi-definite.
 
-**OS3 — Permutation symmetry:** For bosons (resp. fermions), the
+**OS3 -- Permutation symmetry:** For bosons (resp. fermions), the
     Schwinger functions are symmetric (resp. antisymmetric) under
     permutation of arguments.
 
-**OS4 — Cluster decomposition:** S_n(x₁,…,xₙ) → S_k(…) S_{n-k}(…)
+**OS4 -- Cluster decomposition:** S_n(x_1,...,x_n) -> S_k(...) S_{n-k}(...)
     as any group of arguments is translated to spatial infinity.
-
-**OS5 — Analyticity:** The Schwinger functions are the boundary values
-    of analytic functions in the Euclidean region.
 
 ## Main definitions
 
-- `SchwingerFunctions` : the sequence of tempered distributions
-- `OSTheory`           : structure packaging all 5 OS axioms
-- `reflectionPositive` : the key OS2 axiom
-- `osHasMassGap`       : mass gap in the Euclidean setting
+- `SchwingerFunction`    : the n-point Schwinger function S_n
+- `OSTheory`             : structure packaging the OS axioms
+- `isReflectionPositive` : the key OS2 axiom for a measure
+- `OSTheory.hasMassGap`  : mass gap as exponential decay of S_2
 
 ## Sorry status
 
@@ -58,9 +75,10 @@ All proofs and most definitions are `sorry`-filled stubs.
 
 ## References
 
-- Osterwalder & Schrader (1973), *Axioms for Euclidean Green's Functions I*
+- [Osterwalder & Schrader (1973)](https://doi.org/10.1007/BF01645738), *Axioms for Euclidean Green's Functions I*
 - Osterwalder & Schrader (1975), *Axioms for Euclidean Green's Functions II*
-- Glimm & Jaffe, *Quantum Physics*, Ch. 6
+- [Glimm & Jaffe, *Quantum Physics*](https://doi.org/10.1007/978-1-4612-4728-9), Ch. 6
+- [Bogolubov et al., *General Principles of QFT*](https://doi.org/10.1007/978-94-009-0491-0)
 -/
 
 import Mathlib
@@ -169,6 +187,9 @@ noncomputable def OSTheory.hasMassGap (os : OSTheory) (Δ : ℝ) : Prop :=
   ∃ C : ℝ, ∀ (_x _y : EuclideanSpace4),
     |os.schwingerFn 2 (sorry)| ≤ C * Real.exp (-Δ * |_x 0 - _y 0|)
   -- SORRY STATUS: Exponential decay of the two-point function
-  -- This is the Euclidean characterisation of the mass gap
+  -- DIFFICULTY: unknown
+  -- STRATEGY: Define S_2(x,y) as a distribution and bound its kernel
+  --   by C * exp(-Delta * |tau_x - tau_y|) for the Euclidean mass gap
+  -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6
 
 end PhysProof

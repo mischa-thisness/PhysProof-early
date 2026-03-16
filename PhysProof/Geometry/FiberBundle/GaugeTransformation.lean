@@ -11,11 +11,32 @@ diffRationale: Gauge group is infinite-dimensional (sections of Ad(P)). Proving 
 ref: Donaldson & Kronheimer, Geometry of 4-Manifolds, Ch. 4
 url: https://en.wikipedia.org/wiki/Gauge_transformation
 links:
+  - Wikipedia: Gauge transformation | https://en.wikipedia.org/wiki/Gauge_transformation | wikipedia
+  - Wikipedia: Gauge theory | https://en.wikipedia.org/wiki/Gauge_theory | wikipedia
+  - Wikipedia: Gribov ambiguity | https://en.wikipedia.org/wiki/Gribov_ambiguity | wikipedia
+  - Wikipedia: BRST quantization | https://en.wikipedia.org/wiki/BRST_quantization | wikipedia
+  - nLab: Gauge transformation | https://ncatlab.org/nlab/show/gauge+transformation | nlab
+  - nLab: Gauge group | https://ncatlab.org/nlab/show/gauge+group | nlab
+  - Donaldson & Kronheimer, Geometry of Four-Manifolds | https://doi.org/10.1093/oso/9780198535539.001.0001 | textbook
+  - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
+  - Atiyah & Bott, YM Equations over Riemann Surfaces | https://doi.org/10.1098/rsta.1983.0017 | paper
 ---
 # Gauge Transformations: Group Structure and Action on Connections
 
 This file extends the GaugeTransformation defined in PrincipalBundle.lean
 with group structure, action on connections, gauge orbits, and the Gribov problem.
+
+## Connection to Yang-Mills
+
+Gauge transformations are THE fundamental symmetry of Yang-Mills theory. A gauge
+transformation is a bundle automorphism of the principal bundle P covering the
+identity on M, equivalently a G-valued function g : M -> G. Under a gauge
+transformation, the connection transforms as A -> g^{-1} A g + g^{-1} dg (affinely),
+while the curvature transforms as F -> g^{-1} F g (homogeneously, in the adjoint
+representation). The Yang-Mills action S[A] = int Tr(F wedge *F) is gauge-invariant.
+The moduli space of Yang-Mills connections is the quotient A/G of the space of
+connections by the gauge group -- the Gribov problem shows this quotient has
+nontrivial topology for non-Abelian G.
 
 ## Main definitions
 
@@ -25,8 +46,9 @@ with group structure, action on connections, gauge orbits, and the Gribov proble
 
 ## References
 
-* Singer, *Some remarks on the Gribov ambiguity* (1978)
-* Donaldson-Kronheimer, Chapter 4
+* [Singer, *Some remarks on the Gribov ambiguity* (1978)](https://doi.org/10.1007/BF01609471)
+* [Donaldson & Kronheimer, *The Geometry of Four-Manifolds*, Chapter 4](https://doi.org/10.1093/oso/9780198535539.001.0001)
+* [Atiyah & Bott, *The Yang-Mills Equations over Riemann Surfaces* (1983)](https://doi.org/10.1098/rsta.1983.0017)
 -/
 
 import Mathlib
@@ -68,6 +90,10 @@ def GaugeTransformation.one' : GaugeTransformation PB where
 noncomputable def GaugeTransformation.inv'
     (f : GaugeTransformation PB) : GaugeTransformation PB where
   toFun := sorry
+  -- SORRY STATUS: Inverse gauge transformation requires constructing the inverse map
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Use equivariance and fiber_is_torsor: for each p, f(p) = g(pi(p)) . p, so f^{-1}(p) = g(pi(p))^{-1} . p
+  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 4 (https://doi.org/10.1093/oso/9780198535539.001.0001)
   continuous_toFun := sorry
   covers_id := by sorry
   equivariant := by sorry
@@ -99,6 +125,10 @@ noncomputable instance : Group (GaugeTransformation PB) where
     change f.toFun ∘ _root_.id = f.toFun
     exact Function.comp_id f.toFun
   inv_mul_cancel := by sorry
+  -- SORRY STATUS: Requires inverse gauge transformation to be well-defined
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Show f^{-1} . f = id using determined_by_function and group inverse
+  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 4 (https://doi.org/10.1093/oso/9780198535539.001.0001)
 
 /-!
 ### Action of gauge transformations on connections
@@ -110,6 +140,10 @@ noncomputable def gaugeActionOnConnection
     (ω : ConnectionForm G P M PB) :
     ConnectionForm G P M PB where
   form := sorry
+  -- SORRY STATUS: Gauge-transformed connection f*omega
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Define (f*omega)(v) = Ad(g^{-1})(omega(v)) + g^{-1} dg(v) where f corresponds to g : M -> G
+  -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.5 (https://doi.org/10.1201/9781315275826)
   reproduces_fundamental := by sorry
   equivariant := by sorry
 
@@ -122,6 +156,10 @@ theorem yangMills_gauge_invariant_bundle
     yangMillsActionBundle PB g_metric killingForm (gaugeActionOnConnection f ω) =
     yangMillsActionBundle PB g_metric killingForm ω := by
   sorry
+  -- SORRY STATUS: Gauge invariance of the Yang-Mills action
+  -- DIFFICULTY: Medium
+  -- STRATEGY: F transforms as F -> Ad(g^{-1}) . F; Tr is Ad-invariant; Hodge star commutes with Ad
+  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 2 (https://doi.org/10.1093/oso/9780198535539.001.0001)
 
 /-!
 ### Gauge orbits
@@ -139,8 +177,20 @@ def GaugeEquivalent (ω₁ ω₂ : ConnectionForm G P M PB) : Prop :=
 theorem gaugeEquivalent_equiv :
     Equivalence (@GaugeEquivalent G _ _ _ P M _ _ _ PB) where
   refl := fun ω => ⟨GaugeTransformation.one', by sorry⟩
+  -- SORRY STATUS: Identity gauge transformation preserves connection
+  -- DIFFICULTY: Easy
+  -- STRATEGY: Show gaugeActionOnConnection one' omega = omega since Ad(1) = id and d(1) = 0
+  -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.5 (https://doi.org/10.1201/9781315275826)
   symm := fun ⟨f, hf⟩ => ⟨f.inv', by sorry⟩
+  -- SORRY STATUS: Inverse gauge transformation reverses the action
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Show gaugeActionOnConnection f^{-1} (gaugeActionOnConnection f omega) = omega
+  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 4 (https://doi.org/10.1093/oso/9780198535539.001.0001)
   trans := fun ⟨f₁, hf₁⟩ ⟨f₂, hf₂⟩ => ⟨f₁.comp' f₂, by sorry⟩
+  -- SORRY STATUS: Composition of gauge transformations
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Show gaugeActionOnConnection (f1 . f2) = gaugeActionOnConnection f1 . gaugeActionOnConnection f2
+  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 4 (https://doi.org/10.1093/oso/9780198535539.001.0001)
 
 /-!
 ### The Gribov problem

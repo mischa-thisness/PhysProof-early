@@ -9,29 +9,48 @@ desc: Transfer matrix connects Euclidean lattice to Hamiltonian formulation
 relevance: Connects the Euclidean lattice partition function to the Hamiltonian via Z = Tr(T^n), with eigenvalues exp(-E_n). The mass gap equals -log(lambda1/lambda0). This is how Euclidean lattice data yields spectral information.
 diffRationale: Constructing the transfer matrix requires defining the Hilbert space of states on a spatial lattice slice, decomposing the Wilson action into spatial/temporal plaquettes, and proving T is a positive self-adjoint trace-class operator.
 ref: Kogut & Susskind (1975)
-url: https://en.wikipedia.org/wiki/Transfer-matrix_method
+url: https://en.wikipedia.org/wiki/Transfer-matrix_method_(statistical_mechanics)
 links:
+  - Transfer matrix method (Wikipedia) | https://en.wikipedia.org/wiki/Transfer-matrix_method_(statistical_mechanics) | wiki
+  - Lattice gauge theory (Wikipedia) | https://en.wikipedia.org/wiki/Lattice_gauge_theory | wiki
+  - Partition function (Wikipedia) | https://en.wikipedia.org/wiki/Partition_function_(quantum_field_theory) | wiki
+  - Montvay & Munster, Quantum Fields on a Lattice | https://doi.org/10.1017/CBO9780511470783 | paper
+  - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | paper
+  - Jaffe & Witten, Clay Problem Statement | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
+  - InnerProductSpace (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+  - Haar measure (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Haar/Basic.html | mathlib
 ---
 # Transfer Matrix for Lattice Gauge Theory
 
-The transfer matrix T connects the Euclidean lattice formulation to the
-Hamiltonian formulation. For a lattice with N_t time slices, the
-partition function is Z = Tr(T^{N_t}).
+The transfer matrix T is the bridge between the Euclidean lattice formulation
+(statistical mechanics) and the Hamiltonian formulation (quantum mechanics).
+For a lattice with N_t time slices and periodic boundary conditions, the
+partition function factorizes as Z = Tr(T^{N_t}).
 
-The eigenvalues of T are e^{-E_n} where E_n are the energy eigenvalues.
-The mass gap is Δ = E₁ - E₀ = -log(λ₁/λ₀).
+The key insight: the eigenvalues of T are exp(-E_n * a) where E_n are the
+energy eigenvalues and a is the lattice spacing. The mass gap is therefore
+Delta = (E_1 - E_0) = -log(lambda_1 / lambda_0) / a, where lambda_0 > lambda_1
+are the two largest eigenvalues.
+
+The transfer matrix acts on the Hilbert space of states on a single spatial
+time-slice: L^2(G^{spatial links}, product Haar measure). It decomposes into
+a "kinetic" part (from temporal plaquettes, involving the Laplacian on G) and
+a "potential" part (from spatial plaquettes, a multiplication operator).
+The positivity T = A^dagger A (where A = exp(-a V/2) exp(-a K/2)) is
+essential for the OS reconstruction to work.
 
 ## Main definitions
 
-* `PhysProof.SpatialLatticeHilbert` — L²(G^links) on a spatial slice
-* `PhysProof.transferMatrix` — the transfer matrix T
-* `PhysProof.transferMatrix_positive` — T is a positive operator
-* `PhysProof.partitionFunction` — Z = Tr(T^{N_t})
+* `SpatialLatticeHilbert` -- L^2(G^{spatial links}) on a spatial slice
+* `transferMatrix` -- the transfer matrix T
+* `transferMatrix_positive` -- T is a positive operator
+* `partitionFunction` -- Z = Tr(T^{N_t})
 
 ## References
 
-* Kogut & Susskind, Phys. Rev. D 11, 395 (1975)
-* Kogut, Rev. Mod. Phys. 51, 659 (1979), Section IV
+* Kogut & Susskind, [Phys. Rev. D 11, 395 (1975)](https://doi.org/10.1103/PhysRevD.11.395)
+* Kogut, [Rev. Mod. Phys. 51, 659 (1979)](https://doi.org/10.1103/RevModPhys.51.659), Section IV
+* [Montvay & Munster, *Quantum Fields on a Lattice*](https://doi.org/10.1017/CBO9780511470783), Ch. 4
 -/
 
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
@@ -50,9 +69,9 @@ def SpatialLatticeHilbert (d L : ℕ) (G : Type*) [Group G]
     [TopologicalSpace G] [CompactSpace G] [MeasurableSpace G] : Type := by
   sorry
   -- SORRY STATUS: Hilbert space of lattice states
-  -- DIFFICULTY: Hard
-  -- STRATEGY: L² space of square-integrable functions on G^{(d-1)·L^{d-1}}
-  --   with product Haar measure.
+  -- DIFFICULTY: hard
+  -- STRATEGY: L^2 space of square-integrable functions on G^{(d-1)*L^{d-1}}
+  --   with product Haar measure
   -- REFERENCE: Kogut, Rev. Mod. Phys. 51, Section IV.A
 
 /-- The transfer matrix T: connects adjacent time slices.
@@ -67,11 +86,11 @@ def transferMatrix (d L : ℕ) (β : ℝ) :
     sorry := by  -- SpatialLatticeHilbert d L G →L[ℂ] SpatialLatticeHilbert d L G
   sorry
   -- SORRY STATUS: Transfer matrix construction
-  -- DIFFICULTY: Hard
+  -- DIFFICULTY: hard
   -- STRATEGY: Factor into kinetic and potential parts:
-  --   T = exp(-a·V/2) · exp(-a·K) · exp(-a·V/2)
-  --   where V comes from spatial plaquettes and K from temporal ones.
-  -- REFERENCE: Creutz, Ch. 8
+  --   T = exp(-a*V/2) * exp(-a*K) * exp(-a*V/2)
+  --   where V comes from spatial plaquettes and K from temporal ones
+  -- REFERENCE: Creutz, Quarks, Gluons and Lattices, Ch. 8
 
 /-- The transfer matrix is a positive operator: ⟨ψ, Tψ⟩ ≥ 0.
     This follows from the decomposition T = A†A. -/
@@ -79,18 +98,18 @@ theorem transferMatrix_positive (d L : ℕ) (β : ℝ) (hβ : 0 < β) :
     True := by
   sorry
   -- SORRY STATUS: Positivity of transfer matrix
-  -- DIFFICULTY: Medium
-  -- STRATEGY: T = A†A where A = exp(-a·V/2)·exp(-a·K/2),
-  --   so ⟨ψ, Tψ⟩ = ‖Aψ‖² ≥ 0. Statement will be refined once
-  --   SpatialLatticeHilbert and transferMatrix are concrete.
-  -- REFERENCE: Kogut, Section IV.B
+  -- DIFFICULTY: medium
+  -- STRATEGY: T = A^dagger A where A = exp(-a*V/2)*exp(-a*K/2),
+  --   so <psi, T psi> = ||A psi||^2 >= 0
+  -- REFERENCE: Kogut, Rev. Mod. Phys. 51, Section IV.B
 
 /-- The partition function as trace of T^n:
     Z = Tr(T^{N_t}) = Σ_n λ_n^{N_t}. -/
 def partitionFunction (d L Nt : ℕ) (β : ℝ) : ℝ := by
   sorry
   -- SORRY STATUS: Partition function from transfer matrix
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Z = Tr(T^{N_t}), requires T to be trace-class.
+  -- DIFFICULTY: medium
+  -- STRATEGY: Z = Tr(T^{N_t}), requires T to be trace-class
+  -- REFERENCE: Creutz, Quarks, Gluons and Lattices, Ch. 8
 
 end PhysProof.Constructive

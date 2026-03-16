@@ -11,41 +11,59 @@ diffRationale: Requires Lie-algebra-valued differential forms on manifolds. Math
 ref: Kobayashi & Nomizu, Vol. I, Ch. II
 url: https://en.wikipedia.org/wiki/Connection_(principal_bundle)
 links:
+  - Wikipedia: Connection on a principal bundle | https://en.wikipedia.org/wiki/Connection_(principal_bundle) | wikipedia
+  - Wikipedia: Ehresmann connection | https://en.wikipedia.org/wiki/Ehresmann_connection | wikipedia
+  - Wikipedia: Parallel transport | https://en.wikipedia.org/wiki/Parallel_transport | wikipedia
+  - Wikipedia: Holonomy | https://en.wikipedia.org/wiki/Holonomy | wikipedia
+  - nLab: Connection on a bundle | https://ncatlab.org/nlab/show/connection+on+a+bundle | nlab
+  - nLab: Parallel transport | https://ncatlab.org/nlab/show/parallel+transport | nlab
   - Mathlib: CotangentBundle | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/MFDeriv/Basic.html | mathlib
+  - Kobayashi & Nomizu, Foundations of Differential Geometry | https://doi.org/10.1002/9781118165584 | textbook
+  - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
 ---
 # Connections on Principal Bundles
 
-An Ehresmann connection on a principal G-bundle π : P → M is a G-equivariant
+An Ehresmann connection on a principal G-bundle pi : P -> M is a G-equivariant
 splitting of the short exact sequence of vector bundles:
 
-  0 → VP → TP → π*TM → 0
+  0 -> VP -> TP -> pi*TM -> 0
 
-where VP = ker(dπ) is the vertical subbundle. Equivalently, it is a Lie-algebra-valued
-1-form ω ∈ Ω¹(P; 𝔤) satisfying two axioms.
+where VP = ker(dpi) is the vertical subbundle. Equivalently, it is a Lie-algebra-valued
+1-form omega in Omega^1(P; g) satisfying two axioms.
+
+## Connection to Yang-Mills
+
+A gauge connection IS the mathematical object of Yang-Mills theory. The Yang-Mills
+gauge potential A_mu is the local representative of a connection 1-form omega on a
+principal G-bundle. In local coordinates, A = A_mu dx^mu where each A_mu takes values
+in the Lie algebra g. The curvature F = dA + A wedge A is the Yang-Mills field strength.
+The entire Yang-Mills action S[A] = int Tr(F wedge *F) is defined in terms of this
+connection and its curvature. Parallel transport of the connection around a closed loop
+gives the Wilson loop, the fundamental gauge-invariant observable.
 
 ## Main definitions
 
-* `ConnectionForm` — the connection 1-form ω : TP → 𝔤
-* `HorizontalDistribution` — the horizontal subbundle ker(ω)
-* `HorizontalLift` — lift of a vector field from M to P
-* `ConnectionForm.IsFlat` — the connection has zero curvature
-* `HorizontalPath` — a horizontal lift of a path (parallel transport)
+* `ConnectionForm` -- the connection 1-form omega : TP -> g
+* `HorizontalDistribution` -- the horizontal subbundle ker(omega)
+* `HorizontalLift` -- lift of a vector field from M to P
+* `ConnectionForm.IsFlat` -- the connection has zero curvature
+* `HorizontalPath` -- a horizontal lift of a path (parallel transport)
 
 ## Physics background
 
 In Yang-Mills theory:
-- M is spacetime (Minkowski space ℝ³·¹ or Euclidean ℝ⁴)
+- M is spacetime (Minkowski space R^{3,1} or Euclidean R^4)
 - G is the gauge group (SU(N) for QCD with N=3, SU(2) for weak force, U(1) for EM)
 - P is the principal G-bundle of gauge frames
-- ω is the Yang-Mills potential, written in local coordinates as A = A_μ dx^μ
-  where A_μ ∈ 𝔤 (Lie algebra valued)
-- The curvature F = dA + A ∧ A is the field strength tensor (electromagnetic field for U(1))
+- omega is the Yang-Mills potential, written in local coordinates as A = A_mu dx^mu
+  where A_mu in g (Lie algebra valued)
+- The curvature F = dA + A wedge A is the field strength tensor (electromagnetic field for U(1))
 
 ## References
 
-* Kobayashi & Nomizu, *Foundations of Differential Geometry*, Vol. I, Chapter II
-* Nakahara, *Geometry, Topology and Physics*, Chapter 10
-* Bleecker, *Gauge Theory and Variational Principles*, Chapter 1
+* [Kobayashi & Nomizu, *Foundations of Differential Geometry*, Vol. I, Chapter II](https://doi.org/10.1002/9781118165584)
+* [Nakahara, *Geometry, Topology and Physics*, Chapter 10](https://doi.org/10.1201/9781315275826)
+* [Bleecker, *Gauge Theory and Variational Principles*, Chapter 1](https://doi.org/10.1007/978-1-4612-1148-8)
 -/
 
 import Mathlib
@@ -97,6 +115,10 @@ def fundamentalVectorField
     (PB : PrincipalBundle G P M)
     (ξ : LieAlgebraOf G) (p : P) : TangentData P :=
   sorry
+  -- SORRY STATUS: Needs smooth structure to define derivative of group action
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Define as derivative of t -> act p (exp (t * xi)) at t = 0
+  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Section I.4 (https://doi.org/10.1002/9781118165584)
 
 /-- The connection 1-form on a principal bundle. -/
 structure ConnectionForm
@@ -162,6 +184,10 @@ def maurerCartan (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup 
 def horizontalLift (ω : ConnectionForm G P M PB) (p : P)
     (v : TangentData M) : TangentData P :=
   sorry
+  -- SORRY STATUS: Requires horizontal projection from the connection
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Lift v to any tangent vector w at p covering v, then project to horizontal part via omega
+  -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.3 (https://doi.org/10.1201/9781315275826)
 
 /-- The local gauge potential obtained by pulling back the connection form
     via a local section σ : U → P. -/
@@ -169,6 +195,10 @@ def localGaugePotential (ω : ConnectionForm G P M PB) (U : Set M)
     (σ : PrincipalBundle.LocalSection PB U) :
     LieAlgValued1Form G M :=
   sorry
+  -- SORRY STATUS: Pullback of connection form via local section
+  -- DIFFICULTY: Easy
+  -- STRATEGY: Define A = sigma*omega by composing: for v in T_x M, push forward to T_{sigma(x)} P, apply omega
+  -- REFERENCE: Nakahara, Section 10.3 (https://doi.org/10.1201/9781315275826)
 
 end ConnectionForm
 
@@ -199,6 +229,10 @@ def parallelTransport
     (γ : Set.Icc (0 : ℝ) 1 → M) (p₀ : P)
     (hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩) : P :=
   sorry
+  -- SORRY STATUS: Requires ODE existence and uniqueness on the total space
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Solve the horizontal lift ODE: find gamma_tilde with gamma_tilde(0) = p0 and d(gamma_tilde)/dt horizontal
+  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 (https://doi.org/10.1002/9781118165584)
 
 /-- The holonomy element of a loop γ based at x. -/
 noncomputable def holonomy
@@ -210,6 +244,10 @@ noncomputable def holonomy
     (hloop : γ ⟨0, by norm_num⟩ = γ ⟨1, by norm_num⟩)
     (p : P) (hp : PB.proj p = γ ⟨0, by norm_num⟩) : G :=
   sorry
+  -- SORRY STATUS: Requires parallel transport along the loop
+  -- DIFFICULTY: Hard (depends on parallelTransport)
+  -- STRATEGY: Parallel transport p around gamma to get p'; then p' = g . p for unique g (fiber_is_torsor)
+  -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.4 (https://doi.org/10.1201/9781315275826)
 
 /-- The holonomy group of a connection at a point p ∈ P.
     This is the set of all group elements obtained by parallel-transporting

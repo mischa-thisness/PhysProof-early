@@ -7,25 +7,34 @@ blocks:
 blockedBy: hilbert_qm
 desc: Creation/annihilation operators, Fock space for a single mode, number operator spectrum
 relevance: The harmonic oscillator is the building block of free field theory. Each momentum mode of a free field IS a harmonic oscillator. The Fock space of a free field is the tensor product of oscillator Fock spaces.
-diffRationale: The algebraic approach (a, a†, [a,a†]=1) is clean in Lean. The hard part is proving the number operator is self-adjoint on the natural domain and that its spectrum is exactly ℕ.
+diffRationale: The algebraic approach (a, a-dagger, [a,a-dagger]=1) is clean in Lean. The hard part is proving the number operator is self-adjoint on the natural domain and that its spectrum is exactly N.
 ref: Sakurai, Modern Quantum Mechanics, Ch. 2
 url: https://en.wikipedia.org/wiki/Quantum_harmonic_oscillator
 links:
+  - Quantum harmonic oscillator (Wikipedia) | https://en.wikipedia.org/wiki/Quantum_harmonic_oscillator | wiki
+  - Fock space (Wikipedia) | https://en.wikipedia.org/wiki/Fock_space | wiki
+  - Creation and annihilation operators (Wikipedia) | https://en.wikipedia.org/wiki/Creation_and_annihilation_operators | wiki
+  - Coherent state (Wikipedia) | https://en.wikipedia.org/wiki/Coherent_state | wiki
+  - Hermite polynomials (Wikipedia) | https://en.wikipedia.org/wiki/Hermite_polynomials | wiki
+  - Sakurai, Modern Quantum Mechanics | https://doi.org/10.1017/9781108587280 | textbook
+  - Folland, Quantum Field Theory | https://bookstore.ams.org/surv-149 | textbook
+  - Mathlib: Lp spaces | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Function/LpSpace.html | mathlib
+  - Mathlib: Deriv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/Deriv/Basic.html | mathlib
 ---
 # Quantum Harmonic Oscillator and Fock Space
 
 The quantum harmonic oscillator is the cornerstone of quantum field
-theory.  Its Hilbert space — the Fock space — describes systems with
+theory.  Its Hilbert space -- the Fock space -- describes systems with
 variable particle number.
 
 ## Main definitions
 
-- `CreationOp`     : a† = (x̂ − ip̂) / √2  (raises the quantum number)
-- `AnnihilationOp` : a  = (x̂ + ip̂) / √2  (lowers the quantum number)
-- `NumberOp`       : N = a†a  (counts excitations)
-- `HO_Hamiltonian` : H = ℏω(N + 1/2) = ℏω(a†a + 1/2)
-- `FockSpace`      : the Hilbert space with orthonormal basis {|n⟩}_{n≥0}
-- `isCoherentState` : eigenstates of the annihilation operator
+- `creationOp`      : a-dagger = (x-hat - i p-hat) / sqrt(2) (raises the quantum number)
+- `annihilationOp`  : a = (x-hat + i p-hat) / sqrt(2) (lowers the quantum number)
+- `numberOp`        : N = a-dagger a (counts excitations)
+- `HO_Hamiltonian`  : H = hbar omega (N + 1/2) = hbar omega (a-dagger a + 1/2)
+- `hermiteFunction` : the energy eigenstates phi_n forming an ONB of L^2(R)
+- `coherentState`   : eigenstates of the annihilation operator
 
 ## Sorry status
 
@@ -33,8 +42,9 @@ All proofs are `sorry`-filled.
 
 ## References
 
-- Reed & Simon, *MMoMP* Vol. I, §VIII.5
-- Folland, *Quantum Field Theory*, Ch. 4
+- [Reed & Simon, *Methods of Modern Mathematical Physics*](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics), Vol. I, section VIII.5
+- [Folland, *Quantum Field Theory: A Tourist Guide for Mathematicians*](https://bookstore.ams.org/surv-149), Ch. 4
+- [Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280), Ch. 2
 -/
 
 import Mathlib
@@ -85,9 +95,11 @@ noncomputable def annihilationOp : (ℝ → ℂ) → (ℝ → ℂ) :=
 theorem ccr (ψ : ℝ → ℂ) (hψ : ContDiff ℝ 1 ψ) (x : ℝ) :
     annihilationOp (creationOp ψ) x - creationOp (annihilationOp ψ) x = ψ x := by
   sorry
-  -- SORRY STATUS: [x̂, p̂] = iℏ → [a, a†] = 1 (in natural units ℏ=1)
-  -- DIFFICULTY: Easy calculation — expand and use Leibniz rule
-  -- REFERENCE: Reed & Simon Vol. I, §VIII.5
+  -- SORRY STATUS: [x-hat, p-hat] = i hbar implies [a, a-dagger] = 1 (in natural units hbar=1)
+  -- DIFFICULTY: Easy -- expand definitions and use Leibniz rule
+  -- STRATEGY: Expand creationOp and annihilationOp, simplify using positionOp/momentumOp,
+  --   the key identity is [x, -i d/dx] = i applied pointwise
+  -- REFERENCE: [Reed & Simon Vol. I, section VIII.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
 
 /-- The number operator N = a†a. -/
 noncomputable def numberOp : (ℝ → ℂ) → (ℝ → ℂ) :=
@@ -111,17 +123,22 @@ noncomputable def HO_Hamiltonian (ω : ℝ) (hω : 0 < ω) : (ℝ → ℂ) → (
 noncomputable def hermiteFunction (n : ℕ) : ℝ → ℂ :=
   sorry
   -- SORRY STATUS: Hermite function definition
+  -- DIFFICULTY: Unknown (infrastructure question)
   -- STRATEGY: Use Mathlib's `Polynomial.hermite` if available, else
-  --   define recursively: φ₀(x) = π^{-1/4} e^{-x²/2},
-  --   φ_{n+1} = (1/√(n+1)) a† φ_n
+  --   define recursively: phi_0(x) = pi^{-1/4} e^{-x^2/2},
+  --   phi_{n+1} = (1/sqrt(n+1)) a-dagger phi_n
+  -- REFERENCE: [Folland, *Quantum Field Theory*](https://bookstore.ams.org/surv-149), Ch. 4
 
 /-- Hermite functions are eigenstates of the number operator:
     N φ_n = n φ_n. -/
 theorem hermiteFunction_eigenstate (n : ℕ) (x : ℝ) :
     numberOp (hermiteFunction n) x = (n : ℂ) * hermiteFunction n x := by
   sorry
-  -- SORRY STATUS: N|n⟩ = n|n⟩
-  -- DIFFICULTY: Medium — induction on n using CCR
+  -- SORRY STATUS: N|n> = n|n>
+  -- DIFFICULTY: Medium -- induction on n using CCR
+  -- STRATEGY: Base case: N|0> = a-dagger a|0> = 0. Inductive step: use
+  --   [N, a-dagger] = a-dagger (from CCR) to show N|n+1> = (n+1)|n+1>
+  -- REFERENCE: [Reed & Simon Vol. I, Ex. II.17](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
 
 /-- Hermite functions form an orthonormal system in L²(ℝ). -/
 theorem hermiteFunction_orthonormal (m n : ℕ) :
@@ -129,8 +146,10 @@ theorem hermiteFunction_orthonormal (m n : ℕ) :
     if m = n then 1 else 0 := by
   sorry
   -- SORRY STATUS: Orthonormality of Hermite functions
-  -- DIFFICULTY: Hard — requires Gaussian integrals and Hermite polynomial theory
-  -- REFERENCE: Reed & Simon Vol. I, Ex. II.17
+  -- DIFFICULTY: Hard -- requires Gaussian integrals and Hermite polynomial theory
+  -- STRATEGY: Use the recurrence relation for Hermite polynomials and
+  --   compute Gaussian integrals integral H_m(x) H_n(x) e^{-x^2} dx
+  -- REFERENCE: [Reed & Simon Vol. I, Ex. II.17](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
 
 /-- The ground state energy of the harmonic oscillator is ℏω/2.
 
@@ -139,8 +158,10 @@ theorem HO_ground_state_energy (ω : ℝ) (hω : 0 < ω) (x : ℝ) :
     HO_Hamiltonian ω hω (hermiteFunction 0) x =
     (ω / 2 : ℂ) * hermiteFunction 0 x := by
   sorry
-  -- SORRY STATUS: Zero-point energy ℏω/2
-  -- DIFFICULTY: Medium — compute a φ₀ = 0 and use H = ω(N + 1/2)
+  -- SORRY STATUS: Zero-point energy hbar omega / 2
+  -- DIFFICULTY: Medium -- compute a phi_0 = 0 and use H = omega(N + 1/2)
+  -- STRATEGY: Show a|0> = 0 (annihilation of vacuum), then H|0> = omega(0 + 1/2)|0>
+  -- REFERENCE: [Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280), Ch. 2
 
 -- ============================================================
 -- Coherent states
@@ -152,14 +173,19 @@ theorem HO_ground_state_energy (ω : ℝ) (hω : 0 < ω) (x : ℝ) :
     Coherent states minimise the Heisenberg uncertainty. -/
 noncomputable def coherentState (α : ℂ) : ℝ → ℂ :=
   sorry
-  -- SORRY STATUS: |α⟩ = e^{-|α|²/2} ∑_{n=0}^∞ (αⁿ/√n!) |n⟩
+  -- SORRY STATUS: |alpha> = e^{-|alpha|^2/2} sum_{n=0}^infty (alpha^n/sqrt(n!)) |n>
+  -- DIFFICULTY: Medium
   -- STRATEGY: Define as the series expansion over Hermite functions
+  -- REFERENCE: [Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280), Ch. 2
 
 /-- Coherent states are eigenstates of the annihilation operator. -/
 theorem coherentState_eigenstate (α : ℂ) (x : ℝ) :
     annihilationOp (coherentState α) x = α * coherentState α x := by
   sorry
-  -- SORRY STATUS: a|α⟩ = α|α⟩
-  -- DIFFICULTY: Medium — follows from the series definition
+  -- SORRY STATUS: a|alpha> = alpha|alpha>
+  -- DIFFICULTY: Medium -- follows from the series definition
+  -- STRATEGY: Apply annihilation operator to the series, use a|n> = sqrt(n)|n-1>
+  --   to shift the index and recover alpha times the original series
+  -- REFERENCE: [Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280), Ch. 2
 
 end PhysProof

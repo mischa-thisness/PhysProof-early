@@ -7,33 +7,54 @@ blocks:
 blockedBy:
 desc: Metric signature, index conventions, and Levi-Civita symbol for spacetime
 relevance: Consistent conventions (mostly-minus vs mostly-plus metric) affect every formula. The Yang-Mills action requires a specific metric signature choice.
-diffRationale: Pure bookkeeping — matrix definitions and sign conventions. No deep mathematics required.
+diffRationale: 0 sorrys. Pure bookkeeping -- matrix definitions and sign conventions. All theorems are proved (minkowskiMetric_symm, minkowskiMetric_signature, minkowskiMetric_sq_eq_one).
 ref: Peskin & Schroeder, Appendix
 url: https://en.wikipedia.org/wiki/Sign_convention
 links:
+  - Metric signature (Wikipedia) | https://en.wikipedia.org/wiki/Metric_signature | wiki
+  - Sign convention (Wikipedia) | https://en.wikipedia.org/wiki/Sign_convention | wiki
+  - Minkowski space (Wikipedia) | https://en.wikipedia.org/wiki/Minkowski_space | wiki
+  - Levi-Civita symbol (Wikipedia) | https://en.wikipedia.org/wiki/Levi-Civita_symbol | wiki
+  - Einstein notation (Wikipedia) | https://en.wikipedia.org/wiki/Einstein_notation | wiki
+  - Mathlib: Matrix | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Matrix/Basic.html | mathlib
+  - Peskin & Schroeder, Intro to QFT | https://doi.org/10.1201/9780429503559 | book
+  - Weinberg, The Quantum Theory of Fields Vol. I | https://doi.org/10.1017/CBO9781139644167 | book
 ---
 # Conventions
 
 This file fixes global conventions used throughout PhysProof:
 
-- **Metric signature** : (−, +, +, +) — the "mostly-plus" or
+- **Metric signature** : (-, +, +, +) -- the "mostly-plus" or
   "particle-physics" convention.
-- **Index conventions** : Greek letters μ, ν, … run over {0,1,2,3};
-  Latin letters i, j, … run over spatial {1,2,3}.
+- **Index conventions** : Greek letters mu, nu run over {0,1,2,3};
+  Latin letters i, j run over spatial {1,2,3}.
 - **Inner product** : Mathlib's `inner` is linear in the *first* slot
-  (mathematicians' convention).  Physics bra-ket notation ⟨φ|ψ⟩ is
-  linear in |ψ⟩ (second slot).  We use Mathlib's convention and
+  (mathematicians' convention). Physics bra-ket notation <phi|psi> is
+  linear in |psi> (second slot). We use Mathlib's convention and
   document the physics convention with comments.
 - **Natural units** : Unless otherwise stated, formulas are written
-  with ℏ and c explicit.  Use `NaturalUnits` instance to specialise.
+  with hbar and c explicit. Use `NaturalUnits` instance to specialise.
 
 ## Main definitions
 
 - `SpacetimeIndex` : `Fin 4` with `0` = time, `1,2,3` = space
-- `SpatialIndex`   : `Fin 3`
-- `minkowskiMetric` : the (−,+,+,+) metric tensor as a bilinear form on ℝ⁴
-- `lorentzInner`   : the Lorentzian inner product on ℝ⁴
-- `leviCivita4`    : the totally antisymmetric 4D Levi-Civita symbol
+- `SpatialIndex` : `Fin 3`
+- `minkowskiMetric` : the (-,+,+,+) metric tensor as a bilinear form on R^4
+- `lorentzInner` : the Lorentzian inner product on R^4
+- `leviCivita4` : the totally antisymmetric 4D Levi-Civita symbol
+
+## Connection to Yang-Mills
+
+The metric signature choice (-,+,+,+) determines the sign of the
+Yang-Mills action S[A] = (1/4g^2) integral Tr(F wedge *F). The Hodge
+star and the trace over the Lie algebra both depend on the metric, so
+a consistent convention is essential for the correct sign of the mass
+gap and the positivity of the Hamiltonian.
+
+## References
+
+* [Peskin & Schroeder, *Introduction to Quantum Field Theory*, Appendix](https://doi.org/10.1201/9780429503559)
+* [Weinberg, *The Quantum Theory of Fields*, Vol. I, Ch. 2](https://doi.org/10.1017/CBO9781139644167)
 -/
 
 import Mathlib

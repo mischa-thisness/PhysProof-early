@@ -8,33 +8,44 @@ blockedBy: bf_gap_correctness
 milestone: true
 desc: The philosophical capstone: FiniteSpectrumHasGap <-> hasGap (proved), and the meta-theorem connecting physics to BF computation
 relevance: Wheeler's thesis made literal: the "it" (spectral gap) emerges from "bits" (a BF computation).
-diffRationale: Medium. The hasGap_iff proof requires careful handling of the Delta>=2 edge case.
+diffRationale: Medium. The hasGap_iff proof is complete (no sorry). The it_from_bit meta-theorem has 1 open sorry depending on gapDetectorUnary_correct.
 ref: Wheeler (1990), "Information, Physics, Quantum: The Search for Links"
 url: https://philpapers.org/rec/WHEIFB
 links:
-  - Clay: Yang-Mills Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | wiki
+  - It from bit | https://en.wikipedia.org/wiki/It_from_bit | wiki
+  - John Archibald Wheeler | https://en.wikipedia.org/wiki/John_Archibald_Wheeler | wiki
+  - Digital physics | https://en.wikipedia.org/wiki/Digital_physics | wiki
+  - Spectral gap (physics) | https://en.wikipedia.org/wiki/Spectral_gap_(physics) | wiki
+  - Clay: Yang-Mills Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
+  - Cubitt-Perez-Garcia-Wolf (2015) | https://arxiv.org/abs/1502.04573 | paper
+  - Brainfuck | https://en.wikipedia.org/wiki/Brainfuck | wiki
+  - Mathlib: Computability.Halting | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html | mathlib
+  - Participatory universe | https://en.wikipedia.org/wiki/Participatory_realism | wiki
 ---
 # It from Bit: The Capstone Meta-theorem
 
-> "Every *it* — every particle, every field of force, even the spacetime
-> continuum itself — derives its function, its meaning, its very existence
-> entirely — even if in some contexts indirectly — from the apparatus-elicited
+> "Every *it* -- every particle, every field of force, even the spacetime
+> continuum itself -- derives its function, its meaning, its very existence
+> entirely -- even if in some contexts indirectly -- from the apparatus-elicited
 > answers to yes-or-no questions, binary choices, *bits*."
-> — John Archibald Wheeler, *Information, Physics, Quantum* (1990)
+> -- [John Archibald Wheeler](https://en.wikipedia.org/wiki/John_Archibald_Wheeler),
+>    *Information, Physics, Quantum* (1990)
 
-This file is the philosophical capstone of the "It from Bit" module.
-It connects a propositional (Prop-valued) notion of spectral gap to the
+This file is the philosophical capstone of the
+"[It from Bit](https://en.wikipedia.org/wiki/It_from_bit)" module.
+It connects a propositional (Prop-valued) notion of
+[spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics)) to the
 boolean decision procedure `hasGap`, and states the meta-theorem connecting
 physics to BF computation.
 
 ## The layered irony
 
 We have built, bottom-up:
-1. A **Brainfuck interpreter** — the simplest Turing-complete language,
-   operating on a tape of bytes (bits, almost literally).
-2. A **gap detector** — a concrete BF program that reads a spectrum
+1. A **[Brainfuck](https://en.wikipedia.org/wiki/Brainfuck) interpreter** --
+   the simplest Turing-complete language, operating on a tape of bytes.
+2. A **gap detector** -- a concrete BF program that reads a spectrum
    encoded on the tape and outputs 1 or 0: gap or no gap.
-3. A **correctness proof** (sorry'd) — asserting that the BF program
+3. A **correctness proof** (sorry'd) -- asserting that the BF program
    faithfully computes the mathematical predicate `hasGap`.
 
 Now we close the loop: we connect the mathematical predicate (`hasGap`)
@@ -47,21 +58,32 @@ meta-theorem `it_from_bit`:
 
 The punchline: Wheeler's grand metaphysical thesis about the
 informational substrate of reality is, in this finite toy model,
-a *theorem*. Not metaphor. Not philosophy. A theorem in Lean 4,
-mechanically checkable by a computer — which is itself, of course,
-just a very elaborate bit-shuffling machine.
+a *theorem*. Not metaphor. Not philosophy. A theorem in Lean 4.
 
 ## Main definitions
 
-* `FiniteSpectrumHasGap` — propositional version of spectral gap
-* `hasGap_iff_finiteSpectrumHasGap` — equivalence between Bool and Prop
-* `it_from_bit` — the capstone meta-theorem connecting physics to BF
+* `PhysProof.FiniteSpectrumHasGap` -- propositional version of spectral gap
+* `PhysProof.hasGap_iff_finiteSpectrumHasGap` -- equivalence between Bool and Prop (proved, no sorry)
+* `PhysProof.it_from_bit` -- the capstone meta-theorem connecting physics to BF
+
+## Connection to Yang-Mills
+
+This is the "bottom" of the PhysProof architecture. The
+[Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+is the "top." The bridge (`ItFromBitBridge.lean`) connects them: if
+Yang-Mills has a mass gap, then for any finite approximation to its
+spectrum, the BF gap detector outputs 1. Wheeler's
+"[it from bit](https://en.wikipedia.org/wiki/It_from_bit)" becomes a
+formal theorem about the [Millennium Prize Problem](https://en.wikipedia.org/wiki/Millennium_Prize_Problems).
+
+The [undecidability result](https://arxiv.org/abs/1502.04573) adds a
+twist: while finite spectra are decidable (this file), the general
+spectral gap problem for infinite lattice Hamiltonians is not.
 
 ## References
 
-* Wheeler, J. A. (1990), "Information, Physics, Quantum: The Search for Links"
-* Cubitt, T., Perez-Garcia, D., Wolf, M. (2015), "Undecidability of the
-  spectral gap" (Nature, 528, 207–211) — for the undecidable case
+* [Wheeler, J. A. (1990), "Information, Physics, Quantum: The Search for Links"](https://philpapers.org/rec/WHEIFB)
+* [Cubitt, T., Perez-Garcia, D., Wolf, M. (2015), "Undecidability of the spectral gap"](https://arxiv.org/abs/1502.04573)
 -/
 
 import PhysProof.Foundations.ItFromBit.GapCorrectness

@@ -6,18 +6,36 @@ difficulty: medium
 blocks: principal_bundle, ym_mass_gap
 blockedBy: matrix_lie
 desc: Classification of compact simple Lie groups (A-D-E-F-G series)
-relevance: The Yang-Mills theorem statement quantifies over ALL compact simple gauge groups G. The classification (SU, SO, Sp, plus exceptionals G₂, F₄, E₆, E₇, E₈) is needed to make this quantifier precise.
+relevance: The Yang-Mills theorem statement quantifies over ALL compact simple gauge groups G. The classification (SU, SO, Sp, plus exceptionals G2, F4, E6, E7, E8) is needed to make this quantifier precise.
 diffRationale: The full classification is deep (Killing-Cartan theory), but we only need the statement, not the proof. The exceptional groups can be defined as opaque types satisfying CompactSimpleLieGroup.
 ref: Knapp, Lie Groups Beyond an Introduction, Ch. VI
 url: https://en.wikipedia.org/wiki/Simple_Lie_group
 links:
+  - Wikipedia: Simple Lie group | https://en.wikipedia.org/wiki/Simple_Lie_group | wikipedia
+  - Wikipedia: Compact group | https://en.wikipedia.org/wiki/Compact_group | wikipedia
+  - Wikipedia: Dynkin diagram | https://en.wikipedia.org/wiki/Dynkin_diagram | wikipedia
+  - Wikipedia: Root system | https://en.wikipedia.org/wiki/Root_system | wikipedia
+  - Wikipedia: Killing-Cartan classification | https://en.wikipedia.org/wiki/Killing%E2%80%93Cartan_classification | wikipedia
+  - nLab: Simple Lie group | https://ncatlab.org/nlab/show/simple+Lie+group | nlab
+  - nLab: Dynkin diagram | https://ncatlab.org/nlab/show/Dynkin+diagram | nlab
   - Mathlib: SimpleGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/SimpleGroup.html | mathlib
+  - Knapp, Lie Groups Beyond an Introduction | https://doi.org/10.1007/978-1-4757-2453-0 | textbook
 ---
 # Compact Simple Lie Groups: Classification
 
 The classification of compact simple Lie groups is one of the crown jewels of
 19th-20th century mathematics (Killing, Cartan). They fall into four infinite
 families and five exceptional groups.
+
+## Connection to Yang-Mills
+
+The Yang-Mills mass gap theorem statement quantifies over ALL compact simple
+gauge groups G: "For any compact simple G, there exists a non-trivial quantum
+Yang-Mills theory with mass gap." The classification ensures this quantifier
+is well-defined and enumerates precisely the groups A_n = SU(n+1), B_n = SO(2n+1),
+C_n = Sp(2n), D_n = SO(2n), and the five exceptionals G2, F4, E6, E7, E8.
+The physically relevant cases are SU(2) (weak force), SU(3) (strong force/QCD),
+and various GUT groups (SU(5), SO(10), E6, E8).
 
 ## The classification
 
@@ -43,9 +61,10 @@ The Yang-Mills mass gap problem requires a compact simple gauge group.
 
 ## References
 
-* Adams, *Lectures on Lie Groups*
-* Brocker-tom Dieck, *Representations of Compact Lie Groups*
-* Bourbaki, *Groupes et algebres de Lie*, Chapters 4-6
+* [Adams, *Lectures on Lie Groups*](https://doi.org/10.1201/9781315276335)
+* [Brocker & tom Dieck, *Representations of Compact Lie Groups*](https://doi.org/10.1007/978-3-662-12918-0)
+* [Knapp, *Lie Groups Beyond an Introduction*](https://doi.org/10.1007/978-1-4757-2453-0)
+* [Bourbaki, *Groupes et algebres de Lie*, Chapters 4-6](https://doi.org/10.1007/978-3-540-34491-9)
 -/
 
 import Mathlib
@@ -107,6 +126,10 @@ end CompactSimpleLieGroup
 /-- SU(n) is a compact simple Lie group for n >= 2. -/
 instance (n : ℕ) (hn : 2 ≤ n) : CompactSimpleLieGroup (SpecialUnitaryGroup n) where
   topGroup := by sorry
+  -- SORRY STATUS: SU(n) has continuous group operations (IsTopologicalGroup)
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Matrix multiplication and conjugate transpose inversion are continuous
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
   compact := by sorry
   connected := by sorry
   non_abelian := by sorry
@@ -117,6 +140,10 @@ instance (n : ℕ) (hn : 2 ≤ n) : CompactSimpleLieGroup (SpecialUnitaryGroup n
 instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
     CompactSimpleLieGroup (SpecialOrthogonalGroup n) where
   topGroup := by sorry
+  -- SORRY STATUS: SO(n) has continuous group operations
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Matrix multiplication and transpose inversion are continuous
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
   compact := by sorry
   connected := by sorry
   non_abelian := by sorry
@@ -135,6 +162,10 @@ instance : TopologicalSpace G₂ := sorry
 instance : Group G₂ := sorry
 instance : CompactSimpleLieGroup G₂ where
   topGroup := by sorry
+  -- SORRY STATUS: G2 instances (topGroup, compact, connected, non_abelian, simple)
+  -- DIFFICULTY: Hard (opaque type -- instances must be axiomatized)
+  -- STRATEGY: G2 is defined as automorphism group of octonions; properties follow from the classification
+  -- REFERENCE: Adams, Lectures on Lie Groups (https://doi.org/10.1201/9781315276335)
   compact := by sorry
   connected := by sorry
   non_abelian := by sorry
@@ -149,6 +180,10 @@ instance : TopologicalSpace E₈ := sorry
 instance : Group E₈ := sorry
 instance : CompactSimpleLieGroup E₈ where
   topGroup := by sorry
+  -- SORRY STATUS: E8 instances (topGroup, compact, connected, non_abelian, simple)
+  -- DIFFICULTY: Hard (opaque type -- instances must be axiomatized)
+  -- STRATEGY: E8 is the largest exceptional group (dim 248, rank 8); properties follow from classification
+  -- REFERENCE: Adams, Lectures on Lie Groups (https://doi.org/10.1201/9781315276335)
   compact := by sorry
   connected := by sorry
   non_abelian := by sorry
@@ -232,9 +267,17 @@ theorem compact_simple_classification (G : Type*) [TopologicalSpace G] [Group G]
 /-- For the Yang-Mills mass gap problem: SU(2) and SU(3) are compact simple. -/
 theorem SU2_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 2) := by
   sorry
+  -- SORRY STATUS: SU(2) is compact simple (the weak force gauge group)
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Instance of the general SU(n) result with n = 2
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
 
 theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3) := by
   sorry
+  -- SORRY STATUS: SU(3) is compact simple (the QCD gauge group)
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Instance of the general SU(n) result with n = 3
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
 
 end PhysProof
 

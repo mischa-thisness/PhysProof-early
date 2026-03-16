@@ -178,21 +178,26 @@ def integralUnbounded (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) :
              zero_mem' := sorry
              smul_mem' := sorry }
     -- SORRY STATUS: Domain is {x | ∫ |f|² d⟨x, E(·)x⟩ < ∞}
-    -- DIFFICULTY: Hard
+    -- DIFFICULTY: hard
     -- STRATEGY: Show this set is a linear subspace using properties of the
-    --   scalar measure and Cauchy-Schwarz.
+    --   scalar measure and Cauchy-Schwarz. For add_mem', use the polarization
+    --   identity and the parallelogram law.
+    -- REFERENCE: Schmüdgen, Unbounded Self-adjoint Operators, Prop. 4.10 (https://doi.org/10.1007/978-94-007-4753-1)
   domain_dense := by
     sorry
-    -- SORRY STATUS: Domain is dense
-    -- DIFFICULTY: Medium
+    -- SORRY STATUS: Domain of ∫ f dE is dense in H
+    -- DIFFICULTY: medium
     -- STRATEGY: For any x ∈ H, the truncations E([-n,n])x lie in the domain
-    --   and converge to x.
+    --   (since f is bounded on [-n,n]) and converge to x by E(ℝ) = I.
+    -- REFERENCE: Reed & Simon Vol I, Theorem VIII.4 (https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
   toFun := by
     sorry
     -- SORRY STATUS: Define (∫ f dE)x as limit of ∫ f·1_{[-n,n]} dE · x
-    -- DIFFICULTY: Hard
+    -- DIFFICULTY: hard
     -- STRATEGY: Use monotone convergence for the scalar measures to show
-    --   the limit exists for x in the domain.
+    --   the limit exists for x in the domain. Linearity follows from linearity
+    --   of the bounded integrals and convergence of the truncations.
+    -- REFERENCE: Schmüdgen, Unbounded Self-adjoint Operators, Theorem 4.16 (https://doi.org/10.1007/978-94-007-4753-1)
 
 end ProjectionValuedMeasure
 

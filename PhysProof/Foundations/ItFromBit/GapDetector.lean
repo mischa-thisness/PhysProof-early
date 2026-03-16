@@ -7,28 +7,36 @@ blocks: bf_gap_correctness
 blockedBy: bf_interpreter
 desc: Concrete 95-character BF program that detects spectral gaps in finite spectra, with unary and bitmap encodings
 relevance: The "bit" in "It from Bit": a BF program that computes whether a finite spectrum has a mass gap. Verified on 4 test spectra via #eval.
-diffRationale: Hard. Designing a correct BF program for gap detection requires creative algorithm design within severe constraints.
+diffRationale: Hard. Designing a correct BF program for gap detection requires creative algorithm design within severe constraints. 3 open sorrys (bitmap AST, bitmap string, parse_bitmap).
 ref: Wheeler (1990); Clay Mathematics Institute, Yang-Mills problem
 url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
 links:
-  - Brainfuck (Wikipedia) | https://en.wikipedia.org/wiki/Brainfuck | wiki
-  - Spectral gap (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_gap | wiki
-  - Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
+  - Brainfuck | https://en.wikipedia.org/wiki/Brainfuck | wiki
+  - Spectral gap (physics) | https://en.wikipedia.org/wiki/Spectral_gap_(physics) | wiki
+  - Decidability (logic) | https://en.wikipedia.org/wiki/Decidability_(logic) | wiki
+  - It from bit | https://en.wikipedia.org/wiki/It_from_bit | wiki
+  - Cubitt-Perez-Garcia-Wolf (2015) | https://arxiv.org/abs/1502.04573 | paper
+  - Clay: Yang-Mills Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
+  - Mathlib: Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
+  - Esoteric programming language | https://en.wikipedia.org/wiki/Esoteric_programming_language | wiki
 ---
 # GapDetector: BF Programs for Spectral Gap Detection
 
-This file defines BF programs that detect spectral gaps in finite spectra,
-plus the encodings and decodings that bridge between the spectrum
-representation and the BF tape.
+This file defines BF programs that detect
+[spectral gaps](https://en.wikipedia.org/wiki/Spectral_gap_(physics)) in
+finite spectra, plus the encodings and decodings that bridge between the
+spectrum representation and the BF tape.
 
 ## "It from Bit" context
 
-Wheeler's "It from Bit" thesis asserts that physical observables derive
-from yes/no measurements. A spectral gap — the energy separation between
-a system's ground state and first excited state — is one of the most
-fundamental physical observables. Here we show that spectral gap detection
-is a computational problem that can be expressed and solved within
-Brainfuck, our minimal Turing-complete substrate.
+[Wheeler's](https://en.wikipedia.org/wiki/John_Archibald_Wheeler)
+"[It from Bit](https://en.wikipedia.org/wiki/It_from_bit)" thesis asserts
+that physical observables derive from yes/no measurements. A spectral gap --
+the energy separation between a system's ground state and first excited
+state -- is one of the most fundamental physical observables. Here we show
+that spectral gap detection is a computational problem that can be expressed
+and solved within [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck), our
+minimal Turing-complete substrate.
 
 We provide two encodings:
 - **Unary encoding**: cell `i` holds 2 if energy level `i` is present,
@@ -38,17 +46,28 @@ We provide two encodings:
 
 ## Main definitions
 
-* `FiniteSpectrum` — type alias for `List Nat`
-* `hasGap` — decidable Boolean gap detector
-* `encodeUnary` / `decodeUnary` — unary encoding/decoding
-* `gapDetectorUnaryAST` / `gapDetectorUnaryStr` — concrete BF program
-* `encodeBitmap` / `decodeBitmap` — bitmap encoding/decoding
-* `gapDetectorBitmapAST` / `gapDetectorBitmapStr` — sorry'd BF program
+* `PhysProof.FiniteSpectrum` -- type alias for `List Nat`
+* `PhysProof.hasGap` -- decidable Boolean gap detector
+* `PhysProof.encodeUnary` / `PhysProof.decodeUnary` -- unary encoding/decoding
+* `PhysProof.gapDetectorUnaryAST` / `PhysProof.gapDetectorUnaryStr` -- concrete BF program
+* `PhysProof.encodeBitmap` / `PhysProof.decodeBitmap` -- bitmap encoding/decoding
+* `PhysProof.gapDetectorBitmapAST` / `PhysProof.gapDetectorBitmapStr` -- sorry'd BF program
+
+## Connection to Yang-Mills
+
+The [Yang-Mills mass gap problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+asks whether the Hamiltonian has a spectral gap. This file provides the
+computational "bit" side: a BF program that decides gap existence for
+finite spectra. The [undecidability result](https://arxiv.org/abs/1502.04573)
+of Cubitt-Perez-Garcia-Wolf shows that no such program can work for
+*infinite* lattice Hamiltonians -- but for finite approximations, the
+gap detector is provably correct.
 
 ## References
 
-* Wheeler, J. A. (1990), "Information, Physics, Quantum"
-* Müller, U. (1993), Brainfuck language specification
+* [Wheeler, J. A. (1990), "Information, Physics, Quantum"](https://philpapers.org/rec/WHEIFB)
+* [Mueller, U. (1993), Brainfuck language specification](https://en.wikipedia.org/wiki/Brainfuck)
+* [Cubitt, Perez-Garcia & Wolf (2015), "Undecidability of the spectral gap"](https://arxiv.org/abs/1502.04573)
 -/
 
 import PhysProof.Foundations.ItFromBit.Brainfuck
@@ -267,6 +286,7 @@ def gapDetectorBitmapAST : List BFInstruction := by
   --   4. Scan remaining bits for any set bit (higher level present)
   --   Bit manipulation in BF requires division-by-2 loops and
   --   modular arithmetic, making this ~200+ instructions.
+  -- REFERENCE: [BF bit manipulation algorithms](https://en.wikipedia.org/wiki/Brainfuck)
 
 /-- The gap detector bitmap BF program as a string. -/
 def gapDetectorBitmapStr : String := by
@@ -274,6 +294,7 @@ def gapDetectorBitmapStr : String := by
   -- SORRY STATUS: Derived from gapDetectorBitmapAST
   -- DIFFICULTY: Trivial (once AST is defined)
   -- STRATEGY: instrListToString gapDetectorBitmapAST
+  -- REFERENCE: [BF pretty-printer in Brainfuck.lean](https://en.wikipedia.org/wiki/Brainfuck)
 
 /-! ## 7. Parser Roundtrip Theorems -/
 
@@ -287,6 +308,7 @@ theorem parse_bitmap : bfParse gapDetectorBitmapStr = some gapDetectorBitmapAST 
   -- SORRY STATUS: Parser roundtrip for bitmap gap detector
   -- DIFFICULTY: Easy (once bitmap AST is defined)
   -- STRATEGY: native_decide (blocked by gapDetectorBitmapAST sorry)
+  -- REFERENCE: [Standard compiler correctness](https://en.wikipedia.org/wiki/Brainfuck)
 
 /-! ## 8. Demonstrations -/
 

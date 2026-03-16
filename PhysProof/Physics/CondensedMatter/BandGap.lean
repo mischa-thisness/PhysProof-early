@@ -8,26 +8,34 @@ blockedBy: tight_binding, bloch_theory, bf_bridge
 milestone: true
 desc: HasBandGap := HasMassGap -- the definitional equality that unifies QCD and condensed matter
 relevance: MILESTONE: Band gap IS mass gap. Same predicate, different Hamiltonian. Connects transistors to Yang-Mills.
-diffRationale: 3 sorrys (ssh_has_band_gap, silicon_has_band_gap). band_gap_it_from_bit compiles without sorry!
+diffRationale: 2 open sorrys (ssh_has_band_gap, silicon_has_band_gap). band_gap_it_from_bit compiles without sorry!
 ref: Ashcroft & Mermin Ch. 28; Su-Schrieffer-Heeger PRL 42 (1979)
 url: https://en.wikipedia.org/wiki/Band_gap
 links:
-  - Spectral theory | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html | mathlib
-  - Su-Schrieffer-Heeger model (Wikipedia) | https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model | wiki
-  - Electronic band structure (Wikipedia) | https://en.wikipedia.org/wiki/Electronic_band_structure | wiki
+  - Band gap | https://en.wikipedia.org/wiki/Band_gap | wiki
+  - Semiconductor | https://en.wikipedia.org/wiki/Semiconductor | wiki
+  - Insulator (electricity) | https://en.wikipedia.org/wiki/Insulator_(electricity) | wiki
+  - Su-Schrieffer-Heeger model | https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model | wiki
+  - Electronic band structure | https://en.wikipedia.org/wiki/Electronic_band_structure | wiki
+  - Spectral gap (physics) | https://en.wikipedia.org/wiki/Spectral_gap_(physics) | wiki
+  - Mathlib: Spectrum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html | mathlib
+  - Ashcroft & Mermin, Solid State Physics | https://en.wikipedia.org/wiki/Ashcroft_and_Mermin | edu
+  - Clay: Yang-Mills Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
 ---
 # Band Gap = Mass Gap
 
 This file establishes the central unifying observation of the PhysProof
-condensed matter track: a semiconductor band gap is mathematically
-identical to a Yang-Mills mass gap. Both are instances of `HasMassGap`
-applied to different Hamiltonians.
+condensed matter track: a [semiconductor](https://en.wikipedia.org/wiki/Semiconductor)
+[band gap](https://en.wikipedia.org/wiki/Band_gap) is mathematically
+identical to a [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/).
+Both are instances of `HasMassGap` applied to different Hamiltonians.
 
 ## Main definitions
 
 * `PhysProof.HasBandGap` -- definitionally equal to `HasMassGap`
-* `PhysProof.ssh_has_band_gap` -- the SSH model has gap = 2|t1 - t2|
+* `PhysProof.ssh_has_band_gap` -- the [SSH model](https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model) has gap = 2|t1 - t2|
 * `PhysProof.silicon_has_band_gap` -- silicon has a band gap (sorry'd)
+* `PhysProof.band_gap_it_from_bit` -- band gap detected by BF program (no sorry!)
 
 ## The nested hierarchy
 
@@ -50,12 +58,25 @@ applied to different Hamiltonians.
 Both gaps are `HasMassGap`. Same definition. Same spectral measures.
 Same `ItFromBit` bridge. Different Hamiltonian.
 
+## Connection to Yang-Mills
+
+This file is where QCD meets condensed matter. The
+[Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+(~200 MeV) creates stable hadrons which form atoms which form crystals.
+The crystal [band gap](https://en.wikipedia.org/wiki/Band_gap) (~1 eV)
+creates [semiconductors](https://en.wikipedia.org/wiki/Semiconductor) which
+create transistors which create the computer verifying this theorem.
+Both gaps are literally the same predicate: `HasMassGap`.
+
+The [SSH model](https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model)
+(Su-Schrieffer-Heeger, 1979) is the simplest system with a topologically
+protected band gap. It serves as the concrete test case for `HasBandGap`.
+
 ## References
 
-* Ashcroft & Mermin, *Solid State Physics*, Ch. 28
-* The connection to Yang-Mills: both are non-perturbative spectral gaps
-  of quantum Hamiltonians that create macroscopic stability by
-  suppressing low-energy excitations.
+* [Ashcroft & Mermin, *Solid State Physics*, Ch. 28](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
+* [Su, Schrieffer & Heeger, PRL 42, 1698 (1979)](https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model)
+* [Jaffe & Witten, Clay Millennium Problem Statement](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
 -/
 
 import PhysProof.Physics.CondensedMatter.BlochTheory

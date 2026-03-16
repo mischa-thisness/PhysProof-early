@@ -6,12 +6,22 @@ difficulty: medium
 blocks: schrodinger, harmonic_osc
 blockedBy:
 desc: States as vectors, observables as self-adjoint operators, Born rule for measurement
-relevance: Quantum mechanics on Hilbert spaces is the foundation of QFT. The Wightman axioms require a Hilbert space with a vacuum vector and a unitary representation of the Poincaré group. Understanding QM is prerequisite to understanding QFT.
+relevance: Quantum mechanics on Hilbert spaces is the foundation of QFT. The Wightman axioms require a Hilbert space with a vacuum vector and a unitary representation of the Poincare group. Understanding QM is prerequisite to understanding QFT.
 diffRationale: Mathlib has InnerProductSpace, orthogonal projections, and spectral theory for bounded operators. Need to connect these to physical concepts (states, observables, measurements). Medium integration work.
 ref: von Neumann, Mathematical Foundations of Quantum Mechanics
 url: https://en.wikipedia.org/wiki/Mathematical_formulation_of_quantum_mechanics
 links:
+  - Mathematical formulation of QM (Wikipedia) | https://en.wikipedia.org/wiki/Mathematical_formulation_of_quantum_mechanics | wiki
+  - Hilbert space (Wikipedia) | https://en.wikipedia.org/wiki/Hilbert_space | wiki
+  - Observable (Wikipedia) | https://en.wikipedia.org/wiki/Observable | wiki
+  - Born rule (Wikipedia) | https://en.wikipedia.org/wiki/Born_rule | wiki
+  - Uncertainty principle (Wikipedia) | https://en.wikipedia.org/wiki/Uncertainty_principle | wiki
+  - Spectral theorem (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theorem | wiki
+  - Sakurai, Modern Quantum Mechanics | https://doi.org/10.1017/9781108587280 | textbook
+  - Griffiths, Introduction to Quantum Mechanics | https://doi.org/10.1017/9781316995433 | textbook
   - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+  - Mathlib: Spectrum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Spectrum.html | mathlib
+  - Mathlib: IsSelfAdjoint | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Adjoint.html | mathlib
 ---
 # Hilbert Space Quantum Mechanics
 
@@ -23,19 +33,23 @@ observables, and the Born rule for measurement probabilities.
 
 - `QuantumState H`    : a unit vector in a complex Hilbert space H
 - `Observable H`      : a densely-defined self-adjoint operator on H
-- `expectationValue`  : ⟨ψ|A|ψ⟩ = ⟪ψ, Aψ⟫
-- `bornProbability`   : P(A ∈ Ω) = ‖P_Ω ψ‖² (Born rule)
+- `expectationValue`  : <psi|A|psi> = inner(psi, A psi)
+- `bornProbability`   : P(A in Omega) = norm(P_Omega psi)^2 (Born rule)
 - `isCompatible`      : two observables commute on a dense domain
-- `uncertaintyPrinciple` : ΔA · ΔB ≥ ½|⟨[A,B]⟩|
+- `uncertaintyPrinciple` : Delta A * Delta B >= (1/2)|<[A,B]>|
 
 ## Sorry status
 
-All proofs are `sorry`-filled.
+`expectationValue_real` and `Observable.spectrum_real` are fully proven.
+`stationary_states_orthogonal` (in SchrodingerEquation.lean) is fully proven.
+Remaining proofs (`uncertainty_principle`, `timeEvolution_unitary`, `ehrenfest`)
+are `sorry`-filled.
 
 ## References
 
-- Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VIII
-- Galindo & Pascual, *Quantum Mechanics*, Vol. 1
+- [Reed & Simon, *Methods of Modern Mathematical Physics*](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics), Vol. I, Ch. VIII
+- [Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280)
+- [von Neumann, *Mathematical Foundations of Quantum Mechanics*](https://press.princeton.edu/books/hardcover/9780691178561/mathematical-foundations-of-quantum-mechanics)
 -/
 
 import Mathlib
@@ -140,8 +154,10 @@ theorem uncertainty_principle (A B : Observable H) (ψ : QuantumState H) :
     (1 / 2) * ‖(inner (𝕜 := ℂ) ψ.1 (commutator A.op B.op ψ.1) : ℂ)‖ := by
   sorry
   -- SORRY STATUS: Robertson uncertainty relation
-  -- DIFFICULTY: Medium — Cauchy-Schwarz + triangle inequality
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
+  -- DIFFICULTY: Medium -- Cauchy-Schwarz + triangle inequality
+  -- STRATEGY: Apply Cauchy-Schwarz to (A - <A>)psi and (B - <B>)psi,
+  --   use self-adjointness to extract the commutator term
+  -- REFERENCE: [Reed & Simon Vol. I, Thm VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
 
 -- ============================================================
 -- Time evolution (unitary group)
@@ -160,6 +176,8 @@ theorem timeEvolution_unitary (H_op : Observable H) (t : ℝ) :
   sorry
   -- SORRY STATUS: e^{-iHt} is unitary when H is self-adjoint
   -- DIFFICULTY: Medium
+  -- STRATEGY: Use properties of operator exponential; show exp(-iHt)* = exp(iHt) via self-adjointness
+  -- REFERENCE: [Reed & Simon Vol. I, Thm VIII.7](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
 
 /-- Ehrenfest's theorem: d⟨A⟩/dt = ⟨-i[A,H]/ℏ⟩ + ⟨∂A/∂t⟩.
 
@@ -172,6 +190,8 @@ theorem ehrenfest (A H_op : Observable H) (ψ : QuantumState H)
     expectationValue ⟨commutator A.op H_op.op, hcomm⟩ ψ = 0 := by
   sorry
   -- SORRY STATUS: Ehrenfest's theorem
-  -- DIFFICULTY: Medium — differentiate ⟨U(t)ψ, A U(t)ψ⟩ at t=0
+  -- DIFFICULTY: Medium -- differentiate <U(t)psi, A U(t)psi> at t=0
+  -- STRATEGY: Compute d/dt <psi(t), A psi(t)> using product rule and Schrodinger equation
+  -- REFERENCE: [Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280), Ch. 2
 
 end PhysProof

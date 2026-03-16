@@ -11,31 +11,50 @@ diffRationale: Mathlib4 has exterior algebras with wedge products and grading, i
 ref: Nakahara, Ch. 7.9
 url: https://en.wikipedia.org/wiki/Hodge_star_operator
 links:
+  - Wikipedia: Hodge star operator | https://en.wikipedia.org/wiki/Hodge_star_operator | wikipedia
+  - Wikipedia: Differential form | https://en.wikipedia.org/wiki/Differential_form | wikipedia
+  - Wikipedia: Exterior algebra | https://en.wikipedia.org/wiki/Exterior_algebra | wikipedia
+  - Wikipedia: Laplace-Beltrami operator | https://en.wikipedia.org/wiki/Laplace%E2%80%93Beltrami_operator | wikipedia
+  - nLab: Hodge star operator | https://ncatlab.org/nlab/show/Hodge+star+operator | nlab
+  - nLab: Codifferential | https://ncatlab.org/nlab/show/codifferential | nlab
+  - Mathlib: ExteriorAlgebra | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/ExteriorAlgebra/Basic.html | mathlib
+  - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+  - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
 ---
 # The Hodge Star Operator
 
-The Hodge star operator ⋆ on an oriented n-dimensional inner product space
-maps k-forms to (n-k)-forms: ⋆ : Λᵏ(V*) → Λⁿ⁻ᵏ(V*).
+The Hodge star operator * on an oriented n-dimensional inner product space
+maps k-forms to (n-k)-forms: * : Lambda^k(V*) -> Lambda^{n-k}(V*).
 
-It is defined by the relation α ∧ ⋆β = ⟨α, β⟩ vol for all k-forms α, β,
-where vol is the volume form and ⟨·,·⟩ is the induced inner product on forms.
+It is defined by the relation alpha wedge *beta = <alpha, beta> vol for all k-forms alpha, beta,
+where vol is the volume form and <.,.> is the induced inner product on forms.
+
+## Connection to Yang-Mills
+
+The Hodge star is indispensable for the Yang-Mills action: S[A] = (1/2) int Tr(F wedge *F).
+The dynamical Yang-Mills equation is D_A *F = 0, which requires the Hodge star to
+formulate. In 4 dimensions, the Hodge star maps 2-forms to 2-forms (* : Lambda^2 -> Lambda^2),
+and its eigenspaces give the self-dual (*F = F) and anti-self-dual (*F = -F) decomposition.
+Self-dual and anti-self-dual connections (instantons and anti-instantons) are absolute
+minima of the Yang-Mills action in each topological sector.
 
 ## Main definitions
 
-* `PhysProof.hodgeStar` — the Hodge star operator on exterior powers
-* `PhysProof.hodgeStar_hodgeStar` — ⋆⋆ = (-1)^{k(n-k)} on k-forms
-* `PhysProof.codifferential` — δ = (-1)^k ⋆ d ⋆, the formal adjoint of d
+* `PhysProof.hodgeStar` -- the Hodge star operator on exterior powers
+* `PhysProof.hodgeStar_hodgeStar` -- **omega = (-1)^{k(n-k)} omega on k-forms
+* `PhysProof.codifferential` -- delta = (-1)^k * d *, the formal adjoint of d
 
 ## Physics context
 
-The Yang-Mills action is S[A] = (1/4g²) ∫ Tr(F ∧ ⋆F) where F is the
-curvature 2-form. The Yang-Mills equation is d_A ⋆F = 0. In 4 dimensions,
-⋆ maps 2-forms to 2-forms (self-duality), which is central to instantons.
+The Yang-Mills action is S[A] = (1/4g^2) int Tr(F wedge *F) where F is the
+curvature 2-form. The Yang-Mills equation is d_A *F = 0. In 4 dimensions,
+* maps 2-forms to 2-forms (self-duality), which is central to instantons.
 
 ## References
 
-* Nakahara, *Geometry, Topology and Physics*, Ch. 7.9
-* Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Ch. 4
+* [Nakahara, *Geometry, Topology and Physics*, Ch. 7.9](https://doi.org/10.1201/9781315275826)
+* [Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Ch. 4](https://doi.org/10.1007/978-1-4757-1799-0)
+* [Griffiths & Harris, *Principles of Algebraic Geometry*, Ch. 0.7](https://doi.org/10.1002/9781118032527)
 -/
 
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
@@ -59,10 +78,10 @@ def hodgeStar (n : ℕ) (V : Type*) [NormedAddCommGroup V] [InnerProductSpace �
   sorry
   -- SORRY STATUS: Hodge star as linear map on exterior algebra
   -- DIFFICULTY: Hard
-  -- STRATEGY: Use the inner product on V to define an inner product on
-  --   exterior powers, then define ⋆ω as the unique form satisfying
-  --   α ∧ ⋆ω = ⟨α, ω⟩ vol via Riesz representation.
-  -- REFERENCE: Warner, Ch. 4, Thm 4.2
+  -- STRATEGY: Use the inner product on V to induce an inner product on Lambda^k(V),
+  --   then define *omega as the unique form satisfying alpha wedge *omega = <alpha, omega> vol
+  --   via Riesz representation on each graded component.
+  -- REFERENCE: Warner, Foundations of Differentiable Manifolds, Ch. 4, Thm 4.2 (https://doi.org/10.1007/978-1-4757-1799-0)
 
 /-- The Hodge star is an involution up to sign:
     ⋆⋆ω = (-1)^{k(n-k)} ω for ω ∈ Λᵏ(V*). -/
@@ -73,10 +92,10 @@ theorem hodgeStar_hodgeStar (n : ℕ) (V : Type*) [NormedAddCommGroup V]
     hodgeStar n V hdim vol (hodgeStar n V hdim vol ω) =
       (-1 : ℝ) ^ (k * (n - k)) • ω := by
   sorry
-  -- SORRY STATUS: ⋆² = (-1)^{k(n-k)}
+  -- SORRY STATUS: Involution property **omega = (-1)^{k(n-k)} omega
   -- DIFFICULTY: Medium
-  -- STRATEGY: Direct computation using the defining property of ⋆.
-  -- REFERENCE: Nakahara, Eq. (7.171)
+  -- STRATEGY: Direct computation using the defining property alpha wedge *beta = <alpha, beta> vol applied twice
+  -- REFERENCE: Nakahara, Geometry, Topology and Physics, Eq. (7.171) (https://doi.org/10.1201/9781315275826)
 
 /-- In 4 dimensions with Euclidean signature, ⋆² = 1 on 2-forms.
     This is the self-duality condition central to instantons.
@@ -89,9 +108,10 @@ theorem hodgeStar_squared_2forms_4d (V : Type*) [NormedAddCommGroup V]
     (ω : ExteriorAlgebra ℝ V) :
     hodgeStar 4 V hdim vol (hodgeStar 4 V hdim vol ω) = ω := by
   sorry
-  -- SORRY STATUS: ⋆² = 1 on 2-forms in 4D
-  -- DIFFICULTY: Easy (special case of hodgeStar_hodgeStar)
-  -- STRATEGY: k=2, n=4, so (-1)^{2·2} = 1.
+  -- SORRY STATUS: **omega = omega on 2-forms in 4D (central to instanton theory)
+  -- DIFFICULTY: Easy
+  -- STRATEGY: Special case of hodgeStar_hodgeStar with k=2, n=4: (-1)^{2*2} = (-1)^4 = 1
+  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 1 (https://doi.org/10.1093/oso/9780198535539.001.0001)
 
 /-- The codifferential δ = (-1)^{nk+n+1} ⋆ d ⋆ is the formal adjoint
     of the exterior derivative with respect to the L² inner product. -/
@@ -102,8 +122,9 @@ def codifferential (n : ℕ) (V : Type*) [NormedAddCommGroup V]
     (d : ExteriorAlgebra ℝ V →ₗ[ℝ] ExteriorAlgebra ℝ V) :
     ExteriorAlgebra ℝ V →ₗ[ℝ] ExteriorAlgebra ℝ V := by
   sorry
-  -- SORRY STATUS: Codifferential
+  -- SORRY STATUS: Codifferential delta = (-1)^{nk+n+1} * d *, formal adjoint of d
   -- DIFFICULTY: Medium
-  -- STRATEGY: δ = (-1)^{nk+n+1} ⋆ d ⋆, direct composition.
+  -- STRATEGY: Define delta = (-1)^{nk+n+1} * d * as composition of three linear maps; sign ensures <d alpha, beta> = <alpha, delta beta>
+  -- REFERENCE: Warner, Foundations of Differentiable Manifolds, Ch. 6 (https://doi.org/10.1007/978-1-4757-1799-0)
 
 end PhysProof

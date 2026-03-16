@@ -7,41 +7,71 @@ blocks:
 blockedBy: band_gap, gap_undecidability
 desc: QCD mass gap -> hadrons -> crystals -> band gap -> transistors -> this proof
 relevance: Philosophical capstone: traces the chain from Yang-Mills to the computer verifying it, with HasMassGap at both ends
-diffRationale: 2 sorrys (atoms_form_crystals, spectral_gap_hierarchy). confinement_implies_stable_hadrons and hierarchy_meets_undecidability have no sorry!
+diffRationale: 2 open sorrys (atoms_form_crystals, spectral_gap_hierarchy -- both easy). confinement_implies_stable_hadrons and hierarchy_meets_undecidability are sorry-free!
 ref: Original synthesis connecting QCD confinement to solid-state band gaps
-url: https://en.wikipedia.org/wiki/Spectral_gap
+url: https://en.wikipedia.org/wiki/Spectral_gap_(physics)
 links:
-  - Computability.Halting | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html | mathlib
-  - Spectral gap undecidability (Cubitt et al.) | https://doi.org/10.1038/nature16059 | paper
-  - QCD confinement (Wikipedia) | https://en.wikipedia.org/wiki/Color_confinement | wiki
+  - Spectral gap (physics) | https://en.wikipedia.org/wiki/Spectral_gap_(physics) | wiki
+  - Color confinement | https://en.wikipedia.org/wiki/Color_confinement | wiki
+  - Undecidable problem | https://en.wikipedia.org/wiki/Undecidable_problem | wiki
+  - Cubitt-Perez-Garcia-Wolf (Nature 2015) | https://doi.org/10.1038/nature16059 | paper
+  - Band gap | https://en.wikipedia.org/wiki/Band_gap | wiki
+  - Semiconductor | https://en.wikipedia.org/wiki/Semiconductor | wiki
+  - Clay: Yang-Mills Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
+  - Mathlib: Computability.Halting | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html | mathlib
+  - Mass gap | https://en.wikipedia.org/wiki/Mass_gap | wiki
 ---
 # The Spectral Gap Hierarchy
 
 This file traces the philosophical hierarchy that connects the
-Yang-Mills mass gap to the computer verifying it:
+[Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+to the computer verifying it:
 
-  QCD mass gap -> stable hadrons -> atoms -> crystals
-    -> band gap -> transistors -> computation -> this proof
+  QCD [mass gap](https://en.wikipedia.org/wiki/Mass_gap) -> stable hadrons ->
+  atoms -> crystals -> [band gap](https://en.wikipedia.org/wiki/Band_gap) ->
+  [transistors](https://en.wikipedia.org/wiki/Semiconductor) -> computation ->
+  this proof
 
 Both the QCD mass gap and the semiconductor band gap are instances
-of `HasMassGap`. The spectral gap is the unifying concept, and its
-undecidability (Cubitt-Perez-Garcia-Wolf) closes the loop.
+of `HasMassGap`. The [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))
+is the unifying concept, and its
+[undecidability](https://en.wikipedia.org/wiki/Undecidable_problem)
+([Cubitt-Perez-Garcia-Wolf](https://doi.org/10.1038/nature16059)) closes the loop.
 
 ## Main results
 
-* `confinement_implies_stable_hadrons` -- mass gap implies stable bound states
-* `spectral_gap_hierarchy` -- the full chain from QCD to band gap
-* `hierarchy_meets_undecidability` -- the irony: the hierarchy exists,
-  but the question "does a gap exist?" is undecidable in general
+* `PhysProof.confinement_implies_stable_hadrons` -- mass gap implies stable bound states (no sorry)
+* `PhysProof.atoms_form_crystals` -- hadrons -> nuclei -> atoms -> crystals (sorry'd)
+* `PhysProof.spectral_gap_hierarchy` -- the full chain from QCD to band gap
+* `PhysProof.hierarchy_meets_undecidability` -- the hierarchy exists AND the general problem is undecidable (no sorry!)
 
 ## The nested self-reference
 
 This file is verified by a computer that runs on transistors.
-Transistors work because of a band gap (= spectral gap).
+Transistors work because of a [band gap](https://en.wikipedia.org/wiki/Band_gap)
+(= [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))).
 This file proves properties about spectral gaps.
-Whether an arbitrary spectral gap exists is undecidable.
+Whether an arbitrary spectral gap exists is
+[undecidable](https://doi.org/10.1038/nature16059).
 Yet this specific spectral gap (silicon's band gap) demonstrably exists
 -- the computer running this proof is evidence.
+
+## Connection to Yang-Mills
+
+This is where the entire PhysProof architecture reveals its self-referential
+structure. The [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+creates the stable matter that builds the computers that verify
+`HasMassGap`. [QCD confinement](https://en.wikipedia.org/wiki/Color_confinement)
+(mass gap ~200 MeV) produces hadrons; hadrons form nuclei; nuclei form
+atoms; atoms form crystals; crystal band gaps (~1 eV) enable semiconductors;
+semiconductors enable transistors; transistors enable Lean 4; Lean 4
+verifies `HasMassGap`. Both ends are the same predicate.
+
+## References
+
+* [Cubitt, Perez-Garcia & Wolf (2015), "Undecidability of the spectral gap"](https://doi.org/10.1038/nature16059)
+* [Jaffe & Witten, Clay Millennium Problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+* [Ashcroft & Mermin, *Solid State Physics*](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
 -/
 
 import PhysProof.Physics.CondensedMatter.BandGap
@@ -83,6 +113,7 @@ theorem atoms_form_crystals
   --   The rigorous version would show that the nuclear binding energy
   --   (which exists because of QCD confinement) allows bound states
   --   that form the periodic structures of crystals.
+  -- REFERENCE: [Ashcroft & Mermin, Solid State Physics, Ch. 1](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
 
 /-- **The spectral gap hierarchy.**
 
@@ -114,8 +145,9 @@ theorem spectral_gap_hierarchy
     HasMassGap Ham_crystal hsa_crystal E_crystal Δ_band :=
   sorry
   -- SORRY STATUS: Spectral gap hierarchy (connecting the dots)
-  -- DIFFICULTY: Easy (given the hypotheses, this is trivial)
+  -- DIFFICULTY: Easy (given the hypotheses, this is trivial -- just And.intro)
   -- STRATEGY: Both hypotheses ARE HasMassGap. HasBandGap = HasMassGap by definition.
+  -- REFERENCE: [Jaffe & Witten, Clay Millennium Problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
 
 /-- **The hierarchy meets undecidability.**
 

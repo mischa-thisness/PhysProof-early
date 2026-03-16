@@ -7,11 +7,19 @@ blocks: lattice_gap
 blockedBy: spectral_measure
 desc: Spectral gap <-> exponential correlation decay (Hastings-Koma / Nachtergaele-Sims)
 relevance: Unifies lattice gauge theory (confinement) with condensed matter (insulation) via shared spectral infrastructure
-diffRationale: 4 sorrys (IsGroundState, exponential clustering, converse, dichotomy). The clustering theorem is ~500 lines in full generality.
+diffRationale: 2 sorrys (spectral_gap_implies_exponential_decay, exponential_decay_implies_spectral_gap). The dichotomy is proved directly. The clustering theorem is ~500 lines in full generality.
 ref: Nachtergaele & Sims, Commun. Math. Phys. 265 (2006)
 url: https://en.wikipedia.org/wiki/Spectral_gap
 links:
-  - PhysProof/Analysis/SpectralGap/CorrelationDecay.lean | # | lean
+  - Spectral gap (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_gap | wiki
+  - Exponential decay (Wikipedia) | https://en.wikipedia.org/wiki/Exponential_decay | wiki
+  - Lieb-Robinson bounds (Wikipedia) | https://en.wikipedia.org/wiki/Lieb%E2%80%93Robinson_bounds | wiki
+  - Nachtergaele & Sims (2006) | https://arxiv.org/abs/math-ph/0506030 | paper
+  - Hastings & Koma (2006) | https://arxiv.org/abs/math-ph/0507008 | paper
+  - Hastings, LSM in higher dimensions (2004) | https://arxiv.org/abs/cond-mat/0305505 | paper
+  - Mathlib: SpectralMeasure | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+  - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | book
+  - Reed & Simon Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | book
 ---
 # Spectral Gap and Correlation Decay
 
@@ -48,13 +56,22 @@ matrix in lattice gauge theory plays the same role as the tight-binding
 Hamiltonian in solid-state physics. This file provides the shared
 infrastructure.
 
+## Connection to Yang-Mills
+
+The mass gap in Yang-Mills theory is precisely a spectral gap of the
+Hamiltonian. This file's main theorem shows that a mass gap implies
+exponential decay of correlations between spatially separated observables.
+In lattice gauge theory (the constructive approach to Yang-Mills), the
+spectral gap of the transfer matrix equals the mass gap, and exponential
+clustering corresponds to confinement (the Wilson area law).
+
 ## References
 
-* Hastings, *Lieb-Schultz-Mattis in higher dimensions*, PRB 69 (2004)
-* Hastings & Koma, *Spectral gap and exponential decay of correlations*,
-  Commun. Math. Phys. 265 (2006)
-* Nachtergaele & Sims, *Lieb-Robinson bounds and the exponential
-  clustering theorem*, Commun. Math. Phys. 265 (2006)
+* [Hastings, *Lieb-Schultz-Mattis in higher dimensions*, PRB 69 (2004)](https://arxiv.org/abs/cond-mat/0305505)
+* [Hastings & Koma, *Spectral gap and exponential decay of correlations*,
+  Commun. Math. Phys. 265 (2006)](https://arxiv.org/abs/math-ph/0507008)
+* [Nachtergaele & Sims, *Lieb-Robinson bounds and the exponential
+  clustering theorem*, Commun. Math. Phys. 265 (2006)](https://arxiv.org/abs/math-ph/0506030)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
@@ -134,6 +151,7 @@ theorem spectral_gap_implies_exponential_decay
   --   For lattice systems, this is the Hastings-Koma / Nachtergaele-Sims
   --   bound using Lieb-Robinson bounds.
   -- REFERENCE: Nachtergaele & Sims, Commun. Math. Phys. 265 (2006)
+  --   https://arxiv.org/abs/math-ph/0506030
   -- DEPENDENCIES: SpectralTheorem.lean, SpectralMeasure.lean
 
 /-- **Exponential decay implies spectral gap** (converse direction).
@@ -164,6 +182,7 @@ theorem exponential_decay_implies_spectral_gap
   --   These low-energy states create long-range correlations
   --   (power-law, not exponential), contradicting hdecay.
   -- REFERENCE: Hastings & Koma, Commun. Math. Phys. 265 (2006)
+  --   https://arxiv.org/abs/math-ph/0507008
 
 /-- **Spectral gap dichotomy for lattice systems.**
 

@@ -11,31 +11,58 @@ diffRationale: Medium. Defining the inductive types and step relation is straigh
 ref: Mueller (1993), BF specification; Wheeler (1990), "Information, Physics, Quantum"
 url: https://en.wikipedia.org/wiki/Brainfuck
 links:
+  - Brainfuck | https://en.wikipedia.org/wiki/Brainfuck | wiki
+  - Turing completeness | https://en.wikipedia.org/wiki/Turing_completeness | wiki
+  - Esoteric programming language | https://en.wikipedia.org/wiki/Esoteric_programming_language | wiki
+  - Register machine | https://en.wikipedia.org/wiki/Register_machine | wiki
   - Wheeler: It from Bit (1990) | https://philpapers.org/rec/WHEIFB | paper
+  - Operational semantics | https://en.wikipedia.org/wiki/Operational_semantics | wiki
+  - Mathlib: Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
+  - Digital physics | https://en.wikipedia.org/wiki/Digital_physics | wiki
 ---
 # Brainfuck: Syntax, Semantics, and Parser
 
-This file defines the Brainfuck programming language in Lean 4:
+This file defines the [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck)
+programming language in Lean 4:
 - The instruction set as an inductive type
 - Machine state (infinite tape, pointer, I/O buffers)
-- Small-step operational semantics (`BFStep` relation)
+- Small-step [operational semantics](https://en.wikipedia.org/wiki/Operational_semantics) (`BFStep` relation)
 - Reflexive-transitive closure (`BFMultiStep`)
 - Determinism of the step relation (`bfStep_deterministic`)
 - A total recursive-descent parser (`bfParse`)
 - Pretty-printer (`instrListToString`)
 - Roundtrip theorem (`parse_instrListToString`)
 
+## Main definitions
+
+* `PhysProof.BFInstruction` -- the 8 BF commands as an inductive type
+* `PhysProof.BFState` -- machine state (infinite tape, pointer, I/O)
+* `PhysProof.BFStep` -- small-step operational semantics relation
+* `PhysProof.BFMultiStep` -- reflexive-transitive closure of `BFStep`
+* `PhysProof.bfParse` -- total recursive-descent parser with well-founded recursion
+
 ## "It from Bit" context
 
-Wheeler (1990) proposed that every physical quantity derives its meaning from
-binary yes/no observations — "it from bit." Brainfuck, a Turing-complete
+[Wheeler (1990)](https://philpapers.org/rec/WHEIFB) proposed that every
+physical quantity derives its meaning from binary yes/no observations --
+"[it from bit](https://en.wikipedia.org/wiki/It_from_bit)." Brainfuck, a
+[Turing-complete](https://en.wikipedia.org/wiki/Turing_completeness)
 language operating on a tape of bytes, is the minimal computational substrate
 we use to ground the connection between computation, information, and physics.
 
+## Connection to Yang-Mills
+
+The [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+problem asks whether a spectral gap exists. This file provides the
+computational substrate: if such a gap exists, a BF program can detect it
+(see `ItFromBit.lean`). The chain runs: BF syntax -> interpreter ->
+gap detector -> correctness -> It from Bit -> bridge to `HasMassGap`.
+
 ## References
 
-* Müller, U. (1993), Brainfuck language specification
-* Wheeler, J. A. (1990), "Information, Physics, Quantum: The Search for Links"
+* [Mueller, U. (1993), Brainfuck language specification](https://en.wikipedia.org/wiki/Brainfuck)
+* [Wheeler, J. A. (1990), "Information, Physics, Quantum: The Search for Links"](https://philpapers.org/rec/WHEIFB)
+* [Boehm, C. (1964), "On a family of Turing machines"](https://en.wikipedia.org/wiki/Turing_completeness)
 -/
 
 set_option autoImplicit false

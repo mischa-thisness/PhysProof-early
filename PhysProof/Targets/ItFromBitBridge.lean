@@ -8,36 +8,60 @@ blockedBy: bf_it_from_bit, spectral_measure
 milestone: true
 desc: Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory)
 relevance: The forward direction: a continuous mass gap implies the BF detector finds a gap. The reverse: if BF finds gaps in all finite approximations, the continuous spectrum has a gap. This is the formal "It <-> Bit" at the level of spectral theory.
-diffRationale: Hard. The forward direction discretizes continuous spectral gaps. The reverse requires a limiting argument: finite point-mass approximations of spectral measures.
+diffRationale: Hard. 2 open sorrys. The forward direction discretizes continuous spectral gaps. The reverse requires a limiting argument on spectral measures.
 ref: Reed & Simon, Methods of Modern Mathematical Physics, Vol. I
 url: https://en.wikipedia.org/wiki/Spectral_theorem
 links:
+  - Spectral theorem | https://en.wikipedia.org/wiki/Spectral_theorem | wiki
+  - Spectral gap (physics) | https://en.wikipedia.org/wiki/Spectral_gap_(physics) | wiki
+  - It from bit | https://en.wikipedia.org/wiki/It_from_bit | wiki
+  - Mass gap | https://en.wikipedia.org/wiki/Mass_gap | wiki
+  - Clay: Yang-Mills Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
+  - Projection-valued measure | https://en.wikipedia.org/wiki/Projection-valued_measure | wiki
+  - Mathlib: Spectrum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html | mathlib
 ---
-# It from Bit Bridge: Discrete ↔ Continuous Mass Gap
+# It from Bit Bridge: Discrete <-> Continuous Mass Gap
 
 This file bridges the discrete `FiniteSpectrumHasGap` predicate from the
-"It from Bit" module to the continuous `HasMassGap` definition from the
-spectral measure module.
+"[It from Bit](https://en.wikipedia.org/wiki/It_from_bit)" module to the
+continuous `HasMassGap` definition from the
+[spectral measure](https://en.wikipedia.org/wiki/Projection-valued_measure)
+module.
 
 The key insight: a finite integer spectrum can be embedded into the
-spectrum σ(T) of a self-adjoint operator T (viewed as a subset of ℂ
-via the inclusion ℕ → ℤ → ℂ). When such an embedding exists, a
-continuous mass gap implies a discrete gap, and conversely, uniform
-discrete gaps imply a continuous gap.
+[spectrum](https://en.wikipedia.org/wiki/Spectrum_(functional_analysis))
+sigma(T) of a self-adjoint operator T (viewed as a subset of C via the
+inclusion N -> Z -> C). When such an embedding exists, a continuous
+[mass gap](https://en.wikipedia.org/wiki/Mass_gap) implies a discrete
+gap, and conversely, uniform discrete gaps imply a continuous gap.
 
 ## Main definitions
 
-* `FiniteSpectrumEmbedsInSpectrum` — a finite spectrum embeds in σ(T)
+* `PhysProof.FiniteSpectrumEmbedsInSpectrum` -- a finite spectrum embeds in sigma(T)
 
 ## Main results
 
-* `it_from_bit_bridge` — continuous gap ⟹ discrete gap (forward)
-* `bit_implies_it` — uniform discrete gaps ⟹ continuous gap (reverse)
+* `PhysProof.it_from_bit_bridge` -- continuous gap implies discrete gap (forward)
+* `PhysProof.bit_implies_it` -- uniform discrete gaps imply continuous gap (reverse)
+
+## Connection to Yang-Mills
+
+This is the critical link between the computational "It from Bit" module
+and the analytical [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+problem. If the Yang-Mills Hamiltonian has `HasMassGap`, then any finite
+integer approximation of its spectrum satisfies `FiniteSpectrumHasGap`,
+which (by `it_from_bit`) means the BF gap detector outputs 1.
+
+The reverse direction is equally powerful: if a BF program finds a gap in
+*every* finite approximation, the continuous operator must have a mass gap.
+This is Wheeler's thesis made rigorous at the level of
+[spectral theory](https://en.wikipedia.org/wiki/Spectral_theorem).
 
 ## References
 
-* Wheeler, J. A. (1990), "Information, Physics, Quantum"
-* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I
+* [Wheeler, J. A. (1990), "Information, Physics, Quantum"](https://philpapers.org/rec/WHEIFB)
+* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+* [Jaffe & Witten, Clay Millennium Problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
 -/
 
 import PhysProof.Foundations.ItFromBit.ItFromBit

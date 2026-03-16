@@ -7,11 +7,19 @@ blocks: os_axioms
 blockedBy: gaussian
 desc: Euclidean time reflection symmetry ensuring unitarity of the reconstructed theory
 relevance: Reflection positivity is the key OS axiom enabling reconstruction of a unitary Minkowski QFT from Euclidean correlators. For Yang-Mills, the constructive approach works in Euclidean space and needs reflection positivity to recover a physical Hilbert space.
-diffRationale: No proof assistant has formalized reflection positivity. It requires Gaussian measures on function spaces, a time-reflection operator, and a GNS-like Hilbert space construction.
+diffRationale: 2 sorrys (OSHilbertSpace, OSHamiltonian). No proof assistant has formalized reflection positivity. It requires Gaussian measures on function spaces, a time-reflection operator, and a GNS-like Hilbert space construction.
 ref: Osterwalder & Schrader (1973)
 url: https://en.wikipedia.org/wiki/Schwinger_function
 links:
-  - Neeb & Olafsson: Reflection Positivity (arXiv:1802.09037) | https://arxiv.org/abs/1802.09037 | paper
+  - Schwinger function / OS axioms (Wikipedia) | https://en.wikipedia.org/wiki/Schwinger_function#Osterwalder%E2%80%93Schrader_axioms | wiki
+  - Reflection positivity (nLab) | https://ncatlab.org/nlab/show/reflection+positivity | nlab
+  - Neeb & Olafsson: Reflection Positivity (arXiv) | https://arxiv.org/abs/1802.09037 | paper
+  - Osterwalder & Schrader (1973) | https://doi.org/10.1007/BF01645738 | paper
+  - Osterwalder & Schrader (1975) | https://doi.org/10.1007/BF01608978 | paper
+  - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | book
+  - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+  - GNS construction (Wikipedia) | https://en.wikipedia.org/wiki/Gelfand%E2%80%93Naimark%E2%80%93Segal_construction | wiki
+  - Euclidean field theory (Wikipedia) | https://en.wikipedia.org/wiki/Schwinger_function | wiki
 ---
 # Reflection Positivity
 
@@ -21,26 +29,38 @@ Hilbert space with a self-adjoint Hamiltonian.
 
 ## Main definitions
 
-* `PhysProof.ReflPos.euclideanTimeReflection` — the reflection θ : (τ, x) ↦ (-τ, x)
-* `PhysProof.ReflPos.ReflectionPositive` — the OS positivity condition
-* `PhysProof.ReflPos.OSHilbertSpace` — Hilbert space from reflection positivity
+* `PhysProof.ReflPos.euclideanTimeReflection` -- the reflection theta : (tau, x) -> (-tau, x)
+* `PhysProof.ReflPos.ReflectionPositive` -- the OS positivity condition
+* `PhysProof.ReflPos.OSHilbertSpace` -- Hilbert space from reflection positivity
+* `PhysProof.ReflPos.OSHamiltonian` -- Hamiltonian as generator of Euclidean time translations
+
+## Connection to Yang-Mills
+
+The constructive approach to Yang-Mills (Glimm-Jaffe program) works entirely
+in Euclidean space: one constructs a measure on field configurations satisfying
+the Osterwalder-Schrader axioms, of which reflection positivity (OS2) is the
+most important. The OS reconstruction theorem then yields a Wightman QFT with
+a physical Hilbert space and a positive Hamiltonian. The mass gap appears as
+exponential decay of Euclidean correlations in the time direction.
 
 ## Physics context
 
-Given Euclidean correlation functions (Schwinger functions) S_n(x₁,...,xₙ),
-reflection positivity states: for test functions f₁,...,fₙ supported in
-the positive-time half-space {τ > 0},
+Given Euclidean correlation functions (Schwinger functions) S_n(x_1,...,x_n),
+reflection positivity states: for test functions f_1,...,f_n supported in
+the positive-time half-space {tau > 0},
 
-  Σᵢⱼ c̄ᵢcⱼ S₂(θfᵢ, fⱼ) ≥ 0
+  sum_{i,j} conj(c_i) c_j S_2(theta f_i, f_j) >= 0
 
 This positivity allows constructing a physical Hilbert space via
 GNS-like quotient construction, and the Hamiltonian is the generator
-of τ-translations on this space.
+of tau-translations on this space.
 
 ## References
 
-* Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), 42 (1975)
-* Glimm & Jaffe, *Quantum Physics*, Ch. 6
+* [Osterwalder & Schrader, Commun. Math. Phys. 31 (1973)](https://doi.org/10.1007/BF01645738)
+* [Osterwalder & Schrader, Commun. Math. Phys. 42 (1975)](https://doi.org/10.1007/BF01608978)
+* [Glimm & Jaffe, *Quantum Physics*, Ch. 6](https://doi.org/10.1007/978-1-4612-4728-9)
+* [Neeb & Olafsson, *Reflection Positivity*, arXiv:1802.09037](https://arxiv.org/abs/1802.09037)
 -/
 
 import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
@@ -106,6 +126,7 @@ def OSHilbertSpace (rp : ReflectionPositive) : Type := by
   --   2. Quotient by null space N = {f | B(f,f) = 0}
   --   3. Complete the quotient to get a Hilbert space
   -- REFERENCE: Osterwalder & Schrader (1975), Thm 2.1
+  --   https://doi.org/10.1007/BF01608978
 
 /-- The Hamiltonian on the OS Hilbert space is the generator of
     Euclidean time translations.
@@ -122,6 +143,7 @@ def OSHamiltonian (rp : ReflectionPositive) :
   --   show it extends to a self-adjoint contraction semigroup,
   --   define H = -log(U(1)).
   -- REFERENCE: Glimm & Jaffe, Ch. 6.1
+  --   https://doi.org/10.1007/978-1-4612-4728-9
 
 end ReflPos
 

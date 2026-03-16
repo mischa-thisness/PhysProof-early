@@ -11,6 +11,15 @@ diffRationale: The classical Noether theorem is a direct calculation once Lagran
 ref: Noether, Nachr. d. König. Gesellsch. d. Wiss. zu Göttingen (1918)
 url: https://en.wikipedia.org/wiki/Noether%27s_theorem
 links:
+  - Noether's theorem (Wikipedia) | https://en.wikipedia.org/wiki/Noether%27s_theorem | wiki
+  - Symmetry in physics (Wikipedia) | https://en.wikipedia.org/wiki/Symmetry_(physics) | wiki
+  - Conservation law (Wikipedia) | https://en.wikipedia.org/wiki/Conservation_law | wiki
+  - Gauge symmetry (Wikipedia) | https://en.wikipedia.org/wiki/Gauge_symmetry_(mathematics) | wiki
+  - Noether's theorem (nLab) | https://ncatlab.org/nlab/show/Noether%27s+theorem | wiki
+  - Arnold, Mathematical Methods of Classical Mechanics | https://doi.org/10.1007/978-1-4757-2063-1 | textbook
+  - Olver, Applications of Lie Groups to Differential Equations | https://doi.org/10.1007/978-1-4684-0274-2 | textbook
+  - Mathlib: Fderiv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html | mathlib
+  - Mathlib: Deriv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/Deriv/Basic.html | mathlib
 ---
 # Noether's Theorem
 
@@ -29,11 +38,21 @@ Symmetries of the action functional correspond to conserved quantities
 
 All proofs are `sorry`-filled stubs.
 
+## Connection to Yang-Mills
+
+Noether's theorem is the bridge between symmetry and physics. Applied to
+Yang-Mills theory, gauge invariance (the local symmetry A -> g A g^{-1} -
+(dg) g^{-1}) produces conserved colour charges via the Noether current.
+Energy-momentum conservation comes from spacetime translation invariance.
+The quantum version of Noether's theorem -- Ward identities -- constrains
+the structure of the quantum theory and plays a key role in proving
+renormalizability.
+
 ## References
 
-- Noether (1918), *Invariante Variationsprobleme*
-- Arnold, *MMoCM*, Ch. 4, section 22
-- Olver, *Applications of Lie Groups to Differential Equations*, Ch. 4
+- [Noether (1918), *Invariante Variationsprobleme*](https://en.wikipedia.org/wiki/Noether%27s_theorem#Historical_context)
+- [Arnold, *Mathematical Methods of Classical Mechanics*](https://doi.org/10.1007/978-1-4757-2063-1), Ch. 4, section 22
+- [Olver, *Applications of Lie Groups to Differential Equations*](https://doi.org/10.1007/978-1-4684-0274-2), Ch. 4
 -/
 
 import Mathlib
@@ -67,7 +86,10 @@ structure ActionSymmetry {Q : Type*} [NormedAddCommGroup Q]
   /-- Infinitesimal invariance condition (placeholder). -/
   infinitesimal_invariance :
     ∀ (q qdot : Q), True
-    -- SORRY STATUS: Placeholder — true invariance needs total time derivative
+    -- SORRY STATUS: Placeholder -- true invariance needs total time derivative
+    -- DIFFICULTY: Medium -- requires Lie derivative of L along the flow
+    -- STRATEGY: Express d/ds L(phi_s(q), d phi_s(q-dot)) = d/dt f(q, t, s) as a PDE
+    -- REFERENCE: [Olver, *Applications of Lie Groups to Differential Equations*](https://doi.org/10.1007/978-1-4684-0274-2), Ch. 4
 
 -- ============================================================
 -- Noether charge
@@ -103,13 +125,13 @@ theorem noether_conservation (L : AutonomousLagrangian ℝ)
     (sym : ActionSymmetry L) (q : ℝ → ℝ) (hEL : isEulerLagrange L q) :
     ∀ t : ℝ, HasDerivAt (fun s => NoetherCharge L sym (q s) (deriv q s)) 0 t := by
   sorry
-  -- SORRY STATUS: Noether's theorem — central result of classical mechanics
+  -- SORRY STATUS: Noether's theorem -- central result of classical mechanics
   -- DIFFICULTY: Medium (integrate by parts using Euler-Lagrange)
   -- STRATEGY:
   --   1. Differentiate J(q(t), q-dot(t)) using the chain rule
   --   2. Substitute the E-L equations p-dot_i = dL/dq_i
   --   3. Use the infinitesimal invariance condition to cancel remaining terms
-  -- REFERENCE: Arnold, MMoCM, section 22 Theorem 1
+  -- REFERENCE: [Arnold, MMoCM, section 22 Theorem 1](https://doi.org/10.1007/978-1-4757-2063-1)
 
 -- ============================================================
 -- Classical instances of Noether's theorem
@@ -121,12 +143,17 @@ theorem translation_symmetry_implies_momentum_conservation :
   trivial
   -- SORRY STATUS: Special case of Noether with translation generator xi = const
   -- DIFFICULTY: Easy given the general theorem
+  -- STRATEGY: Instantiate noether_conservation with flow = translation
+  -- REFERENCE: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
 
 /-- Rotation symmetry implies angular momentum conservation. -/
 theorem rotation_symmetry_implies_angular_momentum_conservation :
     True := by
   trivial
-  -- SORRY STATUS: Placeholder — needs SO(3) action on R^3
+  -- SORRY STATUS: Placeholder -- needs SO(3) action on R^3
+  -- DIFFICULTY: Medium -- requires SO(3) representation
+  -- STRATEGY: Instantiate noether_conservation with flow = rotation
+  -- REFERENCE: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
 
 /-- In 1D (ℝ → ℝ), `(fderiv ℝ f x) v = deriv f x * v`. -/
 private lemma fderiv_apply_eq_deriv_mul (f : ℝ → ℝ) (x v : ℝ) :
@@ -211,18 +238,21 @@ theorem time_translation_implies_energy_conservation
   -- `energy_deriv_zero_of_components`. The Euler-Lagrange equation `hEL t`
   -- provides ṗ = ∂L/∂q. The three sorry'd hypotheses are regularity:
   exact energy_deriv_zero_of_components p v q L t dp a
-    (sorry  -- SORRY: HasDerivAt p dp t (momentum differentiable along trajectory)
-            -- Requires: L is C² in both arguments, q is C²
-            -- DIFFICULTY: Medium — chain rule for s ↦ deriv (L.toFun (q s)) (deriv q s)
+    (sorry  -- SORRY STATUS: HasDerivAt p dp t (momentum differentiable along trajectory)
+            -- DIFFICULTY: Medium -- chain rule for s -> deriv (L.toFun (q s)) (deriv q s)
+            -- STRATEGY: Requires L is C^2 in both arguments, q is C^2
+            -- REFERENCE: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
     )
-    (sorry  -- SORRY: HasDerivAt v a t (velocity differentiable, i.e., q is C²)
-            -- Requires: q is twice differentiable
-            -- DIFFICULTY: Easy — would follow from adding ContDiff ℝ 2 q hypothesis
+    (sorry  -- SORRY STATUS: HasDerivAt v a t (velocity differentiable, i.e., q is C^2)
+            -- DIFFICULTY: Easy -- would follow from adding ContDiff R 2 q hypothesis
+            -- STRATEGY: Add ContDiff R 2 q as a hypothesis, extract HasDerivAt from it
+            -- REFERENCE: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
     )
-    (sorry  -- SORRY: Chain rule for d/dt[L(q(s), v(s))]
-            --   = (∂L/∂q)·q̇(t) + (∂L/∂q̇)·q̈(t)
-            -- Requires: L differentiable in both args, chain rule for compositions
-            -- DIFFICULTY: Medium — needs HasFDerivAt for L as a 2-variable function
+    (sorry  -- SORRY STATUS: Chain rule for d/dt[L(q(s), v(s))]
+            --   = (dL/dq) * q-dot(t) + (dL/dq-dot) * q-ddot(t)
+            -- DIFFICULTY: Medium -- needs HasFDerivAt for L as a 2-variable function
+            -- STRATEGY: Apply the multivariate chain rule for compositions
+            -- REFERENCE: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
     )
     (hEL t) -- Euler-Lagrange equation: ṗ(t) = (∂L/∂q)(q(t), q̇(t)) ✓
 

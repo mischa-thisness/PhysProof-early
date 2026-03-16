@@ -7,46 +7,78 @@ blocks: ym_mass_gap
 blockedBy:
 desc: Euclidean approach to the mass gap via Osterwalder-Schrader reconstruction
 relevance: Alternative strategy: construct the Euclidean (imaginary time) theory, verify OS axioms including reflection positivity, then reconstruct the Minkowski QFT via the OS reconstruction theorem.
-diffRationale: Hard. Requires Euclidean functional integrals, reflection positivity, and the full OS reconstruction theorem. More analytical than the lattice approach.
+diffRationale: Hard. 7 open sorrys. Requires Euclidean functional integrals, reflection positivity, and the full OS reconstruction theorem. ym_exponential_decay is the key unsolved step.
 ref: Glimm & Jaffe: Quantum Physics, Ch. 6-8
 url: https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms
 links:
+  - Osterwalder-Schrader axioms | https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms | wiki
+  - Schwinger function | https://en.wikipedia.org/wiki/Schwinger_function | wiki
+  - nLab: Osterwalder-Schrader theorem | https://ncatlab.org/nlab/show/Osterwalder-Schrader+theorem | edu
+  - Reflection positivity | https://en.wikipedia.org/wiki/Reflection_positivity | wiki
+  - Path integral formulation | https://en.wikipedia.org/wiki/Path_integral_formulation | wiki
+  - Clay: Yang-Mills Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
+  - Asymptotic freedom | https://en.wikipedia.org/wiki/Asymptotic_freedom | wiki
+  - Constructive quantum field theory | https://en.wikipedia.org/wiki/Constructive_quantum_field_theory | wiki
 ---
 # Yang-Mills Mass Gap: Euclidean (OS) Strategy
 
-The Osterwalder-Schrader (Euclidean) strategy for the Yang-Mills mass gap:
+The [Osterwalder-Schrader](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms)
+(Euclidean) strategy for the
+[Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/):
 
 1. **Construct** the Yang-Mills measure on Euclidean space R^4 as a
    probability measure on the space of gauge connections modulo gauge
    transformations.
 
-2. **Verify** the OS axioms, in particular **reflection positivity**.
+2. **Verify** the OS axioms, in particular
+   **[reflection positivity](https://en.wikipedia.org/wiki/Reflection_positivity)**.
 
-3. **Prove** the two-point Schwinger function decays exponentially:
+3. **Prove** the two-point [Schwinger function](https://en.wikipedia.org/wiki/Schwinger_function)
+   decays exponentially:
    S_2(x, y) <= C e^{-Delta|x_0-y_0|}  for some Delta > 0.
 
-4. **Reconstruct** the Wightman theory using the OS reconstruction theorem.
+4. **Reconstruct** the Wightman theory using the
+   [OS reconstruction theorem](https://ncatlab.org/nlab/show/Osterwalder-Schrader+theorem).
 
 5. **Conclude** the mass gap from the exponential decay rate.
 
-## Key objects
+## Main definitions
 
-- `YMEuclideanMeasure`    : the functional integral measure d mu_YM = e^{-S_E[A]} DA
-- `ymSchwingerFunction`   : the OS n-point functions
-- `ymReflectionPositive`  : OS2 for the YM measure
-- `ymExponentialDecay`    : exponential decay of S_2
+* `PhysProof.YMConfigSpace` -- gauge connections modulo gauge transformations
+* `PhysProof.yangMillsEuclideanAction` -- S_E[A] = (1/4g^2) integral Tr(F F) d^4x
+* `PhysProof.YMEuclideanMeasure` -- the formal path integral measure
+* `PhysProof.ymSchwingerFunction` -- Schwinger n-point functions
+* `PhysProof.ymOSTheory` -- the OS theory satisfying all OS axioms
 
-## Sorry status
+## Key theorems
 
-All are `sorry`-filled.  This file gives the full proof *structure*
-for the OS strategy.
+* `PhysProof.ym_exponential_decay` -- exponential decay of S_2 (**key unsolved step**)
+* `PhysProof.ym_wightman_from_os` -- OS reconstruction gives Wightman QFT with mass gap
+
+## Connection to Yang-Mills
+
+This is the second main attack strategy for the
+[Millennium Prize Problem](https://en.wikipedia.org/wiki/Millennium_Prize_Problems),
+complementing the lattice approach (`MassGapFromLattice.lean`). The
+Euclidean strategy works in imaginary time, where the
+[path integral](https://en.wikipedia.org/wiki/Path_integral_formulation)
+becomes a well-defined probability measure (at least formally). The
+[constructive QFT](https://en.wikipedia.org/wiki/Constructive_quantum_field_theory)
+programme of Glimm-Jaffe successfully used this strategy for lower-dimensional
+theories (phi^4 in 2D and 3D).
+
+The proof roadmap:
+  yang_mills_existence_and_mass_gap
+    <- ym_wightman_from_os
+    <- OS reconstruction + ym_exponential_decay
+    <- YMEuclideanMeasure (existence) + reflection positivity
 
 ## References
 
-- Osterwalder & Schrader (1973, 1975)
-- Glimm & Jaffe, *Quantum Physics*, Ch. 19
-- Magnen, Rivasseau & Seneor (1993), *Construction of YM_4 with an infrared cutoff*
-- Balaban (1984-1989), ultraviolet stability
+* [Osterwalder & Schrader (1973, 1975)](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms)
+* [Glimm & Jaffe, *Quantum Physics*, Ch. 19](https://en.wikipedia.org/wiki/Constructive_quantum_field_theory)
+* Magnen, Rivasseau & Seneor (1993), *Construction of YM_4 with an infrared cutoff*
+* [Balaban (1984-1989), ultraviolet stability](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
 -/
 
 import Mathlib
@@ -69,7 +101,9 @@ noncomputable def YMConfigSpace (G : Type*)
   sorry
   -- SORRY STATUS: Quotient of {smooth A : R^4 -> Lie algebra of G valued 1-forms}
   --   by the action of the gauge group Map(R^4, G)
+  -- DIFFICULTY: Hard
   -- STRATEGY: Use distributional connections (Sobolev gauge fields)
+  -- REFERENCE: [Nakahara, Geometry, Topology and Physics](https://en.wikipedia.org/wiki/Gauge_theory)
 
 /-- The Yang-Mills Euclidean action (in Euclidean signature (+,+,+,+)).
 
@@ -83,7 +117,10 @@ noncomputable def yangMillsEuclideanAction {G : Type*}
     (A : GaugeField gAlg) : ℝ :=
   sorry
   -- SORRY STATUS: integral_{R^4} sum_{mu,nu} K(F_{mu nu}, F_{mu nu}) d^4x / (4g^2)
-  -- Note: Euclidean action has + sign (no Lorentzian i factor)
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Euclidean action has + sign (no Lorentzian i factor).
+  --   Requires curvature 2-form and Killing form integration.
+  -- REFERENCE: [Glimm & Jaffe, Quantum Physics, Ch. 6](https://en.wikipedia.org/wiki/Constructive_quantum_field_theory)
 
 /-- The formal Yang-Mills measure d mu_YM = e^{-S_E[A]} DA.
 
@@ -97,10 +134,12 @@ noncomputable def YMEuclideanMeasure (G : Type*)
     MeasureTheory.Measure (YMConfigSpace G) :=
   sorry
   -- SORRY STATUS: Existence of the YM measure is essentially the problem itself
+  -- DIFFICULTY: Millennium-adjacent
   -- STRATEGY:
   --   1. UV cutoff: use lattice regularisation (a > 0)
   --   2. IR cutoff: restrict to a finite box
   --   3. Take limits while controlling the mass gap
+  -- REFERENCE: [Glimm & Jaffe, Quantum Physics, Ch. 19](https://en.wikipedia.org/wiki/Constructive_quantum_field_theory)
 
 -- ============================================================
 -- Yang-Mills Schwinger functions
@@ -112,6 +151,9 @@ noncomputable def ymSchwingerFunction {G : Type*}
     (n : ℕ) : SchwingerFunction n :=
   sorry
   -- SORRY STATUS: Schwinger functions for pure Yang-Mills
+  -- DIFFICULTY: Hard
+  -- STRATEGY: S_n(x_1,...,x_n) = integral A_mu(x_1)...A_mu(x_n) d mu_YM
+  -- REFERENCE: [Osterwalder & Schrader (1973)](https://en.wikipedia.org/wiki/Schwinger_function)
 
 -- ============================================================
 -- OS axiom verification
@@ -152,6 +194,11 @@ theorem ym_exponential_decay {G : Type*}
       |ymSchwingerFunction (G := G) 2 (sorry)| ≤
       C * Real.exp (-Δ * |x 0 - y 0|) := by
   sorry
+  -- SORRY STATUS: Exponential decay of YM two-point Schwinger function
+  -- DIFFICULTY: Very hard (key unsolved step in the OS strategy)
+  -- STRATEGY: Requires constructing the YM measure, verifying reflection
+  --   positivity, and extracting the decay rate from the spectral gap.
+  -- REFERENCE: [Glimm & Jaffe, Ch. 7 (for scalar models); YM is open](https://en.wikipedia.org/wiki/Constructive_quantum_field_theory)
 
 -- ============================================================
 -- OS -> Wightman reconstruction for Yang-Mills
@@ -176,7 +223,10 @@ theorem ym_wightman_from_os {G : Type*}
       qft.isNontrivial ∧ ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ := by
   sorry
   -- SORRY STATUS: Full OS -> Wightman chain for Yang-Mills
-  -- Each sorry corresponds to a major unsolved/unformalized step
+  -- DIFFICULTY: Millennium-adjacent
+  -- STRATEGY: Apply OS reconstruction theorem to ymOSTheory. Each sorry
+  --   in ymOSTheory corresponds to a major unsolved/unformalized step.
+  -- REFERENCE: [Osterwalder & Schrader (1973, 1975)](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms)
 
 -- ============================================================
 -- Summary: the OS proof strategy

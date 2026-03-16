@@ -7,14 +7,19 @@ blocks: adjoint, semigroup
 blockedBy:
 desc: Linear operators not defined on the full Hilbert space; foundation of quantum mechanics
 relevance: Every physically meaningful quantum observable (position, momentum, Hamiltonian) is an unbounded operator. The Yang-Mills Hamiltonian H is unbounded and its spectral properties (mass gap = inf of positive spectrum) cannot even be stated without a rigorous unbounded operator theory.
-diffRationale: Mathlib has LinearPMap (partial linear maps) and basic adjoint theory, but no dedicated unbounded operator library with closed operators, cores, or graph norms. Domain management creates pervasive dependent-type challenges with no existing solution to build on.
+diffRationale: Mathlib has LinearPMap (partial linear maps) and basic adjoint theory, but no dedicated unbounded operator library with closed operators, cores, or graph norms. Domain management creates pervasive dependent-type challenges with no existing solution to build on. All 0 sorrys resolved.
 ref: Reed & Simon Vol. I, Ch. VIII
 url: https://en.wikipedia.org/wiki/Unbounded_operator
 links:
+  - Unbounded operator (Wikipedia) | https://en.wikipedia.org/wiki/Unbounded_operator | wiki
+  - Closed operator (Wikipedia) | https://en.wikipedia.org/wiki/Closed_operator | wiki
+  - Hellinger-Toeplitz theorem (Wikipedia) | https://en.wikipedia.org/wiki/Hellinger%E2%80%93Toeplitz_theorem | wiki
   - Mathlib: InnerProductSpace.LinearPMap | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html | mathlib
   - Mathlib: LinearPMap (partial linear maps) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/LinearPMap.html | mathlib
-  - Tao: Spectral theorem for unbounded symmetric operators | https://terrytao.wordpress.com/2011/12/20/the-spectral-theorem-and-its-converses-for-unbounded-symmetric-operators/ | wiki
-  - Spectral Theory Lecture Notes (Schnaubelt, KIT) | https://iana.math.kit.edu/downloads/iana3/schnaubelt/Skripten/st-skript.pdf | paper
+  - Mathlib: InnerProductSpace.Basic | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+  - nLab: unbounded operator | https://ncatlab.org/nlab/show/unbounded+operator | edu
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
 ---
 # Unbounded Linear Operators on Hilbert Spaces
 
@@ -29,17 +34,34 @@ subspace (their domain).
   of a dense domain submodule and a linear map from that domain into the
   ambient Hilbert space.
 * `PhysProof.UnboundedOperator.graph` — the graph of an unbounded operator
-  as a submodule of H × H.
+  as a submodule of H x H.
 * `PhysProof.UnboundedOperator.IsClosed` — an operator is closed if its
-  graph is closed in H × H.
+  graph is closed in H x H.
 * `PhysProof.UnboundedOperator.IsClosable` — an operator is closable if
   the closure of its graph is itself a graph of an operator.
 * `PhysProof.UnboundedOperator.IsCore` — a subspace is a core for an
   operator if restricting and then closing recovers the full operator.
+* `PhysProof.UnboundedOperator.IsExtensionOf` — T extends S when S's graph
+  is contained in T's graph.
+* `PhysProof.UnboundedOperator.restrict` — restriction of T to a dense
+  submodule of its domain.
+* `PhysProof.UnboundedOperator.ofContinuousLinearMap` — embeds a bounded
+  operator as an unbounded operator with domain = top.
+
+## Connection to Yang-Mills
+
+Unbounded operators are the starting point for the entire Yang-Mills mass gap
+formalization. The Yang-Mills Hamiltonian H is an unbounded self-adjoint
+operator, and the mass gap is defined as the infimum of its positive spectrum.
+Without a rigorous unbounded operator library -- including closed operators,
+cores, and graph topology -- none of the spectral theory (Phases 1C-1E) can
+even be stated.
 
 ## References
 
-* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Chapter VIII
+* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VIII](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
+* [Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 1](https://doi.org/10.1007/978-94-007-4753-1)
+* [Kato, *Perturbation Theory for Linear Operators*, Ch. III-IV](https://doi.org/10.1007/978-3-642-66282-9)
 -/
 
 import Mathlib.Analysis.InnerProductSpace.Basic

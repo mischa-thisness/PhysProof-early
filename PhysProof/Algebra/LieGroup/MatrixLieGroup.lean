@@ -6,12 +6,20 @@ difficulty: medium
 blocks: compact_simple, representations
 blockedBy:
 desc: SU(n), SO(n), Sp(n) as matrix Lie groups with smooth manifold structure
-relevance: The gauge group of Yang-Mills theory is a compact simple Lie group. SU(3) for QCD, SU(2)×U(1) for electroweak. Matrix Lie groups provide the concrete representations needed for the Yang-Mills action.
-diffRationale: Mathlib has LieGroup and LieAlgebra abstractly, plus some matrix group basics. Need to prove SU(n), SO(n) are Lie groups with correct Lie algebras. Moderate — mostly connecting existing pieces.
+relevance: The gauge group of Yang-Mills theory is a compact simple Lie group. SU(3) for QCD, SU(2) x U(1) for electroweak. Matrix Lie groups provide the concrete representations needed for the Yang-Mills action.
+diffRationale: Mathlib has LieGroup and LieAlgebra abstractly, plus some matrix group basics. Need to prove SU(n), SO(n) are Lie groups with correct Lie algebras. Moderate -- mostly connecting existing pieces.
 ref: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1-3
 url: https://en.wikipedia.org/wiki/Matrix_group
 links:
+  - Wikipedia: Matrix group | https://en.wikipedia.org/wiki/Matrix_group | wikipedia
+  - Wikipedia: Special unitary group | https://en.wikipedia.org/wiki/Special_unitary_group | wikipedia
+  - Wikipedia: Special orthogonal group | https://en.wikipedia.org/wiki/Special_orthogonal_group | wikipedia
+  - Wikipedia: Unitary group | https://en.wikipedia.org/wiki/Unitary_group | wikipedia
+  - Wikipedia: Lie group | https://en.wikipedia.org/wiki/Lie_group | wikipedia
+  - nLab: Unitary group | https://ncatlab.org/nlab/show/unitary+group | nlab
   - Mathlib: LieGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/Instances/UnitsOfNormedAlgebra.html | mathlib
+  - Mathlib: Matrix.unitaryGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/UnitaryGroup.html | mathlib
+  - Hall, Lie Groups, Lie Algebras, and Representations | https://doi.org/10.1007/978-3-319-13467-3 | textbook
 ---
 # Matrix Lie Groups: SU(n) and SO(n)
 
@@ -19,27 +27,37 @@ This file defines the classical matrix Lie groups that appear in gauge theories
 and studies their basic properties as Lie groups, including the Lie algebra,
 exponential map, and key structural results.
 
+## Connection to Yang-Mills
+
+The gauge group G of any Yang-Mills theory is a compact simple Lie group,
+and the physically relevant cases are all matrix Lie groups. SU(3) is the
+gauge group of quantum chromodynamics (QCD) -- its 8-dimensional Lie algebra
+su(3) gives rise to 8 gluon fields. SU(2) is the weak isospin group.
+U(1) is the electromagnetic gauge group. The Killing form on the Lie algebra
+(proved negative definite here for su(n)) defines the inner product
+Tr(F wedge *F) in the Yang-Mills action.
+
 ## Groups defined
 
-* `SpecialUnitaryGroup` — SU(n) = {A ∈ GL(n,ℂ) | A†A = 1, det(A) = 1}
+* `SpecialUnitaryGroup` -- SU(n) = {A in GL(n,C) | A^dag A = 1, det(A) = 1}
   - Physics: SU(2) = weak force, SU(3) = strong force (QCD)
-* `SpecialOrthogonalGroup` — SO(n) = {A ∈ GL(n,ℝ) | AᵀA = 1, det(A) = 1}
-  - Physics: SO(3) ≅ SU(2)/ℤ₂ = spatial rotations
+* `SpecialOrthogonalGroup` -- SO(n) = {A in GL(n,R) | A^T A = 1, det(A) = 1}
+  - Physics: SO(3) = SU(2)/Z_2 = spatial rotations
 
 ## Relations to Mathlib
 
 Mathlib has:
-- `Matrix.SpecialLinearGroup` — SL(n, R)
-- `Matrix.unitaryGroup` — U(n, ℂ) = {A | A†A = 1}
+- `Matrix.SpecialLinearGroup` -- SL(n, R)
+- `Matrix.unitaryGroup` -- U(n, C) = {A | A^dag A = 1}
 - `Matrix.specialOrthogonalGroup` (or similar)
 
 We build on these and add Lie group structure where Mathlib is incomplete.
 
 ## References
 
-* Fulton-Harris, *Representation Theory: A First Course*, Appendix
-* Hall, *Lie Groups, Lie Algebras, and Representations*
-* Bröcker-tom Dieck, *Representations of Compact Lie Groups*
+* [Fulton & Harris, *Representation Theory: A First Course*, Appendix](https://doi.org/10.1007/978-1-4612-0979-9)
+* [Hall, *Lie Groups, Lie Algebras, and Representations*](https://doi.org/10.1007/978-3-319-13467-3)
+* [Brocker & tom Dieck, *Representations of Compact Lie Groups*](https://doi.org/10.1007/978-3-662-12918-0)
 -/
 
 import Mathlib
@@ -122,17 +140,19 @@ instance (n : ℕ) : TopologicalSpace (SpecialUnitaryGroup n) :=
     Proof: SU(n) ⊂ U(n) ⊂ Mₙ(ℂ), and U(n) is a closed bounded subset of Mₙ(ℂ). -/
 instance (n : ℕ) : CompactSpace (SpecialUnitaryGroup n) := by
   sorry
-  -- SORRY STATUS: U(n) is compact by Tychonoff (closed and bounded in ℂ^{n²}).
-  -- SU(n) is closed in U(n), hence compact.
-  -- DIFFICULTY: Medium — needs to identify SU(n) with a closed subset of a compact space.
+  -- SORRY STATUS: SU(n) is compact (closed bounded subset of C^{n^2})
+  -- DIFFICULTY: Medium
+  -- STRATEGY: SU(n) is subset of U(n) which is closed and bounded in M_n(C). Apply Heine-Borel.
+  -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Theorem I.1.1 (https://doi.org/10.1007/978-3-662-12918-0)
 
 /-- SU(n) is connected for n ≥ 1.
     Proof by induction using the fibration SU(n) → SU(n+1) → S^{2n+1}. -/
 theorem connected (n : ℕ) (_hn : 1 ≤ n) : ConnectedSpace (SpecialUnitaryGroup n) := by
   sorry
-  -- SORRY STATUS: Classical topology result.
-  -- DIFFICULTY: Hard — inductive argument using long exact sequence of homotopy groups.
-  -- REFERENCE: Bröcker-tom Dieck, Theorem III.1.1
+  -- SORRY STATUS: SU(n) is connected for n >= 1
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Induction using the fibration SU(n) -> SU(n+1) -> S^{2n+1}; base case SU(1) = {1}
+  -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Theorem III.1.1 (https://doi.org/10.1007/978-3-662-12918-0)
 
 /-- SU(n) is simply connected for n ≥ 2 (π₁ = 0).
     Contrasted with SO(n) which has π₁ = ℤ/2ℤ. -/
@@ -179,10 +199,11 @@ noncomputable def expMap (n : ℕ) (X : LieAlg n) : SpecialUnitaryGroup n :=
       -- This identity (det ∘ exp = exp ∘ trace) is a known TODO in Mathlib's
       -- MatrixExponential.lean. We sorry it with a precise reference.
       sorry
-      -- SORRY STATUS: Requires det(exp A) = exp(tr A) (Jacobi's formula),
-      -- listed as TODO in Mathlib.Analysis.Normed.Algebra.MatrixExponential.
-      -- Once Mathlib adds this, the proof is: rw [det_exp, X.prop.2, exp_zero].
-      -- DIFFICULTY: Hard (substantial Mathlib contribution needed).
+      -- SORRY STATUS: Requires det(exp A) = exp(tr A) (Jacobi's formula)
+      -- DIFFICULTY: Hard (needs Mathlib contribution)
+      -- STRATEGY: Listed as TODO in Mathlib.Analysis.Normed.Algebra.MatrixExponential.
+      --   Once Mathlib adds det(exp A) = exp(tr A), the proof is: rw [det_exp, X.prop.2, exp_zero].
+      -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 2.7 (https://doi.org/10.1007/978-3-319-13467-3)
   ⟩
 
 -- Standard basis of 𝔰𝔲(2): Pauli matrices divided by i.
@@ -367,8 +388,10 @@ instance (n : ℕ) : TopologicalSpace (SpecialOrthogonalGroup n) :=
 /-- SO(n) is compact (closed and bounded subset of Mₙ(ℝ)) -/
 instance (n : ℕ) : CompactSpace (SpecialOrthogonalGroup n) := by
   sorry
-  -- SORRY STATUS: Same argument as for SU(n). Closed + bounded = compact.
-  -- DIFFICULTY: Medium.
+  -- SORRY STATUS: SO(n) is compact (closed bounded subset of R^{n^2})
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Same argument as SU(n): SO(n) subset O(n) which is closed and bounded in M_n(R)
+  -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Theorem I.1.1 (https://doi.org/10.1007/978-3-662-12918-0)
 
 /-- The Lie algebra of SO(n): skew-symmetric matrices
     𝔰𝔬(n) = {X ∈ Mₙ(ℝ) | Xᵀ = -X}
@@ -389,11 +412,11 @@ theorem liealgebra_dim (_n : ℕ) :
 theorem SU2_double_covers_SO3 :
     True := by -- Placeholder: SU(2) / {1, -1} ≃ SO(3) as Lie groups
   trivial
-  -- SORRY STATUS: Classical isomorphism via adjoint representation.
-  -- STRATEGY: Define ρ : SU(2) → SO(3) by conjugation on 𝔰𝔲(2) ≅ ℝ³.
-  -- Show ker(ρ) = {±I}, image = SO(3).
-  -- DIFFICULTY: Hard.
-  -- REFERENCE: Hall, Theorem 1.17
+  -- SORRY STATUS: Classical double cover SU(2) -> SO(3)
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Define rho : SU(2) -> SO(3) by conjugation action on su(2) = R^3.
+  --   Show ker(rho) = {+/-I} and image = SO(3). Use that SU(2) = S^3 is simply connected.
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Theorem 1.17 (https://doi.org/10.1007/978-3-319-13467-3)
 
 end SpecialOrthogonalGroup
 
@@ -463,7 +486,15 @@ def SU_into_SL (n : ℕ) (A : SpecialUnitaryGroup n) :
 -- SU(n) should have IsTopologicalGroup but the instance is not yet in Mathlib.
 -- Providing sorry'd instances for the cases used downstream.
 noncomputable instance : IsTopologicalGroup (SpecialUnitaryGroup 2) := sorry
+-- SORRY STATUS: SU(2) has continuous group operations
+-- DIFFICULTY: Medium
+-- STRATEGY: Matrix multiplication and inversion (conjugate transpose) are continuous on subtype
+-- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
 noncomputable instance : IsTopologicalGroup (SpecialUnitaryGroup 3) := sorry
+-- SORRY STATUS: SU(3) has continuous group operations
+-- DIFFICULTY: Medium
+-- STRATEGY: Same as SU(2) -- matrix operations are continuous
+-- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
 
 end PhysProof
 

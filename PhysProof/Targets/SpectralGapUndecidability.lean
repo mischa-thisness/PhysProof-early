@@ -8,42 +8,79 @@ blockedBy: bf_turing_complete, bf_it_from_bit
 milestone: true
 desc: Spectral gap undecidability (Cubitt-Perez-Garcia-Wolf 2015)
 relevance: MILESTONE: The irony -- transistors exist because of a spectral gap, but computation cannot decide spectral gaps in general
-diffRationale: 3 sorrys. The original paper is 146 pages.
+diffRationale: 3 open sorrys (hasSpectralGap definition, spectral_gap_undecidable, gap_detector_correct_but_not_universal). The original paper is 146 pages. finite_lattice_gap_decidable has no sorry.
 ref: Cubitt, Perez-Garcia & Wolf, Nature 528, 207-211 (2015); arXiv:1502.04573
 url: https://arxiv.org/abs/1502.04573
 links:
+  - Cubitt-Perez-Garcia-Wolf (arXiv) | https://arxiv.org/abs/1502.04573 | paper
   - Cubitt et al. (Nature 2015) | https://www.nature.com/articles/nature16059 | paper
+  - Spectral gap (physics) | https://en.wikipedia.org/wiki/Spectral_gap_(physics) | wiki
+  - Undecidable problem | https://en.wikipedia.org/wiki/Undecidable_problem | wiki
+  - Halting problem | https://en.wikipedia.org/wiki/Halting_problem | wiki
+  - Turing completeness | https://en.wikipedia.org/wiki/Turing_completeness | wiki
+  - It from bit | https://en.wikipedia.org/wiki/It_from_bit | wiki
+  - Mathlib: Computability.Halting | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html | mathlib
+  - Clay: Yang-Mills Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
 ---
 # Spectral Gap Undecidability (Cubitt-Perez-Garcia-Wolf 2015)
 
 This file states the theorem that determining whether an arbitrary
-lattice Hamiltonian has a spectral gap is algorithmically undecidable.
+lattice Hamiltonian has a [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))
+is algorithmically [undecidable](https://en.wikipedia.org/wiki/Undecidable_problem).
+
+## Main definitions
+
+* `PhysProof.LatticeHamiltonianDesc` -- finite description of a translation-invariant lattice Hamiltonian
+* `PhysProof.LatticeHamiltonianDesc.hasSpectralGap` -- whether the gap survives the thermodynamic limit
 
 ## Main results
 
-* `spectral_gap_undecidable` -- no algorithm can decide the spectral
-  gap for all translation-invariant 2D lattice Hamiltonians.
-* `gap_detector_correct_but_not_universal` -- the BF gap detector
-  (from ItFromBit) correctly decides finite spectra, but no finite
-  program can decide the gap for all infinite lattice Hamiltonians.
+* `PhysProof.spectral_gap_undecidable` -- no algorithm can decide the spectral
+  gap for all translation-invariant 2D lattice Hamiltonians
+* `PhysProof.gap_detector_correct_but_not_universal` -- the BF gap detector
+  correctly decides finite spectra, but no program can decide all lattice gaps
+* `PhysProof.finite_lattice_gap_decidable` -- finite lattice gaps ARE decidable (no sorry)
 
 ## The irony
 
-Transistors exist because of a spectral gap (the band gap of silicon).
-Transistors perform computation.
-But computation cannot, in general, determine whether a spectral gap exists.
+Transistors exist because of a spectral gap (the [band gap](https://en.wikipedia.org/wiki/Band_gap)
+of silicon). Transistors perform computation. But computation cannot, in
+general, determine whether a spectral gap exists.
 
-More precisely: the very substrate of digital computation (semiconductor
-band gap) is an instance of a property (spectral gap) that is undecidable
-in general. The machine that owes its existence to a spectral gap cannot
-determine spectral gaps.
+More precisely: the very substrate of digital computation
+([semiconductor](https://en.wikipedia.org/wiki/Semiconductor) band gap)
+is an instance of a property (spectral gap) that is undecidable in general.
+The machine that owes its existence to a spectral gap cannot determine
+spectral gaps.
+
+## The proof structure
+
+The proof reduces from the [halting problem](https://en.wikipedia.org/wiki/Halting_problem):
+given a Turing machine M, construct a Hamiltonian H_M such that
+- If M halts, H_M is gapless
+- If M does not halt, H_M is gapped
+
+Since the halting problem is undecidable (Turing, 1936), so is the
+spectral gap. The [Cubitt-Perez-Garcia-Wolf paper](https://arxiv.org/abs/1502.04573)
+(146 pages) constructs H_M using aperiodic tilings and quantum phase
+estimation.
+
+## Connection to Yang-Mills
+
+The [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+asks about a *specific* Hamiltonian (the Yang-Mills Hamiltonian), not an
+arbitrary one. Undecidability does not imply the Yang-Mills mass gap is
+unprovable -- it means there is no *uniform* algorithm. The specific
+structure of Yang-Mills (gauge symmetry, asymptotic freedom) may well
+allow a proof. This is the deepest tension in the project: the general
+problem is undecidable, but specific instances can be resolved.
 
 ## References
 
-* Cubitt, T., Perez-Garcia, D. & Wolf, M. M., "Undecidability of the
-  spectral gap", Nature 528, 207-211 (2015)
-* Cubitt, T., Perez-Garcia, D. & Wolf, M. M., "Undecidability of the
-  spectral gap" (full version), arXiv:1502.04573 (2015), 146 pages
+* [Cubitt, Perez-Garcia & Wolf, "Undecidability of the spectral gap",
+  Nature 528, 207-211 (2015)](https://www.nature.com/articles/nature16059)
+* [Cubitt, Perez-Garcia & Wolf, full version, arXiv:1502.04573 (146 pages)](https://arxiv.org/abs/1502.04573)
+* [Jaffe & Witten, Clay Millennium Problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
@@ -87,6 +124,7 @@ def LatticeHamiltonianDesc.hasSpectralGap (_desc : LatticeHamiltonianDesc) : Pro
   -- STRATEGY: Define H_L on (Z/LZ)^2, define gap(H_L) as the
   --   difference between the two smallest eigenvalues, then take
   --   liminf as L -> infty and ask if it's > 0.
+  -- REFERENCE: [Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573, Def. 1](https://arxiv.org/abs/1502.04573)
 
 /-- **Spectral Gap Undecidability** (Cubitt, Perez-Garcia & Wolf, 2015)
 
@@ -139,6 +177,7 @@ theorem gap_detector_correct_but_not_universal :
   -- DIFFICULTY: Hard
   -- STRATEGY: Part 1 follows from hasGap_iff_finiteSpectrumHasGap.
   --   Part 2 is spectral_gap_undecidable.
+  -- REFERENCE: [Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573](https://arxiv.org/abs/1502.04573)
 
 /-- **Size matters for decidability.**
 

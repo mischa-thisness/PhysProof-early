@@ -7,46 +7,70 @@ blocks:
 blockedBy: bf_syntax
 desc: Register machine model and (sorry'd) compilation to BF, establishing BF as a universal model of computation
 relevance: Turing completeness means BF can simulate any computation -- including, in principle, the full Yang-Mills mass gap calculation.
-diffRationale: Hard. The register machine model is easy. The compilation and simulation theorem require detailed tape-region encoding proofs.
+diffRationale: Hard. The register machine model is easy. The compilation and simulation theorem require detailed tape-region encoding proofs. 2 open sorrys (compile, simulation theorem).
 ref: Boehm (1964); Mueller (1993), BF Turing completeness
 url: https://en.wikipedia.org/wiki/Turing_completeness
 links:
-  - Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
-  - Register machine (Wikipedia) | https://en.wikipedia.org/wiki/Register_machine | wiki
-  - Church-Turing thesis (Wikipedia) | https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis | wiki
+  - Turing completeness | https://en.wikipedia.org/wiki/Turing_completeness | wiki
+  - Register machine | https://en.wikipedia.org/wiki/Register_machine | wiki
+  - Church-Turing thesis | https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis | wiki
+  - Brainfuck | https://en.wikipedia.org/wiki/Brainfuck | wiki
+  - Esoteric programming language | https://en.wikipedia.org/wiki/Esoteric_programming_language | wiki
+  - Minsky machine | https://en.wikipedia.org/wiki/Counter_machine | wiki
+  - Mathlib: Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
+  - Halting problem | https://en.wikipedia.org/wiki/Halting_problem | wiki
 ---
 # Brainfuck is Turing Complete
 
-This file defines a register machine (RM) model — a standard model of computation
-equivalent to Turing machines — and states that Brainfuck can simulate any register
-machine. The simulation proceeds by compiling RM instructions into BF instruction
-sequences that encode register values as tape regions.
+This file defines a [register machine](https://en.wikipedia.org/wiki/Register_machine)
+(RM) model -- a standard model of computation equivalent to
+[Turing machines](https://en.wikipedia.org/wiki/Turing_completeness) -- and
+states that [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck) can simulate
+any register machine. The simulation proceeds by compiling RM instructions
+into BF instruction sequences that encode register values as tape regions.
 
 ## Main definitions
 
-* `RMInstruction` — instructions for a register machine (inc, decBranch, halt)
-* `RegisterMachine` — a program together with a register count
-* `RMState` — machine state (program counter + register file)
-* `rmStep` — single-step execution of a register machine
-* `rmRun` — fuel-bounded execution
+* `PhysProof.RMInstruction` -- instructions for a register machine (inc, decBranch, halt)
+* `PhysProof.RegisterMachine` -- a program together with a register count
+* `PhysProof.RMState` -- machine state (program counter + register file)
+* `PhysProof.rmStep` -- single-step execution of a register machine
+* `PhysProof.rmRun` -- fuel-bounded execution
 
 ## Main results
 
-* `compile` — (sorry'd) compiles a register machine to a BF program
-* `brainfuck_simulates_register_machine` — (sorry'd) correctness of the compilation
+* `PhysProof.compile` -- (sorry'd) compiles a register machine to a BF program
+* `PhysProof.brainfuck_simulates_register_machine` -- (sorry'd) correctness of the compilation
 
 ## "It from Bit" context
 
-Turing completeness is the computational universality half of the "it from bit"
-bridge: if BF can simulate any register machine, it can compute any computable
-function. Combined with the gap detector, this shows that checking for spectral
-gaps is within the reach of a minimal binary-tape language.
+[Turing completeness](https://en.wikipedia.org/wiki/Turing_completeness) is
+the computational universality half of the
+"[it from bit](https://en.wikipedia.org/wiki/It_from_bit)" bridge: if BF can
+simulate any register machine, it can compute any computable function.
+Combined with the gap detector, this shows that checking for spectral gaps
+is within the reach of a minimal binary-tape language.
+
+The [Church-Turing thesis](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis)
+asserts that any effectively computable function is computable by a Turing
+machine. Since BF simulates register machines (which are Turing-equivalent),
+BF captures all of computation -- including spectral gap detection.
+
+## Connection to Yang-Mills
+
+Turing completeness is what makes the spectral gap
+[undecidability result](https://arxiv.org/abs/1502.04573) possible: the
+encoding of the [halting problem](https://en.wikipedia.org/wiki/Halting_problem)
+into lattice Hamiltonians relies on computational universality. BF's Turing
+completeness means the [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+calculation is, in principle, within its reach -- even if in practice
+undecidability limits what any program can determine.
 
 ## References
 
-* Minsky, M. (1961), "Recursive unsolvability of Post's problem of 'Tag'"
-* Müller, U. (1993), Brainfuck language specification
-* Böhm, C. (1964), "On a family of Turing machines and the related programming language"
+* [Minsky, M. (1961), "Recursive unsolvability of Post's problem of 'Tag'"](https://en.wikipedia.org/wiki/Counter_machine)
+* [Mueller, U. (1993), Brainfuck language specification](https://en.wikipedia.org/wiki/Brainfuck)
+* [Boehm, C. (1964), "On a family of Turing machines"](https://en.wikipedia.org/wiki/Turing_completeness)
 -/
 
 import PhysProof.Foundations.ItFromBit.Brainfuck
@@ -155,7 +179,7 @@ def compile (_rm : RegisterMachine) : List BFInstruction :=
   --   Control flow uses nested loops with flag cells for conditional jumps.
   --   The compiler produces O(n * maxReg) instructions where n is the
   --   number of RM instructions and maxReg is the register count.
-  -- REFERENCE: Böhm (1964); Brainfuck Turing completeness proofs on esolangs.org
+  -- REFERENCE: [Boehm (1964)](https://en.wikipedia.org/wiki/Turing_completeness); Brainfuck Turing completeness proofs on esolangs.org
 
 /-! ## 7. Simulation Theorem -/
 

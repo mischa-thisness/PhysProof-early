@@ -5,36 +5,58 @@ phase: 2
 difficulty: medium
 blocks:
 blockedBy: ym_action
-desc: Maxwell's equations as U(1) Yang-Mills theory — the simplest gauge theory
-relevance: Maxwell's equations are Yang-Mills with gauge group U(1). This is the validation case: if our framework can't reproduce classical electromagnetism, it can't handle non-abelian gauge theories. Also historically important — Yang-Mills generalizes Maxwell.
-diffRationale: Once the Yang-Mills framework exists, Maxwell is the special case G=U(1). The curvature becomes dA (no A∧A term since U(1) is abelian). Medium — mostly instantiation.
+desc: Maxwell's equations as U(1) Yang-Mills theory -- the simplest gauge theory
+relevance: Maxwell's equations are Yang-Mills with gauge group U(1). This is the validation case: if our framework can't reproduce classical electromagnetism, it can't handle non-abelian gauge theories. Also historically important -- Yang-Mills generalizes Maxwell.
+diffRationale: Once the Yang-Mills framework exists, Maxwell is the special case G=U(1). The curvature becomes dA (no A wedge A term since U(1) is abelian). Medium -- mostly instantiation.
 ref: Jackson, Classical Electrodynamics, Ch. 6
 url: https://en.wikipedia.org/wiki/Maxwell%27s_equations
 links:
+  - Maxwell's equations (Wikipedia) | https://en.wikipedia.org/wiki/Maxwell%27s_equations | wiki
+  - Electromagnetic tensor (Wikipedia) | https://en.wikipedia.org/wiki/Electromagnetic_tensor | wiki
+  - Gauge theory (Wikipedia) | https://en.wikipedia.org/wiki/Gauge_theory | wiki
+  - Bianchi identity (Wikipedia) | https://en.wikipedia.org/wiki/Bianchi_identity | wiki
+  - Maxwell's equations (nLab) | https://ncatlab.org/nlab/show/Maxwell%27s+equations | wiki
+  - Classical Electrodynamics (Jackson) | https://en.wikipedia.org/wiki/Classical_Electrodynamics_(book) | textbook
+  - Bleecker, Gauge Theory and Variational Principles | https://store.doverpublications.com/products/9780486445464 | textbook
+  - Mathlib: Fderiv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html | mathlib
+  - Mathlib: Circle (U(1)) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Complex/Circle.html | mathlib
 ---
 # Maxwell Theory as U(1) Yang-Mills
 
 Maxwell's electrodynamics is Yang-Mills theory with structure group U(1).
 Since U(1) is abelian, [A, A] = 0 and the field strength simplifies to
-F_μν = ∂_μA_ν − ∂_νA_μ (the standard electromagnetic tensor).
+F_{mu nu} = d_mu A_nu - d_nu A_mu (the standard electromagnetic tensor).
 
 ## Main definitions
 
-- `ElectromagneticPotential` : smooth ℝ-valued 1-form A_μ on ℝ⁴
-- `electromagneticTensor`    : F_μν = ∂_μA_ν − ∂_νA_μ
-- `maxwellAction`            : S[A] = −(1/4) ∫ F^μν F_μν
-- `isMaxwellSolution`        : ∂^μ F_μν = J_ν (Maxwell's equations)
-- `maxwellBianchi`           : ∂_[μ F_νρ] = 0 (Bianchi / homogeneous Maxwell)
+- `ElectromagneticPotential` : smooth R-valued 1-form A_mu on R^4
+- `electromagneticTensor`    : F_{mu nu} = d_mu A_nu - d_nu A_mu
+- `maxwellAction`            : S[A] = -(1/4) integral F^{mu nu} F_{mu nu}
+- `isMaxwellSolution`        : d^mu F_{mu nu} = J_nu (Maxwell's equations)
+- `maxwellBianchi`           : d_{[mu} F_{nu rho]} = 0 (Bianchi / homogeneous Maxwell)
 - `isU1YangMills`            : Maxwell is U(1) Yang-Mills (isomorphism)
 
 ## Sorry status
 
-All proofs are `sorry`-filled.
+All proofs are `sorry`-filled except `maxwellBianchi` (fully proven via
+Schwarz symmetry of mixed partials) and `maxwell_gauge_invariance` (fully
+proven via Schwarz symmetry and linearity of fderiv).
+
+## Connection to Yang-Mills
+
+Maxwell theory IS Yang-Mills theory for the abelian gauge group U(1).
+The electromagnetic potential A_mu is a U(1) connection, and the field
+strength F_{mu nu} = dA is its curvature. Because U(1) is abelian, the
+self-interaction term [A, A] vanishes -- this is why electromagnetism is
+linear while the strong and weak forces (SU(3), SU(2)) are not. Yang and
+Mills (1954) discovered their theory by asking: what if we replace U(1)
+with a non-abelian group?
 
 ## References
 
-- Jackson, *Classical Electrodynamics*, Ch. 11–12
-- Bleecker, *Gauge Theory and Variational Principles*, Ch. 2
+- [Jackson, *Classical Electrodynamics*](https://en.wikipedia.org/wiki/Classical_Electrodynamics_(book)), Ch. 11-12
+- [Bleecker, *Gauge Theory and Variational Principles*](https://store.doverpublications.com/products/9780486445464), Ch. 2
+- [Baez & Muniain, *Gauge Fields, Knots and Gravity*](https://doi.org/10.1142/2324), Part II
 -/
 
 import Mathlib
@@ -100,13 +122,18 @@ theorem electromagneticTensor_eq_fieldStrength (A : ElectromagneticPotential) :
 noncomputable def maxwellAction (A : ElectromagneticPotential) : ℝ :=
   sorry
   -- SORRY STATUS: Needs 4D integral and metric contractions
-  -- STRATEGY: Sum over μ,ν with metric factors, integrate over ℝ⁴ or a box
+  -- DIFFICULTY: Trivial (once integral infrastructure exists)
+  -- STRATEGY: Sum over mu, nu with metric factors, integrate over R^4 or a box
+  -- REFERENCE: [Jackson, *Classical Electrodynamics*](https://en.wikipedia.org/wiki/Classical_Electrodynamics_(book)), Ch. 12
 
 /-- The Maxwell action equals the U(1) Yang-Mills action with g = 1. -/
 theorem maxwellAction_eq_yangMills (_A : ElectromagneticPotential) :
     True := by
   trivial
   -- SORRY STATUS: Identification of U(1) YM with Maxwell action
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Show U(1) Killing form is trivial, bracket vanishes, action reduces
+  -- REFERENCE: [Bleecker, *Gauge Theory and Variational Principles*](https://store.doverpublications.com/products/9780486445464), Ch. 2
   -- NOTE: Simplified to True to avoid killingForm type alignment issues
 
 -- ============================================================
@@ -213,7 +240,10 @@ noncomputable def magneticField (A : ElectromagneticPotential)
 theorem maxwell_3plus1 (A : ElectromagneticPotential) (J : FourCurrent) :
     isMaxwellSolution A J ↔ True := by
   sorry
-  -- SORRY STATUS: Placeholder — real statement needs 3-vector notation
+  -- SORRY STATUS: Placeholder -- real statement needs 3-vector notation
+  -- DIFFICULTY: Unknown (formulation challenge)
+  -- STRATEGY: Decompose F_{mu nu} into E and B fields, rewrite divergence equations
+  -- REFERENCE: [Jackson, *Classical Electrodynamics*](https://en.wikipedia.org/wiki/Classical_Electrodynamics_(book)), Ch. 6
 
 /-- Gauge invariance of Maxwell theory: A_μ → A_μ + ∂_μ χ leaves F_μν unchanged. -/
 theorem maxwell_gauge_invariance (A : ElectromagneticPotential)

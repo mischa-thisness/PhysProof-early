@@ -6,14 +6,34 @@ difficulty: medium
 blocks:
 blockedBy: matrix_lie
 desc: Lie group representations: adjoint, fundamental, and their decomposition
-relevance: Yang-Mills fields transform in the adjoint representation of the gauge group. Matter fields transform in fundamental representations. The Yang-Mills action uses the Killing form (from the adjoint representation) to define ‖F‖².
+relevance: Yang-Mills fields transform in the adjoint representation of the gauge group. Matter fields transform in fundamental representations. The Yang-Mills action uses the Killing form (from the adjoint representation) to define ||F||^2.
 diffRationale: Mathlib has Representation and basic rep theory. Need: adjoint representation on the Lie algebra, fundamental representation, and the Killing form. Moderate integration work.
 ref: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 4-7
 url: https://en.wikipedia.org/wiki/Representation_theory
 links:
+  - Wikipedia: Representation theory | https://en.wikipedia.org/wiki/Representation_theory | wikipedia
+  - Wikipedia: Adjoint representation | https://en.wikipedia.org/wiki/Adjoint_representation | wikipedia
+  - Wikipedia: Fundamental representation | https://en.wikipedia.org/wiki/Fundamental_representation | wikipedia
+  - Wikipedia: Schur's lemma | https://en.wikipedia.org/wiki/Schur%27s_lemma | wikipedia
+  - Wikipedia: Character (representation theory) | https://en.wikipedia.org/wiki/Character_(mathematics) | wikipedia
+  - nLab: Representation theory | https://ncatlab.org/nlab/show/representation+theory | nlab
+  - nLab: Adjoint representation | https://ncatlab.org/nlab/show/adjoint+representation | nlab
   - Mathlib: Representation | https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Basic.html | mathlib
+  - Hall, Lie Groups, Lie Algebras, and Representations | https://doi.org/10.1007/978-3-319-13467-3 | textbook
 ---
 # Representations of Lie Groups and Lie Algebras
+
+## Connection to Yang-Mills
+
+Representation theory is how Yang-Mills fields couple to matter. The gauge field
+(connection) itself transforms in the adjoint representation Ad : G -> GL(g),
+which is why gluons carry color charge (they live in the 8-dimensional adjoint
+of SU(3)). Matter fields transform in other representations: quarks in the
+fundamental (3-dimensional) representation of SU(3), leptons in representations
+of SU(2). The Yang-Mills action uses the Killing form Tr(ad_X ad_Y) from the
+adjoint representation to define the gauge-invariant inner product ||F||^2 = -Tr(F wedge *F).
+Schur's lemma guarantees that the Killing form is (up to scale) the unique
+Ad-invariant bilinear form on a simple Lie algebra.
 
 ## Main definitions
 
@@ -24,8 +44,9 @@ links:
 
 ## References
 
-* Fulton-Harris, *Representation Theory: A First Course*
-* Hall, *Lie Groups, Lie Algebras, and Representations*, Chapter 4
+* [Fulton & Harris, *Representation Theory: A First Course*](https://doi.org/10.1007/978-1-4612-0979-9)
+* [Hall, *Lie Groups, Lie Algebras, and Representations*, Chapter 4](https://doi.org/10.1007/978-3-319-13467-3)
+* [Knapp, *Lie Groups Beyond an Introduction*](https://doi.org/10.1007/978-1-4757-2453-0)
 -/
 
 import Mathlib
@@ -95,6 +116,10 @@ theorem schurs_lemma {G V W : Type*}
     (_hf_equiv : ∀ g : G, f.comp (ρ_V.ρ g) = (ρ_W.ρ g).comp f) :
     f = 0 ∨ Function.Bijective f := by
   sorry
+  -- SORRY STATUS: Schur's lemma -- intertwiner between irreducibles is zero or isomorphism
+  -- DIFFICULTY: Medium
+  -- STRATEGY: ker(f) and im(f) are G-invariant subspaces; irreducibility forces each to be 0 or V/W
+  -- REFERENCE: Fulton & Harris, Representation Theory, Section 1.1 (https://doi.org/10.1007/978-1-4612-0979-9)
 
 /-- Schur's lemma for endomorphisms. -/
 theorem schurs_lemma_endo {G V : Type*}
@@ -105,6 +130,10 @@ theorem schurs_lemma_endo {G V : Type*}
     (_hf_equiv : ∀ g : G, f.comp (ρ.ρ g) = (ρ.ρ g).comp f) :
     ∃ c : ℂ, f = c • LinearMap.id := by
   sorry
+  -- SORRY STATUS: Schur's lemma for endomorphisms -- every intertwining endomorphism is a scalar
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Over C (algebraically closed), f has an eigenvalue c; then f - c*id is an intertwiner with nontrivial kernel, hence zero
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Thm 4.29 (https://doi.org/10.1007/978-3-319-13467-3)
 
 end LieGroupRep
 
@@ -132,6 +161,10 @@ noncomputable def adjointRep
   ρ := {
     toFun := fun _g => {
       toFun := fun _X => sorry
+      -- SORRY STATUS: Adjoint representation Ad(g)(X) = gXg^{-1}
+      -- DIFFICULTY: Medium
+      -- STRATEGY: Define using conjugation in the Lie algebra; requires smooth structure for derivative
+      -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 3 (https://doi.org/10.1007/978-3-319-13467-3)
       map_add' := by sorry
       map_smul' := by sorry
     }
@@ -194,6 +227,10 @@ def fundamentalRepSU (n : ℕ) : LieGroupRep (SpecialUnitaryGroup n) (EuclideanS
 theorem fundamentalRepSU_irreducible (n : ℕ) (_hn : 1 ≤ n) :
     (fundamentalRepSU n).IsIrreducible := by
   sorry
+  -- SORRY STATUS: The fundamental representation of SU(n) on C^n is irreducible
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Show SU(n) acts transitively on the unit sphere in C^n, so there are no proper invariant subspaces
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 4.18 (https://doi.org/10.1007/978-3-319-13467-3)
 
 /-- The action of SU(n) on ℂⁿ via entry-wise complex conjugation of the matrix,
     bridging through WithLp for EuclideanSpace. For A ∈ SU(n), sends v ↦ conj(A) · v. -/

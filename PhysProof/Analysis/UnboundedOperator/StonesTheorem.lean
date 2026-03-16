@@ -8,11 +8,18 @@ blockedBy: spectral_thm
 milestone: true
 desc: Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}
 relevance: Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.
-diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction requires showing the generator of a unitary group is self-adjoint, which needs Garding vectors and graph closure arguments.
+diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction requires showing the generator of a unitary group is self-adjoint, which needs Garding vectors and graph closure arguments. 4 open sorrys remain (generator domain_dense, forward, reverse, full bijection).
 ref: Reed & Simon Vol. I, Thm VIII.7
 url: https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups
 links:
-  - Mathlib: Unitization | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Unitization.html | mathlib
+  - Stone's theorem on one-parameter unitary groups (Wikipedia) | https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups | wiki
+  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
+  - Spectral theorem (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theorem | wiki
+  - C0-semigroup (Wikipedia) | https://en.wikipedia.org/wiki/C0-semigroup | wiki
+  - Mathlib: ContinuousFunctionalCalculus | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/ContinuousFunction/FunctionalCalculus.html | mathlib
+  - nLab: Stone theorem | https://ncatlab.org/nlab/show/Stone+theorem | edu
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
 ---
 # Stone's Theorem: Self-Adjoint Operators and Unitary Groups
 
@@ -20,10 +27,16 @@ This file states Stone's theorem, which establishes a bijective
 correspondence between self-adjoint operators on a Hilbert space and
 strongly continuous one-parameter unitary groups.
 
+## Main definitions
+
+* `PhysProof.UnitaryOp` — a unitary operator preserving inner products.
+* `PhysProof.StronglyContUnitaryGroup` — a strongly continuous
+  one-parameter unitary group U(t) with U(0) = I, U(s+t) = U(s)U(t).
+* `PhysProof.StronglyContUnitaryGroup.generator` — the infinitesimal
+  generator A where Ax = lim_{t->0} (U(t)x - x)/(it).
+
 ## Main results
 
-* `PhysProof.StronglyContUnitaryGroup` — definition of a strongly continuous
-  one-parameter unitary group U(t).
 * `PhysProof.stones_theorem_forward` — every self-adjoint A generates
   a unitary group U(t) = e^{itA}.
 * `PhysProof.stones_theorem_reverse` — every strongly continuous unitary
@@ -34,19 +47,27 @@ strongly continuous one-parameter unitary groups.
 
 Stone's theorem is the mathematical foundation of quantum dynamics:
 - The Hamiltonian H (energy observable) is a self-adjoint operator
-- Time evolution is given by U(t) = e^{-iHt/ℏ} (Schrödinger picture)
+- Time evolution is given by U(t) = e^{-iHt} (Schrodinger picture)
 - Stone's theorem guarantees this is a valid unitary evolution
 - Conversely, any unitary evolution comes from a Hamiltonian
 
 The theorem also underlies:
-- Symmetries in QM (e.g., translations ↔ momentum, rotations ↔ angular momentum)
+- Symmetries in QM (e.g., translations <-> momentum, rotations <-> angular momentum)
 - Noether's theorem in the quantum setting
 - The relationship between observables and symmetry generators
 
+## Connection to Yang-Mills
+
+Stone's theorem connects the Yang-Mills Hamiltonian (a self-adjoint operator
+whose spectrum encodes the mass gap) to unitary time evolution of the quantum
+field theory. The mass gap Δ > 0 directly controls the decay rate of
+correlations: ‖U(t)ψ - ψ_vac⟨ψ_vac, ψ⟩‖ decays like e^{-Δ|t|}, which is
+the physical manifestation of massive particles.
+
 ## References
 
-* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Theorem VIII.7-8
-* Stone, M.H. (1932), *On one-parameter unitary groups in Hilbert space*
+* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Thm VIII.7-8](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
+* [Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 6](https://doi.org/10.1007/978-94-007-4753-1)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
@@ -157,10 +178,11 @@ def generator : UnboundedOperator H where
   domain_dense := by
     sorry
     -- SORRY STATUS: Domain of generator is dense
-    -- DIFFICULTY: Hard
+    -- DIFFICULTY: hard
     -- STRATEGY: Use Garding vectors: for f in C_c^infty(R), the vector
-    --   x_f = integral of f(t) U(t)x dt lies in D(A). These vectors are dense.
-    -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8
+    --   x_f = integral of f(t) U(t)x dt lies in D(A). These vectors are dense
+    --   because choosing f as an approximate identity gives x_f -> x.
+    -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8 (https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
   toFun := {
     toFun := fun x => x.property.choose
     map_add' := fun x₁ x₂ => by
@@ -219,17 +241,16 @@ theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
       G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator := by
   sorry
   -- SORRY STATUS: Forward direction of Stone's theorem
-  -- DIFFICULTY: Hard
+  -- DIFFICULTY: hard
   -- STRATEGY:
   --   1. Define U(t) = ∫ e^{itλ} dE(λ) using the PVM functional calculus
-  --   2. Show each U(t) is unitary: U(t)*U(t) = ∫ |e^{itλ}|² dE(λ) = I
+  --   2. Show each U(t) is unitary: U(t)*U(t) = ∫ |e^{itλ}|^2 dE(λ) = I
   --   3. Show the group property: U(s+t) = U(s)U(t) using multiplicativity
-  --   4. Show strong continuity: ‖U(t)x - x‖² = ∫ |e^{itλ} - 1|² d⟨x,E(λ)x⟩ → 0
+  --   4. Show strong continuity: ‖U(t)x - x‖^2 = ∫ |e^{itλ} - 1|^2 d⟨x,E(λ)x⟩ -> 0
   --   5. Show the generator of U is A (by differentiation under the integral)
-  -- NOTE: G.generator has sorry'd toFun, so the IsExtensionOf statement is
-  --   well-typed but unprovable until generator.toFun is filled in. This is
-  --   the correct dependency chain: fill generator first, then prove this.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.7
+  -- NOTE: G.generator has sorry'd domain_dense, so the IsExtensionOf statement is
+  --   well-typed but unprovable until generator.domain_dense is filled in.
+  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.7 (https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
   -- ESTIMATED EFFORT: 2-3 weeks
 
 /-- **Stone's Theorem (Reverse Direction).**
@@ -240,13 +261,14 @@ theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) :
     (StronglyContUnitaryGroup.generator G).IsSelfAdjoint := by
   sorry
   -- SORRY STATUS: Reverse direction of Stone's theorem
-  -- DIFFICULTY: Hard
+  -- DIFFICULTY: hard
   -- STRATEGY:
   --   1. Show the generator A is symmetric: easy from ⟨U(t)x, y⟩ = ⟨x, U(-t)y⟩
-  --   2. Show Ran(A ± iI) = H: for any y, x_± = ∓i ∫₀^{±∞} e^{∓t} U(t)y dt
+  --   2. Show Ran(A ± iI) = H: for any y, x_± = ∓i ∫_0^{±∞} e^{∓t} U(t)y dt
   --      solves (A ± i)x_± = y
-  --   3. By the deficiency index theorem, A is self-adjoint
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8
+  --   3. By the deficiency index theorem (Ran(A ± iI) = H implies n_± = 0),
+  --      A is self-adjoint
+  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8 (https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
 
 /-- **Stone's Theorem (Full Bijection).**
 
@@ -260,12 +282,13 @@ theorem stones_theorem :
            StronglyContUnitaryGroup H), True := by
   sorry
   -- SORRY STATUS: Full Stone's theorem as an equivalence
-  -- DIFFICULTY: Very Hard
+  -- DIFFICULTY: very-hard
   -- STRATEGY: Combine forward and reverse, prove they are mutual inverses.
-  --   The hard part is showing that e^{itA} has generator A (not just some
-  --   extension of A), and that the generator of a group generates back
-  --   that same group.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.7-8
+  --   The hard part is showing that e^{itA} has generator exactly A (not just
+  --   some extension of A), and that the generator of a group generates back
+  --   that same group. Uses uniqueness of self-adjoint extensions.
+  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.7-8 (https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
+  -- ESTIMATED EFFORT: 3-6 weeks total with forward and reverse
   -- ESTIMATED EFFORT: 3-6 weeks total with forward and reverse
 
 end PhysProof

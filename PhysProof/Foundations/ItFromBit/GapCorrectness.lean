@@ -7,18 +7,24 @@ blocks: bf_it_from_bit
 blockedBy: bf_gap_detector
 desc: Sorry'd theorems asserting the BF programs correctly compute hasGap: the formal connection between executable BF code and boolean specification
 relevance: The correctness theorems are the formal bridge between "the BF program outputs 1" and "hasGap returns true."
-diffRationale: Medium. Requires symbolic tracing of BF execution.
+diffRationale: Medium. Requires symbolic tracing of BF execution. 3 open sorrys (unary_correct, bitmap_correct, unary_bitmap_agree).
 ref: Standard program verification technique
 url: https://en.wikipedia.org/wiki/Formal_verification
 links:
-  - Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
-  - Hoare logic (Wikipedia) | https://en.wikipedia.org/wiki/Hoare_logic | wiki
-  - Program correctness (Wikipedia) | https://en.wikipedia.org/wiki/Correctness_(computer_science) | wiki
+  - Formal verification | https://en.wikipedia.org/wiki/Formal_verification | wiki
+  - Hoare logic | https://en.wikipedia.org/wiki/Hoare_logic | wiki
+  - Program correctness | https://en.wikipedia.org/wiki/Correctness_(computer_science) | wiki
+  - Spectral gap (physics) | https://en.wikipedia.org/wiki/Spectral_gap_(physics) | wiki
+  - Brainfuck | https://en.wikipedia.org/wiki/Brainfuck | wiki
+  - It from bit | https://en.wikipedia.org/wiki/It_from_bit | wiki
+  - Mathlib: Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
+  - Decidability (logic) | https://en.wikipedia.org/wiki/Decidability_(logic) | wiki
 ---
 # GapCorrectness: BF Programs Compute `hasGap`
 
-This file proves that the Brainfuck gap detector programs defined in
-`GapDetector.lean` correctly compute the `hasGap` function. Specifically:
+This file proves that the [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck)
+gap detector programs defined in `GapDetector.lean` correctly compute the
+`hasGap` function. Specifically:
 
 1. The **unary** BF program, when run on the unary encoding of a spectrum,
    produces output that agrees with `hasGap`.
@@ -29,23 +35,41 @@ This file proves that the Brainfuck gap detector programs defined in
 
 ## "It from Bit" context
 
-Wheeler's "It from Bit" thesis claims physical observables reduce to binary
-queries. Here we formalize the correctness of that reduction: the BF programs
-that detect spectral gaps are *provably faithful* to the mathematical definition
-`hasGap`. This bridges the gap between the mathematical specification (does this
-spectrum have a gap?) and the computational substrate (does this BF program
-output 1?).
+[Wheeler's](https://en.wikipedia.org/wiki/John_Archibald_Wheeler)
+"[It from Bit](https://en.wikipedia.org/wiki/It_from_bit)" thesis claims
+physical observables reduce to binary queries. Here we formalize the
+correctness of that reduction: the BF programs that detect
+[spectral gaps](https://en.wikipedia.org/wiki/Spectral_gap_(physics)) are
+*provably faithful* to the mathematical definition `hasGap`. This bridges
+the gap between the mathematical specification (does this spectrum have a
+gap?) and the computational substrate (does this BF program output 1?).
+
+The proof technique is
+[program verification](https://en.wikipedia.org/wiki/Formal_verification)
+via symbolic execution: trace the BF program through all possible inputs
+and show each path produces the correct output. This is analogous to
+[Hoare logic](https://en.wikipedia.org/wiki/Hoare_logic) reasoning about
+loop invariants and postconditions.
 
 ## Main results
 
-* `gapDetectorUnary_correct` — the unary BF program computes `hasGap`
-* `gapDetectorBitmap_correct` — the bitmap BF program computes `hasGap`
-* `unary_bitmap_agree` — both programs agree on bounded spectra
+* `PhysProof.gapDetectorUnary_correct` -- the unary BF program computes `hasGap`
+* `PhysProof.gapDetectorBitmap_correct` -- the bitmap BF program computes `hasGap`
+* `PhysProof.unary_bitmap_agree` -- both programs agree on bounded spectra
+
+## Connection to Yang-Mills
+
+These correctness theorems are essential for the `it_from_bit` capstone:
+they ensure that the BF program faithfully detects the same spectral gap
+that appears in the [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+problem. Without correctness, the "bit" side of "It from Bit" would be
+merely empirical, not formal.
 
 ## References
 
-* Wheeler, J. A. (1990), "Information, Physics, Quantum"
-* Müller, U. (1993), Brainfuck language specification
+* [Wheeler, J. A. (1990), "Information, Physics, Quantum"](https://philpapers.org/rec/WHEIFB)
+* [Mueller, U. (1993), Brainfuck language specification](https://en.wikipedia.org/wiki/Brainfuck)
+* [Carneiro (2019), "Formalizing computability theory"](https://arxiv.org/abs/1810.08380)
 -/
 
 import PhysProof.Foundations.ItFromBit.GapDetector

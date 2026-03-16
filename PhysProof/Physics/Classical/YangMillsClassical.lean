@@ -6,13 +6,21 @@ difficulty: hard
 blocks: ym_equations, maxwell
 blockedBy: curvature, hodge, units
 milestone: true
-desc: S[A] = (1/4g²) ∫_M Tr(F∧⋆F) — the Yang-Mills action functional for gauge connections
+desc: S[A] = (1/4g^2) integral_M Tr(F wedge star F) -- the Yang-Mills action functional for gauge connections
 relevance: THE central object. The Yang-Mills action defines the classical field theory whose quantization is the millennium problem. All of classical gauge theory (Maxwell, QCD, electroweak) is a special case.
 diffRationale: Requires Hodge star, Killing form trace, and integration of Lie-algebra-valued forms on Riemannian manifolds. Each component requires substantial infrastructure.
 ref: Yang & Mills, Phys. Rev. 96 (1954)
 url: https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory
 links:
-  - Clay: Yang-Mills and Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | wiki
+  - Yang-Mills theory (Wikipedia) | https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory | wiki
+  - Yang-Mills existence and mass gap (Wikipedia) | https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap | wiki
+  - Gauge theory (Wikipedia) | https://en.wikipedia.org/wiki/Gauge_theory | wiki
+  - Fiber bundle (Wikipedia) | https://en.wikipedia.org/wiki/Fiber_bundle | wiki
+  - Yang-Mills theory (nLab) | https://ncatlab.org/nlab/show/Yang-Mills+theory | wiki
+  - Clay: Yang-Mills and Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
+  - Jaffe & Witten, problem statement (PDF) | https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf | paper
+  - Bleecker, Gauge Theory and Variational Principles | https://store.doverpublications.com/products/9780486445464 | textbook
+  - Mathlib: Fderiv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html | mathlib
 ---
 # Classical Yang-Mills Theory
 
@@ -24,7 +32,7 @@ simple structure group G.
 
 - `Connection` : a Lie-algebra-valued 1-form A on M (working in a trivial
   bundle in a local patch; the global definition requires principal bundles)
-- `FieldStrength` (curvature) : Fmunu = d_mu A_nu - d_nu A_mu + [A_mu, A_nu]
+- `FieldStrength` (curvature) : F_{mu nu} = d_mu A_nu - d_nu A_mu + [A_mu, A_nu]
 - `yangMillsAction` : S[A] = -(1/2g^2) integral Tr(F wedge star F)
 - `isYangMillsSolution` : the Euler-Lagrange equation D star F = 0
 - `bianchi_identity` : DF = 0 (automatic from F = dA + A wedge A)
@@ -45,9 +53,10 @@ algebraic operations.
 
 ## References
 
-- Yang & Mills (1954), *Conservation of Isotopic Spin and Isotopic Gauge Invariance*
-- Jaffe & Witten (2000), *Yang-Mills Existence and Mass Gap* (Clay problem statement)
-- Bleecker, *Gauge Theory and Variational Principles*
+- [Yang & Mills (1954), *Conservation of Isotopic Spin and Isotopic Gauge Invariance*](https://doi.org/10.1103/PhysRev.96.191)
+- [Jaffe & Witten (2000), *Yang-Mills Existence and Mass Gap*](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf) (Clay problem statement)
+- [Bleecker, *Gauge Theory and Variational Principles*](https://store.doverpublications.com/products/9780486445464)
+- [Peskin & Schroeder, *An Introduction to Quantum Field Theory*](https://doi.org/10.1201/9780429503559), Ch. 15-16
 -/
 
 /- @dashboard
@@ -57,12 +66,19 @@ phase: 2
 difficulty: medium
 blocks: ym_mass_gap
 blockedBy: ym_action
-desc: d_A ⋆F_A = 0 — the Euler-Lagrange equations for the Yang-Mills action
+desc: d_A star F_A = 0 -- the Euler-Lagrange equations for the Yang-Mills action
 relevance: The Yang-Mills equations are the equations of motion for gauge fields. Classical solutions (instantons, monopoles) provide non-perturbative information about the quantum theory.
-diffRationale: Once the action is defined, the equations are the variational derivative δS/δA = 0. Medium — standard calculus of variations on manifolds.
+diffRationale: Once the action is defined, the equations are the variational derivative delta S / delta A = 0. Medium -- standard calculus of variations on manifolds.
 ref: Yang & Mills, Phys. Rev. 96 (1954)
 url: https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_equations
 links:
+  - Yang-Mills theory (Wikipedia) | https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory | wiki
+  - Bianchi identity (Wikipedia) | https://en.wikipedia.org/wiki/Bianchi_identity | wiki
+  - Instanton (Wikipedia) | https://en.wikipedia.org/wiki/Instanton | wiki
+  - Covariant derivative (Wikipedia) | https://en.wikipedia.org/wiki/Covariant_derivative | wiki
+  - Yang-Mills equations (nLab) | https://ncatlab.org/nlab/show/Yang-Mills+equation | wiki
+  - Peskin & Schroeder, QFT | https://doi.org/10.1201/9780429503559 | textbook
+  - Mathlib: Finset.sum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Group/Finset.html | mathlib
 -/
 
 import Mathlib
@@ -161,6 +177,10 @@ noncomputable def yangMillsAction {gAlg : Type*} [NormedAddCommGroup gAlg]
     (g : ℝ) (_hg : 0 < g)
     (A : GaugeField gAlg) : ℝ :=
   sorry
+  -- SORRY STATUS: Needs Hodge star, Killing form trace, 4D integration
+  -- DIFFICULTY: Unknown (infrastructure-blocked)
+  -- STRATEGY: Apply calculus of connection 1-forms, curvature 2-forms, bundle trivializations
+  -- REFERENCE: [Nakahara, *Geometry, Topology and Physics*](https://doi.org/10.1201/9781315275826)
 
 -- ============================================================
 -- Gauge transformations
@@ -174,6 +194,10 @@ noncomputable def gaugeTransform {G : Type*} [TopologicalSpace G] [Group G]
     (_gauge : (Fin 4 → ℝ) → G)
     (_A : GaugeField gAlg) : GaugeField gAlg :=
   ⟨sorry, sorry⟩
+  -- SORRY STATUS: Gauge transformation of connection -- needs adjoint representation
+  -- DIFFICULTY: Unknown (infrastructure-blocked)
+  -- STRATEGY: Implement adjoint action Ad(g) on Lie algebra, apply transformation law
+  -- REFERENCE: [Bleecker, *Gauge Theory and Variational Principles*](https://store.doverpublications.com/products/9780486445464), Ch. 3
 
 /-- The Yang-Mills action is gauge-invariant. -/
 theorem yangMillsAction_gauge_invariant {gAlg : Type*} [NormedAddCommGroup gAlg]
@@ -187,6 +211,10 @@ theorem yangMillsAction_gauge_invariant {gAlg : Type*} [NormedAddCommGroup gAlg]
       (gaugeTransform gauge A) =
     yangMillsAction bracket killingForm g_coupling hg A := by
   sorry
+  -- SORRY STATUS: Gauge invariance of YM action
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Use Ad-invariance of Killing form and covariance of field strength
+  -- REFERENCE: [Bleecker, *Gauge Theory and Variational Principles*](https://store.doverpublications.com/products/9780486445464), Ch. 3 Thm 3.3.1
 
 -- ============================================================
 -- Yang-Mills equations (Euler-Lagrange)
@@ -230,5 +258,10 @@ theorem bianchi_identity {gAlg : Type*} [NormedAddCommGroup gAlg]
     (covariantDerivative bracket A
       (fun y => fieldStrength bracket A y mu nu) x rho) = 0 := by
   sorry
+  -- SORRY STATUS: Bianchi identity D_A F = 0
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Expand using definition of F and D_A, collect antisymmetric terms,
+  --   use Schwarz symmetry of mixed partials and Jacobi identity for the bracket
+  -- REFERENCE: [Bleecker, *Gauge Theory and Variational Principles*](https://store.doverpublications.com/products/9780486445464), Ch. 3 section 3.3
 
 end PhysProof

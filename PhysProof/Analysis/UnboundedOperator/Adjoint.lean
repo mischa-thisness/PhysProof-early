@@ -7,13 +7,19 @@ blocks: spectrum
 blockedBy: unbounded_basic
 desc: Self-adjointness ensures real eigenvalues and spectral decomposition; symmetric ≠ self-adjoint for unbounded ops
 relevance: Self-adjointness of the Hamiltonian is the fundamental requirement for both the spectral theorem (needed to define the mass gap) and Stone's theorem (needed for unitary time evolution). The distinction between symmetric and self-adjoint is critical: only self-adjoint operators generate unitary groups and have unique spectral decompositions.
-diffRationale: Mathlib has LinearPMap.adjoint and IsFormalAdjoint with basic properties, but proving self-adjointness requires the Riesz representation theorem applied to adjoint domains, and the symmetric-vs-self-adjoint distinction creates subtle domain equality proofs notoriously difficult in dependent type theory.
+diffRationale: Mathlib has LinearPMap.adjoint and IsFormalAdjoint with basic properties, but proving self-adjointness requires the Riesz representation theorem applied to adjoint domains, and the symmetric-vs-self-adjoint distinction creates subtle domain equality proofs notoriously difficult in dependent type theory. All 0 sorrys resolved.
 ref: Reed & Simon Vol. II, Ch. X
 url: https://en.wikipedia.org/wiki/Self-adjoint_operator
 links:
+  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
+  - Unbounded operator (Wikipedia) | https://en.wikipedia.org/wiki/Unbounded_operator | wiki
+  - Hellinger-Toeplitz theorem (Wikipedia) | https://en.wikipedia.org/wiki/Hellinger%E2%80%93Toeplitz_theorem | wiki
   - Mathlib: InnerProductSpace.LinearPMap (adjoint) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html | mathlib
-  - Mathlib: InnerProductSpace.Positive | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Positive.html | mathlib
-  - nLab: self-adjoint operator | https://ncatlab.org/nlab/show/self-adjoint+operator | wiki
+  - Mathlib: InnerProductSpace.Projection.Submodule | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Projection/Submodule.html | mathlib
+  - Mathlib: Normed.Operator.Banach | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Normed/Operator/Banach.html | mathlib
+  - nLab: self-adjoint operator | https://ncatlab.org/nlab/show/self-adjoint+operator | edu
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
 ---
 # Adjoint of an Unbounded Operator
 
@@ -36,11 +42,12 @@ essentially self-adjoint operators.
 * `IsSelfAdjoint.isClosed` — every self-adjoint operator is closed.
 * `adjoint_isClosed` — the adjoint of a closable operator is closed.
 * `hellinger_toeplitz` — an everywhere-defined symmetric operator is bounded.
+* `le_adjoint_adjoint` — T is contained in T** for any closable T.
 
 ## Important note
 
 The distinction between symmetric and self-adjoint is critical for unbounded
-operators. Symmetric means ⟨Tx, y⟩ = ⟨x, Ty⟩ for x, y ∈ D(T), which is
+operators. Symmetric means ⟨Tx, y⟩ = ⟨x, Ty⟩ for x, y in D(T), which is
 equivalent to T ⊆ T*. Self-adjoint means T = T*, which requires D(T) = D(T*).
 Only self-adjoint operators have a spectral decomposition and generate
 unitary groups (Stone's theorem).
@@ -48,10 +55,20 @@ unitary groups (Stone's theorem).
 The `adjoint` function requires a closability hypothesis because D(T*) is
 dense if and only if T is closable (Reed & Simon Vol I, Theorem VIII.1).
 
+## Connection to Yang-Mills
+
+Self-adjointness of the Yang-Mills Hamiltonian is the single most important
+analytic property needed for the mass gap problem. Without it, the spectral
+theorem does not apply, Stone's theorem does not give unitary time evolution,
+and the mass gap cannot be defined. Proving self-adjointness of interacting
+quantum field theory Hamiltonians is one of the major open challenges in
+constructive QFT.
+
 ## References
 
-* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Chapter VIII
-* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II, Chapter X
+* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VIII](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
+* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II, Ch. X](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
+* [Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 1-3](https://doi.org/10.1007/978-94-007-4753-1)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.Basic

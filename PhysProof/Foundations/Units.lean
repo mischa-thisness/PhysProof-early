@@ -6,33 +6,55 @@ difficulty: easy
 blocks: ym_action, phys_constants
 blockedBy:
 desc: Type-safe dimensional analysis preventing unit errors in physics formulas
-relevance: The Yang-Mills action S[A] = (1/4g²) ∫ Tr(F∧⋆F) involves coupling constants, field strengths, and integration measures that must be dimensionally consistent. Type-safe units prevent errors in the Lagrangian, Hamiltonian, and mass gap definition (Δ has dimensions of energy/mass).
-diffRationale: Lean4 already has lean-units on Reservoir and a formal arXiv paper proving dimensions form an abelian group. PhysLean defines SI base units with NormedSpace structure. This is mostly integration work, not new mathematics.
+relevance: The Yang-Mills action S[A] = (1/4g^2) integral Tr(F wedge *F) involves coupling constants, field strengths, and integration measures that must be dimensionally consistent. Type-safe units prevent errors in the Lagrangian, Hamiltonian, and mass gap definition (Delta has dimensions of energy/mass).
+diffRationale: 0 sorrys. Dimension forms a fully proved AddCommGroup. Quantity operations (add, mul, div, zpow, smul) are all complete. Common dimensions defined.
 ref: Buckingham pi theorem
 url: https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem
 links:
-  - Formalizing Dimensional Analysis in Lean (arXiv:2509.13142) | https://arxiv.org/abs/2509.13142 | paper
+  - Dimensional analysis (Wikipedia) | https://en.wikipedia.org/wiki/Dimensional_analysis | wiki
+  - International System of Units (Wikipedia) | https://en.wikipedia.org/wiki/International_System_of_Units | wiki
+  - Buckingham pi theorem (Wikipedia) | https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem | wiki
+  - Formalizing Dimensional Analysis in Lean (arXiv) | https://arxiv.org/abs/2509.13142 | paper
   - lean-units: Compile-time dimensional analysis for Lean 4 | https://reservoir.lean-lang.org/@ecyrbe/lean-units | lean
   - PhysLean: Digitalizing Physics in Lean 4 | https://physlean.com/ | lean
+  - Mathlib: AddCommGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Defs.html | mathlib
+  - Natural units (Wikipedia) | https://en.wikipedia.org/wiki/Natural_units | wiki
+  - SI base unit (Wikipedia) | https://en.wikipedia.org/wiki/SI_base_unit | wiki
 ---
 # Dimensional Analysis Type System
 
 This file formalises a simple dimensional analysis type system for physics.
 Dimensions are represented as integer exponents of the seven SI base dimensions:
   L (length), M (mass), T (time), I (current),
-  Θ (temperature), N (amount), J (luminosity).
+  Theta (temperature), N (amount), J (luminosity).
 
 ## Main definitions
 
-- `Dimension` : the additive group of dimensions (integer vectors)
+- `Dimension` : the additive group of dimensions (integer vectors in Z^7)
 - `Quantity` : a real value tagged with a `Dimension`
 - Instances for arithmetic on `Quantity` that enforce dimensional consistency
-- Common dimension abbreviations (length, mass, time, energy, …)
+- Common dimension abbreviations (length, mass, time, energy, action, ...)
 
-## Sorry status
+## Connection to Yang-Mills
 
-All instances are `sorry`-bodied stubs.  The type signatures are the
-scientific contribution; filling in the proofs is mechanical.
+Dimensional analysis constrains the Yang-Mills Lagrangian:
+- The gauge field A_mu has dimension L^{-1} (in natural units)
+- The field strength F_{mu nu} has dimension L^{-2}
+- The action S[A] = (1/4g^2) integral Tr(F wedge *F) must be dimensionless
+- The mass gap Delta has dimension of energy = M L^2 T^{-2}
+Type-safe units catch sign and dimension errors at compile time.
+
+## Proved results
+
+The `Dimension` type forms a complete `AddCommGroup`, with all algebraic
+laws (associativity, commutativity, inverses) fully proved. The simp lemmas
+for component access are registered for automation.
+
+## References
+
+* [Buckingham, *On physically similar systems*, Phys. Rev. 4 (1914)](https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem)
+* [Formalizing Dimensional Analysis in Lean, arXiv:2509.13142](https://arxiv.org/abs/2509.13142)
+* [International System of Units (Wikipedia)](https://en.wikipedia.org/wiki/International_System_of_Units)
 -/
 
 import Mathlib

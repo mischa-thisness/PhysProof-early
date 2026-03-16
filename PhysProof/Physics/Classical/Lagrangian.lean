@@ -11,6 +11,15 @@ diffRationale: Requires calculus of variations on function spaces, which Mathlib
 ref: Arnold, Mathematical Methods of Classical Mechanics, Ch. 1-3
 url: https://en.wikipedia.org/wiki/Lagrangian_mechanics
 links:
+  - Lagrangian mechanics (Wikipedia) | https://en.wikipedia.org/wiki/Lagrangian_mechanics | wiki
+  - Euler-Lagrange equation (Wikipedia) | https://en.wikipedia.org/wiki/Euler%E2%80%93Lagrange_equation | wiki
+  - Action (physics) (Wikipedia) | https://en.wikipedia.org/wiki/Action_(physics) | wiki
+  - Calculus of variations (Wikipedia) | https://en.wikipedia.org/wiki/Calculus_of_variations | wiki
+  - Lagrangian mechanics (nLab) | https://ncatlab.org/nlab/show/Lagrangian+mechanics | wiki
+  - Arnold, Mathematical Methods of Classical Mechanics | https://doi.org/10.1007/978-1-4757-2063-1 | textbook
+  - Mathlib: IntervalIntegral | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Integral/IntervalIntegral.html | mathlib
+  - Mathlib: ContDiff | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/ContDiff/Basic.html | mathlib
+  - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
 ---
 # Lagrangian Mechanics
 
@@ -31,10 +40,19 @@ Euler-Lagrange equations.
 All proofs are sorry-filled stubs.  The type signatures encode the
 mathematical content.
 
+## Connection to Yang-Mills
+
+The Yang-Mills action S[A] = (1/4g^2) integral Tr(F wedge star F) is a
+Lagrangian with the gauge connection A as the dynamical variable and the
+field strength F as a generalised velocity. The Yang-Mills equations are
+precisely the Euler-Lagrange equations for this action. Every concept
+here -- action, stationarity, Euler-Lagrange -- carries over directly.
+
 ## References
 
-- Arnold, *Mathematical Methods of Classical Mechanics*, Ch. 3-4
-- Marsden & Ratiu, *Introduction to Mechanics and Symmetry*
+- [Arnold, *Mathematical Methods of Classical Mechanics*](https://doi.org/10.1007/978-1-4757-2063-1), Ch. 3-4
+- [Marsden & Ratiu, *Introduction to Mechanics and Symmetry*](https://doi.org/10.1007/978-0-387-21792-5)
+- [Goldstein, Poole & Safko, *Classical Mechanics*](https://en.wikipedia.org/wiki/Classical_Mechanics_(Goldstein))
 -/
 
 import Mathlib
@@ -134,6 +152,6 @@ theorem action_stationary_iff_eulerLagrange
   -- DIFFICULTY: Medium (requires integration by parts)
   -- STRATEGY: Differentiate under the integral sign, integrate by parts,
   --   use the fundamental lemma of calculus of variations
-  -- REFERENCE: Arnold, MMoCM, Theorem 12.3
+  -- REFERENCE: [Arnold, MMoCM, Theorem 12.3](https://doi.org/10.1007/978-1-4757-2063-1)
 
 end PhysProof

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-15T22:09:15.700011",
+  "generated": "2026-03-15T22:15:00.593776",
   "stats": {
     "total": 186,
     "total_sorry_tokens": 260,
@@ -1350,7 +1350,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 291,
+      "line": 292,
       "name": "def gapDetectorBitmapStr",
       "kind": "def",
       "decl_name": "gapDetectorBitmapStr",
@@ -1370,7 +1370,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 304,
+      "line": 306,
       "name": "theorem parse_bitmap",
       "kind": "theorem",
       "decl_name": "parse_bitmap",
@@ -2790,7 +2790,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 135,
+      "line": 136,
       "name": "def TightBindingHamiltonian.toCLM",
       "kind": "def",
       "decl_name": "TightBindingHamiltonian.toCLM",
@@ -2810,7 +2810,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 148,
+      "line": 150,
       "name": "def TightBindingHamiltonian.toUnboundedOperator",
       "kind": "def",
       "decl_name": "TightBindingHamiltonian.toUnboundedOperator",
@@ -2830,7 +2830,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 161,
+      "line": 164,
       "name": "theorem TightBindingHamiltonian.isSelfAdjoint",
       "kind": "theorem",
       "decl_name": "TightBindingHamiltonian.isSelfAdjoint",
@@ -2850,7 +2850,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 174,
+      "line": 177,
       "name": "theorem TightBindingHamiltonian.spectrum_eq_eigenvalues",
       "kind": "theorem",
       "decl_name": "TightBindingHamiltonian.spectrum_eq_eigenvalues",
@@ -3370,7 +3370,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 56,
+      "line": 79,
       "name": "def ContinuumLimitExists",
       "kind": "def",
       "decl_name": "ContinuumLimitExists",
@@ -3390,7 +3390,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 62,
+      "line": 88,
       "name": "def ContinuumMassGap",
       "kind": "def",
       "decl_name": "ContinuumMassGap",
@@ -3410,14 +3410,14 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 70,
+      "line": 99,
       "name": "theorem yang_mills_continuum_limit",
       "kind": "theorem",
       "decl_name": "yang_mills_continuum_limit",
       "status": "open",
       "difficulty": "very-hard",
       "sorry_count": 1,
-      "description": "The mass gap survives: lim_{a->0} Delta(a) = Delta > 0.",
+      "description": "The full Yang-Mills continuum limit theorem: For any compact gauge group G, the lattice Yang-Mills theory has a continuum limit satisfying OS axioms with a positive mass gap.",
       "strategy": "Combine Balaban's UV stability with cluster expansion",
       "reference": "[Jaffe & Witten (2000), Clay Millennium Problem Statement](https://scholar.google.com/scholar?q=Jaffe%20%26%20Witten%20%282000%29%2C%20Clay%20Millennium%20Problem%20Statement)",
       "estimated_lines": 0,
@@ -4290,7 +4290,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 60,
+      "line": 84,
       "name": "def scalingDegree",
       "kind": "def",
       "decl_name": "scalingDegree",
@@ -4310,7 +4310,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 76,
+      "line": 100,
       "name": "theorem distribution_extension_exists",
       "kind": "theorem",
       "decl_name": "distribution_extension_exists",
@@ -4330,7 +4330,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 88,
+      "line": 112,
       "name": "def timeOrderedProduct",
       "kind": "def",
       "decl_name": "timeOrderedProduct",
@@ -4910,7 +4910,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 109,
+      "line": 111,
       "name": "def yangMillsEuclideanAction",
       "kind": "def",
       "decl_name": "yangMillsEuclideanAction",
@@ -4930,7 +4930,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 127,
+      "line": 132,
       "name": "def YMEuclideanMeasure",
       "kind": "def",
       "decl_name": "YMEuclideanMeasure",
@@ -4950,7 +4950,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 142,
+      "line": 149,
       "name": "def ymSchwingerFunction",
       "kind": "def",
       "decl_name": "ymSchwingerFunction",
@@ -4970,7 +4970,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 180,
+      "line": 190,
       "name": "theorem ym_exponential_decay",
       "kind": "theorem",
       "decl_name": "ym_exponential_decay",
@@ -4990,7 +4990,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 193,
+      "line": 208,
       "name": "def ymOSTheory",
       "kind": "def",
       "decl_name": "ymOSTheory",
@@ -5010,7 +5010,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 204,
+      "line": 219,
       "name": "theorem ym_wightman_from_os",
       "kind": "theorem",
       "decl_name": "ym_wightman_from_os",
@@ -5050,7 +5050,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 128,
+      "line": 129,
       "name": "theorem spectral_gap_hierarchy",
       "kind": "theorem",
       "decl_name": "spectral_gap_hierarchy",
@@ -5090,7 +5090,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 141,
+      "line": 142,
       "name": "theorem spectral_gap_undecidable",
       "kind": "theorem",
       "decl_name": "spectral_gap_undecidable",
@@ -5110,7 +5110,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 165,
+      "line": 166,
       "name": "theorem gap_detector_correct_but_not_universal",
       "kind": "theorem",
       "decl_name": "gap_detector_correct_but_not_universal",
@@ -5150,7 +5150,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 210,
+      "line": 204,
       "name": "theorem yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_lattice_mass_gap",
@@ -5170,7 +5170,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 222,
+      "line": 219,
       "name": "theorem yang_mills_3d_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap",
@@ -8350,7 +8350,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "body": "# Continuum Limit of Lattice Gauge Theory\n\nThe continuum limit takes lattice spacing a -> 0 while tuning the bare\ncoupling g(a) via the renormalization group to maintain a fixed physical scale.\n\n## This IS the Millennium Problem\n\nProving the continuum limit exists AND preserves the mass gap is the core\ncontent of the Yang-Mills existence and mass gap problem.\n\n## Main definitions\n\n* `PhysProof.RGFlow` -- renormalization group flow g(a)\n* `PhysProof.AsymptoticFreedom` -- g(a) -> 0 as a -> 0\n* `PhysProof.ContinuumLimitExists` -- Schwinger functions converge\n* `PhysProof.ContinuumMassGap` -- mass gap survives the limit\n\n## References\n\n* Balaban, Commun. Math. Phys. 95-122 (1984-1989)\n* Jaffe & Witten (2000), Clay Millennium Problem Statement",
+      "body": "# Continuum Limit of Lattice Gauge Theory\n\nThe continuum limit is the process of taking the lattice spacing a -> 0 while\ntuning the bare coupling g(a) via the renormalization group to maintain fixed\nphysical observables. This is where the lattice regularization meets the\ncontinuum theory.\n\n## This IS the Millennium Problem\n\nProving that the continuum limit of 4D Yang-Mills lattice gauge theory\n(a) exists, (b) satisfies the OS axioms (or equivalently Wightman axioms),\nand (c) has a positive mass gap Delta > 0 -- this is precisely the Clay\nMillennium Prize problem on Yang-Mills existence and mass gap.\n\nThe key difficulty is controlling the theory across all length scales\nsimultaneously. Asymptotic freedom (Gross, Wilczek, Politzer 1973, Nobel\n2004) tells us the coupling g(a) -> 0 as a -> 0, which means the UV\nbehavior is perturbatively tractable. But the mass gap is a fundamentally\nnon-perturbative phenomenon -- it requires controlling the IR behavior\nwhere the coupling is strong.\n\nBalaban's monumental series of papers (1984-1989) established UV stability\nfor 4D lattice Yang-Mills using a rigorous multi-scale renormalization group,\nbut did not complete the mass gap. This remains the frontier.\n\n## Main definitions\n\n* `RGFlow` -- renormalization group flow for the gauge coupling g(a)\n* `AsymptoticFreedom` -- g(a) -> 0 as a -> 0+\n* `ContinuumLimitExists` -- Schwinger functions converge as a -> 0\n* `ContinuumMassGap` -- the mass gap Delta survives the limit\n\n## References\n\n* [Balaban, Commun. Math. Phys. 95-122 (1984-1989)](https://link.springer.com/article/10.1007/BF01215223)\n* [Jaffe & Witten, Clay Millennium Problem Statement](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\n* [Glimm & Jaffe, *Quantum Physics*](https://doi.org/10.1007/978-1-4612-4728-9)",
       "id": "continuum",
       "label": "Continuum Limit",
       "phase": 4,
@@ -8369,9 +8369,44 @@
       "url": "https://en.wikipedia.org/wiki/Continuum_limit",
       "links": [
         {
-          "title": "Balaban: RG approach (1984)",
+          "title": "Continuum limit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Continuum_limit",
+          "type": "wiki"
+        },
+        {
+          "title": "Renormalization group (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Renormalization_group",
+          "type": "wiki"
+        },
+        {
+          "title": "Asymptotic freedom (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Asymptotic_freedom",
+          "type": "wiki"
+        },
+        {
+          "title": "Balaban, RG approach (1984)",
           "url": "https://link.springer.com/article/10.1007/BF01215223",
           "type": "paper"
+        },
+        {
+          "title": "Jaffe & Witten, Clay Problem Statement",
+          "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+          "type": "paper"
+        },
+        {
+          "title": "Glimm & Jaffe, Quantum Physics",
+          "url": "https://doi.org/10.1007/978-1-4612-4728-9",
+          "type": "paper"
+        },
+        {
+          "title": "Montvay & Munster, Quantum Fields on a Lattice",
+          "url": "https://doi.org/10.1017/CBO9780511470783",
+          "type": "paper"
+        },
+        {
+          "title": "Filter.Tendsto (Mathlib)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Basic.html",
+          "type": "mathlib"
         }
       ],
       "status": "blocked",
@@ -8752,7 +8787,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "body": "# Epstein-Glaser Renormalization\n\nCausal perturbation theory (Epstein-Glaser) provides a mathematically\nrigorous approach to renormalization in quantum field theory.\n\nThe key idea: instead of introducing UV cutoffs and taking limits,\ndefine time-ordered products inductively using causality and Lorentz\ncovariance, with renormalization arising as the ambiguity in extending\ndistributions from the complement of diagonals to all of spacetime.\n\n## Main definitions\n\n* `PhysProof.causallyPrecedes` \u2014 causal ordering on Minkowski spacetime\n* `PhysProof.spacelikeSeparated` \u2014 spacelike separation of points\n* `PhysProof.scalingDegree` \u2014 Steinmann scaling degree of a distribution\n* `PhysProof.distribution_extension_exists` \u2014 extension of distributions across diagonals\n* `PhysProof.timeOrderedProduct` \u2014 inductively defined T-products\n\n## References\n\n* Epstein & Glaser, Ann. Inst. Henri Poincar\u00e9 A 19 (1973)\n* Scharf, *Finite Quantum Electrodynamics*",
+      "body": "# Epstein-Glaser Renormalization (Causal Perturbation Theory)\n\nThe Epstein-Glaser approach (1973) provides a mathematically rigorous framework\nfor perturbative renormalization in quantum field theory. Unlike traditional\nmethods that introduce UV cutoffs and perform dubious subtractions of\ninfinities, the EG method constructs the renormalized theory directly:\n\n**Core idea:** Time-ordered products T_n(x_1,...,x_n) of field operators are\ndefined inductively using causality. When all arguments are causally ordered\n(no two points spacelike-separated), the T-product is uniquely determined.\nThe non-trivial step is extending T_n to coincident points (the diagonals\nx_i = x_j), where the traditional approach encounters UV divergences.\n\n**Renormalization = distribution extension:** The T-products away from\ndiagonals are well-defined distributions on R^{4n} \\ diagonals. Extending\nthem to all of R^{4n} is a mathematically well-posed problem in distribution\ntheory. The extension exists (by a theorem of Hormander) but is not unique --\nthe ambiguity is precisely the renormalization freedom, parameterized by\nfinitely many constants at each order (the renormalization conditions).\n\nThe Steinmann scaling degree sd(T) controls the singularity: if sd(T) < 4n,\nthe extension is unique; otherwise there is an ambiguity of order\nsd(T) - 4n + 1 derivatives of delta functions at the diagonal.\n\n## Main definitions\n\n* `causallyPrecedes` -- causal ordering on Minkowski spacetime\n* `spacelikeSeparated` -- spacelike separation of spacetime points\n* `scalingDegree` -- Steinmann scaling degree of a distribution\n* `distribution_extension_exists` -- extension of distributions across diagonals\n* `timeOrderedProduct` -- inductively defined T-products (Bogoliubov construction)\n\n## References\n\n* Epstein & Glaser, [Ann. Inst. Henri Poincare A 19 (1973)](https://doi.org/10.1007/BF01645738)\n* Scharf, *Finite Quantum Electrodynamics* (2nd ed., 1995)\n* [Bogolubov et al., *General Principles of QFT*](https://doi.org/10.1007/978-94-009-0491-0)",
       "id": "epstein_glaser",
       "label": "Epstein-Glaser",
       "phase": 3,
@@ -8764,6 +8799,53 @@
       "diffRationale": "Core construction requires extending distributions defined away from diagonals to all of spacetime. Demands tempered distributions, wavefront set analysis, and inductive Bogoliubov construction.",
       "ref": "Epstein & Glaser (1973)",
       "url": "https://en.wikipedia.org/wiki/Causal_perturbation_theory",
+      "links": [
+        {
+          "title": "Causal perturbation theory (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Causal_perturbation_theory",
+          "type": "wiki"
+        },
+        {
+          "title": "Causal perturbation theory (nLab)",
+          "url": "https://ncatlab.org/nlab/show/causal+perturbation+theory",
+          "type": "wiki"
+        },
+        {
+          "title": "Renormalization (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Renormalization",
+          "type": "wiki"
+        },
+        {
+          "title": "Distribution (mathematics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Distribution_(mathematics)",
+          "type": "wiki"
+        },
+        {
+          "title": "Bogoliubov's edge-of-the-wedge theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Edge-of-the-wedge_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "Streater & Wightman, PCT, Spin and Statistics",
+          "url": "https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that",
+          "type": "paper"
+        },
+        {
+          "title": "Bogolubov et al., General Principles of QFT",
+          "url": "https://doi.org/10.1007/978-94-009-0491-0",
+          "type": "paper"
+        },
+        {
+          "title": "SchwartzMap (Mathlib)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Schwartz/Basic.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Schwartz space deriv (Mathlib)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace/Deriv.html",
+          "type": "mathlib"
+        }
+      ],
       "status": "ready",
       "sorry_count": 4
     },

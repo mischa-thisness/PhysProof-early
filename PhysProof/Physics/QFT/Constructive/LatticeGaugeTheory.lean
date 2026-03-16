@@ -11,36 +11,56 @@ diffRationale: Requires a lattice structure with link variables in compact Lie g
 ref: Wilson (1974)
 url: https://en.wikipedia.org/wiki/Lattice_gauge_theory
 links:
+  - Lattice gauge theory (Wikipedia) | https://en.wikipedia.org/wiki/Lattice_gauge_theory | wiki
+  - Wilson loop (Wikipedia) | https://en.wikipedia.org/wiki/Wilson_loop | wiki
+  - Kenneth G. Wilson (Wikipedia) | https://en.wikipedia.org/wiki/Kenneth_G._Wilson | wiki
+  - Confinement (Wikipedia) | https://en.wikipedia.org/wiki/Color_confinement | wiki
+  - Montvay & Munster, Quantum Fields on a Lattice | https://doi.org/10.1017/CBO9780511470783 | paper
+  - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | paper
+  - Jaffe & Witten, Clay Problem Statement | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
+  - CompactSpace (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Compactness/Compact.html | mathlib
+  - Haar measure (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Haar/Basic.html | mathlib
 ---
 # Lattice Gauge Theory
 
-This file formalizes the lattice regularization of gauge theories,
-where continuous spacetime is replaced by a discrete lattice ℤᵈ
-and gauge fields become group-valued variables on lattice links.
+Lattice gauge theory is the primary non-perturbative approach to quantum
+field theory. Introduced by Kenneth Wilson in 1974, the key insight is that
+gauge theories can be discretized on a spacetime lattice while preserving
+exact gauge invariance at every stage -- unlike most other regularizations
+which break gauge symmetry and must restore it in the limit.
+
+The continuous spacetime R^d is replaced by a finite lattice Lambda = Z_L^d.
+The gauge field, which in the continuum is a Lie-algebra-valued 1-form A_mu(x),
+becomes a group element U_{x,mu} in G assigned to each oriented link
+(x, x + mu_hat). This is the parallel transporter along that link:
+U_{x,mu} ~ exp(i a g A_mu(x)) where a is the lattice spacing.
+
+The Wilson action is built from plaquettes -- elementary square faces of the
+lattice. The plaquette variable U_p = U_{x,mu} U_{x+mu,nu} U_{x+nu,mu}^{-1}
+U_{x,nu}^{-1} approximates the field strength, and the action
+S_W = beta sum_p (1 - (1/N) Re Tr U_p) reproduces the continuum Yang-Mills
+action S = (1/4g^2) integral |F|^2 as a -> 0.
+
+Wilson's area law criterion: if <W(C)> ~ exp(-sigma * Area(C)) for large
+loops C, the theory exhibits confinement with string tension sigma.
 
 ## Main definitions
 
-* `PhysProof.LatticeSites` — a finite hypercubic lattice Λ ⊂ ℤᵈ
-* `PhysProof.LatticeLinkVar` — an oriented link on the lattice
-* `PhysProof.GaugeConfig` — assignment of group elements to links
-* `PhysProof.Plaquette` — elementary square face of the lattice
-* `PhysProof.plaquetteVariable` — ordered product of link variables around a plaquette
-* `PhysProof.wilsonAction` — S_W = β Σ_p (1 - (1/N) Re Tr U_p)
-* `PhysProof.wilsonLoop` — trace of path-ordered product around a loop
-* `PhysProof.LatticeMassGap` — spectral gap of the transfer matrix
-
-## Physics context
-
-Wilson (1974) showed that gauge theories can be regularized on a
-lattice while preserving exact gauge invariance. The gauge field
-on each link ℓ = (x, x+μ̂) is a group element U_ℓ ∈ G, and the
-action is built from traces of products around elementary plaquettes.
+* `LatticeSites` -- finite hypercubic lattice Lambda in Z^d
+* `LatticeLinkVar` -- oriented link (site, direction)
+* `GaugeConfig` -- assignment of group elements to links
+* `Plaquette` -- elementary square face of the lattice
+* `plaquetteVariable` -- ordered product U_p around a plaquette
+* `wilsonAction` -- S_W = beta sum_p (1 - (1/N) Re Tr U_p)
+* `wilsonLoop` -- Tr(product_{l in C} U_l) for a closed loop C
+* `LatticeMassGap` -- spectral gap of the transfer matrix
 
 ## References
 
-* Wilson, Phys. Rev. D 10, 2445 (1974)
+* Wilson, [Phys. Rev. D 10, 2445 (1974)](https://doi.org/10.1103/PhysRevD.10.2445)
 * Creutz, *Quarks, Gluons and Lattices*
-* Kogut, Rev. Mod. Phys. 51, 659 (1979)
+* Kogut, [Rev. Mod. Phys. 51, 659 (1979)](https://doi.org/10.1103/RevModPhys.51.659)
+* [Montvay & Munster, *Quantum Fields on a Lattice*](https://doi.org/10.1017/CBO9780511470783)
 -/
 
 /- @dashboard
@@ -54,8 +74,13 @@ desc: Wilson lattice action using path-ordered exponentials around plaquettes
 relevance: The standard lattice discretization of Yang-Mills: S_W = beta sum (1 - (1/N) Re Tr U_p). Converges to the continuum Yang-Mills action as a -> 0.
 diffRationale: A finite sum of traces of products of group elements. Medium from proving the correct classical limit.
 ref: Wilson (1974), Phys. Rev. D 10
-url: https://en.wikipedia.org/wiki/Wilson_action
+url: https://en.wikipedia.org/wiki/Wilson_loop
 links:
+  - Wilson loop (Wikipedia) | https://en.wikipedia.org/wiki/Wilson_loop | wiki
+  - Lattice gauge theory (Wikipedia) | https://en.wikipedia.org/wiki/Lattice_gauge_theory | wiki
+  - Montvay & Munster, Quantum Fields on a Lattice | https://doi.org/10.1017/CBO9780511470783 | paper
+  - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | paper
+  - Jaffe & Witten, Clay Problem Statement | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
 -/
 
 /- @dashboard
@@ -72,9 +97,14 @@ diffRationale: Requires cluster expansion methods (Glimm-Jaffe-Spencer) or Balab
 ref: Balaban (1984-1989) series
 url: https://en.wikipedia.org/wiki/Lattice_gauge_theory
 links:
-  - Spectrum (ContinuousLinearMap) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/NormedSpace/Spectrum.html | mathlib
-  - Transfer matrix (Wikipedia) | https://en.wikipedia.org/wiki/Transfer-matrix_method | wiki
+  - Lattice gauge theory (Wikipedia) | https://en.wikipedia.org/wiki/Lattice_gauge_theory | wiki
+  - Transfer matrix method (Wikipedia) | https://en.wikipedia.org/wiki/Transfer-matrix_method_(statistical_mechanics) | wiki
   - Cluster expansion (Wikipedia) | https://en.wikipedia.org/wiki/Cluster_expansion | wiki
+  - Montvay & Munster, Quantum Fields on a Lattice | https://doi.org/10.1017/CBO9780511470783 | paper
+  - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | paper
+  - Jaffe & Witten, Clay Problem Statement | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
+  - Spectrum (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/NormedSpace/Spectrum.html | mathlib
+  - Bochner integral (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Integral/Bochner/Basic.html | mathlib
 -/
 
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
@@ -113,8 +143,10 @@ def plaquetteVariable {L : ℕ}
     (p : Plaquette d L) : G := by
   sorry
   -- SORRY STATUS: Product of 4 link variables around plaquette
-  -- DIFFICULTY: Easy
-  -- STRATEGY: Direct product of link variables in the correct order.
+  -- DIFFICULTY: easy
+  -- STRATEGY: Direct product of link variables in the correct order:
+  --   U_p = U_{x,mu} * U_{x+mu,nu} * U_{x+nu,mu}^{-1} * U_{x,nu}^{-1}
+  -- REFERENCE: Wilson, Phys. Rev. D 10, 2445 (1974)
 
 /-- The Wilson action for a lattice gauge theory with gauge group G.
 
@@ -129,9 +161,10 @@ def wilsonAction {L : ℕ}
     (config : GaugeConfig d L G) : ℝ := by
   sorry
   -- SORRY STATUS: Wilson action functional
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Sum over all plaquettes of β(1 - (1/N) Re Tr(U_p)).
-  -- REFERENCE: Wilson (1974), Eq. (2)
+  -- DIFFICULTY: medium
+  -- STRATEGY: Sum over all plaquettes of beta * (1 - (1/N) Re Tr(U_p)).
+  --   Requires enumerating plaquettes and computing traces.
+  -- REFERENCE: Wilson, Phys. Rev. D 10, 2445 (1974), Eq. (2)
 
 /-- A gauge transformation on the lattice: assignment of group elements
     to lattice sites. Under a gauge transformation g, the link variable
@@ -149,10 +182,10 @@ theorem wilsonAction_gauge_invariant {L : ℕ}
     wilsonAction d G β tr dimRep config' = wilsonAction d G β tr dimRep config := by
   sorry
   -- SORRY STATUS: Gauge invariance of Wilson action
-  -- DIFFICULTY: Easy
-  -- STRATEGY: Plaquette variable U_p transforms as g(x) U_p g(x)⁻¹,
+  -- DIFFICULTY: easy
+  -- STRATEGY: Plaquette variable U_p transforms as g(x) U_p g(x)^{-1},
   --   so Tr(U_p) is invariant by cyclic property of trace.
-  -- REFERENCE: Creutz, Quarks Gluons and Lattices, Ch. 6
+  -- REFERENCE: Creutz, Quarks, Gluons and Lattices, Ch. 6
 
 /-- The Wilson loop: trace of the path-ordered product of link
     variables around a closed loop C on the lattice.
@@ -166,8 +199,10 @@ def wilsonLoop {L : ℕ}
     (loop : List (LatticeLinkVar d L)) : ℂ := by
   sorry
   -- SORRY STATUS: Wilson loop observable
-  -- DIFFICULTY: Easy
-  -- STRATEGY: Product of link variables along the loop, then trace.
+  -- DIFFICULTY: easy
+  -- STRATEGY: Product of link variables along the loop, then trace:
+  --   W(C) = Tr(product_{l in loop} config(l))
+  -- REFERENCE: Wilson, Phys. Rev. D 10, 2445 (1974)
 
 /-- The lattice mass gap: spectral gap of the transfer matrix.
     The mass gap on a lattice of spacing a is defined as
@@ -179,9 +214,9 @@ def LatticeMassGap {L : ℕ}
     : ℝ := by
   sorry
   -- SORRY STATUS: Lattice mass gap from transfer matrix eigenvalues
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Define as -log(λ₁/λ₀)/a where λ₀ > λ₁ > 0 are
-  --   the two largest eigenvalues.
+  -- DIFFICULTY: hard
+  -- STRATEGY: Define as -log(lambda_1/lambda_0)/a where lambda_0 > lambda_1 > 0
+  --   are the two largest eigenvalues of the transfer matrix
   -- REFERENCE: Kogut, Rev. Mod. Phys. 51, 659 (1979)
 
 end PhysProof.Constructive
