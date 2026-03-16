@@ -700,7 +700,7 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T13:23:04-06:00 -->
+<!-- Last updated: 2026-03-16T14:57:21-06:00 -->
 
 ## Current Project State
 
@@ -712,9 +712,9 @@ warning: PhysProof/Targets/MassGapFromOS.lean:219:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 174
-- Done: 83
-- Ready: 174
+- Open: 164
+- Done: 93
+- Ready: 164
 - Blocked: 0
 - Stuck: 0
 
@@ -732,7 +732,7 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       30 sessions
+       31 sessions
 
 ### Next Priority
-Target the `WightmanAxioms.lean` and `OperatorValuedDistribution.lean` to ensure they map cleanly onto Mathlib's newly added Tempered Distributions infrastructure.
+Target Phase 2 (Geometry) and ensure the `PrincipalBundle` and `Connection` structures correctly utilize `SmoothManifoldWithCorners` to avoid unification failures in the Yang-Mills action.

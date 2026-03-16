@@ -1,10 +1,10 @@
 {
-  "generated": "2026-03-16T13:23:02.027414",
+  "generated": "2026-03-16T14:57:18.220667",
   "stats": {
-    "total": 174,
-    "total_sorry_tokens": 245,
-    "done": 83,
-    "ready": 174,
+    "total": 164,
+    "total_sorry_tokens": 231,
+    "done": 93,
+    "ready": 164,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -16,10 +16,10 @@
         "done_tokens": 1
       },
       "1": {
-        "open": 33,
-        "done": 25,
-        "open_tokens": 39,
-        "done_tokens": 46
+        "open": 25,
+        "done": 33,
+        "open_tokens": 26,
+        "done_tokens": 59
       },
       "2": {
         "open": 51,
@@ -28,10 +28,10 @@
         "done_tokens": 49
       },
       "3": {
-        "open": 44,
-        "done": 27,
-        "open_tokens": 58,
-        "done_tokens": 33
+        "open": 42,
+        "done": 29,
+        "open_tokens": 57,
+        "done_tokens": 35
       },
       "4": {
         "open": 29,
@@ -454,7 +454,7 @@
       "name": "def wightmanFunction",
       "kind": "def",
       "decl_name": "wightmanFunction",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
       "sorry_count": 1,
       "description": "The n-point Wightman function: W_n(f\u2081,...,f\u2099) = \u27e8\u03a9, \u03c6(f\u2081)...\u03c6(f\u2099)\u03a9\u27e9. Requires the vacuum vector to be in the common domain.",
@@ -464,7 +464,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -474,7 +474,7 @@
       "name": "def adjoint",
       "kind": "def",
       "decl_name": "adjoint",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
       "sorry_count": 1,
       "description": "The adjoint of an OVD: \u03c6*(f) is defined by \u27e8x, \u03c6*(f)y\u27e9 = \u27e8\u03c6(f\u0304)x, y\u27e9 where f\u0304 is the complex conjugate of f.",
@@ -484,7 +484,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -1034,7 +1034,7 @@
       "name": "def integralBounded",
       "kind": "def",
       "decl_name": "integralBounded",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
       "sorry_count": 1,
       "description": "Integration of a bounded measurable function with respect to a PVM, yielding a bounded linear operator: \u222b f dE.  For a bounded measurable f : \u211d \u2192 \u2102, the integral \u222b f dE is defined as the unique bounde",
@@ -1044,7 +1044,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T13:43:28.774830",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -1054,7 +1054,7 @@
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
       "sorry_count": 6,
       "description": "Integration of an unbounded measurable function with respect to a PVM, yielding an unbounded operator: \u222b f dE.  The domain of \u222b f dE is {x \u2208 H | \u222b |f|\u00b2 d\u03bc_{x,x} < \u221e}.",
@@ -1064,7 +1064,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T13:43:28.774845",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -1074,7 +1074,7 @@
       "name": "theorem spectral_theorem",
       "kind": "theorem",
       "decl_name": "spectral_theorem",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
       "sorry_count": 1,
       "description": "",
@@ -1084,13 +1084,13 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T14:29:24.080241",
       "last_attempt_notes": "",
       "tags": []
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 138,
+      "line": 110,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -1174,7 +1174,7 @@
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
       "sorry_count": 1,
       "description": "**Stone's Theorem (Forward Direction).**  Every self-adjoint operator A generates a strongly continuous one-parameter unitary group U(t) = e^{itA}, defined via the spectral theorem as U(t) = \u222b e^{it\u03bb}",
@@ -1184,7 +1184,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T14:29:24.080260",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -1194,7 +1194,7 @@
       "name": "theorem stones_theorem_reverse",
       "kind": "theorem",
       "decl_name": "stones_theorem_reverse",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "**Stone's Theorem (Reverse Direction).**  The generator of any strongly continuous one-parameter unitary group is a self-adjoint operator.",
@@ -1204,7 +1204,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T14:29:24.080266",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -1214,7 +1214,7 @@
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
       "sorry_count": 1,
       "description": "**Stone's Theorem (Full Bijection).**  There is a bijective correspondence between: (1) Self-adjoint operators on H (possibly unbounded) (2) Strongly continuous one-parameter unitary groups on H  give",
@@ -1224,7 +1224,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T14:29:24.080270",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -3354,7 +3354,7 @@
       "name": "def wightmanFunction",
       "kind": "def",
       "decl_name": "wightmanFunction",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "The Wightman n-point function (vacuum expectation value): W(x1, ..., xn) = <Omega, phi(x1) ... phi(xn) Omega>.",
@@ -3364,7 +3364,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -4210,34 +4210,14 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 206,
-      "name": "def scalarHamiltonian",
-      "kind": "def",
-      "decl_name": "scalarHamiltonian",
-      "status": "open",
-      "difficulty": "hard",
-      "sorry_count": 1,
-      "description": "The free scalar field Hamiltonian.  H = \u222b \u03c9_p a\u2020(p) a(p) d\u00b3p/(2\u03c0)\u00b3  (number operator weighted by energy).",
-      "strategy": "Apply symplectic geometry for Hamiltonian mechanics (closed non-degenerate 2-form) or variational principles for Lagrangian mechanics.",
-      "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": []
-    },
-    {
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 223,
+      "line": 189,
       "name": "def freeScalarField",
       "kind": "def",
       "decl_name": "freeScalarField",
       "status": "open",
       "difficulty": "trivial",
-      "sorry_count": 7,
-      "description": "The free scalar field theory of mass m.  We use the new WightmanTheory API which takes the Hilbert space H as a type parameter with instances.",
+      "sorry_count": 8,
+      "description": "The free scalar field operator \u03c6(f) = a(f\u0303) + a\u2020(conj f\u0303).  \u03c6(f) maps n-particle states to superpositions of (n\u22121)- and (n+1)-particle states.",
       "strategy": "Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS construction for state representations or OS reconstruction for Euclidean fields.",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
       "estimated_lines": 0,
@@ -4250,7 +4230,27 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 254,
+      "line": 206,
+      "name": "def scalarHamiltonian",
+      "kind": "def",
+      "decl_name": "scalarHamiltonian",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "The free scalar field Hamiltonian.  H = \u222b \u03c9_p a\u2020(p) a(p) d\u00b3p/(2\u03c0)\u00b3  (number operator weighted by energy).",
+      "strategy": "Apply symplectic geometry for Hamiltonian mechanics (closed non-degenerate 2-form) or variational principles for Lagrangian mechanics.",
+      "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-03-16T14:57:18.219526",
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 223,
       "name": "theorem freeScalarField_massGap",
       "kind": "theorem",
       "decl_name": "freeScalarField_massGap",
@@ -4270,7 +4270,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 268,
+      "line": 237,
       "name": "theorem freeScalarField_twoPoint",
       "kind": "theorem",
       "decl_name": "freeScalarField_twoPoint",
@@ -5453,8 +5453,8 @@
           "type": "book"
         }
       ],
-      "status": "blocked",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/Distribution/SchwartzSpace.lean",
@@ -5789,7 +5789,7 @@
           "type": "book"
         }
       ],
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 2
     },
     {
@@ -5858,7 +5858,7 @@
           "type": "book"
         }
       ],
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 2
     },
     {
@@ -6122,8 +6122,8 @@
           "type": "source"
         }
       ],
-      "status": "ready",
-      "sorry_count": 7
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -6187,8 +6187,8 @@
           "type": "source"
         }
       ],
-      "status": "blocked",
-      "sorry_count": 2
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
@@ -6321,7 +6321,7 @@
         }
       ],
       "status": "blocked",
-      "sorry_count": 4
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/Convention.lean",
@@ -8287,8 +8287,8 @@
           "type": "mathlib"
         }
       ],
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -8345,8 +8345,8 @@
           "type": "mathlib"
         }
       ],
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",

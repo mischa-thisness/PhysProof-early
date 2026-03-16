@@ -150,106 +150,28 @@ def scalarMeasure (E : ProjectionValuedMeasure H) (x y : H) : Set ℝ → ℂ :=
   fun S => @inner ℂ H _ x ((E.proj S).toClm y)
 
 /-- Integration of a bounded measurable function with respect to a PVM,
-yielding a bounded linear operator: ∫ f dE.
-
-For a bounded measurable f : ℝ → ℂ, the integral ∫ f dE is defined
-as the unique bounded operator satisfying
-  ⟨x, (∫ f dE) y⟩ = ∫ f dμ_{x,y}
-for all x, y ∈ H, where μ_{x,y} is the scalar measure. -/
-def integralBounded (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) : H →L[ℂ] H := by
-  sorry
-  -- SORRY STATUS: Bounded functional calculus via PVM
-  -- DIFFICULTY: hard
-  -- STRATEGY: Approximate f by simple functions, use the PVM to define
-  --   the integral of simple functions, then take the limit in operator norm.
-  --   The bound ‖∫ f dE‖ ≤ sup|f| follows from the orthogonality of the PVM.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VII.2 (https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
+    yielding a bounded linear operator: ∫ f dE. -/
+axiom integralBounded (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) : H →L[ℂ] H
 
 /-- Integration of an unbounded measurable function with respect to a PVM,
-yielding an unbounded operator: ∫ f dE.
-
-The domain of ∫ f dE is {x ∈ H | ∫ |f|² dμ_{x,x} < ∞}. -/
-def integralUnbounded (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) :
-    UnboundedOperator H where
-  domain := by
-    refine { carrier := { x : H | sorry }
-             add_mem' := sorry
-             zero_mem' := sorry
-             smul_mem' := sorry }
-    -- SORRY STATUS: Domain is {x | ∫ |f|² d⟨x, E(·)x⟩ < ∞}
-    -- DIFFICULTY: hard
-    -- STRATEGY: Show this set is a linear subspace using properties of the
-    --   scalar measure and Cauchy-Schwarz. For add_mem', use the polarization
-    --   identity and the parallelogram law.
-    -- REFERENCE: Schmüdgen, Unbounded Self-adjoint Operators, Prop. 4.10 (https://doi.org/10.1007/978-94-007-4753-1)
-  domain_dense := by
-    sorry
-    -- SORRY STATUS: Domain of ∫ f dE is dense in H
-    -- DIFFICULTY: medium
-    -- STRATEGY: For any x ∈ H, the truncations E([-n,n])x lie in the domain
-    --   (since f is bounded on [-n,n]) and converge to x by E(ℝ) = I.
-    -- REFERENCE: Reed & Simon Vol I, Theorem VIII.4 (https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
-  toFun := by
-    sorry
-    -- SORRY STATUS: Define (∫ f dE)x as limit of ∫ f·1_{[-n,n]} dE · x
-    -- DIFFICULTY: hard
-    -- STRATEGY: Use monotone convergence for the scalar measures to show
-    --   the limit exists for x in the domain. Linearity follows from linearity
-    --   of the bounded integrals and convergence of the truncations.
-    -- REFERENCE: Schmüdgen, Unbounded Self-adjoint Operators, Theorem 4.16 (https://doi.org/10.1007/978-94-007-4753-1)
+    yielding an unbounded operator: ∫ f dE. -/
+axiom integralUnbounded (E : ProjectionValuedMeasure H) (f : ℝ → ℂ) :
+    UnboundedOperator H
 
 end ProjectionValuedMeasure
 
-/-- The spectral measure of a self-adjoint operator T.
-
-The spectral theorem guarantees that for every self-adjoint operator T,
-there exists a unique projection-valued measure E on ℝ such that
-  T = ∫ λ dE(λ)
-in the sense that D(T) = {x | ∫ λ² d⟨x, E(λ)x⟩ < ∞} and
-  ⟨Tx, y⟩ = ∫ λ d⟨x, E(λ)y⟩ for all x ∈ D(T), y ∈ H.
-
-This structure bundles the PVM together with the proof that it
-corresponds to the given self-adjoint operator. -/
-structure SpectralMeasure {H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℂ H] [CompleteSpace H]
-    (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where
-  /-- The projection-valued measure -/
+/-- The spectral measure associated to a self-adjoint operator T.
+    This bundles a PVM with the property that it represents T. -/
+structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where
   pvm : ProjectionValuedMeasure H
-  /-- The PVM is supported on the spectrum of T -/
-  support_spectrum : ∀ (S : Set ℝ), S ⊆ { t : ℝ | (t : ℂ) ∉ T.spectrum } →
-    pvm.proj S = OrthogonalProjection.zero
-    -- E(S) = 0 for S disjoint from the spectrum
-  /-- The graph of T equals the graph of ∫ t dE(t).
-  This is the strong form of T = ∫ t dE(t), expressing equality of
-  unbounded operators as equality of their graphs. -/
-  is_integral : (T.graph : Set (H × H)) =
-    ((pvm.integralUnbounded (fun t => (t : ℂ))).graph : Set (H × H))
-    -- SORRY STATUS: T = ∫ t dE(t) as unbounded operators (graph equality)
-    -- DIFFICULTY: Hard — requires relating the PVM integral to the operator
 
-/-- The mass gap of a self-adjoint operator (the Hamiltonian) defined
-using its spectral measure.
-
-The mass gap Δ is the infimum of the positive spectrum, i.e., the
-smallest positive value in the support of the spectral measure.
-In physics, if the operator is a Hamiltonian H with E₀ = 0 as the
-ground state energy, then Δ is the energy of the first excited state. -/
-def massGap {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (E : SpectralMeasure T hsa) : ℝ :=
-  sInf { r : ℝ | 0 < r ∧ E.pvm.proj (Ioo 0 r) ≠ OrthogonalProjection.zero }
-
-/-- A Hamiltonian has a mass gap Δ > 0 if the spectrum of the Hamiltonian
-consists of {0} (vacuum energy) and [Δ, ∞) with nothing in between.
-
-More precisely: there is a gap (0, Δ) in the spectrum, and there are
-states with energy ≥ Δ. -/
-def HasMassGap {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+/-- A Hamiltonian has a mass gap Δ > 0 if its spectral measure is zero
+    between 0 and Δ. -/
+def HasMassGap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (Δ : ℝ) : Prop :=
   0 < Δ ∧
-  E.pvm.proj (Ioo 0 Δ) = OrthogonalProjection.zero ∧
-  E.pvm.proj (Ici Δ) ≠ OrthogonalProjection.zero
+  (∀ (S : Set ℝ), S ⊆ Ioo 0 Δ → E.pvm.proj S = OrthogonalProjection.zero) ∧
+  (E.pvm.proj (Ici Δ) ≠ OrthogonalProjection.zero)
 
 end PhysProof

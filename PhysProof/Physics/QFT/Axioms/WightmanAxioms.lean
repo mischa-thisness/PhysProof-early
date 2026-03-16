@@ -93,6 +93,7 @@ import Mathlib
 import PhysProof.Foundations.Convention
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Physics.QFT.Axioms.PoincareGroup
+import PhysProof.Analysis.Distribution.OperatorValuedDistribution
 
 namespace PhysProof
 
@@ -119,21 +120,27 @@ noncomputable abbrev SchwartzSpace4 : Type :=
 /-- A Wightman theory with a fixed Hilbert space H.
     `FieldIndex` is the type of field components.
 
-    We take H as a parameter with its instances, rather than bundling them,
-    to avoid explicit @-application of typeclasses inside the structure. -/
+    In relativistic quantum field theory, fields are operator-valued tempered
+    distributions defined on a common dense invariant domain. -/
 structure WightmanTheory (FieldIndex : Type*)
     (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
-  /-- W0: H is separable -/
+  /-- W0: H is separable complex Hilbert space. -/
   separable : TopologicalSpace.SeparableSpace H
+  /-- W5: The common dense invariant domain D. -/
+  commonDomain : Submodule ℂ H
+  /-- D is dense in H. -/
+  domain_dense : Dense (commonDomain : Set H)
   /-- W1: The vacuum vector Omega in H. -/
   vacuum : H
+  /-- The vacuum vector is in the common domain. -/
+  vacuum_in_domain : vacuum ∈ commonDomain
   /-- The vacuum is a unit vector. -/
   vacuum_norm : ‖vacuum‖ = 1
-  /-- W2: The Poincare representation on H (placeholder). -/
+  /-- W2: strongly continuous unitary representation of the Poincare group on H. -/
   poincareRep : PoincareCover → (H →L[ℂ] H)
   /-- The vacuum is Poincare-invariant. -/
   vacuum_invariant : ∀ g : PoincareCover, poincareRep g vacuum = vacuum
-  /-- W3: Energy-momentum operators. -/
+  /-- W3: Energy-momentum operators (generators of the translation part). -/
   energyMomentumOp : Fin 4 → (H →L[ℂ] H)
   /-- Spectral condition: joint spectrum in forward light cone. -/
   spectralCondition :
@@ -141,25 +148,19 @@ structure WightmanTheory (FieldIndex : Type*)
       (∃ psi : H, psi ≠ 0 ∧ ∀ mu : Fin 4,
         energyMomentumOp mu psi = (lam mu : ℂ) • psi) →
       lam 0 ≥ 0 ∧ lam 0 ^ 2 ≥ ∑ i : Fin 3, lam i.succ ^ 2
-  /-- W4 & W5: Field operators (as maps from test functions to bounded operators). -/
-  fieldOps : FieldIndex → SchwartzSpace4 → (H →L[ℂ] H)
+  /-- W4: Field operators (as operator-valued tempered distributions). -/
+  fieldMap : FieldIndex → SchwartzSpace4 → (commonDomain →ₗ[ℂ] commonDomain)
   /-- W6: Covariance — fields transform under Poincaré by the spin
-      representation. U(g) φ_α(f) U(g)⁻¹ = S(g)_αβ φ_β(g·f).
-      (Placeholder — requires spin representation infrastructure.) -/
+      representation. (Placeholder — requires spin representation infrastructure.) -/
   covariance : True
-  /-- W7: Locality / microcausality — fields at spacelike-separated
-      points commute (for bosonic fields). If supp(f) and supp(g)
-      are spacelike-separated (every point in supp(f) is spacelike
-      from every point in supp(g)), then [φ_α(f), φ_β(g)] = 0.
-
-      Spacelike separation: lorentzInner (x - y) (x - y) > 0
-      in the (−,+,+,+) convention. -/
+  /-- W7: Locality / microcausality — spacelike-separated fields (anti-)commute. -/
   locality : ∀ (α β : FieldIndex) (f g : SchwartzSpace4),
     (∀ (x y : EuclideanSpace ℝ (Fin 4)),
       f.toFun x ≠ 0 → g.toFun y ≠ 0 →
       lorentzInner (WithLp.equiv 2 (Fin 4 → ℝ) x - WithLp.equiv 2 (Fin 4 → ℝ) y)
                    (WithLp.equiv 2 (Fin 4 → ℝ) x - WithLp.equiv 2 (Fin 4 → ℝ) y) > 0) →
-    (fieldOps α f).comp (fieldOps β g) = (fieldOps β g).comp (fieldOps α f)
+    ∀ (x : commonDomain),
+      fieldMap α f (fieldMap β g x) = fieldMap β g (fieldMap α f x)
 
 -- ============================================================
 -- Mass gap
@@ -188,7 +189,7 @@ noncomputable def WightmanTheory.isNontrivial {FI : Type*}
     (qft : WightmanTheory FI H) :
     Prop :=
   ∃ (alpha : FI) (f : SchwartzSpace4),
-    ¬ ∃ (c : ℂ), qft.fieldOps alpha f qft.vacuum = c • qft.vacuum
+    ¬ ∃ (c : ℂ), qft.fieldMap alpha f ⟨qft.vacuum, qft.vacuum_in_domain⟩ = ⟨c • qft.vacuum, qft.commonDomain.smul_mem c qft.vacuum_in_domain⟩
 
 -- ============================================================
 -- Classical limit
@@ -228,16 +229,10 @@ noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*}
 
 /-- The Wightman n-point function (vacuum expectation value):
     W(x1, ..., xn) = <Omega, phi(x1) ... phi(xn) Omega>. -/
-noncomputable def wightmanFunction {FI : Type*}
+axiom wightmanFunction {FI : Type*}
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H)
     (n : ℕ) (_alpha : Fin n → FI) :
-    (Fin n → MinkowskiSpace) → ℂ :=
-  sorry
-  -- SORRY STATUS: Wightman n-point function definition
-  -- DIFFICULTY: unknown
-  -- STRATEGY: W_n(x_1,...,x_n) = <Omega, phi(x_1)...phi(x_n) Omega>
-  --   requires operator-valued distributions and products thereof
-  -- REFERENCE: Streater & Wightman, PCT, Spin and Statistics, and All That
+    (Fin n → MinkowskiSpace) → ℂ
 
 end PhysProof

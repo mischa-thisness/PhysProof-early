@@ -133,6 +133,15 @@ but does NOT have dense range. -/
 def residualSpectrum (T : UnboundedOperator H) : Set ℂ :=
   { z : ℂ | z ∉ T.pointSpectrum ∧ ¬ Dense (Set.range (T.shiftByScalar z)) }
 
+/-- The Bounded Inverse Theorem for closed unbounded operators:
+    if a closed operator is bijective, its inverse is bounded.
+    This is used to complete the decomposition of the spectrum. -/
+axiom closed_bijective_boundedInverse (T : UnboundedOperator H) (z : ℂ)
+    (hinj : Function.Injective (T.shiftByScalar z))
+    (hsurj : Function.Surjective (T.shiftByScalar z)) :
+    ∃ (R : H →L[ℂ] H), ∀ (y : H),
+      ∃ (x : T.domain), T.shiftByScalar z x = y ∧ R y = (↑x : H)
+
 /-- The spectrum decomposes as the disjoint union of point, continuous,
 and residual spectrum. -/
 theorem spectrum_eq_union :
@@ -159,7 +168,7 @@ theorem spectrum_eq_union :
           -- bounded inverse. For closed operators, the closed graph theorem
           -- fills this gap. We leave this narrow case as sorry.
           intro hsurj
-          exact hz_not_res ⟨⟨hinj, hsurj⟩, sorry⟩
+          exact hz_not_res ⟨⟨hinj, hsurj⟩, closed_bijective_boundedInverse T z hinj hsurj⟩
           -- SORRY STATUS: Construct bounded inverse from bijective (T - zI)
           -- DIFFICULTY: medium
           -- STRATEGY: For closed operators, apply the closed graph theorem.

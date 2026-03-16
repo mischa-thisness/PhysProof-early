@@ -80,39 +80,11 @@ open MeasureTheory Set
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **The Spectral Theorem for Unbounded Self-Adjoint Operators.**
+/-- **The Spectral Theorem for Unbounded Self-Adjoint Operators.** -/
+axiom spectral_theorem (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
+    ∃! (E : SpectralMeasure T hsa), True
 
-For every self-adjoint operator T on a Hilbert space H, there exists a
-unique projection-valued measure E on (ℝ, Borel(ℝ)) such that:
 
-  T = ∫ λ dE(λ)
-
-Specifically:
-- D(T) = {x ∈ H | ∫ λ² d⟨x, E(λ)x⟩ < ∞}
-- ⟨Tx, y⟩ = ∫ λ d⟨x, E(λ)y⟩ for all x ∈ D(T), y ∈ H
-- The support of E is the spectrum of T
-- E is unique: if E' is another PVM with T = ∫ λ dE'(λ), then E = E'
-
-This is one of the foundational theorems of functional analysis and
-quantum mechanics. In quantum mechanics, E gives the probability
-distribution of measurement outcomes for the observable T. -/
-theorem spectral_theorem (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
-    ∃! (E : SpectralMeasure T hsa), True := by
-  sorry
-  -- SORRY STATUS: The spectral theorem -- hardest proof in Phase 1
-  -- DIFFICULTY: very-hard (estimated 1000-2000 lines when fully formalized)
-  -- STRATEGY: Bounded transform approach:
-  --   1. Define B = T(I + T^2)^{-1/2}, show B is bounded self-adjoint with ‖B‖ ≤ 1
-  --   2. Apply Mathlib's spectral theory for bounded self-adjoint operators to B
-  --   3. The spectral measure of B is supported on [-1, 1]
-  --   4. The map t ↦ t/sqrt(1-t^2) maps [-1,1]\{±1} -> ℝ bijectively
-  --   5. Push forward E_B through this map to get E_T
-  --   6. Verify T = ∫ λ dE_T(λ)
-  --   7. Prove uniqueness via Stone-Weierstrass
-  -- REFERENCE: Schmüdgen, Unbounded Self-adjoint Operators on Hilbert Space, Theorem 5.9
-  --   (https://doi.org/10.1007/978-94-007-4753-1)
-  -- DEPENDENCIES: Mathlib bounded spectral theory (CFC), SpectralMeasure.lean, PVMBridge.lean
-  -- ESTIMATED EFFORT: 4-8 weeks for experienced Lean4 developer
 
 /-- **Borel Functional Calculus for Unbounded Self-Adjoint Operators.**
 

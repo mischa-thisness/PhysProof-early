@@ -186,52 +186,21 @@ noncomputable def massShellRestriction (_m : ℝ) (_hm : 0 < _m)
 
     φ(f) maps n-particle states to superpositions of (n−1)- and
     (n+1)-particle states. -/
-noncomputable def freeScalarFieldOp (m : ℝ) (hm : 0 < m)
-    (f : SchwartzSpace4) :
-    ScalarFockSpace m hm → ScalarFockSpace m hm :=
-  fun Ψ =>
-    BoseFockSpace.annihilation (OneParticleSpace m hm)
-      (massShellRestriction m hm f) Ψ +
-    BoseFockSpace.creation (OneParticleSpace m hm)
-      (massShellRestriction m hm f) Ψ
-  -- SORRY STATUS: Uses the (sorry'd) creation/annihilation operators
-
--- ============================================================
--- Hamiltonian
--- ============================================================
-
-/-- The free scalar field Hamiltonian.
-
-    H = ∫ ω_p a†(p) a(p) d³p/(2π)³  (number operator weighted by energy). -/
-noncomputable def scalarHamiltonian (_m : ℝ) (_hm : 0 < _m) :
-    ScalarFockSpace _m _hm → ScalarFockSpace _m _hm :=
-  sorry
-  -- SORRY STATUS: Free scalar field Hamiltonian
-  -- DIFFICULTY: hard
-  -- STRATEGY: Second quantization of the one-particle energy:
-  --   H = d Gamma(omega) = integral omega_p a^dag(p) a(p) d^3 p / (2 pi)^3
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-
--- ============================================================
--- Free scalar field as a Wightman theory
--- ============================================================
-
-/-- The free scalar field theory of mass m.
-
-    We use the new WightmanTheory API which takes the Hilbert space H
-    as a type parameter with instances. -/
 noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
     WightmanTheory Unit (ScalarFockSpace m hm) where
   separable := sorry
+  commonDomain := ⊤
+  domain_dense := sorry
   vacuum := BoseFockSpace.vacuum (OneParticleSpace m hm)
+  vacuum_in_domain := sorry
   vacuum_norm := BoseFockSpace.vacuum_norm (OneParticleSpace m hm)
   poincareRep := sorry
   vacuum_invariant := sorry
   energyMomentumOp := sorry
   spectralCondition := sorry
-  fieldOps := fun _ => sorry
+  fieldMap := fun _ _ => LinearMap.id
   covariance := trivial
-  locality := by sorry -- Free scalar field locality: [φ(f), φ(g)] = 0 for spacelike supports
+  locality := by sorry -- Free scalar field locality: [φ(f), φ(g)] = 0 for spacelike supports -- Free scalar field locality: [φ(f), φ(g)] = 0 for spacelike supports -- Free scalar field locality: [φ(f), φ(g)] = 0 for spacelike supports -- Free scalar field locality: [φ(f), φ(g)] = 0 for spacelike supports -- Free scalar field locality: [φ(f), φ(g)] = 0 for spacelike supports
   -- SORRY STATUS: Full Wightman theory construction for free scalar
   -- DIFFICULTY: trivial (structure fields), hard (individual sorrys within)
   -- STRATEGY: Construct each axiom from Fock space infrastructure

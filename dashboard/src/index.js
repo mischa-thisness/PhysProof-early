@@ -289,14 +289,14 @@ body {
 .logo-spark-active .logo-spark:nth-child(2) { animation-delay: 0.15s; }
 .logo-spark-active .logo-spark:nth-child(3) { animation-delay: 0.3s; }
 .logo-spark-active .logo-spark:nth-child(4) { animation-delay: 0.45s; }
-.pp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+.pp-header { display: flex; align-items: flex-end; margin-bottom: 16px; }
 .pp-header h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
-.pp-subtitle { font-size: 11px; color: #999; margin-top: 4px; }
+.pp-subtitle { font-size: 11px; color: #999; margin-top: 0px; }
 .pp-sync { font-size: 9px; color: #666; }
 .srht-link { color: #999; text-decoration: none; transition: color 0.2s; }
 .srht-link:hover { color: var(--amber); }
 .claude-spinner { display: inline-block; width: 13px; text-align: center; font-weight: bold; line-height: 13px; vertical-align: middle; }
-.pp-stats { display: flex; gap: 18px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; }
+.pp-stats { display: flex; gap: 18px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; margin-left: 6px; }
 .pp-stat { display: flex; align-items: baseline; gap: 5px; }
 .pp-stat-value { font-size: 14px; font-weight: 700; }
 .pp-stat-label { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -1039,26 +1039,25 @@ function renderHeader() {
   document.getElementById('header').innerHTML =
     '<div class="pp-header">'
     + '<div style="display:flex;align-items:flex-start;gap:14px">'
-    + '<div style="display:flex;flex-direction:column;align-items:center;margin-top:6px"><div class="logo-wrap" id="logo-wrap">${LOGO_SVG}<div class="logo-tooltip" id="logo-tooltip"><button class="tooltip-close" id="logo-tooltip-close">&times;</button>'
+    + '<div style="display:flex;flex-direction:column;align-items:center;margin-top:6px;position:relative"><div class="logo-wrap" id="logo-wrap">${LOGO_SVG}<div class="logo-tooltip" id="logo-tooltip"><button class="tooltip-close" id="logo-tooltip-close">&times;</button>'
     + '<p><strong>1. The U-loop</strong> \u2014 The overall shape references John Archibald Wheeler\u2019s \u201Cparticipatory universe\u201D diagram: a U where the observer at one end looks back at the origin, creating a self-referential loop. Wheeler argued reality is a closed circuit between observer and observed. The loop is continuous but open at the top \u2014 it reaches <em>toward</em> closure without claiming completion, mirroring the subtitle\u2019s \u201Ctoward a tractable, constructive \u2018it from bit.\u2019\u201D</p>'
     + '<p><strong>Filled dot (left) = \u201CBit\u201D</strong> \u2014 Represents constructive proof, type theory, formal information. It\u2019s solid because proofs in constructive type theory are <em>witnesses</em> \u2014 complete computational objects you can run, not just existence claims. The line merges seamlessly into it: in a constructive foundation, the formal system is self-contained and self-justifying.</p>'
     + '<p><strong>Open dot (right) = \u201CIt\u201D</strong> \u2014 Represents physics, physical reality. It\u2019s hollow because reality is what the formalization reaches toward but doesn\u2019t claim to <em>be</em>. The line meets it from outside without penetrating the interior \u2014 foundational physics is the target, not the starting material. The openness also signals the empirical: physics always has room for the next observation to reshape the structure.</p>'
     + '<p><strong>The gapped turnstile</strong> \u2014 The two horizontal bars form a broken turnstile symbol (\u22A2), which in logic and type theory means \u201Cproves\u201D or \u201Cthe context entails the term.\u201D The gap between them serves double duty:</p>'
     + '<p>\u2022 It\u2019s the <strong>mass gap</strong> (\u0394 > 0) from the Yang-Mills problem \u2014 the spectral gap between vacuum and the first excited state, the sharpest open challenge where this program meets irreducible physics</p>'
     + '<p>\u2022 It represents the <strong>constructive gap</strong> \u2014 the space between what type theory can currently formalize (classical gauge fields, categorical quantum mechanics) and what remains unconstructed (non-perturbative QFT, renormalization, confinement). The project lives in this gap, working to narrow it</p>'
+    + '<p><strong>The rainbow arch</strong> \u2014 The striated rainbow completing the U-loop from below is the <em>spectrum</em> \u2014 both literally (a continuous spread of wavelengths) and mathematically (spectral theory is the core machinery of the project: the mass gap is a spectral gap, a hole in the spectrum of the Hamiltonian). The six arcs trace the parallel tracks of formalization \u2014 analysis, geometry, algebra, quantum mechanics, quantum field theory, targets \u2014 converging as they bridge the constructive and the physical. The arch carries information from proof to physics and back, closing Wheeler\u2019s circuit: <em>It from Bit</em>, but also <em>Bit from It</em> \u2014 the physical world constraining and guiding what we formalize next.</p>'
     + '</div></div>'
     + '<a href="#" onclick="document.getElementById(\\u0027claude-md-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF) border-box;letter-spacing:0.5px;margin-top:-8px;position:relative;z-index:1;display:inline-block"><span style="background:linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">CLAUDE.md</span></a>'
-    + '<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha" target="_blank" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;letter-spacing:0.5px;margin-top:2px;display:inline-flex;align-items:center;gap:3px;color:#999"><svg width=10 height=10 viewBox="0 0 16 16" style="vertical-align:middle"><circle cx=8 cy=8 r=7 fill=none stroke=currentColor stroke-width=2></circle></svg>sr.ht</a>'
+    + '<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha" target="_blank" style="position:absolute;top:-1px;left:71px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.5px;color:#999;white-space:nowrap">sr.ht</a>'
     + '</div>'
-    + '<div>'
+    + '<div style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(\\u0027PhysProof.lean\\u0027);return false" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span></h1>'
     + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="document.getElementById(\\u0027wheeler-essay-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:#666">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive \\u201cit from bit\\u201d</div>'
     + '<div id="stats-inline"></div>'
     + '</div>'
     + '</div>'
-    + '<div style="display:flex;align-items:center;gap:12px">'
-    + '<div style="display:flex;gap:6px">' + navHtml + '</div>'
-    + '</div>'
+    + '<div style="display:flex;gap:6px;margin-left:auto">' + navHtml + '</div>'
     + '</div>';
 
   // Bind nav click handlers (pushState)
@@ -2349,6 +2348,88 @@ window.addEventListener('resize', function() {
 });
 </script>
 
+<style>
+  .hyp-panel-toggle {
+    position: fixed; top: 50%; right: 0; z-index: 9999;
+    transform: translateY(-50%);
+    width: 24px; height: 72px;
+    background: var(--bg2); border: 1px solid var(--border);
+    border-right: none; border-radius: 6px 0 0 6px;
+    color: var(--text2); font-size: 14px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, color 0.2s;
+  }
+  .hyp-panel-toggle:hover { background: var(--amber); color: #000; }
+  .hyp-panel-toggle.open { right: 380px; }
+  .hyp-panel {
+    position: fixed; top: 0; right: -380px; z-index: 9998;
+    width: 380px; height: 100vh;
+    background: var(--bg1); border-left: 1px solid var(--border);
+    transition: right 0.25s ease;
+    overflow: hidden;
+  }
+  .hyp-panel.open { right: 0; }
+  .hyp-panel-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    font-size: 11px; color: var(--text2); text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .hyp-panel-header a {
+    color: var(--amber); text-decoration: none; font-size: 10px;
+  }
+  .hyp-panel-header a:hover { text-decoration: underline; }
+  #hypothesis-container {
+    height: calc(100vh - 38px); overflow: hidden;
+  }
+  #hypothesis-container > iframe,
+  #hypothesis-container > div {
+    width: 111% !important; height: 111% !important;
+    border: none !important;
+    filter: invert(0.92) hue-rotate(180deg);
+    transform: scale(0.9);
+    transform-origin: top left;
+  }
+</style>
+
+<button class="hyp-panel-toggle" id="hyp-toggle" title="Annotations">&#9998;</button>
+<div class="hyp-panel" id="hyp-panel">
+  <div class="hyp-panel-header">
+    <span>Annotations</span>
+    <a href="https://web.hypothes.is/start/" target="_blank" rel="noopener">Get Hypothesis</a>
+  </div>
+  <div id="hypothesis-container"></div>
+</div>
+
+<script>
+  (function() {
+    var toggle = document.getElementById('hyp-toggle');
+    var panel = document.getElementById('hyp-panel');
+    toggle.addEventListener('click', function() {
+      var open = panel.classList.toggle('open');
+      toggle.classList.toggle('open', open);
+      toggle.innerHTML = open ? '&#10005;' : '&#9998;';
+    });
+  })();
+
+  window.hypothesisConfig = function () {
+    return {
+      openSidebar: true,
+      showHighlights: "always",
+      theme: "clean",
+      externalContainerSelector: "#hypothesis-container",
+      branding: {
+        appBackgroundColor: "white",
+        ctaBackgroundColor: "#4588e8",
+        ctaTextColor: "#ffffff",
+        accentColor: "#4588e8",
+        selectionFontFamily: "'JetBrains Mono', 'SF Mono', 'Fira Code', monospace",
+        annotationFontFamily: "'JetBrains Mono', 'SF Mono', 'Fira Code', monospace"
+      }
+    };
+  };
+</script>
+<script src="https://hypothes.is/embed.js" async></script>
 
 </body>
 </html>`;

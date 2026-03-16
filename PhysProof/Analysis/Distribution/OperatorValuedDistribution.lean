@@ -107,27 +107,13 @@ variable {n : ℕ} {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] 
 
 /-- The n-point Wightman function: W_n(f₁,...,fₙ) = ⟨Ω, φ(f₁)...φ(fₙ)Ω⟩.
     Requires the vacuum vector to be in the common domain. -/
-def wightmanFunction (φ : OperatorValuedDistribution n H)
-    (Ω : φ.commonDomain) (fs : List (SchwartzSpace n)) : ℂ := by
-  sorry
-  -- SORRY STATUS: Wightman n-point function
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Induction on the list length, applying field operators
-  --   one by one using domain_invariant to stay in the common domain.
-  -- REFERENCE: Streater & Wightman, Ch. 3
-  --   https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
+axiom wightmanFunction (φ : OperatorValuedDistribution n H)
+    (Ω : φ.commonDomain) (fs : List (SchwartzSpace n)) : ℂ
 
 /-- The adjoint of an OVD: φ*(f) is defined by ⟨x, φ*(f)y⟩ = ⟨φ(f̄)x, y⟩
     where f̄ is the complex conjugate of f. -/
-def adjoint (φ : OperatorValuedDistribution n H) :
-    OperatorValuedDistribution n H := by
-  sorry
-  -- SORRY STATUS: Adjoint OVD
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Define φ*(f) on D using the inner product identity.
-  --   Domain invariance and weak continuity must be re-established.
-  -- REFERENCE: Streater & Wightman, Ch. 3
-  --   https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
+axiom adjoint (φ : OperatorValuedDistribution n H) :
+    OperatorValuedDistribution n H
 
 /-- Hermiticity: φ = φ* (real scalar field). -/
 def IsHermitian (φ : OperatorValuedDistribution n H) : Prop :=

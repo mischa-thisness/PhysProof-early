@@ -1746,5 +1746,19 @@ export const SPA_HTML = `<!DOCTYPE html>
     loadRecentEvents();
     dashWS.connect();
   </script>
+  <script>
+    window.hypothesisConfig = function () {
+      return {
+        showHighlights: "whenSidebarOpen",
+        branding: {
+          appBackgroundColor: "#faf8f5",
+          accentColor: "#5b7a3a",
+          selectionFontFamily: "Georgia, 'Times New Roman', serif",
+          annotationFontFamily: "Georgia, 'Times New Roman', serif"
+        }
+      };
+    };
+  </script>
+  <script src="https://hypothes.is/embed.js" async></script>
 </body>
 </html>`;

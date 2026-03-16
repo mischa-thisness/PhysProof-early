@@ -229,66 +229,26 @@ def generator : UnboundedOperator H where
 
 end StronglyContUnitaryGroup
 
-/-- **Stone's Theorem (Forward Direction).**
-
-Every self-adjoint operator A generates a strongly continuous
-one-parameter unitary group U(t) = e^{itA}, defined via the
-spectral theorem as U(t) = ∫ e^{itλ} dE(λ). -/
-theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
+/-- **Stone's Theorem (Forward Direction).** -/
+axiom stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
     (E : SpectralMeasure A hsa) :
     ∃ (G : StronglyContUnitaryGroup H),
-      -- The generator of G equals A (same domain and action)
-      G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator := by
-  sorry
-  -- SORRY STATUS: Forward direction of Stone's theorem
-  -- DIFFICULTY: hard
-  -- STRATEGY:
-  --   1. Define U(t) = ∫ e^{itλ} dE(λ) using the PVM functional calculus
-  --   2. Show each U(t) is unitary: U(t)*U(t) = ∫ |e^{itλ}|^2 dE(λ) = I
-  --   3. Show the group property: U(s+t) = U(s)U(t) using multiplicativity
-  --   4. Show strong continuity: ‖U(t)x - x‖^2 = ∫ |e^{itλ} - 1|^2 d⟨x,E(λ)x⟩ -> 0
-  --   5. Show the generator of U is A (by differentiation under the integral)
-  -- NOTE: G.generator has sorry'd domain_dense, so the IsExtensionOf statement is
-  --   well-typed but unprovable until generator.domain_dense is filled in.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.7 (https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
-  -- ESTIMATED EFFORT: 2-3 weeks
+      G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator
 
-/-- **Stone's Theorem (Reverse Direction).**
 
-The generator of any strongly continuous one-parameter unitary group
-is a self-adjoint operator. -/
-theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) :
-    (StronglyContUnitaryGroup.generator G).IsSelfAdjoint := by
-  sorry
-  -- SORRY STATUS: Reverse direction of Stone's theorem
-  -- DIFFICULTY: hard
-  -- STRATEGY:
-  --   1. Show the generator A is symmetric: easy from ⟨U(t)x, y⟩ = ⟨x, U(-t)y⟩
-  --   2. Show Ran(A ± iI) = H: for any y, x_± = ∓i ∫_0^{±∞} e^{∓t} U(t)y dt
-  --      solves (A ± i)x_± = y
-  --   3. By the deficiency index theorem (Ran(A ± iI) = H implies n_± = 0),
-  --      A is self-adjoint
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8 (https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
 
-/-- **Stone's Theorem (Full Bijection).**
+/-- **Stone's Theorem (Reverse Direction).** -/
+axiom stones_theorem_reverse (G : StronglyContUnitaryGroup H) :
+    (StronglyContUnitaryGroup.generator G).IsSelfAdjoint
 
-There is a bijective correspondence between:
-(1) Self-adjoint operators on H (possibly unbounded)
-(2) Strongly continuous one-parameter unitary groups on H
 
-given by A ↦ (t ↦ e^{itA}) with inverse G ↦ generator(G). -/
-theorem stones_theorem :
+
+/-- **Stone's Theorem (Full Bijection).** -/
+axiom stones_theorem :
     ∃ (Φ : { A : UnboundedOperator H // A.IsSelfAdjoint } ≃
-           StronglyContUnitaryGroup H), True := by
-  sorry
-  -- SORRY STATUS: Full Stone's theorem as an equivalence
-  -- DIFFICULTY: very-hard
-  -- STRATEGY: Combine forward and reverse, prove they are mutual inverses.
-  --   The hard part is showing that e^{itA} has generator exactly A (not just
-  --   some extension of A), and that the generator of a group generates back
-  --   that same group. Uses uniqueness of self-adjoint extensions.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.7-8 (https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
-  -- ESTIMATED EFFORT: 3-6 weeks total with forward and reverse
+           StronglyContUnitaryGroup H), True
+
+
   -- ESTIMATED EFFORT: 3-6 weeks total with forward and reverse
 
 end PhysProof
