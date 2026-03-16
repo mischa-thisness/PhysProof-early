@@ -194,11 +194,19 @@ for path in files:
 
 entries.sort(key=lambda e: e['session_id'])
 payload = json.dumps({'sessions': entries})
-resolve = os.environ.get('_RESOLVE_OPT', '')
-cmd = ['curl', '-s', '-w', '\n%{http_code}', '-X', 'POST', dash_url + '/api/session',
+
+# Write payload to temp file to avoid ARG_MAX limit on curl -d
+import tempfile
+payload_file = tempfile.NamedTemporaryFile(
+    mode='w', suffix='.json', prefix='physproof-journals-', delete=False)
+payload_file.write(payload)
+payload_file.close()
+
+cmd = ['curl', '-s', '-w', '\n%{http_code}', '-X', 'POST',
+       dash_url + '/api/session',
        '-H', 'Content-Type: application/json',
        '-H', 'X-Sync-Key: ' + sync_key,
-       '-d', payload]
+       '-d', '@' + payload_file.name]
 try:
     r = subprocess.run(cmd, capture_output=True, timeout=30, text=True)
     lines = r.stdout.strip().split('\n')
@@ -207,7 +215,11 @@ try:
         print(f'  ✅ Pushed {len(entries)} session journals')
     else:
         print(f'  ❌ Journal push failed (HTTP {code})')
+        if r.stderr:
+            print(f'     {r.stderr[:200]}')
 except Exception as e:
     print(f'  ❌ Journal push error: {e}')
+finally:
+    os.unlink(payload_file.name)
 PUSH_PY
 python3 "$PUSH_SCRIPT" || echo "  Session journal push failed"
