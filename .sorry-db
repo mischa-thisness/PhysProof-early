@@ -1,9 +1,9 @@
 {
-  "generated": "2026-03-15T17:10:04.083201",
+  "generated": "2026-03-15T18:26:21.294481",
   "stats": {
     "total": 192,
     "total_sorry_tokens": 266,
-    "done": 55,
+    "done": 61,
     "ready": 192,
     "blocked": 0,
     "stuck": 0,
@@ -29,9 +29,9 @@
       },
       "3": {
         "open": 47,
-        "done": 14,
+        "done": 20,
         "open_tokens": 62,
-        "done_tokens": 20
+        "done_tokens": 26
       },
       "4": {
         "open": 31,
@@ -50,7 +50,7 @@
   "sorrys": [
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 99,
+      "line": 96,
       "name": "theorem center_finite",
       "kind": "theorem",
       "decl_name": "center_finite",
@@ -58,6 +58,26 @@
       "difficulty": "unknown",
       "sorry_count": 5,
       "description": "The Killing form on a compact simple Lie algebra is negative definite.",
+      "strategy": "Use the Lie group-Lie algebra correspondence. For representations, apply Schur's Lemma and Weyl's character formula.",
+      "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 117,
+      "name": "instance SOSimple",
+      "kind": "instance",
+      "decl_name": "SOSimple",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 21,
+      "description": "SU(n) is a compact simple Lie group for n >= 2.",
       "strategy": "Use the Lie group-Lie algebra correspondence. For representations, apply Schur's Lemma and Weyl's character formula.",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
       "estimated_lines": 0,
@@ -90,26 +110,6 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 120,
-      "name": "instance SOSimple",
-      "kind": "instance",
-      "decl_name": "SOSimple",
-      "status": "open",
-      "difficulty": "unknown",
-      "sorry_count": 21,
-      "description": "SU(n) is a compact simple Lie group for n >= 2.",
-      "strategy": "Use the Lie group-Lie algebra correspondence. For representations, apply Schur's Lemma and Weyl's character formula.",
-      "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": []
-    },
-    {
-      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
       "line": 132,
       "name": "def E",
       "kind": "def",
@@ -130,7 +130,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 236,
+      "line": 233,
       "name": "theorem SU2_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU2_is_compact_simple",
@@ -150,7 +150,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 239,
+      "line": 236,
       "name": "theorem SU3_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU3_is_compact_simple",
@@ -170,7 +170,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 81,
+      "line": 78,
       "name": "instance instGroup",
       "kind": "instance",
       "decl_name": "instGroup",
@@ -190,7 +190,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 134,
+      "line": 131,
       "name": "theorem connected",
       "kind": "theorem",
       "decl_name": "connected",
@@ -210,7 +210,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 169,
+      "line": 166,
       "name": "def expMap",
       "kind": "def",
       "decl_name": "expMap",
@@ -290,7 +290,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 462,
+      "line": 459,
       "name": "def SU_into_SL",
       "kind": "def",
       "decl_name": "SU_into_SL",
@@ -310,7 +310,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 91,
+      "line": 88,
       "name": "theorem schurs_lemma",
       "kind": "theorem",
       "decl_name": "schurs_lemma",
@@ -330,7 +330,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 103,
+      "line": 100,
       "name": "theorem schurs_lemma_endo",
       "kind": "theorem",
       "decl_name": "schurs_lemma_endo",
@@ -350,7 +350,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 132,
+      "line": 129,
       "name": "def adjointRep",
       "kind": "def",
       "decl_name": "adjointRep",
@@ -390,7 +390,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 197,
+      "line": 194,
       "name": "theorem fundamentalRepSU_irreducible",
       "kind": "theorem",
       "decl_name": "fundamentalRepSU_irreducible",
@@ -410,7 +410,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 202,
+      "line": 199,
       "name": "def antiFundamentalRepSU",
       "kind": "def",
       "decl_name": "antiFundamentalRepSU",
@@ -450,7 +450,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 96,
+      "line": 93,
       "name": "def wightmanFunction",
       "kind": "def",
       "decl_name": "wightmanFunction",
@@ -470,7 +470,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 107,
+      "line": 104,
       "name": "def adjoint",
       "kind": "def",
       "decl_name": "adjoint",
@@ -510,7 +510,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 72,
+      "line": 70,
       "name": "def delta",
       "kind": "def",
       "decl_name": "delta",
@@ -530,7 +530,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 82,
+      "line": 80,
       "name": "def ofFunction",
       "kind": "def",
       "decl_name": "ofFunction",
@@ -550,7 +550,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 93,
+      "line": 91,
       "name": "def deriv",
       "kind": "def",
       "decl_name": "deriv",
@@ -570,7 +570,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 103,
+      "line": 101,
       "name": "def fourierTransform",
       "kind": "def",
       "decl_name": "fourierTransform",
@@ -590,7 +590,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 58,
+      "line": 55,
       "name": "structure GaussianMeasure",
       "kind": "structure",
       "decl_name": "GaussianMeasure",
@@ -610,7 +610,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 94,
+      "line": 91,
       "name": "theorem cameron_martin",
       "kind": "theorem",
       "decl_name": "cameron_martin",
@@ -630,7 +630,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
-      "line": 65,
+      "line": 63,
       "name": "theorem euclideanTimeReflection_involutive",
       "kind": "theorem",
       "decl_name": "euclideanTimeReflection_involutive",
@@ -650,7 +650,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
-      "line": 102,
+      "line": 100,
       "name": "def OSHilbertSpace",
       "kind": "def",
       "decl_name": "OSHilbertSpace",
@@ -670,7 +670,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
-      "line": 118,
+      "line": 116,
       "name": "def OSHamiltonian",
       "kind": "def",
       "decl_name": "OSHamiltonian",
@@ -690,7 +690,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 75,
+      "line": 73,
       "name": "def UnboundedOperator.IsGroundState",
       "kind": "def",
       "decl_name": "UnboundedOperator.IsGroundState",
@@ -710,7 +710,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 121,
+      "line": 119,
       "name": "theorem spectral_gap_implies_exponential_decay",
       "kind": "theorem",
       "decl_name": "spectral_gap_implies_exponential_decay",
@@ -730,7 +730,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 152,
+      "line": 150,
       "name": "theorem exponential_decay_implies_spectral_gap",
       "kind": "theorem",
       "decl_name": "exponential_decay_implies_spectral_gap",
@@ -750,7 +750,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 180,
+      "line": 178,
       "name": "theorem spectral_gap_dichotomy",
       "kind": "theorem",
       "decl_name": "spectral_gap_dichotomy",
@@ -810,7 +810,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 100,
+      "line": 97,
       "name": "def spectralPVM",
       "kind": "def",
       "decl_name": "spectralPVM",
@@ -830,7 +830,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 116,
+      "line": 113,
       "name": "theorem bounded_spectral_theorem",
       "kind": "theorem",
       "decl_name": "bounded_spectral_theorem",
@@ -850,7 +850,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 131,
+      "line": 128,
       "name": "def boundedTransform",
       "kind": "def",
       "decl_name": "boundedTransform",
@@ -950,7 +950,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 108,
+      "line": 105,
       "name": "def generator",
       "kind": "def",
       "decl_name": "generator",
@@ -970,7 +970,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 215,
+      "line": 212,
       "name": "theorem generator_isClosed",
       "kind": "theorem",
       "decl_name": "generator_isClosed",
@@ -990,7 +990,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 235,
+      "line": 232,
       "name": "theorem hille_yosida",
       "kind": "theorem",
       "decl_name": "hille_yosida",
@@ -1010,7 +1010,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 262,
+      "line": 259,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
@@ -1030,7 +1030,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 139,
+      "line": 136,
       "name": "def integralBounded",
       "kind": "def",
       "decl_name": "integralBounded",
@@ -1050,7 +1050,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 152,
+      "line": 149,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -1070,7 +1070,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 73,
+      "line": 70,
       "name": "theorem spectral_theorem",
       "kind": "theorem",
       "decl_name": "spectral_theorem",
@@ -1090,7 +1090,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 111,
+      "line": 108,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -1110,7 +1110,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
-      "line": 121,
+      "line": 118,
       "name": "theorem spectrum_eq_union",
       "kind": "theorem",
       "decl_name": "spectrum_eq_union",
@@ -1150,7 +1150,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 126,
+      "line": 123,
       "name": "def generator",
       "kind": "def",
       "decl_name": "generator",
@@ -1170,7 +1170,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 218,
+      "line": 215,
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
@@ -1190,7 +1190,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 242,
+      "line": 239,
       "name": "theorem stones_theorem_reverse",
       "kind": "theorem",
       "decl_name": "stones_theorem_reverse",
@@ -1210,7 +1210,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 261,
+      "line": 258,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -1230,7 +1230,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
-      "line": 339,
+      "line": 337,
       "name": "theorem parse_instrListToString",
       "kind": "theorem",
       "decl_name": "parse_instrListToString",
@@ -1250,7 +1250,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 72,
+      "line": 74,
       "name": "theorem gapDetectorUnary_correct",
       "kind": "theorem",
       "decl_name": "gapDetectorUnary_correct",
@@ -1270,7 +1270,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 109,
+      "line": 111,
       "name": "theorem gapDetectorBitmap_correct",
       "kind": "theorem",
       "decl_name": "gapDetectorBitmap_correct",
@@ -1290,7 +1290,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 144,
+      "line": 146,
       "name": "theorem unary_bitmap_agree",
       "kind": "theorem",
       "decl_name": "unary_bitmap_agree",
@@ -1310,7 +1310,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 257,
+      "line": 259,
       "name": "def gapDetectorBitmapAST",
       "kind": "def",
       "decl_name": "gapDetectorBitmapAST",
@@ -1319,26 +1319,6 @@
       "sorry_count": 1,
       "description": "BF program (AST) for gap detection on bitmap-encoded spectra.  The bitmap encoding packs 256 levels into 32 bytes. Detecting the gap requires bit-level operations in BF, which is substantially more co",
       "strategy": "The bitmap BF program needs to:",
-      "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": []
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 270,
-      "name": "def gapDetectorBitmapStr",
-      "kind": "def",
-      "decl_name": "gapDetectorBitmapStr",
-      "status": "open",
-      "difficulty": "trivial",
-      "sorry_count": 1,
-      "description": "The gap detector bitmap BF program as a string.",
-      "strategy": "instrListToString gapDetectorBitmapAST",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
       "estimated_lines": 0,
       "blocked_by": [],
@@ -1370,7 +1350,27 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
-      "line": 283,
+      "line": 272,
+      "name": "def gapDetectorBitmapStr",
+      "kind": "def",
+      "decl_name": "gapDetectorBitmapStr",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "The gap detector bitmap BF program as a string.",
+      "strategy": "instrListToString gapDetectorBitmapAST",
+      "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+      "line": 285,
       "name": "theorem parse_bitmap",
       "kind": "theorem",
       "decl_name": "parse_bitmap",
@@ -1390,7 +1390,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 253,
+      "line": 250,
       "name": "theorem it_from_bit",
       "kind": "theorem",
       "decl_name": "it_from_bit",
@@ -1410,7 +1410,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 146,
+      "line": 148,
       "name": "def compile",
       "kind": "def",
       "decl_name": "compile",
@@ -1430,7 +1430,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 167,
+      "line": 169,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -1490,7 +1490,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 109,
+      "line": 106,
       "name": "theorem sections_equiv_equivariant_maps",
       "kind": "theorem",
       "decl_name": "sections_equiv_equivariant_maps",
@@ -1530,7 +1530,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 130,
+      "line": 127,
       "name": "def adjointAction",
       "kind": "def",
       "decl_name": "adjointAction",
@@ -1590,7 +1590,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 97,
+      "line": 94,
       "name": "def fundamentalVectorField",
       "kind": "def",
       "decl_name": "fundamentalVectorField",
@@ -1650,7 +1650,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 165,
+      "line": 162,
       "name": "def horizontalLift",
       "kind": "def",
       "decl_name": "horizontalLift",
@@ -1670,7 +1670,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 171,
+      "line": 168,
       "name": "def localGaugePotential",
       "kind": "def",
       "decl_name": "localGaugePotential",
@@ -1710,7 +1710,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 197,
+      "line": 194,
       "name": "def parallelTransport",
       "kind": "def",
       "decl_name": "parallelTransport",
@@ -1730,7 +1730,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 207,
+      "line": 204,
       "name": "def holonomy",
       "kind": "def",
       "decl_name": "holonomy",
@@ -1750,7 +1750,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 96,
+      "line": 93,
       "name": "def CurvatureForm",
       "kind": "def",
       "decl_name": "CurvatureForm",
@@ -1770,7 +1770,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 116,
+      "line": 113,
       "name": "theorem CurvatureForm.is_horizontal",
       "kind": "theorem",
       "decl_name": "CurvatureForm.is_horizontal",
@@ -1780,6 +1780,26 @@
       "description": "The curvature form is horizontal: F(u, v) = 0 if u or v is vertical.  ## Proof sketch If v is vertical, \u03c9(v) = \u03be \u2208 \ud835\udd24 (by the reproduction axiom). The vertical component contributes only to the [\u03c9, \u03c9] ",
       "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
       "reference": "[Kobayashi-Nomizu Vol. I, Proposition II.5.1](https://doi.org/10.1002/9781118165584)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 152,
+      "name": "def localFieldStrength",
+      "kind": "def",
+      "decl_name": "localFieldStrength",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "The local field strength tensor F_\u03bc\u03bd \u2208 \ud835\udd24 obtained via a local section \u03c3 : U \u2192 P.  In a local gauge (choice of section \u03c3), the field strength is the pullback F_U = \u03c3* F_global \u2208 \u03a9\u00b2(U; \ud835\udd24).  Under a gaug",
+      "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
+      "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
@@ -1810,27 +1830,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 155,
-      "name": "def localFieldStrength",
-      "kind": "def",
-      "decl_name": "localFieldStrength",
-      "status": "open",
-      "difficulty": "easy",
-      "sorry_count": 1,
-      "description": "The local field strength tensor F_\u03bc\u03bd \u2208 \ud835\udd24 obtained via a local section \u03c3 : U \u2192 P.  In a local gauge (choice of section \u03c3), the field strength is the pullback F_U = \u03c3* F_global \u2208 \u03a9\u00b2(U; \ud835\udd24).  Under a gaug",
-      "strategy": "Apply the calculus of connection 1-forms, curvature 2-forms, and bundle trivializations. Use the Bianchi identity and gauge equivariance.",
-      "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": []
-    },
-    {
-      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 190,
+      "line": 187,
       "name": "def covariantExteriorDerivative",
       "kind": "def",
       "decl_name": "covariantExteriorDerivative",
@@ -1850,7 +1850,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 212,
+      "line": 209,
       "name": "theorem bianchi_identity_bundle",
       "kind": "theorem",
       "decl_name": "bianchi_identity_bundle",
@@ -1910,7 +1910,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 256,
+      "line": 253,
       "name": "def yangMillsActionBundle",
       "kind": "def",
       "decl_name": "yangMillsActionBundle",
@@ -1930,7 +1930,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 267,
+      "line": 264,
       "name": "def IsYangMillsBundle",
       "kind": "def",
       "decl_name": "IsYangMillsBundle",
@@ -1950,7 +1950,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 277,
+      "line": 274,
       "name": "def IsSelfDualBundle",
       "kind": "def",
       "decl_name": "IsSelfDualBundle",
@@ -1970,7 +1970,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 286,
+      "line": 283,
       "name": "def IsAntiSelfDualBundle",
       "kind": "def",
       "decl_name": "IsAntiSelfDualBundle",
@@ -1990,7 +1990,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 295,
+      "line": 292,
       "name": "theorem selfDual_is_yangMills",
       "kind": "theorem",
       "decl_name": "selfDual_is_yangMills",
@@ -2010,7 +2010,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 307,
+      "line": 304,
       "name": "theorem yangMills_topological_bound",
       "kind": "theorem",
       "decl_name": "yangMills_topological_bound",
@@ -2030,7 +2030,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 71,
+      "line": 68,
       "name": "def GaugeTransformation.inv'",
       "kind": "def",
       "decl_name": "GaugeTransformation.inv'",
@@ -2050,7 +2050,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 80,
+      "line": 77,
       "name": "theorem GaugeTransformation.ext'",
       "kind": "theorem",
       "decl_name": "GaugeTransformation.ext'",
@@ -2070,7 +2070,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 111,
+      "line": 108,
       "name": "def gaugeActionOnConnection",
       "kind": "def",
       "decl_name": "gaugeActionOnConnection",
@@ -2090,7 +2090,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 120,
+      "line": 117,
       "name": "theorem yangMills_gauge_invariant_bundle",
       "kind": "theorem",
       "decl_name": "yangMills_gauge_invariant_bundle",
@@ -2110,7 +2110,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 142,
+      "line": 139,
       "name": "theorem gaugeEquivalent_equiv",
       "kind": "theorem",
       "decl_name": "gaugeEquivalent_equiv",
@@ -2130,7 +2130,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
-      "line": 138,
+      "line": 135,
       "name": "def transitionFunction",
       "kind": "def",
       "decl_name": "transitionFunction",
@@ -2150,7 +2150,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
-      "line": 148,
+      "line": 145,
       "name": "theorem transition_cocycle",
       "kind": "theorem",
       "decl_name": "transition_cocycle",
@@ -2170,7 +2170,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
-      "line": 181,
+      "line": 178,
       "name": "theorem global_section_iff_trivial",
       "kind": "theorem",
       "decl_name": "global_section_iff_trivial",
@@ -2190,7 +2190,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
-      "line": 247,
+      "line": 244,
       "name": "theorem determined_by_function",
       "kind": "theorem",
       "decl_name": "determined_by_function",
@@ -2210,7 +2210,7 @@
     },
     {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
-      "line": 58,
+      "line": 55,
       "name": "def hodgeStar",
       "kind": "def",
       "decl_name": "hodgeStar",
@@ -2230,7 +2230,7 @@
     },
     {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
-      "line": 72,
+      "line": 69,
       "name": "theorem hodgeStar_hodgeStar",
       "kind": "theorem",
       "decl_name": "hodgeStar_hodgeStar",
@@ -2250,7 +2250,7 @@
     },
     {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
-      "line": 88,
+      "line": 85,
       "name": "theorem hodgeStar_squared_2forms_4d",
       "kind": "theorem",
       "decl_name": "hodgeStar_squared_2forms_4d",
@@ -2270,7 +2270,7 @@
     },
     {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
-      "line": 101,
+      "line": 98,
       "name": "def codifferential",
       "kind": "def",
       "decl_name": "codifferential",
@@ -2290,7 +2290,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 61,
+      "line": 58,
       "name": "theorem legendreTransform_involutive",
       "kind": "theorem",
       "decl_name": "legendreTransform_involutive",
@@ -2370,7 +2370,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Lagrangian.lean",
-      "line": 129,
+      "line": 126,
       "name": "theorem action_stationary_iff_eulerLagrange",
       "kind": "theorem",
       "decl_name": "action_stationary_iff_eulerLagrange",
@@ -2390,7 +2390,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
-      "line": 103,
+      "line": 100,
       "name": "def maxwellAction",
       "kind": "def",
       "decl_name": "maxwellAction",
@@ -2450,7 +2450,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
-      "line": 216,
+      "line": 213,
       "name": "theorem maxwell_3plus1",
       "kind": "theorem",
       "decl_name": "maxwell_3plus1",
@@ -2490,7 +2490,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Noether.lean",
-      "line": 105,
+      "line": 102,
       "name": "theorem noether_conservation",
       "kind": "theorem",
       "decl_name": "noether_conservation",
@@ -2510,7 +2510,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Noether.lean",
-      "line": 188,
+      "line": 185,
       "name": "theorem time_translation_implies_energy_conservation",
       "kind": "theorem",
       "decl_name": "time_translation_implies_energy_conservation",
@@ -2550,7 +2550,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 161,
+      "line": 157,
       "name": "def yangMillsAction",
       "kind": "def",
       "decl_name": "yangMillsAction",
@@ -2570,7 +2570,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 176,
+      "line": 172,
       "name": "def gaugeTransform",
       "kind": "def",
       "decl_name": "gaugeTransform",
@@ -2590,7 +2590,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 183,
+      "line": 179,
       "name": "theorem yangMillsAction_gauge_invariant",
       "kind": "theorem",
       "decl_name": "yangMillsAction_gauge_invariant",
@@ -2610,7 +2610,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 226,
+      "line": 222,
       "name": "theorem bianchi_identity",
       "kind": "theorem",
       "decl_name": "bianchi_identity",
@@ -2630,7 +2630,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 91,
+      "line": 93,
       "name": "theorem ssh_has_band_gap",
       "kind": "theorem",
       "decl_name": "ssh_has_band_gap",
@@ -2670,7 +2670,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/BlochTheory.lean",
-      "line": 89,
+      "line": 91,
       "name": "def hasIndirectBandGap",
       "kind": "def",
       "decl_name": "hasIndirectBandGap",
@@ -2690,7 +2690,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
-      "line": 65,
+      "line": 67,
       "name": "def BravaisLattice.position",
       "kind": "def",
       "decl_name": "BravaisLattice.position",
@@ -2710,7 +2710,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
-      "line": 77,
+      "line": 79,
       "name": "def BravaisLattice.reciprocalBasis",
       "kind": "def",
       "decl_name": "BravaisLattice.reciprocalBasis",
@@ -2730,7 +2730,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
-      "line": 86,
+      "line": 88,
       "name": "def BrillouinZone",
       "kind": "def",
       "decl_name": "BrillouinZone",
@@ -2750,7 +2750,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 90,
+      "line": 92,
       "name": "def sshModel",
       "kind": "def",
       "decl_name": "sshModel",
@@ -2770,7 +2770,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 102,
+      "line": 104,
       "name": "theorem TightBindingHamiltonian.matrix_isHermitian",
       "kind": "theorem",
       "decl_name": "TightBindingHamiltonian.matrix_isHermitian",
@@ -2790,7 +2790,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 112,
+      "line": 114,
       "name": "def TightBindingHamiltonian.toCLM",
       "kind": "def",
       "decl_name": "TightBindingHamiltonian.toCLM",
@@ -2810,7 +2810,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 125,
+      "line": 127,
       "name": "def TightBindingHamiltonian.toUnboundedOperator",
       "kind": "def",
       "decl_name": "TightBindingHamiltonian.toUnboundedOperator",
@@ -2830,7 +2830,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 138,
+      "line": 140,
       "name": "theorem TightBindingHamiltonian.isSelfAdjoint",
       "kind": "theorem",
       "decl_name": "TightBindingHamiltonian.isSelfAdjoint",
@@ -2850,7 +2850,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 151,
+      "line": 153,
       "name": "theorem TightBindingHamiltonian.spectrum_eq_eigenvalues",
       "kind": "theorem",
       "decl_name": "TightBindingHamiltonian.spectrum_eq_eigenvalues",
@@ -2910,7 +2910,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 158,
+      "line": 155,
       "name": "def GNS_Hilbert",
       "kind": "def",
       "decl_name": "GNS_Hilbert",
@@ -2930,7 +2930,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 171,
+      "line": 168,
       "name": "def HKTheory.hasMassGap",
       "kind": "def",
       "decl_name": "HKTheory.hasMassGap",
@@ -2950,7 +2950,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 182,
+      "line": 179,
       "name": "theorem wightman_to_haagKastler",
       "kind": "theorem",
       "decl_name": "wightman_to_haagKastler",
@@ -2990,7 +2990,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
-      "line": 170,
+      "line": 167,
       "name": "def OSTheory.hasMassGap",
       "kind": "def",
       "decl_name": "OSTheory.hasMassGap",
@@ -3010,7 +3010,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
-      "line": 71,
+      "line": 68,
       "name": "def lorentzAction",
       "kind": "def",
       "decl_name": "lorentzAction",
@@ -3130,7 +3130,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
-      "line": 171,
+      "line": 168,
       "name": "def sl2c_to_lorentz",
       "kind": "def",
       "decl_name": "sl2c_to_lorentz",
@@ -3150,7 +3150,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 80,
+      "line": 77,
       "name": "def OS_HilbertSpace",
       "kind": "def",
       "decl_name": "OS_HilbertSpace",
@@ -3170,7 +3170,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 93,
+      "line": 90,
       "name": "def OS_timeSemigroup",
       "kind": "def",
       "decl_name": "OS_timeSemigroup",
@@ -3190,7 +3190,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 107,
+      "line": 104,
       "name": "def OS_Hamiltonian",
       "kind": "def",
       "decl_name": "OS_Hamiltonian",
@@ -3210,7 +3210,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 120,
+      "line": 117,
       "name": "theorem OS_reconstruction",
       "kind": "theorem",
       "decl_name": "OS_reconstruction",
@@ -3230,7 +3230,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 143,
+      "line": 140,
       "name": "theorem OS_massGap_implies_Wightman_massGap",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap",
@@ -3250,7 +3250,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 157,
+      "line": 154,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -3270,7 +3270,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 173,
+      "line": 170,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -3330,7 +3330,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 164,
+      "line": 160,
       "name": "def WightmanTheory.hasClassicalLimit",
       "kind": "def",
       "decl_name": "WightmanTheory.hasClassicalLimit",
@@ -3350,7 +3350,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 176,
+      "line": 172,
       "name": "def wightmanFunction",
       "kind": "def",
       "decl_name": "wightmanFunction",
@@ -3370,7 +3370,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 58,
+      "line": 56,
       "name": "def ContinuumLimitExists",
       "kind": "def",
       "decl_name": "ContinuumLimitExists",
@@ -3390,7 +3390,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 64,
+      "line": 62,
       "name": "def ContinuumMassGap",
       "kind": "def",
       "decl_name": "ContinuumMassGap",
@@ -3410,7 +3410,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 72,
+      "line": 70,
       "name": "theorem yang_mills_continuum_limit",
       "kind": "theorem",
       "decl_name": "yang_mills_continuum_limit",
@@ -3530,7 +3530,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 52,
+      "line": 49,
       "name": "def SpatialLatticeHilbert",
       "kind": "def",
       "decl_name": "SpatialLatticeHilbert",
@@ -3550,7 +3550,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 69,
+      "line": 66,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
@@ -3570,7 +3570,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 81,
+      "line": 78,
       "name": "theorem transferMatrix_positive",
       "kind": "theorem",
       "decl_name": "transferMatrix_positive",
@@ -3590,7 +3590,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 93,
+      "line": 90,
       "name": "def partitionFunction",
       "kind": "def",
       "decl_name": "partitionFunction",
@@ -3611,10 +3611,130 @@
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 1,
+      "name": "unknown unknown_line_67",
+      "kind": "unknown",
+      "decl_name": "unknown_line_67",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1,
+      "name": "unknown unknown_line_74",
+      "kind": "unknown",
+      "decl_name": "unknown_line_74",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1,
+      "name": "unknown unknown_line_76",
+      "kind": "unknown",
+      "decl_name": "unknown_line_76",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1,
+      "name": "unknown unknown_line_78",
+      "kind": "unknown",
+      "decl_name": "unknown_line_78",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1,
+      "name": "unknown unknown_line_69",
+      "kind": "unknown",
+      "decl_name": "unknown_line_69",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-03-15T17:37:23.967832",
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1,
+      "name": "unknown unknown_line_80",
+      "kind": "unknown",
+      "decl_name": "unknown_line_80",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-03-15T17:37:23.967964",
+      "last_attempt_notes": "",
+      "tags": []
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1,
       "name": "unknown unknown_line_70",
       "kind": "unknown",
       "decl_name": "unknown_line_70",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
@@ -3624,7 +3744,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-15T17:25:21.899943",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -3634,7 +3754,7 @@
       "name": "unknown unknown_line_77",
       "kind": "unknown",
       "decl_name": "unknown_line_77",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
@@ -3644,7 +3764,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-15T17:25:21.899965",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -3654,7 +3774,7 @@
       "name": "unknown unknown_line_79",
       "kind": "unknown",
       "decl_name": "unknown_line_79",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
@@ -3664,7 +3784,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-15T17:25:21.899974",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -3674,7 +3794,7 @@
       "name": "unknown unknown_line_81",
       "kind": "unknown",
       "decl_name": "unknown_line_81",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
@@ -3684,7 +3804,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-15T17:25:21.899981",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -3790,7 +3910,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 84,
+      "line": 81,
       "name": "def vacuum",
       "kind": "def",
       "decl_name": "vacuum",
@@ -3810,7 +3930,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 87,
+      "line": 84,
       "name": "theorem vacuum_norm",
       "kind": "theorem",
       "decl_name": "vacuum_norm",
@@ -3830,7 +3950,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 95,
+      "line": 92,
       "name": "def creation",
       "kind": "def",
       "decl_name": "creation",
@@ -3850,7 +3970,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 100,
+      "line": 97,
       "name": "def annihilation",
       "kind": "def",
       "decl_name": "annihilation",
@@ -3870,7 +3990,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 114,
+      "line": 111,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -3910,7 +4030,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 157,
+      "line": 154,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -3930,7 +4050,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 164,
+      "line": 161,
       "name": "theorem pauli_exclusion",
       "kind": "theorem",
       "decl_name": "pauli_exclusion",
@@ -3950,7 +4070,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 85,
+      "line": 82,
       "name": "def massShellMeasure",
       "kind": "def",
       "decl_name": "massShellMeasure",
@@ -3970,7 +4090,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 100,
+      "line": 97,
       "name": "def OneParticleSpace",
       "kind": "def",
       "decl_name": "OneParticleSpace",
@@ -3990,7 +4110,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 144,
+      "line": 141,
       "name": "def massShellRestriction",
       "kind": "def",
       "decl_name": "massShellRestriction",
@@ -4010,7 +4130,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 172,
+      "line": 169,
       "name": "def scalarHamiltonian",
       "kind": "def",
       "decl_name": "scalarHamiltonian",
@@ -4030,7 +4150,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 186,
+      "line": 183,
       "name": "def freeScalarField",
       "kind": "def",
       "decl_name": "freeScalarField",
@@ -4050,7 +4170,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 215,
+      "line": 212,
       "name": "theorem freeScalarField_massGap",
       "kind": "theorem",
       "decl_name": "freeScalarField_massGap",
@@ -4070,7 +4190,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 229,
+      "line": 226,
       "name": "theorem freeScalarField_twoPoint",
       "kind": "theorem",
       "decl_name": "freeScalarField_twoPoint",
@@ -4090,7 +4210,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 63,
+      "line": 60,
       "name": "def scalingDegree",
       "kind": "def",
       "decl_name": "scalingDegree",
@@ -4110,7 +4230,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 79,
+      "line": 76,
       "name": "theorem distribution_extension_exists",
       "kind": "theorem",
       "decl_name": "distribution_extension_exists",
@@ -4130,7 +4250,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 91,
+      "line": 88,
       "name": "def timeOrderedProduct",
       "kind": "def",
       "decl_name": "timeOrderedProduct",
@@ -4190,7 +4310,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 88,
+      "line": 85,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -4210,7 +4330,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 114,
+      "line": 111,
       "name": "def hermiteFunction",
       "kind": "def",
       "decl_name": "hermiteFunction",
@@ -4230,7 +4350,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 123,
+      "line": 120,
       "name": "theorem hermiteFunction_eigenstate",
       "kind": "theorem",
       "decl_name": "hermiteFunction_eigenstate",
@@ -4250,7 +4370,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 130,
+      "line": 127,
       "name": "theorem hermiteFunction_orthonormal",
       "kind": "theorem",
       "decl_name": "hermiteFunction_orthonormal",
@@ -4270,7 +4390,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 141,
+      "line": 138,
       "name": "theorem HO_ground_state_energy",
       "kind": "theorem",
       "decl_name": "HO_ground_state_energy",
@@ -4290,7 +4410,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 156,
+      "line": 153,
       "name": "def coherentState",
       "kind": "def",
       "decl_name": "coherentState",
@@ -4310,7 +4430,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 162,
+      "line": 159,
       "name": "theorem coherentState_eigenstate",
       "kind": "theorem",
       "decl_name": "coherentState_eigenstate",
@@ -4330,7 +4450,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 141,
+      "line": 138,
       "name": "theorem uncertainty_principle",
       "kind": "theorem",
       "decl_name": "uncertainty_principle",
@@ -4350,7 +4470,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 161,
+      "line": 158,
       "name": "theorem timeEvolution_unitary",
       "kind": "theorem",
       "decl_name": "timeEvolution_unitary",
@@ -4370,7 +4490,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 170,
+      "line": 167,
       "name": "theorem ehrenfest",
       "kind": "theorem",
       "decl_name": "ehrenfest",
@@ -4410,7 +4530,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 62,
+      "line": 59,
       "name": "theorem schrodinger_equation",
       "kind": "theorem",
       "decl_name": "schrodinger_equation",
@@ -4430,7 +4550,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 129,
+      "line": 126,
       "name": "def schrodingerWavefunction",
       "kind": "def",
       "decl_name": "schrodingerWavefunction",
@@ -4450,7 +4570,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 145,
+      "line": 142,
       "name": "theorem born_rule_preserved",
       "kind": "theorem",
       "decl_name": "born_rule_preserved",
@@ -4470,7 +4590,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 81,
+      "line": 78,
       "name": "theorem it_from_bit_bridge",
       "kind": "theorem",
       "decl_name": "it_from_bit_bridge",
@@ -4490,7 +4610,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 109,
+      "line": 106,
       "name": "theorem bit_implies_it",
       "kind": "theorem",
       "decl_name": "bit_implies_it",
@@ -4510,7 +4630,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 81,
+      "line": 78,
       "name": "def plaquetteHolonomy",
       "kind": "def",
       "decl_name": "plaquetteHolonomy",
@@ -4530,7 +4650,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 91,
+      "line": 88,
       "name": "def wilsonAction",
       "kind": "def",
       "decl_name": "wilsonAction",
@@ -4550,7 +4670,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 108,
+      "line": 105,
       "name": "def TimesliceHilbert",
       "kind": "def",
       "decl_name": "TimesliceHilbert",
@@ -4570,7 +4690,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 114,
+      "line": 111,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
@@ -4590,7 +4710,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 126,
+      "line": 123,
       "name": "def latticeHamiltonian",
       "kind": "def",
       "decl_name": "latticeHamiltonian",
@@ -4610,7 +4730,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 134,
+      "line": 131,
       "name": "def latticeMassGap",
       "kind": "def",
       "decl_name": "latticeMassGap",
@@ -4630,7 +4750,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 153,
+      "line": 150,
       "name": "theorem lattice_massGap_pos",
       "kind": "theorem",
       "decl_name": "lattice_massGap_pos",
@@ -4650,7 +4770,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 162,
+      "line": 159,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -4670,7 +4790,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 171,
+      "line": 168,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -4690,7 +4810,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 70,
+      "line": 67,
       "name": "def YMConfigSpace",
       "kind": "def",
       "decl_name": "YMConfigSpace",
@@ -4710,7 +4830,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 80,
+      "line": 77,
       "name": "def yangMillsEuclideanAction",
       "kind": "def",
       "decl_name": "yangMillsEuclideanAction",
@@ -4730,7 +4850,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 98,
+      "line": 95,
       "name": "def YMEuclideanMeasure",
       "kind": "def",
       "decl_name": "YMEuclideanMeasure",
@@ -4750,7 +4870,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 113,
+      "line": 110,
       "name": "def ymSchwingerFunction",
       "kind": "def",
       "decl_name": "ymSchwingerFunction",
@@ -4770,7 +4890,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 151,
+      "line": 148,
       "name": "theorem ym_exponential_decay",
       "kind": "theorem",
       "decl_name": "ym_exponential_decay",
@@ -4790,7 +4910,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 164,
+      "line": 161,
       "name": "def ymOSTheory",
       "kind": "def",
       "decl_name": "ymOSTheory",
@@ -4810,7 +4930,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 175,
+      "line": 172,
       "name": "theorem ym_wightman_from_os",
       "kind": "theorem",
       "decl_name": "ym_wightman_from_os",
@@ -4830,7 +4950,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 72,
+      "line": 74,
       "name": "theorem atoms_form_crystals",
       "kind": "theorem",
       "decl_name": "atoms_form_crystals",
@@ -4850,7 +4970,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 96,
+      "line": 98,
       "name": "theorem spectral_gap_hierarchy",
       "kind": "theorem",
       "decl_name": "spectral_gap_hierarchy",
@@ -4870,7 +4990,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 85,
+      "line": 83,
       "name": "def LatticeHamiltonianDesc.hasSpectralGap",
       "kind": "def",
       "decl_name": "LatticeHamiltonianDesc.hasSpectralGap",
@@ -4890,7 +5010,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 106,
+      "line": 104,
       "name": "theorem spectral_gap_undecidable",
       "kind": "theorem",
       "decl_name": "spectral_gap_undecidable",
@@ -4910,7 +5030,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 130,
+      "line": 128,
       "name": "theorem gap_detector_correct_but_not_universal",
       "kind": "theorem",
       "decl_name": "gap_detector_correct_but_not_universal",
@@ -4930,7 +5050,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 117,
+      "line": 114,
       "name": "theorem yang_mills_existence_and_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_existence_and_mass_gap",
@@ -4950,7 +5070,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 161,
+      "line": 158,
       "name": "theorem yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_lattice_mass_gap",
@@ -4970,7 +5090,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 173,
+      "line": 170,
       "name": "theorem yang_mills_3d_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap",
@@ -4992,6 +5112,7 @@
   "nodes": [
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "body": "# Compact Simple Lie Groups: Classification\n\nThe classification of compact simple Lie groups is one of the crown jewels of\n19th-20th century mathematics (Killing, Cartan). They fall into four infinite\nfamilies and five exceptional groups.\n\n## The classification\n\n**Classical series** (matrix groups):\n- An = SU(n+1): n >= 1, dim = n(n+2)\n- Bn = SO(2n+1): n >= 2, dim = n(2n+1)\n- Cn = Sp(2n): n >= 3, dim = n(2n+1)\n- Dn = SO(2n): n >= 4, dim = n(2n-1)\n\n**Exceptional groups**: G2, F4, E6, E7, E8\n\n## Main definitions\n\n* `CompactSimpleLieGroup` -- typeclass for compact simple Lie groups\n* `DynkinDiagram` -- the Dynkin diagram encoding root system structure\n* `RootSystem` -- the abstract root system classifying the Lie algebra\n\n## Physics relevance\n\nThe Standard Model gauge group is SU(3) x SU(2) x U(1).\nGrand unified theories (GUTs) use larger compact simple groups.\nThe Yang-Mills mass gap problem requires a compact simple gauge group.\n\n## References\n\n* Adams, *Lectures on Lie Groups*\n* Brocker-tom Dieck, *Representations of Compact Lie Groups*\n* Bourbaki, *Groupes et algebres de Lie*, Chapters 4-6",
       "id": "compact_simple",
       "label": "Compact Simple Groups",
       "phase": 2,
@@ -5010,11 +5131,6 @@
       "url": "https://en.wikipedia.org/wiki/Simple_Lie_group",
       "links": [
         {
-          "title": "Simple Lie group (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Simple_Lie_group",
-          "type": "wiki"
-        },
-        {
           "title": "Mathlib: SimpleGroup",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/SimpleGroup.html",
           "type": "mathlib"
@@ -5025,6 +5141,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "body": "# Matrix Lie Groups: SU(n) and SO(n)\n\nThis file defines the classical matrix Lie groups that appear in gauge theories\nand studies their basic properties as Lie groups, including the Lie algebra,\nexponential map, and key structural results.\n\n## Groups defined\n\n* `SpecialUnitaryGroup` \u2014 SU(n) = {A \u2208 GL(n,\u2102) | A\u2020A = 1, det(A) = 1}\n  - Physics: SU(2) = weak force, SU(3) = strong force (QCD)\n* `SpecialOrthogonalGroup` \u2014 SO(n) = {A \u2208 GL(n,\u211d) | A\u1d40A = 1, det(A) = 1}\n  - Physics: SO(3) \u2245 SU(2)/\u2124\u2082 = spatial rotations\n\n## Relations to Mathlib\n\nMathlib has:\n- `Matrix.SpecialLinearGroup` \u2014 SL(n, R)\n- `Matrix.unitaryGroup` \u2014 U(n, \u2102) = {A | A\u2020A = 1}\n- `Matrix.specialOrthogonalGroup` (or similar)\n\nWe build on these and add Lie group structure where Mathlib is incomplete.\n\n## References\n\n* Fulton-Harris, *Representation Theory: A First Course*, Appendix\n* Hall, *Lie Groups, Lie Algebras, and Representations*\n* Br\u00f6cker-tom Dieck, *Representations of Compact Lie Groups*",
       "id": "matrix_lie",
       "label": "Matrix Lie Groups",
       "phase": 2,
@@ -5044,11 +5161,6 @@
           "title": "Mathlib: LieGroup",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/Instances/UnitsOfNormedAlgebra.html",
           "type": "mathlib"
-        },
-        {
-          "title": "Matrix group (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Matrix_group",
-          "type": "wiki"
         }
       ],
       "status": "ready",
@@ -5056,6 +5168,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+      "body": "# Representations of Lie Groups and Lie Algebras\n\n## Main definitions\n\n* `LieGroupRep` -- representation of a Lie group G on a module V\n* `LieAlgRep` -- representation of a Lie algebra g on a module V\n* `adjointRep` -- the adjoint representation Ad : G -> GL(g)\n* `fundamentalRep` -- the standard matrix representation\n\n## References\n\n* Fulton-Harris, *Representation Theory: A First Course*\n* Hall, *Lie Groups, Lie Algebras, and Representations*, Chapter 4",
       "id": "representations",
       "label": "Representations",
       "phase": 2,
@@ -5074,11 +5187,6 @@
           "title": "Mathlib: Representation",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Basic.html",
           "type": "mathlib"
-        },
-        {
-          "title": "Representation theory (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Representation_theory",
-          "type": "wiki"
         }
       ],
       "status": "blocked",
@@ -5086,6 +5194,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "body": "# Operator-Valued Tempered Distributions\n\nAn operator-valued tempered distribution on a Hilbert space H is a\nlinear map from the Schwartz space S(\u211d\u207f) to (unbounded) operators on H,\nsubject to continuity and domain conditions.\n\n## Main definitions\n\n* `PhysProof.OperatorValuedDistribution` \u2014 maps from S(\u211d\u207f) to unbounded operators\n* `PhysProof.OperatorValuedDistribution.wightmanFunction` \u2014 the n-point function\n* `PhysProof.OperatorValuedDistribution.adjoint` \u2014 adjoint OVD\n* `PhysProof.OperatorValuedDistribution.IsHermitian` \u2014 hermiticity condition\n\n## Physics context\n\nIn the Wightman axioms, quantum fields are operator-valued tempered\ndistributions. For each test function f \u2208 S(\u211d\u2074), the field operator\n\u03c6(f) is an unbounded operator on the Hilbert space of states.\n\nThe key subtlety is the common dense invariant domain D \u2282 H:\n- All operators \u03c6(f) are defined on D\n- Products \u03c6(f\u2081)\u03c6(f\u2082)...\u03c6(f\u2099) are defined on D\n- D is dense in H\n- The vacuum \u03a9 \u2208 D\n\nThis domain requirement is essential for defining Wightman functions\n\u27e8\u03a9, \u03c6(f\u2081)...\u03c6(f\u2099)\u03a9\u27e9.\n\n## References\n\n* Streater & Wightman, *PCT, Spin and Statistics, and All That*, Ch. 3\n* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II, Ch. X",
       "id": "ovd",
       "label": "Op-Valued Distributions",
       "phase": 1,
@@ -5102,18 +5211,12 @@
       "diffRationale": "Requires combining three independently hard formalizations: tempered distributions, unbounded operators, and strong operator topology on unbounded operators. No proof assistant has formalized OVDs.",
       "ref": "Streater & Wightman, Ch. 3",
       "url": "https://en.wikipedia.org/wiki/Wightman_axioms",
-      "links": [
-        {
-          "title": "Wightman axioms (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Wightman_axioms",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/Distribution/SchwartzSpace.lean",
+      "body": "# Schwartz Space Utilities for Physics\n\nThis file provides convenience definitions around Mathlib's `SchwartzMap`\nfor use in quantum field theory. The key definition is `SchwartzSpace n`\nfor the Schwartz space on \u211d\u207f, and `SchwartzSpace4` for the physically\nrelevant 4-dimensional case used in the Wightman axioms.\n\n## Main definitions\n\n* `PhysProof.SchwartzSpace` \u2014 S(\u211d\u207f) as a type alias\n* `PhysProof.SchwartzSpace4` \u2014 S(\u211d\u2074), the test function space for QFT\n* `PhysProof.SchwartzSpaceC` \u2014 S(\u211d\u207f, \u2102), complex-valued Schwartz functions\n\n## References\n\n* Rudin, *Functional Analysis*, Ch. 7\n* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. V",
       "id": "schwartz",
       "label": "Schwartz Space",
       "phase": 1,
@@ -5139,6 +5242,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
+      "body": "# Tempered Distributions\n\nA tempered distribution is a continuous linear functional on the Schwartz\nspace S(\u211d\u207f). The space of tempered distributions S'(\u211d\u207f) is the\ntopological dual of S(\u211d\u207f).\n\n## Main definitions\n\n* `PhysProof.TemperedDistribution` \u2014 S'(\u211d\u207f), continuous linear functionals on S(\u211d\u207f)\n* `PhysProof.TemperedDistributionC` \u2014 S'(\u211d\u207f, \u2102), complex-valued tempered distributions\n* `PhysProof.TemperedDistribution.delta` \u2014 the Dirac delta distribution\n* `PhysProof.TemperedDistribution.ofFunction` \u2014 regular distributions from\n  polynomially bounded functions\n* `PhysProof.TemperedDistribution.deriv` \u2014 distributional derivative\n* `PhysProof.TemperedDistribution.fourierTransform` \u2014 Fourier transform on S'\n\n## Physics context\n\nQuantum fields in the Wightman axioms are operator-valued tempered\ndistributions: for each test function f \u2208 S(\u211d\u2074), the quantum field\n\u03c6(f) is an (unbounded) operator on Hilbert space. The temperedness\nensures that Fourier transforms exist, which is needed for the\nspectral condition (positive energy).\n\n## References\n\n* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. V\n* Rudin, *Functional Analysis*, Ch. 6-7",
       "id": "tempered_dist",
       "label": "Tempered Distributions",
       "phase": 1,
@@ -5166,6 +5270,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "body": "# Gaussian Measures on Hilbert Spaces\n\nThis file defines Gaussian measures on finite and infinite-dimensional\nHilbert spaces, which form the mathematical foundation for Euclidean\nquantum field theory and the path integral formulation.\n\n## Main definitions\n\n* `PhysProof.GaussianMeasure` \u2014 Gaussian measure on a Hilbert space\n* `PhysProof.GaussianMeasure.covariance` \u2014 covariance operator\n* `PhysProof.CameronMartinSpace` \u2014 Cameron-Martin space\n* `PhysProof.cameron_martin` \u2014 Cameron-Martin theorem\n\n## Physics context\n\nThe Euclidean path integral \u222b e^{-S[\u03c6]} D\u03c6 is formally a Gaussian measure\n(for the free part e^{-S\u2080}) perturbed by the interaction. Making this\nrigorous requires Gaussian measures on infinite-dimensional function spaces.\n\n## References\n\n* Glimm & Jaffe, *Quantum Physics: A Functional Integral Point of View*, Ch. 3\n* Bogachev, *Gaussian Measures*, AMS",
       "id": "gaussian",
       "label": "Gaussian Measures",
       "phase": 1,
@@ -5179,18 +5284,12 @@
       "diffRationale": "Degenne's Brownian motion project has formalized Gaussian measures on Banach/Hilbert spaces in Lean4 but this is not yet in Mathlib.",
       "ref": "Glimm & Jaffe, Ch. 3",
       "url": "https://en.wikipedia.org/wiki/Gaussian_measure",
-      "links": [
-        {
-          "title": "Gaussian measure (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Gaussian_measure",
-          "type": "wiki"
-        }
-      ],
       "status": "ready",
       "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+      "body": "# Reflection Positivity\n\nReflection positivity is a positivity condition on Euclidean correlation\nfunctions that ensures the reconstructed Minkowski QFT has a positive-definite\nHilbert space with a self-adjoint Hamiltonian.\n\n## Main definitions\n\n* `PhysProof.ReflPos.euclideanTimeReflection` \u2014 the reflection \u03b8 : (\u03c4, x) \u21a6 (-\u03c4, x)\n* `PhysProof.ReflPos.ReflectionPositive` \u2014 the OS positivity condition\n* `PhysProof.ReflPos.OSHilbertSpace` \u2014 Hilbert space from reflection positivity\n\n## Physics context\n\nGiven Euclidean correlation functions (Schwinger functions) S_n(x\u2081,...,x\u2099),\nreflection positivity states: for test functions f\u2081,...,f\u2099 supported in\nthe positive-time half-space {\u03c4 > 0},\n\n  \u03a3\u1d62\u2c7c c\u0304\u1d62c\u2c7c S\u2082(\u03b8f\u1d62, f\u2c7c) \u2265 0\n\nThis positivity allows constructing a physical Hilbert space via\nGNS-like quotient construction, and the Hamiltonian is the generator\nof \u03c4-translations on this space.\n\n## References\n\n* Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), 42 (1975)\n* Glimm & Jaffe, *Quantum Physics*, Ch. 6",
       "id": "refl_pos",
       "label": "Reflection Positivity",
       "phase": 1,
@@ -5218,6 +5317,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "body": "# Spectral Gap and Correlation Decay\n\nThis file proves the fundamental equivalence between spectral gaps\nand exponential decay of correlations -- the mathematical theorem\nthat unifies lattice gauge theory (confinement) with condensed\nmatter physics (insulating behaviour).\n\n## Main results\n\n* `spectral_gap_implies_exponential_decay` -- if H has a spectral gap\n  Delta > 0, then correlations between spatially separated observables\n  decay as exp(-Delta * d).\n* `exponential_decay_implies_spectral_gap` -- conversely, if ALL\n  correlations decay exponentially, the Hamiltonian has a spectral gap.\n\n## Physics context\n\nThe spectral gap <-> exponential decay equivalence is used in two\nseemingly unrelated domains:\n\n### Lattice gauge theory (QCD confinement)\nThe Wilson action's transfer matrix T has spectral gap = mass gap.\nExponential decay of correlations means the potential between quarks\ngrows linearly with distance (Wilson area law = confinement).\n\n### Condensed matter (insulators and semiconductors)\nThe crystal Hamiltonian's spectral gap = band gap. Exponential\ndecay of correlations means electrons are localised (insulating\nbehaviour). No gap = metal (power-law correlations).\n\nThe mathematical theorem is identical in both cases. The transfer\nmatrix in lattice gauge theory plays the same role as the tight-binding\nHamiltonian in solid-state physics. This file provides the shared\ninfrastructure.\n\n## References\n\n* Hastings, *Lieb-Schultz-Mattis in higher dimensions*, PRB 69 (2004)\n* Hastings & Koma, *Spectral gap and exponential decay of correlations*,\n  Commun. Math. Phys. 265 (2006)\n* Nachtergaele & Sims, *Lieb-Robinson bounds and the exponential\n  clustering theorem*, Commun. Math. Phys. 265 (2006)",
       "id": "corr_decay",
       "label": "Correlation Decay",
       "phase": 1,
@@ -5245,6 +5345,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "body": "# PVM Bridge: Connecting CFC to Projection-Valued Measures\n\nThis file bridges the gap between Mathlib's Continuous Functional Calculus\n(CFC) for C*-algebras and the projection-valued measures (PVMs) needed\nfor the spectral theorem for unbounded self-adjoint operators.\n\n## Main definitions\n\n* `PhysProof.BoundedSelfAdjoint` \u2014 bounded self-adjoint operators\n* `PhysProof.spectralPVM` \u2014 PVM for a bounded self-adjoint operator\n* `PhysProof.bounded_spectral_theorem` \u2014 T = \u222b \u03bb dE(\u03bb) for bounded T\n\n## Strategy\n\nThe unbounded spectral theorem (in SpectralTheorem.lean) uses the\nbounded transform: for self-adjoint T, define B = T(I + T\u00b2)^{-1/2},\nwhich is a bounded self-adjoint operator with \u2016B\u2016 \u2264 1. Apply THIS\nfile's bounded spectral theorem to B, then lift back to T.\n\n## References\n\n* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VII\n* Schm\u00fcdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 4-5",
       "id": "pvm_bridge",
       "label": "PVM Bridge",
       "phase": 1,
@@ -5266,11 +5367,6 @@
           "title": "Mathlib PR #36520: Compact self-adjoint spectral theorem",
           "url": "https://github.com/leanprover-community/mathlib4/pull/36520",
           "type": "mathlib"
-        },
-        {
-          "title": "Projection-valued measure (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Projection-valued_measure",
-          "type": "wiki"
         }
       ],
       "status": "ready",
@@ -5278,6 +5374,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "body": "# Adjoint of an Unbounded Operator\n\nThis file defines the adjoint of a densely defined unbounded operator on\na Hilbert space and the key notions of symmetric, self-adjoint, and\nessentially self-adjoint operators.\n\n## Main definitions\n\n* `PhysProof.UnboundedOperator.adjointDomain` \u2014 the domain D(T*) of the adjoint.\n* `PhysProof.UnboundedOperator.adjoint` \u2014 the adjoint operator T* (requires closability).\n* `PhysProof.UnboundedOperator.IsSymmetric` \u2014 T \u2286 T* (symmetric operator).\n* `PhysProof.UnboundedOperator.IsSelfAdjoint` \u2014 T = T* (self-adjoint operator).\n* `PhysProof.UnboundedOperator.IsEssSelfAdjoint` \u2014 closure of T is self-adjoint.\n\n## Key results\n\n* `IsSelfAdjoint.isSymmetric` \u2014 every self-adjoint operator is symmetric.\n* `IsSelfAdjoint.isClosable` \u2014 every self-adjoint operator is closable.\n* `IsSelfAdjoint.isClosed` \u2014 every self-adjoint operator is closed.\n* `adjoint_isClosed` \u2014 the adjoint of a closable operator is closed.\n* `hellinger_toeplitz` \u2014 an everywhere-defined symmetric operator is bounded.\n\n## Important note\n\nThe distinction between symmetric and self-adjoint is critical for unbounded\noperators. Symmetric means \u27e8Tx, y\u27e9 = \u27e8x, Ty\u27e9 for x, y \u2208 D(T), which is\nequivalent to T \u2286 T*. Self-adjoint means T = T*, which requires D(T) = D(T*).\nOnly self-adjoint operators have a spectral decomposition and generate\nunitary groups (Stone's theorem).\n\nThe `adjoint` function requires a closability hypothesis because D(T*) is\ndense if and only if T is closable (Reed & Simon Vol I, Theorem VIII.1).\n\n## References\n\n* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Chapter VIII\n* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II, Chapter X",
       "id": "adjoint",
       "label": "Adjoint & Self-Adjoint",
       "phase": 1,
@@ -5300,11 +5397,6 @@
           "type": "mathlib"
         },
         {
-          "title": "Self-adjoint operator (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Self-adjoint_operator",
-          "type": "wiki"
-        },
-        {
           "title": "Mathlib: InnerProductSpace.Positive",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Positive.html",
           "type": "mathlib"
@@ -5320,6 +5412,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+      "body": "# Unbounded Linear Operators on Hilbert Spaces\n\nThis file defines unbounded linear operators on Hilbert spaces and their\nbasic properties. Unlike bounded (continuous) operators which are defined\non the entire space, unbounded operators are defined only on a dense\nsubspace (their domain).\n\n## Main definitions\n\n* `PhysProof.UnboundedOperator` \u2014 an unbounded linear operator consisting\n  of a dense domain submodule and a linear map from that domain into the\n  ambient Hilbert space.\n* `PhysProof.UnboundedOperator.graph` \u2014 the graph of an unbounded operator\n  as a submodule of H \u00d7 H.\n* `PhysProof.UnboundedOperator.IsClosed` \u2014 an operator is closed if its\n  graph is closed in H \u00d7 H.\n* `PhysProof.UnboundedOperator.IsClosable` \u2014 an operator is closable if\n  the closure of its graph is itself a graph of an operator.\n* `PhysProof.UnboundedOperator.IsCore` \u2014 a subspace is a core for an\n  operator if restricting and then closing recovers the full operator.\n\n## References\n\n* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Chapter VIII",
       "id": "unbounded_basic",
       "label": "Unbounded Operators",
       "phase": 1,
@@ -5346,11 +5439,6 @@
           "type": "mathlib"
         },
         {
-          "title": "Unbounded operator (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Unbounded_operator",
-          "type": "wiki"
-        },
-        {
           "title": "Tao: Spectral theorem for unbounded symmetric operators",
           "url": "https://terrytao.wordpress.com/2011/12/20/the-spectral-theorem-and-its-converses-for-unbounded-symmetric-operators/",
           "type": "wiki"
@@ -5366,6 +5454,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
+      "body": "# C\u2080-Semigroups and the Hille-Yosida Theorem\n\nThis file defines strongly continuous (C\u2080) one-parameter semigroups of\nbounded operators and states the Hille-Yosida theorem characterizing\ngenerators of contraction semigroups.\n\n## Main definitions\n\n* `PhysProof.C0Semigroup` \u2014 a strongly continuous one-parameter semigroup.\n* `PhysProof.C0Semigroup.generator` \u2014 the infinitesimal generator.\n* `PhysProof.C0Semigroup.IsContraction` \u2014 a contraction semigroup.\n\n## Main results\n\n* `hille_yosida` \u2014 characterization of generators of contraction semigroups.\n* `lumer_phillips` \u2014 characterization via dissipativity.\n\n## Physics context\n\nC\u2080-semigroups generalize unitary groups (Stone's theorem) to dissipative\nsystems. While unitary evolution U(t) = e^{-iHt} conserves probability,\nsemigroup evolution T(t) = e^{-Ht} with H \u2265 0 describes:\n- Heat equation evolution (diffusion)\n- Euclidean quantum field theory (Wick-rotated time)\n- Open quantum systems (Lindblad evolution)\n- Decay processes\n\nThe Hille-Yosida theorem is the non-unitary analog of Stone's theorem.\n\n## References\n\n* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II, Ch. X\n* Engel & Nagel, *One-Parameter Semigroups for Linear Evolution Equations*\n* Pazy, *Semigroups of Linear Operators and Applications to PDEs*",
       "id": "semigroup",
       "label": "C\u2080-Semigroups",
       "phase": 1,
@@ -5381,11 +5470,6 @@
       "url": "https://en.wikipedia.org/wiki/C0-semigroup",
       "links": [
         {
-          "title": "C\u2080-semigroup (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/C0-semigroup",
-          "type": "wiki"
-        },
-        {
           "title": "Hille-Yosida theorem (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Hille%E2%80%93Yosida_theorem",
           "type": "wiki"
@@ -5396,6 +5480,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "body": "# Projection-Valued Measures and Spectral Measures\n\nThis file defines projection-valued measures (PVMs) on a Hilbert space\nand the spectral measure associated to a self-adjoint operator.\n\nA projection-valued measure is a map from Borel subsets of \u211d to\northogonal projections on a Hilbert space satisfying \u03c3-additivity\nand the normalization E(\u211d) = I.\n\n## Main definitions\n\n* `PhysProof.ProjectionValuedMeasure` \u2014 a projection-valued measure (PVM).\n* `PhysProof.SpectralMeasure` \u2014 the PVM associated to a self-adjoint operator.\n* `PhysProof.ProjectionValuedMeasure.integral` \u2014 integration w.r.t. a PVM.\n\n## Physics context\n\nIn quantum mechanics, the spectral measure of an observable (self-adjoint\noperator) H gives the probability distribution of measurement outcomes:\n- E(S) is the projection onto the subspace of states with measurement\n  outcomes in the Borel set S \u2286 \u211d.\n- \u27e8\u03c8, E(S)\u03c8\u27e9 is the probability of measuring a value in S when the\n  system is in state \u03c8.\n- The mass gap is defined using the spectral measure of the Hamiltonian.\n\n## References\n\n* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VII-VIII\n* Rudin, *Functional Analysis*, Ch. 12-13",
       "id": "spectral_measure",
       "label": "Spectral Measures",
       "phase": 1,
@@ -5413,11 +5498,6 @@
       "url": "https://en.wikipedia.org/wiki/Projection-valued_measure",
       "links": [
         {
-          "title": "Projection-valued measure (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Projection-valued_measure",
-          "type": "wiki"
-        },
-        {
           "title": "Spectral theorem (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Spectral_theorem",
           "type": "wiki"
@@ -5428,6 +5508,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "body": "# The Spectral Theorem for Unbounded Self-Adjoint Operators\n\nThis file states the spectral theorem for unbounded self-adjoint operators\non a Hilbert space: every self-adjoint operator is unitarily equivalent\nto a multiplication operator, or equivalently, admits a unique\nprojection-valued measure giving its spectral decomposition T = \u222b \u03bb dE(\u03bb).\n\n## Main results\n\n* `spectral_theorem` \u2014 existence and uniqueness of the spectral measure.\n* `spectral_theorem_functional_calculus` \u2014 the Borel functional calculus\n  f(T) = \u222b f(\u03bb) dE(\u03bb) for measurable functions f.\n\n## Strategy\n\nThe proof strategy is via the **bounded transform**: given an unbounded\nself-adjoint operator T, the operator B = T(I + T\u00b2)^{-1/2} is a bounded\nself-adjoint operator with \u2016B\u2016 \u2264 1. One applies Mathlib's existing\nspectral theory for bounded self-adjoint operators to B, then lifts\nthe spectral measure back to T via the inverse of the bounded transform.\n\n## References\n\n* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Theorem VIII.4\n* Schm\u00fcdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 5",
       "id": "spectral_thm",
       "label": "Spectral Theorem",
       "phase": 1,
@@ -5447,11 +5528,6 @@
       "url": "https://en.wikipedia.org/wiki/Spectral_theorem",
       "links": [
         {
-          "title": "Spectral theorem (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Spectral_theorem",
-          "type": "wiki"
-        },
-        {
           "title": "Mathlib: ContinuousFunctionalCalculus",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/ContinuousFunction/FunctionalCalculus.html",
           "type": "mathlib"
@@ -5462,6 +5538,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+      "body": "# Spectrum and Resolvent for Unbounded Operators\n\nThis file defines the resolvent set, resolvent operator, and spectrum\nfor unbounded operators on a Hilbert space, along with the decomposition\ninto point, continuous, and residual spectrum.\n\n## Main definitions\n\n* `PhysProof.UnboundedOperator.resolventSet` \u2014 the resolvent set \u03c1(T).\n* `PhysProof.UnboundedOperator.resolvent` \u2014 the resolvent operator R(z, T).\n* `PhysProof.UnboundedOperator.spectrum` \u2014 the spectrum \u03c3(T) = \u2102 \\ \u03c1(T).\n* `PhysProof.UnboundedOperator.pointSpectrum` \u2014 eigenvalues of T.\n* `PhysProof.UnboundedOperator.continuousSpectrum` \u2014 continuous spectrum.\n* `PhysProof.UnboundedOperator.residualSpectrum` \u2014 residual spectrum.\n\n## Key results\n\n* `spectrum_real` \u2014 the spectrum of a self-adjoint operator is real.\n* `resolvent_identity` \u2014 the first resolvent identity.\n* `residualSpectrum_empty_of_isSelfAdjoint` \u2014 self-adjoint operators have\n  empty residual spectrum.\n\n## References\n\n* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VIII\n* Kato, *Perturbation Theory for Linear Operators*, Ch. V",
       "id": "spectrum",
       "label": "Spectrum",
       "phase": 1,
@@ -5489,11 +5566,6 @@
           "type": "mathlib"
         },
         {
-          "title": "Spectrum (functional analysis) \u2014 Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Spectrum_(functional_analysis)",
-          "type": "wiki"
-        },
-        {
           "title": "Mathlib: InnerProductSpace.Rayleigh",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Rayleigh.html",
           "type": "mathlib"
@@ -5504,6 +5576,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "body": "# Stone's Theorem: Self-Adjoint Operators and Unitary Groups\n\nThis file states Stone's theorem, which establishes a bijective\ncorrespondence between self-adjoint operators on a Hilbert space and\nstrongly continuous one-parameter unitary groups.\n\n## Main results\n\n* `PhysProof.StronglyContUnitaryGroup` \u2014 definition of a strongly continuous\n  one-parameter unitary group U(t).\n* `PhysProof.stones_theorem_forward` \u2014 every self-adjoint A generates\n  a unitary group U(t) = e^{itA}.\n* `PhysProof.stones_theorem_reverse` \u2014 every strongly continuous unitary\n  group has a self-adjoint generator.\n* `PhysProof.stones_theorem` \u2014 the full bijective correspondence.\n\n## Physics context\n\nStone's theorem is the mathematical foundation of quantum dynamics:\n- The Hamiltonian H (energy observable) is a self-adjoint operator\n- Time evolution is given by U(t) = e^{-iHt/\u210f} (Schr\u00f6dinger picture)\n- Stone's theorem guarantees this is a valid unitary evolution\n- Conversely, any unitary evolution comes from a Hamiltonian\n\nThe theorem also underlies:\n- Symmetries in QM (e.g., translations \u2194 momentum, rotations \u2194 angular momentum)\n- Noether's theorem in the quantum setting\n- The relationship between observables and symmetry generators\n\n## References\n\n* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Theorem VIII.7-8\n* Stone, M.H. (1932), *On one-parameter unitary groups in Hilbert space*",
       "id": "stones_thm",
       "label": "Stone's Theorem",
       "phase": 1,
@@ -5523,11 +5596,6 @@
       "url": "https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups",
       "links": [
         {
-          "title": "Stone's theorem (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups",
-          "type": "wiki"
-        },
-        {
           "title": "Mathlib: Unitization",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Unitization.html",
           "type": "mathlib"
@@ -5538,6 +5606,7 @@
     },
     {
       "file": "PhysProof/Foundations/Convention.lean",
+      "body": "# Conventions\n\nThis file fixes global conventions used throughout PhysProof:\n\n- **Metric signature** : (\u2212, +, +, +) \u2014 the \"mostly-plus\" or\n  \"particle-physics\" convention.\n- **Index conventions** : Greek letters \u03bc, \u03bd, \u2026 run over {0,1,2,3};\n  Latin letters i, j, \u2026 run over spatial {1,2,3}.\n- **Inner product** : Mathlib's `inner` is linear in the *first* slot\n  (mathematicians' convention).  Physics bra-ket notation \u27e8\u03c6|\u03c8\u27e9 is\n  linear in |\u03c8\u27e9 (second slot).  We use Mathlib's convention and\n  document the physics convention with comments.\n- **Natural units** : Unless otherwise stated, formulas are written\n  with \u210f and c explicit.  Use `NaturalUnits` instance to specialise.\n\n## Main definitions\n\n- `SpacetimeIndex` : `Fin 4` with `0` = time, `1,2,3` = space\n- `SpatialIndex`   : `Fin 3`\n- `minkowskiMetric` : the (\u2212,+,+,+) metric tensor as a bilinear form on \u211d\u2074\n- `lorentzInner`   : the Lorentzian inner product on \u211d\u2074\n- `leviCivita4`    : the totally antisymmetric 4D Levi-Civita symbol",
       "id": "convention",
       "label": "Conventions",
       "phase": 1,
@@ -5549,18 +5618,12 @@
       "diffRationale": "Pure bookkeeping \u2014 matrix definitions and sign conventions. No deep mathematics required.",
       "ref": "Peskin & Schroeder, Appendix",
       "url": "https://en.wikipedia.org/wiki/Sign_convention",
-      "links": [
-        {
-          "title": "Sign convention (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Sign_convention",
-          "type": "wiki"
-        }
-      ],
       "status": "done",
       "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
+      "body": "# Brainfuck: Syntax, Semantics, and Parser\n\nThis file defines the Brainfuck programming language in Lean 4:\n- The instruction set as an inductive type\n- Machine state (infinite tape, pointer, I/O buffers)\n- Small-step operational semantics (`BFStep` relation)\n- Reflexive-transitive closure (`BFMultiStep`)\n- Determinism of the step relation (`bfStep_deterministic`)\n- A total recursive-descent parser (`bfParse`)\n- Pretty-printer (`instrListToString`)\n- Roundtrip theorem (`parse_instrListToString`)\n\n## \"It from Bit\" context\n\nWheeler (1990) proposed that every physical quantity derives its meaning from\nbinary yes/no observations \u2014 \"it from bit.\" Brainfuck, a Turing-complete\nlanguage operating on a tape of bytes, is the minimal computational substrate\nwe use to ground the connection between computation, information, and physics.\n\n## References\n\n* M\u00fcller, U. (1993), Brainfuck language specification\n* Wheeler, J. A. (1990), \"Information, Physics, Quantum: The Search for Links\"",
       "id": "bf_syntax",
       "label": "BF Syntax & Semantics",
       "phase": 0,
@@ -5587,6 +5650,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "body": "# GapCorrectness: BF Programs Compute `hasGap`\n\nThis file proves that the Brainfuck gap detector programs defined in\n`GapDetector.lean` correctly compute the `hasGap` function. Specifically:\n\n1. The **unary** BF program, when run on the unary encoding of a spectrum,\n   produces output that agrees with `hasGap`.\n2. The **bitmap** BF program, when run on the bitmap encoding of a spectrum,\n   produces output that agrees with `hasGap`.\n3. The two encodings **agree**: both programs produce semantically equivalent\n   results for any spectrum within the bitmap's 256-level range.\n\n## \"It from Bit\" context\n\nWheeler's \"It from Bit\" thesis claims physical observables reduce to binary\nqueries. Here we formalize the correctness of that reduction: the BF programs\nthat detect spectral gaps are *provably faithful* to the mathematical definition\n`hasGap`. This bridges the gap between the mathematical specification (does this\nspectrum have a gap?) and the computational substrate (does this BF program\noutput 1?).\n\n## Main results\n\n* `gapDetectorUnary_correct` \u2014 the unary BF program computes `hasGap`\n* `gapDetectorBitmap_correct` \u2014 the bitmap BF program computes `hasGap`\n* `unary_bitmap_agree` \u2014 both programs agree on bounded spectra\n\n## References\n\n* Wheeler, J. A. (1990), \"Information, Physics, Quantum\"\n* M\u00fcller, U. (1993), Brainfuck language specification",
       "id": "bf_gap_correctness",
       "label": "Gap Correctness",
       "phase": 0,
@@ -5602,11 +5666,29 @@
       "diffRationale": "Medium. Requires symbolic tracing of BF execution.",
       "ref": "Standard program verification technique",
       "url": "https://en.wikipedia.org/wiki/Formal_verification",
+      "links": [
+        {
+          "title": "Computability.TM2",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Hoare logic (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Hoare_logic",
+          "type": "wiki"
+        },
+        {
+          "title": "Program correctness (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Correctness_(computer_science)",
+          "type": "wiki"
+        }
+      ],
       "status": "blocked",
       "sorry_count": 3
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+      "body": "# GapDetector: BF Programs for Spectral Gap Detection\n\nThis file defines BF programs that detect spectral gaps in finite spectra,\nplus the encodings and decodings that bridge between the spectrum\nrepresentation and the BF tape.\n\n## \"It from Bit\" context\n\nWheeler's \"It from Bit\" thesis asserts that physical observables derive\nfrom yes/no measurements. A spectral gap \u2014 the energy separation between\na system's ground state and first excited state \u2014 is one of the most\nfundamental physical observables. Here we show that spectral gap detection\nis a computational problem that can be expressed and solved within\nBrainfuck, our minimal Turing-complete substrate.\n\nWe provide two encodings:\n- **Unary encoding**: cell `i` holds 2 if energy level `i` is present,\n  1 if absent. A concrete BF program detects the gap.\n- **Bitmap encoding**: 256 energy levels packed into 32 bytes as a\n  bitmask. The BF program is more complex (sorry'd).\n\n## Main definitions\n\n* `FiniteSpectrum` \u2014 type alias for `List Nat`\n* `hasGap` \u2014 decidable Boolean gap detector\n* `encodeUnary` / `decodeUnary` \u2014 unary encoding/decoding\n* `gapDetectorUnaryAST` / `gapDetectorUnaryStr` \u2014 concrete BF program\n* `encodeBitmap` / `decodeBitmap` \u2014 bitmap encoding/decoding\n* `gapDetectorBitmapAST` / `gapDetectorBitmapStr` \u2014 sorry'd BF program\n\n## References\n\n* Wheeler, J. A. (1990), \"Information, Physics, Quantum\"\n* M\u00fcller, U. (1993), Brainfuck language specification",
       "id": "bf_gap_detector",
       "label": "Gap Detector BF",
       "phase": 0,
@@ -5622,11 +5704,29 @@
       "diffRationale": "Hard. Designing a correct BF program for gap detection requires creative algorithm design within severe constraints.",
       "ref": "Wheeler (1990); Clay Mathematics Institute, Yang-Mills problem",
       "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+      "links": [
+        {
+          "title": "Brainfuck (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Brainfuck",
+          "type": "wiki"
+        },
+        {
+          "title": "Spectral gap (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Spectral_gap",
+          "type": "wiki"
+        },
+        {
+          "title": "Computability.TM2",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html",
+          "type": "mathlib"
+        }
+      ],
       "status": "ready",
       "sorry_count": 3
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
+      "body": "# Brainfuck: Fuel-Bounded Interpreter\n\nThis file defines a computable, fuel-bounded interpreter for Brainfuck and\nproves it faithful to the small-step operational semantics in `Brainfuck.lean`.\n\n## Main definitions\n\n* `bfExecOne` \u2014 execute a single BF instruction (computational counterpart of `BFStep`)\n* `bfRun` \u2014 execute a program with a fuel bound\n* `bfRunOnInput` \u2014 convenience wrapper: program \u00d7 input \u2192 output\n\n## Main results\n\n* `bfExecOne_implies_step` \u2014 if `bfExecOne` produces a result, the corresponding\n  `BFStep` holds (sorry-free, exhaustive case split)\n* `bfRun_agrees_with_step` \u2014 if `bfRun` terminates, there exists a `BFMultiStep`\n  derivation connecting the initial and final configurations\n\n## \"It from Bit\" context\n\nThe interpreter bridges the gap between the declarative semantics (what steps\n*are* valid) and executable computation (what the machine *actually does*).\nProving faithfulness ensures that our computational notion of \"running a\nprogram\" exactly matches the formal semantics \u2014 a prerequisite for any\nmetatheoretic reasoning about Brainfuck computations.",
       "id": "bf_interpreter",
       "label": "BF Interpreter",
       "phase": 0,
@@ -5642,11 +5742,29 @@
       "diffRationale": "Medium. The interpreter mirrors BFStep constructors. Soundness is a case split on instruction type.",
       "ref": "Standard interpreter correctness technique",
       "url": "https://en.wikipedia.org/wiki/Brainfuck",
+      "links": [
+        {
+          "title": "Computability.TM2",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Operational semantics (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_semantics",
+          "type": "wiki"
+        },
+        {
+          "title": "Bisimulation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bisimulation",
+          "type": "wiki"
+        }
+      ],
       "status": "done",
       "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "body": "# It from Bit: The Capstone Meta-theorem\n\n> \"Every *it* \u2014 every particle, every field of force, even the spacetime\n> continuum itself \u2014 derives its function, its meaning, its very existence\n> entirely \u2014 even if in some contexts indirectly \u2014 from the apparatus-elicited\n> answers to yes-or-no questions, binary choices, *bits*.\"\n> \u2014 John Archibald Wheeler, *Information, Physics, Quantum* (1990)\n\nThis file is the philosophical capstone of the \"It from Bit\" module.\nIt connects a propositional (Prop-valued) notion of spectral gap to the\nboolean decision procedure `hasGap`, and states the meta-theorem connecting\nphysics to BF computation.\n\n## The layered irony\n\nWe have built, bottom-up:\n1. A **Brainfuck interpreter** \u2014 the simplest Turing-complete language,\n   operating on a tape of bytes (bits, almost literally).\n2. A **gap detector** \u2014 a concrete BF program that reads a spectrum\n   encoded on the tape and outputs 1 or 0: gap or no gap.\n3. A **correctness proof** (sorry'd) \u2014 asserting that the BF program\n   faithfully computes the mathematical predicate `hasGap`.\n\nNow we close the loop: we connect the mathematical predicate (`hasGap`)\nto a propositional statement (`FiniteSpectrumHasGap`) and state the\nmeta-theorem `it_from_bit`:\n\n> A finite spectrum has a spectral gap (a physical property, an \"it\")\n> **if and only if** a Brainfuck program outputs `[1]` (a binary\n> computation, a \"bit\").\n\nThe punchline: Wheeler's grand metaphysical thesis about the\ninformational substrate of reality is, in this finite toy model,\na *theorem*. Not metaphor. Not philosophy. A theorem in Lean 4,\nmechanically checkable by a computer \u2014 which is itself, of course,\njust a very elaborate bit-shuffling machine.\n\n## Main definitions\n\n* `FiniteSpectrumHasGap` \u2014 propositional version of spectral gap\n* `hasGap_iff_finiteSpectrumHasGap` \u2014 equivalence between Bool and Prop\n* `it_from_bit` \u2014 the capstone meta-theorem connecting physics to BF\n\n## References\n\n* Wheeler, J. A. (1990), \"Information, Physics, Quantum: The Search for Links\"\n* Cubitt, T., Perez-Garcia, D., Wolf, M. (2015), \"Undecidability of the\n  spectral gap\" (Nature, 528, 207\u2013211) \u2014 for the undecidable case",
       "id": "bf_it_from_bit",
       "label": "It from Bit",
       "phase": 0,
@@ -5665,11 +5783,6 @@
       "url": "https://philpapers.org/rec/WHEIFB",
       "links": [
         {
-          "title": "Wheeler: It from Bit (1990)",
-          "url": "https://philpapers.org/rec/WHEIFB",
-          "type": "paper"
-        },
-        {
           "title": "Clay: Yang-Mills Mass Gap",
           "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
           "type": "wiki"
@@ -5680,6 +5793,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "body": "# Brainfuck is Turing Complete\n\nThis file defines a register machine (RM) model \u2014 a standard model of computation\nequivalent to Turing machines \u2014 and states that Brainfuck can simulate any register\nmachine. The simulation proceeds by compiling RM instructions into BF instruction\nsequences that encode register values as tape regions.\n\n## Main definitions\n\n* `RMInstruction` \u2014 instructions for a register machine (inc, decBranch, halt)\n* `RegisterMachine` \u2014 a program together with a register count\n* `RMState` \u2014 machine state (program counter + register file)\n* `rmStep` \u2014 single-step execution of a register machine\n* `rmRun` \u2014 fuel-bounded execution\n\n## Main results\n\n* `compile` \u2014 (sorry'd) compiles a register machine to a BF program\n* `brainfuck_simulates_register_machine` \u2014 (sorry'd) correctness of the compilation\n\n## \"It from Bit\" context\n\nTuring completeness is the computational universality half of the \"it from bit\"\nbridge: if BF can simulate any register machine, it can compute any computable\nfunction. Combined with the gap detector, this shows that checking for spectral\ngaps is within the reach of a minimal binary-tape language.\n\n## References\n\n* Minsky, M. (1961), \"Recursive unsolvability of Post's problem of 'Tag'\"\n* M\u00fcller, U. (1993), Brainfuck language specification\n* B\u00f6hm, C. (1964), \"On a family of Turing machines and the related programming language\"",
       "id": "bf_turing_complete",
       "label": "Turing Completeness",
       "phase": 0,
@@ -5693,11 +5807,29 @@
       "diffRationale": "Hard. The register machine model is easy. The compilation and simulation theorem require detailed tape-region encoding proofs.",
       "ref": "Boehm (1964); Mueller (1993), BF Turing completeness",
       "url": "https://en.wikipedia.org/wiki/Turing_completeness",
+      "links": [
+        {
+          "title": "Computability.TM2",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Register machine (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Register_machine",
+          "type": "wiki"
+        },
+        {
+          "title": "Church-Turing thesis (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis",
+          "type": "wiki"
+        }
+      ],
       "status": "blocked",
       "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
+      "body": "# Physical Constants\n\nFundamental physical constants encoded as typed `Quantity` values.\n\n## Main definitions\n\n- `PhysConst.hbar` : reduced Planck constant \u210f \u2248 1.054 \u00d7 10\u207b\u00b3\u2074 J\u00b7s\n- `PhysConst.c`    : speed of light c \u2248 2.998 \u00d7 10\u2078 m/s\n- `PhysConst.G`    : gravitational constant G \u2248 6.674 \u00d7 10\u207b\u00b9\u00b9 m\u00b3/(kg\u00b7s\u00b2)\n- `PhysConst.e`    : elementary charge e \u2248 1.602 \u00d7 10\u207b\u00b9\u2079 C\n- `PhysConst.kB`   : Boltzmann constant k_B \u2248 1.381 \u00d7 10\u207b\u00b2\u00b3 J/K\n\n## Natural units\n\nThe `NaturalUnits` typeclass captures settings where \u210f = c = 1.\nIn natural units many formulas simplify; the class carries proofs that\nthe relevant constants equal 1.\n\n## Implementation note\n\nConstants are set to 1 (natural/Planck units). Only positivity is\nload-bearing for downstream proofs; SI numerical values are recorded\nin docstrings.",
       "id": "phys_constants",
       "label": "Physical Constants",
       "phase": 1,
@@ -5723,6 +5855,7 @@
     },
     {
       "file": "PhysProof/Foundations/Units.lean",
+      "body": "# Dimensional Analysis Type System\n\nThis file formalises a simple dimensional analysis type system for physics.\nDimensions are represented as integer exponents of the seven SI base dimensions:\n  L (length), M (mass), T (time), I (current),\n  \u0398 (temperature), N (amount), J (luminosity).\n\n## Main definitions\n\n- `Dimension` : the additive group of dimensions (integer vectors)\n- `Quantity` : a real value tagged with a `Dimension`\n- Instances for arithmetic on `Quantity` that enforce dimensional consistency\n- Common dimension abbreviations (length, mass, time, energy, \u2026)\n\n## Sorry status\n\nAll instances are `sorry`-bodied stubs.  The type signatures are the\nscientific contribution; filling in the proofs is mechanical.",
       "id": "units",
       "label": "Units & Dimensions",
       "phase": 1,
@@ -5752,11 +5885,6 @@
           "title": "PhysLean: Digitalizing Physics in Lean 4",
           "url": "https://physlean.com/",
           "type": "lean"
-        },
-        {
-          "title": "Buckingham pi theorem (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem",
-          "type": "wiki"
         }
       ],
       "status": "done",
@@ -5764,6 +5892,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
+      "body": "# Associated Vector Bundles\n\nGiven a principal G-bundle P -> M and a representation rho : G -> GL(V) of G on\na vector space V, the associated bundle P x_G V is a vector bundle over M with\nfiber V. This is the construction that turns gauge fields into matter fields.\n\n## Main definitions\n\n* `AssociatedBundle` -- the associated bundle P x_G F with the quotient construction\n* `AssocSection` -- sections of P x_G F\n* `EquivariantMap` -- G-equivariant maps P -> F\n\n## Physics background\n\nThe matter fields in gauge theory are sections of associated bundles:\n- G = U(1), V = C: the electron field in QED (complex line bundle)\n- G = SU(2), V = C^2: weak isospin doublet\n- G = SU(3), V = C^3: color triplet (quark fields in QCD)\n- G = G, V = g (adjoint): the gauge field itself\n\n## References\n\n* Atiyah, *Geometry of Yang-Mills Fields* (Lezioni Fermiane, 1979)\n* Lawson-Michelsohn, *Spin Geometry*, Chapter I\n* Nakahara, Chapter 9",
       "id": "associated_bundle",
       "label": "Associated Bundle",
       "phase": 2,
@@ -5777,18 +5906,12 @@
       "diffRationale": "Once principal bundles exist, associated bundles are a quotient construction. Mathlib has quotient types. Medium \u2014 primarily type-theoretic plumbing.",
       "ref": "Kobayashi & Nomizu, Vol. I, Ch. I",
       "url": "https://en.wikipedia.org/wiki/Associated_bundle",
-      "links": [
-        {
-          "title": "Associated bundle (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Associated_bundle",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 2
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "body": "# Connections on Principal Bundles\n\nAn Ehresmann connection on a principal G-bundle \u03c0 : P \u2192 M is a G-equivariant\nsplitting of the short exact sequence of vector bundles:\n\n  0 \u2192 VP \u2192 TP \u2192 \u03c0*TM \u2192 0\n\nwhere VP = ker(d\u03c0) is the vertical subbundle. Equivalently, it is a Lie-algebra-valued\n1-form \u03c9 \u2208 \u03a9\u00b9(P; \ud835\udd24) satisfying two axioms.\n\n## Main definitions\n\n* `ConnectionForm` \u2014 the connection 1-form \u03c9 : TP \u2192 \ud835\udd24\n* `HorizontalDistribution` \u2014 the horizontal subbundle ker(\u03c9)\n* `HorizontalLift` \u2014 lift of a vector field from M to P\n* `ConnectionForm.IsFlat` \u2014 the connection has zero curvature\n* `HorizontalPath` \u2014 a horizontal lift of a path (parallel transport)\n\n## Physics background\n\nIn Yang-Mills theory:\n- M is spacetime (Minkowski space \u211d\u00b3\u00b7\u00b9 or Euclidean \u211d\u2074)\n- G is the gauge group (SU(N) for QCD with N=3, SU(2) for weak force, U(1) for EM)\n- P is the principal G-bundle of gauge frames\n- \u03c9 is the Yang-Mills potential, written in local coordinates as A = A_\u03bc dx^\u03bc\n  where A_\u03bc \u2208 \ud835\udd24 (Lie algebra valued)\n- The curvature F = dA + A \u2227 A is the field strength tensor (electromagnetic field for U(1))\n\n## References\n\n* Kobayashi & Nomizu, *Foundations of Differential Geometry*, Vol. I, Chapter II\n* Nakahara, *Geometry, Topology and Physics*, Chapter 10\n* Bleecker, *Gauge Theory and Variational Principles*, Chapter 1",
       "id": "connection",
       "label": "Connections",
       "phase": 2,
@@ -5807,11 +5930,6 @@
       "url": "https://en.wikipedia.org/wiki/Connection_(principal_bundle)",
       "links": [
         {
-          "title": "Connection on a principal bundle (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Connection_(principal_bundle)",
-          "type": "wiki"
-        },
-        {
           "title": "Mathlib: CotangentBundle",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/MFDeriv/Basic.html",
           "type": "mathlib"
@@ -5822,6 +5940,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "body": "# Curvature of a Connection\n\nThe curvature of a connection \u03c9 on a principal G-bundle is the \ud835\udd24-valued 2-form\nF = D\u03c9 where D is the exterior covariant derivative. In terms of local data,\nF = dA + A \u2227 A where A = \u03c3*\u03c9 is the local gauge potential.\n\n## Main definitions\n\n* `CurvatureForm` \u2014 the curvature 2-form F \u2208 \u03a9\u00b2(P; \ud835\udd24)\n* `LocalFieldStrength` \u2014 the local field strength F_\u03bc\u03bd = \u2202_\u03bcA_\u03bd - \u2202_\u03bdA_\u03bc + [A_\u03bc, A_\u03bd]\n* `YangMillsCurvature` \u2014 Yang-Mills curvature with its G-equivariance property\n* `BianchiIdentity` \u2014 D_A F_A = 0 (the Bianchi identity, always satisfied)\n* `YangMillsEquation` \u2014 D_A \u22c6F_A = 0 (the Yang-Mills equation, equations of motion)\n* `YangMillsAction` \u2014 the Yang-Mills action functional S[A] = \u222b \u2016F\u2016\u00b2\n\n## Physics background\n\nThe curvature F is the non-Abelian field strength. For G = U(1), F reduces to\nthe electromagnetic field strength tensor F_\u03bc\u03bd = \u2202_\u03bcA_\u03bd - \u2202_\u03bdA_\u03bc (dF = 0, Maxwell).\n\nFor G = SU(3) (QCD), the curvature is F_\u03bc\u03bd^a = \u2202_\u03bcA_\u03bd^a - \u2202_\u03bdA_\u03bc^a + f^{abc}A_\u03bc^bA_\u03bd^c\nwhere f^{abc} are the SU(3) structure constants.\n\nThe Yang-Mills action S[A] = (1/4g\u00b2) \u222b F_\u03bc\u03bd^a F^{\u03bc\u03bd,a} d\u2074x is the starting point\nfor the millennium problem.\n\n## References\n\n* Atiyah-Bott, *The Yang-Mills Equations over Riemann Surfaces* (1983)\n* Donaldson-Kronheimer, *The Geometry of Four-Manifolds*\n* Nakahara, Chapter 10",
       "id": "curvature",
       "label": "Curvature 2-Form",
       "phase": 2,
@@ -5837,18 +5956,12 @@
       "diffRationale": "Once connections exist, curvature is a standard construction. The Bianchi identity follows from d\u00b2=0 and the Jacobi identity. Medium difficulty given connection infrastructure.",
       "ref": "Kobayashi & Nomizu, Vol. I, Ch. II",
       "url": "https://en.wikipedia.org/wiki/Curvature_form",
-      "links": [
-        {
-          "title": "Curvature form (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Curvature_form",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 12
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "body": "# Gauge Transformations: Group Structure and Action on Connections\n\nThis file extends the GaugeTransformation defined in PrincipalBundle.lean\nwith group structure, action on connections, gauge orbits, and the Gribov problem.\n\n## Main definitions\n\n* `gaugeActionOnConnection` -- action of gauge transformations on connections\n* `GaugeOrbit` -- the orbit of a connection under gauge transformations\n* `GaugeEquivalent` -- two connections related by a gauge transformation\n\n## References\n\n* Singer, *Some remarks on the Gribov ambiguity* (1978)\n* Donaldson-Kronheimer, Chapter 4",
       "id": "gauge_transform",
       "label": "Gauge Transformations",
       "phase": 2,
@@ -5862,18 +5975,12 @@
       "diffRationale": "Gauge group is infinite-dimensional (sections of Ad(P)). Proving it acts freely on irreducible connections requires Sobolev completions. Hard functional-analytic content.",
       "ref": "Donaldson & Kronheimer, Geometry of 4-Manifolds, Ch. 4",
       "url": "https://en.wikipedia.org/wiki/Gauge_transformation",
-      "links": [
-        {
-          "title": "Gauge transformation (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Gauge_transformation",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 12
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
+      "body": "# Principal Bundles\n\nA principal G-bundle is a fiber bundle P -> M where the fiber is a Lie group G acting\nfreely and transitively on each fiber. This is the geometric foundation for gauge theories:\nthe connection on P encodes the gauge field, and gauge transformations are bundle automorphisms.\n\n## Main definitions\n\n* `PrincipalBundle` -- structure capturing a principal G-bundle with projection,\n  G-action via Mathlib's `MulAction`, and the freeness/transitivity axioms\n* `LocalSection` -- local sections (gauge choices)\n\n## Implementation notes\n\nMathlib's `FiberBundle` class is built around type families `E : B -> Type*` and\n`TotalSpace F E`, which does not directly model principal bundles (where the total\nspace P is a single type with a projection to M). We therefore define `PrincipalBundle`\nas a standalone structure with its own projection map and Mathlib's `MulAction G P`\nfor the G-action, plus local triviality axiom. A future refactor could connect this\nto Mathlib's `FiberBundle` via the fiber family `fun x => proj \u207b\u00b9' {x}`.\n\nThe G-action uses Mathlib's `MulAction G P` (left action notation `g \u2022 p`) rather\nthan a custom right action structure. This integrates better with Mathlib's existing\ngroup action infrastructure.\n\n## References\n\n* Nakahara, *Geometry, Topology and Physics*, Chapter 9\n* Kobayashi & Nomizu, *Foundations of Differential Geometry*, Vol. I",
       "id": "principal_bundle",
       "label": "Principal G-Bundles",
       "phase": 2,
@@ -5896,11 +6003,6 @@
           "title": "Mathlib: FiberBundle",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Basic.html",
           "type": "mathlib"
-        },
-        {
-          "title": "Principal bundle (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Principal_bundle",
-          "type": "wiki"
         }
       ],
       "status": "blocked",
@@ -5908,6 +6010,7 @@
     },
     {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
+      "body": "# The Hodge Star Operator\n\nThe Hodge star operator \u22c6 on an oriented n-dimensional inner product space\nmaps k-forms to (n-k)-forms: \u22c6 : \u039b\u1d4f(V*) \u2192 \u039b\u207f\u207b\u1d4f(V*).\n\nIt is defined by the relation \u03b1 \u2227 \u22c6\u03b2 = \u27e8\u03b1, \u03b2\u27e9 vol for all k-forms \u03b1, \u03b2,\nwhere vol is the volume form and \u27e8\u00b7,\u00b7\u27e9 is the induced inner product on forms.\n\n## Main definitions\n\n* `PhysProof.hodgeStar` \u2014 the Hodge star operator on exterior powers\n* `PhysProof.hodgeStar_hodgeStar` \u2014 \u22c6\u22c6 = (-1)^{k(n-k)} on k-forms\n* `PhysProof.codifferential` \u2014 \u03b4 = (-1)^k \u22c6 d \u22c6, the formal adjoint of d\n\n## Physics context\n\nThe Yang-Mills action is S[A] = (1/4g\u00b2) \u222b Tr(F \u2227 \u22c6F) where F is the\ncurvature 2-form. The Yang-Mills equation is d_A \u22c6F = 0. In 4 dimensions,\n\u22c6 maps 2-forms to 2-forms (self-duality), which is central to instantons.\n\n## References\n\n* Nakahara, *Geometry, Topology and Physics*, Ch. 7.9\n* Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Ch. 4",
       "id": "hodge",
       "label": "Hodge Star",
       "phase": 2,
@@ -5921,18 +6024,12 @@
       "diffRationale": "Mathlib4 has exterior algebras with wedge products and grading, inner product spaces, and Riemannian manifolds, but NO Hodge star operator.",
       "ref": "Nakahara, Ch. 7.9",
       "url": "https://en.wikipedia.org/wiki/Hodge_star_operator",
-      "links": [
-        {
-          "title": "Hodge star operator (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Hodge_star_operator",
-          "type": "wiki"
-        }
-      ],
       "status": "ready",
       "sorry_count": 4
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
+      "body": "# Hamiltonian Mechanics\n\nThis file formalises the Legendre transform, the Hamiltonian formulation\nof mechanics, and Hamilton's equations of motion.\n\n## Main definitions\n\n- `LegendreTransform` : convex duality between Lagrangian and Hamiltonian\n- `Hamiltonian`       : H : Q \u00d7 Q* \u00d7 \u211d \u2192 \u211d on the cotangent bundle\n- `hamiltonianVector` : the Hamiltonian vector field (q\u0307, \u1e57)\n- `isHamiltonFlow`    : Hamilton's equations \u1e8b = {x, H}\n\n## Sorry status\n\nAll proofs are sorry-filled.\n\n## References\n\n- Abraham & Marsden, *Foundations of Mechanics*, Ch. 3\n- Arnold, *MMoCM*, Ch. 8",
       "id": "hamiltonian",
       "label": "Hamiltonian Mechanics",
       "phase": 2,
@@ -5946,18 +6043,12 @@
       "diffRationale": "Once Lagrangian mechanics exists, the Legendre transform is a standard construction. Symplectic geometry has some Mathlib support. Medium integration work.",
       "ref": "Arnold, Mathematical Methods of Classical Mechanics, Ch. 8-9",
       "url": "https://en.wikipedia.org/wiki/Hamiltonian_mechanics",
-      "links": [
-        {
-          "title": "Hamiltonian mechanics (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Hamiltonian_mechanics",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/Classical/Lagrangian.lean",
+      "body": "# Lagrangian Mechanics\n\nThis file formalises the foundational structures of Lagrangian mechanics:\nthe configuration space, the Lagrangian, the action functional, and the\nEuler-Lagrange equations.\n\n## Main definitions\n\n- `ConfigurationSpace Q` : a smooth manifold serving as the space of\n  generalised coordinates\n- `Lagrangian Q`  : a smooth function L : TQ x R -> R on the tangent bundle\n- `Action`        : the action functional S[q] = integral L(q, q-dot, t) dt\n- `isEulerLagrange` : the Euler-Lagrange condition delta S = 0\n\n## Sorry status\n\nAll proofs are sorry-filled stubs.  The type signatures encode the\nmathematical content.\n\n## References\n\n- Arnold, *Mathematical Methods of Classical Mechanics*, Ch. 3-4\n- Marsden & Ratiu, *Introduction to Mechanics and Symmetry*",
       "id": "lagrangian",
       "label": "Lagrangian Mechanics",
       "phase": 2,
@@ -5972,18 +6063,12 @@
       "diffRationale": "Requires calculus of variations on function spaces, which Mathlib doesn't have. Need Fr\u00e9chet derivatives of functionals, critical points, and the fundamental lemma of calculus of variations.",
       "ref": "Arnold, Mathematical Methods of Classical Mechanics, Ch. 1-3",
       "url": "https://en.wikipedia.org/wiki/Lagrangian_mechanics",
-      "links": [
-        {
-          "title": "Lagrangian mechanics (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Lagrangian_mechanics",
-          "type": "wiki"
-        }
-      ],
       "status": "ready",
       "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
+      "body": "# Maxwell Theory as U(1) Yang-Mills\n\nMaxwell's electrodynamics is Yang-Mills theory with structure group U(1).\nSince U(1) is abelian, [A, A] = 0 and the field strength simplifies to\nF_\u03bc\u03bd = \u2202_\u03bcA_\u03bd \u2212 \u2202_\u03bdA_\u03bc (the standard electromagnetic tensor).\n\n## Main definitions\n\n- `ElectromagneticPotential` : smooth \u211d-valued 1-form A_\u03bc on \u211d\u2074\n- `electromagneticTensor`    : F_\u03bc\u03bd = \u2202_\u03bcA_\u03bd \u2212 \u2202_\u03bdA_\u03bc\n- `maxwellAction`            : S[A] = \u2212(1/4) \u222b F^\u03bc\u03bd F_\u03bc\u03bd\n- `isMaxwellSolution`        : \u2202^\u03bc F_\u03bc\u03bd = J_\u03bd (Maxwell's equations)\n- `maxwellBianchi`           : \u2202_[\u03bc F_\u03bd\u03c1] = 0 (Bianchi / homogeneous Maxwell)\n- `isU1YangMills`            : Maxwell is U(1) Yang-Mills (isomorphism)\n\n## Sorry status\n\nAll proofs are `sorry`-filled.\n\n## References\n\n- Jackson, *Classical Electrodynamics*, Ch. 11\u201312\n- Bleecker, *Gauge Theory and Variational Principles*, Ch. 2",
       "id": "maxwell",
       "label": "Maxwell / U(1) Gauge",
       "phase": 2,
@@ -5997,18 +6082,12 @@
       "diffRationale": "Once the Yang-Mills framework exists, Maxwell is the special case G=U(1). The curvature becomes dA (no A\u2227A term since U(1) is abelian). Medium \u2014 mostly instantiation.",
       "ref": "Jackson, Classical Electrodynamics, Ch. 6",
       "url": "https://en.wikipedia.org/wiki/Maxwell%27s_equations",
-      "links": [
-        {
-          "title": "Maxwell's equations (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Maxwell%27s_equations",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/Classical/Noether.lean",
+      "body": "# Noether's Theorem\n\nSymmetries of the action functional correspond to conserved quantities\n(conservation laws) along solutions of the Euler-Lagrange equations.\n\n## Main definitions\n\n- `ActionSymmetry` : a one-parameter family of diffeomorphisms that\n  leaves the Lagrangian invariant (up to a total time derivative)\n- `NoetherCharge`  : the conserved quantity associated to a symmetry\n- `noether_conservation` : the main theorem: along E-L solutions, the\n  Noether charge is constant in time\n\n## Sorry status\n\nAll proofs are `sorry`-filled stubs.\n\n## References\n\n- Noether (1918), *Invariante Variationsprobleme*\n- Arnold, *MMoCM*, Ch. 4, section 22\n- Olver, *Applications of Lie Groups to Differential Equations*, Ch. 4",
       "id": "noether",
       "label": "Noether's Theorem",
       "phase": 2,
@@ -6022,18 +6101,12 @@
       "diffRationale": "The classical Noether theorem is a direct calculation once Lagrangian mechanics exists. The quantum version (Ward identities) is harder and deferred.",
       "ref": "Noether, Nachr. d. K\u00f6nig. Gesellsch. d. Wiss. zu G\u00f6ttingen (1918)",
       "url": "https://en.wikipedia.org/wiki/Noether%27s_theorem",
-      "links": [
-        {
-          "title": "Noether's theorem (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Noether%27s_theorem",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 4
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+      "body": "# Classical Yang-Mills Theory\n\nThis file formalises the classical Yang-Mills gauge theory on a\n4-dimensional Riemannian (or Lorentzian) manifold M with compact\nsimple structure group G.\n\n## Mathematical setup\n\n- `Connection` : a Lie-algebra-valued 1-form A on M (working in a trivial\n  bundle in a local patch; the global definition requires principal bundles)\n- `FieldStrength` (curvature) : Fmunu = d_mu A_nu - d_nu A_mu + [A_mu, A_nu]\n- `yangMillsAction` : S[A] = -(1/2g^2) integral Tr(F wedge star F)\n- `isYangMillsSolution` : the Euler-Lagrange equation D star F = 0\n- `bianchi_identity` : DF = 0 (automatic from F = dA + A wedge A)\n\n## Index notation\n\nSpacetime indices mu, nu in {0,1,2,3}; Lie algebra indices a,b,c range over\na basis of g.  We use the mostly-plus (-,+,+,+) metric signature.\n\n## Implementation note\n\nThe field strength and covariant derivative take an explicit `bracket`\nfunction parameter instead of `[LieRing gAlg]` to avoid a typeclass\ndiamond: `[NormedAddCommGroup gAlg]` and `[LieRing gAlg]` each provide\nseparate `AddCommGroup` instances, making proofs about negation fail.\nThe bracket parameter keeps `NormedAddCommGroup` as the sole source of\nalgebraic operations.\n\n## References\n\n- Yang & Mills (1954), *Conservation of Isotopic Spin and Isotopic Gauge Invariance*\n- Jaffe & Witten (2000), *Yang-Mills Existence and Mass Gap* (Clay problem statement)\n- Bleecker, *Gauge Theory and Variational Principles*",
       "id": "ym_action",
       "label": "Yang-Mills Action",
       "phase": 2,
@@ -6054,11 +6127,6 @@
       "ref": "Yang & Mills, Phys. Rev. 96 (1954)",
       "url": "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory",
       "links": [
-        {
-          "title": "Yang-Mills theory (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory",
-          "type": "wiki"
-        },
         {
           "title": "Clay: Yang-Mills and Mass Gap",
           "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
@@ -6085,18 +6153,12 @@
       "diffRationale": "Once the action is defined, the equations are the variational derivative \u03b4S/\u03b4A = 0. Medium \u2014 standard calculus of variations on manifolds.",
       "ref": "Yang & Mills, Phys. Rev. 96 (1954)",
       "url": "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_equations",
-      "links": [
-        {
-          "title": "Yang-Mills equations (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_equations",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 5
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
+      "body": "# Band Gap = Mass Gap\n\nThis file establishes the central unifying observation of the PhysProof\ncondensed matter track: a semiconductor band gap is mathematically\nidentical to a Yang-Mills mass gap. Both are instances of `HasMassGap`\napplied to different Hamiltonians.\n\n## Main definitions\n\n* `PhysProof.HasBandGap` -- definitionally equal to `HasMassGap`\n* `PhysProof.ssh_has_band_gap` -- the SSH model has gap = 2|t1 - t2|\n* `PhysProof.silicon_has_band_gap` -- silicon has a band gap (sorry'd)\n\n## The nested hierarchy\n\n    QCD mass gap (~200 MeV)  -->  stable hadrons  -->  atoms\n         |                                               |\n         v                                               v\n    HasMassGap H_qcd ...          crystal lattices form\n                                                         |\n    Band gap (~1 eV)         <--  semiconductor  <-------+\n         |\n         v\n    HasMassGap H_crystal ...  =  HasBandGap H_crystal ...\n         |\n         v\n    transistor switching  -->  binary logic  -->  computation\n         |\n         v\n    this proof assistant verifying HasMassGap\n\nBoth gaps are `HasMassGap`. Same definition. Same spectral measures.\nSame `ItFromBit` bridge. Different Hamiltonian.\n\n## References\n\n* Ashcroft & Mermin, *Solid State Physics*, Ch. 28\n* The connection to Yang-Mills: both are non-perturbative spectral gaps\n  of quantum Hamiltonians that create macroscopic stability by\n  suppressing low-energy excitations.",
       "id": "band_gap",
       "label": "Band Gap = Mass Gap",
       "phase": 1,
@@ -6115,11 +6177,29 @@
       "diffRationale": "3 sorrys (ssh_has_band_gap, silicon_has_band_gap). band_gap_it_from_bit compiles without sorry!",
       "ref": "Ashcroft & Mermin Ch. 28; Su-Schrieffer-Heeger PRL 42 (1979)",
       "url": "https://en.wikipedia.org/wiki/Band_gap",
+      "links": [
+        {
+          "title": "Spectral theory",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Su-Schrieffer-Heeger model (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model",
+          "type": "wiki"
+        },
+        {
+          "title": "Electronic band structure (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electronic_band_structure",
+          "type": "wiki"
+        }
+      ],
       "status": "blocked",
       "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/BlochTheory.lean",
+      "body": "# Bloch's Theorem and Band Structure\n\nThis file formalizes Bloch's theorem and the band structure of\ncrystalline solids.\n\n## Main definitions\n\n* `PhysProof.BlochWave` -- a Bloch wave \u03c8_k(r) = e^{ik\u00b7r} u_k(r)\n* `PhysProof.BandStructure` -- the energy bands E_n(k)\n* `PhysProof.hasDirectBandGap` -- direct gap at a single k-point\n* `PhysProof.hasIndirectBandGap` -- indirect gap (min over k)\n\n## Physics context\n\nBloch's theorem states that the eigenstates of a periodic Hamiltonian\ncan be written as \u03c8_{n,k}(r) = e^{ik\u00b7r} u_{n,k}(r) where u has the\nperiodicity of the lattice. The quantum number k lives in the Brillouin\nzone. For each k, there are discrete energy levels E_n(k) forming\n\"bands\" as k varies.\n\nA band gap exists when the maximum of band n (valence band) is strictly\nbelow the minimum of band n+1 (conduction band) for ALL k in the\nBrillouin zone. This is the indirect band gap.\n\n## References\n\n* Ashcroft & Mermin, *Solid State Physics*, Ch. 8\n* Kittel, *Introduction to Solid State Physics*, Ch. 7",
       "id": "bloch_theory",
       "label": "Bloch Theory",
       "phase": 1,
@@ -6135,11 +6215,29 @@
       "diffRationale": "2 sorrys (BandStructure energy ordering is axiomatized, hasIndirectBandGap needs sup/inf). Clean mathematical definitions.",
       "ref": "Ashcroft & Mermin, Solid State Physics, Ch. 8",
       "url": "https://en.wikipedia.org/wiki/Bloch%27s_theorem",
+      "links": [
+        {
+          "title": "InnerProductSpace",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Brillouin zone (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Brillouin_zone",
+          "type": "wiki"
+        },
+        {
+          "title": "Electronic band structure (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electronic_band_structure",
+          "type": "wiki"
+        }
+      ],
       "status": "blocked",
       "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
+      "body": "# Crystal Lattice Foundations\n\nThis file defines the mathematical structures underlying crystalline\nsolids: Bravais lattices, reciprocal lattices, and Brillouin zones.\n\n## Main definitions\n\n* `PhysProof.BravaisLattice` -- a d-dimensional Bravais lattice\n* `PhysProof.ReciprocalLattice` -- the dual lattice in momentum space\n* `PhysProof.PeriodicPotential` -- a potential invariant under lattice translations\n\n## Physics context\n\nA crystal is a solid whose atoms are arranged in a periodic pattern.\nThe periodicity is captured by a Bravais lattice \u039b \u2282 \u211d^d: a discrete\nsubgroup of translations that maps the crystal onto itself. The\nreciprocal lattice \u039b* lives in momentum space and controls the allowed\nelectron momenta (Bloch's theorem).\n\n## References\n\n* Ashcroft & Mermin, *Solid State Physics*, Ch. 4-5\n* Kittel, *Introduction to Solid State Physics*, Ch. 1-2",
       "id": "crystal_lattice",
       "label": "Crystal Lattice",
       "phase": 1,
@@ -6154,11 +6252,29 @@
       "diffRationale": "3 sorrys (position, reciprocal, BrillouinZone). Definitions are standard but need careful Mathlib integration.",
       "ref": "Ashcroft & Mermin, Solid State Physics, Ch. 4-5",
       "url": "https://en.wikipedia.org/wiki/Bravais_lattice",
+      "links": [
+        {
+          "title": "EuclideanSpace",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/PiL2.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Reciprocal lattice (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Reciprocal_lattice",
+          "type": "wiki"
+        },
+        {
+          "title": "Brillouin zone (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Brillouin_zone",
+          "type": "wiki"
+        }
+      ],
       "status": "ready",
       "sorry_count": 3
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
+      "body": "# Tight-Binding Hamiltonian\n\nThis file defines the tight-binding Hamiltonian on a crystal lattice --\nthe simplest model that produces band structure and band gaps.\n\n## Main definitions\n\n* `PhysProof.TightBindingHamiltonian` -- a tight-binding Hamiltonian\n  specified by hopping integrals and on-site energies.\n* `PhysProof.TightBindingHamiltonian.toMatrix` -- the Hamiltonian as\n  a Hermitian matrix.\n* `PhysProof.TightBindingHamiltonian.toUnboundedOperator` -- wrapped\n  as an UnboundedOperator with domain = top.\n\n## Physics context\n\nThe tight-binding model approximates electrons in a crystal as hopping\nbetween atomic orbitals on lattice sites:\n\n  H = - sum_{<i,j>} t_{ij} |i><j| + sum_i V_i |i><i|\n\nwhere t_{ij} is the hopping amplitude between sites i and j, and V_i\nis the on-site energy at site i. This is a bounded self-adjoint\noperator on C^N (finite-dimensional), making it the simplest nontrivial\ninstance of the spectral gap framework.\n\nThe key insight for PhysProof: a tight-binding Hamiltonian is a\nBOUNDED operator, so it wraps into UnboundedOperator with domain = top.\nIts spectral gap (= band gap) is exactly HasMassGap applied to this\noperator. No new spectral theory needed -- the existing infrastructure\nhandles it directly.\n\n## References\n\n* Ashcroft & Mermin, *Solid State Physics*, Ch. 10\n* Kittel, *Introduction to Solid State Physics*, Ch. 9",
       "id": "tight_binding",
       "label": "Tight Binding",
       "phase": 1,
@@ -6174,11 +6290,29 @@
       "diffRationale": "6 sorrys (sshModel, matrix_isHermitian, toCLM, toUnboundedOperator, isSelfAdjoint, spectrum_eq_eigenvalues). Key bridge from finite-dim to spectral framework.",
       "ref": "Ashcroft & Mermin, Solid State Physics, Ch. 10",
       "url": "https://en.wikipedia.org/wiki/Tight_binding",
+      "links": [
+        {
+          "title": "Matrix.IsHermitian",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Hermitian.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Su-Schrieffer-Heeger model (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model",
+          "type": "wiki"
+        },
+        {
+          "title": "Hubbard model (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Hubbard_model",
+          "type": "wiki"
+        }
+      ],
       "status": "blocked",
       "sorry_count": 6
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "body": "# Haag-Kastler Axioms (Algebraic Quantum Field Theory)\n\nThe Haag-Kastler axioms (also called algebraic QFT or AQFT) provide\nan alternative axiomatisation of QFT based on algebras of local\nobservables rather than field operators.\n\n## Key idea\n\nInstead of assigning a field \u03c6(f) to each test function f, one assigns\na C*-algebra \ud835\udc9c(O) to each open region O \u2286 Minkowski space.  The net\nof algebras O \u21a6 \ud835\udc9c(O) encodes locality and causality.\n\n## The Haag-Kastler axioms\n\n**HK1 \u2014 Isotony:** If O\u2081 \u2286 O\u2082 then \ud835\udc9c(O\u2081) \u2286 \ud835\udc9c(O\u2082).\n\n**HK2 \u2014 Locality:** If O\u2081 and O\u2082 are spacelike separated then\n    [\ud835\udc9c(O\u2081), \ud835\udc9c(O\u2082)] = {0} (algebras commute).\n\n**HK3 \u2014 Covariance:** The Poincar\u00e9 group acts by automorphisms:\n    \u03b1_{(a,\u039b)} : \ud835\udc9c(O) \u2192 \ud835\udc9c(\u039bO + a).\n\n**HK4 \u2014 Vacuum:** There is a pure state \u03c9 on \ud835\udc9c (the vacuum state)\n    invariant under Poincar\u00e9 automorphisms.\n\n**HK5 \u2014 Spectrum condition:** In the GNS representation of \u03c9, the\n    energy-momentum spectrum lies in the forward light cone.\n\n## Main definitions\n\n- `LocalAlgebra`   : a net of C*-algebras indexed by open regions\n- `HKTheory`       : structure packaging all 5 HK axioms\n- `hkHasMassGap`   : mass gap as a spectral gap of the Hamiltonian in the GNS rep\n\n## Sorry status\n\nAll definitions are stubs.  C*-algebra machinery uses Mathlib's\n`CStarAlgebra`.\n\n## References\n\n- Haag & Kastler (1964), *An Algebraic Approach to Quantum Field Theory*\n- Haag, *Local Quantum Physics* (2nd ed., 1996)\n- Brunetti, Fredenhagen & Rejzner (2016), *Quantum gravity from the point of view of locally covariant QFT*",
       "id": "haag_kastler",
       "label": "Haag-Kastler AQFT",
       "phase": 3,
@@ -6190,18 +6324,12 @@
       "diffRationale": "Mathlib has C*-algebras and von Neumann algebras. Need to formalize: net of local algebras, Haag-Kastler axioms, and connection to Wightman framework.",
       "ref": "Haag: Local Quantum Physics",
       "url": "https://en.wikipedia.org/wiki/Local_quantum_field_theory",
-      "links": [
-        {
-          "title": "Local quantum field theory (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Local_quantum_field_theory",
-          "type": "wiki"
-        }
-      ],
       "status": "ready",
       "sorry_count": 3
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+      "body": "# Osterwalder-Schrader Axioms\n\nThe Osterwalder-Schrader (OS) axioms are the Euclidean counterpart of the\nWightman axioms.  They are often easier to work with because the Euclidean\ntheory replaces the Lorentzian time t with imaginary time \u03c4 = it, making\nthe exponential e^{-H\u03c4} a contraction semigroup instead of a unitary group.\n\nThe key additional axiom is **reflection positivity**, which is the Euclidean\nsubstitute for unitarity.\n\n## The OS axioms (Osterwalder-Schrader 1973/1975)\n\n**OS0 \u2014 Schwinger functions:** There exists a sequence of tempered\n    distributions S_n \u2208 S'(\u211d^{4n}) (the Schwinger functions / Euclidean\n    n-point functions).\n\n**OS1 \u2014 Euclidean covariance:** The Schwinger functions are covariant\n    under the Euclidean group E(4) = O(4) \u22ca \u211d\u2074.\n\n**OS2 \u2014 Reflection positivity (OS):** For test functions supported in\n    the positive-time half-space {\u03c4 > 0}, the Euclidean inner product\n    defined by the Schwinger functions is positive semi-definite.\n\n**OS3 \u2014 Permutation symmetry:** For bosons (resp. fermions), the\n    Schwinger functions are symmetric (resp. antisymmetric) under\n    permutation of arguments.\n\n**OS4 \u2014 Cluster decomposition:** S_n(x\u2081,\u2026,x\u2099) \u2192 S_k(\u2026) S_{n-k}(\u2026)\n    as any group of arguments is translated to spatial infinity.\n\n**OS5 \u2014 Analyticity:** The Schwinger functions are the boundary values\n    of analytic functions in the Euclidean region.\n\n## Main definitions\n\n- `SchwingerFunctions` : the sequence of tempered distributions\n- `OSTheory`           : structure packaging all 5 OS axioms\n- `reflectionPositive` : the key OS2 axiom\n- `osHasMassGap`       : mass gap in the Euclidean setting\n\n## Sorry status\n\nAll proofs and most definitions are `sorry`-filled stubs.\n\n## References\n\n- Osterwalder & Schrader (1973), *Axioms for Euclidean Green's Functions I*\n- Osterwalder & Schrader (1975), *Axioms for Euclidean Green's Functions II*\n- Glimm & Jaffe, *Quantum Physics*, Ch. 6",
       "id": "os_axioms",
       "label": "OS Axioms",
       "phase": 3,
@@ -6217,18 +6345,12 @@
       "diffRationale": "Requires Euclidean functional integrals, Schwinger functions, and the OS positivity condition. Hard because functional integrals on infinite-dimensional spaces require measure theory beyond Mathlib's current scope.",
       "ref": "Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), 42 (1975)",
       "url": "https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms",
-      "links": [
-        {
-          "title": "Osterwalder-Schrader axioms (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+      "body": "# The Poincare Group\n\nThe Poincare group is the symmetry group of Minkowski spacetime:\nthe semidirect product \u211d\u2074 \u22ca SO\u207a(1,3) with the group law\n(a, \u039b) \u00b7 (b, \u039b') = (a + \u039b\u00b7b, \u039b\u00b7\u039b').\n\nThis file provides the proper group structure (not the placeholder\nin WightmanAxioms.lean), the universal cover via SL(2,\u2102), and\nunitary representations needed for the Wightman axioms.\n\n## Main definitions\n\n* `PhysProof.lorentzAction` \u2014 action of SO\u207a(1,3) on \u211d\u2074\n* `PhysProof.PoincareGroup` \u2014 the Poincare group as semidirect product\n* `PhysProof.SL2C` \u2014 SL(2,\u2102) as the universal cover of SO\u207a(1,3)\n* `PhysProof.PoincareCover` \u2014 universal cover of the Poincare group\n* `PhysProof.PoincareRep` \u2014 unitary representation on Hilbert space\n\n## References\n\n* Weinberg, *The Quantum Theory of Fields*, Vol. I, Ch. 2\n* Varadarajan, *Geometry of Quantum Theory*, Ch. IX",
       "id": "poincare",
       "label": "Poincare Group",
       "phase": 1,
@@ -6242,18 +6364,12 @@
       "diffRationale": "PhysLean has the Lorentz group but NOT the Poincare group or its representations. Need semidirect product structure, SL(2,C) cover, and unitary reps.",
       "ref": "Weinberg, The Quantum Theory of Fields, Vol. I",
       "url": "https://en.wikipedia.org/wiki/Poincar%C3%A9_group",
-      "links": [
-        {
-          "title": "Poincare group (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Poincar%C3%A9_group",
-          "type": "wiki"
-        }
-      ],
       "status": "ready",
       "sorry_count": 3
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "body": "# Osterwalder-Schrader Reconstruction Theorem\n\nThe OS reconstruction theorem states that a collection of Schwinger\nfunctions satisfying the OS axioms (OS0\u2013OS5) uniquely determines a\nWightman theory (satisfying the Wightman axioms W0\u2013W7), and vice versa.\n\nThis is the key tool in constructive QFT: one constructs the Euclidean\ntheory (e.g. via lattice approximations or functional integrals) and then\nuses OS reconstruction to obtain the physical Minkowski-space theory.\n\n## The reconstruction\n\nGiven OS Schwinger functions {S_n}:\n\n1. The Hilbert space H is obtained from the Euclidean \"states\" (test\n   functions on the positive-time region) via the reflection positivity\n   inner product.\n\n2. The vacuum Omega is the unit of the algebra of test functions.\n\n3. The time-translation semigroup e^{-tau H} is defined from the Euclidean\n   time shift; the Hamiltonian H is its generator.\n\n4. The field operators are obtained by analytic continuation of the\n   Schwinger functions from Euclidean to Minkowski signature.\n\n## Mass gap in reconstruction\n\nThe Euclidean mass gap (exponential decay of S_2) corresponds to the spectral gap\nof H in H.  This is why the OS strategy for Yang-Mills is natural:\nprove exponential decay of the Yang-Mills Schwinger functions and get\nthe mass gap in the Wightman theory.\n\n## Sorry status\n\nAll proofs are `sorry`-filled.  The theorem statements are the contribution.\n\n## References\n\n- Osterwalder & Schrader (1973, 1975)\n- Glimm & Jaffe, *Quantum Physics*, Ch. 6-7\n- Simon, *The P(phi)_2 Euclidean (Quantum) Field Theory*, Ch. II",
       "id": "os_recon",
       "label": "OS Reconstruction",
       "phase": 3,
@@ -6273,11 +6389,6 @@
       "url": "https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms",
       "links": [
         {
-          "title": "Osterwalder-Schrader axioms (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms",
-          "type": "wiki"
-        },
-        {
           "title": "Glimm & Jaffe: Quantum Physics, Ch. 6",
           "url": "https://link.springer.com/book/10.1007/978-1-4612-4728-9",
           "type": "paper"
@@ -6288,6 +6399,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "body": "# Wightman Axioms\n\nThe Wightman axioms are the rigorous mathematical definition of a\nrelativistic quantum field theory.  They were formulated by Arthur\nWightman in the 1950s and underpin the Yang-Mills mass gap problem.\n\n## The 7 Wightman axioms\n\n**W0 -- Hilbert space:** There is a separable complex Hilbert space H.\n**W1 -- Vacuum:** There is a unique unit vector Omega in H invariant under Poincare.\n**W2 -- Poincare covariance:** Strongly-continuous unitary representation on H.\n**W3 -- Spectral condition:** Energy-momentum in the forward light cone.\n**W4 -- Field operators:** Operator-valued distributions.\n**W5 -- Regularity:** Fields defined on a common dense invariant domain.\n**W6 -- Covariance:** Fields transform under Poincare by spin representation.\n**W7 -- Locality (microcausality):** Spacelike fields commute/anticommute.\n\n## Main definitions\n\n- `WightmanTheory`   : a structure packaging all 7 axioms\n- `hasMassGap`       : the Hamiltonian has a gap Delta > 0 above the vacuum\n- `isNontrivial`     : the theory is not just the Fock vacuum\n- `hasClassicalLimit`: the theory arises from a classical action\n\n## Sorry status\n\nAll axiom instances are `sorry`-filled; the structures are the contribution.\n\n## References\n\n- Streater & Wightman, *PCT, Spin and Statistics, and All That* (1964)\n- Wightman (1956), *Quantum Field Theory in Terms of Vacuum Expectation Values*\n- Haag, *Local Quantum Physics*, Ch. II",
       "id": "wightman",
       "label": "Wightman Axioms",
       "phase": 3,
@@ -6309,11 +6421,6 @@
       "ref": "Streater & Wightman, PCT, Spin and Statistics, and All That",
       "url": "https://en.wikipedia.org/wiki/Wightman_axioms",
       "links": [
-        {
-          "title": "Wightman axioms (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Wightman_axioms",
-          "type": "wiki"
-        },
         {
           "title": "Streater & Wightman (book)",
           "url": "https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that",
@@ -6341,18 +6448,12 @@
       "diffRationale": "The definition itself is simple once the spectral theorem and Wightman axioms exist. The difficulty is in the prerequisites, not in this definition.",
       "ref": "Jaffe & Witten, Clay Millennium Problem Statement",
       "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
-      "links": [
-        {
-          "title": "Clay: Yang-Mills and Mass Gap",
-          "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "body": "# Continuum Limit of Lattice Gauge Theory\n\nThe continuum limit takes lattice spacing a -> 0 while tuning the bare\ncoupling g(a) via the renormalization group to maintain a fixed physical scale.\n\n## This IS the Millennium Problem\n\nProving the continuum limit exists AND preserves the mass gap is the core\ncontent of the Yang-Mills existence and mass gap problem.\n\n## Main definitions\n\n* `PhysProof.RGFlow` -- renormalization group flow g(a)\n* `PhysProof.AsymptoticFreedom` -- g(a) -> 0 as a -> 0\n* `PhysProof.ContinuumLimitExists` -- Schwinger functions converge\n* `PhysProof.ContinuumMassGap` -- mass gap survives the limit\n\n## References\n\n* Balaban, Commun. Math. Phys. 95-122 (1984-1989)\n* Jaffe & Witten (2000), Clay Millennium Problem Statement",
       "id": "continuum",
       "label": "Continuum Limit",
       "phase": 4,
@@ -6381,6 +6482,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "body": "# Lattice Gauge Theory\n\nThis file formalizes the lattice regularization of gauge theories,\nwhere continuous spacetime is replaced by a discrete lattice \u2124\u1d48\nand gauge fields become group-valued variables on lattice links.\n\n## Main definitions\n\n* `PhysProof.LatticeSites` \u2014 a finite hypercubic lattice \u039b \u2282 \u2124\u1d48\n* `PhysProof.LatticeLinkVar` \u2014 an oriented link on the lattice\n* `PhysProof.GaugeConfig` \u2014 assignment of group elements to links\n* `PhysProof.Plaquette` \u2014 elementary square face of the lattice\n* `PhysProof.plaquetteVariable` \u2014 ordered product of link variables around a plaquette\n* `PhysProof.wilsonAction` \u2014 S_W = \u03b2 \u03a3_p (1 - (1/N) Re Tr U_p)\n* `PhysProof.wilsonLoop` \u2014 trace of path-ordered product around a loop\n* `PhysProof.LatticeMassGap` \u2014 spectral gap of the transfer matrix\n\n## Physics context\n\nWilson (1974) showed that gauge theories can be regularized on a\nlattice while preserving exact gauge invariance. The gauge field\non each link \u2113 = (x, x+\u03bc\u0302) is a group element U_\u2113 \u2208 G, and the\naction is built from traces of products around elementary plaquettes.\n\n## References\n\n* Wilson, Phys. Rev. D 10, 2445 (1974)\n* Creutz, *Quarks, Gluons and Lattices*\n* Kogut, Rev. Mod. Phys. 51, 659 (1979)",
       "id": "lattice",
       "label": "Lattice Gauge Theory",
       "phase": 4,
@@ -6394,13 +6496,6 @@
       "diffRationale": "Requires a lattice structure with link variables in compact Lie group G, parallel transport via path-ordered products, gauge transformations at vertices, and Wilson loops.",
       "ref": "Wilson (1974)",
       "url": "https://en.wikipedia.org/wiki/Lattice_gauge_theory",
-      "links": [
-        {
-          "title": "Lattice gauge theory (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Lattice_gauge_theory",
-          "type": "wiki"
-        }
-      ],
       "status": "ready",
       "sorry_count": 7
     },
@@ -6421,13 +6516,6 @@
       "diffRationale": "A finite sum of traces of products of group elements. Medium from proving the correct classical limit.",
       "ref": "Wilson (1974), Phys. Rev. D 10",
       "url": "https://en.wikipedia.org/wiki/Wilson_action",
-      "links": [
-        {
-          "title": "Wilson action (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Wilson_action",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 7
     },
@@ -6450,11 +6538,29 @@
       "diffRationale": "Requires cluster expansion methods (Glimm-Jaffe-Spencer) or Balaban's RG to control the gap uniformly in lattice volume.",
       "ref": "Balaban (1984-1989) series",
       "url": "https://en.wikipedia.org/wiki/Lattice_gauge_theory",
+      "links": [
+        {
+          "title": "Spectrum (ContinuousLinearMap)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/NormedSpace/Spectrum.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Transfer matrix (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transfer-matrix_method",
+          "type": "wiki"
+        },
+        {
+          "title": "Cluster expansion (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cluster_expansion",
+          "type": "wiki"
+        }
+      ],
       "status": "blocked",
       "sorry_count": 7
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "body": "# Transfer Matrix for Lattice Gauge Theory\n\nThe transfer matrix T connects the Euclidean lattice formulation to the\nHamiltonian formulation. For a lattice with N_t time slices, the\npartition function is Z = Tr(T^{N_t}).\n\nThe eigenvalues of T are e^{-E_n} where E_n are the energy eigenvalues.\nThe mass gap is \u0394 = E\u2081 - E\u2080 = -log(\u03bb\u2081/\u03bb\u2080).\n\n## Main definitions\n\n* `PhysProof.SpatialLatticeHilbert` \u2014 L\u00b2(G^links) on a spatial slice\n* `PhysProof.transferMatrix` \u2014 the transfer matrix T\n* `PhysProof.transferMatrix_positive` \u2014 T is a positive operator\n* `PhysProof.partitionFunction` \u2014 Z = Tr(T^{N_t})\n\n## References\n\n* Kogut & Susskind, Phys. Rev. D 11, 395 (1975)\n* Kogut, Rev. Mod. Phys. 51, 659 (1979), Section IV",
       "id": "transfer",
       "label": "Transfer Matrix",
       "phase": 4,
@@ -6470,18 +6576,12 @@
       "diffRationale": "Constructing the transfer matrix requires defining the Hilbert space of states on a spatial lattice slice, decomposing the Wilson action into spatial/temporal plaquettes, and proving T is a positive self-adjoint trace-class operator.",
       "ref": "Kogut & Susskind (1975)",
       "url": "https://en.wikipedia.org/wiki/Transfer-matrix_method",
-      "links": [
-        {
-          "title": "Transfer-matrix method (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Transfer-matrix_method",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 5
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "body": "# Fock Space\n\nThe bosonic and fermionic Fock spaces are the Hilbert spaces of QFT,\ndescribing systems with variable particle number.\n\n## Definitions\n\nGiven a one-particle Hilbert space h (e.g. L^2(mass shell)):\n\n- **Bosonic Fock space:** F_+(h) = direct_sum_{n=0}^infty h^{tensor_s n}\n  (symmetric tensor powers, completed)\n\n- **Fermionic Fock space:** F_-(h) = direct_sum_{n=0}^infty h^{tensor_a n}\n  (antisymmetric tensor powers, completed)\n\n## Main definitions\n\n- `BoseFockSpace h`            : F_+(h)\n- `FermiFockSpace h`           : F_-(h)\n- `BoseFockSpace.creation`     : creation operator a^dag(f) on F_+(h)\n- `BoseFockSpace.annihilation` : annihilation operator a(f) on F_+(h)\n- `BoseFockSpace.vacuum`       : the Fock vacuum |0>\n- `BoseFockSpace.ccr`          : [a(f), a^dag(g)] = <f,g>\n\n## Sorry status\n\nAll are `sorry`-filled stubs -- the Fock space construction is not yet\nin Mathlib. We use a sorry'd opaque type as placeholder.\n\n## References\n\n- Reed & Simon, *MMoMP* Vol. II, X.7\n- Folland, *Quantum Field Theory*, Ch. 4\n- Deckert et al., constructive approaches",
       "id": "fock",
       "label": "Fock Space",
       "phase": 3,
@@ -6497,11 +6597,6 @@
       "url": "https://en.wikipedia.org/wiki/Fock_space",
       "links": [
         {
-          "title": "Fock space (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Fock_space",
-          "type": "wiki"
-        },
-        {
           "title": "Mathlib: DirectSum",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/DirectSum/Basic.html",
           "type": "mathlib"
@@ -6512,6 +6607,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "body": "# Free Massive Scalar Field\n\nThe free massive scalar field of mass m > 0 is the simplest example\nof a Wightman QFT.  It is constructed explicitly and serves as the\nfirst non-trivial verification target.\n\n## Construction outline\n\n1. **One-particle space:** h = L\u00b2(mass shell, d\u03a9_m) where the mass shell is\n   \u03a9\u2098 = {p \u2208 \u211d\u2074 : p\u2080 = \u221a(|p\u20d7|\u00b2 + m\u00b2), p\u2080 > 0} and d\u03a9_m = d\u00b3p / (2\u03c9_p).\n\n2. **Fock space:** F_+(h) = bosonic Fock space over h.\n\n3. **Vacuum:** |0\u27e9 = vacuum of F_+(h).\n\n4. **Field operator:** \u03c6(f) = a(f\u0303) + a\u2020(f\u0303) where f\u0303 is the Fourier\n   transform of f restricted to the mass shell.\n\n5. **Hamiltonian:** H = \u222b \u03c9_p a\u2020(p) a(p) d\u00b3p / (2\u03c0)\u00b3.\n\n## Main theorems (all sorry'd)\n\n- `freeScalarField_wightman` : the free scalar field satisfies all 7 axioms\n- `freeScalarField_massGap`  : the mass gap equals m\n- `freeScalarField_spectrum` : \u03c3(H) = {0} \u222a [m, \u221e)\n\n## Sorry status\n\nEverything is sorry'd.  The construction is completely known.\n\n## References\n\n- Reed & Simon, *MMoMP* Vol. II, \u00a7X.7\n- Folland, *Quantum Field Theory*, Ch. 4\u20135\n- Glimm & Jaffe, *Quantum Physics*, Ch. 3",
       "id": "free_field",
       "label": "Free Scalar Field",
       "phase": 3,
@@ -6526,18 +6622,12 @@
       "diffRationale": "Requires: mass shell measure, one-particle Hilbert space, Fock space construction, Segal field operators, Wightman functions, and verification of all 7 axioms. Hard but known \u2014 the construction is standard.",
       "ref": "Reed & Simon Vol. II, Ch. X.7",
       "url": "https://en.wikipedia.org/wiki/Free_field",
-      "links": [
-        {
-          "title": "Free field (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Free_field",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 15
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "body": "# Epstein-Glaser Renormalization\n\nCausal perturbation theory (Epstein-Glaser) provides a mathematically\nrigorous approach to renormalization in quantum field theory.\n\nThe key idea: instead of introducing UV cutoffs and taking limits,\ndefine time-ordered products inductively using causality and Lorentz\ncovariance, with renormalization arising as the ambiguity in extending\ndistributions from the complement of diagonals to all of spacetime.\n\n## Main definitions\n\n* `PhysProof.causallyPrecedes` \u2014 causal ordering on Minkowski spacetime\n* `PhysProof.spacelikeSeparated` \u2014 spacelike separation of points\n* `PhysProof.scalingDegree` \u2014 Steinmann scaling degree of a distribution\n* `PhysProof.distribution_extension_exists` \u2014 extension of distributions across diagonals\n* `PhysProof.timeOrderedProduct` \u2014 inductively defined T-products\n\n## References\n\n* Epstein & Glaser, Ann. Inst. Henri Poincar\u00e9 A 19 (1973)\n* Scharf, *Finite Quantum Electrodynamics*",
       "id": "epstein_glaser",
       "label": "Epstein-Glaser",
       "phase": 3,
@@ -6549,18 +6639,12 @@
       "diffRationale": "Core construction requires extending distributions defined away from diagonals to all of spacetime. Demands tempered distributions, wavefront set analysis, and inductive Bogoliubov construction.",
       "ref": "Epstein & Glaser (1973)",
       "url": "https://en.wikipedia.org/wiki/Causal_perturbation_theory",
-      "links": [
-        {
-          "title": "Causal perturbation theory (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Causal_perturbation_theory",
-          "type": "wiki"
-        }
-      ],
       "status": "ready",
       "sorry_count": 4
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "body": "# Quantum Harmonic Oscillator and Fock Space\n\nThe quantum harmonic oscillator is the cornerstone of quantum field\ntheory.  Its Hilbert space \u2014 the Fock space \u2014 describes systems with\nvariable particle number.\n\n## Main definitions\n\n- `CreationOp`     : a\u2020 = (x\u0302 \u2212 ip\u0302) / \u221a2  (raises the quantum number)\n- `AnnihilationOp` : a  = (x\u0302 + ip\u0302) / \u221a2  (lowers the quantum number)\n- `NumberOp`       : N = a\u2020a  (counts excitations)\n- `HO_Hamiltonian` : H = \u210f\u03c9(N + 1/2) = \u210f\u03c9(a\u2020a + 1/2)\n- `FockSpace`      : the Hilbert space with orthonormal basis {|n\u27e9}_{n\u22650}\n- `isCoherentState` : eigenstates of the annihilation operator\n\n## Sorry status\n\nAll proofs are `sorry`-filled.\n\n## References\n\n- Reed & Simon, *MMoMP* Vol. I, \u00a7VIII.5\n- Folland, *Quantum Field Theory*, Ch. 4",
       "id": "harmonic_osc",
       "label": "Harmonic Oscillator",
       "phase": 3,
@@ -6574,18 +6658,12 @@
       "diffRationale": "The algebraic approach (a, a\u2020, [a,a\u2020]=1) is clean in Lean. The hard part is proving the number operator is self-adjoint on the natural domain and that its spectrum is exactly \u2115.",
       "ref": "Sakurai, Modern Quantum Mechanics, Ch. 2",
       "url": "https://en.wikipedia.org/wiki/Quantum_harmonic_oscillator",
-      "links": [
-        {
-          "title": "Quantum harmonic oscillator (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Quantum_harmonic_oscillator",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 7
     },
     {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "body": "# Hilbert Space Quantum Mechanics\n\nThis file formalises the mathematical framework of quantum mechanics:\nHilbert spaces as the space of states, self-adjoint operators as\nobservables, and the Born rule for measurement probabilities.\n\n## Main definitions\n\n- `QuantumState H`    : a unit vector in a complex Hilbert space H\n- `Observable H`      : a densely-defined self-adjoint operator on H\n- `expectationValue`  : \u27e8\u03c8|A|\u03c8\u27e9 = \u27ea\u03c8, A\u03c8\u27eb\n- `bornProbability`   : P(A \u2208 \u03a9) = \u2016P_\u03a9 \u03c8\u2016\u00b2 (Born rule)\n- `isCompatible`      : two observables commute on a dense domain\n- `uncertaintyPrinciple` : \u0394A \u00b7 \u0394B \u2265 \u00bd|\u27e8[A,B]\u27e9|\n\n## Sorry status\n\nAll proofs are `sorry`-filled.\n\n## References\n\n- Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VIII\n- Galindo & Pascual, *Quantum Mechanics*, Vol. 1",
       "id": "hilbert_qm",
       "label": "Hilbert Space QM",
       "phase": 3,
@@ -6602,11 +6680,6 @@
       "url": "https://en.wikipedia.org/wiki/Mathematical_formulation_of_quantum_mechanics",
       "links": [
         {
-          "title": "Mathematical formulation of QM (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Mathematical_formulation_of_quantum_mechanics",
-          "type": "wiki"
-        },
-        {
           "title": "Mathlib: InnerProductSpace",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html",
           "type": "mathlib"
@@ -6617,6 +6690,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "body": "# Schr\u00f6dinger Equation\n\nThe Schr\u00f6dinger equation governs the time evolution of a quantum state:\n\n    i\u210f \u2202\u03c8/\u2202t = H \u03c8\n\nwhere H is the Hamiltonian operator (self-adjoint, possibly unbounded).\n\n## Main definitions\n\n- `SchrodingerSolution` : a path \u03c8 : \u211d \u2192 H satisfying i\u210f \u2202\u03c8/\u2202t = H\u03c8\n- `isStationaryState`   : \u03c8(t) = e^{-iEt/\u210f} \u03c6 for some energy E\n- `energyEigenvalue`    : H \u03c6 = E \u03c6\n- `schrodinger_wavefunction` : special case for L\u00b2(\u211d\u00b3) with H\u03c8 = \u2212(\u210f\u00b2/2m)\u0394\u03c8 + V\u03c8\n\n## Sorry status\n\nAll proofs are `sorry`-filled.\n\n## References\n\n- Reed & Simon, *MMoMP* Vol. II, Ch. X\n- Teschl, *Mathematical Methods in Quantum Mechanics*",
       "id": "schrodinger",
       "label": "Schr\u00f6dinger Eq.",
       "phase": 3,
@@ -6631,18 +6705,12 @@
       "diffRationale": "Once Stone's theorem is proved, the Schr\u00f6dinger equation is essentially a definition/corollary. The difficulty is in proving well-posedness for specific Hamiltonians (Kato-Rellich for Coulomb potentials).",
       "ref": "Reed & Simon Vol. II, Ch. X",
       "url": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation",
-      "links": [
-        {
-          "title": "Schr\u00f6dinger equation (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 3
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "body": "# It from Bit Bridge: Discrete \u2194 Continuous Mass Gap\n\nThis file bridges the discrete `FiniteSpectrumHasGap` predicate from the\n\"It from Bit\" module to the continuous `HasMassGap` definition from the\nspectral measure module.\n\nThe key insight: a finite integer spectrum can be embedded into the\nspectrum \u03c3(T) of a self-adjoint operator T (viewed as a subset of \u2102\nvia the inclusion \u2115 \u2192 \u2124 \u2192 \u2102). When such an embedding exists, a\ncontinuous mass gap implies a discrete gap, and conversely, uniform\ndiscrete gaps imply a continuous gap.\n\n## Main definitions\n\n* `FiniteSpectrumEmbedsInSpectrum` \u2014 a finite spectrum embeds in \u03c3(T)\n\n## Main results\n\n* `it_from_bit_bridge` \u2014 continuous gap \u27f9 discrete gap (forward)\n* `bit_implies_it` \u2014 uniform discrete gaps \u27f9 continuous gap (reverse)\n\n## References\n\n* Wheeler, J. A. (1990), \"Information, Physics, Quantum\"\n* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I",
       "id": "bf_bridge",
       "label": "It<->Bit Bridge",
       "phase": 0,
@@ -6660,18 +6728,12 @@
       "diffRationale": "Hard. The forward direction discretizes continuous spectral gaps. The reverse requires a limiting argument: finite point-mass approximations of spectral measures.",
       "ref": "Reed & Simon, Methods of Modern Mathematical Physics, Vol. I",
       "url": "https://en.wikipedia.org/wiki/Spectral_theorem",
-      "links": [
-        {
-          "title": "Spectral theorem (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Spectral_theorem",
-          "type": "wiki"
-        }
-      ],
       "status": "blocked",
       "sorry_count": 2
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "body": "# Yang-Mills Mass Gap: Lattice Strategy\n\nThe lattice strategy for the Yang-Mills mass gap proceeds as follows:\n\n1. **Discretise** spacetime to a finite lattice Lambda = (Z/NZ)^4 with\n   lattice spacing a > 0.\n\n2. **Define** the Wilson lattice gauge theory with the Wilson action.\n\n3. **Prove** mass gap on the finite lattice using the transfer matrix.\n\n4. **Control** the continuum limit a -> 0.\n\n5. **Reconstruct** the Wightman theory via Osterwalder-Schrader.\n\n## Sorry status\n\nAll proofs are `sorry`-filled.\n\n## References\n\n- Wilson (1974), *Confinement of Quarks*\n- Kogut & Susskind (1975)\n- Osterwalder & Seiler (1978)\n- Seiler (1982)",
       "id": "mass_gap_lattice",
       "label": "Lattice Strategy",
       "phase": 4,
@@ -6685,18 +6747,12 @@
       "diffRationale": "Hard. Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. No existing formalization to build on.",
       "ref": "Wilson (1974), Creutz: Quarks, Gluons and Lattices",
       "url": "https://en.wikipedia.org/wiki/Lattice_gauge_theory",
-      "links": [
-        {
-          "title": "Lattice gauge theory (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Lattice_gauge_theory",
-          "type": "wiki"
-        }
-      ],
       "status": "ready",
       "sorry_count": 9
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "body": "# Yang-Mills Mass Gap: Euclidean (OS) Strategy\n\nThe Osterwalder-Schrader (Euclidean) strategy for the Yang-Mills mass gap:\n\n1. **Construct** the Yang-Mills measure on Euclidean space R^4 as a\n   probability measure on the space of gauge connections modulo gauge\n   transformations.\n\n2. **Verify** the OS axioms, in particular **reflection positivity**.\n\n3. **Prove** the two-point Schwinger function decays exponentially:\n   S_2(x, y) <= C e^{-Delta|x_0-y_0|}  for some Delta > 0.\n\n4. **Reconstruct** the Wightman theory using the OS reconstruction theorem.\n\n5. **Conclude** the mass gap from the exponential decay rate.\n\n## Key objects\n\n- `YMEuclideanMeasure`    : the functional integral measure d mu_YM = e^{-S_E[A]} DA\n- `ymSchwingerFunction`   : the OS n-point functions\n- `ymReflectionPositive`  : OS2 for the YM measure\n- `ymExponentialDecay`    : exponential decay of S_2\n\n## Sorry status\n\nAll are `sorry`-filled.  This file gives the full proof *structure*\nfor the OS strategy.\n\n## References\n\n- Osterwalder & Schrader (1973, 1975)\n- Glimm & Jaffe, *Quantum Physics*, Ch. 19\n- Magnen, Rivasseau & Seneor (1993), *Construction of YM_4 with an infrared cutoff*\n- Balaban (1984-1989), ultraviolet stability",
       "id": "mass_gap_os",
       "label": "Euclidean Strategy",
       "phase": 4,
@@ -6710,18 +6766,12 @@
       "diffRationale": "Hard. Requires Euclidean functional integrals, reflection positivity, and the full OS reconstruction theorem. More analytical than the lattice approach.",
       "ref": "Glimm & Jaffe: Quantum Physics, Ch. 6-8",
       "url": "https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms",
-      "links": [
-        {
-          "title": "Osterwalder-Schrader axioms (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms",
-          "type": "wiki"
-        }
-      ],
       "status": "ready",
       "sorry_count": 13
     },
     {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+      "body": "# The Spectral Gap Hierarchy\n\nThis file traces the philosophical hierarchy that connects the\nYang-Mills mass gap to the computer verifying it:\n\n  QCD mass gap -> stable hadrons -> atoms -> crystals\n    -> band gap -> transistors -> computation -> this proof\n\nBoth the QCD mass gap and the semiconductor band gap are instances\nof `HasMassGap`. The spectral gap is the unifying concept, and its\nundecidability (Cubitt-Perez-Garcia-Wolf) closes the loop.\n\n## Main results\n\n* `confinement_implies_stable_hadrons` -- mass gap implies stable bound states\n* `spectral_gap_hierarchy` -- the full chain from QCD to band gap\n* `hierarchy_meets_undecidability` -- the irony: the hierarchy exists,\n  but the question \"does a gap exist?\" is undecidable in general\n\n## The nested self-reference\n\nThis file is verified by a computer that runs on transistors.\nTransistors work because of a band gap (= spectral gap).\nThis file proves properties about spectral gaps.\nWhether an arbitrary spectral gap exists is undecidable.\nYet this specific spectral gap (silicon's band gap) demonstrably exists\n-- the computer running this proof is evidence.",
       "id": "spectral_hierarchy",
       "label": "Spectral Hierarchy",
       "phase": 5,
@@ -6736,11 +6786,29 @@
       "diffRationale": "2 sorrys (atoms_form_crystals, spectral_gap_hierarchy). confinement_implies_stable_hadrons and hierarchy_meets_undecidability have no sorry!",
       "ref": "Original synthesis connecting QCD confinement to solid-state band gaps",
       "url": "https://en.wikipedia.org/wiki/Spectral_gap",
+      "links": [
+        {
+          "title": "Computability.Halting",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Spectral gap undecidability (Cubitt et al.)",
+          "url": "https://doi.org/10.1038/nature16059",
+          "type": "paper"
+        },
+        {
+          "title": "QCD confinement (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Color_confinement",
+          "type": "wiki"
+        }
+      ],
       "status": "blocked",
       "sorry_count": 2
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "body": "# Spectral Gap Undecidability (Cubitt-Perez-Garcia-Wolf 2015)\n\nThis file states the theorem that determining whether an arbitrary\nlattice Hamiltonian has a spectral gap is algorithmically undecidable.\n\n## Main results\n\n* `spectral_gap_undecidable` -- no algorithm can decide the spectral\n  gap for all translation-invariant 2D lattice Hamiltonians.\n* `gap_detector_correct_but_not_universal` -- the BF gap detector\n  (from ItFromBit) correctly decides finite spectra, but no finite\n  program can decide the gap for all infinite lattice Hamiltonians.\n\n## The irony\n\nTransistors exist because of a spectral gap (the band gap of silicon).\nTransistors perform computation.\nBut computation cannot, in general, determine whether a spectral gap exists.\n\nMore precisely: the very substrate of digital computation (semiconductor\nband gap) is an instance of a property (spectral gap) that is undecidable\nin general. The machine that owes its existence to a spectral gap cannot\ndetermine spectral gaps.\n\n## References\n\n* Cubitt, T., Perez-Garcia, D. & Wolf, M. M., \"Undecidability of the\n  spectral gap\", Nature 528, 207-211 (2015)\n* Cubitt, T., Perez-Garcia, D. & Wolf, M. M., \"Undecidability of the\n  spectral gap\" (full version), arXiv:1502.04573 (2015), 146 pages",
       "id": "gap_undecidability",
       "label": "Gap Undecidability",
       "phase": 4,
@@ -6770,6 +6838,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "body": "# Yang-Mills Existence and Mass Gap\n\nThis file states the Clay Millennium Prize Problem:\n\n  *For any compact simple gauge group G, there exists a non-trivial\n   quantum Yang-Mills theory on \u211d\u2074 satisfying the Wightman axioms\n   whose Hamiltonian has a mass gap \u0394 > 0.*\n\n## Problem statement\n\nThe official problem (Jaffe & Witten, 2000) asks to:\n\n1. **Prove existence:** Construct a quantum Yang-Mills theory for any\n   compact simple gauge group G.  The theory must satisfy the Wightman\n   axioms (or Osterwalder-Schrader axioms).\n\n2. **Prove mass gap:** Show that in the vacuum representation, the\n   Hamiltonian H has a spectral gap: \u03c3(H) \u2286 {0} \u222a [\u0394, \u221e) for some \u0394 > 0.\n\n## Status in PhysProof\n\n- [ ] Theorem stated (this file) \u2014 \u2713\n- [ ] Yang-Mills classical field theory (YangMillsClassical.lean)\n- [ ] Wightman axioms (WightmanAxioms.lean)\n- [ ] Lattice strategy (MassGapFromLattice.lean)\n- [ ] OS strategy (MassGapFromOS.lean)\n- [ ] Proof \u2014 OPEN PROBLEM\n\n## Sorry status\n\nThe main theorem is `sorry` because it is an unsolved problem.\nEvery subsidiary definition should eventually be filled in.\n\n## References\n\n- Jaffe & Witten (2000), *Yang-Mills Existence and Mass Gap*\n  (official Clay Millennium Prize problem statement)\n- Balaban (1984\u20131989), series of papers on the ultraviolet limit\n  (closest to a proof for the mass gap)\n- Magnen, Rivasseau & S\u00e9n\u00e9or (1993), *Construction of YM\u2084*",
       "id": "ym_mass_gap",
       "label": "Yang-Mills Mass Gap",
       "phase": 5,
@@ -6790,11 +6859,6 @@
       "ref": "Jaffe & Witten, Clay Millennium Problem Statement",
       "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
       "links": [
-        {
-          "title": "Clay: Yang-Mills and Mass Gap",
-          "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
-          "type": "wiki"
-        },
         {
           "title": "Jaffe & Witten problem statement",
           "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",

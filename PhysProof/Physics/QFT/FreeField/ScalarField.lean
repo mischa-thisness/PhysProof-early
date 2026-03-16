@@ -11,15 +11,7 @@ diffRationale: Requires: mass shell measure, one-particle Hilbert space, Fock sp
 ref: Reed & Simon Vol. II, Ch. X.7
 url: https://en.wikipedia.org/wiki/Free_field
 links:
-  - Free field (Wikipedia) | https://en.wikipedia.org/wiki/Free_field | wiki
--/
-
-import Mathlib
-import PhysProof.Physics.QFT.FreeField.FockSpace
-import PhysProof.Physics.QFT.Axioms.WightmanAxioms
-import PhysProof.Foundations.PhysicalConstants
-
-/-!
+---
 # Free Massive Scalar Field
 
 The free massive scalar field of mass m > 0 is the simplest example
@@ -56,6 +48,11 @@ Everything is sorry'd.  The construction is completely known.
 - Folland, *Quantum Field Theory*, Ch. 4–5
 - Glimm & Jaffe, *Quantum Physics*, Ch. 3
 -/
+
+import Mathlib
+import PhysProof.Physics.QFT.FreeField.FockSpace
+import PhysProof.Physics.QFT.Axioms.WightmanAxioms
+import PhysProof.Foundations.PhysicalConstants
 
 namespace PhysProof
 

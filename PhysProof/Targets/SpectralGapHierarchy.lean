@@ -10,12 +10,11 @@ relevance: Philosophical capstone: traces the chain from Yang-Mills to the compu
 diffRationale: 2 sorrys (atoms_form_crystals, spectral_gap_hierarchy). confinement_implies_stable_hadrons and hierarchy_meets_undecidability have no sorry!
 ref: Original synthesis connecting QCD confinement to solid-state band gaps
 url: https://en.wikipedia.org/wiki/Spectral_gap
--/
-
-import PhysProof.Physics.CondensedMatter.BandGap
-import PhysProof.Targets.SpectralGapUndecidability
-
-/-!
+links:
+  - Computability.Halting | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html | mathlib
+  - Spectral gap undecidability (Cubitt et al.) | https://doi.org/10.1038/nature16059 | paper
+  - QCD confinement (Wikipedia) | https://en.wikipedia.org/wiki/Color_confinement | wiki
+---
 # The Spectral Gap Hierarchy
 
 This file traces the philosophical hierarchy that connects the
@@ -44,6 +43,9 @@ Whether an arbitrary spectral gap exists is undecidable.
 Yet this specific spectral gap (silicon's band gap) demonstrably exists
 -- the computer running this proof is evidence.
 -/
+
+import PhysProof.Physics.CondensedMatter.BandGap
+import PhysProof.Targets.SpectralGapUndecidability
 
 set_option autoImplicit false
 

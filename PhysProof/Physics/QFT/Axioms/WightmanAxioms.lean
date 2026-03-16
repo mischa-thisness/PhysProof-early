@@ -12,32 +12,8 @@ diffRationale: Requires: Poincaré group with unitary representations, operator-
 ref: Streater & Wightman, PCT, Spin and Statistics, and All That
 url: https://en.wikipedia.org/wiki/Wightman_axioms
 links:
-  - Wightman axioms (Wikipedia) | https://en.wikipedia.org/wiki/Wightman_axioms | wiki
   - Streater & Wightman (book) | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | paper
--/
-
-/- @dashboard
-id: mass_gap_def
-label: Mass Gap Definition
-phase: 3
-difficulty: medium
-blocks: ym_mass_gap
-blockedBy: spectral_thm, wightman
-desc: Δ > 0 such that spectrum(H) = {0} ∪ [Δ,∞) — the precise spectral condition for a mass gap
-relevance: This IS the target: define what it means for a QFT to have a mass gap. The definition requires the Hamiltonian (from Wightman axioms) and the spectral theorem (to define the spectrum).
-diffRationale: The definition itself is simple once the spectral theorem and Wightman axioms exist. The difficulty is in the prerequisites, not in this definition.
-ref: Jaffe & Witten, Clay Millennium Problem Statement
-url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
-links:
-  - Clay: Yang-Mills and Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | wiki
--/
-
-import Mathlib
-import PhysProof.Foundations.Convention
-import PhysProof.Physics.Quantum.HilbertSpaceQM
-import PhysProof.Physics.QFT.Axioms.PoincareGroup
-
-/-!
+---
 # Wightman Axioms
 
 The Wightman axioms are the rigorous mathematical definition of a
@@ -72,6 +48,26 @@ All axiom instances are `sorry`-filled; the structures are the contribution.
 - Wightman (1956), *Quantum Field Theory in Terms of Vacuum Expectation Values*
 - Haag, *Local Quantum Physics*, Ch. II
 -/
+
+/- @dashboard
+id: mass_gap_def
+label: Mass Gap Definition
+phase: 3
+difficulty: medium
+blocks: ym_mass_gap
+blockedBy: spectral_thm, wightman
+desc: Δ > 0 such that spectrum(H) = {0} ∪ [Δ,∞) — the precise spectral condition for a mass gap
+relevance: This IS the target: define what it means for a QFT to have a mass gap. The definition requires the Hamiltonian (from Wightman axioms) and the spectral theorem (to define the spectrum).
+diffRationale: The definition itself is simple once the spectral theorem and Wightman axioms exist. The difficulty is in the prerequisites, not in this definition.
+ref: Jaffe & Witten, Clay Millennium Problem Statement
+url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+links:
+-/
+
+import Mathlib
+import PhysProof.Foundations.Convention
+import PhysProof.Physics.Quantum.HilbertSpaceQM
+import PhysProof.Physics.QFT.Axioms.PoincareGroup
 
 namespace PhysProof
 

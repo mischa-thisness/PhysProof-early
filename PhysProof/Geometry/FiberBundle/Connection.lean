@@ -11,14 +11,8 @@ diffRationale: Requires Lie-algebra-valued differential forms on manifolds. Math
 ref: Kobayashi & Nomizu, Vol. I, Ch. II
 url: https://en.wikipedia.org/wiki/Connection_(principal_bundle)
 links:
-  - Connection on a principal bundle (Wikipedia) | https://en.wikipedia.org/wiki/Connection_(principal_bundle) | wiki
   - Mathlib: CotangentBundle | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/MFDeriv/Basic.html | mathlib
--/
-
-import Mathlib
-import PhysProof.Geometry.FiberBundle.PrincipalBundle
-
-/-!
+---
 # Connections on Principal Bundles
 
 An Ehresmann connection on a principal G-bundle π : P → M is a G-equivariant
@@ -53,6 +47,9 @@ In Yang-Mills theory:
 * Nakahara, *Geometry, Topology and Physics*, Chapter 10
 * Bleecker, *Gauge Theory and Variational Principles*, Chapter 1
 -/
+
+import Mathlib
+import PhysProof.Geometry.FiberBundle.PrincipalBundle
 
 noncomputable section
 

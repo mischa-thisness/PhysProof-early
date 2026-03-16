@@ -128,7 +128,27 @@ def parse_lean_file(filepath):
         line = lines[i]
         stripped = line.strip()
 
-        # Module-level doc: /-! ... -/
+        # @dashboard block with --- body: /- @dashboard ... --- <body> -/
+        if stripped == "/- @dashboard":
+            dash_lines = []
+            i += 1
+            while i < len(lines) and not lines[i].strip().endswith("-/"):
+                dash_lines.append(lines[i])
+                i += 1
+            # Include the closing line (minus the -/)
+            if i < len(lines):
+                last = lines[i].strip()
+                if last != "-/":
+                    dash_lines.append(last[:-2])
+            full = "\n".join(dash_lines)
+            # Split on --- to extract body
+            parts = re.split(r'\n---\s*\n', full, maxsplit=1)
+            if len(parts) > 1:
+                blocks.append(("module_doc", parts[1].rstrip()))
+            i += 1
+            continue
+
+        # Module-level doc: /-! ... -/ (legacy fallback)
         if stripped.startswith("/-!"):
             doc = []
             if stripped == "/-!":

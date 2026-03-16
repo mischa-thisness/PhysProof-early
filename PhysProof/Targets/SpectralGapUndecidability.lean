@@ -13,13 +13,7 @@ ref: Cubitt, Perez-Garcia & Wolf, Nature 528, 207-211 (2015); arXiv:1502.04573
 url: https://arxiv.org/abs/1502.04573
 links:
   - Cubitt et al. (Nature 2015) | https://www.nature.com/articles/nature16059 | paper
--/
-
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
-import PhysProof.Foundations.ItFromBit.TuringComplete
-import PhysProof.Foundations.ItFromBit.ItFromBit
-
-/-!
+---
 # Spectral Gap Undecidability (Cubitt-Perez-Garcia-Wolf 2015)
 
 This file states the theorem that determining whether an arbitrary
@@ -51,6 +45,10 @@ determine spectral gaps.
 * Cubitt, T., Perez-Garcia, D. & Wolf, M. M., "Undecidability of the
   spectral gap" (full version), arXiv:1502.04573 (2015), 146 pages
 -/
+
+import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import PhysProof.Foundations.ItFromBit.TuringComplete
+import PhysProof.Foundations.ItFromBit.ItFromBit
 
 set_option autoImplicit false
 

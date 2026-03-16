@@ -11,14 +11,7 @@ diffRationale: Once the Yang-Mills framework exists, Maxwell is the special case
 ref: Jackson, Classical Electrodynamics, Ch. 6
 url: https://en.wikipedia.org/wiki/Maxwell%27s_equations
 links:
-  - Maxwell's equations (Wikipedia) | https://en.wikipedia.org/wiki/Maxwell%27s_equations | wiki
--/
-
-import Mathlib
-import PhysProof.Physics.Classical.YangMillsClassical
-import PhysProof.Foundations.Convention
-
-/-!
+---
 # Maxwell Theory as U(1) Yang-Mills
 
 Maxwell's electrodynamics is Yang-Mills theory with structure group U(1).
@@ -43,6 +36,10 @@ All proofs are `sorry`-filled.
 - Jackson, *Classical Electrodynamics*, Ch. 11–12
 - Bleecker, *Gauge Theory and Variational Principles*, Ch. 2
 -/
+
+import Mathlib
+import PhysProof.Physics.Classical.YangMillsClassical
+import PhysProof.Foundations.Convention
 
 namespace PhysProof
 

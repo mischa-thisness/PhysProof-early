@@ -11,14 +11,7 @@ diffRationale: Mathlib4 has exterior algebras with wedge products and grading, i
 ref: Nakahara, Ch. 7.9
 url: https://en.wikipedia.org/wiki/Hodge_star_operator
 links:
-  - Hodge star operator (Wikipedia) | https://en.wikipedia.org/wiki/Hodge_star_operator | wiki
--/
-
-import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-
-/-!
+---
 # The Hodge Star Operator
 
 The Hodge star operator ⋆ on an oriented n-dimensional inner product space
@@ -44,6 +37,10 @@ curvature 2-form. The Yang-Mills equation is d_A ⋆F = 0. In 4 dimensions,
 * Nakahara, *Geometry, Topology and Physics*, Ch. 7.9
 * Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Ch. 4
 -/
+
+import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.LinearAlgebra.Dimension.Finrank
 
 noncomputable section
 

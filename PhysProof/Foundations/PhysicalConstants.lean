@@ -12,12 +12,7 @@ ref: CODATA fundamental constants
 url: https://en.wikipedia.org/wiki/Physical_constant
 links:
   - CODATA recommended values | https://physics.nist.gov/cuu/Constants/ | wiki
--/
-
-import Mathlib
-import PhysProof.Foundations.Units
-
-/-!
+---
 # Physical Constants
 
 Fundamental physical constants encoded as typed `Quantity` values.
@@ -42,6 +37,9 @@ Constants are set to 1 (natural/Planck units). Only positivity is
 load-bearing for downstream proofs; SI numerical values are recorded
 in docstrings.
 -/
+
+import Mathlib
+import PhysProof.Foundations.Units
 
 namespace PhysProof
 

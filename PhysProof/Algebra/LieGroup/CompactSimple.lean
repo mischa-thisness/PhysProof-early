@@ -11,14 +11,8 @@ diffRationale: The full classification is deep (Killing-Cartan theory), but we o
 ref: Knapp, Lie Groups Beyond an Introduction, Ch. VI
 url: https://en.wikipedia.org/wiki/Simple_Lie_group
 links:
-  - Simple Lie group (Wikipedia) | https://en.wikipedia.org/wiki/Simple_Lie_group | wiki
   - Mathlib: SimpleGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/SimpleGroup.html | mathlib
--/
-
-import Mathlib
-import PhysProof.Algebra.LieGroup.MatrixLieGroup
-
-/-!
+---
 # Compact Simple Lie Groups: Classification
 
 The classification of compact simple Lie groups is one of the crown jewels of
@@ -53,6 +47,9 @@ The Yang-Mills mass gap problem requires a compact simple gauge group.
 * Brocker-tom Dieck, *Representations of Compact Lie Groups*
 * Bourbaki, *Groupes et algebres de Lie*, Chapters 4-6
 -/
+
+import Mathlib
+import PhysProof.Algebra.LieGroup.MatrixLieGroup
 
 noncomputable section
 

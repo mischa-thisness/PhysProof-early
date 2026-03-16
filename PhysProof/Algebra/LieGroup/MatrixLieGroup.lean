@@ -12,12 +12,7 @@ ref: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1-3
 url: https://en.wikipedia.org/wiki/Matrix_group
 links:
   - Mathlib: LieGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/Instances/UnitsOfNormedAlgebra.html | mathlib
-  - Matrix group (Wikipedia) | https://en.wikipedia.org/wiki/Matrix_group | wiki
--/
-
-import Mathlib
-
-/-!
+---
 # Matrix Lie Groups: SU(n) and SO(n)
 
 This file defines the classical matrix Lie groups that appear in gauge theories
@@ -46,6 +41,8 @@ We build on these and add Lie group structure where Mathlib is incomplete.
 * Hall, *Lie Groups, Lie Algebras, and Representations*
 * Bröcker-tom Dieck, *Representations of Compact Lie Groups*
 -/
+
+import Mathlib
 
 noncomputable section
 

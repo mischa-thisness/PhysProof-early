@@ -11,13 +11,7 @@ diffRationale: Mathlib has C*-algebras and von Neumann algebras. Need to formali
 ref: Haag: Local Quantum Physics
 url: https://en.wikipedia.org/wiki/Local_quantum_field_theory
 links:
-  - Local quantum field theory (Wikipedia) | https://en.wikipedia.org/wiki/Local_quantum_field_theory | wiki
--/
-
-import Mathlib
-import PhysProof.Physics.QFT.Axioms.WightmanAxioms
-
-/-!
+---
 # Haag-Kastler Axioms (Algebraic Quantum Field Theory)
 
 The Haag-Kastler axioms (also called algebraic QFT or AQFT) provide
@@ -63,6 +57,9 @@ All definitions are stubs.  C*-algebra machinery uses Mathlib's
 - Haag, *Local Quantum Physics* (2nd ed., 1996)
 - Brunetti, Fredenhagen & Rejzner (2016), *Quantum gravity from the point of view of locally covariant QFT*
 -/
+
+import Mathlib
+import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 
 namespace PhysProof
 

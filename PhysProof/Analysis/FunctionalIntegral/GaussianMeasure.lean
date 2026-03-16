@@ -11,14 +11,7 @@ diffRationale: Degenne's Brownian motion project has formalized Gaussian measure
 ref: Glimm & Jaffe, Ch. 3
 url: https://en.wikipedia.org/wiki/Gaussian_measure
 links:
-  - Gaussian measure (Wikipedia) | https://en.wikipedia.org/wiki/Gaussian_measure | wiki
--/
-
-import Mathlib.MeasureTheory.Measure.MeasureSpace
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Probability.ProbabilityMassFunction.Basic
-
-/-!
+---
 # Gaussian Measures on Hilbert Spaces
 
 This file defines Gaussian measures on finite and infinite-dimensional
@@ -43,6 +36,10 @@ rigorous requires Gaussian measures on infinite-dimensional function spaces.
 * Glimm & Jaffe, *Quantum Physics: A Functional Integral Point of View*, Ch. 3
 * Bogachev, *Gaussian Measures*, AMS
 -/
+
+import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Probability.ProbabilityMassFunction.Basic
 
 noncomputable section
 

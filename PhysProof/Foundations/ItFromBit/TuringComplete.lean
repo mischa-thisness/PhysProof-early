@@ -10,11 +10,11 @@ relevance: Turing completeness means BF can simulate any computation -- includin
 diffRationale: Hard. The register machine model is easy. The compilation and simulation theorem require detailed tape-region encoding proofs.
 ref: Boehm (1964); Mueller (1993), BF Turing completeness
 url: https://en.wikipedia.org/wiki/Turing_completeness
--/
-
-import PhysProof.Foundations.ItFromBit.Brainfuck
-
-/-!
+links:
+  - Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
+  - Register machine (Wikipedia) | https://en.wikipedia.org/wiki/Register_machine | wiki
+  - Church-Turing thesis (Wikipedia) | https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis | wiki
+---
 # Brainfuck is Turing Complete
 
 This file defines a register machine (RM) model — a standard model of computation
@@ -48,6 +48,8 @@ gaps is within the reach of a minimal binary-tape language.
 * Müller, U. (1993), Brainfuck language specification
 * Böhm, C. (1964), "On a family of Turing machines and the related programming language"
 -/
+
+import PhysProof.Foundations.ItFromBit.Brainfuck
 
 set_option autoImplicit false
 

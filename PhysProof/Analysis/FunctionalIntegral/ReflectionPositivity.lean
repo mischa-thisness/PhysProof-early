@@ -12,13 +12,7 @@ ref: Osterwalder & Schrader (1973)
 url: https://en.wikipedia.org/wiki/Schwinger_function
 links:
   - Neeb & Olafsson: Reflection Positivity (arXiv:1802.09037) | https://arxiv.org/abs/1802.09037 | paper
--/
-
-import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-
-/-!
+---
 # Reflection Positivity
 
 Reflection positivity is a positivity condition on Euclidean correlation
@@ -48,6 +42,10 @@ of τ-translations on this space.
 * Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), 42 (1975)
 * Glimm & Jaffe, *Quantum Physics*, Ch. 6
 -/
+
+import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 noncomputable section
 

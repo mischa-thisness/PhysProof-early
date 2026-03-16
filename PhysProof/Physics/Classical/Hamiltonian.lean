@@ -11,13 +11,7 @@ diffRationale: Once Lagrangian mechanics exists, the Legendre transform is a sta
 ref: Arnold, Mathematical Methods of Classical Mechanics, Ch. 8-9
 url: https://en.wikipedia.org/wiki/Hamiltonian_mechanics
 links:
-  - Hamiltonian mechanics (Wikipedia) | https://en.wikipedia.org/wiki/Hamiltonian_mechanics | wiki
--/
-
-import Mathlib
-import PhysProof.Physics.Classical.Lagrangian
-
-/-!
+---
 # Hamiltonian Mechanics
 
 This file formalises the Legendre transform, the Hamiltonian formulation
@@ -39,6 +33,9 @@ All proofs are sorry-filled.
 - Abraham & Marsden, *Foundations of Mechanics*, Ch. 3
 - Arnold, *MMoCM*, Ch. 8
 -/
+
+import Mathlib
+import PhysProof.Physics.Classical.Lagrangian
 
 namespace PhysProof
 

@@ -12,30 +12,8 @@ diffRationale: Requires Hodge star, Killing form trace, and integration of Lie-a
 ref: Yang & Mills, Phys. Rev. 96 (1954)
 url: https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory
 links:
-  - Yang-Mills theory (Wikipedia) | https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory | wiki
   - Clay: Yang-Mills and Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | wiki
--/
-
-/- @dashboard
-id: ym_equations
-label: Yang-Mills Equations
-phase: 2
-difficulty: medium
-blocks: ym_mass_gap
-blockedBy: ym_action
-desc: d_A ⋆F_A = 0 — the Euler-Lagrange equations for the Yang-Mills action
-relevance: The Yang-Mills equations are the equations of motion for gauge fields. Classical solutions (instantons, monopoles) provide non-perturbative information about the quantum theory.
-diffRationale: Once the action is defined, the equations are the variational derivative δS/δA = 0. Medium — standard calculus of variations on manifolds.
-ref: Yang & Mills, Phys. Rev. 96 (1954)
-url: https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_equations
-links:
-  - Yang-Mills equations (Wikipedia) | https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_equations | wiki
--/
-
-import Mathlib
-import PhysProof.Foundations.Convention
-
-/-!
+---
 # Classical Yang-Mills Theory
 
 This file formalises the classical Yang-Mills gauge theory on a
@@ -71,6 +49,24 @@ algebraic operations.
 - Jaffe & Witten (2000), *Yang-Mills Existence and Mass Gap* (Clay problem statement)
 - Bleecker, *Gauge Theory and Variational Principles*
 -/
+
+/- @dashboard
+id: ym_equations
+label: Yang-Mills Equations
+phase: 2
+difficulty: medium
+blocks: ym_mass_gap
+blockedBy: ym_action
+desc: d_A ⋆F_A = 0 — the Euler-Lagrange equations for the Yang-Mills action
+relevance: The Yang-Mills equations are the equations of motion for gauge fields. Classical solutions (instantons, monopoles) provide non-perturbative information about the quantum theory.
+diffRationale: Once the action is defined, the equations are the variational derivative δS/δA = 0. Medium — standard calculus of variations on manifolds.
+ref: Yang & Mills, Phys. Rev. 96 (1954)
+url: https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_equations
+links:
+-/
+
+import Mathlib
+import PhysProof.Foundations.Convention
 
 namespace PhysProof
 

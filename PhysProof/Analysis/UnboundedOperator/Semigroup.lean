@@ -11,14 +11,8 @@ diffRationale: Mathlib has no C₀-semigroup theory. Requires: strong continuity
 ref: Engel & Nagel, One-Parameter Semigroups, Ch. II
 url: https://en.wikipedia.org/wiki/C0-semigroup
 links:
-  - C₀-semigroup (Wikipedia) | https://en.wikipedia.org/wiki/C0-semigroup | wiki
   - Hille-Yosida theorem (Wikipedia) | https://en.wikipedia.org/wiki/Hille%E2%80%93Yosida_theorem | wiki
--/
-
-import PhysProof.Analysis.UnboundedOperator.Spectrum
-import Mathlib.Analysis.SpecialFunctions.Exp
-
-/-!
+---
 # C₀-Semigroups and the Hille-Yosida Theorem
 
 This file defines strongly continuous (C₀) one-parameter semigroups of
@@ -54,6 +48,9 @@ The Hille-Yosida theorem is the non-unitary analog of Stone's theorem.
 * Engel & Nagel, *One-Parameter Semigroups for Linear Evolution Equations*
 * Pazy, *Semigroups of Linear Operators and Applications to PDEs*
 -/
+
+import PhysProof.Analysis.UnboundedOperator.Spectrum
+import Mathlib.Analysis.SpecialFunctions.Exp
 
 noncomputable section
 

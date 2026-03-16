@@ -11,15 +11,7 @@ diffRationale: Gauge group is infinite-dimensional (sections of Ad(P)). Proving 
 ref: Donaldson & Kronheimer, Geometry of 4-Manifolds, Ch. 4
 url: https://en.wikipedia.org/wiki/Gauge_transformation
 links:
-  - Gauge transformation (Wikipedia) | https://en.wikipedia.org/wiki/Gauge_transformation | wiki
--/
-
-import Mathlib
-import PhysProof.Geometry.FiberBundle.PrincipalBundle
-import PhysProof.Geometry.FiberBundle.Connection
-import PhysProof.Geometry.FiberBundle.Curvature
-
-/-!
+---
 # Gauge Transformations: Group Structure and Action on Connections
 
 This file extends the GaugeTransformation defined in PrincipalBundle.lean
@@ -36,6 +28,11 @@ with group structure, action on connections, gauge orbits, and the Gribov proble
 * Singer, *Some remarks on the Gribov ambiguity* (1978)
 * Donaldson-Kronheimer, Chapter 4
 -/
+
+import Mathlib
+import PhysProof.Geometry.FiberBundle.PrincipalBundle
+import PhysProof.Geometry.FiberBundle.Connection
+import PhysProof.Geometry.FiberBundle.Curvature
 
 noncomputable section
 

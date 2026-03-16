@@ -11,13 +11,7 @@ diffRationale: Requires combining three independently hard formalizations: tempe
 ref: Streater & Wightman, Ch. 3
 url: https://en.wikipedia.org/wiki/Wightman_axioms
 links:
-  - Wightman axioms (Wikipedia) | https://en.wikipedia.org/wiki/Wightman_axioms | wiki
--/
-
-import PhysProof.Analysis.Distribution.TemperedDistribution
-import PhysProof.Analysis.UnboundedOperator.Basic
-
-/-!
+---
 # Operator-Valued Tempered Distributions
 
 An operator-valued tempered distribution on a Hilbert space H is a
@@ -51,6 +45,9 @@ This domain requirement is essential for defining Wightman functions
 * Streater & Wightman, *PCT, Spin and Statistics, and All That*, Ch. 3
 * Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II, Ch. X
 -/
+
+import PhysProof.Analysis.Distribution.TemperedDistribution
+import PhysProof.Analysis.UnboundedOperator.Basic
 
 noncomputable section
 

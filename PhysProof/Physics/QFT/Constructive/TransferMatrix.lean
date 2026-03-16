@@ -11,13 +11,7 @@ diffRationale: Constructing the transfer matrix requires defining the Hilbert sp
 ref: Kogut & Susskind (1975)
 url: https://en.wikipedia.org/wiki/Transfer-matrix_method
 links:
-  - Transfer-matrix method (Wikipedia) | https://en.wikipedia.org/wiki/Transfer-matrix_method | wiki
--/
-
-import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
-import Mathlib.Analysis.InnerProductSpace.Basic
-
-/-!
+---
 # Transfer Matrix for Lattice Gauge Theory
 
 The transfer matrix T connects the Euclidean lattice formulation to the
@@ -39,6 +33,9 @@ The mass gap is Δ = E₁ - E₀ = -log(λ₁/λ₀).
 * Kogut & Susskind, Phys. Rev. D 11, 395 (1975)
 * Kogut, Rev. Mod. Phys. 51, 659 (1979), Section IV
 -/
+
+import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
+import Mathlib.Analysis.InnerProductSpace.Basic
 
 noncomputable section
 

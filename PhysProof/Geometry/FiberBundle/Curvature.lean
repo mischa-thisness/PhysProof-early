@@ -11,14 +11,7 @@ diffRationale: Once connections exist, curvature is a standard construction. The
 ref: Kobayashi & Nomizu, Vol. I, Ch. II
 url: https://en.wikipedia.org/wiki/Curvature_form
 links:
-  - Curvature form (Wikipedia) | https://en.wikipedia.org/wiki/Curvature_form | wiki
--/
-
-import Mathlib
-import PhysProof.Geometry.FiberBundle.PrincipalBundle
-import PhysProof.Geometry.FiberBundle.Connection
-
-/-!
+---
 # Curvature of a Connection
 
 The curvature of a connection ω on a principal G-bundle is the 𝔤-valued 2-form
@@ -51,6 +44,10 @@ for the millennium problem.
 * Donaldson-Kronheimer, *The Geometry of Four-Manifolds*
 * Nakahara, Chapter 10
 -/
+
+import Mathlib
+import PhysProof.Geometry.FiberBundle.PrincipalBundle
+import PhysProof.Geometry.FiberBundle.Connection
 
 noncomputable section
 

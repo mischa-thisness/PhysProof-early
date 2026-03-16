@@ -11,12 +11,7 @@ diffRationale: Pure bookkeeping — matrix definitions and sign conventions. No 
 ref: Peskin & Schroeder, Appendix
 url: https://en.wikipedia.org/wiki/Sign_convention
 links:
-  - Sign convention (Wikipedia) | https://en.wikipedia.org/wiki/Sign_convention | wiki
--/
-
-import Mathlib
-
-/-!
+---
 # Conventions
 
 This file fixes global conventions used throughout PhysProof:
@@ -40,6 +35,8 @@ This file fixes global conventions used throughout PhysProof:
 - `lorentzInner`   : the Lorentzian inner product on ℝ⁴
 - `leviCivita4`    : the totally antisymmetric 4D Levi-Civita symbol
 -/
+
+import Mathlib
 
 namespace PhysProof
 

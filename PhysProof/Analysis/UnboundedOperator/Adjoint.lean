@@ -12,18 +12,9 @@ ref: Reed & Simon Vol. II, Ch. X
 url: https://en.wikipedia.org/wiki/Self-adjoint_operator
 links:
   - Mathlib: InnerProductSpace.LinearPMap (adjoint) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html | mathlib
-  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
   - Mathlib: InnerProductSpace.Positive | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Positive.html | mathlib
   - nLab: self-adjoint operator | https://ncatlab.org/nlab/show/self-adjoint+operator | wiki
--/
-
-import PhysProof.Analysis.UnboundedOperator.Basic
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
-import Mathlib.Analysis.Normed.Operator.Banach
-
-/-!
+---
 # Adjoint of an Unbounded Operator
 
 This file defines the adjoint of a densely defined unbounded operator on
@@ -62,6 +53,12 @@ dense if and only if T is closable (Reed & Simon Vol I, Theorem VIII.1).
 * Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Chapter VIII
 * Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II, Chapter X
 -/
+
+import PhysProof.Analysis.UnboundedOperator.Basic
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+import Mathlib.Analysis.Normed.Operator.Banach
 
 noncomputable section
 

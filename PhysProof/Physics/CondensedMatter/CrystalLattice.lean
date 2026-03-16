@@ -10,12 +10,11 @@ relevance: Foundation for all solid-state physics -- periodic structures that pr
 diffRationale: 3 sorrys (position, reciprocal, BrillouinZone). Definitions are standard but need careful Mathlib integration.
 ref: Ashcroft & Mermin, Solid State Physics, Ch. 4-5
 url: https://en.wikipedia.org/wiki/Bravais_lattice
--/
-
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-
-/-!
+links:
+  - EuclideanSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/PiL2.html | mathlib
+  - Reciprocal lattice (Wikipedia) | https://en.wikipedia.org/wiki/Reciprocal_lattice | wiki
+  - Brillouin zone (Wikipedia) | https://en.wikipedia.org/wiki/Brillouin_zone | wiki
+---
 # Crystal Lattice Foundations
 
 This file defines the mathematical structures underlying crystalline
@@ -40,6 +39,9 @@ electron momenta (Bloch's theorem).
 * Ashcroft & Mermin, *Solid State Physics*, Ch. 4-5
 * Kittel, *Introduction to Solid State Physics*, Ch. 1-2
 -/
+
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 set_option autoImplicit false
 

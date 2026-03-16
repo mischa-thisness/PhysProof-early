@@ -12,13 +12,8 @@ diffRationale: Forward direction uses the spectral theorem to define e^{itA} = â
 ref: Reed & Simon Vol. I, Thm VIII.7
 url: https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups
 links:
-  - Stone's theorem (Wikipedia) | https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups | wiki
   - Mathlib: Unitization | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Unitization.html | mathlib
--/
-
-import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
-
-/-!
+---
 # Stone's Theorem: Self-Adjoint Operators and Unitary Groups
 
 This file states Stone's theorem, which establishes a bijective
@@ -53,6 +48,8 @@ The theorem also underlies:
 * Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Theorem VIII.7-8
 * Stone, M.H. (1932), *On one-parameter unitary groups in Hilbert space*
 -/
+
+import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 
 noncomputable section
 

@@ -12,11 +12,7 @@ ref: Balaban (1989)
 url: https://en.wikipedia.org/wiki/Continuum_limit
 links:
   - Balaban: RG approach (1984) | https://link.springer.com/article/10.1007/BF01215223 | paper
--/
-
-import PhysProof.Physics.QFT.Constructive.TransferMatrix
-
-/-!
+---
 # Continuum Limit of Lattice Gauge Theory
 
 The continuum limit takes lattice spacing a -> 0 while tuning the bare
@@ -39,6 +35,8 @@ content of the Yang-Mills existence and mass gap problem.
 * Balaban, Commun. Math. Phys. 95-122 (1984-1989)
 * Jaffe & Witten (2000), Clay Millennium Problem Statement
 -/
+
+import PhysProof.Physics.QFT.Constructive.TransferMatrix
 
 noncomputable section
 

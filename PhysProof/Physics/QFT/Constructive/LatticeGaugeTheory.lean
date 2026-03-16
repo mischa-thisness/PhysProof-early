@@ -11,45 +11,7 @@ diffRationale: Requires a lattice structure with link variables in compact Lie g
 ref: Wilson (1974)
 url: https://en.wikipedia.org/wiki/Lattice_gauge_theory
 links:
-  - Lattice gauge theory (Wikipedia) | https://en.wikipedia.org/wiki/Lattice_gauge_theory | wiki
--/
-
-/- @dashboard
-id: wilson
-label: Wilson Action
-phase: 4
-difficulty: medium
-blocks: transfer
-blockedBy: lattice
-desc: Wilson lattice action using path-ordered exponentials around plaquettes
-relevance: The standard lattice discretization of Yang-Mills: S_W = beta sum (1 - (1/N) Re Tr U_p). Converges to the continuum Yang-Mills action as a -> 0.
-diffRationale: A finite sum of traces of products of group elements. Medium from proving the correct classical limit.
-ref: Wilson (1974), Phys. Rev. D 10
-url: https://en.wikipedia.org/wiki/Wilson_action
-links:
-  - Wilson action (Wikipedia) | https://en.wikipedia.org/wiki/Wilson_action | wiki
--/
-
-/- @dashboard
-id: lattice_gap
-label: Lattice Mass Gap
-phase: 4
-difficulty: hard
-blocks: continuum
-blockedBy: transfer, corr_decay
-milestone: true
-desc: Mass gap on finite lattice: spectral gap of the transfer matrix
-relevance: Proving a spectral gap for the transfer matrix on a finite lattice is a concrete stepping stone. Even on a finite lattice the Hilbert space is infinite-dimensional, so the gap is not automatic.
-diffRationale: Requires cluster expansion methods (Glimm-Jaffe-Spencer) or Balaban's RG to control the gap uniformly in lattice volume.
-ref: Balaban (1984-1989) series
-url: https://en.wikipedia.org/wiki/Lattice_gauge_theory
--/
-
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
-import Mathlib.Topology.Algebra.Group.Compact
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-
-/-!
+---
 # Lattice Gauge Theory
 
 This file formalizes the lattice regularization of gauge theories,
@@ -80,6 +42,44 @@ action is built from traces of products around elementary plaquettes.
 * Creutz, *Quarks, Gluons and Lattices*
 * Kogut, Rev. Mod. Phys. 51, 659 (1979)
 -/
+
+/- @dashboard
+id: wilson
+label: Wilson Action
+phase: 4
+difficulty: medium
+blocks: transfer
+blockedBy: lattice
+desc: Wilson lattice action using path-ordered exponentials around plaquettes
+relevance: The standard lattice discretization of Yang-Mills: S_W = beta sum (1 - (1/N) Re Tr U_p). Converges to the continuum Yang-Mills action as a -> 0.
+diffRationale: A finite sum of traces of products of group elements. Medium from proving the correct classical limit.
+ref: Wilson (1974), Phys. Rev. D 10
+url: https://en.wikipedia.org/wiki/Wilson_action
+links:
+-/
+
+/- @dashboard
+id: lattice_gap
+label: Lattice Mass Gap
+phase: 4
+difficulty: hard
+blocks: continuum
+blockedBy: transfer, corr_decay
+milestone: true
+desc: Mass gap on finite lattice: spectral gap of the transfer matrix
+relevance: Proving a spectral gap for the transfer matrix on a finite lattice is a concrete stepping stone. Even on a finite lattice the Hilbert space is infinite-dimensional, so the gap is not automatic.
+diffRationale: Requires cluster expansion methods (Glimm-Jaffe-Spencer) or Balaban's RG to control the gap uniformly in lattice volume.
+ref: Balaban (1984-1989) series
+url: https://en.wikipedia.org/wiki/Lattice_gauge_theory
+links:
+  - Spectrum (ContinuousLinearMap) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/NormedSpace/Spectrum.html | mathlib
+  - Transfer matrix (Wikipedia) | https://en.wikipedia.org/wiki/Transfer-matrix_method | wiki
+  - Cluster expansion (Wikipedia) | https://en.wikipedia.org/wiki/Cluster_expansion | wiki
+-/
+
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+import Mathlib.Topology.Algebra.Group.Compact
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 noncomputable section
 

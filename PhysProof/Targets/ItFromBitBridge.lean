@@ -12,13 +12,7 @@ diffRationale: Hard. The forward direction discretizes continuous spectral gaps.
 ref: Reed & Simon, Methods of Modern Mathematical Physics, Vol. I
 url: https://en.wikipedia.org/wiki/Spectral_theorem
 links:
-  - Spectral theorem (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theorem | wiki
--/
-
-import PhysProof.Foundations.ItFromBit.ItFromBit
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
-
-/-!
+---
 # It from Bit Bridge: Discrete ↔ Continuous Mass Gap
 
 This file bridges the discrete `FiniteSpectrumHasGap` predicate from the
@@ -45,6 +39,9 @@ discrete gaps imply a continuous gap.
 * Wheeler, J. A. (1990), "Information, Physics, Quantum"
 * Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I
 -/
+
+import PhysProof.Foundations.ItFromBit.ItFromBit
+import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 
 set_option autoImplicit false
 

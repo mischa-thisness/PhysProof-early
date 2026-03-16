@@ -12,15 +12,8 @@ diffRationale: Very hard. The reconstruction involves analytic continuation from
 ref: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975)
 url: https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms
 links:
-  - Osterwalder-Schrader axioms (Wikipedia) | https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms | wiki
   - Glimm & Jaffe: Quantum Physics, Ch. 6 | https://link.springer.com/book/10.1007/978-1-4612-4728-9 | paper
--/
-
-import Mathlib
-import PhysProof.Physics.QFT.Axioms.WightmanAxioms
-import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
-
-/-!
+---
 # Osterwalder-Schrader Reconstruction Theorem
 
 The OS reconstruction theorem states that a collection of Schwinger
@@ -64,6 +57,10 @@ All proofs are `sorry`-filled.  The theorem statements are the contribution.
 - Glimm & Jaffe, *Quantum Physics*, Ch. 6-7
 - Simon, *The P(phi)_2 Euclidean (Quantum) Field Theory*, Ch. II
 -/
+
+import Mathlib
+import PhysProof.Physics.QFT.Axioms.WightmanAxioms
+import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 
 namespace PhysProof
 

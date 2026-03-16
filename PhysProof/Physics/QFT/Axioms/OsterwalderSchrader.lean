@@ -11,13 +11,7 @@ diffRationale: Requires Euclidean functional integrals, Schwinger functions, and
 ref: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), 42 (1975)
 url: https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms
 links:
-  - Osterwalder-Schrader axioms (Wikipedia) | https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms | wiki
--/
-
-import Mathlib
-import PhysProof.Physics.QFT.Axioms.WightmanAxioms
-
-/-!
+---
 # Osterwalder-Schrader Axioms
 
 The Osterwalder-Schrader (OS) axioms are the Euclidean counterpart of the
@@ -68,6 +62,9 @@ All proofs and most definitions are `sorry`-filled stubs.
 - Osterwalder & Schrader (1975), *Axioms for Euclidean Green's Functions II*
 - Glimm & Jaffe, *Quantum Physics*, Ch. 6
 -/
+
+import Mathlib
+import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 
 namespace PhysProof
 

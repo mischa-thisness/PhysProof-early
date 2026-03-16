@@ -11,15 +11,7 @@ diffRationale: Hard. Requires lattice gauge theory, transfer matrix methods, and
 ref: Wilson (1974), Creutz: Quarks, Gluons and Lattices
 url: https://en.wikipedia.org/wiki/Lattice_gauge_theory
 links:
-  - Lattice gauge theory (Wikipedia) | https://en.wikipedia.org/wiki/Lattice_gauge_theory | wiki
--/
-
-import Mathlib
-import PhysProof.Physics.QFT.Axioms.WightmanAxioms
-import PhysProof.Physics.Classical.YangMillsClassical
-import PhysProof.Targets.YangMillsMassGap
-
-/-!
+---
 # Yang-Mills Mass Gap: Lattice Strategy
 
 The lattice strategy for the Yang-Mills mass gap proceeds as follows:
@@ -46,6 +38,11 @@ All proofs are `sorry`-filled.
 - Osterwalder & Seiler (1978)
 - Seiler (1982)
 -/
+
+import Mathlib
+import PhysProof.Physics.QFT.Axioms.WightmanAxioms
+import PhysProof.Physics.Classical.YangMillsClassical
+import PhysProof.Targets.YangMillsMassGap
 
 namespace PhysProof
 

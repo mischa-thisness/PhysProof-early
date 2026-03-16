@@ -12,9 +12,7 @@ ref: Mueller (1993), BF specification; Wheeler (1990), "Information, Physics, Qu
 url: https://en.wikipedia.org/wiki/Brainfuck
 links:
   - Wheeler: It from Bit (1990) | https://philpapers.org/rec/WHEIFB | paper
--/
-
-/-!
+---
 # Brainfuck: Syntax, Semantics, and Parser
 
 This file defines the Brainfuck programming language in Lean 4:

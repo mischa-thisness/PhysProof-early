@@ -11,13 +11,8 @@ diffRationale: Mathlib has InnerProductSpace, orthogonal projections, and spectr
 ref: von Neumann, Mathematical Foundations of Quantum Mechanics
 url: https://en.wikipedia.org/wiki/Mathematical_formulation_of_quantum_mechanics
 links:
-  - Mathematical formulation of QM (Wikipedia) | https://en.wikipedia.org/wiki/Mathematical_formulation_of_quantum_mechanics | wiki
   - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
--/
-
-import Mathlib
-
-/-!
+---
 # Hilbert Space Quantum Mechanics
 
 This file formalises the mathematical framework of quantum mechanics:
@@ -42,6 +37,8 @@ All proofs are `sorry`-filled.
 - Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VIII
 - Galindo & Pascual, *Quantum Mechanics*, Vol. 1
 -/
+
+import Mathlib
 
 namespace PhysProof
 

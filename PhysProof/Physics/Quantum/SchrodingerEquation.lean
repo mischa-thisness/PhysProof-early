@@ -11,14 +11,7 @@ diffRationale: Once Stone's theorem is proved, the Schrödinger equation is esse
 ref: Reed & Simon Vol. II, Ch. X
 url: https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation
 links:
-  - Schrödinger equation (Wikipedia) | https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation | wiki
--/
-
-import Mathlib
-import PhysProof.Physics.Quantum.HilbertSpaceQM
-import PhysProof.Foundations.PhysicalConstants
-
-/-!
+---
 # Schrödinger Equation
 
 The Schrödinger equation governs the time evolution of a quantum state:
@@ -43,6 +36,10 @@ All proofs are `sorry`-filled.
 - Reed & Simon, *MMoMP* Vol. II, Ch. X
 - Teschl, *Mathematical Methods in Quantum Mechanics*
 -/
+
+import Mathlib
+import PhysProof.Physics.Quantum.HilbertSpaceQM
+import PhysProof.Foundations.PhysicalConstants
 
 namespace PhysProof
 

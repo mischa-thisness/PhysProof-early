@@ -13,12 +13,7 @@ ref: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I, Ch. I-II
 url: https://en.wikipedia.org/wiki/Principal_bundle
 links:
   - Mathlib: FiberBundle | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Basic.html | mathlib
-  - Principal bundle (Wikipedia) | https://en.wikipedia.org/wiki/Principal_bundle | wiki
--/
-
-import Mathlib
-
-/-!
+---
 # Principal Bundles
 
 A principal G-bundle is a fiber bundle P -> M where the fiber is a Lie group G acting
@@ -49,6 +44,8 @@ group action infrastructure.
 * Nakahara, *Geometry, Topology and Physics*, Chapter 9
 * Kobayashi & Nomizu, *Foundations of Differential Geometry*, Vol. I
 -/
+
+import Mathlib
 
 noncomputable section
 

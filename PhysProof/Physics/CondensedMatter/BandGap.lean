@@ -11,14 +11,11 @@ relevance: MILESTONE: Band gap IS mass gap. Same predicate, different Hamiltonia
 diffRationale: 3 sorrys (ssh_has_band_gap, silicon_has_band_gap). band_gap_it_from_bit compiles without sorry!
 ref: Ashcroft & Mermin Ch. 28; Su-Schrieffer-Heeger PRL 42 (1979)
 url: https://en.wikipedia.org/wiki/Band_gap
--/
-
-import PhysProof.Physics.CondensedMatter.BlochTheory
-import PhysProof.Physics.CondensedMatter.TightBinding
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
-import PhysProof.Targets.ItFromBitBridge
-
-/-!
+links:
+  - Spectral theory | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html | mathlib
+  - Su-Schrieffer-Heeger model (Wikipedia) | https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model | wiki
+  - Electronic band structure (Wikipedia) | https://en.wikipedia.org/wiki/Electronic_band_structure | wiki
+---
 # Band Gap = Mass Gap
 
 This file establishes the central unifying observation of the PhysProof
@@ -60,6 +57,11 @@ Same `ItFromBit` bridge. Different Hamiltonian.
   of quantum Hamiltonians that create macroscopic stability by
   suppressing low-energy excitations.
 -/
+
+import PhysProof.Physics.CondensedMatter.BlochTheory
+import PhysProof.Physics.CondensedMatter.TightBinding
+import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import PhysProof.Targets.ItFromBitBridge
 
 set_option autoImplicit false
 

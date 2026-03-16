@@ -11,14 +11,7 @@ diffRationale: The classical Noether theorem is a direct calculation once Lagran
 ref: Noether, Nachr. d. König. Gesellsch. d. Wiss. zu Göttingen (1918)
 url: https://en.wikipedia.org/wiki/Noether%27s_theorem
 links:
-  - Noether's theorem (Wikipedia) | https://en.wikipedia.org/wiki/Noether%27s_theorem | wiki
--/
-
-import Mathlib
-import PhysProof.Physics.Classical.Lagrangian
-import PhysProof.Physics.Classical.Hamiltonian
-
-/-!
+---
 # Noether's Theorem
 
 Symmetries of the action functional correspond to conserved quantities
@@ -42,6 +35,10 @@ All proofs are `sorry`-filled stubs.
 - Arnold, *MMoCM*, Ch. 4, section 22
 - Olver, *Applications of Lie Groups to Differential Equations*, Ch. 4
 -/
+
+import Mathlib
+import PhysProof.Physics.Classical.Lagrangian
+import PhysProof.Physics.Classical.Hamiltonian
 
 namespace PhysProof
 

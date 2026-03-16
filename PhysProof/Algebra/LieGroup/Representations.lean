@@ -12,15 +12,7 @@ ref: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 4-7
 url: https://en.wikipedia.org/wiki/Representation_theory
 links:
   - Mathlib: Representation | https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Basic.html | mathlib
-  - Representation theory (Wikipedia) | https://en.wikipedia.org/wiki/Representation_theory | wiki
--/
-
-import Mathlib
-import PhysProof.Algebra.LieGroup.MatrixLieGroup
-import PhysProof.Algebra.LieGroup.CompactSimple
-import PhysProof.Geometry.FiberBundle.Connection
-
-/-!
+---
 # Representations of Lie Groups and Lie Algebras
 
 ## Main definitions
@@ -35,6 +27,11 @@ import PhysProof.Geometry.FiberBundle.Connection
 * Fulton-Harris, *Representation Theory: A First Course*
 * Hall, *Lie Groups, Lie Algebras, and Representations*, Chapter 4
 -/
+
+import Mathlib
+import PhysProof.Algebra.LieGroup.MatrixLieGroup
+import PhysProof.Algebra.LieGroup.CompactSimple
+import PhysProof.Geometry.FiberBundle.Connection
 
 noncomputable section
 

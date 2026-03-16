@@ -11,13 +11,7 @@ diffRationale: The algebraic approach (a, a†, [a,a†]=1) is clean in Lean. Th
 ref: Sakurai, Modern Quantum Mechanics, Ch. 2
 url: https://en.wikipedia.org/wiki/Quantum_harmonic_oscillator
 links:
-  - Quantum harmonic oscillator (Wikipedia) | https://en.wikipedia.org/wiki/Quantum_harmonic_oscillator | wiki
--/
-
-import Mathlib
-import PhysProof.Physics.Quantum.HilbertSpaceQM
-
-/-!
+---
 # Quantum Harmonic Oscillator and Fock Space
 
 The quantum harmonic oscillator is the cornerstone of quantum field
@@ -42,6 +36,9 @@ All proofs are `sorry`-filled.
 - Reed & Simon, *MMoMP* Vol. I, §VIII.5
 - Folland, *Quantum Field Theory*, Ch. 4
 -/
+
+import Mathlib
+import PhysProof.Physics.Quantum.HilbertSpaceQM
 
 namespace PhysProof
 

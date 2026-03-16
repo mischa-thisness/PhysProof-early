@@ -12,13 +12,7 @@ ref: Reed & Simon Vol. I, Ch. V
 url: https://en.wikipedia.org/wiki/Distribution_(mathematics)
 links:
   - Tempered distribution (Wikipedia) | https://en.wikipedia.org/wiki/Distribution_(mathematics)#Tempered_distributions_and_Fourier_transform | wiki
--/
-
-import PhysProof.Analysis.Distribution.SchwartzSpace
-import Mathlib.Topology.Algebra.Module.Basic
-import Mathlib.Analysis.Normed.Module.Dual
-
-/-!
+---
 # Tempered Distributions
 
 A tempered distribution is a continuous linear functional on the Schwartz
@@ -48,6 +42,10 @@ spectral condition (positive energy).
 * Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. V
 * Rudin, *Functional Analysis*, Ch. 6-7
 -/
+
+import PhysProof.Analysis.Distribution.SchwartzSpace
+import Mathlib.Topology.Algebra.Module.Basic
+import Mathlib.Analysis.Normed.Module.Dual
 
 noncomputable section
 

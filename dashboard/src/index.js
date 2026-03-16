@@ -1796,31 +1796,39 @@ function renderDetail() {
   html += '</div>';
 
 
-  // Description box with source
-  if (nref) {
+  // Unified body (from merged @dashboard block)
+  if (nref && nref.body) {
+    html += '<div class="detail-section" style="margin-bottom:12px">';
+    html += '<div style="font-size:11px;line-height:1.6">'+renderMd(nref.body)+'</div>';
+    html += '</div>';
+    // Compact source reference
+    if (nref.ref && nref.url) {
+      html += '<div style="font-size:9px;margin-bottom:8px"><span style="color:#777">Source: </span>';
+      html += '<a href="'+nref.url+'" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:none">'+esc(nref.ref)+'</a></div>';
+    }
+  } else if (nref) {
+    // Fallback for nodes without body: show desc + relevance + diffRationale
     html += '<div style="margin-bottom:12px;padding:8px;border-radius:4px;background:#1a1a1a;border:1px solid #2a2a2a">';
     html += '<div style="font-size:10px;color:#ccc;line-height:1.5;margin-bottom:4px">'+esc(nref.desc)+'</div>';
-    html += '<div style="font-size:9px"><span style="color:#777">Source: </span>';
-    html += '<a href="'+nref.url+'" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:none">'+esc(nref.ref)+'</a></div>';
+    if (nref.ref && nref.url) {
+      html += '<div style="font-size:9px"><span style="color:#777">Source: </span>';
+      html += '<a href="'+nref.url+'" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:none">'+esc(nref.ref)+'</a></div>';
+    }
     html += '</div>';
-  }
-
-  // Relevance section
-  if (nref && nref.relevance) {
-    html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" style="color:var(--amber)">Why this matters</div>';
-    html += '<div class="detail-section-body">'+esc(nref.relevance)+'</div>';
-    html += '</div>';
-  }
-
-  // Difficulty rationale section
-  if (nref && nref.diffRationale) {
-    var diffColors = { millennium:"#993556", "very-hard":"#E24B4A", hard:"#BA7517", medium:"#5b9bd5", easy:"#1D9E75" };
-    var dc = diffColors[n.difficulty] || "#999";
-    html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" style="color:'+dc+'">Why '+esc(n.difficulty)+'</div>';
-    html += '<div class="detail-section-body">'+esc(nref.diffRationale)+'</div>';
-    html += '</div>';
+    if (nref.relevance) {
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title" style="color:var(--amber)">Why this matters</div>';
+      html += '<div class="detail-section-body">'+esc(nref.relevance)+'</div>';
+      html += '</div>';
+    }
+    if (nref.diffRationale) {
+      var diffColors = { millennium:"#993556", "very-hard":"#E24B4A", hard:"#BA7517", medium:"#5b9bd5", easy:"#1D9E75" };
+      var dc = diffColors[n.difficulty] || "#999";
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title" style="color:'+dc+'">Why '+esc(n.difficulty)+'</div>';
+      html += '<div class="detail-section-body">'+esc(nref.diffRationale)+'</div>';
+      html += '</div>';
+    }
   }
 
   // Dependencies

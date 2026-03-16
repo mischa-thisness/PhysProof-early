@@ -10,14 +10,11 @@ relevance: Simplest model producing band structure -- bounded operator on C^N wi
 diffRationale: 6 sorrys (sshModel, matrix_isHermitian, toCLM, toUnboundedOperator, isSelfAdjoint, spectrum_eq_eigenvalues). Key bridge from finite-dim to spectral framework.
 ref: Ashcroft & Mermin, Solid State Physics, Ch. 10
 url: https://en.wikipedia.org/wiki/Tight_binding
--/
-
-import PhysProof.Physics.CondensedMatter.CrystalLattice
-import PhysProof.Analysis.UnboundedOperator.Spectrum
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.LinearAlgebra.Matrix.Hermitian
-
-/-!
+links:
+  - Matrix.IsHermitian | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Hermitian.html | mathlib
+  - Su-Schrieffer-Heeger model (Wikipedia) | https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeger_model | wiki
+  - Hubbard model (Wikipedia) | https://en.wikipedia.org/wiki/Hubbard_model | wiki
+---
 # Tight-Binding Hamiltonian
 
 This file defines the tight-binding Hamiltonian on a crystal lattice --
@@ -55,6 +52,11 @@ handles it directly.
 * Ashcroft & Mermin, *Solid State Physics*, Ch. 10
 * Kittel, *Introduction to Solid State Physics*, Ch. 9
 -/
+
+import PhysProof.Physics.CondensedMatter.CrystalLattice
+import PhysProof.Analysis.UnboundedOperator.Spectrum
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.LinearAlgebra.Matrix.Hermitian
 
 set_option autoImplicit false
 

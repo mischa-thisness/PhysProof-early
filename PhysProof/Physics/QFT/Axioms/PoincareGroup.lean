@@ -11,16 +11,7 @@ diffRationale: PhysLean has the Lorentz group but NOT the Poincare group or its 
 ref: Weinberg, The Quantum Theory of Fields, Vol. I
 url: https://en.wikipedia.org/wiki/Poincar%C3%A9_group
 links:
-  - Poincare group (Wikipedia) | https://en.wikipedia.org/wiki/Poincar%C3%A9_group | wiki
--/
-
-import PhysProof.Foundations.Convention
-import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Analysis.InnerProductSpace.Basic
-
-/-!
+---
 # The Poincare Group
 
 The Poincare group is the symmetry group of Minkowski spacetime:
@@ -44,6 +35,12 @@ unitary representations needed for the Wightman axioms.
 * Weinberg, *The Quantum Theory of Fields*, Vol. I, Ch. 2
 * Varadarajan, *Geometry of Quantum Theory*, Ch. IX
 -/
+
+import PhysProof.Foundations.Convention
+import Mathlib.GroupTheory.SemidirectProduct
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import Mathlib.Analysis.InnerProductSpace.Basic
 
 noncomputable section
 

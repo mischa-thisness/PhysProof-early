@@ -10,13 +10,11 @@ relevance: Band structure is the k-space decomposition that reveals spectral gap
 diffRationale: 2 sorrys (BandStructure energy ordering is axiomatized, hasIndirectBandGap needs sup/inf). Clean mathematical definitions.
 ref: Ashcroft & Mermin, Solid State Physics, Ch. 8
 url: https://en.wikipedia.org/wiki/Bloch%27s_theorem
--/
-
-import PhysProof.Physics.CondensedMatter.CrystalLattice
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-
-/-!
+links:
+  - InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+  - Brillouin zone (Wikipedia) | https://en.wikipedia.org/wiki/Brillouin_zone | wiki
+  - Electronic band structure (Wikipedia) | https://en.wikipedia.org/wiki/Electronic_band_structure | wiki
+---
 # Bloch's Theorem and Band Structure
 
 This file formalizes Bloch's theorem and the band structure of
@@ -46,6 +44,10 @@ Brillouin zone. This is the indirect band gap.
 * Ashcroft & Mermin, *Solid State Physics*, Ch. 8
 * Kittel, *Introduction to Solid State Physics*, Ch. 7
 -/
+
+import PhysProof.Physics.CondensedMatter.CrystalLattice
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 set_option autoImplicit false
 

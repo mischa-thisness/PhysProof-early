@@ -11,13 +11,7 @@ diffRationale: Requires calculus of variations on function spaces, which Mathlib
 ref: Arnold, Mathematical Methods of Classical Mechanics, Ch. 1-3
 url: https://en.wikipedia.org/wiki/Lagrangian_mechanics
 links:
-  - Lagrangian mechanics (Wikipedia) | https://en.wikipedia.org/wiki/Lagrangian_mechanics | wiki
--/
-
-import Mathlib
-import PhysProof.Foundations.Units
-
-/-!
+---
 # Lagrangian Mechanics
 
 This file formalises the foundational structures of Lagrangian mechanics:
@@ -42,6 +36,9 @@ mathematical content.
 - Arnold, *Mathematical Methods of Classical Mechanics*, Ch. 3-4
 - Marsden & Ratiu, *Introduction to Mechanics and Symmetry*
 -/
+
+import Mathlib
+import PhysProof.Foundations.Units
 
 namespace PhysProof
 

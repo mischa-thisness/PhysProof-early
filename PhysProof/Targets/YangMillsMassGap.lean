@@ -12,18 +12,8 @@ diffRationale: Millennium. This is an unsolved problem in mathematics. No one kn
 ref: Jaffe & Witten, Clay Millennium Problem Statement
 url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
 links:
-  - Clay: Yang-Mills and Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | wiki
   - Jaffe & Witten problem statement | https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf | paper
--/
-
-import Mathlib
-import PhysProof.Physics.QFT.Axioms.WightmanAxioms
-import PhysProof.Physics.Classical.YangMillsClassical
-import PhysProof.Algebra.LieGroup.CompactSimple
-import PhysProof.Physics.QFT.FreeField.ScalarField
-import PhysProof.Targets.ItFromBitBridge
-
-/-!
+---
 # Yang-Mills Existence and Mass Gap
 
 This file states the Clay Millennium Prize Problem:
@@ -65,6 +55,13 @@ Every subsidiary definition should eventually be filled in.
   (closest to a proof for the mass gap)
 - Magnen, Rivasseau & Sénéor (1993), *Construction of YM₄*
 -/
+
+import Mathlib
+import PhysProof.Physics.QFT.Axioms.WightmanAxioms
+import PhysProof.Physics.Classical.YangMillsClassical
+import PhysProof.Algebra.LieGroup.CompactSimple
+import PhysProof.Physics.QFT.FreeField.ScalarField
+import PhysProof.Targets.ItFromBitBridge
 
 namespace PhysProof
 

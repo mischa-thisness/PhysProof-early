@@ -10,11 +10,11 @@ relevance: Bridges the gap between executable computation and formal semantics. 
 diffRationale: Medium. The interpreter mirrors BFStep constructors. Soundness is a case split on instruction type.
 ref: Standard interpreter correctness technique
 url: https://en.wikipedia.org/wiki/Brainfuck
--/
-
-import PhysProof.Foundations.ItFromBit.Brainfuck
-
-/-!
+links:
+  - Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
+  - Operational semantics (Wikipedia) | https://en.wikipedia.org/wiki/Operational_semantics | wiki
+  - Bisimulation (Wikipedia) | https://en.wikipedia.org/wiki/Bisimulation | wiki
+---
 # Brainfuck: Fuel-Bounded Interpreter
 
 This file defines a computable, fuel-bounded interpreter for Brainfuck and
@@ -41,6 +41,8 @@ Proving faithfulness ensures that our computational notion of "running a
 program" exactly matches the formal semantics — a prerequisite for any
 metatheoretic reasoning about Brainfuck computations.
 -/
+
+import PhysProof.Foundations.ItFromBit.Brainfuck
 
 set_option autoImplicit false
 

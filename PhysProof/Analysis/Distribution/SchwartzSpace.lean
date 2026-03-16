@@ -12,13 +12,7 @@ ref: Rudin, Functional Analysis Ch. 7
 url: https://en.wikipedia.org/wiki/Schwartz_space
 links:
   - Mathlib: SchwartzSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace.html | mathlib
--/
-
-import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
-
-/-!
+---
 # Schwartz Space Utilities for Physics
 
 This file provides convenience definitions around Mathlib's `SchwartzMap`
@@ -37,6 +31,10 @@ relevant 4-dimensional case used in the Wightman axioms.
 * Rudin, *Functional Analysis*, Ch. 7
 * Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. V
 -/
+
+import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
 
 noncomputable section
 

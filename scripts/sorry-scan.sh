@@ -26,12 +26,22 @@ db_file = sys.argv[2]
 DASHBOARD_RE = re.compile(r'/- @dashboard\s*\n(.*?)-/', re.DOTALL)
 
 def parse_dashboard_block(block_text, filepath):
-    """Parse a /- @dashboard ... -/ block into a node dict."""
+    """Parse a /- @dashboard ... -/ block into a node dict.
+
+    Format: metadata key:value pairs, optionally followed by a --- separator
+    and a markdown body (the unified module documentation).
+    """
     node = {'file': filepath}
     links = []
     in_links = False
 
-    for line in block_text.strip().split('\n'):
+    # Split on --- separator: metadata above, body below
+    parts = re.split(r'\n---\s*\n', block_text, maxsplit=1)
+    metadata_text = parts[0]
+    if len(parts) > 1:
+        node['body'] = parts[1].strip()
+
+    for line in metadata_text.strip().split('\n'):
         line = line.rstrip()
 
         # Links section: lines starting with "  - "

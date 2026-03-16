@@ -11,16 +11,8 @@ diffRationale: Mathlib has no projection-valued measure infrastructure. Requires
 ref: Reed & Simon Vol. I, Ch. VII
 url: https://en.wikipedia.org/wiki/Projection-valued_measure
 links:
-  - Projection-valued measure (Wikipedia) | https://en.wikipedia.org/wiki/Projection-valued_measure | wiki
   - Spectral theorem (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theorem | wiki
--/
-
-import PhysProof.Analysis.UnboundedOperator.Spectrum
-import Mathlib.MeasureTheory.Measure.MeasureSpace
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Topology.Algebra.Module.Basic
-
-/-!
+---
 # Projection-Valued Measures and Spectral Measures
 
 This file defines projection-valued measures (PVMs) on a Hilbert space
@@ -51,6 +43,11 @@ operator) H gives the probability distribution of measurement outcomes:
 * Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VII-VIII
 * Rudin, *Functional Analysis*, Ch. 12-13
 -/
+
+import PhysProof.Analysis.UnboundedOperator.Spectrum
+import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Topology.Algebra.Module.Basic
 
 noncomputable section
 

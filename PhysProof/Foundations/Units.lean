@@ -14,12 +14,7 @@ links:
   - Formalizing Dimensional Analysis in Lean (arXiv:2509.13142) | https://arxiv.org/abs/2509.13142 | paper
   - lean-units: Compile-time dimensional analysis for Lean 4 | https://reservoir.lean-lang.org/@ecyrbe/lean-units | lean
   - PhysLean: Digitalizing Physics in Lean 4 | https://physlean.com/ | lean
-  - Buckingham pi theorem (Wikipedia) | https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem | wiki
--/
-
-import Mathlib
-
-/-!
+---
 # Dimensional Analysis Type System
 
 This file formalises a simple dimensional analysis type system for physics.
@@ -39,6 +34,8 @@ Dimensions are represented as integer exponents of the seven SI base dimensions:
 All instances are `sorry`-bodied stubs.  The type signatures are the
 scientific contribution; filling in the proofs is mechanical.
 -/
+
+import Mathlib
 
 namespace PhysProof
 

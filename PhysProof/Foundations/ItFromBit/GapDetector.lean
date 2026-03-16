@@ -10,12 +10,11 @@ relevance: The "bit" in "It from Bit": a BF program that computes whether a fini
 diffRationale: Hard. Designing a correct BF program for gap detection requires creative algorithm design within severe constraints.
 ref: Wheeler (1990); Clay Mathematics Institute, Yang-Mills problem
 url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
--/
-
-import PhysProof.Foundations.ItFromBit.Brainfuck
-import PhysProof.Foundations.ItFromBit.Interpreter
-
-/-!
+links:
+  - Brainfuck (Wikipedia) | https://en.wikipedia.org/wiki/Brainfuck | wiki
+  - Spectral gap (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_gap | wiki
+  - Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
+---
 # GapDetector: BF Programs for Spectral Gap Detection
 
 This file defines BF programs that detect spectral gaps in finite spectra,
@@ -51,6 +50,9 @@ We provide two encodings:
 * Wheeler, J. A. (1990), "Information, Physics, Quantum"
 * Müller, U. (1993), Brainfuck language specification
 -/
+
+import PhysProof.Foundations.ItFromBit.Brainfuck
+import PhysProof.Foundations.ItFromBit.Interpreter
 
 set_option autoImplicit false
 

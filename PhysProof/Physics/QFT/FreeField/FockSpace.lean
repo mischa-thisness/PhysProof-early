@@ -11,13 +11,8 @@ diffRationale: Symmetric/antisymmetric tensor products of Hilbert spaces, direct
 ref: Reed & Simon Vol. II, Ch. X.7
 url: https://en.wikipedia.org/wiki/Fock_space
 links:
-  - Fock space (Wikipedia) | https://en.wikipedia.org/wiki/Fock_space | wiki
   - Mathlib: DirectSum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/DirectSum/Basic.html | mathlib
--/
-
-import Mathlib
-
-/-!
+---
 # Fock Space
 
 The bosonic and fermionic Fock spaces are the Hilbert spaces of QFT,
@@ -53,6 +48,8 @@ in Mathlib. We use a sorry'd opaque type as placeholder.
 - Folland, *Quantum Field Theory*, Ch. 4
 - Deckert et al., constructive approaches
 -/
+
+import Mathlib
 
 namespace PhysProof
 

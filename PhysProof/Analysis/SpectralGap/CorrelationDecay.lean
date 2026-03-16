@@ -12,12 +12,7 @@ ref: Nachtergaele & Sims, Commun. Math. Phys. 265 (2006)
 url: https://en.wikipedia.org/wiki/Spectral_gap
 links:
   - PhysProof/Analysis/SpectralGap/CorrelationDecay.lean | # | lean
--/
-
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-
-/-!
+---
 # Spectral Gap and Correlation Decay
 
 This file proves the fundamental equivalence between spectral gaps
@@ -61,6 +56,9 @@ infrastructure.
 * Nachtergaele & Sims, *Lieb-Robinson bounds and the exponential
   clustering theorem*, Commun. Math. Phys. 265 (2006)
 -/
+
+import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 set_option autoImplicit false
 

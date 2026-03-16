@@ -11,17 +11,7 @@ diffRationale: Hard. Requires Euclidean functional integrals, reflection positiv
 ref: Glimm & Jaffe: Quantum Physics, Ch. 6-8
 url: https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms
 links:
-  - Osterwalder-Schrader axioms (Wikipedia) | https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms | wiki
--/
-
-import Mathlib
-import PhysProof.Physics.QFT.Axioms.WightmanAxioms
-import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
-import PhysProof.Physics.QFT.Axioms.Reconstruction
-import PhysProof.Physics.Classical.YangMillsClassical
-import PhysProof.Targets.YangMillsMassGap
-
-/-!
+---
 # Yang-Mills Mass Gap: Euclidean (OS) Strategy
 
 The Osterwalder-Schrader (Euclidean) strategy for the Yang-Mills mass gap:
@@ -58,6 +48,13 @@ for the OS strategy.
 - Magnen, Rivasseau & Seneor (1993), *Construction of YM_4 with an infrared cutoff*
 - Balaban (1984-1989), ultraviolet stability
 -/
+
+import Mathlib
+import PhysProof.Physics.QFT.Axioms.WightmanAxioms
+import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
+import PhysProof.Physics.QFT.Axioms.Reconstruction
+import PhysProof.Physics.Classical.YangMillsClassical
+import PhysProof.Targets.YangMillsMassGap
 
 namespace PhysProof
 

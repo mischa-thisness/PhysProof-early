@@ -13,16 +13,8 @@ url: https://en.wikipedia.org/wiki/Spectrum_(functional_analysis)
 links:
   - Mathlib: Spectrum.Basic (resolventSet, spectrum) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Spectrum/Basic.html | mathlib
   - Mathlib: InnerProductSpace.Spectrum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html | mathlib
-  - Spectrum (functional analysis) — Wikipedia | https://en.wikipedia.org/wiki/Spectrum_(functional_analysis) | wiki
   - Mathlib: InnerProductSpace.Rayleigh | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Rayleigh.html | mathlib
--/
-
-import PhysProof.Analysis.UnboundedOperator.Adjoint
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
-import Mathlib.Topology.Algebra.Module.Basic
-
-/-!
+---
 # Spectrum and Resolvent for Unbounded Operators
 
 This file defines the resolvent set, resolvent operator, and spectrum
@@ -50,6 +42,11 @@ into point, continuous, and residual spectrum.
 * Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VIII
 * Kato, *Perturbation Theory for Linear Operators*, Ch. V
 -/
+
+import PhysProof.Analysis.UnboundedOperator.Adjoint
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+import Mathlib.Topology.Algebra.Module.Basic
 
 noncomputable section
 

@@ -13,16 +13,7 @@ ref: Reed & Simon Vol. I, Ch. VII
 url: https://en.wikipedia.org/wiki/Projection-valued_measure
 links:
   - Mathlib PR #36520: Compact self-adjoint spectral theorem | https://github.com/leanprover-community/mathlib4/pull/36520 | mathlib
-  - Projection-valued measure (Wikipedia) | https://en.wikipedia.org/wiki/Projection-valued_measure | wiki
--/
-
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
-import Mathlib.MeasureTheory.Measure.MeasureSpace
-
-/-!
+---
 # PVM Bridge: Connecting CFC to Projection-Valued Measures
 
 This file bridges the gap between Mathlib's Continuous Functional Calculus
@@ -47,6 +38,12 @@ file's bounded spectral theorem to B, then lift back to T.
 * Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VII
 * Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 4-5
 -/
+
+import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
+import Mathlib.MeasureTheory.Measure.MeasureSpace
 
 noncomputable section
 

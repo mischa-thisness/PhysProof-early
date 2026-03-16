@@ -10,11 +10,11 @@ relevance: The correctness theorems are the formal bridge between "the BF progra
 diffRationale: Medium. Requires symbolic tracing of BF execution.
 ref: Standard program verification technique
 url: https://en.wikipedia.org/wiki/Formal_verification
--/
-
-import PhysProof.Foundations.ItFromBit.GapDetector
-
-/-!
+links:
+  - Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
+  - Hoare logic (Wikipedia) | https://en.wikipedia.org/wiki/Hoare_logic | wiki
+  - Program correctness (Wikipedia) | https://en.wikipedia.org/wiki/Correctness_(computer_science) | wiki
+---
 # GapCorrectness: BF Programs Compute `hasGap`
 
 This file proves that the Brainfuck gap detector programs defined in
@@ -47,6 +47,8 @@ output 1?).
 * Wheeler, J. A. (1990), "Information, Physics, Quantum"
 * Müller, U. (1993), Brainfuck language specification
 -/
+
+import PhysProof.Foundations.ItFromBit.GapDetector
 
 set_option autoImplicit false
 

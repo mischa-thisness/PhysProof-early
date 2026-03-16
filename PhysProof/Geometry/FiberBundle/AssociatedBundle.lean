@@ -11,14 +11,7 @@ diffRationale: Once principal bundles exist, associated bundles are a quotient c
 ref: Kobayashi & Nomizu, Vol. I, Ch. I
 url: https://en.wikipedia.org/wiki/Associated_bundle
 links:
-  - Associated bundle (Wikipedia) | https://en.wikipedia.org/wiki/Associated_bundle | wiki
--/
-
-import Mathlib
-import PhysProof.Geometry.FiberBundle.PrincipalBundle
-import PhysProof.Geometry.FiberBundle.Connection
-
-/-!
+---
 # Associated Vector Bundles
 
 Given a principal G-bundle P -> M and a representation rho : G -> GL(V) of G on
@@ -45,6 +38,10 @@ The matter fields in gauge theory are sections of associated bundles:
 * Lawson-Michelsohn, *Spin Geometry*, Chapter I
 * Nakahara, Chapter 9
 -/
+
+import Mathlib
+import PhysProof.Geometry.FiberBundle.PrincipalBundle
+import PhysProof.Geometry.FiberBundle.Connection
 
 noncomputable section
 

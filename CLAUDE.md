@@ -738,20 +738,20 @@ Build completed successfully (8181 jobs).
 4. Consider creating stub files for high-priority planned nodes (PVMBridge, PoincareGroup) to move them from FALLBACK_NODES into source
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-15T17:10:08-06:00 -->
+<!-- Last updated: 2026-03-15T18:26:26-06:00 -->
 
 ## Current Project State
 
 ### Build
-warning: PhysProof/Targets/MassGapFromOS.lean:164:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:164:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:164:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:175:8: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:161:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:161:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:161:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:172:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
 - Open: 192
-- Done: 55
+- Done: 61
 - Ready: 192
 - Blocked: 0
 - Stuck: 0
@@ -770,7 +770,9 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       23 sessions
+       24 sessions
 
 ### Next Priority
-(check latest journal)
+1. Fix antiFundamentalRepSU.map_mul' (conjTranspose order + WithLp coercion) — 1 sorry from session 024
+2. Continue critical path: SpectralMeasure.lean integralBounded (PVM bridge bottleneck)
+3. Re-run `/analyze sorry.db` comparison that was interrupted

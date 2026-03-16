@@ -13,16 +13,9 @@ url: https://en.wikipedia.org/wiki/Unbounded_operator
 links:
   - Mathlib: InnerProductSpace.LinearPMap | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html | mathlib
   - Mathlib: LinearPMap (partial linear maps) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/LinearPMap.html | mathlib
-  - Unbounded operator (Wikipedia) | https://en.wikipedia.org/wiki/Unbounded_operator | wiki
   - Tao: Spectral theorem for unbounded symmetric operators | https://terrytao.wordpress.com/2011/12/20/the-spectral-theorem-and-its-converses-for-unbounded-symmetric-operators/ | wiki
   - Spectral Theory Lecture Notes (Schnaubelt, KIT) | https://iana.math.kit.edu/downloads/iana3/schnaubelt/Skripten/st-skript.pdf | paper
--/
-
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Topology.Algebra.Module.Basic
-
-/-!
+---
 # Unbounded Linear Operators on Hilbert Spaces
 
 This file defines unbounded linear operators on Hilbert spaces and their
@@ -48,6 +41,10 @@ subspace (their domain).
 
 * Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Chapter VIII
 -/
+
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Topology.Algebra.Module.Basic
 
 noncomputable section
 

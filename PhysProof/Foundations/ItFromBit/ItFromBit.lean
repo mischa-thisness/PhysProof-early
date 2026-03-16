@@ -12,13 +12,8 @@ diffRationale: Medium. The hasGap_iff proof requires careful handling of the Del
 ref: Wheeler (1990), "Information, Physics, Quantum: The Search for Links"
 url: https://philpapers.org/rec/WHEIFB
 links:
-  - Wheeler: It from Bit (1990) | https://philpapers.org/rec/WHEIFB | paper
   - Clay: Yang-Mills Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | wiki
--/
-
-import PhysProof.Foundations.ItFromBit.GapCorrectness
-
-/-!
+---
 # It from Bit: The Capstone Meta-theorem
 
 > "Every *it* — every particle, every field of force, even the spacetime
@@ -68,6 +63,8 @@ just a very elaborate bit-shuffling machine.
 * Cubitt, T., Perez-Garcia, D., Wolf, M. (2015), "Undecidability of the
   spectral gap" (Nature, 528, 207–211) — for the undecidable case
 -/
+
+import PhysProof.Foundations.ItFromBit.GapCorrectness
 
 set_option autoImplicit false
 

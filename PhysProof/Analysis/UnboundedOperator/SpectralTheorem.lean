@@ -12,13 +12,8 @@ diffRationale: The spectral theorem for unbounded self-adjoint operators is a ~1
 ref: Reed & Simon Vol. I, Thm VIII.4
 url: https://en.wikipedia.org/wiki/Spectral_theorem
 links:
-  - Spectral theorem (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theorem | wiki
   - Mathlib: ContinuousFunctionalCalculus | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/ContinuousFunction/FunctionalCalculus.html | mathlib
--/
-
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
-
-/-!
+---
 # The Spectral Theorem for Unbounded Self-Adjoint Operators
 
 This file states the spectral theorem for unbounded self-adjoint operators
@@ -45,6 +40,8 @@ the spectral measure back to T via the inverse of the bounded transform.
 * Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Theorem VIII.4
 * Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 5
 -/
+
+import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 
 noncomputable section
 

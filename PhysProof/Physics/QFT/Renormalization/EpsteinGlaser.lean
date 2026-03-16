@@ -11,13 +11,7 @@ diffRationale: Core construction requires extending distributions defined away f
 ref: Epstein & Glaser (1973)
 url: https://en.wikipedia.org/wiki/Causal_perturbation_theory
 links:
-  - Causal perturbation theory (Wikipedia) | https://en.wikipedia.org/wiki/Causal_perturbation_theory | wiki
--/
-
-import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
-import Mathlib.Topology.Algebra.Module.Basic
-
-/-!
+---
 # Epstein-Glaser Renormalization
 
 Causal perturbation theory (Epstein-Glaser) provides a mathematically
@@ -41,6 +35,9 @@ distributions from the complement of diagonals to all of spacetime.
 * Epstein & Glaser, Ann. Inst. Henri Poincaré A 19 (1973)
 * Scharf, *Finite Quantum Electrodynamics*
 -/
+
+import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
+import Mathlib.Topology.Algebra.Module.Basic
 
 noncomputable section
 
