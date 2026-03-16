@@ -1,10 +1,10 @@
 {
-  "generated": "2026-03-16T10:02:44.016533",
+  "generated": "2026-03-16T10:34:32.076320",
   "stats": {
-    "total": 186,
-    "total_sorry_tokens": 260,
-    "done": 71,
-    "ready": 186,
+    "total": 178,
+    "total_sorry_tokens": 251,
+    "done": 79,
+    "ready": 178,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -16,10 +16,10 @@
         "done_tokens": 1
       },
       "1": {
-        "open": 40,
-        "done": 18,
-        "open_tokens": 46,
-        "done_tokens": 37
+        "open": 34,
+        "done": 24,
+        "open_tokens": 40,
+        "done_tokens": 43
       },
       "2": {
         "open": 52,
@@ -34,10 +34,10 @@
         "done_tokens": 31
       },
       "4": {
-        "open": 31,
-        "done": 0,
-        "open_tokens": 40,
-        "done_tokens": 0
+        "open": 29,
+        "done": 2,
+        "open_tokens": 37,
+        "done_tokens": 2
       },
       "5": {
         "open": 5,
@@ -2674,7 +2674,7 @@
       "name": "def hasIndirectBandGap",
       "kind": "def",
       "decl_name": "hasIndirectBandGap",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "A direct band gap at crystal momentum k between bands n and n+1.",
@@ -2684,7 +2684,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T10:34:32.075296",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -2694,7 +2694,7 @@
       "name": "def BravaisLattice.position",
       "kind": "def",
       "decl_name": "BravaisLattice.position",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "The lattice basis vectors a\u2081, ..., a_d",
@@ -2704,20 +2704,20 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T10:34:32.075305",
       "last_attempt_notes": "",
       "tags": []
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
-      "line": 108,
+      "line": 104,
       "name": "def BravaisLattice.reciprocalBasis",
       "kind": "def",
       "decl_name": "BravaisLattice.reciprocalBasis",
       "status": "open",
       "difficulty": "medium",
       "sorry_count": 1,
-      "description": "The reciprocal lattice, defined by b_i \u00b7 a_j = 2\u03c0 \u03b4_{ij}.",
+      "description": "The position of a lattice site in \u211d^d.",
       "strategy": "b_i = 2\u03c0 (A^{-T})_i where A is the matrix of basis vectors",
       "reference": "[Asb\u00f3th et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)",
       "estimated_lines": 0,
@@ -2730,7 +2730,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
-      "line": 118,
+      "line": 114,
       "name": "def BrillouinZone",
       "kind": "def",
       "decl_name": "BrillouinZone",
@@ -2754,7 +2754,7 @@
       "name": "def sshModel",
       "kind": "def",
       "decl_name": "sshModel",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "The SSH (Su-Schrieffer-Heeger) model: a 1D chain with alternating hopping amplitudes t1, t2. This is the simplest model with a topological band gap.  The chain has 2N sites with hopping pattern: --t1-",
@@ -2764,7 +2764,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T10:34:32.075314",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -2774,7 +2774,7 @@
       "name": "theorem TightBindingHamiltonian.matrix_isHermitian",
       "kind": "theorem",
       "decl_name": "TightBindingHamiltonian.matrix_isHermitian",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "The tight-binding Hamiltonian as a Hermitian matrix on C^N.",
@@ -2784,7 +2784,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T10:34:32.075319",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -2794,7 +2794,7 @@
       "name": "def TightBindingHamiltonian.toCLM",
       "kind": "def",
       "decl_name": "TightBindingHamiltonian.toCLM",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
       "sorry_count": 1,
       "description": "The tight-binding Hamiltonian as a continuous linear map on C^N. Since the space is finite-dimensional, this is automatically bounded.",
@@ -2804,7 +2804,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T10:34:32.075324",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -2814,7 +2814,7 @@
       "name": "def TightBindingHamiltonian.toUnboundedOperator",
       "kind": "def",
       "decl_name": "TightBindingHamiltonian.toUnboundedOperator",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
       "sorry_count": 1,
       "description": "The tight-binding Hamiltonian as an UnboundedOperator with domain = top.  This is the key bridge: a bounded operator on a finite-dimensional space is trivially an unbounded operator with full domain. ",
@@ -2824,13 +2824,13 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T10:34:32.075329",
       "last_attempt_notes": "",
       "tags": []
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 164,
+      "line": 166,
       "name": "theorem TightBindingHamiltonian.isSelfAdjoint",
       "kind": "theorem",
       "decl_name": "TightBindingHamiltonian.isSelfAdjoint",
@@ -2850,7 +2850,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 177,
+      "line": 179,
       "name": "theorem TightBindingHamiltonian.spectrum_eq_eigenvalues",
       "kind": "theorem",
       "decl_name": "TightBindingHamiltonian.spectrum_eq_eigenvalues",
@@ -3434,7 +3434,7 @@
       "name": "def plaquetteVariable",
       "kind": "def",
       "decl_name": "plaquetteVariable",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "A plaquette: the elementary square face bounded by 4 links in the \u03bc-\u03bd plane at site x.",
@@ -3444,7 +3444,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T10:34:32.075419",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -3476,7 +3476,7 @@
       "decl_name": "wilsonAction_gauge_invariant",
       "status": "open",
       "difficulty": "easy",
-      "sorry_count": 2,
+      "sorry_count": 1,
       "description": "A gauge transformation on the lattice: assignment of group elements to lattice sites. Under a gauge transformation g, the link variable transforms as U_{x,\u03bc} \u21a6 g(x) U_{x,\u03bc} g(x+\u03bc\u0302)\u207b\u00b9.",
       "strategy": "Plaquette variable U_p transforms as g(x) U_p g(x)\u207b\u00b9,",
       "reference": "[Creutz, Quarks Gluons and Lattices, Ch. 6](https://doi.org/10.1017/CBO9780511564048)",
@@ -3494,7 +3494,7 @@
       "name": "def wilsonLoop",
       "kind": "def",
       "decl_name": "wilsonLoop",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "The Wilson loop: trace of the path-ordered product of link variables around a closed loop C on the lattice.  W(C) = Tr(\u220f_{\u2113 \u2208 C} U_\u2113)  The area law \u27e8W(C)\u27e9 ~ exp(-\u03c3\u00b7Area(C)) signals confinement.",
@@ -3504,13 +3504,13 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T10:34:32.075428",
       "last_attempt_notes": "",
       "tags": []
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 211,
+      "line": 206,
       "name": "def LatticeMassGap",
       "kind": "def",
       "decl_name": "LatticeMassGap",
@@ -7821,8 +7821,8 @@
           "type": "edu"
         }
       ],
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
@@ -7884,7 +7884,7 @@
         }
       ],
       "status": "ready",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
@@ -7947,7 +7947,7 @@
         }
       ],
       "status": "blocked",
-      "sorry_count": 6
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
@@ -8476,7 +8476,7 @@
         }
       ],
       "status": "ready",
-      "sorry_count": 7
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
@@ -8523,7 +8523,7 @@
         }
       ],
       "status": "blocked",
-      "sorry_count": 7
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
@@ -8587,7 +8587,7 @@
         }
       ],
       "status": "blocked",
-      "sorry_count": 7
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",

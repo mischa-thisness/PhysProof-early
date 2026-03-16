@@ -700,38 +700,39 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T04:30:00-06:00 -->
+<!-- Last updated: 2026-03-16T10:34:34-06:00 -->
 
 ## Current Project State
 
 ### Build
+warning: PhysProof/Targets/MassGapFromOS.lean:208:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:208:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:208:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:219:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 186
-- Done: 71
-- Ready: 186
+- Open: 178
+- Done: 79
+- Ready: 178
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-- `hasClassicalLimit` definition filled (WightmanAxioms.lean) — session 027
-- W7 `locality` axiom filled (WightmanAxioms.lean) — session 027
-- PVMBridge import inversion fixed — session 027
-- `antiFundamentalRepSU.map_mul'` + `map_one'` (Representations.lean) — session 026
-- `UnboundedOperator.IsGroundState` defined (CorrelationDecay.lean) — session 026
-- `spectral_gap_dichotomy` (CorrelationDecay.lean) — session 026
-- `euclideanTimeReflection_involutive` (ReflectionPositivity.lean) — session 026
-- 10 sorrys in PoincareGroup.lean — session 024
 - 9 sorrys in MatrixLieGroup.lean — session 013
 - `spectrum_eq_union` — session 012
 - `resolvent_identity` — session 012
+- `spectrum_real (Spectrum.lean)` — session 009
+- `residualSpectrum_empty_of_isSelfAdjoint (Spectrum.lean)` — session 009
+- `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
+- `IsSymmetric.shiftByScalar_injective (Spectrum.lean)` — session 006
+- `IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero (Spectrum.lean)` — session 006
+- `IsSelfAdjoint.isClosable (Adjoint.lean)` — session 005
+- `IsSymmetric.inner_apply_self_conj (Spectrum.lean)` — session 005
+- `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
        27 sessions
 
 ### Next Priority
-1. PVMBridge.lean `boundedTransform` — use Mathlib's `CFC.rpow` for (I+T^2)^{-1/2} (critical path bottleneck)
-2. Batch easy sorrys: TightBinding.lean (4 trivial/easy), LatticeGaugeTheory.lean (3 easy)
-3. Unify dual `hasMassGap` definitions (eigenvalue-based -> spectral/PVM-based)
-4. Consider migrating `fieldOps` to unbounded operators using existing `OperatorValuedDistribution`
+
