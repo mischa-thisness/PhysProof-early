@@ -3,8 +3,8 @@ id: pvm_bridge
 label: PVM Bridge
 phase: 1
 difficulty: very-hard
-blocks: spectral_measure
-blockedBy: spectrum
+blocks: spectral_thm
+blockedBy: spectral_measure
 milestone: true
 desc: Bridge between Mathlib CFC and projection-valued measures for the unbounded spectral theorem
 relevance: Mathlib has CFC for C*-algebras but NOT projection-valued measures. This builds PVMs directly and shows CFC-compatible bounded operators admit a PVM, creating the base case for the unbounded spectral theorem via bounded transform.

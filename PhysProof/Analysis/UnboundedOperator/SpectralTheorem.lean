@@ -42,6 +42,7 @@ the spectral measure back to T via the inverse of the bounded transform.
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import PhysProof.Analysis.SpectralTheory.PVMBridge
 
 noncomputable section
 

@@ -3,15 +3,23 @@ id: spectral_measure
 label: Spectral Measures
 phase: 1
 difficulty: very-hard
-blocks: spectral_thm
-blockedBy: pvm_bridge
+blocks: pvm_bridge
+blockedBy: spectrum
 desc: Projection-valued measures for self-adjoint operators; the mathematical foundation for quantum measurement
 relevance: The spectral measure E of the Hamiltonian H defines quantum measurement: E(S) projects onto states with energy in S. The mass gap condition E((0,Δ)) = 0 is stated directly in terms of spectral measures. Without PVMs, the mass gap has no precise definition.
-diffRationale: Mathlib has no projection-valued measure infrastructure. Requires: σ-additive multiplicative orthogonal-projection-valued set functions, integration with respect to PVMs, and the link to unbounded operators via ⟨Tx,y⟩ = ∫λ d⟨E(λ)x,y⟩. Roughly 500-1000 lines of new infrastructure.
+diffRationale: Mathlib has no projection-valued measure infrastructure. Requires: σ-additive multiplicative orthogonal-projection-valued set functions, integration with respect to PVMs, and the link to unbounded operators via ⟨Tx,y⟩ = ∫λ d⟨E(λ)x,y⟩. Roughly 500-1000 lines of new infrastructure. 2 open sorrys remain (integralBounded, integralUnbounded).
 ref: Reed & Simon Vol. I, Ch. VII
 url: https://en.wikipedia.org/wiki/Projection-valued_measure
 links:
+  - Projection-valued measure (Wikipedia) | https://en.wikipedia.org/wiki/Projection-valued_measure | wiki
   - Spectral theorem (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theorem | wiki
+  - Borel functional calculus (Wikipedia) | https://en.wikipedia.org/wiki/Borel_functional_calculus | wiki
+  - Spectral theory (Wikipedia) | https://en.wikipedia.org/wiki/Spectral_theory | wiki
+  - Mathlib: MeasureTheory.Measure.MeasureSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/MeasureSpace.html | mathlib
+  - Mathlib: InnerProductSpace.Basic | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+  - nLab: spectral theorem | https://ncatlab.org/nlab/show/spectral+theorem | edu
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
 ---
 # Projection-Valued Measures and Spectral Measures
 
@@ -24,9 +32,17 @@ and the normalization E(ℝ) = I.
 
 ## Main definitions
 
+* `PhysProof.OrthogonalProjection` — an orthogonal projection (P^2 = P, P* = P).
 * `PhysProof.ProjectionValuedMeasure` — a projection-valued measure (PVM).
+* `PhysProof.ProjectionValuedMeasure.scalarMeasure` — the scalar measure
+  μ_{x,y}(S) = ⟨x, E(S)y⟩.
+* `PhysProof.ProjectionValuedMeasure.integralBounded` — integration of
+  bounded functions w.r.t. a PVM, yielding a bounded operator.
+* `PhysProof.ProjectionValuedMeasure.integralUnbounded` — integration of
+  unbounded functions w.r.t. a PVM, yielding an unbounded operator.
 * `PhysProof.SpectralMeasure` — the PVM associated to a self-adjoint operator.
-* `PhysProof.ProjectionValuedMeasure.integral` — integration w.r.t. a PVM.
+* `PhysProof.massGap` — the mass gap of a self-adjoint operator.
+* `PhysProof.HasMassGap` — predicate: a Hamiltonian has a mass gap Δ > 0.
 
 ## Physics context
 
@@ -38,10 +54,17 @@ operator) H gives the probability distribution of measurement outcomes:
   system is in state ψ.
 - The mass gap is defined using the spectral measure of the Hamiltonian.
 
+## Connection to Yang-Mills
+
+This file contains the formal definition of the mass gap: `HasMassGap T hsa E Δ`
+states that 0 < Δ, that E((0, Δ)) = 0 (no spectrum between vacuum and first
+excitation), and that E([Δ, ∞)) ≠ 0 (excited states exist). This is the precise
+mathematical formulation at the heart of the Clay Millennium Problem.
+
 ## References
 
-* Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VII-VIII
-* Rudin, *Functional Analysis*, Ch. 12-13
+* [Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I, Ch. VII-VIII](https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
+* [Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Ch. 4-5](https://doi.org/10.1007/978-94-007-4753-1)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.Spectrum
@@ -137,10 +160,11 @@ def integralBounded (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
     (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) : H →L[ℂ] H := by
   sorry
   -- SORRY STATUS: Bounded functional calculus via PVM
-  -- DIFFICULTY: Hard
+  -- DIFFICULTY: hard
   -- STRATEGY: Approximate f by simple functions, use the PVM to define
   --   the integral of simple functions, then take the limit in operator norm.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VII.2
+  --   The bound ‖∫ f dE‖ ≤ sup|f| follows from the orthogonality of the PVM.
+  -- REFERENCE: Reed & Simon Vol I, Theorem VII.2 (https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
 
 /-- Integration of an unbounded measurable function with respect to a PVM,
 yielding an unbounded operator: ∫ f dE.
