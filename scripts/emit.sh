@@ -92,7 +92,7 @@ curl -s $RESOLVE_OPT -X POST "${DASH_URL}/api/event" \
     -H "X-Sync-Key: ${SYNC_KEY}" \
     -d "$PAYLOAD" \
     --max-time 3 \
-    > /dev/null 2>&1 &
+    > /dev/null 2>&1
 
 # Also append to local activity log
 mkdir -p JOURNAL

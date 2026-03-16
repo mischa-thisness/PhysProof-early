@@ -700,15 +700,15 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T13:12:21-06:00 -->
+<!-- Last updated: 2026-03-16T13:20:00-06:00 -->
 
 ## Current Project State
 
 ### Build
 warning: PhysProof/Targets/MassGapFromOS.lean:208:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:208:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:208:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:219:8: declaration uses `sorry`
-✔ [8192/8193] Built PhysProof (2.1s)
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
@@ -735,4 +735,4 @@ Build completed successfully (8193 jobs).
        30 sessions
 
 ### Next Priority
-Target the `PVMBridge` and prove `0 ≤ C` (where $C = (I + T^2)^{-1}$) to safely unblock the Mathlib Continuous Functional Calculus `rpow` operations.
+Target the `WightmanAxioms.lean` and `OperatorValuedDistribution.lean` to ensure they map cleanly onto Mathlib's newly added Tempered Distributions infrastructure.
