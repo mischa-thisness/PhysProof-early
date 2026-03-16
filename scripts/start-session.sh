@@ -169,10 +169,11 @@ $PREV_JOURNAL
 
 ## Your instructions for this session
 
-1. **Read this briefing** — you now have full context
+1. **Read this briefing AND \`EMIT-PROTOCOL.md\`** — you must emit live events during work
 2. **If build is broken**: fix compilation errors first
 3. **Otherwise**: pick the top-ranked ready sorry from the targets above
-4. **Work loop**: edit → \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) → fix → repeat
+4. **Work loop**: edit → \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) → emit events → fix → repeat
+5. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session (strategy, attempt, code, error, insight, proved, stuck, build). Aim for 10-20 events per session.
 5. **When done** (proved something OR got stuck), do ALL of these:
    a. \`git add -A && git commit -m "session $SESSION_ID: [what you did]"\`
    b. Write \`$SESSION_FILE\` with this template:
@@ -211,6 +212,9 @@ $PREV_JOURNAL
    c. Update \`.sorry-db\`: change status/attempts/notes for any sorry you touched:
       \`python3 scripts/update-sorry.py <name> --status done\`
       \`python3 scripts/update-sorry.py <name> --status stuck --notes "reason"\`
+6. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
+   This handles: sorry scan → CLAUDE.md update → journal bridge → git commit/push → dashboard sync → SourceHut sync.
+   **NEVER manually git commit/push or sync dashboard/SourceHut separately.**
 BRIEF
 
 # 8. Create journal skeleton if it doesn't exist

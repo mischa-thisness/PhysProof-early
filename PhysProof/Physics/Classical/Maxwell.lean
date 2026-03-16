@@ -120,11 +120,10 @@ theorem electromagneticTensor_eq_fieldStrength (A : ElectromagneticPotential) :
     In natural units (c = 1, ε₀ = 1).  The −1/4 coefficient arises from
     the Killing form of U(1) and the normalisation of the metric. -/
 noncomputable def maxwellAction (A : ElectromagneticPotential) : ℝ :=
-  sorry
-  -- SORRY STATUS: Needs 4D integral and metric contractions
-  -- DIFFICULTY: Trivial (once integral infrastructure exists)
-  -- STRATEGY: Sum over mu, nu with metric factors, integrate over R^4 or a box
-  -- REFERENCE: [Jackson, *Classical Electrodynamics*](https://en.wikipedia.org/wiki/Classical_Electrodynamics_(book)), Ch. 12
+  -(1 / 4) * ∫ x : Fin 4 → ℝ,
+    ∑ μ : Fin 4, ∑ ν : Fin 4, ∑ α : Fin 4, ∑ β : Fin 4,
+      minkowskiMetric μ α * minkowskiMetric ν β *
+      electromagneticTensor A x α β * electromagneticTensor A x μ ν
 
 /-- The Maxwell action equals the U(1) Yang-Mills action with g = 1. -/
 theorem maxwellAction_eq_yangMills (_A : ElectromagneticPotential) :

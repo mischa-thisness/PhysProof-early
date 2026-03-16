@@ -700,7 +700,7 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T10:34:34-06:00 -->
+<!-- Last updated: 2026-03-16T10:58:25-06:00 -->
 
 ## Current Project State
 
@@ -712,9 +712,9 @@ warning: PhysProof/Targets/MassGapFromOS.lean:219:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 178
-- Done: 79
-- Ready: 178
+- Open: 177
+- Done: 80
+- Ready: 177
 - Blocked: 0
 - Stuck: 0
 
@@ -732,7 +732,11 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       27 sessions
+       28 sessions
 
 ### Next Priority
-
+1. Fill `hC_sa` (C is self-adjoint) — prove R(z)* = R(z-bar) for self-adjoint T, then compose
+2. Fill `hC_pos` (C is positive) — use R(-i)* = R(i) to show <x, Cx> = ||R(i)x||^2
+3. Tackle CFC.rpow application for C^{1/2} (requires NonnegSpectrumClass instance)
+4. Add "blocked_by_infrastructure" flag to sorry-db to distinguish genuinely easy from conditionally easy
+5. Consider making FockSpace concrete (not opaque) to unblock creation/annihilation/CCR cluster
