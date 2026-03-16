@@ -195,16 +195,28 @@ theorem fundamentalRepSU_irreducible (n : ℕ) (_hn : 1 ≤ n) :
     (fundamentalRepSU n).IsIrreducible := by
   sorry
 
-/-- The anti-fundamental representation of SU(n): acts by conjugate transpose. -/
-def antiFundamentalRepSU (n : ℕ) : LieGroupRep (SpecialUnitaryGroup n) (EuclideanSpace ℂ (Fin n)) where
+/-- The action of SU(n) on ℂⁿ via entry-wise complex conjugation of the matrix,
+    bridging through WithLp for EuclideanSpace. For A ∈ SU(n), sends v ↦ conj(A) · v. -/
+private def suConjAction (n : ℕ) (A : SpecialUnitaryGroup n) :
+    EuclideanSpace ℂ (Fin n) →ₗ[ℂ] EuclideanSpace ℂ (Fin n) :=
+  ((WithLp.linearEquiv 2 ℂ (Fin n → ℂ)).symm.toLinearMap).comp
+    ((Matrix.toLin' (A.val.map (starRingEnd ℂ))).comp
+      (WithLp.linearEquiv 2 ℂ (Fin n → ℂ)).toLinearMap)
+
+/-- The anti-fundamental (conjugate) representation of SU(n): acts by entry-wise
+    complex conjugation. For A ∈ SU(n), the anti-fundamental sends v ↦ conj(A) · v
+    where conj(A)ᵢⱼ = star(Aᵢⱼ). This is a homomorphism because starRingEnd distributes
+    over matrix multiplication: conj(AB) = conj(A) · conj(B). -/
+def antiFundamentalRepSU (n : ℕ) :
+    LieGroupRep (SpecialUnitaryGroup n) (EuclideanSpace ℂ (Fin n)) where
   ρ := {
-    toFun := fun A =>
-      ((WithLp.linearEquiv 2 ℂ (Fin n → ℂ)).symm.toLinearMap).comp
-        ((Matrix.toLin' A.val.conjTranspose).comp
-          (WithLp.linearEquiv 2 ℂ (Fin n → ℂ)).toLinearMap)
-    map_one' := by ext v i; simp [Matrix.toLin'_apply, Matrix.conjTranspose_one]
-    map_mul' := by sorry
-      -- conjTranspose reverses: (AB)† = B†A†, then mulVec_mulVec
+    toFun := suConjAction n
+    map_one' := by ext v i; simp [suConjAction, suAction]
+    map_mul' := fun A B => by
+      have hmul : ((A * B).val).map ⇑(starRingEnd ℂ) =
+          (A.val.map ⇑(starRingEnd ℂ)) * (B.val.map ⇑(starRingEnd ℂ)) :=
+        (starRingEnd ℂ).mapMatrix.map_mul A.val B.val
+      ext v; simp [suConjAction, Matrix.toLin'_apply, hmul, Matrix.mulVec_mulVec]
   }
 
 /-!

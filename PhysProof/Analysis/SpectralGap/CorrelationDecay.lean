@@ -72,11 +72,8 @@ open Real
 eigenvector with eigenvalue 0. -/
 def UnboundedOperator.IsGroundState {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
-    (_Ham : UnboundedOperator H) (_Omega : H) : Prop :=
-  sorry
-  -- SORRY STATUS: Ground state definition
-  -- DIFFICULTY: Easy
-  -- STRATEGY: Omega in domain(Ham), Ham Omega = 0, ‖Omega‖ = 1
+    (Ham : UnboundedOperator H) (Omega : H) : Prop :=
+  ∃ (hd : Omega ∈ Ham.domain), Ham.toFun ⟨Omega, hd⟩ = 0 ∧ ‖Omega‖ = 1
 
 /-- The connected correlation function between two observables A, B
 in a state Omega:
@@ -180,10 +177,9 @@ theorem spectral_gap_dichotomy
     (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint)
     (E : SpectralMeasure Ham hsa) :
     (∃ (Δ : ℝ), HasMassGap Ham hsa E Δ) ∨
-    (∀ (Δ : ℝ), 0 < Δ → ¬ HasMassGap Ham hsa E Δ) :=
-  sorry
-  -- SORRY STATUS: Gap dichotomy (essentially law of excluded middle)
-  -- DIFFICULTY: Easy (it's a tautology for decidable predicates)
-  -- STRATEGY: Classical logic: either exists or not
+    (∀ (Δ : ℝ), 0 < Δ → ¬ HasMassGap Ham hsa E Δ) := by
+  by_cases h : ∃ Δ : ℝ, HasMassGap Ham hsa E Δ
+  · exact Or.inl h
+  · exact Or.inr (fun Δ _ hgap => h ⟨Δ, hgap⟩)
 
 end PhysProof

@@ -61,10 +61,10 @@ def euclideanTimeReflection : EuclideanSpace ℝ (Fin 4) → EuclideanSpace ℝ 
 
 /-- Time reflection is an involution: θ² = id. -/
 theorem euclideanTimeReflection_involutive : Function.Involutive (euclideanTimeReflection) := by
-  sorry
-  -- SORRY STATUS: θ² = id
-  -- DIFFICULTY: Easy
-  -- STRATEGY: Direct computation: negating the time component twice gives identity.
+  intro x
+  ext i
+  simp [euclideanTimeReflection, EuclideanSpace.equiv]
+  split_ifs with h <;> simp [neg_neg]
 
 /-- The positive-time half-space {x ∈ ℝ⁴ | x₀ > 0}. -/
 def positiveTimeHalfSpace : Set (EuclideanSpace ℝ (Fin 4)) :=

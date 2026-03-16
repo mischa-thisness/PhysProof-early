@@ -1,10 +1,10 @@
 {
-  "generated": "2026-03-15T18:26:26.418804",
+  "generated": "2026-03-15T21:35:01.532699",
   "stats": {
-    "total": 192,
-    "total_sorry_tokens": 266,
-    "done": 61,
-    "ready": 192,
+    "total": 188,
+    "total_sorry_tokens": 262,
+    "done": 65,
+    "ready": 188,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -16,16 +16,16 @@
         "done_tokens": 1
       },
       "1": {
-        "open": 43,
-        "done": 15,
-        "open_tokens": 49,
-        "done_tokens": 34
+        "open": 40,
+        "done": 18,
+        "open_tokens": 46,
+        "done_tokens": 37
       },
       "2": {
-        "open": 54,
-        "done": 25,
-        "open_tokens": 97,
-        "done_tokens": 45
+        "open": 53,
+        "done": 26,
+        "open_tokens": 96,
+        "done_tokens": 46
       },
       "3": {
         "open": 47,
@@ -414,7 +414,7 @@
       "name": "def antiFundamentalRepSU",
       "kind": "def",
       "decl_name": "antiFundamentalRepSU",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "The fundamental representation of SU(n) is irreducible.",
@@ -424,7 +424,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-15T21:35:01.531264",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -634,7 +634,7 @@
       "name": "theorem euclideanTimeReflection_involutive",
       "kind": "theorem",
       "decl_name": "euclideanTimeReflection_involutive",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "Time reflection on Euclidean spacetime: \u03b8(\u03c4, x) = (-\u03c4, x).",
@@ -644,7 +644,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-15T21:35:01.531290",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -694,7 +694,7 @@
       "name": "def UnboundedOperator.IsGroundState",
       "kind": "def",
       "decl_name": "UnboundedOperator.IsGroundState",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
       "sorry_count": 1,
       "description": "A Hamiltonian has a ground state if there exists a normalised eigenvector with eigenvalue 0.",
@@ -704,13 +704,13 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-15T21:35:01.531298",
       "last_attempt_notes": "",
       "tags": []
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 119,
+      "line": 116,
       "name": "theorem spectral_gap_implies_exponential_decay",
       "kind": "theorem",
       "decl_name": "spectral_gap_implies_exponential_decay",
@@ -730,7 +730,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 150,
+      "line": 147,
       "name": "theorem exponential_decay_implies_spectral_gap",
       "kind": "theorem",
       "decl_name": "exponential_decay_implies_spectral_gap",
@@ -754,7 +754,7 @@
       "name": "theorem spectral_gap_dichotomy",
       "kind": "theorem",
       "decl_name": "spectral_gap_dichotomy",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "**Spectral gap dichotomy for lattice systems.**  A lattice Hamiltonian either: 1. Has a spectral gap (-> exponential correlation decay, \"gapped phase\") 2. Is gapless (-> at least power-law correlation",
@@ -764,7 +764,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-15T21:35:01.531305",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -5190,7 +5190,7 @@
         }
       ],
       "status": "blocked",
-      "sorry_count": 11
+      "sorry_count": 10
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
@@ -5313,7 +5313,7 @@
         }
       ],
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
@@ -5341,7 +5341,7 @@
         }
       ],
       "status": "blocked",
-      "sorry_count": 4
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",

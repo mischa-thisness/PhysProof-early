@@ -56,8 +56,11 @@ fi
 
 GIT_HASH=$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 
-# Build payload using file I/O to avoid shell quoting issues with large JSON
-PAYLOAD=$(BUILD_STATUS="$BUILD_STATUS" GIT_HASH="$GIT_HASH" python3 -c "
+# Build payload to temp file to avoid shell quoting issues with large JSON
+PAYLOAD_FILE=$(mktemp /tmp/physproof-sync-XXXXXX.json)
+trap "rm -f '$PAYLOAD_FILE'" EXIT
+
+PAYLOAD_FILE="$PAYLOAD_FILE" BUILD_STATUS="$BUILD_STATUS" GIT_HASH="$GIT_HASH" python3 -c "
 import json, sys, os
 
 sorry_db = {'stats': {}, 'sorrys': []}
@@ -76,17 +79,18 @@ payload = {
     'git_hash': os.environ.get('GIT_HASH', 'unknown'),
     'claude_md': claude_md,
 }
-print(json.dumps(payload))
-" 2>/dev/null)
+with open(os.environ['PAYLOAD_FILE'], 'w') as f:
+    json.dump(payload, f)
+" 2>/dev/null
 
-if [ -z "$PAYLOAD" ]; then
+if [ ! -s "$PAYLOAD_FILE" ]; then
     echo "  Failed to build payload. Skipping."
     exit 1
 fi
 
 # Cloudflare KV values have a 25MB limit, but large payloads are slow and wasteful.
 # Warn at 512KB, fail at 2MB.
-PAYLOAD_SIZE=${#PAYLOAD}
+PAYLOAD_SIZE=$(stat -c%s "$PAYLOAD_FILE" 2>/dev/null || stat -f%z "$PAYLOAD_FILE" 2>/dev/null || echo 0)
 if [ "$PAYLOAD_SIZE" -gt 2097152 ]; then
     echo "  ❌ Payload too large (${PAYLOAD_SIZE} bytes > 2MB). Truncate CLAUDE.md or sorry-db."
     exit 1
@@ -107,7 +111,7 @@ export _RESOLVE_OPT="$RESOLVE_OPT"
 RESPONSE=$(curl -s -w "\n%{http_code}" $RESOLVE_OPT -X POST "${DASH_URL}/api/sync" \
     -H "Content-Type: application/json" \
     -H "X-Sync-Key: ${SYNC_KEY}" \
-    -d "$PAYLOAD" 2>/dev/null || echo -e "\n000")
+    -d "@${PAYLOAD_FILE}" 2>/dev/null || echo -e "\n000")
 
 HTTP_CODE=$(echo "$RESPONSE" | tail -1)
 BODY=$(echo "$RESPONSE" | head -1)
