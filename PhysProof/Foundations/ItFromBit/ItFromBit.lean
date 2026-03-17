@@ -270,7 +270,7 @@ a formal theorem. The deepest irony is that the proof itself — this very
 Lean file — is just more bit manipulation on a physical computer, which
 is just more physics, which is just more bits, which is just more... -/
 theorem it_from_bit (spec : FiniteSpectrum) (fuel : Nat)
-    (hfuel : spec.length + 4 ≤ fuel) :
+    (hfuel : (encodeUnary spec).length * 20 + 1200 ≤ fuel) :
     (∃ Δ : Nat, FiniteSpectrumHasGap spec Δ) ↔
     bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
       some [1] := by

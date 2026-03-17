@@ -40,10 +40,10 @@ observables, and the Born rule for measurement probabilities.
 
 ## Sorry status
 
-`expectationValue_real` and `Observable.spectrum_real` are fully proven.
+`expectationValue_real`, `Observable.spectrum_real`, `uncertainty_principle`,
+and `timeEvolution_unitary` are fully proven.
 `stationary_states_orthogonal` (in SchrodingerEquation.lean) is fully proven.
-Remaining proofs (`uncertainty_principle`, `timeEvolution_unitary`, `ehrenfest`)
-are `sorry`-filled.
+Remaining proof (`ehrenfest`) is `sorry`-filled.
 -/
 
 import Mathlib
@@ -131,17 +131,118 @@ def isCompatible (A B : Observable H) : Prop :=
 
 /-! ### Heisenberg uncertainty principle -/
 
+/-- For a self-adjoint A, the inner product ⟪ψ, Aψ⟫ is real, i.e., equal to
+    the real cast of its real part. -/
+private lemma inner_eq_ofReal_re (A : Observable H) (ψ : QuantumState H) :
+    inner (𝕜 := ℂ) ψ.1 (A.op ψ.1) = ↑((inner (𝕜 := ℂ) ψ.1 (A.op ψ.1)).re) :=
+  Complex.ext (by simp) (by simp [expectationValue_real A ψ])
+
+/-- The variance equals the squared norm of the shifted operator applied to the
+    state: Var(A)_ψ = ‖(A − ⟨A⟩)ψ‖². This is the key identity connecting the
+    algebraic variance to a geometric (norm) quantity. -/
+private lemma norm_sq_shifted (A : Observable H) (ψ : QuantumState H) :
+    ‖A.op ψ.1 - (↑(expectationValue A ψ) : ℂ) • ψ.1‖^2 = variance A ψ := by
+  have h_unit := ψ.2
+  have h_adj : ContinuousLinearMap.adjoint A.op = A.op := by
+    rw [← ContinuousLinearMap.star_eq_adjoint]; exact A.isSelfAdj
+  unfold variance expectationValue
+  simp only [ContinuousLinearMap.mul_apply]
+  rw [sq, ← @inner_self_eq_norm_mul_norm ℂ H]
+  simp only [inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right]
+  rw [show inner (𝕜 := ℂ) ψ.1 ψ.1 = (1 : ℂ) from by
+    rw [inner_self_eq_norm_sq_to_K]; simp [h_unit]]
+  rw [show inner (𝕜 := ℂ) (A.op ψ.1) ψ.1 =
+    starRingEnd ℂ (inner (𝕜 := ℂ) ψ.1 (A.op ψ.1)) from by rw [inner_conj_symm]]
+  rw [show inner (𝕜 := ℂ) (A.op ψ.1) (A.op ψ.1) =
+    inner (𝕜 := ℂ) ψ.1 (A.op (A.op ψ.1)) from by
+    rw [← ContinuousLinearMap.adjoint_inner_right A.op ψ.1 (A.op ψ.1), h_adj]]
+  rw [inner_eq_ofReal_re A ψ]
+  simp [Complex.conj_ofReal, mul_one]
+  ring
+
+/-- The standard deviation equals the norm of the shifted operator applied to
+    the state: ΔA = ‖(A − ⟨A⟩)ψ‖. -/
+private lemma stdDev_eq_norm_shifted (A : Observable H) (ψ : QuantumState H) :
+    stdDev A ψ = ‖A.op ψ.1 - (↑(expectationValue A ψ) : ℂ) • ψ.1‖ := by
+  unfold stdDev
+  rw [← norm_sq_shifted]
+  exact Real.sqrt_sq (norm_nonneg _)
+
+/-- For self-adjoint A, B and unit vector x:
+    ⟪x, (AB − BA)x⟫ = ⟪Ax, Bx⟫ − ⟪Bx, Ax⟫. -/
+private lemma commutator_inner_selfAdj (A B : H →L[ℂ] H) (hA : IsSelfAdjoint A)
+    (hB : IsSelfAdjoint B) (x : H) :
+    inner (𝕜 := ℂ) x ((A * B - B * A) x) =
+    inner (𝕜 := ℂ) (A x) (B x) - inner (𝕜 := ℂ) (B x) (A x) := by
+  have hA_adj : ContinuousLinearMap.adjoint A = A := by
+    rw [← ContinuousLinearMap.star_eq_adjoint]; exact hA
+  have hB_adj : ContinuousLinearMap.adjoint B = B := by
+    rw [← ContinuousLinearMap.star_eq_adjoint]; exact hB
+  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.mul_apply, inner_sub_right]
+  congr 1
+  · rw [← ContinuousLinearMap.adjoint_inner_right A, hA_adj]
+  · rw [← ContinuousLinearMap.adjoint_inner_right B, hB_adj]
+
+/-- The commutator expectation value equals the difference of an inner product
+    and its conjugate, evaluated on the shifted operators:
+    ⟪ψ, [A,B]ψ⟫ = ⟪A'ψ, B'ψ⟫ − conj(⟪A'ψ, B'ψ⟫)
+    where A' = A − ⟨A⟩, B' = B − ⟨B⟩. This uses [A', B'] = [A, B]. -/
+private lemma commutator_inner_eq (A B : Observable H) (ψ : QuantumState H) :
+    inner (𝕜 := ℂ) ψ.1 (commutator A.op B.op ψ.1) =
+    inner (𝕜 := ℂ) (A.op ψ.1 - (↑(expectationValue A ψ) : ℂ) • ψ.1)
+      (B.op ψ.1 - (↑(expectationValue B ψ) : ℂ) • ψ.1) -
+    starRingEnd ℂ (inner (𝕜 := ℂ) (A.op ψ.1 - (↑(expectationValue A ψ) : ℂ) • ψ.1)
+      (B.op ψ.1 - (↑(expectationValue B ψ) : ℂ) • ψ.1)) := by
+  set A' := A.op - (↑(expectationValue A ψ) : ℂ) • (1 : H →L[ℂ] H)
+  set B' := B.op - (↑(expectationValue B ψ) : ℂ) • (1 : H →L[ℂ] H)
+  have hA' : IsSelfAdjoint A' := by
+    apply IsSelfAdjoint.sub A.isSelfAdj
+    rw [IsSelfAdjoint, star_smul, star_one]; congr 1; exact RCLike.conj_ofReal _
+  have hB' : IsSelfAdjoint B' := by
+    apply IsSelfAdjoint.sub B.isSelfAdj
+    rw [IsSelfAdjoint, star_smul, star_one]; congr 1; exact RCLike.conj_ofReal _
+  have h_comm : A' * B' - B' * A' = A.op * B.op - B.op * A.op := by
+    ext x
+    simp only [A', B', ContinuousLinearMap.sub_apply, ContinuousLinearMap.mul_apply,
+      ContinuousLinearMap.smul_apply, ContinuousLinearMap.one_apply,
+      map_sub, map_smul]
+    module
+  unfold commutator
+  rw [← h_comm, commutator_inner_selfAdj A' B' hA' hB' ψ.1]
+  -- A' ψ.1 = A.op ψ.1 − ⟨A⟩ • ψ.1 by definition
+  rw [show A' ψ.1 = A.op ψ.1 - (↑(expectationValue A ψ) : ℂ) • ψ.1 from rfl]
+  rw [show B' ψ.1 = B.op ψ.1 - (↑(expectationValue B ψ) : ℂ) • ψ.1 from rfl]
+  -- ⟪v, u⟫ = conj(⟪u, v⟫) by inner_conj_symm
+  congr 1
+  rw [inner_conj_symm]
+
 /-- The Robertson uncertainty relation:
-    ΔA · ΔB ≥ ½ |⟨[A, B]⟩_ψ| -/
+    ΔA · ΔB ≥ ½ |⟨[A, B]⟩_ψ|
+
+    Proof strategy:
+    1. Express stdDev as norms of shifted operators: ΔA = ‖A'ψ‖
+    2. Use the commutator identity: ⟪ψ,[A,B]ψ⟫ = ⟪A'ψ,B'ψ⟫ − conj(⟪A'ψ,B'ψ⟫)
+    3. Bound ‖z − conj(z)‖ ≤ 2‖z‖ (triangle inequality)
+    4. Apply Cauchy-Schwarz: ‖⟪A'ψ,B'ψ⟫‖ ≤ ‖A'ψ‖·‖B'ψ‖ -/
 theorem uncertainty_principle (A B : Observable H) (ψ : QuantumState H) :
     stdDev A ψ * stdDev B ψ ≥
     (1 / 2) * ‖(inner (𝕜 := ℂ) ψ.1 (commutator A.op B.op ψ.1) : ℂ)‖ := by
-  sorry
-  -- SORRY STATUS: Robertson uncertainty relation
-  -- DIFFICULTY: Medium -- Cauchy-Schwarz + triangle inequality
-  -- STRATEGY: Apply Cauchy-Schwarz to (A - <A>)psi and (B - <B>)psi,
-  --   use self-adjointness to extract the commutator term
-  -- REFERENCE: [Reed & Simon Vol. I, Thm VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  rw [stdDev_eq_norm_shifted A ψ, stdDev_eq_norm_shifted B ψ]
+  set u := A.op ψ.1 - (↑(expectationValue A ψ) : ℂ) • ψ.1
+  set v := B.op ψ.1 - (↑(expectationValue B ψ) : ℂ) • ψ.1
+  -- Step 1: ⟪ψ,[A,B]ψ⟫ = ⟪u,v⟫ − conj(⟪u,v⟫)
+  have h_comm := commutator_inner_eq A B ψ
+  -- Step 2: ‖z − conj(z)‖ ≤ 2·‖z‖
+  have h_bound : ‖(inner (𝕜 := ℂ) ψ.1 (commutator A.op B.op ψ.1) : ℂ)‖ ≤
+      2 * ‖(inner (𝕜 := ℂ) u v : ℂ)‖ := by
+    rw [h_comm]
+    calc ‖(inner (𝕜 := ℂ) u v : ℂ) - starRingEnd ℂ (inner (𝕜 := ℂ) u v)‖
+        ≤ ‖(inner (𝕜 := ℂ) u v : ℂ)‖ + ‖starRingEnd ℂ (inner (𝕜 := ℂ) u v)‖ := norm_sub_le _ _
+      _ = 2 * ‖(inner (𝕜 := ℂ) u v : ℂ)‖ := by rw [RCLike.norm_conj]; ring
+  -- Step 3: Cauchy-Schwarz: ‖⟪u,v⟫‖ ≤ ‖u‖·‖v‖
+  have h_cs := norm_inner_le_norm (𝕜 := ℂ) u v
+  -- Combine: (1/2)·‖⟪ψ,[A,B]ψ⟫‖ ≤ ‖⟪u,v⟫‖ ≤ ‖u‖·‖v‖
+  linarith
 
 /-! ### Time evolution (unitary group) -/
 
@@ -152,14 +253,31 @@ theorem uncertainty_principle (A B : Observable H) (ψ : QuantumState H) :
 noncomputable def timeEvolution (H_op : Observable H) (t : ℝ) : H →L[ℂ] H :=
   NormedSpace.exp ((-Complex.I * ↑t) • H_op.op)
 
-/-- Time evolution is unitary. -/
+/-- The argument of the operator exponential in time evolution is skew-adjoint:
+    star((-iHt) • A) = -(-iHt) • A when A is self-adjoint.
+    This is the key ingredient for unitarity. -/
+private lemma timeEvolution_arg_skewAdj (H_op : Observable H) (t : ℝ) :
+    ((-Complex.I * ↑t) • H_op.op) ∈ skewAdjoint (H →L[ℂ] H) := by
+  rw [skewAdjoint.mem_iff, star_smul, H_op.isSelfAdj.star_eq]
+  simp [Complex.conj_ofReal, Complex.conj_I]
+
+/-- NormedAlgebra ℚ instance for the operator algebra, needed for
+    `exp_mem_unitary_of_mem_skewAdjoint`. -/
+private noncomputable instance : NormedAlgebra ℚ (H →L[ℂ] H) :=
+  NormedAlgebra.restrictScalars ℚ ℂ (H →L[ℂ] H)
+
+/-- Time evolution is unitary: U(t)†U(t) = 1.
+
+    Proof: The exponent −iHt is skew-adjoint (since H is self-adjoint
+    and −i is purely imaginary), so exp(−iHt) is unitary by the
+    Mathlib lemma `exp_mem_unitary_of_mem_skewAdjoint`. -/
 theorem timeEvolution_unitary (H_op : Observable H) (t : ℝ) :
     (timeEvolution H_op t).adjoint * timeEvolution H_op t = 1 := by
-  sorry
-  -- SORRY STATUS: e^{-iHt} is unitary when H is self-adjoint
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Use properties of operator exponential; show exp(-iHt)* = exp(iHt) via self-adjointness
-  -- REFERENCE: [Reed & Simon Vol. I, Thm VIII.7](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  have hmem := NormedSpace.exp_mem_unitary_of_mem_skewAdjoint
+    (timeEvolution_arg_skewAdj H_op t)
+  rw [Unitary.mem_iff] at hmem
+  simp only [ContinuousLinearMap.star_eq_adjoint] at hmem
+  exact hmem.1
 
 /-- Ehrenfest's theorem: d⟨A⟩/dt = ⟨-i[A,H]/ℏ⟩ + ⟨∂A/∂t⟩.
 
@@ -172,8 +290,11 @@ theorem ehrenfest (A H_op : Observable H) (ψ : QuantumState H)
     expectationValue ⟨commutator A.op H_op.op, hcomm⟩ ψ = 0 := by
   sorry
   -- SORRY STATUS: Ehrenfest's theorem
-  -- DIFFICULTY: Medium -- differentiate <U(t)psi, A U(t)psi> at t=0
-  -- STRATEGY: Compute d/dt <psi(t), A psi(t)> using product rule and Schrodinger equation
+  -- DIFFICULTY: Hard -- requires differentiating operator exponentials
+  -- STRATEGY: Compute d/dt ⟨U(t)ψ, A U(t)ψ⟩ using product rule and
+  --   Leibniz rule for exp, then evaluate at t=0 using U(0) = I.
+  --   The derivative of exp(tX) at t=0 is X, so d/dt⟨A⟩ = ⟨[A,H]⟩/i.
   -- REFERENCE: [Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280), Ch. 2
+  -- DEPENDENCIES: Needs HasDerivAt for NormedSpace.exp applied to operators
 
 end PhysProof

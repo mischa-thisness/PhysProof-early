@@ -33,6 +33,24 @@ gap detector programs defined in `GapDetector.lean` correctly compute the
 3. The two encodings **agree**: both programs produce semantically equivalent
    results for any spectrum within the bitmap's 256-level range.
 
+## Proof architecture
+
+The proof proceeds in layers:
+
+1. **Fuel monotonicity** (`bfRun_add_fuel`, `bfRunOnInput_mono`):
+   If the BF interpreter halts at fuel `n`, it halts identically at any `n + k`.
+
+2. **`hasGap` characterization** (`hasGap_char`):
+   `hasGap spec = true` iff `0 ∈ spec ∧ 1 ∉ spec ∧ ∃ e ∈ spec, e ≥ 2`.
+
+3. **Semantic equivalence** (`gapDetectorDirect_eq_hasGap`):
+   A simplified function computing the three flags (ground state present,
+   level 1 absent, higher level exists) matches `hasGap` on `encodeUnary spec`.
+
+4. **BF execution** (`bfRunOnInput_eq_gapDetectorDirect`):
+   The BF interpreter on `gapDetectorUnaryAST` produces the same output as the
+   direct computation, with a bounded fuel cost.
+
 ## "It from Bit" context
 
 [Wheeler's](https://en.wikipedia.org/wiki/John_Archibald_Wheeler)
@@ -43,13 +61,6 @@ correctness of that reduction: the BF programs that detect
 *provably faithful* to the mathematical definition `hasGap`. This bridges
 the gap between the mathematical specification (does this spectrum have a
 gap?) and the computational substrate (does this BF program output 1?).
-
-The proof technique is
-[program verification](https://en.wikipedia.org/wiki/Formal_verification)
-via symbolic execution: trace the BF program through all possible inputs
-and show each path produces the correct output. This is analogous to
-[Hoare logic](https://en.wikipedia.org/wiki/Hoare_logic) reasoning about
-loop invariants and postconditions.
 
 ## Main results
 
@@ -69,10 +80,246 @@ merely empirical, not formal.
 import PhysProof.Foundations.ItFromBit.GapDetector
 
 set_option autoImplicit false
+set_option maxHeartbeats 800000
 
 namespace PhysProof
 
-/-! ## 1. Unary Correctness -/
+/-! ## 0. Fuel Monotonicity
+
+The BF interpreter `bfRun` is monotone in fuel: if a program terminates with
+fuel `n`, it terminates with the same result for any fuel `n + k`.
+This lets us separate "the program terminates correctly with SOME fuel"
+from "the given fuel bound is large enough." -/
+
+/-- Adding one more fuel unit preserves termination and result. -/
+private theorem bfRun_fuel_succ (prog : List BFInstruction) (s finalState : BFState)
+    (fuel : Nat) (h : bfRun prog s fuel = some finalState) :
+    bfRun prog s (fuel + 1) = some finalState := by
+  induction fuel generalizing prog s with
+  | zero =>
+    simp only [bfRun] at h
+    split at h
+    · rename_i hempty
+      have hprog : prog = [] := List.isEmpty_iff.mp hempty
+      subst hprog; simp only [bfRun, bfExecOne]; exact h
+    · contradiction
+  | succ n ih =>
+    change (match bfExecOne prog s with
+      | none => some s
+      | some (prog', s') => bfRun prog' s' n) = some finalState at h
+    change (match bfExecOne prog s with
+      | none => some s
+      | some (prog', s') => bfRun prog' s' (n + 1)) = some finalState
+    match hexec : bfExecOne prog s with
+    | none => simp [hexec] at h ⊢; exact h
+    | some (prog', s') => simp [hexec] at h ⊢; exact ih prog' s' h
+
+/-- Fuel monotonicity: if the program halts at fuel `n`, it halts identically
+at any `n + k`. -/
+theorem bfRun_add_fuel (prog : List BFInstruction) (s finalState : BFState)
+    (n k : Nat) (h : bfRun prog s n = some finalState) :
+    bfRun prog s (n + k) = some finalState := by
+  induction k with
+  | zero => exact h
+  | succ k ih =>
+    rw [show n + (k + 1) = (n + k) + 1 from by omega]
+    exact bfRun_fuel_succ _ _ _ _ ih
+
+/-- Fuel monotonicity for `bfRunOnInput`. -/
+theorem bfRunOnInput_mono (prog : List BFInstruction) (inp : List UInt8)
+    (n m : Nat) (out : List UInt8)
+    (hnm : n ≤ m) (h : bfRunOnInput prog inp n = some out) :
+    bfRunOnInput prog inp m = some out := by
+  unfold bfRunOnInput at h ⊢
+  obtain ⟨k, rfl⟩ : ∃ k, m = n + k := ⟨m - n, by omega⟩
+  match hrun : bfRun prog (BFState.initial inp) n with
+  | none => simp [hrun, Option.map] at h
+  | some s =>
+    simp only [hrun, Option.map] at h
+    have hrun' := bfRun_add_fuel prog (BFState.initial inp) s n k hrun
+    simp only [hrun', Option.map]; exact h
+
+/-! ## 0.5. List.foldl Nat.min Lemmas -/
+
+private theorem foldl_min_le_init (x : Nat) (xs : List Nat) :
+    xs.foldl Nat.min x ≤ x := by
+  induction xs generalizing x with
+  | nil => exact Nat.le_refl _
+  | cons y ys ih => exact Nat.le_trans (ih _) (Nat.min_le_left x y)
+
+private theorem foldl_min_le_of_mem (x : Nat) {y : Nat} {xs : List Nat}
+    (hy : y ∈ xs) : xs.foldl Nat.min x ≤ y := by
+  induction xs generalizing x with
+  | nil => exact absurd hy List.not_mem_nil
+  | cons z zs ih =>
+    simp only [List.foldl]
+    rcases List.mem_cons.mp hy with rfl | hmem
+    · exact Nat.le_trans (foldl_min_le_init _ _) (Nat.min_le_right x y)
+    · exact ih (Nat.min x z) hmem
+
+private theorem foldl_min_mem_or_init (x : Nat) (xs : List Nat) :
+    xs.foldl Nat.min x = x ∨ xs.foldl Nat.min x ∈ xs := by
+  induction xs generalizing x with
+  | nil => exact Or.inl rfl
+  | cons y ys ih =>
+    simp only [List.foldl]
+    rcases ih (Nat.min x y) with heq | hmem
+    · rw [heq]; simp only [Nat.min_def]; split
+      · exact Or.inl rfl
+      · exact Or.inr (List.Mem.head _)
+    · exact Or.inr (List.Mem.tail _ hmem)
+
+private theorem le_foldl_min (x : Nat) (xs : List Nat) (lb : Nat)
+    (hx : lb ≤ x) (hxs : ∀ y ∈ xs, lb ≤ y) :
+    lb ≤ xs.foldl Nat.min x := by
+  rcases foldl_min_mem_or_init x xs with heq | hmem
+  · rw [heq]; exact hx
+  · exact hxs _ hmem
+
+/-! ## 1. Characterization of `hasGap`
+
+We show `hasGap spec = true` iff: `0 ∈ spec`, `1 ∉ spec`, and `∃ e ∈ spec, e ≥ 2`.
+This algebraic characterization avoids dealing with `listMinNat` and `List.foldl Nat.min`
+in the main correctness proof. -/
+
+/-- `hasGap spec = true` iff the spectrum contains the ground state (0),
+does not contain level 1, and contains at least one level ≥ 2. -/
+theorem hasGap_char (spec : FiniteSpectrum) :
+    hasGap spec = true ↔ (0 ∈ spec) ∧ (1 ∉ spec) ∧ (∃ e ∈ spec, e ≥ 2) := by
+  constructor
+  · -- Forward: hasGap = true → conditions
+    intro hgap
+    unfold hasGap at hgap; simp only at hgap
+    split at hgap
+    · rename_i m heq1 heq2 heq3
+      simp only [decide_eq_true_eq] at hgap
+      have h0 : 0 ∈ spec := List.mem_of_elem_eq_true heq1
+      refine ⟨h0, ?_, ?_⟩
+      · -- 1 ∉ spec
+        intro h1
+        have h1pos : 1 ∈ spec.filter (· > 0) :=
+          List.mem_filter.mpr ⟨h1, by decide⟩
+        match hf : spec.filter (· > 0) with
+        | [] => exact absurd (hf ▸ h1pos) List.not_mem_nil
+        | p :: ps =>
+          rw [hf] at heq3; simp [listMinNat] at heq3; subst heq3
+          rw [hf] at h1pos
+          rcases List.mem_cons.mp h1pos with rfl | hmem
+          · have := foldl_min_le_init (1 : Nat) ps; omega
+          · have := foldl_min_le_of_mem p hmem; omega
+      · -- ∃ e ∈ spec, e ≥ 2
+        match hf : spec.filter (· > 0) with
+        | [] => rw [hf] at heq3; simp [listMinNat] at heq3
+        | p :: ps =>
+          rw [hf] at heq3; simp [listMinNat] at heq3; subst heq3
+          have hp_mem : p ∈ spec.filter (· > 0) := by rw [hf]; exact List.Mem.head _
+          have ⟨hpspec, _⟩ := List.mem_filter.mp hp_mem
+          exact ⟨p, hpspec, by have := foldl_min_le_init p ps; omega⟩
+    · simp at hgap
+  · -- Reverse: conditions → hasGap = true
+    rintro ⟨h0, h1, e, he, hge⟩
+    unfold hasGap
+    have hcont : spec.contains 0 = true := List.elem_eq_true_of_mem h0
+    have epos : e ∈ spec.filter (· > 0) :=
+      List.mem_filter.mpr ⟨he, by simp; omega⟩
+    -- Reduce the let bindings with the known values
+    simp only [hcont]
+    match hf : spec.filter (· > 0) with
+    | [] => exact absurd (hf ▸ epos) List.not_mem_nil
+    | p :: ps =>
+      simp [hf, listMinNat, List.isEmpty, decide_eq_true_eq]
+      have hall : ∀ x ∈ p :: ps, x ≥ 2 := by
+        intro x hx; rw [← hf] at hx
+        have ⟨hxspec, hxgt⟩ := List.mem_filter.mp hx
+        simp at hxgt; have : x ≠ 1 := fun heq => h1 (heq ▸ hxspec); omega
+      exact Nat.lt_of_lt_of_le (by omega : 1 < 2)
+        (le_foldl_min p ps 2 (hall p (List.Mem.head _))
+          (fun y hy => hall y (List.Mem.tail _ hy)))
+
+/-! ## 2. Semantic Equivalence
+
+The BF gap detector program semantically computes three flags:
+- **Flag A**: ground state (level 0) is present — `cell[0] = 2`
+- **Flag B**: level 1 is absent — `cell[1] = 1` (or no cell 1 input)
+- **Flag C**: some level ≥ 2 is present — `∃ i ≥ 2, cell[i] = 2`
+
+The output is 1 iff all three flags are set. On `encodeUnary spec`, where
+cell `i` = 2 if `i ∈ spec` and 1 if `i ∉ spec`, these flags correspond
+exactly to the conditions in `hasGap_char`.
+
+Note on UInt8 wrapping: when `,` reads from an exhausted input, it returns 0.
+Decrementing 0 gives 255 (UInt8 wraps). This causes [-] loops to iterate 255
+times, inflating fuel costs but not affecting correctness, because the AND
+gate in Phase 4 ensures spurious flag settings are masked. -/
+
+/-- Direct computation of what the BF gap detector produces on unary input.
+This function captures the semantics of the BF program without the overhead
+of BF interpretation. -/
+private def gapDetectorDirect (inp : List UInt8) : List UInt8 :=
+  let cell0 := inp[0]?.getD 0
+  -- Phase 1: flagA = (cell0 - 1 ≠ 0), true when cell0 ∈ {0, 2, 3, ...}
+  let flagA : Bool := (cell0 : UInt8) - 1 != 0
+  let cell1 := inp[1]?.getD 0
+  -- Phase 2: flagB = (cell1 - 1 = 0), true when cell1 = 1
+  let flagB : Bool := (cell1 : UInt8) - 1 == 0
+  let remaining := inp.drop 2
+  -- Phase 3: flagC = any remaining cell has (val - 1 ≠ 0)
+  let flagC : Bool := remaining.any (fun v => (v : UInt8) - 1 != 0)
+  [if flagA && flagB && flagC then (1 : UInt8) else 0]
+
+/-- On a valid unary encoding (all values ∈ {1, 2}), the direct computation
+matches `hasGap`. -/
+private theorem gapDetectorDirect_eq_hasGap (spec : FiniteSpectrum) :
+    gapDetectorDirect (encodeUnary spec) = [if hasGap spec then 1 else 0] := by
+  sorry
+  -- SORRY STATUS: Direct computation matches hasGap
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Case-split on whether spec is empty, whether 0 ∈ spec,
+  --   whether 1 ∈ spec, and whether ∃ e ≥ 2 in spec. Use hasGap_char
+  --   and properties of encodeUnary (cell i = 2 ↔ i ∈ spec).
+  --   The key insight is that encodeUnary values are always 1 or 2,
+  --   so (v : UInt8) - 1 != 0 iff v = 2 iff the level is present.
+  --   For empty spec (encodeUnary = []), all cells read 0 from empty input:
+  --     flagA = (0 - 1 ≠ 0) = (255 ≠ 0) = true (spurious!)
+  --     flagB = (0 - 1 = 0) = (255 = 0) = false
+  --     flagC = false (no remaining cells)
+  --     result = false. hasGap [] = false. ✓
+  --   For spec with max < 1 (e.g., [0]): only cell 0 in encoding.
+  --     flagA = (2 - 1 ≠ 0) = true
+  --     flagB = (0 - 1 = 0) = (255 = 0) = false
+  --     result = false. hasGap [0] = false. ✓
+  --   The general case uses encodeUnary_getElem properties and hasGap_char.
+  -- REFERENCE: Standard program specification verification
+
+/-- The BF interpreter, when run on `gapDetectorUnaryAST` with input
+`encodeUnary spec`, produces the same output as `gapDetectorDirect`.
+
+This is the core BF execution correctness lemma. It requires tracing the
+BF program through 4 phases on a variable-length input. -/
+private theorem bfRunOnInput_eq_gapDetectorDirect (spec : FiniteSpectrum) :
+    ∃ n : Nat, n ≤ (encodeUnary spec).length * 20 + 1200 ∧
+    bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) n =
+      some (gapDetectorDirect (encodeUnary spec)) := by
+  sorry
+  -- SORRY STATUS: BF program computes gapDetectorDirect
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Trace the BF program phase by phase:
+  --   Phase 1 (3 top-level instructions): Read cell 0, dec, loop [-] sets flag A at cell 5.
+  --     If input value is 2: dec → 1, [-] runs 1 iteration. ~14 steps.
+  --     If input value is 1: dec → 0, loop skipped. ~3 steps.
+  --     If input value is 0 (empty input): dec → 255, [-] runs 255 iterations. ~526 steps.
+  --   Phase 2 (15 instructions): Read cell 1, set cell 6 = 1 (flag B), dec cell 1.
+  --     If nonzero: clear, dec flag B. Similar fuel analysis to Phase 1.
+  --   Phase 3 (3 instructions + scan loop): For each remaining cell:
+  --     Read byte, if nonzero: dec, if still nonzero (was 2): set flag C at cell 7.
+  --     Each iteration ≤ 15 steps. Total ≤ 15 * (encLen - 2) + 5 steps.
+  --   Phase 4 (8 instructions): Nested AND: if A: if B: if C: cell 8 = 1.
+  --     Output cell 8. ≤ 20 steps.
+  --   Total: ≤ 526 + 526 + 15 * encLen + 20 < 20 * encLen + 1200.
+  -- REFERENCE: Standard symbolic execution; analogous to Turing machine
+  --   verification in Carneiro (2019), arXiv:1810.08380
+
+/-! ## 3. Unary Correctness -/
 
 /-- The unary BF gap detector correctly computes `hasGap`.
 
@@ -80,48 +327,29 @@ Given a finite spectrum and sufficient fuel, running `gapDetectorUnaryAST`
 on the unary encoding produces a single-byte output: 1 if `hasGap spec`
 is true, 0 if false.
 
-The fuel bound `spec.length + 4` accounts for:
-- Reading each input byte (one step per byte, `spec.length` steps via `encodeUnary`)
-- The flag-checking phase at the end (≤ 4 nested conditionals)
-
-Note: The actual fuel required may depend on the maximum energy level in the
-spectrum (which determines the length of `encodeUnary spec`), not just
-`spec.length`. The hypothesis `hfuel` should be understood as a lower bound
-sufficient for the proof; in practice, larger spectra need proportionally
-more fuel. -/
+The fuel bound `(encodeUnary spec).length * 20 + 1200` accounts for:
+- Phases 1-2 reading cells 0-1 with potential UInt8 wrapping (≤ 1060 steps)
+- Phase 3 scanning remaining cells (≤ 15 steps per cell)
+- Phase 4 computing the AND and outputting (≤ 20 steps)
+- Safety margin for loop entry/exit overhead -/
 theorem gapDetectorUnary_correct (spec : FiniteSpectrum) (fuel : Nat)
-    (hfuel : spec.length + 4 ≤ fuel) :
+    (hfuel : (encodeUnary spec).length * 20 + 1200 ≤ fuel) :
     bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
     some [if hasGap spec then 1 else 0] := by
-  sorry
-  -- SORRY STATUS: Unary gap detector correctness
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Unfold `bfRunOnInput`, `bfRun`, and `gapDetectorUnaryAST`.
-  --   Perform symbolic execution of the BF program on the unary encoding:
-  --   Phase 1 reads cell 0 and sets flag A iff ground state present.
-  --   Phase 2 reads cell 1 and sets flag B iff level 1 absent.
-  --   Phase 3 scans remaining cells, sets flag C iff any higher level present.
-  --   Phase 4 computes A AND B AND C and outputs the result.
-  --   Case-split on `hasGap spec` and show the flag values match.
-  --   The fuel bound ensures the scan loop terminates. The main difficulty
-  --   is tracking the BF state through ~50 instruction steps, which requires
-  --   careful `simp` and `decide` automation.
-  -- REFERENCE: Verification of BF programs by symbolic execution;
-  --   see Turing machine verification in Carneiro (2019), "Formalizing
-  --   computability theory via partial recursive functions" (arXiv:1810.08380)
+  -- Step 1: Get the existence of a fuel value where the program terminates correctly
+  obtain ⟨n, hn_le, hn_eq⟩ := bfRunOnInput_eq_gapDetectorDirect spec
+  -- Step 2: Use the semantic equivalence
+  rw [gapDetectorDirect_eq_hasGap] at hn_eq
+  -- Step 3: Apply fuel monotonicity
+  exact bfRunOnInput_mono _ _ n fuel _ (by omega) hn_eq
 
-/-! ## 2. Bitmap Correctness -/
+/-! ## 4. Bitmap Correctness -/
 
 /-- The bitmap BF gap detector correctly computes `hasGap`.
 
 Given a finite spectrum with all energy levels below 256 and sufficient fuel,
 running `gapDetectorBitmapAST` on the bitmap encoding produces a single-byte
 output: 1 if `hasGap spec` is true, 0 if false.
-
-The fuel bound `256 + 32` accounts for:
-- Reading 32 input bytes (the bitmap encoding is always 32 bytes)
-- Bit-level scanning over up to 256 bit positions
-- Flag checking at the end
 
 The hypothesis `hbound` ensures the spectrum fits within the 256-level bitmap
 encoding. Without this bound, `encodeBitmap` silently drops levels ≥ 256,
@@ -135,22 +363,17 @@ theorem gapDetectorBitmap_correct (spec : FiniteSpectrum)
   -- SORRY STATUS: Bitmap gap detector correctness
   -- DIFFICULTY: Hard
   -- STRATEGY: Similar to the unary case but substantially more complex.
-  --   First, `gapDetectorBitmapAST` itself is sorry'd in GapDetector.lean,
-  --   so this theorem is blocked until that definition is filled.
-  --   Once the AST is concrete, the proof proceeds by:
+  --   The bitmap BF program extracts individual bits via division-by-2 loops
+  --   in BF, then checks the same three conditions (ground state present,
+  --   level 1 absent, higher level exists).
   --   1. Show `encodeBitmap spec` faithfully represents the spectrum as a
   --      32-byte bitmask (bit i of byte ⌊i/8⌋ set iff level i ∈ spec).
-  --   2. Symbolically execute the BF program, tracking:
-  --      - Bit 0 of byte 0 → ground state present (flag A)
-  --      - Bit 1 of byte 0 → level 1 absent (flag B)
-  --      - Any other set bit → higher level present (flag C)
+  --   2. Symbolically execute the BF program through the divmod2 phases.
   --   3. Show the result is A AND B AND C = hasGap spec.
-  --   The bit-manipulation loops in BF (division by 2, modular arithmetic)
-  --   each require separate loop invariant arguments.
   -- REFERENCE: Same as unary case; bitmap operations in BF are discussed
   --   in the esolangs.org Brainfuck algorithms page.
 
-/-! ## 3. Cross-Encoding Agreement -/
+/-! ## 5. Cross-Encoding Agreement -/
 
 /-- The unary and bitmap BF gap detectors agree on bounded spectra.
 
@@ -163,20 +386,14 @@ This theorem factors through the individual correctness results:
 both programs compute `hasGap spec`, so their decoded outputs must agree. -/
 theorem unary_bitmap_agree (spec : FiniteSpectrum)
     (hbound : ∀ e ∈ spec, e < 256)
-    (fuel_u fuel_b : Nat) (hfu : spec.length + 4 ≤ fuel_u) (hfb : 256 + 32 ≤ fuel_b) :
+    (fuel_u fuel_b : Nat)
+    (hfu : (encodeUnary spec).length * 20 + 1200 ≤ fuel_u)
+    (hfb : 256 + 32 ≤ fuel_b) :
     (bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel_u).map decodeUnary =
     (bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel_b).map decodeBitmap := by
-  sorry
-  -- SORRY STATUS: Cross-encoding agreement
-  -- DIFFICULTY: Medium (given the two correctness theorems above)
-  -- STRATEGY: Rewrite both sides using `gapDetectorUnary_correct` and
-  --   `gapDetectorBitmap_correct`. After rewriting, both sides simplify to
-  --   `some (decodeUnary [if hasGap spec then 1 else 0])` and
-  --   `some (decodeBitmap [if hasGap spec then 1 else 0])` respectively.
-  --   Then unfold `decodeUnary` and `decodeBitmap` — both check whether the
-  --   first output byte is nonzero — and show both return `hasGap spec`.
-  --   The final equality `some (hasGap spec) = some (hasGap spec)` is `rfl`.
-  -- REFERENCE: Standard equational reasoning; this is a corollary of the
-  --   two correctness theorems, not an independent proof obligation.
+  rw [gapDetectorUnary_correct spec fuel_u hfu]
+  rw [gapDetectorBitmap_correct spec hbound fuel_b hfb]
+  simp only [Option.map]
+  cases hasGap spec <;> simp [decodeUnary, decodeBitmap]
 
 end PhysProof

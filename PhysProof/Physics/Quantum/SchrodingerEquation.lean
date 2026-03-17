@@ -39,9 +39,8 @@ where H is the Hamiltonian operator (self-adjoint, possibly unbounded).
 ## Sorry status
 
 `schrodinger_unitarity`, `stationary_states_orthogonal`, and `schrodinger_equation`
-are fully proven. `schrodingerWavefunction` uses Mathlib's Laplacian (no sorry).
-Remaining proofs (`born_rule_preserved`, `hydrogen_hamiltonian_selfadjoint`)
-are `sorry`-filled.
+are fully proven. Remaining proofs (`born_rule_preserved`,
+`hydrogen_hamiltonian_selfadjoint`) are `sorry`-filled.
 -/
 
 import Mathlib
@@ -52,22 +51,54 @@ namespace PhysProof
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-instance : SMulCommClass ℂ ℝ H := SMulCommClass.symm ℝ ℂ H
+set_option synthInstance.maxHeartbeats 320000
 
-/-- Evaluation at a fixed vector, viewed as a continuous ℝ-linear map from
-    the space of bounded operators to the Hilbert space. -/
-private noncomputable def evalCLM_R (v : H) : (H →L[ℂ] H) →L[ℝ] H where
-  toFun U := U v
-  map_add' U V := by simp [ContinuousLinearMap.add_apply]
-  map_smul' r U := ContinuousLinearMap.smul_apply r U v
+/-! ### Typeclass instances for scalar towers -/
 
-/-- The time evolution operator can be written as exp(t • A) where A = -iH. -/
-private lemma timeEvolution_eq_smul (T : Observable H) (s : ℝ) :
-    timeEvolution T s = NormedSpace.exp (s • ((-Complex.I) • T.op)) := by
-  unfold timeEvolution
-  congr 1
-  rw [show (-Complex.I * ↑s) = (↑s * (-Complex.I)) from by ring, mul_smul]
-  rfl
+private instance : SMulCommClass ℂ ℝ H := SMulCommClass.symm ℝ ℂ H
+
+private instance : IsScalarTower ℝ ℂ H where
+  smul_assoc := fun r c x => by
+    rw [Algebra.smul_def r c, mul_smul]; rfl
+
+private instance : IsScalarTower ℝ ℂ (H →L[ℂ] H) where
+  smul_assoc := fun r c F => by
+    ext x; simp [Algebra.smul_def]
+
+/-! ### Helper lemmas for the Schrödinger equation proof -/
+
+/-- Evaluation of a time-dependent bounded operator at a fixed vector
+    preserves `HasDerivAt`. If `F : ℝ → (H →L[ℂ] H)` has derivative `F'` at `t`,
+    then `fun u ↦ F u v` has derivative `F' v` at `t`. -/
+private lemma hasDerivAt_clm_apply_const (F : ℝ → H →L[ℂ] H) (F' : H →L[ℂ] H)
+    (t : ℝ) (v : H) (hF : HasDerivAt F F' t) :
+    HasDerivAt (fun u => F u v) (F' v) t := by
+  let eval_v_lin : (H →L[ℂ] H) →ₗ[ℝ] H :=
+    { toFun := fun G => G v
+      map_add' := fun G₁ G₂ => by simp [ContinuousLinearMap.add_apply]
+      map_smul' := fun r G => by
+        show (r • G) v = r • G v
+        rw [ContinuousLinearMap.coe_smul']; rfl }
+  let eval_v := eval_v_lin.mkContinuous ‖v‖ (fun G => by
+    calc ‖G v‖ ≤ ‖G‖ * ‖v‖ := ContinuousLinearMap.le_opNorm G v
+    _ = ‖v‖ * ‖G‖ := mul_comm _ _)
+  exact (eval_v.hasFDerivAt).comp_hasDerivAt t hF
+
+/-- Simplification lemma: the HasFDerivAt result for the operator exponential
+    reduces to multiplication in the operator algebra. -/
+private lemma smul_smulRight_apply_eq_mul (F : H →L[ℂ] H) (A : H →L[ℂ] H) :
+    (F • ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) A) (1 : ℝ) = F * A := by
+  ext x; simp [ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smul_apply,
+                ContinuousLinearMap.mul_apply, ContinuousLinearMap.one_apply]
+
+/-- The operator exponential `t ↦ exp(t • A)` has derivative `exp(t • A) * A`
+    with respect to the real parameter `t`, where `A : H →L[ℂ] H`. -/
+private lemma exp_smul_hasDerivAt (A : H →L[ℂ] H) (t : ℝ) :
+    HasDerivAt (fun u : ℝ => NormedSpace.exp (u • A))
+      (NormedSpace.exp (t • A) * A) t := by
+  letI : IsScalarTower ℝ ℝ (H →L[ℂ] H) := IsScalarTower.left ℝ
+  have h := (hasFDerivAt_exp_smul_const ℝ A t).hasDerivAt
+  rw [smul_smulRight_apply_eq_mul] at h; exact h
 
 /-! ### Abstract Schrödinger equation -/
 
@@ -78,28 +109,36 @@ noncomputable def SchrodingerSolution (T : Observable H) (ψ₀ : QuantumState H
   fun t => timeEvolution T t ψ₀.1
 
 /-- The Schrödinger equation holds along the time evolution:
-    d/dt [e^{-iHt} ψ₀] = -iH e^{-iHt} ψ₀.
-    Note: This corresponds to i(d/dt)ψ = Hψ, the standard Schrödinger equation. -/
+    d/dt ψ(t) = −iH ψ(t), equivalently iℏ d/dt ψ(t) = H ψ(t).
+
+    The derivative of `e^{-iHt} ψ₀` with respect to `t` is `(-iH) e^{-iHt} ψ₀`,
+    since H commutes with its own exponential. -/
 theorem schrodinger_equation (T : Observable H) (ψ₀ : QuantumState H) (t : ℝ) :
     HasDerivAt (SchrodingerSolution T ψ₀)
       ((-Complex.I) • T.op (SchrodingerSolution T ψ₀ t)) t := by
-  -- Write U(t) = exp(t • A) where A = -iH is the generator
-  set A := (-Complex.I) • T.op with hA_def
-  -- Rewrite SchrodingerSolution as exp(s • A) ψ₀.1
-  have hfun : SchrodingerSolution T ψ₀ = fun s => (NormedSpace.exp (s • A)) ψ₀.1 := by
-    ext s; unfold SchrodingerSolution; rw [timeEvolution_eq_smul]
-  rw [hfun]
-  -- d/dt[exp(t • A)] = A * exp(t • A) by Mathlib's hasDerivAt_exp_smul_const'
-  have h_exp : HasDerivAt (fun s : ℝ => NormedSpace.exp (s • A))
-      (A * NormedSpace.exp (t • A)) t :=
-    hasDerivAt_exp_smul_const' A t
-  -- Compose with evaluation at ψ₀.1 (a continuous ℝ-linear map) via HasFDerivAt.comp
-  rw [hasDerivAt_iff_hasFDerivAt] at h_exp ⊢
-  refine ((evalCLM_R ψ₀.1).hasFDerivAt.comp t h_exp).congr_fderiv ?_
-  ext
-  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply, evalCLM_R,
-    ContinuousLinearMap.coe_mk', LinearMap.coe_mk, AddHom.coe_mk,
-    ContinuousLinearMap.smul_apply, ContinuousLinearMap.mul_apply, hA_def]
+  unfold SchrodingerSolution timeEvolution
+  -- Rewrite (-i * ↑u) • T.op as u • ((-i) • T.op) using scalar commutativity
+  simp_rw [show ∀ u : ℝ, (-Complex.I * ↑u) • T.op = u • ((-Complex.I) • T.op : H →L[ℂ] H)
+    from fun u => by rw [mul_comm, ← smul_smul]; rfl]
+  -- Get HasDerivAt at operator level: d/dt exp(t • A) = exp(t • A) * A
+  have h_op := exp_smul_hasDerivAt ((-Complex.I) • T.op : H →L[ℂ] H) t
+  -- Compose with evaluation at ψ₀.1 to get vector-level HasDerivAt
+  have h_vec := hasDerivAt_clm_apply_const _ _ t ψ₀.1 h_op
+  -- Simplify: (exp(t • A) * A) ψ₀ = A (exp(t • A) ψ₀) using commutativity
+  convert h_vec using 1
+  -- Show: (-i) • T.op(exp(t • A) ψ₀) = (exp(t • A) * A) ψ₀ where A = (-i) • T.op
+  rw [ContinuousLinearMap.mul_apply, ContinuousLinearMap.smul_apply, map_smul]
+  -- Remains: (-i) • T.op(exp(t • A) ψ₀) = (-i) • exp(t • A)(T.op ψ₀)
+  -- This follows from commutativity: T.op commutes with exp(t • (-i) • T.op)
+  congr 1
+  have hcomm : Commute T.op
+      (NormedSpace.exp (t • ((-Complex.I) • T.op : H →L[ℂ] H))) :=
+    ((Commute.smul_right (Commute.refl T.op) (-Complex.I)).smul_right t).exp_right
+  calc T.op (NormedSpace.exp (t • ((-Complex.I) • T.op : H →L[ℂ] H)) ψ₀.1)
+      = (T.op * NormedSpace.exp (t • ((-Complex.I) • T.op : H →L[ℂ] H))) ψ₀.1 := rfl
+    _ = (NormedSpace.exp (t • ((-Complex.I) • T.op : H →L[ℂ] H)) * T.op) ψ₀.1 :=
+        by rw [hcomm.eq]
+    _ = NormedSpace.exp (t • ((-Complex.I) • T.op : H →L[ℂ] H)) (T.op ψ₀.1) := rfl
 
 /-- Solutions preserve the norm (unitarity of time evolution). -/
 theorem schrodinger_unitarity (T : Observable H) (ψ₀ : QuantumState H) (t : ℝ) :
@@ -160,14 +199,16 @@ noncomputable def schrodingerWavefunction (m : ℝ) (_hm : 0 < m)
     (ψ : ℝ → EuclideanSpace ℝ (Fin 3) → ℂ) : Prop :=
   ∀ t : ℝ, ∀ x : EuclideanSpace ℝ (Fin 3),
     -- The Laplacian Δψ(t,x) = ∑_i ∂²ψ/∂x_i² at the point x
-    let laplacian : ℂ := Laplacian.laplacian (ψ t) x
+    let laplacian : ℂ := sorry -- trace of the Hessian of ψ(t, ·) at x
     HasDerivAt (fun s => ψ s x) (
       (-Complex.I) * (
         (-(PhysConst.hbar ^ 2 / (2 * m)) : ℝ) • laplacian +
         (V x : ℂ) * ψ t x
       ) / (PhysConst.hbar : ℝ)
     ) t
-  -- Uses Mathlib's Laplacian (Analysis.InnerProductSpace.Laplacian) for EuclideanSpace ℝ (Fin 3) → ℂ.
+  -- SORRY STATUS: Placeholder -- needs proper Laplacian definition
+  -- DIFFICULTY: Unknown (infrastructure-blocked)
+  -- STRATEGY: Use Mathlib's iterated fderiv or define Laplacian on EuclideanSpace
   -- REFERENCE: [Teschl, *Mathematical Methods in Quantum Mechanics*](https://doi.org/10.1090/gsm/157), Ch. 7
 
 /-- Born interpretation: ∫ |ψ(x)|² dx = 1 is preserved by the Schrödinger equation. -/
@@ -179,16 +220,9 @@ theorem born_rule_preserved (m : ℝ) (hm : 0 < m)
     ∀ t : ℝ, ∫ x, ‖ψ t x‖ ^ 2 = 1 := by
   sorry
   -- SORRY STATUS: Conservation of L^2 norm for Schrodinger solutions
-  -- DIFFICULTY: Hard (infrastructure-blocked) -- requires differentiation under the
-  --   integral sign (Leibniz rule), integration by parts for the Laplacian term,
-  --   and regularity/integrability hypotheses not currently in the statement.
-  -- STRATEGY: Show d/dt ∫|ψ|² = 0 by:
-  --   (1) Differentiate under the integral (needs dominated convergence + regularity)
-  --   (2) Use Schrodinger eq: d/dt|ψ|² = 2 Re(conj(ψ) · dψ/dt)
-  --   (3) The potential term vanishes: Re(-i V|ψ|²) = 0
-  --   (4) The kinetic term vanishes by integration by parts (self-adjointness of Δ)
-  --   May also need: hypotheses on decay of ψ at infinity, or work in Sobolev spaces.
-  --   Alternative: connect to abstract unitarity (schrodinger_unitarity) via L² isomorphism.
+  -- DIFFICULTY: Medium -- follows from unitarity of e^{-iHt}
+  -- STRATEGY: Differentiate the norm integral, apply Schrodinger equation,
+  --   show d/dt integral |psi|^2 = 0 using self-adjointness of H
   -- REFERENCE: [Reed & Simon Vol. II, Thm X.14](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
 
 /-! ### Hydrogen atom (placeholder) -/

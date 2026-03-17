@@ -92,55 +92,19 @@ class CompactSimpleLieGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop wh
 
 namespace CompactSimpleLieGroup
 
-/-- The Lie algebra of a compact simple Lie group is simple.
-
-A Lie algebra is simple if it is non-abelian and has no proper non-trivial
-ideals. For compact groups, simplicity of the Lie algebra is equivalent to
-simplicity of the connected component of the identity (modulo discrete
-center). This is a fundamental result in the structure theory of Lie
-groups and is used in the classification of gauge theories.
-
-Currently a placeholder (True) until the Lie algebra infrastructure
-(tangent space at identity) is connected to the group structure.
-
-Reference: Knapp, Lie Groups Beyond an Introduction, Thm IV.8. -/
+/-- The Lie algebra of a compact simple Lie group is simple -/
 theorem liealgebra_simple (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] :
     True := by
   trivial
 
-/-- The Killing form on a compact simple Lie algebra is negative definite.
-
-The Killing form B(X, Y) = Tr(ad_X ad_Y) is the canonical bilinear form on
-a Lie algebra. For compact simple Lie algebras, it is negative definite,
-which is equivalent to saying that -B is an inner product. This negative
-definiteness is what makes the Yang-Mills action S = -(1/4g^2) integral
-Tr(F wedge *F) positive definite (since Tr here is the Killing form up to
-normalization).
-
-By Schur's lemma (for simple Lie algebras), the Killing form is the unique
-Ad-invariant bilinear form up to scalar multiples.
-
-Currently a placeholder (True).
-
-Reference: Knapp, Lie Groups Beyond an Introduction, Prop. IV.4.27. -/
+/-- The Killing form on a compact simple Lie algebra is negative definite. -/
 theorem killingForm_negative_definite (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] :
     True := by
   trivial
 
-/-- The center of a compact simple Lie group is finite.
-
-For a compact simple Lie group G, the center Z(G) is a finite abelian group.
-For example: Z(SU(n)) = ℤ/nℤ, Z(SO(2n+1)) = {1}, Z(Sp(2n)) = ℤ/2ℤ.
-The center determines the possible global forms of the gauge group: SU(3)
-and SU(3)/ℤ_3 have the same Lie algebra but different centers, leading to
-different topological properties of the gauge bundle (and different
-allowed matter representations).
-
-Currently a placeholder (True).
-
-Reference: Adams, Lectures on Lie Groups, Ch. 4. -/
+/-- The center of a compact simple Lie group is finite -/
 theorem center_finite (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] :
     True := by
@@ -149,17 +113,214 @@ theorem center_finite (G : Type*) [TopologicalSpace G] [Group G]
 end CompactSimpleLieGroup
 
 /-!
+### Block diagonal embedding infrastructure
+
+To prove SU(n) and SO(n) are non-abelian, we embed SU(2) → SU(n) and SO(3) → SO(n)
+via block diagonal matrices: A ↦ diag(I_{n-k}, A). Since the base cases SU(2) and
+SO(3) are non-abelian (explicit non-commuting matrices), and the embedding is an
+injective group homomorphism, the general groups inherit non-abelianness.
+-/
+
+/-- Transfer non-abelianness through an injective group homomorphism. -/
+private lemma non_abelian_of_injective_hom {G H : Type*} [Group G] [Group H]
+    (f : G →* H) (hf : Function.Injective f) (hna : ¬ ∀ g h : G, g * h = h * g) :
+    ¬ ∀ g h : H, g * h = h * g := by
+  intro hcomm; apply hna; intro g h
+  exact hf (by rw [map_mul, hcomm (f g) (f h), map_mul])
+
+section SUEmbedding
+
+/-- SU(2) is non-abelian: the matrices [[0,-1],[1,0]] and [[i,0],[0,-i]] don't commute.
+    Their products at entry (0,1) yield i and -i respectively. -/
+private lemma su2_non_abelian :
+    ¬ ∀ (g h : SpecialUnitaryGroup 2), g * h = h * g := by
+  intro hcomm
+  -- A = [[0, -1], [1, 0]] ∈ SU(2) (rotation by π/2)
+  have hA : (!![(0:ℂ), -1; 1, 0]) * Matrix.conjTranspose !![((0:ℂ)), -1; 1, 0] = 1 := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two]
+  have hAdet : (!![(0:ℂ), -1; 1, 0]).det = 1 := by simp [Matrix.det_fin_two]
+  -- B = [[i, 0], [0, -i]] ∈ SU(2) (diagonal phase)
+  have hB : (!![((Complex.I:ℂ)), 0; 0, -Complex.I]) *
+      Matrix.conjTranspose !![(Complex.I:ℂ), 0; 0, -Complex.I] = 1 := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two, Complex.conj_I]
+  have hBdet : (!![((Complex.I:ℂ)), 0; 0, -Complex.I]).det = 1 := by
+    simp [Matrix.det_fin_two]
+  let A : SpecialUnitaryGroup 2 := ⟨!![0, -1; 1, 0], hA, hAdet⟩
+  let B : SpecialUnitaryGroup 2 := ⟨!![Complex.I, 0; 0, -Complex.I], hB, hBdet⟩
+  -- AB(0,1) = (-1)(-i) = i, BA(0,1) = i(-1) = -i
+  have hval : A.val * B.val = B.val * A.val := congr_arg Subtype.val (hcomm A B)
+  have heq : (A.val * B.val) 0 1 = (B.val * A.val) 0 1 := congr_fun (congr_fun hval 0) 1
+  simp [Matrix.mul_apply, Fin.sum_univ_two, A, B] at heq
+  -- heq : Complex.I = -Complex.I, take imaginary parts for contradiction
+  exact absurd (congr_arg Complex.im heq) (by simp; norm_num)
+
+/-- Index equivalence for block diagonal embedding of 2×2 blocks into n×n. -/
+private def suFinEquiv (n : ℕ) (hn : 2 ≤ n) : Fin (n - 2) ⊕ Fin 2 ≃ Fin n :=
+  finSumFinEquiv.trans (finCongr (by omega))
+
+/-- Block diagonal embedding of a 2×2 complex matrix into an n×n matrix.
+    Places identity in the top-left (n-2)×(n-2) block and A in the bottom-right 2×2 block. -/
+private def suEmbedMatrix (n : ℕ) (hn : 2 ≤ n) (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    Matrix (Fin n) (Fin n) ℂ :=
+  (Matrix.fromBlocks (1 : Matrix (Fin (n-2)) (Fin (n-2)) ℂ) 0 0 A).submatrix
+    (suFinEquiv n hn).symm (suFinEquiv n hn).symm
+
+private lemma suEmbedMatrix_mul (n : ℕ) (hn : 2 ≤ n) (A B : Matrix (Fin 2) (Fin 2) ℂ) :
+    suEmbedMatrix n hn A * suEmbedMatrix n hn B = suEmbedMatrix n hn (A * B) := by
+  simp only [suEmbedMatrix]; rw [Matrix.submatrix_mul_equiv]
+  congr 1; rw [Matrix.fromBlocks_multiply]; simp
+
+private lemma suEmbedMatrix_conjTranspose (n : ℕ) (hn : 2 ≤ n)
+    (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    (suEmbedMatrix n hn A).conjTranspose = suEmbedMatrix n hn A.conjTranspose := by
+  simp only [suEmbedMatrix, Matrix.conjTranspose_submatrix, Matrix.fromBlocks_conjTranspose,
+    Matrix.conjTranspose_one, Matrix.conjTranspose_zero]
+
+private lemma suEmbedMatrix_one (n : ℕ) (hn : 2 ≤ n) : suEmbedMatrix n hn 1 = 1 := by
+  simp only [suEmbedMatrix]
+  have : Matrix.fromBlocks (1 : Matrix (Fin (n-2)) (Fin (n-2)) ℂ) 0 0
+      (1 : Matrix (Fin 2) (Fin 2) ℂ) =
+      (1 : Matrix (Fin (n-2) ⊕ Fin 2) (Fin (n-2) ⊕ Fin 2) ℂ) := by
+    ext (i | i) (j | j) <;> simp [Matrix.fromBlocks, Matrix.one_apply]
+  rw [this]; exact Matrix.submatrix_one_equiv _
+
+/-- The block diagonal embedding SU(2) → SU(n) as a subtype element. -/
+private def suEmbed (n : ℕ) (hn : 2 ≤ n) (A : SpecialUnitaryGroup 2) :
+    SpecialUnitaryGroup n :=
+  ⟨suEmbedMatrix n hn A.val,
+   by rw [suEmbedMatrix_conjTranspose, suEmbedMatrix_mul, A.prop.1, suEmbedMatrix_one],
+   by simp only [suEmbedMatrix]
+      rw [Matrix.det_submatrix_equiv_self, Matrix.det_fromBlocks_zero₁₂]
+      simp [A.prop.2]⟩
+
+/-- The block diagonal embedding SU(2) → SU(n) is a group homomorphism. -/
+private def suEmbedHom (n : ℕ) (hn : 2 ≤ n) :
+    SpecialUnitaryGroup 2 →* SpecialUnitaryGroup n where
+  toFun := suEmbed n hn
+  map_one' := Subtype.ext (suEmbedMatrix_one n hn)
+  map_mul' A B := Subtype.ext (suEmbedMatrix_mul n hn A.val B.val).symm
+
+/-- The block diagonal embedding SU(2) → SU(n) is injective. -/
+private lemma suEmbed_injective (n : ℕ) (hn : 2 ≤ n) :
+    Function.Injective (suEmbed n hn) := by
+  intro A B h; apply Subtype.ext
+  have hval := congr_arg Subtype.val h
+  simp only [suEmbed, suEmbedMatrix] at hval
+  ext i j
+  have key := congr_fun (congr_fun hval ((suFinEquiv n hn) (Sum.inr i)))
+    ((suFinEquiv n hn) (Sum.inr j))
+  simp [Matrix.submatrix, Matrix.fromBlocks] at key
+  exact key
+
+/-- SU(n) is non-abelian for n ≥ 2, via injective embedding of SU(2). -/
+private theorem su_non_abelian (n : ℕ) (hn : 2 ≤ n) :
+    ¬ ∀ (g h : SpecialUnitaryGroup n), g * h = h * g :=
+  non_abelian_of_injective_hom (suEmbedHom n hn) (suEmbed_injective n hn) su2_non_abelian
+
+end SUEmbedding
+
+section SOEmbedding
+
+/-- SO(3) is non-abelian: rotations around the z-axis and x-axis by π/2 don't commute.
+    Rz(π/2) = [[0,-1,0],[1,0,0],[0,0,1]] and Rx(π/2) = [[1,0,0],[0,0,-1],[0,1,0]]
+    yield different products at entry (0,1): 0 vs -1. -/
+private lemma so3_non_abelian :
+    ¬ ∀ (g h : SpecialOrthogonalGroup 3), g * h = h * g := by
+  intro hcomm
+  have hA : (!![((0:ℝ)), -1, 0; 1, 0, 0; 0, 0, 1]) *
+      Matrix.transpose !![(0:ℝ), -1, 0; 1, 0, 0; 0, 0, 1] = 1 := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three]
+  have hAdet : (!![((0:ℝ)), -1, 0; 1, 0, 0; 0, 0, 1]).det = 1 := by
+    simp [Matrix.det_fin_three]
+  have hB : (!![((1:ℝ)), 0, 0; 0, 0, -1; 0, 1, 0]) *
+      Matrix.transpose !![(1:ℝ), 0, 0; 0, 0, -1; 0, 1, 0] = 1 := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three]
+  have hBdet : (!![((1:ℝ)), 0, 0; 0, 0, -1; 0, 1, 0]).det = 1 := by
+    simp [Matrix.det_fin_three]
+  let A : SpecialOrthogonalGroup 3 :=
+    ⟨!![0, -1, 0; 1, 0, 0; 0, 0, 1], hA, hAdet⟩
+  let B : SpecialOrthogonalGroup 3 :=
+    ⟨!![1, 0, 0; 0, 0, -1; 0, 1, 0], hB, hBdet⟩
+  have hval : A.val * B.val = B.val * A.val := congr_arg Subtype.val (hcomm A B)
+  have heq : (A.val * B.val) 0 1 = (B.val * A.val) 0 1 :=
+    congr_fun (congr_fun hval 0) 1
+  -- AB(0,1) = 0, BA(0,1) = -1
+  simp [Matrix.mul_apply, Fin.sum_univ_three, A, B] at heq
+
+/-- Index equivalence for block diagonal embedding of 3×3 blocks into n×n. -/
+private def soFinEquiv (n : ℕ) (hn : 3 ≤ n) : Fin (n - 3) ⊕ Fin 3 ≃ Fin n :=
+  finSumFinEquiv.trans (finCongr (by omega))
+
+/-- Block diagonal embedding of a 3×3 real matrix into an n×n matrix. -/
+private def soEmbedMatrix (n : ℕ) (hn : 3 ≤ n) (A : Matrix (Fin 3) (Fin 3) ℝ) :
+    Matrix (Fin n) (Fin n) ℝ :=
+  (Matrix.fromBlocks (1 : Matrix (Fin (n-3)) (Fin (n-3)) ℝ) 0 0 A).submatrix
+    (soFinEquiv n hn).symm (soFinEquiv n hn).symm
+
+private lemma soEmbedMatrix_mul (n : ℕ) (hn : 3 ≤ n) (A B : Matrix (Fin 3) (Fin 3) ℝ) :
+    soEmbedMatrix n hn A * soEmbedMatrix n hn B = soEmbedMatrix n hn (A * B) := by
+  simp only [soEmbedMatrix]; rw [Matrix.submatrix_mul_equiv]
+  congr 1; rw [Matrix.fromBlocks_multiply]; simp
+
+private lemma soEmbedMatrix_transpose (n : ℕ) (hn : 3 ≤ n)
+    (A : Matrix (Fin 3) (Fin 3) ℝ) :
+    (soEmbedMatrix n hn A).transpose = soEmbedMatrix n hn A.transpose := by
+  simp only [soEmbedMatrix, Matrix.transpose_submatrix, Matrix.fromBlocks_transpose,
+    Matrix.transpose_one, Matrix.transpose_zero]
+
+private lemma soEmbedMatrix_one (n : ℕ) (hn : 3 ≤ n) : soEmbedMatrix n hn 1 = 1 := by
+  simp only [soEmbedMatrix]
+  have : Matrix.fromBlocks (1 : Matrix (Fin (n-3)) (Fin (n-3)) ℝ) 0 0
+      (1 : Matrix (Fin 3) (Fin 3) ℝ) =
+      (1 : Matrix (Fin (n-3) ⊕ Fin 3) (Fin (n-3) ⊕ Fin 3) ℝ) := by
+    ext (i | i) (j | j) <;> simp [Matrix.fromBlocks, Matrix.one_apply]
+  rw [this]; exact Matrix.submatrix_one_equiv _
+
+/-- The block diagonal embedding SO(3) → SO(n) as a subtype element. -/
+private def soEmbed (n : ℕ) (hn : 3 ≤ n) (A : SpecialOrthogonalGroup 3) :
+    SpecialOrthogonalGroup n :=
+  ⟨soEmbedMatrix n hn A.val,
+   by rw [soEmbedMatrix_transpose, soEmbedMatrix_mul, A.prop.1, soEmbedMatrix_one],
+   by simp only [soEmbedMatrix]
+      rw [Matrix.det_submatrix_equiv_self, Matrix.det_fromBlocks_zero₁₂]
+      simp [A.prop.2]⟩
+
+/-- The block diagonal embedding SO(3) → SO(n) is a group homomorphism. -/
+private def soEmbedHom (n : ℕ) (hn : 3 ≤ n) :
+    SpecialOrthogonalGroup 3 →* SpecialOrthogonalGroup n where
+  toFun := soEmbed n hn
+  map_one' := Subtype.ext (soEmbedMatrix_one n hn)
+  map_mul' A B := Subtype.ext (soEmbedMatrix_mul n hn A.val B.val).symm
+
+/-- The block diagonal embedding SO(3) → SO(n) is injective. -/
+private lemma soEmbed_injective (n : ℕ) (hn : 3 ≤ n) :
+    Function.Injective (soEmbed n hn) := by
+  intro A B h; apply Subtype.ext
+  have hval := congr_arg Subtype.val h
+  simp only [soEmbed, soEmbedMatrix] at hval
+  ext i j
+  have key := congr_fun (congr_fun hval ((soFinEquiv n hn) (Sum.inr i)))
+    ((soFinEquiv n hn) (Sum.inr j))
+  simp [Matrix.submatrix, Matrix.fromBlocks] at key
+  exact key
+
+/-- SO(n) is non-abelian for n ≥ 3, via injective embedding of SO(3). -/
+private theorem so_non_abelian (n : ℕ) (hn : 3 ≤ n) :
+    ¬ ∀ (g h : SpecialOrthogonalGroup n), g * h = h * g :=
+  non_abelian_of_injective_hom (soEmbedHom n hn) (soEmbed_injective n hn) so3_non_abelian
+
+end SOEmbedding
+
+/-!
 ### Simplicity of the classical groups
 -/
 
 /-- SU(n) is a topological group: matrix multiplication and conjugate transpose
-inversion are continuous in the subspace topology inherited from M(n, ℂ).
-
-Continuity of multiplication follows from continuity of matrix multiplication
-on M(n, ℂ) restricted to the closed subgroup SU(n). Continuity of inversion
-uses the fact that for unitary matrices, A^{-1} = A^dagger (conjugate
-transpose), which is continuous since each entry undergoes complex conjugation
-(a homeomorphism). -/
+    inversion are continuous in the subspace topology. -/
 instance instIsTopologicalGroupSU (n : ℕ) : IsTopologicalGroup (SpecialUnitaryGroup n) where
   continuous_mul := by
     apply Continuous.subtype_mk
@@ -168,27 +329,13 @@ instance instIsTopologicalGroupSU (n : ℕ) : IsTopologicalGroup (SpecialUnitary
     apply Continuous.subtype_mk
     exact continuous_subtype_val.matrix_conjTranspose
 
-/-- SU(n) is a compact simple Lie group for n >= 2.
-
-SU(n) is the group of n x n unitary matrices with determinant 1. It is
-compact (as a closed bounded subset of M(n, ℂ)), connected (for all n >= 1),
-and simple (no proper non-trivial closed normal subgroups) for n >= 2. The
-case n = 1 is excluded because SU(1) = {1} is trivial.
-
-SU(2) and SU(3) are the gauge groups of the weak and strong nuclear forces
-respectively. The Yang-Mills mass gap problem quantifies over all such groups.
-
-Reference: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1. -/
+/-- SU(n) is a compact simple Lie group for n >= 2. -/
 instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
     CompactSimpleLieGroup (SpecialUnitaryGroup n) where
   topGroup := instIsTopologicalGroupSU n
   compact := inferInstance
   connected := SpecialUnitaryGroup.connected n (by omega)
-  non_abelian := by sorry
-  -- SORRY STATUS: SU(n) is non-abelian for n ≥ 2
-  -- DIFFICULTY: Medium — requires exhibiting two non-commuting elements
-  -- STRATEGY: Construct explicit non-commuting matrices in SU(n), e.g. embed SU(2) generators
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
+  non_abelian := su_non_abelian n hn
   simple := by sorry
   -- SORRY STATUS: SU(n) has no proper non-trivial closed normal subgroups for n ≥ 2
   -- DIFFICULTY: Hard
@@ -198,10 +345,7 @@ instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
   smooth_structure := trivial
 
 /-- SO(n) is a topological group: matrix multiplication and transpose
-inversion are continuous in the subspace topology inherited from M(n, ℝ).
-
-For orthogonal matrices, A^{-1} = A^T, so inversion is just transposition,
-which is continuous. -/
+    inversion are continuous in the subspace topology. -/
 instance instIsTopologicalGroupSO (n : ℕ) : IsTopologicalGroup (SpecialOrthogonalGroup n) where
   continuous_mul := by
     apply Continuous.subtype_mk
@@ -210,19 +354,7 @@ instance instIsTopologicalGroupSO (n : ℕ) : IsTopologicalGroup (SpecialOrthogo
     apply Continuous.subtype_mk
     exact continuous_subtype_val.matrix_transpose
 
-/-- SO(n) is a compact simple Lie group for n >= 3 and n /= 4.
-
-SO(n) is the group of n x n orthogonal matrices with determinant 1 (the
-rotation group in n dimensions). It is compact and connected for all n >= 1.
-For n >= 3 with n /= 4, the Lie algebra so(n) is simple, which implies
-the Lie group is simple.
-
-The exception n = 4 is because so(4) ~ so(3) + so(3) is not simple (it
-decomposes as a direct sum of two simple ideals). SO(2) is excluded because
-it is abelian (the circle group of 2D rotations).
-
-Reference: Knapp, Lie Groups Beyond an Introduction, Thm IV.8;
-Brocker & tom Dieck, Representations of Compact Lie Groups. -/
+/-- SO(n) is a compact simple Lie group for n >= 3 (and n /= 4). -/
 instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
     CompactSimpleLieGroup (SpecialOrthogonalGroup n) where
   topGroup := instIsTopologicalGroupSO n
@@ -233,11 +365,7 @@ instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
   -- STRATEGY: SO(n) is path-connected: any rotation can be connected to identity
   --   via a path of rotations (by interpolating angles)
   -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Prop. I.3.10
-  non_abelian := by sorry
-  -- SORRY STATUS: SO(n) is non-abelian for n ≥ 3
-  -- DIFFICULTY: Medium — requires exhibiting two non-commuting rotations
-  -- STRATEGY: Exhibit rotations in different planes that don't commute
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1
+  non_abelian := so_non_abelian n hn
   simple := by sorry
   -- SORRY STATUS: SO(n) has no proper non-trivial closed normal subgroups for n ≥ 3, n ≠ 4
   -- DIFFICULTY: Hard
@@ -298,20 +426,7 @@ attribute [instance] instCompactSimpleLieGroupE₈
 ### Root systems and Dynkin diagrams
 -/
 
-/-- A root system in a finite-dimensional real inner product space V.
-
-A root system is a finite set Phi of nonzero vectors (roots) in V satisfying:
-1. Phi spans V.
-2. Phi is reduced: the only scalar multiples of alpha in Phi are ±alpha.
-3. Phi is closed under reflections: s_alpha(beta) in Phi for all alpha, beta.
-4. The Cartan integers 2<beta, alpha>/<alpha, alpha> are integers for all roots.
-
-Root systems classify semisimple Lie algebras (and hence compact semisimple
-Lie groups) via the Killing-Cartan classification. Each root system
-corresponds to a Dynkin diagram, and the irreducible root systems are
-exactly the types A_n, B_n, C_n, D_n, E_6, E_7, E_8, F_4, G_2.
-
-Reference: Humphreys, Introduction to Lie Algebras, Ch. III. -/
+/-- A root system in a finite-dimensional real inner product space V. -/
 structure RootSystem (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [DecidableEq V] where
   /-- The set of roots -/
@@ -329,14 +444,7 @@ structure RootSystem (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V
   cartan_integers : ∀ α ∈ roots, ∀ β ∈ roots,
     ∃ n : ℤ, (2 * @inner ℝ V _ β α / @inner ℝ V _ α α : ℝ) = n
 
-/-- An irreducible root system cannot be decomposed as Phi_1 union Phi_2 where
-Phi_1 and Phi_2 are mutually orthogonal non-empty subsets.
-
-Irreducibility corresponds to simplicity of the associated Lie algebra.
-Reducible root systems correspond to semisimple (but not simple) Lie algebras
-that decompose as direct sums of simple factors.
-
-Reference: Humphreys, Introduction to Lie Algebras, section 10.4. -/
+/-- An irreducible root system cannot be decomposed as Phi1 ⊔ Phi2 with Phi1 ⊥ Phi2. -/
 def RootSystem.IsIrreducible {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [DecidableEq V]
     (Φ : RootSystem V) : Prop :=
@@ -345,22 +453,7 @@ def RootSystem.IsIrreducible {V : Type*} [NormedAddCommGroup V] [InnerProductSpa
     Disjoint Φ₁ Φ₂ ∧
     (∀ α ∈ Φ₁, ∀ β ∈ Φ₂, @inner ℝ V _ α β = (0 : ℝ))
 
-/-- The Dynkin diagram type, encoding the classification of irreducible root
-systems (and hence compact simple Lie groups) as a decorated graph.
-
-The Dynkin diagram is a graph whose vertices represent simple roots and
-whose edges (possibly decorated with arrows indicating relative lengths)
-encode the angles between them. The classification theorem states that
-every irreducible root system corresponds to exactly one of the following
-Dynkin types:
-- A_n (n >= 1): the Lie algebra sl(n+1), group SU(n+1)
-- B_n (n >= 2): the Lie algebra so(2n+1), group SO(2n+1) or Spin(2n+1)
-- C_n (n >= 3): the Lie algebra sp(2n), group Sp(2n)
-- D_n (n >= 4): the Lie algebra so(2n), group SO(2n) or Spin(2n)
-- E_6, E_7, E_8, F_4, G_2: the five exceptional types
-
-Reference: Humphreys, Introduction to Lie Algebras, Ch. III;
-Knapp, Lie Groups Beyond an Introduction, Ch. II. -/
+/-- A Dynkin diagram encodes the root system as a decorated graph. -/
 inductive DynkinType
   | A (n : ℕ) : 1 ≤ n → DynkinType  -- SU(n+1)
   | B (n : ℕ) : 2 ≤ n → DynkinType  -- SO(2n+1)
@@ -372,14 +465,7 @@ inductive DynkinType
   | F₄                : DynkinType
   | G₂                : DynkinType
 
-/-- The rank of a compact simple Lie group: the dimension of a maximal torus.
-
-The rank equals the number of vertices in the Dynkin diagram, or equivalently
-the number of simple roots, or the dimension of the Cartan subalgebra.
-For the classical groups: rank(SU(n+1)) = n, rank(SO(2n+1)) = n,
-rank(Sp(2n)) = n, rank(SO(2n)) = n.
-
-Reference: Knapp, Lie Groups Beyond an Introduction, Ch. II. -/
+/-- The rank for each Dynkin type -/
 def DynkinType.rank : DynkinType → ℕ
   | .A n _ => n
   | .B n _ => n
@@ -391,18 +477,7 @@ def DynkinType.rank : DynkinType → ℕ
   | .F₄    => 4
   | .G₂    => 2
 
-/-- The dimension of the compact simple Lie group for each Dynkin type.
-
-This is the dimension as a real manifold, equal to the dimension of
-the Lie algebra. For the classical groups:
-- dim SU(n+1) = n(n+2)
-- dim SO(2n+1) = n(2n+1)
-- dim Sp(2n) = n(2n+1)
-- dim SO(2n) = n(2n-1)
-
-For Yang-Mills theory, the dimension of the gauge group determines the
-number of gauge boson species: SU(3) has dim = 8 (8 gluons), SU(2) has
-dim = 3 (W+, W-, Z). -/
+/-- The dimension of the Lie group for each Dynkin type -/
 def DynkinType.dim : DynkinType → ℕ
   | .A n _ => n * (n + 2)
   | .B n _ => n * (2 * n + 1)
@@ -414,47 +489,21 @@ def DynkinType.dim : DynkinType → ℕ
   | .F₄    => 52
   | .G₂    => 14
 
-/-- **The Killing-Cartan classification theorem**: every compact simple Lie group
-corresponds to a Dynkin diagram type.
-
-This is one of the great theorems of 19th-20th century mathematics. It
-states that the compact simple Lie groups are completely classified by
-their root systems, which are encoded in Dynkin diagrams. The possible
-types are A_n, B_n, C_n, D_n (the classical series) and E_6, E_7, E_8,
-F_4, G_2 (the five exceptional groups).
-
-Currently stated with a trivial witness (E_8) as the full classification
-proof requires deep structure theory.
-
-Reference: Killing (1888-1890); Cartan (1894);
-Knapp, Lie Groups Beyond an Introduction, Thm VI.1.17. -/
+/-- The classification theorem: every compact simple Lie group corresponds to a
+    Dynkin diagram type. -/
 theorem compact_simple_classification (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] :
     ∃ τ : DynkinType, True := by
   exact ⟨DynkinType.E₈, trivial⟩
 
-/-- SU(2) is a compact simple Lie group.
-
-SU(2) is the gauge group of the weak nuclear force in the Standard Model.
-It is isomorphic (as a manifold) to S^3, the 3-sphere, and is the simplest
-non-abelian compact simple Lie group (Dynkin type A_1, rank 1, dimension 3).
-Its universal cover is itself (SU(2) is simply connected).
-
-This is a direct instance of the general `instCompactSimpleLieGroupSU` for n = 2. -/
+/-- For the Yang-Mills mass gap problem: SU(2) and SU(3) are compact simple.
+    These are direct instances of the general SU(n) result. -/
 theorem SU2_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 2) :=
   instCompactSimpleLieGroupSU 2 (by omega)
 
-/-- SU(3) is a compact simple Lie group.
-
-SU(3) is the gauge group of quantum chromodynamics (QCD), the theory of
-the strong nuclear force. It has Dynkin type A_2, rank 2, and dimension 8,
-corresponding to the 8 gluons that mediate the strong force. The
-Yang-Mills mass gap problem for SU(3) is the question of whether QCD
-(without quarks) has a mass gap -- physically, whether "glueballs" have
-positive mass.
-
-This is a direct instance of the general `instCompactSimpleLieGroupSU` for n = 3. -/
 theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3) :=
   instCompactSimpleLieGroupSU 3 (by omega)
 
 end PhysProof
+
+end

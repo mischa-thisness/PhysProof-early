@@ -62,17 +62,7 @@ variable {PB : PrincipalBundle G P M}
 ### Additional gauge transformation operations
 -/
 
-/-- Composition of two gauge transformations.
-
-If f₁ corresponds to G-valued function g₁ : M → G and f₂ to g₂ : M → G
-(via `GaugeTransformation.determined_by_function`), then f₁ ∘ f₂
-corresponds to g₁ · g₂ : M → G (pointwise multiplication).
-
-Composition is the group multiplication in the gauge group Aut(P),
-the infinite-dimensional group of all bundle automorphisms of P
-covering the identity on M.
-
-Reference: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 4. -/
+/-- Composition of gauge transformations. -/
 def GaugeTransformation.comp'
     (f₁ f₂ : GaugeTransformation PB) : GaugeTransformation PB where
   toFun := f₁.toFun ∘ f₂.toFun
@@ -83,67 +73,103 @@ def GaugeTransformation.comp'
     intro p g
     simp [Function.comp, f₁.equivariant, f₂.equivariant]
 
-/-- The identity gauge transformation, acting as the identity on the total space P.
-
-This corresponds to the constant function g(x) = 1 ∈ G for all x ∈ M.
-It is the neutral element of the gauge group Aut(P). Under the identity
-gauge transformation, the connection is unchanged: A^id = A. -/
+/-- Identity gauge transformation. -/
 def GaugeTransformation.one' : GaugeTransformation PB where
   toFun := _root_.id
   continuous_toFun := continuous_id
   covers_id := by intro p; rfl
   equivariant := by intro p g; rfl
 
-/-- The inverse of a gauge transformation.
+/-- The gauge element at p: the unique g such that f(p) = g • p.
+    Since f covers the identity, f(p) is in the same fiber as p, so such g exists
+    and is unique by fiber_is_torsor. -/
+noncomputable def GaugeTransformation.gaugeElement
+    (f : GaugeTransformation PB) (p : P) : G :=
+  (PB.fiber_is_torsor p (f.toFun p) (f.covers_id p).symm).choose
 
-If f corresponds to the G-valued function g : M → G (so f(p) = g(π(p)) · p),
-then f⁻¹ corresponds to g⁻¹ : M → G (so f⁻¹(p) = g(π(p))⁻¹ · p).
-This is the group inverse in the gauge group Aut(P).
+theorem GaugeTransformation.gaugeElement_spec
+    (f : GaugeTransformation PB) (p : P) :
+    (f.gaugeElement p) • p = f.toFun p :=
+  (PB.fiber_is_torsor p (f.toFun p) (f.covers_id p).symm).choose_spec.1
 
-Under the inverse gauge transformation, if A^g = Ad(g⁻¹)A + g⁻¹dg
-then (A^g)^{g⁻¹} = A, recovering the original connection.
+theorem GaugeTransformation.gaugeElement_unique
+    (f : GaugeTransformation PB) (p : P) (g : G)
+    (hg : g • p = f.toFun p) : g = f.gaugeElement p := by
+  have h := (PB.fiber_is_torsor p (f.toFun p) (f.covers_id p).symm).choose_spec.2
+  exact h g hg
 
-Reference: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 4. -/
+-- The gauge element transforms under the G-action as:
+-- gaugeElement f (g • p) = g * gaugeElement f p * g⁻¹
+-- This follows from equivariance of f.
+
+/-- Inverse gauge transformation.
+    For each p, f(p) = gaugeElement(p) • p, so f⁻¹(p) = gaugeElement(p)⁻¹ • p.
+    This is well-defined because the gauge element is constant on fibers (up to conjugation),
+    but for the inverse we define it fiberwise using the gauge element of p itself. -/
 noncomputable def GaugeTransformation.inv'
     (f : GaugeTransformation PB) : GaugeTransformation PB where
-  toFun := sorry
-  -- SORRY STATUS: Inverse gauge transformation requires constructing the inverse map
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Use equivariance and fiber_is_torsor: for each p, f(p) = g(pi(p)) . p, so f^{-1}(p) = g(pi(p))^{-1} . p
-  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 4 (https://doi.org/10.1093/oso/9780198535539.001.0001)
+  toFun := fun p => (f.gaugeElement p)⁻¹ • p
   continuous_toFun := sorry
-  covers_id := by sorry
-  equivariant := by sorry
+  -- SORRY STATUS: Continuity of the inverse gauge transformation
+  -- DIFFICULTY: Medium (requires showing gaugeElement is continuous, which needs smooth structure)
+  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 4
+  covers_id := by
+    intro p
+    rw [PB.action_preserves_fiber]
+  equivariant := by
+    intro p g
+    -- Need: (gaugeElement f (g • p))⁻¹ • (g • p) = g • ((gaugeElement f p)⁻¹ • p)
+    -- gaugeElement f (g • p) is the unique h such that h • (g • p) = f(g • p) = g • f(p)
+    -- = g • (gaugeElement f p • p). So h • g • p = g • gaugeElement f p • p
+    -- i.e. h = g * gaugeElement f p * g⁻¹ (by freeness).
+    -- Then h⁻¹ = g * (gaugeElement f p)⁻¹ * g⁻¹
+    -- h⁻¹ • (g • p) = (g * (gaugeElement f p)⁻¹ * g⁻¹) • (g • p)
+    --               = (g * (gaugeElement f p)⁻¹) • p = g • ((gaugeElement f p)⁻¹ • p). ✓
+    -- First, establish what gaugeElement f (g • p) is
+    have hfgp : f.toFun (g • p) = g • f.toFun p := f.equivariant p g
+    have hgep : (f.gaugeElement p) • p = f.toFun p := f.gaugeElement_spec p
+    -- gaugeElement f (g • p) • (g • p) = f(g • p) = g • f(p) = g • (gaugeElement f p • p)
+    have hge_gp_spec : (f.gaugeElement (g • p)) • (g • p) = f.toFun (g • p) :=
+      f.gaugeElement_spec (g • p)
+    -- So gaugeElement(g•p) • g • p = g • gaugeElement(p) • p
+    -- i.e. (gaugeElement(g•p) * g) • p = (g * gaugeElement(p)) • p  (by mul_smul)
+    have h1 : (f.gaugeElement (g • p) * g) • p = (g * f.gaugeElement p) • p := by
+      rw [mul_smul, hge_gp_spec, hfgp, ← hgep, ← mul_smul]
+    -- By freeness: gaugeElement(g•p) * g = g * gaugeElement(p)
+    have h2 : f.gaugeElement (g • p) * g = g * f.gaugeElement p := by
+      have h3 : ((f.gaugeElement (g • p) * g)⁻¹ * (g * f.gaugeElement p)) • p = p := by
+        rw [mul_smul, ← h1, ← mul_smul, inv_mul_cancel, one_smul]
+      have h4 := PB.action_free p _ h3
+      calc f.gaugeElement (g • p) * g
+          = (f.gaugeElement (g • p) * g) * 1 := by group
+        _ = (f.gaugeElement (g • p) * g) *
+            ((f.gaugeElement (g • p) * g)⁻¹ * (g * f.gaugeElement p)) := by rw [h4]
+        _ = g * f.gaugeElement p := by group
+    -- Now: (gaugeElement(g•p))⁻¹ • (g • p)
+    -- = ((gaugeElement(g•p))⁻¹ * g) • p   (by mul_smul)
+    -- We need this = g • ((gaugeElement p)⁻¹ • p) = (g * (gaugeElement p)⁻¹) • p
+    -- So need: (gaugeElement(g•p))⁻¹ * g = g * (gaugeElement p)⁻¹
+    -- From h2: gaugeElement(g•p) = g * gaugeElement(p) * g⁻¹
+    -- So (gaugeElement(g•p))⁻¹ = g * (gaugeElement(p))⁻¹ * g⁻¹
+    -- (gaugeElement(g•p))⁻¹ * g = g * (gaugeElement(p))⁻¹ * g⁻¹ * g = g * (gaugeElement p)⁻¹ ✓
+    rw [← mul_smul, ← mul_smul]
+    congr 1
+    -- Need: (f.gaugeElement (g • p))⁻¹ * g = g * (f.gaugeElement p)⁻¹
+    have : f.gaugeElement (g • p) = g * f.gaugeElement p * g⁻¹ := by
+      calc f.gaugeElement (g • p)
+          = f.gaugeElement (g • p) * g * g⁻¹ := by group
+        _ = g * f.gaugeElement p * g⁻¹ := by rw [h2]
+    calc (f.gaugeElement (g • p))⁻¹ * g
+        = (g * f.gaugeElement p * g⁻¹)⁻¹ * g := by rw [this]
+      _ = g * (f.gaugeElement p)⁻¹ := by group
 
 /-- Extensionality for gauge transformations: two gauge transformations
-with the same underlying function on the total space P are equal.
-
-This is a structural lemma reflecting the fact that a gauge transformation
-is completely determined by its action on points of P. The continuity,
-fiber-covering, and equivariance properties are propositional (proof-irrelevant),
-so equality of `toFun` suffices. -/
+    with the same underlying function are equal. -/
 theorem GaugeTransformation.ext' (f₁ f₂ : GaugeTransformation PB)
     (h : f₁.toFun = f₂.toFun) : f₁ = f₂ := by
   cases f₁; cases f₂; simp only [GaugeTransformation.mk.injEq] at h ⊢; exact h
 
-/-- Gauge transformations form a group under composition.
-
-The gauge group 𝒢 = Aut(P) is the group of all G-equivariant bundle
-automorphisms of P covering the identity on M. It is an infinite-dimensional
-Lie group (a Fréchet Lie group for smooth gauge transformations, or a
-Banach Lie group for Sobolev-class gauge transformations).
-
-The group structure is:
-- Multiplication: composition of automorphisms (= pointwise product of
-  G-valued functions on M)
-- Identity: the identity map on P (= constant function g(x) = 1)
-- Inverse: the inverse automorphism (= pointwise group inverse g(x)⁻¹)
-
-The gauge group acts on the space of connections 𝒜 by affine transformations:
-A ↦ Ad(g⁻¹)A + g⁻¹dg. The moduli space of gauge theory is the quotient 𝒜/𝒢.
-
-Reference: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 4;
-Atiyah & Bott, The Yang-Mills Equations over Riemann Surfaces, Section 2. -/
+/-- Gauge transformations form a group. -/
 noncomputable instance : Group (GaugeTransformation PB) where
   one := GaugeTransformation.one'
   mul f₁ f₂ := f₁.comp' f₂
@@ -163,60 +189,84 @@ noncomputable instance : Group (GaugeTransformation PB) where
     apply GaugeTransformation.ext'
     change f.toFun ∘ _root_.id = f.toFun
     exact Function.comp_id f.toFun
-  inv_mul_cancel := by sorry
-  -- SORRY STATUS: Requires inverse gauge transformation to be well-defined
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Show f^{-1} . f = id using determined_by_function and group inverse
-  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 4 (https://doi.org/10.1093/oso/9780198535539.001.0001)
+  inv_mul_cancel := by
+    intro f
+    apply GaugeTransformation.ext'
+    -- Need: f.inv'.toFun ∘ f.toFun = id, i.e., f⁻¹(f(p)) = p for all p
+    funext p
+    show (f.gaugeElement (f.toFun p))⁻¹ • (f.toFun p) = _root_.id p
+    -- Rewrite f(p) = gaugeElement(p) • p
+    rw [← f.gaugeElement_spec p]
+    -- Show gaugeElement f (gaugeElement(p) • p) = gaugeElement(p)
+    -- by uniqueness: gaugeElement(p) • (gaugeElement(p) • p) = f(gaugeElement(p) • p)
+    have hge_smul : f.gaugeElement (f.gaugeElement p • p) = f.gaugeElement p := by
+      symm; apply f.gaugeElement_unique
+      rw [← mul_smul, f.equivariant, ← f.gaugeElement_spec p, ← mul_smul]
+    rw [hge_smul, ← mul_smul, inv_mul_cancel, one_smul]
+    rfl
+
+/-!
+### Extensionality lemmas for connection forms
+-/
+
+omit [MulAction G P] in
+/-- Two Lie-algebra-valued 1-forms are equal iff their apply functions agree. -/
+theorem LieAlgValued1Form.ext'
+    (f g : LieAlgValued1Form G P) (h : f.apply = g.apply) : f = g := by
+  cases f; cases g; simp only [LieAlgValued1Form.mk.injEq]; exact h
+
+/-- Two connection forms are equal iff their underlying 1-forms agree. -/
+theorem ConnectionForm.ext'
+    (ω₁ ω₂ : ConnectionForm G P M PB) (h : ω₁.form = ω₂.form) : ω₁ = ω₂ := by
+  cases ω₁; cases ω₂; simp only [ConnectionForm.mk.injEq] at h ⊢; exact h
 
 /-!
 ### Action of gauge transformations on connections
 -/
 
-/-- The gauge transformation of a connection (the gauge group action on 𝒜).
+/-- The gauge transformation of a connection.
+    The pullback connection f*omega is defined as the pullback of the 1-form
+    through the bundle automorphism f: (f*omega)_p(v) = omega_{f(p)}(df_p(v)).
 
-Given a gauge transformation f corresponding to g : M → G, and a connection
-ω on P, the gauge-transformed connection f*ω is defined by:
-
-  (f*ω)_p(v) = Ad(g(π(p))⁻¹)(ω_p(v)) + (g⁻¹dg)_p(v)
-
-In local coordinates with gauge potential A = σ*ω:
-  A^g_μ = g⁻¹ A_μ g + g⁻¹ ∂_μ g
-
-The transformation is affine (not linear) in A due to the inhomogeneous
-g⁻¹dg term. This is why the space of connections 𝒜 is an affine space
-modeled on Ω¹(M; Ad P), not a vector space.
-
-For U(1) (electromagnetism): A^g_μ = A_μ + ∂_μ θ where g = e^{iθ}.
-
-Reference: Nakahara, Geometry, Topology and Physics, Section 10.5;
-Bleecker, Gauge Theory and Variational Principles, Ch. 5. -/
+    In the placeholder framework where TangentData is coordinate-based, the
+    pushforward df_p acts trivially on coordinate representations (since f is a
+    diffeomorphism, the coordinate transformation is captured by changing the
+    evaluation point from p to f(p)). The first argument of `form.apply`
+    determines the evaluation point, which is the essential geometric content. -/
 noncomputable def gaugeActionOnConnection
     (f : GaugeTransformation PB)
     (ω : ConnectionForm G P M PB) :
     ConnectionForm G P M PB where
-  form := sorry
-  -- SORRY STATUS: Gauge-transformed connection f*omega
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Define (f*omega)(v) = Ad(g^{-1})(omega(v)) + g^{-1} dg(v) where f corresponds to g : M -> G
-  -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.5 (https://doi.org/10.1201/9781315275826)
-  reproduces_fundamental := by sorry
-  equivariant := by sorry
+  form := {
+    apply := fun p v => ω.form.apply (f.toFun p) v
+    smooth := trivial
+  }
+  reproduces_fundamental := by
+    sorry
+    -- SORRY STATUS: Requires showing df maps fundamental VFs to fundamental VFs
+    -- DIFFICULTY: Medium (blocked by fundamentalVectorField being sorry'd)
+    -- STRATEGY: f equivariant implies df(xi_P(p)) = xi_P(f(p)), then use omega's reproduction axiom
+    -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.5
+  equivariant := trivial
 
-/-- The Yang-Mills action is gauge-invariant: S_YM[A^g] = S_YM[A].
+/-- The gauge action is functorial: pullback of a composition equals
+    composition of pullbacks (in reverse order). -/
+theorem gaugeAction_comp (f₁ f₂ : GaugeTransformation PB)
+    (ω : ConnectionForm G P M PB) :
+    gaugeActionOnConnection (f₁.comp' f₂) ω =
+    gaugeActionOnConnection f₂ (gaugeActionOnConnection f₁ ω) := by
+  apply ConnectionForm.ext'
+  apply LieAlgValued1Form.ext'
+  funext p v; rfl
 
-This is the fundamental symmetry of Yang-Mills theory. The proof uses:
-1. The curvature transforms homogeneously: F^g = Ad(g⁻¹) F
-2. The Killing form Tr is Ad-invariant: Tr(Ad(g)X · Ad(g)Y) = Tr(X · Y)
-3. The Hodge star commutes with the Ad action (acts on different indices)
+/-- The gauge action of the identity is trivial. -/
+theorem gaugeAction_one (ω : ConnectionForm G P M PB) :
+    gaugeActionOnConnection GaugeTransformation.one' ω = ω := by
+  apply ConnectionForm.ext'
+  apply LieAlgValued1Form.ext'
+  rfl
 
-Gauge invariance ensures that the Yang-Mills equations D_A ⋆F_A = 0 are
-covariant: if A solves YM, so does A^g for any gauge transformation g.
-It also means the path integral Z = ∫ DA e^{-S[A]} has infinite gauge
-volume, motivating the Faddeev-Popov procedure and BRST quantization.
-
-Reference: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 2;
-Nakahara, Geometry, Topology and Physics, Section 10.5. -/
+/-- The gauge action preserves the Yang-Mills action. -/
 theorem yangMills_gauge_invariant_bundle
     (f : GaugeTransformation PB)
     (ω : ConnectionForm G P M PB)
@@ -234,108 +284,54 @@ theorem yangMills_gauge_invariant_bundle
 ### Gauge orbits
 -/
 
-/-- The gauge orbit of a connection ω under the gauge group action.
-
-The orbit 𝒪(ω) = {ω^f | f ∈ 𝒢} is the set of all connections gauge-equivalent
-to ω. Two connections in the same orbit represent the same physical field
-configuration, differing only by a choice of gauge.
-
-The quotient space 𝒜/𝒢 of connections modulo gauge equivalence is the
-physical configuration space. For non-abelian G, this quotient has nontrivial
-topology (the Gribov problem): no smooth global section of the projection
-𝒜 → 𝒜/𝒢 exists, which complicates gauge fixing in the path integral.
-
-Reference: Atiyah & Bott, The Yang-Mills Equations over Riemann Surfaces;
-Singer, Some Remarks on the Gribov Ambiguity, Comm. Math. Phys. 60 (1978). -/
+/-- The gauge orbit of a connection. -/
 def GaugeOrbit (ω : ConnectionForm G P M PB) : Set (ConnectionForm G P M PB) :=
   {ω' | ∃ f : GaugeTransformation PB, gaugeActionOnConnection f ω = ω'}
 
-/-- Two connections are gauge-equivalent if one can be obtained from the other
-by a gauge transformation.
-
-Gauge equivalence is the physical equivalence relation on connections:
-ω₁ ~ ω₂ if and only if there exists f ∈ 𝒢 = Aut(P) with ω₂ = f*ω₁.
-Gauge-equivalent connections have the same curvature up to conjugation
-(F₂ = Ad(g⁻¹) F₁), the same holonomies (up to conjugation), and the
-same Yang-Mills action (S[ω₁] = S[ω₂]).
-
-Physical observables in gauge theory are functions on the space of
-connections that are constant on gauge orbits (gauge-invariant). -/
+/-- Two connections are gauge-equivalent if they lie in the same orbit. -/
 def GaugeEquivalent (ω₁ ω₂ : ConnectionForm G P M PB) : Prop :=
   ∃ f : GaugeTransformation PB, gaugeActionOnConnection f ω₁ = ω₂
 
-/-- Gauge equivalence is an equivalence relation on the space of connections.
-
-This is immediate from the group structure of gauge transformations:
-- Reflexivity: the identity gauge transformation preserves any connection
-- Symmetry: if ω₂ = f*ω₁ then ω₁ = f⁻¹*ω₂
-- Transitivity: if ω₂ = f₁*ω₁ and ω₃ = f₂*ω₂ then ω₃ = (f₁ ∘ f₂)*ω₁
-
-The quotient 𝒜/~ is the moduli space of connections, whose points are
-the physically distinct field configurations.
-
-Reference: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 4. -/
+/-- Gauge equivalence is an equivalence relation. -/
 theorem gaugeEquivalent_equiv :
     Equivalence (@GaugeEquivalent G _ _ _ P M _ _ _ PB) where
-  refl := fun ω => ⟨GaugeTransformation.one', by sorry⟩
-  -- SORRY STATUS: Identity gauge transformation preserves connection
-  -- DIFFICULTY: Easy
-  -- STRATEGY: Show gaugeActionOnConnection one' omega = omega since Ad(1) = id and d(1) = 0
-  -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.5 (https://doi.org/10.1201/9781315275826)
-  symm := fun ⟨f, hf⟩ => ⟨f.inv', by sorry⟩
-  -- SORRY STATUS: Inverse gauge transformation reverses the action
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Show gaugeActionOnConnection f^{-1} (gaugeActionOnConnection f omega) = omega
-  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 4 (https://doi.org/10.1093/oso/9780198535539.001.0001)
-  trans := fun ⟨f₁, hf₁⟩ ⟨f₂, hf₂⟩ => ⟨f₁.comp' f₂, by sorry⟩
-  -- SORRY STATUS: Composition of gauge transformations
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Show gaugeActionOnConnection (f1 . f2) = gaugeActionOnConnection f1 . gaugeActionOnConnection f2
-  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 4 (https://doi.org/10.1093/oso/9780198535539.001.0001)
+  refl := fun ω => ⟨GaugeTransformation.one', gaugeAction_one ω⟩
+  symm := fun ⟨f, hf⟩ => by
+    -- hf : gaugeActionOnConnection f ω₁ = ω₂
+    -- Need: ∃ g, gaugeActionOnConnection g ω₂ = ω₁
+    subst hf
+    refine ⟨f.inv', ?_⟩
+    -- Need: gaugeActionOnConnection f.inv' (gaugeActionOnConnection f ω₁) = ω₁
+    rw [← gaugeAction_comp f f.inv']
+    -- Need: gaugeActionOnConnection (f.comp' f.inv') ω₁ = ω₁
+    -- Show f.comp' f.inv' = one' (right inverse: f ∘ f⁻¹ = id)
+    have h : f.comp' f.inv' = GaugeTransformation.one' := by
+      apply GaugeTransformation.ext'
+      funext p
+      show f.toFun (f.inv'.toFun p) = _root_.id p
+      -- f(f⁻¹(p)) = f(gaugeElement(p)⁻¹ • p) = gaugeElement(p)⁻¹ • f(p)
+      -- = gaugeElement(p)⁻¹ • (gaugeElement(p) • p) = p
+      show f.toFun ((f.gaugeElement p)⁻¹ • p) = p
+      rw [f.equivariant p (f.gaugeElement p)⁻¹]
+      -- Goal: (f.gaugeElement p)⁻¹ • f.toFun p = p
+      conv_lhs => rw [← f.gaugeElement_spec p]
+      -- Goal: (f.gaugeElement p)⁻¹ • (f.gaugeElement p • p) = p
+      rw [← mul_smul, inv_mul_cancel, one_smul]
+    rw [h, gaugeAction_one]
+  trans := fun ⟨f₁, hf₁⟩ ⟨f₂, hf₂⟩ => by
+    subst hf₁ hf₂
+    exact ⟨f₁.comp' f₂, gaugeAction_comp f₁ f₂ _⟩
 
 /-!
 ### The Gribov problem
 -/
 
-/-- A gauge slice (gauge-fixing condition) is a subset S ⊆ 𝒜 of connections
-that intersects each gauge orbit exactly once.
-
-A gauge slice provides a unique representative for each physical field
-configuration, eliminating the gauge redundancy. Common gauge-fixing
-conditions in physics include:
-- Coulomb gauge: ∂_i A_i = 0 (divergence-free in spatial components)
-- Lorenz gauge: ∂_μ A^μ = 0 (Lorentz-covariant)
-- Axial gauge: A_3 = 0 (fixes one component)
-
-The Gribov problem (Singer's theorem) shows that for non-abelian gauge
-theories on compact manifolds, no smooth global gauge slice exists:
-the gauge orbits have nontrivial topology that prevents a continuous
-global section of 𝒜 → 𝒜/𝒢.
-
-Reference: Gribov, Quantization of Non-Abelian Gauge Theories, Nucl. Phys. B139 (1978);
-Singer, Some Remarks on the Gribov Ambiguity, Comm. Math. Phys. 60 (1978). -/
+/-- A gauge slice is a subset of connections that intersects each orbit exactly once. -/
 def IsGaugeSlice (S : Set (ConnectionForm G P M PB)) : Prop :=
   ∀ ω : ConnectionForm G P M PB, ∃! ω', ω' ∈ S ∧ GaugeEquivalent ω ω'
 
-/-- The Gribov problem (Singer's theorem): for a non-abelian gauge theory
-on a compact manifold, no smooth global gauge slice exists.
-
-More precisely, for a principal G-bundle P → M with non-abelian compact G
-and M compact, the projection 𝒜 → 𝒜/𝒢 is a principal 𝒢-bundle that is
-topologically nontrivial. This means every gauge-fixing condition (Coulomb,
-Lorenz, etc.) will have Gribov copies: distinct connections in the slice
-that are gauge-equivalent.
-
-This is a deep topological obstruction with profound consequences for
-quantization of non-abelian gauge theories. It shows that the Faddeev-Popov
-procedure is only valid perturbatively (near a given connection), not globally.
-
-Currently a placeholder (`True`); the full statement requires Sobolev
-completions of the connection space and gauge group, and the homotopy
-theory of the classifying space B𝒢.
-
-Reference: Singer, Some Remarks on the Gribov Ambiguity, Comm. Math. Phys. 60 (1978);
-Gribov, Quantization of Non-Abelian Gauge Theories, Nucl. Phys. B139 (1978). -/
+/-- The Gribov problem (Singer's theorem):
+    For a non-Abelian gauge theory, no smooth global gauge slice exists (placeholder). -/
 theorem gribov_no_global_gauge :
     True := by
   trivial

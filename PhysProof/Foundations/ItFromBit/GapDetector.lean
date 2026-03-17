@@ -130,6 +130,60 @@ def decodeUnary (output : List UInt8) : Bool :=
   | [] => false
   | b :: _ => b != 0
 
+/-! ## 3.5. Unary Encoding Properties -/
+
+/-- `encodeUnary` on an empty spectrum is `[]`. -/
+theorem encodeUnary_nil : encodeUnary ([] : FiniteSpectrum) = [] := by
+  unfold encodeUnary listMaxNat; rfl
+
+/-- Every value in `encodeUnary spec` is either 1 or 2. -/
+theorem encodeUnary_mem_val (spec : FiniteSpectrum) :
+    ∀ v ∈ encodeUnary spec, v = 1 ∨ v = 2 := by
+  intro v hv
+  unfold encodeUnary at hv
+  match hmax : listMaxNat spec with
+  | none => simp [hmax] at hv
+  | some maxVal =>
+    simp only [hmax] at hv
+    rw [List.mem_map] at hv
+    obtain ⟨i, _, rfl⟩ := hv
+    split
+    · exact Or.inr rfl
+    · exact Or.inl rfl
+
+/-- For `i` within the encoding length, `(encodeUnary spec)[i] = 2` iff
+`spec.contains i = true`. -/
+theorem encodeUnary_getElem (spec : FiniteSpectrum) (i : Nat)
+    (hi : i < (encodeUnary spec).length) :
+    (encodeUnary spec)[i] = (if spec.contains i then (2 : UInt8) else 1) := by
+  have hne : encodeUnary spec ≠ [] := by intro h; simp [h] at hi
+  have hspec_ne : spec ≠ [] := by
+    intro h; subst h; simp [encodeUnary, listMaxNat] at hne
+  have ⟨maxVal, hmax⟩ : ∃ mv, listMaxNat spec = some mv := by
+    match spec, hspec_ne with
+    | a :: rest, _ => exact ⟨rest.foldl Nat.max a, by unfold listMaxNat; rfl⟩
+  have heq : encodeUnary spec = (List.range (maxVal + 1)).map (fun j =>
+      if spec.contains j then (2 : UInt8) else 1) := by
+    unfold encodeUnary; rw [hmax]
+  simp only [heq, List.getElem_map, List.getElem_range,
+    List.length_map, List.length_range] at hi ⊢
+
+/-- `encodeUnary spec = []` iff `spec = []`. -/
+theorem encodeUnary_eq_nil (spec : FiniteSpectrum) :
+    encodeUnary spec = [] ↔ spec = [] := by
+  constructor
+  · intro h
+    unfold encodeUnary at h
+    match hmax : listMaxNat spec with
+    | none =>
+      simp [hmax] at h
+      match spec with
+      | [] => rfl
+      | _ :: _ => unfold listMaxNat at hmax; simp at hmax
+    | some maxVal =>
+      simp [hmax] at h
+  · intro h; subst h; exact encodeUnary_nil
+
 /-! ## 4. Unary BF Gap Detector Program
 
 ### Algorithm
