@@ -318,3 +318,5 @@
 [20:23:50] session_start | 042 | Starting session 042
 [20:43:08] build | clean | Fixed build breakage from generate-blueprints.py modifying source files. Reverted 6 files to pre-script state. 8193 jobs, 0 errors.
 [20:45:54] session_end | 042 | session 042: fix build breakage from generate-blueprints.py — reverted 6 script-damaged files
+[10:16:33] session_start | 043 | Starting session 043
+[10:28:04] insight | sorry-scan | Fixed 6 bugs in sorry-scan.sh: (1) added opaque/abbrev to DECL_RE, (2) char-level comment tracker replaces broken substring counter, (3) anonymous instance detection, (4) Unicode name support, (5) false-done status inheritance blocked, (6) phantom entry purge. DB went from 166/107 open/done to 183/81 — 22 phantom entries removed, 5 false-dones corrected, sorrys in 8 files now properly attributed.

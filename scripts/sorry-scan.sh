@@ -91,19 +91,25 @@ def extract_dashboard_nodes(filepath, content):
 # ── sorry scanner ──
 
 DECL_RE = re.compile(
-    r'^(theorem|def|noncomputable\s+def|lemma|instance|structure|class)\s+'
-    r'([A-Za-z_][A-Za-z0-9_.:\'\u00b7]*)',
+    r'^(?:(?:private|protected|unsafe|partial|noncomputable)\s+)*'
+    r'(theorem|def|opaque|abbrev|lemma|instance|structure|class)\s+'
+    r'([A-Za-z_\u0391-\u03C9]'                     # first char: letter or Greek
+    r'[A-Za-z0-9_.:\'\u00b7\u2070-\u209f\u0391-\u03C9]*)',  # rest: + superscript/subscript + Greek
     re.MULTILINE
 )
 
 # Load old db for preserving annotations
 old_db = {}
+old_db_by_decl = {}  # secondary index by (file, decl_name) for cross-kind matching
 if os.path.exists(db_file):
     try:
         with open(db_file) as f:
             for s in json.load(f).get("sorrys", []):
                 key = (s.get("file", ""), s.get("name", ""))
                 old_db[key] = s
+                decl_name = s.get("decl_name", "")
+                if decl_name:
+                    old_db_by_decl[(s.get("file", ""), decl_name)] = s
     except (json.JSONDecodeError, KeyError):
         pass
 
@@ -125,6 +131,9 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
         fn['axiom_count'] = axiom_count
 
     # Find all declarations with their line numbers
+    # Also detect anonymous instances: "instance : Foo" or "instance (args) : Foo"
+    ANON_INST_RE = re.compile(r'^instance\s+(?=[:({\[])', re.MULTILINE)
+
     decls = []
     for m in DECL_RE.finditer(content):
         kind = m.group(1).replace('noncomputable ', '')
@@ -132,32 +141,78 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
         line = content[:m.start()].count('\n') + 1
         decls.append((line, kind, name))
 
+    for m in ANON_INST_RE.finditer(content):
+        line = content[:m.start()].count('\n') + 1
+        # Skip if already captured by DECL_RE (named instance at same line)
+        if not any(dl == line for dl, _, _ in decls):
+            # Generate a unique name from the type after the outermost colon
+            rest = content[m.end():m.end()+300]
+            # Skip parameters: find the colon that introduces the type (not inside parens)
+            paren_depth = 0
+            type_start = -1
+            for ci, ch in enumerate(rest):
+                if ch in '([{':
+                    paren_depth += 1
+                elif ch in ')]}':
+                    paren_depth = max(0, paren_depth - 1)
+                elif ch == ':' and paren_depth == 0:
+                    type_start = ci + 1
+                    break
+            if type_start >= 0:
+                type_str = rest[type_start:type_start+100].strip()
+                # Extract the main type name (first identifier, possibly with args)
+                tm = re.match(r'(\w[\w.]*(?:\s+\w[\w.]*)?)', type_str)
+                inst_name = f'inst_{tm.group(1).replace(" ", "_")}' if tm else f'inst_L{line}'
+            else:
+                inst_name = f'inst_L{line}'
+            # Ensure uniqueness by appending line number if name already used
+            if any(dn == inst_name for _, _, dn in decls):
+                inst_name = f'{inst_name}_L{line}'
+            decls.append((line, 'instance', inst_name))
+
+    decls.sort(key=lambda d: d[0])
+
     # Find all sorry occurrences (not in comments)
+    # Uses character-level scanning to correctly handle Lean's comment syntax:
+    #   /- opens block comment (even in /--)
+    #   -/ closes block comment
+    #   -- starts line comment ONLY when not inside a block comment
+    def extract_code(line, depth):
+        """Extract code portion of a line, respecting block/line comment nesting.
+        Returns (code_str, new_depth)."""
+        code = []
+        i = 0
+        while i < len(line):
+            if depth > 0:
+                # Inside block comment: only track /- and -/
+                if line[i:i+2] == '/-':
+                    depth += 1
+                    i += 2
+                elif line[i:i+2] == '-/':
+                    depth -= 1
+                    i += 2
+                else:
+                    i += 1
+            else:
+                # Outside block comment
+                if line[i:i+2] == '/-':
+                    depth += 1
+                    i += 2
+                elif line[i:i+2] == '--':
+                    break  # rest of line is a line comment
+                else:
+                    code.append(line[i])
+                    i += 1
+        return ''.join(code), depth
+
     sorry_lines = []
     comment_depth = 0
     for i, line_text in enumerate(lines, 1):
-        stripped = line_text.strip()
-        # Track nested block comments: /- can nest inside /- ... -/
-        opens = stripped.count('/-')
-        closes = stripped.count('-/')
-        if opens > 0 or closes > 0:
-            comment_depth = max(0, comment_depth + opens - closes)
-        if comment_depth > 0:
+        code_part, comment_depth = extract_code(line_text, comment_depth)
+        if not code_part.strip():
             continue
-        # Skip lines that are entirely within block comment transitions
-        if opens > 0 and closes > 0 and opens == closes:
-            # Line like "/- comment -/ sorry" — conservatively skip
-            # (sorry on same line as block comment is rare in Lean)
-            continue
-        if opens > 0 or (closes > 0 and comment_depth == 0 and opens == 0):
-            # Line that opens or only closes a comment — skip
-            continue
-        if stripped.startswith('--'):
-            continue
-        # Skip sorry mentions in comment suffixes, string literals, and metadata
-        code_part = line_text.split('--')[0]  # strip line comments
+        # Skip sorry mentions in metadata references
         if 'sorry' in code_part:
-            # Skip if it's in a string or metadata reference
             if any(skip in code_part for skip in ['sorry-db', 'sorry-scan', '.sorry', 'SORRY STATUS']):
                 continue
             # Count actual sorry tokens (not substrings of other words)
@@ -271,9 +326,7 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
 
         # Preserve old annotations
         old_key = (g['file'], entry['name'])
-        # Also try old format (name without kind prefix)
-        old_key2 = (g['file'], g['name'])
-        old = old_db.get(old_key) or old_db.get(old_key2)
+        old = old_db.get(old_key) or old_db_by_decl.get((g['file'], g['name']))
         if old:
             for field in ['status', 'difficulty', 'estimated_lines', 'blocked_by',
                           'blocks', 'attempts', 'last_attempt', 'last_attempt_notes',
@@ -285,19 +338,34 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
                           'statement_typechecks']:
                 if field in old and old[field]:
                     entry[field] = old[field]
+            # Entry was just scanned with sorry — never inherit "done" status
+            if entry['status'] == 'done':
+                entry['status'] = 'open'
 
         entries.append(entry)
 
 # Mark old entries that disappeared as done, and preserve already-done entries
 for (old_file, old_name), old_entry in old_db.items():
-    if not any((s['name'] == old_name or s.get('decl_name', '') == old_name) for s in entries if s['file'] == old_file):
-        if old_entry.get('status') != 'done':
-            old_entry['status'] = 'done'
-            old_entry['last_attempt'] = datetime.now().isoformat()
-            if 'sorry_count' not in old_entry:
-                old_entry['sorry_count'] = 1
-        # Always preserve done entries (both newly-done and previously-done)
-        entries.append(old_entry)
+    # Skip phantom entries from previous scans (no real declaration)
+    decl_name = old_entry.get('decl_name', '')
+    if decl_name.startswith('unknown_line_'):
+        continue
+    # Check if this entry is already covered by a new scan entry
+    # Match by: exact name, decl_name, or same file+line (handles renamed declarations)
+    old_line = old_entry.get('line', 0)
+    already_in_scan = any(
+        s['name'] == old_name
+        or s.get('decl_name', '') == decl_name
+        or (s.get('line', -1) == old_line and decl_name and old_line > 0)
+        for s in entries if s['file'] == old_file
+    )
+    if already_in_scan:
+        continue
+    if old_entry.get('status') != 'done':
+        old_entry['status'] = 'done'
+        old_entry['last_attempt'] = datetime.now().isoformat()
+    old_entry['sorry_count'] = 0  # no remaining sorrys for done entries
+    entries.append(old_entry)
 
 # Sort by file then line
 entries.sort(key=lambda e: (e.get('file', ''), e.get('line', 0)))

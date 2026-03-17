@@ -12,7 +12,7 @@ You are building **PhysProof**, a Lean4 library that formalizes physics from fir
 
 3. **Physics drives architecture.** We build top-down from the Yang-Mills mass gap statement, filling in dependencies as needed. Every module exists because something above it needs it. Do not introduce new cross-module imports without consulting the **Build Order** section below to avoid cyclical or cross-track pollution.
 
-4. **Typed `sorry` is a feature.** A `sorry` with the correct type signature is scientifically valuable — it tells the type checker (and the world) the exact shape of what's missing. Document every `sorry` using the exact template in the **Sorry Documentation** section. *Warning: When leaving a `sorry` in a definition (rather than a theorem), use `opaque` or `noncomputable def` to prevent downstream computation errors.*
+4. **Typed `sorry` is a feature.** A `sorry` with the correct type signature is scientifically valuable — it tells the type checker (and the world) the exact shape of what's missing. Document every `sorry` using the exact template in the **Sorry Documentation** section.
 
 5. **Test with `#check` and `example`.** After every definition, write `#check` statements and small `example` proofs to verify the types make sense, and **read the compiler output** to confirm Lean's inferred types match your physics expectations. After every theorem, try to instantiate it on a concrete case.
 
@@ -700,22 +700,22 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T20:45:44-06:00 -->
+<!-- Last updated: 2026-03-17T10:32:55-06:00 -->
 
 ## Current Project State
 
 ### Build
 - PhysProof.Analysis.UnboundedOperator.Adjoint
-- PhysProof.Algebra.LieGroup.Representations
 - PhysProof.Physics.QFT.Axioms.WightmanAxioms
+- PhysProof.Algebra.LieGroup.Representations
 - PhysProof.Physics.Classical.Noether
 error: build failed
 build not run
 
 ### Sorry Stats
-- Open: 166
-- Done: 107
-- Ready: 166
+- Open: 183
+- Done: 81
+- Ready: 183
 - Blocked: 0
 - Stuck: 0
 
@@ -734,8 +734,9 @@ build not run
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       41 sessions
+       42 sessions
 
 ### Next Priority
-1. Fix `generate-blueprints.py` to not modify `.lean` source files (or verify compilation after)
-2. Resume proof work: `noether_conservation`, `hodgeStar`, or `ssh_has_band_gap`
+1. Fix the 34 build errors (carried from session 042)
+2. Resume proof work with the corrected sorry-db — `silicon_has_band_gap` and `character_orthogonality` are now visible as open targets
+3. Consider adding a CI check that runs `make scan` and diffs against committed `.sorry-db` to catch future drift
