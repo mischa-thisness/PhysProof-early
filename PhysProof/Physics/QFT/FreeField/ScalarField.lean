@@ -173,6 +173,8 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
   poincareRep := sorry
   vacuum_invariant := sorry
   energyMomentumOp := sorry
+  hamiltonian_selfAdjoint := sorry
+  spectralMeasureH := sorry
   spectralCondition := sorry
   fieldMap := fun _ _ => LinearMap.id
   covariance := trivial

@@ -92,6 +92,7 @@ import PhysProof.Foundations.Convention
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Physics.QFT.Axioms.PoincareGroup
 import PhysProof.Analysis.Distribution.OperatorValuedDistribution
+import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 
 namespace PhysProof
 
@@ -132,14 +133,23 @@ structure WightmanTheory (FieldIndex : Type*)
   poincareRep : PoincareCover → (H →L[ℂ] H)
   /-- The vacuum is Poincare-invariant. -/
   vacuum_invariant : ∀ g : PoincareCover, poincareRep g vacuum = vacuum
-  /-- W3: Energy-momentum operators (generators of the translation part). -/
-  energyMomentumOp : Fin 4 → (H →L[ℂ] H)
-  /-- Spectral condition: joint spectrum in forward light cone. -/
+  /-- W3: Energy-momentum operators P_μ (generators of the translation subgroup).
+      These are the infinitesimal generators of U(a,1) = e^{iP·a}.
+      In any interacting QFT, the Hamiltonian P₀ = H is unbounded. -/
+  energyMomentumOp : Fin 4 → UnboundedOperator H
+  /-- The Hamiltonian P₀ is self-adjoint (required for spectral theory). -/
+  hamiltonian_selfAdjoint : (energyMomentumOp 0).IsSelfAdjoint
+  /-- The spectral measure of the Hamiltonian. -/
+  spectralMeasureH : SpectralMeasure (energyMomentumOp 0) hamiltonian_selfAdjoint
+  /-- W3: Spectral condition — the energy is non-negative.
+      Full joint spectral condition (support in forward light cone) requires
+      joint spectral measures for all 4 operators; for now we state the
+      essential content: H ≥ 0 (no negative-energy states).
+      TODO: Upgrade to full forward light cone condition once joint PVM
+      infrastructure exists. -/
   spectralCondition :
-    ∀ lam : Fin 4 → ℝ,
-      (∃ psi : H, psi ≠ 0 ∧ ∀ mu : Fin 4,
-        energyMomentumOp mu psi = (lam mu : ℂ) • psi) →
-      lam 0 ≥ 0 ∧ lam 0 ^ 2 ≥ ∑ i : Fin 3, lam i.succ ^ 2
+    ∀ (S : Set ℝ), S ⊆ Set.Iio 0 →
+      spectralMeasureH.pvm.proj S = OrthogonalProjection.zero
   /-- W4: Field operators (as operator-valued tempered distributions). -/
   fieldMap : FieldIndex → SchwartzSpace4 → (commonDomain →ₗ[ℂ] commonDomain)
   /-- W6: Covariance — fields transform under Poincaré by the spin
@@ -159,17 +169,18 @@ structure WightmanTheory (FieldIndex : Type*)
 
 /-! ### Mass gap -/
 
-/-- A Wightman theory has a mass gap Delta > 0 if the energy-momentum spectrum
-    has an isolated zero (the vacuum) and the next eigenvalue is at least Delta. -/
+/-- A Wightman theory has a mass gap Δ > 0 if the spectral measure of the
+    Hamiltonian P₀ is zero in the interval (0, Δ) and nonzero in [Δ, ∞).
+
+    This uses the spectral measure (not eigenvalue exclusion), so it correctly
+    accounts for continuous spectrum. Matches the Clay Institute formulation:
+    σ(H) = {0} ∪ [Δ, ∞). -/
 noncomputable def WightmanTheory.hasMassGap {FI : Type*}
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H)
     (Delta : ℝ) : Prop :=
-  0 < Delta ∧
-  qft.energyMomentumOp 0 qft.vacuum = 0 ∧
-  ∀ psi : H, psi ≠ 0 →
-    ∀ E : ℝ, 0 < E → E < Delta →
-      ¬ (qft.energyMomentumOp 0 psi = (E : ℂ) • psi)
+  HasMassGap (qft.energyMomentumOp 0) qft.hamiltonian_selfAdjoint
+    qft.spectralMeasureH Delta
 
 -- Mass gap definition check
 #check @WightmanTheory.hasMassGap
