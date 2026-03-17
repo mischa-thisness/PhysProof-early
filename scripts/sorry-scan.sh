@@ -258,6 +258,15 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
             'last_attempt': None,
             'last_attempt_notes': '',
             'tags': [],
+            'dummy_model_candidate': None,
+            'is_axiom_candidate': False,
+            'downgrade_strategy': '',
+            'universe_polymorphism': [],
+            'missing_typeclasses': [],
+            'known_elaborator_errors': '',
+            'required_mathlib_imports': [],
+            'external_tracker_url': '',
+            'statement_typechecks': True,
         }
 
         # Preserve old annotations
@@ -268,7 +277,12 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
         if old:
             for field in ['status', 'difficulty', 'estimated_lines', 'blocked_by',
                           'blocks', 'attempts', 'last_attempt', 'last_attempt_notes',
-                          'strategy', 'reference', 'tags']:
+                          'strategy', 'reference', 'tags',
+                          'dummy_model_candidate', 'is_axiom_candidate',
+                          'downgrade_strategy', 'universe_polymorphism',
+                          'missing_typeclasses', 'known_elaborator_errors',
+                          'required_mathlib_imports', 'external_tracker_url',
+                          'statement_typechecks']:
                 if field in old and old[field]:
                     entry[field] = old[field]
 

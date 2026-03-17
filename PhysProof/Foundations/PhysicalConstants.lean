@@ -65,9 +65,7 @@ namespace PhysConst
 
 open Dimension
 
--- ============================================================
--- Reduced Planck constant
--- ============================================================
+/-! ### Reduced Planck constant -/
 
 /-- The reduced Planck constant ℏ = h / (2π).
 
@@ -78,9 +76,7 @@ noncomputable def hbar : Quantity action := 1
 /-- ℏ is strictly positive. -/
 theorem hbar_pos : (0 : ℝ) < hbar := by norm_num [hbar]
 
--- ============================================================
--- Speed of light
--- ============================================================
+/-! ### Speed of light -/
 
 /-- The speed of light in vacuum c.
 
@@ -91,9 +87,7 @@ noncomputable def c : Quantity velocity := 1
 /-- c is strictly positive. -/
 theorem c_pos : (0 : ℝ) < c := by norm_num [c]
 
--- ============================================================
--- Gravitational constant
--- ============================================================
+/-! ### Gravitational constant -/
 
 /-- The Newtonian gravitational constant G.
 
@@ -106,18 +100,14 @@ noncomputable def G : Quantity G_dim := 1
 /-- G is strictly positive. -/
 theorem G_pos : (0 : ℝ) < G := by norm_num [G]
 
--- ============================================================
--- Elementary charge
--- ============================================================
+/-! ### Elementary charge -/
 
 /-- Elementary charge e ≈ 1.602 × 10⁻¹⁹ C.
 
     Dimension: charge = I T. -/
 noncomputable def e_charge : Quantity charge := 1
 
--- ============================================================
--- Boltzmann constant
--- ============================================================
+/-! ### Boltzmann constant -/
 
 /-- Boltzmann constant k_B.
 
@@ -129,9 +119,7 @@ noncomputable def kB : Quantity kB_dim := 1
 
 end PhysConst
 
--- ============================================================
--- Natural units typeclass
--- ============================================================
+/-! ### Natural units typeclass -/
 
 /-- A setting of natural units where ℏ = c = 1 (dimensionlessly).
 

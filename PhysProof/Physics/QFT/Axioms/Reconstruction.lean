@@ -71,9 +71,7 @@ import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 
 namespace PhysProof
 
--- ============================================================
--- Reconstruction Hilbert space
--- ============================================================
+/-! ### Reconstruction Hilbert space -/
 
 /-- The Hilbert space obtained from an OS theory via the GNS-like
     construction using reflection positivity.
@@ -89,9 +87,7 @@ noncomputable def OS_HilbertSpace (os : OSTheory) : Type :=
   --   {F : <F, F>_RP = 0}, complete the pre-Hilbert space
   -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6
 
--- ============================================================
--- Reconstructed semigroup and Hamiltonian
--- ============================================================
+/-! ### Reconstructed semigroup and Hamiltonian -/
 
 /-- The Euclidean time-translation semigroup e^{-tau H} on the OS Hilbert space.
 
@@ -120,9 +116,7 @@ noncomputable def OS_Hamiltonian (os : OSTheory) : OS_HilbertSpace os → OS_Hil
   --   extract the generator as an unbounded self-adjoint operator
   -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6
 
--- ============================================================
--- Main reconstruction theorem
--- ============================================================
+/-! ### Main reconstruction theorem -/
 
 /-- **Osterwalder-Schrader Reconstruction Theorem.**
 
@@ -143,9 +137,7 @@ theorem OS_reconstruction (os : OSTheory) :
   --   5. Verify all 7 Wightman axioms
   -- REFERENCE: Osterwalder & Schrader (1975) Thm 4.3
 
--- ============================================================
--- Mass gap equivalence
--- ============================================================
+/-! ### Mass gap equivalence -/
 
 /-- The Euclidean mass gap implies the Minkowski mass gap.
 
@@ -176,9 +168,7 @@ theorem Wightman_massGap_implies_OS_massGap {FI : Type*}
   --   then show spectral gap of H implies exponential decay of S_2
   -- REFERENCE: Osterwalder & Schrader (1975)
 
--- ============================================================
--- Wightman -> OS direction
--- ============================================================
+/-! ### Wightman -> OS direction -/
 
 /-- Every Wightman theory gives rise to an OS theory via the Wick
     rotation x_0 -> -ix_4 (analytic continuation to imaginary time). -/

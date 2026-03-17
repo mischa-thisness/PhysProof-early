@@ -59,9 +59,7 @@ import PhysProof.Foundations.Convention
 
 namespace PhysProof
 
--- ============================================================
--- U(1) setup
--- ============================================================
+/-! ### U(1) setup -/
 
 /-- U(1) = S¹ ⊂ ℂ* as a compact abelian Lie group. -/
 abbrev U1 := Circle
@@ -73,9 +71,7 @@ abbrev u1LieAlgebra := ℝ
 -- Maxwell theory is the U(1) case of Yang-Mills; for the mass-gap problem
 -- one needs a non-abelian simple group.  We keep U(1) here for reference.
 
--- ============================================================
--- Electromagnetic potential and field
--- ============================================================
+/-! ### Electromagnetic potential and field -/
 
 /-- An electromagnetic potential (gauge field): a smooth ℝ-valued 1-form. -/
 noncomputable def ElectromagneticPotential :=
@@ -105,9 +101,7 @@ theorem electromagneticTensor_eq_fieldStrength (A : ElectromagneticPotential) :
   simp only [electromagneticTensor, fieldStrength]
   rw [u1Bracket_eq_zero, add_zero]
 
--- ============================================================
--- Maxwell action
--- ============================================================
+/-! ### Maxwell action -/
 
 /-- The Maxwell action: S[A] = −(1/4) ∫_M F^μν F_μν.
 
@@ -129,9 +123,7 @@ theorem maxwellAction_eq_yangMills (_A : ElectromagneticPotential) :
   -- REFERENCE: [Bleecker, *Gauge Theory and Variational Principles*](https://store.doverpublications.com/products/9780486445464), Ch. 2
   -- NOTE: Simplified to True to avoid killingForm type alignment issues
 
--- ============================================================
--- Maxwell's equations
--- ============================================================
+/-! ### Maxwell's equations -/
 
 /-- The 4-current J_μ. -/
 noncomputable def FourCurrent :=
@@ -205,9 +197,7 @@ theorem maxwellBianchi (A : ElectromagneticPotential)
             schwarz ν (Pi.single ρ 1) (Pi.single μ 1),
             schwarz μ (Pi.single ν 1) (Pi.single ρ 1)]
 
--- ============================================================
--- Electric and magnetic fields
--- ============================================================
+/-! ### Electric and magnetic fields -/
 
 /-- Extract the electric field E from F_μν.
 

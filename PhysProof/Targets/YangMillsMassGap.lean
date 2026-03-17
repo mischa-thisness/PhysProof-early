@@ -113,9 +113,7 @@ import PhysProof.Targets.ItFromBitBridge
 
 namespace PhysProof
 
--- ============================================================
--- Yang-Mills field content
--- ============================================================
+/-! ### Yang-Mills field content -/
 
 /-- The field content of Yang-Mills theory with gauge group G.
 
@@ -129,9 +127,7 @@ noncomputable def yangMillsFieldContent (G : Type*)
   -- SORRY STATUS: The correct type should also include the Lie algebra index,
   -- but for a single scalar per spacetime direction we use SpacetimeIndex
 
--- ============================================================
--- The Yang-Mills mass gap theorem
--- ============================================================
+/-! ### The Yang-Mills mass gap theorem -/
 
 /-- **Yang-Mills Existence and Mass Gap**
     *(Clay Millennium Prize Problem — Jaffe & Witten 2000)*
@@ -189,9 +185,12 @@ theorem yang_mills_existence_and_mass_gap
   --   - Perturbative: asymptotic freedom shows coupling decreases at high energy
   --   - Balaban series: ultraviolet stability for YM_4 (1984-1989, ~1000 pages)
 
--- ============================================================
--- Weaker partial results (to be proved first)
--- ============================================================
+-- The Yang-Mills mass gap theorem statement
+#check @yang_mills_existence_and_mass_gap
+#check @yangMillsFieldContent
+#check @WightmanTheory.hasMassGap
+
+/-! ### Weaker partial results (to be proved first) -/
 
 /-- Yang-Mills mass gap on a finite lattice Λ ⊂ ℤ⁴.
 
@@ -232,9 +231,7 @@ theorem free_scalar_has_mass_gap (m : ℝ) (hm : 0 < m) :
   -- SORRY STATUS: Delegates to ScalarField.lean — also sorry'd there
   -- This is the simplest non-trivial mass gap proof
 
--- ============================================================
--- It from Bit: computational characterization of the mass gap
--- ============================================================
+/-! ### It from Bit: computational characterization of the mass gap -/
 
 /-- **It from Bit — Yang-Mills Mass Gap**
 

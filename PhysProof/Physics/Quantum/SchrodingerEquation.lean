@@ -51,9 +51,7 @@ namespace PhysProof
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
--- ============================================================
--- Abstract Schrödinger equation
--- ============================================================
+/-! ### Abstract Schrödinger equation -/
 
 /-- A solution to the abstract Schrödinger equation iℏ ∂ψ/∂t = T ψ
     where T is a bounded operator (the bounded approximation case). -/
@@ -91,9 +89,7 @@ theorem schrodinger_unitarity (T : Observable H) (ψ₀ : QuantumState H) (t : �
     nlinarith [norm_nonneg (U ψ₀.1), norm_nonneg ψ₀.1, sq_abs (‖U ψ₀.1‖ - ‖ψ₀.1‖)]
   rw [h2, ψ₀.2]
 
--- ============================================================
--- Stationary states
--- ============================================================
+/-! ### Stationary states -/
 
 /-- A stationary state is a solution of the form ψ(t) = e^{-iEt/ℏ} φ
     where φ is an energy eigenstate: H φ = E φ. -/
@@ -120,9 +116,7 @@ theorem stationary_states_orthogonal (T : Observable H)
     exact_mod_cast (sub_eq_zero.mp h : (E₁ : ℂ) = E₂)
   · exact h
 
--- ============================================================
--- Position-space Schrödinger equation
--- ============================================================
+/-! ### Position-space Schrödinger equation -/
 
 /-- The Schrödinger equation in position space for a particle in ℝ³.
 
@@ -161,9 +155,7 @@ theorem born_rule_preserved (m : ℝ) (hm : 0 < m)
   --   show d/dt integral |psi|^2 = 0 using self-adjointness of H
   -- REFERENCE: [Reed & Simon Vol. II, Thm X.14](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
 
--- ============================================================
--- Hydrogen atom (placeholder)
--- ============================================================
+/-! ### Hydrogen atom (placeholder) -/
 
 /-- The Coulomb potential V(r) = −e²/r for the hydrogen atom.
 

@@ -83,9 +83,7 @@ import PhysProof.Targets.YangMillsMassGap
 
 namespace PhysProof
 
--- ============================================================
--- Yang-Mills Euclidean measure (formal path integral)
--- ============================================================
+/-! ### Yang-Mills Euclidean measure (formal path integral) -/
 
 /-- The space of (Euclidean) Yang-Mills gauge connections on R^4,
     modulo gauge transformations. -/
@@ -134,9 +132,7 @@ noncomputable def YMEuclideanMeasure (G : Type*)
   --   3. Take limits while controlling the mass gap
   -- REFERENCE: [Glimm & Jaffe, Quantum Physics, Ch. 19](https://en.wikipedia.org/wiki/Constructive_quantum_field_theory)
 
--- ============================================================
--- Yang-Mills Schwinger functions
--- ============================================================
+/-! ### Yang-Mills Schwinger functions -/
 
 /-- The Yang-Mills Schwinger n-point functions. -/
 noncomputable def ymSchwingerFunction {G : Type*}
@@ -148,9 +144,7 @@ noncomputable def ymSchwingerFunction {G : Type*}
   -- STRATEGY: S_n(x_1,...,x_n) = integral A_mu(x_1)...A_mu(x_n) d mu_YM
   -- REFERENCE: [Osterwalder & Schrader (1973)](https://en.wikipedia.org/wiki/Schwinger_function)
 
--- ============================================================
--- OS axiom verification
--- ============================================================
+/-! ### OS axiom verification -/
 
 /-- The Yang-Mills Schwinger functions satisfy Euclidean covariance (OS1). -/
 theorem ym_euclidean_covariance {G : Type*}
@@ -174,9 +168,7 @@ theorem ym_cluster_decomposition {G : Type*}
     True := by
   trivial
 
--- ============================================================
--- Exponential decay of the two-point function
--- ============================================================
+/-! ### Exponential decay of the two-point function -/
 
 /-- The Yang-Mills two-point Schwinger function decays exponentially
     in Euclidean time. -/
@@ -193,9 +185,7 @@ theorem ym_exponential_decay {G : Type*}
   --   positivity, and extracting the decay rate from the spectral gap.
   -- REFERENCE: [Glimm & Jaffe, Ch. 7 (for scalar models); YM is open](https://en.wikipedia.org/wiki/Constructive_quantum_field_theory)
 
--- ============================================================
--- OS -> Wightman reconstruction for Yang-Mills
--- ============================================================
+/-! ### OS -> Wightman reconstruction for Yang-Mills -/
 
 /-- The Yang-Mills OS theory satisfies all OS axioms. -/
 noncomputable def ymOSTheory {G : Type*}
@@ -221,9 +211,7 @@ theorem ym_wightman_from_os {G : Type*}
   --   in ymOSTheory corresponds to a major unsolved/unformalized step.
   -- REFERENCE: [Osterwalder & Schrader (1973, 1975)](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms)
 
--- ============================================================
--- Summary: the OS proof strategy
--- ============================================================
+/-! ### Summary: the OS proof strategy -/
 
 /-
 The OS strategy for yang_mills_existence_and_mass_gap can be summarised as:

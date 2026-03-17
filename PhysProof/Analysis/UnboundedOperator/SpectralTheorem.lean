@@ -132,11 +132,12 @@ theorem functionalCalculus_comp (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint
 /-- For polynomial p, p(T) defined via functional calculus agrees with
 the algebraic definition on D(Tⁿ) where n = deg(p). -/
 theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (E : SpectralMeasure T hsa) : True := by
-  trivial
+    (E : SpectralMeasure T hsa) :
+    sorry := by -- For polynomial p, p(T) via FC agrees with algebraic T^n on D(T^n)
+  sorry
   -- TODO: State properly: for polynomial p, p(T) via functional calculus agrees
   -- with the algebraic definition on D(T^n) where n = deg(p).
-  -- Currently True placeholder; needs a real statement with Polynomial ℝ.
+  -- Currently sorry placeholder; needs a real statement with Polynomial ℝ.
   -- DIFFICULTY: Medium
   -- STRATEGY: By induction on degree, using T = ∫ λ dE(λ) and multiplicativity.
 

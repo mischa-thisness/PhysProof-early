@@ -52,9 +52,7 @@ namespace PhysProof
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
--- ============================================================
--- States
--- ============================================================
+/-! ### States -/
 
 /-- A pure quantum state is a unit vector in a complex Hilbert space.
 
@@ -69,9 +67,7 @@ def QuantumState (H : Type*) [NormedAddCommGroup H]
 noncomputable def isVacuumState (Ω : H) (H_op : H →L[ℂ] H) : Prop :=
   ‖Ω‖ = 1 ∧ H_op Ω = 0
 
--- ============================================================
--- Observables (bounded approximation)
--- ============================================================
+/-! ### Observables (bounded approximation) -/
 
 /-- An observable is a self-adjoint operator.
 
@@ -95,9 +91,7 @@ theorem Observable.spectrum_real (A : Observable H) :
   intro z hz
   exact A.isSelfAdj.im_eq_zero_of_mem_spectrum hz
 
--- ============================================================
--- Expectation value and Born rule
--- ============================================================
+/-! ### Expectation value and Born rule -/
 
 /-- The expectation value of observable A in state ψ:
     ⟨A⟩_ψ = ⟪ψ, Aψ⟫ ∈ ℝ (real because A is self-adjoint). -/
@@ -125,9 +119,7 @@ noncomputable def variance (A : Observable H) (ψ : QuantumState H) : ℝ :=
 noncomputable def stdDev (A : Observable H) (ψ : QuantumState H) : ℝ :=
   Real.sqrt (variance A ψ)
 
--- ============================================================
--- Commutator
--- ============================================================
+/-! ### Commutator -/
 
 /-- The commutator [A, B] = AB − BA of two bounded operators. -/
 noncomputable def commutator (A B : H →L[ℂ] H) : H →L[ℂ] H :=
@@ -137,9 +129,7 @@ noncomputable def commutator (A B : H →L[ℂ] H) : H →L[ℂ] H :=
 def isCompatible (A B : Observable H) : Prop :=
   commutator A.op B.op = 0
 
--- ============================================================
--- Heisenberg uncertainty principle
--- ============================================================
+/-! ### Heisenberg uncertainty principle -/
 
 /-- The Robertson uncertainty relation:
     ΔA · ΔB ≥ ½ |⟨[A, B]⟩_ψ| -/
@@ -153,9 +143,7 @@ theorem uncertainty_principle (A B : Observable H) (ψ : QuantumState H) :
   --   use self-adjointness to extract the commutator term
   -- REFERENCE: [Reed & Simon Vol. I, Thm VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
 
--- ============================================================
--- Time evolution (unitary group)
--- ============================================================
+/-! ### Time evolution (unitary group) -/
 
 /-- The time-evolution operator U(t) = e^{-iHt/ℏ}.
 

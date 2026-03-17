@@ -700,21 +700,22 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T20:16:50-06:00 -->
+<!-- Last updated: 2026-03-16T20:45:44-06:00 -->
 
 ## Current Project State
 
 ### Build
-warning: PhysProof/Targets/MassGapFromOS.lean:201:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:201:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:201:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:212:8: declaration uses `sorry`
-Build completed successfully (8193 jobs).
+- PhysProof.Analysis.UnboundedOperator.Adjoint
+- PhysProof.Algebra.LieGroup.Representations
+- PhysProof.Physics.QFT.Axioms.WightmanAxioms
+- PhysProof.Physics.Classical.Noether
+error: build failed
+build not run
 
 ### Sorry Stats
-- Open: 155
-- Done: 104
-- Ready: 155
+- Open: 166
+- Done: 107
+- Ready: 166
 - Blocked: 0
 - Stuck: 0
 
@@ -733,10 +734,8 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       40 sessions
+       41 sessions
 
 ### Next Priority
-1. **BandGap.lean `ssh_has_band_gap`** (hard): Compute SSH eigenvalues and prove gap = `2|t₁ - t₂|`
-2. **noether_conservation** (medium): Fix `ActionSymmetry.infinitesimal_invariance` placeholder, then prove
-3. **hodgeStar** (hard): Define Hodge star operator — unblocks downstream sorry's
-4. **Semigroup.lean**: C₀-semigroups and Hille-Yosida — next in the analysis track
+1. Fix `generate-blueprints.py` to not modify `.lean` source files (or verify compilation after)
+2. Resume proof work: `noether_conservation`, `hodgeStar`, or `ssh_has_band_gap`

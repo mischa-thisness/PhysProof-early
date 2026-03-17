@@ -87,9 +87,7 @@ import PhysProof.Foundations.Convention
 
 namespace PhysProof
 
--- ============================================================
--- Gauge group / Lie algebra (abstract)
--- ============================================================
+/-! ### Gauge group / Lie algebra (abstract) -/
 
 /-- A compact simple Lie group -- the structure group of Yang-Mills theory.
 
@@ -120,9 +118,7 @@ noncomputable def ymLieAlgebra (G : Type*) [TopologicalSpace G] [Group G]
     [YMGaugeGroup G] : Type :=
   ℕ → ℝ
 
--- ============================================================
--- Connection (gauge field)
--- ============================================================
+/-! ### Connection (gauge field) -/
 
 /-- A Yang-Mills connection (gauge field) in a fixed local frame.
 
@@ -164,9 +160,7 @@ theorem fieldStrength_antisymm {gAlg : Type*} [NormedAddCommGroup gAlg]
   rw [bracket_skew]
   abel
 
--- ============================================================
--- Yang-Mills action
--- ============================================================
+/-! ### Yang-Mills action -/
 
 /-- The Yang-Mills action functional.
 
@@ -183,9 +177,7 @@ noncomputable def yangMillsAction {gAlg : Type*} [NormedAddCommGroup gAlg]
   -- STRATEGY: Apply calculus of connection 1-forms, curvature 2-forms, bundle trivializations
   -- REFERENCE: [Nakahara, *Geometry, Topology and Physics*](https://doi.org/10.1201/9781315275826)
 
--- ============================================================
--- Gauge transformations
--- ============================================================
+/-! ### Gauge transformations -/
 
 /-- A gauge transformation applied to a connection (placeholder).
     Under a gauge transformation g, the connection transforms as:
@@ -217,9 +209,7 @@ theorem yangMillsAction_gauge_invariant {gAlg : Type*} [NormedAddCommGroup gAlg]
   -- STRATEGY: Use Ad-invariance of Killing form and covariance of field strength
   -- REFERENCE: [Bleecker, *Gauge Theory and Variational Principles*](https://store.doverpublications.com/products/9780486445464), Ch. 3 Thm 3.3.1
 
--- ============================================================
--- Yang-Mills equations (Euler-Lagrange)
--- ============================================================
+/-! ### Yang-Mills equations (Euler-Lagrange) -/
 
 /-- The covariant exterior derivative D_A applied to a g-valued form. -/
 noncomputable def covariantDerivative {gAlg : Type*}
@@ -240,9 +230,7 @@ def isYangMillsSolution {gAlg : Type*} [NormedAddCommGroup gAlg]
       covariantDerivative bracket A
         (fun y => fieldStrength bracket A y mu nu) x mu) = 0
 
--- ============================================================
--- Bianchi identity
--- ============================================================
+/-! ### Bianchi identity -/
 
 /-- The Bianchi identity: D_A F_A = 0.
 

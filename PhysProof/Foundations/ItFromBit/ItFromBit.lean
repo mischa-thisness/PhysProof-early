@@ -231,6 +231,11 @@ theorem hasGap_iff_finiteSpectrumHasGap (spec : FiniteSpectrum) :
       have := le_foldl_min q qs 2 hq_ge2 hqs_ge2
       omega
 
+-- Equivalence theorem type-check
+#check @hasGap_iff_finiteSpectrumHasGap
+#check @FiniteSpectrumHasGap
+#check @hasGap
+
 /-! ## 5. The Meta-Theorem: It from Bit -/
 
 /-- **It from Bit: The Meta-Theorem**

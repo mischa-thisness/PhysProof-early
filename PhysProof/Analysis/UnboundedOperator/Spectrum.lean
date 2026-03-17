@@ -453,6 +453,11 @@ theorem spectrum_real {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) :
     exact ⟨R_linmap.mkContinuous (1 / |z.im|) hR_bound, fun y => by
       exact ⟨R_fun y, hR_spec y, rfl⟩⟩
 
+-- Spectrum and resolvent definitions
+#check @UnboundedOperator.spectrum_real
+#check @UnboundedOperator.resolventSet
+#check @UnboundedOperator.spectrum
+
 /-- **First resolvent identity.**
 
 For z, w ∈ ρ(T) with R(z) = (T - z)⁻¹:
@@ -500,6 +505,10 @@ theorem resolvent_identity {T : UnboundedOperator H}
     hinj (by rw [key, map_zero])
   have heq : xz - xw = (z - w) • xzw := sub_eq_zero.mp h0
   exact congr_arg Subtype.val heq
+
+-- Resolvent identity and related checks
+#check @UnboundedOperator.resolvent_identity
+#check @UnboundedOperator.residualSpectrum_empty_of_isSelfAdjoint
 
 /-- Self-adjoint operators have empty residual spectrum. -/
 theorem residualSpectrum_empty_of_isSelfAdjoint {T : UnboundedOperator H}

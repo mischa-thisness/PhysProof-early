@@ -72,9 +72,7 @@ import PhysProof.Targets.YangMillsMassGap
 
 namespace PhysProof
 
--- ============================================================
--- Lattice geometry
--- ============================================================
+/-! ### Lattice geometry -/
 
 /-- Sites of the 4D hypercubic lattice with N sites per direction. -/
 abbrev LatticeSite (N : ℕ) := Fin 4 → Fin N
@@ -91,9 +89,7 @@ structure LatticePlaquette (N : ℕ) where
   dir2 : Fin 4
   dirs_ne : dir1 ≠ dir2
 
--- ============================================================
--- Lattice gauge field
--- ============================================================
+/-! ### Lattice gauge field -/
 
 /-- A lattice gauge field: an assignment of a group element U in G
     to each directed link (x, mu). -/
@@ -116,9 +112,7 @@ noncomputable def plaquetteHolonomy {G : Type*} [Group G] {N : ℕ}
   let ν := p.dir2
   U ⟨x, μ⟩ * U ⟨shiftSite x μ, ν⟩ * (U ⟨shiftSite x ν, μ⟩)⁻¹ * (U ⟨x, ν⟩)⁻¹
 
--- ============================================================
--- Wilson action
--- ============================================================
+/-! ### Wilson action -/
 
 /-- The Wilson plaquette action.
 
@@ -142,9 +136,7 @@ theorem wilsonAction_continuum_limit {G : Type*}
     True := by
   trivial
 
--- ============================================================
--- Transfer matrix
--- ============================================================
+/-! ### Transfer matrix -/
 
 /-- The Hilbert space of a single time slice (placeholder). -/
 noncomputable def TimesliceHilbert (G : Type*)
@@ -168,9 +160,7 @@ noncomputable def transferMatrix {G : Type*}
   -- STRATEGY: T = integral over time-like links of exp(-S_plaquette) with Haar measure
   -- REFERENCE: [Osterwalder & Seiler (1978)](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
 
--- ============================================================
--- Lattice Hamiltonian and mass gap
--- ============================================================
+/-! ### Lattice Hamiltonian and mass gap -/
 
 /-- The lattice Hamiltonian H = -(1/a) log T. -/
 noncomputable def latticeHamiltonian {G : Type*}
@@ -195,9 +185,7 @@ noncomputable def latticeMassGap {G : Type*}
   -- STRATEGY: gap(H) = E_1 - E_0 where E_0, E_1 are the two smallest eigenvalues of H
   -- REFERENCE: [Seiler (1982)](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
 
--- ============================================================
--- Key theorems (all sorry'd)
--- ============================================================
+/-! ### Key theorems (all sorry'd) -/
 
 /-- The transfer matrix is a bounded positive contraction. -/
 theorem transferMatrix_bounded {G : Type*}

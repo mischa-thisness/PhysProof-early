@@ -85,9 +85,7 @@ import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 
 namespace PhysProof
 
--- ============================================================
--- Euclidean spacetime
--- ============================================================
+/-! ### Euclidean spacetime -/
 
 /-- Euclidean spacetime ℝ⁴ with the standard (+,+,+,+) metric.
 
@@ -104,9 +102,7 @@ noncomputable def timeReflection : EuclideanSpace4 → EuclideanSpace4 :=
 noncomputable def positiveHalfSpace : Set EuclideanSpace4 :=
   {x | x 0 > 0}
 
--- ============================================================
--- Schwinger functions
--- ============================================================
+/-! ### Schwinger functions -/
 
 /-- The Schwinger n-point function is a tempered distribution on ℝ^{4n}. -/
 noncomputable def SchwingerFunction (n : ℕ) : Type :=
@@ -114,9 +110,7 @@ noncomputable def SchwingerFunction (n : ℕ) : Type :=
   -- SORRY STATUS: Proper type should be S'(ℝ^{4n}) = (SchwartzMap ℝ ℝ^{4n})' (dual)
   -- Mathlib has SchwartzMap but the dual (tempered distributions) needs more work
 
--- ============================================================
--- Osterwalder-Schrader theory structure
--- ============================================================
+/-! ### Osterwalder-Schrader theory structure -/
 
 /-- A theory satisfying the Osterwalder-Schrader axioms. -/
 structure OSTheory where
@@ -154,9 +148,7 @@ structure OSTheory where
       True  -- placeholder for the cluster property
     -- SORRY STATUS: Cluster decomposition
 
--- ============================================================
--- Reflection positivity (standalone definition)
--- ============================================================
+/-! ### Reflection positivity (standalone definition) -/
 
 /-- Reflection positivity for a measure on path space.
 
@@ -171,9 +163,7 @@ noncomputable def isReflectionPositive
     0 ≤ (∫ φ, starRingEnd ℂ (F (φ ∘ timeReflection)) * F φ ∂μ).re
   -- SORRY STATUS: Placeholder — needs measure theory on infinite-dimensional spaces
 
--- ============================================================
--- Mass gap in Euclidean setting
--- ============================================================
+/-! ### Mass gap in Euclidean setting -/
 
 /-- A theory has a mass gap in the Euclidean sense if the two-point
     Schwinger function S_2(x, y) decays exponentially for large |x − y|:

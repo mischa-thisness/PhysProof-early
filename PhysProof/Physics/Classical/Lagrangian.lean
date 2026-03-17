@@ -54,9 +54,7 @@ import PhysProof.Foundations.Units
 
 namespace PhysProof
 
--- ============================================================
--- Configuration manifold (abstract)
--- ============================================================
+/-! ### Configuration manifold (abstract) -/
 
 /-- A configuration space is a finite-dimensional smooth manifold.
     We simplify away the manifold machinery and just require a
@@ -67,9 +65,7 @@ structure ConfigurationSpace where
   [topInst     : TopologicalSpace Carrier]
   [normInst    : NormedAddCommGroup Carrier]
 
--- ============================================================
--- Lagrangian
--- ============================================================
+/-! ### Lagrangian -/
 
 /-- A time-dependent Lagrangian on configuration space Q.
 
@@ -94,18 +90,14 @@ noncomputable def kineticMinusPotential (Q : Type*) [NormedAddCommGroup Q]
     (V : Q → ℝ) : AutonomousLagrangian Q where
   toFun _q qdot := (1 / 2) * m * ‖qdot‖ ^ 2 - V _q
 
--- ============================================================
--- Paths
--- ============================================================
+/-! ### Paths -/
 
 /-- A smooth path in Q between times a and b. -/
 noncomputable def SmoothPath (Q : Type*) [NormedAddCommGroup Q]
     [NormedSpace ℝ Q] (_a _b : ℝ) :=
   { q : ℝ → Q // ContDiff ℝ ⊤ q }
 
--- ============================================================
--- Action functional
--- ============================================================
+/-! ### Action functional -/
 
 /-- The action functional S[q] = integral_a^b L(q(t), q'(t), t) dt.
 
@@ -116,9 +108,7 @@ noncomputable def action (Q : Type*) [NormedAddCommGroup Q]
     (a b : ℝ) (q : ℝ → Q) (qdot : ℝ → Q) : ℝ :=
   ∫ t in a..b, L (q t, qdot t, t)
 
--- ============================================================
--- Euler-Lagrange equations
--- ============================================================
+/-! ### Euler-Lagrange equations -/
 
 /-- The Euler-Lagrange equations for an autonomous Lagrangian in R.
 

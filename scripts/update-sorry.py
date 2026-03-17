@@ -81,6 +81,16 @@ def main():
     parser.add_argument('--blocked-by', help='Comma-separated list of sorrys blocking this')
     parser.add_argument('--tags', help='Comma-separated tags')
     parser.add_argument('--reference', help='Reference (textbook, paper)')
+    # Architectural state fields
+    parser.add_argument('--dummy-model', dest='dummy_model_candidate', help='Dummy model candidate type (e.g. "Unit", "EuclideanSpace")')
+    parser.add_argument('--is-axiom-candidate', dest='is_axiom_candidate', choices=['true', 'false'], help='Can this be replaced by an axiom?')
+    parser.add_argument('--downgrade-strategy', dest='downgrade_strategy', help='Temporary bypass strategy')
+    parser.add_argument('--universe-poly', dest='universe_polymorphism', help='Comma-separated universe levels (e.g. "Type u,Type v")')
+    parser.add_argument('--missing-tc', dest='missing_typeclasses', help='Comma-separated missing typeclasses')
+    parser.add_argument('--elaborator-errors', dest='known_elaborator_errors', help='Known elaborator error message')
+    parser.add_argument('--mathlib-imports', dest='required_mathlib_imports', help='Comma-separated required Mathlib imports')
+    parser.add_argument('--tracker-url', dest='external_tracker_url', help='External tracker URL (Zulip, GitHub issue)')
+    parser.add_argument('--statement-typechecks', dest='statement_typechecks', choices=['true', 'false'], help='Does the type signature elaborate cleanly?')
     parser.add_argument('--list', action='store_true', help='List all sorrys')
     parser.add_argument('--list-ready', action='store_true', help='List ready sorrys')
     args = parser.parse_args()
@@ -145,6 +155,35 @@ def main():
 
     if args.reference:
         sorry['reference'] = args.reference
+
+    # Architectural state fields
+    if args.dummy_model_candidate is not None:
+        sorry['dummy_model_candidate'] = args.dummy_model_candidate or None
+
+    if args.is_axiom_candidate is not None:
+        sorry['is_axiom_candidate'] = args.is_axiom_candidate == 'true'
+
+    if args.downgrade_strategy is not None:
+        sorry['downgrade_strategy'] = args.downgrade_strategy
+
+    if args.universe_polymorphism is not None:
+        sorry['universe_polymorphism'] = [u.strip() for u in args.universe_polymorphism.split(',') if u.strip()]
+
+    if args.missing_typeclasses is not None:
+        sorry['missing_typeclasses'] = [t.strip() for t in args.missing_typeclasses.split(',') if t.strip()]
+
+    if args.known_elaborator_errors is not None:
+        sorry['known_elaborator_errors'] = args.known_elaborator_errors
+
+    if args.required_mathlib_imports is not None:
+        sorry['required_mathlib_imports'] = [m.strip() for m in args.required_mathlib_imports.split(',') if m.strip()]
+
+    if args.external_tracker_url is not None:
+        sorry['external_tracker_url'] = args.external_tracker_url
+
+    if args.statement_typechecks is not None:
+        sorry['statement_typechecks'] = args.statement_typechecks == 'true'
+
 
     sorrys[idx] = sorry
     db['sorrys'] = sorrys

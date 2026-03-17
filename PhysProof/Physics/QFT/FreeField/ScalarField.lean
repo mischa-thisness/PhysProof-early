@@ -70,9 +70,7 @@ import PhysProof.Foundations.PhysicalConstants
 
 namespace PhysProof
 
--- ============================================================
--- Mass shell measure
--- ============================================================
+/-! ### Mass shell measure -/
 
 /-- The mass shell for mass m > 0.
 
@@ -99,9 +97,7 @@ noncomputable def massShellMeasure (m : ℝ) (hm : 0 < m) :
   MeasureTheory.volume.withDensity
     (fun p => .ofReal (1 / (2 * onShellEnergy m hm p)))
 
--- ============================================================
--- One-particle Hilbert space
--- ============================================================
+/-! ### One-particle Hilbert space -/
 
 /-- The one-particle Hilbert space: L²(ℝ³, dΩ_m).
 
@@ -135,9 +131,7 @@ noncomputable instance (m : ℝ) (hm : 0 < m) :
   -- STRATEGY: L^2 spaces are complete (Riesz-Fischer)
   -- REFERENCE: Folland, Quantum Field Theory, Ch. 4
 
--- ============================================================
--- Free scalar Fock space
--- ============================================================
+/-! ### Free scalar Fock space -/
 
 /-- The Fock space for the free scalar field:
     F_+(L²(dΩ_m)) = ⊕_{n=0}^∞ L²(dΩ_m)^{⊗_s n}. -/
@@ -156,9 +150,7 @@ noncomputable instance (m : ℝ) (hm : 0 < m) :
     CompleteSpace (ScalarFockSpace m hm) :=
   BoseFockSpace.instCompleteSpace (OneParticleSpace m hm)
 
--- ============================================================
--- Field operators
--- ============================================================
+/-! ### Field operators -/
 
 /-- The Fourier transform of f ∈ S(ℝ⁴) restricted to the mass shell.
 

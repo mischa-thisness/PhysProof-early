@@ -61,9 +61,7 @@ import PhysProof.Physics.Classical.Hamiltonian
 
 namespace PhysProof
 
--- ============================================================
--- Action symmetry
--- ============================================================
+/-! ### Action symmetry -/
 
 /-- A continuous one-parameter symmetry of a Lagrangian.
 
@@ -91,9 +89,7 @@ structure ActionSymmetry {Q : Type*} [NormedAddCommGroup Q]
     -- STRATEGY: Express d/ds L(phi_s(q), d phi_s(q-dot)) = d/dt f(q, t, s) as a PDE
     -- REFERENCE: [Olver, *Applications of Lie Groups to Differential Equations*](https://doi.org/10.1007/978-1-4684-0274-2), Ch. 4
 
--- ============================================================
--- Noether charge
--- ============================================================
+/-! ### Noether charge -/
 
 /-- The Noether charge (conserved quantity) associated to a symmetry phi.
 
@@ -108,9 +104,7 @@ noncomputable def NoetherCharge {Q : Type*} [NormedAddCommGroup Q]
   -- The gauge term contribution (for quasi-symmetries) is omitted.
   fderiv ℝ (L.toFun q) qdot (deriv (fun s => sym.flow s q) 0)
 
--- ============================================================
--- Main theorem
--- ============================================================
+/-! ### Main theorem -/
 
 /-- **Noether's theorem.**
 
@@ -133,14 +127,15 @@ theorem noether_conservation (L : AutonomousLagrangian ℝ)
   --   3. Use the infinitesimal invariance condition to cancel remaining terms
   -- REFERENCE: [Arnold, MMoCM, section 22 Theorem 1](https://doi.org/10.1007/978-1-4757-2063-1)
 
--- ============================================================
--- Classical instances of Noether's theorem
--- ============================================================
+/-! ### Classical instances of Noether's theorem -/
 
 /-- Translation symmetry implies momentum conservation (placeholder). -/
-theorem translation_symmetry_implies_momentum_conservation :
-    True := by
-  trivial
+theorem translation_symmetry_implies_momentum_conservation
+    (L : AutonomousLagrangian ℝ) (q : ℝ → ℝ) (hEL : isEulerLagrange L q)
+    (hq : ContDiff ℝ 2 q) (hL : ContDiff ℝ 2 (Function.uncurry L.toFun))
+    (hInvar : ∀ a : ℝ, ∀ x v : ℝ, L.toFun (x + a) v = L.toFun x v) :
+    ∀ t : ℝ, HasDerivAt (fun s => deriv (L.toFun (q s)) (deriv q s)) 0 t := by
+  sorry
   -- SORRY STATUS: Special case of Noether with translation generator xi = const
   -- DIFFICULTY: Easy given the general theorem
   -- STRATEGY: Instantiate noether_conservation with flow = translation
@@ -148,8 +143,8 @@ theorem translation_symmetry_implies_momentum_conservation :
 
 /-- Rotation symmetry implies angular momentum conservation. -/
 theorem rotation_symmetry_implies_angular_momentum_conservation :
-    True := by
-  trivial
+    sorry := by -- Rotational invariance of L implies conservation of angular momentum L = r × p
+  sorry
   -- SORRY STATUS: Placeholder -- needs SO(3) action on R^3
   -- DIFFICULTY: Medium -- requires SO(3) representation
   -- STRATEGY: Instantiate noether_conservation with flow = rotation

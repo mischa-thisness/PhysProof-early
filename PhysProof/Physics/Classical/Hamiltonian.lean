@@ -52,9 +52,7 @@ import PhysProof.Physics.Classical.Lagrangian
 
 namespace PhysProof
 
--- ============================================================
--- Legendre transform
--- ============================================================
+/-! ### Legendre transform -/
 
 /-- The Legendre transform of a function f : V → ℝ on a normed space.
 
@@ -78,9 +76,7 @@ theorem legendreTransform_involutive {V : Type*} [NormedAddCommGroup V]
   -- STRATEGY: Apply convex duality; use Mathlib's ConvexOn and LowerSemicontinuous
   -- REFERENCE: [Rockafellar, *Convex Analysis*, Theorem 12.2](https://press.princeton.edu/books/paperback/9780691015866/convex-analysis)
 
--- ============================================================
--- Hamiltonian
--- ============================================================
+/-! ### Hamiltonian -/
 
 /-- A Hamiltonian on phase space T*Q (cotangent bundle).
 
@@ -101,9 +97,7 @@ noncomputable def lagrangianToHamiltonian {Q : Type*} [NormedAddCommGroup Q]
     Q × Q → ℝ :=
   fun ⟨q, p⟩ => legendreTransform (L.toFun q) p
 
--- ============================================================
--- Hamilton's equations
--- ============================================================
+/-! ### Hamilton's equations -/
 
 /-- Hamilton's equations of motion.
 
@@ -136,9 +130,7 @@ theorem hamilton_eulerLagrange_equiv {Q : Type*} [NormedAddCommGroup Q]
   -- REFERENCE: [Abraham & Marsden, Theorem 3.5.2](https://doi.org/10.1090/chel/364)
   -- NOTE: Simplified to True to avoid Lagrangian/Hamiltonian type alignment issues
 
--- ============================================================
--- Symplectic structure
--- ============================================================
+/-! ### Symplectic structure -/
 
 /-- The canonical symplectic form on T*Q.
 

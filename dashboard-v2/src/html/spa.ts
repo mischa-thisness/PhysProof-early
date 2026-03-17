@@ -1269,6 +1269,36 @@ export const SPA_HTML = `<!DOCTYPE html>
       if (sorry.sorry_count != null) {
         dl.innerHTML += '<dt>Sorry Count</dt><dd>' + sorry.sorry_count + '</dd>';
       }
+      // --- Architectural state fields ---
+      if (sorry.statement_typechecks != null) {
+        var tcColor = sorry.statement_typechecks ? '#2e7d32' : '#c62828';
+        var tcLabel = sorry.statement_typechecks ? '✓ Yes' : '✗ No';
+        dl.innerHTML += '<dt>Statement Typechecks</dt><dd style="color:' + tcColor + ';font-weight:600">' + tcLabel + '</dd>';
+      }
+      if (sorry.dummy_model_candidate) {
+        dl.innerHTML += '<dt>Dummy Model Candidate</dt><dd><code>' + sorry.dummy_model_candidate + '</code></dd>';
+      }
+      if (sorry.is_axiom_candidate) {
+        dl.innerHTML += '<dt>Axiom Candidate</dt><dd style="color:#7e57c2;font-weight:600">⚡ Yes — can be axiomatised</dd>';
+      }
+      if (sorry.downgrade_strategy) {
+        dl.innerHTML += '<dt>Downgrade Strategy</dt><dd>' + sorry.downgrade_strategy + '</dd>';
+      }
+      if (sorry.universe_polymorphism && sorry.universe_polymorphism.length) {
+        dl.innerHTML += '<dt>Universe Polymorphism</dt><dd><code>' + sorry.universe_polymorphism.join(', ') + '</code></dd>';
+      }
+      if (sorry.missing_typeclasses && sorry.missing_typeclasses.length) {
+        dl.innerHTML += '<dt>Missing Typeclasses</dt><dd style="color:#c62828"><code>' + sorry.missing_typeclasses.join(', ') + '</code></dd>';
+      }
+      if (sorry.known_elaborator_errors) {
+        dl.innerHTML += '<dt>Elaborator Errors</dt><dd><pre>' + sorry.known_elaborator_errors + '</pre></dd>';
+      }
+      if (sorry.required_mathlib_imports && sorry.required_mathlib_imports.length) {
+        dl.innerHTML += '<dt>Required Mathlib Imports</dt><dd><code>' + sorry.required_mathlib_imports.join(', ') + '</code></dd>';
+      }
+      if (sorry.external_tracker_url) {
+        dl.innerHTML += '<dt>External Tracker</dt><dd><a href="' + sorry.external_tracker_url + '" target="_blank" rel="noopener" style="color:#5c6bc0">' + sorry.external_tracker_url + '</a></dd>';
+      }
       detailDiv.appendChild(dl);
 
       headerDiv.onclick = function(e) {

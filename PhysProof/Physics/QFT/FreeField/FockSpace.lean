@@ -67,9 +67,7 @@ import Mathlib
 
 namespace PhysProof
 
--- ============================================================
--- Bosonic Fock space
--- ============================================================
+/-! ### Bosonic Fock space -/
 
 /-- The bosonic Fock space over one-particle space h.
 
@@ -123,9 +121,7 @@ theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
   -- STRATEGY: Follows from definition of vacuum as unit in n=0 sector
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
--- ============================================================
--- Creation and annihilation operators
--- ============================================================
+/-! ### Creation and annihilation operators -/
 
 /-- Creation operator a†(f) on F₊(h) for f ∈ h.
 
@@ -172,9 +168,7 @@ theorem ccr (f g : h) (Ψ : BoseFockSpace h) :
 
 end BoseFockSpace
 
--- ============================================================
--- Fermionic Fock space
--- ============================================================
+/-! ### Fermionic Fock space -/
 
 /-- The fermionic Fock space over one-particle space h.
 

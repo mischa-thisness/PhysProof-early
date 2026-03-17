@@ -238,6 +238,11 @@ def IsSelfAdjoint (T : UnboundedOperator H) : Prop :=
   ∀ (x : T.domain) (hmem : (↑x : H) ∈ T.adjointDomain),
     (⟨↑x, hmem⟩ : T.adjointDomain).property.choose = T.toFun x
 
+-- Key self-adjointness definitions
+#check @UnboundedOperator.IsSymmetric
+#check @UnboundedOperator.IsSelfAdjoint
+#check @UnboundedOperator.IsSelfAdjoint.isSymmetric
+
 /-- An unbounded operator T is essentially self-adjoint if its closure
 (which exists when T is closable) is self-adjoint.
 
@@ -486,5 +491,9 @@ theorem le_adjoint_adjoint {T : UnboundedOperator H}
   rw [← h1, h3, show Ts.toFun ⟨v, hv⟩ = (⟨v, hv⟩ : T.adjointDomain).property.choose from rfl]
 
 end UnboundedOperator
+
+-- Hellinger-Toeplitz and self-adjointness checks
+#check @UnboundedOperator.hellinger_toeplitz
+#check @UnboundedOperator.IsSelfAdjoint.isClosed
 
 end PhysProof

@@ -72,9 +72,7 @@ import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 
 namespace PhysProof
 
--- ============================================================
--- Regions of Minkowski space
--- ============================================================
+/-! ### Regions of Minkowski space -/
 
 /-- A double cone (or diamond region) in Minkowski space.
 
@@ -91,9 +89,7 @@ noncomputable def causalComplement (O : Set MinkowskiSpace) : Set MinkowskiSpace
   -- x is spacelike-separated from every point in O: η(x-y, x-y) > 0
   { x | ∀ y ∈ O, lorentzInner (x - y) (x - y) > 0 }
 
--- ============================================================
--- Net of algebras
--- ============================================================
+/-! ### Net of algebras -/
 
 /-- A local algebra net: a functor from open subsets of Minkowski space
     to C*-algebras (with injective *-homomorphisms on inclusions). -/
@@ -108,9 +104,7 @@ structure LocalAlgebraNet where
   globalAlgebra : Type*
   [globalInst : CStarAlgebra globalAlgebra]
 
--- ============================================================
--- Haag-Kastler theory
--- ============================================================
+/-! ### Haag-Kastler theory -/
 
 /-- A theory satisfying the Haag-Kastler axioms. -/
 structure HKTheory where
@@ -124,7 +118,7 @@ structure HKTheory where
     ∀ (O₁ O₂ : Set MinkowskiSpace),
       O₂ ⊆ causalComplement O₁ →
       ∀ (_A₁ : net.algebra O₁) (_A₂ : net.algebra O₂),
-        True  -- [ι₁(A₁), ι₂(A₂)] = 0 in global algebra (placeholder)
+        sorry  -- [ι₁(A₁), ι₂(A₂)] = 0 in global algebra (placeholder)
     -- SORRY STATUS: Needs the commutator in the global algebra
 
   /-- HK3: Poincare covariance -- The Poincare group acts by automorphisms. -/
@@ -133,13 +127,13 @@ structure HKTheory where
   /-- The action is compatible with isotony. -/
   action_compatible :
     ∀ (_g : PoincareCover) (_O : Set MinkowskiSpace),
-      True  -- alpha_g maps A(O) to A(gO) (placeholder)
+      sorry  -- alpha_g maps A(O) to A(gO) (placeholder)
 
   /-- HK4: Vacuum state -- The vacuum state omega on the global algebra. -/
   vacuum : net.globalAlgebra → ℂ
 
   /-- omega is a state (linear, positive, normalised). -/
-  vacuum_state : True  -- placeholder for IsState vacuum
+  vacuum_state : sorry -- ω is a state: linear, positive, normalized
 
   /-- omega is Poincare-invariant. -/
   vacuum_invariant :
@@ -148,11 +142,9 @@ structure HKTheory where
 
   /-- HK5: Spectrum condition — In the GNS representation of ω, the
       energy-momentum generators have spectrum in the forward light cone. -/
-  spectralCondition : True  -- placeholder
+  spectralCondition : sorry -- Joint spectrum in forward light cone
 
--- ============================================================
--- GNS construction
--- ============================================================
+/-! ### GNS construction -/
 
 /-- The GNS (Gelfand-Naimark-Segal) construction produces a Hilbert space
     representation from a state ω on a C*-algebra 𝒜.
@@ -170,9 +162,7 @@ noncomputable def GNS_Hilbert (𝒜 : Type*) [CStarAlgebra 𝒜]
   --   the resulting pre-Hilbert space to obtain H_omega
   -- REFERENCE: Haag, Local Quantum Physics, Ch. III
 
--- ============================================================
--- Mass gap in algebraic QFT
--- ============================================================
+/-! ### Mass gap in algebraic QFT -/
 
 /-- A Haag-Kastler theory has a mass gap if the Hamiltonian in the
     GNS representation has a spectral gap above zero. -/
@@ -183,9 +173,7 @@ noncomputable def HKTheory.hasMassGap (_hk : HKTheory) (_Δ : ℝ) : Prop :=
   -- STRATEGY: Same as Wightman mass gap, applied to the GNS Hilbert space
   -- REFERENCE: Haag, Local Quantum Physics, Ch. V
 
--- ============================================================
--- Equivalence of Haag-Kastler and Wightman frameworks
--- ============================================================
+/-! ### Equivalence of Haag-Kastler and Wightman frameworks -/
 
 /-- Under suitable regularity conditions, every Wightman theory gives rise
     to a net of local algebras satisfying the Haag-Kastler axioms. -/

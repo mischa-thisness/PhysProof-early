@@ -337,20 +337,29 @@ body {
   83% { border-color: #534AB7; }
   100% { border-color: #E24B4A; }
 }
+@keyframes rainbow-border-subtle {
+  0% { border-color: #E24B4A55; }
+  16% { border-color: #D85A3055; }
+  33% { border-color: #BA751755; }
+  50% { border-color: #1D9E7555; }
+  66% { border-color: #185FA555; }
+  83% { border-color: #534AB755; }
+  100% { border-color: #E24B4A55; }
+}
 .logo-tooltip {
   display: none; position: absolute; top: 100%; left: 0; z-index: 1000;
   margin-top: 10px; width: 520px;
   background: var(--bg1); border: 3px solid var(--amber); border-radius: 10px;
   padding: 20px 24px; font-size: 11.5px; line-height: 1.65; color: var(--text);
   box-shadow: 0 8px 32px rgba(0,0,0,0.6);
-  animation: rainbow-border 4s linear infinite;
+  animation: rainbow-border 12s linear infinite;
 }
 .logo-tooltip.visible { display: block; }
 .logo-tooltip strong { color: #eee; }
 .logo-tooltip p { margin-bottom: 12px; }
 .logo-tooltip p:last-child { margin-bottom: 0; }
-.tooltip-close { position: absolute; top: 8px; right: 10px; font-size: 16px; color: #666; cursor: pointer; background: none; border: none; font-family: inherit; z-index: 1; }
-.tooltip-close:hover { color: var(--red); }
+.tooltip-close { position: absolute; top: 8px; right: 10px; font-size: 14px; color: #666; cursor: pointer; background: var(--bg1); border: 2px solid #444; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-family: inherit; z-index: 1; line-height: 1; }
+.tooltip-close:hover { color: #ccc; border-color: #888; }
 .strachey-wrap { position: relative; display: inline; cursor: pointer; }
 .strachey-dots { color: var(--text3); letter-spacing: 2px; }
 .strachey-dots:hover { color: var(--text2); }
@@ -360,7 +369,7 @@ body {
   background: var(--bg1); border: 3px solid var(--amber); border-radius: 10px;
   padding: 20px 24px; font-size: 11.5px; line-height: 1.65; color: var(--text);
   box-shadow: 0 8px 32px rgba(0,0,0,0.6);
-  animation: rainbow-border 4s linear infinite;
+  animation: rainbow-border 12s linear infinite;
   font-style: italic;
 }
 .strachey-tooltip.visible { display: block; }
@@ -375,19 +384,19 @@ body {
   width: 533px; aspect-ratio: 4/3;
   background: #000; border: 3px solid var(--amber); border-radius: 10px;
   overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.6);
-  animation: rainbow-border 4s linear infinite;
+  animation: rainbow-border 12s linear infinite;
 }
 .alffa-video-popup.visible { display: block; }
 #alffa-video-content, #wheeler-video-content { width: 100%; height: 100%; }
 #alffa-video-content iframe, #wheeler-video-content iframe { width: 100%; height: 100%; border: none; }
 .alffa-video-close {
-  position: absolute; top: 6px; right: 6px; z-index: 1001;
-  width: 26px; height: 26px; border-radius: 50%;
-  background: rgba(0,0,0,0.7); border: 2px solid #999; color: #ccc;
-  font-size: 14px; line-height: 22px; text-align: center;
-  cursor: pointer;
+  position: absolute; top: 8px; right: 8px; z-index: 1001;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(0,0,0,0.7); border: 2px solid #666; color: #ccc;
+  font-size: 14px; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; line-height: 1;
 }
-.alffa-video-close:hover { border-color: var(--red); color: var(--red); }
+.alffa-video-close:hover { border-color: #ccc; color: #fff; }
 
 /* === Graph View CSS === */
 .header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
@@ -449,9 +458,9 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .cp-arrow { color: #333; font-size: 10px; }
 
 .modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:100; align-items:center; justify-content:center; }
-.modal-content { background:#111; border:1px solid #333; border-radius:8px; width:90%; max-width:800px; max-height:85vh; overflow-y:auto; padding:20px; position:relative; }
-.modal-close { position:absolute; top:8px; right:12px; font-size:18px; color:#666; cursor:pointer; background:none; border:none; font-family:inherit; z-index:1; }
-.modal-close:hover { color:#ccc; }
+.modal-content { background:#111; border:2px solid #333; border-radius:10px; width:90%; max-width:800px; max-height:85vh; overflow-y:auto; padding:20px; position:relative; animation: rainbow-border-subtle 12s linear infinite; }
+.modal-close { position:sticky; top:0; float:right; font-size:16px; color:#666; cursor:pointer; background:#111; border:2px solid #444; border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; z-index:2; font-family:inherit; line-height:1; }
+.modal-close:hover { color:#ccc; border-color:#888; }
 .lean-copy { font-size:12px; color:#666; cursor:pointer; background:none; border:1px solid var(--border); padding:2px 6px; border-radius:3px; font-family:inherit; }
 .lean-copy:hover { color:var(--green); border-color:var(--green); }
 #lean-file-body pre { background:var(--bg1) !important; border-radius:6px; padding:16px; overflow-x:auto; }
@@ -710,12 +719,17 @@ function getPhase(file) {
 function relTime(iso) {
   if (!iso) return "never";
   var d = new Date(iso);
-  var h = Math.floor((Date.now() - d) / 3600000);
-  if (h >= 24) {
-    var date = d.toLocaleDateString([], { month: 'short', day: 'numeric' });
-    return date + " " + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-  }
-  return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  var diff = Date.now() - d.getTime();
+  var sec = Math.floor(diff / 1000);
+  if (sec < 60) return "just now";
+  var min = Math.floor(sec / 60);
+  if (min < 60) return min + "m ago";
+  var hr = Math.floor(min / 60);
+  var rm = min % 60;
+  if (hr < 24) return rm > 0 ? hr + "h " + rm + "m ago" : hr + "h ago";
+  var days = Math.floor(hr / 24);
+  if (days < 7) return days + "d " + (hr % 24) + "h ago";
+  return d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + " " + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 }
 function esc(s) { return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 function renderInline(s) {
@@ -1194,6 +1208,19 @@ function initTooltips() {
       stracheyTip.classList.remove('visible');
     });
   }
+
+  // Click-away to close tooltips
+  document.addEventListener('click', function(e) {
+    if (logoTooltipVisible && logoTip && logoWrap && !logoWrap.contains(e.target)) {
+      logoTooltipVisible = false;
+      logoTip.classList.remove('visible');
+      cancelSparks();
+    }
+    if (stracheyVisible && stracheyTip && stracheyWrap && !stracheyWrap.contains(e.target)) {
+      stracheyVisible = false;
+      stracheyTip.classList.remove('visible');
+    }
+  });
 }
 
 var _videoPopupsBound = false;
@@ -1395,28 +1422,6 @@ function renderStats() {
     var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
     html += sep;
     html += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">Last activity ' + relTime(latestTime) + ' | build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span></div></div>';
-  }
-
-  // Sparkline: sorry count trend from history
-  var historyData = appData.history || [];
-  if (historyData.length > 1) {
-    var sparkW = 100, sparkH = 20;
-    var counts = historyData.map(function(h) { return (h.total || 0) - (h.done || 0); });
-    var minC = Math.min.apply(null, counts);
-    var maxC = Math.max.apply(null, counts);
-    var range = maxC - minC || 1;
-    var points = counts.map(function(c, i) {
-      var x = (i / (counts.length - 1)) * sparkW;
-      var y = sparkH - ((c - minC) / range) * (sparkH - 2) - 1;
-      return x.toFixed(1) + ',' + y.toFixed(1);
-    }).join(' ');
-    html += sep;
-    html += '<div class="pp-stat" style="align-items:center">'
-      + '<svg width="'+sparkW+'" height="'+sparkH+'" viewBox="0 0 '+sparkW+' '+sparkH+'" style="overflow:visible">'
-      + '<polyline points="'+points+'" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>'
-      + '</svg>'
-      + '<div class="pp-stat-label">sorry trend</div>'
-      + '</div>';
   }
 
   html += '</div>';
@@ -2588,8 +2593,9 @@ function renderLiveView() {
     + '<div style="font-size:9px;color:var(--text3)">' + evts.length + ' events</div>'
     + '</div>'
     + '<div id="event-filters" style="padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border)">'
-    + ['all','proved','session','build'].map(function(f) {
-        return '<button class="nav-link event-filter-btn' + (f === 'all' ? ' active' : '') + '" data-filter="' + f + '">' + f + '</button>';
+    + ['all','proved','insight','strategy','attempt','error','code','build','session','milestone'].map(function(f) {
+        var fc = TYPE_COLORS[f] || 'var(--text3)';
+        return '<button class="nav-link event-filter-btn' + (f === 'all' ? ' active' : '') + '" data-filter="' + f + '" style="font-size:8px;padding:2px 8px' + (f !== 'all' ? ';border-color:' + fc + '44' : '') + '">' + f + '</button>';
       }).join('')
     + '</div>'
     + '<div id="event-list">'
@@ -2628,11 +2634,13 @@ function renderLiveView() {
       eventEls.forEach(function(el) {
         if (filter === 'all') { el.style.display = ''; return; }
         var cls = el.className || '';
-        if (filter === 'proved' && cls.indexOf('ev-proved') >= 0) { el.style.display = ''; }
-        else if (filter === 'session' && (cls.indexOf('ev-session_start') >= 0 || cls.indexOf('ev-session_end') >= 0)) { el.style.display = ''; }
-        else if (filter === 'build' && cls.indexOf('ev-build') >= 0) { el.style.display = ''; }
-        else if (filter === 'all') { el.style.display = ''; }
-        else { el.style.display = 'none'; }
+        var match = false;
+        if (filter === 'session') {
+          match = cls.indexOf('ev-session_start') >= 0 || cls.indexOf('ev-session_end') >= 0;
+        } else {
+          match = cls.indexOf('ev-' + filter) >= 0;
+        }
+        el.style.display = match ? '' : 'none';
       });
     });
   });

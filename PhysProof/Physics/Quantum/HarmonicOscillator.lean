@@ -46,16 +46,12 @@ import PhysProof.Physics.Quantum.HilbertSpaceQM
 
 namespace PhysProof
 
--- ============================================================
--- Abstract Fock space
--- ============================================================
+/-! ### Abstract Fock space -/
 
 -- NOTE: Bosonic and fermionic Fock spaces are defined in
 -- PhysProof.Physics.QFT.FreeField.FockSpace as `BoseFockSpace` and `FermiFockSpace`.
 
--- ============================================================
--- Harmonic oscillator in L²(ℝ) — concrete model
--- ============================================================
+/-! ### Harmonic oscillator in L²(ℝ) — concrete model -/
 
 /-- The one-dimensional harmonic oscillator Hilbert space L²(ℝ, ℂ). -/
 noncomputable abbrev HO_Hilbert :=
@@ -83,9 +79,7 @@ noncomputable def annihilationOp : (ℝ → ℂ) → (ℝ → ℂ) :=
   fun ψ x =>
     (1 / Real.sqrt 2) • (positionOp ψ x + Complex.I * momentumOp ψ x)
 
--- ============================================================
--- Commutation relations
--- ============================================================
+/-! ### Commutation relations -/
 
 /-- I·(-I·z) = z for complex numbers. -/
 private lemma I_neg_I_mul (z : ℂ) : Complex.I * (-Complex.I * z) = z := by
@@ -171,9 +165,7 @@ noncomputable def numberOp : (ℝ → ℂ) → (ℝ → ℂ) :=
 noncomputable def HO_Hamiltonian (ω : ℝ) (_hω : 0 < ω) : (ℝ → ℂ) → (ℝ → ℂ) :=
   fun ψ x => ω • (numberOp ψ x + (1/2) • ψ x)
 
--- ============================================================
--- Hermite functions (eigenstates of N)
--- ============================================================
+/-! ### Hermite functions (eigenstates of N) -/
 
 /-- The n-th Hermite function φ_n.
 
@@ -223,9 +215,7 @@ theorem HO_ground_state_energy (ω : ℝ) (hω : 0 < ω) (x : ℝ) :
   -- STRATEGY: Show a|0> = 0 (annihilation of vacuum), then H|0> = omega(0 + 1/2)|0>
   -- REFERENCE: [Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280), Ch. 2
 
--- ============================================================
--- Coherent states
--- ============================================================
+/-! ### Coherent states -/
 
 /-- A coherent state |α⟩ is an eigenstate of the annihilation operator:
     a|α⟩ = α|α⟩ for α ∈ ℂ.

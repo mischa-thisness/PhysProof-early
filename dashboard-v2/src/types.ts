@@ -93,6 +93,16 @@ export interface SorryEntry {
   strategy?: string;
   difficulty?: string;
   status: string;
+  // Architectural state fields
+  dummy_model_candidate?: string | null;
+  is_axiom_candidate?: boolean;
+  downgrade_strategy?: string;
+  universe_polymorphism?: string[];
+  missing_typeclasses?: string[];
+  known_elaborator_errors?: string;
+  required_mathlib_imports?: string[];
+  external_tracker_url?: string;
+  statement_typechecks?: boolean;
 }
 
 /**

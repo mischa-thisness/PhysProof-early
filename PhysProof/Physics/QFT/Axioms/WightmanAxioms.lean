@@ -95,25 +95,19 @@ import PhysProof.Analysis.Distribution.OperatorValuedDistribution
 
 namespace PhysProof
 
--- ============================================================
--- Prerequisites: Minkowski space, Poincare group
--- ============================================================
+/-! ### Prerequisites: Minkowski space, Poincare group -/
 -- Canonical definitions of MinkowskiSpace, RestrictedLorentzGroup,
 -- PoincareGroup, PoincareCover, and SL2C are in PoincareGroup.lean.
 -- All have Group instances with correct semidirect product law.
 
--- ============================================================
--- Operator-valued distributions
--- ============================================================
+/-! ### Operator-valued distributions -/
 
 /-- The Schwartz space S(R^4) of rapidly-decreasing smooth functions.
     SchwartzMap takes (domain, codomain) both with NormedAddCommGroup + NormedSpace R. -/
 noncomputable abbrev SchwartzSpace4 : Type :=
   SchwartzMap (EuclideanSpace ℝ (Fin 4)) ℝ
 
--- ============================================================
--- The Wightman Theory structure
--- ============================================================
+/-! ### The Wightman Theory structure -/
 
 /-- A Wightman theory with a fixed Hilbert space H.
     `FieldIndex` is the type of field components.
@@ -150,7 +144,7 @@ structure WightmanTheory (FieldIndex : Type*)
   fieldMap : FieldIndex → SchwartzSpace4 → (commonDomain →ₗ[ℂ] commonDomain)
   /-- W6: Covariance — fields transform under Poincaré by the spin
       representation. (Placeholder — requires spin representation infrastructure.) -/
-  covariance : True
+  covariance : sorry -- φ_α(U(a,Λ)·f) = S(Λ)_α^β · U(a,Λ) · φ_β(f) · U(a,Λ)⁻¹
   /-- W7: Locality / microcausality — spacelike-separated fields (anti-)commute. -/
   locality : ∀ (α β : FieldIndex) (f g : SchwartzSpace4),
     (∀ (x y : EuclideanSpace ℝ (Fin 4)),
@@ -160,9 +154,12 @@ structure WightmanTheory (FieldIndex : Type*)
     ∀ (x : commonDomain),
       fieldMap α f (fieldMap β g x) = fieldMap β g (fieldMap α f x)
 
--- ============================================================
--- Mass gap
--- ============================================================
+-- WightmanTheory structure type-check
+#check WightmanTheory
+#check @WightmanTheory.vacuum
+#check @WightmanTheory.fieldMap
+
+/-! ### Mass gap -/
 
 /-- A Wightman theory has a mass gap Delta > 0 if the energy-momentum spectrum
     has an isolated zero (the vacuum) and the next eigenvalue is at least Delta. -/
@@ -176,9 +173,11 @@ noncomputable def WightmanTheory.hasMassGap {FI : Type*}
     ∀ E : ℝ, 0 < E → E < Delta →
       ¬ (qft.energyMomentumOp 0 psi = (E : ℂ) • psi)
 
--- ============================================================
--- Nontriviality
--- ============================================================
+-- Mass gap definition check
+#check @WightmanTheory.hasMassGap
+#check @WightmanTheory.isNontrivial
+
+/-! ### Nontriviality -/
 
 /-- A Wightman theory is nontrivial if the fields create states from
     the vacuum that are not proportional to the vacuum. -/
@@ -189,9 +188,7 @@ noncomputable def WightmanTheory.isNontrivial {FI : Type*}
   ∃ (alpha : FI) (f : SchwartzSpace4),
     ¬ ∃ (c : ℂ), qft.fieldMap alpha f ⟨qft.vacuum, qft.vacuum_in_domain⟩ = ⟨c • qft.vacuum, qft.commonDomain.smul_mem c qft.vacuum_in_domain⟩
 
--- ============================================================
--- Classical limit
--- ============================================================
+/-! ### Classical limit -/
 
 /-- A Wightman theory has a given classical action S as its classical limit.
 
@@ -221,9 +218,7 @@ noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*}
   -- The action is nontrivial
   (∃ φ : MinkowskiSpace → ℝ, classicalAction φ ≠ 0)
 
--- ============================================================
--- Wightman functions (n-point functions)
--- ============================================================
+/-! ### Wightman functions (n-point functions) -/
 
 /-- The Wightman n-point function (vacuum expectation value):
     W_n(x₁, ..., xₙ) = ⟨Ω, φ_{α₁}(x₁) ··· φ_{αₙ}(xₙ) Ω⟩.

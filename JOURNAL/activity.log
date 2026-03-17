@@ -314,3 +314,6 @@
 [20:02:51] session_start | 041 | Starting session 041
 [20:04:23] strategy | spectrum_eq_eigenvalues | Prove spectrum of tight-binding = eigenvalues. Key: for ofContinuousLinearMap on finite-dim space, resolventSet z ↔ (T-z) injective ↔ z not eigenvalue. Uses: rank-nullity (injective ↔ surjective in finite dim), all finite-dim linear maps bounded.
 [20:15:20] proved | spectrum_eq_eigenvalues | TightBinding.lean is now COMPLETELY SORRY-FREE! spectrum = eigenvalues proved via: shift endomorphism injective (no eigenvector), rank-nullity (LinearMap.injective_iff_surjective), lift to shiftByScalar, bounded inverse from axiom. Key algebra: sub_sub_sub_comm + sub_eq_zero.
+[20:17:00] session_end | 041 | session 041: prove spectrum_eq_eigenvalues — TightBinding.lean now completely sorry-free (isSelfAdjoint + spectrum = eigenvalues via rank-nullity)
+[20:23:50] session_start | 042 | Starting session 042
+[20:43:08] build | clean | Fixed build breakage from generate-blueprints.py modifying source files. Reverted 6 files to pre-script state. 8193 jobs, 0 errors.

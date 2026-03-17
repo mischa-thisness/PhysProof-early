@@ -56,9 +56,7 @@ import Mathlib
 
 namespace PhysProof
 
--- ============================================================
--- Index types
--- ============================================================
+/-! ### Index types -/
 
 /-- Spacetime indices μ, ν ∈ {0, 1, 2, 3}.
     Convention: 0 = time; 1, 2, 3 = spatial. -/
@@ -68,9 +66,7 @@ abbrev SpacetimeIndex := Fin 4
     by the canonical inclusion Fin 3 → Fin 4. -/
 abbrev SpatialIndex := Fin 3
 
--- ============================================================
--- Minkowski metric
--- ============================================================
+/-! ### Minkowski metric -/
 
 /-- The Minkowski metric tensor η_μν in the (−, +, +, +) signature.
 
@@ -124,9 +120,7 @@ theorem minkowskiMetric_sq_eq_one :
     Matrix.diagonal_apply, Matrix.one_apply]
   fin_cases i <;> fin_cases j <;> simp
 
--- ============================================================
--- Levi-Civita symbol
--- ============================================================
+/-! ### Levi-Civita symbol -/
 
 /-- The totally antisymmetric Levi-Civita symbol ε_μνρσ in 4D.
 
@@ -142,9 +136,7 @@ def leviCivita4 :
     (Matrix.of fun (i : Fin 4) (j : Fin 4) =>
       if row i = j then (1 : ℝ) else 0).det
 
--- ============================================================
--- Notation reminders (comments only, no macros yet)
--- ============================================================
+/-! ### Notation reminders (comments only, no macros yet) -/
 
 /-
 Convention notes for PhysProof contributors:
