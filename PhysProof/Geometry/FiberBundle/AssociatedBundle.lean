@@ -93,7 +93,22 @@ def assocProjection
 ### Sections of the associated bundle
 -/
 
-/-- A section of the associated bundle P x_G V -> M. -/
+/-- A section of the associated bundle P ×_G V → M.
+
+A section s : M → P ×_G V assigns to each point x ∈ M an element of the
+fiber V_x over x. In the true quotient model, this is an equivalence class
+[(p, v)] with π(p) = x.
+
+In gauge theory, matter fields are sections of associated bundles:
+- A quark field is a section of P ×_{SU(3)} ℂ³ (fundamental representation)
+- A gluon field is a section of P ×_{SU(3)} 𝔰𝔲(3) (adjoint representation)
+- The electron field is a section of P ×_{U(1)} ℂ (charge-1 representation)
+
+The covariant derivative ∇_A acts on sections: ∇_A s = ds + ρ(A)s,
+coupling the matter field to the gauge field.
+
+Reference: Kobayashi & Nomizu, Foundations of Differential Geometry,
+Vol. I, Section I.5; Bleecker, Gauge Theory and Variational Principles, Ch. 3. -/
 structure AssocSection
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -102,7 +117,20 @@ structure AssocSection
   toFun : M → AssocTotalSpace PB F rho
   is_section : ∀ x : M, assocProjection PB F rho (toFun x) = x
 
-/-- G-equivariant maps P -> V. -/
+/-- A G-equivariant map f : P → V from the total space of a principal bundle
+to a representation space V.
+
+A map f : P → V is G-equivariant with respect to the representation ρ if
+f(g · p) = ρ(g)(f(p)) for all g ∈ G, p ∈ P. Equivariant maps correspond
+bijectively to sections of the associated bundle P ×_G V (see
+`functions_equiv_equivariant_maps` and `sections_equiv_equivariant_maps`).
+
+This correspondence is the mathematical basis for describing matter fields
+both as sections of associated bundles (the geometric viewpoint) and as
+equivariant functions on the principal bundle (the gauge-theoretic viewpoint).
+
+Reference: Kobayashi & Nomizu, Foundations of Differential Geometry,
+Vol. I, Section I.5. -/
 structure EquivariantMap
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -235,12 +263,7 @@ theorem sections_equiv_equivariant_maps
 ### The adjoint bundle
 -/
 
--- The adjoint bundle: the associated bundle P x_G g where G acts on g by Ad.
--- The adjoint bundle is a vector bundle whose fibre is the Lie algebra g.
--- Sections of Ad(P) are the infinitesimal gauge transformations.
--- The gauge field (connection) 1-form A takes values in the adjoint bundle.
-
-/-- The adjoint action Ad : G -> Aut(𝔤) as a placeholder function.
+/-- The adjoint action Ad : G → Aut(𝔤) as a placeholder function.
 
     Mathematically, the adjoint action is Ad(g)(X) = d/dt|_{t=0} (g · exp(tX) · g⁻¹),
     the derivative of conjugation at the identity. Since `LieAlgebraOf G` is currently a
@@ -255,8 +278,23 @@ noncomputable def adjointAction
     G → LieAlgebraOf G → LieAlgebraOf G :=
   fun _g X => X
 
-/-- The adjoint bundle Ad(P) = P ×_G 𝔤 where G acts on 𝔤 by the adjoint action.
-    Sections of Ad(P) are infinitesimal gauge transformations. -/
+/-- The adjoint bundle Ad(P) = P ×_G 𝔤, the associated bundle for the
+adjoint representation of G on its Lie algebra 𝔤.
+
+The adjoint bundle is a vector bundle over M whose fiber at x ∈ M is
+the Lie algebra 𝔤, twisted by the adjoint action of the structure group G.
+It plays several central roles in gauge theory:
+
+- **Infinitesimal gauge transformations** are sections of Ad(P). The Lie
+  algebra of the gauge group 𝒢 = Aut(P) is Γ(Ad(P)).
+- **The gauge potential** A is a 1-form on M with values in Ad(P), i.e.,
+  A ∈ Ω¹(M; Ad(P)).
+- **The curvature** F_A is a 2-form valued in Ad(P): F ∈ Ω²(M; Ad(P)).
+- The Yang-Mills equations and Bianchi identity are equations for Ad(P)-valued
+  differential forms.
+
+Reference: Kobayashi & Nomizu, Foundations of Differential Geometry,
+Vol. I, Section I.5; Nakahara, Geometry, Topology and Physics, Ch. 10. -/
 def AdjointBundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -267,12 +305,30 @@ def AdjointBundle
 ### Covariant derivative on associated bundles
 -/
 
-/-- The covariant derivative on sections of an associated vector bundle,
-    induced by a connection on the principal bundle P.
+/-- The type of a covariant derivative on sections of an associated vector bundle
+P ×_G F, induced by a connection ω on the principal bundle P.
 
-    ∇ : Γ(E) → Γ(T*M ⊗ E) maps a section to a 1-form-valued section.
-    In our placeholder framework, a section is a map M → F, a tangent vector
-    is TangentData M, and the covariant derivative evaluates to F. -/
+The covariant derivative ∇_ω : Γ(E) → Γ(T*M ⊗ E) maps a section s of the
+associated bundle to a 1-form-valued section. In local coordinates with
+gauge potential A = σ*ω:
+
+  (∇_A s)_μ = ∂_μ s + ρ_*(A_μ) · s
+
+where ρ_* : 𝔤 → End(F) is the derived representation.
+
+The covariant derivative satisfies the Leibniz rule ∇(fs) = df ⊗ s + f∇s
+and its curvature is ∇² = F_A (the field strength acting via ρ_*).
+
+In physics, ∇_A is the "gauge-covariant derivative" that appears in the
+matter field kinetic term |∇_A φ|² of the Yang-Mills-Higgs action, and in
+the Dirac equation (iγ^μ ∇_μ − m)ψ = 0 for fermions coupled to gauge fields.
+
+In the placeholder framework, sections are represented as functions M → F
+and the covariant derivative takes a function, a base point, and a tangent
+vector, returning an element of F.
+
+Reference: Kobayashi & Nomizu, Foundations of Differential Geometry,
+Vol. I, Ch. III; Bleecker, Gauge Theory and Variational Principles, Ch. 6. -/
 def CovariantDerivativeAssoc
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -287,9 +343,27 @@ def CovariantDerivativeAssoc
 ### Frame bundles
 -/
 
-/-- The frame bundle of a rank-n vector bundle over M.
-    The fiber over x ∈ M is the set of ordered bases (frames) for the fiber of E at x,
-    which is isomorphic to GL(n, ℝ). We represent frames as n × n real matrices. -/
+/-- The frame bundle of a rank-n vector bundle E over M.
+
+The frame bundle F(E) is a principal GL(n, ℝ)-bundle over M whose fiber
+over x ∈ M is the set of all ordered bases (frames) for the fiber E_x.
+Each frame can be represented as an invertible n × n matrix (the matrix
+whose columns are the basis vectors expressed in some reference frame).
+
+The frame bundle is the prototypical example of a principal bundle:
+- The structure group GL(n, ℝ) acts freely and transitively on frames
+  by change of basis: (g · e)_i = Σ_j g_{ji} e_j
+- A connection on F(E) is precisely a linear connection (covariant derivative)
+  on the vector bundle E
+- Reducing the structure group from GL(n, ℝ) to O(n) corresponds to
+  choosing a Riemannian metric on E
+
+In the current placeholder implementation, frames are represented as
+n × n real matrices (not necessarily invertible). A proper implementation
+would restrict to GL(n, ℝ) and equip the total space with a smooth structure.
+
+Reference: Kobayashi & Nomizu, Foundations of Differential Geometry,
+Vol. I, Ch. I; Nakahara, Geometry, Topology and Physics, Section 9.3. -/
 def FrameBundle (_E : Type*) [TopologicalSpace _E]
     (n : ℕ) (M : Type*) [TopologicalSpace M] : Type _ :=
   M × (Fin n → Fin n → ℝ)

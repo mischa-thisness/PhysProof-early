@@ -87,18 +87,29 @@ namespace BoseFockSpace
 
 variable (h : Type*) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
 
+/-- The normed additive commutative group structure on the bosonic Fock space,
+inherited from the Hilbert-space direct sum of symmetric tensor powers. -/
 noncomputable instance instNormedAddCommGroup :
     NormedAddCommGroup (BoseFockSpace h) := sorry
     -- SORRY STATUS: NormedAddCommGroup instance for BoseFockSpace
     -- DIFFICULTY: unknown
     -- STRATEGY: Inherit from the Hilbert direct sum structure
     -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+/-- The inner product space structure on the bosonic Fock space.
+
+The inner product is the direct sum of inner products on each n-particle
+sector: <Psi, Phi> = sum_n <Psi_n, Phi_n>_{h^{tensor_s n}} where the
+sum converges by the Hilbert-space direct sum norm condition. -/
 noncomputable instance instInnerProductSpace :
     InnerProductSpace ℂ (BoseFockSpace h) := sorry
     -- SORRY STATUS: InnerProductSpace instance for BoseFockSpace
     -- DIFFICULTY: unknown
     -- STRATEGY: Inner product from Hilbert direct sum
     -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+/-- The bosonic Fock space is complete (a Hilbert space).
+
+Completeness follows from the fact that the Hilbert-space direct sum
+of complete spaces is complete. -/
 noncomputable instance instCompleteSpace :
     CompleteSpace (BoseFockSpace h) := sorry
     -- SORRY STATUS: CompleteSpace instance for BoseFockSpace
@@ -114,6 +125,10 @@ noncomputable def vacuum : BoseFockSpace h :=
   -- STRATEGY: The vector (1, 0, 0, ...) in the direct sum
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
+/-- The Fock vacuum is a unit vector: ||Omega|| = 1.
+
+The vacuum lives entirely in the n = 0 sector (the scalar component ℂ)
+with value 1, so its norm is |1| = 1. -/
 theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
   sorry
   -- SORRY STATUS: Vacuum is a unit vector
@@ -188,18 +203,25 @@ namespace FermiFockSpace
 
 variable (h : Type*) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
 
+/-- The normed additive commutative group structure on the fermionic Fock space,
+inherited from the Hilbert-space direct sum of antisymmetric tensor powers. -/
 noncomputable instance instNormedAddCommGroup :
     NormedAddCommGroup (FermiFockSpace h) := sorry
     -- SORRY STATUS: NormedAddCommGroup instance for FermiFockSpace
     -- DIFFICULTY: unknown
     -- STRATEGY: Inherit from the Hilbert direct sum structure
     -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+/-- The inner product space structure on the fermionic Fock space.
+
+The inner product is the direct sum of inner products on each n-particle
+sector: <Psi, Phi> = sum_n <Psi_n, Phi_n>_{h^{tensor_a n}}. -/
 noncomputable instance instInnerProductSpace :
     InnerProductSpace ℂ (FermiFockSpace h) := sorry
     -- SORRY STATUS: InnerProductSpace instance for FermiFockSpace
     -- DIFFICULTY: unknown
     -- STRATEGY: Inner product from Hilbert direct sum
     -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+/-- The fermionic Fock space is complete (a Hilbert space). -/
 noncomputable instance instCompleteSpace :
     CompleteSpace (FermiFockSpace h) := sorry
     -- SORRY STATUS: CompleteSpace instance for FermiFockSpace
@@ -207,7 +229,16 @@ noncomputable instance instCompleteSpace :
     -- STRATEGY: Completeness from Hilbert direct sum
     -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
-/-- Fermionic creation operator c^dag(f). -/
+/-- Fermionic creation operator c^dagger(f) on F_-(h) for f in h.
+
+(c^dagger(f) psi)_n = sqrt(n+1) A_n(f tensor psi_{n-1})
+
+where A_n is the antisymmetrization projection onto the n-particle sector.
+Unlike the bosonic case, applying c^dagger(f) twice gives zero (Pauli
+exclusion): c^dagger(f)^2 = 0. This encodes the fundamental principle
+that no two identical fermions can occupy the same quantum state.
+
+Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def creation (f : h) :
     FermiFockSpace h → FermiFockSpace h :=
   sorry
@@ -217,7 +248,14 @@ noncomputable def creation (f : h) :
   --   where A_n is the antisymmetrization projection
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
-/-- Fermionic annihilation operator c(f). -/
+/-- Fermionic annihilation operator c(f) on F_-(h) for f in h.
+
+The adjoint of the fermionic creation operator c^dagger(f). Removes a
+particle with wavefunction f from the antisymmetric n-particle state by
+contraction in the first slot. Satisfies c(f)|0> = 0 (the vacuum contains
+no particles to annihilate).
+
+Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def annihilation (f : h) :
     FermiFockSpace h → FermiFockSpace h :=
   sorry

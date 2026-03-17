@@ -592,6 +592,7 @@ body {
   box-shadow: 0 2px 8px rgba(0,0,0,0.4);
 }
 .stickbug-speech:hover { background: #f59e0b22; color: #f5c542; }
+.stickbug-speech:hover::before { display: none; }
 .stickbug-speech::before {
   content: ''; position: absolute; top: -6px; right: 20px;
   width: 0; height: 0; border-left: 6px solid transparent;
@@ -636,6 +637,10 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .panel-title { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
 .graph-wrap { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); overflow: hidden; }
 .graph-wrap svg { width: 100%; display: block; }
+.graph-toolbar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--border); background: var(--bg1); }
+.graph-toggle-btn { font-size: 10px; color: var(--text3); background: transparent; border: 1px solid var(--border); border-radius: 4px; padding: 3px 10px; cursor: pointer; font-family: inherit; transition: all 0.15s; display: flex; align-items: center; }
+.graph-toggle-btn:hover { color: var(--text2); border-color: #3B82F6; }
+.graph-toggle-btn.active { color: #3B82F6; border-color: #3B82F6; background: #3B82F610; }
 .detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; overflow-y: auto; }
 .detail-panel::-webkit-scrollbar { width: 4px; }
 .detail-panel::-webkit-scrollbar-track { background: transparent; }
@@ -1054,6 +1059,8 @@ function syncAPP() { APP.data = appData; APP.view = currentView; APP.selectedNod
 var appData = null;
 var refData = null;
 var currentView = 'graph';
+var showCriticalPath = false;
+var computedCriticalPath = null;  // { nodes: Set, edges: Set } computed on demand
 var logoTooltipVisible = false;
 var logoHoverTimer = null;
 var stracheyVisible = false;
@@ -1176,6 +1183,7 @@ function buildNodes(apiNodes, sorrys) {
   CRITICAL_PATH_ITFROMBIT.forEach(function(id) { CRITICAL_NODES[id] = true; });
   AUDIT_NODES = {};
   NODES.forEach(function(n) { if (n.audit) AUDIT_NODES[n.id] = true; });
+  computedCriticalPath = null;  // Invalidate cached critical path
 }
 
 // Critical path definitions
@@ -1200,6 +1208,99 @@ var DIFF_STARS = {
   medium: "\u2605\u2605",
   easy: "\u2605",
 };
+
+// ============================================================
+// Critical path computation (longest path in DAG)
+// ============================================================
+
+function computeCriticalPathDAG() {
+  // Compute the longest path from any Phase 0 node to ym_mass_gap
+  // using topological sort + dynamic programming on the DAG.
+  // Edge direction: from -> to means "from" blocks "to" (from must be done first).
+  // We want the longest path TO ym_mass_gap.
+
+  if (!NODES.length || !NODE_MAP["ym_mass_gap"]) return { nodes: {}, edges: {} };
+
+  // Build adjacency list: adj[from] = [to1, to2, ...]
+  // and reverse: radj[to] = [from1, from2, ...]
+  var adj = {};
+  var radj = {};
+  var nodeIds = {};
+  NODES.forEach(function(n) {
+    nodeIds[n.id] = true;
+    adj[n.id] = [];
+    radj[n.id] = [];
+  });
+  EDGES.forEach(function(e) {
+    if (nodeIds[e.from] && nodeIds[e.to]) {
+      adj[e.from].push(e.to);
+      radj[e.to].push(e.from);
+    }
+  });
+
+  // Topological sort using Kahn's algorithm
+  var inDegree = {};
+  NODES.forEach(function(n) { inDegree[n.id] = 0; });
+  EDGES.forEach(function(e) {
+    if (nodeIds[e.from] && nodeIds[e.to]) {
+      inDegree[e.to] = (inDegree[e.to] || 0) + 1;
+    }
+  });
+  var queue = [];
+  NODES.forEach(function(n) {
+    if (inDegree[n.id] === 0) queue.push(n.id);
+  });
+  var topoOrder = [];
+  while (queue.length > 0) {
+    var cur = queue.shift();
+    topoOrder.push(cur);
+    adj[cur].forEach(function(next) {
+      inDegree[next]--;
+      if (inDegree[next] === 0) queue.push(next);
+    });
+  }
+
+  // DP: dist[v] = length of longest path ending at v
+  // prev[v] = predecessor on the longest path
+  var dist = {};
+  var prev = {};
+  NODES.forEach(function(n) { dist[n.id] = 0; prev[n.id] = null; });
+
+  // Process in topological order
+  topoOrder.forEach(function(u) {
+    adj[u].forEach(function(v) {
+      if (dist[u] + 1 > dist[v]) {
+        dist[v] = dist[u] + 1;
+        prev[v] = u;
+      }
+    });
+  });
+
+  // Trace back from ym_mass_gap
+  var pathNodes = {};
+  var pathEdges = {};
+  var cur = "ym_mass_gap";
+  if (dist[cur] === 0 && !radj[cur].length) {
+    // ym_mass_gap is isolated, no path
+    return { nodes: {}, edges: {} };
+  }
+  pathNodes[cur] = true;
+  while (prev[cur]) {
+    var p = prev[cur];
+    pathEdges[p + "->" + cur] = true;
+    pathNodes[p] = true;
+    cur = p;
+  }
+
+  return { nodes: pathNodes, edges: pathEdges };
+}
+
+function getComputedCriticalPath() {
+  if (!computedCriticalPath) {
+    computedCriticalPath = computeCriticalPathDAG();
+  }
+  return computedCriticalPath;
+}
 
 // ============================================================
 // Markdown renderer (for CLAUDE.md modal and lessons)
@@ -1860,6 +1961,12 @@ function renderGraphView() {
 
   var html = '<div class="main-3col">'
     + '<div class="graph-wrap">'
+    + '<div id="graph-toolbar" class="graph-toolbar">'
+    + '<button id="critical-path-toggle" class="graph-toggle-btn' + (showCriticalPath ? ' active' : '') + '">'
+    + '<span style="display:inline-block;width:14px;height:2.5px;background:#3B82F6;border-radius:1px;vertical-align:middle;margin-right:4px"></span>'
+    + 'Critical Path'
+    + '</button>'
+    + '</div>'
     + '<div id="graph-svg"></div>'
     + '<div id="legend"></div>'
     + '</div>'
@@ -1876,6 +1983,17 @@ function renderGraphView() {
   renderGraph();
   renderDetail();
   renderLegend();
+
+  // Bind critical path toggle
+  var cpToggle = document.getElementById('critical-path-toggle');
+  if (cpToggle) {
+    cpToggle.addEventListener('click', function() {
+      showCriticalPath = !showCriticalPath;
+      cpToggle.classList.toggle('active', showCriticalPath);
+      renderGraph();
+      updateSelection();
+    });
+  }
 }
 
 function renderGraph() {
@@ -2144,15 +2262,24 @@ function renderGraph() {
     return 'M'+x1+' '+ey1+' C'+x1+' '+my+', '+x2+' '+my+', '+x2+' '+ey2;
   }
   // Edges: all rendered but hidden by default, revealed on node selection via updateSelection()
+  // When showCriticalPath is on, computed critical path edges are always visible with enhanced styling
+  var cpData = showCriticalPath ? getComputedCriticalPath() : { nodes: {}, edges: {} };
   EDGES.forEach(function(e) {
     var d = edgePath(e);
     if (!d) return;
     var isSelected = selectedNode && (selectedNode.id === e.from || selectedNode.id === e.to);
-    var vis = isSelected ? 'inline' : 'none';
-    var isCritical = !!(CRITICAL_EDGES[e.from + '->' + e.to] || CRITICAL_EDGES[e.to + '->' + e.from]);
+    var edgeKey = e.from + '->' + e.to;
+    var edgeKeyRev = e.to + '->' + e.from;
+    var isCritical = !!(CRITICAL_EDGES[edgeKey] || CRITICAL_EDGES[edgeKeyRev]);
+    var isOnComputedPath = showCriticalPath && !!(cpData.edges[edgeKey] || cpData.edges[edgeKeyRev]);
     var isAuditEdge = !!(AUDIT_NODES[e.from] || AUDIT_NODES[e.to]);
+    var vis = (isSelected || isOnComputedPath) ? 'inline' : 'none';
     var dataAttr = ' data-from="'+e.from+'" data-to="'+e.to+'"';
-    if (isCritical) {
+    if (isOnComputedPath) {
+      // Computed critical path: thick glowing blue edge, always visible
+      svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="6" opacity="0.15"'+dataAttr+' style="display:inline" class="cp-edge"/>';
+      svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="3" opacity="0.95"'+dataAttr+' style="display:inline" class="cp-edge"/>';
+    } else if (isCritical) {
       svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="4" opacity="0.12"'+dataAttr+' style="display:'+vis+'"/>';
       svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="2" opacity="0.9"'+dataAttr+' style="display:'+vis+'"/>';
     } else if (isAuditEdge) {
@@ -2222,7 +2349,13 @@ function renderGraph() {
     var isConnected = selectedNode && EDGES.some(function(e) {
       return (e.from === selectedNode.id && e.to === n.id) || (e.to === selectedNode.id && e.from === n.id);
     });
-    var opacity = !selectedNode ? 1 : (isSelected || isConnected) ? 1 : 0.55;
+    var isOnCriticalPath = showCriticalPath && !!cpData.nodes[n.id];
+    var opacity = !selectedNode && !showCriticalPath ? 1
+      : (isSelected || isConnected) ? 1
+      : showCriticalPath && isOnCriticalPath ? 1
+      : showCriticalPath && !isOnCriticalPath ? 0.35
+      : (isSelected || isConnected) ? 1
+      : 0.55;
     var phColor = PHASE_COLORS[n.phase];
 
     var isActive = !!activeFiles[n.file];
@@ -2361,6 +2494,7 @@ function renderGraph() {
 function updateSelection() {
   var graphEl = document.getElementById("graph-svg");
   if (!graphEl) return;
+  var cpData = showCriticalPath ? getComputedCriticalPath() : { nodes: {}, edges: {} };
   // Update node opacity and highlight
   graphEl.querySelectorAll("[data-id]").forEach(function(el) {
     var id = el.getAttribute("data-id");
@@ -2368,7 +2502,12 @@ function updateSelection() {
     var isConnected = selectedNode && EDGES.some(function(e) {
       return (e.from === selectedNode.id && e.to === id) || (e.to === selectedNode.id && e.from === id);
     });
-    var opacity = !selectedNode ? 1 : (isSelected || isConnected) ? 1 : 0.55;
+    var isOnCriticalPath = showCriticalPath && !!cpData.nodes[id];
+    var opacity = !selectedNode && !showCriticalPath ? 1
+      : (isSelected || isConnected) ? 1
+      : showCriticalPath && isOnCriticalPath ? 1
+      : showCriticalPath && !isOnCriticalPath ? 0.35
+      : 0.55;
     el.setAttribute("opacity", opacity);
     // Update stroke on the main rect (first rect child without filter)
     var rects = el.querySelectorAll("rect");
@@ -2390,8 +2529,10 @@ function updateSelection() {
       }
     }
   });
-  // Show/hide edges based on connection to selected node
+  // Show/hide edges based on connection to selected node and critical path toggle
   graphEl.querySelectorAll("path[data-from]").forEach(function(el) {
+    // Skip computed critical path edges -- they have their own visibility logic
+    if (el.classList.contains("cp-edge")) return;
     var from = el.getAttribute("data-from");
     var to = el.getAttribute("data-to");
     var show = selectedNode && (selectedNode.id === from || selectedNode.id === to);

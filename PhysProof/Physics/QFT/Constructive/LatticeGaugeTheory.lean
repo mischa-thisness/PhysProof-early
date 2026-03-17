@@ -111,27 +111,75 @@ namespace PhysProof.Constructive
 
 variable (d : ℕ) (G : Type*) [Group G] [TopologicalSpace G] [CompactSpace G]
 
-/-- A finite hypercubic lattice Λ = {0, 1, ..., L-1}ᵈ in d dimensions. -/
+/-- A finite hypercubic lattice Lambda = {0, 1, ..., L-1}^d in d dimensions.
+
+Lattice sites are identified by their integer coordinates in each of the d
+spatial directions. In lattice gauge theory, the continuous spacetime ℝ^d
+is replaced by this discrete lattice, with the lattice spacing a providing
+a UV cutoff. The gauge field lives on the links (edges) connecting
+neighboring sites, not on the sites themselves.
+
+Reference: Wilson, Phys. Rev. D 10 (1974); Montvay & Munster, Quantum
+Fields on a Lattice, Ch. 3. -/
 def LatticeSites (d : ℕ) (L : ℕ) : Type := Fin L → Fin d → ℤ
 
-/-- An oriented link on the lattice: a pair (site, direction). -/
+/-- An oriented link on the lattice: a pair (site, direction).
+
+A link connects site x to site x + mu_hat, where mu_hat is the unit
+vector in direction mu. The gauge field in lattice gauge theory is
+represented by group elements U_{x,mu} in G assigned to each link,
+approximating the continuum parallel transporter
+U_{x,mu} ~ P exp(i g integral_x^{x+a mu_hat} A_mu dx^mu) ~ exp(i a g A_mu(x)).
+
+Reference: Wilson, Phys. Rev. D 10 (1974). -/
 structure LatticeLinkVar (d : ℕ) (L : ℕ) where
   site : Fin L → Fin d → ℤ
   direction : Fin d
 
-/-- A lattice gauge configuration: assignment of group elements to links. -/
+/-- A lattice gauge configuration: an assignment of group elements to links.
+
+A gauge configuration is a function that assigns to each oriented link
+(x, mu) an element U_{x,mu} of the compact gauge group G. This is the
+fundamental dynamical variable of lattice gauge theory, replacing the
+continuum gauge connection A_mu(x). The space of all configurations,
+equipped with the product Haar measure, is the domain of the lattice
+functional integral (partition function).
+
+Reference: Montvay & Munster, Quantum Fields on a Lattice, Ch. 3. -/
 def GaugeConfig (d : ℕ) (L : ℕ) (G : Type*) := LatticeLinkVar d L → G
 
-/-- A plaquette: the elementary square face bounded by 4 links
-    in the μ-ν plane at site x. -/
+/-- A plaquette: the elementary square face bounded by 4 links in the
+mu-nu plane at base site x.
+
+The plaquette is the smallest closed loop on the lattice, tracing the
+path x -> x+mu_hat -> x+mu_hat+nu_hat -> x+nu_hat -> x. The plaquette
+variable (ordered product of link variables around this loop) approximates
+the continuum field strength: U_p ~ 1 + i a^2 g F_{mu nu}(x) + O(a^3).
+The Wilson action is built as a sum over all plaquettes.
+
+Reference: Wilson, Phys. Rev. D 10 (1974). -/
 structure Plaquette (d : ℕ) (L : ℕ) where
   site : Fin L → Fin d → ℤ
   dir1 : Fin d
   dir2 : Fin d
   distinct : dir1 ≠ dir2
 
-/-- The plaquette variable: the ordered product of link variables
-    around a plaquette U_p = U_{x,μ} U_{x+μ̂,ν} U_{x+ν̂,μ}⁻¹ U_{x,ν}⁻¹. -/
+/-- The plaquette variable: the ordered product of link variables around
+a plaquette.
+
+U_p = U_{x,mu} * U_{x+mu_hat,nu} * U_{x+nu_hat,mu}^{-1} * U_{x,nu}^{-1}
+
+This is the lattice analogue of the holonomy (Wilson loop) around the
+smallest possible closed path. For the continuum limit, expanding
+U_{x,mu} ~ exp(i a g A_mu(x)) gives U_p ~ 1 + i a^2 g F_{mu nu} + O(a^3),
+so (1 - Re Tr U_p / N) ~ a^4 g^2 Tr(F_{mu nu}^2) / 2N, recovering the
+Yang-Mills action density.
+
+Under a gauge transformation g, the plaquette variable transforms by
+conjugation: U_p -> g(x) U_p g(x)^{-1}, so Tr(U_p) is gauge-invariant.
+
+Reference: Wilson, Phys. Rev. D 10 (1974);
+Montvay & Munster, Quantum Fields on a Lattice, Ch. 3.2. -/
 def plaquetteVariable {L : ℕ}
     (config : GaugeConfig d L G)
     (p : Plaquette d L) : G :=
@@ -160,14 +208,30 @@ def wilsonAction {L : ℕ}
   β * ∑ p ∈ plaquettes,
     (1 - (1 / (dimRep : ℝ)) * (tr (plaquetteVariable d G config p)).re)
 
-/-- A gauge transformation on the lattice: assignment of group elements
-    to lattice sites. Under a gauge transformation g, the link variable
-    transforms as U_{x,μ} ↦ g(x) U_{x,μ} g(x+μ̂)⁻¹. -/
+/-- A gauge transformation on the lattice: an assignment of group elements
+to lattice sites.
+
+Under a gauge transformation g : sites -> G, each link variable transforms as
+U_{x,mu} |-> g(x) U_{x,mu} g(x + mu_hat)^{-1}. This is the lattice analogue
+of the continuum gauge transformation A_mu |-> g A_mu g^{-1} - (d_mu g) g^{-1}.
+Crucially, lattice gauge invariance is exact (not approximate) at every
+lattice spacing -- this is Wilson's key insight and the reason lattice gauge
+theory is the preferred non-perturbative regularization.
+
+Reference: Wilson, Phys. Rev. D 10 (1974). -/
 def GaugeTransformLattice (d : ℕ) (L : ℕ) (G : Type*) :=
   (Fin L → Fin d → ℤ) → G
 
 /-- The plaquette variable transforms by conjugation under gauge transformations:
-    U_p^g = g(x) U_p g(x)⁻¹ where x is the base site of the plaquette. -/
+U_p^g = g(x) U_p g(x)^{-1} where x is the base site of the plaquette.
+
+This is the key algebraic fact underlying gauge invariance of the Wilson
+action. The proof uses the telescoping property: in the product of
+gauge-transformed links around the plaquette, adjacent factors g(y)^{-1}
+and g(y) cancel at each intermediate vertex, leaving only the conjugation
+by g at the base site.
+
+Reference: Montvay & Munster, Quantum Fields on a Lattice, Prop. 3.1. -/
 theorem plaquetteVariable_gauge_transform {L : ℕ}
     (config config' : GaugeConfig d L G) (g : GaugeTransformLattice d L G)
     (hconfig' : ∀ ℓ : LatticeLinkVar d L,

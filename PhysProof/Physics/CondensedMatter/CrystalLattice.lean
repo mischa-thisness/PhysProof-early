@@ -76,24 +76,59 @@ namespace PhysProof
 open scoped ComplexConjugate
 open Matrix
 
-/-- A Bravais lattice in d dimensions, specified by d linearly
-independent basis vectors. -/
+/-- A Bravais lattice in d dimensions, specified by d linearly independent
+basis vectors a_1, ..., a_d in ℝ^d.
+
+A Bravais lattice Lambda is the set of all integer linear combinations of
+the basis vectors: Lambda = {n_1 a_1 + ... + n_d a_d : n_i in ℤ}. This is
+the mathematical model of the periodic structure of a crystal: the lattice
+captures the translational symmetry of the atomic arrangement.
+
+In 3D, there are exactly 14 distinct Bravais lattice types (cubic, FCC,
+BCC, hexagonal, etc.), classified by their point group symmetries. The
+linear independence condition ensures the lattice is d-dimensional (not
+degenerate to a lower-dimensional sublattice).
+
+Reference: Ashcroft & Mermin, Solid State Physics, Ch. 4. -/
 structure BravaisLattice (d : ℕ) where
   /-- The lattice basis vectors a₁, ..., a_d -/
   basis : Fin d → EuclideanSpace ℝ (Fin d)
   /-- The basis vectors are linearly independent -/
   linearIndependent : LinearIndependent ℝ basis
 
-/-- A lattice site, identified by integer coordinates in the
-lattice basis. -/
+/-- A lattice site, identified by integer coordinates (n_1, ..., n_d)
+in the lattice basis.
+
+The actual position of a lattice site with coordinates n is
+R = n_1 a_1 + ... + n_d a_d, computed by `BravaisLattice.position`.
+Using integer coordinates rather than real positions makes lattice
+translations exact (no floating-point rounding) and provides a natural
+identification with the group ℤ^d of lattice translations. -/
 def LatticeSiteVec (d : ℕ) := Fin d → ℤ
 
-/-- The position of a lattice site in ℝ^d. -/
+/-- The position of a lattice site in ℝ^d, given by the integer linear
+combination R = sum_i n_i a_i of the lattice basis vectors.
+
+This maps the abstract integer coordinates (n_1, ..., n_d) to the
+physical position vector in Euclidean space. -/
 def BravaisLattice.position {d : ℕ} (_L : BravaisLattice d)
     (_n : LatticeSiteVec d) : EuclideanSpace ℝ (Fin d) :=
   Finset.univ.sum fun i : Fin d => ((_n i : ℤ) : ℝ) • _L.basis i
 
-/-- The reciprocal lattice, defined by b_i · a_j = 2π δ_{ij}. -/
+/-- The reciprocal lattice: the dual lattice in momentum space.
+
+The reciprocal lattice vectors b_1, ..., b_d satisfy the orthogonality
+relation b_i . a_j = 2 pi delta_{ij}. The reciprocal lattice Lambda*
+is the set of all integer linear combinations of the b_i. It controls
+the allowed electron momenta via Bloch's theorem: crystal momenta k and
+k + G (where G is a reciprocal lattice vector) label the same physical
+state.
+
+The Fourier transform of a lattice-periodic function has support only on
+reciprocal lattice vectors, which is why the reciprocal lattice governs
+diffraction patterns and selection rules.
+
+Reference: Ashcroft & Mermin, Solid State Physics, Ch. 5. -/
 def ReciprocalLattice (d : ℕ) (_L : BravaisLattice d) :=
   Fin d → EuclideanSpace ℝ (Fin d)
 
@@ -114,7 +149,12 @@ def BravaisLattice.reciprocalBasis {d : ℕ}
   let B := (2 * Real.pi) • A⁻¹ᵀ
   fun i => (EuclideanSpace.equiv (Fin d) ℝ).symm (fun j => B i j)
 
-/-- A reciprocal lattice vector: G = Σ_i n_i b_i for integer coordinates n. -/
+/-- A reciprocal lattice vector G = sum_i n_i b_i for integer coordinates n.
+
+Reciprocal lattice vectors play a central role in solid-state physics:
+they determine the Bragg diffraction conditions (von Laue condition),
+the Brillouin zone boundaries, and the Umklapp processes in phonon
+scattering. -/
 def BravaisLattice.reciprocalLatticeVec {d : ℕ}
     (L : BravaisLattice d) (n : LatticeSiteVec d) : EuclideanSpace ℝ (Fin d) :=
   Finset.univ.sum fun i : Fin d => ((n i : ℤ) : ℝ) • L.reciprocalBasis i

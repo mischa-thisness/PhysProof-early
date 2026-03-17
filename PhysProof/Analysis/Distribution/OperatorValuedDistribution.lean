@@ -143,6 +143,15 @@ noncomputable def adjointFieldMap_vec (φ : OperatorValuedDistribution n H)
     (f : SchwartzSpace n) (y : φ.commonDomain) : H :=
   (φ.adjointFieldMap_exists f y).choose
 
+/-- The defining property of the adjoint field vector: for all x in the
+common domain D, the inner product ⟨x, φ*(f)y⟩ equals ⟨φ(f)x, y⟩.
+
+This is the specification extracted from the existential witness provided
+by `adjointFieldMap_exists`. It establishes that `adjointFieldMap_vec`
+is indeed the Riesz representative of the functional x ↦ ⟨φ(f)x, y⟩
+restricted to the common domain.
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I, Thm II.4. -/
 theorem adjointFieldMap_vec_spec (φ : OperatorValuedDistribution n H)
     (f : SchwartzSpace n) (y : φ.commonDomain) :
     ∀ (x : φ.commonDomain),
@@ -260,7 +269,20 @@ noncomputable def adjoint (φ : OperatorValuedDistribution n H) :
     -- Goal: inner (φ.fieldMap f x) y = inner x (adjointFieldMap φ f y)
     exact (φ.adjointFieldMap_vec_spec f y x).symm
 
-/-- Hermiticity: φ = φ* (real scalar field). -/
+/-- Hermiticity of an operator-valued distribution: φ = φ*.
+
+A Hermitian OVD satisfies ⟨x, φ(f)y⟩ = ⟨φ(f)x, y⟩ for all test functions f
+and all domain vectors x, y. This is the field-theoretic analogue of
+self-adjointness for a single operator, applied uniformly over all test
+functions.
+
+In physics, Hermitian fields correspond to real (neutral) scalar fields.
+For charged fields, one instead has φ*(f) = φ(f̄) where f̄ is the complex
+conjugate test function, but since our `SchwartzSpace n` is real-valued,
+complex conjugation is trivial and Hermiticity reduces to this symmetric
+form.
+
+Reference: Streater & Wightman, *PCT, Spin and Statistics, and All That*, Ch. 3. -/
 def IsHermitian (φ : OperatorValuedDistribution n H) : Prop :=
   ∀ (f : SchwartzSpace n) (x y : φ.commonDomain),
     @inner ℂ H _ (x : H) (φ.fieldMap f y) =

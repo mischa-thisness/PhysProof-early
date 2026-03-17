@@ -155,7 +155,18 @@ theorem ccr (ψ : ℝ → ℂ) (hψ : ContDiff ℝ 2 ψ) (x : ℝ) :
   rw [sq, hc]
   ring
 
-/-- The number operator N = a†a. -/
+/-- The number operator N = a dagger a, which counts the excitation level.
+
+The number operator is the composition of creation followed by annihilation.
+Its eigenvalues are the non-negative integers: N|n> = n|n>, where |n> is the
+n-th Hermite function. In quantum field theory, the eigenvalue n represents
+the number of particles (quanta) in the state.
+
+The spectrum of N is exactly {0, 1, 2, ...}, which is discrete -- this is
+the simplest example of a "spectral gap" (the gap between eigenvalues 0 and 1
+is exactly 1).
+
+Reference: Sakurai, Modern Quantum Mechanics, Ch. 2. -/
 noncomputable def numberOp : (ℝ → ℂ) → (ℝ → ℂ) :=
   fun ψ => creationOp (annihilationOp ψ)
 

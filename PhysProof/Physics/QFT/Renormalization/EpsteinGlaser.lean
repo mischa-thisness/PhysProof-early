@@ -68,20 +68,52 @@ noncomputable section
 
 namespace PhysProof
 
-/-- Two spacetime points are causally ordered if x - y is in the
-    closed forward light cone. -/
+/-- Two spacetime points x, y are causally ordered (x causally precedes y)
+if x - y lies in the closed forward light cone.
+
+That is, the time component x^0 - y^0 >= 0 and the Minkowski interval
+(x-y)^2 = (x^0-y^0)^2 - sum_i (x^i-y^i)^2 >= 0 (timelike or null
+separation). Causal ordering is the foundation of the Epstein-Glaser
+inductive construction: when all arguments of a time-ordered product are
+causally ordered, the product is uniquely determined by causality. The
+non-trivial renormalization step occurs only at coincident points (the
+diagonals x_i = x_j).
+
+Reference: Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973), Def. 1. -/
 def causallyPrecedes (x y : Fin 4 → ℝ) : Prop :=
   let diff := x - y
   diff 0 ≥ 0 ∧ diff 0 ^ 2 ≥ ∑ i : Fin 3, diff i.succ ^ 2
 
-/-- Two spacetime points are spacelike separated if (x-y)² < 0
-    in the Minkowski metric. -/
+/-- Two spacetime points x, y are spacelike separated if the Minkowski
+interval (x-y)^2 < 0, i.e., (x^0-y^0)^2 < sum_i (x^i-y^i)^2.
+
+Spacelike-separated events cannot be causally connected: no signal
+traveling at or below the speed of light can connect them. In the
+Epstein-Glaser framework, the time-ordered product T(x, y) for
+spacelike-separated x, y is determined by the locality axiom: field
+operators at spacelike separation commute (for bosons) or anticommute
+(for fermions).
+
+Reference: Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973). -/
 def spacelikeSeparated (x y : Fin 4 → ℝ) : Prop :=
   let diff := x - y
   diff 0 ^ 2 < ∑ i : Fin 3, diff i.succ ^ 2
 
 /-- The Steinmann scaling degree of a distribution at the origin.
-    This controls the ambiguity in distributional extensions. -/
+
+The scaling degree sd(T) measures the strength of the singularity of a
+distribution T at the origin. It is defined as:
+  sd(T) = inf {omega in ℝ : lim_{lambda -> 0+} lambda^omega T(lambda x) = 0 in S'}
+
+The scaling degree controls the renormalization ambiguity in the
+Epstein-Glaser method: if sd(T) < 4n (the spacetime dimension times the
+number of points), the extension of T from ℝ^{4n} \ {0} to ℝ^{4n} is
+unique. Otherwise, there is a finite-dimensional ambiguity of order
+sd(T) - 4n + 1, parameterized by derivatives of delta functions at the
+origin. This ambiguity is precisely the renormalization freedom.
+
+Reference: Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973), Def. 4;
+Scharf, Finite Quantum Electrodynamics, Ch. 3. -/
 def scalingDegree (T : (Fin 4 → ℝ) → ℝ) : ℕ := by
   sorry
   -- SORRY STATUS: Scaling degree definition
@@ -108,8 +140,24 @@ theorem distribution_extension_exists
   --   then subtract Taylor polynomial terms to define the extension
   -- REFERENCE: Epstein & Glaser (1973), Thm 5
 
-/-- The time-ordered product of n field operators, defined inductively
-    using causality. -/
+/-- The time-ordered product T_n of n field operators, defined inductively
+using Bogoliubov's causal factorization.
+
+The inductive construction proceeds as follows:
+- T_1(x) = phi(x) (the free field).
+- For n >= 2, if the set {x_1, ..., x_n} can be partitioned into
+  causally ordered subsets I and J (all points in I causally precede
+  all points in J), then T_n factorizes: T_n = T_{|I|} * T_{|J|}.
+- The non-trivial renormalization step extends T_n to coincident points
+  (the thin diagonal x_i = x_j) using the distribution extension theorem.
+
+The ambiguity in the extension at each order is the renormalization
+freedom, parameterized by finitely many constants (renormalization
+conditions). The entire perturbative renormalization programme is encoded
+in this inductive construction.
+
+Reference: Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973);
+Scharf, Finite Quantum Electrodynamics, Ch. 3. -/
 def timeOrderedProduct (n : ℕ) : True := by -- TODO: should return the n-fold time-ordered product type
   trivial
   -- SORRY STATUS: Inductive construction of T-products

@@ -205,7 +205,17 @@ theorem translation_symmetry_implies_momentum_conservation
   exact hp_diff.hasDerivAt
   -- REFERENCE: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
 
-/-- Rotation symmetry implies angular momentum conservation. -/
+/-- Rotational symmetry of the Lagrangian implies conservation of angular momentum.
+
+For a Lagrangian L(q, q-dot) invariant under the SO(3) rotation group,
+Noether's theorem yields the conserved angular momentum L = r x p (the
+cross product of position and momentum). This is the rotational analogue
+of the translation-momentum theorem above.
+
+Currently stated as True because formalizing the SO(3) action on ℝ^3
+and the vector cross product is not yet available.
+
+Reference: Arnold, Mathematical Methods of Classical Mechanics, section 22. -/
 theorem rotation_symmetry_implies_angular_momentum_conservation :
     True := by -- TODO: Rotational invariance of L implies conservation of angular momentum L = r × p (needs SO(3) action on R^3)
   trivial

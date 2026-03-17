@@ -59,17 +59,58 @@ noncomputable section
 
 namespace PhysProof.Constructive
 
-/-- The renormalization group flow for the gauge coupling. -/
+/-- The renormalization group (RG) flow for the gauge coupling constant.
+
+The RG flow describes how the effective coupling g(a) changes as the
+lattice spacing (UV cutoff) a is varied. The coupling satisfies the RG
+equation dg/d(log a) = beta(g) where beta is the beta function. For
+Yang-Mills theory, asymptotic freedom means beta(g) < 0 for small g,
+so g(a) -> 0 as a -> 0 (the theory becomes free at short distances).
+
+The beta function encodes the running of the coupling with energy scale.
+For SU(N) Yang-Mills, the one-loop beta function is
+beta(g) = -(11N/48 pi^2) g^3 + O(g^5), discovered independently by
+Gross-Wilczek and Politzer (1973, Nobel Prize 2004).
+
+Reference: Gross & Wilczek, Phys. Rev. Lett. 30 (1973);
+Politzer, Phys. Rev. Lett. 30 (1973). -/
 structure RGFlow where
   coupling : ℝ → ℝ
   coupling_pos : ∀ a, 0 < a → 0 < coupling a
   betaFunction : ℝ → ℝ
 
-/-- Asymptotic freedom: g(a) -> 0 as a -> 0. -/
+/-- Asymptotic freedom: the gauge coupling g(a) tends to zero as the
+lattice spacing a tends to zero from above.
+
+Asymptotic freedom is the defining property of non-abelian gauge theories
+(Yang-Mills with gauge groups SU(N), N >= 2). It means the theory is
+weakly coupled at short distances (UV), making perturbation theory
+reliable for high-energy processes. However, it also means the coupling
+grows at long distances (IR), leading to confinement and the mass gap --
+phenomena that are inherently non-perturbative.
+
+Asymptotic freedom was discovered by Gross, Wilczek, and Politzer in 1973
+(Nobel Prize 2004) and is the reason QCD (SU(3) Yang-Mills coupled to
+quarks) is a consistent quantum field theory.
+
+Reference: Gross & Wilczek, Phys. Rev. Lett. 30 (1973);
+Politzer, Phys. Rev. Lett. 30 (1973). -/
 def AsymptoticFreedom (rg : RGFlow) : Prop :=
   Filter.Tendsto rg.coupling (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
 
-/-- The continuum limit exists (Schwinger functions converge). -/
+/-- The continuum limit of lattice Yang-Mills theory exists: the Schwinger
+functions on the lattice converge (in the sense of tempered distributions)
+as the lattice spacing a -> 0 with the coupling g(a) tuned by the
+renormalization group flow.
+
+Proving this existence is one of the two parts of the Clay Millennium
+Prize problem on Yang-Mills (the other being the mass gap). Balaban's
+series of papers (1984-1989) established UV stability using a rigorous
+multi-scale renormalization group, which is a major step toward the
+full existence proof.
+
+Reference: Jaffe & Witten, Clay Millennium Problem Statement (2000);
+Balaban, Commun. Math. Phys. (1984-1989). -/
 def ContinuumLimitExists : Prop := by
   sorry
   -- SORRY STATUS: Existence of continuum limit
@@ -78,7 +119,16 @@ def ContinuumLimitExists : Prop := by
   --   with coupling tuned by asymptotic freedom
   -- REFERENCE: Jaffe & Witten, Clay Millennium Problem Statement
 
-/-- The mass gap survives: lim_{a->0} Delta(a) = Delta > 0. -/
+/-- The mass gap survives the continuum limit: lim_{a -> 0} Delta(a) = Delta > 0.
+
+The lattice mass gap Delta(a) is the spectral gap of the transfer matrix
+at lattice spacing a. This definition asserts that as a -> 0, the gaps
+converge to a positive limit Delta, meaning the continuum theory also has
+a mass gap. Establishing this requires uniform (in lattice volume and
+lattice spacing) lower bounds on the spectral gap, which is the central
+technical challenge of the Yang-Mills mass gap problem.
+
+Reference: Jaffe & Witten, Clay Millennium Problem Statement (2000). -/
 def ContinuumMassGap (Delta : ℝ) : Prop :=
   0 < Delta ∧ sorry
   -- SORRY STATUS: Mass gap persistence in continuum limit
@@ -87,9 +137,24 @@ def ContinuumMassGap (Delta : ℝ) : Prop :=
   --   bounds from cluster expansion / Balaban RG
   -- REFERENCE: Jaffe & Witten, Clay Millennium Problem Statement
 
-/-- The full Yang-Mills continuum limit theorem:
-    For any compact gauge group G, the lattice Yang-Mills theory has a
-    continuum limit satisfying OS axioms with a positive mass gap. -/
+/-- **The Yang-Mills continuum limit theorem (Millennium Prize Problem).**
+
+For any compact gauge group G, the lattice Yang-Mills theory has a
+continuum limit that satisfies the Osterwalder-Schrader axioms (and hence,
+by OS reconstruction, the Wightman axioms) with a positive mass gap Delta > 0.
+
+This is precisely the Clay Millennium Prize problem, approached from the
+lattice direction. The strategy is:
+1. Start with lattice Yang-Mills at finite spacing a and volume V.
+2. Show the mass gap Delta(a, V) > 0 uniformly in V (infinite volume limit).
+3. Show Delta(a) has a positive limit as a -> 0 (continuum limit).
+4. Show the Schwinger functions converge and satisfy OS axioms.
+
+Balaban's multi-scale RG (1984-1989) addresses step 3 for UV stability.
+Cluster expansion methods (Glimm-Jaffe-Spencer) address step 2.
+No complete proof combining all steps currently exists.
+
+Reference: Jaffe & Witten, Clay Millennium Problem Statement (2000). -/
 theorem yang_mills_continuum_limit
     (G : Type*) [Group G] [TopologicalSpace G] [CompactSpace G] :
     ∃ (Δ : ℝ), ContinuumMassGap Δ := by

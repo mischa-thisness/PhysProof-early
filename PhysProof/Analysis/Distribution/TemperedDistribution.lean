@@ -71,7 +71,19 @@ namespace PhysProof
 abbrev TemperedDistribution (n : ℕ) : Type :=
   SchwartzSpace n →L[ℝ] ℝ
 
-/-- Complex-valued tempered distributions. -/
+/-- Complex-valued tempered distributions S'(ℝⁿ, ℂ).
+
+These are continuous ℝ-linear maps from the real Schwartz space S(ℝⁿ) to ℂ.
+They arise naturally in quantum field theory: for an operator-valued
+distribution φ and domain vectors x, y, the map f ↦ ⟨x, φ(f)y⟩ is a
+complex-valued tempered distribution. The Wightman n-point functions
+W_n(f₁, ..., fₙ) = ⟨Ω, φ(f₁)...φ(fₙ)Ω⟩ are built from these.
+
+Note: This is ℝ-linear (not ℂ-linear) because our Schwartz space is
+real-valued. For the fully complex theory with Fourier transform support,
+use Mathlib's `TemperedDistribution E F` which maps 𝓢(E, ℂ) →Lₚₜ[ℂ] F.
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I, Ch. V. -/
 abbrev TemperedDistributionC (n : ℕ) : Type :=
   SchwartzSpace n →L[ℝ] ℂ
 

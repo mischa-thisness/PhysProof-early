@@ -56,9 +56,19 @@ namespace PhysProof
 ### Basic representation theory
 -/
 
-/-- A representation of a Lie group G on a (complex) vector space V.
+/-- A representation of a Lie group G on a complex vector space V.
 
-    A representation is a group homomorphism rho : G -> GL(V). -/
+A representation is a smooth group homomorphism rho : G -> GL(V), where
+GL(V) is the group of invertible linear maps on V. Each group element g
+acts as a linear transformation rho(g) on V, with rho(gh) = rho(g) rho(h)
+and rho(1) = id.
+
+In physics, representations describe how symmetries act on physical states.
+The gauge field transforms in the adjoint representation, matter fields in
+other representations (fundamental, etc.). The smoothness condition (currently
+a True placeholder) ensures compatibility with the Lie group structure.
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 4. -/
 structure LieGroupRep (G V : Type*)
     [Group G] [TopologicalSpace G]
     [AddCommGroup V] [Module ℂ V] where
@@ -67,7 +77,16 @@ structure LieGroupRep (G V : Type*)
   /-- Smoothness placeholder -/
   smooth : True := trivial -- TODO: The representation ρ is a smooth map G → GL(V)
 
-/-- A representation of a Lie algebra g on V. -/
+/-- A representation of a Lie algebra g on a real vector space V.
+
+A Lie algebra representation is a linear map rho : g -> gl(V) that
+respects the Lie bracket: rho([X, Y]) = [rho(X), rho(Y)] where the
+right-hand side is the commutator of linear maps. This is the
+infinitesimal version of a Lie group representation.
+
+The `bracket_compat` field encodes the Lie algebra homomorphism property.
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 4. -/
 structure LieAlgRep (𝔤 V : Type*)
     [AddCommGroup 𝔤] [Module ℝ 𝔤] [Bracket 𝔤 𝔤]
     [AddCommGroup V] [Module ℝ V] where
@@ -79,7 +98,14 @@ structure LieAlgRep (𝔤 V : Type*)
 
 namespace LieGroupRep
 
-/-- The trivial representation. -/
+/-- The trivial (identity) representation: every group element acts as the
+identity on V.
+
+The trivial representation rho(g) = id for all g in G is the simplest
+representation. It corresponds to physical quantities that are invariant
+under the symmetry group (singlets). In the Standard Model, electrically
+neutral particles that don't carry color charge transform in the trivial
+representation of U(1) x SU(3). -/
 def trivial (G V : Type*)
     [Group G] [TopologicalSpace G]
     [AddCommGroup V] [Module ℂ V] : LieGroupRep G V where
@@ -89,7 +115,19 @@ def trivial (G V : Type*)
     map_mul' := fun _ _ => rfl
   }
 
-/-- A representation is irreducible if V has no proper G-invariant subspaces. -/
+/-- A representation is irreducible if V has no proper G-invariant subspaces
+(other than {0} and V itself).
+
+Irreducible representations are the building blocks of representation theory:
+by Maschke's theorem (for compact groups), every finite-dimensional
+representation decomposes as a direct sum of irreducible ones. In physics,
+irreducible representations correspond to elementary particle multiplets --
+particles that transform into each other under the symmetry group and cannot
+be further decomposed.
+
+The condition V /= PUnit excludes the trivial zero-dimensional case.
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 4. -/
 def IsIrreducible {G V : Type*}
     [Group G] [TopologicalSpace G]
     [AddCommGroup V] [Module ℂ V]
@@ -99,8 +137,19 @@ def IsIrreducible {G V : Type*}
     (∀ g : G, ∀ w ∈ W, ρ.ρ g w ∈ W) →
     W = ⊥ ∨ W = ⊤
 
-/-- **Schur's Lemma**: an intertwiner between irreducible representations is
-    either zero or a bijection. -/
+/-- **Schur's lemma**: a linear map f : V -> W intertwining two irreducible
+representations (f rho_V(g) = rho_W(g) f for all g) is either zero or a
+bijection.
+
+This is one of the most important results in representation theory. The
+proof uses the fact that ker(f) and range(f) are G-invariant subspaces,
+so by irreducibility each must be trivial or the whole space.
+
+In physics, Schur's lemma constrains the possible interactions between
+particles: selection rules that forbid certain transitions arise because
+no non-zero intertwiner exists between the relevant representations.
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Thm 4.29. -/
 theorem schurs_lemma {G V W : Type*}
     [Group G] [TopologicalSpace G]
     [AddCommGroup V] [Module ℂ V]
@@ -167,8 +216,19 @@ theorem schurs_lemma {G V W : Type*}
         rwa [Submodule.mem_bot] at this
       · exact htop
 
-/-- **Schur's lemma for endomorphisms**: over ℂ, every intertwining endomorphism
-    of an irreducible representation is a scalar multiple of the identity. -/
+/-- **Schur's lemma for endomorphisms**: over the algebraically closed field ℂ,
+every intertwining endomorphism of a finite-dimensional irreducible
+representation is a scalar multiple of the identity: f = c * id for some c in ℂ.
+
+This stronger form uses the fact that ℂ is algebraically closed, so f has
+an eigenvalue c. Then f - c * id is also an intertwiner with nontrivial
+kernel, so by the basic Schur lemma it must be zero.
+
+In physics, this theorem is the reason why the Casimir operators of a Lie
+algebra (which commute with all representation matrices) act as scalars
+on irreducible representations -- they label the representation.
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Cor. 4.30. -/
 theorem schurs_lemma_endo {G V : Type*}
     [Group G] [TopologicalSpace G] [CompactSpace G]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
@@ -224,7 +284,9 @@ end LieGroupRep
     (h : a.coords = b.coords) : a = b := by
   cases a; cases b; simp_all
 
-/-- The bijection between `LieAlgebraOf G` and `ℕ → ℝ`. -/
+/-- The bijection between the placeholder Lie algebra type `LieAlgebraOf G`
+and the coordinate representation `ℕ -> ℝ`. Used to transfer algebraic
+structures (AddCommGroup, Module) from the function type to the wrapped type. -/
 private def lieAlgebraOfEquiv
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
     LieAlgebraOf G ≃ (ℕ → ℝ) where
@@ -233,11 +295,19 @@ private def lieAlgebraOfEquiv
   left_inv := fun a => by cases a; rfl
   right_inv := fun _ => rfl
 
+/-- The additive commutative group structure on `LieAlgebraOf G`, transferred
+from the pointwise structure on `ℕ -> ℝ` via the equivalence. -/
 noncomputable instance lieAlgebraOfAddCommGroup
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
     AddCommGroup (LieAlgebraOf G) :=
   (lieAlgebraOfEquiv G).addCommGroup
 
+/-- Complex module structure on `LieAlgebraOf G`.
+
+This requires complexification of the real coordinate type `ℕ -> ℝ`, which
+is currently sorry'd. When `LieAlgebraOf` is upgraded to use the actual
+tangent space at the identity (rather than the placeholder `ℕ -> ℝ`), this
+instance will become automatic via the complexified tangent space. -/
 noncomputable instance lieAlgebraOfModuleC
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
     Module ℂ (LieAlgebraOf G) := sorry
@@ -249,7 +319,20 @@ noncomputable instance lieAlgebraOfModuleC
 ### The adjoint representation
 -/
 
-/-- The adjoint representation Ad : G -> GL(g). -/
+/-- The adjoint representation Ad : G -> GL(g).
+
+For a Lie group G with Lie algebra g, the adjoint representation sends
+each group element g to the automorphism Ad(g) : g -> g defined by
+Ad(g)(X) = d/dt|_{t=0} g exp(tX) g^{-1}. This is the derivative of
+conjugation at the identity.
+
+In Yang-Mills theory, the gauge field A_mu transforms in the adjoint
+representation: under a gauge transformation g, A_mu -> g A_mu g^{-1}
+(modulo the inhomogeneous term from the derivative of g). The dimension
+of the adjoint representation equals the dimension of the Lie algebra,
+which determines the number of gauge bosons (e.g., 8 gluons for SU(3)).
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 3. -/
 noncomputable def adjointRep
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
     LieGroupRep G (LieAlgebraOf G) where
@@ -267,8 +350,15 @@ noncomputable def adjointRep
     map_mul' := by sorry
   }
 
-/-- The adjoint Lie algebra representation ad : g -> gl(g).
-    ad_X(Y) = [X, Y]. -/
+/-- The adjoint Lie algebra representation ad : g -> gl(g), defined by
+ad_X(Y) = [X, Y].
+
+This is the infinitesimal version of the adjoint group representation Ad.
+The map X |-> ad_X is a Lie algebra homomorphism: ad_{[X,Y]} = [ad_X, ad_Y]
+(this is the Jacobi identity restated). The Killing form is defined using
+the adjoint representation: B(X, Y) = Tr(ad_X ad_Y).
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 3. -/
 def adjointAlgRep
     (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra ℝ 𝔤] :
     LieAlgRep 𝔤 𝔤 where
@@ -310,7 +400,20 @@ private def suAction (n : ℕ) (A : SpecialUnitaryGroup n) :
 @[simp] private theorem SpecialUnitaryGroup.mul_val' (n : ℕ) (A B : SpecialUnitaryGroup n) :
     (A * B).val = A.val * B.val := rfl
 
-/-- The fundamental representation of SU(n) on ℂⁿ. -/
+/-- The fundamental (defining/standard) representation of SU(n) on ℂ^n.
+
+The fundamental representation is the natural action of SU(n) on ℂ^n by
+matrix-vector multiplication: rho(A) v = A v. This is the n-dimensional
+representation corresponding to the first fundamental weight (Dynkin label
+[1, 0, ..., 0]).
+
+In physics, the fundamental representation describes:
+- Quarks (under SU(3) color): each quark comes in 3 colors.
+- Weak isospin doublets (under SU(2)): (electron, neutrino) etc.
+
+The fundamental representation of SU(n) is irreducible for all n >= 1.
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 4. -/
 def fundamentalRepSU (n : ℕ) : LieGroupRep (SpecialUnitaryGroup n) (EuclideanSpace ℂ (Fin n)) where
   ρ := {
     toFun := suAction n
@@ -318,7 +421,14 @@ def fundamentalRepSU (n : ℕ) : LieGroupRep (SpecialUnitaryGroup n) (EuclideanS
     map_mul' := fun A B => by ext v; simp [suAction, Matrix.toLin'_apply, Matrix.mulVec_mulVec]
   }
 
-/-- The fundamental representation of SU(n) is irreducible. -/
+/-- The fundamental representation of SU(n) on ℂ^n is irreducible for n >= 1.
+
+The proof (currently sorry'd) proceeds by showing that SU(n) acts
+transitively on the unit sphere in ℂ^n. Since any non-zero vector can
+be mapped to any other non-zero vector of the same norm, the only
+G-invariant subspaces are {0} and ℂ^n.
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 4.18. -/
 theorem fundamentalRepSU_irreducible (n : ℕ) (_hn : 1 ≤ n) :
     (fundamentalRepSU n).IsIrreducible := by
   sorry
@@ -335,10 +445,19 @@ private def suConjAction (n : ℕ) (A : SpecialUnitaryGroup n) :
     ((Matrix.toLin' (A.val.map (starRingEnd ℂ))).comp
       (WithLp.linearEquiv 2 ℂ (Fin n → ℂ)).toLinearMap)
 
-/-- The anti-fundamental (conjugate) representation of SU(n): acts by entry-wise
-    complex conjugation. For A ∈ SU(n), the anti-fundamental sends v ↦ conj(A) · v
-    where conj(A)ᵢⱼ = star(Aᵢⱼ). This is a homomorphism because starRingEnd distributes
-    over matrix multiplication: conj(AB) = conj(A) · conj(B). -/
+/-- The anti-fundamental (conjugate) representation of SU(n) on ℂ^n.
+
+For A in SU(n), the anti-fundamental representation sends v |-> conj(A) v
+where conj(A)_{ij} = star(A_{ij}) is entry-wise complex conjugation. This
+is a group homomorphism because the star ring endomorphism distributes over
+matrix multiplication: conj(AB) = conj(A) conj(B).
+
+The anti-fundamental representation has Dynkin label [0, ..., 0, 1] and is
+inequivalent to the fundamental for n >= 3. For SU(2), the fundamental
+and anti-fundamental are equivalent (via the 2D Levi-Civita tensor). For
+SU(3), the anti-fundamental is the representation of antiquarks (3-bar).
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 6. -/
 def antiFundamentalRepSU (n : ℕ) :
     LieGroupRep (SpecialUnitaryGroup n) (EuclideanSpace ℂ (Fin n)) where
   ρ := {
@@ -356,7 +475,17 @@ def antiFundamentalRepSU (n : ℕ) :
 ### Highest weight theory (placeholders)
 -/
 
-/-- **Classification of irreducible representations by highest weight** -/
+/-- **Classification of irreducible representations by highest weight.**
+
+For a compact simple Lie group G, the finite-dimensional irreducible
+representations are in bijection with dominant integral weights. The
+highest weight of an irreducible representation determines it uniquely
+(up to isomorphism). This is the content of the highest weight theorem
+(Cartan's theorem of the highest weight).
+
+Currently a True placeholder.
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Thm 9.4. -/
 theorem highest_weight_classification (G : Type*)
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
     True := by -- TODO: Every irreducible representation is classified by its highest weight
@@ -366,7 +495,16 @@ theorem highest_weight_classification (G : Type*)
 ### Weyl character formula
 -/
 
-/-- The character of a representation. -/
+/-- The character of a finite-dimensional representation: chi(g) = Tr(rho(g)).
+
+The character is a class function on G (constant on conjugacy classes) that
+completely determines the representation up to isomorphism (for semisimple
+groups). Characters are the main computational tool in representation theory:
+they satisfy orthogonality relations, and the decomposition of a
+representation into irreducibles can be read off from the inner product
+of characters.
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 6. -/
 noncomputable def character
     (G : Type*) [TopologicalSpace G] [Group G]
     (V : Type*) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
@@ -374,7 +512,20 @@ noncomputable def character
     G → ℂ :=
   fun g => LinearMap.trace ℂ V (ρ.ρ g)
 
-/-- Characters of irreducible representations are orthonormal (placeholder). -/
+/-- Characters of irreducible representations are orthonormal with respect
+to the Haar measure on G.
+
+For irreducible representations V, W of a compact group G:
+  integral_G chi_V(g) conj(chi_W(g)) d mu(g) = delta_{V, W}
+
+where delta equals 1 if V and W are isomorphic and 0 otherwise. This is
+a consequence of the Peter-Weyl theorem and is the main tool for
+decomposing representations into irreducible components.
+
+Currently a True placeholder.
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Thm 12.5;
+Brocker & tom Dieck, Representations of Compact Lie Groups, Thm III.4.3. -/
 theorem character_orthogonality
     (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
     (V W : Type*) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
@@ -390,16 +541,45 @@ theorem character_orthogonality
 
 -- IsTopologicalGroup instances for SU(n) are in MatrixLieGroup.lean.
 
-/-- The quark color representation: SU(3) acting on C^3. -/
+/-- The quark color representation: SU(3) acting on ℂ^3 in the fundamental
+representation.
+
+Each quark carries one of three "color charges" (red, green, blue),
+corresponding to the three basis vectors of ℂ^3. The SU(3) gauge
+symmetry rotates between colors, and the 8 gluons (gauge bosons of QCD)
+carry color-anticolor combinations corresponding to the adjoint
+representation.
+
+This is the defining instance of the fundamental representation for the
+physically most important case G = SU(3).
+
+Reference: Peskin & Schroeder, An Introduction to Quantum Field Theory, Ch. 16. -/
 def quarkColorRep : LieGroupRep (SpecialUnitaryGroup 3) (EuclideanSpace ℂ (Fin 3)) :=
   fundamentalRepSU 3
 
-/-- The gluon representation: SU(3) acting on its Lie algebra (adjoint rep, dim 8). -/
+/-- The gluon representation: SU(3) acting on its 8-dimensional Lie algebra
+via the adjoint representation.
+
+Gluons, the gauge bosons of QCD, carry both a color and an anticolor charge
+because they transform in the adjoint representation of SU(3) (dimension
+3^2 - 1 = 8). The 8 independent color-anticolor combinations correspond
+to the 8 generators of su(3) (the Gell-Mann matrices lambda_1, ..., lambda_8).
+
+Reference: Peskin & Schroeder, An Introduction to Quantum Field Theory, Ch. 16. -/
 noncomputable def gluonRep :
     LieGroupRep (SpecialUnitaryGroup 3) (LieAlgebraOf (SpecialUnitaryGroup 3)) :=
   adjointRep (SpecialUnitaryGroup 3)
 
-/-- The gluon representation is 8-dimensional. -/
+/-- The gluon representation is 8-dimensional: dim(su(3)) = 3^2 - 1 = 8.
+
+This is the number of gluon species in QCD. More generally, for SU(N),
+the adjoint representation has dimension N^2 - 1, which equals the
+number of generators of the Lie algebra su(N).
+
+Currently a True placeholder until the dimension of `LieAlgebraOf SU(3)`
+is computed from the actual tangent space construction.
+
+Reference: Peskin & Schroeder, An Introduction to Quantum Field Theory, Ch. 16. -/
 theorem gluonRep_dim :
     True := by -- TODO: dim(LieAlgebraOf SU(3)) = 8 (8 gluons)
   trivial

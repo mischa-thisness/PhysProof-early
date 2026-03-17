@@ -67,13 +67,39 @@ open MeasureTheory
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 /-- Bounded operators on a Hilbert space form a C*-algebra.
-    All component instances exist in Mathlib; this bundles them. -/
+
+The C*-algebra structure on B(H) = H →L[ℂ] H is fundamental to spectral
+theory: the Continuous Functional Calculus (CFC) in Mathlib is built for
+C*-algebras, and this instance allows us to apply CFC results to concrete
+bounded operators on Hilbert space.
+
+The C*-norm is the operator norm ‖T‖ = sup{‖Tx‖/‖x‖}, the involution is
+the Hilbert space adjoint T*, and the C*-identity ‖T*T‖ = ‖T‖² holds.
+All component instances exist in Mathlib; this bundles them. -/
 noncomputable instance : CStarAlgebra (H →L[ℂ] H) := {}
 
-/-- A bounded self-adjoint operator on a Hilbert space. -/
+/-- A bounded self-adjoint operator on a Hilbert space.
+
+A bounded operator T : H → H is self-adjoint if ⟨Tx, y⟩ = ⟨x, Ty⟩ for all
+x, y ∈ H. Self-adjoint operators are the mathematical model for quantum
+observables: every physical measurement (energy, position, momentum, spin)
+corresponds to a self-adjoint operator whose spectrum gives the possible
+measurement outcomes.
+
+For bounded self-adjoint operators, the spectral theorem is considerably
+simpler than the unbounded case: the spectrum is a compact subset of ℝ
+contained in [-‖T‖, ‖T‖], and the PVM is supported on this compact set.
+This file uses bounded self-adjoint operators as the base case for the
+spectral theorem; the unbounded case is handled via the bounded transform
+B = T(I + T²)^{-1/2}.
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
+Thm VII.1--VII.3. -/
 structure BoundedSelfAdjoint (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] where
+  /-- The underlying continuous linear map T : H → H. -/
   toClm : H →L[ℂ] H
+  /-- Self-adjointness: ⟨Tx, y⟩ = ⟨x, Ty⟩ for all x, y ∈ H. -/
   self_adjoint : ∀ x y : H, @inner ℂ H _ (toClm x) y = @inner ℂ H _ x (toClm y)
 
 namespace BoundedSelfAdjoint
@@ -81,8 +107,17 @@ namespace BoundedSelfAdjoint
 variable (T : BoundedSelfAdjoint H)
 
 /-- The spectrum of a bounded self-adjoint operator is real.
-    Proof: self-adjointness in the inner product sense implies `IsSelfAdjoint`
-    (star = adjoint = self), then apply Mathlib's C*-algebra spectral result. -/
+
+For a self-adjoint operator T (T* = T), every spectral value λ ∈ σ(T)
+satisfies Im(λ) = 0. This is because (T - λ)x = 0 with ⟨Tx, x⟩ = ⟨x, Tx⟩
+forces Im(λ)‖x‖² = 0.
+
+In quantum mechanics, this ensures that measurement outcomes for observables
+are always real numbers. The proof reduces to Mathlib's result that elements
+of a C*-algebra satisfying a* = a have real spectrum.
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
+Thm VII.1(a). -/
 theorem spectrum_real : ∀ z ∈ spectrum ℂ T.toClm, z.im = 0 := by
   have hsa : IsSelfAdjoint T.toClm := by
     change star T.toClm = T.toClm
@@ -95,7 +130,15 @@ theorem spectrum_real : ∀ z ∈ spectrum ℂ T.toClm, z.im = 0 := by
   exact hsa.im_eq_zero_of_mem_spectrum hz
 
 /-- The spectrum of a bounded self-adjoint operator is contained in
-    [-‖T‖, ‖T‖]. -/
+the interval [-‖T‖, ‖T‖].
+
+Combined with `spectrum_real`, this shows σ(T) ⊆ [-‖T‖, ‖T‖] ⊂ ℝ,
+so the spectrum is a compact subset of the real line. The spectral PVM
+is supported on this compact set, which makes the bounded spectral theorem
+considerably simpler than the unbounded case (no need for improper integrals).
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
+Thm VII.1(b). -/
 theorem spectrum_bounded [Nontrivial H] : ∀ z ∈ spectrum ℂ T.toClm,
     ‖z‖ ≤ ‖T.toClm‖ := by
   intro z hz

@@ -87,11 +87,19 @@ structure LieAlgValued2Form
   /-- Smoothness (placeholder) -/
   smooth : True
 
+/-- Negation on the Lie algebra 𝔤, defined coordinate-wise.
+
+This provides the additive inverse needed to express anti-self-dual forms
+(⋆F = −F) and sign conventions in the Yang-Mills equations. -/
 instance {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
     Neg (LieAlgebraOf G) :=
   ⟨fun ξ => ⟨fun i => -ξ.coords i⟩⟩
 
-/-- The zero Lie-algebra-valued 2-form. -/
+/-- The zero Lie-algebra-valued 2-form, evaluating to 0 ∈ 𝔤 on all inputs.
+
+A vanishing 2-form F = 0 corresponds to a flat connection (zero curvature).
+In physics, F = 0 means the gauge field has no field strength and parallel
+transport is path-independent (up to homotopy). -/
 def LieAlgValued2Form.zero (G : Type*) [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] (P : Type*) [TopologicalSpace P] :
     LieAlgValued2Form G P :=
@@ -100,6 +108,11 @@ def LieAlgValued2Form.zero (G : Type*) [Group G] [TopologicalSpace G]
     bilinear_left := trivial
     smooth := trivial }
 
+/-- Negation of a Lie-algebra-valued 2-form, defined pointwise.
+
+This instance is needed to state the anti-self-duality condition ⋆F = −F
+for anti-instantons. The negation acts on the Lie algebra values while
+leaving the form (spacetime) structure unchanged. -/
 instance {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P : Type*} [TopologicalSpace P] :
     Neg (LieAlgValued2Form G P) :=
@@ -182,10 +195,26 @@ theorem CurvatureForm.equivariant
 
 open Classical in
 /-- The local field strength tensor F_U = σ*F obtained by pulling back the curvature
-    via a local section σ : U → P. At points outside U, the form is zero.
+via a local section σ : U → P.
 
-    The pushforward of tangent vectors from M to P uses the section's differential:
-    for v ∈ T_x M, dσ(v) ∈ T_{σ(x)} P has the same coordinate representation. -/
+Given a local section σ : U → P (a gauge choice on U ⊆ M), the local field
+strength is the 𝔤-valued 2-form on U defined by F_U = σ*F, where F is the
+curvature of ω on P and σ* denotes pullback. At points outside U, the form
+is defined to be zero.
+
+In local coordinates on M with A = σ*ω the gauge potential, the field
+strength is F_μν = ∂_μ A_ν − ∂_ν A_μ + [A_μ, A_ν]. For U(1) gauge theory
+(electromagnetism), the bracket term vanishes and F = dA is the Faraday tensor.
+
+Under a change of gauge σ' = g · σ, the field strength transforms in the
+adjoint representation: F' = Ad(g⁻¹) F, i.e., F'_μν = g⁻¹ F_μν g.
+
+The pushforward of tangent vectors from M to P uses the section's differential:
+for v ∈ T_x M, dσ(v) ∈ T_{σ(x)} P has the same coordinate representation
+in the current placeholder framework.
+
+Reference: Nakahara, Geometry, Topology and Physics, Section 10.3;
+Bleecker, Gauge Theory and Variational Principles, Ch. 3. -/
 def localFieldStrength
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -225,10 +254,28 @@ theorem localFieldStrength_eq_dA_plus_AwedgeA
 ### The Bianchi identity
 -/
 
-/-- The covariant exterior derivative of a horizontal G-equivariant form.
-    For a form α on P, D_ω α is the horizontal component of dα.
+/-- The covariant exterior derivative D_ω of a horizontal G-equivariant form.
 
-    D_ω acts on 𝔤-valued k-forms valued in any representation of G. -/
+Given a connection ω on P → M and a 𝔤-valued k-form α on P that is horizontal
+and G-equivariant (a "tensorial form of type Ad"), the covariant exterior
+derivative is D_ω α = (dα) ∘ h, where h projects each argument to its
+horizontal part and d is the ordinary exterior derivative.
+
+Equivalently, D_ω α(v₁, ..., v_{k+1}) = dα(hv₁, ..., hv_{k+1}) where
+hv_i is the horizontal projection of v_i with respect to ω.
+
+Key properties:
+- D_ω ω = F (the curvature is the covariant derivative of the connection form)
+- D_ω F = 0 (the Bianchi identity)
+- D_ω² α = [F, α] (the curvature measures the failure of D_ω² = 0)
+
+In local coordinates with A = σ*ω: (D_A α)_μ = ∂_μ α + [A_μ, α].
+
+Note: The return type should be a LieAlgValued3Form for the case where α
+is a 2-form; the current implementation returns a 2-form as a placeholder.
+
+Reference: Kobayashi & Nomizu, Foundations of Differential Geometry,
+Vol. I, Ch. II, Section 5. -/
 def covariantExteriorDerivative
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -270,23 +317,6 @@ theorem bianchi_identity_bundle
 ### Yang-Mills action and equations of motion
 -/
 
--- The Yang-Mills action functional.
---
--- For a connection A on a principal G-bundle over a compact Riemannian manifold (M, g):
---   S_YM[A] = (1/2) integral_M ||F_A||^2 dvol_g
---
--- where ||F||^2 = -Tr(F /\ *F) using the Killing form on g and Hodge star on M.
---
--- Conventions:
--- We use the "mathematical" convention S = (1/2) integral ||F||^2.
--- The physics convention adds a coupling constant: S = (1/4g^2) integral Tr(F_{mu nu} F^{mu nu}).
---
--- Key properties:
--- - S_YM[A] >= 0 (non-negative)
--- - S_YM[A] = 0 iff A is flat (F = 0) -- but on many manifolds, flat implies trivial
--- - The topological lower bound: S_YM[A] >= 8 pi^2 |k| where k = c_2(P) in Z is the
---   instanton number (Chern class)
-
 /-- Placeholder type for a Riemannian metric on M.
     A Riemannian metric assigns a positive-definite inner product to each
     tangent space. We represent it as a bilinear form on coordinate tuples. -/
@@ -318,6 +348,29 @@ noncomputable def hodgeStarLieAlg2Form
   --   (⋆F)_μν = (1/2) ε_μνρσ g^{ρα} g^{σβ} F_αβ
   -- REFERENCE: Nakahara, Ch. 7.9
 
+/-- The Yang-Mills action functional S_YM[A] for a connection on a principal bundle.
+
+For a connection A (represented by ω) on a principal G-bundle P → M over a
+compact oriented Riemannian manifold (M, g), the Yang-Mills action is:
+
+  S_YM[A] = (1/2) ∫_M ‖F_A‖² dvol_g = −(1/2) ∫_M Tr(F_A ∧ ⋆F_A)
+
+where F_A is the curvature 2-form, Tr is the Killing form on 𝔤, and ⋆ is
+the Hodge star on M. The norm combines the Riemannian metric (for form indices)
+with the Killing form (for Lie algebra indices).
+
+Key properties:
+- S_YM[A] ≥ 0 (non-negative, since the Killing form of a compact group is
+  negative semidefinite and the extra minus sign makes the integrand positive)
+- S_YM[A] = 0 if and only if F_A = 0 (the connection is flat)
+- Gauge invariance: S_YM[A^g] = S_YM[A] for all gauge transformations g
+- Topological lower bound: S_YM[A] ≥ 8π²|k| where k is the instanton number
+  (second Chern number), saturated by (anti-)self-dual connections
+
+The Euler-Lagrange equations of S_YM are the Yang-Mills equations D_A ⋆F_A = 0.
+
+Reference: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 2;
+Bleecker, Gauge Theory and Variational Principles, Ch. 8. -/
 noncomputable def yangMillsActionBundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -396,8 +449,26 @@ theorem selfDual_is_yangMills
   -- This is exactly the Bianchi identity
   exact bianchi_identity_bundle PB ω
 
-/-- The topological lower bound (Bogomolny bound):
-    S_YM[A] >= 8pi^2 |k|. -/
+/-- The topological lower bound (Bogomolny bound): S_YM[A] ≥ 8π²|k|.
+
+For a connection A on a principal G-bundle P → M over a compact oriented
+Riemannian 4-manifold, the Yang-Mills action is bounded below by a topological
+invariant:
+
+  S_YM[A] ≥ 8π² |k|
+
+where k = c₂(P) ∈ ℤ is the instanton number (second Chern number of P),
+a topological invariant of the bundle that does not depend on the connection.
+
+The bound is saturated (equality holds) if and only if the connection is
+self-dual (⋆F = F, when k > 0) or anti-self-dual (⋆F = −F, when k < 0).
+These minimizers are called instantons and anti-instantons respectively.
+
+The proof decomposes F = F⁺ + F⁻ into self-dual and anti-self-dual parts
+and uses ‖F‖² = ‖F⁺‖² + ‖F⁻‖² ≥ |‖F⁺‖² − ‖F⁻‖²| = 8π²|k| (Chern-Weil).
+
+Reference: Atiyah, Hitchin & Singer, Self-Duality in Four-Dimensional
+Riemannian Geometry (1978); Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 2. -/
 theorem yangMills_topological_bound
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]

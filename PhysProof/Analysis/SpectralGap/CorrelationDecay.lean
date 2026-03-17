@@ -77,34 +77,78 @@ namespace PhysProof
 
 open Real
 
-/-- A Hamiltonian has a ground state if there exists a normalised
-eigenvector with eigenvalue 0. -/
+/-- A Hamiltonian has a ground state Ω if Ω is a normalized eigenvector
+with eigenvalue 0: HΩ = 0 and ‖Ω‖ = 1.
+
+In quantum field theory, the ground state is the vacuum: the state of
+lowest energy. By convention, the Hamiltonian is shifted so that the
+vacuum energy is zero (H ≥ 0 with HΩ = 0). The existence of a unique
+ground state separated from the rest of the spectrum by a gap Δ > 0
+is precisely the mass gap condition.
+
+In condensed matter physics, the ground state is the filled Fermi sea
+(for fermions) or the Bose-Einstein condensate (for bosons). The
+spectral gap above the ground state determines the phase of matter:
+gapped = insulator/superconductor, gapless = metal/superfluid.
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. IV, Ch. XIII. -/
 def UnboundedOperator.IsGroundState {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
     (Ham : UnboundedOperator H) (Omega : H) : Prop :=
   ∃ (hd : Omega ∈ Ham.domain), Ham.toFun ⟨Omega, hd⟩ = 0 ∧ ‖Omega‖ = 1
 
-/-- The connected correlation function between two observables A, B
-in a state Omega:
+/-- The connected (or truncated) correlation function between two
+bounded observables A and B in a state Ω:
 
-  C(A, B) = <Omega, A B Omega> - <Omega, A Omega><Omega, B Omega>
+  C(A, B) = ⟨Ω, ABΩ⟩ - ⟨Ω, AΩ⟩⟨Ω, BΩ⟩
 
-This measures the non-trivial correlations between A and B beyond
-what would be expected from their individual expectation values. -/
+This subtracts the "disconnected" part (the product of individual
+expectation values) to isolate genuine correlations between A and B.
+If A and B act on well-separated spatial regions and the Hamiltonian
+has a spectral gap Δ > 0, then |C(A, B)| decays exponentially in the
+separation distance with rate Δ (the exponential clustering theorem).
+
+In lattice gauge theory, C(A, B) for Wilson loop operators gives the
+interquark potential: exponential decay implies confinement (area law).
+In condensed matter, C(A, B) for local density operators characterizes
+the correlation length: exponential decay signals a gapped (insulating)
+phase.
+
+Note: A and B are bounded operators here. For unbounded observables
+(typical in QFT), one would need to restrict to domain vectors.
+
+Reference: Nachtergaele & Sims, *Lieb-Robinson Bounds and the Exponential
+Clustering Theorem*, Comm. Math. Phys. 265 (2006), 119--130. -/
 def connectedCorrelation {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
     (A B : H →L[ℂ] H) (Omega : H) : ℂ :=
   @inner ℂ H _ Omega (B.comp A Omega) -
   @inner ℂ H _ Omega (A Omega) * @inner ℂ H _ Omega (B Omega)
 
-/-- Two observables are "separated by distance d" on a lattice.
-This is a placeholder for the proper notion of spatial separation
-in a lattice system -- A acts on sites near x, B acts on sites
-near y, and dist(x, y) >= d. -/
+/-- Spatial separation of two observables by distance d on a lattice.
+
+This typeclass asserts that bounded operators A and B act on spatially
+separated regions: A is supported near some site x, B near some site y,
+with dist(x, y) ≥ d > 0. This is currently a placeholder capturing only
+the positivity of d; a complete formulation would include:
+- A lattice structure Λ with a metric
+- Support sets supp(A), supp(B) ⊆ Λ
+- The condition dist(supp(A), supp(B)) ≥ d
+
+The spatial separation is essential for the clustering theorems: the
+exponential decay rate of correlations is controlled by the product of
+the spectral gap and the separation distance.
+
+In lattice gauge theory, the relevant observables are Wilson loops
+supported on disjoint spatial regions. In condensed matter, they are
+local density operators at separated lattice sites.
+
+Reference: Hastings & Koma, *Spectral Gap and Exponential Decay of
+Correlations*, Comm. Math. Phys. 265 (2006), 781--804. -/
 class SpatialSeparation {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
     (_A _B : H →L[ℂ] H) (_d : ℝ) : Prop where
-  /-- The distance between the supports of A and B is at least d -/
+  /-- The distance between the supports of A and B is at least d. -/
   separated : 0 < _d
 
 /-- **Spectral gap implies exponential decay of correlations.**

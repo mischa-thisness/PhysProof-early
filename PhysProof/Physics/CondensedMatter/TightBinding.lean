@@ -118,12 +118,23 @@ def sshModel (N : ℕ) (t1 t2 : ℝ) : TightBindingHamiltonian (2 * N) where
     simp only [h1, h2]
     split_ifs <;> simp [Complex.conj_ofReal, map_zero]
 
-/-- The tight-binding Hamiltonian as a Hermitian matrix on C^N. -/
+/-- The tight-binding Hamiltonian as an explicit Hermitian matrix on ℂ^N.
+
+The matrix elements are H_{ij} = hopping(i, j) + delta_{ij} onsite(i),
+combining the hopping integrals (off-diagonal) with the on-site energies
+(diagonal). The Hermiticity condition hopping(i, j) = conj(hopping(j, i))
+ensures the matrix is self-adjoint, as required for a physical observable.
+
+Reference: Ashcroft & Mermin, Solid State Physics, Ch. 10. -/
 def TightBindingHamiltonian.toMatrix {N : ℕ}
     (H : TightBindingHamiltonian N) : Matrix (Fin N) (Fin N) ℂ :=
   Matrix.of (fun i j => H.hopping i j + if i = j then (H.onsite i : ℂ) else 0)
 
-/-- The matrix of a tight-binding Hamiltonian is Hermitian. -/
+/-- The matrix of a tight-binding Hamiltonian is Hermitian (H = H^dagger).
+
+This follows directly from the Hermiticity condition in the
+`TightBindingHamiltonian` structure: hopping(i, j) = conj(hopping(j, i))
+ensures H_{ij} = conj(H_{ji}), and the on-site energies are real. -/
 theorem TightBindingHamiltonian.matrix_isHermitian {N : ℕ}
     (H : TightBindingHamiltonian N) :
     H.toMatrix.IsHermitian := by
@@ -205,7 +216,9 @@ theorem TightBindingHamiltonian.isSelfAdjoint {N : ℕ}
     change @inner ℂ _ _ (↑x) (H.toCLM v) = @inner ℂ _ _ (H.toCLM ↑x) v
     exact (hsym ↑x v).symm
 
-/-- For ofContinuousLinearMap, shiftByScalar acts as (f - z • id) on the underlying space. -/
+/-- For `ofContinuousLinearMap`, `shiftByScalar z` acts as (f - z * id) on the
+underlying space. This is the key computation linking the unbounded operator
+spectrum to eigenvalues of the original bounded operator. -/
 private lemma ofCLM_shift_apply {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [CompleteSpace E] (f : E →L[ℂ] E) (z : ℂ) (v : E) :
     (UnboundedOperator.ofContinuousLinearMap f).shiftByScalar z

@@ -74,9 +74,21 @@ namespace PhysProof
 
 /-! ### Regions of Minkowski space -/
 
-/-- A double cone (or diamond region) in Minkowski space.
+/-- A double cone (diamond region) in Minkowski space: the intersection of the
+causal future of x with the causal past of y.
 
-    O(x, y) = {z : x ≪ z ≪ y} where ≪ is the causal order. -/
+O(x, y) = {z in M : x ≪ z ≪ y}
+
+where ≪ denotes the causal ordering. Concretely, z is in the double cone if
+the Lorentz interval from x to z is timelike or null with z in the future
+of x, and similarly z is in the past of y. Double cones form a base for the
+topology of causally convex open sets in Minkowski space.
+
+In algebraic QFT, double cones are the standard indexing regions for local
+algebras of observables. Any bounded causally convex open region can be
+expressed as a union of double cones.
+
+Reference: Haag, Local Quantum Physics, Ch. III.1. -/
 noncomputable def DoubleCone (x y : MinkowskiSpace) : Set MinkowskiSpace :=
   -- z is in the causal future of x and causal past of y:
   -- (z - x) is future-pointing causal: z₀ ≥ x₀ and η(z-x, z-x) ≤ 0
@@ -84,15 +96,36 @@ noncomputable def DoubleCone (x y : MinkowskiSpace) : Set MinkowskiSpace :=
   { z | x 0 ≤ z 0 ∧ lorentzInner (z - x) (z - x) ≤ 0 ∧
         z 0 ≤ y 0 ∧ lorentzInner (y - z) (y - z) ≤ 0 }
 
-/-- Causal complement of a region: O' = {x | x spacelike from all y ∈ O}. -/
+/-- The causal complement of a spacetime region O.
+
+O' = {x in M : x is spacelike separated from every y in O}
+
+A point x is in the causal complement if the Lorentz interval (x - y)^2 > 0
+(spacelike) for every y in O. The causal complement plays a central role in
+the Haag-Kastler locality axiom: observables localized in O must commute with
+observables localized in O'. This encodes Einstein causality -- measurements
+in spacelike-separated regions cannot influence each other.
+
+Reference: Haag, Local Quantum Physics, Ch. III.1. -/
 noncomputable def causalComplement (O : Set MinkowskiSpace) : Set MinkowskiSpace :=
   -- x is spacelike-separated from every point in O: η(x-y, x-y) > 0
   { x | ∀ y ∈ O, lorentzInner (x - y) (x - y) > 0 }
 
 /-! ### Net of algebras -/
 
-/-- A local algebra net: a functor from open subsets of Minkowski space
-    to C*-algebras (with injective *-homomorphisms on inclusions). -/
+/-- A local algebra net: a covariant functor from open subsets of Minkowski
+space to C*-algebras, with injective star-homomorphisms on inclusions.
+
+The net O |-> A(O) assigns to each open region O of Minkowski space a
+C*-algebra A(O) of "observables measurable within O". The inclusion maps
+express that an observable measurable in a smaller region is also measurable
+in any larger region containing it (isotony). The inductive limit of all
+local algebras is the quasilocal algebra A, which carries the global
+structure of the theory.
+
+This is the fundamental data of algebraic quantum field theory (AQFT).
+
+Reference: Haag, Local Quantum Physics, Ch. III.1. -/
 structure LocalAlgebraNet where
   /-- The C*-algebra associated to each open region. -/
   algebra : Set MinkowskiSpace → Type*
@@ -106,7 +139,27 @@ structure LocalAlgebraNet where
 
 /-! ### Haag-Kastler theory -/
 
-/-- A theory satisfying the Haag-Kastler axioms. -/
+/-- A quantum field theory satisfying the Haag-Kastler axioms (AQFT).
+
+The Haag-Kastler axioms package five requirements on a local algebra net:
+- HK1 (Isotony): Encoded in `net.inclusion` -- region inclusions induce
+  algebra embeddings.
+- HK2 (Locality/Einstein causality): Observables in spacelike-separated
+  regions commute.
+- HK3 (Poincare covariance): The Poincare group acts by automorphisms on
+  the net, compatible with its geometric action on spacetime.
+- HK4 (Vacuum): A distinguished Poincare-invariant state omega on the
+  quasilocal algebra.
+- HK5 (Spectrum condition): In the GNS representation of omega, the
+  energy-momentum spectrum lies in the closed forward light cone.
+
+This framework, introduced by Haag and Kastler (1964), provides an
+alternative to the Wightman axioms that emphasizes observables over fields.
+It naturally handles gauge invariance (only gauge-invariant observables
+appear) and superselection sectors (via inequivalent representations of
+the net, studied by Doplicher-Haag-Roberts).
+
+Reference: Haag, Local Quantum Physics, Ch. III. -/
 structure HKTheory where
   /-- The local algebra net. -/
   net : LocalAlgebraNet
@@ -163,8 +216,16 @@ noncomputable def GNS_Hilbert (𝒜 : Type*) [CStarAlgebra 𝒜]
 
 /-! ### Mass gap in algebraic QFT -/
 
-/-- A Haag-Kastler theory has a mass gap if the Hamiltonian in the
-    GNS representation has a spectral gap above zero. -/
+/-- A Haag-Kastler theory has a mass gap Delta > 0 if the Hamiltonian in the
+GNS representation (obtained from the vacuum state omega) has spectrum
+sigma(H) = {0} union [Delta, infinity).
+
+Equivalently, in the AQFT framework, the mass gap can be characterized by
+exponential decay of truncated vacuum correlation functions: for local
+observables A, B in spacelike-separated regions at distance d,
+|<omega, A B omega> - <omega, A omega><omega, B omega>| <= C exp(-Delta d).
+
+Reference: Haag, Local Quantum Physics, Ch. V. -/
 noncomputable def HKTheory.hasMassGap (_hk : HKTheory) (_Δ : ℝ) : Prop :=
   sorry
   -- SORRY STATUS: Spectral gap of the GNS Hamiltonian
@@ -175,7 +236,19 @@ noncomputable def HKTheory.hasMassGap (_hk : HKTheory) (_Δ : ℝ) : Prop :=
 /-! ### Equivalence of Haag-Kastler and Wightman frameworks -/
 
 /-- Under suitable regularity conditions, every Wightman theory gives rise
-    to a net of local algebras satisfying the Haag-Kastler axioms. -/
+to a net of local algebras satisfying the Haag-Kastler axioms.
+
+The construction proceeds by defining A(O) as the C*-algebra generated by
+bounded functions of smeared field operators {phi(f) : supp f is in O}.
+The Wightman axioms (locality, covariance, spectrum condition) transfer
+directly to the Haag-Kastler axioms on the resulting net.
+
+The converse (Haag-Kastler to Wightman) requires additional regularity
+conditions and is more delicate: one must extract point-like fields from
+the algebraic data using the Fredenhagen-Hertel construction.
+
+Reference: Haag, Local Quantum Physics, Ch. III.4;
+Borchers, On the structure of the algebra of field operators (1962). -/
 theorem wightman_to_haagKastler {FI : Type*}
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (_qft : WightmanTheory FI H) :

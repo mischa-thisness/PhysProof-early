@@ -87,14 +87,31 @@ noncomputable def electromagneticTensor (A : ElectromagneticPotential) :
     fderiv ℝ (fun y => A.toFun y ν) x (Pi.single μ 1) -
     fderiv ℝ (fun y => A.toFun y μ) x (Pi.single ν 1)
 
-/-- The U(1) Lie bracket: commutator on ℝ, which is always zero. -/
+/-- The U(1) Lie bracket: the commutator on the abelian Lie algebra ℝ.
+
+Since the Lie algebra of U(1) is ℝ (one-dimensional and abelian), the
+Lie bracket [a, b] = 0 for all a, b. This is the reason Maxwell's
+equations are linear: the self-interaction term [A_mu, A_nu] in the
+Yang-Mills field strength vanishes identically for U(1).
+
+Reference: Bleecker, Gauge Theory and Variational Principles, Ch. 2. -/
 noncomputable def u1Bracket : ℝ → ℝ → ℝ := fun a b => ⁅a, b⁆
 
+/-- The U(1) Lie bracket vanishes: [a, b] = 0 for all a, b in the
+abelian Lie algebra ℝ. This is the algebraic reason why electromagnetism
+is a linear theory. -/
 theorem u1Bracket_eq_zero (a b : ℝ) : u1Bracket a b = 0 := by
   simp [u1Bracket, Bracket.bracket]
   ring
 
-/-- The electromagnetic tensor is the U(1) Yang-Mills field strength. -/
+/-- The electromagnetic field tensor equals the U(1) Yang-Mills field strength.
+
+Since the U(1) bracket vanishes, the Yang-Mills curvature F = dA + [A, A]
+reduces to F = dA, which is exactly the electromagnetic tensor. This
+theorem establishes that Maxwell's electromagnetism is literally U(1)
+Yang-Mills theory at the level of field strengths.
+
+Reference: Baez & Muniain, Gauge Fields, Knots and Gravity, Ch. I.5. -/
 theorem electromagneticTensor_eq_fieldStrength (A : ElectromagneticPotential) :
     electromagneticTensor A = fieldStrength u1Bracket A := by
   ext x mu nu
@@ -125,11 +142,27 @@ theorem maxwellAction_eq_yangMills (_A : ElectromagneticPotential) :
 
 /-! ### Maxwell's equations -/
 
-/-- The 4-current J_μ. -/
+/-- The electromagnetic 4-current density J^mu = (rho, J) on Minkowski space.
+
+The 4-current combines the charge density rho = J^0 with the 3-current
+density J = (J^1, J^2, J^3). Conservation of electric charge is expressed
+as the continuity equation d_mu J^mu = 0. The inhomogeneous Maxwell
+equations couple the field strength to the current: d_mu F^{mu nu} = J^nu.
+
+Reference: Jackson, Classical Electrodynamics, Ch. 11. -/
 noncomputable def FourCurrent :=
   (Fin 4 → ℝ) → (Fin 4 → ℝ)
 
-/-- The inhomogeneous Maxwell equations ∂^μ F_μν = J_ν. -/
+/-- A gauge potential A solves Maxwell's equations with source J if the
+covariant divergence of the field strength equals the current:
+d^mu F_{mu nu} = J_nu for all spacetime points x and Lorentz indices nu.
+
+This is the Lorentz-covariant form of Maxwell's equations, combining
+Gauss's law (nu = 0) and the Ampere-Maxwell law (nu = 1,2,3) into
+a single equation. The sum over mu raises the first index using the
+Minkowski metric.
+
+Reference: Jackson, Classical Electrodynamics, Ch. 6. -/
 noncomputable def isMaxwellSolution (A : ElectromagneticPotential)
     (J : FourCurrent) : Prop :=
   ∀ x : Fin 4 → ℝ, ∀ ν : Fin 4,

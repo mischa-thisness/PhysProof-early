@@ -107,8 +107,28 @@ theorem hodgeStar_squared_2forms_4d (V : Type*) [NormedAddCommGroup V]
   -- STRATEGY: Special case of hodgeStar_hodgeStar with k=2, n=4: (-1)^{2*2} = (-1)^4 = 1
   -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 1 (https://doi.org/10.1093/oso/9780198535539.001.0001)
 
-/-- The codifferential δ = (-1)^{nk+n+1} ⋆ d ⋆ is the formal adjoint
-    of the exterior derivative with respect to the L² inner product. -/
+/-- The codifferential δ = (−1)^{nk+n+1} ⋆ d ⋆, the formal adjoint of the
+exterior derivative d with respect to the L² inner product on differential forms.
+
+For a k-form ω on an oriented Riemannian n-manifold, the codifferential is:
+  δω = (−1)^{nk+n+1} ⋆ d ⋆ ω
+
+The sign convention ensures that δ is the formal L² adjoint of d:
+  ∫_M ⟨dα, β⟩ dvol = ∫_M ⟨α, δβ⟩ dvol
+
+for compactly supported forms α, β. Key properties:
+- δ² = 0 (since d² = 0)
+- The Hodge-de Rham Laplacian is Δ = dδ + δd
+- Harmonic forms satisfy dω = 0 and δω = 0 simultaneously
+- On 0-forms (functions), δ is (minus) the divergence
+
+In Yang-Mills theory, the codifferential appears in the Yang-Mills equation:
+the dynamical equation D_A ⋆F_A = 0 can be rewritten as δ_A F_A = J
+(with source J = 0 for pure gauge theory), where δ_A is the gauge-covariant
+codifferential.
+
+Reference: Warner, Foundations of Differentiable Manifolds and Lie Groups, Ch. 6;
+Nakahara, Geometry, Topology and Physics, Section 7.9. -/
 def codifferential (n : ℕ) (V : Type*) [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     (hdim : Module.finrank ℝ V = n)

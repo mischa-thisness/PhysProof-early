@@ -78,8 +78,21 @@ noncomputable section
 
 namespace PhysProof
 
-/-- A Bloch wave in d dimensions: ψ_k(r) = e^{ik·r} u_k(r)
-where u_k has the lattice periodicity. -/
+/-- A Bloch wave in d dimensions: psi_k(r) = e^{i k . r} u_k(r)
+where u_k has the lattice periodicity.
+
+Bloch's theorem (1928) states that the eigenstates of a Hamiltonian with
+a periodic potential can always be written in this form. The crystal
+momentum k lives in the Brillouin zone and labels the irreducible
+representations of the translation group of the lattice. For each k,
+there is a discrete tower of energy levels E_n(k) indexed by the band
+index n, forming the band structure.
+
+The Bloch wave decomposition is the Fourier transform adapted to periodic
+potentials, generalizing the plane-wave basis of free space.
+
+Reference: Ashcroft & Mermin, Solid State Physics, Ch. 8;
+Bloch, Z. Physik 52 (1928). -/
 structure BlochWave (d : ℕ) (L : BravaisLattice d) where
   /-- Crystal momentum k in the Brillouin zone -/
   crystalMomentum : EuclideanSpace ℝ (Fin d)
@@ -102,15 +115,40 @@ structure BandStructure (d : ℕ) (L : BravaisLattice d) where
   ordered : ∀ (n : ℕ) (k : EuclideanSpace ℝ (Fin d)),
     energy n k ≤ energy (n + 1) k
 
-/-- A direct band gap at crystal momentum k between bands n and n+1. -/
+/-- A direct band gap of size at least Delta at crystal momentum k between
+bands n and n+1.
+
+A direct band gap means that at a specific k-point, the energy difference
+between the bottom of band n+1 and the top of band n is at least Delta > 0.
+Direct band gaps are important for optical transitions: a photon can excite
+an electron from the valence band to the conduction band without changing
+the crystal momentum (vertical transition in the E-k diagram).
+
+Materials with direct band gaps (e.g., GaAs) are used in LEDs and laser
+diodes. Materials with indirect band gaps (e.g., Si) require phonon
+assistance for optical transitions and are less efficient light emitters.
+
+Reference: Ashcroft & Mermin, Solid State Physics, Ch. 12. -/
 def hasDirectBandGap {d : ℕ} {L : BravaisLattice d}
     (bs : BandStructure d L) (n : ℕ)
     (k : EuclideanSpace ℝ (Fin d)) (Δ : ℝ) : Prop :=
   0 < Δ ∧ bs.energy (n + 1) k - bs.energy n k ≥ Δ
 
-/-- An indirect band gap between bands n and n+1: the minimum over
-all k-points of the gap between the top of band n and the bottom
-of band n+1. -/
+/-- An indirect (global) band gap of size at least Delta between bands n
+and n+1.
+
+The indirect band gap requires E_{n+1}(k1) - E_n(k2) >= Delta for ALL
+crystal momenta k1, k2 in the Brillouin zone. This is stronger than a
+direct gap: the minimum of band n+1 over all k must be at least Delta
+above the maximum of band n over all k. The minimum and maximum may occur
+at different k-points (hence "indirect").
+
+An indirect band gap Delta > 0 means the material is an insulator or
+semiconductor: there are no electronic states in the energy interval
+between the top of the valence band and the bottom of the conduction band.
+This is the condensed-matter analogue of the mass gap in QFT.
+
+Reference: Ashcroft & Mermin, Solid State Physics, Ch. 12. -/
 def hasIndirectBandGap {d : ℕ} {L : BravaisLattice d}
     (bs : BandStructure d L) (n : ℕ) (Δ : ℝ) : Prop :=
   0 < Δ ∧ ∀ (k₁ k₂ : EuclideanSpace ℝ (Fin d)),

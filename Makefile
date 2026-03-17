@@ -11,8 +11,9 @@
 #   make end           Wrap up session (scan + commit + summary)
 #   make sorry-list    List all sorry's with status
 #   make sorry-ready   List ready-to-attempt sorry's
+#   make latex         Generate publishable LaTeX blueprints
 
-.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready deploy sync-srht blueprints clean
+.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready deploy sync-srht blueprints latex vacuous clean
 
 help:
 	@echo "PhysProof Commands"
@@ -27,6 +28,9 @@ help:
 	@echo "  make end           Wrap up session"
 	@echo "  make sorry-list    List all sorry entries"
 	@echo "  make sorry-ready   List ready sorry entries"
+	@echo "  make blueprints    Generate static HTML blueprints"
+	@echo "  make latex         Generate publishable LaTeX blueprints"
+	@echo "  make vacuous       Detect vacuous theorem statements"
 	@echo "  make deploy        Deploy dashboard to physproof.thisness.us"
 	@echo "  make sync-srht     Sync Lean+journals to SourceHut"
 	@echo "  make clean         Clean build artifacts"
@@ -94,6 +98,17 @@ blueprints:
 	@echo "Generating static HTML blueprints..."
 	@python3 scripts/generate-blueprints.py --static docs/blueprints
 	@echo "Done. Open docs/blueprints/index.html to browse."
+
+latex:
+	@echo "Generating LaTeX blueprints..."
+	@python3 scripts/generate-blueprints.py --latex docs/latex
+	@echo "Done. Compile with: cd docs/latex && pdflatex physproof-blueprint.tex"
+
+vacuous:
+	@python3 scripts/detect-vacuous.py || true
+
+vacuous-update:
+	@python3 scripts/detect-vacuous.py --update-db || true
 
 clean:
 	@lake clean 2>/dev/null || true

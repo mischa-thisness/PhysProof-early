@@ -58,7 +58,22 @@ variable (d : ℕ) (G : Type*) [Group G] [TopologicalSpace G] [CompactSpace G]
   [IsTopologicalGroup G] [MeasurableSpace G]
 
 /-- The Hilbert space of states on a spatial lattice slice.
-    This is L²(G^{spatial links}, Haar measure). -/
+
+This is L^2(G^{links}, mu_Haar) where the product runs over all spatial
+links on a single time slice of the lattice, and mu_Haar is the product
+Haar measure on the compact group G. Each state Psi : G^{links} -> ℂ
+represents a quantum state of the gauge field on the spatial lattice.
+
+The transfer matrix T acts on this Hilbert space, propagating states
+forward by one lattice time step. Its eigenvalues lambda_n = exp(-E_n a)
+encode the energy spectrum, where a is the lattice spacing.
+
+For SU(N) gauge theory on a (d-1)-dimensional spatial lattice of side L,
+the Hilbert space is L^2(SU(N)^{(d-1) L^{d-1}}, mu_Haar), which is
+infinite-dimensional even on a finite lattice.
+
+Reference: Kogut, Rev. Mod. Phys. 51 (1979), Section IV.A;
+Creutz, Quarks, Gluons and Lattices, Ch. 8. -/
 def SpatialLatticeHilbert (d L : ℕ) (G : Type*) [Group G]
     [TopologicalSpace G] [CompactSpace G] [MeasurableSpace G] : Type := by
   sorry
@@ -86,8 +101,17 @@ noncomputable def transferMatrix (d L : ℕ) (β : ℝ) :
   --   where V comes from spatial plaquettes and K from temporal ones
   -- REFERENCE: Creutz, Quarks, Gluons and Lattices, Ch. 8
 
-/-- The transfer matrix is a positive operator: ⟨ψ, Tψ⟩ ≥ 0.
-    This follows from the decomposition T = A†A. -/
+/-- The transfer matrix is a positive operator: <psi, T psi> >= 0.
+
+Positivity follows from the Osterwalder-Schrader factorization T = A^dagger A,
+where A = exp(-a V/2) exp(-a K/2). Since <psi, T psi> = ||A psi||^2 >= 0,
+the transfer matrix is positive semi-definite. This positivity is essential
+for the OS reconstruction: it ensures the reconstructed Hilbert space has a
+positive-definite inner product and the Hamiltonian H = -log(T)/a is
+well-defined with non-negative spectrum.
+
+Reference: Kogut, Rev. Mod. Phys. 51 (1979), Section IV.B;
+Osterwalder & Seiler, Ann. Physics 110 (1978). -/
 theorem transferMatrix_positive (d L : ℕ) (β : ℝ) (hβ : 0 < β) :
     True := by
   sorry
@@ -97,8 +121,19 @@ theorem transferMatrix_positive (d L : ℕ) (β : ℝ) (hβ : 0 < β) :
   --   so <psi, T psi> = ||A psi||^2 >= 0
   -- REFERENCE: Kogut, Rev. Mod. Phys. 51, Section IV.B
 
-/-- The partition function as trace of T^n:
-    Z = Tr(T^{N_t}) = Σ_n λ_n^{N_t}. -/
+/-- The partition function as the trace of T^{N_t}.
+
+Z = Tr(T^{N_t}) = sum_n lambda_n^{N_t}
+
+where lambda_n are the eigenvalues of the transfer matrix T and N_t is the
+number of time slices. This formula connects the Euclidean partition function
+(a functional integral over gauge configurations on the full lattice) to the
+Hamiltonian formulation (the spectrum of the transfer matrix). The dominant
+contribution comes from the largest eigenvalue lambda_0 = exp(-E_0 a), and
+the mass gap controls the rate at which corrections from excited states
+decay: lambda_1/lambda_0 = exp(-Delta a).
+
+Reference: Creutz, Quarks, Gluons and Lattices, Ch. 8. -/
 def partitionFunction (d L Nt : ℕ) (β : ℝ) : ℝ := by
   sorry
   -- SORRY STATUS: Partition function from transfer matrix

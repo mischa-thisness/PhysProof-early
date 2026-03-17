@@ -75,33 +75,74 @@ open MeasureTheory Set Function
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- An orthogonal projection on a Hilbert space, represented as a
-bounded linear operator P with P² = P and P* = P. -/
+/-- An orthogonal projection on a Hilbert space H.
+
+An orthogonal projection P : H → H is a bounded linear operator satisfying:
+- Idempotence: P² = P (applying P twice gives the same result as once)
+- Self-adjointness: ⟨Px, y⟩ = ⟨x, Py⟩ (P is its own adjoint)
+
+Together these imply that P is the orthogonal projection onto the closed
+subspace ran(P), and that H = ran(P) ⊕ ker(P) is an orthogonal
+decomposition.
+
+In quantum mechanics, orthogonal projections represent yes/no measurements
+(propositions). The projection E(S) from a spectral measure represents the
+proposition "the measurement outcome lies in the Borel set S". The
+probability of this outcome in state ψ is ⟨ψ, E(S)ψ⟩.
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
+Sec. II.3. -/
 structure OrthogonalProjection (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] where
-  /-- The projection as a continuous linear map -/
+  /-- The projection as a continuous linear map P : H → H. -/
   toClm : H →L[ℂ] H
-  /-- Idempotence: P² = P -/
+  /-- Idempotence: P² = P. Applying the projection twice is the same as
+  applying it once, since vectors in the range are already projected. -/
   idempotent : toClm.comp toClm = toClm
-  /-- Self-adjointness: ⟨Px, y⟩ = ⟨x, Py⟩ -/
+  /-- Self-adjointness: ⟨Px, y⟩ = ⟨x, Py⟩ for all x, y ∈ H. This
+  ensures the projection is orthogonal (not oblique): the range and
+  kernel are orthogonal complements. -/
   self_adjoint : ∀ (x y : H), @inner ℂ H _ (toClm x) y = @inner ℂ H _ x (toClm y)
 
 namespace OrthogonalProjection
 
-/-- The zero projection (projects onto {0}). -/
+/-- The zero projection (projects onto the trivial subspace {0}).
+
+This is the orthogonal projection with zero range: P = 0. In the context
+of spectral measures, E(∅) = 0 is the zero projection, representing the
+impossible measurement outcome (no state has energy in the empty set).
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I, Sec. II.3. -/
 def zero : OrthogonalProjection H where
   toClm := 0
   idempotent := by simp [ContinuousLinearMap.comp_zero]
   self_adjoint := by simp [inner_zero_left, inner_zero_right]
 
-/-- The identity projection (projects onto H). -/
+/-- The identity projection (projects onto all of H).
+
+This is the orthogonal projection with full range: P = I. In the context
+of spectral measures, E(ℝ) = I is the identity projection, representing
+the certain measurement outcome (every state has energy somewhere in ℝ).
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I, Sec. II.3. -/
 def id : OrthogonalProjection H where
   toClm := ContinuousLinearMap.id ℂ H
   idempotent := by ext x; simp
   self_adjoint := by intro x y; simp
 
-/-- Ordering on projections: E ≤ F iff range(E) ⊆ range(F),
-equivalently iff E F = E. -/
+/-- Partial order on orthogonal projections: E ≤ F iff ran(E) ⊆ ran(F).
+
+Equivalently, E ≤ F iff EF = E (F "contains" E in the sense that
+projecting onto ran(F) first and then onto ran(E) gives the same result
+as projecting onto ran(E) alone). This is also equivalent to
+⟨x, Ex⟩ ≤ ⟨x, Fx⟩ for all x ∈ H.
+
+This ordering is central to quantum logic: E ≤ F means that the
+proposition represented by E implies the proposition represented by F.
+For spectral measures, E(S) ≤ E(T) whenever S ⊆ T (monotonicity).
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
+Sec. II.3. -/
 def le (E F : OrthogonalProjection H) : Prop :=
   E.toClm.comp F.toClm = E.toClm
 
@@ -119,16 +160,28 @@ Property 3 follows from 1-2 for genuine PVMs, but we include it
 for convenience. -/
 structure ProjectionValuedMeasure (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] where
-  /-- The map from Borel sets to orthogonal projections -/
+  /-- The projection assignment E : Borel(ℝ) → OrthProj(H), mapping each
+  Borel subset S ⊆ ℝ to the orthogonal projection onto the spectral
+  subspace for S. In quantum mechanics, E(S)ψ is the component of ψ
+  with measurement outcomes in S. -/
   proj : Set ℝ → OrthogonalProjection H
-  /-- Empty set maps to zero projection -/
+  /-- Empty set maps to zero projection: E(∅) = 0. No state has energy
+  in the empty set. -/
   proj_empty : proj ∅ = OrthogonalProjection.zero
-  /-- The whole line maps to the identity projection -/
+  /-- Full line maps to identity: E(ℝ) = I. Every state has energy
+  somewhere in ℝ (normalization/completeness). -/
   proj_univ : proj univ = OrthogonalProjection.id
-  /-- Multiplicativity: E(S ∩ T) = E(S) ∘ E(T) -/
+  /-- Multiplicativity: E(S ∩ T) = E(S) E(T). Projections for overlapping
+  sets compose by intersection. This encodes the Boolean algebra structure
+  of quantum propositions and ensures that the scalar measures
+  μ_{x,y}(S) = ⟨x, E(S)y⟩ are genuine complex measures. -/
   proj_inter : ∀ (S T : Set ℝ), (proj (S ∩ T)).toClm =
     (proj S).toClm.comp (proj T).toClm
-  /-- σ-additivity in the strong operator topology -/
+  /-- Sigma-additivity in the strong operator topology: for pairwise
+  disjoint Borel sets {Sᵢ}, E(⋃ᵢ Sᵢ)x = Σᵢ E(Sᵢ)x for all x ∈ H.
+  The convergence is in the norm topology of H (strong operator
+  topology on projections), not in operator norm. This is the
+  measure-theoretic axiom that makes E a genuine spectral measure. -/
   proj_iUnion_disjoint : ∀ (f : ℕ → Set ℝ), Pairwise (Disjoint on f) →
     ∀ (x : H), Filter.Tendsto
       (fun n => Finset.sum (Finset.range n) (fun i => (proj (f i)).toClm x))
@@ -138,9 +191,20 @@ namespace ProjectionValuedMeasure
 
 variable (E : ProjectionValuedMeasure H)
 
-/-- The scalar-valued measure μ_{x,y}(S) = ⟨x, E(S) y⟩ associated to
-vectors x, y ∈ H. When x = y, this is a positive measure giving the
-probability distribution of measurement outcomes. -/
+/-- The scalar-valued spectral measure μ_{x,y}(S) = ⟨x, E(S)y⟩.
+
+For each pair of vectors x, y ∈ H, this defines a complex-valued set
+function on Borel subsets of ℝ. When x = y, it is a positive finite
+measure: μ_{x,x}(S) = ⟨x, E(S)x⟩ = ‖E(S)x‖² ≥ 0, with total mass
+μ_{x,x}(ℝ) = ‖x‖².
+
+The scalar measures encode all information about the PVM: the spectral
+theorem states T = ∫ λ dE(λ), which means ⟨x, Ty⟩ = ∫ λ dμ_{x,y}(λ).
+In quantum mechanics, μ_{ψ,ψ}(S) is the probability that measuring
+the observable T in state ψ yields a result in S (Born's rule).
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
+Thm VII.2. -/
 def scalarMeasure (E : ProjectionValuedMeasure H) (x y : H) : Set ℝ → ℂ :=
   fun S => @inner ℂ H _ x ((E.proj S).toClm y)
 
@@ -172,12 +236,54 @@ noncomputable def integralUnbounded (E : ProjectionValuedMeasure H)
 end ProjectionValuedMeasure
 
 /-- The spectral measure associated to a self-adjoint operator T.
-    This bundles a PVM with the property that it represents T. -/
+
+By the spectral theorem, every self-adjoint operator T (bounded or
+unbounded) has a unique projection-valued measure E on ℝ such that
+⟨Tx, y⟩ = ∫ λ d⟨x, E(λ)y⟩ for all x ∈ D(T) and y ∈ H. This structure
+bundles the PVM with the operator it represents.
+
+The spectral measure decomposes H into spectral subspaces: E(S) projects
+onto the subspace of vectors whose "spectral content" lies in S ⊆ ℝ.
+The spectrum σ(T) is the support of E: the smallest closed set S with
+E(S) = I.
+
+For the Hamiltonian of a QFT:
+- E({0}) projects onto the vacuum subspace
+- E((0, Δ)) = 0 means there is a mass gap of size Δ
+- E([Δ, ∞)) projects onto excited states with energy ≥ Δ
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
+Thm VIII.6 (unbounded spectral theorem);
+Schmudgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Thm 5.8. -/
 structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where
+  /-- The underlying projection-valued measure on ℝ. -/
   pvm : ProjectionValuedMeasure H
 
-/-- A Hamiltonian has a mass gap Δ > 0 if its spectral measure is zero
-    between 0 and Δ. -/
+/-- A self-adjoint Hamiltonian has a mass gap Δ > 0.
+
+This is the central definition for the Clay Millennium Yang-Mills problem.
+`HasMassGap T hsa E Δ` asserts three conditions:
+1. Δ > 0 (the gap is strictly positive)
+2. E((0, Δ)) = 0 (no spectrum between the vacuum energy 0 and the gap Δ)
+3. E([Δ, ∞)) ≠ 0 (there exist excited states at or above energy Δ)
+
+Together, these say the spectrum of T is {0} ∪ [Δ, ∞): the vacuum is an
+isolated eigenvalue at 0, and the first excited state has energy at least Δ.
+The gap Δ is the mass of the lightest particle in the theory (in natural
+units where ℏ = c = 1).
+
+In the Yang-Mills Millennium Problem, one must prove that for any compact
+simple gauge group G, the quantum Yang-Mills Hamiltonian on ℝ⁴ has a mass
+gap Δ > 0. This would explain why the strong nuclear force is short-range
+(glueballs are massive) despite the gauge bosons being classically massless.
+
+Physical examples:
+- Free scalar field of mass m: Δ = m (spectrum is {0} ∪ [m, ∞))
+- Free photon (QED): Δ = 0 (massless, no gap)
+- QCD (conjectured): Δ > 0 (glueball mass ≈ 1.5 GeV)
+
+Reference: Jaffe & Witten, *Quantum Yang-Mills Theory* (Clay Mathematics
+Institute Millennium Problem statement), Sec. 2. -/
 def HasMassGap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (Δ : ℝ) : Prop :=
   0 < Δ ∧

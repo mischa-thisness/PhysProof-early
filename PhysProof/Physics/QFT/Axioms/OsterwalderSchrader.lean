@@ -87,24 +87,66 @@ namespace PhysProof
 
 /-! ### Euclidean spacetime -/
 
-/-- Euclidean spacetime ℝ⁴ with the standard (+,+,+,+) metric.
+/-- Euclidean 4-dimensional spacetime ℝ^4 with the standard positive-definite
+metric (+,+,+,+).
 
-    The Euclidean time coordinate is τ = it (imaginary time). -/
+Obtained from Minkowski space by Wick rotation: the Minkowski time coordinate
+x^0 is replaced by imaginary time tau = i x^0. Under this substitution the
+Minkowski metric diag(-1,+1,+1,+1) becomes the Euclidean metric
+diag(+1,+1,+1,+1). The oscillatory Minkowski propagators e^{-iHt} become
+exponentially decaying Euclidean propagators e^{-H tau}, which are far
+better behaved analytically.
+
+Reference: Glimm & Jaffe, Quantum Physics, Ch. 6. -/
 abbrev EuclideanSpace4 := EuclideanSpace ℝ (Fin 4)
 
-/-- Time reflection θ : ℝ⁴ → ℝ⁴, θ(τ, x⃗) = (−τ, x⃗). -/
+/-- Euclidean time reflection theta : ℝ^4 -> ℝ^4, defined by
+theta(tau, x1, x2, x3) = (-tau, x1, x2, x3).
+
+Time reflection is the key involution in the Osterwalder-Schrader framework.
+It negates the Euclidean time coordinate (index 0) while leaving the spatial
+coordinates unchanged. The reflection positivity axiom (OS2) states that the
+sesquilinear form <F, G>_RP = integral (theta^* F) G d mu is positive
+semi-definite for observables F, G supported in the positive-time half-space
+{tau > 0}. This positivity is what allows reconstruction of a Hilbert space
+with a positive-definite inner product.
+
+Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Def. 2.1. -/
 noncomputable def timeReflection : EuclideanSpace4 → EuclideanSpace4 :=
   fun x =>
     let e := WithLp.equiv 2 (∀ _ : Fin 4, ℝ)
     e.symm (Function.update (e x) 0 (-(e x 0)))
 
-/-- The positive half-space {(τ, x⃗) : τ > 0}. -/
+/-- The positive-time half-space {(tau, x) in ℝ^4 : tau > 0}.
+
+In the Osterwalder-Schrader framework, observables supported in this
+half-space play the role of "future-directed" states. The reflection
+positivity axiom (OS2) endows the space of such observables with a
+positive semi-definite inner product, from which the physical Hilbert
+space is constructed by quotienting out null vectors and completing.
+
+Reference: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975). -/
 noncomputable def positiveHalfSpace : Set EuclideanSpace4 :=
   {x | x 0 > 0}
 
 /-! ### Schwinger functions -/
 
-/-- The Schwinger n-point function is a tempered distribution on ℝ^{4n}. -/
+/-- The Schwinger n-point function (Euclidean Green's function).
+
+The n-point Schwinger function S_n is a tempered distribution on ℝ^{4n},
+defined as the Euclidean expectation value of n field insertions:
+  S_n(x_1, ..., x_n) = <phi(x_1) ... phi(x_n)>_E
+
+The Schwinger functions are the Euclidean counterparts of the Wightman
+distributions. They are obtained from the Wightman functions by analytic
+continuation to imaginary time (Wick rotation). Unlike Wightman functions,
+Schwinger functions are ordinary (non-distributional) functions away from
+coincident points, which makes them analytically more tractable.
+
+Currently modeled as a functional (ℝ^{4n} -> ℝ) -> ℝ rather than as a
+proper element of the dual Schwartz space S'(ℝ^{4n}).
+
+Reference: Glimm & Jaffe, Quantum Physics, Ch. 6. -/
 noncomputable def SchwingerFunction (n : ℕ) : Type :=
   (EuclideanSpace ℝ (Fin (4 * n)) → ℝ) → ℝ
   -- SORRY STATUS: Proper type should be S'(ℝ^{4n}) = (SchwartzMap ℝ ℝ^{4n})' (dual)
@@ -112,7 +154,26 @@ noncomputable def SchwingerFunction (n : ℕ) : Type :=
 
 /-! ### Osterwalder-Schrader theory structure -/
 
-/-- A theory satisfying the Osterwalder-Schrader axioms. -/
+/-- A quantum field theory satisfying the Osterwalder-Schrader axioms.
+
+The OS axioms (Osterwalder & Schrader, 1973/1975) provide an equivalent
+formulation of relativistic QFT in Euclidean (imaginary time) signature.
+A theory consists of a sequence of Schwinger functions {S_n} satisfying:
+
+- OS0 (Schwinger functions): S_n are tempered distributions on ℝ^{4n}.
+- OS1 (Euclidean covariance): S_n transform covariantly under E(4).
+- OS2 (Reflection positivity): The key axiom -- the Euclidean inner product
+  defined via time reflection is positive semi-definite.
+- OS3 (Permutation symmetry): S_n are symmetric (bosons) or antisymmetric
+  (fermions) under permutation of arguments.
+- OS4 (Cluster decomposition): Connected correlations decay at large
+  spatial separations.
+
+The OS reconstruction theorem recovers a Wightman theory from OS data.
+Nearly all rigorous constructions of interacting QFTs (phi^4 in 2D/3D,
+Gross-Neveu, etc.) work in this Euclidean framework first.
+
+Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), 42 (1975). -/
 structure OSTheory where
   /-- OS0: The n-point Schwinger functions S_n. -/
   schwingerFn : (n : ℕ) → SchwingerFunction n
@@ -165,11 +226,14 @@ noncomputable def isReflectionPositive
 
 /-! ### Euclidean spacetime point combination -/
 
-/-- Combine two Euclidean spacetime points x, y ∈ ℝ⁴ into a single point
-    in ℝ⁸ = ℝ^{4×2}, representing the pair (x, y) as an argument suitable
-    for the two-point Schwinger function S₂.
+/-- Combine two Euclidean spacetime points x, y in ℝ^4 into a single point
+in ℝ^8 = ℝ^{4 x 2}, representing the pair (x, y) as an argument suitable
+for the two-point Schwinger function S_2.
 
-    The first four coordinates carry x and the last four carry y. -/
+The first four coordinates carry x and the last four carry y. This embedding
+is needed because SchwingerFunction 2 takes arguments in ℝ^{4*2} = ℝ^8
+rather than a pair (ℝ^4, ℝ^4), so we must pack two spacetime points into
+a single vector in the larger space. -/
 noncomputable def combinePoints (x y : EuclideanSpace4) :
     EuclideanSpace ℝ (Fin (4 * 2)) :=
   (WithLp.equiv 2 (Fin (4 * 2) → ℝ)).symm fun i =>

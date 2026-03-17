@@ -68,18 +68,27 @@ open MeasureTheory
     dimensions, this reduces to the multivariate normal distribution. -/
 structure GaussianMeasure (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H] where
-  /-- The mean vector -/
+  /-- The mean vector m ∈ H. For the free scalar field with mass m₀, the mean
+  is zero (the Euclidean vacuum is translation-invariant in field space). -/
   mean : H
-  /-- The covariance operator (positive, self-adjoint, trace-class) -/
+  /-- The covariance operator C : H → H, a positive self-adjoint trace-class
+  operator. In Euclidean QFT, C = (-Δ + m²)⁻¹ is the free propagator,
+  whose kernel C(x, y) gives the two-point Schwinger function. -/
   covariance : H →L[ℝ] H
-  /-- Covariance is positive: ⟨x, Cx⟩ ≥ 0 for all x -/
+  /-- Positivity of the covariance: ⟨x, Cx⟩ ≥ 0 for all x ∈ H.
+  This ensures the Gaussian measure is well-defined (the exponent in the
+  density e^{-½⟨x, C⁻¹x⟩} is non-positive). -/
   covariance_pos : ∀ x : H, 0 ≤ @inner ℝ H _ x (covariance x)
-  /-- Covariance is self-adjoint -/
+  /-- Self-adjointness of the covariance: ⟨x, Cy⟩ = ⟨Cx, y⟩.
+  This is a physical requirement: the two-point function must be
+  symmetric under exchange of its arguments. -/
   covariance_symm : ∀ x y : H,
     @inner ℝ H _ x (covariance y) = @inner ℝ H _ (covariance x) y
-  /-- The measure on H -/
+  /-- The underlying probability measure on H. In finite dimensions this is
+  the standard multivariate Gaussian; in infinite dimensions it is
+  constructed via the Kolmogorov extension theorem or Minlos's theorem. -/
   measure : Measure H
-  /-- The measure is a probability measure -/
+  /-- The Gaussian measure is a probability measure: μ(H) = 1. -/
   isProbability : IsProbabilityMeasure measure
   /-- Characteristic function: E[e^{i⟨ξ,·⟩}] = e^{i⟨ξ,m⟩ - ½⟨ξ,Cξ⟩} -/
   charFunction : ∀ ξ : H,

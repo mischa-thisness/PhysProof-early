@@ -66,20 +66,45 @@ namespace PhysProof
 
 namespace ReflPos
 
-/-- Time reflection on Euclidean spacetime: θ(τ, x) = (-τ, x). -/
+/-- Euclidean time reflection θ : ℝ⁴ → ℝ⁴ defined by θ(τ, x₁, x₂, x₃) = (-τ, x₁, x₂, x₃).
+
+This is the Euclidean counterpart of the Minkowski time-reversal operator.
+In the Osterwalder-Schrader framework, reflection positivity with respect
+to θ is the key axiom (OS2) that guarantees the reconstructed Minkowski
+theory has a positive-definite Hilbert space and a self-adjoint Hamiltonian.
+
+The operator θ is an isometric involution (θ² = id) that fixes the
+hyperplane {τ = 0} and swaps the positive- and negative-time half-spaces.
+
+Reference: Osterwalder & Schrader, *Axioms for Euclidean Green's Functions*,
+Comm. Math. Phys. 31 (1973), 83--112. -/
 def euclideanTimeReflection : EuclideanSpace ℝ (Fin 4) → EuclideanSpace ℝ (Fin 4) :=
   fun x => EuclideanSpace.equiv (Fin 4) ℝ |>.symm
     (fun i => if i = 0 then -(EuclideanSpace.equiv (Fin 4) ℝ x i)
               else EuclideanSpace.equiv (Fin 4) ℝ x i)
 
-/-- Time reflection is an involution: θ² = id. -/
+/-- Time reflection is an involution: θ² = id.
+
+Reflecting twice returns to the original point: θ(θ(τ, x)) = θ(-τ, x) = (τ, x).
+This is essential for the OS framework: the reflection positivity condition
+involves composing test functions with θ, and involutivity ensures that
+applying the reflection twice gives back the original function. -/
 theorem euclideanTimeReflection_involutive : Function.Involutive (euclideanTimeReflection) := by
   intro x
   ext i
   simp [euclideanTimeReflection, EuclideanSpace.equiv]
   split_ifs with h <;> simp [neg_neg]
 
-/-- The positive-time half-space {x ∈ ℝ⁴ | x₀ > 0}. -/
+/-- The positive-time half-space ℝ⁴₊ = {x ∈ ℝ⁴ | x₀ > 0}.
+
+In the Osterwalder-Schrader framework, test functions supported in ℝ⁴₊
+represent "positive Euclidean time" configurations. Reflection positivity
+(OS2) asserts that the sesquilinear form S₂(θf, g) is positive
+semi-definite when f and g are supported in this half-space. The
+physical Hilbert space is constructed from functions on ℝ⁴₊ modulo
+the null space of this form.
+
+Reference: Glimm & Jaffe, *Quantum Physics*, Ch. 6. -/
 def positiveTimeHalfSpace : Set (EuclideanSpace ℝ (Fin 4)) :=
   { x | 0 < EuclideanSpace.equiv (Fin 4) ℝ x 0 }
 
@@ -89,16 +114,27 @@ def positiveTimeHalfSpace : Set (EuclideanSpace ℝ (Fin 4)) :=
 
     This is the key axiom (OS2) of the Osterwalder-Schrader framework. -/
 structure ReflectionPositive where
-  /-- The 2-point Schwinger function -/
+  /-- The 2-point Schwinger function S₂(f, g) = ∫∫ S₂(x, y) f(x) g(y) dx dy.
+  In Euclidean QFT, S₂ is the analytically continued two-point Wightman
+  function W₂, evaluated against test functions. For the free field of
+  mass m, S₂(x, y) = (-Δ + m²)⁻¹(x, y) is the Green's function. -/
   S₂ : (EuclideanSpace ℝ (Fin 4) → ℝ) → (EuclideanSpace ℝ (Fin 4) → ℝ) → ℝ
-  /-- S₂ is bilinear in the first argument -/
+  /-- Left bilinearity: S₂(af₁ + bf₂, g) = a S₂(f₁, g) + b S₂(f₂, g).
+  This follows from the linearity of integration against the Schwinger
+  function kernel. -/
   bilinear_left : ∀ (a b : ℝ) (f₁ f₂ g : EuclideanSpace ℝ (Fin 4) → ℝ),
     S₂ (a • f₁ + b • f₂) g = a * S₂ f₁ g + b * S₂ f₂ g
-  /-- S₂ is bilinear in the second argument -/
+  /-- Right bilinearity: S₂(f, ag₁ + bg₂) = a S₂(f, g₁) + b S₂(f, g₂). -/
   bilinear_right : ∀ (a b : ℝ) (f g₁ g₂ : EuclideanSpace ℝ (Fin 4) → ℝ),
     S₂ f (a • g₁ + b • g₂) = a * S₂ f g₁ + b * S₂ f g₂
-  /-- Reflection positivity: for f supported in {τ > 0},
-      S₂(θf, f) ≥ 0 -/
+  /-- Reflection positivity (OS2): for test functions f supported in the
+  positive-time half-space {τ > 0}, the reflected sesquilinear form
+  satisfies S₂(θf, f) ≥ 0. This is the crucial axiom that enables
+  construction of a positive-definite Hilbert space from Euclidean data.
+  Without this condition, the would-be inner product ⟨f, g⟩ := S₂(θf, g)
+  might fail to be positive semi-definite.
+
+  Reference: Osterwalder & Schrader (1975), Axiom OS2. -/
   positivity : ∀ (f : EuclideanSpace ℝ (Fin 4) → ℝ),
     (∀ x, f x ≠ 0 → x ∈ positiveTimeHalfSpace) →
     0 ≤ S₂ (f ∘ euclideanTimeReflection) f

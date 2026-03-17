@@ -108,7 +108,18 @@ noncomputable def OS_timeSemigroup (os : OSTheory) (_τ : ℝ) :
   -- follows from reflection positivity (OS2).
   -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1
 
-/-- The OS semigroup is a C_0-contraction semigroup. -/
+/-- The OS time-translation semigroup is a C_0-contraction semigroup.
+
+A C_0 (strongly continuous) semigroup is a family of bounded operators
+{T(t)}_{t >= 0} satisfying T(0) = I, T(s+t) = T(s)T(t), and
+lim_{t -> 0+} T(t)x = x for all x. The OS semigroup is additionally
+a contraction semigroup: ||T(t)|| <= 1 for all t >= 0, which follows
+from reflection positivity.
+
+The C_0 property is essential for applying the Hille-Yosida theorem
+to extract the Hamiltonian as the infinitesimal generator.
+
+Reference: Glimm & Jaffe, Quantum Physics, Ch. 6, Thm 6.2.1. -/
 theorem OS_timeSemigroup_c0 (_os : OSTheory) :
     True := by  -- placeholder for ContinuousSemigroup statement
   trivial
@@ -130,8 +141,25 @@ noncomputable def OS_Hamiltonian (os : OSTheory) : OS_HilbertSpace os → OS_Hil
 
 /-- **Osterwalder-Schrader Reconstruction Theorem.**
 
-    Every OS theory gives rise to a Wightman theory with the same
-    n-point functions (after analytic continuation to Minkowski space). -/
+Every OS theory (satisfying axioms OS0-OS4) gives rise to a Wightman theory
+satisfying axioms W0-W7, with the Wightman n-point functions obtained by
+analytic continuation of the Schwinger functions from Euclidean to Minkowski
+signature.
+
+The reconstruction proceeds in four steps:
+1. Build the Hilbert space H from the reflection positivity inner product.
+2. Identify the vacuum Omega as the image of the constant function 1.
+3. Extract the Hamiltonian H >= 0 as the generator of the Euclidean time
+   translation semigroup (via Hille-Yosida).
+4. Analytically continue the Schwinger functions tau -> it to obtain the
+   Wightman distributions, and verify all Wightman axioms.
+
+This theorem is the linchpin of the constructive QFT programme: construct
+the Euclidean theory (which is analytically tractable), then invoke OS
+reconstruction to obtain the physical Minkowski-space theory.
+
+Reference: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975), Thm 4.3;
+Glimm & Jaffe, Quantum Physics, Ch. 6. -/
 theorem OS_reconstruction (os : OSTheory) :
     ∃ (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace ℂ H_space)
       (_ : CompleteSpace H_space) (qft : WightmanTheory Unit H_space),
@@ -151,8 +179,22 @@ theorem OS_reconstruction (os : OSTheory) :
 
 /-- The Euclidean mass gap implies the Minkowski mass gap.
 
-    If the OS Schwinger functions decay as e^{-Delta|tau|}, then the
-    reconstructed Wightman Hamiltonian has a spectral gap Delta. -/
+If the two-point Schwinger function S_2(x, y) decays exponentially as
+|S_2| <= C exp(-Delta |tau_x - tau_y|) for large Euclidean time separations,
+then the Hamiltonian H of the reconstructed Wightman theory has spectrum
+sigma(H) = {0} union [Delta, infinity).
+
+The proof uses the spectral theorem: if the semigroup e^{-tau H} has
+||e^{-tau H} P_perp|| <= exp(-Delta tau) where P_perp projects onto the
+complement of the vacuum, then the spectrum of H restricted to the
+vacuum-orthogonal subspace is contained in [Delta, infinity). The decay
+rate of S_2 is exactly this semigroup norm.
+
+This is the key technical step in the lattice approach to the Yang-Mills
+mass gap: prove exponential decay of lattice Schwinger functions, take
+the continuum limit, then apply this theorem.
+
+Reference: Glimm & Jaffe, Quantum Physics, Ch. 7. -/
 theorem OS_massGap_implies_Wightman_massGap (os : OSTheory) (Δ : ℝ) (hΔ : 0 < Δ)
     (hos : os.hasMassGap Δ) :
     ∃ (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace ℂ H_space)
@@ -165,7 +207,14 @@ theorem OS_massGap_implies_Wightman_massGap (os : OSTheory) (Δ : ℝ) (hΔ : 0 
   --   (Perron-Frobenius type argument for Euclidean time evolution)
   -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 7
 
-/-- The Wightman mass gap implies the Euclidean mass gap (converse direction). -/
+/-- The Wightman mass gap implies the Euclidean mass gap (converse direction).
+
+If the Hamiltonian of a Wightman theory has spectral gap Delta > 0, then
+the Schwinger functions (obtained by Wick rotation) decay exponentially
+at rate Delta. Together with `OS_massGap_implies_Wightman_massGap`, this
+establishes the equivalence of the Euclidean and Minkowski mass gap concepts.
+
+Reference: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975). -/
 theorem Wightman_massGap_implies_OS_massGap {FI : Type*}
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H)
@@ -180,8 +229,19 @@ theorem Wightman_massGap_implies_OS_massGap {FI : Type*}
 
 /-! ### Wightman -> OS direction -/
 
-/-- Every Wightman theory gives rise to an OS theory via the Wick
-    rotation x_0 -> -ix_4 (analytic continuation to imaginary time). -/
+/-- Every Wightman theory gives rise to an OS theory via Wick rotation.
+
+The Wightman n-point functions W_n(x_1, ..., x_n) are analytically
+continued from real time x^0 to imaginary time tau = -i x^0 using the
+spectral condition (which guarantees analyticity in the forward tube).
+The resulting Schwinger functions S_n satisfy all OS axioms. Reflection
+positivity (OS2) follows from the positivity of the Hilbert space inner
+product in the Wightman theory.
+
+This is the forward direction of the OS equivalence; the reconstruction
+theorem `OS_reconstruction` provides the reverse.
+
+Reference: Streater & Wightman, PCT, Spin and Statistics, section 2.4. -/
 theorem Wightman_to_OS {FI : Type*}
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H) :
