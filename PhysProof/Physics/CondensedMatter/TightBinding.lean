@@ -247,8 +247,39 @@ theorem TightBindingHamiltonian.spectrum_eq_eigenvalues {N : ℕ}
       intro y
       obtain ⟨x, hx⟩ := hshift_surj y
       exact ⟨⟨x, Submodule.mem_top⟩, show shift x = y from hx⟩
+    -- The operator from a ContinuousLinearMap is closed (graph is closed)
+    have hclosed : H.toUnboundedOperator.IsClosed := by
+      change _root_.IsClosed (H.toUnboundedOperator.graph :
+        Set (EuclideanSpace ℂ (Fin N) × EuclideanSpace ℂ (Fin N)))
+      apply IsSeqClosed.isClosed
+      intro u p hu hlim
+      -- u n ∈ graph means ∃ x_n, (↑x_n, T x_n) = u n
+      have hfst : Filter.Tendsto (fun n => (u n).1) Filter.atTop (nhds p.1) :=
+        (continuous_fst.tendsto _).comp hlim
+      have hsnd : Filter.Tendsto (fun n => (u n).2) Filter.atTop (nhds p.2) :=
+        (continuous_snd.tendsto _).comp hlim
+      -- Extract graph membership data
+      choose xu hxu using hu
+      have hvals : ∀ n, (u n).1 = ↑(xu n) ∧ (u n).2 = H.toCLM ↑(xu n) := by
+        intro n
+        have := hxu n
+        exact ⟨(congr_arg Prod.fst this).symm, (congr_arg Prod.snd this).symm⟩
+      -- T is continuous: fst(u n) → p.1 implies T(fst(u n)) → T(p.1)
+      have hTconv : Filter.Tendsto (fun n => H.toCLM (u n).1) Filter.atTop (nhds (H.toCLM p.1)) :=
+        (H.toCLM.continuous.tendsto _).comp hfst
+      -- But snd(u n) = T(fst(u n)), so snd(u n) → T(p.1) as well
+      have hsnd' : Filter.Tendsto (fun n => (u n).2) Filter.atTop (nhds (H.toCLM p.1)) := by
+        have : (fun n => (u n).2) = (fun n => H.toCLM (u n).1) := by
+          ext n; rw [(hvals n).2, (hvals n).1]
+        rw [this]; exact hTconv
+      have hp2 : p.2 = H.toCLM p.1 := tendsto_nhds_unique hsnd hsnd'
+      refine ⟨⟨p.1, Submodule.mem_top⟩, ?_⟩
+      -- Goal: (↑⟨p.1, _⟩, T.toFun ⟨p.1, _⟩) = p
+      -- T.toFun ⟨p.1, _⟩ = toCLM p.1 = p.2 by hp2
+      have : H.toUnboundedOperator.toFun ⟨p.1, Submodule.mem_top⟩ = H.toCLM p.1 := rfl
+      rw [Prod.mk.injEq]; exact ⟨rfl, by rw [this, hp2]⟩
     exact ⟨⟨hinj, hsurj⟩, UnboundedOperator.closed_bijective_boundedInverse
-      H.toUnboundedOperator z hinj hsurj⟩
+      H.toUnboundedOperator z hclosed hinj hsurj⟩
   · -- eigenvalue → z ∈ spectrum
     rintro ⟨v, hv_ne, hv_ev⟩
     intro ⟨⟨hinj, _⟩, _⟩

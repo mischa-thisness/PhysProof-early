@@ -130,21 +130,85 @@ def residualSpectrum (T : UnboundedOperator H) : Set ℂ :=
 
 /-- The Bounded Inverse Theorem for closed unbounded operators:
     if a closed operator is bijective, its inverse is bounded.
-    This is used to complete the decomposition of the spectrum. -/
+    This is used to complete the decomposition of the spectrum.
+
+    The proof applies the closed graph theorem: the inverse map R : H → H
+    sending y to the unique x with (T-z)x = y has a closed graph because T
+    has a closed graph. -/
 theorem closed_bijective_boundedInverse (T : UnboundedOperator H) (z : ℂ)
+    (hclosed : T.IsClosed)
     (hinj : Function.Injective (T.shiftByScalar z))
     (hsurj : Function.Surjective (T.shiftByScalar z)) :
     ∃ (R : H →L[ℂ] H), ∀ (y : H),
       ∃ (x : T.domain), T.shiftByScalar z x = y ∧ R y = (↑x : H) := by
-  sorry
-  -- SORRY STATUS: Bounded inverse theorem for closed unbounded operators
-  -- DIFFICULTY: hard
-  -- STRATEGY: Apply closed graph theorem to the inverse map
-  -- REFERENCE: Reed & Simon Vol I, Theorem III.12
+  -- Step 1: Construct the inverse as a function H → T.domain
+  have hinv : ∀ y : H, ∃! x : T.domain, T.shiftByScalar z x = y :=
+    fun y => ⟨(hsurj y).choose, (hsurj y).choose_spec,
+      fun x' hx' => hinj (hx'.trans (hsurj y).choose_spec.symm)⟩
+  set inv_fun : H → T.domain := fun y => (hinv y).choose
+  have hinv_spec : ∀ y, T.shiftByScalar z (inv_fun y) = y :=
+    fun y => (hinv y).choose_spec.1
+  -- Step 2: The composition H → T.domain → H is linear
+  have hinv_add : ∀ y₁ y₂ : H, inv_fun (y₁ + y₂) = inv_fun y₁ + inv_fun y₂ :=
+    fun y₁ y₂ => hinj (by rw [map_add, hinv_spec, hinv_spec, hinv_spec])
+  have hinv_smul : ∀ (c : ℂ) (y : H), inv_fun (c • y) = c • inv_fun y :=
+    fun c y => hinj (by rw [map_smul, hinv_spec, hinv_spec])
+  set R_lin : H →ₗ[ℂ] H :=
+    { toFun := fun y => ↑(inv_fun y)
+      map_add' := fun y₁ y₂ => by rw [hinv_add]; exact Submodule.coe_add _ _
+      map_smul' := fun c y => by rw [RingHom.id_apply, hinv_smul]; exact Submodule.coe_smul _ _ }
+  -- Step 3: R_lin has a closed graph (using T.IsClosed via the closed graph theorem)
+  -- We use the sequential form: if uₙ → y and R(uₙ) → w, show w = R(y).
+  have hR_seq_closed : ∀ (u : ℕ → H) (y w : H),
+      Filter.Tendsto u Filter.atTop (nhds y) →
+      Filter.Tendsto (R_lin ∘ u) Filter.atTop (nhds w) → w = R_lin y := by
+    intro u y w hu hRu
+    -- R_lin(uₙ) = ↑(inv_fun(uₙ)) =: ↑xₙ where (T-z)(xₙ) = uₙ
+    -- We have: ↑xₙ → w and uₙ → y
+    -- Also T(xₙ) = uₙ + z • ↑xₙ → y + z • w
+    -- So (↑xₙ, T(xₙ)) → (w, y + z • w) in H × H
+    -- Since graph(T) is closed, (w, y + z•w) ∈ graph(T)
+    -- So w ∈ D(T) and T(⟨w, _⟩) = y + z•w
+    -- Then (T-z)(⟨w, _⟩) = y, i.e., inv_fun(y) = ⟨w, _⟩, i.e., R_lin(y) = w
+    have hxn_conv : Filter.Tendsto (fun n => (↑(inv_fun (u n)) : H))
+        Filter.atTop (nhds w) := hRu
+    have hTxn : ∀ n, T.toFun (inv_fun (u n)) = u n + z • ↑(inv_fun (u n)) := by
+      intro n
+      have h := hinv_spec (u n)
+      simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at h
+      -- h : T.toFun (inv_fun (u n)) - z • ↑(inv_fun (u n)) = u n
+      rwa [sub_eq_iff_eq_add] at h
+    have hTxn_conv : Filter.Tendsto (fun n => T.toFun (inv_fun (u n)))
+        Filter.atTop (nhds (y + z • w)) := by
+      simp_rw [hTxn]
+      exact hu.add (hxn_conv.const_smul z)
+    -- (↑xₙ, T(xₙ)) → (w, y+z•w), and graph(T) is closed
+    have hgraph_mem : (w, y + z • w) ∈ (T.graph : Set (H × H)) := by
+      have hmem_closure : (w, y + z • w) ∈ closure (T.graph : Set (H × H)) :=
+        mem_closure_of_tendsto (hxn_conv.prodMk_nhds hTxn_conv)
+          (by filter_upwards with n; exact ⟨inv_fun (u n), rfl⟩)
+      rwa [hclosed.closure_eq] at hmem_closure
+    -- Extract: w ∈ D(T) and T(⟨w, _⟩) = y + z•w
+    obtain ⟨x₀, hx₀⟩ := hgraph_mem
+    have hx₀_val : (↑x₀ : H) = w := congr_arg Prod.fst hx₀
+    have hx₀_Tval : T.toFun x₀ = y + z • w := congr_arg Prod.snd hx₀
+    -- (T-z)(x₀) = y
+    have hx₀_shift : T.shiftByScalar z x₀ = y := by
+      simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk]
+      rw [hx₀_Tval, hx₀_val, add_sub_cancel_right]
+    -- By uniqueness: x₀ = inv_fun(y), so w = ↑(inv_fun(y)) = R_lin(y)
+    have : x₀ = inv_fun y :=
+      hinj (by rw [hx₀_shift, hinv_spec])
+    show w = ↑(inv_fun y)
+    rw [← hx₀_val, this]
+  -- Step 4: Apply closed graph theorem to get ContinuousLinearMap
+  set R := ContinuousLinearMap.ofSeqClosedGraph hR_seq_closed
+  exact ⟨R, fun y => ⟨inv_fun y, hinv_spec y, rfl⟩⟩
 
 /-- The spectrum decomposes as the disjoint union of point, continuous,
-and residual spectrum. -/
-theorem spectrum_eq_union :
+and residual spectrum. Requires the operator to be closed so that the
+bounded inverse theorem (closed graph theorem) applies. -/
+theorem spectrum_eq_union (hclosed : T.IsClosed) :
     T.spectrum = T.pointSpectrum ∪ T.continuousSpectrum ∪ T.residualSpectrum := by
   ext z
   simp only [spectrum, Set.mem_compl_iff, resolventSet, Set.mem_setOf_eq,
@@ -168,12 +232,8 @@ theorem spectrum_eq_union :
           -- bounded inverse. For closed operators, the closed graph theorem
           -- fills this gap. We leave this narrow case as sorry.
           intro hsurj
-          exact hz_not_res ⟨⟨hinj, hsurj⟩, closed_bijective_boundedInverse T z hinj hsurj⟩
-          -- SORRY STATUS: Construct bounded inverse from bijective (T - zI)
-          -- DIFFICULTY: medium
-          -- STRATEGY: For closed operators, apply the closed graph theorem.
-          --   For general operators, this case may require an IsClosed hypothesis.
-          -- REFERENCE: Kato, Perturbation Theory for Linear Operators, Ch. III §5
+          exact hz_not_res ⟨⟨hinj, hsurj⟩,
+            closed_bijective_boundedInverse T z hclosed hinj hsurj⟩
       · -- Injective + NOT dense range → residual spectrum
         right
         exact ⟨fun ⟨x, hxne, hxeq⟩ => hxne (hinj (by rw [hxeq, map_zero])), hdense⟩
