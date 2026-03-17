@@ -8,7 +8,7 @@ blockedBy: crystal_lattice
 desc: Bloch waves, band structure E_n(k), direct and indirect band gaps
 relevance: Band structure is the k-space decomposition that reveals spectral gaps in crystals. The band gap in condensed matter is the physical analogue of the mass gap in QFT — proving a spectral gap in a lattice Hamiltonian is a key step toward Yang-Mills.
 diffRationale: 1 sorry (hasIndirectBandGap needs sup/inf). Clean mathematical definitions with BandStructure ordering axiomatized.
-ref: Ashcroft & Mermin, Solid State Physics, Ch. 8
+ref: Ashcroft & Mermin, Solid State Physics, Ch. 8 | https://en.wikipedia.org/wiki/Solid_State_Physics_(book)
 url: https://en.wikipedia.org/wiki/Bloch%27s_theorem
 links:
   - Bloch's theorem | https://en.wikipedia.org/wiki/Bloch%27s_theorem | wiki
@@ -20,8 +20,15 @@ links:
   - Mathlib: EuclideanSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/PiL2.html | mathlib
   - Asbóth et al., A Short Course on Topological Insulators | https://link.springer.com/book/10.1007/978-3-319-25607-8 | paper
   - nLab: Bloch's theorem | https://ncatlab.org/nlab/show/Bloch+theorem | edu
+  - Ashcroft & Mermin, *Solid State Physics* | https://en.wikipedia.org/wiki/Solid_State_Physics_(book) | textbook
 ---
 # Bloch's Theorem and Band Structure
+
+## Research by Gemini
+
+**What it is:** Formulates that the energy eigenstates for a particle in a periodic potential (like an electron in a crystal lattice) can be written as plane waves modulated by a periodic function. This leads to the formation of energy "bands" and "gaps."
+
+**Role in PhysProof:** Found in your `CondensedMatter.BlochTheory` files. This represents finite-dimensional/lattice spectral theory. Structurally, proving band gaps for electrons in a lattice is a great "warm-up" theorem before tackling the infinite-dimensional QFT gap.
 
 This file formalizes Bloch's theorem and the band structure of
 crystalline solids. Bloch's theorem is the foundational result of

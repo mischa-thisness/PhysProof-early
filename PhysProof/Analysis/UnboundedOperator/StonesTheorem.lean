@@ -20,8 +20,15 @@ links:
   - nLab: one-parameter semigroup | https://ncatlab.org/nlab/show/one-parameter+semigroup | edu
   - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
   - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
+  - Hall, *Quantum Theory for Mathematicians* | https://link.springer.com/book/10.1007/978-1-4614-7116-5 | textbook
 ---
 # Stone's Theorem: Self-Adjoint Operators and Unitary Groups
+
+## Research by Gemini
+
+**What it is:** It states that there is a strict 1-to-1 correspondence between strongly continuous one-parameter unitary groups $U(t)$ and self-adjoint operators $H$, specifically $U(t) = e^{-itH}$.
+
+**Role in PhysProof:** This formally bridges continuous time evolution in quantum systems with the Hamiltonian (energy) operator. It guarantees that if you have a valid time evolution, you have an observable energy.
 
 This file states Stone's theorem, which establishes a bijective
 correspondence between self-adjoint operators on a Hilbert space and

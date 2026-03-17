@@ -23,6 +23,12 @@ links:
 ---
 # Haag-Kastler Axioms (Algebraic Quantum Field Theory)
 
+## Research by Gemini
+
+**What it is:** Focuses entirely on the *algebras* of local observables assigned to different regions of spacetime, bypassing operator-valued distributions altogether. 
+
+**Role in PhysProof:** While Wightman takes an analytic approach, Haag-Kastler takes an algebraic category-theory approach. Lean 4's strong algebraic systems (like nets of von Neumann algebras) might make aspects of Haag-Kastler easier to formulate.
+
 The Haag-Kastler axioms (also called AQFT) reformulate quantum field theory
 in purely algebraic terms: instead of field operators phi(x) acting on a
 Hilbert space, one assigns a C*-algebra A(O) of observables to each open

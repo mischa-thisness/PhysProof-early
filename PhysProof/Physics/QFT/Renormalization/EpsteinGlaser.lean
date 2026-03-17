@@ -20,8 +20,15 @@ links:
   - Bogolubov et al., General Principles of QFT | https://doi.org/10.1007/978-94-009-0491-0 | paper
   - SchwartzMap (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace.html | mathlib
   - Schwartz space deriv (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace/Deriv.html | mathlib
+  - Günter Scharf, *Finite Quantum Electrodynamics: The Causal Approach* | https://link.springer.com/book/10.1007/978-3-642-63345-4 | textbook
 ---
 # Epstein-Glaser Renormalization (Causal Perturbation Theory)
+
+## Research by Gemini
+
+**What it is:** Traditional physics renormalization relies on inserting infinities to cancel infinities, which is mathematically abhorrent. Epstein-Glaser rigorously formulates perturbative QFT by treating renormalization as the careful mathematical extension of time-ordered distributions to diagonals in coordinate space.
+
+**Role in PhysProof:** Provides the robust blueprint for defining interacting quantum fields without running into mathematical paradoxes inside the Lean typechecker.
 
 The Epstein-Glaser approach (1973) provides a mathematically rigorous framework
 for perturbative renormalization in quantum field theory. Unlike traditional

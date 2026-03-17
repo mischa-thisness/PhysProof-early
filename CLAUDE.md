@@ -700,7 +700,7 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T19:05:32-06:00 -->
+<!-- Last updated: 2026-03-16T19:44:04-06:00 -->
 
 ## Current Project State
 
@@ -712,9 +712,9 @@ warning: PhysProof/Targets/MassGapFromOS.lean:212:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 158
-- Done: 101
-- Ready: 158
+- Open: 157
+- Done: 102
+- Ready: 157
 - Blocked: 0
 - Stuck: 0
 
@@ -733,10 +733,10 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       37 sessions
+       38 sessions
 
 ### Next Priority
-1. **Noether lines 235, 245**: Add smoothness on L and prove remaining regularity sorrys
-2. **TightBinding.isSelfAdjoint**: Connect UnboundedOperator.IsSelfAdjoint to matrix Hermiticity
-3. **hodgeStar_hodgeStar** (medium) → enables trivial `hodgeStar_squared_2forms_4d`
-4. **GapDetector.lean**: `parse_bitmap` might now be easier since `parse_instrListToString` is proved
+1. **noether_conservation** (medium): The general Noether theorem — chain rule + integration by parts using E-L
+2. **hodgeStar** (hard): Define the Hodge star operator concretely — this would unblock `hodgeStar_hodgeStar` and `hodgeStar_squared_2forms_4d`
+3. **TightBinding.isSelfAdjoint**: Connect UnboundedOperator.IsSelfAdjoint to matrix Hermiticity
+4. **GapDetector.lean parse_bitmap**: Still blocked by `gapDetectorBitmapAST` sorry — consider writing the actual BF program

@@ -14,7 +14,7 @@ links:
   - Schwinger function / OS axioms (Wikipedia) | https://en.wikipedia.org/wiki/Schwinger_function#Osterwalder%E2%80%93Schrader_axioms | wiki
   - Osterwalder-Schrader theorem (nLab) | https://ncatlab.org/nlab/show/Osterwalder-Schrader+theorem | wiki
   - Reflection positivity (Wikipedia) | https://en.wikipedia.org/wiki/Reflection_positivity | wiki
-  - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | paper
+  - Glimm & Jaffe, Quantum Physics | https://link.springer.com/book/10.1007/978-1-4612-6165-0 | paper
   - Streater & Wightman, PCT, Spin and Statistics | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | paper
   - Bogolubov et al., General Principles of QFT | https://doi.org/10.1007/978-94-009-0491-0 | paper
   - Jaffe & Witten, Clay Problem Statement | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
@@ -22,6 +22,12 @@ links:
   - EuclideanSpace (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/PiL2.html | mathlib
 ---
 # Osterwalder-Schrader Axioms
+
+## Research by Gemini
+
+**What it is:** The "Euclidean" equivalent of the Wightman axioms. By executing a Wick rotation (transforming real time $t$ to imaginary time $i\tau$), the Minkowski spacetime becomes Euclidean. Path integrals become mathematically well-defined Gaussian measures modulo interacting parts.
+
+**Role in PhysProof:** A critical step. Establishing Yang-Mills on a lattice, taking the continuum limit, and then using the OS Reconstruction Theorem (specifically Reflection Positivity) is the standard rigorous mathematical path to defining a QFT.
 
 The Osterwalder-Schrader (OS) axioms reformulate quantum field theory in
 Euclidean signature, replacing Minkowski time t with imaginary time tau = it.

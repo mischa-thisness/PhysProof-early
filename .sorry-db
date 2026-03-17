@@ -1,10 +1,10 @@
 {
-  "generated": "2026-03-16T19:05:28.974717",
+  "generated": "2026-03-16T19:44:01.806223",
   "stats": {
-    "total": 158,
-    "total_sorry_tokens": 225,
-    "done": 101,
-    "ready": 158,
+    "total": 157,
+    "total_sorry_tokens": 223,
+    "done": 102,
+    "ready": 157,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -22,10 +22,10 @@
         "done_tokens": 47
       },
       "2": {
-        "open": 45,
-        "done": 35,
-        "open_tokens": 85,
-        "done_tokens": 56
+        "open": 44,
+        "done": 36,
+        "open_tokens": 83,
+        "done_tokens": 58
       },
       "3": {
         "open": 42,
@@ -1090,7 +1090,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 106,
+      "line": 113,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -1150,7 +1150,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 139,
+      "line": 146,
       "name": "def generator",
       "kind": "def",
       "decl_name": "generator",
@@ -2510,7 +2510,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Noether.lean",
-      "line": 118,
+      "line": 124,
       "name": "theorem noether_conservation",
       "kind": "theorem",
       "decl_name": "noether_conservation",
@@ -2534,7 +2534,7 @@
       "name": "theorem time_translation_implies_energy_conservation",
       "kind": "theorem",
       "decl_name": "time_translation_implies_energy_conservation",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 2,
       "description": "",
@@ -2544,7 +2544,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T19:42:31.704980",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -2570,7 +2570,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 166,
+      "line": 174,
       "name": "def yangMillsAction",
       "kind": "def",
       "decl_name": "yangMillsAction",
@@ -2590,7 +2590,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 185,
+      "line": 193,
       "name": "def gaugeTransform",
       "kind": "def",
       "decl_name": "gaugeTransform",
@@ -2610,7 +2610,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 196,
+      "line": 204,
       "name": "theorem yangMillsAction_gauge_invariant",
       "kind": "theorem",
       "decl_name": "yangMillsAction_gauge_invariant",
@@ -2630,7 +2630,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 243,
+      "line": 251,
       "name": "theorem bianchi_identity",
       "kind": "theorem",
       "decl_name": "bianchi_identity",
@@ -2930,7 +2930,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 158,
+      "line": 164,
       "name": "def GNS_Hilbert",
       "kind": "def",
       "decl_name": "GNS_Hilbert",
@@ -2950,7 +2950,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 173,
+      "line": 179,
       "name": "def HKTheory.hasMassGap",
       "kind": "def",
       "decl_name": "HKTheory.hasMassGap",
@@ -2970,7 +2970,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 186,
+      "line": 192,
       "name": "theorem wightman_to_haagKastler",
       "kind": "theorem",
       "decl_name": "wightman_to_haagKastler",
@@ -3010,7 +3010,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
-      "line": 178,
+      "line": 184,
       "name": "def OSTheory.hasMassGap",
       "kind": "def",
       "decl_name": "OSTheory.hasMassGap",
@@ -3370,7 +3370,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 227,
+      "line": 233,
       "name": "def wightmanFunction",
       "kind": "def",
       "decl_name": "wightmanFunction",
@@ -4330,7 +4330,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 78,
+      "line": 85,
       "name": "def scalingDegree",
       "kind": "def",
       "decl_name": "scalingDegree",
@@ -4350,7 +4350,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 94,
+      "line": 101,
       "name": "theorem distribution_extension_exists",
       "kind": "theorem",
       "decl_name": "distribution_extension_exists",
@@ -4370,7 +4370,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 106,
+      "line": 113,
       "name": "def timeOrderedProduct",
       "kind": "def",
       "decl_name": "timeOrderedProduct",
@@ -5110,7 +5110,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 113,
+      "line": 119,
       "name": "def LatticeHamiltonianDesc.hasSpectralGap",
       "kind": "def",
       "decl_name": "LatticeHamiltonianDesc.hasSpectralGap",
@@ -5130,7 +5130,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 135,
+      "line": 141,
       "name": "theorem spectral_gap_undecidable",
       "kind": "theorem",
       "decl_name": "spectral_gap_undecidable",
@@ -5150,7 +5150,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 159,
+      "line": 165,
       "name": "theorem gap_detector_correct_but_not_universal",
       "kind": "theorem",
       "decl_name": "gap_detector_correct_but_not_universal",
@@ -5170,7 +5170,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 156,
+      "line": 162,
       "name": "theorem yang_mills_existence_and_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_existence_and_mass_gap",
@@ -5190,7 +5190,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 194,
+      "line": 200,
       "name": "theorem yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_lattice_mass_gap",
@@ -5210,7 +5210,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 209,
+      "line": 215,
       "name": "theorem yang_mills_3d_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap",
@@ -6186,7 +6186,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "body": "# The Spectral Theorem for Unbounded Self-Adjoint Operators\n\nThis file states the spectral theorem for unbounded self-adjoint operators\non a Hilbert space: every self-adjoint operator is unitarily equivalent\nto a multiplication operator, or equivalently, admits a unique\nprojection-valued measure giving its spectral decomposition T = \u222b \u03bb dE(\u03bb).\n\n## Main results\n\n* `spectral_theorem` \u2014 existence and uniqueness of the spectral measure.\n* `borelFunctionalCalculus` \u2014 the Borel functional calculus\n  f(T) = \u222b f(\u03bb) dE(\u03bb) for measurable functions f.\n* `functionalCalculus_comp` \u2014 the functional calculus preserves\n  multiplication: (fg)(T) = f(T)g(T) on appropriate domains.\n* `functionalCalculus_polynomial` \u2014 polynomial functional calculus\n  agrees with algebraic composition (placeholder).\n\n## Strategy\n\nThe proof strategy is via the **bounded transform**: given an unbounded\nself-adjoint operator T, the operator B = T(I + T^2)^{-1/2} is a bounded\nself-adjoint operator with \u2016B\u2016 \u2264 1. One applies Mathlib's existing\nspectral theory for bounded self-adjoint operators to B, then lifts\nthe spectral measure back to T via the inverse of the bounded transform.\n\n1. Define B = T(I + T^2)^{-1/2}, show B is bounded self-adjoint with \u2016B\u2016 \u2264 1\n2. Apply Mathlib's spectral theory for bounded self-adjoint operators to B\n3. The spectral measure of B is supported on [-1, 1]\n4. The map t \u21a6 t/sqrt(1-t^2) maps [-1,1]\\{\u00b11} -> \u211d bijectively\n5. Push forward E_B through this map to get E_T\n6. Verify T = \u222b \u03bb dE_T(\u03bb)\n7. Prove uniqueness via Stone-Weierstrass\n\n## Connection to Yang-Mills\n\nThe spectral theorem is the mathematical foundation for defining the mass gap.\nIt lets us decompose the Hamiltonian's spectrum and ask whether\n\u03c3(H) = {0} \u222a [\u0394, \u221e) for some \u0394 > 0. Without it, the Yang-Mills mass gap\nproblem statement is not even well-defined. The Borel functional calculus\nfurther enables defining e^{-iHt} (time evolution) and e^{-\u03b2H} (partition\nfunction), both essential for constructive QFT approaches.",
+      "body": "# The Spectral Theorem for Unbounded Self-Adjoint Operators\n\n## Research by Gemini\n\n**What it is:** In finite-dimensional linear algebra, symmetric matrices can be diagonalized. The Spectral Theorem extends this to infinite-dimensional Hilbert spaces for *unbounded* self-adjoint operators (like position and momentum). It rigorously defines how to apply functions to these operators (e.g., fractional powers via `CFC.rpow` in your `PVMBridge.lean`).\n\n**Role in PhysProof:** This is the bedrock for defining the spectrum (energy levels) of the Hamiltonian in Quantum Mechanics and Field Theory. Without it, you cannot formally define what a \"mass gap\" is.\n\nThis file states the spectral theorem for unbounded self-adjoint operators\non a Hilbert space: every self-adjoint operator is unitarily equivalent\nto a multiplication operator, or equivalently, admits a unique\nprojection-valued measure giving its spectral decomposition T = \u222b \u03bb dE(\u03bb).\n\n## Main results\n\n* `spectral_theorem` \u2014 existence and uniqueness of the spectral measure.\n* `borelFunctionalCalculus` \u2014 the Borel functional calculus\n  f(T) = \u222b f(\u03bb) dE(\u03bb) for measurable functions f.\n* `functionalCalculus_comp` \u2014 the functional calculus preserves\n  multiplication: (fg)(T) = f(T)g(T) on appropriate domains.\n* `functionalCalculus_polynomial` \u2014 polynomial functional calculus\n  agrees with algebraic composition (placeholder).\n\n## Strategy\n\nThe proof strategy is via the **bounded transform**: given an unbounded\nself-adjoint operator T, the operator B = T(I + T^2)^{-1/2} is a bounded\nself-adjoint operator with \u2016B\u2016 \u2264 1. One applies Mathlib's existing\nspectral theory for bounded self-adjoint operators to B, then lifts\nthe spectral measure back to T via the inverse of the bounded transform.\n\n1. Define B = T(I + T^2)^{-1/2}, show B is bounded self-adjoint with \u2016B\u2016 \u2264 1\n2. Apply Mathlib's spectral theory for bounded self-adjoint operators to B\n3. The spectral measure of B is supported on [-1, 1]\n4. The map t \u21a6 t/sqrt(1-t^2) maps [-1,1]\\{\u00b11} -> \u211d bijectively\n5. Push forward E_B through this map to get E_T\n6. Verify T = \u222b \u03bb dE_T(\u03bb)\n7. Prove uniqueness via Stone-Weierstrass\n\n## Connection to Yang-Mills\n\nThe spectral theorem is the mathematical foundation for defining the mass gap.\nIt lets us decompose the Hamiltonian's spectrum and ask whether\n\u03c3(H) = {0} \u222a [\u0394, \u221e) for some \u0394 > 0. Without it, the Yang-Mills mass gap\nproblem statement is not even well-defined. The Borel functional calculus\nfurther enables defining e^{-iHt} (time evolution) and e^{-\u03b2H} (partition\nfunction), both essential for constructive QFT approaches.",
       "id": "spectral_thm",
       "label": "Spectral Theorem",
       "phase": 1,
@@ -6249,6 +6249,11 @@
           "title": "Mathlib PR #36520: Compact self-adjoint spectral theorem",
           "url": "https://github.com/leanprover-community/mathlib4/pull/36520",
           "type": "mathlib"
+        },
+        {
+          "title": "Hall, *Quantum Theory for Mathematicians*",
+          "url": "https://link.springer.com/book/10.1007/978-1-4614-7116-5",
+          "type": "textbook"
         }
       ],
       "axiom_count": 1,
@@ -6326,7 +6331,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "body": "# Stone's Theorem: Self-Adjoint Operators and Unitary Groups\n\nThis file states Stone's theorem, which establishes a bijective\ncorrespondence between self-adjoint operators on a Hilbert space and\nstrongly continuous one-parameter unitary groups.\n\n## Main definitions\n\n* `PhysProof.UnitaryOp` \u2014 a unitary operator preserving inner products.\n* `PhysProof.StronglyContUnitaryGroup` \u2014 a strongly continuous\n  one-parameter unitary group U(t) with U(0) = I, U(s+t) = U(s)U(t).\n* `PhysProof.StronglyContUnitaryGroup.generator` \u2014 the infinitesimal\n  generator A where Ax = lim_{t->0} (U(t)x - x)/(it).\n\n## Main results\n\n* `PhysProof.stones_theorem_forward` \u2014 every self-adjoint A generates\n  a unitary group U(t) = e^{itA}.\n* `PhysProof.stones_theorem_reverse` \u2014 every strongly continuous unitary\n  group has a self-adjoint generator.\n* `PhysProof.stones_theorem` \u2014 the full bijective correspondence.\n\n## Physics context\n\nStone's theorem is the mathematical foundation of quantum dynamics:\n- The Hamiltonian H (energy observable) is a self-adjoint operator\n- Time evolution is given by U(t) = e^{-iHt} (Schrodinger picture)\n- Stone's theorem guarantees this is a valid unitary evolution\n- Conversely, any unitary evolution comes from a Hamiltonian\n\nThe theorem also underlies:\n- Symmetries in QM (e.g., translations <-> momentum, rotations <-> angular momentum)\n- Noether's theorem in the quantum setting\n- The relationship between observables and symmetry generators\n\n## Connection to Yang-Mills\n\nStone's theorem connects the Yang-Mills Hamiltonian (a self-adjoint operator\nwhose spectrum encodes the mass gap) to unitary time evolution of the quantum\nfield theory. The mass gap \u0394 > 0 directly controls the decay rate of\ncorrelations: \u2016U(t)\u03c8 - \u03c8_vac\u27e8\u03c8_vac, \u03c8\u27e9\u2016 decays like e^{-\u0394|t|}, which is\nthe physical manifestation of massive particles.",
+      "body": "# Stone's Theorem: Self-Adjoint Operators and Unitary Groups\n\n## Research by Gemini\n\n**What it is:** It states that there is a strict 1-to-1 correspondence between strongly continuous one-parameter unitary groups $U(t)$ and self-adjoint operators $H$, specifically $U(t) = e^{-itH}$.\n\n**Role in PhysProof:** This formally bridges continuous time evolution in quantum systems with the Hamiltonian (energy) operator. It guarantees that if you have a valid time evolution, you have an observable energy.\n\nThis file states Stone's theorem, which establishes a bijective\ncorrespondence between self-adjoint operators on a Hilbert space and\nstrongly continuous one-parameter unitary groups.\n\n## Main definitions\n\n* `PhysProof.UnitaryOp` \u2014 a unitary operator preserving inner products.\n* `PhysProof.StronglyContUnitaryGroup` \u2014 a strongly continuous\n  one-parameter unitary group U(t) with U(0) = I, U(s+t) = U(s)U(t).\n* `PhysProof.StronglyContUnitaryGroup.generator` \u2014 the infinitesimal\n  generator A where Ax = lim_{t->0} (U(t)x - x)/(it).\n\n## Main results\n\n* `PhysProof.stones_theorem_forward` \u2014 every self-adjoint A generates\n  a unitary group U(t) = e^{itA}.\n* `PhysProof.stones_theorem_reverse` \u2014 every strongly continuous unitary\n  group has a self-adjoint generator.\n* `PhysProof.stones_theorem` \u2014 the full bijective correspondence.\n\n## Physics context\n\nStone's theorem is the mathematical foundation of quantum dynamics:\n- The Hamiltonian H (energy observable) is a self-adjoint operator\n- Time evolution is given by U(t) = e^{-iHt} (Schrodinger picture)\n- Stone's theorem guarantees this is a valid unitary evolution\n- Conversely, any unitary evolution comes from a Hamiltonian\n\nThe theorem also underlies:\n- Symmetries in QM (e.g., translations <-> momentum, rotations <-> angular momentum)\n- Noether's theorem in the quantum setting\n- The relationship between observables and symmetry generators\n\n## Connection to Yang-Mills\n\nStone's theorem connects the Yang-Mills Hamiltonian (a self-adjoint operator\nwhose spectrum encodes the mass gap) to unitary time evolution of the quantum\nfield theory. The mass gap \u0394 > 0 directly controls the decay rate of\ncorrelations: \u2016U(t)\u03c8 - \u03c8_vac\u27e8\u03c8_vac, \u03c8\u27e9\u2016 decays like e^{-\u0394|t|}, which is\nthe physical manifestation of massive particles.",
       "id": "stones_thm",
       "label": "Stone's Theorem",
       "phase": 1,
@@ -6384,6 +6389,11 @@
           "title": "Schm\u00fcdgen, *Unbounded Self-adjoint Operators on Hilbert Space*",
           "url": "https://doi.org/10.1007/978-94-007-4753-1",
           "type": "source"
+        },
+        {
+          "title": "Hall, *Quantum Theory for Mathematicians*",
+          "url": "https://link.springer.com/book/10.1007/978-1-4614-7116-5",
+          "type": "textbook"
         }
       ],
       "axiom_count": 3,
@@ -7577,7 +7587,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Noether.lean",
-      "body": "# Noether's Theorem\n\nSymmetries of the action functional correspond to conserved quantities\n(conservation laws) along solutions of the Euler-Lagrange equations.\n\n## Main definitions\n\n- `ActionSymmetry` : a one-parameter family of diffeomorphisms that\n  leaves the Lagrangian invariant (up to a total time derivative)\n- `NoetherCharge`  : the conserved quantity associated to a symmetry\n- `noether_conservation` : the main theorem: along E-L solutions, the\n  Noether charge is constant in time\n\n## Sorry status\n\nAll proofs are `sorry`-filled stubs.\n\n## Connection to Yang-Mills\n\nNoether's theorem is the bridge between symmetry and physics. Applied to\nYang-Mills theory, gauge invariance (the local symmetry A -> g A g^{-1} -\n(dg) g^{-1}) produces conserved colour charges via the Noether current.\nEnergy-momentum conservation comes from spacetime translation invariance.\nThe quantum version of Noether's theorem -- Ward identities -- constrains\nthe structure of the quantum theory and plays a key role in proving\nrenormalizability.",
+      "body": "# Noether's Theorem\n\n## Research by Gemini\n\n**What it is:** Every continuous, differentiable symmetry of the action of a physical system generates a corresponding conservation law. For example, time translation invariance yields energy conservation; global gauge phase invariance yields charge conservation.\n\n**Role in PhysProof:** Serves as the classical precursor for understanding conserved currents and charges before they are quantized into operators.\n\nSymmetries of the action functional correspond to conserved quantities\n(conservation laws) along solutions of the Euler-Lagrange equations.\n\n## Main definitions\n\n- `ActionSymmetry` : a one-parameter family of diffeomorphisms that\n  leaves the Lagrangian invariant (up to a total time derivative)\n- `NoetherCharge`  : the conserved quantity associated to a symmetry\n- `noether_conservation` : the main theorem: along E-L solutions, the\n  Noether charge is constant in time\n\n## Sorry status\n\nAll proofs are `sorry`-filled stubs.\n\n## Connection to Yang-Mills\n\nNoether's theorem is the bridge between symmetry and physics. Applied to\nYang-Mills theory, gauge invariance (the local symmetry A -> g A g^{-1} -\n(dg) g^{-1}) produces conserved colour charges via the Noether current.\nEnergy-momentum conservation comes from spacetime translation invariance.\nThe quantum version of Noether's theorem -- Ward identities -- constrains\nthe structure of the quantum theory and plays a key role in proving\nrenormalizability.",
       "id": "noether",
       "label": "Noether's Theorem",
       "phase": 2,
@@ -7640,11 +7650,11 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "body": "# Classical Yang-Mills Theory\n\nThis file formalises the classical Yang-Mills gauge theory on a\n4-dimensional Riemannian (or Lorentzian) manifold M with compact\nsimple structure group G.\n\n## Mathematical setup\n\n- `Connection` : a Lie-algebra-valued 1-form A on M (working in a trivial\n  bundle in a local patch; the global definition requires principal bundles)\n- `FieldStrength` (curvature) : F_{mu nu} = d_mu A_nu - d_nu A_mu + [A_mu, A_nu]\n- `yangMillsAction` : S[A] = -(1/2g^2) integral Tr(F wedge star F)\n- `isYangMillsSolution` : the Euler-Lagrange equation D star F = 0\n- `bianchi_identity` : DF = 0 (automatic from F = dA + A wedge A)\n\n## Index notation\n\nSpacetime indices mu, nu in {0,1,2,3}; Lie algebra indices a,b,c range over\na basis of g.  We use the mostly-plus (-,+,+,+) metric signature.\n\n## Implementation note\n\nThe field strength and covariant derivative take an explicit `bracket`\nfunction parameter instead of `[LieRing gAlg]` to avoid a typeclass\ndiamond: `[NormedAddCommGroup gAlg]` and `[LieRing gAlg]` each provide\nseparate `AddCommGroup` instances, making proofs about negation fail.\nThe bracket parameter keeps `NormedAddCommGroup` as the sole source of\nalgebraic operations.",
+      "body": "# Classical Yang-Mills Theory\n\n## Research by Gemini\n\n**What it is:** The generalization of Maxwell's equations of electromagnetism to non-Abelian Lie groups (like $SU(2)$ or $SU(3)$). The core geometrical definition utilizes the exterior derivative and Hodge star on principal fiber bundles: $d_A \\star F_A = 0$.\n\n**Role in PhysProof:** Before we can quantize Yang-Mills, we must define its classical geometrical structure. Per your `GEMINI.md` directives, focusing on the exterior algebra formulation bypasses the need for intensive analytic manifold integration initially.\n\nThis file formalises the classical Yang-Mills gauge theory on a\n4-dimensional Riemannian (or Lorentzian) manifold M with compact\nsimple structure group G.\n\n## Mathematical setup\n\n- `Connection` : a Lie-algebra-valued 1-form A on M (working in a trivial\n  bundle in a local patch; the global definition requires principal bundles)\n- `FieldStrength` (curvature) : F_{mu nu} = d_mu A_nu - d_nu A_mu + [A_mu, A_nu]\n- `yangMillsAction` : S[A] = -(1/2g^2) integral Tr(F wedge star F)\n- `isYangMillsSolution` : the Euler-Lagrange equation D star F = 0\n- `bianchi_identity` : DF = 0 (automatic from F = dA + A wedge A)\n\n## Index notation\n\nSpacetime indices mu, nu in {0,1,2,3}; Lie algebra indices a,b,c range over\na basis of g.  We use the mostly-plus (-,+,+,+) metric signature.\n\n## Implementation note\n\nThe field strength and covariant derivative take an explicit `bracket`\nfunction parameter instead of `[LieRing gAlg]` to avoid a typeclass\ndiamond: `[NormedAddCommGroup gAlg]` and `[LieRing gAlg]` each provide\nseparate `AddCommGroup` instances, making proofs about negation fail.\nThe bracket parameter keeps `NormedAddCommGroup` as the sole source of\nalgebraic operations.",
       "id": "ym_action",
       "label": "Yang-Mills Action",
       "phase": 2,
@@ -7709,6 +7719,16 @@
           "title": "Mathlib: Fderiv",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html",
           "type": "mathlib"
+        },
+        {
+          "title": "Baez & Muniain, *Gauge Fields, Knots and Gravity*",
+          "url": "https://doi.org/10.1142/2324",
+          "type": "textbook"
+        },
+        {
+          "title": "Nakahara, *Geometry, Topology and Physics*",
+          "url": "https://en.wikipedia.org/wiki/Geometry,_Topology_and_Physics",
+          "type": "textbook"
         }
       ],
       "axiom_count": 0,
@@ -7847,7 +7867,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/BlochTheory.lean",
-      "body": "# Bloch's Theorem and Band Structure\n\nThis file formalizes Bloch's theorem and the band structure of\ncrystalline solids. Bloch's theorem is the foundational result of\nsolid-state physics: it shows that electrons in a periodic potential\nhave wave functions labeled by a crystal momentum **k**, leading to\nthe band structure E_n(**k**) that determines whether a material is\na conductor, semiconductor, or insulator.\n\n## Main definitions\n\n* `PhysProof.BlochWave` -- a Bloch wave \u03c8_k(r) = e^{ik\u00b7r} u_k(r)\n* `PhysProof.BandStructure` -- the energy bands E_n(k)\n* `PhysProof.hasDirectBandGap` -- direct gap at a single k-point\n* `PhysProof.hasIndirectBandGap` -- indirect gap (min over k)\n\n## Physics context\n\nBloch's theorem states that the eigenstates of a periodic Hamiltonian\ncan be written as \u03c8_{n,k}(r) = e^{ik\u00b7r} u_{n,k}(r) where u has the\nperiodicity of the lattice. The quantum number k lives in the\n[Brillouin zone](https://en.wikipedia.org/wiki/Brillouin_zone).\nFor each k, there are discrete energy levels E_n(k) forming\n\"bands\" as k varies.\n\nA [band gap](https://en.wikipedia.org/wiki/Band_gap) exists when the\nmaximum of band n (valence band) is strictly below the minimum of\nband n+1 (conduction band) for ALL k in the Brillouin zone. This is\nthe indirect band gap. A direct band gap requires the extrema to occur\nat the same k-point (relevant for optical transitions).\n\n## Connection to Yang-Mills\n\nThe band gap in condensed matter is the physical analogue of the\n[mass gap](https://en.wikipedia.org/wiki/Mass_gap) in quantum field\ntheory. Proving a spectral gap in a lattice Hamiltonian is a key\nstep toward the Yang-Mills mass gap \u2014 both involve showing the\nspectrum of a Hamiltonian has a gap above the ground state.",
+      "body": "# Bloch's Theorem and Band Structure\n\n## Research by Gemini\n\n**What it is:** Formulates that the energy eigenstates for a particle in a periodic potential (like an electron in a crystal lattice) can be written as plane waves modulated by a periodic function. This leads to the formation of energy \"bands\" and \"gaps.\"\n\n**Role in PhysProof:** Found in your `CondensedMatter.BlochTheory` files. This represents finite-dimensional/lattice spectral theory. Structurally, proving band gaps for electrons in a lattice is a great \"warm-up\" theorem before tackling the infinite-dimensional QFT gap.\n\nThis file formalizes Bloch's theorem and the band structure of\ncrystalline solids. Bloch's theorem is the foundational result of\nsolid-state physics: it shows that electrons in a periodic potential\nhave wave functions labeled by a crystal momentum **k**, leading to\nthe band structure E_n(**k**) that determines whether a material is\na conductor, semiconductor, or insulator.\n\n## Main definitions\n\n* `PhysProof.BlochWave` -- a Bloch wave \u03c8_k(r) = e^{ik\u00b7r} u_k(r)\n* `PhysProof.BandStructure` -- the energy bands E_n(k)\n* `PhysProof.hasDirectBandGap` -- direct gap at a single k-point\n* `PhysProof.hasIndirectBandGap` -- indirect gap (min over k)\n\n## Physics context\n\nBloch's theorem states that the eigenstates of a periodic Hamiltonian\ncan be written as \u03c8_{n,k}(r) = e^{ik\u00b7r} u_{n,k}(r) where u has the\nperiodicity of the lattice. The quantum number k lives in the\n[Brillouin zone](https://en.wikipedia.org/wiki/Brillouin_zone).\nFor each k, there are discrete energy levels E_n(k) forming\n\"bands\" as k varies.\n\nA [band gap](https://en.wikipedia.org/wiki/Band_gap) exists when the\nmaximum of band n (valence band) is strictly below the minimum of\nband n+1 (conduction band) for ALL k in the Brillouin zone. This is\nthe indirect band gap. A direct band gap requires the extrema to occur\nat the same k-point (relevant for optical transitions).\n\n## Connection to Yang-Mills\n\nThe band gap in condensed matter is the physical analogue of the\n[mass gap](https://en.wikipedia.org/wiki/Mass_gap) in quantum field\ntheory. Proving a spectral gap in a lattice Hamiltonian is a key\nstep toward the Yang-Mills mass gap \u2014 both involve showing the\nspectrum of a Hamiltonian has a gap above the ground state.",
       "id": "bloch_theory",
       "label": "Bloch Theory",
       "phase": 1,
@@ -7861,7 +7881,7 @@
       "desc": "Bloch waves, band structure E_n(k), direct and indirect band gaps",
       "relevance": "Band structure is the k-space decomposition that reveals spectral gaps in crystals. The band gap in condensed matter is the physical analogue of the mass gap in QFT \u2014 proving a spectral gap in a lattice Hamiltonian is a key step toward Yang-Mills.",
       "diffRationale": "1 sorry (hasIndirectBandGap needs sup/inf). Clean mathematical definitions with BandStructure ordering axiomatized.",
-      "ref": "Ashcroft & Mermin, Solid State Physics, Ch. 8",
+      "ref": "Ashcroft & Mermin, Solid State Physics, Ch. 8 | https://en.wikipedia.org/wiki/Solid_State_Physics_(book)",
       "url": "https://en.wikipedia.org/wiki/Bloch%27s_theorem",
       "links": [
         {
@@ -7908,6 +7928,11 @@
           "title": "nLab: Bloch's theorem",
           "url": "https://ncatlab.org/nlab/show/Bloch+theorem",
           "type": "edu"
+        },
+        {
+          "title": "Ashcroft & Mermin, *Solid State Physics*",
+          "url": "https://en.wikipedia.org/wiki/Solid_State_Physics_(book)",
+          "type": "textbook"
         }
       ],
       "axiom_count": 0,
@@ -8043,7 +8068,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "body": "# Haag-Kastler Axioms (Algebraic Quantum Field Theory)\n\nThe Haag-Kastler axioms (also called AQFT) reformulate quantum field theory\nin purely algebraic terms: instead of field operators phi(x) acting on a\nHilbert space, one assigns a C*-algebra A(O) of observables to each open\nregion O of Minkowski spacetime. The net O -> A(O) encodes both the causal\nstructure and the quantum nature of the theory.\n\nThis framework has several advantages over the Wightman approach:\n- **Gauge invariance** is built in: only gauge-invariant observables appear.\n- **Superselection sectors** emerge naturally from inequivalent representations\n  of the net (the DHR theory of Doplicher, Haag, and Roberts).\n- **Haag's theorem** shows that the interaction picture fails for relativistic\n  QFT -- AQFT avoids this by never relying on a fixed Fock representation.\n\nThe Haag-Kastler and Wightman frameworks are related but not equivalent:\nunder suitable regularity conditions (Wightman -> Borchers -> Haag-Kastler),\na Wightman theory gives rise to a local net, and conversely a net with\nsufficiently nice properties yields Wightman fields.\n\n## The Haag-Kastler axioms\n\n**HK1 -- Isotony:** If O_1 c O_2 then A(O_1) embeds into A(O_2).\n**HK2 -- Locality (Einstein causality):** Spacelike-separated algebras commute.\n**HK3 -- Covariance:** The Poincare group acts by automorphisms on the net.\n**HK4 -- Vacuum:** A Poincare-invariant state omega on the quasilocal algebra.\n**HK5 -- Spectrum condition:** Positive energy in the GNS representation of omega.\n\n## Main definitions\n\n- `LocalAlgebraNet`  : a net of C*-algebras indexed by open regions\n- `HKTheory`         : structure packaging all 5 HK axioms\n- `GNS_Hilbert`      : GNS Hilbert space from a state on a C*-algebra\n- `HKTheory.hasMassGap` : mass gap via spectral gap in the GNS representation\n\n## Sorry status\n\nAll definitions are stubs. C*-algebra machinery uses Mathlib's `CStarAlgebra`.",
+      "body": "# Haag-Kastler Axioms (Algebraic Quantum Field Theory)\n\n## Research by Gemini\n\n**What it is:** Focuses entirely on the *algebras* of local observables assigned to different regions of spacetime, bypassing operator-valued distributions altogether. \n\n**Role in PhysProof:** While Wightman takes an analytic approach, Haag-Kastler takes an algebraic category-theory approach. Lean 4's strong algebraic systems (like nets of von Neumann algebras) might make aspects of Haag-Kastler easier to formulate.\n\nThe Haag-Kastler axioms (also called AQFT) reformulate quantum field theory\nin purely algebraic terms: instead of field operators phi(x) acting on a\nHilbert space, one assigns a C*-algebra A(O) of observables to each open\nregion O of Minkowski spacetime. The net O -> A(O) encodes both the causal\nstructure and the quantum nature of the theory.\n\nThis framework has several advantages over the Wightman approach:\n- **Gauge invariance** is built in: only gauge-invariant observables appear.\n- **Superselection sectors** emerge naturally from inequivalent representations\n  of the net (the DHR theory of Doplicher, Haag, and Roberts).\n- **Haag's theorem** shows that the interaction picture fails for relativistic\n  QFT -- AQFT avoids this by never relying on a fixed Fock representation.\n\nThe Haag-Kastler and Wightman frameworks are related but not equivalent:\nunder suitable regularity conditions (Wightman -> Borchers -> Haag-Kastler),\na Wightman theory gives rise to a local net, and conversely a net with\nsufficiently nice properties yields Wightman fields.\n\n## The Haag-Kastler axioms\n\n**HK1 -- Isotony:** If O_1 c O_2 then A(O_1) embeds into A(O_2).\n**HK2 -- Locality (Einstein causality):** Spacelike-separated algebras commute.\n**HK3 -- Covariance:** The Poincare group acts by automorphisms on the net.\n**HK4 -- Vacuum:** A Poincare-invariant state omega on the quasilocal algebra.\n**HK5 -- Spectrum condition:** Positive energy in the GNS representation of omega.\n\n## Main definitions\n\n- `LocalAlgebraNet`  : a net of C*-algebras indexed by open regions\n- `HKTheory`         : structure packaging all 5 HK axioms\n- `GNS_Hilbert`      : GNS Hilbert space from a state on a C*-algebra\n- `HKTheory.hasMassGap` : mass gap via spectral gap in the GNS representation\n\n## Sorry status\n\nAll definitions are stubs. C*-algebra machinery uses Mathlib's `CStarAlgebra`.",
       "id": "haag_kastler",
       "label": "Haag-Kastler AQFT",
       "phase": 3,
@@ -8108,7 +8133,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
-      "body": "# Osterwalder-Schrader Axioms\n\nThe Osterwalder-Schrader (OS) axioms reformulate quantum field theory in\nEuclidean signature, replacing Minkowski time t with imaginary time tau = it.\nThis \"Wick rotation\" transforms the oscillatory unitary group e^{-iHt} into\nthe decaying contraction semigroup e^{-H*tau}, which is far better behaved\nanalytically. Nearly all rigorous constructions of interacting QFTs (phi^4 in\n2D and 3D, Gross-Neveu, etc.) work in the Euclidean framework first.\n\nThe key insight is **reflection positivity** (OS2): the Euclidean time\nreflection tau -> -tau induces a positive-semidefinite inner product on\nobservables localized in the future half-space {tau > 0}. This is the\nEuclidean substitute for Hilbert-space unitarity, and it is what makes\nthe OS reconstruction theorem possible.\n\nFor the Yang-Mills mass gap problem, the OS axioms are central: the most\npromising attack strategy is to construct the Euclidean theory via lattice\ngauge theory, prove exponential decay of correlations (the Euclidean mass\ngap), and then invoke OS reconstruction to obtain the physical Minkowski\ntheory.\n\n## The OS axioms (Osterwalder-Schrader 1973/1975)\n\n**OS0 -- Schwinger functions:** There exists a sequence of tempered\n    distributions S_n in S'(R^{4n}) (the Schwinger functions / Euclidean\n    n-point functions).\n\n**OS1 -- Euclidean covariance:** The Schwinger functions are covariant\n    under the Euclidean group E(4) = O(4) x| R^4.\n\n**OS2 -- Reflection positivity:** For test functions supported in\n    the positive-time half-space {tau > 0}, the Euclidean inner product\n    defined by the Schwinger functions is positive semi-definite.\n\n**OS3 -- Permutation symmetry:** For bosons (resp. fermions), the\n    Schwinger functions are symmetric (resp. antisymmetric) under\n    permutation of arguments.\n\n**OS4 -- Cluster decomposition:** S_n(x_1,...,x_n) -> S_k(...) S_{n-k}(...)\n    as any group of arguments is translated to spatial infinity.\n\n## Main definitions\n\n- `SchwingerFunction`    : the n-point Schwinger function S_n\n- `OSTheory`             : structure packaging the OS axioms\n- `isReflectionPositive` : the key OS2 axiom for a measure\n- `OSTheory.hasMassGap`  : mass gap as exponential decay of S_2\n\n## Sorry status\n\nAll proofs and most definitions are `sorry`-filled stubs.",
+      "body": "# Osterwalder-Schrader Axioms\n\n## Research by Gemini\n\n**What it is:** The \"Euclidean\" equivalent of the Wightman axioms. By executing a Wick rotation (transforming real time $t$ to imaginary time $i\\tau$), the Minkowski spacetime becomes Euclidean. Path integrals become mathematically well-defined Gaussian measures modulo interacting parts.\n\n**Role in PhysProof:** A critical step. Establishing Yang-Mills on a lattice, taking the continuum limit, and then using the OS Reconstruction Theorem (specifically Reflection Positivity) is the standard rigorous mathematical path to defining a QFT.\n\nThe Osterwalder-Schrader (OS) axioms reformulate quantum field theory in\nEuclidean signature, replacing Minkowski time t with imaginary time tau = it.\nThis \"Wick rotation\" transforms the oscillatory unitary group e^{-iHt} into\nthe decaying contraction semigroup e^{-H*tau}, which is far better behaved\nanalytically. Nearly all rigorous constructions of interacting QFTs (phi^4 in\n2D and 3D, Gross-Neveu, etc.) work in the Euclidean framework first.\n\nThe key insight is **reflection positivity** (OS2): the Euclidean time\nreflection tau -> -tau induces a positive-semidefinite inner product on\nobservables localized in the future half-space {tau > 0}. This is the\nEuclidean substitute for Hilbert-space unitarity, and it is what makes\nthe OS reconstruction theorem possible.\n\nFor the Yang-Mills mass gap problem, the OS axioms are central: the most\npromising attack strategy is to construct the Euclidean theory via lattice\ngauge theory, prove exponential decay of correlations (the Euclidean mass\ngap), and then invoke OS reconstruction to obtain the physical Minkowski\ntheory.\n\n## The OS axioms (Osterwalder-Schrader 1973/1975)\n\n**OS0 -- Schwinger functions:** There exists a sequence of tempered\n    distributions S_n in S'(R^{4n}) (the Schwinger functions / Euclidean\n    n-point functions).\n\n**OS1 -- Euclidean covariance:** The Schwinger functions are covariant\n    under the Euclidean group E(4) = O(4) x| R^4.\n\n**OS2 -- Reflection positivity:** For test functions supported in\n    the positive-time half-space {tau > 0}, the Euclidean inner product\n    defined by the Schwinger functions is positive semi-definite.\n\n**OS3 -- Permutation symmetry:** For bosons (resp. fermions), the\n    Schwinger functions are symmetric (resp. antisymmetric) under\n    permutation of arguments.\n\n**OS4 -- Cluster decomposition:** S_n(x_1,...,x_n) -> S_k(...) S_{n-k}(...)\n    as any group of arguments is translated to spatial infinity.\n\n## Main definitions\n\n- `SchwingerFunction`    : the n-point Schwinger function S_n\n- `OSTheory`             : structure packaging the OS axioms\n- `isReflectionPositive` : the key OS2 axiom for a measure\n- `OSTheory.hasMassGap`  : mass gap as exponential decay of S_2\n\n## Sorry status\n\nAll proofs and most definitions are `sorry`-filled stubs.",
       "id": "os_axioms",
       "label": "OS Axioms",
       "phase": 3,
@@ -8142,7 +8167,7 @@
         },
         {
           "title": "Glimm & Jaffe, Quantum Physics",
-          "url": "https://doi.org/10.1007/978-1-4612-4728-9",
+          "url": "https://link.springer.com/book/10.1007/978-1-4612-6165-0",
           "type": "paper"
         },
         {
@@ -8315,7 +8340,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "body": "# Wightman Axioms\n\nThe Wightman axioms are the rigorous mathematical foundation for relativistic\nquantum field theory. Formulated by Arthur Wightman in the 1950s, they specify\nexactly what it means to have a mathematically well-defined QFT on Minkowski\nspacetime. The Clay Millennium Prize problem on Yang-Mills existence and mass\ngap asks for a non-trivial Wightman theory with gauge group SU(3) and a\nspectral gap above the vacuum.\n\nHistorically, physicists worked with perturbative expansions (Feynman diagrams)\nthat, while spectacularly successful for QED, lack rigorous mathematical\nfoundations. The Wightman axioms provide the target: any rigorous construction\nof a QFT must produce a structure satisfying these axioms.\n\n## The 7 Wightman axioms\n\n**W0 -- Hilbert space:** There is a separable complex Hilbert space H.\n**W1 -- Vacuum:** There is a unique unit vector Omega in H invariant under Poincare.\n**W2 -- Poincare covariance:** Strongly-continuous unitary representation on H.\n**W3 -- Spectral condition:** Energy-momentum spectrum in the forward light cone.\n**W4 -- Field operators:** Operator-valued tempered distributions phi(f).\n**W5 -- Regularity:** Fields defined on a common dense invariant domain D in H.\n**W6 -- Covariance:** Fields transform under Poincare by spin representation.\n**W7 -- Locality (microcausality):** Spacelike-separated fields commute (bosons) or anticommute (fermions).\n\n## Main definitions\n\n- `WightmanTheory`   : a structure packaging all 7 axioms\n- `hasMassGap`       : the Hamiltonian has a gap Delta > 0 above the vacuum\n- `isNontrivial`     : the theory is not just the Fock vacuum\n- `hasClassicalLimit`: the theory arises from a classical action\n\n## Sorry status\n\nAll axiom instances are `sorry`-filled; the structures are the contribution.",
+      "body": "# Wightman Axioms\n\n## Research by Gemini\n\n**What it is:** The first major attempt to put continuum QFT on a mathematically rigorous footing in Minkowski spacetime. The fields are defined strictly as **Operator-Valued Distributions** (OVDs) acting on a Hilbert space, rather than simple functions. It dictates rules like relativistic covariance, microcausality (fields commute at spacelike separations), and the spectrum condition (energy $\\ge 0$).\n\n**Role in PhysProof:** Standard physics textbooks play fast and loose with infinities. Wightman axioms are required to formalize what a Yang-Mills field *is* in Lean without causing logical contradictions.\n\nThe Wightman axioms are the rigorous mathematical foundation for relativistic\nquantum field theory. Formulated by Arthur Wightman in the 1950s, they specify\nexactly what it means to have a mathematically well-defined QFT on Minkowski\nspacetime. The Clay Millennium Prize problem on Yang-Mills existence and mass\ngap asks for a non-trivial Wightman theory with gauge group SU(3) and a\nspectral gap above the vacuum.\n\nHistorically, physicists worked with perturbative expansions (Feynman diagrams)\nthat, while spectacularly successful for QED, lack rigorous mathematical\nfoundations. The Wightman axioms provide the target: any rigorous construction\nof a QFT must produce a structure satisfying these axioms.\n\n## The 7 Wightman axioms\n\n**W0 -- Hilbert space:** There is a separable complex Hilbert space H.\n**W1 -- Vacuum:** There is a unique unit vector Omega in H invariant under Poincare.\n**W2 -- Poincare covariance:** Strongly-continuous unitary representation on H.\n**W3 -- Spectral condition:** Energy-momentum spectrum in the forward light cone.\n**W4 -- Field operators:** Operator-valued tempered distributions phi(f).\n**W5 -- Regularity:** Fields defined on a common dense invariant domain D in H.\n**W6 -- Covariance:** Fields transform under Poincare by spin representation.\n**W7 -- Locality (microcausality):** Spacelike-separated fields commute (bosons) or anticommute (fermions).\n\n## Main definitions\n\n- `WightmanTheory`   : a structure packaging all 7 axioms\n- `hasMassGap`       : the Hamiltonian has a gap Delta > 0 above the vacuum\n- `isNontrivial`     : the theory is not just the Fock vacuum\n- `hasClassicalLimit`: the theory arises from a classical action\n\n## Sorry status\n\nAll axiom instances are `sorry`-filled; the structures are the contribution.",
       "id": "wightman",
       "label": "Wightman Axioms",
       "phase": 3,
@@ -8892,7 +8917,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "body": "# Epstein-Glaser Renormalization (Causal Perturbation Theory)\n\nThe Epstein-Glaser approach (1973) provides a mathematically rigorous framework\nfor perturbative renormalization in quantum field theory. Unlike traditional\nmethods that introduce UV cutoffs and perform dubious subtractions of\ninfinities, the EG method constructs the renormalized theory directly:\n\n**Core idea:** Time-ordered products T_n(x_1,...,x_n) of field operators are\ndefined inductively using causality. When all arguments are causally ordered\n(no two points spacelike-separated), the T-product is uniquely determined.\nThe non-trivial step is extending T_n to coincident points (the diagonals\nx_i = x_j), where the traditional approach encounters UV divergences.\n\n**Renormalization = distribution extension:** The T-products away from\ndiagonals are well-defined distributions on R^{4n} \\ diagonals. Extending\nthem to all of R^{4n} is a mathematically well-posed problem in distribution\ntheory. The extension exists (by a theorem of Hormander) but is not unique --\nthe ambiguity is precisely the renormalization freedom, parameterized by\nfinitely many constants at each order (the renormalization conditions).\n\nThe Steinmann scaling degree sd(T) controls the singularity: if sd(T) < 4n,\nthe extension is unique; otherwise there is an ambiguity of order\nsd(T) - 4n + 1 derivatives of delta functions at the diagonal.\n\n## Main definitions\n\n* `causallyPrecedes` -- causal ordering on Minkowski spacetime\n* `spacelikeSeparated` -- spacelike separation of spacetime points\n* `scalingDegree` -- Steinmann scaling degree of a distribution\n* `distribution_extension_exists` -- extension of distributions across diagonals\n* `timeOrderedProduct` -- inductively defined T-products (Bogoliubov construction)",
+      "body": "# Epstein-Glaser Renormalization (Causal Perturbation Theory)\n\n## Research by Gemini\n\n**What it is:** Traditional physics renormalization relies on inserting infinities to cancel infinities, which is mathematically abhorrent. Epstein-Glaser rigorously formulates perturbative QFT by treating renormalization as the careful mathematical extension of time-ordered distributions to diagonals in coordinate space.\n\n**Role in PhysProof:** Provides the robust blueprint for defining interacting quantum fields without running into mathematical paradoxes inside the Lean typechecker.\n\nThe Epstein-Glaser approach (1973) provides a mathematically rigorous framework\nfor perturbative renormalization in quantum field theory. Unlike traditional\nmethods that introduce UV cutoffs and perform dubious subtractions of\ninfinities, the EG method constructs the renormalized theory directly:\n\n**Core idea:** Time-ordered products T_n(x_1,...,x_n) of field operators are\ndefined inductively using causality. When all arguments are causally ordered\n(no two points spacelike-separated), the T-product is uniquely determined.\nThe non-trivial step is extending T_n to coincident points (the diagonals\nx_i = x_j), where the traditional approach encounters UV divergences.\n\n**Renormalization = distribution extension:** The T-products away from\ndiagonals are well-defined distributions on R^{4n} \\ diagonals. Extending\nthem to all of R^{4n} is a mathematically well-posed problem in distribution\ntheory. The extension exists (by a theorem of Hormander) but is not unique --\nthe ambiguity is precisely the renormalization freedom, parameterized by\nfinitely many constants at each order (the renormalization conditions).\n\nThe Steinmann scaling degree sd(T) controls the singularity: if sd(T) < 4n,\nthe extension is unique; otherwise there is an ambiguity of order\nsd(T) - 4n + 1 derivatives of delta functions at the diagonal.\n\n## Main definitions\n\n* `causallyPrecedes` -- causal ordering on Minkowski spacetime\n* `spacelikeSeparated` -- spacelike separation of spacetime points\n* `scalingDegree` -- Steinmann scaling degree of a distribution\n* `distribution_extension_exists` -- extension of distributions across diagonals\n* `timeOrderedProduct` -- inductively defined T-products (Bogoliubov construction)",
       "id": "epstein_glaser",
       "label": "Epstein-Glaser",
       "phase": 3,
@@ -8949,6 +8974,11 @@
           "title": "Schwartz space deriv (Mathlib)",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace/Deriv.html",
           "type": "mathlib"
+        },
+        {
+          "title": "G\u00fcnter Scharf, *Finite Quantum Electrodynamics: The Causal Approach*",
+          "url": "https://link.springer.com/book/10.1007/978-3-642-63345-4",
+          "type": "textbook"
         }
       ],
       "axiom_count": 0,
@@ -9423,7 +9453,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "body": "# Spectral Gap Undecidability (Cubitt-Perez-Garcia-Wolf 2015)\n\nThis file states the theorem that determining whether an arbitrary\nlattice Hamiltonian has a [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))\nis algorithmically [undecidable](https://en.wikipedia.org/wiki/Undecidable_problem).\n\n## Main definitions\n\n* `PhysProof.LatticeHamiltonianDesc` -- finite description of a translation-invariant lattice Hamiltonian\n* `PhysProof.LatticeHamiltonianDesc.hasSpectralGap` -- whether the gap survives the thermodynamic limit\n\n## Main results\n\n* `PhysProof.spectral_gap_undecidable` -- no algorithm can decide the spectral\n  gap for all translation-invariant 2D lattice Hamiltonians\n* `PhysProof.gap_detector_correct_but_not_universal` -- the BF gap detector\n  correctly decides finite spectra, but no program can decide all lattice gaps\n* `PhysProof.finite_lattice_gap_decidable` -- finite lattice gaps ARE decidable (no sorry)\n\n## The irony\n\nTransistors exist because of a spectral gap (the [band gap](https://en.wikipedia.org/wiki/Band_gap)\nof silicon). Transistors perform computation. But computation cannot, in\ngeneral, determine whether a spectral gap exists.\n\nMore precisely: the very substrate of digital computation\n([semiconductor](https://en.wikipedia.org/wiki/Semiconductor) band gap)\nis an instance of a property (spectral gap) that is undecidable in general.\nThe machine that owes its existence to a spectral gap cannot determine\nspectral gaps.\n\n## The proof structure\n\nThe proof reduces from the [halting problem](https://en.wikipedia.org/wiki/Halting_problem):\ngiven a Turing machine M, construct a Hamiltonian H_M such that\n- If M halts, H_M is gapless\n- If M does not halt, H_M is gapped\n\nSince the halting problem is undecidable (Turing, 1936), so is the\nspectral gap. The [Cubitt-Perez-Garcia-Wolf paper](https://arxiv.org/abs/1502.04573)\n(146 pages) constructs H_M using aperiodic tilings and quantum phase\nestimation.\n\n## Connection to Yang-Mills\n\nThe [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nasks about a *specific* Hamiltonian (the Yang-Mills Hamiltonian), not an\narbitrary one. Undecidability does not imply the Yang-Mills mass gap is\nunprovable -- it means there is no *uniform* algorithm. The specific\nstructure of Yang-Mills (gauge symmetry, asymptotic freedom) may well\nallow a proof. This is the deepest tension in the project: the general\nproblem is undecidable, but specific instances can be resolved.",
+      "body": "# Spectral Gap Undecidability (Cubitt-Perez-Garcia-Wolf 2015)\n\n## Research by Gemini\n\n**What it is:** A breakthrough theorem from quantum information theory which proves that determining if an arbitrary 2D quantum lattice spin model has a spectral gap (or is gapless) is Turing-undecidable. \n\n**Role in PhysProof:** Lives in the `ItFromBit` folder. *Note: Per your project rules, this track is currently deprioritized as a large enumerator trap, but it represents the theoretical limit of automated physics proving.*\n\nThis file states the theorem that determining whether an arbitrary\nlattice Hamiltonian has a [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))\nis algorithmically [undecidable](https://en.wikipedia.org/wiki/Undecidable_problem).\n\n## Main definitions\n\n* `PhysProof.LatticeHamiltonianDesc` -- finite description of a translation-invariant lattice Hamiltonian\n* `PhysProof.LatticeHamiltonianDesc.hasSpectralGap` -- whether the gap survives the thermodynamic limit\n\n## Main results\n\n* `PhysProof.spectral_gap_undecidable` -- no algorithm can decide the spectral\n  gap for all translation-invariant 2D lattice Hamiltonians\n* `PhysProof.gap_detector_correct_but_not_universal` -- the BF gap detector\n  correctly decides finite spectra, but no program can decide all lattice gaps\n* `PhysProof.finite_lattice_gap_decidable` -- finite lattice gaps ARE decidable (no sorry)\n\n## The irony\n\nTransistors exist because of a spectral gap (the [band gap](https://en.wikipedia.org/wiki/Band_gap)\nof silicon). Transistors perform computation. But computation cannot, in\ngeneral, determine whether a spectral gap exists.\n\nMore precisely: the very substrate of digital computation\n([semiconductor](https://en.wikipedia.org/wiki/Semiconductor) band gap)\nis an instance of a property (spectral gap) that is undecidable in general.\nThe machine that owes its existence to a spectral gap cannot determine\nspectral gaps.\n\n## The proof structure\n\nThe proof reduces from the [halting problem](https://en.wikipedia.org/wiki/Halting_problem):\ngiven a Turing machine M, construct a Hamiltonian H_M such that\n- If M halts, H_M is gapless\n- If M does not halt, H_M is gapped\n\nSince the halting problem is undecidable (Turing, 1936), so is the\nspectral gap. The [Cubitt-Perez-Garcia-Wolf paper](https://arxiv.org/abs/1502.04573)\n(146 pages) constructs H_M using aperiodic tilings and quantum phase\nestimation.\n\n## Connection to Yang-Mills\n\nThe [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nasks about a *specific* Hamiltonian (the Yang-Mills Hamiltonian), not an\narbitrary one. Undecidability does not imply the Yang-Mills mass gap is\nunprovable -- it means there is no *uniform* algorithm. The specific\nstructure of Yang-Mills (gauge symmetry, asymptotic freedom) may well\nallow a proof. This is the deepest tension in the project: the general\nproblem is undecidable, but specific instances can be resolved.",
       "id": "gap_undecidability",
       "label": "Gap Undecidability",
       "phase": 4,
@@ -9494,7 +9524,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "body": "# Yang-Mills Existence and Mass Gap\n\nThis file states the [Clay Millennium Prize Problem](https://en.wikipedia.org/wiki/Millennium_Prize_Problems):\n\n  *For any compact simple gauge group G, there exists a non-trivial\n   quantum [Yang-Mills theory](https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory)\n   on R^4 satisfying the [Wightman axioms](https://en.wikipedia.org/wiki/Wightman_axioms)\n   whose Hamiltonian has a [mass gap](https://en.wikipedia.org/wiki/Mass_gap)\n   Delta > 0.*\n\n## Problem statement\n\nThe [official problem](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf)\n(Jaffe & Witten, 2000) asks to:\n\n1. **Prove existence:** Construct a quantum Yang-Mills theory for any\n   compact simple gauge group G. The theory must satisfy the\n   [Wightman axioms](https://en.wikipedia.org/wiki/Wightman_axioms)\n   (or [Osterwalder-Schrader axioms](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms)).\n\n2. **Prove mass gap:** Show that in the vacuum representation, the\n   Hamiltonian H has a [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics)):\n   sigma(H) in {0} union [Delta, infinity) for some Delta > 0.\n\n## Why this matters\n\nThe [mass gap](https://en.wikipedia.org/wiki/Mass_gap) explains\n[confinement](https://en.wikipedia.org/wiki/Color_confinement): why quarks\nare never observed in isolation, why the strong force has finite range, and\nwhy protons and neutrons have mass. Without a mass gap, there would be no\nstable hadrons, no atoms, no chemistry, no life.\n\n[Asymptotic freedom](https://en.wikipedia.org/wiki/Asymptotic_freedom)\n(Gross-Wilczek-Politzer, Nobel 2004) shows the coupling constant decreases\nat high energies, but the low-energy behavior -- where the mass gap lives --\nis non-perturbative and remains unproven.\n\n## Main definitions\n\n* `PhysProof.yangMillsFieldContent` -- the field content of Yang-Mills theory\n* `PhysProof.yang_mills_existence_and_mass_gap` -- **THE MILLENNIUM PRIZE THEOREM**\n\n## Partial results\n\n* `PhysProof.yang_mills_lattice_mass_gap` -- mass gap on finite lattice (provable)\n* `PhysProof.yang_mills_3d_mass_gap` -- mass gap in 3D (known, not formalized)\n* `PhysProof.free_scalar_has_mass_gap` -- free field mass gap (sanity check)\n* `PhysProof.yang_mills_it_from_bit` -- Wheeler's \"It from Bit\" for Yang-Mills\n\n## Attack strategies\n\nTwo strategies are encoded in PhysProof:\n1. **Lattice strategy** (`MassGapFromLattice.lean`): Discretize spacetime,\n   prove the gap on a finite [lattice](https://en.wikipedia.org/wiki/Lattice_gauge_theory),\n   take the [continuum limit](https://en.wikipedia.org/wiki/Continuum_limit).\n2. **Euclidean strategy** (`MassGapFromOS.lean`): Construct the\n   [Euclidean theory](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms),\n   prove exponential decay of Schwinger functions, reconstruct via OS.\n\nBoth converge to the same theorem statement in this file.\n\n## Status in PhysProof\n\n- [x] Theorem stated (this file)\n- [x] Yang-Mills classical field theory (`YangMillsClassical.lean`)\n- [x] Wightman axioms (`WightmanAxioms.lean`)\n- [x] Lattice strategy scaffold (`MassGapFromLattice.lean`)\n- [x] OS strategy scaffold (`MassGapFromOS.lean`)\n- [x] It from Bit bridge (`ItFromBitBridge.lean`)\n- [ ] Proof -- **OPEN PROBLEM** (Prize: $1,000,000 USD)",
+      "body": "# Yang-Mills Existence and Mass Gap\n\n## Research by Gemini\n\n**What it is:** The literal Millennium Prize Problem. The statement requires two things: 1) Construct a 4D Quantum Yang-Mills theory rigorously for a compact simple gauge group $G$, and 2) Prove that the lowest energy state above the vacuum exists and is strictly positive ($\\Delta > 0$).\n\n**Role in PhysProof:** The final boss module of the repository!\n\nThis file states the [Clay Millennium Prize Problem](https://en.wikipedia.org/wiki/Millennium_Prize_Problems):\n\n  *For any compact simple gauge group G, there exists a non-trivial\n   quantum [Yang-Mills theory](https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory)\n   on R^4 satisfying the [Wightman axioms](https://en.wikipedia.org/wiki/Wightman_axioms)\n   whose Hamiltonian has a [mass gap](https://en.wikipedia.org/wiki/Mass_gap)\n   Delta > 0.*\n\n## Problem statement\n\nThe [official problem](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf)\n(Jaffe & Witten, 2000) asks to:\n\n1. **Prove existence:** Construct a quantum Yang-Mills theory for any\n   compact simple gauge group G. The theory must satisfy the\n   [Wightman axioms](https://en.wikipedia.org/wiki/Wightman_axioms)\n   (or [Osterwalder-Schrader axioms](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms)).\n\n2. **Prove mass gap:** Show that in the vacuum representation, the\n   Hamiltonian H has a [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics)):\n   sigma(H) in {0} union [Delta, infinity) for some Delta > 0.\n\n## Why this matters\n\nThe [mass gap](https://en.wikipedia.org/wiki/Mass_gap) explains\n[confinement](https://en.wikipedia.org/wiki/Color_confinement): why quarks\nare never observed in isolation, why the strong force has finite range, and\nwhy protons and neutrons have mass. Without a mass gap, there would be no\nstable hadrons, no atoms, no chemistry, no life.\n\n[Asymptotic freedom](https://en.wikipedia.org/wiki/Asymptotic_freedom)\n(Gross-Wilczek-Politzer, Nobel 2004) shows the coupling constant decreases\nat high energies, but the low-energy behavior -- where the mass gap lives --\nis non-perturbative and remains unproven.\n\n## Main definitions\n\n* `PhysProof.yangMillsFieldContent` -- the field content of Yang-Mills theory\n* `PhysProof.yang_mills_existence_and_mass_gap` -- **THE MILLENNIUM PRIZE THEOREM**\n\n## Partial results\n\n* `PhysProof.yang_mills_lattice_mass_gap` -- mass gap on finite lattice (provable)\n* `PhysProof.yang_mills_3d_mass_gap` -- mass gap in 3D (known, not formalized)\n* `PhysProof.free_scalar_has_mass_gap` -- free field mass gap (sanity check)\n* `PhysProof.yang_mills_it_from_bit` -- Wheeler's \"It from Bit\" for Yang-Mills\n\n## Attack strategies\n\nTwo strategies are encoded in PhysProof:\n1. **Lattice strategy** (`MassGapFromLattice.lean`): Discretize spacetime,\n   prove the gap on a finite [lattice](https://en.wikipedia.org/wiki/Lattice_gauge_theory),\n   take the [continuum limit](https://en.wikipedia.org/wiki/Continuum_limit).\n2. **Euclidean strategy** (`MassGapFromOS.lean`): Construct the\n   [Euclidean theory](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms),\n   prove exponential decay of Schwinger functions, reconstruct via OS.\n\nBoth converge to the same theorem statement in this file.\n\n## Status in PhysProof\n\n- [x] Theorem stated (this file)\n- [x] Yang-Mills classical field theory (`YangMillsClassical.lean`)\n- [x] Wightman axioms (`WightmanAxioms.lean`)\n- [x] Lattice strategy scaffold (`MassGapFromLattice.lean`)\n- [x] OS strategy scaffold (`MassGapFromOS.lean`)\n- [x] It from Bit bridge (`ItFromBitBridge.lean`)\n- [ ] Proof -- **OPEN PROBLEM** (Prize: $1,000,000 USD)",
       "id": "ym_mass_gap",
       "label": "Yang-Mills Mass Gap",
       "phase": 5,

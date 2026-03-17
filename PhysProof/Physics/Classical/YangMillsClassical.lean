@@ -21,8 +21,16 @@ links:
   - Jaffe & Witten, problem statement (PDF) | https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf | paper
   - Bleecker, Gauge Theory and Variational Principles | https://store.doverpublications.com/products/9780486445465 | textbook
   - Mathlib: Fderiv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html | mathlib
+  - Baez & Muniain, *Gauge Fields, Knots and Gravity* | https://doi.org/10.1142/2324 | textbook
+  - Nakahara, *Geometry, Topology and Physics* | https://en.wikipedia.org/wiki/Geometry,_Topology_and_Physics | textbook
 ---
 # Classical Yang-Mills Theory
+
+## Research by Gemini
+
+**What it is:** The generalization of Maxwell's equations of electromagnetism to non-Abelian Lie groups (like $SU(2)$ or $SU(3)$). The core geometrical definition utilizes the exterior derivative and Hodge star on principal fiber bundles: $d_A \star F_A = 0$.
+
+**Role in PhysProof:** Before we can quantize Yang-Mills, we must define its classical geometrical structure. Per your `GEMINI.md` directives, focusing on the exterior algebra formulation bypasses the need for intensive analytic manifold integration initially.
 
 This file formalises the classical Yang-Mills gauge theory on a
 4-dimensional Riemannian (or Lorentzian) manifold M with compact

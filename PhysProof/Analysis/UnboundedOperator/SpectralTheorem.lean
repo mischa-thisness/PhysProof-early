@@ -21,8 +21,15 @@ links:
   - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
   - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
   - Mathlib PR #36520: Compact self-adjoint spectral theorem | https://github.com/leanprover-community/mathlib4/pull/36520 | mathlib
+  - Hall, *Quantum Theory for Mathematicians* | https://link.springer.com/book/10.1007/978-1-4614-7116-5 | textbook
 ---
 # The Spectral Theorem for Unbounded Self-Adjoint Operators
+
+## Research by Gemini
+
+**What it is:** In finite-dimensional linear algebra, symmetric matrices can be diagonalized. The Spectral Theorem extends this to infinite-dimensional Hilbert spaces for *unbounded* self-adjoint operators (like position and momentum). It rigorously defines how to apply functions to these operators (e.g., fractional powers via `CFC.rpow` in your `PVMBridge.lean`).
+
+**Role in PhysProof:** This is the bedrock for defining the spectrum (energy levels) of the Hamiltonian in Quantum Mechanics and Field Theory. Without it, you cannot formally define what a "mass gap" is.
 
 This file states the spectral theorem for unbounded self-adjoint operators
 on a Hilbert space: every self-adjoint operator is unitarily equivalent

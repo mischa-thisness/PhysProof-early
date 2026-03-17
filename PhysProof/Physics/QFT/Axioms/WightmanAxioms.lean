@@ -24,6 +24,12 @@ links:
 ---
 # Wightman Axioms
 
+## Research by Gemini
+
+**What it is:** The first major attempt to put continuum QFT on a mathematically rigorous footing in Minkowski spacetime. The fields are defined strictly as **Operator-Valued Distributions** (OVDs) acting on a Hilbert space, rather than simple functions. It dictates rules like relativistic covariance, microcausality (fields commute at spacelike separations), and the spectrum condition (energy $\ge 0$).
+
+**Role in PhysProof:** Standard physics textbooks play fast and loose with infinities. Wightman axioms are required to formalize what a Yang-Mills field *is* in Lean without causing logical contradictions.
+
 The Wightman axioms are the rigorous mathematical foundation for relativistic
 quantum field theory. Formulated by Arthur Wightman in the 1950s, they specify
 exactly what it means to have a mathematically well-defined QFT on Minkowski

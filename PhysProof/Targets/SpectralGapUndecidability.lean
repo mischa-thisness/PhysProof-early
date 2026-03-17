@@ -24,6 +24,12 @@ links:
 ---
 # Spectral Gap Undecidability (Cubitt-Perez-Garcia-Wolf 2015)
 
+## Research by Gemini
+
+**What it is:** A breakthrough theorem from quantum information theory which proves that determining if an arbitrary 2D quantum lattice spin model has a spectral gap (or is gapless) is Turing-undecidable. 
+
+**Role in PhysProof:** Lives in the `ItFromBit` folder. *Note: Per your project rules, this track is currently deprioritized as a large enumerator trap, but it represents the theoretical limit of automated physics proving.*
+
 This file states the theorem that determining whether an arbitrary
 lattice Hamiltonian has a [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))
 is algorithmically [undecidable](https://en.wikipedia.org/wiki/Undecidable_problem).

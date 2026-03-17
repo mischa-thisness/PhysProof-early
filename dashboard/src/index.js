@@ -1820,10 +1820,12 @@ function renderGraph() {
     var isPlanned = n.status === "planned";
     var isCriticalNode = !!CRITICAL_NODES[n.id];
     var isAudit = !!n.audit;
-    var nodeStroke = isSelected ? sc : isAudit ? '#D97706' : isPlanned ? '#3a3a50' : isCriticalNode ? '#3B82F6' : '#4a4a4a';
-    var nodeStrokeW = isSelected ? 1.5 : isAudit ? 1.2 : isCriticalNode ? 1.5 : 1;
-    var nodeFill = isSelected ? '#222' : isAudit ? '#15120d' : isPlanned ? '#131318' : '#191919';
-    var nodeDash = isAudit ? ' stroke-dasharray="5 2"' : isPlanned ? ' stroke-dasharray="4 2"' : '';
+    var isProvenNode = !isAudit && !isPlanned && n.status === 'done' && n.sorry === 0 && !n.axiom_count;
+    var isAxiomNode = !isAudit && !isPlanned && n.status === 'done' && n.sorry === 0 && n.axiom_count > 0;
+    var nodeStroke = isSelected ? sc : isProvenNode ? '#1D9E75' : isAxiomNode ? '#D4A017' : isAudit ? '#D97706' : isPlanned ? '#3a3a50' : isCriticalNode ? '#3B82F6' : '#4a4a4a';
+    var nodeStrokeW = isSelected ? 1.5 : isProvenNode ? 1.5 : isAxiomNode ? 1.2 : isAudit ? 1.2 : isCriticalNode ? 1.5 : 1;
+    var nodeFill = isSelected ? '#222' : isProvenNode ? '#0f1f18' : isAxiomNode ? '#1f1a0f' : isAudit ? '#15120d' : isPlanned ? '#131318' : '#191919';
+    var nodeDash = isAudit ? ' stroke-dasharray="5 2"' : isAxiomNode ? ' stroke-dasharray="3 1.5"' : isPlanned ? ' stroke-dasharray="4 2"' : '';
     svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5"'
       + ' fill="'+nodeFill+'"'
       + ' stroke="'+nodeStroke+'"'
@@ -1848,18 +1850,36 @@ function renderGraph() {
       + esc(trunc(n.label, labelLen)) + '</text>';
 
     // Bottom-right label: audit gap/done vs sorry count
-    var isProven = !isAudit && !isPlanned && n.status === 'done' && n.sorry === 0 && !n.axiom_count;
-    var isAxiomatized = !isAudit && !isPlanned && n.status === 'done' && n.sorry === 0 && n.axiom_count > 0;
+    var isProven = isProvenNode;
+    var isAxiomatized = isAxiomNode;
     var bottomRight = isAudit ? (n.status === 'done' ? '\u2713 audit' : 'gap') : isPlanned ? 'planned' : isProven ? 'proven' : isAxiomatized ? 'axiomatized' : n.sorry+' sorry';
-    var bottomColor = isAudit ? '#92400E' : isPlanned ? '#666' : isProven ? '#1D9E75' : isAxiomatized ? '#D4A017' : '#999';
+    var bottomColor = isAudit ? '#92400E' : isPlanned ? '#666' : isProven ? (isCriticalNode ? '#3B82F6' : '#1D9E75') : isAxiomatized ? '#D4A017' : '#999';
     // Physics pattern background for proven/axiomatized nodes
-    if (isProven) {
-      var patId = 'pp-' + n.id;
+    if (isProvenNode) {
+      // Use node-specific pattern if defined, otherwise generate one on the fly
+      var knownPatterns = {schwartz:1,adjoint:1,unbounded_basic:1,convention:1,bf_interpreter:1,phys_constants:1,units:1,bloch_theory:1};
+      var patId = knownPatterns[n.id] ? 'pp-' + n.id : 'pp-proven';
+      // For new proven nodes, dynamically create a unique pattern based on node id hash
+      if (!knownPatterns[n.id]) {
+        var hash = 0;
+        for (var ci = 0; ci < n.id.length; ci++) hash = ((hash << 5) - hash) + n.id.charCodeAt(ci);
+        hash = Math.abs(hash);
+        var pw = 18 + (hash % 20);
+        var ph = 10 + (hash % 16);
+        var pa = hash % 360;
+        var dynId = 'pp-dyn-' + n.id.replace(/[^a-zA-Z0-9]/g,'');
+        svg += '<defs><pattern id="' + dynId + '" patternUnits="userSpaceOnUse" width="' + pw + '" height="' + ph + '" patternTransform="rotate(' + pa + ')">'
+          + '<path d="M0 ' + (ph/2) + ' Q' + (pw/4) + ' 0 ' + (pw/2) + ' ' + (ph/2) + ' Q' + (3*pw/4) + ' ' + ph + ' ' + pw + ' ' + (ph/2) + '" fill="none" stroke="#1D9E75" stroke-width="0.8" opacity="0.22"/>'
+          + '<path d="M0 ' + (ph*0.7) + ' Q' + (pw/4) + ' ' + (ph*0.3) + ' ' + (pw/2) + ' ' + (ph*0.7) + ' Q' + (3*pw/4) + ' ' + (ph*1.1) + ' ' + pw + ' ' + (ph*0.7) + '" fill="none" stroke="#1D9E75" stroke-width="0.5" opacity="0.14"/>'
+          + '</pattern></defs>';
+        patId = dynId;
+      }
       var patRef = 'url(#' + patId + ')';
+      var provenGlowColor = isCriticalNode ? '#3B82F6' : '#22FFAA';
       svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5" fill="'+patRef+'"/>';
-      // Steady glow border — 80% default, 100% when selected
+      // Steady glow border — 80% default, 100% when selected; blue for critical path nodes
       svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5"'
-        + ' fill="none" stroke="#22FFAA" stroke-width="2" filter="url(#proven-glow-filter)"'
+        + ' fill="none" stroke="'+provenGlowColor+'" stroke-width="2" filter="url(#proven-glow-filter)"'
         + ' opacity="'+(isSelected ? '1' : '0.8')+'"/>';
     } else if (isAxiomatized) {
       var axPatId = 'pp-' + n.id;

@@ -28,6 +28,12 @@ links:
 ---
 # Yang-Mills Existence and Mass Gap
 
+## Research by Gemini
+
+**What it is:** The literal Millennium Prize Problem. The statement requires two things: 1) Construct a 4D Quantum Yang-Mills theory rigorously for a compact simple gauge group $G$, and 2) Prove that the lowest energy state above the vacuum exists and is strictly positive ($\Delta > 0$).
+
+**Role in PhysProof:** The final boss module of the repository!
+
 This file states the [Clay Millennium Prize Problem](https://en.wikipedia.org/wiki/Millennium_Prize_Problems):
 
   *For any compact simple gauge group G, there exists a non-trivial

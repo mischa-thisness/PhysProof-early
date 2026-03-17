@@ -23,6 +23,12 @@ links:
 ---
 # Noether's Theorem
 
+## Research by Gemini
+
+**What it is:** Every continuous, differentiable symmetry of the action of a physical system generates a corresponding conservation law. For example, time translation invariance yields energy conservation; global gauge phase invariance yields charge conservation.
+
+**Role in PhysProof:** Serves as the classical precursor for understanding conserved currents and charges before they are quantized into operators.
+
 Symmetries of the action functional correspond to conserved quantities
 (conservation laws) along solutions of the Euler-Lagrange equations.
 
@@ -155,6 +161,54 @@ private lemma fderiv_apply_eq_deriv_mul (f : ℝ → ℝ) (x v : ℝ) :
   have h1 : (fderiv ℝ f x) v = (fderiv ℝ f x) (v • (1 : ℝ)) := by simp [mul_one]
   rw [h1, map_smul, smul_eq_mul, mul_comm, fderiv_apply_one_eq_deriv]
 
+/-- Partial derivative decomposition for the Fréchet derivative on ℝ × ℝ.
+
+    For a differentiable function F : ℝ × ℝ → ℝ, the total derivative decomposes
+    into partial derivatives: fderiv F (x,y) (h,k) = ∂₁F(x,y)·h + ∂₂F(x,y)·k. -/
+private lemma fderiv_pair_apply {F : ℝ × ℝ → ℝ} {x y h k : ℝ}
+    (hF : DifferentiableAt ℝ F (x, y)) :
+    fderiv ℝ F (x, y) (h, k) =
+      deriv (fun x' => F (x', y)) x * h + deriv (fun y' => F (x, y')) y * k := by
+  -- Decompose (h, k) = (h, 0) + (0, k) and use linearity
+  have hsplit : (h, k) = (h, (0 : ℝ)) + ((0 : ℝ), k) := by simp
+  rw [hsplit, map_add]
+  -- Chain rule gives fderiv of partial applications
+  have hFd := hF.hasFDerivAt
+  have hleft : HasFDerivAt (fun x' => F (x', y))
+      ((fderiv ℝ F (x, y)).comp (ContinuousLinearMap.inl ℝ ℝ ℝ)) x :=
+    HasFDerivAt.comp x hFd (hasFDerivAt_prodMk_left (𝕜 := ℝ) x y)
+  have hright : HasFDerivAt (fun y' => F (x, y'))
+      ((fderiv ℝ F (x, y)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ)) y :=
+    HasFDerivAt.comp y hFd (hasFDerivAt_prodMk_right (𝕜 := ℝ) x y)
+  congr 1
+  · -- fderiv F (x,y) (h, 0) = deriv (· , y) x * h
+    have : fderiv ℝ F (x, y) (h, (0 : ℝ)) =
+        ((fderiv ℝ F (x, y)).comp (ContinuousLinearMap.inl ℝ ℝ ℝ)) h := by
+      simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply]
+    rw [this, ← hleft.fderiv, fderiv_apply_eq_deriv_mul]
+  · -- fderiv F (x,y) (0, k) = deriv (x, ·) y * k
+    have : fderiv ℝ F (x, y) ((0 : ℝ), k) =
+        ((fderiv ℝ F (x, y)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ)) k := by
+      simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply]
+    rw [this, ← hright.fderiv, fderiv_apply_eq_deriv_mul]
+
+/-- Chain rule for a differentiable function of two real variables along a curve.
+
+    If F : ℝ × ℝ → ℝ is differentiable at (f(t), g(t)) and f, g have derivatives
+    f'(t), g'(t), then d/dt F(f(t), g(t)) = ∂₁F · f'(t) + ∂₂F · g'(t). -/
+private lemma hasDerivAt_pair_comp {F : ℝ × ℝ → ℝ} {f g : ℝ → ℝ} {f' g' : ℝ} {t : ℝ}
+    (hF : DifferentiableAt ℝ F (f t, g t))
+    (hf : HasDerivAt f f' t) (hg : HasDerivAt g g' t) :
+    HasDerivAt (fun s => F (f s, g s))
+      (deriv (fun x => F (x, g t)) (f t) * f' + deriv (fun y => F (f t, y)) (g t) * g') t := by
+  let fg : ℝ → ℝ × ℝ := fun s => (f s, g s)
+  have hpair : HasDerivAt fg (f', g') t := hf.prodMk hg
+  have hFat : HasFDerivAt F (fderiv ℝ F (fg t)) (fg t) := hF.hasFDerivAt
+  have hchain := HasFDerivAt.comp_hasDerivAt (f := fg) (x := t) hFat hpair
+  simp only [fg] at hchain
+  rw [fderiv_pair_apply hF] at hchain
+  exact hchain
+
 /-- The energy `E = (∂L/∂q̇)·q̇ - L` can be written using `deriv` instead of `fderiv`. -/
 private lemma energy_eq_deriv_form (L : AutonomousLagrangian ℝ) (q : ℝ → ℝ) (s : ℝ) :
     (fderiv ℝ (fun v => L.toFun (q s) v) (deriv q s)) (deriv q s)
@@ -199,13 +253,13 @@ trajectory `q(t)` satisfying the Euler-Lagrange equations, the energy
 `E = p·q̇ − L` (where `p = ∂L/∂q̇`) is conserved: `dE/dt = 0`.
 
 The proof reduces the energy to `deriv`-based form, then applies the algebraic
-cancellation lemma `energy_deriv_zero_of_components`. The three `sorry`s are
-regularity assumptions (differentiability of `p`, `v`, and the chain rule for
-`L ∘ (q, v)` along the trajectory) that would follow from smoothness of `L`
-and `q`. The Euler-Lagrange cancellation itself is fully formal. -/
+cancellation lemma `energy_deriv_zero_of_components`. The smoothness hypothesis
+`hL` on the Lagrangian provides the regularity needed for the chain rule along
+the trajectory. The Euler-Lagrange cancellation itself is fully formal. -/
 theorem time_translation_implies_energy_conservation
     (L : AutonomousLagrangian ℝ) (q : ℝ → ℝ) (hEL : isEulerLagrange L q)
-    (hq : ContDiff ℝ 2 q) :
+    (hq : ContDiff ℝ 2 q)
+    (hL : ContDiff ℝ 2 (Function.uncurry L.toFun)) :
     ∀ t : ℝ,
       HasDerivAt (fun s =>
         (fderiv ℝ (fun v => L.toFun (q s) v) (deriv q s)) (deriv q s)
@@ -233,10 +287,42 @@ theorem time_translation_implies_energy_conservation
   -- `energy_deriv_zero_of_components`. The Euler-Lagrange equation `hEL t`
   -- provides ṗ = ∂L/∂q. The three sorry'd hypotheses are regularity:
   exact energy_deriv_zero_of_components p v q L t dp a
-    (sorry  -- SORRY STATUS: HasDerivAt p dp t (momentum differentiable along trajectory)
-            -- DIFFICULTY: Medium -- chain rule for s -> deriv (L.toFun (q s)) (deriv q s)
-            -- STRATEGY: Requires L is C^2 in both arguments, q is C^2
-            -- REFERENCE: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
+    (by -- HasDerivAt p dp t: momentum is differentiable along the trajectory
+      -- It suffices to show p is differentiable at t
+      suffices h : DifferentiableAt ℝ p t from h.hasDerivAt
+      -- p s = deriv (L.toFun (q s)) (v s) = fderiv ℝ Φ (q s, v s) (0, 1)
+      -- where Φ = Function.uncurry L.toFun
+      set Φ := Function.uncurry L.toFun with hΦ_def
+      have hΦ_diff : Differentiable ℝ Φ := hL.differentiable (NeZero.ne 2)
+      -- Step 1: p s = fderiv ℝ Φ (q s, v s) (0, 1) for all s
+      have hp_eq : ∀ s, p s = fderiv ℝ Φ (q s, v s) (0, 1) := by
+        intro s
+        show deriv (L.toFun (q s)) (v s) = fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))
+        rw [← fderiv_apply_one_eq_deriv (𝕜 := ℝ)]
+        -- fderiv (L.toFun (q s)) (v s) = (fderiv Φ (q s, v s)).comp (inr)
+        have hright : HasFDerivAt (fun y' => Φ (q s, y'))
+            ((fderiv ℝ Φ (q s, v s)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ)) (v s) :=
+          HasFDerivAt.comp (v s) (hΦ_diff.differentiableAt.hasFDerivAt)
+            (hasFDerivAt_prodMk_right (𝕜 := ℝ) (q s) (v s))
+        rw [show (fun y' => Φ (q s, y')) = L.toFun (q s) from rfl] at hright
+        rw [hright.fderiv]
+        simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply]
+      -- Step 2: The directional derivative map is differentiable (Φ is C²)
+      have hfderiv_diff : Differentiable ℝ (fun p => fderiv ℝ Φ p ((0 : ℝ), (1 : ℝ))) :=
+        ((contDiff_succ_iff_fderiv_apply.mp hL).2.2 ((0 : ℝ), (1 : ℝ))).differentiable
+          one_ne_zero
+      -- Step 3: The curve s ↦ (q s, v s) is differentiable at t
+      have hqv_diff : DifferentiableAt ℝ (fun s => ((q s, v s) : ℝ × ℝ)) t :=
+        DifferentiableAt.prodMk
+          ((hq.differentiable (NeZero.ne 2)).differentiableAt)
+          ((contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1) (f := q)).mp hq
+            |>.2.2.differentiable one_ne_zero t)
+      -- Step 4: p is differentiable as composition, using the equation from Step 1
+      have h_comp : DifferentiableAt ℝ
+          (fun s => fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))) t :=
+        hfderiv_diff.differentiableAt.comp t hqv_diff
+      rwa [show (fun s => fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))) = p from
+        funext (fun s => (hp_eq s).symm)] at h_comp
     )
     (by -- HasDerivAt v a t: velocity is differentiable since q is C²
       show HasDerivAt (deriv q) (deriv (deriv q) t) t
@@ -245,11 +331,15 @@ theorem time_translation_implies_energy_conservation
         exact (h hq).2.2.differentiable one_ne_zero
       exact (this t).hasDerivAt
     )
-    (sorry  -- SORRY STATUS: Chain rule for d/dt[L(q(s), v(s))]
-            --   = (dL/dq) * q-dot(t) + (dL/dq-dot) * q-ddot(t)
-            -- DIFFICULTY: Medium -- needs HasFDerivAt for L as a 2-variable function
-            -- STRATEGY: Apply the multivariate chain rule for compositions
-            -- REFERENCE: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
+    (by -- Chain rule: d/dt[L(q(t), v(t))] = ∂L/∂q · v(t) + ∂L/∂v · a(t)
+      have hΦ : DifferentiableAt ℝ (Function.uncurry L.toFun) (q t, v t) :=
+        (hL.differentiable (NeZero.ne 2)).differentiableAt
+      have hq_d : HasDerivAt q (v t) t :=
+        ((hq.differentiable (NeZero.ne 2)).differentiableAt).hasDerivAt
+      have hv_d' : HasDerivAt v a t := by
+        show HasDerivAt (deriv q) (deriv (deriv q) t) t
+        exact ((contDiff_succ_iff_deriv.mp hq).2.2.differentiable one_ne_zero t).hasDerivAt
+      exact hasDerivAt_pair_comp hΦ hq_d hv_d'
     )
     (hEL t) -- Euler-Lagrange equation: ṗ(t) = (∂L/∂q)(q(t), q̇(t)) ✓
 
