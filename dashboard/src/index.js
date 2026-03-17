@@ -20,7 +20,7 @@ export default {
     const path = url.pathname;
 
     const corsHeaders = {
-      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Origin": "https://physproof.thisness.us",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type, X-Sync-Key",
     };
@@ -251,6 +251,7 @@ const SPA_HTML = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 88'><path d='M 20 18 V 60 A 30 30 0 0 0 80 60 V 22' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><line x1='20' y1='40' x2='40' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><line x1='60' y1='40' x2='80' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><circle cx='20' cy='11' r='9' fill='white'/><circle cx='80' cy='11' r='9' fill='none' stroke='white' stroke-width='4'/></svg>">
 <title>PhysProof — Dependency Graph</title>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
 <style>
 /* === Shared CSS === */
@@ -503,7 +504,7 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .live-container { width: 100%; }
 
 .main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: calc(100vh - 60px); }
-@media(max-width:800px) { .main { grid-template-columns: 1fr; } .journal-panel { display: none; } }
+@media(max-width:800px) { .main { grid-template-columns: 1fr; } }
 
 .journal-panel { display: flex; flex-direction: column; gap: 0; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; }
 .journal-panel::-webkit-scrollbar { width: 4px; }
@@ -584,7 +585,7 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 <div id="header" style="margin-bottom:0"></div>
 <div id="content"></div>
 
-<div id="claude-md-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
+<div id="claude-md-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content">
     <button class="modal-close" onclick="document.getElementById('claude-md-modal').style.display='none'">&times;</button>
     <div class="modal-body" id="claude-md-body">Loading CLAUDE.md...</div>
@@ -602,7 +603,7 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
   </div>
 </div>
 
-<div id="blueprint-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
+<div id="blueprint-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content" style="position:relative">
     <button class="modal-close" onclick="document.getElementById('blueprint-modal').style.display='none'">&times;</button>
     <div id="blueprint-title" style="font-size:14px;color:var(--amber);font-weight:600;margin-bottom:12px"></div>
@@ -613,7 +614,7 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 <div class="alffa-video-popup" id="alffa-video-popup"><button class="alffa-video-close" id="alffa-video-close">&times;</button><div id="alffa-video-content"></div></div>
 <div class="alffa-video-popup" id="wheeler-video-popup"><button class="alffa-video-close" id="wheeler-video-close">&times;</button><div id="wheeler-video-content"></div></div>
 
-<div id="wheeler-essay-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
+<div id="wheeler-essay-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content" style="max-width:700px">
     <button class="modal-close" onclick="document.getElementById('wheeler-essay-modal').style.display='none'">&times;</button>
     <div class="modal-body" style="font-size:12px;line-height:1.7">
@@ -716,7 +717,7 @@ function relTime(iso) {
   }
   return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 }
-function esc(s) { return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function esc(s) { return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 function renderInline(s) {
   var h = esc(s);
   h = h.replace(/\\[([^\\]]+)\\]\\((https?:\\/\\/[^)]+)\\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">$1</a>');
@@ -772,14 +773,14 @@ var STATUS_ICONS = {
 // Global state
 // ============================================================
 
+var APP = { data: null, view: 'graph', selectedNode: null, searchMode: false };
+function syncAPP() { APP.data = appData; APP.view = currentView; APP.selectedNode = selectedNode; APP.searchMode = _searchMode; }
 var appData = null;
 var currentView = 'graph';
 var logoTooltipVisible = false;
 var logoHoverTimer = null;
 var stracheyVisible = false;
-var stracheyHoverTimer = null;
 var alffaVideoVisible = false;
-var alffaVideoPinned = false;
 var alffaHoverTimer = null;
 var selectedNode = null;
 var FOOTER_QUOTE = '<div style="text-align:justify;padding:24px 0 12px;font-size:10px;color:#555;font-style:italic;line-height:1.7">&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<br>&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" style="color:#666;text-decoration:none;border-bottom:1px solid #444">Christopher Strachey</a></div>';
@@ -855,6 +856,7 @@ var FALLBACK_NODES = [
 ];
 
 var NODES = [];
+var NODE_MAP = {};
 
 function buildNodes(apiNodes, sorrys) {
   var nodeMap = {};
@@ -884,6 +886,9 @@ function buildNodes(apiNodes, sorrys) {
   });
   NODES = [];
   Object.keys(nodeMap).forEach(function(id) { NODES.push(nodeMap[id]); });
+  NODE_MAP = {};
+  NODES.forEach(function(n) { NODE_MAP[n.id] = n; });
+  inlineMd._fileMap = null;
   if (sorrys && sorrys.length) { mergeApiData(sorrys); }
   EDGES = [];
   NODES.forEach(function(n) {
@@ -1028,7 +1033,7 @@ function trunc(s, n) { return s.length > n ? s.slice(0, n-1) + "\\u2026" : s; }
 
 function renderHeader() {
   // Skip re-render while popups are visible to avoid nuking them mid-use
-  if (logoTooltipVisible || alffaVideoPinned || stracheyVisible) return;
+  if (logoTooltipVisible || stracheyVisible) return;
   var navLinks = [
     { href: '/', label: 'Graph', id: 'graph' },
     { href: '/live', label: 'Live', id: 'live' },
@@ -1065,8 +1070,17 @@ function renderHeader() {
     return '<a href="' + n.href + '" class="nav-link' + (n.id === currentView ? ' active' : '') + '" data-nav="' + n.id + '">' + label + '</a>';
   }).join('');
 
-  document.getElementById('header').innerHTML =
-    '<div class="pp-header">'
+  document.getElementById('header').innerHTML = renderHeaderHtml(navHtml);
+
+  bindNavHandlers();
+  bindSearchBar();
+  initSpinner();
+  initTooltips();
+  initVideoPopups();
+}
+
+function renderHeaderHtml(navHtml) {
+  return '<div class="pp-header">'
     + '<div style="display:flex;align-items:flex-start;gap:14px">'
     + '<div style="display:flex;flex-direction:column;align-items:center;margin-top:6px;position:relative"><div class="logo-wrap" id="logo-wrap">${LOGO_SVG}<div class="logo-tooltip" id="logo-tooltip"><button class="tooltip-close" id="logo-tooltip-close">&times;</button>'
     + '<p><strong>1. The U-loop</strong> \u2014 The overall shape references John Archibald Wheeler\u2019s \u201Cparticipatory universe\u201D diagram: a U where the observer at one end looks back at the origin, creating a self-referential loop. Wheeler argued reality is a closed circuit between observer and observed. The loop is continuous but open at the top \u2014 it reaches <em>toward</em> closure without claiming completion, mirroring the subtitle\u2019s \u201Ctoward a tractable, constructive \u2018it from bit.\u2019\u201D</p>'
@@ -1087,11 +1101,12 @@ function renderHeader() {
     + '</div>'
     + '</div>'
     + '<div style="display:flex;gap:8px;margin-left:auto;align-items:center">'
-    + '<div class="search-bar"><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026"><button id="searchBtn">\u2315</button></div>'
+    + '<div class="search-bar"><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn">\u2315</button></div>'
     + navHtml + '</div>'
     + '</div>';
+}
 
-  // Bind nav click handlers (pushState)
+function bindNavHandlers() {
   document.querySelectorAll('[data-nav]').forEach(function(el) {
     el.addEventListener('click', function(e) {
       e.preventDefault();
@@ -1099,25 +1114,26 @@ function renderHeader() {
       navigateTo(viewId);
     });
   });
+}
 
-  // Bind search bar handlers
-  bindSearchBar();
+function initSpinner() {
+  var el = document.getElementById('claude-spinner');
+  if (!el) return;
+  var frames = ['\u00b7', '\u2722', '\u2733', '\u2217', '\u273b', '\u273d'];
+  var colors = ['#FF4444', '#FF8822', '#FFCC00', '#22DD77', '#3399FF', '#AA55FF'];
+  var i = 0;
+  if (window._claudeSpinnerTimer) clearInterval(window._claudeSpinnerTimer);
+  window._claudeSpinnerTimer = setInterval(function() {
+    i = (i + 1) % frames.length;
+    el.textContent = frames[i];
+    el.style.color = colors[i];
+  }, 140);
+}
 
-  // Claude spinner for live indicator (rainbow)
-  (function() {
-    var el = document.getElementById('claude-spinner');
-    if (!el) return;
-    var frames = ['\u00b7', '\u2722', '\u2733', '\u2217', '\u273b', '\u273d'];
-    var colors = ['#FF4444', '#FF8822', '#FFCC00', '#22DD77', '#3399FF', '#AA55FF'];
-    var i = 0;
-    if (window._claudeSpinnerTimer) clearInterval(window._claudeSpinnerTimer);
-    window._claudeSpinnerTimer = setInterval(function() {
-      i = (i + 1) % frames.length;
-      el.textContent = frames[i];
-      el.style.color = colors[i];
-    }, 140);
-  })();
-
+var _tooltipsBound = false;
+function initTooltips() {
+  if (_tooltipsBound) return;
+  _tooltipsBound = true;
   // Logo tooltip: click to toggle
   var logoWrap = document.getElementById('logo-wrap');
   var logoTip = document.getElementById('logo-tooltip');
@@ -1178,7 +1194,12 @@ function renderHeader() {
       stracheyTip.classList.remove('visible');
     });
   }
+}
 
+var _videoPopupsBound = false;
+function initVideoPopups() {
+  if (_videoPopupsBound) return;
+  _videoPopupsBound = true;
   // Alffa video: click to toggle
   var alffaWrap = document.getElementById('alffa-wrap');
   var alffaPopup = document.getElementById('alffa-video-popup');
@@ -1374,6 +1395,28 @@ function renderStats() {
     var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
     html += sep;
     html += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">Last activity ' + relTime(latestTime) + ' | build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span></div></div>';
+  }
+
+  // Sparkline: sorry count trend from history
+  var historyData = appData.history || [];
+  if (historyData.length > 1) {
+    var sparkW = 100, sparkH = 20;
+    var counts = historyData.map(function(h) { return (h.total || 0) - (h.done || 0); });
+    var minC = Math.min.apply(null, counts);
+    var maxC = Math.max.apply(null, counts);
+    var range = maxC - minC || 1;
+    var points = counts.map(function(c, i) {
+      var x = (i / (counts.length - 1)) * sparkW;
+      var y = sparkH - ((c - minC) / range) * (sparkH - 2) - 1;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    html += sep;
+    html += '<div class="pp-stat" style="align-items:center">'
+      + '<svg width="'+sparkW+'" height="'+sparkH+'" viewBox="0 0 '+sparkW+' '+sparkH+'" style="overflow:visible">'
+      + '<polyline points="'+points+'" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>'
+      + '</svg>'
+      + '<div class="pp-stat-label">sorry trend</div>'
+      + '</div>';
   }
 
   html += '</div>';
@@ -1707,8 +1750,8 @@ function renderGraph() {
 
   // Helper to compute edge path
   function edgePath(e) {
-    var from = NODES.find(function(n){return n.id===e.from;});
-    var to = NODES.find(function(n){return n.id===e.to;});
+    var from = NODE_MAP[e.from];
+    var to = NODE_MAP[e.to];
     if (!from || !to) return null;
     var x1 = gx(from), y1 = gy(from), x2 = gx(to), y2 = gy(to);
     var dy = y2 - y1;
@@ -1717,21 +1760,22 @@ function renderGraph() {
     var mx = (x1 + x2) / 2, my = (ey1 + ey2) / 2;
     return 'M'+x1+' '+ey1+' C'+x1+' '+my+', '+x2+' '+my+', '+x2+' '+ey2;
   }
-  // Edges: hidden by default, revealed on node selection
+  // Edges: all rendered but hidden by default, revealed on node selection via updateSelection()
   EDGES.forEach(function(e) {
     var d = edgePath(e);
     if (!d) return;
     var isSelected = selectedNode && (selectedNode.id === e.from || selectedNode.id === e.to);
-    if (!isSelected) return; // hide edges unless connected to selected node
+    var vis = isSelected ? 'inline' : 'none';
     var isCritical = !!(CRITICAL_EDGES[e.from + '->' + e.to] || CRITICAL_EDGES[e.to + '->' + e.from]);
     var isAuditEdge = !!(AUDIT_NODES[e.from] || AUDIT_NODES[e.to]);
+    var dataAttr = ' data-from="'+e.from+'" data-to="'+e.to+'"';
     if (isCritical) {
-      svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="4" opacity="0.12"/>';
-      svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="2" opacity="0.9"/>';
+      svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="4" opacity="0.12"'+dataAttr+' style="display:'+vis+'"/>';
+      svg += '<path d="'+d+'" fill="none" stroke="#3B82F6" stroke-width="2" opacity="0.9"'+dataAttr+' style="display:'+vis+'"/>';
     } else if (isAuditEdge) {
-      svg += '<path d="'+d+'" fill="none" stroke="#D97706" stroke-width="1.2" opacity="0.7" stroke-dasharray="4 3"/>';
+      svg += '<path d="'+d+'" fill="none" stroke="#D97706" stroke-width="1.2" opacity="0.7" stroke-dasharray="4 3"'+dataAttr+' style="display:'+vis+'"/>';
     } else {
-      svg += '<path d="'+d+'" fill="none" stroke="#BA7517" stroke-width="1.5" opacity="0.8"/>';
+      svg += '<path d="'+d+'" fill="none" stroke="#BA7517" stroke-width="1.5" opacity="0.8"'+dataAttr+' style="display:'+vis+'"/>';
     }
   });
 
@@ -1800,7 +1844,7 @@ function renderGraph() {
 
     var isActive = !!activeFiles[n.file];
 
-    svg += '<g data-id="'+n.id+'" style="cursor:pointer" opacity="'+opacity+'">';
+    svg += '<g data-id="'+n.id+'" style="cursor:pointer" opacity="'+opacity+'" role="button" tabindex="0" aria-label="'+esc(n.label)+'">';
 
     // Pulsing glow for the node currently being worked on
     if (isActive) {
@@ -1901,15 +1945,20 @@ function renderGraph() {
   graphEl.innerHTML = svg;
 
   document.querySelectorAll("[data-id]").forEach(function(el) {
-    el.addEventListener("click", function() {
+    function selectNode() {
       var id = el.getAttribute("data-id");
       if (selectedNode && selectedNode.id === id) {
         selectedNode = null;
       } else {
-        selectedNode = NODES.find(function(n){return n.id===id;}) || null;
+        selectedNode = NODE_MAP[id] || null;
       }
-      renderGraph();
+      syncAPP();
+      updateSelection();
       renderDetail();
+    }
+    el.addEventListener("click", selectNode);
+    el.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectNode(); }
     });
   });
 
@@ -1924,6 +1973,47 @@ function renderGraph() {
       nodeSpinners.forEach(function(s) { s.textContent = nsFrames[nsIdx]; });
     }, 140);
   }
+}
+
+function updateSelection() {
+  var graphEl = document.getElementById("graph-svg");
+  if (!graphEl) return;
+  // Update node opacity and highlight
+  graphEl.querySelectorAll("[data-id]").forEach(function(el) {
+    var id = el.getAttribute("data-id");
+    var isSelected = selectedNode && selectedNode.id === id;
+    var isConnected = selectedNode && EDGES.some(function(e) {
+      return (e.from === selectedNode.id && e.to === id) || (e.to === selectedNode.id && e.from === id);
+    });
+    var opacity = !selectedNode ? 1 : (isSelected || isConnected) ? 1 : 0.55;
+    el.setAttribute("opacity", opacity);
+    // Update stroke on the main rect (first rect child without filter)
+    var rects = el.querySelectorAll("rect");
+    for (var ri = 0; ri < rects.length; ri++) {
+      var r = rects[ri];
+      if (r.getAttribute("fill") && r.getAttribute("fill").indexOf("url(") === -1 && r.getAttribute("fill") !== "none" && !r.getAttribute("filter")) {
+        var node = NODE_MAP[id];
+        if (node) {
+          var sc = STATUS_COLORS[node.status] || "#555";
+          var isProvenNode = !node.audit && node.status !== "planned" && node.status === "done" && node.sorry === 0 && !node.axiom_count;
+          var isAxiomNode = !node.audit && node.status !== "planned" && node.status === "done" && node.sorry === 0 && node.axiom_count > 0;
+          var isCriticalNode = !!CRITICAL_NODES[node.id];
+          var nodeStroke = isSelected ? sc : isProvenNode ? "#1D9E75" : isAxiomNode ? "#D4A017" : node.audit ? "#D97706" : node.status === "planned" ? "#3a3a50" : isCriticalNode ? "#3B82F6" : "#4a4a4a";
+          var nodeFill = isSelected ? "#222" : isProvenNode ? "#0f1f18" : isAxiomNode ? "#1f1a0f" : node.audit ? "#15120d" : node.status === "planned" ? "#131318" : "#191919";
+          r.setAttribute("stroke", nodeStroke);
+          r.setAttribute("fill", nodeFill);
+        }
+        break;
+      }
+    }
+  });
+  // Show/hide edges based on connection to selected node
+  graphEl.querySelectorAll("path[data-from]").forEach(function(el) {
+    var from = el.getAttribute("data-from");
+    var to = el.getAttribute("data-to");
+    var show = selectedNode && (selectedNode.id === from || selectedNode.id === to);
+    el.style.display = show ? "inline" : "none";
+  });
 }
 
 function renderDetail() {
@@ -2190,7 +2280,7 @@ function renderDetail() {
     el.addEventListener('click', function(e) {
       e.preventDefault();
       var nodeId = el.getAttribute('data-node-id');
-      var target = NODES.find(function(n) { return n.id === nodeId; });
+      var target = NODE_MAP[nodeId];
       if (target) {
         selectedNode = target;
         renderDetail();
@@ -2323,7 +2413,7 @@ function openBlueprint(filePath) {
       return r.text();
     })
     .then(function(bpHtml) {
-      body.innerHTML = bpHtml;
+      body.innerHTML = (typeof DOMPurify !== 'undefined') ? DOMPurify.sanitize(bpHtml) : bpHtml;
       // Render KaTeX math in $...$ spans
       if (!window.katex) {
         var s = document.createElement('script');
@@ -2497,6 +2587,12 @@ function renderLiveView() {
     + '<div class="feed-title">Live proof activity</div>'
     + '<div style="font-size:9px;color:var(--text3)">' + evts.length + ' events</div>'
     + '</div>'
+    + '<div id="event-filters" style="padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border)">'
+    + ['all','proved','session','build'].map(function(f) {
+        return '<button class="nav-link event-filter-btn' + (f === 'all' ? ' active' : '') + '" data-filter="' + f + '">' + f + '</button>';
+      }).join('')
+    + '</div>'
+    + '<div id="event-list">'
     + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
     + evts.slice(0, 100).map(function(e) {
         return '<div class="event ev-' + esc(e.type) + '">'
@@ -2511,6 +2607,7 @@ function renderLiveView() {
           + (e.branch ? '<div class="event-branch">&#9095; ' + esc(e.branch) + ' ' + esc(e.git_hash || '') + '</div>' : '')
           + '</div>';
       }).join('')
+    + '</div>'
     + '</div>';
 
   html += '</div>';
@@ -2519,6 +2616,26 @@ function renderLiveView() {
   html += '</div>';
   html += WHEELER_QUOTE;
   content.innerHTML = html;
+
+  // Bind event filter buttons
+  var filterBtns = document.querySelectorAll('.event-filter-btn');
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      filterBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var filter = btn.getAttribute('data-filter');
+      var eventEls = document.querySelectorAll('#event-list .event');
+      eventEls.forEach(function(el) {
+        if (filter === 'all') { el.style.display = ''; return; }
+        var cls = el.className || '';
+        if (filter === 'proved' && cls.indexOf('ev-proved') >= 0) { el.style.display = ''; }
+        else if (filter === 'session' && (cls.indexOf('ev-session_start') >= 0 || cls.indexOf('ev-session_end') >= 0)) { el.style.display = ''; }
+        else if (filter === 'build' && cls.indexOf('ev-build') >= 0) { el.style.display = ''; }
+        else if (filter === 'all') { el.style.display = ''; }
+        else { el.style.display = 'none'; }
+      });
+    });
+  });
 }
 
 // ============================================================
@@ -2528,6 +2645,7 @@ function renderLiveView() {
 function navigateTo(viewId) {
   if (viewId === currentView) return;
   currentView = viewId;
+  syncAPP();
   var pathMap = { graph: '/', live: '/live' };
   history.pushState({ view: viewId }, '', pathMap[viewId]);
   document.title = VIEW_TITLES[viewId] || 'PhysProof';
@@ -2567,7 +2685,14 @@ window.addEventListener('popstate', function(e) {
 async function fetchData() {
   try {
     var resp = await fetch('/api/state?include=sessions,events');
-    appData = await resp.json();
+    var newData = await resp.json();
+
+    // Skip re-render if data hasn't changed (same lastSync timestamp)
+    if (appData && appData.lastSync && newData.lastSync && appData.lastSync === newData.lastSync) {
+      return;
+    }
+    appData = newData;
+    syncAPP();
 
     // Build NODES from API @dashboard data + fallbacks + layout
     var sdb = (appData && appData.state && appData.state.sorry_db) || {};
@@ -2625,6 +2750,31 @@ loadClaudeMd();
 
 // Periodic refresh — fetches data and re-renders current view
 setInterval(fetchData, 30000);
+
+// Pause/resume spinners when tab hidden/visible
+document.addEventListener('visibilitychange', function() {
+  if (document.hidden) {
+    if (window._claudeSpinnerTimer) { clearInterval(window._claudeSpinnerTimer); window._claudeSpinnerPaused = true; }
+    if (window._nodeSpinnerTimer) { clearInterval(window._nodeSpinnerTimer); window._nodeSpinnerPaused = true; }
+  } else {
+    if (window._claudeSpinnerPaused) { window._claudeSpinnerPaused = false; initSpinner(); }
+    if (window._nodeSpinnerPaused) {
+      window._nodeSpinnerPaused = false;
+      var graphEl = document.getElementById('graph-svg');
+      if (graphEl) {
+        var nodeSpinners = graphEl.querySelectorAll('.node-spinner');
+        if (nodeSpinners.length > 0) {
+          var nsFrames = ['\\u00b7', '\\u2722', '\\u2733', '\\u2217', '\\u273b', '\\u273d'];
+          var nsIdx = 0;
+          window._nodeSpinnerTimer = setInterval(function() {
+            nsIdx = (nsIdx + 1) % nsFrames.length;
+            nodeSpinners.forEach(function(s) { s.textContent = nsFrames[nsIdx]; });
+          }, 140);
+        }
+      }
+    }
+  }
+});
 
 // Re-render graph on resize (debounced)
 var resizeTimer = null;

@@ -11,7 +11,7 @@
 #   make sorry-list    List all sorry's with status
 #   make sorry-ready   List ready-to-attempt sorry's
 
-.PHONY: help session build check scan targets stats end sorry-list sorry-ready deploy sync-srht clean
+.PHONY: help session build check scan targets stats end sorry-list sorry-ready deploy sync-srht blueprints clean
 
 help:
 	@echo "PhysProof Commands"
@@ -84,6 +84,11 @@ deploy:
 
 sync-srht:
 	@bash scripts/sync-sourcehut.sh
+
+blueprints:
+	@echo "Generating static HTML blueprints..."
+	@python3 scripts/generate-blueprints.py --static docs/blueprints
+	@echo "Done. Open docs/blueprints/index.html to browse."
 
 clean:
 	@lake clean 2>/dev/null || true

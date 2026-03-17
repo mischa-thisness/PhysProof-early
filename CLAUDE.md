@@ -700,7 +700,7 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T20:00:23-06:00 -->
+<!-- Last updated: 2026-03-16T20:16:50-06:00 -->
 
 ## Current Project State
 
@@ -712,9 +712,9 @@ warning: PhysProof/Targets/MassGapFromOS.lean:212:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 156
-- Done: 103
-- Ready: 156
+- Open: 155
+- Done: 104
+- Ready: 155
 - Blocked: 0
 - Stuck: 0
 
@@ -733,10 +733,10 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       39 sessions
+       40 sessions
 
 ### Next Priority
-1. **spectrum_eq_eigenvalues** (medium): The other TightBinding sorry — finite-dimensional spectral theorem
-2. **noether_conservation** (medium): Needs `ActionSymmetry.infinitesimal_invariance` to be a real condition (currently `True` placeholder)
-3. **hodgeStar** (hard): Define the Hodge star — unblocks 2+ downstream sorry's
-4. **BandGap.lean**: Connect tight-binding spectrum to band gap existence
+1. **BandGap.lean `ssh_has_band_gap`** (hard): Compute SSH eigenvalues and prove gap = `2|t₁ - t₂|`
+2. **noether_conservation** (medium): Fix `ActionSymmetry.infinitesimal_invariance` placeholder, then prove
+3. **hodgeStar** (hard): Define Hodge star operator — unblocks downstream sorry's
+4. **Semigroup.lean**: C₀-semigroups and Hille-Yosida — next in the analysis track

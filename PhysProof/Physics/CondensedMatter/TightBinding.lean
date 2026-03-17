@@ -205,18 +205,57 @@ theorem TightBindingHamiltonian.isSelfAdjoint {N : ℕ}
     change @inner ℂ _ _ (↑x) (H.toCLM v) = @inner ℂ _ _ (H.toCLM ↑x) v
     exact (hsym ↑x v).symm
 
+/-- For ofContinuousLinearMap, shiftByScalar acts as (f - z • id) on the underlying space. -/
+private lemma ofCLM_shift_apply {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [CompleteSpace E] (f : E →L[ℂ] E) (z : ℂ) (v : E) :
+    (UnboundedOperator.ofContinuousLinearMap f).shiftByScalar z
+      ⟨v, Submodule.mem_top⟩ = f v - z • v := rfl
+
 /-- The spectrum of a tight-binding Hamiltonian is the set of eigenvalues
 of the Hermitian matrix. (Finite-dimensional spectral theorem.) -/
 theorem TightBindingHamiltonian.spectrum_eq_eigenvalues {N : ℕ}
     (H : TightBindingHamiltonian N) [Fact (0 < N)] :
     H.toUnboundedOperator.spectrum =
       { z : ℂ | ∃ (v : EuclideanSpace ℂ (Fin N)),
-        v ≠ 0 ∧ H.toCLM v = z • v } :=
-  sorry
-  -- SORRY STATUS: Spectrum = eigenvalues for finite-dim
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Standard finite-dimensional spectral theorem.
-  --   Every Hermitian matrix is diagonalizable with real eigenvalues.
-  -- REFERENCE: [Axler, Linear Algebra Done Right, Ch. 7](https://en.wikipedia.org/wiki/Spectral_theorem)
+        v ≠ 0 ∧ H.toCLM v = z • v } := by
+  ext z
+  simp only [UnboundedOperator.spectrum, Set.mem_compl_iff, Set.mem_setOf_eq]
+  constructor
+  · -- z ∈ spectrum → eigenvalue exists
+    intro hz
+    by_contra h_no_ev
+    push_neg at h_no_ev
+    apply hz; clear hz
+    -- Define shift as a linear endomorphism on E directly
+    set shift := H.toCLM.toLinearMap - z • LinearMap.id
+    -- shift is injective (no eigenvector ↔ trivial kernel)
+    have hshift_inj : Function.Injective shift := by
+      intro a b hab
+      by_contra h_ne
+      simp only [shift, LinearMap.sub_apply, ContinuousLinearMap.coe_coe,
+        LinearMap.smul_apply, LinearMap.id_apply] at hab
+      exact h_no_ev (a - b) (sub_ne_zero.mpr h_ne) (by
+        rw [← sub_eq_zero, map_sub, smul_sub, sub_sub_sub_comm, sub_eq_zero]; exact hab)
+    -- In finite dim, injective → surjective (rank-nullity)
+    have hshift_surj : Function.Surjective shift :=
+      LinearMap.injective_iff_surjective.mp hshift_inj
+    -- Lift to shiftByScalar
+    have hinj : Function.Injective (H.toUnboundedOperator.shiftByScalar z) := by
+      intro ⟨a, _⟩ ⟨b, _⟩ hab
+      exact Subtype.ext (hshift_inj (show shift a = shift b from hab))
+    have hsurj : Function.Surjective (H.toUnboundedOperator.shiftByScalar z) := by
+      intro y
+      obtain ⟨x, hx⟩ := hshift_surj y
+      exact ⟨⟨x, Submodule.mem_top⟩, show shift x = y from hx⟩
+    exact ⟨⟨hinj, hsurj⟩, UnboundedOperator.closed_bijective_boundedInverse
+      H.toUnboundedOperator z hinj hsurj⟩
+  · -- eigenvalue → z ∈ spectrum
+    rintro ⟨v, hv_ne, hv_ev⟩
+    intro ⟨⟨hinj, _⟩, _⟩
+    let x : H.toUnboundedOperator.domain := ⟨v, Submodule.mem_top⟩
+    have hx_zero : H.toUnboundedOperator.shiftByScalar z x = 0 :=
+      show H.toCLM v - z • v = 0 from by rw [hv_ev, sub_self]
+    have hx_ne : x ≠ 0 := fun h => hv_ne (congr_arg Subtype.val h)
+    exact hx_ne (hinj (by rw [hx_zero, map_zero]))
 
 end PhysProof
