@@ -34,6 +34,12 @@ EVENT_TYPE="${1:-note}"
 TARGET="${2:-}"
 MESSAGE="${3:-}"
 
+# Truncate fields to reasonable lengths
+MAX_TARGET=120
+MAX_MESSAGE=500
+TARGET="${TARGET:0:$MAX_TARGET}"
+MESSAGE="${MESSAGE:0:$MAX_MESSAGE}"
+
 if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then
     # Silently skip if dashboard not configured — don't interrupt Claude Code's flow
     exit 0

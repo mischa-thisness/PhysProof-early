@@ -160,12 +160,13 @@ def emit_events(annotations, session_id):
         titles = doc.get("title", [])
         title = titles[0] if titles else ann.get("uri", "")
 
-        # Build message with full annotation body
+        # Build message: quote + comment
         parts = [f"[hypothesis] {title}"]
+        if quote:
+            q = quote[:250] if len(quote) > 250 else quote
+            parts.append(f'"{q}"')
         if comment:
             parts.append(comment)
-        elif quote:
-            parts.append(quote)
         msg = " — ".join(parts)
 
         try:

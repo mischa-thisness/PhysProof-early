@@ -829,22 +829,87 @@ Parallel proof session targeting N sorrys across M files
 4. **Physicist's bra-ket vs. Lean types:** |ψ⟩ is a vector in H. ⟨φ| is a continuous linear functional H → ℂ. ⟨φ|A|ψ⟩ is the inner product ⟨φ, Aψ⟩. Don't try to formalize bra-ket notation directly — work with Mathlib's inner product and dual spaces.
 
 
+## Session Audit Protocol
+
+Every session MUST begin by reingesting Lean source context and running a mental audit across these six dimensions. This is the **prime directive** — it ensures Continuous Learning and prevents regression.
+
+### Audit Dimensions
+
+**1. Translation Problems** — Does the Lean formalization faithfully capture the physics/math?
+- Check type signatures against standard references (Reed & Simon, Streater & Wightman, Kobayashi-Nomizu)
+- Verify operator domains are correctly tracked (the #1 source of physics bugs)
+- Confirm conditions aren't over-simplified (e.g., symmetric vs self-adjoint, bounded vs unbounded)
+- Watch for vacuous theorem statements (e.g., `∃! x, True` has no mathematical content)
+
+**2. Contagious Noncomputables** — Is `noncomputable` spreading where it shouldn't?
+- Analysis files: `noncomputable section` is expected (depends on Classical.choice)
+- ItFromBit files: MUST remain computable — this is the whole point
+- Check if definitions inside `noncomputable section` are accidentally noncomputable when they don't need to be
+
+**3. Axiomatic Traps and Creep** — Are sorry's hiding inconsistencies?
+- **Type-level sorry's** (e.g., `def Foo : Type := sorry`) are especially dangerous — they axiomatize existence of types
+- **Definition-level sorry's** that are used in other definitions create silent axiom chains
+- **Sorry'd MonoidHom/GroupHom** used in group law definitions can make the group law inconsistent
+- Always verify: could this sorry'd definition have an inconsistent type signature?
+- Append `#print axioms MainTheorem` — `sorryAx` is expected, anything else is a red flag
+
+**4. Simp Attribute Exhaustion** — Is the simplifier healthy?
+- Check `@[simp]` lemmas for complex LHS patterns that could cause loops
+- Verify no simp lemma has a LHS that matches a subterm of its RHS
+- Missing simp lemmas for basic properties (e.g., `graph_zero`, `domain_top`) slow down proofs
+
+**5. Typeclass Resolution Lag** — Are typeclass diamonds causing issues?
+- Trace resolution with `set_option trace.Meta.synthInstance true` on slow files
+- Watch for `NormedAddCommGroup` + `LieRing` diamond (both provide `AddCommGroup`)
+- `import Mathlib` (nuclear import) slows builds — narrow imports where possible
+- Explicit instance arguments can bypass slow resolution
+
+**6. Sorry Creep and Leakage** — Are sorry's infecting "proved" results?
+- Every sorry'd theorem used as a lemma creates invisible dependency
+- `#print axioms` on every milestone theorem — should show only `propext`, `Quot.sound`, `Classical.choice`, `sorryAx`
+- Document which sorry's are "legitimate" (open mathematical problems) vs "infrastructure" (should be provable)
+
+### Known Audit Findings (Session 049)
+
+**CRITICAL — Fix priority:**
+1. `spectral_theorem` has vacuous uniqueness: `∃! E, True` (SpectralTheorem.lean:88)
+2. `stones_theorem` similarly vacuous: `∃ Φ, True` (StonesTheorem.lean:256)
+3. `sl2c_to_lorentz` sorry poisons PoincareCover group law (PoincareGroup.lean:185)
+4. `YMConfigSpace` is sorry'd TYPE with sorry'd MeasurableSpace instance (MassGapFromOS.lean:91,121)
+
+**HIGH — Track:**
+5. `hasClassicalLimit` is too weak — doesn't connect to actual YM equations
+6. `yangMillsFieldContent` missing Lie algebra index dimension
+7. W6 covariance is `True` placeholder
+8. W3 spectral condition only P₀ ≥ 0, not full forward light cone
+
+### Physical Realism Principle
+
+Always keep in mind: **physical realism vs mathematical abstraction**. A definition that typechecks but doesn't match the physics is worse than a sorry with the right type signature. When in doubt:
+- Does a physicist reading this definition recognize their theory?
+- Would this definition accept non-physical models? (If yes, add conditions.)
+- Is the domain handling correct? (Unbounded operator domains are the #1 failure mode.)
+
+### Continuous Learning
+
+The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** — each session should build on prior sessions, avoid repeating mistakes, and expand the frontier of what's been formally verified. The session journal, sorry-db, and this audit protocol are the institutional memory.
+
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-17T12:52:01-06:00 -->
+<!-- Last updated: 2026-03-17T15:54:30-06:00 -->
 
 ## Current Project State
 
 ### Build
 warning: PhysProof/Targets/MassGapFromOS.lean:191:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:191:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:191:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:202:8: declaration uses `sorry`
+✔ [8192/8193] Built PhysProof (3.1s)
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 157
-- Done: 116
-- Ready: 157
+- Open: 139
+- Done: 139
+- Ready: 139
 - Blocked: 0
 - Stuck: 0
 
@@ -863,12 +928,11 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       45 sessions
+       49 sessions
 
 ### Next Priority
-1. **TOP PRIORITY**: Fix `WightmanTheory` to use `UnboundedOperator H` for `energyMomentumOp` and spectral measure for `hasMassGap`. This is the single most important change for scientific validity.
-2. Write real Prop types for W6 covariance, using `PoincareRep` structure.
-3. Fix `spectralCondition` to use joint spectral measure in forward light cone.
-4. Add vacuum uniqueness axiom.
-5. Consider making `poincareRep` use the `PoincareRep` bundle (homomorphism + unitarity + continuity).
-6. Replace 
+1. `gapDetectorUnary_correct` — needs stable API, extended session
+2. CompactSimple SU(n) non_abelian/simple — needs stable API
+3. Build concrete BoseFockSpace (symmetric tensor algebra) to unblock Phase 4
+4. Prove the 6 PVM infrastructure sorrys in BandGap.lean (finite-dim case)
+5. Prove `generator.domain_dense` in StonesTheorem (Gårding vectors)

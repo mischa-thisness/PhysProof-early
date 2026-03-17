@@ -229,8 +229,18 @@ export default {
         }
         const event = JSON.parse(eventBody);
         event.received_at = new Date().toISOString();
+        // Promote [hypothesis]-prefixed insights to their own type
+        if (event.type === 'insight' && event.message && event.message.startsWith('[hypothesis]')) {
+          event.type = 'hypothesis';
+          event.message = event.message.slice(13).trimStart();
+        }
+        // Truncate fields to prevent oversized events
+        if (event.message && event.message.length > 500) event.message = event.message.slice(0, 500) + "...";
+        if (event.target && event.target.length > 120) event.target = event.target.slice(0, 120) + "...";
         const events = await env.PHYSPROOF.get("events", "json") || [];
-        events.push(event);
+        // Deduplicate: skip if same type+message already exists
+        const isDupe = events.some(e => e.type === event.type && e.message === event.message);
+        if (!isDupe) events.push(event);
         await env.PHYSPROOF.put("events", JSON.stringify(events.slice(-500)));
         await env.PHYSPROOF.put("last-activity", event.received_at);
         return Response.json({ ok: true }, { headers: corsHeaders });
@@ -240,6 +250,11 @@ export default {
         const events = await env.PHYSPROOF.get("events", "json") || [];
         const limit = parseInt(url.searchParams.get("limit") || "50");
         return Response.json(events.slice(-limit), { headers: corsHeaders });
+      }
+
+      if (path === "/api/references") {
+        const refs = await env.PHYSPROOF.get("references", "json") || { sources: [] };
+        return Response.json(refs, { headers: corsHeaders });
       }
 
       if (path === "/api/history") {
@@ -458,7 +473,7 @@ const SPA_HTML = `<!DOCTYPE html>
 body {
   background: var(--bg); color: var(--text);
   font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-  padding: 20px; min-height: 100vh;
+  padding: 20px;
 }
 .nav-link {
   font-size: 10px; color: #999; text-decoration: none;
@@ -567,6 +582,21 @@ body {
 .strachey-tooltip .strachey-attr { font-style: normal; margin-top: 12px; color: var(--text2); }
 .strachey-tooltip .strachey-attr a { color: var(--text2); text-decoration: none; border-bottom: 1px solid var(--border); }
 @media(max-width:640px) { .strachey-tooltip { width: 300px; } }
+
+/* === Stickbug Speech Bubble === */
+.stickbug-speech {
+  position: absolute; bottom: calc(100% + 25px); right: 228px; z-index: 11;
+  background: var(--bg1); color: var(--amber); border: 1px solid var(--amber);
+  border-radius: 12px; padding: 6px 12px; font-size: 10px; font-weight: 600;
+  text-decoration: none; white-space: nowrap; pointer-events: auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.stickbug-speech:hover { background: #f59e0b22; color: #f5c542; }
+.stickbug-speech::before {
+  content: ''; position: absolute; top: -6px; right: 20px;
+  width: 0; height: 0; border-left: 6px solid transparent;
+  border-right: 6px solid transparent; border-bottom: 6px solid var(--amber);
+}
 
 /* === Alffa Video Popup === */
 .alffa-wrap { cursor: pointer; display: inline-flex; }
@@ -704,14 +734,18 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 /* === Live View CSS === */
 .live-container { width: 100%; }
 
-.main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: calc(100vh - 60px); }
+.main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: calc(100vh - 100px); }
 @media(max-width:800px) { .main { grid-template-columns: 1fr; } }
 
-.journal-panel { display: flex; flex-direction: column; gap: 0; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; }
+.journal-panel { display: flex; flex-direction: column; gap: 0; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; min-height: 0; }
 .journal-panel::-webkit-scrollbar { width: 4px; }
 .journal-panel::-webkit-scrollbar-track { background: transparent; }
 .journal-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 .journal-header { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; position: sticky; top: 0; background: var(--bg1); z-index: 1; display: flex; align-items: center; }
+.journal-rss { margin-left: auto; display: flex; align-items: center; gap: 4px; color: var(--text3); text-decoration: none; font-size: 9px; font-weight: 600; letter-spacing: .04em; transition: color .15s; }
+.journal-rss:hover { color: #f90; }
+.journal-rss svg { opacity: .7; }
+.journal-rss:hover svg { opacity: 1; }
 .journal-entry { border-bottom: 1px solid #ffffff06; transition: background .15s; }
 .journal-entry:last-child { border-bottom: none; }
 .journal-entry-header { padding: 10px 16px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
@@ -731,7 +765,7 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .journal-content pre { background: #1a1a1a; border: 1px solid #333; border-radius: 4px; padding: 8px; overflow-x: auto; font-size: 10px; line-height: 1.4; margin: 6px 0; }
 .journal-empty { padding: 20px 16px; font-size: 10px; color: var(--text3); text-align: center; line-height: 1.6; }
 
-.feed { background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; }
+.feed { background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; min-height: 0; }
 .feed-header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--bg1); z-index: 1; }
 .feed-title { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; }
 .feed::-webkit-scrollbar { width: 4px; }
@@ -765,7 +799,7 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .ev-proved { background: #1D9E7508; border-left: 2px solid var(--green); }
 .ev-milestone { background: #D85A3008; border-left: 2px solid var(--coral); }
 .ev-error .event-message { color: #b91c1c; }
-.hypothesis-badge { display: inline-block; background: #f59e0b22; color: #f59e0b; border: 1px solid #f59e0b44; border-radius: 3px; padding: 0 5px; font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-right: 4px; vertical-align: middle; }
+.hypothesis-badge { display: inline-block; background: #f59e0b22; color: #f59e0b; border: 1px solid #f59e0b44; border-radius: 3px; padding: 0 5px; font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 6px 2px 0; vertical-align: middle; }
 
 .sorry-item { padding: 8px 14px; border-bottom: 1px solid #ffffff04; display: grid; grid-template-columns: 8px 1fr auto; gap: 8px; align-items: center; font-size: 10px; }
 .sorry-meta { color: var(--text3); font-size: 9px; }
@@ -1018,6 +1052,7 @@ var STATUS_ICONS = {
 var APP = { data: null, view: 'graph', selectedNode: null, searchMode: false };
 function syncAPP() { APP.data = appData; APP.view = currentView; APP.selectedNode = selectedNode; APP.searchMode = _searchMode; }
 var appData = null;
+var refData = null;
 var currentView = 'graph';
 var logoTooltipVisible = false;
 var logoHoverTimer = null;
@@ -1319,6 +1354,7 @@ function renderHeader() {
   initSpinner();
   initTooltips();
   initVideoPopups();
+  initStickbug();
 }
 
 function renderHeaderHtml(navHtml) {
@@ -1342,10 +1378,130 @@ function renderHeaderHtml(navHtml) {
     + '<div id="stats-inline"></div>'
     + '</div>'
     + '</div>'
-    + '<div style="display:flex;gap:8px;margin-left:auto;align-items:center">'
+    + '<div style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative">'
+    + '<canvas id="stickbug-canvas" width="420" height="120" style="position:absolute;bottom:calc(100% - 4px);right:-96px;pointer-events:none;z-index:10;transform:scale(1.15);transform-origin:bottom right"></canvas>'
+    + '<a href="https://adam.math.hhu.de/#/g/leanprover-community/nng4" target="_blank" rel="noopener" class="stickbug-speech">Let\\u2019s lean into Natural Numbers!</a>'
     + '<div class="search-bar"><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn">\u2315</button></div>'
     + navHtml + '</div>'
     + '</div>';
+}
+
+function initStickbug() {
+  var cv = document.getElementById('stickbug-canvas');
+  if (!cv) return;
+  var cx = cv.getContext('2d');
+  var T = Math.PI * 2, _t = 0, SP = 0.25, _lean = 0, _leanTarget = 0;
+  var BC = { b:'#8DB553', bl:'#A4C964', bd:'#6B8F3A', j:'#C8D8A0', jd:'#7A9944', l:'#92B84E', ll:'#AAD060', lt:'#6B8F3A', e:'#2E1A00' };
+  if (window._sbAnim) cancelAnimationFrame(window._sbAnim);
+  // Hover listeners for lean
+  var bubble = document.querySelector('.stickbug-speech');
+  if (bubble) {
+    bubble.addEventListener('mouseenter', function() { _leanTarget = 1; });
+    bubble.addEventListener('mouseleave', function() { _leanTarget = 0; });
+  }
+  function spine(t, lean) {
+    var sw=Math.sin(t*SP*0.02)*1, br=Math.sin(t*SP*0.035)*0.4, pts=[], N=20, bL=200;
+    for(var i=0;i<=N;i++){var f=i/N,r=f*f*16,w=Math.sin(f*Math.PI*1.5+t*SP*0.012)*1.2;
+    var ly=lean*f*f*22, lx=lean*f*f*-12;
+    pts.push({x:320-f*bL+sw*f+lx,y:72-r+w+br*Math.sin(f*Math.PI)+ly});}return pts;
+  }
+  function angAt(p,i){var a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)];return Math.atan2(b.y-a.y,b.x-a.x);}
+  // Compute foot position from normal (non-leaned) body attachment
+  function footPos(bx,by,side,lt,t,po){
+    var id=Math.sin(t*SP*0.025+po)*0.03,uL,uA,dX,gY=105;
+    if(lt===0){if(side===1){uL=30;uA=-0.5+id;dX=-15;}else{uL=22;uA=-1.3+id;dX=-2;}}
+    else if(lt===1){if(side===1){uL=34;uA=-1.2+id;dX=8;}else{uL=28;uA=-1.7+id;dX=-6;}}
+    else{if(side===1){uL=28;uA=-0.35+id;dX=18;}else{uL=22;uA=-1.05+id;dX=5;}}
+    var mx=bx+Math.cos(uA)*uL,my=by+Math.sin(uA)*uL;
+    return{fx:mx+dX,fy:gY,uL:uL,lL:Math.sqrt(dX*dX+(gY-my)*(gY-my))};
+  }
+  // 2-bone IK: solve for knee given shoulder, foot, segment lengths
+  function solveIK(sx,sy,fx,fy,uL,lL){
+    var dx=fx-sx,dy=fy-sy,dist=Math.sqrt(dx*dx+dy*dy);
+    var reach=uL+lL-0.5;
+    if(dist>reach)dist=reach;
+    if(dist<Math.abs(uL-lL)+0.5)dist=Math.abs(uL-lL)+0.5;
+    var cosA=(uL*uL+dist*dist-lL*lL)/(2*uL*dist);
+    cosA=Math.max(-1,Math.min(1,cosA));
+    var ang=Math.acos(cosA),base=Math.atan2(dy,dx);
+    // bend knees upward (negative angle)
+    return{x:sx+Math.cos(base-ang)*uL,y:sy+Math.sin(base-ang)*uL};
+  }
+  function drawLeg(bx,by,mx,my,fx,fy){
+    var fa=Math.atan2(fy-my,fx-mx);
+    cx.strokeStyle='rgba(0,0,0,0.03)';cx.lineWidth=1.5;cx.lineCap='round';cx.lineJoin='round';
+    cx.beginPath();cx.moveTo(bx+.5,by+1);cx.lineTo(mx+.5,my+1);cx.lineTo(fx+.5,fy+1);cx.stroke();
+    cx.strokeStyle=BC.l;cx.lineWidth=1.2;cx.beginPath();cx.moveTo(bx,by);cx.lineTo(mx,my);cx.stroke();
+    cx.fillStyle=BC.j;cx.beginPath();cx.arc(mx,my,1.3,0,T);cx.fill();
+    cx.strokeStyle=BC.ll;cx.lineWidth=1;cx.beginPath();cx.moveTo(mx,my);cx.lineTo(fx,fy);cx.stroke();
+    cx.strokeStyle=BC.lt;cx.lineWidth=0.5;cx.beginPath();cx.moveTo(fx,fy);cx.lineTo(fx+Math.cos(fa+.2)*2.5,fy+Math.sin(fa+.2)*2.5);cx.stroke();
+  }
+  function body(sp,t,sp0){
+    var N=sp.length-1,la=[{i:Math.round(N*.85),t:0},{i:Math.round(N*.55),t:1},{i:Math.round(N*.2),t:2}];
+    // Draw back legs (side -1) with IK
+    la.forEach(function(l,li){
+      var p=sp[l.i],p0=sp0[l.i];
+      var fp=footPos(p0.x,p0.y,-1,l.t,t,li*2.1);
+      var knee=solveIK(p.x,p.y,fp.fx,fp.fy,fp.uL,fp.lL);
+      drawLeg(p.x,p.y,knee.x,knee.y,fp.fx,fp.fy);
+    });
+    // Draw body spine
+    cx.strokeStyle='rgba(0,0,0,0.03)';cx.lineWidth=3;cx.lineCap='round';cx.lineJoin='round';
+    cx.beginPath();cx.moveTo(sp[0].x+1,sp[0].y+1.5);for(var i=1;i<=N;i++)cx.lineTo(sp[i].x+1,sp[i].y+1.5);cx.stroke();
+    for(var i=0;i<N;i++){var p1=sp[i],p2=sp[i+1],f=i/N,th=1.6+1*Math.sin(f*Math.PI)*(f<.3?.7:1);
+    var ag=Math.atan2(p2.y-p1.y,p2.x-p1.x)+Math.PI/2;
+    var g=cx.createLinearGradient(p1.x+Math.cos(ag)*th,p1.y+Math.sin(ag)*th,p1.x-Math.cos(ag)*th,p1.y-Math.sin(ag)*th);
+    g.addColorStop(0,BC.bl);g.addColorStop(.35,BC.b);g.addColorStop(1,BC.bd);
+    cx.strokeStyle=g;cx.lineWidth=th;cx.lineCap='round';cx.beginPath();cx.moveTo(p1.x,p1.y);cx.lineTo(p2.x,p2.y);cx.stroke();
+    if(i>0&&i%4===0){cx.fillStyle=BC.j;cx.beginPath();cx.ellipse(p1.x,p1.y,th*.55,th*.3,Math.atan2(p2.y-p1.y,p2.x-p1.x),0,T);cx.fill();}}
+    // Draw front legs (side 1) with IK
+    la.forEach(function(l,li){
+      var p=sp[l.i],p0=sp0[l.i];
+      var fp=footPos(p0.x,p0.y,1,l.t,t,li*2.1+1);
+      var knee=solveIK(p.x,p.y,fp.fx,fp.fy,fp.uL,fp.lL);
+      drawLeg(p.x,p.y,knee.x,knee.y,fp.fx,fp.fy);
+    });
+    var tp=sp[0],t2=sp[1],ta=Math.atan2(tp.y-t2.y,tp.x-t2.x);
+    cx.strokeStyle=BC.bd;cx.lineWidth=1;cx.lineCap='round';cx.beginPath();cx.moveTo(tp.x,tp.y);cx.lineTo(tp.x+Math.cos(ta)*5,tp.y+Math.sin(ta)*5);cx.stroke();
+  }
+  function head(sp,t){
+    var N=sp.length-1,hp=sp[N],np=sp[N-1],ha=Math.atan2(hp.y-np.y,hp.x-np.x);
+    var bob=Math.sin(t*SP*.025)*.4,hx=hp.x+Math.cos(ha)*6+Math.sin(t*SP*.02)*.3,hy=hp.y+Math.sin(ha)*6+bob;
+    cx.strokeStyle=BC.b;cx.lineWidth=1.8;cx.lineCap='round';cx.beginPath();cx.moveTo(hp.x,hp.y);cx.lineTo(hx,hy);cx.stroke();
+    var ht={x:hx+Math.cos(ha)*5,y:hy+Math.sin(ha)*5},hl={x:hx+Math.cos(ha+2.3)*3.5,y:hy+Math.sin(ha+2.3)*3.5},hr={x:hx+Math.cos(ha-2.3)*3.5,y:hy+Math.sin(ha-2.3)*3.5};
+    cx.fillStyle=BC.b;cx.beginPath();cx.moveTo(ht.x,ht.y);cx.quadraticCurveTo(hl.x+Math.cos(ha)*1.5,hl.y+Math.sin(ha)*1.5,hl.x,hl.y);cx.quadraticCurveTo(hx-Math.cos(ha)*2,hy-Math.sin(ha)*2,hr.x,hr.y);cx.quadraticCurveTo(hr.x+Math.cos(ha)*1.5,hr.y+Math.sin(ha)*1.5,ht.x,ht.y);cx.fill();
+    [-1,1].forEach(function(s){var ex=hx+Math.cos(ha+s*1.2)*2.5+Math.cos(ha)*1.5,ey=hy+Math.sin(ha+s*1.2)*2.5+Math.sin(ha)*1.5;cx.fillStyle=BC.e;cx.beginPath();cx.arc(ex,ey,1.1,0,T);cx.fill();});
+    [-1,1].forEach(function(s){var ab={x:ht.x,y:ht.y},w1=Math.sin(t*SP*.06+s*1.5)*.25,w2=Math.sin(t*SP*.09+s*2.5)*.18,aa=ha+s*.25+w1;
+    var m1x=ab.x+Math.cos(aa)*20,m1y=ab.y+Math.sin(aa)*20,tx=m1x+Math.cos(aa+w2)*15,ty=m1y+Math.sin(aa+w2)*15;
+    cx.strokeStyle=BC.b;cx.lineWidth=.8;cx.lineCap='round';cx.beginPath();cx.moveTo(ab.x,ab.y);cx.lineTo(m1x,m1y);cx.stroke();
+    cx.strokeStyle=BC.bl;cx.lineWidth=.5;cx.beginPath();cx.moveTo(m1x,m1y);cx.lineTo(tx,ty);cx.stroke();});
+    return{x:hx,y:hy,angle:ha};
+  }
+  function hat(h,t){
+    var hb=Math.sin(t*SP*.035)*.4,ht=Math.sin(t*SP*.012)*.03,hx=h.x,hy=h.y-7+hb;
+    cx.save();cx.translate(hx,hy);cx.rotate(ht);var sc=.42;cx.scale(sc,sc);
+    cx.fillStyle='rgba(0,0,0,0.03)';cx.beginPath();cx.ellipse(1,6,30,5,0,0,T);cx.fill();
+    var bg=cx.createLinearGradient(-28,0,28,0);bg.addColorStop(0,'#D4A853');bg.addColorStop(.3,'#E8C96A');bg.addColorStop(.5,'#F0D67E');bg.addColorStop(.7,'#E8C96A');bg.addColorStop(1,'#C49A3C');
+    cx.fillStyle=bg;cx.beginPath();cx.ellipse(0,2,30,6.5,0,0,T);cx.fill();cx.strokeStyle='#B08830';cx.lineWidth=.8;cx.stroke();
+    var cg=cx.createLinearGradient(-10,-18,10,0);cg.addColorStop(0,'#F0D67E');cg.addColorStop(.3,'#E8C96A');cg.addColorStop(.7,'#D4A853');cg.addColorStop(1,'#C49A3C');
+    cx.fillStyle=cg;cx.beginPath();cx.moveTo(-12,0);cx.bezierCurveTo(-12,-7,-10,-16,-7,-19);cx.bezierCurveTo(-3,-22,3,-22,7,-19);cx.bezierCurveTo(10,-16,12,-7,12,0);cx.closePath();cx.fill();cx.strokeStyle='#B08830';cx.lineWidth=.6;cx.stroke();
+    cx.fillStyle='#E0C060';cx.beginPath();cx.ellipse(0,-20,8,2.5,0,0,T);cx.fill();
+    var rg=cx.createLinearGradient(-12,-5,12,-1);rg.addColorStop(0,'#B71C1C');rg.addColorStop(.3,'#D32F2F');rg.addColorStop(.5,'#E53935');rg.addColorStop(.7,'#D32F2F');rg.addColorStop(1,'#B71C1C');
+    cx.fillStyle=rg;cx.beginPath();cx.moveTo(-12,-1);cx.lineTo(-12,-5);cx.bezierCurveTo(-8,-6,8,-6,12,-5);cx.lineTo(12,-1);cx.bezierCurveTo(8,-2,-8,-2,-12,-1);cx.closePath();cx.fill();
+    cx.fillStyle='#C62828';cx.beginPath();cx.moveTo(12,-3);cx.bezierCurveTo(17,-7,20,-5,17,-2);cx.bezierCurveTo(15,0,13,-1,12,-3);cx.fill();
+    cx.beginPath();cx.moveTo(12,-3);cx.bezierCurveTo(17,1,20,-1,17,-4);cx.bezierCurveTo(15,-6,13,-5,12,-3);cx.fill();
+    var tw=Math.sin(t*SP*.03)*1.5;cx.strokeStyle='#C62828';cx.lineWidth=1.6;cx.lineCap='round';
+    cx.beginPath();cx.moveTo(14,-1);cx.quadraticCurveTo(19,3+tw,16,8+tw);cx.stroke();
+    cx.restore();
+  }
+  function anim(){
+    _t++;_lean+=(_leanTarget-_lean)*0.08;
+    cx.clearRect(0,0,420,120);
+    var sp0=spine(_t,0),sp=spine(_t,_lean);
+    body(sp,_t,sp0);var h=head(sp,_t);hat(h,_t);
+    window._sbAnim=requestAnimationFrame(anim);
+  }
+  anim();
 }
 
 function bindNavHandlers() {
@@ -2420,13 +2576,22 @@ function renderDetail() {
     html += '</div>';
   }
 
-  // References — unified: primary source (ref/url) + research links
+  // References — @dashboard ref/links + literature from references.json
   var hasRef = nref && nref.ref;
   var hasLinks = nref && nref.links && nref.links.length > 0;
-  if (hasRef || hasLinks) {
+  var matchedSources = [];
+  if (refData && refData.sources && n.file) {
+    var nodePath = n.file.replace(/\.lean$/, '');
+    matchedSources = refData.sources.filter(function(src) {
+      return src.sorrys && src.sorrys.some(function(s) {
+        return s.file && s.file.replace(/\.lean$/, '').indexOf(nodePath) >= 0;
+      });
+    });
+  }
+  if (hasRef || hasLinks || matchedSources.length > 0) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" style="color:#888">References</div>';
-    // Primary source reference
+    html += '<div class="detail-section-title" style="color:var(--amber)">References</div>';
+    // Primary source reference from @dashboard block
     if (hasRef) {
       html += '<div class="detail-link">';
       html += '<span class="detail-link-badge" style="background:#2a2a1a;color:#dbbb5b">source</span>';
@@ -2437,7 +2602,7 @@ function renderDetail() {
       }
       html += '</div>';
     }
-    // Additional research links
+    // Additional research links from @dashboard block
     if (hasLinks) {
       nref.links.forEach(function(link) {
         html += '<div class="detail-link">';
@@ -2446,6 +2611,35 @@ function renderDetail() {
         html += '</div>';
       });
     }
+    // Literature sources from references.json
+    matchedSources.forEach(function(src) {
+      var relevantSorrys = src.sorrys.filter(function(s) {
+        return s.file && s.file.replace(/\.lean$/, '').indexOf(nodePath) >= 0;
+      });
+      html += '<div style="margin-bottom:6px;padding:6px 8px;background:#0d0d0d;border-radius:4px;border-left:2px solid #f59e0b44">';
+      html += '<div style="font-size:10px;color:#ddd;font-weight:600;line-height:1.4">' + esc(src.title) + '</div>';
+      if (src.urls && src.urls.length > 0) {
+        html += '<div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:4px">';
+        src.urls.forEach(function(u) {
+          var label = 'link';
+          if (u.indexOf('ncatlab') >= 0) label = 'nLab';
+          else if (u.indexOf('arxiv') >= 0) label = 'arXiv';
+          else if (u.indexOf('doi.org') >= 0) label = 'DOI';
+          else if (u.indexOf('wikipedia') >= 0) label = 'wiki';
+          else if (u.indexOf('springer') >= 0) label = 'Springer';
+          else if (u.indexOf('press.princeton') >= 0) label = 'Princeton';
+          else if (u.indexOf('sciencedirect') >= 0) label = 'Elsevier';
+          else if (u.indexOf('bookstore.ams') >= 0) label = 'AMS';
+          else if (u.indexOf('claymath') >= 0) label = 'Clay';
+          html += '<a href="' + esc(u) + '" target="_blank" rel="noopener" style="font-size:8px;padding:1px 5px;border-radius:2px;background:#f59e0b22;color:#f59e0b;text-decoration:none;border:1px solid #f59e0b33">' + label + '</a>';
+        });
+        html += '</div>';
+      }
+      if (relevantSorrys.length > 0) {
+        html += '<div style="font-size:8px;color:var(--text3);margin-top:3px">Cited by: ' + relevantSorrys.map(function(s) { return esc(s.name || ''); }).join(', ') + '</div>';
+      }
+      html += '</div>';
+    });
     html += '</div>';
   }
 
@@ -2753,18 +2947,44 @@ function renderLegend() {
 var ICONS = {
   attempt:'\\u25b6', error:'\\u2717', insight:'\\u2726', proved:'\\u2713', stuck:'\\u23f8',
   code:'{ }', strategy:'\\u25ce', milestone:'\\u2605', build:'\\u2699',
-  session_start:'\\u2192', session_end:'\\u25a1', note:'\\u00b7'
+  session_start:'\\u2192', session_end:'\\u25a1', note:'\\u00b7', hypothesis:'\\u2690'
 };
 var TYPE_LABELS = {
   attempt:'attempt', error:'error', insight:'insight', proved:'proved',
   stuck:'stuck', code:'code', strategy:'strategy', milestone:'milestone',
-  build:'build', session_start:'session', session_end:'done', note:'note'
+  build:'build', session_start:'session', session_end:'done', note:'note', hypothesis:'hypothesis'
 };
 var TYPE_COLORS = {
   proved:'var(--green)', error:'var(--red)', insight:'var(--purple)',
   milestone:'var(--coral)', strategy:'var(--pink)', attempt:'var(--blue)',
-  stuck:'var(--amber)'
+  stuck:'var(--amber)', hypothesis:'#f59e0b'
 };
+
+function formatEventMessage(e) {
+  var msg = e.message || '';
+  if (e.type !== 'hypothesis') return esc(msg);
+  // Split on em-dash separator: source — "quote" — comment
+  var parts = msg.split(' \u2014 ');
+  if (parts.length < 2) return esc(msg);
+  var source = parts[0];
+  var rest = parts.slice(1).join(' \u2014 ');
+  var quote = '', comment = '';
+  if (rest.charAt(0) === '"') {
+    var end = rest.indexOf('"', 1);
+    if (end > 0) {
+      quote = rest.substring(1, end);
+      comment = rest.substring(end + 1).replace(/^\s*\u2014\s*/, '');
+    } else {
+      comment = rest;
+    }
+  } else {
+    comment = rest;
+  }
+  var html = '<div style="color:var(--text3);font-size:10px;margin-bottom:3px">' + esc(source) + '</div>';
+  if (quote) html += '<div style="border-left:2px solid #f59e0b44;padding-left:8px;color:var(--text2);font-style:italic;font-size:10px;margin-bottom:3px">' + esc(quote) + '</div>';
+  if (comment) html += '<div>' + esc(comment) + '</div>';
+  return html;
+}
 
 function renderLiveView() {
   if (!appData) return;
@@ -2823,15 +3043,14 @@ function renderLiveView() {
     + '<div id="event-list">'
     + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
     + evts.slice(0, 100).map(function(e) {
-        var isHyp = e.message && e.message.indexOf('[hypothesis]') === 0;
-        return '<div class="event ev-' + esc(e.type) + (isHyp ? ' ev-hypothesis' : '') + '">'
+        return '<div class="event ev-' + esc(e.type) + '">'
           + '<div class="event-top">'
           + '<div class="event-icon">' + (ICONS[e.type] || '\\u00b7') + '</div>'
           + '<div class="event-type" style="color:' + (TYPE_COLORS[e.type] || 'var(--text3)') + '">' + esc(TYPE_LABELS[e.type] || e.type) + '</div>'
           + (e.target ? '<div class="event-target">' + esc(e.target) + '</div>' : '')
           + '<div class="event-time">' + relTime(e.timestamp) + '</div>'
           + '</div>'
-          + (e.message && e.type !== 'code' ? '<div class="event-message">' + (e.message && e.message.indexOf('[hypothesis]') === 0 ? '<span class="hypothesis-badge">hypothesis</span> ' + esc(e.message.slice(13)) : esc(e.message)) + '</div>' : '')
+          + (e.message && e.type !== 'code' ? '<div class="event-message">' + formatEventMessage(e) + '</div>' : '')
           + (e.type === 'code' && e.message ? '<div class="event-code">' + esc(e.message) + '</div>' : '')
           + (e.branch ? '<div class="event-branch">&#9095; ' + esc(e.branch) + ' ' + esc(e.git_hash || '') + '</div>' : '')
           + '</div>';
@@ -2860,8 +3079,6 @@ function renderLiveView() {
         var match = false;
         if (filter === 'session') {
           match = cls.indexOf('ev-session_start') >= 0 || cls.indexOf('ev-session_end') >= 0;
-        } else if (filter === 'hypothesis') {
-          match = cls.indexOf('ev-hypothesis') >= 0;
         } else {
           match = cls.indexOf('ev-' + filter) >= 0;
         }
@@ -2918,9 +3135,13 @@ window.addEventListener('popstate', function(e) {
 async function fetchData(retries) {
   if (retries === undefined) retries = 2;
   try {
-    var resp = await fetch('/api/state?include=sessions,events');
+    var [resp, refResp] = await Promise.all([
+      fetch('/api/state?include=sessions,events'),
+      refData ? Promise.resolve(null) : fetch('/api/references').catch(function() { return null; })
+    ]);
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     var newData = await resp.json();
+    if (refResp && refResp.ok) refData = await refResp.json();
 
     // Skip re-render if data hasn't changed (same lastSync timestamp)
     if (appData && appData.lastSync && newData.lastSync && appData.lastSync === newData.lastSync) {
