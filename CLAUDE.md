@@ -700,15 +700,15 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T17:36:14-06:00 -->
+<!-- Last updated: 2026-03-16T18:15:42-06:00 -->
 
 ## Current Project State
 
 ### Build
 warning: PhysProof/Targets/MassGapFromOS.lean:201:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:201:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:201:18: declaration uses `sorry`
 warning: PhysProof/Targets/MassGapFromOS.lean:212:8: declaration uses `sorry`
-✔ [8192/8193] Built PhysProof (2.4s)
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
@@ -732,9 +732,10 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       35 sessions
+       36 sessions
 
 ### Next Priority
-1. **Noether energy conservation**: Add `ContDiff ℝ 2 q` hypothesis and prove the 3 regularity sorrys (lines 235, 240, 245). The "easy" one (line 240) is `HasDerivAt (deriv q) (deriv (deriv q) t) t` from C². The other two need chain rule machinery.
-2. **Continue clearing easy sorrys**: `hodgeStar_squared_2forms_4d` (needs general `hodgeStar_hodgeStar` first — medium), `adjointAction` (needs smooth structure).
-3. **Fock space CCR** (FockSpace.lean): blocked by opaque `BoseFockSpace` — consider ma
+1. **Noether lines 235, 245**: Add smoothness hypothesis on L (C² in both arguments) and prove momentum differentiability (chain rule) and Lagrangian chain rule
+2. **`parse_instrListToString`** (Brainfuck.lean): Mutual induction proof, ~80-120 lines. Would make Brainfuck.lean sorry-free.
+3. **TightBinding.isSelfAdjoint**: Connect UnboundedOperator.IsSelfAdjoint to matrix Hermiticity
+4. **`hodgeStar_hodgeStar`** (medium) → enables trivial `hodgeStar_squared_2forms_4d`

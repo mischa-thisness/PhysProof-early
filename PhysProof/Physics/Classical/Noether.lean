@@ -204,7 +204,8 @@ regularity assumptions (differentiability of `p`, `v`, and the chain rule for
 `L ∘ (q, v)` along the trajectory) that would follow from smoothness of `L`
 and `q`. The Euler-Lagrange cancellation itself is fully formal. -/
 theorem time_translation_implies_energy_conservation
-    (L : AutonomousLagrangian ℝ) (q : ℝ → ℝ) (hEL : isEulerLagrange L q) :
+    (L : AutonomousLagrangian ℝ) (q : ℝ → ℝ) (hEL : isEulerLagrange L q)
+    (hq : ContDiff ℝ 2 q) :
     ∀ t : ℝ,
       HasDerivAt (fun s =>
         (fderiv ℝ (fun v => L.toFun (q s) v) (deriv q s)) (deriv q s)
@@ -237,10 +238,12 @@ theorem time_translation_implies_energy_conservation
             -- STRATEGY: Requires L is C^2 in both arguments, q is C^2
             -- REFERENCE: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
     )
-    (sorry  -- SORRY STATUS: HasDerivAt v a t (velocity differentiable, i.e., q is C^2)
-            -- DIFFICULTY: Easy -- would follow from adding ContDiff R 2 q hypothesis
-            -- STRATEGY: Add ContDiff R 2 q as a hypothesis, extract HasDerivAt from it
-            -- REFERENCE: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
+    (by -- HasDerivAt v a t: velocity is differentiable since q is C²
+      show HasDerivAt (deriv q) (deriv (deriv q) t) t
+      have : Differentiable ℝ (deriv q) := by
+        have h := (contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1) (f := q)).mp
+        exact (h hq).2.2.differentiable one_ne_zero
+      exact (this t).hasDerivAt
     )
     (sorry  -- SORRY STATUS: Chain rule for d/dt[L(q(s), v(s))]
             --   = (dL/dq) * q-dot(t) + (dL/dq-dot) * q-ddot(t)
