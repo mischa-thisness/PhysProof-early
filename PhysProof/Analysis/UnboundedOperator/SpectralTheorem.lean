@@ -20,6 +20,7 @@ links:
   - nLab: spectral theorem | https://ncatlab.org/nlab/show/spectral+theorem | edu
   - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
   - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
+  - Mathlib PR #36520: Compact self-adjoint spectral theorem | https://github.com/leanprover-community/mathlib4/pull/36520 | mathlib
 ---
 # The Spectral Theorem for Unbounded Self-Adjoint Operators
 

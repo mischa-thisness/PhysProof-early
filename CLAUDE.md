@@ -700,7 +700,7 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T18:15:42-06:00 -->
+<!-- Last updated: 2026-03-16T19:05:32-06:00 -->
 
 ## Current Project State
 
@@ -712,30 +712,31 @@ warning: PhysProof/Targets/MassGapFromOS.lean:212:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 159
-- Done: 100
-- Ready: 159
+- Open: 158
+- Done: 101
+- Ready: 158
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `plv` — session 038
+- `plv_char` — session 038
+- `plv_close` — session 038
+- `plv_open` — session 038
+- `bind_map_cons` — session 038
+- `plv_prepend` — session 038
 - 9 sorrys in MatrixLieGroup.lean — session 013
 - `spectrum_eq_union` — session 012
 - `resolvent_identity` — session 012
 - `spectrum_real (Spectrum.lean)` — session 009
 - `residualSpectrum_empty_of_isSelfAdjoint (Spectrum.lean)` — session 009
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
-- `IsSymmetric.shiftByScalar_injective (Spectrum.lean)` — session 006
-- `IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero (Spectrum.lean)` — session 006
-- `IsSelfAdjoint.isClosable (Adjoint.lean)` — session 005
-- `IsSymmetric.inner_apply_self_conj (Spectrum.lean)` — session 005
-- `IsSymmetric.inner_apply_self_im (Spectrum.lean)` — session 005
 
 ### Sessions Completed
-       36 sessions
+       37 sessions
 
 ### Next Priority
-1. **Noether lines 235, 245**: Add smoothness hypothesis on L (C² in both arguments) and prove momentum differentiability (chain rule) and Lagrangian chain rule
-2. **`parse_instrListToString`** (Brainfuck.lean): Mutual induction proof, ~80-120 lines. Would make Brainfuck.lean sorry-free.
-3. **TightBinding.isSelfAdjoint**: Connect UnboundedOperator.IsSelfAdjoint to matrix Hermiticity
-4. **`hodgeStar_hodgeStar`** (medium) → enables trivial `hodgeStar_squared_2forms_4d`
+1. **Noether lines 235, 245**: Add smoothness on L and prove remaining regularity sorrys
+2. **TightBinding.isSelfAdjoint**: Connect UnboundedOperator.IsSelfAdjoint to matrix Hermiticity
+3. **hodgeStar_hodgeStar** (medium) → enables trivial `hodgeStar_squared_2forms_4d`
+4. **GapDetector.lean**: `parse_bitmap` might now be easier since `parse_instrListToString` is proved

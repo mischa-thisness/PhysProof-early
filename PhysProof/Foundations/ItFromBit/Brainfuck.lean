@@ -348,26 +348,112 @@ def bfParse (s : String) : Option (List BFInstruction) := do
 
 /-! ## 8. Roundtrip Theorem -/
 
-/-- Roundtrip: parsing the string representation of a program recovers
-the original program.
+/-- Strip the subtype proof from parseLoop's return, keeping only the data. -/
+private def plv (cs : List Char) : Option (List BFInstruction × List Char) :=
+  (parseLoop cs).map fun ⟨instrs, ⟨rest, _⟩⟩ => (instrs, rest)
 
-```
-bfParse (instrListToString prog) = some prog
-```
--/
+/-- One-step unfolding: parseLoop on `c :: suffix` for simple BF characters. -/
+private theorem plv_char (c : Char) (mk : BFInstruction) (s : List Char)
+    (h : ∀ rest, parseLoop (c :: rest) = (parseLoop rest).bind fun ⟨is, ⟨r, hle⟩⟩ =>
+      some (mk :: is, ⟨r, Nat.le_succ_of_le hle⟩)) :
+    plv (c :: s) = (plv s).bind fun ⟨i,r⟩ => some (mk :: i, r) := by
+  unfold plv; rw [h]; cases parseLoop s with
+  | none => rfl | some v => obtain ⟨i,r,h⟩ := v; simp [Option.map, Option.bind]
+
+/-- parseLoop on `']' :: suffix` returns `([], suffix)`. -/
+private theorem plv_close (s : List Char) : plv (']' :: s) = some ([], s) := by
+  unfold plv; simp only [parseLoop, Option.map]
+
+/-- Loop opening: parseLoop on `'[' :: suffix` parses body then rest. -/
+private theorem plv_open (s : List Char) : plv ('[' :: s) =
+    (plv s).bind fun ⟨body, r₁⟩ => (plv r₁).bind fun ⟨is, r₂⟩ =>
+      some (.loop body :: is, r₂) := by
+  unfold plv; simp only [parseLoop]; cases parseLoop s with
+  | none => rfl
+  | some v => obtain ⟨body, r₁, hle₁⟩ := v; simp only [Option.bind, Option.map]
+              cases h2 : parseLoop r₁ with
+              | none => simp [h2]
+              | some v2 => obtain ⟨is, r₂, hle₂⟩ := v2; simp [h2]
+
+/-- Algebraic helper: bind after map with cons. -/
+private theorem bind_map_cons {α : Type} (mk : BFInstruction)
+    (prog : List BFInstruction) (x : Option (List BFInstruction × α)) :
+    (x.map fun ⟨is, r⟩ => (prog ++ is, r)).bind
+      (fun ⟨i,r⟩ => some (mk :: i, r)) =
+    x.map fun ⟨is, r⟩ => ((mk :: prog) ++ is, r) := by
+  cases x with
+  | none => rfl
+  | some v => obtain ⟨a,b⟩ := v; simp [Option.map, Option.bind, List.cons_append]
+
+/-- **Key lemma**: parseLoop on the pretty-printed `prog` followed by `suffix`
+    returns `prog` prepended to whatever parseLoop returns on `suffix` alone.
+    Proved by structural recursion on the nested BFInstruction type. -/
+private theorem plv_prepend :
+    ∀ (prog : List BFInstruction) (suffix : List Char),
+    plv ((bfInstrListToString prog).toList ++ suffix) =
+    (plv suffix).map fun ⟨is, r⟩ => (prog ++ is, r)
+  | [], suffix => by
+    have : (bfInstrListToString []).toList = [] := by native_decide
+    rw [this, List.nil_append]
+    cases plv suffix with | none => rfl | some v => simp [Option.map]
+  | .moveRight :: is, suffix => by
+    simp only [bfInstrListToString, String.toList_append,
+      show BFInstruction.moveRight.toStr.toList = ['>'] from by native_decide,
+      List.cons_append, List.nil_append]
+    rw [plv_char '>' .moveRight _ (fun r => by simp [parseLoop]),
+        plv_prepend is suffix, bind_map_cons]; simp only [List.cons_append]
+  | .moveLeft :: is, suffix => by
+    simp only [bfInstrListToString, String.toList_append,
+      show BFInstruction.moveLeft.toStr.toList = ['<'] from by native_decide,
+      List.cons_append, List.nil_append]
+    rw [plv_char '<' .moveLeft _ (fun r => by simp [parseLoop]),
+        plv_prepend is suffix, bind_map_cons]; simp only [List.cons_append]
+  | .increment :: is, suffix => by
+    simp only [bfInstrListToString, String.toList_append,
+      show BFInstruction.increment.toStr.toList = ['+'] from by native_decide,
+      List.cons_append, List.nil_append]
+    rw [plv_char '+' .increment _ (fun r => by simp [parseLoop]),
+        plv_prepend is suffix, bind_map_cons]; simp only [List.cons_append]
+  | .decrement :: is, suffix => by
+    simp only [bfInstrListToString, String.toList_append,
+      show BFInstruction.decrement.toStr.toList = ['-'] from by native_decide,
+      List.cons_append, List.nil_append]
+    rw [plv_char '-' .decrement _ (fun r => by simp [parseLoop]),
+        plv_prepend is suffix, bind_map_cons]; simp only [List.cons_append]
+  | .output :: is, suffix => by
+    simp only [bfInstrListToString, String.toList_append,
+      show BFInstruction.output.toStr.toList = ['.'] from by native_decide,
+      List.cons_append, List.nil_append]
+    rw [plv_char '.' .output _ (fun r => by simp [parseLoop]),
+        plv_prepend is suffix, bind_map_cons]; simp only [List.cons_append]
+  | .input :: is, suffix => by
+    simp only [bfInstrListToString, String.toList_append,
+      show BFInstruction.input.toStr.toList = [','] from by native_decide,
+      List.cons_append, List.nil_append]
+    rw [plv_char ',' .input _ (fun r => by simp [parseLoop]),
+        plv_prepend is suffix, bind_map_cons]; simp only [List.cons_append]
+  | .loop body :: is, suffix => by
+    simp only [bfInstrListToString, BFInstruction.toStr, String.toList_append,
+      show "[".toList = ['['] from by native_decide,
+      show "]".toList = [']'] from by native_decide,
+      List.cons_append, List.nil_append, List.append_assoc]
+    rw [plv_open, plv_prepend body, plv_close]
+    simp only [Option.map, Option.bind, List.append_nil]
+    rw [plv_prepend is suffix]
+    cases plv suffix with
+    | none => rfl
+    | some v => obtain ⟨a, b⟩ := v; simp [Option.map]
+
+/-- **Roundtrip theorem**: parsing the string representation of a BF program
+recovers the original program. -/
 theorem parse_instrListToString (prog : List BFInstruction) :
     bfParse (instrListToString prog) = some prog := by
-  sorry
-  -- SORRY STATUS: Roundtrip parser correctness
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Prove a mutual induction lemma showing that parseLoop on
-  --   the char list of (instrListToString prog ++ suffix) returns
-  --   (prog, suffix). The key insight: instrListToString produces
-  --   well-bracketed output with only BF characters, so parseLoop
-  --   correctly reconstructs the original AST. Requires careful
-  --   reasoning about string/list concatenation associativity and
-  --   the subtype proof obligations from the length-indexed parser.
-  -- REFERENCE: Standard compiler correctness technique; see
-  --   Appel, "Modern Compiler Implementation" Ch. 3
+  simp only [bfParse, instrListToString]
+  have key := plv_prepend prog []
+  simp only [List.append_nil] at key
+  have h0 : plv [] = some ([], []) := by native_decide
+  rw [h0] at key; simp only [Option.map, List.append_nil] at key
+  simp only [plv, Option.map] at key
+  split at key <;> simp_all [List.isEmpty]
 
 end PhysProof

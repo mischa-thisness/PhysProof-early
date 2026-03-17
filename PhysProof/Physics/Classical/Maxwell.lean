@@ -17,7 +17,7 @@ links:
   - Bianchi identity (Wikipedia) | https://en.wikipedia.org/wiki/Bianchi_identity | wiki
   - Maxwell's equations (nLab) | https://ncatlab.org/nlab/show/Maxwell%27s+equations | wiki
   - Classical Electrodynamics (Jackson) | https://en.wikipedia.org/wiki/Classical_Electrodynamics_(book) | textbook
-  - Bleecker, Gauge Theory and Variational Principles | https://store.doverpublications.com/products/9780486445464 | textbook
+  - Bleecker, Gauge Theory and Variational Principles | https://store.doverpublications.com/products/9780486445465 | textbook
   - Mathlib: Fderiv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html | mathlib
   - Mathlib: Circle (U(1)) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Complex/Circle.html | mathlib
 ---

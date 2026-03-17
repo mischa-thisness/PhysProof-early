@@ -1,19 +1,19 @@
 {
-  "generated": "2026-03-16T18:15:40.078470",
+  "generated": "2026-03-16T19:05:28.974717",
   "stats": {
-    "total": 159,
-    "total_sorry_tokens": 226,
-    "done": 100,
-    "ready": 159,
+    "total": 158,
+    "total_sorry_tokens": 225,
+    "done": 101,
+    "ready": 158,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 11,
-        "done": 2,
-        "open_tokens": 11,
-        "done_tokens": 2
+        "open": 10,
+        "done": 3,
+        "open_tokens": 10,
+        "done_tokens": 3
       },
       "1": {
         "open": 30,
@@ -950,7 +950,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 123,
+      "line": 124,
       "name": "def generator",
       "kind": "def",
       "decl_name": "generator",
@@ -970,7 +970,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 232,
+      "line": 233,
       "name": "theorem generator_isClosed",
       "kind": "theorem",
       "decl_name": "generator_isClosed",
@@ -990,7 +990,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 253,
+      "line": 254,
       "name": "theorem hille_yosida",
       "kind": "theorem",
       "decl_name": "hille_yosida",
@@ -1010,7 +1010,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 282,
+      "line": 283,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
@@ -1090,7 +1090,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 105,
+      "line": 106,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -1234,7 +1234,7 @@
       "name": "theorem parse_instrListToString",
       "kind": "theorem",
       "decl_name": "parse_instrListToString",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
       "sorry_count": 1,
       "description": "Roundtrip: parsing the string representation of a program recovers the original program.  ``` bfParse (instrListToString prog) = some prog ```",
@@ -1244,7 +1244,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T19:04:40.562381",
       "last_attempt_notes": "",
       "tags": []
     },
@@ -5291,8 +5291,8 @@
           "type": "mathlib"
         },
         {
-          "title": "Knapp, Lie Groups Beyond an Introduction",
-          "url": "https://doi.org/10.1007/978-1-4757-2453-0",
+          "title": "Adams, Lectures on Lie Groups",
+          "url": "https://press.uchicago.edu/ucp/books/book/chicago/L/bo3614673.html",
           "type": "textbook"
         }
       ],
@@ -5487,7 +5487,7 @@
         },
         {
           "title": "Reed & Simon Vol. II",
-          "url": "https://doi.org/10.1016/B978-0-12-585002-5.X5001-8",
+          "url": "https://www.sciencedirect.com/book/9780125850025/fourier-analysis-selfadjointness",
           "type": "book"
         },
         {
@@ -6104,6 +6104,11 @@
           "title": "Reed & Simon, *Methods of Modern Mathematical Physics* Vol. II",
           "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
           "type": "source"
+        },
+        {
+          "title": "nLab: one-parameter semigroup",
+          "url": "https://ncatlab.org/nlab/show/one-parameter+semigroup",
+          "type": "edu"
         }
       ],
       "axiom_count": 0,
@@ -6239,6 +6244,11 @@
           "title": "Schm\u00fcdgen, *Unbounded Self-adjoint Operators on Hilbert Space*",
           "url": "https://doi.org/10.1007/978-94-007-4753-1",
           "type": "source"
+        },
+        {
+          "title": "Mathlib PR #36520: Compact self-adjoint spectral theorem",
+          "url": "https://github.com/leanprover-community/mathlib4/pull/36520",
+          "type": "mathlib"
         }
       ],
       "axiom_count": 1,
@@ -6361,8 +6371,8 @@
           "type": "mathlib"
         },
         {
-          "title": "nLab: Stone theorem",
-          "url": "https://ncatlab.org/nlab/show/Stone+theorem",
+          "title": "nLab: one-parameter semigroup",
+          "url": "https://ncatlab.org/nlab/show/one-parameter+semigroup",
           "type": "edu"
         },
         {
@@ -6500,8 +6510,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
@@ -6819,7 +6829,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 2
     },
     {
@@ -7006,7 +7016,7 @@
         },
         {
           "title": "Kobayashi & Nomizu, Foundations of Differential Geometry",
-          "url": "https://doi.org/10.1002/9781118165584",
+          "url": "https://www.wiley.com/en-us/Foundations+of+Differential+Geometry,+Volume+1-p-9780471157335",
           "type": "textbook"
         },
         {
@@ -7076,7 +7086,7 @@
         },
         {
           "title": "Kobayashi & Nomizu, Foundations of Differential Geometry",
-          "url": "https://doi.org/10.1002/9781118165584",
+          "url": "https://www.wiley.com/en-us/Foundations+of+Differential+Geometry,+Volume+1-p-9780471157335",
           "type": "textbook"
         },
         {
@@ -7140,7 +7150,7 @@
         },
         {
           "title": "Kobayashi & Nomizu, Foundations of Differential Geometry",
-          "url": "https://doi.org/10.1002/9781118165584",
+          "url": "https://www.wiley.com/en-us/Foundations+of+Differential+Geometry,+Volume+1-p-9780471157335",
           "type": "textbook"
         },
         {
@@ -7283,7 +7293,7 @@
         },
         {
           "title": "Kobayashi & Nomizu, Foundations of Differential Geometry",
-          "url": "https://doi.org/10.1002/9781118165584",
+          "url": "https://www.wiley.com/en-us/Foundations+of+Differential+Geometry,+Volume+1-p-9780471157335",
           "type": "textbook"
         },
         {
@@ -7547,7 +7557,7 @@
         },
         {
           "title": "Bleecker, Gauge Theory and Variational Principles",
-          "url": "https://store.doverpublications.com/products/9780486445464",
+          "url": "https://store.doverpublications.com/products/9780486445465",
           "type": "textbook"
         },
         {
@@ -7692,7 +7702,7 @@
         },
         {
           "title": "Bleecker, Gauge Theory and Variational Principles",
-          "url": "https://store.doverpublications.com/products/9780486445464",
+          "url": "https://store.doverpublications.com/products/9780486445465",
           "type": "textbook"
         },
         {
@@ -8152,7 +8162,7 @@
         },
         {
           "title": "SchwartzMap (Mathlib)",
-          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Schwartz/Basic.html",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace.html",
           "type": "mathlib"
         },
         {
@@ -8364,7 +8374,7 @@
         },
         {
           "title": "SchwartzMap (Mathlib)",
-          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Schwartz/Basic.html",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace.html",
           "type": "mathlib"
         },
         {
@@ -8872,7 +8882,7 @@
         },
         {
           "title": "SchwartzMap (Mathlib)",
-          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Schwartz/Basic.html",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace.html",
           "type": "mathlib"
         }
       ],
@@ -8932,7 +8942,7 @@
         },
         {
           "title": "SchwartzMap (Mathlib)",
-          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Schwartz/Basic.html",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace.html",
           "type": "mathlib"
         },
         {

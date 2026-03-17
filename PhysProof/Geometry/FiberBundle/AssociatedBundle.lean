@@ -17,7 +17,7 @@ links:
   - nLab: Associated bundle | https://ncatlab.org/nlab/show/associated+bundle | nlab
   - nLab: Associated vector bundle | https://ncatlab.org/nlab/show/associated+vector+bundle | nlab
   - Mathlib: FiberBundle | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Basic.html | mathlib
-  - Kobayashi & Nomizu, Foundations of Differential Geometry | https://doi.org/10.1002/9781118165584 | textbook
+  - Kobayashi & Nomizu, Foundations of Differential Geometry | https://www.wiley.com/en-us/Foundations+of+Differential+Geometry,+Volume+1-p-9780471157335 | textbook
   - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
 ---
 # Associated Vector Bundles

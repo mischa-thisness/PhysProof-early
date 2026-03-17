@@ -19,7 +19,7 @@ links:
   - nLab: Simple Lie group | https://ncatlab.org/nlab/show/simple+Lie+group | nlab
   - nLab: Dynkin diagram | https://ncatlab.org/nlab/show/Dynkin+diagram | nlab
   - Mathlib: SimpleGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/SimpleGroup.html | mathlib
-  - Knapp, Lie Groups Beyond an Introduction | https://doi.org/10.1007/978-1-4757-2453-0 | textbook
+  - Adams, Lectures on Lie Groups | https://press.uchicago.edu/ucp/books/book/chicago/L/bo3614673.html | textbook
 ---
 # Compact Simple Lie Groups: Classification
 

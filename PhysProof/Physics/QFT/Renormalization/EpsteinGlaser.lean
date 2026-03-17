@@ -18,7 +18,7 @@ links:
   - Bogoliubov's edge-of-the-wedge theorem (Wikipedia) | https://en.wikipedia.org/wiki/Edge-of-the-wedge_theorem | wiki
   - Streater & Wightman, PCT, Spin and Statistics | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | paper
   - Bogolubov et al., General Principles of QFT | https://doi.org/10.1007/978-94-009-0491-0 | paper
-  - SchwartzMap (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Schwartz/Basic.html | mathlib
+  - SchwartzMap (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace.html | mathlib
   - Schwartz space deriv (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace/Deriv.html | mathlib
 ---
 # Epstein-Glaser Renormalization (Causal Perturbation Theory)

@@ -19,7 +19,7 @@ links:
   - Yang-Mills theory (nLab) | https://ncatlab.org/nlab/show/Yang-Mills+theory | wiki
   - Clay: Yang-Mills and Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
   - Jaffe & Witten, problem statement (PDF) | https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf | paper
-  - Bleecker, Gauge Theory and Variational Principles | https://store.doverpublications.com/products/9780486445464 | textbook
+  - Bleecker, Gauge Theory and Variational Principles | https://store.doverpublications.com/products/9780486445465 | textbook
   - Mathlib: Fderiv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html | mathlib
 ---
 # Classical Yang-Mills Theory

@@ -17,7 +17,7 @@ links:
   - Wikipedia: Instanton | https://en.wikipedia.org/wiki/Instanton | wikipedia
   - nLab: Curvature | https://ncatlab.org/nlab/show/curvature | nlab
   - nLab: Bianchi identity | https://ncatlab.org/nlab/show/Bianchi+identity | nlab
-  - Kobayashi & Nomizu, Foundations of Differential Geometry | https://doi.org/10.1002/9781118165584 | textbook
+  - Kobayashi & Nomizu, Foundations of Differential Geometry | https://www.wiley.com/en-us/Foundations+of+Differential+Geometry,+Volume+1-p-9780471157335 | textbook
   - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
   - Donaldson & Kronheimer, Geometry of Four-Manifolds | https://doi.org/10.1093/oso/9780198535539.001.0001 | textbook
 ---
