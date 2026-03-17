@@ -1,10 +1,10 @@
 {
-  "generated": "2026-03-16T19:44:01.806223",
+  "generated": "2026-03-16T20:00:21.470210",
   "stats": {
-    "total": 157,
-    "total_sorry_tokens": 223,
-    "done": 102,
-    "ready": 157,
+    "total": 156,
+    "total_sorry_tokens": 222,
+    "done": 103,
+    "ready": 156,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -16,10 +16,10 @@
         "done_tokens": 3
       },
       "1": {
-        "open": 30,
-        "done": 28,
-        "open_tokens": 31,
-        "done_tokens": 47
+        "open": 29,
+        "done": 29,
+        "open_tokens": 30,
+        "done_tokens": 48
       },
       "2": {
         "open": 44,
@@ -2854,7 +2854,7 @@
       "name": "theorem TightBindingHamiltonian.isSelfAdjoint",
       "kind": "theorem",
       "decl_name": "TightBindingHamiltonian.isSelfAdjoint",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
       "sorry_count": 1,
       "description": "The wrapped UnboundedOperator is self-adjoint. (Self-adjointness for bounded operators with full domain reduces to symmetry, which follows from Hermiticity.)",
@@ -2864,13 +2864,13 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-16T19:59:25.842060",
       "last_attempt_notes": "",
       "tags": []
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 173,
+      "line": 210,
       "name": "theorem TightBindingHamiltonian.spectrum_eq_eigenvalues",
       "kind": "theorem",
       "decl_name": "TightBindingHamiltonian.spectrum_eq_eigenvalues",
@@ -8064,7 +8064,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",

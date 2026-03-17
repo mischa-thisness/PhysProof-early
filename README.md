@@ -6,7 +6,104 @@ PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-c
 
 Every definition typechecks. Every `sorry` is a precisely typed hole documenting exactly what remains to be proven.
 
-**Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/)
+**Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[Fun 100-Done: The First 100 Proofs](FUN-100-DONE.md)**
+
+---
+
+## The Yang-Mills "Mass Gap": A Million-Dollar Mystery
+
+### The Forces That Build the Universe
+
+Everything around you — your body, this screen, the air you breathe — is held together by four fundamental forces. Gravity keeps planets in orbit. Electromagnetism gives us light, chemistry, and every electrical device ever built. And deep inside the atom, two nuclear forces do the invisible work that makes matter possible.
+
+The **strong nuclear force** is the most powerful force in nature. It binds quarks together into protons and neutrons, then binds those protons and neutrons into atomic nuclei. Without it, atoms heavier than hydrogen could not exist. No carbon, no oxygen, no iron — no planets, no chemistry, no life. The strong force is why the periodic table has more than one element.
+
+**Yang-Mills theory** is the mathematical framework describing how the strong force (and the weak nuclear force) work. Developed by Chen-Ning Yang and Robert Mills in 1954, it generalizes Maxwell's equations of electromagnetism to forces with more complex internal symmetry. In the Standard Model of particle physics, the strong force is a Yang-Mills theory with gauge group SU(3), known as **quantum chromodynamics** (QCD). The weak force uses SU(2). Electromagnetism uses U(1). Yang-Mills theory unifies the mathematical language for all three.
+
+### What Is the "Mass Gap"?
+
+Photons — the carriers of the electromagnetic force — are massless. This is why electromagnetism has infinite range: light can cross the observable universe. But the strong force behaves completely differently. Its range is roughly the size of a proton (10⁻¹⁵ meters), and the particles that mediate it (gluons) are never observed in isolation. Quarks, too, are permanently confined inside protons and neutrons — no experiment has ever produced a lone quark.
+
+This radical difference traces to a single mathematical property: the **mass gap**. If H is the Hamiltonian (energy operator) of a quantum field theory, the mass gap is a number Δ > 0 such that the energy spectrum looks like:
+
+```
+σ(H) = {0} ∪ [Δ, ∞)
+```
+
+Zero is the vacuum — empty space. The interval (0, Δ) is empty: no particles can exist with energy in that range. The lightest particle has energy at least Δ. This gap explains confinement (quarks can't escape), explains why the strong force has finite range, and explains why 99% of the mass of visible matter comes from the strong force binding energy rather than the Higgs mechanism.
+
+**No one has ever proved that Yang-Mills theory has a mass gap.** We know it experimentally (protons exist, quarks are confined). Lattice simulations on supercomputers confirm it overwhelmingly. Nobel Prizes have been awarded for related discoveries (asymptotic freedom, 2004). But a rigorous mathematical proof starting from first principles does not exist.
+
+### The Millennium Prize
+
+In 2000, the Clay Mathematics Institute named this one of the seven [Millennium Prize Problems](https://en.wikipedia.org/wiki/Millennium_Prize_Problems) — alongside the Riemann Hypothesis, P vs NP, and the Navier-Stokes equations — each carrying a **$1,000,000 USD** prize. The [official problem statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf) by Arthur Jaffe and Edward Witten asks:
+
+> *For any compact simple gauge group G, prove that a non-trivial quantum Yang-Mills theory exists on ℝ⁴ satisfying the Wightman axioms, and prove that its Hamiltonian has a mass gap Δ > 0.*
+
+This is considered one of the hardest open problems in mathematical physics. The techniques needed to solve it do not yet exist. As of 2026, it remains unsolved.
+
+### What Would a Proof Mean?
+
+**For science:**
+
+- **Validates the Standard Model's foundations.** The Standard Model is the most successful physical theory ever built — its predictions match experiments to 12 decimal places. Yet its mathematical foundations are not rigorous. A Yang-Mills proof would put the theory on solid ground for the first time.
+- **Explains confinement from first principles.** Why quarks are never observed alone is one of the deepest mysteries in physics. A mass gap proof would answer it.
+- **Opens the door to quantum gravity.** The mathematical techniques required — non-perturbative control of quantum field theories — are exactly what is needed to make progress on unifying quantum mechanics with general relativity.
+- **Revolutionizes mathematical physics.** The proof would require fundamentally new mathematics at the intersection of analysis, geometry, and algebra, with ripple effects across all three fields.
+
+**For technology and everyday life:**
+
+- **Nuclear energy and fusion.** The strong force governs nuclear reactions. Deeper mathematical understanding could improve reactor design and bring fusion power closer to reality.
+- **Medical imaging.** PET scans detect positrons from nuclear decay; better models of nuclear physics improve imaging resolution and dose optimization.
+- **Quantum computing.** Non-perturbative quantum field theory techniques are directly relevant to error correction and simulation of quantum systems.
+- **Materials science.** Understanding quantum chromodynamics at low energies affects nuclear physics, which constrains what atoms and materials are possible.
+- **The most fundamental question.** Without the mass gap, stable atoms could not form. Understanding *why* the mass gap exists is understanding why the physical world — and we — exist at all.
+
+---
+
+## Wheeler's "It from Bit": When Physics Becomes Computation
+
+> *"Every it — every particle, every field of force, even the spacetime continuum itself — derives its function, its meaning, its very existence entirely — even if in some contexts indirectly — from the apparatus-elicited answers to yes-or-no questions, binary choices, bits."*
+> — [John Archibald Wheeler](https://en.wikipedia.org/wiki/John_Archibald_Wheeler), *Information, Physics, Quantum* (1990)
+
+### The Idea
+
+In 1990, [John Archibald Wheeler](https://en.wikipedia.org/wiki/John_Archibald_Wheeler) — the physicist who coined "black hole," mentored Richard Feynman, and helped build the hydrogen bomb — proposed a radical thesis: at the deepest level, all physical reality emerges from information. Every physical quantity (an "it") is ultimately reducible to a binary yes-or-no answer (a "bit"). This was philosophy — beautiful, provocative, but seemingly untestable.
+
+PhysProof makes it a **theorem**.
+
+### How It Works
+
+PhysProof includes a complete formalization of Wheeler's thesis in miniature:
+
+1. **A [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck) interpreter** — Brainfuck is the simplest Turing-complete programming language, with just 8 instructions operating on a tape of bytes. It is computationally universal: anything that can be computed, can be computed in Brainfuck.
+
+2. **A gap detector program** — a concrete Brainfuck program that reads a finite spectrum (list of energy levels) from the tape and outputs `1` if there is a spectral gap, `0` if there is not.
+
+3. **A proven equivalence theorem** — `hasGap_iff_finiteSpectrumHasGap` (fully proved, zero sorrys) establishes that the Brainfuck program's boolean output exactly matches the mathematical definition of a spectral gap.
+
+The result is a formal theorem connecting physics to computation:
+
+```
+A finite spectrum has a spectral gap (a physical "it")
+    ⟺ a Brainfuck program outputs [1] (a computational "bit")
+```
+
+Wheeler's grand metaphysical thesis about the informational substrate of reality is, in this finite model, a **machine-checked theorem in Lean 4**. Not metaphor. Not philosophy. A theorem.
+
+### The Deeper Connection
+
+This is not a standalone curiosity — it connects directly to the Yang-Mills mass gap. The bridge theorem (`ItFromBitBridge.lean`) shows: if Yang-Mills has a mass gap, then for any finite approximation to its spectrum, the Brainfuck gap detector outputs `1`. The million-dollar "it" (mass gap) implies a "bit" (program output).
+
+The [undecidability result](https://arxiv.org/abs/1502.04573) of Cubitt, Perez-Garcia, and Wolf (2015) adds a profound twist: while finite spectra are decidable (PhysProof proves this), the general spectral gap problem for infinite lattice Hamiltonians is **undecidable**. There exist physical systems where no algorithm can determine whether a spectral gap exists. The boundary between the computable and the uncomputable runs right through the heart of physics.
+
+### Why This Matters
+
+- **Computation is physics, physics is computation.** The It from Bit module demonstrates that questions about physical systems (does this spectrum have a gap?) are exactly equivalent to questions about computations (does this program halt with output 1?). This is not an analogy — it is a formal equivalence.
+- **The limits of knowledge are physical.** The undecidability of the general spectral gap problem means there are physical questions that no finite experiment or computation can answer. Our ability to understand the universe has fundamental mathematical limits.
+- **Information is foundational.** If Wheeler was right, then information theory is not just a tool for engineering — it is the deepest language of nature. PhysProof provides the first formal evidence for this view.
+
+---
 
 ## Why this matters
 

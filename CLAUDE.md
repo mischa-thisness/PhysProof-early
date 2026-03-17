@@ -700,7 +700,7 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-16T19:44:04-06:00 -->
+<!-- Last updated: 2026-03-16T20:00:23-06:00 -->
 
 ## Current Project State
 
@@ -712,9 +712,9 @@ warning: PhysProof/Targets/MassGapFromOS.lean:212:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 157
-- Done: 102
-- Ready: 157
+- Open: 156
+- Done: 103
+- Ready: 156
 - Blocked: 0
 - Stuck: 0
 
@@ -733,10 +733,10 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       38 sessions
+       39 sessions
 
 ### Next Priority
-1. **noether_conservation** (medium): The general Noether theorem — chain rule + integration by parts using E-L
-2. **hodgeStar** (hard): Define the Hodge star operator concretely — this would unblock `hodgeStar_hodgeStar` and `hodgeStar_squared_2forms_4d`
-3. **TightBinding.isSelfAdjoint**: Connect UnboundedOperator.IsSelfAdjoint to matrix Hermiticity
-4. **GapDetector.lean parse_bitmap**: Still blocked by `gapDetectorBitmapAST` sorry — consider writing the actual BF program
+1. **spectrum_eq_eigenvalues** (medium): The other TightBinding sorry — finite-dimensional spectral theorem
+2. **noether_conservation** (medium): Needs `ActionSymmetry.infinitesimal_invariance` to be a real condition (currently `True` placeholder)
+3. **hodgeStar** (hard): Define the Hodge star — unblocks 2+ downstream sorry's
+4. **BandGap.lean**: Connect tight-binding spectrum to band gap existence

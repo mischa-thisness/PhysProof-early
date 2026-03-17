@@ -156,17 +156,54 @@ def TightBindingHamiltonian.toUnboundedOperator {N : ℕ}
 
 /-- The wrapped UnboundedOperator is self-adjoint.
 (Self-adjointness for bounded operators with full domain
-reduces to symmetry, which follows from Hermiticity.) -/
+reduces to symmetry, which follows from Hermiticity of the matrix.) -/
 theorem TightBindingHamiltonian.isSelfAdjoint {N : ℕ}
     (H : TightBindingHamiltonian N)
     [Fact (0 < N)] :
-    H.toUnboundedOperator.IsSelfAdjoint :=
-  sorry
-  -- SORRY STATUS: Self-adjointness of tight-binding operator
-  -- DIFFICULTY: Medium
-  -- STRATEGY: For bounded operators on full domain, self-adjoint = symmetric.
-  --   Symmetry follows from Hermiticity of the matrix.
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.2 (Hellinger-Toeplitz)
+    H.toUnboundedOperator.IsSelfAdjoint := by
+  set T := H.toUnboundedOperator with hT_def
+  -- Step 1: H.toCLM = toEuclideanCLM H.toMatrix (same linear map, same CLM)
+  have hclm_eq : H.toCLM = Matrix.toEuclideanCLM (𝕜 := ℂ) H.toMatrix :=
+    ContinuousLinearMap.ext (fun _ => rfl)
+  -- Step 2: The CLM is self-adjoint (matrix Hermiticity + star-algebra equivalence)
+  have hclm_sa : IsSelfAdjoint H.toCLM := by
+    rw [hclm_eq, IsSelfAdjoint, ← map_star]
+    congr 1
+    exact H.matrix_isHermitian
+  -- Step 3: Inner product symmetry from CLM self-adjointness
+  have hsym : ∀ (x y : EuclideanSpace ℂ (Fin N)),
+      @inner ℂ _ _ (H.toCLM x) y = @inner ℂ _ _ x (H.toCLM y) := by
+    intro x y
+    rw [← ContinuousLinearMap.adjoint_inner_right]
+    congr 1
+    exact congr_fun (congr_arg _ hclm_sa) y
+  -- Step 4: Prove UnboundedOperator.IsSelfAdjoint
+  refine ⟨?_, ?_⟩
+  · -- Domain equality: D(T) = D(T*), both are ⊤ as sets
+    ext h
+    constructor
+    · -- h ∈ D(T) = ⊤ → h ∈ D(T*)
+      intro _
+      -- Witness z = toCLM h, using inner product symmetry
+      exact ⟨H.toCLM h, fun x => (hsym h (↑x)).symm⟩
+    · -- h ∈ D(T*) → h ∈ D(T) = ⊤
+      intro _
+      exact Submodule.mem_top
+  · -- Value agreement: adjoint value = T value
+    intro x hmem
+    apply T.domain_dense.eq_of_inner_left ℂ
+    intro v hv
+    have spec := hmem.choose_spec ⟨v, hv⟩
+    -- spec : ⟨↑x, T.toFun ⟨v, hv⟩⟩ = ⟨hmem.choose, ↑⟨v, hv⟩⟩
+    -- Goal: ⟨hmem.choose, v⟩ = ⟨T.toFun x, v⟩
+    -- From spec (swapping sides): ⟨hmem.choose, v⟩ = ⟨↑x, T.toFun ⟨v, hv⟩⟩
+    -- T.toFun ⟨v, hv⟩ = toCLM v, T.toFun x = toCLM ↑x
+    -- By hsym: ⟨↑x, toCLM v⟩ = ⟨toCLM ↑x, v⟩ = ⟨T.toFun x, v⟩
+    rw [← spec]
+    show @inner ℂ _ _ (↑x) (T.toFun ⟨v, hv⟩) = @inner ℂ _ _ (T.toFun x) v
+    -- Both T.toFun applications are toCLM applied to the coercion
+    change @inner ℂ _ _ (↑x) (H.toCLM v) = @inner ℂ _ _ (H.toCLM ↑x) v
+    exact (hsym ↑x v).symm
 
 /-- The spectrum of a tight-binding Hamiltonian is the set of eigenvalues
 of the Hermitian matrix. (Finite-dimensional spectral theorem.) -/
