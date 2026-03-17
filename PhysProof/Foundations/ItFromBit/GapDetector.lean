@@ -269,18 +269,190 @@ def decodeBitmap (output : List UInt8) : Bool :=
 The bitmap encoding packs 256 levels into 32 bytes. Detecting the gap
 requires bit-level operations in BF, which is substantially more complex
 than the unary case. -/
-def gapDetectorBitmapAST : List BFInstruction := by
-  exact sorry
-  -- SORRY STATUS: Bitmap gap detector BF program
-  -- DIFFICULTY: Hard
-  -- STRATEGY: The bitmap BF program needs to:
-  --   1. Read 32 bytes of bitmap data
-  --   2. Check if bit 0 of byte 0 is set (ground state present)
-  --   3. Check if bit 1 of byte 0 is clear (level 1 absent)
-  --   4. Scan remaining bits for any set bit (higher level present)
-  --   Bit manipulation in BF requires division-by-2 loops and
-  --   modular arithmetic, making this ~200+ instructions.
-  -- REFERENCE: [BF bit manipulation algorithms](https://en.wikipedia.org/wiki/Brainfuck)
+def gapDetectorBitmapAST : List BFInstruction :=
+  -- ### Cell layout
+  --
+  -- ```
+  -- 0: byte0 (input, destructively processed; reused)
+  -- 1: toggle for divmod2 (reused)
+  -- 2: quotient for divmod2 (reused)
+  -- 3-4: free
+  -- 5: byte0/4
+  -- 6: free
+  -- 7: divmod2 temp
+  -- 8: flag_A (bit 0 = ground state present)
+  -- 9: flag_B (NOT bit 1 = level 1 absent)
+  -- 10: flag_C (higher level ≥ 2 exists)
+  -- 11: result (output)
+  -- 12: scan byte
+  -- 13: scan counter (31)
+  -- ```
+  --
+  -- ### Algorithm
+  --
+  -- 1. Read byte 0 of the bitmap.
+  -- 2. Extract bit 0 via divmod2 (byte0 mod 2 → flag_A).
+  -- 3. Extract bit 1 via second divmod2 ((byte0/2) mod 2 → bit1).
+  --    Compute flag_B = NOT bit1 (level 1 absent).
+  -- 4. If byte0/4 > 0, set flag_C (bits 2–7 present).
+  -- 5. Read 31 more bytes; if any nonzero, set flag_C.
+  -- 6. Output flag_A AND flag_B AND flag_C.
+
+  -- Phase 1: Read byte 0
+  [ .input ] ++
+
+  -- Phase 2: Divmod2 on cell 0 → remainder in cell 1 (bit 0), quotient in cell 2
+  -- Uses cell 7 as temp for if-else toggle logic.
+  -- Invariant: cell 1 toggles 0→1→0→… with each decrement of cell 0.
+  -- When cell 1 was nonzero (pair complete), cell 2 is incremented.
+  [ .loop [
+    .decrement,
+    -- cell7 [-]+
+    .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+    .loop [.decrement], .increment,
+    -- go to cell 1
+    .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft,
+    -- if cell 1 ≠ 0: cell2++, cell1 = 0, cell7--
+    .loop [
+      .moveRight, .increment,
+      .moveLeft, .loop [.decrement],
+      .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+      .decrement,
+      .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft
+    ],
+    -- else (cell 7 still 1): cell1 = 1, cell7 = 0
+    .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+    .loop [
+      .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft,
+      .increment,
+      .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+      .decrement
+    ],
+    .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft
+  ] ] ++
+
+  -- Move cell 1 (bit 0) → cell 8 (flag_A): cell1[cell8+ cell1-]
+  [ .moveRight,
+    .loop [
+      .decrement,
+      .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+      .increment,
+      .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft
+    ] ] ++
+
+  -- Phase 3: Move cell 2 → cell 0 for second divmod2
+  [ .moveRight,
+    .loop [
+      .decrement,
+      .moveLeft, .moveLeft, .increment,
+      .moveRight, .moveRight
+    ],
+    .moveLeft, .moveLeft
+  ] ++
+
+  -- Divmod2 on cell 0 (= byte0/2): remainder → cell 1 (bit 1), quotient → cell 2 (byte0/4)
+  [ .loop [
+    .decrement,
+    .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+    .loop [.decrement], .increment,
+    .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft,
+    .loop [
+      .moveRight, .increment,
+      .moveLeft, .loop [.decrement],
+      .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+      .decrement,
+      .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft
+    ],
+    .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+    .loop [
+      .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft,
+      .increment,
+      .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+      .decrement
+    ],
+    .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft
+  ] ] ++
+
+  -- Compute flag_B = NOT bit1 in cell 9
+  -- cell9 [-]+ ; cell1[ cell9- cell1[-] ]
+  [ .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+    .moveRight, .moveRight, .moveRight, .moveRight,
+    .loop [.decrement], .increment,
+    .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft,
+    .moveLeft, .moveLeft, .moveLeft,
+    .loop [
+      .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+      .moveRight, .moveRight, .moveRight,
+      .decrement,
+      .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft,
+      .moveLeft, .moveLeft, .moveLeft,
+      .loop [.decrement]
+    ] ] ++
+
+  -- Move cell 2 (byte0/4) → cell 5: cell2[cell5+ cell2-]
+  [ .moveRight,
+    .loop [
+      .decrement,
+      .moveRight, .moveRight, .moveRight,
+      .increment,
+      .moveLeft, .moveLeft, .moveLeft
+    ] ] ++
+
+  -- Phase 4: If byte0/4 > 0, set cell 10 (flag_C)
+  -- cell5[ [-] >>>>> [-]+ <<<<< ]
+  [ .moveRight, .moveRight, .moveRight,
+    .loop [
+      .loop [.decrement],
+      .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+      .loop [.decrement], .increment,
+      .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft
+    ] ] ++
+
+  -- Phase 5: Read remaining 31 bytes; any nonzero → set cell 10
+  -- Go to cell 13, set counter = 31
+  [ .moveRight, .moveRight, .moveRight, .moveRight,
+    .moveRight, .moveRight, .moveRight, .moveRight
+  ] ++
+  List.replicate 31 .increment ++
+
+  -- Loop: while counter > 0, read byte into cell 12
+  [ .loop [
+    .decrement,
+    .moveLeft,
+    .input,
+    -- if cell12 ≠ 0: clear, set cell10 = 1
+    .loop [
+      .loop [.decrement],
+      .moveLeft, .moveLeft,
+      .loop [.decrement], .increment,
+      .moveRight, .moveRight
+    ],
+    .moveRight
+  ] ] ++
+
+  -- Phase 6: Result = flag_A AND flag_B AND flag_C → cell 11
+  -- Go to cell 8 (from cell 13)
+  [ .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft,
+    -- Nested AND: if cell8: if cell9: if cell10: cell11 = 1
+    .loop [
+      .loop [.decrement],
+      .moveRight,
+      .loop [
+        .loop [.decrement],
+        .moveRight,
+        .loop [
+          .loop [.decrement],
+          .moveRight, .increment,
+          .moveLeft
+        ],
+        .moveLeft
+      ],
+      .moveLeft
+    ],
+    -- Output cell 11
+    .moveRight, .moveRight, .moveRight,
+    .output
+  ]
 
 /-- The gap detector bitmap BF program as a string. -/
 def gapDetectorBitmapStr : String :=
@@ -294,11 +466,7 @@ theorem parse_unary : bfParse gapDetectorUnaryStr = some gapDetectorUnaryAST := 
 
 /-- Parsing the string representation of the bitmap gap detector recovers the AST. -/
 theorem parse_bitmap : bfParse gapDetectorBitmapStr = some gapDetectorBitmapAST := by
-  sorry
-  -- SORRY STATUS: Parser roundtrip for bitmap gap detector
-  -- DIFFICULTY: Easy (once bitmap AST is defined)
-  -- STRATEGY: native_decide (blocked by gapDetectorBitmapAST sorry)
-  -- REFERENCE: [Standard compiler correctness](https://en.wikipedia.org/wiki/Brainfuck)
+  native_decide
 
 /-! ## 8. Demonstrations -/
 

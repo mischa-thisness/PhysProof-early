@@ -55,14 +55,20 @@ of a QFT must produce a structure satisfying these axioms.
 
 ## Main definitions
 
-- `WightmanTheory`   : a structure packaging all 7 axioms
-- `hasMassGap`       : the Hamiltonian has a gap Delta > 0 above the vacuum
-- `isNontrivial`     : the theory is not just the Fock vacuum
-- `hasClassicalLimit`: the theory arises from a classical action
+- `WightmanTheory`          : a structure packaging all 7 axioms + vacuum uniqueness
+- `hasMassGap`              : the Hamiltonian has a gap Delta > 0 above the vacuum
+- `isNontrivial`            : the theory is not just the Fock vacuum
+- `hasClassicalLimit`       : the theory arises from a classical action
+- `smearedWightmanFunction` : the smeared n-point function (fully defined)
+- `wightmanFunction`        : the pointwise distributional kernel (sorry, needs nuclear thm)
+- `applyFieldOps`           : iterate field operators on a domain vector
 
 ## Sorry status
 
-All axiom instances are `sorry`-filled; the structures are the contribution.
+The `WightmanTheory` structure itself is sorry-free (it is a structure, not a proof).
+The `wightmanFunction` distributional kernel requires the Schwartz nuclear theorem.
+All downstream constructions (`hasMassGap`, `isNontrivial`, `hasClassicalLimit`,
+`smearedWightmanFunction`, `applyFieldOps`) are fully defined with no sorrys.
 -/
 
 /- @dashboard
@@ -110,52 +116,144 @@ noncomputable abbrev SchwartzSpace4 : Type :=
 
 /-! ### The Wightman Theory structure -/
 
-/-- A Wightman theory with a fixed Hilbert space H.
-    `FieldIndex` is the type of field components.
+/-- A Wightman quantum field theory with a fixed Hilbert space H.
 
-    In relativistic quantum field theory, fields are operator-valued tempered
-    distributions defined on a common dense invariant domain. -/
+    `FieldIndex` is the type indexing field components (e.g., `Unit` for a
+    single real scalar field, `Fin n` for n-component fields, or a custom
+    type encoding spin and internal indices).
+
+    The Wightman axioms (Streater & Wightman, 1964) are the standard set of
+    axioms for a relativistic quantum field theory in Minkowski spacetime.
+    They specify:
+    - A separable Hilbert space of states (W0)
+    - A unique Poincare-invariant vacuum state (W1)
+    - A strongly continuous unitary representation of the Poincare group (W2)
+    - The spectral condition: energy-momentum in the forward light cone (W3)
+    - Fields as operator-valued tempered distributions (W4)
+    - A common dense invariant domain for all field operators (W5)
+    - Covariance of fields under Poincare transformations (W6)
+    - Locality / microcausality (W7)
+
+    **Conventions:**
+    - Inner product is linear in the second argument (Mathlib convention).
+    - Metric signature is (-,+,+,+) (see `Convention.lean`).
+    - The Poincare group is represented via its universal cover
+      PoincareCover = ℝ⁴ ⋊ SL(2,ℂ) to accommodate half-integer spin.
+
+    **References:**
+    - Streater & Wightman, *PCT, Spin and Statistics, and All That*, Ch. 3
+    - Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II
+    - Haag, *Local Quantum Physics*, Ch. III -/
 structure WightmanTheory (FieldIndex : Type*)
     (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
-  /-- W0: H is separable complex Hilbert space. -/
+  /-- **W0 (Hilbert space):** The state space H is a separable complex
+      Hilbert space. Separability ensures a countable orthonormal basis,
+      which is needed for the reconstruction theorem and particle
+      interpretation. -/
   separable : TopologicalSpace.SeparableSpace H
-  /-- W5: The common dense invariant domain D. -/
+  /-- **W5 (Regularity):** The common dense invariant domain D ⊂ H.
+      All field operators φ_α(f) map D into itself, so products
+      φ_{α₁}(f₁) ··· φ_{αₙ}(fₙ) are well-defined on D. The vacuum
+      lies in D. This is essential for defining Wightman functions. -/
   commonDomain : Submodule ℂ H
-  /-- D is dense in H. -/
+  /-- D is dense in H — required so that matrix elements ⟨ψ, φ(f)χ⟩
+      for ψ, χ ∈ D determine the field operators uniquely. -/
   domain_dense : Dense (commonDomain : Set H)
-  /-- W1: The vacuum vector Omega in H. -/
+  /-- **W1 (Vacuum):** The vacuum vector Ω ∈ H, the state of "no particles."
+      In the GNS construction, Ω is the cyclic vector. In the path integral
+      picture, vacuum expectation values ⟨Ω, φ(f₁)···φ(fₙ)Ω⟩ encode all
+      physical information of the theory. -/
   vacuum : H
-  /-- The vacuum vector is in the common domain. -/
+  /-- The vacuum vector lies in the common domain D. -/
   vacuum_in_domain : vacuum ∈ commonDomain
-  /-- The vacuum is a unit vector. -/
+  /-- The vacuum is normalized: ‖Ω‖ = 1. -/
   vacuum_norm : ‖vacuum‖ = 1
-  /-- W2: strongly continuous unitary representation of the Poincare group on H. -/
+  /-- **W2 (Poincare covariance):** A strongly continuous unitary
+      representation U : PoincareCover → U(H) of the universal cover
+      of the Poincare group on H. Uses PoincareCover = ℝ⁴ ⋊ SL(2,ℂ)
+      to accommodate half-integer spin fields.
+
+      TODO: Upgrade to use `PoincareRep` structure which bundles
+      the homomorphism property and unitarity proof. -/
   poincareRep : PoincareCover → (H →L[ℂ] H)
-  /-- The vacuum is Poincare-invariant. -/
+  /-- **W1 (continued):** The vacuum is Poincare-invariant:
+      U(a,Λ)Ω = Ω for all Poincare transformations (a,Λ). -/
   vacuum_invariant : ∀ g : PoincareCover, poincareRep g vacuum = vacuum
-  /-- W3: Energy-momentum operators P_μ (generators of the translation subgroup).
-      These are the infinitesimal generators of U(a,1) = e^{iP·a}.
-      In any interacting QFT, the Hamiltonian P₀ = H is unbounded. -/
+  /-- **W1 (Uniqueness of vacuum):** The vacuum is the unique (up to phase)
+      Poincare-invariant vector. That is, if U(g)ψ = ψ for all g, then
+      ψ = c·Ω for some c ∈ ℂ.
+
+      This is physically essential: it means the vacuum is a pure state,
+      not a mixture. Without uniqueness, the theory could decompose into
+      superselection sectors with distinct vacua (which is fine for
+      symmetry breaking, but the Wightman axioms describe a single sector).
+
+      **Reference:** Streater & Wightman, Thm 3-5; Haag, Thm III.3.2 -/
+  vacuum_unique : ∀ (ψ : H), (∀ g : PoincareCover, poincareRep g ψ = ψ) →
+    ∃ (c : ℂ), ψ = c • vacuum
+  /-- **W3 (Spectral condition):** Energy-momentum operators P_μ, the
+      infinitesimal generators of the translation subgroup U(a,1) = e^{iP·a}.
+      These are necessarily unbounded self-adjoint operators.
+
+      P₀ is the Hamiltonian (energy), P₁,P₂,P₃ are the 3-momentum
+      operators. The mass operator is M² = P₀² - P₁² - P₂² - P₃². -/
   energyMomentumOp : Fin 4 → UnboundedOperator H
-  /-- The Hamiltonian P₀ is self-adjoint (required for spectral theory). -/
+  /-- The Hamiltonian P₀ is self-adjoint (required for the spectral theorem
+      and for generating unitary time evolution via Stone's theorem). -/
   hamiltonian_selfAdjoint : (energyMomentumOp 0).IsSelfAdjoint
-  /-- The spectral measure of the Hamiltonian. -/
+  /-- The spectral measure E of the Hamiltonian P₀, obtained from the
+      spectral theorem for self-adjoint operators. -/
   spectralMeasureH : SpectralMeasure (energyMomentumOp 0) hamiltonian_selfAdjoint
-  /-- W3: Spectral condition — the energy is non-negative.
-      Full joint spectral condition (support in forward light cone) requires
-      joint spectral measures for all 4 operators; for now we state the
-      essential content: H ≥ 0 (no negative-energy states).
-      TODO: Upgrade to full forward light cone condition once joint PVM
-      infrastructure exists. -/
+  /-- **W3 (Spectral condition):** The energy is non-negative: the spectral
+      measure of P₀ vanishes on (-∞, 0). Equivalently, σ(P₀) ⊆ [0, ∞).
+
+      The full joint spectral condition requires the energy-momentum
+      spectrum to lie in the closed forward light cone
+      V⁺ = {p ∈ ℝ⁴ : p₀ ≥ 0, p₀² - p₁² - p₂² - p₃² ≥ 0}.
+      This requires joint spectral measures for all 4 operators P_μ;
+      for now we state the essential content: P₀ ≥ 0 (no negative-energy
+      states, i.e., stability of the vacuum).
+
+      **TODO:** Upgrade to full forward light cone condition V⁺ once
+      joint PVM infrastructure exists. -/
   spectralCondition :
     ∀ (S : Set ℝ), S ⊆ Set.Iio 0 →
       spectralMeasureH.pvm.proj S = OrthogonalProjection.zero
-  /-- W4: Field operators (as operator-valued tempered distributions). -/
+  /-- **W4 (Field operators):** The quantum fields as operator-valued tempered
+      distributions. For each field component α and test function f ∈ S(ℝ⁴),
+      φ_α(f) is a linear operator on the common domain D.
+
+      The map f ↦ φ_α(f) is linear in f and continuous in the Schwartz
+      topology (the latter is captured by the distributional nature). -/
   fieldMap : FieldIndex → SchwartzSpace4 → (commonDomain →ₗ[ℂ] commonDomain)
-  /-- W6: Covariance — fields transform under Poincaré by the spin
-      representation. (Placeholder — requires spin representation infrastructure.) -/
-  covariance : True := trivial -- TODO: φ_α(U(a,Λ)·f) = S(Λ)_α^β · U(a,Λ) · φ_β(f) · U(a,Λ)⁻¹ (needs spin representation infrastructure)
-  /-- W7: Locality / microcausality — spacelike-separated fields (anti-)commute. -/
+  /-- **W6 (Covariance):** Fields transform under Poincaré by the appropriate
+      finite-dimensional representation (spin representation).
+
+      The full axiom states: for all (a,Λ) ∈ PoincareCover,
+        U(a,Λ) φ_α(f) U(a,Λ)⁻¹ = S(Λ)_α^β · φ_β(f ∘ Λ⁻¹(· - a))
+      where S : SL(2,ℂ) → GL(FieldIndex) is the finite-dimensional
+      representation appropriate to the spin of the field.
+
+      **Status:** Placeholder — requires spin representation infrastructure
+      (a finite-dimensional representation S of SL(2,ℂ) on the FieldIndex
+      type, plus the action of Poincare on test functions). -/
+  covariance : True := trivial
+  /-- **W7 (Locality / microcausality):** For bosonic fields, spacelike-separated
+      field operators commute: [φ_α(f), φ_β(g)] = 0 when supp(f) and supp(g)
+      are spacelike separated.
+
+      Spacelike separation means (x-y)²_Minkowski > 0 for all x ∈ supp(f),
+      y ∈ supp(g), where (x-y)² = -(x₀-y₀)² + (x₁-y₁)² + (x₂-y₂)² + (x₃-y₃)²
+      in our (-,+,+,+) convention (positive = spacelike).
+
+      **Note on fermions:** For fermionic fields, the axiom should require
+      anticommutation: {φ_α(f), φ_β(g)} = 0. The current formulation
+      states commutation only (bosonic locality). To support fermions, one
+      would parametrize by a ℤ/2-grading on FieldIndex and require
+      commutation for even-even and even-odd pairs, anticommutation for
+      odd-odd pairs (graded locality). See Streater & Wightman, Ch. 4.
+
+      **TODO:** Generalize to graded locality for fermionic fields. -/
   locality : ∀ (α β : FieldIndex) (f g : SchwartzSpace4),
     (∀ (x y : EuclideanSpace ℝ (Fin 4)),
       f.toFun x ≠ 0 → g.toFun y ≠ 0 →
@@ -169,12 +267,21 @@ structure WightmanTheory (FieldIndex : Type*)
 
 /-! ### Mass gap -/
 
-/-- A Wightman theory has a mass gap Δ > 0 if the spectral measure of the
-    Hamiltonian P₀ is zero in the interval (0, Δ) and nonzero in [Δ, ∞).
+/-- A Wightman theory has a mass gap Δ > 0 if the spectrum of the
+    Hamiltonian P₀ has the form σ(P₀) = {0} ∪ [Δ, ∞) with Δ > 0.
 
     This uses the spectral measure (not eigenvalue exclusion), so it correctly
-    accounts for continuous spectrum. Matches the Clay Institute formulation:
-    σ(H) = {0} ∪ [Δ, ∞). -/
+    accounts for continuous spectrum. The definition delegates to `HasMassGap`
+    from `SpectralMeasure.lean`, which requires:
+    1. Δ > 0
+    2. The spectral measure vanishes on (0, Δ) — no states with mass in this range
+    3. The spectral measure is nonzero on [Δ, ∞) — excited states exist
+
+    **Physical meaning:** The mass gap Δ is the energy of the lightest
+    particle in the theory. For QCD (SU(3) Yang-Mills), this is the mass
+    of the lightest glueball, predicted to be ~1.5 GeV by lattice simulations.
+
+    **Reference:** Jaffe & Witten, Clay Millennium Problem Statement -/
 noncomputable def WightmanTheory.hasMassGap {FI : Type*}
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H)
@@ -187,36 +294,54 @@ noncomputable def WightmanTheory.hasMassGap {FI : Type*}
 
 /-! ### Nontriviality -/
 
-/-- A Wightman theory is nontrivial if the fields create states from
-    the vacuum that are not proportional to the vacuum. -/
+/-- A Wightman theory is nontrivial if there exists a field component α
+    and test function f such that φ_α(f)Ω is not proportional to Ω.
+
+    Equivalently, the fields do not all annihilate the vacuum (up to scalar).
+    Without this condition, the trivial theory (φ = 0, H = ℂ·Ω) would
+    vacuously satisfy all Wightman axioms. The Clay Millennium Problem
+    explicitly requires nontriviality.
+
+    **Note:** In a free field theory with mass m > 0, the single-particle
+    state φ(f)Ω for f with support in momentum space near the mass shell
+    is orthogonal to Ω, so nontriviality is immediate. -/
 noncomputable def WightmanTheory.isNontrivial {FI : Type*}
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H) :
     Prop :=
   ∃ (alpha : FI) (f : SchwartzSpace4),
-    ¬ ∃ (c : ℂ), qft.fieldMap alpha f ⟨qft.vacuum, qft.vacuum_in_domain⟩ = ⟨c • qft.vacuum, qft.commonDomain.smul_mem c qft.vacuum_in_domain⟩
+    let vacD := ⟨qft.vacuum, qft.vacuum_in_domain⟩
+    ¬ ∃ (c : ℂ), qft.fieldMap alpha f vacD =
+      ⟨c • qft.vacuum, qft.commonDomain.smul_mem c qft.vacuum_in_domain⟩
 
 /-! ### Classical limit -/
 
 /-- A Wightman theory has a given classical action S as its classical limit.
 
-    This captures necessary conditions for the QFT to be "a quantization of S":
+    The Clay Millennium Problem asks for a Wightman theory whose "classical
+    limit" is the Yang-Mills Lagrangian. The precise meaning of "classical
+    limit" is subtle (it involves the ℏ → 0 limit and Schwinger-Dyson
+    equations). Here we capture three necessary conditions:
 
     1. **Stability:** The action is bounded below (the classical vacuum exists).
-       For Yang-Mills, S[A] = (1/4g²) ∫ Tr(F∧⋆F) ≥ 0.
+       For Yang-Mills, S[A] = (1/4g²) ∫ Tr(F ∧ ⋆F) ≥ 0.
 
-    2. **Vacuum correspondence:** The QFT vacuum has zero energy, corresponding
-       to the classical ground state (minimizer of S).
+    2. **Vacuum correspondence:** The action has a minimizer (the classical
+       ground state configuration). The QFT vacuum should correspond to
+       quantum fluctuations around this classical minimum.
 
     3. **Nondegeneracy:** The action is nontrivial (not identically zero),
-       ensuring the QFT has genuine dynamics from the classical theory.
+       ensuring the QFT has genuine dynamics.
 
-    The full Schwinger-Dyson correspondence (D_x W₂(x,y) = -iδ(x-y) where D
-    is the Euler-Lagrange operator of S) requires distributional infrastructure
-    not yet available. These necessary conditions are the rigorous core. -/
+    **TODO:** The full classical limit correspondence requires the
+    Schwinger-Dyson equations: for the Euler-Lagrange operator D of S,
+      D_x W₂(x,y) = -iδ(x-y)
+    This requires distributional calculus not yet formalized.
+
+    **Reference:** Glimm & Jaffe, *Quantum Physics*, Ch. 6 -/
 noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*}
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (qft : WightmanTheory FI H)
+    (_qft : WightmanTheory FI H)
     (classicalAction : (MinkowskiSpace → ℝ) → ℝ) : Prop :=
   -- The action is bounded below (classical stability)
   (∃ (C : ℝ), ∀ φ : MinkowskiSpace → ℝ, classicalAction φ ≥ C) ∧

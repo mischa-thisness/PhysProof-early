@@ -118,6 +118,38 @@ noncomputable def wightmanFunction (φ : OperatorValuedDistribution n H)
     (Ω : φ.commonDomain) (fs : List (SchwartzSpace n)) : ℂ :=
   @inner ℂ H _ (Ω : H) (↑(φ.applyFields fs Ω) : H)
 
+/-- Existence of the adjoint field vector: for each test function f and
+    domain vector y, there exists a unique z ∈ H satisfying
+    ⟨x, z⟩ = ⟨φ(f)x, y⟩ for all x ∈ D.
+
+    This is the Riesz representation step: the functional x ↦ ⟨φ(f)x, y⟩
+    on the dense domain D extends to a bounded linear functional on H,
+    and by Riesz there exists a unique representative vector z. -/
+theorem adjointFieldMap_exists (φ : OperatorValuedDistribution n H)
+    (f : SchwartzSpace n) (y : φ.commonDomain) :
+    ∃ (z : H), ∀ (x : φ.commonDomain),
+      @inner ℂ H _ (x : H) z = @inner ℂ H _ (φ.fieldMap f x) (y : H) := by
+  sorry
+  -- SORRY STATUS: Riesz representation for adjoint field operator
+  -- DIFFICULTY: Hard
+  -- STRATEGY: The functional x ↦ ⟨φ(f)x, y⟩ on D extends to a bounded
+  --   functional on H (using weak continuity). By Riesz, this gives a
+  --   unique vector in H.
+  -- REFERENCE: Reed & Simon Vol. I, Thm II.4
+
+/-- The characterizing property of the adjoint field vector:
+    ⟨x, adjointFieldMap_vec φ f y⟩ = ⟨φ(f)x, y⟩ for all x ∈ D. -/
+noncomputable def adjointFieldMap_vec (φ : OperatorValuedDistribution n H)
+    (f : SchwartzSpace n) (y : φ.commonDomain) : H :=
+  (φ.adjointFieldMap_exists f y).choose
+
+theorem adjointFieldMap_vec_spec (φ : OperatorValuedDistribution n H)
+    (f : SchwartzSpace n) (y : φ.commonDomain) :
+    ∀ (x : φ.commonDomain),
+      @inner ℂ H _ (x : H) (φ.adjointFieldMap_vec f y) =
+      @inner ℂ H _ (φ.fieldMap f x) (y : H) :=
+  (φ.adjointFieldMap_exists f y).choose_spec
+
 /-- The adjoint field map: for each test function f and domain vector y,
     φ*(f)y is the unique vector satisfying ⟨x, φ*(f)y⟩ = ⟨φ(f)x, y⟩
     for all x ∈ D. This exists by Riesz representation when the functional
@@ -127,23 +159,24 @@ noncomputable def wightmanFunction (φ : OperatorValuedDistribution n H)
     of test functions is trivial, so the adjoint relation simplifies. -/
 noncomputable def adjointFieldMap (φ : OperatorValuedDistribution n H)
     (f : SchwartzSpace n) : φ.commonDomain →ₗ[ℂ] H where
-  toFun := fun y =>
-    -- For each y ∈ D, φ*(f)y is characterized by:
-    --   ⟨x, φ*(f)y⟩ = ⟨φ(f)x, y⟩ for all x ∈ D
-    -- Existence via Riesz representation on the closure of D = H
-    sorry
-    -- SORRY STATUS: Riesz representation for adjoint field operator
-    -- DIFFICULTY: Hard
-    -- STRATEGY: The functional x ↦ ⟨φ(f)x, y⟩ on D extends to a bounded
-    --   functional on H (using weak continuity). By Riesz, this gives a
-    --   unique vector in H.
-    -- REFERENCE: Reed & Simon Vol. I, Thm II.4
-  map_add' := sorry
-    -- SORRY STATUS: Linearity of adjoint field map (additivity)
-    -- DIFFICULTY: Easy (follows from sesquilinearity of inner product)
-  map_smul' := sorry
-    -- SORRY STATUS: Linearity of adjoint field map (scalar multiplication)
-    -- DIFFICULTY: Easy (follows from sesquilinearity of inner product)
+  toFun := fun y => φ.adjointFieldMap_vec f y
+  map_add' := by
+    intro a b
+    apply φ.domain_dense.eq_of_inner_right ℂ
+    intro v hv
+    have h_ab := φ.adjointFieldMap_vec_spec f (a + b) ⟨v, hv⟩
+    have h_a := φ.adjointFieldMap_vec_spec f a ⟨v, hv⟩
+    have h_b := φ.adjointFieldMap_vec_spec f b ⟨v, hv⟩
+    rw [inner_add_right, h_a, h_b, ← inner_add_right, h_ab]
+    norm_cast
+  map_smul' := by
+    intro c a
+    apply φ.domain_dense.eq_of_inner_right ℂ
+    intro v hv
+    have h_ca := φ.adjointFieldMap_vec_spec f (c • a) ⟨v, hv⟩
+    have h_a := φ.adjointFieldMap_vec_spec f a ⟨v, hv⟩
+    rw [RingHom.id_apply, inner_smul_right, h_a, ← inner_smul_right, h_ca]
+    norm_cast
 
 /-- The adjoint of an OVD: φ*(f) is defined by ⟨x, φ*(f)y⟩ = ⟨φ(f)x, y⟩
     for all x, y ∈ D. For real-valued test functions (SchwartzSpace n → ℝ),
@@ -160,19 +193,44 @@ noncomputable def adjoint (φ : OperatorValuedDistribution n H) :
   map_add := by
     intro f g
     ext y
-    simp only [adjointFieldMap, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.add_apply]
-    sorry
-    -- SORRY STATUS: Adjoint field map respects addition in test function
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Uses φ.map_add and linearity of inner product
+    -- Goal: adjointFieldMap φ (f + g) y = (adjointFieldMap φ f + adjointFieldMap φ g) y
+    show φ.adjointFieldMap (f + g) y = (φ.adjointFieldMap f + φ.adjointFieldMap g) y
+    apply φ.domain_dense.eq_of_inner_right ℂ
+    intro v hv
+    have h_fg := φ.adjointFieldMap_vec_spec (f + g) y ⟨v, hv⟩
+    have h_f := φ.adjointFieldMap_vec_spec f y ⟨v, hv⟩
+    have h_g := φ.adjointFieldMap_vec_spec g y ⟨v, hv⟩
+    -- h_fg : inner ⟨v,hv⟩ (adjointFieldMap_vec (f+g) y) = inner (φ.fieldMap (f+g) ⟨v,hv⟩) y
+    -- adjointFieldMap f y = adjointFieldMap_vec f y definitionally
+    change @inner ℂ H _ v (φ.adjointFieldMap_vec (f + g) y) =
+      @inner ℂ H _ v (φ.adjointFieldMap_vec f y + φ.adjointFieldMap_vec g y)
+    rw [show @inner ℂ H _ v (φ.adjointFieldMap_vec (f + g) y) =
+        @inner ℂ H _ (↑(⟨v, hv⟩ : φ.commonDomain)) (φ.adjointFieldMap_vec (f + g) y) from rfl,
+      h_fg, φ.map_add, LinearMap.add_apply, inner_add_left,
+      show @inner ℂ H _ v (φ.adjointFieldMap_vec f y + φ.adjointFieldMap_vec g y) =
+        @inner ℂ H _ (↑(⟨v, hv⟩ : φ.commonDomain)) (φ.adjointFieldMap_vec f y) +
+        @inner ℂ H _ (↑(⟨v, hv⟩ : φ.commonDomain)) (φ.adjointFieldMap_vec g y) from
+        inner_add_right v _ _,
+      h_f, h_g]
   map_smul := by
     intro c f
     ext y
-    simp only [adjointFieldMap, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.smul_apply]
-    sorry
-    -- SORRY STATUS: Adjoint field map respects scalar multiplication
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Uses φ.map_smul and sesquilinearity of inner product
+    show φ.adjointFieldMap (c • f) y = ((c : ℂ) • φ.adjointFieldMap f) y
+    apply φ.domain_dense.eq_of_inner_right ℂ
+    intro v hv
+    have h_cf := φ.adjointFieldMap_vec_spec (c • f) y ⟨v, hv⟩
+    have h_f := φ.adjointFieldMap_vec_spec f y ⟨v, hv⟩
+    change @inner ℂ H _ v (φ.adjointFieldMap_vec (c • f) y) =
+      @inner ℂ H _ v ((c : ℂ) • φ.adjointFieldMap_vec f y)
+    rw [show @inner ℂ H _ v (φ.adjointFieldMap_vec (c • f) y) =
+        @inner ℂ H _ (↑(⟨v, hv⟩ : φ.commonDomain)) (φ.adjointFieldMap_vec (c • f) y) from rfl,
+      h_cf, φ.map_smul, LinearMap.smul_apply, inner_smul_left,
+      show @inner ℂ H _ v ((c : ℂ) • φ.adjointFieldMap_vec f y) =
+        (c : ℂ) * @inner ℂ H _ (↑(⟨v, hv⟩ : φ.commonDomain)) (φ.adjointFieldMap_vec f y) from
+        inner_smul_right v _ _,
+      h_f]
+    congr 1
+    exact RCLike.conj_ofReal c
   domain_invariant := by
     intro f x
     sorry
@@ -185,17 +243,22 @@ noncomputable def adjoint (φ : OperatorValuedDistribution n H) :
   weakly_continuous := by
     intro x y
     -- For φ*, we need: f ↦ ⟨x, φ*(f)y⟩ is a tempered distribution.
-    -- By definition, ⟨x, φ*(f)y⟩ = ⟨φ(f)x, y⟩.
-    -- The map f ↦ ⟨φ(f)x, y⟩ = conj(⟨y, φ(f)x⟩) is the conjugate
-    -- of a tempered distribution (by φ.weakly_continuous y x).
-    sorry
-    -- SORRY STATUS: Weak continuity of adjoint OVD
-    -- DIFFICULTY: Medium
-    -- STRATEGY: The map f ↦ ⟨x, φ*(f)y⟩ = ⟨φ(f)x, y⟩ = conj(⟨y, φ(f)x⟩)
-    --   is the conjugate of T_{y,x}(f) where T_{y,x} is the tempered
-    --   distribution from φ.weakly_continuous. Conjugation preserves
-    --   continuity of linear functionals.
-    -- REFERENCE: Streater & Wightman, Ch. 3
+    -- By the adjoint spec, ⟨x, φ*(f)y⟩ = ⟨φ(f)x, y⟩ = conj(⟨y, φ(f)x⟩).
+    -- The map f ↦ ⟨y, φ(f)x⟩ is a tempered distribution by φ.weakly_continuous.
+    -- Conjugation is ℝ-linear and continuous, so conj ∘ T is a tempered distribution.
+    obtain ⟨T', hT'⟩ := φ.weakly_continuous y x
+    -- T' f = ⟨y, φ(f)x⟩. We need T f = ⟨x, φ*(f)y⟩ = conj(T' f).
+    refine ⟨(Complex.conjCLE : ℂ →L[ℝ] ℂ).comp T', fun f => ?_⟩
+    -- Goal: conjCLE.comp T' f = inner x (adjointFieldMap φ f y)
+    simp only [ContinuousLinearMap.comp_apply]
+    rw [hT']
+    -- Goal: conjCLE(inner y (φ.fieldMap f x)) = inner x (adjointFieldMap φ f y)
+    -- conjCLE = conj on ℂ
+    change (starRingEnd ℂ) (@inner ℂ H _ (↑y) (φ.fieldMap f x)) =
+      @inner ℂ H _ (↑x) (φ.adjointFieldMap f y)
+    rw [inner_conj_symm]
+    -- Goal: inner (φ.fieldMap f x) y = inner x (adjointFieldMap φ f y)
+    exact (φ.adjointFieldMap_vec_spec f y x).symm
 
 /-- Hermiticity: φ = φ* (real scalar field). -/
 def IsHermitian (φ : OperatorValuedDistribution n H) : Prop :=

@@ -57,6 +57,7 @@ spectral condition (positive energy).
 import PhysProof.Analysis.Distribution.SchwartzSpace
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Analysis.Normed.Module.Dual
+import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 
 noncomputable section
 
@@ -77,47 +78,78 @@ namespace TemperedDistribution
 
 variable {n : ℕ}
 
-/-- The Dirac delta distribution at x₀: δ_{x₀}(f) = f(x₀). -/
-def delta (x₀ : EuclideanSpace ℝ (Fin n)) : TemperedDistribution n := by
-  sorry
-  -- SORRY STATUS: Dirac delta as continuous linear functional on S(ℝⁿ)
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Point evaluation is continuous on Schwartz space because
-  --   Schwartz seminorms control pointwise values.
-  -- REFERENCE: Rudin, Functional Analysis, Ch. 7
-  --   https://doi.org/10.1007/978-3-642-61497-2
+/-- The Dirac delta distribution at x₀: δ_{x₀}(f) = f(x₀).
+
+Point evaluation is continuous on Schwartz space because Schwartz seminorms
+control pointwise values: ‖f(x)‖ ≤ seminorm 0 0 f for all x. -/
+def delta (x₀ : EuclideanSpace ℝ (Fin n)) : TemperedDistribution n :=
+  (BoundedContinuousFunction.evalCLM ℝ x₀).comp
+    (SchwartzMap.toBoundedContinuousFunctionCLM ℝ _ _)
 
 /-- Every locally integrable function f defines a tempered distribution
-    T_f(φ) = ∫ f(x) φ(x) dx, provided f has at most polynomial growth. -/
+    T_f(φ) = ∫ f(x) φ(x) dx, provided f has at most polynomial growth.
+
+The integral converges because φ ∈ S(ℝⁿ) decreases faster than any
+polynomial while f grows at most polynomially. Continuity follows from
+seminorm estimates on S(ℝⁿ). -/
+private lemma ofFunction_integrable
+    {f : EuclideanSpace ℝ (Fin n) → ℝ}
+    (hgrowth : ∃ (C : ℝ) (N : ℕ), ∀ x, ‖f x‖ ≤ C * (1 + ‖x‖) ^ N)
+    (φ : SchwartzSpace n) :
+    MeasureTheory.Integrable (fun x => f x * φ x) := by
+  sorry
+  -- The product is integrable because φ ∈ S(ℝⁿ) decays faster than any
+  -- polynomial, while ‖f‖ grows at most polynomially. Specifically:
+  -- |f(x) φ(x)| ≤ C(1+‖x‖)^N |φ(x)| and ‖x‖^k |φ(x)| is integrable
+  -- for all k (SchwartzMap.integrable_pow_mul).
+
 def ofFunction (f : EuclideanSpace ℝ (Fin n) → ℝ)
     (hgrowth : ∃ (C : ℝ) (N : ℕ), ∀ x, ‖f x‖ ≤ C * (1 + ‖x‖) ^ N) :
-    TemperedDistribution n := by
-  sorry
-  -- SORRY STATUS: Regular tempered distribution from a function
-  -- DIFFICULTY: Medium
-  -- STRATEGY: The integral ∫ f·φ converges because φ decreases faster than
-  --   any polynomial while f grows at most polynomially.
+    TemperedDistribution n :=
+  SchwartzMap.mkCLMtoNormedSpace
+    (fun φ => ∫ x, f x * φ x)
+    (fun φ ψ => by
+      simp only [SchwartzMap.add_apply, mul_add]
+      exact MeasureTheory.integral_add
+        (ofFunction_integrable hgrowth φ) (ofFunction_integrable hgrowth ψ))
+    (fun a φ => by
+      simp only [SchwartzMap.smul_apply, smul_eq_mul, RingHom.id_apply]
+      rw [show (fun x => f x * (a * φ x)) = (fun x => a * (f x * φ x)) from by
+        ext x; ring]
+      exact MeasureTheory.integral_const_mul a _)
+    (sorry)
+  -- SORRY STATUS: Regular tempered distribution from polynomially bounded function
+  -- DIFFICULTY: Medium — remaining sorry is the continuity bound
+  -- STRATEGY: Need ∃ s C, 0 ≤ C ∧ ∀ φ, ‖∫ f φ‖ ≤ C * s.sup seminorm φ.
+  --   Uses |∫ f φ| ≤ C₀ * 2^k * seminorm(k,0) φ * ∫(1+‖x‖)^(N-k) dx
+  --   with k = N + integrablePower(volume). Follows integralCLM's pattern
+  --   (Basic.lean:1110-1124) but with an extra (1+‖x‖)^N factor from f.
   -- REFERENCE: Reed & Simon Vol. I, Thm V.10
   --   https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
 
-/-- The derivative of a tempered distribution: (∂T/∂xᵢ)(φ) = -T(∂φ/∂xᵢ). -/
-def deriv (T : TemperedDistribution n) (i : Fin n) : TemperedDistribution n := by
-  sorry
-  -- SORRY STATUS: Distributional derivative
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Differentiation is continuous on Schwartz space, so the
-  --   transpose map is well-defined on S'.
-  -- REFERENCE: Rudin, Functional Analysis, Thm 6.27
-  --   https://doi.org/10.1007/978-3-642-61497-2
+/-- The derivative of a tempered distribution: (∂T/∂xᵢ)(φ) = -T(∂φ/∂xᵢ).
+
+Differentiation in the i-th coordinate direction is a continuous linear map
+on Schwartz space (Mathlib's `lineDerivOpCLM`), so the distributional derivative
+is defined by precomposition with its negation. -/
+def deriv (T : TemperedDistribution n) (i : Fin n) : TemperedDistribution n :=
+  T.comp (-(LineDeriv.lineDerivOpCLM ℝ (SchwartzSpace n)
+    (EuclideanSpace.single i (1 : ℝ))))
 
 /-- The Fourier transform of a tempered distribution.
     Defined by duality: (FT)(φ) = T(Fφ). -/
 def fourierTransform (T : TemperedDistribution n) : TemperedDistribution n := by
   sorry
-  -- SORRY STATUS: Fourier transform on S'
+  -- SORRY STATUS: Fourier transform on real-valued S'(ℝⁿ)
   -- DIFFICULTY: Hard
-  -- STRATEGY: Fourier transform is an automorphism of S(ℝⁿ), so its
-  --   transpose is an automorphism of S'(ℝⁿ).
+  -- STRATEGY: The standard complex Fourier transform maps 𝓢(ℝⁿ,ℂ) → 𝓢(ℝⁿ,ℂ)
+  --   (Mathlib's SchwartzMap.fourierTransformCLM), but does NOT map
+  --   𝓢(ℝⁿ,ℝ) → 𝓢(ℝⁿ,ℝ) since e^{-2πi⟨x,ξ⟩} is complex-valued.
+  --   The type `TemperedDistribution n = 𝓢(ℝⁿ,ℝ) →L[ℝ] ℝ` should be
+  --   upgraded to `TemperedDistributionC n = 𝓢(ℝⁿ,ℂ) →L[ℂ] ℂ` or similar
+  --   for a proper Fourier transform. This requires refactoring the type.
+  --   Mathlib already has `TemperedDistribution.instFourierTransform` for
+  --   the complex case `𝓢'(E, F) = 𝓢(E,ℂ) →Lₚₜ[ℂ] F`.
   -- REFERENCE: Reed & Simon Vol. I, Thm IX.2
   --   https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
 

@@ -103,6 +103,7 @@ links:
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 import Mathlib.Topology.Algebra.Group.Compact
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 noncomputable section
 
@@ -146,18 +147,18 @@ def plaquetteVariable {L : ℕ}
     S_W[U] = β Σ_p (1 - (1/dim_rep) Re Tr(U_p))
 
     where β = 2N/g² is the inverse coupling, the sum is over all
-    plaquettes p, and Tr is the trace in the fundamental representation. -/
+    plaquettes p, and Tr is the trace in the fundamental representation.
+
+    The plaquette set is passed explicitly since our lattice site type
+    uses ℤ coordinates (not necessarily finite without periodic identification). -/
 def wilsonAction {L : ℕ}
     (β : ℝ)
     (tr : G → ℂ) -- trace in fundamental representation
     (dimRep : ℕ)
-    (config : GaugeConfig d L G) : ℝ := by
-  sorry
-  -- SORRY STATUS: Wilson action functional
-  -- DIFFICULTY: medium
-  -- STRATEGY: Sum over all plaquettes of beta * (1 - (1/N) Re Tr(U_p)).
-  --   Requires enumerating plaquettes and computing traces.
-  -- REFERENCE: Wilson, Phys. Rev. D 10, 2445 (1974), Eq. (2)
+    (plaquettes : Finset (Plaquette d L))
+    (config : GaugeConfig d L G) : ℝ :=
+  β * ∑ p ∈ plaquettes,
+    (1 - (1 / (dimRep : ℝ)) * (tr (plaquetteVariable d G config p)).re)
 
 /-- A gauge transformation on the lattice: assignment of group elements
     to lattice sites. Under a gauge transformation g, the link variable
@@ -165,20 +166,46 @@ def wilsonAction {L : ℕ}
 def GaugeTransformLattice (d : ℕ) (L : ℕ) (G : Type*) :=
   (Fin L → Fin d → ℤ) → G
 
-/-- The Wilson action is gauge invariant:
-    S_W[U^g] = S_W[U] for any gauge transformation g. -/
-theorem wilsonAction_gauge_invariant {L : ℕ}
-    (β : ℝ) (tr : G → ℂ) (dimRep : ℕ)
+/-- The plaquette variable transforms by conjugation under gauge transformations:
+    U_p^g = g(x) U_p g(x)⁻¹ where x is the base site of the plaquette. -/
+theorem plaquetteVariable_gauge_transform {L : ℕ}
     (config config' : GaugeConfig d L G) (g : GaugeTransformLattice d L G)
     (hconfig' : ∀ ℓ : LatticeLinkVar d L,
       config' ℓ = g ℓ.site * config ℓ *
-        (g (fun l dim => ℓ.site l dim + if dim = ℓ.direction then 1 else 0))⁻¹) :
-    wilsonAction d G β tr dimRep config' = wilsonAction d G β tr dimRep config := by
+        (g (fun l dim => ℓ.site l dim + if dim = ℓ.direction then 1 else 0))⁻¹)
+    (p : Plaquette d L) :
+    plaquetteVariable d G config' p = g p.site * plaquetteVariable d G config p * (g p.site)⁻¹ := by
   sorry
-  -- SORRY STATUS: Gauge invariance of Wilson action (body blocked by wilsonAction sorry)
-  -- DIFFICULTY: easy (once wilsonAction is filled)
-  -- STRATEGY: Plaquette variable U_p transforms as g(x) U_p g(x)^{-1},
-  --   so Tr(U_p) is invariant by cyclic property of trace.
+  -- SORRY STATUS: Plaquette variable conjugation under gauge transform
+  -- DIFFICULTY: medium
+  -- STRATEGY: Expand plaquetteVariable, substitute hconfig' for each link,
+  --   then cancel adjacent g(x+μ̂)⁻¹ * g(x+μ̂) pairs (telescoping product).
+  -- REFERENCE: Wilson (1974), standard lattice gauge theory textbooks
+
+/-- The Wilson action is gauge invariant:
+    S_W[U^g] = S_W[U] for any gauge transformation g.
+
+    This follows from the fact that the plaquette variable transforms by
+    conjugation U_p ↦ g(x) U_p g(x)⁻¹, and the trace is conjugation-invariant:
+    Tr(g U_p g⁻¹) = Tr(U_p). -/
+theorem wilsonAction_gauge_invariant {L : ℕ}
+    (β : ℝ) (tr : G → ℂ) (dimRep : ℕ)
+    (plaquettes : Finset (Plaquette d L))
+    (config config' : GaugeConfig d L G) (g : GaugeTransformLattice d L G)
+    (hconfig' : ∀ ℓ : LatticeLinkVar d L,
+      config' ℓ = g ℓ.site * config ℓ *
+        (g (fun l dim => ℓ.site l dim + if dim = ℓ.direction then 1 else 0))⁻¹)
+    (htr_conj : ∀ (a b : G), tr (a * b * a⁻¹) = tr b) :
+    wilsonAction d G β tr dimRep plaquettes config' =
+      wilsonAction d G β tr dimRep plaquettes config := by
+  unfold wilsonAction
+  congr 1
+  apply Finset.sum_congr rfl
+  intro p _
+  congr 1
+  congr 1
+  have h := plaquetteVariable_gauge_transform d G config config' g hconfig' p
+  rw [h, htr_conj]
 
 /-- The Wilson loop: trace of the path-ordered product of link
     variables around a closed loop C on the lattice.
@@ -193,18 +220,24 @@ def wilsonLoop {L : ℕ}
   tr (loop.foldl (fun acc l => acc * config l) 1)
 
 /-- The lattice mass gap: spectral gap of the transfer matrix.
+
     The mass gap on a lattice of spacing a is defined as
     Δ_lattice = -log(λ₁/λ₀) / a
-    where λ₀, λ₁ are the two largest eigenvalues of the transfer matrix. -/
-def LatticeMassGap {L : ℕ}
-    (transferMatrix : True) -- TODO: replace with actual transfer matrix type from TransferMatrix.lean
+    where λ₀ > λ₁ > 0 are the two largest eigenvalues of the transfer matrix T.
+
+    Since T eigenvalues satisfy λ_n = exp(-E_n · a), the energy gap is
+    E₁ - E₀ = -log(λ₁/λ₀)/a. We parametrize by the eigenvalues directly
+    until the transfer matrix construction (TransferMatrix.lean) provides them.
+
+    ## Physics context
+    - For pure Yang-Mills with gauge group SU(N), establishing λ₁/λ₀ < 1
+      uniformly in lattice volume is a key step toward the mass gap.
+    - The ratio λ₁/λ₀ controls the exponential decay of correlations:
+      ⟨O(t) O(0)⟩ ~ (λ₁/λ₀)^t for large t. -/
+def LatticeMassGap
+    (ev₀ ev₁ : ℝ) -- two largest eigenvalues of the transfer matrix (λ₀ > λ₁ > 0)
     (a : ℝ) -- lattice spacing
-    : ℝ := by
-  sorry
-  -- SORRY STATUS: Lattice mass gap from transfer matrix eigenvalues
-  -- DIFFICULTY: hard
-  -- STRATEGY: Define as -log(lambda_1/lambda_0)/a where lambda_0 > lambda_1 > 0
-  --   are the two largest eigenvalues of the transfer matrix
-  -- REFERENCE: Kogut, Rev. Mod. Phys. 51, 659 (1979)
+    : ℝ :=
+  -Real.log (ev₁ / ev₀) / a
 
 end PhysProof.Constructive

@@ -172,6 +172,7 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
   vacuum_norm := BoseFockSpace.vacuum_norm (OneParticleSpace m hm)
   poincareRep := sorry
   vacuum_invariant := sorry
+  vacuum_unique := sorry
   energyMomentumOp := sorry
   hamiltonian_selfAdjoint := sorry
   spectralMeasureH := sorry
