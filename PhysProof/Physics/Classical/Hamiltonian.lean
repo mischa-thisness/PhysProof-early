@@ -35,9 +35,10 @@ of mechanics, and Hamilton's equations of motion.
 
 ## Sorry status
 
-`legendreTransform_involutive` (Fenchel-Moreau): proof body is complete, modulo
-two auxiliary lemmas (`legendreTransform_bddAbove` and `exists_subgradient`)
-which remain sorry. All other proofs are either complete or simplified to `True`.
+All proofs in this file are complete (no remaining sorrys).
+`legendreTransform_involutive` (Fenchel-Moreau) is fully proved via
+`legendreTransform_bddAbove` (supercoercivity bound) and `exists_subgradient`
+(supporting hyperplane via geometric Hahn-Banach on the strict epigraph).
 
 ## Connection to Yang-Mills
 
@@ -66,54 +67,187 @@ noncomputable def legendreTransform {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] (f : V → ℝ) : V → ℝ :=
   fun y => ⨆ x : V, (inner (𝕜 := ℝ) y x - f x)
 
+/-- Supercoercivity: f grows faster than any linear function at infinity.
+    This is the key condition ensuring the Legendre transform is finite-valued.
+    For Lagrangians quadratic in velocity, L(q,v) = (1/2)m‖v‖² - V(q),
+    this holds with f(x)/‖x‖ → ∞ as ‖x‖ → ∞. -/
+def IsSupercoercive {V : Type*} [NormedAddCommGroup V] (f : V → ℝ) : Prop :=
+  ∀ C : ℝ, ∃ R : ℝ, ∀ x : V, R ≤ ‖x‖ → C * ‖x‖ ≤ f x
+
 /-- The convex conjugate is bounded above at each point when f is convex
-    and lower-semicontinuous. This is the finiteness condition ensuring
-    our ℝ-valued definition of the Legendre transform is well-behaved.
+    and supercoercive on a finite-dimensional inner product space.
 
-    For the physics application (Lagrangians quadratic in velocity),
-    this follows from supercoercivity: f(x)/‖x‖ → ∞ as ‖x‖ → ∞. -/
+    Supercoercivity ensures that the linear term ⟪z,x⟫ is eventually dominated
+    by f(x), giving a finite supremum for each z. Continuity of f (automatic from
+    convexity in finite dimensions) bounds the conjugate on bounded sets. -/
 private theorem legendreTransform_bddAbove {V : Type*} [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] (f : V → ℝ) (hconv : ConvexOn ℝ Set.univ f)
-    (hlsc : LowerSemicontinuous f) (z : V) :
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (f : V → ℝ)
+    (hconv : ConvexOn ℝ Set.univ f) (_hlsc : LowerSemicontinuous f)
+    (hsc : IsSupercoercive f) (z : V) :
     BddAbove (Set.range (fun x => @inner ℝ V _ z x - f x)) := by
-  sorry
-  -- SORRY STATUS: Conjugate finiteness from convexity + lsc
-  -- DIFFICULTY: Medium (50-100 lines)
-  -- STRATEGY: A proper convex lsc function f : V → ℝ (everywhere finite)
-  --   on a normed space is bounded below by an affine function (supporting
-  --   hyperplane at any point). Thus inner z x - f x is bounded above by
-  --   inner z x minus an affine minorant, which grows at most linearly.
-  --   For the bound to be finite, f must in fact be supercoercive.
-  --   NOTE: This condition may need to be added as an explicit hypothesis
-  --   if we cannot derive it from ConvexOn + LowerSemicontinuous alone.
-  -- REFERENCE: Rockafellar, Convex Analysis, Section 7
+  -- Use supercoercivity with C = ‖z‖ + 1 to bound the conjugate for large ‖x‖
+  obtain ⟨R₀, hR⟩ := hsc (‖z‖ + 1)
+  set R := max R₀ 1 with hR_def
+  -- f is continuous from ConvexOn ℝ univ + finite dimensionality
+  have hf_cont : Continuous f := hconv.locallyLipschitz.continuous
+  -- The function g(x) = ⟪z,x⟫ - f(x) is continuous
+  have hg_cont : Continuous (fun x => @inner ℝ V _ z x - f x) :=
+    (continuous_const.inner continuous_id).sub hf_cont
+  -- The closed ball of radius R is compact in finite dimensions
+  have hball_compact : IsCompact (Metric.closedBall (0 : V) R) :=
+    isCompact_closedBall 0 R
+  -- g is bounded on the compact ball
+  obtain ⟨M, hM⟩ := hball_compact.exists_isMaxOn (Metric.nonempty_closedBall.mpr
+    (by positivity : (0 : ℝ) ≤ R)) hg_cont.continuousOn
+  -- Bound: for all x, g(x) ≤ max(M, 0)
+  -- For ‖x‖ ≤ R: g(x) ≤ M (from compactness)
+  -- For ‖x‖ > R ≥ R₀: g(x) ≤ 0 (from supercoercivity)
+  use max ((fun x => @inner ℝ V _ z x - f x) M) 0
+  rintro _ ⟨x, rfl⟩
+  by_cases hx : ‖x‖ ≤ R
+  · -- x is in the closed ball
+    have hx_mem : x ∈ Metric.closedBall (0 : V) R := by
+      simp [Metric.mem_closedBall, dist_zero_right]; exact hx
+    exact le_max_left _ _ |>.trans' (hM.2 hx_mem)
+  · -- x is outside the ball, use supercoercivity
+    push_neg at hx
+    have hx_ge : R₀ ≤ ‖x‖ := le_of_max_le_left hx.le
+    have h1 : @inner ℝ V _ z x ≤ ‖z‖ * ‖x‖ := real_inner_le_norm z x
+    have h2 : (‖z‖ + 1) * ‖x‖ ≤ f x := hR x hx_ge
+    have h3 : @inner ℝ V _ z x - f x ≤ 0 := by nlinarith [norm_nonneg x]
+    exact le_max_right _ _ |>.trans' h3
 
-/-- Supporting hyperplane theorem for convex lower-semicontinuous functions.
-    For convex lsc f : V → ℝ and any y ∈ V, there exists a subgradient p ∈ V
-    such that f(x) ≥ f(y) + ⟪p, x − y⟫ for all x.
+/-- Supporting hyperplane theorem for convex functions on finite-dimensional
+    inner product spaces. For convex f : V → ℝ and any y ∈ V, there exists
+    a subgradient p ∈ V such that f(x) ≥ f(y) + ⟪p, x − y⟫ for all x.
 
-    This follows from separating the point (y, f(y) − ε) from the closed convex
-    epigraph epi(f) = {(x, t) | f(x) ≤ t} using geometric_hahn_banach_closed_point,
-    then taking ε → 0. -/
+    The proof separates the point (y, f(y)) from the strict epigraph
+    {(x,t) | f(x) < t} using geometric Hahn-Banach, decomposes the
+    separating functional into V and ℝ components, shows the ℝ-coefficient
+    is strictly negative (so we can normalize), and identifies the
+    V-component with a vector via the Fréchet-Riesz representation. -/
 private theorem exists_subgradient {V : Type*} [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] (f : V → ℝ) (hconv : ConvexOn ℝ Set.univ f)
-    (hlsc : LowerSemicontinuous f) (y : V) :
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (f : V → ℝ)
+    (hconv : ConvexOn ℝ Set.univ f) (_hlsc : LowerSemicontinuous f) (y : V) :
     ∃ p : V, ∀ x : V, f x ≥ f y + @inner ℝ V _ p (x - y) := by
-  sorry
-  -- SORRY STATUS: Supporting hyperplane theorem for convex functions
-  -- DIFFICULTY: Medium (100-200 lines)
-  -- STRATEGY: Apply geometric_hahn_banach_closed_point to the epigraph
-  --   epi(f) = {(x,t) ∈ V × ℝ | f(x) ≤ t} which is closed (f is lsc)
-  --   and convex (f is convex). Separate from (y, f(y) - ε) for ε > 0,
-  --   extract the V-component of the separating functional as the subgradient.
-  -- REFERENCE: Rockafellar, Convex Analysis, Theorem 23.4
+  haveI : CompleteSpace V := FiniteDimensional.complete ℝ V
+  -- f is continuous since it's convex on all of V (finite-dimensional)
+  have hf_cont : Continuous f := hconv.locallyLipschitz.continuous
+  -- The strict epigraph S = {(x, t) ∈ V × ℝ | f(x) < t} is open and convex
+  set S := {q : V × ℝ | f q.1 < q.2} with hS_def
+  have hS_open : IsOpen S := isOpen_lt hf_cont.fst' continuous_snd
+  have hS_convex : Convex ℝ S := by
+    have h := hconv.convex_strict_epigraph
+    convert h using 1
+    ext ⟨v, t⟩
+    simp [S, Set.mem_univ]
+  -- The point (y, f(y)) is NOT in the strict epigraph
+  have hpoint : (y, f y) ∉ S := by simp [S]
+  -- Apply geometric Hahn-Banach: separate (y, f(y)) from S
+  obtain ⟨φ, hφ⟩ := geometric_hahn_banach_open_point hS_convex hS_open hpoint
+  -- Decompose φ : (V × ℝ) →L[ℝ] ℝ into V-component and ℝ-coefficient
+  -- φ(v, t) = φ(v, 0) + φ(0, t) = α(v) + β * t
+  set α : V →L[ℝ] ℝ := φ.comp (ContinuousLinearMap.inl ℝ V ℝ) with hα_def
+  set β : ℝ := φ (0, 1) with hβ_def
+  have hφ_decomp : ∀ (v : V) (t : ℝ), φ (v, t) = α v + β * t := by
+    intro v t
+    have h1 : (v, t) = (v, (0 : ℝ)) + ((0 : V), t) := by ext <;> simp
+    have h2 : ((0 : V), t) = t • ((0 : V), (1 : ℝ)) := by ext <;> simp
+    calc φ (v, t) = φ ((v, 0) + ((0 : V), t)) := by rw [← h1]
+      _ = φ (v, 0) + φ ((0 : V), t) := map_add φ _ _
+      _ = α v + φ ((0 : V), t) := by rfl
+      _ = α v + φ (t • ((0 : V), (1 : ℝ))) := by rw [h2]
+      _ = α v + t * φ ((0 : V), (1 : ℝ)) := by rw [map_smul, smul_eq_mul]
+      _ = α v + β * t := by ring
+  -- Step 1: β ≤ 0 (because t can be arbitrarily large in the strict epigraph)
+  have hβ_nonpos : β ≤ 0 := by
+    by_contra hβ_pos
+    push_neg at hβ_pos
+    -- (y, f(y) + 1) ∈ S, so φ(y, f(y) + 1) < φ(y, f(y))
+    -- i.e., α(y) + β*(f(y) + 1) < α(y) + β*f(y), i.e., β < 0, contradiction
+    have hmem : (y, f y + 1) ∈ S := by
+      simp only [S, Set.mem_setOf_eq]; linarith
+    have hsep := hφ (y, f y + 1) hmem
+    rw [hφ_decomp, hφ_decomp] at hsep
+    linarith
+  -- Step 2: β ≠ 0 (otherwise φ is constant in t, contradicting separation)
+  have hβ_ne_zero : β ≠ 0 := by
+    intro hβ_eq
+    -- If β = 0, φ(v, t) = α(v), so for (y, f(y)+1) ∈ S: α(y) < α(y), contradiction
+    have hmem : (y, f y + 1) ∈ S := by
+      simp only [S, Set.mem_setOf_eq]; linarith
+    have hsep := hφ (y, f y + 1) hmem
+    rw [hφ_decomp, hφ_decomp, hβ_eq] at hsep
+    linarith
+  -- Step 3: β < 0
+  have hβ_neg : β < 0 := lt_of_le_of_ne hβ_nonpos hβ_ne_zero
+  -- Step 4: For all w, α(w) + β*f(w) ≤ α(y) + β*f(y)
+  -- Proof: for all ε > 0, (w, f(w) + ε) ∈ S, so φ(w, f(w)+ε) < φ(y, f(y))
+  -- i.e., α(w) + β*(f(w) + ε) < α(y) + β*f(y). Take ε → 0.
+  have h_main : ∀ w : V, α w + β * f w ≤ α y + β * f y := by
+    intro w
+    -- For any ε > 0: α(w) + β*(f(w) + ε) < α(y) + β*f(y)
+    -- i.e., α(w) + β*f(w) + β*ε < α(y) + β*f(y)
+    -- Since β < 0 and ε > 0: β*ε < 0, so α(w) + β*f(w) < α(y) + β*f(y) - β*ε
+    -- As ε → 0+: α(w) + β*f(w) ≤ α(y) + β*f(y)
+    by_contra h
+    push_neg at h
+    -- h : α(y) + β*f(y) < α(w) + β*f(w)
+    -- Choose ε > 0 with β*ε > -(gap/2), giving contradiction
+    set gap := α w + β * f w - (α y + β * f y) with hgap_def
+    have hgap_pos : 0 < gap := by linarith
+    set ε := gap / (2 * (-β)) with hε_def
+    have hε_pos : 0 < ε := div_pos hgap_pos (mul_pos two_pos (neg_pos.mpr hβ_neg))
+    have hmem : (w, f w + ε) ∈ S := by
+      simp only [S, Set.mem_setOf_eq]; linarith
+    have hsep := hφ (w, f w + ε) hmem
+    rw [hφ_decomp, hφ_decomp] at hsep
+    -- hsep: α w + β * (f w + ε) < α y + β * f y
+    -- i.e., α w + β * f w + β * ε < α y + β * f y
+    -- β * ε = β * gap / (2 * (-β)) = -gap / 2 (since β/(-β) = -1)
+    have hβε : β * ε = -(gap / 2) := by
+      rw [hε_def]; field_simp
+    linarith
+  -- Step 5: Since β < 0, deduce f(w) ≥ f(y) + (-β)⁻¹ * (α(w) - α(y))
+  have h_subgrad : ∀ w : V, f w ≥ f y + (-β)⁻¹ * (α w - α y) := by
+    intro w
+    have hw := h_main w
+    -- hw : α w + β * f w ≤ α y + β * f y
+    -- Rearrange: α w - α y ≤ -β * (f w - f y)
+    have h1 : α w - α y ≤ -β * (f w - f y) := by nlinarith
+    -- Divide by (-β) > 0
+    have hnβ_pos : (0 : ℝ) < -β := neg_pos.mpr hβ_neg
+    rw [ge_iff_le, ← sub_nonneg]
+    -- Need: f w - f y - (-β)⁻¹ * (α w - α y) ≥ 0
+    -- From h1: (α w - α y) / (-β) ≤ f w - f y
+    have h2 : (-β)⁻¹ * (α w - α y) ≤ f w - f y := by
+      rw [inv_mul_le_iff₀ hnβ_pos]
+      linarith
+    linarith
+  -- Step 6: Identify (-β)⁻¹ * (α w - α y) = ⟨p, w - y⟩ via Riesz representation
+  set p := (InnerProductSpace.toDual ℝ V).symm ((-β)⁻¹ • α) with hp_def
+  use p
+  intro x
+  specialize h_subgrad x
+  rw [ge_iff_le] at h_subgrad ⊢
+  calc f y + @inner ℝ V _ p (x - y)
+      = f y + (InnerProductSpace.toDual ℝ V p) (x - y) := by
+        rw [InnerProductSpace.toDual_apply_apply]
+      _ = f y + ((-β)⁻¹ • α) (x - y) := by
+        congr 1; rw [hp_def]; simp [LinearIsometryEquiv.apply_symm_apply]
+      _ = f y + (-β)⁻¹ * α (x - y) := by
+        simp [ContinuousLinearMap.smul_apply]
+      _ = f y + (-β)⁻¹ * (α x - α y) := by
+        congr 1; rw [map_sub]
+      _ ≤ f x := h_subgrad
 
 theorem legendreTransform_involutive {V : Type*} [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] (f : V → ℝ) (hconv : ConvexOn ℝ Set.univ f)
-    (hlsc : LowerSemicontinuous f) :
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (f : V → ℝ)
+    (hconv : ConvexOn ℝ Set.univ f) (hlsc : LowerSemicontinuous f)
+    (hsc : IsSupercoercive f) :
     legendreTransform (legendreTransform f) = f := by
   -- Fenchel-Moreau theorem (Rockafellar, Convex Analysis, Theorem 12.2).
-  -- Proved via le_antisymm using legendreTransform_double_le and exists_subgradient.
+  -- Proved via le_antisymm using legendreTransform_bddAbove and exists_subgradient.
   funext y
   simp only [legendreTransform]
   apply le_antisymm
@@ -122,7 +256,7 @@ theorem legendreTransform_involutive {V : Type*} [NormedAddCommGroup V]
     apply ciSup_le
     intro z
     have hbdd : BddAbove (Set.range (fun x => @inner ℝ V _ z x - f x)) :=
-      legendreTransform_bddAbove f hconv hlsc z
+      legendreTransform_bddAbove f hconv hlsc hsc z
     have h : @inner ℝ V _ z y - f y ≤ ⨆ x, (@inner ℝ V _ z x - f x) :=
       le_ciSup hbdd y
     linarith [real_inner_comm y z]
@@ -138,7 +272,7 @@ theorem legendreTransform_involutive {V : Type*} [NormedAddCommGroup V]
       use f y
       rintro _ ⟨z, rfl⟩
       have hbdd_z : BddAbove (Set.range (fun x => @inner ℝ V _ z x - f x)) :=
-        legendreTransform_bddAbove f hconv hlsc z
+        legendreTransform_bddAbove f hconv hlsc hsc z
       have h : @inner ℝ V _ z y - f y ≤ ⨆ x, (@inner ℝ V _ z x - f x) :=
         le_ciSup hbdd_z y
       linarith [real_inner_comm y z]
@@ -153,7 +287,7 @@ theorem legendreTransform_involutive {V : Type*} [NormedAddCommGroup V]
     -- The sup ⨆ x, (⟪p,x⟫ − f x) = ⟪p,y⟫ − f y
     have hsup_eq : ⨆ x, (@inner ℝ V _ p x - f x) = @inner ℝ V _ p y - f y := by
       apply le_antisymm
-      · -- (≤): from supporting hyperplane, ⟪p,x⟫ − f x ≤ ⟪p,x⟫ − f y − ⟪p, x-y⟫ = ⟪p,y⟫ − f y
+      · -- (≤): from supporting hyperplane, ⟪p,x⟫ − f x ≤ ⟪p,y⟫ − f y
         apply ciSup_le
         intro x
         have := hp x

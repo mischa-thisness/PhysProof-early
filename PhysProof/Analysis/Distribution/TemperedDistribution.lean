@@ -58,6 +58,7 @@ import PhysProof.Analysis.Distribution.SchwartzSpace
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Analysis.Normed.Module.Dual
 import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+import Mathlib.Analysis.Distribution.TemperateGrowth
 
 noncomputable section
 
@@ -93,39 +94,137 @@ The integral converges because φ ∈ S(ℝⁿ) decreases faster than any
 polynomial while f grows at most polynomially. Continuity follows from
 seminorm estimates on S(ℝⁿ). -/
 private lemma ofFunction_integrable
-    {f : EuclideanSpace ℝ (Fin n) → ℝ}
-    (hgrowth : ∃ (C : ℝ) (N : ℕ), ∀ x, ‖f x‖ ≤ C * (1 + ‖x‖) ^ N)
+    {f : EuclideanSpace ℝ (Fin n) → ℝ} (hcont : Continuous f)
+    {C : ℝ} {N : ℕ} (hC : 0 ≤ C) (hf : ∀ x, ‖f x‖ ≤ C * (1 + ‖x‖) ^ N)
     (φ : SchwartzSpace n) :
     MeasureTheory.Integrable (fun x => f x * φ x) := by
-  sorry
-  -- The product is integrable because φ ∈ S(ℝⁿ) decays faster than any
-  -- polynomial, while ‖f‖ grows at most polynomially. Specifically:
-  -- |f(x) φ(x)| ≤ C(1+‖x‖)^N |φ(x)| and ‖x‖^k |φ(x)| is integrable
-  -- for all k (SchwartzMap.integrable_pow_mul).
+  -- Dominate |f x * φ x| by C * (1+‖x‖)^N * ‖φ x‖, then show this is integrable.
+  -- Since (1+‖x‖)^N ≤ 2^N * (1 + ‖x‖^N) and ‖x‖^N * ‖φ x‖ is integrable for
+  -- Schwartz φ (integrable_pow_mul), the result follows.
+  set μ := (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))
+  apply MeasureTheory.Integrable.mono'
+    (g := fun x => C * 2 ^ N * ‖φ x‖ + C * 2 ^ N * (‖x‖ ^ N * ‖φ x‖))
+  · exact ((φ.integrable.norm.const_mul _).add
+      ((φ.integrable_pow_mul μ N).const_mul _))
+  · exact (hcont.mul φ.continuous).aestronglyMeasurable
+  · filter_upwards with x
+    rw [norm_mul]
+    calc ‖f x‖ * ‖(φ : SchwartzSpace n) x‖
+        ≤ C * (1 + ‖x‖) ^ N * ‖φ x‖ :=
+          mul_le_mul_of_nonneg_right (hf x) (norm_nonneg _)
+      _ ≤ C * 2 ^ N * ‖φ x‖ + C * 2 ^ N * (‖x‖ ^ N * ‖φ x‖) := by
+          -- Use: (a+b)^n ≤ 2^(n-1) * (a^n + b^n) ≤ 2^n * (a^n + b^n)
+          have h_add_pow := add_pow_le (zero_le_one : (0:ℝ) ≤ 1) (norm_nonneg x) N
+          simp only [one_pow] at h_add_pow
+          have h2 : (2 : ℝ) ^ (N - 1) ≤ 2 ^ N :=
+            pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (Nat.sub_le N 1)
+          have hφ := norm_nonneg (φ x)
+          have hxN := pow_nonneg (norm_nonneg x) N
+          -- Chain: (1+‖x‖)^N ≤ 2^(N-1)*(1+‖x‖^N) ≤ 2^N*(1+‖x‖^N)
+          have h3 : (1 + ‖x‖) ^ N ≤ 2 ^ N * (1 + ‖x‖ ^ N) :=
+            h_add_pow.trans (mul_le_mul_of_nonneg_right h2 (by linarith))
+          -- So C*(1+‖x‖)^N*‖φ x‖ ≤ C*2^N*(1+‖x‖^N)*‖φ x‖
+          -- = C*2^N*‖φ x‖ + C*2^N*‖x‖^N*‖φ x‖
+          nlinarith [mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_left h3 hC) hφ]
 
-def ofFunction (f : EuclideanSpace ℝ (Fin n) → ℝ)
+/-- Every continuous function of at most polynomial growth defines a tempered distribution
+    T_f(φ) = ∫ f(x) φ(x) dx.
+
+The integral converges because φ ∈ S(ℝⁿ) decreases faster than any
+polynomial while f grows at most polynomially. Continuity follows from
+seminorm estimates on S(ℝⁿ). -/
+def ofFunction (f : EuclideanSpace ℝ (Fin n) → ℝ) (hcont : Continuous f)
     (hgrowth : ∃ (C : ℝ) (N : ℕ), ∀ x, ‖f x‖ ≤ C * (1 + ‖x‖) ^ N) :
     TemperedDistribution n :=
+  let C := hgrowth.choose
+  let N := hgrowth.choose_spec.choose
+  let hf := hgrowth.choose_spec.choose_spec
+  have hC : 0 ≤ C := by
+    have h0 := (norm_nonneg (f 0)).trans (hf 0)
+    have hpow : (0 : ℝ) < (1 + ‖(0 : EuclideanSpace ℝ (Fin n))‖) ^ N := by positivity
+    exact nonneg_of_mul_nonneg_left h0 hpow
   SchwartzMap.mkCLMtoNormedSpace
     (fun φ => ∫ x, f x * φ x)
     (fun φ ψ => by
       simp only [SchwartzMap.add_apply, mul_add]
       exact MeasureTheory.integral_add
-        (ofFunction_integrable hgrowth φ) (ofFunction_integrable hgrowth ψ))
+        (ofFunction_integrable hcont hC hf φ) (ofFunction_integrable hcont hC hf ψ))
     (fun a φ => by
       simp only [SchwartzMap.smul_apply, smul_eq_mul, RingHom.id_apply]
       rw [show (fun x => f x * (a * φ x)) = (fun x => a * (f x * φ x)) from by
         ext x; ring]
       exact MeasureTheory.integral_const_mul a _)
-    (sorry)
-  -- SORRY STATUS: Regular tempered distribution from polynomially bounded function
-  -- DIFFICULTY: Medium — remaining sorry is the continuity bound
-  -- STRATEGY: Need ∃ s C, 0 ≤ C ∧ ∀ φ, ‖∫ f φ‖ ≤ C * s.sup seminorm φ.
-  --   Uses |∫ f φ| ≤ C₀ * 2^k * seminorm(k,0) φ * ∫(1+‖x‖)^(N-k) dx
-  --   with k = N + integrablePower(volume). Follows integralCLM's pattern
-  --   (Basic.lean:1110-1124) but with an extra (1+‖x‖)^N factor from f.
-  -- REFERENCE: Reed & Simon Vol. I, Thm V.10
-  --   https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+    (by
+      -- Need: ∃ s C', 0 ≤ C' ∧ ∀ φ, ‖∫ f φ‖ ≤ C' * s.sup seminorm φ.
+      -- We follow the integralCLM pattern (Basic.lean:1109-1124) with extra
+      -- (1+‖x‖)^N factor from the polynomial growth of f.
+      -- Key bound: ‖f x * φ x‖ ≤ C * (1+‖x‖)^N * ‖φ x‖
+      --   ≤ C * (1+‖x‖)^(-l) * 2^(N+l) * sup seminorm φ
+      -- where l = integrablePower(volume).
+      set μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)) := MeasureTheory.volume
+      set l := μ.integrablePower
+      set m : ℕ × ℕ := (N + l, 0)
+      use Finset.Iic m
+      use C * 2 ^ (N + l) *
+        ∫ x : EuclideanSpace ℝ (Fin n), (1 + ‖x‖) ^ (-(l : ℝ)) ∂μ
+      refine ⟨by positivity, fun φ => ?_⟩
+      -- Pointwise bound: each ‖f x * φ x‖ is controlled by seminorms times
+      -- an integrable factor (1+‖x‖)^(-l).
+      have h' : ∀ x : EuclideanSpace ℝ (Fin n),
+          ‖f x * φ x‖ ≤ (1 + ‖x‖) ^ (-(l : ℝ)) *
+            (C * 2 ^ (N + l) *
+              ((Finset.Iic m).sup (fun p => SchwartzMap.seminorm ℝ p.1 p.2) φ)) := by
+        intro x
+        have hx_pos : (0 : ℝ) < 1 + ‖x‖ := by positivity
+        rw [norm_mul]
+        -- ‖f x‖ * ‖φ x‖ ≤ C * (1+‖x‖)^N * ‖φ x‖
+        have hfx : ‖f x‖ * ‖φ x‖ ≤ C * (1 + ‖x‖) ^ N * ‖φ x‖ :=
+          mul_le_mul_of_nonneg_right (hf x) (norm_nonneg _)
+        -- (1+‖x‖)^(N+l) * ‖φ x‖ ≤ 2^(N+l) * sup seminorm φ
+        have h_sem := SchwartzMap.one_add_le_sup_seminorm_apply (𝕜 := ℝ)
+          (m := m) (k := N + l) (n := 0) le_rfl le_rfl φ x
+        rw [norm_iteratedFDeriv_zero] at h_sem
+        -- Factor: (1+‖x‖)^N = (1+‖x‖)^(N+l) * (1+‖x‖)^(-l)
+        have h_factor : (1 + ‖x‖) ^ N =
+            (1 + ‖x‖) ^ (N + l) * (1 + ‖x‖) ^ (-(l : ℝ)) := by
+          rw [← Real.rpow_natCast (1 + ‖x‖) (N + l), ← Real.rpow_natCast (1 + ‖x‖) N,
+            ← Real.rpow_add hx_pos]
+          congr 1; push_cast; ring
+        calc ‖f x‖ * ‖φ x‖ ≤ C * (1 + ‖x‖) ^ N * ‖φ x‖ := hfx
+          _ = C * ((1 + ‖x‖) ^ (N + l) * (1 + ‖x‖) ^ (-(l : ℝ))) * ‖φ x‖ := by
+              rw [h_factor]
+          _ = (1 + ‖x‖) ^ (-(l : ℝ)) * (C * ((1 + ‖x‖) ^ (N + l) * ‖φ x‖)) := by
+              ring
+          _ ≤ (1 + ‖x‖) ^ (-(l : ℝ)) *
+                (C * (2 ^ (N + l) *
+                  (Finset.Iic m).sup (fun p => SchwartzMap.seminorm ℝ p.1 p.2) φ)) := by
+              apply mul_le_mul_of_nonneg_left _ (by positivity)
+              exact mul_le_mul_of_nonneg_left h_sem hC
+          _ = (1 + ‖x‖) ^ (-(l : ℝ)) *
+                (C * 2 ^ (N + l) *
+                  (Finset.Iic m).sup (fun p => SchwartzMap.seminorm ℝ p.1 p.2) φ) := by
+              ring
+      -- Now integrate
+      calc ‖∫ x, f x * φ x‖
+          ≤ ∫ x, ‖f x * φ x‖ := MeasureTheory.norm_integral_le_integral_norm _
+        _ ≤ ∫ x, (1 + ‖x‖) ^ (-(l : ℝ)) *
+              (C * 2 ^ (N + l) *
+                (Finset.Iic m).sup (fun p => SchwartzMap.seminorm ℝ p.1 p.2) φ) := by
+            apply MeasureTheory.integral_mono
+            · exact (ofFunction_integrable hcont hC hf φ).norm
+            · exact (μ.integrable_pow_neg_integrablePower).mul_const _
+            · exact h'
+        _ = C * 2 ^ (N + l) *
+              (∫ x : EuclideanSpace ℝ (Fin n), (1 + ‖x‖) ^ (-(l : ℝ)) ∂μ) *
+              (Finset.Iic m).sup (fun p => SchwartzMap.seminorm ℝ p.1 p.2) φ := by
+            rw [MeasureTheory.integral_mul_const]
+            ring
+        _ = _ := by
+            change _ = C * 2 ^ (N + l) *
+              (∫ x : EuclideanSpace ℝ (Fin n), (1 + ‖x‖) ^ (-(l : ℝ)) ∂μ) *
+              (Finset.Iic m).sup (fun p => SchwartzMap.seminorm ℝ p.1 p.2) φ
+            ring)
 
 /-- The derivative of a tempered distribution: (∂T/∂xᵢ)(φ) = -T(∂φ/∂xᵢ).
 
@@ -140,18 +239,21 @@ def deriv (T : TemperedDistribution n) (i : Fin n) : TemperedDistribution n :=
     Defined by duality: (FT)(φ) = T(Fφ). -/
 def fourierTransform (T : TemperedDistribution n) : TemperedDistribution n := by
   sorry
-  -- SORRY STATUS: Fourier transform on real-valued S'(ℝⁿ)
-  -- DIFFICULTY: Hard
-  -- STRATEGY: The standard complex Fourier transform maps 𝓢(ℝⁿ,ℂ) → 𝓢(ℝⁿ,ℂ)
-  --   (Mathlib's SchwartzMap.fourierTransformCLM), but does NOT map
-  --   𝓢(ℝⁿ,ℝ) → 𝓢(ℝⁿ,ℝ) since e^{-2πi⟨x,ξ⟩} is complex-valued.
-  --   The type `TemperedDistribution n = 𝓢(ℝⁿ,ℝ) →L[ℝ] ℝ` should be
-  --   upgraded to `TemperedDistributionC n = 𝓢(ℝⁿ,ℂ) →L[ℂ] ℂ` or similar
-  --   for a proper Fourier transform. This requires refactoring the type.
-  --   Mathlib already has `TemperedDistribution.instFourierTransform` for
-  --   the complex case `𝓢'(E, F) = 𝓢(E,ℂ) →Lₚₜ[ℂ] F`.
+  -- SORRY STATUS: Fourier transform on real-valued S'(ℝⁿ) — TYPE MISMATCH
+  -- DIFFICULTY: Hard (requires type refactoring, not just a proof)
+  -- EXPLANATION: The Fourier transform maps 𝓢(ℝⁿ,ℂ) → 𝓢(ℝⁿ,ℂ) but does NOT
+  --   preserve 𝓢(ℝⁿ,ℝ) since the kernel e^{-2πi⟨x,ξ⟩} is complex-valued.
+  --   Our `TemperedDistribution n = 𝓢(ℝⁿ,ℝ) →L[ℝ] ℝ` is real-valued, so the
+  --   Fourier transform cannot close back into this type.
+  -- RESOLUTION: Mathlib (v4.29) already provides the correct complex version:
+  --   `TemperedDistribution E F = 𝓢(E,ℂ) →Lₚₜ[ℂ] F` with instances
+  --   `TemperedDistribution.instFourierTransform` (𝓕 : 𝓢'(E,F) → 𝓢'(E,F))
+  --   and `TemperedDistribution.instFourierPair` (𝓕⁻(𝓕 f) = f).
+  --   Downstream code (WightmanAxioms, OperatorValuedDistribution) should use
+  --   Mathlib's `TemperedDistribution E F` directly for Fourier analysis.
+  --   This PhysProof real-valued variant is useful only for real-linear functionals.
   -- REFERENCE: Reed & Simon Vol. I, Thm IX.2
-  --   https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  --   Mathlib: `Mathlib.Analysis.Distribution.TemperedDistribution`
 
 end TemperedDistribution
 

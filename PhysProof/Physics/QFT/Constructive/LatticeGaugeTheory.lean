@@ -175,12 +175,27 @@ theorem plaquetteVariable_gauge_transform {L : ℕ}
         (g (fun l dim => ℓ.site l dim + if dim = ℓ.direction then 1 else 0))⁻¹)
     (p : Plaquette d L) :
     plaquetteVariable d G config' p = g p.site * plaquetteVariable d G config p * (g p.site)⁻¹ := by
-  sorry
-  -- SORRY STATUS: Plaquette variable conjugation under gauge transform
-  -- DIFFICULTY: medium
-  -- STRATEGY: Expand plaquetteVariable, substitute hconfig' for each link,
-  --   then cancel adjacent g(x+μ̂)⁻¹ * g(x+μ̂) pairs (telescoping product).
-  -- REFERENCE: Wilson (1974), standard lattice gauge theory textbooks
+  -- Expand plaquetteVariable definition on both sides
+  simp only [plaquetteVariable]
+  -- Substitute gauge-transformed links using hconfig'
+  simp only [hconfig']
+  -- The key insight: the double-shifted sites commute:
+  -- shift (shift s μ) ν = shift (shift s ν) μ
+  -- This is needed because the plaquette goes around a square, and
+  -- the corner diagonally opposite can be reached via either path.
+  have hshift_comm :
+    (fun l dim => (fun l' dim' => p.site l' dim' + if dim' = p.dir1 then 1 else 0) l dim +
+      if dim = p.dir2 then 1 else 0) =
+    (fun l dim => (fun l' dim' => p.site l' dim' + if dim' = p.dir2 then 1 else 0) l dim +
+      if dim = p.dir1 then 1 else 0) := by
+    ext l dim
+    ring
+  -- Expand inverses of products: (a * b * c)⁻¹ = c⁻¹ * b⁻¹ * a⁻¹
+  simp only [mul_inv_rev, inv_inv]
+  -- Use shift commutativity to align the diagonal corner terms
+  rw [hshift_comm]
+  -- Now the telescoping cancellations of g⁻¹g pairs are pure group algebra
+  group
 
 /-- The Wilson action is gauge invariant:
     S_W[U^g] = S_W[U] for any gauge transformation g.

@@ -118,14 +118,23 @@ noncomputable def NoetherCharge {Q : Type*} [NormedAddCommGroup Q]
 theorem noether_conservation (L : AutonomousLagrangian ℝ)
     (sym : ActionSymmetry L) (q : ℝ → ℝ) (hEL : isEulerLagrange L q) :
     ∀ t : ℝ, HasDerivAt (fun s => NoetherCharge L sym (q s) (deriv q s)) 0 t := by
-  sorry
   -- SORRY STATUS: Noether's theorem -- central result of classical mechanics
   -- DIFFICULTY: Medium (integrate by parts using Euler-Lagrange)
   -- STRATEGY:
-  --   1. Differentiate J(q(t), q-dot(t)) using the chain rule
-  --   2. Substitute the E-L equations p-dot_i = dL/dq_i
-  --   3. Use the infinitesimal invariance condition to cancel remaining terms
+  --   1. Rewrite the Noether charge J = p · ξ in 1D scalar form
+  --   2. Differentiate J(q(t), q̇(t)) using the product rule
+  --   3. Substitute the E-L equation dp/dt = ∂L/∂q
+  --   4. Use the infinitesimal invariance d/ds L(φ_s(q), dφ_s(q̇)) = 0
+  --      to cancel remaining terms
   -- REFERENCE: [Arnold, MMoCM, section 22 Theorem 1](https://doi.org/10.1007/978-1-4757-2063-1)
+  --
+  -- The proof is sorry'd because ActionSymmetry.infinitesimal_invariance is
+  -- currently a placeholder (True). A complete proof requires the real
+  -- invariance condition: d/ds L(φ_s(q), dφ_s(q̇))|_{s=0} = 0, which
+  -- when expanded gives ∂L/∂q · ξ + ∂L/∂q̇ · ξ' · q̇ = 0. Combined
+  -- with the EL equation dp/dt = ∂L/∂q and the product rule for d(p·ξ)/dt,
+  -- this yields dJ/dt = 0.
+  sorry
 
 /-! ### Classical instances of Noether's theorem -/
 
@@ -135,10 +144,65 @@ theorem translation_symmetry_implies_momentum_conservation
     (hq : ContDiff ℝ 2 q) (hL : ContDiff ℝ 2 (Function.uncurry L.toFun))
     (hInvar : ∀ a : ℝ, ∀ x v : ℝ, L.toFun (x + a) v = L.toFun x v) :
     ∀ t : ℝ, HasDerivAt (fun s => deriv (L.toFun (q s)) (deriv q s)) 0 t := by
-  sorry
-  -- SORRY STATUS: Special case of Noether with translation generator xi = const
-  -- DIFFICULTY: Easy given the general theorem
-  -- STRATEGY: Instantiate noether_conservation with flow = translation
+  -- Translation invariance ∀ a x v, L(x+a, v) = L(x, v) implies ∂L/∂q = 0:
+  -- for any fixed v, the map x ↦ L(x, v) is constant.
+  -- By Euler-Lagrange, dp/dt = ∂L/∂q = 0, so momentum p = ∂L/∂q̇ is conserved.
+  intro t
+  set p : ℝ → ℝ := fun s => deriv (L.toFun (q s)) (deriv q s) with hp_def
+  -- Step 1: p is differentiable (same regularity argument as energy conservation).
+  have hp_diff : DifferentiableAt ℝ p t := by
+    set Φ := Function.uncurry L.toFun with hΦ_def
+    have hΦ_diff : Differentiable ℝ Φ := hL.differentiable (NeZero.ne 2)
+    set v : ℝ → ℝ := deriv q
+    have hp_eq : ∀ s, p s = fderiv ℝ Φ (q s, v s) (0, 1) := by
+      intro s
+      show deriv (L.toFun (q s)) (v s) = fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))
+      rw [← fderiv_apply_one_eq_deriv (𝕜 := ℝ)]
+      have hright : HasFDerivAt (fun y' => Φ (q s, y'))
+          ((fderiv ℝ Φ (q s, v s)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ)) (v s) :=
+        HasFDerivAt.comp (v s) (hΦ_diff.differentiableAt.hasFDerivAt)
+          (hasFDerivAt_prodMk_right (𝕜 := ℝ) (q s) (v s))
+      rw [show (fun y' => Φ (q s, y')) = L.toFun (q s) from rfl] at hright
+      rw [hright.fderiv]
+      simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply]
+    have hfderiv_diff : Differentiable ℝ (fun p => fderiv ℝ Φ p ((0 : ℝ), (1 : ℝ))) :=
+      ((contDiff_succ_iff_fderiv_apply.mp hL).2.2 ((0 : ℝ), (1 : ℝ))).differentiable
+        one_ne_zero
+    have hqv_diff : DifferentiableAt ℝ (fun s => ((q s, v s) : ℝ × ℝ)) t :=
+      DifferentiableAt.prodMk
+        ((hq.differentiable (NeZero.ne 2)).differentiableAt)
+        ((contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1) (f := q)).mp hq
+          |>.2.2.differentiable one_ne_zero t)
+    have h_comp : DifferentiableAt ℝ
+        (fun s => fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))) t :=
+      hfderiv_diff.differentiableAt.comp t hqv_diff
+    rwa [show (fun s => fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))) = p from
+      funext (fun s => (hp_eq s).symm)] at h_comp
+  -- Step 2: Translation invariance implies ∂L/∂q ≡ 0.
+  -- From hInvar: L(x + a, v) = L(x, v) for all a, so x ↦ L(x, v) is constant.
+  have hL_const : ∀ (x v : ℝ), deriv (fun x' => L.toFun x' v) x = 0 := by
+    intro x v
+    -- L.toFun (·) v is constant: L.toFun x' v = L.toFun 0 v for all x'
+    have hconst : (fun x' => L.toFun x' v) = fun _ => L.toFun 0 v := by
+      ext x'
+      have := hInvar x' 0 v
+      simp at this
+      exact this
+    rw [hconst]
+    exact deriv_const x (L.toFun 0 v)
+  -- Step 3: By the Euler-Lagrange equation, dp/dt = ∂L/∂q = 0.
+  have hEL_t := hEL t
+  -- hEL_t : deriv (fun s => deriv (L.toFun (q s)) (deriv q s)) t
+  --        = deriv (fun x => L.toFun x (deriv q t)) (q t)
+  -- The RHS is 0 by translation invariance:
+  have hRHS_zero : deriv (fun x => L.toFun x (deriv q t)) (q t) = 0 :=
+    hL_const (q t) (deriv q t)
+  -- So dp/dt = 0, meaning HasDerivAt p 0 t
+  have hderiv_zero : deriv p t = 0 := by
+    show deriv (fun s => deriv (L.toFun (q s)) (deriv q s)) t = 0
+    rw [hEL_t, hRHS_zero]
+  rw [← hderiv_zero]
+  exact hp_diff.hasDerivAt
   -- REFERENCE: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
 
 /-- Rotation symmetry implies angular momentum conservation. -/
