@@ -336,6 +336,42 @@ export default {
         return new Response(content, { headers: { ...corsHeaders, "Content-Type": "text/html; charset=utf-8" } });
       }
 
+      // === RSS Feed ===
+
+      if (path === "/feed.xml") {
+        const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
+        const revSessions = sessions.slice().reverse().slice(0, 30);
+        const escXml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        const items = revSessions.map(s => {
+          const sid = s.id || s.session_id || "?";
+          const title = `Session #${sid}` + (s.goal ? ` — ${escXml(s.goal)}` : "");
+          const proved = s.sorrys_proved ? `<p>${s.sorrys_proved} sorry(s) proved.</p>` : "";
+          const desc = escXml(s.summary || s.result || s.goal || "");
+          const pubDate = s.timestamp ? new Date(s.timestamp).toUTCString() : "";
+          return `    <item>
+      <title>${title}</title>
+      <link>https://physproof.thisness.us/live</link>
+      <guid isPermaLink="false">physproof-session-${sid}</guid>
+      <description>${desc}${proved ? " " + escXml(proved) : ""}</description>${pubDate ? `\n      <pubDate>${pubDate}</pubDate>` : ""}
+    </item>`;
+        }).join("\n");
+        const lastBuildDate = sessions.length > 0 && sessions[sessions.length - 1].timestamp
+          ? new Date(sessions[sessions.length - 1].timestamp).toUTCString() : new Date().toUTCString();
+        const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>PhysProof Session Journal</title>
+    <link>https://physproof.thisness.us/live</link>
+    <atom:link href="https://physproof.thisness.us/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Session journals from PhysProof — formalizing the Yang-Mills mass gap in Lean 4</description>
+    <language>en-us</language>
+    <lastBuildDate>${lastBuildDate}</lastBuildDate>
+${items}
+  </channel>
+</rss>`;
+        return new Response(rss, { headers: { ...corsHeaders, "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+      }
+
       // === SPA — serve for all dashboard routes ===
 
       if (path === "/privacy") {
@@ -405,6 +441,7 @@ const SPA_HTML = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 88'><path d='M 20 18 V 60 A 30 30 0 0 0 80 60 V 22' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><line x1='20' y1='40' x2='40' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><line x1='60' y1='40' x2='80' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><circle cx='20' cy='11' r='9' fill='white'/><circle cx='80' cy='11' r='9' fill='none' stroke='white' stroke-width='4'/></svg>">
 <title>PhysProof — Dependency Graph</title>
+<link rel="alternate" type="application/rss+xml" title="PhysProof Session Journal" href="/feed.xml">
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
 <style>
@@ -674,7 +711,7 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .journal-panel::-webkit-scrollbar { width: 4px; }
 .journal-panel::-webkit-scrollbar-track { background: transparent; }
 .journal-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-.journal-header { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; position: sticky; top: 0; background: var(--bg1); z-index: 1; }
+.journal-header { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; position: sticky; top: 0; background: var(--bg1); z-index: 1; display: flex; align-items: center; }
 .journal-entry { border-bottom: 1px solid #ffffff06; transition: background .15s; }
 .journal-entry:last-child { border-bottom: none; }
 .journal-entry-header { padding: 10px 16px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
@@ -2745,7 +2782,7 @@ function renderLiveView() {
   html += '<div class="main">';
 
   html += '<div class="journal-panel">'
-    + '<div class="journal-header">Session journal</div>';
+    + '<div class="journal-header"><span>Session journal</span><a href="/feed.xml" target="_blank" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>';
   if (sessions.length === 0) {
     html += '<div class="journal-empty">No sessions recorded yet.<br>Push via <code>POST /api/session</code></div>';
   } else {

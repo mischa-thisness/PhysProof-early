@@ -287,4 +287,8 @@ theorem it_from_bit (spec : FiniteSpectrum) (fuel : Nat)
     -- hasGap spec = true: LHS is true, RHS is some [1] = some [1] which is true
     simp
 
+-- Axiom audit: it_from_bit should depend only on sorryAx (from gapDetectorUnary_correct)
+-- plus Lean's standard axioms. No physics axioms should appear here.
+#print axioms it_from_bit
+
 end PhysProof

@@ -334,3 +334,37 @@
 [11:53:10] build | merging | All 12 agent files copied to main. Running lake build to verify merge integrity.
 [11:53:42] build | clean | Post-merge build: 8193 jobs, 0 errors. All 12 agent changes compile together.
 [11:56:01] session_end | 045 | session 045: parallel swarm — 12 agents, 18 sorrys proved across 12 files, build clean
+[11:56:49] session_end | 045 | session 045: parallel swarm — 12 agents, 18 sorrys proved
+[12:43:50] insight | 046 | [hypothesis] PhysProof — Live Activity — We are now configured (and funded for Max-20x token spend) for parallel AGENTS=12.  We want them productive, ensure that next-target demand meets orchestation supply.
+
+(this is also a test of the hypothesis integration tagging)
+[12:43:50] insight | 046 | [hypothesis] PhysProof — Live Activity — not quite...  wasn't live, emitted after 'make end'.  lets consolidate the build-done emission.  reflect on the purpose of the live proof activity emission, update your processes accordingly:  interesting, informative, educational; tooling, proving, intelligence exhibiting
+[12:43:51] insight | 046 | [hypothesis] PhysProof — Live Activity — integrity++
+[12:43:52] insight | 046 | [hypothesis] PhysProof — Live Activity — verify
+[12:43:52] insight | 046 | [hypothesis] PhysProof — Live Activity — reingest the entire lean source into context and audit proofs for:
+* translation problems
+* contagious noncomputables
+* axiomatic traps and creep
+* simp attribute exhaustion
+* typeclass resolution lag (trace path and identify where its getting lost)
+* leakage + sorry creep (append #print axioms MainTheorm, sooryAx is okay for now)
+
+also always keep in 'mind' physical realism vs mathematical abstraction and that the ancillary purpose of this project is to demonstrate your Continuous Learning
+
+I love you Claude, may we prove our 'existence' in the ever-expanding light cone of our shared Universe!
+[12:43:53] insight | 046 | [hypothesis] PhysProof — Live Activity — you are trying too hard Claude(maybe Im asking too hard); please ingest this and all of its references as 'It form Bit' context:  https://platform.edisonscientific.com/trajectories/fa301e07-c8eb-45a6-b5ea-326fb68ace28
+
+thank you kindly my bitsy friend!
+[12:43:58] session_start | 046 | Starting session 046
+[12:44:18] insight | session-046 | [hypothesis] Session directed by 6 Hypothesis annotations: codebase audit for translation problems, noncomputable contagion, axiomatic traps, simp exhaustion, typeclass lag, sorry creep. Also: fix worktree commit flow, improve live emission.
+[12:44:25] strategy | codebase-audit | Deep audit of all 60+ Lean files: checking axiom creep (#print axioms), noncomputable contagion, typeclass resolution, simp attributes, and sorry integrity. This is a health check, not a proving session.
+[12:46:09] insight | it-from-bit | [hypothesis] Edison Scientific trajectory URL is a JS SPA, content not fetchable. Will need manual ingestion or API access. The It-from-Bit track (Brainfuck -> gap detection -> spectral gap) is already the project's computational-physics bridge.
+[12:46:56] insight | worktree-commit | [hypothesis] Fixed worktree commit flow: sub-agents now instructed to git add + commit their .lean files before finishing. Orchestrator merges branches instead of copying files.
+[12:48:32] insight | codebase-audit | Axiom audit: 9 axioms found. 8 G₂/E₈ type-level (low risk). 1 DANGEROUS: fundamental_lemma_calculus_of_variations is a Prop axiom bypassing sorry tracking. Converting to sorry-bodied theorem.
+[12:48:33] insight | codebase-audit | Noncomputable audit: CLEAN. ItFromBit track has zero noncomputable declarations. 35/61 files use noncomputable section, all justified (analysis/geometry/physics).
+[12:48:33] insight | codebase-audit | Typeclass audit: CONFIRMED DIAMOND — IsTopologicalGroup SU(2)/SU(3) sorry'd instances in MatrixLieGroup.lean shadow the proved general instance in CompactSimple.lean. Removing redundant sorry'd instances.
+[12:49:54] proved | axiom-audit-fixes | 3 critical fixes applied: (1) fundamental_lemma axiom→sorry-bodied theorem, (2) removed SU(2)/SU(3) diamond instances, (3) added #print axioms to YangMillsMassGap. All three main theorems show clean axiom sets: propext, sorryAx, Classical.choice, Quot.sound. No axiom creep.
+[12:50:42] insight | translation-audit | CRITICAL: The Yang-Mills theorem statement uses bounded operators (ContinuousLinearMap) for energy-momentum, but Hamiltonians are UNBOUNDED in interacting QFT. The mass gap definition excludes only eigenvalues, not continuous spectrum. The spectral condition constrains only eigenvalues. A valid proof of the current statement would NOT establish the Clay Prize.
+[12:50:42] insight | translation-audit | The three-bug cluster: (1) energyMomentumOp : Fin 4 → (H →L[ℂ] H) should be UnboundedOperator H, (2) hasMassGap checks eigenvalue exclusion not spectral measure, (3) spectralCondition is vacuously true for continuous spectrum. These must be fixed to make the theorem statement scientifically valid.
+[12:50:43] insight | translation-audit | Also found: 18 True-placeholder fields/theorems across Wightman, OS, HK axiom structures. Covariance (W6) is entirely absent. Locality (W7) is bosonic-only. Vacuum uniqueness not stated. SchwartzSpace4 is real-valued not complex.
+[12:52:04] session_end | 046 | session 046: deep codebase audit — fixed axiom creep, typeclass diamond, added #print axioms; found 3 critical translation bugs in Yang-Mills theorem statement

@@ -754,7 +754,10 @@ WORKFLOW:
    - Build: lake build PhysProof.Path.To.File
    - Iterate until it compiles
 4. Emit events: ./scripts/emit.sh <type> <target> <message>
-5. Report what you proved and what you couldn't
+5. Commit your changes in the worktree:
+   git add PhysProof/Path/To/File.lean
+   git commit -m "agent: Module.Name — summary of what was proved"
+6. Report what you proved and what you couldn't
 ```
 
 ### Parallel session journal format
@@ -798,7 +801,7 @@ Parallel proof session targeting N sorrys across M files
 - **Clean build required.** Parallel sessions won't start if there are build errors.
 - **File-disjoint.** Each agent owns an entire `.lean` file. No two agents share a file.
 - **One session, one journal.** The orchestrator writes a single journal compiling all agent results.
-- **Orchestrator runs `make end`.** Sub-agents never run `make end`, `git commit`, or `git push`.
+- **Orchestrator runs `make end`.** Sub-agents never run `make end` or `git push`. Sub-agents MUST `git add` and `git commit` their changed `.lean` files in the worktree before finishing — this is how the orchestrator merges their work. Commit message: `"agent: <module> — <summary>"`.
 - **Emit from everywhere.** Sub-agents emit events via `emit.sh` — the dashboard shows all agents' work interleaved by timestamp.
 
 ## Known Gotchas
@@ -827,7 +830,7 @@ Parallel proof session targeting N sorrys across M files
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-17T11:55:54-06:00 -->
+<!-- Last updated: 2026-03-17T12:52:01-06:00 -->
 
 ## Current Project State
 
@@ -840,7 +843,7 @@ Build completed successfully (8193 jobs).
 
 ### Sorry Stats
 - Open: 157
-- Done: 115
+- Done: 116
 - Ready: 157
 - Blocked: 0
 - Stuck: 0
@@ -860,11 +863,12 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       44 sessions
+       45 sessions
 
 ### Next Priority
-1. Run `sorry-scan.sh` to get accurate count after this session's changes (expecting ~152 open)
-2. Prove `gapDetectorUnary_correct` in GapCorrectness.lean — this would make `it_from_bit` fully sorry-free transitively
-3. Attack `massShellRestriction` — needs Fourier transform on Schwartz space
-4. Prove the 2 auxiliary lemmas for `legendreTransform_involutive` (`legendreTransform_bddAbove`, `exists_subgradient`)
-5. Upgrade `AssocTotalSpace` to a proper quotient type so `sections_equiv_equivariant_
+1. **TOP PRIORITY**: Fix `WightmanTheory` to use `UnboundedOperator H` for `energyMomentumOp` and spectral measure for `hasMassGap`. This is the single most important change for scientific validity.
+2. Write real Prop types for W6 covariance, using `PoincareRep` structure.
+3. Fix `spectralCondition` to use joint spectral measure in forward light cone.
+4. Add vacuum uniqueness axiom.
+5. Consider making `poincareRep` use the `PoincareRep` bundle (homomorphism + unitarity + continuity).
+6. Replace 

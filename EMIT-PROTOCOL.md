@@ -85,3 +85,18 @@ Live dashboard updates do **not** require running `make deploy`. The `emit.sh` s
 - **build**: after each `lake build` or `lean-oracle.sh` run that changes status (clean→broken or broken→clean)
 
 Aim for 10-20 events per session. Enough to tell the story, not so many it's noise.
+
+### Parallel session emission
+
+Sub-agents in worktrees MUST emit events. The `emit.sh` script sends events to the
+dashboard API via curl — this works from any directory as long as `.env` exists (copied
+by `setup-worktree.sh`). The local `JOURNAL/activity.log` will be in the worktree, not
+the main repo — that's fine, the dashboard receives the events live regardless.
+
+**Sub-agents**: emit at minimum:
+1. One `strategy` event when you pick your approach
+2. One `code` or `insight` event during the proof
+3. One `proved` or `stuck` event for each target
+
+The live dashboard at physproof.thisness.us/live is how observers see all agents working
+in real-time. Without emissions, the swarm looks silent even if it's productive.

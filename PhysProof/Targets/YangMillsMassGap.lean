@@ -264,4 +264,17 @@ theorem yang_mills_it_from_bit
   -- This corollary makes the dependency explicit: the Yang-Mills
   -- theorem statement now references the It from Bit characterization.
 
+/-! ### Axiom audit trail
+
+    These `#print axioms` statements make the axiom dependencies of each theorem
+    transparent at build time. Expected axioms:
+    - `propext`, `Quot.sound`, `Classical.choice` — Lean's standard axioms
+    - `sorryAx` — expected for any theorem that transitively depends on sorry
+    No other axioms should appear. If an unexpected axiom shows up, it means
+    something bypassed sorry tracking. -/
+
+#print axioms yang_mills_existence_and_mass_gap
+#print axioms free_scalar_has_mass_gap
+#print axioms yang_mills_it_from_bit
+
 end PhysProof

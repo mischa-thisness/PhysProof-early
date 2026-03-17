@@ -171,12 +171,18 @@ integral sign, but lacks calculus-of-variations-specific infrastructure. -/
     η(t₀) > 0, then ∫ f·η ≠ 0, contradiction.
 
     REFERENCE: [Gelfand & Fomin, Calculus of Variations, Lemma 1, p. 8] -/
-axiom fundamental_lemma_calculus_of_variations
+theorem fundamental_lemma_calculus_of_variations
     {a b : ℝ} (hab : a < b) {f : ℝ → ℝ}
     (hf : ContinuousOn f (Set.Icc a b))
     (hint : ∀ η : ℝ → ℝ, ContDiff ℝ ⊤ η → η a = 0 → η b = 0 →
       ∫ t in a..b, f t * η t = 0) :
-    ∀ t ∈ Set.Icc a b, f t = 0
+    ∀ t ∈ Set.Icc a b, f t = 0 := by
+  sorry
+  -- SORRY STATUS: Known theorem, not yet formalized
+  -- DIFFICULTY: Medium (requires bump function construction)
+  -- STRATEGY: If f(t₀) ≠ 0, take η ≥ 0 supported near t₀ with η(t₀) > 0,
+  --   then ∫ f·η ≠ 0 by continuity and sign, contradiction.
+  -- REFERENCE: [Gelfand & Fomin, Calculus of Variations, Lemma 1, p. 8]
 
 /-- The first variation formula for the action.
 

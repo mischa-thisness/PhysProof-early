@@ -477,18 +477,11 @@ def SU_into_SL (n : ℕ) (A : SpecialUnitaryGroup n) :
     Matrix.SpecialLinearGroup (Fin n) ℂ :=
   ⟨A.val, A.prop.2⟩
 
--- SU(n) should have IsTopologicalGroup but the instance is not yet in Mathlib.
--- Providing sorry'd instances for the cases used downstream.
-noncomputable instance : IsTopologicalGroup (SpecialUnitaryGroup 2) := sorry
--- SORRY STATUS: SU(2) has continuous group operations
--- DIFFICULTY: Medium
--- STRATEGY: Matrix multiplication and inversion (conjugate transpose) are continuous on subtype
--- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
-noncomputable instance : IsTopologicalGroup (SpecialUnitaryGroup 3) := sorry
--- SORRY STATUS: SU(3) has continuous group operations
--- DIFFICULTY: Medium
--- STRATEGY: Same as SU(2) -- matrix operations are continuous
--- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
+-- NOTE: IsTopologicalGroup instances for SU(n) are now proved for all n in
+-- CompactSimple.lean (instIsTopologicalGroupSU). The sorry'd instances that
+-- were here for SU(2) and SU(3) have been removed to avoid a typeclass diamond
+-- where the sorry'd specific instances would shadow the proved general instance.
+-- See session 046 audit.
 
 end PhysProof
 

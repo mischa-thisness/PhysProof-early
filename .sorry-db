@@ -1,9 +1,9 @@
 {
-  "generated": "2026-03-17T11:55:52.615436",
+  "generated": "2026-03-17T12:51:58.682355",
   "stats": {
     "total": 157,
-    "total_sorry_tokens": 196,
-    "done": 115,
+    "total_sorry_tokens": 195,
+    "done": 116,
     "ready": 157,
     "blocked": 0,
     "stuck": 0,
@@ -23,8 +23,8 @@
       },
       "2": {
         "open": 48,
-        "done": 54,
-        "open_tokens": 64,
+        "done": 55,
+        "open_tokens": 63,
         "done_tokens": 0
       },
       "3": {
@@ -692,9 +692,9 @@
       "name": "def SU_into_SL",
       "kind": "def",
       "decl_name": "SU_into_SL",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 2,
+      "sorry_count": 0,
       "description": "The inclusion SO(n) \u21aa O(n)",
       "strategy": "Use the Lie group-Lie algebra correspondence. For representations, apply Schur's Lemma and Weyl's character formula.",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -702,7 +702,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": "2026-03-15T22:09:15.698689",
+      "last_attempt": "2026-03-17T12:51:58.680093",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4052,7 +4052,36 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Lagrangian.lean",
-      "line": 192,
+      "line": 174,
+      "name": "theorem fundamental_lemma_calculus_of_variations",
+      "kind": "theorem",
+      "decl_name": "fundamental_lemma_calculus_of_variations",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "If f(t\u2080) \u2260 0, take \u03b7 \u2265 0 supported near t\u2080 with \u03b7(t\u2080) > 0,",
+      "reference": "[Gelfand & Fomin, Calculus of Variations, Lemma 1, p. 8]",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/Classical/Lagrangian.lean",
+      "line": 198,
       "name": "theorem first_variation_formula",
       "kind": "theorem",
       "decl_name": "first_variation_formula",
@@ -4081,7 +4110,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Lagrangian.lean",
-      "line": 221,
+      "line": 227,
       "name": "theorem first_variation_by_parts",
       "kind": "theorem",
       "decl_name": "first_variation_by_parts",
@@ -4110,7 +4139,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Lagrangian.lean",
-      "line": 262,
+      "line": 268,
       "name": "theorem action_stationary_iff_eulerLagrange",
       "kind": "theorem",
       "decl_name": "action_stationary_iff_eulerLagrange",
@@ -8074,7 +8103,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 6
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
@@ -10222,9 +10251,9 @@
           "type": "mathlib"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 3
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
