@@ -131,11 +131,16 @@ def residualSpectrum (T : UnboundedOperator H) : Set ℂ :=
 /-- The Bounded Inverse Theorem for closed unbounded operators:
     if a closed operator is bijective, its inverse is bounded.
     This is used to complete the decomposition of the spectrum. -/
-axiom closed_bijective_boundedInverse (T : UnboundedOperator H) (z : ℂ)
+theorem closed_bijective_boundedInverse (T : UnboundedOperator H) (z : ℂ)
     (hinj : Function.Injective (T.shiftByScalar z))
     (hsurj : Function.Surjective (T.shiftByScalar z)) :
     ∃ (R : H →L[ℂ] H), ∀ (y : H),
-      ∃ (x : T.domain), T.shiftByScalar z x = y ∧ R y = (↑x : H)
+      ∃ (x : T.domain), T.shiftByScalar z x = y ∧ R y = (↑x : H) := by
+  sorry
+  -- SORRY STATUS: Bounded inverse theorem for closed unbounded operators
+  -- DIFFICULTY: hard
+  -- STRATEGY: Apply closed graph theorem to the inverse map
+  -- REFERENCE: Reed & Simon Vol I, Theorem III.12
 
 /-- The spectrum decomposes as the disjoint union of point, continuous,
 and residual spectrum. -/
@@ -506,9 +511,8 @@ theorem resolvent_identity {T : UnboundedOperator H}
   have heq : xz - xw = (z - w) • xzw := sub_eq_zero.mp h0
   exact congr_arg Subtype.val heq
 
--- Resolvent identity and related checks
+-- Resolvent identity check
 #check @UnboundedOperator.resolvent_identity
-#check @UnboundedOperator.residualSpectrum_empty_of_isSelfAdjoint
 
 /-- Self-adjoint operators have empty residual spectrum. -/
 theorem residualSpectrum_empty_of_isSelfAdjoint {T : UnboundedOperator H}

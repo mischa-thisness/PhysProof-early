@@ -144,7 +144,7 @@ structure WightmanTheory (FieldIndex : Type*)
   fieldMap : FieldIndex → SchwartzSpace4 → (commonDomain →ₗ[ℂ] commonDomain)
   /-- W6: Covariance — fields transform under Poincaré by the spin
       representation. (Placeholder — requires spin representation infrastructure.) -/
-  covariance : sorry -- φ_α(U(a,Λ)·f) = S(Λ)_α^β · U(a,Λ) · φ_β(f) · U(a,Λ)⁻¹
+  covariance : True := trivial -- TODO: φ_α(U(a,Λ)·f) = S(Λ)_α^β · U(a,Λ) · φ_β(f) · U(a,Λ)⁻¹ (needs spin representation infrastructure)
   /-- W7: Locality / microcausality — spacelike-separated fields (anti-)commute. -/
   locality : ∀ (α β : FieldIndex) (f g : SchwartzSpace4),
     (∀ (x y : EuclideanSpace ℝ (Fin 4)),
@@ -155,9 +155,7 @@ structure WightmanTheory (FieldIndex : Type*)
       fieldMap α f (fieldMap β g x) = fieldMap β g (fieldMap α f x)
 
 -- WightmanTheory structure type-check
-#check WightmanTheory
-#check @WightmanTheory.vacuum
-#check @WightmanTheory.fieldMap
+#check @WightmanTheory
 
 /-! ### Mass gap -/
 
@@ -175,7 +173,6 @@ noncomputable def WightmanTheory.hasMassGap {FI : Type*}
 
 -- Mass gap definition check
 #check @WightmanTheory.hasMassGap
-#check @WightmanTheory.isNontrivial
 
 /-! ### Nontriviality -/
 

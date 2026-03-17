@@ -241,7 +241,6 @@ def IsSelfAdjoint (T : UnboundedOperator H) : Prop :=
 -- Key self-adjointness definitions
 #check @UnboundedOperator.IsSymmetric
 #check @UnboundedOperator.IsSelfAdjoint
-#check @UnboundedOperator.IsSelfAdjoint.isSymmetric
 
 /-- An unbounded operator T is essentially self-adjoint if its closure
 (which exists when T is closable) is self-adjoint.

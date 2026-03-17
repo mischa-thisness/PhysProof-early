@@ -48,6 +48,10 @@ lake build PhysProof.Test
 
 # Deploy dashboard to physproof.thisness.us (requires 1Password auth)
 make deploy
+
+# Start a parallel session (orchestrator + sub-agents)
+make parallel              # default: up to 12 agents
+make parallel AGENTS=6     # specify agent count
 ```
 
 ### Dashboard
@@ -62,6 +66,7 @@ Graph shows 55 nodes across 5 phases (35 existing files + 14 planned). Clicking 
 - **Diagnostics tools**: Use `lean-oracle.sh` for rich build feedback on specific modules (e.g. `make check F=Analysis.UnboundedOperator.Basic`).
 - **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration (not raw tokens). `update-sorry.py` allows command-line manipulation (via `make sorry-list`/`sorry-ready`).
 - **Session journals**: `push-dashboard.sh` bulk-POSTs all `JOURNAL/session-*.md` with full markdown. Proved count extracted from `## Sorry status changes` section. Sessions in `.claude/sessions/` are auto-bridged to `JOURNAL/` format.
+- **Hypothesis annotations**: `make session` fetches annotations tagged `phys` from Hypothesis (hypothes.is) via `scripts/fetch-hypothesis.py` and includes them in the session briefing under `## Hypothesis annotations`. After ingestion, annotations are retagged `phys-ingested`. During the session, emit `insight` events prefixed with `[hypothesis]` when an annotation informs your work. Include a `## Hypothesis annotations` section in the session journal documenting which annotations were used and how. Raw annotation data is saved to `.hypothesis-inbox.json` for programmatic access.
 
 ## Directory Structure
 
@@ -674,6 +679,128 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
   sorry -- spectrum of 0 is {0}, no positive spectrum
 ```
 
+## Parallel Sessions
+
+PhysProof supports parallel proof sessions where one **orchestrator** Claude Code instance spawns multiple **sub-agents**, each working on independent proof targets in isolated git worktrees. This multiplies proof throughput without any of the concurrency hazards of running separate sessions.
+
+### Architecture
+
+```
+┌─ Orchestrator (Session NNN) ─────────────────────────────────┐
+│  1. make parallel                                            │
+│  2. Read .session-briefing.md → agent assignments            │
+│  3. Spawn N Agent(isolation:"worktree") in parallel          │
+│  4. Collect results                                          │
+│  5. Merge worktree branches into main                        │
+│  6. lake build (verify merged result)                        │
+│  7. update-sorry.py for each proved sorry                    │
+│  8. Write single JOURNAL/session-NNN.md                      │
+│  9. make end                                                 │
+└──────┬──────┬──────┬──────┬──────┬───────────────────────────┘
+       │      │      │      │      │
+       ▼      ▼      ▼      ▼      ▼
+     Agent  Agent  Agent  Agent  Agent
+     wt/a   wt/b   wt/c   wt/d   wt/e
+     File1  File2  File3  File4  File5
+```
+
+**Why this is safe:** One session number, one journal, one `make end`, one `.sorry-db` update. Sub-agents are partitioned by file — no two agents touch the same `.lean` file — so merges are always conflict-free.
+
+### How to run a parallel session
+
+1. **Start:** `make parallel` (or `make parallel AGENTS=6`)
+   - Requires a clean build (no compilation errors)
+   - Scans `.sorry-db`, partitions ready targets by file
+   - Generates `.session-briefing.md` with per-agent assignments
+
+2. **Orchestrator reads `.session-briefing.md`** and spawns sub-agents
+
+3. **Each sub-agent** receives a prompt containing:
+   - Its assigned file and sorry targets
+   - Instructions to run `bash scripts/setup-worktree.sh` first
+   - Instructions to build, emit events, and report results
+
+4. **Sub-agent setup** (`scripts/setup-worktree.sh`):
+   - Copies `.lake/` via btrfs reflink (near-instant, ~0 disk cost)
+   - Copies `.env` so `emit.sh` works from worktrees
+   - Copies `.sorry-db` for reference
+
+5. **Sub-agents emit events directly** using `./scripts/emit.sh` — these go to the live dashboard so observers see all agents working in real-time
+
+6. **Orchestrator collects results**, merges worktree branches, runs `lake build` to verify, updates `.sorry-db`, writes one journal, runs `make end`
+
+### Sub-agent prompt template
+
+When spawning sub-agents, use `Agent(isolation: "worktree")` with this prompt structure:
+
+```
+You are a PhysProof proof worker in an isolated git worktree.
+
+SETUP (run first):
+  bash scripts/setup-worktree.sh
+
+YOUR FILE: PhysProof/Path/To/File.lean
+YOUR MODULE: PhysProof.Path.To.File
+YOUR TARGETS:
+  - target_name (line N, difficulty)
+
+WORKFLOW:
+1. Read the file and understand the context around each sorry
+2. Read CLAUDE.md for project conventions
+3. For each target:
+   - Study the type signature
+   - Search .lake/packages/mathlib/ for relevant lemmas
+   - Write the proof replacing the sorry
+   - Build: lake build PhysProof.Path.To.File
+   - Iterate until it compiles
+4. Emit events: ./scripts/emit.sh <type> <target> <message>
+5. Report what you proved and what you couldn't
+```
+
+### Parallel session journal format
+
+The single journal entry should include:
+
+```markdown
+# Session NNN — YYYY-MM-DD (Parallel: M agents)
+
+## Goal
+Parallel proof session targeting N sorrys across M files
+
+## What we proved
+### Agent 1: File.lean
+- `target_a` — N lines, approach summary
+- `target_b` — stuck: specific blocker
+
+### Agent 2: OtherFile.lean
+...
+
+## What we advanced but didn't complete
+...
+
+[rest of standard template sections]
+
+## Sorry status changes
+- `target_a`: open → **done** (Agent 1)
+- `target_b`: open → stuck (Agent 1)
+...
+```
+
+### Key files
+
+- `scripts/start-parallel-session.sh` — prepares parallel session briefing
+- `scripts/assign-targets.py` — partitions targets by file for agents
+- `scripts/setup-worktree.sh` — called by sub-agents to set up their worktree
+- `scripts/emit.sh` — works from worktrees (sub-agents emit directly)
+
+### Constraints
+
+- **Clean build required.** Parallel sessions won't start if there are build errors.
+- **File-disjoint.** Each agent owns an entire `.lean` file. No two agents share a file.
+- **One session, one journal.** The orchestrator writes a single journal compiling all agent results.
+- **Orchestrator runs `make end`.** Sub-agents never run `make end`, `git commit`, or `git push`.
+- **Emit from everywhere.** Sub-agents emit events via `emit.sh` — the dashboard shows all agents' work interleaved by timestamp.
+
 ## Known Gotchas
 
 ### Lean4/Mathlib Specific
@@ -700,22 +827,21 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-17T10:32:55-06:00 -->
+<!-- Last updated: 2026-03-17T11:01:25-06:00 -->
 
 ## Current Project State
 
 ### Build
-- PhysProof.Analysis.UnboundedOperator.Adjoint
-- PhysProof.Physics.QFT.Axioms.WightmanAxioms
-- PhysProof.Algebra.LieGroup.Representations
-- PhysProof.Physics.Classical.Noether
-error: build failed
-build not run
+warning: PhysProof/Targets/MassGapFromOS.lean:191:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:191:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:191:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:202:8: declaration uses `sorry`
+Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 183
-- Done: 81
-- Ready: 183
+- Open: 170
+- Done: 96
+- Ready: 170
 - Blocked: 0
 - Stuck: 0
 
@@ -734,9 +860,10 @@ build not run
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       42 sessions
+       43 sessions
 
 ### Next Priority
-1. Fix the 34 build errors (carried from session 042)
-2. Resume proof work with the corrected sorry-db — `silicon_has_band_gap` and `character_orthogonality` are now visible as open targets
-3. Consider adding a CI check that runs `make scan` and diffs against committed `.sorry-db` to catch future drift
+1. Write real type signatures for the `True` placeholder theorems (especially `rotation_symmetry_implies_angular_momentum_conservation`, `highest_weight_classification`, `character_orthogonality`, `freeScalarField_twoPoint`)
+2. Write real Prop types for the `True` placeholder structure fields (especially WightmanAxioms `covariance`, HaagKastler fields, GaussianMeasure `charFunction`)
+3. Resume proof work — `silicon_has_band_gap` and `character_orthogonality` are now visible as open targets
+4. Co

@@ -76,8 +76,8 @@ def SpatialLatticeHilbert (d L : ℕ) (G : Type*) [Group G]
 
     where T_potential = exp(-β Σ_spatial_plaq (1 - Re Tr U_p)/N)
     and T_kinetic involves the Laplacian on G. -/
-def transferMatrix (d L : ℕ) (β : ℝ) :
-    sorry := by  -- SpatialLatticeHilbert d L G →L[ℂ] SpatialLatticeHilbert d L G
+noncomputable def transferMatrix (d L : ℕ) (β : ℝ) :
+    SpatialLatticeHilbert d L G → SpatialLatticeHilbert d L G :=
   sorry
   -- SORRY STATUS: Transfer matrix construction
   -- DIFFICULTY: hard

@@ -153,7 +153,7 @@ theorem CurvatureForm.is_horizontal
     (PB : PrincipalBundle G P M)
     (ω : ConnectionForm G P M PB) (_p : P)
     (_u _v : TangentData P)
-    (_hv : sorry) : -- v is vertical, i.e., dpi_p(v) = 0
+    (_hv : True) : -- TODO: v is vertical, i.e., dpi_p(v) = 0
     True := by
   trivial
   -- SORRY STATUS: Standard property of the curvature

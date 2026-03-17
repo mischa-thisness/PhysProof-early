@@ -320,3 +320,8 @@
 [20:45:54] session_end | 042 | session 042: fix build breakage from generate-blueprints.py — reverted 6 script-damaged files
 [10:16:33] session_start | 043 | Starting session 043
 [10:28:04] insight | sorry-scan | Fixed 6 bugs in sorry-scan.sh: (1) added opaque/abbrev to DECL_RE, (2) char-level comment tracker replaces broken substring counter, (3) anonymous instance detection, (4) Unicode name support, (5) false-done status inheritance blocked, (6) phantom entry purge. DB went from 166/107 open/done to 183/81 — 22 phantom entries removed, 5 false-dones corrected, sorrys in 8 files now properly attributed.
+[10:33:01] session_end | 043 | session 043: fix sorry-scan.sh — 6 bugs fixed (comment tracker, opaque/abbrev, Unicode, anon instances, false-done guard, phantom purge)
+[10:33:52] session_end | 043 | session 043: fix sorry-scan.sh — 6 bugs fixed (comment tracker, opaque/abbrev, Unicode, anon instances, false-done guard, phantom purge)
+[10:36:51] session_start | 044 | Starting session 044
+[10:57:34] build | project-wide | Build green after fixing sorry-as-type, axiom→theorem, and opaque→def conversions
+[11:01:29] session_end | 044 | session 044: project-wide audit — removed all opaque declarations, eliminated sorry-as-type patterns, converted 5 axioms to sorry-bodied theorems, fixed 34 build errors to 0

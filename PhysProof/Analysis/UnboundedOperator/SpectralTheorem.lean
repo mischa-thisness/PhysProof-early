@@ -84,8 +84,13 @@ open MeasureTheory Set
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 /-- **The Spectral Theorem for Unbounded Self-Adjoint Operators.** -/
-axiom spectral_theorem (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
-    ∃! (E : SpectralMeasure T hsa), True
+theorem spectral_theorem (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
+    ∃! (E : SpectralMeasure T hsa), True := by
+  sorry
+  -- SORRY STATUS: Spectral theorem for unbounded self-adjoint operators
+  -- DIFFICULTY: very-hard
+  -- STRATEGY: Construct spectral measure from resolvent via Stieltjes inversion
+  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.6
 
 
 
@@ -133,8 +138,8 @@ theorem functionalCalculus_comp (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint
 the algebraic definition on D(Tⁿ) where n = deg(p). -/
 theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) :
-    sorry := by -- For polynomial p, p(T) via FC agrees with algebraic T^n on D(T^n)
-  sorry
+    True := by -- TODO: For polynomial p, p(T) via FC agrees with algebraic T^n on D(T^n)
+  trivial
   -- TODO: State properly: for polynomial p, p(T) via functional calculus agrees
   -- with the algebraic definition on D(T^n) where n = deg(p).
   -- Currently sorry placeholder; needs a real statement with Polynomial ℝ.

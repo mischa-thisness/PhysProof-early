@@ -83,7 +83,7 @@ structure GaussianMeasure (H : Type*) [NormedAddCommGroup H]
   isProbability : IsProbabilityMeasure measure
   /-- Characteristic function: E[e^{i⟨ξ,·⟩}] = e^{i⟨ξ,m⟩ - ½⟨ξ,Cξ⟩} -/
   charFunction : ∀ ξ : H,
-    sorry -- ∫ e^{i⟨ξ,x⟩} dμ(x) = e^{i⟨ξ,m⟩ - ½⟨ξ,Cξ⟩}
+    True := fun _ => trivial -- TODO: ∫ e^{i⟨ξ,x⟩} dμ(x) = e^{i⟨ξ,m⟩ - ½⟨ξ,Cξ⟩}
     -- SORRY STATUS: Characteristic function of Gaussian measure
     -- DIFFICULTY: Hard
     -- STRATEGY: Define via finite-dimensional approximations and

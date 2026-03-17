@@ -73,9 +73,9 @@ namespace PhysProof
 
     F_+(h) = C + h + h^{tensor_s 2} + h^{tensor_s 3} + ...
 
-    Placeholder opaque type. The correct construction would be the
+    The correct construction would be the
     Hilbert-space direct sum of symmetric tensor powers. -/
-opaque BoseFockSpace (h : Type*) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+@[irreducible] def BoseFockSpace (h : Type*) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [CompleteSpace h] : Type := sorry
   -- SORRY STATUS: Bosonic Fock space as Hilbert direct sum of symmetric tensor powers
   -- DIFFICULTY: unknown
@@ -174,8 +174,9 @@ end BoseFockSpace
 
     F_-(h) = C + h + h^{tensor_a 2} + ... + h^{tensor_a n} + ...
 
-    Placeholder opaque type. -/
-opaque FermiFockSpace (h : Type*) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    The correct construction would be the
+    Hilbert completion of exterior algebra over h. -/
+@[irreducible] def FermiFockSpace (h : Type*) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [CompleteSpace h] : Type := sorry
   -- SORRY STATUS: Fermionic Fock space as Hilbert direct sum of antisymmetric tensor powers
   -- DIFFICULTY: unknown

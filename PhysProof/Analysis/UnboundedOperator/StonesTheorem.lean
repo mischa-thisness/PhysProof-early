@@ -232,25 +232,33 @@ def generator : UnboundedOperator H where
 end StronglyContUnitaryGroup
 
 /-- **Stone's Theorem (Forward Direction).** -/
-axiom stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
+theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
     (E : SpectralMeasure A hsa) :
     ∃ (G : StronglyContUnitaryGroup H),
-      G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator
-
-
+      G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator := by
+  sorry
+  -- SORRY STATUS: Stone's theorem forward direction
+  -- DIFFICULTY: very-hard
+  -- STRATEGY: Construct U(t) = ∫ e^{-iλt} dE(λ) via spectral measure
+  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8
 
 /-- **Stone's Theorem (Reverse Direction).** -/
-axiom stones_theorem_reverse (G : StronglyContUnitaryGroup H) :
-    (StronglyContUnitaryGroup.generator G).IsSelfAdjoint
-
-
+theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) :
+    (StronglyContUnitaryGroup.generator G).IsSelfAdjoint := by
+  sorry
+  -- SORRY STATUS: Stone's theorem reverse direction
+  -- DIFFICULTY: very-hard
+  -- STRATEGY: Show generator is symmetric + surjectivity of (A ± i)
+  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8
 
 /-- **Stone's Theorem (Full Bijection).** -/
-axiom stones_theorem :
+theorem stones_theorem :
     ∃ (Φ : { A : UnboundedOperator H // A.IsSelfAdjoint } ≃
-           StronglyContUnitaryGroup H), True
-
-
-  -- ESTIMATED EFFORT: 3-6 weeks total with forward and reverse
+           StronglyContUnitaryGroup H), True := by
+  sorry
+  -- SORRY STATUS: Stone's theorem full bijection
+  -- DIFFICULTY: very-hard
+  -- STRATEGY: Combine forward and reverse directions
+  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8
 
 end PhysProof

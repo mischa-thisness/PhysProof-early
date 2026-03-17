@@ -197,7 +197,7 @@ def wilsonLoop {L : ℕ}
     Δ_lattice = -log(λ₁/λ₀) / a
     where λ₀, λ₁ are the two largest eigenvalues of the transfer matrix. -/
 def LatticeMassGap {L : ℕ}
-    (transferMatrix : sorry) -- from TransferMatrix.lean
+    (transferMatrix : True) -- TODO: replace with actual transfer matrix type from TransferMatrix.lean
     (a : ℝ) -- lattice spacing
     : ℝ := by
   sorry
