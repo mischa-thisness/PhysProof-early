@@ -218,15 +218,79 @@ noncomputable def magneticField (A : ElectromagneticPotential)
     | 1 => electromagneticTensor A x 3 1
     | _ => electromagneticTensor A x 1 2
 
-/-- In 3+1 form, the Maxwell equations become:
-    ∇·E = ρ,  ∇×B − ∂E/∂t = J,  ∇·B = 0,  ∇×E + ∂B/∂t = 0. -/
+/-- Gauss's law: ∇·E = ρ.  The divergence of the electric field equals the
+    charge density J₀.  Written in components:
+      ∑_{i : Fin 3} ∂_{i+1} E_i(x) = J₀(x).
+    This is the ν = 0 (time) component of the covariant Maxwell equation
+    ∂_μ F^{μν} = J^ν after 3+1 decomposition. -/
+noncomputable def gaussLaw (A : ElectromagneticPotential) (J : FourCurrent)
+    (x : Fin 4 → ℝ) : Prop :=
+  ∑ i : Fin 3, fderiv ℝ (fun y => electricField A y i) x
+    (Pi.single (Fin.succ i) 1) = J x 0
+
+/-- Ampère-Maxwell law: ∑_μ ∂_μ F_{μ,k+1} = J_{k+1} for each spatial
+    component k : Fin 3.  This encodes the three components of
+    ∇×B − ∂E/∂t = J (the spatial part of the covariant Maxwell equation).
+
+    The μ = 0 term gives −∂_t E_k (since F_{0,k+1} = −E_k),
+    and the spatial sum gives (∇×B)_k. -/
+noncomputable def ampereLaw (A : ElectromagneticPotential) (J : FourCurrent)
+    (x : Fin 4 → ℝ) (k : Fin 3) : Prop :=
+  ∑ μ : Fin 4, fderiv ℝ (fun y => electromagneticTensor A y μ (Fin.succ k)) x
+    (Pi.single μ 1) = J x (Fin.succ k)
+
+/-- **3+1 decomposition of Maxwell's equations.**
+
+    The covariant Maxwell equation ∂_μ F_{μν} = J_ν (summed over μ) is
+    equivalent to the conjunction of:
+    1. **Gauss's law** (ν = 0): ∇·E = ρ, i.e.,
+       ∑_{i : Fin 3} ∂_{i+1} E_i = J₀.
+    2. **Ampère-Maxwell law** (ν = k+1 for each k : Fin 3): the spatial
+       components ∑_μ ∂_μ F_{μ, k+1} = J_{k+1}, encoding ∇×B − ∂E/∂t = J.
+
+    This is the standard 3+1 split where the single Lorentz-covariant equation
+    splits into one scalar equation (Gauss) and one 3-vector equation (Ampère-Maxwell).
+    The homogeneous Maxwell equations (∇·B = 0 and ∇×E + ∂B/∂t = 0) follow
+    automatically from F = dA and are proved separately in `maxwellBianchi`.
+
+    Reference: Jackson, *Classical Electrodynamics*, Ch. 6;
+    Baez & Muniain, *Gauge Fields, Knots and Gravity*, Ch. I.5. -/
 theorem maxwell_3plus1 (A : ElectromagneticPotential) (J : FourCurrent) :
-    isMaxwellSolution A J ↔ True := by
-  sorry
-  -- SORRY STATUS: Placeholder -- real statement needs 3-vector notation
-  -- DIFFICULTY: Unknown (formulation challenge)
-  -- STRATEGY: Decompose F_{mu nu} into E and B fields, rewrite divergence equations
-  -- REFERENCE: [Jackson, *Classical Electrodynamics*](https://en.wikipedia.org/wiki/Classical_Electrodynamics_(book)), Ch. 6
+    isMaxwellSolution A J ↔
+      (∀ x, gaussLaw A J x) ∧ (∀ x, ∀ k : Fin 3, ampereLaw A J x k) := by
+  -- The key observation: F_{0,0} = 0 (antisymmetry), so the μ=0 term
+  -- in the Fin 4 sum vanishes when ν = 0, recovering Gauss's law.
+  -- For ν = k+1, the full sum is exactly the Ampère-Maxwell law.
+  -- Key fact: F_{0,0}(y) = 0 for all y (antisymmetry of electromagnetic tensor)
+  have hF00 : (fun y => electromagneticTensor A y 0 0) = 0 := by
+    ext y; simp [electromagneticTensor, sub_self]
+  -- Consequence: ∂_0 F_{0,0} = 0 (derivative of zero function)
+  have hderiv_F00 : ∀ x v,
+      fderiv ℝ (fun y => electromagneticTensor A y 0 0) x v = 0 := by
+    intro x v; rw [hF00]; simp
+  constructor
+  · -- Forward: isMaxwellSolution → Gauss ∧ Ampère
+    intro hMax
+    exact ⟨fun x => by
+      -- Gauss's law: the ν = 0 component of isMaxwellSolution
+      unfold gaussLaw electricField
+      have h0 := hMax x 0
+      -- Split the Fin 4 sum: μ=0 term + sum over Fin 3
+      rw [Fin.sum_univ_succ] at h0
+      -- The μ=0 term involves F_{0,0} whose derivative is 0
+      rwa [hderiv_F00, zero_add] at h0,
+    fun x k => hMax x (Fin.succ k)⟩
+  · -- Backward: Gauss ∧ Ampère → isMaxwellSolution
+    intro ⟨hGauss, hAmpere⟩ x ν
+    -- Decompose ν : Fin 4 into 0 or succ k
+    refine Fin.cases ?_ (fun k => ?_) ν
+    · -- ν = 0: reconstruct from Gauss's law
+      have hG := hGauss x
+      unfold gaussLaw electricField at hG
+      rw [Fin.sum_univ_succ, hderiv_F00, zero_add]
+      exact hG
+    · -- ν = Fin.succ k: directly from Ampère-Maxwell
+      exact hAmpere x k
 
 /-- Gauge invariance of Maxwell theory: A_μ → A_μ + ∂_μ χ leaves F_μν unchanged. -/
 theorem maxwell_gauge_invariance (A : ElectromagneticPotential)

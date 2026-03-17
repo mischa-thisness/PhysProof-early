@@ -7,11 +7,12 @@
 #   make scan          Update the sorry database
 #   make targets       Show highest-impact proof targets
 #   make stats         Full project statistics
+#   make parallel      Prepare parallel session (orchestrator + sub-agents)
 #   make end           Wrap up session (scan + commit + summary)
 #   make sorry-list    List all sorry's with status
 #   make sorry-ready   List ready-to-attempt sorry's
 
-.PHONY: help session build check scan targets stats end sorry-list sorry-ready deploy sync-srht blueprints clean
+.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready deploy sync-srht blueprints clean
 
 help:
 	@echo "PhysProof Commands"
@@ -22,6 +23,7 @@ help:
 	@echo "  make scan          Update .sorry-db"
 	@echo "  make targets       Show top proof targets"
 	@echo "  make stats         Project statistics"
+	@echo "  make parallel      Prepare parallel session (multiple sub-agents)"
 	@echo "  make end           Wrap up session"
 	@echo "  make sorry-list    List all sorry entries"
 	@echo "  make sorry-ready   List ready sorry entries"
@@ -31,6 +33,9 @@ help:
 
 session:
 	@bash scripts/start-session.sh
+
+parallel:
+	@bash scripts/start-parallel-session.sh $(or $(AGENTS),12)
 
 build:
 	@bash scripts/lean-oracle.sh

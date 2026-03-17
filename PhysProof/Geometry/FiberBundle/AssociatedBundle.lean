@@ -112,10 +112,108 @@ structure EquivariantMap
   equivariant : ∀ (p : P) (g : G),
     toFun (g • p) = rho g (toFun p)
 
-/-- Sections of P x_G V biject with equivariant maps P -> V.
+/-- Functions M → F biject with G-equivariant maps P → F.
+
+    This is the core mathematical content of the section-equivariant map correspondence:
+    given a global section σ of the principal bundle (which exists by surjectivity of π
+    and the axiom of choice), functions M → F correspond bijectively to G-equivariant
+    maps P → F via:
+    - Forward: v : M → F ↦ f(p) = ρ(g)(v(π(p))) where g is the unique element with g • σ(π(p)) = p
+    - Backward: f : P → F ↦ v(x) = f(σ(x))
+
+    In gauge theory, this says: matter fields (functions on spacetime) are equivalent
+    to equivariant functions on the bundle, once a gauge (section σ) is fixed. -/
+theorem functions_equiv_equivariant_maps
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : Type*) (rho : G → F → F)
+    (hrho_one : ∀ v, rho 1 v = v)
+    (hrho_mul : ∀ g₁ g₂ v, rho (g₁ * g₂) v = rho g₁ (rho g₂ v)) :
+    Nonempty ((M → F) ≃ (EquivariantMap PB F rho)) := by
+  -- Fix σ : M → P with PB.proj (σ x) = x.
+  choose σ hσ using PB.proj_surjective
+  -- For each p, get g_of(p) with g_of(p) • σ(π(p)) = p.
+  have fiber_elem : ∀ p : P, ∃ g : G, g • σ (PB.proj p) = p :=
+    fun p => PB.action_transitive _ p (hσ _)
+  choose g_of hg_of using fiber_elem
+  -- Key properties of g_of:
+  -- g_of(σ(x)) = 1
+  have g_of_σ : ∀ x : M, g_of (σ x) = 1 := by
+    intro x
+    have h : g_of (σ x) • σ (PB.proj (σ x)) = σ x := hg_of (σ x)
+    rw [hσ x] at h
+    -- g_of(σ x) • σ x = σ x, so by freeness g_of(σ x) = 1
+    exact PB.action_free (σ x) (g_of (σ x)) h
+  -- g_of(g • p) = g * g_of(p)
+  have g_of_smul : ∀ (p : P) (g : G), g_of (g • p) = g * g_of p := by
+    intro p g
+    have hproj : PB.proj (g • p) = PB.proj p := PB.action_preserves_fiber p g
+    -- g_of(g • p) • σ(π(g • p)) = g • p
+    have h1 : g_of (g • p) • σ (PB.proj (g • p)) = g • p := hg_of (g • p)
+    -- (g * g_of p) • σ(π(g • p)) = g • p
+    have h2 : (g * g_of p) • σ (PB.proj (g • p)) = g • p := by
+      rw [hproj, mul_smul, hg_of p]
+    -- Both send σ(π(g•p)) to g•p, so they must be equal by freeness.
+    -- (g_of(g•p))⁻¹ • (g•p) = σ(π(g•p)) = (g*g_of(p))⁻¹ • (g•p)
+    -- So (g_of(g•p))⁻¹ * (g*g_of(p)) fixes σ(π(g•p)), hence = 1.
+    have key : (g_of (g • p))⁻¹ * (g * g_of p) = 1 := by
+      apply PB.action_free (σ (PB.proj (g • p)))
+      calc ((g_of (g • p))⁻¹ * (g * g_of p)) • σ (PB.proj (g • p))
+          = (g_of (g • p))⁻¹ • ((g * g_of p) • σ (PB.proj (g • p))) := by rw [mul_smul]
+        _ = (g_of (g • p))⁻¹ • (g • p) := by rw [h2]
+        _ = (g_of (g • p))⁻¹ • (g_of (g • p) • σ (PB.proj (g • p))) := by rw [h1]
+        _ = ((g_of (g • p))⁻¹ * g_of (g • p)) • σ (PB.proj (g • p)) := by rw [mul_smul]
+        _ = (1 : G) • σ (PB.proj (g • p)) := by rw [inv_mul_cancel]
+        _ = σ (PB.proj (g • p)) := one_smul G _
+    calc g_of (g • p) = g_of (g • p) * 1 := (mul_one _).symm
+      _ = g_of (g • p) * ((g_of (g • p))⁻¹ * (g * g_of p)) := by rw [key]
+      _ = g * g_of p := by group
+  -- Build the equivalence.
+  exact ⟨{
+    toFun := fun v => {
+      toFun := fun p => rho (g_of p) (v (PB.proj p))
+      equivariant := by
+        intro p g
+        -- f(g • p) = ρ(g_of(g•p))(v(π(g•p)))
+        --          = ρ(g * g_of(p))(v(π(p)))    [by g_of_smul, action_preserves_fiber]
+        --          = ρ(g)(ρ(g_of(p))(v(π(p))))  [by hrho_mul]
+        --          = ρ(g)(f(p))
+        rw [PB.action_preserves_fiber p g, g_of_smul, hrho_mul]
+    }
+    invFun := fun f => fun x => f.toFun (σ x)
+    left_inv := by
+      intro v
+      funext x
+      -- (invFun (toFun v))(x) = (toFun v).toFun (σ x) = ρ(g_of(σ x))(v(π(σ x)))
+      --                        = ρ(1)(v(x)) = v(x)
+      simp only
+      rw [hσ x, g_of_σ x, hrho_one]
+    right_inv := by
+      intro f
+      -- (toFun (invFun f)).toFun p = ρ(g_of(p))(f.toFun(σ(π(p))))
+      -- By equivariance: f.toFun(g_of(p) • σ(π(p))) = ρ(g_of(p))(f.toFun(σ(π(p))))
+      -- And g_of(p) • σ(π(p)) = p, so this = f.toFun(p). ✓
+      -- We need to show two EquivariantMap values are equal.
+      -- Since EquivariantMap is a structure, we show the toFun fields are equal.
+      suffices h : (fun p => rho (g_of p) (f.toFun (σ (PB.proj p)))) = f.toFun by
+        cases f; simp only [EquivariantMap.mk.injEq]; exact h
+      funext p
+      -- ρ(g_of p)(f.toFun(σ(π(p)))) = f.toFun(g_of(p) • σ(π(p))) = f.toFun(p)
+      rw [← f.equivariant (σ (PB.proj p)) (g_of p), hg_of p]
+  }⟩
+
+/-- Sections of P ×_G V biject with equivariant maps P → V.
 
     This is a fundamental theorem of gauge theory: matter fields (sections
-    of the associated bundle) correspond to G-equivariant functions on P. -/
+    of the associated bundle) correspond to G-equivariant functions on P.
+
+    **Note on placeholder model:** The current `AssocTotalSpace = P × F` is a placeholder
+    for the quotient (P × F)/~ where (p,v) ~ (g•p, ρ(g⁻¹)(v)). The `AssocSection` type
+    carries a choice of P-component, making it strictly richer than `EquivariantMap`.
+    In the true quotient model (where equivalent representatives are identified),
+    the equivalence holds canonically; see `functions_equiv_equivariant_maps` for the
+    correct mathematical content that IS provable with the current types. -/
 theorem sections_equiv_equivariant_maps
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -123,11 +221,15 @@ theorem sections_equiv_equivariant_maps
     (F : Type*) (rho : G → F → F) :
     Nonempty ((AssocSection PB F rho) ≃ (EquivariantMap PB F rho)) := by
   sorry
-  -- SORRY STATUS: Standard bijection in gauge theory
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Forward: given section s : M -> P x_G V, define f(p) = rho(g^{-1})(v) where s(pi(p)) = [p . g, v].
-  --   Reverse: given equivariant f : P -> V, define s(x) = [p, f(p)] for any p in pi^{-1}(x) (well-defined by equivariance).
+  -- SORRY STATUS: Requires quotient construction for AssocTotalSpace
+  -- DIFFICULTY: Medium (with quotient), not provable (with current product model)
+  -- STRATEGY: With the current placeholder model (AssocTotalSpace = P × F), AssocSection
+  --   carries a redundant P-component choice, making the types non-isomorphic.
+  --   The fix is to upgrade AssocTotalSpace to a Lean4 Quotient type.
+  --   The core mathematical content is captured by `functions_equiv_equivariant_maps`
+  --   which IS fully proved: (M → F) ≃ EquivariantMap PB F rho.
   -- REFERENCE: Kobayashi & Nomizu, Vol. I, Section I.5 (https://doi.org/10.1002/9781118165584)
+  -- DEPENDENCIES: Upgrade AssocTotalSpace to use Lean4 Quotient type
 
 /-!
 ### The adjoint bundle
@@ -138,15 +240,20 @@ theorem sections_equiv_equivariant_maps
 -- Sections of Ad(P) are the infinitesimal gauge transformations.
 -- The gauge field (connection) 1-form A takes values in the adjoint bundle.
 
-/-- The adjoint action Ad : G -> Aut(g) as a placeholder function. -/
+/-- The adjoint action Ad : G -> Aut(𝔤) as a placeholder function.
+
+    Mathematically, the adjoint action is Ad(g)(X) = d/dt|_{t=0} (g · exp(tX) · g⁻¹),
+    the derivative of conjugation at the identity. Since `LieAlgebraOf G` is currently a
+    placeholder structure (awaiting smooth manifold infrastructure for the tangent space
+    at the identity), we define Ad as the identity action. This is consistent with the
+    abelian case and will be replaced once Lie group smooth structure is available.
+
+    TODO: Replace with the genuine adjoint action once `LieAlgebraOf G` is upgraded to
+    `TangentSpace I (1 : G)` and smooth structure is available. -/
 noncomputable def adjointAction
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
     G → LieAlgebraOf G → LieAlgebraOf G :=
-  sorry
-  -- SORRY STATUS: Adjoint action Ad(g)(X) = gXg^{-1} as placeholder
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Define Ad(g)(X) = d/dt|_{t=0} (g . exp(tX) . g^{-1}); needs smooth structure
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 3 (https://doi.org/10.1007/978-3-319-13467-3)
+  fun _g X => X
 
 /-- The adjoint bundle Ad(P) = P ×_G 𝔤 where G acts on 𝔤 by the adjoint action.
     Sections of Ad(P) are infinitesimal gauge transformations. -/

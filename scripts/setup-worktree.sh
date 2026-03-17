@@ -1,0 +1,54 @@
+#!/bin/bash
+# setup-worktree.sh — Prepare a worktree for parallel proof work
+#
+# Called by sub-agents at the start of their work.
+# Sets up the .lake build cache so `lake build` works without
+# re-downloading or re-compiling Mathlib.
+#
+# Usage (from worktree root):
+#   bash scripts/setup-worktree.sh
+
+set -euo pipefail
+
+# Find the main repo root via git's common dir (shared .git for all worktrees)
+GIT_COMMON=$(git rev-parse --git-common-dir 2>/dev/null || echo "")
+if [ -z "$GIT_COMMON" ] || [ "$GIT_COMMON" = ".git" ]; then
+    # .git is a regular directory — we're in the main repo, not a worktree
+    echo "Not in a worktree (or already in main). Skipping setup."
+    exit 0
+fi
+
+# GIT_COMMON points to main-repo/.git — derive the main repo root
+MAIN_ROOT=$(cd "$GIT_COMMON" && cd .. && pwd)
+
+echo "Setting up worktree for parallel proof work..."
+echo "  Main repo: $MAIN_ROOT"
+echo "  Worktree:  $(pwd)"
+
+# Copy .lake using btrfs reflink (near-instant, copy-on-write)
+if [ -d "$MAIN_ROOT/.lake" ] && [ ! -d .lake ]; then
+    echo "  Copying .lake via reflink (btrfs CoW)..."
+    cp -a --reflink=auto "$MAIN_ROOT/.lake" .lake
+    echo "  ✅ .lake ready ($(du -sh .lake 2>/dev/null | cut -f1))"
+else
+    if [ -d .lake ]; then
+        echo "  .lake already exists"
+    else
+        echo "  ⚠ No .lake in main repo — run 'lake exe cache get' in main first"
+    fi
+fi
+
+# Copy .env for emit.sh (dashboard credentials)
+if [ -f "$MAIN_ROOT/.env" ] && [ ! -f .env ]; then
+    cp "$MAIN_ROOT/.env" .env
+    echo "  ✅ .env copied (emit.sh will work)"
+fi
+
+# Copy .sorry-db for reference
+if [ -f "$MAIN_ROOT/.sorry-db" ] && [ ! -f .sorry-db ]; then
+    cp "$MAIN_ROOT/.sorry-db" .sorry-db
+    echo "  ✅ .sorry-db copied"
+fi
+
+echo ""
+echo "Worktree ready. Run 'lake build PhysProof.Module.Name' to verify."

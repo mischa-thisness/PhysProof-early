@@ -728,6 +728,7 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .ev-proved { background: #1D9E7508; border-left: 2px solid var(--green); }
 .ev-milestone { background: #D85A3008; border-left: 2px solid var(--coral); }
 .ev-error .event-message { color: #b91c1c; }
+.hypothesis-badge { display: inline-block; background: #f59e0b22; color: #f59e0b; border: 1px solid #f59e0b44; border-radius: 3px; padding: 0 5px; font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-right: 4px; vertical-align: middle; }
 
 .sorry-item { padding: 8px 14px; border-bottom: 1px solid #ffffff04; display: grid; grid-template-columns: 8px 1fr auto; gap: 8px; align-items: center; font-size: 10px; }
 .sorry-meta { color: var(--text3); font-size: 9px; }
@@ -2777,22 +2778,23 @@ function renderLiveView() {
     + '<div style="font-size:9px;color:var(--text3)">' + evts.length + ' events</div>'
     + '</div>'
     + '<div id="event-filters" style="padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border)">'
-    + ['all','proved','insight','strategy','attempt','error','code','build','session','milestone'].map(function(f) {
-        var fc = TYPE_COLORS[f] || 'var(--text3)';
+    + ['all','proved','insight','hypothesis','strategy','attempt','error','code','build','session','milestone'].map(function(f) {
+        var fc = f === 'hypothesis' ? '#f59e0b' : (TYPE_COLORS[f] || 'var(--text3)');
         return '<button class="nav-link event-filter-btn' + (f === 'all' ? ' active' : '') + '" data-filter="' + f + '" style="font-size:8px;padding:2px 8px' + (f !== 'all' ? ';border-color:' + fc + '44' : '') + '">' + f + '</button>';
       }).join('')
     + '</div>'
     + '<div id="event-list">'
     + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
     + evts.slice(0, 100).map(function(e) {
-        return '<div class="event ev-' + esc(e.type) + '">'
+        var isHyp = e.message && e.message.indexOf('[hypothesis]') === 0;
+        return '<div class="event ev-' + esc(e.type) + (isHyp ? ' ev-hypothesis' : '') + '">'
           + '<div class="event-top">'
           + '<div class="event-icon">' + (ICONS[e.type] || '\\u00b7') + '</div>'
           + '<div class="event-type" style="color:' + (TYPE_COLORS[e.type] || 'var(--text3)') + '">' + esc(TYPE_LABELS[e.type] || e.type) + '</div>'
           + (e.target ? '<div class="event-target">' + esc(e.target) + '</div>' : '')
           + '<div class="event-time">' + relTime(e.timestamp) + '</div>'
           + '</div>'
-          + (e.message && e.type !== 'code' ? '<div class="event-message">' + esc(e.message) + '</div>' : '')
+          + (e.message && e.type !== 'code' ? '<div class="event-message">' + (e.message && e.message.indexOf('[hypothesis]') === 0 ? '<span class="hypothesis-badge">hypothesis</span> ' + esc(e.message.slice(13)) : esc(e.message)) + '</div>' : '')
           + (e.type === 'code' && e.message ? '<div class="event-code">' + esc(e.message) + '</div>' : '')
           + (e.branch ? '<div class="event-branch">&#9095; ' + esc(e.branch) + ' ' + esc(e.git_hash || '') + '</div>' : '')
           + '</div>';
@@ -2821,6 +2823,8 @@ function renderLiveView() {
         var match = false;
         if (filter === 'session') {
           match = cls.indexOf('ev-session_start') >= 0 || cls.indexOf('ev-session_end') >= 0;
+        } else if (filter === 'hypothesis') {
+          match = cls.indexOf('ev-hypothesis') >= 0;
         } else {
           match = cls.indexOf('ev-' + filter) >= 0;
         }

@@ -274,22 +274,17 @@ theorem it_from_bit (spec : FiniteSpectrum) (fuel : Nat)
     (∃ Δ : Nat, FiniteSpectrumHasGap spec Δ) ↔
     bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
       some [1] := by
-  sorry
-  -- SORRY STATUS: It from Bit meta-theorem
-  -- DIFFICULTY: Medium (given the two component theorems)
-  -- STRATEGY: Compose hasGap_iff_finiteSpectrumHasGap with
-  --   gapDetectorUnary_correct. The forward direction:
-  --   ∃ Δ, FiniteSpectrumHasGap spec Δ
-  --   → hasGap spec = true              (by hasGap_iff_finiteSpectrumHasGap.mpr)
-  --   → bfRunOnInput ... = some [1]     (by gapDetectorUnary_correct, unfolding if-then)
-  --   The reverse direction:
-  --   bfRunOnInput ... = some [1]
-  --   → hasGap spec = true              (by gapDetectorUnary_correct + output analysis)
-  --   → ∃ Δ, FiniteSpectrumHasGap spec Δ (by hasGap_iff_finiteSpectrumHasGap.mp)
-  --   Note: the fuel hypothesis hfuel is passed to gapDetectorUnary_correct.
-  --   The main subtlety is handling the conditional in the correctness theorem:
-  --   gapDetectorUnary_correct gives output = some [if hasGap spec then 1 else 0],
-  --   so we need to case-split on hasGap spec to equate with some [1].
-  -- REFERENCE: This is the compositional payoff of the entire module.
+  -- Step 1: Use the equivalence between propositional and boolean gap
+  rw [← hasGap_iff_finiteSpectrumHasGap]
+  -- Step 2: Use the BF correctness theorem to rewrite the RHS
+  rw [gapDetectorUnary_correct spec fuel hfuel]
+  -- Step 3: Case-split on hasGap spec to resolve the if-then-else
+  cases h : hasGap spec with
+  | false =>
+    -- hasGap spec = false: LHS is false, RHS is some [0] = some [1] which is false
+    simp
+  | true =>
+    -- hasGap spec = true: LHS is true, RHS is some [1] = some [1] which is true
+    simp
 
 end PhysProof

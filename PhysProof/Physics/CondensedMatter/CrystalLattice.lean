@@ -65,6 +65,7 @@ same `HasMassGap` predicate used for Yang-Mills.
 
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 set_option autoImplicit false
 
@@ -73,6 +74,7 @@ noncomputable section
 namespace PhysProof
 
 open scoped ComplexConjugate
+open Matrix
 
 /-- A Bravais lattice in d dimensions, specified by d linearly
 independent basis vectors. -/
@@ -95,23 +97,35 @@ def BravaisLattice.position {d : ℕ} (_L : BravaisLattice d)
 def ReciprocalLattice (d : ℕ) (_L : BravaisLattice d) :=
   Fin d → EuclideanSpace ℝ (Fin d)
 
-/-- Construct the reciprocal basis satisfying b_i · a_j = 2π δ_{ij}. -/
+/-- The matrix of basis vectors: A_ij = (a_i)_j, where a_i is viewed
+as a function Fin d → ℝ via the EuclideanSpace equivalence. -/
+def BravaisLattice.basisMatrix {d : ℕ}
+    (L : BravaisLattice d) : Matrix (Fin d) (Fin d) ℝ :=
+  Matrix.of fun i j => (EuclideanSpace.equiv (Fin d) ℝ (L.basis i)) j
+
+/-- Construct the reciprocal basis satisfying b_i · a_j = 2π δ_{ij}.
+
+The reciprocal basis vectors are the rows of 2π (Aᵀ)⁻¹ where A is the
+matrix of basis vectors. Equivalently, b_i = 2π (A⁻¹)ᵀ e_i, the i-th
+column of 2π (A⁻¹)ᵀ. -/
 def BravaisLattice.reciprocalBasis {d : ℕ}
     (_L : BravaisLattice d) : ReciprocalLattice d _L :=
-  sorry
-  -- SORRY STATUS: Reciprocal lattice construction
-  -- DIFFICULTY: Medium
-  -- STRATEGY: b_i = 2π (A^{-T})_i where A is the matrix of basis vectors
-  -- REFERENCE: [Ashcroft & Mermin, Solid State Physics, Ch. 5](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
+  let A := _L.basisMatrix
+  let B := (2 * Real.pi) • A⁻¹ᵀ
+  fun i => (EuclideanSpace.equiv (Fin d) ℝ).symm (fun j => B i j)
 
-/-- The first Brillouin zone: the Wigner-Seitz cell of the reciprocal lattice.
+/-- A reciprocal lattice vector: G = Σ_i n_i b_i for integer coordinates n. -/
+def BravaisLattice.reciprocalLatticeVec {d : ℕ}
+    (L : BravaisLattice d) (n : LatticeSiteVec d) : EuclideanSpace ℝ (Fin d) :=
+  Finset.univ.sum fun i : Fin d => ((n i : ℤ) : ℝ) • L.reciprocalBasis i
+
+/-- The first Brillouin zone: the [Wigner-Seitz cell](https://en.wikipedia.org/wiki/Brillouin_zone)
+of the reciprocal lattice. A point k is in the Brillouin zone if it is
+closer to the origin than to any other reciprocal lattice point G:
+  BZ = {k ∈ ℝ^d | ‖k‖ ≤ ‖k - G‖ for all nonzero reciprocal lattice vectors G}
 This is the fundamental domain in momentum space. -/
-def BrillouinZone (d : ℕ) (_L : BravaisLattice d) : Set (EuclideanSpace ℝ (Fin d)) :=
-  sorry
-  -- SORRY STATUS: Brillouin zone definition
-  -- DIFFICULTY: Medium
-  -- STRATEGY: {k ∈ ℝ^d | |k| ≤ |k - G| for all reciprocal lattice vectors G}
-  -- REFERENCE: [Ashcroft & Mermin, Solid State Physics, Ch. 5](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
+def BrillouinZone (d : ℕ) (L : BravaisLattice d) : Set (EuclideanSpace ℝ (Fin d)) :=
+  { k | ∀ (n : LatticeSiteVec d), n ≠ (fun _ => 0) → ‖k‖ ≤ ‖k - L.reciprocalLatticeVec n‖ }
 
 /-- A periodic potential: V(r + R) = V(r) for all lattice vectors R.
 This is the potential that electrons feel in a crystal. -/

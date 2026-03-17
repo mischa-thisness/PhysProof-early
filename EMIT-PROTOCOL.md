@@ -27,6 +27,9 @@ Call `./scripts/emit.sh` at these moments:
 # When you discover something (the aha moments)
 ./scripts/emit.sh insight "theorem_name" "Key insight: Γ(T*) = (JΓ(T))⊥ where J(x,y)=(-y,x). Since orthogonal complements are always closed, T* is automatically closed. This means self-adjoint → closed is a one-liner!"
 
+# When a Hypothesis annotation informs your work (prefix with [hypothesis])
+./scripts/emit.sh insight "theorem_name" "[hypothesis] Reed & Simon Vol I Thm VIII.7 — the forward direction of Stone's theorem uses spectral integrals, not the Trotter product formula. Switching approach."
+
 # When you prove something (the victory)
 ./scripts/emit.sh proved "theorem_name" "38 lines. Used Submodule.isClosed_orthogonal from Mathlib. The key was redefining graph as a Submodule, not a Set."
 # NOTE: Also remember to run `python3 scripts/update-sorry.py "theorem_name" --status done`
@@ -77,7 +80,7 @@ Live dashboard updates do **not** require running `make deploy`. The `emit.sh` s
 - **attempt**: each time you try a substantially different approach
 - **code**: 2-3 times per sorry (the key definitions/theorems)
 - **error**: every interesting type error (not typos — real mathematical mismatches)
-- **insight**: whenever you learn something transferable
+- **insight**: whenever you learn something transferable (including `[hypothesis]`-prefixed events when annotations are relevant)
 - **proved/stuck**: once per sorry (the outcome)
 - **build**: after each `lake build` or `lean-oracle.sh` run that changes status (clean→broken or broken→clean)
 

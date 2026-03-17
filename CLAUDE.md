@@ -827,7 +827,7 @@ Parallel proof session targeting N sorrys across M files
 
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-17T11:01:25-06:00 -->
+<!-- Last updated: 2026-03-17T11:55:54-06:00 -->
 
 ## Current Project State
 
@@ -839,9 +839,9 @@ warning: PhysProof/Targets/MassGapFromOS.lean:202:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 170
-- Done: 96
-- Ready: 170
+- Open: 157
+- Done: 115
+- Ready: 157
 - Blocked: 0
 - Stuck: 0
 
@@ -860,10 +860,11 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       43 sessions
+       44 sessions
 
 ### Next Priority
-1. Write real type signatures for the `True` placeholder theorems (especially `rotation_symmetry_implies_angular_momentum_conservation`, `highest_weight_classification`, `character_orthogonality`, `freeScalarField_twoPoint`)
-2. Write real Prop types for the `True` placeholder structure fields (especially WightmanAxioms `covariance`, HaagKastler fields, GaussianMeasure `charFunction`)
-3. Resume proof work — `silicon_has_band_gap` and `character_orthogonality` are now visible as open targets
-4. Co
+1. Run `sorry-scan.sh` to get accurate count after this session's changes (expecting ~152 open)
+2. Prove `gapDetectorUnary_correct` in GapCorrectness.lean — this would make `it_from_bit` fully sorry-free transitively
+3. Attack `massShellRestriction` — needs Fourier transform on Schwartz space
+4. Prove the 2 auxiliary lemmas for `legendreTransform_involutive` (`legendreTransform_bddAbove`, `exists_subgradient`)
+5. Upgrade `AssocTotalSpace` to a proper quotient type so `sections_equiv_equivariant_

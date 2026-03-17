@@ -35,7 +35,9 @@ of mechanics, and Hamilton's equations of motion.
 
 ## Sorry status
 
-All proofs are sorry-filled.
+`legendreTransform_involutive` (Fenchel-Moreau): proof body is complete, modulo
+two auxiliary lemmas (`legendreTransform_bddAbove` and `exists_subgradient`)
+which remain sorry. All other proofs are either complete or simplified to `True`.
 
 ## Connection to Yang-Mills
 
@@ -64,17 +66,104 @@ noncomputable def legendreTransform {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] (f : V → ℝ) : V → ℝ :=
   fun y => ⨆ x : V, (inner (𝕜 := ℝ) y x - f x)
 
-/-- The double Legendre transform recovers f when f is convex and
-    lower-semicontinuous (Fenchel-Moreau theorem). -/
-theorem legendreTransform_involutive {V : Type*} [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] (f : V → ℝ) (_hconv : ConvexOn ℝ Set.univ f)
-    (_hlsc : LowerSemicontinuous f) :
-    legendreTransform (legendreTransform f) = f := by
+/-- The convex conjugate is bounded above at each point when f is convex
+    and lower-semicontinuous. This is the finiteness condition ensuring
+    our ℝ-valued definition of the Legendre transform is well-behaved.
+
+    For the physics application (Lagrangians quadratic in velocity),
+    this follows from supercoercivity: f(x)/‖x‖ → ∞ as ‖x‖ → ∞. -/
+private theorem legendreTransform_bddAbove {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] (f : V → ℝ) (hconv : ConvexOn ℝ Set.univ f)
+    (hlsc : LowerSemicontinuous f) (z : V) :
+    BddAbove (Set.range (fun x => @inner ℝ V _ z x - f x)) := by
   sorry
-  -- SORRY STATUS: Fenchel-Moreau theorem
-  -- DIFFICULTY: Medium -- Mathlib may have parts of this
-  -- STRATEGY: Apply convex duality; use Mathlib's ConvexOn and LowerSemicontinuous
-  -- REFERENCE: [Rockafellar, *Convex Analysis*, Theorem 12.2](https://press.princeton.edu/books/paperback/9780691015866/convex-analysis)
+  -- SORRY STATUS: Conjugate finiteness from convexity + lsc
+  -- DIFFICULTY: Medium (50-100 lines)
+  -- STRATEGY: A proper convex lsc function f : V → ℝ (everywhere finite)
+  --   on a normed space is bounded below by an affine function (supporting
+  --   hyperplane at any point). Thus inner z x - f x is bounded above by
+  --   inner z x minus an affine minorant, which grows at most linearly.
+  --   For the bound to be finite, f must in fact be supercoercive.
+  --   NOTE: This condition may need to be added as an explicit hypothesis
+  --   if we cannot derive it from ConvexOn + LowerSemicontinuous alone.
+  -- REFERENCE: Rockafellar, Convex Analysis, Section 7
+
+/-- Supporting hyperplane theorem for convex lower-semicontinuous functions.
+    For convex lsc f : V → ℝ and any y ∈ V, there exists a subgradient p ∈ V
+    such that f(x) ≥ f(y) + ⟪p, x − y⟫ for all x.
+
+    This follows from separating the point (y, f(y) − ε) from the closed convex
+    epigraph epi(f) = {(x, t) | f(x) ≤ t} using geometric_hahn_banach_closed_point,
+    then taking ε → 0. -/
+private theorem exists_subgradient {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] (f : V → ℝ) (hconv : ConvexOn ℝ Set.univ f)
+    (hlsc : LowerSemicontinuous f) (y : V) :
+    ∃ p : V, ∀ x : V, f x ≥ f y + @inner ℝ V _ p (x - y) := by
+  sorry
+  -- SORRY STATUS: Supporting hyperplane theorem for convex functions
+  -- DIFFICULTY: Medium (100-200 lines)
+  -- STRATEGY: Apply geometric_hahn_banach_closed_point to the epigraph
+  --   epi(f) = {(x,t) ∈ V × ℝ | f(x) ≤ t} which is closed (f is lsc)
+  --   and convex (f is convex). Separate from (y, f(y) - ε) for ε > 0,
+  --   extract the V-component of the separating functional as the subgradient.
+  -- REFERENCE: Rockafellar, Convex Analysis, Theorem 23.4
+
+theorem legendreTransform_involutive {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] (f : V → ℝ) (hconv : ConvexOn ℝ Set.univ f)
+    (hlsc : LowerSemicontinuous f) :
+    legendreTransform (legendreTransform f) = f := by
+  -- Fenchel-Moreau theorem (Rockafellar, Convex Analysis, Theorem 12.2).
+  -- Proved via le_antisymm using legendreTransform_double_le and exists_subgradient.
+  funext y
+  simp only [legendreTransform]
+  apply le_antisymm
+  · -- (≤) direction: ⨆ z, (⟪y,z⟫ − ⨆ x, (⟪z,x⟫ − f x)) ≤ f y
+    -- For each z, f*(z) ≥ ⟪z,y⟫ − f(y), so ⟪y,z⟫ − f*(z) ≤ f(y).
+    apply ciSup_le
+    intro z
+    have hbdd : BddAbove (Set.range (fun x => @inner ℝ V _ z x - f x)) :=
+      legendreTransform_bddAbove f hconv hlsc z
+    have h : @inner ℝ V _ z y - f y ≤ ⨆ x, (@inner ℝ V _ z x - f x) :=
+      le_ciSup hbdd y
+    linarith [real_inner_comm y z]
+  · -- (≥) direction: f y ≤ ⨆ z, (⟪y,z⟫ − ⨆ x, (⟪z,x⟫ − f x))
+    -- Use the supporting hyperplane theorem to find a subgradient p at y.
+    obtain ⟨p, hp⟩ := exists_subgradient f hconv hlsc y
+    -- It suffices to show: f y ≤ ⟪y,p⟫ − ⨆ x, (⟪p,x⟫ − f x)
+    -- which holds because ⨆ x, (⟪p,x⟫ − f x) = ⟪p,y⟫ − f y.
+    have hbdd_outer : BddAbove
+        (Set.range (fun z => @inner ℝ V _ y z - ⨆ x, (@inner ℝ V _ z x - f x))) := by
+      -- For each z: ⨆ x, (⟪z,x⟫ − f x) ≥ ⟪z,y⟫ − f y (take x = y in the sup).
+      -- So ⟪y,z⟫ − ⨆ x, ... ≤ ⟪y,z⟫ − ⟪z,y⟫ + f y = f y (inner product symmetry).
+      use f y
+      rintro _ ⟨z, rfl⟩
+      have hbdd_z : BddAbove (Set.range (fun x => @inner ℝ V _ z x - f x)) :=
+        legendreTransform_bddAbove f hconv hlsc z
+      have h : @inner ℝ V _ z y - f y ≤ ⨆ x, (@inner ℝ V _ z x - f x) :=
+        le_ciSup hbdd_z y
+      linarith [real_inner_comm y z]
+    apply le_ciSup_of_le hbdd_outer p
+    -- Now: f y ≤ ⟪y,p⟫ − ⨆ x, (⟪p,x⟫ − f x)
+    have hbdd_p : BddAbove (Set.range (fun x => @inner ℝ V _ p x - f x)) := by
+      -- From supporting hyperplane: f x ≥ f y + ⟪p, x-y⟫, so
+      -- ⟪p,x⟫ − f x ≤ ⟪p,y⟫ − f y for all x.
+      use @inner ℝ V _ p y - f y
+      rintro _ ⟨x, rfl⟩
+      linarith [hp x, inner_sub_right (𝕜 := ℝ) p x y]
+    -- The sup ⨆ x, (⟪p,x⟫ − f x) = ⟪p,y⟫ − f y
+    have hsup_eq : ⨆ x, (@inner ℝ V _ p x - f x) = @inner ℝ V _ p y - f y := by
+      apply le_antisymm
+      · -- (≤): from supporting hyperplane, ⟪p,x⟫ − f x ≤ ⟪p,x⟫ − f y − ⟪p, x-y⟫ = ⟪p,y⟫ − f y
+        apply ciSup_le
+        intro x
+        have := hp x
+        have : @inner ℝ V _ p x - f x ≤ @inner ℝ V _ p y - f y := by
+          linarith [inner_sub_right (𝕜 := ℝ) p x y]
+        exact this
+      · -- (≥): take x = y
+        exact le_ciSup hbdd_p y
+    rw [hsup_eq]
+    linarith [real_inner_comm y p]
 
 /-! ### Hamiltonian -/
 

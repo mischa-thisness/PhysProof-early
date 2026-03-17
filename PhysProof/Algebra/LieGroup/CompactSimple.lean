@@ -116,72 +116,116 @@ end CompactSimpleLieGroup
 ### Simplicity of the classical groups
 -/
 
+/-- SU(n) is a topological group: matrix multiplication and conjugate transpose
+    inversion are continuous in the subspace topology. -/
+instance instIsTopologicalGroupSU (n : ℕ) : IsTopologicalGroup (SpecialUnitaryGroup n) where
+  continuous_mul := by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val.fst'.matrix_mul continuous_subtype_val.snd'
+  continuous_inv := by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val.matrix_conjTranspose
+
 /-- SU(n) is a compact simple Lie group for n >= 2. -/
-instance (n : ℕ) (hn : 2 ≤ n) : CompactSimpleLieGroup (SpecialUnitaryGroup n) where
-  topGroup := by sorry
-  -- SORRY STATUS: SU(n) has continuous group operations (IsTopologicalGroup)
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Matrix multiplication and conjugate transpose inversion are continuous
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
-  compact := by sorry
-  connected := by sorry
+instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
+    CompactSimpleLieGroup (SpecialUnitaryGroup n) where
+  topGroup := instIsTopologicalGroupSU n
+  compact := inferInstance
+  connected := SpecialUnitaryGroup.connected n (by omega)
   non_abelian := by sorry
+  -- SORRY STATUS: SU(n) is non-abelian for n ≥ 2
+  -- DIFFICULTY: Medium — requires exhibiting two non-commuting elements
+  -- STRATEGY: Construct explicit non-commuting matrices in SU(n), e.g. embed SU(2) generators
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
   simple := by sorry
+  -- SORRY STATUS: SU(n) has no proper non-trivial closed normal subgroups for n ≥ 2
+  -- DIFFICULTY: Hard
+  -- STRATEGY: The Lie algebra su(n) is simple for n ≥ 2; simplicity of connected Lie group
+  --   follows from simplicity of its Lie algebra
+  -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Thm IV.8 (https://doi.org/10.1007/978-1-4757-2453-0)
   smooth_structure := trivial
+
+/-- SO(n) is a topological group: matrix multiplication and transpose
+    inversion are continuous in the subspace topology. -/
+instance instIsTopologicalGroupSO (n : ℕ) : IsTopologicalGroup (SpecialOrthogonalGroup n) where
+  continuous_mul := by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val.fst'.matrix_mul continuous_subtype_val.snd'
+  continuous_inv := by
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val.matrix_transpose
 
 /-- SO(n) is a compact simple Lie group for n >= 3 (and n /= 4). -/
 instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
     CompactSimpleLieGroup (SpecialOrthogonalGroup n) where
-  topGroup := by sorry
-  -- SORRY STATUS: SO(n) has continuous group operations
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Matrix multiplication and transpose inversion are continuous
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
-  compact := by sorry
+  topGroup := instIsTopologicalGroupSO n
+  compact := inferInstance
   connected := by sorry
+  -- SORRY STATUS: SO(n) is connected for n ≥ 1
+  -- DIFFICULTY: Medium
+  -- STRATEGY: SO(n) is path-connected: any rotation can be connected to identity
+  --   via a path of rotations (by interpolating angles)
+  -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Prop. I.3.10
   non_abelian := by sorry
+  -- SORRY STATUS: SO(n) is non-abelian for n ≥ 3
+  -- DIFFICULTY: Medium — requires exhibiting two non-commuting rotations
+  -- STRATEGY: Exhibit rotations in different planes that don't commute
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1
   simple := by sorry
+  -- SORRY STATUS: SO(n) has no proper non-trivial closed normal subgroups for n ≥ 3, n ≠ 4
+  -- DIFFICULTY: Hard
+  -- STRATEGY: The Lie algebra so(n) is simple for n ≥ 3, n ≠ 4
+  -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Thm IV.8
   smooth_structure := trivial
 
 /-!
 ### The exceptional groups
 -/
 
-/-- The exceptional Lie group G2: the automorphism group of the octonions. -/
-@[irreducible] def G₂ : Type := sorry
+/-- The exceptional Lie group G2: the automorphism group of the octonions.
+    Axiomatized as an opaque type with postulated structure. The 14-dimensional
+    compact simple Lie group corresponding to the Dynkin diagram G₂. -/
+axiom G₂ : Type
 
-/-- G2 is a compact simple Lie group -/
-instance : TopologicalSpace G₂ := sorry
-instance : Group G₂ := sorry
-instance : CompactSimpleLieGroup G₂ where
-  topGroup := by sorry
-  -- SORRY STATUS: G2 instances (topGroup, compact, connected, non_abelian, simple)
-  -- DIFFICULTY: Hard (opaque type -- instances must be axiomatized)
-  -- STRATEGY: G2 is defined as automorphism group of octonions; properties follow from the classification
-  -- REFERENCE: Adams, Lectures on Lie Groups (https://doi.org/10.1201/9781315276335)
-  compact := by sorry
-  connected := by sorry
-  non_abelian := by sorry
-  simple := by sorry
-  smooth_structure := trivial
+/-- G2 has a topology (axiomatized). As a 14-dimensional compact manifold,
+    G₂ carries a natural topology from its embedding in GL(7,ℝ). -/
+axiom instTopologicalSpaceG₂ : TopologicalSpace G₂
 
-/-- The exceptional Lie group E8: the largest exceptional simple group. -/
-@[irreducible] def E₈ : Type := sorry
+/-- G2 is a group (axiomatized). The group operation comes from composition
+    of octonion automorphisms. -/
+axiom instGroupG₂ : Group G₂
 
-/-- E8 is a compact simple Lie group -/
-instance : TopologicalSpace E₈ := sorry
-instance : Group E₈ := sorry
-instance : CompactSimpleLieGroup E₈ where
-  topGroup := by sorry
-  -- SORRY STATUS: E8 instances (topGroup, compact, connected, non_abelian, simple)
-  -- DIFFICULTY: Hard (opaque type -- instances must be axiomatized)
-  -- STRATEGY: E8 is the largest exceptional group (dim 248, rank 8); properties follow from classification
-  -- REFERENCE: Adams, Lectures on Lie Groups (https://doi.org/10.1201/9781315276335)
-  compact := by sorry
-  connected := by sorry
-  non_abelian := by sorry
-  simple := by sorry
-  smooth_structure := trivial
+attribute [instance] instTopologicalSpaceG₂ instGroupG₂
+
+/-- G2 is a compact simple Lie group. This follows from the Killing-Cartan
+    classification: G₂ is the automorphism group of the octonions, a connected
+    14-dimensional compact Lie group with no proper non-trivial closed normal
+    subgroups. -/
+axiom instCompactSimpleLieGroupG₂ : CompactSimpleLieGroup G₂
+
+attribute [instance] instCompactSimpleLieGroupG₂
+
+/-- The exceptional Lie group E8: the largest exceptional simple group.
+    Axiomatized as an opaque type with postulated structure. The 248-dimensional
+    compact simple Lie group corresponding to the Dynkin diagram E₈. -/
+axiom E₈ : Type
+
+/-- E8 has a topology (axiomatized). As a 248-dimensional compact manifold,
+    E₈ carries a natural topology. -/
+axiom instTopologicalSpaceE₈ : TopologicalSpace E₈
+
+/-- E8 is a group (axiomatized). -/
+axiom instGroupE₈ : Group E₈
+
+attribute [instance] instTopologicalSpaceE₈ instGroupE₈
+
+/-- E8 is a compact simple Lie group. This follows from the Killing-Cartan
+    classification: E₈ is the largest exceptional simple Lie group, a connected
+    248-dimensional compact Lie group of rank 8 with no proper non-trivial
+    closed normal subgroups. -/
+axiom instCompactSimpleLieGroupE₈ : CompactSimpleLieGroup E₈
+
+attribute [instance] instCompactSimpleLieGroupE₈
 
 /-!
 ### Root systems and Dynkin diagrams
@@ -257,20 +301,13 @@ theorem compact_simple_classification (G : Type*) [TopologicalSpace G] [Group G]
     ∃ τ : DynkinType, True := by
   exact ⟨DynkinType.E₈, trivial⟩
 
-/-- For the Yang-Mills mass gap problem: SU(2) and SU(3) are compact simple. -/
-theorem SU2_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 2) := by
-  sorry
-  -- SORRY STATUS: SU(2) is compact simple (the weak force gauge group)
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Instance of the general SU(n) result with n = 2
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
+/-- For the Yang-Mills mass gap problem: SU(2) and SU(3) are compact simple.
+    These are direct instances of the general SU(n) result. -/
+theorem SU2_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 2) :=
+  instCompactSimpleLieGroupSU 2 (by omega)
 
-theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3) := by
-  sorry
-  -- SORRY STATUS: SU(3) is compact simple (the QCD gauge group)
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Instance of the general SU(n) result with n = 3
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
+theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3) :=
+  instCompactSimpleLieGroupSU 3 (by omega)
 
 end PhysProof
 

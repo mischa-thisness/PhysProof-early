@@ -217,11 +217,52 @@ noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*}
 
 /-! ### Wightman functions (n-point functions) -/
 
+/-- Apply a sequence of field operators φ_{αₖ}(fₖ) to a domain vector,
+    iterating from right to left: φ_{α₁}(f₁) ··· φ_{αₙ}(fₙ) ψ.
+
+    This is well-defined because the common domain is invariant under
+    field operators (W5 axiom). -/
+noncomputable def WightmanTheory.applyFieldOps {FI : Type*}
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (ops : List (FI × SchwartzSpace4)) :
+    qft.commonDomain → qft.commonDomain
+  | ψ => ops.foldr (fun ⟨α, f⟩ acc => qft.fieldMap α f acc) ψ
+
+/-- The smeared Wightman n-point function:
+    W_n(α₁,f₁; ...; αₙ,fₙ) = ⟨Ω, φ_{α₁}(f₁) ··· φ_{αₙ}(fₙ) Ω⟩.
+
+    This is the rigorous version of the Wightman function, where fields
+    are smeared against test functions f₁,...,fₙ ∈ S(ℝ⁴). The result is
+    the vacuum expectation value of the ordered product of smeared fields.
+
+    For each pair of domain vectors x, y, the map
+    (f₁,...,fₙ) ↦ ⟨x, φ(f₁)···φ(fₙ)y⟩ is a tempered distribution on
+    S(ℝ⁴)^n (Wightman axiom, continuity). -/
+noncomputable def smearedWightmanFunction {FI : Type*}
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (ops : List (FI × SchwartzSpace4)) : ℂ :=
+  let vac : qft.commonDomain := ⟨qft.vacuum, qft.vacuum_in_domain⟩
+  let result := qft.applyFieldOps ops vac
+  @inner ℂ H _ qft.vacuum (result : H)
+
 /-- The Wightman n-point function (vacuum expectation value):
     W_n(x₁, ..., xₙ) = ⟨Ω, φ_{α₁}(x₁) ··· φ_{αₙ}(xₙ) Ω⟩.
 
     These distributions encode all physical information of the QFT
-    (Wightman reconstruction theorem). -/
+    (Wightman reconstruction theorem).
+
+    **Note:** The Wightman function is a *distribution*, not a function
+    of spacetime points. The rigorous definition is the smeared version
+    `smearedWightmanFunction`, which takes test functions fₖ ∈ S(ℝ⁴).
+    The "pointwise" kernel W_n(x₁,...,xₙ) exists as a distribution on
+    S(ℝ⁴ⁿ) by the Schwartz nuclear theorem, but evaluating it at points
+    requires distributional infrastructure not yet formalized.
+
+    See `smearedWightmanFunction` for the fully-defined smeared version. -/
 noncomputable def wightmanFunction {FI : Type*}
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H]
@@ -229,9 +270,18 @@ noncomputable def wightmanFunction {FI : Type*}
     (n : ℕ) (_alpha : Fin n → FI) :
     (Fin n → MinkowskiSpace) → ℂ :=
   sorry
-  -- SORRY STATUS: Wightman n-point function
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Apply field operators to vacuum and take inner product
-  -- REFERENCE: Streater & Wightman, PCT, Ch. 3
+  -- SORRY STATUS: Distributional kernel of the Wightman n-point function
+  -- DIFFICULTY: Hard — requires Schwartz nuclear theorem
+  -- STRATEGY: The smeared version smearedWightmanFunction is fully defined.
+  --   The pointwise kernel exists by the nuclear theorem: S(ℝ⁴)^⊗n → ℂ
+  --   corresponds to a distribution in S'(ℝ⁴ⁿ), whose formal kernel is
+  --   W_n(x₁,...,xₙ). Evaluating at points requires delta-function
+  --   infrastructure or the Schwartz kernel theorem.
+  -- REFERENCE: Streater & Wightman, PCT, Ch. 3; Reed & Simon Vol. I, Thm V.12
+
+-- Wightman function definitions type-check
+#check @WightmanTheory.applyFieldOps
+#check @smearedWightmanFunction
+#check @wightmanFunction
 
 end PhysProof

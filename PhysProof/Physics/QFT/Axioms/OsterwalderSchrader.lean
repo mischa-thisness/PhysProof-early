@@ -163,22 +163,51 @@ noncomputable def isReflectionPositive
     0 ≤ (∫ φ, starRingEnd ℂ (F (φ ∘ timeReflection)) * F φ ∂μ).re
   -- SORRY STATUS: Placeholder — needs measure theory on infinite-dimensional spaces
 
+/-! ### Euclidean spacetime point combination -/
+
+/-- Combine two Euclidean spacetime points x, y ∈ ℝ⁴ into a single point
+    in ℝ⁸ = ℝ^{4×2}, representing the pair (x, y) as an argument suitable
+    for the two-point Schwinger function S₂.
+
+    The first four coordinates carry x and the last four carry y. -/
+noncomputable def combinePoints (x y : EuclideanSpace4) :
+    EuclideanSpace ℝ (Fin (4 * 2)) :=
+  (WithLp.equiv 2 (Fin (4 * 2) → ℝ)).symm fun i =>
+    if h : (i : ℕ) < 4 then
+      WithLp.equiv 2 (Fin 4 → ℝ) x ⟨i, h⟩
+    else
+      WithLp.equiv 2 (Fin 4 → ℝ) y ⟨(i : ℕ) - 4, by omega⟩
+
 /-! ### Mass gap in Euclidean setting -/
 
 /-- A theory has a mass gap in the Euclidean sense if the two-point
-    Schwinger function S_2(x, y) decays exponentially for large |x − y|:
+    Schwinger function S₂(x, y) decays exponentially for large Euclidean
+    time separation |τ_x − τ_y|:
 
-    S_2(x, y) ≤ C e^{−Δ|τ_x − τ_y|}
+      |S₂(x, y)| ≤ C · e^{−Δ · |τ_x − τ_y|}
 
-    for some Δ > 0. -/
+    for some Δ > 0 and constant C.
+
+    Since `SchwingerFunction 2` is modelled as a distribution (a functional
+    on test functions ℝ⁸ → ℝ), we state the mass gap via a representing
+    kernel K : ℝ⁸ → ℝ such that S₂(f) = ∫ K(p) f(p) dp, and K satisfies
+    the exponential decay bound.  The function `combinePoints` embeds a
+    pair (x, y) ∈ ℝ⁴ × ℝ⁴ into ℝ⁸ so that K can be evaluated at (x, y).
+
+    ## Physics context
+    In the Euclidean framework the mass gap Δ equals the spectral gap of
+    the Hamiltonian H obtained via OS reconstruction: σ(H) = {0} ∪ [Δ,∞).
+    The exponential decay S₂ ~ e^{−Δτ} is the Euclidean analogue of the
+    Minkowski-space statement that the lowest-lying state above the vacuum
+    has mass ≥ Δ (Streater & Wightman, PCT, Spin and Statistics, Ch. 4). -/
 noncomputable def OSTheory.hasMassGap (os : OSTheory) (Δ : ℝ) : Prop :=
   0 < Δ ∧
-  ∃ C : ℝ, ∀ (_x _y : EuclideanSpace4),
-    |os.schwingerFn 2 (sorry)| ≤ C * Real.exp (-Δ * |_x 0 - _y 0|)
-  -- SORRY STATUS: Exponential decay of the two-point function
-  -- DIFFICULTY: unknown
-  -- STRATEGY: Define S_2(x,y) as a distribution and bound its kernel
-  --   by C * exp(-Delta * |tau_x - tau_y|) for the Euclidean mass gap
-  -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6
+  ∃ (C : ℝ) (K : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ),
+    -- K represents S₂: the Schwinger functional agrees with integration against K
+    (∀ f : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ,
+      os.schwingerFn 2 f = ∫ p, K p * f p) ∧
+    -- K decays exponentially in the Euclidean time separation
+    ∀ (x y : EuclideanSpace4),
+      |K (combinePoints x y)| ≤ C * Real.exp (-Δ * |x 0 - y 0|)
 
 end PhysProof

@@ -47,6 +47,13 @@ IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
 # 4. Top targets
 TARGETS=$(python3 scripts/next-target.py --top 3 2>/dev/null || echo "(run sorry-scan first)")
 
+# 4.5 Hypothesis annotations
+echo "-> Fetching Hypothesis annotations (tag: phys)..."
+HYPOTHESIS_MD=$(python3 scripts/fetch-hypothesis.py --emit "$SESSION_ID" 2>.hypothesis-errors || echo "")
+if [ -s .hypothesis-errors ]; then
+    cat .hypothesis-errors | sed 's/^/  /' >&2
+fi
+
 # 5. Previous session
 PREV_JOURNAL=""
 PREV_FILE=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
@@ -74,6 +81,9 @@ $([ "$ERRORS" -eq 0 ] && echo "✅ Project compiles" || echo "❌ $ERRORS build 
 
 ## Top proof targets
 $TARGETS
+
+## Hypothesis annotations
+$HYPOTHESIS_MD
 
 ## Batch targets (easy/trivial sorrys grouped by file)
 
@@ -171,13 +181,17 @@ $PREV_JOURNAL
 
 1. **Read this briefing AND \`EMIT-PROTOCOL.md\`** — you must emit live events during work
 2. **If build is broken**: fix compilation errors first
-3. **Otherwise**: pick the top-ranked ready sorry from the targets above
-4. **Work loop**: edit → \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) → emit events → fix → repeat
-5. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session (strategy, attempt, code, error, insight, proved, stuck, build). Aim for 10-20 events per session.
-5. **Before ending**, write \`$SESSION_FILE\` using the template in \`JOURNAL/TEMPLATE.md\`.
+3. **Check Hypothesis annotations above** — if any are relevant to the session's proving or tooling work, emit an insight event:
+   \`./scripts/emit.sh insight <target> "[hypothesis] <what the annotation contributes>"\`
+   Incorporate relevant annotations into your approach (references, strategies, corrections from papers).
+4. **Otherwise**: pick the top-ranked ready sorry from the targets above
+5. **Work loop**: edit → \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) → emit events → fix → repeat
+6. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session (strategy, attempt, code, error, insight, proved, stuck, build). Aim for 10-20 events per session.
+7. **Before ending**, write \`$SESSION_FILE\` using the template in \`JOURNAL/TEMPLATE.md\`.
+   Include a \`## Hypothesis annotations\` section listing which annotations were used and how.
    Update \`.sorry-db\` for any sorry you touched:
    \`python3 scripts/update-sorry.py <name> --status done\`
-6. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
+8. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
    This handles: sorry scan → CLAUDE.md update → journal bridge → git commit/push → dashboard sync → SourceHut sync.
    **NEVER manually git commit/push or sync dashboard/SourceHut separately.**
 BRIEF
