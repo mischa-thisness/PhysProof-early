@@ -99,35 +99,115 @@ def IsIrreducible {G V : Type*}
     (∀ g : G, ∀ w ∈ W, ρ.ρ g w ∈ W) →
     W = ⊥ ∨ W = ⊤
 
-/-- **Schur's Lemma**. -/
+/-- **Schur's Lemma**: an intertwiner between irreducible representations is
+    either zero or a bijection. -/
 theorem schurs_lemma {G V W : Type*}
     [Group G] [TopologicalSpace G]
     [AddCommGroup V] [Module ℂ V]
     [AddCommGroup W] [Module ℂ W]
     (ρ_V : LieGroupRep G V) (ρ_W : LieGroupRep G W)
-    (_hV : ρ_V.IsIrreducible) (_hW : ρ_W.IsIrreducible)
+    (hV : ρ_V.IsIrreducible) (hW : ρ_W.IsIrreducible)
     (f : V →ₗ[ℂ] W)
-    (_hf_equiv : ∀ g : G, f.comp (ρ_V.ρ g) = (ρ_W.ρ g).comp f) :
+    (hf_equiv : ∀ g : G, f.comp (ρ_V.ρ g) = (ρ_W.ρ g).comp f) :
     f = 0 ∨ Function.Bijective f := by
-  sorry
-  -- SORRY STATUS: Schur's lemma -- intertwiner between irreducibles is zero or isomorphism
-  -- DIFFICULTY: Medium
-  -- STRATEGY: ker(f) and im(f) are G-invariant subspaces; irreducibility forces each to be 0 or V/W
-  -- REFERENCE: Fulton & Harris, Representation Theory, Section 1.1 (https://doi.org/10.1007/978-1-4612-0979-9)
+  -- Step 1: ker(f) is G-invariant
+  have hker_inv : ∀ g : G, ∀ v ∈ LinearMap.ker f, ρ_V.ρ g v ∈ LinearMap.ker f := by
+    intro g v hv
+    rw [LinearMap.mem_ker] at hv ⊢
+    have := LinearMap.ext_iff.mp (hf_equiv g) v
+    simp only [LinearMap.comp_apply] at this
+    rw [hv, map_zero] at this
+    exact this
+  -- Step 2: range(f) is G-invariant
+  have hrange_inv : ∀ g : G, ∀ w ∈ LinearMap.range f, ρ_W.ρ g w ∈ LinearMap.range f := by
+    intro g w ⟨v, hv⟩
+    rw [LinearMap.mem_range]
+    refine ⟨ρ_V.ρ g v, ?_⟩
+    have := LinearMap.ext_iff.mp (hf_equiv g) v
+    simp only [LinearMap.comp_apply] at this
+    rw [← hv, this]
+  -- Step 3: By-cases on whether f = 0
+  by_cases hf0 : f = 0
+  · exact Or.inl hf0
+  · right
+    -- f ≠ 0, so ker(f) ≠ ⊤ and range(f) ≠ ⊥
+    constructor
+    · -- Injective: ker(f) = ⊥
+      rw [← LinearMap.ker_eq_bot]
+      -- ker(f) is G-invariant, so by irreducibility of V, ker(f) = ⊥ or ⊤
+      -- If V = PUnit, then f = 0 (contradiction), so V ≠ PUnit
+      have hVne : V ≠ PUnit := by
+        intro hVeq
+        apply hf0
+        ext v
+        -- If V = PUnit then all elements are equal, so v = 0
+        have : Subsingleton V := hVeq ▸ instSubsingletonPUnit
+        have := @Subsingleton.elim V this v 0
+        simp [this]
+      have hker_cases := hV hVne (LinearMap.ker f) hker_inv
+      rcases hker_cases with hbot | htop
+      · exact hbot
+      · -- ker(f) = ⊤ means f = 0, contradiction
+        exfalso; apply hf0
+        ext v; exact LinearMap.mem_ker.mp (htop ▸ Submodule.mem_top)
+    · -- Surjective: range(f) = ⊤
+      rw [← LinearMap.range_eq_top]
+      have hWne : W ≠ PUnit := by
+        intro hWeq
+        apply hf0
+        ext v
+        have : Subsingleton W := hWeq ▸ instSubsingletonPUnit
+        simp [@Subsingleton.elim W this (f v) 0]
+      have hrange_cases := hW hWne (LinearMap.range f) hrange_inv
+      rcases hrange_cases with hbot | htop
+      · -- range(f) = ⊥ means f = 0, contradiction
+        exfalso; apply hf0
+        ext v
+        have : f v ∈ (⊥ : Submodule ℂ W) := hbot ▸ LinearMap.mem_range_self f v
+        rwa [Submodule.mem_bot] at this
+      · exact htop
 
-/-- Schur's lemma for endomorphisms. -/
+/-- **Schur's lemma for endomorphisms**: over ℂ, every intertwining endomorphism
+    of an irreducible representation is a scalar multiple of the identity. -/
 theorem schurs_lemma_endo {G V : Type*}
     [Group G] [TopologicalSpace G] [CompactSpace G]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
-    (ρ : LieGroupRep G V) (_hρ : ρ.IsIrreducible)
+    (ρ : LieGroupRep G V) (hρ : ρ.IsIrreducible)
     (f : V →ₗ[ℂ] V)
-    (_hf_equiv : ∀ g : G, f.comp (ρ.ρ g) = (ρ.ρ g).comp f) :
+    (hf_equiv : ∀ g : G, f.comp (ρ.ρ g) = (ρ.ρ g).comp f) :
     ∃ c : ℂ, f = c • LinearMap.id := by
-  sorry
-  -- SORRY STATUS: Schur's lemma for endomorphisms -- every intertwining endomorphism is a scalar
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Over C (algebraically closed), f has an eigenvalue c; then f - c*id is an intertwiner with nontrivial kernel, hence zero
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Thm 4.29 (https://doi.org/10.1007/978-3-319-13467-3)
+  -- Case 1: V is not nontrivial (subsingleton) — then f = 0 = 0 • id
+  by_cases hV : Nontrivial V
+  · -- Case 2: V is nontrivial — use eigenvalue existence
+    -- Over ℂ (algebraically closed), f has an eigenvalue c
+    obtain ⟨c, hc⟩ := Module.End.exists_eigenvalue f
+    -- Consider g := f - c • id. This has nontrivial kernel (the eigenspace of c).
+    set g := f - c • LinearMap.id with hg_def
+    -- g is also an intertwiner: g ∘ ρ(x) = ρ(x) ∘ g for all x
+    have hg_equiv : ∀ x : G, g.comp (ρ.ρ x) = (ρ.ρ x).comp g := by
+      intro x
+      simp only [hg_def, LinearMap.sub_comp, LinearMap.comp_sub,
+        LinearMap.smul_comp, LinearMap.comp_smul, LinearMap.id_comp, LinearMap.comp_id]
+      rw [hf_equiv x]
+    -- By Schur's lemma, g = 0 or g is bijective
+    have hg_cases := schurs_lemma ρ ρ hρ hρ g hg_equiv
+    rcases hg_cases with hg0 | hg_bij
+    · -- g = 0 means f = c • id
+      exact ⟨c, by rw [hg_def, sub_eq_zero] at hg0; exact hg0⟩
+    · -- g bijective is impossible: g has nontrivial kernel (the eigenspace of c)
+      exfalso
+      rw [Module.End.hasEigenvalue_iff_mem_spectrum] at hc
+      rw [spectrum.mem_iff] at hc
+      -- hc : ¬ IsUnit (algebraMap ℂ (End ℂ V) c - f)
+      apply hc
+      -- algebraMap ℂ (End ℂ V) c - f = c • id - f = -(f - c • id) = -g
+      have : (algebraMap ℂ (Module.End ℂ V)) c - f = -g := by
+        rw [hg_def, Algebra.algebraMap_eq_smul_one, Module.End.one_eq_id, neg_sub]
+      rw [this]
+      exact IsUnit.neg ((Module.End.isUnit_iff g).mpr hg_bij)
+  · -- V is subsingleton: every endomorphism equals 0 • id
+    rw [not_nontrivial_iff_subsingleton] at hV
+    exact ⟨0, by ext v; simp [@Subsingleton.elim V hV v 0]⟩
 
 end LieGroupRep
 
@@ -135,14 +215,35 @@ end LieGroupRep
 ### Placeholder instances for LieAlgebraOf
 -/
 
--- LieAlgebraOf G is a sorry'd type. We need instances to use it as a representation target.
+-- LieAlgebraOf G wraps `ℕ → ℝ`. We provide AddCommGroup from the pointwise structure.
+-- Module ℂ requires complexification, which is left as sorry since LieAlgebraOf itself
+-- is a placeholder type (see Connection.lean).
+
+@[ext] theorem LieAlgebraOf.ext {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] {a b : LieAlgebraOf G}
+    (h : a.coords = b.coords) : a = b := by
+  cases a; cases b; simp_all
+
+/-- The bijection between `LieAlgebraOf G` and `ℕ → ℝ`. -/
+private def lieAlgebraOfEquiv
+    (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
+    LieAlgebraOf G ≃ (ℕ → ℝ) where
+  toFun := LieAlgebraOf.coords
+  invFun := LieAlgebraOf.mk
+  left_inv := fun a => by cases a; rfl
+  right_inv := fun _ => rfl
+
 noncomputable instance lieAlgebraOfAddCommGroup
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
-    AddCommGroup (LieAlgebraOf G) := sorry
+    AddCommGroup (LieAlgebraOf G) :=
+  (lieAlgebraOfEquiv G).addCommGroup
 
 noncomputable instance lieAlgebraOfModuleC
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
     Module ℂ (LieAlgebraOf G) := sorry
+    -- SORRY STATUS: Requires complexification of LieAlgebraOf (which uses ℕ → ℝ)
+    -- DIFFICULTY: Medium — need to upgrade LieAlgebraOf to ℕ → ℂ or use complexification
+    -- STRATEGY: When LieAlgebraOf is upgraded to use tangent space, this becomes automatic
 
 /-!
 ### The adjoint representation
@@ -242,11 +343,12 @@ def antiFundamentalRepSU (n : ℕ) :
     LieGroupRep (SpecialUnitaryGroup n) (EuclideanSpace ℂ (Fin n)) where
   ρ := {
     toFun := suConjAction n
-    map_one' := by ext v i; simp [suConjAction, suAction]
+    map_one' := by ext v i; simp [suConjAction]
     map_mul' := fun A B => by
       have hmul : ((A * B).val).map ⇑(starRingEnd ℂ) =
           (A.val.map ⇑(starRingEnd ℂ)) * (B.val.map ⇑(starRingEnd ℂ)) :=
         (starRingEnd ℂ).mapMatrix.map_mul A.val B.val
+      set_option linter.unusedSimpArgs false in
       ext v; simp [suConjAction, Matrix.toLin'_apply, hmul, Matrix.mulVec_mulVec]
   }
 

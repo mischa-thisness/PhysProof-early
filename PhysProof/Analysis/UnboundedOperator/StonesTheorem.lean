@@ -229,6 +229,26 @@ def generator : UnboundedOperator H where
       exact tendsto_nhds_unique hcx hsmul
   }
 
+/-- For a unitary operator U, ⟨Ux, y⟩ = ⟨x, U⁻¹y⟩ where U⁻¹ is constructed
+from surjectivity. More precisely, ⟨U(t)x, y⟩ = ⟨x, U(-t)y⟩ for a
+unitary group, since U(-t) = U(t)⁻¹. -/
+theorem inner_unitaryGroup_neg (G : StronglyContUnitaryGroup H)
+    (t : ℝ) (x y : H) :
+    @inner ℂ H _ ((G.U t).toClm x) y = @inner ℂ H _ x ((G.U (-t)).toClm y) := by
+  -- ⟨U(t)x, y⟩ = ⟨U(t)x, U(t)(U(-t)y)⟩  (since U(t)∘U(-t) = U(0) = I)
+  -- = ⟨x, U(-t)y⟩  (by inner_preserving)
+  have hcomp : (G.U t).toClm ((G.U (-t)).toClm y) = y := by
+    have h := G.map_add t (-t)
+    rw [add_neg_cancel] at h
+    have h0 : (G.U 0) = UnitaryOp.one := G.map_zero
+    rw [h0] at h
+    -- h : UnitaryOp.one.toClm = (G.U t).toClm.comp (G.U (-t)).toClm
+    change ((G.U t).toClm).comp ((G.U (-t)).toClm) y = y
+    rw [← h]
+    simp [UnitaryOp.one]
+  conv_lhs => rw [← hcomp]
+  exact (G.U t).inner_preserving x ((G.U (-t)).toClm y)
+
 end StronglyContUnitaryGroup
 
 /-- **Stone's Theorem (Forward Direction).** -/
@@ -242,14 +262,166 @@ theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
   -- STRATEGY: Construct U(t) = ∫ e^{-iλt} dE(λ) via spectral measure
   -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8
 
-/-- **Stone's Theorem (Reverse Direction).** -/
+/-- The generator of a strongly continuous unitary group is symmetric:
+⟨Ax, y⟩ = ⟨x, Ay⟩ for all x, y in the domain of the generator.
+
+This follows from unitarity: ⟨U(t)x, y⟩ = ⟨x, U(-t)y⟩, which gives
+⟨(U(t)x - x)/(it), y⟩ = ⟨x, (U(-t)y - y)/(it)⟩ (after conjugation
+of the scalar). Taking t → 0 through nonzero values, the LHS tends to
+⟨Ax, y⟩ and the RHS tends to ⟨x, Ay⟩ (using a substitution s = -t). -/
+theorem StronglyContUnitaryGroup.generator_isSymmetric
+    (G : StronglyContUnitaryGroup H) :
+    (StronglyContUnitaryGroup.generator G).IsSymmetric := by
+  set A := G.generator
+  intro x y
+  -- We need: ⟨Ax, ↑y⟩ = ⟨↑x, Ay⟩
+  -- where Ax = x.property.choose, Ay = y.property.choose
+  have hx_spec := x.property.choose_spec
+  have hy_spec := y.property.choose_spec
+  -- Step 1: ⟨Ax, y⟩ = lim_{t→0, t≠0} ⟨(1/(ti)) • (U(t)x - x), y⟩
+  -- inner is conjugate-linear in first arg:
+  -- ⟨c • v, w⟩ = conj(c) • ⟨v, w⟩
+  -- So ⟨(1/(ti)) • (U(t)x - x), y⟩ = conj(1/(ti)) • ⟨U(t)x - x, y⟩
+  --   = (-1/(ti)) • ⟨U(t)x - x, y⟩
+  -- Using ⟨U(t)x, y⟩ = ⟨x, U(-t)y⟩:
+  --   ⟨U(t)x - x, y⟩ = ⟨x, U(-t)y⟩ - ⟨x, y⟩ = ⟨x, U(-t)y - y⟩
+  -- So ⟨(1/(ti)) • (U(t)x - x), y⟩ = (-1/(ti)) • ⟨x, U(-t)y - y⟩
+  --   = ⟨x, conj(-1/(ti)) • (U(-t)y - y)⟩ (since inner is linear in 2nd arg, conj-lin in 1st)
+  -- Wait: ⟨x, c • w⟩ = c • ⟨x, w⟩ (linear in second arg)
+  -- So: ⟨(1/(ti)) • (U(t)x - x), y⟩ = (-1/(ti)) • ⟨x, U(-t)y - y⟩
+  --   = ⟨x, (-1/(ti)) • (U(-t)y - y)⟩... NO, wrong.
+  -- ⟨x, c • w⟩ = c • ⟨x, w⟩, so (-1/(ti)) • ⟨x, U(-t)y - y⟩ ≠ ⟨x, (-1/(ti)) • (U(-t)y - y)⟩
+  -- We need conj of the scalar for the second argument.
+  -- Actually in Mathlib: ⟨x, c • w⟩ = c • ⟨x, w⟩ (linear in second arg)
+  -- So (-1/(ti)) • ⟨x, w⟩ ≠ ⟨x, (-1/(ti)) • w⟩ unless we have ⟨x, c•w⟩ = c * ⟨x,w⟩
+  -- Indeed inner_smul_right: ⟨x, c • w⟩ = c • ⟨x, w⟩. So:
+  -- (-1/(ti)) • ⟨x, U(-t)y - y⟩ = ⟨x, (-1/(ti)) • (U(-t)y - y)⟩
+  -- And -1/(ti) = 1/((-t)i), so this is ⟨x, (1/((-t)i)) • (U(-t)y - y)⟩.
+  -- As t → 0 (t ≠ 0), -t → 0 (-t ≠ 0), so this → ⟨x, Ay⟩.
+  --
+  -- So ⟨Ax, y⟩ = lim ⟨(1/(ti)) • (U(t)x - x), y⟩ = lim ⟨x, (1/((-t)i)) • (U(-t)y - y)⟩
+  --            = ⟨x, Ay⟩ (by continuity of inner product and substitution s = -t)
+  -- We prove this via the limit uniqueness.
+  -- First, show the inner product expressions equal each other pointwise:
+  have hkey : ∀ (t : ℝ),
+      @inner ℂ H _ (((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm (↑x : H) - (↑x : H))) (↑y : H) =
+      @inner ℂ H _ (↑x : H) (((↑(-t) : ℂ) * Complex.I)⁻¹ • ((G.U (-t)).toClm (↑y : H) - (↑y : H))) := by
+    intro t
+    simp only [inner_smul_left, inner_smul_right]
+    -- LHS: conj((ti)⁻¹) * ⟨U(t)x - x, y⟩
+    -- RHS: ((-t)i)⁻¹ * ⟨x, U(-t)y - y⟩
+    -- From unitarity: ⟨U(t)x - x, y⟩ = ⟨U(t)x, y⟩ - ⟨x, y⟩ = ⟨x, U(-t)y⟩ - ⟨x, y⟩
+    --   = ⟨x, U(-t)y - y⟩
+    have hinner : @inner ℂ H _ ((G.U t).toClm (↑x : H) - (↑x : H)) (↑y : H) =
+        @inner ℂ H _ (↑x : H) ((G.U (-t)).toClm (↑y : H) - (↑y : H)) := by
+      rw [inner_sub_left, inner_sub_right]
+      rw [G.inner_unitaryGroup_neg t (↑x : H) (↑y : H)]
+    rw [hinner]
+    -- Now: conj((ti)⁻¹) * ⟨x, U(-t)y - y⟩ = ((-t)i)⁻¹ * ⟨x, U(-t)y - y⟩
+    -- conj((ti)⁻¹) = conj(t⁻¹ * i⁻¹) = conj(t⁻¹) * conj(i⁻¹)
+    -- For real t: conj(t) = t, so conj(t⁻¹) = t⁻¹ (as complex)
+    -- conj(i⁻¹) = conj(-i) = i ... wait: i⁻¹ = -i, conj(-i) = -conj(i) = -(-i) = i
+    -- So conj((ti)⁻¹) = t⁻¹ * i = (ti)⁻¹ * i * i = ... let me just compute:
+    -- (ti)⁻¹ = 1/(ti), conj(1/(ti)) = 1/conj(ti) = 1/(t * conj(i)) = 1/(t*(-i)) = -1/(ti)
+    -- And (-t * i)⁻¹ = -1/(ti)
+    -- So conj((ti)⁻¹) = (-ti)⁻¹ = ((-t)i)⁻¹. ✓
+    congr 1
+    rw [map_inv₀, map_mul, Complex.conj_ofReal, Complex.conj_I]
+    simp only [neg_mul, Complex.ofReal_neg]
+    ring
+  -- Now use the pointwise equality and take limits
+  have h1 : Filter.Tendsto
+      (fun t : ℝ => @inner ℂ H _
+        (((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm (↑x : H) - (↑x : H))) (↑y : H))
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
+      (nhds (@inner ℂ H _ (A.toFun x) (↑y : H))) :=
+    Filter.Tendsto.inner hx_spec tendsto_const_nhds
+  -- The RHS of hkey: ⟨x, (1/((-t)i)) • (U(-t)y - y)⟩ → ⟨x, Ay⟩
+  -- We need to show that the function t ↦ ⟨x, (1/((-t)i)) • (U(-t)y - y)⟩
+  -- converges to ⟨x, Ay⟩ as t → 0 (t ≠ 0).
+  have h2 : Filter.Tendsto
+      (fun t : ℝ => @inner ℂ H _ (↑x : H)
+        (((↑(-t) : ℂ) * Complex.I)⁻¹ • ((G.U (-t)).toClm (↑y : H) - (↑y : H))))
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
+      (nhds (@inner ℂ H _ (↑x : H) (A.toFun y))) := by
+    -- Substitution: the function s ↦ (1/(si)) • (U(s)y - y) → Ay as s → 0 (s ≠ 0)
+    -- Composing with s = -t: as t → 0 (t ≠ 0), s → 0 (s ≠ 0)
+    have hcomp : Filter.Tendsto (fun t : ℝ =>
+        ((↑(-t) : ℂ) * Complex.I)⁻¹ • ((G.U (-t)).toClm (↑y : H) - (↑y : H)))
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
+        (nhds (A.toFun y)) := by
+      -- hy_spec says: s ↦ (1/(si)) • (U(s)y - y) → Ay as s → 0 (s ≠ 0)
+      -- We compose with the negation map t ↦ -t, which maps nhdsWithin 0 {0}ᶜ to itself
+      have hneg : Filter.Tendsto (fun t : ℝ => -t) (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
+          (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) := by
+        apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
+        · show Filter.Tendsto (fun t : ℝ => -t) (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds (0 : ℝ))
+          have : Filter.Tendsto (fun t : ℝ => -t) (nhds (0 : ℝ)) (nhds (0 : ℝ)) := by
+            have := continuous_neg.tendsto (0 : ℝ)
+            simpa [neg_zero] using this
+          exact this.mono_left nhdsWithin_le_nhds
+        · exact eventually_nhdsWithin_of_forall fun t ht => by
+            simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at ht ⊢
+            exact neg_ne_zero.mpr ht
+      exact hy_spec.comp hneg
+    exact Filter.Tendsto.inner tendsto_const_nhds hcomp
+  -- By hkey, the two sequences are equal, so their limits are equal
+  simp_rw [hkey] at h1
+  exact tendsto_nhds_unique h1 h2
+
+/-- **Stone's Theorem (Reverse Direction).**
+
+Every strongly continuous one-parameter unitary group has a self-adjoint
+generator. The proof structure follows Reed & Simon Vol I, Theorem VIII.8:
+
+1. The generator A is symmetric (proved in `generator_isSymmetric`).
+2. For symmetric A, self-adjointness is equivalent to showing that
+   Range(A + iI) = H and Range(A - iI) = H.
+3. The preimage of z under (A ∓ iI) is constructed as ∓i ∫₀^∞ e^{∓t} U(t)z dt,
+   using the Bochner integral against the decaying exponential.
+
+The domain density of the generator (currently sorry'd in the generator
+definition) is also required. -/
 theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) :
     (StronglyContUnitaryGroup.generator G).IsSelfAdjoint := by
-  sorry
-  -- SORRY STATUS: Stone's theorem reverse direction
-  -- DIFFICULTY: very-hard
-  -- STRATEGY: Show generator is symmetric + surjectivity of (A ± i)
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8
+  set A := G.generator
+  -- Self-adjointness = domain equality + value agreement
+  constructor
+  · -- Part 1: Domain equality (A.domain : Set H) = (A.adjointDomain : Set H)
+    ext z
+    constructor
+    · -- D(A) ⊆ D(A*): follows from symmetry
+      intro hz
+      -- z ∈ D(A), so Az exists. For any x ∈ D(A), ⟨z, Ax⟩ = ⟨Az, x⟩ by symmetry
+      refine ⟨A.toFun ⟨z, hz⟩, fun x => ?_⟩
+      exact (G.generator_isSymmetric ⟨z, hz⟩ x).symm
+    · -- D(A*) ⊆ D(A): this is the hard direction, requires Range(A ± i) = H
+      -- For symmetric operators, D(A*) ⊆ D(A) iff Range(A + i) and Range(A - i) are
+      -- both dense (and closed, which follows from symmetry).
+      -- The key construction: for z ∈ D(A*), build the preimage of (A*z ∓ iz)
+      -- under (A ± i) using the Laplace-type integral ∓i∫₀^∞ e^{∓t} U(t) dt.
+      intro hz
+      sorry
+      -- SORRY STATUS: Reverse inclusion D(A*) ⊆ D(A) for unitary group generator
+      -- DIFFICULTY: very-hard
+      -- STRATEGY: Show Range(A ± i) = H using the integral construction
+      --   y_± = ∓i ∫₀^∞ e^{∓t} U(t)x dt, which lies in D(A) and satisfies
+      --   (A ± i)y_± = x. Then for z ∈ D(A*), decompose z using these preimages.
+      -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8
+  · -- Part 2: Value agreement
+    intro x hmem
+    -- x ∈ D(A), hmem : ↑x ∈ A.adjointDomain
+    -- Need: (⟨↑x, hmem⟩ : A.adjointDomain).property.choose = A.toFun x
+    -- The choose witness satisfies: ∀ u ∈ D(A), ⟨↑x, Au⟩ = ⟨choose, ↑u⟩
+    -- By symmetry: ⟨Ax, ↑u⟩ = ⟨↑x, Au⟩ = ⟨choose, ↑u⟩
+    -- By density of D(A): Ax = choose
+    apply A.domain_dense.eq_of_inner_left ℂ
+    intro v hv
+    have spec := (⟨↑x, hmem⟩ : A.adjointDomain).property.choose_spec (⟨v, hv⟩ : A.domain)
+    -- spec : ⟨↑x, A.toFun ⟨v, hv⟩⟩ = ⟨choose, v⟩
+    -- symmetry gives: ⟨A.toFun x, v⟩ = ⟨↑x, A.toFun ⟨v, hv⟩⟩ = ⟨choose, v⟩
+    rw [← spec]
+    exact (G.generator_isSymmetric x ⟨v, hv⟩).symm
 
 /-- **Stone's Theorem (Full Bijection).** -/
 theorem stones_theorem :

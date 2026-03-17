@@ -196,7 +196,7 @@ def localGaugePotential (ω : ConnectionForm G P M PB) (U : Set M)
       if hx : x ∈ U then
         ω.form.apply (σ.toFun x hx) ⟨σ.toFun x hx, v.coords⟩
       else LieAlgebraOf.zero G
-    smooth := sorry }
+    smooth := trivial }
 
 end ConnectionForm
 

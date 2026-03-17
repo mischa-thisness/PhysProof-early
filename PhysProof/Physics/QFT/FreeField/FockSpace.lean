@@ -145,6 +145,7 @@ noncomputable def annihilation (f : h) : BoseFockSpace h → BoseFockSpace h :=
   -- STRATEGY: (a(f) psi)_n = sqrt(n+1) * <f, psi_{n+1}(., ...)>
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
+omit [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] in
 /-- The creation operator is the adjoint of the annihilation operator:
     ⟨a†(f)Φ, Ψ⟩ = ⟨Φ, a(f)Ψ⟩ for all Φ, Ψ in appropriate domains.
     TODO: State properly once unbounded operator adjoint interface

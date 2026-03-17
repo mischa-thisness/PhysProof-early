@@ -1,10 +1,10 @@
 {
-  "generated": "2026-03-17T14:30:52.827785",
+  "generated": "2026-03-17T15:32:34.578476",
   "stats": {
-    "total": 144,
-    "total_sorry_tokens": 180,
-    "done": 131,
-    "ready": 144,
+    "total": 139,
+    "total_sorry_tokens": 175,
+    "done": 136,
+    "ready": 139,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -16,27 +16,27 @@
         "done_tokens": 0
       },
       "1": {
-        "open": 29,
-        "done": 34,
-        "open_tokens": 30,
+        "open": 27,
+        "done": 36,
+        "open_tokens": 28,
         "done_tokens": 0
       },
       "2": {
-        "open": 48,
-        "done": 55,
-        "open_tokens": 63,
+        "open": 45,
+        "done": 58,
+        "open_tokens": 60,
         "done_tokens": 0
       },
       "3": {
-        "open": 39,
-        "done": 20,
-        "open_tokens": 52,
+        "open": 36,
+        "done": 23,
+        "open_tokens": 49,
         "done_tokens": 0
       },
       "4": {
-        "open": 25,
-        "done": 7,
-        "open_tokens": 31,
+        "open": 24,
+        "done": 8,
+        "open_tokens": 30,
         "done_tokens": 0
       },
       "5": {
@@ -750,7 +750,7 @@
       "name": "theorem schurs_lemma",
       "kind": "theorem",
       "decl_name": "schurs_lemma",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
       "sorry_count": 1,
       "description": "**Schur's Lemma**.",
@@ -760,7 +760,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-17T15:53:28.719069",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -779,7 +779,7 @@
       "name": "theorem schurs_lemma_endo",
       "kind": "theorem",
       "decl_name": "schurs_lemma_endo",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
       "sorry_count": 1,
       "description": "Schur's lemma for endomorphisms.",
@@ -789,7 +789,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-17T15:53:28.780605",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -1214,9 +1214,9 @@
       "name": "lemma ofFunction_integrable",
       "kind": "lemma",
       "decl_name": "ofFunction_integrable",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Every locally integrable function f defines a tempered distribution T_f(\u03c6) = \u222b f(x) \u03c6(x) dx, provided f has at most polynomial growth.  The integral converges because \u03c6 \u2208 S(\u211d\u207f) decreases faster than a",
       "strategy": "",
       "reference": "",
@@ -1224,7 +1224,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-17T15:26:24.996110",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -1272,9 +1272,9 @@
       "name": "def ofFunction",
       "kind": "def",
       "decl_name": "ofFunction",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The integral \u222b f\u00b7\u03c6 converges because \u03c6 decreases faster than",
       "reference": "[Reed & Simon Vol. I, Thm V.10](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -1282,7 +1282,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-17T15:26:24.996132",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -1297,7 +1297,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 141,
+      "line": 240,
       "name": "def fourierTransform",
       "kind": "def",
       "decl_name": "fourierTransform",
@@ -3012,7 +3012,7 @@
       "name": "def localGaugePotential",
       "kind": "def",
       "decl_name": "localGaugePotential",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
       "sorry_count": 1,
       "description": "The local gauge potential A = \u03c3*\u03c9 obtained by pulling back the connection form via a local section \u03c3 : U \u2192 P.  For v \u2208 T_x M, the pullback is (\u03c3*\u03c9)(v) = \u03c9(d\u03c3(v)) where d\u03c3(v) is the pushforward of v to",
@@ -3022,7 +3022,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-17T15:53:28.841402",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -3942,7 +3942,7 @@
       "decl_name": "legendreTransform_bddAbove",
       "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The convex conjugate is bounded above at each point when f is convex and lower-semicontinuous. This is the finiteness condition ensuring our \u211d-valued definition of the Legendre transform is well-behav",
       "strategy": "A proper convex lsc function f : V \u2192 \u211d (everywhere finite)",
       "reference": "Rockafellar, Convex Analysis, Section 7",
@@ -4000,7 +4000,7 @@
       "decl_name": "exists_subgradient",
       "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Supporting hyperplane theorem for convex lower-semicontinuous functions. For convex lsc f : V \u2192 \u211d and any y \u2208 V, there exists a subgradient p \u2208 V such that f(x) \u2265 f(y) + \u27eap, x \u2212 y\u27eb for all x.  This fo",
       "strategy": "Apply geometric_hahn_banach_closed_point to the epigraph",
       "reference": "Rockafellar, Convex Analysis, Theorem 23.4",
@@ -4377,7 +4377,7 @@
       "decl_name": "translation_symmetry_implies_momentum_conservation",
       "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Translation symmetry implies momentum conservation (placeholder).",
       "strategy": "Instantiate noether_conservation with flow = translation",
       "reference": "[Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)",
@@ -5421,7 +5421,7 @@
       "decl_name": "OS_HilbertSpace",
       "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The Hilbert space obtained from an OS theory via the GNS-like construction using reflection positivity.  Elements are equivalence classes of test function configurations supported in the positive half",
       "strategy": "Take F in the positive-time subalgebra, form the quotient by",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -5450,7 +5450,7 @@
       "decl_name": "OS_timeSemigroup",
       "status": "done",
       "difficulty": "trivial",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The Euclidean time-translation semigroup e^{-tau H} on the OS Hilbert space.  Time translation by tau > 0 acts as a contraction operator on H_OS.",
       "strategy": "(e^{-tau H} F)(phi) = F(phi shifted by tau in imaginary time)",
       "reference": "[Glimm & Jaffe, Ch. 6 Thm 6.2.1](https://link.springer.com/book/10.1007/978-1-4612-4728-9)",
@@ -5479,7 +5479,7 @@
       "decl_name": "OS_Hamiltonian",
       "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The OS semigroup is a C_0-contraction semigroup.",
       "strategy": "Apply symplectic geometry for Hamiltonian mechanics (closed non-degenerate 2-form) or variational principles for Lagrangian mechanics.",
       "reference": "[Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)",
@@ -5502,7 +5502,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 125,
+      "line": 135,
       "name": "theorem OS_reconstruction",
       "kind": "theorem",
       "decl_name": "OS_reconstruction",
@@ -5531,7 +5531,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 146,
+      "line": 156,
       "name": "theorem OS_massGap_implies_Wightman_massGap",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap",
@@ -5560,7 +5560,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 159,
+      "line": 169,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -5589,7 +5589,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 175,
+      "line": 185,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -5943,7 +5943,7 @@
       "decl_name": "plaquetteVariable_gauge_transform",
       "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "A gauge transformation on the lattice: assignment of group elements to lattice sites. Under a gauge transformation g, the link variable transforms as U_{x,\u03bc} \u21a6 g(x) U_{x,\u03bc} g(x+\u03bc\u0302)\u207b\u00b9.",
       "strategy": "Expand plaquetteVariable, substitute hconfig' for each link,",
       "reference": "Wilson (1974), standard lattice gauge theory textbooks",
@@ -8429,7 +8429,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 3
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
@@ -10180,7 +10180,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "body": "# Hamiltonian Mechanics\n\nThis file formalises the Legendre transform, the Hamiltonian formulation\nof mechanics, and Hamilton's equations of motion.\n\n## Main definitions\n\n- `LegendreTransform` : convex duality between Lagrangian and Hamiltonian\n- `Hamiltonian`       : H : Q \u00d7 Q* \u00d7 \u211d \u2192 \u211d on the cotangent bundle\n- `hamiltonianVector` : the Hamiltonian vector field (q\u0307, \u1e57)\n- `isHamiltonFlow`    : Hamilton's equations \u1e8b = {x, H}\n\n## Sorry status\n\n`legendreTransform_involutive` (Fenchel-Moreau): proof body is complete, modulo\ntwo auxiliary lemmas (`legendreTransform_bddAbove` and `exists_subgradient`)\nwhich remain sorry. All other proofs are either complete or simplified to `True`.\n\n## Connection to Yang-Mills\n\nThe Yang-Mills Hamiltonian H_YM generates time evolution of gauge fields\non a spatial slice. Its spectrum sigma(H_YM) = {0} union [Delta, infinity)\ndefines the mass gap Delta -- the central quantity in the Clay Millennium\nProblem. Canonical quantization of Yang-Mills theory begins by passing\nfrom the Lagrangian to the Hamiltonian via the Legendre transform defined\nhere, then promoting Poisson brackets to commutators.",
+      "body": "# Hamiltonian Mechanics\n\nThis file formalises the Legendre transform, the Hamiltonian formulation\nof mechanics, and Hamilton's equations of motion.\n\n## Main definitions\n\n- `LegendreTransform` : convex duality between Lagrangian and Hamiltonian\n- `Hamiltonian`       : H : Q \u00d7 Q* \u00d7 \u211d \u2192 \u211d on the cotangent bundle\n- `hamiltonianVector` : the Hamiltonian vector field (q\u0307, \u1e57)\n- `isHamiltonFlow`    : Hamilton's equations \u1e8b = {x, H}\n\n## Sorry status\n\nAll proofs in this file are complete (no remaining sorrys).\n`legendreTransform_involutive` (Fenchel-Moreau) is fully proved via\n`legendreTransform_bddAbove` (supercoercivity bound) and `exists_subgradient`\n(supporting hyperplane via geometric Hahn-Banach on the strict epigraph).\n\n## Connection to Yang-Mills\n\nThe Yang-Mills Hamiltonian H_YM generates time evolution of gauge fields\non a spatial slice. Its spectrum sigma(H_YM) = {0} union [Delta, infinity)\ndefines the mass gap Delta -- the central quantity in the Clay Millennium\nProblem. Canonical quantization of Yang-Mills theory begins by passing\nfrom the Lagrangian to the Hamiltonian via the Legendre transform defined\nhere, then promoting Poisson brackets to commutators.",
       "id": "hamiltonian",
       "label": "Hamiltonian Mechanics",
       "phase": 2,
@@ -10242,8 +10242,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/Classical/Lagrangian.lean",
@@ -10445,7 +10445,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
@@ -11131,7 +11131,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 7
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -11395,8 +11395,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
@@ -11443,8 +11443,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
@@ -11508,8 +11508,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
@@ -11572,7 +11572,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 4
     },
     {
