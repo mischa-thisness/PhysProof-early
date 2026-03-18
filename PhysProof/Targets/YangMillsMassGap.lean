@@ -121,25 +121,28 @@ namespace PhysProof
 
 /-- The field content of Yang-Mills theory with gauge group G.
 
-    The fields are the components of the gauge connection A_mu,
-    which take values in the Lie algebra g of G.
-    The field index type is SpacetimeIndex x (basis of g). -/
--- @audit severity:WEAK type:incomplete-condition fix:add_lie_algebra_index reason:yangMillsFieldContent is Fin 4 but should be Fin 4 x Fin (dim g) for proper YM field content
+    The fields are the components of the gauge connection A_mu^a,
+    with mu = 0,1,2,3 spacetime indices and a = 1,...,dim(g) Lie algebra
+    indices. The field index type is Fin 4 x Fin (lieDim G).
+
+    For SU(3) (QCD): 4 x 8 = 32 field components (4 spacetime x 8 gluons).
+    For SU(2) (weak): 4 x 3 = 12 field components (4 spacetime x 3 W-bosons).
+
+    **Reference:** Peskin & Schroeder, 15.2 -/
 noncomputable def yangMillsFieldContent (G : Type*)
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
     Type :=
-  SpacetimeIndex
-  -- SORRY STATUS: The correct type should also include the Lie
-  -- algebra index, but for a single scalar per spacetime direction
-  -- we use SpacetimeIndex
+  Fin 4 × Fin (lieDim G)
 
-instance (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
-    Fintype (yangMillsFieldContent G) :=
-  inferInstanceAs (Fintype SpacetimeIndex)
+noncomputable instance yangMillsFieldContent_fintype (G : Type*)
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    Fintype (yangMillsFieldContent G) := by
+  unfold yangMillsFieldContent; exact inferInstance
 
-instance (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
-    DecidableEq (yangMillsFieldContent G) :=
-  inferInstanceAs (DecidableEq SpacetimeIndex)
+noncomputable instance yangMillsFieldContent_decidableEq (G : Type*)
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    DecidableEq (yangMillsFieldContent G) := by
+  unfold yangMillsFieldContent; exact inferInstance
 
 /-! ### The Yang-Mills mass gap theorem -/
 
@@ -185,7 +188,7 @@ theorem yang_mills_existence_and_mass_gap
          spectrum in (0,Delta): -/
       (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
       /- Classical limit: -/
-      qft.hasClassicalLimit (fun _ => sorry) := by
+      qft.hasClassicalLimit (fun _ => sorry) (fun _ _ => sorry) := by
   sorry
   -- SORRY STATUS: **MILLENNIUM PRIZE PROBLEM -- OPEN**
   -- DIFFICULTY: Unknown (estimated decades of work).

@@ -62,7 +62,8 @@ of a QFT must produce a structure satisfying these axioms.
 - `WightmanTheory`          : a structure packaging all 7 axioms + vacuum uniqueness
 - `hasMassGap`              : the Hamiltonian has a gap Delta > 0 above the vacuum
 - `isNontrivial`            : the theory is not just the Fock vacuum
-- `hasClassicalLimit`       : the theory arises from a classical action
+- `hasClassicalLimit`       : the theory arises from a classical action (with EL operator)
+- `schwingerDysonCondition` : EL operator connects quantum 2-point to classical field eqs
 - `smearedWightmanFunction` : the smeared n-point function (fully defined)
 - `wightmanFunction`        : the pointwise distributional kernel (sorry, needs nuclear thm)
 - `applyFieldOps`           : iterate field operators on a domain vector
@@ -71,7 +72,9 @@ of a QFT must produce a structure satisfying these axioms.
 
 The `WightmanTheory` structure itself is sorry-free (it is a structure, not a proof).
 The `wightmanFunction` distributional kernel requires the Schwartz nuclear theorem.
-All downstream constructions (`hasMassGap`, `isNontrivial`, `hasClassicalLimit`,
+The `schwingerDysonCondition` is sorry'd (distributional calculus not yet formalized).
+The `hasClassicalLimit` 4th conjunct references `schwingerDysonCondition` (sorry'd Prop).
+The remaining constructions (`hasMassGap`, `isNontrivial`,
 `smearedWightmanFunction`, `applyFieldOps`) are fully defined with no sorrys.
 -/
 
@@ -419,41 +422,73 @@ noncomputable def WightmanTheory.isNontrivial {FI : Type*} [Fintype FI] [Decidab
 
 /-! ### Classical limit -/
 
+/-- The Schwinger-Dyson condition: the Euler-Lagrange operator D of the
+    classical action connects to the quantum 2-point function via
+    D_x W_2(x,y) = -i delta(x-y) distributionally.
+
+    In smeared form, for all test functions f, g in S(R^4):
+      integral (D_x W_2(x,y)) f(x) g(y) dx dy = -i integral f(x) g(x) dx
+    where W_2 is the 2-point Wightman function.
+
+    This condition ensures the quantum theory genuinely corresponds to the
+    classical field equations described by D, not just any bounded-below action.
+
+    **Reference:** Glimm & Jaffe, *Quantum Physics*, Ch. 6 -/
+noncomputable def schwingerDysonCondition {FI : Type*}
+    [Fintype FI] [DecidableEq FI]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ) : Prop := sorry
+  -- SORRY STATUS: Schwinger-Dyson distributional equation
+  -- DIFFICULTY: Hard -- requires distributional calculus infrastructure
+  -- STRATEGY: The full statement is: for all f, g in S(R^4),
+  --   integral (D_x W_2(x,y)) f(x) g(y) dx dy = -i integral f(x) g(x) dx
+  --   where W_2(x,y) = smearedWightmanFunction qft [(alpha, f), (beta, g)]
+  --   and D_x is the eulerLagrangeOp applied in the x variable.
+  --   The exact Lean encoding requires either:
+  --   (a) OperatorValuedDistribution infrastructure for D_x W_2, or
+  --   (b) A distributional pairing involving eulerLagrangeOp and
+  --       smearedWightmanFunction from the qft parameter.
+  --   The sorry'd Prop is honest: it says "there IS a condition here involving
+  --   qft and eulerLagrangeOp, but we cannot state it precisely yet."
+  -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6
+
 /-- A Wightman theory has a given classical action S as its classical limit.
 
     The Clay Millennium Problem asks for a Wightman theory whose "classical
-    limit" is the Yang-Mills Lagrangian. The precise meaning of "classical
-    limit" is subtle (it involves the ℏ → 0 limit and Schwinger-Dyson
-    equations). Here we capture three necessary conditions:
+    limit" is the Yang-Mills Lagrangian. The precise meaning involves:
 
     1. **Stability:** The action is bounded below (the classical vacuum exists).
-       For Yang-Mills, S[A] = (1/4g²) ∫ Tr(F ∧ ⋆F) ≥ 0.
+    2. **Vacuum correspondence:** The action has a minimizer.
+    3. **Nondegeneracy:** The action is nontrivial.
+    4. **Schwinger-Dyson:** The Euler-Lagrange operator D of the action connects
+       to the quantum 2-point function: D_x W_2(x,y) = -i delta(x-y)
+       distributionally. This is the minimal non-trivial content relating the
+       quantum theory to the classical equations of motion.
 
-    2. **Vacuum correspondence:** The action has a minimizer (the classical
-       ground state configuration). The QFT vacuum should correspond to
-       quantum fluctuations around this classical minimum.
+    The `eulerLagrangeOp` parameter is the differential operator D arising from
+    the action via the variational principle: D phi = 0 are the classical field
+    equations (e.g., for Yang-Mills, D = d*F + [A, *F]).
 
-    3. **Nondegeneracy:** The action is nontrivial (not identically zero),
-       ensuring the QFT has genuine dynamics.
-
-    **TODO:** The full classical limit correspondence requires the
-    Schwinger-Dyson equations: for the Euler-Lagrange operator D of S,
-      D_x W₂(x,y) = -iδ(x-y)
-    This requires distributional calculus not yet formalized.
-
-    **Reference:** Glimm & Jaffe, *Quantum Physics*, Ch. 6 -/
--- @audit severity:WEAK type:incomplete-condition fix:add_schwinger_dyson reason:hasClassicalLimit only checks bounded-below/minimizer/nontrivial -- does not connect to actual YM equations via Schwinger-Dyson
-noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*} [Fintype FI] [DecidableEq FI]
+    **Reference:** Glimm & Jaffe, *Quantum Physics*, Ch. 6;
+    Streater & Wightman, *PCT, Spin and Statistics*, Ch. 3 -/
+noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*}
+    [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (_qft : WightmanTheory FI H)
-    (classicalAction : (MinkowskiSpace → ℝ) → ℝ) : Prop :=
+    (qft : WightmanTheory FI H)
+    (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
+    (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ) : Prop :=
   -- The action is bounded below (classical stability)
   (∃ (C : ℝ), ∀ φ : MinkowskiSpace → ℝ, classicalAction φ ≥ C) ∧
   -- The action has a minimizer (classical vacuum configuration)
   (∃ φ₀ : MinkowskiSpace → ℝ,
     ∀ φ : MinkowskiSpace → ℝ, classicalAction φ₀ ≤ classicalAction φ) ∧
   -- The action is nontrivial
-  (∃ φ : MinkowskiSpace → ℝ, classicalAction φ ≠ 0)
+  (∃ φ : MinkowskiSpace → ℝ, classicalAction φ ≠ 0) ∧
+  -- Schwinger-Dyson: the EL operator D connects the quantum 2-point
+  -- function to the classical field equations (per user decision FIX-08).
+  -- Uses schwingerDysonCondition which references both qft and eulerLagrangeOp.
+  schwingerDysonCondition qft eulerLagrangeOp
 
 /-! ### Wightman functions (n-point functions) -/
 
