@@ -128,15 +128,32 @@ instance : Encodable LatticeHamiltonianDesc where
 
 /-- `LatticeHamiltonianDesc` is `Primcodable`, which is required to
 state computability-theoretic results (e.g., `ComputablePred`) about
-predicates on lattice Hamiltonian descriptions. -/
+predicates on lattice Hamiltonian descriptions.
+
+The proof constructs the `prim` field directly. The key observation is:
+  `Encodable.encode (decode n : Option LatticeHamiltonianDesc) = if 2 ≤ n then n + 1 else 0`
+The function `n ↦ if 2 ≤ n then n + 1 else 0` is primitive recursive:
+  - f(0) = 0 (casesOn base)
+  - f(1) = 0 (second casesOn base)
+  - f(n+2) = n + 3 = succ ∘ succ ∘ succ applied to n (computable via casesOn1) -/
 instance : Primcodable LatticeHamiltonianDesc where
-  prim := sorry
-  -- SORRY STATUS: Primcodable instance for LatticeHamiltonianDesc
-  -- DIFFICULTY: Easy-Medium
-  -- STRATEGY: Show that n ↦ encode (decode n : Option LatticeHamiltonianDesc)
-  --   is primitive recursive. This is essentially:
-  --   n ↦ if 2 ≤ n then n + 1 else 0, which is primrec.
-  -- REFERENCE: Mathlib.Computability.Primrec.Basic
+  prim := by
+    apply Nat.Primrec.of_eq
+    · exact Nat.Primrec.casesOn1 0
+        (Nat.Primrec.casesOn1 0
+          (Nat.Primrec.succ.comp
+            (Nat.Primrec.succ.comp
+              (Nat.Primrec.succ.comp Nat.Primrec.id))))
+    · intro n
+      -- Goal: [casesOn1 construction](n) = encode (decode n)
+      -- decode n = if 2 ≤ n then some ⟨n, _⟩ else none
+      -- encode (some x) = x.localDim + 1; encode none = 0
+      -- casesOn1 computation: f(0) = 0, f(1) = 0, f(n+2) = (n+2)+1
+      simp only [Encodable.decode]
+      match n with
+      | 0 => rfl
+      | 1 => rfl
+      | n + 2 => rfl
 
 /-- The spectral gap of the Hamiltonian on a finite lattice (Z/LZ)^2.
     Defined as gap(H_L) = E_1(L) - E_0(L), where E_0 and E_1 are the two
