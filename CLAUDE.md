@@ -546,7 +546,7 @@ Always keep in mind: **physical realism vs mathematical abstraction**. A definit
 The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** — each session should build on prior sessions, avoid repeating mistakes, and expand the frontier of what's been formally verified. The session journal, sorry-db, and this audit protocol are the institutional memory.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-17T19:25:50-06:00 -->
+<!-- Last updated: 2026-03-17T19:47:10-06:00 -->
 
 ## Current Project State
 
@@ -558,10 +558,10 @@ warning: PhysProof/Targets/MassGapFromOS.lean:233:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 122
-- Done: 159 (genuine proofs)
-- Vacuous: 7 (trivial/True — not real proofs)
-- Ready: 122
+- Open: 140
+- Done: 160 (genuine proofs)
+- Vacuous: 6 (trivial/True — not real proofs)
+- Ready: 140
 - Blocked: 0
 - Stuck: 0
 
@@ -580,10 +580,11 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       54 sessions
+       55 sessions
 
 ### Next Priority
-1. Continue restoring remaining ~31 fake proofs (from the 39 found)
-2. Prove `gapDetectorUnary_correct` Phase 3 loop invariant
-3. Fix remaining True-typed structure fields (Connection, Curvature, WightmanAxioms covariance)
-4. Prove `SO(n) connected` and `SU(n)/SO(n) simple` in CompactSimple
+1. Merge FockSpace agent when it completes
+2. Fix remaining ~10 fake proofs (Curvature True fields, FockSpace True theorems, SchrodingerEquation)
+3. Continue `gapDetectorUnary_correct` BF trace
+4. Prove Pauli commutation relations (easy matrix computation)
+5. Prove `givensRotation_orthogonal` (cos²+sin²=1 in Finset sum form)

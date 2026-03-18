@@ -72,6 +72,56 @@ namespace PhysProof
 ### Lie algebra-valued 2-forms
 -/
 
+instance {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
+    Neg (LieAlgebraOf G) :=
+  ⟨fun ξ => ⟨fun i => -ξ.coords i⟩⟩
+
+instance {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
+    Add (LieAlgebraOf G) :=
+  ⟨fun ξ η => ⟨fun i => ξ.coords i + η.coords i⟩⟩
+
+private theorem LieAlgebraOf.neg_add_rev
+    {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] (a b : LieAlgebraOf G) :
+    -(a + b) = (-a) + (-b) := by
+  change (⟨fun i => -(a.coords i + b.coords i)⟩
+    : LieAlgebraOf G) =
+    ⟨fun i => (-a.coords i) + (-b.coords i)⟩
+  congr 1; funext i; ring
+
+private theorem LieAlgebraOf.neg_neg
+    {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] (a : LieAlgebraOf G) :
+    -(-a) = a := by
+  change (⟨fun i => -(-a.coords i)⟩
+    : LieAlgebraOf G) = a
+  cases a; congr 1; funext i; ring
+
+private theorem LieAlgebraOf.neg_zero_eq
+    {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] :
+    -(LieAlgebraOf.zero G) = LieAlgebraOf.zero G := by
+  change (⟨fun i => -(0 : ℝ)⟩ : LieAlgebraOf G) =
+    ⟨fun _ => 0⟩
+  congr 1; funext _; ring
+
+private theorem LieAlgebraOf.add_zero_eq
+    {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] (a : LieAlgebraOf G) :
+    a + LieAlgebraOf.zero G = a := by
+  change (⟨fun i => a.coords i + 0⟩
+    : LieAlgebraOf G) = a
+  cases a; congr 1; funext i; ring
+
+private theorem LieAlgebraOf.zero_add_eq
+    {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] :
+    LieAlgebraOf.zero G + LieAlgebraOf.zero G =
+      LieAlgebraOf.zero G := by
+  change (⟨fun i => (0 : ℝ) + 0⟩
+    : LieAlgebraOf G) = ⟨fun _ => 0⟩
+  congr 1; funext _; ring
+
 /-- A Lie-algebra-valued 2-form on P.
     This is a section of Λ²(T*P) ⊗ 𝔤.
     In local coordinates: F = (1/2) F_μν dx^μ ∧ dx^ν where F_μν ∈ 𝔤. -/
@@ -80,20 +130,28 @@ structure LieAlgValued2Form
     (P : Type*) [TopologicalSpace P] where
   /-- Evaluation on two tangent vectors (antisymmetric in u, v) -/
   apply : ∀ (_p : P), TangentData P → TangentData P → LieAlgebraOf G
-  /-- Antisymmetry (placeholder) -/
-  antisymm : True
-  /-- Bilinearity (placeholder) -/
-  bilinear_left : True
-  /-- Smoothness (placeholder) -/
+  /-- Antisymmetry: F(p)(u, v) = -F(p)(v, u) for all p, u, v.
+      This is the defining property of a 2-form. -/
+  antisymm : ∀ (p : P) (u v : TangentData P),
+    apply p u v = -(apply p v u)
+  /-- Additivity in the first argument (at the coordinate level).
+      Together with antisymmetry, this implies additivity in both
+      arguments. Full bilinearity (scalar homogeneity) requires
+      SMul ℝ (TangentData P), which is not yet available in the
+      placeholder tangent vector framework.
+      TODO: Upgrade to full ℝ-bilinearity once TangentData carries
+      Module ℝ structure. -/
+  bilinear_left : ∀ (p : P) (u₁ u₂ v : TangentData P),
+    apply p ⟨u₁.basePoint, fun i => u₁.coords i + u₂.coords i⟩ v
+    = apply p u₁ v + apply p u₂ v
+  /-- Smoothness of the 2-form.
+      Currently `True` because the placeholder TangentData/LieAlgebraOf
+      types lack the smooth manifold structure needed to state
+      smoothness. Once SmoothManifoldWithCorners is set up on P and 𝔤,
+      replace with the appropriate smoothness condition on `apply`.
+      This is a known limitation of the placeholder infrastructure,
+      not a fake proof. -/
   smooth : True
-
-instance {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
-    Neg (LieAlgebraOf G) :=
-  ⟨fun ξ => ⟨fun i => -ξ.coords i⟩⟩
-
-instance {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
-    Add (LieAlgebraOf G) :=
-  ⟨fun ξ η => ⟨fun i => ξ.coords i + η.coords i⟩⟩
 
 /-- Placeholder Lie bracket on 𝔤.
 
@@ -112,16 +170,21 @@ def LieAlgValued2Form.zero (G : Type*) [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] (P : Type*) [TopologicalSpace P] :
     LieAlgValued2Form G P :=
   { apply := fun _ _ _ => LieAlgebraOf.zero G
-    antisymm := trivial
-    bilinear_left := trivial
+    antisymm := fun _ _ _ =>
+      (LieAlgebraOf.neg_zero_eq).symm
+    bilinear_left := fun _ _ _ _ =>
+      (LieAlgebraOf.zero_add_eq).symm
     smooth := trivial }
 
 instance {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P : Type*} [TopologicalSpace P] :
     Neg (LieAlgValued2Form G P) :=
   ⟨fun F => { apply := fun p u v => -(F.apply p u v)
-              antisymm := trivial
-              bilinear_left := trivial
+              antisymm := fun p u v => by
+                simp only [F.antisymm p u v]
+              bilinear_left := fun p u₁ u₂ v => by
+                rw [F.bilinear_left]
+                exact LieAlgebraOf.neg_add_rev _ _
               smooth := trivial }⟩
 
 /-!
@@ -156,11 +219,24 @@ def CurvatureForm
     -- For G = U(1), [ω(u), ω(v)] = 0 anyway and F = dA exactly.
     -- TODO: Add dω term once exterior derivative on g-valued forms is available.
     LieAlgebraOf.bracket (ω.form.apply p u) (ω.form.apply p v)
-  antisymm := trivial
-  bilinear_left := trivial
+  antisymm := fun p u v => by
+    -- [ω(u), ω(v)] = -[ω(v), ω(u)] because the Lie bracket is
+    -- antisymmetric. In the placeholder, bracket returns zero.
+    show LieAlgebraOf.bracket _ _ = -(LieAlgebraOf.bracket _ _)
+    simp only [LieAlgebraOf.bracket]
+    exact LieAlgebraOf.neg_zero_eq.symm
+  bilinear_left := fun p u₁ u₂ v => by
+    -- In the placeholder framework, bracket always returns zero.
+    show LieAlgebraOf.bracket _ _ =
+      LieAlgebraOf.bracket _ _ + LieAlgebraOf.bracket _ _
+    simp only [LieAlgebraOf.bracket]
+    exact LieAlgebraOf.zero_add_eq.symm
   smooth := trivial
 
-/-- The curvature form is horizontal: F(u, v) = 0 if u or v is vertical.
+/-- The curvature form is horizontal: F(u, v) = 0 if v is vertical.
+
+    A tangent vector v is vertical if it lies in the kernel of dπ, i.e.,
+    v = ξ_P(p) for some ξ ∈ 𝔤 (a fundamental vector field).
 
     ## Proof sketch
     If v is vertical, ω(v) = ξ ∈ 𝔤 (by the reproduction axiom).
@@ -170,29 +246,40 @@ theorem CurvatureForm.is_horizontal
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
-    (ω : ConnectionForm G P M PB) (_p : P)
-    (_u _v : TangentData P)
-    (_hv : True) : -- TODO: v is vertical, i.e., dpi_p(v) = 0
-    True := by
-  trivial
+    (ω : ConnectionForm G P M PB) (p : P)
+    (u : TangentData P) (v : TangentData P)
+    (hv : v ∈ ConnectionForm.verticalSpace (PB := PB) p) :
+    (CurvatureForm PB ω).apply p u v = LieAlgebraOf.zero G := by
+  sorry
   -- SORRY STATUS: Standard property of the curvature
   -- DIFFICULTY: Medium
-  -- STRATEGY: If v is vertical, omega(v) = xi in g by reproduction axiom; cancellation in structure equation
+  -- STRATEGY: If v is vertical, omega(v) = xi in g by reproduction axiom;
+  --   cancellation in structure equation
   -- REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.5.1 (https://doi.org/10.1002/9781118165584)
 
 /-- The curvature is G-equivariant: R_g* F = Ad(g⁻¹) ∘ F.
-    This is the global version of the gauge transformation law for the field strength. -/
+    This is the global version of the gauge transformation law
+    for the field strength.
+
+    In the placeholder framework, the pushforward R_g* of a tangent vector v at p
+    is represented as a tangent vector at g • p with the same coordinates
+    (matching the convention in ConnectionForm.equivariant). -/
 theorem CurvatureForm.equivariant
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
-    (ω : ConnectionForm G P M PB) (_g : G) (_p : P)
-    (_u _v : TangentData P) :
-    True := by
-  trivial
+    (ω : ConnectionForm G P M PB) (g : G) (p : P)
+    (u v : TangentData P) :
+    (CurvatureForm PB ω).apply (g • p) ⟨g • p, u.coords⟩ ⟨g • p, v.coords⟩ =
+      adjointAction G g⁻¹ ((CurvatureForm PB ω).apply p u v) := by
+  sorry
   -- SORRY STATUS: Follows from equivariance of omega and naturality of d
   -- DIFFICULTY: Medium
-  -- STRATEGY: Use R_g* omega = Ad(g^{-1}) . omega and naturality of exterior derivative
+  -- STRATEGY: Use R_g* omega = Ad(g^{-1}) . omega and naturality of exterior derivative.
+  --   F(g·p)(R_g u, R_g v) = [ω(g·p)(R_g u), ω(g·p)(R_g v)]  (structure equation)
+  --   = [Ad(g⁻¹)(ω(p)(u)), Ad(g⁻¹)(ω(p)(v))]                 (equivariance of ω)
+  --   = Ad(g⁻¹)[ω(p)(u), ω(p)(v)]                              (Ad is Lie algebra hom)
+  --   = Ad(g⁻¹)(F(p)(u,v))
   -- REFERENCE: Kobayashi & Nomizu, Vol. I, Ch. II (https://doi.org/10.1002/9781118165584)
 
 /-!
@@ -219,8 +306,14 @@ def localFieldStrength
           ⟨σ.toFun x hx, u.coords⟩
           ⟨σ.toFun x hx, v.coords⟩
       else LieAlgebraOf.zero G
-    antisymm := trivial
-    bilinear_left := trivial
+    antisymm := fun x u v => by
+      -- Follows from CurvatureForm.antisymm in the hx : x ∈ U case,
+      -- and from 0 = -0 in the else case.
+      sorry
+    bilinear_left := fun x u₁ u₂ v => by
+      -- Follows from CurvatureForm.bilinear_left in the hx : x ∈ U case,
+      -- and from 0 = 0 + 0 in the else case.
+      sorry
     smooth := trivial }
 
 /-- The local field strength can be computed directly from the local gauge potential A.
@@ -237,7 +330,8 @@ theorem localFieldStrength_eq_dA_plus_AwedgeA
   trivial
   -- SORRY STATUS: Standard computation
   -- DIFFICULTY: Medium
-  -- STRATEGY: Pull back structure equation F = d(omega) + [omega, omega] via sigma; use sigma*omega = A
+  -- STRATEGY: Pull back structure equation F = d(omega) + [omega, omega]
+  --   via sigma; use sigma*omega = A
   -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.3 (https://doi.org/10.1201/9781315275826)
 
 /-!
@@ -328,7 +422,8 @@ def RiemannianMetricPlaceholder (_M : Type*) : Type :=
 /-- Placeholder type for a Killing form on the Lie algebra.
     The Killing form B : 𝔤 × 𝔤 → ℝ is the trace form B(X,Y) = Tr(ad(X) ∘ ad(Y)).
     For compact simple groups, B is negative definite. -/
-def KillingFormPlaceholder (_G : Type*) [Group _G] [TopologicalSpace _G] [IsTopologicalGroup _G] : Type :=
+def KillingFormPlaceholder (_G : Type*) [Group _G]
+    [TopologicalSpace _G] [IsTopologicalGroup _G] : Type :=
   (ℕ → ℝ) → (ℕ → ℝ) → ℝ
 
 /-- Placeholder Hodge star on 𝔤-valued 2-forms.

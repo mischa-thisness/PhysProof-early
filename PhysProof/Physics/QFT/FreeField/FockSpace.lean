@@ -279,72 +279,170 @@ theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
   -- STRATEGY: ‖Ω‖² = ∑ₙ ‖Ωₙ‖² = ‖1‖² + 0 + 0 + ... = 1
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
+/-! ### Sector maps for creation and annihilation -/
+
+/-- The creation component map on sector n: given f ∈ h and ψ ∈ S^n(h),
+    produces √(n+1) · Sym(f ⊗ ψ) ∈ S^(n+1)(h).
+
+    This is the linear map that inserts a particle with wavefunction f into
+    the n-particle state ψ, symmetrizes, and scales by the combinatorial
+    factor √(n+1).
+
+    Mathematically: for ψ = ψ₁ ⊗ₛ ... ⊗ₛ ψₙ,
+      creationComponent f ψ = √(n+1) · (f ⊗ₛ ψ₁ ⊗ₛ ... ⊗ₛ ψₙ)
+
+    This map is well-defined on the symmetric power quotient because
+    inserting f and then symmetrizing is invariant under permutations
+    of the original factors. -/
+noncomputable def creationComponent (f : h) (n : ℕ) :
+    BosonNParticleSpace h n →ₗ[ℂ] BosonNParticleSpace h (n + 1) :=
+  sorry
+  -- SORRY STATUS: Sector-to-sector creation map
+  -- DIFFICULTY: hard
+  -- STRATEGY: Build the map in stages:
+  --   (1) Lift ψ ∈ Sym[ℂ]^n h to a representative in ⨂[ℂ]^n h
+  --       (via the universal property / induction on generators)
+  --   (2) Form f ⊗ ψ ∈ ⨂[ℂ]^(n+1) h using Fin.cons or PiTensorProduct
+  --   (3) Apply SymmetricPower.mk to project to Sym[ℂ]^(n+1) h
+  --   (4) Scale by √(n+1) : ℂ
+  --   (5) Show well-definedness on the symmetric quotient
+  -- BLOCKER: Need to construct a map ⨂[ℂ]^n h → ⨂[ℂ]^(n+1) h that inserts
+  --   f as the 0th factor. This requires PiTensorProduct.tmulEquiv or similar.
+  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+
+/-- The annihilation component map on sector n+1: given f ∈ h and ψ ∈ S^(n+1)(h),
+    produces √(n+1) · ⟨f| ψ⟩ ∈ S^n(h), where ⟨f| contracts with one slot.
+
+    Mathematically: for ψ = ψ₀ ⊗ₛ ψ₁ ⊗ₛ ... ⊗ₛ ψₙ,
+      annihilationComponent f ψ = √(n+1) · ∑_{j=0}^{n} ⟨f, ψⱼ⟩ · (⊗ₛ_{i≠j} ψᵢ) / (n+1)
+                                 = (1/√(n+1)) · ∑_{j=0}^{n} ⟨f, ψⱼ⟩ · (⊗ₛ_{i≠j} ψᵢ)
+
+    Equivalently, this is the adjoint of creationComponent f n with respect
+    to the inner products on S^n(h) and S^(n+1)(h). -/
+noncomputable def annihilationComponent (f : h) (n : ℕ) :
+    BosonNParticleSpace h (n + 1) →ₗ[ℂ] BosonNParticleSpace h n :=
+  sorry
+  -- SORRY STATUS: Sector-to-sector annihilation (contraction) map
+  -- DIFFICULTY: hard
+  -- STRATEGY: Define via the universal property of the symmetric power:
+  --   On generators ψ₀ ⊗ₛ ... ⊗ₛ ψₙ ∈ Sym[ℂ]^(n+1) h, contract f with
+  --   each factor using the inner product ⟨f, ψⱼ⟩ₕ and return the
+  --   symmetrized remaining (n-1) factors, scaled by √(n+1).
+  -- BLOCKER: Requires inner product on h to define contraction, and
+  --   well-definedness on the symmetric quotient.
+  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+
+/-- The annihilation component is the adjoint of the creation component:
+    ⟨creationComponent f n ψ, φ⟩_{S^(n+1)} = ⟨ψ, annihilationComponent f n φ⟩_{S^n}
+
+    This is the fundamental adjointness relation between creation and annihilation
+    on each sector. It is the sector-level version of a†(f)* = a(f). -/
+theorem annihilationComponent_adjoint (f : h) (n : ℕ)
+    (ψ : BosonNParticleSpace h n) (φ : BosonNParticleSpace h (n + 1)) :
+    @inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner
+      (creationComponent h f n ψ) φ =
+    @inner ℂ _ (BosonNParticleSpace.instInnerProductSpace h n).toInner
+      ψ (annihilationComponent h f n φ) := by
+  sorry
+  -- SORRY STATUS: Adjointness of creation/annihilation sector maps
+  -- DIFFICULTY: medium (once sector maps are concrete)
+  -- STRATEGY: Direct computation using the inner product formulas on
+  --   symmetric tensor powers.
+  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+
 /-! ### Creation and annihilation operators -/
 
 /-- Creation operator a†(f) on F₊(h) for f ∈ h.
 
-    (a†(f)Ψ)ₙ = √(n+1) · Sₙ(f ⊗ Ψₙ₋₁)
+    (a†(f)Ψ)ₙ₊₁ = creationComponent f n (Ψₙ)
 
-    where Sₙ is the symmetrization projection onto S^n(h).
-    The creation operator adds a particle with wavefunction f to the state.
+    The creation operator maps each n-particle component of Ψ to the
+    (n+1)-particle sector via the creation component map. It adds a
+    particle with wavefunction f to the state.
 
     Note: a†(f) is an unbounded operator defined on finite-particle states
-    (states with Ψₙ = 0 for n sufficiently large). Its domain is dense in F_+(h). -/
+    (states with Ψₙ = 0 for n sufficiently large). Its domain is dense in F_+(h).
+
+    The operator is defined component-wise using `creationComponent`, with
+    the lp membership (square-summability of the output) sorry'd. -/
 noncomputable def creation (f : h) : BoseFockSpace h → BoseFockSpace h :=
-  sorry
-  -- SORRY STATUS: Creation operator on bosonic Fock space
-  -- DIFFICULTY: medium (now that Fock space is concrete)
-  -- STRATEGY: Define component-wise:
-  --   (a†(f)Ψ)ₙ = √(n+1) · Sₙ(f ⊗ Ψₙ₋₁)
-  --   Need to: (1) extract component Ψₙ₋₁ from lp element,
-  --   (2) form tensor product f ⊗ Ψₙ₋₁ in ⨂[ℂ]^n h,
-  --   (3) project to Sym[ℂ]^n h via SymmetricPower.mk,
-  --   (4) scale by √(n+1),
-  --   (5) show result is in lp (square-summable).
+  fun Ψ =>
+    let component : (n : ℕ) → BosonNParticleSpace h n := fun n =>
+      match n with
+      | 0     => 0  -- a†(f) contributes nothing to the 0-particle sector
+      | n + 1 => creationComponent h f n (Ψ.1 n)
+    ⟨component, sorry⟩
+  -- SORRY STATUS: Memℓp proof for creation operator output
+  -- DIFFICULTY: hard (requires domain restriction for honest treatment)
+  -- STRATEGY: Need to show ∑ₙ ‖(a†(f)Ψ)ₙ‖² < ∞. This requires
+  --   ‖creationComponent f n ψₙ‖ ≤ √(n+1)·‖f‖·‖ψₙ‖ and the bound
+  --   ∑ₙ (n+1)·‖f‖²·‖Ψₙ‖² < ∞ for suitable Ψ.
+  --   For generic Ψ ∈ lp this may diverge — a†(f) is unbounded.
+  --   The correct domain is finite-particle states (Ψₙ = 0 for n ≫ 0).
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- Annihilation operator a(f) on F₊(h) for f ∈ h.
 
-    (a(f)Ψ)ₙ = √(n+1) · ⟨f, Ψₙ₊₁(·, ...)⟩
+    (a(f)Ψ)ₙ = annihilationComponent f n (Ψₙ₊₁)
 
-    (contraction with f in the first slot of the (n+1)-particle sector).
-    The annihilation operator removes a particle with wavefunction f. -/
+    The annihilation operator maps each (n+1)-particle component of Ψ to the
+    n-particle sector via the annihilation component map (contraction with f).
+    It removes a particle with wavefunction f from the state.
+
+    Note: Like creation, a(f) is unbounded. It is defined on finite-particle
+    states and extended by closure. -/
 noncomputable def annihilation (f : h) : BoseFockSpace h → BoseFockSpace h :=
-  sorry
-  -- SORRY STATUS: Annihilation operator on bosonic Fock space
-  -- DIFFICULTY: medium (now that Fock space is concrete)
-  -- STRATEGY: Define component-wise:
-  --   (a(f)Ψ)ₙ = √(n+1) · contraction of f with Ψₙ₊₁
-  --   Need to: (1) extract Ψₙ₊₁ from lp element,
-  --   (2) contract f with the first slot (inner product in one variable),
-  --   (3) scale by √(n+1),
-  --   (4) show result is in lp.
+  fun Ψ =>
+    let component : (n : ℕ) → BosonNParticleSpace h n := fun n =>
+      annihilationComponent h f n (Ψ.1 (n + 1))
+    ⟨component, sorry⟩
+  -- SORRY STATUS: Memℓp proof for annihilation operator output
+  -- DIFFICULTY: hard (requires domain restriction for honest treatment)
+  -- STRATEGY: Need ∑ₙ ‖(a(f)Ψ)ₙ‖² < ∞. Requires
+  --   ‖annihilationComponent f n ψₙ₊₁‖ ≤ √(n+1)·‖f‖·‖ψₙ₊₁‖.
+  --   Like creation, a(f) is unbounded; honest treatment needs domain restriction.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
-omit [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] in
 /-- The creation operator is the adjoint of the annihilation operator:
     ⟨a†(f)Φ, Ψ⟩ = ⟨Φ, a(f)Ψ⟩ for all Φ, Ψ in appropriate domains.
+
+    This follows from the sector-level adjointness `annihilationComponent_adjoint`
+    and the definition of the inner product on lp as ∑'ₙ ⟨Φₙ, Ψₙ⟩.
+
     TODO: State properly once unbounded operator adjoint interface
-    from Analysis.UnboundedOperator.Adjoint is connected. -/
-theorem creation_adjoint (_f : h) :
-    True := by
-  trivial
+    from Analysis.UnboundedOperator.Adjoint is connected. The current
+    statement uses the Fock space inner product directly. -/
+theorem creation_adjoint (f : h) (Φ Ψ : BoseFockSpace h) :
+    @inner ℂ _ (instInnerProductSpace h).toInner (creation h f Φ) Ψ =
+    @inner ℂ _ (instInnerProductSpace h).toInner Φ (annihilation h f Ψ) := by
+  sorry
+  -- SORRY STATUS: Creation/annihilation adjointness on Fock space
+  -- DIFFICULTY: medium (once sector adjointness is proved)
+  -- STRATEGY: Unfold inner product as ∑'ₙ ⟨(a†(f)Φ)ₙ, Ψₙ⟩, rearrange using
+  --   annihilationComponent_adjoint, re-index the sum.
+  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- **Canonical Commutation Relations (CCR):**
     [a(f), a†(g)] = ⟨f, g⟩ · I   for f, g ∈ h.
 
     This is the fundamental algebraic relation of bosonic quantum field theory.
-    It encodes the Heisenberg uncertainty principle and Bose-Einstein statistics. -/
+    It encodes the Heisenberg uncertainty principle and Bose-Einstein statistics.
+
+    The proof proceeds sector by sector: on the n-particle sector,
+    (a(f)a†(g) - a†(g)a(f))Ψₙ = ⟨f,g⟩ Ψₙ, which follows from the
+    definition of the creation/annihilation component maps and the
+    inner product on h. -/
 theorem ccr (f g : h) (Ψ : BoseFockSpace h) :
     annihilation h f (creation h g Ψ) -
     creation h g (annihilation h f Ψ) =
     (inner (𝕜 := ℂ) f g : ℂ) • Ψ := by
   sorry
   -- SORRY STATUS: Canonical commutation relations
-  -- DIFFICULTY: medium (once creation/annihilation are concrete)
-  -- STRATEGY: Direct computation from the definitions of a(f) and a†(g)
-  --   acting on n-particle sectors. The key identity is:
-  --   (a(f)a†(g) - a†(g)a(f))Ψ = ⟨f,g⟩Ψ component by component.
+  -- DIFFICULTY: medium (once creation/annihilation sector maps are concrete)
+  -- STRATEGY: Show equality component-wise in each sector. On sector n:
+  --   (a(f)a†(g))ₙ Ψ = annihilationComponent f n (creationComponent g n Ψₙ)
+  --   (a†(g)a(f))ₙ Ψ = creationComponent g (n-1) (annihilationComponent f (n-1) Ψₙ)
+  --   Their difference is ⟨f,g⟩ · Ψₙ by the symmetric power identity.
   -- REFERENCE: Reed & Simon Vol. I, Section VIII.5
 
 end BoseFockSpace

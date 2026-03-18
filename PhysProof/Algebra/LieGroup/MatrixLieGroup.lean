@@ -244,39 +244,40 @@ noncomputable def expMap (n : ℕ) (X : LieAlg n) : SpecialUnitaryGroup n :=
 -- The generators of SU(2) are T_a = σ_a / 2 ∈ 𝔰𝔲(2).
 namespace SU2
 
-/-- T₁ = σ₁/(2i) = [[0, i/2], [i/2, 0]] (skew-Hermitian, traceless) -/
+/-- T₁ = σ₁/(2i) = -iσ₁/2 = [[0, -i/2], [-i/2, 0]] (skew-Hermitian, traceless) -/
 def T₁ : LieAlg 2 :=
-  ⟨!![0, Complex.I/2; Complex.I/2, 0], by
+  ⟨!![0, -(Complex.I/2); -(Complex.I/2), 0], by
     constructor
     · -- skew-Hermitian: conjTranspose = -matrix
       ext i j; fin_cases i <;> fin_cases j <;>
         simp [Matrix.conjTranspose_apply, Complex.conj_I] <;> ring
     · -- traceless
-      show !![0, Complex.I/2; Complex.I/2, 0].trace = 0
+      show !![0, -(Complex.I/2); -(Complex.I/2), 0].trace = 0
       simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Matrix.of_apply,
             Matrix.cons_val_zero, Matrix.cons_val_one]⟩
 
-/-- T₂ = σ₂/(2i) = [[0, 1/2], [-1/2, 0]] (skew-Hermitian, traceless) -/
+/-- T₂ = σ₂/(2i) = -iσ₂/2 = [[0, -1/2], [1/2, 0]] (skew-Hermitian, traceless)
+    where σ₂ = [[0, -i], [i, 0]], so σ₂/(2i) = [[0, -1/2], [1/2, 0]]. -/
 def T₂ : LieAlg 2 :=
-  ⟨!![0, 1/2; -1/2, 0], by
+  ⟨!![(0 : ℂ), -1/2; 1/2, 0], by
     constructor
     · -- skew-Hermitian: conjTranspose = -matrix
       ext i j; fin_cases i <;> fin_cases j <;>
         simp [Matrix.conjTranspose_apply] <;> norm_num
     · -- traceless
-      show !![0, 1/2; -1/2, 0].trace = 0
+      show !![(0 : ℂ), -1/2; 1/2, 0].trace = 0
       simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Matrix.of_apply,
             Matrix.cons_val_zero, Matrix.cons_val_one]⟩
 
-/-- T₃ = σ₃/(2i) = [[i/2, 0], [0, -i/2]] (skew-Hermitian, traceless) -/
+/-- T₃ = σ₃/(2i) = -iσ₃/2 = [[-i/2, 0], [0, i/2]] (skew-Hermitian, traceless) -/
 def T₃ : LieAlg 2 :=
-  ⟨!![(Complex.I/2 : ℂ), 0; 0, -(Complex.I/2)], by
+  ⟨!![-(Complex.I/2 : ℂ), 0; 0, (Complex.I/2)], by
     constructor
     · -- skew-Hermitian: conjTranspose = -matrix
       ext i j; fin_cases i <;> fin_cases j <;>
         simp [Matrix.conjTranspose_apply, Complex.conj_I] <;> ring
     · -- traceless
-      show !![(Complex.I/2 : ℂ), 0; 0, -(Complex.I/2)].trace = 0
+      show !![-(Complex.I/2 : ℂ), 0; 0, (Complex.I/2)].trace = 0
       simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Matrix.of_apply,
             Matrix.cons_val_zero, Matrix.cons_val_one]⟩
 
@@ -289,28 +290,20 @@ def T₃ : LieAlg 2 :=
     This is the structure equation of the Lie algebra 𝔰𝔲(2) ≅ 𝔰𝔬(3). -/
 theorem pauli_comm_T1_T2 :
     (T₁.val * T₂.val - T₂.val * T₁.val : Matrix (Fin 2) (Fin 2) ℂ) = T₃.val := by
-  sorry
-  -- SORRY STATUS: [T₁, T₂] = T₃ — direct matrix computation
-  -- DIFFICULTY: Easy (decidable by norm_num / native_decide on 2×2 matrices)
-  -- STRATEGY: Expand the matrix product using Fin 2 cases, then simplify
-  --   using Complex.I properties. Each entry is a simple complex arithmetic check.
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Example 3.27
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [T₁, T₂, T₃] <;> ring
 
 /-- [T₂, T₃] = T₁ — cyclic permutation of the 𝔰𝔲(2) structure constants. -/
 theorem pauli_comm_T2_T3 :
     (T₂.val * T₃.val - T₃.val * T₂.val : Matrix (Fin 2) (Fin 2) ℂ) = T₁.val := by
-  sorry
-  -- SORRY STATUS: [T₂, T₃] = T₁ — direct matrix computation
-  -- DIFFICULTY: Easy
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Example 3.27
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [T₁, T₂, T₃] <;> ring
 
 /-- [T₃, T₁] = T₂ — cyclic permutation of the 𝔰𝔲(2) structure constants. -/
 theorem pauli_comm_T3_T1 :
     (T₃.val * T₁.val - T₁.val * T₃.val : Matrix (Fin 2) (Fin 2) ℂ) = T₂.val := by
-  sorry
-  -- SORRY STATUS: [T₃, T₁] = T₂ — direct matrix computation
-  -- DIFFICULTY: Easy
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Example 3.27
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [T₁, T₂, T₃] <;> ring_nf <;> simp <;> ring
 
 end SU2
 
