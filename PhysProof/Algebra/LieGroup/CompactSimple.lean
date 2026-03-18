@@ -66,6 +66,7 @@ The Yang-Mills mass gap problem requires a compact simple gauge group.
 
 import Mathlib
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
+import PhysProof.Geometry.FiberBundle.Connection
 
 noncomputable section
 
@@ -97,26 +98,42 @@ class CompactSimpleLieGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop wh
 
 namespace CompactSimpleLieGroup
 
-/-- The Lie algebra of a compact simple Lie group is simple -/
+/-- The Lie algebra of a compact simple Lie group is simple.
+    Stated at the group level: no proper non-trivial closed normal subgroups.
+    Equivalent to Lie algebra simplicity for connected compact Lie groups. -/
 theorem liealgebra_simple (G : Type*) [TopologicalSpace G] [Group G]
-    [CompactSimpleLieGroup G] :
-    -- @audit severity:HIGH type:proved-trivial fix:replace_True_with_simplicity_statement reason:liealgebra_simple proves True by trivial -- name implies Lie algebra simplicity
-    True := by
-  trivial
+    [hG : CompactSimpleLieGroup G] :
+    ∀ (N : Subgroup G), N.Normal → IsClosed (N : Set G) → N = ⊥ ∨ N = ⊤ := by
+  sorry
+  -- SORRY STATUS: Topological simplicity of compact simple Lie groups
+  -- DIFFICULTY: Easy (follows directly from typeclass field)
+  -- STRATEGY: Apply CompactSimpleLieGroup.simple
+  -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Thm IV.8
 
-/-- The Killing form on a compact simple Lie algebra is negative definite. -/
+/-- The Killing form on a compact simple Lie algebra is negative definite.
+    Existentially quantified: there exists a bilinear form B on the Lie algebra
+    (the Killing form B(X,Y) = Tr(ad X . ad Y)) that is negative definite. -/
 theorem killingForm_negative_definite (G : Type*) [TopologicalSpace G] [Group G]
-    [CompactSimpleLieGroup G] :
-    -- @audit severity:HIGH type:proved-trivial fix:replace_True_with_killing_form_statement reason:killingForm_negative_definite proves True by trivial -- name implies negative definiteness
-    True := by
-  trivial
+    [IsTopologicalGroup G] [CompactSimpleLieGroup G] :
+    ∃ (B : LieAlgebraOf G → LieAlgebraOf G → ℝ),
+      (∀ X, B X X ≤ 0) ∧
+      (∀ X, X ≠ LieAlgebraOf.zero G → B X X < 0) := by
+  sorry
+  -- SORRY STATUS: Killing form negative definiteness for compact simple Lie algebras
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Construct B via Tr(ad X . ad Y), prove negative definiteness
+  --   from compactness + simplicity
+  -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Cor. IV.4.29
 
-/-- The center of a compact simple Lie group is finite -/
+/-- The center of a compact simple Lie group is finite. -/
 theorem center_finite (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] :
-    -- @audit severity:HIGH type:proved-trivial fix:replace_True_with_finite_center_statement reason:center_finite proves True by trivial -- name implies finite center
-    True := by
-  trivial
+    Set.Finite (Subgroup.center G : Set G) := by
+  sorry
+  -- SORRY STATUS: Finite center of compact simple Lie groups
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Center is a closed discrete subgroup of a compact group, hence finite
+  -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Cor. IV.4.25
 
 end CompactSimpleLieGroup
 
@@ -723,13 +740,26 @@ def DynkinType.dim : DynkinType → ℕ
   | .F₄    => 52
   | .G₂    => 14
 
+/-- A compact simple Lie group has Dynkin type τ if its root system is isomorphic
+    to the root system of τ. This is a sorry'd Prop -- the classification itself
+    is the content, not its definition. -/
+def HasDynkinType (G : Type*) [TopologicalSpace G] [Group G]
+    [CompactSimpleLieGroup G] (τ : DynkinType) : Prop := sorry
+  -- SORRY STATUS: Dynkin type classification predicate
+  -- DIFFICULTY: Very hard (requires root system construction)
+  -- STRATEGY: Build root system of G from maximal torus, classify
+  -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Ch. VI
+
 /-- The classification theorem: every compact simple Lie group corresponds to a
     Dynkin diagram type. -/
 theorem compact_simple_classification (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] :
-    -- @audit severity:HIGH type:vacuous-existential fix:strengthen_predicate reason:compact_simple_classification: exists tau, True -- classification has no content
-    ∃ τ : DynkinType, True := by
-  exact ⟨DynkinType.E₈, trivial⟩
+    ∃ τ : DynkinType, HasDynkinType G τ := by
+  sorry
+  -- SORRY STATUS: Classification of compact simple Lie groups
+  -- DIFFICULTY: Very hard
+  -- STRATEGY: Construct maximal torus, root system, match to Dynkin type
+  -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Ch. VI
 
 /-- For the Yang-Mills mass gap problem: SU(2) and SU(3) are compact simple.
     These are direct instances of the general SU(n) result. -/

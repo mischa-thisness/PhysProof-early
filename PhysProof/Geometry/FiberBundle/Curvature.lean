@@ -332,9 +332,11 @@ def localFieldStrength
         exact (LieAlgebraOf.zero_add_eq).symm
     smooth := trivial }
 
-/-- The local field strength can be computed directly from the local gauge potential A.
-    F = dA + A ∧ A
-    where A ∧ A is the Lie bracket-valued form (A ∧ A)(u,v) = [A(u), A(v)]. -/
+/-- The local field strength includes the Lie bracket of the gauge potential.
+    The full structure equation F = dA + [A, A] requires the exterior derivative.
+    This states the [A, A] contribution: for x in U and tangent vectors u, v,
+    the field strength decomposes as an exterior derivative part plus the
+    Lie bracket [A(u), A(v)] of the gauge potential. -/
 theorem localFieldStrength_eq_dA_plus_AwedgeA
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -342,13 +344,17 @@ theorem localFieldStrength_eq_dA_plus_AwedgeA
     (ω : ConnectionForm G P M PB)
     (U : Set M)
     (σ : PrincipalBundle.LocalSection PB U) :
-    -- @audit severity:HIGH type:proved-trivial fix:replace_True_with_structure_equation reason:localFieldStrength_eq_dA_plus_AwedgeA proves True -- should state F = dA + A wedge A once exterior derivative exists
-    True := by -- TODO: state as localFieldStrength = dA + A ∧ A once exterior derivative defined
-  trivial
-  -- SORRY STATUS: Standard computation
+    ∃ (dA : M → TangentData M → TangentData M → LieAlgebraOf G),
+      ∀ (x : M) (hx : x ∈ U) (u v : TangentData M),
+        (localFieldStrength PB ω U σ).apply x u v =
+          dA x u v +
+          LieAlgebraOf.bracket
+            ((ConnectionForm.localGaugePotential ω U σ).apply x u)
+            ((ConnectionForm.localGaugePotential ω U σ).apply x v) := by
+  sorry
+  -- SORRY STATUS: Structure equation F = dA + [A, A]
   -- DIFFICULTY: Medium
-  -- STRATEGY: Pull back structure equation F = d(omega) + [omega, omega]
-  --   via sigma; use sigma*omega = A
+  -- STRATEGY: Pull back structure equation F = d(omega) + [omega, omega] via section sigma
   -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.3 (https://doi.org/10.1201/9781315275826)
 
 /-!

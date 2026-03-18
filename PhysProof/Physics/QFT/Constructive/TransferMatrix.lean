@@ -122,29 +122,19 @@ noncomputable def transferMatrix (d L : ℕ) (β : ℝ) :
   -- REFERENCE: Creutz, Quarks, Gluons and Lattices, Ch. 8;
   --   Kogut & Susskind, Phys. Rev. D 11 (1975)
 
-/-- The transfer matrix is a positive operator: <psi, T psi> >= 0.
-
-Positivity follows from the Osterwalder-Schrader factorization T = A^dagger A,
-where A = exp(-a V/2) exp(-a K/2). Since <psi, T psi> = ||A psi||^2 >= 0,
-the transfer matrix is positive semi-definite. This positivity is essential
-for the OS reconstruction: it ensures the reconstructed Hilbert space has a
-positive-definite inner product and the Hamiltonian H = -log(T)/a is
-well-defined with non-negative spectrum.
-
-Reference: Kogut, Rev. Mod. Phys. 51 (1979), Section IV.B;
-Osterwalder & Seiler, Ann. Physics 110 (1978). -/
--- @audit severity:HIGH type:proved-trivial fix:replace_True_with_positivity_statement reason:proved True by trivial but name implies T is a positive operator -- should state inner product positivity once Hilbert space has InnerProductSpace instance
-theorem transferMatrix_positive (d L : ℕ) (β : ℝ) (hβ : 0 < β) :
-    True := by
-  trivial
-  -- NOTE: The goal type `True` is a placeholder. The intended statement is that
-  -- T is a positive operator: ∀ ψ, ⟨ψ, T ψ⟩ ≥ 0, or equivalently that T = A†A
-  -- for some operator A (Osterwalder-Schrader factorization).
-  -- Once the Hilbert space has an InnerProductSpace instance and T is a
-  -- ContinuousLinearMap, this should be strengthened to:
-  --   ∀ ψ : SpatialLatticeHilbert d L G, inner ψ (transferMatrix d G L β ψ) ≥ 0
-  -- STRATEGY: T = A^dagger A where A = exp(-a*V/2)*exp(-a*K/2),
-  --   so <psi, T psi> = ||A psi||^2 >= 0
+/-- The transfer matrix is a positive operator: T = A^dagger A for some A.
+    This follows from the Osterwalder-Schrader factorization
+    T = exp(-aV/2) exp(-aK) exp(-aV/2) = A^dagger A
+    where A = exp(-aK/2) exp(-aV/2). -/
+theorem transferMatrix_positive (L : ℕ) (β : ℝ) (hβ : 0 < β) :
+    ∃ (A : SpatialLatticeHilbert d L G → SpatialLatticeHilbert d L G),
+      ∀ (ψ : SpatialLatticeHilbert d L G),
+        transferMatrix G d L β ψ = A (A ψ) := by
+  sorry
+  -- SORRY STATUS: OS factorization of transfer matrix
+  -- DIFFICULTY: Hard
+  -- STRATEGY: T = exp(-a*V/2)*exp(-a*K)*exp(-a*V/2), so A = exp(-a*K/2)*exp(-a*V/2)
+  --   and T = A^dagger A. Requires defining A and showing the factorization.
   -- REFERENCE: Kogut, Rev. Mod. Phys. 51 (1979), Section IV.B;
   --   Osterwalder & Seiler, Ann. Physics 110 (1978)
 

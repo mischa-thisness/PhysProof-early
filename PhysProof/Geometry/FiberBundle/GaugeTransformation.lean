@@ -243,6 +243,12 @@ noncomputable def gaugeActionOnConnection
     ConnectionForm G P M PB where
   form := {
     apply := fun p v => ω.form.apply (f.toFun p) v
+    linear_in_coords := by
+      intro p u v
+      -- Follows from ω's linearity; the base point mismatch (p vs f.toFun p)
+      -- in the constructed tangent vector is irrelevant in the placeholder
+      -- framework since only coords are used.
+      sorry
     smooth := trivial
   }
   reproduces_fundamental := by
@@ -341,11 +347,21 @@ def IsGaugeSlice (S : Set (ConnectionForm G P M PB)) : Prop :=
   ∀ ω : ConnectionForm G P M PB, ∃! ω', ω' ∈ S ∧ GaugeEquivalent ω ω'
 
 /-- The Gribov problem (Singer's theorem):
-    For a non-Abelian gauge theory, no smooth global gauge slice exists (placeholder). -/
-theorem gribov_no_global_gauge :
-    -- @audit severity:HIGH type:proved-trivial fix:replace_True_with_gribov_statement reason:gribov_no_global_gauge proves True -- name implies Singer theorem about non-existence of global gauge slices
-    True := by
-  trivial
+    For a non-abelian gauge theory over a non-trivial principal bundle,
+    no global gauge slice exists. This is the obstruction to naive gauge
+    fixing in non-abelian gauge theories.
+
+    The hypothesis requires the gauge group G to be non-abelian (excludes U(1)).
+    For abelian gauge theories, global gauge slices DO exist (e.g., Coulomb gauge). -/
+theorem gribov_no_global_gauge
+    (hG : ¬ ∀ (g h : G), g * h = h * g) :
+    ¬ ∃ (S : Set (ConnectionForm G P M PB)), IsGaugeSlice S := by
+  sorry
+  -- SORRY STATUS: Singer's theorem on Gribov copies
+  -- DIFFICULTY: Very hard
+  -- STRATEGY: Show the gauge orbit space A/G has non-trivial topology,
+  --   preventing a continuous global section
+  -- REFERENCE: Singer, Commun. Math. Phys. 60 (1978); Donaldson & Kronheimer Ch. 4
 
 end PhysProof
 
