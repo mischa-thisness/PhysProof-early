@@ -27,7 +27,8 @@ try:
     with open('.sorry-db') as f:
         s = json.load(f).get('stats', {})
     print(f\"- Open: {s.get('total', '?')}\")
-    print(f\"- Done: {s.get('done', '?')}\")
+    print(f\"- Done: {s.get('done', '?')} (genuine proofs)\")
+    print(f\"- Vacuous: {s.get('vacuous', 0)} (trivial/True — not real proofs)\")
     print(f\"- Ready: {s.get('ready', '?')}\")
     print(f\"- Blocked: {s.get('blocked', '?')}\")
     print(f\"- Stuck: {s.get('stuck', '?')}\")

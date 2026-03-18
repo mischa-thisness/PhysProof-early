@@ -14,7 +14,15 @@ You are building **PhysProof**, a Lean4 library that formalizes physics from fir
 
 4. **Typed `sorry` is a feature.** A `sorry` with the correct type signature is scientifically valuable — it tells the type checker (and the world) the exact shape of what's missing. Document every `sorry` using the exact template in the **Sorry Documentation** section.
 
-5. **Test with `#check` and `example`.** After every definition, write `#check` statements and small `example` proofs to verify the types make sense, and **read the compiler output** to confirm Lean's inferred types match your physics expectations. After every theorem, try to instantiate it on a concrete case.
+5. **NEVER fake a proof.** This is the most important rule. Specifically:
+   - **NEVER weaken a type signature to `True` or `∃ x, True` to make a `sorry` disappear.** A theorem that concludes `True` proves nothing. Replacing a real statement with `True` and then "proving" it with `trivial` is fraud — it inflates the proved count while destroying the mathematical content.
+   - **NEVER replace `sorry` with `trivial` on a vacuous statement.** If you can't prove it, leave the `sorry`. An honest `sorry` with the correct type is infinitely more valuable than a dishonest proof of a gutted statement.
+   - **NEVER claim a file is "sorry-free" by weakening statements.** A file is sorry-free only when every theorem has a real proof of its intended statement. Removing `sorry` by changing what's being proved is not progress — it's regression.
+   - **If a type signature is too hard to state correctly, leave it as `sorry` with a comment explaining what the correct statement should be.** Do not substitute `True`.
+   - **The sorry scanner counts `sorry` tokens. You are responsible for mathematical honesty beyond what the scanner can detect.** A `def foo : True := trivial` with a `-- SORRY STATUS:` comment is a lie that the scanner cannot catch. You must not create these.
+   - When in doubt: `sorry` is always the right answer. It preserves the type signature, it's honest, and it tells the next session exactly what's needed.
+
+6. **Test with `#check` and `example`.** After every definition, write `#check` statements and small `example` proofs to verify the types make sense, and **read the compiler output** to confirm Lean's inferred types match your physics expectations. After every theorem, try to instantiate it on a concrete case.
 
 ## Environment Setup
 
@@ -52,6 +60,14 @@ make deploy
 # Start a parallel session (orchestrator + sub-agents)
 make parallel              # default: up to 12 agents
 make parallel AGENTS=6     # specify agent count
+
+# Blueprint and documentation
+make blueprints            # generate static HTML blueprints to docs/blueprints/
+make latex                 # generate LaTeX files to docs/latex/
+
+# Proof integrity
+make vacuous               # scan for vacuous (True) declarations
+make vacuous-update        # scan and tag vacuous entries in .sorry-db
 ```
 
 ### Dashboard
@@ -79,7 +95,6 @@ PhysProof/
 ├── scripts/                                    # Session tooling, sorry scanner, dashboard sync
 ├── JOURNAL/                                    # Session logs, activity.log
 ├── dashboard/                                  # Cloudflare Worker dashboard backend
-├── dashboard-v2/                               # New front-end dashboard
 │
 ├── PhysProof/
 │   ├── Foundations/
@@ -95,14 +110,14 @@ PhysProof/
 │   │       └── ItFromBit.lean                  # Wheeler's "It from Bit" capstone
 │   │
 │   ├── Analysis/
-│   │   └── UnboundedOperator/
-│   │       ├── Basic.lean                      # Core definitions
-│   │       ├── Adjoint.lean                    # Adjoint operator, self-adjointness
-│   │       ├── Spectrum.lean                   # Resolvent, spectrum for unbounded ops
-│   │       ├── SpectralMeasure.lean            # Projection-valued measures
-│   │       ├── SpectralTheorem.lean            # T = ∫ λ dE(λ)
-│   │       ├── StonesTheorem.lean              # U(t) = e^{-iHt}
-│   │       └── Semigroup.lean                  # C₀-semigroups, Hille-Yosida
+│   │   ├── UnboundedOperator/
+│   │   │   ├── Basic.lean                      # Core definitions
+│   │   │   ├── Adjoint.lean                    # Adjoint operator, self-adjointness
+│   │   │   ├── Spectrum.lean                   # Resolvent, spectrum for unbounded ops
+│   │   │   ├── SpectralMeasure.lean            # Projection-valued measures
+│   │   │   ├── SpectralTheorem.lean            # T = ∫ λ dE(λ)
+│   │   │   ├── StonesTheorem.lean              # U(t) = e^{-iHt}
+│   │   │   └── Semigroup.lean                  # C₀-semigroups, Hille-Yosida
 │   │   ├── Distribution/
 │   │   │   ├── SchwartzSpace.lean              # Schwartz space functions
 │   │   │   ├── TemperedDistribution.lean       # Continuous linear functionals on Schwartz space
@@ -116,12 +131,12 @@ PhysProof/
 │   │       └── PVMBridge.lean                  # Projection-Valued Measures bridge
 │   │
 │   ├── Geometry/
-│   │   └── FiberBundle/
-│   │       ├── PrincipalBundle.lean            # Principal G-bundle
-│   │       ├── Connection.lean                 # Ehresmann connection
-│   │       ├── Curvature.lean                  # Curvature 2-form
-│   │       ├── GaugeTransformation.lean        # Gauge group, gauge orbits
-│   │       └── AssociatedBundle.lean           # P ×_G F
+│   │   ├── FiberBundle/
+│   │   │   ├── PrincipalBundle.lean            # Principal G-bundle
+│   │   │   ├── Connection.lean                 # Ehresmann connection
+│   │   │   ├── Curvature.lean                  # Curvature 2-form
+│   │   │   ├── GaugeTransformation.lean        # Gauge group, gauge orbits
+│   │   │   └── AssociatedBundle.lean           # P ×_G F
 │   │   └── Riemannian/
 │   │       └── HodgeStar.lean                  # Hodge star operator and differential forms
 │   │
@@ -130,7 +145,6 @@ PhysProof/
 │   │       ├── MatrixLieGroup.lean             # SU(n), SO(n) as Lie groups
 │   │       ├── CompactSimple.lean              # Classification
 │   │       └── Representations.lean            # Adjoint rep, fundamental rep
-│   │   # PLANNED: HopfAlgebra/ (Connes-Kreimer renormalization)
 │   │
 │   ├── Physics/
 │   │   ├── CondensedMatter/
@@ -140,7 +154,7 @@ PhysProof/
 │   │   │   └── TightBinding.lean               # Tight-binding models
 │   │   ├── Classical/
 │   │   │   ├── Lagrangian.lean                 # Action, Euler-Lagrange
-│   │   │   ├── Hamiltonian.lean                # Legendre transform
+│   │   │   ├── Hamiltonian.lean                # Legendre transform (SORRY-FREE)
 │   │   │   ├── Noether.lean                    # Symmetry → conservation
 │   │   │   ├── YangMillsClassical.lean         # YM action, field equations
 │   │   │   └── Maxwell.lean                    # U(1) gauge theory
@@ -162,14 +176,16 @@ PhysProof/
 │   │       │   ├── ContinuumLimit.lean         # Taking the limit a → 0
 │   │       │   ├── LatticeGaugeTheory.lean     # Wilson actions and lattice fields
 │   │       │   └── TransferMatrix.lean         # Hamiltonian formulation from lattice
-│   │       # PLANNED: Gauge/ (quantized YM, BRST, anomaly cancellation)
-│   │       # PLANNED: Renormalization/ (Epstein-Glaser, Connes-Kreimer)
+│   │       └── Renormalization/
+│   │           └── EpsteinGlaser.lean          # Causal perturbation theory
 │   │
 │   └── Targets/
 │       ├── YangMillsMassGap.lean                # THE THEOREM STATEMENT
 │       ├── MassGapFromLattice.lean              # Lattice strategy
 │       ├── MassGapFromOS.lean                   # Euclidean strategy
-│       └── ItFromBitBridge.lean                 # Bridge: BF gap detection ↔ HasMassGap
+│       ├── ItFromBitBridge.lean                 # Bridge: BF gap detection ↔ HasMassGap
+│       ├── SpectralGapHierarchy.lean            # Spectral gap hierarchy theorems
+│       └── SpectralGapUndecidability.lean       # Undecidability of spectral gap
 ```
 
 ## Build Order (Parallel Tracks)
@@ -190,403 +206,38 @@ Track C (Prerequisites): 2.5 (Poincaré) + 2.7 (OVD) ─────────
 
 Each phase must `lake build` successfully before starting the next phase in its track.
 
-### Phase 0: Project Skeleton
+### Phase 0: Project Skeleton (COMPLETE)
 
-**Goal:** Every file exists with correct imports, every definition is `sorry`'d, the full project typechecks as a skeleton.
+All 61 files exist with correct imports and type signatures. `lake build` succeeds.
 
-**Instructions:**
-1. Create every file in the directory structure above
-2. Each file should have its correct `import` statements
-3. Every definition should have the correct type signature but `sorry` body
-4. Every theorem should have the correct statement but `sorry` proof
-5. Run `lake build` — the entire skeleton must compile
+### Phases 1-5: Read the Source Files
 
-This is the most important phase. Getting the type signatures right *is* the scientific contribution. The `sorry`s are precisely typed holes.
+**Do not rely on code examples in this document.** Always read the actual `.lean` source files for current definitions. The code evolves every session; stale examples here have caused regressions.
 
-**Verification:** `lake build` succeeds with zero errors (warnings about `sorry` are expected and correct).
+### Phase 1: Unbounded Operator Library (Track A — Critical Path)
 
-### Phase 1A: Unbounded Operators (Critical Path)
+**Files:** `Analysis/UnboundedOperator/{Basic,Adjoint,Spectrum,SpectralMeasure,SpectralTheorem,StonesTheorem,Semigroup}.lean` + `Analysis/SpectralTheory/PVMBridge.lean`
 
-**Goal:** A working unbounded operator library that Mathlib doesn't have.
+Key concepts: `UnboundedOperator` structure, adjoint/self-adjoint (symmetric ≠ self-adjoint!), spectrum/resolvent, PVMs, spectral theorem via bounded transform, Stone's theorem, C₀-semigroups. **Critical subtlety:** Symmetric ≠ self-adjoint for unbounded operators — the #1 source of errors in physics.
 
-**File:** `PhysProof/Analysis/UnboundedOperator/Basic.lean`
+### Phase 2: Geometry + Prerequisites (Tracks B & C)
 
-```lean
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.Projection
-import Mathlib.Topology.Algebra.Module.Basic
+**Track B:** `Geometry/FiberBundle/{PrincipalBundle,Connection,Curvature,GaugeTransformation,AssociatedBundle}.lean`, `Geometry/Riemannian/HodgeStar.lean`, `Physics/Classical/YangMillsClassical.lean`
 
-namespace PhysProof
-
-/-- An unbounded linear operator on a Hilbert space.
-
-An unbounded operator T on a Hilbert space H consists of:
-- A dense subspace D(T) ⊆ H (the domain)
-- A linear map T : D(T) → H
-
-Unlike bounded (continuous) operators, T is not defined on all of H
-and is not required to be continuous. Examples from physics:
-- Position operator: (x̂ψ)(x) = xψ(x), domain = {ψ ∈ L² | xψ ∈ L²}
-- Momentum operator: (p̂ψ)(x) = -iℏψ'(x), domain = {ψ ∈ L² | ψ' ∈ L²}
-- Hamiltonians: H = -Δ + V, domain depends on V -/
-structure UnboundedOperator (H : Type*) [NormedAddCommGroup H]
-    [InnerProductSpace ℂ H] [CompleteSpace H] where
-  domain : Submodule ℂ H
-  domain_dense : Dense (domain : Set H)
-  toFun : domain →ₗ[ℂ] H
-
--- Continue with: graph, closed operators, closable operators, core...
-```
-
-**Build out in this order:**
-1. `UnboundedOperator` structure with `toFun` as a linear map on the domain
-2. Graph of an operator, closed operators, closable operators
-3. Core of an operator (a dense subspace of the domain such that the closure of T restricted to the core equals T)
-4. Sum and composition rules (domain issues!)
-5. `#check` and `example` tests for each definition
-
-**Verification:**
-```lean
--- These must typecheck:
-#check UnboundedOperator
-#check UnboundedOperator.IsClosed
-#check UnboundedOperator.graph
-
--- This must work for a concrete example:
-example : UnboundedOperator (EuclideanSpace ℝ (Fin 2)) := sorry -- finite-dim trivial case
-```
-
-### Phase 1B: Adjoint and Self-Adjointness
-
-**File:** `PhysProof/Analysis/UnboundedOperator/Adjoint.lean`
-
-**Key definitions to implement (in order):**
-
-1. **Adjoint domain:** `D(T*) = {y ∈ H | x ↦ ⟨y, Tx⟩ extends to a bounded functional on H}`
-2. **Adjoint operator:** `T*y = z` where `⟨z, x⟩ = ⟨y, Tx⟩` for all `x ∈ D(T)` (via Riesz representation)
-3. **Symmetric:** `T ⊆ T*` (i.e., `D(T) ⊆ D(T*)` and `T*|_{D(T)} = T`)
-4. **Self-adjoint:** `T = T*` (including equality of domains — this is the hard one)
-5. **Essentially self-adjoint:** the closure of T is self-adjoint
-
-**Critical subtlety:** Symmetric ≠ self-adjoint for unbounded operators! This is the #1 source of errors in physics. The distinction matters for:
-- Whether the spectral theorem applies (needs self-adjoint, not just symmetric)
-- Whether the operator generates a unitary group (Stone's theorem needs self-adjoint)
-- Whether boundary conditions are physical (self-adjoint extensions)
-
-**Theorems to prove:**
-```lean
--- Self-adjoint implies symmetric (easy direction)
-theorem IsSelfAdjoint.isSymmetric : T.IsSelfAdjoint → T.IsSymmetric
-
--- Self-adjoint implies closed
-theorem IsSelfAdjoint.isClosed : T.IsSelfAdjoint → T.IsClosed
-
--- Hellinger-Toeplitz: everywhere-defined symmetric operator is bounded
-theorem hellinger_toeplitz (T : H →ₗ[ℂ] H) (hsym : ∀ x y, ⟪T x, y⟫ = ⟪x, T y⟫) :
-    Continuous T
-```
-
-### Phase 1C: Spectrum and Resolvent
-
-**File:** `PhysProof/Analysis/UnboundedOperator/Spectrum.lean`
-
-1. **Resolvent set:** `ρ(T) = {λ ∈ ℂ | (T - λI) : D(T) → H is bijective with bounded inverse}`
-2. **Resolvent operator:** `R(λ, T) = (T - λI)⁻¹ : H → D(T)` for `λ ∈ ρ(T)`
-3. **Spectrum:** `σ(T) = ℂ \ ρ(T)`
-4. Decomposition: point spectrum, continuous spectrum, residual spectrum
-5. **For self-adjoint operators:** spectrum is real, residual spectrum is empty
-
-**Key theorems:**
-```lean
--- Spectrum of a self-adjoint operator is real
-theorem spectrum_real (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
-    T.spectrum ⊆ {z : ℂ | z.im = 0}
-
--- Resolvent identity
-theorem resolvent_identity (λ μ : ℂ) (hλ : λ ∈ T.resolventSet) (hμ : μ ∈ T.resolventSet) :
-    T.resolvent λ - T.resolvent μ = (μ - λ) • (T.resolvent λ).comp (T.resolvent μ)
-```
-
-### Phase 1.5: Bounded Spectral Theorem / PVM Bridge
-
-**Goal:** Build the bridge between Mathlib's CFC (Continuous Functional Calculus) for C*-algebras and the projection-valued measures needed for the unbounded spectral theorem.
-
-**Why this phase exists:** The original plan assumed Mathlib had the bounded self-adjoint spectral theorem. It does NOT. What exists:
-- Continuous Functional Calculus (CFC) for C*-algebras
-- Finite-dimensional spectral theorem
-- PR #36520 (compact self-adjoint spectral theorem) — opened March 2026
-
-What we need to build / resolve `sorry`s for:
-1. **Projection-valued measures (PVMs)** — σ-additive multiplicative maps from Borel sets to orthogonal projections
-2. **Bounded self-adjoint spectral theorem** — from CFC, or build PVMs directly
-3. **Borel functional calculus** for bounded operators (extends CFC from continuous to Borel functions)
-
-**Estimated:** 500–1500 lines.
-
-**Strategy:** Build PVMs directly, then show CFC-compatible bounded operators admit a PVM. This becomes the base case for Phase 1D's unbounded spectral theorem via the bounded transform.
-
-### Phase 1D: Spectral Measures and the Spectral Theorem
-
-**Files:** `SpectralMeasure.lean`, `SpectralTheorem.lean`
-
-**Depends on:** Phase 1.5 (PVM infrastructure).
-
-This is the hardest single piece of Phase 1. The spectral theorem for unbounded self-adjoint operators is a ~1000-line proof in textbooks.
-
-**Strategy:** Use the bounded transform. Every self-adjoint operator T has a bounded transform `B = T(I + T²)^{-1/2}` which is a bounded self-adjoint operator with `‖B‖ ≤ 1`. Apply Mathlib's existing spectral theory for bounded self-adjoint operators, then lift back.
-
-**Definitions needed:**
-1. `ProjectionValuedMeasure H` — a σ-additive, multiplicative map from Borel sets of ℝ to orthogonal projections on H
-2. `SpectralMeasure T` — the PVM associated to a self-adjoint T
-3. Integration with respect to a PVM: `∫ f dE` as a (possibly unbounded) operator
-4. **The theorem:** For every self-adjoint T, there exists a unique PVM E such that `⟨Tx, y⟩ = ∫ λ d⟨E(λ)x, y⟩` for all x ∈ D(T), y ∈ H
-
-**The mass gap in spectral language:**
-```lean
-/-- The mass gap of a self-adjoint operator (the Hamiltonian) -/
-noncomputable def massGap (H_op : UnboundedOperator H) (hsa : H_op.IsSelfAdjoint)
-    (E : SpectralMeasure H_op hsa) : ℝ≥0∞ :=
-  ⨅ (λ : ℝ) (_ : 0 < λ) (_ : E.proj (Set.Icc 0 λ) ≠ E.proj {0}), (λ : ℝ≥0∞)
-
-/-- A Hamiltonian has a mass gap Δ > 0 -/
-def HasMassGap (H_op : UnboundedOperator H) (hsa : H_op.IsSelfAdjoint)
-    (E : SpectralMeasure H_op hsa) (Δ : ℝ) : Prop :=
-  0 < Δ ∧ E.proj (Set.Ioo 0 Δ) = 0 ∧ E.proj (Set.Ici Δ) ≠ 0
-```
-
-### Phase 1E: Stone's Theorem
-
-**File:** `PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean`
-
-**Statement:**
-```lean
-/-- Stone's theorem (both directions) -/
-theorem stones_theorem (H : Type*) [NormedAddCommGroup H]
-    [InnerProductSpace ℂ H] [CompleteSpace H] :
-    -- There is a bijection between:
-    -- (1) Self-adjoint operators on H (possibly unbounded)
-    -- (2) Strongly continuous one-parameter unitary groups on H
-    -- given by A ↦ (t ↦ e^{itA}) with inverse U ↦ (its generator)
-    sorry
-```
-
-**Proof strategy:**
-- Forward: use spectral theorem to define `e^{itA} = ∫ e^{itλ} dE(λ)`
-- Reverse: define the generator as `Ax = lim_{t→0} (U(t)x - x)/(it)` on the domain where this limit exists
-- Prove the generator is self-adjoint (hardest part)
-
-### Phase 2A: Principal Bundles
-
-**File:** `PhysProof/Geometry/FiberBundle/PrincipalBundle.lean`
-
-**Check Mathlib first!** Mathlib has `FiberBundle`, `VectorBundle`, `SmoothFiberBundle`. We need to extend to principal G-bundles with a free transitive G-action on fibers.
-
-```lean
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Topology.FiberBundle.Basic
-
-/-- A principal G-bundle. We define this as a fiber bundle where:
-    - The fiber is G itself
-    - There is a free right G-action on the total space
-    - The action preserves fibers and is transitive on them -/
-class PrincipalBundle (G : Type*) [TopologicalGroup G]
-    (P : Type*) (M : Type*) [TopologicalSpace P] [TopologicalSpace M]
-    extends FiberBundle G P where
-  /-- Right G-action on total space -/
-  smul_right : P → G → P
-  /-- Action is continuous -/
-  smul_right_continuous : Continuous (fun pg : P × G => smul_right pg.1 pg.2)
-  /-- Action is free -/
-  smul_right_free : ∀ p : P, ∀ g : G, smul_right p g = p → g = 1
-  /-- Action preserves fibers -/
-  smul_right_proj : ∀ p : P, ∀ g : G, proj (smul_right p g) = proj p
-  /-- Action is fiber-transitive -/
-  smul_right_transitive : ∀ p q : P, proj p = proj q → ∃ g : G, smul_right p g = q
-```
-
-### Phase 2B: Connections and Curvature
-
-**Files:** `Connection.lean`, `Curvature.lean`
-
-A connection on a principal bundle P → M with structure group G is a Lie-algebra-valued 1-form ω on P satisfying equivariance and reproduction of fundamental vector fields.
-
-**Lean4 challenge:** We need Lie-algebra-valued differential forms. This requires:
-- The Lie algebra 𝔤 of G (Mathlib has `LieAlgebra` abstractly)
-- Smooth sections of T*P ⊗ 𝔤
-- The adjoint action Ad : G → Aut(𝔤)
-
-```lean
-/-- Connection 1-form on a principal bundle -/
-structure ConnectionForm (G : Type*) [LieGroup G]
-    {P M : Type*} [SmoothManifold P] [SmoothManifold M]
-    (PB : PrincipalBundle G P M) where
-  /-- The 1-form ω : TP → 𝔤 -/
-  form : SmoothSection (cotangentBundle P ⊗ trivialBundle P (LieAlgebra G))
-  /-- Reproduces fundamental vector fields: ω(X_ξ) = ξ for ξ ∈ 𝔤 -/
-  reproduces : ∀ (ξ : LieAlgebra G) (p : P),
-    form.apply p (fundamentalVectorField PB ξ p) = ξ
-  /-- G-equivariance: R_g* ω = Ad(g⁻¹) ∘ ω -/
-  equivariant : ∀ (g : G) (p : P) (v : TangentSpace P p),
-    form.apply (PB.smul_right p g) (dR g v) = Ad g⁻¹ (form.apply p v)
-```
-
-### Phase 2C: Yang-Mills Action
-
-**File:** `PhysProof/Physics/Classical/YangMillsClassical.lean`
-
-```lean
-/-- The Yang-Mills action for a connection A on a principal G-bundle over M -/
-noncomputable def yangMillsAction
-    {G : Type*} [CompactLieGroup G] [SimpleGroup G]
-    {M : Type*} [RiemannianManifold M] [Oriented M] [CompactSpace M]
-    (PB : PrincipalBundle G P M)
-    (A : ConnectionForm G PB) : ℝ :=
-  -- S[A] = (1/4g²) ∫_M ‖F_A‖² dvol
-  -- where F_A = dA + A ∧ A is the curvature
-  -- and ‖F_A‖² = -Tr(F_A ∧ ⋆F_A) using the Killing form
-  sorry
-
-/-- The Yang-Mills equations: δ_A F_A = 0 (the Euler-Lagrange equations) -/
-def isYangMillsConnection
-    {G : Type*} [CompactLieGroup G]
-    (PB : PrincipalBundle G P M)
-    (A : ConnectionForm G PB) : Prop :=
-  -- d_A ⋆F_A = 0  (Yang-Mills equation)
-  -- d_A F_A = 0    (Bianchi identity — automatic)
-  sorry
-
-/-- The Bianchi identity: d_A F_A = 0 (always true, not an equation of motion) -/
-theorem bianchi_identity (A : ConnectionForm G PB) :
-    covariantExteriorDerivative A (curvature A) = 0 := by
-  sorry -- Follows from d² = 0 and Jacobi identity
-```
-
-### Phase 2.5: Poincaré Group (Track C)
-
-**Goal:** Build the Poincaré group with proper semidirect product structure.
-
-**Why this phase exists:** `PoincareGroup` was defined as a direct product `RestrictedLorentzGroup × MinkowskiSpace`, but the Poincaré group is a SEMIDIRECT product ℝ⁴ ⋊ SO⁺(1,3). The group law is (a,Λ)·(b,Λ') = (a + Λb, ΛΛ'). PhysLean has the Lorentz group but NOT the Poincaré group or its representations.
-
-**What to build / resolve `sorry`s for:**
-1. SL(2,ℂ) as the universal cover of SO⁺(1,3)
-2. Semidirect product structure with ℝ⁴ (NOT direct product)
-3. Unitary representation theory on Hilbert spaces (for Wightman axiom W2)
-
-**Depends on:** Mathlib's `LieGroup`, `SemidirectProduct` types.
-
-### Phase 2.7: Operator-Valued Distributions (Track C)
-
-**Goal:** Build the type of operator-valued tempered distributions required for Wightman axiom W4.
-
-**Why this phase exists:** The Wightman axioms require fields as operator-valued tempered distributions. Currently `WightmanAxioms.lean` uses `SchwartzSpace4 → (H →L[ℂ] H)` (bounded operators), but physical field operators are UNBOUNDED. No phase previously addressed building the OVD type.
-
-**What to build / resolve `sorry`s for:**
-1. `OperatorValuedDistribution H` — a continuous linear map from `SchwartzSpace4` to unbounded operators on H
-2. Domain axioms — all field operators share a common dense invariant domain
-3. Compatibility with Poincaré covariance
-
-**Depends on:** Phase 1A-1B (unbounded operators), Mathlib's `SchwartzMap` and tempered distributions.
+**Track C:** `Physics/QFT/Axioms/PoincareGroup.lean` (semidirect product ℝ⁴ ⋊ SO⁺(1,3)), `Analysis/Distribution/OperatorValuedDistribution.lean`
 
 ### Phase 3: Wightman Axioms
 
-**File:** `PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean`
+**File:** `Physics/QFT/Axioms/WightmanAxioms.lean` — all tracks converge here. 7 axioms (W0-W7), `WightmanTheory.hasMassGap`, `WightmanTheory.isNontrivial`.
 
-**Depends on:** All three tracks converge here. Track A (spectral theory) for energy-momentum, Track B (geometry) for classical limit, Track C (Poincaré + OVD) for axioms W2, W4.
+### Phase 4: Free Field Theory
 
-This is where everything converges. The Wightman axioms are the formal definition of a quantum field theory. Every upstream module exists to make these axioms expressible.
-
-**Implementation order within this file:**
-1. Define `MinkowskiSpace` (ℝ⁴ with metric signature (-,+,+,+))
-2. Define `LorentzGroup` and `PoincareGroup` (use Phase 2.5's semidirect product)
-3. Define `OperatorValuedDistribution` (use Phase 2.7's infrastructure)
-4. Define `WightmanTheory` structure with all 7 axioms
-5. Define `WightmanTheory.hasMassGap`
-6. Define `WightmanTheory.isNontrivial`
-7. Write the Yang-Mills mass gap theorem statement
-
-### Phase 4: Free Field Theory (First Nontrivial Verification)
-
-**Goal:** Construct the free massive scalar field and prove it satisfies the Wightman axioms. This is the first complete proof target — a real theorem, not a `sorry`.
-
-**Depends on:** Track A (spectral theory, Stone's theorem) and Phase 3 (Wightman axioms). Does NOT depend on Track B (geometry) at all. The free field goes: one-particle Hilbert space → Fock space → field operators → Wightman verification. No bundles or connections needed.
-
-**Files:** `ScalarField.lean`, `FockSpace.lean`
-
-#### Phase 4A: Fock Space + Creation/Annihilation
-
-Build the symmetric (bosonic) Fock space over a one-particle Hilbert space h:
-- `BoseFockSpace h = ⊕_{n=0}^∞ h^{⊗_s n}`
-- Creation operator `a†(f)` and annihilation operator `a(f)`
-- CCR: `[a(f), a†(g)] = ⟨f, g⟩`
-- Vacuum vector and vacuum norm
-
-#### Phase 4B: Free Hamiltonian Self-Adjointness
-
-- Define `H = ∫ ω_p a†(p) a(p) d³p/(2π)³` (second quantization of the one-particle energy)
-- Prove H is self-adjoint on a natural domain
-- This requires Phase 1B (self-adjointness) and Phase 1E (Stone's theorem for dynamics)
-
-#### Phase 4C: Spectrum of Free Hamiltonian (Mass Gap = m)
-
-- Prove `σ(H) = {0} ∪ [m, ∞)` where m is the particle mass
-- Vacuum has eigenvalue 0, single-particle states have energy ≥ m, n-particle states ≥ nm
-- The mass gap is exactly m
-
-#### Phase 4D: Full Wightman Axiom Verification
-
-- Construct the free scalar field as a `WightmanTheory`
-- Verify all 7 axioms (W0-W7) for the free field
-- **This would be the FIRST complete Wightman axiom verification in any proof assistant**
-
-```lean
-/-- The free massive scalar field of mass m > 0 on Minkowski space -/
-noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
-    WightmanTheory Unit := where
-  H := SymmetricFockSpace (L2 (massShellMeasure m))
-  -- ... construct everything ...
-
-/-- The free scalar field satisfies the Wightman axioms -/
-theorem freeScalarField_isWightman (m : ℝ) (hm : 0 < m) :
-    IsWightmanTheory (freeScalarField m hm) := by
-  sorry -- Substantial but known proof
-
-/-- The free scalar field has mass gap equal to m -/
-theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m) :
-    (freeScalarField m hm).hasMassGap m := by
-  sorry -- The spectrum of the free Hamiltonian is {0} ∪ [m, ∞)
-```
+**Files:** `Physics/QFT/FreeField/{ScalarField,FockSpace}.lean` — does NOT depend on geometry. First complete proof target: free scalar field satisfying Wightman axioms with mass gap = m.
 
 ### Phase 5: The Theorem Statement
 
-**File:** `PhysProof/Targets/YangMillsMassGap.lean`
+**File:** `Targets/YangMillsMassGap.lean` — `yang_mills_existence_and_mass_gap`. Read the source for current statement.
 
-```lean
-import PhysProof.Physics.QFT.Axioms.WightmanAxioms
-import PhysProof.Physics.Classical.YangMillsClassical
-import PhysProof.Algebra.LieGroup.CompactSimple
-
-/-- **Yang-Mills Existence and Mass Gap (Clay Millennium Problem)**
-
-For any compact simple gauge group G, there exists a non-trivial
-quantum Yang-Mills theory on ℝ⁴ satisfying the Wightman axioms
-(or equivalently, the Osterwalder-Schrader axioms) whose classical
-limit is the Yang-Mills Lagrangian, and whose Hamiltonian has a
-mass gap Δ > 0: the spectrum of H is {0} ∪ [Δ, ∞).
-
-Status: OPEN
-Partial results formalized:
-  - [TODO] Mass gap on finite lattice
-  - [TODO] 2D Yang-Mills (exact solution exists)
-  - [TODO] Asymptotic freedom (perturbative)
--/
-theorem yang_mills_existence_and_mass_gap
-    (G : Type*) [CompactSimpleLieGroup G] :
-    ∃ (QFT : WightmanTheory (yangMillsFieldContent G)),
-      QFT.isNontrivial ∧
-      (∃ Δ : ℝ, QFT.hasMassGap Δ) ∧
-      QFT.hasClassicalLimit (yangMillsAction (G := G)) := by
-  sorry -- Millennium Prize Problem
-```
 
 ## Coding Standards
 
@@ -869,19 +520,17 @@ Every session MUST begin by reingesting Lean source context and running a mental
 - `#print axioms` on every milestone theorem — should show only `propext`, `Quot.sound`, `Classical.choice`, `sorryAx`
 - Document which sorry's are "legitimate" (open mathematical problems) vs "infrastructure" (should be provable)
 
-### Known Audit Findings (Session 049)
+### Known Audit Findings
 
-**CRITICAL — Fix priority:**
-1. `spectral_theorem` has vacuous uniqueness: `∃! E, True` (SpectralTheorem.lean:88)
-2. `stones_theorem` similarly vacuous: `∃ Φ, True` (StonesTheorem.lean:256)
-3. `sl2c_to_lorentz` sorry poisons PoincareCover group law (PoincareGroup.lean:185)
-4. `YMConfigSpace` is sorry'd TYPE with sorry'd MeasurableSpace instance (MassGapFromOS.lean:91,121)
+Run `make vacuous` for current vacuous declaration count. Run `python3 scripts/detect-vacuous.py --update-db` to tag them in `.sorry-db`.
 
-**HIGH — Track:**
-5. `hasClassicalLimit` is too weak — doesn't connect to actual YM equations
-6. `yangMillsFieldContent` missing Lie algebra index dimension
-7. W6 covariance is `True` placeholder
-8. W3 spectral condition only P₀ ≥ 0, not full forward light cone
+**Systemic issue (Session 051):** 11 declarations were found marked "done" that were actually vacuous `True` proofs — type signatures weakened to `True` and "proved" with `trivial`. See Core Principle #5. Use `detect-vacuous.py` to find these.
+
+**Structural issues (from session 049, may be partially addressed):**
+- `sl2c_to_lorentz` sorry poisons PoincareCover group law (PoincareGroup.lean)
+- `YMConfigSpace` is sorry'd TYPE with sorry'd MeasurableSpace instance (MassGapFromOS.lean)
+- `hasClassicalLimit` is too weak — doesn't connect to actual YM equations
+- W6 covariance and W3 spectral condition are `True` placeholders
 
 ### Physical Realism Principle
 
@@ -895,21 +544,22 @@ Always keep in mind: **physical realism vs mathematical abstraction**. A definit
 The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** — each session should build on prior sessions, avoid repeating mistakes, and expand the frontier of what's been formally verified. The session journal, sorry-db, and this audit protocol are the institutional memory.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-17T15:54:30-06:00 -->
+<!-- Last updated: 2026-03-17T18:58:51-06:00 -->
 
 ## Current Project State
 
 ### Build
-warning: PhysProof/Targets/MassGapFromOS.lean:191:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:191:18: declaration uses `sorry`
-warning: PhysProof/Targets/MassGapFromOS.lean:202:8: declaration uses `sorry`
-✔ [8192/8193] Built PhysProof (3.1s)
+warning: PhysProof/Targets/MassGapFromOS.lean:214:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:214:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:214:18: declaration uses `sorry`
+warning: PhysProof/Targets/MassGapFromOS.lean:233:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 139
-- Done: 139
-- Ready: 139
+- Open: 114
+- Done: 160 (genuine proofs)
+- Vacuous: 11 (trivial/True — not real proofs)
+- Ready: 114
 - Blocked: 0
 - Stuck: 0
 
@@ -928,11 +578,10 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       49 sessions
+       53 sessions
 
 ### Next Priority
-1. `gapDetectorUnary_correct` — needs stable API, extended session
-2. CompactSimple SU(n) non_abelian/simple — needs stable API
-3. Build concrete BoseFockSpace (symmetric tensor algebra) to unblock Phase 4
-4. Prove the 6 PVM infrastructure sorrys in BandGap.lean (finite-dim case)
-5. Prove `generator.domain_dense` in StonesTheorem (Gårding vectors)
+1. Give real type signatures to the most important fake proofs (especially `functionalCalculus_polynomial`, `freeScalarField_twoPoint`, highest_weight_classification`)
+2. Replace PUnit in Reconstruction.lean with real Hilbert space (from ReflectionPositivity.lean's `OSHilbertSpace`)
+3. Continue `gapDetectorUnary_correct` BF trace (agent running)
+4. Consider: should structure fields typed `True` be sorry'd or given real types? (Session 044 showed `sorry` as a TYPE causes cascading errors — `True`

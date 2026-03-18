@@ -451,12 +451,16 @@ for n in all_nodes:
         )
         n['status'] = 'ready' if all_deps_done else 'blocked'
 
+vacuous_entries = [s for s in done_entries if s.get('vacuous')]
+genuine_done_entries = [s for s in done_entries if not s.get('vacuous')]
+
 db = {
     'generated': datetime.now().isoformat(),
     'stats': {
         'total': len(open_entries),
         'total_sorry_tokens': total_sorry_tokens,
-        'done': len(done_entries),
+        'done': len(genuine_done_entries),
+        'vacuous': len(vacuous_entries),
         'ready': len([s for s in entries if s['status'] in ('open', 'ready')]),
         'blocked': len([s for s in entries if s['status'] == 'blocked']),
         'stuck': len([s for s in entries if s['status'] == 'stuck']),
@@ -472,7 +476,7 @@ with open(tmp_file, 'w') as f:
     json.dump(db, f, indent=2)
 os.replace(tmp_file, db_file)
 
-print(f"Sorry database updated: {len(open_entries)} declarations, {total_sorry_tokens} sorry tokens, {len(done_entries)} done, {len(all_nodes)} dashboard nodes")
+print(f"Sorry database updated: {len(open_entries)} open, {total_sorry_tokens} sorry tokens, {len(genuine_done_entries)} done, {len(vacuous_entries)} vacuous, {len(all_nodes)} dashboard nodes")
 if done_entries:
     new_done = [s for s in done_entries if (s.get('last_attempt') or '').startswith(datetime.now().strftime('%Y-%m-%d'))]
     if new_done:

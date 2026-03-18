@@ -82,9 +82,10 @@ if [ -f "$PROJECT_DIR/CLAUDE.md" ]; then
         || echo "   Warning: CLAUDE.md sync failed"
 fi
 
-# Sync Lean files to KV (bulk write)
+# Sync Lean files to KV (bulk write via temp file to avoid shell arg limits)
 echo "-> Syncing Lean files to KV..."
-LEAN_PAYLOAD=$(find "$PROJECT_DIR/PhysProof" -name "*.lean" -type f 2>/dev/null | python3 -c "
+LEAN_TMP=$(mktemp)
+find "$PROJECT_DIR/PhysProof" -name "*.lean" -type f 2>/dev/null | python3 -c "
 import sys, json, base64, os
 entries = []
 for line in sys.stdin:
@@ -94,53 +95,52 @@ for line in sys.stdin:
     try:
         with open(fpath, 'r') as f:
             content = f.read()
-        entries.append({'key': 'lean-file:' + rel, 'value': content, 'base64': False})
+        entries.append({'key': 'lean-file:' + rel, 'value': base64.b64encode(content.encode()).decode(), 'base64': True})
     except: pass
-# KV bulk write expects base64-encoded values
-out = []
-for e in entries:
-    out.append({'key': e['key'], 'value': base64.b64encode(e['value'].encode()).decode(), 'base64': True})
-print(json.dumps(out))
-" 2>/dev/null)
+print(json.dumps(entries))
+" > "$LEAN_TMP" 2>/dev/null
 
-if [ -n "$LEAN_PAYLOAD" ] && [ "$LEAN_PAYLOAD" != "[]" ]; then
-    LEAN_COUNT=$(echo "$LEAN_PAYLOAD" | python3 -c "import sys,json; print(len(json.load(sys.stdin)))")
+LEAN_COUNT=$(python3 -c "import sys,json; print(len(json.load(open('$LEAN_TMP'))))" 2>/dev/null)
+if [ -n "$LEAN_COUNT" ] && [ "$LEAN_COUNT" != "0" ]; then
     curl -s -X PUT \
         -H "X-Auth-Email: $CF_EMAIL" \
         -H "X-Auth-Key: $CF_API_KEY" \
         -H "Content-Type: application/json" \
-        -d "$LEAN_PAYLOAD" \
+        --data-binary "@$LEAN_TMP" \
         "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/storage/kv/namespaces/$KV_NAMESPACE_ID/bulk" > /dev/null 2>&1 \
         && echo "   $LEAN_COUNT Lean files synced" \
         || echo "   Warning: Lean file sync failed"
 else
     echo "   No Lean files found"
 fi
+rm -f "$LEAN_TMP"
 
-# Generate and sync blueprints
+# Generate and sync blueprints (via temp file to avoid shell arg limits)
 echo "-> Generating blueprints..."
-BP_JSON=$(python3 "$SCRIPT_DIR/generate-blueprints.py" 2>/dev/null)
-if [ -n "$BP_JSON" ] && [ "$BP_JSON" != "{}" ]; then
-    BP_PAYLOAD=$(python3 -c "
+BP_TMP=$(mktemp)
+python3 "$SCRIPT_DIR/generate-blueprints.py" 2>/dev/null | python3 -c "
 import json, sys, base64
-bps = json.loads(sys.stdin.read())
+bps = json.load(sys.stdin)
 entries = []
 for path, html in bps.items():
     entries.append({'key': 'blueprint:' + path, 'value': base64.b64encode(html.encode()).decode(), 'base64': True})
 print(json.dumps(entries))
-" <<< "$BP_JSON" 2>/dev/null)
-    BP_COUNT=$(echo "$BP_PAYLOAD" | python3 -c "import sys,json; print(len(json.load(sys.stdin)))" 2>/dev/null)
+" > "$BP_TMP" 2>/dev/null
+
+BP_COUNT=$(python3 -c "import sys,json; print(len(json.load(open('$BP_TMP'))))" 2>/dev/null)
+if [ -n "$BP_COUNT" ] && [ "$BP_COUNT" != "0" ]; then
     curl -s -X PUT \
         -H "X-Auth-Email: $CF_EMAIL" \
         -H "X-Auth-Key: $CF_API_KEY" \
         -H "Content-Type: application/json" \
-        -d "$BP_PAYLOAD" \
+        --data-binary "@$BP_TMP" \
         "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/storage/kv/namespaces/$KV_NAMESPACE_ID/bulk" > /dev/null 2>&1 \
         && echo "   $BP_COUNT blueprints synced" \
         || echo "   Warning: Blueprint sync failed"
 else
     echo "   No blueprints generated"
 fi
+rm -f "$BP_TMP"
 
 # Verify deployment
 echo "-> Verifying..."
