@@ -247,7 +247,13 @@ noncomputable def gaugeActionOnConnection
     -- DIFFICULTY: Medium (blocked by fundamentalVectorField being sorry'd)
     -- STRATEGY: f equivariant implies df(xi_P(p)) = xi_P(f(p)), then use omega's reproduction axiom
     -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.5
-  equivariant := trivial
+  equivariant := by
+    sorry
+    -- SORRY STATUS: Requires showing pullback connection is equivariant
+    -- DIFFICULTY: Medium
+    -- STRATEGY: Use equivariance of ω and of f to show
+    --   (f*ω)(g•p)(v) = Ad(g⁻¹)((f*ω)(p)(v))
+    -- REFERENCE: Kobayashi & Nomizu, Vol. I, Ch. II
 
 /-- The gauge action is functorial: pullback of a composition equals
     composition of pullbacks (in reverse order). -/

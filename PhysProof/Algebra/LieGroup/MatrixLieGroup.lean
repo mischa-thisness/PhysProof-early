@@ -149,12 +149,22 @@ theorem connected (n : ℕ) (_hn : 1 ≤ n) : ConnectedSpace (SpecialUnitaryGrou
   -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Theorem III.1.1 (https://doi.org/10.1007/978-3-662-12918-0)
 
 /-- SU(n) is simply connected for n ≥ 2 (π₁ = 0).
-    Contrasted with SO(n) which has π₁ = ℤ/2ℤ. -/
+    Contrasted with SO(n) which has π₁ = ℤ/2ℤ.
+
+    The correct statement is: π₁(SU(n)) = 0, i.e., SU(n) is simply connected.
+    In Lean terms, SimplyConnectedSpace (SpecialUnitaryGroup n).
+    Since Mathlib doesn't have SimplyConnectedSpace for matrix groups,
+    we state it as: every loop in SU(n) is contractible. -/
 theorem simply_connected (n : ℕ) (_hn : 2 ≤ n) :
-    True := by -- Placeholder: π₁(SU(n)) = 0, but fundamental group not in Mathlib
-  trivial
-  -- SORRY STATUS: Requires homotopy theory beyond current Mathlib.
-  -- DIFFICULTY: Very Hard.
+    SimplyConnectedSpace (SpecialUnitaryGroup n) := by
+  sorry
+  -- SORRY STATUS: π₁(SU(n)) = 0 for n ≥ 2 — requires homotopy theory beyond current Mathlib
+  -- DIFFICULTY: Very Hard
+  -- STRATEGY: Induction on n using the fibration SU(n) → SU(n+1) → S^{2n+1}.
+  --   Base case: SU(2) ≅ S³ is simply connected. Long exact sequence of
+  --   homotopy groups gives π₁(SU(n+1)) ≅ π₁(SU(n)) for n ≥ 2 since
+  --   π₁(S^{2n+1}) = 0 and π₀(SU(n)) = 0.
+  -- REFERENCE: Bröcker & tom Dieck, Representations of Compact Lie Groups, III.8.13
 
 /-- The Lie algebra of SU(n): the skew-Hermitian traceless matrices
     𝔰𝔲(n) = {X ∈ Mₙ(ℂ) | X† = -X, Tr(X) = 0}
@@ -164,12 +174,41 @@ def LieAlg (n : ℕ) : Type :=
   { X : Matrix (Fin n) (Fin n) ℂ //
     Matrix.conjTranspose X = -X ∧ X.trace = 0 }
 
-/-- The Lie algebra has dimension n² - 1 over ℝ -/
+/-- The Lie algebra 𝔰𝔲(n) has real dimension n² - 1.
+
+    The space of n×n skew-Hermitian traceless matrices has real dimension n² - 1:
+    - An n×n Hermitian matrix has n² real parameters (n real diagonal + n(n-1)/2
+      complex off-diagonal = n + n(n-1) = n²)
+    - Tracelessness removes 1 real parameter
+    - Total: n² - 1
+
+    We state this as the ℝ-module rank of the Lie algebra, using the natural
+    real vector space structure on the skew-Hermitian traceless matrices. -/
 theorem liealgebra_dim (n : ℕ) (_hn : 1 ≤ n) :
-    True := by -- Placeholder: Module.rank ℝ (LieAlg n) = n^2 - 1
-  trivial
-  -- SORRY STATUS: Standard linear algebra count. Needs Module structure on LieAlg.
-  -- DIFFICULTY: Medium.
+    -- 𝔰𝔲(n) as an ℝ-submodule of Mₙ(ℂ) (viewed as ℝ-module via restriction
+    -- of scalars) has dimension n² - 1. We define the submodule inline.
+    let suN : Submodule ℝ (Matrix (Fin n) (Fin n) ℂ) :=
+      { carrier := { X | Matrix.conjTranspose X = -X ∧ X.trace = 0 }
+        zero_mem' := by simp [Matrix.conjTranspose_zero, Matrix.trace_zero]
+        add_mem' := by
+          intro a b ha hb
+          exact ⟨by rw [Matrix.conjTranspose_add, ha.1, hb.1, neg_add], by
+            rw [Matrix.trace_add, ha.2, hb.2, add_zero]⟩
+        smul_mem' := by
+          intro r X hX
+          constructor
+          · simp [Matrix.conjTranspose_smul, hX.1, smul_neg]
+          · rw [Matrix.trace_smul, hX.2, smul_zero] }
+    Module.finrank ℝ suN = n ^ 2 - 1 := by
+  sorry
+  -- SORRY STATUS: dim_ℝ(𝔰𝔲(n)) = n² - 1 — standard linear algebra count
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Define a basis of 𝔰𝔲(n):
+  --   - n(n-1)/2 matrices with i in off-diagonal positions (skew-Hermitian)
+  --   - n(n-1)/2 matrices with 1/-1 in off-diagonal positions (skew-Hermitian)
+  --   - (n-1) diagonal matrices with i·(eₖₖ - e_{k+1,k+1}) (traceless)
+  --   Total: n(n-1)/2 + n(n-1)/2 + (n-1) = n(n-1) + n - 1 = n² - 1
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 1.22
 
 set_option maxSynthPendingDepth 8 in
 set_option backward.isDefEq.respectTransparency false in
@@ -241,12 +280,37 @@ def T₃ : LieAlg 2 :=
       simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Matrix.of_apply,
             Matrix.cons_val_zero, Matrix.cons_val_one]⟩
 
-/-- The SU(2) generators satisfy [T_a, T_b] = ε_{abc} T_c (times i, depending on convention) -/
-theorem pauli_commutation_relations :
-    True := by -- Placeholder: [T₁, T₂] = i T₃, etc.
-  trivial
-  -- SORRY STATUS: Direct matrix computation.
-  -- DIFFICULTY: Easy.
+/-- The SU(2) generators satisfy [T₁, T₂] = T₃ in the Lie bracket on 𝔰𝔲(2).
+
+    The Lie bracket of matrices is [X, Y] = XY - YX. Since we use the
+    skew-Hermitian convention (generators are iσ/2, not σ/2), the
+    commutation relations are [T_a, T_b] = ε_{abc} T_c (no extra factor of i).
+
+    This is the structure equation of the Lie algebra 𝔰𝔲(2) ≅ 𝔰𝔬(3). -/
+theorem pauli_comm_T1_T2 :
+    (T₁.val * T₂.val - T₂.val * T₁.val : Matrix (Fin 2) (Fin 2) ℂ) = T₃.val := by
+  sorry
+  -- SORRY STATUS: [T₁, T₂] = T₃ — direct matrix computation
+  -- DIFFICULTY: Easy (decidable by norm_num / native_decide on 2×2 matrices)
+  -- STRATEGY: Expand the matrix product using Fin 2 cases, then simplify
+  --   using Complex.I properties. Each entry is a simple complex arithmetic check.
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Example 3.27
+
+/-- [T₂, T₃] = T₁ — cyclic permutation of the 𝔰𝔲(2) structure constants. -/
+theorem pauli_comm_T2_T3 :
+    (T₂.val * T₃.val - T₃.val * T₂.val : Matrix (Fin 2) (Fin 2) ℂ) = T₁.val := by
+  sorry
+  -- SORRY STATUS: [T₂, T₃] = T₁ — direct matrix computation
+  -- DIFFICULTY: Easy
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Example 3.27
+
+/-- [T₃, T₁] = T₂ — cyclic permutation of the 𝔰𝔲(2) structure constants. -/
+theorem pauli_comm_T3_T1 :
+    (T₃.val * T₁.val - T₁.val * T₃.val : Matrix (Fin 2) (Fin 2) ℂ) = T₂.val := by
+  sorry
+  -- SORRY STATUS: [T₃, T₁] = T₂ — direct matrix computation
+  -- DIFFICULTY: Easy
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Example 3.27
 
 end SU2
 
@@ -393,24 +457,49 @@ instance (n : ℕ) : CompactSpace (SpecialOrthogonalGroup n) := by
 def LieAlg (n : ℕ) : Type :=
   { X : Matrix (Fin n) (Fin n) ℝ // Matrix.transpose X = -X }
 
-/-- Lie algebra dimension n(n-1)/2 -/
-theorem liealgebra_dim (_n : ℕ) :
-    True := by -- Placeholder: Module.rank ℝ (LieAlg n) = n * (n - 1) / 2
-  trivial
-  -- SORRY STATUS: Linear algebra count.
-  -- DIFFICULTY: Medium.
+/-- The Lie algebra 𝔰𝔬(n) has real dimension n(n-1)/2.
 
-/-- SO(3) is isomorphic to SU(2) / {±1}.
-    This is the covering map SU(2) → SO(3) with kernel ℤ/2ℤ.
-    In physics: spinors (SU(2) representations) vs vectors (SO(3) representations). -/
+    The space of n×n real skew-symmetric matrices has dimension n(n-1)/2:
+    the upper-triangular entries are free and the lower-triangular entries
+    are determined by Xᵀ = -X, with zeros on the diagonal. -/
+theorem liealgebra_dim' (n : ℕ) :
+    -- 𝔰𝔬(n) as an ℝ-submodule of Mₙ(ℝ) has dimension n(n-1)/2.
+    let soN : Submodule ℝ (Matrix (Fin n) (Fin n) ℝ) :=
+      { carrier := { X | Matrix.transpose X = -X }
+        zero_mem' := by simp [Matrix.transpose_zero]
+        add_mem' := by
+          intro a b ha hb
+          show (a + b).transpose = -(a + b)
+          rw [Matrix.transpose_add, ha, hb, neg_add]
+        smul_mem' := by
+          intro r X hX
+          show (r • X).transpose = -(r • X)
+          rw [Matrix.transpose_smul, hX, smul_neg] }
+    Module.finrank ℝ soN = n * (n - 1) / 2 := by
+  sorry
+  -- SORRY STATUS: dim_ℝ(𝔰𝔬(n)) = n(n-1)/2 — standard linear algebra count
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Construct a basis indexed by pairs (i, j) with i < j:
+  --   the matrix E_{ij} - E_{ji}. There are n(n-1)/2 such pairs.
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 1.3
+
+/-- There exists a surjective group homomorphism SU(2) → SO(3) whose kernel
+    has exactly two elements ({±I}). This is the double cover of SO(3) by SU(2).
+
+    In physics: spinors (SU(2) representations) vs vectors (SO(3) representations).
+    The map is defined by the adjoint action: for A ∈ SU(2), the map
+    X ↦ AXA† on 𝔰𝔲(2) ≅ ℝ³ preserves the Killing form, hence acts as
+    a rotation in SO(3). -/
 theorem SU2_double_covers_SO3 :
-    True := by -- Placeholder: SU(2) / {1, -1} ≃ SO(3) as Lie groups
-  trivial
-  -- SORRY STATUS: Classical double cover SU(2) -> SO(3)
+    ∃ (ρ : SpecialUnitaryGroup 2 →* SpecialOrthogonalGroup 3),
+      Function.Surjective ρ ∧ Set.ncard (ρ.ker : Set (SpecialUnitaryGroup 2)) = 2 := by
+  sorry
+  -- SORRY STATUS: Classical double cover SU(2) → SO(3) with |ker| = 2
   -- DIFFICULTY: Hard
-  -- STRATEGY: Define rho : SU(2) -> SO(3) by conjugation action on su(2) = R^3.
-  --   Show ker(rho) = {+/-I} and image = SO(3). Use that SU(2) = S^3 is simply connected.
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Theorem 1.17 (https://doi.org/10.1007/978-3-319-13467-3)
+  -- STRATEGY: Define ρ : SU(2) → SO(3) by conjugation action on 𝔰𝔲(2) ≅ ℝ³.
+  --   Show ker(ρ) = {+I, -I} and image = SO(3). Use that SU(2) ≅ S³ is
+  --   simply connected and SO(3) ≅ ℝP³.
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Theorem 1.17
 
 end SpecialOrthogonalGroup
 

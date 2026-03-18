@@ -181,12 +181,40 @@ theorem transition_cocycle (U V W : Set M)
   sorry
   -- SORRY STATUS: Classical cocycle condition in fiber bundle theory
   -- DIFFICULTY: Medium
-  -- STRATEGY: Use the unique g from fiber_is_torsor; show g_UV * g_VW sends sigma_U(x) to sigma_W(x), matching g_UW by uniqueness
+  -- STRATEGY: Use the unique g from fiber_is_torsor; show g_UV * g_VW sends
+  --   sigma_U(x) to sigma_W(x), matching g_UW by uniqueness
   -- REFERENCE: Nakahara, Geometry, Topology and Physics, Ch. 9, Section 9.1 (https://doi.org/10.1201/9781315275826)
 
 end PrincipalBundle
 
-/-- A global section exists if and only if the bundle is trivial.
+/-- A trivialization of a principal G-bundle is a G-equivariant homeomorphism
+    φ : P ≅ M × G that commutes with the projections (proj = fst ∘ φ) and
+    respects the G-action: φ(g • p) = (fst(φ(p)), g * snd(φ(p))).
+
+    In physics: a trivialization is a global choice of gauge frame, reducing
+    the gauge bundle to the trivial bundle M × G. -/
+structure PrincipalBundle.Trivialization
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P : Type*} [TopologicalSpace P] [MulAction G P]
+    {M : Type*} [TopologicalSpace M]
+    (PB : PrincipalBundle G P M) where
+  /-- The underlying homeomorphism P ≅ M × G -/
+  toHomeomorph : Homeomorph P (M × G)
+  /-- Commutes with projection: fst ∘ φ = proj -/
+  proj_commutes : ∀ p : P, (toHomeomorph p).1 = PB.proj p
+  /-- G-equivariance: φ(g • p) = (fst(φ(p)), g * snd(φ(p))) -/
+  equivariant : ∀ (g : G) (p : P),
+    toHomeomorph (g • p) = ((toHomeomorph p).1, g * (toHomeomorph p).2)
+
+/-- A principal G-bundle is trivializable if it admits a trivialization. -/
+def PrincipalBundle.IsTrivializable
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P : Type*} [TopologicalSpace P] [MulAction G P]
+    {M : Type*} [TopologicalSpace M]
+    (PB : PrincipalBundle G P M) : Prop :=
+  Nonempty (PB.Trivialization)
+
+/-- A global section exists if and only if the bundle is trivializable.
     This is a classical theorem in algebraic topology.
     For physics: a globally defined gauge is possible iff the gauge bundle is trivial. -/
 theorem global_section_iff_trivial
@@ -195,12 +223,13 @@ theorem global_section_iff_trivial
     {M : Type*} [TopologicalSpace M]
     (PB : PrincipalBundle G P M) :
     (∃ sigma : M -> P, ∀ x : M, PB.proj (sigma x) = x) ↔
-    ∃ (_ : Homeomorph P (M × G)), True := by
+    PB.IsTrivializable := by
   sorry
   -- SORRY STATUS: Classical result in fiber bundle theory
   -- DIFFICULTY: Trivial (forward direction) / Hard (reverse direction)
-  -- STRATEGY: Forward: given trivialization, compose with projection to get section.
-  --   Reverse: construct trivialization phi(p) = (pi(p), g) where g . sigma(pi(p)) = p
+  -- STRATEGY: Forward: given trivialization φ, define sigma(x) = φ⁻¹(x, 1).
+  --   Reverse: given global section σ, construct trivialization
+  --   φ(p) = (proj(p), g) where g is the unique element with g • σ(proj(p)) = p
   -- REFERENCE: Husemoller, Fiber Bundles, Ch. 4, Theorem 2.4 (https://doi.org/10.1007/978-1-4757-2261-1)
 
 /-!

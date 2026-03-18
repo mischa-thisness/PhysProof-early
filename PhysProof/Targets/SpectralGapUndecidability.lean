@@ -8,7 +8,7 @@ blockedBy: bf_turing_complete, bf_it_from_bit
 milestone: true
 desc: Spectral gap undecidability (Cubitt-Perez-Garcia-Wolf 2015)
 relevance: MILESTONE: The irony -- transistors exist because of a spectral gap, but computation cannot decide spectral gaps in general
-diffRationale: 3 open sorrys (hasSpectralGap definition, spectral_gap_undecidable, gap_detector_correct_but_not_universal). The original paper is 146 pages. finite_lattice_gap_decidable has no sorry.
+diffRationale: 7 open sorrys (Primcodable instance, hasSpectralGap definition, spectral_gap_undecidable, spectral_gap_halting_reduction, gap_detector_correct_but_not_universal, finiteVolumeHasGap definition, finite_lattice_gap_decidable). The original paper is 146 pages.
 ref: Cubitt, Perez-Garcia & Wolf, Nature 528, 207-211 (2015); arXiv:1502.04573
 url: https://arxiv.org/abs/1502.04573
 links:
@@ -41,11 +41,14 @@ is algorithmically [undecidable](https://en.wikipedia.org/wiki/Undecidable_probl
 
 ## Main results
 
-* `PhysProof.spectral_gap_undecidable` -- no algorithm can decide the spectral
-  gap for all translation-invariant 2D lattice Hamiltonians
+* `PhysProof.spectral_gap_undecidable` -- no computable function can decide the
+  spectral gap for all translation-invariant 2D lattice Hamiltonians
+* `PhysProof.spectral_gap_halting_reduction` -- the Cubitt-Perez-Garcia-Wolf
+  reduction from the halting problem to the spectral gap problem
 * `PhysProof.gap_detector_correct_but_not_universal` -- the BF gap detector
-  correctly decides finite spectra, but no program can decide all lattice gaps
-* `PhysProof.finite_lattice_gap_decidable` -- finite lattice gaps ARE decidable (no sorry)
+  correctly decides finite spectra, but no computable function decides all lattice gaps
+* `PhysProof.finite_lattice_gap_decidable` -- finite-volume lattice gaps ARE
+  computably decidable (ComputablePred)
 
 ## The irony
 
@@ -85,6 +88,7 @@ problem is undecidable, but specific instances can be resolved.
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Foundations.ItFromBit.TuringComplete
 import PhysProof.Foundations.ItFromBit.ItFromBit
+import Mathlib.Computability.Halting
 
 set_option autoImplicit false
 
@@ -106,6 +110,29 @@ structure LatticeHamiltonianDesc where
   localDim : ℕ
   /-- Local dimension is at least 2 -/
   localDim_ge : 2 ≤ localDim
+
+/-- `LatticeHamiltonianDesc` is encodable as a natural number.
+
+Since a `LatticeHamiltonianDesc` is determined by its `localDim : ℕ`
+(with the constraint `2 ≤ localDim`), we encode it via the map
+`desc ↦ desc.localDim`. Decoding `n` yields `some ⟨n, _⟩` when
+`2 ≤ n` and `none` otherwise. -/
+instance : Encodable LatticeHamiltonianDesc where
+  encode desc := desc.localDim
+  decode n := if h : 2 ≤ n then some ⟨n, h⟩ else none
+  encodek desc := by simp [desc.localDim_ge]
+
+/-- `LatticeHamiltonianDesc` is `Primcodable`, which is required to
+state computability-theoretic results (e.g., `ComputablePred`) about
+predicates on lattice Hamiltonian descriptions. -/
+instance : Primcodable LatticeHamiltonianDesc where
+  prim := sorry
+  -- SORRY STATUS: Primcodable instance for LatticeHamiltonianDesc
+  -- DIFFICULTY: Easy-Medium
+  -- STRATEGY: Show that n ↦ encode (decode n : Option LatticeHamiltonianDesc)
+  --   is primitive recursive. This is essentially:
+  --   n ↦ if 2 ≤ n then n + 1 else 0, which is primrec.
+  -- REFERENCE: Mathlib.Computability.Primrec.Basic
 
 /-- Whether a lattice Hamiltonian (described finitely) has a spectral
 gap in the thermodynamic limit.
@@ -131,46 +158,74 @@ There is no algorithm that, given a description of a translation-invariant
 nearest-neighbour Hamiltonian on Z^2, determines whether the Hamiltonian
 has a spectral gap in the thermodynamic limit.
 
-The proof encodes the halting problem into the spectral gap problem:
+This uses Mathlib's `ComputablePred` to express undecidability precisely:
+no computable function can serve as a decision procedure for
+`hasSpectralGap`. Note that in classical logic, a non-computable decision
+function always exists (by excluded middle), so the key word is
+*computable*.
+
+The proof reduces from the halting problem:
 given a Turing machine M, construct a Hamiltonian H_M such that
 - If M halts, H_M is gapless
 - If M doesn't halt, H_M is gapped
 (or vice versa, depending on the construction)
 
-Since the halting problem is undecidable, so is the spectral gap. -/
+Since the halting problem is undecidable (Turing 1936), so is the
+spectral gap. -/
 theorem spectral_gap_undecidable :
-    ¬ ∃ (f : LatticeHamiltonianDesc → Bool),
-      ∀ (desc : LatticeHamiltonianDesc),
-        f desc = true ↔ desc.hasSpectralGap :=
+    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap) :=
   sorry
   -- SORRY STATUS: Spectral gap undecidability
   -- DIFFICULTY: Millennium-adjacent (the paper is 146 pages)
-  -- STRATEGY: Reduce from the halting problem.
-  --   1. Start with a universal Turing machine (or register machine)
-  --   2. Encode its computation into local Hamiltonian terms
-  --   3. Show the gap closes iff the machine halts
-  --   4. The halting problem is undecidable (Turing 1936)
-  --   5. Therefore the spectral gap problem is undecidable
-  --   The ItFromBit module provides Turing completeness of BF;
-  --   the reduction from BF halting to spectral gap is the hard part.
+  -- STRATEGY: Reduce from the halting problem using ComputablePred.of_eq
+  --   and the Cubitt-Perez-Garcia-Wolf encoding.
+  --   1. Construct a computable function encode : Code → LatticeHamiltonianDesc
+  --   2. Show: (eval c n).Dom ↔ ¬(encode c).hasSpectralGap (or the other polarity)
+  --   3. If hasSpectralGap were ComputablePred, so would be the halting predicate
+  --   4. Contradiction with Mathlib's halting_problem
   -- REFERENCE: Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573
 
+/-- **Cubitt-Perez-Garcia-Wolf reduction.**
+
+The core of the undecidability proof: there exists a computable encoding
+from partial recursive function codes to lattice Hamiltonian descriptions
+such that halting of the program on input 0 is equivalent to the encoded
+Hamiltonian being gapless (i.e., NOT having a spectral gap).
+
+This is the Lean formalization of the 146-page construction in
+[arXiv:1502.04573](https://arxiv.org/abs/1502.04573), which builds
+the Hamiltonian H_M from:
+- An aperiodic tiling (Wang tiles encoding the computation)
+- Quantum phase estimation circuits
+- A ground state energy that depends on whether M halts -/
+theorem spectral_gap_halting_reduction :
+    ∃ (encode : Nat.Partrec.Code → LatticeHamiltonianDesc),
+      Computable encode ∧
+      ∀ (c : Nat.Partrec.Code),
+        (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ (encode c).hasSpectralGap :=
+  sorry
+  -- SORRY STATUS: Cubitt-Perez-Garcia-Wolf reduction
+  -- DIFFICULTY: Millennium-adjacent (146-page paper)
+  -- STRATEGY: Construct the encoding function following the paper:
+  --   1. Encode the program as a set of Wang tile rules
+  --   2. Build local Hamiltonian terms from the tiling
+  --   3. Prove the spectral gap ↔ halting correspondence
+  -- REFERENCE: Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573, Theorem 1
+
 /-- The BF gap detector correctly decides finite spectra (from ItFromBit),
-but no program can decide the spectral gap for all infinite lattice
-Hamiltonians.
+but no computable function can decide the spectral gap for all infinite
+lattice Hamiltonians.
 
 This is the precise statement of the irony: finite spectra are decidable
 (and the BF gap detector is a correct decision procedure for them), but
-the infinite-lattice spectral gap is undecidable. -/
+the infinite-lattice spectral gap is computationally undecidable. -/
 theorem gap_detector_correct_but_not_universal :
     -- Part 1: The BF gap detector decides finite spectra correctly
     (∀ (spec : FiniteSpectrum),
       (∃ (Δ : ℕ), FiniteSpectrumHasGap spec Δ) ↔
       hasGap spec = true) ∧
     -- Part 2: No computable function decides all lattice gaps
-    (¬ ∃ (f : LatticeHamiltonianDesc → Bool),
-      ∀ (desc : LatticeHamiltonianDesc),
-        f desc = true ↔ desc.hasSpectralGap) :=
+    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap) :=
   sorry
   -- SORRY STATUS: Combined decidability/undecidability result
   -- DIFFICULTY: Hard
@@ -178,22 +233,53 @@ theorem gap_detector_correct_but_not_universal :
   --   Part 2 is spectral_gap_undecidable.
   -- REFERENCE: [Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573](https://arxiv.org/abs/1502.04573)
 
+/-- Whether the Hamiltonian on a finite lattice (Z/LZ)^2 has a spectral
+gap, i.e., whether the difference between the two smallest eigenvalues
+of H_L is positive.
+
+For a finite lattice, H_L is a finite-dimensional Hermitian matrix
+(of dimension localDim^(L^2) × localDim^(L^2)), so its eigenvalues
+are computable in principle. This is in contrast to
+`LatticeHamiltonianDesc.hasSpectralGap`, which asks about the
+thermodynamic limit L → ∞. -/
+def LatticeHamiltonianDesc.finiteVolumeHasGap
+    (_desc : LatticeHamiltonianDesc) (_L : ℕ) : Prop :=
+  sorry
+  -- SORRY STATUS: Finite-volume spectral gap definition
+  -- DIFFICULTY: Medium (definition, not proof)
+  -- STRATEGY: Define H_L as a matrix of dimension localDim^(L^2),
+  --   compute the two smallest eigenvalues λ₀ ≤ λ₁, and ask if λ₁ - λ₀ > 0.
+  --   Requires: Matrix.eigenvalues for Hermitian matrices from Mathlib.
+  -- REFERENCE: Standard quantum mechanics, e.g., Sakurai Ch. 1
+
 /-- **Size matters for decidability.**
 
-The spectral gap of a FINITE lattice is always decidable (it's a
-finite-dimensional eigenvalue problem). Undecidability arises only
-in the thermodynamic (infinite-volume) limit.
+The spectral gap of a FINITE lattice is always computably decidable
+(it's a finite-dimensional eigenvalue problem). Undecidability arises
+only in the thermodynamic (infinite-volume) limit.
 
 This is physically meaningful: for any actual transistor (finite number
 of atoms), the band gap is computable in principle. Undecidability
-is about the idealised infinite crystal. -/
-theorem finite_lattice_gap_decidable (_L : ℕ) (_hL : 0 < _L)
-    (_desc : LatticeHamiltonianDesc) :
-    -- The gap of H on (Z/LZ)^2 is a real number computable from the
-    -- finite-dimensional matrix, hence decidable
-    True := by
-  trivial
-  -- SORRY STATUS: Finite lattice decidability (trivial placeholder)
-  -- DIFFICULTY: Easy (it's a finite eigenvalue problem)
+is about the idealised infinite crystal.
+
+The statement uses `ComputablePred` to express that, for each fixed
+lattice size L, there is an algorithm that decides whether the
+finite-volume Hamiltonian has a spectral gap. This contrasts sharply
+with `spectral_gap_undecidable`, which shows the thermodynamic limit
+version is NOT computable. -/
+theorem finite_lattice_gap_decidable (L : ℕ) (_hL : 0 < L) :
+    ComputablePred (fun desc : LatticeHamiltonianDesc =>
+      desc.finiteVolumeHasGap L) :=
+  sorry
+  -- SORRY STATUS: Finite lattice gap decidability
+  -- DIFFICULTY: Medium
+  -- STRATEGY: The finite-volume Hamiltonian H_L is a Hermitian matrix of
+  --   dimension d^(L^2). Its eigenvalues are algebraic (roots of the
+  --   characteristic polynomial with rational/algebraic coefficients).
+  --   Whether two algebraic numbers are equal is decidable (they satisfy
+  --   distinct minimal polynomials or the same one). Hence the gap
+  --   (difference of smallest two eigenvalues > 0) is decidable, and
+  --   the decision procedure is computable.
+  -- REFERENCE: Standard linear algebra; effectivity of algebraic number arithmetic
 
 end PhysProof

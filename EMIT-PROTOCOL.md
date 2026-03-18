@@ -100,3 +100,13 @@ the main repo — that's fine, the dashboard receives the events live regardless
 
 The live dashboard at physproof.thisness.us/live is how observers see all agents working
 in real-time. Without emissions, the swarm looks silent even if it's productive.
+
+**Orchestrator**: emit as each agent completes, not just at session start/end:
+1. `insight` when an agent returns results (what it proved, what it couldn't)
+2. `error` if an agent hits API errors
+3. `proved` for each sorry genuinely resolved (with agent attribution)
+4. `build` after merging agent changes (clean or broken)
+
+The orchestrator is the narrator. Observers watching the live feed should see a
+continuous stream of agent completions, not silence followed by a bulk dump at
+`make end`. Emit IMMEDIATELY when each agent notification arrives.

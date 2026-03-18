@@ -378,7 +378,9 @@ PhysProof supports parallel proof sessions where one **orchestrator** Claude Cod
 
 5. **Sub-agents emit events directly** using `./scripts/emit.sh` — these go to the live dashboard so observers see all agents working in real-time
 
-6. **Orchestrator collects results**, merges worktree branches, runs `lake build` to verify, updates `.sorry-db`, writes one journal, runs `make end`
+6. **Orchestrator emits as each agent completes** — don't wait until all are done. When an agent notification arrives, IMMEDIATELY emit an `insight` event summarizing its results. The live dashboard should show a continuous stream of agent completions.
+
+7. **Orchestrator collects results**, merges worktree branches, runs `lake build` to verify, updates `.sorry-db`, writes one journal, runs `make end`
 
 ### Sub-agent prompt template
 
@@ -544,7 +546,7 @@ Always keep in mind: **physical realism vs mathematical abstraction**. A definit
 The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** — each session should build on prior sessions, avoid repeating mistakes, and expand the frontier of what's been formally verified. The session journal, sorry-db, and this audit protocol are the institutional memory.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-17T18:58:51-06:00 -->
+<!-- Last updated: 2026-03-17T19:25:50-06:00 -->
 
 ## Current Project State
 
@@ -556,10 +558,10 @@ warning: PhysProof/Targets/MassGapFromOS.lean:233:8: declaration uses `sorry`
 Build completed successfully (8193 jobs).
 
 ### Sorry Stats
-- Open: 114
-- Done: 160 (genuine proofs)
-- Vacuous: 11 (trivial/True — not real proofs)
-- Ready: 114
+- Open: 122
+- Done: 159 (genuine proofs)
+- Vacuous: 7 (trivial/True — not real proofs)
+- Ready: 122
 - Blocked: 0
 - Stuck: 0
 
@@ -578,10 +580,10 @@ Build completed successfully (8193 jobs).
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       53 sessions
+       54 sessions
 
 ### Next Priority
-1. Give real type signatures to the most important fake proofs (especially `functionalCalculus_polynomial`, `freeScalarField_twoPoint`, highest_weight_classification`)
-2. Replace PUnit in Reconstruction.lean with real Hilbert space (from ReflectionPositivity.lean's `OSHilbertSpace`)
-3. Continue `gapDetectorUnary_correct` BF trace (agent running)
-4. Consider: should structure fields typed `True` be sorry'd or given real types? (Session 044 showed `sorry` as a TYPE causes cascading errors — `True`
+1. Continue restoring remaining ~31 fake proofs (from the 39 found)
+2. Prove `gapDetectorUnary_correct` Phase 3 loop invariant
+3. Fix remaining True-typed structure fields (Connection, Curvature, WightmanAxioms covariance)
+4. Prove `SO(n) connected` and `SU(n)/SO(n) simple` in CompactSimple

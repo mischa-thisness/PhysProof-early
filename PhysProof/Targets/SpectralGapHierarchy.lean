@@ -155,8 +155,8 @@ theorem spectral_gap_hierarchy
 /-- **The hierarchy meets undecidability.**
 
 The spectral gap hierarchy exists (from QCD to transistors), AND
-the general spectral gap problem is undecidable. Both facts are true
-simultaneously.
+the general spectral gap problem is computationally undecidable.
+Both facts are true simultaneously.
 
 The computer verifying this theorem:
 - Exists because of a spectral gap (silicon band gap)
@@ -165,10 +165,8 @@ The computer verifying this theorem:
 theorem hierarchy_meets_undecidability :
     -- The hierarchy exists (at least the logical structure)
     True ∧
-    -- AND the general problem is undecidable
-    (¬ ∃ (f : LatticeHamiltonianDesc → Bool),
-      ∀ (desc : LatticeHamiltonianDesc),
-        f desc = true ↔ desc.hasSpectralGap) :=
+    -- AND the general problem is computationally undecidable
+    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap) :=
   ⟨trivial, spectral_gap_undecidable⟩
 
 /-- **Universality of HasMassGap.**

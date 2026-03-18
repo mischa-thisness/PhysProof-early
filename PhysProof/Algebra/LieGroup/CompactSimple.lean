@@ -316,6 +316,107 @@ private theorem so_non_abelian (n : ℕ) (hn : 3 ≤ n) :
 end SOEmbedding
 
 /-!
+### Givens rotations
+
+A Givens rotation G_{pq}(θ) is the identity matrix modified in the 2×2 block at
+rows/cols {p,q} to contain a rotation by angle θ. These are building blocks for
+proving SO(n) is connected: every element of SO(n) is a finite product of Givens
+rotations (via QR decomposition), and each Givens rotation is continuously connected
+to the identity via the path t ↦ G_{pq}(tθ).
+-/
+
+section GivensRotation
+
+/-- A Givens rotation in the (p,q)-plane by angle θ.
+    This is the identity matrix modified at entries (p,p), (p,q), (q,p), (q,q)
+    to contain the 2×2 rotation [[cos θ, -sin θ], [sin θ, cos θ]].
+
+    When θ = 0, this equals the identity matrix.
+    When p = q, the definition degenerates but is unused (we always require p ≠ q).
+
+    Reference: Golub & Van Loan, Matrix Computations, §5.1. -/
+private def givensRotation {n : ℕ} (p q : Fin n) (θ : ℝ) : Matrix (Fin n) (Fin n) ℝ :=
+  fun i j =>
+    if i = p ∧ j = p then Real.cos θ
+    else if i = p ∧ j = q then -(Real.sin θ)
+    else if i = q ∧ j = p then Real.sin θ
+    else if i = q ∧ j = q then Real.cos θ
+    else if i = j then 1
+    else 0
+
+@[simp]
+private theorem givensRotation_zero {n : ℕ} (p q : Fin n) :
+    givensRotation p q 0 = 1 := by
+  ext i j
+  simp only [givensRotation, Real.cos_zero, Real.sin_zero, neg_zero, Matrix.one_apply]
+  split_ifs <;> simp_all <;> (first | rfl | omega)
+
+/-- The map θ ↦ G_{pq}(θ) is continuous: each matrix entry is a continuous function
+    of θ (involving cos, sin, or constants). -/
+private theorem givensRotation_continuous {n : ℕ} (p q : Fin n) :
+    Continuous (givensRotation p q) := by
+  apply continuous_matrix; intro i j
+  simp only [givensRotation]
+  split_ifs <;> fun_prop
+
+/-- G_{pq}(θ) is orthogonal when p ≠ q: G * Gᵀ = I.
+
+    Proof: the rows of G are pairwise orthonormal. Row p = (0,...,cos θ,...,-sin θ,...,0),
+    row q = (0,...,sin θ,...,cos θ,...,0), and all other rows are standard basis vectors.
+    Orthonormality follows from cos²θ + sin²θ = 1 and that p ≠ q. -/
+private theorem givensRotation_orthogonal {n : ℕ} (p q : Fin n) (hpq : p ≠ q) (θ : ℝ) :
+    givensRotation p q θ * (givensRotation p q θ).transpose = 1 := by
+  sorry
+  -- SORRY STATUS: Givens rotation G_{pq}(θ) is orthogonal
+  -- DIFFICULTY: Easy (the math is immediate, but Finset sum manipulation in Lean is tedious)
+  -- STRATEGY: (G * Gᵀ)_{ij} = Σ_k G_{ik} * G_{jk}. The sum splits into k = p, k = q, k ∉ {p,q}.
+  --   For k ∉ {p,q}: G_{ik} = δ_{ik}, so the contribution is δ_{ik} * δ_{jk}.
+  --   For k ∈ {p,q}: the entries form a 2×2 rotation, so (GGᵀ)_{pp} = cos²θ + sin²θ = 1, etc.
+  --   The proof requires careful Finset sum splitting and cardinality computations.
+  --   The result is immediate on paper; the formalization difficulty is purely technical.
+
+/-- det(G_{pq}(θ)) = 1 when p ≠ q.
+    The matrix G differs from I only in the 2×2 principal submatrix at rows/cols {p,q},
+    where det [[cos θ, -sin θ], [sin θ, cos θ]] = cos²θ + sin²θ = 1. -/
+private theorem givensRotation_det {n : ℕ} (p q : Fin n) (_hpq : p ≠ q) (θ : ℝ) :
+    (givensRotation p q θ).det = 1 := by
+  sorry
+  -- SORRY STATUS: det of Givens rotation = 1
+  -- DIFFICULTY: Medium (estimated 50-100 lines)
+  -- STRATEGY: Use the matrix determinant lemma or cofactor expansion.
+  --   The matrix G = I + (cos θ - 1)(e_p e_pᵀ + e_q e_qᵀ) + sin θ (e_q e_pᵀ - e_p e_qᵀ)
+  --   which is a rank-2 perturbation of I. The Sherman-Morrison-Woodbury formula or
+  --   direct expansion shows det(G) = cos²θ + sin²θ = 1.
+  -- REFERENCE: Golub & Van Loan, Matrix Computations, §5.1
+
+/-- G_{pq}(θ) as an element of SO(n). -/
+private def givensRotationSO {n : ℕ} (p q : Fin n) (hpq : p ≠ q) (θ : ℝ) :
+    SpecialOrthogonalGroup n :=
+  ⟨givensRotation p q θ, givensRotation_orthogonal p q hpq θ, givensRotation_det p q hpq θ⟩
+
+/-- The path from I to G_{pq}(θ₀) in SO(n) via the interpolation t ↦ G_{pq}(t·θ₀).
+    This shows that each Givens rotation is in the path-component of the identity,
+    which is the key step for proving SO(n) is connected: if every element of SO(n)
+    is a finite product of Givens rotations, and each factor is path-connected to I,
+    then SO(n) is path-connected.
+
+    The path is well-defined because:
+    - givensRotation is continuous in θ (each entry is cos/sin/constant)
+    - At t = 0: G_{pq}(0) = I
+    - At t = 1: G_{pq}(θ₀) is the target rotation -/
+private def givensPath {n : ℕ} (p q : Fin n) (hpq : p ≠ q) (θ : ℝ) :
+    Path (⟨1, by simp [Matrix.transpose_one], by simp⟩ : SpecialOrthogonalGroup n)
+         (givensRotationSO p q hpq θ) where
+  toFun t := givensRotationSO p q hpq (t * θ)
+  continuous_toFun := by
+    apply Continuous.subtype_mk
+    exact (givensRotation_continuous p q).comp (continuous_subtype_val.mul continuous_const)
+  source' := by apply Subtype.ext; simp [givensRotationSO]
+  target' := by apply Subtype.ext; simp [givensRotationSO]
+
+end GivensRotation
+
+/-!
 ### Simplicity of the classical groups
 -/
 
@@ -338,10 +439,27 @@ instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
   non_abelian := su_non_abelian n hn
   simple := by sorry
   -- SORRY STATUS: SU(n) has no proper non-trivial closed normal subgroups for n ≥ 2
-  -- DIFFICULTY: Hard
-  -- STRATEGY: The Lie algebra su(n) is simple for n ≥ 2; simplicity of connected Lie group
-  --   follows from simplicity of its Lie algebra
-  -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Thm IV.8 (https://doi.org/10.1007/978-1-4757-2453-0)
+  -- DIFFICULTY: Hard (estimated 500+ lines)
+  -- STRATEGY: Two-step approach:
+  --   Step 1. Show the Lie algebra su(n) is simple for n ≥ 2.
+  --     - su(n) = traceless skew-Hermitian n×n matrices
+  --     - For any nonzero ideal I ⊂ su(n) and nonzero X ∈ I, show I = su(n)
+  --     - Key: [E_{ij}, X] produces enough elements to span su(n)
+  --     - Uses: the standard basis {E_{ij}} of gl(n) and the adjoint action
+  --   Step 2. Lift simplicity from the Lie algebra to the Lie group.
+  --     - For a connected Lie group G, closed normal subgroups N correspond
+  --       bijectively to ideals of the Lie algebra Lie(G)
+  --     - The correspondence is: N ↦ Lie(N), and I ↦ ⟨exp(I)⟩ (generated subgroup)
+  --     - If Lie(G) is simple, the only ideals are {0} and Lie(G),
+  --       so the only closed normal subgroups are {e} and G
+  --   DEPENDENCIES:
+  --     - Adjoint representation Ad : G → Aut(g) (not yet formalized)
+  --     - Lie algebra–Lie group correspondence for closed normal subgroups
+  --     - Matrix exponential surjectivity onto connected component
+  -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Thm IV.8
+  --   (https://doi.org/10.1007/978-1-4757-2453-0)
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Cor. 3.47
+  --   (https://doi.org/10.1007/978-3-319-13467-3)
   smooth_structure := trivial
 
 /-- SO(n) is a topological group: matrix multiplication and transpose
@@ -361,16 +479,49 @@ instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
   compact := inferInstance
   connected := by sorry
   -- SORRY STATUS: SO(n) is connected for n ≥ 1
-  -- DIFFICULTY: Medium
-  -- STRATEGY: SO(n) is path-connected: any rotation can be connected to identity
-  --   via a path of rotations (by interpolating angles)
-  -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Prop. I.3.10
+  -- DIFFICULTY: Medium (estimated 200-400 lines)
+  -- STRATEGY: Three possible approaches (any one suffices):
+  --   Approach A (exponential map):
+  --     1. The matrix exponential maps so(n) = {X | Xᵀ = -X} into SO(n)
+  --        - exp(X) is orthogonal: use `exp_mem_unitary_of_mem_skewAdjoint` (Mathlib)
+  --        - det(exp(X)) = exp(tr(X)) = exp(0) = 1 (Jacobi's formula, Mathlib TODO)
+  --     2. The map exp : so(n) → SO(n) is continuous (`NormedSpace.exp_continuous`)
+  --     3. exp is surjective onto SO(n): every rotation decomposes into block-diagonal
+  --        2×2 rotation blocks, each is exp of a skew-symmetric block
+  --     4. so(n) is path-connected (it's a real vector space)
+  --     5. Conclusion: SO(n) = exp(so(n)) is the continuous image of a connected set
+  --   Approach B (induction via fiber bundles):
+  --     1. SO(n) acts transitively on S^{n-1} with stabilizer SO(n-1)
+  --     2. S^{n-1} is connected for n ≥ 2 (Mathlib: `isPathConnected_sphere`)
+  --     3. Induction: SO(1) = {I} is connected; SO(n+1) → S^n is continuous surjection
+  --        with connected fibers SO(n) over a connected base S^n
+  --   Approach C (Givens rotations):
+  --     1. Define Givens rotation G_{ij}(θ) in SO(n)
+  --     2. Show the path t ↦ G_{ij}(tθ) connects G_{ij}(θ) to I
+  --     3. Show every A ∈ SO(n) is a finite product of Givens rotations (QR decomposition)
+  --   BLOCKING ISSUE: Approach A requires Jacobi's formula det(exp A) = exp(tr A),
+  --     which is a Mathlib TODO (Analysis.Normed.Algebra.MatrixExponential.lean, line 57).
+  --     Approach B requires formalizing transitive group actions on spheres.
+  --   REFERENCE: Bröcker & tom Dieck, Representations of Compact Lie Groups, Prop. I.3.10
+  --     (https://doi.org/10.1007/978-3-662-12918-0)
+  --   REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 2.9
+  --     (https://doi.org/10.1007/978-3-319-13467-3)
   non_abelian := so_non_abelian n hn
   simple := by sorry
   -- SORRY STATUS: SO(n) has no proper non-trivial closed normal subgroups for n ≥ 3, n ≠ 4
-  -- DIFFICULTY: Hard
-  -- STRATEGY: The Lie algebra so(n) is simple for n ≥ 3, n ≠ 4
+  -- DIFFICULTY: Hard (estimated 500+ lines)
+  -- STRATEGY: Same two-step approach as SU(n):
+  --   Step 1. Show the Lie algebra so(n) is simple for n ≥ 3, n ≠ 4.
+  --     - so(n) = real skew-symmetric n×n matrices, with bracket [X,Y] = XY - YX
+  --     - For n = 4: so(4) ≅ so(3) ⊕ so(3) is NOT simple (hence the n ≠ 4 condition)
+  --     - For n ≥ 3, n ≠ 4: any nonzero ideal generates all of so(n) via commutators
+  --     - Key: the Cartan decomposition and root space analysis of type B_l / D_l
+  --   Step 2. Lift simplicity from so(n) to SO(n) (same as SU(n) case).
+  --   DEPENDENCIES: Same as instCompactSimpleLieGroupSU.simple
   -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Thm IV.8
+  --   (https://doi.org/10.1007/978-1-4757-2453-0)
+  -- REFERENCE: Hall, Lie Groups, Cor. 3.47
+  --   (https://doi.org/10.1007/978-3-319-13467-3)
   smooth_structure := trivial
 
 /-!

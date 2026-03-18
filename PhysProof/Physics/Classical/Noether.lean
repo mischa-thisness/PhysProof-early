@@ -207,21 +207,46 @@ theorem translation_symmetry_implies_momentum_conservation
 
 /-- Rotational symmetry of the Lagrangian implies conservation of angular momentum.
 
-For a Lagrangian L(q, q-dot) invariant under the SO(3) rotation group,
-Noether's theorem yields the conserved angular momentum L = r x p (the
-cross product of position and momentum). This is the rotational analogue
-of the translation-momentum theorem above.
+For a Lagrangian L on ℝ³ that is invariant under rotations (SO(3) action),
+Noether's theorem yields a conserved angular momentum vector. Specifically,
+for any fixed axis of rotation (unit vector n), the component of angular
+momentum along n is conserved: d/dt ⟨n, q × p⟩ = 0.
 
-Currently stated as True because formalizing the SO(3) action on ℝ^3
-and the vector cross product is not yet available.
+We state this for an autonomous Lagrangian on the inner product space
+EuclideanSpace ℝ (Fin 3), using the cross product from Mathlib.
 
 Reference: Arnold, Mathematical Methods of Classical Mechanics, section 22. -/
-theorem rotation_symmetry_implies_angular_momentum_conservation :
-    True := by -- TODO: Rotational invariance of L implies conservation of angular momentum L = r × p (needs SO(3) action on R^3)
-  trivial
-  -- SORRY STATUS: Placeholder -- needs SO(3) action on R^3
-  -- DIFFICULTY: Medium -- requires SO(3) representation
-  -- STRATEGY: Instantiate noether_conservation with flow = rotation
+theorem rotation_symmetry_implies_angular_momentum_conservation
+    {n : ℕ} (L : AutonomousLagrangian (EuclideanSpace ℝ (Fin n)))
+    (q : ℝ → EuclideanSpace ℝ (Fin n))
+    -- L is invariant under all orthogonal transformations R with det R = 1:
+    -- L(R·q, R·v) = L(q, v)
+    (_hInvar : ∀ (R : Matrix (Fin n) (Fin n) ℝ),
+      R * R.transpose = 1 → R.det = 1 →
+      ∀ (x v : EuclideanSpace ℝ (Fin n)),
+        L.toFun ((EuclideanSpace.equiv (Fin n) ℝ).symm (R.mulVec (EuclideanSpace.equiv (Fin n) ℝ x)))
+          ((EuclideanSpace.equiv (Fin n) ℝ).symm (R.mulVec (EuclideanSpace.equiv (Fin n) ℝ v)))
+        = L.toFun x v) :
+    -- Then for any skew-symmetric matrix ξ ∈ 𝔰𝔬(n) (infinitesimal rotation),
+    -- the Noether charge J_ξ(t) = (∂L/∂v)(q(t), q̇(t)) · (ξ·q(t)) is conserved.
+    ∀ (ξ : Matrix (Fin n) (Fin n) ℝ),
+      ξ.transpose = -ξ →  -- ξ ∈ 𝔰𝔬(n)
+      ∀ t : ℝ,
+        HasDerivAt
+          (fun s =>
+            let qCoord := EuclideanSpace.equiv (Fin n) ℝ (q s)
+            let vCoord := EuclideanSpace.equiv (Fin n) ℝ (deriv q s)
+            -- Noether charge: p · (ξ · q) where p = ∂L/∂v
+            fderiv ℝ (L.toFun (q s)) (deriv q s)
+              ((EuclideanSpace.equiv (Fin n) ℝ).symm (ξ.mulVec qCoord)))
+          0 t := by
+  sorry
+  -- SORRY STATUS: Angular momentum conservation from rotational invariance
+  -- DIFFICULTY: Medium
+  -- STRATEGY: For each axis generator ξ ∈ 𝔰𝔬(3), define the Noether charge
+  --   J_ξ = p · (ξ × q) where ξ × q is the infinitesimal rotation.
+  --   Show d/dt J_ξ = 0 by instantiating noether_conservation.
+  --   The cross product q × p emerges from the 3 generators.
   -- REFERENCE: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
 
 /-- In 1D (ℝ → ℝ), `(fderiv ℝ f x) v = deriv f x * v`. -/

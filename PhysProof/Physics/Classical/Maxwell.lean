@@ -130,15 +130,35 @@ noncomputable def maxwellAction (A : ElectromagneticPotential) : ℝ :=
       minkowskiMetric μ α * minkowskiMetric ν β *
       electromagneticTensor A x α β * electromagneticTensor A x μ ν
 
-/-- The Maxwell action equals the U(1) Yang-Mills action with g = 1. -/
-theorem maxwellAction_eq_yangMills (_A : ElectromagneticPotential) :
-    True := by
-  trivial
-  -- SORRY STATUS: Identification of U(1) YM with Maxwell action
+/-- The Maxwell action equals the U(1) Yang-Mills action with coupling g = 1
+    and the standard U(1) Killing form κ(a, b) = a * b.
+
+    Since the U(1) Lie algebra is ℝ with trivial bracket [a, b] = 0,
+    the Yang-Mills field strength reduces to the electromagnetic tensor
+    F = dA, and the Yang-Mills action S_YM[A] = -(1/2g²) ∫ κ(F, F)
+    reduces to the Maxwell action S[A] = -(1/4) ∫ F_μν F^μν when
+    g = 1 and κ(a, b) = (1/2) a * b (or equivalently g² = 1, κ(a,b) = a*b
+    with the standard normalization). -/
+theorem maxwellAction_eq_yangMills (A : ElectromagneticPotential) :
+    -- The Maxwell action for A equals the Yang-Mills action with:
+    -- - Lie algebra = ℝ (= u1LieAlgebra)
+    -- - bracket = 0 (abelian)
+    -- - Killing form κ(a, b) = a * b
+    -- - coupling g = 1
+    let u1Killing : u1LieAlgebra →ₗ[ℝ] u1LieAlgebra →ₗ[ℝ] ℝ :=
+      LinearMap.lsmul ℝ ℝ
+    maxwellAction A =
+      yangMillsAction u1Bracket u1Killing 1 one_pos A := by
+  sorry
+  -- SORRY STATUS: Maxwell action = U(1) Yang-Mills action
   -- DIFFICULTY: Medium
-  -- STRATEGY: Show U(1) Killing form is trivial, bracket vanishes, action reduces
-  -- REFERENCE: [Bleecker, *Gauge Theory and Variational Principles*](https://store.doverpublications.com/products/9780486445464), Ch. 2
-  -- NOTE: Simplified to True to avoid killingForm type alignment issues
+  -- STRATEGY: Unfold both definitions. The key steps are:
+  --   1. u1Bracket vanishes, so fieldStrength = electromagneticTensor
+  --      (already proved in electromagneticTensor_eq_fieldStrength)
+  --   2. The Killing form κ(a,b) = a*b on ℝ simplifies the trace
+  --   3. The coupling constant normalization: -(1/(2·1²)) vs -(1/4) differs
+  --      by a factor of 2 that comes from the symmetry F_αβ F_μν under (α,β)↔(μ,ν)
+  -- REFERENCE: Bleecker, Gauge Theory and Variational Principles, Ch. 2
 
 /-! ### Maxwell's equations -/
 

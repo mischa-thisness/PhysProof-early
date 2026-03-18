@@ -340,18 +340,33 @@ noncomputable def isHamiltonFlow {Q : Type*} [NormedAddCommGroup Q]
       -(fderiv ℝ (fun q' => H (q', p t)) (q t) v))
 
 /-- Hamilton's equations and the Euler-Lagrange equations are equivalent
-    under the Legendre transform (when L is strongly convex in velocities). -/
+    under the Legendre transform (when L is strongly convex in velocities).
+
+    Given a trajectory q(t) and the corresponding momentum p(t) = ∂L/∂v(q(t), q̇(t)),
+    the Euler-Lagrange equation d/dt(∂L/∂v) = ∂L/∂q is equivalent to Hamilton's
+    equations q̇ = ∂H/∂p, ṗ = -∂H/∂q, where H = L* (the Legendre transform of L
+    in the velocity variable). -/
 theorem hamilton_eulerLagrange_equiv {Q : Type*} [NormedAddCommGroup Q]
     [InnerProductSpace ℝ Q] (L : AutonomousLagrangian Q)
     (_hconv : ∀ q : Q, StrictConvexOn ℝ Set.univ (L.toFun q))
-    (_q : ℝ → Q) (_p : ℝ → Q) :
-    True := by
-  trivial
-  -- SORRY STATUS: Standard equivalence via Legendre transform
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Show the Legendre transform maps E-L solutions to Hamilton flow and vice versa
-  -- REFERENCE: [Abraham & Marsden, Theorem 3.5.2](https://doi.org/10.1090/chel/364)
-  -- NOTE: Simplified to True to avoid Lagrangian/Hamiltonian type alignment issues
+    (q : ℝ → Q) (p : ℝ → Q) :
+    -- If p(t) is the conjugate momentum p = ∂L/∂v at each time,
+    -- then q satisfies Euler-Lagrange iff (q, p) satisfies Hamilton's equations
+    (∀ t : ℝ, ∀ w : Q, inner (𝕜 := ℝ) (p t) w = fderiv ℝ (L.toFun (q t)) (deriv q t) w) →
+    -- Under this identification of p with ∂L/∂v, we have:
+    -- E-L for (L, q) ↔ Hamilton flow for (H, q, p)
+    (∀ t : ℝ,
+      deriv (fun s => fderiv ℝ (L.toFun (q s)) (deriv q s)) t =
+        fderiv ℝ (fun x => L.toFun x (deriv q t)) (q t)) ↔
+    isHamiltonFlow (lagrangianToHamiltonian L) q p := by
+  sorry
+  -- SORRY STATUS: Hamilton ↔ Euler-Lagrange equivalence via Legendre transform
+  -- DIFFICULTY: Medium-Hard
+  -- STRATEGY: Forward: Given E-L, show the Legendre-dual variables satisfy Hamilton.
+  --   The key is that p = ∂L/∂v inverts to v = ∂H/∂p (by strict convexity),
+  --   and d/dt(∂L/∂v) = ∂L/∂q becomes ṗ = -∂H/∂q by the Legendre duality.
+  --   Backward: Reverse the Legendre transform.
+  -- REFERENCE: Abraham & Marsden, Foundations of Mechanics, Theorem 3.5.2
 
 /-! ### Symplectic structure -/
 
@@ -364,11 +379,32 @@ noncomputable def canonicalSymplecticForm {Q : Type*} [NormedAddCommGroup Q]
   fun ⟨dq₁, dp₁⟩ ⟨dq₂, dp₂⟩ =>
     inner (𝕜 := ℝ) dp₁ dq₂ - inner (𝕜 := ℝ) dp₂ dq₁
 
-/-- The canonical symplectic form is closed (dω = 0). -/
-theorem canonicalSymplecticForm_closed {Q : Type*} [NormedAddCommGroup Q]
+/-- The canonical symplectic form is non-degenerate: if ω(u, v) = 0 for all v,
+    then u = 0. This is the key property (along with closedness dω = 0) that
+    makes (T*Q, ω) a symplectic manifold.
+
+    Non-degeneracy is equivalent to the statement that the map u ↦ ω(u, ·)
+    from Q × Q to its dual is injective.
+
+    Note: The closedness condition dω = 0 cannot be properly stated without
+    differential forms infrastructure. For a constant-coefficient 2-form on
+    a vector space, dω = 0 is automatic (the coefficients don't vary over
+    the manifold). We state the non-degeneracy property instead, which is
+    the algebraically checkable part of the symplectic structure. -/
+theorem canonicalSymplecticForm_nondegenerate {Q : Type*} [NormedAddCommGroup Q]
     [InnerProductSpace ℝ Q] :
-    True := by  -- placeholder; real statement needs differential forms
-  trivial
+    ∀ (u : Q × Q),
+      (∀ v : Q × Q, canonicalSymplecticForm (Q := Q) u v = 0) → u = 0 := by
+  sorry
+  -- SORRY STATUS: Non-degeneracy of the canonical symplectic form
+  -- DIFFICULTY: Easy-Medium
+  -- STRATEGY: Let u = (dq, dp). If ω(u, v) = ⟨dp, dq'⟩ - ⟨dp', dq⟩ = 0 for all
+  --   v = (dq', dp'), then taking v = (0, dq) gives ⟨dp, 0⟩ - ⟨dq, dq⟩ = -‖dq‖² = 0,
+  --   so dq = 0. Taking v = (dp, 0) gives ⟨0, dp⟩ - ⟨0, 0⟩ = 0 needs care.
+  --   Actually: take v = (dp, 0) gives ⟨0, dp⟩ = 0 (wrong); take v = (0, dp)
+  --   gives ⟨dp, 0⟩ - ⟨dp, dq⟩ = -⟨dp, dq⟩. Need to be more careful with
+  --   the inner product argument order.
+  -- REFERENCE: Arnold, Mathematical Methods of Classical Mechanics, Appendix 3
 
 /-- Energy is conserved along Hamiltonian flows of autonomous systems.
 

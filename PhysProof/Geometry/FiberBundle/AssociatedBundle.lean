@@ -263,21 +263,6 @@ theorem sections_equiv_equivariant_maps
 ### The adjoint bundle
 -/
 
-/-- The adjoint action Ad : G → Aut(𝔤) as a placeholder function.
-
-    Mathematically, the adjoint action is Ad(g)(X) = d/dt|_{t=0} (g · exp(tX) · g⁻¹),
-    the derivative of conjugation at the identity. Since `LieAlgebraOf G` is currently a
-    placeholder structure (awaiting smooth manifold infrastructure for the tangent space
-    at the identity), we define Ad as the identity action. This is consistent with the
-    abelian case and will be replaced once Lie group smooth structure is available.
-
-    TODO: Replace with the genuine adjoint action once `LieAlgebraOf G` is upgraded to
-    `TangentSpace I (1 : G)` and smooth structure is available. -/
-noncomputable def adjointAction
-    (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
-    G → LieAlgebraOf G → LieAlgebraOf G :=
-  fun _g X => X
-
 /-- The adjoint bundle Ad(P) = P ×_G 𝔤, the associated bundle for the
 adjoint representation of G on its Lie algebra 𝔤.
 
