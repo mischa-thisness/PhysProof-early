@@ -11,8 +11,8 @@ This audit transforms PhysProof from a codebase where "proved" can mean anything
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
 - [x] **Phase 1: Full Codebase Audit** - Scan every file, build custom linters, classify all findings by severity, trace sorry chains
-- [ ] **Phase 2: Structural Fixes** - Fix sorry'd types, sorry'd instances, poisoned morphisms, and vacuous theorems
-- [ ] **Phase 3: Physics Axiom Strengthening** - Replace placeholder axioms (W6, W3, hasClassicalLimit) with real physics content
+- [x] **Phase 2: Structural Fixes** - Fix sorry'd types, sorry'd instances, poisoned morphisms, and vacuous theorems
+- [x] **Phase 3: Physics Axiom Strengthening** - Replace placeholder axioms (W6, W3, hasClassicalLimit) with real physics content
 - [ ] **Phase 4: Regression Prevention** - Custom env_linters, assert_no_sorry guards, and CI gates to prevent new dishonesty
 
 ## Phase Details
@@ -63,8 +63,8 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 03-01-PLAN.md -- Strengthen Wightman axioms W3 (full forward light cone) and W6 (full Poincare covariance with spin rep)
-- [ ] 03-02-PLAN.md -- Strengthen hasClassicalLimit (add Euler-Lagrange operator / Schwinger-Dyson) + fix yangMillsFieldContent (add Lie algebra indices)
+- [x] 03-01-PLAN.md -- Strengthen Wightman axioms W3 (full forward light cone) and W6 (full Poincare covariance with spin rep)
+- [x] 03-02-PLAN.md -- Strengthen hasClassicalLimit (add Euler-Lagrange operator / Schwinger-Dyson) + fix yangMillsFieldContent (add Lie algebra indices)
 
 ### Phase 4: Regression Prevention
 **Goal**: Automated tooling prevents new dishonest proofs from entering the codebase
@@ -72,13 +72,13 @@ Plans:
 **Requirements**: PREV-01, PREV-02, PREV-03
 **Success Criteria** (what must be TRUE):
   1. Running `#lint` on any PhysProof module automatically flags new vacuous proofs (True conclusions, trivially-true existentials) and sorry'd type definitions
-  2. All 162+ resolved theorems have `assert_no_sorry` guards that fail `lake build` if a sorry reappears
+  2. All 191 resolved theorems have `assert_no_sorry` guards that fail `lake build` if a sorry reappears
   3. `make end` warns when a session introduces new `True` conclusions or sorry'd type definitions
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 04-01: Integrate linters and assert_no_sorry guards into build pipeline
-- [ ] 04-02: CI gate and make end integration
+- [ ] 04-01-PLAN.md -- Create vacuous env_linter + generate 191 assert_no_sorry guards across 51 files + Makefile targets
+- [ ] 04-02-PLAN.md -- Add vacuous diff check and auto-guard generation to make end pipeline
 
 ## Progress
 
@@ -89,5 +89,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Full Codebase Audit | 3/3 | Complete | 2026-03-18 |
 | 2. Structural Fixes | 4/4 | Complete | 2026-03-18 |
-| 3. Physics Axiom Strengthening | 0/2 | Planned | - |
-| 4. Regression Prevention | 0/2 | Not started | - |
+| 3. Physics Axiom Strengthening | 2/2 | Complete | 2026-03-18 |
+| 4. Regression Prevention | 0/2 | In progress | - |
