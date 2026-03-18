@@ -8,6 +8,10 @@ blockedBy: wilson
 desc: Transfer matrix connects Euclidean lattice to Hamiltonian formulation
 relevance: Connects the Euclidean lattice partition function to the Hamiltonian via Z = Tr(T^n), with eigenvalues exp(-E_n). The mass gap equals -log(lambda1/lambda0). This is how Euclidean lattice data yields spectral information.
 diffRationale: Constructing the transfer matrix requires defining the Hilbert space of states on a spatial lattice slice, decomposing the Wilson action into spatial/temporal plaquettes, and proving T is a positive self-adjoint trace-class operator.
+integrity: 0
+findings: 1
+contagion: 0
+auditDate: 2026-03-17
 ref: Kogut & Susskind (1975)
 url: https://en.wikipedia.org/wiki/Transfer-matrix_method_(statistical_mechanics)
 links:
@@ -129,6 +133,7 @@ well-defined with non-negative spectrum.
 
 Reference: Kogut, Rev. Mod. Phys. 51 (1979), Section IV.B;
 Osterwalder & Seiler, Ann. Physics 110 (1978). -/
+-- @audit severity:HIGH type:proved-trivial fix:replace_True_with_positivity_statement reason:proved True by trivial but name implies T is a positive operator -- should state inner product positivity once Hilbert space has InnerProductSpace instance
 theorem transferMatrix_positive (d L : ℕ) (β : ℝ) (hβ : 0 < β) :
     True := by
   trivial

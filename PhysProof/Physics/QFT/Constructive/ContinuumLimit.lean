@@ -8,6 +8,10 @@ blockedBy: lattice_gap, os_recon
 desc: Taking lattice spacing a -> 0 while preserving the mass gap; requires asymptotic freedom
 relevance: THE core technical challenge. Asymptotic freedom means g(a) -> 0 as a -> 0, and the question is whether the mass gap survives.
 diffRationale: Requires Balaban's multi-scale RG. ~500 pages of dense analysis.
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ref: Balaban (1989)
 url: https://en.wikipedia.org/wiki/Continuum_limit
 links:

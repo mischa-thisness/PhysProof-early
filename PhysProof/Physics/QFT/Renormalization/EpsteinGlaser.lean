@@ -8,6 +8,10 @@ blockedBy:
 desc: Causal perturbation theory: renormalization as extension of distributions, no cutoffs needed
 relevance: Provides a mathematically rigorous framework for renormalization avoiding ill-defined manipulations. For Yang-Mills, it offers a rigorous perturbative expansion respecting causality and Lorentz covariance.
 diffRationale: Core construction requires extending distributions defined away from diagonals to all of spacetime. Demands tempered distributions, wavefront set analysis, and inductive Bogoliubov construction.
+integrity: 0
+findings: 1
+contagion: 0
+auditDate: 2026-03-17
 ref: Epstein & Glaser (1973)
 url: https://en.wikipedia.org/wiki/Causal_perturbation_theory
 links:
@@ -162,6 +166,7 @@ in this inductive construction.
 
 Reference: Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973);
 Scharf, Finite Quantum Electrodynamics, Ch. 3. -/
+-- @audit severity:CRITICAL type:true-return-type fix:define_correct_return_type reason:timeOrderedProduct returns True instead of the correct type (operator-valued distribution on R^{4n}) -- the def is "proved" by trivial but has the wrong type
 def timeOrderedProduct (_n : ℕ) : True := by -- TODO: should return the n-fold time-ordered product type
   trivial
   -- SORRY STATUS: Inductive construction of T-products

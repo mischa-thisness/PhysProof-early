@@ -8,6 +8,10 @@ blockedBy:
 desc: Semidirect product R4 x| SO+(1,3) with unitary representations on Hilbert space
 relevance: Wightman axiom W2 requires a strongly continuous unitary representation of the Poincare group. The spectral condition (positive energy) is stated in terms of the energy-momentum operators generating translations.
 diffRationale: PhysLean has the Lorentz group but NOT the Poincare group or its representations. Need semidirect product structure, SL(2,C) cover, and unitary reps.
+integrity: 0
+findings: 2
+contagion: 0
+auditDate: 2026-03-17
 ref: Weinberg, The Quantum Theory of Fields, Vol. I
 url: https://en.wikipedia.org/wiki/Poincar%C3%A9_group
 links:
@@ -325,6 +329,7 @@ instance : Group PoincareGroup where
 abbrev SL2C : Type := Matrix.SpecialLinearGroup (Fin 2) ℂ
 
 /-- The covering map SL(2,ℂ) → SO⁺(1,3). -/
+-- @audit severity:CRITICAL type:poisoned-morphism fix:prove_sl2c_covering_map reason:sorry'd MonoidHom feeds into Group PoincareCover instance -- mul_assoc/one_mul/inv_mul_cancel all depend on map_mul/map_one which hold generically but values are undefined
 def sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup := by
   sorry
   -- SORRY STATUS: 2-to-1 covering map SL(2,C) -> SO+(1,3)
@@ -339,6 +344,7 @@ def sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup := by
 def PoincareCover : Type :=
   MinkowskiSpace × SL2C
 
+-- @audit severity:CRITICAL type:sorryd-instance fix:prove_sl2c_to_lorentz_first reason:Group PoincareCover instance depends on sorry'd sl2c_to_lorentz in every operation -- group law may be inconsistent if covering map is wrong
 instance : Group PoincareCover where
   mul := fun ⟨a, A⟩ ⟨b, B⟩ =>
     ⟨a + lorentzAction (sl2c_to_lorentz A) b, A * B⟩

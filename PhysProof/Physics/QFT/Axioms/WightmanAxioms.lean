@@ -9,6 +9,10 @@ milestone: true
 desc: The 7 Wightman axioms defining a rigorous quantum field theory on Minkowski spacetime
 relevance: THE axioms. A solution to the Yang-Mills mass gap problem IS a Wightman theory satisfying specific properties. Every other module exists to make these axioms expressible and to construct theories satisfying them.
 diffRationale: Requires: Poincaré group with unitary representations, operator-valued tempered distributions, spectral condition for energy-momentum, locality/microcausality. Each axiom requires substantial infrastructure. Very hard — no complete formalization exists in any proof assistant.
+integrity: 0
+findings: 3
+contagion: 8
+auditDate: 2026-03-17
 ref: Streater & Wightman, PCT, Spin and Statistics, and All That
 url: https://en.wikipedia.org/wiki/Wightman_axioms
 links:
@@ -81,6 +85,10 @@ blockedBy: spectral_thm, wightman
 desc: Δ > 0 such that spectrum(H) = {0} ∪ [Δ,∞) — the precise spectral condition for a mass gap
 relevance: This IS the target: define what it means for a QFT to have a mass gap. The definition requires the Hamiltonian (from Wightman axioms) and the spectral theorem (to define the spectrum).
 diffRationale: The definition itself is simple once the spectral theorem and Wightman axioms exist. The difficulty is in the prerequisites, not in this definition.
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ref: Jaffe & Witten, Clay Millennium Problem Statement
 url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
 links:
@@ -216,6 +224,7 @@ structure WightmanTheory (FieldIndex : Type*)
 
       **TODO:** Upgrade to full forward light cone condition V⁺ once
       joint PVM infrastructure exists. -/
+  -- @audit severity:WEAK type:incomplete-condition fix:upgrade_to_full_lightcone reason:W3 only checks P0>=0, not full forward light cone V+ = {p: p0>=0, p0^2-|p|^2>=0}
   spectralCondition :
     ∀ (S : Set ℝ), S ⊆ Set.Iio 0 →
       spectralMeasureH.pvm.proj S = OrthogonalProjection.zero
@@ -237,6 +246,7 @@ structure WightmanTheory (FieldIndex : Type*)
       **Status:** Placeholder — requires spin representation infrastructure
       (a finite-dimensional representation S of SL(2,ℂ) on the FieldIndex
       type, plus the action of Poincare on test functions). -/
+  -- @audit severity:CRITICAL type:true-placeholder fix:add_poincare_covariance reason:any WightmanTheory satisfies W6 for free -- axiom has zero enforcement power
   covariance : True := trivial
   /-- **W7 (Locality / microcausality):** For bosonic fields, spacelike-separated
       field operators commute: [φ_α(f), φ_β(g)] = 0 when supp(f) and supp(g)
@@ -339,6 +349,7 @@ noncomputable def WightmanTheory.isNontrivial {FI : Type*}
     This requires distributional calculus not yet formalized.
 
     **Reference:** Glimm & Jaffe, *Quantum Physics*, Ch. 6 -/
+-- @audit severity:WEAK type:incomplete-condition fix:add_schwinger_dyson reason:hasClassicalLimit only checks bounded-below/minimizer/nontrivial -- does not connect to actual YM equations via Schwinger-Dyson
 noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*}
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (_qft : WightmanTheory FI H)

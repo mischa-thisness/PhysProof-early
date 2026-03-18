@@ -8,6 +8,10 @@ blockedBy:
 desc: Regularize gauge theory on a discrete spacetime lattice; preserves gauge invariance exactly
 relevance: The primary regularization scheme for non-perturbative Yang-Mills. Discretizing spacetime with spacing a provides a well-defined finite-dimensional approximation where the functional integral becomes an ordinary integral over compact group variables.
 diffRationale: Requires a lattice structure with link variables in compact Lie group G, parallel transport via path-ordered products, gauge transformations at vertices, and Wilson loops.
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ref: Wilson (1974)
 url: https://en.wikipedia.org/wiki/Lattice_gauge_theory
 links:
@@ -66,6 +70,10 @@ blockedBy: lattice
 desc: Wilson lattice action using path-ordered exponentials around plaquettes
 relevance: The standard lattice discretization of Yang-Mills: S_W = beta sum (1 - (1/N) Re Tr U_p). Converges to the continuum Yang-Mills action as a -> 0.
 diffRationale: A finite sum of traces of products of group elements. Medium from proving the correct classical limit.
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ref: Wilson (1974), Phys. Rev. D 10
 url: https://en.wikipedia.org/wiki/Wilson_loop
 links:
@@ -87,6 +95,10 @@ milestone: true
 desc: Mass gap on finite lattice: spectral gap of the transfer matrix
 relevance: Proving a spectral gap for the transfer matrix on a finite lattice is a concrete stepping stone. Even on a finite lattice the Hilbert space is infinite-dimensional, so the gap is not automatic.
 diffRationale: Requires cluster expansion methods (Glimm-Jaffe-Spencer) or Balaban's RG to control the gap uniformly in lattice volume.
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ref: Balaban (1984-1989) series
 url: https://en.wikipedia.org/wiki/Lattice_gauge_theory
 links:

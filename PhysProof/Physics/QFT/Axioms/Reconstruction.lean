@@ -9,6 +9,10 @@ milestone: true
 desc: Osterwalder-Schrader reconstruction theorem: Euclidean axioms → Wightman axioms
 relevance: THE bridge between lattice/Euclidean approaches and Minkowski QFT. If we prove the mass gap on a lattice (Euclidean), OS reconstruction gives us a Wightman theory with a mass gap. This is the likely attack strategy for the millennium problem.
 diffRationale: Very hard. The reconstruction involves analytic continuation from imaginary to real time, which requires careful control of distributions and tempered growth conditions. ~1000+ lines of hard analysis.
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ref: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975)
 url: https://en.wikipedia.org/wiki/Schwinger_function
 links:
