@@ -1,18 +1,250 @@
 {
-  "generated": "2026-03-17T21:28:35.988312",
+  "generated": "2026-03-17T21:42:17.641091",
   "stats": {
-    "total_findings": 0,
-    "critical": 0,
-    "high": 0,
+    "total_findings": 28,
+    "critical": 9,
+    "high": 6,
     "medium": 0,
-    "weak": 0,
+    "weak": 3,
     "low": 0,
     "files_audited": 61,
-    "files_with_findings": 0,
-    "files_clean": 61,
-    "integrity_avg": 100
+    "files_with_findings": 12,
+    "files_clean": 49,
+    "integrity_avg": 87
   },
-  "findings": [],
+  "findings": [
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 250,
+      "declaration": "functionalCalculus_polynomial"
+    },
+    {
+      "reason": "exists Phi, True -- bijection has no required properties; should assert Phi maps A to U(t)=e^{itA}",
+      "severity": "HIGH",
+      "type": "vacuous-existential",
+      "fix": "strengthen_predicate",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 431,
+      "declaration": "stones_theorem_reverse"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 441,
+      "declaration": "stones_theorem"
+    },
+    {
+      "reason": "sorry'd MonoidHom feeds into Group PoincareCover instance -- mul_assoc/one_mul/inv_mul_cancel all depend on map_mul/map_one which hold generically but values are undefined",
+      "severity": "CRITICAL",
+      "type": "poisoned-morphism",
+      "fix": "prove_sl2c_covering_map",
+      "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+      "line": 332,
+      "declaration": "SL2C"
+    },
+    {
+      "reason": "Group PoincareCover instance depends on sorry'd sl2c_to_lorentz in every operation -- group law may be inconsistent if covering map is wrong",
+      "severity": "CRITICAL",
+      "type": "sorryd-instance",
+      "fix": "prove_sl2c_to_lorentz_first",
+      "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+      "line": 347,
+      "declaration": "PoincareCover"
+    },
+    {
+      "reason": "W3 only checks P0>=0, not full forward light cone V+ = {p: p0>=0, p0^2-|p|^2>=0}",
+      "severity": "WEAK",
+      "type": "incomplete-condition",
+      "fix": "upgrade_to_full_lightcone",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 227,
+      "declaration": "WightmanTheory"
+    },
+    {
+      "reason": "any WightmanTheory satisfies W6 for free -- axiom has zero enforcement power",
+      "severity": "CRITICAL",
+      "type": "true-placeholder",
+      "fix": "add_poincare_covariance",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 249,
+      "declaration": "WightmanTheory"
+    },
+    {
+      "reason": "hasClassicalLimit only checks bounded-below/minimizer/nontrivial -- does not connect to actual YM equations via Schwinger-Dyson",
+      "severity": "WEAK",
+      "type": "incomplete-condition",
+      "fix": "add_schwinger_dyson",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 352,
+      "declaration": "WightmanTheory.isNontrivial"
+    },
+    {
+      "reason": "proved True by trivial but name implies T is a positive operator -- should state inner product positivity once Hilbert space has InnerProductSpace instance",
+      "severity": "HIGH",
+      "type": "proved-trivial",
+      "fix": "replace_True_with_positivity_statement",
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 136,
+      "declaration": "transferMatrix"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 269,
+      "declaration": "freeScalarField_twoPoint"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 271,
+      "declaration": "freeScalarField_twoPoint"
+    },
+    {
+      "reason": "timeOrderedProduct returns True instead of the correct type (operator-valued distribution on R^{4n}) -- the def is \"proved\" by trivial but has the wrong type",
+      "severity": "CRITICAL",
+      "type": "true-return-type",
+      "fix": "define_correct_return_type",
+      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "line": 169,
+      "declaration": "distribution_extension_exists"
+    },
+    {
+      "reason": "proved True by trivial but name implies Wilson action converges to YM action as a->0",
+      "severity": "HIGH",
+      "type": "proved-trivial",
+      "fix": "replace_True_with_continuum_limit_statement",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 139,
+      "declaration": "wilsonAction"
+    },
+    {
+      "reason": "proved True by trivial but name implies T is bounded positive -- should state norm/positivity/self-adjointness",
+      "severity": "HIGH",
+      "type": "proved-trivial",
+      "fix": "replace_True_with_bounded_positive_contraction",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 284,
+      "declaration": "latticeMassGap"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 394,
+      "declaration": "lattice_to_wightman"
+    },
+    {
+      "reason": "shows as proved but encodes zero content -- Euclidean covariance must assert E(4)-invariance of Schwinger functions",
+      "severity": "CRITICAL",
+      "type": "proved-trivial",
+      "fix": "replace_True_with_real_axiom",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 172,
+      "declaration": "ymSchwingerFunction"
+    },
+    {
+      "reason": "shows as proved but encodes zero content -- reflection positivity must assert OS2 for YM measure",
+      "severity": "CRITICAL",
+      "type": "proved-trivial",
+      "fix": "replace_True_with_real_axiom",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 179,
+      "declaration": "ym_euclidean_covariance"
+    },
+    {
+      "reason": "shows as proved but encodes zero content -- cluster decomposition must assert factorization at large spatial separation",
+      "severity": "CRITICAL",
+      "type": "proved-trivial",
+      "fix": "replace_True_with_real_axiom",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 190,
+      "declaration": "ym_reflection_positive"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 274,
+      "declaration": "ym_wightman_from_os"
+    },
+    {
+      "reason": "exists (_crystal : Prop), True -- proves nothing about crystal formation",
+      "severity": "HIGH",
+      "type": "vacuous-existential",
+      "fix": "strengthen_predicate",
+      "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+      "line": 116,
+      "declaration": "confinement_implies_stable_hadrons"
+    },
+    {
+      "reason": "sorry'd Prop definition makes any predicate about hasSpectralGap trivially satisfiable",
+      "severity": "CRITICAL",
+      "type": "sorryd-prop",
+      "fix": "define_thermodynamic_gap",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 150,
+      "declaration": "LatticeHamiltonianDesc"
+    },
+    {
+      "reason": "sorry'd Prop definition makes finite_lattice_gap_decidable vacuously satisfiable",
+      "severity": "CRITICAL",
+      "type": "sorryd-prop",
+      "fix": "define_finite_volume_gap",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 250,
+      "declaration": "gap_detector_correct_but_not_universal"
+    },
+    {
+      "reason": "yangMillsFieldContent is Fin 4 but should be Fin 4 x Fin (dim g) for proper YM field content",
+      "severity": "WEAK",
+      "type": "incomplete-condition",
+      "fix": "add_lie_algebra_index",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 127
+    },
+    {
+      "reason": "0 < Delta /\\ True -- mass gap claim has no spectral content",
+      "severity": "HIGH",
+      "type": "vacuous-conjunction",
+      "fix": "strengthen_predicate",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 204,
+      "declaration": "yang_mills_existence_and_mass_gap"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 282,
+      "declaration": "yang_mills_it_from_bit"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 284,
+      "declaration": "yang_mills_it_from_bit"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 286,
+      "declaration": "yang_mills_it_from_bit"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 288,
+      "declaration": "yang_mills_it_from_bit"
+    }
+  ],
   "nodes": [
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -124,7 +356,9 @@
       "label": "Spectral Measures",
       "phase": 1,
       "integrity": 100,
-      "findings": 0
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -132,7 +366,9 @@
       "label": "Spectral Theorem",
       "phase": 1,
       "integrity": 100,
-      "findings": 0
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
@@ -147,8 +383,10 @@
       "id": "stones_thm",
       "label": "Stone's Theorem",
       "phase": 1,
-      "integrity": 100,
-      "findings": 0
+      "integrity": 44,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Foundations/Convention.lean",
@@ -356,7 +594,9 @@
       "label": "Haag-Kastler AQFT",
       "phase": 3,
       "integrity": 100,
-      "findings": 0
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
@@ -364,15 +604,19 @@
       "label": "OS Axioms",
       "phase": 3,
       "integrity": 100,
-      "findings": 0
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
       "id": "poincare",
       "label": "Poincare Group",
       "phase": 1,
-      "integrity": 100,
-      "findings": 0
+      "integrity": 0,
+      "findings": 2,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
@@ -380,15 +624,19 @@
       "label": "OS Reconstruction",
       "phase": 3,
       "integrity": 100,
-      "findings": 0
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
       "id": "wightman",
       "label": "Wightman Axioms",
       "phase": 3,
-      "integrity": 100,
-      "findings": 0
+      "integrity": 0,
+      "findings": 3,
+      "contagion": 8,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -396,7 +644,9 @@
       "label": "Mass Gap Definition",
       "phase": 3,
       "integrity": 100,
-      "findings": 0
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
@@ -404,7 +654,9 @@
       "label": "Continuum Limit",
       "phase": 4,
       "integrity": 100,
-      "findings": 0
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
@@ -412,7 +664,9 @@
       "label": "Lattice Gauge Theory",
       "phase": 4,
       "integrity": 100,
-      "findings": 0
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
@@ -420,7 +674,9 @@
       "label": "Wilson Action",
       "phase": 4,
       "integrity": 100,
-      "findings": 0
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
@@ -428,15 +684,19 @@
       "label": "Lattice Mass Gap",
       "phase": 4,
       "integrity": 100,
-      "findings": 0
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
       "id": "transfer",
       "label": "Transfer Matrix",
       "phase": 4,
-      "integrity": 100,
-      "findings": 0
+      "integrity": 0,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -444,7 +704,9 @@
       "label": "Fock Space",
       "phase": 3,
       "integrity": 100,
-      "findings": 0
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -452,15 +714,19 @@
       "label": "Free Scalar Field",
       "phase": 3,
       "integrity": 100,
-      "findings": 0
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
       "id": "epstein_glaser",
       "label": "Epstein-Glaser",
       "phase": 3,
-      "integrity": 100,
-      "findings": 0
+      "integrity": 0,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
@@ -492,47 +758,59 @@
       "label": "It<->Bit Bridge",
       "phase": 0,
       "integrity": 100,
-      "findings": 0
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
       "id": "mass_gap_lattice",
       "label": "Lattice Strategy",
       "phase": 4,
-      "integrity": 100,
-      "findings": 0
+      "integrity": 23,
+      "findings": 2,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
       "id": "mass_gap_os",
       "label": "Euclidean Strategy",
       "phase": 4,
-      "integrity": 100,
-      "findings": 0
+      "integrity": 0,
+      "findings": 3,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
       "id": "spectral_hierarchy",
       "label": "Spectral Hierarchy",
       "phase": 5,
-      "integrity": 100,
-      "findings": 0
+      "integrity": 17,
+      "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
       "id": "gap_undecidability",
       "label": "Gap Undecidability",
       "phase": 4,
-      "integrity": 100,
-      "findings": 0
+      "integrity": 0,
+      "findings": 2,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
       "id": "ym_mass_gap",
       "label": "Yang-Mills Mass Gap",
       "phase": 5,
-      "integrity": 100,
-      "findings": 0
+      "integrity": 54,
+      "findings": 2,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
     }
   ]
 }
