@@ -148,32 +148,23 @@ theorem distribution_extension_exists
   -- REFERENCE: Epstein & Glaser (1973), Thm 5
   ⟨T, fun _ _ => rfl⟩
 
-/-- The time-ordered product T_n of n field operators, defined inductively
-using Bogoliubov's causal factorization.
+/-- The time-ordered product T_n of n field operators.
 
-The inductive construction proceeds as follows:
-- T_1(x) = phi(x) (the free field).
-- For n >= 2, if the set {x_1, ..., x_n} can be partitioned into
-  causally ordered subsets I and J (all points in I causally precede
-  all points in J), then T_n factorizes: T_n = T_{|I|} * T_{|J|}.
-- The non-trivial renormalization step extends T_n to coincident points
-  (the thin diagonal x_i = x_j) using the distribution extension theorem.
-
-The ambiguity in the extension at each order is the renormalization
-freedom, parameterized by finitely many constants (renormalization
-conditions). The entire perturbative renormalization programme is encoded
-in this inductive construction.
-
-Reference: Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973);
-Scharf, Finite Quantum Electrodynamics, Ch. 3. -/
--- @audit severity:CRITICAL type:true-return-type fix:define_correct_return_type reason:timeOrderedProduct returns True instead of the correct type (operator-valued distribution on R^{4n}) -- the def is "proved" by trivial but has the wrong type
-def timeOrderedProduct (_n : ℕ) : True := by -- TODO: should return the n-fold time-ordered product type
-  trivial
+    The correct type is an n-point distribution: a continuous linear functional
+    on test functions f : R^{4n} -> R. The inductive Bogoliubov construction
+    builds T_n from T_1, ..., T_{n-1} via causal factorization, with
+    renormalization as the extension to coincident points. -/
+noncomputable def timeOrderedProduct (n : ℕ) :
+    (EuclideanSpace ℝ (Fin (4 * n)) → ℝ) → ℝ :=
+  sorry
   -- SORRY STATUS: Inductive construction of T-products
-  -- DIFFICULTY: very-hard
+  -- DIFFICULTY: Very hard
   -- STRATEGY: Bogoliubov's inductive definition using causal factorization:
   --   T(x_1,...,x_n) = T(x_i in I) * T(x_j in J) when I causally precedes J.
   --   Renormalization = extending to coincident points via distribution extension.
-  -- REFERENCE: Scharf, Finite Quantum Electrodynamics, Ch. 3
+  -- REFERENCE: Scharf, Finite Quantum Electrodynamics, Ch. 3;
+  --   Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973)
+  -- DEPENDENCIES: Distribution extension theorem (distribution_extension_exists)
+  -- ESTIMATED EFFORT: 2-4 weeks
 
 end PhysProof

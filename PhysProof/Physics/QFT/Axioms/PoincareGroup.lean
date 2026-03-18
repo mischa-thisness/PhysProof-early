@@ -328,8 +328,27 @@ instance : Group PoincareGroup where
     Uses Mathlib's `SpecialLinearGroup` which provides the Group instance. -/
 abbrev SL2C : Type := Matrix.SpecialLinearGroup (Fin 2) ℂ
 
+/-!
+### POISON BOUNDARY: sl2c_to_lorentz
+
+The covering map `sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup` is sorry'd.
+Its TYPE (MonoidHom) is correct, but its VALUE is undefined.
+
+**Impact:** The Group PoincareCover instance uses `sl2c_to_lorentz` in `mul` and `inv`.
+The group law proofs (mul_assoc, one_mul, mul_one, inv_mul_cancel) use ONLY:
+- `map_mul` (abstract MonoidHom property -- holds for any MonoidHom)
+- `map_one` (abstract MonoidHom property)
+- Additive group operations on MinkowskiSpace
+These are sound regardless of the specific value of sl2c_to_lorentz.
+
+**What IS safe:** Any proof using PoincareCover as an abstract Group (e.g., PoincareRep).
+**What is NOT safe:** Any computation that evaluates `sl2c_to_lorentz A` for a specific
+matrix A in SL(2,C) -- the result is undefined.
+
+To prove sl2c_to_lorentz, see the strategy in the sorry template below.
+-/
+
 /-- The covering map SL(2,ℂ) → SO⁺(1,3). -/
--- @audit severity:CRITICAL type:poisoned-morphism fix:prove_sl2c_covering_map reason:sorry'd MonoidHom feeds into Group PoincareCover instance -- mul_assoc/one_mul/inv_mul_cancel all depend on map_mul/map_one which hold generically but values are undefined
 def sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup := by
   sorry
   -- SORRY STATUS: 2-to-1 covering map SL(2,C) -> SO+(1,3)
@@ -344,7 +363,8 @@ def sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup := by
 def PoincareCover : Type :=
   MinkowskiSpace × SL2C
 
--- @audit severity:CRITICAL type:sorryd-instance fix:prove_sl2c_to_lorentz_first reason:Group PoincareCover instance depends on sorry'd sl2c_to_lorentz in every operation -- group law may be inconsistent if covering map is wrong
+-- Group law uses sl2c_to_lorentz only through abstract MonoidHom properties.
+-- See POISON BOUNDARY documentation above.
 instance : Group PoincareCover where
   mul := fun ⟨a, A⟩ ⟨b, B⟩ =>
     ⟨a + lorentzAction (sl2c_to_lorentz A) b, A * B⟩

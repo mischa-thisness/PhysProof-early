@@ -115,6 +115,25 @@ def comp (U V : UnitaryOp H) : UnitaryOp H where
     rw [U.inner_preserving, V.inner_preserving]
   surjective := U.surjective.comp V.surjective
 
+/-- A unitary operator preserves norms: ‖Ux‖ = ‖x‖.
+
+This follows directly from inner product preservation: ‖Ux‖² = ⟨Ux, Ux⟩ = ⟨x, x⟩ = ‖x‖². -/
+theorem norm_apply (U : UnitaryOp H) (x : H) : ‖U.toClm x‖ = ‖x‖ := by
+  have h := U.inner_preserving x x
+  rw [@inner_self_eq_norm_sq_to_K ℂ, @inner_self_eq_norm_sq_to_K ℂ] at h
+  have h2 : (‖U.toClm x‖ : ℝ) ^ 2 = (‖x‖ : ℝ) ^ 2 := by exact_mod_cast h
+  exact sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _) |>.mp h2
+
+/-- A unitary operator is injective.
+
+Since U preserves norms, if Ux = Uy then ‖x - y‖ = ‖U(x-y)‖ = ‖Ux - Uy‖ = 0,
+so x = y. -/
+theorem injective (U : UnitaryOp H) : Function.Injective U.toClm := by
+  intro x y h
+  have : ‖x - y‖ = 0 := by
+    rw [← U.norm_apply (x - y), map_sub, h, sub_self, norm_zero]
+  exact sub_eq_zero.mp (norm_eq_zero.mp this)
+
 end UnitaryOp
 
 /-- A strongly continuous one-parameter unitary group is a homomorphism
@@ -252,6 +271,100 @@ theorem inner_unitaryGroup_neg (G : StronglyContUnitaryGroup H)
     simp [UnitaryOp.one]
   conv_lhs => rw [← hcomp]
   exact (G.U t).inner_preserving x ((G.U (-t)).toClm y)
+
+/-- U(-t) is a left inverse of U(t): U(-t)(U(t)x) = x.
+
+This follows from the group homomorphism property: U(-t) ∘ U(t) = U(-t+t) = U(0) = I. -/
+theorem apply_neg_cancel (G : StronglyContUnitaryGroup H) (t : ℝ) (x : H) :
+    (G.U (-t)).toClm ((G.U t).toClm x) = x := by
+  have h := G.map_add (-t) t
+  rw [neg_add_cancel] at h
+  rw [G.map_zero] at h
+  change ((G.U (-t)).toClm).comp ((G.U t).toClm) x = x
+  rw [← h]
+  simp [UnitaryOp.one]
+
+/-- U(t) is a left inverse of U(-t): U(t)(U(-t)x) = x.
+
+This follows from the group homomorphism property: U(t) ∘ U(-t) = U(t+(-t)) = U(0) = I. -/
+theorem neg_apply_cancel (G : StronglyContUnitaryGroup H) (t : ℝ) (x : H) :
+    (G.U t).toClm ((G.U (-t)).toClm x) = x := by
+  have h := G.map_add t (-t)
+  rw [add_neg_cancel] at h
+  rw [G.map_zero] at h
+  change ((G.U t).toClm).comp ((G.U (-t)).toClm) x = x
+  rw [← h]
+  simp [UnitaryOp.one]
+
+/-- The domain of the generator is invariant under the unitary group:
+if x ∈ D(A), then U(s)x ∈ D(A).
+
+The key calculation: the difference quotient for U(s)x can be rewritten
+using the group property U(t)U(s) = U(s)U(t) (commutativity of ℝ addition):
+  (U(t)(U(s)x) - U(s)x)/(it) = U(s)((U(t)x - x)/(it))
+Since U(s) is continuous and the RHS converges to U(s)(Ax), the limit
+exists and equals U(s)(Ax), proving U(s)x ∈ D(A).
+
+This is the key structural property that makes the generator well-behaved:
+the domain D(A) is preserved by the flow, so the generator makes sense
+along the trajectories of the group.
+
+Reference: Reed & Simon Vol. I, Theorem VIII.7(a). -/
+theorem generator_domain_invariant (G : StronglyContUnitaryGroup H) (s : ℝ) (x : H)
+    (hx : x ∈ G.generator.domain) :
+    (G.U s).toClm x ∈ G.generator.domain := by
+  obtain ⟨y, hy⟩ := hx
+  refine ⟨(G.U s).toClm y, ?_⟩
+  have heq : ∀ t : ℝ, ((↑t : ℂ) * Complex.I)⁻¹ •
+      ((G.U t).toClm ((G.U s).toClm x) - (G.U s).toClm x) =
+    (G.U s).toClm (((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm x - x)) := by
+    intro t
+    have h1 : (G.U t).toClm ((G.U s).toClm x) = (G.U s).toClm ((G.U t).toClm x) := by
+      rw [← ContinuousLinearMap.comp_apply, ← G.map_add t s,
+          show t + s = s + t from add_comm t s,
+          G.map_add s t, ContinuousLinearMap.comp_apply]
+    rw [h1, ← map_sub, ← map_smul]
+  simp_rw [heq]
+  exact ((G.U s).toClm.continuous.tendsto _).comp hy
+
+/-- The generator commutes with the group: A(U(s)x) = U(s)(Ax) for x ∈ D(A).
+
+Combined with `generator_domain_invariant`, this says the generator and the
+group satisfy the intertwining relation AU(s) = U(s)A on D(A). Physically,
+this means the Hamiltonian is time-translation invariant: the energy of a
+time-evolved state U(t)ψ equals the time-evolution of the energy Hψ.
+
+The proof uses the same commutation of difference quotients as
+`generator_domain_invariant`, combined with uniqueness of limits.
+
+Reference: Reed & Simon Vol. I, Theorem VIII.7(a). -/
+theorem generator_commutes_value (G : StronglyContUnitaryGroup H) (s : ℝ)
+    (x : G.generator.domain) :
+    G.generator.toFun ⟨(G.U s).toClm ↑x, G.generator_domain_invariant s ↑x x.property⟩ =
+    (G.U s).toClm (G.generator.toFun x) := by
+  have hx_spec := x.property.choose_spec
+  have hUs := G.generator_domain_invariant s ↑x x.property
+  -- The limit defining generator at U(s)x
+  have h1 := (⟨(G.U s).toClm ↑x, hUs⟩ : G.generator.domain).property.choose_spec
+  -- Commute the difference quotient via group commutativity
+  have heq : ∀ t : ℝ, ((↑t : ℂ) * Complex.I)⁻¹ •
+      ((G.U t).toClm ((G.U s).toClm ↑x) - (G.U s).toClm ↑x) =
+    (G.U s).toClm (((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm ↑x - ↑x)) := by
+    intro t
+    have h2 : (G.U t).toClm ((G.U s).toClm ↑x) = (G.U s).toClm ((G.U t).toClm ↑x) := by
+      rw [← ContinuousLinearMap.comp_apply, ← G.map_add t s,
+          show t + s = s + t from add_comm t s,
+          G.map_add s t, ContinuousLinearMap.comp_apply]
+    rw [h2, ← map_sub, ← map_smul]
+  -- The commuted quotient converges to U(s)(Ax)
+  have h3 : Filter.Tendsto
+      (fun t : ℝ => ((↑t : ℂ) * Complex.I)⁻¹ •
+        ((G.U t).toClm ((G.U s).toClm ↑x) - (G.U s).toClm ↑x))
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
+      (nhds ((G.U s).toClm (G.generator.toFun x))) := by
+    simp_rw [heq]
+    exact ((G.U s).toClm.continuous.tendsto _).comp hx_spec
+  exact tendsto_nhds_unique h1 h3
 
 end StronglyContUnitaryGroup
 
@@ -427,18 +540,33 @@ theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) :
     rw [← spec]
     exact (G.generator_isSymmetric x ⟨v, hv⟩).symm
 
-/-- **Stone's Theorem (Full Bijection).** -/
--- @audit severity:HIGH type:vacuous-existential fix:strengthen_predicate reason:exists Phi, True -- bijection has no required properties; should assert Phi maps A to U(t)=e^{itA}
+/-- **Stone's Theorem (Full Bijection).**
+
+    There is an equivalence between self-adjoint operators and strongly continuous
+    one-parameter unitary groups, where:
+    - Forward: A maps to the group generated by A (via spectral theorem: U(t) = e^{itA})
+    - Reverse: A unitary group maps to its generator (which is self-adjoint,
+      proved in stones_theorem_reverse) -/
 theorem stones_theorem :
     ∃ (Φ : { A : UnboundedOperator H // A.IsSelfAdjoint } ≃
-           StronglyContUnitaryGroup H), True := by
+           StronglyContUnitaryGroup H),
+      -- The reverse map produces a self-adjoint generator
+      (∀ (G : StronglyContUnitaryGroup H),
+        (Φ.symm G).val.IsSelfAdjoint) ∧
+      -- The forward map's generator agrees with the original operator
+      (∀ (A : { A : UnboundedOperator H // A.IsSelfAdjoint }),
+        (Φ A).generator = A.val) := by
   sorry
-  -- SORRY STATUS: Stone's theorem full bijection
-  -- DIFFICULTY: very-hard
-  -- STRATEGY: Combine forward and reverse directions
+  -- SORRY STATUS: Stone's theorem full bijection with generator correspondence
+  -- DIFFICULTY: Very hard
+  -- STRATEGY: Combine forward direction (spectral calculus: A -> e^{itA})
+  --   with reverse direction (stones_theorem_reverse: generator is self-adjoint).
+  --   The equivalence pairs each self-adjoint A with the unique group whose
+  --   generator is A.
   -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8
+  -- DEPENDENCIES: SpectralTheorem.lean, stones_theorem_reverse
+  -- ESTIMATED EFFORT: 3-6 weeks
 
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms stones_theorem
 
 end PhysProof
