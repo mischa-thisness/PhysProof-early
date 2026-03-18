@@ -1,0 +1,97 @@
+# Requirements: PhysProof Proof Integrity Audit
+
+**Defined:** 2026-03-17
+**Core Value:** Every theorem must prove something non-trivial or be honestly marked sorry. No pretending.
+
+## v1 Requirements
+
+Requirements for the proof integrity audit. Each maps to roadmap phases.
+
+### Audit Tooling
+
+- [ ] **AUDIT-01**: Every .lean file is analyzed for vacuous theorems (True conclusions, `exists! x, True`, trivially-true existentials)
+- [ ] **AUDIT-02**: `#print axioms` is run on every milestone theorem and the output documented
+- [ ] **AUDIT-03**: Every sorry'd type definition (`def Foo : Type := sorry`) and sorry'd instance is identified
+- [ ] **AUDIT-04**: Every finding is severity-classified (CRITICAL / HIGH / MEDIUM / LOW) with specific justification
+- [ ] **AUDIT-05**: Sorry chain analysis traces which "proved" theorems transitively depend on sorry'd lemmas
+
+### Fixes — CRITICAL
+
+- [ ] **FIX-01**: All sorry'd type definitions are replaced with real types or honest `axiom` declarations
+- [ ] **FIX-02**: All sorry'd instances (MeasurableSpace, Group, etc.) on sorry'd types are fixed or removed
+- [ ] **FIX-03**: All poisoned morphisms (`sl2c_to_lorentz`) are either proved or restructured so downstream doesn't depend on sorry'd values
+
+### Fixes — HIGH
+
+- [ ] **FIX-04**: All vacuous theorems (`exists! E, True`, `exists Phi, True`) are strengthened to non-trivial statements
+- [ ] **FIX-05**: Every strengthened statement still typechecks and downstream consumers are updated in the same commit
+
+### Fixes — MEDIUM
+
+- [ ] **FIX-06**: W6 covariance placeholder (`True`) is replaced with the actual Poincare covariance condition
+- [ ] **FIX-07**: W3 spectral condition is strengthened beyond just P_0 >= 0 to full forward light cone
+- [ ] **FIX-08**: `hasClassicalLimit` is strengthened to connect to actual Yang-Mills equations
+
+### Regression Prevention
+
+- [ ] **PREV-01**: Custom `@[env_linter]` integrated with `#lint` catches new vacuous proofs
+- [ ] **PREV-02**: `assert_no_sorry` guards protect all 162+ resolved theorems against sorry regression
+- [ ] **PREV-03**: CI gate prevents new `True` conclusions or sorry'd type definitions from being committed
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Dashboard Integration
+
+- **DASH-01**: Per-module health scores displayed on physproof.thisness.us dashboard
+- **DASH-02**: Contagion visualization showing sorry dependency chains as graph edges
+- **DASH-03**: Audit history tracking integrity improvements over sessions
+
+### Advanced Tooling
+
+- **TOOL-01**: LeanDepViz / LeanParanoia integration for multi-checker verification
+- **TOOL-02**: Physics fidelity linter checking definitions against standard references
+- **TOOL-03**: Automated fix suggestions for common vacuous patterns
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Proving open math problems | Honestly sorry'd statements for genuinely open problems are acceptable |
+| New physics modules | This is an audit project, not a feature expansion |
+| Performance optimization | Build speed is not the goal |
+| Auto-fixing proofs | Too risky — strengthened statements need human physics judgment |
+| Refactoring code style | Only change code to fix integrity issues, not aesthetics |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| AUDIT-01 | — | Pending |
+| AUDIT-02 | — | Pending |
+| AUDIT-03 | — | Pending |
+| AUDIT-04 | — | Pending |
+| AUDIT-05 | — | Pending |
+| FIX-01 | — | Pending |
+| FIX-02 | — | Pending |
+| FIX-03 | — | Pending |
+| FIX-04 | — | Pending |
+| FIX-05 | — | Pending |
+| FIX-06 | — | Pending |
+| FIX-07 | — | Pending |
+| FIX-08 | — | Pending |
+| PREV-01 | — | Pending |
+| PREV-02 | — | Pending |
+| PREV-03 | — | Pending |
+
+**Coverage:**
+- v1 requirements: 16 total
+- Mapped to phases: 0
+- Unmapped: 16 ⚠️
+
+---
+*Requirements defined: 2026-03-17*
+*Last updated: 2026-03-17 after initial definition*
