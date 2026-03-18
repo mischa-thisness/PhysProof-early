@@ -10,7 +10,7 @@ This audit transforms PhysProof from a codebase where "proved" can mean anything
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
-- [ ] **Phase 1: Full Codebase Audit** - Scan every file, build custom linters, classify all findings by severity, trace sorry chains
+- [x] **Phase 1: Full Codebase Audit** - Scan every file, build custom linters, classify all findings by severity, trace sorry chains
 - [ ] **Phase 2: Structural Fixes** - Fix sorry'd types, sorry'd instances, poisoned morphisms, and vacuous theorems
 - [ ] **Phase 3: Physics Axiom Strengthening** - Replace placeholder axioms (W6, W3, hasClassicalLimit) with real physics content
 - [ ] **Phase 4: Regression Prevention** - Custom env_linters, assert_no_sorry guards, and CI gates to prevent new dishonesty
@@ -31,7 +31,7 @@ This audit transforms PhysProof from a codebase where "proved" can mean anything
 Plans:
 - [x] 01-01-PLAN.md -- Build audit tooling (audit-scan.sh, make audit target)
 - [x] 01-02-PLAN.md -- Audit 20 critical/milestone files with @audit tags and #print axioms traces
-- [ ] 01-03-PLAN.md -- Audit remaining 41 files, compute contagion, extend dashboard visualization
+- [x] 01-03-PLAN.md -- Audit remaining 41 files, compute contagion, extend dashboard visualization
 
 ### Phase 2: Structural Fixes
 **Goal**: All structurally dishonest proofs are either fixed or honestly restructured
@@ -85,7 +85,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Full Codebase Audit | 2/3 | In progress | - |
+| 1. Full Codebase Audit | 3/3 | Complete | 2026-03-18 |
 | 2. Structural Fixes | 0/2 | Not started | - |
 | 3. Physics Axiom Strengthening | 0/2 | Not started | - |
 | 4. Regression Prevention | 0/2 | Not started | - |
