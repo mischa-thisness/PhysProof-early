@@ -43,11 +43,12 @@ Plans:
   3. `sl2c_to_lorentz` and any other poisoned morphisms are either proved or restructured so downstream definitions do not silently depend on sorry'd values
   4. Every theorem formerly containing a vacuous conclusion (`exists! E, True`, `exists Phi, True`) now states a non-trivial mathematical claim, and all downstream consumers still typecheck
   5. `lake build` succeeds with no new errors after each batch of fixes
-**Plans**: TBD
+**Plans:** 3 plans
 
 Plans:
-- [ ] 02-01: Fix CRITICAL issues (sorry'd types, instances, poisoned morphisms)
-- [ ] 02-02: Fix HIGH issues (vacuous theorems and downstream updates)
+- [ ] 02-01-PLAN.md -- Fix leaf + mid-level modules (CompactSimple, Curvature, GaugeTransformation, TransferMatrix, PoincareGroup, EpsteinGlaser, StonesTheorem)
+- [ ] 02-02-PLAN.md -- Fix sorry'd Props (SpectralGapUndecidability) + W6 covariance (WightmanAxioms) + downstream updates
+- [ ] 02-03-PLAN.md -- Fix target modules (MassGapFromLattice, SpectralGapHierarchy, YangMillsMassGap) + final audit
 
 ### Phase 3: Physics Axiom Strengthening
 **Goal**: Placeholder physics axioms encode real physical content instead of `True`
@@ -86,6 +87,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Full Codebase Audit | 3/3 | Complete | 2026-03-18 |
-| 2. Structural Fixes | 0/2 | Not started | - |
+| 2. Structural Fixes | 0/3 | Not started | - |
 | 3. Physics Axiom Strengthening | 0/2 | Not started | - |
 | 4. Regression Prevention | 0/2 | Not started | - |
