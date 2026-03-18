@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-18T12:20:17.721001",
+  "generated": "2026-03-18T12:44:06.523147",
   "stats": {
     "total_findings": 17,
     "critical": 0,
@@ -10,7 +10,7 @@
     "files_audited": 61,
     "files_with_findings": 11,
     "files_clean": 50,
-    "integrity_avg": 86
+    "integrity_avg": 90
   },
   "findings": [
     {
@@ -314,10 +314,10 @@
       "id": "stones_thm",
       "label": "Stone's Theorem",
       "phase": 1,
-      "integrity": 44,
-      "findings": 1,
+      "integrity": 100,
+      "findings": 0,
       "contagion": 0,
-      "auditDate": "2026-03-17"
+      "auditDate": "2026-03-18"
     },
     {
       "file": "PhysProof/Foundations/Convention.lean",
@@ -444,10 +444,10 @@
       "id": "gauge_transform",
       "label": "Gauge Transformations",
       "phase": 2,
-      "integrity": 74,
-      "findings": 1,
+      "integrity": 100,
+      "findings": 0,
       "contagion": 0,
-      "auditDate": "2026-03-17"
+      "auditDate": "2026-03-18"
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
@@ -592,10 +592,10 @@
       "id": "poincare",
       "label": "Poincare Group",
       "phase": 1,
-      "integrity": 0,
-      "findings": 2,
-      "contagion": 2,
-      "auditDate": "2026-03-17"
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-18"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
@@ -612,10 +612,10 @@
       "id": "wightman",
       "label": "Wightman Axioms",
       "phase": 3,
-      "integrity": 0,
-      "findings": 3,
-      "contagion": 10,
-      "auditDate": "2026-03-17"
+      "integrity": 80,
+      "findings": 2,
+      "contagion": 0,
+      "auditDate": "2026-03-18"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",

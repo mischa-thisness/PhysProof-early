@@ -9,10 +9,10 @@ milestone: true
 desc: Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}
 relevance: Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.
 diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction requires showing the generator of a unitary group is self-adjoint, which needs Garding vectors and graph closure arguments. 4 open sorrys remain (generator domain_dense, forward, reverse, full bijection).
-integrity: 44
-findings: 1
+integrity: 100
+findings: 0
 contagion: 0
-auditDate: 2026-03-17
+auditDate: 2026-03-18
 ref: Reed & Simon Vol. I, Thm VIII.7
 url: https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups
 links:

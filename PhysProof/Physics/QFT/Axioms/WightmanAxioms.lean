@@ -9,10 +9,10 @@ milestone: true
 desc: The 7 Wightman axioms defining a rigorous quantum field theory on Minkowski spacetime
 relevance: THE axioms. A solution to the Yang-Mills mass gap problem IS a Wightman theory satisfying specific properties. Every other module exists to make these axioms expressible and to construct theories satisfying them.
 diffRationale: Requires: Poincaré group with unitary representations, operator-valued tempered distributions, spectral condition for energy-momentum, locality/microcausality. Each axiom requires substantial infrastructure. Very hard — no complete formalization exists in any proof assistant.
-integrity: 0
-findings: 3
-contagion: 10
-auditDate: 2026-03-17
+integrity: 80
+findings: 2
+contagion: 0
+auditDate: 2026-03-18
 ref: Streater & Wightman, PCT, Spin and Statistics, and All That
 url: https://en.wikipedia.org/wiki/Wightman_axioms
 links:
