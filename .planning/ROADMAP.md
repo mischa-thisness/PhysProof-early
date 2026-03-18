@@ -49,7 +49,7 @@ Plans:
 - [x] 02-01-PLAN.md -- Fix leaf + mid-level modules (CompactSimple, Curvature, GaugeTransformation, TransferMatrix, PoincareGroup, EpsteinGlaser, StonesTheorem)
 - [x] 02-02-PLAN.md -- Fix sorry'd Props (SpectralGapUndecidability) + W6 covariance (WightmanAxioms) + downstream updates
 - [x] 02-03-PLAN.md -- Fix target modules (MassGapFromLattice, SpectralGapHierarchy, YangMillsMassGap) + final audit
-- [ ] 02-04-PLAN.md -- Gap closure: Fix false Gribov statement (add continuity condition) + refresh stale audit-db
+- [x] 02-04-PLAN.md -- Gap closure: Fix false Gribov statement (add continuity condition) + refresh stale audit-db
 
 ### Phase 3: Physics Axiom Strengthening
 **Goal**: Placeholder physics axioms encode real physical content instead of `True`
@@ -60,11 +60,11 @@ Plans:
   2. W3 spectral condition checks that the joint spectrum of the energy-momentum operators lies in the closed forward light cone (not just P_0 >= 0)
   3. `hasClassicalLimit` connects to the actual Yang-Mills equations (the classical limit of the quantum theory reproduces the YM field equations) rather than being a meaningless predicate
   4. All strengthened axioms typecheck and downstream theorem statements (YangMillsMassGap, MassGapFromOS, MassGapFromLattice) still compile
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 03-01: Strengthen Wightman axioms (W3 and W6)
-- [ ] 03-02: Strengthen hasClassicalLimit and verify downstream
+- [ ] 03-01-PLAN.md -- Strengthen Wightman axioms W3 (full forward light cone) and W6 (full Poincare covariance with spin rep)
+- [ ] 03-02-PLAN.md -- Strengthen hasClassicalLimit (add Euler-Lagrange operator / Schwinger-Dyson) + fix yangMillsFieldContent (add Lie algebra indices)
 
 ### Phase 4: Regression Prevention
 **Goal**: Automated tooling prevents new dishonest proofs from entering the codebase
@@ -88,6 +88,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Full Codebase Audit | 3/3 | Complete | 2026-03-18 |
-| 2. Structural Fixes | 3/4 | Gap closure | - |
-| 3. Physics Axiom Strengthening | 0/2 | Not started | - |
+| 2. Structural Fixes | 4/4 | Complete | 2026-03-18 |
+| 3. Physics Axiom Strengthening | 0/2 | Planned | - |
 | 4. Regression Prevention | 0/2 | Not started | - |
