@@ -18,12 +18,12 @@ Requirements for the proof integrity audit. Each maps to roadmap phases.
 ### Fixes — CRITICAL
 
 - [ ] **FIX-01**: All sorry'd type definitions are replaced with real types or honest `axiom` declarations
-- [ ] **FIX-02**: All sorry'd instances (MeasurableSpace, Group, etc.) on sorry'd types are fixed or removed
-- [ ] **FIX-03**: All poisoned morphisms (`sl2c_to_lorentz`) are either proved or restructured so downstream doesn't depend on sorry'd values
+- [x] **FIX-02**: All sorry'd instances (MeasurableSpace, Group, etc.) on sorry'd types are fixed or removed
+- [x] **FIX-03**: All poisoned morphisms (`sl2c_to_lorentz`) are either proved or restructured so downstream doesn't depend on sorry'd values
 
 ### Fixes — HIGH
 
-- [ ] **FIX-04**: All vacuous theorems (`exists! E, True`, `exists Phi, True`) are strengthened to non-trivial statements
+- [x] **FIX-04**: All vacuous theorems (`exists! E, True`, `exists Phi, True`) are strengthened to non-trivial statements
 - [ ] **FIX-05**: Every strengthened statement still typechecks and downstream consumers are updated in the same commit
 
 ### Fixes — MEDIUM
@@ -76,9 +76,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUDIT-04 | Phase 1: Full Codebase Audit | Complete |
 | AUDIT-05 | Phase 1: Full Codebase Audit | Complete |
 | FIX-01 | Phase 2: Structural Fixes | Pending |
-| FIX-02 | Phase 2: Structural Fixes | Pending |
-| FIX-03 | Phase 2: Structural Fixes | Pending |
-| FIX-04 | Phase 2: Structural Fixes | Pending |
+| FIX-02 | Phase 2: Structural Fixes | Complete |
+| FIX-03 | Phase 2: Structural Fixes | Complete |
+| FIX-04 | Phase 2: Structural Fixes | Complete |
 | FIX-05 | Phase 2: Structural Fixes | Pending |
 | FIX-06 | Phase 3: Physics Axiom Strengthening | Pending |
 | FIX-07 | Phase 3: Physics Axiom Strengthening | Pending |
