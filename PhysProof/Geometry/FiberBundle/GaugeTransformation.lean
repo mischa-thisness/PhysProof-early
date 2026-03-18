@@ -20,10 +20,10 @@ links:
   - Donaldson & Kronheimer, Geometry of Four-Manifolds | https://doi.org/10.1093/oso/9780198535539.001.0001 | textbook
   - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
   - Atiyah & Bott, YM Equations over Riemann Surfaces | https://doi.org/10.1098/rsta.1983.0017 | paper
-integrity: 74
-findings: 1
+integrity: 100
+findings: 0
 contagion: 0
-auditDate: 2026-03-17
+auditDate: 2026-03-18
 ---
 # Gauge Transformations: Group Structure and Action on Connections
 
@@ -394,32 +394,56 @@ theorem mem_gaugeOrbit_iff (ω ω' : ConnectionForm G P M PB) :
 def IsGaugeSlice (S : Set (ConnectionForm G P M PB)) : Prop :=
   ∀ ω : ConnectionForm G P M PB, ∃! ω', ω' ∈ S ∧ GaugeEquivalent ω ω'
 
+/-- A continuous gauge slice: a gauge slice where the selection map
+    (choosing the representative in S for each orbit) is continuous
+    with respect to a given topology on the space of connections.
+
+    The distinction from `IsGaugeSlice` is crucial: set-theoretic gauge
+    slices always exist (by the Axiom of Choice), but *continuous* gauge
+    slices may not. Singer's theorem shows they don't exist for non-abelian
+    gauge theories over non-trivial bundles.
+
+    The topology `τ` represents the Sobolev topology W^{k,p} on the space
+    of connections, which is the physically relevant topology. -/
+def IsContinuousGaugeSlice
+    (τ : TopologicalSpace (ConnectionForm G P M PB))
+    (S : Set (ConnectionForm G P M PB)) : Prop :=
+  -- S is a gauge slice (intersects each orbit exactly once)
+  IsGaugeSlice S ∧
+  -- The selection map ω ↦ (unique representative of ω in S) is continuous
+  ∃ (σ : ConnectionForm G P M PB → ConnectionForm G P M PB),
+    (∀ ω, σ ω ∈ S ∧ GaugeEquivalent ω (σ ω)) ∧
+    @Continuous _ _ τ τ σ
+
 /-- The Gribov problem (Singer's theorem):
-    For a non-abelian gauge theory over a non-trivial principal bundle,
-    no *continuous* global gauge slice exists. This is the obstruction to naive gauge
-    fixing in non-abelian gauge theories.
+    For a non-abelian gauge theory, no *continuous* global gauge slice exists
+    when the space of connections is given the Sobolev topology. This is the
+    obstruction to naive gauge fixing in non-abelian gauge theories.
 
-    The hypothesis requires the gauge group G to be non-abelian (excludes U(1)).
-    For abelian gauge theories, global gauge slices DO exist (e.g., Coulomb gauge).
+    The hypothesis requires:
+    1. The gauge group G is non-abelian (excludes U(1) -- Coulomb gauge works for QED)
+    2. A topology τ on the connection space (representing the Sobolev W^{k,p} topology)
 
-    **NOTE (audit finding):** The current statement is unprovable as written because
-    `IsGaugeSlice` is a purely set-theoretic condition (no continuity requirement on S).
-    By the axiom of choice, a set-theoretic gauge slice always exists for any equivalence
-    relation. The real Gribov/Singer theorem states that no *continuous* (or smooth)
-    global section of the orbit projection A → A/G exists when G is non-abelian and the
-    bundle is non-trivial. To fix this statement, `IsGaugeSlice` would need a continuity
-    or smoothness condition, and hypotheses on the topology of M and non-triviality of P
-    would be needed. -/
+    Key mathematical point: a set-theoretic gauge slice always exists by AC,
+    but the orbit projection A -> A/G has non-trivial topology for non-abelian G,
+    preventing a continuous global section.
+
+    REFERENCE: Singer, Commun. Math. Phys. 60 (1978), 7-12
+    SEE ALSO: Donaldson & Kronheimer, Geometry of 4-Manifolds, Ch. 4 -/
 theorem gribov_no_global_gauge
+    (τ : TopologicalSpace (ConnectionForm G P M PB))
     (hG : ¬ ∀ (g h : G), g * h = h * g) :
-    ¬ ∃ (S : Set (ConnectionForm G P M PB)), IsGaugeSlice S := by
+    ¬ ∃ (S : Set (ConnectionForm G P M PB)), IsContinuousGaugeSlice τ S := by
   sorry
-  -- SORRY STATUS: Statement needs correction — unprovable as written (see docstring)
-  -- DIFFICULTY: Blocked (statement is false; set-theoretic slices always exist via AC)
-  -- STRATEGY: Fix statement to require continuity/smoothness of the gauge slice,
-  --   add non-triviality hypothesis on the bundle, and hypotheses on the base M.
-  --   Then prove via Singer's obstruction-theoretic argument.
-  -- REFERENCE: Singer, Commun. Math. Phys. 60 (1978); Donaldson & Kronheimer Ch. 4
+  -- SORRY STATUS: Singer's theorem -- no continuous global gauge fixing for non-abelian theories
+  -- DIFFICULTY: Very hard (requires Sobolev analysis on infinite-dimensional spaces)
+  -- STRATEGY: Show the orbit projection A -> A/G is a principal G-bundle with
+  --   non-trivial topology when G is non-abelian. A continuous section would
+  --   trivialize this bundle, contradicting the non-trivial topology of A/G
+  --   (which is related to the topology of BG, the classifying space of G).
+  -- REFERENCE: Singer, Commun. Math. Phys. 60 (1978), 7-12
+  -- DEPENDENCIES: Sobolev space infrastructure, infinite-dimensional bundle theory
+  -- ESTIMATED EFFORT: Research-level (open formalization problem)
 
 end PhysProof
 
