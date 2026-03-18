@@ -331,4 +331,102 @@ def LatticeMassGap
     : ℝ :=
   -Real.log (ev₁ / ev₀) / a
 
+/-- The plaquette variable of the trivial (identity) configuration is 1.
+
+When all link variables are set to the identity element of G, the
+ordered product around any plaquette is 1 * 1 * 1⁻¹ * 1⁻¹ = 1.
+This corresponds to the zero field-strength configuration (pure gauge
+or flat connection). -/
+theorem plaquetteVariable_trivialConfig {L : ℕ}
+    (p : Plaquette d L) :
+    plaquetteVariable d G (fun _ => (1 : G)) p = 1 := by
+  simp [plaquetteVariable]
+
+/-- The Wilson action of the trivial (identity) configuration is zero
+(assuming the trace is normalized so that tr(1) = dimRep).
+
+The trivial configuration has all plaquette variables equal to 1,
+so each summand is β(1 - (1/N) Re Tr(1)) = β(1 - 1) = 0.
+This is the vacuum configuration -- the absolute minimum of the Wilson action. -/
+theorem wilsonAction_trivialConfig {L : ℕ}
+    (β : ℝ) (tr : G → ℂ) (dimRep : ℕ) (hdim : 0 < dimRep)
+    (plaquettes : Finset (Plaquette d L))
+    (htr_id : tr 1 = (dimRep : ℂ)) :
+    wilsonAction d G β tr dimRep plaquettes (fun _ => (1 : G)) = 0 := by
+  simp only [wilsonAction, plaquetteVariable_trivialConfig, htr_id]
+  have hdimR : (dimRep : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  simp [hdimR]
+
+/-- The Wilson loop of an empty path is the trace of the identity.
+
+The empty loop product is the identity group element (the fold of an
+empty list starting from 1). This is the base case for inductive
+Wilson loop computations. -/
+theorem wilsonLoop_nil {L : ℕ}
+    (tr : G → ℂ) (config : GaugeConfig d L G) :
+    wilsonLoop d G tr config [] = tr 1 := by
+  simp [wilsonLoop]
+
+/-- The Wilson loop of a single-link path is the trace of that link variable.
+
+For a path consisting of a single link ℓ, the Wilson loop is
+W = Tr(U_ℓ). This is the simplest nontrivial Wilson loop. -/
+theorem wilsonLoop_singleton {L : ℕ}
+    (tr : G → ℂ) (config : GaugeConfig d L G)
+    (ℓ : LatticeLinkVar d L) :
+    wilsonLoop d G tr config [ℓ] = tr (config ℓ) := by
+  simp [wilsonLoop]
+
+/-- The lattice mass gap is positive when the eigenvalue ratio λ₁/λ₀ < 1
+and the lattice spacing is positive.
+
+Since λ₁ < λ₀ implies λ₁/λ₀ < 1, we have log(λ₁/λ₀) < 0, so
+-log(λ₁/λ₀)/a > 0. This is the finite-lattice statement that the
+transfer matrix has a gap. -/
+theorem latticeMassGap_pos
+    (ev₀ ev₁ a : ℝ) (hev₀ : 0 < ev₀) (hev₁ : 0 < ev₁)
+    (ha : 0 < a) (hratio : ev₁ < ev₀) :
+    0 < LatticeMassGap ev₀ ev₁ a := by
+  unfold LatticeMassGap
+  rw [neg_div, neg_pos]
+  apply div_neg_of_neg_of_pos
+  · exact Real.log_neg (by positivity) ((div_lt_one hev₀).mpr hratio)
+  · exact ha
+
+/-- Scaling the Wilson action by a constant factor scales the coupling.
+
+S_W[U; α·β] = α · S_W[U; β]. This linearity in β is used when relating
+the coupling to the temperature in statistical-mechanical analogies. -/
+theorem wilsonAction_scale {L : ℕ}
+    (α β : ℝ) (tr : G → ℂ) (dimRep : ℕ)
+    (plaquettes : Finset (Plaquette d L))
+    (config : GaugeConfig d L G) :
+    wilsonAction d G (α * β) tr dimRep plaquettes config =
+      α * wilsonAction d G β tr dimRep plaquettes config := by
+  simp [wilsonAction, mul_assoc]
+
+/-- The Wilson action with β = 0 vanishes, regardless of configuration.
+
+At zero coupling (β = 0 corresponds to g → ∞, i.e., strong coupling),
+all configurations contribute equally to the partition function. -/
+theorem wilsonAction_zero_coupling {L : ℕ}
+    (tr : G → ℂ) (dimRep : ℕ)
+    (plaquettes : Finset (Plaquette d L))
+    (config : GaugeConfig d L G) :
+    wilsonAction d G 0 tr dimRep plaquettes config = 0 := by
+  simp [wilsonAction]
+
+/-- The Wilson loop of a concatenated path factors through the trace.
+
+For paths γ₁ and γ₂, the fold of their concatenation equals the
+fold of γ₂ starting from the fold of γ₁. This is the basic
+multiplicativity property of path-ordered products. -/
+theorem wilsonLoop_foldl_append {L : ℕ}
+    (config : GaugeConfig d L G)
+    (γ₁ γ₂ : List (LatticeLinkVar d L)) :
+    (γ₁ ++ γ₂).foldl (fun acc l => acc * config l) (1 : G) =
+      γ₂.foldl (fun acc l => acc * config l)
+        (γ₁.foldl (fun acc l => acc * config l) 1) := by
+  rw [List.foldl_append]
+
 end PhysProof.Constructive

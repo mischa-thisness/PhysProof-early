@@ -1,0 +1,133 @@
+\section{Physics.QFT.Constructive.TransferMatrix}
+\label{mod:physics-qft-constructive-transfermatrix}
+\lean{Physics.QFT.Constructive.TransferMatrix}
+
+\subsection*{Transfer Matrix for Lattice Gauge Theory}
+
+The transfer matrix T is the bridge between the Euclidean lattice formulation
+(statistical mechanics) and the Hamiltonian formulation (quantum mechanics).
+For a lattice with N\_t time slices and periodic boundary conditions, the
+partition function factorizes as Z = Tr(T\textasciicircum{}\{N\_t\}).
+
+The key insight: the eigenvalues of T are exp(-E\_n * a) where E\_n are the
+energy eigenvalues and a is the lattice spacing. The mass gap is therefore
+Delta = (E\_1 - E\_0) = -log(lambda\_1 / lambda\_0) / a, where lambda\_0 > lambda\_1
+are the two largest eigenvalues.
+
+The transfer matrix acts on the Hilbert space of states on a single spatial
+time-slice: L\textasciicircum{}2(G\textasciicircum{}\{spatial links\}, product Haar measure). It decomposes into
+a "kinetic" part (from temporal plaquettes, involving the Laplacian on G) and
+a "potential" part (from spatial plaquettes, a multiplication operator).
+The positivity T = A\textasciicircum{}dagger A (where A = exp(-a V/2) exp(-a K/2)) is
+essential for the OS reconstruction to work.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{SpatialLatticeHilbert} -- L\textasciicircum{}2(G\textasciicircum{}\{spatial links\}) on a spatial slice
+  \item \lean{transferMatrix} -- the transfer matrix T
+  \item \lean{transferMatrix\_positive} -- T is a positive operator
+  \item \lean{partitionFunction} -- Z = Tr(T\textasciicircum{}\{N\_t\})
+\end{itemize}
+
+\noindent\textit{Progress: 0/4 resolved (0\%).}
+
+\begin{definition}[SpatialLatticeHilbert]
+\label{decl:spatiallatticehilbert}
+\lean{SpatialLatticeHilbert}
+
+The Hilbert space of states on a spatial lattice slice.
+
+This is L\textasciicircum{}2(G\textasciicircum{}\{links\}, mu\_Haar) where the product runs over all spatial links on a single time slice of the lattice, and mu\_Haar is the product Haar measure on the compact group G. Each state Psi : G\textasciicircum{}\{links\} -> $\mathbb{C}$ represents a quantum state of the gauge field on the spatial lattice.
+
+The transfer matrix T acts on this Hilbert space, propagating states forward by one lattice time step. Its eigenvalues lambda\_n = exp(-E\_n a) encode the energy spectrum, where a is the lattice spacing.
+
+For SU(N) gauge theory on a (d-1)-dimensional spatial lattice of side L, the Hilbert space is L\textasciicircum{}2(SU(N)\textasciicircum{}\{(d-1) L\textasciicircum{}\{d-1\}\}, mu\_Haar), which is infinite-dimensional even on a finite lattice.
+
+Reference: Kogut, Rev. Mod. Phys. 51 (1979), Section IV.A; Creutz, Quarks, Gluons and Lattices, Ch. 8.
+
+\[
+  (d L : \mathbb{N}) (G : \mathsf{\mathsf{Type}}^*) [Group G]
+    [TopologicalSpace G] [CompactSpace G] [MeasurableSpace G] : \mathsf{Type}
+\]
+
+\begin{leancode}
+def SpatialLatticeHilbert (d L : ℕ) (G : Type*) [Group G]
+    [TopologicalSpace G] [CompactSpace G] [MeasurableSpace G] : Type := by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[transferMatrix]
+\label{decl:transfermatrix}
+\lean{transferMatrix}
+
+The transfer matrix T: connects adjacent time slices.
+
+T is defined by decomposing the Wilson action into spatial plaquettes (potential energy) and temporal plaquettes (kinetic energy): T = T\_kinetic · T\_potential
+
+where T\_potential = exp(-$\beta $ $\Sigma _spatial_plaq$ (1 - Re Tr U\_p)/N) and T\_kinetic involves the Laplacian on G.
+
+\[
+  (d L : \mathbb{N}) (\beta  : \mathbb{R}) :
+    SpatialLatticeHilbert d L G \to  SpatialLatticeHilbert d L G
+\]
+
+\begin{leancode}
+noncomputable def transferMatrix (d L : ℕ) (β : ℝ) :
+    SpatialLatticeHilbert d L G → SpatialLatticeHilbert d L G :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[transferMatrix\_positive]
+\label{decl:transfermatrix-positive}
+\lean{transferMatrix\_positive}
+
+The transfer matrix is a positive operator: <psi, T psi> >= 0.
+
+Positivity follows from the Osterwalder-Schrader factorization T = A\textasciicircum{}dagger A, where A = exp(-a V/2) exp(-a K/2). Since <psi, T psi> = ||A psi||\textasciicircum{}2 >= 0, the transfer matrix is positive semi-definite. This positivity is essential for the OS reconstruction: it ensures the reconstructed Hilbert space has a positive-definite inner product and the Hamiltonian H = -log(T)/a is well-defined with non-negative spectrum.
+
+Reference: Kogut, Rev. Mod. Phys. 51 (1979), Section IV.B; Osterwalder \& Seiler, Ann. Physics 110 (1978).
+
+\[
+  (d L : \mathbb{N}) (\beta  : \mathbb{R}) (h\beta  : 0 < \beta ) :
+    True
+\]
+
+\begin{leancode}
+theorem transferMatrix_positive (d L : ℕ) (β : ℝ) (hβ : 0 < β) :
+    True := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{medium}
+\sorrystatus{Positivity of transfer matrix}
+\sorrystrategy{T = A\textasciicircum{}dagger A where A = exp(-a\emph{V/2)}exp(-a*K/2), so <psi, T psi> = ||A psi||\textasciicircum{}2 >= 0}
+\sorryreference{Kogut, Rev. Mod. Phys. 51, Section IV.B}
+\end{sorry}
+
+\begin{definition}[partitionFunction]
+\label{decl:partitionfunction}
+\lean{partitionFunction}
+
+The partition function as the trace of T\textasciicircum{}\{N\_t\}.
+
+Z = Tr(T\textasciicircum{}\{N\_t\}) = sum\_n lambda\_n\textasciicircum{}\{N\_t\}
+
+where lambda\_n are the eigenvalues of the transfer matrix T and N\_t is the number of time slices. This formula connects the Euclidean partition function (a functional integral over gauge configurations on the full lattice) to the Hamiltonian formulation (the spectrum of the transfer matrix). The dominant contribution comes from the largest eigenvalue lambda\_0 = exp(-E\_0 a), and the mass gap controls the rate at which corrections from excited states decay: lambda\_1/lambda\_0 = exp(-Delta a).
+
+Reference: Creutz, Quarks, Gluons and Lattices, Ch. 8.
+
+\[
+  (d L Nt : \mathbb{N}) (\beta  : \mathbb{R}) : \mathbb{R}
+\]
+
+\begin{leancode}
+def partitionFunction (d L Nt : ℕ) (β : ℝ) : ℝ := by
+\end{leancode}
+
+\end{definition}
+

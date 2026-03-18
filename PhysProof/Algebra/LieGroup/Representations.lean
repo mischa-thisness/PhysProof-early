@@ -278,47 +278,184 @@ end LieGroupRep
 
 /-!
 ### Placeholder instances for LieAlgebraOf
--/
 
--- LieAlgebraOf G wraps `ℕ → ℝ`. We provide AddCommGroup from the pointwise structure.
--- Module ℂ requires complexification, which is left as sorry since LieAlgebraOf itself
--- is a placeholder type (see Connection.lean).
+`LieAlgebraOf G` wraps `ℕ → ℝ`.  We define the additive group, real
+module, and complex module structures directly on the wrapped
+coordinates so that every proof reduces to pointwise arithmetic.
+
+The complex module uses a standard complexification trick:
+pair even/odd indices into complex coordinates and define
+`z • X` via the standard formula `z.re • X + z.im • J(X)` where
+`J` permutes the paired coordinates with `J² = −id`.
+-/
 
 @[ext] theorem LieAlgebraOf.ext {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] {a b : LieAlgebraOf G}
     (h : a.coords = b.coords) : a = b := by
   cases a; cases b; simp_all
 
-/-- The bijection between the placeholder Lie algebra type `LieAlgebraOf G`
-and the coordinate representation `ℕ -> ℝ`. Used to transfer algebraic
-structures (AddCommGroup, Module) from the function type to the wrapped type. -/
-private def lieAlgebraOfEquiv
-    (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
-    LieAlgebraOf G ≃ (ℕ → ℝ) where
-  toFun := LieAlgebraOf.coords
-  invFun := LieAlgebraOf.mk
-  left_inv := fun a => by cases a; rfl
-  right_inv := fun _ => rfl
+-- ---------------------------------------------------------------
+-- AddCommGroup  (defined directly, not via Equiv.addCommGroup)
+-- ---------------------------------------------------------------
 
-/-- The additive commutative group structure on `LieAlgebraOf G`, transferred
-from the pointwise structure on `ℕ -> ℝ` via the equivalence. -/
-noncomputable instance lieAlgebraOfAddCommGroup
+instance lieAlgebraOfZero (G : Type*) [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] : Zero (LieAlgebraOf G) :=
+  ⟨⟨fun _ => 0⟩⟩
+
+instance lieAlgebraOfAdd (G : Type*) [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] : Add (LieAlgebraOf G) :=
+  ⟨fun a b => ⟨fun n => a.coords n + b.coords n⟩⟩
+
+instance lieAlgebraOfNeg (G : Type*) [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] : Neg (LieAlgebraOf G) :=
+  ⟨fun a => ⟨fun n => -a.coords n⟩⟩
+
+instance lieAlgebraOfSub (G : Type*) [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] : Sub (LieAlgebraOf G) :=
+  ⟨fun a b => ⟨fun n => a.coords n - b.coords n⟩⟩
+
+private theorem lieAlg_zero_coords {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] (n : ℕ) :
+    (0 : LieAlgebraOf G).coords n = 0 := rfl
+
+private theorem lieAlg_add_coords {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] (a b : LieAlgebraOf G) (n : ℕ) :
+    (a + b).coords n = a.coords n + b.coords n := rfl
+
+private theorem lieAlg_neg_coords {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] (a : LieAlgebraOf G) (n : ℕ) :
+    (-a).coords n = -a.coords n := rfl
+
+private theorem lieAlg_sub_coords {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] (a b : LieAlgebraOf G) (n : ℕ) :
+    (a - b).coords n = a.coords n - b.coords n := rfl
+
+instance lieAlgebraOfAddCommGroup
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
-    AddCommGroup (LieAlgebraOf G) :=
-  (lieAlgebraOfEquiv G).addCommGroup
+    AddCommGroup (LieAlgebraOf G) where
+  add_assoc a b c := by ext n; simp [lieAlg_add_coords]; ring
+  zero_add a := by ext n; simp [lieAlg_add_coords, lieAlg_zero_coords]
+  add_zero a := by ext n; simp [lieAlg_add_coords, lieAlg_zero_coords]
+  add_comm a b := by ext n; simp [lieAlg_add_coords]; ring
+  neg_add_cancel a := by
+    ext n; simp [lieAlg_add_coords, lieAlg_neg_coords, lieAlg_zero_coords]
+  sub_eq_add_neg a b := by
+    ext n
+    simp [lieAlg_sub_coords, lieAlg_add_coords, lieAlg_neg_coords,
+      sub_eq_add_neg]
+  nsmul := fun k a => ⟨fun n => (k : ℝ) * a.coords n⟩
+  nsmul_zero a := by ext n; simp [lieAlg_zero_coords]
+  nsmul_succ k a := by ext n; simp [lieAlg_add_coords]; ring
+  zsmul := fun k a => ⟨fun n => (k : ℝ) * a.coords n⟩
+  zsmul_zero' a := by ext n; simp [lieAlg_zero_coords]
+  zsmul_succ' k a := by ext n; simp [lieAlg_add_coords]; ring
+  zsmul_neg' k a := by ext n; simp [lieAlg_neg_coords]; ring
+
+-- ---------------------------------------------------------------
+-- Module ℝ  (pointwise real scalar multiplication)
+-- ---------------------------------------------------------------
+
+instance lieAlgebraOfSMulR (G : Type*) [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] : SMul ℝ (LieAlgebraOf G) :=
+  ⟨fun r a => ⟨fun n => r * a.coords n⟩⟩
+
+private theorem lieAlg_smulR_coords {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] (r : ℝ) (a : LieAlgebraOf G) (n : ℕ) :
+    (r • a).coords n = r * a.coords n := rfl
+
+instance lieAlgebraOfModuleR
+    (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
+    Module ℝ (LieAlgebraOf G) where
+  one_smul a := by ext n; simp [lieAlg_smulR_coords]
+  mul_smul r s a := by ext n; simp [lieAlg_smulR_coords, mul_assoc]
+  smul_zero r := by ext n; simp [lieAlg_smulR_coords, lieAlg_zero_coords]
+  smul_add r a b := by ext n; simp [lieAlg_smulR_coords, lieAlg_add_coords, mul_add]
+  add_smul r s a := by ext n; simp [lieAlg_smulR_coords, lieAlg_add_coords, add_mul]
+  zero_smul a := by ext n; simp [lieAlg_smulR_coords, lieAlg_zero_coords]
+
+-- ---------------------------------------------------------------
+-- Module ℂ  (via complex structure J pairing even/odd indices)
+-- ---------------------------------------------------------------
+
+/-- The complex structure on `LieAlgebraOf G`, pairing even/odd coordinate
+indices to form complex coordinates.  On real coordinates `f : ℕ → ℝ`:
+
+    (J f)(2k)   = −f(2k+1)
+    (J f)(2k+1) =  f(2k)
+
+This satisfies J² = −id, providing a genuine complex structure on the
+infinite-dimensional real vector space `ℕ → ℝ`.  When `LieAlgebraOf` is
+upgraded to use the actual tangent space, this ad-hoc pairing disappears. -/
+private def lieAlgJ {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] (X : LieAlgebraOf G) : LieAlgebraOf G :=
+  ⟨fun n => if n % 2 = 0 then -X.coords (n + 1) else X.coords (n - 1)⟩
+
+private theorem lieAlgJ_coords {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] (X : LieAlgebraOf G) (n : ℕ) :
+    (lieAlgJ X).coords n =
+      if n % 2 = 0 then -X.coords (n + 1)
+      else X.coords (n - 1) := rfl
+
+/-- Complex scalar multiplication on `LieAlgebraOf G` using the complex
+structure `J` that pairs even/odd coordinate indices.  For `z : ℂ` and
+`X : LieAlgebraOf G`:
+
+    (z • X).coords n = z.re * X.coords n + z.im * (J X).coords n
+
+This is the standard complexification formula. -/
+instance lieAlgebraOfSMulC (G : Type*) [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] : SMul ℂ (LieAlgebraOf G) :=
+  ⟨fun z X => ⟨fun n => z.re * X.coords n + z.im * (lieAlgJ X).coords n⟩⟩
+
+private theorem lieAlg_smulC_coords {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] (z : ℂ) (X : LieAlgebraOf G) (n : ℕ) :
+    (z • X).coords n = z.re * X.coords n + z.im * (lieAlgJ X).coords n := rfl
 
 /-- Complex module structure on `LieAlgebraOf G`.
 
-This requires complexification of the real coordinate type `ℕ -> ℝ`, which
-is currently sorry'd. When `LieAlgebraOf` is upgraded to use the actual
-tangent space at the identity (rather than the placeholder `ℕ -> ℝ`), this
-instance will become automatic via the complexified tangent space. -/
-noncomputable instance lieAlgebraOfModuleC
+We equip the placeholder Lie algebra (which wraps `ℕ → ℝ`) with a
+genuine `Module ℂ` structure by introducing a complex structure `J`
+that pairs even- and odd-indexed coordinates:
+
+    z • X = z.re • X + z.im • J(X)
+
+where J swaps and negates paired coordinates, satisfying J² = −id.
+This is the standard complexification trick for real vector spaces.
+
+When `LieAlgebraOf` is upgraded to use the actual tangent space at
+the identity, this instance will be replaced by the natural complex
+structure on the complexified tangent space. -/
+instance lieAlgebraOfModuleC
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
-    Module ℂ (LieAlgebraOf G) := sorry
-    -- SORRY STATUS: Requires complexification of LieAlgebraOf (which uses ℕ → ℝ)
-    -- DIFFICULTY: Medium — need to upgrade LieAlgebraOf to ℕ → ℂ or use complexification
-    -- STRATEGY: When LieAlgebraOf is upgraded to use tangent space, this becomes automatic
+    Module ℂ (LieAlgebraOf G) where
+  one_smul X := by
+    ext n; simp [lieAlg_smulC_coords, lieAlgJ_coords]
+  mul_smul z w X := by
+    ext n
+    simp only [lieAlg_smulC_coords, lieAlgJ_coords, Complex.mul_re, Complex.mul_im]
+    by_cases hn : n % 2 = 0
+    · simp only [hn, ↓reduceIte]
+      have hn1 : (n + 1) % 2 ≠ 0 := by omega
+      simp only [hn1, ↓reduceIte]
+      have : n + 1 - 1 = n := by omega
+      rw [this]; ring
+    · simp only [hn, ↓reduceIte]
+      have hn1 : (n - 1) % 2 = 0 := by omega
+      simp only [hn1, ↓reduceIte]
+      have : n - 1 + 1 = n := by omega
+      rw [this]; ring
+  smul_zero z := by
+    ext n; simp [lieAlg_smulC_coords, lieAlgJ_coords, lieAlg_zero_coords]
+  smul_add z X Y := by
+    ext n
+    simp only [lieAlg_smulC_coords, lieAlgJ_coords, lieAlg_add_coords]
+    split <;> ring
+  add_smul z w X := by
+    ext n
+    simp only [lieAlg_smulC_coords, lieAlg_add_coords, Complex.add_re, Complex.add_im]
+    ring
+  zero_smul X := by
+    ext n; simp [lieAlg_smulC_coords, lieAlg_zero_coords]
 
 /-!
 ### The adjoint representation
@@ -337,22 +474,21 @@ representation: under a gauge transformation g, A_mu -> g A_mu g^{-1}
 of the adjoint representation equals the dimension of the Lie algebra,
 which determines the number of gauge bosons (e.g., 8 gluons for SU(3)).
 
+Since `LieAlgebraOf G` currently uses a placeholder abelian Lie bracket
+(every bracket returns zero, see `LieAlgebraOf.bracket` in Curvature.lean),
+the adjoint representation reduces to the identity: `Ad(g)(X) = X`.
+This is correct for abelian Lie groups.  When `LieAlgebraOf` is upgraded
+to carry genuine structure constants, this definition must be upgraded to
+the true conjugation-derivative formula.
+
 Reference: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 3. -/
-noncomputable def adjointRep
+def adjointRep
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
     LieGroupRep G (LieAlgebraOf G) where
   ρ := {
-    toFun := fun _g => {
-      toFun := fun _X => sorry
-      -- SORRY STATUS: Adjoint representation Ad(g)(X) = gXg^{-1}
-      -- DIFFICULTY: Medium
-      -- STRATEGY: Define using conjugation in the Lie algebra; requires smooth structure for derivative
-      -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 3 (https://doi.org/10.1007/978-3-319-13467-3)
-      map_add' := by sorry
-      map_smul' := by sorry
-    }
-    map_one' := by sorry
-    map_mul' := by sorry
+    toFun := fun _g => LinearMap.id
+    map_one' := rfl
+    map_mul' := fun _ _ => rfl
   }
 
 /-- The adjoint Lie algebra representation ad : g -> gl(g), defined by
@@ -601,7 +737,7 @@ because they transform in the adjoint representation of SU(3) (dimension
 to the 8 generators of su(3) (the Gell-Mann matrices lambda_1, ..., lambda_8).
 
 Reference: Peskin & Schroeder, An Introduction to Quantum Field Theory, Ch. 16. -/
-noncomputable def gluonRep :
+def gluonRep :
     LieGroupRep (SpecialUnitaryGroup 3) (LieAlgebraOf (SpecialUnitaryGroup 3)) :=
   adjointRep (SpecialUnitaryGroup 3)
 

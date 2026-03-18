@@ -1,0 +1,296 @@
+\section{Analysis.UnboundedOperator.StonesTheorem}
+\label{mod:analysis-unboundedoperator-stonestheorem}
+\lean{Analysis.UnboundedOperator.StonesTheorem}
+
+\subsection*{Stone's Theorem: Self-Adjoint Operators and Unitary Groups}
+
+\subsubsection*{Research by Gemini}
+
+\textbf{What it is:} It states that there is a strict 1-to-1 correspondence between strongly continuous one-parameter unitary groups \$U(t)\$ and self-adjoint operators \$H\$, specifically \$U(t) = e\textasciicircum{}\{-itH\}\$.
+
+\textbf{Role in PhysProof:} This formally bridges continuous time evolution in quantum systems with the Hamiltonian (energy) operator. It guarantees that if you have a valid time evolution, you have an observable energy.
+
+This file states Stone's theorem, which establishes a bijective
+correspondence between self-adjoint operators on a Hilbert space and
+strongly continuous one-parameter unitary groups.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.UnitaryOp} — a unitary operator preserving inner products.
+  \item \lean{PhysProof.StronglyContUnitaryGroup} — a strongly continuous
+\end{itemize}
+one-parameter unitary group U(t) with U(0) = I, U(s+t) = U(s)U(t).
+\begin{itemize}
+  \item \lean{PhysProof.StronglyContUnitaryGroup.generator} — the infinitesimal
+\end{itemize}
+generator A where Ax = lim\_\{t->0\} (U(t)x - x)/(it).
+
+\subsubsection*{Main results}
+
+\begin{itemize}
+  \item \lean{PhysProof.stones\_theorem\_forward} — every self-adjoint A generates
+\end{itemize}
+a unitary group U(t) = e\textasciicircum{}\{itA\}.
+\begin{itemize}
+  \item \lean{PhysProof.stones\_theorem\_reverse} — every strongly continuous unitary
+\end{itemize}
+group has a self-adjoint generator.
+\begin{itemize}
+  \item \lean{PhysProof.stones\_theorem} — the full bijective correspondence.
+\end{itemize}
+
+\subsubsection*{Physics context}
+
+Stone's theorem is the mathematical foundation of quantum dynamics:
+\begin{itemize}
+  \item The Hamiltonian H (energy observable) is a self-adjoint operator
+  \item Time evolution is given by U(t) = e\textasciicircum{}\{-iHt\} (Schrodinger picture)
+  \item Stone's theorem guarantees this is a valid unitary evolution
+  \item Conversely, any unitary evolution comes from a Hamiltonian
+\end{itemize}
+
+The theorem also underlies:
+\begin{itemize}
+  \item Symmetries in QM (e.g., translations <-> momentum, rotations <-> angular momentum)
+  \item Noether's theorem in the quantum setting
+  \item The relationship between observables and symmetry generators
+\end{itemize}
+
+\subsubsection*{Connection to Yang-Mills}
+
+Stone's theorem connects the Yang-Mills Hamiltonian (a self-adjoint operator
+whose spectrum encodes the mass gap) to unitary time evolution of the quantum
+field theory. The mass gap $\Delta  > 0$ directly controls the decay rate of
+correlations: $\|U(t)\psi  - \psi _vac\langle \psi _vac$, $\psi \rangle \|$ decays like e\textasciicircum{}\{-$\Delta |t|}$, which is
+the physical manifestation of massive particles.
+
+\noindent\textit{Progress: 0/4 resolved (0\%).}
+
+\begin{definition}[UnitaryOp]
+\label{decl:unitaryop}
+\lean{UnitaryOp}
+
+A unitary operator on a Hilbert space: a bounded linear map U satisfying U\emph{U = I and UU} = I (equivalently, U preserves inner products and is surjective).
+
+\[
+  (H : \mathsf{\mathsf{Type}}^*) [NormedAddCommGroup H]
+    [InnerProductSpace \mathbb{C} H] [CompleteSpace H]
+\]
+
+\begin{leancode}
+structure UnitaryOp (H : Type*) [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] where
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[one]
+\label{decl:one}
+\lean{one}
+
+The identity is unitary.
+
+\begin{leancode}
+def one : UnitaryOp H where
+  toClm := ContinuousLinearMap.id ℂ H
+  inner_preserving := by intro x y; simp
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[comp]
+\label{decl:comp}
+\lean{comp}
+
+Composition of unitary operators is unitary.
+
+\[
+  (U V : UnitaryOp H) : UnitaryOp H where
+  toClm
+  inner_preserving
+\]
+
+\begin{leancode}
+def comp (U V : UnitaryOp H) : UnitaryOp H where
+  toClm := U.toClm.comp V.toClm
+  inner_preserving := by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[StronglyContUnitaryGroup]
+\label{decl:stronglycontunitarygroup}
+\lean{StronglyContUnitaryGroup}
+
+A strongly continuous one-parameter unitary group is a homomorphism U : $\mathbb{R} \to  U(H)$ from the additive group of reals to unitary operators, which is continuous in the strong operator topology.
+
+This means: 1. U(0) = I 2. U(s + t) = U(s) U(t) for all s, t $\in $ $\mathbb{R}$ 3. For each x $\in $ H, the map t $\mapsto $ U(t)x is continuous $\mathbb{R} \to  H$
+
+\[
+  (H : \mathsf{\mathsf{Type}}^*) [NormedAddCommGroup H]
+    [InnerProductSpace \mathbb{C} H] [CompleteSpace H]
+\]
+
+\begin{leancode}
+structure StronglyContUnitaryGroup (H : Type*) [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] where
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[generator]
+\label{decl:generator}
+\lean{generator}
+
+The generator of a strongly continuous unitary group.
+
+The generator A is defined by: D(A) = \{x $\in $ H | lim\_\{$t\to 0}$ (U(t)x - x)/(it) exists\} Ax = lim\_\{$t\to 0}$ (U(t)x - x)/(it)
+
+Stone's theorem shows that A is self-adjoint.
+
+\[
+  H | \exists  (y : H), Filter.Tendsto
+        (fun (t : \mathbb{R}) => ((t : \mathbb{C}) * Complex.I)⁻^1 • ((G.U t).toClm x - x))
+        (nhdsWithin (0 : \mathbb{R}) {(0 : \mathbb{R})}ᶜ) (nhds y) }
+    add_mem'
+\]
+
+\begin{leancode}
+def generator : UnboundedOperator H where
+  domain := {
+    carrier := { x : H | ∃ (y : H), Filter.Tendsto
+        (fun (t : ℝ) => ((t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm x - x))
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds y) }
+    add_mem' := by
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[inner\_unitaryGroup\_neg]
+\label{decl:inner-unitarygroup-neg}
+\lean{inner\_unitaryGroup\_neg}
+
+For a unitary operator U, $\langle Ux$, $y\rangle  = \langle x$, U⁻$^1y\rangle $ where U⁻$^1$ is constructed from surjectivity. More precisely, $\langle U(t)x$, $y\rangle  = \langle x$, U(-t)$y\rangle $ for a unitary group, since U(-t) = U(t)⁻$^1$.
+
+\[
+  (G : StronglyContUnitaryGroup H)
+    (t : \mathbb{R}) (x y : H) :
+    @inner \mathbb{C} H _ ((G.U t).toClm x) y = @inner \mathbb{C} H _ x ((G.U (-t)).toClm y)
+\]
+
+\begin{leancode}
+theorem inner_unitaryGroup_neg (G : StronglyContUnitaryGroup H)
+    (t : ℝ) (x y : H) :
+    @inner ℂ H _ ((G.U t).toClm x) y = @inner ℂ H _ x ((G.U (-t)).toClm y) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[stones\_theorem\_forward]
+\label{decl:stones-theorem-forward}
+\lean{stones\_theorem\_forward}
+
+\textbf{Stone's Theorem (Forward Direction).}
+
+\[
+  (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
+    (E : SpectralMeasure A hsa) :
+    \exists  (G : StronglyContUnitaryGroup H),
+      G.generator.IsExtensionOf A \land  A.IsExtensionOf G.generator
+\]
+
+\begin{leancode}
+theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
+    (E : SpectralMeasure A hsa) :
+    ∃ (G : StronglyContUnitaryGroup H),
+      G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{very-hard}
+\sorrystatus{Stone's theorem forward direction}
+\sorrystrategy{Construct U(t) = $\int $ e\textasciicircum{}\{-$i\lambda t}$ dE($\lambda )$ via spectral measure}
+\sorryreference{Reed \& Simon Vol I, Theorem VIII.8}
+\end{sorry}
+
+\begin{theorem}[generator\_isSymmetric]
+\label{decl:generator-issymmetric}
+\lean{StronglyContUnitaryGroup.generator\_isSymmetric}
+
+The generator of a strongly continuous unitary group is symmetric: $\langle Ax$, $y\rangle  = \langle x$, $Ay\rangle $ for all x, y in the domain of the generator.
+
+This follows from unitarity: $\langle U(t)x$, $y\rangle  = \langle x$, U(-t)$y\rangle $, which gives $\langle (U(t)x - x)/(it)$, $y\rangle  = \langle x$, (U(-t)y - y)/(it)$\rangle $ (after conjugation of the scalar). Taking t $\to $ 0 through nonzero values, the LHS tends to $\langle Ax$, $y\rangle $ and the RHS tends to $\langle x$, $Ay\rangle $ (using a substitution s = -t).
+
+\[
+  (G : StronglyContUnitaryGroup H) :
+    (StronglyContUnitaryGroup.generator G).IsSymmetric
+\]
+
+\begin{leancode}
+theorem StronglyContUnitaryGroup.generator_isSymmetric
+    (G : StronglyContUnitaryGroup H) :
+    (StronglyContUnitaryGroup.generator G).IsSymmetric := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[stones\_theorem\_reverse]
+\label{decl:stones-theorem-reverse}
+\lean{stones\_theorem\_reverse}
+
+\textbf{Stone's Theorem (Reverse Direction).}
+
+Every strongly continuous one-parameter unitary group has a self-adjoint generator. The proof structure follows Reed \& Simon Vol I, Theorem VIII.8:
+
+1. The generator A is symmetric (proved in \lean{generator\_isSymmetric}). 2. For symmetric A, self-adjointness is equivalent to showing that Range(A + iI) = H and Range(A - iI) = H. 3. The preimage of z under (A ∓ iI) is constructed as ∓i $\int _0^\infty $ e\textasciicircum{}\{∓t\} U(t)z dt, using the Bochner integral against the decaying exponential.
+
+The domain density of the generator (currently sorry'd in the generator definition) is also required.
+
+\[
+  (G : StronglyContUnitaryGroup H) :
+    (StronglyContUnitaryGroup.generator G).IsSelfAdjoint
+\]
+
+\begin{leancode}
+theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) :
+    (StronglyContUnitaryGroup.generator G).IsSelfAdjoint := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{very-hard}
+\sorrystatus{Reverse inclusion D(A*) $\subseteq $ D(A) for unitary group generator}
+\sorrystrategy{Show Range(A ± i) = H using the integral construction y\_± = ∓i $\int _0^\infty $ e\textasciicircum{}\{∓t\} U(t)x dt, which lies in D(A) and satisfies (A ± i)y\_± = x. Then for z $\in $ D(A*), decompose z using these preimages.}
+\sorryreference{Reed \& Simon Vol I, Theorem VIII.8}
+\end{sorry}
+
+\begin{theorem}[stones\_theorem]
+\label{decl:stones-theorem}
+\lean{stones\_theorem}
+
+\textbf{Stone's Theorem (Full Bijection).}
+
+\[
+  { A : UnboundedOperator H // A.IsSelfAdjoint } \simeq 
+           StronglyContUnitaryGroup H), True
+\]
+
+\begin{leancode}
+theorem stones_theorem :
+    ∃ (Φ : { A : UnboundedOperator H // A.IsSelfAdjoint } ≃
+           StronglyContUnitaryGroup H), True := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{very-hard}
+\sorrystatus{Stone's theorem full bijection}
+\sorrystrategy{Combine forward and reverse directions}
+\sorryreference{Reed \& Simon Vol I, Theorem VIII.8}
+\end{sorry}
+

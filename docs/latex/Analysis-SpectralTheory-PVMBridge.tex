@@ -1,0 +1,197 @@
+\section{Analysis.SpectralTheory.PVMBridge}
+\label{mod:analysis-spectraltheory-pvmbridge}
+\lean{Analysis.SpectralTheory.PVMBridge}
+
+\subsection*{PVM Bridge: Connecting CFC to Projection-Valued Measures}
+
+This file bridges the gap between Mathlib's Continuous Functional Calculus
+(CFC) for C*-algebras and the projection-valued measures (PVMs) needed
+for the spectral theorem for unbounded self-adjoint operators.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.BoundedSelfAdjoint} -- bounded self-adjoint operators
+  \item \lean{PhysProof.spectralPVM} -- PVM for a bounded self-adjoint operator
+  \item \lean{PhysProof.bounded\_spectral\_theorem} -- T = integral lambda dE(lambda) for bounded T
+  \item \lean{PhysProof.boundedTransform} -- B = T(I + T\textasciicircum{}2)\textasciicircum{}\{-1/2\}, reduces unbounded to bounded
+\end{itemize}
+
+\subsubsection*{Connection to Yang-Mills}
+
+The spectral theorem is the mathematical foundation of the mass gap: the
+Hamiltonian H of a QFT is a self-adjoint operator, and the mass gap is
+the infimum of its positive spectrum. The PVM E gives H = integral lambda dE(lambda),
+and the mass gap Delta > 0 means E((0, Delta)) = 0. This file provides
+the bounded base case; the unbounded spectral theorem (SpectralTheorem.lean)
+lifts it via the bounded transform to handle physical Hamiltonians.
+
+\subsubsection*{Strategy}
+
+The unbounded spectral theorem (in SpectralTheorem.lean) uses the
+bounded transform: for self-adjoint T, define B = T(I + T\textasciicircum{}2)\textasciicircum{}\{-1/2\},
+which is a bounded self-adjoint operator with norm(B) <= 1. Apply THIS
+file's bounded spectral theorem to B, then lift back to T.
+
+\noindent\textit{Progress: 2/5 resolved (40\%).}
+
+\begin{definition}[:]
+\label{decl::}
+\lean{:}
+
+Bounded operators on a Hilbert space form a C*-algebra.
+
+The C\emph{-algebra structure on B(H) = H →L[ℂ] H is fundamental to spectral theory: the Continuous Functional Calculus (CFC) in Mathlib is built for C}-algebras, and this instance allows us to apply CFC results to concrete bounded operators on Hilbert space.
+
+The C\emph{-norm is the operator norm ‖T‖ = sup\{‖Tx‖/‖x‖\}, the involution is the Hilbert space adjoint T}, and the C\emph{-identity ‖T}$T\| = \|T\|^2$ holds. All component instances exist in Mathlib; this bundles them.
+
+\begin{leancode}
+noncomputable instance : CStarAlgebra (H →L[ℂ] H) := {}
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[BoundedSelfAdjoint]
+\label{decl:boundedselfadjoint}
+\lean{BoundedSelfAdjoint}
+
+A bounded self-adjoint operator on a Hilbert space.
+
+A bounded operator T : H $\to $ H is self-adjoint if $\langle Tx$, $y\rangle  = \langle x$, $Ty\rangle $ for all x, y $\in $ H. Self-adjoint operators are the mathematical model for quantum observables: every physical measurement (energy, position, momentum, spin) corresponds to a self-adjoint operator whose spectrum gives the possible measurement outcomes.
+
+For bounded self-adjoint operators, the spectral theorem is considerably simpler than the unbounded case: the spectrum is a compact subset of $\mathbb{R}$ contained in [-$\|T\|$, $\|T\|]$, and the PVM is supported on this compact set. This file uses bounded self-adjoint operators as the base case for the spectral theorem; the unbounded case is handled via the bounded transform B = T(I + $T^2)^{-1/2}$.
+
+Reference: Reed \& Simon, \emph{Methods of Modern Mathematical Physics} Vol. I, Thm VII.1--VII.3.
+
+\[
+  (H : \mathsf{\mathsf{Type}}^*) [NormedAddCommGroup H]
+    [InnerProductSpace \mathbb{C} H] [CompleteSpace H]
+\]
+
+\begin{leancode}
+structure BoundedSelfAdjoint (H : Type*) [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] where
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[spectrum\_real]
+\label{decl:spectrum-real}
+\lean{spectrum\_real}
+
+The spectrum of a bounded self-adjoint operator is real.
+
+For a self-adjoint operator T (T* = T), every spectral value $\lambda  \in  \sigma (T)$ satisfies Im($\lambda ) = 0$. This is because (T - $\lambda )x = 0$ with $\langle Tx$, $x\rangle  = \langle x$, $Tx\rangle $ forces Im($\lambda )\|x\|^2 = 0$.
+
+In quantum mechanics, this ensures that measurement outcomes for observables are always real numbers. The proof reduces to Mathlib's result that elements of a C\emph{-algebra satisfying a} = a have real spectrum.
+
+Reference: Reed \& Simon, \emph{Methods of Modern Mathematical Physics} Vol. I, Thm VII.1(a).
+
+\[
+  IsSelfAdjoint T.toClm
+\]
+
+\begin{leancode}
+theorem spectrum_real : ∀ z ∈ spectrum ℂ T.toClm, z.im = 0 := by
+  have hsa : IsSelfAdjoint T.toClm := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Analysis/SpectralTheory/PVMBridge.lean}.
+\end{proof}
+
+\begin{theorem}[spectrum\_bounded]
+\label{decl:spectrum-bounded}
+\lean{spectrum\_bounded}
+
+The spectrum of a bounded self-adjoint operator is contained in the interval [-$\|T\|$, $\|T\|]$.
+
+Combined with \lean{spectrum\_real}, this shows $\sigma (T) \subseteq  [-\|T\|$, $\|T\|]$ $\subset $ $\mathbb{R}$, so the spectrum is a compact subset of the real line. The spectral PVM is supported on this compact set, which makes the bounded spectral theorem considerably simpler than the unbounded case (no need for improper integrals).
+
+Reference: Reed \& Simon, \emph{Methods of Modern Mathematical Physics} Vol. I, Thm VII.1(b).
+
+\[
+  \forall  z \in  spectrum \mathbb{C} T.toClm,
+    \|z\| \le  \|T.toClm\|
+\]
+
+\begin{leancode}
+theorem spectrum_bounded [Nontrivial H] : ∀ z ∈ spectrum ℂ T.toClm,
+    ‖z‖ ≤ ‖T.toClm‖ := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Analysis/SpectralTheory/PVMBridge.lean}.
+\end{proof}
+
+\begin{definition}[spectralPVM]
+\label{decl:spectralpvm}
+\lean{spectralPVM}
+
+The spectral PVM for a bounded self-adjoint operator.
+
+Given a bounded self-adjoint T, there exists a unique PVM E on $\mathbb{R}$ supported on $\sigma (T) \subseteq  [-\|T\|$, $\|T\|]$ such that T = $\int $ $\lambda $ dE($\lambda )$.
+
+\[
+  (T : BoundedSelfAdjoint H) :
+    ProjectionValuedMeasure H
+\]
+
+\begin{leancode}
+def spectralPVM (T : BoundedSelfAdjoint H) :
+    ProjectionValuedMeasure H := by
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[bounded\_spectral\_theorem]
+\label{decl:bounded-spectral-theorem}
+\lean{bounded\_spectral\_theorem}
+
+The bounded spectral theorem: T = $\int $ $\lambda $ dE($\lambda )$. For bounded self-adjoint T, the spectral PVM satisfies $\langle x$, $Ty\rangle  = \int $ $\lambda $ $d\langle x$, E($\lambda )y\rangle $ for all x, y $\in $ H.
+
+\[
+  (T : BoundedSelfAdjoint H) :
+    \forall  (x y : H), @inner \mathbb{C} H _ x (T.toClm y) =
+      (spectralPVM T).scalarMeasure x y (\mathsf{Set}.univ)
+\]
+
+\begin{leancode}
+theorem bounded_spectral_theorem (T : BoundedSelfAdjoint H) :
+    ∀ (x y : H), @inner ℂ H _ x (T.toClm y) =
+      (spectralPVM T).scalarMeasure x y (Set.univ) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Very hard}
+\sorrystatus{Bounded spectral theorem}
+\sorrystrategy{Follows from construction of spectralPVM.}
+\sorryreference{Reed \& Simon Vol. I, Thm VII.2}
+\end{sorry}
+
+\begin{definition}[boundedTransform]
+\label{decl:boundedtransform}
+\lean{boundedTransform}
+
+The bounded transform: for self-adjoint T, the operator B = T(I + $T^2)^{-1/2}$ is a bounded self-adjoint operator with $\|B\| \le  1$.
+
+This is the key tool for reducing the unbounded spectral theorem to the bounded case. We state this as an axiom to bridge the gap until Mathlib's Continuous Functional Calculus properly supports unbounded domains and positive-definite operator ordering.
+
+\[
+  (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) : BoundedSelfAdjoint H
+\]
+
+\begin{leancode}
+noncomputable def boundedTransform (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) : BoundedSelfAdjoint H :=
+\end{leancode}
+
+\end{definition}
+

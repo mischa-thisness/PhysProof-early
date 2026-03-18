@@ -215,13 +215,211 @@ private def finiteDimPVM {A : Matrix n n ℂ} (hA : A.IsHermitian) :
     ProjectionValuedMeasure (EuclideanSpace ℂ n) where
   proj := eigenspaceProjection hA
   proj_empty := eigenspaceProjection_eq_zero_of_disjoint hA ∅ (fun i => Set.notMem_empty _)
-  proj_univ := by sorry
+  proj_univ := by
     -- All eigenvalues in univ, so E(univ) = Σᵢ |vᵢ⟩⟨vᵢ| = I (completeness)
-  proj_inter := by sorry
-    -- E(S ∩ T) = Σ_{λᵢ ∈ S ∩ T} Pᵢ = (Σ_{λᵢ ∈ S} Pᵢ)(Σ_{λⱼ ∈ T} Pⱼ)
-    -- by orthogonality of eigenprojections
-  proj_iUnion_disjoint := by sorry
-    -- Finite sums converge trivially (eventually constant)
+    -- Reduce to CLM equality (other fields are Prop, proof irrelevance)
+    unfold eigenspaceProjection OrthogonalProjection.id; congr 1
+    -- Goal: eigenspaceProjectionCLM hA univ = ContinuousLinearMap.id ℂ _
+    simp only [eigenspaceProjectionCLM]
+    -- Every eigenvalue is in univ, so all ifs are true
+    have : ∀ i : n, (Classical.dec (hA.eigenvalues i ∈ (Set.univ : Set ℝ))).decide = true :=
+      fun i => by simp [Set.mem_univ]
+    simp_rw [this, ite_true]
+    -- Now: ∑ i, rankOne ℂ (vi) (vi) = ContinuousLinearMap.id ℂ _
+    exact hA.eigenvectorBasis.sum_rankOne_eq_id
+  proj_inter := by
+    -- E(S ∩ T) = E(S) ∘ E(T) by orthogonality of eigenprojections
+    intro S T
+    -- Both sides are CLMs; prove pointwise equality
+    simp only [eigenspaceProjection, eigenspaceProjectionCLM]
+    apply ContinuousLinearMap.ext; intro x
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.sum_apply]
+    have hon := hA.eigenvectorBasis.orthonormal
+    -- Helper: the Classical.dec decide condition is equivalent to membership
+    have hdec : ∀ (i : n) (U : Set ℝ),
+        (Classical.dec (hA.eigenvalues i ∈ U)).decide = true ↔ hA.eigenvalues i ∈ U := by
+      intro i U; simp
+    -- Push application through ite for the inner sum on RHS
+    simp_rw [show ∀ (j : n),
+      ((if (Classical.dec (hA.eigenvalues j ∈ T)).decide
+        then rankOne ℂ (hA.eigenvectorBasis j) (hA.eigenvectorBasis j)
+        else 0 : EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n) x) =
+      if (Classical.dec (hA.eigenvalues j ∈ T)).decide
+        then (rankOne ℂ (hA.eigenvectorBasis j) (hA.eigenvectorBasis j)) x
+        else 0 from fun j => by split_ifs <;> simp]
+    -- Push application through ite for the outer sum on RHS
+    simp_rw [show ∀ (i : n),
+      ((if (Classical.dec (hA.eigenvalues i ∈ S)).decide
+        then rankOne ℂ (hA.eigenvectorBasis i) (hA.eigenvectorBasis i)
+        else 0 : EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n)
+       (∑ j, if (Classical.dec (hA.eigenvalues j ∈ T)).decide
+          then (rankOne ℂ (hA.eigenvectorBasis j) (hA.eigenvectorBasis j)) x
+          else 0)) =
+      if (Classical.dec (hA.eigenvalues i ∈ S)).decide
+        then (rankOne ℂ (hA.eigenvectorBasis i) (hA.eigenvectorBasis i))
+             (∑ j, if (Classical.dec (hA.eigenvalues j ∈ T)).decide
+                then (rankOne ℂ (hA.eigenvectorBasis j) (hA.eigenvectorBasis j)) x
+                else 0)
+        else 0 from fun i => by split_ifs <;> simp]
+    -- Expand rankOne on the inner sum, use orthonormality to collapse
+    simp_rw [rankOne_apply, inner_sum, apply_ite (@inner ℂ _ _ _),
+      inner_smul_right, inner_zero_right]
+    have hort : ∀ i j : n, @inner ℂ _ _ (hA.eigenvectorBasis i) (hA.eigenvectorBasis j) =
+        if i = j then 1 else 0 :=
+      fun i j => (orthonormal_iff_ite.mp hon) i j
+    simp_rw [hort, mul_ite, mul_one, mul_zero]
+    -- Each term in the outer sum: collapse the inner sum to a single term
+    -- RHS term i: if λ_i ∈ S then (Σ_j if λ_j ∈ T then (if i=j then ⟨v_j,x⟩ else 0) else 0) • v_i else 0
+    -- The inner sum has only one nonzero term at j = i (if λ_i ∈ T)
+    -- So it equals: if λ_i ∈ S ∧ λ_i ∈ T then ⟨v_i, x⟩ • v_i else 0
+    apply Finset.sum_congr rfl; intro i _
+    -- First, show the ite/decide condition equivalence for S ∩ T
+    have hinter : (Classical.dec (hA.eigenvalues i ∈ S ∩ T)).decide =
+        ((Classical.dec (hA.eigenvalues i ∈ S)).decide &&
+         (Classical.dec (hA.eigenvalues i ∈ T)).decide) := by
+      cases hS' : (Classical.dec (hA.eigenvalues i ∈ S)).decide <;>
+        cases hT' : (Classical.dec (hA.eigenvalues i ∈ T)).decide <;>
+        simp_all [Set.mem_inter_iff, decide_eq_true_eq, decide_eq_false_iff_not]
+    -- Collapse inner sum on the RHS
+    by_cases hS : (Classical.dec (hA.eigenvalues i ∈ S)).decide = true
+    · -- λ_i ∈ S
+      simp only [hS, ite_true]
+      by_cases hT : (Classical.dec (hA.eigenvalues i ∈ T)).decide = true
+      · -- λ_i ∈ S ∩ T: both sides give ⟨v_i, x⟩ • v_i
+        have hST : (Classical.dec (hA.eigenvalues i ∈ S ∩ T)).decide = true := by
+          rw [hinter]; simp [hS, hT]
+        -- LHS: rankOne v_i v_i x = ⟨v_i, x⟩ • v_i
+        rw [show ((if (Classical.dec (hA.eigenvalues i ∈ S ∩ T)).decide
+            then rankOne ℂ (hA.eigenvectorBasis i) (hA.eigenvectorBasis i)
+            else 0 : EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n) x) =
+          @inner ℂ _ _ (hA.eigenvectorBasis i) x • hA.eigenvectorBasis i
+          from by rw [show (Classical.dec (hA.eigenvalues i ∈ S ∩ T)).decide = true from hST]; simp [rankOne_apply]]
+        -- RHS inner sum: only j=i contributes
+        rw [show (∑ j : n, if (Classical.dec (hA.eigenvalues j ∈ T)).decide
+            then (if i = j then @inner ℂ _ _ (hA.eigenvectorBasis j) x else 0)
+            else 0) = @inner ℂ _ _ (hA.eigenvectorBasis i) x from by
+          have : ∀ j : n, (if (Classical.dec (hA.eigenvalues j ∈ T)).decide
+              then (if i = j then @inner ℂ _ _ (hA.eigenvectorBasis j) x else 0)
+              else 0) =
+            if i = j ∧ (Classical.dec (hA.eigenvalues j ∈ T)).decide
+              then @inner ℂ _ _ (hA.eigenvectorBasis j) x else 0 :=
+            fun j => by split_ifs <;> simp_all
+          simp_rw [this]
+          rw [← Finset.sum_filter]
+          have hfilt : Finset.filter
+              (fun j => i = j ∧ (Classical.dec (hA.eigenvalues j ∈ T)).decide = true)
+              Finset.univ = {i} := by
+            ext j; simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+              Finset.mem_singleton]
+            constructor
+            · rintro ⟨rfl, _⟩; rfl
+            · intro heq; subst heq; exact ⟨rfl, hT⟩
+          rw [hfilt, Finset.sum_singleton]]
+      · -- λ_i ∈ S but not T: both sides are 0
+        have hST : (Classical.dec (hA.eigenvalues i ∈ S ∩ T)).decide = false := by
+          simp only [Bool.eq_false_iff] at hT ⊢
+          rw [hinter]; simp [hT]
+        -- LHS: if false then rankOne v_i v_i x else 0 = 0
+        -- RHS: (Σ_j ...) • v_i  where the inner sum collapses to 0
+        rw [show ((if (Classical.dec (hA.eigenvalues i ∈ S ∩ T)).decide
+            then rankOne ℂ (hA.eigenvectorBasis i) (hA.eigenvectorBasis i)
+            else 0 : EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n) x) = 0
+          from by rw [show (Classical.dec (hA.eigenvalues i ∈ S ∩ T)).decide = false from hST]; simp]
+        -- RHS sum: Σ_j (if λ_j ∈ T then (if i=j then ⟨v_j,x⟩ else 0) else 0)
+        -- The only j that could contribute is j=i, but λ_i ∉ T
+        symm; rw [show (∑ j : n, if (Classical.dec (hA.eigenvalues j ∈ T)).decide
+          then (if i = j then @inner ℂ _ _ (hA.eigenvectorBasis j) x else 0)
+          else 0) = (0 : ℂ) from by
+            apply Finset.sum_eq_zero; intro j _
+            split_ifs with hTj hij
+            · subst hij; exact absurd hTj hT
+            · rfl
+            · rfl]
+        simp
+    · -- λ_i ∉ S: both sides are 0
+      have hST : (Classical.dec (hA.eigenvalues i ∈ S ∩ T)).decide = false := by
+        simp only [Bool.eq_false_iff] at hS ⊢
+        rw [hinter]; simp [hS]
+      simp [hS, hST]
+  proj_iUnion_disjoint := by
+    -- For a finite-dimensional PVM, the partial sums eventually stabilize.
+    intro f hpw x
+    simp only [eigenspaceProjection, eigenspaceProjectionCLM, ContinuousLinearMap.sum_apply]
+    -- Build a bound N: for each eigenvalue in ⋃_i f(i), find which f(i) contains it.
+    -- Use Classical decidability throughout
+    have hdec_mem : ∀ (k : n) (U : Set ℝ),
+        (Classical.dec (hA.eigenvalues k ∈ U)).decide = true ↔ hA.eigenvalues k ∈ U := by
+      intro k U; simp
+    -- For each eigenvalue, either it's in some f(i) or in none
+    -- If in f(i_k), that's the only one (by disjointness)
+    -- Build bound: for eigenvalue k, if ∃ i with λ_k ∈ f(i), set bound k = choose + 1, else 0
+    have : ∀ k : n, ∃ i_k : ℕ,
+        (hA.eigenvalues k ∈ ⋃ i, f i → hA.eigenvalues k ∈ f i_k) := by
+      intro k
+      by_cases h : hA.eigenvalues k ∈ ⋃ i, f i
+      · exact ⟨(Set.mem_iUnion.mp h).choose, fun _ => (Set.mem_iUnion.mp h).choose_spec⟩
+      · exact ⟨0, fun hmem => absurd hmem h⟩
+    choose witness hwitness using this
+    set N := Finset.sup Finset.univ (fun k => witness k + 1) with hN_def
+    apply tendsto_atTop_of_eventually_const (i₀ := N)
+    intro m hm
+    -- Swap the sums on the LHS
+    rw [Finset.sum_comm]
+    -- Now both sides are ∑_k (...)
+    apply Finset.sum_congr rfl; intro k _
+    -- Push CLM application through ite on the LHS terms
+    simp_rw [show ∀ (i : ℕ),
+      ((if (Classical.dec (hA.eigenvalues k ∈ f i)).decide
+        then rankOne ℂ (hA.eigenvectorBasis k) (hA.eigenvectorBasis k)
+        else 0 : EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n) x) =
+      if (Classical.dec (hA.eigenvalues k ∈ f i)).decide
+        then (rankOne ℂ (hA.eigenvectorBasis k) (hA.eigenvectorBasis k)) x
+        else 0 from fun i => by split_ifs <;> simp]
+    -- Also push through on the RHS (the union term)
+    rw [show ((if (Classical.dec (hA.eigenvalues k ∈ ⋃ i, f i)).decide
+        then rankOne ℂ (hA.eigenvectorBasis k) (hA.eigenvectorBasis k)
+        else 0 : EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n) x) =
+      if (Classical.dec (hA.eigenvalues k ∈ ⋃ i, f i)).decide
+        then (rankOne ℂ (hA.eigenvectorBasis k) (hA.eigenvectorBasis k)) x
+        else 0 from by split_ifs <;> simp]
+    by_cases hmem : hA.eigenvalues k ∈ ⋃ i, f i
+    · -- λ_k ∈ ⋃_i f(i): exists unique i_k with λ_k ∈ f(i_k)
+      set i_k := witness k
+      have hi_k : hA.eigenvalues k ∈ f i_k := hwitness k hmem
+      -- The RHS condition is true
+      have hrhs : (Classical.dec (hA.eigenvalues k ∈ ⋃ i, f i)).decide = true :=
+        (hdec_mem k _).mpr hmem
+      simp only [hrhs, ite_true]
+      -- i_k < m (since i_k + 1 ≤ N ≤ m)
+      have hi_k_lt : i_k < m := by
+        have : witness k + 1 ≤ N :=
+          Finset.le_sup (f := fun k => witness k + 1) (Finset.mem_univ k)
+        omega
+      -- The LHS sum: only the i_k term contributes (by disjointness)
+      rw [← Finset.sum_filter]
+      have hfilt : Finset.filter
+          (fun i => (Classical.dec (hA.eigenvalues k ∈ f i)).decide = true)
+          (Finset.range m) = {i_k} := by
+        ext j; simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_singleton,
+          decide_eq_true_eq]
+        constructor
+        · intro ⟨_, hj⟩
+          by_contra hne
+          exact Set.disjoint_left.mp (hpw (Ne.symm hne)) hi_k hj
+        · intro heq; subst heq
+          exact ⟨hi_k_lt, hi_k⟩
+      rw [hfilt, Finset.sum_singleton]
+    · -- λ_k ∉ ⋃_i f(i): both sides are 0
+      have hrhs : (Classical.dec (hA.eigenvalues k ∈ ⋃ i, f i)).decide = false := by
+        rw [Bool.eq_false_iff]; exact (hdec_mem k _).not.mpr hmem
+      simp only [hrhs]
+      -- All terms in the sum are 0 since λ_k ∉ f(i) for any i
+      apply Finset.sum_eq_zero; intro i _
+      have : hA.eigenvalues k ∉ f i := by
+        intro hmem_i; exact hmem (Set.mem_iUnion.mpr ⟨i, hmem_i⟩)
+      have : (Classical.dec (hA.eigenvalues k ∈ f i)).decide = false := by
+        rw [Bool.eq_false_iff]; exact (hdec_mem k _).not.mpr this
+      simp [this]
 
 /-- The spectral measure for a tight-binding Hamiltonian, constructed
     from the eigenvector decomposition of the Hermitian matrix. -/
@@ -299,6 +497,101 @@ private lemma eigenspaceProjection_ne_zero_of_mem {A : Matrix n n ℂ}
   exact hon.ne_zero i hv
 
 end FiniteDimPVM
+
+/-! ## SSH(N=1) eigenvalue analysis
+
+For the 2-site SSH model with t2=0, the matrix is [[0, t], [t, 0]].
+Its trace is 0 and determinant is -t², so the eigenvalues are ±t.
+We derive this from Mathlib's `trace_eq_sum_eigenvalues` and
+`det_eq_prod_eigenvalues` for Hermitian matrices. -/
+
+/-- The SSH(N=1, t2=0) Hamiltonian matrix. -/
+private def ssh1Matrix (t : ℝ) : Matrix (Fin 2) (Fin 2) ℂ := (sshModel 1 t 0).toMatrix
+
+set_option maxHeartbeats 400000 in
+-- simp on sshModel/toMatrix needs extra heartbeats for unfolding nested definitions
+/-- The trace of the 2-site SSH matrix is 0 (diagonal entries are zero). -/
+private lemma ssh1Matrix_trace (t : ℝ) : Matrix.trace (ssh1Matrix t) = 0 := by
+  rw [ssh1Matrix, Matrix.trace_fin_two]
+  simp [sshModel, TightBindingHamiltonian.toMatrix, Matrix.of_apply]
+
+set_option maxHeartbeats 400000 in
+-- simp on sshModel/toMatrix needs extra heartbeats for unfolding nested definitions
+/-- The determinant of the 2-site SSH matrix is -t² (off-diagonal product). -/
+private lemma ssh1Matrix_det (t : ℝ) : Matrix.det (ssh1Matrix t) = -((t : ℂ)) ^ 2 := by
+  rw [ssh1Matrix, Matrix.det_fin_two]
+  simp [sshModel, TightBindingHamiltonian.toMatrix, Matrix.of_apply]
+  ring
+
+/-- The 2-site SSH matrix is Hermitian (real symmetric). -/
+private def ssh1Herm (t : ℝ) : (ssh1Matrix t).IsHermitian :=
+  (sshModel 1 t 0).matrix_isHermitian
+
+set_option maxHeartbeats 800000 in
+-- trace_eq_sum_eigenvalues + Complex.ofReal_injective need extra heartbeats
+/-- The eigenvalues of the 2-site SSH matrix sum to 0 (from trace = 0). -/
+private lemma ssh1_eigenvalues_sum_real (t : ℝ) :
+    (ssh1Herm t).eigenvalues 0 + (ssh1Herm t).eigenvalues 1 = 0 := by
+  set hA := ssh1Herm t
+  have htrace := hA.trace_eq_sum_eigenvalues
+  rw [ssh1Matrix_trace, Fin.sum_univ_two] at htrace
+  exact Complex.ofReal_injective (by rw [Complex.ofReal_add]; exact htrace.symm)
+
+set_option maxHeartbeats 800000 in
+-- det_eq_prod_eigenvalues + Complex.ofReal_injective need extra heartbeats
+/-- The eigenvalue product is -t² (from det = -t²). -/
+private lemma ssh1_eigenvalues_prod_real (t : ℝ) :
+    (ssh1Herm t).eigenvalues 0 * (ssh1Herm t).eigenvalues 1 = -(t ^ 2) := by
+  set hA := ssh1Herm t
+  have hdet := hA.det_eq_prod_eigenvalues
+  rw [ssh1Matrix_det, Fin.prod_univ_two] at hdet
+  exact Complex.ofReal_injective
+    (by rw [Complex.ofReal_mul, Complex.ofReal_neg, Complex.ofReal_pow]; exact hdet.symm)
+
+set_option maxHeartbeats 800000 in
+-- eigenvalue characterization via sum/product needs extra heartbeats
+/-- Each eigenvalue of the 2-site SSH matrix satisfies λ² = t². -/
+private lemma ssh1_eigenvalue_sq (t : ℝ) (i : Fin 2) :
+    (ssh1Herm t).eigenvalues i ^ 2 = t ^ 2 := by
+  set hA := ssh1Herm t
+  have hsum := ssh1_eigenvalues_sum_real t
+  have hprod := ssh1_eigenvalues_prod_real t
+  have hrel : hA.eigenvalues 1 = -hA.eigenvalues 0 := by linarith
+  have hev0_sq : hA.eigenvalues 0 ^ 2 = t ^ 2 := by
+    have : hA.eigenvalues 0 * (-hA.eigenvalues 0) = -(t ^ 2) := by rw [← hrel]; exact hprod
+    nlinarith
+  have hev1_sq : hA.eigenvalues 1 ^ 2 = t ^ 2 := by rw [hrel]; ring_nf; exact hev0_sq
+  match i with
+  | ⟨0, _⟩ => exact hev0_sq
+  | ⟨1, _⟩ => exact hev1_sq
+
+set_option maxHeartbeats 800000 in
+-- eigenvalue gap exclusion needs extra heartbeats for ssh1_eigenvalue_sq
+/-- No eigenvalue of the 2-site SSH matrix lies in (0, t) when t > 0.
+    Proof: if λ ∈ (0, t) then λ² < t², contradicting λ² = t². -/
+private lemma ssh1_eigenvalue_not_in_Ioo (t : ℝ) (_ht : 0 < t) (i : Fin 2) :
+    (ssh1Herm t).eigenvalues i ∉ Set.Ioo 0 t := by
+  intro ⟨hpos, hlt⟩
+  have hsq := ssh1_eigenvalue_sq t i
+  have : (ssh1Herm t).eigenvalues i ^ 2 < t ^ 2 := sq_lt_sq' (by linarith) hlt
+  linarith
+
+set_option maxHeartbeats 800000 in
+-- eigenvalue existence in upper band needs extra heartbeats for ssh1_eigenvalue_sq
+/-- Some eigenvalue of the 2-site SSH matrix is ≥ t when t > 0.
+    Since eigenvalues are ±t (from λ² = t² and sum = 0), one of them equals t. -/
+private lemma ssh1_eigenvalue_ge_t (t : ℝ) (_ht : 0 < t) :
+    ∃ i : Fin 2, (ssh1Herm t).eigenvalues i ≥ t := by
+  set hA := ssh1Herm t
+  have hsq0 := ssh1_eigenvalue_sq t 0
+  have hsum := ssh1_eigenvalues_sum_real t
+  have h0 : hA.eigenvalues 0 = t ∨ hA.eigenvalues 0 = -t :=
+    sq_eq_sq_iff_eq_or_eq_neg.mp hsq0
+  cases h0 with
+  | inl h => exact ⟨0, le_of_eq h.symm⟩
+  | inr h =>
+    have hrel : hA.eigenvalues 1 = -hA.eigenvalues 0 := by linarith
+    exact ⟨1, by rw [hrel, h, neg_neg]⟩
 
 /-- A band gap is a spectral gap of the crystal Hamiltonian.
 
@@ -423,24 +716,16 @@ theorem silicon_has_band_gap (params : SiliconParams) :
   refine ⟨params.hopping_pos, ?_, ?_⟩
   · -- E(S) = 0 for any S ⊆ (0, params.hopping)
     -- No eigenvalue of the 2-site Hamiltonian lies in (0, params.hopping).
-    -- The eigenvalues are ±params.hopping (by explicit computation),
+    -- The eigenvalues are ±params.hopping (from ssh1_eigenvalue_sq),
     -- so there is nothing in the open interval (0, params.hopping).
-    sorry
-    -- SORRY STATUS: SSH(N=1) eigenvalue exclusion from gap interval
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Show that finiteDimPVM.proj S = OrthogonalProjection.zero
-    --   for S ⊆ (0, hopping). The eigenvalues of [[0,t],[t,0]] are ±t.
-    --   Neither -t (< 0) nor t (= Δ, not in open (0,t)) lies in S.
-    -- REFERENCE: Elementary linear algebra, Matrix.IsHermitian.eigenvalues
+    intro S hS
+    apply eigenspaceProjection_eq_zero_of_disjoint
+    intro i hi
+    exact ssh1_eigenvalue_not_in_Ioo params.hopping params.hopping_pos i (hS hi)
   · -- E([Δ, ∞)) ≠ 0
-    -- The eigenvalue params.hopping lies in [params.hopping, ∞).
-    sorry
-    -- SORRY STATUS: SSH(N=1) eigenvalue in upper band
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Show finiteDimPVM.proj (Ici hopping) ≠ OrthogonalProjection.zero.
-    --   One eigenvalue of [[0,t],[t,0]] is t = hopping ∈ [t, ∞).
-    --   Apply eigenspaceProjection_ne_zero_of_mem.
-    -- REFERENCE: Elementary linear algebra, Matrix.IsHermitian.eigenvalues
+    -- Some eigenvalue is ≥ params.hopping (one of ±t equals t ≥ t).
+    obtain ⟨i, hi⟩ := ssh1_eigenvalue_ge_t params.hopping params.hopping_pos
+    exact eigenspaceProjection_ne_zero_of_mem _ _ i (Set.mem_Ici.mpr hi)
 
 /-- The band gap of any gapped crystal Hamiltonian is detected by
 the ItFromBit gap detector, via the HasMassGap -> FiniteSpectrumHasGap

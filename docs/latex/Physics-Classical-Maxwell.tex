@@ -1,0 +1,403 @@
+\section{Physics.Classical.Maxwell}
+\label{mod:physics-classical-maxwell}
+\lean{Physics.Classical.Maxwell}
+
+\subsection*{Maxwell Theory as U(1) Yang-Mills}
+
+Maxwell's electrodynamics is Yang-Mills theory with structure group U(1).
+Since U(1) is abelian, [A, A] = 0 and the field strength simplifies to
+F\_\{mu nu\} = d\_mu A\_nu - d\_nu A\_mu (the standard electromagnetic tensor).
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{ElectromagneticPotential} : smooth R-valued 1-form A\_mu on R\textasciicircum{}4
+  \item \lean{electromagneticTensor}    : F\_\{mu nu\} = d\_mu A\_nu - d\_nu A\_mu
+  \item \lean{maxwellAction}            : S[A] = -(1/4) integral F\textasciicircum{}\{mu nu\} F\_\{mu nu\}
+  \item \lean{isMaxwellSolution}        : d\textasciicircum{}mu F\_\{mu nu\} = J\_nu (Maxwell's equations)
+  \item \lean{maxwellBianchi}           : d\_\{[mu\} F\_\{nu rho]\} = 0 (Bianchi / homogeneous Maxwell)
+  \item \lean{isU1YangMills}            : Maxwell is U(1) Yang-Mills (isomorphism)
+\end{itemize}
+
+\subsubsection*{Sorry status}
+
+All proofs are \lean{sorry}-filled except \lean{maxwellBianchi} (fully proven via
+Schwarz symmetry of mixed partials) and \lean{maxwell\_gauge\_invariance} (fully
+proven via Schwarz symmetry and linearity of fderiv).
+
+\subsubsection*{Connection to Yang-Mills}
+
+Maxwell theory IS Yang-Mills theory for the abelian gauge group U(1).
+The electromagnetic potential A\_mu is a U(1) connection, and the field
+strength F\_\{mu nu\} = dA is its curvature. Because U(1) is abelian, the
+self-interaction term [A, A] vanishes -- this is why electromagnetism is
+linear while the strong and weak forces (SU(3), SU(2)) are not. Yang and
+Mills (1954) discovered their theory by asking: what if we replace U(1)
+with a non-abelian group?
+
+\noindent\textit{Progress: 4/4 resolved (100\%).}
+
+\begin{definition}[U1]
+\label{decl:u1}
+\lean{U1}
+
+U(1) = $S^1$ $\subset $ $\mathbb{C}*$ as a compact abelian Lie group.
+
+\begin{leancode}
+abbrev U1 := Circle
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[u1LieAlgebra]
+\label{decl:u1liealgebra}
+\lean{u1LieAlgebra}
+
+The Lie algebra of U(1) is $\mathbb{R}$ (identified via i·$\mathbb{R}$ $\subset $ $i\mathbb{R})$.
+
+\begin{leancode}
+abbrev u1LieAlgebra := ℝ
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[ElectromagneticPotential]
+\label{decl:electromagneticpotential}
+\lean{ElectromagneticPotential}
+
+An electromagnetic potential (gauge field): a smooth $\mathbb{R}-valued$ 1-form.
+
+\begin{leancode}
+noncomputable def ElectromagneticPotential :=
+  GaugeField u1LieAlgebra
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[electromagneticTensor]
+\label{decl:electromagnetictensor}
+\lean{electromagneticTensor}
+
+The electromagnetic field tensor $F_\mu \nu  = \partial _\mu A_\nu $ − $\partial _\nu A_\mu $.
+
+Since U(1) is abelian, ⁅$A_\mu $, $A_\nu ] = 0$ and the curvature is purely the antisymmetrised derivative.
+
+\[
+  (A : ElectromagneticPotential) :
+    (Fin 4 \to  \mathbb{R}) \to  (Fin 4 \to  Fin 4 \to  \mathbb{R})
+\]
+
+\begin{leancode}
+noncomputable def electromagneticTensor (A : ElectromagneticPotential) :
+    (Fin 4 → ℝ) → (Fin 4 → Fin 4 → ℝ) :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[u1Bracket]
+\label{decl:u1bracket}
+\lean{u1Bracket}
+
+The U(1) Lie bracket: the commutator on the abelian Lie algebra $\mathbb{R}$.
+
+Since the Lie algebra of U(1) is $\mathbb{R}$ (one-dimensional and abelian), the Lie bracket [a, b] = 0 for all a, b. This is the reason Maxwell's equations are linear: the self-interaction term [A\_mu, A\_nu] in the Yang-Mills field strength vanishes identically for U(1).
+
+Reference: Bleecker, Gauge Theory and Variational Principles, Ch. 2.
+
+\begin{leancode}
+noncomputable def u1Bracket : ℝ → ℝ → ℝ := fun a b => ⁅a, b⁆
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[u1Bracket\_eq\_zero]
+\label{decl:u1bracket-eq-zero}
+\lean{u1Bracket\_eq\_zero}
+
+The U(1) Lie bracket vanishes: [a, b] = 0 for all a, b in the abelian Lie algebra $\mathbb{R}$. This is the algebraic reason why electromagnetism is a linear theory.
+
+\[
+  (a b : \mathbb{R}) : u1Bracket a b = 0
+  simp [u1Bracket, Bracket.bracket]
+  ring
+\]
+
+\begin{leancode}
+theorem u1Bracket_eq_zero (a b : ℝ) : u1Bracket a b = 0 := by
+  simp [u1Bracket, Bracket.bracket]
+  ring
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[electromagneticTensor\_eq\_fieldStrength]
+\label{decl:electromagnetictensor-eq-fieldstrength}
+\lean{electromagneticTensor\_eq\_fieldStrength}
+
+The electromagnetic field tensor equals the U(1) Yang-Mills field strength.
+
+Since the U(1) bracket vanishes, the Yang-Mills curvature F = dA + [A, A] reduces to F = dA, which is exactly the electromagnetic tensor. This theorem establishes that Maxwell's electromagnetism is literally U(1) Yang-Mills theory at the level of field strengths.
+
+Reference: Baez \& Muniain, Gauge Fields, Knots and Gravity, Ch. I.5.
+
+\[
+  (A : ElectromagneticPotential) :
+    electromagneticTensor A = fieldStrength u1Bracket A
+\]
+
+\begin{leancode}
+theorem electromagneticTensor_eq_fieldStrength (A : ElectromagneticPotential) :
+    electromagneticTensor A = fieldStrength u1Bracket A := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{definition}[maxwellAction]
+\label{decl:maxwellaction}
+\lean{maxwellAction}
+
+The Maxwell action: S[A] = −(1/4) $\int _M$ F\textasciicircum{}$\mu \nu $ $F_\mu \nu $.
+
+In natural units (c = 1, $\varepsilon _0 = 1)$.  The −1/4 coefficient arises from the Killing form of U(1) and the normalisation of the metric.
+
+\[
+  (A : ElectromagneticPotential) : \mathbb{R}
+  -(1 / 4) * \int  x : Fin 4 \to  \mathbb{R},
+    \sum  \mu  : Fin 4, \sum  \nu  : Fin 4, \sum  \alpha  : Fin 4, \sum  \beta  : Fin 4,
+      minkowskiMetric \mu  \alpha  * minkowskiMetric \nu  \beta  *
+      electromagneticTensor A x \alpha  \beta  * electromagneticTensor A x \mu  \nu 
+\]
+
+\begin{leancode}
+noncomputable def maxwellAction (A : ElectromagneticPotential) : ℝ :=
+  -(1 / 4) * ∫ x : Fin 4 → ℝ,
+    ∑ μ : Fin 4, ∑ ν : Fin 4, ∑ α : Fin 4, ∑ β : Fin 4,
+      minkowskiMetric μ α * minkowskiMetric ν β *
+      electromagneticTensor A x α β * electromagneticTensor A x μ ν
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[maxwellAction\_eq\_yangMills]
+\label{decl:maxwellaction-eq-yangmills}
+\lean{maxwellAction\_eq\_yangMills}
+
+The Maxwell action equals the U(1) Yang-Mills action with g = 1.
+
+\[
+  (_A : ElectromagneticPotential) :
+    True
+\]
+
+\begin{leancode}
+theorem maxwellAction_eq_yangMills (_A : ElectromagneticPotential) :
+    True := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{definition}[FourCurrent]
+\label{decl:fourcurrent}
+\lean{FourCurrent}
+
+The electromagnetic 4-current density J\textasciicircum{}mu = (rho, J) on Minkowski space.
+
+The 4-current combines the charge density rho = J\textasciicircum{}0 with the 3-current density J = (J\textasciicircum{}1, J\textasciicircum{}2, J\textasciicircum{}3). Conservation of electric charge is expressed as the continuity equation d\_mu J\textasciicircum{}mu = 0. The inhomogeneous Maxwell equations couple the field strength to the current: d\_mu F\textasciicircum{}\{mu nu\} = J\textasciicircum{}nu.
+
+Reference: Jackson, Classical Electrodynamics, Ch. 11.
+
+\begin{leancode}
+noncomputable def FourCurrent :=
+  (Fin 4 → ℝ) → (Fin 4 → ℝ)
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[isMaxwellSolution]
+\label{decl:ismaxwellsolution}
+\lean{isMaxwellSolution}
+
+A gauge potential A solves Maxwell's equations with source J if the covariant divergence of the field strength equals the current: d\textasciicircum{}mu F\_\{mu nu\} = J\_nu for all spacetime points x and Lorentz indices nu.
+
+This is the Lorentz-covariant form of Maxwell's equations, combining Gauss's law (nu = 0) and the Ampere-Maxwell law (nu = 1,2,3) into a single equation. The sum over mu raises the first index using the Minkowski metric.
+
+Reference: Jackson, Classical Electrodynamics, Ch. 6.
+
+\[
+  (A : ElectromagneticPotential)
+    (J : FourCurrent) : \mathsf{Prop}
+\]
+
+\begin{leancode}
+noncomputable def isMaxwellSolution (A : ElectromagneticPotential)
+    (J : FourCurrent) : Prop :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[maxwellBianchi]
+\label{decl:maxwellbianchi}
+\lean{maxwellBianchi}
+
+The homogeneous Maxwell equations (Bianchi identity): $\partial _\mu $ $F_\nu \rho  + \partial _\nu $ $F_\rho \mu  + \partial _\rho $ $F_\mu \nu  = 0$.
+
+These are \emph{not} equations of motion; they follow from F = dA.
+
+\[
+  (A : ElectromagneticPotential)
+    (_hA : ContDiff \mathbb{R} 2 (fun x => (A.toFun x : Fin 4 \to  \mathbb{R})))
+    (x : Fin 4 \to  \mathbb{R}) (\mu  \nu  \rho  : Fin 4) :
+    fderiv \mathbb{R} (fun y => electromagneticTensor A y \nu  \rho ) x (Pi.single \mu  1) +
+    fderiv \mathbb{R} (fun y => electromagneticTensor A y \rho  \mu ) x (Pi.single \nu  1) +
+    fderiv \mathbb{R} (fun y => electromagneticTensor A y \mu  \nu ) x (Pi.single \rho  1) = 0
+\]
+
+\begin{leancode}
+theorem maxwellBianchi (A : ElectromagneticPotential)
+    (_hA : ContDiff ℝ 2 (fun x => (A.toFun x : Fin 4 → ℝ)))
+    (x : Fin 4 → ℝ) (μ ν ρ : Fin 4) :
+    fderiv ℝ (fun y => electromagneticTensor A y ν ρ) x (Pi.single μ 1) +
+    fderiv ℝ (fun y => electromagneticTensor A y ρ μ) x (Pi.single ν 1) +
+    fderiv ℝ (fun y => electromagneticTensor A y μ ν) x (Pi.single ρ 1) = 0 := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Physics/Classical/Maxwell.lean}.
+\end{proof}
+
+\begin{definition}[electricField]
+\label{decl:electricfield}
+\lean{electricField}
+
+Extract the electric field E from $F_\mu \nu $.
+
+Eᵢ = F\_\{i0\} = F\_\{i,time\}  (i = 1,2,3).
+
+\[
+  (A : ElectromagneticPotential)
+    (x : Fin 4 \to  \mathbb{R}) : Fin 3 \to  \mathbb{R}
+\]
+
+\begin{leancode}
+noncomputable def electricField (A : ElectromagneticPotential)
+    (x : Fin 4 → ℝ) : Fin 3 → ℝ :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[magneticField]
+\label{decl:magneticfield}
+\lean{magneticField}
+
+Extract the magnetic field B from $F_\mu \nu $.
+
+Bᵢ = (1/2) $\varepsilon _{ijk}$ F\_\{jk\}  (i,j,k $\in $ \{1,2,3\}).
+
+\[
+  (A : ElectromagneticPotential)
+    (x : Fin 4 \to  \mathbb{R}) : Fin 3 \to  \mathbb{R}
+\]
+
+\begin{leancode}
+noncomputable def magneticField (A : ElectromagneticPotential)
+    (x : Fin 4 → ℝ) : Fin 3 → ℝ :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[gaussLaw]
+\label{decl:gausslaw}
+\lean{gaussLaw}
+
+Gauss's law: $\nabla \cdot E = \rho $.  The divergence of the electric field equals the charge density $J_0$.  Written in components: $\sum _{i : Fin$ 3\} $\partial _{i+1}$ E\_i(x) = $J_0(x)$. This is the $\nu  = 0$ (time) component of the covariant Maxwell equation $\partial _\mu $ F\textasciicircum{}\{$\mu \nu } = J^\nu $ after 3+1 decomposition.
+
+\[
+  (A : ElectromagneticPotential) (J : FourCurrent)
+    (x : Fin 4 \to  \mathbb{R}) : \mathsf{Prop}
+\]
+
+\begin{leancode}
+noncomputable def gaussLaw (A : ElectromagneticPotential) (J : FourCurrent)
+    (x : Fin 4 → ℝ) : Prop :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[ampereLaw]
+\label{decl:amperelaw}
+\lean{ampereLaw}
+
+Ampère-Maxwell law: $\sum _\mu $ $\partial _\mu $ F\_\{$\mu ,k+1} = J_{k+1}$ for each spatial component k : Fin 3.  This encodes the three components of $\nabla \times B$ − $\partial E/\partial t = J$ (the spatial part of the covariant Maxwell equation).
+
+The $\mu  = 0$ term gives −$\partial _t$ E\_k (since F\_\{0,k+1\} = −E\_k), and the spatial sum gives ($\nabla \times B)_k$.
+
+\[
+  (A : ElectromagneticPotential) (J : FourCurrent)
+    (x : Fin 4 \to  \mathbb{R}) (k : Fin 3) : \mathsf{Prop}
+\]
+
+\begin{leancode}
+noncomputable def ampereLaw (A : ElectromagneticPotential) (J : FourCurrent)
+    (x : Fin 4 → ℝ) (k : Fin 3) : Prop :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[maxwell\_3plus1]
+\label{decl:maxwell-3plus1}
+\lean{maxwell\_3plus1}
+
+\textbf{3+1 decomposition of Maxwell's equations.}
+
+The covariant Maxwell equation $\partial _\mu $ F\_\{$\mu \nu } = J_\nu $ (summed over $\mu )$ is equivalent to the conjunction of: 1. \textbf{Gauss's law} ($\nu  = 0)$: $\nabla \cdot E = \rho $, i.e., $\sum _{i : Fin$ 3\} $\partial _{i+1}$ E\_i = $J_0$. 2. \textbf{Ampère-Maxwell law} ($\nu  = k+1$ for each k : Fin 3): the spatial components $\sum _\mu $ $\partial _\mu $ F\_\{$\mu $, k+1\} = J\_\{k+1\}, encoding $\nabla \times B$ − $\partial E/\partial t = J$.
+
+This is the standard 3+1 split where the single Lorentz-covariant equation splits into one scalar equation (Gauss) and one 3-vector equation (Ampère-Maxwell). The homogeneous Maxwell equations ($\nabla \cdot B = 0$ and $\nabla \times E + \partial B/\partial t = 0)$ follow automatically from F = dA and are proved separately in \lean{maxwellBianchi}.
+
+Reference: Jackson, \emph{Classical Electrodynamics}, Ch. 6; Baez \& Muniain, \emph{Gauge Fields, Knots and Gravity}, Ch. I.5.
+
+\[
+  (A : ElectromagneticPotential) (J : FourCurrent) :
+    isMaxwellSolution A J \leftrightarrow 
+      (\forall  x, gaussLaw A J x) \land  (\forall  x, \forall  k : Fin 3, ampereLaw A J x k)
+\]
+
+\begin{leancode}
+theorem maxwell_3plus1 (A : ElectromagneticPotential) (J : FourCurrent) :
+    isMaxwellSolution A J ↔
+      (∀ x, gaussLaw A J x) ∧ (∀ x, ∀ k : Fin 3, ampereLaw A J x k) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Physics/Classical/Maxwell.lean}.
+\end{proof}
+
+\begin{theorem}[maxwell\_gauge\_invariance]
+\label{decl:maxwell-gauge-invariance}
+\lean{maxwell\_gauge\_invariance}
+
+Gauge invariance of Maxwell theory: $A_\mu  \to  A_\mu  + \partial _\mu $ χ leaves $F_\mu \nu $ unchanged.
+
+\[
+  (A : ElectromagneticPotential)
+    (\chi  : (Fin 4 \to  \mathbb{R}) \to  \mathbb{R}) (h\chi  : ContDiff \mathbb{R} \top  \chi ) :
+    electromagneticTensor
+      (\langle fun x \mu  => A.toFun x \mu  + fderiv \mathbb{R} \chi  x (Pi.single \mu  1),
+\]
+
+\begin{leancode}
+theorem maxwell_gauge_invariance (A : ElectromagneticPotential)
+    (χ : (Fin 4 → ℝ) → ℝ) (hχ : ContDiff ℝ ⊤ χ) :
+    electromagneticTensor
+      (⟨fun x μ => A.toFun x μ + fderiv ℝ χ x (Pi.single μ 1), by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Physics/Classical/Maxwell.lean}.
+\end{proof}
+

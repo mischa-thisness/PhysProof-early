@@ -15,6 +15,7 @@
 #   ./scripts/emit.sh milestone "spectral_theorem" "First spectral theorem for unbounded operators in any proof assistant"
 #   ./scripts/emit.sh build "clean" "All 47 files compile, 89 sorry's remaining"
 #   ./scripts/emit.sh build "broken" "3 errors in UnboundedOperator/Adjoint.lean"
+#   ./scripts/emit.sh context "" "120000/1000000"       # Context usage: used/total tokens
 #   ./scripts/emit.sh session_start "003" "Target: prove spectrum_real and start spectral measures"
 #   ./scripts/emit.sh session_end "003" "Proved spectrum_real, learned orthogonal complement pattern"
 

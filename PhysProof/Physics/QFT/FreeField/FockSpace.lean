@@ -57,10 +57,38 @@ sector is sorry'd, as Mathlib does not yet have normed/inner product structure
 on symmetric tensor powers or exterior powers. However, the Fock space TYPE
 is now a concrete `lp` space, not `sorry`, which unblocks all of Phase 4.
 
+## Mathlib status (v4.29.0-rc6)
+
+The key Mathlib gap blocking sorry-free n-particle sector instances:
+
+1. **Binary tensor product** `E ⊗[𝕜] F` of inner product spaces HAS:
+   - `NormedAddCommGroup` (via `TensorProduct.instNormedAddCommGroup`)
+   - `InnerProductSpace 𝕜` (via `TensorProduct.instInnerProductSpace`)
+   - Does NOT have `CompleteSpace` (see TODO in Mathlib source)
+
+2. **Pi tensor product** `⨂[𝕜] i, E i` HAS:
+   - `SeminormedAddCommGroup` (via injective seminorm)
+   - Does NOT have `NormedAddCommGroup` (the seminorm is not proven to be a norm)
+   - Does NOT have `InnerProductSpace`
+
+3. **SymmetricPower** `Sym[R]^n M` HAS:
+   - `AddCommGroup`, `Module R`
+   - Does NOT have any normed or inner product structure
+
+4. **ExteriorAlgebra** / **exteriorPower** `⋀[R]^n M` HAS:
+   - Algebraic structure as a submodule of `ExteriorAlgebra R M`
+   - Does NOT have any normed or inner product structure
+
+We provide `TensorPowerHilbert` (iterated binary tensor product) as an
+auxiliary construction with proven `NormedAddCommGroup` and `InnerProductSpace`.
+This establishes the analytic backbone; connecting it to `SymmetricPower` /
+`exteriorPower` via symmetrization/antisymmetrization projectors is future work.
+
 ## Main definitions
 
 - `BosonNParticleSpace h n`    : S^n(h), the n-particle bosonic Hilbert space
 - `FermionNParticleSpace h n`  : Λ^n(h), the n-particle fermionic Hilbert space
+- `TensorPowerHilbert h n`    : h^⊗n with NormedAddCommGroup and InnerProductSpace
 - `BoseFockSpace h`            : F_+(h) = lp (BosonNParticleSpace h) 2
 - `FermiFockSpace h`           : F_-(h) = lp (FermionNParticleSpace h) 2
 - `BoseFockSpace.creation`     : creation operator a^dagger(f)
@@ -88,6 +116,139 @@ universe u
 
 namespace PhysProof
 
+/-! ### Iterated binary tensor product with Hilbert space structure
+
+Mathlib provides `InnerProductSpace` on binary tensor products `E ⊗[𝕜] F`
+(in `Mathlib.Analysis.InnerProductSpace.TensorProduct`), but NOT on:
+- `PiTensorProduct` (only `SeminormedAddCommGroup` via injective seminorm)
+- `SymmetricPower` (only `AddCommGroup` and `Module`)
+- `ExteriorAlgebra` / `exteriorPower` (only algebraic structure)
+
+We define an iterated binary tensor product with verified inner product
+structure, using a recursive bundled construction. This serves as the
+analytic backbone for the n-particle sectors.
+
+The type `TensorPowerHilbert h n` is:
+- n = 0: ℂ
+- n = 1: h ⊗[ℂ] ℂ  (linearly isomorphic to h via `TensorProduct.rid`)
+- n = 2: h ⊗[ℂ] (h ⊗[ℂ] ℂ)
+- n = k: h ⊗[ℂ] (h ⊗[ℂ] (... ⊗[ℂ] ℂ))
+
+Each level inherits `NormedAddCommGroup` and `InnerProductSpace ℂ` from
+Mathlib's binary tensor product instances (`TensorProduct.instNormedAddCommGroup`
+and `TensorProduct.instInnerProductSpace`).
+
+**Connection to symmetric/exterior powers (future work):**
+The n-fold symmetric power `Sym[ℂ]^n h` is a quotient of the n-fold tensor
+power, and the n-fold exterior power `⋀[ℂ]^n h` is a submodule of the
+exterior algebra. Both should inherit inner product structure:
+- Symmetric: the symmetrization projector P_S on h^⊗n has range isomorphic
+  to Sym^n(h). The inner product on Sym^n(h) is induced by identifying it
+  with this range (a subspace of h^⊗n). On pure symmetric tensors:
+  ⟨f₁ ⊗ₛ ... ⊗ₛ fₙ, g₁ ⊗ₛ ... ⊗ₛ gₙ⟩ = perm(⟨fᵢ, gⱼ⟩)
+  where perm denotes the matrix permanent (Mathlib: `Matrix.permanent`).
+- Exterior: restriction of inner product to a submodule. On pure tensors:
+  ⟨f₁ ∧ ... ∧ fₙ, g₁ ∧ ... ∧ gₙ⟩ = det(⟨fᵢ, gⱼ⟩)
+  where det is the matrix determinant (Mathlib: `Matrix.det`).
+
+**CompleteSpace status:**
+`CompleteSpace` for the algebraic binary tensor product `E ⊗[ℂ] F` of
+infinite-dimensional inner product spaces is NOT available in Mathlib and is
+mathematically false: the algebraic tensor product is dense in but not equal
+to the Hilbert space tensor product (the completion). This is noted as a TODO
+in Mathlib's `Analysis.InnerProductSpace.TensorProduct`. For finite-dimensional
+spaces, all subspaces are closed and completeness holds.
+-/
+
+/-- A type bundled with `NormedAddCommGroup` and `InnerProductSpace ℂ` instances.
+Used internally to propagate instances through the recursive construction
+of iterated tensor products. The bundling is necessary because Lean's typeclass
+resolution cannot follow recursive definitions to find instances on
+`h ⊗[ℂ] (h ⊗[ℂ] (... ⊗[ℂ] ℂ))`. -/
+structure HilbertBundle where
+  /-- The carrier type -/
+  carrier : Type
+  /-- NormedAddCommGroup instance on the carrier -/
+  instNACG : NormedAddCommGroup carrier
+  /-- InnerProductSpace ℂ instance on the carrier -/
+  instIPS : @InnerProductSpace ℂ carrier _ instNACG.toSeminormedAddCommGroup
+
+/-- The scalar field ℂ as a HilbertBundle.
+This is the base case of the tensor power recursion, representing the
+0-particle (vacuum) sector. -/
+noncomputable def HilbertBundle.scalarField : HilbertBundle where
+  carrier := ℂ
+  instNACG := inferInstance
+  instIPS := inferInstance
+
+/-- Given a one-particle Hilbert space h and an existing HilbertBundle B,
+form the tensor product `h ⊗[ℂ] B.carrier` with inherited inner product
+structure. Uses Mathlib's `TensorProduct.instNormedAddCommGroup` and
+`TensorProduct.instInnerProductSpace` from
+`Mathlib.Analysis.InnerProductSpace.TensorProduct`. -/
+noncomputable def HilbertBundle.tensorLeft (h : Type) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] (B : HilbertBundle) : HilbertBundle where
+  carrier := by
+    letI := B.instNACG; letI := B.instIPS
+    exact h ⊗[ℂ] B.carrier
+  instNACG := by
+    letI := B.instNACG; letI := B.instIPS; exact inferInstance
+  instIPS := by
+    letI := B.instNACG; letI := B.instIPS; exact inferInstance
+
+/-- The n-fold iterated binary tensor product of h over ℂ, bundled with
+inner product structure.
+- `tensorPowerBundle h 0` has carrier `ℂ`
+- `tensorPowerBundle h (n+1)` has carrier `h ⊗[ℂ] (tensorPowerBundle h n).carrier` -/
+noncomputable def tensorPowerBundle (h : Type) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] : ℕ → HilbertBundle
+  | 0 => HilbertBundle.scalarField
+  | n + 1 => (tensorPowerBundle h n).tensorLeft h
+
+/-- The n-fold iterated binary tensor product of a Hilbert space h over ℂ,
+as a type with `NormedAddCommGroup` and `InnerProductSpace ℂ` instances.
+
+This is `ℂ` for n = 0, `h ⊗[ℂ] ℂ` for n = 1, `h ⊗[ℂ] (h ⊗[ℂ] ℂ)` for n = 2, etc.
+The inner product on pure tensors satisfies:
+  ⟨x₁ ⊗ ... ⊗ xₙ, y₁ ⊗ ... ⊗ yₙ⟩ = ∏ᵢ ⟨xᵢ, yᵢ⟩
+
+This is the FULL tensor power (not symmetrized or antisymmetrized).
+The symmetric and antisymmetric subspaces are subspaces of this type
+that inherit the inner product structure. -/
+noncomputable def TensorPowerHilbert (h : Type) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] (n : ℕ) : Type :=
+  (tensorPowerBundle h n).carrier
+
+/-- The n-fold tensor power of an inner product space is a normed additive
+commutative group, with norm induced from the inner product.
+Proved by induction using Mathlib's `TensorProduct.instNormedAddCommGroup`. -/
+noncomputable instance TensorPowerHilbert.instNormedAddCommGroup
+    (h : Type) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
+    NormedAddCommGroup (TensorPowerHilbert h n) :=
+  (tensorPowerBundle h n).instNACG
+
+/-- The n-fold tensor power of an inner product space is an inner product
+space over ℂ, with inner product ⟨⊗ᵢ xᵢ, ⊗ᵢ yᵢ⟩ = ∏ᵢ ⟨xᵢ, yᵢ⟩.
+Proved by induction using Mathlib's `TensorProduct.instInnerProductSpace`. -/
+noncomputable instance TensorPowerHilbert.instInnerProductSpace
+    (h : Type) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
+    InnerProductSpace ℂ (TensorPowerHilbert h n) :=
+  (tensorPowerBundle h n).instIPS
+
+/-! ### Verification that TensorPowerHilbert works with lp -/
+
+noncomputable section tph_verify
+variable (h : Type) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+
+/-- The lp space over TensorPowerHilbert fibers inherits NormedAddCommGroup. -/
+example : NormedAddCommGroup ↥(lp (fun n : ℕ => TensorPowerHilbert h n) 2) := inferInstance
+
+/-- The lp space over TensorPowerHilbert fibers inherits InnerProductSpace. -/
+example : InnerProductSpace ℂ ↥(lp (fun n : ℕ => TensorPowerHilbert h n) 2) :=
+  lp.instInnerProductSpace
+
+end tph_verify
+
 /-! ### N-particle sectors -/
 
 /-- The n-particle bosonic Hilbert space: the n-fold symmetric tensor power of h.
@@ -113,20 +274,30 @@ def BosonNParticleSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace �
 /-- The n-particle bosonic space inherits a norm from the inner product on h.
 
     The norm ‖x‖ = √⟨x,x⟩ on S^n(h) is induced from the inner product
-    ⟨f₁⊗ₛ...⊗ₛfₙ, g₁⊗ₛ...⊗ₛgₙ⟩ = (1/n!) ∑_{σ∈Sₙ} ∏ᵢ ⟨fᵢ,g_{σ(i)}⟩.
-
-    This is sorry'd because Mathlib does not yet have normed structure on
-    symmetric tensor powers (the algebraic quotient `SymmetricPower` has
-    `AddCommGroup` and `Module` but not `NormedAddCommGroup`). -/
+    ⟨f₁⊗ₛ...⊗ₛfₙ, g₁⊗ₛ...⊗ₛgₙ⟩ = (1/n!) ∑_{σ∈Sₙ} ∏ᵢ ⟨fᵢ,g_{σ(i)}⟩. -/
 noncomputable instance BosonNParticleSpace.instNormedAddCommGroup
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
     NormedAddCommGroup (BosonNParticleSpace h n) := sorry
   -- SORRY STATUS: Norm on symmetric tensor power from induced inner product
-  -- DIFFICULTY: medium (requires defining inner product on quotient, verifying axioms)
-  -- STRATEGY: The inner product on S^n(h) is induced from h. Define the norm
-  --   as ‖x‖ = √⟨x,x⟩ and verify the normed group axioms (triangle inequality etc.)
-  --   on the quotient. This requires showing the inner product is well-defined on
-  --   the quotient (invariant under permutations of tensor factors).
+  -- DIFFICULTY: hard
+  -- MATHLIB BLOCKER (v4.29.0-rc6): Mathlib has no NormedAddCommGroup on SymmetricPower.
+  --   SymmetricPower is a quotient of PiTensorProduct, which only has
+  --   SeminormedAddCommGroup (via injective seminorm), not NormedAddCommGroup.
+  --   The quotient would inherit at best SeminormedAddCommGroup.
+  -- STRATEGY: Two approaches are viable:
+  --   (A) Build InnerProductSpace.Core on SymmetricPower directly:
+  --       Define inner(⨂ₛ i, f i, ⨂ₛ i, g i) = permanent(Gram matrix ⟨f i, g j⟩).
+  --       Permanent is invariant under row/column permutations, so the inner
+  --       product descends to the quotient. Use InnerProductSpace.Core.toNormedAddCommGroup.
+  --       Requires: defining sesquilinear extension, proving positive-definiteness.
+  --       Estimated: 200-400 lines.
+  --   (B) Define as a subspace of TensorPowerHilbert via symmetrization projector:
+  --       P_S = (1/n!) ∑_{σ ∈ Sₙ} U_σ where U_σ permutes tensor factors.
+  --       The range of P_S is a closed subspace of TensorPowerHilbert h n,
+  --       inheriting NormedAddCommGroup from Submodule.normedAddCommGroup.
+  --       Requires: defining the symmetric group action on iterated binary
+  --       tensor products, constructing P_S, showing P_S is a projection.
+  --       Estimated: 150-300 lines.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- The inner product on the n-particle bosonic space, induced from h.
@@ -138,9 +309,14 @@ noncomputable instance BosonNParticleSpace.instInnerProductSpace
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
     InnerProductSpace ℂ (BosonNParticleSpace h n) := sorry
   -- SORRY STATUS: Inner product on symmetric tensor power
-  -- DIFFICULTY: medium
-  -- STRATEGY: Define inner product via the formula above, show well-definedness
-  --   on the quotient, verify positive-definiteness and compatibility with norm.
+  -- DIFFICULTY: hard
+  -- MATHLIB BLOCKER (v4.29.0-rc6): Same as instNormedAddCommGroup above.
+  --   Mathlib has no inner product on SymmetricPower or PiTensorProduct.
+  --   Binary TensorProduct has InnerProductSpace (Mathlib.Analysis.InnerProductSpace.TensorProduct)
+  --   but PiTensorProduct does not.
+  -- STRATEGY: Use InnerProductSpace.Core approach (A) above, followed by
+  --   InnerProductSpace.ofCore. The inner product on pure symmetric tensors is
+  --   the permanent of the Gram matrix (Mathlib has Matrix.permanent).
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- The n-particle bosonic space is complete (a Hilbert space).
@@ -151,9 +327,15 @@ noncomputable instance BosonNParticleSpace.instCompleteSpace
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] (n : ℕ) :
     CompleteSpace (BosonNParticleSpace h n) := sorry
   -- SORRY STATUS: Completeness of symmetric tensor power with induced norm
-  -- DIFFICULTY: easy (given inner product)
-  -- STRATEGY: S^n(h) is the image of the symmetrization projector on the completed
-  --   tensor product, hence a closed subspace of a complete space, hence complete.
+  -- DIFFICULTY: hard
+  -- MATHLIB BLOCKER (v4.29.0-rc6): Even the binary tensor product E ⊗[ℂ] F
+  --   does not have CompleteSpace in Mathlib (noted as TODO in the source).
+  --   The algebraic tensor product is NOT complete for infinite-dimensional spaces;
+  --   one needs the Hilbert space tensor product (completion of the algebraic one).
+  --   For finite-dimensional h, the tensor product is finite-dimensional hence complete.
+  -- STRATEGY: For infinite-dimensional h, this requires working with the completed
+  --   tensor product (Hilbert space tensor product), which Mathlib does not yet have.
+  --   For finite-dimensional h, use FiniteDimensional.complete.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- The n-particle fermionic Hilbert space: the n-fold exterior
@@ -180,8 +362,21 @@ noncomputable instance FermionNParticleSpace.instNormedAddCommGroup
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
     NormedAddCommGroup (FermionNParticleSpace h n) := sorry
   -- SORRY STATUS: Norm on exterior power from induced inner product
-  -- DIFFICULTY: medium
-  -- STRATEGY: Inner product ⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩) gives a norm.
+  -- DIFFICULTY: hard
+  -- MATHLIB BLOCKER (v4.29.0-rc6): Mathlib has no NormedAddCommGroup on
+  --   ExteriorAlgebra or exteriorPower. The exteriorPower is a Submodule
+  --   of ExteriorAlgebra, which is a CliffordAlgebra (with zero quadratic form).
+  --   Neither has normed structure.
+  -- STRATEGY: Two approaches:
+  --   (A) Build InnerProductSpace.Core on ↥(⋀[ℂ]^n h) directly:
+  --       Define inner(f₁∧...∧fₙ, g₁∧...∧gₙ) = det(⟨fᵢ, gⱼ⟩).
+  --       The determinant is alternating in both arguments, so it's well-defined
+  --       on the exterior power. Use InnerProductSpace.Core.toNormedAddCommGroup.
+  --       Requires: defining the inner product on generators via AlternatingMap,
+  --       extending by sesquilinearity, proving positive-definiteness.
+  --   (B) Define as a subspace of TensorPowerHilbert via antisymmetrization projector:
+  --       P_A = (1/n!) ∑_{σ ∈ Sₙ} sign(σ) · U_σ.
+  --       The range is a closed subspace inheriting NormedAddCommGroup.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- Inner product on the n-particle fermionic space. -/
@@ -189,8 +384,10 @@ noncomputable instance FermionNParticleSpace.instInnerProductSpace
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
     InnerProductSpace ℂ (FermionNParticleSpace h n) := sorry
   -- SORRY STATUS: Inner product on exterior power
-  -- DIFFICULTY: medium
-  -- STRATEGY: ⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩), verify axioms on submodule.
+  -- DIFFICULTY: hard
+  -- MATHLIB BLOCKER (v4.29.0-rc6): Same as instNormedAddCommGroup above.
+  -- STRATEGY: ⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩) (Matrix.det in Mathlib).
+  --   Use InnerProductSpace.ofCore.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- The n-particle fermionic space is complete. -/
@@ -198,8 +395,10 @@ noncomputable instance FermionNParticleSpace.instCompleteSpace
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] (n : ℕ) :
     CompleteSpace (FermionNParticleSpace h n) := sorry
   -- SORRY STATUS: Completeness of exterior power with induced norm
-  -- DIFFICULTY: easy (given inner product)
-  -- STRATEGY: Λ^n(h) is a closed subspace of the completed tensor product.
+  -- DIFFICULTY: hard
+  -- MATHLIB BLOCKER (v4.29.0-rc6): Same as BosonNParticleSpace.instCompleteSpace.
+  --   Binary tensor product lacks CompleteSpace. The algebraic tensor product
+  --   is not complete for infinite-dimensional spaces.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-! ### Bosonic Fock space -/

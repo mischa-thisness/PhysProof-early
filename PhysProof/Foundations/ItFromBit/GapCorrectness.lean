@@ -456,17 +456,45 @@ private def mkScanBFState (flagA flagB flagC currentByte : UInt8)
     inputBuf := remaining
     outputBuf := [] }
 
-/-- The scan loop + phase 4 correctly computes the output from a ScanState.
-We only care about the `outputBuf` of the final state.
+set_option maxHeartbeats 4000000000 in
+private theorem scan_iteration_cur1 (fA fB fC b : UInt8) (bs : List UInt8) (fuel : Nat) :
+    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB fC 1 (b :: bs)) (fuel + 4) =
+    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB fC b bs) fuel := by
+  simp [bfRun, bfExecOne, BFState.current, BFState.write, mkScanBFState, scanBody, phase4]
+  congr 1; congr 1; funext i; by_cases h : (i == 2) = true <;> simp_all
 
-The proof is by strong induction on `ss.remaining.length`. For the base case
-(remaining = []), we verify all 24 flag/byte combinations by native_decide.
-For the inductive step, we show one scan iteration transforms the state
-to a new ScanState, and apply the IH. -/
+set_option maxHeartbeats 4000000000 in
+private theorem scan_iteration_cur2_fC0 (fA fB b : UInt8) (bs : List UInt8) (fuel : Nat) :
+    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 0 2 (b :: bs)) (fuel + 20) =
+    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 1 b bs) fuel := by
+  simp [bfRun, bfExecOne, BFState.current, BFState.write, mkScanBFState, scanBody, phase4]
+  congr 1; congr 1; funext i
+  by_cases h2 : i = 2 <;> by_cases h7 : i = 7 <;> simp [h2, h7]
+  all_goals (by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> simp [h5, h6])
+
+set_option maxHeartbeats 4000000000 in
+private theorem scan_iteration_cur2_fC1 (fA fB b : UInt8) (bs : List UInt8) (fuel : Nat) :
+    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 1 2 (b :: bs)) (fuel + 22) =
+    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 1 b bs) fuel := by
+  simp [bfRun, bfExecOne, BFState.current, BFState.write, mkScanBFState, scanBody, phase4]
+  congr 1; congr 1; funext i
+  by_cases h2 : i = 2 <;> by_cases h7 : i = 7 <;> simp [h2, h7]
+  all_goals (by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> simp [h5, h6])
+
+private theorem bfRun_map_output_fuel_ge' (prog : List BFInstruction) (s : BFState)
+    (f fuel : Nat) (result : List UInt8) (hf : f ≤ fuel)
+    (h : (bfRun prog s f).map BFState.outputBuf = some result) :
+    (bfRun prog s fuel).map BFState.outputBuf = some result := by
+  obtain ⟨st, hst, hout⟩ := Option.map_eq_some_iff.mp h
+  rw [show fuel = f + (fuel - f) from by omega]
+  simp [bfRun_fuel_mono prog s f (fuel - f) st hst, hout]
+
+set_option maxHeartbeats 1600000 in
+/-- The scan loop + phase 4 correctly computes the output from a ScanState. -/
 private theorem scanAndOutput_output
     (flagA flagB flagC currentByte : UInt8)
     (remaining : List UInt8)
-    (hcur : currentByte = 0 ∨ currentByte = 1 ∨ currentByte = 2)
+    (hcur : currentByte = 1 ∨ currentByte = 2)
     (hrem : ∀ v ∈ remaining, v = 1 ∨ v = 2)
     (hfA : flagA = 0 ∨ flagA = 1) (hfB : flagB = 0 ∨ flagB = 1)
     (hfC : flagC = 0 ∨ flagC = 1)
@@ -477,32 +505,46 @@ private theorem scanAndOutput_output
     some [if flagA != 0 && flagB != 0 &&
         (flagC != 0 || currentByte == 2 ||
          remaining.any (· == 2)) then 1 else 0] := by
-  -- Induction on remaining bytes
   induction remaining generalizing currentByte flagC fuel with
   | nil =>
-    -- Base case: no remaining scan bytes.
     simp only [List.any]
     have hmin : 60 ≤ fuel := by omega
-    -- Helper: if bfRun at fuel=f produces output, bfRun at fuel ≥ f produces same output
-    have liftOutput : ∀ (prog : List BFInstruction) (s : BFState) (f : Nat) (out : List UInt8),
-        f ≤ fuel →
-        (bfRun prog s f).map BFState.outputBuf = some out →
-        (bfRun prog s fuel).map BFState.outputBuf = some out := by
-      intro prog s f out hf hrun
-      obtain ⟨result, hresult, hout⟩ := Option.map_eq_some_iff.mp hrun
-      have hmono := bfRun_fuel_mono prog s f (fuel - f) result hresult
-      rw [show f + (fuel - f) = fuel from by omega] at hmono
-      simp [hmono, hout]
-    -- For each of the 24 concrete cases, verify at fuel=60 and lift.
-    rcases hcur with rfl | rfl | rfl <;> rcases hfA with rfl | rfl <;>
+    rcases hcur with rfl | rfl <;> rcases hfA with rfl | rfl <;>
       rcases hfB with rfl | rfl <;> rcases hfC with rfl | rfl <;>
-      exact liftOutput _ _ 60 _ hmin (by native_decide)
+      exact bfRun_map_output_fuel_ge' _ _ 60 fuel _ hmin (by native_decide)
   | cons b bs ih_rem =>
-    -- TODO: Inductive step requires showing one scan iteration transforms
-    -- the BF state to mkScanBFState with updated flagC and next byte.
-    -- This requires proving tape function equality (Int → UInt8) via funext,
-    -- which is deferred to a future session.
-    sorry
+    have hb : b = 1 ∨ b = 2 := hrem b (List.Mem.head _)
+    have hbs : ∀ v ∈ bs, v = 1 ∨ v = 2 := fun v hv => hrem v (List.Mem.tail _ hv)
+    have hfl : (bs.length + 2) * 25 + 35 ≤ fuel := by
+      have : (b :: bs).length = bs.length + 1 := List.length_cons; omega
+    obtain rfl | rfl := hcur
+    · -- currentByte = 1
+      rw [show fuel = (fuel - 4) + 4 from by omega, scan_iteration_cur1]
+      -- Goal: ... (flagC != 0 || 1 == 2 || (b :: bs).any ...) ...
+      -- IH:  ... (flagC != 0 || b == 2 || bs.any ...) ...
+      -- Use convert to match, then prove the boolean equality
+      have hIH := ih_rem flagC b hb hbs hfC (fuel - 4) (by omega)
+      simp only [show ((1 : UInt8) == 2) = false from by decide,
+        show ((b :: bs).any fun x => x == 2) = ((b == 2) || (bs.any fun x => x == 2)) from rfl,
+        Bool.false_or, Bool.or_assoc] at *
+      exact hIH
+    · -- currentByte = 2
+      obtain rfl | rfl := hfC
+      · -- flagC = 0
+        rw [show fuel = (fuel - 20) + 20 from by omega, scan_iteration_cur2_fC0,
+          show ((2 : UInt8) == 2) = true from by decide]
+        have hIH := ih_rem 1 b hb hbs (Or.inr rfl) (fuel - 20) (by omega)
+        simp only [show ((0 : UInt8) != 0) = false from by decide,
+          show ((1 : UInt8) != 0) = true from by decide,
+          Bool.false_or, Bool.true_or, Bool.or_true, Bool.and_true] at hIH ⊢
+        exact hIH
+      · -- flagC = 1
+        rw [show fuel = (fuel - 22) + 22 from by omega, scan_iteration_cur2_fC1,
+          show ((2 : UInt8) == 2) = true from by decide]
+        have hIH := ih_rem 1 b hb hbs (Or.inr rfl) (fuel - 22) (by omega)
+        simp only [show ((1 : UInt8) != 0) = true from by decide,
+          Bool.true_or, Bool.or_true, Bool.and_true] at hIH ⊢
+        exact hIH
 
 -- Computational verification: scan loop + phase 4 on concrete ScanStates.
 -- These examples verify the scan loop correctness for specific inputs.

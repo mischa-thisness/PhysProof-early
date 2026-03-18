@@ -1,0 +1,261 @@
+\section{Analysis.Distribution.OperatorValuedDistribution}
+\label{mod:analysis-distribution-operatorvalueddistribution}
+\lean{Analysis.Distribution.OperatorValuedDistribution}
+
+\subsection*{Operator-Valued Tempered Distributions}
+
+An operator-valued tempered distribution on a Hilbert space H is a
+linear map from the Schwartz space S($\mathbb{R}^n)$ to (unbounded) operators on H,
+subject to continuity and domain conditions.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.OperatorValuedDistribution} -- maps from S($\mathbb{R}^n)$ to unbounded operators
+  \item \lean{PhysProof.OperatorValuedDistribution.wightmanFunction} -- the n-point function
+  \item \lean{PhysProof.OperatorValuedDistribution.adjoint} -- adjoint OVD
+  \item \lean{PhysProof.OperatorValuedDistribution.IsHermitian} -- hermiticity condition
+\end{itemize}
+
+\subsubsection*{Connection to Yang-Mills}
+
+Operator-valued distributions are the mathematical type of quantum fields.
+The Yang-Mills millennium problem asks for the \emph{existence} of an OVD
+phi : S($\mathbb{R}^4) -->$ operators on H satisfying the Wightman axioms, whose
+classical limit is the Yang-Mills Lagrangian, and whose Hamiltonian
+(extracted from the OVD via the reconstruction theorem) has a mass gap.
+
+\subsubsection*{Physics context}
+
+In the Wightman axioms, quantum fields are operator-valued tempered
+distributions. For each test function f in S($\mathbb{R}^4)$, the field operator
+phi(f) is an unbounded operator on the Hilbert space of states.
+
+The key subtlety is the common dense invariant domain D contained in H:
+\begin{itemize}
+  \item All operators phi(f) are defined on D
+  \item Products phi(f\_1) phi(f\_2) ... phi(f\_n) are defined on D
+  \item D is dense in H
+  \item The vacuum vector Omega is in D
+\end{itemize}
+
+This domain requirement is essential for defining Wightman functions
+<Omega, phi(f\_1) ... phi(f\_n) Omega>.
+
+\noindent\textit{Progress: 1/2 resolved (50\%).}
+
+\begin{definition}[OperatorValuedDistribution]
+\label{decl:operatorvalueddistribution}
+\lean{OperatorValuedDistribution}
+
+An operator-valued tempered distribution on a Hilbert space H.
+
+This consists of: 1. A dense subspace D $\subset $ H (the common domain) 2. A linear map from S($\mathbb{R}^n)$ to operators on D 3. Continuity in the sense that for each x, y $\in $ D, the map f $\mapsto $ $\langle x$, $\varphi (f)y\rangle $ is a tempered distribution
+
+Physical fields additionally require: - D is invariant: $\varphi (f)(D) \subseteq  D$ for all f - The vacuum vector lies in D
+
+\[
+  (n : \mathbb{N})
+    (H : \mathsf{\mathsf{Type}}^*) [NormedAddCommGroup H] [InnerProductSpace \mathbb{C} H] [CompleteSpace H]
+\]
+
+\begin{leancode}
+structure OperatorValuedDistribution (n : ℕ)
+    (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[applyFields]
+\label{decl:applyfields}
+\lean{applyFields}
+
+Apply a sequence of field operators to a vector in the common domain, returning a vector in the common domain. Uses \lean{domain\_invariant} to ensure each intermediate result remains in D. applyFields $\varphi $ [$f_1$, $f_2$, ..., fₙ] $\psi  = \varphi (f_1)(\varphi (f_2)(...(\varphi (f_n)\psi )...))$ This is well-defined because D is invariant under all $\varphi (f)$.
+
+\[
+  (\varphi  : OperatorValuedDistribution n H)
+    (fs : List (SchwartzSpace n)) (\psi  : \varphi .commonDomain) : \varphi .commonDomain
+\]
+
+\begin{leancode}
+noncomputable def applyFields (φ : OperatorValuedDistribution n H)
+    (fs : List (SchwartzSpace n)) (ψ : φ.commonDomain) : φ.commonDomain :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[wightmanFunction]
+\label{decl:wightmanfunction}
+\lean{wightmanFunction}
+
+The n-point Wightman function: W\_n($f_1,...,f_n) = \langle \Omega $, $\varphi (f_1)...\varphi (f_n)\Omega \rangle $. Requires the vacuum vector to be in the common domain.
+
+\[
+  (\varphi  : OperatorValuedDistribution n H)
+    (\Omega  : \varphi .commonDomain) (fs : List (SchwartzSpace n)) : \mathbb{C}
+\]
+
+\begin{leancode}
+noncomputable def wightmanFunction (φ : OperatorValuedDistribution n H)
+    (Ω : φ.commonDomain) (fs : List (SchwartzSpace n)) : ℂ :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[adjointFieldMap\_exists]
+\label{decl:adjointfieldmap-exists}
+\lean{adjointFieldMap\_exists}
+
+Existence of the adjoint field vector: for each test function f and domain vector y, there exists a unique z $\in $ H satisfying $\langle x$, $z\rangle  = \langle \varphi (f)x$, $y\rangle $ for all x $\in $ D.
+
+This is the Riesz representation step: the functional x $\mapsto $ $\langle \varphi (f)x$, $y\rangle $ on the dense domain D extends to a bounded linear functional on H, and by Riesz there exists a unique representative vector z.
+
+\[
+  (\varphi  : OperatorValuedDistribution n H)
+    (f : SchwartzSpace n) (y : \varphi .commonDomain) :
+    \exists  (z : H), \forall  (x : \varphi .commonDomain),
+      @inner \mathbb{C} H _ (x : H) z = @inner \mathbb{C} H _ (\varphi .fieldMap f x) (y : H)
+\]
+
+\begin{leancode}
+theorem adjointFieldMap_exists (φ : OperatorValuedDistribution n H)
+    (f : SchwartzSpace n) (y : φ.commonDomain) :
+    ∃ (z : H), ∀ (x : φ.commonDomain),
+      @inner ℂ H _ (x : H) z = @inner ℂ H _ (φ.fieldMap f x) (y : H) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Hard}
+\sorrystatus{Riesz representation for adjoint field operator}
+\sorrystrategy{The functional x $\mapsto $ $\langle \varphi (f)x$, $y\rangle $ on D extends to a bounded functional on H (using weak continuity). By Riesz, this gives a unique vector in H.}
+\sorryreference{Reed \& Simon Vol. I, Thm II.4}
+\end{sorry}
+
+\begin{definition}[adjointFieldMap\_vec]
+\label{decl:adjointfieldmap-vec}
+\lean{adjointFieldMap\_vec}
+
+The characterizing property of the adjoint field vector: $\langle x$, adjointFieldMap\_vec $\varphi $ f $y\rangle  = \langle \varphi (f)x$, $y\rangle $ for all x $\in $ D.
+
+\[
+  (\varphi  : OperatorValuedDistribution n H)
+    (f : SchwartzSpace n) (y : \varphi .commonDomain) : H
+\]
+
+\begin{leancode}
+noncomputable def adjointFieldMap_vec (φ : OperatorValuedDistribution n H)
+    (f : SchwartzSpace n) (y : φ.commonDomain) : H :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[adjointFieldMap\_vec\_spec]
+\label{decl:adjointfieldmap-vec-spec}
+\lean{adjointFieldMap\_vec\_spec}
+
+The defining property of the adjoint field vector: for all x in the common domain D, the inner product $\langle x$, $\varphi *(f)y\rangle $ equals $\langle \varphi (f)x$, $y\rangle $.
+
+This is the specification extracted from the existential witness provided by \lean{adjointFieldMap\_exists}. It establishes that \lean{adjointFieldMap\_vec} is indeed the Riesz representative of the functional x $\mapsto $ $\langle \varphi (f)x$, $y\rangle $ restricted to the common domain.
+
+Reference: Reed \& Simon, \emph{Methods of Modern Mathematical Physics} Vol. I, Thm II.4.
+
+\[
+  (\varphi  : OperatorValuedDistribution n H)
+    (f : SchwartzSpace n) (y : \varphi .commonDomain) :
+    \forall  (x : \varphi .commonDomain),
+      @inner \mathbb{C} H _ (x : H) (\varphi .adjointFieldMap_vec f y) =
+      @inner \mathbb{C} H _ (\varphi .fieldMap f x) (y : H)
+\]
+
+\begin{leancode}
+theorem adjointFieldMap_vec_spec (φ : OperatorValuedDistribution n H)
+    (f : SchwartzSpace n) (y : φ.commonDomain) :
+    ∀ (x : φ.commonDomain),
+      @inner ℂ H _ (x : H) (φ.adjointFieldMap_vec f y) =
+      @inner ℂ H _ (φ.fieldMap f x) (y : H) :=
+\end{leancode}
+
+\end{theorem}
+
+\begin{definition}[adjointFieldMap]
+\label{decl:adjointfieldmap}
+\lean{adjointFieldMap}
+
+The adjoint field map: for each test function f and domain vector y, $\varphi $\emph{(f)y is the unique vector satisfying ⟨x, φ}(f)$y\rangle  = \langle \varphi (f)x$, $y\rangle $ for all x $\in $ D. This exists by Riesz representation when the functional x $\mapsto $ $\langle \varphi (f)x$, $y\rangle $ is bounded on the common domain.
+
+Since SchwartzSpace n is real-valued (S($\mathbb{R}^n) \to  \mathbb{R})$, complex conjugation of test functions is trivial, so the adjoint relation simplifies.
+
+\[
+  (\varphi  : OperatorValuedDistribution n H)
+    (f : SchwartzSpace n) : \varphi .commonDomain \to _{\ell}[\mathbb{C}] H where
+  toFun
+  map_add'
+\]
+
+\begin{leancode}
+noncomputable def adjointFieldMap (φ : OperatorValuedDistribution n H)
+    (f : SchwartzSpace n) : φ.commonDomain →ₗ[ℂ] H where
+  toFun := fun y => φ.adjointFieldMap_vec f y
+  map_add' := by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[adjoint]
+\label{decl:adjoint}
+\lean{adjoint}
+
+The adjoint of an OVD: $\varphi $\emph{(f) is defined by ⟨x, φ}(f)$y\rangle  = \langle \varphi (f)x$, $y\rangle $ for all x, y $\in $ D. For real-valued test functions (SchwartzSpace n $\to $ $\mathbb{R})$, complex conjugation f̄ = f is trivial.
+
+The adjoint OVD shares the same common domain D as the original OVD. Domain invariance and weak continuity of the adjoint follow from those of the original distribution.
+
+\[
+  (\varphi  : OperatorValuedDistribution n H) :
+    OperatorValuedDistribution n H where
+  commonDomain
+  domain_dense
+  fieldMap
+  map_add
+\]
+
+\begin{leancode}
+noncomputable def adjoint (φ : OperatorValuedDistribution n H) :
+    OperatorValuedDistribution n H where
+  commonDomain := φ.commonDomain
+  domain_dense := φ.domain_dense
+  fieldMap := φ.adjointFieldMap
+  map_add := by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[IsHermitian]
+\label{decl:ishermitian}
+\lean{IsHermitian}
+
+Hermiticity of an operator-valued distribution: $\varphi  = \varphi *$.
+
+A Hermitian OVD satisfies $\langle x$, $\varphi (f)y\rangle  = \langle \varphi (f)x$, $y\rangle $ for all test functions f and all domain vectors x, y. This is the field-theoretic analogue of self-adjointness for a single operator, applied uniformly over all test functions.
+
+In physics, Hermitian fields correspond to real (neutral) scalar fields. For charged fields, one instead has $\varphi *(f) = \varphi (f̄)$ where f̄ is the complex conjugate test function, but since our \lean{SchwartzSpace n} is real-valued, complex conjugation is trivial and Hermiticity reduces to this symmetric form.
+
+Reference: Streater \& Wightman, \emph{PCT, Spin and Statistics, and All That}, Ch. 3.
+
+\[
+  (\varphi  : OperatorValuedDistribution n H) : \mathsf{Prop}
+  \forall  (f : SchwartzSpace n) (x y : \varphi .commonDomain),
+    @inner \mathbb{C} H _ (x : H) (\varphi .fieldMap f y) =
+    @inner \mathbb{C} H _ (\varphi .fieldMap f x) (y : H)
+\]
+
+\begin{leancode}
+def IsHermitian (φ : OperatorValuedDistribution n H) : Prop :=
+  ∀ (f : SchwartzSpace n) (x y : φ.commonDomain),
+    @inner ℂ H _ (x : H) (φ.fieldMap f y) =
+    @inner ℂ H _ (φ.fieldMap f x) (y : H)
+\end{leancode}
+
+\end{definition}
+

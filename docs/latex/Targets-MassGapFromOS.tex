@@ -1,0 +1,318 @@
+\section{Targets.MassGapFromOS}
+\label{mod:targets-massgapfromos}
+\lean{Targets.MassGapFromOS}
+
+\subsection*{Yang-Mills Mass Gap: Euclidean (OS) Strategy}
+
+The [Osterwalder-Schrader](https://en.wikipedia.org/wiki/Osterwalder\%E2\%80\%93Schrader\_axioms)
+(Euclidean) strategy for the
+[Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/):
+
+1. \textbf{Construct} the Yang-Mills measure on Euclidean space R\textasciicircum{}4 as a
+probability measure on the space of gauge connections modulo gauge
+transformations.
+
+2. \textbf{Verify} the OS axioms, in particular
+\textbf{[reflection positivity](https://en.wikipedia.org/wiki/Reflection\_positivity)}.
+
+3. \textbf{Prove} the two-point [Schwinger function](https://en.wikipedia.org/wiki/Schwinger\_function)
+decays exponentially:
+S\_2(x, y) <= C e\textasciicircum{}\{-Delta|x\_0-y\_0|\}  for some Delta > 0.
+
+4. \textbf{Reconstruct} the Wightman theory using the
+[OS reconstruction theorem](https://ncatlab.org/nlab/show/Osterwalder-Schrader+theorem).
+
+5. \textbf{Conclude} the mass gap from the exponential decay rate.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.YMConfigSpace} -- gauge connections modulo gauge transformations
+  \item \lean{PhysProof.yangMillsEuclideanAction} -- S\_E[A] = (1/4g\textasciicircum{}2) integral Tr(F F) d\textasciicircum{}4x
+  \item \lean{PhysProof.YMEuclideanMeasure} -- the formal path integral measure
+  \item \lean{PhysProof.ymSchwingerFunction} -- Schwinger n-point functions
+  \item \lean{PhysProof.ymOSTheory} -- the OS theory satisfying all OS axioms
+\end{itemize}
+
+\subsubsection*{Key theorems}
+
+\begin{itemize}
+  \item \lean{PhysProof.ym\_exponential\_decay} -- exponential decay of S\_2 (\textbf{key unsolved step})
+  \item \lean{PhysProof.ym\_wightman\_from\_os} -- OS reconstruction gives Wightman QFT with mass gap
+\end{itemize}
+
+\subsubsection*{Connection to Yang-Mills}
+
+This is the second main attack strategy for the
+[Millennium Prize Problem](https://en.wikipedia.org/wiki/Millennium\_Prize\_Problems),
+complementing the lattice approach (\lean{MassGapFromLattice.lean}). The
+Euclidean strategy works in imaginary time, where the
+[path integral](https://en.wikipedia.org/wiki/Path\_integral\_formulation)
+becomes a well-defined probability measure (at least formally). The
+[constructive QFT](https://en.wikipedia.org/wiki/Constructive\_quantum\_field\_theory)
+programme of Glimm-Jaffe successfully used this strategy for lower-dimensional
+theories (phi\textasciicircum{}4 in 2D and 3D).
+
+The proof roadmap:
+yang\_mills\_existence\_and\_mass\_gap
+<- ym\_wightman\_from\_os
+<- OS reconstruction + ym\_exponential\_decay
+<- YMEuclideanMeasure (existence) + reflection positivity
+
+\noindent\textit{Progress: 0/6 resolved (0\%).}
+
+\begin{definition}[YMConfigSpace]
+\label{decl:ymconfigspace}
+\lean{YMConfigSpace}
+
+The space of (Euclidean) Yang-Mills gauge connections on R\textasciicircum{}4, modulo gauge transformations.
+
+\[
+  (G : \mathsf{\mathsf{Type}}^*)
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \mathsf{Type}
+\]
+
+\begin{leancode}
+noncomputable def YMConfigSpace (G : Type*)
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : Type :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[yangMillsEuclideanAction]
+\label{decl:yangmillseuclideanaction}
+\lean{yangMillsEuclideanAction}
+
+The Yang-Mills Euclidean action (in Euclidean signature (+,+,+,+)).
+
+S\_E[A] = (1/4g\textasciicircum{}2) integral\_\{R\textasciicircum{}4\} Tr(F\_\{mu nu\} F\_\{mu nu\}) d\textasciicircum{}4x.
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    {gAlg : \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup gAlg] [NormedSpace \mathbb{R} gAlg]
+    [LieRing gAlg] [LieAlgebra \mathbb{R} gAlg]
+    (killingForm : gAlg \to _{\ell}[\mathbb{R}] gAlg \to _{\ell}[\mathbb{R}] \mathbb{R})
+    (g : \mathbb{R}) (hg : 0 < g)
+    (A : GaugeField gAlg) : \mathbb{R}
+\]
+
+\begin{leancode}
+noncomputable def yangMillsEuclideanAction {G : Type*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg]
+    [LieRing gAlg] [LieAlgebra ℝ gAlg]
+    (killingForm : gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ)
+    (g : ℝ) (hg : 0 < g)
+    (A : GaugeField gAlg) : ℝ :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[(G]
+\label{decl:(g}
+\lean{(G}
+
+The formal Yang-Mills measure d mu\_YM = e\textasciicircum{}\{-S\_E[A]\} DA.
+
+This is a priori only a formal expression; making it rigorous requires UV and IR regularisation and renormalisation.
+
+\begin{leancode}
+noncomputable instance (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    MeasurableSpace (YMConfigSpace G) := sorry
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[YMEuclideanMeasure]
+\label{decl:ymeuclideanmeasure}
+\lean{YMEuclideanMeasure}
+
+\[
+  (G : \mathsf{\mathsf{Type}}^*)
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    MeasureTheory.Measure (YMConfigSpace G)
+\]
+
+\begin{leancode}
+noncomputable def YMEuclideanMeasure (G : Type*)
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    MeasureTheory.Measure (YMConfigSpace G) :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[ymSchwingerFunction]
+\label{decl:ymschwingerfunction}
+\lean{ymSchwingerFunction}
+
+The Yang-Mills Schwinger n-point functions.
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    (n : \mathbb{N}) : SchwingerFunction n
+\]
+
+\begin{leancode}
+noncomputable def ymSchwingerFunction {G : Type*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    (n : ℕ) : SchwingerFunction n :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[ym\_euclidean\_covariance]
+\label{decl:ym-euclidean-covariance}
+\lean{ym\_euclidean\_covariance}
+
+The Yang-Mills Schwinger functions satisfy Euclidean covariance (OS1).
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    True
+\]
+
+\begin{leancode}
+theorem ym_euclidean_covariance {G : Type*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    True := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[ym\_reflection\_positive]
+\label{decl:ym-reflection-positive}
+\lean{ym\_reflection\_positive}
+
+\textbf{The Yang-Mills measure is reflection-positive (OS2).}
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    True
+\]
+
+\begin{leancode}
+theorem ym_reflection_positive {G : Type*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    True := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[ym\_cluster\_decomposition]
+\label{decl:ym-cluster-decomposition}
+\lean{ym\_cluster\_decomposition}
+
+The Yang-Mills Schwinger functions satisfy the cluster property (OS4).
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    True
+\]
+
+\begin{leancode}
+theorem ym_cluster_decomposition {G : Type*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    True := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[ym\_exponential\_decay]
+\label{decl:ym-exponential-decay}
+\lean{ym\_exponential\_decay}
+
+The Yang-Mills two-point Schwinger function decays exponentially in Euclidean time.
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    \exists  (\Delta  C : \mathbb{R}), 0 < \Delta  \land  0 < C \land 
+    \forall  (x y : EuclideanSpace4),
+      |ymSchwingerFunction (G
+      C * Real.exp (-\Delta  * |x 0 - y 0|)
+\]
+
+\begin{leancode}
+theorem ym_exponential_decay {G : Type*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    ∃ (Δ C : ℝ), 0 < Δ ∧ 0 < C ∧
+    ∀ (x y : EuclideanSpace4),
+      |ymSchwingerFunction (G := G) 2 (sorry)| ≤
+      C * Real.exp (-Δ * |x 0 - y 0|) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Very hard (key unsolved step in the OS strategy)}
+\sorrystatus{Exponential decay of YM two-point Schwinger function}
+\sorrystrategy{Requires constructing the YM measure, verifying reflection positivity, and extracting the decay rate from the spectral gap.}
+\sorryreference{[Glimm \& Jaffe, Ch. 7 (for scalar models); YM is open](https://en.wikipedia.org/wiki/Constructive\_quantum\_field\_theory)}
+\end{sorry}
+
+\begin{definition}[ymOSTheory]
+\label{decl:ymostheory}
+\lean{ymOSTheory}
+
+The Yang-Mills OS theory satisfies all OS axioms.
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : OSTheory where
+  schwingerFn
+  schwinger_zero
+  euclidean_covariance
+  reflection_positivity
+  permutation_symmetry
+  cluster_decomposition
+\]
+
+\begin{leancode}
+noncomputable def ymOSTheory {G : Type*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : OSTheory where
+  schwingerFn   := ymSchwingerFunction (G := G)
+  schwinger_zero := sorry
+  euclidean_covariance := sorry
+  reflection_positivity := sorry
+  permutation_symmetry := sorry
+  cluster_decomposition := sorry
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[ym\_wightman\_from\_os]
+\label{decl:ym-wightman-from-os}
+\lean{ym\_wightman\_from\_os}
+
+Using OS reconstruction, the Yang-Mills theory gives a Wightman QFT with a mass gap.
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    \exists  (H_space : \mathsf{Type}) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \mathbb{C} H_space)
+      (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial \land  \exists  \Delta  : \mathbb{R}, 0 < \Delta  \land  qft.hasMassGap \Delta 
+\]
+
+\begin{leancode}
+theorem ym_wightman_from_os {G : Type*}
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    ∃ (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧ ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Millennium-adjacent}
+\sorrystatus{Full OS -> Wightman chain for Yang-Mills}
+\sorrystrategy{Apply OS reconstruction theorem to ymOSTheory. Each sorry in ymOSTheory corresponds to a major unsolved/unformalized step.}
+\sorryreference{[Osterwalder \& Schrader (1973, 1975)](https://en.wikipedia.org/wiki/Osterwalder\%E2\%80\%93Schrader\_axioms)}
+\end{sorry}
+

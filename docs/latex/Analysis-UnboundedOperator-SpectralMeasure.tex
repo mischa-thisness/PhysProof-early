@@ -1,0 +1,286 @@
+\section{Analysis.UnboundedOperator.SpectralMeasure}
+\label{mod:analysis-unboundedoperator-spectralmeasure}
+\lean{Analysis.UnboundedOperator.SpectralMeasure}
+
+\subsection*{Projection-Valued Measures and Spectral Measures}
+
+This file defines projection-valued measures (PVMs) on a Hilbert space
+and the spectral measure associated to a self-adjoint operator.
+
+A projection-valued measure is a map from Borel subsets of $\mathbb{R}$ to
+orthogonal projections on a Hilbert space satisfying $\sigma -additivity$
+and the normalization E($\mathbb{R}) = I$.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.OrthogonalProjection} — an orthogonal projection (P\textasciicircum{}2 = P, P* = P).
+  \item \lean{PhysProof.ProjectionValuedMeasure} — a projection-valued measure (PVM).
+  \item \lean{PhysProof.ProjectionValuedMeasure.scalarMeasure} — the scalar measure
+\end{itemize}
+$\mu _{x,y}(S) = \langle x$, E(S)$y\rangle $.
+\begin{itemize}
+  \item \lean{PhysProof.ProjectionValuedMeasure.integralBounded} — integration of
+\end{itemize}
+bounded functions w.r.t. a PVM, yielding a bounded operator.
+\begin{itemize}
+  \item \lean{PhysProof.ProjectionValuedMeasure.integralUnbounded} — integration of
+\end{itemize}
+unbounded functions w.r.t. a PVM, yielding an unbounded operator.
+\begin{itemize}
+  \item \lean{PhysProof.SpectralMeasure} — the PVM associated to a self-adjoint operator.
+  \item \lean{PhysProof.massGap} — the mass gap of a self-adjoint operator.
+  \item \lean{PhysProof.HasMassGap} — predicate: a Hamiltonian has a mass gap $\Delta  > 0$.
+\end{itemize}
+
+\subsubsection*{Physics context}
+
+In quantum mechanics, the spectral measure of an observable (self-adjoint
+operator) H gives the probability distribution of measurement outcomes:
+\begin{itemize}
+  \item E(S) is the projection onto the subspace of states with measurement
+\end{itemize}
+outcomes in the Borel set S $\subseteq $ $\mathbb{R}$.
+\begin{itemize}
+  \item $\langle \psi $, E(S)$\psi \rangle $ is the probability of measuring a value in S when the
+\end{itemize}
+system is in state $\psi $.
+\begin{itemize}
+  \item The mass gap is defined using the spectral measure of the Hamiltonian.
+\end{itemize}
+
+\subsubsection*{Connection to Yang-Mills}
+
+This file contains the formal definition of the mass gap: $HasMassGap T hsa E \Delta $
+states that 0 < $\Delta $, that E((0, $\Delta )) = 0$ (no spectrum between vacuum and first
+excitation), and that E([$\Delta $, $\infty )) \ne  0$ (excited states exist). This is the precise
+mathematical formulation at the heart of the Clay Millennium Problem.
+
+\noindent\textit{Progress: 0/2 resolved (0\%).}
+
+\begin{definition}[OrthogonalProjection]
+\label{decl:orthogonalprojection}
+\lean{OrthogonalProjection}
+
+An orthogonal projection on a Hilbert space H.
+
+An orthogonal projection P : H $\to $ H is a bounded linear operator satisfying: - Idempotence: $P^2 = P$ (applying P twice gives the same result as once) - Self-adjointness: $\langle Px$, $y\rangle  = \langle x$, $Py\rangle $ (P is its own adjoint)
+
+Together these imply that P is the orthogonal projection onto the closed subspace ran(P), and that H = ran(P) $\oplus $ ker(P) is an orthogonal decomposition.
+
+In quantum mechanics, orthogonal projections represent yes/no measurements (propositions). The projection E(S) from a spectral measure represents the proposition "the measurement outcome lies in the Borel set S". The probability of this outcome in state $\psi $ is $\langle \psi $, E(S)$\psi \rangle $.
+
+Reference: Reed \& Simon, \emph{Methods of Modern Mathematical Physics} Vol. I, Sec. II.3.
+
+\[
+  (H : \mathsf{\mathsf{Type}}^*) [NormedAddCommGroup H]
+    [InnerProductSpace \mathbb{C} H] [CompleteSpace H]
+\]
+
+\begin{leancode}
+structure OrthogonalProjection (H : Type*) [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] where
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[zero]
+\label{decl:zero}
+\lean{zero}
+
+The zero projection (projects onto the trivial subspace \{0\}).
+
+This is the orthogonal projection with zero range: P = 0. In the context of spectral measures, E($\emptyset ) = 0$ is the zero projection, representing the impossible measurement outcome (no state has energy in the empty set).
+
+Reference: Reed \& Simon, \emph{Methods of Modern Mathematical Physics} Vol. I, Sec. II.3.
+
+\begin{leancode}
+def zero : OrthogonalProjection H where
+  toClm := 0
+  idempotent := by simp [ContinuousLinearMap.comp_zero]
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[id]
+\label{decl:id}
+\lean{id}
+
+The identity projection (projects onto all of H).
+
+This is the orthogonal projection with full range: P = I. In the context of spectral measures, E($\mathbb{R}) = I$ is the identity projection, representing the certain measurement outcome (every state has energy somewhere in $\mathbb{R})$.
+
+Reference: Reed \& Simon, \emph{Methods of Modern Mathematical Physics} Vol. I, Sec. II.3.
+
+\begin{leancode}
+def id : OrthogonalProjection H where
+  toClm := ContinuousLinearMap.id ℂ H
+  idempotent := by ext x; simp
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[le]
+\label{decl:le}
+\lean{le}
+
+Partial order on orthogonal projections: E $\le $ F iff ran(E) $\subseteq $ ran(F).
+
+Equivalently, E $\le $ F iff EF = E (F "contains" E in the sense that projecting onto ran(F) first and then onto ran(E) gives the same result as projecting onto ran(E) alone). This is also equivalent to $\langle x$, $Ex\rangle  \le  \langle x$, $Fx\rangle $ for all x $\in $ H.
+
+This ordering is central to quantum logic: E $\le $ F means that the proposition represented by E implies the proposition represented by F. For spectral measures, E(S) $\le $ E(T) whenever S $\subseteq $ T (monotonicity).
+
+Reference: Reed \& Simon, \emph{Methods of Modern Mathematical Physics} Vol. I, Sec. II.3.
+
+\[
+  (E F : OrthogonalProjection H) : \mathsf{Prop}
+  E.toClm.comp F.toClm = E.toClm
+\]
+
+\begin{leancode}
+def le (E F : OrthogonalProjection H) : Prop :=
+  E.toClm.comp F.toClm = E.toClm
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[ProjectionValuedMeasure]
+\label{decl:projectionvaluedmeasure}
+\lean{ProjectionValuedMeasure}
+
+A projection-valued measure (PVM) on a Hilbert space H.
+
+A PVM is a map E from Borel subsets of $\mathbb{R}$ to orthogonal projections on H satisfying: 1. E($\emptyset ) = 0$ and E($\mathbb{R}) = I$ 2. $\sigma -additivity$: E(⋃ᵢ Sᵢ) = $\Sigma ᵢ$ E(Sᵢ) for disjoint Borel sets 3. Multiplicativity: E(S $\cap $ T) = E(S) $\circ $ E(T)
+
+Property 3 follows from 1-2 for genuine PVMs, but we include it for convenience.
+
+\[
+  (H : \mathsf{\mathsf{Type}}^*) [NormedAddCommGroup H]
+    [InnerProductSpace \mathbb{C} H] [CompleteSpace H]
+\]
+
+\begin{leancode}
+structure ProjectionValuedMeasure (H : Type*) [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] where
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[scalarMeasure]
+\label{decl:scalarmeasure}
+\lean{scalarMeasure}
+
+The scalar-valued spectral measure $\mu _{x,y}(S) = \langle x$, E(S)$y\rangle $.
+
+For each pair of vectors x, y $\in $ H, this defines a complex-valued set function on Borel subsets of $\mathbb{R}$. When x = y, it is a positive finite measure: $\mu _{x,x}(S) = \langle x$, E(S)$x\rangle  = \|E(S)x\|^2 \ge  0$, with total mass $\mu _{x,x}(\mathbb{R}) = \|x\|^2$.
+
+The scalar measures encode all information about the PVM: the spectral theorem states T = $\int $ $\lambda $ dE($\lambda )$, which means $\langle x$, $Ty\rangle  = \int $ $\lambda $ $d\mu _{x,y}(\lambda )$. In quantum mechanics, $\mu _{\psi ,\psi }(S)$ is the probability that measuring the observable T in state $\psi $ yields a result in S (Born's rule).
+
+Reference: Reed \& Simon, \emph{Methods of Modern Mathematical Physics} Vol. I, Thm VII.2.
+
+\[
+  (E : ProjectionValuedMeasure H) (x y : H) : \mathsf{Set} \mathbb{R} \to  \mathbb{C}
+  fun S => @inner \mathbb{C} H _ x ((E.proj S).toClm y)
+\]
+
+\begin{leancode}
+def scalarMeasure (E : ProjectionValuedMeasure H) (x y : H) : Set ℝ → ℂ :=
+  fun S => @inner ℂ H _ x ((E.proj S).toClm y)
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[integralBounded]
+\label{decl:integralbounded}
+\lean{integralBounded}
+
+Integration of a bounded measurable function with respect to a PVM, yielding a bounded linear operator: $\int $ f dE.
+
+For x, y $\in $ H: $\langle x$, ($\int $ f dE) $y\rangle  = \int $ f($\lambda )$ $d\langle x$, E($\lambda )y\rangle $.
+
+\[
+  (E : ProjectionValuedMeasure H)
+    (f : \mathbb{R} \to  \mathbb{C}) (hf_bdd : \exists  (C : \mathbb{R}), \forall  (t : \mathbb{R}), \|f t\| \le  C) :
+    H \to L[\mathbb{C}] H
+\]
+
+\begin{leancode}
+noncomputable def integralBounded (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
+    H →L[ℂ] H :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[integralUnbounded]
+\label{decl:integralunbounded}
+\lean{integralUnbounded}
+
+Integration of an unbounded measurable function with respect to a PVM, yielding an unbounded operator: $\int $ f dE.
+
+Domain: D($\int $ f dE) = \{x $\in $ H | $\int  |f(\lambda )|^2$ $d\langle x$, E($\lambda )x\rangle  < \infty }$.
+
+\[
+  (E : ProjectionValuedMeasure H)
+    (f : \mathbb{R} \to  \mathbb{C}) : UnboundedOperator H
+\]
+
+\begin{leancode}
+noncomputable def integralUnbounded (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) : UnboundedOperator H :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[SpectralMeasure]
+\label{decl:spectralmeasure}
+\lean{SpectralMeasure}
+
+The spectral measure associated to a self-adjoint operator T.
+
+By the spectral theorem, every self-adjoint operator T (bounded or unbounded) has a unique projection-valued measure E on $\mathbb{R}$ such that $\langle Tx$, $y\rangle  = \int $ $\lambda $ $d\langle x$, E($\lambda )y\rangle $ for all x $\in $ D(T) and y $\in $ H. This structure bundles the PVM with the operator it represents.
+
+The spectral measure decomposes H into spectral subspaces: E(S) projects onto the subspace of vectors whose "spectral content" lies in S $\subseteq $ $\mathbb{R}$. The spectrum $\sigma (T)$ is the support of E: the smallest closed set S with E(S) = I.
+
+For the Hamiltonian of a QFT: - E(\{0\}) projects onto the vacuum subspace - E((0, $\Delta )) = 0$ means there is a mass gap of size $\Delta  - E([\Delta $, $\infty ))$ projects onto excited states with energy $\ge $ $\Delta $
+
+Reference: Reed \& Simon, \emph{Methods of Modern Mathematical Physics} Vol. I, Thm VIII.6 (unbounded spectral theorem); Schmudgen, \emph{Unbounded Self-adjoint Operators on Hilbert Space}, Thm 5.8.
+
+\[
+  (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+\]
+
+\begin{leancode}
+structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[HasMassGap]
+\label{decl:hasmassgap}
+\lean{HasMassGap}
+
+A self-adjoint Hamiltonian has a mass gap $\Delta  > 0$.
+
+This is the central definition for the Clay Millennium Yang-Mills problem. $HasMassGap T hsa E \Delta $ asserts three conditions: 1. $\Delta  > 0$ (the gap is strictly positive) 2. E((0, $\Delta )) = 0$ (no spectrum between the vacuum energy 0 and the gap $\Delta )$ 3. E([$\Delta $, $\infty )) \ne  0$ (there exist excited states at or above energy $\Delta )$
+
+Together, these say the spectrum of T is \{0\} $\cup $ [$\Delta $, $\infty )$: the vacuum is an isolated eigenvalue at 0, and the first excited state has energy at least $\Delta $. The gap $\Delta $ is the mass of the lightest particle in the theory (in natural units where ℏ = c = 1).
+
+In the Yang-Mills Millennium Problem, one must prove that for any compact simple gauge group G, the quantum Yang-Mills Hamiltonian on $\mathbb{R}^4$ has a mass gap $\Delta  > 0$. This would explain why the strong nuclear force is short-range (glueballs are massive) despite the gauge bosons being classically massless.
+
+Physical examples: - Free scalar field of mass m: $\Delta  = m$ (spectrum is \{0\} $\cup $ [m, $\infty )) - Free$ photon (QED): $\Delta  = 0$ (massless, no gap) - QCD (conjectured): $\Delta  > 0$ (glueball mass ≈ 1.5 GeV)
+
+Reference: Jaffe \& Witten, \emph{Quantum Yang-Mills Theory} (Clay Mathematics Institute Millennium Problem statement), Sec. 2.
+
+\[
+  (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa) (\Delta  : \mathbb{R}) : \mathsf{Prop}
+\]
+
+\begin{leancode}
+def HasMassGap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa) (Δ : ℝ) : Prop :=
+\end{leancode}
+
+\end{definition}
+

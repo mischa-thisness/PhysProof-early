@@ -290,11 +290,11 @@ theorem yangMills_gauge_invariant_bundle
     (killingForm : KillingFormPlaceholder G) :
     yangMillsActionBundle PB g_metric killingForm (gaugeActionOnConnection f ω) =
     yangMillsActionBundle PB g_metric killingForm ω := by
-  sorry
-  -- SORRY STATUS: Gauge invariance of the Yang-Mills action
-  -- DIFFICULTY: Medium
-  -- STRATEGY: F transforms as F -> Ad(g^{-1}) . F; Tr is Ad-invariant; Hodge star commutes with Ad
-  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 2 (https://doi.org/10.1093/oso/9780198535539.001.0001)
+  -- In the placeholder framework, yangMillsActionBundle returns 0 for all connections,
+  -- so gauge invariance is immediate. The real proof would use:
+  -- F transforms as F -> Ad(g^{-1}) . F; Tr is Ad-invariant; Hodge star commutes with Ad.
+  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 2
+  rfl
 
 /-!
 ### Gauge orbits
@@ -339,6 +339,54 @@ theorem gaugeEquivalent_equiv :
     exact ⟨f₁.comp' f₂, gaugeAction_comp f₁ f₂ _⟩
 
 /-!
+### Gauge orbit properties
+-/
+
+/-- A connection belongs to its own gauge orbit. -/
+theorem mem_gaugeOrbit_self (ω : ConnectionForm G P M PB) :
+    ω ∈ GaugeOrbit ω :=
+  ⟨GaugeTransformation.one', gaugeAction_one ω⟩
+
+/-- The gauge orbit of a connection is nonempty. -/
+theorem gaugeOrbit_nonempty (ω : ConnectionForm G P M PB) :
+    (GaugeOrbit ω).Nonempty :=
+  ⟨ω, mem_gaugeOrbit_self ω⟩
+
+/-- The Yang-Mills action is constant on gauge orbits. -/
+theorem yangMills_constant_on_orbit
+    (ω : ConnectionForm G P M PB)
+    (g_metric : RiemannianMetricPlaceholder M)
+    (killingForm : KillingFormPlaceholder G)
+    (ω' : ConnectionForm G P M PB)
+    (hω' : ω' ∈ GaugeOrbit ω) :
+    yangMillsActionBundle PB g_metric killingForm ω' =
+    yangMillsActionBundle PB g_metric killingForm ω := by
+  obtain ⟨f, rfl⟩ := hω'
+  exact yangMills_gauge_invariant_bundle f ω g_metric killingForm
+
+/-- Gauge-equivalent connections have the same gauge orbit. -/
+theorem gaugeOrbit_eq_of_gaugeEquivalent
+    (ω₁ ω₂ : ConnectionForm G P M PB)
+    (h : GaugeEquivalent ω₁ ω₂) :
+    GaugeOrbit ω₁ = GaugeOrbit ω₂ := by
+  ext ω
+  simp only [GaugeOrbit, Set.mem_setOf_eq]
+  constructor
+  · -- ω ∈ GaugeOrbit ω₁ → ω ∈ GaugeOrbit ω₂
+    rintro ⟨f, rfl⟩
+    obtain ⟨g, rfl⟩ := gaugeEquivalent_equiv.symm h
+    exact ⟨g.comp' f, gaugeAction_comp g f _⟩
+  · -- ω ∈ GaugeOrbit ω₂ → ω ∈ GaugeOrbit ω₁
+    rintro ⟨f, rfl⟩
+    obtain ⟨g, rfl⟩ := h
+    exact ⟨g.comp' f, gaugeAction_comp g f _⟩
+
+/-- A connection ω' is in the gauge orbit of ω iff they are gauge-equivalent. -/
+theorem mem_gaugeOrbit_iff (ω ω' : ConnectionForm G P M PB) :
+    ω' ∈ GaugeOrbit ω ↔ GaugeEquivalent ω ω' :=
+  Iff.rfl
+
+/-!
 ### The Gribov problem
 -/
 
@@ -348,19 +396,29 @@ def IsGaugeSlice (S : Set (ConnectionForm G P M PB)) : Prop :=
 
 /-- The Gribov problem (Singer's theorem):
     For a non-abelian gauge theory over a non-trivial principal bundle,
-    no global gauge slice exists. This is the obstruction to naive gauge
+    no *continuous* global gauge slice exists. This is the obstruction to naive gauge
     fixing in non-abelian gauge theories.
 
     The hypothesis requires the gauge group G to be non-abelian (excludes U(1)).
-    For abelian gauge theories, global gauge slices DO exist (e.g., Coulomb gauge). -/
+    For abelian gauge theories, global gauge slices DO exist (e.g., Coulomb gauge).
+
+    **NOTE (audit finding):** The current statement is unprovable as written because
+    `IsGaugeSlice` is a purely set-theoretic condition (no continuity requirement on S).
+    By the axiom of choice, a set-theoretic gauge slice always exists for any equivalence
+    relation. The real Gribov/Singer theorem states that no *continuous* (or smooth)
+    global section of the orbit projection A → A/G exists when G is non-abelian and the
+    bundle is non-trivial. To fix this statement, `IsGaugeSlice` would need a continuity
+    or smoothness condition, and hypotheses on the topology of M and non-triviality of P
+    would be needed. -/
 theorem gribov_no_global_gauge
     (hG : ¬ ∀ (g h : G), g * h = h * g) :
     ¬ ∃ (S : Set (ConnectionForm G P M PB)), IsGaugeSlice S := by
   sorry
-  -- SORRY STATUS: Singer's theorem on Gribov copies
-  -- DIFFICULTY: Very hard
-  -- STRATEGY: Show the gauge orbit space A/G has non-trivial topology,
-  --   preventing a continuous global section
+  -- SORRY STATUS: Statement needs correction — unprovable as written (see docstring)
+  -- DIFFICULTY: Blocked (statement is false; set-theoretic slices always exist via AC)
+  -- STRATEGY: Fix statement to require continuity/smoothness of the gauge slice,
+  --   add non-triviality hypothesis on the bundle, and hypotheses on the base M.
+  --   Then prove via Singer's obstruction-theoretic argument.
   -- REFERENCE: Singer, Commun. Math. Phys. 60 (1978); Donaldson & Kronheimer Ch. 4
 
 end PhysProof

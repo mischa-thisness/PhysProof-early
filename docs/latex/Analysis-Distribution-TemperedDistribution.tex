@@ -1,0 +1,168 @@
+\section{Analysis.Distribution.TemperedDistribution}
+\label{mod:analysis-distribution-tempereddistribution}
+\lean{Analysis.Distribution.TemperedDistribution}
+
+\subsection*{Tempered Distributions}
+
+A tempered distribution is a continuous linear functional on the Schwartz
+space S($\mathbb{R}^n)$. The space of tempered distributions S'($\mathbb{R}^n)$ is the
+topological dual of S($\mathbb{R}^n)$.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.TemperedDistribution} -- S'($\mathbb{R}^n)$, continuous linear functionals on S($\mathbb{R}^n)$
+  \item \lean{PhysProof.TemperedDistributionC} -- S'($\mathbb{R}^n$, $\mathbb{C})$, complex-valued tempered distributions
+  \item \lean{PhysProof.TemperedDistribution.delta} -- the Dirac delta distribution
+  \item \lean{PhysProof.TemperedDistribution.ofFunction} -- regular distributions from
+\end{itemize}
+polynomially bounded functions
+\begin{itemize}
+  \item \lean{PhysProof.TemperedDistribution.deriv} -- distributional derivative
+  \item \lean{PhysProof.TemperedDistribution.fourierTransform} -- Fourier transform on S'
+\end{itemize}
+
+\subsubsection*{Connection to Yang-Mills}
+
+Temperedness is essential for the spectral condition (Wightman axiom W4):
+the Fourier transform of the Wightman functions must have support in the
+forward light cone. This support condition constrains the energy-momentum
+spectrum, and the mass gap is precisely the infimum of the support above
+the vacuum energy.
+
+\subsubsection*{Physics context}
+
+Quantum fields in the Wightman axioms are operator-valued tempered
+distributions: for each test function f in S($\mathbb{R}^4)$, the quantum field
+phi(f) is an (unbounded) operator on Hilbert space. The temperedness
+ensures that Fourier transforms exist, which is needed for the
+spectral condition (positive energy).
+
+\noindent\textit{Progress: 3/4 resolved (75\%).}
+
+\begin{definition}[TemperedDistribution]
+\label{decl:tempereddistribution}
+\lean{TemperedDistribution}
+
+A tempered distribution on $\mathbb{R}^n$ is a continuous linear functional on the Schwartz space S($\mathbb{R}^n)$.
+
+S'($\mathbb{R}^n) = {$ T : S($\mathbb{R}^n) \to  \mathbb{R} | T$ is continuous and linear \}
+
+\[
+  (n : \mathbb{N}) : \mathsf{Type}
+  SchwartzSpace n \to L[\mathbb{R}] \mathbb{R}
+\]
+
+\begin{leancode}
+abbrev TemperedDistribution (n : ℕ) : Type :=
+  SchwartzSpace n →L[ℝ] ℝ
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[TemperedDistributionC]
+\label{decl:tempereddistributionc}
+\lean{TemperedDistributionC}
+
+Complex-valued tempered distributions S'($\mathbb{R}^n$, $\mathbb{C})$.
+
+These are continuous $\mathbb{R}-linear$ maps from the real Schwartz space S($\mathbb{R}^n)$ to $\mathbb{C}$. They arise naturally in quantum field theory: for an operator-valued distribution $\varphi $ and domain vectors x, y, the map f $\mapsto $ $\langle x$, $\varphi (f)y\rangle $ is a complex-valued tempered distribution. The Wightman n-point functions W\_n($f_1$, ..., fₙ) = $\langle \Omega $, $\varphi (f_1)...\varphi (f_n)\Omega \rangle $ are built from these.
+
+Note: This is $\mathbb{R}-linear$ (not $\mathbb{C}-linear)$ because our Schwartz space is real-valued. For the fully complex theory with Fourier transform support, use Mathlib's \lean{TemperedDistribution E F} which maps 𝓢(E, $\mathbb{C}) \to Lₚₜ[\mathbb{C}]$ F.
+
+Reference: Reed \& Simon, \emph{Methods of Modern Mathematical Physics} Vol. I, Ch. V.
+
+\[
+  (n : \mathbb{N}) : \mathsf{Type}
+  SchwartzSpace n \to L[\mathbb{R}] \mathbb{C}
+\]
+
+\begin{leancode}
+abbrev TemperedDistributionC (n : ℕ) : Type :=
+  SchwartzSpace n →L[ℝ] ℂ
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[delta]
+\label{decl:delta}
+\lean{delta}
+
+The Dirac delta distribution at $x_0$: $\delta _{x_0}(f) = f(x_0)$.
+
+Point evaluation is continuous on Schwartz space because Schwartz seminorms control pointwise values: $\|f(x)\| \le  seminorm$ 0 0 f for all x.
+
+\[
+  (x_0 : EuclideanSpace \mathbb{R} (Fin n)) : TemperedDistribution n
+  (BoundedContinuousFunction.evalCLM \mathbb{R} x_0).comp
+    (SchwartzMap.toBoundedContinuousFunctionCLM \mathbb{R} _ _)
+\]
+
+\begin{leancode}
+def delta (x₀ : EuclideanSpace ℝ (Fin n)) : TemperedDistribution n :=
+  (BoundedContinuousFunction.evalCLM ℝ x₀).comp
+    (SchwartzMap.toBoundedContinuousFunctionCLM ℝ _ _)
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[ofFunction]
+\label{decl:offunction}
+\lean{ofFunction}
+
+Every continuous function of at most polynomial growth defines a tempered distribution T\_f($\varphi ) = \int $ f(x) $\varphi (x)$ dx.
+
+The integral converges because $\varphi  \in  S(\mathbb{R}^n)$ decreases faster than any polynomial while f grows at most polynomially. Continuity follows from seminorm estimates on S($\mathbb{R}^n)$.
+
+\[
+  (f : EuclideanSpace \mathbb{R} (Fin n) \to  \mathbb{R}) (hcont : \operatorname{Continuous} f)
+    (hgrowth : \exists  (C : \mathbb{R}) (N : \mathbb{N}), \forall  x, \|f x\| \le  C * (1 + \|x\|) ^ N) :
+    TemperedDistribution n
+\]
+
+\begin{leancode}
+def ofFunction (f : EuclideanSpace ℝ (Fin n) → ℝ) (hcont : Continuous f)
+    (hgrowth : ∃ (C : ℝ) (N : ℕ), ∀ x, ‖f x‖ ≤ C * (1 + ‖x‖) ^ N) :
+    TemperedDistribution n :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[deriv]
+\label{decl:deriv}
+\lean{deriv}
+
+The derivative of a tempered distribution: ($\partial T/\partial xᵢ)(\varphi ) = -T(\partial \varphi /\partial xᵢ)$.
+
+Differentiation in the i-th coordinate direction is a continuous linear map on Schwartz space (Mathlib's \lean{lineDerivOpCLM}), so the distributional derivative is defined by precomposition with its negation.
+
+\[
+  (T : TemperedDistribution n) (i : Fin n) : TemperedDistribution n
+  T.comp (-(LineDeriv.lineDerivOpCLM \mathbb{R} (SchwartzSpace n)
+    (EuclideanSpace.single i (1 : \mathbb{R}))))
+\]
+
+\begin{leancode}
+def deriv (T : TemperedDistribution n) (i : Fin n) : TemperedDistribution n :=
+  T.comp (-(LineDeriv.lineDerivOpCLM ℝ (SchwartzSpace n)
+    (EuclideanSpace.single i (1 : ℝ))))
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[fourierTransform]
+\label{decl:fouriertransform}
+\lean{fourierTransform}
+
+The Fourier transform of a tempered distribution. Defined by duality: (FT)($\varphi ) = T(F\varphi )$.
+
+\[
+  (T : TemperedDistribution n) : TemperedDistribution n
+\]
+
+\begin{leancode}
+def fourierTransform (T : TemperedDistribution n) : TemperedDistribution n := by
+\end{leancode}
+
+\end{definition}
+

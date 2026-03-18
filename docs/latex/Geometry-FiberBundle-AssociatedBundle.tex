@@ -1,0 +1,353 @@
+\section{Geometry.FiberBundle.AssociatedBundle}
+\label{mod:geometry-fiberbundle-associatedbundle}
+\lean{Geometry.FiberBundle.AssociatedBundle}
+
+\subsection*{Associated Vector Bundles}
+
+Given a principal G-bundle P -> M and a representation rho : G -> GL(V) of G on
+a vector space V, the associated bundle P x\_G V is a vector bundle over M with
+fiber V. This is the construction that turns gauge fields into matter fields.
+
+\subsubsection*{Connection to Yang-Mills}
+
+Matter fields in Yang-Mills theory are sections of associated bundles. The choice
+of representation rho : G -> GL(V) determines the particle type:
+\begin{itemize}
+  \item Quarks in QCD are sections of P x\_\{SU(3)\} C\textasciicircum{}3 (fundamental representation)
+  \item Gluons are sections of P x\_\{SU(3)\} su(3) (adjoint representation, via Ad)
+  \item The electron in QED is a section of P x\_\{U(1)\} C (charge-1 representation)
+\end{itemize}
+The covariant derivative nabla\_A = d + A acts on sections of the associated bundle,
+coupling the matter field to the gauge field. The full Yang-Mills-matter action
+includes the term int |nabla\_A phi|\textasciicircum{}2 for matter field phi.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{AssociatedBundle} -- the associated bundle P x\_G F with the quotient construction
+  \item \lean{AssocSection} -- sections of P x\_G F
+  \item \lean{EquivariantMap} -- G-equivariant maps P -> F
+\end{itemize}
+
+\subsubsection*{Physics background}
+
+The matter fields in gauge theory are sections of associated bundles:
+\begin{itemize}
+  \item G = U(1), V = C: the electron field in QED (complex line bundle)
+  \item G = SU(2), V = C\textasciicircum{}2: weak isospin doublet
+  \item G = SU(3), V = C\textasciicircum{}3: color triplet (quark fields in QCD)
+  \item G = G, V = g (adjoint): the gauge field itself
+\end{itemize}
+
+\noindent\textit{Progress: 6/7 resolved (85\%).}
+
+\begin{definition}[AssocTotalSpace]
+\label{decl:assoctotalspace}
+\lean{AssocTotalSpace}
+
+The total space of the associated bundle P $\times _G$ F.
+
+Mathematically this is the quotient (P $\times $ F) / \textasciitilde{} where (p, v) \textasciitilde{} (g • p, $\rho (g⁻^1)(v))$ for all g $\in $ G.
+
+We use the product P $\times $ F as the carrier type. The actual quotient identification (p, v) \textasciitilde{} (g • p, $\rho (g⁻^1)(v))$ is enforced structurally via \lean{EquivariantMap} and \lean{AssocSection}.
+
+\[
+  \mathsf{\mathsf{Type}}^*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : \mathsf{\mathsf{Type}}^*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (_PB : PrincipalBundle G P M)
+    (F : \mathsf{\mathsf{Type}}^*) (_rho : G \to  F \to  F) : \mathsf{Type} _
+\]
+
+\begin{leancode}
+def AssocTotalSpace
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (_PB : PrincipalBundle G P M)
+    (F : Type*) (_rho : G → F → F) : Type _ :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[assocProjection]
+\label{decl:assocprojection}
+\lean{assocProjection}
+
+The canonical projection of the associated bundle. Maps [p, v] $\mapsto $ $\pi (p)$, which is well-defined since the G-action preserves fibers.
+
+\[
+  \mathsf{\mathsf{Type}}^*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : \mathsf{\mathsf{Type}}^*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : \mathsf{\mathsf{Type}}^*) (rho : G \to  F \to  F) :
+    AssocTotalSpace PB F rho \to  M
+\]
+
+\begin{leancode}
+def assocProjection
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : Type*) (rho : G → F → F) :
+    AssocTotalSpace PB F rho → M :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[AssocSection]
+\label{decl:assocsection}
+\lean{AssocSection}
+
+A section of the associated bundle P $\times _G$ V $\to $ M.
+
+A section s : M $\to $ P $\times _G$ V assigns to each point x $\in $ M an element of the fiber V\_x over x. In the true quotient model, this is an equivalence class [(p, v)] with $\pi (p) = x$.
+
+In gauge theory, matter fields are sections of associated bundles: - A quark field is a section of P $\times _{SU(3)}$ $\mathbb{C}^3$ (fundamental representation) - A gluon field is a section of P $\times _{SU(3)}$ 𝔰𝔲(3) (adjoint representation) - The electron field is a section of P $\times _{U(1)}$ $\mathbb{C}$ (charge-1 representation)
+
+The covariant derivative $\nabla _A$ acts on sections: $\nabla _A$ s = ds + $\rho (A)s$, coupling the matter field to the gauge field.
+
+Reference: Kobayashi \& Nomizu, Foundations of Differential Geometry, Vol. I, Section I.5; Bleecker, Gauge Theory and Variational Principles, Ch. 3.
+
+\[
+  \mathsf{\mathsf{Type}}^*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : \mathsf{\mathsf{Type}}^*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : \mathsf{\mathsf{Type}}^*) (rho : G \to  F \to  F) where
+  toFun : M \to  AssocTotalSpace PB F rho
+  is_section : \forall  x : M, assocProjection PB F rho (toFun x) = x
+\]
+
+\begin{leancode}
+structure AssocSection
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : Type*) (rho : G → F → F) where
+  toFun : M → AssocTotalSpace PB F rho
+  is_section : ∀ x : M, assocProjection PB F rho (toFun x) = x
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[EquivariantMap]
+\label{decl:equivariantmap}
+\lean{EquivariantMap}
+
+A G-equivariant map f : P $\to $ V from the total space of a principal bundle to a representation space V.
+
+A map f : P $\to $ V is G-equivariant with respect to the representation $\rho $ if f(g · p) = $\rho (g)(f(p))$ for all g $\in $ G, p $\in $ P. Equivariant maps correspond bijectively to sections of the associated bundle P $\times _G$ V (see \lean{functions\_equiv\_equivariant\_maps} and \lean{sections\_equiv\_equivariant\_maps}).
+
+This correspondence is the mathematical basis for describing matter fields both as sections of associated bundles (the geometric viewpoint) and as equivariant functions on the principal bundle (the gauge-theoretic viewpoint).
+
+Reference: Kobayashi \& Nomizu, Foundations of Differential Geometry, Vol. I, Section I.5.
+
+\[
+  \mathsf{\mathsf{Type}}^*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : \mathsf{\mathsf{Type}}^*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : \mathsf{\mathsf{Type}}^*) (rho : G \to  F \to  F) where
+  toFun : P \to  F
+  equivariant : \forall  (p : P) (g : G),
+    toFun (g • p) = rho g (toFun p)
+\]
+
+\begin{leancode}
+structure EquivariantMap
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : Type*) (rho : G → F → F) where
+  toFun : P → F
+  equivariant : ∀ (p : P) (g : G),
+    toFun (g • p) = rho g (toFun p)
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[functions\_equiv\_equivariant\_maps]
+\label{decl:functions-equiv-equivariant-maps}
+\lean{functions\_equiv\_equivariant\_maps}
+
+Functions M $\to $ F biject with G-equivariant maps P $\to $ F.
+
+This is the core mathematical content of the section-equivariant map correspondence: given a global section $\sigma $ of the principal bundle (which exists by surjectivity of $\pi $ and the axiom of choice), functions M $\to $ F correspond bijectively to G-equivariant maps P $\to $ F via: - Forward: v : M $\to $ F $\mapsto $ f(p) = $\rho (g)(v(\pi (p)))$ where g is the unique element with g • $\sigma (\pi (p)) = p - Backward$: f : P $\to $ F $\mapsto $ v(x) = f($\sigma (x))$
+
+In gauge theory, this says: matter fields (functions on spacetime) are equivalent to equivariant functions on the bundle, once a gauge (section $\sigma )$ is fixed.
+
+\[
+  \mathsf{\mathsf{Type}}^*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : \mathsf{\mathsf{Type}}^*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : \mathsf{\mathsf{Type}}^*) (rho : G \to  F \to  F)
+    (hrho_one : \forall  v, rho 1 v = v)
+    (hrho_mul : \forall  g_1 g_2 v, rho (g_1 * g_2) v = rho g_1 (rho g_2 v)) :
+    Nonempty ((M \to  F) \simeq  (EquivariantMap PB F rho))
+\]
+
+\begin{leancode}
+theorem functions_equiv_equivariant_maps
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : Type*) (rho : G → F → F)
+    (hrho_one : ∀ v, rho 1 v = v)
+    (hrho_mul : ∀ g₁ g₂ v, rho (g₁ * g₂) v = rho g₁ (rho g₂ v)) :
+    Nonempty ((M → F) ≃ (EquivariantMap PB F rho)) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[sections\_equiv\_equivariant\_maps]
+\label{decl:sections-equiv-equivariant-maps}
+\lean{sections\_equiv\_equivariant\_maps}
+
+Sections of P $\times _G$ V biject with equivariant maps P $\to $ V.
+
+This is a fundamental theorem of gauge theory: matter fields (sections of the associated bundle) correspond to G-equivariant functions on P.
+
+\textbf{Note on placeholder model:} The current $AssocTotalSpace = P \times  F$ is a placeholder for the quotient (P $\times $ F)/\textasciitilde{} where (p,v) \textasciitilde{} (g•p, $\rho (g⁻^1)(v))$. The \lean{AssocSection} type carries a choice of P-component, making it strictly richer than \lean{EquivariantMap}. In the true quotient model (where equivalent representatives are identified), the equivalence holds canonically; see \lean{functions\_equiv\_equivariant\_maps} for the correct mathematical content that IS provable with the current types.
+
+\[
+  \mathsf{\mathsf{Type}}^*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : \mathsf{\mathsf{Type}}^*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : \mathsf{\mathsf{Type}}^*) (rho : G \to  F \to  F) :
+    Nonempty ((AssocSection PB F rho) \simeq  (EquivariantMap PB F rho))
+\]
+
+\begin{leancode}
+theorem sections_equiv_equivariant_maps
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : Type*) (rho : G → F → F) :
+    Nonempty ((AssocSection PB F rho) ≃ (EquivariantMap PB F rho)) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Medium (with quotient), not provable (with current product model)}
+\sorrystatus{Requires quotient construction for AssocTotalSpace}
+\sorrystrategy{With the current placeholder model (AssocTotalSpace = P $\times $ F), AssocSection carries a redundant P-component choice, making the types non-isomorphic. The fix is to upgrade AssocTotalSpace to a Lean4 Quotient type. The core mathematical content is captured by \lean{functions\_equiv\_equivariant\_maps} which IS fully proved: (M $\to $ F) ≃ EquivariantMap PB F rho.}
+\sorryreference{Kobayashi \& Nomizu, Vol. I, Section I.5 (https://doi.org/10.1002/9781118165584)}
+\end{sorry}
+
+\begin{definition}[adjointAction]
+\label{decl:adjointaction}
+\lean{adjointAction}
+
+The adjoint action Ad : G $\to $ Aut(𝔤) as a placeholder function.
+
+Mathematically, the adjoint action is Ad(g)(X) = d/dt|\_\{t=0\} (g · exp(tX) · g⁻$^1)$, the derivative of conjugation at the identity. Since \lean{LieAlgebraOf G} is currently a placeholder structure (awaiting smooth manifold infrastructure for the tangent space at the identity), we define Ad as the identity action. This is consistent with the abelian case and will be replaced once Lie group smooth structure is available.
+
+TODO: Replace with the genuine adjoint action once \lean{LieAlgebraOf G} is upgraded to \lean{TangentSpace I (1 : G)} and smooth structure is available.
+
+\[
+  (G : \mathsf{\mathsf{Type}}^*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
+    G \to  LieAlgebraOf G \to  LieAlgebraOf G
+\]
+
+\begin{leancode}
+noncomputable def adjointAction
+    (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
+    G → LieAlgebraOf G → LieAlgebraOf G :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[AdjointBundle]
+\label{decl:adjointbundle}
+\lean{AdjointBundle}
+
+The adjoint bundle Ad(P) = P $\times _G$ 𝔤, the associated bundle for the adjoint representation of G on its Lie algebra 𝔤.
+
+The adjoint bundle is a vector bundle over M whose fiber at x $\in $ M is the Lie algebra 𝔤, twisted by the adjoint action of the structure group G. It plays several central roles in gauge theory:
+
+- \textbf{Infinitesimal gauge transformations} are sections of Ad(P). The Lie algebra of the gauge group 𝒢 = Aut(P) is Γ(Ad(P)). - \textbf{The gauge potential} A is a 1-form on M with values in Ad(P), i.e., A $\in $ $\Omega ^1(M$; Ad(P)). - \textbf{The curvature} F\_A is a 2-form valued in Ad(P): F $\in $ $\Omega ^2(M$; Ad(P)). - The Yang-Mills equations and Bianchi identity are equations for Ad(P)-valued differential forms.
+
+Reference: Kobayashi \& Nomizu, Foundations of Differential Geometry, Vol. I, Section I.5; Nakahara, Geometry, Topology and Physics, Ch. 10.
+
+\[
+  \mathsf{\mathsf{Type}}^*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : \mathsf{\mathsf{Type}}^*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M) : \mathsf{Type} _
+\]
+
+\begin{leancode}
+def AdjointBundle
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M) : Type _ :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[CovariantDerivativeAssoc]
+\label{decl:covariantderivativeassoc}
+\lean{CovariantDerivativeAssoc}
+
+The type of a covariant derivative on sections of an associated vector bundle P $\times _G$ F, induced by a connection $\omega $ on the principal bundle P.
+
+The covariant derivative $\nabla _\omega  : \Gamma (E) \to  \Gamma (T$\emph{M ⊗ E) maps a section s of the associated bundle to a 1-form-valued section. In local coordinates with gauge potential A = σ}$\omega $:
+
+($\nabla _A$ s)$_\mu  = \partial _\mu $ s + $\rho _*(A_\mu )$ · s
+
+where $\rho _* : \mathfrak{g} \to  End(F)$ is the derived representation.
+
+The covariant derivative satisfies the Leibniz rule $\nabla (fs) = df \otimes  s + f\nabla s$ and its curvature is $\nabla ^2 = F_A$ (the field strength acting via $\rho _*)$.
+
+In physics, $\nabla _A$ is the "gauge-covariant derivative" that appears in the matter field kinetic term |$\nabla _A$ $\varphi |^2$ of the Yang-Mills-Higgs action, and in the Dirac equation ($i\gamma ^\mu $ $\nabla _\mu $ − m)$\psi  = 0$ for fermions coupled to gauge fields.
+
+In the placeholder framework, sections are represented as functions M $\to $ F and the covariant derivative takes a function, a base point, and a tangent vector, returning an element of F.
+
+Reference: Kobayashi \& Nomizu, Foundations of Differential Geometry, Vol. I, Ch. III; Bleecker, Gauge Theory and Variational Principles, Ch. 6.
+
+\[
+  \mathsf{\mathsf{Type}}^*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : \mathsf{\mathsf{Type}}^*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : \mathsf{\mathsf{Type}}^*) [AddCommGroup F] [Module \mathbb{R} F]
+    (_rho : G \to  F \to  F)
+    (_omega : ConnectionForm G P M PB) :
+    \mathsf{Type} _
+\]
+
+\begin{leancode}
+def CovariantDerivativeAssoc
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (F : Type*) [AddCommGroup F] [Module ℝ F]
+    (_rho : G → F → F)
+    (_omega : ConnectionForm G P M PB) :
+    Type _ :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[FrameBundle]
+\label{decl:framebundle}
+\lean{FrameBundle}
+
+The frame bundle of a rank-n vector bundle E over M.
+
+The frame bundle F(E) is a principal GL(n, $\mathbb{R})-bundle$ over M whose fiber over x $\in $ M is the set of all ordered bases (frames) for the fiber E\_x. Each frame can be represented as an invertible n $\times $ n matrix (the matrix whose columns are the basis vectors expressed in some reference frame).
+
+The frame bundle is the prototypical example of a principal bundle: - The structure group GL(n, $\mathbb{R})$ acts freely and transitively on frames by change of basis: (g · e)\_i = $\Sigma _j$ g\_\{ji\} e\_j - A connection on F(E) is precisely a linear connection (covariant derivative) on the vector bundle E - Reducing the structure group from GL(n, $\mathbb{R})$ to O(n) corresponds to choosing a Riemannian metric on E
+
+In the current placeholder implementation, frames are represented as n $\times $ n real matrices (not necessarily invertible). A proper implementation would restrict to GL(n, $\mathbb{R})$ and equip the total space with a smooth structure.
+
+Reference: Kobayashi \& Nomizu, Foundations of Differential Geometry, Vol. I, Ch. I; Nakahara, Geometry, Topology and Physics, Section 9.3.
+
+\[
+  (_E : \mathsf{\mathsf{Type}}^*) [TopologicalSpace _E]
+    (n : \mathbb{N}) (M : \mathsf{\mathsf{Type}}^*) [TopologicalSpace M] : \mathsf{Type} _
+\]
+
+\begin{leancode}
+def FrameBundle (_E : Type*) [TopologicalSpace _E]
+    (n : ℕ) (M : Type*) [TopologicalSpace M] : Type _ :=
+\end{leancode}
+
+\end{definition}
+

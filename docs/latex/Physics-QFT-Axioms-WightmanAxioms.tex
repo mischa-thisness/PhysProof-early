@@ -1,0 +1,284 @@
+\section{Physics.QFT.Axioms.WightmanAxioms}
+\label{mod:physics-qft-axioms-wightmanaxioms}
+\lean{Physics.QFT.Axioms.WightmanAxioms}
+
+\subsection*{Wightman Axioms}
+
+\subsubsection*{Research by Gemini}
+
+\textbf{What it is:} The first major attempt to put continuum QFT on a mathematically rigorous footing in Minkowski spacetime. The fields are defined strictly as \textbf{Operator-Valued Distributions} (OVDs) acting on a Hilbert space, rather than simple functions. It dictates rules like relativistic covariance, microcausality (fields commute at spacelike separations), and the spectrum condition (energy \$\textbackslash\{\}ge 0\$).
+
+\textbf{Role in PhysProof:} Standard physics textbooks play fast and loose with infinities. Wightman axioms are required to formalize what a Yang-Mills field \emph{is} in Lean without causing logical contradictions.
+
+The Wightman axioms are the rigorous mathematical foundation for relativistic
+quantum field theory. Formulated by Arthur Wightman in the 1950s, they specify
+exactly what it means to have a mathematically well-defined QFT on Minkowski
+spacetime. The Clay Millennium Prize problem on Yang-Mills existence and mass
+gap asks for a non-trivial Wightman theory with gauge group SU(3) and a
+spectral gap above the vacuum.
+
+Historically, physicists worked with perturbative expansions (Feynman diagrams)
+that, while spectacularly successful for QED, lack rigorous mathematical
+foundations. The Wightman axioms provide the target: any rigorous construction
+of a QFT must produce a structure satisfying these axioms.
+
+\subsubsection*{The 7 Wightman axioms}
+
+\textbf{W0 -- Hilbert space:} There is a separable complex Hilbert space H.
+\textbf{W1 -- Vacuum:} There is a unique unit vector Omega in H invariant under Poincare.
+\textbf{W2 -- Poincare covariance:} Strongly-continuous unitary representation on H.
+\textbf{W3 -- Spectral condition:} Energy-momentum spectrum in the forward light cone.
+\textbf{W4 -- Field operators:} Operator-valued tempered distributions phi(f).
+\textbf{W5 -- Regularity:} Fields defined on a common dense invariant domain D in H.
+\textbf{W6 -- Covariance:} Fields transform under Poincare by spin representation.
+\textbf{W7 -- Locality (microcausality):} Spacelike-separated fields commute (bosons) or anticommute (fermions).
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{WightmanTheory}          : a structure packaging all 7 axioms + vacuum uniqueness
+  \item \lean{hasMassGap}              : the Hamiltonian has a gap Delta > 0 above the vacuum
+  \item \lean{isNontrivial}            : the theory is not just the Fock vacuum
+  \item \lean{hasClassicalLimit}       : the theory arises from a classical action
+  \item \lean{smearedWightmanFunction} : the smeared n-point function (fully defined)
+  \item \lean{wightmanFunction}        : the pointwise distributional kernel (sorry, needs nuclear thm)
+  \item \lean{applyFieldOps}           : iterate field operators on a domain vector
+\end{itemize}
+
+\subsubsection*{Sorry status}
+
+The \lean{WightmanTheory} structure itself is sorry-free (it is a structure, not a proof).
+The \lean{wightmanFunction} distributional kernel requires the Schwartz nuclear theorem.
+All downstream constructions (\lean{hasMassGap}, \lean{isNontrivial}, \lean{hasClassicalLimit},
+\lean{smearedWightmanFunction}, \lean{applyFieldOps}) are fully defined with no sorrys.
+
+\noindent\textit{Progress: 2/3 resolved (66\%).}
+
+\begin{definition}[SchwartzSpace4]
+\label{decl:schwartzspace4}
+\lean{SchwartzSpace4}
+
+The Schwartz space S(R\textasciicircum{}4) of rapidly-decreasing smooth functions. SchwartzMap takes (domain, codomain) both with NormedAddCommGroup + NormedSpace R.
+
+\begin{leancode}
+noncomputable abbrev SchwartzSpace4 : Type :=
+  SchwartzMap (EuclideanSpace ℝ (Fin 4)) ℝ
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[WightmanTheory]
+\label{decl:wightmantheory}
+\lean{WightmanTheory}
+
+A Wightman quantum field theory with a fixed Hilbert space H.
+
+\lean{FieldIndex} is the type indexing field components (e.g., \lean{Unit} for a single real scalar field, \lean{Fin n} for n-component fields, or a custom type encoding spin and internal indices).
+
+The Wightman axioms (Streater \& Wightman, 1964) are the standard set of axioms for a relativistic quantum field theory in Minkowski spacetime. They specify: - A separable Hilbert space of states (W0) - A unique Poincare-invariant vacuum state (W1) - A strongly continuous unitary representation of the Poincare group (W2) - The spectral condition: energy-momentum in the forward light cone (W3) - Fields as operator-valued tempered distributions (W4) - A common dense invariant domain for all field operators (W5) - Covariance of fields under Poincare transformations (W6) - Locality / microcausality (W7)
+
+\textbf{Conventions:} - Inner product is linear in the second argument (Mathlib convention). - Metric signature is (-,+,+,+) (see \lean{Convention.lean}). - The Poincare group is represented via its universal cover PoincareCover = $\mathbb{R}^4$ ⋊ SL(2,$\mathbb{C})$ to accommodate half-integer spin.
+
+\textbf{References:} - Streater \& Wightman, \emph{PCT, Spin and Statistics, and All That}, Ch. 3 - Reed \& Simon, \emph{Methods of Modern Mathematical Physics}, Vol. II - Haag, \emph{Local Quantum Physics}, Ch. III
+
+\[
+  (FieldIndex : \mathsf{\mathsf{Type}}^*)
+    (H : \mathsf{\mathsf{Type}}^*) [NormedAddCommGroup H] [InnerProductSpace \mathbb{C} H] [CompleteSpace H]
+\]
+
+\begin{leancode}
+structure WightmanTheory (FieldIndex : Type*)
+    (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[hasMassGap]
+\label{decl:hasmassgap}
+\lean{WightmanTheory.hasMassGap}
+
+A Wightman theory has a mass gap $\Delta  > 0$ if the spectrum of the Hamiltonian $P_0$ has the form $\sigma (P_0) = {0} \cup  [\Delta $, $\infty )$ with $\Delta  > 0$.
+
+This uses the spectral measure (not eigenvalue exclusion), so it correctly accounts for continuous spectrum. The definition delegates to \lean{HasMassGap} from \lean{SpectralMeasure.lean}, which requires: 1. $\Delta  > 0$ 2. The spectral measure vanishes on (0, $\Delta )$ — no states with mass in this range 3. The spectral measure is nonzero on [$\Delta $, $\infty )$ — excited states exist
+
+\textbf{Physical meaning:} The mass gap $\Delta $ is the energy of the lightest particle in the theory. For QCD (SU(3) Yang-Mills), this is the mass of the lightest glueball, predicted to be \textasciitilde{}1.5 GeV by lattice simulations.
+
+\textbf{Reference:} Jaffe \& Witten, Clay Millennium Problem Statement
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    {H : \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup H] [InnerProductSpace \mathbb{C} H] [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (Delta : \mathbb{R}) : \mathsf{Prop}
+\]
+
+\begin{leancode}
+noncomputable def WightmanTheory.hasMassGap {FI : Type*}
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (Delta : ℝ) : Prop :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[isNontrivial]
+\label{decl:isnontrivial}
+\lean{WightmanTheory.isNontrivial}
+
+A Wightman theory is nontrivial if there exists a field component $\alpha $ and test function f such that $\varphi _\alpha (f)\Omega $ is not proportional to $\Omega $.
+
+Equivalently, the fields do not all annihilate the vacuum (up to scalar). Without this condition, the trivial theory ($\varphi  = 0$, H = $\mathbb{C}\cdot \Omega )$ would vacuously satisfy all Wightman axioms. The Clay Millennium Problem explicitly requires nontriviality.
+
+\textbf{Note:} In a free field theory with mass m > 0, the single-particle state $\varphi (f)\Omega $ for f with support in momentum space near the mass shell is orthogonal to $\Omega $, so nontriviality is immediate.
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    {H : \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup H] [InnerProductSpace \mathbb{C} H] [CompleteSpace H]
+    (qft : WightmanTheory FI H) :
+    \mathsf{Prop}
+\]
+
+\begin{leancode}
+noncomputable def WightmanTheory.isNontrivial {FI : Type*}
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FI H) :
+    Prop :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[hasClassicalLimit]
+\label{decl:hasclassicallimit}
+\lean{WightmanTheory.hasClassicalLimit}
+
+A Wightman theory has a given classical action S as its classical limit.
+
+The Clay Millennium Problem asks for a Wightman theory whose "classical limit" is the Yang-Mills Lagrangian. The precise meaning of "classical limit" is subtle (it involves the ℏ $\to $ 0 limit and Schwinger-Dyson equations). Here we capture three necessary conditions:
+
+1. \textbf{Stability:} The action is bounded below (the classical vacuum exists). For Yang-Mills, S[A] = (1/4$g^2)$ $\int $ Tr(F ∧ $\star F) \ge  0$.
+
+2. \textbf{Vacuum correspondence:} The action has a minimizer (the classical ground state configuration). The QFT vacuum should correspond to quantum fluctuations around this classical minimum.
+
+3. \textbf{Nondegeneracy:} The action is nontrivial (not identically zero), ensuring the QFT has genuine dynamics.
+
+\textbf{TODO:} The full classical limit correspondence requires the Schwinger-Dyson equations: for the Euler-Lagrange operator D of S, D\_x $W_2(x,y) = -i\delta (x-y)$ This requires distributional calculus not yet formalized.
+
+\textbf{Reference:} Glimm \& Jaffe, \emph{Quantum Physics}, Ch. 6
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    {H : \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup H] [InnerProductSpace \mathbb{C} H] [CompleteSpace H]
+    (_qft : WightmanTheory FI H)
+    (classicalAction : (MinkowskiSpace \to  \mathbb{R}) \to  \mathbb{R}) : \mathsf{Prop}
+\]
+
+\begin{leancode}
+noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*}
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (_qft : WightmanTheory FI H)
+    (classicalAction : (MinkowskiSpace → ℝ) → ℝ) : Prop :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[applyFieldOps]
+\label{decl:applyfieldops}
+\lean{WightmanTheory.applyFieldOps}
+
+Apply a sequence of field operators $\varphi _{\alpha _k}(f_k)$ to a domain vector, iterating from right to left: $\varphi _{\alpha _1}(f_1)$ ··· $\varphi _{\alpha _n}(f_n)$ $\psi $.
+
+This is well-defined because the common domain is invariant under field operators (W5 axiom).
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    {H : \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup H] [InnerProductSpace \mathbb{C} H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (ops : List (FI \times  SchwartzSpace4)) :
+    qft.commonDomain \to  qft.commonDomain
+  | \psi  => ops.foldr (fun \langle \alpha , f\rangle  acc => qft.fieldMap \alpha  f acc) \psi 
+\]
+
+\begin{leancode}
+noncomputable def WightmanTheory.applyFieldOps {FI : Type*}
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (ops : List (FI × SchwartzSpace4)) :
+    qft.commonDomain → qft.commonDomain
+  | ψ => ops.foldr (fun ⟨α, f⟩ acc => qft.fieldMap α f acc) ψ
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[smearedWightmanFunction]
+\label{decl:smearedwightmanfunction}
+\lean{smearedWightmanFunction}
+
+The smeared Wightman n-point function: W\_n($\alpha _1,f_1$; ...; $\alpha _n,f_n) = \langle \Omega $, $\varphi _{\alpha _1}(f_1)$ ··· $\varphi _{\alpha _n}(f_n)$ $\Omega \rangle $.
+
+This is the rigorous version of the Wightman function, where fields are smeared against test functions $f_1,...,f_n \in  S(\mathbb{R}^4)$. The result is the vacuum expectation value of the ordered product of smeared fields.
+
+For each pair of domain vectors x, y, the map ($f_1,...,f_n)$ $\mapsto $ $\langle x$, $\varphi (f_1)\cdot \cdot \cdot \varphi (f_n)y\rangle $ is a tempered distribution on S($\mathbb{R}^4)^n$ (Wightman axiom, continuity).
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    {H : \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup H] [InnerProductSpace \mathbb{C} H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (ops : List (FI \times  SchwartzSpace4)) : \mathbb{C}
+\]
+
+\begin{leancode}
+noncomputable def smearedWightmanFunction {FI : Type*}
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (ops : List (FI × SchwartzSpace4)) : ℂ :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[wightmanFunction]
+\label{decl:wightmanfunction}
+\lean{wightmanFunction}
+
+The Wightman n-point function (vacuum expectation value): W\_n($x_1$, ..., xₙ) = $\langle \Omega $, $\varphi _{\alpha _1}(x_1)$ ··· $\varphi _{\alpha _n}(x_n)$ $\Omega \rangle $.
+
+These distributions encode all physical information of the QFT (Wightman reconstruction theorem).
+
+\textbf{Note:} The Wightman function is a \emph{distribution}, not a function of spacetime points. The rigorous definition is the smeared version \lean{smearedWightmanFunction}, which takes test functions fₖ $\in $ S($\mathbb{R}^4)$. The "pointwise" kernel W\_n($x_1,...,x_n)$ exists as a distribution on S($\mathbb{R}^4^n)$ by the Schwartz nuclear theorem, but evaluating it at points requires distributional infrastructure not yet formalized.
+
+See \lean{smearedWightmanFunction} for the fully-defined smeared version.
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    {H : \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup H] [InnerProductSpace \mathbb{C} H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (n : \mathbb{N}) (_alpha : Fin n \to  FI) :
+    (Fin n \to  MinkowskiSpace) \to  \mathbb{C}
+\]
+
+\begin{leancode}
+noncomputable def wightmanFunction {FI : Type*}
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (n : ℕ) (_alpha : Fin n → FI) :
+    (Fin n → MinkowskiSpace) → ℂ :=
+\end{leancode}
+
+\end{definition}
+
+\subsection*{Usage Examples}
+\noindent\lean{\#check} $@WightmanTheory$
+
+\noindent\lean{\#check} $@WightmanTheory.hasMassGap$
+
+\noindent\lean{\#check} $@WightmanTheory.applyFieldOps$
+
+\noindent\lean{\#check} $@smearedWightmanFunction$
+
+\noindent\lean{\#check} $@wightmanFunction$
+

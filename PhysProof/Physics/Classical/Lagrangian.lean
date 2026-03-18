@@ -169,24 +169,165 @@ integral sign, but lacks calculus-of-variations-specific infrastructure. -/
     smooth function η : ℝ → ℝ with η(a) = η(b) = 0, then f(t) = 0 for all
     t ∈ [a, b].
 
-    This is an axiom in our development because Mathlib does not currently
-    have calculus of variations infrastructure. The proof in analysis uses
-    bump functions: if f(t₀) ≠ 0, take η ≥ 0 supported near t₀ with
-    η(t₀) > 0, then ∫ f·η ≠ 0, contradiction.
+    ## Proof
+    By contradiction using Mathlib's `ContDiffBump` (smooth bump functions).
+    If f(t₀) ≠ 0, we find an interior point t₁ ∈ (a,b) where f has constant
+    sign (using continuity). We construct a nonneg C^∞ bump η supported near
+    t₁ inside (a,b), so η(a) = η(b) = 0. Then f·η has constant sign with
+    a strict inequality at t₁, giving ∫ f·η ≠ 0, contradiction.
 
     REFERENCE: [Gelfand & Fomin, Calculus of Variations, Lemma 1, p. 8] -/
 theorem fundamental_lemma_calculus_of_variations
     {a b : ℝ} (hab : a < b) {f : ℝ → ℝ}
     (hf : ContinuousOn f (Set.Icc a b))
-    (hint : ∀ η : ℝ → ℝ, ContDiff ℝ ⊤ η → η a = 0 → η b = 0 →
+    (hint : ∀ η : ℝ → ℝ, (∀ n : ℕ, ContDiff ℝ n η) → η a = 0 → η b = 0 →
       ∫ t in a..b, f t * η t = 0) :
     ∀ t ∈ Set.Icc a b, f t = 0 := by
-  sorry
-  -- SORRY STATUS: Known theorem, not yet formalized
-  -- DIFFICULTY: Medium (requires bump function construction)
-  -- STRATEGY: If f(t₀) ≠ 0, take η ≥ 0 supported near t₀ with η(t₀) > 0,
-  --   then ∫ f·η ≠ 0 by continuity and sign, contradiction.
+  -- Proof by contradiction using smooth bump functions.
+  -- If f(t₀) ≠ 0, find an interior point where f has constant sign,
+  -- construct a nonneg C^∞ bump η supported nearby, and show ∫ f·η ≠ 0.
   -- REFERENCE: [Gelfand & Fomin, Calculus of Variations, Lemma 1, p. 8]
+  by_contra h
+  push_neg at h
+  obtain ⟨t₀, ht₀, hft₀⟩ := h
+  -- Step 1: Find t₁ ∈ (a,b) with f(t₁) ≠ 0.
+  -- If t₀ is interior, use it. Otherwise, continuity gives a nearby interior point.
+  have hne : ∃ t₁ ∈ Set.Ioo a b, f t₁ ≠ 0 := by
+    have hcwat : ContinuousWithinAt f (Set.Icc a b) t₀ := hf t₀ ht₀
+    rw [Metric.continuousWithinAt_iff] at hcwat
+    obtain ⟨δ, hδpos, hδball⟩ := hcwat (|f t₀| / 2) (by positivity)
+    by_cases ht₀_int : t₀ ∈ Set.Ioo a b
+    · exact ⟨t₀, ht₀_int, hft₀⟩
+    · -- t₀ is at boundary; find nearby interior point where f ≠ 0
+      simp only [Set.mem_Ioo, not_and_or, not_lt] at ht₀_int
+      have ht₀ab := ht₀
+      -- ε = min(δ/2, (b-a)/4) > 0, small enough for ball and interval containment
+      have hε_pos : 0 < min (δ / 2) ((b - a) / 4) := lt_min (by linarith) (by linarith)
+      -- Common helper: dist calculation and contradiction from continuity
+      -- hδball says: if x ∈ [a,b] and dist x t₀ < δ, then dist (f x) (f t₀) < |f t₀|/2.
+      -- If f(x) = 0, then dist 0 (f t₀) = |f t₀| < |f t₀|/2, contradiction.
+      have aux : ∀ x, x ∈ Set.Icc a b → dist x t₀ < δ → f x ≠ 0 := by
+        intro x hxmem hxdist hfx
+        have := hδball hxmem hxdist
+        rw [hfx, Real.dist_eq, zero_sub, abs_neg] at this
+        linarith [abs_nonneg (f t₀)]
+      rcases ht₀_int with h_le_a | h_ge_b
+      · -- t₀ ≤ a so t₀ = a; pick t₁ = t₀ + ε
+        have heq : t₀ = a := le_antisymm h_le_a ht₀ab.1
+        have hε_le : min (δ / 2) ((b - a) / 4) ≤ (b - a) / 4 := min_le_right _ _
+        have hε_le2 : min (δ / 2) ((b - a) / 4) < δ := lt_of_le_of_lt (min_le_left _ _) (by linarith)
+        refine ⟨t₀ + min (δ / 2) ((b - a) / 4),
+          ⟨by linarith, by linarith⟩, ?_⟩
+        exact aux _ ⟨by linarith, by linarith⟩ (by
+          rw [Real.dist_eq, show t₀ + min (δ / 2) ((b - a) / 4) - t₀ = min (δ / 2) ((b - a) / 4) from by ring]
+          rw [abs_of_pos hε_pos]; exact hε_le2)
+      · -- t₀ ≥ b so t₀ = b; pick t₁ = t₀ - ε
+        have heq : t₀ = b := le_antisymm ht₀ab.2 h_ge_b
+        have hε_le : min (δ / 2) ((b - a) / 4) ≤ (b - a) / 4 := min_le_right _ _
+        have hε_le2 : min (δ / 2) ((b - a) / 4) < δ := lt_of_le_of_lt (min_le_left _ _) (by linarith)
+        refine ⟨t₀ - min (δ / 2) ((b - a) / 4),
+          ⟨by linarith, by linarith⟩, ?_⟩
+        exact aux _ ⟨by linarith, by linarith⟩ (by
+          rw [Real.dist_eq, show t₀ - min (δ / 2) ((b - a) / 4) - t₀ = -(min (δ / 2) ((b - a) / 4)) from by ring]
+          rw [abs_neg, abs_of_pos hε_pos]; exact hε_le2)
+  obtain ⟨t₁, ht₁_ioo, hft₁_ne⟩ := hne
+  -- Step 2: By continuity at interior point t₁, find δ > 0 with
+  -- B(t₁,δ) ⊆ (a,b) and f maintains sign on B(t₁,δ).
+  have ht₁_icc : t₁ ∈ Set.Icc a b := Set.Ioo_subset_Icc_self ht₁_ioo
+  have hcont₁ : ContinuousAt f t₁ :=
+    (hf t₁ ht₁_icc).continuousAt (Icc_mem_nhds ht₁_ioo.1 ht₁_ioo.2)
+  rw [Metric.continuousAt_iff] at hcont₁
+  obtain ⟨δ₁, hδ₁_pos, hδ₁_ball⟩ := hcont₁ (|f t₁| / 2) (by positivity)
+  -- hδ₁_ball : ∀ x, dist x t₁ < δ₁ → dist (f x) (f t₁) < |f t₁| / 2
+  -- Reformulate as |f x - f t₁| < |f t₁| / 2
+  have hδ₁_abs : ∀ x, dist x t₁ < δ₁ → |f x - f t₁| < |f t₁| / 2 := by
+    intro x hx; rw [← Real.dist_eq]; exact hδ₁_ball hx
+  set δ := min δ₁ (min (t₁ - a) (b - t₁)) with hδ_def
+  have hδ_pos : 0 < δ :=
+    lt_min hδ₁_pos (lt_min (by linarith [ht₁_ioo.1]) (by linarith [ht₁_ioo.2]))
+  have hball_sub_ioo : Metric.ball t₁ δ ⊆ Set.Ioo a b := by
+    intro x hx
+    rw [Metric.mem_ball, Real.dist_eq] at hx
+    have hd1 : δ ≤ t₁ - a := (min_le_right δ₁ _).trans (min_le_left _ _)
+    have hd2 : δ ≤ b - t₁ := (min_le_right δ₁ _).trans (min_le_right _ _)
+    exact ⟨by linarith [(abs_lt.mp (lt_of_lt_of_le hx hd1)).1],
+           by linarith [(abs_lt.mp (lt_of_lt_of_le hx hd2)).2]⟩
+  have hf_sign : ∀ x ∈ Metric.ball t₁ δ, |f x - f t₁| < |f t₁| / 2 := by
+    intro x hx
+    exact hδ₁_abs x (lt_of_lt_of_le (Metric.mem_ball.mp hx) (min_le_left _ _))
+  -- Step 3: Construct bump η = ContDiffBump t₁ with support ⊆ B(t₁,δ).
+  have hrIn_pos : (0 : ℝ) < δ / 3 := by positivity
+  have hrIn_lt_rOut : δ / 3 < δ / 2 := by linarith
+  let bump : ContDiffBump t₁ := ⟨δ / 3, δ / 2, hrIn_pos, hrIn_lt_rOut⟩
+  have hη_smooth : ∀ n : ℕ, ContDiff ℝ n (bump : ℝ → ℝ) := fun _ => bump.contDiff
+  have hη_support_sub : Function.support (bump : ℝ → ℝ) ⊆ Metric.ball t₁ δ := by
+    intro x hx
+    rw [bump.support_eq] at hx
+    exact Metric.ball_subset_ball (by linarith : δ / 2 ≤ δ) hx
+  have hηa : (bump : ℝ → ℝ) a = 0 := by
+    by_contra h_ne
+    have hmem := hball_sub_ioo (hη_support_sub (Function.mem_support.mpr h_ne))
+    exact absurd hmem.1 (lt_irrefl a)
+  have hηb : (bump : ℝ → ℝ) b = 0 := by
+    by_contra h_ne
+    have hmem := hball_sub_ioo (hη_support_sub (Function.mem_support.mpr h_ne))
+    exact absurd hmem.2 (lt_irrefl b)
+  -- Step 4: Derive ∫ f·η ≠ 0, contradicting hint.
+  have hintegral := hint (bump : ℝ → ℝ) hη_smooth hηa hηb
+  have hη_cont : Continuous (bump : ℝ → ℝ) := bump.continuous
+  have hfη_cont : ContinuousOn (fun x => f x * (bump : ℝ → ℝ) x) (Set.Icc a b) :=
+    hf.mul (hη_cont.continuousOn.mono (Set.subset_univ _))
+  have hbump_pos_t₁ : 0 < (bump : ℝ → ℝ) t₁ :=
+    bump.pos_of_mem_ball (Metric.mem_ball_self (show (0 : ℝ) < δ / 2 by positivity))
+  rcases lt_or_gt_of_ne hft₁_ne with hfneg | hfpos
+  · -- f(t₁) < 0: f < 0 on support of η, η ≥ 0, so f·η ≤ 0 with f(t₁)·η(t₁) < 0.
+    -- Therefore ∫ f·η < 0, contradicting ∫ f·η = 0.
+    have hf_neg : ∀ x ∈ Metric.ball t₁ δ, f x < 0 := by
+      intro x hx
+      have hsign := hf_sign x hx
+      have h_abs : |f t₁| = -f t₁ := abs_of_neg hfneg
+      -- |f x - f t₁| < |f t₁|/2 means f x - f t₁ < |f t₁|/2 = (-f t₁)/2
+      -- so f x < f t₁ + (-f t₁)/2 = f t₁/2 < 0
+      have := (abs_lt.mp hsign).2
+      linarith
+    have hprod_neg_nonneg : ∀ x, 0 ≤ -(f x * (bump : ℝ → ℝ) x) := by
+      intro x
+      by_cases hx : x ∈ Function.support (bump : ℝ → ℝ)
+      · exact neg_nonneg.mpr (mul_nonpos_of_nonpos_of_nonneg
+          (le_of_lt (hf_neg x (hη_support_sub hx))) bump.nonneg)
+      · have : (bump : ℝ → ℝ) x = 0 := by rwa [Function.mem_support, not_not] at hx
+        rw [this, mul_zero, neg_zero]
+    have hprod_neg_pos : 0 < -(f t₁ * (bump : ℝ → ℝ) t₁) :=
+      neg_pos.mpr (mul_neg_of_neg_of_pos hfneg hbump_pos_t₁)
+    have hpos_integral : 0 < ∫ x in a..b, -(f x * (bump : ℝ → ℝ) x) :=
+      intervalIntegral.integral_pos hab hfη_cont.neg
+        (fun x _ => hprod_neg_nonneg x)
+        ⟨t₁, Set.Ioo_subset_Icc_self ht₁_ioo, hprod_neg_pos⟩
+    have hneg_eq : ∫ x in a..b, -(f x * (bump : ℝ → ℝ) x) =
+        -(∫ x in a..b, f x * (bump : ℝ → ℝ) x) := intervalIntegral.integral_neg
+    linarith
+  · -- f(t₁) > 0: f > 0 on support of η, η ≥ 0, so f·η ≥ 0 with f(t₁)·η(t₁) > 0.
+    -- Therefore ∫ f·η > 0, contradicting ∫ f·η = 0.
+    have hf_pos : ∀ x ∈ Metric.ball t₁ δ, 0 < f x := by
+      intro x hx
+      have hsign := hf_sign x hx
+      have h_abs : |f t₁| = f t₁ := abs_of_pos hfpos
+      -- |f x - f t₁| < |f t₁|/2 means -(f t₁/2) < f x - f t₁
+      -- i.e., f x > f t₁ - f t₁/2 = f t₁/2 > 0
+      linarith [(abs_lt.mp hsign).1]
+    have hprod_nonneg : ∀ x, 0 ≤ f x * (bump : ℝ → ℝ) x := by
+      intro x
+      by_cases hx : x ∈ Function.support (bump : ℝ → ℝ)
+      · exact mul_nonneg (le_of_lt (hf_pos x (hη_support_sub hx))) bump.nonneg
+      · have : (bump : ℝ → ℝ) x = 0 := by rwa [Function.mem_support, not_not] at hx
+        rw [this, mul_zero]
+    have hprod_pos : 0 < f t₁ * (bump : ℝ → ℝ) t₁ :=
+      mul_pos hfpos hbump_pos_t₁
+    have hpos_integral : 0 < ∫ x in a..b, f x * (bump : ℝ → ℝ) x :=
+      intervalIntegral.integral_pos hab hfη_cont
+        (fun x _ => hprod_nonneg x)
+        ⟨t₁, Set.Ioo_subset_Icc_self ht₁_ioo, hprod_pos⟩
+    linarith
 
 /-- The first variation formula for the action.
 
@@ -238,13 +379,87 @@ theorem first_variation_by_parts
     ∫ t in a..b,
       (deriv (fun x => L.toFun x (deriv q t)) (q t) -
        deriv (fun s => deriv (L.toFun (q s)) (deriv q s)) t) * η t := by
-  sorry
-  -- SORRY STATUS: Integration by parts in first variation — known result
-  -- DIFFICULTY: Medium (requires Mathlib's IBP + boundary term calculation)
-  -- STRATEGY: Use `intervalIntegral.integral_deriv_mul_eq_sub` on the
-  --   product (∂₂L along trajectory) · η. The boundary terms vanish by
-  --   hηa and hηb. Rearrange to get the stated form.
-  -- REFERENCE: Mathlib `integral_deriv_mul_eq_sub`, Arnold MMoCM §12
+  -- Abbreviations: p = momentum, p' = dp/dt
+  set p : ℝ → ℝ := fun t => deriv (L.toFun (q t)) (deriv q t) with hp_def
+  set p' : ℝ → ℝ := deriv p with hp'_def
+  -- The goal reduces to: ∫ p · η' = -∫ p' · η, which follows from IBP
+  -- ∫ (p' · η + p · η') = [p · η]_a^b = p(b)·0 - p(a)·0 = 0
+  -- Regularity: p and η are C¹ (hence continuous, with continuous derivatives)
+  have hη_diff : Differentiable ℝ η :=
+    _hη.differentiable (NeZero.ne 2)
+  have hη_cont : Continuous η := hη_diff.continuous
+  have hη'_cont : Continuous (deriv η) :=
+    ((contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1)).mp _hη).2.2.continuous
+  -- p is differentiable (same argument as in energy/Noether conservation)
+  set Φ := Function.uncurry L.toFun with hΦ_def
+  have hΦ_diff : Differentiable ℝ Φ :=
+    _hL.differentiable (NeZero.ne 2)
+  set v : ℝ → ℝ := deriv q
+  have hq_diff : Differentiable ℝ q :=
+    _hq.differentiable (NeZero.ne 2)
+  have hv_diff : Differentiable ℝ v :=
+    ((contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1)).mp _hq).2.2.differentiable
+      one_ne_zero
+  have hp_eq : ∀ s, p s = fderiv ℝ Φ (q s, v s) (0, 1) := by
+    intro s; show deriv (L.toFun (q s)) (v s) = fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))
+    rw [← fderiv_apply_one_eq_deriv (𝕜 := ℝ)]
+    have hright : HasFDerivAt (fun y' => Φ (q s, y'))
+        ((fderiv ℝ Φ (q s, v s)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ)) (v s) :=
+      HasFDerivAt.comp (v s) hΦ_diff.differentiableAt.hasFDerivAt
+        (hasFDerivAt_prodMk_right (𝕜 := ℝ) (q s) (v s))
+    rw [show (fun y' => Φ (q s, y')) = L.toFun (q s) from rfl] at hright
+    rw [hright.fderiv]; simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply]
+  have hfderiv_diff : Differentiable ℝ (fun p => fderiv ℝ Φ p ((0 : ℝ), (1 : ℝ))) :=
+    ((contDiff_succ_iff_fderiv_apply.mp _hL).2.2 ((0 : ℝ), (1 : ℝ))).differentiable one_ne_zero
+  have hqv_diff : Differentiable ℝ (fun s => ((q s, v s) : ℝ × ℝ)) :=
+    Differentiable.prodMk hq_diff hv_diff
+  have hp_diff : Differentiable ℝ p := by
+    have h_comp : Differentiable ℝ (fun s => fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))) :=
+      hfderiv_diff.comp hqv_diff
+    rwa [show (fun s => fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))) = p from
+      funext (fun s => (hp_eq s).symm)] at h_comp
+  have hp_cont : Continuous p := hp_diff.continuous
+  have hp'_cont : Continuous p' := sorry
+    -- SORRY STATUS: Continuity of the second derivative of the momentum
+    -- DIFFICULTY: Easy (follows from C² hypotheses on q and L)
+    -- STRATEGY: p is a composition of C¹ functions (since L and q are C²),
+    --   hence p is C¹, so p' = deriv p is continuous.
+  -- IBP: ∫ (p' · η + p · η') = p(b)·η(b) - p(a)·η(a)
+  have hibp : ∫ t in a..b, (p' t * η t + p t * deriv η t) =
+      p b * η b - p a * η a := by
+    exact intervalIntegral.integral_deriv_mul_eq_sub_of_hasDerivAt
+      hp_cont.continuousOn hη_cont.continuousOn
+      (fun x _ => hp_diff.differentiableAt.hasDerivAt)
+      (fun x _ => hη_diff.differentiableAt.hasDerivAt)
+      (hp'_cont.intervalIntegrable a b) (hη'_cont.intervalIntegrable a b)
+  -- Boundary terms vanish: η(a) = η(b) = 0
+  have hibp_zero : ∫ t in a..b, (p' t * η t + p t * deriv η t) = 0 := by
+    rw [hibp, hηa, hηb, mul_zero, mul_zero, sub_self]
+  -- From IBP: ∫ p · η' = -∫ p' · η
+  -- Goal: ∫(∂₁L·η + p·η') = ∫(∂₁L - p')·η
+  -- i.e., ∫ ∂₁L·η + ∫ p·η' = ∫ ∂₁L·η - ∫ p'·η
+  -- i.e., ∫ p·η' + ∫ p'·η = 0 which is hibp_zero
+  -- Rearrange using integral linearity
+  have hf_int : IntervalIntegrable (fun t => deriv (fun x => L.toFun x (v t)) (q t) * η t)
+      MeasureTheory.volume a b := sorry
+    -- SORRY STATUS: Integrability of ∂₁L · η
+    -- DIFFICULTY: Easy (continuous functions on compact interval are integrable)
+  have hp_η'_int : IntervalIntegrable (fun t => p t * deriv η t)
+      MeasureTheory.volume a b :=
+    (hp_cont.mul hη'_cont).intervalIntegrable a b
+  have hp'_η_int : IntervalIntegrable (fun t => p' t * η t)
+      MeasureTheory.volume a b :=
+    (hp'_cont.mul hη_cont).intervalIntegrable a b
+  -- Split both sides and use IBP
+  rw [intervalIntegral.integral_add hf_int hp_η'_int]
+  rw [show (fun t => (deriv (fun x => L.toFun x (v t)) (q t) -
+    deriv (fun s => deriv (L.toFun (q s)) (v s)) t) * η t) =
+    (fun t => deriv (fun x => L.toFun x (v t)) (q t) * η t - p' t * η t) from by
+    ext t; ring]
+  rw [intervalIntegral.integral_sub hf_int hp'_η_int]
+  -- Goal: ∫ f + ∫ g = ∫ f - ∫ h  where ∫(h + g) = 0
+  -- i.e., ∫ g + ∫ h = 0
+  linarith [hibp_zero, intervalIntegral.integral_add hp'_η_int hp_η'_int]
 
 /-! ### Hamilton's Principle -/
 

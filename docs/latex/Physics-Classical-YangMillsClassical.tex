@@ -1,0 +1,343 @@
+\section{Physics.Classical.YangMillsClassical}
+\label{mod:physics-classical-yangmillsclassical}
+\lean{Physics.Classical.YangMillsClassical}
+
+\subsection*{Classical Yang-Mills Theory}
+
+\subsubsection*{Research by Gemini}
+
+\textbf{What it is:} The generalization of Maxwell's equations of electromagnetism to non-Abelian Lie groups (like \$SU(2)\$ or \$SU(3)\$). The core geometrical definition utilizes the exterior derivative and Hodge star on principal fiber bundles: \$d\_A \textbackslash\{\}star F\_A = 0\$.
+
+\textbf{Role in PhysProof:} Before we can quantize Yang-Mills, we must define its classical geometrical structure. Per your \lean{GEMINI.md} directives, focusing on the exterior algebra formulation bypasses the need for intensive analytic manifold integration initially.
+
+This file formalises the classical Yang-Mills gauge theory on a
+4-dimensional Riemannian (or Lorentzian) manifold M with compact
+simple structure group G.
+
+\subsubsection*{Mathematical setup}
+
+\begin{itemize}
+  \item \lean{Connection} : a Lie-algebra-valued 1-form A on M (working in a trivial
+\end{itemize}
+bundle in a local patch; the global definition requires principal bundles)
+\begin{itemize}
+  \item \lean{FieldStrength} (curvature) : F\_\{mu nu\} = d\_mu A\_nu - d\_nu A\_mu + [A\_mu, A\_nu]
+  \item \lean{yangMillsAction} : S[A] = -(1/2g\textasciicircum{}2) integral Tr(F wedge star F)
+  \item \lean{isYangMillsSolution} : the Euler-Lagrange equation D star F = 0
+  \item \lean{bianchi\_identity} : DF = 0 (automatic from F = dA + A wedge A)
+\end{itemize}
+
+\subsubsection*{Index notation}
+
+Spacetime indices mu, nu in \{0,1,2,3\}; Lie algebra indices a,b,c range over
+a basis of g.  We use the mostly-plus (-,+,+,+) metric signature.
+
+\subsubsection*{Implementation note}
+
+The field strength and covariant derivative take an explicit \lean{bracket}
+function parameter instead of \lean{[LieRing gAlg]} to avoid a typeclass
+diamond: \lean{[NormedAddCommGroup gAlg]} and \lean{[LieRing gAlg]} each provide
+separate \lean{AddCommGroup} instances, making proofs about negation fail.
+The bracket parameter keeps \lean{NormedAddCommGroup} as the sole source of
+algebraic operations.
+
+\noindent\textit{Progress: 1/4 resolved (25\%).}
+
+\begin{definition}[YMGaugeGroup]
+\label{decl:ymgaugegroup}
+\lean{YMGaugeGroup}
+
+A compact simple Lie group -- the structure group of Yang-Mills theory.
+
+Examples: SU(2), SU(3), SO(3), G2, ... The Yang-Mills mass gap problem is stated for any such group.
+
+We define this as a Prop class with separate TopologicalSpace and Group instances.
+
+\[
+  (G : \mathsf{\mathsf{Type}}^*) [TopologicalSpace G] [Group G] : \mathsf{Prop}
+\]
+
+\begin{leancode}
+class YMGaugeGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop where
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[ymLieAlgebra]
+\label{decl:ymliealgebra}
+\lean{ymLieAlgebra}
+
+The Lie algebra g associated to G.
+
+Mathematically, Lie(G) = $T_1G$ is the tangent space at the identity. We use $\mathbb{N} \to  \mathbb{R}$ as a placeholder representing Lie algebra elements by their coordinates in some basis, matching the representation in \lean{LieAlgebraOf G} from Connection.lean.
+
+TODO: Replace with \lean{TangentSpace I (1 : G)} once G has a \lean{SmoothManifoldWithCorners} instance.
+
+\[
+  (G : \mathsf{\mathsf{Type}}^*) [TopologicalSpace G] [Group G]
+    [YMGaugeGroup G] : \mathsf{Type}
+\]
+
+\begin{leancode}
+noncomputable def ymLieAlgebra (G : Type*) [TopologicalSpace G] [Group G]
+    [YMGaugeGroup G] : Type :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[GaugeField]
+\label{decl:gaugefield}
+\lean{GaugeField}
+
+A Yang-Mills connection (gauge field) in a fixed local frame.
+
+In flat space with a trivial G-bundle, a connection is a smooth map A : R\textasciicircum{}4 -> (R\textasciicircum{}4 ->L[R] g) = a g-valued 1-form.
+
+We bundle smoothness (infinite differentiability) so that \lean{fderiv} is well-defined on the components.
+
+\[
+  (gAlg : \mathsf{\mathsf{Type}}^*) [NormedAddCommGroup gAlg]
+    [NormedSpace \mathbb{R} gAlg]
+\]
+
+\begin{leancode}
+structure GaugeField (gAlg : Type*) [NormedAddCommGroup gAlg]
+    [NormedSpace ℝ gAlg] where
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[fieldStrength]
+\label{decl:fieldstrength}
+\lean{fieldStrength}
+
+The field-strength tensor F\_mu\_nu = d\_mu A\_nu - d\_nu A\_mu + [A\_mu, A\_nu].
+
+This is the curvature of the connection A. The \lean{bracket} parameter is the Lie bracket on the gauge algebra (e.g. \lean{⁅·, ·⁆} from a \lean{LieRing} instance).
+
+\[
+  \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup gAlg]
+    [NormedSpace \mathbb{R} gAlg]
+    (bracket : gAlg \to  gAlg \to  gAlg)
+    (A : GaugeField gAlg) :
+    (Fin 4 \to  \mathbb{R}) \to  (Fin 4 \to  Fin 4 \to  gAlg)
+\]
+
+\begin{leancode}
+noncomputable def fieldStrength {gAlg : Type*} [NormedAddCommGroup gAlg]
+    [NormedSpace ℝ gAlg]
+    (bracket : gAlg → gAlg → gAlg)
+    (A : GaugeField gAlg) :
+    (Fin 4 → ℝ) → (Fin 4 → Fin 4 → gAlg) :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[fieldStrength\_antisymm]
+\label{decl:fieldstrength-antisymm}
+\lean{fieldStrength\_antisymm}
+
+The field strength is antisymmetric: F\_\{mu nu\} = -F\_\{nu mu\}.
+
+\[
+  \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup gAlg]
+    [NormedSpace \mathbb{R} gAlg]
+    (bracket : gAlg \to  gAlg \to  gAlg)
+    (bracket_skew : \forall  a b : gAlg, bracket a b = -bracket b a)
+    (A : GaugeField gAlg) (x : Fin 4 \to  \mathbb{R}) (mu nu : Fin 4) :
+    fieldStrength bracket A x mu nu =
+      -(fieldStrength bracket A x nu mu)
+\]
+
+\begin{leancode}
+theorem fieldStrength_antisymm {gAlg : Type*} [NormedAddCommGroup gAlg]
+    [NormedSpace ℝ gAlg]
+    (bracket : gAlg → gAlg → gAlg)
+    (bracket_skew : ∀ a b : gAlg, bracket a b = -bracket b a)
+    (A : GaugeField gAlg) (x : Fin 4 → ℝ) (mu nu : Fin 4) :
+    fieldStrength bracket A x mu nu =
+      -(fieldStrength bracket A x nu mu) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{definition}[yangMillsAction]
+\label{decl:yangmillsaction}
+\lean{yangMillsAction}
+
+The Yang-Mills action functional.
+
+S[A] = -(1/(2g\textasciicircum{}2)) integral\_M Tr(F\textasciicircum{}mu\_nu F\_mu\_nu) dvol
+
+\[
+  \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup gAlg]
+    [NormedSpace \mathbb{R} gAlg]
+    (bracket : gAlg \to  gAlg \to  gAlg)
+    (killingForm : gAlg \to _{\ell}[\mathbb{R}] gAlg \to _{\ell}[\mathbb{R}] \mathbb{R})
+    (g : \mathbb{R}) (_hg : 0 < g)
+    (A : GaugeField gAlg) : \mathbb{R}
+\]
+
+\begin{leancode}
+noncomputable def yangMillsAction {gAlg : Type*} [NormedAddCommGroup gAlg]
+    [NormedSpace ℝ gAlg]
+    (bracket : gAlg → gAlg → gAlg)
+    (killingForm : gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ)
+    (g : ℝ) (_hg : 0 < g)
+    (A : GaugeField gAlg) : ℝ :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[gaugeTransform]
+\label{decl:gaugetransform}
+\lean{gaugeTransform}
+
+A gauge transformation applied to a connection (placeholder). Under a gauge transformation g, the connection transforms as: A\_mu -> g A\_mu g\textasciicircum{}\{-1\} - (d\_mu g) g\textasciicircum{}\{-1\}
+
+\[
+  \mathsf{\mathsf{Type}}^*} [TopologicalSpace G] [Group G]
+    {gAlg : \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup gAlg] [NormedSpace \mathbb{R} gAlg]
+    (_gauge : (Fin 4 \to  \mathbb{R}) \to  G)
+    (_A : GaugeField gAlg) : GaugeField gAlg
+\]
+
+\begin{leancode}
+noncomputable def gaugeTransform {G : Type*} [TopologicalSpace G] [Group G]
+    {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg]
+    (_gauge : (Fin 4 → ℝ) → G)
+    (_A : GaugeField gAlg) : GaugeField gAlg :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[yangMillsAction\_gauge\_invariant]
+\label{decl:yangmillsaction-gauge-invariant}
+\lean{yangMillsAction\_gauge\_invariant}
+
+The Yang-Mills action is gauge-invariant.
+
+\[
+  \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup gAlg]
+    [NormedSpace \mathbb{R} gAlg]
+    {G : \mathsf{\mathsf{Type}}^*} [TopologicalSpace G] [Group G]
+    (bracket : gAlg \to  gAlg \to  gAlg)
+    (killingForm : gAlg \to _{\ell}[\mathbb{R}] gAlg \to _{\ell}[\mathbb{R}] \mathbb{R}) (g_coupling : \mathbb{R})
+    (hg : 0 < g_coupling)
+    (gauge : (Fin 4 \to  \mathbb{R}) \to  G) (A : GaugeField gAlg) :
+    yangMillsAction bracket killingForm g_coupling hg
+      (gaugeTransform gauge A) =
+    yangMillsAction bracket killingForm g_coupling hg A
+\]
+
+\begin{leancode}
+theorem yangMillsAction_gauge_invariant {gAlg : Type*} [NormedAddCommGroup gAlg]
+    [NormedSpace ℝ gAlg]
+    {G : Type*} [TopologicalSpace G] [Group G]
+    (bracket : gAlg → gAlg → gAlg)
+    (killingForm : gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ) (g_coupling : ℝ)
+    (hg : 0 < g_coupling)
+    (gauge : (Fin 4 → ℝ) → G) (A : GaugeField gAlg) :
+    yangMillsAction bracket killingForm g_coupling hg
+      (gaugeTransform gauge A) =
+    yangMillsAction bracket killingForm g_coupling hg A := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Hard}
+\sorrystatus{Gauge invariance of YM action}
+\sorrystrategy{Use Ad-invariance of Killing form and covariance of field strength}
+\sorryreference{[Bleecker, *Gauge Theory and Variational Principles*](https://store.doverpublications.com/products/9780486445464), Ch. 3 Thm 3.3.1}
+\end{sorry}
+
+\begin{definition}[covariantDerivative]
+\label{decl:covariantderivative}
+\lean{covariantDerivative}
+
+The covariant exterior derivative D\_A applied to a g-valued form.
+
+\[
+  \mathsf{\mathsf{Type}}^*}
+    [NormedAddCommGroup gAlg] [NormedSpace \mathbb{R} gAlg]
+    (bracket : gAlg \to  gAlg \to  gAlg)
+    (A : GaugeField gAlg) (omega : (Fin 4 \to  \mathbb{R}) \to  gAlg) :
+    (Fin 4 \to  \mathbb{R}) \to  (Fin 4 \to  gAlg)
+\]
+
+\begin{leancode}
+noncomputable def covariantDerivative {gAlg : Type*}
+    [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg]
+    (bracket : gAlg → gAlg → gAlg)
+    (A : GaugeField gAlg) (omega : (Fin 4 → ℝ) → gAlg) :
+    (Fin 4 → ℝ) → (Fin 4 → gAlg) :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[isYangMillsSolution]
+\label{decl:isyangmillssolution}
+\lean{isYangMillsSolution}
+
+A connection A satisfies the Yang-Mills equations iff D\_A star F\_A = 0.
+
+\[
+  \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup gAlg]
+    [NormedSpace \mathbb{R} gAlg]
+    (bracket : gAlg \to  gAlg \to  gAlg)
+    (A : GaugeField gAlg) : \mathsf{Prop}
+\]
+
+\begin{leancode}
+def isYangMillsSolution {gAlg : Type*} [NormedAddCommGroup gAlg]
+    [NormedSpace ℝ gAlg]
+    (bracket : gAlg → gAlg → gAlg)
+    (A : GaugeField gAlg) : Prop :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[bianchi\_identity]
+\label{decl:bianchi-identity}
+\lean{bianchi\_identity}
+
+The Bianchi identity: D\_A F\_A = 0.
+
+This is an algebraic identity (F = dA + A wedge A and d\textasciicircum{}2 = 0, Jacobi) and holds for \emph{every} connection A, not just Yang-Mills solutions.
+
+\[
+  \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup gAlg]
+    [NormedSpace \mathbb{R} gAlg]
+    (bracket : gAlg \to  gAlg \to  gAlg)
+    (A : GaugeField gAlg) (x : Fin 4 \to  \mathbb{R}) (mu nu rho : Fin 4) :
+    (covariantDerivative bracket A
+      (fun y => fieldStrength bracket A y nu rho) x mu) +
+    (covariantDerivative bracket A
+      (fun y => fieldStrength bracket A y rho mu) x nu) +
+    (covariantDerivative bracket A
+      (fun y => fieldStrength bracket A y mu nu) x rho) = 0
+\]
+
+\begin{leancode}
+theorem bianchi_identity {gAlg : Type*} [NormedAddCommGroup gAlg]
+    [NormedSpace ℝ gAlg]
+    (bracket : gAlg → gAlg → gAlg)
+    (A : GaugeField gAlg) (x : Fin 4 → ℝ) (mu nu rho : Fin 4) :
+    (covariantDerivative bracket A
+      (fun y => fieldStrength bracket A y nu rho) x mu) +
+    (covariantDerivative bracket A
+      (fun y => fieldStrength bracket A y rho mu) x nu) +
+    (covariantDerivative bracket A
+      (fun y => fieldStrength bracket A y mu nu) x rho) = 0 := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Medium}
+\sorrystatus{Bianchi identity D\_A F = 0}
+\sorrystrategy{Expand using definition of F and D\_A, collect antisymmetric terms, use Schwarz symmetry of mixed partials and Jacobi identity for the bracket}
+\sorryreference{[Bleecker, *Gauge Theory and Variational Principles*](https://store.doverpublications.com/products/9780486445464), Ch. 3 section 3.3}
+\end{sorry}
+

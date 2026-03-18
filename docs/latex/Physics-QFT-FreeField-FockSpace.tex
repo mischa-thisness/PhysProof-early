@@ -1,0 +1,371 @@
+\section{Physics.QFT.FreeField.FockSpace}
+\label{mod:physics-qft-freefield-fockspace}
+\lean{Physics.QFT.FreeField.FockSpace}
+
+\subsection*{Fock Space}
+
+The Fock space is the fundamental Hilbert space of quantum field theory,
+describing quantum states with variable particle number. Named after Vladimir
+Fock (1932), it replaces the fixed-particle-number Hilbert space of ordinary
+quantum mechanics with an infinite direct sum accommodating 0, 1, 2, ...
+particles simultaneously.
+
+Given a one-particle Hilbert space h (e.g., L\textasciicircum{}2 on the mass shell for a
+relativistic particle):
+
+\begin{itemize}
+  \item \textbf{Bosonic Fock space:} F\_+(h) = C + h + h\textasciicircum{}\{tensor\_s 2\} + h\textasciicircum{}\{tensor\_s 3\} + ...
+\end{itemize}
+(symmetric tensor powers, completed). Describes particles obeying Bose-Einstein
+statistics -- photons, gluons, W/Z bosons, Higgs.
+
+\begin{itemize}
+  \item \textbf{Fermionic Fock space:} F\_-(h) = C + h + h\textasciicircum{}\{tensor\_a 2\} + ...
+\end{itemize}
+(antisymmetric tensor powers, completed). Describes particles obeying
+Fermi-Dirac statistics -- electrons, quarks, neutrinos.
+
+The creation operator a\textasciicircum{}dagger(f) adds a particle with wavefunction f, while
+the annihilation operator a(f) removes one. For bosons, these satisfy the
+canonical commutation relations (CCR): [a(f), a\textasciicircum{}dagger(g)] = <f,g>.
+For fermions, the canonical anti-commutation relations (CAR):
+\{c(f), c\textasciicircum{}dagger(g)\} = <f,g>, which enforce the Pauli exclusion principle.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{BoseFockSpace h}            : F\_+(h) (bosonic Fock space)
+  \item \lean{FermiFockSpace h}           : F\_-(h) (fermionic Fock space)
+  \item \lean{BoseFockSpace.creation}     : creation operator a\textasciicircum{}dagger(f)
+  \item \lean{BoseFockSpace.annihilation} : annihilation operator a(f)
+  \item \lean{BoseFockSpace.vacuum}       : the Fock vacuum |0>
+  \item \lean{BoseFockSpace.ccr}          : [a(f), a\textasciicircum{}dagger(g)] = <f,g>
+  \item \lean{FermiFockSpace.car}         : \{c(f), c\textasciicircum{}dagger(g)\} = <f,g>
+  \item \lean{FermiFockSpace.pauli\_exclusion} : c\textasciicircum{}dagger(f)\textasciicircum{}2 = 0
+\end{itemize}
+
+\subsubsection*{Sorry status}
+
+All are \lean{sorry}-filled stubs -- the Fock space construction is not yet
+in Mathlib. We use sorry'd opaque types as placeholders.
+
+\noindent\textit{Progress: 1/9 resolved (11\%).}
+
+\begin{definition}[instNormedAddCommGroup]
+\label{decl:instnormedaddcommgroup}
+\lean{instNormedAddCommGroup}
+
+The normed additive commutative group structure on the bosonic Fock space, inherited from the Hilbert-space direct sum of symmetric tensor powers.
+
+\begin{leancode}
+noncomputable instance instNormedAddCommGroup :
+    NormedAddCommGroup (BoseFockSpace h) := sorry
+    -- SORRY STATUS: NormedAddCommGroup instance for BoseFockSpace
+    -- DIFFICULTY: unknown
+    -- STRATEGY: Inherit from the Hilbert direct sum structure
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[instInnerProductSpace]
+\label{decl:instinnerproductspace}
+\lean{instInnerProductSpace}
+
+The inner product space structure on the bosonic Fock space.
+
+The inner product is the direct sum of inner products on each n-particle sector: <Psi, Phi> = sum\_n <Psi\_n, Phi\_n>\_\{h\textasciicircum{}\{tensor\_s n\}\} where the sum converges by the Hilbert-space direct sum norm condition.
+
+\begin{leancode}
+noncomputable instance instInnerProductSpace :
+    InnerProductSpace ℂ (BoseFockSpace h) := sorry
+    -- SORRY STATUS: InnerProductSpace instance for BoseFockSpace
+    -- DIFFICULTY: unknown
+    -- STRATEGY: Inner product from Hilbert direct sum
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[instCompleteSpace]
+\label{decl:instcompletespace}
+\lean{instCompleteSpace}
+
+The bosonic Fock space is complete (a Hilbert space).
+
+Completeness follows from the fact that the Hilbert-space direct sum of complete spaces is complete.
+
+\begin{leancode}
+noncomputable instance instCompleteSpace :
+    CompleteSpace (BoseFockSpace h) := sorry
+    -- SORRY STATUS: CompleteSpace instance for BoseFockSpace
+    -- DIFFICULTY: unknown
+    -- STRATEGY: Completeness from Hilbert direct sum
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[vacuum]
+\label{decl:vacuum}
+\lean{vacuum}
+
+The Fock vacuum |0>: the unit vector in the n=0 component.
+
+\begin{leancode}
+noncomputable def vacuum : BoseFockSpace h :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[vacuum\_norm]
+\label{decl:vacuum-norm}
+\lean{vacuum\_norm}
+
+The Fock vacuum is a unit vector: ||Omega|| = 1.
+
+The vacuum lives entirely in the n = 0 sector (the scalar component $\mathbb{C})$ with value 1, so its norm is |1| = 1.
+
+\begin{leancode}
+theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrystatus{Vacuum is a unit vector}
+\sorrystrategy{Follows from definition of vacuum as unit in n=0 sector}
+\sorryreference{Reed \& Simon Vol. II, Ch. X.7}
+\end{sorry}
+
+\begin{definition}[creation]
+\label{decl:creation}
+\lean{creation}
+
+Creation operator a†(f) on F₊(h) for f $\in $ h.
+
+(a†(f)$\psi )_n = √(n+1)$ · S\_n(f $\otimes $ $\psi _{n-1})$ where S\_n is the symmetrization projection onto the n-particle sector.
+
+\[
+  (f : h) : BoseFockSpace h \to  BoseFockSpace h
+\]
+
+\begin{leancode}
+noncomputable def creation (f : h) : BoseFockSpace h → BoseFockSpace h :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[annihilation]
+\label{decl:annihilation}
+\lean{annihilation}
+
+Annihilation operator a(f) on F₊(h) for f $\in $ h.
+
+(a(f)$\psi )_n = √(n+1)$ · $\langle f$, $\psi _{n+1}(\cdot $, ...)$\rangle $ (contraction with f in the first slot of the (n+1)-particle sector).
+
+\[
+  (f : h) : BoseFockSpace h \to  BoseFockSpace h
+\]
+
+\begin{leancode}
+noncomputable def annihilation (f : h) : BoseFockSpace h → BoseFockSpace h :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[creation\_adjoint]
+\label{decl:creation-adjoint}
+\lean{creation\_adjoint}
+
+The creation operator is the adjoint of the annihilation operator: $\langle a^{\dagger}(f)\Phi $, Ψ$\rangle  = \langle \Phi $, a(f)Ψ$\rangle $ for all $\Phi $, Ψ in appropriate domains. TODO: State properly once unbounded operator adjoint interface from Analysis.UnboundedOperator.Adjoint is connected.
+
+\[
+  (_f : h) :
+    True
+\]
+
+\begin{leancode}
+theorem creation_adjoint (_f : h) :
+    True := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[ccr]
+\label{decl:ccr}
+\lean{ccr}
+
+\textbf{Canonical Commutation Relations (CCR):} [a(f), a\textasciicircum{}dag(g)] = <f, g> * I   for f, g in h.
+
+\[
+  (f g : h) (\Psi  : BoseFockSpace h) :
+    annihilation h f (creation h g \Psi ) -
+    creation h g (annihilation h f \Psi ) =
+    (inner (𝕜
+\]
+
+\begin{leancode}
+theorem ccr (f g : h) (Ψ : BoseFockSpace h) :
+    annihilation h f (creation h g Ψ) -
+    creation h g (annihilation h f Ψ) =
+    (inner (𝕜 := ℂ) f g : ℂ) • Ψ := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Physics/QFT/FreeField/FockSpace.lean}.
+\end{proof}
+
+\begin{definition}[instNormedAddCommGroup]
+\label{decl:instnormedaddcommgroup}
+\lean{instNormedAddCommGroup}
+
+The normed additive commutative group structure on the fermionic Fock space, inherited from the Hilbert-space direct sum of antisymmetric tensor powers.
+
+\begin{leancode}
+noncomputable instance instNormedAddCommGroup :
+    NormedAddCommGroup (FermiFockSpace h) := sorry
+    -- SORRY STATUS: NormedAddCommGroup instance for FermiFockSpace
+    -- DIFFICULTY: unknown
+    -- STRATEGY: Inherit from the Hilbert direct sum structure
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[instInnerProductSpace]
+\label{decl:instinnerproductspace}
+\lean{instInnerProductSpace}
+
+The inner product space structure on the fermionic Fock space.
+
+The inner product is the direct sum of inner products on each n-particle sector: <Psi, Phi> = sum\_n <Psi\_n, Phi\_n>\_\{h\textasciicircum{}\{tensor\_a n\}\}.
+
+\begin{leancode}
+noncomputable instance instInnerProductSpace :
+    InnerProductSpace ℂ (FermiFockSpace h) := sorry
+    -- SORRY STATUS: InnerProductSpace instance for FermiFockSpace
+    -- DIFFICULTY: unknown
+    -- STRATEGY: Inner product from Hilbert direct sum
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[instCompleteSpace]
+\label{decl:instcompletespace}
+\lean{instCompleteSpace}
+
+The fermionic Fock space is complete (a Hilbert space).
+
+\begin{leancode}
+noncomputable instance instCompleteSpace :
+    CompleteSpace (FermiFockSpace h) := sorry
+    -- SORRY STATUS: CompleteSpace instance for FermiFockSpace
+    -- DIFFICULTY: unknown
+    -- STRATEGY: Completeness from Hilbert direct sum
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[creation]
+\label{decl:creation}
+\lean{creation}
+
+Fermionic creation operator c\textasciicircum{}dagger(f) on F\_-(h) for f in h.
+
+(c\textasciicircum{}dagger(f) psi)\_n = sqrt(n+1) A\_n(f tensor psi\_\{n-1\})
+
+where A\_n is the antisymmetrization projection onto the n-particle sector. Unlike the bosonic case, applying c\textasciicircum{}dagger(f) twice gives zero (Pauli exclusion): c\textasciicircum{}dagger(f)\textasciicircum{}2 = 0. This encodes the fundamental principle that no two identical fermions can occupy the same quantum state.
+
+Reference: Reed \& Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7.
+
+\[
+  (f : h) :
+    FermiFockSpace h \to  FermiFockSpace h
+\]
+
+\begin{leancode}
+noncomputable def creation (f : h) :
+    FermiFockSpace h → FermiFockSpace h :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[annihilation]
+\label{decl:annihilation}
+\lean{annihilation}
+
+Fermionic annihilation operator c(f) on F\_-(h) for f in h.
+
+The adjoint of the fermionic creation operator c\textasciicircum{}dagger(f). Removes a particle with wavefunction f from the antisymmetric n-particle state by contraction in the first slot. Satisfies c(f)|0> = 0 (the vacuum contains no particles to annihilate).
+
+Reference: Reed \& Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7.
+
+\[
+  (f : h) :
+    FermiFockSpace h \to  FermiFockSpace h
+\]
+
+\begin{leancode}
+noncomputable def annihilation (f : h) :
+    FermiFockSpace h → FermiFockSpace h :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[car]
+\label{decl:car}
+\lean{car}
+
+\textbf{Canonical Anti-Commutation Relations (CAR):} \{c(f), c\textasciicircum{}dag(g)\} = <f, g> * I   for f, g in h.
+
+\[
+  (f g : h) (\Psi  : FermiFockSpace h) :
+    annihilation h f (creation h g \Psi ) +
+    creation h g (annihilation h f \Psi ) =
+    (inner (𝕜
+\]
+
+\begin{leancode}
+theorem car (f g : h) (Ψ : FermiFockSpace h) :
+    annihilation h f (creation h g Ψ) +
+    creation h g (annihilation h f Ψ) =
+    (inner (𝕜 := ℂ) f g : ℂ) • Ψ := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrystatus{Canonical anti-commutation relations}
+\sorrystrategy{Direct computation from fermionic creation/annihilation definitions acting on antisymmetric tensor sectors}
+\sorryreference{Reed \& Simon Vol. II, Ch. X.7}
+\end{sorry}
+
+\begin{theorem}[pauli\_exclusion]
+\label{decl:pauli-exclusion}
+\lean{pauli\_exclusion}
+
+The Pauli exclusion principle: c\textasciicircum{}dag(f)\textasciicircum{}2 = 0.
+
+\[
+  (f : h) (\Psi  : FermiFockSpace h) :
+    creation h f (creation h f \Psi ) = 0
+\]
+
+\begin{leancode}
+theorem pauli_exclusion (f : h) (Ψ : FermiFockSpace h) :
+    creation h f (creation h f Ψ) = 0 := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrystatus{Pauli exclusion principle}
+\sorrystrategy{Follows from antisymmetry: f wedge f = 0}
+\sorryreference{Folland, Quantum Field Theory, Ch. 4}
+\end{sorry}
+

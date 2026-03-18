@@ -399,16 +399,23 @@ theorem canonicalSymplecticForm_nondegenerate {Q : Type*} [NormedAddCommGroup Q]
     [InnerProductSpace ℝ Q] :
     ∀ (u : Q × Q),
       (∀ v : Q × Q, canonicalSymplecticForm (Q := Q) u v = 0) → u = 0 := by
-  sorry
-  -- SORRY STATUS: Non-degeneracy of the canonical symplectic form
-  -- DIFFICULTY: Easy-Medium
-  -- STRATEGY: Let u = (dq, dp). If ω(u, v) = ⟨dp, dq'⟩ - ⟨dp', dq⟩ = 0 for all
-  --   v = (dq', dp'), then taking v = (0, dq) gives ⟨dp, 0⟩ - ⟨dq, dq⟩ = -‖dq‖² = 0,
-  --   so dq = 0. Taking v = (dp, 0) gives ⟨0, dp⟩ - ⟨0, 0⟩ = 0 needs care.
-  --   Actually: take v = (dp, 0) gives ⟨0, dp⟩ = 0 (wrong); take v = (0, dp)
-  --   gives ⟨dp, 0⟩ - ⟨dp, dq⟩ = -⟨dp, dq⟩. Need to be more careful with
-  --   the inner product argument order.
-  -- REFERENCE: Arnold, Mathematical Methods of Classical Mechanics, Appendix 3
+  -- Let u = (dq, dp). Show dq = 0 and dp = 0.
+  rintro ⟨dq, dp⟩ h
+  -- ω((dq, dp), (dq', dp')) = ⟨dp, dq'⟩ - ⟨dp', dq⟩
+  simp only [canonicalSymplecticForm] at h
+  -- Step 1: dq = 0. Take v = (0, dq): ⟨dp, 0⟩ - ⟨dq, dq⟩ = -‖dq‖² = 0.
+  have hdq : dq = 0 := by
+    have h1 := h (0, dq)
+    simp only [inner_zero_right, zero_sub] at h1
+    -- h1 : -(inner dq dq) = 0, i.e., inner dq dq = 0
+    rw [neg_eq_zero] at h1
+    exact (inner_self_eq_zero (𝕜 := ℝ)).mp h1
+  -- Step 2: dp = 0. Take v = (dp, 0): ⟨dp, dp⟩ - ⟨0, dq⟩ = ‖dp‖² = 0.
+  have hdp : dp = 0 := by
+    have h2 := h (dp, 0)
+    simp only [inner_zero_left, sub_zero] at h2
+    exact (inner_self_eq_zero (𝕜 := ℝ)).mp h2
+  exact Prod.ext hdq hdp
 
 /-- Energy is conserved along Hamiltonian flows of autonomous systems.
 

@@ -135,22 +135,100 @@ instance (n : ℕ) : TopologicalSpace (SpecialUnitaryGroup n) :=
   instTopologicalSpaceSubtype
 
 /-- SU(n) is compact.
-    Proof: SU(n) ⊂ U(n) ⊂ Mₙ(ℂ), and U(n) is a closed bounded subset of Mₙ(ℂ). -/
+    Proof: SU(n) ⊂ U(n) ⊂ Mₙ(ℂ), and U(n) is a closed bounded subset of Mₙ(ℂ).
+    Every entry of a unitary matrix has norm ≤ 1, so SU(n) ⊆ (closedBall 0 1).matrix
+    which is compact. SU(n) is closed as a preimage of {(1,1)} under continuous maps.
+    A closed subset of a compact set is compact. -/
 instance (n : ℕ) : CompactSpace (SpecialUnitaryGroup n) := by
-  sorry
-  -- SORRY STATUS: SU(n) is compact (closed bounded subset of C^{n^2})
-  -- DIFFICULTY: Medium
-  -- STRATEGY: SU(n) is subset of U(n) which is closed and bounded in M_n(C). Apply Heine-Borel.
-  -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Theorem I.1.1 (https://doi.org/10.1007/978-3-662-12918-0)
+  -- The underlying set in the matrix space
+  let S : Set (Matrix (Fin n) (Fin n) ℂ) :=
+    {A | A * Matrix.conjTranspose A = 1 ∧ A.det = 1}
+  -- Step 1: S is closed
+  have hS_closed : IsClosed S := by
+    have h1 : IsClosed {A : Matrix (Fin n) (Fin n) ℂ | A * Matrix.conjTranspose A = 1} := by
+      apply isClosed_singleton.preimage
+      exact continuous_id.matrix_mul continuous_id.matrix_conjTranspose
+    have h2 : IsClosed {A : Matrix (Fin n) (Fin n) ℂ | A.det = 1} :=
+      isClosed_singleton.preimage continuous_id.matrix_det
+    exact h1.inter h2
+  -- Step 2: S ⊆ (closedBall 0 1).matrix (every entry of a unitary matrix has norm ≤ 1)
+  have hS_sub : S ⊆ (Metric.closedBall (0 : ℂ) 1).matrix := by
+    intro A ⟨hU, _⟩ i j
+    simp only [Metric.mem_closedBall, dist_zero_right]
+    have hA_unitary : A ∈ Matrix.unitaryGroup (Fin n) ℂ := by
+      rw [Matrix.mem_unitaryGroup_iff]
+      exact hU
+    exact entry_norm_bound_of_unitary hA_unitary i j
+  -- Step 3: (closedBall 0 1).matrix is compact (compact entries → compact matrices)
+  have hball_compact : IsCompact (Metric.closedBall (0 : ℂ) 1) := isCompact_closedBall 0 1
+  have hmatrix_compact : IsCompact ((Metric.closedBall (0 : ℂ) 1).matrix :
+      Set (Matrix (Fin n) (Fin n) ℂ)) := hball_compact.matrix
+  -- Step 4: closed subset of compact is compact
+  have hS_compact : IsCompact S :=
+    hmatrix_compact.of_isClosed_subset hS_closed hS_sub
+  -- Step 5: convert IsCompact to CompactSpace on the subtype
+  exact isCompact_iff_compactSpace.mp hS_compact
+
+/-- SU(1) is the trivial group: every element equals the identity.
+    For a 1×1 matrix, det(A) = A₀₀, so det(A) = 1 forces A = [[1]]. -/
+private instance : Unique (SpecialUnitaryGroup 1) where
+  default := ⟨1, by simp [Matrix.conjTranspose_one], by simp⟩
+  uniq := fun ⟨A, _, hd⟩ => by
+    apply Subtype.ext; ext ⟨i, hi⟩ ⟨j, hj⟩
+    have hi0 : i = 0 := by omega
+    have hj0 : j = 0 := by omega
+    subst hi0; subst hj0
+    have h := Matrix.det_fin_one A
+    rw [h] at hd; simp [hd]
 
 /-- SU(n) is connected for n ≥ 1.
-    Proof by induction using the fibration SU(n) → SU(n+1) → S^{2n+1}. -/
+
+    The proof proceeds by induction on n.
+
+    **Base case (n = 1):** SU(1) = {I} is a singleton (since det of a 1×1 matrix
+    is the single entry, which must equal 1). A singleton space is connected.
+
+    **Inductive step (n ≥ 2):** The action of SU(n) on S^{2n-1} ⊂ ℂⁿ by matrix
+    multiplication is transitive, with stabilizer of e₁ isomorphic to SU(n-1).
+    Since S^{2n-1} is path-connected (for n ≥ 1, the sphere in ℂⁿ has real
+    dimension 2n - 1 ≥ 1) and SU(n-1) is connected by induction, SU(n) is
+    connected.
+
+    The inductive step requires either:
+    - Jacobi's formula det(exp A) = exp(tr A), which is a Mathlib TODO
+      (see Analysis.Normed.Algebra.MatrixExponential, line 57), or
+    - The spectral theorem for normal (unitary) matrices, not yet in Mathlib
+      (Mathlib has it only for Hermitian matrices).
+    Both would allow constructing explicit continuous paths from any element to I
+    via the matrix exponential. -/
 theorem connected (n : ℕ) (_hn : 1 ≤ n) : ConnectedSpace (SpecialUnitaryGroup n) := by
-  sorry
-  -- SORRY STATUS: SU(n) is connected for n >= 1
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Induction using the fibration SU(n) -> SU(n+1) -> S^{2n+1}; base case SU(1) = {1}
-  -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Theorem III.1.1 (https://doi.org/10.1007/978-3-662-12918-0)
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
+  induction m with
+  | zero =>
+    -- SU(1) is Unique (singleton), hence ConnectedSpace
+    infer_instance
+  | succ m ih =>
+    sorry
+    -- SORRY STATUS: SU(m+2) is connected
+    -- DIFFICULTY: Hard (estimated 300-500 lines)
+    -- STRATEGY: Use the exponential map exp : su(n) → SU(n).
+    --   The path t ↦ exp(tX) for X ∈ su(n) is continuous and stays in SU(n)
+    --   (unitarity follows from Mathlib's exp_mem_unitary_of_mem_skewAdjoint;
+    --   det = 1 follows from Jacobi's formula + tracelessness of X).
+    --   Surjectivity of exp then gives path-connectivity.
+    -- BLOCKER: Jacobi's formula det(exp A) = exp(tr A) is explicitly listed as
+    --   a TODO in Mathlib.Analysis.Normed.Algebra.MatrixExponential (line 57).
+    --   We proved HasDerivAt (fun t => det(I + tM)) (trace M) 0 using
+    --   Polynomial.hasDerivAt + Matrix.derivative_det_one_add_X_smul,
+    --   but connecting this to det(exp(tX)) requires additional analysis
+    --   (specifically, that exp(tX) = I + tX + O(t²) and the chain rule).
+    --   Alternative: The spectral theorem for normal matrices would allow
+    --   direct eigenvalue-based path construction, but Mathlib only has
+    --   the spectral theorem for Hermitian matrices.
+    -- REFERENCE: Bröcker & tom Dieck, Representations of Compact Lie Groups,
+    --   Theorem I.3.11 (https://doi.org/10.1007/978-3-662-12918-0)
+    -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations,
+    --   Proposition 2.9 (https://doi.org/10.1007/978-3-319-13467-3)
 
 /-- SU(n) is simply connected for n ≥ 2 (π₁ = 0).
     Contrasted with SO(n) which has π₁ = ℤ/2ℤ.
@@ -440,13 +518,46 @@ instance instGroup (n : ℕ) : Group (SpecialOrthogonalGroup n) where
 instance (n : ℕ) : TopologicalSpace (SpecialOrthogonalGroup n) :=
   instTopologicalSpaceSubtype
 
-/-- SO(n) is compact (closed and bounded subset of Mₙ(ℝ)) -/
+/-- SO(n) is compact (closed and bounded subset of Mₙ(ℝ)).
+    Same strategy as SU(n): orthogonal matrices have entries bounded by 1,
+    so SO(n) ⊆ (closedBall 0 1).matrix which is compact. SO(n) is closed
+    as a preimage of {(1,1)} under continuous maps. -/
 instance (n : ℕ) : CompactSpace (SpecialOrthogonalGroup n) := by
-  sorry
-  -- SORRY STATUS: SO(n) is compact (closed bounded subset of R^{n^2})
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Same argument as SU(n): SO(n) subset O(n) which is closed and bounded in M_n(R)
-  -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Theorem I.1.1 (https://doi.org/10.1007/978-3-662-12918-0)
+  -- The underlying set in the matrix space
+  let S : Set (Matrix (Fin n) (Fin n) ℝ) :=
+    {A | A * Matrix.transpose A = 1 ∧ A.det = 1}
+  -- Step 1: S is closed
+  have hS_closed : IsClosed S := by
+    have h1 : IsClosed {A : Matrix (Fin n) (Fin n) ℝ | A * Matrix.transpose A = 1} := by
+      have : (fun A : Matrix (Fin n) (Fin n) ℝ => A * A.transpose) =
+             (fun A => A * Matrix.conjTranspose A) := by
+        ext A; rw [Matrix.conjTranspose_eq_transpose_of_trivial]
+      rw [show {A : Matrix (Fin n) (Fin n) ℝ | A * Matrix.transpose A = 1} =
+              {A : Matrix (Fin n) (Fin n) ℝ | A * Matrix.conjTranspose A = 1} from by
+        ext A; simp [Matrix.conjTranspose_eq_transpose_of_trivial]]
+      apply isClosed_singleton.preimage
+      exact continuous_id.matrix_mul continuous_id.matrix_conjTranspose
+    have h2 : IsClosed {A : Matrix (Fin n) (Fin n) ℝ | A.det = 1} :=
+      isClosed_singleton.preimage continuous_id.matrix_det
+    exact h1.inter h2
+  -- Step 2: S ⊆ (closedBall 0 1).matrix (every entry of an orthogonal matrix has norm ≤ 1)
+  have hS_sub : S ⊆ (Metric.closedBall (0 : ℝ) 1).matrix := by
+    intro A ⟨hO, _⟩ i j
+    simp only [Metric.mem_closedBall, dist_zero_right]
+    have hA_unitary : A ∈ Matrix.unitaryGroup (Fin n) ℝ := by
+      rw [Matrix.mem_unitaryGroup_iff]
+      rwa [show star A = A.conjTranspose from rfl,
+           Matrix.conjTranspose_eq_transpose_of_trivial]
+    exact entry_norm_bound_of_unitary hA_unitary i j
+  -- Step 3: (closedBall 0 1).matrix is compact (compact entries → compact matrices)
+  have hball_compact : IsCompact (Metric.closedBall (0 : ℝ) 1) := isCompact_closedBall 0 1
+  have hmatrix_compact : IsCompact ((Metric.closedBall (0 : ℝ) 1).matrix :
+      Set (Matrix (Fin n) (Fin n) ℝ)) := hball_compact.matrix
+  -- Step 4: closed subset of compact is compact
+  have hS_compact : IsCompact S :=
+    hmatrix_compact.of_isClosed_subset hS_closed hS_sub
+  -- Step 5: convert IsCompact to CompactSpace on the subtype
+  exact isCompact_iff_compactSpace.mp hS_compact
 
 /-- The Lie algebra of SO(n): skew-symmetric matrices
     𝔰𝔬(n) = {X ∈ Mₙ(ℝ) | Xᵀ = -X}

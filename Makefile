@@ -13,7 +13,7 @@
 #   make sorry-ready   List ready-to-attempt sorry's
 #   make latex         Generate publishable LaTeX blueprints
 
-.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready deploy sync-srht blueprints latex vacuous audit clean
+.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready deploy sync-srht blueprints latex vacuous audit emit clean
 
 help:
 	@echo "PhysProof Commands"
@@ -32,6 +32,7 @@ help:
 	@echo "  make latex         Generate publishable LaTeX blueprints"
 	@echo "  make vacuous       Detect vacuous theorem statements"
 	@echo "  make audit         Run integrity audit (parse @audit tags)"
+	@echo "  make emit          Emit usage stats to dashboard (auto-queries API)"
 	@echo "  make deploy        Deploy dashboard to physproof.thisness.us"
 	@echo "  make sync-srht     Sync Lean+journals to SourceHut"
 	@echo "  make clean         Clean build artifacts"
@@ -88,6 +89,9 @@ sorry-list:
 
 sorry-ready:
 	@python3 scripts/update-sorry.py --list-ready
+
+emit:
+	@bash scripts/emit-stats.sh
 
 deploy:
 	@bash scripts/deploy-dashboard.sh

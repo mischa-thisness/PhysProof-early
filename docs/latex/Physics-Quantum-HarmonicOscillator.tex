@@ -1,0 +1,327 @@
+\section{Physics.Quantum.HarmonicOscillator}
+\label{mod:physics-quantum-harmonicoscillator}
+\lean{Physics.Quantum.HarmonicOscillator}
+
+\subsection*{Quantum Harmonic Oscillator and Fock Space}
+
+The quantum harmonic oscillator is the cornerstone of quantum field
+theory.  Its Hilbert space -- the Fock space -- describes systems with
+variable particle number.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{creationOp}      : a-dagger = (x-hat - i p-hat) / sqrt(2) (raises the quantum number)
+  \item \lean{annihilationOp}  : a = (x-hat + i p-hat) / sqrt(2) (lowers the quantum number)
+  \item \lean{numberOp}        : N = a-dagger a (counts excitations)
+  \item \lean{HO\_Hamiltonian}  : H = hbar omega (N + 1/2) = hbar omega (a-dagger a + 1/2)
+  \item \lean{hermiteFunction} : the energy eigenstates phi\_n forming an ONB of L\textasciicircum{}2(R)
+  \item \lean{coherentState}   : eigenstates of the annihilation operator
+\end{itemize}
+
+\subsubsection*{Sorry status}
+
+All proofs are \lean{sorry}-filled.
+
+\noindent\textit{Progress: 1/7 resolved (14\%).}
+
+\begin{definition}[HO\_Hilbert]
+\label{decl:ho-hilbert}
+\lean{HO\_Hilbert}
+
+The one-dimensional harmonic oscillator Hilbert space $L^2(\mathbb{R}$, $\mathbb{C})$.
+
+\begin{leancode}
+noncomputable abbrev HO_Hilbert :=
+  MeasureTheory.Lp ℂ 2 (MeasureTheory.MeasureSpace.volume (α := ℝ))
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[positionOp]
+\label{decl:positionop}
+\lean{positionOp}
+
+The position operator x̂$\psi (x) = x$ · $\psi (x)$ on $L^2(\mathbb{R})$.
+
+\[
+  \mathbb{C}) * \psi  x
+\]
+
+\begin{leancode}
+noncomputable def positionOp : (ℝ → ℂ) → (ℝ → ℂ) :=
+  fun ψ x => (x : ℂ) * ψ x
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[momentumOp]
+\label{decl:momentumop}
+\lean{momentumOp}
+
+The momentum operator p̂$\psi (x) = −i$ $\partial \psi /\partial x$ on $L^2(\mathbb{R})$.
+
+\begin{leancode}
+noncomputable def momentumOp : (ℝ → ℂ) → (ℝ → ℂ) :=
+  fun ψ x => -Complex.I * deriv ψ x
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[creationOp]
+\label{decl:creationop}
+\lean{creationOp}
+
+The creation operator a† = (x̂ − ip̂) / √2.
+
+a†|$n\rangle  = √(n+1) |n+1\rangle $
+
+\begin{leancode}
+noncomputable def creationOp : (ℝ → ℂ) → (ℝ → ℂ) :=
+  fun ψ x =>
+    (1 / Real.sqrt 2) • (positionOp ψ x - Complex.I * momentumOp ψ x)
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[annihilationOp]
+\label{decl:annihilationop}
+\lean{annihilationOp}
+
+The annihilation operator a = (x̂ + ip̂) / √2.
+
+a|$n\rangle  = √n |n−1\rangle $ (and a|0$\rangle  = 0)$.
+
+\begin{leancode}
+noncomputable def annihilationOp : (ℝ → ℂ) → (ℝ → ℂ) :=
+  fun ψ x =>
+    (1 / Real.sqrt 2) • (positionOp ψ x + Complex.I * momentumOp ψ x)
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[xp\_commutator]
+\label{decl:xp-commutator}
+\lean{xp\_commutator}
+
+The position-momentum commutation relation: [x̂, p̂]$\psi (x) = i\psi (x)$. This is the fundamental CCR in position representation.
+
+\[
+  (\psi  : \mathbb{R} \to  \mathbb{C}) (h\psi  : Differentiable \mathbb{R} \psi ) (x : \mathbb{R}) :
+    positionOp (momentumOp \psi ) x - momentumOp (positionOp \psi ) x = Complex.I * \psi  x
+\]
+
+\begin{leancode}
+theorem xp_commutator (ψ : ℝ → ℂ) (hψ : Differentiable ℝ ψ) (x : ℝ) :
+    positionOp (momentumOp ψ) x - momentumOp (positionOp ψ) x = Complex.I * ψ x := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[ccr]
+\label{decl:ccr}
+\lean{ccr}
+
+The canonical commutation relation (CCR): [a, a†] = 1.
+
+That is, a a† $\psi $ − a† a $\psi  = \psi $ for all $\psi $ in the common domain. Requires $C^2$ since computing a(a†$\psi )$ differentiates a†$\psi $, which involves $\psi '$.
+
+\[
+  (\psi  : \mathbb{R} \to  \mathbb{C}) (h\psi  : ContDiff \mathbb{R} 2 \psi ) (x : \mathbb{R}) :
+    annihilationOp (creationOp \psi ) x - creationOp (annihilationOp \psi ) x = \psi  x
+\]
+
+\begin{leancode}
+theorem ccr (ψ : ℝ → ℂ) (hψ : ContDiff ℝ 2 ψ) (x : ℝ) :
+    annihilationOp (creationOp ψ) x - creationOp (annihilationOp ψ) x = ψ x := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Physics/Quantum/HarmonicOscillator.lean}.
+\end{proof}
+
+\begin{definition}[numberOp]
+\label{decl:numberop}
+\lean{numberOp}
+
+The number operator N = a dagger a, which counts the excitation level.
+
+The number operator is the composition of creation followed by annihilation. Its eigenvalues are the non-negative integers: N|n> = n|n>, where |n> is the n-th Hermite function. In quantum field theory, the eigenvalue n represents the number of particles (quanta) in the state.
+
+The spectrum of N is exactly \{0, 1, 2, ...\}, which is discrete -- this is the simplest example of a "spectral gap" (the gap between eigenvalues 0 and 1 is exactly 1).
+
+Reference: Sakurai, Modern Quantum Mechanics, Ch. 2.
+
+\begin{leancode}
+noncomputable def numberOp : (ℝ → ℂ) → (ℝ → ℂ) :=
+  fun ψ => creationOp (annihilationOp ψ)
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[HO\_Hamiltonian]
+\label{decl:ho-hamiltonian}
+\lean{HO\_Hamiltonian}
+
+The harmonic oscillator Hamiltonian H = $\omega (N + 1/2)$ in natural units.
+
+H = $\omega (a^{\dagger}a + 1/2)$.
+
+\[
+  (\omega  : \mathbb{R}) (_h\omega  : 0 < \omega ) : (\mathbb{R} \to  \mathbb{C}) \to  (\mathbb{R} \to  \mathbb{C})
+  fun \psi  x => \omega  • (numberOp \psi  x + (1/2) • \psi  x)
+\]
+
+\begin{leancode}
+noncomputable def HO_Hamiltonian (ω : ℝ) (_hω : 0 < ω) : (ℝ → ℂ) → (ℝ → ℂ) :=
+  fun ψ x => ω • (numberOp ψ x + (1/2) • ψ x)
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[hermiteFunction]
+\label{decl:hermitefunction}
+\lean{hermiteFunction}
+
+The n-th Hermite function $\varphi _n$.
+
+$\varphi _n(x) = (2^n$ n! √$\pi )^{-1/2}$ H\_n(x) e\textasciicircum{}\{-$x^2/2}$
+
+where H\_n is the n-th Hermite polynomial.
+
+\[
+  (n : \mathbb{N}) : \mathbb{R} \to  \mathbb{C}
+\]
+
+\begin{leancode}
+noncomputable def hermiteFunction (n : ℕ) : ℝ → ℂ :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[hermiteFunction\_eigenstate]
+\label{decl:hermitefunction-eigenstate}
+\lean{hermiteFunction\_eigenstate}
+
+Hermite functions are eigenstates of the number operator: N $\varphi _n = n$ $\varphi _n$.
+
+\[
+  (n : \mathbb{N}) (x : \mathbb{R}) :
+    numberOp (hermiteFunction n) x = (n : \mathbb{C}) * hermiteFunction n x
+\]
+
+\begin{leancode}
+theorem hermiteFunction_eigenstate (n : ℕ) (x : ℝ) :
+    numberOp (hermiteFunction n) x = (n : ℂ) * hermiteFunction n x := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Medium -- induction on n using CCR}
+\sorrystatus{N|n> = n|n>}
+\sorrystrategy{Base case: N|0> = a-dagger a|0> = 0. Inductive step: use [N, a-dagger] = a-dagger (from CCR) to show N|n+1> = (n+1)|n+1>}
+\sorryreference{[Reed \& Simon Vol. I, Ex. II.17](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)}
+\end{sorry}
+
+\begin{theorem}[hermiteFunction\_orthonormal]
+\label{decl:hermitefunction-orthonormal}
+\lean{hermiteFunction\_orthonormal}
+
+Hermite functions form an orthonormal system in $L^2(\mathbb{R})$.
+
+\[
+  (m n : \mathbb{N}) :
+    \int  x : \mathbb{R}, starRingEnd \mathbb{C} (hermiteFunction m x) * hermiteFunction n x =
+    if m = n then 1 else 0
+\]
+
+\begin{leancode}
+theorem hermiteFunction_orthonormal (m n : ℕ) :
+    ∫ x : ℝ, starRingEnd ℂ (hermiteFunction m x) * hermiteFunction n x =
+    if m = n then 1 else 0 := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Hard -- requires Gaussian integrals and Hermite polynomial theory}
+\sorrystatus{Orthonormality of Hermite functions}
+\sorrystrategy{Use the recurrence relation for Hermite polynomials and compute Gaussian integrals integral H\_m(x) H\_n(x) e\textasciicircum{}\{-x\textasciicircum{}2\} dx}
+\sorryreference{[Reed \& Simon Vol. I, Ex. II.17](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)}
+\end{sorry}
+
+\begin{theorem}[HO\_ground\_state\_energy]
+\label{decl:ho-ground-state-energy}
+\lean{HO\_ground\_state\_energy}
+
+The ground state energy of the harmonic oscillator is ℏ$\omega /2$.
+
+The vacuum |0$\rangle  = \varphi _0$ satisfies H|0$\rangle  = (\omega /2)|0\rangle $.
+
+\[
+  (\omega  : \mathbb{R}) (h\omega  : 0 < \omega ) (x : \mathbb{R}) :
+    HO_Hamiltonian \omega  h\omega  (hermiteFunction 0) x =
+    (\omega  / 2 : \mathbb{C}) * hermiteFunction 0 x
+\]
+
+\begin{leancode}
+theorem HO_ground_state_energy (ω : ℝ) (hω : 0 < ω) (x : ℝ) :
+    HO_Hamiltonian ω hω (hermiteFunction 0) x =
+    (ω / 2 : ℂ) * hermiteFunction 0 x := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Medium -- compute a phi\_0 = 0 and use H = omega(N + 1/2)}
+\sorrystatus{Zero-point energy hbar omega / 2}
+\sorrystrategy{Show a|0> = 0 (annihilation of vacuum), then H|0> = omega(0 + 1/2)|0>}
+\sorryreference{[Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280), Ch. 2}
+\end{sorry}
+
+\begin{definition}[coherentState]
+\label{decl:coherentstate}
+\lean{coherentState}
+
+A coherent state |$\alpha \rangle $ is an eigenstate of the annihilation operator: a|$\alpha \rangle  = \alpha |\alpha \rangle $ for $\alpha  \in  \mathbb{C}$.
+
+Coherent states minimise the Heisenberg uncertainty.
+
+\[
+  (\alpha  : \mathbb{C}) : \mathbb{R} \to  \mathbb{C}
+\]
+
+\begin{leancode}
+noncomputable def coherentState (α : ℂ) : ℝ → ℂ :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[coherentState\_eigenstate]
+\label{decl:coherentstate-eigenstate}
+\lean{coherentState\_eigenstate}
+
+Coherent states are eigenstates of the annihilation operator.
+
+\[
+  (\alpha  : \mathbb{C}) (x : \mathbb{R}) :
+    annihilationOp (coherentState \alpha ) x = \alpha  * coherentState \alpha  x
+\]
+
+\begin{leancode}
+theorem coherentState_eigenstate (α : ℂ) (x : ℝ) :
+    annihilationOp (coherentState α) x = α * coherentState α x := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Medium -- follows from the series definition}
+\sorrystatus{a|alpha> = alpha|alpha>}
+\sorrystrategy{Apply annihilation operator to the series, use a|n> = sqrt(n)|n-1> to shift the index and recover alpha times the original series}
+\sorryreference{[Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280), Ch. 2}
+\end{sorry}
+

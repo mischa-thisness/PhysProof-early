@@ -180,18 +180,20 @@ $PREV_JOURNAL
 ## Your instructions for this session
 
 1. **Read this briefing AND \`EMIT-PROTOCOL.md\`** — you must emit live events during work
-2. **If build is broken**: fix compilation errors first
-3. **Check Hypothesis annotations above** — if any are relevant to the session's proving or tooling work, emit an insight event:
+2. **Emit session_start with your strategy** (single combined event — do NOT emit a separate strategy event):
+   \`./scripts/emit.sh session_start "$SESSION_ID" "Your session strategy here"\`
+3. **If build is broken**: fix compilation errors first
+4. **Check Hypothesis annotations above** — if any are relevant to the session's proving or tooling work, emit an insight event:
    \`./scripts/emit.sh insight <target> "[hypothesis] <what the annotation contributes>"\`
    Incorporate relevant annotations into your approach (references, strategies, corrections from papers).
-4. **Otherwise**: pick the top-ranked ready sorry from the targets above
-5. **Work loop**: edit → \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) → emit events → fix → repeat
-6. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session (strategy, attempt, code, error, insight, proved, stuck, build). Aim for 10-20 events per session.
-7. **Before ending**, write \`$SESSION_FILE\` using the template in \`JOURNAL/TEMPLATE.md\`.
+5. **Otherwise**: pick the top-ranked ready sorry from the targets above
+6. **Work loop**: edit → \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) → emit events → fix → repeat
+7. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session (strategy, attempt, code, error, insight, proved, stuck, build). Aim for 10-20 events per session.
+8. **Before ending**, write \`$SESSION_FILE\` using the template in \`JOURNAL/TEMPLATE.md\`.
    Include a \`## Hypothesis annotations\` section listing which annotations were used and how.
    Update \`.sorry-db\` for any sorry you touched:
    \`python3 scripts/update-sorry.py <name> --status done\`
-8. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
+9. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
    This handles: sorry scan → CLAUDE.md update → journal bridge → git commit/push → dashboard sync → SourceHut sync.
    **NEVER manually git commit/push or sync dashboard/SourceHut separately.**
 BRIEF
@@ -202,9 +204,13 @@ BRIEF
 echo "-> Syncing dashboard..."
 SKIP_BUILD=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
 
-# 10. Emit session_start event to dashboard
-echo "-> Emitting session_start to dashboard..."
-bash scripts/emit.sh session_start "$SESSION_ID" "Starting session $SESSION_ID" 2>/dev/null || true
+# 10. session_start event is emitted by Claude after reading the briefing,
+#     combined with the session strategy into a single event.
+#     See EMIT-PROTOCOL.md for details.
+
+# 11. Emit initial context and usage stats
+echo "-> Emitting initial usage stats..."
+bash scripts/emit-stats.sh 2>/dev/null || true
 
 echo ""
 echo "  Build:    $([ "$ERRORS" -eq 0 ] && echo "✅ Clean" || echo "❌ $ERRORS errors")"

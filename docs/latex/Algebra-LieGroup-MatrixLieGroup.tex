@@ -1,0 +1,542 @@
+\section{Algebra.LieGroup.MatrixLieGroup}
+\label{mod:algebra-liegroup-matrixliegroup}
+\lean{Algebra.LieGroup.MatrixLieGroup}
+
+\subsection*{Matrix Lie Groups: SU(n) and SO(n)}
+
+This file defines the classical matrix Lie groups that appear in gauge theories
+and studies their basic properties as Lie groups, including the Lie algebra,
+exponential map, and key structural results.
+
+\subsubsection*{Connection to Yang-Mills}
+
+The gauge group G of any Yang-Mills theory is a compact simple Lie group,
+and the physically relevant cases are all matrix Lie groups. SU(3) is the
+gauge group of quantum chromodynamics (QCD) -- its 8-dimensional Lie algebra
+su(3) gives rise to 8 gluon fields. SU(2) is the weak isospin group.
+U(1) is the electromagnetic gauge group. The Killing form on the Lie algebra
+(proved negative definite here for su(n)) defines the inner product
+Tr(F wedge *F) in the Yang-Mills action.
+
+\subsubsection*{Groups defined}
+
+\begin{itemize}
+  \item \lean{SpecialUnitaryGroup} -- SU(n) = \{A in GL(n,C) | A\textasciicircum{}dag A = 1, det(A) = 1\}
+  \item Physics: SU(2) = weak force, SU(3) = strong force (QCD)
+  \item \lean{SpecialOrthogonalGroup} -- SO(n) = \{A in GL(n,R) | A\textasciicircum{}T A = 1, det(A) = 1\}
+  \item Physics: SO(3) = SU(2)/Z\_2 = spatial rotations
+\end{itemize}
+
+\subsubsection*{Relations to Mathlib}
+
+Mathlib has:
+\begin{itemize}
+  \item \lean{Matrix.SpecialLinearGroup} -- SL(n, R)
+  \item \lean{Matrix.unitaryGroup} -- U(n, C) = \{A | A\textasciicircum{}dag A = 1\}
+  \item \lean{Matrix.specialOrthogonalGroup} (or similar)
+\end{itemize}
+
+We build on these and add Lie group structure where Mathlib is incomplete.
+
+\noindent\textit{Progress: 6/10 resolved (60\%).}
+
+\begin{definition}[SpecialUnitaryGroup]
+\label{decl:specialunitarygroup}
+\lean{SpecialUnitaryGroup}
+
+The special unitary group SU(n).
+
+SU(n) = \{A $\in $ Mₙ($\mathbb{C}) | A^{\dagger}A = 1$, det A = 1\}
+
+As a smooth manifold, SU(n) has dimension $n^2 - 1$. Special cases: - SU(1) = \{1\} (trivial) - SU(2) ≅ $S^3$ (3-sphere, as a manifold) - SU(3) has dimension 8 (the 8 gluons of QCD)
+
+Note: Mathlib's $Matrix.unitaryGroup n \mathbb{C}$ gives U(n). SU(n) is the subgroup with det = 1.
+
+\[
+  (n : \mathbb{N}) : \mathsf{Type}
+  { A : Matrix (Fin n) (Fin n) \mathbb{C} //
+    A * Matrix.conjTranspose A = 1 \land  A.det = 1 }
+\]
+
+\begin{leancode}
+def SpecialUnitaryGroup (n : ℕ) : Type :=
+  { A : Matrix (Fin n) (Fin n) ℂ //
+    A * Matrix.conjTranspose A = 1 ∧ A.det = 1 }
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[instGroup]
+\label{decl:instgroup}
+\lean{instGroup}
+
+SU(n) is a group under matrix multiplication
+
+\[
+  (n : \mathbb{N}) : Group (SpecialUnitaryGroup n) where
+  mul A B
+\]
+
+\begin{leancode}
+instance instGroup (n : ℕ) : Group (SpecialUnitaryGroup n) where
+  mul A B := ⟨A.val * B.val, by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[(n]
+\label{decl:(n}
+\lean{(n}
+
+SU(n) has a topology as a subspace of Mₙ($\mathbb{C})$ ≅ $\mathbb{C}^{n^2}$
+
+\[
+  TopologicalSpace (SpecialUnitaryGroup n)
+  instTopologicalSpaceSubtype
+\]
+
+\begin{leancode}
+instance (n : ℕ) : TopologicalSpace (SpecialUnitaryGroup n) :=
+  instTopologicalSpaceSubtype
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[(n]
+\label{decl:(n}
+\lean{(n}
+
+SU(n) is compact. Proof: SU(n) $\subset $ U(n) $\subset $ Mₙ($\mathbb{C})$, and U(n) is a closed bounded subset of Mₙ($\mathbb{C})$.
+
+\[
+  CompactSpace (SpecialUnitaryGroup n)
+\]
+
+\begin{leancode}
+instance (n : ℕ) : CompactSpace (SpecialUnitaryGroup n) := by
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[connected]
+\label{decl:connected}
+\lean{connected}
+
+SU(n) is connected for n $\ge $ 1. Proof by induction using the fibration SU(n) $\to $ SU(n+1) $\to $ S\textasciicircum{}\{2n+1\}.
+
+\[
+  (n : \mathbb{N}) (_hn : 1 \le  n) : ConnectedSpace (SpecialUnitaryGroup n)
+\]
+
+\begin{leancode}
+theorem connected (n : ℕ) (_hn : 1 ≤ n) : ConnectedSpace (SpecialUnitaryGroup n) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Hard}
+\sorrystatus{SU(n) is connected for n >= 1}
+\sorrystrategy{Induction using the fibration SU(n) -> SU(n+1) -> S\textasciicircum{}\{2n+1\}; base case SU(1) = \{1\}}
+\sorryreference{Brocker \& tom Dieck, Representations of Compact Lie Groups, Theorem III.1.1 (https://doi.org/10.1007/978-3-662-12918-0)}
+\end{sorry}
+
+\begin{theorem}[simply\_connected]
+\label{decl:simply-connected}
+\lean{simply\_connected}
+
+SU(n) is simply connected for n $\ge $ 2 ($\pi _1 = 0)$. Contrasted with SO(n) which has $\pi _1 = \mathbb{Z}/2\mathbb{Z}$.
+
+\[
+  (n : \mathbb{N}) (_hn : 2 \le  n) :
+    True
+\]
+
+\begin{leancode}
+theorem simply_connected (n : ℕ) (_hn : 2 ≤ n) :
+    True := by -- Placeholder: π₁(SU(n)) = 0, but fundamental group not in Mathlib
+\end{leancode}
+
+\end{theorem}
+
+\begin{definition}[LieAlg]
+\label{decl:liealg}
+\lean{LieAlg}
+
+The Lie algebra of SU(n): the skew-Hermitian traceless matrices 𝔰𝔲(n) = \{X $\in $ Mₙ($\mathbb{C}) | X^{\dagger} = -X$, Tr(X) = 0\}
+
+This has real dimension $n^2 - 1$. The Lie bracket is [X, Y] = XY - YX.
+
+\[
+  (n : \mathbb{N}) : \mathsf{Type}
+  { X : Matrix (Fin n) (Fin n) \mathbb{C} //
+    Matrix.conjTranspose X = -X \land  X.trace = 0 }
+\]
+
+\begin{leancode}
+def LieAlg (n : ℕ) : Type :=
+  { X : Matrix (Fin n) (Fin n) ℂ //
+    Matrix.conjTranspose X = -X ∧ X.trace = 0 }
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[liealgebra\_dim]
+\label{decl:liealgebra-dim}
+\lean{liealgebra\_dim}
+
+The Lie algebra has dimension $n^2 - 1$ over $\mathbb{R}$
+
+\[
+  (n : \mathbb{N}) (_hn : 1 \le  n) :
+    True
+\]
+
+\begin{leancode}
+theorem liealgebra_dim (n : ℕ) (_hn : 1 ≤ n) :
+    True := by -- Placeholder: Module.rank ℝ (LieAlg n) = n^2 - 1
+\end{leancode}
+
+\end{theorem}
+
+\begin{definition}[expMap]
+\label{decl:expmap}
+\lean{expMap}
+
+The exponential map exp : 𝔰𝔲(n) $\to $ SU(n) is defined by the matrix exponential. It maps X $\mapsto $ e\textasciicircum{}X = $\Sigma $ Xᵏ/k! For X $\in $ 𝔰𝔲(n): (e\textasciicircum{}X)† = e\textasciicircum{}\{X†\} = e\textasciicircum{}\{-X\} = (e\textasciicircum{}X)⁻$^1$, so e\textasciicircum{}X $\in $ U(n). det(e\textasciicircum{}X) = e\textasciicircum{}\{Tr(X)\} = e\textasciicircum{}0 = 1, so e\textasciicircum{}X $\in $ SU(n).
+
+\[
+  (n : \mathbb{N}) (X : LieAlg n) : SpecialUnitaryGroup n
+  open NormedSpace in
+  letI : IsTopologicalRing (Matrix (Fin n) (Fin n) \mathbb{C})
+  \langle exp X.val,
+\]
+
+\begin{leancode}
+noncomputable def expMap (n : ℕ) (X : LieAlg n) : SpecialUnitaryGroup n :=
+  open NormedSpace in
+  letI : IsTopologicalRing (Matrix (Fin n) (Fin n) ℂ) := Matrix.topologicalRing
+  ⟨exp X.val, by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[T₁]
+\label{decl:t₁}
+\lean{T₁}
+
+$T_1 = \sigma _1/(2i) = [[0$, i/2], [i/2, 0]] (skew-Hermitian, traceless)
+
+\begin{leancode}
+def T₁ : LieAlg 2 :=
+  ⟨!![0, Complex.I/2; Complex.I/2, 0], by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[T₂]
+\label{decl:t₂}
+\lean{T₂}
+
+$T_2 = \sigma _2/(2i) = [[0$, 1/2], [-1/2, 0]] (skew-Hermitian, traceless)
+
+\begin{leancode}
+def T₂ : LieAlg 2 :=
+  ⟨!![0, 1/2; -1/2, 0], by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[T₃]
+\label{decl:t₃}
+\lean{T₃}
+
+$T_3 = \sigma _3/(2i) = [[i/2$, 0], [0, -i/2]] (skew-Hermitian, traceless)
+
+\[
+  \mathbb{C}), 0; 0, -(Complex.I/2)],
+\]
+
+\begin{leancode}
+def T₃ : LieAlg 2 :=
+  ⟨!![(Complex.I/2 : ℂ), 0; 0, -(Complex.I/2)], by
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[pauli\_commutation\_relations]
+\label{decl:pauli-commutation-relations}
+\lean{pauli\_commutation\_relations}
+
+The SU(2) generators satisfy [T\_a, T\_b] = $\varepsilon _{abc}$ T\_c (times i, depending on convention)
+
+\begin{leancode}
+theorem pauli_commutation_relations :
+    True := by -- Placeholder: [T₁, T₂] = i T₃, etc.
+\end{leancode}
+
+\end{theorem}
+
+\begin{definition}[killingForm]
+\label{decl:killingform}
+\lean{killingForm}
+
+The Killing form on 𝔰𝔲(n): κ(X, Y) = Tr(ad\_X $\circ $ ad\_Y) = 2n Tr(XY). This is negative definite (as expected for a compact simple Lie algebra), so 𝔰𝔲(n) is the Lie algebra of a compact simple Lie group. Note: For X $\in $ 𝔰𝔲(n), Tr($X^2) = -\Sigma |Xᵢⱼ|^2 \le  0$, so κ(X,X) = 2n·Tr($X^2) \le  0$.
+
+\[
+  (n : \mathbb{N}) (X Y : LieAlg n) : \mathbb{R}
+  2 * (n : \mathbb{R}) * (Matrix.trace (X.val * Y.val)).re
+\]
+
+\begin{leancode}
+noncomputable def killingForm (n : ℕ) (X Y : LieAlg n) : ℝ :=
+  2 * (n : ℝ) * (Matrix.trace (X.val * Y.val)).re
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[killingForm\_negative\_definite]
+\label{decl:killingform-negative-definite}
+\lean{killingForm\_negative\_definite}
+
+The Killing form is negative definite on 𝔰𝔲(n)
+
+\[
+  (n : \mathbb{N}) (hn : 2 \le  n) :
+    \forall  X : LieAlg n, X.val \ne  0 \to  killingForm n X X < 0
+\]
+
+\begin{leancode}
+theorem killingForm_negative_definite (n : ℕ) (hn : 2 ≤ n) :
+    ∀ X : LieAlg n, X.val ≠ 0 → killingForm n X X < 0 := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Algebra/LieGroup/MatrixLieGroup.lean}.
+\end{proof}
+
+\begin{definition}[SpecialOrthogonalGroup]
+\label{decl:specialorthogonalgroup}
+\lean{SpecialOrthogonalGroup}
+
+The special orthogonal group SO(n).
+
+SO(n) = \{A $\in $ Mₙ($\mathbb{R}) | AᵀA = 1$, det A = 1\}
+
+As a smooth manifold, SO(n) has dimension n(n-1)/2. Special cases: - SO(2) ≅ $S^1 = U(1)$ (circle group, rotations in a plane) - SO(3) ≅ SU(2)/$\mathbb{Z}_2$ ≅ $\mathbb{R}P^3$ (rotations in 3D space) - SO(4) ≅ (SU(2) $\times $ SU(2)) / $\mathbb{Z}_2$
+
+Note: Mathlib has \lean{Matrix.specialOrthogonalGroup}
+
+\[
+  (n : \mathbb{N}) : \mathsf{Type}
+  { A : Matrix (Fin n) (Fin n) \mathbb{R} //
+    A * Matrix.transpose A = 1 \land  A.det = 1 }
+\]
+
+\begin{leancode}
+def SpecialOrthogonalGroup (n : ℕ) : Type :=
+  { A : Matrix (Fin n) (Fin n) ℝ //
+    A * Matrix.transpose A = 1 ∧ A.det = 1 }
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[instGroup]
+\label{decl:instgroup}
+\lean{instGroup}
+
+SO(n) is a group under matrix multiplication
+
+\[
+  (n : \mathbb{N}) : Group (SpecialOrthogonalGroup n) where
+  mul A B
+\]
+
+\begin{leancode}
+instance instGroup (n : ℕ) : Group (SpecialOrthogonalGroup n) where
+  mul A B := ⟨A.val * B.val, by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[(n]
+\label{decl:(n}
+\lean{(n}
+
+SO(n) has a topology as a subspace of Mₙ($\mathbb{R})$
+
+\[
+  TopologicalSpace (SpecialOrthogonalGroup n)
+  instTopologicalSpaceSubtype
+\]
+
+\begin{leancode}
+instance (n : ℕ) : TopologicalSpace (SpecialOrthogonalGroup n) :=
+  instTopologicalSpaceSubtype
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[(n]
+\label{decl:(n}
+\lean{(n}
+
+SO(n) is compact (closed and bounded subset of Mₙ($\mathbb{R}))$
+
+\[
+  CompactSpace (SpecialOrthogonalGroup n)
+\]
+
+\begin{leancode}
+instance (n : ℕ) : CompactSpace (SpecialOrthogonalGroup n) := by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[LieAlg]
+\label{decl:liealg}
+\lean{LieAlg}
+
+The Lie algebra of SO(n): skew-symmetric matrices 𝔰𝔬(n) = \{X $\in $ Mₙ($\mathbb{R}) | Xᵀ = -X}$ This has dimension n(n-1)/2.
+
+\[
+  (n : \mathbb{N}) : \mathsf{Type}
+  { X : Matrix (Fin n) (Fin n) \mathbb{R} // Matrix.transpose X = -X }
+\]
+
+\begin{leancode}
+def LieAlg (n : ℕ) : Type :=
+  { X : Matrix (Fin n) (Fin n) ℝ // Matrix.transpose X = -X }
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[liealgebra\_dim]
+\label{decl:liealgebra-dim}
+\lean{liealgebra\_dim}
+
+Lie algebra dimension n(n-1)/2
+
+\[
+  (_n : \mathbb{N}) :
+    True
+\]
+
+\begin{leancode}
+theorem liealgebra_dim (_n : ℕ) :
+    True := by -- Placeholder: Module.rank ℝ (LieAlg n) = n * (n - 1) / 2
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[SU2\_double\_covers\_SO3]
+\label{decl:su2-double-covers-so3}
+\lean{SU2\_double\_covers\_SO3}
+
+SO(3) is isomorphic to SU(2) / \{±1\}. This is the covering map SU(2) $\to $ SO(3) with kernel $\mathbb{Z}/2\mathbb{Z}$. In physics: spinors (SU(2) representations) vs vectors (SO(3) representations).
+
+\begin{leancode}
+theorem SU2_double_covers_SO3 :
+    True := by -- Placeholder: SU(2) / {1, -1} ≃ SO(3) as Lie groups
+\end{leancode}
+
+\end{theorem}
+
+\begin{definition}[UnitaryGroup]
+\label{decl:unitarygroup}
+\lean{UnitaryGroup}
+
+U(n) = \{A $\in $ Mₙ($\mathbb{C}) | A^{\dagger}A = 1}$. In gauge theory: U(1) is electromagnetism, U(n) for n > 1 gives U(1) $\times $ SU(n)/$\mathbb{Z}_n$. Note: Mathlib has \lean{Matrix.unitaryGroup}
+
+\[
+  (n : \mathbb{N}) : \mathsf{Type}
+  { A : Matrix (Fin n) (Fin n) \mathbb{C} // A * Matrix.conjTranspose A = 1 }
+\]
+
+\begin{leancode}
+def UnitaryGroup (n : ℕ) : Type :=
+  { A : Matrix (Fin n) (Fin n) ℂ // A * Matrix.conjTranspose A = 1 }
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[det\_surjective\_onto\_U1]
+\label{decl:det-surjective-onto-u1}
+\lean{det\_surjective\_onto\_U1}
+
+The determinant map det : U(n) $\to $ U(1) is a surjective group homomorphism. Its kernel is SU(n), giving the short exact sequence: 1 $\to $ SU(n) $\to $ U(n) $\to $ U(1) $\to $ 1 as Lie groups.
+
+\[
+  (n : \mathbb{N}) (hn : 1 \le  n) :
+    \forall  z : \mathbb{C}, \|z\| = 1 \to 
+    \exists  A : UnitaryGroup n, (A.val).det = z
+\]
+
+\begin{leancode}
+theorem det_surjective_onto_U1 (n : ℕ) (hn : 1 ≤ n) :
+    ∀ z : ℂ, ‖z‖ = 1 →
+    ∃ A : UnitaryGroup n, (A.val).det = z := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Algebra/LieGroup/MatrixLieGroup.lean}.
+\end{proof}
+
+\begin{definition}[SU\_into\_U]
+\label{decl:su-into-u}
+\lean{SU\_into\_U}
+
+The inclusion SU(n) ↪ U(n)
+
+\[
+  (n : \mathbb{N}) (A : SpecialUnitaryGroup n) : UnitaryGroup n
+  \langle A.val, A.prop.1\rangle 
+\]
+
+\begin{leancode}
+def SU_into_U (n : ℕ) (A : SpecialUnitaryGroup n) : UnitaryGroup n :=
+  ⟨A.val, A.prop.1⟩
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[SO\_into\_O]
+\label{decl:so-into-o}
+\lean{SO\_into\_O}
+
+The inclusion SO(n) ↪ O(n)
+
+\[
+  (n : \mathbb{N}) (A : SpecialOrthogonalGroup n) :
+    { B : Matrix (Fin n) (Fin n) \mathbb{R} // B * Matrix.transpose B = 1 }
+\]
+
+\begin{leancode}
+def SO_into_O (n : ℕ) (A : SpecialOrthogonalGroup n) :
+    { B : Matrix (Fin n) (Fin n) ℝ // B * Matrix.transpose B = 1 } :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[SU\_into\_SL]
+\label{decl:su-into-sl}
+\lean{SU\_into\_SL}
+
+The complexification: SU(n) $\to $ SL(n,$\mathbb{C})$ is the inclusion of SU(n) into its complexification SL(n,$\mathbb{C})$.
+
+\[
+  (n : \mathbb{N}) (A : SpecialUnitaryGroup n) :
+    Matrix.SpecialLinearGroup (Fin n) \mathbb{C}
+\]
+
+\begin{leancode}
+def SU_into_SL (n : ℕ) (A : SpecialUnitaryGroup n) :
+    Matrix.SpecialLinearGroup (Fin n) ℂ :=
+\end{leancode}
+
+\end{definition}
+

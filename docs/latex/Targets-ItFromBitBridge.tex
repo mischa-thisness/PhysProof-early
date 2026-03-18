@@ -1,0 +1,141 @@
+\section{Targets.ItFromBitBridge}
+\label{mod:targets-itfrombitbridge}
+\lean{Targets.ItFromBitBridge}
+
+\subsection*{It from Bit Bridge: Discrete <-> Continuous Mass Gap}
+
+This file bridges the discrete \lean{FiniteSpectrumHasGap} predicate from the
+"[It from Bit](https://en.wikipedia.org/wiki/It\_from\_bit)" module to the
+continuous \lean{HasMassGap} definition from the
+[spectral measure](https://en.wikipedia.org/wiki/Projection-valued\_measure)
+module.
+
+The key insight: a finite integer spectrum can be embedded into the
+[spectrum](https://en.wikipedia.org/wiki/Spectrum\_(functional\_analysis))
+sigma(T) of a self-adjoint operator T (viewed as a subset of C via the
+inclusion N -> Z -> C). When such an embedding exists, a continuous
+[mass gap](https://en.wikipedia.org/wiki/Mass\_gap) implies a discrete
+gap, and conversely, uniform discrete gaps imply a continuous gap.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.FiniteSpectrumEmbedsInSpectrum} -- a finite spectrum embeds in sigma(T)
+\end{itemize}
+
+\subsubsection*{Main results}
+
+\begin{itemize}
+  \item \lean{PhysProof.it\_from\_bit\_bridge} -- continuous gap implies discrete gap (forward)
+  \item \lean{PhysProof.bit\_implies\_it} -- uniform discrete gaps imply continuous gap (reverse)
+\end{itemize}
+
+\subsubsection*{Connection to Yang-Mills}
+
+This is the critical link between the computational "It from Bit" module
+and the analytical [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+problem. If the Yang-Mills Hamiltonian has \lean{HasMassGap}, then any finite
+integer approximation of its spectrum satisfies \lean{FiniteSpectrumHasGap},
+which (by \lean{it\_from\_bit}) means the BF gap detector outputs 1.
+
+The reverse direction is equally powerful: if a BF program finds a gap in
+\emph{every} finite approximation, the continuous operator must have a mass gap.
+This is Wheeler's thesis made rigorous at the level of
+[spectral theory](https://en.wikipedia.org/wiki/Spectral\_theorem).
+
+\noindent\textit{Progress: 0/2 resolved (0\%).}
+
+\begin{definition}[FiniteSpectrumEmbedsInSpectrum]
+\label{decl:finitespectrumembedsinspectrum}
+\lean{FiniteSpectrumEmbedsInSpectrum}
+
+A finite integer spectrum (a \lean{List Nat}) embeds in the spectrum $\sigma (T)$ of an unbounded operator T if every energy level in the list, when cast to $\mathbb{C}$ via $\mathbb{N} \to  \mathbb{C}$, lies in T.spectrum.
+
+The cast chain is $\mathbb{N} \to  \mathbb{C}$ (Lean provides this coercion through $\mathbb{N} \to  \mathbb{Z} \to  \mathbb{Q} \to  \mathbb{R} \to  \mathbb{C})$.
+
+\[
+  (spec : FiniteSpectrum)
+    {H : \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup H] [InnerProductSpace \mathbb{C} H] [CompleteSpace H]
+    (T : UnboundedOperator H) : \mathsf{Prop}
+\]
+
+\begin{leancode}
+def FiniteSpectrumEmbedsInSpectrum (spec : FiniteSpectrum)
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (T : UnboundedOperator H) : Prop :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[it\_from\_bit\_bridge]
+\label{decl:it-from-bit-bridge}
+\lean{it\_from\_bit\_bridge}
+
+\textbf{Forward direction: Continuous gap implies discrete gap.}
+
+If a self-adjoint operator T has a continuous mass gap $\Delta  > 0$ (in the sense of spectral measures), and a finite integer spectrum embeds in $\sigma (T)$, then there exists a discrete gap $\Delta _fin$ such that the finite spectrum has a gap of width $\Delta _fin$.
+
+The idea: if the spectral measure vanishes on (0, $\Delta )$, then any integer energy level in $\sigma (T)$ must be either 0 or $\ge $ ⌈$\Delta ⌉$. This gives a discrete gap of width at least ⌈$\Delta ⌉ \ge  2$ (since $\Delta  > 0$ and we're working with natural numbers).
+
+\[
+  (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa) (spec : FiniteSpectrum)
+    (hembed : FiniteSpectrumEmbedsInSpectrum spec T)
+    (\Delta  : \mathbb{R}) (hgap : HasMassGap T hsa E \Delta ) :
+    \exists  \Delta _fin : Nat, FiniteSpectrumHasGap spec \Delta _fin
+\]
+
+\begin{leancode}
+theorem it_from_bit_bridge (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa) (spec : FiniteSpectrum)
+    (hembed : FiniteSpectrumEmbedsInSpectrum spec T)
+    (Δ : ℝ) (hgap : HasMassGap T hsa E Δ) :
+    ∃ Δ_fin : Nat, FiniteSpectrumHasGap spec Δ_fin := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Hard}
+\sorrystatus{Forward direction of It-from-Bit bridge}
+\sorrystrategy{From HasMassGap we get $\Delta  > 0$ and E(Ioo 0 $\Delta ) = 0$. For each e $\in $ spec with e > 0: since (e : $\mathbb{C}) \in  \sigma (T)$ and $\sigma (T) \subseteq  \mathbb{R}$ (by spectrum\_real), we can view e as a real spectral value. E vanishing on (0, $\Delta )$ means no spectral values in (0, $\Delta )$, so e $\ge $ ⌈$\Delta ⌉$. Choose $\Delta _fin = max(2$, ⌈$\Delta ⌉)$. Then: - 0 $\in $ spec: needs additional hypothesis or follows from embedding - $\Delta _fin \ge  2$: by construction - $\forall $ e $\in $ spec, e = 0 ∨ $\Delta _fin \le  e$: from spectral gap - $\exists $ e $\in $ spec, $\Delta _fin \le  e$: from E(Ici $\Delta ) \ne  0$ and embedding}
+\sorryreference{Reed \& Simon Vol I, spectral theory of self-adjoint operators}
+\end{sorry}
+
+\begin{theorem}[bit\_implies\_it]
+\label{decl:bit-implies-it}
+\lean{bit\_implies\_it}
+
+\textbf{Reverse direction: Uniform discrete gaps imply continuous gap.}
+
+If every finite integer spectrum that embeds in $\sigma (T)$ has a discrete gap, then T has a continuous mass gap. This is the converse of \lean{it\_from\_bit\_bridge}.
+
+The idea: if there were no continuous gap, we could find spectral values arbitrarily close to 0, and hence construct a finite spectrum embedding that violates the discrete gap condition.
+
+\[
+  (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa)
+    (hgap : \forall  (spec : FiniteSpectrum),
+      FiniteSpectrumEmbedsInSpectrum spec T \to 
+      \exists  \Delta , FiniteSpectrumHasGap spec \Delta ) :
+    \exists  \Delta  : \mathbb{R}, 0 < \Delta  \land  HasMassGap T hsa E \Delta 
+\]
+
+\begin{leancode}
+theorem bit_implies_it (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa)
+    (hgap : ∀ (spec : FiniteSpectrum),
+      FiniteSpectrumEmbedsInSpectrum spec T →
+      ∃ Δ, FiniteSpectrumHasGap spec Δ) :
+    ∃ Δ : ℝ, 0 < Δ ∧ HasMassGap T hsa E Δ := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Hard}
+\sorrystatus{Reverse direction of It-from-Bit bridge}
+\sorrystrategy{Proof by contradiction. Assume ¬$\exists $ $\Delta  > 0$, HasMassGap. Then for every $\Delta  > 0$, either E(Ioo 0 $\Delta ) \ne  0$ or E(Ici $\Delta ) = 0$. Case 1: For all $\Delta  > 0$, E(Ioo 0 $\Delta ) \ne  0$. Then there exist spectral values in (0, 1/n) for all n. Rounding these to naturals gives 0, contradicting the gap for the spectrum [0, 0]. Case 2: For some $\Delta $, E(Ici $\Delta ) = 0$. Then E is supported on (-$\infty $, $\Delta )$, and we can find the supremum of the support. The key subtlety is translating between real spectral values and natural number embeddings — the discretization loses information, and the proof must carefully handle rounding.}
+\sorryreference{Spectral theory, contrapositive argument on spectral support}
+\end{sorry}
+

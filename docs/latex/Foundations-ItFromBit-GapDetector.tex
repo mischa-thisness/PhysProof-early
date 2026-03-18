@@ -1,0 +1,375 @@
+\section{Foundations.ItFromBit.GapDetector}
+\label{mod:foundations-itfrombit-gapdetector}
+\lean{Foundations.ItFromBit.GapDetector}
+
+\subsection*{GapDetector: BF Programs for Spectral Gap Detection}
+
+This file defines BF programs that detect
+[spectral gaps](https://en.wikipedia.org/wiki/Spectral\_gap\_(physics)) in
+finite spectra, plus the encodings and decodings that bridge between the
+spectrum representation and the BF tape.
+
+\subsubsection*{"It from Bit" context}
+
+[Wheeler's](https://en.wikipedia.org/wiki/John\_Archibald\_Wheeler)
+"[It from Bit](https://en.wikipedia.org/wiki/It\_from\_bit)" thesis asserts
+that physical observables derive from yes/no measurements. A spectral gap --
+the energy separation between a system's ground state and first excited
+state -- is one of the most fundamental physical observables. Here we show
+that spectral gap detection is a computational problem that can be expressed
+and solved within [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck), our
+minimal Turing-complete substrate.
+
+We provide two encodings:
+\begin{itemize}
+  \item \textbf{Unary encoding}: cell \lean{i} holds 2 if energy level \lean{i} is present,
+\end{itemize}
+1 if absent. A concrete BF program detects the gap.
+\begin{itemize}
+  \item \textbf{Bitmap encoding}: 256 energy levels packed into 32 bytes as a
+\end{itemize}
+bitmask. The BF program is more complex (sorry'd).
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.FiniteSpectrum} -- type alias for \lean{List Nat}
+  \item \lean{PhysProof.hasGap} -- decidable Boolean gap detector
+  \item \lean{PhysProof.encodeUnary} / \lean{PhysProof.decodeUnary} -- unary encoding/decoding
+  \item \lean{PhysProof.gapDetectorUnaryAST} / \lean{PhysProof.gapDetectorUnaryStr} -- concrete BF program
+  \item \lean{PhysProof.encodeBitmap} / \lean{PhysProof.decodeBitmap} -- bitmap encoding/decoding
+  \item \lean{PhysProof.gapDetectorBitmapAST} / \lean{PhysProof.gapDetectorBitmapStr} -- sorry'd BF program
+\end{itemize}
+
+\subsubsection*{Connection to Yang-Mills}
+
+The [Yang-Mills mass gap problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+asks whether the Hamiltonian has a spectral gap. This file provides the
+computational "bit" side: a BF program that decides gap existence for
+finite spectra. The [undecidability result](https://arxiv.org/abs/1502.04573)
+of Cubitt-Perez-Garcia-Wolf shows that no such program can work for
+\emph{infinite} lattice Hamiltonians -- but for finite approximations, the
+gap detector is provably correct.
+
+\noindent\textit{Progress: 4/4 resolved (100\%).}
+
+\begin{definition}[FiniteSpectrum]
+\label{decl:finitespectrum}
+\lean{FiniteSpectrum}
+
+A finite spectrum is a list of natural numbers representing energy levels. The ground state is represented by 0.
+
+\begin{leancode}
+abbrev FiniteSpectrum := List Nat
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[listMinNat]
+\label{decl:listminnat}
+\lean{listMinNat}
+
+Compute the minimum of a non-empty list of natural numbers via foldl.
+
+\[
+  (xs : List Nat) : Option Nat
+  match xs with
+  | [] => none
+  | x :: rest => some (rest.foldl Nat.min x)
+\]
+
+\begin{leancode}
+def listMinNat (xs : List Nat) : Option Nat :=
+  match xs with
+  | [] => none
+  | x :: rest => some (rest.foldl Nat.min x)
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[hasGap]
+\label{decl:hasgap}
+\lean{hasGap}
+
+Returns \lean{true} iff the spectrum has a spectral gap, meaning: 1. The ground state (0) is present in the spectrum. 2. At least one positive energy level exists. 3. The minimum positive energy level is > 1 (there is a gap between 0 and it).
+
+All operations are decidable/computable.
+
+\[
+  (spec : FiniteSpectrum) : Bool
+  let hasZero
+  let positives
+  let hasPositive
+  let minPositive
+  match hasZero, hasPositive, minPositive with
+  | true, true, some m => m > 1
+  | _, _, _ => false
+\]
+
+\begin{leancode}
+def hasGap (spec : FiniteSpectrum) : Bool :=
+  let hasZero := spec.contains 0
+  let positives := spec.filter (· > 0)
+  let hasPositive := !positives.isEmpty
+  let minPositive := listMinNat positives
+  match hasZero, hasPositive, minPositive with
+  | true, true, some m => m > 1
+  | _, _, _ => false
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[encodeUnary]
+\label{decl:encodeunary}
+\lean{encodeUnary}
+
+Unary encoding of a finite spectrum onto a BF tape.
+
+Cell \lean{i} holds value 2 if energy level \lean{i} is in the spectrum, 1 if absent. We use 2 for "present" and 1 for "absent" (rather than 1/0) so that: - The BF read loop \lean{,[>,]} terminates only at end-of-input (value 0), since all encoded cells are nonzero. - The BF program can distinguish "absent level" (1) from "end of data" (0).
+
+Length = max(spec) + 1. If spec is empty, returns [].
+
+\[
+  (spec : FiniteSpectrum) : List UInt8
+  match listMaxNat spec with
+  | none => []
+  | some maxVal =>
+    List.range (maxVal + 1) |>.map fun i =>
+      if spec.contains i then (2 : UInt8) else (1 : UInt8)
+\]
+
+\begin{leancode}
+def encodeUnary (spec : FiniteSpectrum) : List UInt8 :=
+  match listMaxNat spec with
+  | none => []
+  | some maxVal =>
+    List.range (maxVal + 1) |>.map fun i =>
+      if spec.contains i then (2 : UInt8) else (1 : UInt8)
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[decodeUnary]
+\label{decl:decodeunary}
+\lean{decodeUnary}
+
+Decode unary BF output: first output byte nonzero means gap detected.
+
+\[
+  (output : List UInt8) : Bool
+  match output with
+  | [] => false
+  | b :: _ => b != 0
+\]
+
+\begin{leancode}
+def decodeUnary (output : List UInt8) : Bool :=
+  match output with
+  | [] => false
+  | b :: _ => b != 0
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[gapDetectorUnaryAST]
+\label{decl:gapdetectorunaryast}
+\lean{gapDetectorUnaryAST}
+
+A concrete BF program (as an AST) that detects spectral gaps in unary-encoded spectra.
+
+\textbf{Input}: unary encoding where cell \lean{i} = 2 if level \lean{i} is present, 1 if absent. \textbf{Output}: one byte — nonzero (1) if gap detected, zero if not.
+
+\[
+  read cell 0
+    .decrement,                      -- - : subtract 1
+    .loop [                          -- [ : if nonzero (ground state present)
+      .loop [.decrement],            -- [-] : clear cell 0
+      .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+      .increment,                    -- cell 5 = 1 (flag A)
+      .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft
+    ]
+  ] ++
+  -- Phase 2: Read cell 1, set flag B, check level 1
+  -- BF: >,>>>>>+<<<<<-[[-]>>>>>-<<<<<]
+  [ .moveRight,                      -- > : go to cell 1
+    .input,                          -- , : read cell 1
+    .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+    .increment,                      -- cell 6 = 1 (assume absent)
+    .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft,
+    .decrement,                      -- - : subtract 1 from cell 1
+\]
+
+\begin{leancode}
+def gapDetectorUnaryAST : List BFInstruction :=
+  -- Phase 1: Read cell 0, subtract 1, set flag A at cell 5
+  -- BF: ,-[[-]>>>>>+<<<<<]
+  [ .input,                          -- , : read cell 0
+    .decrement,                      -- - : subtract 1
+    .loop [                          -- [ : if nonzero (ground state present)
+      .loop [.decrement],            -- [-] : clear cell 0
+      .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+      .increment,                    -- cell 5 = 1 (flag A)
+      .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft
+    ]
+  ] ++
+  -- Phase 2: Read cell 1, set flag B, check level 1
+  -- BF: >,>>>>>+<<<<<-[[-]>>>>>-<<<<<]
+  [ .moveRight,                      -- > : go to cell 1
+    .input,                          -- , : read cell 1
+    .moveRight, .moveRight, .moveRight, .moveRight, .moveRight,
+    .increment,                      -- cell 6 = 1 (assume absent)
+    .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft,
+    .decrement,                      -- - : subtract 1 from cell 1
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[gapDetectorUnaryStr]
+\label{decl:gapdetectorunarystr}
+\lean{gapDetectorUnaryStr}
+
+The gap detector unary BF program as a string, derived from the AST.
+
+\begin{leancode}
+def gapDetectorUnaryStr : String :=
+  instrListToString gapDetectorUnaryAST
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[encodeBitmap]
+\label{decl:encodebitmap}
+\lean{encodeBitmap}
+
+Bitmap encoding: pack up to 256 energy levels into 32 bytes.
+
+Bit \lean{i} of byte \lean{⌊i/8⌋} is set iff energy level \lean{i} is in the spectrum. Levels $\ge $ 256 are ignored.
+
+\[
+  (spec : FiniteSpectrum) : List UInt8
+  List.range 32 |>.map fun byteIdx =>
+    let byte
+      if level / 8 == byteIdx then
+        acc ||| ((1 : UInt8) <<< (level % 8).toUInt8)
+      else
+        acc
+    ) (0 : UInt8)
+    byte
+\]
+
+\begin{leancode}
+def encodeBitmap (spec : FiniteSpectrum) : List UInt8 :=
+  List.range 32 |>.map fun byteIdx =>
+    let byte := spec.foldl (fun acc level =>
+      if level / 8 == byteIdx then
+        acc ||| ((1 : UInt8) <<< (level % 8).toUInt8)
+      else
+        acc
+    ) (0 : UInt8)
+    byte
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[decodeBitmap]
+\label{decl:decodebitmap}
+\lean{decodeBitmap}
+
+Decode bitmap BF output: first output byte nonzero means gap detected.
+
+\[
+  (output : List UInt8) : Bool
+  match output with
+  | [] => false
+  | b :: _ => b != 0
+\]
+
+\begin{leancode}
+def decodeBitmap (output : List UInt8) : Bool :=
+  match output with
+  | [] => false
+  | b :: _ => b != 0
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[gapDetectorBitmapAST]
+\label{decl:gapdetectorbitmapast}
+\lean{gapDetectorBitmapAST}
+
+BF program (AST) for gap detection on bitmap-encoded spectra.
+
+The bitmap encoding packs 256 levels into 32 bytes. Detecting the gap requires bit-level operations in BF, which is substantially more complex than the unary case.
+
+\begin{leancode}
+def gapDetectorBitmapAST : List BFInstruction :=
+  -- ### Cell layout
+  --
+  -- ```
+  -- 0: byte0 (input, destructively processed; reused)
+  -- 1: toggle for divmod2 (reused)
+  -- 2: quotient for divmod2 (reused)
+  -- 3-4: free
+  -- 5: byte0/4
+  -- 6: free
+  -- 7: divmod2 temp
+  -- 8: flag_A (bit 0 = ground state present)
+  -- 9: flag_B (NOT bit 1 = level 1 absent)
+  -- 10: flag_C (higher level ≥ 2 exists)
+  -- 11: result (output)
+  -- 12: scan byte
+  -- 13: scan counter (31)
+  -- ```
+  --
+  -- ### Algorithm
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[gapDetectorBitmapStr]
+\label{decl:gapdetectorbitmapstr}
+\lean{gapDetectorBitmapStr}
+
+The gap detector bitmap BF program as a string.
+
+\begin{leancode}
+def gapDetectorBitmapStr : String :=
+  instrListToString gapDetectorBitmapAST
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[parse\_unary]
+\label{decl:parse-unary}
+\lean{parse\_unary}
+
+Parsing the string representation of the unary gap detector recovers the AST.
+
+\begin{leancode}
+theorem parse_unary : bfParse gapDetectorUnaryStr = some gapDetectorUnaryAST := by
+  native_decide
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Foundations/ItFromBit/GapDetector.lean}.
+\end{proof}
+
+\begin{theorem}[parse\_bitmap]
+\label{decl:parse-bitmap}
+\lean{parse\_bitmap}
+
+Parsing the string representation of the bitmap gap detector recovers the AST.
+
+\begin{leancode}
+theorem parse_bitmap : bfParse gapDetectorBitmapStr = some gapDetectorBitmapAST := by
+  native_decide
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Foundations/ItFromBit/GapDetector.lean}.
+\end{proof}
+

@@ -1,0 +1,252 @@
+\section{Physics.QFT.Axioms.OsterwalderSchrader}
+\label{mod:physics-qft-axioms-osterwalderschrader}
+\lean{Physics.QFT.Axioms.OsterwalderSchrader}
+
+\subsection*{Osterwalder-Schrader Axioms}
+
+\subsubsection*{Research by Gemini}
+
+\textbf{What it is:} The "Euclidean" equivalent of the Wightman axioms. By executing a Wick rotation (transforming real time \$t\$ to imaginary time \$i\textbackslash\{\}tau\$), the Minkowski spacetime becomes Euclidean. Path integrals become mathematically well-defined Gaussian measures modulo interacting parts.
+
+\textbf{Role in PhysProof:} A critical step. Establishing Yang-Mills on a lattice, taking the continuum limit, and then using the OS Reconstruction Theorem (specifically Reflection Positivity) is the standard rigorous mathematical path to defining a QFT.
+
+The Osterwalder-Schrader (OS) axioms reformulate quantum field theory in
+Euclidean signature, replacing Minkowski time t with imaginary time tau = it.
+This "Wick rotation" transforms the oscillatory unitary group e\textasciicircum{}\{-iHt\} into
+the decaying contraction semigroup e\textasciicircum{}\{-H*tau\}, which is far better behaved
+analytically. Nearly all rigorous constructions of interacting QFTs (phi\textasciicircum{}4 in
+2D and 3D, Gross-Neveu, etc.) work in the Euclidean framework first.
+
+The key insight is \textbf{reflection positivity} (OS2): the Euclidean time
+reflection tau -> -tau induces a positive-semidefinite inner product on
+observables localized in the future half-space \{tau > 0\}. This is the
+Euclidean substitute for Hilbert-space unitarity, and it is what makes
+the OS reconstruction theorem possible.
+
+For the Yang-Mills mass gap problem, the OS axioms are central: the most
+promising attack strategy is to construct the Euclidean theory via lattice
+gauge theory, prove exponential decay of correlations (the Euclidean mass
+gap), and then invoke OS reconstruction to obtain the physical Minkowski
+theory.
+
+\subsubsection*{The OS axioms (Osterwalder-Schrader 1973/1975)}
+
+\textbf{OS0 -- Schwinger functions:} There exists a sequence of tempered
+distributions S\_n in S'(R\textasciicircum{}\{4n\}) (the Schwinger functions / Euclidean
+n-point functions).
+
+\textbf{OS1 -- Euclidean covariance:} The Schwinger functions are covariant
+under the Euclidean group E(4) = O(4) x| R\textasciicircum{}4.
+
+\textbf{OS2 -- Reflection positivity:} For test functions supported in
+the positive-time half-space \{tau > 0\}, the Euclidean inner product
+defined by the Schwinger functions is positive semi-definite.
+
+\textbf{OS3 -- Permutation symmetry:} For bosons (resp. fermions), the
+Schwinger functions are symmetric (resp. antisymmetric) under
+permutation of arguments.
+
+\textbf{OS4 -- Cluster decomposition:} S\_n(x\_1,...,x\_n) -> S\_k(...) S\_\{n-k\}(...)
+as any group of arguments is translated to spatial infinity.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{SchwingerFunction}    : the n-point Schwinger function S\_n
+  \item \lean{OSTheory}             : structure packaging the OS axioms
+  \item \lean{isReflectionPositive} : the key OS2 axiom for a measure
+  \item \lean{OSTheory.hasMassGap}  : mass gap as exponential decay of S\_2
+\end{itemize}
+
+\subsubsection*{Sorry status}
+
+All proofs and most definitions are \lean{sorry}-filled stubs.
+
+\noindent\textit{Progress: 2/2 resolved (100\%).}
+
+\begin{definition}[EuclideanSpace4]
+\label{decl:euclideanspace4}
+\lean{EuclideanSpace4}
+
+Euclidean 4-dimensional spacetime $\mathbb{R}^4$ with the standard positive-definite metric (+,+,+,+).
+
+Obtained from Minkowski space by Wick rotation: the Minkowski time coordinate x\textasciicircum{}0 is replaced by imaginary time tau = i x\textasciicircum{}0. Under this substitution the Minkowski metric diag(-1,+1,+1,+1) becomes the Euclidean metric diag(+1,+1,+1,+1). The oscillatory Minkowski propagators e\textasciicircum{}\{-iHt\} become exponentially decaying Euclidean propagators e\textasciicircum{}\{-H tau\}, which are far better behaved analytically.
+
+Reference: Glimm \& Jaffe, Quantum Physics, Ch. 6.
+
+\begin{leancode}
+abbrev EuclideanSpace4 := EuclideanSpace ℝ (Fin 4)
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[timeReflection]
+\label{decl:timereflection}
+\lean{timeReflection}
+
+Euclidean time reflection theta : $\mathbb{R}^4 ->$ $\mathbb{R}^4$, defined by theta(tau, x1, x2, x3) = (-tau, x1, x2, x3).
+
+Time reflection is the key involution in the Osterwalder-Schrader framework. It negates the Euclidean time coordinate (index 0) while leaving the spatial coordinates unchanged. The reflection positivity axiom (OS2) states that the sesquilinear form <F, G>\_RP = integral (theta\textasciicircum{}* F) G d mu is positive semi-definite for observables F, G supported in the positive-time half-space \{tau > 0\}. This positivity is what allows reconstruction of a Hilbert space with a positive-definite inner product.
+
+Reference: Osterwalder \& Schrader, Commun. Math. Phys. 31 (1973), Def. 2.1.
+
+\[
+  Fin 4, \mathbb{R})
+    e.symm (Function.update (e x) 0 (-(e x 0)))
+\]
+
+\begin{leancode}
+noncomputable def timeReflection : EuclideanSpace4 → EuclideanSpace4 :=
+  fun x =>
+    let e := WithLp.equiv 2 (∀ _ : Fin 4, ℝ)
+    e.symm (Function.update (e x) 0 (-(e x 0)))
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[positiveHalfSpace]
+\label{decl:positivehalfspace}
+\lean{positiveHalfSpace}
+
+The positive-time half-space \{(tau, x) in $\mathbb{R}^4 : tau > 0}$.
+
+In the Osterwalder-Schrader framework, observables supported in this half-space play the role of "future-directed" states. The reflection positivity axiom (OS2) endows the space of such observables with a positive semi-definite inner product, from which the physical Hilbert space is constructed by quotienting out null vectors and completing.
+
+Reference: Osterwalder \& Schrader, Commun. Math. Phys. 42 (1975).
+
+\begin{leancode}
+noncomputable def positiveHalfSpace : Set EuclideanSpace4 :=
+  {x | x 0 > 0}
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[SchwingerFunction]
+\label{decl:schwingerfunction}
+\lean{SchwingerFunction}
+
+The Schwinger n-point function (Euclidean Green's function).
+
+The n-point Schwinger function S\_n is a tempered distribution on $\mathbb{R}^{4n}$, defined as the Euclidean expectation value of n field insertions: S\_n(x\_1, ..., x\_n) = <phi(x\_1) ... phi(x\_n)>\_E
+
+The Schwinger functions are the Euclidean counterparts of the Wightman distributions. They are obtained from the Wightman functions by analytic continuation to imaginary time (Wick rotation). Unlike Wightman functions, Schwinger functions are ordinary (non-distributional) functions away from coincident points, which makes them analytically more tractable.
+
+Currently modeled as a functional ($\mathbb{R}^{4n} ->$ $\mathbb{R}) ->$ $\mathbb{R}$ rather than as a proper element of the dual Schwartz space S'($\mathbb{R}^{4n})$.
+
+Reference: Glimm \& Jaffe, Quantum Physics, Ch. 6.
+
+\[
+  (n : \mathbb{N}) : \mathsf{Type}
+  (EuclideanSpace \mathbb{R} (Fin (4 * n)) \to  \mathbb{R}) \to  \mathbb{R}
+  -- SORRY STATUS: Proper type should be S'(\mathbb{R}^{4n}) = (SchwartzMap \mathbb{R} \mathbb{R}^{4n})' (dual)
+  -- Mathlib has SchwartzMap but the dual (tempered distributions) needs more work
+\]
+
+\begin{leancode}
+noncomputable def SchwingerFunction (n : ℕ) : Type :=
+  (EuclideanSpace ℝ (Fin (4 * n)) → ℝ) → ℝ
+  -- SORRY STATUS: Proper type should be S'(ℝ^{4n}) = (SchwartzMap ℝ ℝ^{4n})' (dual)
+  -- Mathlib has SchwartzMap but the dual (tempered distributions) needs more work
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[OSTheory]
+\label{decl:ostheory}
+\lean{OSTheory}
+
+A quantum field theory satisfying the Osterwalder-Schrader axioms.
+
+The OS axioms (Osterwalder \& Schrader, 1973/1975) provide an equivalent formulation of relativistic QFT in Euclidean (imaginary time) signature. A theory consists of a sequence of Schwinger functions \{S\_n\} satisfying:
+
+- OS0 (Schwinger functions): S\_n are tempered distributions on $\mathbb{R}^{4n}. - OS1$ (Euclidean covariance): S\_n transform covariantly under E(4). - OS2 (Reflection positivity): The key axiom -- the Euclidean inner product defined via time reflection is positive semi-definite. - OS3 (Permutation symmetry): S\_n are symmetric (bosons) or antisymmetric (fermions) under permutation of arguments. - OS4 (Cluster decomposition): Connected correlations decay at large spatial separations.
+
+The OS reconstruction theorem recovers a Wightman theory from OS data. Nearly all rigorous constructions of interacting QFTs (phi\textasciicircum{}4 in 2D/3D, Gross-Neveu, etc.) work in this Euclidean framework first.
+
+Reference: Osterwalder \& Schrader, Commun. Math. Phys. 31 (1973), 42 (1975).
+
+\begin{leancode}
+structure OSTheory where
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[isReflectionPositive]
+\label{decl:isreflectionpositive}
+\lean{isReflectionPositive}
+
+Reflection positivity for a measure on path space.
+
+A measure $\mu $ on the space of Euclidean field configurations is reflection-positive if the "Euclidean inner product" $\langle F$, $G\rangle _RP = \int $ ($\theta *F)$ G $d\mu $ is a positive semi-definite sesquilinear form on observables supported in $\tau  > 0$.
+
+\[
+  (\mu  : MeasureTheory.Measure (EuclideanSpace4 \to  \mathbb{R})) : \mathsf{Prop}
+\]
+
+\begin{leancode}
+noncomputable def isReflectionPositive
+    (μ : MeasureTheory.Measure (EuclideanSpace4 → ℝ)) : Prop :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[combinePoints]
+\label{decl:combinepoints}
+\lean{combinePoints}
+
+Combine two Euclidean spacetime points x, y in $\mathbb{R}^4$ into a single point in $\mathbb{R}^8 = \mathbb{R}^{4$ x 2\}, representing the pair (x, y) as an argument suitable for the two-point Schwinger function S\_2.
+
+The first four coordinates carry x and the last four carry y. This embedding is needed because SchwingerFunction 2 takes arguments in $\mathbb{R}^{4*2} = \mathbb{R}^8$ rather than a pair ($\mathbb{R}^4$, $\mathbb{R}^4)$, so we must pack two spacetime points into a single vector in the larger space.
+
+\[
+  (x y : EuclideanSpace4) :
+    EuclideanSpace \mathbb{R} (Fin (4 * 2))
+\]
+
+\begin{leancode}
+noncomputable def combinePoints (x y : EuclideanSpace4) :
+    EuclideanSpace ℝ (Fin (4 * 2)) :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[hasMassGap]
+\label{decl:hasmassgap}
+\lean{OSTheory.hasMassGap}
+
+A theory has a mass gap in the Euclidean sense if the two-point Schwinger function $S_2(x$, y) decays exponentially for large Euclidean time separation |$\tau _x$ − $\tau _y|$:
+
+|$S_2(x$, y)| $\le $ C · e\textasciicircum{}\{−$\Delta $ · |$\tau _x$ − $\tau _y|}$
+
+for some $\Delta  > 0$ and constant C.
+
+Since \lean{SchwingerFunction 2} is modelled as a distribution (a functional on test functions $\mathbb{R}^8 \to  \mathbb{R})$, we state the mass gap via a representing kernel K : $\mathbb{R}^8 \to  \mathbb{R}$ such that $S_2(f) = \int $ K(p) f(p) dp, and K satisfies the exponential decay bound.  The function \lean{combinePoints} embeds a pair (x, y) $\in $ $\mathbb{R}^4$ $\times $ $\mathbb{R}^4$ into $\mathbb{R}^8$ so that K can be evaluated at (x, y).
+
+\#\# Physics context In the Euclidean framework the mass gap $\Delta $ equals the spectral gap of the Hamiltonian H obtained via OS reconstruction: $\sigma (H) = {0} \cup  [\Delta ,\infty )$. The exponential decay $S_2$ \textasciitilde{} e\textasciicircum{}\{−$\Delta \tau }$ is the Euclidean analogue of the Minkowski-space statement that the lowest-lying state above the vacuum has mass $\ge $ $\Delta $ (Streater \& Wightman, PCT, Spin and Statistics, Ch. 4).
+
+\[
+  (os : OSTheory) (\Delta  : \mathbb{R}) : \mathsf{Prop}
+  0 < \Delta  \land 
+  \exists  (C : \mathbb{R}) (K : EuclideanSpace \mathbb{R} (Fin (4 * 2)) \to  \mathbb{R}),
+    -- K represents S_2: the Schwinger functional agrees with integration against K
+    (\forall  f : EuclideanSpace \mathbb{R} (Fin (4 * 2)) \to  \mathbb{R},
+      os.schwingerFn 2 f = \int  p, K p * f p) \land 
+    -- K decays exponentially in the Euclidean time separation
+    \forall  (x y : EuclideanSpace4),
+      |K (combinePoints x y)| \le  C * Real.exp (-\Delta  * |x 0 - y 0|)
+\]
+
+\begin{leancode}
+noncomputable def OSTheory.hasMassGap (os : OSTheory) (Δ : ℝ) : Prop :=
+  0 < Δ ∧
+  ∃ (C : ℝ) (K : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ),
+    -- K represents S₂: the Schwinger functional agrees with integration against K
+    (∀ f : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ,
+      os.schwingerFn 2 f = ∫ p, K p * f p) ∧
+    -- K decays exponentially in the Euclidean time separation
+    ∀ (x y : EuclideanSpace4),
+      |K (combinePoints x y)| ≤ C * Real.exp (-Δ * |x 0 - y 0|)
+\end{leancode}
+
+\end{definition}
+

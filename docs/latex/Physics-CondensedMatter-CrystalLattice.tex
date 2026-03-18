@@ -1,0 +1,226 @@
+\section{Physics.CondensedMatter.CrystalLattice}
+\label{mod:physics-condensedmatter-crystallattice}
+\lean{Physics.CondensedMatter.CrystalLattice}
+
+\subsection*{Crystal Lattice Foundations}
+
+This file defines the mathematical structures underlying
+[crystalline solids](https://en.wikipedia.org/wiki/Crystal\_structure):
+[Bravais lattices](https://en.wikipedia.org/wiki/Bravais\_lattice),
+[reciprocal lattices](https://en.wikipedia.org/wiki/Reciprocal\_lattice),
+and [Brillouin zones](https://en.wikipedia.org/wiki/Brillouin\_zone).
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.BravaisLattice} -- a d-dimensional Bravais lattice with linearly independent basis
+  \item \lean{PhysProof.LatticeSiteVec} -- integer coordinates identifying a lattice site
+  \item \lean{PhysProof.ReciprocalLattice} -- the dual lattice in momentum space
+  \item \lean{PhysProof.BrillouinZone} -- the Wigner-Seitz cell of the reciprocal lattice
+  \item \lean{PhysProof.PeriodicPotential} -- a potential invariant under lattice translations
+\end{itemize}
+
+\subsubsection*{Physics context}
+
+A crystal is a solid whose atoms are arranged in a periodic pattern.
+The periodicity is captured by a [Bravais lattice](https://en.wikipedia.org/wiki/Bravais\_lattice)
+Lambda in R\textasciicircum{}d: a discrete subgroup of translations that maps the crystal
+onto itself. The [reciprocal lattice](https://en.wikipedia.org/wiki/Reciprocal\_lattice)
+Lambda* lives in momentum space and controls the allowed electron momenta
+([Bloch's theorem](https://en.wikipedia.org/wiki/Bloch\%27s\_theorem)).
+
+In 3D, there are exactly 14 Bravais lattice types (cubic, hexagonal, etc.),
+classified by [space group](https://en.wikipedia.org/wiki/Space\_group)
+symmetries. The [Brillouin zone](https://en.wikipedia.org/wiki/Brillouin\_zone)
+is the fundamental domain for crystal momentum k -- it determines where
+band gaps can appear.
+
+\subsubsection*{Connection to Yang-Mills}
+
+Crystal lattices are the physical context for
+[band gaps](https://en.wikipedia.org/wiki/Band\_gap), which are the
+condensed-matter analogue of the
+[Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/).
+Both are spectral gaps of Hamiltonians -- \lean{HasMassGap} applied to different
+operators. The lattice structure defined here feeds into \lean{TightBinding.lean}
+and \lean{BlochTheory.lean}, which establish band gaps as instances of the
+same \lean{HasMassGap} predicate used for Yang-Mills.
+
+\noindent\textit{Progress: 3/3 resolved (100\%).}
+
+\begin{definition}[BravaisLattice]
+\label{decl:bravaislattice}
+\lean{BravaisLattice}
+
+A Bravais lattice in d dimensions, specified by d linearly independent basis vectors a\_1, ..., a\_d in $\mathbb{R}^d$.
+
+A Bravais lattice Lambda is the set of all integer linear combinations of the basis vectors: Lambda = \{n\_1 a\_1 + ... + n\_d a\_d : n\_i in $\mathbb{Z}}$. This is the mathematical model of the periodic structure of a crystal: the lattice captures the translational symmetry of the atomic arrangement.
+
+In 3D, there are exactly 14 distinct Bravais lattice types (cubic, FCC, BCC, hexagonal, etc.), classified by their point group symmetries. The linear independence condition ensures the lattice is d-dimensional (not degenerate to a lower-dimensional sublattice).
+
+Reference: Ashcroft \& Mermin, Solid State Physics, Ch. 4.
+
+\[
+  (d : \mathbb{N})
+\]
+
+\begin{leancode}
+structure BravaisLattice (d : ℕ) where
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[LatticeSiteVec]
+\label{decl:latticesitevec}
+\lean{LatticeSiteVec}
+
+A lattice site, identified by integer coordinates (n\_1, ..., n\_d) in the lattice basis.
+
+The actual position of a lattice site with coordinates n is R = n\_1 a\_1 + ... + n\_d a\_d, computed by \lean{BravaisLattice.position}. Using integer coordinates rather than real positions makes lattice translations exact (no floating-point rounding) and provides a natural identification with the group $\mathbb{Z}^d$ of lattice translations.
+
+\[
+  (d : \mathbb{N})
+\]
+
+\begin{leancode}
+def LatticeSiteVec (d : ℕ) := Fin d → ℤ
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[position]
+\label{decl:position}
+\lean{BravaisLattice.position}
+
+The position of a lattice site in $\mathbb{R}^d$, given by the integer linear combination R = sum\_i n\_i a\_i of the lattice basis vectors.
+
+This maps the abstract integer coordinates (n\_1, ..., n\_d) to the physical position vector in Euclidean space.
+
+\[
+  \mathbb{N}} (_L : BravaisLattice d)
+    (_n : LatticeSiteVec d) : EuclideanSpace \mathbb{R} (Fin d)
+\]
+
+\begin{leancode}
+def BravaisLattice.position {d : ℕ} (_L : BravaisLattice d)
+    (_n : LatticeSiteVec d) : EuclideanSpace ℝ (Fin d) :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[ReciprocalLattice]
+\label{decl:reciprocallattice}
+\lean{ReciprocalLattice}
+
+The reciprocal lattice: the dual lattice in momentum space.
+
+The reciprocal lattice vectors b\_1, ..., b\_d satisfy the orthogonality relation b\_i . a\_j = 2 pi delta\_\{ij\}. The reciprocal lattice Lambda* is the set of all integer linear combinations of the b\_i. It controls the allowed electron momenta via Bloch's theorem: crystal momenta k and k + G (where G is a reciprocal lattice vector) label the same physical state.
+
+The Fourier transform of a lattice-periodic function has support only on reciprocal lattice vectors, which is why the reciprocal lattice governs diffraction patterns and selection rules.
+
+Reference: Ashcroft \& Mermin, Solid State Physics, Ch. 5.
+
+\[
+  (d : \mathbb{N}) (_L : BravaisLattice d)
+  Fin d \to  EuclideanSpace \mathbb{R} (Fin d)
+\]
+
+\begin{leancode}
+def ReciprocalLattice (d : ℕ) (_L : BravaisLattice d) :=
+  Fin d → EuclideanSpace ℝ (Fin d)
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[basisMatrix]
+\label{decl:basismatrix}
+\lean{BravaisLattice.basisMatrix}
+
+The matrix of basis vectors: A\_ij = (a\_i)\_j, where a\_i is viewed as a function Fin d $\to $ $\mathbb{R}$ via the EuclideanSpace equivalence.
+
+\[
+  \mathbb{N}}
+    (L : BravaisLattice d) : Matrix (Fin d) (Fin d) \mathbb{R}
+\]
+
+\begin{leancode}
+def BravaisLattice.basisMatrix {d : ℕ}
+    (L : BravaisLattice d) : Matrix (Fin d) (Fin d) ℝ :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[reciprocalBasis]
+\label{decl:reciprocalbasis}
+\lean{BravaisLattice.reciprocalBasis}
+
+Construct the reciprocal basis satisfying b\_i · a\_j = 2$\pi $ $\delta _{ij}$.
+
+The reciprocal basis vectors are the rows of 2$\pi $ (Aᵀ)⁻$^1$ where A is the matrix of basis vectors. Equivalently, b\_i = 2$\pi $ (A⁻$^1)ᵀ$ e\_i, the i-th column of 2$\pi $ (A⁻$^1)ᵀ$.
+
+\[
+  \mathbb{N}}
+    (_L : BravaisLattice d) : ReciprocalLattice d _L
+\]
+
+\begin{leancode}
+def BravaisLattice.reciprocalBasis {d : ℕ}
+    (_L : BravaisLattice d) : ReciprocalLattice d _L :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[reciprocalLatticeVec]
+\label{decl:reciprocallatticevec}
+\lean{BravaisLattice.reciprocalLatticeVec}
+
+A reciprocal lattice vector G = sum\_i n\_i b\_i for integer coordinates n.
+
+Reciprocal lattice vectors play a central role in solid-state physics: they determine the Bragg diffraction conditions (von Laue condition), the Brillouin zone boundaries, and the Umklapp processes in phonon scattering.
+
+\[
+  \mathbb{N}}
+    (L : BravaisLattice d) (n : LatticeSiteVec d) : EuclideanSpace \mathbb{R} (Fin d)
+\]
+
+\begin{leancode}
+def BravaisLattice.reciprocalLatticeVec {d : ℕ}
+    (L : BravaisLattice d) (n : LatticeSiteVec d) : EuclideanSpace ℝ (Fin d) :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[BrillouinZone]
+\label{decl:brillouinzone}
+\lean{BrillouinZone}
+
+The first Brillouin zone: the [Wigner-Seitz cell](https://en.wikipedia.org/wiki/Brillouin\_zone) of the reciprocal lattice. A point k is in the Brillouin zone if it is closer to the origin than to any other reciprocal lattice point G: BZ = \{k $\in $ $\mathbb{R}^d | \|k\| \le  \|k - G\|$ for all nonzero reciprocal lattice vectors G\} This is the fundamental domain in momentum space.
+
+\[
+  (d : \mathbb{N}) (L : BravaisLattice d) : \mathsf{Set} (EuclideanSpace \mathbb{R} (Fin d))
+  { k | \forall  (n : LatticeSiteVec d), n \ne  (fun _ => 0) \to  \|k\| \le  \|k - L.reciprocalLatticeVec n\| }
+\]
+
+\begin{leancode}
+def BrillouinZone (d : ℕ) (L : BravaisLattice d) : Set (EuclideanSpace ℝ (Fin d)) :=
+  { k | ∀ (n : LatticeSiteVec d), n ≠ (fun _ => 0) → ‖k‖ ≤ ‖k - L.reciprocalLatticeVec n‖ }
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[PeriodicPotential]
+\label{decl:periodicpotential}
+\lean{PeriodicPotential}
+
+A periodic potential: V(r + R) = V(r) for all lattice vectors R. This is the potential that electrons feel in a crystal.
+
+\[
+  (d : \mathbb{N}) (L : BravaisLattice d)
+\]
+
+\begin{leancode}
+structure PeriodicPotential (d : ℕ) (L : BravaisLattice d) where
+\end{leancode}
+
+\end{definition}
+

@@ -1,0 +1,108 @@
+\section{Analysis.FunctionalIntegral.GaussianMeasure}
+\label{mod:analysis-functionalintegral-gaussianmeasure}
+\lean{Analysis.FunctionalIntegral.GaussianMeasure}
+
+\subsection*{Gaussian Measures on Hilbert Spaces}
+
+This file defines Gaussian measures on finite and infinite-dimensional
+Hilbert spaces, which form the mathematical foundation for Euclidean
+quantum field theory and the path integral formulation.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.GaussianMeasure} -- Gaussian measure on a Hilbert space
+  \item \lean{PhysProof.GaussianMeasure.covariance} -- covariance operator
+  \item \lean{PhysProof.CameronMartinSpace} -- Cameron-Martin space
+  \item \lean{PhysProof.cameron\_martin} -- Cameron-Martin theorem
+\end{itemize}
+
+\subsubsection*{Connection to Yang-Mills}
+
+The constructive approach to Yang-Mills works in Euclidean space, where the
+path integral is a Gaussian measure mu\_C with covariance C = (-Delta + m\textasciicircum{}2)\textasciicircum{}\{-1\}
+perturbed by the interaction term. The Yang-Mills measure is constructed as
+a limit of lattice Gaussians, and the mass gap manifests as exponential
+decay of the covariance at large distances.
+
+\subsubsection*{Physics context}
+
+The Euclidean path integral integral e\textasciicircum{}\{-S[phi]\} D phi is formally a Gaussian
+measure (for the free part e\textasciicircum{}\{-S\_0\}) perturbed by the interaction. Making this
+rigorous requires Gaussian measures on infinite-dimensional function spaces.
+The Cameron-Martin theorem characterises which translations preserve absolute
+continuity -- essential for understanding symmetries of the path integral.
+
+\noindent\textit{Progress: 1/2 resolved (50\%).}
+
+\begin{definition}[GaussianMeasure]
+\label{decl:gaussianmeasure}
+\lean{GaussianMeasure}
+
+A Gaussian measure on a real Hilbert space H with mean m and covariance operator C.
+
+The covariance C must be a positive trace-class operator. In finite dimensions, this reduces to the multivariate normal distribution.
+
+\[
+  (H : \mathsf{\mathsf{Type}}^*) [NormedAddCommGroup H]
+    [InnerProductSpace \mathbb{R} H] [CompleteSpace H] [MeasurableSpace H]
+\]
+
+\begin{leancode}
+structure GaussianMeasure (H : Type*) [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H] where
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[CameronMartinSpace]
+\label{decl:cameronmartinspace}
+\lean{CameronMartinSpace}
+
+The Cameron-Martin space of a Gaussian measure: the set of translations that preserve absolute continuity.
+
+\[
+  \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup H]
+    [InnerProductSpace \mathbb{R} H] [CompleteSpace H] [MeasurableSpace H]
+    (\mu  : GaussianMeasure H) : \mathsf{Set} H
+\]
+
+\begin{leancode}
+def CameronMartinSpace {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
+    (μ : GaussianMeasure H) : Set H :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[cameron\_martin]
+\label{decl:cameron-martin}
+\lean{cameron\_martin}
+
+Cameron-Martin theorem: translation by h $\in $ H\_CM gives an absolutely continuous measure with explicit Radon-Nikodym derivative.
+
+The translated measure $\mu (\cdot  + h)$ is absolutely continuous with respect to $\mu $ when h lies in the Cameron-Martin space.
+
+\[
+  \mathsf{\mathsf{Type}}^*} [NormedAddCommGroup H]
+    [InnerProductSpace \mathbb{R} H] [CompleteSpace H] [MeasurableSpace H]
+    (\mu  : GaussianMeasure H) (h : H) (hh : h \in  CameronMartinSpace \mu ) :
+    \mu .measure.map (\cdot  + h) ≪ \mu .measure
+\]
+
+\begin{leancode}
+theorem cameron_martin {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
+    (μ : GaussianMeasure H) (h : H) (hh : h ∈ CameronMartinSpace μ) :
+    μ.measure.map (· + h) ≪ μ.measure := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Very hard}
+\sorrystatus{Cameron-Martin theorem}
+\sorrystrategy{Use Feldman-Hajek theorem for equivalence/singularity of translated Gaussian measures.}
+\sorryreference{Bogachev, Gaussian Measures, Thm 2.6.1}
+\end{sorry}
+

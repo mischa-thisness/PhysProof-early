@@ -8,11 +8,15 @@ is how the project shows its intelligence.
 
 Call `./scripts/emit.sh` at these moments:
 
-**Note on session boundaries:** `session_start` and `session_end` events are automatically emitted by `start-session.sh` and `end-session.sh`. Do not emit them manually.
+**Session start (your first emission):** After reading the briefing, emit a single `session_start` that includes your strategy. Do NOT emit a separate `strategy` event for the overall session plan — combine them:
+```bash
+./scripts/emit.sh session_start "SESSION_ID" "Batch attack on easy sorrys in LieGroup and Lagrangian, then sweep GaugeTransformation."
+```
+The `session_end` event is automatically emitted by `end-session.sh`. Do not emit it manually.
 
 **During proof work (the interesting part):**
 ```bash
-# When you pick a target and form a strategy
+# When you pick a target and form a per-target strategy (distinct from the session-level strategy above)
 ./scripts/emit.sh strategy "theorem_name" "Plan: use bounded transform to reduce to Mathlib's bounded spectral theorem, then lift back via measure-theoretic argument"
 
 # When you start an attempt
@@ -85,6 +89,30 @@ Live dashboard updates do **not** require running `make deploy`. The `emit.sh` s
 - **build**: after each `lake build` or `lean-oracle.sh` run that changes status (clean→broken or broken→clean)
 
 Aim for 10-20 events per session. Enough to tell the story, not so many it's noise.
+
+### Context and usage stats
+
+The dashboard shows colony context (session context window usage) and API usage limits (5-hour, 7-day) as live gauges. These are emitted automatically at session start by `start-session.sh`, but **you must update them periodically during the session**:
+
+```bash
+# Emit context window usage (used tokens / total tokens)
+./scripts/emit-context.sh 250000 1000000
+
+# Emit usage limits (5h_used 5h_total 5h_reset_secs 7d_used 7d_total 7d_reset_secs)
+./scripts/emit-limits.sh 62000 100000 7200 350000 1000000 432000
+
+# Or emit everything at once via env vars
+CTX_USED=250000 CTX_TOTAL=1000000 \
+H5_USED=62000 H5_TOTAL=100000 H5_RESET=7200 \
+D7_USED=350000 D7_TOTAL=1000000 D7_RESET=432000 \
+./scripts/emit-stats.sh
+```
+
+**When to update:**
+- At session start (automatic)
+- Every ~15 minutes during active work
+- After heavy tool use (parallel agents, large file reads)
+- When crossing thresholds (50%, 75%, 90% context used)
 
 ### Parallel session emission
 

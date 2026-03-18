@@ -1,0 +1,450 @@
+\section{Analysis.UnboundedOperator.Spectrum}
+\label{mod:analysis-unboundedoperator-spectrum}
+\lean{Analysis.UnboundedOperator.Spectrum}
+
+\subsection*{Spectrum and Resolvent for Unbounded Operators}
+
+This file defines the resolvent set, resolvent operator, and spectrum
+for unbounded operators on a Hilbert space, along with the decomposition
+into point, continuous, and residual spectrum.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.UnboundedOperator.shiftByScalar} — the shifted operator (T - zI)
+\end{itemize}
+restricted to the domain of T.
+\begin{itemize}
+  \item \lean{PhysProof.UnboundedOperator.resolventSet} — the resolvent set $\rho (T)$.
+  \item \lean{PhysProof.UnboundedOperator.resolvent} — the resolvent operator R(z, T).
+  \item \lean{PhysProof.UnboundedOperator.spectrum} — the spectrum $\sigma (T) = \mathbb{C}$ \textbackslash\{\} $\rho (T)$.
+  \item \lean{PhysProof.UnboundedOperator.pointSpectrum} — eigenvalues of T.
+  \item \lean{PhysProof.UnboundedOperator.continuousSpectrum} — continuous spectrum.
+  \item \lean{PhysProof.UnboundedOperator.residualSpectrum} — residual spectrum.
+\end{itemize}
+
+\subsubsection*{Key results}
+
+\begin{itemize}
+  \item \lean{spectrum\_eq\_union} — $\sigma (T) = \sigma _p(T) \cup  \sigma _c(T) \cup  \sigma _r(T)$.
+  \item \lean{IsSymmetric.inner\_apply\_self\_conj} — $\langle Tx$, $x\rangle $ is real for symmetric T.
+  \item \lean{IsSymmetric.norm\_shiftByScalar\_le} — |Im(z)| $\|x\| \le  \|(T-z)x\|$ for symmetric T.
+  \item \lean{spectrum\_real} — the spectrum of a self-adjoint operator is real.
+  \item \lean{resolvent\_identity} — the first resolvent identity R(z) - R(w) = (z-w) R(z) R(w).
+  \item \lean{residualSpectrum\_empty\_of\_isSelfAdjoint} — self-adjoint operators have
+\end{itemize}
+empty residual spectrum.
+\begin{itemize}
+  \item \lean{resolventSet\_isOpen} — the resolvent set is open (via Neumann series).
+\end{itemize}
+
+\subsubsection*{Connection to Yang-Mills}
+
+The mass gap is a spectral property: it asserts that the spectrum of the
+Yang-Mills Hamiltonian H has the form $\sigma (H) = {0} \cup  [\Delta $, $\infty )$ with $\Delta  > 0$.
+The resolvent R(z, H) = (H - zI)⁻$^1$ is the main analytic tool for studying
+this spectrum -- the resolvent identity and its norm estimates control how
+the spectrum can be approximated and computed.
+
+\noindent\textit{Progress: 4/4 resolved (100\%).}
+
+\begin{definition}[shiftByScalar]
+\label{decl:shiftbyscalar}
+\lean{shiftByScalar}
+
+The operator (T - zI) restricted to the domain of T. This is the operator whose invertibility determines the resolvent set.
+
+\[
+  (T : UnboundedOperator H) (z : \mathbb{C}) : T.domain \to _{\ell}[\mathbb{C}] H where
+  toFun x
+  map_add'
+\]
+
+\begin{leancode}
+def shiftByScalar (T : UnboundedOperator H) (z : ℂ) : T.domain →ₗ[ℂ] H where
+  toFun x := T.toFun x - z • (↑x : H)
+  map_add' := by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[resolventSet]
+\label{decl:resolventset}
+\lean{resolventSet}
+
+The resolvent set $\rho (T)$ of an unbounded operator T.
+
+A complex number z belongs to the resolvent set if and only if (T - zI) : D(T) $\to $ H is a bijection with bounded inverse. That is: 1. (T - zI) is injective (z is not an eigenvalue) 2. (T - zI) is surjective (Range(T - zI) = H) 3. The inverse (T - zI)⁻$^1$ is bounded
+
+\[
+  (T : UnboundedOperator H) : \mathsf{Set} \mathbb{C}
+  { z : \mathbb{C} |
+    Function.Bijective (T.shiftByScalar z) \land 
+    \exists  (R : H \to L[\mathbb{C}] H), \forall  (y : H),
+      \exists  (x : T.domain), T.shiftByScalar z x = y \land  R y = (↑x : H) }
+\]
+
+\begin{leancode}
+def resolventSet (T : UnboundedOperator H) : Set ℂ :=
+  { z : ℂ |
+    Function.Bijective (T.shiftByScalar z) ∧
+    ∃ (R : H →L[ℂ] H), ∀ (y : H),
+      ∃ (x : T.domain), T.shiftByScalar z x = y ∧ R y = (↑x : H) }
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[spectrum]
+\label{decl:spectrum}
+\lean{spectrum}
+
+The spectrum $\sigma (T) = \mathbb{C}$ \textbackslash\{\} $\rho (T)$.
+
+\[
+  (T : UnboundedOperator H) : \mathsf{Set} \mathbb{C}
+  (T.resolventSet)ᶜ
+\]
+
+\begin{leancode}
+def spectrum (T : UnboundedOperator H) : Set ℂ :=
+  (T.resolventSet)ᶜ
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[resolvent]
+\label{decl:resolvent}
+\lean{resolvent}
+
+The resolvent operator R(z, T) = (T - zI)⁻$^1$ for z $\in $ $\rho (T)$. This is a bounded linear operator H $\to $ H.
+
+\[
+  (T : UnboundedOperator H) (z : \mathbb{C}) (hz : z \in  T.resolventSet) : H \to L[\mathbb{C}] H
+  hz.2.choose
+\]
+
+\begin{leancode}
+def resolvent (T : UnboundedOperator H) (z : ℂ) (hz : z ∈ T.resolventSet) : H →L[ℂ] H :=
+  hz.2.choose
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[pointSpectrum]
+\label{decl:pointspectrum}
+\lean{pointSpectrum}
+
+The point spectrum $\sigma _p(T)$ consists of eigenvalues of T, i.e., those z for which (T - zI)x = 0 has a nonzero solution x $\in $ D(T).
+
+\[
+  (T : UnboundedOperator H) : \mathsf{Set} \mathbb{C}
+  { z : \mathbb{C} | \exists  (x : T.domain), x \ne  0 \land  T.shiftByScalar z x = 0 }
+\]
+
+\begin{leancode}
+def pointSpectrum (T : UnboundedOperator H) : Set ℂ :=
+  { z : ℂ | ∃ (x : T.domain), x ≠ 0 ∧ T.shiftByScalar z x = 0 }
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[continuousSpectrum]
+\label{decl:continuousspectrum}
+\lean{continuousSpectrum}
+
+The continuous spectrum consists of z where (T - zI) is injective, has dense range, but the range is not all of H (so the inverse exists but is unbounded).
+
+\[
+  (T : UnboundedOperator H) : \mathsf{Set} \mathbb{C}
+  { z : \mathbb{C} | z \notin  T.pointSpectrum \land 
+    \operatorname{Dense} (\mathsf{Set}.range (T.shiftByScalar z)) \land 
+    \neg  Function.Surjective (T.shiftByScalar z) }
+\]
+
+\begin{leancode}
+def continuousSpectrum (T : UnboundedOperator H) : Set ℂ :=
+  { z : ℂ | z ∉ T.pointSpectrum ∧
+    Dense (Set.range (T.shiftByScalar z)) ∧
+    ¬ Function.Surjective (T.shiftByScalar z) }
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[residualSpectrum]
+\label{decl:residualspectrum}
+\lean{residualSpectrum}
+
+The residual spectrum consists of z where (T - zI) is injective but does NOT have dense range.
+
+\[
+  (T : UnboundedOperator H) : \mathsf{Set} \mathbb{C}
+  { z : \mathbb{C} | z \notin  T.pointSpectrum \land  \neg  \operatorname{Dense} (\mathsf{Set}.range (T.shiftByScalar z)) }
+\]
+
+\begin{leancode}
+def residualSpectrum (T : UnboundedOperator H) : Set ℂ :=
+  { z : ℂ | z ∉ T.pointSpectrum ∧ ¬ Dense (Set.range (T.shiftByScalar z)) }
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[closed\_bijective\_boundedInverse]
+\label{decl:closed-bijective-boundedinverse}
+\lean{closed\_bijective\_boundedInverse}
+
+The Bounded Inverse Theorem for closed unbounded operators: if a closed operator is bijective, its inverse is bounded. This is used to complete the decomposition of the spectrum.
+
+The proof applies the closed graph theorem: the inverse map R : H $\to $ H sending y to the unique x with (T-z)x = y has a closed graph because T has a closed graph.
+
+\[
+  (T : UnboundedOperator H) (z : \mathbb{C})
+    (hclosed : T.IsClosed)
+    (hinj : Function.Injective (T.shiftByScalar z))
+    (hsurj : Function.Surjective (T.shiftByScalar z)) :
+    \exists  (R : H \to L[\mathbb{C}] H), \forall  (y : H),
+      \exists  (x : T.domain), T.shiftByScalar z x = y \land  R y = (↑x : H)
+\]
+
+\begin{leancode}
+theorem closed_bijective_boundedInverse (T : UnboundedOperator H) (z : ℂ)
+    (hclosed : T.IsClosed)
+    (hinj : Function.Injective (T.shiftByScalar z))
+    (hsurj : Function.Surjective (T.shiftByScalar z)) :
+    ∃ (R : H →L[ℂ] H), ∀ (y : H),
+      ∃ (x : T.domain), T.shiftByScalar z x = y ∧ R y = (↑x : H) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Analysis/UnboundedOperator/Spectrum.lean}.
+\end{proof}
+
+\begin{theorem}[spectrum\_eq\_union]
+\label{decl:spectrum-eq-union}
+\lean{spectrum\_eq\_union}
+
+The spectrum decomposes as the disjoint union of point, continuous, and residual spectrum. Requires the operator to be closed so that the bounded inverse theorem (closed graph theorem) applies.
+
+\[
+  (hclosed : T.IsClosed) :
+    T.spectrum = T.pointSpectrum \cup  T.continuousSpectrum \cup  T.residualSpectrum
+\]
+
+\begin{leancode}
+theorem spectrum_eq_union (hclosed : T.IsClosed) :
+    T.spectrum = T.pointSpectrum ∪ T.continuousSpectrum ∪ T.residualSpectrum := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Analysis/UnboundedOperator/Spectrum.lean}.
+\end{proof}
+
+\begin{theorem}[inner\_apply\_self\_conj]
+\label{decl:inner-apply-self-conj}
+\lean{IsSymmetric.inner\_apply\_self\_conj}
+
+For a symmetric operator, $\langle Tx$, ↑$x\rangle $ is real: conj($\langle Tx$, ↑$x\rangle ) = \langle Tx$, ↑$x\rangle $.
+
+\[
+  UnboundedOperator H}
+    (hsym : T.IsSymmetric) (x : T.domain) :
+    starRingEnd \mathbb{C} (@inner \mathbb{C} H _ (T.toFun x) (↑x)) = @inner \mathbb{C} H _ (T.toFun x) (↑x)
+\]
+
+\begin{leancode}
+theorem IsSymmetric.inner_apply_self_conj {T : UnboundedOperator H}
+    (hsym : T.IsSymmetric) (x : T.domain) :
+    starRingEnd ℂ (@inner ℂ H _ (T.toFun x) (↑x)) = @inner ℂ H _ (T.toFun x) (↑x) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[inner\_apply\_self\_im]
+\label{decl:inner-apply-self-im}
+\lean{IsSymmetric.inner\_apply\_self\_im}
+
+For a symmetric operator, Im($\langle Tx$, ↑$x\rangle ) = 0$.
+
+\[
+  UnboundedOperator H}
+    (hsym : T.IsSymmetric) (x : T.domain) :
+    (@inner \mathbb{C} H _ (T.toFun x) (↑x)).im = 0
+\]
+
+\begin{leancode}
+theorem IsSymmetric.inner_apply_self_im {T : UnboundedOperator H}
+    (hsym : T.IsSymmetric) (x : T.domain) :
+    (@inner ℂ H _ (T.toFun x) (↑x)).im = 0 :=
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[norm\_shiftByScalar\_le]
+\label{decl:norm-shiftbyscalar-le}
+\lean{IsSymmetric.norm\_shiftByScalar\_le}
+
+Key estimate: for symmetric T and any z $\in $ $\mathbb{C}, |Im(z)|$ · $\|x\| \le  \|(T - z)x\|$ for all x $\in $ D(T).
+
+This follows from: Im($\langle (T-z)x$, $x\rangle ) = Im(z)\cdot \|x\|^2$ (since $\langle Tx$, $x\rangle $ is real and the inner product is conjugate-linear in the first argument), Cauchy-Schwarz gives |$\langle (T-z)x$, $x\rangle | \le  \|(T-z)x\|\cdot \|x\|$, and |Im(c)| $\le  |c|$.
+
+\[
+  UnboundedOperator H}
+    (hsym : T.IsSymmetric) (z : \mathbb{C}) (x : T.domain) :
+    |z.im| * \|(↑x : H)\| \le  \|T.shiftByScalar z x\|
+\]
+
+\begin{leancode}
+theorem IsSymmetric.norm_shiftByScalar_le {T : UnboundedOperator H}
+    (hsym : T.IsSymmetric) (z : ℂ) (x : T.domain) :
+    |z.im| * ‖(↑x : H)‖ ≤ ‖T.shiftByScalar z x‖ := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[shiftByScalar\_injective]
+\label{decl:shiftbyscalar-injective}
+\lean{IsSymmetric.shiftByScalar\_injective}
+
+For symmetric T and z with Im(z) $\ne $ 0, (T - zI) is injective.
+
+\[
+  UnboundedOperator H}
+    (hsym : T.IsSymmetric) {z : \mathbb{C}} (hz : z.im \ne  0) :
+    Function.Injective (T.shiftByScalar z)
+\]
+
+\begin{leancode}
+theorem IsSymmetric.shiftByScalar_injective {T : UnboundedOperator H}
+    (hsym : T.IsSymmetric) {z : ℂ} (hz : z.im ≠ 0) :
+    Function.Injective (T.shiftByScalar z) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[range\_shiftByScalar\_orthogonal\_eq\_zero]
+\label{decl:range-shiftbyscalar-orthogonal-eq-zero}
+\lean{IsSelfAdjoint.range\_shiftByScalar\_orthogonal\_eq\_zero}
+
+If y is orthogonal to the range of (T-z) for a self-adjoint T with z.im $\ne $ 0, then y $\in $ D(T) and (T - conj(z))y = 0, hence y = 0 by the norm estimate.
+
+\[
+  UnboundedOperator H} (hsa : T.IsSelfAdjoint) {z : \mathbb{C}} (hz : z.im \ne  0)
+    (y : H) (hy : \forall  x : T.domain, @inner \mathbb{C} H _ (T.shiftByScalar z x) y = 0) :
+    y = 0
+\]
+
+\begin{leancode}
+theorem IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero
+    {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) {z : ℂ} (hz : z.im ≠ 0)
+    (y : H) (hy : ∀ x : T.domain, @inner ℂ H _ (T.shiftByScalar z x) y = 0) :
+    y = 0 := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[spectrum\_real]
+\label{decl:spectrum-real}
+\lean{spectrum\_real}
+
+\textbf{The spectrum of a self-adjoint operator is real.}
+
+If T = T\emph{, then σ(T) ⊆ ℝ (viewed as a subset of ℂ). This is because for z = a + bi with b ≠ 0, ‖(T-z)x‖ ≥ |b| ‖x‖ for all x ∈ D(T), which implies (T-z) is bounded below and has closed range. Since T = T}, the range is also dense, hence surjective.
+
+\[
+  UnboundedOperator H} (hsa : T.IsSelfAdjoint) :
+    T.spectrum \subseteq  { z : \mathbb{C} | z.im = 0 }
+\]
+
+\begin{leancode}
+theorem spectrum_real {T : UnboundedOperator H} (hsa : T.IsSelfAdjoint) :
+    T.spectrum ⊆ { z : ℂ | z.im = 0 } := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Analysis/UnboundedOperator/Spectrum.lean}.
+\end{proof}
+
+\begin{theorem}[resolvent\_identity]
+\label{decl:resolvent-identity}
+\lean{resolvent\_identity}
+
+\textbf{First resolvent identity.}
+
+For z, w $\in $ $\rho (T)$ with R(z) = (T - z)⁻$^1$: R(z) - R(w) = (z - w) · R(z) $\circ $ R(w)
+
+Note: the sign convention follows from R = (T - z)⁻$^1$. With the alternate convention R = (z - T)⁻$^1$, the factor would be (w - z).
+
+This algebraic identity is fundamental for studying the analytic dependence of the resolvent on the spectral parameter.
+
+\[
+  UnboundedOperator H}
+    {z w : \mathbb{C}} (hz : z \in  T.resolventSet) (hw : w \in  T.resolventSet) :
+    (T.resolvent z hz : H \to L[\mathbb{C}] H) - T.resolvent w hw =
+      (z - w) • (T.resolvent z hz).comp (T.resolvent w hw)
+\]
+
+\begin{leancode}
+theorem resolvent_identity {T : UnboundedOperator H}
+    {z w : ℂ} (hz : z ∈ T.resolventSet) (hw : w ∈ T.resolventSet) :
+    (T.resolvent z hz : H →L[ℂ] H) - T.resolvent w hw =
+      (z - w) • (T.resolvent z hz).comp (T.resolvent w hw) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[residualSpectrum\_empty\_of\_isSelfAdjoint]
+\label{decl:residualspectrum-empty-of-isselfadjoint}
+\lean{residualSpectrum\_empty\_of\_isSelfAdjoint}
+
+Self-adjoint operators have empty residual spectrum.
+
+\[
+  UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) : T.residualSpectrum = \emptyset 
+\]
+
+\begin{leancode}
+theorem residualSpectrum_empty_of_isSelfAdjoint {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) : T.residualSpectrum = ∅ := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[resolventSet\_isOpen]
+\label{decl:resolventset-isopen}
+\lean{resolventSet\_isOpen}
+
+The resolvent set is open (equivalently, the spectrum is closed).
+
+The proof uses the Neumann series: if $z_0 \in  \rho (T)$ with resolvent $R_0 = R(z_0)$, then for w with $\|w - z_0\| < 1/\|R_0\|$, the operator I - (w-$z_0)R_0$ is invertible (geometric series), and R(w) = [I - (w-$z_0)R_0]⁻^1$ $\circ $ $R_0$.
+
+\[
+  UnboundedOperator H} :
+    IsOpen T.resolventSet
+\]
+
+\begin{leancode}
+theorem resolventSet_isOpen {T : UnboundedOperator H} :
+    IsOpen T.resolventSet := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Analysis/UnboundedOperator/Spectrum.lean}.
+\end{proof}
+
+\subsection*{Usage Examples}
+\noindent\lean{\#check} $@spectrum_real$
+
+\noindent\lean{\#check} $@resolventSet$
+
+\noindent\lean{\#check} $@spectrum$
+
+\noindent\lean{\#check} $@resolvent_identity$
+

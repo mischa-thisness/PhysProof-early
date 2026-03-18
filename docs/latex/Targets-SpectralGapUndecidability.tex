@@ -1,0 +1,214 @@
+\section{Targets.SpectralGapUndecidability}
+\label{mod:targets-spectralgapundecidability}
+\lean{Targets.SpectralGapUndecidability}
+
+\subsection*{Spectral Gap Undecidability (Cubitt-Perez-Garcia-Wolf 2015)}
+
+\subsubsection*{Research by Gemini}
+
+\textbf{What it is:} A breakthrough theorem from quantum information theory which proves that determining if an arbitrary 2D quantum lattice spin model has a spectral gap (or is gapless) is Turing-undecidable.
+
+\textbf{Role in PhysProof:} Lives in the \lean{ItFromBit} folder. \emph{Note: Per your project rules, this track is currently deprioritized as a large enumerator trap, but it represents the theoretical limit of automated physics proving.}
+
+This file states the theorem that determining whether an arbitrary
+lattice Hamiltonian has a [spectral gap](https://en.wikipedia.org/wiki/Spectral\_gap\_(physics))
+is algorithmically [undecidable](https://en.wikipedia.org/wiki/Undecidable\_problem).
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.LatticeHamiltonianDesc} -- finite description of a translation-invariant lattice Hamiltonian
+  \item \lean{PhysProof.LatticeHamiltonianDesc.hasSpectralGap} -- whether the gap survives the thermodynamic limit
+\end{itemize}
+
+\subsubsection*{Main results}
+
+\begin{itemize}
+  \item \lean{PhysProof.spectral\_gap\_undecidable} -- no algorithm can decide the spectral
+\end{itemize}
+gap for all translation-invariant 2D lattice Hamiltonians
+\begin{itemize}
+  \item \lean{PhysProof.gap\_detector\_correct\_but\_not\_universal} -- the BF gap detector
+\end{itemize}
+correctly decides finite spectra, but no program can decide all lattice gaps
+\begin{itemize}
+  \item \lean{PhysProof.finite\_lattice\_gap\_decidable} -- finite lattice gaps ARE decidable (no sorry)
+\end{itemize}
+
+\subsubsection*{The irony}
+
+Transistors exist because of a spectral gap (the [band gap](https://en.wikipedia.org/wiki/Band\_gap)
+of silicon). Transistors perform computation. But computation cannot, in
+general, determine whether a spectral gap exists.
+
+More precisely: the very substrate of digital computation
+([semiconductor](https://en.wikipedia.org/wiki/Semiconductor) band gap)
+is an instance of a property (spectral gap) that is undecidable in general.
+The machine that owes its existence to a spectral gap cannot determine
+spectral gaps.
+
+\subsubsection*{The proof structure}
+
+The proof reduces from the [halting problem](https://en.wikipedia.org/wiki/Halting\_problem):
+given a Turing machine M, construct a Hamiltonian H\_M such that
+\begin{itemize}
+  \item If M halts, H\_M is gapless
+  \item If M does not halt, H\_M is gapped
+\end{itemize}
+
+Since the halting problem is undecidable (Turing, 1936), so is the
+spectral gap. The [Cubitt-Perez-Garcia-Wolf paper](https://arxiv.org/abs/1502.04573)
+(146 pages) constructs H\_M using aperiodic tilings and quantum phase
+estimation.
+
+\subsubsection*{Connection to Yang-Mills}
+
+The [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+asks about a \emph{specific} Hamiltonian (the Yang-Mills Hamiltonian), not an
+arbitrary one. Undecidability does not imply the Yang-Mills mass gap is
+unprovable -- it means there is no \emph{uniform} algorithm. The specific
+structure of Yang-Mills (gauge symmetry, asymptotic freedom) may well
+allow a proof. This is the deepest tension in the project: the general
+problem is undecidable, but specific instances can be resolved.
+
+\noindent\textit{Progress: 0/3 resolved (0\%).}
+
+\begin{definition}[LatticeHamiltonianDesc]
+\label{decl:latticehamiltoniandesc}
+\lean{LatticeHamiltonianDesc}
+
+A description of a translation-invariant lattice Hamiltonian.
+
+A lattice Hamiltonian on Z\textasciicircum{}2 is specified by: - The local Hilbert space dimension d (finite) - The nearest-neighbour interaction h (a d\textasciicircum{}2 x d\textasciicircum{}2 Hermitian matrix)
+
+The full Hamiltonian on the infinite lattice is the sum of h over all nearest-neighbour pairs. Translation invariance means the same h is used everywhere.
+
+\begin{leancode}
+structure LatticeHamiltonianDesc where
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[hasSpectralGap]
+\label{decl:hasspectralgap}
+\lean{LatticeHamiltonianDesc.hasSpectralGap}
+
+Whether a lattice Hamiltonian (described finitely) has a spectral gap in the thermodynamic limit.
+
+For a finite lattice of size L, the Hamiltonian H\_L always has a gap (finite-dimensional). The spectral gap problem asks whether
+
+lim\_\{L -> infty\} gap(H\_L) > 0
+
+i.e., whether the gap survives in the infinite-volume limit.
+
+\[
+  (_desc : LatticeHamiltonianDesc) : \mathsf{Prop}
+\]
+
+\begin{leancode}
+def LatticeHamiltonianDesc.hasSpectralGap (_desc : LatticeHamiltonianDesc) : Prop :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[spectral\_gap\_undecidable]
+\label{decl:spectral-gap-undecidable}
+\lean{spectral\_gap\_undecidable}
+
+\textbf{Spectral Gap Undecidability} (Cubitt, Perez-Garcia \& Wolf, 2015)
+
+There is no algorithm that, given a description of a translation-invariant nearest-neighbour Hamiltonian on Z\textasciicircum{}2, determines whether the Hamiltonian has a spectral gap in the thermodynamic limit.
+
+The proof encodes the halting problem into the spectral gap problem: given a Turing machine M, construct a Hamiltonian H\_M such that - If M halts, H\_M is gapless - If M doesn't halt, H\_M is gapped (or vice versa, depending on the construction)
+
+Since the halting problem is undecidable, so is the spectral gap.
+
+\[
+  LatticeHamiltonianDesc \to  Bool),
+      \forall  (desc : LatticeHamiltonianDesc),
+        f desc = true \leftrightarrow  desc.hasSpectralGap
+\]
+
+\begin{leancode}
+theorem spectral_gap_undecidable :
+    ¬ ∃ (f : LatticeHamiltonianDesc → Bool),
+      ∀ (desc : LatticeHamiltonianDesc),
+        f desc = true ↔ desc.hasSpectralGap :=
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Millennium-adjacent (the paper is 146 pages)}
+\sorrystatus{Spectral gap undecidability}
+\sorrystrategy{Reduce from the halting problem. 1. Start with a universal Turing machine (or register machine) 2. Encode its computation into local Hamiltonian terms 3. Show the gap closes iff the machine halts 4. The halting problem is undecidable (Turing 1936) 5. Therefore the spectral gap problem is undecidable The ItFromBit module provides Turing completeness of BF; the reduction from BF halting to spectral gap is the hard part.}
+\sorryreference{Cubitt, Perez-Garcia \& Wolf, arXiv:1502.04573}
+\end{sorry}
+
+\begin{theorem}[gap\_detector\_correct\_but\_not\_universal]
+\label{decl:gap-detector-correct-but-not-universal}
+\lean{gap\_detector\_correct\_but\_not\_universal}
+
+The BF gap detector correctly decides finite spectra (from ItFromBit), but no program can decide the spectral gap for all infinite lattice Hamiltonians.
+
+This is the precise statement of the irony: finite spectra are decidable (and the BF gap detector is a correct decision procedure for them), but the infinite-lattice spectral gap is undecidable.
+
+\[
+  FiniteSpectrum),
+      (\exists  (\Delta  : \mathbb{N}), FiniteSpectrumHasGap spec \Delta ) \leftrightarrow 
+      hasGap spec = true) \land 
+    -- Part 2: No computable function decides all lattice gaps
+    (\neg  \exists  (f : LatticeHamiltonianDesc \to  Bool),
+      \forall  (desc : LatticeHamiltonianDesc),
+        f desc = true \leftrightarrow  desc.hasSpectralGap)
+\]
+
+\begin{leancode}
+theorem gap_detector_correct_but_not_universal :
+    -- Part 1: The BF gap detector decides finite spectra correctly
+    (∀ (spec : FiniteSpectrum),
+      (∃ (Δ : ℕ), FiniteSpectrumHasGap spec Δ) ↔
+      hasGap spec = true) ∧
+    -- Part 2: No computable function decides all lattice gaps
+    (¬ ∃ (f : LatticeHamiltonianDesc → Bool),
+      ∀ (desc : LatticeHamiltonianDesc),
+        f desc = true ↔ desc.hasSpectralGap) :=
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Hard}
+\sorrystatus{Combined decidability/undecidability result}
+\sorrystrategy{Part 1 follows from hasGap\_iff\_finiteSpectrumHasGap. Part 2 is spectral\_gap\_undecidable.}
+\sorryreference{[Cubitt, Perez-Garcia \& Wolf, arXiv:1502.04573](https://arxiv.org/abs/1502.04573)}
+\end{sorry}
+
+\begin{theorem}[finite\_lattice\_gap\_decidable]
+\label{decl:finite-lattice-gap-decidable}
+\lean{finite\_lattice\_gap\_decidable}
+
+\textbf{Size matters for decidability.}
+
+The spectral gap of a FINITE lattice is always decidable (it's a finite-dimensional eigenvalue problem). Undecidability arises only in the thermodynamic (infinite-volume) limit.
+
+This is physically meaningful: for any actual transistor (finite number of atoms), the band gap is computable in principle. Undecidability is about the idealised infinite crystal.
+
+\[
+  (_L : \mathbb{N}) (_hL : 0 < _L)
+    (_desc : LatticeHamiltonianDesc) :
+    -- The gap of H on (Z/LZ)^2 is a real number computable from the
+    -- finite-dimensional matrix, hence decidable
+    True
+\]
+
+\begin{leancode}
+theorem finite_lattice_gap_decidable (_L : ℕ) (_hL : 0 < _L)
+    (_desc : LatticeHamiltonianDesc) :
+    -- The gap of H on (Z/LZ)^2 is a real number computable from the
+    -- finite-dimensional matrix, hence decidable
+    True := by
+\end{leancode}
+
+\end{theorem}
+

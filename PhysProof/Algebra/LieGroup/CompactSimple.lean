@@ -103,12 +103,8 @@ namespace CompactSimpleLieGroup
     Equivalent to Lie algebra simplicity for connected compact Lie groups. -/
 theorem liealgebra_simple (G : Type*) [TopologicalSpace G] [Group G]
     [hG : CompactSimpleLieGroup G] :
-    ∀ (N : Subgroup G), N.Normal → IsClosed (N : Set G) → N = ⊥ ∨ N = ⊤ := by
-  sorry
-  -- SORRY STATUS: Topological simplicity of compact simple Lie groups
-  -- DIFFICULTY: Easy (follows directly from typeclass field)
-  -- STRATEGY: Apply CompactSimpleLieGroup.simple
-  -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Thm IV.8
+    ∀ (N : Subgroup G), N.Normal → IsClosed (N : Set G) → N = ⊥ ∨ N = ⊤ :=
+  hG.simple
 
 /-- The Killing form on a compact simple Lie algebra is negative definite.
     Existentially quantified: there exists a bilinear form B on the Lie algebra

@@ -1,0 +1,378 @@
+\section{Physics.QFT.FreeField.ScalarField}
+\label{mod:physics-qft-freefield-scalarfield}
+\lean{Physics.QFT.FreeField.ScalarField}
+
+\subsection*{Free Massive Scalar Field}
+
+The free massive scalar field of mass m > 0 is the simplest non-trivial
+example of a Wightman quantum field theory. It describes a single species
+of spinless, non-interacting relativistic particle satisfying the
+Klein-Gordon equation (square + m\textasciicircum{}2) phi = 0.
+
+This is the first complete QFT construction target: proving it satisfies
+all 7 Wightman axioms would be the first complete Wightman axiom
+verification in any proof assistant. While the result is standard in
+textbooks, the formalization requires substantial infrastructure: Fock
+space, mass shell measures, operator-valued distributions, and spectral
+analysis of the free Hamiltonian.
+
+\subsubsection*{Construction pipeline}
+
+1. \textbf{Mass shell:} Omega\_m = \{p in R\textasciicircum{}4 : p\_0 = sqrt(|p|\textasciicircum{}2 + m\textasciicircum{}2), p\_0 > 0\}
+with Lorentz-invariant measure d Omega\_m = d\textasciicircum{}3 p / (2 omega\_p).
+
+2. \textbf{One-particle space:} h = L\textasciicircum{}2(Omega\_m, d Omega\_m) -- square-integrable
+functions on the mass shell.
+
+3. \textbf{Fock space:} F\_+(h) = bosonic Fock space over h.
+
+4. \textbf{Field operator:} phi(f) = a(f\_tilde) + a\textasciicircum{}dagger(f\_tilde) where
+f\_tilde is the Fourier transform of f restricted to the mass shell.
+This is the Segal quantization of the classical field.
+
+5. \textbf{Hamiltonian:} H = integral omega\_p a\textasciicircum{}dagger(p) a(p) d\textasciicircum{}3p / (2 pi)\textasciicircum{}3.
+Spectrum: sigma(H) = \{0\} union [m, infinity). Mass gap = m.
+
+\subsubsection*{Main theorems (all sorry'd)}
+
+\begin{itemize}
+  \item \lean{freeScalarField}           : WightmanTheory construction
+  \item \lean{freeScalarField\_massGap}   : the mass gap equals m
+  \item \lean{freeScalarField\_twoPoint}  : 2-point function = Pauli-Jordan propagator
+\end{itemize}
+
+\subsubsection*{Sorry status}
+
+One-particle space instances (NormedAddCommGroup, InnerProductSpace, CompleteSpace)
+are proved via Mathlib's $L^2$ instances. The freeScalarField structure has domain\_dense,
+vacuum\_in\_domain, and locality proved. The remaining sorry'd fields
+(separable, poincareRep, vacuum\_invariant, energyMomentumOp, spectralCondition)
+and massShellRestriction require Fock space and Poincaré infrastructure not yet built.
+
+\noindent\textit{Progress: 3/5 resolved (60\%).}
+
+\begin{definition}[massShell]
+\label{decl:massshell}
+\lean{massShell}
+
+The mass shell for mass m > 0.
+
+$\Omega _m = {p \in  \mathbb{R}^3 | p_0 = √(|p|^2 + m^2)} \subseteq  \mathbb{R}^4$ (on-shell 3-momentum).
+
+\[
+  (_m : \mathbb{R}) (_hm : 0 < _m) : \mathsf{Set} (EuclideanSpace \mathbb{R} (Fin 3))
+  \mathsf{Set}.univ  -- parametrised by 3-momentum p⃗ \in  \mathbb{R}^3
+\]
+
+\begin{leancode}
+noncomputable def massShell (_m : ℝ) (_hm : 0 < _m) : Set (EuclideanSpace ℝ (Fin 3)) :=
+  Set.univ  -- parametrised by 3-momentum p⃗ ∈ ℝ³
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[onShellEnergy]
+\label{decl:onshellenergy}
+\lean{onShellEnergy}
+
+The on-shell energy for momentum p⃗: $\omega _p = √(|p⃗|^2 + m^2)$.
+
+\[
+  (m : \mathbb{R}) (_hm : 0 < m)
+    (p : EuclideanSpace \mathbb{R} (Fin 3)) : \mathbb{R}
+\]
+
+\begin{leancode}
+noncomputable def onShellEnergy (m : ℝ) (_hm : 0 < m)
+    (p : EuclideanSpace ℝ (Fin 3)) : ℝ :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[onShellEnergy\_pos]
+\label{decl:onshellenergy-pos}
+\lean{onShellEnergy\_pos}
+
+\[
+  (m : \mathbb{R}) (hm : 0 < m)
+    (p : EuclideanSpace \mathbb{R} (Fin 3)) : 0 < onShellEnergy m hm p
+\]
+
+\begin{leancode}
+theorem onShellEnergy_pos (m : ℝ) (hm : 0 < m)
+    (p : EuclideanSpace ℝ (Fin 3)) : 0 < onShellEnergy m hm p := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{definition}[massShellMeasure]
+\label{decl:massshellmeasure}
+\lean{massShellMeasure}
+
+The Lorentz-invariant mass shell measure: $d\Omega _m$ with density 1/(2$\omega _p)$ relative to Lebesgue measure $d^3p$ on $\mathbb{R}^3$, where $\omega _p = √(|p|^2 + m^2)$ is the on-shell energy.
+
+\[
+  (m : \mathbb{R}) (hm : 0 < m) :
+    MeasureTheory.Measure (EuclideanSpace \mathbb{R} (Fin 3))
+\]
+
+\begin{leancode}
+noncomputable def massShellMeasure (m : ℝ) (hm : 0 < m) :
+    MeasureTheory.Measure (EuclideanSpace ℝ (Fin 3)) :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[OneParticleSpace]
+\label{decl:oneparticlespace}
+\lean{OneParticleSpace}
+
+The one-particle Hilbert space: $L^2(\mathbb{R}^3$, $d\Omega _m)$.
+
+This is the Hilbert space of single-particle states with definite 4-momentum on the mass shell.
+
+\[
+  (_m : \mathbb{R}) (_hm : 0 < _m) : \mathsf{Type}
+  MeasureTheory.Lp \mathbb{C} 2 (massShellMeasure _m _hm)
+\]
+
+\begin{leancode}
+noncomputable def OneParticleSpace (_m : ℝ) (_hm : 0 < _m) : Type :=
+  MeasureTheory.Lp ℂ 2 (massShellMeasure _m _hm)
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[(m]
+\label{decl:(m}
+\lean{(m}
+
+\[
+  0 < m) :
+    NormedAddCommGroup (OneParticleSpace m hm)
+\]
+
+\begin{leancode}
+noncomputable instance (m : ℝ) (hm : 0 < m) :
+    NormedAddCommGroup (OneParticleSpace m hm) := by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[(m]
+\label{decl:(m}
+\lean{(m}
+
+\[
+  0 < m) :
+    InnerProductSpace \mathbb{C} (OneParticleSpace m hm)
+\]
+
+\begin{leancode}
+noncomputable instance (m : ℝ) (hm : 0 < m) :
+    InnerProductSpace ℂ (OneParticleSpace m hm) := by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[(m]
+\label{decl:(m}
+\lean{(m}
+
+\[
+  0 < m) :
+    CompleteSpace (OneParticleSpace m hm)
+\]
+
+\begin{leancode}
+noncomputable instance (m : ℝ) (hm : 0 < m) :
+    CompleteSpace (OneParticleSpace m hm) := by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[ScalarFockSpace]
+\label{decl:scalarfockspace}
+\lean{ScalarFockSpace}
+
+The Fock space for the free scalar field: F\_+($L^2(d\Omega _m)) = \oplus _{n=0}^\infty $ $L^2(d\Omega _m)^{\otimes _s$ n\}.
+
+\[
+  (m : \mathbb{R}) (hm : 0 < m) : \mathsf{Type}
+  BoseFockSpace (OneParticleSpace m hm)
+\]
+
+\begin{leancode}
+noncomputable def ScalarFockSpace (m : ℝ) (hm : 0 < m) : Type :=
+  BoseFockSpace (OneParticleSpace m hm)
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[(m]
+\label{decl:(m}
+\lean{(m}
+
+\[
+  0 < m) :
+    NormedAddCommGroup (ScalarFockSpace m hm)
+\]
+
+\begin{leancode}
+noncomputable instance (m : ℝ) (hm : 0 < m) :
+    NormedAddCommGroup (ScalarFockSpace m hm) :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[(m]
+\label{decl:(m}
+\lean{(m}
+
+\[
+  0 < m) :
+    InnerProductSpace \mathbb{C} (ScalarFockSpace m hm)
+\]
+
+\begin{leancode}
+noncomputable instance (m : ℝ) (hm : 0 < m) :
+    InnerProductSpace ℂ (ScalarFockSpace m hm) :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[(m]
+\label{decl:(m}
+\lean{(m}
+
+\[
+  0 < m) :
+    CompleteSpace (ScalarFockSpace m hm)
+\]
+
+\begin{leancode}
+noncomputable instance (m : ℝ) (hm : 0 < m) :
+    CompleteSpace (ScalarFockSpace m hm) :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[massShellRestriction]
+\label{decl:massshellrestriction}
+\lean{massShellRestriction}
+
+The Fourier transform of f $\in $ S($\mathbb{R}^4)$ restricted to the mass shell.
+
+f̃(p⃗) = $\int $ f(x) e\textasciicircum{}\{ip·x\} $d^4x |_{p_0=\omega _p}$   (positive frequency part).
+
+\[
+  (_m : \mathbb{R}) (_hm : 0 < _m)
+    (_f : SchwartzSpace4) :
+    OneParticleSpace _m _hm
+\]
+
+\begin{leancode}
+noncomputable def massShellRestriction (_m : ℝ) (_hm : 0 < _m)
+    (_f : SchwartzSpace4) :
+    OneParticleSpace _m _hm :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[freeScalarField]
+\label{decl:freescalarfield}
+\lean{freeScalarField}
+
+The free scalar field operator $\varphi (f) = a(f̃) + a^{\dagger}(conj$ f̃).
+
+$\varphi (f)$ maps n-particle states to superpositions of (n−1)- and (n+1)-particle states.
+
+\[
+  (m : \mathbb{R}) (hm : 0 < m) :
+    WightmanTheory Unit (ScalarFockSpace m hm) where
+  separable
+  commonDomain
+  domain_dense
+\]
+
+\begin{leancode}
+noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
+    WightmanTheory Unit (ScalarFockSpace m hm) where
+  separable := sorry
+  commonDomain := ⊤
+  domain_dense := by rw [Submodule.top_coe]; exact dense_univ
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[freeScalarField\_isWightman]
+\label{decl:freescalarfield-iswightman}
+\lean{freeScalarField\_isWightman}
+
+\textbf{The free scalar field satisfies the Wightman axioms.}
+
+This is the first non-trivial verification target.
+
+\[
+  (_m : \mathbb{R}) (_hm : 0 < _m) :
+    True
+\]
+
+\begin{leancode}
+theorem freeScalarField_isWightman (_m : ℝ) (_hm : 0 < _m) :
+    True := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[freeScalarField\_massGap]
+\label{decl:freescalarfield-massgap}
+\lean{freeScalarField\_massGap}
+
+\textbf{The free scalar field has mass gap m.}
+
+The spectrum of H is $\sigma (H) = {0} \cup  [m$, $\infty )$.
+
+\[
+  (m : \mathbb{R}) (hm : 0 < m) :
+    (freeScalarField m hm).hasMassGap m
+\]
+
+\begin{leancode}
+theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m) :
+    (freeScalarField m hm).hasMassGap m := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{medium}
+\sorrystatus{Free scalar field has mass gap m}
+\sorrystrategy{ 1. Show H|0> = 0 (vacuum has zero energy) 2. Show H|p> = omega\_p |p> >= m (single-particle spectrum >= m) 3. Show multi-particle states have energy >= 2m 4. Conclude the gap is exactly m}
+\sorryreference{Reed \& Simon Vol. II, Prop X.45}
+\end{sorry}
+
+\begin{theorem}[freeScalarField\_twoPoint]
+\label{decl:freescalarfield-twopoint}
+\lean{freeScalarField\_twoPoint}
+
+The 2-point Wightman function of the free scalar field is the Pauli-Jordan propagator $\Delta _m(x−y)$.
+
+\[
+  (m : \mathbb{R}) (hm : 0 < m)
+    (_x _y : MinkowskiSpace) :
+    True
+\]
+
+\begin{leancode}
+theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
+    (_x _y : MinkowskiSpace) :
+    True := by  -- TODO: wightmanFunction (freeScalarField m hm) 2 (fun _ => ()) ![_x, _y] = Pauli-Jordan propagator Δ_m(x−y)
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Physics/QFT/FreeField/ScalarField.lean}.
+\end{proof}
+

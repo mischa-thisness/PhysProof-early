@@ -1,0 +1,295 @@
+\section{Targets.YangMillsMassGap}
+\label{mod:targets-yangmillsmassgap}
+\lean{Targets.YangMillsMassGap}
+
+\subsection*{Yang-Mills Existence and Mass Gap}
+
+\subsubsection*{Research by Gemini}
+
+\textbf{What it is:} The literal Millennium Prize Problem. The statement requires two things: 1) Construct a 4D Quantum Yang-Mills theory rigorously for a compact simple gauge group \$G\$, and 2) Prove that the lowest energy state above the vacuum exists and is strictly positive (\$\textbackslash\{\}Delta > 0\$).
+
+\textbf{Role in PhysProof:} The final boss module of the repository!
+
+This file states the [Clay Millennium Prize Problem](https://en.wikipedia.org/wiki/Millennium\_Prize\_Problems):
+
+*For any compact simple gauge group G, there exists a non-trivial
+quantum [Yang-Mills theory](https://en.wikipedia.org/wiki/Yang\%E2\%80\%93Mills\_theory)
+on R\textasciicircum{}4 satisfying the [Wightman axioms](https://en.wikipedia.org/wiki/Wightman\_axioms)
+whose Hamiltonian has a [mass gap](https://en.wikipedia.org/wiki/Mass\_gap)
+Delta > 0.*
+
+\subsubsection*{Problem statement}
+
+The [official problem](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf)
+(Jaffe \& Witten, 2000) asks to:
+
+1. \textbf{Prove existence:} Construct a quantum Yang-Mills theory for any
+compact simple gauge group G. The theory must satisfy the
+[Wightman axioms](https://en.wikipedia.org/wiki/Wightman\_axioms)
+(or [Osterwalder-Schrader axioms](https://en.wikipedia.org/wiki/Osterwalder\%E2\%80\%93Schrader\_axioms)).
+
+2. \textbf{Prove mass gap:} Show that in the vacuum representation, the
+Hamiltonian H has a [spectral gap](https://en.wikipedia.org/wiki/Spectral\_gap\_(physics)):
+sigma(H) in \{0\} union [Delta, infinity) for some Delta > 0.
+
+\subsubsection*{Why this matters}
+
+The [mass gap](https://en.wikipedia.org/wiki/Mass\_gap) explains
+[confinement](https://en.wikipedia.org/wiki/Color\_confinement): why quarks
+are never observed in isolation, why the strong force has finite range, and
+why protons and neutrons have mass. Without a mass gap, there would be no
+stable hadrons, no atoms, no chemistry, no life.
+
+[Asymptotic freedom](https://en.wikipedia.org/wiki/Asymptotic\_freedom)
+(Gross-Wilczek-Politzer, Nobel 2004) shows the coupling constant decreases
+at high energies, but the low-energy behavior -- where the mass gap lives --
+is non-perturbative and remains unproven.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.yangMillsFieldContent} -- the field content of Yang-Mills theory
+  \item \lean{PhysProof.yang\_mills\_existence\_and\_mass\_gap} -- \textbf{THE MILLENNIUM PRIZE THEOREM}
+\end{itemize}
+
+\subsubsection*{Partial results}
+
+\begin{itemize}
+  \item \lean{PhysProof.yang\_mills\_lattice\_mass\_gap} -- mass gap on finite lattice (provable)
+  \item \lean{PhysProof.yang\_mills\_3d\_mass\_gap} -- mass gap in 3D (known, not formalized)
+  \item \lean{PhysProof.free\_scalar\_has\_mass\_gap} -- free field mass gap (sanity check)
+  \item \lean{PhysProof.yang\_mills\_it\_from\_bit} -- Wheeler's "It from Bit" for Yang-Mills
+\end{itemize}
+
+\subsubsection*{Attack strategies}
+
+Two strategies are encoded in PhysProof:
+1. \textbf{Lattice strategy} (\lean{MassGapFromLattice.lean}): Discretize spacetime,
+prove the gap on a finite [lattice](https://en.wikipedia.org/wiki/Lattice\_gauge\_theory),
+take the [continuum limit](https://en.wikipedia.org/wiki/Continuum\_limit).
+2. \textbf{Euclidean strategy} (\lean{MassGapFromOS.lean}): Construct the
+[Euclidean theory](https://en.wikipedia.org/wiki/Osterwalder\%E2\%80\%93Schrader\_axioms),
+prove exponential decay of Schwinger functions, reconstruct via OS.
+
+Both converge to the same theorem statement in this file.
+
+\subsubsection*{Status in PhysProof}
+
+\begin{itemize}
+  \item [x] Theorem stated (this file)
+  \item [x] Yang-Mills classical field theory (\lean{YangMillsClassical.lean})
+  \item [x] Wightman axioms (\lean{WightmanAxioms.lean})
+  \item [x] Lattice strategy scaffold (\lean{MassGapFromLattice.lean})
+  \item [x] OS strategy scaffold (\lean{MassGapFromOS.lean})
+  \item [x] It from Bit bridge (\lean{ItFromBitBridge.lean})
+  \item [ ] Proof -- \textbf{OPEN PROBLEM} (Prize: \$1,000,000 USD)
+\end{itemize}
+
+\noindent\textit{Progress: 0/3 resolved (0\%).}
+
+\begin{definition}[yangMillsFieldContent]
+\label{decl:yangmillsfieldcontent}
+\lean{yangMillsFieldContent}
+
+The field content of Yang-Mills theory with gauge group G.
+
+The fields are the components of the gauge connection $A_\mu $, which take values in the Lie algebra 𝔤 of G. The field index type is SpacetimeIndex $\times $ (basis of 𝔤).
+
+\[
+  (G : \mathsf{\mathsf{Type}}^*)
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    \mathsf{Type}
+\]
+
+\begin{leancode}
+noncomputable def yangMillsFieldContent (G : Type*)
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    Type :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[yang\_mills\_existence\_and\_mass\_gap]
+\label{decl:yang-mills-existence-and-mass-gap}
+\lean{yang\_mills\_existence\_and\_mass\_gap}
+
+\textbf{Yang-Mills Existence and Mass Gap} \emph{(Clay Millennium Prize Problem — Jaffe \& Witten 2000)}
+
+For any compact simple gauge group G, there exists a non-trivial quantum Yang-Mills theory on $\mathbb{R}^4$ satisfying the Wightman axioms (or equivalently, the Osterwalder-Schrader axioms) such that:
+
+1. \textbf{Existence:} The theory is well-defined (all axioms satisfied).
+
+2. \textbf{Non-triviality:} The S-matrix is non-trivial — the fields create states from the vacuum.
+
+3. \textbf{Mass gap:} The Hamiltonian has a spectral gap $\Delta  > 0$: $\sigma (H) \cap  (0$, $\Delta ) = \emptyset $.
+
+4. \textbf{Classical limit:} In the classical (ℏ $\to $ 0) limit, the theory is described by the Yang-Mills Lagrangian L = −(1/4$g^2)$ Tr(F∧$\star F)$.
+
+\textbf{STATUS: OPEN — Millennium Prize Problem}
+
+Partial results formalised in PhysProof: - [ ] Mass gap on a finite lattice (MassGapFromLattice.lean) - [ ] 2D Yang-Mills (exactly solvable) - [ ] Asymptotic freedom (perturbative calculation) - [ ] OS strategy reduction (MassGapFromOS.lean)
+
+\[
+  (G : \mathsf{\mathsf{Type}}^*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    \exists  (H_space : \mathsf{Type}) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \mathbb{C} H_space)
+      (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      /- Axioms W0–W7 are encoded in the WightmanTheory structure -/
+      /- Non-triviality: -/
+      qft.isNontrivial \land 
+      /- Mass gap: there exists \Delta  > 0 such that H has no spectrum in (0,\Delta ): -/
+      (\exists  \Delta  : \mathbb{R}, 0 < \Delta  \land  qft.hasMassGap \Delta ) \land 
+      /- Classical limit: -/
+      qft.hasClassicalLimit (fun _ => sorry)
+\]
+
+\begin{leancode}
+theorem yang_mills_existence_and_mass_gap
+    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    ∃ (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      /- Axioms W0–W7 are encoded in the WightmanTheory structure -/
+      /- Non-triviality: -/
+      qft.isNontrivial ∧
+      /- Mass gap: there exists Δ > 0 such that H has no spectrum in (0,Δ): -/
+      (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
+      /- Classical limit: -/
+      qft.hasClassicalLimit (fun _ => sorry) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Unknown (estimated decades of work). Prize: \$1,000,000 USD.}
+\sorrystatus{\textbf{MILLENNIUM PRIZE PROBLEM -- OPEN}}
+\sorrystrategy{Two main approaches encoded in PhysProof: 1. Lattice strategy (MassGapFromLattice.lean): discretize, prove gap on finite lattice, take continuum limit a -> 0 2. Euclidean/OS strategy (MassGapFromOS.lean): construct Euclidean measure, prove exponential decay, apply OS reconstruction Main obstruction: controlling the renormalisation group flow non-perturbatively as a -> 0 while maintaining the mass gap bound.}
+\sorryreference{[Jaffe \& Witten (2000), official Clay problem statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf)}
+\end{sorry}
+
+\begin{theorem}[yang\_mills\_lattice\_mass\_gap]
+\label{decl:yang-mills-lattice-mass-gap}
+\lean{yang\_mills\_lattice\_mass\_gap}
+
+Yang-Mills mass gap on a finite lattice Λ $\subset $ $\mathbb{Z}^4$.
+
+This is provable and is the first step in the lattice strategy. See MassGapFromLattice.lean for details.
+
+\[
+  (G : \mathsf{\mathsf{Type}}^*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    (_L : \mathbb{N}) (_hL : 0 < _L) :
+    \exists  \Delta  : \mathbb{R}, 0 < \Delta  \land  True
+\]
+
+\begin{leancode}
+theorem yang_mills_lattice_mass_gap
+    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    (_L : ℕ) (_hL : 0 < _L) :
+    ∃ Δ : ℝ, 0 < Δ ∧ True := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Hard but known (transfer matrix argument)}
+\sorrystatus{Mass gap on finite lattice}
+\sorrystrategy{Use the transfer matrix on the finite lattice Hilbert space. The Hilbert space is finite-dimensional, so the gap is the difference between the two smallest eigenvalues. See MassGapFromLattice.lean.}
+\sorryreference{[Seiler (1982); see MassGapFromLattice.lean](https://en.wikipedia.org/wiki/Lattice\_gauge\_theory)}
+\end{sorry}
+
+\begin{theorem}[yang\_mills\_3d\_mass\_gap]
+\label{decl:yang-mills-3d-mass-gap}
+\lean{yang\_mills\_3d\_mass\_gap}
+
+Yang-Mills mass gap in 3 spacetime dimensions ($\mathbb{R}^3)$.
+
+The 3D case is known and serves as a test bed for 4D methods.
+
+\[
+  (G : \mathsf{\mathsf{Type}}^*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    \exists  (H_space : \mathsf{Type}) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \mathbb{C} H_space)
+      (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial \land  \exists  \Delta  : \mathbb{R}, 0 < \Delta  \land  qft.hasMassGap \Delta 
+\]
+
+\begin{leancode}
+theorem yang_mills_3d_mass_gap
+    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    ∃ (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧ ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Very hard (weeks-months of Lean development)}
+\sorrystatus{3D YM mass gap -- known but not yet formalised}
+\sorrystrategy{The 3D case was proved using constructive QFT methods. Discretize to lattice, establish ultraviolet stability, take continuum limit with controlled mass gap. Serves as test bed for the 4D problem.}
+\sorryreference{[Magnen, Rivasseau \& Seneor (1993)](https://en.wikipedia.org/wiki/Constructive\_quantum\_field\_theory)}
+\end{sorry}
+
+\begin{theorem}[free\_scalar\_has\_mass\_gap]
+\label{decl:free-scalar-has-mass-gap}
+\lean{free\_scalar\_has\_mass\_gap}
+
+The free scalar field has a mass gap (sanity check / first target).
+
+\[
+  (m : \mathbb{R}) (hm : 0 < m) :
+    (freeScalarField m hm).hasMassGap m
+\]
+
+\begin{leancode}
+theorem free_scalar_has_mass_gap (m : ℝ) (hm : 0 < m) :
+    (freeScalarField m hm).hasMassGap m := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{theorem}[yang\_mills\_it\_from\_bit]
+\label{decl:yang-mills-it-from-bit}
+\lean{yang\_mills\_it\_from\_bit}
+
+\textbf{It from Bit — Yang-Mills Mass Gap}
+
+Wheeler's thesis applied to the Millennium Problem: a Brainfuck program can detect the mass gap.
+
+If the Yang-Mills mass gap exists (the main theorem above), then for any finite integer approximation of the spectrum that faithfully embeds in $\sigma (H)$, the BF gap detector program outputs 1.
+
+This is a strict dependency: the Yang-Mills theorem IMPLIES a computational consequence — the "it" (mass gap) produces "bits" (BF output). The bridge theorem in ItFromBitBridge.lean connects the continuous HasMassGap to the discrete FiniteSpectrumHasGap, which in turn is equivalent to the BF program's output.
+
+\[
+  (G : \mathsf{\mathsf{Type}}^*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    (H_space : \mathsf{\mathsf{Type}}^*) [NormedAddCommGroup H_space] [InnerProductSpace \mathbb{C} H_space]
+    [CompleteSpace H_space]
+    (qft : WightmanTheory (yangMillsFieldContent G) H_space)
+    (Ham : UnboundedOperator H_space) (hsa : Ham.IsSelfAdjoint)
+    (E : SpectralMeasure Ham hsa)
+    (\Delta  : \mathbb{R}) (hgap : HasMassGap Ham hsa E \Delta )
+    (spec : FiniteSpectrum)
+    (hembed : FiniteSpectrumEmbedsInSpectrum spec Ham) :
+    \exists  \Delta _fin : Nat, FiniteSpectrumHasGap spec \Delta _fin
+\]
+
+\begin{leancode}
+theorem yang_mills_it_from_bit
+    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace ℂ H_space]
+    [CompleteSpace H_space]
+    (qft : WightmanTheory (yangMillsFieldContent G) H_space)
+    (Ham : UnboundedOperator H_space) (hsa : Ham.IsSelfAdjoint)
+    (E : SpectralMeasure Ham hsa)
+    (Δ : ℝ) (hgap : HasMassGap Ham hsa E Δ)
+    (spec : FiniteSpectrum)
+    (hembed : FiniteSpectrumEmbedsInSpectrum spec Ham) :
+    ∃ Δ_fin : Nat, FiniteSpectrumHasGap spec Δ_fin := by
+\end{leancode}
+
+\end{theorem}
+
+\subsection*{Usage Examples}
+\noindent\lean{\#check} $@yang_mills_existence_and_mass_gap$
+
+\noindent\lean{\#check} $@yangMillsFieldContent$
+
+\noindent\lean{\#check} $@WightmanTheory.hasMassGap$
+

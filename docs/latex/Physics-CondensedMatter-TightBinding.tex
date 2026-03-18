@@ -1,0 +1,257 @@
+\section{Physics.CondensedMatter.TightBinding}
+\label{mod:physics-condensedmatter-tightbinding}
+\lean{Physics.CondensedMatter.TightBinding}
+
+\subsection*{Tight-Binding Hamiltonian}
+
+This file defines the [tight-binding](https://en.wikipedia.org/wiki/Tight\_binding)
+Hamiltonian on a crystal lattice -- the simplest model that produces
+[band structure](https://en.wikipedia.org/wiki/Electronic\_band\_structure) and
+[band gaps](https://en.wikipedia.org/wiki/Band\_gap).
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.TightBindingHamiltonian} -- a tight-binding Hamiltonian
+\end{itemize}
+specified by hopping integrals and on-site energies
+\begin{itemize}
+  \item \lean{PhysProof.sshModel} -- the [SSH model](https://en.wikipedia.org/wiki/Su\%E2\%80\%93Schrieffer\%E2\%80\%93Heeger\_model) with alternating hoppings
+  \item \lean{PhysProof.TightBindingHamiltonian.toMatrix} -- the Hamiltonian as
+\end{itemize}
+a Hermitian matrix
+\begin{itemize}
+  \item \lean{PhysProof.TightBindingHamiltonian.toUnboundedOperator} -- wrapped
+\end{itemize}
+as an UnboundedOperator with domain = top
+
+\subsubsection*{Physics context}
+
+The [tight-binding model](https://en.wikipedia.org/wiki/Tight\_binding)
+approximates electrons in a crystal as hopping between atomic orbitals
+on lattice sites (the [LCAO method](https://en.wikipedia.org/wiki/Linear\_combination\_of\_atomic\_orbitals)):
+
+H = - sum\_\{<i,j>\} t\_\{ij\} |i><j| + sum\_i V\_i |i><i|
+
+where t\_\{ij\} is the hopping amplitude between sites i and j, and V\_i
+is the on-site energy at site i. This is a bounded self-adjoint
+operator on C\textasciicircum{}N (finite-dimensional), making it the simplest nontrivial
+instance of the spectral gap framework.
+
+The key insight for PhysProof: a tight-binding Hamiltonian is a
+BOUNDED operator, so it wraps into UnboundedOperator with domain = top.
+Its [spectral gap](https://en.wikipedia.org/wiki/Spectral\_gap\_(physics))
+(= band gap) is exactly \lean{HasMassGap} applied to this operator.
+
+The [Hubbard model](https://en.wikipedia.org/wiki/Hubbard\_model)
+generalizes tight-binding by adding electron-electron interactions, but
+the non-interacting case here already captures band gaps.
+
+\subsubsection*{Connection to Yang-Mills}
+
+This file bridges finite-dimensional linear algebra to the unbounded
+operator spectral framework used for the
+[Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/).
+The \lean{toUnboundedOperator} wrapper shows that \lean{HasMassGap} applies
+uniformly from a 2-site SSH chain to infinite-dimensional QFT Hamiltonians.
+
+\noindent\textit{Progress: 6/6 resolved (100\%).}
+
+\begin{definition}[TightBindingHamiltonian]
+\label{decl:tightbindinghamiltonian}
+\lean{TightBindingHamiltonian}
+
+A tight-binding Hamiltonian on N sites.
+
+The Hamiltonian is specified by: - \lean{hopping i j}: the hopping integral between sites i and j - \lean{onsite i}: the on-site energy at site i
+
+The resulting operator is H = sum\_\{i,j\} hopping(i,j) |i><j| + sum\_i onsite(i) |i><i| which is a Hermitian matrix on C\textasciicircum{}N.
+
+\[
+  (N : \mathbb{N})
+\]
+
+\begin{leancode}
+structure TightBindingHamiltonian (N : ℕ) where
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[sshModel]
+\label{decl:sshmodel}
+\lean{sshModel}
+
+The SSH (Su-Schrieffer-Heeger) model: a 1D chain with alternating hopping amplitudes t1, t2. This is the simplest model with a topological band gap.
+
+The chain has 2N sites with hopping pattern: --t1--t2--t1--t2--t1--t2--
+
+When t1 /= t2, there is a band gap of size 2|t1 - t2|.
+
+\[
+  (N : \mathbb{N}) (t1 t2 : \mathbb{R}) : TightBindingHamiltonian (2 * N) where
+  hopping
+    if j.val = i.val + 1 \lor  i.val = j.val + 1 then
+      if (min i.val j.val) % 2 = 0 then (t1 : \mathbb{C}) else (t2 : \mathbb{C})
+    else 0
+  onsite
+  hermitian
+\]
+
+\begin{leancode}
+def sshModel (N : ℕ) (t1 t2 : ℝ) : TightBindingHamiltonian (2 * N) where
+  hopping := fun i j =>
+    if j.val = i.val + 1 ∨ i.val = j.val + 1 then
+      if (min i.val j.val) % 2 = 0 then (t1 : ℂ) else (t2 : ℂ)
+    else 0
+  onsite := fun _ => 0
+  hermitian := fun i j => by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[toMatrix]
+\label{decl:tomatrix}
+\lean{TightBindingHamiltonian.toMatrix}
+
+The tight-binding Hamiltonian as an explicit Hermitian matrix on $\mathbb{C}^N$.
+
+The matrix elements are H\_\{ij\} = hopping(i, j) + delta\_\{ij\} onsite(i), combining the hopping integrals (off-diagonal) with the on-site energies (diagonal). The Hermiticity condition hopping(i, j) = conj(hopping(j, i)) ensures the matrix is self-adjoint, as required for a physical observable.
+
+Reference: Ashcroft \& Mermin, Solid State Physics, Ch. 10.
+
+\[
+  \mathbb{N}}
+    (H : TightBindingHamiltonian N) : Matrix (Fin N) (Fin N) \mathbb{C}
+\]
+
+\begin{leancode}
+def TightBindingHamiltonian.toMatrix {N : ℕ}
+    (H : TightBindingHamiltonian N) : Matrix (Fin N) (Fin N) ℂ :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[matrix\_isHermitian]
+\label{decl:matrix-ishermitian}
+\lean{TightBindingHamiltonian.matrix\_isHermitian}
+
+The matrix of a tight-binding Hamiltonian is Hermitian (H = H\textasciicircum{}dagger).
+
+This follows directly from the Hermiticity condition in the \lean{TightBindingHamiltonian} structure: hopping(i, j) = conj(hopping(j, i)) ensures H\_\{ij\} = conj(H\_\{ji\}), and the on-site energies are real.
+
+\[
+  \mathbb{N}}
+    (H : TightBindingHamiltonian N) :
+    H.toMatrix.IsHermitian
+\]
+
+\begin{leancode}
+theorem TightBindingHamiltonian.matrix_isHermitian {N : ℕ}
+    (H : TightBindingHamiltonian N) :
+    H.toMatrix.IsHermitian := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Physics/CondensedMatter/TightBinding.lean}.
+\end{proof}
+
+\begin{definition}[toCLM]
+\label{decl:toclm}
+\lean{TightBindingHamiltonian.toCLM}
+
+The tight-binding Hamiltonian as a continuous linear map on C\textasciicircum{}N. Since the space is finite-dimensional, this is automatically bounded.
+
+\[
+  \mathbb{N}}
+    (H : TightBindingHamiltonian N) :
+    EuclideanSpace \mathbb{C} (Fin N) \to L[\mathbb{C}] EuclideanSpace \mathbb{C} (Fin N)
+\]
+
+\begin{leancode}
+def TightBindingHamiltonian.toCLM {N : ℕ}
+    (H : TightBindingHamiltonian N) :
+    EuclideanSpace ℂ (Fin N) →L[ℂ] EuclideanSpace ℂ (Fin N) :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[toUnboundedOperator]
+\label{decl:tounboundedoperator}
+\lean{TightBindingHamiltonian.toUnboundedOperator}
+
+The tight-binding Hamiltonian as an UnboundedOperator with domain = top.
+
+This is the key bridge: a bounded operator on a finite-dimensional space is trivially an unbounded operator with full domain. This lets us apply the entire spectral gap / HasMassGap framework to band gap problems.
+
+\[
+  \mathbb{N}}
+    (H : TightBindingHamiltonian N)
+    [Fact (0 < N)] :
+    UnboundedOperator (EuclideanSpace \mathbb{C} (Fin N))
+\]
+
+\begin{leancode}
+def TightBindingHamiltonian.toUnboundedOperator {N : ℕ}
+    (H : TightBindingHamiltonian N)
+    [Fact (0 < N)] :
+    UnboundedOperator (EuclideanSpace ℂ (Fin N)) :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[isSelfAdjoint]
+\label{decl:isselfadjoint}
+\lean{TightBindingHamiltonian.isSelfAdjoint}
+
+The wrapped UnboundedOperator is self-adjoint. (Self-adjointness for bounded operators with full domain reduces to symmetry, which follows from Hermiticity of the matrix.)
+
+\[
+  \mathbb{N}}
+    (H : TightBindingHamiltonian N)
+    [Fact (0 < N)] :
+    H.toIsSelfAdjoint
+\]
+
+\begin{leancode}
+theorem TightBindingHamiltonian.isSelfAdjoint {N : ℕ}
+    (H : TightBindingHamiltonian N)
+    [Fact (0 < N)] :
+    H.toUnboundedOperator.IsSelfAdjoint := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Physics/CondensedMatter/TightBinding.lean}.
+\end{proof}
+
+\begin{theorem}[spectrum\_eq\_eigenvalues]
+\label{decl:spectrum-eq-eigenvalues}
+\lean{TightBindingHamiltonian.spectrum\_eq\_eigenvalues}
+
+The spectrum of a tight-binding Hamiltonian is the set of eigenvalues of the Hermitian matrix. (Finite-dimensional spectral theorem.)
+
+\[
+  \mathbb{N}}
+    (H : TightBindingHamiltonian N) [Fact (0 < N)] :
+    H.tospectrum =
+      { z : \mathbb{C} | \exists  (v : EuclideanSpace \mathbb{C} (Fin N)),
+        v \ne  0 \land  H.toCLM v = z • v }
+\]
+
+\begin{leancode}
+theorem TightBindingHamiltonian.spectrum_eq_eigenvalues {N : ℕ}
+    (H : TightBindingHamiltonian N) [Fact (0 < N)] :
+    H.toUnboundedOperator.spectrum =
+      { z : ℂ | ∃ (v : EuclideanSpace ℂ (Fin N)),
+        v ≠ 0 ∧ H.toCLM v = z • v } := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{proof}
+Formalized in Lean~4. See source file \texttt{PhysProof/Physics/CondensedMatter/TightBinding.lean}.
+\end{proof}
+

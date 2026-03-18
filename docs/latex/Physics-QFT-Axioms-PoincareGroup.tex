@@ -1,0 +1,213 @@
+\section{Physics.QFT.Axioms.PoincareGroup}
+\label{mod:physics-qft-axioms-poincaregroup}
+\lean{Physics.QFT.Axioms.PoincareGroup}
+
+\subsection*{The Poincare Group}
+
+The Poincare group ISO(1,3) is the symmetry group of Minkowski spacetime:
+the 10-dimensional group of isometries preserving the Minkowski metric
+eta = diag(-1,+1,+1,+1). It is the semidirect product R\textasciicircum{}4 x| SO+(1,3)
+with group law (a, Lambda) \emph{ (b, Lambda') = (a + Lambda}b, Lambda*Lambda').
+
+In quantum field theory, the Poincare group plays a foundational role through
+Wigner's classification (1939): every elementary particle corresponds to an
+irreducible unitary representation of the Poincare group, labelled by mass
+m >= 0 and spin s (or helicity for massless particles). The Wightman axiom W2
+requires a strongly continuous unitary representation U(a, Lambda) on the
+Hilbert space of states.
+
+The restricted Lorentz group SO+(1,3) (proper orthochronous transformations)
+is not simply connected -- its fundamental group is Z/2. The universal cover
+is SL(2,C), the group of 2x2 complex matrices with determinant 1. The
+covering map SL(2,C) -> SO+(1,3) is 2-to-1 and corresponds to the spin-
+statistics connection: integer-spin representations factor through SO+(1,3),
+while half-integer-spin representations require the double cover SL(2,C).
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.MinkowskiSpace} -- R\textasciicircum{}4 with (-,+,+,+) metric
+  \item \lean{PhysProof.RestrictedLorentzGroup} -- SO+(1,3) as a matrix group
+  \item \lean{PhysProof.lorentzAction} -- action of SO+(1,3) on R\textasciicircum{}4
+  \item \lean{PhysProof.PoincareGroup} -- the Poincare group as semidirect product
+  \item \lean{PhysProof.SL2C} -- SL(2,C) as the universal cover of SO+(1,3)
+  \item \lean{PhysProof.PoincareCover} -- universal cover R\textasciicircum{}4 x| SL(2,C)
+  \item \lean{PhysProof.PoincareRep} -- unitary representation on Hilbert space
+\end{itemize}
+
+\noindent\textit{Progress: 4/5 resolved (80\%).}
+
+\begin{definition}[MinkowskiSpace]
+\label{decl:minkowskispace}
+\lean{MinkowskiSpace}
+
+Minkowski spacetime $\mathbb{R}^4$ with the (-,+,+,+) metric. Canonical definition — imported by WightmanAxioms and HaagKastler.
+
+\begin{leancode}
+abbrev MinkowskiSpace := Fin 4 → ℝ
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[RestrictedLorentzGroup]
+\label{decl:restrictedlorentzgroup}
+\lean{RestrictedLorentzGroup}
+
+The restricted Lorentz group SO⁺(1,3): real 4$\times 4$ matrices Λ satisfying Λᵀ $\eta $ Λ = $\eta $ (preserves Minkowski metric), det Λ = 1 (proper), Λ$_0_0 > 0$ (orthochronous).
+
+This is the connected component of the identity in O(1,3).
+
+\[
+  Matrix (Fin 4) (Fin 4) \mathbb{R} //
+    \Lambda .transpose * minkowskiMetric * \Lambda  = minkowskiMetric \land 
+    \Lambda .det = 1 \land 
+    0 < \Lambda  0 0 }
+\]
+
+\begin{leancode}
+def RestrictedLorentzGroup : Type :=
+  { Λ : Matrix (Fin 4) (Fin 4) ℝ //
+    Λ.transpose * minkowskiMetric * Λ = minkowskiMetric ∧
+    Λ.det = 1 ∧
+    0 < Λ 0 0 }
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[lorentzAction]
+\label{decl:lorentzaction}
+\lean{lorentzAction}
+
+The action of the restricted Lorentz group on Minkowski space by matrix multiplication: Λ · x = Λx.
+
+\[
+  (\Lambda  : RestrictedLorentzGroup) (x : MinkowskiSpace) : MinkowskiSpace
+  \Lambda .val.mulVec x
+\]
+
+\begin{leancode}
+def lorentzAction (Λ : RestrictedLorentzGroup) (x : MinkowskiSpace) : MinkowskiSpace :=
+  Λ.val.mulVec x
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[:]
+\label{decl::}
+\lean{:}
+
+The restricted Lorentz group has a group structure (matrix multiplication).
+
+\begin{leancode}
+instance : Group RestrictedLorentzGroup where
+  mul := fun Λ₁ Λ₂ => ⟨Λ₁.val * Λ₂.val, by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[:]
+\label{decl::}
+\lean{:}
+
+The restricted Lorentz group acts on Minkowski space.
+
+\begin{leancode}
+instance : MulAction RestrictedLorentzGroup MinkowskiSpace where
+  smul := lorentzAction
+  one_smul := fun x => by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[PoincareGroup]
+\label{decl:poincaregroup}
+\lean{PoincareGroup}
+
+The Poincare group as a proper semidirect product $\mathbb{R}^4$ ⋊ SO⁺(1,3).
+
+\begin{leancode}
+def PoincareGroup : Type := MinkowskiSpace × RestrictedLorentzGroup
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[:]
+\label{decl::}
+\lean{:}
+
+\begin{leancode}
+instance : Group PoincareGroup where
+  mul := fun ⟨a, Λ₁⟩ ⟨b, Λ₂⟩ => ⟨a + lorentzAction Λ₁ b, Λ₁ * Λ₂⟩
+  mul_assoc := fun ⟨a, Λ₁⟩ ⟨b, Λ₂⟩ ⟨c, Λ₃⟩ => by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[SL2C]
+\label{decl:sl2c}
+\lean{SL2C}
+
+SL(2,$\mathbb{C})$: the special linear group of 2$\times 2$ complex matrices with determinant 1. This is the universal (double) cover of SO⁺(1,3). Uses Mathlib's \lean{SpecialLinearGroup} which provides the Group instance.
+
+\begin{leancode}
+abbrev SL2C : Type := Matrix.SpecialLinearGroup (Fin 2) ℂ
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[sl2c\_to\_lorentz]
+\label{decl:sl2c-to-lorentz}
+\lean{sl2c\_to\_lorentz}
+
+The covering map SL(2,$\mathbb{C}) \to  SO⁺(1,3)$.
+
+\begin{leancode}
+def sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup := by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[PoincareCover]
+\label{decl:poincarecover}
+\lean{PoincareCover}
+
+The universal cover of the Poincare group: $\mathbb{R}^4$ ⋊ SL(2,$\mathbb{C})$.
+
+\begin{leancode}
+def PoincareCover : Type :=
+  MinkowskiSpace × SL2C
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[:]
+\label{decl::}
+\lean{:}
+
+\begin{leancode}
+instance : Group PoincareCover where
+  mul := fun ⟨a, A⟩ ⟨b, B⟩ =>
+    ⟨a + lorentzAction (sl2c_to_lorentz A) b, A * B⟩
+  mul_assoc := fun ⟨a, A⟩ ⟨b, B⟩ ⟨c, C⟩ => by
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[PoincareRep]
+\label{decl:poincarerep}
+\lean{PoincareRep}
+
+A strongly continuous unitary representation of the Poincare cover on a Hilbert space H. This is what Wightman axiom W2 requires.
+
+\[
+  (H : \mathsf{\mathsf{Type}}^*) [NormedAddCommGroup H]
+    [InnerProductSpace \mathbb{C} H] [CompleteSpace H]
+\]
+
+\begin{leancode}
+structure PoincareRep (H : Type*) [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] where
+\end{leancode}
+
+\end{definition}
+

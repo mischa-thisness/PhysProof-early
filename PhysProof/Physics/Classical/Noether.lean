@@ -85,13 +85,29 @@ structure ActionSymmetry {Q : Type*} [NormedAddCommGroup Q]
   flow_smooth : ContDiff ℝ ⊤ (Function.uncurry flow)
   /-- The action is invariant under phi up to a boundary term f. -/
   gauge_term : Q → ℝ → ℝ → ℝ   -- f(q, t, s)
-  /-- Infinitesimal invariance condition (placeholder). -/
+  /-- Infinitesimal invariance: the derivative of L along the flow vanishes.
+
+      d/ds L(φ_s(q), (dφ_s/dq)(q) · v)|_{s=0} = 0
+
+      Expanded using the chain rule, this reads:
+        ∂L/∂q(q, v) · ξ(q) + ∂L/∂v(q, v) · (dξ/dq(q) · v) = 0
+      where ξ(q) = dφ_s/ds|_{s=0}(q) is the infinitesimal generator.
+
+      For Q = ℝ, this becomes the scalar condition:
+        deriv (· ↦ L(·, v)) q * ξ(q) + deriv (L(q, ·)) v * (deriv ξ q * v) = 0
+
+      REFERENCE: [Olver, *Applications of Lie Groups to Differential Equations*,
+        Ch. 4](https://doi.org/10.1007/978-1-4684-0274-2) -/
   infinitesimal_invariance :
-    ∀ (q qdot : Q), True
-    -- SORRY STATUS: Placeholder -- true invariance needs total time derivative
-    -- DIFFICULTY: Medium -- requires Lie derivative of L along the flow
-    -- STRATEGY: Express d/ds L(phi_s(q), d phi_s(q-dot)) = d/dt f(q, t, s) as a PDE
-    -- REFERENCE: [Olver, *Applications of Lie Groups to Differential Equations*](https://doi.org/10.1007/978-1-4684-0274-2), Ch. 4
+    ∀ (q v : Q),
+      fderiv ℝ (fun q' => L.toFun q' v) q (deriv (fun s => flow s q) 0) +
+      fderiv ℝ (L.toFun q) v (fderiv ℝ (fun q' => deriv (fun s => flow s q') 0) q v) = 0
+
+/-- In 1D (ℝ → ℝ), `(fderiv ℝ f x) v = deriv f x * v`. -/
+private lemma fderiv_apply_eq_deriv_mul (f : ℝ → ℝ) (x v : ℝ) :
+    (fderiv ℝ f x) v = deriv f x * v := by
+  have h1 : (fderiv ℝ f x) v = (fderiv ℝ f x) (v • (1 : ℝ)) := by simp [mul_one]
+  rw [h1, map_smul, smul_eq_mul, mul_comm, fderiv_apply_one_eq_deriv]
 
 /-! ### Noether charge -/
 
@@ -120,25 +136,141 @@ noncomputable def NoetherCharge {Q : Type*} [NormedAddCommGroup Q]
     statement for arbitrary Q requires a proper Euler-Lagrange formulation
     on normed spaces. We state the R case here. -/
 theorem noether_conservation (L : AutonomousLagrangian ℝ)
-    (sym : ActionSymmetry L) (q : ℝ → ℝ) (hEL : isEulerLagrange L q) :
+    (sym : ActionSymmetry L) (q : ℝ → ℝ) (hEL : isEulerLagrange L q)
+    (hq : ContDiff ℝ 2 q)
+    (hL : ContDiff ℝ 2 (Function.uncurry L.toFun)) :
     ∀ t : ℝ, HasDerivAt (fun s => NoetherCharge L sym (q s) (deriv q s)) 0 t := by
-  -- SORRY STATUS: Noether's theorem -- central result of classical mechanics
-  -- DIFFICULTY: Medium (integrate by parts using Euler-Lagrange)
-  -- STRATEGY:
-  --   1. Rewrite the Noether charge J = p · ξ in 1D scalar form
-  --   2. Differentiate J(q(t), q̇(t)) using the product rule
-  --   3. Substitute the E-L equation dp/dt = ∂L/∂q
-  --   4. Use the infinitesimal invariance d/ds L(φ_s(q), dφ_s(q̇)) = 0
-  --      to cancel remaining terms
-  -- REFERENCE: [Arnold, MMoCM, section 22 Theorem 1](https://doi.org/10.1007/978-1-4757-2063-1)
-  --
-  -- The proof is sorry'd because ActionSymmetry.infinitesimal_invariance is
-  -- currently a placeholder (True). A complete proof requires the real
-  -- invariance condition: d/ds L(φ_s(q), dφ_s(q̇))|_{s=0} = 0, which
-  -- when expanded gives ∂L/∂q · ξ + ∂L/∂q̇ · ξ' · q̇ = 0. Combined
-  -- with the EL equation dp/dt = ∂L/∂q and the product rule for d(p·ξ)/dt,
-  -- this yields dJ/dt = 0.
-  sorry
+  -- Noether's theorem: J = p · ξ is conserved along E-L solutions.
+  -- In 1D: J(t) = deriv (L.toFun (q t)) (deriv q t) * ξ(q t)
+  -- where ξ(x) = deriv (fun s => sym.flow s x) 0 is the infinitesimal generator.
+  -- dJ/dt = ṗ·ξ + p·(ξ'·q̇) = ∂L/∂q·ξ + p·ξ'·q̇ = 0 by infinitesimal invariance.
+  intro t
+  -- Step 0: Define ξ (infinitesimal generator) and p (conjugate momentum)
+  set ξ : ℝ → ℝ := fun x => deriv (fun s => sym.flow s x) 0 with hξ_def
+  set v : ℝ → ℝ := deriv q with hv_def
+  set p : ℝ → ℝ := fun s => deriv (L.toFun (q s)) (v s) with hp_def
+  -- Step 1: Rewrite J in scalar form: J(s) = p(s) * ξ(q(s))
+  -- NoetherCharge L sym (q s) (v s) = fderiv ℝ (L.toFun (q s)) (v s) (ξ (q s))
+  --   = deriv (L.toFun (q s)) (v s) * ξ (q s)   [by fderiv_apply_eq_deriv_mul]
+  --   = p s * ξ (q s)
+  have hJ_eq : (fun s => NoetherCharge L sym (q s) (v s)) =
+      (fun s => p s * ξ (q s)) := by
+    ext s
+    simp only [NoetherCharge, hp_def, hξ_def]
+    exact fderiv_apply_eq_deriv_mul (L.toFun (q s)) (v s) (deriv (fun s_1 => sym.flow s_1 (q s)) 0)
+  rw [hJ_eq]
+  -- Step 2: Differentiability of p and ξ ∘ q
+  -- p is differentiable (same proof as in energy conservation)
+  have hp_diff : DifferentiableAt ℝ p t := by
+    set Φ := Function.uncurry L.toFun with hΦ_def
+    have hΦ_diff : Differentiable ℝ Φ := hL.differentiable (NeZero.ne 2)
+    have hp_eq : ∀ s, p s = fderiv ℝ Φ (q s, v s) (0, 1) := by
+      intro s
+      show deriv (L.toFun (q s)) (v s) = fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))
+      rw [← fderiv_apply_one_eq_deriv (𝕜 := ℝ)]
+      have hright : HasFDerivAt (fun y' => Φ (q s, y'))
+          ((fderiv ℝ Φ (q s, v s)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ)) (v s) :=
+        HasFDerivAt.comp (v s) (hΦ_diff.differentiableAt.hasFDerivAt)
+          (hasFDerivAt_prodMk_right (𝕜 := ℝ) (q s) (v s))
+      rw [show (fun y' => Φ (q s, y')) = L.toFun (q s) from rfl] at hright
+      rw [hright.fderiv]
+      simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply]
+    have hfderiv_diff : Differentiable ℝ (fun p => fderiv ℝ Φ p ((0 : ℝ), (1 : ℝ))) :=
+      ((contDiff_succ_iff_fderiv_apply.mp hL).2.2 ((0 : ℝ), (1 : ℝ))).differentiable
+        one_ne_zero
+    have hqv_diff : DifferentiableAt ℝ (fun s => ((q s, v s) : ℝ × ℝ)) t :=
+      DifferentiableAt.prodMk
+        ((hq.differentiable (NeZero.ne 2)).differentiableAt)
+        ((contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1) (f := q)).mp hq
+          |>.2.2.differentiable one_ne_zero t)
+    have h_comp : DifferentiableAt ℝ
+        (fun s => fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))) t :=
+      hfderiv_diff.differentiableAt.comp t hqv_diff
+    rwa [show (fun s => fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))) = p from
+      funext (fun s => (hp_eq s).symm)] at h_comp
+  -- ξ is differentiable (from flow_smooth)
+  have hξ_diff : Differentiable ℝ ξ := by
+    -- ξ(x) = deriv (fun s => sym.flow s x) 0
+    -- flow is C^∞ in both arguments, so ξ is smooth
+    have hflow := sym.flow_smooth
+    -- ξ(x) = fderiv ℝ (uncurry flow) (0, x) (1, 0)  (partial deriv in s direction)
+    have hξ_eq : ξ = fun x => fderiv ℝ (Function.uncurry sym.flow) (0, x) (1, 0) := by
+      ext x
+      simp only [hξ_def]
+      rw [← fderiv_apply_one_eq_deriv]
+      have hcomp : HasFDerivAt (fun s => Function.uncurry sym.flow (s, x))
+          ((fderiv ℝ (Function.uncurry sym.flow) (0, x)).comp (ContinuousLinearMap.inl ℝ ℝ ℝ)) 0 :=
+        HasFDerivAt.comp 0
+          (hflow.differentiable WithTop.top_ne_zero).differentiableAt.hasFDerivAt
+          (hasFDerivAt_prodMk_left (𝕜 := ℝ) 0 x)
+      rw [show (fun s => Function.uncurry sym.flow (s, x)) = (fun s => sym.flow s x) from rfl] at hcomp
+      rw [hcomp.fderiv]
+      simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply]
+    rw [hξ_eq]
+    -- p ↦ fderiv ℝ (uncurry flow) p (1, 0) is C^∞ because uncurry flow is C^∞
+    have hfderiv_smooth : ContDiff ℝ ⊤ (fun p : ℝ × ℝ =>
+        fderiv ℝ (Function.uncurry sym.flow) p ((1 : ℝ), (0 : ℝ))) := by
+      have h := hflow.contDiff_fderiv_apply (m := ⊤) le_top
+      exact h.comp (contDiff_id.prodMk contDiff_const)
+    exact (hfderiv_smooth.comp (contDiff_const.prodMk contDiff_id)).differentiable
+      WithTop.top_ne_zero
+  -- ξ ∘ q is differentiable
+  have hξq_diff : DifferentiableAt ℝ (fun s => ξ (q s)) t :=
+    hξ_diff.differentiableAt.comp t (hq.differentiable (NeZero.ne 2)).differentiableAt
+  -- Step 3: Product rule gives dJ/dt = dp/dt * ξ(q(t)) + p(t) * d/dt[ξ(q(t))]
+  have hprod := hp_diff.hasDerivAt.mul hξq_diff.hasDerivAt
+  -- We need to show dp/dt * ξ(q(t)) + p(t) * deriv (ξ ∘ q) t = 0
+  -- Step 4: Compute dp/dt using E-L equation
+  -- By E-L: dp/dt = deriv (fun s => deriv (L.toFun (q s)) (v s)) t
+  --               = deriv (fun x => L.toFun x (v t)) (q t)
+  -- Step 5: Compute d/dt[ξ(q(t))] by chain rule
+  -- d/dt[ξ(q(t))] = deriv ξ (q t) * deriv q t = deriv ξ (q t) * v t
+  have hchain_ξ : HasDerivAt (fun s => ξ (q s)) (deriv ξ (q t) * v t) t := by
+    have := (hξ_diff.differentiableAt (x := q t)).hasDerivAt.comp t
+      ((hq.differentiable (NeZero.ne 2)).differentiableAt (x := t)).hasDerivAt
+    exact this
+  -- Step 6: Use infinitesimal invariance to conclude dJ/dt = 0
+  -- The invariance says (in 1D scalar form):
+  --   deriv (fun x => L.toFun x w) q₀ * ξ q₀ + deriv (L.toFun q₀) w * (deriv ξ q₀ * w) = 0
+  -- Instantiate with q₀ = q t, w = v t:
+  have hinv := sym.infinitesimal_invariance (q t) (v t)
+  -- Convert fderiv to deriv form
+  have hinv_scalar : deriv (fun x => L.toFun x (v t)) (q t) * ξ (q t) +
+      deriv (L.toFun (q t)) (v t) * (deriv ξ (q t) * (v t)) = 0 := by
+    -- hinv : fderiv ℝ (fun q' => L.toFun q' (v t)) (q t) (ξ (q t)) +
+    --        fderiv ℝ (L.toFun (q t)) (v t) (fderiv ℝ ξ (q t) (v t)) = 0
+    -- fderiv ℝ f x y = deriv f x * y in 1D
+    rw [fderiv_apply_eq_deriv_mul (fun q' => L.toFun q' (v t)) (q t) (ξ (q t))] at hinv
+    rw [fderiv_apply_eq_deriv_mul (L.toFun (q t)) (v t)] at hinv
+    -- Need to simplify fderiv ℝ ξ (q t) (v t) = deriv ξ (q t) * v t
+    rw [fderiv_apply_eq_deriv_mul ξ (q t) (v t)] at hinv
+    linarith
+  -- E-L equation at t:
+  -- deriv p t = deriv (fun x => L.toFun x (v t)) (q t)
+  have hEL_t := hEL t
+  -- hEL_t : deriv (fun s => deriv (L.toFun (q s)) (v s)) t = deriv (fun x => L.toFun x (v t)) (q t)
+  -- i.e., deriv p t = deriv (fun x => L.toFun x (v t)) (q t)
+  -- Now: dJ/dt = deriv p t * ξ (q t) + p t * (deriv ξ (q t) * v t)
+  --           = ∂L/∂q · ξ + p · ξ' · v    [by E-L]
+  --           = 0                            [by invariance]
+  -- We need to show HasDerivAt (fun s => p s * ξ (q s)) 0 t
+  -- The product rule gives HasDerivAt ... (deriv p t * ξ (q t) + p t * deriv (ξ ∘ q) t) t
+  -- Use hchain_ξ to replace deriv (ξ ∘ q) t = deriv ξ (q t) * v t
+  have hderiv_ξq : deriv (fun s => ξ (q s)) t = deriv ξ (q t) * v t :=
+    hchain_ξ.deriv
+  -- So dJ/dt = deriv p t * ξ (q t) + p t * (deriv ξ (q t) * v t)
+  have hJ_deriv : deriv (fun s => p s * ξ (q s)) t =
+      deriv p t * ξ (q t) + p t * (deriv ξ (q t) * v t) := by
+    have hprod_deriv := (hp_diff.hasDerivAt.mul hξq_diff.hasDerivAt).deriv
+    rw [hderiv_ξq] at hprod_deriv
+    exact hprod_deriv
+  -- Substitute E-L: deriv p t = ∂L/∂q(q t, v t)
+  have hJ_zero : deriv (fun s => p s * ξ (q s)) t = 0 := by
+    rw [hJ_deriv, hEL_t]
+    exact hinv_scalar
+  -- Convert from deriv = 0 to HasDerivAt ... 0 t
+  rw [← hJ_zero]
+  exact (hp_diff.mul hξq_diff).hasDerivAt
 
 /-! ### Classical instances of Noether's theorem -/
 
@@ -252,12 +384,6 @@ theorem rotation_symmetry_implies_angular_momentum_conservation
   --   Show d/dt J_ξ = 0 by instantiating noether_conservation.
   --   The cross product q × p emerges from the 3 generators.
   -- REFERENCE: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
-
-/-- In 1D (ℝ → ℝ), `(fderiv ℝ f x) v = deriv f x * v`. -/
-private lemma fderiv_apply_eq_deriv_mul (f : ℝ → ℝ) (x v : ℝ) :
-    (fderiv ℝ f x) v = deriv f x * v := by
-  have h1 : (fderiv ℝ f x) v = (fderiv ℝ f x) (v • (1 : ℝ)) := by simp [mul_one]
-  rw [h1, map_smul, smul_eq_mul, mul_comm, fderiv_apply_one_eq_deriv]
 
 /-- Partial derivative decomposition for the Fréchet derivative on ℝ × ℝ.
 

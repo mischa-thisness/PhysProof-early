@@ -1,0 +1,203 @@
+\section{Foundations.ItFromBit.TuringComplete}
+\label{mod:foundations-itfrombit-turingcomplete}
+\lean{Foundations.ItFromBit.TuringComplete}
+
+\subsection*{Brainfuck is Turing Complete}
+
+This file defines a [register machine](https://en.wikipedia.org/wiki/Register\_machine)
+(RM) model -- a standard model of computation equivalent to
+[Turing machines](https://en.wikipedia.org/wiki/Turing\_completeness) -- and
+states that [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck) can simulate
+any register machine. The simulation proceeds by compiling RM instructions
+into BF instruction sequences that encode register values as tape regions.
+
+\subsubsection*{Main definitions}
+
+\begin{itemize}
+  \item \lean{PhysProof.RMInstruction} -- instructions for a register machine (inc, decBranch, halt)
+  \item \lean{PhysProof.RegisterMachine} -- a program together with a register count
+  \item \lean{PhysProof.RMState} -- machine state (program counter + register file)
+  \item \lean{PhysProof.rmStep} -- single-step execution of a register machine
+  \item \lean{PhysProof.rmRun} -- fuel-bounded execution
+\end{itemize}
+
+\subsubsection*{Main results}
+
+\begin{itemize}
+  \item \lean{PhysProof.compile} -- (sorry'd) compiles a register machine to a BF program
+  \item \lean{PhysProof.brainfuck\_simulates\_register\_machine} -- (sorry'd) correctness of the compilation
+\end{itemize}
+
+\subsubsection*{"It from Bit" context}
+
+[Turing completeness](https://en.wikipedia.org/wiki/Turing\_completeness) is
+the computational universality half of the
+"[it from bit](https://en.wikipedia.org/wiki/It\_from\_bit)" bridge: if BF can
+simulate any register machine, it can compute any computable function.
+Combined with the gap detector, this shows that checking for spectral gaps
+is within the reach of a minimal binary-tape language.
+
+The [Church-Turing thesis](https://en.wikipedia.org/wiki/Church\%E2\%80\%93Turing\_thesis)
+asserts that any effectively computable function is computable by a Turing
+machine. Since BF simulates register machines (which are Turing-equivalent),
+BF captures all of computation -- including spectral gap detection.
+
+\subsubsection*{Connection to Yang-Mills}
+
+Turing completeness is what makes the spectral gap
+[undecidability result](https://arxiv.org/abs/1502.04573) possible: the
+encoding of the [halting problem](https://en.wikipedia.org/wiki/Halting\_problem)
+into lattice Hamiltonians relies on computational universality. BF's Turing
+completeness means the [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)
+calculation is, in principle, within its reach -- even if in practice
+undecidability limits what any program can determine.
+
+\noindent\textit{Progress: 0/2 resolved (0\%).}
+
+\begin{definition}[RegisterMachine]
+\label{decl:registermachine}
+\lean{RegisterMachine}
+
+A register machine: a program (list of instructions) together with the number of registers it uses.
+
+\[
+  List RMInstruction
+  numRegisters : Nat
+  deriving Repr
+\]
+
+\begin{leancode}
+structure RegisterMachine where
+  instructions : List RMInstruction
+  numRegisters : Nat
+  deriving Repr
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[RMState]
+\label{decl:rmstate}
+\lean{RMState}
+
+The state of a register machine during execution: - \lean{pc} — the program counter (index into the instruction list) - \lean{regs} — the register file, mapping each register index to its value
+
+\[
+  (numRegs : Nat) where
+  pc : Nat
+  regs : Fin numRegs \to  Nat
+\]
+
+\begin{leancode}
+structure RMState (numRegs : Nat) where
+  pc : Nat
+  regs : Fin numRegs → Nat
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[rmStep]
+\label{decl:rmstep}
+\lean{rmStep}
+
+Execute one step of a register machine.
+
+Returns \lean{none} if the machine has halted (either by executing \lean{halt} or by reaching an invalid program counter). Otherwise returns the successor state.
+
+\[
+  (rm : RegisterMachine) (s : RMState rm.numRegisters) :
+    Option (RMState rm.numRegisters)
+\]
+
+\begin{leancode}
+def rmStep (rm : RegisterMachine) (s : RMState rm.numRegisters) :
+    Option (RMState rm.numRegisters) :=
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[rmRun]
+\label{decl:rmrun}
+\lean{rmRun}
+
+Run a register machine with a fuel bound.
+
+Returns \lean{some finalState} if the machine halts within \lean{fuel} steps, or \lean{none} if fuel is exhausted.
+
+\[
+  (rm : RegisterMachine) (s : RMState rm.numRegisters) :
+    Nat \to  Option (RMState rm.numRegisters)
+  | 0 => none
+  | fuel + 1 =>
+    match rmStep rm s with
+    | none => some s
+    | some s' => rmRun rm s' fuel
+\]
+
+\begin{leancode}
+def rmRun (rm : RegisterMachine) (s : RMState rm.numRegisters) :
+    Nat → Option (RMState rm.numRegisters)
+  | 0 => none
+  | fuel + 1 =>
+    match rmStep rm s with
+    | none => some s
+    | some s' => rmRun rm s' fuel
+\end{leancode}
+
+\end{definition}
+
+\begin{definition}[compile]
+\label{decl:compile}
+\lean{compile}
+
+Compile a register machine to a Brainfuck program.
+
+The standard encoding uses a contiguous tape region for each register: each register \lean{r} is represented by a block of cells, with the value stored in unary. The BF program navigates between register regions and uses loops to implement increment, decrement, and conditional branching.
+
+\[
+  (_rm : RegisterMachine) : List BFInstruction
+\]
+
+\begin{leancode}
+def compile (_rm : RegisterMachine) : List BFInstruction :=
+\end{leancode}
+
+\end{definition}
+
+\begin{theorem}[brainfuck\_simulates\_register\_machine]
+\label{decl:brainfuck-simulates-register-machine}
+\lean{brainfuck\_simulates\_register\_machine}
+
+If a register machine halts, the compiled Brainfuck program also halts with an equivalent tape encoding.
+
+More precisely: if $rmRun rm s_0 fuel = some s_n$, then there exists a number of steps \lean{n} such that the compiled BF program multi-steps from its initial configuration to a halted configuration (empty instruction list) with a final state whose tape encodes \lean{sₙ}.
+
+\[
+  (rm : RegisterMachine)
+    (s_0 : RMState rm.numRegisters)
+    (fuel : Nat)
+    (s_n : RMState rm.numRegisters)
+    (hrun : rmRun rm s_0 fuel = some s_n) :
+    \exists  (n : Nat) (bfFinal : BFState),
+      BFMultiStep n (compile rm, BFState.initial []) ([], bfFinal)
+\]
+
+\begin{leancode}
+theorem brainfuck_simulates_register_machine
+    (rm : RegisterMachine)
+    (s₀ : RMState rm.numRegisters)
+    (fuel : Nat)
+    (sₙ : RMState rm.numRegisters)
+    (hrun : rmRun rm s₀ fuel = some sₙ) :
+    ∃ (n : Nat) (bfFinal : BFState),
+      BFMultiStep n (compile rm, BFState.initial []) ([], bfFinal) := by
+\end{leancode}
+
+\end{theorem}
+
+\begin{sorry}
+\sorrydifficulty{Hard}
+\sorrystatus{BF simulates any register machine}
+\sorrystrategy{Prove a step-by-step simulation lemma: each RM step corresponds to a bounded number of BF steps that transform the tape encoding correctly. Then use induction on fuel to lift from single-step to multi-step simulation. The key invariant is that after simulating k RM steps, the BF tape correctly encodes the RM state at step k.}
+\sorryreference{Standard simulation argument; see Jones (1997),}
+\end{sorry}
+

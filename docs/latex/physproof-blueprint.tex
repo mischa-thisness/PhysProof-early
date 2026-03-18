@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathrsfs}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage[margin=1in]{geometry}
+\usepackage{tocloft}
+
+% ============================================================
+% Colors
+% ============================================================
+\definecolor{leanblue}{HTML}{3366CC}
+\definecolor{sorryred}{HTML}{CC4444}
+\definecolor{provedgreen}{HTML}{22AA44}
+\definecolor{difficultyorange}{HTML}{CC8800}
+\definecolor{codecolor}{HTML}{444466}
+
+% ============================================================
+% Theorem environments
+% ============================================================
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ============================================================
+% Custom commands
+% ============================================================
+
+% \lean{DeclName} -- cross-reference to a Lean declaration
+\newcommand{\lean}[1]{%
+  \texorpdfstring{%
+    \hfill{\scriptsize\textcolor{leanblue}{\textsf{[Lean:\,\texttt{#1}]}}}%
+  }{}%
+}
+
+% Sorry environment -- marks an unproved theorem
+\newenvironment{sorry}{%
+  \par\medskip\noindent%
+  \begin{minipage}{\textwidth}%
+  \color{sorryred}%
+  \textbf{Open Problem.}\enspace\ignorespaces
+}{%
+  \end{minipage}\par\medskip%
+}
+
+% Sorry metadata commands (used inside sorry environment)
+\newcommand{\sorrydifficulty}[1]{%
+  \par\noindent\textbf{Difficulty:} \textcolor{difficultyorange}{#1}\par%
+}
+\newcommand{\sorrystatus}[1]{%
+  \par\noindent\textbf{Status:} #1\par%
+}
+\newcommand{\sorrystrategy}[1]{%
+  \par\noindent\textbf{Strategy:} #1\par%
+}
+\newcommand{\sorryreference}[1]{%
+  \par\noindent\textbf{Reference:} #1\par%
+}
+
+% Lean code environment (verbatim with coloring)
+\DefineVerbatimEnvironment{leancode}{Verbatim}{%
+  fontsize=\small,%
+  frame=leftline,%
+  framerule=0.4pt,%
+  rulecolor=\color{codecolor},%
+  xleftmargin=1em,%
+  formatcom=\color{codecolor}%
+}
+
+% ============================================================
+% Title
+% ============================================================
+\title{\textbf{PhysProof Blueprint}\\[4pt]
+  \large Formalizing Physics from First Principles in Lean\,4}
+\author{PhysProof Contributors}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+PhysProof is a Lean\,4 library that formalizes physics from first principles,
+with the ultimate goal of formally stating the Yang--Mills existence and mass
+gap problem.  This document provides a mathematical blueprint of every
+definition, theorem, and open problem in the library, organized by
+architectural layer.  Declarations marked \textcolor{provedgreen}{\textbf{proved}}
+have been fully formalized; those marked with
+\textcolor{sorryred}{\textbf{sorry}} remain as precisely-typed holes.
+\end{abstract}
+
+
+\section*{Progress Summary}
+
+\noindent
+\begin{tabular}{lr}
+Total declarations & 611 \\
+Proved & \textcolor{provedgreen}{122} \\
+Open (sorry) & \textcolor{sorryred}{118} \\
+Completion & 50\% \\
+\end{tabular}
+
+\bigskip
+
+\noindent
+\begin{tabular}{lrrrr}
+\textbf{Layer} & \textbf{Files} & \textbf{Decls} & \textbf{Proved} & \textbf{Open} \\
+\hline
+Foundations & 9 & 92 & \textcolor{provedgreen}{6} & \textcolor{sorryred}{5} \\
+Analysis & 14 & 114 & \textcolor{provedgreen}{19} & \textcolor{sorryred}{21} \\
+Algebra & 3 & 61 & \textcolor{provedgreen}{19} & \textcolor{sorryred}{5} \\
+Geometry & 6 & 74 & \textcolor{provedgreen}{21} & \textcolor{sorryred}{19} \\
+Classical Physics & 5 & 58 & \textcolor{provedgreen}{13} & \textcolor{sorryred}{8} \\
+Quantum Physics & 3 & 40 & \textcolor{provedgreen}{5} & \textcolor{sorryred}{10} \\
+Condensed Matter & 4 & 26 & \textcolor{provedgreen}{10} & \textcolor{sorryred}{2} \\
+Quantum Field Theory & 11 & 101 & \textcolor{provedgreen}{25} & \textcolor{sorryred}{27} \\
+Targets & 6 & 45 & \textcolor{provedgreen}{4} & \textcolor{sorryred}{21} \\
+\end{tabular}
+
+
+\tableofcontents
+\newpage
+
+\part{Foundations}
+
+\input{Foundations-Convention}
+
+\input{Foundations-ItFromBit-Brainfuck}
+
+\input{Foundations-ItFromBit-GapCorrectness}
+
+\input{Foundations-ItFromBit-GapDetector}
+
+\input{Foundations-ItFromBit-Interpreter}
+
+\input{Foundations-ItFromBit-ItFromBit}
+
+\input{Foundations-ItFromBit-TuringComplete}
+
+\input{Foundations-PhysicalConstants}
+
+\input{Foundations-Units}
+
+\part{Analysis}
+
+\input{Analysis-Distribution-OperatorValuedDistribution}
+
+\input{Analysis-Distribution-SchwartzSpace}
+
+\input{Analysis-Distribution-TemperedDistribution}
+
+\input{Analysis-FunctionalIntegral-GaussianMeasure}
+
+\input{Analysis-FunctionalIntegral-ReflectionPositivity}
+
+\input{Analysis-SpectralGap-CorrelationDecay}
+
+\input{Analysis-SpectralTheory-PVMBridge}
+
+\input{Analysis-UnboundedOperator-Adjoint}
+
+\input{Analysis-UnboundedOperator-Basic}
+
+\input{Analysis-UnboundedOperator-Semigroup}
+
+\input{Analysis-UnboundedOperator-SpectralMeasure}
+
+\input{Analysis-UnboundedOperator-SpectralTheorem}
+
+\input{Analysis-UnboundedOperator-Spectrum}
+
+\input{Analysis-UnboundedOperator-StonesTheorem}
+
+\part{Algebra}
+
+\input{Algebra-LieGroup-CompactSimple}
+
+\input{Algebra-LieGroup-MatrixLieGroup}
+
+\input{Algebra-LieGroup-Representations}
+
+\part{Geometry}
+
+\input{Geometry-FiberBundle-AssociatedBundle}
+
+\input{Geometry-FiberBundle-Connection}
+
+\input{Geometry-FiberBundle-Curvature}
+
+\input{Geometry-FiberBundle-GaugeTransformation}
+
+\input{Geometry-FiberBundle-PrincipalBundle}
+
+\input{Geometry-Riemannian-HodgeStar}
+
+\part{Classical Physics}
+
+\input{Physics-Classical-Hamiltonian}
+
+\input{Physics-Classical-Lagrangian}
+
+\input{Physics-Classical-Maxwell}
+
+\input{Physics-Classical-Noether}
+
+\input{Physics-Classical-YangMillsClassical}
+
+\part{Quantum Physics}
+
+\input{Physics-Quantum-HarmonicOscillator}
+
+\input{Physics-Quantum-HilbertSpaceQM}
+
+\input{Physics-Quantum-SchrodingerEquation}
+
+\part{Condensed Matter}
+
+\input{Physics-CondensedMatter-BandGap}
+
+\input{Physics-CondensedMatter-BlochTheory}
+
+\input{Physics-CondensedMatter-CrystalLattice}
+
+\input{Physics-CondensedMatter-TightBinding}
+
+\part{Quantum Field Theory}
+
+\input{Physics-QFT-Axioms-HaagKastler}
+
+\input{Physics-QFT-Axioms-OsterwalderSchrader}
+
+\input{Physics-QFT-Axioms-PoincareGroup}
+
+\input{Physics-QFT-Axioms-Reconstruction}
+
+\input{Physics-QFT-Axioms-WightmanAxioms}
+
+\input{Physics-QFT-Constructive-ContinuumLimit}
+
+\input{Physics-QFT-Constructive-LatticeGaugeTheory}
+
+\input{Physics-QFT-Constructive-TransferMatrix}
+
+\input{Physics-QFT-FreeField-FockSpace}
+
+\input{Physics-QFT-FreeField-ScalarField}
+
+\input{Physics-QFT-Renormalization-EpsteinGlaser}
+
+\part{Targets}
+
+\input{Targets-ItFromBitBridge}
+
+\input{Targets-MassGapFromLattice}
+
+\input{Targets-MassGapFromOS}
+
+\input{Targets-SpectralGapHierarchy}
+
+\input{Targets-SpectralGapUndecidability}
+
+\input{Targets-YangMillsMassGap}
+
+
+\end{document}

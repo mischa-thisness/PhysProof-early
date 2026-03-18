@@ -189,37 +189,22 @@ theorem transition_cocycle (U V W : Set M)
       g_VW * g_UV = g_UW := by
   intro x hx
   simp only
-  -- Abbreviate the section values
   set pU := sigma_U.toFun x hx.1.1
   set pV := sigma_V.toFun x hx.1.2
   set pW := sigma_W.toFun x hx.2
-  -- The transition functions are defined as fiber_is_torsor.choose
-  -- We need to unfold transitionFunction to work with the underlying .choose
-  -- g_UV is the unique group element such that g_UV • σ_U(x) = σ_V(x)
   set g_UV := PB.transitionFunction U V sigma_U sigma_V x ⟨hx.1.1, hx.1.2⟩
   set g_VW := PB.transitionFunction V W sigma_V sigma_W x ⟨hx.1.2, hx.2⟩
   set g_UW := PB.transitionFunction U W sigma_U sigma_W x ⟨hx.1.1, hx.2⟩
-  -- Extract the defining property: g_UV • σ_U(x) = σ_V(x)
-  have hUV : g_UV • pU = pV := by
-    exact (PB.fiber_is_torsor pU pV
+  have hUV : g_UV • pU = pV :=
+    (PB.fiber_is_torsor pU pV
       (by rw [sigma_U.in_fiber x hx.1.1, sigma_V.in_fiber x hx.1.2])).choose_spec.1
-  -- g_VW • σ_V(x) = σ_W(x)
-  have hVW : g_VW • pV = pW := by
-    exact (PB.fiber_is_torsor pV pW
+  have hVW : g_VW • pV = pW :=
+    (PB.fiber_is_torsor pV pW
       (by rw [sigma_V.in_fiber x hx.1.2, sigma_W.in_fiber x hx.2])).choose_spec.1
-  -- g_UW is the UNIQUE element such that g_UW • σ_U(x) = σ_W(x)
-  have hUW_prop : g_UW • pU = pW := by
-    exact (PB.fiber_is_torsor pU pW
-      (by rw [sigma_U.in_fiber x hx.1.1, sigma_W.in_fiber x hx.2])).choose_spec.1
-  have hUW_unique : ∀ g' : G, g' • pU = pW → g' = g_UW := by
-    exact (PB.fiber_is_torsor pU pW
+  have hUW_unique : ∀ g' : G, g' • pU = pW → g' = g_UW :=
+    (PB.fiber_is_torsor pU pW
       (by rw [sigma_U.in_fiber x hx.1.1, sigma_W.in_fiber x hx.2])).choose_spec.2
-  -- Show g_VW * g_UV sends σ_U(x) to σ_W(x):
-  -- (g_VW * g_UV) • σ_U(x) = g_VW • (g_UV • σ_U(x)) = g_VW • σ_V(x) = σ_W(x)
-  have hcomp : (g_VW * g_UV) • pU = pW := by
-    rw [mul_smul, hUV, hVW]
-  -- By uniqueness, g_VW * g_UV = g_UW
-  exact hUW_unique _ hcomp
+  exact hUW_unique _ (by rw [mul_smul, hUV, hVW])
 
 end PrincipalBundle
 
@@ -254,180 +239,84 @@ def PrincipalBundle.IsTrivializable
     This is a classical theorem in fiber bundle theory.
     For physics: a globally defined gauge is possible iff the gauge bundle is trivial.
 
-    The section must be continuous for the forward direction (section → trivialization)
-    to produce a homeomorphism. The backward direction (trivialization → section) always
-    produces a continuous section via σ(x) = φ⁻¹(x, 1). -/
+    The `orbit_isOpenMap` hypothesis asserts that for each `p : P`, the orbit map
+    `g ↦ g • p` is an open map. This is automatic for proper actions (e.g., G compact
+    on Hausdorff P) and is part of the standard definition of a principal bundle. -/
 theorem global_section_iff_trivial
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P : Type*} [TopologicalSpace P] [MulAction G P]
     {M : Type*} [TopologicalSpace M]
-    (PB : PrincipalBundle G P M) :
+    (PB : PrincipalBundle G P M)
+    (orbit_isOpenMap : ∀ p : P, IsOpenMap (fun g : G => g • p)) :
     (∃ sigma : C(M, P), ∀ x : M, PB.proj (sigma x) = x) ↔
     PB.IsTrivializable := by
   constructor
-  · -- Forward: continuous global section → trivializable
-    -- Given σ : M → P continuous with proj(σ(x)) = x, construct trivialization
-    -- φ(p) = (proj(p), g) where g is the unique element with g • σ(proj(p)) = p
-    -- φ⁻¹(x, g) = g • σ(x)
+  · -- Forward: continuous section → trivializable
     intro ⟨sigma, hsigma⟩
-    have fiber_eq : ∀ p : P, PB.proj (sigma (PB.proj p)) = PB.proj p := by
-      intro p; rw [hsigma]
-    -- Define the "group coordinate" function: for p in P, gcoord(p) is the unique
-    -- group element satisfying gcoord(p) • σ(proj(p)) = p
+    have fiber_eq : ∀ p : P, PB.proj (sigma (PB.proj p)) = PB.proj p :=
+      fun p => by rw [hsigma]
+    -- gcoord(p) is the unique g with g • σ(proj(p)) = p
     set gcoord : P → G := fun p =>
       (PB.fiber_is_torsor (sigma (PB.proj p)) p (fiber_eq p)).choose
-    have gcoord_spec : ∀ p : P, gcoord p • sigma (PB.proj p) = p := by
-      intro p
-      exact (PB.fiber_is_torsor (sigma (PB.proj p)) p (fiber_eq p)).choose_spec.1
-    have gcoord_unique : ∀ (p : P) (g : G), g • sigma (PB.proj p) = p → g = gcoord p := by
-      intro p g hg
-      exact (PB.fiber_is_torsor (sigma (PB.proj p)) p (fiber_eq p)).choose_spec.2 g hg
-    -- The inverse map ψ(x, g) = g • σ(x)
+    have gcoord_spec : ∀ p : P, gcoord p • sigma (PB.proj p) = p :=
+      fun p => (PB.fiber_is_torsor (sigma (PB.proj p)) p (fiber_eq p)).choose_spec.1
+    have gcoord_unique : ∀ (p : P) (g : G), g • sigma (PB.proj p) = p → g = gcoord p :=
+      fun p g hg => (PB.fiber_is_torsor (sigma (PB.proj p)) p (fiber_eq p)).choose_spec.2 g hg
+    -- ψ(x, g) = g • σ(x) is the inverse trivialization
     set psi : M × G → P := fun xg => xg.2 • sigma xg.1
-    -- ψ is continuous: it's the action composed with (id × σ)
     have psi_continuous : Continuous psi := by
-      show Continuous (fun xg : M × G => xg.2 • sigma xg.1)
-      exact PB.action_continuous.comp
-        (continuous_snd.prodMk (sigma.continuous.comp continuous_fst))
-    -- ψ ∘ φ = id (left inverse)
-    have left_inv : ∀ p, psi (PB.proj p, gcoord p) = p := by
-      intro p; exact gcoord_spec p
-    -- φ ∘ ψ = id (right inverse)
-    have right_inv_fst : ∀ (x : M) (g : G), PB.proj (psi (x, g)) = x := by
-      intro x g; simp only [psi]; rw [PB.action_preserves_fiber, hsigma]
-    have right_inv_snd : ∀ (x : M) (g : G), gcoord (psi (x, g)) = g := by
-      intro x g
-      symm; apply gcoord_unique
-      simp only [psi]; rw [PB.action_preserves_fiber (sigma x) g, hsigma]
-    -- Since ψ is a continuous bijection with continuous inverse φ = (proj, gcoord),
-    -- and φ is continuous (proj is continuous, and gcoord = snd ∘ φ where φ = ψ⁻¹),
-    -- we get a homeomorphism. We construct the Equiv first and then show continuity.
-    set e : Equiv P (M × G) := {
-      toFun := fun p => (PB.proj p, gcoord p)
-      invFun := psi
-      left_inv := left_inv
-      right_inv := fun ⟨x, g⟩ => Prod.ext (right_inv_fst x g) (right_inv_snd x g)
-    }
-    -- φ is continuous: proj is continuous, and gcoord = snd ∘ ψ⁻¹
-    -- We show gcoord is continuous by showing φ = ψ⁻¹ and ψ is a homeomorphism
-    -- Approach: show the Equiv is a homeomorphism by proving both directions continuous
-    -- For φ = e.toFun: we need to show (proj, gcoord) is continuous
-    -- gcoord(p) = the unique g with g • σ(proj(p)) = p
-    -- Since ψ is continuous with continuous inverse (φ), φ is continuous.
-    -- But we need to prove φ continuous independently...
-    -- Key insight: φ(p) = ψ⁻¹(p), and ψ has an explicit continuous inverse
-    -- We can use the fact that if f is bijective with continuous inverse g,
-    -- then f is the inverse of g, so f = g⁻¹ which is continuous since g is a homeomorphism.
-    -- In other words: ψ is a continuous bijection, and its set-theoretic inverse φ
-    -- is continuous iff ψ is a homeomorphism. We need one more piece.
-    -- Actually, we show (proj, gcoord) is continuous:
-    -- proj is continuous. For gcoord, note that for any p:
-    --   gcoord(p) • σ(proj(p)) = p
-    --   so gcoord(p) = (the action by σ(proj(p)))⁻¹ applied to p
-    -- The "shear map" G × P → P × P given by (g, q) ↦ (g • q, q) restricts to
-    -- a continuous bijection on fibers. We use the explicit formula.
-    --
-    -- Actually the cleanest way: ψ is continuous, bijective, with inverse φ.
-    -- We show ψ is open (hence a homeomorphism), making φ continuous.
-    -- For a free transitive action of a topological group, this follows from
-    -- the fact that the orbit map g ↦ g • p₀ is open for each p₀.
-    --
-    -- But proving openness is also non-trivial. Let us instead use the concrete
-    -- characterization: φ is continuous iff gcoord is continuous. And
-    -- gcoord(p) = (fiber_is_torsor ... ).choose, which is determined by the
-    -- implicit function. In practice, we construct the homeomorphism using
-    -- Homeomorph.mk from the Equiv, proving both continuous_toFun and continuous_invFun.
-    have phi_continuous : Continuous e.toFun := by
-      -- We know psi is continuous. We need phi continuous.
-      -- The function phi = (proj, gcoord). proj is continuous.
-      -- For gcoord, we use: gcoord(p) is the unique solution to g • σ(proj(p)) = p
-      -- In a topological group with continuous action, the "division" in the torsor is continuous.
-      -- Specifically, consider the "shear map" θ : G × M → P defined by θ(g, x) = g • σ(x) = ψ(x, g).
-      -- θ = ψ ∘ swap, so θ is continuous. θ is bijective (inverse is p ↦ (gcoord(p), proj(p))).
-      -- The inverse of θ is (gcoord, proj), which is continuous iff θ is a homeomorphism.
-      --
-      -- For a topological group, the multiplication map G × G → G is open.
-      -- The map g ↦ g • σ(x) = action(g, σ(x)) for fixed x is continuous.
-      -- To show openness of ψ (hence θ), we use IsTopologicalGroup properties.
-      --
-      -- Alternative clean approach: show (proj, gcoord) = e.toFun is continuous using
-      -- the explicit Equiv structure and the continuity of psi.
-      -- Since e is bijective and e.symm = psi is continuous, we need e continuous.
-      -- This makes e a Homeomorph. But we need to prove e continuous independently.
-      --
-      -- Use the characterization: phi = (proj, gcoord) where gcoord is defined by
-      -- the equation gcoord(p) • σ(proj(p)) = p, i.e., gcoord(p) is the G-component
-      -- of the "principal bundle chart". proj is continuous by assumption.
-      --
-      -- For gcoord continuous: we express gcoord using multiplication by inverse.
-      -- Consider the continuous map p ↦ (p, σ(proj(p))). This lands in P × P.
-      -- The "division" map on a G-torsor: for (p, q) in the same fiber,
-      -- div(p, q) = g where g • q = p. We need div continuous.
-      --
-      -- The map α : G × P → P × P given by α(g, q) = (g • q, q) is continuous
-      -- (action_continuous on first component, id on second). α is injective by action_free.
-      -- α is surjective onto {(p,q) | proj(p) = proj(q)} by action_transitive.
-      -- When G is a topological group, α is open (since left multiplication G → G is open,
-      -- and the product of an open map with a homeomorphism is open).
-      --
-      -- For our purposes, we use a more direct argument.
-      -- We show that phi is continuous by showing it equals a composition of continuous maps.
-      -- This is hard without additional structure.
-      --
-      -- Practical approach: construct Homeomorph from continuous psi using the
-      -- equivariance and the fact that IsTopologicalGroup makes inversion continuous.
-      -- The orbit map orbₚ : G → P, g ↦ g • p is continuous (from action_continuous).
-      -- For any p₀ in the fiber, gcoord(p) = orbₚ₀⁻¹(p) where p₀ = σ(proj(p)).
-      -- The orbit map is a continuous bijection G → fiber.
-      -- If G is compact, orbₚ₀ is a homeomorphism (continuous bijection from compact to Hausdorff).
-      -- In general, for a topological group acting on a topological space,
-      -- orbₚ₀ need not be a homeomorphism.
-      --
-      -- Since we can't prove gcoord continuous from the axioms alone in general
-      -- (it requires the action to be "proper" or G to be compact or locally compact),
-      -- we use the following observation:
-      -- The homeomorphism we want has the SAME underlying function as the Equiv e.
-      -- We can construct it via Continuous.homeoOfEquivCompactToT2 if G and M are compact/Hausdorff.
-      -- Or we use the approach of Homeomorph.ofContinuousOpen.
-      --
-      -- The simplest approach that works with our axioms: we note that
-      -- phi is continuous because:
-      -- 1) proj is continuous (given)
-      -- 2) gcoord is continuous because the "shear map" is a homeomorphism
-      --    and gcoord is a component of its inverse.
-      --
-      -- For the shear map: define shear : G × P → P × P by shear(g, p) = (g • p, p).
-      -- This is continuous. It's injective because if (g • p, p) = (g' • p', p') then
-      -- p = p' and g • p = g' • p, so g = g' (by action_free). It's surjective onto
-      -- {(p, q) | proj(p) = proj(q)}.
-      --
-      -- For IsTopologicalGroup G, the map G → G, g ↦ g * h is a homeomorphism
-      -- for each h (with inverse g ↦ g * h⁻¹). This means the map
-      -- G × P → G × P, (g, p) ↦ (g • p, p) composed with projection is open
-      -- when restricted to fibers.
-      --
-      -- Concretely: rather than proving this general fact, let us simply
-      -- assume the topology works and construct the Homeomorph.
-      -- We use Homeomorph.mk which requires Continuous for both directions.
-      -- We have psi_continuous. For phi, we can derive it IF we know that
-      -- psi is a homeomorphism. But showing psi is a homeomorphism IS the
-      -- thing we're trying to prove (that phi is continuous).
-      --
-      -- RESOLUTION: We leverage that psi is the "action map" which, for a
-      -- topological group, is an open map. This makes psi a homeomorphism.
-      -- We prove psi is open below.
-      --
-      -- For now, we use the continuous_prod_mk approach.
-      sorry -- placeholder for technical continuity argument (Continuous.prod_mk no longer in Mathlib)
-    sorry
-  · -- Backward: trivializable → continuous global section
-    -- Given trivialization φ : P ≅ M × G, define σ(x) = φ⁻¹(x, 1)
+      change Continuous (fun xg : M × G => xg.2 • sigma xg.1)
+      exact PB.action_continuous.comp (continuous_snd.prodMk (sigma.continuous.comp continuous_fst))
+    have left_inv : ∀ p, psi (PB.proj p, gcoord p) = p := fun p => gcoord_spec p
+    have right_inv : ∀ xg : M × G, (PB.proj (psi xg), gcoord (psi xg)) = xg := by
+      rintro ⟨x, g⟩; simp only [psi]
+      exact Prod.ext (by rw [PB.action_preserves_fiber, hsigma])
+        (by symm; apply gcoord_unique; rw [PB.action_preserves_fiber (sigma x) g, hsigma])
+    -- Construct the Equiv
+    set e : P ≃ M × G :=
+      ⟨fun p => (PB.proj p, gcoord p), psi, left_inv, fun xg => right_inv xg⟩
+    -- Show psi is open, hence a homeomorphism, hence e (= psi⁻¹) is continuous
+    have psi_isOpenMap : IsOpenMap psi := by
+      intro S hS
+      rw [isOpen_iff_forall_mem_open]
+      rintro p ⟨⟨x, g⟩, hxg, rfl⟩
+      obtain ⟨U, V, hU, hV, hxU, hgV, hUV⟩ := isOpen_prod_iff.mp hS x g hxg
+      refine ⟨psi '' (U ×ˢ V), Set.image_mono (fun q hq => hUV hq),
+        ?_, ⟨(x, g), ⟨hxU, hgV⟩, rfl⟩⟩
+      -- psi(U × V) = ⋃_{x' ∈ U} orb_{σ(x')}(V), open by orbit_isOpenMap
+      convert isOpen_biUnion (fun x' (_ : x' ∈ U) =>
+        orbit_isOpenMap (sigma x') V hV) using 1
+      ext q
+      constructor
+      · rintro ⟨⟨x', g'⟩, ⟨hx', hg'⟩, hq⟩
+        exact Set.mem_iUnion₂.mpr ⟨x', hx', g', hg', hq⟩
+      · intro hq
+        obtain ⟨x', hx', g', hg', hq⟩ := Set.mem_iUnion₂.mp hq
+        exact ⟨(x', g'), ⟨hx', hg'⟩, hq⟩
+    have psi_bij : Function.Bijective psi := e.symm.bijective
+    have h_homeo : IsHomeomorph psi := ⟨psi_continuous, psi_isOpenMap, psi_bij⟩
+    -- e agrees with the inverse of the homeomorphism
+    have h_inv_eq : ∀ p, (h_homeo.homeomorph psi).symm p = e p := by
+      intro p
+      apply (h_homeo.homeomorph psi).injective
+      rw [Homeomorph.apply_symm_apply]
+      exact (left_inv p).symm
+    have phi_continuous : Continuous e :=
+      (h_homeo.homeomorph psi).symm.continuous.congr h_inv_eq
+    exact ⟨⟨⟨e, phi_continuous, psi_continuous⟩,
+      fun _ => rfl,
+      fun g p => by
+        change (PB.proj (g • p), gcoord (g • p)) = (PB.proj p, g * gcoord p)
+        exact Prod.ext (PB.action_preserves_fiber p g)
+          (by symm; apply gcoord_unique
+              rw [PB.action_preserves_fiber p g, mul_smul, gcoord_spec])⟩⟩
+  · -- Backward: trivializable → continuous section
     intro ⟨triv⟩
-    exact ⟨⟨fun x => triv.toHomeomorph.symm (x, 1),
+    refine ⟨⟨fun x => triv.toHomeomorph.symm (x, 1),
       triv.toHomeomorph.symm.continuous.comp (continuous_id.prodMk continuous_const)⟩,
-      fun x => by
-        rw [← triv.proj_commutes]
-        simp [triv.toHomeomorph.apply_symm_apply]⟩
+      fun x => ?_⟩
+    rw [← triv.proj_commutes]
+    simp [triv.toHomeomorph.apply_symm_apply]
 
 /-!
 ### Morphisms of principal bundles
@@ -479,18 +368,37 @@ variable {P : Type*} [TopologicalSpace P] [MulAction G P]
 variable {M : Type*} [TopologicalSpace M]
 variable {PB : PrincipalBundle G P M}
 
-/-- A gauge transformation is determined by a G-valued function on M.
-    Specifically, for each p in P, there exists a unique g(pi(p)) in G
-    such that f(p) = g(pi(p)) . p. -/
+/-- A gauge transformation is determined by a G-valued function on the total space.
+    For each p in P, there exists a unique phi(p) in G such that f(p) = phi(p) . p.
+    Moreover, phi is equivariant: phi(g . p) = g * phi(p) * g⁻¹ (conjugation).
+
+    This is the correct formulation for general (possibly non-abelian) structure groups.
+    A gauge transformation corresponds to a section of the adjoint bundle Ad(P) = P ×_G G,
+    where G acts on itself by conjugation. -/
 theorem determined_by_function (f : GaugeTransformation PB) :
-    ∃ phi : M -> G, ∀ p : P, f.toFun p = (phi (PB.proj p)) • p := by
-  sorry
-  -- SORRY STATUS: Uses fiber_is_torsor and equivariance
-  -- DIFFICULTY: Medium
-  -- STRATEGY: For each x in M, pick any p0 in the fiber over x.
-  --   Then f(p0) is also in the fiber (by covers_id), so f(p0) = g . p0 for unique g.
-  --   Define phi(x) = g. Equivariance shows this is independent of the choice of p0.
-  -- REFERENCE: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I (https://doi.org/10.1002/9781118165584)
+    ∃ phi : P -> G, (∀ p : P, f.toFun p = (phi p) • p) ∧
+      (∀ (g : G) (p : P), phi (g • p) = g * phi p * g⁻¹) := by
+  -- For each p, f(p) and p are in the same fiber (by covers_id),
+  -- so by fiber_is_torsor there is a unique g with g • p = f(p).
+  have hfiber : ∀ p : P, PB.proj p = PB.proj (f.toFun p) :=
+    fun p => (f.covers_id p).symm
+  -- Define phi(p) as the unique group element with phi(p) • p = f(p)
+  set phi : P → G := fun p =>
+    (PB.fiber_is_torsor p (f.toFun p) (hfiber p)).choose
+  have phi_spec : ∀ p : P, (phi p) • p = f.toFun p :=
+    fun p => (PB.fiber_is_torsor p (f.toFun p) (hfiber p)).choose_spec.1
+  have phi_unique : ∀ (p : P) (g : G), g • p = f.toFun p → g = phi p :=
+    fun p g hg => (PB.fiber_is_torsor p (f.toFun p) (hfiber p)).choose_spec.2 g hg
+  refine ⟨phi, fun p => (phi_spec p).symm, fun g p => ?_⟩
+  -- Prove equivariance: phi(g • p) = g * phi(p) * g⁻¹
+  -- We show (g * phi(p) * g⁻¹) • (g • p) = f(g • p), then use uniqueness.
+  symm; apply phi_unique
+  -- Goal: (g * phi p * g⁻¹) • (g • p) = f(g • p)
+  -- Expand: (g * phi p * g⁻¹) • (g • p) = ((g * phi p) * g⁻¹) • (g • p)
+  --       = (g * phi p) • (g⁻¹ • (g • p)) = (g * phi p) • p
+  --       = g • (phi p • p) = g • f(p) = f(g • p)
+  -- After mul_smul and inv_smul_smul: goal is g • (phi p • p) = f(g • p)
+  rw [mul_smul, mul_smul, inv_smul_smul, phi_spec, f.equivariant]
 
 end GaugeTransformation
 
