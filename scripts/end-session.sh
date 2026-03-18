@@ -52,7 +52,12 @@ echo "  Sorry: $TOTAL open, $DONE done, $READY ready"
 
 # ── 2. Update CLAUDE.md ──
 echo "-> [2/7] Updating CLAUDE.md..."
-bash scripts/update-claude-context.sh 2>/dev/null || echo "  (update failed)"
+if bash scripts/update-claude-context.sh 2>.claude-update-errors; then
+    echo "  ✅ CLAUDE.md updated"
+else
+    echo "  ⚠ CLAUDE.md update failed — see .claude-update-errors"
+    cat .claude-update-errors | head -5 | sed 's/^/    /'
+fi
 
 # ── 3. Bridge sessions ──
 echo "-> [3/7] Bridging session journals..."
