@@ -29,8 +29,8 @@ This audit transforms PhysProof from a codebase where "proved" can mean anything
 **Plans:** 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md -- Build audit tooling (audit-scan.sh, make audit target)
-- [ ] 01-02-PLAN.md -- Audit 20 critical/milestone files with @audit tags and #print axioms traces
+- [x] 01-01-PLAN.md -- Build audit tooling (audit-scan.sh, make audit target)
+- [x] 01-02-PLAN.md -- Audit 20 critical/milestone files with @audit tags and #print axioms traces
 - [ ] 01-03-PLAN.md -- Audit remaining 41 files, compute contagion, extend dashboard visualization
 
 ### Phase 2: Structural Fixes
@@ -85,7 +85,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Full Codebase Audit | 0/3 | Planned | - |
+| 1. Full Codebase Audit | 2/3 | In progress | - |
 | 2. Structural Fixes | 0/2 | Not started | - |
 | 3. Physics Axiom Strengthening | 0/2 | Not started | - |
 | 4. Regression Prevention | 0/2 | Not started | - |
