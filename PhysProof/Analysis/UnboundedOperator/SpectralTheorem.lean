@@ -226,7 +226,7 @@ which is the most important one for applications.
 
 Reference: Reed & Simon Vol. I, Thm VIII.5(d). -/
 theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
-    (E : SpectralMeasure T hsa) :
+    (E : SpectralMeasure T hsa) (hE : E.Represents T hsa) :
     -- For the identity polynomial X, the FC gives back T:
     -- ∫ t dE(t) and T agree on their common domain.
     ∀ (x : H)
@@ -236,18 +236,13 @@ theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfA
       @inner ℂ H _
         ((borelFunctionalCalculus T hsa E idℂ).toFun ⟨x, hx_FC⟩) y =
       @inner ℂ H _ (T.toFun ⟨x, hx_T⟩) y := by
-  sorry
-  -- SORRY STATUS: Identity polynomial FC = T (spectral representation)
-  -- DIFFICULTY: medium (follows directly from spectral_theorem + Represents)
-  -- STRATEGY: The spectral theorem gives E with E.Represents T hsa, which
-  --   includes exactly this statement (domain equality + inner product agreement
-  --   via integralUnbounded idℂ). The FC of idℂ is definitionally equal to
-  --   E.pvm.integralUnbounded idℂ, so this follows from spectral_theorem.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.5(d)
-  -- TODO: Generalize to arbitrary polynomials once operator power
-  --   infrastructure (T^n : D(T^n) → H) is available.
+  intro x hx_T hx_FC y
+  -- hE.2 gives: inner (T.toFun ⟨x, hxT⟩) y = inner ((E.pvm.integralUnbounded idℂ).toFun ⟨x, hxE⟩) y
+  -- borelFunctionalCalculus T hsa E idℂ is definitionally E.pvm.integralUnbounded idℂ
+  exact (hE.2 x hx_T hx_FC y).symm
 
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms spectral_theorem
+#print axioms functionalCalculus_polynomial
 
 end PhysProof
