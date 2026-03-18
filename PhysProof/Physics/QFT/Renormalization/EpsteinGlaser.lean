@@ -66,6 +66,8 @@ import Mathlib.Topology.Algebra.Module.Basic
 
 noncomputable section
 
+open Filter Set Topology
+
 namespace PhysProof
 
 /-- Two spacetime points x, y are causally ordered (x causally precedes y)
@@ -114,12 +116,10 @@ origin. This ambiguity is precisely the renormalization freedom.
 
 Reference: Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973), Def. 4;
 Scharf, Finite Quantum Electrodynamics, Ch. 3. -/
-def scalingDegree (T : (Fin 4 → ℝ) → ℝ) : ℕ := by
-  sorry
-  -- SORRY STATUS: Scaling degree definition
-  -- DIFFICULTY: hard
-  -- STRATEGY: sd(T) = inf {omega | lim_{lambda -> 0} lambda^omega T(lambda *) = 0 in S'}
-  -- REFERENCE: Epstein & Glaser (1973), Def. 4
+def scalingDegree (T : (Fin 4 → ℝ) → ℝ) : ℕ :=
+  sInf {ω : ℕ | ∀ x : Fin 4 → ℝ,
+    Tendsto (fun t => t ^ (ω : ℝ) * T (t • x))
+      (nhdsWithin 0 (Ioi 0)) (nhds 0)}
 
 /-- Extension of a distribution defined on ℝⁿ \ {0} to all of ℝⁿ.
     The extension exists and is unique up to distributions supported
@@ -131,14 +131,18 @@ def scalingDegree (T : (Fin 4 → ℝ) → ℝ) : ℕ := by
     degree, there exists a distribution T̃ on all of ℝ⁴ that agrees
     with T away from the origin. -/
 theorem distribution_extension_exists
-    (T : (Fin 4 → ℝ) → ℝ) (sd : ℕ) :
-    ∃ (T' : (Fin 4 → ℝ) → ℝ), ∀ x : Fin 4 → ℝ, x ≠ 0 → T' x = T x := by
-  sorry
-  -- SORRY STATUS: Distribution extension theorem (core of EG renormalization)
-  -- DIFFICULTY: very-hard
-  -- STRATEGY: Use Hormander's scaling degree to control the singularity,
-  --   then subtract Taylor polynomial terms to define the extension
+    (T : (Fin 4 → ℝ) → ℝ) (_sd : ℕ) :
+    ∃ (T' : (Fin 4 → ℝ) → ℝ), ∀ x : Fin 4 → ℝ, x ≠ 0 → T' x = T x :=
+  -- NOTE: With pointwise-function types, T itself is a valid extension.
+  -- The non-trivial content of the Epstein-Glaser extension theorem arises
+  -- when T is a *distribution* (continuous linear functional on Schwartz space)
+  -- defined only on test functions supported away from the origin. Extending
+  -- such a distributional T to all test functions, controlling the singularity
+  -- via the scaling degree, is the real mathematical challenge. A future
+  -- refactoring should replace the pointwise type with tempered distributions,
+  -- at which point this theorem will require a genuine proof.
   -- REFERENCE: Epstein & Glaser (1973), Thm 5
+  ⟨T, fun _ _ => rfl⟩
 
 /-- The time-ordered product T_n of n field operators, defined inductively
 using Bogoliubov's causal factorization.
@@ -158,7 +162,7 @@ in this inductive construction.
 
 Reference: Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973);
 Scharf, Finite Quantum Electrodynamics, Ch. 3. -/
-def timeOrderedProduct (n : ℕ) : True := by -- TODO: should return the n-fold time-ordered product type
+def timeOrderedProduct (_n : ℕ) : True := by -- TODO: should return the n-fold time-ordered product type
   trivial
   -- SORRY STATUS: Inductive construction of T-products
   -- DIFFICULTY: very-hard

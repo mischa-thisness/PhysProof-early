@@ -162,20 +162,35 @@ theorem fieldStrength_antisymm {gAlg : Type*} [NormedAddCommGroup gAlg]
 
 /-! ### Yang-Mills action -/
 
-/-- The Yang-Mills action functional.
+/-- The Yang-Mills action functional in flat Minkowski space.
 
-    S[A] = -(1/(2g^2)) integral_M Tr(F^mu_nu F_mu_nu) dvol -/
+    S[A] = -(1/(2g²)) ∫_{ℝ⁴} Tr(F^{μν} F_{μν}) d⁴x
+
+    where F_{μν} is the field strength, Tr is the Killing form on the
+    Lie algebra 𝔤, and indices are raised using the Minkowski metric
+    η = diag(-1,+1,+1,+1). Explicitly:
+
+      F^{μν} = η^{μα} η^{νβ} F_{αβ}
+      Tr(F^{μν} F_{μν}) = ∑_{μ,ν,α,β} η^{μα} η^{νβ} κ(F_{αβ}, F_{μν})
+
+    where κ is the Killing form. The overall sign convention gives
+    S[A] ≥ 0 for compact gauge groups (where κ is negative definite),
+    ensuring a positive-definite energy. The integral is Lebesgue
+    integration over ℝ⁴; for Schwartz-class gauge fields, this is finite.
+
+    Reference: Peskin & Schroeder, QFT, Eq. (15.81);
+    Bleecker, Gauge Theory and Variational Principles, Ch. 8. -/
 noncomputable def yangMillsAction {gAlg : Type*} [NormedAddCommGroup gAlg]
     [NormedSpace ℝ gAlg]
     (bracket : gAlg → gAlg → gAlg)
     (killingForm : gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ)
     (g : ℝ) (_hg : 0 < g)
     (A : GaugeField gAlg) : ℝ :=
-  sorry
-  -- SORRY STATUS: Needs Hodge star, Killing form trace, 4D integration
-  -- DIFFICULTY: Unknown (infrastructure-blocked)
-  -- STRATEGY: Apply calculus of connection 1-forms, curvature 2-forms, bundle trivializations
-  -- REFERENCE: [Nakahara, *Geometry, Topology and Physics*](https://doi.org/10.1201/9781315275826)
+  -(1 / (2 * g ^ 2)) * ∫ x : Fin 4 → ℝ,
+    ∑ μ : Fin 4, ∑ ν : Fin 4, ∑ α : Fin 4, ∑ β : Fin 4,
+      minkowskiMetric μ α * minkowskiMetric ν β *
+      (killingForm (fieldStrength bracket A x α β))
+        (fieldStrength bracket A x μ ν)
 
 /-! ### Gauge transformations -/
 

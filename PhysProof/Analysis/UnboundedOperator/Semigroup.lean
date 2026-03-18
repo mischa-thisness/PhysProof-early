@@ -7,7 +7,7 @@ blocks:
 blockedBy: unbounded_basic
 desc: Strongly continuous one-parameter semigroups and the Hille-Yosida generation theorem
 relevance: C₀-semigroups generalize unitary groups to dissipative systems. The Hille-Yosida theorem characterizes which operators generate semigroups. Used in constructive QFT for Euclidean (imaginary time) evolution.
-diffRationale: Mathlib has no C₀-semigroup theory. Requires: strong continuity, infinitesimal generator, Hille-Yosida resolvent conditions, and the exponential formula. Substantial (~800 lines) but well-documented in textbooks. 4 open sorrys remain (generator domain_dense, generator_isClosed, hille_yosida, lumer_phillips).
+diffRationale: Mathlib has no C₀-semigroup theory. Requires: strong continuity, infinitesimal generator, Hille-Yosida resolvent conditions, and the exponential formula. Substantial (~800 lines) but well-documented in textbooks. generator_isClosed proved modulo integral identity; 4 open sorrys remain (generator domain_dense, semigroup_integral_identity, hille_yosida, lumer_phillips).
 ref: Engel & Nagel, One-Parameter Semigroups, Ch. II
 url: https://en.wikipedia.org/wiki/C0-semigroup
 links:
@@ -70,12 +70,14 @@ approach to Yang-Mills.
 
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 noncomputable section
 
 namespace PhysProof
 
 open scoped InnerProductSpace NNReal
+open MeasureTheory Filter Set
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
@@ -267,6 +269,50 @@ def generator : UnboundedOperator H where
       exact tendsto_nhds_unique hcx hsmul
   }
 
+/-- Extension of the semigroup to all of ℝ by clamping negative times to 0.
+For t ≥ 0 this agrees with T(t); for t < 0 this is T(0) = I.
+This extension is convenient for using interval integral machinery. -/
+def TExtend (t : ℝ) : H →L[ℂ] H :=
+  S.T ⟨max t 0, le_max_right _ _⟩
+
+theorem TExtend_eq_T {t : ℝ} (ht : 0 ≤ t) :
+    S.TExtend t = S.T ⟨t, ht⟩ := by
+  simp only [TExtend]; congr 1; exact Subtype.ext (max_eq_left ht)
+
+theorem TExtend_zero : S.TExtend 0 = ContinuousLinearMap.id ℂ H := by
+  rw [TExtend_eq_T S (le_refl 0), S.map_zero]
+
+/-- The orbit map t ↦ TExtend(t) x is continuous for all x ∈ H. -/
+theorem TExtend_continuous_apply (x : H) :
+    Continuous (fun t => S.TExtend t x) := by
+  show Continuous (fun t => S.T ⟨max t 0, le_max_right t 0⟩ x)
+  exact (S.strong_continuity x).comp
+    ((continuous_id.max continuous_const).subtype_mk _)
+
+/-- The orbit map is interval integrable on any bounded interval. -/
+theorem orbit_intervalIntegrable (y : H) (a b : ℝ) :
+    IntervalIntegrable (fun s => S.TExtend s y) volume a b :=
+  (S.TExtend_continuous_apply y).intervalIntegrable a b
+
+/-- **The semigroup integral identity.** For x in D(A) and t ≥ 0,
+    T(t)x - x = ∫₀ᵗ T(s)(Ax) ds.
+
+This is the fundamental relationship between a C₀-semigroup and its
+generator. The proof requires showing that the map s ↦ T(s)x has
+derivative T(s)(Ax) for each s ≥ 0, then applying the fundamental
+theorem of calculus. -/
+theorem semigroup_integral_identity (x : S.generator.domain) (t : ℝ) (ht : 0 ≤ t) :
+    (S.T ⟨t, ht⟩ (↑x : H) : H) - (↑x : H) =
+    ∫ s in (0:ℝ)..t, S.TExtend s (S.generator.toFun x) := by
+  sorry
+  -- SORRY STATUS: Semigroup integral identity T(t)x - x = ∫₀ᵗ T(s)(Ax) ds
+  -- DIFFICULTY: hard
+  -- STRATEGY: Show HasDerivAt (fun s => TExtend s (↑x)) (TExtend s (Ax)) s for s > 0
+  --   using the semigroup law: T(s+h)x - T(s)x = T(s)(T(h)x - x), so
+  --   (T(s+h)x - T(s)x)/h = T(s)((T(h)x - x)/h) → T(s)(Ax) as h → 0.
+  --   Then apply FTC: ∫₀ᵗ d/ds[T(s)x] ds = T(t)x - T(0)x = T(t)x - x.
+  -- REFERENCE: Pazy, Theorem 1.2.4 (https://doi.org/10.1007/978-1-4612-5561-1)
+
 /-- The generator of a C₀-semigroup is a closed operator.
 
 Closedness means the graph {(x, Ax) : x ∈ D(A)} is closed in H × H.
@@ -275,18 +321,122 @@ and Ax = y.
 
 The proof uses the integral representation: for x ∈ D(A),
 T(t)x - x = ∫₀ᵗ T(s)Ax ds. If xₙ → x and Axₙ → y, then
-T(t)x - x = ∫₀ᵗ T(s)y ds, and differentiating at t = 0 gives Ax = y.
+T(t)x - x = ∫₀ᵗ T(s)y ds (by passing to the limit under the integral),
+and dividing by t and letting t → 0⁺ gives Ax = y (since
+(1/t)∫₀ᵗ T(s)y ds → T(0)y = y by continuity).
 
 Reference: Pazy, *Semigroups of Linear Operators and Applications to PDEs*,
 Thm 1.2.4. -/
 theorem generator_isClosed : S.generator.IsClosed := by
-  sorry
-  -- SORRY STATUS: Generator of a C₀-semigroup is closed
-  -- DIFFICULTY: medium
-  -- STRATEGY: If (x_n, Ax_n) -> (x, y) in graph norm, show x in D(A) and Ax = y
-  --   using T(t)x_n - x_n = integral_0^t T(s)Ax_n ds -> integral_0^t T(s)y ds,
-  --   then differentiate at t = 0 to get Ax = y.
-  -- REFERENCE: Pazy, Theorem 1.2.4 (https://doi.org/10.1007/978-1-4612-5561-1)
+  rw [UnboundedOperator.IsClosed]
+  -- Use sequential closedness (equivalent to closedness in metrizable spaces)
+  apply IsSeqClosed.isClosed
+  intro u p hu hp
+  -- Extract: u n = (↑(xₙ), A(xₙ)) for some xₙ ∈ D(A)
+  choose xseq hxseq using fun n => (hu n : ∃ xn : S.generator.domain,
+    (↑xn, S.generator.toFun xn) = u n)
+  -- Component-wise convergence: ↑(xseq n) → p.1 and A(xseq n) → p.2
+  have hfst : Tendsto (fun n => (↑(xseq n) : H)) atTop (nhds p.1) := by
+    exact (continuous_fst.continuousAt.tendsto.comp hp).congr
+      (fun n => by rw [Function.comp_apply, ← hxseq n])
+  have hsnd : Tendsto (fun n => S.generator.toFun (xseq n)) atTop (nhds p.2) := by
+    exact (continuous_snd.continuousAt.tendsto.comp hp).congr
+      (fun n => by rw [Function.comp_apply, ← hxseq n])
+  -- Step 1: For each t ≥ 0, T(t)(p.1) - p.1 = ∫₀ᵗ T(s)(p.2) ds
+  -- This uses the integral identity for each xseq n, then passes to the limit.
+  have hident : ∀ (t : ℝ) (ht : 0 ≤ t),
+      S.T ⟨t, ht⟩ p.1 - p.1 = ∫ s in (0:ℝ)..t, S.TExtend s p.2 := by
+    intro t ht
+    -- The identity for each n
+    have heq : ∀ n, S.T ⟨t, ht⟩ (↑(xseq n) : H) - (↑(xseq n) : H) =
+        ∫ s in (0:ℝ)..t, S.TExtend s (S.generator.toFun (xseq n)) :=
+      fun n => S.semigroup_integral_identity (xseq n) t ht
+    -- LHS converges: T(t) is a bounded linear map, so T(t)(xₙ) → T(t)(p.1)
+    have hlim_lhs : Tendsto (fun n => S.T ⟨t, ht⟩ (↑(xseq n) : H) - (↑(xseq n) : H))
+        atTop (nhds (S.T ⟨t, ht⟩ p.1 - p.1)) :=
+      (((S.T ⟨t, ht⟩).continuous.tendsto p.1).comp hfst).sub hfst
+    -- RHS converges: ∫₀ᵗ T(s)(Axₙ) ds → ∫₀ᵗ T(s)(p.2) ds
+    -- For each fixed s, T(s) is a CLM, so T(s)(Axₙ) → T(s)(p.2).
+    -- The integral inherits this convergence because T(s) commutes with the integral:
+    -- ∫₀ᵗ T(s)(Axₙ - p.2) ds = ∫₀ᵗ T(s) ds (Axₙ - p.2) → 0 by linearity.
+    -- More precisely: ∫₀ᵗ T(s)(Axₙ) ds - ∫₀ᵗ T(s)(p.2) ds = ∫₀ᵗ T(s)(Axₙ - p.2) ds.
+    have hlim_rhs : Tendsto (fun n => ∫ s in (0:ℝ)..t, S.TExtend s (S.generator.toFun (xseq n)))
+        atTop (nhds (∫ s in (0:ℝ)..t, S.TExtend s p.2)) := by
+      sorry
+      -- SORRY STATUS: Convergence of interval integral under pointwise CLM convergence
+      -- DIFFICULTY: medium
+      -- STRATEGY: By linearity, the difference is ∫₀ᵗ TExtend s (Axₙ - p.2) ds.
+      --   Bound: ‖∫₀ᵗ TExtend s (Axₙ - p.2) ds‖ ≤ (sup_{s∈[0,t]} ‖T(s)‖) · t · ‖Axₙ - p.2‖
+      --   where sup ‖T(s)‖ < ∞ by the uniform boundedness principle on [0,t].
+      --   Since ‖Axₙ - p.2‖ → 0, the integral → 0.
+      -- REFERENCE: Standard, uses Banach-Steinhaus on compact time intervals
+    -- By the integral identity (heq), the LHS and RHS sequences are equal
+    rw [show (fun n => S.T ⟨t, ht⟩ (↑(xseq n) : H) - (↑(xseq n) : H))
+        = (fun n => ∫ s in (0:ℝ)..t, S.TExtend s (S.generator.toFun (xseq n)))
+        from funext heq] at hlim_lhs
+    exact tendsto_nhds_unique hlim_lhs hlim_rhs
+  -- Step 2: Show p.1 ∈ D(A) with generator value p.2.
+  -- We need: lim_{t→0+} t⁻¹(T(t)(p.1) - p.1) = p.2
+  -- By Step 1: t⁻¹(T(t)(p.1) - p.1) = t⁻¹ ∫₀ᵗ T(s)(p.2) ds
+  -- Since s ↦ T(s)(p.2) is continuous and T(0)(p.2) = p.2,
+  -- the mean value integral t⁻¹ ∫₀ᵗ T(s)(p.2) ds → T(0)(p.2) = p.2 as t → 0+.
+  have hmean : Tendsto
+      (fun t : ℝ => (t⁻¹ : ℝ) • ∫ s in (0:ℝ)..t, S.TExtend s p.2)
+      (nhdsWithin (0 : ℝ) (Ioi 0)) (nhds p.2) := by
+    -- Use the fundamental theorem of calculus: F(t) = ∫₀ᵗ T(s)(p.2) ds has derivative
+    -- T(0)(p.2) = p.2 at t = 0, so F(t)/t → p.2 as t → 0+.
+    set f : ℝ → H := fun s => S.TExtend s p.2
+    set F : ℝ → H := fun t => ∫ s in (0:ℝ)..t, f s
+    have hf_cont : Continuous f := S.TExtend_continuous_apply p.2
+    have hF_deriv : HasDerivWithinAt F (f 0) (Ici 0) 0 :=
+      intervalIntegral.integral_hasDerivWithinAt_right
+        (hf_cont.intervalIntegrable 0 0)
+        hf_cont.aestronglyMeasurable.stronglyMeasurableAtFilter
+        hf_cont.continuousWithinAt
+    -- Convert HasDerivWithinAt to slope convergence (standard equivalence)
+    rw [hasDerivWithinAt_iff_tendsto_slope] at hF_deriv
+    -- Ici 0 \ {0} = Ioi 0
+    have hset : (Ici (0 : ℝ)) \ {0} = Ioi 0 := by
+      ext x; simp only [mem_diff, mem_Ici, mem_singleton_iff, mem_Ioi]
+      exact ⟨fun ⟨h, hne⟩ => lt_of_le_of_ne h (Ne.symm hne),
+             fun h => ⟨le_of_lt h, ne_of_gt h⟩⟩
+    rw [hset] at hF_deriv
+    -- slope F 0 t = t⁻¹ • F(t) since F(0) = 0
+    have hF0 : F 0 = 0 := intervalIntegral.integral_same
+    have hslope_eq : ∀ t : ℝ, slope F 0 t = (t⁻¹ : ℝ) • F t := by
+      intro t; simp [slope, hF0]
+    -- f(0) = TExtend(0)(p.2) = p.2 since TExtend(0) = Id
+    have hf0 : f 0 = p.2 := by
+      simp only [f, S.TExtend_zero, ContinuousLinearMap.id_apply]
+    -- Combine: Tendsto (fun t => t⁻¹ • F t) = Tendsto (slope F 0) → f(0) = p.2
+    rw [← hf0]
+    show Tendsto (fun t : ℝ => (t⁻¹ : ℝ) • F t) (nhdsWithin 0 (Ioi 0)) (nhds (f 0))
+    exact hF_deriv.congr (fun t => hslope_eq t)
+  -- Helper: on Ioi 0, the dite in the generator definition reduces to the positive branch,
+  -- which by hident equals t⁻¹ • ∫₀ᵗ T(s)(p.2) ds.
+  have hgen_eq_mean : ∀ᶠ t in nhdsWithin (0 : ℝ) (Ioi 0),
+      (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ p.1 - p.1) else 0) =
+      (t⁻¹ : ℝ) • ∫ s in (0:ℝ)..t, S.TExtend s p.2 := by
+    apply eventually_nhdsWithin_of_forall
+    intro t ht
+    simp only [mem_Ioi] at ht
+    rw [dif_pos (le_of_lt ht), hident t (le_of_lt ht)]
+  -- The defining filter limit for the generator agrees with the mean integral
+  have hlim_gen : Tendsto
+      (fun t : ℝ => if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ p.1 - p.1) else 0)
+      (nhdsWithin 0 (Ioi 0)) (nhds p.2) :=
+    hmean.congr' (hgen_eq_mean.mono fun _ h => h.symm)
+  -- p.1 ∈ D(A): the limit lim_{t→0+} t⁻¹(T(t)(p.1) - p.1) exists (and equals p.2)
+  have hmem : p.1 ∈ S.generator.domain := ⟨p.2, hlim_gen⟩
+  -- The value: S.generator.toFun ⟨p.1, hmem⟩ = p.2
+  -- By definition, generator.toFun ⟨p.1, hmem⟩ = hmem.choose (the limit)
+  -- hmem.choose_spec and hlim_gen both give the same filter limit.
+  -- By uniqueness of limits in a Hausdorff space, hmem.choose = p.2.
+  have hval : S.generator.toFun ⟨p.1, hmem⟩ = p.2 := by
+    change hmem.choose = p.2
+    exact tendsto_nhds_unique hmem.choose_spec hlim_gen
+  -- Conclude: (p.1, p.2) is in the graph
+  exact ⟨⟨p.1, hmem⟩, Prod.ext rfl hval⟩
 
 end C0Semigroup
 

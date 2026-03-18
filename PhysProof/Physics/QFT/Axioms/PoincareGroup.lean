@@ -85,6 +85,153 @@ def RestrictedLorentzGroup : Type :=
 def lorentzAction (Λ : RestrictedLorentzGroup) (x : MinkowskiSpace) : MinkowskiSpace :=
   Λ.val.mulVec x
 
+/-! ### Auxiliary lemmas for the orthochronous conditions
+
+These lemmas establish the key identities relating components of Lorentz
+matrices to the Minkowski metric preservation condition. The orthochronous
+property (Λ₀₀ > 0) is preserved under products and inverses. -/
+
+/-- From ΛᵀηΛ = η, the (0,0) entry gives the column-0 identity:
+    Λ₀₀² = 1 + Λ₁₀² + Λ₂₀² + Λ₃₀².
+    This means the timelike component of the 0th column is at least 1. -/
+private lemma lorentz_col0_sq (Λ : Matrix (Fin 4) (Fin 4) ℝ)
+    (hm : Λ.transpose * minkowskiMetric * Λ = minkowskiMetric) :
+    Λ 0 0 ^ 2 = 1 + Λ 1 0 ^ 2 + Λ 2 0 ^ 2 + Λ 3 0 ^ 2 := by
+  have h := congr_fun (congr_fun hm 0) 0
+  simp only [mul_apply, transpose_apply, minkowskiMetric, diagonal_apply,
+    Fin.sum_univ_four] at h
+  simp (config := { decide := true }) only [Fin.isValue, if_true, if_false] at h
+  nlinarith
+
+/-- From ΛᵀηΛ = η and det Λ = 1, we derive ΛηΛᵀ = η, which gives the
+    row-0 identity: Λ₀₀² = 1 + Λ₀₁² + Λ₀₂² + Λ₀₃². -/
+private lemma lorentz_row0_sq (Λ : Matrix (Fin 4) (Fin 4) ℝ)
+    (hm : Λ.transpose * minkowskiMetric * Λ = minkowskiMetric)
+    (hd : Λ.det = 1) :
+    Λ 0 0 ^ 2 = 1 + Λ 0 1 ^ 2 + Λ 0 2 ^ 2 + Λ 0 3 ^ 2 := by
+  have hunit : IsUnit Λ.det := by rw [hd]; exact isUnit_one
+  have hsq := minkowskiMetric_sq_eq_one
+  -- Step 1: Λᵀ η = η Λ⁻¹
+  have step1 : Λ.transpose * minkowskiMetric = minkowskiMetric * Λ⁻¹ := by
+    calc Λ.transpose * minkowskiMetric
+        = Λ.transpose * minkowskiMetric * Λ * Λ⁻¹ := by
+          rw [mul_assoc (Λ.transpose * minkowskiMetric), mul_nonsing_inv _ hunit, mul_one]
+      _ = minkowskiMetric * Λ⁻¹ := by rw [hm]
+  -- Step 2: Λᵀ = η Λ⁻¹ η
+  have step2 : Λ.transpose = minkowskiMetric * Λ⁻¹ * minkowskiMetric := by
+    calc Λ.transpose
+        = Λ.transpose * minkowskiMetric * minkowskiMetric := by
+          rw [mul_assoc, hsq, mul_one]
+      _ = minkowskiMetric * Λ⁻¹ * minkowskiMetric := by rw [step1]
+  -- Step 3: Λ η Λᵀ = Λ η (η Λ⁻¹ η) = Λ (η²) Λ⁻¹ η = Λ Λ⁻¹ η = η
+  have hm' : Λ * minkowskiMetric * Λ.transpose = minkowskiMetric := by
+    calc Λ * minkowskiMetric * Λ.transpose
+        = Λ * minkowskiMetric * (minkowskiMetric * Λ⁻¹ * minkowskiMetric) := by rw [step2]
+      _ = Λ * (minkowskiMetric * (minkowskiMetric * (Λ⁻¹ * minkowskiMetric))) := by
+          simp only [mul_assoc]
+      _ = Λ * (minkowskiMetric * minkowskiMetric * (Λ⁻¹ * minkowskiMetric)) := by
+          rw [← mul_assoc minkowskiMetric minkowskiMetric]
+      _ = Λ * (Λ⁻¹ * minkowskiMetric) := by rw [hsq, one_mul]
+      _ = Λ * Λ⁻¹ * minkowskiMetric := by rw [← mul_assoc]
+      _ = minkowskiMetric := by rw [mul_nonsing_inv _ hunit, one_mul]
+  -- Now extract the (0,0) entry of Λ η Λᵀ = η
+  have h := congr_fun (congr_fun hm' 0) 0
+  simp only [mul_apply, transpose_apply, minkowskiMetric, diagonal_apply,
+    Fin.sum_univ_four] at h
+  simp (config := { decide := true }) only [Fin.isValue, if_true, if_false] at h
+  nlinarith
+
+/-- Cauchy-Schwarz inequality for three real terms:
+    (x₁y₁ + x₂y₂ + x₃y₃)² ≤ (x₁² + x₂² + x₃²)(y₁² + y₂² + y₃²).
+    Used to bound the spatial part of the Lorentz product. -/
+private lemma cauchy_schwarz_3 (x₁ x₂ x₃ y₁ y₂ y₃ : ℝ) :
+    (x₁ * y₁ + x₂ * y₂ + x₃ * y₃) ^ 2 ≤
+    (x₁ ^ 2 + x₂ ^ 2 + x₃ ^ 2) * (y₁ ^ 2 + y₂ ^ 2 + y₃ ^ 2) := by
+  nlinarith [sq_nonneg (x₁ * y₂ - x₂ * y₁),
+             sq_nonneg (x₁ * y₃ - x₃ * y₁),
+             sq_nonneg (x₂ * y₃ - x₃ * y₂)]
+
+/-- The product of two orthochronous Lorentz transformations is orthochronous.
+
+    **Proof sketch:** Write (Λ₁Λ₂)₀₀ = (Λ₁)₀₀(Λ₂)₀₀ + Σᵢ(Λ₁)₀ᵢ(Λ₂)ᵢ₀.
+    The spatial sum satisfies s² ≤ ((Λ₁)₀₀² - 1)((Λ₂)₀₀² - 1) by
+    Cauchy-Schwarz and the Lorentz row/column conditions. Since both
+    (Λ₁)₀₀ ≥ 1 and (Λ₂)₀₀ ≥ 1, this gives s² < ((Λ₁)₀₀(Λ₂)₀₀)²,
+    hence |s| < (Λ₁)₀₀(Λ₂)₀₀, so the full sum is positive. -/
+private lemma orthochronous_mul
+    (Λ₁ Λ₂ : Matrix (Fin 4) (Fin 4) ℝ)
+    (h₁m : Λ₁.transpose * minkowskiMetric * Λ₁ = minkowskiMetric)
+    (h₁d : Λ₁.det = 1) (h₁o : 0 < Λ₁ 0 0)
+    (h₂m : Λ₂.transpose * minkowskiMetric * Λ₂ = minkowskiMetric)
+    (_h₂d : Λ₂.det = 1) (h₂o : 0 < Λ₂ 0 0) :
+    0 < (Λ₁ * Λ₂) 0 0 := by
+  -- Expand (Λ₁Λ₂)₀₀ = Σⱼ (Λ₁)₀ⱼ(Λ₂)ⱼ₀
+  simp only [mul_apply, Fin.sum_univ_four]
+  set a := Λ₁ 0 0
+  set b := Λ₂ 0 0
+  set s := Λ₁ 0 1 * Λ₂ 1 0 + Λ₁ 0 2 * Λ₂ 2 0 + Λ₁ 0 3 * Λ₂ 3 0
+  -- From Lorentz conditions: row-0 of Λ₁ and column-0 of Λ₂
+  have hrow := lorentz_row0_sq Λ₁ h₁m h₁d
+  have hcol := lorentz_col0_sq Λ₂ h₂m
+  -- Cauchy-Schwarz: s² ≤ (a²-1)(b²-1)
+  have hcs := cauchy_schwarz_3 (Λ₁ 0 1) (Λ₁ 0 2) (Λ₁ 0 3) (Λ₂ 1 0) (Λ₂ 2 0) (Λ₂ 3 0)
+  have hs_bound : s ^ 2 ≤ (a ^ 2 - 1) * (b ^ 2 - 1) := by
+    calc s ^ 2
+        ≤ (Λ₁ 0 1 ^ 2 + Λ₁ 0 2 ^ 2 + Λ₁ 0 3 ^ 2) *
+          (Λ₂ 1 0 ^ 2 + Λ₂ 2 0 ^ 2 + Λ₂ 3 0 ^ 2) := hcs
+      _ = (a ^ 2 - 1) * (b ^ 2 - 1) := by nlinarith
+  -- a² ≥ 1 and b² ≥ 1 (since a > 0 with a²=1+spatial²)
+  have ha_sq : 1 ≤ a ^ 2 := by
+    nlinarith [sq_nonneg (Λ₁ 1 0), sq_nonneg (Λ₁ 2 0), sq_nonneg (Λ₁ 3 0)]
+  have hb_sq : 1 ≤ b ^ 2 := by
+    nlinarith [sq_nonneg (Λ₂ 1 0), sq_nonneg (Λ₂ 2 0), sq_nonneg (Λ₂ 3 0)]
+  -- s² < (ab)²  since (a²-1)(b²-1) = a²b²-a²-b²+1 < a²b²
+  have hab_pos : 0 < a * b := mul_pos h₁o h₂o
+  have hs_strict : s ^ 2 < (a * b) ^ 2 := by
+    calc s ^ 2 ≤ (a ^ 2 - 1) * (b ^ 2 - 1) := hs_bound
+      _ = a ^ 2 * b ^ 2 - a ^ 2 - b ^ 2 + 1 := by ring
+      _ < a ^ 2 * b ^ 2 := by nlinarith
+      _ = (a * b) ^ 2 := by ring
+  -- s² < (ab)² and ab > 0 implies -ab < s, so ab + s > 0
+  have : -(a * b) < s := by
+    by_contra h
+    push_neg at h
+    have : (a * b) ^ 2 ≤ s ^ 2 := by nlinarith
+    linarith
+  linarith
+
+/-- For a Lorentz transformation, Λ⁻¹ = η Λᵀ η.
+    This follows from ΛᵀηΛ = η and η² = 1. -/
+private lemma lorentz_inv_eq (Λ : Matrix (Fin 4) (Fin 4) ℝ)
+    (hm : Λ.transpose * minkowskiMetric * Λ = minkowskiMetric)
+    (hd : Λ.det = 1) :
+    Λ⁻¹ = minkowskiMetric * Λ.transpose * minkowskiMetric := by
+  have hunit : IsUnit Λ.det := by rw [hd]; exact isUnit_one
+  have hsq := minkowskiMetric_sq_eq_one
+  have step1 : Λ.transpose * minkowskiMetric = minkowskiMetric * Λ⁻¹ := by
+    calc Λ.transpose * minkowskiMetric
+        = Λ.transpose * minkowskiMetric * Λ * Λ⁻¹ := by
+          rw [mul_assoc (Λ.transpose * minkowskiMetric), mul_nonsing_inv _ hunit, mul_one]
+      _ = minkowskiMetric * Λ⁻¹ := by rw [hm]
+  calc Λ⁻¹
+      = minkowskiMetric * minkowskiMetric * Λ⁻¹ := by rw [hsq, one_mul]
+    _ = minkowskiMetric * (minkowskiMetric * Λ⁻¹) := by rw [mul_assoc]
+    _ = minkowskiMetric * (Λ.transpose * minkowskiMetric) := by rw [← step1]
+    _ = minkowskiMetric * Λ.transpose * minkowskiMetric := by rw [← mul_assoc]
+
+/-- For a restricted Lorentz transformation, (Λ⁻¹)₀₀ = Λ₀₀.
+    This is because Λ⁻¹ = ηΛᵀη, and η₀₀ = -1 contributes (-1)² = 1
+    while all off-diagonal η entries vanish. -/
+private lemma lorentz_inv_00 (Λ : Matrix (Fin 4) (Fin 4) ℝ)
+    (hm : Λ.transpose * minkowskiMetric * Λ = minkowskiMetric)
+    (hd : Λ.det = 1) :
+    Λ⁻¹ 0 0 = Λ 0 0 := by
+  rw [lorentz_inv_eq Λ hm hd]
+  simp only [mul_apply, transpose_apply, minkowskiMetric, diagonal_apply,
+    Fin.sum_univ_four]
+  simp (config := { decide := true }) only [Fin.isValue, if_true, if_false]
+  ring
+
 /-- The restricted Lorentz group has a group structure
     (matrix multiplication). -/
 instance : Group RestrictedLorentzGroup where
@@ -99,8 +246,7 @@ instance : Group RestrictedLorentzGroup where
         simp only [mul_assoc]
       rw [this, h₁m, h₂m]
     · rw [det_mul, h₁d, h₂d, one_mul]
-    · -- (Λ₁Λ₂)₀₀ > 0: orthochronous product (requires Cauchy-Schwarz on Minkowski metric)
-      sorry⟩
+    · exact orthochronous_mul Λ₁.val Λ₂.val h₁m h₁d h₁o h₂m h₂d h₂o⟩
   mul_assoc := fun a b c => Subtype.ext (mul_assoc a.val b.val c.val)
   one := ⟨1, by exact ⟨by simp, det_one, by simp [one_apply_eq]⟩⟩
   one_mul := fun a => Subtype.ext (one_mul a.val)
@@ -121,13 +267,10 @@ instance : Group RestrictedLorentzGroup where
                    (Λ.val * Λ.val⁻¹) := by simp only [mul_assoc]
       rw [assoc, nonsing_inv_mul _ htunit, mul_nonsing_inv _ hunit, one_mul, mul_one]
     · rw [det_nonsing_inv, hd, Ring.inverse_one]
-    · -- (Λ⁻¹)₀₀ > 0
-      sorry⟩
+    · -- (Λ⁻¹)₀₀ = Λ₀₀ > 0
+      rw [lorentz_inv_00 Λ.val hm hd]; exact ho⟩
   inv_mul_cancel := fun a => Subtype.ext
     (nonsing_inv_mul a.val (by rw [a.prop.2.1]; exact isUnit_one))
-  -- SORRY STATUS: 2 sorrys remain (orthochronous conditions)
-  -- These require Cauchy-Schwarz on Minkowski metric — genuinely hard.
-  -- REFERENCE: Hall, Lie Groups, Ch. 1
 
 @[simp] theorem RestrictedLorentzGroup.mul_val (a b : RestrictedLorentzGroup) :
     (a * b).val = a.val * b.val := rfl
