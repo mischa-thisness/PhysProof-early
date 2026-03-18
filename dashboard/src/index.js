@@ -282,7 +282,7 @@ export default {
         }
         // Normal events: dedup and append to event list
         const events = await env.PHYSPROOF.get("events", "json") || [];
-        const isDupe = events.some(e => e.type === event.type && e.message === event.message);
+        const isDupe = events.some(e => e.type === event.type && e.target === event.target && e.message === event.message);
         if (!isDupe) events.push(event);
         await env.PHYSPROOF.put("events", JSON.stringify(events.slice(-500)));
         await env.PHYSPROOF.put("last-activity", event.received_at);
@@ -408,8 +408,8 @@ export default {
         if (!env.CF_ANALYTICS_TOKEN) {
           return Response.json({ error: "CF_ANALYTICS_TOKEN not configured. Add it via: wrangler secret put CF_ANALYTICS_TOKEN" }, { status: 500, headers: corsHeaders });
         }
-        const accountTag = "0e9177e2217d7e43ef702b28ef906314";
-        const siteTag = "d57e276361b840ab9bb2ad1c453dc732";
+        const accountTag = env.CF_ACCOUNT_TAG || "0e9177e2217d7e43ef702b28ef906314";
+        const siteTag = env.CF_SITE_TAG || "d57e276361b840ab9bb2ad1c453dc732";
         const now = new Date();
         const from = new Date(now.getTime() - days * 86400000);
         const gql = `query ($accountTag: string!, $filter: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!) {
@@ -585,11 +585,13 @@ const SPA_HTML = `<!DOCTYPE html>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 88'><path d='M 20 18 V 60 A 30 30 0 0 0 80 60 V 22' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><line x1='20' y1='40' x2='40' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><line x1='60' y1='40' x2='80' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><circle cx='20' cy='11' r='9' fill='white'/><circle cx='80' cy='11' r='9' fill='none' stroke='white' stroke-width='4'/></svg>">
 <title>PhysProof — Dependency Graph</title>
 <link rel="alternate" type="application/rss+xml" title="PhysProof Session Journal" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
 <style>
 /* === Shared CSS === */
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
   --bg: #0d0d0d; --bg1: #111; --bg2: #1a1a1a;
@@ -1372,17 +1374,6 @@ var STATUS_COLORS = {
 var PHASE_COLORS = { 0: "#C0C0C0", 1: "#FF4444", 2: "#FF8822", 3: "#FFCC00", 4: "#22DD77", 5: "#AA55FF" };
 var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize" };
 
-function getPhase(file) {
-  if (!file) return 1;
-  var f = file.toLowerCase();
-  if (f.includes("itfrombit")) return 0;
-  if (f.includes("itfrombitbridge")) return 0;
-  if (f.includes("target") || f.includes("massgap")) return 5;
-  if (f.includes("lattice") || f.includes("continuum") || f.includes("transfer") || f.includes("wilson")) return 4;
-  if (f.includes("qft") || f.includes("wightman") || f.includes("osterwalder") || f.includes("fock") || f.includes("freefield") || f.includes("free_field") || f.includes("brst") || f.includes("renorm") || f.includes("schrodinger")) return 3;
-  if (f.includes("gauge") || f.includes("bundle") || f.includes("connection") || f.includes("curvature") || f.includes("hodge") || f.includes("lie") || f.includes("classical") || f.includes("lagrang") || f.includes("hamilton") || f.includes("noether") || f.includes("maxwell") || f.includes("yang")) return 2;
-  return 1;
-}
 function relTime(iso) {
   if (!iso) return "never";
   var d = new Date(iso);
@@ -1541,6 +1532,7 @@ var FALLBACK_NODES = [
 
 var NODES = [];
 var NODE_MAP = {};
+var SVG_DEFS = null;
 
 function buildNodes(apiNodes, sorrys) {
   var nodeMap = {};
@@ -2296,6 +2288,22 @@ function mergeApiData(sorrys) {
   });
 }
 
+function getNodeStyle(node, isSelected) {
+  var sc = STATUS_COLORS[node.status] || "#555";
+  var isPlanned = node.status === "planned";
+  var isCritical = !!CRITICAL_NODES[node.id];
+  var isAudit = !!node.audit;
+  var isProven = !isAudit && !isPlanned && node.status === 'done' && node.sorry === 0 && !node.axiom_count;
+  var isAxiom = !isAudit && !isPlanned && node.status === 'done' && node.sorry === 0 && node.axiom_count > 0;
+  return {
+    sc: sc, isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom,
+    stroke: isSelected ? sc : isProven ? '#1D9E75' : isAxiom ? '#D4A017' : isAudit ? '#D97706' : isPlanned ? '#3a3a50' : isCritical ? '#3B82F6' : '#4a4a4a',
+    strokeW: isSelected ? 1.5 : isProven ? 1.5 : isAxiom ? 1.2 : isAudit ? 1.2 : isCritical ? 1.5 : 1,
+    fill: isSelected ? '#222' : isProven ? '#0f1f18' : isAxiom ? '#1f1a0f' : isAudit ? '#15120d' : isPlanned ? '#131318' : '#191919',
+    dash: isAudit ? ' stroke-dasharray="5 2"' : isAxiom ? ' stroke-dasharray="3 1.5"' : isPlanned ? ' stroke-dasharray="4 2"' : '',
+  };
+}
+
 function renderGraphView() {
   var content = document.getElementById('content');
 
@@ -2458,8 +2466,8 @@ function renderGraph() {
     });
   }
 
-  var svg = '<svg viewBox="0 0 '+W+' '+svgH+'" style="background:#0c0c0c;border-radius:8px">'
-    + '<defs>'
+  if (!SVG_DEFS) {
+    SVG_DEFS = '<defs>'
     // schwartz: Gaussian bell curves (rapidly decreasing functions)
     + '<pattern id="pp-schwartz" patternUnits="userSpaceOnUse" width="32" height="18">'
     + '<path d="M0 16 Q8 16 12 4 Q16 -2 20 4 Q24 16 32 16" fill="none" stroke="#1D9E75" stroke-width="0.9" opacity="0.25"/>'
@@ -2541,6 +2549,10 @@ function renderGraph() {
     + '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>'
     + '</filter>'
     + '</defs>';
+  }
+
+  var svg = '<svg viewBox="0 0 '+W+' '+svgH+'" style="background:#0c0c0c;border-radius:8px">'
+    + SVG_DEFS;
 
   // Phase tinted backgrounds (drawn first, behind everything)
   phaseBgs.forEach(function(b) {
@@ -2619,21 +2631,35 @@ function renderGraph() {
   var evts = appData ? (appData.events || []) : [];
   var allSorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
 
+  // Build lookup maps once to avoid linear scans in resolveTargetFile
+  var sorryFileMap = {};
+  allSorrys.forEach(function(s) {
+    if (s.decl_name) sorryFileMap[s.decl_name] = (s.file || '').replace('PhysProof' + '/', '');
+    if (s.name) sorryFileMap[s.name] = (s.file || '').replace('PhysProof' + '/', '');
+  });
+  var nodeIdFileMap = {};
+  NODES.forEach(function(n) {
+    nodeIdFileMap[n.id.replace(/_/g, '').toLowerCase()] = n.file;
+  });
+
   // Helper: resolve a target name to a node file
   function resolveTargetFile(target) {
     if (!target) return null;
-    // Match against sorry-db decl_name or name
-    for (var si = 0; si < allSorrys.length; si++) {
-      if (allSorrys[si].decl_name === target || (allSorrys[si].name && allSorrys[si].name.indexOf(target) >= 0)) {
-        return (allSorrys[si].file || '').replace('PhysProof' + '/', '');
+    // O(1) lookup against sorry-db decl_name or name
+    if (sorryFileMap[target]) return sorryFileMap[target];
+    // Fallback: O(1) lookup against node ids
+    var tgt = target.replace(/_/g, '').toLowerCase();
+    if (nodeIdFileMap[tgt]) return nodeIdFileMap[tgt];
+    // Final fallback: substring match against node files
+    for (var ni = 0; ni < NODES.length; ni++) {
+      if (NODES[ni].file && NODES[ni].file.toLowerCase().indexOf(tgt) >= 0) {
+        return NODES[ni].file;
       }
     }
-    // Fallback: match against node ids/files
-    for (var ni = 0; ni < NODES.length; ni++) {
-      var nid = NODES[ni].id.replace(/_/g, '');
-      var tgt = target.replace(/_/g, '').toLowerCase();
-      if (nid === tgt || (NODES[ni].file && NODES[ni].file.toLowerCase().indexOf(tgt) >= 0)) {
-        return NODES[ni].file;
+    // Substring match against sorry names
+    for (var si = 0; si < allSorrys.length; si++) {
+      if (allSorrys[si].name && allSorrys[si].name.indexOf(target) >= 0) {
+        return (allSorrys[si].file || '').replace('PhysProof' + '/', '');
       }
     }
     return null;
@@ -2694,20 +2720,17 @@ function renderGraph() {
         + (n.id === "ym_mass_gap" ? '' : ' stroke-dasharray="3 2"') + '/>';
     }
 
-    var isPlanned = n.status === "planned";
-    var isCriticalNode = !!CRITICAL_NODES[n.id];
-    var isAudit = !!n.audit;
-    var isProvenNode = !isAudit && !isPlanned && n.status === 'done' && n.sorry === 0 && !n.axiom_count;
-    var isAxiomNode = !isAudit && !isPlanned && n.status === 'done' && n.sorry === 0 && n.axiom_count > 0;
-    var nodeStroke = isSelected ? sc : isProvenNode ? '#1D9E75' : isAxiomNode ? '#D4A017' : isAudit ? '#D97706' : isPlanned ? '#3a3a50' : isCriticalNode ? '#3B82F6' : '#4a4a4a';
-    var nodeStrokeW = isSelected ? 1.5 : isProvenNode ? 1.5 : isAxiomNode ? 1.2 : isAudit ? 1.2 : isCriticalNode ? 1.5 : 1;
-    var nodeFill = isSelected ? '#222' : isProvenNode ? '#0f1f18' : isAxiomNode ? '#1f1a0f' : isAudit ? '#15120d' : isPlanned ? '#131318' : '#191919';
-    var nodeDash = isAudit ? ' stroke-dasharray="5 2"' : isAxiomNode ? ' stroke-dasharray="3 1.5"' : isPlanned ? ' stroke-dasharray="4 2"' : '';
+    var ns = getNodeStyle(n, isSelected);
+    var isPlanned = ns.isPlanned;
+    var isCriticalNode = ns.isCritical;
+    var isAudit = ns.isAudit;
+    var isProvenNode = ns.isProven;
+    var isAxiomNode = ns.isAxiom;
     svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5"'
-      + ' fill="'+nodeFill+'"'
-      + ' stroke="'+nodeStroke+'"'
-      + ' stroke-width="'+nodeStrokeW+'"'
-      + nodeDash +'/>';
+      + ' fill="'+ns.fill+'"'
+      + ' stroke="'+ns.stroke+'"'
+      + ' stroke-width="'+ns.strokeW+'"'
+      + ns.dash +'/>';
 
     // Status indicator: diamond for audit, spinner for active, glyph for normal
     var dotCx = px-nodeW/2+10, dotCy = py-6;
@@ -2811,10 +2834,16 @@ function renderGraph() {
   });
 
   // Animate node spinner characters (rainbow symbol cycle)
+  initNodeSpinners();
+}
+
+function initNodeSpinners() {
   if (window._nodeSpinnerTimer) clearInterval(window._nodeSpinnerTimer);
+  var graphEl = document.getElementById('graph-svg');
+  if (!graphEl) return;
   var nodeSpinners = graphEl.querySelectorAll('.node-spinner');
   if (nodeSpinners.length > 0) {
-    var nsFrames = ['\u00b7', '\u2722', '\u2733', '\u2217', '\u273b', '\u273d'];
+    var nsFrames = ['\\u00b7', '\\u2722', '\\u2733', '\\u2217', '\\u273b', '\\u273d'];
     var nsIdx = 0;
     window._nodeSpinnerTimer = setInterval(function() {
       nsIdx = (nsIdx + 1) % nsFrames.length;
@@ -2844,14 +2873,9 @@ function updateSelection() {
       if (r.getAttribute("fill") && r.getAttribute("fill").indexOf("url(") === -1 && r.getAttribute("fill") !== "none" && !r.getAttribute("filter")) {
         var node = NODE_MAP[id];
         if (node) {
-          var sc = STATUS_COLORS[node.status] || "#555";
-          var isProvenNode = !node.audit && node.status !== "planned" && node.status === "done" && node.sorry === 0 && !node.axiom_count;
-          var isAxiomNode = !node.audit && node.status !== "planned" && node.status === "done" && node.sorry === 0 && node.axiom_count > 0;
-          var isCriticalNode = !!CRITICAL_NODES[node.id];
-          var nodeStroke = isSelected ? sc : isProvenNode ? "#1D9E75" : isAxiomNode ? "#D4A017" : node.audit ? "#D97706" : node.status === "planned" ? "#3a3a50" : isCriticalNode ? "#3B82F6" : "#4a4a4a";
-          var nodeFill = isSelected ? "#222" : isProvenNode ? "#0f1f18" : isAxiomNode ? "#1f1a0f" : node.audit ? "#15120d" : node.status === "planned" ? "#131318" : "#191919";
-          r.setAttribute("stroke", nodeStroke);
-          r.setAttribute("fill", nodeFill);
+          var ns = getNodeStyle(node, isSelected);
+          r.setAttribute("stroke", ns.stroke);
+          r.setAttribute("fill", ns.fill);
         }
         break;
       }
@@ -3425,7 +3449,8 @@ function openLeanFile(filePath) {
 }
 
 // Copy button handler
-document.getElementById('lean-copy-btn').addEventListener('click', function() {
+var leanCopyBtn = document.getElementById('lean-copy-btn');
+if (leanCopyBtn) leanCopyBtn.addEventListener('click', function() {
   var raw = document.getElementById('lean-file-body').getAttribute('data-raw');
   if (raw) {
     navigator.clipboard.writeText(raw).then(function() {
@@ -3471,7 +3496,7 @@ var TYPE_LABELS = {
   attempt:'attempt', error:'error', insight:'insight', proved:'proved',
   stuck:'stuck', code:'code', strategy:'strategy', milestone:'milestone',
   build:'build', session_start:'session', session_end:'done', note:'note', hypothesis:'hypothesis',
-  context:'context'
+  context:'context', limits:'limits'
 };
 var TYPE_COLORS = {
   proved:'var(--green)', error:'var(--red)', insight:'var(--purple)',
@@ -3807,22 +3832,22 @@ function renderLiveView() {
   });
 
   // Trigger ant animation on new session_start events
-  var events = appData && appData.events || [];
+  var latestEvents = appData && appData.events || [];
   var latestStart = null;
-  for (var ei = events.length - 1; ei >= 0; ei--) {
-    if (events[ei].type === 'session_start') {
-      latestStart = events[ei].timestamp || events[ei].received_at;
+  for (var ei = latestEvents.length - 1; ei >= 0; ei--) {
+    if (latestEvents[ei].type === 'session_start') {
+      latestStart = latestEvents[ei].timestamp || latestEvents[ei].received_at;
       break;
     }
   }
   if (latestStart && latestStart !== lastSeenSessionStart) {
     lastSeenSessionStart = latestStart;
-    var trail = document.querySelector('.ant-trail');
-    if (trail) {
+    var trailEl = document.querySelector('.ant-trail');
+    if (trailEl) {
       // Remove and re-add ants-active to restart animation
-      trail.classList.remove('ants-active');
-      void trail.offsetWidth; // force reflow
-      trail.classList.add('ants-active');
+      trailEl.classList.remove('ants-active');
+      void trailEl.offsetWidth; // force reflow
+      trailEl.classList.add('ants-active');
     }
   }
 }
@@ -3882,9 +3907,10 @@ async function fetchData(retries) {
     var newData = await resp.json();
     if (refResp && refResp.ok) refData = await refResp.json();
 
-    // Skip full re-render if data hasn't changed (same lastSync and lastActivity)
+    // Skip full re-render if data hasn't changed (same lastSync, lastActivity, and event count)
     if (appData && appData.lastSync && newData.lastSync && appData.lastSync === newData.lastSync
-        && appData.lastActivity === newData.lastActivity) {
+        && appData.lastActivity === newData.lastActivity
+        && (appData.events || []).length === (newData.events || []).length) {
       // Still update gauge data and age labels (they change every poll even when data doesn't)
       appData.contextUsage = newData.contextUsage;
       appData.usageLimits = newData.usageLimits;
@@ -4032,7 +4058,7 @@ function renderAnalytics(data, days) {
     var devTotal = data.topDevices.reduce(function(a, r) { return a + r.count; }, 0) || 1;
     data.topDevices.forEach(function(r) {
       var pct = Math.round(r.count / devTotal * 100);
-      html += '<td><span class="analytics-bar" style="width:' + pct + 'px"></span>' + esc(r.dimensions.deviceType || 'unknown') + '</td><td>' + r.count.toLocaleString() + ' (' + pct + '%)</td></tr>';
+      html += '<tr><td><span class="analytics-bar" style="width:' + pct + 'px"></span>' + esc(r.dimensions.deviceType || 'unknown') + '</td><td>' + r.count.toLocaleString() + ' (' + pct + '%)</td></tr>';
     });
     html += '</table></div></div>';
   }
@@ -4168,18 +4194,7 @@ document.addEventListener('visibilitychange', function() {
     if (window._claudeSpinnerPaused) { window._claudeSpinnerPaused = false; initSpinner(); }
     if (window._nodeSpinnerPaused) {
       window._nodeSpinnerPaused = false;
-      var graphEl = document.getElementById('graph-svg');
-      if (graphEl) {
-        var nodeSpinners = graphEl.querySelectorAll('.node-spinner');
-        if (nodeSpinners.length > 0) {
-          var nsFrames = ['\\u00b7', '\\u2722', '\\u2733', '\\u2217', '\\u273b', '\\u273d'];
-          var nsIdx = 0;
-          window._nodeSpinnerTimer = setInterval(function() {
-            nsIdx = (nsIdx + 1) % nsFrames.length;
-            nodeSpinners.forEach(function(s) { s.textContent = nsFrames[nsIdx]; });
-          }, 140);
-        }
-      }
+      initNodeSpinners();
     }
   }
 });
