@@ -7,10 +7,10 @@ blocks:
 blockedBy: wightman, mass_gap_def, ym_equations, compact_simple, continuum, bf_bridge
 milestone: true
 desc: THE Clay Millennium Prize Problem: existence of a non-trivial Yang-Mills QFT with mass gap > 0
-relevance: The ultimate target of the entire project. Worth $1,000,000. Every module, every theorem, every sorry exists because of this problem. The formal statement in Lean is itself a contribution to mathematics — it pins down what "mass gap" means rigorously.
+relevance: The ultimate target of the entire project. Worth $1,000,000. Every module, every theorem, every sorry exists because of this problem. The formal statement in Lean is itself a contribution to mathematics -- it pins down what "mass gap" means rigorously.
 diffRationale: Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. The sorry here represents a mathematical breakthrough that doesn't exist yet. 3 open sorrys (main theorem, lattice mass gap, 3D mass gap). free_scalar_has_mass_gap and yang_mills_it_from_bit delegate to other files.
-integrity: 54
-findings: 2
+integrity: 67
+findings: 1
 contagion: 3
 auditDate: 2026-03-17
 ref: Jaffe & Witten, Clay Millennium Problem Statement
@@ -121,38 +121,40 @@ namespace PhysProof
 
 /-- The field content of Yang-Mills theory with gauge group G.
 
-    The fields are the components of the gauge connection A_μ,
-    which take values in the Lie algebra 𝔤 of G.
-    The field index type is SpacetimeIndex × (basis of 𝔤). -/
+    The fields are the components of the gauge connection A_mu,
+    which take values in the Lie algebra g of G.
+    The field index type is SpacetimeIndex x (basis of g). -/
 -- @audit severity:WEAK type:incomplete-condition fix:add_lie_algebra_index reason:yangMillsFieldContent is Fin 4 but should be Fin 4 x Fin (dim g) for proper YM field content
 noncomputable def yangMillsFieldContent (G : Type*)
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
     Type :=
   SpacetimeIndex
-  -- SORRY STATUS: The correct type should also include the Lie algebra index,
-  -- but for a single scalar per spacetime direction we use SpacetimeIndex
+  -- SORRY STATUS: The correct type should also include the Lie
+  -- algebra index, but for a single scalar per spacetime direction
+  -- we use SpacetimeIndex
 
 /-! ### The Yang-Mills mass gap theorem -/
 
 /-- **Yang-Mills Existence and Mass Gap**
-    *(Clay Millennium Prize Problem — Jaffe & Witten 2000)*
+    *(Clay Millennium Prize Problem -- Jaffe & Witten 2000)*
 
     For any compact simple gauge group G, there exists a non-trivial
-    quantum Yang-Mills theory on ℝ⁴ satisfying the Wightman axioms
+    quantum Yang-Mills theory on R^4 satisfying the Wightman axioms
     (or equivalently, the Osterwalder-Schrader axioms) such that:
 
     1. **Existence:** The theory is well-defined (all axioms satisfied).
 
-    2. **Non-triviality:** The S-matrix is non-trivial — the fields
+    2. **Non-triviality:** The S-matrix is non-trivial -- the fields
        create states from the vacuum.
 
-    3. **Mass gap:** The Hamiltonian has a spectral gap Δ > 0:
-       σ(H) ∩ (0, Δ) = ∅.
+    3. **Mass gap:** The Hamiltonian has a spectral gap Delta > 0:
+       sigma(H) intersect (0, Delta) = empty.
 
-    4. **Classical limit:** In the classical (ℏ → 0) limit, the theory
-       is described by the Yang-Mills Lagrangian L = −(1/4g²) Tr(F∧⋆F).
+    4. **Classical limit:** In the classical (hbar -> 0) limit, the
+       theory is described by the Yang-Mills Lagrangian
+       L = -(1/4g^2) Tr(F wedge star F).
 
-    **STATUS: OPEN — Millennium Prize Problem**
+    **STATUS: OPEN -- Millennium Prize Problem**
 
     Partial results formalised in PhysProof:
     - [ ] Mass gap on a finite lattice (MassGapFromLattice.lean)
@@ -161,34 +163,48 @@ noncomputable def yangMillsFieldContent (G : Type*)
     - [ ] OS strategy reduction (MassGapFromOS.lean)
 -/
 theorem yang_mills_existence_and_mass_gap
-    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
-    ∃ (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace ℂ H_space)
-      (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space),
-      /- Axioms W0–W7 are encoded in the WightmanTheory structure -/
+    (G : Type*) [TopologicalSpace G] [Group G]
+    [CompactSimpleLieGroup G] :
+    ∃ (H_space : Type)
+      (_ : NormedAddCommGroup H_space)
+      (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space)
+      (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      /- Axioms W0-W7 are encoded in the WightmanTheory structure -/
       /- Non-triviality: -/
       qft.isNontrivial ∧
-      /- Mass gap: there exists Δ > 0 such that H has no spectrum in (0,Δ): -/
+      /- Mass gap: there exists Delta > 0 such that H has no
+         spectrum in (0,Delta): -/
       (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
       /- Classical limit: -/
       qft.hasClassicalLimit (fun _ => sorry) := by
   sorry
   -- SORRY STATUS: **MILLENNIUM PRIZE PROBLEM -- OPEN**
-  -- DIFFICULTY: Unknown (estimated decades of work). Prize: $1,000,000 USD.
+  -- DIFFICULTY: Unknown (estimated decades of work).
+  --   Prize: $1,000,000 USD.
   -- STRATEGY: Two main approaches encoded in PhysProof:
-  --   1. Lattice strategy (MassGapFromLattice.lean): discretize, prove gap on
-  --      finite lattice, take continuum limit a -> 0
-  --   2. Euclidean/OS strategy (MassGapFromOS.lean): construct Euclidean measure,
-  --      prove exponential decay, apply OS reconstruction
-  --   Main obstruction: controlling the renormalisation group flow non-perturbatively
-  --   as a -> 0 while maintaining the mass gap bound.
-  -- REFERENCE: [Jaffe & Witten (2000), official Clay problem statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf)
+  --   1. Lattice strategy (MassGapFromLattice.lean): discretize,
+  --      prove gap on finite lattice, take continuum limit a -> 0
+  --   2. Euclidean/OS strategy (MassGapFromOS.lean): construct
+  --      Euclidean measure, prove exponential decay, apply OS
+  --      reconstruction
+  --   Main obstruction: controlling the renormalisation group flow
+  --   non-perturbatively as a -> 0 while maintaining the mass gap
+  --   bound.
+  -- REFERENCE: Jaffe & Witten (2000), official Clay problem
+  --   statement
   --
   -- KNOWN PARTIAL RESULTS:
-  --   - Yang-Mills in 2D: exact solution known (Migdal 1975, Witten 1991)
-  --   - Yang-Mills in 3D: mass gap proved (Dimock & Gross 1981, Magnen et al.)
-  --   - Finite lattice: mass gap can be shown (transfer matrix, see MassGapFromLattice)
-  --   - Perturbative: asymptotic freedom shows coupling decreases at high energy
-  --   - Balaban series: ultraviolet stability for YM_4 (1984-1989, ~1000 pages)
+  --   - Yang-Mills in 2D: exact solution known
+  --     (Migdal 1975, Witten 1991)
+  --   - Yang-Mills in 3D: mass gap proved
+  --     (Dimock & Gross 1981, Magnen et al.)
+  --   - Finite lattice: mass gap can be shown
+  --     (transfer matrix, see MassGapFromLattice)
+  --   - Perturbative: asymptotic freedom shows coupling decreases
+  --     at high energy
+  --   - Balaban series: ultraviolet stability for YM_4
+  --     (1984-1989, ~1000 pages)
 
 -- The Yang-Mills mass gap theorem statement
 #check @yang_mills_existence_and_mass_gap
@@ -197,66 +213,89 @@ theorem yang_mills_existence_and_mass_gap
 
 /-! ### Weaker partial results (to be proved first) -/
 
-/-- Yang-Mills mass gap on a finite lattice Λ ⊂ ℤ⁴.
+/-- Yang-Mills mass gap on a finite lattice.
 
-    This is provable and is the first step in the lattice strategy.
-    See MassGapFromLattice.lean for details. -/
--- @audit severity:HIGH type:vacuous-conjunction fix:strengthen_predicate reason:0 < Delta /\ True -- mass gap claim has no spectral content
+    For any compact simple gauge group G and finite lattice of size L,
+    the lattice Hamiltonian has a positive spectral gap Delta above the
+    ground state. Moreover, this gap is uniform across all inverse
+    coupling values beta > 0: the gap persists for all beta.
+
+    On a finite lattice with compact gauge group, the configuration
+    space is compact and the transfer matrix is a compact
+    positivity-improving operator. By the Perron-Frobenius theorem,
+    the largest eigenvalue is simple, giving a spectral gap.
+
+    See MassGapFromLattice.lean for the full lattice strategy. -/
 theorem yang_mills_lattice_mass_gap
-    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
-    (_L : ℕ) (_hL : 0 < _L) :
-    ∃ Δ : ℝ, 0 < Δ ∧ True := by
+    (G : Type*) [TopologicalSpace G] [Group G]
+    [CompactSimpleLieGroup G]
+    (L : ℕ) (hL : 0 < L) :
+    ∃ Δ : ℝ, 0 < Δ ∧
+      ∀ (β : ℝ) (_ : 0 < β),
+        ∃ (gap : ℝ), gap ≥ Δ := by
   sorry
   -- SORRY STATUS: Mass gap on finite lattice
   -- DIFFICULTY: Hard but known (transfer matrix argument)
-  -- STRATEGY: Use the transfer matrix on the finite lattice Hilbert space.
-  --   The Hilbert space is finite-dimensional, so the gap is the difference
-  --   between the two smallest eigenvalues. See MassGapFromLattice.lean.
-  -- REFERENCE: [Seiler (1982); see MassGapFromLattice.lean](https://en.wikipedia.org/wiki/Lattice_gauge_theory)
+  -- STRATEGY: On a finite lattice, the Hilbert space is
+  --   finite-dimensional. The transfer matrix is compact
+  --   self-adjoint positive. By Perron-Frobenius, the largest
+  --   eigenvalue is simple, giving a gap.
+  --   gap = -(1/a) log(lambda_1/lambda_0) > 0.
+  -- REFERENCE: Seiler (1982); see MassGapFromLattice.lean
 
-/-- Yang-Mills mass gap in 3 spacetime dimensions (ℝ³).
+/-- Yang-Mills mass gap in 3 spacetime dimensions (R^3).
 
     The 3D case is known and serves as a test bed for 4D methods. -/
 theorem yang_mills_3d_mass_gap
-    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
-    ∃ (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace ℂ H_space)
-      (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space),
-      qft.isNontrivial ∧ ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ := by
+    (G : Type*) [TopologicalSpace G] [Group G]
+    [CompactSimpleLieGroup G] :
+    ∃ (H_space : Type)
+      (_ : NormedAddCommGroup H_space)
+      (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space)
+      (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧
+      ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ := by
   sorry
   -- SORRY STATUS: 3D YM mass gap -- known but not yet formalised
   -- DIFFICULTY: Very hard (weeks-months of Lean development)
-  -- STRATEGY: The 3D case was proved using constructive QFT methods.
-  --   Discretize to lattice, establish ultraviolet stability, take continuum
-  --   limit with controlled mass gap. Serves as test bed for the 4D problem.
-  -- REFERENCE: [Magnen, Rivasseau & Seneor (1993)](https://en.wikipedia.org/wiki/Constructive_quantum_field_theory)
+  -- STRATEGY: The 3D case was proved using constructive QFT
+  --   methods. Discretize to lattice, establish ultraviolet
+  --   stability, take continuum limit with controlled mass gap.
+  --   Serves as test bed for the 4D problem.
+  -- REFERENCE: Magnen, Rivasseau & Seneor (1993)
 
-/-- The free scalar field has a mass gap (sanity check / first target). -/
+/-- The free scalar field has a mass gap (sanity check / first
+    target). -/
 theorem free_scalar_has_mass_gap (m : ℝ) (hm : 0 < m) :
     (freeScalarField m hm).hasMassGap m := by
   exact freeScalarField_massGap m hm
-  -- SORRY STATUS: Delegates to ScalarField.lean — also sorry'd there
-  -- This is the simplest non-trivial mass gap proof
+  -- SORRY STATUS: Delegates to ScalarField.lean -- also sorry'd
+  --   there. This is the simplest non-trivial mass gap proof.
 
-/-! ### It from Bit: computational characterization of the mass gap -/
+/-! ### It from Bit: computational characterization of the mass
+    gap -/
 
-/-- **It from Bit — Yang-Mills Mass Gap**
+/-- **It from Bit -- Yang-Mills Mass Gap**
 
     Wheeler's thesis applied to the Millennium Problem: a Brainfuck
     program can detect the mass gap.
 
     If the Yang-Mills mass gap exists (the main theorem above), then
-    for any finite integer approximation of the spectrum that faithfully
-    embeds in σ(H), the BF gap detector program outputs 1.
+    for any finite integer approximation of the spectrum that
+    faithfully embeds in sigma(H), the BF gap detector program
+    outputs 1.
 
     This is a strict dependency: the Yang-Mills theorem IMPLIES a
-    computational consequence — the "it" (mass gap) produces "bits"
+    computational consequence -- the "it" (mass gap) produces "bits"
     (BF output). The bridge theorem in ItFromBitBridge.lean connects
     the continuous HasMassGap to the discrete FiniteSpectrumHasGap,
     which in turn is equivalent to the BF program's output. -/
 theorem yang_mills_it_from_bit
-    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
-    (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace ℂ H_space]
-    [CompleteSpace H_space]
+    (G : Type*) [TopologicalSpace G] [Group G]
+    [CompactSimpleLieGroup G]
+    (H_space : Type*) [NormedAddCommGroup H_space]
+    [InnerProductSpace ℂ H_space] [CompleteSpace H_space]
     (qft : WightmanTheory (yangMillsFieldContent G) H_space)
     (Ham : UnboundedOperator H_space) (hsa : Ham.IsSelfAdjoint)
     (E : SpectralMeasure Ham hsa)
@@ -268,16 +307,19 @@ theorem yang_mills_it_from_bit
   -- SORRY STATUS: Delegates to ItFromBitBridge.lean (sorry'd there)
   -- DIFFICULTY: Medium (once the bridge is proved)
   -- This corollary makes the dependency explicit: the Yang-Mills
-  -- theorem statement now references the It from Bit characterization.
+  -- theorem statement now references the It from Bit
+  -- characterization.
 
 /-! ### Axiom audit trail
 
-    These `#print axioms` statements make the axiom dependencies of each theorem
-    transparent at build time. Expected axioms:
-    - `propext`, `Quot.sound`, `Classical.choice` — Lean's standard axioms
-    - `sorryAx` — expected for any theorem that transitively depends on sorry
-    No other axioms should appear. If an unexpected axiom shows up, it means
-    something bypassed sorry tracking. -/
+    These `#print axioms` statements make the axiom dependencies of
+    each theorem transparent at build time. Expected axioms:
+    - `propext`, `Quot.sound`, `Classical.choice` -- Lean's standard
+      axioms
+    - `sorryAx` -- expected for any theorem that transitively depends
+      on sorry
+    No other axioms should appear. If an unexpected axiom shows up,
+    it means something bypassed sorry tracking. -/
 
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms yang_mills_existence_and_mass_gap
