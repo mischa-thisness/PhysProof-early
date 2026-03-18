@@ -11,7 +11,7 @@ This audit transforms PhysProof from a codebase where "proved" can mean anything
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
 - [x] **Phase 1: Full Codebase Audit** - Scan every file, build custom linters, classify all findings by severity, trace sorry chains
-- [ ] **Phase 2: Structural Fixes** - Fix sorry'd types, sorry'd instances, poisoned morphisms, and vacuous theorems
+- [x] **Phase 2: Structural Fixes** - Fix sorry'd types, sorry'd instances, poisoned morphisms, and vacuous theorems
 - [ ] **Phase 3: Physics Axiom Strengthening** - Replace placeholder axioms (W6, W3, hasClassicalLimit) with real physics content
 - [ ] **Phase 4: Regression Prevention** - Custom env_linters, assert_no_sorry guards, and CI gates to prevent new dishonesty
 
@@ -46,9 +46,9 @@ Plans:
 **Plans:** 3 plans
 
 Plans:
-- [ ] 02-01-PLAN.md -- Fix leaf + mid-level modules (CompactSimple, Curvature, GaugeTransformation, TransferMatrix, PoincareGroup, EpsteinGlaser, StonesTheorem)
-- [ ] 02-02-PLAN.md -- Fix sorry'd Props (SpectralGapUndecidability) + W6 covariance (WightmanAxioms) + downstream updates
-- [ ] 02-03-PLAN.md -- Fix target modules (MassGapFromLattice, SpectralGapHierarchy, YangMillsMassGap) + final audit
+- [x] 02-01-PLAN.md -- Fix leaf + mid-level modules (CompactSimple, Curvature, GaugeTransformation, TransferMatrix, PoincareGroup, EpsteinGlaser, StonesTheorem)
+- [x] 02-02-PLAN.md -- Fix sorry'd Props (SpectralGapUndecidability) + W6 covariance (WightmanAxioms) + downstream updates
+- [x] 02-03-PLAN.md -- Fix target modules (MassGapFromLattice, SpectralGapHierarchy, YangMillsMassGap) + final audit
 
 ### Phase 3: Physics Axiom Strengthening
 **Goal**: Placeholder physics axioms encode real physical content instead of `True`
@@ -87,6 +87,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Full Codebase Audit | 3/3 | Complete | 2026-03-18 |
-| 2. Structural Fixes | 0/3 | Not started | - |
+| 2. Structural Fixes | 3/3 | Complete | 2026-03-18 |
 | 3. Physics Axiom Strengthening | 0/2 | Not started | - |
 | 4. Regression Prevention | 0/2 | Not started | - |
