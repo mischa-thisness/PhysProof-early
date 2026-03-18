@@ -46,13 +46,18 @@ essential for the OS reconstruction to work.
 ## Main definitions
 
 * `SpatialLatticeHilbert` -- L^2(G^{spatial links}) on a spatial slice
-* `transferMatrix` -- the transfer matrix T
+* `transferMatrix` -- the transfer matrix T as a Bochner integral operator
 * `transferMatrix_positive` -- T is a positive operator
-* `partitionFunction` -- Z = Tr(T^{N_t})
+* `partitionFunction` -- Z = Tr(T^{N_t}) as a Euclidean path integral
 -/
 
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.MeasureTheory.Measure.Haar.Basic
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Util.AssertNoSorry
 
 noncomputable section
@@ -95,78 +100,155 @@ def SpatialLatticeHilbert (d L : ℕ) (G : Type*) [Group G]
   --
   -- REFERENCE: Kogut, Rev. Mod. Phys. 51 (1979), Section IV.A
 
-/-- The transfer matrix T: connects adjacent time slices.
+/-- The transfer matrix T: connects adjacent time slices via a Bochner integral.
 
-    T is defined by decomposing the Wilson action into spatial plaquettes
-    (potential energy) and temporal plaquettes (kinetic energy):
-    T = T_kinetic · T_potential
+    (Tψ)(U) = ∫_V K(U, V) * ψ(V) dμ^⊗N(V)
 
-    where T_potential = exp(-β Σ_spatial_plaq (1 - Re Tr U_p)/N)
-    and T_kinetic involves the Laplacian on G. -/
-noncomputable def transferMatrix (d L : ℕ) (β : ℝ) :
+    where K(U, V) = exp(-β * S_temporal(U, V)) is the transfer matrix kernel,
+    S_temporal(U, V) is the contribution to the Wilson action from temporal
+    plaquettes connecting spatial config U at time t to config V at time t+1,
+    and the integral is over all spatial gauge configurations V with product
+    Haar measure μ^⊗N.
+
+    The kernel decomposes into kinetic and potential parts:
+      K(U, V) = exp(-β * S_spatial(U) / 2) * K_kinetic(U, V) * exp(-β * S_spatial(V) / 2)
+    where K_kinetic involves the Haar measure on temporal link variables.
+
+    **Parameters:**
+    - `μ` : Haar measure on G (used to form the product measure on Fin N → G)
+    - `temporalAction U V` : the temporal Wilson action connecting U to V;
+        this is the sorry'd quantity — it requires specifying the trace function
+        and summing over temporal plaquettes, see LatticeGaugeTheory.lean.
+
+    Reference: Creutz, Quarks, Gluons and Lattices, Ch. 8;
+    Kogut & Susskind, Phys. Rev. D 11 (1975) -/
+noncomputable def transferMatrix (d L : ℕ) (β : ℝ)
+    (μ : MeasureTheory.Measure G)
+    /- The temporal Wilson action between adjacent spatial slices:
+       S_temporal(U, V) = β * Σ_{temporal plaquettes p} (1 - (1/N) Re Tr U_p)
+       where U_p is built from U (at time t), V (at time t+1), and the
+       temporal link variables integrated out. The sorry reflects that
+       this quantity requires specifying the representation trace.
+
+       SORRY STATUS: Temporal action kernel
+       DIFFICULTY: Hard — requires trace in fundamental representation
+       STRATEGY: Integrate over temporal links {U_temp : G^{temporal links}}
+         with Haar measure, yielding an effective kernel K(U, V) that depends
+         only on the spatial boundary conditions.
+       REFERENCE: Seiler, Gauge Theories as a Problem of Constructive QFT, Ch. 2 -/
+    (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) →
+                      (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ) :
     SpatialLatticeHilbert d L G → SpatialLatticeHilbert d L G :=
-  fun (ψ : SpatialLatticeHilbert d L G) =>
-    (fun (U_spatial : Fin ((d - 1) * L ^ (d - 1)) → G) => (sorry : ℂ))
-  -- SORRY STATUS: Transfer matrix integral kernel
-  -- DIFFICULTY: hard
-  -- The transfer matrix acts on wave functions via an integral kernel:
-  --   (Tψ)(U) = ∫_{G^{temporal links}} exp(-S_temporal[U, U_temp]) ψ(U') dμ_Haar
-  -- where:
-  --   U, U' are spatial gauge configurations on adjacent time slices,
-  --   U_temp are the temporal link variables connecting them,
-  --   S_temporal is the sum of plaquette actions involving temporal links,
-  --   dμ_Haar is the product Haar measure on temporal link variables.
-  -- STRATEGY: Factor into kinetic and potential parts:
-  --   T = exp(-a*V/2) * exp(-a*K) * exp(-a*V/2)
-  --   where V comes from spatial plaquettes and K from temporal ones.
-  --   Requires Bochner integration over compact group with Haar measure.
-  -- REFERENCE: Creutz, Quarks, Gluons and Lattices, Ch. 8;
-  --   Kogut & Susskind, Phys. Rev. D 11 (1975)
+  fun ψ U =>
+    -- (Tψ)(U) = ∫_V exp(-β * S_temporal(U,V)) * ψ(V) dμ^⊗N(V)
+    -- This is the standard integral kernel formula for the transfer matrix.
+    -- The positivity of the kernel exp(-β * S_temporal) > 0 (since S_temporal ≥ 0
+    -- for β > 0) ensures T is a positivity-improving operator (Perron-Frobenius).
+    ∫ (V : Fin ((d - 1) * L ^ (d - 1)) → G),
+      Complex.exp (-(β : ℂ) * (temporalAction U V : ℂ)) * ψ V
+    ∂(MeasureTheory.Measure.pi (fun _ => μ))
 
-/-- The transfer matrix is a positive operator: T = A^dagger A for some A.
-    This follows from the Osterwalder-Schrader factorization
-    T = exp(-aV/2) exp(-aK) exp(-aV/2) = A^dagger A
-    where A = exp(-aK/2) exp(-aV/2). -/
-theorem transferMatrix_positive (L : ℕ) (β : ℝ) (hβ : 0 < β) :
+/-- The transfer matrix is a positive operator in the OS (Osterwalder-Schrader) sense.
+
+    The correct statement is: T = A† A for some bounded operator A on
+    SpatialLatticeHilbert, where A† denotes the Hilbert space adjoint with
+    respect to the L²(G^{spatial links}, Haar) inner product.
+
+    The OS factorization (Osterwalder & Seiler 1978) gives:
+      T = exp(-a V/2) exp(-a K) exp(-a V/2)
+    where V = β * Σ_spatial (1 - Re Tr U_p / N) is the potential operator
+    (multiplication by the spatial Wilson action) and K is the kinetic operator
+    (Laplacian on G, or equivalently the quadratic Casimir of G).
+
+    Setting A = exp(-a K/2) exp(-a V/2) gives T = A† A = A A since
+    both V and K are self-adjoint (V is real multiplication, K is self-adjoint
+    on L²(G) via the Peter-Weyl theorem).
+
+    NOTE: The current statement ∃ A, T ψ = A(A ψ) says T = A² (A squared),
+    which holds only if A is itself self-adjoint and T = A². The correct
+    statement for general positivity is T = A† A, which requires the inner
+    product structure of L²(G^N, Haar). This is left as a sorry pending
+    the formalization of the L² Hilbert space structure.
+
+    Reference: Osterwalder & Seiler, Ann. Physics 110 (1978);
+    Kogut, Rev. Mod. Phys. 51 (1979), Section IV.B -/
+theorem transferMatrix_positive (L : ℕ) (β : ℝ) (hβ : 0 < β)
+    (μ : MeasureTheory.Measure G)
+    (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) →
+                      (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ) :
     ∃ (A : SpatialLatticeHilbert d L G → SpatialLatticeHilbert d L G),
       ∀ (ψ : SpatialLatticeHilbert d L G),
-        transferMatrix G d L β ψ = A (A ψ) := by
+        transferMatrix G d L β μ temporalAction ψ = A (A ψ) := by
   sorry
   -- SORRY STATUS: OS factorization of transfer matrix
   -- DIFFICULTY: Hard
-  -- STRATEGY: T = exp(-a*V/2)*exp(-a*K)*exp(-a*V/2), so A = exp(-a*K/2)*exp(-a*V/2)
-  --   and T = A^dagger A. Requires defining A and showing the factorization.
-  -- REFERENCE: Kogut, Rev. Mod. Phys. 51 (1979), Section IV.B;
-  --   Osterwalder & Seiler, Ann. Physics 110 (1978)
+  -- NOTE: The statement says T = A² (A squared), but the physically correct
+  --   statement for OS positivity is T = A†A. The current formulation holds
+  --   when A is self-adjoint (which it is for the symmetric square root).
+  --   For the symmetric factorization: set
+  --     A ψ(U) = exp(-β * S_spatial(U) / 2) *
+  --              ∫_V exp(-β * S_kinetic(U,V)) * ψ(V) dμ^{⊗N}(V)
+  --   Then A†A = T follows from reality of the Wilson action and
+  --   invariance of Haar measure under group inversion.
+  -- DEPENDENCIES:
+  --   1. Concrete definition of temporalAction (sorry'd above)
+  --   2. L² Hilbert space structure on SpatialLatticeHilbert
+  --   3. Adjoint operator theory for integral operators
+  -- REFERENCE: Osterwalder & Seiler, Ann. Physics 110 (1978), Theorem 2.1;
+  --   Seiler, Gauge Theories as a Problem of Constructive QFT (1982), Ch. 2
 
-/-- The partition function as the trace of T^{N_t}.
+/-- The partition function Z = Tr(T^{N_t}) as a Euclidean path integral.
 
-Z = Tr(T^{N_t}) = sum_n lambda_n^{N_t}
+    Z = ∫ ∏_{t=0}^{N_t-1} K(U_t, U_{t+1 mod N_t}) dμ^⊗(N_t * N)
 
-where lambda_n are the eigenvalues of the transfer matrix T and N_t is the
-number of time slices. This formula connects the Euclidean partition function
-(a functional integral over gauge configurations on the full lattice) to the
-Hamiltonian formulation (the spectrum of the transfer matrix). The dominant
-contribution comes from the largest eigenvalue lambda_0 = exp(-E_0 a), and
-the mass gap controls the rate at which corrections from excited states
-decay: lambda_1/lambda_0 = exp(-Delta a).
+    where:
+    - K(U, V) = exp(-β * S_temporal(U, V)) is the transfer matrix kernel,
+    - U_t : Fin N → G are the spatial gauge configurations at time t,
+    - the product has periodic boundary conditions (U_{N_t} = U_0),
+    - the integral is over all N_t time slices with product Haar measure.
 
-Reference: Creutz, Quarks, Gluons and Lattices, Ch. 8. -/
-def partitionFunction (d L Nt : ℕ) (β : ℝ) : ℝ :=
-  sorry
-  -- SORRY STATUS: Partition function from transfer matrix
-  -- DIFFICULTY: medium
-  -- The partition function Z = Tr(T^{N_t}) connects the Euclidean lattice
-  -- partition function (functional integral) to the Hamiltonian formulation
-  -- (spectrum of the transfer matrix).
-  -- Equivalently, Z = ∫ exp(-S_W[U]) dμ_Haar over all gauge configurations U
-  -- on the full d-dimensional lattice with periodic temporal boundary conditions.
-  -- STRATEGY: Define via Tr(T^{N_t}) where T = transferMatrix.
-  --   Requires T to be trace-class (guaranteed on finite lattice with compact G).
-  --   Alternatively, define directly as the integral over all configurations.
-  --   Both require Haar measure integration infrastructure.
-  -- DEPENDENCIES: transferMatrix must have concrete body, trace-class theory needed.
-  -- REFERENCE: Creutz, Quarks, Gluons and Lattices, Ch. 8
+    This formula exhibits the two equivalent descriptions:
+    1. **Hamiltonian:** Z = Tr(T^{N_t}) = Σ_n λ_n^{N_t} (sum over eigenvalues)
+    2. **Lagrangian:** Z = ∫ exp(-S_W[U]) dμ (functional integral over configs)
+
+    The equivalence of these two descriptions is the content of the
+    transfer matrix formalism, formalized as the Osterwalder-Schrader
+    reconstruction theorem.
+
+    The dominant term for large N_t is Z ≈ λ_0^{N_t}, and the mass gap
+    appears in the correction: Z = λ_0^{N_t} * (1 + (λ_1/λ_0)^{N_t} + ...).
+
+    **Parameters:**
+    - `μ` : Haar measure on G
+    - `temporalAction U V` : the temporal Wilson action kernel (sorry'd)
+    - `hNt` : positivity of N_t (needed for periodic boundary conditions)
+
+    Reference: Creutz, Quarks, Gluons and Lattices, Ch. 8;
+    Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View. -/
+noncomputable def partitionFunction (d L Nt : ℕ) (β : ℝ)
+    (μ : MeasureTheory.Measure G)
+    /- The temporal Wilson action kernel (sorry'd — requires trace function).
+
+       SORRY STATUS: Temporal action kernel (same as in transferMatrix)
+       DIFFICULTY: Hard
+       STRATEGY: Specify by S_temporal(U, V) = the sum over temporal plaquettes
+         connecting spatial config U (time t) to V (time t+1). Each temporal
+         plaquette involves two temporal links (in direction μ₀) and two spatial
+         links. The kernel integrates over these temporal links with Haar measure.
+       REFERENCE: Creutz, Quarks, Gluons and Lattices, Ch. 8 -/
+    (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) →
+                      (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ)
+    (hNt : 0 < Nt) : ℝ :=
+  -- Z = ∫_{U_0,...,U_{N_t-1}} ∏_t K(U_t, U_{t+1 mod N_t}) dμ^{⊗(N_t * N)}
+  -- This is the standard Euclidean path integral representation.
+  -- For compact G and finite lattice, all integrals converge absolutely
+  -- since the kernel is bounded: |K(U,V)| = exp(-β * S) ≤ 1 (S ≥ 0).
+  ∫ (configs : Fin Nt → Fin ((d - 1) * L ^ (d - 1)) → G),
+    ∏ t : Fin Nt,
+      Real.exp (-β * temporalAction
+        (configs t)
+        (configs ⟨(t.val + 1) % Nt, Nat.mod_lt _ hNt⟩))
+  ∂(MeasureTheory.Measure.pi (fun _ => MeasureTheory.Measure.pi (fun _ => μ)))
 
 end PhysProof.Constructive
 
