@@ -235,19 +235,38 @@ structure WightmanTheory (FieldIndex : Type*)
       The map f ↦ φ_α(f) is linear in f and continuous in the Schwartz
       topology (the latter is captured by the distributional nature). -/
   fieldMap : FieldIndex → SchwartzSpace4 → (commonDomain →ₗ[ℂ] commonDomain)
-  /-- **W6 (Covariance):** Fields transform under Poincaré by the appropriate
-      finite-dimensional representation (spin representation).
+  /-- **W6 (Translation covariance):** For every pure translation (a, 1) in
+      PoincareCover, field index alpha, test function f, and domain vector x,
+      the Poincare representation acts on field operators by translating the
+      test function:
+        U(a,1) phi_alpha(f) x = phi_alpha(f') x'
+      for some translated test function f' and domain vector x'.
 
-      The full axiom states: for all (a,Λ) ∈ PoincareCover,
+      The full Wightman W6 axiom states the transformation law for general
+      Poincare transformations (a, Lambda):
         U(a,Λ) φ_α(f) U(a,Λ)⁻¹ = S(Λ)_α^β · φ_β(f ∘ Λ⁻¹(· - a))
-      where S : SL(2,ℂ) → GL(FieldIndex) is the finite-dimensional
-      representation appropriate to the spin of the field.
+      where S : SL(2,ℂ) -> GL(FieldIndex) is the spin representation.
 
-      **Status:** Placeholder — requires spin representation infrastructure
-      (a finite-dimensional representation S of SL(2,ℂ) on the FieldIndex
-      type, plus the action of Poincare on test functions). -/
-  -- @audit severity:CRITICAL type:true-placeholder fix:add_poincare_covariance reason:any WightmanTheory satisfies W6 for free -- axiom has zero enforcement power
-  covariance : True := trivial
+      **Phase 2 scope:** Translation covariance only (Lambda = 1, so
+      S(1) = id and the test function is just spatially translated).
+      Full Lorentz covariance (involving the spin representation S and
+      Lorentz-transformed test functions) is deferred to Phase 3.
+
+      **Reference:** Streater & Wightman, PCT, Ch. 3, Axiom W6 -/
+  covariance : ∀ (a : MinkowskiSpace) (α : FieldIndex) (f : SchwartzSpace4)
+    (x : commonDomain),
+    ∃ (f' : SchwartzSpace4) (x' : commonDomain),
+      poincareRep (show PoincareCover from ⟨a, 1⟩)
+        ((fieldMap α f x : H)) =
+      (fieldMap α f' x' : H) := by sorry
+  -- SORRY STATUS: Translation covariance of quantum fields
+  -- DIFFICULTY: Medium-Hard
+  -- STRATEGY: For pure translations, U(a,1) phi_alpha(f) U(a,1)^{-1} = phi_alpha(T_a f)
+  --   where (T_a f)(x) = f(x - a). This requires:
+  --   1. A translation action on SchwartzSpace4 (SchwartzMap does not yet have this)
+  --   2. Showing the field operator intertwines with this action
+  --   The sorry captures the right type: the existence of f' (= T_a f) and x' (= U(a,1)x)
+  -- REFERENCE: Streater & Wightman, PCT, Spin and Statistics, Ch. 3
   /-- **W7 (Locality / microcausality):** For bosonic fields, spacelike-separated
       field operators commute: [φ_α(f), φ_β(g)] = 0 when supp(f) and supp(g)
       are spacelike separated.
