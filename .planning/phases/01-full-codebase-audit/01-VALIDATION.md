@@ -38,14 +38,14 @@ created: 2026-03-17
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 1-01-01 | 01 | 1 | AUDIT-01 | build+grep | `lake build && grep -r '@audit' PhysProof/` | ❌ W0 | ⬜ pending |
-| 1-01-02 | 01 | 1 | AUDIT-03 | build+grep | `lake build && grep -r '@audit.*type:sorry-type' PhysProof/` | ❌ W0 | ⬜ pending |
-| 1-02-01 | 02 | 2 | AUDIT-01 | build | `lake build PhysProof.Lint.VacuousProof` | ❌ W0 | ⬜ pending |
-| 1-02-02 | 02 | 2 | AUDIT-02 | build+grep | `grep '#print axioms' PhysProof/Targets/*.lean` | ❌ W0 | ⬜ pending |
-| 1-03-01 | 03 | 2 | AUDIT-04 | script | `bash scripts/audit-scan.sh --check` | ❌ W0 | ⬜ pending |
-| 1-03-02 | 03 | 2 | AUDIT-05 | script | `bash scripts/audit-scan.sh --contagion` | ❌ W0 | ⬜ pending |
+| 1-01-01 | 01 | 1 | AUDIT-01 | build+grep | `lake build && grep -r '@audit' PhysProof/` | W0 | pending |
+| 1-01-02 | 01 | 1 | AUDIT-03 | build+grep | `lake build && grep -r '@audit.*type:sorry-type' PhysProof/` | W0 | pending |
+| 1-02-01 | 02 | 2 | AUDIT-01 | build+grep | `lake build 2>&1 \| tail -5 && grep -c '#print axioms' PhysProof/Targets/YangMillsMassGap.lean PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean` | W0 | pending |
+| 1-02-02 | 02 | 2 | AUDIT-02 | build+grep | `grep '#print axioms' PhysProof/Targets/*.lean` | W0 | pending |
+| 1-03-01 | 03 | 3 | AUDIT-04 | script | `bash scripts/audit-scan.sh --check` | W0 | pending |
+| 1-03-02 | 03 | 3 | AUDIT-05 | script | `bash scripts/audit-scan.sh --stats` | W0 | pending |
 
-*Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
+*Status: pending / green / red / flaky*
 
 ---
 
