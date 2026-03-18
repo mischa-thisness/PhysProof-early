@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 04-regression-prevention
-current_plan: Not started
-status: planning
-last_updated: "2026-03-18T19:51:23.358Z"
+current_plan: 2 of 2
+status: in-progress
+last_updated: "2026-03-18T21:08:00.000Z"
 progress:
   total_phases: 4
   completed_phases: 3
-  total_plans: 9
-  completed_plans: 9
+  total_plans: 11
+  completed_plans: 10
 ---
 
 # Session State
@@ -23,8 +23,8 @@ See: .planning/PROJECT.md
 
 **Milestone:** v1.0 milestone
 **Current phase:** 04-regression-prevention
-**Current Plan:** Not started
-**Status:** Ready to plan
+**Current Plan:** 2 of 2
+**Status:** In progress (04-01 complete)
 
 ## Progress
 
@@ -32,7 +32,7 @@ See: .planning/PROJECT.md
 Phase 1: Full Codebase Audit          [========] 3/3 COMPLETE
 Phase 2: Structural Fixes             [========] 4/4 COMPLETE
 Phase 3: Physics Axiom Strengthening   [========] 2/2 COMPLETE
-Phase 4: Regression Prevention         [        ] 0/2
+Phase 4: Regression Prevention         [====    ] 1/2
 ```
 
 ## Decisions
@@ -49,6 +49,9 @@ Phase 4: Regression Prevention         [        ] 0/2
 - schwingerDysonCondition as sorry'd Prop (not True) referencing both qft and eulerLagrangeOp
 - lieDim as separate noncomputable def (not field on CompactSimpleLieGroup class)
 - yangMillsFieldContent uses Fin 4 x Fin (lieDim G) with noncomputable instances via unfold + inferInstance
+- Used #lint only vacuousDecl in PhysProof (package scope) for performance
+- 145 guards verified vs 192 done entries = 47 skipped (23 unresolvable + 24 transitive sorry)
+- Maintained manual TRANSITIVE_SORRY_SKIP set for declarations that are "done" but transitively depend on sorry
 
 ## Performance Metrics
 
@@ -58,6 +61,7 @@ Phase 4: Regression Prevention         [        ] 0/2
 | 02 | 04 | 4min | 2 | 5 |
 | 03 | 01 | 9min | 1 | 6 |
 | 03 | 02 | 4min | 2 | 3 |
+| 04 | 01 | 27min | 2 | 48 |
 
 ## Session Log
 
@@ -66,3 +70,4 @@ Phase 4: Regression Prevention         [        ] 0/2
 - 2026-03-18: Completed 02-04-PLAN.md (Gribov fix + audit-db refresh)
 - 2026-03-18: Completed 03-01-PLAN.md (W3/W6 axiom strengthening)
 - 2026-03-18: Completed 03-02-PLAN.md (hasClassicalLimit strengthening + yangMillsFieldContent fix)
+- 2026-03-18: Completed 04-01-PLAN.md (vacuous linter + 145 assert_no_sorry guards)

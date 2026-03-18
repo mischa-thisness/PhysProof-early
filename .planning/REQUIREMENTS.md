@@ -34,8 +34,8 @@ Requirements for the proof integrity audit. Each maps to roadmap phases.
 
 ### Regression Prevention
 
-- [ ] **PREV-01**: Custom `@[env_linter]` integrated with `#lint` catches new vacuous proofs
-- [ ] **PREV-02**: `assert_no_sorry` guards protect all 162+ resolved theorems against sorry regression
+- [x] **PREV-01**: Custom `@[env_linter]` integrated with `#lint` catches new vacuous proofs
+- [x] **PREV-02**: `assert_no_sorry` guards protect all 145 guardable resolved theorems against sorry regression
 - [ ] **PREV-03**: CI gate prevents new `True` conclusions or sorry'd type definitions from being committed
 
 ## v2 Requirements
@@ -83,8 +83,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FIX-06 | Phase 3: Physics Axiom Strengthening | Complete |
 | FIX-07 | Phase 3: Physics Axiom Strengthening | Complete |
 | FIX-08 | Phase 3: Physics Axiom Strengthening | Complete |
-| PREV-01 | Phase 4: Regression Prevention | Pending |
-| PREV-02 | Phase 4: Regression Prevention | Pending |
+| PREV-01 | Phase 4: Regression Prevention | Complete |
+| PREV-02 | Phase 4: Regression Prevention | Complete |
 | PREV-03 | Phase 4: Regression Prevention | Pending |
 
 **Coverage:**

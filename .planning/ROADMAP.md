@@ -77,7 +77,7 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 04-01-PLAN.md -- Create vacuous env_linter + generate 191 assert_no_sorry guards across 51 files + Makefile targets
+- [x] 04-01-PLAN.md -- Create vacuous env_linter + generate 145 assert_no_sorry guards across 43 files + Makefile targets
 - [ ] 04-02-PLAN.md -- Add vacuous diff check and auto-guard generation to make end pipeline
 
 ## Progress
@@ -90,4 +90,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Full Codebase Audit | 3/3 | Complete | 2026-03-18 |
 | 2. Structural Fixes | 4/4 | Complete | 2026-03-18 |
 | 3. Physics Axiom Strengthening | 2/2 | Complete | 2026-03-18 |
-| 4. Regression Prevention | 0/2 | In progress | - |
+| 4. Regression Prevention | 1/2 | In progress | - |
