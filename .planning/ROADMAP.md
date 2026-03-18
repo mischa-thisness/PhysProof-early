@@ -22,16 +22,16 @@ This audit transforms PhysProof from a codebase where "proved" can mean anything
 **Depends on**: Nothing (first phase)
 **Requirements**: AUDIT-01, AUDIT-02, AUDIT-03, AUDIT-04, AUDIT-05
 **Success Criteria** (what must be TRUE):
-  1. Running `#lint in PhysProof` with custom linters flags every vacuous theorem and sorry'd type definition in the codebase
-  2. A severity-classified issue list exists covering every file, with CRITICAL/HIGH/MEDIUM/LOW ratings and specific justifications for each finding
-  3. `#print axioms` output is documented for every milestone theorem (YangMillsMassGap, spectral_theorem, stones_theorem, freeScalarField, etc.) showing exactly which sorrys each depends on
-  4. A sorry contagion map shows, for each open sorry, how many downstream theorems it blocks -- enabling priority-ordered fixing in Phase 2
-**Plans**: TBD
+  1. Running `make audit` produces a .audit-db with severity-classified findings covering every file, with CRITICAL/HIGH/MEDIUM/WEAK/LOW ratings and specific justifications
+  2. `#print axioms` output is documented inline for every milestone theorem (yang_mills_existence_and_mass_gap, spectral_theorem, stones_theorem, freeScalarField_isWightman, etc.)
+  3. A sorry contagion map shows, for each CRITICAL/HIGH finding, how many downstream declarations it affects -- enabling priority-ordered fixing in Phase 2
+  4. The dashboard renders severity badges on graph nodes and integrity gauges in detail panels
+**Plans:** 3 plans
 
 Plans:
-- [ ] 01-01: Deploy existing tools and run baseline scan
-- [ ] 01-02: Build custom linters (VacuousProof, SorryDef, AxiomSweep)
-- [ ] 01-03: Sorry chain analysis and prioritized issue catalog
+- [ ] 01-01-PLAN.md -- Build audit tooling (audit-scan.sh, make audit target)
+- [ ] 01-02-PLAN.md -- Audit 20 critical/milestone files with @audit tags and #print axioms traces
+- [ ] 01-03-PLAN.md -- Audit remaining 41 files, compute contagion, extend dashboard visualization
 
 ### Phase 2: Structural Fixes
 **Goal**: All structurally dishonest proofs are either fixed or honestly restructured
@@ -85,7 +85,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Full Codebase Audit | 0/3 | Not started | - |
+| 1. Full Codebase Audit | 0/3 | Planned | - |
 | 2. Structural Fixes | 0/2 | Not started | - |
 | 3. Physics Axiom Strengthening | 0/2 | Not started | - |
 | 4. Regression Prevention | 0/2 | Not started | - |
