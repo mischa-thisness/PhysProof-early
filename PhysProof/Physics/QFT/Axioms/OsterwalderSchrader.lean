@@ -77,7 +77,8 @@ theory.
 
 ## Sorry status
 
-All proofs and most definitions are `sorry`-filled stubs.
+`isReflectionPositive` (standalone definition) has a placeholder support condition.
+The `OSTheory` fields all carry real mathematical content (no `True` placeholders).
 -/
 
 import Mathlib
@@ -152,6 +153,152 @@ noncomputable def SchwingerFunction (n : ℕ) : Type :=
   -- SORRY STATUS: Proper type should be S'(ℝ^{4n}) = (SchwartzMap ℝ ℝ^{4n})' (dual)
   -- Mathlib has SchwartzMap but the dual (tempered distributions) needs more work
 
+/-! ### Euclidean group action on test functions -/
+
+/-- The action of the Euclidean group E(4) = O(4) ⋊ ℝ⁴ on a single spacetime
+point x ∈ ℝ⁴: the pair (R, a) sends x to R x + a.
+
+Here R is an orthogonal matrix (R ∈ O(4), i.e., R^T R = I) and a is a
+translation vector. This is the isometry group of Euclidean space.
+
+Reference: Glimm & Jaffe, Quantum Physics, Ch. 6. -/
+noncomputable def euclideanTransformPoint
+    (R : Matrix (Fin 4) (Fin 4) ℝ) (a : EuclideanSpace4)
+    (x : EuclideanSpace4) : EuclideanSpace4 :=
+  let e := WithLp.equiv 2 (∀ _ : Fin 4, ℝ)
+  e.symm (fun i => (∑ j, R i j * e x j) + e a i)
+
+/-- The induced action of E(4) on test functions in ℝ^{4n}: each block of 4
+coordinates is transformed independently by the same (R, a).
+
+Given f : ℝ^{4n} → ℝ, the transformed test function is
+(T_{R,a} f)(x₁, ..., xₙ) = f(R⁻¹(x₁ - a), ..., R⁻¹(xₙ - a))
+which equals the pullback by the inverse transformation. Since R ∈ O(4),
+R⁻¹ = Rᵀ so the inverse transformation is x ↦ Rᵀ(x - a).
+
+For the distributional axiom S_n(T_{R,a} f) = S_n(f), this expresses
+that the Schwinger functions are invariant under the Euclidean group.
+
+Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Def. 2.2. -/
+noncomputable def euclideanTransformTestFn (n : ℕ)
+    (R : Matrix (Fin 4) (Fin 4) ℝ) (a : EuclideanSpace4)
+    (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
+    EuclideanSpace ℝ (Fin (4 * n)) → ℝ :=
+  fun x =>
+    let e := WithLp.equiv 2 (∀ _ : Fin (4 * n), ℝ)
+    let ex := e x
+    -- Apply R^T(x_block - a) to each 4-block independently
+    let invTransformed : Fin (4 * n) → ℝ := fun i =>
+      let blockIdx := (i : ℕ) / 4    -- which spacetime point (0..n-1)
+      let compIdx := (i : ℕ) % 4     -- which component within a point (0..3)
+      let ea := WithLp.equiv 2 (∀ _ : Fin 4, ℝ) a
+      -- R^T (x_block - a) at component compIdx
+      ∑ j : Fin 4, R j ⟨compIdx, by omega⟩ *
+        (ex ⟨blockIdx * 4 + j, by omega⟩ - ea j)
+    f (e.symm invTransformed)
+
+/-- The action of time reflection θ on all n spacetime points simultaneously.
+
+Given a test function f : ℝ^{4n} → ℝ, the reflected test function is
+  (θ f)(x₁, ..., xₙ) = f(θx₁, ..., θxₙ)
+where θ negates the time (index 0) component of each spacetime point.
+
+This is needed for the reflection positivity axiom (OS2).
+
+Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Def. 2.3. -/
+noncomputable def reflectTestFn (n : ℕ)
+    (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
+    EuclideanSpace ℝ (Fin (4 * n)) → ℝ :=
+  fun x =>
+    let e := WithLp.equiv 2 (∀ _ : Fin (4 * n), ℝ)
+    let ex := e x
+    -- Negate the time component (index 0 mod 4) of each 4-block
+    let reflected : Fin (4 * n) → ℝ := fun i =>
+      if (i : ℕ) % 4 = 0 then -(ex i) else ex i
+    f (e.symm reflected)
+
+/-- A test function is supported in the positive-time region if it vanishes
+whenever any of its spacetime point arguments has non-positive time coordinate.
+
+For f : ℝ^{4n} → ℝ, we require: f(x₁, ..., xₙ) = 0 unless all xₖ have
+positive time component (xₖ)₀ > 0. This is the support condition needed
+for reflection positivity (OS2).
+
+Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973). -/
+def supportedInPositiveTime (n : ℕ)
+    (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) : Prop :=
+  ∀ (x : EuclideanSpace ℝ (Fin (4 * n))),
+    (∃ (k : Fin n), (WithLp.equiv 2 (∀ _ : Fin (4 * n), ℝ) x)
+      ⟨4 * (k : ℕ), by omega⟩ ≤ 0) →
+    f x = 0
+
+/-- The action of a permutation σ ∈ S_n on the arguments of a test function
+in ℝ^{4n}. The permutation rearranges the n blocks of 4 coordinates:
+
+  (σ · f)(x₁, ..., xₙ) = f(x_{σ⁻¹(1)}, ..., x_{σ⁻¹(n)})
+
+This is needed for the permutation symmetry axiom (OS3), which states that
+for bosonic fields, S_n(σ · f) = S_n(f).
+
+Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Axiom OS3. -/
+noncomputable def permuteTestFn (n : ℕ) (σ : Equiv.Perm (Fin n))
+    (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
+    EuclideanSpace ℝ (Fin (4 * n)) → ℝ :=
+  fun x =>
+    let e := WithLp.equiv 2 (∀ _ : Fin (4 * n), ℝ)
+    let ex := e x
+    -- Rearrange blocks: the k-th block of the output comes from the σ⁻¹(k)-th block of x
+    let permuted : Fin (4 * n) → ℝ := fun i =>
+      let blockIdx := (i : ℕ) / 4
+      let compIdx := (i : ℕ) % 4
+      let srcBlock := (σ.symm ⟨blockIdx, by omega⟩ : Fin n)
+      ex ⟨4 * (srcBlock : ℕ) + compIdx, by omega⟩
+    f (e.symm permuted)
+
+/-- Combine n spacetime points x₁, ..., xₙ ∈ ℝ⁴ into a single point in ℝ^{4n}.
+
+Generalizes `combinePoints` (which handles the case n = 2) to arbitrary n.
+The k-th block of 4 coordinates in the output carries the k-th spacetime point.
+
+This is used to express the cluster decomposition axiom (OS4) and the
+connection between pointwise and distributional formulations of the
+Schwinger functions. -/
+noncomputable def combineNPoints (n : ℕ) (points : Fin n → EuclideanSpace4) :
+    EuclideanSpace ℝ (Fin (4 * n)) :=
+  (WithLp.equiv 2 (Fin (4 * n) → ℝ)).symm fun i =>
+    let blockIdx := (i : ℕ) / 4
+    let compIdx := (i : ℕ) % 4
+    WithLp.equiv 2 (Fin 4 → ℝ) (points ⟨blockIdx, by omega⟩) ⟨compIdx, by omega⟩
+
+/-- Translate the last (n - k) spacetime points by a spatial vector a ∈ ℝ³.
+
+Given a test function f : ℝ^{4n} → ℝ, this produces a new test function where
+the last (n - k) spacetime point arguments are shifted by (0, a₁, a₂, a₃).
+Only the spatial components (indices 1,2,3 within each 4-block) are shifted;
+the time component (index 0) is left unchanged.
+
+This is used in the cluster decomposition axiom (OS4): as |a| → ∞,
+the Schwinger function with the shifted arguments factorizes into a product
+of lower-point Schwinger functions.
+
+Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Axiom OS4. -/
+noncomputable def translateLastBlock (n k : ℕ) (_hk : k ≤ n)
+    (a : Fin 3 → ℝ)
+    (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
+    EuclideanSpace ℝ (Fin (4 * n)) → ℝ :=
+  fun x =>
+    let e := WithLp.equiv 2 (∀ _ : Fin (4 * n), ℝ)
+    let ex := e x
+    -- Shift the spatial components of blocks k, k+1, ..., n-1 by -a
+    let shifted : Fin (4 * n) → ℝ := fun i =>
+      let blockIdx := (i : ℕ) / 4
+      let compIdx := (i : ℕ) % 4
+      if blockIdx ≥ k ∧ compIdx ≥ 1 then
+        ex i - a ⟨compIdx - 1, by omega⟩
+      else
+        ex i
+    f (e.symm shifted)
+
 /-! ### Osterwalder-Schrader theory structure -/
 
 /-- A quantum field theory satisfying the Osterwalder-Schrader axioms.
@@ -180,34 +327,128 @@ structure OSTheory where
   /-- S_0 = 1 (normalisation). -/
   schwinger_zero : schwingerFn 0 (fun _ => 1) = 1
 
-  /-- OS1: The Schwinger functions are O(4) ⋊ ℝ⁴ covariant. -/
+  /-- OS1: Euclidean covariance — the Schwinger functions are invariant under
+      the Euclidean group E(4) = O(4) ⋊ ℝ⁴.
+
+      For any orthogonal matrix R (Rᵀ R = I) and translation vector a ∈ ℝ⁴,
+      applying the Euclidean transformation to the test function does not
+      change the value of the Schwinger distribution:
+        S_n(T_{R,a} f) = S_n(f)
+      where T_{R,a} f is the pullback of f by the inverse transformation
+      (x₁,...,xₙ) ↦ (R⁻¹(x₁-a),...,R⁻¹(xₙ-a)).
+
+      This expresses that the vacuum state is invariant under rotations and
+      translations in Euclidean space, which is the Euclidean analogue of
+      Poincaré invariance (Wightman axiom W1/W2).
+
+      Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Axiom E1. -/
   euclidean_covariance :
-    ∀ (n : ℕ) (_R : Matrix (Fin 4) (Fin 4) ℝ) (_a : EuclideanSpace4),
-      True  -- placeholder; real statement requires group action on distributions
-    -- SORRY STATUS: Covariance under Euclidean group
+    ∀ (n : ℕ) (R : Matrix (Fin 4) (Fin 4) ℝ),
+      R * R.transpose = 1 →
+      ∀ (a : EuclideanSpace4) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        schwingerFn n (euclideanTransformTestFn n R a f) = schwingerFn n f
 
-  /-- OS2: Reflection positivity — for any finite collection of test functions
-      f_j supported in the positive-time half-space, the "inner product" defined
-      by the Schwinger functions is non-negative. -/
+  /-- OS2: Reflection positivity — the core OS axiom.
+
+      For any finite collection of test functions f₀, ..., f_{N-1}, where
+      fⱼ : ℝ^{4·nⱼ} → ℝ is a test function of nⱼ spacetime points supported
+      in the positive-time region {τ > 0}, and real coefficients c₀,...,c_{N-1},
+      the quadratic form defined by the Schwinger functions via time reflection
+      is positive semi-definite.
+
+      In the simplest (one-particle) formulation, for test functions
+      f, g : ℝ⁴ → ℝ supported in {τ > 0}, we require
+        ∑ᵢⱼ cᵢ cⱼ S₂(θfᵢ ⊗ fⱼ) ≥ 0
+      where θ is the time reflection and S₂(θfᵢ ⊗ fⱼ) is the two-point
+      Schwinger function evaluated on the tensor product of the reflected
+      and unreflected test functions.
+
+      This positivity is what makes the OS reconstruction theorem possible:
+      it provides the positive-definite inner product needed to construct
+      the physical Hilbert space. Without reflection positivity, the
+      "inner product" could be indefinite and no Hilbert space would result.
+
+      We state the axiom for the two-point function S₂, which is sufficient
+      for reconstruction of the one-particle sector. The full axiom involves
+      all n-point functions and is needed for the interacting theory.
+
+      Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Axiom E2;
+      Glimm & Jaffe, Quantum Physics, Ch. 6. -/
   reflection_positivity :
-    ∀ (N : ℕ) (_f : Fin N → (EuclideanSpace4 → ℝ))
-      (_c : Fin N → ℝ),
-      True  -- placeholder for the full positivity condition
-    -- SORRY STATUS: Reflection positivity — the core OS axiom
-    -- DIFFICULTY: Hard to state precisely without the full distribution machinery
+    ∀ (N : ℕ) (f : Fin N → (EuclideanSpace4 → ℝ))
+      (c : Fin N → ℝ),
+      (∀ j, supportedInPositiveTime 1
+        (fun x => f j ((WithLp.equiv 2 (Fin 4 → ℝ)).symm
+          (fun k => WithLp.equiv 2 (Fin (4 * 1) → ℝ) x ⟨k, by omega⟩)))) →
+      0 ≤ ∑ i : Fin N, ∑ j : Fin N,
+        c i * c j *
+        schwingerFn 2 (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          -- First 4 coordinates → time-reflected f_i argument
+          -- Last 4 coordinates → f_j argument
+          let x : EuclideanSpace4 :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y : EuclideanSpace4 :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          f i (timeReflection x) * f j y)
 
-  /-- OS3: The Schwinger functions are symmetric under permutation of arguments
-      (for bosons). -/
+  /-- OS3: Permutation symmetry (bosonic) — the Schwinger functions are
+      completely symmetric under permutation of their spacetime arguments.
+
+      For any permutation σ ∈ S_n, the distributional Schwinger function
+      satisfies S_n(σ · f) = S_n(f), where σ · f permutes the n blocks
+      of 4 coordinates in the test function.
+
+      Physically, this expresses that the Euclidean fields are bosonic
+      (they commute). For fermionic fields, one would instead require
+      S_n(σ · f) = sign(σ) · S_n(f), picking up a sign for each
+      transposition. The current formulation covers the bosonic case
+      relevant for scalar fields and gauge bosons.
+
+      Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Axiom E3. -/
   permutation_symmetry :
-    ∀ (n : ℕ) (_σ : Equiv.Perm (Fin n)),
-      True  -- placeholder; needs permutation action on ℝ^{4n}
-    -- SORRY STATUS: Bosonic symmetry
+    ∀ (n : ℕ) (σ : Equiv.Perm (Fin n))
+      (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+      schwingerFn n (permuteTestFn n σ f) = schwingerFn n f
 
-  /-- OS4: The connected Schwinger functions decay as arguments are separated. -/
+  /-- OS4: Cluster decomposition — the Schwinger functions factorize when
+      a subset of arguments is translated to spatial infinity.
+
+      For test functions f : ℝ^{4k} → ℝ and g : ℝ^{4(n-k)} → ℝ, the
+      n-point function evaluated on the tensor product (f ⊗ τ_a g), where
+      τ_a translates the last (n-k) arguments by a spatial vector a,
+      converges to the product S_k(f) · S_{n-k}(g) as |a| → ∞.
+
+      In distributional language: for any test function h : ℝ^{4n} → ℝ
+      that factorizes as a product of functions of the first k and last
+      (n-k) arguments, translating the last group by a spatial vector a
+      gives S_n(T_a h) → S_k(f) · S_{n-k}(g) as ‖a‖ → ∞.
+
+      We express this as: for any ε > 0, there exists R > 0 such that
+      for spatial translations a with ‖a‖ > R, the difference
+      |S_n(translated h) - S_k(f) · S_{n-k}(g)| < ε.
+
+      Cluster decomposition is physically equivalent to the uniqueness
+      of the vacuum: the vacuum cannot be decomposed as a superposition
+      of distinct clustering vacua.
+
+      Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Axiom E4;
+      Glimm & Jaffe, Quantum Physics, Ch. 6. -/
   cluster_decomposition :
-    ∀ (n k : ℕ) (_hk : k < n),
-      True  -- placeholder for the cluster property
-    -- SORRY STATUS: Cluster decomposition
+    ∀ (n k : ℕ) (hk : k < n)
+      (f : EuclideanSpace ℝ (Fin (4 * k)) → ℝ)
+      (g : EuclideanSpace ℝ (Fin (4 * (n - k))) → ℝ)
+      (h : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+      -- h is a tensor product of f and g (factorizes as f on first k, g on last n-k)
+      (∀ x, h x = f ((WithLp.equiv 2 (Fin (4 * k) → ℝ)).symm
+          (fun i => WithLp.equiv 2 (Fin (4 * n) → ℝ) x ⟨i, by omega⟩)) *
+        g ((WithLp.equiv 2 (Fin (4 * (n - k)) → ℝ)).symm
+          (fun i => WithLp.equiv 2 (Fin (4 * n) → ℝ) x ⟨4 * k + i, by omega⟩))) →
+      ∀ (ε : ℝ), 0 < ε →
+        ∃ (R : ℝ), 0 < R ∧
+          ∀ (a : Fin 3 → ℝ), ∑ i, a i ^ 2 > R ^ 2 →
+            |schwingerFn n (translateLastBlock n k (le_of_lt hk) a h)
+              - schwingerFn k f * schwingerFn (n - k) g| < ε
 
 /-! ### Reflection positivity (standalone definition) -/
 
@@ -216,13 +457,23 @@ structure OSTheory where
     A measure μ on the space of Euclidean field configurations is
     reflection-positive if the "Euclidean inner product"
     ⟨F, G⟩_RP = ∫ (θ*F) G dμ is a positive semi-definite sesquilinear form
-    on observables supported in τ > 0. -/
+    on observables supported in τ > 0.
+
+    A functional F is "supported in τ > 0" if it only depends on the field
+    configuration φ in the positive-time half-space. The measurability
+    condition ensures the integral is well-defined.
+
+    Reference: Glimm & Jaffe, Quantum Physics, Ch. 6, Def. 6.1.1. -/
 noncomputable def isReflectionPositive
     (μ : MeasureTheory.Measure (EuclideanSpace4 → ℝ)) : Prop :=
   ∀ (F : (EuclideanSpace4 → ℝ) → ℂ),
-    (∀ (_φ : EuclideanSpace4 → ℝ), True) →  -- F measurable, supported in τ > 0
+    -- F is measurable
+    Measurable F →
+    -- F is supported in τ > 0: F(φ) depends only on φ restricted to {τ > 0},
+    -- expressed as: if φ₁ and φ₂ agree on {τ > 0}, then F(φ₁) = F(φ₂)
+    (∀ (φ₁ φ₂ : EuclideanSpace4 → ℝ),
+      (∀ x ∈ positiveHalfSpace, φ₁ x = φ₂ x) → F φ₁ = F φ₂) →
     0 ≤ (∫ φ, starRingEnd ℂ (F (φ ∘ timeReflection)) * F φ ∂μ).re
-  -- SORRY STATUS: Placeholder — needs measure theory on infinite-dimensional spaces
 
 /-! ### Euclidean spacetime point combination -/
 

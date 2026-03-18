@@ -7,7 +7,7 @@ blocks: pvm_bridge
 blockedBy: spectrum
 desc: Projection-valued measures for self-adjoint operators; the mathematical foundation for quantum measurement
 relevance: The spectral measure E of the Hamiltonian H defines quantum measurement: E(S) projects onto states with energy in S. The mass gap condition E((0,Δ)) = 0 is stated directly in terms of spectral measures. Without PVMs, the mass gap has no precise definition.
-diffRationale: Mathlib has no projection-valued measure infrastructure. Requires: σ-additive multiplicative orthogonal-projection-valued set functions, integration with respect to PVMs, and the link to unbounded operators via ⟨Tx,y⟩ = ∫λ d⟨E(λ)x,y⟩. Roughly 500-1000 lines of new infrastructure. 2 open sorrys remain (integralBounded, integralUnbounded).
+diffRationale: Mathlib has no projection-valued measure infrastructure. Requires: σ-additive multiplicative orthogonal-projection-valued set functions, integration with respect to PVMs, and the link to unbounded operators via ⟨Tx,y⟩ = ∫λ d⟨E(λ)x,y⟩. Roughly 500-1000 lines of new infrastructure. integralBounded and integralUnbounded are now structurally defined (via Riesz representation and domain/map decomposition), with 4 leaf sorrys remaining (sesquilinearFormOfBounded, integralDomain, integralDomain_dense, integralLinearMap).
 ref: Reed & Simon Vol. I, Ch. VII
 url: https://en.wikipedia.org/wiki/Projection-valued_measure
 links:
@@ -208,30 +208,130 @@ Thm VII.2. -/
 def scalarMeasure (E : ProjectionValuedMeasure H) (x y : H) : Set ℝ → ℂ :=
   fun S => @inner ℂ H _ x ((E.proj S).toClm y)
 
+/-- The sesquilinear form associated to a PVM E and bounded function f:
+    B_f(x, y) = ∫ f(λ) d⟨x, E(λ)y⟩.
+
+    This is the conjugate-linear-in-first-argument, linear-in-second-argument
+    form obtained by integrating f against the complex spectral measures.
+    For bounded f, this form is bounded: |B_f(x,y)| ≤ C ‖x‖ ‖y‖ where
+    C = sup|f|, since ⟨x, E(·)y⟩ is a complex measure of total variation ≤ ‖x‖‖y‖.
+
+    We sorry this construction because it requires integration against the
+    scalar spectral measures μ_{x,y}, which in turn requires showing that
+    the set function S ↦ ⟨x, E(S)y⟩ extends to a genuine σ-additive complex
+    measure (a consequence of the PVM σ-additivity axiom).
+
+    Reference: Reed & Simon Vol. I, Thm VII.2. -/
+private noncomputable def sesquilinearFormOfBounded (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
+    H →L⋆[ℂ] H →L[ℂ] ℂ :=
+  sorry
+  -- SORRY STATUS: Sesquilinear form from PVM integration
+  -- DIFFICULTY: Hard
+  -- STRATEGY: For fixed x, y, the map S ↦ ⟨x, E(S)y⟩ is σ-additive (from PVM axiom),
+  --   hence a complex measure. Integrate f against this measure to get B_f(x, y).
+  --   Show B_f is bounded-bilinear using |B_f(x,y)| ≤ ‖f‖_∞ · ‖x‖ · ‖y‖.
+  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
+
 /-- Integration of a bounded measurable function with respect to a PVM,
     yielding a bounded linear operator: ∫ f dE.
 
-    For x, y ∈ H: ⟨x, (∫ f dE) y⟩ = ∫ f(λ) d⟨x, E(λ)y⟩. -/
+    For x, y ∈ H: ⟨x, (∫ f dE) y⟩ = ∫ f(λ) d⟨x, E(λ)y⟩.
+
+    Construction: By the Riesz representation theorem, the bounded sesquilinear
+    form B_f(x, y) = ∫ f(λ) d⟨x, E(λ)y⟩ determines a unique bounded operator
+    T_f such that ⟨x, T_f y⟩ = B_f(x, y) for all x, y ∈ H. We use Mathlib's
+    `continuousLinearMapOfBilin` (which implements the Riesz isomorphism) to
+    extract this operator from the sesquilinear form. -/
 noncomputable def integralBounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     H →L[ℂ] H :=
+  InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd)
+
+/-- The domain of the PVM integral ∫ f dE for a (possibly unbounded) function f.
+
+    D(∫ f dE) = {x ∈ H | ∫ |f(λ)|² d⟨x, E(λ)x⟩ < ∞}
+
+    This is the natural maximal domain: the operator ∫ f dE maps x to the
+    vector y satisfying ⟨z, y⟩ = ∫ f(λ) d⟨z, E(λ)x⟩, and this integral
+    converges for all z precisely when x is in this domain (by Cauchy-Schwarz
+    for spectral integrals).
+
+    Reference: Reed & Simon Vol. I, Sec. VIII.3. -/
+private noncomputable def integralDomain (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) : Submodule ℂ H :=
   sorry
-  -- SORRY STATUS: PVM integration for bounded functions
+  -- SORRY STATUS: Domain submodule for PVM integral
+  -- DIFFICULTY: Medium
+  -- STRATEGY: The carrier is {x ∈ H | ∫ |f(λ)|² d⟨x, E(λ)x⟩ < ∞}.
+  --   This is a submodule because:
+  --   - 0 ∈ D: ∫ |f|² dμ_{0,0} = 0 < ∞
+  --   - Closed under addition: μ_{x+y,x+y} = μ_{x,x} + μ_{x,y} + μ_{y,x} + μ_{y,y},
+  --     and by Cauchy-Schwarz, the cross terms are controlled.
+  --   - Closed under scalar multiplication: μ_{cx,cx} = |c|² μ_{x,x}
+  --   Requires: promoting the scalar measure to a genuine σ-additive measure
+  --   and defining the integral ∫ |f|² dμ_{x,x}.
+  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.5
+
+/-- The domain of the PVM integral is dense in H.
+
+    For any x ∈ H, the truncated vectors E([-n, n])x converge to x
+    (since E(ℝ) = I by the normalization axiom) and lie in the domain
+    of ∫ f dE (since f is bounded on [-n, n]). Therefore D(∫ f dE) is dense.
+
+    Reference: Reed & Simon Vol. I, Thm VIII.5. -/
+private theorem integralDomain_dense (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) : Dense ((integralDomain E f : Submodule ℂ H) : Set H) := by
+  sorry
+  -- SORRY STATUS: Density of PVM integral domain
+  -- DIFFICULTY: Medium
+  -- STRATEGY: For any x ∈ H, the truncations x_n = E([-n,n])x satisfy:
+  --   1. x_n ∈ D(∫ f dE) since f is bounded on [-n,n] and
+  --      ∫ |f|² dμ_{x_n,x_n} = ∫_{[-n,n]} |f|² dμ_{x,x} ≤ sup_{[-n,n]}|f|² · ‖x‖²
+  --   2. x_n → x since E([-n,n])x → E(ℝ)x = x by σ-additivity of E
+  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.5
+
+/-- The linear map defining ∫ f dE on its domain.
+
+    For x ∈ D(∫ f dE), (∫ f dE)x is the unique vector y ∈ H such that
+    ⟨z, y⟩ = ∫ f(λ) d⟨z, E(λ)x⟩ for all z ∈ H. Existence and uniqueness
+    follow from the Riesz representation theorem: for x in the domain,
+    z ↦ ∫ f(λ) d⟨z, E(λ)x⟩ is a bounded antilinear functional on H.
+
+    Reference: Reed & Simon Vol. I, Thm VIII.5. -/
+private noncomputable def integralLinearMap (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) : (integralDomain E f) →ₗ[ℂ] H :=
+  sorry
+  -- SORRY STATUS: Linear map for PVM integral
   -- DIFFICULTY: Hard
-  -- STRATEGY: Define via Bochner integral of f w.r.t. scalar measures μ_{x,y}
-  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
+  -- STRATEGY: For each x in the domain, the functional z ↦ ∫ f dμ_{z,x} is
+  --   bounded (by Cauchy-Schwarz: |∫ f dμ_{z,x}|² ≤ ‖z‖² · ∫ |f|² dμ_{x,x}).
+  --   By Riesz, there exists a unique y with ⟨z, y⟩ = ∫ f dμ_{z,x}.
+  --   Define (∫ f dE)x := y. Linearity follows from linearity of x ↦ μ_{z,x}.
+  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.5
 
 /-- Integration of an unbounded measurable function with respect to a PVM,
     yielding an unbounded operator: ∫ f dE.
 
-    Domain: D(∫ f dE) = {x ∈ H | ∫ |f(λ)|² d⟨x, E(λ)x⟩ < ∞}. -/
+    Domain: D(∫ f dE) = {x ∈ H | ∫ |f(λ)|² d⟨x, E(λ)x⟩ < ∞}.
+
+    The operator is defined by the identity ⟨z, (∫ f dE)x⟩ = ∫ f(λ) d⟨z, E(λ)x⟩
+    for all z ∈ H and x ∈ D(∫ f dE). This is well-defined by the Riesz
+    representation theorem, since for x in the domain, the right-hand side
+    defines a bounded antilinear functional in z.
+
+    Key properties (proved elsewhere):
+    - If f is real-valued, then ∫ f dE is self-adjoint
+    - (∫ f dE)(∫ g dE) = ∫ fg dE on appropriate domains (multiplicativity)
+    - ‖(∫ f dE)x‖² = ∫ |f(λ)|² d⟨x, E(λ)x⟩ for x in the domain
+
+    Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
+    Thm VIII.5. -/
 noncomputable def integralUnbounded (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) : UnboundedOperator H :=
-  sorry
-  -- SORRY STATUS: PVM integration for unbounded functions
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Domain is {x | ∫ |f|² dμ_{x,x} < ∞}, operator via polarization
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.5
+    (f : ℝ → ℂ) : UnboundedOperator H where
+  domain := integralDomain E f
+  domain_dense := integralDomain_dense E f
+  toFun := integralLinearMap E f
 
 end ProjectionValuedMeasure
 

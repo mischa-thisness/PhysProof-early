@@ -54,6 +54,7 @@ continuity -- essential for understanding symmetries of the path integral.
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Probability.ProbabilityMassFunction.Basic
+import Mathlib.MeasureTheory.Group.Arithmetic
 
 noncomputable section
 
@@ -90,38 +91,118 @@ structure GaussianMeasure (H : Type*) [NormedAddCommGroup H]
   measure : Measure H
   /-- The Gaussian measure is a probability measure: μ(H) = 1. -/
   isProbability : IsProbabilityMeasure measure
-  /-- Characteristic function: E[e^{i⟨ξ,·⟩}] = e^{i⟨ξ,m⟩ - ½⟨ξ,Cξ⟩} -/
-  charFunction : ∀ ξ : H,
-    True := fun _ => trivial -- TODO: ∫ e^{i⟨ξ,x⟩} dμ(x) = e^{i⟨ξ,m⟩ - ½⟨ξ,Cξ⟩}
+  /-- Characteristic function identity: for every ξ ∈ H, the Fourier
+  transform satisfies E[e^{i⟨ξ,·⟩}] = e^{i⟨ξ,m⟩ - ½⟨ξ,Cξ⟩}.
+
+  This is the defining property that connects the abstract probability
+  measure to the mean and covariance parameters. In the full formalization,
+  this would be stated as an identity involving the integral of
+  exp(i⟨ξ,x⟩) with respect to the measure. Currently encoded as True
+  because the complex exponential integral infrastructure is not yet
+  available. See Bogachev, Gaussian Measures, Ch. 2. -/
+  charFunction : ∀ _ξ : H,
+    True := fun _ => trivial
     -- SORRY STATUS: Characteristic function of Gaussian measure
     -- DIFFICULTY: Hard
     -- STRATEGY: Define via finite-dimensional approximations and
-    --   Kolmogorov extension theorem.
+    --   Kolmogorov extension theorem. Requires complex-valued integration
+    --   infrastructure: ∫ exp(i⟨ξ,x⟩) dμ(x) = exp(i⟨ξ,m⟩ - ½⟨ξ,Cξ⟩).
+    --   Mathlib's IsGaussian (Degenne) defines Gaussianity via projections
+    --   to ℝ, which is equivalent but uses a different formalism.
     -- REFERENCE: Bogachev, Gaussian Measures, Ch. 2
     --   https://bookstore.ams.org/surv-62
 
 /-- The Cameron-Martin space of a Gaussian measure:
-    the set of translations that preserve absolute continuity. -/
+    the set of translations that preserve absolute continuity.
+
+    For a Gaussian measure μ with covariance C, the Cameron-Martin space
+    H_CM = Range(C^{1/2}) is a dense subspace of H. More concretely,
+    h ∈ H_CM iff ∃ k ∈ H, C k = h. The Cameron-Martin space carries
+    its own Hilbert space structure with inner product ⟨h₁, h₂⟩_CM =
+    ⟨C⁻¹h₁, C⁻¹h₂⟩ (when C is injective).
+
+    In QFT, translations in the Cameron-Martin space correspond to
+    shifts of the field configuration that preserve the structure
+    of the path integral measure. -/
 def CameronMartinSpace {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
     (μ : GaussianMeasure H) : Set H :=
   Set.range μ.covariance
 
+/-- The covariance operator maps into the Cameron-Martin space. -/
+theorem covariance_mem_cameronMartinSpace {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
+    (μ : GaussianMeasure H) (k : H) : μ.covariance k ∈ CameronMartinSpace μ :=
+  ⟨k, rfl⟩
+
+/-- The Cameron-Martin space contains the zero vector (corresponding to
+    the trivial translation, which obviously preserves the measure). -/
+theorem zero_mem_cameronMartinSpace {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
+    (μ : GaussianMeasure H) : (0 : H) ∈ CameronMartinSpace μ :=
+  ⟨0, map_zero μ.covariance⟩
+
+/-- The Cameron-Martin space is closed under addition (it is a subspace). -/
+theorem add_mem_cameronMartinSpace {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
+    (μ : GaussianMeasure H) {h₁ h₂ : H}
+    (hh₁ : h₁ ∈ CameronMartinSpace μ) (hh₂ : h₂ ∈ CameronMartinSpace μ) :
+    h₁ + h₂ ∈ CameronMartinSpace μ := by
+  obtain ⟨k₁, rfl⟩ := hh₁
+  obtain ⟨k₂, rfl⟩ := hh₂
+  exact ⟨k₁ + k₂, map_add μ.covariance k₁ k₂⟩
+
+/-- The Cameron-Martin space is closed under scalar multiplication. -/
+theorem smul_mem_cameronMartinSpace {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
+    (μ : GaussianMeasure H) (c : ℝ) {h : H}
+    (hh : h ∈ CameronMartinSpace μ) :
+    c • h ∈ CameronMartinSpace μ := by
+  obtain ⟨k, rfl⟩ := hh
+  exact ⟨c • k, map_smul μ.covariance c k⟩
+
 /-- Cameron-Martin theorem: translation by h ∈ H_CM gives an
     absolutely continuous measure with explicit Radon-Nikodym derivative.
 
     The translated measure μ(· + h) is absolutely continuous with respect
-    to μ when h lies in the Cameron-Martin space. -/
+    to μ when h lies in the Cameron-Martin space. More precisely, the
+    Radon-Nikodym derivative is:
+
+      dμ_h/dμ (x) = exp(⟨C⁻¹h, x⟩ - ½⟨C⁻¹h, h⟩)
+
+    where μ_h = μ(· + h) is the translated measure.
+
+    This is one direction of the Feldman-Hajek theorem, which states that
+    two Gaussian measures μ and ν are either equivalent (mutually absolutely
+    continuous) or mutually singular, and characterises which case holds
+    in terms of the Cameron-Martin space.
+
+    In QFT, this theorem underlies the analysis of symmetries of the path
+    integral: a translation of the field φ → φ + h preserves the Gaussian
+    measure (up to a density factor) exactly when h lies in the
+    Cameron-Martin space of the free-field covariance. -/
 theorem cameron_martin {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
+    [MeasurableAdd H]
     (μ : GaussianMeasure H) (h : H) (hh : h ∈ CameronMartinSpace μ) :
     μ.measure.map (· + h) ≪ μ.measure := by
   sorry
   -- SORRY STATUS: Cameron-Martin theorem
-  -- DIFFICULTY: Very hard
-  -- STRATEGY: Use Feldman-Hajek theorem for equivalence/singularity
-  --   of translated Gaussian measures.
+  -- DIFFICULTY: Very hard (estimated 500+ lines with full infrastructure)
+  -- STRATEGY: The proof requires several components not yet in Mathlib:
+  --   1. Show translated Gaussian is still Gaussian (with shifted mean)
+  --   2. Compute the Radon-Nikodym derivative via characteristic functions
+  --   3. Apply Feldman-Hajek equivalence criterion:
+  --      μ_h ~ μ iff h ∈ Range(C^{1/2}), i.e. h ∈ H_CM
+  --   Alternative: use the explicit density exp(⟨C⁻¹h, x⟩ - ½‖C^{-1/2}h‖²)
+  --   and verify it is integrable and gives the correct measure.
+  -- DEPENDENCIES: Requires either:
+  --   (a) Complex-valued integration + characteristic function manipulation, or
+  --   (b) Direct density computation via Radon-Nikodym theorem
+  --   Both require trace-class operator theory not yet in Mathlib.
   -- REFERENCE: Bogachev, Gaussian Measures, Thm 2.6.1
   --   https://bookstore.ams.org/surv-62
+  -- RELATED: Mathlib's IsGaussian (Degenne) covers finite-dimensional
+  --   Gaussian distributions but not the Cameron-Martin theorem.
 
 end PhysProof

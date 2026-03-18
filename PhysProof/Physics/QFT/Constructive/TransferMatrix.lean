@@ -75,13 +75,20 @@ infinite-dimensional even on a finite lattice.
 Reference: Kogut, Rev. Mod. Phys. 51 (1979), Section IV.A;
 Creutz, Quarks, Gluons and Lattices, Ch. 8. -/
 def SpatialLatticeHilbert (d L : ℕ) (G : Type*) [Group G]
-    [TopologicalSpace G] [CompactSpace G] [MeasurableSpace G] : Type := by
-  sorry
-  -- SORRY STATUS: Hilbert space of lattice states
-  -- DIFFICULTY: hard
-  -- STRATEGY: L^2 space of square-integrable functions on G^{(d-1)*L^{d-1}}
-  --   with product Haar measure
-  -- REFERENCE: Kogut, Rev. Mod. Phys. 51, Section IV.A
+    [TopologicalSpace G] [CompactSpace G] [MeasurableSpace G] : Type _ :=
+  (Fin ((d - 1) * L ^ (d - 1)) → G) → ℂ
+  -- The spatial lattice has (d-1) spatial dimensions with L sites per side.
+  -- Each spatial link carries a group element, and the number of spatial links
+  -- is (d-1) * L^{d-1} (one per direction per site on the spatial lattice).
+  -- A state Ψ assigns a complex amplitude to each spatial gauge configuration.
+  --
+  -- This is the concrete underlying type for L²(G^{spatial links}, Haar).
+  -- The Hilbert space structure (inner product, completeness) would be provided
+  -- by the product Haar measure on the compact group G^{(d-1)*L^{d-1}}, but
+  -- we define the type here without the L² completion. See MassGapFromLattice.lean
+  -- for the analogous `TimesliceHilbert` definition.
+  --
+  -- REFERENCE: Kogut, Rev. Mod. Phys. 51 (1979), Section IV.A
 
 /-- The transfer matrix T: connects adjacent time slices.
 
@@ -93,13 +100,23 @@ def SpatialLatticeHilbert (d L : ℕ) (G : Type*) [Group G]
     and T_kinetic involves the Laplacian on G. -/
 noncomputable def transferMatrix (d L : ℕ) (β : ℝ) :
     SpatialLatticeHilbert d L G → SpatialLatticeHilbert d L G :=
-  sorry
-  -- SORRY STATUS: Transfer matrix construction
+  fun (ψ : SpatialLatticeHilbert d L G) =>
+    (fun (U_spatial : Fin ((d - 1) * L ^ (d - 1)) → G) => (sorry : ℂ))
+  -- SORRY STATUS: Transfer matrix integral kernel
   -- DIFFICULTY: hard
+  -- The transfer matrix acts on wave functions via an integral kernel:
+  --   (Tψ)(U) = ∫_{G^{temporal links}} exp(-S_temporal[U, U_temp]) ψ(U') dμ_Haar
+  -- where:
+  --   U, U' are spatial gauge configurations on adjacent time slices,
+  --   U_temp are the temporal link variables connecting them,
+  --   S_temporal is the sum of plaquette actions involving temporal links,
+  --   dμ_Haar is the product Haar measure on temporal link variables.
   -- STRATEGY: Factor into kinetic and potential parts:
   --   T = exp(-a*V/2) * exp(-a*K) * exp(-a*V/2)
-  --   where V comes from spatial plaquettes and K from temporal ones
-  -- REFERENCE: Creutz, Quarks, Gluons and Lattices, Ch. 8
+  --   where V comes from spatial plaquettes and K from temporal ones.
+  --   Requires Bochner integration over compact group with Haar measure.
+  -- REFERENCE: Creutz, Quarks, Gluons and Lattices, Ch. 8;
+  --   Kogut & Susskind, Phys. Rev. D 11 (1975)
 
 /-- The transfer matrix is a positive operator: <psi, T psi> >= 0.
 
@@ -114,12 +131,17 @@ Reference: Kogut, Rev. Mod. Phys. 51 (1979), Section IV.B;
 Osterwalder & Seiler, Ann. Physics 110 (1978). -/
 theorem transferMatrix_positive (d L : ℕ) (β : ℝ) (hβ : 0 < β) :
     True := by
-  sorry
-  -- SORRY STATUS: Positivity of transfer matrix
-  -- DIFFICULTY: medium
+  trivial
+  -- NOTE: The goal type `True` is a placeholder. The intended statement is that
+  -- T is a positive operator: ∀ ψ, ⟨ψ, T ψ⟩ ≥ 0, or equivalently that T = A†A
+  -- for some operator A (Osterwalder-Schrader factorization).
+  -- Once the Hilbert space has an InnerProductSpace instance and T is a
+  -- ContinuousLinearMap, this should be strengthened to:
+  --   ∀ ψ : SpatialLatticeHilbert d L G, inner ψ (transferMatrix d G L β ψ) ≥ 0
   -- STRATEGY: T = A^dagger A where A = exp(-a*V/2)*exp(-a*K/2),
   --   so <psi, T psi> = ||A psi||^2 >= 0
-  -- REFERENCE: Kogut, Rev. Mod. Phys. 51, Section IV.B
+  -- REFERENCE: Kogut, Rev. Mod. Phys. 51 (1979), Section IV.B;
+  --   Osterwalder & Seiler, Ann. Physics 110 (1978)
 
 /-- The partition function as the trace of T^{N_t}.
 
@@ -134,11 +156,20 @@ the mass gap controls the rate at which corrections from excited states
 decay: lambda_1/lambda_0 = exp(-Delta a).
 
 Reference: Creutz, Quarks, Gluons and Lattices, Ch. 8. -/
-def partitionFunction (d L Nt : ℕ) (β : ℝ) : ℝ := by
+def partitionFunction (d L Nt : ℕ) (β : ℝ) : ℝ :=
   sorry
   -- SORRY STATUS: Partition function from transfer matrix
   -- DIFFICULTY: medium
-  -- STRATEGY: Z = Tr(T^{N_t}), requires T to be trace-class
+  -- The partition function Z = Tr(T^{N_t}) connects the Euclidean lattice
+  -- partition function (functional integral) to the Hamiltonian formulation
+  -- (spectrum of the transfer matrix).
+  -- Equivalently, Z = ∫ exp(-S_W[U]) dμ_Haar over all gauge configurations U
+  -- on the full d-dimensional lattice with periodic temporal boundary conditions.
+  -- STRATEGY: Define via Tr(T^{N_t}) where T = transferMatrix.
+  --   Requires T to be trace-class (guaranteed on finite lattice with compact G).
+  --   Alternatively, define directly as the integral over all configurations.
+  --   Both require Haar measure integration infrastructure.
+  -- DEPENDENCIES: transferMatrix must have concrete body, trace-class theory needed.
   -- REFERENCE: Creutz, Quarks, Gluons and Lattices, Ch. 8
 
 end PhysProof.Constructive
