@@ -463,13 +463,13 @@ noncomputable instance instCompleteSpace :
     The vacuum is the unique (up to phase) unit vector in F_+(h) that is
     annihilated by all annihilation operators: a(f)|0⟩ = 0 for all f ∈ h. -/
 noncomputable def vacuum : BoseFockSpace h :=
-  sorry
-  -- SORRY STATUS: Fock vacuum vector
-  -- DIFFICULTY: medium
-  -- STRATEGY: Construct using lp.single for the n=0 sector with value
-  --   corresponding to 1 ∈ ℂ under the isomorphism S⁰(h) ≅ ℂ.
-  --   Requires: (1) the isomorphism S⁰(h) ≅ ℂ, (2) lp.single membership proof.
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+  -- The n=0 sector element: the symmetric tensor of the empty family.
+  -- SymmetricPower.tprod ℂ Fin.elim0 : Sym[ℂ]^0 h is the unique element of the
+  -- 0-particle sector corresponding to 1 ∈ ℂ under the canonical isomorphism
+  -- S⁰(h) ≅ ℂ (via PiTensorProduct.isEmptyEquiv).
+  -- We embed it into the Fock space at index 0, with all other sectors being 0,
+  -- using lp.single (the Hilbert-space direct-sum inclusion map).
+  lp.single 2 0 (SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0)
 
 /-- The Fock vacuum is a unit vector: ‖Ω‖ = 1.
 
@@ -478,8 +478,14 @@ with value 1, so its norm is |1| = 1. -/
 theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
   sorry
   -- SORRY STATUS: Vacuum is a unit vector
-  -- DIFFICULTY: easy (once vacuum is constructed)
-  -- STRATEGY: ‖Ω‖² = ∑ₙ ‖Ωₙ‖² = ‖1‖² + 0 + 0 + ... = 1
+  -- DIFFICULTY: hard (blocked by same Mathlib gap as instNormedAddCommGroup)
+  -- STRATEGY: vacuum h = lp.single 2 0 (SymmetricPower.tprod ℂ Fin.elim0), so
+  --   ‖vacuum h‖ = ‖SymmetricPower.tprod ℂ Fin.elim0‖  (by lp.norm_single)
+  --   and the RHS equals 1 under the intended inner product on S⁰(h) ≅ ℂ.
+  --   Requires: the norm on BosonNParticleSpace h 0 to be explicitly known.
+  --   Once instNormedAddCommGroup is resolved, this becomes:
+  --   simp [vacuum, lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2)]
+  --   + a proof that ‖SymmetricPower.tprod ℂ Fin.elim0‖ = 1 in Sym[ℂ]^0 h.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-! ### Sector maps for creation and annihilation -/
