@@ -196,6 +196,7 @@ export default {
         const include = url.searchParams.get("include") || "";
         const wantSessions = include.includes("sessions");
         const wantEvents = include.includes("events");
+        const wantSysmetrics = include.includes("sysmetrics");
         const fetches = [
           env.PHYSPROOF.get("current-state", "json"),
           wantSessions ? env.PHYSPROOF.get("sessions", "json") : Promise.resolve(null),
@@ -205,8 +206,9 @@ export default {
           env.PHYSPROOF.get("last-activity"),
           env.PHYSPROOF.get("context-usage", "json"),
           env.PHYSPROOF.get("usage-limits", "json"),
+          wantSysmetrics ? env.PHYSPROOF.get("sysmetrics", "json") : Promise.resolve(null),
         ];
-        const [state, sessions, history, events, lastSync, lastActivity, contextUsage, usageLimits] = await Promise.all(fetches);
+        const [state, sessions, history, events, lastSync, lastActivity, contextUsage, usageLimits, sysmetrics] = await Promise.all(fetches);
         const safeSessions = sessions || [];
         const safeHistory = history || [];
         const safeEvents = events || [];
@@ -221,7 +223,13 @@ export default {
           lastActivity,
           contextUsage: contextUsage || null,
           usageLimits: usageLimits || null,
+          sysmetrics: sysmetrics || null,
         }, { headers: corsHeaders });
+      }
+
+      if (path === "/api/sysmetrics") {
+        const data = await env.PHYSPROOF.get("sysmetrics", "json") || [];
+        return Response.json(data, { headers: corsHeaders });
       }
 
       if (path === "/api/event" && request.method === "POST") {
@@ -278,6 +286,19 @@ export default {
             }
           });
           await env.PHYSPROOF.put("usage-limits", JSON.stringify(limitsData));
+          return Response.json({ ok: true }, { headers: corsHeaders });
+        }
+        // System metrics: store as ring buffer (last 60 samples ≈ 5 min at 5s intervals)
+        if (event.type === "sysmetrics" && event.message) {
+          await env.PHYSPROOF.put("last-activity", event.received_at);
+          try {
+            const sample = JSON.parse(event.message);
+            sample.received_at = event.received_at;
+            const ring = await env.PHYSPROOF.get("sysmetrics", "json") || [];
+            ring.push(sample);
+            // Keep last 60 samples
+            await env.PHYSPROOF.put("sysmetrics", JSON.stringify(ring.slice(-60)));
+          } catch (e) { /* ignore parse errors */ }
           return Response.json({ ok: true }, { headers: corsHeaders });
         }
         // Normal events: dedup and append to event list
@@ -521,8 +542,79 @@ ${items}
         return new Response(PRIVACY_HTML, { headers: { "Content-Type": "text/html; charset=utf-8" } });
       }
 
-      if (path === "/" || path === "/index.html" || path === "/live") {
+      if (path === "/" || path === "/index.html" || path === "/live" || path === "/learn") {
         return new Response(SPA_HTML, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+      }
+
+      // === Reports API ===
+
+      if (path === "/api/reports" && request.method === "POST") {
+        const authErr = checkAuth();
+        if (authErr) return authErr;
+        const body = JSON.parse(await request.text());
+        const reports = body.reports || [];
+        const existing = await env.PHYSPROOF.get("report-index", "json") || [];
+        const indexMap = new Map(existing.map(r => [r.id, r]));
+        for (const report of reports) {
+          if (report.id && report.markdown) {
+            await env.PHYSPROOF.put("report:" + report.id, JSON.stringify(report));
+            indexMap.set(report.id, {
+              id: report.id,
+              title: report.title || "Untitled",
+              uri: report.uri || "",
+              user_comment: report.user_comment || "",
+              created: report.created || new Date().toISOString(),
+              agents_used: report.agents_used || [],
+              paper_count: report.paper_count || 0,
+            });
+          }
+        }
+        const newIndex = [...indexMap.values()].sort((a, b) => (b.created || "").localeCompare(a.created || ""));
+        await env.PHYSPROOF.put("report-index", JSON.stringify(newIndex));
+        return Response.json({ ok: true, count: newIndex.length }, { headers: corsHeaders });
+      }
+
+      if (path === "/api/reports" && request.method === "GET") {
+        const index = await env.PHYSPROOF.get("report-index", "json") || [];
+        return Response.json(index, { headers: corsHeaders });
+      }
+
+      if (path.startsWith("/api/report/")) {
+        const id = path.replace("/api/report/", "").replace(/[^a-z0-9]/g, "");
+        const report = await env.PHYSPROOF.get("report:" + id, "json");
+        if (!report) return new Response("Not found", { status: 404, headers: corsHeaders });
+        return Response.json(report, { headers: { ...corsHeaders, "Cache-Control": "public, max-age=300" } });
+      }
+
+      // === Diagram API ===
+
+      if (path === "/api/diagrams" && request.method === "POST") {
+        const authErr = checkAuth();
+        if (authErr) return authErr;
+        const body = JSON.parse(await request.text());
+        const diagrams = body.diagrams || [];
+        const existing = await env.PHYSPROOF.get("diagram-index", "json") || [];
+        const names = new Set(existing);
+        for (const d of diagrams) {
+          if (d.name && d.content) {
+            await env.PHYSPROOF.put("diagram:" + d.name, d.content);
+            names.add(d.name);
+          }
+        }
+        await env.PHYSPROOF.put("diagram-index", JSON.stringify([...names]));
+        return Response.json({ ok: true, count: names.length }, { headers: corsHeaders });
+      }
+
+      if (path === "/api/diagrams" && request.method === "GET") {
+        const index = await env.PHYSPROOF.get("diagram-index", "json") || [];
+        return Response.json(index, { headers: corsHeaders });
+      }
+
+      if (path.startsWith("/api/diagram/")) {
+        const name = path.replace("/api/diagram/", "").replace(/[^a-z0-9-]/g, "");
+        const svg = await env.PHYSPROOF.get("diagram:" + name);
+        if (!svg) return new Response("Not found", { status: 404, headers: corsHeaders });
+        return new Response(svg, { headers: { ...corsHeaders, "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       }
 
       return new Response("Not found", { status: 404, headers: corsHeaders });
@@ -595,7 +687,7 @@ const SPA_HTML = `<!DOCTYPE html>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
   --bg: #0d0d0d; --bg1: #111; --bg2: #1a1a1a;
-  --border: #222; --text: #ccc; --text2: #888; --text3: #555;
+  --border: #222; --text: #ccc; --text2: #888; --text3: #666;
   --green: #1D9E75; --amber: #BA7517; --red: #E24B4A;
   --blue: #185FA5; --purple: #534AB7; --coral: #D85A30;
   --pink: #993556; --gray: #5F5E5A; --cyan: #06b6d4;
@@ -604,8 +696,9 @@ html { height: 100%; overflow: hidden; }
 body {
   background: var(--bg); color: var(--text);
   font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-  height: 100vh; overflow: hidden;
+  height: 100vh !important; width: 100vw !important; overflow: hidden;
   display: flex; flex-direction: column;
+  margin: 0 !important;
 }
 #app-shell { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 #header { flex-shrink: 0; padding: 12px 20px 8px; }
@@ -920,6 +1013,8 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 /* ── Ant 1 (120s) — steady, moderate wobble ── */
 /* rotate() is FIRST = applied last in screen space, so it rotates the already-flipped ant */
 /* negative = head tilts down, positive = head tilts up */
+/* Bite: dive to bar → chomp → pull chunk below bar → climb back carrying chunk */
+/* Drop: dive to bar → push chunk below bar → release → climb back empty */
 @keyframes ant1 {
   0%    { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
   0.8%  { left:var(--ant-start,71%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,0); }
@@ -932,27 +1027,30 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
   10.5% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-25deg) scaleX(1) translate(0,4px); }
   11.2% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
   11.8% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)) scale(1.25); }
-  12.3% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
-  12.6% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-bite-y,18px)); }
-  13.2% { left:var(--ant-bite,21%); opacity:1; transform:rotate(70deg) scaleX(-1) translate(0,4px); }
-  14.5% { left:30%; opacity:1; transform:rotate(8deg) scaleX(-1) translate(0,-5px); }
-  16%   { left:40%; opacity:1; transform:rotate(-7deg) scaleX(-1) translate(0,4px); }
-  17.5% { left:50%; opacity:1; transform:rotate(6deg) scaleX(-1) translate(0,-3px); }
-  19%   { left:60%; opacity:1; transform:rotate(-8deg) scaleX(-1) translate(0,5px); }
-  20.5% { left:70%; opacity:1; transform:rotate(7deg) scaleX(-1) translate(0,-4px); }
-  22%   { left:80%; opacity:1; transform:rotate(-6deg) scaleX(-1) translate(0,3px); }
-  23%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-25deg) scaleX(-1) translate(0,-2px); }
-  23.7% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
-  24.3% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)) scale(1.15); }
-  24.8% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
-  25.4% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(70deg) scaleX(-1) translate(0,-3px); }
-  25.7% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,-3px); }
-  27.5% { left:var(--ant-start,71%); opacity:1; transform:rotate(-4deg) scaleX(1) translate(0,2px); }
-  28%   { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
+  12.1% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-85deg) scaleX(1) translate(0,calc(var(--ant-bite-y,18px) + 16px)) scale(1.1); }
+  12.5% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-70deg) scaleX(1) translate(0,calc(var(--ant-bite-y,18px) + 12px)); }
+  12.8% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,calc(var(--ant-bite-y,18px) + 10px)); }
+  13.4% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-40deg) scaleX(-1) translate(0,calc(var(--ant-bite-y,18px) + 4px)); }
+  14%   { left:var(--ant-bite,21%); opacity:1; transform:rotate(70deg) scaleX(-1) translate(0,4px); }
+  15.2% { left:30%; opacity:1; transform:rotate(8deg) scaleX(-1) translate(0,-5px); }
+  16.5% { left:40%; opacity:1; transform:rotate(-7deg) scaleX(-1) translate(0,4px); }
+  18%   { left:50%; opacity:1; transform:rotate(6deg) scaleX(-1) translate(0,-3px); }
+  19.5% { left:60%; opacity:1; transform:rotate(-8deg) scaleX(-1) translate(0,5px); }
+  21%   { left:70%; opacity:1; transform:rotate(7deg) scaleX(-1) translate(0,-4px); }
+  22.5% { left:80%; opacity:1; transform:rotate(-6deg) scaleX(-1) translate(0,3px); }
+  23.5% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-25deg) scaleX(-1) translate(0,-2px); }
+  24.2% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
+  24.6% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-85deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 14px)) scale(1.15); }
+  25%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 10px)); }
+  25.5% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-50deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 4px)); }
+  26%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(70deg) scaleX(-1) translate(0,-3px); }
+  26.3% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,-3px); }
+  28%   { left:var(--ant-start,71%); opacity:1; transform:rotate(-4deg) scaleX(1) translate(0,2px); }
+  28.5% { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
   100%  { left:var(--ant-start,71%); opacity:0; }
 }
 @keyframes cargo1 {
-  0%,12.3% { opacity:0; } 12.6% { opacity:1; } 23% { opacity:1; } 24.3% { opacity:0; }
+  0%,12.1% { opacity:0; } 12.5% { opacity:1; } 23.5% { opacity:1; } 24.6% { opacity:0; }
   100% { opacity:0; }
 }
 
@@ -970,28 +1068,31 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
   11%   { left:var(--ant-bite,20%); opacity:1; transform:rotate(-25deg) scaleX(1) translate(0,4px); }
   11.7% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
   12.3% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)) scale(1.25); }
-  12.8% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
-  13.1% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-bite-y,18px)); }
-  13.7% { left:var(--ant-bite,20%); opacity:1; transform:rotate(65deg) scaleX(-1) translate(0,3px); }
-  15%   { left:28%; opacity:1; transform:rotate(8deg) scaleX(-1) translate(0,-5px); }
-  16.5% { left:37%; opacity:1; transform:rotate(-7deg) scaleX(-1) translate(0,4px); }
-  17.5% { left:38%; opacity:1; transform:rotate(4deg) scaleX(-1) translate(0,-2px); }
-  19%   { left:48%; opacity:1; transform:rotate(-8deg) scaleX(-1) translate(0,5px); }
-  20.5% { left:58%; opacity:1; transform:rotate(7deg) scaleX(-1) translate(0,-4px); }
-  22%   { left:67%; opacity:1; transform:rotate(-7deg) scaleX(-1) translate(0,4px); }
-  23.5% { left:77%; opacity:1; transform:rotate(6deg) scaleX(-1) translate(0,-3px); }
-  25%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-25deg) scaleX(-1) translate(0,3px); }
-  25.7% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
-  26.3% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)) scale(1.15); }
-  26.8% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
-  27.4% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(65deg) scaleX(-1) translate(0,-3px); }
-  27.7% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,-3px); }
-  29.5% { left:var(--ant-start,71%); opacity:1; transform:rotate(-4deg) scaleX(1) translate(0,2px); }
-  30%   { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
+  12.6% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-85deg) scaleX(1) translate(0,calc(var(--ant-bite-y,18px) + 18px)) scale(1.1); }
+  13%   { left:var(--ant-bite,20%); opacity:1; transform:rotate(-70deg) scaleX(1) translate(0,calc(var(--ant-bite-y,18px) + 14px)); }
+  13.3% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,calc(var(--ant-bite-y,18px) + 12px)); }
+  13.8% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-45deg) scaleX(-1) translate(0,calc(var(--ant-bite-y,18px) + 5px)); }
+  14.3% { left:var(--ant-bite,20%); opacity:1; transform:rotate(65deg) scaleX(-1) translate(0,3px); }
+  15.5% { left:28%; opacity:1; transform:rotate(8deg) scaleX(-1) translate(0,-5px); }
+  17%   { left:37%; opacity:1; transform:rotate(-7deg) scaleX(-1) translate(0,4px); }
+  18%   { left:38%; opacity:1; transform:rotate(4deg) scaleX(-1) translate(0,-2px); }
+  19.5% { left:48%; opacity:1; transform:rotate(-8deg) scaleX(-1) translate(0,5px); }
+  21%   { left:58%; opacity:1; transform:rotate(7deg) scaleX(-1) translate(0,-4px); }
+  22.5% { left:67%; opacity:1; transform:rotate(-7deg) scaleX(-1) translate(0,4px); }
+  24%   { left:77%; opacity:1; transform:rotate(6deg) scaleX(-1) translate(0,-3px); }
+  25.5% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-25deg) scaleX(-1) translate(0,3px); }
+  26.2% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
+  26.6% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-85deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 16px)) scale(1.15); }
+  27%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 10px)); }
+  27.5% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-45deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 4px)); }
+  28%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(65deg) scaleX(-1) translate(0,-3px); }
+  28.3% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,-3px); }
+  30%   { left:var(--ant-start,71%); opacity:1; transform:rotate(-4deg) scaleX(1) translate(0,2px); }
+  30.5% { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
   100%  { left:var(--ant-start,71%); opacity:0; }
 }
 @keyframes cargo2 {
-  0%,12.8% { opacity:0; } 13.1% { opacity:1; } 25% { opacity:1; } 26.3% { opacity:0; }
+  0%,12.6% { opacity:0; } 13% { opacity:1; } 25.5% { opacity:1; } 26.6% { opacity:0; }
   100% { opacity:0; }
 }
 
@@ -1007,26 +1108,29 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
   12.5% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-25deg) scaleX(1) translate(0,4px); }
   13.2% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
   13.8% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)) scale(1.25); }
-  14.3% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
-  14.6% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-bite-y,18px)); }
-  15.2% { left:var(--ant-bite,21%); opacity:1; transform:rotate(75deg) scaleX(-1) translate(0,5px); }
-  17%   { left:32%; opacity:1; transform:rotate(12deg) scaleX(-1) translate(0,-6px); }
-  19%   { left:43%; opacity:1; transform:rotate(-10deg) scaleX(-1) translate(0,5px); }
-  21%   { left:53%; opacity:1; transform:rotate(8deg) scaleX(-1) translate(0,-4px); }
-  23%   { left:63%; opacity:1; transform:rotate(-12deg) scaleX(-1) translate(0,6px); }
-  25%   { left:74%; opacity:1; transform:rotate(10deg) scaleX(-1) translate(0,-5px); }
-  27%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-25deg) scaleX(-1) translate(0,4px); }
-  27.7% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
-  28.3% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)) scale(1.15); }
-  28.8% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
-  29.4% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(70deg) scaleX(-1) translate(0,-4px); }
-  29.7% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,-4px); }
-  31.5% { left:var(--ant-start,71%); opacity:1; transform:rotate(-5deg) scaleX(1) translate(0,3px); }
-  32%   { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
+  14.1% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-85deg) scaleX(1) translate(0,calc(var(--ant-bite-y,18px) + 20px)) scale(1.1); }
+  14.5% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-70deg) scaleX(1) translate(0,calc(var(--ant-bite-y,18px) + 14px)); }
+  14.8% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,calc(var(--ant-bite-y,18px) + 10px)); }
+  15.4% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-35deg) scaleX(-1) translate(0,calc(var(--ant-bite-y,18px) + 4px)); }
+  16%   { left:var(--ant-bite,21%); opacity:1; transform:rotate(75deg) scaleX(-1) translate(0,5px); }
+  17.5% { left:32%; opacity:1; transform:rotate(12deg) scaleX(-1) translate(0,-6px); }
+  19.5% { left:43%; opacity:1; transform:rotate(-10deg) scaleX(-1) translate(0,5px); }
+  21.5% { left:53%; opacity:1; transform:rotate(8deg) scaleX(-1) translate(0,-4px); }
+  23.5% { left:63%; opacity:1; transform:rotate(-12deg) scaleX(-1) translate(0,6px); }
+  25.5% { left:74%; opacity:1; transform:rotate(10deg) scaleX(-1) translate(0,-5px); }
+  27.5% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-25deg) scaleX(-1) translate(0,4px); }
+  28.2% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
+  28.6% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-85deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 18px)) scale(1.15); }
+  29%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 12px)); }
+  29.5% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-40deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 5px)); }
+  30%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(70deg) scaleX(-1) translate(0,-4px); }
+  30.3% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,-4px); }
+  32%   { left:var(--ant-start,71%); opacity:1; transform:rotate(-5deg) scaleX(1) translate(0,3px); }
+  32.5% { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
   100%  { left:var(--ant-start,71%); opacity:0; }
 }
 @keyframes cargo3 {
-  0%,14.3% { opacity:0; } 14.6% { opacity:1; } 27% { opacity:1; } 28.3% { opacity:0; }
+  0%,14.1% { opacity:0; } 14.5% { opacity:1; } 27.5% { opacity:1; } 28.6% { opacity:0; }
   100% { opacity:0; }
 }
 
@@ -1037,8 +1141,8 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .journal-panel::-webkit-scrollbar { width: 4px; }
 .journal-panel::-webkit-scrollbar-track { background: transparent; }
 .journal-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-.journal-header { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; position: sticky; top: 0; background: var(--bg1); z-index: 1; display: flex; align-items: center; gap: 10px; }
-.journal-rss { margin-left: auto; display: flex; align-items: center; gap: 4px; color: var(--text3); text-decoration: none; font-size: 9px; font-weight: 600; letter-spacing: .04em; transition: color .15s; }
+.journal-header { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; position: sticky; top: 0; background: var(--bg1); z-index: 1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.journal-rss { margin-left: auto; display: flex; align-items: center; gap: 4px; color: var(--text3); text-decoration: none; font-size: 9px; font-weight: 600; letter-spacing: .04em; transition: color .15s; flex-shrink: 0; }
 .journal-rss:hover { color: #f90; }
 .journal-rss svg { opacity: .7; }
 .journal-rss:hover svg { opacity: 1; }
@@ -1062,7 +1166,7 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .journal-empty { padding: 20px 16px; font-size: 10px; color: var(--text3); text-align: center; line-height: 1.6; }
 
 .feed { background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; min-height: 0; }
-.feed-header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; position: sticky; top: 0; background: var(--bg1); z-index: 1; }
+.feed-header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; position: sticky; top: 0; background: var(--bg1); z-index: 1; flex-wrap: wrap; }
 .feed-header-sep { color: var(--border); font-size: 12px; opacity: 0.5; user-select: none; }
 .feed-ctx-title { font-size: 9px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
 .feed-ctx { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
@@ -1072,6 +1176,26 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .feed::-webkit-scrollbar { width: 4px; }
 .feed::-webkit-scrollbar-track { background: transparent; }
 .feed::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* === System Metrics Widget === */
+.sysmetrics-widget { padding: 6px 16px; border-bottom: 1px solid var(--border); background: var(--bg1); font-size: 9px; }
+.sysmetrics-widget.gauge-stale { opacity: 0.5; }
+.sysmetrics-row { display: flex; align-items: center; gap: 12px; margin-bottom: 3px; }
+.sysmetrics-row:last-child { margin-bottom: 0; }
+.sysmetrics-cell { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1 1 0; }
+.sysmetrics-cell svg { flex: 1 1 0; min-width: 40px; }
+.sysmetrics-label { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text3); min-width: 30px; flex-shrink: 0; }
+.sysmetrics-val { font-size: 9px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.sysmetrics-bar { flex: 1 1 0; min-width: 40px; height: 4px; background: var(--bg); border-radius: 2px; overflow: hidden; border: 1px solid var(--border); display: flex; }
+.sysmetrics-core { flex: 1 1 0; height: 10px; border-radius: 1px; min-width: 3px; }
+.sysmetrics-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.sysmetrics-dot-active { background: #1D9E75; box-shadow: 0 0 4px #1D9E7588; animation: pulse-dot 2s ease-in-out infinite; }
+.sysmetrics-dot-lean { background: #185FA5; box-shadow: 0 0 3px #185FA566; }
+.sysmetrics-dot-idle { background: var(--text3); opacity: 0.3; }
+@keyframes pulse-dot { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+.sysmetrics-modules { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.sysmetrics-module { font-size: 8px; padding: 1px 5px; background: #185FA515; border: 1px solid #185FA530; border-radius: 3px; color: #6da3e0; white-space: nowrap; }
+@media(max-width:800px) { .sysmetrics-widget { display: none; } }
 
 .event { padding: 10px 16px; border-bottom: 1px solid #ffffff06; transition: background .15s; }
 .event:hover { background: #ffffff03; }
@@ -1104,6 +1228,8 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .hypothesis-badge { display: inline-block; background: #f59e0b22; color: #f59e0b; border: 1px solid #f59e0b44; border-radius: 3px; padding: 0 5px; font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 6px 2px 0; vertical-align: middle; }
 
 /* === Gauge Shared === */
+.gauge-group { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.gauge-group-bar { flex: 1 1 0; min-width: 80px; }
 .gauge-reset { font-weight: 400; font-size: 8px; color: var(--text3); letter-spacing: 0; text-transform: none; white-space: nowrap; }
 .gauge-age { font-weight: 400; font-size: 8px; color: var(--text3); letter-spacing: 0; white-space: nowrap; }
 .gauge-stale { opacity: 0.5; }
@@ -1465,8 +1591,9 @@ var claudeMdLoaded = false;
 var VIEW_TITLES = {
   graph: 'PhysProof \\u2014 Dependency Graph',
   live: 'PhysProof \\u2014 Live Activity',
+  learn: 'PhysProof \\u2014 Learn',
 };
-var VIEW_IDS = { '/': 'graph', '/live': 'live' };
+var VIEW_IDS = { '/': 'graph', '/live': 'live', '/learn': 'learn' };
 
 // ============================================================
 // Graph data — layout, fallbacks & node builder
@@ -1730,6 +1857,7 @@ function renderHeader() {
   var navLinks = [
     { href: '/', label: 'Graph', id: 'graph' },
     { href: '/live', label: 'Live', id: 'live' },
+    { href: '/learn', label: 'Learn', id: 'learn' },
   ];
   var syncHtml = '';
   var isRecent = false;
@@ -3499,9 +3627,9 @@ var TYPE_LABELS = {
   context:'context', limits:'limits'
 };
 var TYPE_COLORS = {
-  proved:'var(--green)', error:'var(--red)', insight:'var(--purple)',
-  milestone:'var(--coral)', strategy:'var(--pink)', attempt:'var(--blue)',
-  stuck:'var(--amber)', hypothesis:'#f59e0b', context:'var(--cyan)'
+  proved:'#1D9E75', error:'#E24B4A', insight:'#534AB7',
+  milestone:'#D85A30', strategy:'#993556', attempt:'#185FA5',
+  stuck:'#BA7517', hypothesis:'#f59e0b', context:'#06b6d4'
 };
 
 function formatEventMessage(e) {
@@ -3563,43 +3691,41 @@ function renderInlineLimit(label, used, total, resetsAt) {
   var resetHtml = '';
   if (resetsAt) {
     var remainMs = new Date(resetsAt).getTime() - Date.now();
-    if (remainMs > 0) resetHtml = '<span class="gauge-reset" data-resets-at="' + esc(resetsAt) + '">(resets ' + fmtDuration(remainMs) + ')</span>';
+    if (remainMs > 0) resetHtml = ' <span class="gauge-reset" data-resets-at="' + esc(resetsAt) + '">(resets ' + fmtDuration(remainMs) + ')</span>';
   }
-  return '<div class="feed-header-sep">|</div>'
-    + '<div class="feed-ctx-title">' + esc(label) + '</div>'
-    + (resetHtml ? resetHtml : '')
-    + '<div class="feed-ctx">'
-    + '<div class="feed-ctx-bar" id="bar-' + esc(label).replace(/\s/g,'').toLowerCase() + '"><div class="context-meter-fill" style="width:' + remainPct + '%;background:' + color + ';margin-left:auto"></div></div>'
-    + '<span class="feed-ctx-pct">' + remainPct + '% remaining</span>'
-    + '</div>';
+  return '<span class="gauge-group gauge-group-bar">'
+    + '<span class="feed-ctx-title">' + esc(label) + '</span>'
+    + resetHtml
+    + '<span class="feed-ctx">'
+    + '<span class="feed-ctx-bar" id="bar-' + esc(label).replace(/\s/g,'').toLowerCase() + '"><span class="context-meter-fill" style="width:' + remainPct + '%;background:' + color + ';margin-left:auto"></span></span>'
+    + '<span class="feed-ctx-pct">' + remainPct + '%</span>'
+    + '</span>'
+    + '</span>';
 }
 
 function renderInlineLimitPlaceholder(label) {
-  return '<div class="feed-header-sep">|</div>'
-    + '<div class="feed-ctx-title">' + esc(label) + '</div>'
-    + '<div class="feed-ctx">'
-    + '<div class="feed-ctx-bar"><div class="context-meter-fill" style="width:0%;background:#555"></div></div>'
+  return '<span class="gauge-group gauge-group-bar">'
+    + '<span class="feed-ctx-title">' + esc(label) + '</span>'
+    + '<span class="feed-ctx">'
+    + '<span class="feed-ctx-bar"><span class="context-meter-fill" style="width:0%;background:#555"></span></span>'
     + '<span class="feed-ctx-pct gauge-stale">--</span>'
-    + '</div>';
+    + '</span>'
+    + '</span>';
 }
 
 function renderJournalHeaderLimits() {
   var lim = appData && appData.usageLimits;
   var hasData = lim && (lim.h5 || lim.d7);
   var html = '';
-  // Always show age indicator
-  if (hasData) {
-    html += '<div class="feed-header-sep">|</div>' + gaugeAgeLabel(lim.updated_at, 'limits');
-  } else {
-    html += '<div class="feed-header-sep">|</div>' + gaugeAgeLabel(null, 'limits');
-  }
-  // 5-hour: full bar filling remaining space
+  // Age indicator
+  html += gaugeAgeLabel(hasData ? lim.updated_at : null, 'limits');
+  // 5-hour gauge group
   if (hasData && lim.h5 && lim.h5.total) {
     html += renderInlineLimit('5-hour', lim.h5.used, lim.h5.total, lim.h5.resets_at);
   } else {
     html += renderInlineLimitPlaceholder('5-hour');
   }
-  // 7-day: compact percentage only
+  // 7-day gauge group
   if (hasData && lim.d7 && lim.d7.total) {
     var d7Pct = 100 - Math.round(lim.d7.used / lim.d7.total * 100);
     var d7Reset = '';
@@ -3607,14 +3733,16 @@ function renderJournalHeaderLimits() {
       var d7Ms = new Date(lim.d7.resets_at).getTime() - Date.now();
       if (d7Ms > 0) d7Reset = ' <span class="gauge-reset" data-resets-at="' + esc(lim.d7.resets_at) + '">(resets ' + fmtDuration(d7Ms) + ')</span>';
     }
-    html += '<div class="feed-header-sep">|</div>'
-      + '<div class="feed-ctx-title">7-day</div>'
-      + '<span class="feed-ctx-pct">' + d7Pct + '% remaining</span>'
-      + d7Reset;
+    html += '<span class="gauge-group">'
+      + '<span class="feed-ctx-title">7-day</span>'
+      + '<span class="feed-ctx-pct">' + d7Pct + '%</span>'
+      + d7Reset
+      + '</span>';
   } else {
-    html += '<div class="feed-header-sep">|</div>'
-      + '<div class="feed-ctx-title">7-day</div>'
-      + '<span class="feed-ctx-pct gauge-stale">--</span>';
+    html += '<span class="gauge-group">'
+      + '<span class="feed-ctx-title">7-day</span>'
+      + '<span class="feed-ctx-pct gauge-stale">--</span>'
+      + '</span>';
   }
   return html;
 }
@@ -3643,6 +3771,142 @@ function updateGaugeAgeLabels() {
       el.textContent = remainMs > 0 ? '(resets ' + fmtDuration(remainMs) + ')' : '';
     }
   });
+}
+
+function sparklineSvg(values, w, h, color) {
+  if (!values || values.length < 2) return '';
+  var max = Math.max.apply(null, values), min = Math.min.apply(null, values);
+  var range = max - min || 1;
+  var points = values.map(function(v, i) {
+    var x = (i / (values.length - 1)) * w;
+    var y = h - ((v - min) / range) * (h - 2) - 1;
+    return x.toFixed(1) + ',' + y.toFixed(1);
+  }).join(' ');
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" height="' + h + '" style="vertical-align:middle;display:inline-block;width:100%">'
+    + '<polyline fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="' + points + '"/>'
+    + '</svg>';
+}
+
+function renderSysmetricsWidget() {
+  var samples = appData && appData.sysmetrics;
+  if (!samples || !samples.length) return '';
+  var latest = samples[samples.length - 1];
+  var ageMs = latest.received_at ? Date.now() - new Date(latest.received_at).getTime() : 999999;
+  var stale = ageMs > 60000;
+  if (stale && ageMs > 300000) return ''; // hide if >5 min stale
+
+  // Extract time series for sparklines
+  var cpuSeries = samples.map(function(s) { return s.cpu_avg || 0; });
+  var memSeries = samples.map(function(s) { return s.mem_pct || 0; });
+  var loadSeries = samples.map(function(s) { return (s.load && s.load[0]) || 0; });
+  var leanRssSeries = samples.map(function(s) { return s.lean_rss_gb || 0; });
+
+  var staleClass = stale ? ' gauge-stale' : '';
+  var cpuColor = latest.cpu_avg > 80 ? '#E24B4A' : latest.cpu_avg > 50 ? '#BA7517' : '#1D9E75';
+  var memColor = latest.mem_pct > 85 ? '#E24B4A' : latest.mem_pct > 60 ? '#BA7517' : '#1D9E75';
+
+  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? '#E24B4A' : '#534AB7';
+  var leanCountSeries = samples.map(function(s) { return s.lean_count || 0; });
+  var building = latest.lake_building;
+  var leanActive = latest.lean_count > 0;
+
+  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? '#E24B4A' : '#534AB7';
+  var building = latest.lake_building;
+  var leanActive = latest.lean_count > 0;
+
+  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? '#E24B4A' : '#534AB7';
+  var building = latest.lake_building;
+  var leanActive = latest.lean_count > 0;
+  var leanColor = building ? '#1D9E75' : leanActive ? '#185FA5' : 'var(--text3)';
+  var cores = (latest.cpu_per && latest.cpu_per.length) || 0;
+
+  var html = '<div class="sysmetrics-widget' + staleClass + '">';
+
+  // Row 1: Lean status dot+label | CPU sparkline | MEM bar | LOAD
+  html += '<div class="sysmetrics-row">';
+  // Lean indicator — left anchor
+  html += '<span style="display:flex;align-items:center;gap:5px;flex-shrink:0;margin-right:4px">';
+  if (building) {
+    html += '<span class="sysmetrics-dot sysmetrics-dot-active"></span>'
+      + '<span class="sysmetrics-label" style="color:#1D9E75;min-width:0;font-size:9px">LAKE BUILD</span>';
+  } else if (leanActive) {
+    html += '<span class="sysmetrics-dot sysmetrics-dot-lean"></span>'
+      + '<span class="sysmetrics-label" style="color:#185FA5;min-width:0;font-size:9px">LEAN ACTIVE</span>';
+  } else {
+    html += '<span class="sysmetrics-dot sysmetrics-dot-idle"></span>'
+      + '<span class="sysmetrics-label" style="min-width:0;opacity:0.35;font-size:9px">LEAN IDLE</span>';
+  }
+  if (leanActive) {
+    html += '<span class="sysmetrics-val" style="color:' + leanColor + '">'
+      + latest.lean_count + ' procs</span>'
+      + '<span class="sysmetrics-val" style="color:' + leanColor + '">'
+      + latest.lean_rss_gb + ' GB</span>';
+  }
+  html += '</span>';
+  // System stats — fill remaining space
+  html += '<div class="sysmetrics-cell">'
+    + '<span class="sysmetrics-label">CPU</span>'
+    + sparklineSvg(cpuSeries, 80, 14, cpuColor)
+    + '<span class="sysmetrics-val" style="color:' + cpuColor + '">' + latest.cpu_avg + '%</span>'
+    + '</div>'
+    + '<div class="sysmetrics-cell">'
+    + '<span class="sysmetrics-label">MEM</span>'
+    + '<div class="sysmetrics-bar"><div class="context-meter-fill" style="width:' + latest.mem_pct + '%;background:' + memColor + '"></div></div>'
+    + '<span class="sysmetrics-val" style="color:' + memColor + '">' + latest.mem_used_gb + '/' + latest.mem_total_gb + 'G</span>'
+    + '</div>'
+    + '<div class="sysmetrics-cell">'
+    + '<span class="sysmetrics-label">LOAD</span>'
+    + sparklineSvg(loadSeries, 80, 14, loadColor)
+    + '<span class="sysmetrics-val" style="color:' + loadColor + '">'
+    + (latest.load ? latest.load[0] : '--') + '/' + cores
+    + '</span>'
+    + '</div>'
+    + '</div>';
+
+  // Row 2: Module tags (if compiling) | core heatmap
+  html += '<div class="sysmetrics-row" style="gap:2px">';
+  // Module tags — left, prominent when building
+  if (latest.lean_procs && latest.lean_procs.length > 0) {
+    html += '<span class="sysmetrics-modules" style="margin-right:8px">';
+    latest.lean_procs.slice(0, 6).forEach(function(lp) {
+      if (lp.module) {
+        html += '<span class="sysmetrics-module" title="PID ' + lp.pid + ' | ' + lp.rss_mb + ' MB">'
+          + esc(lp.module.replace('PhysProof.','')) + '</span>';
+      }
+    });
+    html += '</span>';
+  }
+  // Core heatmap
+  html += '<span class="sysmetrics-label" style="margin-right:2px;flex-shrink:0;min-width:0">' + cores + ' cores</span>';
+  if (latest.cpu_per && latest.cpu_per.length > 1) {
+    latest.cpu_per.forEach(function(pct) {
+      var r = pct > 80 ? 226 : pct > 50 ? 186 : pct > 20 ? 29 : 40;
+      var g = pct > 80 ? 75 : pct > 50 ? 117 : pct > 20 ? 158 : 60;
+      var b = pct > 80 ? 74 : pct > 50 ? 23 : pct > 20 ? 117 : 60;
+      html += '<div class="sysmetrics-core" style="background:rgb(' + r + ',' + g + ',' + b + ')" title="Core ' + pct + '%"></div>';
+    });
+  }
+  // Kernel + uptime
+  var uptimeStr = '';
+  if (latest.uptime) {
+    var us = latest.uptime;
+    var ud = Math.floor(us / 86400); us %= 86400;
+    var uh = Math.floor(us / 3600); us %= 3600;
+    var um = Math.floor(us / 60);
+    uptimeStr = (ud > 0 ? ud + 'd ' : '') + uh + 'h ' + um + 'm';
+  }
+  html += '<span style="margin-left:8px;display:flex;align-items:center;gap:6px;flex-shrink:0;color:var(--text3);font-size:8px">';
+  if (latest.kernel) {
+    html += '<span>' + esc(latest.kernel) + '</span>';
+  }
+  if (uptimeStr) {
+    html += '<span>up ' + esc(uptimeStr) + '</span>';
+  }
+  html += '</span>';
+  html += '</div>';
+
+  html += '</div>';
+  return html;
 }
 
 function renderLiveView() {
@@ -3751,15 +4015,16 @@ function renderLiveView() {
     + ctxBar
     + '<div style="font-size:9px;color:var(--text3);white-space:nowrap">' + evts.length + ' events</div>'
     + '</div>'
+    + renderSysmetricsWidget()
     + '<div id="event-filters" style="padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border)">'
     + ['all','proved','insight','hypothesis','strategy','attempt','error','code','build','session','milestone'].map(function(f) {
-        var fc = f === 'hypothesis' ? '#f59e0b' : (TYPE_COLORS[f] || 'var(--text3)');
+        var fc = TYPE_COLORS[f] || 'var(--text3)';
         return '<button class="nav-link event-filter-btn' + (f === 'all' ? ' active' : '') + '" data-filter="' + f + '" style="font-size:8px;padding:2px 8px' + (f !== 'all' ? ';border-color:' + fc + '44' : '') + '">' + f + '</button>';
       }).join('')
     + '</div>'
     + '<div id="event-list">'
     + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
-    + evts.filter(function(e) { return e.type !== 'context' && e.type !== 'limits'; }).slice(0, 100).map(function(e) {
+    + evts.filter(function(e) { return e.type !== 'context' && e.type !== 'limits'; }).slice(0, 200).map(function(e) {
         return '<div class="event ev-' + esc(e.type) + '">'
           + '<div class="event-top">'
           + '<div class="event-icon">' + (ICONS[e.type] || '\\u00b7') + '</div>'
@@ -3860,7 +4125,7 @@ function navigateTo(viewId) {
   if (viewId === currentView) return;
   currentView = viewId;
   syncAPP();
-  var pathMap = { graph: '/', live: '/live' };
+  var pathMap = { graph: '/', live: '/live', learn: '/learn' };
   history.pushState({ view: viewId }, '', pathMap[viewId]);
   document.title = VIEW_TITLES[viewId] || 'PhysProof';
   renderHeader();
@@ -3868,11 +4133,338 @@ function navigateTo(viewId) {
   renderCurrentView();
 }
 
+// ============================================================
+// Learn View
+// ============================================================
+
+var LEARN_DIAGRAMS = [
+  {name:"yang-mills-overview",title:"Yang-Mills Mass Gap",desc:"The Clay Millennium Prize Problem: two attack strategies, three requirements, and why it matters for the universe.",tags:["target","physics"]},
+  {name:"spectral-theory-tower",title:"Spectral Theory Tower",desc:"The hierarchy from unbounded operators to Stone\u2019s theorem \u2014 the critical path to defining the mass gap.",tags:["analysis"]},
+  {name:"fiber-bundle-anatomy",title:"Fiber Bundle Anatomy",desc:"Principal G-bundles, connections, curvature, and gauge transformations \u2014 the geometric language of forces.",tags:["geometry"]},
+  {name:"wightman-axioms",title:"The Wightman Axioms",desc:"Seven axioms that mathematically define what a quantum field theory IS. The foundation of rigorous QFT.",tags:["physics"]},
+  {name:"mass-gap-spectrum",title:"What Is a Mass Gap?",desc:"Visualizing the energy spectrum with and without a gap, and why it explains quark confinement.",tags:["physics","target"]},
+  {name:"fock-space-ccr",title:"Fock Space & CCR",desc:"Creation/annihilation operators, the quantum harmonic oscillator, and how particles emerge from fields.",tags:["physics","analysis"]},
+  {name:"phase-architecture",title:"PhysProof Architecture",desc:"Three parallel tracks (Analysis, Geometry, Prerequisites) converging at the Millennium Prize.",tags:["meta"]},
+  {name:"it-from-bit",title:"It from Bit",desc:"Wheeler\u2019s radical thesis: if the mass gap exists, a Brainfuck program can detect it.",tags:["computation","physics"]},
+  {name:"classical-to-quantum",title:"Classical to Quantum to QFT",desc:"The conceptual journey from Newton\u2019s mechanics through quantum mechanics to quantum field theory.",tags:["physics"]},
+  {name:"spectral-gap-hierarchy",title:"Spectral Gap Hierarchy",desc:"From crystal band gaps to lattice gauge theory to the continuum Yang-Mills mass gap.",tags:["physics","analysis"]},
+  {name:"parallel-transport-interactive",title:"Parallel Transport (Animated)",desc:"Watch how curvature arises: transport a vector around a loop and it comes back rotated.",tags:["geometry"]},
+  {name:"os-reconstruction",title:"OS Reconstruction",desc:"The bridge from Euclidean to Minkowski QFT: Wick-rotate time, prove reflection positivity, reconstruct Wightman axioms.",tags:["physics"]},
+  {name:"poincare-group",title:"The Poincar\u00e9 Group",desc:"The symmetry group of spacetime: R\u2074 \u22ca SO\u207a(1,3), Wigner classification, and mass gap connection.",tags:["physics","analysis"]},
+  {name:"proof-progress",title:"Proof Progress",desc:"Overall 58% progress, phase breakdown, timeline, and key milestones from 61 sessions.",tags:["meta"]}
+];
+
+var LEARN_TAG_COLORS = {analysis:"#00d4ff",geometry:"#aa66ff",physics:"#ff6600",target:"#ffd700",meta:"#00ff88",computation:"#00ff88"};
+
+function renderLearnView() {
+  var content = document.getElementById('content');
+  if (!content) { console.error('LEARN: no content div'); return; }
+  content.style.overflow = 'auto';
+  content.style.padding = '0';
+  var ff = 'font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif';
+
+  // Section tabs: Diagrams | Documents
+  var html = '<div style="max-width:100%;padding:24px 30px 0;' + ff + '">'
+    + '<div style="display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:16px">'
+    + '<button id="learn-tab-diagrams" class="learn-tab" style="padding:10px 24px;font-size:14px;font-weight:600;color:var(--cyan);background:none;border:none;border-bottom:2px solid var(--cyan);cursor:pointer;' + ff + '">Diagrams</button>'
+    + '<button id="learn-tab-documents" class="learn-tab" style="padding:10px 24px;font-size:14px;font-weight:500;color:var(--text2);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;' + ff + '">Documents</button>'
+    + '</div></div>';
+
+  // Diagrams section
+  html += '<div id="learn-diagrams-section">';
+  html += '<div style="max-width:100%;padding:0 30px;' + ff + '">'
+    + '<p style="color:#888;font-size:13px;line-height:1.7;margin-bottom:8px">'
+    + 'Explore the physics and mathematics behind PhysProof through interactive diagrams. '
+    + 'Each diagram explains a core concept \u2014 from the Yang-Mills mass gap problem to the '
+    + 'spectral theory that underpins quantum mechanics. Click any card to view full size.</p></div>';
+
+  html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;padding:16px 30px 40px;max-width:100%;' + ff + '">';
+
+  LEARN_DIAGRAMS.forEach(function(d) {
+    var tags = d.tags.map(function(t) {
+      var c = LEARN_TAG_COLORS[t] || '#888';
+      return '<span style="font-size:10px;padding:2px 8px;border-radius:10px;border:1px solid ' + c + '44;color:' + c + '">' + t + '</span>';
+    }).join(' ');
+
+    html += '<div class="learn-card" data-diagram="' + d.name + '" style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.3s">'
+      + '<div style="width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center">'
+      + '<img src="/api/diagram/' + d.name + '" alt="' + d.title + '" loading="lazy" style="width:100%;height:100%;object-fit:contain" onerror="this.style.display=&quot;none&quot;">'
+      + '</div>'
+      + '<div style="padding:14px 16px">'
+      + '<div style="font-size:14px;font-weight:600;margin-bottom:4px;color:var(--text)">' + d.title + '</div>'
+      + '<div style="font-size:11.5px;color:var(--text2);line-height:1.5">' + d.desc + '</div>'
+      + '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">' + tags + '</div>'
+      + '</div></div>';
+  });
+
+  html += '</div></div>';
+
+  // Documents section (hidden by default, populated via API)
+  html += '<div id="learn-documents-section" style="display:none;padding:0 30px 40px;' + ff + '">'
+    + '<p style="color:#888;font-size:13px;line-height:1.7;margin-bottom:16px">'
+    + 'Research reports generated from Hypothesis annotations. Tag any page with <code style="background:var(--bg);padding:2px 6px;border-radius:4px;font-size:12px">phys-docs</code> '
+    + 'to trigger deep scholarly research across arXiv, Semantic Scholar, OpenAlex, and Crossref.</p>'
+    + '<div id="learn-documents-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:20px"></div>'
+    + '<div id="learn-documents-empty" style="display:none;text-align:center;padding:60px 20px;color:var(--text2)">'
+    + '<div style="font-size:48px;margin-bottom:16px;opacity:0.3">&#128218;</div>'
+    + '<div style="font-size:15px;margin-bottom:8px">No research reports yet</div>'
+    + '<div style="font-size:12px;color:#666">Annotate a page with the <code style="background:var(--bg);padding:2px 6px;border-radius:4px">phys-docs</code> tag on Hypothesis to generate one.</div>'
+    + '</div></div>';
+
+  // Fullscreen overlay — scrollable both directions for large diagrams
+  html += '<div id="learn-fs" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:#0a0a1aee;z-index:1000;overflow:auto;padding:20px 40px 60px;backdrop-filter:blur(10px)">'
+    + '<div id="learn-fs-close" style="position:fixed;top:20px;right:30px;color:#ffffff88;font-size:28px;cursor:pointer;z-index:1002;background:#0d1117dd;border:1px solid #ffffff22;border-radius:8px;padding:4px 14px">&times;</div>'
+    + '<img id="learn-fs-img" src="" style="display:block;max-width:none;min-width:min(95vw,1400px);margin:0 auto" alt="">'
+    + '</div>';
+
+  // Report fullscreen overlay — renders markdown report
+  html += '<div id="learn-report-fs" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:#0a0a1aee;z-index:1000;overflow:auto;backdrop-filter:blur(10px)">'
+    + '<div style="max-width:900px;margin:0 auto;padding:40px 50px 80px">'
+    + '<div id="learn-report-close" style="position:fixed;top:20px;right:30px;color:#ffffff88;font-size:28px;cursor:pointer;z-index:1002;background:#0d1117dd;border:1px solid #ffffff22;border-radius:8px;padding:4px 14px">&times;</div>'
+    + '<div id="learn-report-content" style="color:var(--text);font-size:14px;line-height:1.8"></div>'
+    + '</div></div>';
+
+  content.innerHTML = html;
+
+  // Tab switching
+  var tabDiagrams = document.getElementById('learn-tab-diagrams');
+  var tabDocuments = document.getElementById('learn-tab-documents');
+  var secDiagrams = document.getElementById('learn-diagrams-section');
+  var secDocuments = document.getElementById('learn-documents-section');
+
+  function switchTab(tab) {
+    var isDiagrams = (tab === 'diagrams');
+    tabDiagrams.style.color = isDiagrams ? 'var(--cyan)' : 'var(--text2)';
+    tabDiagrams.style.borderBottomColor = isDiagrams ? 'var(--cyan)' : 'transparent';
+    tabDiagrams.style.fontWeight = isDiagrams ? '600' : '500';
+    tabDocuments.style.color = isDiagrams ? 'var(--text2)' : 'var(--cyan)';
+    tabDocuments.style.borderBottomColor = isDiagrams ? 'transparent' : 'var(--cyan)';
+    tabDocuments.style.fontWeight = isDiagrams ? '500' : '600';
+    secDiagrams.style.display = isDiagrams ? '' : 'none';
+    secDocuments.style.display = isDiagrams ? 'none' : '';
+    if (!isDiagrams) loadDocuments();
+  }
+
+  tabDiagrams.addEventListener('click', function() { switchTab('diagrams'); });
+  tabDocuments.addEventListener('click', function() { switchTab('documents'); });
+
+  // Bind diagram card clicks
+  content.querySelectorAll('.learn-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+      var name = card.getAttribute('data-diagram');
+      var fs = document.getElementById('learn-fs');
+      document.getElementById('learn-fs-img').src = '/api/diagram/' + name;
+      fs.style.display = 'block';
+      fs.scrollTop = 0;
+      fs.scrollLeft = 0;
+      document.body.style.overflow = 'hidden';
+    });
+    card.addEventListener('mouseenter', function() { card.style.borderColor = 'var(--cyan)'; card.style.transform = 'translateY(-2px)'; card.style.boxShadow = '0 8px 30px #00d4ff11'; });
+    card.addEventListener('mouseleave', function() { card.style.borderColor = 'var(--border)'; card.style.transform = ''; card.style.boxShadow = ''; });
+  });
+
+  // Bind fullscreen close (diagrams)
+  var fs = document.getElementById('learn-fs');
+  document.getElementById('learn-fs-close').addEventListener('click', function() {
+    fs.style.display = 'none'; document.body.style.overflow = '';
+  });
+  fs.addEventListener('click', function(e) {
+    if (e.target === fs) { fs.style.display = 'none'; document.body.style.overflow = ''; }
+  });
+
+  // Bind report fullscreen close
+  var rfs = document.getElementById('learn-report-fs');
+  document.getElementById('learn-report-close').addEventListener('click', function() {
+    rfs.style.display = 'none'; document.body.style.overflow = '';
+  });
+  rfs.addEventListener('click', function(e) {
+    if (e.target === rfs) { rfs.style.display = 'none'; document.body.style.overflow = ''; }
+  });
+
+  // Escape key for both overlays
+  document.addEventListener('keydown', function learnEsc(e) {
+    if (e.key === 'Escape') {
+      if (rfs.style.display !== 'none') { rfs.style.display = 'none'; document.body.style.overflow = ''; }
+      else if (fs.style.display !== 'none') { fs.style.display = 'none'; document.body.style.overflow = ''; }
+    }
+  });
+}
+
+function loadDocuments() {
+  var grid = document.getElementById('learn-documents-grid');
+  var empty = document.getElementById('learn-documents-empty');
+  if (!grid) return;
+
+  // Show loading state
+  grid.innerHTML = '<div style="color:var(--text2);padding:20px">Loading reports...</div>';
+
+  fetch('/api/reports').then(function(r) { return r.json(); }).then(function(reports) {
+    if (!reports || reports.length === 0) {
+      grid.innerHTML = '';
+      empty.style.display = '';
+      return;
+    }
+    empty.style.display = 'none';
+    var AGENT_COLORS = {literature_search:'#00d4ff',citation_graph:'#aa66ff',context_analysis:'#ff6600',related_work:'#ffd700',open_problems:'#ff4466'};
+    var cards = '';
+    reports.forEach(function(r) {
+      var date = (r.created || '').slice(0, 10);
+      var agentTags = (r.agents_used || []).map(function(a) {
+        var c = AGENT_COLORS[a] || '#888';
+        var label = a.replace(/_/g, ' ');
+        return '<span style="font-size:9px;padding:2px 6px;border-radius:8px;border:1px solid ' + c + '44;color:' + c + '">' + label + '</span>';
+      }).join(' ');
+
+      cards += '<div class="doc-card" data-report-id="' + (r.id || '') + '" style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;cursor:pointer;transition:all 0.3s">'
+        + '<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px">'
+        + '<div style="font-size:14px;font-weight:600;color:var(--text);flex:1">' + escHtml(r.title || 'Untitled Report') + '</div>'
+        + '<div style="font-size:11px;color:var(--text2);white-space:nowrap;margin-left:12px">' + date + '</div>'
+        + '</div>'
+        + (r.user_comment ? '<div style="font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:10px;font-style:italic">' + escHtml(r.user_comment).slice(0, 200) + '</div>' : '')
+        + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
+        + agentTags
+        + '<span style="font-size:10px;color:var(--text2);margin-left:auto">' + (r.paper_count || 0) + ' papers</span>'
+        + '</div></div>';
+    });
+    grid.innerHTML = cards;
+
+    // Bind report card clicks
+    grid.querySelectorAll('.doc-card').forEach(function(card) {
+      card.addEventListener('click', function() {
+        var id = card.getAttribute('data-report-id');
+        if (id) openReport(id);
+      });
+      card.addEventListener('mouseenter', function() { card.style.borderColor = 'var(--cyan)'; card.style.transform = 'translateY(-2px)'; card.style.boxShadow = '0 8px 30px #00d4ff11'; });
+      card.addEventListener('mouseleave', function() { card.style.borderColor = 'var(--border)'; card.style.transform = ''; card.style.boxShadow = ''; });
+    });
+  }).catch(function(err) {
+    grid.innerHTML = '<div style="color:#ff4466;padding:20px">Failed to load reports: ' + err.message + '</div>';
+  });
+}
+
+function openReport(reportId) {
+  var rfs = document.getElementById('learn-report-fs');
+  var rc = document.getElementById('learn-report-content');
+  if (!rfs || !rc) return;
+
+  rc.innerHTML = '<div style="color:var(--text2);padding:40px;text-align:center">Loading report...</div>';
+  rfs.style.display = 'block';
+  rfs.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+
+  fetch('/api/report/' + reportId).then(function(r) { return r.json(); }).then(function(report) {
+    if (!report || !report.markdown) {
+      rc.innerHTML = '<div style="color:#ff4466;padding:40px">Report not found.</div>';
+      return;
+    }
+    rc.innerHTML = renderMarkdownToHtml(report.markdown);
+  }).catch(function(err) {
+    rc.innerHTML = '<div style="color:#ff4466;padding:40px">Failed to load report: ' + err.message + '</div>';
+  });
+}
+
+function renderMarkdownToHtml(md) {
+  // Simple markdown renderer for research reports
+  var html = '';
+  var lines = md.split('\\n');
+  var inList = false;
+  var inCode = false;
+  var inBlockquote = false;
+
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i];
+
+    // Code blocks (use charCode 96 for backtick to avoid breaking template literal)
+    var bt3 = String.fromCharCode(96,96,96);
+    if (line.indexOf(bt3) === 0) {
+      if (inCode) { html += '</pre>'; inCode = false; }
+      else { html += '<pre style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:16px;overflow-x:auto;font-size:12px;line-height:1.6">'; inCode = true; }
+      continue;
+    }
+    if (inCode) { html += escHtml(line) + '\\n'; continue; }
+
+    // Close blockquote if we leave it
+    if (inBlockquote && !line.match(/^\\s*>/)) {
+      html += '</blockquote>';
+      inBlockquote = false;
+    }
+
+    // Close list if we leave it
+    if (inList && !line.match(/^\\s*[-*\\d]/) && line.trim() !== '') {
+      html += '</ul>';
+      inList = false;
+    }
+
+    // Empty line
+    if (line.trim() === '') {
+      if (inList) { html += '</ul>'; inList = false; }
+      continue;
+    }
+
+    // Headers
+    if (line.match(/^# /)) {
+      html += '<h1 style="font-size:24px;font-weight:700;color:var(--cyan);margin:32px 0 16px;border-bottom:1px solid var(--border);padding-bottom:8px">' + inlineMarkdown(line.slice(2)) + '</h1>';
+    } else if (line.match(/^## /)) {
+      html += '<h2 style="font-size:18px;font-weight:600;color:var(--text);margin:28px 0 12px">' + inlineMarkdown(line.slice(3)) + '</h2>';
+    } else if (line.match(/^### /)) {
+      html += '<h3 style="font-size:15px;font-weight:600;color:var(--text);margin:20px 0 8px">' + inlineMarkdown(line.slice(4)) + '</h3>';
+    }
+    // Blockquotes
+    else if (line.match(/^\\s*>/)) {
+      if (!inBlockquote) { html += '<blockquote style="border-left:3px solid var(--cyan);padding:8px 16px;margin:12px 0;color:var(--text2);font-style:italic">'; inBlockquote = true; }
+      html += inlineMarkdown(line.replace(/^\\s*>\\s?/, '')) + '<br>';
+    }
+    // List items
+    else if (line.match(/^\\s*[-*] /)) {
+      if (!inList) { html += '<ul style="margin:8px 0;padding-left:24px">'; inList = true; }
+      html += '<li style="margin:4px 0;color:var(--text);font-size:13px;line-height:1.6">' + inlineMarkdown(line.replace(/^\\s*[-*] /, '')) + '</li>';
+    }
+    else if (line.match(/^\\s*\\d+\\. /)) {
+      if (!inList) { html += '<ul style="margin:8px 0;padding-left:24px;list-style:decimal">'; inList = true; }
+      html += '<li style="margin:4px 0;color:var(--text);font-size:13px;line-height:1.6">' + inlineMarkdown(line.replace(/^\\s*\\d+\\.\\s/, '')) + '</li>';
+    }
+    // Paragraph
+    else {
+      html += '<p style="margin:8px 0;color:var(--text);font-size:13px;line-height:1.7">' + inlineMarkdown(line) + '</p>';
+    }
+  }
+
+  if (inList) html += '</ul>';
+  if (inBlockquote) html += '</blockquote>';
+  if (inCode) html += '</pre>';
+
+  return html;
+}
+
+function inlineMarkdown(text) {
+  // Bold
+  text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  // Italic
+  text = text.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  // Code (use RegExp constructor to avoid backtick in template literal)
+  var bt = String.fromCharCode(96);
+  text = text.replace(new RegExp(bt + '([^' + bt + ']+)' + bt, 'g'), '<code style="background:var(--bg);padding:1px 5px;border-radius:3px;font-size:12px">$1</code>');
+  // Links
+  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">$1</a>');
+  return text;
+}
+
+function escHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
 function renderCurrentView() {
+  var content = document.getElementById('content');
+  if (content) {
+    content.style.overflow = (currentView === 'learn') ? 'auto' : 'hidden';
+    content.style.padding = (currentView === 'learn') ? '0' : '0 20px';
+  }
   if (currentView === 'graph') {
     renderGraphView();
   } else if (currentView === 'live') {
     renderLiveView();
+  } else if (currentView === 'learn') {
+    renderLearnView();
   }
 }
 
@@ -3900,20 +4492,49 @@ async function fetchData(retries) {
   if (retries === undefined) retries = 2;
   try {
     var [resp, refResp] = await Promise.all([
-      fetch('/api/state?include=sessions,events'),
+      fetch('/api/state?include=sessions,events,sysmetrics'),
       refData ? Promise.resolve(null) : fetch('/api/references').catch(function() { return null; })
     ]);
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     var newData = await resp.json();
     if (refResp && refResp.ok) refData = await refResp.json();
 
-    // Skip full re-render if data hasn't changed (same lastSync, lastActivity, and event count)
-    if (appData && appData.lastSync && newData.lastSync && appData.lastSync === newData.lastSync
-        && appData.lastActivity === newData.lastActivity
-        && (appData.events || []).length === (newData.events || []).length) {
-      // Still update gauge data and age labels (they change every poll even when data doesn't)
+    // Determine what actually changed (ignore lastActivity — sysmetrics updates it every 5s)
+    var syncChanged = !appData || !appData.lastSync || appData.lastSync !== newData.lastSync;
+    var eventsChanged = !appData || (appData.events || []).length !== (newData.events || []).length;
+    var sessionsChanged = !appData || (appData.sessions || []).length !== (newData.sessions || []).length;
+
+    // Always update gauge data in-place (cheap, no DOM rebuild)
+    if (appData) {
       appData.contextUsage = newData.contextUsage;
       appData.usageLimits = newData.usageLimits;
+    }
+
+    // Sysmetrics: always patch in-place (never triggers full re-render)
+    var oldSm = appData && appData.sysmetrics;
+    var newSm = newData.sysmetrics;
+    if (newSm && (!oldSm || newSm.length !== oldSm.length
+        || (newSm.length && oldSm.length && newSm[newSm.length-1].ts !== oldSm[oldSm.length-1].ts))) {
+      if (appData) appData.sysmetrics = newSm;
+      var existingWidget = document.querySelector('.sysmetrics-widget');
+      if (existingWidget) {
+        // Temporarily set appData.sysmetrics for the render function
+        var savedSm = appData ? appData.sysmetrics : null;
+        if (appData) appData.sysmetrics = newSm;
+        var newHtml = renderSysmetricsWidget();
+        if (newHtml) {
+          var tmp = document.createElement('div');
+          tmp.innerHTML = newHtml;
+          existingWidget.replaceWith(tmp.firstChild);
+        }
+        if (appData) appData.sysmetrics = savedSm || newSm;
+      }
+    }
+
+    // Skip full re-render if only sysmetrics/gauges changed
+    if (appData && !syncChanged && !eventsChanged && !sessionsChanged) {
+      appData.lastActivity = newData.lastActivity;
+      appData.sysmetrics = newSm || oldSm;
       updateGaugeAgeLabels();
       return;
     }
@@ -3964,8 +4585,12 @@ async function fetchData(retries) {
       await new Promise(function(r) { setTimeout(r, 1000); });
       return fetchData(retries - 1);
     }
-    document.getElementById('content').innerHTML =
-      '<div class="error">Failed to load: ' + esc(err.message) + '</div>';
+    // Only show error if we have no data at all (first load failure)
+    if (!appData) {
+      document.getElementById('content').innerHTML =
+        '<div class="error">Failed to load: ' + esc(err.message) + '</div>';
+    }
+    // If we already have data, silently keep showing it — next poll will retry
   }
 }
 
@@ -4176,7 +4801,12 @@ history.replaceState({ view: currentView }, '', window.location.pathname);
 // Initial render with loading state
 renderHeader();
 document.getElementById('footer').innerHTML = WHEELER_QUOTE;
-document.getElementById('content').innerHTML = '<div class="loading">Loading PhysProof state...</div>';
+// Learn view doesn't need data — render it immediately; other views show loading
+if (currentView === 'learn') {
+  renderLearnView();
+} else {
+  document.getElementById('content').innerHTML = '<div class="loading">Loading PhysProof state...</div>';
+}
 
 // Fetch data and render
 fetchData();

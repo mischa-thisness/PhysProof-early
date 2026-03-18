@@ -546,23 +546,22 @@ Always keep in mind: **physical realism vs mathematical abstraction**. A definit
 The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** — each session should build on prior sessions, avoid repeating mistakes, and expand the frontier of what's been formally verified. The session journal, sorry-db, and this audit protocol are the institutional memory.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-17T23:40:27-06:00 -->
+<!-- Last updated: 2026-03-18T16:47:58-06:00 -->
 
 ## Current Project State
 
 ### Build
-warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:760:8: declaration uses `sorry`
-error: Lean exited with code 1
-Some required targets logged failures:
-- PhysProof.Foundations.ItFromBit.GapCorrectness
-error: build failed
-build not run
+info: PhysProof.lean:99:0: -- Found 0 errors in 1217 declarations (plus 1981 automatically generated ones) in PhysProof with 1 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8194 jobs).
 
 ### Sorry Stats
-- Open: 137
-- Done: 189 (genuine proofs)
-- Vacuous: 2 (trivial/True — not real proofs)
-- Ready: 137
+- Open: 142
+- Done: 171 (genuine proofs)
+- Vacuous: 0 (trivial/True — not real proofs)
+- Ready: 142
 - Blocked: 0
 - Stuck: 0
 
@@ -581,10 +580,12 @@ build not run
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       60 sessions
+       62 sessions
 
 ### Next Priority
-1. Re-attempt GapCorrectness scan loop carefully
-2. Continue Lagrangian first_variation chain
-3. Attack FockSpace symmetrization projector (TensorPowerHilbert → SymmetricPower bridge)
-4. Continue reducing ~136 open sorrys
+1. Recalibrate sorry-db difficulty ratings (many "trivial" are actually hard)
+2. Attack `liealgebra_dim` (SO(n): dim = n(n-1)/2) — clean linear algebra, basis construction
+3. Attack `liealgebra_dim` (SU(n): dim = n²-1) — similar but over ℂ, needs real dimension
+4. Consider defining `lieDim` via the DynkinType classification to unblock `lieDim_pos`
+5. Look for sorrys in ItFromBit files (should be computable, possibly simpler)
+6. Consider parallel session for medium-difficulty targets across multi

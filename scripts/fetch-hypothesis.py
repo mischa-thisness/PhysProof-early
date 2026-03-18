@@ -63,7 +63,7 @@ def api_request(method, path, token, data=None):
 
 
 def fetch_annotations(token):
-    """Fetch all annotations tagged 'phys'."""
+    """Fetch annotations tagged 'phys', excluding any already tagged 'phys-ingested'."""
     annotations = []
     offset = 0
     while True:
@@ -78,7 +78,13 @@ def fetch_annotations(token):
         if len(annotations) >= result.get("total", 0):
             break
         offset += len(result["rows"])
-    return annotations
+    # Exclude annotations that already have the ingested tag (retag may have partially failed,
+    # or the API returned them because they still have both tags)
+    filtered = [a for a in annotations if INGESTED_TAG not in a.get("tags", [])]
+    if len(filtered) < len(annotations):
+        skipped = len(annotations) - len(filtered)
+        print(f"({skipped} already-ingested annotations skipped)", file=sys.stderr)
+    return filtered
 
 
 def retag_annotation(token, annotation):
@@ -148,35 +154,40 @@ def format_markdown(annotations):
 
 
 def emit_events(annotations, session_id):
-    """Emit dashboard events for each annotation."""
+    """Emit a single consolidated dashboard event summarizing all annotations."""
     emit_script = os.path.join(os.path.dirname(__file__), "emit.sh")
-    if not os.path.exists(emit_script):
+    if not os.path.exists(emit_script) or not annotations:
         return
 
+    # Build a single summary message
+    summaries = []
     for ann in annotations:
-        quote = extract_quote(ann)
         comment = ann.get("text", "").strip()
         doc = ann.get("document", {})
         titles = doc.get("title", [])
-        title = titles[0] if titles else ann.get("uri", "")
-
-        # Build message: quote + comment
-        parts = [f"[hypothesis] {title}"]
-        if quote:
-            q = quote[:250] if len(quote) > 250 else quote
-            parts.append(f'"{q}"')
+        title = titles[0] if titles else ""
+        # Short summary per annotation
         if comment:
-            parts.append(comment)
-        msg = " — ".join(parts)
+            summaries.append(comment[:120])
+        elif title:
+            summaries.append(title[:120])
 
-        try:
-            subprocess.run(
-                [emit_script, "insight", session_id, msg],
-                timeout=5,
-                capture_output=True,
-            )
-        except Exception:
-            pass
+    msg = f"[hypothesis] {len(annotations)} annotations ingested"
+    if summaries:
+        # Include first few summaries, truncated to fit 500 char limit
+        preview = "; ".join(summaries[:3])
+        if len(annotations) > 3:
+            preview += f" (+{len(annotations) - 3} more)"
+        msg += f": {preview}"
+
+    try:
+        subprocess.run(
+            [emit_script, "insight", session_id, msg[:500]],
+            timeout=5,
+            capture_output=True,
+        )
+    except Exception:
+        pass
 
 
 def save_annotations_file(annotations):

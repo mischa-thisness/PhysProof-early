@@ -177,13 +177,22 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
     #   /- opens block comment (even in /--)
     #   -/ closes block comment
     #   -- starts line comment ONLY when not inside a block comment
-    def extract_code(line, depth):
-        """Extract code portion of a line, respecting block/line comment nesting.
-        Returns (code_str, new_depth)."""
+    def extract_code(line, depth, in_string=False):
+        """Extract code portion of a line, respecting block/line comment nesting
+        and string literals. Returns (code_str, new_depth, in_string)."""
         code = []
         i = 0
         while i < len(line):
-            if depth > 0:
+            if in_string:
+                # Inside string literal: skip until closing "
+                if line[i] == '\\' and i + 1 < len(line):
+                    i += 2  # skip escaped character
+                elif line[i] == '"':
+                    in_string = False
+                    i += 1
+                else:
+                    i += 1  # skip string content (don't add to code)
+            elif depth > 0:
                 # Inside block comment: only track /- and -/
                 if line[i:i+2] == '/-':
                     depth += 1
@@ -194,23 +203,29 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
                 else:
                     i += 1
             else:
-                # Outside block comment
+                # Outside block comment and string
                 if line[i:i+2] == '/-':
                     depth += 1
                     i += 2
                 elif line[i:i+2] == '--':
                     break  # rest of line is a line comment
+                elif line[i] == '"':
+                    in_string = True
+                    i += 1
                 else:
                     code.append(line[i])
                     i += 1
-        return ''.join(code), depth
+        return ''.join(code), depth, in_string
 
     sorry_lines = []
     comment_depth = 0
+    in_string = False
     for i, line_text in enumerate(lines, 1):
-        code_part, comment_depth = extract_code(line_text, comment_depth)
+        code_part, comment_depth, in_string = extract_code(line_text, comment_depth, in_string)
         if not code_part.strip():
             continue
+        # Strip backtick-quoted identifiers (e.g., `sorry` in metaprogramming)
+        code_part = re.sub(r'`[^`\n]*`', '', code_part)
         # Skip sorry mentions in metadata references
         if 'sorry' in code_part:
             if any(skip in code_part for skip in ['sorry-db', 'sorry-scan', '.sorry', 'SORRY STATUS']):
@@ -367,6 +382,34 @@ for (old_file, old_name), old_entry in old_db.items():
     old_entry['sorry_count'] = 0  # no remaining sorrys for done entries
     entries.append(old_entry)
 
+# Re-derive line numbers for done entries from current source files
+file_content_cache = {}
+for entry in entries:
+    if entry.get('status') != 'done':
+        continue
+    filepath = entry.get('file', '')
+    decl_name = entry.get('decl_name', '')
+    if not filepath or not decl_name or not os.path.exists(filepath):
+        continue
+    if filepath not in file_content_cache:
+        with open(filepath) as f:
+            file_content_cache[filepath] = f.read()
+    content = file_content_cache[filepath]
+    for m in DECL_RE.finditer(content):
+        if m.group(2) == decl_name:
+            entry['line'] = content[:m.start()].count('\n') + 1
+            break
+    else:
+        # Also check anonymous instances by type name
+        if decl_name.startswith('inst_'):
+            type_part = decl_name[5:]
+            ANON_INST_RE2 = re.compile(r'^instance\s+(?=[:({\[])', re.MULTILINE)
+            for m in ANON_INST_RE2.finditer(content):
+                rest = content[m.end():m.end()+300]
+                if type_part.replace('_', ' ') in rest[:100] or type_part in rest[:100]:
+                    entry['line'] = content[:m.start()].count('\n') + 1
+                    break
+
 # Sort by file then line
 entries.sort(key=lambda e: (e.get('file', ''), e.get('line', 0)))
 
@@ -395,7 +438,7 @@ for s in entries:
     sc = s.get('sorry_count', 1)
     if s.get('status') == 'done':
         phase_stats[pk]['done'] += 1
-        phase_stats[pk]['done_tokens'] += sc
+        phase_stats[pk]['done_tokens'] += max(sc, 1)  # at least 1 per resolved entry
     else:
         phase_stats[pk]['open'] += 1
         phase_stats[pk]['open_tokens'] += sc

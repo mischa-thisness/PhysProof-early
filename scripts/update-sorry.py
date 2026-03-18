@@ -55,12 +55,16 @@ def find_sorry(db, name):
 
 def recount_stats(db):
     sorrys = db.get('sorrys', [])
-    open_entries = [s for s in sorrys if s.get('status') != 'done']
+    open_entries = [s for s in sorrys if s.get('status') not in ('done', 'vacuous')]
+    done_entries = [s for s in sorrys if s.get('status') == 'done']
+    vacuous_entries = [s for s in done_entries if s.get('vacuous')]
+    genuine_done = [s for s in done_entries if not s.get('vacuous')]
     old_stats = db.get('stats', {})
     db['stats'] = {
         'total': len(open_entries),
         'total_sorry_tokens': sum(s.get('sorry_count', 1) for s in open_entries),
-        'done': len([s for s in sorrys if s.get('status') == 'done']),
+        'done': len(genuine_done),
+        'vacuous': len(vacuous_entries),
         'ready': len([s for s in sorrys if s.get('status') in ('open', 'ready')]),
         'blocked': len([s for s in sorrys if s.get('status') == 'blocked']),
         'stuck': len([s for s in sorrys if s.get('status') == 'stuck']),

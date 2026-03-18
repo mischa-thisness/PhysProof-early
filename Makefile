@@ -13,7 +13,7 @@
 #   make sorry-ready   List ready-to-attempt sorry's
 #   make latex         Generate publishable LaTeX blueprints
 
-.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint guard-check guard-generate clean
+.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint guard-check guard-generate clean docs-fetch docs-push
 
 help:
 	@echo "PhysProof Commands"
@@ -34,6 +34,8 @@ help:
 	@echo "  make lint          Verify vacuous declaration linter compiles"
 	@echo "  make guard-check   Report assert_no_sorry guard coverage"
 	@echo "  make guard-generate  Insert assert_no_sorry guards from .sorry-db"
+	@echo "  make docs-fetch    Fetch phys-docs annotations from Hypothesis"
+	@echo "  make docs-push     Push research reports to dashboard"
 	@echo "  make audit         Run integrity audit (parse @audit tags)"
 	@echo "  make emit          Emit usage stats to dashboard (auto-queries API)"
 	@echo "  make monitor       Stream CPU/mem/lean metrics to dashboard"
@@ -140,6 +142,12 @@ guard-check:
 
 guard-generate:
 	@python3 scripts/generate-guards.py
+
+docs-fetch:
+	@python3 scripts/fetch-hypothesis-docs.py
+
+docs-push:
+	@bash scripts/push-reports.sh
 
 clean:
 	@lake clean 2>/dev/null || true

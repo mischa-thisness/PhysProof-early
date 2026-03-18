@@ -94,14 +94,11 @@ if [ ! -s "$PAYLOAD_FILE" ]; then
     exit 1
 fi
 
-# Cloudflare KV values have a 25MB limit, but large payloads are slow and wasteful.
-# Warn at 512KB, fail at 2MB.
+# Cloudflare KV values have a 25MB limit. Fail at 5MB as a safety net.
 PAYLOAD_SIZE=$(stat -c%s "$PAYLOAD_FILE" 2>/dev/null || stat -f%z "$PAYLOAD_FILE" 2>/dev/null || echo 0)
-if [ "$PAYLOAD_SIZE" -gt 2097152 ]; then
-    echo "  ❌ Payload too large (${PAYLOAD_SIZE} bytes > 2MB). Truncate CLAUDE.md or sorry-db."
+if [ "$PAYLOAD_SIZE" -gt 5242880 ]; then
+    echo "  ❌ Payload too large (${PAYLOAD_SIZE} bytes > 5MB). Truncate CLAUDE.md or sorry-db."
     exit 1
-elif [ "$PAYLOAD_SIZE" -gt 524288 ]; then
-    echo "  ⚠ Large payload (${PAYLOAD_SIZE} bytes). Consider trimming CLAUDE.md."
 fi
 
 # Resolve DNS via Cloudflare to avoid local DNS overrides

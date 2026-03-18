@@ -50,6 +50,7 @@ functions, making S(ℝ⁴) the universal test function space for QFT.
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -102,3 +103,10 @@ theorem schwartzSpace_denseRange_toLp (n : ℕ)
   SchwartzMap.denseRange_toLpCLM hp
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry schwartzSpace_denseRange_toLp
+end PhysProof
+-- ============================================================
