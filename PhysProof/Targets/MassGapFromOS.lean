@@ -207,19 +207,26 @@ theorem ym_exponential_decay {G : Type*}
 
 /-- The Yang-Mills OS theory satisfies all OS axioms.
 
-    All axiom fields are discharged: schwinger_zero follows from the
-    placeholder Schwinger function (evaluation at origin), and the
-    remaining OS axioms (covariance, reflection positivity, permutation
-    symmetry, cluster decomposition) are currently True placeholders
-    in the OSTheory structure. -/
+    schwinger_zero follows from the placeholder Schwinger function.
+    The 4 OS axioms (covariance, reflection positivity, permutation
+    symmetry, cluster decomposition) are sorry'd — these encode
+    genuine mathematical content that is not yet proved. -/
 noncomputable def ymOSTheory {G : Type*}
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : OSTheory where
   schwingerFn   := ymSchwingerFunction (G := G)
   schwinger_zero := by simp [ymSchwingerFunction]
-  euclidean_covariance := fun _ _ _ => trivial
-  reflection_positivity := fun _ _ _ => trivial
-  permutation_symmetry := fun _ _ => trivial
-  cluster_decomposition := fun _ _ _ => trivial
+  euclidean_covariance := by sorry
+    -- SORRY STATUS: YM Schwinger functions are E(4)-covariant
+    -- DIFFICULTY: hard — requires showing the YM measure is rotation/translation invariant
+  reflection_positivity := by sorry
+    -- SORRY STATUS: YM Schwinger functions satisfy OS reflection positivity
+    -- DIFFICULTY: very-hard — this IS the core of the Euclidean construction
+  permutation_symmetry := by sorry
+    -- SORRY STATUS: YM Schwinger functions are permutation-symmetric
+    -- DIFFICULTY: medium — follows from commutativity of the measure
+  cluster_decomposition := by sorry
+    -- SORRY STATUS: YM correlations cluster at large separation
+    -- DIFFICULTY: very-hard — requires mass gap + exponential decay
 
 /-- Using OS reconstruction, the Yang-Mills theory gives a Wightman QFT
     with a mass gap. -/
