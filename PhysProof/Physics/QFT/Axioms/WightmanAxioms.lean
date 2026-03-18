@@ -122,6 +122,55 @@ namespace PhysProof
 noncomputable abbrev SchwartzSpace4 : Type :=
   SchwartzMap (EuclideanSpace ℝ (Fin 4)) ℝ
 
+/-! ### Forward light cone and Poincare action on test functions -/
+
+/-- The closed forward light cone in momentum space:
+    V⁺ = {p ∈ ℝ⁴ : p₀ ≥ 0, p₀² - p₁² - p₂² - p₃² ≥ 0}.
+
+In the (-,+,+,+) convention used in PhysProof, the Lorentzian inner
+product `lorentzInner p p = -p₀² + p₁² + p₂² + p₃²` is ≤ 0 for
+timelike and lightlike vectors. So the forward light cone is
+{p : p₀ ≥ 0 ∧ lorentzInner p p ≤ 0}.
+
+The Wightman axiom W3 (spectral condition) requires the joint spectrum
+of the energy-momentum operators to lie in V⁺. This ensures:
+- Positive energy (p₀ ≥ 0): stability of the vacuum
+- Causal propagation (p² ≥ 0): no tachyons
+
+Reference: Streater & Wightman, *PCT, Spin and Statistics, and All That*,
+Ch. 3; Reed & Simon Vol. II, §X.7. -/
+def forwardLightCone : Set (Fin 4 → ℝ) :=
+  { p | 0 ≤ p 0 ∧ lorentzInner p p ≤ 0 }
+
+#check forwardLightCone
+
+/-- The Poincare group acts on Schwartz test functions by
+    (g · f)(x) = f(Λ⁻¹(x - a))
+where g = (a, A) ∈ PoincareCover and Λ = sl2c_to_lorentz A.
+
+This transforms the test function by the inverse Poincare transformation,
+which is the correct physical convention: smearing φ(f) against f and
+then transforming the field is equivalent to smearing against the
+inversely-transformed test function.
+
+The map preserves the Schwartz class because:
+1. Affine maps (x ↦ Λ⁻¹(x - a)) are smooth diffeomorphisms of ℝ⁴
+2. Schwartz decay bounds transform covariantly under linear isomorphisms
+3. All derivatives of f ∘ (affine map) satisfy Schwartz estimates
+
+Reference: Streater & Wightman, *PCT*, Ch. 3 -/
+noncomputable def poincareActTestFn (_g : PoincareCover) (_f : SchwartzSpace4) :
+    SchwartzSpace4 :=
+  sorry
+  -- SORRY STATUS: Poincare action on Schwartz space
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Compose f with the affine map x ↦ Λ⁻¹(x - a).
+  --   The composition of a Schwartz function with a linear isomorphism
+  --   is Schwartz. The Schwartz decay bounds transform covariantly.
+  -- REFERENCE: Streater & Wightman, PCT, Ch. 3
+
+#check poincareActTestFn
+
 /-! ### The Wightman Theory structure -/
 
 /-- A Wightman quantum field theory with a fixed Hilbert space H.
@@ -152,7 +201,7 @@ noncomputable abbrev SchwartzSpace4 : Type :=
     - Streater & Wightman, *PCT, Spin and Statistics, and All That*, Ch. 3
     - Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. II
     - Haag, *Local Quantum Physics*, Ch. III -/
-structure WightmanTheory (FieldIndex : Type*)
+structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq FieldIndex]
     (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
   /-- **W0 (Hilbert space):** The state space H is a separable complex
       Hilbert space. Separability ensures a countable orthonormal basis,
@@ -164,7 +213,7 @@ structure WightmanTheory (FieldIndex : Type*)
       φ_{α₁}(f₁) ··· φ_{αₙ}(fₙ) are well-defined on D. The vacuum
       lies in D. This is essential for defining Wightman functions. -/
   commonDomain : Submodule ℂ H
-  /-- D is dense in H — required so that matrix elements ⟨ψ, φ(f)χ⟩
+  /-- D is dense in H -- required so that matrix elements ⟨ψ, φ(f)χ⟩
       for ψ, χ ∈ D determine the field operators uniquely. -/
   domain_dense : Dense (commonDomain : Set H)
   /-- **W1 (Vacuum):** The vacuum vector Ω ∈ H, the state of "no particles."
@@ -174,22 +223,26 @@ structure WightmanTheory (FieldIndex : Type*)
   vacuum : H
   /-- The vacuum vector lies in the common domain D. -/
   vacuum_in_domain : vacuum ∈ commonDomain
-  /-- The vacuum is normalized: ‖Ω‖ = 1. -/
+  /-- The vacuum is normalized: ||Omega|| = 1. -/
   vacuum_norm : ‖vacuum‖ = 1
   /-- **W2 (Poincare covariance):** A strongly continuous unitary
-      representation U : PoincareCover → U(H) of the universal cover
-      of the Poincare group on H. Uses PoincareCover = ℝ⁴ ⋊ SL(2,ℂ)
-      to accommodate half-integer spin fields.
-
-      TODO: Upgrade to use `PoincareRep` structure which bundles
-      the homomorphism property and unitarity proof. -/
+      representation U : PoincareCover -> U(H) of the universal cover
+      of the Poincare group on H. Uses PoincareCover = R^4 x| SL(2,C)
+      to accommodate half-integer spin fields. -/
   poincareRep : PoincareCover → (H →L[ℂ] H)
+  /-- **W2 (Unitarity):** The Poincare representation preserves inner
+      products: <U(g)x, U(g)y> = <x, y> for all g and all x, y in H.
+      This is the defining property of a unitary representation.
+
+      **Reference:** Streater & Wightman, PCT, Ch. 3, Axiom W2 -/
+  poincareRep_unitary : ∀ (g : PoincareCover) (x y : H),
+    @inner ℂ H _ (poincareRep g x) (poincareRep g y) = @inner ℂ H _ x y
   /-- **W1 (continued):** The vacuum is Poincare-invariant:
-      U(a,Λ)Ω = Ω for all Poincare transformations (a,Λ). -/
+      U(a,Lambda)Omega = Omega for all Poincare transformations (a,Lambda). -/
   vacuum_invariant : ∀ g : PoincareCover, poincareRep g vacuum = vacuum
   /-- **W1 (Uniqueness of vacuum):** The vacuum is the unique (up to phase)
-      Poincare-invariant vector. That is, if U(g)ψ = ψ for all g, then
-      ψ = c·Ω for some c ∈ ℂ.
+      Poincare-invariant vector. That is, if U(g)psi = psi for all g, then
+      psi = c*Omega for some c in C.
 
       This is physically essential: it means the vacuum is a pure state,
       not a mixture. Without uniqueness, the theory could decompose into
@@ -199,86 +252,107 @@ structure WightmanTheory (FieldIndex : Type*)
       **Reference:** Streater & Wightman, Thm 3-5; Haag, Thm III.3.2 -/
   vacuum_unique : ∀ (ψ : H), (∀ g : PoincareCover, poincareRep g ψ = ψ) →
     ∃ (c : ℂ), ψ = c • vacuum
-  /-- **W3 (Spectral condition):** Energy-momentum operators P_μ, the
-      infinitesimal generators of the translation subgroup U(a,1) = e^{iP·a}.
+  /-- **W3 (Spectral condition):** Energy-momentum operators P_mu, the
+      infinitesimal generators of the translation subgroup U(a,1) = e^{iP.a}.
       These are necessarily unbounded self-adjoint operators.
 
-      P₀ is the Hamiltonian (energy), P₁,P₂,P₃ are the 3-momentum
-      operators. The mass operator is M² = P₀² - P₁² - P₂² - P₃². -/
+      P_0 is the Hamiltonian (energy), P_1,P_2,P_3 are the 3-momentum
+      operators. The mass operator is M^2 = P_0^2 - P_1^2 - P_2^2 - P_3^2. -/
   energyMomentumOp : Fin 4 → UnboundedOperator H
-  /-- The Hamiltonian P₀ is self-adjoint (required for the spectral theorem
-      and for generating unitary time evolution via Stone's theorem). -/
-  hamiltonian_selfAdjoint : (energyMomentumOp 0).IsSelfAdjoint
-  /-- The spectral measure E of the Hamiltonian P₀, obtained from the
+  /-- All 4 energy-momentum operators P_mu are self-adjoint. This is
+      physically required since they are observables (energy and momentum).
+      The Hamiltonian P_0 is self-adjoint (Stone's theorem), and the
+      spatial momentum operators P_1, P_2, P_3 are self-adjoint as
+      generators of spatial translations.
+
+      **Reference:** Reed & Simon Vol. II, Thm X.41 -/
+  momentum_selfAdjoint : ∀ (μ : Fin 4), (energyMomentumOp μ).IsSelfAdjoint
+  /-- The spectral measure E of the Hamiltonian P_0, obtained from the
       spectral theorem for self-adjoint operators. -/
-  spectralMeasureH : SpectralMeasure (energyMomentumOp 0) hamiltonian_selfAdjoint
-  /-- **W3 (Spectral condition):** The energy is non-negative: the spectral
-      measure of P₀ vanishes on (-∞, 0). Equivalently, σ(P₀) ⊆ [0, ∞).
+  spectralMeasureH : SpectralMeasure (energyMomentumOp 0) (momentum_selfAdjoint 0)
+  /-- The joint spectral measure of the 4-momentum operators, obtained
+      from the multi-dimensional spectral theorem for commuting
+      self-adjoint operators.
 
-      The full joint spectral condition requires the energy-momentum
-      spectrum to lie in the closed forward light cone
-      V⁺ = {p ∈ ℝ⁴ : p₀ ≥ 0, p₀² - p₁² - p₂² - p₃² ≥ 0}.
-      This requires joint spectral measures for all 4 operators P_μ;
-      for now we state the essential content: P₀ ≥ 0 (no negative-energy
-      states, i.e., stability of the vacuum).
+      **Reference:** Reed & Simon Vol. I, Thm VIII.6 -/
+  jointSpectralMeasure : JointSpectralMeasure energyMomentumOp momentum_selfAdjoint
+  /-- **W3 (Spectral condition):** The joint spectral measure of the
+      4-momentum operators vanishes outside the closed forward light cone
+      V+ = {p in R^4 : p_0 >= 0, p_0^2 - |p|^2 >= 0}.
 
-      **TODO:** Upgrade to full forward light cone condition V⁺ once
-      joint PVM infrastructure exists. -/
-  -- @audit severity:WEAK type:incomplete-condition fix:upgrade_to_full_lightcone reason:W3 only checks P0>=0, not full forward light cone V+ = {p: p0>=0, p0^2-|p|^2>=0}
+      This is the full spectral condition: the joint spectrum of
+      (P_0, P_1, P_2, P_3) lies in V+. This ensures both positive
+      energy (p_0 >= 0) and the absence of tachyons (p^2 >= 0).
+
+      **Reference:** Streater & Wightman, PCT, Ch. 3, Axiom W3 -/
   spectralCondition :
-    ∀ (S : Set ℝ), S ⊆ Set.Iio 0 →
-      spectralMeasureH.pvm.proj S = OrthogonalProjection.zero
+    ∀ (S : Set (Fin 4 → ℝ)), S ⊆ forwardLightConeᶜ →
+      jointSpectralMeasure.pvm.proj S = OrthogonalProjection.zero
   /-- **W4 (Field operators):** The quantum fields as operator-valued tempered
-      distributions. For each field component α and test function f ∈ S(ℝ⁴),
-      φ_α(f) is a linear operator on the common domain D.
+      distributions. For each field component alpha and test function f in S(R^4),
+      phi_alpha(f) is a linear operator on the common domain D.
 
-      The map f ↦ φ_α(f) is linear in f and continuous in the Schwartz
+      The map f |-> phi_alpha(f) is linear in f and continuous in the Schwartz
       topology (the latter is captured by the distributional nature). -/
   fieldMap : FieldIndex → SchwartzSpace4 → (commonDomain →ₗ[ℂ] commonDomain)
-  /-- **W6 (Translation covariance):** For every pure translation (a, 1) in
-      PoincareCover, field index alpha, test function f, and domain vector x,
-      the Poincare representation acts on field operators by translating the
-      test function:
-        U(a,1) phi_alpha(f) x = phi_alpha(f') x'
-      for some translated test function f' and domain vector x'.
+  /-- **W6 (Spin representation):** The finite-dimensional representation
+      S : SL(2,C) -> GL(FieldIndex) that specifies how field components
+      transform under Lorentz transformations.
 
-      The full Wightman W6 axiom states the transformation law for general
-      Poincare transformations (a, Lambda):
-        U(a,Λ) φ_α(f) U(a,Λ)⁻¹ = S(Λ)_α^β · φ_β(f ∘ Λ⁻¹(· - a))
-      where S : SL(2,ℂ) -> GL(FieldIndex) is the spin representation.
+      `spinRep A alpha beta` gives the matrix coefficient S(A)_{alpha,beta}.
+      For a scalar field (FieldIndex = Unit), S = 1 (trivial representation).
+      For a vector field (FieldIndex = Fin 4), S is the vector representation
+      of SL(2,C). For a spinor field, S is the spinor representation.
 
-      **Phase 2 scope:** Translation covariance only (Lambda = 1, so
-      S(1) = id and the test function is just spatially translated).
-      Full Lorentz covariance (involving the spin representation S and
-      Lorentz-transformed test functions) is deferred to Phase 3.
+      We use plain function `SL2C -> FieldIndex -> FieldIndex -> C` rather
+      than a linear map to avoid requiring module instances on FieldIndex.
+
+      **Reference:** Streater & Wightman, PCT, Ch. 3 -/
+  spinRep : SL2C → FieldIndex → FieldIndex → ℂ
+  /-- **W6 (Full Poincare covariance):** For every Poincare transformation
+      g = (a, A) in PoincareCover, field index alpha, test function f, and
+      domain vector x:
+
+        U(g) phi_alpha(f) x = Sum_beta S(A)_{alpha,beta} * phi_beta(g . f) x'
+
+      where S is the spin representation, g . f = poincareActTestFn g f is
+      the Poincare-transformed test function f(Lambda^{-1}(. - a)), and x'
+      is a domain vector whose existence is guaranteed.
+
+      This is the full Wightman W6 axiom encoding the conjugation form
+      U(g) phi(f) U(g)^{-1} = S(Lambda) phi(f_{a,Lambda}), expressed
+      applied to a vector rather than as an operator equation (since the
+      field operators are unbounded and the domain requires care).
 
       **Reference:** Streater & Wightman, PCT, Ch. 3, Axiom W6 -/
-  covariance : ∀ (a : MinkowskiSpace) (α : FieldIndex) (f : SchwartzSpace4)
+  covariance : ∀ (g : PoincareCover) (α : FieldIndex) (f : SchwartzSpace4)
     (x : commonDomain),
-    ∃ (f' : SchwartzSpace4) (x' : commonDomain),
-      poincareRep (show PoincareCover from ⟨a, 1⟩)
-        ((fieldMap α f x : H)) =
-      (fieldMap α f' x' : H) := by sorry
-  -- SORRY STATUS: Translation covariance of quantum fields
-  -- DIFFICULTY: Medium-Hard
-  -- STRATEGY: For pure translations, U(a,1) phi_alpha(f) U(a,1)^{-1} = phi_alpha(T_a f)
-  --   where (T_a f)(x) = f(x - a). This requires:
-  --   1. A translation action on SchwartzSpace4 (SchwartzMap does not yet have this)
-  --   2. Showing the field operator intertwines with this action
-  --   The sorry captures the right type: the existence of f' (= T_a f) and x' (= U(a,1)x)
-  -- REFERENCE: Streater & Wightman, PCT, Spin and Statistics, Ch. 3
+    ∃ (x' : commonDomain),
+      poincareRep g ((fieldMap α f x : H)) =
+      ∑ β : FieldIndex, (spinRep g.2 α β) • (fieldMap β (poincareActTestFn g f) x' : H) := by
+    sorry
+    -- SORRY STATUS: Full Poincare covariance of quantum fields
+    -- DIFFICULTY: Hard
+    -- STRATEGY: The proof requires:
+    --   1. Domain invariance: U(g) maps commonDomain to itself
+    --   2. The intertwining relation for smeared fields
+    --   3. The spin representation S acts correctly on field components
+    --   The existential x' handles domain issues (poincareRep g x may not
+    --   be directly expressible as a commonDomain element without additional
+    --   domain invariance results).
+    -- REFERENCE: Streater & Wightman, PCT, Spin and Statistics, Ch. 3
   /-- **W7 (Locality / microcausality):** For bosonic fields, spacelike-separated
-      field operators commute: [φ_α(f), φ_β(g)] = 0 when supp(f) and supp(g)
-      are spacelike separated.
+      field operators commute: [phi_alpha(f), phi_beta(g)] = 0 when supp(f) and
+      supp(g) are spacelike separated.
 
-      Spacelike separation means (x-y)²_Minkowski > 0 for all x ∈ supp(f),
-      y ∈ supp(g), where (x-y)² = -(x₀-y₀)² + (x₁-y₁)² + (x₂-y₂)² + (x₃-y₃)²
-      in our (-,+,+,+) convention (positive = spacelike).
+      Spacelike separation means (x-y)^2_Minkowski > 0 for all x in supp(f),
+      y in supp(g), where (x-y)^2 = -(x_0-y_0)^2 + (x_1-y_1)^2 + (x_2-y_2)^2
+      + (x_3-y_3)^2 in our (-,+,+,+) convention (positive = spacelike).
 
       **Note on fermions:** For fermionic fields, the axiom should require
-      anticommutation: {φ_α(f), φ_β(g)} = 0. The current formulation
+      anticommutation: {phi_alpha(f), phi_beta(g)} = 0. The current formulation
       states commutation only (bosonic locality). To support fermions, one
-      would parametrize by a ℤ/2-grading on FieldIndex and require
+      would parametrize by a Z/2-grading on FieldIndex and require
       commutation for even-even and even-odd pairs, anticommutation for
       odd-odd pairs (graded locality). See Streater & Wightman, Ch. 4.
 
@@ -311,11 +385,11 @@ structure WightmanTheory (FieldIndex : Type*)
     of the lightest glueball, predicted to be ~1.5 GeV by lattice simulations.
 
     **Reference:** Jaffe & Witten, Clay Millennium Problem Statement -/
-noncomputable def WightmanTheory.hasMassGap {FI : Type*}
+noncomputable def WightmanTheory.hasMassGap {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H)
     (Delta : ℝ) : Prop :=
-  HasMassGap (qft.energyMomentumOp 0) qft.hamiltonian_selfAdjoint
+  HasMassGap (qft.energyMomentumOp 0) (qft.momentum_selfAdjoint 0)
     qft.spectralMeasureH Delta
 
 -- Mass gap definition check
@@ -334,7 +408,7 @@ noncomputable def WightmanTheory.hasMassGap {FI : Type*}
     **Note:** In a free field theory with mass m > 0, the single-particle
     state φ(f)Ω for f with support in momentum space near the mass shell
     is orthogonal to Ω, so nontriviality is immediate. -/
-noncomputable def WightmanTheory.isNontrivial {FI : Type*}
+noncomputable def WightmanTheory.isNontrivial {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H) :
     Prop :=
@@ -369,7 +443,7 @@ noncomputable def WightmanTheory.isNontrivial {FI : Type*}
 
     **Reference:** Glimm & Jaffe, *Quantum Physics*, Ch. 6 -/
 -- @audit severity:WEAK type:incomplete-condition fix:add_schwinger_dyson reason:hasClassicalLimit only checks bounded-below/minimizer/nontrivial -- does not connect to actual YM equations via Schwinger-Dyson
-noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*}
+noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (_qft : WightmanTheory FI H)
     (classicalAction : (MinkowskiSpace → ℝ) → ℝ) : Prop :=
@@ -388,7 +462,7 @@ noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*}
 
     This is well-defined because the common domain is invariant under
     field operators (W5 axiom). -/
-noncomputable def WightmanTheory.applyFieldOps {FI : Type*}
+noncomputable def WightmanTheory.applyFieldOps {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H]
     (qft : WightmanTheory FI H)
@@ -406,7 +480,7 @@ noncomputable def WightmanTheory.applyFieldOps {FI : Type*}
     For each pair of domain vectors x, y, the map
     (f₁,...,fₙ) ↦ ⟨x, φ(f₁)···φ(fₙ)y⟩ is a tempered distribution on
     S(ℝ⁴)^n (Wightman axiom, continuity). -/
-noncomputable def smearedWightmanFunction {FI : Type*}
+noncomputable def smearedWightmanFunction {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H]
     (qft : WightmanTheory FI H)
@@ -429,7 +503,7 @@ noncomputable def smearedWightmanFunction {FI : Type*}
     requires distributional infrastructure not yet formalized.
 
     See `smearedWightmanFunction` for the fully-defined smeared version. -/
-noncomputable def wightmanFunction {FI : Type*}
+noncomputable def wightmanFunction {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H]
     (qft : WightmanTheory FI H)

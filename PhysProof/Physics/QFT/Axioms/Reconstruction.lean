@@ -352,7 +352,7 @@ at rate Delta. Together with `OS_massGap_implies_Wightman_massGap`, this
 establishes the equivalence of the Euclidean and Minkowski mass gap concepts.
 
 Reference: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975). -/
-theorem Wightman_massGap_implies_OS_massGap {FI : Type*}
+theorem Wightman_massGap_implies_OS_massGap {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H)
     (Δ : ℝ) (hΔ : 0 < Δ) (hqft : qft.hasMassGap Δ) :
@@ -382,7 +382,7 @@ This is the forward direction of the OS equivalence; the reconstruction
 theorem `OS_reconstruction` provides the reverse.
 
 Reference: Streater & Wightman, PCT, Spin and Statistics, section 2.4. -/
-theorem Wightman_to_OS {FI : Type*}
+theorem Wightman_to_OS {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H) :
     ∃ os : OSTheory,

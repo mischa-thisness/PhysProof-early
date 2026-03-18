@@ -321,19 +321,50 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
   vacuum_in_domain := Submodule.mem_top
   vacuum_norm := BoseFockSpace.vacuum_norm (OneParticleSpace m hm)
   poincareRep := sorry
+  poincareRep_unitary := sorry
+    -- SORRY STATUS: Unitarity of Poincare representation on Fock space
+    -- DIFFICULTY: Medium
+    -- STRATEGY: The Poincare representation on Fock space is constructed via
+    --   second quantization of the one-particle representation, which is unitary.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
   vacuum_invariant := sorry
   vacuum_unique := sorry
   energyMomentumOp := sorry
-  hamiltonian_selfAdjoint := sorry
-  spectralMeasureH := sorry
-  spectralCondition := sorry
-  fieldMap := fun _ _ => LinearMap.id
-  covariance := by sorry
-    -- SORRY STATUS: Translation covariance of the free scalar field
+  momentum_selfAdjoint := sorry
+    -- SORRY STATUS: All 4 energy-momentum operators are self-adjoint
     -- DIFFICULTY: Medium
-    -- STRATEGY: For the free field, U(a,1) phi(f) U(a,1)^{-1} = phi(T_a f)
-    --   where (T_a f)(x) = f(x - a). This follows from the explicit construction
-    --   of the field operator and the Poincare representation on Fock space.
+    -- STRATEGY: P_mu are generators of the translation subgroup of the
+    --   Poincare representation on Fock space. By Stone's theorem, they
+    --   are self-adjoint.
+    -- REFERENCE: Reed & Simon Vol. II, Thm X.41
+  spectralMeasureH := sorry
+  jointSpectralMeasure := sorry
+    -- SORRY STATUS: Joint spectral measure of 4-momentum on Fock space
+    -- DIFFICULTY: Hard
+    -- STRATEGY: The 4-momentum operators commute on the free Fock space.
+    --   Their joint spectral measure is the product of individual spectral
+    --   measures, supported on the mass shell.
+    -- REFERENCE: Reed & Simon Vol. I, Thm VIII.6
+  spectralCondition := sorry
+    -- SORRY STATUS: Spectral condition for free scalar field
+    -- DIFFICULTY: Medium
+    -- STRATEGY: The joint spectrum of the free field energy-momentum is
+    --   {0} union {p : p^2 = m^2, p_0 > 0} union {multi-particle continuum},
+    --   all of which lie in the forward light cone V+.
+    -- REFERENCE: Streater & Wightman, PCT, Ch. 3
+  fieldMap := fun _ _ => LinearMap.id
+  spinRep := fun _ _ _ => 1
+    -- Scalar field: trivial spin representation S(A) = 1 for all A in SL(2,C).
+    -- FieldIndex = Unit, so the "matrix" is 1x1 with entry 1.
+  covariance := by sorry
+    -- SORRY STATUS: Full Poincare covariance of the free scalar field
+    -- DIFFICULTY: Medium
+    -- STRATEGY: For the free scalar field (spin 0), S(A) = 1 (trivial
+    --   spin rep). The covariance reduces to:
+    --   U(g) phi(f) x = phi(g . f) x'
+    --   This follows from the explicit construction of the field operator
+    --   as phi(f) = a(f~) + a^dagger(conj f~) and the Poincare
+    --   representation on Fock space.
     -- REFERENCE: Streater & Wightman, PCT, Spin and Statistics, Ch. 3
   locality := by intros; rfl  -- trivially true since fieldMap is LinearMap.id
   -- SORRY STATUS: Full Wightman theory construction for free scalar

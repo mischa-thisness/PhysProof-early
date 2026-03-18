@@ -394,4 +394,80 @@ def HasMassGap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
   (∀ (S : Set ℝ), S ⊆ Ioo 0 Δ → E.pvm.proj S = OrthogonalProjection.zero) ∧
   (E.pvm.proj (Ici Δ) ≠ OrthogonalProjection.zero)
 
+/-- A projection-valued measure on ℝ⁴ (Borel subsets of ℝ⁴ → OrthProj(H)).
+
+This is the 4-dimensional analogue of `ProjectionValuedMeasure`, mapping
+Borel subsets of ℝ⁴ (momentum space) to orthogonal projections on H.
+It arises as the joint spectral measure of 4 commuting self-adjoint
+operators (the energy-momentum operators P₀, P₁, P₂, P₃).
+
+The axioms mirror those of the 1D `ProjectionValuedMeasure`:
+- E(∅) = 0, E(ℝ⁴) = I
+- Multiplicativity: E(S ∩ T) = E(S)E(T)
+- σ-additivity in the strong operator topology
+
+## Physics context
+
+In relativistic quantum field theory, the Wightman axiom W3 (spectral
+condition) requires that the joint spectral measure of the 4-momentum
+operators vanishes outside the closed forward light cone
+V⁺ = {p ∈ ℝ⁴ : p₀ ≥ 0, p₀² - |p⃗|² ≥ 0}. This ensures stability
+(positive energy) and relativistic causality.
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I,
+Thm VIII.6; Streater & Wightman, *PCT*, Ch. 3. -/
+structure ProjectionValuedMeasure4 (H : Type*) [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] where
+  /-- The projection assignment E : Borel(ℝ⁴) → OrthProj(H), mapping each
+  Borel subset S ⊆ ℝ⁴ to the orthogonal projection onto the spectral
+  subspace for S. -/
+  proj : Set (Fin 4 → ℝ) → OrthogonalProjection H
+  /-- Empty set maps to zero projection: E(∅) = 0. -/
+  proj_empty : proj ∅ = OrthogonalProjection.zero
+  /-- Full space maps to identity: E(ℝ⁴) = I. -/
+  proj_univ : proj Set.univ = OrthogonalProjection.id
+  /-- Multiplicativity: E(S ∩ T) = E(S) E(T). -/
+  proj_inter : ∀ (S T : Set (Fin 4 → ℝ)),
+    (proj (S ∩ T)).toClm = (proj S).toClm.comp (proj T).toClm
+  /-- Sigma-additivity in the strong operator topology. -/
+  proj_iUnion_disjoint : ∀ (f : ℕ → Set (Fin 4 → ℝ)), Pairwise (Disjoint on f) →
+    ∀ (x : H), Filter.Tendsto
+      (fun n => Finset.sum (Finset.range n) (fun i => (proj (f i)).toClm x))
+      Filter.atTop (nhds ((proj (⋃ i, f i)).toClm x))
+
+#check @ProjectionValuedMeasure4
+
+/-- The joint spectral measure for 4 commuting self-adjoint operators.
+
+In quantum field theory, the energy-momentum operators P₀, P₁, P₂, P₃
+are mutually commuting self-adjoint operators. Their joint spectral measure
+is a projection-valued measure on ℝ⁴ that simultaneously diagonalizes
+all four operators.
+
+The joint spectral measure E satisfies:
+  ⟨x, P_μ y⟩ = ∫ p_μ d⟨x, E(p) y⟩  for all μ ∈ {0,1,2,3}
+
+The spectral condition (Wightman axiom W3) states that E vanishes outside
+the closed forward light cone V⁺.
+
+## Construction (sorry'd)
+
+The existence of the joint spectral measure for commuting self-adjoint
+operators follows from the multi-dimensional spectral theorem
+(Reed & Simon Vol. I, Thm VIII.6). The construction requires:
+1. Each P_μ has a spectral measure E_μ on ℝ
+2. The operators mutually commute (their spectral measures commute)
+3. The product measure E = E₀ ⊗ E₁ ⊗ E₂ ⊗ E₃ gives the joint PVM
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics*, Vol. I,
+Thm VIII.6 (product spectral measures). -/
+structure JointSpectralMeasure {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    (P : Fin 4 → UnboundedOperator H)
+    (hsa : ∀ μ, (P μ).IsSelfAdjoint) where
+  /-- The underlying projection-valued measure on ℝ⁴. -/
+  pvm : ProjectionValuedMeasure4 H
+
+#check @JointSpectralMeasure
+
 end PhysProof

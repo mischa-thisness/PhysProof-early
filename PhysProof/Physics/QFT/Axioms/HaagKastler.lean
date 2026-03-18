@@ -374,7 +374,7 @@ the algebraic data using the Fredenhagen-Hertel construction.
 
 Reference: Haag, Local Quantum Physics, Ch. III.4;
 Borchers, On the structure of the algebra of field operators (1962). -/
-theorem wightman_to_haagKastler {FI : Type*}
+theorem wightman_to_haagKastler {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H) :
     ∃ hk : HKTheory, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ := by

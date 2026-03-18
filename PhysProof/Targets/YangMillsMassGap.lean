@@ -133,6 +133,14 @@ noncomputable def yangMillsFieldContent (G : Type*)
   -- algebra index, but for a single scalar per spacetime direction
   -- we use SpacetimeIndex
 
+instance (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    Fintype (yangMillsFieldContent G) :=
+  inferInstanceAs (Fintype SpacetimeIndex)
+
+instance (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    DecidableEq (yangMillsFieldContent G) :=
+  inferInstanceAs (DecidableEq SpacetimeIndex)
+
 /-! ### The Yang-Mills mass gap theorem -/
 
 /-- **Yang-Mills Existence and Mass Gap**
