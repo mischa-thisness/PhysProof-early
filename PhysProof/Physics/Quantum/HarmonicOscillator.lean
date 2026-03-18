@@ -20,6 +20,10 @@ links:
   - Folland, Quantum Field Theory | https://bookstore.ams.org/surv-149 | textbook
   - Mathlib: Lp spaces | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Function/LpSpace.html | mathlib
   - Mathlib: Deriv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/Deriv/Basic.html | mathlib
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Quantum Harmonic Oscillator and Fock Space
 

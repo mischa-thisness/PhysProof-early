@@ -21,6 +21,10 @@ links:
   - Brainfuck | https://en.wikipedia.org/wiki/Brainfuck | wiki
   - Mathlib: Computability.Halting | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html | mathlib
   - Participatory universe | https://en.wikipedia.org/wiki/Participatory_realism | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # It from Bit: The Capstone Meta-theorem
 

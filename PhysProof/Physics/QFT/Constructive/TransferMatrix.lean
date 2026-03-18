@@ -10,7 +10,7 @@ relevance: Connects the Euclidean lattice partition function to the Hamiltonian 
 diffRationale: Constructing the transfer matrix requires defining the Hilbert space of states on a spatial lattice slice, decomposing the Wilson action into spatial/temporal plaquettes, and proving T is a positive self-adjoint trace-class operator.
 integrity: 0
 findings: 1
-contagion: 0
+contagion: 2
 auditDate: 2026-03-17
 ref: Kogut & Susskind (1975)
 url: https://en.wikipedia.org/wiki/Transfer-matrix_method_(statistical_mechanics)

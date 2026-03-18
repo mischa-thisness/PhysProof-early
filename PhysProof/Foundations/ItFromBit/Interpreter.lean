@@ -18,6 +18,10 @@ links:
   - It from bit | https://en.wikipedia.org/wiki/It_from_bit | wiki
   - Mathlib: Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
   - Formal verification | https://en.wikipedia.org/wiki/Formal_verification | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Brainfuck: Fuel-Bounded Interpreter
 

@@ -20,6 +20,10 @@ links:
   - Mathlib: ExteriorAlgebra | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/ExteriorAlgebra/Basic.html | mathlib
   - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
   - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # The Hodge Star Operator
 

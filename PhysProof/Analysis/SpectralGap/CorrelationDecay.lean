@@ -20,6 +20,10 @@ links:
   - Mathlib: SpectralMeasure | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
   - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | book
   - Reed & Simon Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | book
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Spectral Gap and Correlation Decay
 

@@ -20,6 +20,10 @@ links:
   - Rudin, Functional Analysis | https://doi.org/10.1007/978-3-642-61497-2 | book
   - Hormander, Analysis of Linear PDOs | https://doi.org/10.1007/978-3-642-61497-2 | book
   - Fourier transform (Wikipedia) | https://en.wikipedia.org/wiki/Fourier_transform | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Tempered Distributions
 

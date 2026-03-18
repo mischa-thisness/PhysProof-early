@@ -21,6 +21,10 @@ links:
   - Mathlib: Spectrum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html | mathlib
   - Ashcroft & Mermin, Solid State Physics | https://en.wikipedia.org/wiki/Ashcroft_and_Mermin | edu
   - Clay: Yang-Mills Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Band Gap = Mass Gap
 
@@ -114,42 +118,76 @@ private def eigenspaceProjectionCLM {A : Matrix n n ℂ} (hA : A.IsHermitian)
 private def eigenspaceProjection {A : Matrix n n ℂ} (hA : A.IsHermitian)
     (S : Set ℝ) : OrthogonalProjection (EuclideanSpace ℂ n) where
   toClm := eigenspaceProjectionCLM hA S
-  idempotent := by sorry
-    -- SORRY STATUS: Eigenspace projection idempotence
-    -- DIFFICULTY: Medium
-    -- STRATEGY: P_S² = (Σ_{i∈S} |vᵢ⟩⟨vᵢ|)² = Σ_{i,j∈S} |vᵢ⟩⟨vᵢ|vⱼ⟩⟨vⱼ|
-    --   = Σ_{i∈S} |vᵢ⟩⟨vᵢ| since ⟨vᵢ,vⱼ⟩ = δᵢⱼ (orthonormal eigenbasis)
-    -- REFERENCE: Linear algebra, orthogonal projections
-  self_adjoint := by sorry
-    -- SORRY STATUS: Eigenspace projection self-adjointness
-    -- DIFFICULTY: Medium
-    -- STRATEGY: ⟨P_S x, y⟩ = Σ_{i∈S} ⟨⟨vᵢ,x⟩vᵢ, y⟩ = Σ_{i∈S} ⟨vᵢ,x⟩⟨vᵢ,y⟩*
-    --   = Σ_{i∈S} ⟨x,vᵢ⟩*⟨vᵢ,y⟩* = ⟨x, P_S y⟩
-    --   Uses adjoint (rankOne v v) = rankOne v v from Mathlib.
-    -- REFERENCE: Mathlib InnerProductSpace.adjoint_rankOne
-
-/-- The PVM for a finite-dimensional Hermitian matrix, built from
-    eigenprojections. E(S) = Σ_{i : λᵢ ∈ S} |vᵢ⟩⟨vᵢ|. -/
-private def finiteDimPVM {A : Matrix n n ℂ} (hA : A.IsHermitian) :
-    ProjectionValuedMeasure (EuclideanSpace ℂ n) where
-  proj := eigenspaceProjection hA
-  proj_empty := by sorry
-    -- No eigenvalues in ∅, so E(∅) = 0
-  proj_univ := by sorry
-    -- All eigenvalues in univ, so E(univ) = Σᵢ |vᵢ⟩⟨vᵢ| = I (completeness)
-  proj_inter := by sorry
-    -- E(S ∩ T) = Σ_{λᵢ ∈ S ∩ T} Pᵢ = (Σ_{λᵢ ∈ S} Pᵢ)(Σ_{λⱼ ∈ T} Pⱼ)
-    -- by orthogonality of eigenprojections
-  proj_iUnion_disjoint := by sorry
-    -- Finite sums converge trivially (eventually constant)
-
-/-- The spectral measure for a tight-binding Hamiltonian, constructed
-    from the eigenvector decomposition of the Hermitian matrix. -/
-private def tbSpectralMeasure {N : ℕ} (H_tb : TightBindingHamiltonian N)
-    [Fact (0 < N)]
-    (hsa : H_tb.toUnboundedOperator.IsSelfAdjoint) :
-    SpectralMeasure H_tb.toUnboundedOperator hsa where
-  pvm := finiteDimPVM H_tb.matrix_isHermitian
+  idempotent := by
+    -- P² = P for the eigenspace projection, using orthonormality of eigenvectors
+    have hon := hA.eigenvectorBasis.orthonormal
+    simp only [eigenspaceProjectionCLM]
+    apply ContinuousLinearMap.ext; intro x
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.sum_apply]
+    -- LHS: Σ_i [cond_i ? (rankOne v_i v_i)(Σ_j [cond_j ? (rankOne v_j v_j) x : 0]) : 0]
+    -- RHS: Σ_i [cond_i ? (rankOne v_i v_i) x : 0]
+    apply Finset.sum_congr rfl; intro i _
+    split_ifs with hi
+    · -- Need: (rankOne v_i v_i)(Σ_j ...) = (rankOne v_i v_i) x
+      -- rankOne_apply: rankOne v_i v_i y = ⟨v_i, y⟩ • v_i
+      simp only [rankOne_apply]
+      -- Need: ⟨v_i, Σ_j (if cond_j then ⟨v_j, x⟩ • v_j else 0)⟩ • v_i = ⟨v_i, x⟩ • v_i
+      congr 1
+      -- Need: ⟨v_i, Σ_j (...)⟩ = ⟨v_i, x⟩
+      rw [inner_sum]
+      -- Need: Σ_j ⟨v_i, (if cond_j then ⟨v_j, x⟩ • v_j else 0)⟩ = ⟨v_i, x⟩
+      -- Goal: Σ_j ⟨v_i, (if cond_j then rankOne v_j v_j else 0) x⟩ = ⟨v_i, x⟩
+      -- Push function application through ite, unfold rankOne, push inner through ite
+      simp_rw [show ∀ (j : n),
+        ((if (Classical.dec (hA.eigenvalues j ∈ S)).decide
+          then rankOne ℂ (hA.eigenvectorBasis j) (hA.eigenvectorBasis j)
+          else 0 : EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n) x) =
+        if (Classical.dec (hA.eigenvalues j ∈ S)).decide
+          then (rankOne ℂ (hA.eigenvectorBasis j) (hA.eigenvectorBasis j)) x
+          else 0 from fun j => by split_ifs <;> simp,
+        rankOne_apply, apply_ite (@inner ℂ _ _ (hA.eigenvectorBasis i)),
+        inner_smul_right, inner_zero_right]
+      -- Now: Σ_j (if cond_j then ⟨v_j, x⟩ * ⟨v_i, v_j⟩ else 0) = ⟨v_i, x⟩
+      have hort : ∀ j, @inner ℂ _ _ (hA.eigenvectorBasis i) (hA.eigenvectorBasis j) =
+          if i = j then 1 else 0 :=
+        fun j => (orthonormal_iff_ite.mp hon) i j
+      simp_rw [hort, mul_ite, mul_one, mul_zero]
+      -- Goal: Σ_j (if cond_j then (if i = j then ⟨v_j, x⟩ else 0) else 0) = ⟨v_i, x⟩
+      -- The only contributing term is j = i (where both conditions hold).
+      -- All other terms are 0 (either cond_j is false, or i ≠ j).
+      conv_lhs =>
+        arg 2; ext j
+        rw [show (if (Classical.dec (hA.eigenvalues j ∈ S)).decide
+          then (if i = j then @inner ℂ _ _ (hA.eigenvectorBasis j) x else 0)
+          else 0) =
+          if i = j ∧ (Classical.dec (hA.eigenvalues j ∈ S)).decide
+          then @inner ℂ _ _ (hA.eigenvectorBasis j) x else 0
+          from by split_ifs <;> simp_all]
+      -- Sum has only one nonzero term: j = i (where both i = j and cond_i hold)
+      rw [show (∑ j : n, if i = j ∧ (Classical.dec (hA.eigenvalues j ∈ S)).decide
+          then @inner ℂ _ _ (hA.eigenvectorBasis j) x else 0) =
+          @inner ℂ _ _ (hA.eigenvectorBasis i) x from by
+        rw [← Finset.sum_filter]
+        have : Finset.filter (fun j => i = j ∧ (Classical.dec (hA.eigenvalues j ∈ S)).decide)
+          Finset.univ = {i} := by
+          ext j; simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+            Finset.mem_singleton]
+          constructor
+          · rintro ⟨rfl, _⟩; rfl
+          · intro heq; subst heq; exact ⟨rfl, hi⟩
+        rw [this, Finset.sum_singleton]]
+    · rfl
+  self_adjoint := by
+    -- Each rankOne v v is symmetric, and a sum of symmetric CLMs is symmetric.
+    intro x y
+    simp only [eigenspaceProjectionCLM, ContinuousLinearMap.sum_apply]
+    rw [inner_sum, sum_inner]
+    apply Finset.sum_congr rfl
+    intro i _
+    split_ifs with h
+    · -- rankOne v_i v_i is symmetric: ⟨(rankOne v v) x, y⟩ = ⟨x, (rankOne v v) y⟩
+      exact (InnerProductSpace.isSymmetric_rankOne_self (hA.eigenvectorBasis i)) x y
+    · simp [inner_zero_left, inner_zero_right]
 
 /-- The eigenspace projection on a set disjoint from all eigenvalues is zero.
     If no eigenvalue λᵢ lies in S, then E(S) = Σ_{i:∅} Pᵢ = 0. -/
@@ -171,6 +209,28 @@ private lemma eigenspaceProjection_eq_zero_of_disjoint {A : Matrix n n ℂ}
   unfold eigenspaceProjection OrthogonalProjection.zero
   congr 1
 
+/-- The PVM for a finite-dimensional Hermitian matrix, built from
+    eigenprojections. E(S) = Σ_{i : λᵢ ∈ S} |vᵢ⟩⟨vᵢ|. -/
+private def finiteDimPVM {A : Matrix n n ℂ} (hA : A.IsHermitian) :
+    ProjectionValuedMeasure (EuclideanSpace ℂ n) where
+  proj := eigenspaceProjection hA
+  proj_empty := eigenspaceProjection_eq_zero_of_disjoint hA ∅ (fun i => Set.notMem_empty _)
+  proj_univ := by sorry
+    -- All eigenvalues in univ, so E(univ) = Σᵢ |vᵢ⟩⟨vᵢ| = I (completeness)
+  proj_inter := by sorry
+    -- E(S ∩ T) = Σ_{λᵢ ∈ S ∩ T} Pᵢ = (Σ_{λᵢ ∈ S} Pᵢ)(Σ_{λⱼ ∈ T} Pⱼ)
+    -- by orthogonality of eigenprojections
+  proj_iUnion_disjoint := by sorry
+    -- Finite sums converge trivially (eventually constant)
+
+/-- The spectral measure for a tight-binding Hamiltonian, constructed
+    from the eigenvector decomposition of the Hermitian matrix. -/
+private def tbSpectralMeasure {N : ℕ} (H_tb : TightBindingHamiltonian N)
+    [Fact (0 < N)]
+    (hsa : H_tb.toUnboundedOperator.IsSelfAdjoint) :
+    SpectralMeasure H_tb.toUnboundedOperator hsa where
+  pvm := finiteDimPVM H_tb.matrix_isHermitian
+
 /-- The eigenspace projection on a set containing some eigenvalue is nonzero.
     If λᵢ ∈ S for some i, then E(S)(vᵢ) = vᵢ ≠ 0. -/
 private lemma eigenspaceProjection_ne_zero_of_mem {A : Matrix n n ℂ}
@@ -190,16 +250,53 @@ private lemma eigenspaceProjection_ne_zero_of_mem {A : Matrix n n ℂ}
   -- The sum Σⱼ [if λⱼ ∈ S then ⟨vⱼ, vᵢ⟩•vⱼ else 0] has term i giving
   -- ⟨vᵢ, vᵢ⟩•vᵢ = 1•vᵢ = vᵢ, and all other terms are 0 by orthogonality.
   -- So eigenspaceProjectionCLM hA S vᵢ = vᵢ ≠ 0.
-  sorry
-  -- SORRY STATUS: Eigenspace projection nonzero — CLM application to eigenvector
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Show (Σⱼ [λⱼ ∈ S ? rankOne vⱼ vⱼ : 0]) vᵢ = vᵢ using:
-  --   1. rankOne ℂ vⱼ vⱼ vᵢ = ⟨vⱼ, vᵢ⟩ • vⱼ (definition of rankOne)
-  --   2. ⟨vⱼ, vᵢ⟩ = δᵢⱼ (orthonormal basis property)
-  --   3. The i-th term is vᵢ (⟨vᵢ, vᵢ⟩ = 1, and λᵢ ∈ S by hypothesis)
-  --   4. All j ≠ i terms vanish (⟨vⱼ, vᵢ⟩ = 0)
-  --   5. vᵢ ≠ 0 (element of orthonormal basis)
-  -- REFERENCE: Mathlib OrthonormalBasis, InnerProductSpace.rankOne
+  -- Show eigenspaceProjectionCLM hA S v = v, contradicting hv : ... = 0 and v ≠ 0.
+  have hon := hA.eigenvectorBasis.orthonormal
+  -- Compute eigenspaceProjectionCLM hA S v
+  have heval : eigenspaceProjectionCLM hA S v = v := by
+    simp only [eigenspaceProjectionCLM, ContinuousLinearMap.sum_apply, v]
+    -- Σ_j (if cond_j then rankOne v_j v_j v_i else 0) = v_i
+    -- Push function application through ite, apply rankOne
+    simp_rw [show ∀ (j : n),
+      ((if (Classical.dec (hA.eigenvalues j ∈ S)).decide
+        then rankOne ℂ (hA.eigenvectorBasis j) (hA.eigenvectorBasis j)
+        else 0 : EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n)
+        (hA.eigenvectorBasis i)) =
+      if (Classical.dec (hA.eigenvalues j ∈ S)).decide
+        then @inner ℂ _ _ (hA.eigenvectorBasis j) (hA.eigenvectorBasis i) •
+             hA.eigenvectorBasis j
+        else 0 from fun j => by split_ifs <;> simp [rankOne_apply]]
+    -- Use orthonormality: ⟨v_j, v_i⟩ = δ_{ji}
+    have hort : ∀ j, @inner ℂ _ _ (hA.eigenvectorBasis j) (hA.eigenvectorBasis i) =
+        if j = i then 1 else 0 :=
+      fun j => (orthonormal_iff_ite.mp hon) j i
+    simp_rw [hort, ite_smul, one_smul, zero_smul]
+    -- Σ_j (if cond_j then (if j = i then v_j else 0) else 0) = v_i
+    -- Only j = i contributes, and cond_i holds by hypothesis hi
+    conv_lhs =>
+      arg 2; ext j
+      rw [show (if (Classical.dec (hA.eigenvalues j ∈ S)).decide
+        then (if j = i then hA.eigenvectorBasis j else 0)
+        else 0) =
+        if j = i ∧ (Classical.dec (hA.eigenvalues j ∈ S)).decide
+        then hA.eigenvectorBasis j else 0
+        from by split_ifs <;> simp_all]
+    rw [show (∑ j : n, if j = i ∧ (Classical.dec (hA.eigenvalues j ∈ S)).decide
+        then hA.eigenvectorBasis j else 0) =
+        hA.eigenvectorBasis i from by
+      rw [← Finset.sum_filter]
+      have hfilt : Finset.filter
+          (fun j => j = i ∧ (Classical.dec (hA.eigenvalues j ∈ S)).decide) Finset.univ = {i} := by
+        ext j; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+        constructor
+        · rintro ⟨rfl, _⟩; rfl
+        · intro heq; subst heq
+          exact ⟨rfl, by simp [hi]⟩
+      rw [hfilt, Finset.sum_singleton]]
+  -- Now: hv says eigenspaceProjectionCLM hA S v = 0, but heval says it = v
+  rw [heval] at hv
+  -- v = 0 contradicts v being in an orthonormal basis
+  exact hon.ne_zero i hv
 
 end FiniteDimPVM
 

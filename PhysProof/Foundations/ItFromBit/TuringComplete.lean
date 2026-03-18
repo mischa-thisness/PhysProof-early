@@ -19,6 +19,10 @@ links:
   - Minsky machine | https://en.wikipedia.org/wiki/Counter_machine | wiki
   - Mathlib: Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
   - Halting problem | https://en.wikipedia.org/wiki/Halting_problem | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Brainfuck is Turing Complete
 

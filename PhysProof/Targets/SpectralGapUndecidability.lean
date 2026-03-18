@@ -11,7 +11,7 @@ relevance: MILESTONE: The irony -- transistors exist because of a spectral gap, 
 diffRationale: 7 open sorrys (Primcodable instance, hasSpectralGap definition, spectral_gap_undecidable, spectral_gap_halting_reduction, gap_detector_correct_but_not_universal, finiteVolumeHasGap definition, finite_lattice_gap_decidable). The original paper is 146 pages.
 integrity: 0
 findings: 2
-contagion: 0
+contagion: 2
 auditDate: 2026-03-17
 ref: Cubitt, Perez-Garcia & Wolf, Nature 528, 207-211 (2015); arXiv:1502.04573
 url: https://arxiv.org/abs/1502.04573

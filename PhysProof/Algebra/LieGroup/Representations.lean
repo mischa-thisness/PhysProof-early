@@ -20,6 +20,10 @@ links:
   - nLab: Adjoint representation | https://ncatlab.org/nlab/show/adjoint+representation | nlab
   - Mathlib: Representation | https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Basic.html | mathlib
   - Hall, Lie Groups, Lie Algebras, and Representations | https://doi.org/10.1007/978-3-319-13467-3 | textbook
+integrity: 90
+findings: 1
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Representations of Lie Groups and Lie Algebras
 
@@ -75,6 +79,7 @@ structure LieGroupRep (G V : Type*)
   /-- The representation homomorphism -/
   ρ : G →* (V →ₗ[ℂ] V)
   /-- Smoothness placeholder -/
+  -- @audit severity:MEDIUM type:true-placeholder fix:add_smooth_rep_condition reason:smooth field is True -- smoothness of representation map not enforced
   smooth : True := trivial -- TODO: The representation ρ is a smooth map G → GL(V)
 
 /-- A representation of a Lie algebra g on a real vector space V.

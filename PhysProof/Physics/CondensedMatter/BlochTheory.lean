@@ -21,6 +21,10 @@ links:
   - Asbóth et al., A Short Course on Topological Insulators | https://link.springer.com/book/10.1007/978-3-319-25607-8 | paper
   - nLab: Bloch's theorem | https://ncatlab.org/nlab/show/Bloch+theorem | edu
   - Ashcroft & Mermin, *Solid State Physics* | https://en.wikipedia.org/wiki/Solid_State_Physics_(book) | textbook
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Bloch's Theorem and Band Structure
 

@@ -19,6 +19,10 @@ links:
   - Clay: Yang-Mills Mass Gap | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
   - Mathlib: Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
   - Esoteric programming language | https://en.wikipedia.org/wiki/Esoteric_programming_language | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # GapDetector: BF Programs for Spectral Gap Detection
 

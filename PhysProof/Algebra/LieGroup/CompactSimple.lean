@@ -20,6 +20,10 @@ links:
   - nLab: Dynkin diagram | https://ncatlab.org/nlab/show/Dynkin+diagram | nlab
   - Mathlib: SimpleGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/SimpleGroup.html | mathlib
   - Adams, Lectures on Lie Groups | https://press.uchicago.edu/ucp/books/book/chicago/L/bo3614673.html | textbook
+integrity: 48
+findings: 5
+contagion: 3
+auditDate: 2026-03-17
 ---
 # Compact Simple Lie Groups: Classification
 
@@ -88,6 +92,7 @@ class CompactSimpleLieGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop wh
   simple : ∀ (N : Subgroup G), N.Normal → IsClosed (N : Set G) →
     N = ⊥ ∨ N = ⊤
   /-- G is a smooth manifold and multiplication is smooth (placeholder) -/
+  -- @audit severity:MEDIUM type:true-placeholder fix:add_smooth_manifold_structure reason:smooth_structure field is True -- auto-satisfies smooth manifold axiom for all instances
   smooth_structure : True
 
 namespace CompactSimpleLieGroup
@@ -95,18 +100,21 @@ namespace CompactSimpleLieGroup
 /-- The Lie algebra of a compact simple Lie group is simple -/
 theorem liealgebra_simple (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] :
+    -- @audit severity:HIGH type:proved-trivial fix:replace_True_with_simplicity_statement reason:liealgebra_simple proves True by trivial -- name implies Lie algebra simplicity
     True := by
   trivial
 
 /-- The Killing form on a compact simple Lie algebra is negative definite. -/
 theorem killingForm_negative_definite (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] :
+    -- @audit severity:HIGH type:proved-trivial fix:replace_True_with_killing_form_statement reason:killingForm_negative_definite proves True by trivial -- name implies negative definiteness
     True := by
   trivial
 
 /-- The center of a compact simple Lie group is finite -/
 theorem center_finite (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] :
+    -- @audit severity:HIGH type:proved-trivial fix:replace_True_with_finite_center_statement reason:center_finite proves True by trivial -- name implies finite center
     True := by
   trivial
 
@@ -359,6 +367,20 @@ private theorem givensRotation_continuous {n : ℕ} (p q : Fin n) :
   simp only [givensRotation]
   split_ifs <;> fun_prop
 
+/-- Extract terms at p and q from a Finset.univ sum when all other terms vanish. -/
+private lemma finsum_pair {n : ℕ} {p q : Fin n} (hpq : p ≠ q) (f : Fin n → ℝ)
+    (hrest : ∀ k, k ≠ p → k ≠ q → f k = 0) :
+    ∑ k, f k = f p + f q := by
+  have hp : p ∈ (Finset.univ : Finset (Fin n)) := Finset.mem_univ p
+  have hq : q ∈ (Finset.univ : Finset (Fin n)).erase p :=
+    Finset.mem_erase.mpr ⟨hpq.symm, Finset.mem_univ q⟩
+  rw [← Finset.add_sum_erase _ _ hp, ← Finset.add_sum_erase _ _ hq]
+  suffices h : Finset.sum (((Finset.univ : Finset (Fin n)).erase p).erase q) f = 0 by linarith
+  exact Finset.sum_eq_zero fun k hk => by
+    simp only [Finset.mem_erase] at hk; exact hrest k hk.2.1 hk.1
+
+section
+set_option maxHeartbeats 800000
 /-- G_{pq}(θ) is orthogonal when p ≠ q: G * Gᵀ = I.
 
     Proof: the rows of G are pairwise orthonormal. Row p = (0,...,cos θ,...,-sin θ,...,0),
@@ -366,28 +388,89 @@ private theorem givensRotation_continuous {n : ℕ} (p q : Fin n) :
     Orthonormality follows from cos²θ + sin²θ = 1 and that p ≠ q. -/
 private theorem givensRotation_orthogonal {n : ℕ} (p q : Fin n) (hpq : p ≠ q) (θ : ℝ) :
     givensRotation p q θ * (givensRotation p q θ).transpose = 1 := by
-  sorry
-  -- SORRY STATUS: Givens rotation G_{pq}(θ) is orthogonal
-  -- DIFFICULTY: Easy (the math is immediate, but Finset sum manipulation in Lean is tedious)
-  -- STRATEGY: (G * Gᵀ)_{ij} = Σ_k G_{ik} * G_{jk}. The sum splits into k = p, k = q, k ∉ {p,q}.
-  --   For k ∉ {p,q}: G_{ik} = δ_{ik}, so the contribution is δ_{ik} * δ_{jk}.
-  --   For k ∈ {p,q}: the entries form a 2×2 rotation, so (GGᵀ)_{pp} = cos²θ + sin²θ = 1, etc.
-  --   The proof requires careful Finset sum splitting and cardinality computations.
-  --   The result is immediate on paper; the formalization difficulty is purely technical.
+  have hqp : q ≠ p := hpq.symm
+  -- Helper: entries outside the {p,q} block are delta functions
+  have hG : ∀ a k, k ≠ p → k ≠ q →
+    givensRotation p q θ a k = if a = k then 1 else 0 := by
+    intro a k hkp hkq; simp only [givensRotation]; split_ifs <;> simp_all
+  ext i j
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply]
+  have htrig := Real.sin_sq_add_cos_sq θ
+  -- Case split on whether i is in {p,q}
+  by_cases hip : i = p
+  · -- i = p: row p has nonzero entries only at columns p and q
+    rw [finsum_pair hpq (fun k => givensRotation p q θ i k * givensRotation p q θ j k)
+      (fun k hkp hkq => by
+        have : givensRotation p q θ i k = 0 := by
+          rw [hG i k hkp hkq, if_neg]; exact fun h => hkp (hip ▸ h.symm)
+        simp [this])]
+    simp only [givensRotation]
+    by_cases hjp : j = p <;> by_cases hjq : j = q <;>
+      simp_all <;>
+      first | nlinarith [Real.sin_sq_add_cos_sq θ] | (intro h; simp_all)
+  · by_cases hiq : i = q
+    · -- i = q: row q has nonzero entries only at columns p and q
+      rw [finsum_pair hpq (fun k => givensRotation p q θ i k * givensRotation p q θ j k)
+        (fun k hkp hkq => by
+          have : givensRotation p q θ i k = 0 := by
+            rw [hG i k hkp hkq, if_neg]; exact fun h => hkq (hiq ▸ h.symm)
+          simp [this])]
+      simp only [givensRotation]
+      by_cases hjp : j = p <;> by_cases hjq : j = q <;>
+        simp_all <;>
+        first | nlinarith [Real.sin_sq_add_cos_sq θ] | (intro h; simp_all)
+    · -- i ∉ {p,q}: row i is standard basis e_i
+      have hi_row : ∀ k, givensRotation p q θ i k = if i = k then 1 else 0 := by
+        intro k; simp only [givensRotation]; split_ifs <;> simp_all
+      simp_rw [hi_row, boole_mul, Fintype.sum_ite_eq]
+      rw [hG j i hip hiq]; simp [eq_comm]
+end
 
 /-- det(G_{pq}(θ)) = 1 when p ≠ q.
     The matrix G differs from I only in the 2×2 principal submatrix at rows/cols {p,q},
     where det [[cos θ, -sin θ], [sin θ, cos θ]] = cos²θ + sin²θ = 1. -/
 private theorem givensRotation_det {n : ℕ} (p q : Fin n) (_hpq : p ≠ q) (θ : ℝ) :
     (givensRotation p q θ).det = 1 := by
-  sorry
-  -- SORRY STATUS: det of Givens rotation = 1
-  -- DIFFICULTY: Medium (estimated 50-100 lines)
-  -- STRATEGY: Use the matrix determinant lemma or cofactor expansion.
-  --   The matrix G = I + (cos θ - 1)(e_p e_pᵀ + e_q e_qᵀ) + sin θ (e_q e_pᵀ - e_p e_qᵀ)
-  --   which is a rank-2 perturbation of I. The Sherman-Morrison-Woodbury formula or
-  --   direct expansion shows det(G) = cos²θ + sin²θ = 1.
-  -- REFERENCE: Golub & Van Loan, Matrix Computations, §5.1
+  -- Topological argument: det(G(θ)) is a continuous function ℝ → ℝ whose range ⊆ {1, -1}
+  -- (from orthogonality: det² = 1) and whose value at 0 is 1. Since ℝ is connected,
+  -- the function must be locally constant, hence constantly 1.
+  set f := fun θ => (givensRotation p q θ).det with hf_def
+  -- f is continuous (det is a polynomial in entries, entries are cos/sin/constants)
+  have hcont : Continuous f := (givensRotation_continuous p q).matrix_det
+  -- f(θ) ∈ {1, -1} for all θ: from G·Gᵀ = I we get det(G)·det(Gᵀ) = 1,
+  -- and det(Gᵀ) = det(G), so det(G)² = 1.
+  have hvals : ∀ θ', f θ' = 1 ∨ f θ' = -1 := by
+    intro θ'
+    have h1 := congr_arg Matrix.det (givensRotation_orthogonal p q _hpq θ')
+    rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h1
+    exact sq_eq_one_iff.mp (by nlinarith [sq_nonneg (f θ')])
+  -- f is locally constant: preimage of each value is clopen
+  have hlc : IsLocallyConstant f := by
+    rw [IsLocallyConstant.iff_isOpen_fiber]
+    intro y
+    by_cases hy1 : y = 1
+    · -- f⁻¹({1}) is open because its complement f⁻¹({-1}) is closed
+      subst hy1
+      have : f ⁻¹' {1} = (f ⁻¹' {-1})ᶜ := by
+        ext θ'; simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_compl_iff]
+        exact ⟨fun h => by linarith, fun h => (hvals θ').resolve_right h⟩
+      rw [this]; exact (isClosed_singleton.preimage hcont).isOpen_compl
+    · by_cases hym1 : y = -1
+      · -- f⁻¹({-1}) is open because its complement f⁻¹({1}) is closed
+        subst hym1
+        have : f ⁻¹' {-1} = (f ⁻¹' {1})ᶜ := by
+          ext θ'; simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_compl_iff]
+          exact ⟨fun h => by linarith, fun h => (hvals θ').resolve_left h⟩
+        rw [this]; exact (isClosed_singleton.preimage hcont).isOpen_compl
+      · -- y ∉ {1, -1}: f⁻¹({y}) = ∅ which is open
+        convert isOpen_empty
+        ext θ'; simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_empty_iff_false,
+          iff_false]
+        intro h; exact (hvals θ').elim (fun h1 => hy1 (h ▸ h1)) (fun h1 => hym1 (h ▸ h1))
+  -- ℝ is connected, so f is constant; f(θ) = f(0) = det(I) = 1
+  have hconst : f θ = f 0 := hlc.apply_eq_of_preconnectedSpace θ 0
+  simp only [hf_def, givensRotation_zero, Matrix.det_one] at hconst
+  exact hconst
 
 /-- G_{pq}(θ) as an element of SO(n). -/
 private def givensRotationSO {n : ℕ} (p q : Fin n) (hpq : p ≠ q) (θ : ℝ) :
@@ -644,6 +727,7 @@ def DynkinType.dim : DynkinType → ℕ
     Dynkin diagram type. -/
 theorem compact_simple_classification (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] :
+    -- @audit severity:HIGH type:vacuous-existential fix:strengthen_predicate reason:compact_simple_classification: exists tau, True -- classification has no content
     ∃ τ : DynkinType, True := by
   exact ⟨DynkinType.E₈, trivial⟩
 

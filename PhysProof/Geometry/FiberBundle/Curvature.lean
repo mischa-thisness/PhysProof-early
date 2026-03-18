@@ -20,6 +20,10 @@ links:
   - Kobayashi & Nomizu, Foundations of Differential Geometry | https://www.wiley.com/en-us/Foundations+of+Differential+Geometry,+Volume+1-p-9780471157335 | textbook
   - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
   - Donaldson & Kronheimer, Geometry of Four-Manifolds | https://doi.org/10.1093/oso/9780198535539.001.0001 | textbook
+integrity: 73
+findings: 2
+contagion: 2
+auditDate: 2026-03-17
 ---
 # Curvature of a Connection
 
@@ -151,6 +155,7 @@ structure LieAlgValued2Form
       replace with the appropriate smoothness condition on `apply`.
       This is a known limitation of the placeholder infrastructure,
       not a fake proof. -/
+  -- @audit severity:MEDIUM type:true-placeholder fix:add_smooth_2form_condition reason:smooth field is True -- smoothness of 2-form not enforced (placeholder TangentData lacks manifold structure)
   smooth : True
 
 /-- Placeholder Lie bracket on 𝔤.
@@ -309,11 +314,22 @@ def localFieldStrength
     antisymm := fun x u v => by
       -- Follows from CurvatureForm.antisymm in the hx : x ∈ U case,
       -- and from 0 = -0 in the else case.
-      sorry
+      split
+      · next hx =>
+        exact (CurvatureForm PB ω).antisymm (σ.toFun x hx)
+          ⟨σ.toFun x hx, u.coords⟩ ⟨σ.toFun x hx, v.coords⟩
+      · next hx =>
+        exact (LieAlgebraOf.neg_zero_eq).symm
     bilinear_left := fun x u₁ u₂ v => by
       -- Follows from CurvatureForm.bilinear_left in the hx : x ∈ U case,
       -- and from 0 = 0 + 0 in the else case.
-      sorry
+      split
+      · next hx =>
+        exact (CurvatureForm PB ω).bilinear_left (σ.toFun x hx)
+          ⟨σ.toFun x hx, u₁.coords⟩ ⟨σ.toFun x hx, u₂.coords⟩
+          ⟨σ.toFun x hx, v.coords⟩
+      · next hx =>
+        exact (LieAlgebraOf.zero_add_eq).symm
     smooth := trivial }
 
 /-- The local field strength can be computed directly from the local gauge potential A.
@@ -326,6 +342,7 @@ theorem localFieldStrength_eq_dA_plus_AwedgeA
     (ω : ConnectionForm G P M PB)
     (U : Set M)
     (σ : PrincipalBundle.LocalSection PB U) :
+    -- @audit severity:HIGH type:proved-trivial fix:replace_True_with_structure_equation reason:localFieldStrength_eq_dA_plus_AwedgeA proves True -- should state F = dA + A wedge A once exterior derivative exists
     True := by -- TODO: state as localFieldStrength = dA + A ∧ A once exterior derivative defined
   trivial
   -- SORRY STATUS: Standard computation

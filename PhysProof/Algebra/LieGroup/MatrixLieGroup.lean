@@ -20,6 +20,10 @@ links:
   - Mathlib: LieGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/Instances/UnitsOfNormedAlgebra.html | mathlib
   - Mathlib: Matrix.unitaryGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/UnitaryGroup.html | mathlib
   - Hall, Lie Groups, Lie Algebras, and Representations | https://doi.org/10.1007/978-3-319-13467-3 | textbook
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Matrix Lie Groups: SU(n) and SO(n)
 

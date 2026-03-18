@@ -20,6 +20,10 @@ links:
   - Olver, Applications of Lie Groups to Differential Equations | https://doi.org/10.1007/978-1-4684-0274-2 | textbook
   - Mathlib: Fderiv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html | mathlib
   - Mathlib: Deriv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/Deriv/Basic.html | mathlib
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Noether's Theorem
 

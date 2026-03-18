@@ -20,6 +20,10 @@ links:
   - nLab: self-adjoint operator | https://ncatlab.org/nlab/show/self-adjoint+operator | edu
   - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
   - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Adjoint of an Unbounded Operator
 

@@ -20,6 +20,10 @@ links:
   - Mathlib: CotangentBundle | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/MFDeriv/Basic.html | mathlib
   - Kobayashi & Nomizu, Foundations of Differential Geometry | https://www.wiley.com/en-us/Foundations+of+Differential+Geometry,+Volume+1-p-9780471157335 | textbook
   - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
+integrity: 85
+findings: 1
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Connections on Principal Bundles
 
@@ -104,6 +108,7 @@ structure LieAlgValued1Form
       manifold structure needed to state smoothness. Once SmoothManifoldWithCorners
       is set up on P and 𝔤, replace with: Smooth I I' (uncurry apply).
       This is a known limitation of the placeholder infrastructure, not a fake proof. -/
+  -- @audit severity:MEDIUM type:true-placeholder fix:add_smooth_1form_condition reason:smooth field is True -- smoothness of 1-form not enforced (placeholder TangentData lacks manifold structure)
   smooth : True := trivial
 
 /-- The adjoint action Ad : G → Aut(𝔤) as a placeholder function.

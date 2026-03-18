@@ -11,7 +11,7 @@ relevance: THE axioms. A solution to the Yang-Mills mass gap problem IS a Wightm
 diffRationale: Requires: Poincaré group with unitary representations, operator-valued tempered distributions, spectral condition for energy-momentum, locality/microcausality. Each axiom requires substantial infrastructure. Very hard — no complete formalization exists in any proof assistant.
 integrity: 0
 findings: 3
-contagion: 8
+contagion: 10
 auditDate: 2026-03-17
 ref: Streater & Wightman, PCT, Spin and Statistics, and All That
 url: https://en.wikipedia.org/wiki/Wightman_axioms
@@ -87,7 +87,7 @@ relevance: This IS the target: define what it means for a QFT to have a mass gap
 diffRationale: The definition itself is simple once the spectral theorem and Wightman axioms exist. The difficulty is in the prerequisites, not in this definition.
 integrity: 100
 findings: 0
-contagion: 0
+contagion: 10
 auditDate: 2026-03-17
 ref: Jaffe & Witten, Clay Millennium Problem Statement
 url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/

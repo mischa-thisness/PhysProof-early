@@ -20,6 +20,10 @@ links:
   - Mathlib: AddCommGroup | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Defs.html | mathlib
   - Natural units (Wikipedia) | https://en.wikipedia.org/wiki/Natural_units | wiki
   - SI base unit (Wikipedia) | https://en.wikipedia.org/wiki/SI_base_unit | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Dimensional Analysis Type System
 

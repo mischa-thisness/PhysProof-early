@@ -20,6 +20,10 @@ links:
   - Donaldson & Kronheimer, Geometry of Four-Manifolds | https://doi.org/10.1093/oso/9780198535539.001.0001 | textbook
   - Nakahara, Geometry, Topology and Physics | https://doi.org/10.1201/9781315275826 | textbook
   - Atiyah & Bott, YM Equations over Riemann Surfaces | https://doi.org/10.1098/rsta.1983.0017 | paper
+integrity: 74
+findings: 1
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Gauge Transformations: Group Structure and Action on Connections
 
@@ -339,6 +343,7 @@ def IsGaugeSlice (S : Set (ConnectionForm G P M PB)) : Prop :=
 /-- The Gribov problem (Singer's theorem):
     For a non-Abelian gauge theory, no smooth global gauge slice exists (placeholder). -/
 theorem gribov_no_global_gauge :
+    -- @audit severity:HIGH type:proved-trivial fix:replace_True_with_gribov_statement reason:gribov_no_global_gauge proves True -- name implies Singer theorem about non-existence of global gauge slices
     True := by
   trivial
 

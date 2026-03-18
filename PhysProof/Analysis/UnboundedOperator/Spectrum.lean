@@ -20,6 +20,10 @@ links:
   - Mathlib: InnerProductSpace.Projection.Submodule | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Projection/Submodule.html | mathlib
   - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
   - Kato, *Perturbation Theory for Linear Operators* | https://doi.org/10.1007/978-3-642-66282-9 | source
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Spectrum and Resolvent for Unbounded Operators
 

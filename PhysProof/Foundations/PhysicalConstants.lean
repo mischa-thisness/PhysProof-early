@@ -20,6 +20,10 @@ links:
   - Gravitational constant (Wikipedia) | https://en.wikipedia.org/wiki/Gravitational_constant | wiki
   - PhysLean: Digitalizing Physics in Lean 4 | https://physlean.com/ | lean
   - Dimensional analysis (Wikipedia) | https://en.wikipedia.org/wiki/Dimensional_analysis | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Physical Constants
 

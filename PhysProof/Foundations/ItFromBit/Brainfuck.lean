@@ -19,6 +19,10 @@ links:
   - Operational semantics | https://en.wikipedia.org/wiki/Operational_semantics | wiki
   - Mathlib: Computability.TM2 | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine.html | mathlib
   - Digital physics | https://en.wikipedia.org/wiki/Digital_physics | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Brainfuck: Syntax, Semantics, and Parser
 

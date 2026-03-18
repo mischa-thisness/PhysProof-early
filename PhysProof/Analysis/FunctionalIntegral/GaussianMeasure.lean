@@ -20,6 +20,10 @@ links:
   - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | book
   - Bogachev, Gaussian Measures (AMS) | https://bookstore.ams.org/surv-62 | book
   - Feldman-Hajek theorem (Wikipedia) | https://en.wikipedia.org/wiki/Feldman%E2%80%93H%C3%A1jek_theorem | wiki
+integrity: 67
+findings: 1
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Gaussian Measures on Hilbert Spaces
 
@@ -101,6 +105,7 @@ structure GaussianMeasure (H : Type*) [NormedAddCommGroup H]
   because the complex exponential integral infrastructure is not yet
   available. See Bogachev, Gaussian Measures, Ch. 2. -/
   charFunction : ∀ _ξ : H,
+    -- @audit severity:MEDIUM type:true-placeholder fix:add_characteristic_function_identity reason:charFunction field is True := fun _ => trivial -- should state Fourier transform identity for Gaussian
     True := fun _ => trivial
     -- SORRY STATUS: Characteristic function of Gaussian measure
     -- DIFFICULTY: Hard

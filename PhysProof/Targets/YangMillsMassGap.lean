@@ -11,7 +11,7 @@ relevance: The ultimate target of the entire project. Worth $1,000,000. Every mo
 diffRationale: Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. The sorry here represents a mathematical breakthrough that doesn't exist yet. 3 open sorrys (main theorem, lattice mass gap, 3D mass gap). free_scalar_has_mass_gap and yang_mills_it_from_bit delegate to other files.
 integrity: 54
 findings: 2
-contagion: 0
+contagion: 3
 auditDate: 2026-03-17
 ref: Jaffe & Witten, Clay Millennium Problem Statement
 url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/

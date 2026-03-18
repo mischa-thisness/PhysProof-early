@@ -23,6 +23,10 @@ links:
   - Mathlib: Fderiv | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/FDeriv/Basic.html | mathlib
   - Baez & Muniain, *Gauge Fields, Knots and Gravity* | https://doi.org/10.1142/2324 | textbook
   - Nakahara, *Geometry, Topology and Physics* | https://en.wikipedia.org/wiki/Geometry,_Topology_and_Physics | textbook
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Classical Yang-Mills Theory
 

@@ -19,6 +19,10 @@ links:
   - Mathlib: Matrix | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Matrix/Basic.html | mathlib
   - Peskin & Schroeder, Intro to QFT | https://doi.org/10.1201/9780429503559 | book
   - Weinberg, The Quantum Theory of Fields Vol. I | https://doi.org/10.1017/CBO9781139644167 | book
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ---
 # Conventions
 

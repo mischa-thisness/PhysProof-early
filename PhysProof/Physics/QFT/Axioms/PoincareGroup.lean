@@ -10,7 +10,7 @@ relevance: Wightman axiom W2 requires a strongly continuous unitary representati
 diffRationale: PhysLean has the Lorentz group but NOT the Poincare group or its representations. Need semidirect product structure, SL(2,C) cover, and unitary reps.
 integrity: 0
 findings: 2
-contagion: 0
+contagion: 2
 auditDate: 2026-03-17
 ref: Weinberg, The Quantum Theory of Fields, Vol. I
 url: https://en.wikipedia.org/wiki/Poincar%C3%A9_group
