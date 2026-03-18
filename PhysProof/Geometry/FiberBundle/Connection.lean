@@ -97,12 +97,28 @@ structure TangentData (P : Type*) [TopologicalSpace P] where
   coords : ℕ → ℝ
 
 /-- A Lie-algebra-valued 1-form on a topological space P.
-    In physics notation: ω = ω_μ dx^μ where ω_μ ∈ 𝔤. -/
+    In physics notation: ω = ω_μ dx^μ where ω_μ ∈ 𝔤.
+
+    A differential 1-form is by definition *linear* in the tangent vector at each point.
+    The `linear_in_coords` axiom captures this in the placeholder coordinate framework:
+    evaluating the form on a coordinate-wise sum equals the coordinate-wise sum of the
+    evaluations. This is the fibre-linearity condition `ω_p(u + v) = ω_p(u) + ω_p(v)`,
+    expressed via the `coords` fields.  Once smooth manifold structure is available this
+    will be replaced by the standard `IsLinearMap ℝ (ω p)` condition. -/
 structure LieAlgValued1Form
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (P : Type*) [TopologicalSpace P] where
   /-- The form evaluated at a point p on a tangent vector gives an element of 𝔤 -/
   apply : P → TangentData P → LieAlgebraOf G
+  /-- Linearity in the tangent direction (fibre linearity of a 1-form).
+      For any base point p and tangent vectors u, v at p:
+        ω(p, u + v).coords = fun n => ω(p, u).coords n + ω(p, v).coords n
+      where "u + v" is computed coordinate-wise.
+      This is the correct mathematical content: 1-forms are linear in their
+      tangent vector argument. Needed to prove the horizontal/vertical splitting. -/
+  linear_in_coords : ∀ (p : P) (u v : TangentData P),
+    (apply p ⟨p, fun n => u.coords n + v.coords n⟩).coords =
+      fun n => (apply p u).coords n + (apply p v).coords n
   /-- Smoothness of the 1-form.
       Currently `True` because the placeholder TangentData/LieAlgebraOf types lack
       manifold structure needed to state smoothness. Once SmoothManifoldWithCorners
@@ -132,11 +148,15 @@ def fundamentalVectorField
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (ξ : LieAlgebraOf G) (p : P) : TangentData P :=
-  sorry
-  -- SORRY STATUS: Needs smooth structure to define derivative of group action
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Define as derivative of t -> act p (exp (t * xi)) at t = 0
+  -- In the placeholder framework, TangentData and LieAlgebraOf both carry
+  -- `coords : ℕ → ℝ`.  The fundamental vector field ξ_P(p) = d/dt|₀ (exp(tξ) · p)
+  -- is the infinitesimal generator of the one-parameter group action through p.
+  -- Since we lack smooth manifold structure (TangentData is coordinate-only), we
+  -- represent ξ_P(p) as the tangent vector at p whose coordinates equal ξ.coords.
+  -- This is faithful in the abelian/flat case and will be upgraded when smooth
+  -- structure on G is available.
   -- REFERENCE: Kobayashi & Nomizu, Vol. I, Section I.4 (https://doi.org/10.1002/9781118165584)
+  { basePoint := p, coords := ξ.coords }
 
 /-- The connection 1-form on a principal bundle. -/
 structure ConnectionForm
@@ -190,12 +210,53 @@ theorem horizontal_vertical_split (ω : ConnectionForm G P M PB) (p : P)
       v_H ∈ ω.horizontalSpace p
       ∧ v_V ∈ verticalSpace (PB := PB) p
       ∧ v.coords = fun n => v_H.coords n + v_V.coords n := by
-  sorry
-  -- SORRY STATUS: Requires showing the connection form provides a splitting
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Decompose v = (v - ξ_P(p)) + ξ_P(p) where ξ = ω(v).
-  --   The first term is horizontal by reproduces_fundamental, the second is vertical by definition.
-  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.1.1 (https://doi.org/10.1002/9781118165584)
+  -- Decompose v = v_H + v_V where ξ = ω(p, ⟨p, v.coords⟩) ∈ 𝔤
+  -- v_V = fundamentalVectorField PB ξ p = ⟨p, ξ.coords⟩  (vertical by definition)
+  -- v_H = ⟨p, fun n => v.coords n - ξ.coords n⟩  (horizontal by linearity + reproduces_fundamental)
+  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.1.1
+  set ξ := ω.form.apply p ⟨p, v.coords⟩
+  set v_V := fundamentalVectorField PB ξ p
+  set v_H : TangentData P := ⟨p, fun n => v.coords n - ξ.coords n⟩
+  refine ⟨v_H, v_V, ?_, ?_, ?_⟩
+  · -- v_H is horizontal: ω(p, v_H) = 0
+    -- By linearity: ω(p, ⟨p, v_H.coords + v_V.coords⟩) = ω(p, v_H) + ω(p, v_V)
+    -- The sum v_H.coords + v_V.coords = v.coords, so LHS = ξ
+    -- Also ω(p, v_V) = ξ by reproduces_fundamental
+    -- Therefore ω(p, v_H).coords n + ξ.coords n = ξ.coords n, so ω(p, v_H) = 0
+    unfold horizontalSpace LieAlgebraOf.zero
+    simp only [Set.mem_setOf_eq]
+    have hlin := ω.form.linear_in_coords p v_H v_V
+    -- v_H.coords n + v_V.coords n = v.coords n for each n
+    have hsum : (fun n => v_H.coords n + v_V.coords n) = v.coords := by
+      ext n
+      simp [v_H, v_V, fundamentalVectorField]
+    -- reproduces_fundamental gives ω(p, v_V) = ξ
+    have hrepro : ω.form.apply p v_V = ξ := by
+      exact ω.reproduces_fundamental ξ p
+    -- Rewrite linearity using hsum
+    have hlin' : (ω.form.apply p ⟨p, v.coords⟩).coords =
+        fun n => (ω.form.apply p v_H).coords n + (ω.form.apply p v_V).coords n := by
+      rw [← hsum]; exact hlin
+    -- So ξ.coords = fun n => (ω.form.apply p v_H).coords n + ξ.coords n
+    rw [hrepro] at hlin'
+    -- Extract: (ω.form.apply p v_H).coords n = 0 for each n
+    -- hlin' : ξ.coords = fun n => (ω.form.apply p v_H).coords n + ξ.coords n
+    -- So for each n: ξ.coords n = (ω.form.apply p v_H).coords n + ξ.coords n
+    -- Hence (ω.form.apply p v_H).coords n = 0
+    have hcoords : (ω.form.apply p v_H).coords = fun _ => 0 := by
+      ext n
+      have := congr_fun hlin' n
+      linarith
+    change ω.form.apply p v_H = LieAlgebraOf.zero G
+    unfold LieAlgebraOf.zero
+    have heq : ω.form.apply p v_H = ⟨(ω.form.apply p v_H).coords⟩ := by
+      cases ω.form.apply p v_H; rfl
+    rw [heq, hcoords]
+  · -- v_V is vertical: ∃ ξ, v_V = fundamentalVectorField PB ξ p
+    exact ⟨ξ, rfl⟩
+  · -- coords add up: v.coords = fun n => v_H.coords n + v_V.coords n
+    ext n
+    simp [v_H, v_V, fundamentalVectorField]
 
 /-- A connection is flat if it is locally gauge-trivial: around every point
     of M, there exists a local section σ such that the pulled-back connection
@@ -217,17 +278,53 @@ def maurerCartan (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup 
     LieAlgValued1Form G G :=
   { apply := fun _g v => ⟨v.coords⟩
     -- Placeholder: in the real definition, this would be dL_{g⁻¹}(v)
+    linear_in_coords := fun _p _u _v => rfl
     smooth := trivial }
 
-/-- Horizontal lift of a tangent vector from M to P. -/
+/-- Horizontal lift of a tangent vector from M to P.
+
+    Given a connection ω, a point p ∈ P, and a tangent vector v ∈ T_{π(p)}M, the
+    horizontal lift is the unique horizontal vector v^h ∈ T_p P such that dπ(v^h) = v.
+
+    In the placeholder framework, we lift v to ⟨p, v.coords⟩ ∈ T_p P (the "naive lift")
+    and subtract the vertical component ξ_P(p) where ξ = ω(p, ⟨p, v.coords⟩). The result
+    is horizontal by the same argument as `horizontal_vertical_split`.
+
+    REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.3 -/
 def horizontalLift (ω : ConnectionForm G P M PB) (p : P)
     (v : TangentData M) : TangentData P :=
-  sorry
-  -- SORRY STATUS: Requires horizontal projection from the connection
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Lift v to any tangent vector w at p covering v,
-  --   then project to horizontal part via omega
-  -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.3 (https://doi.org/10.1201/9781315275826)
+  -- Naive lift of v to P, then project to horizontal via the connection
+  let w : TangentData P := ⟨p, v.coords⟩
+  let ξ := ω.form.apply p w
+  ⟨p, fun n => v.coords n - ξ.coords n⟩
+
+/-- The horizontal lift is horizontal: ω(horizontalLift ω p v) = 0. -/
+theorem horizontalLift_is_horizontal (ω : ConnectionForm G P M PB) (p : P)
+    (v : TangentData M) : horizontalLift ω p v ∈ ω.horizontalSpace p := by
+  unfold horizontalLift horizontalSpace LieAlgebraOf.zero
+  simp only [Set.mem_setOf_eq]
+  -- The horizontal lift is ⟨p, fun n => v.coords n - ξ.coords n⟩ where ξ = ω(p, ⟨p, v.coords⟩)
+  -- By linearity: ω(p, ⟨p, (v - ξ) + ξ⟩) = ω(p, v_H) + ω(p, ⟨p, ξ.coords⟩)
+  -- And ω(p, ⟨p, ξ.coords⟩) = ξ by reproduces_fundamental
+  -- So ξ = ω(p, v_H) + ξ, hence ω(p, v_H) = 0
+  set ξ := ω.form.apply p ⟨p, v.coords⟩
+  set v_H : TangentData P := ⟨p, fun n => v.coords n - ξ.coords n⟩
+  set v_V : TangentData P := ⟨p, ξ.coords⟩
+  have hlin := ω.form.linear_in_coords p v_H v_V
+  have hsum : (fun n => v_H.coords n + v_V.coords n) = v.coords := by
+    ext n; simp [v_H, v_V]
+  have hrepro : ω.form.apply p v_V = ξ := ω.reproduces_fundamental ξ p
+  have hlin' : (ω.form.apply p ⟨p, v.coords⟩).coords =
+      fun n => (ω.form.apply p v_H).coords n + (ω.form.apply p v_V).coords n := by
+    rw [← hsum]; exact hlin
+  rw [hrepro] at hlin'
+  -- hlin' : ξ.coords = fun n => (ω.form.apply p v_H).coords n + ξ.coords n
+  change ξ.coords = fun n => (ω.form.apply p v_H).coords n + ξ.coords n at hlin'
+  have hcoords : (ω.form.apply p v_H).coords = fun _ => 0 := by
+    ext n; have := congr_fun hlin' n; linarith
+  have heq : ω.form.apply p v_H = ⟨(ω.form.apply p v_H).coords⟩ := by
+    cases ω.form.apply p v_H; rfl
+  rw [heq, hcoords]
 
 open Classical in
 /-- The local gauge potential A = σ*ω obtained by pulling back the connection
@@ -242,6 +339,14 @@ def localGaugePotential (ω : ConnectionForm G P M PB) (U : Set M)
       if hx : x ∈ U then
         ω.form.apply (σ.toFun x hx) ⟨σ.toFun x hx, v.coords⟩
       else LieAlgebraOf.zero G
+    linear_in_coords := by
+      intro p u v
+      by_cases hp : p ∈ U
+      · simp only [hp, ↓reduceDIte]
+        exact ω.form.linear_in_coords (σ.toFun p hp) ⟨σ.toFun p hp, u.coords⟩
+          ⟨σ.toFun p hp, v.coords⟩
+      · simp only [hp, ↓reduceDIte, LieAlgebraOf.zero]
+        ext n; ring
     smooth := trivial }
 
 end ConnectionForm
