@@ -203,8 +203,10 @@ export default {
           wantEvents ? env.PHYSPROOF.get("events", "json") : Promise.resolve(null),
           env.PHYSPROOF.get("last-sync"),
           env.PHYSPROOF.get("last-activity"),
+          env.PHYSPROOF.get("context-usage", "json"),
+          env.PHYSPROOF.get("usage-limits", "json"),
         ];
-        const [state, sessions, history, events, lastSync, lastActivity] = await Promise.all(fetches);
+        const [state, sessions, history, events, lastSync, lastActivity, contextUsage, usageLimits] = await Promise.all(fetches);
         const safeSessions = sessions || [];
         const safeHistory = history || [];
         const safeEvents = events || [];
@@ -217,6 +219,8 @@ export default {
           events: safeEvents.slice(-200),
           lastSync,
           lastActivity,
+          contextUsage: contextUsage || null,
+          usageLimits: usageLimits || null,
         }, { headers: corsHeaders });
       }
 
@@ -237,8 +241,47 @@ export default {
         // Truncate fields to prevent oversized events
         if (event.message && event.message.length > 500) event.message = event.message.slice(0, 500) + "...";
         if (event.target && event.target.length > 120) event.target = event.target.slice(0, 120) + "...";
+        // Gauge events: update KV directly, skip event list (shown as widgets instead)
+        if (event.type === "context" && event.message) {
+          await env.PHYSPROOF.put("last-activity", event.received_at);
+          const parts = event.message.split("/");
+          if (parts.length === 2) {
+            const used = parseInt(parts[0], 10);
+            const total = parseInt(parts[1], 10);
+            if (!isNaN(used) && !isNaN(total) && total > 0) {
+              await env.PHYSPROOF.put("context-usage", JSON.stringify({
+                used, total, pct: Math.round(used / total * 100),
+                updated_at: event.received_at,
+              }));
+            }
+          }
+          return Response.json({ ok: true }, { headers: corsHeaders });
+        }
+        if (event.type === "limits" && event.message) {
+          await env.PHYSPROOF.put("last-activity", event.received_at);
+          // Format: "5h:used/total/reset_secs,7d:used/total/reset_secs"
+          // e.g. "5h:62000/100000/7200,7d:350000/1000000/432000"
+          const limitsData = { updated_at: event.received_at };
+          const receivedMs = new Date(event.received_at).getTime();
+          event.message.split(",").forEach(part => {
+            const [label, vals] = part.split(":");
+            if (!vals) return;
+            const nums = vals.split("/").map(Number);
+            const [u, t] = nums;
+            if (!isNaN(u) && !isNaN(t) && t > 0) {
+              const key = label.trim() === "7d" ? "d7" : "h5";
+              const entry = { used: u, total: t, pct: Math.round(u / t * 100) };
+              if (nums[2] && !isNaN(nums[2]) && nums[2] > 0) {
+                entry.resets_at = new Date(receivedMs + nums[2] * 1000).toISOString();
+              }
+              limitsData[key] = entry;
+            }
+          });
+          await env.PHYSPROOF.put("usage-limits", JSON.stringify(limitsData));
+          return Response.json({ ok: true }, { headers: corsHeaders });
+        }
+        // Normal events: dedup and append to event list
         const events = await env.PHYSPROOF.get("events", "json") || [];
-        // Deduplicate: skip if same type+message already exists
         const isDupe = events.some(e => e.type === event.type && e.message === event.message);
         if (!isDupe) events.push(event);
         await env.PHYSPROOF.put("events", JSON.stringify(events.slice(-500)));
@@ -272,12 +315,14 @@ export default {
         const body = JSON.parse(rawBody);
         const state = {
           sorry_db: body.sorry_db,
+          audit: body.audit || {},
           build_status: body.build_status || "unknown",
           git_hash: body.git_hash || "",
           lessons: body.lessons || "",
           synced_at: new Date().toISOString(),
         };
         await env.PHYSPROOF.put("current-state", JSON.stringify(state));
+        if (body.audit) await env.PHYSPROOF.put("audit-db", JSON.stringify(body.audit));
         if (body.claude_md) await env.PHYSPROOF.put("claude-md", body.claude_md);
         await env.PHYSPROOF.put("last-sync", new Date().toISOString());
         const history = await env.PHYSPROOF.get("history", "json") || [];
@@ -363,17 +408,19 @@ export default {
           const proved = s.sorrys_proved ? `<p>${s.sorrys_proved} sorry(s) proved.</p>` : "";
           const desc = escXml(s.summary || s.result || s.goal || "");
           const pubDate = s.timestamp ? new Date(s.timestamp).toUTCString() : "";
+          const body = s.markdown || "";
+          const contentEncoded = body ? `\n      <content:encoded><![CDATA[<pre style="white-space:pre-wrap;font-family:monospace;font-size:13px;line-height:1.6">${escXml(body)}</pre>]]></content:encoded>` : "";
           return `    <item>
       <title>${title}</title>
       <link>https://physproof.thisness.us/live</link>
       <guid isPermaLink="false">physproof-session-${sid}</guid>
-      <description>${desc}${proved ? " " + escXml(proved) : ""}</description>${pubDate ? `\n      <pubDate>${pubDate}</pubDate>` : ""}
+      <description>${desc}${proved ? " " + escXml(proved) : ""}</description>${contentEncoded}${pubDate ? `\n      <pubDate>${pubDate}</pubDate>` : ""}
     </item>`;
         }).join("\n");
         const lastBuildDate = sessions.length > 0 && sessions[sessions.length - 1].timestamp
           ? new Date(sessions[sessions.length - 1].timestamp).toUTCString() : new Date().toUTCString();
         const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>PhysProof Session Journal</title>
     <link>https://physproof.thisness.us/live</link>
@@ -635,8 +682,8 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .right-sidebar { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 12px; }
 .lessons-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--bg2); padding: 12px; overflow-y: auto; flex: 1; min-height: 0; }
 .panel-title { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-.graph-wrap { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); overflow: hidden; }
-.graph-wrap svg { width: 100%; display: block; }
+.graph-wrap { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+.graph-wrap svg { width: 100%; min-width: 320px; display: block; }
 .detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; overflow-y: auto; }
 .detail-panel::-webkit-scrollbar { width: 4px; }
 .detail-panel::-webkit-scrollbar-track { background: transparent; }
@@ -735,14 +782,151 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 /* === Live View CSS === */
 .live-container { width: 100%; }
 
-.main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: calc(100vh - 100px); }
+.main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: calc(100vh - 100px); position: relative; }
+
+/* === Ant Swarm Animation === */
+/* Path: start(title) → bite(5h bar) → deposit(ctx bar end) → bite → deposit → exit(title) */
+/* CSS vars set by JS: --ant-start, --ant-bite, --ant-deposit, --ant-bite-y, --ant-deposit-y */
+.ant-trail { position: absolute; top: 0; left: 0; right: 0; height: 0; pointer-events: none; z-index: 10; }
+.ant { position: absolute; top: -10px; line-height: 1; opacity: 0; will-change: left, opacity, transform; }
+.ant-1, .ant-2, .ant-3 { animation: none; }
+.ants-active .ant-1 { animation: ant1 120s linear 1 forwards; }
+.ants-active .ant-2 { animation: ant2 130s linear 15s 1 forwards; }
+.ants-active .ant-3 { animation: ant3 115s linear 35s 1 forwards; }
+.ant-svg { width: 16px; height: 10px; display: block; }
+.ant-svg .ant-legs-l { animation: legs-walk-l 0.2s linear infinite; transform-origin: center; }
+.ant-svg .ant-legs-r { animation: legs-walk-r 0.2s linear infinite; transform-origin: center; }
+.ant-cargo { position: absolute; top: -1px; left: 5px; width: 5px; height: 4px; background: #3B82F6; border-radius: 1px; opacity: 0; }
+.ant-1 .ant-cargo, .ant-2 .ant-cargo, .ant-3 .ant-cargo { animation: none; }
+.ants-active .ant-1 .ant-cargo { animation: cargo1 120s linear 1 forwards; }
+.ants-active .ant-2 .ant-cargo { animation: cargo2 130s linear 15s 1 forwards; }
+.ants-active .ant-3 .ant-cargo { animation: cargo3 115s linear 35s 1 forwards; }
+
+@keyframes legs-walk-l { 0%,100% { transform: rotate(-15deg); } 50% { transform: rotate(15deg); } }
+@keyframes legs-walk-r { 0%,100% { transform: rotate(15deg); } 50% { transform: rotate(-15deg); } }
+
+/* BY = var(--ant-bite-y, 18px), DY = var(--ant-deposit-y, 18px) — vertical position of bars */
+/* ── Ant 1 (120s) — steady, moderate wobble ── */
+/* rotate() is FIRST = applied last in screen space, so it rotates the already-flipped ant */
+/* negative = head tilts down, positive = head tilts up */
+@keyframes ant1 {
+  0%    { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
+  0.8%  { left:var(--ant-start,71%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,0); }
+  2%    { left:65%; opacity:1; transform:rotate(-6deg) scaleX(1) translate(0,3px); }
+  3.5%  { left:58%; opacity:1; transform:rotate(8deg) scaleX(1) translate(0,-4px); }
+  5%    { left:51%; opacity:1; transform:rotate(-8deg) scaleX(1) translate(0,5px); }
+  6.5%  { left:44%; opacity:1; transform:rotate(6deg) scaleX(1) translate(0,-3px); }
+  8%    { left:37%; opacity:1; transform:rotate(-10deg) scaleX(1) translate(0,6px); }
+  9.5%  { left:30%; opacity:1; transform:rotate(4deg) scaleX(1) translate(0,-2px); }
+  10.5% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-25deg) scaleX(1) translate(0,4px); }
+  11.2% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
+  11.8% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)) scale(1.25); }
+  12.3% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
+  12.6% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-bite-y,18px)); }
+  13.2% { left:var(--ant-bite,21%); opacity:1; transform:rotate(70deg) scaleX(-1) translate(0,4px); }
+  14.5% { left:30%; opacity:1; transform:rotate(8deg) scaleX(-1) translate(0,-5px); }
+  16%   { left:40%; opacity:1; transform:rotate(-7deg) scaleX(-1) translate(0,4px); }
+  17.5% { left:50%; opacity:1; transform:rotate(6deg) scaleX(-1) translate(0,-3px); }
+  19%   { left:60%; opacity:1; transform:rotate(-8deg) scaleX(-1) translate(0,5px); }
+  20.5% { left:70%; opacity:1; transform:rotate(7deg) scaleX(-1) translate(0,-4px); }
+  22%   { left:80%; opacity:1; transform:rotate(-6deg) scaleX(-1) translate(0,3px); }
+  23%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-25deg) scaleX(-1) translate(0,-2px); }
+  23.7% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
+  24.3% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)) scale(1.15); }
+  24.8% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
+  25.4% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(70deg) scaleX(-1) translate(0,-3px); }
+  25.7% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,-3px); }
+  27.5% { left:var(--ant-start,71%); opacity:1; transform:rotate(-4deg) scaleX(1) translate(0,2px); }
+  28%   { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
+  100%  { left:var(--ant-start,71%); opacity:0; }
+}
+@keyframes cargo1 {
+  0%,12.3% { opacity:0; } 12.6% { opacity:1; } 23% { opacity:1; } 24.3% { opacity:0; }
+  100% { opacity:0; }
+}
+
+/* ── Ant 2 (130s) — nervous, pauses mid-stride ── */
+@keyframes ant2 {
+  0%    { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
+  0.7%  { left:var(--ant-start,71%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,0); }
+  2%    { left:63%; opacity:1; transform:rotate(10deg) scaleX(1) translate(0,-5px); }
+  3.5%  { left:56%; opacity:1; transform:rotate(-8deg) scaleX(1) translate(0,4px); }
+  4.5%  { left:55%; opacity:1; transform:rotate(2deg) scaleX(1) translate(0,1px); }
+  5.5%  { left:48%; opacity:1; transform:rotate(8deg) scaleX(1) translate(0,-4px); }
+  7%    { left:40%; opacity:1; transform:rotate(-9deg) scaleX(1) translate(0,5px); }
+  8%    { left:39%; opacity:1; transform:rotate(-5deg) scaleX(1) translate(0,3px); }
+  9.5%  { left:31%; opacity:1; transform:rotate(6deg) scaleX(1) translate(0,-3px); }
+  11%   { left:var(--ant-bite,20%); opacity:1; transform:rotate(-25deg) scaleX(1) translate(0,4px); }
+  11.7% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
+  12.3% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)) scale(1.25); }
+  12.8% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
+  13.1% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-bite-y,18px)); }
+  13.7% { left:var(--ant-bite,20%); opacity:1; transform:rotate(65deg) scaleX(-1) translate(0,3px); }
+  15%   { left:28%; opacity:1; transform:rotate(8deg) scaleX(-1) translate(0,-5px); }
+  16.5% { left:37%; opacity:1; transform:rotate(-7deg) scaleX(-1) translate(0,4px); }
+  17.5% { left:38%; opacity:1; transform:rotate(4deg) scaleX(-1) translate(0,-2px); }
+  19%   { left:48%; opacity:1; transform:rotate(-8deg) scaleX(-1) translate(0,5px); }
+  20.5% { left:58%; opacity:1; transform:rotate(7deg) scaleX(-1) translate(0,-4px); }
+  22%   { left:67%; opacity:1; transform:rotate(-7deg) scaleX(-1) translate(0,4px); }
+  23.5% { left:77%; opacity:1; transform:rotate(6deg) scaleX(-1) translate(0,-3px); }
+  25%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-25deg) scaleX(-1) translate(0,3px); }
+  25.7% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
+  26.3% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)) scale(1.15); }
+  26.8% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
+  27.4% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(65deg) scaleX(-1) translate(0,-3px); }
+  27.7% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,-3px); }
+  29.5% { left:var(--ant-start,71%); opacity:1; transform:rotate(-4deg) scaleX(1) translate(0,2px); }
+  30%   { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
+  100%  { left:var(--ant-start,71%); opacity:0; }
+}
+@keyframes cargo2 {
+  0%,12.8% { opacity:0; } 13.1% { opacity:1; } 25% { opacity:1; } 26.3% { opacity:0; }
+  100% { opacity:0; }
+}
+
+/* ── Ant 3 (115s) — wanderer, biggest vertical drift ── */
+@keyframes ant3 {
+  0%    { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
+  1%    { left:var(--ant-start,71%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,0); }
+  3%    { left:61%; opacity:1; transform:rotate(12deg) scaleX(1) translate(0,-6px); }
+  5%    { left:52%; opacity:1; transform:rotate(-10deg) scaleX(1) translate(0,5px); }
+  7%    { left:44%; opacity:1; transform:rotate(8deg) scaleX(1) translate(0,-4px); }
+  9%    { left:36%; opacity:1; transform:rotate(-12deg) scaleX(1) translate(0,6px); }
+  11%   { left:28%; opacity:1; transform:rotate(10deg) scaleX(1) translate(0,-5px); }
+  12.5% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-25deg) scaleX(1) translate(0,4px); }
+  13.2% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
+  13.8% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)) scale(1.25); }
+  14.3% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
+  14.6% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-bite-y,18px)); }
+  15.2% { left:var(--ant-bite,21%); opacity:1; transform:rotate(75deg) scaleX(-1) translate(0,5px); }
+  17%   { left:32%; opacity:1; transform:rotate(12deg) scaleX(-1) translate(0,-6px); }
+  19%   { left:43%; opacity:1; transform:rotate(-10deg) scaleX(-1) translate(0,5px); }
+  21%   { left:53%; opacity:1; transform:rotate(8deg) scaleX(-1) translate(0,-4px); }
+  23%   { left:63%; opacity:1; transform:rotate(-12deg) scaleX(-1) translate(0,6px); }
+  25%   { left:74%; opacity:1; transform:rotate(10deg) scaleX(-1) translate(0,-5px); }
+  27%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-25deg) scaleX(-1) translate(0,4px); }
+  27.7% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
+  28.3% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)) scale(1.15); }
+  28.8% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
+  29.4% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(70deg) scaleX(-1) translate(0,-4px); }
+  29.7% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,-4px); }
+  31.5% { left:var(--ant-start,71%); opacity:1; transform:rotate(-5deg) scaleX(1) translate(0,3px); }
+  32%   { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
+  100%  { left:var(--ant-start,71%); opacity:0; }
+}
+@keyframes cargo3 {
+  0%,14.3% { opacity:0; } 14.6% { opacity:1; } 27% { opacity:1; } 28.3% { opacity:0; }
+  100% { opacity:0; }
+}
+
+@media(max-width:800px) { .ant-trail { display: none; } }
 @media(max-width:800px) { .main { grid-template-columns: 1fr; } }
 
 .journal-panel { display: flex; flex-direction: column; gap: 0; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; min-height: 0; }
 .journal-panel::-webkit-scrollbar { width: 4px; }
 .journal-panel::-webkit-scrollbar-track { background: transparent; }
 .journal-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-.journal-header { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; position: sticky; top: 0; background: var(--bg1); z-index: 1; display: flex; align-items: center; }
+.journal-header { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; position: sticky; top: 0; background: var(--bg1); z-index: 1; display: flex; align-items: center; gap: 10px; }
 .journal-rss { margin-left: auto; display: flex; align-items: center; gap: 4px; color: var(--text3); text-decoration: none; font-size: 9px; font-weight: 600; letter-spacing: .04em; transition: color .15s; }
 .journal-rss:hover { color: #f90; }
 .journal-rss svg { opacity: .7; }
@@ -767,7 +951,12 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .journal-empty { padding: 20px 16px; font-size: 10px; color: var(--text3); text-align: center; line-height: 1.6; }
 
 .feed { background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; min-height: 0; }
-.feed-header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--bg1); z-index: 1; }
+.feed-header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; position: sticky; top: 0; background: var(--bg1); z-index: 1; }
+.feed-header-sep { color: var(--border); font-size: 12px; opacity: 0.5; user-select: none; }
+.feed-ctx-title { font-size: 9px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.feed-ctx { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.feed-ctx-bar { flex: 1; height: 4px; background: var(--bg); border-radius: 2px; overflow: hidden; border: 1px solid var(--border); min-width: 40px; display: flex; }
+.feed-ctx-pct { font-size: 9px; font-weight: 700; white-space: nowrap; color: var(--text3); }
 .feed-title { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; }
 .feed::-webkit-scrollbar { width: 4px; }
 .feed::-webkit-scrollbar-track { background: transparent; }
@@ -800,7 +989,12 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .ev-proved { background: #1D9E7508; border-left: 2px solid var(--green); }
 .ev-milestone { background: #D85A3008; border-left: 2px solid var(--coral); }
 .ev-error .event-message { color: #b91c1c; }
+.ev-context .event-icon { background: #06b6d420; color: var(--cyan); }
 .hypothesis-badge { display: inline-block; background: #f59e0b22; color: #f59e0b; border: 1px solid #f59e0b44; border-radius: 3px; padding: 0 5px; font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 6px 2px 0; vertical-align: middle; }
+
+/* === Gauge Shared === */
+.gauge-reset { font-weight: 400; font-size: 8px; color: var(--text3); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.context-meter-fill { height: 100%; border-radius: 2px; transition: width .5s ease, background .5s ease; }
 
 .sorry-item { padding: 8px 14px; border-bottom: 1px solid #ffffff04; display: grid; grid-template-columns: 8px 1fr auto; gap: 8px; align-items: center; font-size: 10px; }
 .sorry-meta { color: var(--text3); font-size: 9px; }
@@ -814,6 +1008,88 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .wheeler-fierce-row .wheeler-text { font-style:italic; cursor:pointer; }
 .wheeler-fierce-row .fierce-text { font-style:italic; letter-spacing:0.03em; white-space:nowrap; }
 .hyper-flag { height:28px; border-radius:3px; opacity:0.8; margin-left:8px; }
+
+/* ============================================================
+   MOBILE RESPONSIVE (consolidated)
+   ============================================================ */
+@media (max-width: 600px) {
+  body { padding: 10px; }
+
+  /* Header: stack vertically */
+  .pp-header { flex-direction: column; align-items: flex-start !important; gap: 8px; }
+  .pp-header-left { gap: 10px !important; width: 100%; }
+  .pp-header-title { margin-top: 8px !important; margin-left: 0 !important; }
+  .pp-header h1 { font-size: 20px !important; flex-wrap: wrap; }
+  .pp-subtitle { font-size: 10px !important; }
+
+  /* Nav + search: full width, wrap below header */
+  .pp-header-nav {
+    margin-left: 0 !important; width: 100%;
+    flex-wrap: wrap; gap: 6px !important; justify-content: flex-start !important;
+  }
+  .search-bar { order: 10; width: 100%; }
+  .search-bar input { width: 100% !important; flex: 1; }
+
+  /* Hide stickbug on mobile */
+  #stickbug-canvas, .stickbug-speech { display: none !important; }
+
+  /* Stats: smaller, tighter */
+  .pp-stats { gap: 8px !important; margin-left: 0 !important; font-size: 12px; }
+  .pp-stat-value { font-size: 12px !important; }
+  .pp-stat-label { font-size: 8px !important; }
+  .pp-stat-sep { display: none; }
+  .pp-progress-bar { width: 40px !important; }
+
+  /* Tooltips: constrain to screen */
+  .logo-tooltip, .strachey-tooltip {
+    width: calc(100vw - 40px) !important; max-width: 100vw !important;
+    left: 0 !important; transform: none !important;
+    font-size: 10.5px !important;
+  }
+
+  /* Graph layout */
+  .main-3col { grid-template-columns: 1fr !important; gap: 8px !important; }
+  .right-sidebar { position: static !important; }
+  .detail-panel { max-height: 50vh; }
+
+  /* Live view: stack naturally */
+  .main { grid-template-columns: 1fr !important; height: auto !important; gap: 12px !important; }
+  .journal-panel, .feed { max-height: 60vh; }
+
+  /* Video popups */
+  .alffa-video-popup { width: calc(100vw - 20px) !important; }
+
+  /* Modals */
+  .modal-content { width: 95% !important; padding: 14px !important; max-height: 90vh !important; }
+
+  /* Hide decorative elements on mobile to save space */
+  .pp-header h1 a[onclick*="fun100"] { display: none; }
+  .alffa-wrap { display: none !important; }
+
+  /* Logo: smaller on mobile */
+  .logo-wrap svg { width: 40px !important; height: 58px !important; }
+
+  /* sr.ht link: reposition */
+  a[href*="sr.ht"][style*="position:absolute"] { position: static !important; display: block; font-size: 10px !important; }
+
+  /* Wheeler quote row */
+  .wheeler-fierce-row { flex-direction: column; gap: 8px; text-align: center; }
+  .wheeler-fierce-row .fierce-text { white-space: normal !important; }
+
+  /* Event feed */
+  .event { padding: 8px 10px; }
+  .event-message { padding-left: 18px; font-size: 10px; }
+  .event-code { margin-left: 18px; font-size: 9px; }
+}
+
+/* Tablet tweaks */
+@media (max-width: 900px) and (min-width: 601px) {
+  .pp-header > div:last-child { flex-wrap: wrap; }
+  #stickbug-canvas, .stickbug-speech { display: none !important; }
+  .main-3col { grid-template-columns: 1fr 280px; }
+  .logo-tooltip, .strachey-tooltip { width: 380px !important; }
+  .alffa-video-popup { width: 400px !important; }
+}
 </style>
 </head>
 <body>
@@ -1056,6 +1332,7 @@ var appData = null;
 var refData = null;
 var currentView = 'graph';
 var isSessionLive = false;
+var lastSeenSessionStart = null;
 var logoTooltipVisible = false;
 var logoHoverTimer = null;
 var stracheyVisible = false;
@@ -1178,6 +1455,23 @@ function buildNodes(apiNodes, sorrys) {
   CRITICAL_PATH_ITFROMBIT.forEach(function(id) { CRITICAL_NODES[id] = true; });
   AUDIT_NODES = {};
   NODES.forEach(function(n) { if (n.audit) AUDIT_NODES[n.id] = true; });
+
+  // Merge audit data (integrity, findings, contagion, auditDate) into nodes
+  if (appData && appData.state && appData.state.audit && appData.state.audit.nodes) {
+    appData.state.audit.nodes.forEach(function(an) {
+      var target = NODE_MAP[an.id];
+      if (target) {
+        if (typeof an.integrity === 'number') target.integrity = an.integrity;
+        if (typeof an.findings === 'number') target.auditFindings = an.findings;
+        if (typeof an.contagion === 'number') target.contagion = an.contagion;
+        if (an.auditDate) target.auditDate = an.auditDate;
+      }
+    });
+  }
+  // Also merge audit findings list for detail panel
+  if (appData && appData.state && appData.state.audit && appData.state.audit.findings) {
+    appData.state._auditFindings = appData.state.audit.findings;
+  }
 }
 
 // Critical path definitions
@@ -1362,7 +1656,7 @@ function renderHeader() {
 
 function renderHeaderHtml(navHtml) {
   return '<div class="pp-header">'
-    + '<div style="display:flex;align-items:flex-start;gap:14px">'
+    + '<div class="pp-header-left" style="display:flex;align-items:flex-start;gap:14px">'
     + '<div style="display:flex;flex-direction:column;align-items:center;margin-top:6px;position:relative"><div class="logo-wrap" id="logo-wrap">${LOGO_SVG}<div class="logo-tooltip" id="logo-tooltip"><button class="tooltip-close" id="logo-tooltip-close">&times;</button>'
     + '<p><strong>1. The U-loop</strong> \u2014 The overall shape references John Archibald Wheeler\u2019s \u201Cparticipatory universe\u201D diagram: a U where the observer at one end looks back at the origin, creating a self-referential loop. Wheeler argued reality is a closed circuit between observer and observed. The loop is continuous but open at the top \u2014 it reaches <em>toward</em> closure without claiming completion, mirroring the subtitle\u2019s \u201Ctoward a tractable, constructive \u2018it from bit.\u2019\u201D</p>'
     + '<p><strong>Filled dot (left) = \u201CBit\u201D</strong> \u2014 Represents constructive proof, type theory, formal information. It\u2019s solid because proofs in constructive type theory are <em>witnesses</em> \u2014 complete computational objects you can run, not just existence claims. The line merges seamlessly into it: in a constructive foundation, the formal system is self-contained and self-justifying.</p>'
@@ -1375,13 +1669,13 @@ function renderHeaderHtml(navHtml) {
     + '<a href="#" onclick="document.getElementById(\\u0027claude-md-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF) border-box;letter-spacing:0.5px;margin-top:-8px;position:relative;z-index:1;display:inline-block"><span style="background:linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">CLAUDE.md</span></a>'
     + '<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha" target="_blank" style="position:absolute;top:-1px;left:71px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.5px;color:#999;white-space:nowrap">sr.ht</a>'
     + '</div>'
-    + '<div style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch">'
+    + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(\\u0027PhysProof.lean\\u0027);return false" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();document.getElementById(\\u0027fun100-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a></h1>'
     + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="document.getElementById(\\u0027wheeler-essay-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:#666">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive \\u201cit from bit\\u201d</div>'
     + '<div id="stats-inline"></div>'
     + '</div>'
     + '</div>'
-    + '<div style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative">'
+    + '<div class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative">'
     + '<canvas id="stickbug-canvas" width="420" height="120" style="position:absolute;bottom:calc(100% - 4px);right:-96px;pointer-events:none;z-index:10;transform:scale(1.15);transform-origin:bottom right"></canvas>'
     + '<a href="https://adam.math.hhu.de/#/g/leanprover-community/nng4" target="_blank" rel="noopener" class="stickbug-speech">Let\\u2019s lean into Natural Numbers!</a>'
     + '<div class="search-bar"><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn">\u2315</button></div>'
@@ -1396,6 +1690,9 @@ function initStickbug() {
   var T = Math.PI * 2, _t = 0, SP = 0.25, _lean = 0, _leanTarget = 0;
   var BC = { b:'#8DB553', bl:'#A4C964', bd:'#6B8F3A', j:'#C8D8A0', jd:'#7A9944', l:'#92B84E', ll:'#AAD060', lt:'#6B8F3A', e:'#2E1A00' };
   if (window._sbAnim) cancelAnimationFrame(window._sbAnim);
+  // Track mouse for feeler pivot
+  var _mouseX = 0, _mouseY = 0;
+  document.addEventListener('mousemove', function(e) { _mouseX = e.clientX; _mouseY = e.clientY; });
   // Hover listeners for lean
   var bubble = document.querySelector('.stickbug-speech');
   if (bubble) {
@@ -1467,6 +1764,7 @@ function initStickbug() {
     var tp=sp[0],t2=sp[1],ta=Math.atan2(tp.y-t2.y,tp.x-t2.x);
     cx.strokeStyle=BC.bd;cx.lineWidth=1;cx.lineCap='round';cx.beginPath();cx.moveTo(tp.x,tp.y);cx.lineTo(tp.x+Math.cos(ta)*5,tp.y+Math.sin(ta)*5);cx.stroke();
   }
+  var _feelerBias = 0; // smoothed angle bias toward mouse
   function head(sp,t){
     var N=sp.length-1,hp=sp[N],np=sp[N-1],ha=Math.atan2(hp.y-np.y,hp.x-np.x);
     var bob=Math.sin(t*SP*.025)*.4,hx=hp.x+Math.cos(ha)*6+Math.sin(t*SP*.02)*.3,hy=hp.y+Math.sin(ha)*6+bob;
@@ -1474,7 +1772,19 @@ function initStickbug() {
     var ht={x:hx+Math.cos(ha)*5,y:hy+Math.sin(ha)*5},hl={x:hx+Math.cos(ha+2.3)*3.5,y:hy+Math.sin(ha+2.3)*3.5},hr={x:hx+Math.cos(ha-2.3)*3.5,y:hy+Math.sin(ha-2.3)*3.5};
     cx.fillStyle=BC.b;cx.beginPath();cx.moveTo(ht.x,ht.y);cx.quadraticCurveTo(hl.x+Math.cos(ha)*1.5,hl.y+Math.sin(ha)*1.5,hl.x,hl.y);cx.quadraticCurveTo(hx-Math.cos(ha)*2,hy-Math.sin(ha)*2,hr.x,hr.y);cx.quadraticCurveTo(hr.x+Math.cos(ha)*1.5,hr.y+Math.sin(ha)*1.5,ht.x,ht.y);cx.fill();
     [-1,1].forEach(function(s){var ex=hx+Math.cos(ha+s*1.2)*2.5+Math.cos(ha)*1.5,ey=hy+Math.sin(ha+s*1.2)*2.5+Math.sin(ha)*1.5;cx.fillStyle=BC.e;cx.beginPath();cx.arc(ex,ey,1.1,0,T);cx.fill();});
-    [-1,1].forEach(function(s){var ab={x:ht.x,y:ht.y},w1=Math.sin(t*SP*.06+s*1.5)*.25,w2=Math.sin(t*SP*.09+s*2.5)*.18,aa=ha+s*.25+w1;
+    // Compute feeler bias toward mouse cursor
+    var rect = cv.getBoundingClientRect();
+    var mLocalX = (_mouseX - rect.left) * (cv.width / rect.width);
+    var mLocalY = (_mouseY - rect.top) * (cv.height / rect.height);
+    var toMouseA = Math.atan2(mLocalY - ht.y, mLocalX - ht.x);
+    var diff = toMouseA - ha;
+    // Normalize to [-PI, PI]
+    while (diff > Math.PI) diff -= T;
+    while (diff < -Math.PI) diff += T;
+    // Clamp to ±0.4 rad (~23°) so feelers don't bend too far
+    var target = Math.max(-0.4, Math.min(0.4, diff * 0.5));
+    _feelerBias += (target - _feelerBias) * 0.06;
+    [-1,1].forEach(function(s){var ab={x:ht.x,y:ht.y},w1=Math.sin(t*SP*.06+s*1.5)*.25,w2=Math.sin(t*SP*.09+s*2.5)*.18,aa=ha+s*.25+w1+_feelerBias;
     var m1x=ab.x+Math.cos(aa)*20,m1y=ab.y+Math.sin(aa)*20,tx=m1x+Math.cos(aa+w2)*15,ty=m1y+Math.sin(aa+w2)*15;
     cx.strokeStyle=BC.b;cx.lineWidth=.8;cx.lineCap='round';cx.beginPath();cx.moveTo(ab.x,ab.y);cx.lineTo(m1x,m1y);cx.stroke();
     cx.strokeStyle=BC.bl;cx.lineWidth=.5;cx.beginPath();cx.moveTo(m1x,m1y);cx.lineTo(tx,ty);cx.stroke();});
@@ -2118,21 +2428,26 @@ function renderGraph() {
     var pct = ps.total > 0 ? Math.round((ps.done / ps.total) * 100) : 0;
     var pctW = ps.total > 0 ? (ps.done / ps.total) * 100 : 0;
     var phC = PHASE_COLORS[b.p];
-    var phLabel = 'PHASE '+b.p+': '+PHASE_NAMES[b.p].toUpperCase();
-    var lblW = phLabel.length * 8.5 + 16;
-    phaseLabelsHtml += '<rect x="0" y="'+(b.y)+'" width="'+lblW+'" height="26" fill="#0c0c0c" opacity="0.9"/>';
-    phaseLabelsHtml += '<text x="8" y="'+(b.y+18)+'" font-size="14" fill="'+phC+'" opacity="1"'
+    var phLabelFontSize = compact ? 10 : 14;
+    var phLabel = compact ? 'P'+b.p+': '+PHASE_NAMES[b.p].toUpperCase() : 'PHASE '+b.p+': '+PHASE_NAMES[b.p].toUpperCase();
+    var lblCharW = compact ? 6.5 : 8.5;
+    var lblW = phLabel.length * lblCharW + 16;
+    var lblH = compact ? 20 : 26;
+    phaseLabelsHtml += '<rect x="0" y="'+(b.y)+'" width="'+lblW+'" height="'+lblH+'" fill="#0c0c0c" opacity="0.9"/>';
+    phaseLabelsHtml += '<text x="8" y="'+(b.y + lblH - 6)+'" font-size="'+phLabelFontSize+'" fill="'+phC+'" opacity="1"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600" letter-spacing="0.08em">'
       + phLabel+'</text>';
-    var barW = 140, barH = 8, barX = W - barW - 8, barY = b.y + 7;
-    phaseLabelsHtml += '<rect x="'+(barX-6)+'" y="'+(b.y)+'" width="'+(barW+20)+'" height="26" fill="#0c0c0c" opacity="0.9"/>';
+    var barW = compact ? 80 : 140, barH = compact ? 6 : 8, barX = W - barW - 8, barY = b.y + (compact ? 5 : 7);
+    var statsFontSize = compact ? 10 : 14;
+    phaseLabelsHtml += '<rect x="'+(barX-6)+'" y="'+(b.y)+'" width="'+(barW+20)+'" height="'+lblH+'" fill="#0c0c0c" opacity="0.9"/>';
     phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+barW+'" height="'+barH+'" rx="3" fill="#1a1a1a"/>';
     if (pctW > 0) {
       phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+(barW * pctW / 100)+'" height="'+barH+'" rx="3" fill="'+phC+'" opacity="0.7"/>';
     }
-    phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + 9)+'" text-anchor="end" font-size="14" fill="'+phC+'" opacity="0.9"'
+    var statsText = compact ? ps.done+'/'+ps.total : ps.done+'/'+ps.total+' \u00b7 '+pct+'%';
+    phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="'+statsFontSize+'" fill="'+phC+'" opacity="0.9"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="500">'
-      + ps.done+'/'+ps.total+' · '+pct+'%</text>';
+      + statsText+'</text>';
   });
 
   // Helper to compute edge path
@@ -2329,6 +2644,21 @@ function renderGraph() {
     svg += '<text x="'+(px-nodeW/2+10)+'" y="'+(py+15)+'" font-size="6.5" fill="'+(isAudit ? '#92400E' : '#999')+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace">'+(diffLabel[n.difficulty] || "\\u2605")+'</text>';
 
+    // Audit severity indicator dot (top-right corner)
+    if (typeof n.integrity === 'number' && n.integrity < 91 && n.auditFindings > 0) {
+      var sevDotColor = n.integrity < 26 ? '#ef4444' : n.integrity < 51 ? '#f59e0b' : n.integrity < 76 ? '#eab308' : '#06b6d4';
+      var sevDotR = n.integrity < 26 ? 3.5 : n.integrity < 51 ? 3 : n.integrity < 76 ? 2.5 : 2;
+      svg += '<circle cx="'+(px+nodeW/2-4)+'" cy="'+(py-nodeH/2+4)+'" r="'+sevDotR+'" fill="'+sevDotColor+'"/>';
+      // Severity-based additional stroke for low integrity nodes
+      if (n.integrity < 26) {
+        svg += '<rect x="'+(px-nodeW/2-1)+'" y="'+(py-nodeH/2-1)+'" width="'+(nodeW+2)+'" height="'+(nodeH+2)+'" rx="6"'
+          + ' fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 2" opacity="0.6"/>';
+      } else if (n.integrity < 51) {
+        svg += '<rect x="'+(px-nodeW/2-1)+'" y="'+(py-nodeH/2-1)+'" width="'+(nodeW+2)+'" height="'+(nodeH+2)+'" rx="6"'
+          + ' fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="6 3" opacity="0.5"/>';
+      }
+    }
+
     svg += '</g>';
   });
 
@@ -2449,6 +2779,28 @@ function renderDetail() {
     html += '<div><span class="k">File: </span><a href="#" class="lean-file-link" data-file="PhysProof/'+esc(n.file)+'" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--border)">'+esc((n.file||"").split("/").pop())+'</a></div>';
   }
   html += '</div>';
+
+  // Integrity gauge (from audit data)
+  if (typeof n.integrity === 'number') {
+    var intColor = n.integrity < 26 ? '#ef4444' : n.integrity < 51 ? '#f59e0b' : n.integrity < 76 ? '#eab308' : n.integrity < 91 ? '#22c55e' : '#4ade80';
+    var intLabel = n.integrity < 26 ? 'CRITICAL' : n.integrity < 51 ? 'LOW' : n.integrity < 76 ? 'FAIR' : n.integrity < 91 ? 'GOOD' : 'SOUND';
+    var intBg = n.integrity < 26 ? '#ef444422' : n.integrity < 51 ? '#f59e0b22' : n.integrity < 76 ? '#eab30822' : n.integrity < 91 ? '#22c55e22' : '#4ade8022';
+    html += '<div style="margin:6px 0;padding:6px 8px;background:#111;border-radius:4px;border:1px solid #222">';
+    html += '<div style="display:flex;align-items:center;gap:6px;font-size:10px">';
+    html += '<span class="k" style="flex-shrink:0">Integrity:</span>';
+    html += '<div style="flex:1;height:8px;background:#1a1a1a;border-radius:4px;overflow:hidden">';
+    html += '<div style="width:'+n.integrity+'%;height:100%;background:'+intColor+';border-radius:4px;transition:width 0.3s"></div>';
+    html += '</div>';
+    html += '<span style="color:'+intColor+';font-weight:700;font-size:9px;flex-shrink:0">'+n.integrity+'%</span>';
+    html += '<span style="font-size:7px;padding:1px 4px;border-radius:2px;background:'+intBg+';color:'+intColor+';font-weight:600;flex-shrink:0">'+intLabel+'</span>';
+    html += '</div>';
+    if (n.contagion > 0) {
+      html += '<div style="font-size:8px;color:'+(n.contagion > 10 ? '#f59e0b' : '#888')+';margin-top:3px">';
+      html += '\u26A0 Contagion: '+n.contagion+' downstream declarations affected';
+      html += '</div>';
+    }
+    html += '</div>';
+  }
 
 
   // Description card — always shown
@@ -2572,6 +2924,35 @@ function renderDetail() {
           html += '<div style="font-size:8px;color:var(--text3);margin-top:2px">~'+s.estimated_lines+' lines est.</div>';
         }
 
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+  }
+
+  // Audit findings (from .audit-db)
+  if (n.file && n.auditFindings > 0 && appData && appData.state && appData.state._auditFindings) {
+    var nodePath = 'PhysProof/' + (n.file || '');
+    var auditFindings = appData.state._auditFindings.filter(function(f) {
+      return f.file && f.file.indexOf(nodePath.replace(/\.lean$/, '')) >= 0 && f.severity;
+    });
+    if (auditFindings.length > 0) {
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title" style="color:#ef4444">Audit Findings (' + auditFindings.length + ')</div>';
+      auditFindings.forEach(function(f) {
+        var sevColors = {CRITICAL:'#ef4444',HIGH:'#f59e0b',MEDIUM:'#eab308',WEAK:'#06b6d4',LOW:'#6b7280'};
+        var sevBg = {CRITICAL:'#fef2f2',HIGH:'#fffbeb',MEDIUM:'#fefce8',WEAK:'#ecfeff',LOW:'#f9fafb'};
+        var sc2 = sevColors[f.severity] || '#888';
+        var bg2 = sevBg[f.severity] || '#111';
+        html += '<div style="margin-bottom:6px;padding:5px 8px;background:#0d0d0d;border-radius:4px;border-left:3px solid '+sc2+'">';
+        html += '<div style="display:flex;align-items:center;gap:5px;font-size:9px;margin-bottom:2px">';
+        html += '<span style="font-size:7px;padding:1px 4px;border-radius:2px;background:'+sc2+'22;color:'+sc2+';font-weight:700">'+esc(f.severity || '')+'</span>';
+        html += '<span style="color:#888;font-size:8px">'+esc(f.type || '')+'</span>';
+        if (f.line) html += '<span style="color:#555;font-size:8px">L'+f.line+'</span>';
+        html += '</div>';
+        if (f.reason) {
+          html += '<div style="font-size:9px;color:var(--text2);line-height:1.4">'+esc(f.reason)+'</div>';
+        }
         html += '</div>';
       });
       html += '</div>';
@@ -2956,17 +3337,19 @@ function renderLegend() {
 var ICONS = {
   attempt:'\\u25b6', error:'\\u2717', insight:'\\u2726', proved:'\\u2713', stuck:'\\u23f8',
   code:'{ }', strategy:'\\u25ce', milestone:'\\u2605', build:'\\u2699',
-  session_start:'\\u2192', session_end:'\\u25a1', note:'\\u00b7', hypothesis:'\\u2690'
+  session_start:'\\u2192', session_end:'\\u25a1', note:'\\u00b7', hypothesis:'\\u2690',
+  context:'\\u25a8', limits:'\\u25a8'
 };
 var TYPE_LABELS = {
   attempt:'attempt', error:'error', insight:'insight', proved:'proved',
   stuck:'stuck', code:'code', strategy:'strategy', milestone:'milestone',
-  build:'build', session_start:'session', session_end:'done', note:'note', hypothesis:'hypothesis'
+  build:'build', session_start:'session', session_end:'done', note:'note', hypothesis:'hypothesis',
+  context:'context'
 };
 var TYPE_COLORS = {
   proved:'var(--green)', error:'var(--red)', insight:'var(--purple)',
   milestone:'var(--coral)', strategy:'var(--pink)', attempt:'var(--blue)',
-  stuck:'var(--amber)', hypothesis:'#f59e0b'
+  stuck:'var(--amber)', hypothesis:'#f59e0b', context:'var(--cyan)'
 };
 
 function formatEventMessage(e) {
@@ -2995,6 +3378,59 @@ function formatEventMessage(e) {
   return html;
 }
 
+function fmtDuration(ms) {
+  if (ms <= 0) return '0m';
+  var s = Math.floor(ms / 1000);
+  var d = Math.floor(s / 86400); s %= 86400;
+  var h = Math.floor(s / 3600); s %= 3600;
+  var m = Math.floor(s / 60);
+  if (d > 0) return d + 'd ' + h + 'h';
+  if (h > 0) return h + 'h ' + m + 'm';
+  return m + 'm';
+}
+
+function renderInlineLimit(label, used, total, resetsAt) {
+  if (!total || total <= 0) return '';
+  var remainPct = 100 - Math.round(used / total * 100);
+  var color = '#3B82F6';
+  var resetHtml = '';
+  if (resetsAt) {
+    var remainMs = new Date(resetsAt).getTime() - Date.now();
+    if (remainMs > 0) resetHtml = '<span class="gauge-reset">(resets ' + fmtDuration(remainMs) + ')</span>';
+  }
+  return '<div class="feed-header-sep">|</div>'
+    + '<div class="feed-ctx-title">' + esc(label) + '</div>'
+    + (resetHtml ? resetHtml : '')
+    + '<div class="feed-ctx">'
+    + '<div class="feed-ctx-bar" id="bar-' + esc(label).replace(/\s/g,'').toLowerCase() + '"><div class="context-meter-fill" style="width:' + remainPct + '%;background:' + color + ';margin-left:auto"></div></div>'
+    + '<span class="feed-ctx-pct">' + remainPct + '% remaining</span>'
+    + '</div>';
+}
+
+function renderJournalHeaderLimits() {
+  var lim = appData && appData.usageLimits;
+  if (!lim || (!lim.h5 && !lim.d7)) return '';
+  var html = '';
+  // 5-hour: full bar filling remaining space
+  if (lim.h5 && lim.h5.total) {
+    html += renderInlineLimit('5-hour', lim.h5.used, lim.h5.total, lim.h5.resets_at);
+  }
+  // 7-day: compact percentage only
+  if (lim.d7 && lim.d7.total) {
+    var d7Pct = 100 - Math.round(lim.d7.used / lim.d7.total * 100);
+    var d7Reset = '';
+    if (lim.d7.resets_at) {
+      var d7Ms = new Date(lim.d7.resets_at).getTime() - Date.now();
+      if (d7Ms > 0) d7Reset = ' <span class="gauge-reset">(resets ' + fmtDuration(d7Ms) + ')</span>';
+    }
+    html += '<div class="feed-header-sep">|</div>'
+      + '<div class="feed-ctx-title">7-day</div>'
+      + '<span class="feed-ctx-pct">' + d7Pct + '% remaining</span>'
+      + d7Reset;
+  }
+  return html;
+}
+
 function renderLiveView() {
   if (!appData) return;
   var state = appData.state;
@@ -3010,8 +3446,42 @@ function renderLiveView() {
   // Journal panel (left column)
   html += '<div class="main">';
 
+  // Ant swarm animation — SVG ant facing left (head=left, abdomen=right)
+  var antSvg = '<svg class="ant-svg" viewBox="0 0 24 14" fill="none">'
+    // head
+    + '<ellipse cx="4" cy="7" rx="3" ry="2.8" fill="#b0b0b0"/>'
+    // thorax
+    + '<ellipse cx="10.5" cy="7" rx="3.5" ry="3.2" fill="#999"/>'
+    // abdomen
+    + '<ellipse cx="18.5" cy="7" rx="4.5" ry="3.5" fill="#808080"/>'
+    // antennae
+    + '<path d="M2.5 5 Q0 1.5 -1 0.5" stroke="#b0b0b0" stroke-width="0.8" fill="none"/>'
+    + '<path d="M2.5 5.5 Q1.5 2.5 0.5 2" stroke="#b0b0b0" stroke-width="0.8" fill="none"/>'
+    // eyes
+    + '<circle cx="2.8" cy="6" r="0.6" fill="#222"/>'
+    // left legs (animated group)
+    + '<g class="ant-legs-l">'
+    + '<line x1="8" y1="4" x2="5.5" y2="0.5" stroke="#999" stroke-width="0.9" stroke-linecap="round"/>'
+    + '<line x1="11" y1="4" x2="9" y2="0.5" stroke="#999" stroke-width="0.9" stroke-linecap="round"/>'
+    + '<line x1="14" y1="4.5" x2="12.5" y2="1" stroke="#999" stroke-width="0.9" stroke-linecap="round"/>'
+    + '</g>'
+    // right legs (animated group, opposite phase)
+    + '<g class="ant-legs-r">'
+    + '<line x1="8" y1="10" x2="5.5" y2="13.5" stroke="#999" stroke-width="0.9" stroke-linecap="round"/>'
+    + '<line x1="11" y1="10" x2="9" y2="13.5" stroke="#999" stroke-width="0.9" stroke-linecap="round"/>'
+    + '<line x1="14" y1="9.5" x2="12.5" y2="13" stroke="#999" stroke-width="0.9" stroke-linecap="round"/>'
+    + '</g>'
+    + '</svg>';
+  html += '<div class="ant-trail">'
+    + '<div class="ant ant-1">' + antSvg + '<div class="ant-cargo"></div></div>'
+    + '<div class="ant ant-2">' + antSvg + '<div class="ant-cargo"></div></div>'
+    + '<div class="ant ant-3">' + antSvg + '<div class="ant-cargo"></div></div>'
+    + '</div>';
+
   html += '<div class="journal-panel">'
-    + '<div class="journal-header"><span>Session journal</span><a href="/feed.xml" target="_blank" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>';
+    + '<div class="journal-header"><span>Session journal</span>'
+    + renderJournalHeaderLimits()
+    + '<a href="/feed.xml" target="_blank" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>';
   if (sessions.length === 0) {
     html += '<div class="journal-empty">No sessions recorded yet.<br>Push via <code>POST /api/session</code></div>';
   } else {
@@ -3038,10 +3508,24 @@ function renderLiveView() {
   }
   html += '</div>';
 
+  var ctxBar = '';
+  var ctx = appData && appData.contextUsage;
+  if (ctx && ctx.total) {
+    var ctxPct = ctx.pct || Math.round(ctx.used / ctx.total * 100);
+    var ctxColor = '#3B82F6';
+    ctxBar = '<div class="feed-header-sep">|</div>'
+      + '<div class="feed-ctx-title" id="swarm-ctx-title">Colony context</div>'
+      + '<div class="feed-ctx">'
+      + '<div class="feed-ctx-bar" id="bar-swarmctx"><div class="context-meter-fill" style="width:' + ctxPct + '%;background:' + ctxColor + '"></div></div>'
+      + '<span class="feed-ctx-pct">' + ctxPct + '% <span class="feed-ctx-title">used</span></span>'
+      + '</div>'
+      + '<div class="feed-header-sep">|</div>';
+  }
   html += '<div class="feed">'
     + '<div class="feed-header">'
     + '<div class="feed-title">Live proof activity</div>'
-    + '<div style="font-size:9px;color:var(--text3)">' + evts.length + ' events</div>'
+    + ctxBar
+    + '<div style="font-size:9px;color:var(--text3);white-space:nowrap">' + evts.length + ' events</div>'
     + '</div>'
     + '<div id="event-filters" style="padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border)">'
     + ['all','proved','insight','hypothesis','strategy','attempt','error','code','build','session','milestone'].map(function(f) {
@@ -3051,7 +3535,7 @@ function renderLiveView() {
     + '</div>'
     + '<div id="event-list">'
     + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
-    + evts.slice(0, 100).map(function(e) {
+    + evts.filter(function(e) { return e.type !== 'context' && e.type !== 'limits'; }).slice(0, 100).map(function(e) {
         return '<div class="event ev-' + esc(e.type) + '">'
           + '<div class="event-top">'
           + '<div class="event-icon">' + (ICONS[e.type] || '\\u00b7') + '</div>'
@@ -3074,6 +3558,39 @@ function renderLiveView() {
   html += WHEELER_QUOTE;
   content.innerHTML = html;
 
+  // Compute exact ant positions from actual DOM elements
+  var mainEl = document.querySelector('.main');
+  if (mainEl) {
+    var mainRect = mainEl.getBoundingClientRect();
+    var mw = mainRect.width;
+    // Start: swarm context title position
+    var ctxTitle = document.getElementById('swarm-ctx-title');
+    if (ctxTitle) {
+      var titleRect = ctxTitle.getBoundingClientRect();
+      var startPct = ((titleRect.left - mainRect.left) / mw * 100).toFixed(1);
+      mainEl.style.setProperty('--ant-start', startPct + '%');
+    }
+    // Bite: left edge of the 5-hour bar fill (where fill meets empty space)
+    // Also compute Y offset so ants crawl down to bar level
+    var h5Fill = document.querySelector('#bar-5-hour .context-meter-fill');
+    if (h5Fill) {
+      var h5Rect = h5Fill.getBoundingClientRect();
+      var bitePct = ((h5Rect.left - mainRect.left) / mw * 100).toFixed(1);
+      mainEl.style.setProperty('--ant-bite', bitePct + '%');
+      var biteY = Math.round(h5Rect.top - mainRect.top + 2);
+      mainEl.style.setProperty('--ant-bite-y', biteY + 'px');
+    }
+    // Deposit: right edge of the swarm context bar fill
+    var ctxFill = document.querySelector('#bar-swarmctx .context-meter-fill');
+    if (ctxFill) {
+      var ctxRect = ctxFill.getBoundingClientRect();
+      var depositPct = ((ctxRect.right - mainRect.left - 16) / mw * 100).toFixed(1);
+      mainEl.style.setProperty('--ant-deposit', depositPct + '%');
+      var depositY = Math.round(ctxRect.top - mainRect.top + 2);
+      mainEl.style.setProperty('--ant-deposit-y', depositY + 'px');
+    }
+  }
+
   // Bind event filter buttons
   var filterBtns = document.querySelectorAll('.event-filter-btn');
   filterBtns.forEach(function(btn) {
@@ -3095,6 +3612,26 @@ function renderLiveView() {
       });
     });
   });
+
+  // Trigger ant animation on new session_start events
+  var events = appData && appData.events || [];
+  var latestStart = null;
+  for (var ei = events.length - 1; ei >= 0; ei--) {
+    if (events[ei].type === 'session_start') {
+      latestStart = events[ei].timestamp || events[ei].received_at;
+      break;
+    }
+  }
+  if (latestStart && latestStart !== lastSeenSessionStart) {
+    lastSeenSessionStart = latestStart;
+    var trail = document.querySelector('.ant-trail');
+    if (trail) {
+      // Remove and re-add ants-active to restart animation
+      trail.classList.remove('ants-active');
+      void trail.offsetWidth; // force reflow
+      trail.classList.add('ants-active');
+    }
+  }
 }
 
 // ============================================================
@@ -3152,8 +3689,9 @@ async function fetchData(retries) {
     var newData = await resp.json();
     if (refResp && refResp.ok) refData = await refResp.json();
 
-    // Skip re-render if data hasn't changed (same lastSync timestamp)
-    if (appData && appData.lastSync && newData.lastSync && appData.lastSync === newData.lastSync) {
+    // Skip re-render if data hasn't changed (same lastSync and lastActivity)
+    if (appData && appData.lastSync && newData.lastSync && appData.lastSync === newData.lastSync
+        && appData.lastActivity === newData.lastActivity) {
       return;
     }
     appData = newData;

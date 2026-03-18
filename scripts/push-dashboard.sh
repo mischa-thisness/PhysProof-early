@@ -68,6 +68,11 @@ if os.path.isfile('.sorry-db'):
     with open('.sorry-db') as f:
         sorry_db = json.load(f)
 
+audit_db = {}
+if os.path.isfile('.audit-db'):
+    with open('.audit-db') as f:
+        audit_db = json.load(f)
+
 claude_md = ''
 if os.path.isfile('CLAUDE.md'):
     with open('CLAUDE.md') as f:
@@ -75,6 +80,7 @@ if os.path.isfile('CLAUDE.md'):
 
 payload = {
     'sorry_db': sorry_db,
+    'audit': audit_db,
     'build_status': os.environ.get('BUILD_STATUS', 'unknown'),
     'git_hash': os.environ.get('GIT_HASH', 'unknown'),
     'claude_md': claude_md,
