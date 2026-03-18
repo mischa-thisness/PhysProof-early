@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 03-physics-axiom-strengthening
-current_plan: 2 of 2
-status: executing
-last_updated: "2026-03-18T19:38:25Z"
+current_phase: 04-regression-prevention
+current_plan: 1 of 2
+status: ready
+last_updated: "2026-03-18T19:45:52Z"
 progress:
   total_phases: 4
-  completed_phases: 2
-  total_plans: 7
-  completed_plans: 7
+  completed_phases: 3
+  total_plans: 9
+  completed_plans: 9
 ---
 
 # Session State
@@ -22,16 +22,16 @@ See: .planning/PROJECT.md
 ## Position
 
 **Milestone:** v1.0 milestone
-**Current phase:** 03-physics-axiom-strengthening
-**Current Plan:** 2 of 2
-**Status:** Executing
+**Current phase:** 04-regression-prevention
+**Current Plan:** 1 of 2
+**Status:** Ready
 
 ## Progress
 
 ```
 Phase 1: Full Codebase Audit          [========] 3/3 COMPLETE
 Phase 2: Structural Fixes             [========] 4/4 COMPLETE
-Phase 3: Physics Axiom Strengthening   [====    ] 1/2
+Phase 3: Physics Axiom Strengthening   [========] 2/2 COMPLETE
 Phase 4: Regression Prevention         [        ] 0/2
 ```
 
@@ -46,6 +46,9 @@ Phase 4: Regression Prevention         [        ] 0/2
 - Used plain function for spinRep (SL2C -> FieldIndex -> FieldIndex -> C) to avoid module instance issues
 - Added [Fintype FieldIndex] [DecidableEq FieldIndex] to WightmanTheory for finite sums in covariance
 - Replaced hamiltonian_selfAdjoint with momentum_selfAdjoint covering all 4 P_mu
+- schwingerDysonCondition as sorry'd Prop (not True) referencing both qft and eulerLagrangeOp
+- lieDim as separate noncomputable def (not field on CompactSimpleLieGroup class)
+- yangMillsFieldContent uses Fin 4 x Fin (lieDim G) with noncomputable instances via unfold + inferInstance
 
 ## Performance Metrics
 
@@ -54,6 +57,7 @@ Phase 4: Regression Prevention         [        ] 0/2
 | 02 | 03 | 11min | 2 | 4 |
 | 02 | 04 | 4min | 2 | 5 |
 | 03 | 01 | 9min | 1 | 6 |
+| 03 | 02 | 4min | 2 | 3 |
 
 ## Session Log
 
@@ -61,3 +65,4 @@ Phase 4: Regression Prevention         [        ] 0/2
 - 2026-03-18: Completed 02-03-PLAN.md (target module fixes + final audit)
 - 2026-03-18: Completed 02-04-PLAN.md (Gribov fix + audit-db refresh)
 - 2026-03-18: Completed 03-01-PLAN.md (W3/W6 axiom strengthening)
+- 2026-03-18: Completed 03-02-PLAN.md (hasClassicalLimit strengthening + yangMillsFieldContent fix)
