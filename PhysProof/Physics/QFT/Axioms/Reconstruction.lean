@@ -81,6 +81,15 @@ import PhysProof.Analysis.UnboundedOperator.Semigroup
 
 namespace PhysProof
 
+/-- `timeReflection` (using `Function.update`) and `euclideanTimeReflection`
+(using `if i = 0 then ... else ...`) define the same map on ℝ⁴. -/
+private theorem timeReflection_eq_euclideanTimeReflection (x : EuclideanSpace ℝ (Fin 4)) :
+    timeReflection x = ReflPos.euclideanTimeReflection x := by
+  simp only [timeReflection, ReflPos.euclideanTimeReflection, EuclideanSpace.equiv]
+  ext i; simp [Function.update]; split_ifs with h
+  · subst h; simp
+  · simp
+
 /-! ### Bridge: OSTheory → ReflPos.ReflectionPositive
 
 The `OSTheory` structure carries distributional Schwinger functions S_n
@@ -126,10 +135,40 @@ noncomputable def OSTheory.toReflectionPositive (os : OSTheory) :
       -- STRATEGY: Use OS1 with the time-reflection element of O(4)
       -- REFERENCE: Osterwalder & Schrader (1973), Axiom E1
     positivity := by
-      sorry
-      -- SORRY STATUS: Follows from OS2 (reflection_positivity) of OSTheory
-      -- STRATEGY: Specialize OSTheory.reflection_positivity with N = 1
-      -- REFERENCE: Osterwalder & Schrader (1973), Axiom E2
+      intro f hf
+      -- Replace euclideanTimeReflection with timeReflection (extensionally equal)
+      suffices h : 0 ≤ os.schwingerFn 2 (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          f (timeReflection x) * f y) by
+        convert h using 2
+        ext p; simp only [Function.comp]; congr 2
+        exact (timeReflection_eq_euclideanTimeReflection _).symm
+      -- Use os.reflection_positivity (OS2) with N = 1, single test function f,
+      -- coefficient 1. The double sum over Fin 1 collapses to a single term.
+      have hsup : ∀ j : Fin 1, supportedInPositiveTime 1
+          (fun x => f ((WithLp.equiv 2 (Fin 4 → ℝ)).symm
+            (fun k => WithLp.equiv 2 (Fin (4 * 1) → ℝ) x ⟨↑k, by omega⟩))) := by
+        intro _ x ⟨k, hk⟩
+        have : k = 0 := Fin.eq_zero k; subst this
+        simp only [Fin.val_zero, mul_zero] at hk
+        -- hk : the 0th component of x ≤ 0
+        -- The test function extracts point with same 0th component, so f vanishes by hf
+        by_contra hne
+        have hmem := hf _ hne
+        simp only [ReflPos.positiveTimeHalfSpace, Set.mem_setOf_eq] at hmem
+        have : EuclideanSpace.equiv (Fin 4) ℝ
+            ((WithLp.equiv 2 (Fin 4 → ℝ)).symm
+              (fun k : Fin 4 => (WithLp.equiv 2 (Fin (4 * 1) → ℝ)) x ⟨↑k, by omega⟩)) 0
+          = (WithLp.equiv 2 (Fin (4 * 1) → ℝ)) x ⟨0, by omega⟩ := by
+          simp [EuclideanSpace.equiv, WithLp.equiv]
+        rw [this] at hmem; linarith
+      have hrp := os.reflection_positivity 1 (fun _ => f) (fun _ => 1) hsup
+      simp only [Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton, one_mul] at hrp
+      exact hrp
   }
 
 /-! ### Reconstruction Hilbert space -/
