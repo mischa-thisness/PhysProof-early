@@ -61,7 +61,7 @@ Deferred to future release. Tracked but not in current roadmap.
 | Proving open math problems | Honestly sorry'd statements for genuinely open problems are acceptable |
 | New physics modules | This is an audit project, not a feature expansion |
 | Performance optimization | Build speed is not the goal |
-| Auto-fixing proofs | Too risky — strengthened statements need human physics judgment |
+| Auto-fixing proofs | Too risky -- strengthened statements need human physics judgment |
 | Refactoring code style | Only change code to fix integrity issues, not aesthetics |
 
 ## Traceability
@@ -70,28 +70,28 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUDIT-01 | — | Pending |
-| AUDIT-02 | — | Pending |
-| AUDIT-03 | — | Pending |
-| AUDIT-04 | — | Pending |
-| AUDIT-05 | — | Pending |
-| FIX-01 | — | Pending |
-| FIX-02 | — | Pending |
-| FIX-03 | — | Pending |
-| FIX-04 | — | Pending |
-| FIX-05 | — | Pending |
-| FIX-06 | — | Pending |
-| FIX-07 | — | Pending |
-| FIX-08 | — | Pending |
-| PREV-01 | — | Pending |
-| PREV-02 | — | Pending |
-| PREV-03 | — | Pending |
+| AUDIT-01 | Phase 1: Full Codebase Audit | Pending |
+| AUDIT-02 | Phase 1: Full Codebase Audit | Pending |
+| AUDIT-03 | Phase 1: Full Codebase Audit | Pending |
+| AUDIT-04 | Phase 1: Full Codebase Audit | Pending |
+| AUDIT-05 | Phase 1: Full Codebase Audit | Pending |
+| FIX-01 | Phase 2: Structural Fixes | Pending |
+| FIX-02 | Phase 2: Structural Fixes | Pending |
+| FIX-03 | Phase 2: Structural Fixes | Pending |
+| FIX-04 | Phase 2: Structural Fixes | Pending |
+| FIX-05 | Phase 2: Structural Fixes | Pending |
+| FIX-06 | Phase 3: Physics Axiom Strengthening | Pending |
+| FIX-07 | Phase 3: Physics Axiom Strengthening | Pending |
+| FIX-08 | Phase 3: Physics Axiom Strengthening | Pending |
+| PREV-01 | Phase 4: Regression Prevention | Pending |
+| PREV-02 | Phase 4: Regression Prevention | Pending |
+| PREV-03 | Phase 4: Regression Prevention | Pending |
 
 **Coverage:**
 - v1 requirements: 16 total
-- Mapped to phases: 0
-- Unmapped: 16 ⚠️
+- Mapped to phases: 16
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-17*
-*Last updated: 2026-03-17 after initial definition*
+*Last updated: 2026-03-17 after roadmap creation*
