@@ -9,10 +9,10 @@ Requirements for the proof integrity audit. Each maps to roadmap phases.
 
 ### Audit Tooling
 
-- [ ] **AUDIT-01**: Every .lean file is analyzed for vacuous theorems (True conclusions, `exists! x, True`, trivially-true existentials)
+- [x] **AUDIT-01**: Every .lean file is analyzed for vacuous theorems (True conclusions, `exists! x, True`, trivially-true existentials)
 - [ ] **AUDIT-02**: `#print axioms` is run on every milestone theorem and the output documented
 - [ ] **AUDIT-03**: Every sorry'd type definition (`def Foo : Type := sorry`) and sorry'd instance is identified
-- [ ] **AUDIT-04**: Every finding is severity-classified (CRITICAL / HIGH / MEDIUM / LOW) with specific justification
+- [x] **AUDIT-04**: Every finding is severity-classified (CRITICAL / HIGH / MEDIUM / LOW) with specific justification
 - [ ] **AUDIT-05**: Sorry chain analysis traces which "proved" theorems transitively depend on sorry'd lemmas
 
 ### Fixes — CRITICAL
@@ -70,10 +70,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUDIT-01 | Phase 1: Full Codebase Audit | Pending |
+| AUDIT-01 | Phase 1: Full Codebase Audit | Complete |
 | AUDIT-02 | Phase 1: Full Codebase Audit | Pending |
 | AUDIT-03 | Phase 1: Full Codebase Audit | Pending |
-| AUDIT-04 | Phase 1: Full Codebase Audit | Pending |
+| AUDIT-04 | Phase 1: Full Codebase Audit | Complete |
 | AUDIT-05 | Phase 1: Full Codebase Audit | Pending |
 | FIX-01 | Phase 2: Structural Fixes | Pending |
 | FIX-02 | Phase 2: Structural Fixes | Pending |
