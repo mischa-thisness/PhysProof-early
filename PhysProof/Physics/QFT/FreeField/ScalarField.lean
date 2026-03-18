@@ -185,14 +185,29 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
   -- STRATEGY: Construct each axiom from Fock space infrastructure
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7; Glimm & Jaffe Ch. 3
 
-/-- **The free scalar field satisfies the Wightman axioms.**
+/-- **The free scalar field is a nontrivial Wightman theory.**
 
-    This is the first non-trivial verification target. -/
-theorem freeScalarField_isWightman (_m : ℝ) (_hm : 0 < _m) :
-    True := by
-  trivial
-  -- SORRY STATUS: All 7 Wightman axioms for the free field
-  -- DIFFICULTY: Substantial but completely known
+    The Wightman axioms (W0-W7) are encoded in the `WightmanTheory` structure,
+    which `freeScalarField` already constructs. The remaining mathematical
+    content is that this theory is **nontrivial**: there exists a test function
+    f such that φ(f)Ω is not proportional to Ω. Physically, this means the
+    field creates genuine single-particle excitations from the vacuum.
+
+    The proof requires showing that `massShellRestriction` is nonzero for some
+    Schwartz function f (i.e., the Fourier transform of f has nonzero restriction
+    to the mass shell), so that φ(f)Ω has a nonzero one-particle component
+    orthogonal to the vacuum.
+
+    **Reference:** Reed & Simon Vol. II, §X.7; Glimm & Jaffe Ch. 3 -/
+theorem freeScalarField_isWightman (m : ℝ) (hm : 0 < m) :
+    (freeScalarField m hm).isNontrivial := by
+  sorry
+  -- SORRY STATUS: The free scalar field is a nontrivial Wightman theory
+  -- DIFFICULTY: Medium — requires showing massShellRestriction is nonzero for some f
+  -- STRATEGY:
+  --   1. Choose f ∈ S(ℝ⁴) with Fourier transform supported near the mass shell
+  --   2. Show massShellRestriction m hm f ≠ 0
+  --   3. Then φ(f)Ω has a nonzero one-particle component, hence ≠ c·Ω
   -- ESTIMATED EFFORT: 2-4 weeks for experienced Lean4 developer
   -- REFERENCE: Reed & Simon Vol. II, §X.7; Glimm & Jaffe Ch. 3
 
@@ -211,16 +226,40 @@ theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m) :
   --   4. Conclude the gap is exactly m
   -- REFERENCE: Reed & Simon Vol. II, Prop X.45
 
-/-- The 2-point Wightman function of the free scalar field is the
-    Pauli-Jordan propagator Δ_m(x−y). -/
+/-- **The smeared 2-point function of the free scalar field equals the
+    inner product of mass shell restrictions.**
+
+    For test functions f, g ∈ S(ℝ⁴):
+      ⟨Ω, φ(f) φ(g) Ω⟩ = ⟨f̃_m, g̃_m⟩_{L²(dΩ_m)}
+
+    where f̃_m = massShellRestriction m hm f is the Fourier transform of f
+    restricted to the mass shell, and ⟨·,·⟩_{L²(dΩ_m)} is the inner product
+    in the one-particle Hilbert space L²(ℝ³, dΩ_m).
+
+    In the pointwise (distributional) sense, this is the statement that the
+    Wightman 2-point function W₂(x,y) = ⟨Ω, φ(x)φ(y)Ω⟩ equals the
+    positive-frequency Pauli-Jordan propagator:
+      W₂(x,y) = Δ⁺_m(x−y) = ∫ e^{−ip·(x−y)} dΩ_m(p)
+
+    The smeared formulation avoids distributional subtleties and is the
+    mathematically rigorous version of this identity.
+
+    **Reference:** Reed & Simon Vol. II, §X.7; Folland, QFT, §4.3 -/
 theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
-    (_x _y : MinkowskiSpace) :
-    True := by  -- TODO: wightmanFunction (freeScalarField m hm) 2 (fun _ => ()) ![_x, _y] = Pauli-Jordan propagator Δ_m(x−y)
-  trivial
-  -- SORRY STATUS: Two-point function for free scalar field
+    (f g : SchwartzSpace4) :
+    smearedWightmanFunction (freeScalarField m hm) [((), f), ((), g)] =
+    @inner ℂ (OneParticleSpace m hm) _ (massShellRestriction m hm f)
+      (massShellRestriction m hm g) := by
+  sorry
+  -- SORRY STATUS: Smeared 2-point function = L² inner product of mass shell restrictions
   -- DIFFICULTY: medium
-  -- STRATEGY: Compute <0|phi(x)phi(y)|0> = integral e^{-ip(x-y)} d Omega_m(p)
-  --   which gives the Pauli-Jordan propagator Delta_m(x-y)
-  -- REFERENCE: Folland, Quantum Field Theory, Section 4.3
+  -- STRATEGY:
+  --   1. Unfold smearedWightmanFunction to get ⟨Ω, φ(f)(φ(g)Ω)⟩
+  --   2. Expand φ(f) = a(f̃_m) + a†(conj f̃_m) using the Segal field definition
+  --   3. Apply a(f̃_m)Ω = 0 (annihilation kills vacuum)
+  --   4. Compute ⟨Ω, a†(conj f̃_m) a†(conj g̃_m) Ω⟩ = 0 (wrong particle number)
+  --   5. The surviving term is ⟨Ω, a(f̃_m) a†(conj g̃_m) Ω⟩ = ⟨f̃_m, g̃_m⟩
+  --      by the CCR [a(f̃), a†(g̃)] = ⟨f̃, g̃⟩
+  -- REFERENCE: Reed & Simon Vol. II, Prop X.44; Folland, QFT, §4.3
 
 end PhysProof

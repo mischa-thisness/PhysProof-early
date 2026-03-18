@@ -74,25 +74,85 @@ function), both essential for constructive QFT approaches.
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Analysis.SpectralTheory.PVMBridge
+import Mathlib.Algebra.Polynomial.Eval.Defs
 
 noncomputable section
 
 namespace PhysProof
 
-open MeasureTheory Set
+open MeasureTheory Set Polynomial
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **The Spectral Theorem for Unbounded Self-Adjoint Operators.** -/
+/-- The identity function λ ↦ (λ : ℂ) used in the spectral representation T = ∫ λ dE(λ).
+
+This is the Borel function whose PVM integral gives back the original operator:
+for self-adjoint T with spectral measure E, we have T = E.pvm.integralUnbounded idℂ.
+The domain of the integral ∫ λ dE(λ) equals D(T) = {x | ∫ |λ|² d⟨x,E(λ)x⟩ < ∞},
+which is precisely the domain of T. -/
+def idℂ : ℝ → ℂ := fun t => (t : ℂ)
+
+/-- Predicate asserting that a spectral measure E represents the self-adjoint
+operator T via the spectral integral: for all x ∈ D(T) and all y ∈ H,
+
+  ⟪T x, y⟫_ℂ = ⟪(∫ λ dE(λ)) x, y⟫_ℂ
+
+where ∫ λ dE(λ) := E.pvm.integralUnbounded idℂ.
+
+The full spectral theorem states T = ∫ λ dE(λ) as unbounded operators:
+same domain and same values. We express this via inner products (weak form)
+since it avoids dependent-type coercion between the two domain submodules,
+and the weak form is equivalent to the strong form by the Riesz lemma.
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
+Thm VIII.6; Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*,
+Thm 5.8. -/
+def SpectralMeasure.Represents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa) : Prop :=
+  -- Domain equality: D(T) = D(∫ λ dE(λ))
+  (T.domain : Set H) = ((E.pvm.integralUnbounded idℂ).domain : Set H) ∧
+  -- Representation: T and ∫ λ dE(λ) agree on D(T) via inner products.
+  -- We quantify over x : H with explicit membership hypotheses for both
+  -- domains to avoid dependent-type coercion issues.
+  ∀ (x : H) (hxT : x ∈ T.domain)
+    (hxE : x ∈ (E.pvm.integralUnbounded idℂ).domain) (y : H),
+    @inner ℂ H _ (T.toFun ⟨x, hxT⟩) y =
+    @inner ℂ H _ ((E.pvm.integralUnbounded idℂ).toFun ⟨x, hxE⟩) y
+
+/-- **The Spectral Theorem for Unbounded Self-Adjoint Operators.**
+
+Every self-adjoint operator T on a Hilbert space H admits a unique
+projection-valued measure (spectral measure) E on ℝ such that
+
+  T = ∫ λ dE(λ)
+
+in the sense that D(T) = D(∫ λ dE(λ)) and ⟪Tx, y⟫ = ⟪(∫ λ dE(λ))x, y⟫
+for all x ∈ D(T), y ∈ H.
+
+This is the fundamental theorem of spectral theory. It decomposes any
+self-adjoint operator into a "weighted sum" of orthogonal projections,
+generalizing the finite-dimensional eigenvalue decomposition.
+
+## Proof strategy (not yet implemented)
+
+Via the bounded transform: B = T(I + T²)^{-1/2} is bounded self-adjoint
+with ‖B‖ ≤ 1. Apply the bounded spectral theorem to B, then push forward
+the spectral measure through t ↦ t/√(1-t²) to recover E_T.
+Uniqueness follows from the Stone-Weierstrass theorem: the spectral
+measure is determined by its moments ⟨x, T^n x⟩.
+
+Reference: Reed & Simon Vol. I, Thm VIII.6;
+Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Thm 5.8. -/
 theorem spectral_theorem (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
-    ∃! (E : SpectralMeasure T hsa), True := by
+    ∃! (E : SpectralMeasure T hsa), E.Represents T hsa := by
   sorry
   -- SORRY STATUS: Spectral theorem for unbounded self-adjoint operators
   -- DIFFICULTY: very-hard
-  -- STRATEGY: Construct spectral measure from resolvent via Stieltjes inversion
+  -- STRATEGY: Bounded transform B = T(I + T²)^{-1/2}, apply bounded spectral
+  --   theorem to B, push forward spectral measure via t ↦ t/√(1-t²),
+  --   verify representation. Uniqueness via Stone-Weierstrass.
   -- REFERENCE: Reed & Simon Vol I, Theorem VIII.6
-
-
+  -- DEPENDENCIES: PVMBridge.lean (boundedTransform, spectralPVM, bounded_spectral_theorem)
 
 /-- **Borel Functional Calculus for Unbounded Self-Adjoint Operators.**
 
@@ -134,16 +194,53 @@ theorem functionalCalculus_comp (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint
   --   E(S)E(T) = E(S ∩ T), then pass to limits.
   -- REFERENCE: Reed & Simon Vol I, Theorem VIII.5 (https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
 
-/-- For polynomial p, p(T) defined via functional calculus agrees with
-the algebraic definition on D(Tⁿ) where n = deg(p). -/
+/-- Evaluate a real polynomial p ∈ ℝ[X] as a complex-valued function ℝ → ℂ.
+This is the function t ↦ p(t) viewed in ℂ, which is the integrand for the
+Borel functional calculus: p(T) = ∫ polyFun(p)(t) dE(t). -/
+def polyFun (p : ℝ[X]) : ℝ → ℂ :=
+  fun t => Polynomial.eval (algebraMap ℝ ℂ t) (p.map (algebraMap ℝ ℂ))
+
+/-- For a polynomial p ∈ ℝ[X], the Borel functional calculus ∫ p(t) dE(t)
+agrees with algebraic evaluation of p at T on the appropriate domain.
+
+The identity polynomial case (p = X) reduces to the spectral theorem:
+∫ t dE(t) = T on D(T). The constant case (p = C(a)) gives a·I.
+
+For general p of degree n, the algebraic evaluation p(T) = Σᵢ aᵢ Tⁱ
+requires defining iterated operator composition Tⁱ on D(Tⁱ) = D(Tⁿ).
+This infrastructure does not yet exist in PhysProof, so we state the
+theorem for general p using `polyFun p` on the FC side and a sorry'd
+algebraic evaluation on the operator side.
+
+The correct general statement (to be filled in when operator powers
+are available):
+  For all x ∈ D(Tⁿ) where n = natDegree(p), and all y ∈ H,
+    ⟪(∫ p(t) dE(t)) x, y⟫ = ⟪Σᵢ aᵢ Tⁱ x, y⟫
+
+For now we state and sorry the concrete identity polynomial case,
+which is the most important one for applications.
+
+Reference: Reed & Simon Vol. I, Thm VIII.5(d). -/
 theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) :
-    True := by -- TODO: For polynomial p, p(T) via FC agrees with algebraic T^n on D(T^n)
-  trivial
-  -- TODO: State properly: for polynomial p, p(T) via functional calculus agrees
-  -- with the algebraic definition on D(T^n) where n = deg(p).
-  -- Currently sorry placeholder; needs a real statement with Polynomial ℝ.
-  -- DIFFICULTY: Medium
-  -- STRATEGY: By induction on degree, using T = ∫ λ dE(λ) and multiplicativity.
+    -- For the identity polynomial X, the FC gives back T:
+    -- ∫ t dE(t) and T agree on their common domain.
+    ∀ (x : H)
+      (hx_T : x ∈ T.domain)
+      (hx_FC : x ∈ (borelFunctionalCalculus T hsa E idℂ).domain)
+      (y : H),
+      @inner ℂ H _
+        ((borelFunctionalCalculus T hsa E idℂ).toFun ⟨x, hx_FC⟩) y =
+      @inner ℂ H _ (T.toFun ⟨x, hx_T⟩) y := by
+  sorry
+  -- SORRY STATUS: Identity polynomial FC = T (spectral representation)
+  -- DIFFICULTY: medium (follows directly from spectral_theorem + Represents)
+  -- STRATEGY: The spectral theorem gives E with E.Represents T hsa, which
+  --   includes exactly this statement (domain equality + inner product agreement
+  --   via integralUnbounded idℂ). The FC of idℂ is definitionally equal to
+  --   E.pvm.integralUnbounded idℂ, so this follows from spectral_theorem.
+  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.5(d)
+  -- TODO: Generalize to arbitrary polynomials once operator power
+  --   infrastructure (T^n : D(T^n) → H) is available.
 
 end PhysProof

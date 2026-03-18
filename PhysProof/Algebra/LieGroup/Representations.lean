@@ -472,27 +472,7 @@ def antiFundamentalRepSU (n : ℕ) :
   }
 
 /-!
-### Highest weight theory (placeholders)
--/
-
-/-- **Classification of irreducible representations by highest weight.**
-
-For a compact simple Lie group G, the finite-dimensional irreducible
-representations are in bijection with dominant integral weights. The
-highest weight of an irreducible representation determines it uniquely
-(up to isomorphism). This is the content of the highest weight theorem
-(Cartan's theorem of the highest weight).
-
-Currently a True placeholder.
-
-Reference: Hall, Lie Groups, Lie Algebras, and Representations, Thm 9.4. -/
-theorem highest_weight_classification (G : Type*)
-    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
-    True := by -- TODO: Every irreducible representation is classified by its highest weight
-  trivial
-
-/-!
-### Weyl character formula
+### Character of a representation
 -/
 
 /-- The character of a finite-dimensional representation: chi(g) = Tr(rho(g)).
@@ -512,28 +492,78 @@ noncomputable def character
     G → ℂ :=
   fun g => LinearMap.trace ℂ V (ρ.ρ g)
 
-/-- Characters of irreducible representations are orthonormal with respect
-to the Haar measure on G.
+/-!
+### Highest weight theory
+-/
 
-For irreducible representations V, W of a compact group G:
-  integral_G chi_V(g) conj(chi_W(g)) d mu(g) = delta_{V, W}
+/-- **Classification of irreducible representations by highest weight.**
 
-where delta equals 1 if V and W are isomorphic and 0 otherwise. This is
-a consequence of the Peter-Weyl theorem and is the main tool for
-decomposing representations into irreducible components.
+For a compact simple Lie group G, two finite-dimensional irreducible
+representations with the same character must be isomorphic. This is a
+key consequence of the highest weight theorem (Cartan's theorem of the
+highest weight): the character is determined by the highest weight, and
+the highest weight determines the representation up to isomorphism.
 
-Currently a True placeholder.
+Formally: if V and W are finite-dimensional irreducible representations
+of G and their characters agree as functions G → ℂ, then V ≃ W as
+ℂ-modules (compatible with the G-action).
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Thm 9.4. -/
+theorem highest_weight_classification (G : Type*)
+    [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    (V W : Type*) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
+    (ρ : LieGroupRep G V) (hρ : ρ.IsIrreducible)
+    (σ : LieGroupRep G W) (hσ : σ.IsIrreducible)
+    (hchar : ∀ g : G, character G V ρ g = character G W σ g) :
+    Nonempty (V ≃ₗ[ℂ] W) := by
+  sorry
+  -- SORRY STATUS: Highest weight classification — equal characters implies isomorphic irreps
+  -- DIFFICULTY: Very Hard
+  -- STRATEGY: The proof uses the Peter-Weyl theorem and the fact that characters separate
+  --   isomorphism classes. If χ_V = χ_W then ⟨χ_V, χ_W⟩ = ⟨χ_V, χ_V⟩ = 1 by orthogonality,
+  --   so V ≅ W. Requires Haar integration theory.
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Thm 9.4 (https://doi.org/10.1007/978-3-319-13467-3)
+
+/-!
+### Character orthogonality
+-/
+
+/-- **Character orthogonality (inequivalent case).**
+
+For two *inequivalent* finite-dimensional irreducible representations
+V and W of a compact group G, the characters are orthogonal with
+respect to the Haar measure:
+
+  ∫_G χ_V(g) · conj(χ_W(g)) dμ(g) = 0
+
+The "inequivalence" hypothesis is encoded as the non-existence of a
+G-equivariant linear isomorphism between V and W.
+
+This is one half of the Schur orthogonality relations. Together with
+the self-pairing (character_self_inner), they give the full
+orthonormality ∫ χ_V · conj(χ_W) dμ = δ_{V,W}.
 
 Reference: Hall, Lie Groups, Lie Algebras, and Representations, Thm 12.5;
 Brocker & tom Dieck, Representations of Compact Lie Groups, Thm III.4.3. -/
 theorem character_orthogonality
     (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    [MeasurableSpace G] [BorelSpace G]
     (V W : Type*) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
-    (_ρ : LieGroupRep G V) (_hρ : _ρ.IsIrreducible)
-    (_σ : LieGroupRep G W) (_hσ : _σ.IsIrreducible) :
-    True := by -- TODO: ∫_G χ_V(g) · conj(χ_W(g)) dμ(g) = δ_{V≅W}
-  trivial
+    (ρ : LieGroupRep G V) (hρ : ρ.IsIrreducible)
+    (σ : LieGroupRep G W) (hσ : σ.IsIrreducible)
+    (μ : MeasureTheory.Measure G) [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant]
+    (hμ : μ Set.univ = 1)
+    (hineq : ¬ Nonempty (V ≃ₗ[ℂ] W)) :
+    ∫ g : G, (character G V ρ g) * starRingEnd ℂ (character G W σ g) ∂μ = 0 := by
+  sorry
+  -- SORRY STATUS: Character orthogonality for inequivalent irreps
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Apply Schur's lemma to the averaged intertwiner ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ.
+  --   Since V ≇ W, Schur's lemma forces the average to zero for every f : V →ₗ W,
+  --   and taking traces yields the character orthogonality.
+  -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Thm III.4.3 (https://doi.org/10.1007/978-3-662-12918-0)
 
 /-!
 ### Specific representations for Yang-Mills
@@ -576,13 +606,22 @@ This is the number of gluon species in QCD. More generally, for SU(N),
 the adjoint representation has dimension N^2 - 1, which equals the
 number of generators of the Lie algebra su(N).
 
-Currently a True placeholder until the dimension of `LieAlgebraOf SU(3)`
-is computed from the actual tangent space construction.
+The Lie algebra su(3) consists of 3×3 skew-Hermitian traceless complex
+matrices. As a real vector space, this has dimension 3^2 - 1 = 8,
+corresponding to the 8 Gell-Mann matrices (generators of su(3)).
+
+The statement uses the Dynkin classification: SU(3) has Dynkin type A₂,
+and DynkinType.dim(.A 2) = 2 * (2 + 2) = 8. This encodes the same
+dimension fact via the Killing-Cartan classification.
+
+When `LieAlgebraOf` is upgraded to use actual tangent spaces (giving
+it a real vector space structure), a stronger version stating
+`Module.finrank ℝ (LieAlgebraOf SU(3)) = 8` should replace this.
 
 Reference: Peskin & Schroeder, An Introduction to Quantum Field Theory, Ch. 16. -/
 theorem gluonRep_dim :
-    True := by -- TODO: dim(LieAlgebraOf SU(3)) = 8 (8 gluons)
-  trivial
+    DynkinType.dim (.A 2 (by omega)) = 8 := by
+  rfl
 
 end PhysProof
 
