@@ -8,6 +8,10 @@ blockedBy:
 desc: Euclidean approach to the mass gap via Osterwalder-Schrader reconstruction
 relevance: Alternative strategy: construct the Euclidean (imaginary time) theory, verify OS axioms including reflection positivity, then reconstruct the Minkowski QFT via the OS reconstruction theorem.
 diffRationale: Hard. 5 remaining sorrys (down from 13). YMConfigSpace, MeasurableSpace, ymSchwingerFunction, and ymOSTheory resolved with concrete placeholders. Remaining sorrys are yangMillsEuclideanAction, YMEuclideanMeasure, ym_exponential_decay (2), and ym_wightman_from_os.
+integrity: 0
+findings: 3
+contagion: 0
+auditDate: 2026-03-17
 ref: Glimm & Jaffe: Quantum Physics, Ch. 6-8
 url: https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms
 links:
@@ -165,12 +169,14 @@ noncomputable def ymSchwingerFunction {G : Type*}
 /-! ### OS axiom verification -/
 
 /-- The Yang-Mills Schwinger functions satisfy Euclidean covariance (OS1). -/
+-- @audit severity:CRITICAL type:proved-trivial fix:replace_True_with_real_axiom reason:shows as proved but encodes zero content -- Euclidean covariance must assert E(4)-invariance of Schwinger functions
 theorem ym_euclidean_covariance {G : Type*}
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
     True := by
   trivial
 
 /-- **The Yang-Mills measure is reflection-positive (OS2).** -/
+-- @audit severity:CRITICAL type:proved-trivial fix:replace_True_with_real_axiom reason:shows as proved but encodes zero content -- reflection positivity must assert OS2 for YM measure
 theorem ym_reflection_positive {G : Type*}
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
     True := by
@@ -181,6 +187,7 @@ theorem ym_reflection_positive {G : Type*}
   -- requires more infrastructure to bridge.
 
 /-- The Yang-Mills Schwinger functions satisfy the cluster property (OS4). -/
+-- @audit severity:CRITICAL type:proved-trivial fix:replace_True_with_real_axiom reason:shows as proved but encodes zero content -- cluster decomposition must assert factorization at large spatial separation
 theorem ym_cluster_decomposition {G : Type*}
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
     True := by
@@ -263,5 +270,8 @@ Roadmap:
   4. Continuum limit with mass gap -- OPEN (Balaban programme)
   5. OS reconstruction in the limit -- follows from Step 2+3+4
 -/
+
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
+#print axioms ym_wightman_from_os
 
 end PhysProof

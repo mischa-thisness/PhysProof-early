@@ -9,6 +9,10 @@ milestone: true
 desc: Spectral gap undecidability (Cubitt-Perez-Garcia-Wolf 2015)
 relevance: MILESTONE: The irony -- transistors exist because of a spectral gap, but computation cannot decide spectral gaps in general
 diffRationale: 7 open sorrys (Primcodable instance, hasSpectralGap definition, spectral_gap_undecidable, spectral_gap_halting_reduction, gap_detector_correct_but_not_universal, finiteVolumeHasGap definition, finite_lattice_gap_decidable). The original paper is 146 pages.
+integrity: 0
+findings: 2
+contagion: 0
+auditDate: 2026-03-17
 ref: Cubitt, Perez-Garcia & Wolf, Nature 528, 207-211 (2015); arXiv:1502.04573
 url: https://arxiv.org/abs/1502.04573
 links:
@@ -143,6 +147,7 @@ For a finite lattice of size L, the Hamiltonian H_L always has a gap
   lim_{L -> infty} gap(H_L) > 0
 
 i.e., whether the gap survives in the infinite-volume limit. -/
+-- @audit severity:CRITICAL type:sorryd-prop fix:define_thermodynamic_gap reason:sorry'd Prop definition makes any predicate about hasSpectralGap trivially satisfiable
 def LatticeHamiltonianDesc.hasSpectralGap (_desc : LatticeHamiltonianDesc) : Prop :=
   sorry
   -- SORRY STATUS: Spectral gap in thermodynamic limit
@@ -242,6 +247,7 @@ For a finite lattice, H_L is a finite-dimensional Hermitian matrix
 are computable in principle. This is in contrast to
 `LatticeHamiltonianDesc.hasSpectralGap`, which asks about the
 thermodynamic limit L → ∞. -/
+-- @audit severity:CRITICAL type:sorryd-prop fix:define_finite_volume_gap reason:sorry'd Prop definition makes finite_lattice_gap_decidable vacuously satisfiable
 def LatticeHamiltonianDesc.finiteVolumeHasGap
     (_desc : LatticeHamiltonianDesc) (_L : ℕ) : Prop :=
   sorry

@@ -8,6 +8,10 @@ blockedBy:
 desc: Lattice approach to proving the Yang-Mills mass gap via discrete approximation
 relevance: One of the main attack strategies: prove the mass gap on a finite lattice, then take the continuum limit. Wilson's lattice gauge theory provides a non-perturbative definition.
 diffRationale: Hard. 6 open sorrys (down from 7 — TimesliceHilbert now has a concrete type). Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. lattice_massGap_uniform is the KEY unsolved part.
+integrity: 23
+findings: 2
+contagion: 0
+auditDate: 2026-03-17
 ref: Wilson (1974), Creutz: Quarks, Gluons and Lattices
 url: https://en.wikipedia.org/wiki/Lattice_gauge_theory
 links:
@@ -132,6 +136,7 @@ noncomputable def wilsonAction {G : Type*} [Group G] {N : ℕ}
     else 0
 
 /-- The Wilson action reduces to the Yang-Mills action in the continuum limit. -/
+-- @audit severity:HIGH type:proved-trivial fix:replace_True_with_continuum_limit_statement reason:proved True by trivial but name implies Wilson action converges to YM action as a->0
 theorem wilsonAction_continuum_limit {G : Type*}
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
     (_g : ℝ) (_hg : 0 < _g) :
@@ -276,6 +281,7 @@ noncomputable def latticeMassGap {G : Type*}
     - **Trace-class:** On a finite lattice with compact G, the configuration
       space is compact and T is an integral operator with continuous kernel,
       hence compact (and in fact trace-class). -/
+-- @audit severity:HIGH type:proved-trivial fix:replace_True_with_bounded_positive_contraction reason:proved True by trivial but name implies T is bounded positive -- should state norm/positivity/self-adjointness
 theorem transferMatrix_bounded (G : Type*)
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]
     [CompactSimpleLieGroup G]
@@ -384,5 +390,8 @@ theorem lattice_to_wightman {G : Type*}
   --   Requires lattice_massGap_uniform (the key unsolved step).
   -- DEPENDENCIES: lattice_massGap_uniform, OS reconstruction (Reconstruction.lean)
   -- REFERENCE: [Osterwalder & Schrader (1973)](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms)
+
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
+#print axioms lattice_to_wightman
 
 end PhysProof

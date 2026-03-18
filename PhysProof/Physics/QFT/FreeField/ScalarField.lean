@@ -8,6 +8,10 @@ blockedBy: wightman, fock
 desc: Free massive scalar field satisfying Wightman axioms — the first complete QFT construction
 relevance: THE first verification target. Proving the free scalar field satisfies all Wightman axioms would be the first complete Wightman axiom verification in any proof assistant. Its mass gap is exactly m (the particle mass).
 diffRationale: Requires: mass shell measure, one-particle Hilbert space, Fock space construction, Segal field operators, Wightman functions, and verification of all 7 axioms. Hard but known — the construction is standard.
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ref: Reed & Simon Vol. II, Ch. X.7
 url: https://en.wikipedia.org/wiki/Free_field
 links:
@@ -261,5 +265,10 @@ theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
   --   5. The surviving term is ⟨Ω, a(f̃_m) a†(conj g̃_m) Ω⟩ = ⟨f̃_m, g̃_m⟩
   --      by the CCR [a(f̃), a†(g̃)] = ⟨f̃, g̃⟩
   -- REFERENCE: Reed & Simon Vol. II, Prop X.44; Folland, QFT, §4.3
+
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
+#print axioms freeScalarField_isWightman
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
+#print axioms freeScalarField_massGap
 
 end PhysProof

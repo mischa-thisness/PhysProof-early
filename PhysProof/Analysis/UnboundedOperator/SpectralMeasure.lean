@@ -8,6 +8,10 @@ blockedBy: spectrum
 desc: Projection-valued measures for self-adjoint operators; the mathematical foundation for quantum measurement
 relevance: The spectral measure E of the Hamiltonian H defines quantum measurement: E(S) projects onto states with energy in S. The mass gap condition E((0,Δ)) = 0 is stated directly in terms of spectral measures. Without PVMs, the mass gap has no precise definition.
 diffRationale: Mathlib has no projection-valued measure infrastructure. Requires: σ-additive multiplicative orthogonal-projection-valued set functions, integration with respect to PVMs, and the link to unbounded operators via ⟨Tx,y⟩ = ∫λ d⟨E(λ)x,y⟩. Roughly 500-1000 lines of new infrastructure. integralBounded and integralUnbounded are now structurally defined (via Riesz representation and domain/map decomposition), with 4 leaf sorrys remaining (sesquilinearFormOfBounded, integralDomain, integralDomain_dense, integralLinearMap).
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ref: Reed & Simon Vol. I, Ch. VII
 url: https://en.wikipedia.org/wiki/Projection-valued_measure
 links:

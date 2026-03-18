@@ -9,6 +9,10 @@ milestone: true
 desc: Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory)
 relevance: The forward direction: a continuous mass gap implies the BF detector finds a gap. The reverse: if BF finds gaps in all finite approximations, the continuous spectrum has a gap. This is the formal "It <-> Bit" at the level of spectral theory.
 diffRationale: Hard. 2 open sorrys. The forward direction discretizes continuous spectral gaps. The reverse requires a limiting argument on spectral measures.
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ref: Reed & Simon, Methods of Modern Mathematical Physics, Vol. I
 url: https://en.wikipedia.org/wiki/Spectral_theorem
 links:

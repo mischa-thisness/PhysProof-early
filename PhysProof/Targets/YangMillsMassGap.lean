@@ -9,6 +9,10 @@ milestone: true
 desc: THE Clay Millennium Prize Problem: existence of a non-trivial Yang-Mills QFT with mass gap > 0
 relevance: The ultimate target of the entire project. Worth $1,000,000. Every module, every theorem, every sorry exists because of this problem. The formal statement in Lean is itself a contribution to mathematics — it pins down what "mass gap" means rigorously.
 diffRationale: Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. The sorry here represents a mathematical breakthrough that doesn't exist yet. 3 open sorrys (main theorem, lattice mass gap, 3D mass gap). free_scalar_has_mass_gap and yang_mills_it_from_bit delegate to other files.
+integrity: 54
+findings: 2
+contagion: 0
+auditDate: 2026-03-17
 ref: Jaffe & Witten, Clay Millennium Problem Statement
 url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
 links:
@@ -120,6 +124,7 @@ namespace PhysProof
     The fields are the components of the gauge connection A_μ,
     which take values in the Lie algebra 𝔤 of G.
     The field index type is SpacetimeIndex × (basis of 𝔤). -/
+-- @audit severity:WEAK type:incomplete-condition fix:add_lie_algebra_index reason:yangMillsFieldContent is Fin 4 but should be Fin 4 x Fin (dim g) for proper YM field content
 noncomputable def yangMillsFieldContent (G : Type*)
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
     Type :=
@@ -196,6 +201,7 @@ theorem yang_mills_existence_and_mass_gap
 
     This is provable and is the first step in the lattice strategy.
     See MassGapFromLattice.lean for details. -/
+-- @audit severity:HIGH type:vacuous-conjunction fix:strengthen_predicate reason:0 < Delta /\ True -- mass gap claim has no spectral content
 theorem yang_mills_lattice_mass_gap
     (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
     (_L : ℕ) (_hL : 0 < _L) :
@@ -273,8 +279,13 @@ theorem yang_mills_it_from_bit
     No other axioms should appear. If an unexpected axiom shows up, it means
     something bypassed sorry tracking. -/
 
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms yang_mills_existence_and_mass_gap
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms free_scalar_has_mass_gap
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms yang_mills_it_from_bit
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
+#print axioms yang_mills_lattice_mass_gap
 
 end PhysProof

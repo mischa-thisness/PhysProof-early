@@ -9,6 +9,10 @@ milestone: true
 desc: T = ∫ λ dE(λ) — the spectral theorem for unbounded self-adjoint operators
 relevance: THE central theorem. Without it, the mass gap of the Yang-Mills Hamiltonian cannot be rigorously defined. Every physical observable's measurement theory rests on this theorem.
 diffRationale: The spectral theorem for unbounded self-adjoint operators is a ~1000-line proof in textbooks. Strategy: bounded transform B = T(I+T²)^{-1/2}, apply Mathlib's CFC for bounded operators, lift back. No existing formalization in any proof assistant. 2 open sorrys remain (spectral_theorem, functionalCalculus_comp).
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ref: Reed & Simon Vol. I, Thm VIII.4
 url: https://en.wikipedia.org/wiki/Spectral_theorem
 links:
@@ -242,5 +246,8 @@ theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfA
   -- REFERENCE: Reed & Simon Vol I, Theorem VIII.5(d)
   -- TODO: Generalize to arbitrary polynomials once operator power
   --   infrastructure (T^n : D(T^n) → H) is available.
+
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
+#print axioms spectral_theorem
 
 end PhysProof

@@ -8,6 +8,10 @@ blockedBy:
 desc: Bosonic/fermionic Fock space, creation/annihilation operators, CCR/CAR
 relevance: Free QFTs live on Fock space. The free Yang-Mills field (before interaction) is constructed on a Fock space. Creation/annihilation operators build multi-particle states from the vacuum, and the CCR encode quantum mechanics of fields.
 diffRationale: Symmetric/antisymmetric tensor products of Hilbert spaces, direct sums, and unbounded creation/annihilation operators. Hard because domain issues are pervasive and the CCR are operator-valued distributions.
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
 ref: Reed & Simon Vol. II, Ch. X.7
 url: https://en.wikipedia.org/wiki/Fock_space
 links:

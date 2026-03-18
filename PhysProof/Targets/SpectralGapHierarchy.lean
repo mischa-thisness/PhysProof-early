@@ -8,6 +8,10 @@ blockedBy: band_gap, gap_undecidability
 desc: QCD mass gap -> hadrons -> crystals -> band gap -> transistors -> this proof
 relevance: Philosophical capstone: traces the chain from Yang-Mills to the computer verifying it, with HasMassGap at both ends
 diffRationale: 1 open sorry (spectral_gap_hierarchy -- easy). confinement_implies_stable_hadrons, atoms_form_crystals, and hierarchy_meets_undecidability are sorry-free!
+integrity: 17
+findings: 1
+contagion: 0
+auditDate: 2026-03-17
 ref: Original synthesis connecting QCD confinement to solid-state band gaps
 url: https://en.wikipedia.org/wiki/Spectral_gap_(physics)
 links:
@@ -109,6 +113,7 @@ condensed matter, not a deep mathematical proof.
 ## References
 - [Ashcroft & Mermin, Solid State Physics, Ch. 1](https://en.wikipedia.org/wiki/Ashcroft_and_Mermin)
 - [Hastings & Koma, Commun. Math. Phys. 265 (2006)](https://doi.org/10.1007/s00220-006-0030-4) -/
+-- @audit severity:HIGH type:vacuous-existential fix:strengthen_predicate reason:exists (_crystal : Prop), True -- proves nothing about crystal formation
 theorem atoms_form_crystals
     (Δ_qcd : ℝ) (_hgap : 0 < Δ_qcd) :
     -- With stable hadrons (from mass gap), atoms can form,
