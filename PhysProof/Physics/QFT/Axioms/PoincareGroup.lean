@@ -62,6 +62,7 @@ import Mathlib.GroupTheory.SemidirectProduct
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -411,3 +412,13 @@ structure PoincareRep (H : Type*) [NormedAddCommGroup H]
     @inner ℂ H _ (rep g x) (rep g y) = @inner ℂ H _ x y
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry PoincareCover
+assert_no_sorry PoincareGroup
+assert_no_sorry SL2C
+assert_no_sorry lorentzAction
+end PhysProof
+-- ============================================================

@@ -70,6 +70,7 @@ same `HasMassGap` predicate used for Yang-Mills.
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
@@ -181,3 +182,12 @@ structure PeriodicPotential (d : ℕ) (L : BravaisLattice d) where
     potential (r + L.position n) = potential r
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry BravaisLattice.position
+assert_no_sorry BravaisLattice.reciprocalBasis
+assert_no_sorry BrillouinZone
+end PhysProof
+-- ============================================================

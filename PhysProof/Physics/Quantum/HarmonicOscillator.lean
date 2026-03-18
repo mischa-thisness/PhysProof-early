@@ -62,6 +62,7 @@ Remaining sorry:
 
 import Mathlib
 import PhysProof.Physics.Quantum.HilbertSpaceQM
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -321,3 +322,13 @@ theorem coherentState_eigenstate (α : ℂ) (x : ℝ) :
   -- REFERENCE: [Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280), Ch. 2
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry HO_ground_state_energy
+assert_no_sorry ccr
+assert_no_sorry coherentState
+assert_no_sorry hermiteFunction
+end PhysProof
+-- ============================================================

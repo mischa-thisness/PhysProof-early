@@ -60,6 +60,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Probability.ProbabilityMassFunction.Basic
 import Mathlib.MeasureTheory.Group.Arithmetic
 import PhysProof.Linter
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -213,3 +214,10 @@ theorem cameron_martin {H : Type*} [NormedAddCommGroup H]
   --   Gaussian distributions but not the Cameron-Martin theorem.
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry GaussianMeasure
+end PhysProof
+-- ============================================================

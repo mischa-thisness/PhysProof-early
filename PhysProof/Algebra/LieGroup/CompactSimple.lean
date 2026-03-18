@@ -68,6 +68,7 @@ import Mathlib
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Linter
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -806,3 +807,13 @@ theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3) :=
 end PhysProof
 
 end
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry CompactSimpleLieGroup.liealgebra_simple
+assert_no_sorry E₈
+assert_no_sorry givensRotation_det
+assert_no_sorry givensRotation_orthogonal
+end PhysProof
+-- ============================================================

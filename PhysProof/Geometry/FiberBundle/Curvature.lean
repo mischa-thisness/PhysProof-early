@@ -68,6 +68,7 @@ import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Linter
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -598,3 +599,20 @@ theorem yangMills_topological_bound
 end PhysProof
 
 end
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry CurvatureForm
+assert_no_sorry IsAntiSelfDualBundle
+assert_no_sorry IsSelfDualBundle
+assert_no_sorry IsYangMillsBundle
+assert_no_sorry RiemannianMetricPlaceholder
+assert_no_sorry bianchi_identity_bundle
+assert_no_sorry covariantExteriorDerivative
+assert_no_sorry hodgeStarLieAlg2Form
+assert_no_sorry localFieldStrength
+assert_no_sorry selfDual_is_yangMills
+assert_no_sorry yangMillsActionBundle
+end PhysProof
+-- ============================================================

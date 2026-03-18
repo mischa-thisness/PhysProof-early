@@ -58,6 +58,7 @@ but did not complete the mass gap. This remains the frontier.
 -/
 
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -190,3 +191,11 @@ theorem yang_mills_continuum_limit
   -- REFERENCE: Jaffe & Witten (2000), Clay Millennium Problem Statement
 
 end PhysProof.Constructive
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Constructive
+assert_no_sorry ContinuumLimitExists
+assert_no_sorry ContinuumMassGap
+end PhysProof.Constructive
+-- ============================================================

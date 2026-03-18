@@ -52,6 +52,7 @@ import Mathlib
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Foundations.PhysicalConstants
 import PhysProof.Analysis.UnboundedOperator.Adjoint
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -282,3 +283,12 @@ theorem hydrogen_hamiltonian_selfadjoint (e_sq : ℝ) (he : 0 < e_sq) :
   -- REFERENCE: [Reed & Simon Vol. II, Thm X.16](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry schrodingerWavefunction
+assert_no_sorry schrodinger_equation
+assert_no_sorry schrodinger_unitarity
+end PhysProof
+-- ============================================================

@@ -66,6 +66,7 @@ import PhysProof.Analysis.UnboundedOperator.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.Topology.Algebra.Module.Basic
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -784,3 +785,12 @@ theorem resolventSet_isOpen {T : UnboundedOperator H} :
 end UnboundedOperator
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry UnboundedOperator.closed_bijective_boundedInverse
+assert_no_sorry UnboundedOperator.resolventSet_isOpen
+assert_no_sorry UnboundedOperator.spectrum_eq_union
+end PhysProof
+-- ============================================================

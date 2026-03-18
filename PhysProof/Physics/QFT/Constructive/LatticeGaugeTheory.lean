@@ -116,6 +116,7 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 import Mathlib.Topology.Algebra.Group.Compact
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -430,3 +431,15 @@ theorem wilsonLoop_foldl_append {L : ℕ}
   rw [List.foldl_append]
 
 end PhysProof.Constructive
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Constructive
+assert_no_sorry LatticeMassGap
+assert_no_sorry plaquetteVariable
+assert_no_sorry plaquetteVariable_gauge_transform
+assert_no_sorry wilsonAction
+assert_no_sorry wilsonAction_gauge_invariant
+assert_no_sorry wilsonLoop
+end PhysProof.Constructive
+-- ============================================================

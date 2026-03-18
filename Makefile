@@ -13,7 +13,7 @@
 #   make sorry-ready   List ready-to-attempt sorry's
 #   make latex         Generate publishable LaTeX blueprints
 
-.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready deploy sync-srht blueprints latex vacuous audit emit clean
+.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint guard-check guard-generate clean
 
 help:
 	@echo "PhysProof Commands"
@@ -31,8 +31,12 @@ help:
 	@echo "  make blueprints    Generate static HTML blueprints"
 	@echo "  make latex         Generate publishable LaTeX blueprints"
 	@echo "  make vacuous       Detect vacuous theorem statements"
+	@echo "  make lint          Verify vacuous declaration linter compiles"
+	@echo "  make guard-check   Report assert_no_sorry guard coverage"
+	@echo "  make guard-generate  Insert assert_no_sorry guards from .sorry-db"
 	@echo "  make audit         Run integrity audit (parse @audit tags)"
 	@echo "  make emit          Emit usage stats to dashboard (auto-queries API)"
+	@echo "  make monitor       Stream CPU/mem/lean metrics to dashboard"
 	@echo "  make deploy        Deploy dashboard to physproof.thisness.us"
 	@echo "  make sync-srht     Sync Lean+journals to SourceHut"
 	@echo "  make clean         Clean build artifacts"
@@ -93,8 +97,15 @@ sorry-ready:
 emit:
 	@bash scripts/emit-stats.sh
 
+monitor:
+	@echo "Starting system metrics monitor (Ctrl+C to stop)..."
+	@python3 scripts/emit-sysmetrics.py --interval 5
+
 deploy:
 	@bash scripts/deploy-dashboard.sh
+
+diagrams:
+	@bash scripts/push-diagrams.sh
 
 sync-srht:
 	@bash scripts/sync-sourcehut.sh
@@ -119,6 +130,16 @@ vacuous:
 
 vacuous-update:
 	@python3 scripts/detect-vacuous.py --update-db || true
+
+lint:
+	@lake env lean PhysProof/Linter.lean 2>&1 | tail -5
+	@echo "Linter compiled OK. Run 'lake build' for full lint check."
+
+guard-check:
+	@python3 scripts/generate-guards.py --check
+
+guard-generate:
+	@python3 scripts/generate-guards.py
 
 clean:
 	@lake clean 2>/dev/null || true

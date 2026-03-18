@@ -55,6 +55,7 @@ here -- action, stationarity, Euler-Lagrange -- carries over directly.
 
 import Mathlib
 import PhysProof.Foundations.Units
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -525,3 +526,11 @@ theorem action_stationary_iff_eulerLagrange
     -- REFERENCE: Arnold, MMoCM, proof of Theorem 12.3, backward direction
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry fundamental_lemma_calculus_of_variations
+assert_no_sorry isEulerLagrange
+end PhysProof
+-- ============================================================

@@ -52,6 +52,7 @@ import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Linter
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -769,3 +770,18 @@ theorem gluonRep_dim :
 end PhysProof
 
 end
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry LieGroupRep
+assert_no_sorry LieGroupRep.schurs_lemma
+assert_no_sorry LieGroupRep.schurs_lemma_endo
+assert_no_sorry adjointRep
+assert_no_sorry antiFundamentalRepSU
+assert_no_sorry fundamentalRepSU
+assert_no_sorry gluonRep_dim
+assert_no_sorry lieAlgebraOfAddCommGroup
+assert_no_sorry lieAlgebraOfModuleC
+end PhysProof
+-- ============================================================

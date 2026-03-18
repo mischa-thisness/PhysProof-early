@@ -72,6 +72,7 @@ clustering corresponds to confinement (the Wilson area law).
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
@@ -370,3 +371,11 @@ theorem spectral_gap_dichotomy
   · exact Or.inr (fun Δ _ hgap => h ⟨Δ, hgap⟩)
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry UnboundedOperator.IsGroundState
+assert_no_sorry spectral_gap_dichotomy
+end PhysProof
+-- ============================================================

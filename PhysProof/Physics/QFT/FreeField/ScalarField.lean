@@ -91,6 +91,7 @@ import Mathlib
 import PhysProof.Physics.QFT.FreeField.FockSpace
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Foundations.PhysicalConstants
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -455,3 +456,11 @@ theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
 #print axioms freeScalarField_massGap
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry OneParticleSpace
+assert_no_sorry massShellMeasure
+end PhysProof
+-- ============================================================

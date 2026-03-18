@@ -74,6 +74,7 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.Analysis.Normed.Operator.Banach
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -500,3 +501,12 @@ end UnboundedOperator
 #check @UnboundedOperator.IsSelfAdjoint.isClosed
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry UnboundedOperator.adjoint
+assert_no_sorry UnboundedOperator.hellinger_toeplitz
+assert_no_sorry UnboundedOperator.le_adjoint_adjoint
+end PhysProof
+-- ============================================================

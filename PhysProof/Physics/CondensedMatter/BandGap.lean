@@ -84,6 +84,7 @@ import PhysProof.Targets.ItFromBitBridge
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
@@ -748,3 +749,13 @@ theorem band_gap_it_from_bit
   it_from_bit_bridge H_crystal hsa E spec hembed Δ hgap
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry eigenspaceProjection
+assert_no_sorry eigenspaceProjection_ne_zero_of_mem
+assert_no_sorry finiteDimPVM
+assert_no_sorry silicon_has_band_gap
+end PhysProof
+-- ============================================================

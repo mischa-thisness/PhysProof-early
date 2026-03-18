@@ -74,6 +74,7 @@ verifies `HasMassGap`. Both ends are the same predicate.
 
 import PhysProof.Physics.CondensedMatter.BandGap
 import PhysProof.Targets.SpectralGapUndecidability
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
@@ -182,3 +183,10 @@ example {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     HasMassGap T hsa E Δ = HasBandGap T hsa E Δ := rfl
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry spectral_gap_hierarchy
+end PhysProof
+-- ============================================================

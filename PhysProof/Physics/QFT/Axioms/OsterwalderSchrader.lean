@@ -87,6 +87,7 @@ The `OSTheory` fields all carry real mathematical content (no `True` placeholder
 
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -530,3 +531,10 @@ noncomputable def OSTheory.hasMassGap (os : OSTheory) (Δ : ℝ) : Prop :=
       |K (combinePoints x y)| ≤ C * Real.exp (-Δ * |x 0 - y 0|)
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry timeReflection
+end PhysProof
+-- ============================================================

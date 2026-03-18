@@ -56,6 +56,7 @@ here, then promoting Poisson brackets to commutators.
 
 import Mathlib
 import PhysProof.Physics.Classical.Lagrangian
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -491,3 +492,15 @@ theorem hamiltonian_energy_conservation {Q : Type*} [NormedAddCommGroup Q]
   ring
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry canonicalSymplecticForm_nondegenerate
+assert_no_sorry exists_subgradient
+assert_no_sorry hamiltonian_energy_conservation
+assert_no_sorry isHamiltonFlow
+assert_no_sorry legendreTransform_bddAbove
+assert_no_sorry legendreTransform_involutive
+end PhysProof
+-- ============================================================

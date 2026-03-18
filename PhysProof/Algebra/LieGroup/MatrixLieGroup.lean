@@ -59,6 +59,7 @@ We build on these and add Lie group structure where Mathlib is incomplete.
 -/
 
 import Mathlib
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -683,3 +684,17 @@ def SU_into_SL (n : ℕ) (A : SpecialUnitaryGroup n) :
 end PhysProof
 
 end
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry SU_into_SL
+assert_no_sorry SpecialUnitaryGroup.SU2.pauli_comm_T1_T2
+assert_no_sorry SpecialUnitaryGroup.SU2.pauli_comm_T2_T3
+assert_no_sorry SpecialUnitaryGroup.SU2.pauli_comm_T3_T1
+assert_no_sorry SpecialUnitaryGroup.instGroup
+assert_no_sorry SpecialUnitaryGroup.killingForm
+assert_no_sorry SpecialUnitaryGroup.killingForm_negative_definite
+assert_no_sorry det_surjective_onto_U1
+end PhysProof
+-- ============================================================

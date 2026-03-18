@@ -62,6 +62,7 @@ group action infrastructure.
 -/
 
 import Mathlib
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -405,3 +406,13 @@ end GaugeTransformation
 end PhysProof
 
 end
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry GaugeTransformation.determined_by_function
+assert_no_sorry PrincipalBundle.transitionFunction
+assert_no_sorry PrincipalBundle.transition_cocycle
+assert_no_sorry global_section_iff_trivial
+end PhysProof
+-- ============================================================

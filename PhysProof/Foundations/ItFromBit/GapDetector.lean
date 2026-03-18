@@ -70,6 +70,7 @@ gap detector is provably correct.
 
 import PhysProof.Foundations.ItFromBit.Brainfuck
 import PhysProof.Foundations.ItFromBit.Interpreter
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
@@ -571,3 +572,13 @@ theorem parse_bitmap : bfParse gapDetectorBitmapStr = some gapDetectorBitmapAST 
   return results
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry gapDetectorBitmapAST
+assert_no_sorry gapDetectorBitmapStr
+assert_no_sorry parse_bitmap
+assert_no_sorry parse_unary
+end PhysProof
+-- ============================================================

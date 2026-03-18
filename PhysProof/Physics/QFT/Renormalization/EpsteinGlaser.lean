@@ -67,6 +67,7 @@ sd(T) - 4n + 1 derivatives of delta functions at the diagonal.
 
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 import Mathlib.Topology.Algebra.Module.Basic
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -168,3 +169,11 @@ noncomputable def timeOrderedProduct (n : ℕ) :
   -- ESTIMATED EFFORT: 2-4 weeks
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry distribution_extension_exists
+assert_no_sorry scalingDegree
+end PhysProof
+-- ============================================================

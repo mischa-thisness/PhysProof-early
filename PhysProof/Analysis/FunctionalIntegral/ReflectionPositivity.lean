@@ -63,6 +63,7 @@ of tau-translations on this space.
 import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -363,3 +364,11 @@ noncomputable def OSHamiltonian (rp : ReflectionPositive) :
 end ReflPos
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry ReflPos.OSHilbertSpace
+assert_no_sorry ReflPos.euclideanTimeReflection_involutive
+end PhysProof
+-- ============================================================

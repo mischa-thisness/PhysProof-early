@@ -59,6 +59,7 @@ The matter fields in gauge theory are sections of associated bundles:
 import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -360,3 +361,14 @@ def FrameBundle (_E : Type*) [TopologicalSpace _E]
 end PhysProof
 
 end
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry AdjointBundle
+assert_no_sorry AssocTotalSpace
+assert_no_sorry CovariantDerivativeAssoc
+assert_no_sorry FrameBundle
+assert_no_sorry assocProjection
+end PhysProof
+-- ============================================================

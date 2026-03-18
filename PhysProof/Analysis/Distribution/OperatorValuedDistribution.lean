@@ -63,6 +63,7 @@ This domain requirement is essential for defining Wightman functions
 
 import PhysProof.Analysis.Distribution.TemperedDistribution
 import PhysProof.Analysis.UnboundedOperator.Basic
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -295,3 +296,10 @@ def IsHermitian (φ : OperatorValuedDistribution n H) : Prop :=
 end OperatorValuedDistribution
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry OperatorValuedDistribution.wightmanFunction
+end PhysProof
+-- ============================================================

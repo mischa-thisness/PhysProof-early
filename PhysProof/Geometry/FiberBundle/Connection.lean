@@ -67,6 +67,7 @@ In Yang-Mills theory:
 import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Linter
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -423,3 +424,17 @@ def holonomyGroup
 end PhysProof
 
 end
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry ConnectionForm
+assert_no_sorry ConnectionForm.IsFlat
+assert_no_sorry ConnectionForm.horizontalLift
+assert_no_sorry ConnectionForm.horizontal_vertical_split
+assert_no_sorry ConnectionForm.localGaugePotential
+assert_no_sorry HorizontalPath
+assert_no_sorry LieAlgValued1Form
+assert_no_sorry fundamentalVectorField
+end PhysProof
+-- ============================================================

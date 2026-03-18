@@ -84,6 +84,7 @@ import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 import PhysProof.Physics.QFT.Axioms.Reconstruction
 import PhysProof.Physics.Classical.YangMillsClassical
 import PhysProof.Targets.YangMillsMassGap
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -428,3 +429,11 @@ Roadmap:
 #print axioms ym_wightman_from_os
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry YMConfigSpace
+assert_no_sorry ymSchwingerFunction
+end PhysProof
+-- ============================================================

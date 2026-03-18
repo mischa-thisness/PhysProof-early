@@ -63,6 +63,7 @@ import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Analysis.Normed.Module.Dual
 import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import Mathlib.Analysis.Distribution.TemperateGrowth
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -274,3 +275,13 @@ def fourierTransform (T : TemperedDistribution n) : TemperedDistribution n := by
 end TemperedDistribution
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry TemperedDistribution.delta
+assert_no_sorry TemperedDistribution.deriv
+assert_no_sorry TemperedDistribution.ofFunction
+assert_no_sorry TemperedDistribution.ofFunction_integrable
+end PhysProof
+-- ============================================================

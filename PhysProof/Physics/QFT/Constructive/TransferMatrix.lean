@@ -53,6 +53,7 @@ essential for the OS reconstruction to work.
 
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -168,3 +169,10 @@ def partitionFunction (d L Nt : ℕ) (β : ℝ) : ℝ :=
   -- REFERENCE: Creutz, Quarks, Gluons and Lattices, Ch. 8
 
 end PhysProof.Constructive
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Constructive
+assert_no_sorry SpatialLatticeHilbert
+end PhysProof.Constructive
+-- ============================================================

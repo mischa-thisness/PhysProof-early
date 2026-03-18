@@ -88,6 +88,7 @@ links:
 
 import Mathlib
 import PhysProof.Foundations.Convention
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -273,3 +274,11 @@ theorem bianchi_identity {gAlg : Type*} [NormedAddCommGroup gAlg]
   -- REFERENCE: [Bleecker, *Gauge Theory and Variational Principles*](https://store.doverpublications.com/products/9780486445464), Ch. 3 section 3.3
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry yangMillsAction
+assert_no_sorry ymLieAlgebra
+end PhysProof
+-- ============================================================

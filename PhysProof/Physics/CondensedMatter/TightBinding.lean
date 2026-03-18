@@ -77,6 +77,7 @@ import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
@@ -307,3 +308,15 @@ theorem TightBindingHamiltonian.spectrum_eq_eigenvalues {N : ℕ}
     exact hx_ne (hinj (by rw [hx_zero, map_zero]))
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry TightBindingHamiltonian.isSelfAdjoint
+assert_no_sorry TightBindingHamiltonian.matrix_isHermitian
+assert_no_sorry TightBindingHamiltonian.spectrum_eq_eigenvalues
+assert_no_sorry TightBindingHamiltonian.toCLM
+assert_no_sorry TightBindingHamiltonian.toUnboundedOperator
+assert_no_sorry sshModel
+end PhysProof
+-- ============================================================

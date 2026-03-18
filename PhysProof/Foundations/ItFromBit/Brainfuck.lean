@@ -63,6 +63,7 @@ computational substrate: if such a gap exists, a BF program can detect it
 gap detector -> correctness -> It from Bit -> bridge to `HasMassGap`.
 -/
 
+import Mathlib.Util.AssertNoSorry
 set_option autoImplicit false
 
 namespace PhysProof
@@ -461,3 +462,10 @@ theorem parse_instrListToString (prog : List BFInstruction) :
   split at key <;> simp_all [List.isEmpty]
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry parse_instrListToString
+end PhysProof
+-- ============================================================

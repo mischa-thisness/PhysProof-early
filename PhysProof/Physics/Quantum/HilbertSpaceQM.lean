@@ -51,6 +51,7 @@ Remaining proof (`ehrenfest`) is `sorry`-filled.
 -/
 
 import Mathlib
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -302,3 +303,11 @@ theorem ehrenfest (A H_op : Observable H) (ψ : QuantumState H)
   -- DEPENDENCIES: Needs HasDerivAt for NormedSpace.exp applied to operators
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry timeEvolution_unitary
+assert_no_sorry uncertainty_principle
+end PhysProof
+-- ============================================================

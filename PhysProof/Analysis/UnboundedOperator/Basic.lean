@@ -65,6 +65,7 @@ even be stated.
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Topology.Algebra.Module.Basic
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -224,3 +225,10 @@ def ofContinuousLinearMap (f : H →L[ℂ] H) : UnboundedOperator H where
 end UnboundedOperator
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry UnboundedOperator.ext
+end PhysProof
+-- ============================================================

@@ -88,6 +88,7 @@ merely empirical, not formal.
 -/
 
 import PhysProof.Foundations.ItFromBit.GapDetector
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
@@ -807,3 +808,11 @@ theorem unary_bitmap_agree (spec : FiniteSpectrum)
   cases hasGap spec <;> simp
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry gapDetectorDirect_eq_hasGap
+assert_no_sorry scanAndOutput_output
+end PhysProof
+-- ============================================================

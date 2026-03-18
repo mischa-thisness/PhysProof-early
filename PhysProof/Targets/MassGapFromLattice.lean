@@ -75,6 +75,7 @@ import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.Classical.YangMillsClassical
 import PhysProof.Targets.YangMillsMassGap
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -466,3 +467,12 @@ theorem lattice_to_wightman {G : Type*}
 #print axioms lattice_to_wightman
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry TimesliceHilbert
+assert_no_sorry plaquetteHolonomy
+assert_no_sorry wilsonAction
+end PhysProof
+-- ============================================================

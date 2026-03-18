@@ -61,6 +61,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -199,3 +200,11 @@ noncomputable def boundedTransform (T : UnboundedOperator H)
   -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry BoundedSelfAdjoint.spectrum_bounded
+assert_no_sorry BoundedSelfAdjoint.spectrum_real
+end PhysProof
+-- ============================================================

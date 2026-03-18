@@ -60,6 +60,7 @@ import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -170,3 +171,11 @@ def codifferential (n : ℕ) (V : Type*) [NormedAddCommGroup V]
   (hodgeStar n V hdim vol).comp (d.comp (hodgeStar n V hdim vol))
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry codifferential
+assert_no_sorry hodgeStar
+end PhysProof
+-- ============================================================

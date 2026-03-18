@@ -60,6 +60,7 @@ with a non-abelian group?
 import Mathlib
 import PhysProof.Physics.Classical.YangMillsClassical
 import PhysProof.Foundations.Convention
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -406,3 +407,13 @@ theorem maxwell_gauge_invariance (A : ElectromagneticPotential)
   linarith [schwarz (Pi.single ν 1) (Pi.single μ 1)]
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry maxwellAction
+assert_no_sorry maxwellBianchi
+assert_no_sorry maxwell_3plus1
+assert_no_sorry maxwell_gauge_invariance
+end PhysProof
+-- ============================================================

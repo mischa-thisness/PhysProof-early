@@ -75,6 +75,7 @@ spectrum of a Hamiltonian has a gap above the ground state.
 import PhysProof.Physics.CondensedMatter.CrystalLattice
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
@@ -159,3 +160,10 @@ def hasIndirectBandGap {d : ℕ} {L : BravaisLattice d}
     bs.energy (n + 1) k₁ - bs.energy n k₂ ≥ Δ
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry hasIndirectBandGap
+end PhysProof
+-- ============================================================
