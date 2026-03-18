@@ -13,7 +13,7 @@
 #   make sorry-ready   List ready-to-attempt sorry's
 #   make latex         Generate publishable LaTeX blueprints
 
-.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready deploy sync-srht blueprints latex vacuous clean
+.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready deploy sync-srht blueprints latex vacuous audit clean
 
 help:
 	@echo "PhysProof Commands"
@@ -31,6 +31,7 @@ help:
 	@echo "  make blueprints    Generate static HTML blueprints"
 	@echo "  make latex         Generate publishable LaTeX blueprints"
 	@echo "  make vacuous       Detect vacuous theorem statements"
+	@echo "  make audit         Run integrity audit (parse @audit tags)"
 	@echo "  make deploy        Deploy dashboard to physproof.thisness.us"
 	@echo "  make sync-srht     Sync Lean+journals to SourceHut"
 	@echo "  make clean         Clean build artifacts"
@@ -103,6 +104,11 @@ latex:
 	@echo "Generating LaTeX blueprints..."
 	@python3 scripts/generate-blueprints.py --latex docs/latex
 	@echo "Done. Compile with: cd docs/latex && pdflatex physproof-blueprint.tex"
+
+audit:
+	@bash scripts/audit-scan.sh
+	@echo ""
+	@bash scripts/audit-scan.sh --stats
 
 vacuous:
 	@python3 scripts/detect-vacuous.py || true
