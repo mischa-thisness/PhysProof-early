@@ -28,8 +28,8 @@ Requirements for the proof integrity audit. Each maps to roadmap phases.
 
 ### Fixes — MEDIUM
 
-- [ ] **FIX-06**: W6 covariance placeholder (`True`) is replaced with the actual Poincare covariance condition
-- [ ] **FIX-07**: W3 spectral condition is strengthened beyond just P_0 >= 0 to full forward light cone
+- [x] **FIX-06**: W6 covariance placeholder (`True`) is replaced with the actual Poincare covariance condition
+- [x] **FIX-07**: W3 spectral condition is strengthened beyond just P_0 >= 0 to full forward light cone
 - [ ] **FIX-08**: `hasClassicalLimit` is strengthened to connect to actual Yang-Mills equations
 
 ### Regression Prevention
@@ -80,8 +80,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FIX-03 | Phase 2: Structural Fixes | Complete |
 | FIX-04 | Phase 2: Structural Fixes | Complete |
 | FIX-05 | Phase 2: Structural Fixes | Complete |
-| FIX-06 | Phase 3: Physics Axiom Strengthening | Pending |
-| FIX-07 | Phase 3: Physics Axiom Strengthening | Pending |
+| FIX-06 | Phase 3: Physics Axiom Strengthening | Complete |
+| FIX-07 | Phase 3: Physics Axiom Strengthening | Complete |
 | FIX-08 | Phase 3: Physics Axiom Strengthening | Pending |
 | PREV-01 | Phase 4: Regression Prevention | Pending |
 | PREV-02 | Phase 4: Regression Prevention | Pending |
