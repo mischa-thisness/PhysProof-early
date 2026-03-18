@@ -1,6 +1,9 @@
 -- PhysProof: Formalizing physics from first principles in Lean 4
 -- Root import file
 
+-- Linter (must come before other imports so env_linter is registered early)
+import PhysProof.Linter
+
 -- Foundations
 import PhysProof.Foundations.Units
 import PhysProof.Foundations.PhysicalConstants
@@ -89,3 +92,8 @@ import PhysProof.Targets.MassGapFromOS
 import PhysProof.Targets.ItFromBitBridge
 import PhysProof.Targets.SpectralGapUndecidability
 import PhysProof.Targets.SpectralGapHierarchy
+
+-- Run PhysProof vacuous declaration linter across all imported modules.
+-- This catches True conclusions, exists-True bodies, and True structure fields.
+-- Known exceptions are suppressed with @[nolint vacuousDecl] at their definition site.
+#lint only vacuousDecl in PhysProof

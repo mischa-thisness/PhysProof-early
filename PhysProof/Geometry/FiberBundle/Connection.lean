@@ -66,6 +66,7 @@ In Yang-Mills theory:
 
 import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
+import PhysProof.Linter
 
 noncomputable section
 
@@ -105,6 +106,7 @@ structure TangentData (P : Type*) [TopologicalSpace P] where
     evaluations. This is the fibre-linearity condition `ω_p(u + v) = ω_p(u) + ω_p(v)`,
     expressed via the `coords` fields.  Once smooth manifold structure is available this
     will be replaced by the standard `IsLinearMap ℝ (ω p)` condition. -/
+@[nolint vacuousDecl]
 structure LieAlgValued1Form
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (P : Type*) [TopologicalSpace P] where

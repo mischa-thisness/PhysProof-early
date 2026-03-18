@@ -67,6 +67,7 @@ The Yang-Mills mass gap problem requires a compact simple gauge group.
 import Mathlib
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Geometry.FiberBundle.Connection
+import PhysProof.Linter
 
 noncomputable section
 
@@ -80,6 +81,7 @@ namespace PhysProof
 
     A Lie group G is **simple** if it is connected, non-abelian, and has no proper
     non-trivial closed normal subgroups. -/
+@[nolint vacuousDecl]
 class CompactSimpleLieGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop where
   /-- G has continuous group operations -/
   topGroup : IsTopologicalGroup G

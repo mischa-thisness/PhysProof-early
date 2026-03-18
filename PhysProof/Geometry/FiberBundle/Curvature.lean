@@ -67,6 +67,7 @@ for the millennium problem.
 import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection
+import PhysProof.Linter
 
 noncomputable section
 
@@ -129,6 +130,7 @@ private theorem LieAlgebraOf.zero_add_eq
 /-- A Lie-algebra-valued 2-form on P.
     This is a section of Λ²(T*P) ⊗ 𝔤.
     In local coordinates: F = (1/2) F_μν dx^μ ∧ dx^ν where F_μν ∈ 𝔤. -/
+@[nolint vacuousDecl]
 structure LieAlgValued2Form
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (P : Type*) [TopologicalSpace P] where

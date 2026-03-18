@@ -51,6 +51,7 @@ import Mathlib
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Geometry.FiberBundle.Connection
+import PhysProof.Linter
 
 noncomputable section
 
@@ -73,6 +74,7 @@ other representations (fundamental, etc.). The smoothness condition (currently
 a True placeholder) ensures compatibility with the Lie group structure.
 
 Reference: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 4. -/
+@[nolint vacuousDecl]
 structure LieGroupRep (G V : Type*)
     [Group G] [TopologicalSpace G]
     [AddCommGroup V] [Module ℂ V] where

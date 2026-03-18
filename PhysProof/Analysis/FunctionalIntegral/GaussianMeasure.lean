@@ -59,6 +59,7 @@ import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Probability.ProbabilityMassFunction.Basic
 import Mathlib.MeasureTheory.Group.Arithmetic
+import PhysProof.Linter
 
 noncomputable section
 
@@ -71,6 +72,7 @@ open MeasureTheory
 
     The covariance C must be a positive trace-class operator. In finite
     dimensions, this reduces to the multivariate normal distribution. -/
+@[nolint vacuousDecl]
 structure GaussianMeasure (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H] where
   /-- The mean vector m ∈ H. For the free scalar field with mass m₀, the mean
