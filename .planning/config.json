@@ -1,7 +1,10 @@
 {
+  "mode": "yolo",
+  "granularity": "coarse",
   "model_profile": "quality",
   "commit_docs": true,
   "search_gitignored": false,
+  "parallelization": true,
   "branching_strategy": "none",
   "phase_branch_template": "gsd/phase-{phase}-{slug}",
   "milestone_branch_template": "gsd/{milestone}-{slug}",
@@ -20,6 +23,5 @@
   "hooks": {
     "context_warnings": true
   },
-  "parallelization": true,
   "brave_search": false
 }
