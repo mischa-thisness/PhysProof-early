@@ -3,12 +3,14 @@
 #
 # Pipeline:
 #   1. Sorry scan → update .sorry-db
-#   2. Update CLAUDE.md dynamic section
-#   3. Bridge .claude/sessions/ → JOURNAL/
-#   4. Git commit + push
-#   5. Dashboard sync (sorry-db + sessions + state)
-#   6. SourceHut sync (Lean + journals only)
-#   7. Emit session_end event
+#   2. Vacuous declaration check (diff vs previous session)
+#   3. Auto-generate sorry regression guards
+#   4. Update CLAUDE.md dynamic section
+#   5. Bridge .claude/sessions/ → JOURNAL/
+#   6. Git commit + push
+#   7. Dashboard sync (sorry-db + sessions + state)
+#   8. SourceHut sync (Lean + journals only)
+#   9. Emit session_end event
 #
 # Usage: make end MSG="session 010: prove spectrum_real"
 #        bash scripts/end-session.sh "session 010: prove spectrum_real"
@@ -23,7 +25,7 @@ echo "|   Session End — Full Pipeline            |"
 echo "+==========================================+"
 
 # ── 1. Sorry scan ──
-echo "-> [1/7] Scanning sorry's..."
+echo "-> [1/9] Scanning sorry's..."
 BEFORE_DONE=$(python3 -c "
 import json
 try:
@@ -50,8 +52,65 @@ DONE="${DONE//[!0-9]/}"; DONE="${DONE:-0}"
 READY="${READY//[!0-9]/}"; READY="${READY:-0}"
 echo "  Sorry: $TOTAL open, $DONE done, $READY ready"
 
-# ── 2. Update CLAUDE.md ──
-echo "-> [2/7] Updating CLAUDE.md..."
+# ── 2. Vacuous declaration check ──
+echo "-> [2/9] Checking vacuous declarations..."
+# Get current vacuous count from .sorry-db metadata (set by previous session end)
+BEFORE_VACUOUS=$(python3 -c "
+import json
+try:
+    with open('.sorry-db') as f:
+        db = json.load(f)
+    print(db.get('meta', {}).get('vacuous_count', -1))
+except: print(-1)
+" 2>/dev/null || echo "-1")
+BEFORE_VACUOUS="${BEFORE_VACUOUS//[!0-9-]/}"; BEFORE_VACUOUS="${BEFORE_VACUOUS:--1}"
+
+AFTER_VACUOUS=$(python3 scripts/detect-vacuous.py --json 2>/dev/null | python3 -c "
+import json, sys
+try: print(json.load(sys.stdin).get('total', 0))
+except: print(0)
+" 2>/dev/null || echo "0")
+AFTER_VACUOUS="${AFTER_VACUOUS//[!0-9]/}"; AFTER_VACUOUS="${AFTER_VACUOUS:-0}"
+
+if [ "$BEFORE_VACUOUS" = "-1" ]; then
+    echo "  Vacuous: $AFTER_VACUOUS (no baseline — first run)"
+elif [ "$AFTER_VACUOUS" -gt "$BEFORE_VACUOUS" ]; then
+    echo "  WARNING: New vacuous declarations detected ($BEFORE_VACUOUS -> $AFTER_VACUOUS)"
+    python3 scripts/detect-vacuous.py 2>/dev/null | grep -E "CRITICAL|HIGH|MEDIUM" | head -10 | sed 's/^/    /' || true
+elif [ "$AFTER_VACUOUS" -lt "$BEFORE_VACUOUS" ]; then
+    echo "  Vacuous: $AFTER_VACUOUS (reduced from $BEFORE_VACUOUS)"
+else
+    echo "  Vacuous: $AFTER_VACUOUS (unchanged)"
+fi
+
+# Store current count in .sorry-db for next session
+python3 -c "
+import json
+try:
+    with open('.sorry-db') as f:
+        db = json.load(f)
+    if 'meta' not in db:
+        db['meta'] = {}
+    db['meta']['vacuous_count'] = $AFTER_VACUOUS
+    with open('.sorry-db', 'w') as f:
+        json.dump(db, f, indent=2)
+except Exception as e:
+    print(f'  (vacuous count save failed: {e})')
+" 2>/dev/null || true
+
+# ── 3. Auto-generate sorry guards ──
+echo "-> [3/9] Updating sorry regression guards..."
+GUARD_OUTPUT=$(python3 scripts/generate-guards.py 2>&1)
+GUARD_COUNT=$(echo "$GUARD_OUTPUT" | grep -oP 'Inserted \K\d+' || echo "0")
+if [ "$GUARD_COUNT" -gt 0 ]; then
+    echo "  Inserted $GUARD_COUNT new assert_no_sorry guards"
+    echo "$GUARD_OUTPUT" | grep "^  " | head -5 | sed 's/^/  /'
+else
+    echo "  Guards up to date"
+fi
+
+# ── 4. Update CLAUDE.md ──
+echo "-> [4/9] Updating CLAUDE.md..."
 if bash scripts/update-claude-context.sh 2>.claude-update-errors; then
     echo "  ✅ CLAUDE.md updated"
 else
@@ -59,8 +118,8 @@ else
     cat .claude-update-errors | head -5 | sed 's/^/    /'
 fi
 
-# ── 3. Bridge sessions ──
-echo "-> [3/7] Bridging session journals..."
+# ── 5. Bridge sessions ──
+echo "-> [5/9] Bridging session journals..."
 python3 scripts/bridge-journals.py 2>/dev/null || true
 
 LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
@@ -68,8 +127,8 @@ if [ -n "$LATEST_JOURNAL" ]; then
     echo "  Latest: $LATEST_JOURNAL ($(wc -c < "$LATEST_JOURNAL" | tr -d ' ') bytes)"
 fi
 
-# ── 4. Git commit + push ──
-echo "-> [4/7] Committing..."
+# ── 6. Git commit + push ──
+echo "-> [6/9] Committing..."
 git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db JOURNAL/ scripts/ dashboard/ dashboard-v2/ \
     Makefile lakefile.toml lean-toolchain PhysProof.lean README.md \
     .claude/sessions/ docs/ .devlog/ 2>/dev/null || true
@@ -82,15 +141,15 @@ COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && echo "  Committed" || {
     fi
 }
 
-echo "-> [4b/7] Pushing to Forgejo..."
+echo "-> [6b/9] Pushing to Forgejo..."
 if git push origin main 2>&1; then
     echo "  ✅ Forgejo pushed ($(git rev-parse --short HEAD))"
 else
     echo "  ❌ Forgejo push failed"
 fi
 
-# ── 5. Dashboard sync ──
-echo "-> [5/7] Syncing dashboard..."
+# ── 7. Dashboard sync ──
+echo "-> [7/9] Syncing dashboard..."
 SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
 
 # Verify dashboard state matches local
@@ -103,16 +162,16 @@ else
     SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>/dev/null || true
 fi
 
-# ── 6. SourceHut sync ──
-echo "-> [6/7] Syncing to SourceHut..."
+# ── 8. SourceHut sync ──
+echo "-> [8/9] Syncing to SourceHut..."
 if bash scripts/sync-sourcehut.sh 2>&1 | sed 's/^/  /'; then
     echo "  ✅ SourceHut synced"
 else
     echo "  ❌ SourceHut sync failed"
 fi
 
-# ── 7. Emit session_end ──
-echo "-> [7/7] Emitting session_end..."
+# ── 9. Emit session_end ──
+echo "-> [9/9] Emitting session_end..."
 # Extract session ID from latest journal filename
 SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
 bash scripts/emit.sh session_end "$SID" "$MSG" 2>/dev/null || true
