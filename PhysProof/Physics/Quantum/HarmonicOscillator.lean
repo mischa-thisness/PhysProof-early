@@ -49,13 +49,14 @@ Proved:
 - `annihilationOp_vacuum`     : a|0⟩ = 0 (vacuum annihilation)
 - `numberOp_vacuum`           : N|0⟩ = 0
 - `HO_ground_state_energy`    : H|0⟩ = (ω/2)|0⟩ (zero-point energy)
+- `hermiteFunction_smooth`    : all Hermite functions are C^∞
+- `hermiteFunction_eigenstate`: N|n⟩ = n|n⟩ (induction using CCR)
 
 Definitions provided:
 - `hermiteFunction`           : recursive definition via creation operator
 - `coherentState`             : series expansion over Hermite functions
 
 Remaining sorry:
-- `hermiteFunction_eigenstate`: N|n⟩ = n|n⟩ (needs ContDiff for hermiteFunction n)
 - `hermiteFunction_orthonormal`: ⟨φ_m, φ_n⟩ = δ_{mn} (needs Gaussian integral theory)
 - `coherentState_eigenstate`   : a|α⟩ = α|α⟩ (needs series exchange with operator)
 -/
@@ -264,18 +265,155 @@ theorem numberOp_vacuum (x : ℝ) :
   unfold creationOp positionOp momentumOp
   simp [deriv_const]
 
+/-- The ofReal coercion ℝ → ℂ is smooth. -/
+private theorem contDiff_ofReal {n : WithTop ℕ∞} :
+    ContDiff ℝ n (fun x : ℝ => (↑x : ℂ)) :=
+  Complex.ofRealCLM.contDiff
+
+/-- The ground state Gaussian is smooth (C^∞). -/
+private theorem hermiteFunction_zero_smooth :
+    ContDiff ℝ (⊤ : ℕ∞) (hermiteFunction 0) := by
+  simp only [hermiteFunction]
+  exact contDiff_const.mul (Complex.contDiff_exp.comp
+    ((contDiff_ofReal.pow 2).div_const _).neg)
+
+/-- If ψ is C^{k+1}, then creationOp ψ is C^k. -/
+private theorem creationOp_contDiff {k : ℕ} {ψ : ℝ → ℂ}
+    (hψ : ContDiff ℝ ((k + 1 : ℕ) : ℕ∞) ψ) :
+    ContDiff ℝ k (creationOp ψ) := by
+  unfold creationOp positionOp momentumOp
+  apply ContDiff.const_smul
+  apply ContDiff.sub
+  · have hle : (k : WithTop ℕ∞) ≤ ((k + 1 : ℕ) : ℕ∞) := by
+      change ((k : ℕ∞) : WithTop ℕ∞) ≤ ↑((k + 1 : ℕ) : ℕ∞)
+      exact WithTop.coe_le_coe.mpr (ENat.coe_le_coe.mpr (Nat.le_succ k))
+    exact contDiff_ofReal.mul (hψ.of_le hle)
+  · exact contDiff_const.mul (contDiff_const.mul hψ.deriv')
+
+/-- All Hermite functions are smooth (C^∞).
+
+    Proof: induction on the recursion depth m.
+    Base: the Gaussian φ₀ is C^∞ (composition of exp with polynomial).
+    Step: hermiteFunction (m+1) = c * creationOp (hermiteFunction m).
+    Since creationOp involves one derivative, it maps C^{k+1} → C^k.
+    By IH, hermiteFunction m is C^∞, so creationOp of it is C^∞. -/
+theorem hermiteFunction_smooth (m : ℕ) : ContDiff ℝ (⊤ : ℕ∞) (hermiteFunction m) := by
+  rw [contDiff_infty]
+  induction m with
+  | zero =>
+    intro k
+    exact hermiteFunction_zero_smooth.of_le (WithTop.coe_le_coe.mpr le_top)
+  | succ j ih =>
+    intro k
+    simp only [hermiteFunction]
+    exact contDiff_const.mul (creationOp_contDiff (ih (k + 1)))
+
+/-- All Hermite functions are C^n for any n : ℕ. -/
+theorem hermiteFunction_contDiff (m : ℕ) {k : ℕ} :
+    ContDiff ℝ k (hermiteFunction m) :=
+  (contDiff_infty.mp (hermiteFunction_smooth m)) k
+
+/-! ### Operator linearity and commutation lemmas -/
+
+/-- The annihilation operator commutes with complex scalar multiplication:
+    a(c · ψ) = c · (a ψ). -/
+private theorem annihilationOp_const_mul (c : ℂ) (ψ : ℝ → ℂ) (x : ℝ) :
+    annihilationOp (fun y => c * ψ y) x = c * annihilationOp ψ x := by
+  unfold annihilationOp positionOp momentumOp
+  have hd : deriv (fun y => c * ψ y) x = c * deriv ψ x := deriv_const_mul_field c
+  rw [hd]; simp only [Complex.real_smul]; ring
+
+/-- Function-level version: a(c · ψ) = c · (a ψ). -/
+private theorem annihilationOp_const_mul_fun (c : ℂ) (ψ : ℝ → ℂ) :
+    annihilationOp (fun y => c * ψ y) = fun x => c * annihilationOp ψ x :=
+  funext fun x => annihilationOp_const_mul c ψ x
+
+/-- The creation operator commutes with complex scalar multiplication:
+    a†(c · ψ) = c · (a† ψ). -/
+private theorem creationOp_const_mul (c : ℂ) (ψ : ℝ → ℂ) (x : ℝ) :
+    creationOp (fun y => c * ψ y) x = c * creationOp ψ x := by
+  unfold creationOp positionOp momentumOp
+  have hd : deriv (fun y => c * ψ y) x = c * deriv ψ x := deriv_const_mul_field c
+  rw [hd]; simp only [Complex.real_smul]; ring
+
+/-- The number operator commutes with complex scalar multiplication:
+    N(c · ψ) = c · (N ψ). -/
+private theorem numberOp_const_mul (c : ℂ) (ψ : ℝ → ℂ) (x : ℝ) :
+    numberOp (fun y => c * ψ y) x = c * numberOp ψ x := by
+  unfold numberOp
+  rw [annihilationOp_const_mul_fun]
+  exact creationOp_const_mul c (annihilationOp ψ) x
+
+/-- The creation operator distributes over addition:
+    a†(f + g) = a†f + a†g (pointwise, requires differentiability). -/
+private theorem creationOp_add (f g : ℝ → ℂ) (x : ℝ)
+    (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) :
+    creationOp (fun y => f y + g y) x = creationOp f x + creationOp g x := by
+  unfold creationOp positionOp momentumOp
+  have hd : deriv (fun y => f y + g y) x = deriv f x + deriv g x :=
+    (hf.hasDerivAt.add hg.hasDerivAt).deriv
+  rw [hd]; simp only [Complex.real_smul]; ring
+
+/-- The rearranged CCR: a(a†ψ) = N ψ + ψ (for C² functions).
+    This follows directly from [a, a†] = 1, i.e., a·a† − a†·a = 1. -/
+private theorem aa_dag_eq (ψ : ℝ → ℂ) (hψ : ContDiff ℝ 2 ψ) (x : ℝ) :
+    annihilationOp (creationOp ψ) x = numberOp ψ x + ψ x := by
+  have h := ccr ψ hψ x
+  -- h : annihilationOp (creationOp ψ) x - creationOp (annihilationOp ψ) x = ψ x
+  -- numberOp ψ = creationOp (annihilationOp ψ)
+  unfold numberOp
+  -- Rearrange: a(a†ψ) - a†(aψ) = ψ → a(a†ψ) = a†(aψ) + ψ
+  rw [sub_eq_iff_eq_add] at h
+  rw [add_comm] at h
+  exact h
+
+/-- Function-level rearranged CCR: a ∘ a† = N + id (for C² functions). -/
+private theorem aa_dag_eq_fun (ψ : ℝ → ℂ) (hψ : ContDiff ℝ 2 ψ) :
+    annihilationOp (creationOp ψ) = fun x => numberOp ψ x + ψ x :=
+  funext fun x => aa_dag_eq ψ hψ x
+
 /-- Hermite functions are eigenstates of the number operator:
-    N φ_n = n φ_n. -/
+    N φ_n = n φ_n.
+
+    Proof by induction on n.
+    Base: N|0⟩ = 0 = 0·|0⟩ (numberOp_vacuum).
+    Step: |n+1⟩ = c·a†|n⟩. Then N|n+1⟩ = c·N(a†|n⟩).
+    Using [N, a†] = a† (derived from CCR): N(a†|n⟩) = a†(N|n⟩) + a†|n⟩.
+    By IH, N|n⟩ = n|n⟩, so N(a†|n⟩) = n·a†|n⟩ + a†|n⟩ = (n+1)·a†|n⟩.
+    Therefore N|n+1⟩ = c·(n+1)·a†|n⟩ = (n+1)|n+1⟩. -/
 theorem hermiteFunction_eigenstate (n : ℕ) (x : ℝ) :
     numberOp (hermiteFunction n) x = (n : ℂ) * hermiteFunction n x := by
-  sorry
-  -- SORRY STATUS: N|n> = n|n>
-  -- DIFFICULTY: Medium -- induction on n using CCR
-  -- STRATEGY: Base case: N|0> = a-dagger a|0> = 0 (proved as numberOp_vacuum).
-  --   Inductive step: use [N, a-dagger] = a-dagger (from CCR) to show
-  --   N|n+1> = (n+1)|n+1>. Blocked on proving the CCR lifts to the
-  --   recursive definition (needs C² for hermiteFunction n at each step).
-  -- REFERENCE: [Reed & Simon Vol. I, Ex. II.17](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  -- We prove the universally-quantified version by induction, then instantiate
+  suffices h : ∀ y, numberOp (hermiteFunction n) y = (n : ℂ) * hermiteFunction n y from h x
+  induction n with
+  | zero => intro y; rw [numberOp_vacuum]; simp
+  | succ k ih =>
+    intro y
+    -- hermiteFunction (k+1) y = c * creationOp (hermiteFunction k) y
+    simp only [hermiteFunction]
+    set c := (↑(1 / Real.sqrt (↑(k + 1) : ℝ)) : ℂ) with hc_def
+    -- N(c * a†φ_k)(y) = c * N(a†φ_k)(y)   [N commutes with scalars]
+    rw [numberOp_const_mul]
+    -- N(a†φ_k) = a†(a(a†φ_k))  [def of N]
+    -- a(a†φ_k) = N φ_k + φ_k   [rearranged CCR, needs φ_k ∈ C²]
+    unfold numberOp
+    rw [aa_dag_eq_fun (hermiteFunction k) (hermiteFunction_contDiff k)]
+    -- Use IH to rewrite Nφ_k = k * φ_k (as a function)
+    have ih_fun : numberOp (hermiteFunction k) = fun z => (k : ℂ) * hermiteFunction k z :=
+      funext ih
+    rw [ih_fun]
+    -- creationOp(k*φ_k + φ_k) = creationOp(k*φ_k) + creationOp(φ_k)  [linearity]
+    have hφ_diff : Differentiable ℝ (hermiteFunction k) :=
+      (hermiteFunction_contDiff k (k := 1)).differentiable (by decide)
+    have hkφ_diff : DifferentiableAt ℝ (fun z => (k : ℂ) * hermiteFunction k z) y :=
+      hφ_diff.differentiableAt.const_mul _
+    have hφ_diffAt : DifferentiableAt ℝ (hermiteFunction k) y :=
+      hφ_diff.differentiableAt
+    rw [creationOp_add _ _ y hkφ_diff hφ_diffAt]
+    -- creationOp(k * φ_k)(y) = k * creationOp(φ_k)(y)  [scalar commutation]
+    rw [creationOp_const_mul]
+    -- Goal: c * (k * creationOp(φ_k)(y) + creationOp(φ_k)(y)) = (k+1) * c * creationOp(φ_k)(y)
+    push_cast; ring
 
 /-- Hermite functions form an orthonormal system in L²(ℝ). -/
 theorem hermiteFunction_orthonormal (m n : ℕ) :
@@ -330,5 +468,8 @@ assert_no_sorry HO_ground_state_energy
 assert_no_sorry ccr
 assert_no_sorry coherentState
 assert_no_sorry hermiteFunction
+assert_no_sorry hermiteFunction_eigenstate
+assert_no_sorry hermiteFunction_smooth
+assert_no_sorry hermiteFunction_contDiff
 end PhysProof
 -- ============================================================
