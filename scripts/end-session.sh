@@ -178,9 +178,11 @@ echo "-> [9/11] Emitting session_end..."
 SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
 bash scripts/emit.sh session_end "$SID" "$MSG" 2>/dev/null || true
 
-# ── 10. Emit final context usage (near-full at session end) ──
+# ── 10. Emit final context usage ──
 echo "-> [10/11] Emitting final context usage..."
-bash scripts/emit-context.sh 1000000 1000000 2>/dev/null || true
+# Don't hardcode 100% — the session may end early. Skip emission to preserve
+# the last accurate context reading emitted during the session.
+echo "  (skipped — using last in-session emission)"
 
 # ── 11. Refresh usage limits from API ──
 echo "-> [11/11] Emitting usage limits..."
