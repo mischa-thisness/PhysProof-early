@@ -420,11 +420,30 @@ theorem first_variation_by_parts
     rwa [show (fun s => fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))) = p from
       funext (fun s => (hp_eq s).symm)] at h_comp
   have hp_cont : Continuous p := hp_diff.continuous
-  have hp'_cont : Continuous p' := sorry
-    -- SORRY STATUS: Continuity of the second derivative of the momentum
-    -- DIFFICULTY: Easy (follows from C² hypotheses on q and L)
-    -- STRATEGY: p is a composition of C¹ functions (since L and q are C²),
-    --   hence p is C¹, so p' = deriv p is continuous.
+  have hp'_cont : Continuous p' := by
+    -- p(s) = fderiv ℝ Φ (q s, v s) ((0,1)) = g(h(s)) where
+    -- g(x) = fderiv ℝ Φ x ((0,1)) is C¹ (Φ is C²) and h(s) = (q(s), v(s)) is C¹ (q is C²).
+    -- So p is C¹ and p' = deriv p is continuous.
+    -- Step 1: g is C¹
+    have hg_c1 : ContDiff ℝ 1 (fun x : ℝ × ℝ => fderiv ℝ Φ x ((0 : ℝ), (1 : ℝ))) :=
+      (contDiff_succ_iff_fderiv_apply.mp _hL).2.2 ((0 : ℝ), (1 : ℝ))
+    -- Step 2: h = (q, v) is C¹ (q is C², so q is C¹ and v = deriv q is C¹)
+    have hv_cont : Continuous v :=
+      ((contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1)).mp _hq).2.2.continuous
+    have hq_c1 : ContDiff ℝ 1 q :=
+      (contDiff_one_iff_deriv (𝕜 := ℝ)).mpr ⟨hq_diff, hv_cont⟩
+    have hv_c1 : ContDiff ℝ 1 v :=
+      ((contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1)).mp _hq).2.2
+    have hh_c1 : ContDiff ℝ 1 (fun s => ((q s, v s) : ℝ × ℝ)) :=
+      hq_c1.prodMk hv_c1
+    -- Step 3: p = g ∘ h is C¹
+    have hp_c1_comp : ContDiff ℝ 1 (fun s => fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))) :=
+      hg_c1.comp hh_c1
+    have hp_c1 : ContDiff ℝ 1 p := by
+      rwa [show (fun s => fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))) = p from
+        funext (fun s => (hp_eq s).symm)] at hp_c1_comp
+    -- Step 4: deriv p is continuous
+    exact hp_c1.continuous_deriv le_rfl
   -- IBP: ∫ (p' · η + p · η') = p(b)·η(b) - p(a)·η(a)
   have hibp : ∫ t in a..b, (p' t * η t + p t * deriv η t) =
       p b * η b - p a * η a := by
@@ -442,9 +461,38 @@ theorem first_variation_by_parts
   -- i.e., ∫ p·η' + ∫ p'·η = 0 which is hibp_zero
   -- Rearrange using integral linearity
   have hf_int : IntervalIntegrable (fun t => deriv (fun x => L.toFun x (v t)) (q t) * η t)
-      MeasureTheory.volume a b := sorry
-    -- SORRY STATUS: Integrability of ∂₁L · η
-    -- DIFFICULTY: Easy (continuous functions on compact interval are integrable)
+      MeasureTheory.volume a b := by
+    -- Show the function is continuous, hence integrable on [a,b].
+    -- deriv (fun x => L.toFun x (v t)) (q t) = fderiv ℝ Φ (q t, v t) ((1,0))
+    -- by hasFDerivAt_prodMk_left and chain rule.
+    -- Step 1: Show the fderiv version is continuous
+    have hg1_c1 : ContDiff ℝ 1 (fun x : ℝ × ℝ => fderiv ℝ Φ x ((1 : ℝ), (0 : ℝ))) :=
+      (contDiff_succ_iff_fderiv_apply.mp _hL).2.2 ((1 : ℝ), (0 : ℝ))
+    have hv_cont : Continuous v :=
+      ((contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1)).mp _hq).2.2.continuous
+    have hq_c1 : ContDiff ℝ 1 q :=
+      (contDiff_one_iff_deriv (𝕜 := ℝ)).mpr ⟨hq_diff, hv_cont⟩
+    have hv_c1 : ContDiff ℝ 1 v :=
+      ((contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1)).mp _hq).2.2
+    have hh_c1 : ContDiff ℝ 1 (fun s => ((q s, v s) : ℝ × ℝ)) :=
+      hq_c1.prodMk hv_c1
+    have hfderiv_cont : Continuous (fun t => fderiv ℝ Φ (q t, v t) ((1 : ℝ), (0 : ℝ))) :=
+      (hg1_c1.comp hh_c1).continuous
+    -- Step 2: Show deriv (fun x => L.toFun x (v t)) (q t) = fderiv ℝ Φ (q t, v t) ((1,0))
+    have hf_eq : ∀ t, deriv (fun x => L.toFun x (v t)) (q t) =
+        fderiv ℝ Φ (q t, v t) ((1 : ℝ), (0 : ℝ)) := by
+      intro t
+      rw [← fderiv_apply_one_eq_deriv (𝕜 := ℝ)]
+      have hleft : HasFDerivAt (fun x' => Φ (x', v t))
+          ((fderiv ℝ Φ (q t, v t)).comp (ContinuousLinearMap.inl ℝ ℝ ℝ)) (q t) :=
+        HasFDerivAt.comp (q t) hΦ_diff.differentiableAt.hasFDerivAt
+          (hasFDerivAt_prodMk_left (𝕜 := ℝ) (q t) (v t))
+      rw [show (fun x' => Φ (x', v t)) = (fun x => L.toFun x (v t)) from rfl] at hleft
+      rw [hleft.fderiv]; simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply]
+    -- Step 3: Use Continuous.congr to transfer continuity
+    have hf_cont : Continuous (fun t => deriv (fun x => L.toFun x (v t)) (q t)) :=
+      hfderiv_cont.congr (fun t => (hf_eq t).symm)
+    exact (hf_cont.mul hη_cont).intervalIntegrable a b
   have hp_η'_int : IntervalIntegrable (fun t => p t * deriv η t)
       MeasureTheory.volume a b :=
     (hp_cont.mul hη'_cont).intervalIntegrable a b
