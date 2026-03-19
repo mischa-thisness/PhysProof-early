@@ -255,23 +255,95 @@ noncomputable def OSTheory.toReflectionPositive (os : OSTheory) :
       --   = os.schwingerFn 2 (fun p => (g∘θ)(x(p)) * f(y(p)))
       -- where θ = euclideanTimeReflection.
       --
-      -- Strategy: OS3 (swap perm) + OS1 (time-reflection matrix).
-      -- The mathematical argument (see docstring) requires two function
-      -- equalities through WithLp.equiv + Fin arithmetic layers.
-      sorry
-      -- SORRY STATUS: Symmetry of S₂(f∘θ, g) = S₂(g∘θ, f)
-      -- DIFFICULTY: Medium-hard (coordinate bookkeeping with WithLp.equiv)
-      -- STRATEGY: Two-step via OS3 (swap perm) + OS1 (time-reflection covariance):
-      --   (1) OS3 with swap: S₂((f∘θ)⊗g) = S₂(g⊗(f∘θ))
-      --       Proof: permuteTestFn 2 swap maps (f∘θ)(x)*g(y) to g(x)*(f∘θ)(y)
-      --       via mul_comm after block swap.
-      --   (2) OS1 with R=diag(-1,1,1,1): S₂(g⊗(f∘θ)) = S₂((g∘θ)⊗f)
-      --       Proof: euclideanTransformTestFn 2 R_θ 0 applies θ to each block,
-      --       turning g(x)*f(θ(y)) into g(θ(x))*f(θ(θ(y))) = (g∘θ)(x)*f(y)
-      --       since θ² = id.
-      --   Each step needs function equality through WithLp.equiv + Fin div/mod.
-      -- DEPENDENCIES: None beyond current OS axioms
-      -- REFERENCE: Osterwalder & Schrader (1973), Axioms E1 + E3
+      -- Strategy: Two-step via OS3 (swap perm) + OS1 (time-reflection covariance).
+      -- Step A: S₂((f∘θ)⊗g) = S₂(g⊗(f∘θ))  via OS3 with swap permutation.
+      -- Step B: S₂(g⊗(f∘θ)) = S₂((g∘θ)⊗f)  via OS1 with R=diag(-1,1,1,1).
+      -- Reference: Osterwalder & Schrader (1973), Axioms E1 + E3.
+      -- Step A: Use OS3 (permutation symmetry) with swap (0 1) ∈ S₂
+      -- permuteTestFn 2 swap (g⊗(f∘θ)) = (f∘θ)⊗g by block swap + mul_comm,
+      -- so S((f∘θ)⊗g) = S(permuteTestFn 2 swap (g⊗(f∘θ))) = S(g⊗(f∘θ)) by OS3.
+      have step_A : os.schwingerFn 2 (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          (f ∘ ReflPos.euclideanTimeReflection) x * g y) =
+        os.schwingerFn 2 (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          g x * (f ∘ ReflPos.euclideanTimeReflection) y) := by
+        rw [show (fun p =>
+            let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+            let x := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+            let y := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+            (f ∘ ReflPos.euclideanTimeReflection) x * g y) =
+          permuteTestFn 2 (Equiv.swap (0 : Fin 2) (1 : Fin 2)) (fun p =>
+            let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+            let x := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+            let y := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+            g x * (f ∘ ReflPos.euclideanTimeReflection) y) from by
+          -- Function equality: permuteTestFn 2 swap (G⊗F) = F⊗G via block swap + mul_comm
+          ext p; simp only [permuteTestFn, Equiv.apply_symm_apply]; rw [mul_comm]
+          congr 1
+          · congr 1; ext ⟨k, hk⟩
+            norm_num [Equiv.swap_apply_right, Equiv.swap_apply_left,
+              Nat.div_eq_of_lt, Nat.mod_eq_of_lt]
+          · congr 1; ext ⟨k, hk⟩
+            norm_num [Equiv.swap_apply_right, Equiv.swap_apply_left,
+              Nat.div_eq_of_lt, Nat.mod_eq_of_lt]]
+        exact os.permutation_symmetry 2 _ _
+      -- Step B: Use OS1 (euclidean covariance) with R = diag(-1,1,1,1) (time reflection)
+      -- euclideanTransformTestFn 2 R 0 ((g∘θ)⊗f) = g⊗(f∘θ) because applying θ
+      -- to each block gives: (g∘θ)(θ(x))*f(θ(y)) = g(x)*(f∘θ)(y) since θ²=id.
+      -- So S(g⊗(f∘θ)) = S(euclidTransform ((g∘θ)⊗f)) = S((g∘θ)⊗f) by OS1.
+      have step_B : os.schwingerFn 2 (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          g x * (f ∘ ReflPos.euclideanTimeReflection) y) =
+        os.schwingerFn 2 (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          (g ∘ ReflPos.euclideanTimeReflection) x * f y) := by
+        have hR : (Matrix.diagonal (fun i : Fin 4 => if i = 0 then (-1 : ℝ) else 1)) *
+            (Matrix.diagonal (fun i : Fin 4 => if i = 0 then (-1 : ℝ) else 1)).transpose = 1 := by
+          ext i j; simp only [Matrix.mul_apply, Matrix.transpose_apply,
+            Matrix.diagonal_apply, Matrix.one_apply]; split_ifs <;> simp_all
+        rw [show (fun p =>
+            let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+            let x := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+            let y := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+            g x * (f ∘ ReflPos.euclideanTimeReflection) y) =
+          euclideanTransformTestFn 2
+            (Matrix.diagonal (fun i : Fin 4 => if i = 0 then (-1 : ℝ) else 1)) 0
+            (fun p =>
+              let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+              let x := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+              let y := (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+              (g ∘ ReflPos.euclideanTimeReflection) x * f y) from by
+          -- Function equality: euclidTransform R 0 ((g∘θ)⊗f) = g⊗(f∘θ)
+          -- because R applies θ to each block, and θ²=id on the g∘θ factor.
+          ext p
+          simp only [euclideanTransformTestFn, Equiv.apply_symm_apply,
+            Matrix.diagonal_apply, ite_mul, zero_mul, Finset.sum_ite_eq',
+            Finset.mem_univ, if_true, Function.comp, ReflPos.euclideanTimeReflection,
+            EuclideanSpace.equiv, PiLp.continuousLinearEquiv_symm_apply,
+            PiLp.continuousLinearEquiv_apply, one_mul, neg_mul]
+          congr 1
+          · -- g argument: θ(θ(block1)) = block1  (double time reflection = identity)
+            congr 1; ext ⟨k, hk⟩; dsimp
+            simp only [sub_zero, Nat.div_eq_of_lt hk, Nat.mod_eq_of_lt hk,
+              Nat.zero_mul, Nat.zero_add]
+            split_ifs <;> simp_all
+          · -- f argument: block2(inverted) = θ(block2(p))
+            congr 1; ext ⟨k, hk⟩; dsimp
+            simp only [sub_zero, show (4 + k) % 4 = k from by omega]
+            norm_num [show (4 + k) / 4 * 4 + k = 4 + k from by omega]
+            have : k / 4 = 0 := by omega
+            simp [this]]
+        exact os.euclidean_covariance 2 _ hR 0 _
+      exact step_A.trans step_B
     positivity := by
       intro f hf
       -- Replace euclideanTimeReflection with timeReflection (extensionally equal)
