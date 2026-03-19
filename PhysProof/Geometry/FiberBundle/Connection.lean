@@ -356,6 +356,16 @@ end ConnectionForm
 
 /-!
 ### Parallel transport
+
+Parallel transport is the fundamental operation associated to a connection. Given
+a curve γ : [0,1] → M and a point p₀ in the fiber over γ(0), there exists a unique
+horizontal lift γ̃ : [0,1] → P with γ̃(0) = p₀ and ω(dγ̃/dt) = 0. The parallel
+transport of p₀ along γ is defined as γ̃(1).
+
+The existence and uniqueness of the horizontal lift follows from the standard ODE
+existence theorem (Picard-Lindelöf) applied to the horizontal lift equation on P.
+We factor this into `horizontalLift_exists` (sorry'd, requires ODE theory) and
+build `parallelTransport` and `holonomy` on top of it as genuine definitions.
 -/
 
 /-- A horizontal path in P is a smooth path that lifts a path in M horizontally. -/
@@ -376,7 +386,49 @@ structure HorizontalPath
   is_horizontal : ∀ (t : Set.Icc (0 : ℝ) 1) (v : TangentData P),
     v.basePoint = lift t → v ∈ ω.horizontalSpace (lift t)
 
-/-- Parallel transport along a path. -/
+/-- Existence of horizontal lifts: given a connection ω, a path γ in M, and a starting
+    point p₀ in the fiber over γ(0), there exists a horizontal lift starting at p₀.
+
+    This is the fundamental existence theorem for parallel transport. The proof requires
+    solving an ODE on the total space P: find γ̃ : [0,1] → P such that
+      γ̃(0) = p₀,  π ∘ γ̃ = γ,  ω(dγ̃/dt) = 0.
+    Existence and uniqueness follow from Picard-Lindelöf applied to the horizontal
+    lift equation, using compactness of [0,1] to extend to the full interval. -/
+theorem horizontalLift_exists
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    (ω : ConnectionForm G P M PB)
+    (γ : Set.Icc (0 : ℝ) 1 → M) (p₀ : P)
+    (hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩) :
+    ∃ (hp : HorizontalPath ω γ), hp.lift ⟨0, by norm_num⟩ = p₀ := by
+  sorry
+  -- SORRY STATUS: Requires ODE existence and uniqueness on the total space
+  -- DIFFICULTY: Hard (estimated 200-400 lines)
+  -- STRATEGY: Solve the horizontal lift ODE: find γ̃ with
+  --   γ̃(0) = p₀ and dγ̃/dt horizontal. Apply Picard-Lindelöf to the
+  --   system dγ̃/dt = horizontalLift(ω, γ̃, dγ/dt) on the total space P.
+  --   Use compactness of [0,1] to extend local solution to global.
+  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1
+  -- DEPENDENCIES: Mathlib ODE theory (Mathlib.Analysis.ODE.PicardLindelof)
+
+/-- Parallel transport along a path γ : [0,1] → M.
+
+    Given a connection ω on a principal G-bundle P → M, a path γ in M, and a
+    starting point p₀ in the fiber over γ(0), the parallel transport of p₀ along γ
+    is the endpoint γ̃(1) of the unique horizontal lift γ̃ of γ with γ̃(0) = p₀.
+
+    ## Physics interpretation
+    Parallel transport moves a gauge frame along a curve in spacetime while keeping
+    it "as constant as possible" relative to the connection. The failure of parallel
+    transport to return to its starting value around a closed loop is the holonomy,
+    which measures the curvature (field strength) enclosed by the loop.
+
+    ## Mathematical content
+    The definition uses `horizontalLift_exists` (which requires ODE theory and is
+    currently sorry'd) to obtain the horizontal lift, then evaluates it at t = 1.
+    The sorry in `horizontalLift_exists` is the single point where ODE theory is needed;
+    the definition of `parallelTransport` itself is sorry-free given that input. -/
 def parallelTransport
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -384,14 +436,52 @@ def parallelTransport
     (ω : ConnectionForm G P M PB)
     (γ : Set.Icc (0 : ℝ) 1 → M) (p₀ : P)
     (hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩) : P :=
-  sorry
-  -- SORRY STATUS: Requires ODE existence and uniqueness on the total space
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Solve the horizontal lift ODE: find gamma_tilde with
-  --   gamma_tilde(0) = p0 and d(gamma_tilde)/dt horizontal
-  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1 (https://doi.org/10.1002/9781118165584)
+  (horizontalLift_exists ω γ p₀ hp₀).choose.lift ⟨1, by norm_num⟩
 
-/-- The holonomy element of a loop γ based at x. -/
+/-- The parallel-transported point lies in the fiber over γ(1). -/
+theorem parallelTransport_fiber
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    (ω : ConnectionForm G P M PB)
+    (γ : Set.Icc (0 : ℝ) 1 → M) (p₀ : P)
+    (hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩) :
+    PB.proj (parallelTransport ω γ p₀ hp₀) = γ ⟨1, by norm_num⟩ := by
+  exact (horizontalLift_exists ω γ p₀ hp₀).choose.covers ⟨1, by norm_num⟩
+
+/-- For a closed loop, the parallel-transported point lies in the same fiber as the
+    starting point. This is because parallelTransport lands in the fiber over γ(1),
+    and for a loop γ(0) = γ(1). -/
+theorem parallelTransport_same_fiber
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    (ω : ConnectionForm G P M PB)
+    (γ : Set.Icc (0 : ℝ) 1 → M)
+    (hloop : γ ⟨0, by norm_num⟩ = γ ⟨1, by norm_num⟩)
+    (p : P) (hp : PB.proj p = γ ⟨0, by norm_num⟩) :
+    PB.proj p = PB.proj (parallelTransport ω γ p hp) := by
+  rw [hp, hloop, ← parallelTransport_fiber ω γ p hp]
+
+/-- The holonomy element of a loop γ based at x.
+
+    Given a connection ω, a closed loop γ : [0,1] → M with γ(0) = γ(1), and a
+    point p in the fiber over γ(0), the holonomy is the unique group element g ∈ G
+    such that g • p = parallelTransport(ω, γ, p). Since parallel transport along
+    a loop returns to the same fiber, g exists and is unique by the torsor property.
+
+    ## Physics interpretation
+    The holonomy around a loop measures the total gauge rotation accumulated by
+    parallel-transporting a gauge frame around the loop. For electromagnetism (G = U(1)),
+    this is the Aharonov-Bohm phase exp(i ∮ A · dl). For non-abelian gauge theories,
+    the trace of the holonomy in a representation gives the Wilson loop observable
+    W(γ) = Tr(Hol(γ)), which is the fundamental gauge-invariant observable in QCD.
+
+    ## Mathematical content
+    The definition uses `parallelTransport` and `fiber_is_torsor`:
+    1. p' = parallelTransport(ω, γ, p) lies in the fiber over γ(1) = γ(0)
+    2. Since p and p' are in the same fiber, ∃! g, g • p = p'
+    3. We return that unique g -/
 noncomputable def holonomy
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -400,12 +490,21 @@ noncomputable def holonomy
     (γ : Set.Icc (0 : ℝ) 1 → M)
     (hloop : γ ⟨0, by norm_num⟩ = γ ⟨1, by norm_num⟩)
     (p : P) (hp : PB.proj p = γ ⟨0, by norm_num⟩) : G :=
-  sorry
-  -- SORRY STATUS: Requires parallel transport along the loop
-  -- DIFFICULTY: Hard (depends on parallelTransport)
-  -- STRATEGY: Parallel transport p around gamma to get p';
-  --   then p' = g . p for unique g (fiber_is_torsor)
-  -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.4 (https://doi.org/10.1201/9781315275826)
+  (PB.fiber_is_torsor p (parallelTransport ω γ p hp)
+    (parallelTransport_same_fiber ω γ hloop p hp)).choose
+
+/-- The holonomy element satisfies g • p = parallelTransport(ω, γ, p). -/
+theorem holonomy_spec
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    (ω : ConnectionForm G P M PB)
+    (γ : Set.Icc (0 : ℝ) 1 → M)
+    (hloop : γ ⟨0, by norm_num⟩ = γ ⟨1, by norm_num⟩)
+    (p : P) (hp : PB.proj p = γ ⟨0, by norm_num⟩) :
+    (holonomy ω γ hloop p hp) • p = parallelTransport ω γ p hp := by
+  exact (PB.fiber_is_torsor p (parallelTransport ω γ p hp)
+    (parallelTransport_same_fiber ω γ hloop p hp)).choose_spec.1
 
 /-- The holonomy group of a connection at a point p ∈ P.
     This is the set of all group elements obtained by parallel-transporting
@@ -420,6 +519,21 @@ def holonomyGroup
     (hloop : γ ⟨0, by norm_num⟩ = γ ⟨1, by norm_num⟩)
     (hp : PB.proj p = γ ⟨0, by norm_num⟩),
     holonomy ω γ hloop p hp = g }
+
+/-- The identity element is always in the holonomy group (from the constant loop). -/
+theorem holonomyGroup_one_mem
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    (ω : ConnectionForm G P M PB) (p : P) :
+    (1 : G) ∈ holonomyGroup ω p := by
+  sorry
+  -- SORRY STATUS: Requires showing constant loop has trivial holonomy
+  -- DIFFICULTY: Medium
+  -- STRATEGY: The constant loop γ(t) = π(p) has horizontal lift γ̃(t) = p (constant),
+  --   so parallelTransport returns p, and the unique g with g • p = p is g = 1.
+  --   Needs uniqueness of horizontal lifts (from horizontalLift_exists).
+  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2
 
 end PhysProof
 
