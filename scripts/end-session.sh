@@ -22,6 +22,19 @@ cd "$(git rev-parse --show-toplevel)"
 
 MSG=${1:-"session update"}
 
+# Ensure session_end event is always emitted, even if a step fails
+cleanup_on_exit() {
+    local exit_code=$?
+    if [ $exit_code -ne 0 ]; then
+        echo ""
+        echo "!! Pipeline failed (exit $exit_code) — emitting session_end anyway"
+        local SID
+        SID=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo "?")
+        bash scripts/emit.sh session_end "$SID" "session ended with error (exit $exit_code): $MSG" 2>/dev/null || true
+    fi
+}
+trap cleanup_on_exit EXIT
+
 echo "+==========================================+"
 echo "|   Session End — Full Pipeline            |"
 echo "+==========================================+"
@@ -133,7 +146,7 @@ fi
 
 # ── 6. Git commit + push ──
 echo "-> [6/11] Committing..."
-git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db JOURNAL/ scripts/ dashboard/ dashboard-v2/ \
+git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db JOURNAL/ JOURNAL/session-*.md scripts/ dashboard/ dashboard-v2/ \
     Makefile lakefile.toml lean-toolchain PhysProof.lean README.md \
     .claude/sessions/ docs/ .devlog/ 2>/dev/null || true
 COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && echo "  Committed" || {

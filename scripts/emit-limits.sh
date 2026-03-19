@@ -16,7 +16,7 @@ D7_USED="${4:-0}"
 D7_TOTAL="${5:-0}"
 D7_RESET="${6:-0}"
 
-if [ "$H5_TOTAL" -eq 0 ] 2>/dev/null || [ "$D7_TOTAL" -eq 0 ] 2>/dev/null; then
+if [ "$H5_TOTAL" -eq 0 ] 2>/dev/null && [ "$D7_TOTAL" -eq 0 ] 2>/dev/null; then
     echo "Usage: $0 <5h_used> <5h_total> <5h_reset_secs> <7d_used> <7d_total> <7d_reset_secs>" >&2
     exit 1
 fi

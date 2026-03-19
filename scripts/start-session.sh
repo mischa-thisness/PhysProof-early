@@ -95,9 +95,11 @@ for name, filepath in milestones:
         with tempfile.NamedTemporaryFile(mode='w', suffix='.lean', dir='.', delete=False) as tf:
             tf.write(script)
             tf_path = tf.name
-        out = subprocess.run(['lake', 'env', 'lean', tf_path],
-                           capture_output=True, text=True, timeout=60)
-        os.unlink(tf_path)
+        try:
+            out = subprocess.run(['lake', 'env', 'lean', tf_path],
+                               capture_output=True, text=True, timeout=60)
+        finally:
+            os.unlink(tf_path)
         combined = out.stdout + out.stderr
         # Extract the axiom list
         axiom_lines = [l.strip() for l in combined.split('\n')

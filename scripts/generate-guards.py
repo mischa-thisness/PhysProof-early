@@ -317,12 +317,22 @@ def insert_guards(filepath, entries, dry_run=False):
     guard_block = "\n".join(guard_lines)
 
     if GUARD_SUBHEADER in content:
-        # Append to existing guard section
+        # Append to existing guard section, inside namespace block
         sub_idx = content.index(GUARD_SUBHEADER)
         footer_search_start = sub_idx + len(GUARD_SUBHEADER)
         if GUARD_FOOTER in content[footer_search_start:]:
             footer_idx = content.index(GUARD_FOOTER, footer_search_start)
-            content = content[:footer_idx] + guard_block + "\n" + content[footer_idx:]
+            # Find `end {namespace}` line before the footer — insert before it
+            section = content[sub_idx:footer_idx]
+            end_ns_pattern = re.compile(r'^end \S+', re.MULTILINE)
+            end_ns_match = end_ns_pattern.search(section)
+            if end_ns_match:
+                # Insert before the `end Namespace` line
+                insert_idx = sub_idx + end_ns_match.start()
+                content = content[:insert_idx] + guard_block + "\n" + content[insert_idx:]
+            else:
+                # No namespace wrapper — insert before footer
+                content = content[:footer_idx] + guard_block + "\n" + content[footer_idx:]
         else:
             nl = content.index("\n", sub_idx)
             content = content[:nl + 1] + guard_block + "\n" + content[nl + 1:]
