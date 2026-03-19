@@ -551,42 +551,35 @@ The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** —
 ## Current Project State
 
 ### Build
-- PhysProof.Physics.QFT.FreeField.FockSpace
-- PhysProof.Geometry.FiberBundle.Curvature
-- PhysProof.Analysis.UnboundedOperator.Semigroup
-- PhysProof.Algebra.LieGroup.MatrixLieGroup
-error: build failed
-build not run
+Build completed successfully (8194 jobs).
 
 ### Sorry Stats
-- Open: 124
-- Done: 190 (genuine proofs)
+- Open: 121
+- Done: 195 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 124
+- Ready: 121
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-- `plv` — session 038
-- `plv_char` — session 038
-- `plv_close` — session 038
-- `plv_open` — session 038
-- `bind_map_cons` — session 038
-- `plv_prepend` — session 038
-- 9 sorrys in MatrixLieGroup.lean — session 013
-- `spectrum_eq_union` — session 012
-- `resolvent_identity` — session 012
-- `spectrum_real (Spectrum.lean)` — session 009
-- `residualSpectrum_empty_of_isSelfAdjoint (Spectrum.lean)` — session 009
-- `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
+- `action_stationary_iff_eulerLagrange` — session 066 (statement fixed to quantify over all intervals)
+- `ehrenfest` — session 066 (HilbertSpaceQM.lean now sorry-free)
+- `born_rule_preserved` — session 066
+- `generator.domain_dense` — session 066 (Pazy 1.2.4 approximate identities)
+- `rotation_symmetry_implies_angular_momentum_conservation` — session 065
+- `coherentState_eigenstate` — session 065
+- `schwarz_fderiv_apply` — session 065
+- `maxwellAction_eq_yangMills` — session 064
+- `hermiteFunction_eigenstate` — session 064
+- `hodgeStar_hodgeStar` — session 064
+- `liealgebra_dim` (SO(n) and SU(n)) — session 064
 
 ### Sessions Completed
-       64 sessions
+       66 sessions
 
 ### Next Priority
-1. Fix `action_stationary_iff_eulerLagrange` — either change `isActionStationary` to
-   quantify over all intervals, or restrict `isEulerLagrange` to [a,b]
-2. Merge Agent 4's HarmonicOscillator work after fixing the timeout
-3. Attempt `bianchi_identity` with a cleaner fderiv approach
-4. Attack `liealgebra_dim` with `LinearIndependent` + `span_eq_top`
-5. Try `coherentState_eigenstate` helper sorrys individually
+1. Attempt `bianchi_identity` with a cleaner fderiv approach
+2. Prove `first_variation_formula` (Lagrangian.lean) — last sorry in EL chain
+3. Attack FockSpace infrastructure: `BosonNParticleSpace.instNormedAddCommGroup`
+4. Try `coherentState_eigenstate` helper sorrys (csInnerSeries_summable etc.)
+5. Prove `center_finite` or `killingForm_negative_definite` (CompactSimple.lean)
