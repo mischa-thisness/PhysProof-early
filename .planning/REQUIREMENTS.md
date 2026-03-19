@@ -38,9 +38,9 @@
 ### Architecture
 
 - [ ] **ARCH-01**: Inline hardcoded colors (246+) extracted to CSS custom properties
-- [ ] **ARCH-02**: Monolithic file split into logical modules (API, views, data, CSS)
-- [ ] **ARCH-03**: Build pipeline produces single deployable Worker from modules (esbuild)
-- [ ] **ARCH-04**: `make deploy` continues to work with new file structure
+- [x] **ARCH-02**: Monolithic file split into logical modules (API, views, data, CSS)
+- [x] **ARCH-03**: Build pipeline produces single deployable Worker from modules (esbuild)
+- [x] **ARCH-04**: `make deploy` continues to work with new file structure
 
 ### SEO
 
@@ -77,9 +77,9 @@
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | ARCH-01 | Phase 05 | Pending |
-| ARCH-02 | Phase 05 | Pending |
-| ARCH-03 | Phase 05 | Pending |
-| ARCH-04 | Phase 05 | Pending |
+| ARCH-02 | Phase 05 | Complete |
+| ARCH-03 | Phase 05 | Complete |
+| ARCH-04 | Phase 05 | Complete |
 | PERF-02 | Phase 05 | Pending |
 | THEME-01 | Phase 06 | Pending |
 | THEME-02 | Phase 06 | Pending |
