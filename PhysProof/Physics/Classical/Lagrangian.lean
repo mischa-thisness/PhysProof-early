@@ -330,6 +330,35 @@ theorem fundamental_lemma_calculus_of_variations
         ⟨t₁, Set.Ioo_subset_Icc_self ht₁_ioo, hprod_pos⟩
     linarith
 
+/-- Decompose the Fréchet derivative of the uncurried Lagrangian into partial derivatives.
+    For `Φ = Function.uncurry L.toFun`, we have
+    `fderiv ℝ Φ (q, v) (η, v') = ∂₁L(q,v)·η + ∂₂L(q,v)·v'`. -/
+private lemma fderiv_uncurry_lagrangian_eq (L : AutonomousLagrangian ℝ) (qt vt ηt v't : ℝ)
+    (hL : Differentiable ℝ (Function.uncurry L.toFun)) :
+    fderiv ℝ (Function.uncurry L.toFun) (qt, vt) (ηt, v't) =
+      deriv (fun x => L.toFun x vt) qt * ηt + deriv (L.toFun qt) vt * v't := by
+  set Φ := Function.uncurry L.toFun
+  rw [show (ηt, v't) = (ηt, (0 : ℝ)) + ((0 : ℝ), v't) from by simp]
+  rw [map_add]; congr 1
+  · have h1 : HasFDerivAt (fun x => L.toFun x vt)
+        ((fderiv ℝ Φ (qt, vt)).comp (ContinuousLinearMap.inl ℝ ℝ ℝ)) qt := by
+      have := HasFDerivAt.comp qt hL.differentiableAt.hasFDerivAt
+        (hasFDerivAt_prodMk_left (𝕜 := ℝ) qt vt)
+      simpa only [Function.comp_def] using this
+    rw [show ((ηt, (0 : ℝ)) : ℝ × ℝ) = ContinuousLinearMap.inl ℝ ℝ ℝ ηt from by
+      simp [ContinuousLinearMap.inl_apply]]
+    rw [← ContinuousLinearMap.comp_apply, h1.fderiv.symm]; exact fderiv_eq_deriv_mul
+  · have h2 : HasFDerivAt (L.toFun qt)
+        ((fderiv ℝ Φ (qt, vt)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ)) vt := by
+      have := HasFDerivAt.comp vt hL.differentiableAt.hasFDerivAt
+        (hasFDerivAt_prodMk_right (𝕜 := ℝ) qt vt)
+      simpa only [Function.comp_def] using this
+    rw [show (((0 : ℝ), v't) : ℝ × ℝ) = ContinuousLinearMap.inr ℝ ℝ ℝ v't from by
+      simp [ContinuousLinearMap.inr_apply]]
+    rw [← ContinuousLinearMap.comp_apply, h2.fderiv.symm]; exact fderiv_eq_deriv_mul
+
+set_option maxHeartbeats 800000 in
+-- Leibniz integral rule + chain rule + partial derivative decomposition
 /-- The first variation formula for the action.
 
     For a C² Lagrangian L and C² path q, the derivative of the action
@@ -350,15 +379,110 @@ theorem first_variation_formula
       (∫ t in a..b,
         deriv (fun x => L.toFun x (deriv q t)) (q t) * η t +
         deriv (L.toFun (q t)) (deriv q t) * deriv η t) 0 := by
-  sorry
-  -- SORRY STATUS: First variation formula — known result
-  -- DIFFICULTY: Medium-Hard (requires Leibniz integral rule + chain rule)
-  -- STRATEGY: Apply `hasDerivAt_integral_of_dominated_loc_of_deriv_le`
-  --   from Mathlib. The derivative of the integrand with respect to ε is
-  --   computed via the chain rule for L composed with (q + εη, q̇ + εη̇).
-  --   Measurability and boundedness conditions come from compactness of [a,b]
-  --   and smoothness of L, q, η.
+  -- PROOF: Differentiate under the integral sign (Leibniz rule) + chain rule.
+  -- We use `intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le`
+  -- from Mathlib. The pointwise derivative is computed via the chain rule for
+  -- L composed with the affine map ε ↦ (q(t)+εη(t), q̇(t)+εη̇(t)).
+  -- The domination bound comes from compactness of [a,b] × [-1,1] and
+  -- continuity of the derivative.
   -- REFERENCE: [Gelfand & Fomin, Calculus of Variations, §1.3]
+  -- Setup
+  set Φ := Function.uncurry L.toFun
+  set F : ℝ → ℝ → ℝ := fun ε t => L.toFun (q t + ε * η t) (deriv q t + ε * deriv η t)
+  set F' : ℝ → ℝ → ℝ := fun ε t =>
+    deriv (fun x => L.toFun x (deriv q t + ε * deriv η t)) (q t + ε * η t) * η t +
+    deriv (L.toFun (q t + ε * η t)) (deriv q t + ε * deriv η t) * deriv η t
+  have hF0 : F' 0 = fun t =>
+      deriv (fun x => L.toFun x (deriv q t)) (q t) * η t +
+      deriv (L.toFun (q t)) (deriv q t) * deriv η t := by ext t; simp [F']
+  -- Regularity
+  have hΦ_diff : Differentiable ℝ Φ := _hL.differentiable (NeZero.ne 2)
+  have hq_diff : Differentiable ℝ q := _hq.differentiable (NeZero.ne 2)
+  have hη_diff : Differentiable ℝ η := _hη.differentiable (NeZero.ne 2)
+  have hv_cont : Continuous (deriv q) :=
+    ((contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1)).mp _hq).2.2.continuous
+  have hv'_cont : Continuous (deriv η) :=
+    ((contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1)).mp _hη).2.2.continuous
+  have hq_cont := hq_diff.continuous
+  have hη_cont := hη_diff.continuous
+  -- Condition 7: Pointwise HasDerivAt via chain rule + partial derivative decomposition
+  have h_deriv : ∀ t ε, HasDerivAt (fun ε' => F ε' t) (F' ε t) ε := by
+    intro t ε
+    change HasDerivAt (fun ε' => L.toFun (q t + ε' * η t) (deriv q t + ε' * deriv η t))
+      (deriv (fun x => L.toFun x (deriv q t + ε * deriv η t)) (q t + ε * η t) * η t +
+       deriv (L.toFun (q t + ε * η t)) (deriv q t + ε * deriv η t) * deriv η t) ε
+    have hg : HasDerivAt (fun ε' => q t + ε' * η t) (η t) ε := by
+      simpa using ((hasDerivAt_id (𝕜 := ℝ) ε).mul_const (η t)).const_add (q t)
+    have hh : HasDerivAt (fun ε' => deriv q t + ε' * deriv η t) (deriv η t) ε := by
+      simpa using ((hasDerivAt_id (𝕜 := ℝ) ε).mul_const (deriv η t)).const_add (deriv q t)
+    -- Chain rule gives derivative in terms of fderiv Φ
+    have hcomp : HasDerivAt (fun ε' => Φ (q t + ε' * η t, deriv q t + ε' * deriv η t))
+        (fderiv ℝ Φ (q t + ε * η t, deriv q t + ε * deriv η t) (η t, deriv η t)) ε := by
+      have h := (HasFDerivAt.comp (𝕜 := ℝ) ε
+        hΦ_diff.differentiableAt.hasFDerivAt
+        (hg.hasFDerivAt.prodMk hh.hasFDerivAt)).hasDerivAt
+      refine h.congr_deriv ?_
+      simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.prod_apply,
+            ContinuousLinearMap.toSpanSingleton_apply]
+    -- Decompose fderiv into partial derivatives
+    rw [← fderiv_uncurry_lagrangian_eq L _ _ _ _ hΦ_diff]
+    have : (fun ε' => L.toFun (q t + ε' * η t) (deriv q t + ε' * deriv η t)) =
+           (fun ε' => Φ (q t + ε' * η t, deriv q t + ε' * deriv η t)) := by
+      ext ε'; simp [Φ]
+    rw [this]; exact hcomp
+  -- Condition 2: F(ε,·) is continuous for each ε, hence measurable
+  have hF_cont_t : ∀ ε, Continuous (F ε) := by
+    intro ε
+    exact hΦ_diff.continuous.comp
+      ((hq_cont.add (continuous_const.mul hη_cont)).prodMk
+       (hv_cont.add (continuous_const.mul hv'_cont)))
+  -- F'(ε,t) is jointly continuous in (ε,t) via fderiv representation
+  have hF'_cont : Continuous (fun p : ℝ × ℝ => F' p.1 p.2) := by
+    suffices h : (fun p : ℝ × ℝ => F' p.1 p.2) =
+      (fun p : ℝ × ℝ => fderiv ℝ Φ (q p.2 + p.1 * η p.2, deriv q p.2 + p.1 * deriv η p.2)
+        (η p.2, deriv η p.2)) by
+      rw [h]
+      have hg : Continuous (fun p : ℝ × ℝ =>
+          ((q p.2 + p.1 * η p.2, deriv q p.2 + p.1 * deriv η p.2) : ℝ × ℝ)) :=
+        ((hq_cont.comp continuous_snd).add
+          (continuous_fst.mul (hη_cont.comp continuous_snd))).prodMk
+        ((hv_cont.comp continuous_snd).add
+          (continuous_fst.mul (hv'_cont.comp continuous_snd)))
+      have hh : Continuous (fun p : ℝ × ℝ => ((η p.2, deriv η p.2) : ℝ × ℝ)) :=
+        (hη_cont.comp continuous_snd).prodMk (hv'_cont.comp continuous_snd)
+      exact ((_hL.continuous_fderiv (NeZero.ne 2)).comp hg).clm_apply hh
+    ext p; exact (fderiv_uncurry_lagrangian_eq L _ _ _ _ hΦ_diff).symm
+  -- Condition 5: Uniform bound on ‖F'(ε,t)‖ via compactness
+  -- On the compact set closedBall(0,1) × [min a b, max a b], the continuous
+  -- function ‖F'‖ achieves its maximum M.
+  set s := Metric.ball (0 : ℝ) 1
+  have hs : s ∈ nhds (0 : ℝ) := Metric.ball_mem_nhds 0 one_pos
+  have hK : IsCompact (Metric.closedBall (0 : ℝ) 1 ×ˢ Set.Icc (min a b) (max a b)) :=
+    (isCompact_closedBall 0 1).prod isCompact_Icc
+  have hKne : (Metric.closedBall (0 : ℝ) 1 ×ˢ Set.Icc (min a b) (max a b)).Nonempty :=
+    ⟨(0, min a b), Metric.mem_closedBall_self zero_le_one, Set.left_mem_Icc.mpr min_le_max⟩
+  set G := (fun p : ℝ × ℝ => ‖F' p.1 p.2‖)
+  obtain ⟨p_max, _, hp_max⟩ := hK.exists_isMaxOn hKne
+    (continuous_norm.comp hF'_cont).continuousOn
+  set M := G p_max
+  have hbound : ∀ t, t ∈ Set.uIoc a b → ∀ ε ∈ s, ‖F' ε t‖ ≤ M := by
+    intro t ht ε hε
+    exact isMaxOn_iff.mp hp_max (ε, t)
+      (Set.mem_prod.mpr ⟨Metric.ball_subset_closedBall hε, Set.uIoc_subset_uIcc ht⟩)
+  -- Apply Leibniz integral rule (differentiation under the integral sign)
+  have result := intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (𝕜 := ℝ) (μ := MeasureTheory.volume) (E := ℝ)
+    (F := F) (F' := F') (x₀ := 0) (s := s) (a := a) (b := b)
+    (bound := fun _ => M)
+    hs
+    (Filter.Eventually.of_forall (fun ε => (hF_cont_t ε).aestronglyMeasurable))
+    ((hF_cont_t 0).intervalIntegrable a b)
+    ((hF'_cont.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
+    (Filter.Eventually.of_forall (fun t ht ε hε => hbound t ht ε hε))
+    intervalIntegrable_const
+    (Filter.Eventually.of_forall (fun t _ ε _ => h_deriv t ε))
+  rw [hF0] at result
+  exact result.2
 
 /-- Integration by parts applied to the first variation.
 
@@ -696,5 +820,6 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry fundamental_lemma_calculus_of_variations
 assert_no_sorry isEulerLagrange
+assert_no_sorry first_variation_formula
 end PhysProof
 -- ============================================================
