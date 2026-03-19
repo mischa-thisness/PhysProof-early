@@ -517,14 +517,129 @@ theorem of calculus. -/
 theorem semigroup_integral_identity (x : S.generator.domain) (t : ℝ) (ht : 0 ≤ t) :
     (S.T ⟨t, ht⟩ (↑x : H) : H) - (↑x : H) =
     ∫ s in (0:ℝ)..t, S.TExtend s (S.generator.toFun x) := by
-  sorry
-  -- SORRY STATUS: Semigroup integral identity T(t)x - x = ∫₀ᵗ T(s)(Ax) ds
-  -- DIFFICULTY: hard
-  -- STRATEGY: Show HasDerivAt (fun s => TExtend s (↑x)) (TExtend s (Ax)) s for s > 0
-  --   using the semigroup law: T(s+h)x - T(s)x = T(s)(T(h)x - x), so
-  --   (T(s+h)x - T(s)x)/h = T(s)((T(h)x - x)/h) → T(s)(Ax) as h → 0.
-  --   Then apply FTC: ∫₀ᵗ d/ds[T(s)x] ds = T(t)x - T(0)x = T(t)x - x.
-  -- REFERENCE: Pazy, Theorem 1.2.4 (https://doi.org/10.1007/978-1-4612-5561-1)
+  -- Pazy, Theorem 1.2.4: T(t)x - x = ∫₀ᵗ T(s)(Ax) ds for x ∈ D(A).
+  -- Strategy: Show the orbit map s ↦ T(s)x has right derivative T(s)(Ax) at each s ∈ [0,t),
+  -- is continuous on [0,t], and then apply FTC-2 with right derivatives.
+  set v := (↑x : H)
+  set Ax := S.generator.toFun x
+  set F : ℝ → H := fun s => S.TExtend s v with hF_def
+  set F' : ℝ → H := fun s => S.TExtend s Ax with hF'_def
+  -- The generator limit: h⁻¹(T(h)v - v) → Ax as h → 0⁺
+  have hgen : Tendsto
+      (fun h : ℝ => if hh : 0 ≤ h then (h⁻¹ : ℝ) • (S.T ⟨h, hh⟩ v - v) else 0)
+      (nhdsWithin (0 : ℝ) (Ioi 0)) (nhds Ax) :=
+    x.property.choose_spec
+  -- Step 1: F is continuous on [0, t].
+  have hF_cont : ContinuousOn F (Icc 0 t) :=
+    (S.TExtend_continuous_apply v).continuousOn
+  -- Step 2: F' is interval integrable on [0, t].
+  have hF'_int : IntervalIntegrable F' volume 0 t :=
+    S.orbit_intervalIntegrable Ax 0 t
+  -- Step 3: F has right derivative F'(s) at each s ∈ (0, t).
+  -- For s ≥ 0 and h > 0:
+  --   (F(s+h) - F(s)) / h = T(s)((T(h)v - v) / h) → T(s)(Ax) = F'(s)
+  -- by the semigroup law and the generator definition.
+  have hF_deriv : ∀ s ∈ Ioo (0 : ℝ) t, HasDerivWithinAt F (F' s) (Ioi s) s := by
+    intro s hs
+    have hs_nn : (0 : ℝ) ≤ s := le_of_lt hs.1
+    -- Use the ε-δ characterization of HasDerivWithinAt
+    rw [hasDerivWithinAt_iff_tendsto]
+    -- Goal: Tendsto (fun u => ‖u - s‖⁻¹ * ‖F u - F s - (u - s) • F' s‖)
+    --       (nhdsWithin s (Ioi s)) (nhds 0)
+    rw [Metric.tendsto_nhdsWithin_nhds]
+    intro ε hε
+    -- From the generator limit: ∃ δ > 0 s.t. for 0 < h < δ,
+    --   ‖h⁻¹ • (T(h)v - v) - Ax‖ < ε / (‖T(s)‖ + 1)
+    -- We need operator norm bound on T(s).
+    set C := ‖S.T ⟨s, hs_nn⟩‖ + 1 with hC_def
+    have hC_pos : (0 : ℝ) < C := by positivity
+    have hgen_met : Tendsto
+        (fun h : ℝ => if hh : 0 ≤ h then (h⁻¹ : ℝ) • (S.T ⟨h, hh⟩ v - v) else 0)
+        (nhdsWithin (0 : ℝ) (Ioi 0)) (nhds Ax) := hgen
+    rw [Metric.tendsto_nhdsWithin_nhds] at hgen_met
+    obtain ⟨δ, hδ_pos, hδ⟩ := hgen_met (ε / C) (div_pos hε hC_pos)
+    refine ⟨δ, hδ_pos, fun u hu hdist => ?_⟩
+    rw [mem_Ioi] at hu
+    -- Let h = u - s > 0
+    set h := u - s with hh_def
+    have hh_pos : (0 : ℝ) < h := by linarith
+    have hh_nn : (0 : ℝ) ≤ h := le_of_lt hh_pos
+    -- ‖u - s‖ = h since h > 0
+    have hnorm_us : ‖u - s‖ = h := by rw [Real.norm_eq_abs, abs_of_pos hh_pos]
+    -- dist u s < δ implies h < δ
+    have hh_lt_δ : h < δ := by
+      rw [Real.dist_eq] at hdist
+      rwa [abs_of_pos hh_pos] at hdist
+    -- h > 0 and h < δ imply the generator estimate
+    have hgen_est : dist (h⁻¹ • (S.T ⟨h, hh_nn⟩ v - v)) Ax < ε / C := by
+      have := hδ (mem_Ioi.mpr hh_pos) (by rwa [Real.dist_eq, sub_zero, abs_of_pos hh_pos])
+      simp only [dif_pos hh_nn] at this
+      exact this
+    -- Key identity: F(u) - F(s) - h • F'(s)
+    --   = TExtend(u)(v) - TExtend(s)(v) - h • TExtend(s)(Ax)
+    --   = T(s)(T(h)(v)) - T(s)(v) - h • T(s)(Ax)     [semigroup, TExtend = T for nn args]
+    --   = T(s)(T(h)(v) - v) - T(s)(h • Ax)             [linearity of T(s)]
+    --   = T(s)(T(h)(v) - v - h • Ax)                    [linearity of T(s)]
+    have hkey : F u - F s - h • F' s =
+        S.T ⟨s, hs_nn⟩ (S.T ⟨h, hh_nn⟩ v - v - h • Ax) := by
+      simp only [hF_def, hF'_def, hh_def]
+      -- Unfold TExtend to T for nonneg arguments
+      rw [S.TExtend_eq_T hs_nn, S.TExtend_eq_T (by linarith : 0 ≤ u)]
+      -- Apply semigroup law: T(u)v = T(s)(T(h)v)
+      have hsemigroup : S.T ⟨u, by linarith⟩ v = S.T ⟨s, hs_nn⟩ (S.T ⟨h, hh_nn⟩ v) := by
+        have := S.apply_comp ⟨s, hs_nn⟩ ⟨h, hh_nn⟩ v
+        -- apply_comp gives: T(s)(T(h)(v)) = T ⟨s.val + h.val, _⟩ v
+        -- We need: T ⟨u, _⟩ v = T(s)(T(h)(v))
+        rw [this]; congr 2; simp only [Subtype.mk.injEq]; linarith
+      rw [hsemigroup]
+      -- T(s)(T(h)v) - T(s)(v) - h • T(s)(Ax) = T(s)(T(h)v - v - h • Ax)
+      -- Use ℂ-linearity of T(s): first convert ℝ-smul to ℂ-smul
+      have hsmul_comm : h • (S.T ⟨s, hs_nn⟩) Ax =
+          (S.T ⟨s, hs_nn⟩) (h • Ax) := by
+        rw [← Complex.coe_smul (h : ℝ) Ax, map_smul, Complex.coe_smul]
+      rw [hsmul_comm, ← map_sub, ← map_sub]
+    -- ‖F(u) - F(s) - h • F'(s)‖ ≤ ‖T(s)‖ · ‖T(h)v - v - h • Ax‖
+    --   = ‖T(s)‖ · h · ‖h⁻¹(T(h)v - v) - Ax‖
+    rw [hkey, hnorm_us]
+    -- dist (h⁻¹ * ‖T(s)(w)‖) 0 = h⁻¹ * ‖T(s)(w)‖ (since nonneg)
+    rw [Real.dist_0_eq_abs, abs_of_nonneg (mul_nonneg (inv_nonneg.mpr hh_nn) (norm_nonneg _))]
+    -- Now: h⁻¹ * ‖T(s)(w)‖ < ε
+    -- Use the key algebraic identity: h⁻¹ • (w) = h⁻¹ • (T(h)v - v) - Ax + h⁻¹ • (h • Ax) - Ax...
+    -- More directly: h⁻¹ * ‖w‖ = ‖h⁻¹ • w‖ where w = T(h)v - v - h • Ax
+    -- and h⁻¹ • (T(h)v - v - h • Ax) = h⁻¹ • (T(h)v - v) - Ax
+    have hinv_smul : h⁻¹ • (S.T ⟨h, hh_nn⟩ v - v - h • Ax) =
+        h⁻¹ • (S.T ⟨h, hh_nn⟩ v - v) - Ax := by
+      rw [smul_sub, inv_smul_smul₀ (ne_of_gt hh_pos)]
+    -- ‖T(s)(w)‖ ≤ ‖T(s)‖ · ‖w‖
+    calc h⁻¹ * ‖S.T ⟨s, hs_nn⟩ (S.T ⟨h, hh_nn⟩ v - v - h • Ax)‖
+        ≤ h⁻¹ * (‖S.T ⟨s, hs_nn⟩‖ * ‖S.T ⟨h, hh_nn⟩ v - v - h • Ax‖) := by
+          apply mul_le_mul_of_nonneg_left ((S.T ⟨s, hs_nn⟩).le_opNorm _)
+          exact inv_nonneg.mpr hh_nn
+      _ = ‖S.T ⟨s, hs_nn⟩‖ * (h⁻¹ * ‖S.T ⟨h, hh_nn⟩ v - v - h • Ax‖) := by ring
+      _ = ‖S.T ⟨s, hs_nn⟩‖ * ‖h⁻¹ • (S.T ⟨h, hh_nn⟩ v - v) - Ax‖ := by
+          congr 1
+          rw [show h⁻¹ * ‖S.T ⟨h, hh_nn⟩ v - v - h • Ax‖
+              = ‖h⁻¹ • (S.T ⟨h, hh_nn⟩ v - v - h • Ax)‖ from by
+            rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hh_pos)]
+          , hinv_smul]
+      _ ≤ ‖S.T ⟨s, hs_nn⟩‖ * (ε / C) := by
+          apply mul_le_mul_of_nonneg_left (le_of_lt _) (norm_nonneg _)
+          rwa [dist_eq_norm] at hgen_est
+      _ < C * (ε / C) := by
+          apply mul_lt_mul_of_pos_right _ (div_pos hε hC_pos)
+          simp only [hC_def]; linarith
+      _ = ε := by field_simp
+  -- Step 4: Apply FTC-2 with right derivatives.
+  -- integral_eq_sub_of_hasDeriv_right_of_le gives: ∫₀ᵗ F'(s) ds = F(t) - F(0)
+  have hftc := intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le ht hF_cont hF_deriv hF'_int
+  -- F(t) = TExtend t v = T(t) v since t ≥ 0
+  have hFt : F t = S.T ⟨t, ht⟩ v := by
+    simp only [hF_def, S.TExtend_eq_T ht]
+  -- F(0) = TExtend 0 v = v since TExtend 0 = id
+  have hF0 : F 0 = v := by
+    simp only [hF_def, S.TExtend_zero, ContinuousLinearMap.id_apply]
+  rw [hFt, hF0] at hftc
+  exact hftc.symm
 
 /-- The generator of a C₀-semigroup is a closed operator.
 
