@@ -478,6 +478,51 @@ theorem liealgebra_dim (n : ℕ) (_hn : 1 ≤ n) :
   simp only [Module.finrank_self, Finset.sum_const, smul_eq_mul, mul_one, Finset.card_univ]
   exact card_suBasisIndex n _hn
 
+/-! ### Helper lemmas for det(exp X) = 1
+
+These lemmas prove det(exp X) = 1 for skew-Hermitian traceless matrices X,
+bypassing the general identity det(exp A) = exp(trace A) (which is a known TODO
+in Mathlib's MatrixExponential.lean). Instead, we use the Hermitian spectral theorem
+applied to iX: since iX is Hermitian, it decomposes as U * diag(eigenvalues) * U*,
+so exp(X) = U * exp(-i * diag(eigenvalues)) * U*, and the determinant reduces to
+a product of complex exponentials that equals exp(-i * sum(eigenvalues)) = exp(0) = 1
+because trace(iX) = i * trace(X) = 0 implies the eigenvalues sum to zero. -/
+
+set_option backward.isDefEq.respectTransparency false in
+/-- det(exp(diagonal v)) = exp(∑ v_i) for v : Fin n → ℂ. -/
+private lemma det_exp_diagonal (n : ℕ) (v : Fin n → ℂ) :
+    letI : IsTopologicalRing (Matrix (Fin n) (Fin n) ℂ) := Matrix.topologicalRing
+    (NormedSpace.exp (Matrix.diagonal v)).det = NormedSpace.exp (∑ i, v i) := by
+  letI : IsTopologicalRing (Matrix (Fin n) (Fin n) ℂ) := Matrix.topologicalRing
+  rw [Matrix.exp_diagonal, Matrix.det_diagonal, Pi.exp_def]
+  simp_rw [← Complex.exp_eq_exp_ℂ]
+  exact (Complex.exp_sum _ _).symm
+
+/-- det(U * A * U*) = det(A) for unitary U. -/
+private lemma det_unitary_conj (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ)
+    (A : Matrix (Fin n) (Fin n) ℂ) :
+    (U.val * A * star U.val).det = A.det := by
+  rw [Matrix.det_mul, Matrix.det_mul]
+  have hdet : U.val.det * (star U.val).det = 1 := by
+    rw [← Matrix.det_mul, U.prop.2, Matrix.det_one]
+  calc U.val.det * A.det * (star U.val).det
+      = A.det * (U.val.det * (star U.val).det) := by ring
+    _ = A.det * 1 := by rw [hdet]
+    _ = A.det := mul_one _
+
+set_option backward.isDefEq.respectTransparency false in
+/-- exp(U * A * U*) = U * exp(A) * U* for unitary U. -/
+private lemma exp_unitary_conj (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ)
+    (A : Matrix (Fin n) (Fin n) ℂ) :
+    letI : IsTopologicalRing (Matrix (Fin n) (Fin n) ℂ) := Matrix.topologicalRing
+    NormedSpace.exp (U.val * A * star U.val) =
+    U.val * NormedSpace.exp A * star U.val := by
+  letI : IsTopologicalRing (Matrix (Fin n) (Fin n) ℂ) := Matrix.topologicalRing
+  let Uu := Unitary.toUnits U
+  have hstar : star U.val = ↑Uu⁻¹ := by simp [Uu, Unitary.toUnits]
+  rw [hstar]; rw [show U.val = ↑Uu from rfl]
+  exact Matrix.exp_units_conj Uu A
+
 set_option maxSynthPendingDepth 8 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The exponential map exp : 𝔰𝔲(n) → SU(n) is defined by the matrix exponential.
@@ -496,15 +541,53 @@ noncomputable def expMap (n : ℕ) (X : LieAlg n) : SpecialUnitaryGroup n :=
       rw [← Matrix.exp_conjTranspose, X.prop.1]
       have hcomm : Commute X.val (-X.val) := (Commute.refl X.val).neg_right
       rw [← Matrix.exp_add_of_commute X.val (-X.val) hcomm, add_neg_cancel, exp_zero]
-    · -- det(exp X) = exp(tr X) = exp(0) = 1
-      -- This identity (det ∘ exp = exp ∘ trace) is a known TODO in Mathlib's
-      -- MatrixExponential.lean. We sorry it with a precise reference.
-      sorry
-      -- SORRY STATUS: Requires det(exp A) = exp(tr A) (Jacobi's formula)
-      -- DIFFICULTY: Hard (needs Mathlib contribution)
-      -- STRATEGY: Listed as TODO in Mathlib.Analysis.Normed.Algebra.MatrixExponential.
-      --   Once Mathlib adds det(exp A) = exp(tr A), the proof is: rw [det_exp, X.prop.2, exp_zero].
-      -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 2.7 (https://doi.org/10.1007/978-3-319-13467-3)
+    · -- det(exp X) = 1 for skew-Hermitian traceless X.
+      -- Strategy: apply the Hermitian spectral theorem to iX (which is Hermitian),
+      -- then use the eigenvalue decomposition to compute det(exp X) directly.
+      classical
+      -- iX is Hermitian (since X is skew-Hermitian)
+      have hiX : (Complex.I • X.val).IsHermitian := by
+        rw [Matrix.IsHermitian, Matrix.conjTranspose_smul]
+        simp [X.prop.1, Complex.conj_I]
+      -- Spectral theorem: iX = U * diagonal(eigenvalues) * U*
+      have hspec := hiX.spectral_theorem
+      let U := hiX.eigenvectorUnitary
+      let evals := hiX.eigenvalues
+      -- Write iX in terms of the spectral decomposition
+      have hIX_eq : Complex.I • X.val = U.val *
+          Matrix.diagonal ((RCLike.ofReal : ℝ → ℂ) ∘ evals) * star U.val := by
+        rw [hspec, Unitary.conjStarAlgAut_apply]
+      -- X = U * (-i • diagonal(eigenvalues)) * U*
+      have hX_eq : X.val = U.val *
+          (-Complex.I • Matrix.diagonal ((RCLike.ofReal : ℝ → ℂ) ∘ evals)) *
+          star U.val := by
+        have h1 : X.val = -Complex.I • (Complex.I • X.val) := by
+          rw [smul_smul]; simp [Complex.I_mul_I]
+        rw [h1, hIX_eq]
+        simp only [Algebra.mul_smul_comm, Algebra.smul_mul_assoc]
+      -- det(exp X) = det(exp(-i • diagonal(eigenvalues)))
+      -- because exp commutes with conjugation and det is conjugation-invariant
+      suffices h : (exp (-Complex.I • Matrix.diagonal
+          ((RCLike.ofReal : ℝ → ℂ) ∘ evals))).det = 1 by
+        rw [hX_eq, exp_unitary_conj n U, det_unitary_conj n U]
+        exact h
+      -- Rewrite -i • diagonal(...) as diagonal(fun j => -i * eigenvalue_j)
+      have hsmul_diag : -Complex.I • Matrix.diagonal ((RCLike.ofReal : ℝ → ℂ) ∘ evals) =
+          Matrix.diagonal (fun j => -Complex.I * (↑(evals j) : ℂ)) := by
+        ext i j
+        simp only [Matrix.smul_apply, Matrix.diagonal_apply, Function.comp, smul_eq_mul]
+        split <;> simp [neg_mul]
+      rw [hsmul_diag, det_exp_diagonal n]
+      -- Factor out -i and use that eigenvalues sum to 0
+      rw [show (∑ i, -Complex.I * (↑(evals i) : ℂ)) =
+          -Complex.I * ∑ i, (↑(evals i) : ℂ) from by rw [Finset.mul_sum]]
+      -- The eigenvalues of iX sum to trace(iX) = i * trace(X) = 0
+      have hevals_sum : ∑ j, (↑(evals j) : ℂ) = 0 := by
+        have := hiX.trace_eq_sum_eigenvalues
+        rw [Matrix.trace_smul, X.prop.2, smul_zero] at this
+        exact this.symm
+      rw [hevals_sum, mul_zero]
+      exact NormedSpace.exp_zero
   ⟩
 
 -- Standard basis of 𝔰𝔲(2): Pauli matrices divided by i.
@@ -881,5 +964,6 @@ assert_no_sorry SpecialUnitaryGroup.instGroup
 assert_no_sorry SpecialUnitaryGroup.killingForm
 assert_no_sorry SpecialUnitaryGroup.killingForm_negative_definite
 assert_no_sorry det_surjective_onto_U1
+assert_no_sorry SpecialUnitaryGroup.expMap
 end PhysProof
 -- ============================================================
