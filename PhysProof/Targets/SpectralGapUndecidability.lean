@@ -93,6 +93,7 @@ import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Foundations.ItFromBit.TuringComplete
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import Mathlib.Computability.Halting
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
@@ -339,3 +340,9 @@ theorem finite_lattice_gap_decidable (L : ℕ) (_hL : 0 < L) :
   exact computablePred_const _
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+end PhysProof
+-- ============================================================

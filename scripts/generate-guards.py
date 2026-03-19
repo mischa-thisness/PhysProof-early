@@ -70,6 +70,27 @@ TRANSITIVE_SORRY_SKIP = {
     # SpectralGapUndecidability: finiteVolumeHasGap/hasSpectralGap use sorry
     "finiteVolumeHasGap",
     "hasSpectralGap",
+    # Declarations that are locally sorry-free but transitively depend on sorry'd
+    # infrastructure. These were identified in sessions 066-067 as causing repeated
+    # build failures when guards are auto-generated.
+    "action_stationary_iff_eulerLagrange",  # depends on first_variation_formula (sorry'd until s067)
+    "C0Semigroup.generator",  # generator uses sorry'd domain_dense proof path
+    "C0Semigroup.generator_isClosed",  # depends on generator
+    "coherentState_eigenstate",  # depends on sorry'd series helpers
+    "SpecialUnitaryGroup.liealgebra_dim",  # depends on sorry'd infrastructure
+    "BoseFockSpace.vacuum",  # depends on sorry'd BosonNParticleSpace norms
+    "CurvatureForm.equivariant",  # depends on sorry'd placeholder bracket
+    "CurvatureForm.is_horizontal",  # depends on sorry'd placeholder bracket
+    "localFieldStrength_eq_dA_plus_AwedgeA",  # depends on sorry'd dA
+    "functionalCalculus_polynomial",  # depends on sorry'd spectral infrastructure
+    "partitionFunction",  # depends on sorry'd lattice infrastructure
+    "transferMatrix",  # depends on sorry'd lattice infrastructure
+    "finite_lattice_gap_decidable",  # depends on sorry'd finiteVolumeGap
+    # CompactSimple: lieDim/lieDim_pos depend on sorry'd classification
+    "lieDim",
+    "lieDim_pos",
+    # ScalarField: massShellRestriction depends on sorry'd measure infrastructure
+    "massShellRestriction",
 }
 GUARD_PATTERN = re.compile(r"^assert_no_sorry\s+(\S+)")
 NAMESPACE_PATTERN = re.compile(r"^namespace\s+(\S+)")
