@@ -534,14 +534,14 @@ theorem first_variation_by_parts
 
     REFERENCE: [Arnold, Mathematical Methods of Classical Mechanics, Theorem 12.3] -/
 theorem action_stationary_iff_eulerLagrange
-    (L : AutonomousLagrangian ℝ) (a b : ℝ) (hab : a < b) (q : ℝ → ℝ)
+    (L : AutonomousLagrangian ℝ) (q : ℝ → ℝ)
     (hq : ContDiff ℝ 2 q)
     -- Smoothness of the Lagrangian: C² in both arguments jointly
     (hL : ContDiff ℝ 2 (fun p : ℝ × ℝ => L.toFun p.1 p.2)) :
-    isEulerLagrange L q ↔ isActionStationary L a b q := by
+    isEulerLagrange L q ↔ (∀ a b : ℝ, a < b → isActionStationary L a b q) := by
   constructor
-  · -- Forward direction: EL equations ⟹ action is stationary
-    intro hEL η hη hηa hηb
+  · -- Forward direction: EL equations ⟹ action is stationary on every interval
+    intro hEL a b hab η hη hηa hηb
     -- Step 1: The first variation formula gives us the derivative of the action
     have hfv := first_variation_formula L a b hab q η hq hη hL
     -- Step 2: We need to show this derivative equals 0
@@ -557,43 +557,54 @@ theorem action_stationary_iff_eulerLagrange
       ext t
       simp [hEL t, sub_self, zero_mul]
     rw [this, intervalIntegral.integral_zero]
-  · -- Backward direction: stationarity ⟹ EL equations
-    intro hStat
+  · -- Backward direction: stationarity on all intervals ⟹ EL equations
+    intro hStat t
+    -- For any t, pick an interval [t-1, t+1] containing t.
+    -- Stationarity on [t-1, t+1] + fundamental lemma gives EL on [t-1, t+1].
+    -- Since t ∈ [t-1, t+1], we get EL at t.
+    -- Pick a = t - 1, b = t + 1
+    set a := t - 1
+    set b := t + 1
+    have hab : a < b := by simp [a, b]; linarith
+    have ht_mem : t ∈ Set.Icc a b := by
+      constructor <;> simp [a, b]
+    -- Apply stationarity on [a, b]
+    have hStat_ab := hStat a b hab
     -- Define the Euler-Lagrange residual:
-    --   f(t) = ∂₁L(q(t),q̇(t)) - d/dt[∂₂L(q(t),q̇(t))]
+    --   f(s) = ∂₁L(q(s),q̇(s)) - d/dt[∂₂L(q(s),q̇(s))]
     -- We will show f = 0 on [a,b] via the fundamental lemma.
-    set f : ℝ → ℝ := fun t =>
-      deriv (fun x => L.toFun x (deriv q t)) (q t) -
-      deriv (fun s => deriv (L.toFun (q s)) (deriv q s)) t with hf_def
+    set f : ℝ → ℝ := fun s =>
+      deriv (fun x => L.toFun x (deriv q s)) (q s) -
+      deriv (fun u => deriv (L.toFun (q u)) (deriv q u)) s with hf_def
     -- Step 1: From stationarity + first variation formula + IBP,
-    -- show ∫_a^b f(t) · η(t) dt = 0 for all smooth η vanishing at endpoints.
+    -- show ∫_a^b f(s) · η(s) ds = 0 for all smooth η vanishing at endpoints.
     have hint : ∀ η : ℝ → ℝ, (∀ n : ℕ, ContDiff ℝ n η) →
         η a = 0 → η b = 0 →
-        ∫ t in a..b, f t * η t = 0 := by
+        ∫ s in a..b, f s * η s = 0 := by
       intro η hη_smooth hηa hηb
       -- C^∞ ⟹ C^2
       have hη2 : ContDiff ℝ 2 η := (hη_smooth 2)
       -- First variation formula: HasDerivAt (action) (∫ ∂₁L·η + ∂₂L·η') 0
       have hfv := first_variation_formula L a b hab q η hq hη2 hL
       -- Stationarity: deriv (action) 0 = 0
-      have hstat_η := hStat η hη2 hηa hηb
+      have hstat_η := hStat_ab η hη2 hηa hηb
       -- Therefore the first variation integral = 0
-      have hfv_zero : ∫ t in a..b,
-          deriv (fun x => L.toFun x (deriv q t)) (q t) * η t +
-          deriv (L.toFun (q t)) (deriv q t) * deriv η t = 0 := by
+      have hfv_zero : ∫ s in a..b,
+          deriv (fun x => L.toFun x (deriv q s)) (q s) * η s +
+          deriv (L.toFun (q s)) (deriv q s) * deriv η s = 0 := by
         rw [← hfv.deriv]; exact hstat_η
       -- IBP transforms this to ∫ f·η = 0
       rw [← first_variation_by_parts L a b hab q η hq hη2 hηa hηb hL]
       exact hfv_zero
     -- Step 2: Show f is continuous on [a,b].
-    -- f(t) = ∂₁L(q(t),q̇(t)) - d/dt[∂₂L(q(t),q̇(t))]
+    -- f(s) = ∂₁L(q(s),q̇(s)) - d/dt[∂₂L(q(s),q̇(s))]
     -- Both terms are continuous because L is C² and q is C².
     -- This uses the same regularity arguments as first_variation_by_parts.
     have hf_cont : ContinuousOn f (Set.Icc a b) := by
       -- We reuse the regularity infrastructure from first_variation_by_parts.
-      -- Term 1: t ↦ deriv (fun x => L.toFun x (deriv q t)) (q t) is continuous
-      -- Term 2: t ↦ deriv (fun s => deriv (L.toFun (q s)) (deriv q s)) t
-      --       = deriv p t where p(s) = deriv (L.toFun (q s)) (deriv q s)
+      -- Term 1: s ↦ deriv (fun x => L.toFun x (deriv q s)) (q s) is continuous
+      -- Term 2: s ↦ deriv (fun u => deriv (L.toFun (q u)) (deriv q u)) s
+      --       = deriv p s where p(u) = deriv (L.toFun (q u)) (deriv q u)
       -- Both are continuous from the C² regularity of L and q.
       set Φ := Function.uncurry L.toFun
       have hΦ_diff : Differentiable ℝ Φ :=
@@ -617,86 +628,66 @@ theorem action_stationary_iff_eulerLagrange
         ((contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1)).mp hq).2.2
       have hh_c1 : ContDiff ℝ 1 (fun s => ((q s, v s) : ℝ × ℝ)) :=
         hq_c1.prodMk hv_c1
-      have hterm1_eq : ∀ t, deriv (fun x => L.toFun x (v t)) (q t) =
-          fderiv ℝ Φ (q t, v t) ((1 : ℝ), (0 : ℝ)) := by
-        intro t
+      have hterm1_eq : ∀ s, deriv (fun x => L.toFun x (v s)) (q s) =
+          fderiv ℝ Φ (q s, v s) ((1 : ℝ), (0 : ℝ)) := by
+        intro s
         rw [← fderiv_apply_one_eq_deriv (𝕜 := ℝ)]
-        have hleft : HasFDerivAt (fun x' => Φ (x', v t))
-            ((fderiv ℝ Φ (q t, v t)).comp
-              (ContinuousLinearMap.inl ℝ ℝ ℝ)) (q t) :=
-          HasFDerivAt.comp (q t) hΦ_diff.differentiableAt.hasFDerivAt
-            (hasFDerivAt_prodMk_left (𝕜 := ℝ) (q t) (v t))
-        rw [show (fun x' => Φ (x', v t)) =
-          (fun x => L.toFun x (v t)) from rfl] at hleft
+        have hleft : HasFDerivAt (fun x' => Φ (x', v s))
+            ((fderiv ℝ Φ (q s, v s)).comp
+              (ContinuousLinearMap.inl ℝ ℝ ℝ)) (q s) :=
+          HasFDerivAt.comp (q s) hΦ_diff.differentiableAt.hasFDerivAt
+            (hasFDerivAt_prodMk_left (𝕜 := ℝ) (q s) (v s))
+        rw [show (fun x' => Φ (x', v s)) =
+          (fun x => L.toFun x (v s)) from rfl] at hleft
         rw [hleft.fderiv]
         simp [ContinuousLinearMap.comp_apply,
           ContinuousLinearMap.inl_apply]
       have hterm1_cont :
-          Continuous (fun t =>
-            deriv (fun x => L.toFun x (v t)) (q t)) :=
+          Continuous (fun s =>
+            deriv (fun x => L.toFun x (v s)) (q s)) :=
         ((hg1_c1.comp hh_c1).continuous).congr
-          (fun t => (hterm1_eq t).symm)
+          (fun s => (hterm1_eq s).symm)
       -- Term 2 continuity: deriv p is continuous (p is C¹)
-      -- p(s) = deriv (L.toFun (q s)) (v s) = fderiv ℝ Φ (q s, v s) ((0,1))
+      -- p(u) = deriv (L.toFun (q u)) (v u) = fderiv ℝ Φ (q u, v u) ((0,1))
       have hg2_c1 :
           ContDiff ℝ 1
             (fun x : ℝ × ℝ => fderiv ℝ Φ x ((0 : ℝ), (1 : ℝ))) :=
         (contDiff_succ_iff_fderiv_apply.mp hL).2.2 ((0 : ℝ), (1 : ℝ))
-      have hp_eq : ∀ s,
-          deriv (L.toFun (q s)) (v s) =
-          fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ)) := by
-        intro s
+      have hp_eq : ∀ u,
+          deriv (L.toFun (q u)) (v u) =
+          fderiv ℝ Φ (q u, v u) ((0 : ℝ), (1 : ℝ)) := by
+        intro u
         rw [← fderiv_apply_one_eq_deriv (𝕜 := ℝ)]
-        have hright : HasFDerivAt (fun y' => Φ (q s, y'))
-            ((fderiv ℝ Φ (q s, v s)).comp
-              (ContinuousLinearMap.inr ℝ ℝ ℝ)) (v s) :=
-          HasFDerivAt.comp (v s) hΦ_diff.differentiableAt.hasFDerivAt
-            (hasFDerivAt_prodMk_right (𝕜 := ℝ) (q s) (v s))
-        rw [show (fun y' => Φ (q s, y')) = L.toFun (q s) from rfl]
+        have hright : HasFDerivAt (fun y' => Φ (q u, y'))
+            ((fderiv ℝ Φ (q u, v u)).comp
+              (ContinuousLinearMap.inr ℝ ℝ ℝ)) (v u) :=
+          HasFDerivAt.comp (v u) hΦ_diff.differentiableAt.hasFDerivAt
+            (hasFDerivAt_prodMk_right (𝕜 := ℝ) (q u) (v u))
+        rw [show (fun y' => Φ (q u, y')) = L.toFun (q u) from rfl]
           at hright
         rw [hright.fderiv]
         simp [ContinuousLinearMap.comp_apply,
           ContinuousLinearMap.inr_apply]
       have hp_c1_comp : ContDiff ℝ 1
-          (fun s => fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))) :=
+          (fun u => fderiv ℝ Φ (q u, v u) ((0 : ℝ), (1 : ℝ))) :=
         hg2_c1.comp hh_c1
       have hp_c1 : ContDiff ℝ 1
-          (fun s => deriv (L.toFun (q s)) (v s)) := by
-        rwa [show (fun s =>
-          fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))) =
-          (fun s => deriv (L.toFun (q s)) (v s)) from
-          funext (fun s => (hp_eq s).symm)] at hp_c1_comp
+          (fun u => deriv (L.toFun (q u)) (v u)) := by
+        rwa [show (fun u =>
+          fderiv ℝ Φ (q u, v u) ((0 : ℝ), (1 : ℝ))) =
+          (fun u => deriv (L.toFun (q u)) (v u)) from
+          funext (fun u => (hp_eq u).symm)] at hp_c1_comp
       have hterm2_cont : Continuous
-          (fun t => deriv
-            (fun s => deriv (L.toFun (q s)) (v s)) t) :=
+          (fun s => deriv
+            (fun u => deriv (L.toFun (q u)) (v u)) s) :=
         hp_c1.continuous_deriv le_rfl
       -- f = term1 - term2 is continuous
       exact (hterm1_cont.sub hterm2_cont).continuousOn
     -- Step 3: Apply the fundamental lemma to get f = 0 on [a,b].
     have hf_zero := fundamental_lemma_calculus_of_variations hab hf_cont hint
-    -- Step 4: Conclude the EL equation.
-    -- For t ∈ [a,b]: f(t) = 0 means the EL equation holds.
-    -- For t ∉ [a,b]: stationarity on [a,b] does not constrain the EL
-    -- equation outside [a,b]. However, both sides of the EL equation
-    -- are smooth (L and q are C²), and a smooth function that is zero
-    -- on a nonempty open interval is not necessarily zero everywhere.
-    -- The standard physics argument uses that a,b are arbitrary, but here
-    -- they are fixed. We prove EL on [a,b] and sorry the extension.
-    intro t
-    by_cases ht : t ∈ Set.Icc a b
-    · have := hf_zero t ht
-      linarith
-    · sorry
-      -- SORRY STATUS: EL equation outside [a,b]
-      -- DIFFICULTY: Cannot be proved from hypotheses as stated
-      -- EXPLANATION: Stationarity of the action on [a,b] only implies
-      --   the EL equation on [a,b], not on all of ℝ. The standard
-      --   physics argument uses that the interval is arbitrary.
-      --   To close this, either:
-      --   (1) Change isActionStationary to quantify over ALL intervals, or
-      --   (2) Change isEulerLagrange to restrict to [a,b], or
-      --   (3) Add a hypothesis that q satisfies EL outside [a,b].
-      -- REFERENCE: Arnold, MMoCM, §12 (stationarity on arbitrary intervals)
+    -- Step 4: Since t ∈ [a,b], f(t) = 0 gives the EL equation at t.
+    have := hf_zero t ht_mem
+    linarith
 
 end PhysProof
 
