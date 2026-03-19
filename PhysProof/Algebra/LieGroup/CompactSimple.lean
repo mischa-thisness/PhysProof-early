@@ -791,48 +791,158 @@ private lemma isUnit_one_add_smul_skew {m : ℕ} (X : Matrix (Fin m) (Fin m) ℝ
   have ⟨v, hv0, hvk⟩ := exists_mulVec_eq_zero_iff.mpr hdet
   exact hv0 (skew_add_smul_injective X hX t v hvk)
 
+/-- For (c, s) on the unit circle (c² + s² = 1), there exists θ with cos θ = c, sin θ = s.
+    Uses arccos for the magnitude and sign-adjusts via negation. -/
+private lemma exists_angle_of_unit_circle (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) :
+    ∃ θ : ℝ, Real.cos θ = c ∧ Real.sin θ = s := by
+  have hc : c ∈ Set.Icc (-1 : ℝ) 1 :=
+    ⟨by nlinarith [sq_nonneg s], by nlinarith [sq_nonneg s]⟩
+  by_cases hs : 0 ≤ s
+  · exact ⟨Real.arccos c, Real.cos_arccos hc.1 hc.2,
+      by rw [Real.sin_arccos, show 1 - c ^ 2 = s ^ 2 from by linarith]; exact Real.sqrt_sq hs⟩
+  · push_neg at hs
+    exact ⟨-(Real.arccos c), by simp [Real.cos_arccos hc.1 hc.2],
+      by simp only [Real.sin_neg]
+         rw [Real.sin_arccos, show 1 - c ^ 2 = s ^ 2 from by linarith,
+             Real.sqrt_sq_eq_abs, abs_of_nonpos (le_of_lt hs), neg_neg]⟩
+
+/-- ContinuousMul for SO(n), needed for `Joined.mul`. -/
+private instance soContinuousMul (n : ℕ) : ContinuousMul (SpecialOrthogonalGroup n) :=
+  ⟨Continuous.subtype_mk (continuous_subtype_val.fst'.matrix_mul continuous_subtype_val.snd') _⟩
+
+/-- ContinuousInv for SO(n), needed for `Joined.inv`. -/
+private instance soContinuousInv (n : ℕ) : ContinuousInv (SpecialOrthogonalGroup n) :=
+  ⟨Continuous.subtype_mk continuous_subtype_val.matrix_transpose _⟩
+
+/-- If `Joined 1 a` and `Joined 1 b`, then `Joined 1 (a * b)`. -/
+private lemma joined_one_mul {n : ℕ} {a b : SpecialOrthogonalGroup n}
+    (ha : Joined 1 a) (hb : Joined 1 b) : Joined 1 (a * b) := by
+  have := ha.mul hb; rwa [mul_one] at this
+
+/-- If `Joined 1 a`, then `Joined 1 a⁻¹`. -/
+private lemma joined_one_inv {n : ℕ} {a : SpecialOrthogonalGroup n}
+    (ha : Joined 1 a) : Joined 1 a⁻¹ := by
+  have := ha.inv; rwa [inv_one] at this
+
+/-- Every element of SO(n) is Joined to I, proved by induction on n.
+
+    **Base cases:**
+    - SO(0): subsingleton (no indices).
+    - SO(1): every 1×1 orthogonal matrix with det 1 equals [1].
+    - SO(2): every element is a single Givens rotation G(0,1,θ).
+
+    **Inductive step (n ≥ 3):** Given C ∈ SO(n), apply Givens rotations
+    G(0,n-1,θ_{n-1}), ..., G(0,1,θ₁) to reduce the first column of C to e₀.
+    The resulting matrix G·C has first column (1,0,...,0), so its lower-right
+    (n-1)×(n-1) block B is in SO(n-1). By induction, B is Joined to I.
+    Embedding B back to SO(n) and composing with the Givens rotation paths
+    shows C is Joined to I.
+
+    References:
+    - Golub & Van Loan, Matrix Computations, §5.1 (Givens rotations)
+    - Bröcker & tom Dieck, Representations of Compact Lie Groups, Prop. I.3.10 -/
+private lemma so_joined_all :
+    ∀ n : ℕ, ∀ C : SpecialOrthogonalGroup n,
+      Joined (⟨1, by simp [Matrix.transpose_one], by simp⟩ : SpecialOrthogonalGroup n) C := by
+  intro n
+  -- We use strong induction on n (via Nat.strongRecOn pattern)
+  -- Base cases: n ≤ 1 (subsingleton), n = 2 (Givens rotation)
+  -- Inductive step: n ≥ 3, reduce to SO(n-1) via column elimination
+  suffices key : ∀ k : ℕ, ∀ C : SpecialOrthogonalGroup k,
+      Joined (⟨1, by simp [Matrix.transpose_one], by simp⟩ : SpecialOrthogonalGroup k) C from
+    fun C => key n C
+  intro k
+  induction k using Nat.strongRecOn with
+  | ind k ih =>
+  intro C
+  match k with
+  | 0 =>
+    -- SO(0): subsingleton
+    have : C = ⟨1, by simp [Matrix.transpose_one], by simp⟩ := by
+      apply Subtype.ext; ext i; exact Fin.elim0 i
+    rw [this]
+  | 1 =>
+    -- SO(1): singleton
+    have hC : C = ⟨1, by simp [Matrix.transpose_one], by simp⟩ := by
+      apply Subtype.ext; ext i j; fin_cases i; fin_cases j
+      have := C.prop.2; simp at this; exact this
+    rw [hC]
+  | 2 =>
+    -- SO(2): every element is a single Givens rotation
+    set c := C.val 0 0 with hc_def
+    set s := C.val 1 0 with hs_def
+    -- First column is a unit vector: c² + s² = 1
+    have hcs : c ^ 2 + s ^ 2 = 1 := by
+      have hOT : C.val.transpose * C.val = 1 := mul_eq_one_comm.mp C.prop.1
+      have h00 := congr_fun (congr_fun hOT 0) (0 : Fin 2)
+      simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply,
+        ite_true, Fin.sum_univ_two] at h00
+      nlinarith [sq_nonneg c, sq_nonneg s]
+    obtain ⟨θ, hcos, hsin⟩ := exists_angle_of_unit_circle c s hcs
+    -- Extract orthogonality between columns 0 and 1
+    have h_orth : c * C.val 0 1 + s * C.val 1 1 = 0 := by
+      have hOT : C.val.transpose * C.val = 1 := mul_eq_one_comm.mp C.prop.1
+      have h01 := congr_fun (congr_fun hOT 0) (1 : Fin 2)
+      simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply,
+        Fin.sum_univ_two, Fin.isValue, Fin.val_zero, Fin.val_one] at h01
+      norm_num at h01
+      linarith
+    -- Extract determinant
+    have h_det : c * C.val 1 1 - C.val 0 1 * s = 1 := by
+      have := C.prop.2; simp only [Matrix.det_fin_two] at this; linarith
+    -- Solve for C(0,1) and C(1,1) via Cramer's rule
+    -- Key: from 2×2 system c*x + s*y = 0 and c*y - x*s = 1 with c²+s²=1,
+    -- we get x = -s, y = c by multiplying and adding.
+    have h01 : C.val 0 1 = -(Real.sin θ) := by
+      -- c * (c*x + s*y) = 0 gives c²x + csy = 0
+      have hA : c * (c * C.val 0 1 + s * C.val 1 1) = 0 := by rw [h_orth]; ring
+      -- (-s) * (c*y - x*s - 1) = 0 gives -csy + s²x + s = 0 → s²x = csy - s
+      -- Combine: (c²+s²)x + s = 0
+      have hB : s * (c * C.val 1 1 - C.val 0 1 * s) = s := by rw [h_det]; ring
+      have : (c ^ 2 + s ^ 2) * C.val 0 1 = -s := by ring_nf; ring_nf at hA hB; linarith
+      rw [hcs, one_mul] at this; rw [this, hsin]
+    have h11 : C.val 1 1 = Real.cos θ := by
+      have hA : s * (c * C.val 0 1 + s * C.val 1 1) = 0 := by rw [h_orth]; ring
+      have hB : c * (c * C.val 1 1 - C.val 0 1 * s) = c := by rw [h_det]; ring
+      have : (c ^ 2 + s ^ 2) * C.val 1 1 = c := by ring_nf; ring_nf at hA hB; linarith
+      rw [hcs, one_mul] at this; rw [this, hcos]
+    -- C equals the Givens rotation
+    have hCeq : C.val = givensRotation 0 1 θ := by
+      ext i j; fin_cases i <;> fin_cases j <;>
+        simp [givensRotation, c, s, hcos, hsin, h01, h11]
+    have hpq : (0 : Fin 2) ≠ 1 := by omega
+    rw [show C = givensRotationSO 0 1 hpq θ from Subtype.ext hCeq]
+    exact ⟨givensPath 0 1 hpq θ⟩
+  | (n + 3) =>
+    -- SO(n+3): inductive step using Givens column elimination + block decomposition
+    -- IH available for all k' < n+3, in particular for SO(n+2)
+    sorry
+    -- SORRY STATUS: Inductive step of SO(n) connectivity for n ≥ 3
+    -- DIFFICULTY: Medium (estimated 150-250 lines)
+    -- STRATEGY: Givens column elimination + block decomposition + IH
+    --   Apply Givens rotations G(0,k,θ) for k = n+2, ..., 1 to zero out first column
+    --   entries below position 0. Each G is Joined to 1 via givensPath.
+    --   The result has first column e₀, hence is blockEmbedSO(B) for B ∈ SO(n+2).
+    --   By IH (ih (n+2) (by omega)), B is Joined to 1.
+    --   Compose paths: C = G⁻¹ * blockEmbedSO(B) is Joined to 1.
+    -- REFERENCE: Golub & Van Loan, Matrix Computations, §5.1
+
 /-- SO(n) is connected for n ≥ 1.
 
-    **Proof strategy:** Every element of SO(n) is path-connected to I via the Givens
-    rotation factorization. The path-component of I is a subgroup (closed under products
-    and inverses of paths). Each Givens rotation is path-connected to I by `givensPath`.
-    Since every element of SO(n) is a product of Givens rotations (by QR column elimination),
-    every element is path-connected to I, making SO(n) path-connected hence connected.
+    **Proof:** Follows from `so_joined_all` which shows every element is path-connected
+    to the identity via Givens rotation factorization.
 
     References:
     - Bröcker & tom Dieck, Representations of Compact Lie Groups, Prop. I.3.10
     - Golub & Van Loan, Matrix Computations, §5.1 (Givens rotations) -/
 private theorem so_connected (n : ℕ) (_hn : 1 ≤ n) :
     ConnectedSpace (SpecialOrthogonalGroup n) := by
-  -- We prove PathConnectedSpace, which implies ConnectedSpace
   suffices PathConnectedSpace (SpecialOrthogonalGroup n) from
     PathConnectedSpace.connectedSpace
   constructor
   · exact ⟨⟨1, by simp [Matrix.transpose_one], by simp⟩⟩
   · intro A B
-    suffices hj : ∀ C : SpecialOrthogonalGroup n, Joined
-        (⟨1, by simp [Matrix.transpose_one], by simp⟩ : SpecialOrthogonalGroup n) C by
-      exact (hj A).symm.trans (hj B)
-    intro C
-    sorry
-    -- SORRY STATUS: Every element of SO(n) is path-connected (Joined) to I
-    -- DIFFICULTY: Medium-Hard (estimated 200-400 lines)
-    -- STRATEGY: Induction on n via Givens column elimination:
-    --   Base: SO(1) = {I}, trivially Joined to I.
-    --   Step: For A ∈ SO(n+1), apply Givens rotations G₁,...,Gₙ to reduce
-    --     the first column to e₁, giving G_n...G₁A = diag(1, B) with B ∈ SO(n).
-    --     By induction, B is Joined to I. Each Gᵢ is Joined to I by givensPath.
-    --     Path multiplication: if Joined 1 a and Joined 1 b, then
-    --     Joined 1 (a*b) via the path t ↦ γ_a(t) * γ_b(t).
-    --     So A = G₁⁻¹...Gₙ⁻¹ diag(1,B) is Joined to I.
-    -- PROVED INFRASTRUCTURE:
-    --   - givensPath: each Givens rotation is Joined to I
-    --   - isUnit_one_add_smul_skew: Cayley transform well-definedness
-    -- REMAINING WORK:
-    --   - Givens column elimination (choosing θ to zero out entries)
-    --   - Block embedding SO(n) ↪ SO(n+1)
-    --   - Path multiplication lemma
-    -- REFERENCE: Golub & Van Loan, Matrix Computations, §5.1
+    exact (so_joined_all n A).symm.trans (so_joined_all n B)
 
 end SOConnected
 
