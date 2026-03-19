@@ -18,6 +18,16 @@
 #   ./scripts/emit.sh context "" "120000/1000000"       # Context usage: used/total tokens
 #   ./scripts/emit.sh session_start "003" "Target: prove spectrum_real and start spectral measures"
 #   ./scripts/emit.sh session_end "003" "Proved spectrum_real, learned orthogonal complement pattern"
+#
+# Reasoning events (showcase intelligence):
+#   ./scripts/emit.sh pivot "spectrum_real" "Bounded transform fails: T isn't densely defined. Switching to Cayley transform which only needs closedness."
+#   ./scripts/emit.sh discovery "spectrum_real" "Found Dense.eq_of_inner_left in Mathlib.Analysis.InnerProductSpace.Dual — the missing extensionality lemma"
+#   ./scripts/emit.sh translation "gauge_invariance" "Physicist's 'gauge invariance' → ∀ g : GaugeGroup, yangMillsAction (gaugeTransform g A) = yangMillsAction A"
+#   ./scripts/emit.sh counterexample "spectrum_compact" "Spectrum of unbounded op is NOT compact — only closed. Must weaken theorem statement."
+#   ./scripts/emit.sh dependency "stones_theorem" "Needs spectral theorem → needs spectral measure integral. 3 layers of unsolved prerequisites."
+#   ./scripts/emit.sh difficulty_revision "liealgebra_dim" "Marked 'trivial' but needs explicit basis construction for so(n). Revising to 'medium'."
+#   ./scripts/emit.sh axiom_alarm "sl2c_to_lorentz" "Sorry'd morphism used in PoincareCover group law — if it doesn't preserve multiplication, group law is inconsistent."
+#   ./scripts/emit.sh pattern "adjoint_closed" "Orthogonal complement trick from Adjoint.lean (session 003) applies here — same shape: dense subspace + Riesz + uniqueness."
 
 set -uo pipefail
 

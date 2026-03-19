@@ -144,14 +144,32 @@ if [ -s .hypothesis-errors ]; then
     cat .hypothesis-errors | sed 's/^/  /' >&2
 fi
 
-# 11. Previous session
-PREV_JOURNAL=""
-PREV_FILE=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
-if [ -n "$PREV_FILE" ]; then
-    PREV_JOURNAL=$(cat "$PREV_FILE")
-fi
+# 11. History synthesis (replaces single previous-journal dump)
+echo "-> Synthesizing session history..."
+HISTORY_SYNTHESIS=$(python3 scripts/synthesize-history.py --recent 5 2>/dev/null || echo "(history synthesis failed)")
 
-# 12. Write briefing
+# 12. Lean source snapshot (full codebase for context)
+echo "-> Capturing Lean source files..."
+LEAN_SNAPSHOT=$(python3 -c "
+import glob, os
+files = sorted(glob.glob('PhysProof/**/*.lean', recursive=True))
+total_bytes = 0
+parts = []
+for f in files:
+    try:
+        with open(f, encoding='utf-8', errors='replace') as fh:
+            content = fh.read()
+        total_bytes += len(content)
+        rel = f  # already relative
+        parts.append(f'### {rel}\n\`\`\`lean\n{content}\n\`\`\`')
+    except OSError:
+        continue
+header = f'## Lean source snapshot ({len(files)} files, {total_bytes // 1024}KB)\n'
+print(header)
+print('\n'.join(parts))
+" 2>/dev/null || echo "(Lean snapshot failed)")
+
+# 13. Write briefing
 cat > .session-briefing.md << BRIEF
 # Session $SESSION_ID Briefing — $(date '+%Y-%m-%d %H:%M')
 
@@ -275,8 +293,9 @@ except Exception as e:
     print(f'(audit generation failed: {e})')
 " 2>/dev/null || echo "(sorry-db not available — run make scan)")
 
-## Previous session
-$PREV_JOURNAL
+$HISTORY_SYNTHESIS
+
+$LEAN_SNAPSHOT
 
 ## Your instructions for this session
 
@@ -289,7 +308,9 @@ $PREV_JOURNAL
    Incorporate relevant annotations into your approach (references, strategies, corrections from papers).
 5. **Otherwise**: pick the top-ranked ready sorry from the targets above
 6. **Work loop**: edit → \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) → emit events → fix → repeat
-7. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session (strategy, attempt, code, error, insight, proved, stuck, build). Aim for 10-20 events per session.
+7. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session. Aim for 15-25 events per session.
+   Standard: strategy, attempt, code, error, insight, proved, stuck, build.
+   Reasoning (emit 3-5 per session): pivot, discovery, translation, counterexample, dependency, difficulty_revision, axiom_alarm, pattern.
 8. **Before ending**, write \`$SESSION_FILE\` using the template in \`JOURNAL/TEMPLATE.md\`.
    Include a \`## Hypothesis annotations\` section listing which annotations were used and how.
    Update \`.sorry-db\` for any sorry you touched:
@@ -299,18 +320,26 @@ $PREV_JOURNAL
    **NEVER manually git commit/push or sync dashboard/SourceHut separately.**
 BRIEF
 
-# 13. Journal file is created by Claude at session end (not as an empty skeleton)
+# 14. Journal file is created by Claude at session end (not as an empty skeleton)
 
-# 14. Sync dashboard (sorry-db, sessions, build status)
+# 15. Sync dashboard (sorry-db, sessions, build status)
+#     Pass actual build result so dashboard shows correct status (not "unknown")
 echo "-> Syncing dashboard..."
-SKIP_BUILD=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
+if [ "$ERRORS" -eq 0 ]; then
+    BUILD_STATUS="clean" SKIP_BUILD=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
+else
+    BUILD_STATUS="broken" SKIP_BUILD=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
+fi
 
-# 15. session_start event is emitted by Claude after reading the briefing,
+# 16. session_start event is emitted by Claude after reading the briefing,
 #     combined with the session strategy into a single event.
 #     See EMIT-PROTOCOL.md for details.
 
-# 16. Emit initial context and usage stats
+# 17. Emit usage stats and reset context gauge for new session
+#     Context window resets to 0 at session start (Claude hasn't started yet).
+#     Usage limits are queried from the API if available.
 echo "-> Emitting initial usage stats..."
+bash scripts/emit-context.sh 0 1000000 2>/dev/null || true
 bash scripts/emit-stats.sh 2>/dev/null || true
 
 echo ""

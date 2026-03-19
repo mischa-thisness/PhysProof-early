@@ -11,6 +11,8 @@
 #   7. Dashboard sync (sorry-db + sessions + state)
 #   8. SourceHut sync (Lean + journals only)
 #   9. Emit session_end event
+#  10. Emit final context usage (session complete = 100%)
+#  11. Refresh usage limits from API
 #
 # Usage: make end MSG="session 010: prove spectrum_real"
 #        bash scripts/end-session.sh "session 010: prove spectrum_real"
@@ -25,7 +27,7 @@ echo "|   Session End — Full Pipeline            |"
 echo "+==========================================+"
 
 # ── 1. Sorry scan ──
-echo "-> [1/9] Scanning sorry's..."
+echo "-> [1/11] Scanning sorry's..."
 BEFORE_DONE=$(python3 -c "
 import json
 try:
@@ -53,7 +55,7 @@ READY="${READY//[!0-9]/}"; READY="${READY:-0}"
 echo "  Sorry: $TOTAL open, $DONE done, $READY ready"
 
 # ── 2. Vacuous declaration check ──
-echo "-> [2/9] Checking vacuous declarations..."
+echo "-> [2/11] Checking vacuous declarations..."
 # Get current vacuous count from .sorry-db metadata (set by previous session end)
 BEFORE_VACUOUS=$(python3 -c "
 import json
@@ -99,7 +101,7 @@ except Exception as e:
 " 2>/dev/null || true
 
 # ── 3. Auto-generate sorry guards ──
-echo "-> [3/9] Updating sorry regression guards..."
+echo "-> [3/11] Updating sorry regression guards..."
 GUARD_OUTPUT=$(python3 scripts/generate-guards.py 2>&1)
 GUARD_COUNT=$(echo "$GUARD_OUTPUT" | grep -oP 'Inserted \K\d+' || echo "0")
 if [ "$GUARD_COUNT" -gt 0 ]; then
@@ -110,7 +112,7 @@ else
 fi
 
 # ── 4. Update CLAUDE.md ──
-echo "-> [4/9] Updating CLAUDE.md..."
+echo "-> [4/11] Updating CLAUDE.md..."
 if bash scripts/update-claude-context.sh 2>.claude-update-errors; then
     echo "  ✅ CLAUDE.md updated"
 else
@@ -119,7 +121,7 @@ else
 fi
 
 # ── 5. Bridge sessions ──
-echo "-> [5/9] Bridging session journals..."
+echo "-> [5/11] Bridging session journals..."
 python3 scripts/bridge-journals.py 2>/dev/null || true
 
 LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
@@ -128,7 +130,7 @@ if [ -n "$LATEST_JOURNAL" ]; then
 fi
 
 # ── 6. Git commit + push ──
-echo "-> [6/9] Committing..."
+echo "-> [6/11] Committing..."
 git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db JOURNAL/ scripts/ dashboard/ dashboard-v2/ \
     Makefile lakefile.toml lean-toolchain PhysProof.lean README.md \
     .claude/sessions/ docs/ .devlog/ 2>/dev/null || true
@@ -149,7 +151,7 @@ else
 fi
 
 # ── 7. Dashboard sync ──
-echo "-> [7/9] Syncing dashboard..."
+echo "-> [7/11] Syncing dashboard..."
 SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
 
 # Verify dashboard state matches local
@@ -163,18 +165,26 @@ else
 fi
 
 # ── 8. SourceHut sync ──
-echo "-> [8/9] Syncing to SourceHut..."
+echo "-> [8/11] Syncing to SourceHut..."
 if bash scripts/sync-sourcehut.sh 2>&1 | sed 's/^/  /'; then
     echo "  ✅ SourceHut synced"
 else
     echo "  ❌ SourceHut sync failed"
 fi
 
-# ── 9. Emit session_end ──
-echo "-> [9/9] Emitting session_end..."
+# ── 9. Emit session_end + final gauge readings ──
+echo "-> [9/11] Emitting session_end..."
 # Extract session ID from latest journal filename
 SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
 bash scripts/emit.sh session_end "$SID" "$MSG" 2>/dev/null || true
+
+# ── 10. Emit final context usage (near-full at session end) ──
+echo "-> [10/11] Emitting final context usage..."
+bash scripts/emit-context.sh 1000000 1000000 2>/dev/null || true
+
+# ── 11. Refresh usage limits from API ──
+echo "-> [11/11] Emitting usage limits..."
+bash scripts/emit-stats.sh 2>/dev/null || true
 
 # ── Summary ──
 NEW_PROOFS=$((DONE - BEFORE_DONE))

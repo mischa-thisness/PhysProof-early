@@ -1219,6 +1219,18 @@ h1 { font-size: 28px; font-weight: 700; color: #eee; letter-spacing: -0.03em; }
 .ev-session_start .event-icon { background: #534AB720; color: var(--purple); }
 .ev-session_end .event-icon { background: #1D9E7520; color: var(--green); }
 .ev-note .event-icon { background: #55555520; color: var(--text3); }
+.ev-pivot .event-icon { background: #E8671020; color: #E86710; }
+.ev-discovery .event-icon { background: #0EA5E920; color: #0EA5E9; }
+.ev-translation .event-icon { background: #8B5CF620; color: #8B5CF6; }
+.ev-counterexample .event-icon { background: #DC262620; color: #DC2626; }
+.ev-dependency .event-icon { background: #64748B20; color: #94A3B8; }
+.ev-difficulty_revision .event-icon { background: #F59E0B20; color: #F59E0B; }
+.ev-axiom_alarm .event-icon { background: #EF444420; color: #EF4444; }
+.ev-pattern .event-icon { background: #14B8A620; color: #14B8A6; }
+.ev-pivot { border-left: 2px solid #E86710; }
+.ev-axiom_alarm { background: #EF444408; border-left: 2px solid #EF4444; }
+.ev-discovery { border-left: 2px solid #0EA5E9; }
+.ev-counterexample { border-left: 2px solid #DC2626; }
 
 .ev-proved { background: #1D9E7508; border-left: 2px solid var(--green); }
 .ev-milestone { background: #D85A3008; border-left: 2px solid var(--coral); }
@@ -1845,6 +1857,35 @@ function inlineMd(s) {
 }
 
 function trunc(s, n) { return s.length > n ? s.slice(0, n-1) + "\\u2026" : s; }
+
+// ============================================================
+// Target → source file resolution (shared by graph + live views)
+// ============================================================
+var _sorryFileMap = {};
+var _nodeIdFileMap = {};
+function rebuildTargetFileMaps(allSorrys) {
+  _sorryFileMap = {};
+  (allSorrys || []).forEach(function(s) {
+    if (s.decl_name) _sorryFileMap[s.decl_name] = (s.file || '').replace('PhysProof' + '/', '');
+    if (s.name) _sorryFileMap[s.name] = (s.file || '').replace('PhysProof' + '/', '');
+  });
+  _nodeIdFileMap = {};
+  NODES.forEach(function(n) {
+    _nodeIdFileMap[n.id.replace(/_/g, '').toLowerCase()] = n.file;
+  });
+}
+function resolveTargetFile(target) {
+  if (!target) return null;
+  if (_sorryFileMap[target]) return _sorryFileMap[target];
+  var tgt = target.replace(/_/g, '').toLowerCase();
+  if (_nodeIdFileMap[tgt]) return _nodeIdFileMap[tgt];
+  for (var ni = 0; ni < NODES.length; ni++) {
+    if (NODES[ni].file && NODES[ni].file.toLowerCase().indexOf(tgt) >= 0) {
+      return NODES[ni].file;
+    }
+  }
+  return null;
+}
 
 // ============================================================
 // Header & Stats rendering (static shell — rendered once, updated on data refresh)
@@ -2758,39 +2799,8 @@ function renderGraph() {
   var evts = appData ? (appData.events || []) : [];
   var allSorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
 
-  // Build lookup maps once to avoid linear scans in resolveTargetFile
-  var sorryFileMap = {};
-  allSorrys.forEach(function(s) {
-    if (s.decl_name) sorryFileMap[s.decl_name] = (s.file || '').replace('PhysProof' + '/', '');
-    if (s.name) sorryFileMap[s.name] = (s.file || '').replace('PhysProof' + '/', '');
-  });
-  var nodeIdFileMap = {};
-  NODES.forEach(function(n) {
-    nodeIdFileMap[n.id.replace(/_/g, '').toLowerCase()] = n.file;
-  });
-
-  // Helper: resolve a target name to a node file
-  function resolveTargetFile(target) {
-    if (!target) return null;
-    // O(1) lookup against sorry-db decl_name or name
-    if (sorryFileMap[target]) return sorryFileMap[target];
-    // Fallback: O(1) lookup against node ids
-    var tgt = target.replace(/_/g, '').toLowerCase();
-    if (nodeIdFileMap[tgt]) return nodeIdFileMap[tgt];
-    // Final fallback: substring match against node files
-    for (var ni = 0; ni < NODES.length; ni++) {
-      if (NODES[ni].file && NODES[ni].file.toLowerCase().indexOf(tgt) >= 0) {
-        return NODES[ni].file;
-      }
-    }
-    // Substring match against sorry names
-    for (var si = 0; si < allSorrys.length; si++) {
-      if (allSorrys[si].name && allSorrys[si].name.indexOf(target) >= 0) {
-        return (allSorrys[si].file || '').replace('PhysProof' + '/', '');
-      }
-    }
-    return null;
-  }
+  // Build lookup maps for resolveTargetFile
+  rebuildTargetFileMaps(allSorrys);
 
   // Walk current session events and collect all active targets
   for (var ai = evts.length - 1; ai >= 0; ai--) {
@@ -3617,18 +3627,25 @@ var ICONS = {
   attempt:'\\u25b6', error:'\\u2717', insight:'\\u2726', proved:'\\u2713', stuck:'\\u23f8',
   code:'{ }', strategy:'\\u25ce', milestone:'\\u2605', build:'\\u2699',
   session_start:'\\u2192', session_end:'\\u25a1', note:'\\u00b7', hypothesis:'\\u2690',
-  context:'\\u25a8', limits:'\\u25a8'
+  context:'\\u25a8', limits:'\\u25a8',
+  pivot:'\\u21bb', discovery:'\\u2603', translation:'\\u2194', counterexample:'\\u2298',
+  dependency:'\\u2193', difficulty_revision:'\\u2195', axiom_alarm:'\\u26a0', pattern:'\\u2261'
 };
 var TYPE_LABELS = {
   attempt:'attempt', error:'error', insight:'insight', proved:'proved',
   stuck:'stuck', code:'code', strategy:'strategy', milestone:'milestone',
   build:'build', session_start:'session', session_end:'done', note:'note', hypothesis:'hypothesis',
-  context:'context', limits:'limits'
+  context:'context', limits:'limits',
+  pivot:'pivot', discovery:'discovery', translation:'translation', counterexample:'counterexample',
+  dependency:'dependency', difficulty_revision:'difficulty', axiom_alarm:'axiom alarm', pattern:'pattern'
 };
 var TYPE_COLORS = {
   proved:'#1D9E75', error:'#E24B4A', insight:'#534AB7',
   milestone:'#D85A30', strategy:'#993556', attempt:'#185FA5',
-  stuck:'#BA7517', hypothesis:'#f59e0b', context:'#06b6d4'
+  stuck:'#BA7517', hypothesis:'#f59e0b', context:'#06b6d4',
+  pivot:'#E86710', discovery:'#0EA5E9', translation:'#8B5CF6', counterexample:'#DC2626',
+  dependency:'#94A3B8', difficulty_revision:'#F59E0B', axiom_alarm:'#EF4444', pattern:'#14B8A6',
+  reasoning:'#0EA5E9'
 };
 
 function formatEventMessage(e) {
@@ -3770,6 +3787,42 @@ function updateGaugeAgeLabels() {
       el.textContent = remainMs > 0 ? '(resets ' + fmtDuration(remainMs) + ')' : '';
     }
   });
+  // Update context bar width and percentage text
+  var ctx = appData && appData.contextUsage;
+  if (ctx && ctx.total) {
+    var ctxPct = ctx.pct || Math.round(ctx.used / ctx.total * 100);
+    var ctxFill = document.querySelector('#bar-swarmctx .context-meter-fill');
+    if (ctxFill) ctxFill.style.width = ctxPct + '%';
+    var ctxPctEl = document.querySelector('#bar-swarmctx');
+    if (ctxPctEl) {
+      var pctSpan = ctxPctEl.parentElement && ctxPctEl.parentElement.querySelector('.feed-ctx-pct');
+      if (pctSpan) pctSpan.innerHTML = ctxPct + '% <span class="feed-ctx-title">used</span>';
+    }
+  }
+  // Update 5-hour limit bar width and percentage text
+  var lim = appData && appData.usageLimits;
+  if (lim && lim.h5 && lim.h5.total > 0) {
+    var h5RemainPct = 100 - Math.round(lim.h5.used / lim.h5.total * 100);
+    var h5Fill = document.querySelector('#bar-5-hour .context-meter-fill');
+    if (h5Fill) h5Fill.style.width = h5RemainPct + '%';
+    var h5Bar = document.getElementById('bar-5-hour');
+    if (h5Bar) {
+      var h5Pct = h5Bar.parentElement && h5Bar.parentElement.querySelector('.feed-ctx-pct');
+      if (h5Pct) h5Pct.textContent = h5RemainPct + '%';
+    }
+  }
+  // Update 7-day limit percentage text (no bar, text-only gauge)
+  if (lim && lim.d7 && lim.d7.total > 0) {
+    var d7RemainPct = 100 - Math.round(lim.d7.used / lim.d7.total * 100);
+    var d7Groups = document.querySelectorAll('.gauge-group');
+    d7Groups.forEach(function(g) {
+      var title = g.querySelector('.feed-ctx-title');
+      if (title && title.textContent === '7-day') {
+        var pct = g.querySelector('.feed-ctx-pct');
+        if (pct) { pct.textContent = d7RemainPct + '%'; pct.classList.remove('gauge-stale'); }
+      }
+    });
+  }
 }
 
 function sparklineSvg(values, w, h, color) {
@@ -3916,6 +3969,7 @@ function renderLiveView() {
   var db = (state && state.sorry_db) || { stats: {}, sorrys: [] };
   var sorrys = db.sorrys || [];
   var evts = events.slice().reverse();
+  rebuildTargetFileMaps(sorrys);
 
   var content = document.getElementById('content');
   var html = '<div class="live-container">';
@@ -4016,7 +4070,7 @@ function renderLiveView() {
     + '</div>'
     + renderSysmetricsWidget()
     + '<div id="event-filters" style="padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border)">'
-    + ['all','proved','insight','hypothesis','strategy','attempt','error','code','build','session','milestone'].map(function(f) {
+    + ['all','proved','insight','hypothesis','reasoning','strategy','attempt','error','code','build','session','milestone'].map(function(f) {
         var fc = TYPE_COLORS[f] || 'var(--text3)';
         return '<button class="nav-link event-filter-btn' + (f === 'all' ? ' active' : '') + '" data-filter="' + f + '" style="font-size:8px;padding:2px 8px' + (f !== 'all' ? ';border-color:' + fc + '44' : '') + '">' + f + '</button>';
       }).join('')
@@ -4028,7 +4082,14 @@ function renderLiveView() {
           + '<div class="event-top">'
           + '<div class="event-icon">' + (ICONS[e.type] || '\\u00b7') + '</div>'
           + '<div class="event-type" style="color:' + (TYPE_COLORS[e.type] || 'var(--text3)') + '">' + esc(TYPE_LABELS[e.type] || e.type) + '</div>'
-          + (e.target ? '<div class="event-target">' + esc(e.target) + '</div>' : '')
+          + (e.target ? (function() {
+              var tf = resolveTargetFile(e.target);
+              if (tf) {
+                var fp = 'PhysProof/' + tf;
+                return '<div class="event-target"><a href="#" onclick="openLeanFile(\\'' + fp + '\\');return false" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + esc(e.target) + '</a></div>';
+              }
+              return '<div class="event-target">' + esc(e.target) + '</div>';
+            })() : '')
           + '<div class="event-time">' + relTime(e.timestamp) + '</div>'
           + '</div>'
           + (e.message && e.type !== 'code' ? '<div class="event-message">' + formatEventMessage(e) + '</div>' : '')
@@ -4081,12 +4142,15 @@ function renderLiveView() {
       btn.classList.add('active');
       var filter = btn.getAttribute('data-filter');
       var eventEls = document.querySelectorAll('#event-list .event');
+      var reasoningTypes = ['pivot','discovery','translation','counterexample','dependency','difficulty_revision','axiom_alarm','pattern'];
       eventEls.forEach(function(el) {
         if (filter === 'all') { el.style.display = ''; return; }
         var cls = el.className || '';
         var match = false;
         if (filter === 'session') {
           match = cls.indexOf('ev-session_start') >= 0 || cls.indexOf('ev-session_end') >= 0;
+        } else if (filter === 'reasoning') {
+          match = reasoningTypes.some(function(rt) { return cls.indexOf('ev-' + rt) >= 0; });
         } else {
           match = cls.indexOf('ev-' + filter) >= 0;
         }

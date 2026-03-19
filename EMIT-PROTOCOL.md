@@ -50,6 +50,37 @@ The `session_end` event is automatically emitted by `end-session.sh`. Do not emi
 ./scripts/emit.sh build "broken" "2 errors in Adjoint.lean: missing import for InnerProductSpace.ProdL2"
 ```
 
+**Reasoning events (showcase your intelligence):**
+
+These events reveal HOW you think, not just what you did. They're the most
+interesting events on the dashboard — use them generously.
+
+```bash
+# When an approach fails and you switch strategies WITH THE REASON
+./scripts/emit.sh pivot "spectrum_real" "Bounded transform fails: T isn't densely defined. Switching to Cayley transform which only needs closedness."
+
+# When you find a non-obvious Mathlib lemma by searching
+./scripts/emit.sh discovery "spectrum_real" "Found Dense.eq_of_inner_left buried in Mathlib.Analysis.InnerProductSpace.Dual — the missing extensionality lemma."
+
+# When you map a physics concept to its Lean formalization
+./scripts/emit.sh translation "gauge_invariance" "Physicist's 'gauge invariance' → ∀ g : GaugeGroup, yangMillsAction (gaugeTransform g A) = yangMillsAction A. Key choice: gauge group acts on connections, not on the base manifold."
+
+# When you check whether a statement is even true before trying to prove it
+./scripts/emit.sh counterexample "spectrum_compact" "Spectrum of unbounded op is NOT compact — only closed. The bounded case is different. Must weaken the theorem statement."
+
+# When you discover a hidden dependency chain
+./scripts/emit.sh dependency "stones_theorem" "Needs spectral theorem → needs spectral measure integral → needs PVM. 3 layers of unsolved prerequisites."
+
+# When your assessment of a sorry's difficulty changes
+./scripts/emit.sh difficulty_revision "liealgebra_dim" "Marked 'trivial' but needs explicit basis construction for so(n) as skew-symmetric matrices, then linear independence over ℝ. Revising to 'medium'."
+
+# When you notice a sorry chain that could create inconsistency
+./scripts/emit.sh axiom_alarm "sl2c_to_lorentz" "Sorry'd morphism used in PoincareCover group law — if it doesn't preserve multiplication, the group law is silently inconsistent."
+
+# When you recognize a proof pattern from another module or session
+./scripts/emit.sh pattern "adjoint_closed" "Orthogonal complement trick from Adjoint.lean (session 003) applies here — same shape: dense subspace + Riesz representation + uniqueness."
+```
+
 ### What makes good emissions
 
 **Show the reasoning, not just the result.** The dashboard is a window into how
@@ -87,8 +118,18 @@ Live dashboard updates do **not** require running `make deploy`. The `emit.sh` s
 - **insight**: whenever you learn something transferable (including `[hypothesis]`-prefixed events when annotations are relevant)
 - **proved/stuck**: once per sorry (the outcome)
 - **build**: after each `lake build` or `lean-oracle.sh` run that changes status (clean→broken or broken→clean)
+- **pivot**: every time you abandon an approach and switch (always explain WHY)
+- **discovery**: when you find a non-obvious Mathlib lemma or buried API
+- **translation**: when mapping physics to Lean (the hardest intellectual work)
+- **counterexample**: when you check whether a statement is even true
+- **dependency**: when you discover a hidden prerequisite chain
+- **difficulty_revision**: when a sorry is harder or easier than rated
+- **axiom_alarm**: when you spot a sorry chain risking inconsistency
+- **pattern**: when you reuse a proof pattern from another module/session
 
-Aim for 10-20 events per session. Enough to tell the story, not so many it's noise.
+Aim for 15-25 events per session. The reasoning events (pivot, discovery,
+translation, counterexample, pattern) are the most valuable — they show how
+an AI thinks about mathematics. Emit at least 3-5 reasoning events per session.
 
 ### Context and usage stats
 
