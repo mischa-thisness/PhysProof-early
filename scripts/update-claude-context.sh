@@ -17,8 +17,17 @@ else
     echo "$MARKER" >> CLAUDE.md.tmp
 fi
 
-# Build status
-BUILD_OUT=$(lake build 2>&1 | tail -5 || echo "build not run")
+# Build status — check for success/failure, don't capture stale guard errors
+BUILD_RESULT=$(lake build 2>&1 || true)
+if echo "$BUILD_RESULT" | grep -q "Build completed successfully"; then
+    BUILD_OUT="Build completed successfully."
+else
+    # Show actual errors (not warnings)
+    BUILD_OUT=$(echo "$BUILD_RESULT" | grep "^error:" | head -5)
+    if [ -z "$BUILD_OUT" ]; then
+        BUILD_OUT="build not run"
+    fi
+fi
 
 # Sorry stats from scanner
 SORRY_STATS=$(python3 -c "
@@ -35,49 +44,55 @@ try:
 except: print('(run make scan first)')
 " 2>/dev/null || echo "(scan not available)")
 
-# Recently proven — extract from journal sorry status + "What I proved" sections
-RECENTLY_PROVEN=$(python3 -c "
+# Recently proven — extract from journal sorry status sections
+RECENTLY_PROVEN=$(python3 << 'PYEOF'
 import glob, re
 proofs = []
+seen = set()
 for f in sorted(glob.glob('JOURNAL/session-*.md'), reverse=True):
     sid = re.search(r'session-(\d+)', f).group(1) if re.search(r'session-(\d+)', f) else '?'
     with open(f) as fh:
         content = fh.read()
-    # Pattern 1: backtick names with 'done' status
-    for m in re.finditer(r'^\- .\x60([^\x60]+)\x60.*(?:\*\*done\*\*|done\b)', content, re.MULTILINE):
-        proofs.append(f'- \x60{m.group(1)}\x60 — session {sid}')
-    # Pattern 2: '### ... — NEW' headers
-    for m in re.finditer(r'^### (.+?) [\u2014\u2013—-] NEW', content, re.MULTILINE):
-        name = m.group(1).strip()
-        if name not in [p.split(' — ')[0].lstrip('- \x60').rstrip('\x60') for p in proofs]:
-            proofs.append(f'- \x60{name}\x60 — session {sid}')
-    # Pattern 3: backtick names marked as 'eliminated' or 'proved'
-    for m in re.finditer(r'^\s*-\s+\*\*?\x60([^\x60]+)\x60\*?\*?\s*[\u2014—:-]', content, re.MULTILINE):
-        name = m.group(1).strip()
-        if name not in [p.split(' — ')[0].lstrip('- \x60').rstrip('\x60') for p in proofs]:
-            proofs.append(f'- \x60{name}\x60 — session {sid}')
-    # Pattern 4: 'N sorrys eliminated' summary lines with file context
-    for m in re.finditer(r'(\d+)\s+sorry(?:s)?\s+eliminated.*?(\w+\.lean)', content):
-        proofs.append(f'- {m.group(1)} sorrys in {m.group(2)} — session {sid}')
+    # Find sorry status section
+    m = re.search(r'## Sorry status changes\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
+    if not m:
+        continue
+    status_section = m.group(1)
+    # Extract names with open → **done**
+    for line in status_section.split('\n'):
+        lm = re.match(r'^-\s+`([^`]+)`.*?open\s*→\s*\*\*done\*\*', line)
+        if lm:
+            name = lm.group(1).strip()
+            if name not in seen:
+                seen.add(name)
+                proofs.append(f'- `{name}` — session {sid}')
     if len(proofs) >= 12:
         break
 for p in proofs[:12]:
     print(p)
-" 2>/dev/null || echo "(none yet)")
+PYEOF
+)
 
 # Session count
 SESSION_COUNT=$(ls JOURNAL/session-*.md 2>/dev/null | wc -l | tr -d ' ')
 
-# Next priority — from latest journal's "Next session should" section
+# Next priority — from latest journal's next-session section (multiple header variants)
 NEXT_PRIORITY=$(python3 -c "
 import glob, re
 files = sorted(glob.glob('JOURNAL/session-*.md'), reverse=True)
 if files:
     with open(files[0]) as f:
         content = f.read()
-    m = re.search(r'## Next session should\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
-    if m:
-        print(m.group(1).strip()[:500])
+    # Try multiple header variants used across sessions
+    for pattern in [
+        r'## What should happen next\s*\n(.*?)(?=\n## |\Z)',
+        r'## Next session should\s*\n(.*?)(?=\n## |\Z)',
+        r'## Next session\s*\n(.*?)(?=\n## |\Z)',
+    ]:
+        m = re.search(pattern, content, re.DOTALL)
+        if m:
+            print(m.group(1).strip()[:500])
+            break
     else:
         print('(check latest journal)')
 else:
