@@ -65,6 +65,195 @@ noncomputable section
 
 namespace PhysProof
 
+/-! ### Helper lemmas for Lie algebra dimension proofs -/
+section LieAlgDimHelpers
+open Matrix Complex
+
+private lemma card_strictUpperTri (n : ℕ) :
+    Fintype.card {p : Fin n × Fin n // p.1 < p.2} = n * (n - 1) / 2 := by
+  have h1 : Fintype.card {p : Fin n × Fin n // p.1 < p.2} =
+    Fintype.card (Σ j : Fin n, Fin j.val) :=
+    Fintype.card_congr {
+      toFun := fun ⟨⟨i, j⟩, h⟩ => ⟨j, ⟨i.val, h⟩⟩
+      invFun := fun ⟨j, i⟩ => ⟨⟨⟨i.val, lt_trans i.isLt j.isLt⟩, j⟩, i.isLt⟩
+      left_inv := by intro ⟨⟨i, j⟩, h⟩; simp
+      right_inv := by intro ⟨j, i⟩; simp }
+  rw [h1, Fintype.card_sigma]; simp only [Fintype.card_fin]
+  rw [Fin.sum_univ_eq_sum_range (fun i => i) n]; exact Finset.sum_range_id n
+
+private def soLinearEquiv' (n : ℕ) (soN : Submodule ℝ (Matrix (Fin n) (Fin n) ℝ))
+    (hsoN : ∀ X : Matrix (Fin n) (Fin n) ℝ, X ∈ soN ↔ Matrix.transpose X = -X) :
+    soN ≃ₗ[ℝ] ({p : Fin n × Fin n // p.1 < p.2} → ℝ) :=
+  LinearEquiv.ofBijective
+    ({ toFun := fun X p => (X : Matrix (Fin n) (Fin n) ℝ) p.val.1 p.val.2
+       map_add' := by intros; ext; simp
+       map_smul' := by intros; ext; simp } : soN →ₗ[ℝ] _)
+    ⟨by
+      intro ⟨X, hX⟩ ⟨Y, hY⟩ heq; apply Subtype.ext; ext i j
+      rw [hsoN] at hX hY
+      have h : ∀ p : {p : Fin n × Fin n // p.1 < p.2},
+        X p.val.1 p.val.2 = Y p.val.1 p.val.2 := congr_fun heq
+      by_cases hij : i < j
+      · exact h ⟨(i, j), hij⟩
+      · by_cases hji : j < i
+        · have := h ⟨(j, i), hji⟩
+          have hXe : X i j = -X j i := by
+            have := congr_fun (congr_fun hX j) i
+            simp [transpose_apply, neg_apply] at this; linarith
+          have hYe : Y i j = -Y j i := by
+            have := congr_fun (congr_fun hY j) i
+            simp [transpose_apply, neg_apply] at this; linarith
+          linarith
+        · have : i = j := le_antisymm (not_lt.mp hji) (not_lt.mp hij); subst this
+          have hXd : X i i = 0 := by
+            have := congr_fun (congr_fun hX i) i
+            simp [transpose_apply, neg_apply] at this; linarith
+          have hYd : Y i i = 0 := by
+            have := congr_fun (congr_fun hY i) i
+            simp [transpose_apply, neg_apply] at this; linarith
+          linarith
+    , by
+      intro f
+      refine ⟨⟨fun i j => if h : i < j then f ⟨(i, j), h⟩
+        else if h' : j < i then -f ⟨(j, i), h'⟩ else 0, (hsoN _).mpr ?_⟩, ?_⟩
+      · ext i j; simp only [transpose_apply, neg_apply]
+        by_cases hij : i < j
+        · simp only [dif_pos hij, dif_neg (not_lt.mpr (le_of_lt hij))]
+        · by_cases hji : j < i
+          · simp only [dif_neg hij, dif_pos hji]; ring
+          · simp only [dif_neg hij, dif_neg hji]; ring
+      · ext ⟨⟨i, j⟩, hij⟩; simp [dif_pos hij] ⟩
+
+private abbrev SUBasisIndex (n : ℕ) : Type :=
+  ({p : Fin n × Fin n // p.1 < p.2} ⊕ {p : Fin n × Fin n // p.1 < p.2}) ⊕ Fin (n - 1)
+
+private lemma skewHerm_entry_conj {n : ℕ} {X : Matrix (Fin n) (Fin n) ℂ}
+    (hX : conjTranspose X = -X) (i j : Fin n) :
+    starRingEnd ℂ (X i j) = -X j i := by
+  have := congr_fun (congr_fun hX j) i
+  simp [conjTranspose_apply, neg_apply] at this; exact this
+
+private lemma skewHerm_diag_re {n : ℕ} {X : Matrix (Fin n) (Fin n) ℂ}
+    (hX : conjTranspose X = -X) (i : Fin n) : (X i i).re = 0 := by
+  have h := skewHerm_entry_conj hX i i
+  have : (X i i).re = -(X i i).re := by
+    have := congr_arg Complex.re h; simp [Complex.conj_re] at this; linarith
+  linarith
+
+private lemma skewHerm_traceless_last {m : ℕ}
+    {X : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ} (htr : X.trace = 0) :
+    (X (Fin.last m) (Fin.last m)).im =
+    -(∑ k : Fin m, (X k.castSucc k.castSucc).im) := by
+  have htrace : ∑ k : Fin (m + 1), X k k = 0 := htr
+  rw [Fin.sum_univ_castSucc] at htrace
+  have h1 : X (Fin.last m) (Fin.last m) = -(∑ k : Fin m, X k.castSucc k.castSucc) := by
+    rw [eq_neg_iff_add_eq_zero, add_comm]; exact htrace
+  conv_lhs => rw [h1]; rw [Complex.neg_im, im_sum]
+
+private def suExtract (n : ℕ) (X : Matrix (Fin n) (Fin n) ℂ) (idx : SUBasisIndex n) : ℝ :=
+  match idx with
+  | Sum.inl (Sum.inl p) => (X p.val.1 p.val.2).re
+  | Sum.inl (Sum.inr p) => (X p.val.1 p.val.2).im
+  | Sum.inr k => (X ⟨k.val, by omega⟩ ⟨k.val, by omega⟩).im
+
+private def suLinearEquiv' (n : ℕ) (hn : 1 ≤ n)
+    (suN : Submodule ℝ (Matrix (Fin n) (Fin n) ℂ))
+    (hsuN : ∀ X, X ∈ suN ↔ (conjTranspose X = -X ∧ X.trace = 0)) :
+    suN ≃ₗ[ℝ] (SUBasisIndex n → ℝ) :=
+  LinearEquiv.ofBijective
+    ({ toFun := fun X idx => suExtract n (X : Matrix (Fin n) (Fin n) ℂ) idx
+       map_add' := by
+         intro X Y; ext idx
+         simp only [Submodule.coe_add, Pi.add_apply, suExtract]
+         rcases idx with (⟨⟨i, j⟩, hij⟩ | ⟨⟨i, j⟩, hij⟩) | ⟨k, hk⟩ <;>
+           simp [Complex.add_re, Complex.add_im]
+       map_smul' := by
+         intro r X; ext idx
+         change suExtract n (r • (X : Matrix (Fin n) (Fin n) ℂ)) idx =
+           r * suExtract n (X : Matrix (Fin n) (Fin n) ℂ) idx
+         unfold suExtract
+         rcases idx with (⟨⟨i, j⟩, hij⟩ | ⟨⟨i, j⟩, hij⟩) | ⟨k, hk⟩ <;>
+           simp [Pi.smul_apply, Complex.smul_re, Complex.smul_im, smul_eq_mul]
+     } : suN →ₗ[ℝ] _)
+    ⟨by
+      intro ⟨X, hXmem⟩ ⟨Y, hYmem⟩ heq
+      rw [hsuN] at hXmem hYmem
+      obtain ⟨hXskew, hXtr⟩ := hXmem; obtain ⟨hYskew, hYtr⟩ := hYmem
+      apply Subtype.ext; ext i j
+      have hcoord : ∀ idx, suExtract n X idx = suExtract n Y idx := congr_fun heq
+      by_cases hij : i < j
+      · exact Complex.ext (hcoord (Sum.inl (Sum.inl ⟨(i, j), hij⟩)))
+          (hcoord (Sum.inl (Sum.inr ⟨(i, j), hij⟩)))
+      · by_cases hji : j < i
+        · exact neg_injective (by
+            rw [← skewHerm_entry_conj hXskew j i, ← skewHerm_entry_conj hYskew j i,
+              Complex.ext (hcoord (Sum.inl (Sum.inl ⟨(j, i), hji⟩)))
+                (hcoord (Sum.inl (Sum.inr ⟨(j, i), hji⟩)))])
+        · have hij_eq : i = j := le_antisymm (not_lt.mp hji) (not_lt.mp hij); subst hij_eq
+          have him : (X i i).im = (Y i i).im := by
+            by_cases hi : i.val < n - 1
+            · exact hcoord (Sum.inr ⟨i.val, hi⟩)
+            · obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
+              have hi_eq : i = Fin.last m := Fin.ext (by simp [Fin.val_last]; omega)
+              subst hi_eq
+              rw [skewHerm_traceless_last hXtr, skewHerm_traceless_last hYtr]
+              congr 1; apply Finset.sum_congr rfl; intro k _
+              rw [show (k.castSucc : Fin (m + 1)) = ⟨k.val, by omega⟩ from Fin.ext (by simp)]
+              exact hcoord (Sum.inr ⟨k.val, by omega⟩)
+          exact Complex.ext (by linarith [skewHerm_diag_re hXskew i, skewHerm_diag_re hYskew i]) him
+    , by
+      intro f
+      obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
+      let diagIm : Fin (m + 1) → ℝ := fun k =>
+        if h : k.val < m then f (Sum.inr ⟨k.val, by omega⟩)
+        else -(∑ j : Fin m, f (Sum.inr ⟨j.val, by omega⟩))
+      let X : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := fun i j =>
+        if h : i < j then ⟨f (Sum.inl (Sum.inl ⟨(i, j), h⟩)),
+                           f (Sum.inl (Sum.inr ⟨(i, j), h⟩))⟩
+        else if h' : j < i then
+          -(starRingEnd ℂ ⟨f (Sum.inl (Sum.inl ⟨(j, i), h'⟩)),
+                           f (Sum.inl (Sum.inr ⟨(j, i), h'⟩))⟩)
+        else ⟨0, diagIm i⟩
+      refine ⟨⟨X, (hsuN X).mpr ⟨?_, ?_⟩⟩, ?_⟩
+      · ext i j; simp only [conjTranspose_apply, neg_apply, X]
+        by_cases hij : i < j
+        · simp only [dif_pos hij, dif_neg (not_lt.mpr hij.le), dif_pos hij]
+          simp
+        · by_cases hji : j < i
+          · simp only [dif_neg hij, dif_pos hji, dif_pos hji, dif_neg (not_lt.mpr hji.le)]
+            simp
+          · have : i = j := le_antisymm (not_lt.mp hji) (not_lt.mp hij); subst this
+            simp only [dif_neg (lt_irrefl i)]
+            apply Complex.ext <;> simp [Complex.conj_re, Complex.conj_im]
+      · change ∑ k : Fin (m + 1), X k k = 0
+        simp only [X, dif_neg (lt_irrefl _)]
+        apply Complex.ext
+        · change (∑ k : Fin (m + 1), (⟨0, diagIm k⟩ : ℂ)).re = 0; rw [re_sum]; simp
+        · change (∑ k : Fin (m + 1), (⟨0, diagIm k⟩ : ℂ)).im = 0; rw [im_sum]
+          change ∑ k : Fin (m + 1), diagIm k = 0
+          simp only [diagIm]
+          rw [Fin.sum_univ_castSucc]
+          simp only [Fin.val_castSucc, Fin.val_last, dif_neg (lt_irrefl m)]
+          have : ∀ k : Fin m, k.val < m := fun k => k.isLt
+          simp_rw [dif_pos (this _)]; simp
+      · ext idx; simp only [LinearMap.coe_mk, AddHom.coe_mk, suExtract, X]
+        rcases idx with (⟨⟨i, j⟩, hij⟩ | ⟨⟨i, j⟩, hij⟩) | ⟨k, hk⟩
+        · simp [dif_pos hij]
+        · simp [dif_pos hij]
+        · simp only [dif_neg (lt_irrefl (⟨k, by omega⟩ : Fin (m + 1))), diagIm]
+          rw [dif_pos (by omega : k < m)] ⟩
+
+private lemma card_suBasisIndex (n : ℕ) (hn : 1 ≤ n) :
+    Fintype.card (SUBasisIndex n) = n ^ 2 - 1 := by
+  simp only [SUBasisIndex, Fintype.card_sum, Fintype.card_fin]
+  rw [card_strictUpperTri n]
+  have heven : 2 ∣ n * (n - 1) := (Nat.even_mul_pred_self n).two_dvd
+  suffices h : n * (n - 1) + (n - 1) + 1 = n ^ 2 by omega
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
+  simp only [Nat.succ_sub_one, Nat.succ_eq_add_one]; ring
+
+end LieAlgDimHelpers
+
 /-!
 ### Special unitary group SU(n)
 -/
@@ -283,15 +472,11 @@ theorem liealgebra_dim (n : ℕ) (_hn : 1 ≤ n) :
           · simp [Matrix.conjTranspose_smul, hX.1, smul_neg]
           · rw [Matrix.trace_smul, hX.2, smul_zero] }
     Module.finrank ℝ suN = n ^ 2 - 1 := by
-  sorry
-  -- SORRY STATUS: dim_ℝ(𝔰𝔲(n)) = n² - 1 — standard linear algebra count
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Define a basis of 𝔰𝔲(n):
-  --   - n(n-1)/2 matrices with i in off-diagonal positions (skew-Hermitian)
-  --   - n(n-1)/2 matrices with 1/-1 in off-diagonal positions (skew-Hermitian)
-  --   - (n-1) diagonal matrices with i·(eₖₖ - e_{k+1,k+1}) (traceless)
-  --   Total: n(n-1)/2 + n(n-1)/2 + (n-1) = n(n-1) + n - 1 = n² - 1
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 1.22
+  intro suN
+  have hsuN : ∀ X, X ∈ suN ↔ (Matrix.conjTranspose X = -X ∧ X.trace = 0) := fun X => Iff.rfl
+  rw [LinearEquiv.finrank_eq (suLinearEquiv' n _hn suN hsuN), Module.finrank_pi_fintype]
+  simp only [Module.finrank_self, Finset.sum_const, smul_eq_mul, mul_one, Finset.card_univ]
+  exact card_suBasisIndex n _hn
 
 set_option maxSynthPendingDepth 8 in
 set_option backward.isDefEq.respectTransparency false in
@@ -585,12 +770,12 @@ theorem liealgebra_dim' (n : ℕ) :
           show (r • X).transpose = -(r • X)
           rw [Matrix.transpose_smul, hX, smul_neg] }
     Module.finrank ℝ soN = n * (n - 1) / 2 := by
-  sorry
-  -- SORRY STATUS: dim_ℝ(𝔰𝔬(n)) = n(n-1)/2 — standard linear algebra count
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Construct a basis indexed by pairs (i, j) with i < j:
-  --   the matrix E_{ij} - E_{ji}. There are n(n-1)/2 such pairs.
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 1.3
+  intro soN
+  have hsoN : ∀ X : Matrix (Fin n) (Fin n) ℝ, X ∈ soN ↔ Matrix.transpose X = -X :=
+    fun X => Iff.rfl
+  rw [LinearEquiv.finrank_eq (soLinearEquiv' n soN hsoN), Module.finrank_pi_fintype]
+  simp only [Module.finrank_self, Finset.sum_const, smul_eq_mul, mul_one, Finset.card_univ]
+  exact card_strictUpperTri n
 
 /-- There exists a surjective group homomorphism SU(2) → SO(3) whose kernel
     has exactly two elements ({±I}). This is the double cover of SO(3) by SU(2).
