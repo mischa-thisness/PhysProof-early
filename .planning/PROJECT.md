@@ -1,12 +1,12 @@
-# PhysProof Proof Integrity Audit
+# PhysProof Dashboard Overhaul
 
 ## What This Is
 
-A comprehensive integrity audit and fix cycle for the PhysProof Lean4 codebase. Discovered and fixed all forms of proof dishonesty — vacuous theorems, sorry'd types, placeholder axioms, and silent axiom chains — then installed automated guards to prevent regression. Every `.lean` file now meets a strict standard: non-trivial proof or honest `sorry`.
+A comprehensive audit, optimization, and feature expansion of the PhysProof live dashboard (physproof.thisness.us). The dashboard is a single Cloudflare Worker (~5400 lines) serving a dependency graph, live activity feed, session journals, and analytics for the PhysProof formal proof project. This milestone modernizes it: responsive mobile layout, dark/light theming, performance fixes, code architecture improvements, and accessibility.
 
 ## Core Value
 
-Every theorem in PhysProof must either prove something non-trivial or be honestly marked `sorry` with accurate documentation. No pretending.
+The dashboard must be fast, readable, and usable on any device — it's the public face of PhysProof and the primary way observers follow proof progress.
 
 ## Requirements
 
@@ -24,34 +24,49 @@ Every theorem in PhysProof must either prove something non-trivial or be honestl
 
 ### Active
 
-(None — milestone complete. Use `/gsd:new-milestone` for next cycle.)
+- [ ] Mobile-responsive layout across all views (graph, live, learn)
+- [ ] Dark/light mode theme with system preference detection and manual toggle
+- [ ] Fix layout blank space on left side of graph view
+- [ ] Fix SVG animation CPU spike (rainbow-flow, node-spin-color, ant swarm)
+- [ ] Code architecture: split monolithic 5400-line file into logical modules
+- [ ] Accessibility: ARIA labels, keyboard navigation, focus management
+- [ ] Performance: optimize font loading, CDN dependencies, caching headers
+- [ ] SEO/sharing: OpenGraph meta tags for link previews
 
 ### Out of Scope
 
-- Writing new proofs for genuinely open mathematical problems — honestly sorry'd statements are acceptable
-- Adding new physics modules or extending the library's scope
-- Performance optimization or build speed improvements
-- Auto-fixing proofs — strengthened statements need human physics judgment
+- Rewriting the dashboard in a framework (React, Svelte, etc.) — keep it as vanilla JS Cloudflare Worker
+- Adding new data sources or API endpoints beyond what exists
+- Changing the Lean codebase or proof pipeline
+- Redesigning the visual identity (colors, typography choices) — refine, don't reinvent
 
-## Current State
+## Context
 
-**Shipped:** v1.0 Proof Integrity Audit (2026-03-18)
-**Codebase:** 61 Lean4 files, Mathlib v4.29.0-rc6
-**Sorry status:** 138 open (legitimate), 191 done (guarded), 1 vacuous
-**Integrity:** 0 CRITICAL findings, 0 HIGH findings, 3 MEDIUM (annotated @[nolint])
-**Guards:** 145 assert_no_sorry inline, env_linter at build time, make end vacuous diff
+**Current architecture:** Single `dashboard/src/index.js` Cloudflare Worker containing:
+- ~160 lines of embedded essays (Fun-100-Done, Crazy-200-Done)
+- API route handlers (sync, session, events, analytics, RSS, reports, diagrams)
+- Full SPA HTML/CSS/JS inline as template literals
+- Graph layout coordinates, fallback node data
+- Markdown renderer, semantic search, analytics modal
+- Privacy policy page
 
-**Known tech debt:**
-- sl2c_to_lorentz remains sorry'd MonoidHom (POISON BOUNDARY documented)
-- 3 MEDIUM True structure fields with @[nolint vacuousDecl]
-- schwingerDysonCondition is sorry'd Prop (correct placeholder for distributional equation)
-- 47 .sorry-db done entries not guarded (transitively-sorry or unresolvable)
+**Known issues:**
+- Only 4 `@media` queries, mostly hiding elements rather than reflowing
+- No light theme — hardcoded `#0d0d0d` dark background
+- `rainbow-flow` animates `stroke-dashoffset` continuously on SVG paths
+- `node-spin-color` cycles fill colors via keyframes on graph nodes
+- 3 elaborate ant swarm animations with `will-change` and 120s+ durations
+- External CDN loads: JetBrains Mono font, DOMPurify, KaTeX
+- No OG meta tags, no ARIA attributes
+
+**Deploy:** `make deploy` via Cloudflare API + 1Password auth
 
 ## Constraints
 
-- **Tech stack**: Lean4 + Mathlib v4.29.0-rc6 — all changes must typecheck
-- **Build integrity**: `lake build` must succeed — env_linter now enforces vacuous detection
-- **Sorry budget**: 138 open sorrys are legitimate placeholders for hard math
+- **Platform**: Cloudflare Worker — must stay within Worker size limits and APIs
+- **No framework**: Vanilla JS, no build step, no bundler
+- **Backward compatible**: All existing API endpoints must continue working (sync scripts depend on them)
+- **Deploy process**: `make deploy` must continue to work unchanged
 
 ## Key Decisions
 
@@ -60,13 +75,7 @@ Every theorem in PhysProof must either prove something non-trivial or be honestl
 | Audit every file, not just critical path | Comprehensive integrity matters more than speed | ✓ Good — found issues in unexpected places |
 | Strict standard: non-trivial or honest sorry | Physics-honest alone allows too much wiggle room | ✓ Good — caught 11 "done" entries that were vacuous |
 | Automated checks as deliverable | Prevent regression — one-time audits decay | ✓ Good — env_linter + assert_no_sorry + make end pipeline |
-| Source is truth (inline @audit tags) | No standalone report files that get out of sync | ✓ Good — audit-scan.sh parses directly from source |
-| Strengthen + sorry proof strategy | Phase 2-3: fix type signatures, keep sorry proofs | ✓ Good — maintained build integrity throughout |
-| spinRep as matrix coefficients | Avoids Module instance issues on FieldIndex | ✓ Good — typechecks cleanly for Unit and Fin n |
-| schwingerDysonCondition as sorry'd Prop | Better than True — references both qft and eulerLagrangeOp | ✓ Good — honest about distributional equation gap |
-| Build-time linter enforcement | User requested automatic during build, not on-demand | ✓ Good — catches issues before they're committed |
-| Inline assert_no_sorry (not test file) | User preference for co-location with code | ✓ Good — guards visible next to the theorems they protect |
-| make end auto-generates guards | No manual step when new sorrys are resolved | ✓ Good — maintenance-free guard coverage |
+| Keep vanilla JS Worker architecture | No build step, instant deploy, Worker-native | — Pending |
 
 ---
-*Last updated: 2026-03-18 after v1.0 milestone*
+*Last updated: 2026-03-19 after v2.0 milestone start*
