@@ -94,6 +94,7 @@ import PhysProof.Foundations.ItFromBit.TuringComplete
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import Mathlib.Computability.Halting
 import Mathlib.Util.AssertNoSorry
+import Mathlib.Analysis.Matrix.Spectrum
 
 set_option autoImplicit false
 
@@ -156,20 +157,75 @@ instance : Primcodable LatticeHamiltonianDesc where
       | 1 => rfl
       | n + 2 => rfl
 
-/-- The spectral gap of the Hamiltonian on a finite lattice (Z/LZ)^2.
-    Defined as gap(H_L) = E_1(L) - E_0(L), where E_0 and E_1 are the two
-    smallest eigenvalues of H_L (a finite-dimensional Hermitian matrix of
-    dimension localDim^(L^2) x localDim^(L^2)).
+/-- The Hamiltonian matrix on a finite lattice (ℤ/Lℤ)² as a Hermitian matrix.
 
-    This is a sorry'd ℝ (acceptable — the value is unknown but the type is
-    meaningful), NOT a sorry'd Prop (which would be unacceptable). -/
+The full Hilbert space for a lattice of size L with local dimension d has
+dimension d^(L²). The Hamiltonian is the sum of nearest-neighbour
+interactions over all bonds in the periodic lattice.
+
+This is sorry'd because LatticeHamiltonianDesc currently only records
+localDim (the dimension of the local Hilbert space), not the actual
+nearest-neighbour interaction matrix h. A complete definition would
+require adding the interaction data to the structure. -/
+noncomputable def LatticeHamiltonianDesc.finiteVolumeHamiltonian
+    (desc : LatticeHamiltonianDesc) (L : ℕ) :
+    Matrix (Fin (desc.localDim ^ (L * L))) (Fin (desc.localDim ^ (L * L))) ℂ :=
+  sorry
+  -- SORRY STATUS: Finite-volume Hamiltonian matrix construction
+  -- DIFFICULTY: Medium
+  -- STRATEGY: When interaction data is added to LatticeHamiltonianDesc,
+  --   construct H_L = Σ_{bonds} h_{ij} as a sum of tensor products
+  -- REFERENCE: Standard lattice quantum mechanics
+  -- DEPENDENCIES: Interaction matrix data in LatticeHamiltonianDesc
+
+/-- The finite-volume Hamiltonian is Hermitian (self-adjoint).
+
+This is a physical requirement: Hamiltonians are observables and must
+be self-adjoint. For a finite-dimensional matrix, Hermitian = self-adjoint. -/
+theorem LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian
+    (desc : LatticeHamiltonianDesc) (L : ℕ) :
+    (desc.finiteVolumeHamiltonian L).IsHermitian :=
+  sorry
+  -- SORRY STATUS: Hermiticity of finite-volume Hamiltonian
+  -- DIFFICULTY: Easy (once finiteVolumeHamiltonian is defined as sum of Hermitian terms)
+  -- STRATEGY: Each nearest-neighbour interaction h is Hermitian by assumption,
+  --   and sums of Hermitian matrices are Hermitian
+  -- REFERENCE: Standard linear algebra
+
+/-- The spectral gap of the Hamiltonian on a finite lattice (ℤ/Lℤ)².
+
+Defined as gap(H_L) = E₁(L) - E₀(L), where E₀ and E₁ are the two
+smallest eigenvalues of H_L. H_L is a d^(L²) × d^(L²) Hermitian matrix,
+so by the spectral theorem its eigenvalues are real and can be ordered.
+
+Uses Mathlib's `Matrix.IsHermitian.eigenvalues₀`, which returns eigenvalues
+in decreasing order (antitone): index 0 is the largest, index (N-1) is the
+smallest. So E₀ = eigenvalues₀(N-1) and E₁ = eigenvalues₀(N-2).
+
+For L = 0, the Hilbert space is 1-dimensional (d⁰ = 1), so there are not
+enough eigenvalues for a gap; we return 0. -/
 noncomputable def LatticeHamiltonianDesc.finiteVolumeGap
-    (desc : LatticeHamiltonianDesc) (L : ℕ) : ℝ := sorry
-  -- SORRY STATUS: Finite-volume spectral gap value
-  -- DIFFICULTY: Medium (requires eigenvalue computation)
-  -- STRATEGY: Construct H_L as a Hermitian matrix, compute two smallest eigenvalues
-  -- REFERENCE: Standard quantum mechanics, e.g., Sakurai Ch. 1
-  -- DEPENDENCIES: Matrix.eigenvalues for Hermitian matrices from Mathlib
+    (desc : LatticeHamiltonianDesc) (L : ℕ) : ℝ :=
+  let N := desc.localDim ^ (L * L)
+  if hN : N < 2 then
+    -- Hilbert space too small (0 or 1 dimensional) — no gap
+    0
+  else
+    -- N ≥ 2, so we have at least 2 eigenvalues
+    let hHerm := desc.finiteVolumeHamiltonian_isHermitian L
+    let evals := hHerm.eigenvalues₀
+    -- eigenvalues₀ is antitone: evals ⟨0⟩ ≥ ... ≥ evals ⟨N-1⟩
+    -- E₀ (ground state) = evals ⟨N-1⟩ (smallest)
+    -- E₁ (first excited) = evals ⟨N-2⟩ (second smallest)
+    have hN₂ : 2 ≤ N := Nat.not_lt.mp hN
+    have hNpos : 0 < N := Nat.lt_of_lt_of_le (by norm_num : 0 < 2) hN₂
+    -- Rewrite Fintype.card (Fin N) = N for the index type
+    have hcard : Fintype.card (Fin N) = N := Fintype.card_fin N
+    -- Index of E₀ (ground state): last element, index N-1
+    let iE₀ : Fin (Fintype.card (Fin N)) := ⟨N - 1, by omega⟩
+    -- Index of E₁ (first excited): second-to-last element, index N-2
+    let iE₁ : Fin (Fintype.card (Fin N)) := ⟨N - 2, by omega⟩
+    evals iE₁ - evals iE₀
 
 /-- Whether a lattice Hamiltonian has a spectral gap in the thermodynamic limit.
     The gap survives if there exists Delta > 0 such that for all sufficiently
@@ -281,20 +337,6 @@ def LatticeHamiltonianDesc.finiteVolumeHasGap
     (desc : LatticeHamiltonianDesc) (L : ℕ) : Prop :=
   desc.finiteVolumeGap L > 0
 
-/-- A constant predicate is computable: by classical logic, P is either
-    true or false, and constant Bool functions are trivially computable. -/
-private theorem computablePred_const {α : Type*} [Primcodable α] (P : Prop) :
-    ComputablePred (fun (_ : α) => P) := by
-  rcases Classical.em P with hP | hP
-  · have : (fun (_ : α) => P) = fun _ => True := by ext; simp [hP]
-    rw [this]
-    exact ⟨fun _ => Decidable.isTrue trivial,
-      by simp only [decide_true]; exact Computable.const true⟩
-  · have : (fun (_ : α) => P) = fun _ => False := by ext; simp [hP]
-    rw [this]
-    exact ⟨fun _ => Decidable.isFalse id,
-      by simp only [decide_false]; exact Computable.const false⟩
-
 /-- **Size matters for decidability.**
 
 The spectral gap of a FINITE lattice is always computably decidable
@@ -309,35 +351,20 @@ The statement uses `ComputablePred` to express that, for each fixed
 lattice size L, there is an algorithm that decides whether the
 finite-volume Hamiltonian has a spectral gap. This contrasts sharply
 with `spectral_gap_undecidable`, which shows the thermodynamic limit
-version is NOT computable.
-
-## Proof note (current state)
-
-The current proof exploits the fact that `finiteVolumeGap` is sorry'd,
-making the predicate `fun desc => desc.finiteVolumeHasGap L` a constant
-function (all `desc` yield the same sorry'd ℝ value). A constant predicate
-is trivially `ComputablePred` via `Computable.const`.
-
-**This proof will break (and should be rewritten) when `finiteVolumeGap`
-is properly defined.** The intended proof for a non-sorry'd version would:
-1. Construct H_L as a d^(L²) × d^(L²) Hermitian matrix
-2. Compute eigenvalues via the characteristic polynomial
-3. Compare the two smallest eigenvalues (decidable for algebraic numbers)
-
-The `#print axioms` output correctly shows `sorryAx` (through `finiteVolumeGap`). -/
+version is NOT computable. -/
 theorem finite_lattice_gap_decidable (L : ℕ) (_hL : 0 < L) :
     ComputablePred (fun desc : LatticeHamiltonianDesc =>
       desc.finiteVolumeHasGap L) := by
-  -- Currently, finiteVolumeGap is sorry'd, so the predicate is constant:
-  -- desc.finiteVolumeGap L reduces to @sorryAx ℝ true for all desc.
-  -- This makes the predicate a constant function, which is ComputablePred.
-  -- When finiteVolumeGap is properly defined, this proof must be replaced
-  -- with one that constructs the actual finite-dimensional eigenvalue algorithm.
-  have key : (fun desc : LatticeHamiltonianDesc => desc.finiteVolumeHasGap L) =
-      fun _ => (⟨2, le_refl 2⟩ : LatticeHamiltonianDesc).finiteVolumeHasGap L := by
-    ext desc; rfl
-  rw [key]
-  exact computablePred_const _
+  sorry
+  -- SORRY STATUS: Finite-lattice gap decidability
+  -- DIFFICULTY: Hard (requires computable eigenvalue algorithm)
+  -- STRATEGY: For each desc, construct H_L as a d^(L²) × d^(L²) Hermitian
+  --   matrix. Eigenvalues of Hermitian matrices over ℂ are computable via
+  --   the characteristic polynomial (algebraic numbers are decidably ordered).
+  --   Compare the two smallest eigenvalues to decide the gap.
+  -- REFERENCE: Standard computational linear algebra; Cubitt et al. Sec. 2
+  -- DEPENDENCIES: Computable eigenvalue extraction for Hermitian matrices,
+  --   which requires LatticeHamiltonianDesc to encode the interaction data
 
 end PhysProof
 
