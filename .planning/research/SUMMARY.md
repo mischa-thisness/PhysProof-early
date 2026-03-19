@@ -1,181 +1,201 @@
 # Project Research Summary
 
-**Project:** PhysProof Proof Integrity Audit
-**Domain:** Lean4 proof integrity auditing for a large-scale physics formalization
-**Researched:** 2026-03-17
+**Project:** PhysProof Dashboard Overhaul v2.0
+**Domain:** Responsive, themed, performant Cloudflare Worker SPA dashboard
+**Researched:** 2026-03-19
 **Confidence:** HIGH
 
 ## Executive Summary
 
-PhysProof is a 60+ file Lean4 formalization project with 119 open sorrys and 162 resolved, targeting the Yang-Mills mass gap problem. The central integrity challenge is not sorry count but sorry quality: session 049 discovered that several theorems marked "proved" are mathematically empty. Their conclusions are literally `True`, or their existentials carry no predicate content (`exists! E, True`). These are not cosmetic issues. A "spectral theorem" stating `exists! E, True` is indistinguishable from a correctly proved result in build output, yet encodes zero mathematical content. The audit must find and classify every instance of this pattern across the full codebase.
+The PhysProof dashboard is a 5367-line single-file Cloudflare Worker serving an SVG dependency graph, live activity feed, and session journals at physproof.thisness.us. The overhaul targets six areas: responsive mobile layout, dark/light theming, animation performance, accessibility (ARIA + keyboard navigation), SEO (OpenGraph meta tags), and code maintainability (module splitting). The stack recommendation is emphatic: no new dependencies, no frameworks, no build tools beyond what Cloudflare Workers already provide. Every improvement uses native CSS features (`light-dark()`, container queries, `prefers-reduced-motion`) and native browser APIs. The existing vanilla JS architecture is sound; the problem is organizational (one file) and visual (dark-only, not responsive, not accessible), not technological.
 
-The recommended approach is a four-phase system building progressively: first deploy existing tools (built-in Lean4/Batteries/Mathlib commands already available via project dependencies), then build custom linters for the detection gaps that no existing tool covers, then trace sorry chains for priority ordering, then wire findings into the dashboard and automate regression prevention. The critical technical insight is that shell-script token scanning (the current approach in `sorry-scan.sh`) cannot detect vacuous predicates or type-level sorrys. These require AST-level inspection inside Lean's `MetaM` monad via a custom `@[env_linter]`.
+The recommended approach is a six-phase build with a critical ordering constraint: the theming infrastructure (extracting 246+ hardcoded hex colors from JS-generated SVG into CSS custom properties) must happen before the theme toggle, and the build pipeline decision (single file vs. esbuild bundling) must happen before any code splitting. The largest single work item is not adding features -- it is the preparatory refactor of moving inline color values to CSS classes so that theming, responsiveness, and accessibility improvements have a clean foundation. Phases 2 through 4 (theming, mobile layout, animation performance) can proceed in parallel after the build pipeline is established, with accessibility and SEO as a final polish pass.
 
-The principal risk is that the vacuous theorem problem is novel enough that no existing tool in the Lean4/Batteries/Mathlib ecosystem handles it. The `synTaut` linter catches syntactic tautologies (`e1 = e1`) but not `ExistsUnique E, True` or `covariance : True := trivial`. A custom linter must be built. The secondary risk is false confidence from `#print axioms` alone: it is blind to theorems that quantify over sorry'd types. Both risks are well-understood and addressed by the recommended architecture.
+The key risks are: (1) the SVG graph uses a hand-computed coordinate system that cannot reflow with CSS alone -- mobile requires either a JS-driven re-render or an alternative simplified view; (2) the deploy script (`make deploy`) only supports single-file upload via Cloudflare API, so any module splitting must produce a bundled output; (3) 14+ continuous CSS animations cause measurable CPU drain via non-GPU-compositable properties (`stroke-dashoffset`, `fill`), and the codebase has zero `prefers-reduced-motion` handling. All three risks have clear, documented solutions.
 
 ## Key Findings
 
 ### Recommended Stack
 
-The stack divides into three tiers. Tier 1 is already available through existing Mathlib and Batteries dependencies -- no installation required. Key tools: `#print sorries` (Mathlib.Util.PrintSorries, added 2025; shows exact sorry expressions with types and editor go-to-definition), `assert_no_sorry` (Mathlib.Util.AssertNoSorry; fails `lake build` if sorry reappears in a guarded theorem), `Lean.collectAxioms` (MetaM API; bug-fixed in Lean 4.23.0 PR #8842 to correctly traverse axiom references), and the `@[env_linter]` extension point (Batteries; full `MetaM` access to `Expr`, types, and values, enabling vacuous predicate detection). Tier 2 adds `lean4checker` (official leanprover tool; independent kernel replay of `.olean` files, catching metaprogramming-induced inconsistencies). Tier 3 requires custom tools to be built for PhysProof-specific checks (vacuous proof linter, sorry chain analyzer, axiom sweep script, sorry type classifier).
+No new runtime dependencies. The entire overhaul uses native browser APIs and CSS features with 96%+ browser support. The only potential tooling addition is `esbuild` as a build-time bundler (already used internally by Wrangler) if module splitting is pursued. Cloudflare Workers limits are not a concern: the current 290 KB gzipped file has ample headroom against the 3 MB free-plan limit.
 
 **Core technologies:**
-- `@[env_linter]` (Batteries.Tactic.Lint): custom linters with full `MetaM` access -- the only way to reliably detect vacuous predicates and sorry'd definitions returning `Type`
-- `assert_no_sorry` (Mathlib.Util.AssertNoSorry): build-time guard; place in the same file as the guarded theorem to avoid import-order sensitivity
-- `Lean.collectAxioms` (Lean4 MetaM API): programmatic axiom tracing for whole-project sorry chain analysis; requires Lean >= 4.23.0
-- `#print sorries` (Mathlib.Util.PrintSorries): shows which specific sorry a theorem depends on, with types; far more useful than raw `#print axioms` output
-- `lean4checker` (leanprover/lean4checker): independent kernel replay; add to CI pipeline, not every local build
-- Extended `.sorry-db`: add `audit_severity`, `is_vacuous`, `axiom_deps`, `sorry_chain_depth`, `downstream_dependents` fields to the existing database; extend rather than replace
+- CSS `light-dark()` + `color-scheme`: theme toggle without duplicate rulesets -- 96%+ browser support, eliminates the need for `@media (prefers-color-scheme)` blocks for every property
+- CSS Container Queries: component-level responsive adaptation (detail panel, live feed) -- 96%+ support, makes components work correctly in both 1-column and 2-column layouts
+- `prefers-reduced-motion` media query: accessibility and performance in 5-10 lines of CSS -- covers 14+ continuous animations, WCAG 2.1 SC 2.3.3 compliance
+- CSS Grid consolidated breakpoints (3 tiers: mobile <640px, tablet 640-1024px, desktop >1024px): replaces 9 fragmented `@media` queries with a coherent responsive strategy
+- Workers Cache API (`caches.default`): edge-level caching for KV reads and SPA HTML response -- the SPA HTML currently has no `Cache-Control` header at all
+- esbuild (optional, build-time only): module bundling if code splitting is pursued -- zero-config, sub-millisecond bundling, what Wrangler uses internally
 
-**Version requirement:** Lean toolchain must be >= 4.23.0 for `collectAxioms` correctness. PhysProof uses Mathlib v4.29.0-rc6, which satisfies this.
+**Anti-stack (explicitly rejected):** React/Svelte/Vue (no framework constraint), Tailwind (requires build step), PostCSS/Sass (native CSS nesting now at 96%+), GSAP/animation libraries (fix is CSS property choice, not a library), polyfills for `light-dark()` or container queries (4% fallback is acceptable).
 
 ### Expected Features
 
 **Must have (table stakes):**
-- Vacuous proof detection -- the project's defining problem; no existing tool covers `ExistsUnique E, True`, `covariance : True := trivial`, or theorems proved by `trivial` whose names imply real content; requires custom `@[env_linter]`
-- `#print axioms` sweep -- standard Lean4 practice; currently done for 3 theorems in YangMillsMassGap.lean; must be systematized across all 60+ files
-- Sorry chain tracing -- "proved" theorems that transitively depend on sorry'd lemmas are not actually proved; `collectAxioms` builds these dependency chains
-- Sorry'd type/instance detection -- `def Foo : Type := sorry` and `instance : SomeClass X := sorry` are categorically more dangerous than sorry'd proofs; `#print axioms` does NOT catch theorems about sorry'd types (see Pitfall 1)
-- Severity classification -- four levels: CRITICAL (vacuous theorems, sorry'd types, poisoned instances), HIGH (sorry chains, `True` placeholder axioms), MEDIUM (weak conditions like W3 checking only P0 >= 0), LOW (documentation gaps)
-- Build-time sorry guards (`assert_no_sorry`) on all 162 resolved theorems to prevent regression
+- Mobile-responsive layout -- 50%+ of web traffic; current graph view collapses badly below 800px
+- `prefers-reduced-motion` support -- zero handling today; WCAG violation; battery drain on mobile
+- Dark/light theme toggle -- currently hardcoded dark-only; unusable in bright environments
+- OpenGraph meta tags -- links shared on Slack/Discord/Twitter show no preview
+- Fix SVG animation CPU spike -- `stroke-dashoffset` and `fill` animations trigger repaint storms
+- ARIA labels on interactive elements -- only 3 elements have ARIA attributes; 8 modals lack focus trapping
+- View-specific caching headers -- SPA HTML has no `Cache-Control`; every page view hits the Worker cold
 
 **Should have (differentiators):**
-- Sorry contagion map: for each open sorry, how many downstream theorems become unprovable if it is not resolved; enables priority ordering by impact
-- Honest sorry classification: extend `.sorry-db` schema with `honesty` field distinguishing `millennium` (open problems), `hard` (known but unformalized), `infrastructure` (provable with effort), `dishonest` (vacuous or placeholder)
-- Regression prevention CI gate: `assert_no_sorry` guards in source files plus a `make end` check warning on new `True` conclusions
-- Per-module health indicators (green/yellow/red) on the existing physproof.thisness.us dashboard, driven by the extended `.sorry-db`
+- Touch-optimized graph interaction (pan + pinch-to-zoom on mobile SVG)
+- Keyboard navigation for graph nodes (arrow-key traversal, Enter/Space activation)
+- Font loading optimization (subset JetBrains Mono, defer render-blocking Google Fonts CSS)
+- Per-route OpenGraph tags (different metadata for `/`, `/live`, `/learn`)
+- Responsive typography with `clamp()` (smooth scaling without breakpoint jumps)
+- Smooth theme transition (CSS transitions on background/color during toggle)
 
 **Defer (v2+):**
-- LeanDepViz/LeanParanoia integration -- powerful zone-based policies but Mathlib v4.29.0-rc6 compatibility is unverified; do a 1-2 hour spike before committing engineering effort
-- Physics-math fidelity checking -- highest scientific value (W3 checks only P0 >= 0 instead of forward light cone; W6 covariance is `True`) but requires per-axiom domain expertise; do incrementally across future proof sessions, not as a bounded audit phase
-- Zone-based audit policies (strict/normal/frontier) -- premature until first full audit categorizes the boundary
-
-**Anti-features (explicitly excluded):**
-- Auto-fix proofs: the audit should flag and prioritize; humans write the proofs
-- Auto-strengthen weak axioms: getting physics axioms right requires domain expertise and literature review
-- Full Mathlib dependency graph: scope all tools to the `PhysProof.*` namespace only
+- Code splitting via ES modules -- highest DX impact but also highest risk (deploy pipeline); defer until single-file becomes a concrete bottleneck
+- Service Worker for offline -- live dashboard showing stale data is misleading
+- WebSocket for real-time -- current 5-30s polling is adequate for event frequency
+- Custom color theme picker -- exponential testing surface; two themes are manageable
 
 ### Architecture Approach
 
-The audit system has three layers that extend existing infrastructure rather than replacing it. Layer 1 (Lean-side, runs during `lake build`): custom `@[env_linter]` linters in `PhysProof/Lint/` plus `assert_no_sorry` guards in individual source files. Layer 2 (external scripts, runs as CI/make targets): extended `sorry-scan.sh`, new `axiom-sweep.sh`, new `audit-report.py`, and optionally `lean4checker`. Layer 3 (dashboard): the existing `.sorry-db` JSON schema gains audit fields; `push-dashboard.sh` syncs them to the Cloudflare Worker. The key architectural constraint is that `@[env_linter]` linters only run on the current module during elaboration -- for project-wide auditing, a dedicated `PhysProof/Lint/RunAll.lean` must import all modules and invoke `#lint in PhysProof`.
+The restructuring preserves the existing Cloudflare Worker single-file deployment model. If module splitting is pursued, esbuild bundles multiple source files into a single `dist/index.js` output that the deploy script uploads. CSS remains inline in HTML template literals (correct for this architecture -- zero additional HTTP requests). The SPA client-side router, KV data flow, API endpoint signatures, and sync scripts (`push-dashboard.sh`, `emit.sh`) remain unchanged. The key architectural decision is whether to split the monolith into ~15-20 ES modules with esbuild bundling (Path B) or keep a single file organized with section markers (Path A). Path B is recommended for long-term maintainability but carries deploy-pipeline risk; Path A is safer but does not improve the DX problem.
 
-**Major components:**
-1. `PhysProof/Lint/VacuousProof.lean` -- `@[env_linter]` detecting `ExistsUnique E, True`, `Exists Phi, True`, structure fields typed `True`, theorems proved by `trivial` with non-trivial names; uses WHNF reduction to check whether predicates reduce to `True`
-2. `PhysProof/Lint/SorryDef.lean` -- `@[env_linter]` detecting `def Foo : Type := sorry` and sorry'd typeclass instances; checks `Expr.hasSorry` on `defnInfo.value` for definitions returning `Type/Sort`
-3. `PhysProof/Lint/AxiomSweep.lean` -- custom `elab "#axiom_sweep"` command iterating over `PhysProof.*` using `Lean.collectAxioms`; outputs unexpected axiom dependencies (anything beyond `propext`, `Quot.sound`, `Classical.choice`, `sorryAx`)
-4. `PhysProof/Lint/AuditGuards.lean` -- collects all `assert_no_sorry` guards for theorems with `.sorry-db` status "done"
-5. Extended `.sorry-db` -- adds `audit_severity`, `is_vacuous`, `axiom_deps`, `sorry_chain_depth`, `downstream_dependents` fields; backward-compatible extension
-6. `scripts/audit-report.py` -- aggregates `.sorry-db` audit fields into a structured prioritized report fed into `make end` output
+**Major components (after restructuring):**
+1. `src/index.js` (entry point) -- Worker fetch handler, route dispatch, CORS, auth
+2. `src/html/shell.js` -- SPA HTML generation, all CSS concatenation from style modules
+3. `src/views/graph.js` -- SVG graph rendering, node interaction, detail panel, layout algorithm
+4. `src/views/live.js` -- Live feed rendering, event display, sysmetrics widget
+5. `src/styles/theme.js` -- CSS custom property definitions for both themes, toggle logic
+6. `src/styles/responsive.js` -- Consolidated media queries, container queries
+7. `src/api/routes.js` -- All `/api/*` handlers extracted from monolith
+8. `src/lib/state.js` -- Centralized mutable state, data fetching
 
 ### Critical Pitfalls
 
-1. **`#print axioms` is blind to sorry'd types** -- a theorem `theorem foo (x : BoseFockSpace h) : P x` is vacuously true if `BoseFockSpace : Type := sorry`, because the type is uninhabited, but `#print axioms foo` will NOT show `sorryAx`. Build a separate scan using `Expr.hasSorry` on `defnInfo.value` for definitions with non-`Prop` return types.
+1. **Hardcoded colors in JS-generated SVG resist theming** -- 246+ inline `style=` attributes with hex colors, plus `STATUS_COLORS` and `PHASE_COLORS` as JS constants. Extracting these to CSS classes/variables is the prerequisite for theming. Do this BEFORE implementing the toggle.
 
-2. **`@[env_linter]` only covers the current module** -- linters do not retroactively check already-compiled files. For project-wide auditing, create `PhysProof/Lint/RunAll.lean` that imports all modules and runs `#lint in PhysProof`; this is slow and suited for CI/nightly, not every build.
+2. **Deploy script only supports single-file upload** -- `deploy-dashboard.sh` uses raw `curl PUT` with one `-F` flag. Module splitting without updating the deploy script will silently break production. Decide single-file vs. bundled output in Phase 0.
 
-3. **`synTaut` does not detect vacuous theorems** -- `synTaut` catches `e1 = e2` where `e1` and `e2` are identical expressions. It does not catch `ExistsUnique E, True`, `Exists Phi, True`, or `covariance : True := trivial`. Do not mistake a clean `synTaut` result for absence of vacuous theorems.
+3. **SVG `stroke-dashoffset` animation triggers CPU repaint storm** -- 14+ continuous animations using non-GPU-compositable properties. Combined with zero `prefers-reduced-motion` handling, this causes 30-60% idle CPU on mobile. Fix: replace with `transform`/`opacity` animations; add reduced-motion media query.
 
-4. **`assert_no_sorry` is import-order sensitive** -- place guards in the same file as the guarded declaration, not in a separate audit file. For CI, always build from a clean state to avoid stale `.olean` files masking sorry reappearance.
+4. **Theme toggle without inline style migration creates "Frankenstein" UI** -- Inline styles have highest CSS specificity (1-0-0-0). The theme will change backgrounds but leave panels, modals, and graph elements stuck on dark colors. Must migrate inline color styles to classes first.
 
-5. **Custom linters produce false positives on auto-generated declarations** -- Lean auto-generates equation lemmas, recursors, `SizeOf` instances, and match functions. Every custom linter must call `isAutoDecl declName` at the start and return `none` for auto-generated names. All Batteries/Mathlib linters follow this pattern.
+5. **SVG graph coordinate system breaks on responsive reflow** -- The graph layout is hand-computed in JS, not CSS-reflowable. Responsive CSS changing the container width requires a full JS re-render, not CSS adaptation. On mobile (<400px), consider replacing the 2D graph with a simplified phase-progress list view.
 
 ## Implications for Roadmap
 
-Based on combined research, the audit work divides into four sequential phases. Tools before findings; classification before chain analysis; chain analysis before prevention. Each phase has clear prerequisites and deliverables.
+Based on combined research, six phases with a critical dependency chain. The hardest work is Phase 2 (theming infrastructure), not because CSS custom properties are complex, but because extracting 246+ inline colors from a 5400-line file is labor-intensive and error-prone. The highest-impact quickest win is Phase 1's `prefers-reduced-motion` (5 lines of CSS).
 
-### Phase 1: Deploy Existing Tools
+### Phase 0: Architecture Decision + Build Pipeline
+**Rationale:** The deploy-pipeline constraint shapes every subsequent phase. Decide single-file vs. esbuild bundling before writing any code. If bundling, set up esbuild, update `deploy-dashboard.sh`, verify `make deploy` works with the new path.
+**Delivers:** Working build pipeline (esbuild config + updated deploy script) OR confirmed single-file approach with section markers. Size monitoring added to deploy script (`gzip -c | wc -c` with 400KB warning threshold).
+**Addresses:** Deploy constraint resolution (FEATURES: code splitting foundation)
+**Avoids:** Pitfall 2 (deploy breaks with multi-file); Pitfall 5 (size budget monitoring from day one)
 
-**Rationale:** Use what already exists before building anything new. Deploying `assert_no_sorry` on all 162 resolved theorems and running `#print axioms` systematically requires no new code and reveals the baseline state. This phase may surface issues that change the design of custom linters built in Phase 2.
-**Delivers:** `assert_no_sorry` guards on all 162 resolved theorems; `#guard_msgs in #print axioms` assertions on all milestone theorems; `#lint` run project-wide with warnings inventoried; `lean4checker` added to build pipeline; `PhysProof/Lint/RunAll.lean` file for project-wide linting.
-**Addresses:** Basic audit visibility, regression prevention foundation, sorry'd type detection (partial -- `#print opaques` supplements `#print axioms`).
-**Avoids:** Pitfall 6 (`assert_no_sorry` import sensitivity -- place in source files); Pitfall 4 (`collectAxioms` bug -- verify Lean >= 4.23.0 before relying on programmatic axiom tracing).
+### Phase 1: Theming Infrastructure (Inline Style Migration)
+**Rationale:** This is the prerequisite for both theming (Phase 2) and responsive layout (Phase 3). Must happen first because it changes how every color is referenced in the codebase. The dark theme should look identical before and after this refactor -- zero visual change.
+**Delivers:** All inline color styles migrated to CSS classes using existing custom properties. `STATUS_COLORS` and `PHASE_COLORS` moved from JS constants to CSS custom properties readable via `getComputedStyle()`. SVG graph colors using `class=` attributes instead of `fill="#hex"`. Target: `grep -c 'style="[^"]*#[0-9a-fA-F]' index.js` returns < 10. `prefers-reduced-motion` media query added (5 lines, zero risk, immediate accessibility win).
+**Addresses:** Table stakes: fix SVG animation CPU spike (partial -- reduced-motion), ARIA groundwork
+**Avoids:** Pitfall 1 (hardcoded colors); Pitfall 4 (Frankenstein UI)
 
-### Phase 2: Build Custom Linters
+### Phase 2: Dark/Light Theme Toggle
+**Rationale:** Depends on Phase 1 completing the inline-to-class migration. With colors already in CSS custom properties, adding a light theme is defining a second set of variable values and wiring a toggle button.
+**Delivers:** `color-scheme` + `light-dark()` CSS for all semantic tokens. System preference detection (`prefers-color-scheme`). Manual toggle button with `localStorage` persistence. FOUC prevention script in `<head>`. SVG graph fully themed in both modes.
+**Addresses:** Table stakes: dark/light theme toggle. Differentiator: smooth theme transition (optional polish).
+**Avoids:** Pitfall 4 (Frankenstein UI -- Phase 1 already cleaned inline styles)
 
-**Rationale:** Two detection gaps cannot be filled by existing tools: vacuous predicate detection and sorry'd type detection. These are the most dangerous integrity problems in the codebase. Building them requires the `@[env_linter]` framework, which is well-documented and has 15+ existing linters as implementation patterns.
-**Delivers:** `VacuousProof.lean` linter detecting all 8 identified patterns (vacuous existentials, `True` predicates, `trivial` proofs with non-trivial names); `SorryDef.lean` linter detecting sorry'd definitions returning `Type/Sort`; `AxiomSweep.lean` batch command; complete catalog of all instances in the codebase with severity classifications.
-**Uses:** `@[env_linter]` (Batteries), `Expr.hasSorry`, `whnf` for WHNF reduction of predicates, `isAutoDecl` for false positive suppression.
-**Avoids:** Pitfall 3 (synTaut confusion -- the vacuous linter handles different patterns entirely); Pitfall 7 (false positives -- use `isAutoDecl`).
+### Phase 3: Mobile Responsiveness
+**Rationale:** Can proceed in parallel with Phase 2 after Phase 1, but benefits from theme variables being established. Consolidates 9 fragmented media queries into 3 clean breakpoints. The SVG graph needs special handling -- it cannot CSS-reflow.
+**Delivers:** Consolidated 3-tier breakpoints (mobile/tablet/desktop). Bottom-drawer detail panel on mobile. Graph container responsive sizing. Alternative simplified view for very narrow screens (<400px). Touch-optimized graph (pan/pinch-to-zoom) as stretch goal.
+**Addresses:** Table stakes: mobile-responsive layout. Differentiator: touch graph interaction.
+**Avoids:** Pitfall 7 (SVG coordinate system breaks on reflow -- use JS re-render, not CSS scaling)
 
-### Phase 3: Sorry Chain Analysis
+### Phase 4: Animation Performance
+**Rationale:** Can proceed in parallel with Phases 2-3 after Phase 1. `prefers-reduced-motion` is already shipped in Phase 1; this phase fixes individual animations for all users.
+**Delivers:** `stroke-dashoffset` replaced with GPU-compositable `transform` animations. `node-spin-color` `fill` cycling replaced with `filter: hue-rotate()` or removed. Ant swarm gated behind `IntersectionObserver` + visibility check. `will-change` removed from idle elements. Animation budget: max 5 continuously-running CSS animations.
+**Addresses:** Table stakes: fix SVG animation CPU spike. Performance target: <10% idle CPU.
+**Avoids:** Pitfall 3 (repaint storm from non-compositable properties)
 
-**Rationale:** Once individual issues are classified, the question becomes priority ordering. A sorry that blocks 20 downstream theorems is more urgent than one that blocks 2. `Lean.collectAxioms` provides the raw data; building the reverse dependency graph and computing contagion scores enables informed prioritization.
-**Delivers:** Transitive sorry dependency graph; per-sorry contagion score (count of downstream dependents); sorry chain depth per theorem; extended `.sorry-db` with `sorry_chain_depth` and `downstream_dependents` fields; `audit-report.py` generating a prioritized fix list; honest sorry classification (`millennium` / `hard` / `infrastructure` / `dishonest`) across all 119 open sorrys.
-**Uses:** `Lean.collectAxioms`, `getUsedConstants`, extended `.sorry-db` schema.
-**Avoids:** Pitfall 1 (type-level sorry blind spot -- Phase 2's SorryDef linter provides the sorry'd type catalog that Phase 3 must include in contagion analysis).
+### Phase 5: Accessibility
+**Rationale:** Depends on Phases 2-3 (theme toggle needs ARIA, mobile drawer needs focus management). Additive changes -- no existing behavior modified.
+**Delivers:** `trapFocus()` utility for all 8 modals. Focus restoration on modal close. Keyboard navigation on graph nodes (arrow keys + Enter/Space). `aria-live="polite"` on detail panel and live feed. Skip-to-content link. `:focus-visible` styling. `aria-current="page"` on active nav. WCAG AA contrast verification for both themes.
+**Addresses:** Table stakes: ARIA labels, keyboard navigation. Differentiator: keyboard graph navigation.
+**Avoids:** Pitfall 6 (ARIA without behavioral contracts -- trapFocus utility before ARIA attributes)
 
-### Phase 4: Dashboard Integration and Ongoing Prevention
-
-**Rationale:** A one-time audit decays in an active codebase (51 sessions completed, more ongoing). Findings must surface in the existing dashboard and prevention must be automated into the build pipeline before the audit's value erodes.
-**Delivers:** Per-module health indicators (green/yellow/red) on physproof.thisness.us; `make end` warning on new `True` conclusions or sorry'd types introduced in the session; `lean4checker` running in CI on every push; LeanDepViz compatibility spike (1-2 hours) to assess zone-based policy feasibility.
-**Uses:** Extended `.sorry-db`, `push-dashboard.sh`, `lean4checker`, existing Cloudflare Worker dashboard.
-**Avoids:** Pitfall 9 (LeanParanoia zone configuration complexity -- start with lean4checker alone, evaluate LeanDepViz as a future addition only if the spike confirms compatibility).
+### Phase 6: SEO, Caching, and Polish
+**Rationale:** Final pass after all structural work is stable. Low risk, high impact for discoverability and performance.
+**Delivers:** OpenGraph meta tags (dynamic counts from KV). Per-route OG tags. `Cache-Control` on SPA HTML (`max-age=60, stale-while-revalidate=300`). Edge caching via Workers Cache API for KV reads. Font loading optimization (async Google Fonts, subset to 2 weights). CDN resilience (DOMPurify/KaTeX graceful degradation with `typeof` guards). SRI hashes on CDN `<script>` tags.
+**Addresses:** Table stakes: OpenGraph, caching. Differentiator: per-route OG, font optimization.
+**Avoids:** Pitfall 8 (CDN render blocking -- async font load, script guards)
 
 ### Phase Ordering Rationale
 
-- Phase 1 before Phase 2: deploying existing tools may reveal issues that change the linter design; avoid building linters that duplicate what `#lint` already catches
-- Phase 2 before Phase 3: sorry chain analysis requires knowing which sorrys are problematic (vacuous, type-level) to compute meaningful contagion scores
-- Phase 3 before Phase 4: dashboard health indicators require the chain depth and contagion data from Phase 3; regression prevention requires knowing which patterns to check for
-- Physics-math fidelity checking (W3 light cone, W6 covariance) is intentionally deferred as ongoing work within future proof sessions, not a bounded audit phase -- it requires per-axiom domain expertise
+- **Phase 0 before everything:** The deploy pipeline decision is a constraint that shapes whether code lives in one file or many. Building features on the wrong assumption wastes work.
+- **Phase 1 before Phases 2-4:** Inline style migration is the prerequisite for theming AND responsive layout AND animation fixes. Without it, each subsequent phase fights CSS specificity instead of building features.
+- **Phases 2, 3, 4 in parallel after Phase 1:** Theming, responsive layout, and animation performance have no interdependencies. They touch different CSS concerns (color tokens, layout grid, keyframes). This is the natural parallelization point.
+- **Phase 5 after Phases 2-3:** Accessibility requires the theme toggle (ARIA for toggle) and mobile layout (focus management for bottom drawer) to exist.
+- **Phase 6 last:** SEO and caching are polish. They benefit from all views being finalized so OG tags and cache strategies are stable.
 
 ### Research Flags
 
 Phases likely needing deeper research during planning:
-- **Phase 2 (vacuous linter Expr patterns):** The skeleton implementation exists (see STACK.md), but the exact WHNF reduction patterns for detecting `True` predicates in arbitrary positions (nested under `ExistsUnique`, inside conjunction, as structure fields typed `True`) need implementation-time experimentation. Allocate extra iteration budget.
-- **Phase 4 (LeanDepViz spike):** Mathlib v4.29.0-rc6 compatibility is explicitly noted as uncertain in the LeanDepViz README. Confirm feasibility before committing to zone-based policies.
+- **Phase 1 (inline style migration):** The 246+ inline color references span JS string concatenation, SVG attribute generation, and embedded essay HTML. A systematic extraction strategy needs to be designed per-category (SVG fills vs. HTML inline styles vs. essay content). Allocate extra iteration for the graph rendering functions.
+- **Phase 3 (mobile graph alternative):** The decision between "simplified SVG with JS re-render at small sizes" vs. "replace graph with phase-progress bars on mobile" is a design decision that affects user experience significantly. Needs prototyping.
 
 Phases with standard patterns (skip research-phase):
-- **Phase 1:** All tools are documented and verified in source; deploying `assert_no_sorry` and `#guard_msgs` is mechanical work with no open questions.
-- **Phase 3:** `Lean.collectAxioms` API is well-documented; the batch command pattern has a complete skeleton in STACK.md. Straightforward implementation once Phase 2 delivers the sorry catalog.
-- **Phase 4 (lean4checker CI):** Single binary, no configuration. Installation steps are documented.
+- **Phase 0:** esbuild setup for Cloudflare Workers is well-documented. Deploy script change is mechanical.
+- **Phase 2:** `light-dark()` and `color-scheme` are well-documented with clear examples in MDN and web.dev. Standard theme toggle pattern.
+- **Phase 4:** GPU-compositable animation properties are thoroughly documented. `prefers-reduced-motion` is a 5-line pattern.
+- **Phase 5:** WAI-ARIA dialog modal pattern and focus trapping are standardized W3C patterns with reference implementations.
+- **Phase 6:** OpenGraph tags and Cache-Control headers are boilerplate.
 
 ## Confidence Assessment
 
 | Area | Confidence | Notes |
 |------|------------|-------|
-| Stack | HIGH | All Tier 1 tools verified against source code in `.lake/packages/`. lean4checker verified via GitHub. LeanDepViz compatibility is the only uncertainty. |
-| Features | HIGH | Feature analysis grounded in direct codebase inspection of SpectralTheorem.lean, StonesTheorem.lean, WightmanAxioms.lean, MassGapFromOS.lean -- real bugs, not hypothetical. |
-| Architecture | HIGH | Three-layer design follows Batteries/Mathlib linter implementation patterns. Extends existing PhysProof infrastructure (sorry-scan.sh, .sorry-db, push-dashboard.sh). |
-| Pitfalls | HIGH | Each pitfall verified against Lean4 source code or confirmed from session 049 audit findings. No speculative pitfalls. |
+| Stack | HIGH | All technologies verified against caniuse (96%+ support), MDN official docs, and Cloudflare official documentation. No speculative recommendations. Source code analysis confirms current state (14 CSS vars, 9 media queries, 14+ animations). |
+| Features | HIGH | Feature priorities grounded in direct source code analysis. Comparable dashboard analysis (GitHub Actions, Vercel, Grafana) validates feature expectations. Every "table stakes" item addresses a measurable gap. |
+| Architecture | HIGH | esbuild bundling is what Wrangler uses internally. CSS-as-JS-string-modules pattern is the standard Cloudflare Worker approach. Phase dependency graph derived from actual code dependencies (inline styles block theming, theming blocks accessibility). |
+| Pitfalls | HIGH | Each pitfall verified against source code (grep counts for inline styles, animation property analysis, deploy script inspection). Recovery strategies included. Pitfall-to-phase mapping provides clear prevention schedule. |
 
 **Overall confidence:** HIGH
 
 ### Gaps to Address
 
-- **Vacuous linter Expr patterns:** The exact WHNF patterns for detecting `True` predicates after normalization (especially inside `ExistsUnique`, conjunction, and structure fields) need experimentation during Phase 2 implementation. Budget for 2-3 iteration cycles.
-- **LeanDepViz Mathlib compatibility:** README notes ongoing work but does not confirm v4.29.0-rc6 support. Treat as a Phase 4 spike, not a planning assumption.
-- **`.sorry-db` schema migration backward compatibility:** The extended schema (new audit fields) must be validated against the existing Cloudflare Worker dashboard parsing before Phase 4 deployment. Test with a small pilot extension first.
-- **`#print sorries` behavior on sorry'd type chains:** It is unclear whether `#print sorries` surfaces sorry'd type definitions the same way as sorry'd proof terms. Test against a known case (the former `BoseFockSpace : Type := sorry` pattern) during Phase 1.
-- **`#lint` project-wide performance:** Running `#lint in PhysProof` on 60+ files with Mathlib imports may take many minutes. Measure before designing the CI cadence (every build vs. nightly).
+- **Mobile graph visualization design:** Whether to show a simplified SVG, a list view, or phase-progress bars on narrow screens is a UX design decision not resolved by technical research. Needs prototyping in Phase 3.
+- **esbuild + deploy script integration testing:** The deploy script change (Path B) should be tested against a trivial multi-module Worker before committing to module splitting. A 30-minute spike at the start of Phase 0 resolves this.
+- **Essay content theming:** The Fun-100-Done and Crazy-200-Done essays (360 lines of template literals) contain inline styles in their Markdown-to-HTML content. Whether to strip these during rendering or add them to CSS scope needs a case-by-case decision.
+- **Ant swarm preservation:** The ant swarm animation is described as "beloved." The performance fix (throttle + visibility gate) must preserve the animation's character while reducing CPU cost. This is an aesthetic judgment, not a technical one.
+- **Hypothes.is panel theming:** The CSS `filter: invert(0.92)` hack for dark mode will double-invert in light mode. Needs theme-aware conditional CSS for the Hypothesis embed.
 
 ## Sources
 
 ### Primary (HIGH confidence)
-- PhysProof codebase (direct analysis): SpectralTheorem.lean, StonesTheorem.lean, WightmanAxioms.lean, MassGapFromOS.lean, YangMillsMassGap.lean, scripts/sorry-scan.sh, .sorry-db
-- `Mathlib.Util.AssertNoSorry` -- verified at `.lake/packages/mathlib/Mathlib/Util/AssertNoSorry.lean`
-- `Mathlib.Util.PrintSorries` -- verified at `.lake/packages/mathlib/Mathlib/Util/PrintSorries.lean`
-- `Batteries.Tactic.PrintOpaques` -- verified at `.lake/packages/batteries/Batteries/Tactic/PrintOpaques.lean`
-- `Batteries.Tactic.PrintDependents` -- verified at `.lake/packages/batteries/Batteries/Tactic/PrintDependents.lean`
-- `Batteries.Tactic.Lint.*` -- verified at `.lake/packages/batteries/Batteries/Tactic/Lint/`
-- `Mathlib.Tactic.Linter.*` -- verified at `.lake/packages/mathlib/Mathlib/Tactic/Linter/`
-- [Lean4 Axioms Documentation](https://lean-lang.org/doc/reference/latest/Axioms/)
-- [Lean4 Validating Proofs](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
-- [Batteries.Tactic.Lint.Frontend docs](https://leanprover-community.github.io/mathlib4_docs/Batteries/Tactic/Lint/Frontend.html)
-- [Lean 4.23.0 Release Notes](https://lean-lang.org/doc/reference/latest/releases/v4.23.0/) -- collectAxioms bug fix PR #8842
+- PhysProof `dashboard/src/index.js` -- 5367 lines, direct source analysis (all counts and patterns verified)
+- PhysProof `scripts/deploy-dashboard.sh` -- deploy pipeline analysis
+- [Cloudflare Workers Limits](https://developers.cloudflare.com/workers/platform/limits/) -- 3MB gzip free, 10MB paid, 1s startup
+- [Cloudflare Workers Cache API](https://developers.cloudflare.com/workers/runtime-apis/cache/)
+- [Cloudflare Workers Bundling](https://developers.cloudflare.com/workers/wrangler/bundling/) -- esbuild default bundler
+- [MDN: light-dark()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark) -- 96%+ support
+- [MDN: CSS Container Queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries) -- 96%+ support
+- [MDN: prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)
+- [MDN: prefers-color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme)
+- [Chrome: Hardware-Accelerated Animations](https://developer.chrome.com/blog/hardware-accelerated-animations) -- GPU compositing for SVG
+- [W3C: WAI-ARIA 1.3](https://w3c.github.io/aria/) -- dialog modal pattern, focus trapping
+- [W3C: WCAG 2.1 SC 2.3.3](https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions.html) -- motion accessibility
+- [The Open Graph Protocol](https://ogp.me/)
+- [web.dev: CSS light-dark()](https://web.dev/articles/light-dark)
+- [web.dev: Font Best Practices](https://web.dev/font-best-practices/)
 
 ### Secondary (MEDIUM confidence)
-- [lean4checker](https://github.com/leanprover/lean4checker) -- official kernel replay tool; verified via GitHub, not yet installed in PhysProof
-- [LeanDepViz](https://github.com/cameronfreer/LeanDepViz) -- multi-checker framework with LeanParanoia; Mathlib v4.29.0-rc6 compatibility unverified
-- [LeanArchitect (arxiv:2601.22554)](https://arxiv.org/abs/2601.22554) -- automated blueprint generation; 2026 research, not yet widely adopted
-- [Growing Mathlib paper (arxiv:2508.21593)](https://arxiv.org/html/2508.21593v1) -- linting and code quality at scale in Mathlib
-- [lean-action](https://github.com/leanprover/lean-action) -- GitHub Actions CI for Lean, includes lean4checker integration
-- [csimp axiom smuggling issue #7463](https://github.com/leanprover/lean4/issues/7463) -- `@[csimp]` can smuggle unexpected axioms into proofs
+- [CSS-Tricks: Dark Mode Complete Guide](https://css-tricks.com/a-complete-guide-to-dark-mode-on-the-web/)
+- [Smashing Magazine: CSS GPU Animation](https://www.smashingmagazine.com/2016/12/gpu-animation-doing-it-right/)
+- [A11Y Collective: SVG Accessibility](https://www.a11y-collective.com/blog/svg-accessibility/)
+- [whitep4nth3r: Best theme toggle](https://whitep4nth3r.com/blog/best-light-dark-mode-theme-toggle-javascript/)
+- [DebugBear: Font Performance](https://www.debugbear.com/blog/website-font-performance)
 
 ### Tertiary (LOW confidence)
-- [lean-graph](https://github.com/patrik-cihal/lean-graph) -- visualization only, limited audit features
-- AxCal methodology (Schwarzschild Curvature Formalization paper) -- conceptual axiom categorization framework, not a tool
-- [LeanBlueprint](https://github.com/PatrickMassot/leanblueprint) -- project management via `\leanok` tags; complements but does not overlap with integrity auditing
+- [Chromium Bug 167569: stroke-dashoffset CPU](https://bugs.chromium.org/p/chromium/issues/detail?id=167569) -- confirms paint cost; browser-version-specific
+- Comparable dashboard analysis (GitHub Actions, Vercel, Grafana) -- feature expectations, not implementation details
 
 ---
-*Research completed: 2026-03-17*
+*Research completed: 2026-03-19*
 *Ready for roadmap: yes*
