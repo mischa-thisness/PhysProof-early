@@ -779,3 +779,9 @@ end FermiFockSpace
 
 end PhysProof
 
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+-- BoseFockSpace.vacuum transitively depends on sorry'd BosonNParticleSpace.instNormedAddCommGroup
+end PhysProof
+-- ============================================================

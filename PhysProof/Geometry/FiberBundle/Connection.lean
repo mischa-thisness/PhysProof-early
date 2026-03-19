@@ -599,5 +599,6 @@ assert_no_sorry ConnectionForm.localGaugePotential
 assert_no_sorry HorizontalPath
 assert_no_sorry LieAlgValued1Form
 assert_no_sorry fundamentalVectorField
+-- holonomy, holonomyGroup_one_mem, parallelTransport transitively depend on sorry'd horizontalLift_exists
 end PhysProof
 -- ============================================================

@@ -91,6 +91,21 @@ TRANSITIVE_SORRY_SKIP = {
     "lieDim_pos",
     # ScalarField: massShellRestriction depends on sorry'd measure infrastructure
     "massShellRestriction",
+    # SpectralMeasure: integralDomain depends on sorry'd integralLinearMap
+    "integralDomain",
+    # Connection: holonomy/parallelTransport depend on sorry'd horizontalLift_exists
+    "holonomy",
+    "holonomyGroup_one_mem",
+    "parallelTransport",
+    # MassGapFromLattice: latticeHamiltonian/latticeMassGap depend on sorry'd infra
+    "latticeHamiltonian",
+    "latticeMassGap",
+    # SpectralGapUndecidability: finiteVolumeGap depends on sorry'd finiteVolumeHamiltonian
+    "finiteVolumeGap",
+    # HarmonicOscillator: csInnerSeries_summable is private
+    "csInnerSeries_summable",
+    # Representations: mkRotationSU is private
+    "mkRotationSU",
 }
 GUARD_PATTERN = re.compile(r"^assert_no_sorry\s+(\S+)")
 NAMESPACE_PATTERN = re.compile(r"^namespace\s+(\S+)")

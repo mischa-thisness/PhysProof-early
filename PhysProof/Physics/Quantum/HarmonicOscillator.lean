@@ -810,5 +810,6 @@ assert_no_sorry hermiteFunction
 assert_no_sorry hermiteFunction_eigenstate
 assert_no_sorry hermiteFunction_smooth
 assert_no_sorry hermiteFunction_contDiff
+-- csInnerSeries_summable is private, cannot be referenced by assert_no_sorry
 end PhysProof
 -- ============================================================

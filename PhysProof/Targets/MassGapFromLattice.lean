@@ -565,5 +565,6 @@ namespace PhysProof
 assert_no_sorry TimesliceHilbert
 assert_no_sorry plaquetteHolonomy
 assert_no_sorry wilsonAction
+-- latticeHamiltonian and latticeMassGap transitively depend on sorry'd infrastructure
 end PhysProof
 -- ============================================================

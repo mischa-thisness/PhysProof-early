@@ -1140,5 +1140,6 @@ assert_no_sorry fundamentalRepSU_irreducible
 assert_no_sorry gluonRep_dim
 assert_no_sorry lieAlgebraOfAddCommGroup
 assert_no_sorry lieAlgebraOfModuleC
+-- mkRotationSU is private, cannot be referenced by assert_no_sorry
 end PhysProof
 -- ============================================================

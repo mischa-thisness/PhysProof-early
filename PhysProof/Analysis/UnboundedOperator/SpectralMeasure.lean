@@ -70,6 +70,7 @@ import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Topology.Algebra.Module.Basic
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -530,3 +531,10 @@ structure JointSpectralMeasure {H : Type*} [NormedAddCommGroup H]
 #check @JointSpectralMeasure
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+-- integralDomain transitively depends on sorry'd integralLinearMap
+end PhysProof
+-- ============================================================
