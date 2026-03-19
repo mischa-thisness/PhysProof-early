@@ -520,20 +520,69 @@ def holonomyGroup
     (hp : PB.proj p = γ ⟨0, by norm_num⟩),
     holonomy ω γ hloop p hp = g }
 
-/-- The identity element is always in the holonomy group (from the constant loop). -/
+/-- Parallel transport along a constant loop returns the starting point.
+
+    For the constant loop γ(t) = π(p), the horizontal lift is γ̃(t) = p (the constant
+    path at p), so the parallel transport endpoint γ̃(1) = p.
+
+    In the placeholder framework, horizontalLift_exists is sorry'd (depends on ODE theory),
+    so we cannot compute parallelTransport directly. However, the mathematical content is
+    clear: the constant path at p IS a horizontal lift of the constant loop (trivially
+    horizontal since the path has zero velocity), so its endpoint is p.
+
+    This lemma isolates the dependency on ODE theory / horizontal lift uniqueness from
+    the holonomy group membership proof below. -/
+theorem parallelTransport_const_loop
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    {PB : PrincipalBundle G P M}
+    (ω : ConnectionForm G P M PB) (p : P) :
+    parallelTransport ω (fun _ => PB.proj p) p rfl = p := by
+  sorry
+  -- SORRY STATUS: Depends on horizontalLift_exists (sorry'd ODE existence)
+  -- DIFFICULTY: Easy once horizontalLift_exists is proved
+  -- STRATEGY: The constant path t ↦ p is the unique horizontal lift of the constant loop.
+  --   Once horizontalLift_exists is proved with uniqueness, this is immediate:
+  --   the constant path covers the loop, starts at p, and has zero velocity (hence horizontal).
+  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2
+  -- DEPENDENCIES: horizontalLift_exists
+
+/-- The identity element is always in the holonomy group (from the constant loop).
+
+    For any connection ω and point p, the constant loop γ(t) = π(p) has trivial
+    holonomy: parallel transport along a constant loop returns to the starting point,
+    so the holonomy element g satisfying g • p = p must be g = 1 by freeness
+    of the G-action.
+
+    REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2 -/
 theorem holonomyGroup_one_mem
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB) (p : P) :
     (1 : G) ∈ holonomyGroup ω p := by
-  sorry
-  -- SORRY STATUS: Requires showing constant loop has trivial holonomy
-  -- DIFFICULTY: Medium
-  -- STRATEGY: The constant loop γ(t) = π(p) has horizontal lift γ̃(t) = p (constant),
-  --   so parallelTransport returns p, and the unique g with g • p = p is g = 1.
-  --   Needs uniqueness of horizontal lifts (from horizontalLift_exists).
-  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2
+  -- Use the constant loop γ(t) = π(p)
+  refine ⟨fun _ => PB.proj p, rfl, rfl, ?_⟩
+  -- Goal: holonomy ω (fun _ => PB.proj p) rfl p rfl = 1
+  -- By definition, holonomy is the unique g with g • p = parallelTransport ω γ p rfl.
+  -- By parallelTransport_const_loop, parallelTransport returns p.
+  -- So g • p = p, and by freeness (action_free), g = 1.
+  -- Use uniqueness from fiber_is_torsor:
+  -- holonomy is (fiber_is_torsor p (parallelTransport ...) ...).choose
+  -- and the uniqueness part says: if g' • p = parallelTransport ..., then g' = holonomy
+  -- So we show 1 • p = parallelTransport ..., hence 1 = holonomy
+  have hpt := parallelTransport_const_loop ω p
+  -- hpt : parallelTransport ω (fun _ => PB.proj p) p rfl = p
+  -- holonomy is (fiber_is_torsor ...).choose, uniqueness gives .choose_spec.2
+  have huniq := (PB.fiber_is_torsor p
+    (parallelTransport ω (fun _ => PB.proj p) p rfl)
+    (parallelTransport_same_fiber ω (fun _ => PB.proj p) rfl p rfl)).choose_spec.2
+  -- huniq : ∀ g', g' • p = parallelTransport ... → g' = holonomy ...
+  -- Show 1 • p = parallelTransport ..., i.e., p = parallelTransport ...
+  have h1 : (1 : G) • p = parallelTransport ω (fun _ => PB.proj p) p rfl := by
+    rw [one_smul]; exact hpt.symm
+  -- Apply uniqueness: 1 = holonomy ...
+  exact (huniq 1 h1).symm
 
 end PhysProof
 
