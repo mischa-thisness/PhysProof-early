@@ -109,6 +109,7 @@ symmetric tensor powers and exterior powers. The Fock space instances
 -/
 
 import Mathlib
+import Mathlib.Util.AssertNoSorry
 
 open TensorProduct
 
@@ -770,3 +771,9 @@ theorem pauli_exclusion (f : h) (Ψ : FermiFockSpace h) :
 end FermiFockSpace
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+end PhysProof
+-- ============================================================

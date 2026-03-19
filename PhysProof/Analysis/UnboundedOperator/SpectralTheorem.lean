@@ -79,6 +79,7 @@ function), both essential for constructive QFT approaches.
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Analysis.SpectralTheory.PVMBridge
 import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -246,3 +247,9 @@ theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfA
 #print axioms functionalCalculus_polynomial
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+end PhysProof
+-- ============================================================

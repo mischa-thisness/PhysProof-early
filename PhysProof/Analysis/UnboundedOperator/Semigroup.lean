@@ -76,6 +76,7 @@ import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -572,3 +573,9 @@ theorem lumer_phillips :
   -- REFERENCE: Pazy, Theorem 1.4.3 (https://doi.org/10.1007/978-1-4612-5561-1)
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+end PhysProof
+-- ============================================================
