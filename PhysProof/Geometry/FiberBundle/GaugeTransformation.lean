@@ -198,7 +198,7 @@ noncomputable instance : Group (GaugeTransformation PB) where
     apply GaugeTransformation.ext'
     -- Need: f.inv'.toFun ∘ f.toFun = id, i.e., f⁻¹(f(p)) = p for all p
     funext p
-    show (f.gaugeElement (f.toFun p))⁻¹ • (f.toFun p) = _root_.id p
+    change (f.gaugeElement (f.toFun p))⁻¹ • (f.toFun p) = _root_.id p
     -- Rewrite f(p) = gaugeElement(p) • p
     rw [← f.gaugeElement_spec p]
     -- Show gaugeElement f (gaugeElement(p) • p) = gaugeElement(p)
@@ -225,6 +225,79 @@ theorem ConnectionForm.ext'
   cases ω₁; cases ω₂; simp only [ConnectionForm.mk.injEq] at h ⊢; exact h
 
 /-!
+### Base-point independence of Lie-algebra-valued 1-forms
+
+In the placeholder framework, `LieAlgValued1Form.apply q v` may depend on `v.basePoint`.
+We show that, for a connection form, the result depends only on `v.coords` and not on
+`v.basePoint`. This follows from the `linear_in_coords` axiom and `reproduces_fundamental`.
+-/
+
+omit [MulAction G P] in
+/-- The zero tangent vector (any basePoint, all-zero coords) evaluates to zero under
+    any connection form. This follows from linearity: applying the zero vector twice
+    gives zero by `linear_in_coords`, and the reproducing axiom gives the zero value
+    at the matching basePoint. -/
+theorem LieAlgValued1Form.apply_zero_coords
+    (form : LieAlgValued1Form G P) (q : P)
+    (hq : form.apply q ⟨q, fun _ => (0 : ℝ)⟩ = ⟨fun _ => (0 : ℝ)⟩)
+    (v : TangentData P) (hv : v.coords = fun _ => (0 : ℝ)) :
+    form.apply q v = ⟨fun _ => (0 : ℝ)⟩ := by
+  have hlin := form.linear_in_coords q v v
+  have hsum : (fun n => v.coords n + v.coords n) = fun _ => (0 : ℝ) := by
+    ext n; rw [hv]; ring
+  rw [hsum] at hlin
+  rw [hq] at hlin
+  -- hlin: (fun _ => 0) = fun n => (form.apply q v).coords n + (form.apply q v).coords n
+  have hcoords : (form.apply q v).coords = fun _ => (0 : ℝ) := by
+    ext n; have := congr_fun hlin n; simp at this; linarith
+  have heq : form.apply q v = ⟨(form.apply q v).coords⟩ := by
+    cases form.apply q v; rfl
+  rw [heq, hcoords]
+
+omit [MulAction G P] in
+/-- A Lie-algebra-valued 1-form on a connection depends only on the coords of the
+    tangent vector, not on its basePoint. This follows from `linear_in_coords` with
+    a zero vector argument to extract the basePoint-independent part. -/
+theorem LieAlgValued1Form.apply_basePoint_indep
+    (form : LieAlgValued1Form G P) (q : P)
+    (hq : form.apply q ⟨q, fun _ => (0 : ℝ)⟩ = ⟨fun _ => (0 : ℝ)⟩)
+    (v : TangentData P) :
+    form.apply q v = form.apply q ⟨q, v.coords⟩ := by
+  -- Use linear_in_coords with v and ⟨_, 0⟩
+  have hlin := form.linear_in_coords q v ⟨v.basePoint, fun _ => (0 : ℝ)⟩
+  -- LHS: form.apply q ⟨q, fun n => v.coords n + 0⟩ = form.apply q ⟨q, v.coords⟩
+  have hsum : (fun n => v.coords n + (fun _ => (0 : ℝ)) n) = v.coords := by ext n; ring
+  rw [hsum] at hlin
+  -- RHS: form.apply q v + form.apply q ⟨_, 0⟩ = form.apply q v + 0
+  have hzero := form.apply_zero_coords q hq ⟨v.basePoint, fun _ => (0 : ℝ)⟩ rfl
+  rw [hzero] at hlin
+  -- hlin: (form.apply q ⟨q, v.coords⟩).coords = fun n => (form.apply q v).coords n + 0
+  have heq_coords : (form.apply q ⟨q, v.coords⟩).coords = (form.apply q v).coords := by
+    ext n; have := congr_fun hlin n; simp at this; linarith
+  have : form.apply q v = ⟨(form.apply q v).coords⟩ := by
+    cases form.apply q v; rfl
+  rw [this]
+  have : form.apply q ⟨q, v.coords⟩ = ⟨(form.apply q ⟨q, v.coords⟩).coords⟩ := by
+    cases form.apply q ⟨q, v.coords⟩; rfl
+  rw [this, heq_coords]
+
+/-- For a connection form, `form.apply q ⟨q, 0⟩ = 0`. This follows from
+    `reproduces_fundamental` applied to the zero element of the Lie algebra. -/
+theorem ConnectionForm.form_apply_zero
+    (ω : ConnectionForm G P M PB) (q : P) :
+    ω.form.apply q ⟨q, fun _ => (0 : ℝ)⟩ = ⟨fun _ => (0 : ℝ)⟩ := by
+  have h := ω.reproduces_fundamental ⟨fun _ => (0 : ℝ)⟩ q
+  simp only [fundamentalVectorField] at h
+  exact h
+
+/-- For a connection form, `form.apply q v = form.apply q ⟨q, v.coords⟩`:
+    the result depends only on the coords, not on the basePoint of the tangent vector. -/
+theorem ConnectionForm.form_apply_basePoint_indep
+    (ω : ConnectionForm G P M PB) (q : P) (v : TangentData P) :
+    ω.form.apply q v = ω.form.apply q ⟨q, v.coords⟩ :=
+  LieAlgValued1Form.apply_basePoint_indep ω.form q (ω.form_apply_zero q) v
+
+/-!
 ### Action of gauge transformations on connections
 -/
 
@@ -245,25 +318,44 @@ noncomputable def gaugeActionOnConnection
     apply := fun p v => ω.form.apply (f.toFun p) v
     linear_in_coords := by
       intro p u v
-      -- Follows from ω's linearity; the base point mismatch (p vs f.toFun p)
-      -- in the constructed tangent vector is irrelevant in the placeholder
-      -- framework since only coords are used.
-      sorry
+      -- The LHS has basePoint = p, while ω.form.linear_in_coords would give basePoint = f(p).
+      -- We use basePoint independence to bridge between them.
+      -- Goal: (ω.form.apply (f.toFun p) ⟨p, fun n => u.coords n + v.coords n⟩).coords
+      --   = fun n => (ω.form.apply (f p) u).coords n + (ω.form.apply (f p) v).coords n
+      -- Step 1: Replace ⟨p, ...⟩ with ⟨f.toFun p, ...⟩ using basePoint independence
+      have hbp := ω.form_apply_basePoint_indep (f.toFun p)
+        ⟨p, fun n => u.coords n + v.coords n⟩
+      rw [hbp]
+      -- Step 2: Replace (apply ... u) and (apply ... v) using basePoint independence
+      have hbu := ω.form_apply_basePoint_indep (f.toFun p) u
+      have hbv := ω.form_apply_basePoint_indep (f.toFun p) v
+      rw [hbu, hbv]
+      -- Now the goal matches ω.form.linear_in_coords exactly
+      exact ω.form.linear_in_coords (f.toFun p) ⟨f.toFun p, u.coords⟩ ⟨f.toFun p, v.coords⟩
     smooth := trivial
   }
   reproduces_fundamental := by
-    sorry
-    -- SORRY STATUS: Requires showing df maps fundamental VFs to fundamental VFs
-    -- DIFFICULTY: Medium (blocked by fundamentalVectorField being sorry'd)
-    -- STRATEGY: f equivariant implies df(xi_P(p)) = xi_P(f(p)), then use omega's reproduction axiom
-    -- REFERENCE: Nakahara, Geometry, Topology and Physics, Section 10.5
+    intro ξ p
+    -- Goal: ω.form.apply (f.toFun p) (fundamentalVectorField PB ξ p) = ξ
+    -- fundamentalVectorField PB ξ p = ⟨p, ξ.coords⟩
+    -- By basePoint independence: ω.form.apply (f.toFun p) ⟨p, ξ.coords⟩
+    --   = ω.form.apply (f.toFun p) ⟨f.toFun p, ξ.coords⟩
+    -- The latter equals ξ by ω.reproduces_fundamental at f.toFun p
+    simp only [fundamentalVectorField]
+    rw [ω.form_apply_basePoint_indep (f.toFun p) ⟨p, ξ.coords⟩]
+    exact ω.reproduces_fundamental ξ (f.toFun p)
   equivariant := by
-    sorry
-    -- SORRY STATUS: Requires showing pullback connection is equivariant
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Use equivariance of ω and of f to show
-    --   (f*ω)(g•p)(v) = Ad(g⁻¹)((f*ω)(p)(v))
-    -- REFERENCE: Kobayashi & Nomizu, Vol. I, Ch. II
+    intro g p v
+    -- Goal: ω.form.apply (f.toFun (g • p)) ⟨g • p, v.coords⟩
+    --      = adjointAction G g⁻¹ (ω.form.apply (f.toFun p) v)
+    change ω.form.apply (f.toFun (g • p)) ⟨g • p, v.coords⟩ =
+      adjointAction G g⁻¹ (ω.form.apply (f.toFun p) v)
+    -- Step 1: f.toFun (g • p) = g • f.toFun p  (f is equivariant)
+    rw [f.equivariant p g]
+    -- Step 2: basePoint independence: replace ⟨g • p, v.coords⟩ with ⟨g • f.toFun p, v.coords⟩
+    rw [ω.form_apply_basePoint_indep (g • f.toFun p) ⟨g • p, v.coords⟩]
+    -- Step 3: Use ω.equivariant at f.toFun p with tangent vector v
+    exact ω.equivariant g (f.toFun p) v
 
 /-- The gauge action is functorial: pullback of a composition equals
     composition of pullbacks (in reverse order). -/
@@ -324,10 +416,10 @@ theorem gaugeEquivalent_equiv :
     have h : f.comp' f.inv' = GaugeTransformation.one' := by
       apply GaugeTransformation.ext'
       funext p
-      show f.toFun (f.inv'.toFun p) = _root_.id p
+      change f.toFun (f.inv'.toFun p) = _root_.id p
       -- f(f⁻¹(p)) = f(gaugeElement(p)⁻¹ • p) = gaugeElement(p)⁻¹ • f(p)
       -- = gaugeElement(p)⁻¹ • (gaugeElement(p) • p) = p
-      show f.toFun ((f.gaugeElement p)⁻¹ • p) = p
+      change f.toFun ((f.gaugeElement p)⁻¹ • p) = p
       rw [f.equivariant p (f.gaugeElement p)⁻¹]
       -- Goal: (f.gaugeElement p)⁻¹ • f.toFun p = p
       conv_lhs => rw [← f.gaugeElement_spec p]
