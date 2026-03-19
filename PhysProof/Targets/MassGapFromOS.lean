@@ -332,6 +332,9 @@ noncomputable def ymOSTheory {G : Type*}
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : OSTheory where
   schwingerFn   := ymSchwingerFunction (G := G)
   schwinger_zero := by simp [ymSchwingerFunction]
+  schwinger_linear := by
+    intro n a b f g
+    simp [ymSchwingerFunction, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   euclidean_covariance := by sorry
     -- SORRY STATUS: YM Schwinger functions are E(4)-covariant
     -- DIFFICULTY: hard — requires showing the YM measure is rotation/translation invariant
