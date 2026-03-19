@@ -162,15 +162,40 @@ The map preserves the Schwartz class because:
 3. All derivatives of f ∘ (affine map) satisfy Schwartz estimates
 
 Reference: Streater & Wightman, *PCT*, Ch. 3 -/
-noncomputable def poincareActTestFn (_g : PoincareCover) (_f : SchwartzSpace4) :
+noncomputable def poincareActTestFn (g : PoincareCover) (f : SchwartzSpace4) :
     SchwartzSpace4 :=
-  sorry
-  -- SORRY STATUS: Poincare action on Schwartz space
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Compose f with the affine map x ↦ Λ⁻¹(x - a).
-  --   The composition of a Schwartz function with a linear isomorphism
-  --   is Schwartz. The Schwartz decay bounds transform covariantly.
-  -- REFERENCE: Streater & Wightman, PCT, Ch. 3
+  let a : MinkowskiSpace := g.1
+  let A : SL2C := g.2
+  let Λ_inv : RestrictedLorentzGroup := (sl2c_to_lorentz A)⁻¹
+  -- The affine map x ↦ Λ⁻¹(x - a) in ℝ⁴ coordinates
+  let affineMap : (Fin 4 → ℝ) → (Fin 4 → ℝ) :=
+    fun x => Λ_inv.val.mulVec (x - a)
+  -- Lift to EuclideanSpace: compose with WithLp equivalences
+  let eucAffine : EuclideanSpace ℝ (Fin 4) → EuclideanSpace ℝ (Fin 4) :=
+    fun x => (WithLp.equiv 2 (Fin 4 → ℝ)).symm
+      (affineMap ((WithLp.equiv 2 (Fin 4 → ℝ)) x))
+  { toFun := f.toFun ∘ eucAffine
+    smooth' := by
+      sorry
+      -- SORRY STATUS: Smoothness of f ∘ (affine Poincare map)
+      -- DIFFICULTY: Medium
+      -- STRATEGY: The affine map x ↦ Λ⁻¹(x - a) is smooth (it's a
+      --   polynomial map, in fact affine). Composition of smooth functions
+      --   is smooth (ContDiff.comp). Need to show the WithLp equivalences
+      --   are smooth (they are identity maps on the underlying type).
+      -- REFERENCE: Standard analysis, ContDiff.comp
+    decay' := by
+      sorry
+      -- SORRY STATUS: Schwartz decay of f ∘ (affine Poincare map)
+      -- DIFFICULTY: Medium-Hard
+      -- STRATEGY: The affine map x ↦ Λ⁻¹(x - a) is a diffeomorphism
+      --   of ℝ⁴ with ‖affineMap x‖ ~ ‖x‖ (since Λ⁻¹ is invertible).
+      --   Therefore ‖x‖^k * ‖D^n(f ∘ affineMap)(x)‖ is bounded by
+      --   C * ‖affineMap(x)‖^k' * ‖D^n f(affineMap(x))‖ which is
+      --   bounded by Schwartz decay of f. Uses chain rule for iterated
+      --   derivatives and norm equivalence ‖x‖ ≤ C(1 + ‖Λ⁻¹(x-a)‖).
+      -- REFERENCE: Schwartz, Théorie des distributions, Ch. VII
+  }
 
 #check poincareActTestFn
 
