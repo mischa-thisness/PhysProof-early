@@ -2,12 +2,12 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Dashboard Overhaul
-current_phase: Not started
+current_phase: "05"
 current_plan: Not started
-status: defining-requirements
+status: ready-to-plan
 last_updated: "2026-03-19"
 progress:
-  total_phases: 0
+  total_phases: 4
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -20,27 +20,44 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** Fast, readable, usable dashboard on any device
-**Current focus:** Defining requirements for v2.0 Dashboard Overhaul
+**Current focus:** Phase 05 - Architecture + Performance Foundation
 
 ## Position
 
 **Milestone:** v2.0 Dashboard Overhaul
-**Current phase:** Not started (defining requirements)
-**Current Plan:** —
-**Status:** Defining requirements
+**Current phase:** 05 of 08 (Architecture + Performance Foundation)
+**Current Plan:** Not started (ready to plan)
+**Status:** Ready to plan Phase 05
 
-## Progress
+Progress: [░░░░░░░░░░] 0%
 
-```
-(No phases yet — roadmap pending)
-```
+## Performance Metrics
+
+**Velocity:**
+- Total plans completed: 0
+- Average duration: -
+- Total execution time: 0 hours
+
+**By Phase:**
+
+| Phase | Plans | Total | Avg/Plan |
+|-------|-------|-------|----------|
+| - | - | - | - |
 
 ## Decisions
 
 - All 8 areas in scope: mobile, theming, layout fix, SVG perf, code splitting, a11y, caching, OG tags
 - Keep vanilla JS Cloudflare Worker architecture (no framework migration)
+- Coarse granularity: 4 phases (05-08) for 24 requirements
+- ARCH-01 (color extraction) in Phase 05 as theming prerequisite
+- PERF-02 (reduced-motion) bundled with architecture as quick win
+- A11Y + SEO combined in final phase (both depend on stable DOM)
+
+## Blockers/Concerns
+
+None yet.
 
 ## Session Continuity
 
 Last session: 2026-03-19
-Stopped at: Milestone v2.0 started, defining requirements
+Stopped at: Roadmap created, ready to plan Phase 05

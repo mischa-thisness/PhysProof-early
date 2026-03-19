@@ -76,13 +76,36 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (populated during roadmap creation) | | |
+| ARCH-01 | Phase 05 | Pending |
+| ARCH-02 | Phase 05 | Pending |
+| ARCH-03 | Phase 05 | Pending |
+| ARCH-04 | Phase 05 | Pending |
+| PERF-02 | Phase 05 | Pending |
+| THEME-01 | Phase 06 | Pending |
+| THEME-02 | Phase 06 | Pending |
+| THEME-03 | Phase 06 | Pending |
+| THEME-04 | Phase 06 | Pending |
+| THEME-05 | Phase 06 | Pending |
+| PERF-01 | Phase 06 | Pending |
+| PERF-03 | Phase 06 | Pending |
+| PERF-04 | Phase 06 | Pending |
+| MOBILE-01 | Phase 07 | Pending |
+| MOBILE-02 | Phase 07 | Pending |
+| MOBILE-03 | Phase 07 | Pending |
+| MOBILE-04 | Phase 07 | Pending |
+| MOBILE-05 | Phase 07 | Pending |
+| A11Y-01 | Phase 08 | Pending |
+| A11Y-02 | Phase 08 | Pending |
+| A11Y-03 | Phase 08 | Pending |
+| A11Y-04 | Phase 08 | Pending |
+| SEO-01 | Phase 08 | Pending |
+| SEO-02 | Phase 08 | Pending |
 
 **Coverage:**
-- v2.0 requirements: 21 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 21
+- v2.0 requirements: 24 total
+- Mapped to phases: 24
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-19*
-*Last updated: 2026-03-19 after initial definition*
+*Last updated: 2026-03-19 after roadmap creation*
