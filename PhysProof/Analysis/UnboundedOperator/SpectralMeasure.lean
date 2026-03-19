@@ -151,6 +151,43 @@ Sec. II.3. -/
 def le (E F : OrthogonalProjection H) : Prop :=
   E.toClm.comp F.toClm = E.toClm
 
+/-- An orthogonal projection satisfies P(Px) = Px, a consequence of idempotence P² = P. -/
+lemma apply_apply (P : OrthogonalProjection H) (x : H) :
+    P.toClm (P.toClm x) = P.toClm x := by
+  have h := P.idempotent
+  have : (P.toClm.comp P.toClm) x = P.toClm x := by rw [h]
+  rwa [ContinuousLinearMap.comp_apply] at this
+
+/-- An orthogonal projection is a contraction: ‖Px‖ ≤ ‖x‖.
+
+Proof sketch: ‖Px‖² = ⟪Px, Px⟫ = ⟪x, P²x⟫ = ⟪x, Px⟫ ≤ ‖x‖ · ‖Px‖ by Cauchy-Schwarz,
+so ‖Px‖ ≤ ‖x‖. The key step uses both self-adjointness (⟪Px, Px⟫ = ⟪x, P(Px)⟫)
+and idempotence (P(Px) = Px).
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I, Sec. II.3. -/
+theorem norm_apply_le (P : OrthogonalProjection H) (x : H) :
+    ‖P.toClm x‖ ≤ ‖x‖ := by
+  by_cases hPx : P.toClm x = 0
+  · simp [hPx]
+  · have hpos : (0 : ℝ) < ‖P.toClm x‖ := norm_pos_iff.mpr hPx
+    have key : ‖P.toClm x‖ * ‖P.toClm x‖ ≤ ‖x‖ * ‖P.toClm x‖ :=
+      calc ‖P.toClm x‖ * ‖P.toClm x‖
+          = RCLike.re (@inner ℂ H _ (P.toClm x) (P.toClm x)) := by
+            rw [inner_self_eq_norm_mul_norm]
+        _ = RCLike.re (@inner ℂ H _ x (P.toClm (P.toClm x))) := by
+            rw [P.self_adjoint]
+        _ = RCLike.re (@inner ℂ H _ x (P.toClm x)) := by
+            rw [P.apply_apply]
+        _ ≤ ‖@inner ℂ H _ x (P.toClm x)‖ := RCLike.re_le_norm _
+        _ ≤ ‖x‖ * ‖P.toClm x‖ := norm_inner_le_norm x (P.toClm x)
+    exact le_of_mul_le_mul_of_pos_right key hpos
+
+/-- An orthogonal projection has operator norm at most 1. -/
+theorem opNorm_le_one (P : OrthogonalProjection H) :
+    ‖P.toClm‖ ≤ 1 :=
+  ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun x => by
+    simp only [one_mul]; exact P.norm_apply_le x)
+
 end OrthogonalProjection
 
 /-- A projection-valued measure (PVM) on a Hilbert space H.
@@ -213,45 +250,110 @@ Thm VII.2. -/
 def scalarMeasure (E : ProjectionValuedMeasure H) (x y : H) : Set ℝ → ℂ :=
   fun S => @inner ℂ H _ x ((E.proj S).toClm y)
 
+/-- Projections for disjoint sets produce orthogonal vectors:
+    ⟪E(S)x, E(T)y⟫ = 0 when S ∩ T = ∅.
+
+    Proof: ⟪E(S)x, E(T)y⟫ = ⟪x, E(S)E(T)y⟫ (self-adjointness of E(S))
+    = ⟪x, E(S ∩ T)y⟫ (PVM multiplicativity) = ⟪x, E(∅)y⟫ = ⟪x, 0⟫ = 0.
+
+    This is the orthogonality property at the heart of the spectral decomposition:
+    projecting onto disjoint spectral subspaces gives orthogonal vectors. In quantum
+    mechanics, this means that states with energies in disjoint ranges are orthogonal.
+
+    Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
+    Thm VII.3. -/
+theorem inner_proj_disjoint (E : ProjectionValuedMeasure H)
+    (S T : Set ℝ) (hST : Disjoint S T) (x y : H) :
+    @inner ℂ H _ ((E.proj S).toClm x) ((E.proj T).toClm y) = 0 := by
+  have hinter : S ∩ T = ∅ := Set.disjoint_iff_inter_eq_empty.mp hST
+  calc @inner ℂ H _ ((E.proj S).toClm x) ((E.proj T).toClm y)
+      = @inner ℂ H _ x ((E.proj S).toClm ((E.proj T).toClm y)) := by
+        rw [(E.proj S).self_adjoint]
+    _ = @inner ℂ H _ x ((E.proj (S ∩ T)).toClm y) := by
+        rw [E.proj_inter]; rfl
+    _ = @inner ℂ H _ x ((E.proj ∅).toClm y) := by
+        rw [hinter]
+    _ = @inner ℂ H _ x (0 : H) := by
+        rw [E.proj_empty]; simp [OrthogonalProjection.zero]
+    _ = 0 := inner_zero_right x
+
+/-- The PVM integral operator for bounded measurable functions, constructed directly.
+
+    For bounded f : ℝ → ℂ with bound C, this is the unique bounded operator
+    T_f : H → H satisfying ⟪x, T_f y⟫ = ∫ f(λ) d⟨x, E(λ)y⟩ for all x, y ∈ H.
+
+    Construction (sorry'd): The operator is the norm-limit of finite-dimensional
+    step function integrals Σ f(tₖ) E(Iₖ), where Iₖ are intervals in a dyadic
+    partition of [-N, N]. The convergence uses:
+    1. Each step integral has operator norm ≤ C, by
+       OrthogonalProjection.norm_apply_le and inner_proj_disjoint.
+    2. The step integrals form a Cauchy sequence in operator norm.
+    3. H →L[ℂ] H is a Banach space (complete), so the limit exists.
+
+    Reference: Reed & Simon Vol. I, Thm VII.2 (Borel functional calculus). -/
+private noncomputable def pvmIntegralOp (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
+    H →L[ℂ] H :=
+  sorry
+  -- SORRY STATUS: Direct PVM integral operator for bounded functions
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Define as norm-limit of step function operators
+  --   T_n = Σ_{k=-n2ⁿ}^{n2ⁿ-1} f(k/2ⁿ) E([k/2ⁿ, (k+1)/2ⁿ)) restricted to [-n, n].
+  --   Show Cauchy using PVM orthogonality + projection contraction.
+  --   Take limit in the Banach space H →L[ℂ] H.
+  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2 (Borel functional calculus)
+  -- DEPENDENCIES: OrthogonalProjection.norm_apply_le, inner_proj_disjoint
+
 /-- The sesquilinear form associated to a PVM E and bounded function f:
-    B_f(x, y) = ∫ f(λ) d⟨x, E(λ)y⟩.
+    B_f(x, y) = ⟪T_f x, y⟫ where T_f = pvmIntegralOp E f is the bounded PVM integral.
 
     This is the conjugate-linear-in-first-argument, linear-in-second-argument
-    form obtained by integrating f against the complex spectral measures.
-    For bounded f, this form is bounded: |B_f(x,y)| ≤ C ‖x‖ ‖y‖ where
-    C = sup|f|, since ⟨x, E(·)y⟩ is a complex measure of total variation ≤ ‖x‖‖y‖.
+    form satisfying B_f(x, y) = ⟪T_f x, y⟫ = conj(⟪y, T_f x⟫).
 
-    We sorry this construction because it requires integration against the
-    scalar spectral measures μ_{x,y}, which in turn requires showing that
-    the set function S ↦ ⟨x, E(S)y⟩ extends to a genuine σ-additive complex
-    measure (a consequence of the PVM σ-additivity axiom).
+    For bounded f with bound C, the form is bounded: |B_f(x,y)| ≤ C ‖x‖ ‖y‖,
+    since ‖T_f‖ ≤ C (the PVM integral of a bounded function is bounded by the sup norm).
+
+    Construction: We compose the continuous sesquilinear inner product innerSL with the
+    PVM integral operator. The key mathematical identity that makes this work:
+      continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd) = pvmIntegralOp E f hf_bdd
+    i.e., the Riesz representation theorem recovers the original operator.
 
     Reference: Reed & Simon Vol. I, Thm VII.2. -/
 private noncomputable def sesquilinearFormOfBounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     H →L⋆[ℂ] H →L[ℂ] ℂ :=
-  sorry
-  -- SORRY STATUS: Sesquilinear form from PVM integration
-  -- DIFFICULTY: Hard
-  -- STRATEGY: For fixed x, y, the map S ↦ ⟨x, E(S)y⟩ is σ-additive (from PVM axiom),
-  --   hence a complex measure. Integrate f against this measure to get B_f(x, y).
-  --   Show B_f is bounded-bilinear using |B_f(x,y)| ≤ ‖f‖_∞ · ‖x‖ · ‖y‖.
-  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
+  (innerSL ℂ).comp ((pvmIntegralOp E f hf_bdd).restrictScalars ℂ)
 
 /-- Integration of a bounded measurable function with respect to a PVM,
     yielding a bounded linear operator: ∫ f dE.
 
-    For x, y ∈ H: ⟨x, (∫ f dE) y⟩ = ∫ f(λ) d⟨x, E(λ)y⟩.
+    For x, y ∈ H: ⟪(∫ f dE) x, y⟫ = ∫ f(λ) d⟨y, E(λ)x⟩* (Riesz convention).
 
-    Construction: By the Riesz representation theorem, the bounded sesquilinear
-    form B_f(x, y) = ∫ f(λ) d⟨x, E(λ)y⟩ determines a unique bounded operator
-    T_f such that ⟨x, T_f y⟩ = B_f(x, y) for all x, y ∈ H. We use Mathlib's
-    `continuousLinearMapOfBilin` (which implements the Riesz isomorphism) to
-    extract this operator from the sesquilinear form. -/
+    Construction: Mathlib's `continuousLinearMapOfBilin` extracts the bounded operator
+    from the sesquilinear form B_f(x, y) = ⟪T_f x, y⟫ where T_f = pvmIntegralOp.
+    The roundtrip property `integralBounded_eq_pvmIntegralOp` below proves that
+    this Riesz extraction recovers exactly the PVM integral operator. -/
 noncomputable def integralBounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     H →L[ℂ] H :=
   InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd)
+
+/-- The Riesz representation theorem recovers the PVM integral operator from the
+    sesquilinear form: integralBounded E f hf_bdd = pvmIntegralOp E f hf_bdd.
+
+    This is the key identity connecting the form-based definition of integralBounded
+    to the direct operator construction. It ensures that all downstream uses of
+    integralBounded are consistent with the PVM integral. -/
+private theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
+    integralBounded E f hf_bdd = pvmIntegralOp E f hf_bdd := by
+  ext x
+  apply @ext_inner_right ℂ
+  intro y
+  change @inner ℂ H _ (InnerProductSpace.continuousLinearMapOfBilin
+    (sesquilinearFormOfBounded E f hf_bdd) x) y = _
+  rw [InnerProductSpace.continuousLinearMapOfBilin_apply]
+  rfl
 
 /-- Truncation of f to have norm at most n: fTrunc(λ) = f(λ) if ‖f(λ)‖ ≤ n, else 0.
 
