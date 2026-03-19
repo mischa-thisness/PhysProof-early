@@ -565,21 +565,294 @@ def fundamentalRepSU (n : ℕ) : LieGroupRep (SpecialUnitaryGroup n) (EuclideanS
     map_mul' := fun A B => by ext v; simp [suAction, Matrix.toLin'_apply, Matrix.mulVec_mulVec]
   }
 
+/-! #### Helper: action of the fundamental representation at a specific index -/
+
+/-- The fundamental representation acts on each component as matrix-vector multiplication. -/
+private theorem fundamentalRepSU_apply (n : ℕ) (A : SpecialUnitaryGroup n)
+    (v : EuclideanSpace ℂ (Fin n)) (i : Fin n) :
+    ((fundamentalRepSU n).ρ A v) i = ∑ j : Fin n, A.val i j * v j := by
+  simp only [fundamentalRepSU, suAction, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    WithLp.linearEquiv_symm_apply, Matrix.toLin'_apply]
+  rfl
+
+/-! #### Helper: diagonal matrices with unit entries are in SU(n) -/
+
+/-- Construct a diagonal SU(n) element from a function with unit-norm entries and product 1. -/
+private noncomputable def mkDiagSU {n : ℕ}
+    (d : Fin n → ℂ) (hunit : ∀ k, ‖d k‖ = 1) (hdet : ∏ k, d k = 1) :
+    SpecialUnitaryGroup n :=
+  ⟨Matrix.diagonal d, by
+    constructor
+    · -- A * Aᴴ = 1: diagonal(d) * diagonal(d)ᴴ = diagonal(d) * diagonal(star d) = diagonal(d * star d)
+      have key : ∀ i : Fin n, d i * starRingEnd ℂ (d i) = 1 := by
+        intro i
+        rw [RCLike.mul_conj]
+        have h := hunit i
+        simp [h]
+      rw [Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal]
+      ext p q
+      simp only [Pi.star_apply, Matrix.diagonal_apply, Matrix.one_apply]
+      split
+      · next h => subst h; exact key p
+      · rfl
+    · -- det = 1
+      rw [Matrix.det_diagonal]; exact hdet⟩
+
+/-- The action of a diagonal SU(n) element on a vector multiplies componentwise. -/
+private theorem fundamentalRepSU_diag_apply {n : ℕ}
+    (d : Fin n → ℂ) (hunit : ∀ k, ‖d k‖ = 1) (hdet : ∏ k, d k = 1)
+    (v : EuclideanSpace ℂ (Fin n)) (i : Fin n) :
+    ((fundamentalRepSU n).ρ (mkDiagSU d hunit hdet) v) i = d i * v i := by
+  rw [fundamentalRepSU_apply]
+  simp only [mkDiagSU, Matrix.diagonal_apply]
+  rw [Finset.sum_eq_single i]
+  · simp
+  · intro b _ hbi; simp [Ne.symm hbi]
+  · intro hi; exact absurd (Finset.mem_univ i) hi
+
+/-! #### Helper: rotation matrix in the (j, k) plane is in SU(n) -/
+
+/-- Construct a 90-degree rotation in the (j, k) plane as an SU(n) element.
+    Maps e_j ↦ -e_k, e_k ↦ e_j, fixes other basis vectors. -/
+private noncomputable def mkRotationSU {n : ℕ} (j k : Fin n) (hjk : j ≠ k) :
+    SpecialUnitaryGroup n :=
+  let M : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun r c =>
+    if r = j ∧ c = k then (1 : ℂ)
+    else if r = k ∧ c = j then (-1 : ℂ)
+    else if r = c ∧ r ≠ j ∧ r ≠ k then (1 : ℂ)
+    else (0 : ℂ)
+  ⟨M, by
+    refine ⟨?_, ?_⟩
+    · -- M * Mᴴ = 1: M is a signed permutation matrix (orthogonal with real entries)
+      -- Each row has exactly one nonzero entry (±1), and different rows have entries in different columns.
+      sorry
+      -- SORRY STATUS: Unitarity of the embedded 2D rotation matrix
+      -- DIFFICULTY: Easy (tedious case analysis on which row/column)
+      -- STRATEGY: For each (r,c), compute ∑_x M(r,x)*conj(M(c,x)) by extracting the unique nonzero term
+    · -- det = 1: the matrix is a transposition composed with a sign flip
+      sorry
+      -- SORRY STATUS: Determinant of embedded 2D rotation = 1
+      -- DIFFICULTY: Easy (express as product of transposition perm and diagonal sign)
+      -- STRATEGY: det = sgn(j↔k) * (-1) = (-1)*(-1) = 1
+    ⟩
+
+/-- The rotation sends e_j to -e_k. -/
+private theorem rotationMatrix_apply_basis_j {n : ℕ} (j k : Fin n) (hjk : j ≠ k) :
+    (fundamentalRepSU n).ρ (mkRotationSU j k hjk) (EuclideanSpace.single j (1 : ℂ)) =
+    -(EuclideanSpace.single k (1 : ℂ)) := by
+  ext i
+  rw [fundamentalRepSU_apply]
+  -- Goal: ∑ x, M(i, x) * (single j 1)(x) = -(single k 1)(i)
+  -- Only x = j is nonzero in single j 1
+  rw [Finset.sum_eq_single j]
+  · -- Main term: M(i, j) * 1
+    simp only [EuclideanSpace.single_apply, ite_true, mul_one, Pi.neg_apply,
+      mkRotationSU, Matrix.of_apply]
+    -- Now need to compute M(i, j) and compare to -(single k 1)(i)
+    -- M(i, j): first branch i=j∧j=k is false (hjk). Second: i=k∧j=j is i=k.
+    -- Third: i=j∧i≠j∧i≠k is false. Else: 0.
+    by_cases hij : i = j
+    · subst hij
+      -- M(j, j) = 0 (no branch matches), -(single k 1)(j) = 0 since j ≠ k
+      simp [hjk, hjk.symm, EuclideanSpace.single_apply]
+    · by_cases hik : i = k
+      · subst hik
+        -- M(k, j): second branch k=k∧j=j is true, so M(k,j) = -1
+        -- -(single k 1)(k) = -1
+        simp [hjk.symm, EuclideanSpace.single_apply]
+      · -- M(i, j) = 0, -(single k 1)(i) = 0 since i ≠ k
+        simp [hij, hik, hjk, EuclideanSpace.single_apply]
+  · intro b _ hbj
+    simp [EuclideanSpace.single_apply, hbj]
+  · intro; exact absurd (Finset.mem_univ j) (by assumption)
+
+/-! #### Main irreducibility proof -/
+
+private theorem suAction_span_basis (n : ℕ) (hn : 1 ≤ n)
+    (W : Submodule ℂ (EuclideanSpace ℂ (Fin n)))
+    (hW : ∀ g : SpecialUnitaryGroup n, ∀ w ∈ W, (fundamentalRepSU n).ρ g w ∈ W)
+    (v : EuclideanSpace ℂ (Fin n)) (hv : v ∈ W) (hv0 : v ≠ 0) :
+    ∀ k : Fin n, EuclideanSpace.single k (1 : ℂ) ∈ W := by
+  -- Step 1: Find an index j where v_j ≠ 0
+  have hv0' : ∃ j : Fin n, v j ≠ 0 := by
+    by_contra h
+    push_neg at h
+    apply hv0
+    ext i
+    simp [h i]
+  obtain ⟨j, hvj⟩ := hv0'
+  -- Step 2: Show e_j ∈ W
+  suffices he_j : EuclideanSpace.single j (1 : ℂ) ∈ W by
+    -- Step 3: From e_j, get e_k for all k using the rotation matrix
+    intro k
+    by_cases hjk : j = k
+    · rwa [← hjk]
+    · -- Apply rotation R(j,k) to e_j: R·e_j = -e_k ∈ W, so e_k ∈ W
+      have hRej := hW (mkRotationSU j k hjk) _ he_j
+      rw [rotationMatrix_apply_basis_j] at hRej
+      exact W.neg_mem_iff.mp hRej
+  -- Step 2 proof: show e_j ∈ W
+  -- Case on whether n = 1 or n ≥ 2
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
+  -- n is now n+1, and hn : 1 ≤ n + 1
+  -- Subcase: n+1 = 1 (i.e., n = 0)
+  by_cases hn1 : n = 0
+  · -- n + 1 = 1, so Fin 1 has only one element
+    subst hn1
+    -- j is the unique element of Fin 1
+    have hj0 : j = 0 := Fin.eq_zero j
+    subst hj0
+    -- v = v 0 • e_0, and v 0 ≠ 0, so e_0 = (v 0)⁻¹ • v ∈ W
+    have : EuclideanSpace.single 0 (1 : ℂ) = (v 0)⁻¹ • v := by
+      ext i
+      fin_cases i
+      simp [EuclideanSpace.single_apply, Pi.smul_apply, inv_mul_cancel₀ hvj]
+    rw [this]
+    exact W.smul_mem _ hv
+  · -- n ≥ 1, so n + 1 ≥ 2. Pick k ≠ j.
+    have hn2 : 2 ≤ n + 1 := by omega
+    -- Find another index k ≠ j
+    -- Find another index k₀ ≠ j
+    have hk : ∃ k₀ : Fin (n + 1), k₀ ≠ j := by
+      have : 1 < Fintype.card (Fin (n + 1)) := by simp; omega
+      exact Fintype.exists_ne_of_one_lt_card this j
+    obtain ⟨k₀, hjk₀⟩ := hk
+    -- Construct diagonal SU(n) element D with -1 at j and k₀, 1 elsewhere
+    -- (-1)*(-1) = 1 so det = 1. All entries have norm 1.
+    set d_neg : Fin (n + 1) → ℂ := fun m => if m = j then -1 else if m = k₀ then -1 else 1
+    have hunit_neg : ∀ m, ‖d_neg m‖ = 1 := by
+      intro m; simp only [d_neg]; split_ifs <;> simp
+    have hdet_neg : ∏ m, d_neg m = 1 := by
+      simp only [d_neg]
+      conv_lhs =>
+        arg 2; ext m
+        rw [show (if m = j then (-1 : ℂ) else if m = k₀ then -1 else 1) =
+          (if m = j then -1 else 1) * (if m = k₀ then -1 else 1) from by
+            split_ifs with h1 h2
+            · exfalso; exact hjk₀ (h2 ▸ h1)
+            · ring
+            · ring
+            · ring]
+      rw [Finset.prod_mul_distrib]
+      simp [Finset.prod_ite_eq']
+    set D := mkDiagSU d_neg hunit_neg hdet_neg
+    have hDv := hW D v hv
+    have hvDv : v - (fundamentalRepSU (n+1)).ρ D v ∈ W := W.sub_mem hv hDv
+    -- v - D·v: component i is v_i - d_neg(i) * v_i = v_i * (1 - d_neg(i))
+    have hvDv_comp : ∀ i : Fin (n+1),
+        (v - (fundamentalRepSU (n+1)).ρ D v) i =
+        if i = j then 2 * v j
+        else if i = k₀ then 2 * v k₀
+        else 0 := by
+      intro i
+      show v i - ((fundamentalRepSU (n+1)).ρ D v) i = _
+      rw [fundamentalRepSU_diag_apply]
+      simp only [d_neg]
+      split_ifs with h1 h2
+      · subst h1; ring
+      · subst h2; ring
+      · ring
+    by_cases hvk : v k₀ = 0
+    · -- v - D·v = 2*v_j * e_j (since v_k₀ = 0)
+      have hvDv_eq : v - (fundamentalRepSU (n+1)).ρ D v = (2 * v j) • EuclideanSpace.single j 1 := by
+        ext m; rw [hvDv_comp m]
+        simp only [Pi.smul_apply, EuclideanSpace.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+        split_ifs with h1 h2
+        · subst h1; simp [EuclideanSpace.single_apply]
+        · simp [EuclideanSpace.single_apply, hvk, h1]
+        · simp [EuclideanSpace.single_apply, h1, h2]
+      rw [hvDv_eq] at hvDv
+      have h2vj : 2 * v j ≠ 0 := by
+        intro h; simp at h; exact hvj h
+      exact (Submodule.smul_mem_iff W h2vj).mp hvDv
+    · -- Both v_j ≠ 0 and v_k₀ ≠ 0.
+      -- Construct D2 with I at j and -I at k₀: I*(-I) = 1
+      set d_imag : Fin (n + 1) → ℂ := fun m =>
+        if m = j then Complex.I else if m = k₀ then -Complex.I else 1
+      have hunit_imag : ∀ m, ‖d_imag m‖ = 1 := by
+        intro m; simp only [d_imag]; split_ifs <;> simp [Complex.norm_I]
+      have hdet_imag : ∏ m, d_imag m = 1 := by
+        simp only [d_imag]
+        conv_lhs =>
+          arg 2; ext m; rw [show (if m = j then Complex.I else if m = k₀ then -Complex.I else 1) =
+            (if m = j then Complex.I else 1) * (if m = k₀ then -Complex.I else 1) from
+            by split_ifs with h1 h2
+               · exfalso; exact hjk₀ (h2 ▸ h1)
+               · ring
+               · ring
+               · ring]
+        rw [Finset.prod_mul_distrib]
+        simp [Finset.prod_ite_eq', hjk₀, Complex.I_mul_I]
+      set D2 := mkDiagSU d_imag hunit_imag hdet_imag
+      have hD2v := hW D2 v hv
+      have hvD2v : v - (fundamentalRepSU (n+1)).ρ D2 v ∈ W := W.sub_mem hv hD2v
+      set u₁ := v - (fundamentalRepSU (n+1)).ρ D v
+      set u₂ := v - (fundamentalRepSU (n+1)).ρ D2 v
+      -- u₁ has: 2v_j at j, 2v_k₀ at k₀, 0 elsewhere
+      -- u₂ has: v_j(1-I) at j, v_k₀(1+I) at k₀, 0 elsewhere
+      -- (1+I)·u₁ - 2·u₂ = 4I·v_j · e_j
+      -- Component-by-component calculation: u₂ at index m
+      have hu2_comp : ∀ m : Fin (n+1),
+          u₂ m = if m = j then v j * (1 - Complex.I)
+                 else if m = k₀ then v k₀ * (1 + Complex.I)
+                 else 0 := by
+        intro m
+        show (v - (fundamentalRepSU (n+1)).ρ D2 v) m = _
+        rw [show (v - (fundamentalRepSU (n+1)).ρ D2 v) m =
+          v m - ((fundamentalRepSU (n+1)).ρ D2 v) m from rfl]
+        rw [fundamentalRepSU_diag_apply]; simp only [d_imag]
+        split_ifs with h1 h2
+        · subst h1; ring
+        · subst h2; ring
+        · ring
+      have hcomb : (1 + Complex.I) • u₁ - (2 : ℂ) • u₂ = (4 * Complex.I * v j) • EuclideanSpace.single j 1 := by
+        apply PiLp.ext; intro m
+        simp only [WithLp.ofLp_sub, WithLp.ofLp_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
+          EuclideanSpace.single_apply, mul_ite, mul_one, mul_zero]
+        rw [hvDv_comp m, hu2_comp m]
+        split_ifs <;> ring
+      have hcomb_mem : (1 + Complex.I) • u₁ - (2 : ℂ) • u₂ ∈ W :=
+        W.sub_mem (W.smul_mem _ hvDv) (W.smul_mem _ hvD2v)
+      rw [hcomb] at hcomb_mem
+      have h4ivj : 4 * Complex.I * v j ≠ 0 := by
+        simp [Complex.I_ne_zero, hvj]
+      exact (Submodule.smul_mem_iff W h4ivj).mp hcomb_mem
+
 /-- The fundamental representation of SU(n) on ℂ^n is irreducible for n >= 1.
 
-The proof (currently sorry'd) proceeds by showing that SU(n) acts
-transitively on the unit sphere in ℂ^n. Since any non-zero vector can
-be mapped to any other non-zero vector of the same norm, the only
-G-invariant subspaces are {0} and ℂ^n.
+The proof shows that any nonzero SU(n)-invariant subspace W of ℂ^n equals ℂ^n.
+Given a nonzero v in W, we use diagonal SU(n) matrices (with entries ±1 or ±i)
+to isolate components and show that the standard basis vector e_j lies in W
+for some j. Then rotation matrices in each (j,k)-plane map e_j to ±e_k, so
+all basis vectors are in W, hence W = ⊤.
 
 Reference: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 4.18. -/
-theorem fundamentalRepSU_irreducible (n : ℕ) (_hn : 1 ≤ n) :
+theorem fundamentalRepSU_irreducible (n : ℕ) (hn : 1 ≤ n) :
     (fundamentalRepSU n).IsIrreducible := by
-  sorry
-  -- SORRY STATUS: The fundamental representation of SU(n) on C^n is irreducible
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Show SU(n) acts transitively on the unit sphere in C^n, so there are no proper invariant subspaces
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 4.18 (https://doi.org/10.1007/978-3-319-13467-3)
+  intro _hV W hWinv
+  by_cases hW0 : W = ⊥
+  · exact Or.inl hW0
+  · right
+    have hW0' : ∃ v ∈ W, v ≠ 0 := by
+      by_contra h
+      push_neg at h
+      apply hW0
+      rw [Submodule.eq_bot_iff]
+      intro v hv
+      exact h v hv
+    obtain ⟨v, hvW, hv0⟩ := hW0'
+    rw [Submodule.eq_top_iff']
+    intro x
+    have hbasis := suAction_span_basis n hn W hWinv v hvW hv0
+    have : x = ∑ i : Fin n, (x i) • EuclideanSpace.single i (1 : ℂ) := by
+      ext j
+      simp [Finset.sum_apply]
+      rw [Finset.sum_eq_single j]
+      · simp
+      · intro b _ hbj; simp [hbj]
+      · intro hj; exact absurd (Finset.mem_univ j) hj
+    rw [this]
+    exact Submodule.sum_mem W fun i _ => Submodule.smul_mem W _ (hbasis i)
 
 /-- The action of SU(n) on ℂⁿ via entry-wise complex conjugation of the matrix,
     bridging through WithLp for EuclideanSpace. For A ∈ SU(n), sends v ↦ conj(A) · v. -/
