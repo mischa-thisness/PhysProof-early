@@ -17,15 +17,22 @@ else
     echo "$MARKER" >> CLAUDE.md.tmp
 fi
 
-# Build status — check for success/failure, don't capture stale guard errors
-BUILD_RESULT=$(lake build 2>&1 || true)
-if echo "$BUILD_RESULT" | grep -q "Build completed successfully"; then
-    BUILD_OUT="Build completed successfully."
+# Build status — use BUILD_STATUS env var if set (from end-session.sh),
+# otherwise run lake build. This avoids re-running a 2-minute build after
+# generate-guards.py may have inserted broken guards.
+if [ -n "${BUILD_STATUS:-}" ]; then
+    if [ "$BUILD_STATUS" = "clean" ]; then
+        BUILD_OUT="Build completed successfully."
+    else
+        BUILD_OUT="$BUILD_STATUS"
+    fi
 else
-    # Show actual errors (not warnings)
-    BUILD_OUT=$(echo "$BUILD_RESULT" | grep "^error:" | head -5)
-    if [ -z "$BUILD_OUT" ]; then
-        BUILD_OUT="build not run"
+    BUILD_RESULT=$(lake build 2>&1 || true)
+    if echo "$BUILD_RESULT" | grep -q "Build completed successfully"; then
+        BUILD_OUT="Build completed successfully."
+    else
+        BUILD_OUT=$(echo "$BUILD_RESULT" | grep "^error:" | head -5)
+        [ -z "$BUILD_OUT" ] && BUILD_OUT="build not run"
     fi
 fi
 

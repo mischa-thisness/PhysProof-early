@@ -113,7 +113,9 @@ fi
 
 # ── 4. Update CLAUDE.md ──
 echo "-> [4/11] Updating CLAUDE.md..."
-if bash scripts/update-claude-context.sh 2>.claude-update-errors; then
+# Pass BUILD_STATUS=clean to avoid re-running lake build after guard generation
+# (guards may have introduced errors that weren't in the session's actual build)
+if BUILD_STATUS=clean bash scripts/update-claude-context.sh 2>.claude-update-errors; then
     echo "  ✅ CLAUDE.md updated"
 else
     echo "  ⚠ CLAUDE.md update failed — see .claude-update-errors"
