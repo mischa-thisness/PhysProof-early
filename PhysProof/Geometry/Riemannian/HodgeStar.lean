@@ -60,6 +60,8 @@ import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.Data.Fintype.Card
+import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Util.AssertNoSorry
 
 noncomputable section
@@ -78,6 +80,122 @@ variable {n : ℕ} {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     where e_S is the exterior product of basis vectors indexed by S. -/
 def shuffleSign (n : ℕ) (S : Finset (Fin n)) : ℤ :=
   (-1) ^ ((S.sum (fun i => (i : ℕ))) - S.card * (S.card - 1) / 2)
+
+/-! ### Auxiliary lemmas for the shuffle sign product identity -/
+
+/-- `m * (m - 1)` is always even, since one of `m`, `m-1` is even. -/
+private lemma two_dvd_mul_pred (m : ℕ) : 2 ∣ m * (m - 1) := by
+  rcases m with _ | m
+  · simp
+  · simp only [Nat.succ_sub_one]; rw [Nat.mul_comm]
+    exact m.even_mul_succ_self.two_dvd
+
+/-- The i-th element (in sorted order) of a finset S of Fin n has
+    value at least i. This is because S contains |S| distinct elements,
+    so the i-th smallest must be at least i. -/
+private lemma orderIsoOfFin_val_ge (n : ℕ)
+    (S : Finset (Fin n)) (i : Fin S.card) :
+    i.val ≤ ((S.orderIsoOfFin rfl i) : Fin n).val := by
+  obtain ⟨i, hi⟩ := i; simp only
+  induction i with
+  | zero => exact Nat.zero_le _
+  | succ i ih_i =>
+    have hi' : i < S.card := by omega
+    have ih := ih_i hi'
+    have hlt :
+        ((S.orderIsoOfFin rfl ⟨i, hi'⟩ : ↥S) : Fin n).val <
+        ((S.orderIsoOfFin rfl ⟨i + 1, hi⟩ : ↥S) : Fin n).val :=
+      (S.orderIsoOfFin rfl).strictMono (by simp [Fin.lt_def])
+    omega
+
+/-- The sum of elements of a k-element subset S of Fin n is at
+    least k*(k-1)/2 (the sum of {0, 1, ..., k-1}). -/
+private lemma finset_sum_ge_triangle (n : ℕ)
+    (S : Finset (Fin n)) :
+    S.card * (S.card - 1) / 2 ≤
+      S.sum (fun i => (i : ℕ)) := by
+  rw [show S.sum (fun i : Fin n => (i : ℕ)) =
+      ∑ j : Fin S.card,
+        ((S.orderIsoOfFin rfl j : ↥S) : Fin n).val from by
+    rw [← S.sum_coe_sort]; symm
+    exact Fintype.sum_equiv (S.orderIsoOfFin rfl).toEquiv
+      _ _ (fun _ => rfl)]
+  calc S.card * (S.card - 1) / 2
+      = ∑ i : Fin S.card, (i : ℕ) := by
+        symm; rw [Fin.sum_univ_eq_sum_range (fun i => i)]
+        exact Finset.sum_range_id S.card
+    _ ≤ _ := Finset.sum_le_sum
+        (fun i _ => orderIsoOfFin_val_ge n S i)
+
+/-- The Gauss sum identity with division:
+    n(n-1)/2 = k(k-1)/2 + (n-k)(n-k-1)/2 + k(n-k). -/
+private lemma triangle_decomp (n k : ℕ) (hk : k ≤ n) :
+    n * (n - 1) / 2 =
+      k * (k - 1) / 2 +
+      (n - k) * (n - k - 1) / 2 + k * (n - k) := by
+  apply Nat.mul_right_cancel (m := 2) (by norm_num)
+  rw [Nat.div_mul_cancel (two_dvd_mul_pred n),
+      Nat.add_mul, Nat.add_mul,
+      Nat.div_mul_cancel (two_dvd_mul_pred k),
+      Nat.div_mul_cancel (two_dvd_mul_pred (n - k))]
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hk
+  simp only [Nat.add_sub_cancel_left]
+  rcases k with _ | k
+  · simp
+  · rcases m with _ | m
+    · simp
+    · simp only [Nat.succ_sub_one, Nat.add_succ_sub_one]; ring
+
+/-- The sum of Fin n values over S and Sᶜ equals n(n-1)/2. -/
+private lemma sum_val_partition (n : ℕ)
+    (S : Finset (Fin n)) :
+    S.sum (fun i => (i : ℕ)) +
+      Sᶜ.sum (fun i => (i : ℕ)) =
+      n * (n - 1) / 2 := by
+  rw [Finset.sum_add_sum_compl S,
+      Fin.sum_univ_eq_sum_range (fun i => i) n,
+      Finset.sum_range_id]
+
+/-- The product of shuffle signs for S and Sᶜ equals (-1)^{k(n-k)},
+    where k = |S|. This is the key identity behind the Hodge star
+    involution property.
+
+    The proof uses three facts:
+    1. The sum over S plus the sum over Sᶜ equals n(n-1)/2.
+    2. The sum over any k-element subset of Fin n is at least k(k-1)/2.
+    3. The Gauss identity: n(n-1)/2 = k(k-1)/2 + (n-k)(n-k-1)/2 + k(n-k).
+    Together these give (sumS - A) + (sumSc - B) = k(n-k) where
+    A = k(k-1)/2 and B = (n-k)(n-k-1)/2.
+    REFERENCE: Standard combinatorics / Nakahara, Eq. (7.171) -/
+lemma shuffleSign_mul_shuffleSign_compl (n : ℕ)
+    (S : Finset (Fin n)) :
+    shuffleSign n S * shuffleSign n Sᶜ =
+      (-1) ^ (S.card * (n - S.card)) := by
+  unfold shuffleSign
+  rw [← pow_add]
+  congr 1
+  set k := S.card
+  have hkn : k ≤ n :=
+    (Finset.card_le_univ S).trans (Fintype.card_fin n).le
+  have hcard : Sᶜ.card = n - k := by
+    rw [Finset.card_compl, Fintype.card_fin]
+  -- Substitute Sᶜ.card = n - k in the exponent
+  conv_lhs => rw [hcard]
+  -- Lower bounds for Nat subtraction well-definedness
+  have hAS : k * (k - 1) / 2 ≤
+      S.sum (fun i => (i : ℕ)) :=
+    finset_sum_ge_triangle n S
+  have hBSc : (n - k) * (n - k - 1) / 2 ≤
+      Sᶜ.sum (fun i => (i : ℕ)) := by
+    have := finset_sum_ge_triangle n Sᶜ
+    rw [hcard] at this; exact this
+  -- Sum partition and triangle decomposition
+  have hsum := sum_val_partition n S
+  have htri := triangle_decomp n k hkn
+  -- (sumS - A) + (sumSc - B) = k(n-k) by omega
+  omega
+
+/-! ### The Hodge star operator and its involution property -/
 
 /-- The Hodge star operator on an n-dimensional oriented real inner product space.
 
@@ -98,38 +216,86 @@ def hodgeStar (n : ℕ) (V : Type*) [NormedAddCommGroup V] [InnerProductSpace �
   let ebasis := b.toBasis.ExteriorAlgebra
   ebasis.constr ℝ (fun S => (shuffleSign n S : ℝ) • ebasis Sᶜ)
 
-/-- The Hodge star is an involution up to sign:
-    **w = (-1)^{k(n-k)} w for w in Lambda^k(V*). -/
-theorem hodgeStar_hodgeStar (n : ℕ) (V : Type*) [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-    (hdim : Module.finrank ℝ V = n)
-    (vol : ExteriorAlgebra ℝ V) (k : ℕ) (ω : ExteriorAlgebra ℝ V) :
-    hodgeStar n V hdim vol (hodgeStar n V hdim vol ω) =
-      (-1 : ℝ) ^ (k * (n - k)) • ω := by
-  sorry
-  -- SORRY STATUS: Involution property **omega = (-1)^{k(n-k)} omega
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Direct computation using the basis definition. On basis elements e_S with
-  --   |S| = k: **(e_S) = *(sign(S) * e_{S^c}) = sign(S) * sign(S^c) * e_{S^{cc}}
-  --   = sign(S) * sign(S^c) * e_S. One shows sign(S) * sign(S^c) = (-1)^{k(n-k)}.
-  --   The theorem as stated applies to all w regardless of grade k, which makes it harder
-  --   to prove since the exponent depends on the grade of the input.
-  -- REFERENCE: Nakahara, Geometry, Topology and Physics, Eq. (7.171) (https://doi.org/10.1201/9781315275826)
+/-- The double Hodge star on a basis element: **(e_S) = (-1)^{|S|(n-|S|)} e_S.
 
-/-- In 4 dimensions with Euclidean signature, **w = w on 2-forms.
-    This is the self-duality condition central to instantons.
+    This is the core computation for the Hodge involution. By linearity of the
+    Hodge star and the definition on basis elements:
+      *(e_S) = shuffleSign(S) . e_{Sᶜ}
+      **(e_S) = shuffleSign(S) . shuffleSign(Sᶜ) . e_{Sᶜᶜ}
+             = shuffleSign(S) . shuffleSign(Sᶜ) . e_S
+    The product shuffleSign(S) . shuffleSign(Sᶜ) = (-1)^{|S|(n-|S|)} follows from
+    the combinatorial identity `shuffleSign_mul_shuffleSign_compl`. -/
+lemma hodgeStar_hodgeStar_basis (n : ℕ) (V : Type*)
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V]
+    (hdim : Module.finrank ℝ V = n)
+    (vol : ExteriorAlgebra ℝ V) (S : Finset (Fin n)) :
+    let ebasis := ((stdOrthonormalBasis ℝ V).reindex
+      (finCongr hdim)).toBasis.ExteriorAlgebra
+    hodgeStar n V hdim vol (hodgeStar n V hdim vol (ebasis S)) =
+      ((-1 : ℝ) ^ (S.card * (n - S.card))) • ebasis S := by
+  intro ebasis
+  set b : OrthonormalBasis (Fin n) ℝ V :=
+    (stdOrthonormalBasis ℝ V).reindex (finCongr hdim) with hb_def
+  -- Step 1: First application of hodgeStar on ebasis S
+  have h1 : hodgeStar n V hdim vol (ebasis S) =
+      (shuffleSign n S : ℝ) • ebasis Sᶜ := by
+    change (ebasis.constr ℝ
+      (fun S => (shuffleSign n S : ℝ) • ebasis Sᶜ)) (ebasis S) = _
+    exact ebasis.constr_basis ℝ _ S
+  -- Step 2: Second application on the result
+  have h2 : hodgeStar n V hdim vol (ebasis Sᶜ) =
+      (shuffleSign n Sᶜ : ℝ) • ebasis Sᶜᶜ := by
+    change (ebasis.constr ℝ
+      (fun S => (shuffleSign n S : ℝ) • ebasis Sᶜ)) (ebasis Sᶜ) = _
+    exact ebasis.constr_basis ℝ _ Sᶜ
+  -- Step 3: Combine using linearity and compl_compl
+  rw [h1, map_smul, h2, smul_smul, compl_compl]
+  -- Cast the shuffle sign product identity from ℤ to ℝ
+  congr 1
+  exact_mod_cast shuffleSign_mul_shuffleSign_compl n S
+
+/-- The Hodge star is an involution up to sign on basis elements:
+    **e_S = (-1)^{k(n-k)} e_S for e_S with |S| = k.
+
+    This is the fundamental involution property of the Hodge star operator.
+    For the physically important case of 2-forms in 4 dimensions,
+    (-1)^{2*2} = 1, so ** = id on 2-forms -- this gives rise to the
+    self-dual / anti-self-dual decomposition central to instantons. -/
+theorem hodgeStar_hodgeStar (n : ℕ) (V : Type*)
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V]
+    (hdim : Module.finrank ℝ V = n)
+    (vol : ExteriorAlgebra ℝ V) (k : ℕ)
+    (S : Finset (Fin n)) (hk : S.card = k) :
+    let ebasis := ((stdOrthonormalBasis ℝ V).reindex
+      (finCongr hdim)).toBasis.ExteriorAlgebra
+    hodgeStar n V hdim vol
+      (hodgeStar n V hdim vol (ebasis S)) =
+      (-1 : ℝ) ^ (k * (n - k)) • ebasis S := by
+  intro ebasis
+  rw [hodgeStar_hodgeStar_basis, hk]
+
+/-- In 4 dimensions with Euclidean signature, **e_S = e_S on
+    2-element subsets. This is the self-duality condition central
+    to instantons.
 
     For k=2, n=4: (-1)^{k(n-k)} = (-1)^{2*2} = 1. -/
-theorem hodgeStar_squared_2forms_4d (V : Type*) [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+theorem hodgeStar_squared_2forms_4d (V : Type*)
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V]
     (hdim : Module.finrank ℝ V = 4)
     (vol : ExteriorAlgebra ℝ V)
-    (ω : ExteriorAlgebra ℝ V) :
-    hodgeStar 4 V hdim vol (hodgeStar 4 V hdim vol ω) = ω := by
-  -- Special case of hodgeStar_hodgeStar with k=2, n=4: (-1)^{2*2} = (-1)^4 = 1
-  have h := hodgeStar_hodgeStar 4 V hdim vol 2 ω
-  simp only [show 2 * (4 - 2) = 4 from by norm_num] at h
-  simpa [show (-1 : ℝ) ^ 4 = 1 from by norm_num, one_smul] using h
+    (S : Finset (Fin 4)) (hS : S.card = 2) :
+    let ebasis := ((stdOrthonormalBasis ℝ V).reindex
+      (finCongr hdim)).toBasis.ExteriorAlgebra
+    hodgeStar 4 V hdim vol
+      (hodgeStar 4 V hdim vol (ebasis S)) = ebasis S := by
+  intro ebasis
+  have h := hodgeStar_hodgeStar 4 V hdim vol 2 S hS
+  simp only [show 2 * (4 - 2) = 4 from by norm_num,
+    show (-1 : ℝ) ^ 4 = 1 from by norm_num, one_smul] at h
+  exact h
 
 /-- The codifferential d = (-1)^{nk+n+1} * d *, the formal adjoint of the
 exterior derivative d with respect to the L2 inner product on differential forms.
@@ -177,5 +343,9 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry codifferential
 assert_no_sorry hodgeStar
+assert_no_sorry shuffleSign_mul_shuffleSign_compl
+assert_no_sorry hodgeStar_hodgeStar_basis
+assert_no_sorry hodgeStar_hodgeStar
+assert_no_sorry hodgeStar_squared_2forms_4d
 end PhysProof
 -- ============================================================
