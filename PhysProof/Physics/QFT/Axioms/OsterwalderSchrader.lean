@@ -332,6 +332,24 @@ structure OSTheory where
   /-- S_0 = 1 (normalisation). -/
   schwinger_zero : schwingerFn 0 (fun _ => 1) = 1
 
+  /-- Linearity of Schwinger functions in their test function argument.
+
+      The Schwinger functions are tempered distributions, hence linear
+      functionals on the space of test functions: for any test functions
+      f, g : ℝ^{4n} → ℝ and scalars a, b ∈ ℝ,
+        S_n(a · f + b · g) = a · S_n(f) + b · S_n(g)
+
+      This is part of OS0 (the Schwinger functions are distributions),
+      but is stated separately for proof convenience. Every distribution
+      is by definition a continuous linear functional, so linearity is
+      an inherent property rather than an additional axiom.
+
+      Reference: Schwartz, Théorie des distributions (1950);
+      Osterwalder & Schrader, Commun. Math. Phys. 31 (1973). -/
+  schwinger_linear :
+    ∀ (n : ℕ) (a b : ℝ) (f g : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+      schwingerFn n (a • f + b • g) = a * schwingerFn n f + b * schwingerFn n g
+
   /-- OS1: Euclidean covariance — the Schwinger functions are invariant under
       the Euclidean group E(4) = O(4) ⋊ ℝ⁴.
 

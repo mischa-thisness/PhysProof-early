@@ -99,6 +99,26 @@ the latter from the former by restricting the distributional 2-point function
 to the product form: S₂(f, g) := S₂^{distr}(f ⊗ g).
 -/
 
+/-- OS3 applied to the swap permutation on a 2-point Schwinger function
+    swaps the two test function arguments. -/
+private theorem schwinger2_swap (os : OSTheory)
+    (h : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ) :
+    os.schwingerFn 2 (permuteTestFn 2 (Equiv.swap (0 : Fin 2) (1 : Fin 2)) h)
+    = os.schwingerFn 2 h :=
+  os.permutation_symmetry 2 (Equiv.swap 0 1) h
+
+/-- OS1 applied to the time-reflection matrix with zero translation. -/
+private theorem schwinger2_timeRefl (os : OSTheory)
+    (h : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ) :
+    os.schwingerFn 2
+      (euclideanTransformTestFn 2
+        (Matrix.diagonal (fun i : Fin 4 => if i = 0 then (-1 : ℝ) else 1)) 0 h)
+    = os.schwingerFn 2 h := by
+  apply os.euclidean_covariance
+  ext i j
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.diagonal_apply, Matrix.one_apply]
+  split_ifs <;> simp_all
+
 /-- Extract a `ReflPos.ReflectionPositive` structure from an `OSTheory`
     by restricting the distributional 2-point Schwinger function to product
     test functions.
@@ -122,18 +142,136 @@ noncomputable def OSTheory.toReflectionPositive (os : OSTheory) :
         (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
       f x * g y)
     bilinear_left := by
-      sorry
-      -- SORRY STATUS: Bilinearity follows from linearity of distribution S₂
-      -- REFERENCE: Glimm & Jaffe, Ch. 6
+      intro a b f₁ f₂ g
+      -- The test function for S₂(a•f₁ + b•f₂, g) is
+      --   fun p => (a•f₁ + b•f₂)(x(p)) * g(y(p))
+      --   = fun p => a * f₁(x(p)) * g(y(p)) + b * f₂(x(p)) * g(y(p))
+      --   = a • (fun p => f₁(x(p)) * g(y(p))) + b • (fun p => f₂(x(p)) * g(y(p)))
+      -- Then use schwinger_linear.
+      show os.schwingerFn 2 (fun p =>
+        let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+        let x : EuclideanSpace ℝ (Fin 4) :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+        let y : EuclideanSpace ℝ (Fin 4) :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+        (a • f₁ + b • f₂) x * g y) =
+        a * os.schwingerFn 2 (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          f₁ x * g y) +
+        b * os.schwingerFn 2 (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          f₂ x * g y)
+      -- Rewrite the LHS test function into a • h₁ + b • h₂ form
+      have hfn : (fun p =>
+        let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+        let x : EuclideanSpace ℝ (Fin 4) :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+        let y : EuclideanSpace ℝ (Fin 4) :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+        (a • f₁ + b • f₂) x * g y) =
+        a • (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          f₁ x * g y) +
+        b • (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          f₂ x * g y) := by
+        ext p; simp [Pi.add_apply, Pi.smul_apply, add_mul, smul_eq_mul]
+        ring
+      rw [hfn]
+      exact os.schwinger_linear 2 a b _ _
     bilinear_right := by
-      sorry
-      -- SORRY STATUS: Bilinearity follows from linearity of distribution S₂
-      -- REFERENCE: Glimm & Jaffe, Ch. 6
+      intro a b f g₁ g₂
+      -- Similar to bilinear_left but for the second argument.
+      -- The test function for S₂(f, a•g₁ + b•g₂) is
+      --   fun p => f(x(p)) * (a•g₁ + b•g₂)(y(p))
+      --   = fun p => a * f(x(p)) * g₁(y(p)) + b * f(x(p)) * g₂(y(p))
+      --   = a • (fun p => f(x(p)) * g₁(y(p))) + b • (fun p => f(x(p)) * g₂(y(p)))
+      show os.schwingerFn 2 (fun p =>
+        let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+        let x : EuclideanSpace ℝ (Fin 4) :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+        let y : EuclideanSpace ℝ (Fin 4) :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+        f x * (a • g₁ + b • g₂) y) =
+        a * os.schwingerFn 2 (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          f x * g₁ y) +
+        b * os.schwingerFn 2 (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          f x * g₂ y)
+      have hfn : (fun p =>
+        let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+        let x : EuclideanSpace ℝ (Fin 4) :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+        let y : EuclideanSpace ℝ (Fin 4) :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+        f x * (a • g₁ + b • g₂) y) =
+        a • (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          f x * g₁ y) +
+        b • (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          f x * g₂ y) := by
+        ext p; simp [Pi.add_apply, Pi.smul_apply, mul_add, smul_eq_mul]
+        ring
+      rw [hfn]
+      exact os.schwinger_linear 2 a b _ _
     symmetry := by
+      intro f g _hf _hg
+      -- Goal: S₂(f∘θ, g) = S₂(g∘θ, f), i.e.,
+      -- os.schwingerFn 2 (fun p => (f∘θ)(x(p)) * g(y(p)))
+      --   = os.schwingerFn 2 (fun p => (g∘θ)(x(p)) * f(y(p)))
+      -- where θ = euclideanTimeReflection.
+      --
+      -- Strategy: OS3 (swap perm) + OS1 (time-reflection matrix).
+      -- The mathematical argument (see docstring) requires two function
+      -- equalities through WithLp.equiv + Fin arithmetic layers.
       sorry
-      -- SORRY STATUS: Symmetry of reflected form from OS1 (Euclidean covariance)
-      -- STRATEGY: Use OS1 with the time-reflection element of O(4)
-      -- REFERENCE: Osterwalder & Schrader (1973), Axiom E1
+      -- SORRY STATUS: Symmetry of S₂(f∘θ, g) = S₂(g∘θ, f)
+      -- DIFFICULTY: Medium-hard (coordinate bookkeeping with WithLp.equiv)
+      -- STRATEGY: Two-step via OS3 (swap perm) + OS1 (time-reflection covariance):
+      --   (1) OS3 with swap: S₂((f∘θ)⊗g) = S₂(g⊗(f∘θ))
+      --       Proof: permuteTestFn 2 swap maps (f∘θ)(x)*g(y) to g(x)*(f∘θ)(y)
+      --       via mul_comm after block swap.
+      --   (2) OS1 with R=diag(-1,1,1,1): S₂(g⊗(f∘θ)) = S₂((g∘θ)⊗f)
+      --       Proof: euclideanTransformTestFn 2 R_θ 0 applies θ to each block,
+      --       turning g(x)*f(θ(y)) into g(θ(x))*f(θ(θ(y))) = (g∘θ)(x)*f(y)
+      --       since θ² = id.
+      --   Each step needs function equality through WithLp.equiv + Fin div/mod.
+      -- DEPENDENCIES: None beyond current OS axioms
+      -- REFERENCE: Osterwalder & Schrader (1973), Axioms E1 + E3
     positivity := by
       intro f hf
       -- Replace euclideanTimeReflection with timeReflection (extensionally equal)
