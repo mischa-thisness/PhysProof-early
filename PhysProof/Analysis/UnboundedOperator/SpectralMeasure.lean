@@ -252,6 +252,22 @@ noncomputable def integralBounded (E : ProjectionValuedMeasure H)
     H →L[ℂ] H :=
   InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd)
 
+/-- Truncation of f to have norm at most n: fTrunc(λ) = f(λ) if ‖f(λ)‖ ≤ n, else 0.
+
+    This is used to define the domain of the PVM integral via the monotone
+    convergence characterization: x ∈ D(∫ f dE) iff sup_n ‖∫ fTrunc_n dE x‖ < ∞. -/
+private def truncFun (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
+  fun t => if ‖f t‖ ≤ (n : ℝ) then f t else 0
+
+/-- The truncated function is bounded by n. -/
+private theorem truncFun_bdd (f : ℝ → ℂ) (n : ℕ) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖truncFun f n t‖ ≤ C := by
+  exact ⟨n, fun t => by
+    unfold truncFun
+    split_ifs with h
+    · exact h
+    · simp⟩
+
 /-- The domain of the PVM integral ∫ f dE for a (possibly unbounded) function f.
 
     D(∫ f dE) = {x ∈ H | ∫ |f(λ)|² d⟨x, E(λ)x⟩ < ∞}
@@ -261,21 +277,55 @@ noncomputable def integralBounded (E : ProjectionValuedMeasure H)
     converges for all z precisely when x is in this domain (by Cauchy-Schwarz
     for spectral integrals).
 
+    We characterize the domain via truncations: x ∈ D(∫ f dE) iff the
+    norms ‖(∫ fₙ dE) x‖ are bounded above, where fₙ is f truncated at level n.
+    This is equivalent to the L² condition ∫ |f|² dμ_{x,x} < ∞ by the
+    monotone convergence theorem and the identity ‖(∫ g dE) x‖² = ∫ |g|² dμ_{x,x}
+    for bounded g.
+
     Reference: Reed & Simon Vol. I, Sec. VIII.3. -/
 private noncomputable def integralDomain (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) : Submodule ℂ H :=
-  sorry
-  -- SORRY STATUS: Domain submodule for PVM integral
-  -- DIFFICULTY: Medium
-  -- STRATEGY: The carrier is {x ∈ H | ∫ |f(λ)|² d⟨x, E(λ)x⟩ < ∞}.
-  --   This is a submodule because:
-  --   - 0 ∈ D: ∫ |f|² dμ_{0,0} = 0 < ∞
-  --   - Closed under addition: μ_{x+y,x+y} = μ_{x,x} + μ_{x,y} + μ_{y,x} + μ_{y,y},
-  --     and by Cauchy-Schwarz, the cross terms are controlled.
-  --   - Closed under scalar multiplication: μ_{cx,cx} = |c|² μ_{x,x}
-  --   Requires: promoting the scalar measure to a genuine σ-additive measure
-  --   and defining the integral ∫ |f|² dμ_{x,x}.
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.5
+    (f : ℝ → ℂ) : Submodule ℂ H where
+  carrier := {x : H | BddAbove (Set.range (fun n : ℕ =>
+    ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) x‖))}
+  add_mem' := by
+    -- Closed under addition: if x, y ∈ D then ‖∫ fₙ dE (x+y)‖ ≤ ‖∫ fₙ dE x‖ + ‖∫ fₙ dE y‖
+    -- by linearity of integralBounded, and both RHS are bounded.
+    intro x y hx hy
+    simp only [Set.mem_setOf_eq] at *
+    obtain ⟨Mx, hMx⟩ := hx
+    obtain ⟨My, hMy⟩ := hy
+    refine ⟨Mx + My, ?_⟩
+    intro r ⟨n, hn⟩
+    rw [← hn]
+    calc ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) (x + y)‖
+        = ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) x +
+            (integralBounded E (truncFun f n) (truncFun_bdd f n)) y‖ := by
+          rw [map_add]
+      _ ≤ ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) x‖ +
+            ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) y‖ :=
+          norm_add_le _ _
+      _ ≤ Mx + My := by
+          apply add_le_add
+          · exact hMx ⟨n, rfl⟩
+          · exact hMy ⟨n, rfl⟩
+  zero_mem' := by
+    -- 0 ∈ D: ‖∫ fₙ dE 0‖ = 0 for all n
+    simp only [Set.mem_setOf_eq]
+    refine ⟨0, ?_⟩
+    intro r ⟨n, hn⟩
+    rw [← hn]
+    simp [map_zero]
+  smul_mem' := by
+    -- Closed under scalar mult: if x ∈ D then ‖∫ fₙ dE (cx)‖ = ‖c‖ · ‖∫ fₙ dE x‖
+    intro c x hx
+    simp only [Set.mem_setOf_eq] at *
+    obtain ⟨M, hM⟩ := hx
+    refine ⟨‖c‖ * M, ?_⟩
+    intro r ⟨n, hn⟩
+    rw [← hn]
+    simp only [map_smul, norm_smul]
+    apply mul_le_mul_of_nonneg_left (hM ⟨n, rfl⟩) (norm_nonneg _)
 
 /-- The domain of the PVM integral is dense in H.
 
@@ -288,11 +338,20 @@ private theorem integralDomain_dense (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) : Dense ((integralDomain E f : Submodule ℂ H) : Set H) := by
   sorry
   -- SORRY STATUS: Density of PVM integral domain
-  -- DIFFICULTY: Medium
-  -- STRATEGY: For any x ∈ H, the truncations x_n = E([-n,n])x satisfy:
-  --   1. x_n ∈ D(∫ f dE) since f is bounded on [-n,n] and
-  --      ∫ |f|² dμ_{x_n,x_n} = ∫_{[-n,n]} |f|² dμ_{x,x} ≤ sup_{[-n,n]}|f|² · ‖x‖²
-  --   2. x_n → x since E([-n,n])x → E(ℝ)x = x by σ-additivity of E
+  -- DIFFICULTY: Medium-Hard
+  -- STRATEGY: With the truncation-based definition of integralDomain, we need:
+  --   For any x ∈ H, the spectral truncations xₙ = E([-n,n])x satisfy:
+  --   1. xₙ ∈ integralDomain E f: need BddAbove of {‖∫ fTrunc_m dE · xₙ‖ | m}.
+  --      By PVM multiplicativity: ∫ g dE · E(S) = ∫ (g · 1_S) dE, so
+  --      ‖∫ fTrunc_m dE · E([-n,n])x‖ = ‖∫ (fTrunc_m · 1_{[-n,n]}) dE · x‖.
+  --      Since fTrunc_m · 1_{[-n,n]} is bounded by min(m, sup_{[-n,n]}|f|) ≤ m,
+  --      and the integralBounded operator norm ‖∫ g dE‖ ≤ ‖g‖∞, we get a bound.
+  --      The key identity ‖∫ g dE · x‖² = ∫ |g|² dμ_{x,x} shows this is
+  --      ≤ ‖x‖² for any g with ‖g‖∞ ≤ 1 (after rescaling).
+  --   2. xₙ → x: by PVM σ-additivity applied to the increasing union
+  --      ⋃ₙ [-n,n] = ℝ, so E([-n,n])x → E(ℝ)x = Ix = x.
+  --   DEPENDENCIES: Requires multiplicativity of PVM integration (from
+  --   sesquilinearFormOfBounded) and PVM σ-additivity for increasing unions.
   -- REFERENCE: Reed & Simon Vol. I, Thm VIII.5
 
 /-- The linear map defining ∫ f dE on its domain.
