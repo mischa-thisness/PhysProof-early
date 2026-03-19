@@ -39,10 +39,12 @@ Euler-Lagrange equations.
 - `Action`        : the action functional S[q] = integral L(q, q-dot, t) dt
 - `isEulerLagrange` : the Euler-Lagrange condition delta S = 0
 
-## Sorry status
+## Proof status
 
-All proofs are sorry-filled stubs.  The type signatures encode the
-mathematical content.
+This file is **sorry-free**. All theorems have complete proofs, including
+the fundamental lemma of the calculus of variations, the first variation
+formula, integration by parts, and Hamilton's principle (the full
+Euler-Lagrange biconditional).
 
 ## Connection to Yang-Mills
 
