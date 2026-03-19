@@ -16,7 +16,7 @@ Phases 01-04 completed. 4 phases, 11 plans.
 
 ### v2.0 Dashboard Overhaul
 
-- [ ] **Phase 05: Architecture + Performance Foundation** - Split monolith, set up build pipeline, extract hardcoded colors to CSS vars, add reduced-motion support
+- [x] **Phase 05: Architecture + Performance Foundation** - Split monolith, set up build pipeline, extract hardcoded colors to CSS vars, add reduced-motion support (completed 2026-03-19)
 - [ ] **Phase 06: Theming + Animation Performance** - Dark/light theme with system detection and toggle, fix CPU-heavy SVG animations, optimize font loading
 - [ ] **Phase 07: Mobile Responsiveness** - Responsive layout across all views down to 375px, adaptive graph, touch-friendly controls
 - [ ] **Phase 08: Accessibility + SEO** - ARIA labels, keyboard navigation, focus management, OpenGraph tags, caching headers
@@ -32,7 +32,7 @@ Phases 01-04 completed. 4 phases, 11 plans.
   2. Running `make deploy` produces a working production dashboard from the new file structure with zero behavior change
   3. All hardcoded hex color values in JS-generated HTML/SVG are replaced with CSS custom properties (grep for inline hex returns fewer than 10 matches)
   4. Users with `prefers-reduced-motion: reduce` see a static dashboard with no continuous animations
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [ ] 05-01-PLAN.md -- Split monolith into ES modules, set up esbuild pipeline, update deploy
@@ -79,7 +79,7 @@ Plans:
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 05. Architecture + Performance Foundation | 1/2 | In Progress|  | - |
+| 05. Architecture + Performance Foundation | 2/2 | Complete   | 2026-03-19 | - |
 | 06. Theming + Animation Performance | v2.0 | 0/TBD | Not started | - |
 | 07. Mobile Responsiveness | v2.0 | 0/TBD | Not started | - |
 | 08. Accessibility + SEO | v2.0 | 0/TBD | Not started | - |

@@ -24,7 +24,7 @@
 ### Performance
 
 - [ ] **PERF-01**: SVG animations do not cause >5% CPU usage when idle (fix rainbow-flow, node-spin-color)
-- [ ] **PERF-02**: Dashboard respects prefers-reduced-motion (disables non-essential animations)
+- [x] **PERF-02**: Dashboard respects prefers-reduced-motion (disables non-essential animations)
 - [ ] **PERF-03**: Font loading does not block first paint (async or swap strategy)
 - [ ] **PERF-04**: Ant swarm animations use GPU-composited properties only (transform/opacity, not left)
 
@@ -37,7 +37,7 @@
 
 ### Architecture
 
-- [ ] **ARCH-01**: Inline hardcoded colors (246+) extracted to CSS custom properties
+- [x] **ARCH-01**: Inline hardcoded colors (246+) extracted to CSS custom properties
 - [x] **ARCH-02**: Monolithic file split into logical modules (API, views, data, CSS)
 - [x] **ARCH-03**: Build pipeline produces single deployable Worker from modules (esbuild)
 - [x] **ARCH-04**: `make deploy` continues to work with new file structure
@@ -76,11 +76,11 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| ARCH-01 | Phase 05 | Pending |
+| ARCH-01 | Phase 05 | Complete |
 | ARCH-02 | Phase 05 | Complete |
 | ARCH-03 | Phase 05 | Complete |
 | ARCH-04 | Phase 05 | Complete |
-| PERF-02 | Phase 05 | Pending |
+| PERF-02 | Phase 05 | Complete |
 | THEME-01 | Phase 06 | Pending |
 | THEME-02 | Phase 06 | Pending |
 | THEME-03 | Phase 06 | Pending |

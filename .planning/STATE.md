@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Dashboard Overhaul
 current_phase: 05
-current_plan: 1
+current_plan: 2
 status: executing
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-03-19T20:00:54.543Z"
+stopped_at: Completed 05-02-PLAN.md
+last_updated: "2026-03-19T20:35:57.792Z"
 progress:
   total_phases: 4
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 2
-  completed_plans: 1
-  percent: 0
+  completed_plans: 2
+  percent: 50
 ---
 
 # Session State
@@ -59,6 +59,10 @@ Progress: [█████░░░░░] 50%
 - [Phase 05]: Approach A for client-side JS: keep browser JS as template literal in shell.js, module split for Worker-side only
 - [Phase 05]: CSS as JS string exports in 7 thematic modules, concatenated at build time
 - [Phase 05]: Essays removed from bundle entirely, KV-only with 404 fallback
+| Phase 05 P02 | 28min | 2 tasks | 4 files |
+- [Phase 05]: SVG fill/stroke presentation attributes changed to style= for CSS var() compatibility
+- [Phase 05]: color-mix(in srgb) for alpha-variant colors with CSS custom properties
+- [Phase 05]: Decorative art (stonesRockSVG, logo, rainbow gradient) exempt from CSS var extraction
 
 ## Blockers/Concerns
 
@@ -66,5 +70,5 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-19T20:00:54.541Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-03-19T20:35:57.789Z
+Stopped at: Completed 05-02-PLAN.md
