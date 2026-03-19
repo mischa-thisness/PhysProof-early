@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-18T19:03:21.661939",
+  "generated": "2026-03-18T19:36:46.154765",
   "stats": {
     "total": 128,
     "total_sorry_tokens": 151,
@@ -23,16 +23,16 @@
         "done_tokens": 42
       },
       "2": {
-        "open": 32,
-        "done": 82,
-        "open_tokens": 37,
-        "done_tokens": 82
+        "open": 30,
+        "done": 84,
+        "open_tokens": 34,
+        "done_tokens": 84
       },
       "3": {
-        "open": 40,
-        "done": 30,
-        "open_tokens": 54,
-        "done_tokens": 30
+        "open": 39,
+        "done": 31,
+        "open_tokens": 53,
+        "done_tokens": 31
       },
       "4": {
         "open": 22,
@@ -4669,7 +4669,7 @@
       "decl_name": "first_variation_by_parts",
       "status": "done",
       "difficulty": "medium",
-      "sorry_count": 2,
+      "sorry_count": 0,
       "description": "Integration by parts applied to the first variation.  The key step in the EL derivation: the \u2202\u2082L \u00b7 \u03b7' term becomes -d/dt(\u2202\u2082L) \u00b7 \u03b7 after integration by parts, when \u03b7 vanishes at endpoints.  \u222b_a^b [\u2202\u2081L ",
       "strategy": "Use `intervalIntegral.integral_deriv_mul_eq_sub` on the",
       "reference": "Mathlib `integral_deriv_mul_eq_sub`, Arnold MMoCM \u00a712",
@@ -4692,7 +4692,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Lagrangian.lean",
-      "line": 488,
+      "line": 536,
       "name": "theorem action_stationary_iff_eulerLagrange",
       "kind": "theorem",
       "decl_name": "action_stationary_iff_eulerLagrange",
@@ -4750,13 +4750,13 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
-      "line": 147,
+      "line": 151,
       "name": "theorem maxwellAction_eq_yangMills",
       "kind": "theorem",
       "decl_name": "maxwellAction_eq_yangMills",
       "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The Maxwell action equals the U(1) Yang-Mills action with coupling g = 1 and the standard U(1) Killing form \u03ba(a, b) = a * b.  Since the U(1) Lie algebra is \u211d with trivial bracket [a, b] = 0, the Yang-",
       "strategy": "Unfold both definitions. The key steps are:",
       "reference": "Bleecker, Gauge Theory and Variational Principles, Ch. 2",
@@ -4779,7 +4779,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
-      "line": 201,
+      "line": 235,
       "name": "theorem maxwellBianchi",
       "kind": "theorem",
       "decl_name": "maxwellBianchi",
@@ -4808,7 +4808,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
-      "line": 316,
+      "line": 350,
       "name": "theorem maxwell_3plus1",
       "kind": "theorem",
       "decl_name": "maxwell_3plus1",
@@ -4837,7 +4837,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
-      "line": 354,
+      "line": 388,
       "name": "theorem maxwell_gauge_invariance",
       "kind": "theorem",
       "decl_name": "maxwell_gauge_invariance",
@@ -7708,7 +7708,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 130,
+      "line": 131,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -7737,7 +7737,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 201,
+      "line": 202,
       "name": "def hermiteFunction",
       "kind": "def",
       "decl_name": "hermiteFunction",
@@ -7766,13 +7766,13 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 269,
+      "line": 384,
       "name": "theorem hermiteFunction_eigenstate",
       "kind": "theorem",
       "decl_name": "hermiteFunction_eigenstate",
       "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The number operator gives zero on the vacuum: N|0\u27e9 = 0.",
       "strategy": "Expand definitions and use associated mathematical physics structural theorems. Apply standard algebraic and analytic manipulations to construct the proof.",
       "reference": "[Reed & Simon Vol. I, Ex. II.17](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -7795,7 +7795,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 281,
+      "line": 419,
       "name": "theorem hermiteFunction_orthonormal",
       "kind": "theorem",
       "decl_name": "hermiteFunction_orthonormal",
@@ -7824,7 +7824,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 294,
+      "line": 432,
       "name": "theorem HO_ground_state_energy",
       "kind": "theorem",
       "decl_name": "HO_ground_state_energy",
@@ -7853,7 +7853,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 310,
+      "line": 448,
       "name": "def coherentState",
       "kind": "def",
       "decl_name": "coherentState",
@@ -7882,7 +7882,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 315,
+      "line": 453,
       "name": "theorem coherentState_eigenstate",
       "kind": "theorem",
       "decl_name": "coherentState_eigenstate",
@@ -11580,7 +11580,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 4
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
@@ -11650,8 +11650,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/Classical/Noether.lean",
@@ -13155,7 +13155,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "body": "# Quantum Harmonic Oscillator and Fock Space\n\nThe quantum harmonic oscillator is the cornerstone of quantum field\ntheory.  Its Hilbert space -- the Fock space -- describes systems with\nvariable particle number.\n\n## Main definitions\n\n- `creationOp`      : a-dagger = (x-hat - i p-hat) / sqrt(2) (raises the quantum number)\n- `annihilationOp`  : a = (x-hat + i p-hat) / sqrt(2) (lowers the quantum number)\n- `numberOp`        : N = a-dagger a (counts excitations)\n- `HO_Hamiltonian`  : H = hbar omega (N + 1/2) = hbar omega (a-dagger a + 1/2)\n- `hermiteFunction` : the energy eigenstates phi_n forming an ONB of L^2(R)\n- `coherentState`   : eigenstates of the annihilation operator\n\n## Sorry status\n\nProved:\n- `xp_commutator`            : [x\u0302, p\u0302] = i (position-momentum CCR)\n- `ccr`                       : [a, a\u2020] = 1 (canonical commutation relation)\n- `hermiteFunction_zero_deriv`: \u03c6\u2080'(x) = \u2212x \u00b7 \u03c6\u2080(x)\n- `annihilationOp_vacuum`     : a|0\u27e9 = 0 (vacuum annihilation)\n- `numberOp_vacuum`           : N|0\u27e9 = 0\n- `HO_ground_state_energy`    : H|0\u27e9 = (\u03c9/2)|0\u27e9 (zero-point energy)\n\nDefinitions provided:\n- `hermiteFunction`           : recursive definition via creation operator\n- `coherentState`             : series expansion over Hermite functions\n\nRemaining sorry:\n- `hermiteFunction_eigenstate`: N|n\u27e9 = n|n\u27e9 (needs ContDiff for hermiteFunction n)\n- `hermiteFunction_orthonormal`: \u27e8\u03c6_m, \u03c6_n\u27e9 = \u03b4_{mn} (needs Gaussian integral theory)\n- `coherentState_eigenstate`   : a|\u03b1\u27e9 = \u03b1|\u03b1\u27e9 (needs series exchange with operator)",
+      "body": "# Quantum Harmonic Oscillator and Fock Space\n\nThe quantum harmonic oscillator is the cornerstone of quantum field\ntheory.  Its Hilbert space -- the Fock space -- describes systems with\nvariable particle number.\n\n## Main definitions\n\n- `creationOp`      : a-dagger = (x-hat - i p-hat) / sqrt(2) (raises the quantum number)\n- `annihilationOp`  : a = (x-hat + i p-hat) / sqrt(2) (lowers the quantum number)\n- `numberOp`        : N = a-dagger a (counts excitations)\n- `HO_Hamiltonian`  : H = hbar omega (N + 1/2) = hbar omega (a-dagger a + 1/2)\n- `hermiteFunction` : the energy eigenstates phi_n forming an ONB of L^2(R)\n- `coherentState`   : eigenstates of the annihilation operator\n\n## Sorry status\n\nProved:\n- `xp_commutator`            : [x\u0302, p\u0302] = i (position-momentum CCR)\n- `ccr`                       : [a, a\u2020] = 1 (canonical commutation relation)\n- `hermiteFunction_zero_deriv`: \u03c6\u2080'(x) = \u2212x \u00b7 \u03c6\u2080(x)\n- `annihilationOp_vacuum`     : a|0\u27e9 = 0 (vacuum annihilation)\n- `numberOp_vacuum`           : N|0\u27e9 = 0\n- `HO_ground_state_energy`    : H|0\u27e9 = (\u03c9/2)|0\u27e9 (zero-point energy)\n- `hermiteFunction_smooth`    : all Hermite functions are C^\u221e\n- `hermiteFunction_eigenstate`: N|n\u27e9 = n|n\u27e9 (induction using CCR)\n\nDefinitions provided:\n- `hermiteFunction`           : recursive definition via creation operator\n- `coherentState`             : series expansion over Hermite functions\n\nRemaining sorry:\n- `hermiteFunction_orthonormal`: \u27e8\u03c6_m, \u03c6_n\u27e9 = \u03b4_{mn} (needs Gaussian integral theory)\n- `coherentState_eigenstate`   : a|\u03b1\u27e9 = \u03b1|\u03b1\u27e9 (needs series exchange with operator)",
       "id": "harmonic_osc",
       "label": "Harmonic Oscillator",
       "phase": 3,
@@ -13222,7 +13222,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
@@ -13819,5 +13819,8 @@
       "status": "blocked",
       "sorry_count": 5
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 3
+  }
 }

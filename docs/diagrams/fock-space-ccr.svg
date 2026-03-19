@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1100" font-family="'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a1a"/>
+      <stop offset="100%" style="stop-color:#0d1117"/>
+    </linearGradient>
+    <filter id="glow7">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowBig">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="ladderGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" style="stop-color:#00d4ff22"/>
+      <stop offset="100%" style="stop-color:#ffd70044"/>
+    </linearGradient>
+    <linearGradient id="gapHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffd70066"/>
+      <stop offset="50%" style="stop-color:#ffd70011"/>
+      <stop offset="100%" style="stop-color:#ffd70066"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="1100" fill="url(#bg7)"/>
+
+  <!-- =================== TITLE =================== -->
+  <text x="600" y="40" text-anchor="middle" fill="#00d4ff" font-size="26" font-weight="700" filter="url(#glow7)">
+    Fock Space &amp; Creation/Annihilation
+  </text>
+  <text x="600" y="62" text-anchor="middle" fill="#00d4ff66" font-size="13" letter-spacing="2">
+    THE QUANTUM HARMONIC OSCILLATOR &amp; PARTICLE NUMBER
+  </text>
+
+  <!-- =================== SECTION 1: ENERGY LADDER (left) =================== -->
+  <g transform="translate(30, 85)">
+    <rect x="0" y="0" width="480" height="580" rx="10" fill="#0d111799" stroke="#ffffff11" stroke-width="1"/>
+    <text x="240" y="26" text-anchor="middle" fill="#ffffff99" font-size="16" font-weight="600">Energy Ladder</text>
+    <text x="240" y="44" text-anchor="middle" fill="#ffffff44" font-size="11">Quantum harmonic oscillator: H = p^2/2m + mw^2x^2/2</text>
+
+    <!-- Ladder background -->
+    <rect x="90" y="58" width="270" height="430" rx="5" fill="url(#ladderGrad)"/>
+
+    <!-- Energy axis label -->
+    <line x1="86" y1="480" x2="86" y2="68" stroke="#ffffff22" stroke-width="1"/>
+    <polygon points="84,72 88,72 86,64" fill="#ffffff33"/>
+    <text x="78" y="60" text-anchor="end" fill="#ffffff44" font-size="10">Energy</text>
+
+    <!-- n=0 (ground state / vacuum) -->
+    <line x1="110" y1="465" x2="340" y2="465" stroke="#00d4ff" stroke-width="3.5" filter="url(#glow7)"/>
+    <text x="75" y="469" text-anchor="end" fill="#00d4ff" font-size="13" font-weight="700">n=0</text>
+    <text x="355" y="462" fill="#00d4ff" font-size="11" font-weight="600">E_0 = 1/2 hw</text>
+    <text x="355" y="476" fill="#00d4ff88" font-size="9">|0> vacuum (ground state)</text>
+    <text x="355" y="488" fill="#00d4ff55" font-size="8">zero-point energy: not zero!</text>
+
+    <!-- n=1 -->
+    <line x1="110" y1="380" x2="340" y2="380" stroke="#00ff88" stroke-width="2.5"/>
+    <text x="75" y="384" text-anchor="end" fill="#00ff88" font-size="13" font-weight="700">n=1</text>
+    <text x="355" y="377" fill="#00ff88" font-size="11" font-weight="600">E_1 = 3/2 hw</text>
+    <text x="355" y="391" fill="#00ff8888" font-size="9">|1> one particle</text>
+
+    <!-- n=2 -->
+    <line x1="110" y1="295" x2="340" y2="295" stroke="#ffa500" stroke-width="2"/>
+    <text x="75" y="299" text-anchor="end" fill="#ffa500" font-size="13" font-weight="700">n=2</text>
+    <text x="355" y="292" fill="#ffa500" font-size="11">E_2 = 5/2 hw</text>
+    <text x="355" y="306" fill="#ffa50088" font-size="9">|2> two particles</text>
+
+    <!-- n=3 -->
+    <line x1="110" y1="210" x2="340" y2="210" stroke="#ff6633" stroke-width="1.5"/>
+    <text x="75" y="214" text-anchor="end" fill="#ff6633" font-size="13" font-weight="600">n=3</text>
+    <text x="355" y="207" fill="#ff6633" font-size="11">E_3 = 7/2 hw</text>
+
+    <!-- n=4 -->
+    <line x1="110" y1="125" x2="340" y2="125" stroke="#ff3366" stroke-width="1"/>
+    <text x="75" y="129" text-anchor="end" fill="#ff3366" font-size="12">n=4</text>
+    <text x="355" y="122" fill="#ff3366" font-size="11">E_4 = 9/2 hw</text>
+
+    <!-- dots -->
+    <text x="225" y="90" text-anchor="middle" fill="#ffffff44" font-size="18">...</text>
+    <text x="355" y="80" fill="#ffffff33" font-size="10">E_n = hw(n + 1/2)</text>
+
+    <!-- Uniform spacing annotation (right side) -->
+    <line x1="345" y1="465" x2="345" y2="380" stroke="#ffd700" stroke-width="1" stroke-dasharray="4,3"/>
+    <line x1="340" y1="465" x2="350" y2="465" stroke="#ffd700" stroke-width="1"/>
+    <line x1="340" y1="380" x2="350" y2="380" stroke="#ffd700" stroke-width="1"/>
+    <text x="352" y="427" fill="#ffd700" font-size="12" font-weight="700">DE = hw</text>
+    <text x="352" y="441" fill="#ffd700aa" font-size="9">mass gap!</text>
+    <text x="352" y="453" fill="#ffd70077" font-size="8">uniform spacing</text>
+
+    <!-- ===== Creation operator a-dagger (going UP, left side) ===== -->
+    <!-- n=0 to n=1 -->
+    <path d="M 145 455 C 120 430 120 410 145 385" stroke="#ffd700" stroke-width="2" fill="none"/>
+    <polygon points="142,390 148,390 145,383" fill="#ffd700"/>
+    <text x="103" y="420" fill="#ffd700" font-size="13" font-weight="700">a^+</text>
+    <text x="103" y="434" fill="#ffd70088" font-size="7">x sqrt(1)</text>
+
+    <!-- n=1 to n=2 -->
+    <path d="M 145 370 C 120 345 120 325 145 300" stroke="#ffd700" stroke-width="2" fill="none"/>
+    <polygon points="142,305 148,305 145,298" fill="#ffd700"/>
+    <text x="103" y="337" fill="#ffd700" font-size="13" font-weight="700">a^+</text>
+    <text x="103" y="351" fill="#ffd70088" font-size="7">x sqrt(2)</text>
+
+    <!-- n=2 to n=3 -->
+    <path d="M 145 285 C 120 260 120 240 145 215" stroke="#ffd700" stroke-width="2" fill="none" opacity="0.7"/>
+    <polygon points="142,220 148,220 145,213" fill="#ffd700" opacity="0.7"/>
+
+    <!-- ===== Annihilation operator a (going DOWN, right side) ===== -->
+    <!-- n=1 to n=0 -->
+    <path d="M 305 385 C 330 410 330 430 305 460" stroke="#aa66ff" stroke-width="2" fill="none"/>
+    <polygon points="302,455 308,455 305,462" fill="#aa66ff"/>
+    <text x="338" y="420" fill="#aa66ff" font-size="13" font-weight="700">a</text>
+    <text x="338" y="434" fill="#aa66ff88" font-size="7">x sqrt(1)</text>
+
+    <!-- n=2 to n=1 -->
+    <path d="M 305 300 C 330 325 330 345 305 375" stroke="#aa66ff" stroke-width="2" fill="none"/>
+    <polygon points="302,370 308,370 305,377" fill="#aa66ff"/>
+    <text x="338" y="337" fill="#aa66ff" font-size="13" font-weight="700">a</text>
+    <text x="338" y="351" fill="#aa66ff88" font-size="7">x sqrt(2)</text>
+
+    <!-- n=3 to n=2 -->
+    <path d="M 305 215 C 330 240 330 260 305 290" stroke="#aa66ff" stroke-width="2" fill="none" opacity="0.7"/>
+    <polygon points="302,285 308,285 305,292" fill="#aa66ff" opacity="0.7"/>
+
+    <!-- a|0> = 0 annotation -->
+    <g transform="translate(110, 480)">
+      <rect x="0" y="0" width="220" height="24" rx="4" fill="#ff336622" stroke="#ff3366" stroke-width="1"/>
+      <text x="110" y="16" text-anchor="middle" fill="#ff3366" font-size="10" font-weight="600">a|0> = 0   (can't destroy vacuum!)</text>
+    </g>
+
+    <!-- Key formulas at bottom -->
+    <text x="240" y="525" text-anchor="middle" fill="#ffd700cc" font-size="12" font-weight="600" font-style="italic">a^+|n> = sqrt(n+1) |n+1>    "creates a particle"</text>
+    <text x="240" y="543" text-anchor="middle" fill="#aa66ffcc" font-size="12" font-weight="600" font-style="italic">a|n> = sqrt(n) |n-1>    "destroys a particle"</text>
+    <text x="240" y="563" text-anchor="middle" fill="#ffffff55" font-size="10">The sqrt factors enforce correct Bose-Einstein statistics</text>
+    <text x="240" y="577" text-anchor="middle" fill="#ffffff44" font-size="9">and ensure that ||a^+|n>||^2 = n+1, ||a|n>||^2 = n (norm preservation)</text>
+  </g>
+
+  <!-- =================== SECTION 2: CCR (top right, green box) =================== -->
+  <g transform="translate(540, 85)">
+    <rect x="0" y="0" width="630" height="280" rx="10" fill="#0d1117" stroke="#00ff88" stroke-width="2"/>
+
+    <!-- Proved badge -->
+    <circle cx="25" cy="25" r="12" fill="#00ff88" opacity="0.9"/>
+    <text x="25" y="30" text-anchor="middle" fill="#0d1117" font-size="11" font-weight="800">P</text>
+    <text x="50" y="28" fill="#00ff88" font-size="12" font-weight="700">PROVED IN LEAN 4 -- SESSION 036</text>
+
+    <text x="315" y="58" text-anchor="middle" fill="#00ff88" font-size="20" font-weight="700">The Canonical Commutation Relation (CCR)</text>
+
+    <!-- The big formula -->
+    <text x="315" y="92" text-anchor="middle" fill="#ffd700" font-size="28" font-weight="700" font-style="italic" filter="url(#glowBig)">
+      [a, a^+] = a a^+ - a^+ a = 1
+    </text>
+
+    <!-- Plain English -->
+    <text x="315" y="116" text-anchor="middle" fill="#bbbbbb" font-size="11">
+      "Creating then destroying differs from destroying then creating by exactly one quantum."
+    </text>
+
+    <!-- Proof sketch box -->
+    <rect x="15" y="130" width="600" height="100" rx="6" fill="#00ff8808" stroke="#00ff8833" stroke-width="1"/>
+    <text x="25" y="148" fill="#00ff88cc" font-size="11" font-weight="600">Proof sketch (50 lines of Lean 4, PhysProof.Physics.Quantum.HarmonicOscillator):</text>
+
+    <text x="35" y="166" fill="#aaaaaa" font-size="10">1. Define  a = (mwx + ip)/sqrt(2mhw),   a^+ = (mwx - ip)/sqrt(2mhw),   where [x, p] = ih</text>
+    <text x="35" y="182" fill="#aaaaaa" font-size="10">2. Expand  a a^+ - a^+ a  using the product rule for the momentum operator p = -ih d/dx</text>
+    <text x="35" y="198" fill="#aaaaaa" font-size="10">3. The cross terms yield  [x, p] = ih  contributions;  after simplification with ring arithmetic:</text>
+    <text x="35" y="214" fill="#ffd700cc" font-size="11" font-weight="600">4. Result:  a a^+ - a^+ a = 1    (the identity operator on L^2(R))</text>
+
+    <!-- What the CCR generates -->
+    <text x="25" y="244" fill="#ffffff88" font-size="11" font-weight="600">This single identity generates ALL of quantum harmonic oscillator physics:</text>
+    <text x="35" y="260" fill="#00d4ffaa" font-size="10">* Discrete energy spectrum: E_n = hw(n + 1/2)</text>
+    <text x="280" y="260" fill="#ffa500aa" font-size="10">* Zero-point energy: E_0 = hw/2 != 0</text>
+    <text x="480" y="260" fill="#aa66ffaa" font-size="10">* Uncertainty: Dx Dp >= h/2</text>
+    <text x="35" y="275" fill="#ffffff44" font-size="9">The CCR is the algebraic engine: once you have [a, a^+] = 1, everything else follows by pure algebra.</text>
+  </g>
+
+  <!-- =================== SECTION 3: FOCK SPACE CONSTRUCTION (middle right) =================== -->
+  <g transform="translate(540, 385)">
+    <rect x="0" y="0" width="630" height="280" rx="10" fill="#0d1117" stroke="#aa66ff" stroke-width="1.5"/>
+    <text x="315" y="24" text-anchor="middle" fill="#aa66ff" font-size="17" font-weight="700">Fock Space Construction</text>
+    <text x="315" y="42" text-anchor="middle" fill="#aa66ff66" font-size="11">FockSpace.lean -- The Hilbert space of variable particle number</text>
+
+    <!-- Main formula -->
+    <text x="315" y="68" text-anchor="middle" fill="#ffffffdd" font-size="16" font-weight="600" font-style="italic">
+      Bosonic:  F_+(h) = C (+) h (+) S^2(h) (+) S^3(h) (+) ...
+    </text>
+    <text x="315" y="84" text-anchor="middle" fill="#ffffff55" font-size="10">where S^n(h) = symmetric n-fold tensor product of one-particle space h</text>
+
+    <!-- Visual: direct sum sectors as colored boxes -->
+    <g transform="translate(20, 96)">
+      <!-- n=0 sector -->
+      <rect x="0" y="0" width="62" height="50" rx="5" fill="#00d4ff11" stroke="#00d4ff55" stroke-width="1.5"/>
+      <text x="31" y="15" text-anchor="middle" fill="#00d4ff" font-size="10" font-weight="600">n = 0</text>
+      <text x="31" y="29" text-anchor="middle" fill="#00d4ffaa" font-size="9">C</text>
+      <text x="31" y="43" text-anchor="middle" fill="#00d4ff55" font-size="7">vacuum</text>
+      <!-- oplus -->
+      <text x="74" y="30" fill="#ffffff44" font-size="16">+</text>
+
+      <!-- n=1 sector -->
+      <rect x="88" y="0" width="82" height="50" rx="5" fill="#00ff8811" stroke="#00ff8855" stroke-width="1.5"/>
+      <text x="129" y="15" text-anchor="middle" fill="#00ff88" font-size="10" font-weight="600">n = 1</text>
+      <text x="129" y="29" text-anchor="middle" fill="#00ff88aa" font-size="9">h</text>
+      <text x="129" y="43" text-anchor="middle" fill="#00ff8855" font-size="7">1-particle</text>
+      <text x="182" y="30" fill="#ffffff44" font-size="16">+</text>
+
+      <!-- n=2 sector -->
+      <rect x="196" y="0" width="105" height="50" rx="5" fill="#ffa50011" stroke="#ffa50055" stroke-width="1.5"/>
+      <text x="248" y="15" text-anchor="middle" fill="#ffa500" font-size="10" font-weight="600">n = 2</text>
+      <text x="248" y="29" text-anchor="middle" fill="#ffa500aa" font-size="9">h (x) h _sym</text>
+      <text x="248" y="43" text-anchor="middle" fill="#ffa50055" font-size="7">2-particle</text>
+      <text x="313" y="30" fill="#ffffff44" font-size="16">+</text>
+
+      <!-- n=3 sector -->
+      <rect x="327" y="0" width="125" height="50" rx="5" fill="#ff336611" stroke="#ff336655" stroke-width="1.5"/>
+      <text x="389" y="15" text-anchor="middle" fill="#ff3366" font-size="10" font-weight="600">n = 3</text>
+      <text x="389" y="29" text-anchor="middle" fill="#ff3366aa" font-size="9">h (x) h (x) h _sym</text>
+      <text x="389" y="43" text-anchor="middle" fill="#ff336655" font-size="7">3-particle</text>
+      <text x="464" y="30" fill="#ffffff44" font-size="16">+</text>
+
+      <!-- dots -->
+      <text x="490" y="30" fill="#ffffff44" font-size="16">...</text>
+    </g>
+
+    <!-- Explanation of each sector -->
+    <text x="20" y="165" fill="#ffffffaa" font-size="10" font-weight="600">What each sector means physically:</text>
+    <text x="30" y="180" fill="#00d4ffaa" font-size="9">n=0: A single complex number z in C. The state z|vacuum> has no particles. |z|^2 is the probability of finding vacuum.</text>
+    <text x="30" y="194" fill="#00ff88aa" font-size="9">n=1: A wavefunction psi(k) in h = L^2(R^3). Describes one particle with momentum distribution |psi(k)|^2.</text>
+    <text x="30" y="208" fill="#ffa500aa" font-size="9">n=2: A symmetric function psi(k1,k2) = psi(k2,k1). Two identical bosons -- symmetry enforces Bose-Einstein statistics.</text>
+    <text x="30" y="222" fill="#ff3366aa" font-size="9">n=3+: Symmetric n-variable functions. The full Fock state is a sequence (z, psi_1, psi_2, ...) with Sum ||psi_n||^2 = 1.</text>
+
+    <!-- Fermionic Fock space -->
+    <rect x="15" y="232" width="600" height="40" rx="5" fill="#ff336608" stroke="#ff336633" stroke-width="1"/>
+    <text x="315" y="249" text-anchor="middle" fill="#ff3366cc" font-size="11" font-weight="600" font-style="italic">
+      Fermionic:  F_-(h) = C (+) h (+) L^2(h) (+) L^3(h) (+) ...    (antisymmetric tensors)
+    </text>
+    <text x="315" y="264" text-anchor="middle" fill="#ff336688" font-size="9">
+      Pauli exclusion principle: c^+(f)^2 = 0.  Can't put two fermions in the same state -- L^n = 0 for n > dim(h).
+    </text>
+  </g>
+
+  <!-- =================== SECTION 4: KEY OPERATORS (bottom left) =================== -->
+  <g transform="translate(30, 690)">
+    <rect x="0" y="0" width="480" height="175" rx="10" fill="#0d111799" stroke="#ffffff11" stroke-width="1"/>
+    <text x="240" y="22" text-anchor="middle" fill="#ffffff88" font-size="15" font-weight="600">Key Operators on Fock Space</text>
+
+    <!-- Number operator -->
+    <rect x="15" y="34" width="215" height="60" rx="6" fill="#ffa50008" stroke="#ffa50055" stroke-width="1"/>
+    <text x="122" y="52" text-anchor="middle" fill="#ffa500" font-size="13" font-weight="700">Number Operator</text>
+    <text x="122" y="68" text-anchor="middle" fill="#ffa500cc" font-size="15" font-style="italic" font-weight="600">N = a^+ a</text>
+    <text x="122" y="84" text-anchor="middle" fill="#aaaaaa" font-size="9">N|n> = n|n>  ("How many particles?")</text>
+
+    <!-- Hamiltonian -->
+    <rect x="250" y="34" width="215" height="60" rx="6" fill="#ffd70008" stroke="#ffd70055" stroke-width="1"/>
+    <text x="357" y="52" text-anchor="middle" fill="#ffd700" font-size="13" font-weight="700">Hamiltonian</text>
+    <text x="357" y="68" text-anchor="middle" fill="#ffd700cc" font-size="15" font-style="italic" font-weight="600">H = hw(N + 1/2)</text>
+    <text x="357" y="84" text-anchor="middle" fill="#aaaaaa" font-size="9">H|n> = hw(n+1/2)|n>  (total energy)</text>
+
+    <!-- Vacuum properties -->
+    <rect x="15" y="102" width="450" height="62" rx="6" fill="#00d4ff06" stroke="#00d4ff33" stroke-width="1"/>
+    <text x="240" y="118" text-anchor="middle" fill="#00d4ff" font-size="11" font-weight="600">Vacuum |0> is uniquely characterized by three properties:</text>
+    <text x="30" y="136" fill="#00d4ffaa" font-size="10">a|0> = 0  (nothing to destroy)</text>
+    <text x="195" y="136" fill="#ffa500aa" font-size="10">N|0> = 0  (zero particles)</text>
+    <text x="355" y="136" fill="#ffd700aa" font-size="10">H|0> = hw/2 |0></text>
+    <text x="240" y="156" text-anchor="middle" fill="#ffffff44" font-size="9">The vacuum is NOT empty -- it has zero-point energy hw/2 per mode. Summing over all modes gives the (divergent) vacuum energy.</text>
+  </g>
+
+  <!-- =================== SECTION 5: FROM OSCILLATOR TO FIELD THEORY (bottom right) =================== -->
+  <g transform="translate(540, 690)">
+    <rect x="0" y="0" width="630" height="175" rx="10" fill="#0d1117" stroke="#ffffff22" stroke-width="1.5"/>
+    <text x="315" y="22" text-anchor="middle" fill="#ffffff77" font-size="15" font-weight="600" letter-spacing="1">FROM OSCILLATOR TO QUANTUM FIELD THEORY</text>
+
+    <text x="15" y="44" fill="#cccccc" font-size="11">
+      A free scalar field phi(x) is an INFINITE collection of harmonic oscillators, one per momentum mode k:
+    </text>
+
+    <!-- The field expansion -->
+    <text x="315" y="70" text-anchor="middle" fill="#00d4ff" font-size="14" font-weight="600" font-style="italic" filter="url(#glow7)">
+      phi(x) = Integral d^3k / (2pi)^3(2w_k)  [ a(k) e^{ik.x} + a^+(k) e^{-ik.x} ]
+    </text>
+
+    <!-- CCR for fields -->
+    <text x="15" y="92" fill="#00ff88aa" font-size="10" font-weight="600">Field CCR:</text>
+    <text x="100" y="92" fill="#00ff8888" font-size="10" font-style="italic">[a(k), a^+(k')] = (2pi)^3 . 2w_k . delta^3(k - k')</text>
+    <text x="440" y="92" fill="#ffffff44" font-size="9">(one CCR per mode)</text>
+
+    <!-- Dispersion relation -->
+    <text x="15" y="112" fill="#ffa500aa" font-size="10" font-weight="600">Dispersion:</text>
+    <text x="100" y="112" fill="#ffa50088" font-size="10" font-style="italic">w_k = sqrt(|k|^2 + m^2)</text>
+    <text x="290" y="112" fill="#ffffff55" font-size="9">-- energy of a mode with momentum k and rest mass m</text>
+
+    <!-- Mass gap conclusion -->
+    <rect x="15" y="122" width="600" height="42" rx="5" fill="#ffd70008" stroke="#ffd70044" stroke-width="1"/>
+    <text x="315" y="140" text-anchor="middle" fill="#ffd700" font-size="12" font-weight="700">Mass gap = m: the minimum energy above vacuum is w_{k=0} = sqrt(0 + m^2) = m</text>
+    <text x="315" y="156" text-anchor="middle" fill="#ffd700aa" font-size="10">
+      The lightest particle has energy m (at rest). This is precisely WHY the free scalar field has mass gap = m.
+    </text>
+  </g>
+
+  <!-- =================== BOTTOM: CONCEPTUAL CHAIN =================== -->
+  <g transform="translate(30, 885)">
+    <rect x="0" y="0" width="1140" height="80" rx="10" fill="#0d111799" stroke="#00d4ff22" stroke-width="1"/>
+    <text x="570" y="20" text-anchor="middle" fill="#ffffff55" font-size="12" font-weight="600" letter-spacing="1">THE CONCEPTUAL CHAIN: FROM ONE OSCILLATOR TO THE MILLENNIUM PROBLEM</text>
+
+    <g transform="translate(20, 35)">
+      <rect x="0" y="0" width="148" height="32" rx="5" fill="#00d4ff11" stroke="#00d4ff44" stroke-width="1"/>
+      <text x="74" y="14" text-anchor="middle" fill="#00d4ff" font-size="9" font-weight="600">[a, a^+] = 1</text>
+      <text x="74" y="26" text-anchor="middle" fill="#00d4ff66" font-size="8">single oscillator CCR</text>
+    </g>
+    <text x="178" y="55" fill="#ffffff33" font-size="14">--></text>
+    <g transform="translate(200, 35)">
+      <rect x="0" y="0" width="148" height="32" rx="5" fill="#00ff8811" stroke="#00ff8844" stroke-width="1"/>
+      <text x="74" y="14" text-anchor="middle" fill="#00ff88" font-size="9" font-weight="600">E_n = hw(n + 1/2)</text>
+      <text x="74" y="26" text-anchor="middle" fill="#00ff8866" font-size="8">discrete energy levels</text>
+    </g>
+    <text x="358" y="55" fill="#ffffff33" font-size="14">--></text>
+    <g transform="translate(380, 35)">
+      <rect x="0" y="0" width="148" height="32" rx="5" fill="#ffa50011" stroke="#ffa50044" stroke-width="1"/>
+      <text x="74" y="14" text-anchor="middle" fill="#ffa500" font-size="9" font-weight="600">Fock space F(h)</text>
+      <text x="74" y="26" text-anchor="middle" fill="#ffa50066" font-size="8">infinitely many oscillators</text>
+    </g>
+    <text x="538" y="55" fill="#ffffff33" font-size="14">--></text>
+    <g transform="translate(560, 35)">
+      <rect x="0" y="0" width="148" height="32" rx="5" fill="#ff336611" stroke="#ff336644" stroke-width="1"/>
+      <text x="74" y="14" text-anchor="middle" fill="#ff3366" font-size="9" font-weight="600">Free field mass gap = m</text>
+      <text x="74" y="26" text-anchor="middle" fill="#ff336666" font-size="8">scalar QFT done</text>
+    </g>
+    <text x="718" y="55" fill="#ffffff33" font-size="14">--></text>
+    <g transform="translate(740, 35)">
+      <rect x="0" y="0" width="165" height="32" rx="5" fill="#ffd70011" stroke="#ffd70044" stroke-width="1"/>
+      <text x="82" y="14" text-anchor="middle" fill="#ffd700" font-size="9" font-weight="600">Yang-Mills mass gap > 0 ?</text>
+      <text x="82" y="26" text-anchor="middle" fill="#ffd70066" font-size="8">interacting: OPEN PROBLEM</text>
+    </g>
+    <text x="915" y="55" fill="#ffffff33" font-size="14">--></text>
+    <g transform="translate(937, 35)">
+      <rect x="0" y="0" width="175" height="32" rx="5" fill="#aa66ff11" stroke="#aa66ff44" stroke-width="1"/>
+      <text x="87" y="14" text-anchor="middle" fill="#aa66ff" font-size="9" font-weight="600">$1,000,000</text>
+      <text x="87" y="26" text-anchor="middle" fill="#aa66ff66" font-size="8">Clay Millennium Prize</text>
+    </g>
+  </g>
+
+  <!-- =================== BOTTOM: DEEP INSIGHT =================== -->
+  <g transform="translate(30, 980)">
+    <rect x="0" y="0" width="1140" height="80" rx="10" fill="#0d1117" stroke="#ffd70033" stroke-width="1"/>
+    <text x="570" y="20" text-anchor="middle" fill="#ffd700aa" font-size="12" font-weight="600" letter-spacing="1">WHY INTERACTIONS MAKE EVERYTHING HARDER</text>
+    <text x="570" y="40" text-anchor="middle" fill="#bbbbbb" font-size="10">
+      For the free field, the mass gap is trivially m because modes decouple: each is an independent oscillator with known spectrum.
+    </text>
+    <text x="570" y="56" text-anchor="middle" fill="#bbbbbb" font-size="10">
+      For Yang-Mills, the gluon field interacts with ITSELF (non-abelian gauge symmetry). Modes couple. Fock space breaks down.
+    </text>
+    <text x="570" y="72" text-anchor="middle" fill="#ffd70088" font-size="10">
+      Proving mass gap > 0 for interacting theories requires constructing the theory non-perturbatively -- the core of the Millennium Problem.
+    </text>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="1088" text-anchor="middle" fill="#ffffff15" font-size="10">
+    PhysProof -- Phase 4 (Free Field Theory) -- HarmonicOscillator.lean + FockSpace.lean -- physproof.thisness.us
+  </text>
+</svg>

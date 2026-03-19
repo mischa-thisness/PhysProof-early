@@ -1,0 +1,408 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" font-family="'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a1a"/>
+      <stop offset="100%" style="stop-color:#0d1117"/>
+    </linearGradient>
+    <linearGradient id="gapGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffd70055"/>
+      <stop offset="50%" style="stop-color:#ffd70000"/>
+      <stop offset="100%" style="stop-color:#ffd70055"/>
+    </linearGradient>
+    <linearGradient id="contSpec" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ff3366"/>
+      <stop offset="40%" style="stop-color:#ff6633"/>
+      <stop offset="100%" style="stop-color:#ffa500"/>
+    </linearGradient>
+    <linearGradient id="noGapSpec" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ff3366"/>
+      <stop offset="50%" style="stop-color:#ff6633"/>
+      <stop offset="100%" style="stop-color:#ffa500"/>
+    </linearGradient>
+    <linearGradient id="rhoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00d4ff"/>
+      <stop offset="100%" style="stop-color:#aa66ff"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowStrong">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowSoft">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="1000" fill="url(#bg)"/>
+
+  <!-- =================== TITLE =================== -->
+  <text x="600" y="38" text-anchor="middle" fill="#ffd700" font-size="28" font-weight="700" filter="url(#glow)">
+    What Is a Mass Gap?
+  </text>
+  <text x="600" y="58" text-anchor="middle" fill="#ffd70055" font-size="12" letter-spacing="3">
+    THE ENERGY SPECTRUM OF A QUANTUM FIELD THEORY
+  </text>
+
+  <!-- =============================================================== -->
+  <!-- SECTION 1: THE HAMILTONIAN SPECTRUM (two panels)                -->
+  <!-- =============================================================== -->
+
+  <!-- LEFT PANEL: WITH MASS GAP -->
+  <g transform="translate(20, 72)">
+    <rect x="0" y="0" width="572" height="268" rx="8" fill="#0d111799" stroke="#00ff8833" stroke-width="1.2"/>
+    <text x="286" y="22" text-anchor="middle" fill="#00ff88" font-size="15" font-weight="700">WITH MASS GAP (Delta > 0)</text>
+    <text x="286" y="38" text-anchor="middle" fill="#00ff8855" font-size="10">The Hamiltonian H has a gap in its spectrum above E = 0</text>
+
+    <!-- Energy axis -->
+    <line x1="38" y1="120" x2="545" y2="120" stroke="#ffffff22" stroke-width="1"/>
+    <polygon points="545,117 553,120 545,123" fill="#ffffff22"/>
+    <text x="555" y="124" fill="#ffffff33" font-size="9">E</text>
+
+    <!-- Tick marks on axis -->
+    <line x1="70" y1="117" x2="70" y2="123" stroke="#ffffff33" stroke-width="1"/>
+    <line x1="200" y1="117" x2="200" y2="123" stroke="#ffffff33" stroke-width="1"/>
+    <line x1="310" y1="117" x2="310" y2="123" stroke="#ffffff33" stroke-width="1"/>
+    <line x1="410" y1="117" x2="410" y2="123" stroke="#ffffff33" stroke-width="1"/>
+
+    <!-- Vacuum state at E=0 -->
+    <circle cx="70" cy="120" r="7" fill="#00d4ff" filter="url(#glow)"/>
+    <text x="70" y="140" text-anchor="middle" fill="#00d4ff" font-size="10" font-weight="600">E = 0</text>
+    <text x="70" y="152" text-anchor="middle" fill="#00d4ffaa" font-size="8">vacuum |Omega></text>
+    <text x="70" y="162" text-anchor="middle" fill="#00d4ff55" font-size="7">isolated eigenvalue</text>
+
+    <!-- The GAP region -->
+    <rect x="82" y="108" width="114" height="24" rx="3" fill="url(#gapGlow)" opacity="0.5"/>
+    <line x1="82" y1="106" x2="82" y2="134" stroke="#ffd70044" stroke-width="0.8" stroke-dasharray="3,2"/>
+    <line x1="196" y1="106" x2="196" y2="134" stroke="#ffd70044" stroke-width="0.8" stroke-dasharray="3,2"/>
+    <text x="139" y="103" text-anchor="middle" fill="#ffd700" font-size="12" font-weight="700" filter="url(#glowSoft)">Gap Delta</text>
+    <text x="139" y="168" text-anchor="middle" fill="#ffd700aa" font-size="9">no states exist here!</text>
+    <text x="139" y="179" text-anchor="middle" fill="#ffd70066" font-size="8">sigma(H) intersection (0, Delta) = empty</text>
+
+    <!-- First particle state at E = Delta -->
+    <circle cx="200" cy="120" r="5.5" fill="#ff3366" filter="url(#glowSoft)"/>
+    <text x="200" y="140" text-anchor="middle" fill="#ff3366" font-size="9" font-weight="600">E = Delta</text>
+    <text x="200" y="151" text-anchor="middle" fill="#ff336688" font-size="7">lightest particle</text>
+    <text x="200" y="161" text-anchor="middle" fill="#ff336666" font-size="7">(glueball in YM)</text>
+
+    <!-- Continuous spectrum band -->
+    <rect x="200" y="115" width="338" height="10" rx="3" fill="url(#contSpec)" opacity="0.25"/>
+    <line x1="200" y1="120" x2="538" y2="120" stroke="url(#contSpec)" stroke-width="2.5" opacity="0.8"/>
+    <text x="370" y="110" text-anchor="middle" fill="#ff336666" font-size="8">continuous spectrum [Delta, infinity)</text>
+
+    <!-- Multi-particle thresholds -->
+    <circle cx="310" cy="120" r="3.5" fill="#ff6633" opacity="0.7"/>
+    <text x="310" y="100" text-anchor="middle" fill="#ff663388" font-size="7">2Delta</text>
+    <text x="310" y="92" text-anchor="middle" fill="#ff663355" font-size="6">2-particle</text>
+
+    <circle cx="410" cy="120" r="3" fill="#ffa500" opacity="0.6"/>
+    <text x="410" y="100" text-anchor="middle" fill="#ffa50088" font-size="7">3Delta</text>
+    <text x="410" y="92" text-anchor="middle" fill="#ffa50055" font-size="6">3-particle</text>
+
+    <circle cx="490" cy="120" r="2.5" fill="#ffa500" opacity="0.4"/>
+
+    <!-- Examples -->
+    <text x="24" y="198" fill="#00ff8888" font-size="9" font-weight="600">Examples:</text>
+    <text x="24" y="211" fill="#00ff8866" font-size="8.5">QCD: Delta ~ 1.5 GeV (lightest glueball mass)</text>
+    <text x="24" y="223" fill="#00ff8866" font-size="8.5">Free massive scalar: Delta = m (particle rest mass)</text>
+    <text x="24" y="235" fill="#00ff8866" font-size="8.5">Yang-Mills: Delta > 0 (conjectured, Millennium Prize!)</text>
+
+    <!-- Properties -->
+    <text x="320" y="198" fill="#00ff8888" font-size="9" font-weight="600">Physical consequences:</text>
+    <text x="320" y="211" fill="#00ff8866" font-size="8.5">Correlations decay ~ e^(-Delta|x|)</text>
+    <text x="320" y="223" fill="#00ff8866" font-size="8.5">Force has finite range ~ 1/Delta</text>
+    <text x="320" y="235" fill="#00ff8866" font-size="8.5">All excitations carry mass >= Delta</text>
+    <text x="320" y="247" fill="#00ff8866" font-size="8.5">Confinement (no free color charges)</text>
+    <text x="320" y="259" fill="#00ff8866" font-size="8.5">Discrete bound-state spectrum below continuum</text>
+  </g>
+
+  <!-- RIGHT PANEL: NO MASS GAP -->
+  <g transform="translate(608, 72)">
+    <rect x="0" y="0" width="572" height="268" rx="8" fill="#0d111799" stroke="#ff336633" stroke-width="1.2"/>
+    <text x="286" y="22" text-anchor="middle" fill="#ff3366" font-size="15" font-weight="700">NO MASS GAP (Delta = 0)</text>
+    <text x="286" y="38" text-anchor="middle" fill="#ff336655" font-size="10">Continuous spectrum touches the vacuum; no forbidden energy region</text>
+
+    <!-- Energy axis -->
+    <line x1="38" y1="120" x2="545" y2="120" stroke="#ffffff22" stroke-width="1"/>
+    <polygon points="545,117 553,120 545,123" fill="#ffffff22"/>
+    <text x="555" y="124" fill="#ffffff33" font-size="9">E</text>
+
+    <line x1="70" y1="117" x2="70" y2="123" stroke="#ffffff33" stroke-width="1"/>
+
+    <!-- Vacuum at E=0 (NOT isolated) -->
+    <circle cx="70" cy="120" r="7" fill="#00d4ff" filter="url(#glow)"/>
+    <text x="70" y="140" text-anchor="middle" fill="#00d4ff" font-size="10" font-weight="600">E = 0</text>
+    <text x="70" y="152" text-anchor="middle" fill="#00d4ffaa" font-size="8">vacuum |Omega></text>
+    <text x="70" y="162" text-anchor="middle" fill="#ff336688" font-size="7">NOT isolated!</text>
+
+    <!-- Continuous from 0 -->
+    <rect x="78" y="115" width="460" height="10" rx="3" fill="url(#noGapSpec)" opacity="0.25"/>
+    <line x1="78" y1="120" x2="538" y2="120" stroke="url(#noGapSpec)" stroke-width="2.5" opacity="0.8"/>
+
+    <!-- Massless excitations clustering near 0 -->
+    <circle cx="85" cy="120" r="2.5" fill="#ff3366" opacity="0.85"/>
+    <circle cx="93" cy="120" r="2.5" fill="#ff3366" opacity="0.75"/>
+    <circle cx="103" cy="120" r="2.5" fill="#ff4444" opacity="0.65"/>
+    <circle cx="116" cy="120" r="2.5" fill="#ff6633" opacity="0.55"/>
+    <circle cx="135" cy="120" r="2" fill="#ff6633" opacity="0.45"/>
+    <text x="170" y="110" fill="#ff336666" font-size="8">spectrum starts immediately at 0</text>
+    <text x="170" y="100" fill="#ff336655" font-size="7">arbitrarily low-energy excitations exist</text>
+
+    <!-- Massless particle illustration -->
+    <text x="350" y="100" text-anchor="middle" fill="#ff336655" font-size="8">E = |p|c (massless dispersion)</text>
+    <text x="350" y="110" text-anchor="middle" fill="#ff336644" font-size="7">any momentum p gives energy above vacuum</text>
+
+    <!-- Examples -->
+    <text x="24" y="185" fill="#ff336688" font-size="9" font-weight="600">Examples:</text>
+    <text x="24" y="198" fill="#ff336666" font-size="8.5">QED: photons are massless (Delta = 0)</text>
+    <text x="24" y="210" fill="#ff336666" font-size="8.5">Gravity: gravitons are massless</text>
+    <text x="24" y="222" fill="#ff336666" font-size="8.5">Free massless scalar: Delta = 0, sigma = [0, infinity)</text>
+    <text x="24" y="234" fill="#ff336666" font-size="8.5">Goldstone modes: broken continuous symmetry</text>
+
+    <!-- Properties -->
+    <text x="320" y="185" fill="#ff336688" font-size="9" font-weight="600">Physical consequences:</text>
+    <text x="320" y="198" fill="#ff336666" font-size="8.5">Correlations decay ~ 1/|x|^(d-2)  (power law)</text>
+    <text x="320" y="210" fill="#ff336666" font-size="8.5">Force has infinite range (Coulomb: V ~ 1/r)</text>
+    <text x="320" y="222" fill="#ff336666" font-size="8.5">Massless radiation can propagate freely</text>
+    <text x="320" y="234" fill="#ff336666" font-size="8.5">No confinement (charges observed in isolation)</text>
+    <text x="320" y="246" fill="#ff336666" font-size="8.5">Infrared divergences in perturbation theory</text>
+    <text x="320" y="258" fill="#ff336666" font-size="8.5">Long-range entanglement in vacuum</text>
+  </g>
+
+  <!-- =============================================================== -->
+  <!-- SECTION 2: MATHEMATICAL DEFINITION                              -->
+  <!-- =============================================================== -->
+  <g transform="translate(20, 352)">
+    <rect x="0" y="0" width="1160" height="102" rx="8" fill="#0d1117" stroke="#ffd70033" stroke-width="1.2"/>
+    <text x="580" y="20" text-anchor="middle" fill="#ffd700" font-size="14" font-weight="700" filter="url(#glowSoft)">Mathematical Definition</text>
+
+    <!-- Main formula -->
+    <text x="580" y="42" text-anchor="middle" fill="#ffffffdd" font-size="13" font-style="italic">
+      HasMassGap  H  hsa  E  Delta  :=  forall lambda in sigma(H),  lambda = 0  or  Delta &lt;= lambda
+    </text>
+    <text x="580" y="58" text-anchor="middle" fill="#ffffff88" font-size="10">
+      Equivalently:  sigma(H) intersection (0, Delta) = empty set  ---  no spectral values between 0 and Delta
+    </text>
+
+    <!-- Parameter explanations -->
+    <text x="50" y="78" fill="#00d4ffaa" font-size="9">H = Hamiltonian (self-adjoint generator of time translations in the Poincare group)</text>
+    <text x="50" y="92" fill="#00ff88aa" font-size="9">|Omega> = vacuum state:  H|Omega> = 0  (ground state, unique by axiom)</text>
+    <text x="630" y="78" fill="#ffa500aa" font-size="9">Delta = inf{lambda in sigma(H) : lambda > 0}  (the mass gap)</text>
+    <text x="630" y="92" fill="#aa66ffaa" font-size="9">sigma(H) = spectrum of H  (set of energies the system can have)</text>
+  </g>
+
+  <!-- =============================================================== -->
+  <!-- SECTION 3: KALLEN-LEHMANN SPECTRAL REPRESENTATION               -->
+  <!-- =============================================================== -->
+  <g transform="translate(20, 464)">
+    <rect x="0" y="0" width="1160" height="178" rx="8" fill="#0d111799" stroke="#aa66ff33" stroke-width="1.2"/>
+    <text x="580" y="20" text-anchor="middle" fill="#aa66ff" font-size="14" font-weight="700" filter="url(#glowSoft)">Kallen-Lehmann Spectral Representation</text>
+    <text x="580" y="35" text-anchor="middle" fill="#aa66ff55" font-size="9">Every QFT two-point function decomposes into a superposition of free propagators weighted by spectral density</text>
+
+    <!-- The formula -->
+    <text x="580" y="56" text-anchor="middle" fill="#ffffffcc" font-size="12" font-style="italic">
+      &lt;Omega| phi(x) phi(y) |Omega&gt;  =  integral from 0 to infinity of  rho(mu squared)  Delta_+(x - y; mu)  d(mu squared)
+    </text>
+
+    <!-- Explanation of terms -->
+    <text x="50" y="76" fill="#aa66ffaa" font-size="9">rho(mu squared) >= 0 is the spectral density function --- encodes the mass content of the theory</text>
+    <text x="50" y="89" fill="#aa66ff88" font-size="9">Delta_+(x - y; mu) is the free scalar propagator of mass mu --- known exactly (Bessel functions)</text>
+    <text x="50" y="102" fill="#aa66ff88" font-size="9">The mass gap = inf of the support of rho --- the lightest mass that contributes</text>
+
+    <!-- LEFT: spectral density WITH mass gap -->
+    <g transform="translate(40, 108)">
+      <text x="125" y="0" text-anchor="middle" fill="#00ff88aa" font-size="9" font-weight="600">WITH mass gap: rho(mu squared) = 0 for mu squared &lt; Delta squared</text>
+
+      <!-- Axes -->
+      <line x1="20" y1="58" x2="250" y2="58" stroke="#ffffff22" stroke-width="0.8"/>
+      <line x1="20" y1="58" x2="20" y2="10" stroke="#ffffff22" stroke-width="0.8"/>
+      <text x="255" y="62" fill="#ffffff33" font-size="7">mu squared</text>
+      <text x="12" y="12" fill="#ffffff33" font-size="7">rho</text>
+
+      <!-- Zero region -->
+      <line x1="20" y1="58" x2="90" y2="58" stroke="#ffd700" stroke-width="1.5"/>
+      <text x="55" y="55" text-anchor="middle" fill="#ffd70077" font-size="7">= 0</text>
+
+      <!-- Gap boundary -->
+      <line x1="90" y1="58" x2="90" y2="8" stroke="#ffd70044" stroke-width="0.6" stroke-dasharray="2,2"/>
+      <text x="90" y="68" text-anchor="middle" fill="#ffd700aa" font-size="7">Delta sq.</text>
+
+      <!-- Delta function spike for bound state -->
+      <line x1="100" y1="58" x2="100" y2="20" stroke="#00ff88" stroke-width="2"/>
+      <circle cx="100" cy="18" r="2.5" fill="#00ff88" filter="url(#glowSoft)"/>
+      <text x="100" y="14" text-anchor="middle" fill="#00ff8888" font-size="6">delta(mu sq - Delta sq)</text>
+
+      <!-- Continuous part -->
+      <path d="M 120,58 Q 130,40 150,35 Q 180,28 210,32 Q 230,35 245,38" stroke="#00ff88" stroke-width="1.5" fill="none" opacity="0.6"/>
+      <text x="185" y="25" fill="#00ff8866" font-size="6">multi-particle continuum</text>
+
+      <!-- Free field special case -->
+      <text x="125" y="68" text-anchor="middle" fill="#00ff8855" font-size="7">Free field: rho = delta(mu sq - m sq) only</text>
+    </g>
+
+    <!-- RIGHT: spectral density WITHOUT mass gap -->
+    <g transform="translate(620, 108)">
+      <text x="125" y="0" text-anchor="middle" fill="#ff3366aa" font-size="9" font-weight="600">WITHOUT mass gap: rho has support down to mu squared = 0</text>
+
+      <!-- Axes -->
+      <line x1="20" y1="58" x2="250" y2="58" stroke="#ffffff22" stroke-width="0.8"/>
+      <line x1="20" y1="58" x2="20" y2="10" stroke="#ffffff22" stroke-width="0.8"/>
+      <text x="255" y="62" fill="#ffffff33" font-size="7">mu squared</text>
+      <text x="12" y="12" fill="#ffffff33" font-size="7">rho</text>
+
+      <!-- Continuous from 0 -->
+      <path d="M 22,30 Q 40,25 70,28 Q 100,32 140,35 Q 180,38 210,40 Q 230,41 245,42" stroke="#ff3366" stroke-width="1.5" fill="none" opacity="0.6"/>
+
+      <!-- Delta function at 0 for massless particle -->
+      <line x1="22" y1="58" x2="22" y2="22" stroke="#ff3366" stroke-width="2"/>
+      <circle cx="22" cy="20" r="2.5" fill="#ff3366" filter="url(#glowSoft)"/>
+      <text x="40" y="18" fill="#ff336688" font-size="6">massless pole at mu sq = 0</text>
+
+      <text x="150" y="50" fill="#ff336666" font-size="6">spectral weight extends to origin</text>
+
+      <!-- QED example -->
+      <text x="125" y="68" text-anchor="middle" fill="#ff336655" font-size="7">QED: delta at mu sq = 0 (photon) + continuum from (2m_e) sq</text>
+    </g>
+  </g>
+
+  <!-- =============================================================== -->
+  <!-- SECTION 4: CORRELATION DECAY                                    -->
+  <!-- =============================================================== -->
+  <g transform="translate(20, 652)">
+    <rect x="0" y="0" width="1160" height="112" rx="8" fill="#0d111799" stroke="#00d4ff33" stroke-width="1.2"/>
+    <text x="580" y="20" text-anchor="middle" fill="#00d4ff" font-size="14" font-weight="700" filter="url(#glowSoft)">Correlation Decay: How the Mass Gap Controls Long-Distance Physics</text>
+
+    <!-- WITH gap -->
+    <g transform="translate(30, 30)">
+      <rect x="0" y="0" width="540" height="72" rx="6" fill="#00ff8808" stroke="#00ff8822" stroke-width="0.8"/>
+      <text x="270" y="16" text-anchor="middle" fill="#00ff88" font-size="11" font-weight="600">WITH gap Delta > 0: Exponential decay</text>
+      <text x="270" y="33" text-anchor="middle" fill="#ffffffcc" font-size="11" font-style="italic">
+        |&lt;Omega| phi(x) phi(0) |Omega&gt;|  &lt;=  C * e^(-Delta * |x|)   as |x| -> infinity
+      </text>
+      <text x="270" y="48" text-anchor="middle" fill="#00ff8888" font-size="9">
+        Signal dies off exponentially --- correlation length xi = 1/Delta
+      </text>
+      <text x="270" y="61" text-anchor="middle" fill="#00ff8866" font-size="8.5">
+        Force range ~ 1/Delta ~ 1 fm for QCD --- explains why nuclear force is short-range
+      </text>
+    </g>
+
+    <!-- WITHOUT gap -->
+    <g transform="translate(590, 30)">
+      <rect x="0" y="0" width="540" height="72" rx="6" fill="#ff336608" stroke="#ff336622" stroke-width="0.8"/>
+      <text x="270" y="16" text-anchor="middle" fill="#ff3366" font-size="11" font-weight="600">WITHOUT gap (Delta = 0): Power-law decay</text>
+      <text x="270" y="33" text-anchor="middle" fill="#ffffffcc" font-size="11" font-style="italic">
+        |&lt;Omega| phi(x) phi(0) |Omega&gt;|  ~  C / |x|^(d-2)   as |x| -> infinity
+      </text>
+      <text x="270" y="48" text-anchor="middle" fill="#ff336688" font-size="9">
+        Signal falls off slowly --- infinite correlation length
+      </text>
+      <text x="270" y="61" text-anchor="middle" fill="#ff336666" font-size="8.5">
+        Coulomb law V(r) ~ 1/r in d=4 --- electromagnetism reaches to infinity
+      </text>
+    </g>
+  </g>
+
+  <!-- =============================================================== -->
+  <!-- SECTION 5: WHY CONFINEMENT = MASS GAP                          -->
+  <!-- =============================================================== -->
+  <g transform="translate(20, 774)">
+    <rect x="0" y="0" width="1160" height="194" rx="8" fill="#0d111799" stroke="#ffffff11" stroke-width="1"/>
+    <text x="580" y="20" text-anchor="middle" fill="#ffd700" font-size="14" font-weight="700" filter="url(#glowSoft)" letter-spacing="1">WHY CONFINEMENT = MASS GAP</text>
+    <text x="580" y="35" text-anchor="middle" fill="#ffd70044" font-size="9">The mass gap in Yang-Mills theory is the mathematical expression of quark confinement</text>
+
+    <!-- Step 1 -->
+    <g transform="translate(20, 46)">
+      <circle cx="16" cy="16" r="16" fill="#ff336618" stroke="#ff3366" stroke-width="1"/>
+      <text x="16" y="21" text-anchor="middle" fill="#ff3366" font-size="13" font-weight="700">1</text>
+      <text x="42" y="13" fill="#dddddd" font-size="10" font-weight="600">Quark tries to escape</text>
+      <text x="42" y="26" fill="#999999" font-size="8.5">Pull a quark from a hadron. The SU(3) color</text>
+      <text x="42" y="37" fill="#999999" font-size="8.5">field between quarks forms a flux tube.</text>
+    </g>
+
+    <!-- Arrow 1->2 -->
+    <text x="272" y="68" fill="#ffffff22" font-size="18">--></text>
+
+    <!-- Step 2 -->
+    <g transform="translate(304, 46)">
+      <circle cx="16" cy="16" r="16" fill="#ffa50018" stroke="#ffa500" stroke-width="1"/>
+      <text x="16" y="21" text-anchor="middle" fill="#ffa500" font-size="13" font-weight="700">2</text>
+      <text x="42" y="13" fill="#dddddd" font-size="10" font-weight="600">Flux tube stretches</text>
+      <text x="42" y="26" fill="#999999" font-size="8.5">Energy grows linearly: V(r) ~ sigma * r</text>
+      <text x="42" y="37" fill="#999999" font-size="8.5">String tension sigma ~ (440 MeV) squared ~ 1 GeV/fm</text>
+    </g>
+
+    <!-- Arrow 2->3 -->
+    <text x="560" y="68" fill="#ffffff22" font-size="18">--></text>
+
+    <!-- Step 3 -->
+    <g transform="translate(590, 46)">
+      <circle cx="16" cy="16" r="16" fill="#ffd70018" stroke="#ffd700" stroke-width="1"/>
+      <text x="16" y="21" text-anchor="middle" fill="#ffd700" font-size="13" font-weight="700">3</text>
+      <text x="42" y="13" fill="#dddddd" font-size="10" font-weight="600">String breaks at r ~ 1 fm</text>
+      <text x="42" y="26" fill="#999999" font-size="8.5">Energy exceeds 2m_q --- vacuum creates</text>
+      <text x="42" y="37" fill="#999999" font-size="8.5">a fresh quark-antiquark pair from the field.</text>
+    </g>
+
+    <!-- Arrow 3->4 -->
+    <text x="846" y="68" fill="#ffffff22" font-size="18">--></text>
+
+    <!-- Step 4 -->
+    <g transform="translate(876, 46)">
+      <circle cx="16" cy="16" r="16" fill="#00ff8818" stroke="#00ff88" stroke-width="1"/>
+      <text x="16" y="21" text-anchor="middle" fill="#00ff88" font-size="13" font-weight="700">4</text>
+      <text x="42" y="13" fill="#dddddd" font-size="10" font-weight="600">New hadrons form</text>
+      <text x="42" y="26" fill="#999999" font-size="8.5">Original quark recombines. Only color-</text>
+      <text x="42" y="37" fill="#999999" font-size="8.5">neutral bound states (hadrons) emerge.</text>
+    </g>
+
+    <!-- The logical chain -->
+    <g transform="translate(30, 100)">
+      <text x="0" y="0" fill="#ffd700cc" font-size="11" font-weight="600">The logical chain:</text>
+
+      <rect x="0" y="8" width="200" height="26" rx="4" fill="#00ff8810" stroke="#00ff8844" stroke-width="0.8"/>
+      <text x="100" y="25" text-anchor="middle" fill="#00ff88cc" font-size="9.5">Mass gap Delta > 0</text>
+
+      <text x="210" y="25" fill="#ffd70088" font-size="13">==></text>
+
+      <rect x="236" y="8" width="232" height="26" rx="4" fill="#00d4ff10" stroke="#00d4ff44" stroke-width="0.8"/>
+      <text x="352" y="25" text-anchor="middle" fill="#00d4ffcc" font-size="9.5">Gluon field has minimum energy Delta</text>
+
+      <text x="478" y="25" fill="#ffd70088" font-size="13">==></text>
+
+      <rect x="504" y="8" width="200" height="26" rx="4" fill="#aa66ff10" stroke="#aa66ff44" stroke-width="0.8"/>
+      <text x="604" y="25" text-anchor="middle" fill="#aa66ffcc" font-size="9.5">Force range finite: xi ~ 1/Delta</text>
+
+      <text x="714" y="25" fill="#ffd70088" font-size="13">==></text>
+
+      <rect x="740" y="8" width="140" height="26" rx="4" fill="#ffd70010" stroke="#ffd70044" stroke-width="0.8"/>
+      <text x="810" y="25" text-anchor="middle" fill="#ffd700cc" font-size="9.5" font-weight="600">CONFINEMENT</text>
+    </g>
+
+    <!-- Contrast -->
+    <g transform="translate(30, 142)">
+      <text x="0" y="0" fill="#ff3366aa" font-size="10" font-weight="600">Contrast with QED:</text>
+      <text x="120" y="0" fill="#ff336688" font-size="9">Delta = 0 (photons massless)  -->  E&amp;M has infinite range  -->  electrons observed freely  -->  no confinement</text>
+    </g>
+
+    <!-- Key insight -->
+    <g transform="translate(30, 160)">
+      <text x="0" y="0" fill="#ffd700aa" font-size="10" font-weight="600">Key insight:</text>
+      <text x="80" y="0" fill="#ffd70088" font-size="9">Proving Delta > 0 for SU(3) Yang-Mills is the Millennium Prize problem. It would be the first rigorous proof that confinement is a consequence of quantum gauge theory.</text>
+    </g>
+
+    <!-- Numerical context -->
+    <g transform="translate(30, 178)">
+      <text x="0" y="0" fill="#aa66ff88" font-size="9">Lattice QCD simulations give Delta ~ 1.5 GeV (lightest 0++ glueball). Analytical proof remains open. The Clay Mathematics Institute offers $1,000,000 for a rigorous demonstration.</text>
+    </g>
+  </g>
+
+  <!-- =================== FOOTER =================== -->
+  <text x="600" y="988" text-anchor="middle" fill="#ffffff12" font-size="9">
+    PhysProof  *  HasMassGap  *  physproof.thisness.us
+  </text>
+</svg>

@@ -1,0 +1,708 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 4050" font-family="'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a1a"/>
+      <stop offset="100%" style="stop-color:#0d1117"/>
+    </linearGradient>
+    <filter id="glow4">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-soft">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- Light cone gradient -->
+    <linearGradient id="cone-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffd70066"/>
+      <stop offset="100%" style="stop-color:#ffd70011"/>
+    </linearGradient>
+    <!-- Spectrum band gradient -->
+    <linearGradient id="spec-band" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ff3366cc"/>
+      <stop offset="100%" style="stop-color:#ff336622"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="4050" fill="url(#bg4)"/>
+
+  <!-- =================== TITLE =================== -->
+  <text x="600" y="50" text-anchor="middle" fill="#ff6600" font-size="28" font-weight="700" filter="url(#glow4)">
+    The Wightman Axioms
+  </text>
+  <text x="600" y="78" text-anchor="middle" fill="#ff660088" font-size="15" font-weight="600" letter-spacing="1.5">
+    SEVEN AXIOMS THAT DEFINE A QUANTUM FIELD THEORY
+  </text>
+  <text x="600" y="100" text-anchor="middle" fill="#ffffff44" font-size="12">
+    Streater &amp; Wightman (1964) -- The mathematical foundation of rigorous QFT
+  </text>
+
+  <!-- Divider -->
+  <line x1="200" y1="115" x2="1000" y2="115" stroke="#ff660033" stroke-width="1"/>
+
+  <!-- =================== W0: RELATIVISTIC QM =================== -->
+  <g transform="translate(50, 135)">
+    <rect x="0" y="0" width="1100" height="195" rx="12" fill="#0d1117" stroke="#00d4ff" stroke-width="2"/>
+    <!-- Number badge -->
+    <rect x="0" y="0" width="50" height="195" rx="12 0 0 12" fill="#00d4ff18"/>
+    <text x="25" y="105" text-anchor="middle" fill="#00d4ff" font-size="22" font-weight="700">W0</text>
+
+    <!-- Title -->
+    <text x="75" y="28" fill="#00d4ff" font-size="17" font-weight="700">Relativistic Quantum Mechanics</text>
+    <text x="1080" y="28" text-anchor="end" fill="#00d4ff44" font-size="10">FOUNDATION</text>
+
+    <!-- Mathematical formulation -->
+    <text x="75" y="55" fill="#ffffff" font-size="12" font-weight="600">Mathematical formulation:</text>
+    <text x="75" y="75" fill="#cccccc" font-size="12">A separable Hilbert space H carrying a continuous unitary representation</text>
+    <text x="75" y="95" fill="#00d4ffcc" font-size="13" font-style="italic">
+      U(a, Lambda) : P-bar-up-plus --&gt; U(H)     where   P-bar-up-plus = R^4 x| SL(2,C)
+    </text>
+    <text x="75" y="115" fill="#cccccc" font-size="12">
+      is the universal cover of the restricted Poincare group P^up_+ = R^4 x| SO+(1,3)
+    </text>
+
+    <!-- Key note -->
+    <rect x="75" y="128" width="700" height="22" rx="4" fill="#00d4ff0a" stroke="#00d4ff33" stroke-width="1"/>
+    <text x="85" y="143" fill="#00d4ff" font-size="11" font-weight="600">Key:</text>
+    <text x="120" y="143" fill="#aaaaaa" font-size="11">
+      SL(2,C) is the universal cover of SO+(1,3) -- this double cover is needed for half-integer spin (fermions)
+    </text>
+
+    <!-- Physical meaning -->
+    <text x="75" y="172" fill="#888888" font-size="11" font-style="italic">
+      Physical meaning: All spacetime symmetries (translations, rotations, Lorentz boosts) are realized as unitary
+    </text>
+    <text x="75" y="187" fill="#888888" font-size="11" font-style="italic">
+      operators on the quantum state space. Unitarity preserves probabilities; continuity means no jumps.
+    </text>
+  </g>
+
+  <!-- =================== W1: SPECTRAL CONDITION =================== -->
+  <g transform="translate(50, 350)">
+    <rect x="0" y="0" width="1100" height="300" rx="12" fill="#0d1117" stroke="#ffd700" stroke-width="2"/>
+    <rect x="0" y="0" width="50" height="300" rx="12 0 0 12" fill="#ffd70018"/>
+    <text x="25" y="155" text-anchor="middle" fill="#ffd700" font-size="22" font-weight="700">W1</text>
+
+    <text x="75" y="28" fill="#ffd700" font-size="17" font-weight="700">Spectral Condition (Positive Energy)</text>
+    <text x="1080" y="28" text-anchor="end" fill="#ffd70044" font-size="10">STABILITY</text>
+
+    <!-- Mathematical formulation -->
+    <text x="75" y="55" fill="#ffffff" font-size="12" font-weight="600">Mathematical formulation:</text>
+    <text x="75" y="75" fill="#cccccc" font-size="12">The joint spectrum of the energy-momentum operators P_mu lies in the closed forward light cone:</text>
+    <text x="75" y="100" fill="#ffd700cc" font-size="14" font-style="italic">
+      spec(P) subseteq V-plus = { p in R^4 : p_0 &gt;= 0,  p_0^2 - |p|^2 &gt;= 0 }
+    </text>
+
+    <!-- Consequences -->
+    <text x="75" y="128" fill="#ffffff" font-size="12" font-weight="600">Consequences:</text>
+    <text x="95" y="148" fill="#cccccc" font-size="11">* Energy P_0 &gt;= 0 -- the energy is bounded below (no infinite energy extraction)</text>
+    <text x="95" y="165" fill="#cccccc" font-size="11">* p_mu p^mu = m^2 &gt;= 0 -- no tachyons (no imaginary-mass particles)</text>
+    <text x="95" y="182" fill="#cccccc" font-size="11">* Timelike or lightlike 4-momenta only -- every particle moves at or below the speed of light</text>
+
+    <!-- Light cone mini-diagram -->
+    <g transform="translate(800, 60)">
+      <text x="105" y="-5" text-anchor="middle" fill="#ffd70088" font-size="10" font-weight="600">Forward Light Cone V+</text>
+      <!-- Axes -->
+      <line x1="105" y1="10" x2="105" y2="200" stroke="#ffffff33" stroke-width="1"/>
+      <line x1="20" y1="110" x2="190" y2="110" stroke="#ffffff33" stroke-width="1"/>
+      <text x="108" y="8" fill="#ffffff55" font-size="9">p_0 (energy)</text>
+      <text x="192" y="108" fill="#ffffff55" font-size="9">|p|</text>
+      <!-- Cone lines -->
+      <line x1="105" y1="110" x2="185" y2="30" stroke="#ffd70066" stroke-width="1.5"/>
+      <line x1="105" y1="110" x2="25" y2="30" stroke="#ffd70066" stroke-width="1.5"/>
+      <!-- Filled cone area -->
+      <polygon points="105,110 185,30 105,10 25,30" fill="url(#cone-grad)" opacity="0.4"/>
+      <!-- Spectrum shading -->
+      <ellipse cx="105" cy="65" rx="45" ry="25" fill="#ffd70033" stroke="#ffd70055" stroke-width="1" stroke-dasharray="3"/>
+      <text x="105" y="68" text-anchor="middle" fill="#ffd700" font-size="9">spec(P)</text>
+      <!-- Origin point -->
+      <circle cx="105" cy="110" r="3" fill="#00d4ff"/>
+      <text x="115" y="124" fill="#00d4ff" font-size="8">vacuum (0,0)</text>
+    </g>
+
+    <!-- Physical meaning -->
+    <text x="75" y="218" fill="#888888" font-size="11" font-style="italic">
+      Physical meaning: The vacuum is stable -- you cannot extract energy from empty space. All particle states
+    </text>
+    <text x="75" y="233" fill="#888888" font-size="11" font-style="italic">
+      have non-negative energy. This axiom encodes the thermodynamic arrow: you can create particles from
+    </text>
+    <text x="75" y="248" fill="#888888" font-size="11" font-style="italic">
+      the vacuum (E = mc^2) but the total energy can never go below zero.
+    </text>
+
+    <rect x="75" y="260" width="600" height="22" rx="4" fill="#ffd7000a" stroke="#ffd70033" stroke-width="1"/>
+    <text x="85" y="275" fill="#ffd700" font-size="11" font-weight="600">Technical:</text>
+    <text x="145" y="275" fill="#aaaaaa" font-size="11">
+      P_mu are the self-adjoint generators of the translation subgroup U(a,1) = e^(iP_mu a^mu)
+    </text>
+  </g>
+
+  <!-- =================== W2: VACUUM UNIQUENESS =================== -->
+  <g transform="translate(50, 670)">
+    <rect x="0" y="0" width="1100" height="210" rx="12" fill="#0d1117" stroke="#00ff88" stroke-width="2"/>
+    <rect x="0" y="0" width="50" height="210" rx="12 0 0 12" fill="#00ff8818"/>
+    <text x="25" y="110" text-anchor="middle" fill="#00ff88" font-size="22" font-weight="700">W2</text>
+
+    <text x="75" y="28" fill="#00ff88" font-size="17" font-weight="700">Vacuum Uniqueness</text>
+    <text x="1080" y="28" text-anchor="end" fill="#00ff8844" font-size="10">GROUND STATE</text>
+
+    <!-- Mathematical formulation -->
+    <text x="75" y="55" fill="#ffffff" font-size="12" font-weight="600">Mathematical formulation:</text>
+    <text x="75" y="78" fill="#00ff88cc" font-size="13" font-style="italic">
+      Exists unique (up to phase) unit vector Omega in H such that  U(a, Lambda) Omega = Omega
+    </text>
+    <text x="75" y="98" fill="#00ff88cc" font-size="13" font-style="italic">
+      for all (a, Lambda) in P-bar-up-plus
+    </text>
+
+    <text x="75" y="122" fill="#cccccc" font-size="12">
+      Equivalently: P_mu Omega = 0 (the vacuum carries zero energy and zero momentum)
+    </text>
+
+    <!-- Physical meaning -->
+    <text x="75" y="152" fill="#888888" font-size="11" font-style="italic">
+      Physical meaning: Empty space looks the same everywhere (translation invariant), at every time
+    </text>
+    <text x="75" y="167" fill="#888888" font-size="11" font-style="italic">
+      (time-translation invariant), and in every Lorentz frame (boost invariant). There is exactly one
+    </text>
+    <text x="75" y="182" fill="#888888" font-size="11" font-style="italic">
+      notion of "nothing" -- the vacuum is the unique ground state of the universe.
+    </text>
+
+    <rect x="75" y="192" width="750" height="14" rx="3" fill="transparent"/>
+    <text x="75" y="203" fill="#00ff8866" font-size="10">
+      Note: Uniqueness of Omega is equivalent to cluster decomposition (W7) in the Wightman framework.
+    </text>
+  </g>
+
+  <!-- =================== W3: FIELDS AS OVDs =================== -->
+  <g transform="translate(50, 900)">
+    <rect x="0" y="0" width="1100" height="320" rx="12" fill="#0d1117" stroke="#aa66ff" stroke-width="2"/>
+    <rect x="0" y="0" width="50" height="320" rx="12 0 0 12" fill="#aa66ff18"/>
+    <text x="25" y="165" text-anchor="middle" fill="#aa66ff" font-size="22" font-weight="700">W3</text>
+
+    <text x="75" y="28" fill="#aa66ff" font-size="17" font-weight="700">Fields as Operator-Valued Distributions</text>
+    <text x="1080" y="28" text-anchor="end" fill="#aa66ff44" font-size="10">DOMAIN &amp; CONTINUITY</text>
+
+    <!-- Mathematical formulation -->
+    <text x="75" y="55" fill="#ffffff" font-size="12" font-weight="600">Mathematical formulation:</text>
+    <text x="75" y="78" fill="#cccccc" font-size="12">For each field index alpha, the smeared field is defined by integration against a test function:</text>
+    <text x="75" y="102" fill="#aa66ffcc" font-size="14" font-style="italic">
+      phi_alpha(f) = integral phi_alpha(x) f(x) d^4x       where f in S(R^4)
+    </text>
+    <text x="75" y="122" fill="#cccccc" font-size="12">
+      S(R^4) = Schwartz space of rapidly decreasing smooth functions (test functions).
+    </text>
+
+    <text x="75" y="148" fill="#ffffff" font-size="12" font-weight="600">Required properties:</text>
+    <text x="95" y="168" fill="#cccccc" font-size="11">
+      * The map f |-&gt; phi_alpha(f) is linear and continuous in the Schwartz topology
+    </text>
+    <text x="95" y="185" fill="#cccccc" font-size="11">
+      * Both phi_alpha(f) and phi_alpha(f)-dagger are defined on a common dense invariant domain D subset H
+    </text>
+    <text x="95" y="202" fill="#cccccc" font-size="11">
+      * D contains Omega (you can smear fields against the vacuum)
+    </text>
+    <text x="95" y="219" fill="#cccccc" font-size="11">
+      * D is invariant under all U(a, Lambda) and all phi_alpha(f) (applying fields keeps you in the domain)
+    </text>
+
+    <!-- Physical meaning -->
+    <text x="75" y="248" fill="#888888" font-size="11" font-style="italic">
+      Physical meaning: Quantum fields at a single spacetime point phi(x) do NOT exist as operators -- they have
+    </text>
+    <text x="75" y="263" fill="#888888" font-size="11" font-style="italic">
+      infinite vacuum fluctuations (the field "fluctuates infinitely" at a point). Smearing against test functions
+    </text>
+    <text x="75" y="278" fill="#888888" font-size="11" font-style="italic">
+      f(x) "averages" the field over a region, taming the ultraviolet divergences. This is why physicists'
+    </text>
+    <text x="75" y="293" fill="#888888" font-size="11" font-style="italic">
+      notation phi(x) is only symbolic -- the actual mathematical objects are the smeared fields phi(f).
+    </text>
+
+    <rect x="75" y="304" width="850" height="14" rx="3" fill="transparent"/>
+    <text x="75" y="315" fill="#ff336699" font-size="10" font-weight="600">
+      Formalization note: This is the HARDEST axiom to formalize -- domain tracking for unbounded operators is extremely delicate.
+    </text>
+  </g>
+
+  <!-- =================== W4: POINCARE COVARIANCE =================== -->
+  <g transform="translate(50, 1240)">
+    <rect x="0" y="0" width="1100" height="290" rx="12" fill="#0d1117" stroke="#ff6600" stroke-width="2"/>
+    <rect x="0" y="0" width="50" height="290" rx="12 0 0 12" fill="#ff660018"/>
+    <text x="25" y="150" text-anchor="middle" fill="#ff6600" font-size="22" font-weight="700">W4</text>
+
+    <text x="75" y="28" fill="#ff6600" font-size="17" font-weight="700">Poincare Covariance</text>
+    <text x="1080" y="28" text-anchor="end" fill="#ff660044" font-size="10">SYMMETRY</text>
+
+    <!-- Mathematical formulation -->
+    <text x="75" y="55" fill="#ffffff" font-size="12" font-weight="600">Mathematical formulation:</text>
+    <text x="75" y="80" fill="#ff6600cc" font-size="13" font-style="italic">
+      U(a, Lambda) phi_alpha(f) U(a, Lambda)^(-1) = Sum_beta S(Lambda^(-1))_{alpha beta} phi_beta(f_{(a,Lambda)})
+    </text>
+    <text x="75" y="105" fill="#cccccc" font-size="12">
+      where f_{(a, Lambda)}(x) = f(Lambda^(-1)(x - a))  is the translated/boosted test function
+    </text>
+    <text x="75" y="125" fill="#cccccc" font-size="12">
+      and S : SL(2,C) --&gt; GL(V) is a finite-dimensional representation determining the field's spin
+    </text>
+
+    <text x="75" y="152" fill="#ffffff" font-size="12" font-weight="600">Examples by spin:</text>
+    <text x="95" y="172" fill="#cccccc" font-size="11">
+      * Scalar field (spin 0): S = 1 (trivial rep), so U phi(f) U^(-1) = phi(translated f) -- simplest case
+    </text>
+    <text x="95" y="189" fill="#cccccc" font-size="11">
+      * Spinor field (spin 1/2): S is the fundamental representation of SL(2,C) -- two-component Weyl spinors
+    </text>
+    <text x="95" y="206" fill="#cccccc" font-size="11">
+      * Vector field (spin 1): S is the 4-dimensional (1/2, 1/2) representation -- photons, gluons, W/Z bosons
+    </text>
+
+    <!-- Physical meaning -->
+    <text x="75" y="236" fill="#888888" font-size="11" font-style="italic">
+      Physical meaning: Physics looks the same in every inertial reference frame. If you rotate or boost your
+    </text>
+    <text x="75" y="251" fill="#888888" font-size="11" font-style="italic">
+      laboratory, the fields transform in a predictable way determined by their spin. This is the mathematical
+    </text>
+    <text x="75" y="266" fill="#888888" font-size="11" font-style="italic">
+      encoding of Einstein's principle of relativity at the quantum level: no experiment can detect absolute motion.
+    </text>
+
+    <rect x="75" y="278" width="600" height="8" rx="2" fill="transparent"/>
+  </g>
+
+  <!-- =================== W5: LOCALITY =================== -->
+  <g transform="translate(50, 1550)">
+    <rect x="0" y="0" width="1100" height="310" rx="12" fill="#0d1117" stroke="#ff3366" stroke-width="2"/>
+    <rect x="0" y="0" width="50" height="310" rx="12 0 0 12" fill="#ff336618"/>
+    <text x="25" y="160" text-anchor="middle" fill="#ff3366" font-size="22" font-weight="700">W5</text>
+
+    <text x="75" y="28" fill="#ff3366" font-size="17" font-weight="700">Locality / Microscopic Causality</text>
+    <text x="1080" y="28" text-anchor="end" fill="#ff336644" font-size="10">CAUSALITY</text>
+
+    <!-- Mathematical formulation -->
+    <text x="75" y="55" fill="#ffffff" font-size="12" font-weight="600">Mathematical formulation:</text>
+    <text x="75" y="78" fill="#cccccc" font-size="12">
+      For test functions f, g with spacelike separated supports  (i.e., (x - y)^2 &lt; 0  for all x in supp(f), y in supp(g)):
+    </text>
+    <text x="75" y="105" fill="#ff3366cc" font-size="14" font-style="italic">
+      [phi_alpha(f), phi_beta(g)]_minus = 0     for bosons (commutator vanishes)
+    </text>
+    <text x="75" y="128" fill="#ff3366cc" font-size="14" font-style="italic">
+      [phi_alpha(f), phi_beta(g)]_plus  = 0     for fermions (anticommutator vanishes)
+    </text>
+
+    <!-- Spacelike mini-diagram -->
+    <g transform="translate(800, 55)">
+      <text x="105" y="-5" text-anchor="middle" fill="#ff336688" font-size="10" font-weight="600">Spacelike Separation</text>
+      <!-- Light cone from center -->
+      <line x1="105" y1="95" x2="175" y2="15" stroke="#ffd70044" stroke-width="1" stroke-dasharray="3"/>
+      <line x1="105" y1="95" x2="35" y2="15" stroke="#ffd70044" stroke-width="1" stroke-dasharray="3"/>
+      <line x1="105" y1="95" x2="175" y2="175" stroke="#ffd70044" stroke-width="1" stroke-dasharray="3"/>
+      <line x1="105" y1="95" x2="35" y2="175" stroke="#ffd70044" stroke-width="1" stroke-dasharray="3"/>
+      <!-- Center point -->
+      <circle cx="105" cy="95" r="3" fill="#ff3366"/>
+      <!-- Spacelike points -->
+      <circle cx="30" cy="95" r="5" fill="#00d4ff"/>
+      <text x="30" y="115" text-anchor="middle" fill="#00d4ff" font-size="8">phi(f)</text>
+      <circle cx="180" cy="95" r="5" fill="#00ff88"/>
+      <text x="180" y="115" text-anchor="middle" fill="#00ff88" font-size="8">phi(g)</text>
+      <!-- Double arrow -->
+      <line x1="40" y1="95" x2="170" y2="95" stroke="#ffffff44" stroke-width="1" stroke-dasharray="2"/>
+      <text x="105" y="85" text-anchor="middle" fill="#ffffff44" font-size="8">spacelike</text>
+    </g>
+
+    <text x="75" y="158" fill="#ffffff" font-size="12" font-weight="600">Sign convention:</text>
+    <text x="75" y="178" fill="#cccccc" font-size="11">
+      (x - y)^2 = (x_0 - y_0)^2 - |x - y|^2.  Spacelike means this is NEGATIVE (space separation dominates).
+    </text>
+    <text x="75" y="195" fill="#cccccc" font-size="11">
+      The choice of commutator vs anticommutator is determined by the spin-statistics connection (see below).
+    </text>
+
+    <!-- Physical meaning -->
+    <text x="75" y="225" fill="#888888" font-size="11" font-style="italic">
+      Physical meaning: Measurements at points that cannot be connected by a light signal are completely
+    </text>
+    <text x="75" y="240" fill="#888888" font-size="11" font-style="italic">
+      independent. No information, no influence, no correlation can propagate faster than light.
+    </text>
+    <text x="75" y="255" fill="#888888" font-size="11" font-style="italic">
+      This is Einstein causality elevated to a quantum axiom -- the deepest connection between
+    </text>
+    <text x="75" y="270" fill="#888888" font-size="11" font-style="italic">
+      special relativity and quantum mechanics.
+    </text>
+
+    <rect x="75" y="284" width="800" height="22" rx="4" fill="#ff33660a" stroke="#ff336633" stroke-width="1"/>
+    <text x="85" y="299" fill="#ff3366" font-size="11" font-weight="600">Remarkable:</text>
+    <text x="165" y="299" fill="#aaaaaa" font-size="11">
+      Locality + spectral condition together imply the PCT theorem (Jost 1957) -- you get it for free.
+    </text>
+  </g>
+
+  <!-- =================== W6: COMPLETENESS =================== -->
+  <g transform="translate(50, 1880)">
+    <rect x="0" y="0" width="1100" height="260" rx="12" fill="#0d1117" stroke="#00d4ff" stroke-width="2"/>
+    <rect x="0" y="0" width="50" height="260" rx="12 0 0 12" fill="#00d4ff18"/>
+    <text x="25" y="135" text-anchor="middle" fill="#00d4ff" font-size="22" font-weight="700">W6</text>
+
+    <text x="75" y="28" fill="#00d4ff" font-size="17" font-weight="700">Completeness (Cyclicity of the Vacuum)</text>
+    <text x="1080" y="28" text-anchor="end" fill="#00d4ff44" font-size="10">NON-TRIVIALITY</text>
+
+    <!-- Mathematical formulation -->
+    <text x="75" y="55" fill="#ffffff" font-size="12" font-weight="600">Mathematical formulation:</text>
+    <text x="75" y="78" fill="#cccccc" font-size="12">The set of all states obtainable by applying field operators to the vacuum:</text>
+    <text x="75" y="103" fill="#00d4ffcc" font-size="13" font-style="italic">
+      D_0 = span{ phi_{alpha_1}(f_1) ... phi_{alpha_n}(f_n) Omega : n &gt;= 0,  f_i in S(R^4) }   is dense in H
+    </text>
+
+    <text x="75" y="132" fill="#cccccc" font-size="12">
+      This means: for ANY state psi in H and any epsilon &gt; 0, there exist test functions f_1, ..., f_n such that
+    </text>
+    <text x="75" y="152" fill="#cccccc" font-size="12">
+      || psi - phi(f_1) ... phi(f_n) Omega || &lt; epsilon
+    </text>
+
+    <!-- Physical meaning -->
+    <text x="75" y="182" fill="#888888" font-size="11" font-style="italic">
+      Physical meaning: Every physical state -- every particle, every bound state, every scattering state --
+    </text>
+    <text x="75" y="197" fill="#888888" font-size="11" font-style="italic">
+      can be approximated by applying field operators to the vacuum. The fields literally CREATE all of
+    </text>
+    <text x="75" y="212" fill="#888888" font-size="11" font-style="italic">
+      reality from nothing. An electron is an excitation of the electron field acting on empty space.
+    </text>
+
+    <rect x="75" y="228" width="800" height="22" rx="4" fill="#00d4ff0a" stroke="#00d4ff33" stroke-width="1"/>
+    <text x="85" y="243" fill="#00d4ff" font-size="11" font-weight="600">This is what "non-trivial" means:</text>
+    <text x="310" y="243" fill="#aaaaaa" font-size="11">
+      the fields actually create states. Without W6, phi could be identically zero and still satisfy W0-W5.
+    </text>
+  </g>
+
+  <!-- =================== W7: CLUSTER DECOMPOSITION =================== -->
+  <g transform="translate(50, 2160)">
+    <rect x="0" y="0" width="1100" height="260" rx="12" fill="#0d1117" stroke="#ffa500" stroke-width="2"/>
+    <rect x="0" y="0" width="50" height="260" rx="12 0 0 12" fill="#ffa50018"/>
+    <text x="25" y="135" text-anchor="middle" fill="#ffa500" font-size="22" font-weight="700">W7</text>
+
+    <text x="75" y="28" fill="#ffa500" font-size="17" font-weight="700">Cluster Decomposition</text>
+    <text x="1080" y="28" text-anchor="end" fill="#ffa50044" font-size="10">INDEPENDENCE</text>
+
+    <!-- Mathematical formulation -->
+    <text x="75" y="55" fill="#ffffff" font-size="12" font-weight="600">Mathematical formulation:</text>
+    <text x="75" y="78" fill="#cccccc" font-size="12">
+      As spatial separation grows, Wightman functions factorize into independent pieces:
+    </text>
+    <text x="75" y="103" fill="#ffa500cc" font-size="13" font-style="italic">
+      lim_{|a| -&gt; infinity}  W_{n+m}(x_1, ..., x_n,  y_1 + a, ..., y_m + a)
+    </text>
+    <text x="400" y="123" fill="#ffa500cc" font-size="13" font-style="italic">
+      = W_n(x_1, ..., x_n) * W_m(y_1, ..., y_m)
+    </text>
+
+    <text x="75" y="150" fill="#cccccc" font-size="12">
+      where  W_n(x_1, ..., x_n) = &lt;Omega, phi(x_1) ... phi(x_n) Omega&gt;  are the Wightman n-point functions.
+    </text>
+
+    <!-- Physical meaning -->
+    <text x="75" y="182" fill="#888888" font-size="11" font-style="italic">
+      Physical meaning: Experiments performed far apart are statistically independent. If Alice measures
+    </text>
+    <text x="75" y="197" fill="#888888" font-size="11" font-style="italic">
+      particles in New York and Bob measures particles in Tokyo, their results are uncorrelated as the
+    </text>
+    <text x="75" y="212" fill="#888888" font-size="11" font-style="italic">
+      distance grows. Correlations between distant regions decay -- there are no mysterious long-range
+    </text>
+    <text x="75" y="227" fill="#888888" font-size="11" font-style="italic">
+      "connections" in the vacuum.
+    </text>
+
+    <rect x="75" y="240" width="750" height="14" rx="3" fill="transparent"/>
+    <text x="75" y="252" fill="#ffa50066" font-size="10">
+      Equivalence: In the Wightman framework, cluster decomposition is equivalent to uniqueness of the vacuum (W2).
+    </text>
+  </g>
+
+  <!-- =================== DIVIDER =================== -->
+  <line x1="100" y1="2450" x2="1100" y2="2450" stroke="#ffffff15" stroke-width="1"/>
+  <text x="600" y="2480" text-anchor="middle" fill="#ffffff55" font-size="16" font-weight="600" letter-spacing="3">
+    CONSEQUENCES OF THE AXIOMS
+  </text>
+  <line x1="100" y1="2495" x2="1100" y2="2495" stroke="#ffffff15" stroke-width="1"/>
+
+  <!-- =================== PCT THEOREM =================== -->
+  <g transform="translate(50, 2520)">
+    <rect x="0" y="0" width="350" height="130" rx="10" fill="#0d1117" stroke="#00ff8855" stroke-width="1.5"/>
+    <text x="175" y="25" text-anchor="middle" fill="#00ff88" font-size="15" font-weight="700">PCT Theorem</text>
+    <text x="175" y="42" text-anchor="middle" fill="#00ff8888" font-size="11">Jost (1957)</text>
+    <line x1="30" y1="52" x2="320" y2="52" stroke="#00ff8833" stroke-width="1"/>
+    <text x="175" y="70" text-anchor="middle" fill="#cccccc" font-size="11">Every Wightman QFT is invariant under</text>
+    <text x="175" y="87" text-anchor="middle" fill="#cccccc" font-size="11">the combined operation of:</text>
+    <text x="175" y="107" text-anchor="middle" fill="#00ff88cc" font-size="12" font-style="italic">P (parity) * C (charge conj.) * T (time reversal)</text>
+    <text x="175" y="122" text-anchor="middle" fill="#888888" font-size="10">Follows from W0 + W1 + W5</text>
+  </g>
+
+  <!-- =================== SPIN-STATISTICS =================== -->
+  <g transform="translate(420, 2520)">
+    <rect x="0" y="0" width="350" height="130" rx="10" fill="#0d1117" stroke="#aa66ff55" stroke-width="1.5"/>
+    <text x="175" y="25" text-anchor="middle" fill="#aa66ff" font-size="15" font-weight="700">Spin-Statistics Theorem</text>
+    <text x="175" y="42" text-anchor="middle" fill="#aa66ff88" font-size="11">Burgoyne (1958)</text>
+    <line x1="30" y1="52" x2="320" y2="52" stroke="#aa66ff33" stroke-width="1"/>
+    <text x="175" y="70" text-anchor="middle" fill="#cccccc" font-size="11">The spin of a field determines its statistics:</text>
+    <text x="175" y="90" text-anchor="middle" fill="#aa66ffcc" font-size="11">Integer spin (0, 1, 2, ...) --&gt; bosons (commute)</text>
+    <text x="175" y="107" text-anchor="middle" fill="#aa66ffcc" font-size="11">Half-integer spin (1/2, 3/2, ...) --&gt; fermions (anticommute)</text>
+    <text x="175" y="122" text-anchor="middle" fill="#888888" font-size="10">Follows from W0 + W1 + W4 + W5</text>
+  </g>
+
+  <!-- =================== RECONSTRUCTION =================== -->
+  <g transform="translate(790, 2520)">
+    <rect x="0" y="0" width="350" height="130" rx="10" fill="#0d1117" stroke="#ffd70055" stroke-width="1.5"/>
+    <text x="175" y="25" text-anchor="middle" fill="#ffd700" font-size="15" font-weight="700">Wightman Reconstruction</text>
+    <text x="175" y="42" text-anchor="middle" fill="#ffd70088" font-size="11">Wightman (1956)</text>
+    <line x1="30" y1="52" x2="320" y2="52" stroke="#ffd70033" stroke-width="1"/>
+    <text x="175" y="70" text-anchor="middle" fill="#cccccc" font-size="11">The vacuum expectation values</text>
+    <text x="175" y="87" text-anchor="middle" fill="#ffd700cc" font-size="12" font-style="italic">W_n = &lt;Omega, phi(x_1)...phi(x_n) Omega&gt;</text>
+    <text x="175" y="107" text-anchor="middle" fill="#cccccc" font-size="11">uniquely determine the entire QFT:</text>
+    <text x="175" y="122" text-anchor="middle" fill="#cccccc" font-size="11">the Hilbert space, the fields, everything.</text>
+  </g>
+
+  <!-- =================== DIVIDER =================== -->
+  <line x1="100" y1="2685" x2="1100" y2="2685" stroke="#ffffff15" stroke-width="1"/>
+  <text x="600" y="2715" text-anchor="middle" fill="#ffd700" font-size="18" font-weight="700" filter="url(#glow-soft)" letter-spacing="2">
+    THE MASS GAP CONNECTION
+  </text>
+  <text x="600" y="2735" text-anchor="middle" fill="#ffd70055" font-size="11">
+    Where the Wightman axioms meet the Millennium Prize Problem
+  </text>
+  <line x1="100" y1="2750" x2="1100" y2="2750" stroke="#ffffff15" stroke-width="1"/>
+
+  <!-- =================== MASS GAP BOX =================== -->
+  <g transform="translate(50, 2770)">
+    <rect x="0" y="0" width="1100" height="350" rx="12" fill="#0d1117" stroke="#ffd700" stroke-width="2.5"/>
+
+    <!-- Header -->
+    <text x="550" y="35" text-anchor="middle" fill="#ffd700" font-size="18" font-weight="700" filter="url(#glow-soft)">
+      The Mass Gap
+    </text>
+
+    <!-- Derivation -->
+    <text x="60" y="65" fill="#ffffff" font-size="12" font-weight="600">From axioms W0 + W1 + W2:</text>
+    <text x="80" y="88" fill="#cccccc" font-size="12">
+      W0 gives us a Hamiltonian H = P_0 (the generator of time translations in the unitary rep)
+    </text>
+    <text x="80" y="108" fill="#cccccc" font-size="12">
+      W1 says spec(H) subseteq [0, infinity) (energy is non-negative)
+    </text>
+    <text x="80" y="128" fill="#cccccc" font-size="12">
+      W2 says H Omega = 0, and Omega is the UNIQUE state with zero energy
+    </text>
+
+    <text x="60" y="158" fill="#ffffff" font-size="12" font-weight="600">Therefore the spectrum of the Hamiltonian has the structure:</text>
+
+    <text x="550" y="185" text-anchor="middle" fill="#ffd700" font-size="16" font-style="italic" filter="url(#glow-soft)">
+      sigma(H) subseteq {0} union [Delta, infinity)
+    </text>
+
+    <text x="60" y="210" fill="#cccccc" font-size="12">
+      The isolated point at 0 is the vacuum. The gap Delta is the distance to the next energy level.
+    </text>
+    <text x="60" y="230" fill="#cccccc" font-size="12">
+      By the relativistic energy-momentum relation E^2 = m^2 + |p|^2, a gap Delta &gt; 0 means
+    </text>
+    <text x="60" y="250" fill="#cccccc" font-size="12">
+      every particle in the theory has rest mass m &gt;= Delta. The lightest particle has mass exactly Delta.
+    </text>
+
+    <!-- The prize statement -->
+    <rect x="80" y="265" width="940" height="55" rx="8" fill="#ffd70008" stroke="#ffd70055" stroke-width="1.5"/>
+    <text x="550" y="288" text-anchor="middle" fill="#ffd700" font-size="13" font-weight="700">
+      THE MILLENNIUM PRIZE (Clay Mathematics Institute, $1,000,000):
+    </text>
+    <text x="550" y="308" text-anchor="middle" fill="#ffd700cc" font-size="12">
+      Prove that pure SU(3) Yang-Mills theory in 4D satisfies Wightman axioms W0-W7 AND has Delta &gt; 0.
+    </text>
+
+    <text x="550" y="340" text-anchor="middle" fill="#888888" font-size="11" font-style="italic">
+      This would prove that gluons are confined and glueball states have positive mass -- explaining why the strong force is short-range.
+    </text>
+  </g>
+
+  <!-- =================== SPECTRUM VISUALIZATION =================== -->
+  <g transform="translate(50, 3150)">
+    <rect x="0" y="0" width="1100" height="170" rx="12" fill="#0d1117" stroke="#ffffff22" stroke-width="1"/>
+
+    <text x="550" y="28" text-anchor="middle" fill="#ffffff66" font-size="14" font-weight="600">
+      Hamiltonian Spectrum sigma(H) -- Visualization
+    </text>
+
+    <!-- Main axis -->
+    <line x1="80" y1="75" x2="1050" y2="75" stroke="#ffffff33" stroke-width="1.5"/>
+    <!-- Arrow tip -->
+    <polygon points="1050,75 1040,70 1040,80" fill="#ffffff33"/>
+    <text x="1060" y="79" fill="#ffffff44" font-size="10">E</text>
+
+    <!-- Vacuum at 0 -->
+    <circle cx="130" cy="75" r="8" fill="#00d4ff" filter="url(#glow-soft)"/>
+    <text x="130" y="100" text-anchor="middle" fill="#00d4ff" font-size="12" font-weight="600">0</text>
+    <text x="130" y="115" text-anchor="middle" fill="#00d4ff88" font-size="10">vacuum Omega</text>
+    <text x="130" y="130" text-anchor="middle" fill="#00d4ff55" font-size="9">H Omega = 0</text>
+
+    <!-- Gap region -->
+    <line x1="155" y1="65" x2="420" y2="65" stroke="#ffd700" stroke-width="2" stroke-dasharray="5,3"/>
+    <line x1="155" y1="85" x2="420" y2="85" stroke="#ffd700" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="288" y="58" text-anchor="middle" fill="#ffd700" font-size="13" font-weight="700">MASS GAP  Delta</text>
+    <text x="288" y="142" text-anchor="middle" fill="#ffd70066" font-size="10">no states here</text>
+    <text x="288" y="155" text-anchor="middle" fill="#ffd70044" font-size="9">(forbidden energy region)</text>
+
+    <!-- Left bracket at Delta -->
+    <line x1="420" y1="55" x2="420" y2="95" stroke="#ff3366" stroke-width="2"/>
+    <text x="420" y="110" text-anchor="middle" fill="#ff3366" font-size="12" font-weight="600">Delta</text>
+    <text x="420" y="126" text-anchor="middle" fill="#ff336688" font-size="9">lightest</text>
+    <text x="420" y="138" text-anchor="middle" fill="#ff336688" font-size="9">particle</text>
+
+    <!-- Continuous spectrum band -->
+    <rect x="420" y="63" width="600" height="24" rx="4" fill="url(#spec-band)"/>
+    <text x="720" y="79" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600" dominant-baseline="middle">
+      continuous spectrum  [Delta, infinity) -- multi-particle states, scattering states
+    </text>
+
+    <!-- Tick marks for particle thresholds -->
+    <line x1="560" y1="88" x2="560" y2="98" stroke="#ffffff44" stroke-width="1"/>
+    <text x="560" y="108" text-anchor="middle" fill="#ffffff33" font-size="8">2 Delta</text>
+    <line x1="700" y1="88" x2="700" y2="98" stroke="#ffffff44" stroke-width="1"/>
+    <text x="700" y="108" text-anchor="middle" fill="#ffffff33" font-size="8">3 Delta</text>
+  </g>
+
+  <!-- =================== KNOWN EXAMPLES SECTION =================== -->
+  <line x1="100" y1="3350" x2="1100" y2="3350" stroke="#ffffff15" stroke-width="1"/>
+  <text x="600" y="3380" text-anchor="middle" fill="#ffffff55" font-size="16" font-weight="600" letter-spacing="3">
+    CONTEXT: KNOWN EXAMPLES AND OPEN PROBLEMS
+  </text>
+  <line x1="100" y1="3395" x2="1100" y2="3395" stroke="#ffffff15" stroke-width="1"/>
+
+  <!-- Solved cases -->
+  <g transform="translate(50, 3415)">
+    <rect x="0" y="0" width="530" height="200" rx="10" fill="#0d1117" stroke="#00ff8844" stroke-width="1.5"/>
+    <text x="265" y="25" text-anchor="middle" fill="#00ff88" font-size="14" font-weight="700">Wightman Axioms: Verified Cases</text>
+    <line x1="30" y1="35" x2="500" y2="35" stroke="#00ff8833" stroke-width="1"/>
+    <text x="30" y="58" fill="#00ff88cc" font-size="11" font-weight="600">Free scalar field (mass m &gt; 0):</text>
+    <text x="40" y="75" fill="#aaaaaa" font-size="11">All 7 axioms + mass gap = m. The textbook example.</text>
+    <text x="30" y="98" fill="#00ff88cc" font-size="11" font-weight="600">phi^4 in d=2 (Glimm-Jaffe, 1968-1973):</text>
+    <text x="40" y="115" fill="#aaaaaa" font-size="11">First interacting QFT satisfying Wightman axioms.</text>
+    <text x="30" y="138" fill="#00ff88cc" font-size="11" font-weight="600">phi^4 in d=3 (Feldman-Osterwalder, 1976):</text>
+    <text x="40" y="155" fill="#aaaaaa" font-size="11">Constructive QFT in 3 spacetime dimensions.</text>
+    <text x="30" y="178" fill="#00ff88cc" font-size="11" font-weight="600">Yukawa in d=2 (Seiler, 1975):</text>
+    <text x="40" y="192" fill="#aaaaaa" font-size="11">Fermion-boson interaction, fully rigorous.</text>
+  </g>
+
+  <!-- Open problems -->
+  <g transform="translate(620, 3415)">
+    <rect x="0" y="0" width="530" height="200" rx="10" fill="#0d1117" stroke="#ff336644" stroke-width="1.5"/>
+    <text x="265" y="25" text-anchor="middle" fill="#ff3366" font-size="14" font-weight="700">Major Open Problems</text>
+    <line x1="30" y1="35" x2="500" y2="35" stroke="#ff336633" stroke-width="1"/>
+    <text x="30" y="58" fill="#ff3366cc" font-size="11" font-weight="600">Yang-Mills in d=4 (Millennium Prize):</text>
+    <text x="40" y="75" fill="#aaaaaa" font-size="11">Prove SU(N) gauge theory satisfies W0-W7 with Delta &gt; 0.</text>
+    <text x="30" y="98" fill="#ff3366cc" font-size="11" font-weight="600">phi^4 in d=4:</text>
+    <text x="40" y="115" fill="#aaaaaa" font-size="11">Believed to be trivial (free in continuum limit). Still unproven.</text>
+    <text x="30" y="138" fill="#ff3366cc" font-size="11" font-weight="600">QED in d=4:</text>
+    <text x="40" y="155" fill="#aaaaaa" font-size="11">Most accurate physical theory, but no rigorous construction.</text>
+    <text x="30" y="178" fill="#ff3366cc" font-size="11" font-weight="600">QCD in d=4:</text>
+    <text x="40" y="192" fill="#aaaaaa" font-size="11">Asymptotic freedom proved, but no full construction.</text>
+  </g>
+
+  <!-- =================== KEY INSIGHT BOX =================== -->
+  <g transform="translate(50, 3630)">
+    <rect x="0" y="0" width="1100" height="100" rx="10" fill="#0d1117" stroke="#ff660066" stroke-width="1.5"/>
+    <text x="550" y="25" text-anchor="middle" fill="#ff6600" font-size="13" font-weight="700">KEY INSIGHT</text>
+    <text x="550" y="48" text-anchor="middle" fill="#cccccc" font-size="12">
+      No interacting quantum field theory has EVER been rigorously constructed in 4 spacetime dimensions.
+    </text>
+    <text x="550" y="68" text-anchor="middle" fill="#cccccc" font-size="12">
+      The Standard Model of particle physics -- tested to 12 decimal places -- has no rigorous mathematical foundation.
+    </text>
+    <text x="550" y="88" text-anchor="middle" fill="#888888" font-size="11" font-style="italic">
+      The Wightman axioms tell us exactly what "rigorous" means. The Millennium Prize asks: can Yang-Mills fill this gap?
+    </text>
+  </g>
+
+  <!-- =================== SUMMARY FLOW =================== -->
+  <g transform="translate(50, 3760)">
+    <rect x="0" y="0" width="1100" height="90" rx="10" fill="#0d1117" stroke="#ffffff22" stroke-width="1"/>
+    <text x="550" y="22" text-anchor="middle" fill="#ffffff44" font-size="12" font-weight="600" letter-spacing="2">AXIOM DEPENDENCY FLOW</text>
+
+    <!-- Flow boxes -->
+    <rect x="30" y="38" width="120" height="35" rx="6" fill="#00d4ff15" stroke="#00d4ff55" stroke-width="1"/>
+    <text x="90" y="60" text-anchor="middle" fill="#00d4ff" font-size="10" font-weight="600">W0 Hilbert</text>
+
+    <line x1="150" y1="55" x2="170" y2="55" stroke="#ffffff33" stroke-width="1" marker-end="url(#arrow)"/>
+    <text x="160" y="52" fill="#ffffff33" font-size="8">+</text>
+
+    <rect x="170" y="38" width="120" height="35" rx="6" fill="#ffd70015" stroke="#ffd70055" stroke-width="1"/>
+    <text x="230" y="60" text-anchor="middle" fill="#ffd700" font-size="10" font-weight="600">W1 Spectrum</text>
+
+    <text x="300" y="52" fill="#ffffff33" font-size="8">+</text>
+
+    <rect x="310" y="38" width="120" height="35" rx="6" fill="#00ff8815" stroke="#00ff8855" stroke-width="1"/>
+    <text x="370" y="60" text-anchor="middle" fill="#00ff88" font-size="10" font-weight="600">W2 Vacuum</text>
+
+    <text x="440" y="52" fill="#ffffff33" font-size="8">+</text>
+
+    <rect x="450" y="38" width="120" height="35" rx="6" fill="#aa66ff15" stroke="#aa66ff55" stroke-width="1"/>
+    <text x="510" y="60" text-anchor="middle" fill="#aa66ff" font-size="10" font-weight="600">W3 Fields</text>
+
+    <text x="580" y="52" fill="#ffffff33" font-size="8">+</text>
+
+    <rect x="590" y="38" width="120" height="35" rx="6" fill="#ff660015" stroke="#ff660055" stroke-width="1"/>
+    <text x="650" y="60" text-anchor="middle" fill="#ff6600" font-size="10" font-weight="600">W4 Covariance</text>
+
+    <text x="720" y="52" fill="#ffffff33" font-size="8">+</text>
+
+    <rect x="730" y="38" width="120" height="35" rx="6" fill="#ff336615" stroke="#ff336655" stroke-width="1"/>
+    <text x="790" y="60" text-anchor="middle" fill="#ff3366" font-size="10" font-weight="600">W5 Locality</text>
+
+    <text x="860" y="52" fill="#ffffff33" font-size="8">+</text>
+
+    <rect x="870" y="38" width="100" height="35" rx="6" fill="#00d4ff15" stroke="#00d4ff55" stroke-width="1"/>
+    <text x="920" y="60" text-anchor="middle" fill="#00d4ff" font-size="10" font-weight="600">W6 Complete</text>
+
+    <text x="978" y="52" fill="#ffffff33" font-size="8">+</text>
+
+    <rect x="985" y="38" width="95" height="35" rx="6" fill="#ffa50015" stroke="#ffa50055" stroke-width="1"/>
+    <text x="1033" y="60" text-anchor="middle" fill="#ffa500" font-size="10" font-weight="600">W7 Cluster</text>
+  </g>
+
+  <!-- =================== FOOTER =================== -->
+  <line x1="200" y1="3880" x2="1000" y2="3880" stroke="#ffffff11" stroke-width="1"/>
+
+  <!-- References -->
+  <text x="600" y="3905" text-anchor="middle" fill="#ffffff33" font-size="10" font-weight="600" letter-spacing="1">REFERENCES</text>
+  <text x="600" y="3925" text-anchor="middle" fill="#ffffff22" font-size="10">
+    R. F. Streater &amp; A. S. Wightman, "PCT, Spin and Statistics, and All That" (1964)
+  </text>
+  <text x="600" y="3942" text-anchor="middle" fill="#ffffff22" font-size="10">
+    R. Jost, "The General Theory of Quantized Fields" (1965) -- PCT theorem proof
+  </text>
+  <text x="600" y="3959" text-anchor="middle" fill="#ffffff22" font-size="10">
+    J. Glimm &amp; A. Jaffe, "Quantum Physics: A Functional Integral Point of View" (1987) -- constructive QFT
+  </text>
+  <text x="600" y="3976" text-anchor="middle" fill="#ffffff22" font-size="10">
+    A. Jaffe &amp; E. Witten, "Quantum Yang-Mills Theory" (2000) -- Clay Millennium Prize statement
+  </text>
+
+  <!-- PhysProof status -->
+  <text x="600" y="4010" text-anchor="middle" fill="#ffffff22" font-size="11">
+    PhysProof -- WightmanAxioms.lean -- Phase 3 -- physproof.thisness.us
+  </text>
+  <text x="600" y="4030" text-anchor="middle" fill="#ffffff15" font-size="9">
+    Structure defined -- W3 spectral condition &amp; W6 covariance: placeholder -- Mass gap definition: active
+  </text>
+</svg>

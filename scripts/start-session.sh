@@ -20,18 +20,108 @@ echo "+==========================================+"
 echo "|   PhysProof Session $SESSION_ID                 |"
 echo "+==========================================+"
 
-# 1. Scan sorrys
+# 1. Audit scan
+echo "-> Running audit scan..."
+if ! bash scripts/audit-scan.sh 2>.audit-scan-errors; then
+    echo "  (audit scan failed — see .audit-scan-errors)"
+fi
+
+# 2. Vacuous scan
+echo "-> Running vacuous scan..."
+VACUOUS_OUT=$(python3 scripts/detect-vacuous.py --summary 2>/dev/null || echo "(vacuous scan failed)")
+
+# 3. Scan sorrys
 echo "-> Scanning sorry's..."
 if ! bash scripts/sorry-scan.sh 2>.sorry-scan-errors; then
     echo "  (scan failed — see .sorry-scan-errors)"
 fi
 
-# 2. Build
+# 4. Stale sorry-db check
+echo "-> Checking sorry-db freshness..."
+SORRY_DB_STALE=""
+if [ -f .sorry-db ]; then
+    DB_MTIME=$(stat -c %Y .sorry-db 2>/dev/null || stat -f %m .sorry-db 2>/dev/null || echo 0)
+    NEWEST_LEAN=$(find PhysProof/ -name '*.lean' -printf '%T@\n' 2>/dev/null | sort -n | tail -1 | cut -d. -f1 || echo 0)
+    if [ "$NEWEST_LEAN" -gt "$DB_MTIME" ] 2>/dev/null; then
+        SORRY_DB_STALE="⚠️ .sorry-db is older than newest .lean file — sorry scan may be stale"
+    fi
+else
+    SORRY_DB_STALE="⚠️ .sorry-db does not exist — run make scan"
+fi
+
+# 5. Build
 echo "-> Building project..."
 BUILD_OUT=$(lake build 2>&1 || true)
 ERRORS=$(echo "$BUILD_OUT" | grep -c "error:" 2>/dev/null || true)
+BUILD_ERRORS=""
+if [ "$ERRORS" -gt 0 ]; then
+    BUILD_ERRORS=$(echo "$BUILD_OUT" | grep -A2 "error:" | head -60)
+fi
 
-# 3. Stats
+# 6. Git diff since last session
+echo "-> Computing changes since last session..."
+LAST_SESSION_COMMIT=$(git log --all --oneline --grep="^session\|^agent:\|^chore: session\|make end" --format="%H" -1 2>/dev/null || echo "")
+GIT_DIFF_STAT=""
+if [ -n "$LAST_SESSION_COMMIT" ]; then
+    GIT_DIFF_STAT=$(git diff --stat "$LAST_SESSION_COMMIT"..HEAD 2>/dev/null || echo "(could not compute diff)")
+    if [ -z "$GIT_DIFF_STAT" ]; then
+        GIT_DIFF_STAT="(no changes since last session commit)"
+    fi
+else
+    GIT_DIFF_STAT="(could not find last session commit)"
+fi
+
+# 7. Axiom trace on milestone theorems
+echo "-> Checking axiom traces on milestone theorems..."
+AXIOM_TRACE=$(python3 -c "
+import subprocess, re
+
+# Key milestone theorems and their files
+milestones = [
+    ('yang_mills_existence_and_mass_gap', 'PhysProof/Targets/YangMillsMassGap.lean'),
+    ('free_scalar_has_mass_gap', 'PhysProof/Targets/YangMillsMassGap.lean'),
+    ('spectral_theorem', 'PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean'),
+    ('stones_theorem', 'PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean'),
+    ('it_from_bit', 'PhysProof/Foundations/ItFromBit/ItFromBit.lean'),
+]
+
+results = []
+for name, filepath in milestones:
+    try:
+        # Generate a small Lean file that just prints axioms
+        import tempfile, os
+        module = filepath.replace('/', '.').replace('.lean', '')
+        script = f'import {module}\n#print axioms {name}\n'
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.lean', dir='.', delete=False) as tf:
+            tf.write(script)
+            tf_path = tf.name
+        out = subprocess.run(['lake', 'env', 'lean', tf_path],
+                           capture_output=True, text=True, timeout=60)
+        os.unlink(tf_path)
+        combined = out.stdout + out.stderr
+        # Extract the axiom list
+        axiom_lines = [l.strip() for l in combined.split('\n')
+                      if l.strip() and not l.strip().startswith('import')
+                      and 'Lean' not in l and 'lake' not in l.lower()]
+        # Check for unexpected axioms
+        unexpected = [a for a in axiom_lines
+                     if a and 'sorryAx' not in a
+                     and 'propext' not in a
+                     and 'Quot.sound' not in a
+                     and 'Classical.choice' not in a
+                     and name not in a
+                     and 'depends on' not in a.lower()
+                     and \"'\" not in a]
+        status = 'CLEAN' if not unexpected else f'UNEXPECTED: {unexpected}'
+        has_sorry = any('sorryAx' in a for a in axiom_lines)
+        results.append(f'- \`{name}\`: {\"sorryAx\" if has_sorry else \"no sorryAx\"} | {status}')
+    except Exception as e:
+        results.append(f'- \`{name}\`: (check failed: {e})')
+
+print('\n'.join(results))
+" 2>/dev/null || echo "(axiom trace check failed)")
+
+# 8. Stats
 SORRY_COUNT=$(grep -rc 'sorry' --include='*.lean' PhysProof/ 2>/dev/null | awk -F: '{s+=$2}END{print s}' || echo "?")
 
 STATS=$(python3 -c "
@@ -44,31 +134,30 @@ except: print('?|?|?|?|?')
 " 2>/dev/null || echo "?|?|?|?|?")
 IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
 
-# 4. Top targets
+# 9. Top targets
 TARGETS=$(python3 scripts/next-target.py --top 3 2>/dev/null || echo "(run sorry-scan first)")
 
-# 4.5 Hypothesis annotations
+# 10. Hypothesis annotations
 echo "-> Fetching Hypothesis annotations (tag: phys)..."
 HYPOTHESIS_MD=$(python3 scripts/fetch-hypothesis.py --emit "$SESSION_ID" 2>.hypothesis-errors || echo "")
 if [ -s .hypothesis-errors ]; then
     cat .hypothesis-errors | sed 's/^/  /' >&2
 fi
 
-# 5. Previous session
+# 11. Previous session
 PREV_JOURNAL=""
 PREV_FILE=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
 if [ -n "$PREV_FILE" ]; then
     PREV_JOURNAL=$(cat "$PREV_FILE")
 fi
 
-# 6. (Lessons learned removed)
-
-# 7. Write briefing
+# 12. Write briefing
 cat > .session-briefing.md << BRIEF
 # Session $SESSION_ID Briefing — $(date '+%Y-%m-%d %H:%M')
 
 ## Build status
 $([ "$ERRORS" -eq 0 ] && echo "✅ Project compiles" || echo "❌ $ERRORS build errors — FIX THESE FIRST")
+$([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && echo '```')
 
 ## Sorry progress
 | Metric | Count |
@@ -78,6 +167,18 @@ $([ "$ERRORS" -eq 0 ] && echo "✅ Project compiles" || echo "❌ $ERRORS build 
 | Ready to attempt | $READY |
 | Blocked | $BLOCKED |
 | Stuck | $STUCK |
+
+$( [ -n "$SORRY_DB_STALE" ] && echo "$SORRY_DB_STALE" && echo "")
+## Vacuous declarations
+$VACUOUS_OUT
+
+## Changes since last session
+\`\`\`
+$GIT_DIFF_STAT
+\`\`\`
+
+## Axiom traces (milestone theorems)
+$AXIOM_TRACE
 
 ## Top proof targets
 $TARGETS
@@ -198,17 +299,17 @@ $PREV_JOURNAL
    **NEVER manually git commit/push or sync dashboard/SourceHut separately.**
 BRIEF
 
-# 8. Journal file is created by Claude at session end (not as an empty skeleton)
+# 13. Journal file is created by Claude at session end (not as an empty skeleton)
 
-# 9. Sync dashboard (sorry-db, sessions, build status)
+# 14. Sync dashboard (sorry-db, sessions, build status)
 echo "-> Syncing dashboard..."
 SKIP_BUILD=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
 
-# 10. session_start event is emitted by Claude after reading the briefing,
+# 15. session_start event is emitted by Claude after reading the briefing,
 #     combined with the session strategy into a single event.
 #     See EMIT-PROTOCOL.md for details.
 
-# 11. Emit initial context and usage stats
+# 16. Emit initial context and usage stats
 echo "-> Emitting initial usage stats..."
 bash scripts/emit-stats.sh 2>/dev/null || true
 

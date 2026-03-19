@@ -1,0 +1,363 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1100" font-family="'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a1a"/>
+      <stop offset="100%" style="stop-color:#0d1117"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffd700"/>
+      <stop offset="100%" style="stop-color:#ffaa00"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4ff"/>
+      <stop offset="100%" style="stop-color:#0088aa"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff3366"/>
+      <stop offset="100%" style="stop-color:#cc1144"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#00ff88"/>
+      <stop offset="100%" style="stop-color:#00cc66"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#aa66ff"/>
+      <stop offset="100%" style="stop-color:#7733cc"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffa500"/>
+      <stop offset="100%" style="stop-color:#cc8400"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="strongGlow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00d4ff"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#aa66ff"/>
+    </marker>
+    <marker id="arrowWhite" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffffff55"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="1100" fill="url(#bg)"/>
+
+  <!-- Subtle grid lines -->
+  <g opacity="0.03" stroke="#ffffff" stroke-width="0.5">
+    <line x1="0" y1="0" x2="1200" y2="1100"/>
+    <line x1="1200" y1="0" x2="0" y2="1100"/>
+    <line x1="600" y1="0" x2="600" y2="1100"/>
+    <line x1="0" y1="550" x2="1200" y2="550"/>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- TITLE SECTION -->
+  <!-- ============================================ -->
+  <text x="600" y="42" text-anchor="middle" fill="url(#goldGrad)" font-size="30" font-weight="700" filter="url(#strongGlow)">
+    Yang-Mills Existence &amp; Mass Gap
+  </text>
+  <text x="600" y="66" text-anchor="middle" fill="#ffd70088" font-size="13" letter-spacing="3">
+    CLAY MILLENNIUM PRIZE PROBLEM  ·  $1,000,000
+  </text>
+
+  <!-- ============================================ -->
+  <!-- THE CLASSICAL THEORY BOX -->
+  <!-- ============================================ -->
+  <rect x="40" y="84" width="545" height="148" rx="10" fill="#0d1117" stroke="#ffa500" stroke-width="1.5" opacity="0.95"/>
+  <text x="312" y="106" text-anchor="middle" fill="#ffa500" font-size="13" font-weight="700" letter-spacing="1">THE CLASSICAL THEORY</text>
+
+  <!-- Lagrangian -->
+  <text x="60" y="126" fill="#ffa500" font-size="14" font-weight="600" font-style="italic" filter="url(#glow)">L = -(1/4g²) Tr(F ∧ ⋆F)</text>
+  <text x="60" y="143" fill="#bbbbbb" font-size="10">F = dA + A∧A  is the curvature 2-form (field strength tensor)</text>
+  <text x="60" y="157" fill="#bbbbbb" font-size="10">A  is a connection 1-form valued in the Lie algebra g of gauge group G</text>
+  <text x="60" y="171" fill="#bbbbbb" font-size="10">g  is the coupling constant;  ⋆  is the Hodge star operator</text>
+
+  <!-- Field equations -->
+  <text x="60" y="191" fill="#ffa50099" font-size="11" font-weight="600">Field equations:</text>
+  <text x="170" y="191" fill="#ffa500" font-size="12" font-style="italic">D⋆F = 0</text>
+  <text x="245" y="191" fill="#888888" font-size="10">(covariant divergence vanishes)</text>
+  <text x="60" y="207" fill="#888888" font-size="10">Generalizes Maxwell's equations (U(1)) to non-abelian gauge groups (SU(N))</text>
+  <text x="60" y="222" fill="#666666" font-size="9">Abelian: F = dA (linear).  Non-abelian: F = dA + A∧A introduces self-interaction -- this is what makes YM hard.</text>
+
+  <!-- ============================================ -->
+  <!-- THE THREE REQUIREMENTS -->
+  <!-- ============================================ -->
+  <rect x="615" y="84" width="545" height="148" rx="10" fill="#0d1117" stroke="#ffd700" stroke-width="1.5" opacity="0.95"/>
+  <text x="887" y="106" text-anchor="middle" fill="#ffd700" font-size="13" font-weight="700" letter-spacing="1">THE THREE REQUIREMENTS</text>
+
+  <!-- 1. Existence -->
+  <rect x="625" y="114" width="16" height="16" rx="3" fill="#00d4ff33" stroke="#00d4ff" stroke-width="1"/>
+  <text x="633" y="127" text-anchor="middle" fill="#00d4ff" font-size="10" font-weight="700">1</text>
+  <text x="648" y="126" fill="#00d4ff" font-size="11" font-weight="600">EXISTENCE</text>
+  <text x="720" y="126" fill="#aaaaaa" font-size="10">Construct Hilbert space H with fields as operator-valued</text>
+  <text x="648" y="139" fill="#aaaaaa" font-size="10">tempered distributions on S(R⁴). Must satisfy Wightman axioms W0-W7.</text>
+
+  <!-- 2. Non-triviality -->
+  <rect x="625" y="148" width="16" height="16" rx="3" fill="#aa66ff33" stroke="#aa66ff" stroke-width="1"/>
+  <text x="633" y="161" text-anchor="middle" fill="#aa66ff" font-size="10" font-weight="700">2</text>
+  <text x="648" y="160" fill="#aa66ff" font-size="11" font-weight="600">NON-TRIVIALITY</text>
+  <text x="758" y="160" fill="#aaaaaa" font-size="10">The fields create particles:</text>
+  <text x="648" y="173" fill="#cccccc" font-size="10" font-style="italic">there exists f in S(R⁴) such that phi(f)Omega != c*Omega for any scalar c</text>
+
+  <!-- 3. Mass Gap -->
+  <rect x="625" y="182" width="16" height="16" rx="3" fill="#ff336633" stroke="#ff3366" stroke-width="1"/>
+  <text x="633" y="195" text-anchor="middle" fill="#ff3366" font-size="10" font-weight="700">3</text>
+  <text x="648" y="194" fill="#ff3366" font-size="11" font-weight="600">MASS GAP</text>
+  <text x="730" y="194" fill="#aaaaaa" font-size="10">Hamiltonian spectrum:</text>
+  <text x="855" y="194" fill="#ff3366" font-size="11" font-style="italic">sigma(H) subset {0} union [Delta, infinity)</text>
+  <text x="648" y="208" fill="#aaaaaa" font-size="10">Every excitation has energy >= Delta > 0. The vacuum state is isolated.</text>
+  <text x="648" y="222" fill="#666666" font-size="9">Physically: no massless particles exist in pure Yang-Mills theory. Finite correlation length = 1/Delta.</text>
+
+  <!-- ============================================ -->
+  <!-- SECTION DIVIDER: TWO ATTACK STRATEGIES -->
+  <!-- ============================================ -->
+  <line x1="100" y1="252" x2="1100" y2="252" stroke="#ffffff11" stroke-width="1"/>
+  <text x="600" y="274" text-anchor="middle" fill="#ffffff55" font-size="15" font-weight="600" letter-spacing="3">TWO ATTACK STRATEGIES</text>
+
+  <!-- ============================================ -->
+  <!-- LATTICE STRATEGY (Left) -->
+  <!-- ============================================ -->
+  <rect x="30" y="290" width="555" height="355" rx="10" fill="#0d111799" stroke="#00d4ff44" stroke-width="1.5"/>
+  <text x="307" y="316" text-anchor="middle" fill="#00d4ff" font-size="16" font-weight="700" filter="url(#glow)">LATTICE STRATEGY</text>
+  <text x="307" y="333" text-anchor="middle" fill="#00d4ff55" font-size="10">Constructive approach via Wilson's lattice gauge theory</text>
+
+  <!-- Step 1: Discretize -->
+  <rect x="45" y="345" width="250" height="52" rx="6" fill="#00d4ff08" stroke="#00d4ff44" stroke-width="1"/>
+  <text x="55" y="362" fill="#00d4ff" font-size="11" font-weight="600">Step 1: Discretize R⁴ to lattice Lambda, spacing a</text>
+  <text x="55" y="377" fill="#00d4ffcc" font-size="12" font-style="italic">S_W = beta Sum_p Re Tr(1 - U_p)</text>
+  <text x="55" y="391" fill="#777777" font-size="9">U_p = product of link variables around plaquette, beta = 2N/g²</text>
+
+  <!-- Arrow -->
+  <line x1="298" y1="371" x2="310" y2="371" stroke="#00d4ff55" stroke-width="1" marker-end="url(#arrowCyan)"/>
+
+  <!-- Step 2: Transfer Matrix -->
+  <rect x="313" y="345" width="260" height="52" rx="6" fill="#00d4ff08" stroke="#00d4ff44" stroke-width="1"/>
+  <text x="323" y="362" fill="#00d4ff" font-size="11" font-weight="600">Step 2: Transfer matrix T</text>
+  <text x="323" y="377" fill="#aaaaaa" font-size="10">Compact positive operator on L²(G^edges)</text>
+  <text x="323" y="391" fill="#aaaaaa" font-size="10">Encodes one time-step of lattice evolution</text>
+
+  <!-- Arrow down -->
+  <line x1="443" y1="400" x2="443" y2="412" stroke="#00d4ff55" stroke-width="1" marker-end="url(#arrowCyan)"/>
+
+  <!-- Step 3: Finite lattice gap -->
+  <rect x="313" y="415" width="260" height="52" rx="6" fill="#00ff8811" stroke="#00ff8855" stroke-width="1"/>
+  <text x="323" y="432" fill="#00ff88" font-size="11" font-weight="600">Step 3: Perron-Frobenius theorem</text>
+  <text x="323" y="447" fill="#00ff88cc" font-size="11" font-style="italic">lambda_0 > lambda_1  =>  Delta(a) > 0</text>
+  <text x="323" y="461" fill="#aaaaaa" font-size="10">Gap = -(1/a) log(lambda_1/lambda_0).  Provable!</text>
+
+  <!-- Arrow down-left -->
+  <line x1="313" y1="445" x2="300" y2="445" stroke="#ff336655" stroke-width="1"/>
+  <line x1="170" y1="445" x2="170" y2="478" stroke="#ff336655" stroke-width="1" marker-end="url(#arrowWhite)"/>
+  <line x1="170" y1="445" x2="300" y2="445" stroke="#ff336655" stroke-width="1"/>
+
+  <!-- Step 4: THE HARD PART -->
+  <rect x="45" y="480" width="528" height="60" rx="6" fill="#ff336611" stroke="#ff3366" stroke-width="1.5" stroke-dasharray="4"/>
+  <text x="55" y="498" fill="#ff3366" font-size="12" font-weight="700">Step 4 — THE HARD PART:  Continuum limit with uniform gap</text>
+  <text x="55" y="514" fill="#ff3366cc" font-size="12" font-style="italic">Show:  lim(a->0) Delta(a) = Delta > 0</text>
+  <text x="55" y="530" fill="#ff336699" font-size="10">Key obstacle: controlling the renormalization group flow non-perturbatively as the UV cutoff is removed</text>
+
+  <!-- Status -->
+  <text x="307" y="555" text-anchor="middle" fill="#00ff8866" font-size="10">Steps 1-3: provable (finite lattice)</text>
+  <text x="307" y="569" text-anchor="middle" fill="#ff336699" font-size="10">Step 4: UV stability and continuum limit — OPEN</text>
+
+  <!-- Lattice diagram decoration -->
+  <g transform="translate(55, 585)" opacity="0.25">
+    <line x1="0" y1="0" x2="30" y2="0" stroke="#00d4ff" stroke-width="1"/>
+    <line x1="30" y1="0" x2="30" y2="30" stroke="#00d4ff" stroke-width="1"/>
+    <line x1="0" y1="30" x2="30" y2="30" stroke="#00d4ff" stroke-width="1"/>
+    <line x1="0" y1="0" x2="0" y2="30" stroke="#00d4ff" stroke-width="1"/>
+    <line x1="10" y1="-10" x2="40" y2="-10" stroke="#00d4ff" stroke-width="0.5"/>
+    <line x1="40" y1="-10" x2="40" y2="20" stroke="#00d4ff" stroke-width="0.5"/>
+    <line x1="30" y1="0" x2="40" y2="-10" stroke="#00d4ff" stroke-width="0.5"/>
+    <line x1="0" y1="0" x2="10" y2="-10" stroke="#00d4ff" stroke-width="0.5"/>
+    <line x1="30" y1="30" x2="40" y2="20" stroke="#00d4ff" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="2" fill="#00d4ff"/>
+    <circle cx="30" cy="0" r="2" fill="#00d4ff"/>
+    <circle cx="0" cy="30" r="2" fill="#00d4ff"/>
+    <circle cx="30" cy="30" r="2" fill="#00d4ff"/>
+    <text x="50" y="15" fill="#00d4ff" font-size="9">plaquette U_p</text>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- EUCLIDEAN / OS STRATEGY (Right) -->
+  <!-- ============================================ -->
+  <rect x="615" y="290" width="555" height="355" rx="10" fill="#0d111799" stroke="#aa66ff44" stroke-width="1.5"/>
+  <text x="892" y="316" text-anchor="middle" fill="#aa66ff" font-size="16" font-weight="700" filter="url(#glow)">EUCLIDEAN / OS STRATEGY</text>
+  <text x="892" y="333" text-anchor="middle" fill="#aa66ff55" font-size="10">Osterwalder-Schrader reconstruction via Euclidean field theory</text>
+
+  <!-- Step 1: Wick rotate -->
+  <rect x="630" y="345" width="250" height="44" rx="6" fill="#aa66ff08" stroke="#aa66ff44" stroke-width="1"/>
+  <text x="640" y="362" fill="#aa66ff" font-size="11" font-weight="600">Step 1: Wick rotate</text>
+  <text x="760" y="362" fill="#aa66ffcc" font-size="12" font-style="italic">t -> -i*tau</text>
+  <text x="640" y="378" fill="#aaaaaa" font-size="10">Minkowski (1,3) -> Euclidean (4,0) signature</text>
+
+  <!-- Arrow -->
+  <line x1="883" y1="367" x2="895" y2="367" stroke="#aa66ff55" stroke-width="1" marker-end="url(#arrowPurple)"/>
+
+  <!-- Step 2: Construct measure -->
+  <rect x="898" y="345" width="260" height="44" rx="6" fill="#aa66ff08" stroke="#aa66ff44" stroke-width="1"/>
+  <text x="908" y="362" fill="#aa66ff" font-size="11" font-weight="600">Step 2: Construct probability measure</text>
+  <text x="908" y="378" fill="#aa66ffcc" font-size="11" font-style="italic">d*mu(A) ~ exp(-S_E[A]) DA</text>
+
+  <!-- Arrow down from Step 2 -->
+  <line x1="1028" y1="392" x2="1028" y2="404" stroke="#aa66ff55" stroke-width="1" marker-end="url(#arrowPurple)"/>
+
+  <!-- Step 3: OS axioms -->
+  <rect x="898" y="407" width="260" height="44" rx="6" fill="#aa66ff08" stroke="#aa66ff44" stroke-width="1"/>
+  <text x="908" y="424" fill="#aa66ff" font-size="11" font-weight="600">Step 3: Verify OS axioms (E0-E4)</text>
+  <text x="908" y="440" fill="#aaaaaa" font-size="10">Especially reflection positivity: theta-invariance</text>
+
+  <!-- Arrow down-left -->
+  <line x1="898" y1="430" x2="885" y2="430" stroke="#ff336655" stroke-width="1"/>
+  <line x1="755" y1="430" x2="755" y2="465" stroke="#ff336655" stroke-width="1" marker-end="url(#arrowWhite)"/>
+  <line x1="755" y1="430" x2="885" y2="430" stroke="#ff336655" stroke-width="1"/>
+
+  <!-- Step 4: Exponential decay -->
+  <rect x="630" y="468" width="250" height="52" rx="6" fill="#ff336611" stroke="#ff336655" stroke-width="1"/>
+  <text x="640" y="486" fill="#ff3366" font-size="11" font-weight="600">Step 4: Prove exponential decay</text>
+  <text x="640" y="502" fill="#ff3366cc" font-size="12" font-style="italic">S_2(x,y) &lt;= C * exp(-Delta * |x-y|)</text>
+  <text x="640" y="515" fill="#aaaaaa" font-size="9">Schwinger 2-point function decays => mass gap Delta</text>
+
+  <!-- Arrow -->
+  <line x1="883" y1="494" x2="895" y2="494" stroke="#ff336655" stroke-width="1" marker-end="url(#arrowWhite)"/>
+
+  <!-- Step 5: Reconstruct -->
+  <rect x="898" y="468" width="260" height="52" rx="6" fill="#aa66ff11" stroke="#aa66ff55" stroke-width="1"/>
+  <text x="908" y="486" fill="#aa66ff" font-size="11" font-weight="600">Step 5: OS Reconstruction Theorem</text>
+  <text x="908" y="502" fill="#aaaaaa" font-size="10">Euclidean theory -> Wightman QFT</text>
+  <text x="908" y="515" fill="#aaaaaa" font-size="10">with mass gap Delta > 0.  QED.</text>
+
+  <!-- The hard part callout -->
+  <rect x="630" y="535" width="528" height="40" rx="6" fill="#ff336611" stroke="#ff3366" stroke-width="1.5" stroke-dasharray="4"/>
+  <text x="892" y="555" text-anchor="middle" fill="#ff3366" font-size="11" font-weight="700">THE HARD PART: constructing the measure mu rigorously in 4D</text>
+  <text x="892" y="568" text-anchor="middle" fill="#ff336699" font-size="10">Infinite-dimensional path integral must be defined non-perturbatively</text>
+
+  <!-- Status -->
+  <text x="892" y="597" text-anchor="middle" fill="#aa66ff66" font-size="10">Step 1: classical.  Steps 2-3: partial results in lower dimensions.</text>
+  <text x="892" y="611" text-anchor="middle" fill="#ff336699" font-size="10">Steps 4-5 in 4D: OPEN</text>
+
+  <!-- ============================================ -->
+  <!-- WHY IT MATTERS (with physics) -->
+  <!-- ============================================ -->
+  <line x1="100" y1="658" x2="1100" y2="658" stroke="#ffffff11" stroke-width="1"/>
+  <rect x="30" y="670" width="1140" height="160" rx="10" fill="#0d111799" stroke="#ffffff11" stroke-width="1"/>
+  <text x="600" y="694" text-anchor="middle" fill="#ffffff55" font-size="14" font-weight="600" letter-spacing="3">WHY IT MATTERS: THE PHYSICS</text>
+
+  <!-- Confinement -->
+  <g transform="translate(50, 710)">
+    <circle cx="8" cy="8" r="7" fill="#ff336633" stroke="#ff3366" stroke-width="1"/>
+    <text x="22" y="12" fill="#ff3366" font-size="12" font-weight="600">Confinement</text>
+    <text x="22" y="27" fill="#cccccc" font-size="10">Quarks are bound by a linear potential  V(r) ~ sigma*r</text>
+    <text x="22" y="40" fill="#999999" font-size="10">(string tension sigma).  Pull quarks apart => energy grows</text>
+    <text x="22" y="53" fill="#999999" font-size="10">linearly => new quark-antiquark pair created.  Never free quarks.</text>
+  </g>
+
+  <!-- Nuclear force -->
+  <g transform="translate(345, 710)">
+    <circle cx="8" cy="8" r="7" fill="#00d4ff33" stroke="#00d4ff" stroke-width="1"/>
+    <text x="22" y="12" fill="#00d4ff" font-size="12" font-weight="600">Nuclear Force Range</text>
+    <text x="22" y="27" fill="#cccccc" font-size="10">Finite range ~ 1/Delta ~ 1 fm (femtometer)</text>
+    <text x="22" y="40" fill="#999999" font-size="10">Mass gap Delta > 0 means force carriers are</text>
+    <text x="22" y="53" fill="#999999" font-size="10">massive => Yukawa potential e^(-Delta*r)/r => finite range.</text>
+  </g>
+
+  <!-- Proton mass -->
+  <g transform="translate(640, 710)">
+    <circle cx="8" cy="8" r="7" fill="#ffa50033" stroke="#ffa500" stroke-width="1"/>
+    <text x="22" y="12" fill="#ffa500" font-size="12" font-weight="600">The Proton Mass Puzzle</text>
+    <text x="22" y="27" fill="#cccccc" font-size="10">m_proton = 938 MeV, but quark masses ~ 10 MeV total.</text>
+    <text x="22" y="40" fill="#999999" font-size="10">The remaining 99% is pure QCD dynamics -- the energy</text>
+    <text x="22" y="53" fill="#999999" font-size="10">of gluon fields binding quarks.  Mass from the mass gap.</text>
+  </g>
+
+  <!-- Asymptotic freedom -->
+  <g transform="translate(960, 710)">
+    <circle cx="8" cy="8" r="7" fill="#00ff8833" stroke="#00ff88" stroke-width="1"/>
+    <text x="22" y="12" fill="#00ff88" font-size="12" font-weight="600">Asymptotic Freedom</text>
+    <text x="22" y="27" fill="#cccccc" font-size="10">g(mu) -> 0 as mu -> infinity</text>
+    <text x="22" y="40" fill="#999999" font-size="10">Gross, Wilczek, Politzer</text>
+    <text x="22" y="53" fill="#999999" font-size="10">(Nobel Prize 2004)</text>
+  </g>
+
+  <!-- Physics punchline -->
+  <text x="600" y="815" text-anchor="middle" fill="#ffd70066" font-size="11" font-style="italic">
+    "Proving the mass gap would explain why the strong nuclear force has finite range,
+  </text>
+  <text x="600" y="829" text-anchor="middle" fill="#ffd70066" font-size="11" font-style="italic">
+    why quarks are confined, and where 99% of visible matter's mass comes from."
+  </text>
+
+  <!-- ============================================ -->
+  <!-- KNOWN RESULTS -->
+  <!-- ============================================ -->
+  <rect x="30" y="845" width="1140" height="102" rx="10" fill="#0d111799" stroke="#ffd70033" stroke-width="1"/>
+  <text x="600" y="868" text-anchor="middle" fill="#ffd700" font-size="13" font-weight="600" letter-spacing="2">KNOWN RESULTS</text>
+
+  <!-- 2D -->
+  <g transform="translate(60, 880)">
+    <rect x="0" y="0" width="250" height="50" rx="6" fill="#00ff8811" stroke="#00ff8844" stroke-width="1"/>
+    <text x="125" y="17" text-anchor="middle" fill="#00ff88" font-size="11" font-weight="600">2D: Exactly Solvable</text>
+    <text x="125" y="31" text-anchor="middle" fill="#999999" font-size="10">Migdal (1975), Witten (1991)</text>
+    <text x="125" y="44" text-anchor="middle" fill="#00ff8888" font-size="10" font-weight="600">SOLVED</text>
+  </g>
+
+  <!-- 3D -->
+  <g transform="translate(340, 880)">
+    <rect x="0" y="0" width="250" height="50" rx="6" fill="#ffa50011" stroke="#ffa50044" stroke-width="1"/>
+    <text x="125" y="17" text-anchor="middle" fill="#ffa500" font-size="11" font-weight="600">3D: Partial Results</text>
+    <text x="125" y="31" text-anchor="middle" fill="#999999" font-size="10">Balaban UV stability program</text>
+    <text x="125" y="44" text-anchor="middle" fill="#ffa50088" font-size="10" font-weight="600">PARTIAL</text>
+  </g>
+
+  <!-- 4D lattice -->
+  <g transform="translate(620, 880)">
+    <rect x="0" y="0" width="250" height="50" rx="6" fill="#00d4ff11" stroke="#00d4ff44" stroke-width="1"/>
+    <text x="125" y="17" text-anchor="middle" fill="#00d4ff" font-size="11" font-weight="600">4D Lattice: Strong Coupling</text>
+    <text x="125" y="31" text-anchor="middle" fill="#999999" font-size="10">Mass gap at strong coupling proved</text>
+    <text x="125" y="44" text-anchor="middle" fill="#00d4ff88" font-size="10" font-weight="600">PROVED (Shen-Zhu-Zhu 2022)</text>
+  </g>
+
+  <!-- 4D continuum -->
+  <g transform="translate(900, 880)">
+    <rect x="0" y="0" width="250" height="50" rx="6" fill="#ff336611" stroke="#ff3366" stroke-width="1.5" stroke-dasharray="4"/>
+    <text x="125" y="17" text-anchor="middle" fill="#ff3366" font-size="11" font-weight="600">4D Continuum</text>
+    <text x="125" y="31" text-anchor="middle" fill="#999999" font-size="10">Full existence + mass gap</text>
+    <text x="125" y="44" text-anchor="middle" fill="#ff3366" font-size="11" font-weight="700" filter="url(#glow)">OPEN</text>
+  </g>
+
+  <!-- Arrow progression through known results -->
+  <line x1="312" y1="905" x2="338" y2="905" stroke="#ffffff22" stroke-width="1" marker-end="url(#arrowWhite)"/>
+  <line x1="592" y1="905" x2="618" y2="905" stroke="#ffffff22" stroke-width="1" marker-end="url(#arrowWhite)"/>
+  <line x1="872" y1="905" x2="898" y2="905" stroke="#ffffff22" stroke-width="1" marker-end="url(#arrowWhite)"/>
+
+  <!-- ============================================ -->
+  <!-- CONVERGENCE ARROWS: Both strategies -> mass gap -->
+  <!-- ============================================ -->
+  <g opacity="0.3">
+    <path d="M 307 645 Q 307 650 450 655 Q 600 660 600 665" stroke="#00d4ff" stroke-width="1" fill="none" stroke-dasharray="3"/>
+    <path d="M 892 645 Q 892 650 750 655 Q 600 660 600 665" stroke="#aa66ff" stroke-width="1" fill="none" stroke-dasharray="3"/>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- FOOTER -->
+  <!-- ============================================ -->
+  <line x1="200" y1="960" x2="1000" y2="960" stroke="#ffffff08" stroke-width="1"/>
+  <text x="600" y="980" text-anchor="middle" fill="#ffffff22" font-size="11">
+    PhysProof  ·  Lean 4 formalization  ·  physproof.thisness.us
+  </text>
+</svg>
