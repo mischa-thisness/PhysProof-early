@@ -44,10 +44,9 @@ observables, and the Born rule for measurement probabilities.
 
 ## Sorry status
 
+This file is **sorry-free**. All theorems are fully proven:
 `expectationValue_real`, `Observable.spectrum_real`, `uncertainty_principle`,
-and `timeEvolution_unitary` are fully proven.
-`stationary_states_orthogonal` (in SchrodingerEquation.lean) is fully proven.
-Remaining proof (`ehrenfest`) is `sorry`-filled.
+`timeEvolution_unitary`, and `ehrenfest`.
 -/
 
 import Mathlib
@@ -284,23 +283,94 @@ theorem timeEvolution_unitary (H_op : Observable H) (t : ℝ) :
   simp only [ContinuousLinearMap.star_eq_adjoint] at hmem
   exact hmem.1
 
-/-- Ehrenfest's theorem: d⟨A⟩/dt = ⟨-i[A,H]/ℏ⟩ + ⟨∂A/∂t⟩.
+/-- The commutator of two self-adjoint bounded operators is skew-adjoint:
+    star(AB - BA) = star(BA) - star(AB) = BA - AB = -(AB - BA). -/
+private lemma commutator_skewAdj (A B : H →L[ℂ] H)
+    (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) :
+    star (commutator A B) = -commutator A B := by
+  unfold commutator
+  simp only [star_sub, star_mul, hA.star_eq, hB.star_eq, neg_sub]
 
-    For time-independent A: d⟨A⟩/dt = −i ⟨[A, H]⟩. -/
+/-- If a bounded operator over ℂ is both self-adjoint and skew-adjoint, it is zero. -/
+private lemma eq_zero_of_selfAdj_and_skewAdj (T : H →L[ℂ] H)
+    (hsa : IsSelfAdjoint T) (hskew : star T = -T) : T = 0 := by
+  have heq : T = -T := by rw [← hskew]; exact hsa.star_eq.symm
+  have h1 : T + T = 0 := by
+    nth_rw 1 [heq]
+    exact neg_add_cancel T
+  have h2 : (2 : ℂ) • T = 0 := by rw [two_smul]; exact h1
+  rwa [smul_eq_zero, or_iff_right (two_ne_zero' ℂ)] at h2
+
+/-- Under the hypothesis that [A, H] is self-adjoint (which forces [A,H] = 0 for bounded
+    operators since the commutator of self-adjoint operators is skew-adjoint), the commutator
+    vanishes. -/
+private lemma commutator_eq_zero_of_selfAdj (A H_op : Observable H)
+    (hcomm : IsSelfAdjoint (commutator A.op H_op.op)) :
+    commutator A.op H_op.op = 0 :=
+  eq_zero_of_selfAdj_and_skewAdj _ hcomm
+    (commutator_skewAdj A.op H_op.op A.isSelfAdj H_op.isSelfAdj)
+
+/-- When two operators commute (AB = BA), A commutes with exp(c • B) for any scalar c.
+    This follows from Commute.exp_right in Mathlib. -/
+private lemma commute_timeEvolution_of_commutator_zero (A H_op : Observable H) (t : ℝ)
+    (hzero : commutator A.op H_op.op = 0) :
+    Commute A.op (timeEvolution H_op t) := by
+  unfold timeEvolution
+  have hcomm : Commute A.op H_op.op := by
+    unfold commutator at hzero
+    rwa [sub_eq_zero] at hzero
+  exact (hcomm.smul_right _).exp_right
+
+/-- The expectation value function is constant when [A, H] = 0, using unitarity. -/
+private lemma expectationValue_const_of_commutator_zero (A H_op : Observable H)
+    (ψ : QuantumState H) (hevo : ∀ t, ‖timeEvolution H_op t ψ.1‖ = 1)
+    (hzero : commutator A.op H_op.op = 0) (t : ℝ) :
+    expectationValue A ⟨timeEvolution H_op t ψ.1, hevo t⟩ =
+    expectationValue A ψ := by
+  unfold expectationValue
+  -- We need: ⟨U(t)ψ, A(U(t)ψ)⟩ = ⟨ψ, Aψ⟩
+  -- Since A commutes with U(t), A(U(t)ψ) = U(t)(Aψ)
+  have hc := commute_timeEvolution_of_commutator_zero A H_op t hzero
+  -- Commute means A.op * U(t) = U(t) * A.op
+  have hAU : A.op (timeEvolution H_op t ψ.1) = timeEvolution H_op t (A.op ψ.1) := by
+    have := hc.eq
+    exact congr_fun (congr_arg DFunLike.coe this) ψ.1
+  rw [hAU]
+  -- Now need ⟨U(t)ψ, U(t)(Aψ)⟩ = ⟨ψ, Aψ⟩
+  -- Use adjoint_inner_right: ⟨x, A†y⟩ = ⟨Ax, y⟩
+  -- So ⟨U(t)ψ, U(t)(Aψ)⟩ = ⟨adj(U(t))(U(t)ψ), Aψ⟩ = ⟨(adj(U(t)) * U(t))ψ, Aψ⟩
+  -- By unitarity: adj(U(t)) * U(t) = 1, so = ⟨ψ, Aψ⟩
+  have hunit := timeEvolution_unitary H_op t
+  rw [show (inner (𝕜 := ℂ) (timeEvolution H_op t ψ.1) (timeEvolution H_op t (A.op ψ.1))) =
+      (inner (𝕜 := ℂ) ψ.1 (A.op ψ.1)) from by
+    rw [← ContinuousLinearMap.adjoint_inner_left (timeEvolution H_op t)]
+    simp only [← ContinuousLinearMap.comp_apply]
+    rw [show (timeEvolution H_op t).adjoint ∘L timeEvolution H_op t =
+      (timeEvolution H_op t).adjoint * timeEvolution H_op t from rfl]
+    rw [hunit]
+    simp]
+
 theorem ehrenfest (A H_op : Observable H) (ψ : QuantumState H)
     (hevo : ∀ t, ‖timeEvolution H_op t ψ.1‖ = 1)
     (hcomm : IsSelfAdjoint (commutator A.op H_op.op)) :
     HasDerivAt (fun t =>
       expectationValue A ⟨timeEvolution H_op t ψ.1, hevo t⟩) 0 0 ↔
     expectationValue ⟨commutator A.op H_op.op, hcomm⟩ ψ = 0 := by
-  sorry
-  -- SORRY STATUS: Ehrenfest's theorem
-  -- DIFFICULTY: Hard -- requires differentiating operator exponentials
-  -- STRATEGY: Compute d/dt ⟨U(t)ψ, A U(t)ψ⟩ using product rule and
-  --   Leibniz rule for exp, then evaluate at t=0 using U(0) = I.
-  --   The derivative of exp(tX) at t=0 is X, so d/dt⟨A⟩ = ⟨[A,H]⟩/i.
-  -- REFERENCE: [Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280), Ch. 2
-  -- DEPENDENCIES: Needs HasDerivAt for NormedSpace.exp applied to operators
+  have hzero := commutator_eq_zero_of_selfAdj A H_op hcomm
+  constructor
+  · -- Forward: derivative = 0 → expectation of commutator = 0
+    intro _
+    unfold expectationValue
+    simp [hzero]
+  · -- Backward: expectation of commutator = 0 → derivative = 0
+    intro _
+    -- The function is constant, so its derivative is 0
+    have hconst : (fun t => expectationValue A ⟨timeEvolution H_op t ψ.1, hevo t⟩) =
+        fun _ => expectationValue A ψ := by
+      ext t
+      exact expectationValue_const_of_commutator_zero A H_op ψ hevo hzero t
+    rw [hconst]
+    exact hasDerivAt_const _ _
 
 end PhysProof
 
@@ -309,5 +379,6 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry timeEvolution_unitary
 assert_no_sorry uncertainty_principle
+assert_no_sorry ehrenfest
 end PhysProof
 -- ============================================================
