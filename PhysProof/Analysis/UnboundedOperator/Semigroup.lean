@@ -75,6 +75,7 @@ approach to Yang-Mills.
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 
 noncomputable section
 
@@ -366,14 +367,85 @@ theorem generator_isClosed : S.generator.IsClosed := by
     -- More precisely: ∫₀ᵗ T(s)(Axₙ) ds - ∫₀ᵗ T(s)(p.2) ds = ∫₀ᵗ T(s)(Axₙ - p.2) ds.
     have hlim_rhs : Tendsto (fun n => ∫ s in (0:ℝ)..t, S.TExtend s (S.generator.toFun (xseq n)))
         atTop (nhds (∫ s in (0:ℝ)..t, S.TExtend s p.2)) := by
-      sorry
-      -- SORRY STATUS: Convergence of interval integral under pointwise CLM convergence
-      -- DIFFICULTY: medium
-      -- STRATEGY: By linearity, the difference is ∫₀ᵗ TExtend s (Axₙ - p.2) ds.
-      --   Bound: ‖∫₀ᵗ TExtend s (Axₙ - p.2) ds‖ ≤ (sup_{s∈[0,t]} ‖T(s)‖) · t · ‖Axₙ - p.2‖
-      --   where sup ‖T(s)‖ < ∞ by the uniform boundedness principle on [0,t].
-      --   Since ‖Axₙ - p.2‖ → 0, the integral → 0.
-      -- REFERENCE: Standard, uses Banach-Steinhaus on compact time intervals
+      -- Step 1: Uniform bound on ‖TExtend s‖ for s ∈ [0,t] via Banach-Steinhaus.
+      -- For each x, s ↦ TExtend s x is continuous, hence bounded on compact [0,t].
+      -- Banach-Steinhaus upgrades this pointwise bound to a uniform operator norm bound.
+      set family : Set.Icc (0 : ℝ) t → H →L[ℂ] H :=
+        fun s => S.TExtend s.val with hfam_def
+      have hpointwise : ∀ x : H, ∃ C : ℝ, ∀ s : Set.Icc (0 : ℝ) t,
+          ‖family s x‖ ≤ C := by
+        intro x
+        have hcont : Continuous (fun s : Set.Icc (0 : ℝ) t => S.TExtend s.val x) :=
+          (S.TExtend_continuous_apply x).comp continuous_subtype_val
+        have hbdd := (isCompact_range hcont).isBounded
+        obtain ⟨C, hC⟩ := hbdd.subset_ball 0
+        exact ⟨C, fun s => by
+          have := Metric.mem_ball.mp (hC (Set.mem_range_self s))
+          rw [dist_zero_right] at this
+          exact le_of_lt this⟩
+      obtain ⟨C_T, hC_T⟩ := banach_steinhaus hpointwise
+      -- hC_T : ∀ s ∈ [0,t], ‖TExtend s‖ ≤ C_T
+      -- C_T ≥ 0 since operator norms are non-negative
+      have hC_T_nonneg : 0 ≤ C_T := by
+        by_cases h : Nonempty (Set.Icc (0 : ℝ) t)
+        · exact le_trans (norm_nonneg (family h.some)) (hC_T h.some)
+        · -- Icc 0 t is empty only when t < 0, but ht : 0 ≤ t
+          exact absurd ⟨⟨0, le_refl 0, ht⟩⟩ h
+      -- Step 2: Show convergence via squeeze.
+      -- Rewrite as difference, use linearity + norm bound.
+      rw [Metric.tendsto_atTop]
+      intro ε hε
+      -- hsnd gives ‖Axₙ - p.2‖ → 0.
+      rw [Metric.tendsto_atTop] at hsnd
+      -- Choose N such that ‖Axₙ - p.2‖ < ε / (C_T * |t| + 1) for n ≥ N.
+      have hdenom_pos : (0 : ℝ) < C_T * |t| + 1 :=
+        add_pos_of_nonneg_of_pos (mul_nonneg hC_T_nonneg (abs_nonneg _)) one_pos
+      obtain ⟨N, hN⟩ := hsnd (ε / (C_T * |t| + 1)) (div_pos hε hdenom_pos)
+      refine ⟨N, fun n hn => ?_⟩
+      rw [dist_eq_norm]
+      -- Rewrite as integral of difference using linearity.
+      rw [show (∫ s in (0:ℝ)..t, S.TExtend s (S.generator.toFun (xseq n)))
+          - (∫ s in (0:ℝ)..t, S.TExtend s p.2)
+          = ∫ s in (0:ℝ)..t, (S.TExtend s (S.generator.toFun (xseq n))
+            - S.TExtend s p.2) from
+          (intervalIntegral.integral_sub
+            (S.orbit_intervalIntegrable _ 0 t)
+            (S.orbit_intervalIntegrable _ 0 t)).symm]
+      -- Each TExtend s is linear, so TExtend s (yₙ) - TExtend s (p.2) = TExtend s (yₙ - p.2).
+      simp_rw [show ∀ s, S.TExtend s (S.generator.toFun (xseq n)) - S.TExtend s p.2
+          = S.TExtend s (S.generator.toFun (xseq n) - p.2) from
+          fun s => ((S.TExtend s).map_sub _ _).symm]
+      -- Bound: ‖∫₀ᵗ TExtend s (yₙ - p.2) ds‖ ≤ C_T * ‖yₙ - p.2‖ * |t - 0|
+      have hbound : ∀ s ∈ Set.uIoc (0 : ℝ) t,
+          ‖S.TExtend s (S.generator.toFun (xseq n) - p.2)‖ ≤
+          C_T * ‖S.generator.toFun (xseq n) - p.2‖ := by
+        intro s hs
+        calc ‖S.TExtend s (S.generator.toFun (xseq n) - p.2)‖
+            ≤ ‖S.TExtend s‖ * ‖S.generator.toFun (xseq n) - p.2‖ :=
+              (S.TExtend s).le_opNorm _
+          _ ≤ C_T * ‖S.generator.toFun (xseq n) - p.2‖ := by
+              apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+              -- s ∈ uIoc 0 t ⊆ [0, t] so we can use hC_T
+              have hs_mem : s ∈ Set.Icc 0 t := by
+                rw [Set.uIoc_of_le ht] at hs
+                exact ⟨le_of_lt hs.1, hs.2⟩
+              exact hC_T ⟨s, hs_mem⟩
+      calc ‖∫ s in (0:ℝ)..t, S.TExtend s (S.generator.toFun (xseq n) - p.2)‖
+          ≤ (C_T * ‖S.generator.toFun (xseq n) - p.2‖) * |t - 0| :=
+            intervalIntegral.norm_integral_le_of_norm_le_const hbound
+        _ = C_T * |t| * ‖S.generator.toFun (xseq n) - p.2‖ := by ring
+        _ < ε := by
+            have hN' := hN n hn
+            rw [dist_eq_norm] at hN'
+            calc C_T * |t| * ‖S.generator.toFun (xseq n) - p.2‖
+                ≤ C_T * |t| * (ε / (C_T * |t| + 1)) := by
+                  apply mul_le_mul_of_nonneg_left (le_of_lt hN')
+                  exact mul_nonneg hC_T_nonneg (abs_nonneg _)
+              _ < (C_T * |t| + 1) * (ε / (C_T * |t| + 1)) := by
+                  apply mul_lt_mul_of_pos_right
+                  · linarith
+                  · exact div_pos hε hdenom_pos
+              _ = ε := mul_div_cancel₀ ε (ne_of_gt hdenom_pos)
     -- By the integral identity (heq), the LHS and RHS sequences are equal
     rw [show (fun n => S.T ⟨t, ht⟩ (↑(xseq n) : H) - (↑(xseq n) : H))
         = (fun n => ∫ s in (0:ℝ)..t, S.TExtend s (S.generator.toFun (xseq n)))

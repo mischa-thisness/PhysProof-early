@@ -280,34 +280,44 @@ noncomputable instance (m : ℝ) (hm : 0 < m) :
 
 /-! ### Field operators -/
 
+/-- The mass shell restriction function is in L²(dΩ_m).
+
+    The proof has two components:
+    1. AEStronglyMeasurable: follows from continuity of massShellRestrictionFn.
+    2. eLpNorm < ∞: the Fourier transform of a Schwartz function has rapid decay,
+       and the mass shell measure has temperate growth, so the L² integral converges.
+
+    The eLpNorm bound is sorry'd because Mathlib lacks HasTemperateGrowth for
+    pi-type-valued functions. Once that gap is filled, compCLM + SchwartzMap.memLp
+    completes this proof. -/
+theorem massShellRestrictionFn_memLp (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+    MeasureTheory.MemLp (massShellRestrictionFn m hm f) 2 (massShellMeasure m hm) := by
+  constructor
+  · exact (massShellRestrictionFn_continuous m hm f).aestronglyMeasurable
+  · sorry
+    -- SORRY STATUS: eLpNorm bound for mass shell restriction
+    -- DIFFICULTY: medium
+    -- STRATEGY: The Fourier transform of a Schwartz function is Schwartz, hence has
+    --   rapid decay. The mass shell embedding has polynomial growth (ω_p ~ ‖p‖).
+    --   The composition decays faster than any polynomial in ‖p‖.
+    --   massShellMeasure_hasTemperateGrowth ensures the weighted L² integral converges.
+    --   The cleanest path: show massShellEmbed has HasTemperateGrowth, apply compCLM
+    --   to get a SchwartzMap on ℝ³, then use SchwartzMap.memLp.
+    -- BLOCKERS: Mathlib lacks HasTemperateGrowth for pi-type-valued functions.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+
 /-- The Fourier transform of f ∈ S(ℝ⁴) restricted to the mass shell.
 
     f̃(p⃗) = (𝓕(f_ℂ))(ω_p, p₁, p₂, p₃)
 
     where 𝓕 is the Fourier transform on Schwartz space and f_ℂ = Complex.ofReal ∘ f
     is the complex embedding of f. The underlying function is `massShellRestrictionFn`,
-    which is proved to be continuous (hence measurable). The L² membership proof
-    (MemLp) uses the Schwartz decay of the Fourier transform and the temperate
-    growth of the mass shell measure. -/
-noncomputable def massShellRestriction (_m : ℝ) (_hm : 0 < _m)
-    (_f : SchwartzSpace4) :
-    OneParticleSpace _m _hm :=
-  sorry
-  -- SORRY STATUS: L² membership (MemLp) of massShellRestrictionFn
-  -- DIFFICULTY: medium
-  -- STRATEGY: The underlying function massShellRestrictionFn is fully defined (no sorry).
-  --   To construct the Lp element, we need
-  --   MemLp (massShellRestrictionFn _m _hm _f) 2 (massShellMeasure _m _hm).
-  --   AEStronglyMeasurable follows from massShellRestrictionFn_continuous.
-  --   The eLpNorm bound follows from: (1) the Fourier transform of a Schwartz function is Schwartz,
-  --   hence has rapid decay; (2) the mass shell embedding has polynomial growth;
-  --   (3) the composition decays faster than any polynomial in ‖p‖;
-  --   (4) massShellMeasure_hasTemperateGrowth ensures the weighted integral converges.
-  --   The cleanest path is to show massShellEmbed.HasTemperateGrowth (requires derivative bounds
-  --   for ω_p), apply compCLM to get a SchwartzMap on ℝ³, then use SchwartzMap.memLp.
-  -- BLOCKERS: Mathlib lacks HasTemperateGrowth for pi-type-valued functions. Once
-  --   HasTemperateGrowth is proved for massShellEmbed, compCLM + SchwartzMap.memLp finishes it.
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    which is proved to be continuous (hence measurable). The Lp element is constructed
+    via `MemLp.toLp` from the `massShellRestrictionFn_memLp` proof. -/
+noncomputable def massShellRestriction (m : ℝ) (hm : 0 < m)
+    (f : SchwartzSpace4) :
+    OneParticleSpace m hm :=
+  (massShellRestrictionFn_memLp m hm f).toLp (massShellRestrictionFn m hm f)
 
 /-- The free scalar field operator φ(f) = a(f̃) + a†(conj f̃).
 

@@ -275,6 +275,11 @@ theorem hydrogen_hamiltonian_selfadjoint (e_sq : ℝ) (he : 0 < e_sq) :
   sorry
   -- SORRY STATUS: Kato-Rellich theorem for Coulomb potential
   -- DIFFICULTY: Hard -- requires Sobolev spaces, Kato-Rellich theorem
+  -- NOTE: The current type signature is too weak — it doesn't constrain the
+  --   operator to be the hydrogen Hamiltonian. A trivial construction (e.g.,
+  --   zero operator on ℂ) would technically satisfy it but would be dishonest.
+  --   This sorry should remain until the type signature is strengthened to
+  --   reference the actual Coulomb potential and Laplacian on L²(ℝ³).
   -- STRATEGY: (1) Define the Laplacian as an unbounded operator on L^2(R^3)
   --   with domain H^2(R^3); (2) Show -1/r is relatively bounded w.r.t. -Delta
   --   with relative bound < 1 (Hardy's inequality); (3) Apply Kato-Rellich
