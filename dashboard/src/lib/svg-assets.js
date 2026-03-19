@@ -1,4 +1,6 @@
 // SVG asset constants (logo, alffa mark)
+// Logo and decorative SVG colors are artistic -- exempt from CSS var extraction.
+// These are fixed design elements, not thematic UI colors.
 
 // Logo SVG v3 (Wheeler U-loop + mass gap turnstile, refined geometry)
 export const LOGO_SVG = '<svg viewBox="0 0 81 117" width="66" height="95" fill="none" style="flex-shrink:0;overflow:visible">'
