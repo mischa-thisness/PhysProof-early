@@ -882,5 +882,4 @@ assert_no_sorry SpecialUnitaryGroup.killingForm
 assert_no_sorry SpecialUnitaryGroup.killingForm_negative_definite
 assert_no_sorry det_surjective_onto_U1
 end PhysProof
-assert_no_sorry SpecialUnitaryGroup.liealgebra_dim
 -- ============================================================

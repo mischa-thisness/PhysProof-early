@@ -438,6 +438,62 @@ theorem HO_ground_state_energy (ω : ℝ) (hω : 0 < ω) (x : ℝ) :
   -- Goal: ↑ω * (1/2 * hermiteFunction 0 x) = (↑ω / 2) * hermiteFunction 0 x
   ring
 
+/-! ### Annihilation operator on Hermite functions -/
+
+/-- The annihilation operator distributes over addition:
+    a(f + g) = a f + a g (pointwise, requires differentiability). -/
+private theorem annihilationOp_add (f g : ℝ → ℂ) (x : ℝ)
+    (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) :
+    annihilationOp (fun y => f y + g y) x = annihilationOp f x + annihilationOp g x := by
+  unfold annihilationOp positionOp momentumOp
+  have hd : deriv (fun y => f y + g y) x = deriv f x + deriv g x :=
+    (hf.hasDerivAt.add hg.hasDerivAt).deriv
+  rw [hd]; simp only [Complex.real_smul]; ring
+
+/-- The annihilation operator on the (n+1)-th Hermite function gives √(n+1) times the n-th:
+    a|n+1⟩ = √(n+1)|n⟩.
+
+    Proof: φ_{n+1} = (1/√(n+1)) a† φ_n, so
+    a φ_{n+1} = (1/√(n+1)) a(a† φ_n) = (1/√(n+1))(N φ_n + φ_n)
+              = (1/√(n+1))((n+1) φ_n) = √(n+1) φ_n. -/
+private theorem annihilationOp_hermiteFunction_succ (n : ℕ) (x : ℝ) :
+    annihilationOp (hermiteFunction (n + 1)) x =
+    ↑(Real.sqrt (↑(n + 1) : ℝ)) * hermiteFunction n x := by
+  -- Unfold hermiteFunction (n+1) = c * creationOp (hermiteFunction n)
+  simp only [hermiteFunction]
+  set c := (↑(1 / Real.sqrt (↑(n + 1) : ℝ)) : ℂ) with hc_def
+  -- a(c * a†φ_n)(x) = c * a(a†φ_n)(x)  [annihilationOp commutes with scalar mul]
+  rw [show annihilationOp (fun y => c * creationOp (hermiteFunction n) y) x =
+      c * annihilationOp (creationOp (hermiteFunction n)) x from
+      annihilationOp_const_mul c (creationOp (hermiteFunction n)) x]
+  -- a(a†φ_n)(x) = Nφ_n(x) + φ_n(x)  [rearranged CCR]
+  rw [aa_dag_eq (hermiteFunction n) (hermiteFunction_contDiff n)]
+  -- Nφ_n(x) = n * φ_n(x)  [eigenstate property]
+  rw [hermiteFunction_eigenstate]
+  -- Goal: c * (↑n * φ_n(x) + φ_n(x)) = ↑√(n+1) * φ_n(x)
+  -- So need: c * (n+1) = √(n+1), i.e., (1/√(n+1)) * (n+1) = √(n+1)
+  have h_pos : (0 : ℝ) < (↑(n + 1) : ℝ) := by positivity
+  have h_sqrt_ne : Real.sqrt (↑(n + 1) : ℝ) ≠ 0 := Real.sqrt_ne_zero'.mpr h_pos
+  have h_key : (1 / Real.sqrt (↑(n + 1) : ℝ)) * (↑(n + 1) : ℝ) = Real.sqrt (↑(n + 1) : ℝ) := by
+    rw [one_div, inv_mul_eq_div, div_eq_iff h_sqrt_ne, ← sq]
+    exact (Real.sq_sqrt h_pos.le).symm
+  -- Lift to ℂ
+  have h_key_C : c * ((↑n : ℂ) + 1) = ↑(Real.sqrt (↑(n + 1) : ℝ)) := by
+    rw [hc_def]
+    rw [show (↑n : ℂ) + 1 = ↑((↑(n + 1) : ℕ) : ℝ) from by push_cast; ring]
+    rw [← Complex.ofReal_mul]
+    exact congrArg _ h_key
+  -- c * (↑n * φ_n(x) + φ_n(x)) = c * (↑n + 1) * φ_n(x) = ↑√(n+1) * φ_n(x)
+  have : c * (↑n * hermiteFunction n x + hermiteFunction n x) =
+      c * (↑n + 1) * hermiteFunction n x := by ring
+  rw [this, h_key_C]
+
+/-- Function-level version: a|n+1⟩ = √(n+1)|n⟩. -/
+private theorem annihilationOp_hermiteFunction_succ_fun (n : ℕ) :
+    annihilationOp (hermiteFunction (n + 1)) =
+    fun x => ↑(Real.sqrt (↑(n + 1) : ℝ)) * hermiteFunction n x :=
+  funext fun x => annihilationOp_hermiteFunction_succ n x
+
 /-! ### Coherent states -/
 
 /-- A coherent state |α⟩ = e^{-|α|²/2} ∑_{n=0}^∞ (α^n/√(n!)) |n⟩.
@@ -449,15 +505,225 @@ noncomputable def coherentState (α : ℂ) : ℝ → ℂ :=
   fun x => Complex.exp (-(Complex.normSq α / 2 : ℂ)) *
     ∑' (n : ℕ), (α ^ n / ↑(Real.sqrt (↑(Nat.factorial n) : ℝ))) * hermiteFunction n x
 
-/-- Coherent states are eigenstates of the annihilation operator. -/
+/-- Abbreviation for the coherent state coefficient: c_n(α) = α^n / √(n!). -/
+private noncomputable def csCoeff (α : ℂ) (n : ℕ) : ℂ :=
+  α ^ n / ↑(Real.sqrt (↑(Nat.factorial n) : ℝ))
+
+/-- The inner series of the coherent state: S(α, x) = ∑' n, c_n(α) * φ_n(x). -/
+private noncomputable def csInnerSeries (α : ℂ) (x : ℝ) : ℂ :=
+  ∑' (n : ℕ), csCoeff α n * hermiteFunction n x
+
+/-- The coherent state equals K * S where K = exp(-|α|²/2). -/
+private theorem coherentState_eq (α : ℂ) (x : ℝ) :
+    coherentState α x = Complex.exp (-(Complex.normSq α / 2 : ℂ)) * csInnerSeries α x := by
+  unfold coherentState csInnerSeries csCoeff
+  rfl
+
+/-- The inner series summand at each n : ℕ is a smooth function of x. -/
+private theorem csCoeff_hermiteFunction_differentiable (α : ℂ) (n : ℕ) :
+    Differentiable ℝ (fun x => csCoeff α n * hermiteFunction n x) := by
+  exact (hermiteFunction_contDiff n (k := 1)).differentiable (by decide) |>.const_mul _
+
+/-- The inner series is summable at every point x.
+
+    The series ∑ |α|^n / √(n!) converges (ratio test: |α|^{n+1}/√((n+1)!) / (|α|^n/√(n!))
+    = |α|/√(n+1) → 0), and each |φ_n(x)| is bounded, so the series converges absolutely
+    for all x. -/
+private theorem csInnerSeries_summable (α : ℂ) (x : ℝ) :
+    Summable (fun n => csCoeff α n * hermiteFunction n x) := by
+  sorry
+  -- SORRY STATUS: Summability of coherent state series at a fixed point
+  -- DIFFICULTY: Medium — requires bounds on Hermite functions not yet in Mathlib
+  -- STRATEGY: Two ingredients:
+  --   (a) ∑ |α|^n/√(n!) converges: ratio test gives ratio |α|/√(n+1) → 0
+  --   (b) |φ_n(x)| grows at most polynomially in n (for fixed x)
+  --   Combined: |c_n * φ_n(x)| ≤ C * |α|^n * n^k / √(n!) which is summable
+  -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1
+  -- DEPENDENCIES: Needs pointwise bounds on Hermite functions (not in Mathlib)
+
+/-- The derivative series ∑ c_n(α) * φ_n'(x) has a summable uniform bound.
+
+    Since the Hermite functions are Schwartz class, ‖φ_n'‖_∞ ≤ C√n for some constant C,
+    so |c_n * φ_n'(y)| ≤ C * |α|^n * √n / √(n!) which is summable. -/
+private theorem csInnerSeries_deriv_summable_bound (α : ℂ) :
+    ∃ u : ℕ → ℝ, Summable u ∧
+      ∀ n y, ‖deriv (fun x => csCoeff α n * hermiteFunction n x) y‖ ≤ u n := by
+  sorry
+  -- SORRY STATUS: Uniform summability bound for derivative series
+  -- DIFFICULTY: Hard — needs ‖φ_n'‖_∞ ≤ C√n bound on Hermite function derivatives
+  -- STRATEGY: Use the recurrence φ_{n+1} = (1/√(n+1))(x·φ_n - φ_n') to bound φ_n'
+  --   in terms of φ_n and φ_{n+1}, then use the known L∞ bounds on Hermite functions
+  -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1
+
+/-- The derivative of the inner series can be computed term-by-term:
+    (∑' n, c_n * φ_n)' = ∑' n, c_n * φ_n'. -/
+private theorem deriv_csInnerSeries (α : ℂ) (x : ℝ) :
+    deriv (csInnerSeries α) x = ∑' n, deriv (fun y => csCoeff α n * hermiteFunction n y) x := by
+  unfold csInnerSeries
+  obtain ⟨u, hu, hbound⟩ := csInnerSeries_deriv_summable_bound α
+  exact deriv_tsum_apply hu (fun n => csCoeff_hermiteFunction_differentiable α n) hbound
+    (csInnerSeries_summable α 0) x
+
+/-- The inner series is differentiable. -/
+private theorem csInnerSeries_differentiable (α : ℂ) :
+    Differentiable ℝ (csInnerSeries α) := by
+  obtain ⟨u, hu, hbound⟩ := csInnerSeries_deriv_summable_bound α
+  unfold csInnerSeries
+  exact differentiable_tsum' hu
+    (fun n y => (csCoeff_hermiteFunction_differentiable α n y).hasDerivAt) hbound
+
+/-- The coherent state is differentiable. -/
+private theorem coherentState_differentiable (α : ℂ) :
+    Differentiable ℝ (coherentState α) := by
+  intro x
+  rw [show coherentState α = fun x => Complex.exp (-(Complex.normSq α / 2 : ℂ)) *
+    csInnerSeries α x from rfl]
+  exact DifferentiableAt.const_mul (csInnerSeries_differentiable α x) _
+
+/-- The derivative of the coherent state factors through the exponential:
+    (coherentState α)' x = K * ∑' n, (c_n * φ_n)' x. -/
+private theorem deriv_coherentState (α : ℂ) (x : ℝ) :
+    deriv (coherentState α) x =
+    Complex.exp (-(Complex.normSq α / 2 : ℂ)) *
+    deriv (csInnerSeries α) x := by
+  rw [show coherentState α = fun x => Complex.exp (-(Complex.normSq α / 2 : ℂ)) *
+    csInnerSeries α x from rfl]
+  exact deriv_const_mul_field _
+
+/-- Coefficient identity: c_{n+1}(α) * √(n+1) = α * c_n(α).
+
+    This is the algebraic heart of the eigenstate proof:
+    α^{n+1}/√((n+1)!) * √(n+1) = α * α^n/√(n!). -/
+private theorem csCoeff_shift (α : ℂ) (n : ℕ) :
+    csCoeff α (n + 1) * ↑(Real.sqrt (↑(n + 1) : ℝ)) = α * csCoeff α n := by
+  unfold csCoeff
+  have h_pos1 : (0 : ℝ) < (↑(n + 1) : ℝ) := by positivity
+  have h_fac_pos : (0 : ℝ) < (↑(Nat.factorial (n + 1)) : ℝ) := by positivity
+  have h_sqrt_fac_ne : (↑(Real.sqrt (↑(Nat.factorial (n + 1)) : ℝ)) : ℂ) ≠ 0 := by
+    rw [Complex.ofReal_ne_zero]; exact Real.sqrt_ne_zero'.mpr h_fac_pos
+  have h_sqrt_n1_ne : (↑(Real.sqrt (↑(n + 1) : ℝ)) : ℂ) ≠ 0 := by
+    rw [Complex.ofReal_ne_zero]; exact Real.sqrt_ne_zero'.mpr h_pos1
+  -- Key factorization: √((n+1)!) = √(n+1) * √(n!)
+  have h_sqrt_fac : (↑(Real.sqrt (↑(Nat.factorial (n + 1)) : ℝ)) : ℂ) =
+      ↑(Real.sqrt (↑(n + 1) : ℝ)) * ↑(Real.sqrt (↑(Nat.factorial n) : ℝ)) := by
+    rw [← Complex.ofReal_mul, Nat.factorial_succ, Nat.cast_mul]
+    exact congrArg _ (Real.sqrt_mul (by positivity) _)
+  -- (α^{n+1} / ↑√((n+1)!)) * ↑√(n+1) = α * (α^n / ↑√(n!))
+  rw [div_mul_eq_mul_div, h_sqrt_fac, pow_succ]
+  -- Goal: α ^ n * α * ↑√(n+1) / (↑√(n+1) * ↑√(n!)) = α * (α^n / ↑√(n!))
+  have h_sqrt_fac_n_ne : (↑(Real.sqrt (↑(Nat.factorial n) : ℝ)) : ℂ) ≠ 0 := by
+    rw [Complex.ofReal_ne_zero]; exact Real.sqrt_ne_zero'.mpr (by positivity)
+  field_simp
+
+/-- The annihilation operator distributes over the inner series:
+    a(∑ c_n φ_n)(x) = ∑ a(c_n φ_n)(x).
+
+    This follows from linearity of the annihilation operator (multiplication by x distributes
+    over sums, and differentiation commutes with summation for uniformly convergent series). -/
+private theorem annihilationOp_tsum_exchange (α : ℂ) (x : ℝ) :
+    annihilationOp (csInnerSeries α) x =
+    ∑' n, annihilationOp (fun y => csCoeff α n * hermiteFunction n y) x := by
+  unfold annihilationOp positionOp momentumOp csInnerSeries
+  -- Exchange derivative with tsum
+  have hderiv_eq : deriv (fun y => ∑' n, csCoeff α n * hermiteFunction n y) x =
+      ∑' n, deriv (fun y => csCoeff α n * hermiteFunction n y) x := by
+    exact deriv_csInnerSeries α x
+  rw [hderiv_eq]
+  -- Summability
+  have hS : Summable (fun n => csCoeff α n * hermiteFunction n x) :=
+    csInnerSeries_summable α x
+  obtain ⟨u, hu, hbound⟩ := csInnerSeries_deriv_summable_bound α
+  have hSD : Summable (fun n => deriv (fun y => csCoeff α n * hermiteFunction n y) x) :=
+    (hu.of_nonneg_of_le (fun n => norm_nonneg _) (fun n => hbound n x)).of_norm
+  -- Now LHS is (1/√2) • (↑x * ∑' n, c_n*φ_n(x) + I*(-I * ∑' n, (c_n*φ_n)'(x)))
+  -- RHS is ∑' n, (1/√2) • (↑x * (c_n*φ_n(x)) + I*(-I * (c_n*φ_n)'(x)))
+  -- Pull x into tsum, I*(-I*...) into tsum, combine, pull smul into tsum
+  simp only [Complex.real_smul]
+  rw [← tsum_mul_left (a := (↑x : ℂ))]
+  conv_lhs => rw [← tsum_mul_left (a := (-Complex.I : ℂ))]
+  conv_lhs => rw [← tsum_mul_left (a := (Complex.I : ℂ))]
+  rw [← (hS.mul_left _).tsum_add (hSD.mul_left _ |>.mul_left _)]
+  rw [← tsum_mul_left (a := (↑(1 / Real.sqrt 2) : ℂ))]
+
+private theorem annihilationOp_csInnerSeries (α : ℂ) (x : ℝ) :
+    annihilationOp (csInnerSeries α) x =
+    ∑' n, csCoeff α n * annihilationOp (hermiteFunction n) x := by
+  rw [annihilationOp_tsum_exchange]
+  congr 1; ext n
+  exact annihilationOp_const_mul (csCoeff α n) (hermiteFunction n) x
+
+/-- The summand for the shifted series: the n=0 term vanishes (a|0⟩=0) and for n≥1,
+    c_{n+1} * a(φ_{n+1})(x) = c_{n+1} * √(n+1) * φ_n(x) = α * c_n * φ_n(x). -/
+private theorem csCoeff_annihilation_shift (α : ℂ) (n : ℕ) (x : ℝ) :
+    csCoeff α (n + 1) * annihilationOp (hermiteFunction (n + 1)) x =
+    α * (csCoeff α n * hermiteFunction n x) := by
+  rw [annihilationOp_hermiteFunction_succ]
+  -- Goal: c_{n+1} * (↑√(n+1) * φ_n(x)) = α * (c_n * φ_n(x))
+  rw [← mul_assoc, csCoeff_shift]
+  ring
+
+/-- The series ∑ c_n * a(φ_n)(x) can be reindexed to α * ∑ c_n * φ_n(x).
+
+    The key steps:
+    1. Split off the n=0 term: c_0 * a(φ_0)(x) = 0  (since a|0⟩ = 0)
+    2. For n≥1: c_n * a(φ_n)(x) = α * c_{n-1} * φ_{n-1}(x)
+    3. Reindex: ∑_{n≥1} α * c_{n-1} * φ_{n-1}(x) = α * ∑_m c_m * φ_m(x) -/
+private theorem annihilation_series_eq (α : ℂ) (x : ℝ)
+    (hsumm : Summable (fun n => csCoeff α n * annihilationOp (hermiteFunction n) x)) :
+    ∑' n, csCoeff α n * annihilationOp (hermiteFunction n) x =
+    α * csInnerSeries α x := by
+  -- Split off n=0 term
+  rw [hsumm.tsum_eq_zero_add]
+  -- n=0 term: c_0 * a(φ_0)(x) = c_0 * 0 = 0
+  simp only [annihilationOp_vacuum, mul_zero, zero_add]
+  -- Remaining: ∑' n, c_{n+1} * a(φ_{n+1})(x) = α * ∑ c_n * φ_n(x)
+  simp_rw [csCoeff_annihilation_shift]
+  -- ∑' n, α * (c_n * φ_n(x)) = α * ∑' n, c_n * φ_n(x)
+  rw [tsum_mul_left]
+  -- tsum_mul_left gives ∑' n, α * f(n) = α * ∑' n, f(n)
+  rfl
+
+/-- Summability of the annihilation operator applied term-by-term to the series.
+
+    Since |a(φ_0)(x)| = 0 and |a(φ_{n+1})(x)| = √(n+1)|φ_n(x)|, and
+    |c_n| * √(n+1) * |φ_n(x)| is summable (the coefficients decay faster
+    than any polynomial), the series ∑ c_n * a(φ_n)(x) converges. -/
+private theorem csInnerSeries_annihilation_summable (α : ℂ) (x : ℝ) :
+    Summable (fun n => csCoeff α n * annihilationOp (hermiteFunction n) x) := by
+  -- Show summability of the shifted tail: ∑_{n} f(n+1) is summable → ∑_n f(n) is summable
+  apply (summable_nat_add_iff 1).mp
+  -- For n+1: c_{n+1} * a(φ_{n+1})(x) = α * c_n * φ_n(x)
+  have heq : (fun n => csCoeff α (n + 1) * annihilationOp (hermiteFunction (n + 1)) x) =
+      (fun n => α * (csCoeff α n * hermiteFunction n x)) :=
+    funext (fun n => csCoeff_annihilation_shift α n x)
+  rw [heq]
+  -- ∑ α * (c_n * φ_n(x)) is summable if ∑ c_n * φ_n(x) is summable
+  exact (csInnerSeries_summable α x).mul_left α
+
+/-- Coherent states are eigenstates of the annihilation operator:
+    a|α⟩ = α|α⟩.
+
+    The proof works by:
+    1. Factoring out the exponential prefactor K = exp(-|α|²/2)
+    2. Exchanging the annihilation operator with the series
+    3. Using a|0⟩ = 0 and a|n+1⟩ = √(n+1)|n⟩ to reindex
+    4. Using c_{n+1}·√(n+1) = α·c_n to factor out α -/
 theorem coherentState_eigenstate (α : ℂ) (x : ℝ) :
     annihilationOp (coherentState α) x = α * coherentState α x := by
-  sorry
-  -- SORRY STATUS: a|alpha> = alpha|alpha>
-  -- DIFFICULTY: Medium -- follows from the series definition
-  -- STRATEGY: Apply annihilation operator to the series, use a|n> = sqrt(n)|n-1>
-  --   to shift the index and recover alpha times the original series
-  -- REFERENCE: [Sakurai, *Modern Quantum Mechanics*](https://doi.org/10.1017/9781108587280), Ch. 2
+  -- Set up abbreviation for the exponential prefactor
+  set K := Complex.exp (-(Complex.normSq α / 2 : ℂ))
+  -- Step 1: coherentState α y = K * csInnerSeries α y (for all y)
+  have hcs : coherentState α = fun y => K * csInnerSeries α y :=
+    funext fun y => coherentState_eq α y
+  -- Step 2: Factor K out of annihilationOp on the LHS
+  rw [hcs, show annihilationOp (fun y => K * csInnerSeries α y) x =
+    K * annihilationOp (csInnerSeries α) x from annihilationOp_const_mul _ _ x]
+  -- Step 3: Exchange annihilationOp with tsum
+  rw [annihilationOp_csInnerSeries]
+  -- Step 4: Reindex and factor out α
+  rw [annihilation_series_eq α x (csInnerSeries_annihilation_summable α x)]
+  -- Goal: K * (α * csInnerSeries α x) = α * (K * csInnerSeries α x)
+  ring
 
 end PhysProof
 

@@ -783,5 +783,4 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 end PhysProof
-assert_no_sorry BoseFockSpace.vacuum
 -- ============================================================

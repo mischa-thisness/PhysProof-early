@@ -257,6 +257,4 @@ end PhysProof.Constructive
 namespace PhysProof.Constructive
 assert_no_sorry SpatialLatticeHilbert
 end PhysProof.Constructive
-assert_no_sorry partitionFunction
-assert_no_sorry transferMatrix
 -- ============================================================

@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-18T21:26:18.838795",
+  "generated": "2026-03-18T21:32:48.841516",
   "stats": {
-    "total": 124,
-    "total_sorry_tokens": 147,
-    "done": 190,
+    "total": 125,
+    "total_sorry_tokens": 148,
+    "done": 191,
     "vacuous": 0,
-    "ready": 124,
+    "ready": 125,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -29,10 +29,10 @@
         "done_tokens": 88
       },
       "3": {
-        "open": 39,
-        "done": 31,
-        "open_tokens": 53,
-        "done_tokens": 31
+        "open": 40,
+        "done": 32,
+        "open_tokens": 54,
+        "done_tokens": 32
       },
       "4": {
         "open": 22,
@@ -5127,14 +5127,14 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 259,
+      "line": 341,
       "name": "theorem bianchi_identity",
       "kind": "theorem",
       "decl_name": "bianchi_identity",
       "status": "open",
       "difficulty": "medium",
       "sorry_count": 1,
-      "description": "The Bianchi identity: D_A F_A = 0.  This is an algebraic identity (F = dA + A wedge A and d^2 = 0, Jacobi) and holds for *every* connection A, not just Yang-Mills solutions.",
+      "description": "",
       "strategy": " Expand using the definition of F and D, collect antisymmetric terms",
       "reference": "[Bleecker, Ch. 3 \u00a73.3](https://store.doverpublications.com/products/9780486445464)",
       "estimated_lines": 0,
@@ -7853,7 +7853,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 448,
+      "line": 504,
       "name": "def coherentState",
       "kind": "def",
       "decl_name": "coherentState",
@@ -7882,13 +7882,71 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 453,
-      "name": "theorem coherentState_eigenstate",
+      "line": 532,
+      "name": "theorem csInnerSeries_summable",
       "kind": "theorem",
-      "decl_name": "coherentState_eigenstate",
+      "decl_name": "csInnerSeries_summable",
       "status": "open",
       "difficulty": "medium",
       "sorry_count": 1,
+      "description": "The inner series summand at each n : \u2115 is a smooth function of x.",
+      "strategy": "Two ingredients:",
+      "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 548,
+      "name": "theorem csInnerSeries_deriv_summable_bound",
+      "kind": "theorem",
+      "decl_name": "csInnerSeries_deriv_summable_bound",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "The derivative series \u2211 c_n(\u03b1) * \u03c6_n'(x) has a summable uniform bound.  Since the Hermite functions are Schwartz class, \u2016\u03c6_n'\u2016_\u221e \u2264 C\u221an for some constant C, so |c_n * \u03c6_n'(y)| \u2264 C * |\u03b1|^n * \u221an / \u221a(n!) ",
+      "strategy": "Use the recurrence \u03c6_{n+1} = (1/\u221a(n+1))(x\u00b7\u03c6_n - \u03c6_n') to bound \u03c6_n'",
+      "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 711,
+      "name": "theorem coherentState_eigenstate",
+      "kind": "theorem",
+      "decl_name": "coherentState_eigenstate",
+      "status": "done",
+      "difficulty": "medium",
+      "sorry_count": 0,
       "description": "A coherent state |\u03b1\u27e9 = e^{-|\u03b1|\u00b2/2} \u2211_{n=0}^\u221e (\u03b1^n/\u221a(n!)) |n\u27e9. Coherent states are eigenstates of the annihilation operator (a|\u03b1\u27e9 = \u03b1|\u03b1\u27e9) and minimise the Heisenberg uncertainty.  Defined as the pointw",
       "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -7896,7 +7954,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-18T21:32:48.826619",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -13222,7 +13280,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
@@ -13819,8 +13877,5 @@
       "status": "blocked",
       "sorry_count": 5
     }
-  ],
-  "meta": {
-    "vacuous_count": 3
-  }
+  ]
 }
