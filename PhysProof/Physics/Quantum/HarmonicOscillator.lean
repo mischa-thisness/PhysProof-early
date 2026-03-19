@@ -51,6 +51,7 @@ Proved:
 - `HO_ground_state_energy`    : H|0⟩ = (ω/2)|0⟩ (zero-point energy)
 - `hermiteFunction_smooth`    : all Hermite functions are C^∞
 - `hermiteFunction_eigenstate`: N|n⟩ = n|n⟩ (induction using CCR)
+- `hermiteFunction_three_term_succ`: √(n+1)φ_n + √(n+2)φ_{n+2} = √2 x φ_{n+1} (three-term recurrence)
 
 Definitions provided:
 - `hermiteFunction`           : recursive definition via creation operator
@@ -496,6 +497,57 @@ private theorem annihilationOp_hermiteFunction_succ_fun (n : ℕ) :
     annihilationOp (hermiteFunction (n + 1)) =
     fun x => ↑(Real.sqrt (↑(n + 1) : ℝ)) * hermiteFunction n x :=
   funext fun x => annihilationOp_hermiteFunction_succ n x
+
+/-! ### Three-term recurrence for Hermite functions -/
+
+/-- The three-term recurrence for Hermite functions:
+    √(n+1) φ_n(x) + √(n+2) φ_{n+2}(x) = √2 x φ_{n+1}(x).
+
+    This follows from (a + a†)φ_{n+1} = √(n+1) φ_n + √(n+2) φ_{n+2}
+    and the fact that (a + a†)ψ(x) = √2 x ψ(x). -/
+theorem hermiteFunction_three_term_succ (n : ℕ) (x : ℝ) :
+    ↑(Real.sqrt (↑(n + 1) : ℝ)) * hermiteFunction n x +
+    ↑(Real.sqrt (↑(n + 2) : ℝ)) * hermiteFunction (n + 2) x =
+    ↑(Real.sqrt 2) * ↑x * hermiteFunction (n + 1) x := by
+  -- a|n+1⟩ = √(n+1)|n⟩
+  have ha : annihilationOp (hermiteFunction (n + 1)) x =
+      ↑(Real.sqrt (↑(n + 1) : ℝ)) * hermiteFunction n x :=
+    annihilationOp_hermiteFunction_succ n x
+  -- a†|n+1⟩ = √(n+2)|n+2⟩ (from the definition)
+  have had : creationOp (hermiteFunction (n + 1)) x =
+      ↑(Real.sqrt (↑(n + 2) : ℝ)) * hermiteFunction (n + 2) x := by
+    have h_sqrt_ne : (↑(Real.sqrt (↑(n + 2) : ℝ)) : ℂ) ≠ 0 :=
+      Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr (by positivity : (0:ℝ) < ↑(n+2))).ne'
+    have hdef : hermiteFunction (n + 2) x =
+        ↑(1 / Real.sqrt (↑(n + 2) : ℝ)) * creationOp (hermiteFunction (n + 1)) x := by
+      change hermiteFunction (n + 1 + 1) x = _; rfl
+    rw [hdef, ← mul_assoc, ← Complex.ofReal_mul,
+        show Real.sqrt ↑(n + 2) * (1 / Real.sqrt ↑(n + 2)) = 1 from by field_simp,
+        Complex.ofReal_one, one_mul]
+  -- (a + a†)ψ(x) = √2 x ψ(x): the momentum terms cancel
+  have h_sum : annihilationOp (hermiteFunction (n + 1)) x +
+      creationOp (hermiteFunction (n + 1)) x =
+      ↑(Real.sqrt 2) * ↑x * hermiteFunction (n + 1) x := by
+    unfold annihilationOp creationOp positionOp momentumOp
+    simp only [Complex.real_smul]
+    set ψ := hermiteFunction (n + 1) x
+    set ψ' := deriv (hermiteFunction (n + 1)) x
+    have hc : (↑(1 / Real.sqrt 2) : ℂ) = (↑(Real.sqrt 2) : ℂ)⁻¹ := by
+      rw [Complex.ofReal_div, Complex.ofReal_one, one_div]
+    have hsq2_sq : (↑(Real.sqrt 2) : ℂ) * ↑(Real.sqrt 2) = 2 := by
+      rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num : (0:ℝ) ≤ 2)]; norm_cast
+    have hsq2_ne : (↑(Real.sqrt 2) : ℂ) ≠ 0 :=
+      Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr (by norm_num : (0:ℝ) < 2)).ne'
+    rw [hc]
+    have key : (↑(Real.sqrt 2) : ℂ)⁻¹ * (↑x * ψ + Complex.I * (-Complex.I * ψ')) +
+        (↑(Real.sqrt 2))⁻¹ * (↑x * ψ - Complex.I * (-Complex.I * ψ')) =
+        (↑(Real.sqrt 2))⁻¹ * 2 * (↑x * ψ) := by ring
+    rw [key, show (↑(Real.sqrt 2) : ℂ)⁻¹ * 2 = ↑(Real.sqrt 2) from by
+      rw [show (2 : ℂ) = ↑(Real.sqrt 2) * ↑(Real.sqrt 2) from hsq2_sq.symm]
+      rw [inv_mul_cancel_left₀ hsq2_ne]]
+    ring
+  rw [ha, had] at h_sum
+  linear_combination h_sum
 
 /-! ### Coherent states -/
 
