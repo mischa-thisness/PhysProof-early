@@ -104,6 +104,12 @@ TRANSITIVE_SORRY_SKIP = {
     "finiteVolumeGap",
     # HarmonicOscillator: csInnerSeries_summable is private
     "csInnerSeries_summable",
+    # SpectralMeasure: sesquilinearFormOfBounded depends on sorry'd pvmIntegralOp
+    "sesquilinearFormOfBounded",
+    # MatrixLieGroup: SU2_double_covers_SO3 depends on sorry'd adjoint sorrys
+    "SU2_double_covers_SO3",
+    # StonesTheorem: stones_theorem_forward depends on sorry'd spectral leaf sorrys
+    "stones_theorem_forward",
     # Representations: mkRotationSU is private
     "mkRotationSU",
 }

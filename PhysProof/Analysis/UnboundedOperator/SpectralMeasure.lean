@@ -638,5 +638,6 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 -- integralDomain transitively depends on sorry'd integralLinearMap
+-- sesquilinearFormOfBounded transitively depends on sorry'd pvmIntegralOp
 end PhysProof
 -- ============================================================

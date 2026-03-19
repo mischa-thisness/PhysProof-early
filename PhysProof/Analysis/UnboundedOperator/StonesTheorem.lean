@@ -77,6 +77,7 @@ the physical manifestation of massive particles.
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -1007,3 +1008,11 @@ theorem stones_theorem :
 #print axioms stones_theorem
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry StronglyContUnitaryGroup.generator
+-- stones_theorem_forward transitively depends on sorry'd spectral leaf sorrys
+end PhysProof
+-- ============================================================

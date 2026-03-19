@@ -1403,5 +1403,6 @@ assert_no_sorry SpecialUnitaryGroup.killingForm_negative_definite
 assert_no_sorry det_surjective_onto_U1
 assert_no_sorry SpecialUnitaryGroup.expMap
 assert_no_sorry SpecialUnitaryGroup.liealgebra_dim
+-- SU2_double_covers_SO3 transitively depends on sorry'd adjoint sorrys
 end PhysProof
 -- ============================================================
