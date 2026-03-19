@@ -57,8 +57,11 @@ Definitions provided:
 - `coherentState`             : series expansion over Hermite functions
 
 Remaining sorry:
-- `hermiteFunction_orthonormal`: ⟨φ_m, φ_n⟩ = δ_{mn} (needs Gaussian integral theory)
-- `coherentState_eigenstate`   : a|α⟩ = α|α⟩ (needs series exchange with operator)
+- `hermiteFunction_orthonormal`     : ⟨φ_m, φ_n⟩ = δ_{mn} (needs Gaussian integral theory)
+- `hermiteFunction_pointwise_bound` : |φ_n(x)| ≤ M for fixed x (Kramers bound)
+- `csInnerSeries_deriv_summable_bound` : uniform ‖(c_n φ_n)'‖ bound (needs ‖φ_n'‖_∞ estimate)
+Note: `csInnerSeries_summable` is proved using `hermiteFunction_pointwise_bound` +
+  `summable_rpow_div_sqrt_factorial` (ratio test for ∑ r^n/√(n!)).
 -/
 
 import Mathlib
@@ -524,6 +527,61 @@ private theorem csCoeff_hermiteFunction_differentiable (α : ℂ) (n : ℕ) :
     Differentiable ℝ (fun x => csCoeff α n * hermiteFunction n x) := by
   exact (hermiteFunction_contDiff n (k := 1)).differentiable (by decide) |>.const_mul _
 
+/-- Hermite functions are uniformly bounded at each fixed point.
+
+    For any x ∈ ℝ, the sequence n ↦ φ_n(x) is bounded. This follows from the
+    Christoffel-Darboux formula or from the L^∞ bound |φ_n(x)| ≤ π^{-1/4}
+    (Kramers 1926), but neither is formalized in Mathlib.
+
+    This is a fundamental result in Hermite function theory needed for
+    convergence of coherent state expansions. -/
+private theorem hermiteFunction_pointwise_bound (x : ℝ) :
+    ∃ M : ℝ, 0 < M ∧ ∀ n : ℕ, ‖hermiteFunction n x‖ ≤ M := by
+  sorry
+  -- SORRY STATUS: Pointwise boundedness of Hermite functions
+  -- DIFFICULTY: Hard — requires L∞ estimate on Hermite functions
+  -- STRATEGY: Prove |φ_n(x)| ≤ π^{-1/4} using the Christoffel-Darboux identity
+  --   or via the oscillator representation and Mehler kernel
+  -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1, Thm 1.5.2
+  -- DEPENDENCIES: None (self-contained harmonic analysis result)
+
+/-- The series ∑ r^n / √(n!) converges for any r ≥ 0.
+
+    The ratio of consecutive terms is r^{n+1}/√((n+1)!) ÷ (r^n/√(n!)) = r/√(n+1),
+    which is < 1 for n+1 > r². We use `summable_of_ratio_norm_eventually_le`
+    with ratio bound r/√(⌊r²⌋₊+1) < 1. -/
+private theorem summable_rpow_div_sqrt_factorial (r : ℝ) (hr : 0 ≤ r) :
+    Summable (fun n => r ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ)) := by
+  -- Follow the same strategy as Real.summable_pow_div_factorial:
+  -- for n ≥ ⌊r²⌋₊, the ratio ‖a_{n+1}‖/‖a_n‖ = r/√(n+1) ≤ r/√(⌊r²⌋₊+1) < 1
+  set N := ⌊r ^ 2⌋₊
+  have hN_bound : r / Real.sqrt (↑(N + 1) : ℝ) < 1 := by
+    rw [div_lt_one (Real.sqrt_pos.mpr (by positivity : (0 : ℝ) < ↑(N + 1)))]
+    calc r = Real.sqrt (r ^ 2) := (Real.sqrt_sq hr).symm
+      _ < Real.sqrt (↑(N + 1) : ℝ) := by
+        apply Real.sqrt_lt_sqrt (sq_nonneg r)
+        have := Nat.lt_floor_add_one (r ^ 2)
+        exact_mod_cast this
+  apply summable_of_ratio_norm_eventually_le hN_bound
+  rw [Filter.eventually_atTop]
+  refine ⟨N, fun n hn => ?_⟩
+  -- Need: ‖a_{n+1}‖ ≤ (r/√(N+1)) * ‖a_n‖
+  -- Key: a_{n+1}/a_n = r/√(n+1) ≤ r/√(N+1) since n ≥ N
+  have h_nonneg : ∀ k, 0 ≤ r ^ k / Real.sqrt (↑(Nat.factorial k) : ℝ) :=
+    fun k => div_nonneg (pow_nonneg hr _) (Real.sqrt_nonneg _)
+  rw [Real.norm_of_nonneg (h_nonneg (n + 1)), Real.norm_of_nonneg (h_nonneg n)]
+  -- Factor: r^{n+1}/√((n+1)!) = (r/√(n+1)) * (r^n/√(n!))
+  rw [pow_succ, Nat.factorial_succ, Nat.cast_mul,
+      Real.sqrt_mul (Nat.cast_nonneg' (n + 1))]
+  rw [show r ^ n * r / (Real.sqrt (↑(n + 1) : ℝ) * Real.sqrt (↑(Nat.factorial n) : ℝ)) =
+      (r / Real.sqrt (↑(n + 1) : ℝ)) *
+      (r ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ)) by ring]
+  -- Now bound r/√(n+1) ≤ r/√(N+1) since √(n+1) ≥ √(N+1)
+  apply mul_le_mul_of_nonneg_right _ (h_nonneg n)
+  apply div_le_div_of_nonneg_left hr
+    (Real.sqrt_pos.mpr (by exact_mod_cast Nat.succ_pos N))
+    (Real.sqrt_le_sqrt (Nat.cast_le.mpr (Nat.add_le_add_right hn 1)))
+
 /-- The inner series is summable at every point x.
 
     The series ∑ |α|^n / √(n!) converges (ratio test: |α|^{n+1}/√((n+1)!) / (|α|^n/√(n!))
@@ -531,15 +589,26 @@ private theorem csCoeff_hermiteFunction_differentiable (α : ℂ) (n : ℕ) :
     for all x. -/
 private theorem csInnerSeries_summable (α : ℂ) (x : ℝ) :
     Summable (fun n => csCoeff α n * hermiteFunction n x) := by
-  sorry
-  -- SORRY STATUS: Summability of coherent state series at a fixed point
-  -- DIFFICULTY: Medium — requires bounds on Hermite functions not yet in Mathlib
-  -- STRATEGY: Two ingredients:
-  --   (a) ∑ |α|^n/√(n!) converges: ratio test gives ratio |α|/√(n+1) → 0
-  --   (b) |φ_n(x)| grows at most polynomially in n (for fixed x)
-  --   Combined: |c_n * φ_n(x)| ≤ C * |α|^n * n^k / √(n!) which is summable
-  -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1
-  -- DEPENDENCIES: Needs pointwise bounds on Hermite functions (not in Mathlib)
+  -- Get the pointwise bound on Hermite functions
+  obtain ⟨M, hM_pos, hM_bound⟩ := hermiteFunction_pointwise_bound x
+  -- Bound the norm of each term
+  apply Summable.of_norm_bounded
+    (g := fun n => M * (‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ)))
+  · -- The bounding series is summable
+    exact (summable_rpow_div_sqrt_factorial ‖α‖ (norm_nonneg α)).mul_left M
+  · -- Each term is bounded
+    intro n
+    rw [norm_mul]
+    -- ‖csCoeff α n‖ = ‖α‖^n / √(n!)
+    have h_coeff : ‖csCoeff α n‖ = ‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ) := by
+      unfold csCoeff
+      rw [norm_div, norm_pow, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _)]
+    rw [h_coeff]
+    -- ‖φ_n(x)‖ ≤ M
+    calc ‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ) * ‖hermiteFunction n x‖
+        ≤ ‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ) * M := by
+          apply mul_le_mul_of_nonneg_left (hM_bound n) (by positivity)
+      _ = M * (‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ)) := by ring
 
 /-- The derivative series ∑ c_n(α) * φ_n'(x) has a summable uniform bound.
 
@@ -552,8 +621,12 @@ private theorem csInnerSeries_deriv_summable_bound (α : ℂ) :
   -- SORRY STATUS: Uniform summability bound for derivative series
   -- DIFFICULTY: Hard — needs ‖φ_n'‖_∞ ≤ C√n bound on Hermite function derivatives
   -- STRATEGY: Use the recurrence φ_{n+1} = (1/√(n+1))(x·φ_n - φ_n') to bound φ_n'
-  --   in terms of φ_n and φ_{n+1}, then use the known L∞ bounds on Hermite functions
+  --   in terms of φ_n and φ_{n+1}, then use the known L∞ bounds on Hermite functions.
+  --   Specifically: φ_n'(x) = √(n/2)·φ_{n-1}(x) - √((n+1)/2)·φ_{n+1}(x), so
+  --   ‖φ_n'‖_∞ ≤ (√(n/2) + √((n+1)/2)) · π^{-1/4} ≤ C√(n+1).
+  --   Then u(n) = C · ‖α‖^n · √(n+1) / √(n!) is summable by the ratio test.
   -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1
+  -- DEPENDENCIES: Uniform L∞ bound on Hermite functions (Kramers bound)
 
 /-- The derivative of the inner series can be computed term-by-term:
     (∑' n, c_n * φ_n)' = ∑' n, c_n * φ_n'. -/
