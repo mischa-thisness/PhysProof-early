@@ -136,34 +136,68 @@ noncomputable def maxwellAction (A : ElectromagneticPotential) : ℝ :=
       electromagneticTensor A x α β * electromagneticTensor A x μ ν
 
 /-- The Maxwell action equals the U(1) Yang-Mills action with coupling g = 1
-    and the standard U(1) Killing form κ(a, b) = a * b.
+    and the U(1) Killing form κ(a, b) = (1/2) a * b.
 
     Since the U(1) Lie algebra is ℝ with trivial bracket [a, b] = 0,
     the Yang-Mills field strength reduces to the electromagnetic tensor
     F = dA, and the Yang-Mills action S_YM[A] = -(1/2g²) ∫ κ(F, F)
     reduces to the Maxwell action S[A] = -(1/4) ∫ F_μν F^μν when
-    g = 1 and κ(a, b) = (1/2) a * b (or equivalently g² = 1, κ(a,b) = a*b
-    with the standard normalization). -/
+    g = 1 and κ(a, b) = (1/2) a * b. The factor 1/2 in the Killing form
+    corresponds to the standard normalization Tr(TᵃTᵇ) = (1/2)δᵃᵇ for
+    the single U(1) generator.
+
+    Reference: Bleecker, Gauge Theory and Variational Principles, Ch. 2;
+    Peskin & Schroeder, QFT, Eq. (15.81). -/
 theorem maxwellAction_eq_yangMills (A : ElectromagneticPotential) :
     -- The Maxwell action for A equals the Yang-Mills action with:
     -- - Lie algebra = ℝ (= u1LieAlgebra)
     -- - bracket = 0 (abelian)
-    -- - Killing form κ(a, b) = a * b
+    -- - Killing form κ(a, b) = (1/2) * a * b
     -- - coupling g = 1
     let u1Killing : u1LieAlgebra →ₗ[ℝ] u1LieAlgebra →ₗ[ℝ] ℝ :=
-      LinearMap.lsmul ℝ ℝ
+      (1 / 2 : ℝ) • LinearMap.lsmul ℝ ℝ
     maxwellAction A =
       yangMillsAction u1Bracket u1Killing 1 one_pos A := by
-  sorry
-  -- SORRY STATUS: Maxwell action = U(1) Yang-Mills action
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Unfold both definitions. The key steps are:
-  --   1. u1Bracket vanishes, so fieldStrength = electromagneticTensor
-  --      (already proved in electromagneticTensor_eq_fieldStrength)
-  --   2. The Killing form κ(a,b) = a*b on ℝ simplifies the trace
-  --   3. The coupling constant normalization: -(1/(2·1²)) vs -(1/4) differs
-  --      by a factor of 2 that comes from the symmetry F_αβ F_μν under (α,β)↔(μ,ν)
-  -- REFERENCE: Bleecker, Gauge Theory and Variational Principles, Ch. 2
+  intro u1Killing
+  -- Key rewriting lemmas
+  -- 1. The U(1) field strength equals the electromagnetic tensor
+  have hFS : ∀ x μ ν, fieldStrength u1Bracket A x μ ν =
+      electromagneticTensor A x μ ν :=
+    fun x μ ν => by rw [← electromagneticTensor_eq_fieldStrength]
+  -- 2. The Killing form κ(a,b) = (1/2) * (a * b)
+  have hkill : ∀ (a b : ℝ), u1Killing a b = 1 / 2 * (a * b) := by
+    intro a b
+    change ((1 / 2 : ℝ) • LinearMap.lsmul ℝ ℝ) a b = _
+    simp [LinearMap.smul_apply, LinearMap.lsmul_apply, smul_eq_mul]
+  -- Unfold both action definitions
+  unfold maxwellAction yangMillsAction
+  -- Rewrite field strengths and killing form in the integrand
+  simp_rw [hFS, hkill]
+  -- Both sides are now: c * ∫ x, f(x), where the integrand f has a (1/2)
+  -- factor on the RHS. We show the products are equal by converting both
+  -- to c * ∫ f form using integral_const_mul and ring.
+  -- Step: pull the constant (1/2) out of each summand and through the integral
+  -- Show pointwise: the sum with (1/2) inside = (1/2) * the sum without
+  conv_rhs =>
+    arg 2; arg 2; ext x
+    rw [show (∑ μ : Fin 4, ∑ ν : Fin 4, ∑ α : Fin 4, ∑ β : Fin 4,
+          minkowskiMetric μ α * minkowskiMetric ν β *
+            (1 / 2 * (electromagneticTensor A x α β *
+              electromagneticTensor A x μ ν))) =
+        1 / 2 * (∑ μ : Fin 4, ∑ ν : Fin 4, ∑ α : Fin 4, ∑ β : Fin 4,
+          minkowskiMetric μ α * minkowskiMetric ν β *
+            (electromagneticTensor A x α β *
+              electromagneticTensor A x μ ν)) from by
+      rw [Finset.mul_sum]; congr 1; ext μ
+      rw [Finset.mul_sum]; congr 1; ext ν
+      rw [Finset.mul_sum]; congr 1; ext α
+      rw [Finset.mul_sum]; congr 1; ext β
+      ring]
+  -- Now pull (1/2) through the Bochner integral
+  rw [MeasureTheory.integral_const_mul]
+  -- Both sides: LHS = -(1/4) * ∫ f, RHS = -(1/(2*1^2)) * ((1/2) * ∫ f)
+  -- Use ring_nf to normalize, then linarith
+  ring_nf
 
 /-! ### Maxwell's equations -/
 
@@ -412,6 +446,7 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry maxwellAction
+assert_no_sorry maxwellAction_eq_yangMills
 assert_no_sorry maxwellBianchi
 assert_no_sorry maxwell_3plus1
 assert_no_sorry maxwell_gauge_invariance
