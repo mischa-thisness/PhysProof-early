@@ -13,7 +13,7 @@
 #   make sorry-ready   List ready-to-attempt sorry's
 #   make latex         Generate publishable LaTeX blueprints
 
-.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint guard-check guard-generate clean docs-fetch docs-push
+.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready build-dashboard deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint guard-check guard-generate clean docs-fetch docs-push
 
 help:
 	@echo "PhysProof Commands"
@@ -102,6 +102,9 @@ emit:
 monitor:
 	@echo "Starting system metrics monitor (Ctrl+C to stop)..."
 	@python3 scripts/emit-sysmetrics.py --interval 5
+
+build-dashboard:
+	@cd dashboard && npm run build
 
 deploy:
 	@bash scripts/deploy-dashboard.sh
