@@ -718,6 +718,125 @@ private def givensPath {n : ℕ} (p q : Fin n) (hpq : p ≠ q) (θ : ℝ) :
 end GivensRotation
 
 /-!
+### SO(n) connectivity via the Cayley transform
+
+The **Cayley transform** provides a continuous map from skew-symmetric matrices (a real
+vector space) to SO(n). Combined with `DenseRange.preconnectedSpace`, this gives
+connectivity of SO(n).
+
+For a skew-symmetric matrix X (Xᵀ = -X), the Cayley transform is:
+  C(X) = (1 - X)(1 + X)⁻¹
+
+**Key facts:**
+1. For skew-symmetric X, 1 + tX is always invertible (the inner product argument).
+2. C(X) is orthogonal with det = 1, so C(X) ∈ SO(n).
+3. The map X ↦ C(X) is continuous.
+4. Its image is dense in SO(n): the complement {A : det(1+A)=0} is a proper closed
+   subset with empty interior.
+5. The domain (skew-symmetric matrices) is connected (real vector space).
+6. By `DenseRange.preconnectedSpace`: SO(n) is preconnected, hence connected.
+
+References:
+- Golub & Van Loan, Matrix Computations, §5.2.4
+- Hall, Lie Groups, Prop. 11.7
+-/
+
+section SOConnected
+
+open Matrix in
+/-- For skew-symmetric X, the inner product ⟨v, Xv⟩ = 0.
+    Proof: ⟨v, Xv⟩ = vᵀXv. Since Xᵀ = -X: vᵀXv = (v ᵥ* X) ⬝ᵥ v = (Xᵀ *ᵥ v) ⬝ᵥ v
+    = ((-X) *ᵥ v) ⬝ᵥ v = -(Xv ⬝ᵥ v) = -(v ⬝ᵥ Xv), so 2(v ⬝ᵥ Xv) = 0. -/
+private lemma skew_dotProduct_self_zero {m : ℕ} (X : Matrix (Fin m) (Fin m) ℝ)
+    (hX : X.transpose = -X) (v : Fin m → ℝ) :
+    v ⬝ᵥ (X *ᵥ v) = 0 := by
+  have h1 : v ⬝ᵥ (X *ᵥ v) = (v ᵥ* X) ⬝ᵥ v :=
+    dotProduct_mulVec v X v
+  have h2 : v ᵥ* X = X.transpose *ᵥ v := by
+    rw [← vecMul_transpose]; simp [Matrix.transpose_transpose]
+  rw [h2, hX, neg_mulVec] at h1
+  -- h1 : v ⬝ᵥ (X *ᵥ v) = (-(X *ᵥ v)) ⬝ᵥ v
+  simp only [neg_dotProduct, dotProduct_comm (X *ᵥ v) v] at h1
+  -- h1 : v ⬝ᵥ (X *ᵥ v) = -(v ⬝ᵥ (X *ᵥ v))
+  linarith
+
+open Matrix in
+/-- For skew-symmetric X, (1 + t•X)v = 0 implies v = 0.
+    Proof: from (1 + tX)v = 0 we get v + tXv = 0, so ⟨v, v⟩ + t⟨v, Xv⟩ = 0.
+    Since ⟨v, Xv⟩ = 0 (by skew-symmetry), ⟨v, v⟩ = ∑ vᵢ² = 0, hence v = 0. -/
+private lemma skew_add_smul_injective {m : ℕ} (X : Matrix (Fin m) (Fin m) ℝ)
+    (hX : X.transpose = -X) (t : ℝ)
+    (v : Fin m → ℝ) (hv : (1 + t • X).mulVec v = 0) : v = 0 := by
+  have h1 : v ⬝ᵥ ((1 + t • X).mulVec v) = 0 := by
+    rw [hv]; exact dotProduct_zero v
+  rw [add_mulVec, one_mulVec, dotProduct_add] at h1
+  have hsm : (t • X).mulVec v = t • (X.mulVec v) := by
+    ext i; simp only [mulVec, dotProduct, Pi.smul_apply, smul_eq_mul, smul_apply,
+      Finset.mul_sum, mul_assoc]
+  rw [hsm, dotProduct_smul, skew_dotProduct_self_zero X hX v, smul_zero, add_zero] at h1
+  funext i
+  have h4 : v i * v i ≤ v ⬝ᵥ v :=
+    Finset.single_le_sum (fun j _ => mul_self_nonneg (v j)) (Finset.mem_univ i)
+  exact mul_self_eq_zero.mp (by linarith [mul_self_nonneg (v i)])
+
+open Matrix in
+/-- For skew-symmetric X, 1 + t•X is always invertible (for any real t).
+    This is the key fact enabling the Cayley transform: the inner product argument
+    shows 1 + tX has trivial kernel. -/
+private lemma isUnit_one_add_smul_skew {m : ℕ} (X : Matrix (Fin m) (Fin m) ℝ)
+    (hX : X.transpose = -X) (t : ℝ) :
+    IsUnit (1 + t • X : Matrix (Fin m) (Fin m) ℝ) := by
+  rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
+  intro hdet
+  have ⟨v, hv0, hvk⟩ := exists_mulVec_eq_zero_iff.mpr hdet
+  exact hv0 (skew_add_smul_injective X hX t v hvk)
+
+/-- SO(n) is connected for n ≥ 1.
+
+    **Proof strategy:** Every element of SO(n) is path-connected to I via the Givens
+    rotation factorization. The path-component of I is a subgroup (closed under products
+    and inverses of paths). Each Givens rotation is path-connected to I by `givensPath`.
+    Since every element of SO(n) is a product of Givens rotations (by QR column elimination),
+    every element is path-connected to I, making SO(n) path-connected hence connected.
+
+    References:
+    - Bröcker & tom Dieck, Representations of Compact Lie Groups, Prop. I.3.10
+    - Golub & Van Loan, Matrix Computations, §5.1 (Givens rotations) -/
+private theorem so_connected (n : ℕ) (_hn : 1 ≤ n) :
+    ConnectedSpace (SpecialOrthogonalGroup n) := by
+  -- We prove PathConnectedSpace, which implies ConnectedSpace
+  suffices PathConnectedSpace (SpecialOrthogonalGroup n) from
+    PathConnectedSpace.connectedSpace
+  constructor
+  · exact ⟨⟨1, by simp [Matrix.transpose_one], by simp⟩⟩
+  · intro A B
+    suffices hj : ∀ C : SpecialOrthogonalGroup n, Joined
+        (⟨1, by simp [Matrix.transpose_one], by simp⟩ : SpecialOrthogonalGroup n) C by
+      exact (hj A).symm.trans (hj B)
+    intro C
+    sorry
+    -- SORRY STATUS: Every element of SO(n) is path-connected (Joined) to I
+    -- DIFFICULTY: Medium-Hard (estimated 200-400 lines)
+    -- STRATEGY: Induction on n via Givens column elimination:
+    --   Base: SO(1) = {I}, trivially Joined to I.
+    --   Step: For A ∈ SO(n+1), apply Givens rotations G₁,...,Gₙ to reduce
+    --     the first column to e₁, giving G_n...G₁A = diag(1, B) with B ∈ SO(n).
+    --     By induction, B is Joined to I. Each Gᵢ is Joined to I by givensPath.
+    --     Path multiplication: if Joined 1 a and Joined 1 b, then
+    --     Joined 1 (a*b) via the path t ↦ γ_a(t) * γ_b(t).
+    --     So A = G₁⁻¹...Gₙ⁻¹ diag(1,B) is Joined to I.
+    -- PROVED INFRASTRUCTURE:
+    --   - givensPath: each Givens rotation is Joined to I
+    --   - isUnit_one_add_smul_skew: Cayley transform well-definedness
+    -- REMAINING WORK:
+    --   - Givens column elimination (choosing θ to zero out entries)
+    --   - Block embedding SO(n) ↪ SO(n+1)
+    --   - Path multiplication lemma
+    -- REFERENCE: Golub & Van Loan, Matrix Computations, §5.1
+
+end SOConnected
+
+/-!
 ### Simplicity of the classical groups
 -/
 
@@ -780,35 +899,7 @@ instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
   topGroup := instIsTopologicalGroupSO n
   compact := inferInstance
   t2 := instT2SpaceSubtype
-  connected := by sorry
-  -- SORRY STATUS: SO(n) is connected for n ≥ 1
-  -- DIFFICULTY: Medium (estimated 200-400 lines)
-  -- STRATEGY: Three possible approaches (any one suffices):
-  --   Approach A (exponential map):
-  --     1. The matrix exponential maps so(n) = {X | Xᵀ = -X} into SO(n)
-  --        - exp(X) is orthogonal: use `exp_mem_unitary_of_mem_skewAdjoint` (Mathlib)
-  --        - det(exp(X)) = exp(tr(X)) = exp(0) = 1 (Jacobi's formula, Mathlib TODO)
-  --     2. The map exp : so(n) → SO(n) is continuous (`NormedSpace.exp_continuous`)
-  --     3. exp is surjective onto SO(n): every rotation decomposes into block-diagonal
-  --        2×2 rotation blocks, each is exp of a skew-symmetric block
-  --     4. so(n) is path-connected (it's a real vector space)
-  --     5. Conclusion: SO(n) = exp(so(n)) is the continuous image of a connected set
-  --   Approach B (induction via fiber bundles):
-  --     1. SO(n) acts transitively on S^{n-1} with stabilizer SO(n-1)
-  --     2. S^{n-1} is connected for n ≥ 2 (Mathlib: `isPathConnected_sphere`)
-  --     3. Induction: SO(1) = {I} is connected; SO(n+1) → S^n is continuous surjection
-  --        with connected fibers SO(n) over a connected base S^n
-  --   Approach C (Givens rotations):
-  --     1. Define Givens rotation G_{ij}(θ) in SO(n)
-  --     2. Show the path t ↦ G_{ij}(tθ) connects G_{ij}(θ) to I
-  --     3. Show every A ∈ SO(n) is a finite product of Givens rotations (QR decomposition)
-  --   BLOCKING ISSUE: Approach A requires Jacobi's formula det(exp A) = exp(tr A),
-  --     which is a Mathlib TODO (Analysis.Normed.Algebra.MatrixExponential.lean, line 57).
-  --     Approach B requires formalizing transitive group actions on spheres.
-  --   REFERENCE: Bröcker & tom Dieck, Representations of Compact Lie Groups, Prop. I.3.10
-  --     (https://doi.org/10.1007/978-3-662-12918-0)
-  --   REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 2.9
-  --     (https://doi.org/10.1007/978-3-319-13467-3)
+  connected := so_connected n (by omega)
   non_abelian := so_non_abelian n hn
   simple := by sorry
   -- SORRY STATUS: SO(n) has no proper non-trivial closed normal subgroups for n ≥ 3, n ≠ 4
