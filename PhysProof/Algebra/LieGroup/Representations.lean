@@ -610,6 +610,18 @@ private theorem fundamentalRepSU_diag_apply {n : ℕ}
   · intro b _ hbi; simp [Ne.symm hbi]
   · intro hi; exact absurd (Finset.mem_univ i) hi
 
+/-! #### Helpers for the rotation matrix proof -/
+
+/-- The unique nonzero column for row `r` in the rotation matrix:
+    row j maps to column k, row k maps to column j, other rows map to themselves. -/
+private noncomputable def rotCol {n : ℕ} (j k : Fin n) (r : Fin n) : Fin n :=
+  if r = j then k else if r = k then j else r
+
+/-- The sign of the nonzero entry for row `r` in the rotation matrix:
+    +1 for row j and all other rows, -1 for row k. -/
+private noncomputable def rotSgn {n : ℕ} (j k : Fin n) (r : Fin n) : ℂ :=
+  if r = j then 1 else if r = k then -1 else 1
+
 /-! #### Helper: rotation matrix in the (j, k) plane is in SU(n) -/
 
 /-- Construct a 90-degree rotation in the (j, k) plane as an SU(n) element.
@@ -622,18 +634,89 @@ private noncomputable def mkRotationSU {n : ℕ} (j k : Fin n) (hjk : j ≠ k) :
     else if r = c ∧ r ≠ j ∧ r ≠ k then (1 : ℂ)
     else (0 : ℂ)
   ⟨M, by
+    -- Key fact: M(r,c) = rotSgn(r) if c = rotCol(r), else 0.
+    -- This characterizes M as a signed permutation matrix.
+    have hM_form : ∀ r c : Fin n, M r c =
+        if c = rotCol j k r then rotSgn j k r else 0 := by
+      intro r c; simp only [M, Matrix.of_apply, rotCol, rotSgn]
+      by_cases hrj : r = j
+      · simp only [hrj, true_and, ↓reduceIte]
+        by_cases hck : c = k <;> simp [hck, hjk]
+      · by_cases hrk : r = k
+        · simp only [hrj, hrk, false_and, ↓reduceIte, true_and]
+          by_cases hcj : c = j <;> simp [hcj, hjk, hjk.symm, hrj]
+        · simp only [hrj, hrk, false_and, ↓reduceIte]
+          by_cases hcr : c = r
+          · simp [hcr, hrj, hrk]
+          · simp [hcr, hrj, hrk, Ne.symm hcr]
+    -- rotCol is injective (it's the swap j k permutation)
+    have hrotCol_inj : Function.Injective (rotCol j k) := by
+      intro a b hab
+      have ha : Equiv.swap j k a = rotCol j k a := by simp [rotCol, Equiv.swap_apply_def]
+      have hb : Equiv.swap j k b = rotCol j k b := by simp [rotCol, Equiv.swap_apply_def]
+      exact (Equiv.swap j k).injective (by rw [ha, hb]; exact hab)
+    -- rotSgn squared is always 1
+    have hrotSgn_sq : ∀ r, rotSgn j k r * rotSgn j k r = 1 := by
+      intro r; simp only [rotSgn]; split_ifs <;> ring
+    -- Star fixes all entries (they're real: 0, 1, -1)
+    have hstar : ∀ p q : Fin n, star (M p q) = M p q := by
+      intro p q; simp only [M, Matrix.of_apply]; split_ifs <;> simp
+    -- rotCol equals Equiv.swap
+    have hrotCol_eq_swap : ∀ r, rotCol j k r = Equiv.swap j k r := by
+      intro r; simp [rotCol, Equiv.swap_apply_def]
     refine ⟨?_, ?_⟩
-    · -- M * Mᴴ = 1: M is a signed permutation matrix (orthogonal with real entries)
-      -- Each row has exactly one nonzero entry (±1), and different rows have entries in different columns.
-      sorry
-      -- SORRY STATUS: Unitarity of the embedded 2D rotation matrix
-      -- DIFFICULTY: Easy (tedious case analysis on which row/column)
-      -- STRATEGY: For each (r,c), compute ∑_x M(r,x)*conj(M(c,x)) by extracting the unique nonzero term
-    · -- det = 1: the matrix is a transposition composed with a sign flip
-      sorry
-      -- SORRY STATUS: Determinant of embedded 2D rotation = 1
-      -- DIFFICULTY: Easy (express as product of transposition perm and diagonal sign)
-      -- STRATEGY: det = sgn(j↔k) * (-1) = (-1)*(-1) = 1
+    · -- UNITARITY: M * Mᴴ = 1
+      -- Each row r has a unique nonzero entry rotSgn(r) at column rotCol(r).
+      -- The dot product of rows r and c is rotSgn(r)*rotSgn(c) if rotCol(r)=rotCol(c), else 0.
+      -- Since rotCol is injective, rotCol(r)=rotCol(c) iff r=c, and rotSgn(r)²=1.
+      ext r c
+      simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.one_apply]
+      simp_rw [hstar c, hM_form r, hM_form c]
+      rw [Finset.sum_eq_single (rotCol j k r)]
+      · simp only [if_pos rfl]
+        by_cases hrc : r = c
+        · simp [hrc, hrotSgn_sq]
+        · have hne : rotCol j k r ≠ rotCol j k c := fun h => hrc (hrotCol_inj h)
+          simp [hne, hrc]
+      · intro b _ hb; simp [hb]
+      · intro h; exact absurd (Finset.mem_univ _) h
+    · -- DETERMINANT: det M = 1
+      -- det = ∑_σ ε(σ) ∏_i M(σ i, i). Only σ = swap j k gives nonzero product.
+      -- ε(swap j k) = -1, and ∏_i M(swap j k i, i) = ∏_i rotSgn(swap j k i) = ∏_i rotSgn(i) = -1.
+      -- So det = (-1)(-1) = 1.
+      rw [Matrix.det_apply']
+      rw [Finset.sum_eq_single (Equiv.swap j k)]
+      · rw [Equiv.Perm.sign_swap hjk]
+        simp only [Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one]
+        suffices hprod : ∏ i : Fin n, M (Equiv.swap j k i) i = -1 by rw [hprod]; ring
+        -- M(swap j k i, i) = rotSgn(swap j k i) since rotCol(swap j k i) = swap(swap i) = i
+        have hdiag : ∀ i : Fin n, M (Equiv.swap j k i) i = rotSgn j k (Equiv.swap j k i) := by
+          intro i; rw [hM_form, if_pos]
+          rw [hrotCol_eq_swap]; exact (Equiv.swap_apply_self j k i).symm
+        simp_rw [hdiag, Equiv.prod_comp]
+        -- rotSgn j k i = if i = k then -1 else 1, so ∏ = -1 by Finset.prod_ite_eq'
+        have hsimpl : ∀ i : Fin n, rotSgn j k i = if i = k then (-1 : ℂ) else 1 := by
+          intro i; simp only [rotSgn]
+          by_cases hij : i = j
+          · subst hij; simp [hjk]
+          · simp only [hij, ↓reduceIte]
+        simp_rw [hsimpl]; simp [Finset.prod_ite_eq']
+      · -- Other permutations contribute 0 (some M(σ i, i) = 0)
+        intro σ _ hσ
+        suffices h : ∃ i, M (σ i) i = 0 by
+          obtain ⟨i, hi⟩ := h
+          exact mul_eq_zero_of_right _ (Finset.prod_eq_zero (Finset.mem_univ i) hi)
+        by_contra hall; push_neg at hall
+        apply hσ
+        apply Equiv.ext; intro r
+        have hr := hall r; rw [hM_form] at hr
+        -- M(σ r, r) ≠ 0 means r = rotCol(σ r) = swap(σ r), so swap(r) = σ r.
+        have hrc : r = rotCol j k (σ r) := by
+          by_contra hne; exact hr (if_neg hne)
+        rw [hrotCol_eq_swap] at hrc
+        calc σ r = Equiv.swap j k (Equiv.swap j k (σ r)) := (Equiv.swap_apply_self j k (σ r)).symm
+          _ = Equiv.swap j k r := by rw [← hrc]
+      · intro h; exact absurd (Finset.mem_univ _) h
     ⟩
 
 /-- The rotation sends e_j to -e_k. -/
@@ -1053,6 +1136,7 @@ assert_no_sorry LieGroupRep.schurs_lemma_endo
 assert_no_sorry adjointRep
 assert_no_sorry antiFundamentalRepSU
 assert_no_sorry fundamentalRepSU
+assert_no_sorry fundamentalRepSU_irreducible
 assert_no_sorry gluonRep_dim
 assert_no_sorry lieAlgebraOfAddCommGroup
 assert_no_sorry lieAlgebraOfModuleC
