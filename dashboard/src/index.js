@@ -696,9 +696,8 @@ html { height: 100%; overflow: hidden; }
 body {
   background: var(--bg); color: var(--text);
   font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-  height: 100vh !important; width: 100vw !important; overflow: hidden;
+  height: 100vh; overflow: hidden;
   display: flex; flex-direction: column;
-  margin: 0 !important;
 }
 #app-shell { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 #header { flex-shrink: 0; padding: 12px 20px 8px; }
@@ -4438,14 +4437,14 @@ function renderMarkdownToHtml(md) {
 
 function inlineMarkdown(text) {
   // Bold
-  text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  text = text.replace(/[*][*]([^*]+)[*][*]/g, '<strong>$1</strong>');
   // Italic
-  text = text.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  text = text.replace(/[*]([^*]+)[*]/g, '<em>$1</em>');
   // Code (use RegExp constructor to avoid backtick in template literal)
   var bt = String.fromCharCode(96);
   text = text.replace(new RegExp(bt + '([^' + bt + ']+)' + bt, 'g'), '<code style="background:var(--bg);padding:1px 5px;border-radius:3px;font-size:12px">$1</code>');
-  // Links
-  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">$1</a>');
+  // Links (use RegExp constructor to avoid backslash-escaping issues in template literal)
+  text = text.replace(new RegExp('\\\\[([^\\\\]]+)\\\\]\\\\(([^)]+)\\\\)', 'g'), '<a href="$2" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">$1</a>');
   return text;
 }
 
@@ -4538,6 +4537,7 @@ async function fetchData(retries) {
       updateGaugeAgeLabels();
       return;
     }
+    var isFirstLoad = !appData;
     appData = newData;
     syncAPP();
 
@@ -4585,12 +4585,9 @@ async function fetchData(retries) {
       await new Promise(function(r) { setTimeout(r, 1000); });
       return fetchData(retries - 1);
     }
-    // Only show error if we have no data at all (first load failure)
-    if (!appData) {
-      document.getElementById('content').innerHTML =
-        '<div class="error">Failed to load: ' + esc(err.message) + '</div>';
-    }
-    // If we already have data, silently keep showing it — next poll will retry
+    console.error('fetchData error:', err);
+    document.getElementById('content').innerHTML =
+      '<div class="error">Failed to load: ' + esc(err.message) + '<br><pre style="text-align:left;font-size:10px;margin-top:8px;color:#888">' + esc(err.stack || '') + '</pre></div>';
   }
 }
 

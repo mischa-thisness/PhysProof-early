@@ -546,22 +546,22 @@ Always keep in mind: **physical realism vs mathematical abstraction**. A definit
 The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** — each session should build on prior sessions, avoid repeating mistakes, and expand the frontier of what's been formally verified. The session journal, sorry-db, and this audit protocol are the institutional memory.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-18T16:47:58-06:00 -->
+<!-- Last updated: 2026-03-18T19:00:17-06:00 -->
 
 ## Current Project State
 
 ### Build
-info: PhysProof.lean:99:0: -- Found 0 errors in 1217 declarations (plus 1981 automatically generated ones) in PhysProof with 1 linters
+info: PhysProof.lean:99:0: -- Found 0 errors in 1219 declarations (plus 2012 automatically generated ones) in PhysProof with 1 linters
 
 
 -- All linting checks passed!
 Build completed successfully (8194 jobs).
 
 ### Sorry Stats
-- Open: 142
-- Done: 171 (genuine proofs)
+- Open: 131
+- Done: 183 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 142
+- Ready: 131
 - Blocked: 0
 - Stuck: 0
 
