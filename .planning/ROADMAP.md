@@ -32,7 +32,11 @@ Phases 01-04 completed. 4 phases, 11 plans.
   2. Running `make deploy` produces a working production dashboard from the new file structure with zero behavior change
   3. All hardcoded hex color values in JS-generated HTML/SVG are replaced with CSS custom properties (grep for inline hex returns fewer than 10 matches)
   4. Users with `prefers-reduced-motion: reduce` see a static dashboard with no continuous animations
-**Plans**: TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 05-01-PLAN.md -- Split monolith into ES modules, set up esbuild pipeline, update deploy
+- [ ] 05-02-PLAN.md -- Extract hex colors to CSS custom properties, add reduced-motion kill switch
 
 ### Phase 06: Theming + Animation Performance
 **Goal**: Users can view the dashboard in dark or light mode, and animations run efficiently on all devices
@@ -75,7 +79,7 @@ Phases 01-04 completed. 4 phases, 11 plans.
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 05. Architecture + Performance Foundation | v2.0 | 0/TBD | Not started | - |
+| 05. Architecture + Performance Foundation | v2.0 | 0/2 | Planning complete | - |
 | 06. Theming + Animation Performance | v2.0 | 0/TBD | Not started | - |
 | 07. Mobile Responsiveness | v2.0 | 0/TBD | Not started | - |
 | 08. Accessibility + SEO | v2.0 | 0/TBD | Not started | - |
