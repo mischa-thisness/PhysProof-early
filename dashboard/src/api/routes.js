@@ -1,0 +1,431 @@
+// All API route handlers
+import { corsHeaders, checkAuth } from './cors.js';
+import { defaultState } from '../lib/constants.js';
+
+export async function handleApiRequest(request, env, path, url) {
+      if (path === "/api/state") {
+        const include = url.searchParams.get("include") || "";
+        const wantSessions = include.includes("sessions");
+        const wantEvents = include.includes("events");
+        const wantSysmetrics = include.includes("sysmetrics");
+        const fetches = [
+          env.PHYSPROOF.get("current-state", "json"),
+          wantSessions ? env.PHYSPROOF.get("sessions", "json") : Promise.resolve(null),
+          env.PHYSPROOF.get("history", "json"),
+          wantEvents ? env.PHYSPROOF.get("events", "json") : Promise.resolve(null),
+          env.PHYSPROOF.get("last-sync"),
+          env.PHYSPROOF.get("last-activity"),
+          env.PHYSPROOF.get("context-usage", "json"),
+          env.PHYSPROOF.get("usage-limits", "json"),
+          wantSysmetrics ? env.PHYSPROOF.get("sysmetrics", "json") : Promise.resolve(null),
+        ];
+        const [state, sessions, history, events, lastSync, lastActivity, contextUsage, usageLimits, sysmetrics] = await Promise.all(fetches);
+        const safeSessions = sessions || [];
+        const safeHistory = history || [];
+        const safeEvents = events || [];
+        return Response.json({
+          state: state || defaultState(),
+          sessions: safeSessions.slice(-30),
+          sessionCount: safeSessions.length,
+          totalSessionProven: 0,
+          history: safeHistory.slice(-100),
+          events: safeEvents.slice(-200),
+          lastSync,
+          lastActivity,
+          contextUsage: contextUsage || null,
+          usageLimits: usageLimits || null,
+          sysmetrics: sysmetrics || null,
+        }, { headers: corsHeaders });
+      }
+
+      if (path === "/api/sysmetrics") {
+        const data = await env.PHYSPROOF.get("sysmetrics", "json") || [];
+        return Response.json(data, { headers: corsHeaders });
+      }
+
+      if (path === "/api/event" && request.method === "POST") {
+        const authErr = checkAuth(request, env);
+        if (authErr) return authErr;
+        const eventBody = await request.text();
+        if (eventBody.length > 100 * 1024) {
+          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: corsHeaders });
+        }
+        const event = JSON.parse(eventBody);
+        event.received_at = new Date().toISOString();
+        // Promote [hypothesis]-prefixed insights to their own type
+        if (event.type === 'insight' && event.message && event.message.startsWith('[hypothesis]')) {
+          event.type = 'hypothesis';
+          event.message = event.message.slice(13).trimStart();
+        }
+        // Truncate fields to prevent oversized events
+        if (event.message && event.message.length > 500) event.message = event.message.slice(0, 500) + "...";
+        if (event.target && event.target.length > 120) event.target = event.target.slice(0, 120) + "...";
+        // Gauge events: update KV directly, skip event list (shown as widgets instead)
+        if (event.type === "context" && event.message) {
+          await env.PHYSPROOF.put("last-activity", event.received_at);
+          const parts = event.message.split("/");
+          if (parts.length === 2) {
+            const used = parseInt(parts[0], 10);
+            const total = parseInt(parts[1], 10);
+            if (!isNaN(used) && !isNaN(total) && total > 0) {
+              await env.PHYSPROOF.put("context-usage", JSON.stringify({
+                used, total, pct: Math.round(used / total * 100),
+                updated_at: event.received_at,
+              }));
+            }
+          }
+          return Response.json({ ok: true }, { headers: corsHeaders });
+        }
+        if (event.type === "limits" && event.message) {
+          await env.PHYSPROOF.put("last-activity", event.received_at);
+          // Format: "5h:used/total/reset_secs,7d:used/total/reset_secs"
+          // e.g. "5h:62000/100000/7200,7d:350000/1000000/432000"
+          const limitsData = { updated_at: event.received_at };
+          const receivedMs = new Date(event.received_at).getTime();
+          event.message.split(",").forEach(part => {
+            const [label, vals] = part.split(":");
+            if (!vals) return;
+            const nums = vals.split("/").map(Number);
+            const [u, t] = nums;
+            if (!isNaN(u) && !isNaN(t) && t > 0) {
+              const key = label.trim() === "7d" ? "d7" : "h5";
+              const entry = { used: u, total: t, pct: Math.round(u / t * 100) };
+              if (nums[2] && !isNaN(nums[2]) && nums[2] > 0) {
+                entry.resets_at = new Date(receivedMs + nums[2] * 1000).toISOString();
+              }
+              limitsData[key] = entry;
+            }
+          });
+          await env.PHYSPROOF.put("usage-limits", JSON.stringify(limitsData));
+          return Response.json({ ok: true }, { headers: corsHeaders });
+        }
+        // System metrics: store as ring buffer (last 60 samples ≈ 5 min at 5s intervals)
+        if (event.type === "sysmetrics" && event.message) {
+          await env.PHYSPROOF.put("last-activity", event.received_at);
+          try {
+            const sample = JSON.parse(event.message);
+            sample.received_at = event.received_at;
+            const ring = await env.PHYSPROOF.get("sysmetrics", "json") || [];
+            ring.push(sample);
+            // Keep last 60 samples
+            await env.PHYSPROOF.put("sysmetrics", JSON.stringify(ring.slice(-60)));
+          } catch (e) { /* ignore parse errors */ }
+          return Response.json({ ok: true }, { headers: corsHeaders });
+        }
+        // Normal events: dedup and append to event list
+        const events = await env.PHYSPROOF.get("events", "json") || [];
+        const isDupe = events.some(e => e.type === event.type && e.target === event.target && e.message === event.message);
+        if (!isDupe) events.push(event);
+        await env.PHYSPROOF.put("events", JSON.stringify(events.slice(-500)));
+        await env.PHYSPROOF.put("last-activity", event.received_at);
+        return Response.json({ ok: true }, { headers: corsHeaders });
+      }
+
+      if (path === "/api/events") {
+        const events = await env.PHYSPROOF.get("events", "json") || [];
+        const limit = parseInt(url.searchParams.get("limit") || "50");
+        return Response.json(events.slice(-limit), { headers: corsHeaders });
+      }
+
+      if (path === "/api/references") {
+        const refs = await env.PHYSPROOF.get("references", "json") || { sources: [] };
+        return Response.json(refs, { headers: corsHeaders });
+      }
+
+      if (path === "/api/history") {
+        const history = await env.PHYSPROOF.get("history", "json") || [];
+        return Response.json(history, { headers: corsHeaders });
+      }
+
+      if (path === "/api/sync" && request.method === "POST") {
+        const authErr = checkAuth(request, env);
+        if (authErr) return authErr;
+        const rawBody = await request.text();
+        if (rawBody.length > 2 * 1024 * 1024) {
+          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: corsHeaders });
+        }
+        const body = JSON.parse(rawBody);
+        const state = {
+          sorry_db: body.sorry_db,
+          audit: body.audit || {},
+          build_status: body.build_status || "unknown",
+          git_hash: body.git_hash || "",
+          lessons: body.lessons || "",
+          synced_at: new Date().toISOString(),
+        };
+        await env.PHYSPROOF.put("current-state", JSON.stringify(state));
+        if (body.audit) await env.PHYSPROOF.put("audit-db", JSON.stringify(body.audit));
+        if (body.claude_md) await env.PHYSPROOF.put("claude-md", body.claude_md);
+        await env.PHYSPROOF.put("last-sync", new Date().toISOString());
+        const history = await env.PHYSPROOF.get("history", "json") || [];
+        const stats = body.sorry_db?.stats || {};
+        history.push({
+          timestamp: new Date().toISOString(),
+          total: stats.total || 0, done: stats.done || 0,
+          ready: stats.ready || 0, blocked: stats.blocked || 0,
+          stuck: stats.stuck || 0, git_hash: body.git_hash || "",
+        });
+        await env.PHYSPROOF.put("history", JSON.stringify(history.slice(-500)));
+        return Response.json({ ok: true, timestamp: state.synced_at }, { headers: corsHeaders });
+      }
+
+      if (path === "/api/session" && request.method === "POST") {
+        const authErr = checkAuth(request, env);
+        if (authErr) return authErr;
+        const rawBody = await request.text();
+        if (rawBody.length > 2 * 1024 * 1024) {
+          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: corsHeaders });
+        }
+        const body = JSON.parse(rawBody);
+        // Support bulk: { sessions: [...] } or single: { session_id, ... }
+        const entries = Array.isArray(body.sessions) ? body.sessions : [body];
+        const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
+        for (const item of entries) {
+          const sid = String(item.session_id || item.id || sessions.length + 1);
+          const idx = sessions.findIndex(s => String(s.id) === sid || String(s.session_id) === sid);
+          const existing = idx >= 0 ? sessions[idx] : null;
+          const entry = {
+            id: sid,
+            summary: item.summary || "",
+            goal: item.goal || "",
+            result: item.result || "",
+            markdown: item.markdown || "",
+            sorrys_proved: item.sorrys_proved || 0,
+            timestamp: existing ? existing.timestamp : new Date().toISOString(),
+          };
+          if (idx >= 0) { sessions[idx] = entry; } else { sessions.push(entry); }
+        }
+        sessions.sort(function(a, b) { return String(a.id).localeCompare(String(b.id)); });
+        await env.PHYSPROOF.put("sessions", JSON.stringify(sessions.slice(-100)));
+        return Response.json({ ok: true, count: entries.length }, { headers: corsHeaders });
+      }
+
+      if (path === "/api/claude-md") {
+        const claudeMd = await env.PHYSPROOF.get("claude-md") || "No CLAUDE.md synced yet.";
+        return new Response(claudeMd, { headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      if (path === "/api/fun100") {
+        const fun100 = await env.PHYSPROOF.get("fun100-done");
+        if (!fun100) return new Response("Essay not found", { status: 404, headers: corsHeaders });
+        return new Response(fun100, { headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      if (path === "/api/crazy200") {
+        const crazy200 = await env.PHYSPROOF.get("crazy200-done");
+        if (!crazy200) return new Response("Essay not found", { status: 404, headers: corsHeaders });
+        return new Response(crazy200, { headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      if (path === "/api/file") {
+        const filePath = url.searchParams.get("path");
+        if (!filePath || !/^PhysProof\/[\w/]+\.lean$/.test(filePath)) {
+          return new Response("Invalid path", { status: 400, headers: corsHeaders });
+        }
+        const content = await env.PHYSPROOF.get("lean-file:" + filePath);
+        if (!content) return new Response("File not found", { status: 404, headers: corsHeaders });
+        return new Response(content, { headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      if (path === "/api/blueprint") {
+        const filePath = url.searchParams.get("path");
+        if (!filePath) return new Response("Missing path", { status: 400, headers: corsHeaders });
+        const content = await env.PHYSPROOF.get("blueprint:" + filePath);
+        if (!content) return new Response("Blueprint not found", { status: 404, headers: corsHeaders });
+        return new Response(content, { headers: { ...corsHeaders, "Content-Type": "text/html; charset=utf-8" } });
+      }
+
+      // === Analytics ===
+
+      if (path === "/api/analytics") {
+        const days = Math.min(parseInt(url.searchParams.get("days") || "7"), 90);
+        const cacheKey = `analytics-cache-${days}d`;
+        const cached = await env.PHYSPROOF.get(cacheKey, "json");
+        if (cached && (Date.now() - new Date(cached.fetched_at).getTime()) < 300000) {
+          return Response.json(cached, { headers: corsHeaders });
+        }
+        if (!env.CF_ANALYTICS_TOKEN) {
+          return Response.json({ error: "CF_ANALYTICS_TOKEN not configured. Add it via: wrangler secret put CF_ANALYTICS_TOKEN" }, { status: 500, headers: corsHeaders });
+        }
+        const accountTag = env.CF_ACCOUNT_TAG || "0e9177e2217d7e43ef702b28ef906314";
+        const siteTag = env.CF_SITE_TAG || "d57e276361b840ab9bb2ad1c453dc732";
+        const now = new Date();
+        const from = new Date(now.getTime() - days * 86400000);
+        const gql = `query ($accountTag: string!, $filter: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!) {
+  viewer {
+    accounts(filter: {accountTag: $accountTag}) {
+      series: rumPageloadEventsAdaptiveGroups(limit: 5000, filter: $filter, orderBy: [date_ASC]) {
+        count
+        sum { visits }
+        dimensions { date }
+      }
+      topPaths: rumPageloadEventsAdaptiveGroups(limit: 10, filter: $filter, orderBy: [count_DESC]) {
+        count
+        sum { visits }
+        dimensions { requestPath }
+      }
+      topReferrers: rumPageloadEventsAdaptiveGroups(limit: 10, filter: $filter, orderBy: [count_DESC]) {
+        count
+        sum { visits }
+        dimensions { refererHost }
+      }
+      topCountries: rumPageloadEventsAdaptiveGroups(limit: 10, filter: $filter, orderBy: [count_DESC]) {
+        count
+        dimensions { countryName }
+      }
+      topBrowsers: rumPageloadEventsAdaptiveGroups(limit: 10, filter: $filter, orderBy: [count_DESC]) {
+        count
+        dimensions { userAgentBrowser }
+      }
+      topDevices: rumPageloadEventsAdaptiveGroups(limit: 5, filter: $filter, orderBy: [count_DESC]) {
+        count
+        dimensions { deviceType }
+      }
+    }
+  }
+}`;
+        const variables = {
+          accountTag,
+          filter: { AND: [
+            { datetime_geq: from.toISOString(), datetime_leq: now.toISOString() },
+            { siteTag: siteTag },
+            { bot: 0 }
+          ]}
+        };
+        const cfResp = await fetch("https://api.cloudflare.com/client/v4/graphql", {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${env.CF_ANALYTICS_TOKEN}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ query: gql, variables })
+        });
+        const cfData = await cfResp.json();
+        if (cfData.errors && cfData.errors.length) {
+          return Response.json({ error: cfData.errors[0].message }, { status: 502, headers: corsHeaders });
+        }
+        const acct = cfData.data?.viewer?.accounts?.[0] || {};
+        const result = {
+          days,
+          fetched_at: now.toISOString(),
+          series: acct.series || [],
+          topPaths: acct.topPaths || [],
+          topReferrers: acct.topReferrers || [],
+          topCountries: acct.topCountries || [],
+          topBrowsers: acct.topBrowsers || [],
+          topDevices: acct.topDevices || [],
+        };
+        await env.PHYSPROOF.put(cacheKey, JSON.stringify(result), { expirationTtl: 600 });
+        return Response.json(result, { headers: corsHeaders });
+      }
+
+      // === RSS Feed ===
+
+      if (path === "/feed.xml") {
+        const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
+        const revSessions = sessions.slice().reverse().slice(0, 30);
+        const escXml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        const items = revSessions.map(s => {
+          const sid = s.id || s.session_id || "?";
+          const title = `Session #${sid}` + (s.goal ? ` — ${escXml(s.goal)}` : "");
+          const proved = s.sorrys_proved ? `<p>${s.sorrys_proved} sorry(s) proved.</p>` : "";
+          const desc = escXml(s.summary || s.result || s.goal || "");
+          const pubDate = s.timestamp ? new Date(s.timestamp).toUTCString() : "";
+          const body = s.markdown || "";
+          const contentEncoded = body ? `\n      <content:encoded><![CDATA[<pre style="white-space:pre-wrap;font-family:monospace;font-size:13px;line-height:1.6">${escXml(body)}</pre>]]></content:encoded>` : "";
+          return `    <item>
+      <title>${title}</title>
+      <link>https://physproof.thisness.us/live</link>
+      <guid isPermaLink="false">physproof-session-${sid}</guid>
+      <description>${desc}${proved ? " " + escXml(proved) : ""}</description>${contentEncoded}${pubDate ? `\n      <pubDate>${pubDate}</pubDate>` : ""}
+    </item>`;
+        }).join("\n");
+        const lastBuildDate = sessions.length > 0 && sessions[sessions.length - 1].timestamp
+          ? new Date(sessions[sessions.length - 1].timestamp).toUTCString() : new Date().toUTCString();
+        const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>PhysProof Session Journal</title>
+    <link>https://physproof.thisness.us/live</link>
+    <atom:link href="https://physproof.thisness.us/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Session journals from PhysProof — formalizing the Yang-Mills mass gap in Lean 4</description>
+    <language>en-us</language>
+    <lastBuildDate>${lastBuildDate}</lastBuildDate>
+${items}
+  </channel>
+</rss>`;
+        return new Response(rss, { headers: { ...corsHeaders, "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+      }
+
+      // === Reports API ===
+
+      if (path === "/api/reports" && request.method === "POST") {
+        const authErr = checkAuth(request, env);
+        if (authErr) return authErr;
+        const body = JSON.parse(await request.text());
+        const reports = body.reports || [];
+        const existing = await env.PHYSPROOF.get("report-index", "json") || [];
+        const indexMap = new Map(existing.map(r => [r.id, r]));
+        for (const report of reports) {
+          if (report.id && report.markdown) {
+            await env.PHYSPROOF.put("report:" + report.id, JSON.stringify(report));
+            indexMap.set(report.id, {
+              id: report.id,
+              title: report.title || "Untitled",
+              uri: report.uri || "",
+              user_comment: report.user_comment || "",
+              created: report.created || new Date().toISOString(),
+              agents_used: report.agents_used || [],
+              paper_count: report.paper_count || 0,
+            });
+          }
+        }
+        const newIndex = [...indexMap.values()].sort((a, b) => (b.created || "").localeCompare(a.created || ""));
+        await env.PHYSPROOF.put("report-index", JSON.stringify(newIndex));
+        return Response.json({ ok: true, count: newIndex.length }, { headers: corsHeaders });
+      }
+
+      if (path === "/api/reports" && request.method === "GET") {
+        const index = await env.PHYSPROOF.get("report-index", "json") || [];
+        return Response.json(index, { headers: corsHeaders });
+      }
+
+      if (path.startsWith("/api/report/")) {
+        const id = path.replace("/api/report/", "").replace(/[^a-z0-9]/g, "");
+        const report = await env.PHYSPROOF.get("report:" + id, "json");
+        if (!report) return new Response("Not found", { status: 404, headers: corsHeaders });
+        return Response.json(report, { headers: { ...corsHeaders, "Cache-Control": "public, max-age=300" } });
+      }
+
+      // === Diagram API ===
+
+      if (path === "/api/diagrams" && request.method === "POST") {
+        const authErr = checkAuth(request, env);
+        if (authErr) return authErr;
+        const body = JSON.parse(await request.text());
+        const diagrams = body.diagrams || [];
+        const existing = await env.PHYSPROOF.get("diagram-index", "json") || [];
+        const names = new Set(existing);
+        for (const d of diagrams) {
+          if (d.name && d.content) {
+            await env.PHYSPROOF.put("diagram:" + d.name, d.content);
+            names.add(d.name);
+          }
+        }
+        await env.PHYSPROOF.put("diagram-index", JSON.stringify([...names]));
+        return Response.json({ ok: true, count: names.length }, { headers: corsHeaders });
+      }
+
+      if (path === "/api/diagrams" && request.method === "GET") {
+        const index = await env.PHYSPROOF.get("diagram-index", "json") || [];
+        return Response.json(index, { headers: corsHeaders });
+      }
+
+      if (path.startsWith("/api/diagram/")) {
+        const name = path.replace("/api/diagram/", "").replace(/[^a-z0-9-]/g, "");
+        const svg = await env.PHYSPROOF.get("diagram:" + name);
+        if (!svg) return new Response("Not found", { status: 404, headers: corsHeaders });
+        return new Response(svg, { headers: { ...corsHeaders, "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+      }
+
+      return new Response("Not found", { status: 404, headers: corsHeaders });
+
+  return new Response("Not found", { status: 404, headers: corsHeaders });
+}

@@ -1,0 +1,10 @@
+# Gitleaks configuration for PhysProof
+# Allowlist public tokens that are not secrets
+
+[allowlist]
+  description = "Public tokens and IDs"
+  # Cloudflare Web Analytics beacon token (public tracking ID, not a secret)
+  # Equivalent to Google Analytics measurement ID - safe to commit
+  regexes = [
+    '''1bdcf9e4c8474019a89b508e0f635c6d'''
+  ]

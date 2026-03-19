@@ -1,13 +1,15 @@
 {
   "name": "physproof-dash",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "PhysProof live dashboard — tracks Yang-Mills mass gap proof progress",
   "scripts": {
-    "dev": "wrangler dev",
+    "build": "node esbuild.config.mjs",
+    "dev": "node esbuild.config.mjs && wrangler dev",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
+    "esbuild": "^0.25.12",
     "wrangler": "^4.72.0"
   }
 }
