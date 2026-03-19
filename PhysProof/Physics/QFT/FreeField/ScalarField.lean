@@ -473,4 +473,5 @@ namespace PhysProof
 assert_no_sorry OneParticleSpace
 assert_no_sorry massShellMeasure
 end PhysProof
+assert_no_sorry massShellRestriction
 -- ============================================================

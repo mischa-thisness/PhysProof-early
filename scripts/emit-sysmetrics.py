@@ -51,10 +51,13 @@ def collect_metrics():
     # Load average
     load = list(psutil.getloadavg())
 
-    # Lean/lake process info
+    # Lean/lake process info + Claude agent detection
     lean_procs = []
+    lake_procs = []
     lake_running = False
     total_lean_rss = 0
+    claude_agent_count = 0
+    total_claude_rss = 0
 
     for p in psutil.process_iter(["pid", "name", "cmdline", "memory_info", "cpu_percent"]):
         try:
@@ -63,9 +66,27 @@ def collect_metrics():
             cmdline = info.get("cmdline") or []
             cmd_str = " ".join(cmdline)
 
-            # Detect lake build
-            if "lake" in name and "build" in cmd_str:
+            # Detect lake build (any lake process with "build" in args)
+            if name == "lake" and "build" in cmd_str:
                 lake_running = True
+                # Extract the build target module
+                module = ""
+                for arg in reversed(cmdline):
+                    if arg.startswith("PhysProof"):
+                        module = arg
+                        break
+                lake_procs.append({
+                    "pid": info["pid"],
+                    "module": module,
+                })
+
+            # Count Claude Code agent instances
+            if name == "claude" or (name.startswith("claude") and "launch" not in name):
+                if any("--dangerously-skip-permissions" in a or "--print" not in a for a in cmdline):
+                    mi = info.get("memory_info")
+                    rss = mi.rss if mi else 0
+                    claude_agent_count += 1
+                    total_claude_rss += rss
 
             # Collect lean compiler processes
             if name == "lean" or (name.startswith("lean") and "--run" not in cmd_str):
@@ -109,6 +130,10 @@ def collect_metrics():
         "lean_rss_gb": round(total_lean_rss / 1073741824, 2),
         "lean_procs": lean_procs[:8],  # cap to avoid oversized payloads
         "lake_building": lake_running,
+        "lake_count": len(lake_procs),
+        "lake_procs": lake_procs[:8],
+        "claude_agents": claude_agent_count,
+        "claude_rss_gb": round(total_claude_rss / 1073741824, 2),
         "uptime": uptime_secs,
         "os": platform.freedesktop_os_release().get("NAME", "Linux"),
         "kernel": platform.release(),

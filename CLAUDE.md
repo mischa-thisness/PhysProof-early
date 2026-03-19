@@ -546,7 +546,7 @@ Always keep in mind: **physical realism vs mathematical abstraction**. A definit
 The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** — each session should build on prior sessions, avoid repeating mistakes, and expand the frontier of what's been formally verified. The session journal, sorry-db, and this audit protocol are the institutional memory.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-18T19:37:04-06:00 -->
+<!-- Last updated: 2026-03-18T21:26:30-06:00 -->
 
 ## Current Project State
 
@@ -554,15 +554,15 @@ The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** —
 - PhysProof.Physics.QFT.FreeField.FockSpace
 - PhysProof.Geometry.FiberBundle.Curvature
 - PhysProof.Analysis.UnboundedOperator.Semigroup
-- PhysProof.Algebra.LieGroup.CompactSimple
+- PhysProof.Algebra.LieGroup.MatrixLieGroup
 error: build failed
 build not run
 
 ### Sorry Stats
-- Open: 128
-- Done: 186 (genuine proofs)
+- Open: 124
+- Done: 190 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 128
+- Ready: 124
 - Blocked: 0
 - Stuck: 0
 
@@ -581,12 +581,12 @@ build not run
 - `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       63 sessions
+       64 sessions
 
 ### Next Priority
-1. Attack `liealgebra_dim` with a more targeted approach: try `LinearIndependent` + `span_eq_top`
-   for the elementary skew-symmetric matrices E_{ij} - E_{ji}
-2. Retry `hodgeStar_hodgeStar` — agent made progress, the sign calculation needs omega/ring on naturals
-3. Attack `action_stationary_iff_eulerLagrange` — now that first_variation_by_parts is proved,
-   this should follow from the fundamental lemma of calculus of variations
-4. Consider `bianchi_identity` — dF + [A,F] = 0, should be clean e
+1. Fix `action_stationary_iff_eulerLagrange` — either change `isActionStationary` to
+   quantify over all intervals, or restrict `isEulerLagrange` to [a,b]
+2. Merge Agent 4's HarmonicOscillator work after fixing the timeout
+3. Attempt `bianchi_identity` with a cleaner fderiv approach
+4. Attack `liealgebra_dim` with `LinearIndependent` + `span_eq_top`
+5. Try `coherentState_eigenstate` helper sorrys individually

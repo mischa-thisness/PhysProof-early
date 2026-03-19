@@ -18,9 +18,9 @@ set -uo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 
-# Context window — from args or env
-CTX_USED="${1:-${CTX_USED:-0}}"
-CTX_TOTAL="${2:-${CTX_TOTAL:-0}}"
+# Context window — from args or env (empty = not provided)
+CTX_USED="${1:-${CTX_USED:-}}"
+CTX_TOTAL="${2:-${CTX_TOTAL:-}}"
 
 # Usage limits — from env (explicit overrides)
 H5_USED="${H5_USED:-0}"
@@ -79,9 +79,9 @@ for var, iso in [('H5_RESET', h5_reset_iso), ('D7_RESET', d7_reset_iso)]:
     fi
 fi
 
-# Emit context window if available
-if [ "$CTX_TOTAL" -gt 0 ] 2>/dev/null; then
-    "$DIR/emit-context.sh" "$CTX_USED" "$CTX_TOTAL"
+# Emit context window only if explicitly provided (not auto-discovered)
+if [ -n "$CTX_TOTAL" ] && [ "$CTX_TOTAL" -gt 0 ] 2>/dev/null; then
+    "$DIR/emit-context.sh" "${CTX_USED:-0}" "$CTX_TOTAL"
 fi
 
 # Emit usage limits if available

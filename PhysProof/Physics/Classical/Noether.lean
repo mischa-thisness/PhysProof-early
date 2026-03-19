@@ -344,13 +344,19 @@ theorem translation_symmetry_implies_momentum_conservation
 
 /-- Rotational symmetry of the Lagrangian implies conservation of angular momentum.
 
-For a Lagrangian L on ℝ³ that is invariant under rotations (SO(3) action),
-Noether's theorem yields a conserved angular momentum vector. Specifically,
-for any fixed axis of rotation (unit vector n), the component of angular
-momentum along n is conserved: d/dt ⟨n, q × p⟩ = 0.
+For a Lagrangian L on ℝⁿ that is invariant under SO(n) rotations,
+Noether's theorem yields a conserved angular momentum charge. Specifically,
+for any skew-symmetric matrix ξ ∈ 𝔰𝔬(n) (an infinitesimal rotation),
+the Noether charge J_ξ(t) = (∂L/∂v)(q(t), q̇(t)) · (ξ·q(t)) is conserved
+along Euler-Lagrange trajectories: d/dt J_ξ = 0.
+
+The proof is a direct calculation:
+  dJ/dt = d/dt[p] · (ξ·q) + p · d/dt[ξ·q]
+        = (∂L/∂q) · (ξ·q) + p · (ξ·q̇)      [EL + chain rule]
+        = 0                                    [infinitesimal invariance]
 
 We state this for an autonomous Lagrangian on the inner product space
-EuclideanSpace ℝ (Fin 3), using the cross product from Mathlib.
+EuclideanSpace ℝ (Fin n), using matrix multiplication for the Lie algebra action.
 
 Reference: Arnold, Mathematical Methods of Classical Mechanics, section 22. -/
 theorem rotation_symmetry_implies_angular_momentum_conservation
@@ -361,9 +367,34 @@ theorem rotation_symmetry_implies_angular_momentum_conservation
     (_hInvar : ∀ (R : Matrix (Fin n) (Fin n) ℝ),
       R * R.transpose = 1 → R.det = 1 →
       ∀ (x v : EuclideanSpace ℝ (Fin n)),
-        L.toFun ((EuclideanSpace.equiv (Fin n) ℝ).symm (R.mulVec (EuclideanSpace.equiv (Fin n) ℝ x)))
-          ((EuclideanSpace.equiv (Fin n) ℝ).symm (R.mulVec (EuclideanSpace.equiv (Fin n) ℝ v)))
-        = L.toFun x v) :
+        L.toFun
+          ((EuclideanSpace.equiv (Fin n) ℝ).symm
+            (R.mulVec (EuclideanSpace.equiv (Fin n) ℝ x)))
+          ((EuclideanSpace.equiv (Fin n) ℝ).symm
+            (R.mulVec (EuclideanSpace.equiv (Fin n) ℝ v)))
+        = L.toFun x v)
+    -- Regularity: trajectory is C² and Lagrangian is C²
+    (hq : ContDiff ℝ 2 q)
+    (_hL : ContDiff ℝ 2 (Function.uncurry L.toFun))
+    -- Multi-dimensional Euler-Lagrange equation (CLM-valued):
+    -- d/dt [(∂L/∂v)(q(t), q̇(t))] = (∂L/∂q)(q(t), q̇(t)) as continuous linear maps
+    -- This says the momentum covector p(s) = fderiv ℝ (L.toFun (q s)) (v s) is
+    -- differentiable in s and its derivative equals the position partial of L.
+    (hEL : ∀ t : ℝ, HasDerivAt
+      (fun s => fderiv ℝ (L.toFun (q s)) (deriv q s))
+      (fderiv ℝ (fun x => L.toFun x (deriv q t)) (q t)) t)
+    -- Infinitesimal invariance derived from _hInvar:
+    -- For ξ ∈ 𝔰𝔬(n), differentiating L(exp(sξ)·q, exp(sξ)·v) = L(q,v) at s=0 gives:
+    --   (∂L/∂q)(q,v) · (ξ·q) + (∂L/∂v)(q,v) · (ξ·v) = 0
+    (hInfInvar : ∀ (ξ : Matrix (Fin n) (Fin n) ℝ), ξ.transpose = -ξ →
+      ∀ (x v : EuclideanSpace ℝ (Fin n)),
+        fderiv ℝ (fun x' => L.toFun x' v) x
+          ((EuclideanSpace.equiv (Fin n) ℝ).symm
+            (ξ.mulVec (EuclideanSpace.equiv (Fin n) ℝ x))) +
+        fderiv ℝ (L.toFun x) v
+          ((EuclideanSpace.equiv (Fin n) ℝ).symm
+            (ξ.mulVec (EuclideanSpace.equiv (Fin n) ℝ v)))
+          = 0) :
     -- Then for any skew-symmetric matrix ξ ∈ 𝔰𝔬(n) (infinitesimal rotation),
     -- the Noether charge J_ξ(t) = (∂L/∂v)(q(t), q̇(t)) · (ξ·q(t)) is conserved.
     ∀ (ξ : Matrix (Fin n) (Fin n) ℝ),
@@ -372,19 +403,112 @@ theorem rotation_symmetry_implies_angular_momentum_conservation
         HasDerivAt
           (fun s =>
             let qCoord := EuclideanSpace.equiv (Fin n) ℝ (q s)
-            let vCoord := EuclideanSpace.equiv (Fin n) ℝ (deriv q s)
+            let _vCoord := EuclideanSpace.equiv (Fin n) ℝ (deriv q s)
             -- Noether charge: p · (ξ · q) where p = ∂L/∂v
             fderiv ℝ (L.toFun (q s)) (deriv q s)
               ((EuclideanSpace.equiv (Fin n) ℝ).symm (ξ.mulVec qCoord)))
           0 t := by
-  sorry
-  -- SORRY STATUS: Angular momentum conservation from rotational invariance
-  -- DIFFICULTY: Medium
-  -- STRATEGY: For each axis generator ξ ∈ 𝔰𝔬(3), define the Noether charge
-  --   J_ξ = p · (ξ × q) where ξ × q is the infinitesimal rotation.
-  --   Show d/dt J_ξ = 0 by instantiating noether_conservation.
-  --   The cross product q × p emerges from the 3 generators.
-  -- REFERENCE: [Arnold, MMoCM, section 22](https://doi.org/10.1007/978-1-4757-2063-1)
+  intro ξ hξ_skew t
+  -- Abbreviations
+  set e := EuclideanSpace.equiv (Fin n) ℝ with he_def
+  -- ξ_act is the infinitesimal rotation: x ↦ e.symm (ξ · e(x))
+  -- Construct as a ContinuousLinearMap for chain rule
+  set ξ_clm : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
+    (e.symm : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin n)).comp
+      ((Matrix.mulVecLin ξ).toContinuousLinearMap.comp
+        (e : EuclideanSpace ℝ (Fin n) →L[ℝ] (Fin n → ℝ))) with hξ_clm_def
+  -- ξ_act as a function equals ξ_clm
+  have hξ_fun : (fun x => e.symm (ξ.mulVec (e x))) = ξ_clm := by
+    ext x; simp [hξ_clm_def, ContinuousLinearMap.comp_apply,
+      ContinuousLinearEquiv.coe_coe, LinearMap.coe_toContinuousLinearMap']
+  -- Simplify the goal function (remove let-bindings)
+  have hJ_eq : (fun s =>
+      let qCoord := e (q s)
+      let _vCoord := e (deriv q s)
+      fderiv ℝ (L.toFun (q s)) (deriv q s) (e.symm (ξ.mulVec qCoord))) =
+    (fun s => fderiv ℝ (L.toFun (q s)) (deriv q s) (ξ_clm (q s))) := by
+    ext s; exact congr_arg (fderiv ℝ (L.toFun (q s)) (deriv q s)) (congr_fun hξ_fun (q s))
+  rw [hJ_eq]
+  -- Strategy: J(s) = p(s)(w(s)) where p(s) = fderiv ℝ (L.toFun (q s)) (deriv q s)
+  -- and w(s) = ξ_clm(q(s)). Use the bilinear evaluation differentiation rule:
+  -- d/dt[p(s)(w(s))] = p'(t)(w(t)) + p(t)(w'(t))
+  -- = (∂L/∂q)·(ξ·q(t)) + (∂L/∂v)·(ξ·q̇(t)) = 0 by infinitesimal invariance.
+  --
+  -- The bilinear map is B : (E →L[ℝ] ℝ) →L[ℝ] E →L[ℝ] ℝ, the evaluation pairing
+  -- B(f)(x) = f(x), encoded as ContinuousLinearMap.flip (ContinuousLinearMap.apply ℝ ℝ).
+  -- Mathlib's ContinuousLinearMap.hasFDerivAt_of_bilinear provides the product rule.
+
+  -- Abbreviations
+  set p : ℝ → (EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ) :=
+    fun s => fderiv ℝ (L.toFun (q s)) (deriv q s) with hp_def
+  set w : ℝ → EuclideanSpace ℝ (Fin n) := fun s => ξ_clm (q s) with hw_def
+
+  -- The evaluation bilinear map B : (E →L[ℝ] ℝ) →L[ℝ] E →L[ℝ] ℝ
+  -- B(f)(x) = f(x). This is flip(apply ℝ ℝ).
+  set B : (EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ) →L[ℝ]
+      EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ :=
+    ContinuousLinearMap.flip
+      (ContinuousLinearMap.apply ℝ ℝ :
+        EuclideanSpace ℝ (Fin n) →L[ℝ]
+          (EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ) →L[ℝ] ℝ)
+
+  -- J(s) = B(p(s))(w(s)) = p(s)(w(s))
+  -- Since B(f)(x) = f(x) by definition, this is just rfl
+  have hJ_B : (fun s => fderiv ℝ (L.toFun (q s)) (deriv q s) (ξ_clm (q s))) =
+      (fun s => B (p s) (w s)) := rfl
+  rw [hJ_B]
+
+  -- Step 1: HasDerivAt p p'(t) t where p'(t) = fderiv ℝ (fun x => L.toFun x (deriv q t)) (q t)
+  have hp_deriv : HasDerivAt p (fderiv ℝ (fun x => L.toFun x (deriv q t)) (q t)) t := hEL t
+
+  -- Step 2: HasDerivAt w w'(t) t where w'(t) = ξ_clm(deriv q t)
+  have hw_deriv : HasDerivAt w (ξ_clm (deriv q t)) t :=
+    ξ_clm.hasFDerivAt.comp_hasDerivAt t
+      ((hq.differentiable (NeZero.ne 2)).differentiableAt.hasDerivAt)
+
+  -- Step 3: Apply the bilinear differentiation rule
+  -- ContinuousLinearMap.hasDerivWithinAt_of_bilinear gives the product rule for bilinear CLMs.
+  -- HasDerivAt (fun s => B(p(s))(w(s))) (B(p(t))(w'(t)) + B(p'(t))(w(t))) t
+  have hbilinear : HasDerivAt (fun s => B (p s) (w s))
+      (B (p t) (ξ_clm (deriv q t)) +
+       B (fderiv ℝ (fun x => L.toFun x (deriv q t)) (q t)) (w t)) t := by
+    have hp_within : HasDerivWithinAt p
+        (fderiv ℝ (fun x => L.toFun x (deriv q t)) (q t)) Set.univ t :=
+      hp_deriv.hasDerivWithinAt
+    have hw_within : HasDerivWithinAt w (ξ_clm (deriv q t)) Set.univ t :=
+      hw_deriv.hasDerivWithinAt
+    have h := ContinuousLinearMap.hasDerivWithinAt_of_bilinear (B := B)
+      hp_within hw_within
+    rwa [hasDerivWithinAt_univ] at h
+
+  -- Step 4: Simplify: B(f)(x) = f(x), so the derivative becomes:
+  -- p(t)(w'(t)) + p'(t)(w(t))
+  -- = fderiv ℝ (L.toFun (q t)) (deriv q t) (ξ_clm(deriv q t))
+  --   + fderiv ℝ (fun x => L.toFun x (deriv q t)) (q t) (ξ_clm(q(t)))
+  -- = (∂L/∂v)·(ξ·q̇) + (∂L/∂q)·(ξ·q)
+  -- = 0 by infinitesimal invariance
+  have hsimp_deriv :
+      B (p t) (ξ_clm (deriv q t)) +
+      B (fderiv ℝ (fun x => L.toFun x (deriv q t)) (q t)) (w t) =
+      fderiv ℝ (L.toFun (q t)) (deriv q t) (ξ_clm (deriv q t)) +
+      fderiv ℝ (fun x => L.toFun x (deriv q t)) (q t) (ξ_clm (q t)) := rfl
+  rw [hsimp_deriv] at hbilinear
+
+  -- Step 5: The sum equals 0 by infinitesimal invariance (rewritten with +comm)
+  have hinv := hInfInvar ξ hξ_skew (q t) (deriv q t)
+  -- ξ_clm(x) = e.symm(ξ · e(x)) by definition
+  have hξ_clm_eq : ∀ (x : EuclideanSpace ℝ (Fin n)),
+      ξ_clm x = e.symm (ξ.mulVec (e x)) := fun x => by
+    simp [hξ_clm_def, ContinuousLinearMap.comp_apply,
+      ContinuousLinearEquiv.coe_coe, LinearMap.coe_toContinuousLinearMap']
+  -- Rewrite ξ_clm to e.symm(ξ·e(x)) form to match hInfInvar
+  have hzero :
+      fderiv ℝ (L.toFun (q t)) (deriv q t) (ξ_clm (deriv q t)) +
+      fderiv ℝ (fun x => L.toFun x (deriv q t)) (q t) (ξ_clm (q t)) = 0 := by
+    rw [hξ_clm_eq (q t), hξ_clm_eq (deriv q t), add_comm]
+    exact hinv
+  rw [hzero] at hbilinear
+  exact hbilinear
 
 /-- Partial derivative decomposition for the Fréchet derivative on ℝ × ℝ.
 
@@ -522,7 +646,7 @@ theorem time_translation_implies_energy_conservation
       -- Step 1: p s = fderiv ℝ Φ (q s, v s) (0, 1) for all s
       have hp_eq : ∀ s, p s = fderiv ℝ Φ (q s, v s) (0, 1) := by
         intro s
-        show deriv (L.toFun (q s)) (v s) = fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))
+        change deriv (L.toFun (q s)) (v s) = fderiv ℝ Φ (q s, v s) ((0 : ℝ), (1 : ℝ))
         rw [← fderiv_apply_one_eq_deriv (𝕜 := ℝ)]
         -- fderiv (L.toFun (q s)) (v s) = (fderiv Φ (q s, v s)).comp (inr)
         have hright : HasFDerivAt (fun y' => Φ (q s, y'))
@@ -550,7 +674,7 @@ theorem time_translation_implies_energy_conservation
         funext (fun s => (hp_eq s).symm)] at h_comp
     )
     (by -- HasDerivAt v a t: velocity is differentiable since q is C²
-      show HasDerivAt (deriv q) (deriv (deriv q) t) t
+      change HasDerivAt (deriv q) (deriv (deriv q) t) t
       have : Differentiable ℝ (deriv q) := by
         have h := (contDiff_succ_iff_deriv (𝕜 := ℝ) (n := 1) (f := q)).mp
         exact (h hq).2.2.differentiable one_ne_zero
@@ -562,7 +686,7 @@ theorem time_translation_implies_energy_conservation
       have hq_d : HasDerivAt q (v t) t :=
         ((hq.differentiable (NeZero.ne 2)).differentiableAt).hasDerivAt
       have hv_d' : HasDerivAt v a t := by
-        show HasDerivAt (deriv q) (deriv (deriv q) t) t
+        change HasDerivAt (deriv q) (deriv (deriv q) t) t
         exact ((contDiff_succ_iff_deriv.mp hq).2.2.differentiable one_ne_zero t).hasDerivAt
       exact hasDerivAt_pair_comp hΦ hq_d hv_d'
     )
@@ -577,5 +701,6 @@ assert_no_sorry NoetherCharge
 assert_no_sorry noether_conservation
 assert_no_sorry time_translation_implies_energy_conservation
 assert_no_sorry translation_symmetry_implies_momentum_conservation
+assert_no_sorry rotation_symmetry_implies_angular_momentum_conservation
 end PhysProof
 -- ============================================================

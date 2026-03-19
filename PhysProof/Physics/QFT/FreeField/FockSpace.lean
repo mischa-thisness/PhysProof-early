@@ -479,14 +479,21 @@ with value 1, so its norm is |1| = 1. -/
 theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
   sorry
   -- SORRY STATUS: Vacuum is a unit vector
-  -- DIFFICULTY: hard (blocked by same Mathlib gap as instNormedAddCommGroup)
-  -- STRATEGY: vacuum h = lp.single 2 0 (SymmetricPower.tprod ℂ Fin.elim0), so
-  --   ‖vacuum h‖ = ‖SymmetricPower.tprod ℂ Fin.elim0‖  (by lp.norm_single)
-  --   and the RHS equals 1 under the intended inner product on S⁰(h) ≅ ℂ.
-  --   Requires: the norm on BosonNParticleSpace h 0 to be explicitly known.
-  --   Once instNormedAddCommGroup is resolved, this becomes:
-  --   simp [vacuum, lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2)]
-  --   + a proof that ‖SymmetricPower.tprod ℂ Fin.elim0‖ = 1 in Sym[ℂ]^0 h.
+  -- DIFFICULTY: medium (blocked by same Mathlib gap as instNormedAddCommGroup)
+  -- VERIFIED (session 064): Step 1 works — after `unfold vacuum` then
+  --   `change ‖(lp.single 2 0 ... : ↥(lp ... 2))‖ = 1`,
+  --   `rw [lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2)]` succeeds,
+  --   reducing the goal to `‖(SymmetricPower.tprod ℂ Fin.elim0 : BosonNParticleSpace h 0)‖ = 1`.
+  --   Step 2 is blocked: the norm on BosonNParticleSpace h 0 is sorry'd.
+  -- STRATEGY (once instNormedAddCommGroup is resolved):
+  --   unfold vacuum
+  --   change ‖(lp.single 2 0 ((SymmetricPower.tprod ℂ) Fin.elim0) :
+  --     ↥(lp (fun n : ℕ => BosonNParticleSpace h n) 2))‖ = 1
+  --   rw [lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2)]
+  --   -- Then prove ‖SymmetricPower.tprod ℂ Fin.elim0‖ = 1 in Sym[ℂ]^0 h ≅ ℂ.
+  --   -- For n=0: Sym[ℂ]^0 h is the quotient of ⨂[ℂ] (Fin 0), h by trivial relation.
+  --   -- PiTensorProduct.isEmptyEquiv maps tprod Fin.elim0 ↦ 1 ∈ ℂ.
+  --   -- The induced norm should satisfy ‖tprod Fin.elim0‖ = ‖(1 : ℂ)‖ = 1.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-! ### Sector maps for creation and annihilation -/
@@ -776,4 +783,5 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 end PhysProof
+assert_no_sorry BoseFockSpace.vacuum
 -- ============================================================

@@ -3895,6 +3895,15 @@ function renderSysmetricsWidget() {
       + latest.lean_rss_gb + ' GB</span>';
   }
   html += '</span>';
+  // Claude agent indicator
+  var agentCount = latest.claude_agents || 0;
+  if (agentCount > 0) {
+    html += '<span style="display:flex;align-items:center;gap:4px;flex-shrink:0;margin-right:4px">'
+      + '<span class="sysmetrics-dot sysmetrics-dot-active"></span>'
+      + '<span class="sysmetrics-val" style="color:#1D9E75">' + agentCount + ' agent' + (agentCount > 1 ? 's' : '') + '</span>'
+      + '<span class="sysmetrics-val" style="color:var(--text3)">' + (latest.claude_rss_gb || 0) + ' GB</span>'
+      + '</span>';
+  }
   // System stats — fill remaining space
   html += '<div class="sysmetrics-cell">'
     + '<span class="sysmetrics-label">CPU</span>'
@@ -3917,14 +3926,21 @@ function renderSysmetricsWidget() {
 
   // Row 2: Module tags (if compiling) | core heatmap
   html += '<div class="sysmetrics-row" style="gap:2px">';
-  // Module tags — left, prominent when building
+  // Module tags — show lean workers if present, otherwise lake build targets
+  var moduleTags = [];
   if (latest.lean_procs && latest.lean_procs.length > 0) {
-    html += '<span class="sysmetrics-modules" style="margin-right:8px">';
     latest.lean_procs.slice(0, 6).forEach(function(lp) {
-      if (lp.module) {
-        html += '<span class="sysmetrics-module" title="PID ' + lp.pid + ' | ' + lp.rss_mb + ' MB">'
-          + esc(lp.module.replace('PhysProof.','')) + '</span>';
-      }
+      if (lp.module) moduleTags.push({ label: lp.module.replace('PhysProof.',''), title: 'PID ' + lp.pid + ' | ' + lp.rss_mb + ' MB' });
+    });
+  } else if (latest.lake_procs && latest.lake_procs.length > 0) {
+    latest.lake_procs.slice(0, 6).forEach(function(lp) {
+      if (lp.module) moduleTags.push({ label: lp.module.replace('PhysProof.',''), title: 'lake build (PID ' + lp.pid + ')' });
+    });
+  }
+  if (moduleTags.length > 0) {
+    html += '<span class="sysmetrics-modules" style="margin-right:8px">';
+    moduleTags.forEach(function(t) {
+      html += '<span class="sysmetrics-module" title="' + esc(t.title) + '">' + esc(t.label) + '</span>';
     });
     html += '</span>';
   }
@@ -4041,7 +4057,9 @@ function renderLiveView() {
 
   var ctxBar = '';
   var ctx = appData && appData.contextUsage;
-  if (ctx && ctx.total) {
+  // Hide context bar if data is stale (>5 min) — it's no longer meaningful
+  var ctxStale = ctx && ctx.updated_at && (Date.now() - new Date(ctx.updated_at).getTime() > 300000);
+  if (ctx && ctx.total && !ctxStale) {
     var ctxPct = ctx.pct || Math.round(ctx.used / ctx.total * 100);
     var ctxColor = '#3B82F6';
     var ctxAge = gaugeAgeLabel(ctx.updated_at, 'context');
@@ -4191,6 +4209,8 @@ function navigateTo(viewId) {
   var pathMap = { graph: '/', live: '/live', learn: '/learn' };
   history.pushState({ view: viewId }, '', pathMap[viewId]);
   document.title = VIEW_TITLES[viewId] || 'PhysProof';
+  resetPollInterval();
+  if (viewId === 'live') fetchData(); // immediate refresh when switching to live
   renderHeader();
   renderStats();
   renderCurrentView();
@@ -4564,7 +4584,13 @@ async function fetchData(retries) {
 
     // Determine what actually changed (ignore lastActivity — sysmetrics updates it every 5s)
     var syncChanged = !appData || !appData.lastSync || appData.lastSync !== newData.lastSync;
-    var eventsChanged = !appData || (appData.events || []).length !== (newData.events || []).length;
+    // Compare latest event timestamp, not just count — events rotate out of the 200-item window
+    var oldEvts = appData ? (appData.events || []) : [];
+    var newEvts = newData.events || [];
+    var eventsChanged = !appData || oldEvts.length !== newEvts.length
+      || (newEvts.length > 0 && oldEvts.length > 0
+          && (newEvts[newEvts.length - 1].timestamp || newEvts[newEvts.length - 1].received_at)
+              !== (oldEvts[oldEvts.length - 1].timestamp || oldEvts[oldEvts.length - 1].received_at));
     var sessionsChanged = !appData || (appData.sessions || []).length !== (newData.sessions || []).length;
 
     // Always update gauge data in-place (cheap, no DOM rebuild)
@@ -4873,8 +4899,12 @@ if (currentView === 'learn') {
 fetchData();
 loadClaudeMd();
 
-// Periodic refresh — fetches data and re-renders current view
-setInterval(fetchData, 30000);
+// Periodic refresh — 5s on live view for real-time feel, 30s elsewhere
+var _pollTimer = setInterval(fetchData, currentView === 'live' ? 5000 : 30000);
+function resetPollInterval() {
+  clearInterval(_pollTimer);
+  _pollTimer = setInterval(fetchData, currentView === 'live' ? 5000 : 30000);
+}
 
 // Pause/resume spinners when tab hidden/visible
 document.addEventListener('visibilitychange', function() {
