@@ -8,7 +8,7 @@ blockedBy: spectral_thm
 milestone: true
 desc: Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}
 relevance: Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.
-diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction requires showing the generator of a unitary group is self-adjoint, which needs Garding vectors and graph closure arguments. 4 open sorrys remain (generator domain_dense, forward, reverse, full bijection).
+diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction requires showing the generator of a unitary group is self-adjoint, which needs Garding vectors and graph closure arguments. 3 open sorrys remain (forward, reverse, full bijection). generator domain_dense proved via approximate identities.
 integrity: 100
 findings: 0
 contagion: 0
@@ -83,6 +83,7 @@ noncomputable section
 namespace PhysProof
 
 open scoped InnerProductSpace ComplexConjugate
+open MeasureTheory intervalIntegral
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
@@ -201,13 +202,224 @@ def generator : UnboundedOperator H where
       exact Filter.Tendsto.const_smul hy c
   }
   domain_dense := by
-    sorry
-    -- SORRY STATUS: Domain of generator is dense
-    -- DIFFICULTY: hard
-    -- STRATEGY: Use Garding vectors: for f in C_c^infty(R), the vector
-    --   x_f = integral of f(t) U(t)x dt lies in D(A). These vectors are dense
-    --   because choosing f as an approximate identity gives x_f -> x.
-    -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8 (https://doi.org/10.1016/B978-0-12-585001-8.X5001-6)
+    -- Density of the generator domain via approximate identities.
+    -- For x ∈ H, x_ε = ε⁻¹ ∫₀^ε U(s)x ds lies in D(A) and x_ε → x as ε → 0⁺.
+    -- The proof that x_ε ∈ D(A) uses:
+    --   U(t)(∫₀^ε f ds) = ∫_t^{t+ε} f ds (by CLM commuting with integral + group law)
+    -- so the difference quotient ((ti)⁻¹)(U(t)x_ε - x_ε) factors through
+    -- real slopes of the antiderivative, which converge by FTC.
+    -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8; Pazy, Theorem 1.2.4
+    rw [dense_iff_closure_eq]
+    ext x
+    simp only [Set.mem_univ, iff_true]
+    rw [Metric.mem_closure_iff]
+    intro ε hε
+    -- Abbreviations
+    set f : ℝ → H := fun s => (G.U s).toClm x with hf_def
+    set F : ℝ → H := fun t => ∫ s in (0 : ℝ)..t, f s with hF_def
+    have hf_cont : Continuous f := G.strong_continuity x
+    have hf0 : f 0 = x := by
+      simp only [hf_def, G.map_zero]
+      exact ContinuousLinearMap.id_apply x
+    have hF0 : F 0 = 0 := by
+      simp [hF_def, intervalIntegral.integral_same]
+    have hf_ii : ∀ a b, IntervalIntegrable f volume a b :=
+      fun a b => hf_cont.intervalIntegrable a b
+    -- FTC at 0: F has full derivative f(0) = x at 0
+    have hF_deriv0 : HasDerivAt F x 0 := by
+      rw [← hf0]
+      exact intervalIntegral.integral_hasDerivAt_right
+        (hf_ii 0 0)
+        hf_cont.aestronglyMeasurable.stronglyMeasurableAtFilter
+        hf_cont.continuousAt
+    -- Slope convergence: t⁻¹ F(t) → x as t → 0 in {0}ᶜ
+    have hslope0 : Filter.Tendsto (slope F 0)
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds x) :=
+      hasDerivAt_iff_tendsto_slope.mp hF_deriv0
+    -- slope F 0 t = t⁻¹ • F(t) since F(0) = 0
+    have hslope_eq : ∀ t : ℝ, slope F 0 t = (t⁻¹ : ℝ) • F t := by
+      intro t; simp [slope, hF0]
+    -- So t⁻¹ • F(t) → x as t → 0 in {0}ᶜ
+    have hsmulF : Filter.Tendsto (fun t : ℝ => (t⁻¹ : ℝ) • F t)
+        (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds x) :=
+      hslope0.congr (fun t => hslope_eq t)
+    -- Restrict to Ioi 0 (positive side) to pick a good δ
+    have hsmulF_pos : Filter.Tendsto (fun t : ℝ => (t⁻¹ : ℝ) • F t)
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds x) :=
+      hsmulF.mono_left (nhdsWithin_mono _ (fun t ht =>
+        Set.mem_compl_singleton_iff.mpr (Set.mem_Ioi.mp ht).ne'))
+    rw [Metric.tendsto_nhdsWithin_nhds] at hsmulF_pos
+    obtain ⟨δ, hδ_pos, hδ⟩ := hsmulF_pos ε hε
+    set δ' := δ / 2
+    have hδ'_pos : (0 : ℝ) < δ' := half_pos hδ_pos
+    set x_a := (δ'⁻¹ : ℝ) • F δ'
+    have hclose : dist x_a x < ε :=
+      hδ (Set.mem_Ioi.mpr hδ'_pos)
+        (by rw [Real.dist_eq, sub_zero, abs_of_pos hδ'_pos]
+            exact half_lt_self hδ_pos)
+    -- FTC at δ': F has full derivative f(δ') at δ'
+    have hF_deriv_δ' : HasDerivAt F (f δ') δ' :=
+      intervalIntegral.integral_hasDerivAt_right
+        (hf_ii 0 δ')
+        hf_cont.aestronglyMeasurable.stronglyMeasurableAtFilter
+        hf_cont.continuousAt
+    -- Slope convergence at δ'
+    have hslope_δ' : Filter.Tendsto (slope F δ')
+        (nhdsWithin δ' {δ'}ᶜ) (nhds (f δ')) :=
+      hasDerivAt_iff_tendsto_slope.mp hF_deriv_δ'
+    refine ⟨x_a, ?_, by rwa [dist_comm]⟩
+    -- Show x_a ∈ generator domain
+    change ∃ (y : H), Filter.Tendsto
+        (fun (t : ℝ) => ((↑t : ℂ) * Complex.I)⁻¹ •
+          ((G.U t).toClm x_a - x_a))
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds y)
+    -- The limit will be δ'⁻¹ • (-I) • (U(δ')x - x)
+    -- = δ'⁻¹ • (-I) • (f(δ') - f(0))
+    -- Factor: ((ti)⁻¹) • v = (-I) • (t⁻¹ • v)
+    -- So we need: Tendsto (fun t => t⁻¹ • (U(t)x_a - x_a)) ... (nhds z)
+    -- for z = δ'⁻¹ (f(δ') - f(0))
+    -- then y = (-I) • z
+    -- Step 1: U(t)(F(δ')) = ∫_t^{t+δ'} f du for any t ∈ ℝ
+    have hUF : ∀ t : ℝ,
+        (G.U t).toClm (F δ') = ∫ u in t..t + δ', f u := by
+      intro t
+      -- CLM commutes with integral
+      have step1 : (G.U t).toClm (F δ') =
+          ∫ s in (0 : ℝ)..δ', (G.U t).toClm (f s) := by
+        rw [hF_def]
+        exact (ContinuousLinearMap.intervalIntegral_comp_comm
+          (G.U t).toClm (hf_ii 0 δ')).symm
+      -- Group law: U(t)(f(s)) = f(t+s)
+      have step2 : ∫ s in (0 : ℝ)..δ', (G.U t).toClm (f s) =
+          ∫ s in (0 : ℝ)..δ', f (t + s) := by
+        apply intervalIntegral.integral_congr
+        intro s _
+        simp only [hf_def]
+        rw [← ContinuousLinearMap.comp_apply, ← G.map_add t s]
+      -- Change of variable: ∫₀^δ' f(t+s) ds = ∫_t^{t+δ'} f(u) du
+      have step3 : ∫ s in (0 : ℝ)..δ', f (t + s) =
+          ∫ u in t..t + δ', f u := by
+        rw [intervalIntegral.integral_comp_add_left f t]
+        simp [add_zero]
+      rw [step1, step2, step3]
+    -- Step 2: U(t)(F(δ')) - F(δ') = ∫_ε^{ε+t} f - ∫_0^t f
+    -- (with ε = δ' here)
+    have hUF_diff : ∀ t : ℝ,
+        (G.U t).toClm (F δ') - F δ' =
+        (∫ u in δ'..δ' + t, f u) - (∫ u in (0 : ℝ)..t, f u) := by
+      intro t
+      rw [hUF t]
+      -- ∫_t^{t+δ'} = ∫_t^0 + ∫_0^δ' + ∫_δ'^{δ'+t}
+      -- but simpler: ∫_t^{t+δ'} = ∫_t^δ' + ∫_δ'^{δ'+t}
+      -- and F(δ') = ∫_0^δ' = ∫_0^t + ∫_t^δ'
+      -- So: ∫_t^{t+δ'} - F(δ') = ∫_δ'^{δ'+t} - ∫_0^t
+      have hsplit1 : ∫ u in t..t + δ', f u =
+          (∫ u in t..δ', f u) + (∫ u in δ'..δ' + t, f u) := by
+        rw [show t + δ' = δ' + t from by ring]
+        exact (intervalIntegral.integral_add_adjacent_intervals
+          (hf_ii t δ') (hf_ii δ' (δ' + t))).symm
+      have hsplit2 : F δ' = (∫ u in (0 : ℝ)..t, f u) +
+          (∫ u in t..δ', f u) := by
+        rw [hF_def]
+        exact (intervalIntegral.integral_add_adjacent_intervals
+          (hf_ii 0 t) (hf_ii t δ')).symm
+      rw [hsplit1, hsplit2]; abel
+    -- Integral splitting: ∫_a^b f = F(b) - F(a)
+    have hintegral_eq : ∀ a b : ℝ, ∫ u in a..b, f u = F b - F a := by
+      intro a b
+      have hsplit : (∫ u in (0 : ℝ)..a, f u) + (∫ u in a..b, f u) = F b :=
+        intervalIntegral.integral_add_adjacent_intervals
+          (hf_ii 0 a) (hf_ii a b)
+      have hFa : (∫ u in (0 : ℝ)..a, f u) = F a := rfl
+      rw [hFa] at hsplit
+      -- hsplit : F a + ∫_a^b f = F b
+      -- So ∫_a^b f = F b - F a
+      have := congr_arg (· - F a) hsplit
+      simp only [add_sub_cancel_left] at this
+      exact this
+    -- Step 3: Factor the Stone quotient through real slopes
+    -- ((ti)⁻¹) • (U(t)x_a - x_a) = (-I) • (t⁻¹ • (U(t)x_a - x_a))
+    -- and t⁻¹ • (U(t)x_a - x_a) = δ'⁻¹ • t⁻¹ • (U(t)(F(δ')) - F(δ'))
+    -- = δ'⁻¹ • (slope F δ' (δ'+t) - slope F 0 t)
+    -- → δ'⁻¹ • (f(δ') - f(0)) = δ'⁻¹ • (U(δ')x - x)
+    -- Compute the real-valued difference quotient
+    have hreal_quot : ∀ t : ℝ, t ≠ 0 →
+        (t⁻¹ : ℝ) • ((G.U t).toClm x_a - x_a) =
+        (δ'⁻¹ : ℝ) • ((slope F δ' (δ' + t)) -
+                        (slope F 0 t)) := by
+      intro t _
+      -- x_a = δ'⁻¹ • F(δ')
+      change (t⁻¹ : ℝ) • ((G.U t).toClm ((δ'⁻¹ : ℝ) • F δ') -
+          (δ'⁻¹ : ℝ) • F δ') = _
+      -- U(t) commutes with real scalars
+      have hU_smul : (G.U t).toClm ((δ'⁻¹ : ℝ) • F δ') =
+          (δ'⁻¹ : ℝ) • (G.U t).toClm (F δ') := by
+        rw [show (δ'⁻¹ : ℝ) • F δ' = (↑(δ'⁻¹ : ℝ) : ℂ) • F δ' from
+            (Complex.coe_smul δ'⁻¹ (F δ')).symm]
+        rw [(G.U t).toClm.map_smul]
+        exact Complex.coe_smul δ'⁻¹ _
+      rw [hU_smul, ← smul_sub, smul_comm (t⁻¹ : ℝ) (δ'⁻¹ : ℝ)]
+      rw [hUF_diff t]
+      -- Rewrite integrals as differences of F
+      rw [hintegral_eq δ' (δ' + t), hintegral_eq 0 t, hF0, sub_zero]
+      -- Now goal: t⁻¹ • (F(δ'+t) - F(δ') - (F(t))) = slope F δ' (δ'+t) - slope F 0 t
+      simp only [slope, vsub_eq_sub, hF0, sub_zero]
+      rw [show δ' + t - δ' = t from by ring]
+      rw [smul_sub]
+    -- Step 4: The real slope converges
+    -- slope F δ' (δ' + t) → f(δ') as t → 0 (by FTC at δ')
+    -- slope F 0 t → f(0) = x as t → 0 (by FTC at 0)
+    -- Slope of F at δ' via (δ'+t) as t → 0
+    have hlim1 : Filter.Tendsto (fun t : ℝ => slope F δ' (δ' + t))
+        (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds (f δ')) := by
+      -- slope F δ' converges to f(δ') as the second argument → δ', in {δ'}ᶜ
+      -- Compose with t ↦ δ' + t: nhdsWithin 0 {0}ᶜ → nhdsWithin δ' {δ'}ᶜ
+      have hmap : Filter.Tendsto (fun t : ℝ => δ' + t)
+          (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhdsWithin δ' {δ'}ᶜ) := by
+        apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
+        · -- δ' + t → δ' as t → 0
+          apply Filter.Tendsto.mono_left _ nhdsWithin_le_nhds
+          change Filter.Tendsto (fun t : ℝ => δ' + t) (nhds 0) (nhds δ')
+          have : Filter.Tendsto (fun t : ℝ => δ' + t) (nhds 0) (nhds (δ' + 0)) :=
+            tendsto_const_nhds.add Filter.tendsto_id
+          rwa [add_zero] at this
+        · -- Eventually, δ' + t ∈ {δ'}ᶜ (i.e., t ≠ 0)
+          apply eventually_nhdsWithin_of_forall
+          intro t ht
+          simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at ht ⊢
+          intro h; exact ht (by linarith)
+      exact hslope_δ'.comp hmap
+    have hlim2 : Filter.Tendsto (fun t : ℝ => slope F 0 t)
+        (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds x) :=
+      hslope0
+    -- Combined real slope limit
+    have hlim_real : Filter.Tendsto
+        (fun t : ℝ => (δ'⁻¹ : ℝ) • ((slope F δ' (δ' + t)) - (slope F 0 t)))
+        (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds ((δ'⁻¹ : ℝ) • (f δ' - x))) :=
+      (hlim1.sub hlim2).const_smul (δ'⁻¹ : ℝ)
+    -- Transport to the actual difference quotient via eventual equality
+    have hlim_t_inv : Filter.Tendsto
+        (fun t : ℝ => (t⁻¹ : ℝ) • ((G.U t).toClm x_a - x_a))
+        (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds ((δ'⁻¹ : ℝ) • (f δ' - x))) := by
+      apply hlim_real.congr'
+      apply Filter.EventuallyEq.symm
+      apply eventually_nhdsWithin_of_forall
+      intro t ht
+      simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at ht
+      exact hreal_quot t ht
+    -- Step 5: Factor through (-I) to get the Stone generator quotient
+    set z := (δ'⁻¹ : ℝ) • (f δ' - x) with hz_def
+    refine ⟨(-Complex.I) • z, ?_⟩
+    have hfactor : ∀ t : ℝ,
+        ((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm x_a - x_a) =
+        (-Complex.I) • ((t⁻¹ : ℝ) • ((G.U t).toClm x_a - x_a)) := by
+      intro t
+      rw [mul_inv_rev, Complex.inv_I, mul_smul]
+      congr 1
+      rw [show (↑t : ℂ)⁻¹ = ↑(t⁻¹ : ℝ) from (Complex.ofReal_inv t).symm]
+      exact Complex.coe_smul t⁻¹ _
+    simp_rw [hfactor]
+    exact hlim_t_inv.const_smul (-Complex.I)
   toFun := {
     toFun := fun x => x.property.choose
     map_add' := fun x₁ x₂ => by
