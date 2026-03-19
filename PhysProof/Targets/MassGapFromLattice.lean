@@ -241,6 +241,43 @@ noncomputable def transferMatrix {G : Type*}
   --   exponential of Wilson action.
   -- REFERENCE: Osterwalder & Seiler (1978)
 
+/-! ### Operator logarithm (sub-sorry for lattice Hamiltonian) -/
+
+/-- The operator logarithm of the transfer matrix.
+
+    For a bounded positive operator T on a Hilbert space, log T is
+    defined via the spectral theorem / functional calculus:
+      log T = ∫ log(λ) dE(λ)
+    where E is the spectral measure of T. Equivalently, for compact T
+    with spectral decomposition T = Σ λ_n |e_n⟩⟨e_n|,
+      log T = Σ (log λ_n) |e_n⟩⟨e_n|
+
+    This is well-defined when T is strictly positive (all eigenvalues > 0),
+    which holds for the transfer matrix since exp(-S) > 0 everywhere.
+
+    **Reference:** Reed & Simon, Methods of Modern Mathematical Physics,
+    Vol. I, Section VII.3 (functional calculus for bounded operators) -/
+noncomputable def operatorLogTransferMatrix {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [CompactSimpleLieGroup G]
+    {N : ℕ} (β : ℝ) :
+    TimesliceHilbert G N → TimesliceHilbert G N :=
+  sorry
+  -- SORRY STATUS: Operator logarithm of the transfer matrix
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Use functional calculus for bounded positive operators.
+  --   The transfer matrix T is positive and bounded (compact, even),
+  --   so log T is defined via the spectral decomposition:
+  --     T = Σ_n λ_n |e_n⟩⟨e_n|  ⟹  log T = Σ_n (log λ_n) |e_n⟩⟨e_n|
+  --   Requires:
+  --   1. TimesliceHilbert as an actual Hilbert space (inner product from Haar)
+  --   2. T as a compact self-adjoint operator on that space
+  --   3. Spectral theorem for compact self-adjoint operators
+  --   4. Functional calculus: f(T) for continuous f on spectrum(T)
+  -- DEPENDENCIES: transferMatrix must be defined (sorry'd in this file)
+  -- REFERENCE: Reed & Simon, Vol. I, Thm VII.1 (functional calculus);
+  --   Dunford & Schwartz, Part II, Ch. X (operational calculus)
+
 /-! ### Lattice Hamiltonian and mass gap -/
 
 /-- The lattice Hamiltonian H = -(1/a) log T.
@@ -256,6 +293,10 @@ noncomputable def transferMatrix {G : Type*}
     ground state energy is E_0 = -(1/a) log(lambda_0) and the mass
     gap is E_1 - E_0 = -(1/a) log(lambda_1/lambda_0).
 
+    **Construction:** We define H pointwise as H ψ = -(1/a) * (log T) ψ,
+    where log T is the operator logarithm of the transfer matrix
+    (defined via functional calculus / spectral decomposition).
+
     **Reference:** Kogut & Susskind (1975);
     Montvay & Munster, *Quantum Fields on a Lattice*, Ch. 4 -/
 noncomputable def latticeHamiltonian {G : Type*}
@@ -263,17 +304,68 @@ noncomputable def latticeHamiltonian {G : Type*}
     [CompactSpace G] [CompactSimpleLieGroup G]
     {N : ℕ} (_β _a : ℝ) :
     TimesliceHilbert G N → TimesliceHilbert G N :=
+  -- H = -(1/a) log T
+  -- The operator logarithm log T is factored into operatorLogTransferMatrix.
+  -- We scale pointwise by -(1/a).
+  fun ψ cfg => -(1 / (_a : ℂ)) * operatorLogTransferMatrix (N := N) _β ψ cfg
+
+/-! ### Transfer matrix eigenvalues (sub-sorrys for lattice mass gap) -/
+
+/-- The largest eigenvalue λ₀ of the transfer matrix T.
+
+    For a compact positive self-adjoint operator T on L²(G^{3N³}, Haar),
+    the spectral theorem guarantees T has a largest eigenvalue λ₀ > 0
+    (the operator norm). For the Wilson transfer matrix, λ₀ > 0 because
+    the kernel exp(-S) is strictly positive everywhere on the compact
+    configuration space.
+
+    The Perron-Frobenius theorem further guarantees that λ₀ is simple
+    (non-degenerate) because the kernel is strictly positive, making T
+    a positivity-improving operator.
+
+    **Reference:** Seiler (1982), Theorem 2.1;
+    Reed & Simon, Vol. IV, Theorem XIII.43 -/
+noncomputable def transferMatrix_largestEigenvalue {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [CompactSimpleLieGroup G]
+    {N : ℕ} (β : ℝ) : ℝ :=
   sorry
-  -- SORRY STATUS: Lattice Hamiltonian definition
-  -- DIFFICULTY: Medium
-  -- STRATEGY: H = -(1/a) log T where T is the transfer matrix.
-  --   Requires operator logarithm via functional calculus for
-  --   bounded positive operators.
-  --   For the finite lattice case, T is a compact operator on a
-  --   separable Hilbert space, so log T can be defined via the
-  --   spectral decomposition T = sum lambda_n |n><n|
-  --   giving log T = sum (log lambda_n) |n><n|.
-  -- REFERENCE: Kogut & Susskind (1975)
+  -- SORRY STATUS: Largest eigenvalue of transfer matrix
+  -- DIFFICULTY: Medium-Hard
+  -- STRATEGY: For a compact self-adjoint operator T on a Hilbert space,
+  --   the largest eigenvalue equals the operator norm: λ₀ = ‖T‖.
+  --   Requires: TimesliceHilbert as a Hilbert space with T as a bounded
+  --   self-adjoint operator on it.
+  -- DEPENDENCIES: transferMatrix, Hilbert space structure on TimesliceHilbert
+  -- REFERENCE: Reed & Simon, Vol. I, Thm VI.16
+
+/-- The second-largest eigenvalue λ₁ of the transfer matrix T.
+
+    For a compact self-adjoint operator T with simple largest eigenvalue λ₀
+    (guaranteed by Perron-Frobenius), the second-largest eigenvalue λ₁ < λ₀
+    is the supremum of ⟨ψ, Tψ⟩/⟨ψ,ψ⟩ over ψ orthogonal to the ground state.
+    Equivalently, λ₁ = sup{|λ| : λ ∈ σ(T) ∖ {λ₀}}.
+
+    The ratio λ₁/λ₀ < 1 controls the exponential decay rate of correlations
+    and determines the mass gap via Δ = -(1/a) log(λ₁/λ₀).
+
+    **Reference:** Seiler (1982), Theorem 2.1;
+    Reed & Simon, Vol. I, Thm VI.15-16 -/
+noncomputable def transferMatrix_secondEigenvalue {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [CompactSimpleLieGroup G]
+    {N : ℕ} (β : ℝ) : ℝ :=
+  sorry
+  -- SORRY STATUS: Second-largest eigenvalue of transfer matrix
+  -- DIFFICULTY: Medium-Hard
+  -- STRATEGY: Use the min-max characterization (Courant-Fischer):
+  --   λ₁ = sup_{ψ ⊥ e₀} ⟨ψ, Tψ⟩/⟨ψ,ψ⟩
+  --   where e₀ is the ground-state eigenvector of T.
+  --   Requires: Spectral theory for compact self-adjoint operators,
+  --   existence and isolation of eigenvalues.
+  -- DEPENDENCIES: transferMatrix, transferMatrix_largestEigenvalue,
+  --   Hilbert space structure on TimesliceHilbert
+  -- REFERENCE: Reed & Simon, Vol. I, Thm VI.15 (Courant-Fischer)
 
 /-- The lattice mass gap: the energy difference between the ground
     state and the first excited state of the lattice Hamiltonian.
@@ -287,21 +379,20 @@ noncomputable def latticeHamiltonian {G : Type*}
 
     For a finite lattice with compact gauge group G, the
     configuration space G^{3N^3} is compact and T is trace-class,
-    so the spectrum is discrete and the gap is well-defined. -/
+    so the spectrum is discrete and the gap is well-defined.
+
+    **Construction:** We define the mass gap directly from the two
+    largest eigenvalues of the transfer matrix, using the standard
+    formula Δ = -(1/a) log(λ₁/λ₀). The eigenvalues are extracted
+    via `transferMatrix_largestEigenvalue` and
+    `transferMatrix_secondEigenvalue` (both sorry'd pending spectral
+    theory for compact operators on L²(G^{3N³}, Haar)). -/
 noncomputable def latticeMassGap {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [CompactSimpleLieGroup G]
     {N : ℕ} (_β _a : ℝ) : ℝ :=
-  sorry
-  -- SORRY STATUS: Lattice mass gap definition
-  -- DIFFICULTY: Medium
-  -- STRATEGY: gap(H) = E_1 - E_0 where E_0, E_1 are the two
-  --   smallest eigenvalues of H, equivalently
-  --   gap = -(1/a) log(lambda_1/lambda_0) where lambda_0 >= lambda_1
-  --   are the two largest eigenvalues of the transfer matrix T.
-  --   Requires: spectral theory for compact operators, existence of
-  --   eigenvalues.
-  -- REFERENCE: Seiler (1982)
+  -(1 / _a) * Real.log (transferMatrix_secondEigenvalue (G := G) (N := N) _β /
+                         transferMatrix_largestEigenvalue (G := G) (N := N) _β)
 
 /-! ### Key theorems (all sorry'd) -/
 
