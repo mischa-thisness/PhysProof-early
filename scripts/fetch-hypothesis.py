@@ -2,6 +2,8 @@
 """fetch-hypothesis.py — Pull Hypothesis annotations tagged 'phys' for session briefing.
 
 Fetches all annotations with tag 'phys', outputs markdown, then retags as 'phys-ingested'.
+Maintains a local ledger (.hypothesis-ingested-ids) so annotations are never re-ingested
+even if the API retag fails.
 
 Usage:
     python3 scripts/fetch-hypothesis.py                  # Print markdown to stdout
@@ -20,6 +22,7 @@ import urllib.error
 API_BASE = "https://api.hypothes.is/api"
 TAG = "phys"
 INGESTED_TAG = "phys-ingested"
+LEDGER_FILE = os.path.join(os.path.dirname(__file__), "..", ".hypothesis-ingested-ids")
 
 
 def get_token():
@@ -36,6 +39,22 @@ def get_token():
         except FileNotFoundError:
             pass
     return token
+
+
+def load_ingested_ids():
+    """Load set of annotation IDs we've already ingested (local ledger)."""
+    try:
+        with open(LEDGER_FILE) as f:
+            return set(line.strip() for line in f if line.strip())
+    except FileNotFoundError:
+        return set()
+
+
+def save_ingested_ids(ids):
+    """Append newly ingested IDs to the local ledger."""
+    with open(LEDGER_FILE, "a") as f:
+        for ann_id in ids:
+            f.write(ann_id + "\n")
 
 
 def api_request(method, path, token, data=None):
@@ -63,7 +82,9 @@ def api_request(method, path, token, data=None):
 
 
 def fetch_annotations(token):
-    """Fetch annotations tagged 'phys', excluding any already tagged 'phys-ingested'."""
+    """Fetch annotations tagged 'phys', excluding already-ingested (by tag OR local ledger)."""
+    ingested_ids = load_ingested_ids()
+
     annotations = []
     offset = 0
     while True:
@@ -78,11 +99,20 @@ def fetch_annotations(token):
         if len(annotations) >= result.get("total", 0):
             break
         offset += len(result["rows"])
-    # Exclude annotations that already have the ingested tag (retag may have partially failed,
-    # or the API returned them because they still have both tags)
-    filtered = [a for a in annotations if INGESTED_TAG not in a.get("tags", [])]
-    if len(filtered) < len(annotations):
-        skipped = len(annotations) - len(filtered)
+
+    # Filter out: already has phys-ingested tag, OR already in local ledger
+    filtered = []
+    skipped = 0
+    for a in annotations:
+        ann_id = a.get("id", "")
+        if INGESTED_TAG in a.get("tags", []):
+            skipped += 1
+        elif ann_id in ingested_ids:
+            skipped += 1
+        else:
+            filtered.append(a)
+
+    if skipped:
         print(f"({skipped} already-ingested annotations skipped)", file=sys.stderr)
     return filtered
 
@@ -223,16 +253,24 @@ def main():
     print(format_markdown(annotations))
 
     if not annotations:
+        # Clear stale inbox from previous session
+        inbox_path = os.path.join(os.path.dirname(__file__), "..", ".hypothesis-inbox.json")
+        if os.path.exists(inbox_path):
+            os.remove(inbox_path)
         return
 
     # Save for session reference
     save_annotations_file(annotations)
 
+    # Record IDs in local ledger BEFORE retag — survives retag failures
+    new_ids = [a["id"] for a in annotations if "id" in a]
+    save_ingested_ids(new_ids)
+
     # Emit events to dashboard
     if emit_session:
         emit_events(annotations, emit_session)
 
-    # Retag as ingested
+    # Retag as ingested (best-effort — local ledger is the real guard)
     if do_retag:
         retagged = 0
         for ann in annotations:

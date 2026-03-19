@@ -546,12 +546,17 @@ Always keep in mind: **physical realism vs mathematical abstraction**. A definit
 The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** — each session should build on prior sessions, avoid repeating mistakes, and expand the frontier of what's been formally verified. The session journal, sorry-db, and this audit protocol are the institutional memory.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-18T21:26:30-06:00 -->
+<!-- Last updated: 2026-03-18T22:15:51-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully (8194 jobs).
+- PhysProof.Analysis.UnboundedOperator.Semigroup
+- PhysProof.Physics.Classical.Lagrangian
+- PhysProof.Physics.Quantum.HarmonicOscillator
+- PhysProof.Algebra.LieGroup.MatrixLieGroup
+error: build failed
+build not run
 
 ### Sorry Stats
 - Open: 121
@@ -562,24 +567,26 @@ Build completed successfully (8194 jobs).
 - Stuck: 0
 
 ### Recently Proven
-- `action_stationary_iff_eulerLagrange` — session 066 (statement fixed to quantify over all intervals)
-- `ehrenfest` — session 066 (HilbertSpaceQM.lean now sorry-free)
-- `born_rule_preserved` — session 066
-- `generator.domain_dense` — session 066 (Pazy 1.2.4 approximate identities)
-- `rotation_symmetry_implies_angular_momentum_conservation` — session 065
-- `coherentState_eigenstate` — session 065
-- `schwarz_fderiv_apply` — session 065
-- `maxwellAction_eq_yangMills` — session 064
-- `hermiteFunction_eigenstate` — session 064
-- `hodgeStar_hodgeStar` — session 064
-- `liealgebra_dim` (SO(n) and SU(n)) — session 064
+- `plv` — session 038
+- `plv_char` — session 038
+- `plv_close` — session 038
+- `plv_open` — session 038
+- `bind_map_cons` — session 038
+- `plv_prepend` — session 038
+- 9 sorrys in MatrixLieGroup.lean — session 013
+- `spectrum_eq_union` — session 012
+- `resolvent_identity` — session 012
+- `spectrum_real (Spectrum.lean)` — session 009
+- `residualSpectrum_empty_of_isSelfAdjoint (Spectrum.lean)` — session 009
+- `IsSymmetric.norm_shiftByScalar_le (Spectrum.lean)` — session 006
 
 ### Sessions Completed
-       66 sessions
+       65 sessions
 
 ### Next Priority
-1. Attempt `bianchi_identity` with a cleaner fderiv approach
-2. Prove `first_variation_formula` (Lagrangian.lean) — last sorry in EL chain
+1. Attempt `bianchi_identity` with cleaner fderiv approach
+2. Prove `first_variation_formula` — last sorry in the EL chain
 3. Attack FockSpace infrastructure: `BosonNParticleSpace.instNormedAddCommGroup`
 4. Try `coherentState_eigenstate` helper sorrys (csInnerSeries_summable etc.)
 5. Prove `center_finite` or `killingForm_negative_definite` (CompactSimple.lean)
+6. Consider reformulating `ehrenfest` with i*[A,H] for a physically meaningful statement

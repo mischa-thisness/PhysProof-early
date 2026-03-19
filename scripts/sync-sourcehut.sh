@@ -8,6 +8,7 @@
 set -euo pipefail
 REMOTE="sourcehut"
 REF="refs/sourcehut-sync"
+MAIN_REF="refs/sourcehut-main"  # tracks which main commit was last synced
 MAIN="main"
 KEEP_PATTERN='^(PhysProof/.*\.lean$|PhysProof\.lean$|lakefile\.toml$|lean-toolchain$|lake-manifest\.json$|JOURNAL/.*\.md$|README\.md$|CLAUDE\.md$|GEMINI.*\.md$|LICENSE$|\.sorry-db$|Makefile$|\.github/workflows/lean_action_ci\.yml$)'
 # Check remote exists
@@ -40,18 +41,27 @@ filter_tree() {
 if git rev-parse --verify "$REF" >/dev/null 2>&1; then
   PREV_COMMIT=$(git rev-parse "$REF")
 
-  # Find which main commit the last sync corresponds to.
-  # Walk back through main looking for the commit whose filtered tree
-  # matches the last sync's tree.
-  PREV_TREE=$(git rev-parse "${PREV_COMMIT}^{tree}")
+  # Fast path: use stored main-commit ref if available
   LAST_SYNCED=""
-  for sha in $(git rev-list --reverse "$MAIN" | tac | head -50); do
-    candidate_tree=$(filter_tree "$sha")
-    if [ "$candidate_tree" = "$PREV_TREE" ]; then
-      LAST_SYNCED="$sha"
-      break
+  if git rev-parse --verify "$MAIN_REF" >/dev/null 2>&1; then
+    CANDIDATE=$(git rev-parse "$MAIN_REF")
+    # Verify it's still an ancestor of main
+    if git merge-base --is-ancestor "$CANDIDATE" "$MAIN" 2>/dev/null; then
+      LAST_SYNCED="$CANDIDATE"
     fi
-  done
+  fi
+
+  # Slow fallback: tree-match (only needed for first run after this upgrade)
+  if [ -z "$LAST_SYNCED" ]; then
+    PREV_TREE=$(git rev-parse "${PREV_COMMIT}^{tree}")
+    for sha in $(git rev-list "$MAIN" | head -50); do
+      candidate_tree=$(filter_tree "$sha")
+      if [ "$candidate_tree" = "$PREV_TREE" ]; then
+        LAST_SYNCED="$sha"
+        break
+      fi
+    done
+  fi
 
   if [ -z "$LAST_SYNCED" ]; then
     # Fallback: can't find matching commit, sync from tip only
@@ -121,8 +131,9 @@ if [ "$SYNCED" -eq 0 ]; then
   exit 0
 fi
 
-# Update local ref
+# Update local refs: sync ref + main-commit tracker
 git update-ref "$REF" "$PREV_COMMIT"
+git update-ref "$MAIN_REF" "$(git rev-parse "$MAIN")"
 
 # Push to SourceHut
 echo "→ Pushing to SourceHut..."

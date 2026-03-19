@@ -242,6 +242,10 @@ def main():
     print(format_markdown(annotations))
 
     if not annotations:
+        # Clear stale inbox from previous session
+        default_inbox = os.path.join(os.path.dirname(__file__), "..", ".hypothesis-docs-inbox.json")
+        if os.path.exists(default_inbox):
+            os.remove(default_inbox)
         return
 
     # Write structured output for report pipeline

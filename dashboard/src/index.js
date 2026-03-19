@@ -3613,7 +3613,8 @@ function renderLegend() {
   html += '<div class="legend-item"><span style="color:#1D9E75;font-weight:700">\u2713</span> proven</div>';
   html += '<div class="legend-item"><span style="color:#D4A017">\u26A1</span> axiomatized</div>';
   html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:1.5px;background:#BA7517;border-radius:1px;vertical-align:middle"></span> selected</div>';
-  html += '<div class="legend-item" style="margin-left:8px"><span style="display:inline-block;width:18px;height:1.5px;background:#D97706;border-radius:1px;vertical-align:middle;border-top:1px dashed #D97706"></span> audit gap</div>';
+  html += '<div class="legend-item" style="margin-left:8px"><span style="display:inline-block;width:18px;height:2px;background:#3B82F6;border-radius:1px;vertical-align:middle"></span> critical path</div>';
+  html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:1.5px;background:#D97706;border-radius:1px;vertical-align:middle;border-top:1px dashed #D97706"></span> audit gap</div>';
   html += '</div>';
   legendEl.innerHTML = html;
 }

@@ -248,8 +248,3 @@ theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfA
 
 end PhysProof
 
--- ============================================================
--- Sorry regression guards (auto-generated from .sorry-db)
-namespace PhysProof
-end PhysProof
--- ============================================================

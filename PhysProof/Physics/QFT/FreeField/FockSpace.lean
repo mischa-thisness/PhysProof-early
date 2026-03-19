@@ -779,8 +779,3 @@ end FermiFockSpace
 
 end PhysProof
 
--- ============================================================
--- Sorry regression guards (auto-generated from .sorry-db)
-namespace PhysProof
-end PhysProof
--- ============================================================

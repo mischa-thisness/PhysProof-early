@@ -33,13 +33,16 @@ D7_RESET="${D7_RESET:-0}"
 # If no explicit limit values provided, auto-query the OAuth API
 if [ "$H5_TOTAL" -eq 0 ] 2>/dev/null && [ "$D7_TOTAL" -eq 0 ] 2>/dev/null; then
     if [ -x "$DIR/usage-stats.sh" ]; then
-        API_JSON=$("$DIR/usage-stats.sh" --json 2>/dev/null || echo '{}')
+        API_JSON_FILE=$(mktemp /tmp/physproof-api-XXXXXX.json)
+        trap "rm -f '$API_JSON_FILE'" EXIT
+        "$DIR/usage-stats.sh" --json > "$API_JSON_FILE" 2>/dev/null || echo '{}' > "$API_JSON_FILE"
         # Parse the JSON and convert utilization percentages to used/total=100
         eval "$(python3 -c "
 import json, sys, datetime
 
 try:
-    d = json.loads('''$API_JSON''')
+    with open(sys.argv[1]) as f:
+        d = json.load(f)
 except:
     d = {}
 
@@ -75,7 +78,8 @@ for var, iso in [('H5_RESET', h5_reset_iso), ('D7_RESET', d7_reset_iso)]:
             print(f'{var}=0')
     else:
         print(f'{var}=0')
-" 2>/dev/null)" 2>/dev/null || true
+" "$API_JSON_FILE" 2>/dev/null)" 2>/dev/null || true
+        rm -f "$API_JSON_FILE"
     fi
 fi
 

@@ -143,7 +143,7 @@ COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && echo "  Committed" || {
     fi
 }
 
-echo "-> [6b/9] Pushing to Forgejo..."
+echo "-> [6b/11] Pushing to Forgejo..."
 if git push origin main 2>&1; then
     echo "  ✅ Forgejo pushed ($(git rev-parse --short HEAD))"
 else

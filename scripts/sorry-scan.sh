@@ -162,12 +162,11 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
                 type_str = rest[type_start:type_start+100].strip()
                 # Extract the main type name (first identifier, possibly with args)
                 tm = re.match(r'(\w[\w.]*(?:\s+\w[\w.]*)?)', type_str)
-                inst_name = f'inst_{tm.group(1).replace(" ", "_")}' if tm else f'inst_L{line}'
+                # Always include line number for stability — type renames won't
+                # cause false "done" entries in .sorry-db
+                inst_name = f'inst_{tm.group(1).replace(" ", "_")}_L{line}' if tm else f'inst_L{line}'
             else:
                 inst_name = f'inst_L{line}'
-            # Ensure uniqueness by appending line number if name already used
-            if any(dn == inst_name for _, _, dn in decls):
-                inst_name = f'{inst_name}_L{line}'
             decls.append((line, 'instance', inst_name))
 
     decls.sort(key=lambda d: d[0])

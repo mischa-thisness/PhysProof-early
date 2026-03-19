@@ -116,11 +116,11 @@ if [ -f README.md ] && grep -q "Open sorrys" README.md; then
     OPEN_SORRYS=$(python3 -c "import json; print(json.load(open('.sorry-db')).get('stats',{}).get('total','?'))" 2>/dev/null || echo "?")
     DEF_COUNT=$(grep -rE "^(noncomputable )?def |^structure |^class |^instance " PhysProof/ --include="*.lean" 2>/dev/null | wc -l | tr -d ' ')
     THM_COUNT=$(grep -rE "^(protected )?theorem |^(protected )?lemma " PhysProof/ --include="*.lean" 2>/dev/null | wc -l | tr -d ' ')
-    sed -i '' "s/| Lean source files | .*/| Lean source files | $LEAN_FILES |/" README.md 2>/dev/null || true
-    sed -i '' "s/| Lines of Lean | .*/| Lines of Lean | ${LEAN_LINES} |/" README.md 2>/dev/null || true
-    sed -i '' "s/| Open sorrys | .*/| Open sorrys | ${OPEN_SORRYS} (precisely typed) |/" README.md 2>/dev/null || true
-    sed -i '' "s/| Development sessions | .*/| Development sessions | ${SESSION_COUNT} |/" README.md 2>/dev/null || true
-    sed -i '' "s/| Definitions & structures | .*/| Definitions \& structures | ${DEF_COUNT} |/" README.md 2>/dev/null || true
-    sed -i '' "s/| Theorems & lemmas | .*/| Theorems \& lemmas | ${THM_COUNT} |/" README.md 2>/dev/null || true
+    sed -i "s/| Lean source files | .*/| Lean source files | $LEAN_FILES |/" README.md 2>/dev/null || true
+    sed -i "s/| Lines of Lean | .*/| Lines of Lean | ${LEAN_LINES} |/" README.md 2>/dev/null || true
+    sed -i "s/| Open sorrys | .*/| Open sorrys | ${OPEN_SORRYS} (precisely typed) |/" README.md 2>/dev/null || true
+    sed -i "s/| Development sessions | .*/| Development sessions | ${SESSION_COUNT} |/" README.md 2>/dev/null || true
+    sed -i "s/| Definitions & structures | .*/| Definitions \& structures | ${DEF_COUNT} |/" README.md 2>/dev/null || true
+    sed -i "s/| Theorems & lemmas | .*/| Theorems \& lemmas | ${THM_COUNT} |/" README.md 2>/dev/null || true
     echo "README.md project status updated."
 fi
