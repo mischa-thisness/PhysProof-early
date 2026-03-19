@@ -7,7 +7,7 @@ blocks:
 blockedBy: unbounded_basic
 desc: Strongly continuous one-parameter semigroups and the Hille-Yosida generation theorem
 relevance: C₀-semigroups generalize unitary groups to dissipative systems. The Hille-Yosida theorem characterizes which operators generate semigroups. Used in constructive QFT for Euclidean (imaginary time) evolution.
-diffRationale: Mathlib has no C₀-semigroup theory. Requires: strong continuity, infinitesimal generator, Hille-Yosida resolvent conditions, and the exponential formula. Substantial (~800 lines) but well-documented in textbooks. generator_isClosed proved modulo integral identity; 4 open sorrys remain (generator domain_dense, semigroup_integral_identity, hille_yosida, lumer_phillips).
+diffRationale: Mathlib has no C₀-semigroup theory. Requires: strong continuity, infinitesimal generator, Hille-Yosida resolvent conditions, and the exponential formula. Substantial (~800 lines) but well-documented in textbooks. generator_isClosed proved modulo integral identity; 3 open sorrys remain (semigroup_integral_identity, hille_yosida, lumer_phillips). generator domain_dense proved via approximate identities (Pazy Thm 1.2.4).
 ref: Engel & Nagel, One-Parameter Semigroups, Ch. II
 url: https://en.wikipedia.org/wiki/C0-semigroup
 links:
@@ -158,6 +158,44 @@ def growthBound (S : C0Semigroup H) : ℝ :=
   sInf { w : ℝ | ∃ (M : ℝ), 1 ≤ M ∧
     ∀ (t : { r : ℝ // 0 ≤ r }), ‖S.T t‖ ≤ M * Real.exp (w * t.val) }
 
+/-- The semigroup law in terms of pointwise application: T(s)(T(t)(x)) = T(s+t)(x). -/
+theorem apply_comp (s t : { r : ℝ // 0 ≤ r }) (x : H) :
+    S.T s (S.T t x) = S.T ⟨s.val + t.val, add_nonneg s.property t.property⟩ x := by
+  have := congr_fun (congr_arg DFunLike.coe (S.map_add s t)) x
+  simp only [ContinuousLinearMap.comp_apply] at this
+  exact this.symm
+
+/-- Extension of the semigroup to all of ℝ by clamping negative times to 0.
+For t ≥ 0 this agrees with T(t); for t < 0 this is T(0) = I.
+This extension is convenient for using interval integral machinery. -/
+def TExtend (t : ℝ) : H →L[ℂ] H :=
+  S.T ⟨max t 0, le_max_right _ _⟩
+
+theorem TExtend_eq_T {t : ℝ} (ht : 0 ≤ t) :
+    S.TExtend t = S.T ⟨t, ht⟩ := by
+  simp only [TExtend]; congr 1; exact Subtype.ext (max_eq_left ht)
+
+theorem TExtend_zero : S.TExtend 0 = ContinuousLinearMap.id ℂ H := by
+  rw [TExtend_eq_T S (le_refl 0), S.map_zero]
+
+/-- The orbit map t ↦ TExtend(t) x is continuous for all x ∈ H. -/
+theorem TExtend_continuous_apply (x : H) :
+    Continuous (fun t => S.TExtend t x) := by
+  show Continuous (fun t => S.T ⟨max t 0, le_max_right t 0⟩ x)
+  exact (S.strong_continuity x).comp
+    ((continuous_id.max continuous_const).subtype_mk _)
+
+/-- T(h) applied to TExtend(s)(x) equals TExtend(h+s)(x) when h ≥ 0 and s ≥ 0. -/
+theorem T_comp_TExtend (h : ℝ) (hh : 0 ≤ h) (s : ℝ) (hs : 0 ≤ s) (x : H) :
+    S.T ⟨h, hh⟩ (S.TExtend s x) = S.TExtend (h + s) x := by
+  rw [S.TExtend_eq_T hs, S.TExtend_eq_T (by linarith : 0 ≤ h + s)]
+  exact S.apply_comp ⟨h, hh⟩ ⟨s, hs⟩ x
+
+/-- The orbit map is interval integrable on any bounded interval. -/
+theorem orbit_intervalIntegrable (y : H) (a b : ℝ) :
+    IntervalIntegrable (fun s => S.TExtend s y) volume a b :=
+  (S.TExtend_continuous_apply y).intervalIntegrable a b
+
 /-- The infinitesimal generator of a C₀-semigroup.
 
 The generator A is defined by:
@@ -215,14 +253,208 @@ def generator : UnboundedOperator H where
       exact Filter.Tendsto.const_smul hy c
   }
   domain_dense := by
-    sorry
-    -- SORRY STATUS: Domain of generator is dense
-    -- DIFFICULTY: hard
-    -- STRATEGY: Use approximate identities: for x in H,
-    --   x_e = (1/e) integral_0^e T(t)x dt lies in D(A) and x_e -> x as e -> 0.
-    --   The key is that A(x_e) = (1/e)(T(e)x - x) by the fundamental theorem
-    --   of calculus for the semigroup, so the limit defining A exists.
-    -- REFERENCE: Pazy, Theorem 1.2.4 (https://doi.org/10.1007/978-1-4612-5561-1)
+    -- Density of the generator domain via approximate identities (Pazy, Thm 1.2.4).
+    -- For x ∈ H, x_ε = (1/ε) ∫₀ᵉ T(s)x ds lies in D(A) and x_ε → x as ε → 0⁺.
+    rw [dense_iff_closure_eq]
+    ext x
+    simp only [Set.mem_univ, iff_true]
+    rw [Metric.mem_closure_iff]
+    intro ε hε
+    -- Abbreviations
+    set f : ℝ → H := fun s => S.TExtend s x with hf_def
+    set F : ℝ → H := fun t => ∫ s in (0 : ℝ)..t, f s with hF_def
+    have hf_cont : Continuous f := S.TExtend_continuous_apply x
+    have hf0 : f 0 = x := by
+      simp only [hf_def, S.TExtend_zero, ContinuousLinearMap.id_apply]
+    have hF0 : F 0 = 0 := by simp [hF_def, intervalIntegral.integral_same]
+    -- FTC at 0: F'(0) = f(0) = x, converting to slope convergence
+    have hF_deriv : HasDerivWithinAt F x (Set.Ici 0) 0 := by
+      rw [← hf0]
+      exact intervalIntegral.integral_hasDerivWithinAt_right
+        (hf_cont.intervalIntegrable 0 0)
+        hf_cont.aestronglyMeasurable.stronglyMeasurableAtFilter
+        hf_cont.continuousWithinAt
+    rw [hasDerivWithinAt_iff_tendsto_slope] at hF_deriv
+    rw [show (Set.Ici (0 : ℝ)) \ {0} = Set.Ioi 0 from by
+      ext t; simp only [Set.mem_diff, Set.mem_Ici, Set.mem_singleton_iff, Set.mem_Ioi]
+      exact ⟨fun ⟨h, hne⟩ => lt_of_le_of_ne h (Ne.symm hne),
+             fun h => ⟨le_of_lt h, ne_of_gt h⟩⟩] at hF_deriv
+    -- slope F 0 t = t⁻¹ • F(t)
+    have hslope_eq : ∀ t : ℝ, t ≠ 0 → slope F 0 t = t⁻¹ • F t := by
+      intro t _; simp [slope, hF0]
+    -- Pick δ with ‖δ⁻¹ • F(δ) - x‖ < ε
+    have hsmulF : Filter.Tendsto (fun t : ℝ => (t⁻¹ : ℝ) • F t)
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds x) := by
+      have : (fun t : ℝ => (t⁻¹ : ℝ) • F t) =ᶠ[nhdsWithin 0 (Set.Ioi 0)] slope F 0 := by
+        apply eventually_nhdsWithin_of_forall
+        intro t ht
+        exact (hslope_eq t (ne_of_gt (Set.mem_Ioi.mp ht))).symm
+      exact hF_deriv.congr' this.symm
+    rw [Metric.tendsto_nhdsWithin_nhds] at hsmulF
+    obtain ⟨δ, hδ_pos, hδ⟩ := hsmulF ε hε
+    set δ' := δ / 2
+    have hδ'_pos : (0 : ℝ) < δ' := half_pos hδ_pos
+    set x_a := (δ'⁻¹ : ℝ) • F δ'
+    have hclose : dist x_a x < ε :=
+      hδ (Set.mem_Ioi.mpr hδ'_pos)
+        (by rw [Real.dist_eq, sub_zero, abs_of_pos hδ'_pos]; exact half_lt_self hδ_pos)
+    -- FTC at δ': needed for the difference quotient limit
+    have hF_deriv_δ' : HasDerivWithinAt F (f δ') (Set.Ici δ') δ' :=
+      intervalIntegral.integral_hasDerivWithinAt_right
+        (hf_cont.intervalIntegrable 0 δ')
+        hf_cont.aestronglyMeasurable.stronglyMeasurableAtFilter
+        hf_cont.continuousWithinAt
+    -- Convert to slope convergence on Ioi δ'
+    rw [hasDerivWithinAt_iff_tendsto_slope] at hF_deriv_δ'
+    rw [show (Set.Ici δ') \ {δ'} = Set.Ioi δ' from by
+      ext t; simp only [Set.mem_diff, Set.mem_Ici, Set.mem_singleton_iff, Set.mem_Ioi]
+      exact ⟨fun ⟨h, hne⟩ => lt_of_le_of_ne h (Ne.symm hne),
+             fun h => ⟨le_of_lt h, ne_of_gt h⟩⟩] at hF_deriv_δ'
+    refine ⟨x_a, ?_, by rwa [dist_comm]⟩
+    -- Show x_a ∈ generator domain: the difference quotient converges.
+    show ∃ (y : H), Filter.Tendsto
+        (fun t : ℝ => if ht : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, ht⟩ x_a - x_a) else 0)
+        (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds y)
+    refine ⟨(δ'⁻¹ : ℝ) • (S.T ⟨δ', le_of_lt hδ'_pos⟩ x - x), ?_⟩
+    -- Key identity: T(h)(F(δ')) - F(δ') = F(h + δ') - F(h) - F(δ') + F(0)
+    -- More precisely: T(h)(F(δ')) = ∫_h^{h+δ'} f(u) du, so
+    -- T(h)(F(δ')) - F(δ') = (F(h+δ') - F(h)) - (F(δ') - F(0))
+    --                     = (∫_{δ'}^{h+δ'} f(u) du) - (∫_0^h f(u) du)
+    -- Then h⁻¹(T(h)(x_a) - x_a) = δ'⁻¹ h⁻¹(T(h)(F(δ')) - F(δ'))
+    --   = δ'⁻¹ (h⁻¹ ∫_{δ'}^{δ'+h} f - h⁻¹ ∫_0^h f)
+    --   → δ'⁻¹ (f(δ') - f(0)) = δ'⁻¹ (T(δ')x - x) by FTC
+    -- Step 1: T(h)(F(δ')) = ∫_h^{h+δ'} f(u) du  for h > 0
+    have hTF : ∀ (h : ℝ) (hh : 0 < h),
+        S.T ⟨h, le_of_lt hh⟩ (F δ') = ∫ u in h..h + δ', f u := by
+      intro h hh
+      -- CLM commutes with integral
+      have step1 : S.T ⟨h, le_of_lt hh⟩ (F δ') =
+          ∫ s in (0 : ℝ)..δ', S.T ⟨h, le_of_lt hh⟩ (f s) := by
+        rw [hF_def]
+        exact (ContinuousLinearMap.intervalIntegral_comp_comm
+          (S.T ⟨h, le_of_lt hh⟩) (S.orbit_intervalIntegrable x 0 δ')).symm
+      -- Semigroup law: T(h)(f(s)) = f(h+s) on [0,δ']
+      have step2 : ∫ s in (0 : ℝ)..δ', S.T ⟨h, le_of_lt hh⟩ (f s) =
+          ∫ s in (0 : ℝ)..δ', f (h + s) := by
+        apply intervalIntegral.integral_congr
+        intro s hs
+        simp only [Set.uIcc_of_le (le_of_lt hδ'_pos)] at hs
+        simp only [hf_def]
+        exact S.T_comp_TExtend h (le_of_lt hh) s hs.1 x
+      -- Change of variable: ∫₀^{δ'} f(h+s) ds = ∫_h^{h+δ'} f(u) du
+      have step3 : ∫ s in (0 : ℝ)..δ', f (h + s) =
+          ∫ u in h..h + δ', f u := by
+        rw [intervalIntegral.integral_comp_add_left f h]
+        simp [add_zero]
+      rw [step1, step2, step3]
+    -- Step 2: T(h)(F(δ')) - F(δ') = (F(h+δ') - F(δ')) - (F(h) - F(0))
+    --   i.e. = ∫_{δ'}^{h+δ'} f - ∫_0^h f
+    have hTF_diff : ∀ (h : ℝ) (hh : 0 < h),
+        S.T ⟨h, le_of_lt hh⟩ (F δ') - F δ' =
+        (∫ u in δ'..δ' + h, f u) - (∫ u in (0 : ℝ)..h, f u) := by
+      intro h hh
+      rw [hTF h hh]
+      have hint1 := S.orbit_intervalIntegrable x h δ'
+      have hint2 := S.orbit_intervalIntegrable x δ' (δ' + h)
+      have hint3 := S.orbit_intervalIntegrable x 0 h
+      have hint5 := S.orbit_intervalIntegrable x 0 δ'
+      -- ∫_h^{h+δ'} = ∫_h^{δ'} + ∫_{δ'}^{δ'+h}
+      have hsplit1 : (∫ u in h..h + δ', f u) =
+          (∫ u in h..δ', f u) + (∫ u in δ'..δ' + h, f u) := by
+        rw [show h + δ' = δ' + h from by ring]
+        exact (intervalIntegral.integral_add_adjacent_intervals hint1 hint2).symm
+      -- F(δ') = ∫_0^h + ∫_h^{δ'}
+      have hsplit2 : F δ' = (∫ u in (0 : ℝ)..h, f u) + (∫ u in h..δ', f u) := by
+        rw [hF_def]
+        exact (intervalIntegral.integral_add_adjacent_intervals hint3 hint1).symm
+      rw [hsplit1, hsplit2]; abel
+    -- Step 3: Prove the difference quotient converges.
+    -- For h > 0:
+    --   h⁻¹(T(h)(x_a) - x_a) = δ'⁻¹ (h⁻¹ ∫_{δ'}^{δ'+h} f - h⁻¹ ∫_0^h f)
+    --   → δ'⁻¹ (f(δ') - f(0)) = δ'⁻¹ (T(δ')x - x) by FTC
+    -- Helper: T(h) commutes with ℝ-scalar multiplication
+    -- Use: r • v = (↑r : ℂ) • v (Complex.coe_smul), then ℂ-linearity of T(h)
+    have hT_smul_real : ∀ (h : ℝ) (hh : 0 ≤ h) (r : ℝ) (v : H),
+        S.T ⟨h, hh⟩ (r • v) = r • S.T ⟨h, hh⟩ v := by
+      intro h hh r v
+      rw [← Complex.coe_smul r v, (S.T ⟨h, hh⟩).map_smul, Complex.coe_smul]
+    -- First show the eventual equality on Ioi 0
+    have heq_evt : ∀ (h : ℝ) (hh : 0 < h),
+        (h⁻¹ : ℝ) • (S.T ⟨h, le_of_lt hh⟩ x_a - x_a) =
+        (δ'⁻¹ : ℝ) •
+          ((h⁻¹ : ℝ) • (∫ u in δ'..δ' + h, f u) -
+           (h⁻¹ : ℝ) • (∫ u in (0 : ℝ)..h, f u)) := by
+      intro h hh
+      show (h⁻¹ : ℝ) • (S.T ⟨h, le_of_lt hh⟩ ((δ'⁻¹ : ℝ) • F δ') - (δ'⁻¹ : ℝ) • F δ') = _
+      rw [hT_smul_real h (le_of_lt hh) (δ'⁻¹ : ℝ) (F δ')]
+      rw [← smul_sub, smul_comm (h⁻¹ : ℝ) (δ'⁻¹ : ℝ)]
+      rw [hTF_diff h hh]
+      rw [smul_sub]
+    -- Now show the RHS converges
+    -- h⁻¹ ∫_{δ'}^{δ'+h} f → f(δ') as h → 0+  (FTC at δ')
+    have hlim1 : Filter.Tendsto (fun h : ℝ => (h⁻¹ : ℝ) • (∫ u in δ'..δ' + h, f u))
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds (f δ')) := by
+      -- Pull back slope F δ' via t = δ' + h
+      have hmapped : Filter.Tendsto (fun h : ℝ => slope F δ' (δ' + h))
+          (nhdsWithin 0 (Set.Ioi 0)) (nhds (f δ')) := by
+        -- h ↦ δ' + h maps nhdsWithin 0 (Ioi 0) → nhdsWithin δ' (Ioi δ')
+        have hmap : Filter.Tendsto (fun h : ℝ => δ' + h) (nhdsWithin 0 (Set.Ioi 0))
+            (nhdsWithin δ' (Set.Ioi δ')) := by
+          rw [Metric.tendsto_nhdsWithin_nhdsWithin]
+          intro ε hε
+          exact ⟨ε, hε, fun h hh hdist => by
+            refine ⟨Set.mem_Ioi.mpr (by linarith [Set.mem_Ioi.mp hh]), ?_⟩
+            rw [Real.dist_eq, show δ' + h - δ' = h from add_sub_cancel_left δ' h]
+            rwa [Real.dist_eq, sub_zero] at hdist⟩
+        exact hF_deriv_δ'.comp hmap
+      apply hmapped.congr'
+      apply eventually_nhdsWithin_of_forall
+      intro h hh
+      have hh' : 0 < h := Set.mem_Ioi.mp hh
+      -- Need: slope F δ' (δ' + h) = h⁻¹ • (∫_{δ'}^{δ'+h} f)
+      -- slope F δ' (δ' + h) = (δ'+h - δ')⁻¹ • (F(δ'+h) - F(δ')) = h⁻¹ • (F(δ'+h) - F(δ'))
+      show slope F δ' (δ' + h) = h⁻¹ • (∫ u in δ'..δ' + h, f u)
+      simp only [slope, vsub_eq_sub]
+      rw [show δ' + h - δ' = h from by ring]
+      congr 1
+      -- F(δ'+h) - F(δ') = ∫_0^{δ'+h} f - ∫_0^{δ'} f = ∫_{δ'}^{δ'+h} f
+      show F (δ' + h) - F δ' = ∫ u in δ'..δ' + h, f u
+      have hsplit := intervalIntegral.integral_add_adjacent_intervals
+          (S.orbit_intervalIntegrable x 0 δ') (S.orbit_intervalIntegrable x δ' (δ' + h))
+      -- F(δ'+h) = F(δ') + ∫_{δ'}^{δ'+h} f
+      have : F (δ' + h) = F δ' + ∫ u in δ'..δ' + h, f u := by
+        simp only [hF_def]; exact hsplit.symm
+      rw [this, add_sub_cancel_left]
+    -- h⁻¹ ∫_0^h f → f(0) = x as h → 0+  (FTC at 0)
+    have hlim2 : Filter.Tendsto (fun h : ℝ => (h⁻¹ : ℝ) • (∫ u in (0 : ℝ)..h, f u))
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds x) := by
+      have : (fun h : ℝ => (h⁻¹ : ℝ) • (∫ u in (0 : ℝ)..h, f u)) =ᶠ[nhdsWithin 0 (Set.Ioi 0)]
+          slope F 0 := by
+        apply eventually_nhdsWithin_of_forall
+        intro h hh
+        have hh' : 0 < h := Set.mem_Ioi.mp hh
+        show h⁻¹ • F h = slope F 0 h
+        simp only [slope, vsub_eq_sub, hF0, sub_zero]
+      exact hF_deriv.congr' this.symm
+    -- Combine: the RHS → δ'⁻¹ (f(δ') - x) = δ'⁻¹ (T(δ')x - x)
+    have hfδ' : f δ' = S.T ⟨δ', le_of_lt hδ'_pos⟩ x := by
+      simp only [hf_def, S.TExtend_eq_T (le_of_lt hδ'_pos)]
+    have hlim_rhs : Filter.Tendsto
+        (fun h : ℝ => (δ'⁻¹ : ℝ) •
+          ((h⁻¹ : ℝ) • (∫ u in δ'..δ' + h, f u) -
+           (h⁻¹ : ℝ) • (∫ u in (0 : ℝ)..h, f u)))
+        (nhdsWithin 0 (Set.Ioi 0))
+        (nhds ((δ'⁻¹ : ℝ) • (S.T ⟨δ', le_of_lt hδ'_pos⟩ x - x))) := by
+      rw [← hfδ']
+      exact (hlim1.sub hlim2).const_smul _
+    -- Transport via eventual equality to get the original difference quotient limit
+    apply hlim_rhs.congr'
+    apply EventuallyEq.symm
+    apply eventually_nhdsWithin_of_forall
+    intro h hh
+    have hh' : 0 < h := Set.mem_Ioi.mp hh
+    simp only [dif_pos (le_of_lt hh')]
+    exact heq_evt h hh'
   toFun := {
     toFun := fun x => x.property.choose
     map_add' := fun x₁ x₂ => by
@@ -274,31 +506,6 @@ def generator : UnboundedOperator H where
         exact Filter.Tendsto.const_smul hx c
       exact tendsto_nhds_unique hcx hsmul
   }
-
-/-- Extension of the semigroup to all of ℝ by clamping negative times to 0.
-For t ≥ 0 this agrees with T(t); for t < 0 this is T(0) = I.
-This extension is convenient for using interval integral machinery. -/
-def TExtend (t : ℝ) : H →L[ℂ] H :=
-  S.T ⟨max t 0, le_max_right _ _⟩
-
-theorem TExtend_eq_T {t : ℝ} (ht : 0 ≤ t) :
-    S.TExtend t = S.T ⟨t, ht⟩ := by
-  simp only [TExtend]; congr 1; exact Subtype.ext (max_eq_left ht)
-
-theorem TExtend_zero : S.TExtend 0 = ContinuousLinearMap.id ℂ H := by
-  rw [TExtend_eq_T S (le_refl 0), S.map_zero]
-
-/-- The orbit map t ↦ TExtend(t) x is continuous for all x ∈ H. -/
-theorem TExtend_continuous_apply (x : H) :
-    Continuous (fun t => S.TExtend t x) := by
-  show Continuous (fun t => S.T ⟨max t 0, le_max_right t 0⟩ x)
-  exact (S.strong_continuity x).comp
-    ((continuous_id.max continuous_const).subtype_mk _)
-
-/-- The orbit map is interval integrable on any bounded interval. -/
-theorem orbit_intervalIntegrable (y : H) (a b : ℝ) :
-    IntervalIntegrable (fun s => S.TExtend s y) volume a b :=
-  (S.TExtend_continuous_apply y).intervalIntegrable a b
 
 /-- **The semigroup integral identity.** For x in D(A) and t ≥ 0,
     T(t)x - x = ∫₀ᵗ T(s)(Ax) ds.
