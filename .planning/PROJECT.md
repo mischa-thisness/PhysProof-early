@@ -29,9 +29,9 @@ The dashboard must be fast, readable, and usable on any device — it's the publ
 - [ ] Fix layout blank space on left side of graph view
 - [x] Fix SVG animation CPU spike (rainbow-flow, node-spin-color, ant swarm) — Validated in Phase 06
 - [x] Code architecture: split monolithic 5400-line file into logical modules — Validated in Phase 05
-- [ ] Accessibility: ARIA labels, keyboard navigation, focus management
+- [x] Accessibility: ARIA labels, keyboard navigation, focus management — Validated in Phase 08
 - [x] Performance: optimize font loading, CDN dependencies, caching headers — Validated in Phase 06
-- [ ] SEO/sharing: OpenGraph meta tags for link previews
+- [x] SEO/sharing: OpenGraph meta tags for link previews — Validated in Phase 08
 
 ### Out of Scope
 
@@ -78,4 +78,4 @@ The dashboard must be fast, readable, and usable on any device — it's the publ
 | Keep vanilla JS Worker architecture | No build step, instant deploy, Worker-native | — Pending |
 
 ---
-*Last updated: 2026-03-20 after Phase 07 completion*
+*Last updated: 2026-03-20 after Phase 08 completion — v2.0 milestone complete*
