@@ -930,20 +930,176 @@ private def adjointMatrix (U : SpecialUnitaryGroup 2) : Matrix (Fin 3) (Fin 3) �
          SpecialUnitaryGroup.SU2.T₂.val,
          SpecialUnitaryGroup.SU2.T₃.val] j)) i)
 
-/-- The adjoint matrix of U preserves the standard inner product on ℝ³.
+/-- The adjoint action preserves the trace bilinear form:
+    Tr(Ad(U)(X) * Ad(U)(Y)) = Tr(X * Y) for all X, Y.
+    This is because Ad(U)(X) * Ad(U)(Y) = UXU† * UYU† = U(XY)U†,
+    so Tr(U(XY)U†) = Tr(XY) by the cyclic property of trace. -/
+private lemma adjointAction2_trace_prod (U : SpecialUnitaryGroup 2)
+    (X Y : Matrix (Fin 2) (Fin 2) ℂ) :
+    (adjointAction2 U X * adjointAction2 U Y).trace = (X * Y).trace := by
+  unfold adjointAction2
+  -- (U * X * U†) * (U * Y * U†) = U * X * (U† * U) * Y * U† = U * X * Y * U†
+  have hU : Matrix.conjTranspose U.val * U.val = 1 :=
+    mul_eq_one_comm.mp U.prop.1
+  -- After unfold, goal: Tr(U*X*U† * (U*Y*U†)) = Tr(X*Y)
+  -- First simplify the matrix product to U*(X*Y)*U†
+  suffices h : U.val * X * (Matrix.conjTranspose U.val) *
+    (U.val * Y * (Matrix.conjTranspose U.val)) =
+    U.val * (X * Y) * (Matrix.conjTranspose U.val) by
+    rw [h]; exact adjointAction2_trace U (X * Y)
+  -- Matrix algebra: use associativity and U†U = I
+  calc U.val * X * (Matrix.conjTranspose U.val) *
+       (U.val * Y * (Matrix.conjTranspose U.val))
+      = U.val * X * ((Matrix.conjTranspose U.val) * U.val) * Y *
+        (Matrix.conjTranspose U.val) := by
+        simp only [Matrix.mul_assoc]
+    _ = U.val * X * Y * (Matrix.conjTranspose U.val) := by
+        rw [hU, Matrix.mul_one]
+    _ = U.val * (X * Y) * (Matrix.conjTranspose U.val) := by
+        simp only [Matrix.mul_assoc]
 
-This is because the conjugation action X ↦ UXU† preserves the inner product
-⟨X,Y⟩ = -2 Re(Tr(XY)) on su(2), which in the {T₁,T₂,T₃} basis becomes
-(1/2) times the standard inner product on ℝ³. -/
+/-- The coordinate inner product on su(2) equals -2 Re Tr(XY).
+    For skew-Hermitian traceless X, Y ∈ su(2):
+    ∑ᵢ su2Coords(X)ᵢ · su2Coords(Y)ᵢ = -2 Re(Tr(X * Y)).
+
+    This is because X = Σ cᵢTᵢ, Y = Σ dⱼTⱼ, and the Pauli matrices
+    satisfy Tr(TᵢTⱼ) = -(1/2)δᵢⱼ, giving
+    Tr(XY) = Σᵢⱼ cᵢdⱼTr(TᵢTⱼ) = -(1/2)Σᵢ cᵢdᵢ. -/
+private lemma su2Coords_inner_eq_trace
+    (X Y : Matrix (Fin 2) (Fin 2) ℂ)
+    (hXskew : Matrix.conjTranspose X = -X) (hXtr : X.trace = 0)
+    (hYskew : Matrix.conjTranspose Y = -Y) (hYtr : Y.trace = 0) :
+    ∑ i : Fin 3, su2Coords X i * su2Coords Y i = -2 * (X * Y).trace.re := by
+  -- Extract structure of skew-Hermitian traceless matrices
+  have hXre00 : (X 0 0).re = 0 := skewHerm_diag_re hXskew 0
+  have hYre00 : (Y 0 0).re = 0 := skewHerm_diag_re hYskew 0
+  have hX10_re : (X 1 0).re = -(X 0 1).re := by
+    have h := skewHerm_entry_conj hXskew 0 1
+    have := congr_arg Complex.re h
+    simp [Complex.conj_re] at this; linarith
+  have hX10_im : (X 1 0).im = (X 0 1).im := by
+    have h := skewHerm_entry_conj hXskew 0 1
+    have := congr_arg Complex.im h
+    simp [Complex.conj_im] at this; linarith
+  have hY10_re : (Y 1 0).re = -(Y 0 1).re := by
+    have h := skewHerm_entry_conj hYskew 0 1
+    have := congr_arg Complex.re h
+    simp [Complex.conj_re] at this; linarith
+  have hY10_im : (Y 1 0).im = (Y 0 1).im := by
+    have h := skewHerm_entry_conj hYskew 0 1
+    have := congr_arg Complex.im h
+    simp [Complex.conj_im] at this; linarith
+  have hX11_re : (X 1 1).re = 0 := skewHerm_diag_re hXskew 1
+  have hY11_re : (Y 1 1).re = 0 := skewHerm_diag_re hYskew 1
+  have hX11_im : (X 1 1).im = -(X 0 0).im := by
+    have h : X 0 0 + X 1 1 = 0 := by
+      have := hXtr; simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two] at this; exact this
+    have := congr_arg Complex.im h
+    simp [Complex.add_im] at this; linarith
+  have hY11_im : (Y 1 1).im = -(Y 0 0).im := by
+    have h : Y 0 0 + Y 1 1 = 0 := by
+      have := hYtr; simp [Matrix.trace, Matrix.diag, Fin.sum_univ_two] at this; exact this
+    have := congr_arg Complex.im h
+    simp [Complex.add_im] at this; linarith
+  -- LHS: expand ∑ᵢ su2Coords(X)ᵢ * su2Coords(Y)ᵢ
+  -- su2Coords extracts: ![-2*(X 0 1).im, -2*(X 0 1).re, -2*(X 0 0).im]
+  -- For the sum, we need to evaluate each component.
+  -- Use su2Coords_add/smul style: directly compute
+  have hLHS : ∑ i : Fin 3, su2Coords X i * su2Coords Y i =
+    (-2 * (X 0 1).im) * (-2 * (Y 0 1).im) +
+    (-2 * (X 0 1).re) * (-2 * (Y 0 1).re) +
+    (-2 * (X 0 0).im) * (-2 * (Y 0 0).im) := by
+    rw [Fin.sum_univ_three]; rfl
+  rw [hLHS]
+  -- RHS: -2 * Re(Tr(X*Y))
+  -- Tr(X*Y) = (X*Y)₀₀ + (X*Y)₁₁
+  -- (X*Y)ᵢⱼ = ∑ₖ Xᵢₖ * Yₖⱼ
+  have hRHS : -2 * (X * Y).trace.re =
+    -2 * ((X 0 0 * Y 0 0 + X 0 1 * Y 1 0).re +
+          (X 1 0 * Y 0 1 + X 1 1 * Y 1 1).re) := by
+    simp only [Matrix.trace, Matrix.diag, Fin.sum_univ_two, Matrix.mul_apply,
+               Complex.add_re]
+  rw [hRHS]
+  -- Substitute the skew-Hermitian relations: X₁₀ = -conj(X₀₁), X₁₁ = -X₀₀, etc.
+  -- Work with re/im parts directly
+  simp only [Complex.mul_re, Complex.add_re]
+  rw [hX10_re, hX10_im, hY10_re, hY10_im, hX11_re, hY11_re, hX11_im, hY11_im,
+      hXre00, hYre00]
+  ring
+
+/-- Pauli basis orthogonality under the trace form:
+    Tr(Tᵢ * Tⱼ) = -(1/2) δᵢⱼ. Equivalently, -2 Re Tr(Tᵢ * Tⱼ) = δᵢⱼ. -/
+private lemma pauli_trace_orthogonal (i j : Fin 3) :
+    -2 * (![SpecialUnitaryGroup.SU2.T₁.val,
+             SpecialUnitaryGroup.SU2.T₂.val,
+             SpecialUnitaryGroup.SU2.T₃.val] i *
+           ![SpecialUnitaryGroup.SU2.T₁.val,
+             SpecialUnitaryGroup.SU2.T₂.val,
+             SpecialUnitaryGroup.SU2.T₃.val] j).trace.re =
+    (1 : Matrix (Fin 3) (Fin 3) ℝ) i j := by
+  fin_cases i <;> fin_cases j <;>
+    simp [SpecialUnitaryGroup.SU2.T₁, SpecialUnitaryGroup.SU2.T₂,
+          SpecialUnitaryGroup.SU2.T₃, Matrix.trace, Matrix.diag,
+          Fin.sum_univ_two, Matrix.mul_apply, Matrix.one_apply] <;>
+    norm_num [Complex.I_re, Complex.I_im, Complex.mul_re, Complex.mul_im,
+              Complex.add_re, Complex.ofReal_re, Complex.ofReal_im]
+
+private lemma adjointMatrix_transpose_mul (U : SpecialUnitaryGroup 2) :
+    Matrix.transpose (adjointMatrix U) * adjointMatrix U = 1 := by
+  -- (ρᵀρ)ᵢⱼ = ∑ₖ ρₖᵢ ρₖⱼ = ∑ₖ su2Coords(Ad(U)(Tᵢ))ₖ · su2Coords(Ad(U)(Tⱼ))ₖ
+  -- = -2 Re Tr(Ad(U)(Tᵢ) · Ad(U)(Tⱼ)) [by su2Coords_inner_eq_trace]
+  -- = -2 Re Tr(Tᵢ · Tⱼ)               [by adjointAction2_trace_prod]
+  -- = δᵢⱼ                              [by pauli_trace_orthogonal]
+  set basisVec := (![SpecialUnitaryGroup.SU2.T₁.val,
+                      SpecialUnitaryGroup.SU2.T₂.val,
+                      SpecialUnitaryGroup.SU2.T₃.val])
+  ext i j
+  rw [Matrix.mul_apply, Matrix.one_apply]
+  simp only [Matrix.transpose_apply, adjointMatrix, Matrix.of_apply]
+  have hskew_i : Matrix.conjTranspose (adjointAction2 U (basisVec i)) =
+      -(adjointAction2 U (basisVec i)) := by
+    apply adjointAction2_skewHerm
+    fin_cases i <;> simp only [basisVec] <;>
+      [exact SpecialUnitaryGroup.SU2.T₁.prop.1;
+       exact SpecialUnitaryGroup.SU2.T₂.prop.1;
+       exact SpecialUnitaryGroup.SU2.T₃.prop.1]
+  have hskew_j : Matrix.conjTranspose (adjointAction2 U (basisVec j)) =
+      -(adjointAction2 U (basisVec j)) := by
+    apply adjointAction2_skewHerm
+    fin_cases j <;> simp only [basisVec] <;>
+      [exact SpecialUnitaryGroup.SU2.T₁.prop.1;
+       exact SpecialUnitaryGroup.SU2.T₂.prop.1;
+       exact SpecialUnitaryGroup.SU2.T₃.prop.1]
+  have htr_i : (adjointAction2 U (basisVec i)).trace = 0 := by
+    rw [adjointAction2_trace]
+    fin_cases i <;> simp only [basisVec] <;>
+      [exact SpecialUnitaryGroup.SU2.T₁.prop.2;
+       exact SpecialUnitaryGroup.SU2.T₂.prop.2;
+       exact SpecialUnitaryGroup.SU2.T₃.prop.2]
+  have htr_j : (adjointAction2 U (basisVec j)).trace = 0 := by
+    rw [adjointAction2_trace]
+    fin_cases j <;> simp only [basisVec] <;>
+      [exact SpecialUnitaryGroup.SU2.T₁.prop.2;
+       exact SpecialUnitaryGroup.SU2.T₂.prop.2;
+       exact SpecialUnitaryGroup.SU2.T₃.prop.2]
+  rw [su2Coords_inner_eq_trace _ _ hskew_i htr_i hskew_j htr_j,
+      adjointAction2_trace_prod]
+  exact pauli_trace_orthogonal i j
+
 private lemma adjointMatrix_orthogonal (U : SpecialUnitaryGroup 2) :
-    adjointMatrix U * Matrix.transpose (adjointMatrix U) = 1 := by
-  sorry
-  -- SORRY STATUS: Orthogonality of the adjoint representation matrix
-  -- DIFFICULTY: Medium (concrete 3×3 matrix computation)
-  -- STRATEGY: This reduces to showing that Tr((UXᵢU†)(UXⱼU†)) = Tr(XᵢXⱼ)
-  --   for basis elements Xᵢ, Xⱼ ∈ {T₁, T₂, T₃}, which follows from
-  --   the cyclic property of trace and UU† = I.
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, §1.3
+    adjointMatrix U * Matrix.transpose (adjointMatrix U) = 1 :=
+  mul_eq_one_comm.mp (adjointMatrix_transpose_mul U)
+
+/-- Helper: the map U ↦ adjointMatrix U is continuous as a map from SU(2) to M₃(ℝ).
+    Each entry is a polynomial in the real/imaginary parts of U's entries. -/
+private lemma adjointMatrix_continuous :
+    Continuous (fun U : SpecialUnitaryGroup 2 => adjointMatrix U) := by
+  apply continuous_matrix
+  intro i j
+  -- Each entry is su2Coords(U.val * Tⱼ * U.val†) i, which extracts
+  -- re/im parts of entries of a matrix product -- all continuous operations.
+  simp only [adjointMatrix, Matrix.of_apply, adjointAction2, su2Coords]
+  fin_cases i <;> fin_cases j <;> simp <;> fun_prop
 
 /-- The adjoint matrix has determinant 1.
 
@@ -953,14 +1109,55 @@ identity, det(ρ(I)) = det(I₃) = 1, and since det ∘ ρ is continuous on the
 connected space SU(2) with values in {±1}, it must be identically 1. -/
 private lemma adjointMatrix_det (U : SpecialUnitaryGroup 2) :
     (adjointMatrix U).det = 1 := by
-  sorry
-  -- SORRY STATUS: det(ρ(U)) = 1 for U ∈ SU(2)
-  -- DIFFICULTY: Medium
-  -- STRATEGY: det ∘ ρ : SU(2) → {±1} is continuous. SU(2) is connected
-  --   (proved above modulo sorry for n≥2). det(ρ(I)) = det(I₃) = 1.
-  --   Alternatively, verify directly from orthogonality + an explicit
-  --   computation at a single point.
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Prop 1.16
+  -- Step 1: det(ρ(U))² = 1 from orthogonality
+  have hdet_sq : (adjointMatrix U).det ^ 2 = 1 := by
+    have h1 := congr_arg Matrix.det (adjointMatrix_orthogonal U)
+    rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h1
+    nlinarith [sq_nonneg (adjointMatrix U).det]
+  -- Step 2: det(ρ(I)) = 1
+  have hdet_one : (adjointMatrix (1 : SpecialUnitaryGroup 2)).det = 1 := by
+    -- First show adjointMatrix 1 = I₃ directly
+    have h : adjointMatrix (1 : SpecialUnitaryGroup 2) = 1 := by
+      ext i j
+      have key : ∀ (X : Matrix (Fin 2) (Fin 2) ℂ),
+          adjointAction2 (1 : SpecialUnitaryGroup 2) X = X := by
+        intro X; unfold adjointAction2
+        have : (1 : SpecialUnitaryGroup 2).val = (1 : Matrix (Fin 2) (Fin 2) ℂ) := rfl
+        rw [this, Matrix.conjTranspose_one, Matrix.one_mul, Matrix.mul_one]
+      simp only [adjointMatrix, Matrix.of_apply, key]
+      fin_cases i <;> fin_cases j <;>
+        simp [su2Coords, SpecialUnitaryGroup.SU2.T₁, SpecialUnitaryGroup.SU2.T₂,
+              SpecialUnitaryGroup.SU2.T₃, Matrix.one_apply] <;>
+        norm_num [Complex.I_re, Complex.I_im]
+    rw [h, Matrix.det_one]
+  -- Step 3: SU(2) is connected (depends on sorry for SU(n≥2))
+  haveI : ConnectedSpace (SpecialUnitaryGroup 2) :=
+    SpecialUnitaryGroup.connected 2 (by omega)
+  -- Step 4: det ∘ ρ is continuous
+  have hcont : Continuous (fun V : SpecialUnitaryGroup 2 => (adjointMatrix V).det) :=
+    adjointMatrix_continuous.matrix_det
+  -- Step 5: det ∘ ρ maps into {1, -1}
+  have hmaps : Set.MapsTo (fun V : SpecialUnitaryGroup 2 => (adjointMatrix V).det)
+      Set.univ {(1 : ℝ), -1} := by
+    intro V _
+    have hsq : (adjointMatrix V).det ^ 2 = 1 := by
+      have h1 := congr_arg Matrix.det (adjointMatrix_orthogonal V)
+      rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h1
+      nlinarith [sq_nonneg (adjointMatrix V).det]
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+    have : ((adjointMatrix V).det - 1) * ((adjointMatrix V).det + 1) = 0 := by nlinarith
+    rcases mul_eq_zero.mp this with h | h
+    · left; linarith
+    · right; linarith
+  -- Step 6: {1, -1} is discrete in ℝ (finite set in T1 space)
+  have hdiscrete : IsDiscrete ({(1 : ℝ), -1} : Set ℝ) :=
+    (Set.Finite.insert 1 (Set.finite_singleton (-1))).isDiscrete
+  -- Step 7: Apply constant_of_mapsTo: continuous map from connected space to
+  -- discrete set is constant. So det(ρ(1)) = det(ρ(U)).
+  have hconst := isPreconnected_univ.constant_of_mapsTo hdiscrete
+    hcont.continuousOn hmaps (Set.mem_univ (1 : SpecialUnitaryGroup 2)) (Set.mem_univ U)
+  rw [← hconst]
+  exact hdet_one
 
 /-- Construct the SO(3) element from the adjoint action of U ∈ SU(2). -/
 private def adjointToSO3 (U : SpecialUnitaryGroup 2) : SpecialOrthogonalGroup 3 :=
@@ -1247,14 +1444,186 @@ private lemma ker_subset_pair :
   -- T₃ = [[-i/2, 0], [0, i/2]], so U T₃ U† = T₃ implies U is diagonal
   -- Then U commuting with T₁ forces the diagonal entries to be equal
   -- So U = λI, and det(λI) = λ² = 1, giving λ = ±1
-  sorry
-  -- SORRY STATUS: ker(ρ) ⊆ {I, -I} — concrete Schur's lemma for SU(2)
-  -- DIFFICULTY: Hard (concrete 2×2 matrix algebra)
-  -- STRATEGY: Extract from hadj_eq that U commutes with T₁, T₂, T₃.
-  --   Commuting with T₃ (diagonal) forces U diagonal.
-  --   Commuting with T₁ (off-diagonal) forces equal diagonal entries.
-  --   Then U = λI with det = 1, so λ = ±1.
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Prop 1.17
+  -- From hadj_eq, the adjoint action of U on each basis element is trivial:
+  -- Ad(U)(Tⱼ) = Tⱼ, meaning U * Tⱼ * U† = Tⱼ, i.e., U commutes with Tⱼ.
+  -- We extract this by comparing adjointMatrix entries to identity entries.
+  -- Step 1: Show U.val * Tⱼ * U.val† = Tⱼ for each j
+  have hU_dag : Matrix.conjTranspose U.val * U.val = 1 := mul_eq_one_comm.mp U.prop.1
+  -- For j = 2 (T₃): extracting adjointMatrix entries shows Ad(U)(T₃) = T₃
+  -- Using the basis expansion: if su2Coords(Ad(U)(Tⱼ))ₖ = δₖⱼ, then Ad(U)(Tⱼ) = Tⱼ
+  -- We use a direct matrix computation approach instead.
+  -- Step 2: Ad(U)(T₃) = T₃ means U * T₃ = T₃ * U (multiply right by U, use U†U = I)
+  -- Step 3: Extract entry (0,1) of [U, T₃] = 0.
+  -- T₃ = diag(-I/2, I/2). Then (UT₃)₀₁ = U₀₁·(I/2), (T₃U)₀₁ = (-I/2)·U₀₁
+  -- So U₀₁·(I/2) = (-I/2)·U₀₁, giving U₀₁·I = 0, so U₀₁ = 0.
+
+  -- First, derive Ad(U)(Tⱼ) = Tⱼ from hadj_eq, using basis_expansion
+  have hAd : ∀ j : Fin 3, adjointAction2 U
+      (![SpecialUnitaryGroup.SU2.T₁.val, SpecialUnitaryGroup.SU2.T₂.val,
+         SpecialUnitaryGroup.SU2.T₃.val] j) =
+      ![SpecialUnitaryGroup.SU2.T₁.val, SpecialUnitaryGroup.SU2.T₂.val,
+         SpecialUnitaryGroup.SU2.T₃.val] j := by
+    intro j
+    set bv := (![SpecialUnitaryGroup.SU2.T₁.val, SpecialUnitaryGroup.SU2.T₂.val,
+                  SpecialUnitaryGroup.SU2.T₃.val])
+    have hskew : Matrix.conjTranspose (adjointAction2 U (bv j)) =
+        -(adjointAction2 U (bv j)) := by
+      apply adjointAction2_skewHerm
+      fin_cases j <;> simp only [bv] <;>
+        [exact SpecialUnitaryGroup.SU2.T₁.prop.1;
+         exact SpecialUnitaryGroup.SU2.T₂.prop.1;
+         exact SpecialUnitaryGroup.SU2.T₃.prop.1]
+    have htr : (adjointAction2 U (bv j)).trace = 0 := by
+      rw [adjointAction2_trace]
+      fin_cases j <;> simp only [bv] <;>
+        [exact SpecialUnitaryGroup.SU2.T₁.prop.2;
+         exact SpecialUnitaryGroup.SU2.T₂.prop.2;
+         exact SpecialUnitaryGroup.SU2.T₃.prop.2]
+    -- The coordinates of bv j are: su2Coords(bv j) k = δ_{kj}
+    have hcoord_bv : ∀ k : Fin 3, su2Coords (bv j) k = if k = j then 1 else 0 := by
+      intro kk
+      fin_cases j <;> fin_cases kk <;>
+        simp [su2Coords, bv, SpecialUnitaryGroup.SU2.T₁, SpecialUnitaryGroup.SU2.T₂,
+              SpecialUnitaryGroup.SU2.T₃] <;>
+        norm_num [Complex.I_re, Complex.I_im]
+    -- Both Ad(U)(bv j) and bv j are skew-Hermitian traceless with the same su2Coords.
+    have hc : ∀ k : Fin 3, su2Coords (adjointAction2 U (bv j)) k = su2Coords (bv j) k := by
+      intro k
+      have h1 : (adjointMatrix U) k j = (1 : Matrix (Fin 3) (Fin 3) ℝ) k j := by rw [hadj_eq]
+      rw [Matrix.one_apply] at h1
+      simp only [adjointMatrix, Matrix.of_apply] at h1
+      rw [h1]; symm; exact hcoord_bv k
+    -- After rw [hexpand], the goal is:
+    -- ∑ cₖ • Tₖ = bv j where cₖ = su2Coords(Ad(U)(bv j)) k
+    -- After rw [hc 0, hc 1, hc 2], the cₖ become if-then-else expressions
+    -- We need to evaluate the if-then-else and simplify the smul
+    -- Both Ad(U)(bv j) and bv j are skew-Hermitian traceless with the same su2Coords.
+    -- By su2_basis_expansion, two su(2) elements with the same coordinates are equal.
+    have hskew_bv : Matrix.conjTranspose (bv j) = -(bv j) := by
+      fin_cases j <;> simp [bv] <;>
+        [exact SpecialUnitaryGroup.SU2.T₁.prop.1;
+         exact SpecialUnitaryGroup.SU2.T₂.prop.1;
+         exact SpecialUnitaryGroup.SU2.T₃.prop.1]
+    have htr_bv : (bv j).trace = 0 := by
+      fin_cases j <;> simp [bv] <;>
+        [exact SpecialUnitaryGroup.SU2.T₁.prop.2;
+         exact SpecialUnitaryGroup.SU2.T₂.prop.2;
+         exact SpecialUnitaryGroup.SU2.T₃.prop.2]
+    -- Both have the same basis expansion with the same coordinates.
+    -- Since su2_basis_expansion is unique, and both sides have the same coordinates,
+    -- they're equal.
+    -- Use basis expansion to show equality from equal coordinates
+    have h_lhs := su2_basis_expansion (adjointAction2 U (bv j)) hskew htr
+    have h_rhs := su2_basis_expansion (bv j) hskew_bv htr_bv
+    calc adjointAction2 U (bv j)
+        = su2Coords (adjointAction2 U (bv j)) 0 • SpecialUnitaryGroup.SU2.T₁.val +
+          su2Coords (adjointAction2 U (bv j)) 1 • SpecialUnitaryGroup.SU2.T₂.val +
+          su2Coords (adjointAction2 U (bv j)) 2 • SpecialUnitaryGroup.SU2.T₃.val := h_lhs
+      _ = su2Coords (bv j) 0 • SpecialUnitaryGroup.SU2.T₁.val +
+          su2Coords (bv j) 1 • SpecialUnitaryGroup.SU2.T₂.val +
+          su2Coords (bv j) 2 • SpecialUnitaryGroup.SU2.T₃.val := by rw [hc 0, hc 1, hc 2]
+      _ = bv j := h_rhs.symm
+
+  -- Helper: derive U*X = X*U from Ad(U)(X) = X (i.e., U*X*U† = X)
+  have derive_comm : ∀ X : Matrix (Fin 2) (Fin 2) ℂ,
+      adjointAction2 U X = X → U.val * X = X * U.val := by
+    intro X hX
+    unfold adjointAction2 at hX
+    -- hX : U.val * X * U.val† = X
+    -- Multiply right by U.val: U.val * X * U.val† * U.val = X * U.val
+    -- U.val† * U.val = 1, so U.val * X * 1 = X * U.val
+    calc U.val * X = U.val * X * 1 := by rw [Matrix.mul_one]
+      _ = U.val * X * (Matrix.conjTranspose U.val * U.val) := by rw [hU_dag]
+      _ = (U.val * X * Matrix.conjTranspose U.val) * U.val := by
+          simp only [Matrix.mul_assoc]
+      _ = X * U.val := by rw [hX]
+
+  -- Step 2: Derive UT₃ = T₃U and UT₁ = T₁U
+  have hcomm3 : U.val * SpecialUnitaryGroup.SU2.T₃.val =
+      SpecialUnitaryGroup.SU2.T₃.val * U.val := derive_comm _ (hAd 2)
+
+  have hcomm1 : U.val * SpecialUnitaryGroup.SU2.T₁.val =
+      SpecialUnitaryGroup.SU2.T₁.val * U.val := derive_comm _ (hAd 0)
+
+  -- Step 4: From [U, T₃] = 0, extract U₀₁ = 0 and U₁₀ = 0
+  -- T₃ = !![(-I/2), 0; 0, (I/2)]
+  have hU01 : U.val 0 1 = 0 := by
+    have h01 := congr_fun (congr_fun hcomm3 0) 1
+    simp only [Matrix.mul_apply, Fin.sum_univ_two,
+               SpecialUnitaryGroup.SU2.T₃, Matrix.of_apply,
+               Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+               mul_zero, zero_add, add_zero, zero_mul] at h01
+    -- h01: U₀₁ * (I/2) = -(I/2) * U₀₁
+    -- Since ℂ commutative: a*(I/2) = (I/2)*a, and h01 says (I/2)*a = -(I/2)*a
+    -- So 2*(I/2)*a = 0, i.e., I*a = 0
+    have : U.val 0 1 * Complex.I = 0 := by
+      have h2 : U.val 0 1 * (Complex.I / 2) - (-(Complex.I / 2) * U.val 0 1) = 0 :=
+        sub_eq_zero.mpr h01
+      ring_nf at h2 ⊢; exact h2
+    exact (mul_eq_zero.mp this).resolve_right Complex.I_ne_zero
+
+  have hU10 : U.val 1 0 = 0 := by
+    have h10 := congr_fun (congr_fun hcomm3 1) 0
+    simp only [Matrix.mul_apply, Fin.sum_univ_two,
+               SpecialUnitaryGroup.SU2.T₃, Matrix.of_apply,
+               Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+               mul_zero, zero_add, add_zero, zero_mul] at h10
+    have : U.val 1 0 * Complex.I = 0 := by
+      have h2 : U.val 1 0 * (-(Complex.I / 2)) - (Complex.I / 2 * U.val 1 0) = 0 :=
+        sub_eq_zero.mpr h10
+      have h3 : -(U.val 1 0 * Complex.I) = 0 := by ring_nf; ring_nf at h2; exact h2
+      exact neg_eq_zero.mp h3
+    exact (mul_eq_zero.mp this).resolve_right Complex.I_ne_zero
+
+  -- Step 5: From [U, T₁] = 0 and U diagonal, extract U₀₀ = U₁₁
+  -- T₁ = !![0, (-I/2); (-I/2), 0]
+  -- (UT₁)₀₁ = U₀₀*(-I/2), (T₁U)₀₁ = (-I/2)*U₁₁
+  -- So U₀₀ * (-I/2) = (-I/2) * U₁₁, giving U₀₀ = U₁₁
+  have hU_diag : U.val 0 0 = U.val 1 1 := by
+    have h01 := congr_fun (congr_fun hcomm1 0) 1
+    simp only [Matrix.mul_apply, Fin.sum_univ_two,
+               SpecialUnitaryGroup.SU2.T₁, Matrix.of_apply,
+               Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+               hU01, hU10, mul_zero, zero_mul, zero_add, add_zero] at h01
+    -- h01: U₀₀ * (-I/2) = (-I/2) * U₁₁
+    -- Since -I/2 ≠ 0, cancel it
+    -- h01: U₀₀ * (-I/2) = (-I/2) * U₁₁
+    -- Since ℂ is commutative, this gives (-I/2)*U₀₀ = (-I/2)*U₁₁
+    -- Subtract to get (-I/2)*(U₀₀ - U₁₁) = 0, cancel (-I/2) ≠ 0
+    have h : U.val 0 0 - U.val 1 1 = 0 := by
+      have h2 : (-(Complex.I / 2)) * (U.val 0 0 - U.val 1 1) = 0 := by
+        have : U.val 0 0 * (-(Complex.I / 2)) = (-(Complex.I / 2)) * U.val 1 1 := h01
+        linear_combination this
+      exact (mul_eq_zero.mp h2).resolve_left (by simp [Complex.I_ne_zero])
+    exact sub_eq_zero.mp h
+
+  -- Step 6: U = λI with det = 1, so λ² = 1, giving λ = ±1
+  have hdet : U.val.det = 1 := U.prop.2
+  rw [Matrix.det_fin_two, hU01, hU10] at hdet
+  simp only [mul_zero, sub_zero] at hdet
+  -- hdet : U₀₀ * U₁₁ = 1
+  rw [hU_diag] at hdet
+  -- hdet : U₁₁ * U₁₁ = 1, i.e., U₁₁² = 1
+  have hU11_pm : U.val 1 1 = 1 ∨ U.val 1 1 = -1 := by
+    have h_prod : (U.val 1 1 - 1) * (U.val 1 1 + 1) = 0 := by
+      have : U.val 1 1 * U.val 1 1 - 1 = 0 := sub_eq_zero.mpr hdet
+      linear_combination this
+    rcases mul_eq_zero.mp h_prod with h | h
+    · left; exact sub_eq_zero.mp h
+    · right; have := add_eq_zero_iff_eq_neg.mp h; exact this
+  rcases hU11_pm with h11 | h11
+  · -- U = I
+    left; apply Subtype.ext; ext i j; fin_cases i <;> fin_cases j
+    · show U.val 0 0 = _; rw [hU_diag, h11]; rfl
+    · show U.val 0 1 = _; rw [hU01]; rfl
+    · show U.val 1 0 = _; rw [hU10]; rfl
+    · show U.val 1 1 = _; rw [h11]; rfl
+  · -- U = -I
+    right; apply Subtype.ext; ext i j; fin_cases i <;> fin_cases j
+    · show U.val 0 0 = _; rw [hU_diag, h11]; simp [negIdentitySU2]
+    · show U.val 0 1 = _; rw [hU01]; simp [negIdentitySU2]
+    · show U.val 1 0 = _; rw [hU10]; simp [negIdentitySU2]
+    · show U.val 1 1 = _; rw [h11]; simp [negIdentitySU2]
 
 /-- The kernel of ρ has exactly 2 elements: {I, -I}. -/
 private lemma ker_ncard :
