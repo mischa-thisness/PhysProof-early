@@ -64,6 +64,7 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 import Mathlib.Util.AssertNoSorry
 
 noncomputable section
@@ -821,19 +822,52 @@ theorem gramResolvent_comm_resolventAtI {T : UnboundedOperator H}
   -- and T²+I is injective, so w₁ = w₂.
   have hcomm : resolventAtNegI T hsa * resolventAtI T hsa =
       resolventAtI T hsa * resolventAtNegI T hsa := by
+    -- R(-i) and R(i) commute by the first resolvent identity.
+    -- R(z)-R(w) = (z-w)•R(z)∘R(w) applied with z=-i,w=i and z=i,w=-i gives
+    -- R(z)∘R(w) = (z-w)⁻¹(R(w)-R(z)) which is symmetric in z,w.
     ext y
     simp only [ContinuousLinearMap.mul_apply]
-    -- Goal: R(-i)(R(i)y) = R(i)(R(-i)y)
-    -- Both are in D(T): proved by resolventAtNegI/I_maps_to_domain
-    set w₁ := resolventAtNegI T hsa (resolventAtI T hsa y)
-    set w₂ := resolventAtI T hsa (resolventAtNegI T hsa y)
-    -- Both w₁, w₂ ∈ D(T) and are in D(T²)
-    -- Tw₁ = R(i)y - i·w₁ (from resolvent identity for R(-i))
-    -- and (T-iI)(R(i)y) = y. Similarly for w₂.
-    -- So (T²+I)w₁ = (T+iI)(T-iI)w₁' extended = y = (T-iI)(T+iI)w₂' extended
-    -- By injectivity of T²+I on D(T²), w₁ = w₂.
-    -- Full proof requires D(T²) infrastructure not yet available.
-    sorry
+    -- Unfold to expose T.resolvent for the resolvent identity
+    unfold resolventAtI resolventAtNegI
+    set hz_i := selfAdjoint_imagUnit_in_resolventSet hsa
+    set hz_ni := selfAdjoint_nonreal_in_resolventSet hsa
+      (z := -Complex.I) (by simp [Complex.neg_im])
+    -- Apply resolvent identity pointwise in both directions
+    have hri_y : T.resolvent (-Complex.I) hz_ni y -
+        T.resolvent Complex.I hz_i y =
+        (-Complex.I - Complex.I) •
+        T.resolvent (-Complex.I) hz_ni
+          (T.resolvent Complex.I hz_i y) := by
+      have := congr_fun (congr_arg DFunLike.coe
+        (UnboundedOperator.resolvent_identity hz_ni hz_i)) y
+      simpa [ContinuousLinearMap.sub_apply,
+        ContinuousLinearMap.smul_apply,
+        ContinuousLinearMap.comp_apply] using this
+    have hri'_y : T.resolvent Complex.I hz_i y -
+        T.resolvent (-Complex.I) hz_ni y =
+        (Complex.I - (-Complex.I)) •
+        T.resolvent Complex.I hz_i
+          (T.resolvent (-Complex.I) hz_ni y) := by
+      have := congr_fun (congr_arg DFunLike.coe
+        (UnboundedOperator.resolvent_identity hz_i hz_ni)) y
+      simpa [ContinuousLinearMap.sub_apply,
+        ContinuousLinearMap.smul_apply,
+        ContinuousLinearMap.comp_apply] using this
+    have h2i_ne : (Complex.I - (-Complex.I) : ℂ) ≠ 0 := by
+      simp [Complex.ext_iff, Complex.I_re, Complex.I_im]
+    -- Rewrite (-i-i) = -(i+i) in hri_y
+    rw [show (-Complex.I - Complex.I : ℂ) =
+      -(Complex.I - (-Complex.I)) from by ring] at hri_y
+    -- Negate both sides: a - b = -(b - a)
+    rw [show T.resolvent (-Complex.I) hz_ni y -
+      T.resolvent Complex.I hz_i y =
+      -(T.resolvent Complex.I hz_i y -
+        T.resolvent (-Complex.I) hz_ni y) from by
+      simp [neg_sub]] at hri_y
+    -- Substitute hri'_y into hri_y, then cancel -(2i)
+    rw [hri'_y, neg_smul] at hri_y
+    exact (smul_right_injective H h2i_ne
+      (neg_inj.mp hri_y)).symm
   unfold gramResolvent
   rw [star_resolventAtI_eq_resolventAtNegI hsa]
   -- Goal: R(-i) * R(i) * R(i) = R(i) * (R(-i) * R(i))
@@ -843,6 +877,59 @@ theorem gramResolvent_comm_resolventAtI {T : UnboundedOperator H}
   calc Rn * R * R = (Rn * R) * R := by rfl
     _ = (R * Rn) * R := by rw [hcomm]
     _ = R * (Rn * R) := by rw [mul_assoc]
+
+/-- The square root of the Gram operator commutes with the resolvent R(i).
+
+Since √S = CFC.sqrt(S) is a CFC function of S, and R(i) commutes with S
+(by `gramResolvent_comm_resolventAtI`), the CFC commutation theorem
+(`Commute.cfcₙ_nnreal`) gives √S commutes with R(i).
+
+This is a key building block for showing √S maps H into D(T) and
+for the self-adjointness of the bounded transform. -/
+theorem gramSqrt_comm_resolventAtI {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) :
+    gramSqrt T hsa * resolventAtI T hsa =
+      resolventAtI T hsa * gramSqrt T hsa := by
+  -- gramResolvent_comm_resolventAtI gives S * R(i) = R(i) * S
+  -- Convert to Commute (SemiconjBy a b b, i.e., a * b = b * a)
+  have hcomm : Commute (gramResolvent T hsa) (resolventAtI T hsa) := by
+    exact gramResolvent_comm_resolventAtI hsa
+  -- CFC.sqrt(S) = cfcₙ NNReal.sqrt S, and by Commute.cfcₙ_nnreal,
+  -- Commute S R(i) implies Commute (cfcₙ f S) R(i) for any f
+  unfold gramSqrt
+  exact hcomm.cfcₙ_nnreal NNReal.sqrt
+
+/-- The square root of the Gram operator commutes with the Gram operator.
+
+This is immediate from CFC: both √S and S are CFC functions of S. -/
+theorem gramSqrt_comm_gramResolvent {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) :
+    gramSqrt T hsa * gramResolvent T hsa =
+      gramResolvent T hsa * gramSqrt T hsa := by
+  -- Both are CFC functions of gramResolvent, so they commute
+  -- Commute.refl gives Commute S S, cfcₙ_nnreal lifts to Commute (√S) S
+  unfold gramSqrt
+  exact Commute.cfcₙ_nnreal (Commute.refl (gramResolvent T hsa))
+    NNReal.sqrt
+
+/-- √S maps H into range(S) composed with √S⁻¹ — an approximation
+result used in the polynomial approximation for gramSqrt_maps_to_domain.
+
+For any y ∈ H: √S(S y) = S(√S y), since √S and S commute. This shows
+√S(Sy) ∈ D(T) (since S maps H → D(T)). -/
+theorem gramSqrt_gramResolvent_maps_to_domain {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (y : H) :
+    gramSqrt T hsa (gramResolvent T hsa y) ∈
+      (T.domain : Set H) := by
+  -- √S(Sy) = S(√Sy) by commutativity, and S maps H → D(T)
+  have hcomm := gramSqrt_comm_gramResolvent hsa
+  -- √S ∘ S = S ∘ √S as CLMs
+  have h_eq : gramSqrt T hsa (gramResolvent T hsa y) =
+      gramResolvent T hsa (gramSqrt T hsa y) := by
+    have := congr_fun (congr_arg DFunLike.coe hcomm) y
+    simpa [ContinuousLinearMap.mul_apply] using this
+  rw [h_eq]
+  exact gramResolvent_maps_to_domain hsa (gramSqrt T hsa y)
 
 /-- The square root of the Gram operator maps H into D(T):
 for every y ∈ H, √S · y ∈ D(T).
@@ -1023,6 +1110,13 @@ assert_no_sorry resolventAtNegI_maps_to_domain
 assert_no_sorry star_resolventAtI_eq_resolventAtNegI
 assert_no_sorry gramResolvent_maps_to_domain
 assert_no_sorry T_gramResolvent_eq
+assert_no_sorry gramResolvent_pow_maps_to_domain
+assert_no_sorry T_gramResolvent_pow_eq
+assert_no_sorry energy_identity
+assert_no_sorry gramResolvent_comm_resolventAtI
+assert_no_sorry gramSqrt_comm_resolventAtI
+assert_no_sorry gramSqrt_comm_gramResolvent
+assert_no_sorry gramSqrt_gramResolvent_maps_to_domain
 -- boundedTransform is defined via proved code but transitively depends on
 -- sorry'd lemmas (gramSqrt_maps_to_domain, boundedTransformClm norm bound,
 -- boundedTransformClm_isSelfAdjoint), so assert_no_sorry would fail.
