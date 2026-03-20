@@ -79,6 +79,11 @@ if os.path.isfile('CLAUDE.md'):
     with open('CLAUDE.md') as f:
         claude_md = f.read()[:50000]
 
+readme = ''
+if os.path.isfile('README.md'):
+    with open('README.md') as f:
+        readme = f.read()[:50000]
+
 fun100 = ''
 if os.path.isfile('FUN-100-DONE.md'):
     with open('FUN-100-DONE.md') as f:
@@ -95,6 +100,7 @@ payload = {
     'build_status': os.environ.get('BUILD_STATUS', 'unknown'),
     'git_hash': os.environ.get('GIT_HASH', 'unknown'),
     'claude_md': claude_md,
+    'readme': readme,
     'fun100': fun100,
     'crazy200': crazy200,
 }

@@ -1,4 +1,69 @@
 /- @dashboard
+id: ope
+label: Operator Product Expansion
+phase: 5
+difficulty: medium
+blocks: ym_mass_gap
+blockedBy: leandojo_audit
+desc: OPE with finite coefficients
+ref: Wilson (1969)
+url: https://en.wikipedia.org/wiki/Operator_product_expansion
+---
+-/
+
+/- @dashboard
+id: short_distance
+label: Short-Distance Agreement
+phase: 5
+difficulty: medium
+blocks: ym_mass_gap
+blockedBy: leandojo_audit
+desc: Match perturbative predictions
+ref: Jaffe & Witten
+url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+---
+-/
+
+/- @dashboard
+id: local_op_assign
+label: Local Operator Map
+phase: 5
+difficulty: hard
+blocks: ym_mass_gap
+blockedBy: leandojo_audit
+desc: Gauge-invariant polynomials to operators
+ref: Jaffe & Witten
+url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+---
+-/
+
+/- @dashboard
+id: stress_tensor
+label: Stress-Energy Tensor
+phase: 5
+difficulty: medium
+blocks: ym_mass_gap
+blockedBy: leandojo_audit
+desc: Conserved T_uv
+ref: Jaffe & Witten
+url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+---
+-/
+
+/- @dashboard
+id: clustering
+label: Clustering Property
+phase: 5
+difficulty: medium
+blocks: ym_mass_gap
+blockedBy: leandojo_audit
+desc: Correlation decay from mass gap
+ref: Jaffe & Witten
+url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+---
+-/
+
+/- @dashboard
 id: wightman
 label: Wightman Axioms
 phase: 3
