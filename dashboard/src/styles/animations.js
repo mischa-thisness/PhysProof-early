@@ -46,4 +46,9 @@ export const ANIMATION_CSS = `
 .theme-transitioning *::after {
   transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, fill 200ms ease, stroke 200ms ease, box-shadow 200ms ease !important;
 }
+
+/* Hide FAB theme toggle on phone — theme toggle lives in bottom tab bar */
+@media (max-width: 599px) {
+  .theme-toggle { display: none !important; }
+}
 `;

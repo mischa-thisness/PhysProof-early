@@ -14,7 +14,7 @@ const HTML_HEAD = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
 (function(){
   var t=localStorage.getItem('theme');
@@ -2901,35 +2901,9 @@ function renderLiveView() {
       + '</div>'
       + '<div class="feed-header-sep">|</div>';
   }
-  // Agent count from sysmetrics (live process detection)
-  var sysAgents = (function() {
-    var s = appData && appData.sysmetrics;
-    if (!s || !s.length) return 0;
-    var lat = s[s.length - 1];
-    var age = lat.received_at ? Date.now() - new Date(lat.received_at).getTime() : 999999;
-    if (age > 300000) return 0; // stale
-    return lat.claude_agents || 0;
-  })();
-
-  var agentWidget = '';
-  if (sysAgents > 0) {
-    var dots = '';
-    for (var ai = 0; ai < sysAgents; ai++) {
-      dots += '<span class="agent-dot agent-running" title="agent ' + (ai + 1) + '">\uD83D\uDC1C</span>';
-    }
-    agentWidget = '<div class="feed-header-sep">|</div>'
-      + '<div class="agent-status">'
-      + '<div class="agent-dots">' + dots + '</div>'
-      + '<div class="agent-label">'
-      + '<span style="color:var(--blue)">' + sysAgents + ' agent' + (sysAgents > 1 ? 's' : '') + '</span>'
-      + '</div>'
-      + '</div>';
-  }
-
   html += '<div class="feed">'
     + '<div class="feed-header">'
     + '<div class="feed-title">Live proof activity</div>'
-    + agentWidget
     + ctxBar
     + '<div style="font-size:9px;color:var(--text3);white-space:nowrap">' + evts.length + ' events</div>'
     + '</div>'
