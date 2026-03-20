@@ -1,8 +1,10 @@
-# PhysProof: Building a Physics-First Lean4 Proof System
+# PhysProof: Physics, Computation, and Information — Formalized
 
 ## Project Identity
 
-You are building **PhysProof**, a Lean4 library that formalizes physics from first principles with the ultimate goal of formally stating (and providing scaffolding to attack) the Yang-Mills existence and mass gap problem. This is a real, long-term open-source research project. Every line of code must typecheck. Every definition must be mathematically correct. Every `sorry` must be intentional and documented.
+You are building **PhysProof**, a Lean4 library that formalizes the relationship between physics, computation, and information. The project has two anchors: the **Yang-Mills mass gap problem** (a $1M Millennium Prize Problem — the hard physics target) and **Wheeler's "It from Bit" thesis** (the claim that physical reality emerges from information — the philosophical framework). Between them, it builds **information-theoretic foundations**: Kolmogorov complexity, the Solomonoff prior, constructor theory (Deutsch-Marletto), the Bekenstein bound, reversible computation (Fredkin, Bennett), and the Born rule derived from algorithmic probability.
+
+This is a real, long-term open-source research project. Every line of code must typecheck. Every definition must be mathematically correct. Every `sorry` must be intentional and documented.
 
 ## Core Principles
 
@@ -10,7 +12,7 @@ You are building **PhysProof**, a Lean4 library that formalizes physics from fir
 
 2. **Mathlib-first.** Before defining anything, search Mathlib for existing definitions. Use `exact?`, `apply?`, and actively use your file search tools (e.g., `grep_search`) in `.lake/packages/mathlib/`, or run `Mathlib/Tactic/Find.lean`. Never redefine something Mathlib already has. When extending Mathlib types, use the same naming conventions and code style.
 
-3. **Physics drives architecture.** We build top-down from the Yang-Mills mass gap statement, filling in dependencies as needed. Every module exists because something above it needs it. Do not introduce new cross-module imports without consulting the **Build Order** section below to avoid cyclical or cross-track pollution.
+3. **Two directions drive architecture.** We build **top-down** from the Yang-Mills mass gap statement (physics → spectral theory → PVMs → Wightman axioms) and **bottom-up** from computation (BF → Turing completeness → Kolmogorov complexity → Solomonoff prior → Born rule). The information-theoretic foundations (constructor theory, Bekenstein bound, Landauer's principle) are the bridge layer connecting both directions. Every module exists because either the physics above it or the computation below it needs it. Do not introduce new cross-module imports without consulting the **Build Order** section below to avoid cyclical or cross-track pollution.
 
 4. **Typed `sorry` is a feature.** A `sorry` with the correct type signature is scientifically valuable — it tells the type checker (and the world) the exact shape of what's missing. Document every `sorry` using the exact template in the **Sorry Documentation** section.
 
@@ -78,7 +80,7 @@ make integrity             # run ALL integrity checks at once
 ### Dashboard
 
 Live at **https://physproof.thisness.us/** — 2 views: graph (`/`), live feed (`/live`).
-Graph shows 55 nodes across 5 phases (35 existing files + 14 planned). Clicking a node shows its sorry details inline (no separate table view). Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
+Graph shows 77 nodes across 6 phases (74 source files + planned targets). Phase 6 nodes cover the information-theoretic foundations (Kolmogorov, Solomonoff, constructor theory, Bekenstein, reversible computation, Born rule). Clicking a node shows its sorry details inline. Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
 
 - **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)
 - **Deploy**: `make deploy` — uses Cloudflare API via 1Password (NOT `wrangler deploy`)
@@ -245,27 +247,56 @@ PhysProof/
 ├── Linter.lean                                  # Compile-time vacuous declaration linter
 ```
 
-## Build Order (Parallel Tracks)
+## Conceptual Architecture
 
-Phases are organized into three parallel tracks that converge at Phase 3.
+The project has three layers connected by a self-referential loop:
 
 ```
-Track A (Analysis):     1A → 1B → 1C → 1.5 → 1D → 1E ──────────┐
-Track B (Geometry):     2A → 2B → 2C ────────────────────────────┤
-Track C (Prerequisites): 2.5 (Poincaré) + 2.7 (OVD) ────────────┤
-                                                                  ├→ Phase 3 → Phase 4 → Phase 5 → Phase 6
+LAYER 1 — COMPUTATION (bottom-up)
+  BF interpreter → Turing completeness → cellular automata → reversible gates
+  → Kolmogorov complexity → algorithmic probability → Martin-Löf randomness
+
+LAYER 2 — INFORMATION BRIDGE (connecting both directions)
+  Landauer's principle: bits → energy (lower bound on computation cost)
+  Bekenstein bound: energy → bits (upper bound on information capacity)
+  Constructor theory: physics = possible/impossible tasks
+  Born rule: probability from algorithmic complexity
+
+LAYER 3 — PHYSICS (top-down)
+  Spectral theory → PVMs → Stone's theorem → Wightman axioms
+  → Fock space → free field → Yang-Mills mass gap
+
+THE BOOTSTRAP (self-referential closure)
+  The Lean kernel checking Layer 3 IS a Layer 1 computation
+  whose energy spectrum (Layer 2, Landauer) IS computable (Layer 1, It from Bit)
+  whose correctness IS established by the proof being checked (Layer 3)
+```
+
+## Build Order (Parallel Tracks)
+
+Five parallel tracks: three build physics upward, one builds computation, one builds the information bridge.
+
+```
+Track A (Analysis):        1A → 1B → 1C → 1.5 → 1D → 1E ──────────┐
+Track B (Geometry):        2A → 2B → 2C ────────────────────────────┤
+Track C (Prerequisites):   2.5 (Poincaré) + 2.7 (OVD) ────────────┤
+                                                                     ├→ Phase 3 → Phase 4 → Phase 5
+Track D (Computation):     BF → Turing → Gap Detector → It from Bit ┘       ↓
+Track E (Information):     Kolmogorov → Solomonoff → Bekenstein ─────────→ Phase 6 (Bootstrap)
+                           Constructor Theory → Born Rule ───────────────→
 ```
 
 **Key dependency facts:**
 - Phase 4 (free field) does NOT depend on Phase 2 (geometry). The free field uses: one-particle Hilbert space → Fock space → field operators → Wightman. No bundles or connections needed.
 - Phase 2 feeds only into Phase 5 (the Yang-Mills theorem statement).
-- Tracks A, B, and C can be developed independently and in parallel.
+- Tracks A, B, C, D, and E can be developed independently and in parallel.
+- Phase 6 depends on Track D (It from Bit) but NOT on Tracks A-C. The information-theoretic foundations are independently developable.
 
 Each phase must `lake build` successfully before starting the next phase in its track.
 
 ### Phase 0: Project Skeleton (COMPLETE)
 
-All 61 files exist with correct imports and type signatures. `lake build` succeeds.
+All 74 files exist with correct imports and type signatures. `lake build` succeeds.
 
 ### Phases 1-5: Read the Source Files
 
