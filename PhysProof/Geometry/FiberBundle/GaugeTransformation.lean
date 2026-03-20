@@ -53,6 +53,7 @@ import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Geometry.FiberBundle.Curvature
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -540,3 +541,10 @@ theorem gribov_no_global_gauge
 end PhysProof
 
 end
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry gaugeActionOnConnection
+end PhysProof
+-- ============================================================

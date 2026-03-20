@@ -1510,5 +1510,7 @@ assert_no_sorry CompactSimpleLieGroup.center_finite
 assert_no_sorry E₈
 assert_no_sorry givensRotation_det
 assert_no_sorry givensRotation_orthogonal
+assert_no_sorry CompactSimpleLieGroup.killingForm_negative_definite
+assert_no_sorry so_joined_all
 end PhysProof
 -- ============================================================
