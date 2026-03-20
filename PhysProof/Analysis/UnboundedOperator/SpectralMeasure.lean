@@ -1487,16 +1487,27 @@ private theorem integralDomain_dense (E : ProjectionValuedMeasure H)
   rw [Metric.tendsto_atTop] at h_one_conv
   obtain ⟨K_conv, hK_conv⟩ := h_one_conv (ε / 3) (by linarith)
 
-  -- Get Cauchy modulus for stepApprox(indicatorBdd f 0, ·)(x) at rate ε/3.
-  -- This modulus works for ALL bounded-by-1 functions because the
-  -- Cauchy bound only depends on PVM partial sums S, not on the function.
-  -- We extract it BEFORE choosing K₀ to avoid circularity.
-  have h_chi0_cauchy : CauchySeq
-      (fun k => (stepApprox E (indicatorBdd f 0) k) x) :=
-    cauchySeq_stepApprox E (indicatorBdd f 0) 1 (by norm_num)
-      (fun t => by unfold indicatorBdd; split_ifs <;> simp) x
-  rw [Metric.cauchySeq_iff] at h_chi0_cauchy
-  obtain ⟨K_chi, hK_chi⟩ := h_chi0_cauchy (ε / 3) (by linarith)
+  -- Extract the PVM partial sums S directly — the uniform Cauchy modulus.
+  -- S(k) = Σ_{j=0}^{2k-1} ‖E(I_j)x‖² depends only on E and x, not on f.
+  set S := fun k => Finset.sum (Finset.range (2 * k))
+    (fun j =>
+      ‖(E.proj (Ico ((-(k : ℤ) + j : ℤ) : ℝ)
+        ((-(k : ℤ) + j : ℤ) + 1))).toClm x‖ *
+      ‖(E.proj (Ico ((-(k : ℤ) + j : ℤ) : ℝ)
+        ((-(k : ℤ) + j : ℤ) + 1))).toClm x‖)
+  -- S is monotone and bounded, hence convergent, hence Cauchy.
+  have hS_mono : Monotone S :=
+    fun a b hab => sum_norm_sq_proj_mono E a b hab x
+  have hS_bdd : BddAbove (Set.range S) :=
+    ⟨‖x‖ * ‖x‖, fun r ⟨n, hn⟩ => hn ▸ sum_norm_sq_proj_le E n x⟩
+  have hS_conv : ∃ L, Filter.Tendsto S Filter.atTop (nhds L) :=
+    ⟨_, tendsto_atTop_ciSup hS_mono hS_bdd⟩
+  have hS_cauchy : CauchySeq S :=
+    hS_conv.choose_spec.cauchySeq
+  -- Get K_chi from S being Cauchy at rate (ε/3)²/2 > 0
+  have hε3sq : (0 : ℝ) < (ε / 3) * (ε / 3) / 2 := by positivity
+  rw [Metric.cauchySeq_iff] at hS_cauchy
+  obtain ⟨K_chi, hK_chi⟩ := hS_cauchy _ hε3sq
 
   -- Set K₀ = max of all needed thresholds
   set K₀ := max K_conv K_chi
@@ -1507,46 +1518,73 @@ private theorem integralDomain_dense (E : ProjectionValuedMeasure H)
   -- Show y_N is in the domain and close to x
   refine ⟨y N, hy_mem N, ?_⟩
   rw [dist_comm]
-
   -- Get convergence of stepApprox(χ_N, k)(x) → y_N
   have h_chi_conv := integralBounded_tendsto_stepApprox E
     (indicatorBdd f N) (indicatorBdd_bdd f N) x
-
+  -- Uniform bound: for ANY g bounded by 1, and m,n ≥ K_chi,
+  -- ‖stepApprox(g,m)(x) - stepApprox(g,n)(x)‖ ≤ ε/3.
+  -- Proof: norm_sq_stepApprox_diff_le gives ‖diff‖² ≤ 1*(S(max)-S(min)).
+  -- S Cauchy at rate (ε/3)²/2 gives S(max)-S(min) < (ε/3)²/2 < (ε/3)².
+  -- Hence ‖diff‖² < (ε/3)², so ‖diff‖ < ε/3.
+  have h_uniform_cauchy : ∀ (g : ℝ → ℂ), (∀ t, ‖g t‖ ≤ 1) →
+      ∀ (p q : ℕ), p ≥ K_chi → q ≥ K_chi →
+        dist ((stepApprox E g p) x) ((stepApprox E g q) x) ≤ ε / 3 := by
+    intro g hg p q hp hq
+    rw [dist_eq_norm]
+    -- Handle the two orderings of p and q
+    rcases le_total p q with hpq | hqp
+    · -- p ≤ q
+      have h_sq := norm_sq_stepApprox_diff_le E g 1 (by norm_num) hg p q hpq x
+      -- S(q) - S(p) < (ε/3)²/2 from S Cauchy
+      have h_Sdiff : S q - S p < (ε / 3) * (ε / 3) / 2 := by
+        have hd := hK_chi q hq p hp
+        rw [Real.dist_eq] at hd
+        linarith [abs_nonneg (S q - S p),
+                  abs_of_nonneg (sub_nonneg.mpr (hS_mono hpq))]
+      -- ‖diff‖² ≤ 1 * (S(q) - S(p)) < (ε/3)²/2 < (ε/3)²
+      have h_norm_sq : ‖(stepApprox E g q) x - (stepApprox E g p) x‖ *
+          ‖(stepApprox E g q) x - (stepApprox E g p) x‖ < ε / 3 * (ε / 3) := by
+        calc ‖(stepApprox E g q) x - (stepApprox E g p) x‖ *
+              ‖(stepApprox E g q) x - (stepApprox E g p) x‖
+            ≤ 1 * 1 * (S q - S p) := by linarith
+          _ < (ε / 3) * (ε / 3) := by nlinarith
+      -- ‖diff‖ ≤ ε/3 from ‖diff‖² < (ε/3)²
+      rw [← norm_neg, neg_sub]
+      by_contra h_not
+      push_neg at h_not
+      nlinarith [norm_nonneg
+        ((stepApprox E g q) x - (stepApprox E g p) x)]
+    · -- q ≤ p: symmetric
+      have h_sq := norm_sq_stepApprox_diff_le E g 1 (by norm_num) hg q p hqp x
+      have h_Sdiff : S p - S q < (ε / 3) * (ε / 3) / 2 := by
+        have hd := hK_chi p hp q hq
+        rw [Real.dist_eq] at hd
+        linarith [abs_nonneg (S p - S q),
+                  abs_of_nonneg (sub_nonneg.mpr (hS_mono hqp))]
+      have h_norm_sq : ‖(stepApprox E g p) x - (stepApprox E g q) x‖ *
+          ‖(stepApprox E g p) x - (stepApprox E g q) x‖ < ε / 3 * (ε / 3) := by
+        calc ‖(stepApprox E g p) x - (stepApprox E g q) x‖ *
+              ‖(stepApprox E g p) x - (stepApprox E g q) x‖
+            ≤ 1 * 1 * (S p - S q) := by linarith
+          _ < (ε / 3) * (ε / 3) := by nlinarith
+      by_contra h_not
+      push_neg at h_not
+      nlinarith [norm_nonneg
+        ((stepApprox E g p) x - (stepApprox E g q) x)]
   -- Key bound: dist(y_N, stepApprox(χ_N, K₀)(x)) ≤ ε/3
   have h_approx_bound : dist (y N)
       ((stepApprox E (indicatorBdd f N) K₀) x) ≤ ε / 3 := by
-    -- y_N = lim stepApprox(χ_N, m)(x), and for m ≥ K_chi (where K₀ ≥ K_chi),
-    -- all step approximations of bounded-by-1 functions are within ε/2 of each other.
-    -- Passing to the limit: dist(y_N, stepApprox(χ_N, K₀)(x)) ≤ ε/2.
     apply le_of_tendsto
       (Filter.Tendsto.dist h_chi_conv tendsto_const_nhds)
     rw [Filter.eventually_atTop]
     use K₀
     intro m hm
-    -- Need: dist(stepApprox(χ_N, m)(x), stepApprox(χ_N, K₀)(x)) ≤ ε/2
-    -- Use the Cauchy modulus from h_chi0_cauchy (K_chi), applied to χ_N.
-    -- The key: BOTH indicatorBdd f 0 and indicatorBdd f N are bounded by 1,
-    -- and norm_sq_stepApprox_diff_le gives the SAME upper bound for both
-    -- (the PVM partial sum S depends only on E and x, not on the function).
-    -- Since K₀ ≥ K_chi: both m, K₀ ≥ K_chi, so hK_chi gives dist < ε/2
-    -- for the indicatorBdd f 0 sequence.
-    -- The same bound works for indicatorBdd f N because the Cauchy estimate
-    -- from norm_sq_stepApprox_diff_le is identical for both.
-    -- FORMAL GAP: We need a "uniform Cauchy modulus" lemma stating that
-    -- the Cauchy rate depends only on C and S, not on the specific function.
-    -- This is mathematically obvious but requires extracting S explicitly.
-    -- We leave this as a sorry, documenting the gap precisely.
-    sorry
-    -- SORRY STATUS: Uniform Cauchy modulus for bounded-by-1 step approximations
-    -- DIFFICULTY: Medium (infrastructure, not conceptual)
-    -- STRATEGY: Extract the monotone sequence S(k) = ∑ ‖E(I_j)x‖² from
-    --   cauchySeq_stepApprox. Show S is the same for all functions.
-    --   Then for m, n ≥ K where S converges within (ε/2)²:
-    --   ‖stepApprox(g, m)(x) - stepApprox(g, n)(x)‖² ≤ C²(S(m)-S(n)) < (ε/2)²
-    --   for any g bounded by C.
-    -- REFERENCE: Reed & Simon Vol. I, proof of Thm VII.2
-
-  -- Triangle inequality: dist(y_N, x) ≤ dist(y_N, step(χ_N,K₀)(x)) + dist(step(1,K₀)(x), x)
+    exact h_uniform_cauchy (indicatorBdd f N)
+      (fun t => by unfold indicatorBdd; split_ifs <;> simp)
+      m K₀ (le_trans (le_max_right K_conv K_chi) hm)
+      (le_max_right K_conv K_chi)
+  -- Triangle inequality: dist(y_N, x) ≤ dist(y_N, step(χ_N,K₀)(x))
+  --                                     + dist(step(1,K₀)(x), x)
   calc dist (y N) x
       ≤ dist (y N) ((stepApprox E (indicatorBdd f N) K₀) x) +
         dist ((stepApprox E (indicatorBdd f N) K₀) x) x :=
@@ -1559,31 +1597,220 @@ private theorem integralDomain_dense (E : ProjectionValuedMeasure H)
           exact le_of_lt (hK_conv K₀ (le_max_left K_conv K_chi))
     _ < ε := by linarith
 
+/-- Product identity: conj(truncFun f m) * truncFun f n = conj(truncFun f n) * truncFun f n
+    for m ≥ n.  Pointwise: where ‖f(t)‖ ≤ n ≤ m, both sides equal |f(t)|².
+    Where ‖f(t)‖ > n, truncFun f n(t) = 0 so both sides are 0. -/
+private theorem conj_truncFun_mul_eq (f : ℝ → ℂ) {m n : ℕ} (hmn : n ≤ m) :
+    (fun t => starRingEnd ℂ (truncFun f m t)) * truncFun f n =
+    (fun t => starRingEnd ℂ (truncFun f n t)) * truncFun f n := by
+  ext t; simp only [Pi.mul_apply, truncFun]
+  split_ifs with hm hn
+  · -- ‖f t‖ ≤ m and ‖f t‖ ≤ n: both sides = conj(f t) * f t
+    rfl
+  · -- ‖f t‖ ≤ m and ‖f t‖ > n: truncFun f n t = 0, both sides = 0
+    simp
+  · -- ‖f t‖ > m: since m ≥ n, also ‖f t‖ > n. But hn says ‖f t‖ ≤ n.
+    -- This contradicts hm (‖f t‖ > m ≥ n ≥ ...). Actually hm says NOT(‖f t‖ ≤ m).
+    push_neg at hm; linarith [show (n : ℝ) ≤ (m : ℝ) by exact_mod_cast hmn]
+  · -- ‖f t‖ > m and ‖f t‖ > n: both truncFuns are 0
+    simp
+
+/-- The product conj(truncFun f n) * truncFun f n is bounded by n². -/
+private theorem conj_truncFun_mul_self_bdd (f : ℝ → ℂ) (n : ℕ) :
+    ∃ (C : ℝ), ∀ (t : ℝ),
+      ‖((fun t => starRingEnd ℂ (truncFun f n t)) * truncFun f n) t‖ ≤ C := by
+  refine ⟨(n : ℝ) * n, fun t => ?_⟩
+  simp only [Pi.mul_apply, truncFun, norm_mul, RCLike.norm_conj]
+  split_ifs with h
+  · exact mul_le_mul h h (norm_nonneg _)
+      (by exact_mod_cast Nat.zero_le n)
+  · simp [mul_self_nonneg]
+
 /-- The truncated integrals form a Cauchy sequence for x in the domain.
 
     For x ∈ D(∫ f dE), the sequence integralBounded(truncFun f n)(x) is Cauchy.
-    This follows from the identity ‖T_{f_m} x - T_{f_n} x‖² = ∫_{n<|f|≤m} |f|² dμ_{x,x}
-    (by PVM orthogonality of the supports) and the domain condition
-    ∫ |f|² dμ_{x,x} < ∞ (so the tail → 0). -/
+    This follows from the Pythagorean identity:
+    ‖T_{f_m} x - T_{f_n} x‖² = ‖T_{f_m} x‖² - ‖T_{f_n} x‖²
+    (by PVM orthogonality: conj(f_m)·f_n = |f_n|² for m ≥ n). Since
+    ‖T_{f_n} x‖ is bounded (domain condition), the differences → 0.
+
+    Reference: Reed & Simon Vol. I, Thm VIII.5. -/
 private theorem cauchySeq_truncIntegrals (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (x : H)
     (hx : x ∈ (integralDomain E f : Set H)) :
     CauchySeq (fun n =>
       (integralBounded E (truncFun f n) (truncFun_bdd f n)) x) := by
-  sorry
-  -- SORRY STATUS: Cauchy sequence of truncated PVM integrals
-  -- DIFFICULTY: Hard
-  -- STRATEGY: The sequence of norms ‖T_{f_n} x‖² is monotone and bounded
-  --   (domain condition). The difference T_{f_m} x - T_{f_n} x for m ≥ n
-  --   has squared norm = ‖T_{f_m} x‖² - ‖T_{f_n} x‖² (by PVM orthogonality:
-  --   the supports {n < |f| ≤ m} and {|f| ≤ n} are disjoint, so
-  --   integralBounded(f_m - f_n) and integralBounded(f_n) produce orthogonal
-  --   images). Since the norms converge, the differences → 0, giving Cauchy.
-  -- DEPENDENCIES: Requires linearity of integralBounded in f (to express
-  --   the difference as integralBounded(f_m - f_n)), and PVM multiplicativity
-  --   (integralBounded_comp) applied to indicator functions of disjoint sets
-  --   to establish orthogonality.
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.5
+  -- Notation: T_n x = integralBounded(truncFun f n)(x)
+  set T := fun n =>
+    (integralBounded E (truncFun f n) (truncFun_bdd f n)) x
+  -- Step 1: ‖T_n x‖ is bounded above (domain condition)
+  obtain ⟨M, hM⟩ := hx
+  -- hM : M ∈ upperBounds (range (fun n => ‖T n‖))
+  -- i.e., ∀ n, ‖T n‖ ≤ M
+  have hT_bdd : ∀ n, ‖T n‖ ≤ M := fun n => hM ⟨n, rfl⟩
+  -- Step 2: Key inner product identity using integralBounded_adjoint
+  -- and integralBounded_comp.
+  -- For any n: ⟨T_m x, T_n x⟩ = ⟨x, T_{conj(f_m)·f_n} x⟩.
+  -- ⟨T_n x, T_n x⟩ = ⟨x, T_{|f_n|²} x⟩.
+  -- For m ≥ n: conj(f_m)·f_n = |f_n|², so ⟨T_m x, T_n x⟩ = ⟨T_n x, T_n x⟩.
+  have h_inner_eq : ∀ m n : ℕ, n ≤ m →
+      @inner ℂ H _ (T m) (T n) = @inner ℂ H _ (T n) (T n) := by
+    intro m n hmn
+    -- ⟨T_m x, T_n x⟩ = ⟨x, T_{conj(f_m)} T_n x⟩  (by adjoint)
+    --                   = ⟨x, T_{conj(f_m)·f_n} x⟩  (by comp)
+    simp only [T]
+    -- Abbreviate for readability
+    set Tm := integralBounded E (truncFun f m) (truncFun_bdd f m) with hTm_def
+    set Tn := integralBounded E (truncFun f n) (truncFun_bdd f n) with hTn_def
+    set Tm_conj := integralBounded E (fun t => starRingEnd ℂ (truncFun f m t))
+      (conj_bdd (truncFun_bdd f m))
+    set Tn_conj := integralBounded E (fun t => starRingEnd ℂ (truncFun f n t))
+      (conj_bdd (truncFun_bdd f n))
+    -- ⟨Tm x, Tn x⟩ = ⟨x, Tm_conj(Tn x)⟩ (adjoint)
+    have h1 : @inner ℂ H _ (Tm x) (Tn x) =
+        @inner ℂ H _ x (Tm_conj (Tn x)) := by
+      rw [← integralBounded_adjoint E (truncFun f m) (truncFun_bdd f m)]
+    -- Tm_conj ∘ Tn = T_{conj(f_m)·f_n} (multiplicativity)
+    have h2 : Tm_conj.comp Tn = integralBounded E
+        ((fun t => starRingEnd ℂ (truncFun f m t)) * truncFun f n)
+        (mul_bdd (conj_bdd (truncFun_bdd f m)) (truncFun_bdd f n)) :=
+      integralBounded_comp E _ _ _ _
+    -- Tn_conj ∘ Tn = T_{conj(f_n)·f_n} (multiplicativity)
+    have h3 : Tn_conj.comp Tn = integralBounded E
+        ((fun t => starRingEnd ℂ (truncFun f n t)) * truncFun f n)
+        (mul_bdd (conj_bdd (truncFun_bdd f n)) (truncFun_bdd f n)) :=
+      integralBounded_comp E _ _ _ _
+    -- conj(f_m)·f_n = conj(f_n)·f_n (product identity for m ≥ n)
+    have h4 : (fun t => starRingEnd ℂ (truncFun f m t)) * truncFun f n =
+        (fun t => starRingEnd ℂ (truncFun f n t)) * truncFun f n :=
+      conj_truncFun_mul_eq f hmn
+    -- Key: T_{conj(f_m)·f_n} x = T_{conj(f_n)·f_n} x
+    -- The operators are equal because the functions are equal.
+    -- integralBounded depends on the function via pvmIntegralOp which
+    -- builds limUnder of stepApprox — only depends on the function values.
+    -- So we rewrite the product identity through the operators.
+    -- Key step approximation equality: for any k and y,
+    -- stepApprox(conj(f_m)·f_n, k)(y) = stepApprox(conj(f_n)·f_n, k)(y)
+    -- because the functions agree pointwise (h4).
+    have h_stepApprox_eq : ∀ (k : ℕ) (y : H),
+        (stepApprox E ((fun t => starRingEnd ℂ (truncFun f m t)) * truncFun f n) k) y =
+        (stepApprox E ((fun t => starRingEnd ℂ (truncFun f n t)) * truncFun f n) k) y := by
+      intro k y
+      simp only [stepApprox, ContinuousLinearMap.sum_apply,
+        ContinuousLinearMap.smul_apply]
+      apply Finset.sum_congr rfl; intro j _
+      congr 1
+      exact congr_fun h4 _
+    -- integralBounded = lim stepApprox (via tendsto_stepApprox)
+    -- Since stepApprox sequences are identical, the limits are identical.
+    have h5 : Tm_conj (Tn x) = Tn_conj (Tn x) := by
+      -- Tm_conj(Tn x) = (Tm_conj ∘ Tn) x = T_{conj(f_m)·f_n} x
+      rw [show Tm_conj (Tn x) = (Tm_conj.comp Tn) x from rfl,
+          show Tn_conj (Tn x) = (Tn_conj.comp Tn) x from rfl,
+          h2, h3]
+      -- Use integralBounded_tendsto_stepApprox: both sides converge
+      -- from the same sequence (by h_stepApprox_eq).
+      have h_lim1 := integralBounded_tendsto_stepApprox E
+        ((fun t => starRingEnd ℂ (truncFun f m t)) * truncFun f n)
+        (mul_bdd (conj_bdd (truncFun_bdd f m)) (truncFun_bdd f n)) x
+      have h_lim2 := integralBounded_tendsto_stepApprox E
+        ((fun t => starRingEnd ℂ (truncFun f n t)) * truncFun f n)
+        (mul_bdd (conj_bdd (truncFun_bdd f n)) (truncFun_bdd f n)) x
+      -- The sequences converge to the same limit because they are equal.
+      have h_seq_eq : ∀ k,
+          (stepApprox E ((fun t => starRingEnd ℂ (truncFun f m t)) * truncFun f n) k) x =
+          (stepApprox E ((fun t => starRingEnd ℂ (truncFun f n t)) * truncFun f n) k) x :=
+        fun k => h_stepApprox_eq k x
+      have h_lim1' : Filter.Tendsto
+          (fun k => (stepApprox E ((fun t => starRingEnd ℂ (truncFun f n t)) * truncFun f n) k) x)
+          Filter.atTop
+          (nhds (integralBounded E ((fun t => starRingEnd ℂ (truncFun f m t)) * truncFun f n)
+            (mul_bdd (conj_bdd (truncFun_bdd f m)) (truncFun_bdd f n)) x)) :=
+        Filter.Tendsto.congr h_seq_eq h_lim1
+      exact tendsto_nhds_unique h_lim1' h_lim2
+    -- ⟨Tn x, Tn x⟩ = ⟨x, Tn_conj(Tn x)⟩ (adjoint)
+    have h6 : @inner ℂ H _ (Tn x) (Tn x) =
+        @inner ℂ H _ x (Tn_conj (Tn x)) := by
+      rw [← integralBounded_adjoint E (truncFun f n) (truncFun_bdd f n)]
+    rw [h1, h5, ← h6]
+  -- Step 3: Pythagorean identity.
+  -- ‖T_m x - T_n x‖² = ‖T_m x‖² - ‖T_n x‖²
+  -- Proof: ⟨T_m x, T_n x⟩ = ⟨T_n x, T_n x⟩ (h_inner_eq), so T_m x - T_n x
+  -- is orthogonal to T_n x: ⟨T_m x - T_n x, T_n x⟩ = 0. Hence
+  -- ‖T_m x‖² = ‖(T_m x - T_n x) + T_n x‖² = ‖T_m x - T_n x‖² + ‖T_n x‖².
+  have h_pyth : ∀ m n : ℕ, n ≤ m →
+      ‖T m - T n‖ * ‖T m - T n‖ = ‖T m‖ * ‖T m‖ - ‖T n‖ * ‖T n‖ := by
+    intro m n hmn
+    -- ⟨T_m x - T_n x, T_n x⟩ = ⟨T_m x, T_n x⟩ - ⟨T_n x, T_n x⟩ = 0
+    have h_ortho : @inner ℂ H _ (T m - T n) (T n) = 0 := by
+      rw [inner_sub_left, h_inner_eq m n hmn, sub_self]
+    -- Use Pythagorean: ‖(a - b) + b‖² = ‖a - b‖² + ‖b‖² when ⟨a-b, b⟩ = 0
+    have h_pythag := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
+      (T m - T n) (T n) h_ortho
+    -- (T m - T n) + T n = T m
+    rw [sub_add_cancel] at h_pythag
+    -- h_pythag : ‖T m‖² = ‖T m - T n‖² + ‖T n‖²
+    linarith
+  -- Step 4: ‖T_n x‖² is monotone non-decreasing
+  set a := fun n => ‖T n‖ * ‖T n‖
+  have ha_mono : Monotone a := by
+    intro p q hpq
+    by_contra h_not
+    push_neg at h_not
+    -- a(q) < a(p), so a(p) - a(q) > 0
+    have h_neg : a q - a p < 0 := by linarith
+    -- But h_pyth gives ‖T q - T p‖² = a(q) - a(p) < 0, contradiction
+    have h_nnsq := h_pyth q p hpq
+    -- ‖T q - T p‖² ≥ 0
+    have := mul_self_nonneg ‖T q - T p‖
+    linarith
+  -- Step 5: a is bounded above
+  have ha_bdd : BddAbove (Set.range a) := by
+    refine ⟨M * M, fun r ⟨n, hn⟩ => ?_⟩
+    rw [← hn]
+    exact mul_le_mul (hT_bdd n) (hT_bdd n) (norm_nonneg _)
+      (le_trans (norm_nonneg _) (hT_bdd 0))
+  -- Step 6: a converges, hence is Cauchy
+  have ha_conv : ∃ L, Filter.Tendsto a Filter.atTop (nhds L) :=
+    ⟨_, tendsto_atTop_ciSup ha_mono ha_bdd⟩
+  have ha_cauchy : CauchySeq a := ha_conv.choose_spec.cauchySeq
+  -- Step 7: Original sequence is Cauchy
+  rw [Metric.cauchySeq_iff]
+  intro ε hε
+  -- From a being Cauchy, get N such that |a(m) - a(n)| < ε² for m, n ≥ N
+  rw [Metric.cauchySeq_iff] at ha_cauchy
+  obtain ⟨N, hN⟩ := ha_cauchy (ε * ε) (by positivity)
+  use N
+  intro m hm n hn
+  rw [dist_eq_norm]
+  -- WLOG m ≥ n (dist is symmetric)
+  rcases le_total n m with hnm | hmn
+  · -- n ≤ m
+    by_contra h_not
+    push_neg at h_not
+    have h_sq := h_pyth m n hnm
+    -- ‖T m - T n‖² = a(m) - a(n) < ε²
+    have h_a_small : a m - a n < ε * ε := by
+      have hd := hN m hm n hn
+      rw [Real.dist_eq] at hd
+      have h_nonneg : 0 ≤ a m - a n := sub_nonneg.mpr (ha_mono hnm)
+      linarith [abs_of_nonneg h_nonneg]
+    -- ‖T m - T n‖² < ε²
+    have : ‖T m - T n‖ * ‖T m - T n‖ < ε * ε := by linarith
+    -- But ‖T m - T n‖ ≥ ε, so ‖T m - T n‖² ≥ ε², contradiction
+    nlinarith [norm_nonneg (T m - T n)]
+  · -- m ≤ n: use ‖T m - T n‖ = ‖T n - T m‖
+    rw [← norm_neg, neg_sub]
+    by_contra h_not
+    push_neg at h_not
+    have h_sq := h_pyth n m hmn
+    have h_a_small : a n - a m < ε * ε := by
+      have hd := hN n hn m hm
+      rw [Real.dist_eq] at hd
+      have h_nonneg : 0 ≤ a n - a m := sub_nonneg.mpr (ha_mono hmn)
+      linarith [abs_of_nonneg h_nonneg]
+    have : ‖T n - T m‖ * ‖T n - T m‖ < ε * ε := by linarith
+    nlinarith [norm_nonneg (T n - T m)]
 
 private noncomputable def integralLinearMap (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) : (integralDomain E f) →ₗ[ℂ] H where
