@@ -117,18 +117,16 @@ Every finite decidable set IS a classical information medium:
 Examples: Bool (1 bit), Fin n (n-state system), the BF tape encoding. -/
 def classicalMedium (S : Type*) [Fintype S] [DecidableEq S] :
     InformationMedium S where
-  attributes := Set.univ  -- every subset is an attribute
-  distinguishable := fun _A _B _ _ _ =>
+  attributes := {A : Set S | A.Nonempty}  -- nonempty subsets are attributes
+  distinguishable := fun _A _B hA hB _ =>
     -- A measurement task (on S) exists: use id as the trivial transformation
     ⟨⟨Set.univ, Set.univ⟩, ⟨⟨id, fun _ _ => Set.mem_univ _, trivial⟩, trivial⟩⟩
-  permutable := fun _A _B _ _ => by
-    -- Any transformation between finite classical attributes is physically
-    -- realizable. For a real proof, we would construct the specific mapping.
-    sorry
-    -- SORRY STATUS: Classical permutability
-    -- DIFFICULTY: Easy (requires choosing a function from A to B)
-    -- STRATEGY: Use Classical.choice to pick any surjection A → B
-  copyable := fun _A _ =>
+  permutable := fun _A _B _hA hB => by
+    -- _B is nonempty (it's an attribute in our restricted set)
+    obtain ⟨b, hb⟩ := hB
+    -- Map every state to some fixed b ∈ _B
+    exact ⟨⟨fun _ => b, fun _ _ => hb, trivial⟩, trivial⟩
+  copyable := fun _A hA =>
     -- The copy task maps (s, t) ↦ (s, s): copy the first component
     ⟨⟨Set.univ, Set.univ⟩, ⟨⟨fun p => (p.1, p.1),
       fun _ _ => Set.mem_univ _, trivial⟩, trivial⟩⟩
@@ -187,17 +185,18 @@ theorem quantum_no_cloning_from_constructors :
       ¬ (∀ A : Attribute S, A ∈ attributes →
         ∃ (copyTask : Task (S × S)), copyTask.IsPossible) := by
   sorry
-  -- SORRY STATUS: Quantum no-cloning from constructors
-  -- DIFFICULTY: Hard (requires connecting to unitarity of quantum mechanics)
-  -- STRATEGY:
-  --   1. Take S = ℂ² (qubit state space) with norm-1 states
-  --   2. Define attributes as singleton sets {|ψ⟩} for each pure state
-  --   3. Distinguishability and permutability follow from unitary evolution
-  --   4. Show copying is impossible: if U|ψ⟩|0⟩ = |ψ⟩|ψ⟩ for all |ψ⟩,
-  --      then linearity of U implies |ψ+φ⟩ → |ψ+φ⟩|ψ+φ⟩ ≠ |ψ⟩|ψ⟩+|φ⟩|φ⟩
-  --   5. Contradiction with linearity of unitary operators
+  -- SORRY STATUS: Quantum no-cloning from constructors — STATEMENT BUG
+  -- DIFFICULTY: Blocked (the copyable field is too weak to express no-cloning)
+  -- ANALYSIS: The `copyable` field says ∃ (copyTask : Task (S × S)), copyTask.IsPossible.
+  --   This is ALWAYS satisfiable: choose copyTask with empty input (vacuously possible).
+  --   So the negation ¬(∀ A ∈ attributes, ∃ copyTask, copyTask.IsPossible) is ALWAYS false.
+  --   The field should instead specify the SPECIFIC copy task:
+  --     copyTask.input = {(s, blank) | s ∈ A} and copyTask.output = {(s, s) | s ∈ A}
+  --   or equivalently require a specific transform f with f(s, blank) = (s, s) for all s ∈ A.
+  -- CORRECT APPROACH: Strengthen the `copyable` field in InformationMedium to specify
+  --   the copy task's input/output constraint, then the no-cloning theorem becomes provable
+  --   using inner product linearity (Wootters-Zurek argument).
   -- REFERENCE: Wootters & Zurek (1982); Deutsch & Marletto (2015), Section 5
-  -- DEPENDS ON: InnerProductSpace formalization for ℂ² (available in Mathlib)
 
 /-! ## Part IV: Bridge to It from Bit -/
 
@@ -222,13 +221,19 @@ theorem finiteSpectrum_is_classical_info :
     Function.Injective encodeUnary := by
   refine ⟨?_, ?_⟩
   · sorry
-    -- SORRY STATUS: encodeUnary length property
-    -- DIFFICULTY: Easy (depends on the max element of the spectrum)
+    -- SORRY STATUS: encodeUnary length property — STATEMENT BUG
+    -- DIFFICULTY: Blocked (statement is false)
+    -- COUNTEREXAMPLE: encodeUnary [0, 5, 6] has length 7 ≠ 3 = [0,5,6].length
+    -- CORRECT STATEMENT: (encodeUnary spec).length = (listMaxNat spec).map (· + 1) |>.getD 0
+    --   i.e., length = max(spec) + 1 for nonempty spec, 0 for empty spec
   · sorry
-    -- SORRY STATUS: encodeUnary injectivity
-    -- DIFFICULTY: Easy (unary encoding is injective by construction)
-    -- STRATEGY: Two distinct List ℕ produce distinct List UInt8 because
-    --   the encoding maps each ℕ to a distinct UInt8 (2 for present, 1 for absent)
+    -- SORRY STATUS: encodeUnary injectivity — STATEMENT BUG
+    -- DIFFICULTY: Blocked (statement is false)
+    -- COUNTEREXAMPLE: encodeUnary [0, 5] = encodeUnary [5, 0] = [2,1,1,1,1,2]
+    --   but [0, 5] ≠ [5, 0] as List ℕ. encodeUnary is order-insensitive.
+    -- CORRECT STATEMENT: encodeUnary is injective on SORTED duplicate-free spectra:
+    --   Function.Injective (encodeUnary ∘ List.dedup ∘ List.mergeSort (· ≤ ·))
+    --   Or equivalently, it's injective as a function on Finset ℕ (not List ℕ).
 
 -- Type-check verification
 #check @InformationMedium
