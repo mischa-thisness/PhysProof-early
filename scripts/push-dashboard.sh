@@ -94,6 +94,11 @@ if os.path.isfile('CRAZY-200-DONE.md'):
     with open('CRAZY-200-DONE.md') as f:
         crazy200 = f.read()
 
+references = {}
+if os.path.isfile('.references-db'):
+    with open('.references-db') as f:
+        references = json.load(f)
+
 payload = {
     'sorry_db': sorry_db,
     'audit': audit_db,
@@ -103,6 +108,7 @@ payload = {
     'readme': readme,
     'fun100': fun100,
     'crazy200': crazy200,
+    'references': references,
 }
 with open(os.environ['PAYLOAD_FILE'], 'w') as f:
     json.dump(payload, f)
