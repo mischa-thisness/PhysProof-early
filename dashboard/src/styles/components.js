@@ -183,7 +183,7 @@ export const COMPONENT_CSS = `
 }
 
 /* === Stats Collapse (phone only) === */
-.pp-stats-extra { /* Visible by default on desktop/tablet */ }
+.pp-stats-extra { display: contents; }
 .pp-stats-toggle { display: none; }
 @media (max-width: 599px) {
   .pp-stats-extra { display: none; }

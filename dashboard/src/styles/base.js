@@ -55,8 +55,8 @@ body {
 .srht-link { color: var(--text4); text-decoration: none; transition: color 0.2s; }
 .srht-link:hover { color: var(--amber); }
 .claude-spinner { display: inline-block; width: 13px; text-align: center; font-weight: bold; line-height: 13px; vertical-align: middle; }
-.pp-stats { display: flex; gap: 18px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; margin-left: 18px; }
-.pp-stat { display: flex; align-items: baseline; gap: 5px; }
+.pp-stats { display: flex; gap: 18px; margin-top: 8px; align-items: baseline; flex-wrap: nowrap; margin-left: 18px; overflow-x: auto; }
+.pp-stat { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; flex-shrink: 0; }
 .pp-stat-value { font-size: 14px; font-weight: 700; }
 .pp-stat-label { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; }
 .pp-stat-sub { font-size: 10px; color: var(--text3); margin-left: 2px; }
@@ -594,10 +594,9 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
     margin-left: 0 !important; width: 100%;
     flex-wrap: wrap; gap: 6px !important; justify-content: flex-start !important;
   }
-  /* Hide top nav links on phone — bottom tab bar replaces them */
+  /* Hide top nav links and search on phone — bottom tab bar replaces them */
   .pp-header-nav .nav-link { display: none; }
-  .search-bar { order: 10; width: 100%; }
-  .search-bar input { width: 100% !important; flex: 1; }
+  .search-bar { display: none !important; }
 
   /* Stats: smaller, tighter */
   .pp-stats { gap: 8px !important; margin-left: 0 !important; font-size: 12px; }
@@ -613,12 +612,23 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
     font-size: 10.5px !important;
   }
 
-  /* Graph layout */
-  .detail-panel { max-height: 50vh; }
+  /* Content: allow scroll on phone */
+  #content { overflow: visible !important; overflow-y: auto !important; padding: 0 12px; }
 
-  /* Live view: stack naturally */
-  .main { gap: 12px !important; }
-  .journal-panel, .feed { max-height: 60vh; }
+  /* Graph layout: hide sidebar on phone, use drawer instead */
+  .right-sidebar { display: none !important; }
+  .main-3col { height: auto; overflow: visible; grid-template-columns: 1fr; }
+
+  /* Live view: show only one panel based on active mobile sub-view */
+  .main { gap: 12px !important; height: auto !important; overflow: visible !important; }
+  .journal-panel, .feed { max-height: none; }
+  /* Default: show feed (Live tab), hide journals */
+  body.mobile-view-live .journal-panel { display: none !important; }
+  body.mobile-view-live .feed { display: block !important; }
+  body.mobile-view-live .ant-trail { display: none !important; }
+  body.mobile-view-journals .feed { display: none !important; }
+  body.mobile-view-journals .journal-panel { display: block !important; }
+  body.mobile-view-journals .ant-trail { display: none !important; }
 
   /* Video popups */
   .alffa-video-popup { width: calc(100vw - 20px) !important; }
@@ -637,9 +647,9 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* sr.ht link: reposition */
   a[href*="sr.ht"][style*="position:absolute"] { position: static !important; display: block; font-size: 10px !important; }
 
-  /* Wheeler quote row */
-  .wheeler-fierce-row { flex-direction: column; gap: 8px; text-align: center; }
-  .wheeler-fierce-row .fierce-text { white-space: normal !important; }
+  /* Hide footer on phone — saves vertical space */
+  #footer { display: none !important; }
+  .wheeler-fierce-row { display: none !important; }
 
   /* Event feed: tighter on phone */
   .event { padding: 8px 10px; }

@@ -121,14 +121,14 @@ PhysProof does all of these. Even the `sorry`'d skeleton is a scientific contrib
 | Metric | Value |
 |--------|-------|
 | Lean source files | 64 |
-| Lines of Lean | 31,788 |
+| Lines of Lean | 34424 |
 | Definitions | 391 |
 | Structures and classes | 70 |
 | Theorems and lemmas | 333 |
 | Instances | 69 |
-| Open sorrys | 122 (precisely typed) |
+| Open sorrys | 118 (precisely typed) |
 | Proven (sorry → done) | 228 |
-| Development sessions | 72 |
+| Development sessions | 74 |
 | Build status | Clean (`lake build` passes) |
 | Lean version | 4.29.0-rc6 |
 | Mathlib version | v4.29.0-rc6 |

@@ -363,8 +363,20 @@ ${items}
         if (authErr) return authErr;
         const body = JSON.parse(await request.text());
         const reports = body.reports || [];
-        const existing = await env.PHYSPROOF.get("report-index", "json") || [];
+        // replace: true → replace entire index with only these reports (removes deleted ones)
+        const replace = body.replace === true;
+        const existing = replace ? [] : (await env.PHYSPROOF.get("report-index", "json") || []);
         const indexMap = new Map(existing.map(r => [r.id, r]));
+        // If replacing, delete old report KV entries not in the new set
+        if (replace) {
+          const oldIndex = await env.PHYSPROOF.get("report-index", "json") || [];
+          const newIds = new Set(reports.map(r => r.id).filter(Boolean));
+          for (const old of oldIndex) {
+            if (old.id && !newIds.has(old.id)) {
+              await env.PHYSPROOF.delete("report:" + old.id);
+            }
+          }
+        }
         for (const report of reports) {
           if (report.id && report.markdown) {
             await env.PHYSPROOF.put("report:" + report.id, JSON.stringify(report));

@@ -59,7 +59,7 @@ fi
 
 echo "-> Pushing ${#FILES[@]} report(s) to dashboard..."
 
-# Build bulk payload
+# Build bulk payload (replace mode: dashboard index will match local docs/reports/)
 PAYLOAD=$(python3 -c "
 import json, sys
 
@@ -74,7 +74,7 @@ for path in sys.argv[1:]:
     except Exception as e:
         print(f'  Warning: skipping {path}: {e}', file=sys.stderr)
 
-print(json.dumps({'reports': reports}))
+print(json.dumps({'reports': reports, 'replace': True}))
 " "${FILES[@]}")
 
 # Resolve DNS via Cloudflare
