@@ -97,6 +97,32 @@ export const THEME_CSS = `
   --warning-text: light-dark(#b8860b, #f59e0b);
   --success-text: light-dark(#1bb05f, #22DD77);
 
+  /* Event type accent colors (unique per-event-type, not reused elsewhere) */
+  --ev-pivot: light-dark(#c05510, #E86710);
+  --ev-discovery: light-dark(#0879be, #0EA5E9);
+  --ev-translation: light-dark(#6d3fd4, #8B5CF6);
+  --ev-counterexample: light-dark(#b52020, #DC2626);
+  --ev-dependency: light-dark(#64748b, #94A3B8);
+  --ev-dependency-bg: light-dark(#506275, #64748B);
+  --ev-axiom-alarm: light-dark(#cc3333, #EF4444);
+  --ev-pattern: light-dark(#0f9488, #14B8A6);
+  --error-msg: light-dark(#9b1a1a, #b91c1c);
+
+  /* Detail link badge colors */
+  --badge-paper-bg: light-dark(#d6e4f1, #1a2a3a);
+  --badge-paper-text: light-dark(#2e6094, #5b9bd5);
+  --badge-wiki-bg: light-dark(#d6efd6, #1a2a1a);
+  --badge-wiki-text: light-dark(#3a8a3a, #6bbd6b);
+  --badge-mathlib-bg: light-dark(#ead6f0, #2a1a2a);
+  --badge-mathlib-text: light-dark(#8944a8, #bb7bdb);
+  --badge-lean-bg: light-dark(#f0ead6, #2a2a1a);
+  --badge-lean-text: light-dark(#9a8832, #dbbb5b);
+
+  /* Misc accent colors */
+  --ant-cargo: light-dark(#4a7ab8, #7ba2d8);
+  --sysmetrics-module-text: light-dark(#3a7ec0, #6da3e0);
+  --code-block-bg: light-dark(#f1f3f5, #0a0a0a);
+
   /* Non-color theme-dependent values */
   --modal-shadow: 0 8px 32px rgba(0,0,0,0.6);
   --overlay-bg: rgba(0,0,0,0.6);
