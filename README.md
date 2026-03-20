@@ -6,7 +6,7 @@ PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-c
 
 Every definition typechecks. Every `sorry` is a precisely typed hole documenting exactly what remains to be proven.
 
-**Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[Fun 100-Done: The First 100 Proofs](FUN-100-DONE.md)**
+**Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[The First 100 Proofs](FUN-100-DONE.md)** | **[Proofs 101-200](CRAZY-200-DONE.md)**
 
 ---
 
