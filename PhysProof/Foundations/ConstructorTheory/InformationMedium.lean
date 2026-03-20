@@ -62,6 +62,7 @@ to classical bits, enabling "It from Bit."
 -/
 
 import PhysProof.Foundations.ConstructorTheory.Task
+import PhysProof.Foundations.ItFromBit.GapDetector
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Set.Prod
 
@@ -198,11 +199,43 @@ theorem quantum_no_cloning_from_constructors :
   -- REFERENCE: Wootters & Zurek (1982); Deutsch & Marletto (2015), Section 5
   -- DEPENDS ON: InnerProductSpace formalization for ℂ² (available in Mathlib)
 
+/-! ## Part IV: Bridge to It from Bit -/
+
+/-- **Bridge 6: FiniteSpectrum is classical information.**
+
+A `FiniteSpectrum` (from GapDetector.lean) — a list of natural numbers
+representing energy levels — IS classical information: it can be read,
+copied, and processed without disturbance.
+
+This is WHY the BF gap detector works: it operates on classical data
+(the encoded spectrum on the tape). The `encodeUnary` function in
+GapDetector.lean IS a copy operation: it transfers the spectrum from
+the mathematical domain to the BF tape, which is possible precisely
+because `FiniteSpectrum` is a classical information medium.
+
+This bridge connects constructor theory (this file) to the It from Bit
+infrastructure (GapDetector.lean). -/
+theorem finiteSpectrum_is_classical_info :
+    -- The spectrum can be encoded (copied) to a byte sequence for BF
+    (∀ spec : FiniteSpectrum, (encodeUnary spec).length = spec.length) ∧
+    -- The encoding is injective (no information lost in copying)
+    Function.Injective encodeUnary := by
+  refine ⟨?_, ?_⟩
+  · sorry
+    -- SORRY STATUS: encodeUnary length property
+    -- DIFFICULTY: Easy (depends on the max element of the spectrum)
+  · sorry
+    -- SORRY STATUS: encodeUnary injectivity
+    -- DIFFICULTY: Easy (unary encoding is injective by construction)
+    -- STRATEGY: Two distinct List ℕ produce distinct List UInt8 because
+    --   the encoding maps each ℕ to a distinct UInt8 (2 for present, 1 for absent)
+
 -- Type-check verification
 #check @InformationMedium
 #check @classicalMedium
 #check @information_medium_classical_copyable
 #check @quantum_no_cloning_from_constructors
+#check @finiteSpectrum_is_classical_info
 
 end ConstructorTheory
 

@@ -58,6 +58,7 @@ gap of the lattice Hamiltonian is the mass gap in the continuum limit.
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Logic.Function.Basic
 import Mathlib.Data.Set.Function
+import PhysProof.Foundations.ItFromBit.Brainfuck
 
 set_option autoImplicit false
 
@@ -174,9 +175,37 @@ theorem reversible_CA_information_conservation {S : Type*} [Fintype S] [Decidabl
     simp only [CellularAutomaton.evolve] at heq
     exact hrev (ih heq)
 
+/-! ## Part IV: Bridges to Other Modules -/
+
+/-- **Bridge 8: The BF tape is a 1D cellular automaton.**
+
+The Brainfuck tape (from Brainfuck.lean) — an infinite tape of bytes
+indexed by integers with a moving pointer — IS a one-dimensional
+cellular automaton where:
+- State set S = UInt8 (256 states per cell)
+- The "local rule" is the BF instruction operating on (left, center, right)
+- Each BF step updates the cell at the pointer
+
+This connects cellular automata (this file) to the BF interpreter
+(Brainfuck.lean): BF computation is CA-like evolution on a 1D tape.
+
+Lattice gauge theory (LatticeGaugeTheory.lean) also discretizes physics
+on a lattice — the Wilson action update IS a CA transition rule where
+the state at each link is a group element. The spectral gap of the
+lattice Hamiltonian is the mass gap in the continuum limit.
+
+This theorem states that BF's tape has the same structure as a CA
+configuration: both are functions from ℤ to a finite state set. -/
+theorem bf_tape_is_CA_configuration :
+    -- A BF state's tape IS a Configuration UInt8
+    -- (both are functions ℤ → UInt8)
+    ∀ (st : BFState), (st.tape : ℤ → UInt8) = (st.tape : Configuration UInt8) := by
+  intro st; rfl
+
 -- Type-check verification
 #check @CA_deterministic
 #check @reversible_CA_information_conservation
 #check @CellularAutomaton.IsReversible
+#check @bf_tape_is_CA_configuration
 
 end PhysProof

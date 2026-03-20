@@ -68,6 +68,7 @@ is hard.
 
 import PhysProof.Foundations.ItFromBit.GapDetector
 import PhysProof.Foundations.ItFromBit.Brainfuck
+import PhysProof.Foundations.ItFromBit.ItFromBit
 import Mathlib.Computability.Halting
 
 set_option autoImplicit false
@@ -225,10 +226,34 @@ theorem invariance_theorem :
   --   4. Take c = max(|p₁₂|, |p₂₁|)
   -- REFERENCE: Li & Vitanyi (2019), Theorem 2.1.1
 
+/-! ## Part IV: Bridge to It from Bit -/
+
+/-- **Bridge 5: The K ≤ 95 witness IS the it_from_bit program.**
+
+The program witnessing `K_hasGap_bounded` (K(hasGap) ≤ 95) is
+`gapDetectorUnaryAST` — the SAME program used in the `it_from_bit`
+meta-theorem. This is not a coincidence: the Kolmogorov complexity
+of a predicate is witnessed by the shortest program computing it,
+and our BF gap detector IS that witness.
+
+This connects algorithmic information theory (this file) to the
+It from Bit theorem (ItFromBit.lean): the low complexity of the
+spectral gap question is witnessed by the very program that proves
+Wheeler's thesis. -/
+theorem K_hasGap_witnesses_it_from_bit (spec : FiniteSpectrum) (fuel : ℕ)
+    (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel) :
+    -- The program whose length bounds K(hasGap) ≤ 95...
+    gapDetectorLength ≤ 95 ∧
+    -- ...is the SAME program that establishes the It from Bit equivalence
+    ((∃ Δ : ℕ, FiniteSpectrumHasGap spec Δ) ↔
+      bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1]) := by
+  exact ⟨K_hasGap_bounded, it_from_bit spec fuel hfuel⟩
+
 -- Type-check verification
 #check @kolmogorovComplexity
 #check @K_hasGap_bounded
 #check @K_not_computable
 #check @invariance_theorem
+#check @K_hasGap_witnesses_it_from_bit
 
 end PhysProof

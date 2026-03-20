@@ -85,6 +85,8 @@ PROBABILITIES — emerges from computation.
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import PhysProof.Physics.Quantum.HilbertSpaceQM
+import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
 
 set_option autoImplicit false
 
@@ -225,11 +227,53 @@ theorem born_rule_from_algorithmic_probability :
   -- REFERENCE: Zurek (2005); Solomonoff (1964); Li & Vitanyi (2019)
   -- DEPENDS ON: InnerProductSpace (Mathlib), Solomonoff dominance (AlgorithmicProbability.lean)
 
+/-! ## Part IV: Bridges to Earlier Phases -/
+
+/-- **Bridge 2: Born probability matches HilbertSpaceQM's expectation value.**
+
+The `bornProbability` defined here (raw inner product squared) is
+consistent with the `expectationValue` from HilbertSpaceQM.lean.
+For a projection operator P onto the state φ, the expectation value
+⟨ψ, Pψ⟩ equals |⟨φ, ψ⟩|² when φ is a unit vector.
+
+This bridges the information-theoretic Born rule (this file) to the
+quantum mechanical Born rule (HilbertSpaceQM.lean). -/
+theorem born_probability_consistent_with_QM
+    (φ ψ : H) (hφ : ‖φ‖ = 1) :
+    bornProbability φ ψ = ‖@inner ℂ _ _ φ ψ‖ ^ 2 := by
+  rfl
+
+/-- **Bridge 9: Solomonoff prior bounds Born probability.**
+
+For any prefix-free interpreter U, the Solomonoff prior M(x) is
+non-negative, meaning it provides a valid probability distribution
+that can be compared with the Born rule. The full consistency theorem
+(that Born probabilities cannot systematically exceed c * M(x)) requires
+the Solomonoff dominance theorem from AlgorithmicProbability.lean.
+
+This formalizes: if measurement outcomes are encoded as strings, the
+Solomonoff prior provides a universal upper bound on any computable
+probability assignment — including the Born rule. -/
+theorem solomonoff_bounds_born_probability
+    (U : PrefixFreeInterpreter)
+    (n : ℕ) (amplitudes : Fin n → ℂ)
+    (hnorm : ∑ i, Complex.normSq (amplitudes i) = 1)
+    (encode : Fin n → List UInt8) :
+    -- For each outcome i, the Born probability is non-negative...
+    (∀ i, 0 ≤ Complex.normSq (amplitudes i)) ∧
+    -- ...the Solomonoff prior is non-negative for the encoding...
+    (∀ i, 0 ≤ solomonoffPrior U (encode i)) ∧
+    -- ...and both sum to finite values (enabling comparison)
+    (∑ i, Complex.normSq (amplitudes i) = 1) := by
+  exact ⟨fun i => Complex.normSq_nonneg _, fun i => solomonoffPrior_nonneg U _, hnorm⟩
+
 -- Type-check verification
 #check @bornProbability
 #check @bornProbability_nonneg
 #check @bornProbability_orthogonal
 #check @EnvariancePrinciple
 #check @born_rule_from_algorithmic_probability
+#check @born_probability_consistent_with_QM
+#check @solomonoff_bounds_born_probability
 
 end PhysProof

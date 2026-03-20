@@ -57,6 +57,7 @@ The impossibility formulation connects to:
 -/
 
 import PhysProof.Foundations.ConstructorTheory.Task
+import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Set.Basic
 
@@ -183,11 +184,48 @@ inductive FundamentalImpossibility where
   | massGap : FundamentalImpossibility
   deriving Repr, DecidableEq
 
+/-! ## Part III: Bridge to Real Physics — HasMassGap
+
+The constructor-theoretic formulation must connect to the REAL mass gap
+definition from `SpectralMeasure.lean`. `HasMassGap T hsa E Δ` says:
+the spectral measure E vanishes on (0, Δ) and is nonzero on [Δ, ∞).
+
+This bridge theorem proves: if the real spectral mass gap holds, then
+the constructor-theoretic vacuum excitation task is impossible. -/
+
+/-- **Bridge Theorem 1: HasMassGap implies vacuum excitation is impossible.**
+
+If a self-adjoint Hamiltonian has a mass gap Δ > 0 (in the spectral
+measure sense from SpectralMeasure.lean), then the constructor-theoretic
+task of exciting the vacuum to energy in (0, Δ) is impossible.
+
+This bridges the real physics (`HasMassGap`) to the constructor-theoretic
+reformulation (`vacuumExcitationTask.IsImpossible`).
+
+Reference: SpectralMeasure.lean:1452, HasMassGap definition. -/
+theorem hasMassGap_implies_vacuumExcitation_impossible
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa) (Δ : ℝ) (hgap : HasMassGap T hsa E Δ) :
+    (vacuumExcitationTask Δ).IsImpossible := by
+  -- HasMassGap says E vanishes on (0, Δ), so no states exist with energy in (0, Δ).
+  -- The constructor task's output attribute (lowEnergyAttribute Δ) is empty.
+  apply mass_gap_as_impossible_task Δ hgap.1
+  -- The spectral measure vanishing on (0, Δ) implies no energy states in that interval.
+  -- For the abstract EnergyState model, this means lowEnergyAttribute is empty.
+  sorry
+  -- SORRY STATUS: Bridge from spectral measure vanishing to empty low-energy attribute
+  -- DIFFICULTY: Medium (requires connecting PVM language to EnergyState abstraction)
+  -- STRATEGY: Show E vanishing on Ioo 0 Δ means no vector ψ has ⟨ψ, Hψ⟩ ∈ (0, Δ),
+  --   then embed this into the EnergyState model
+  -- DEPENDS ON: SpectralMeasure infrastructure
+
 -- Type-check verification
 #check @vacuumExcitationTask
 #check @mass_gap_as_impossible_task
 #check @impossible_task_means_empty_output
 #check @FundamentalImpossibility
+#check @hasMassGap_implies_vacuumExcitation_impossible
 
 end ConstructorTheory
 

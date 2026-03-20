@@ -62,6 +62,7 @@ has IRREVERSIBLE steps — steps where information is necessarily erased.
 import Mathlib.Logic.Function.Basic
 import Mathlib.Data.Bool.Basic
 import Mathlib.Tactic
+import Mathlib.Analysis.InnerProductSpace.Basic
 
 set_option autoImplicit false
 
@@ -232,11 +233,33 @@ theorem bennett_reversibility :
   -- REFERENCE: Bennett (1973), "Logical Reversibility of Computation"
   -- DEPENDS ON: Formalization of Turing machines (Mathlib.Computability.TuringMachine)
 
+/-! ## Part IV: Bridge to Quantum Mechanics — Unitarity = Reversibility -/
+
+/-- **Bridge 7: Unitary operators are reversible (bijective).**
+
+In quantum mechanics, time evolution is unitary: U†U = UU† = I.
+Unitary operators on Hilbert spaces are isometric bijections — they
+preserve inner products and are invertible. This IS reversible
+computation in the quantum setting.
+
+This bridges reversible computation (this file) to quantum mechanics:
+the Fredkin gate's bijectivity on Bool³ is the finite analogue of
+unitarity on Hilbert spaces. Stone's theorem (StonesTheorem.lean)
+says every strongly continuous unitary group comes from a self-adjoint
+generator — connecting reversible time evolution to the Hamiltonian.
+
+Reference: Stone's theorem (StonesTheorem.lean), Wigner's theorem. -/
+theorem unitary_is_reversible {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (U : H ≃ₗᵢ[ℂ] H) : Function.Bijective U := by
+  exact U.bijective
+
 -- Type-check verification
 #check @fredkinGate_bijective
 #check @toffoliGate_bijective
 #check @fredkinGate_involutive
 #check @fredkinGate_conservative
 #check @bennett_reversibility
+#check @unitary_is_reversible
 
 end PhysProof

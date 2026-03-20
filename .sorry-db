@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-20T10:05:04.083775",
+  "generated": "2026-03-20T10:22:56.234794",
   "stats": {
-    "total": 127,
-    "total_sorry_tokens": 148,
+    "total": 129,
+    "total_sorry_tokens": 151,
     "done": 239,
     "vacuous": 0,
-    "ready": 127,
+    "ready": 129,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -47,9 +47,9 @@
         "done_tokens": 1
       },
       "6": {
-        "open": 14,
+        "open": 16,
         "done": 0,
-        "open_tokens": 14,
+        "open_tokens": 17,
         "done_tokens": 0
       },
       "7": {
@@ -3411,7 +3411,7 @@
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 180,
+      "line": 181,
       "name": "theorem K_not_computable",
       "kind": "theorem",
       "decl_name": "K_not_computable",
@@ -3440,7 +3440,7 @@
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 211,
+      "line": 212,
       "name": "theorem invariance_theorem",
       "kind": "theorem",
       "decl_name": "invariance_theorem",
@@ -3469,7 +3469,7 @@
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 117,
+      "line": 118,
       "name": "def classicalMedium",
       "kind": "def",
       "decl_name": "classicalMedium",
@@ -3498,7 +3498,7 @@
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 177,
+      "line": 178,
       "name": "theorem quantum_no_cloning_from_constructors",
       "kind": "theorem",
       "decl_name": "quantum_no_cloning_from_constructors",
@@ -3508,6 +3508,64 @@
       "description": "",
       "strategy": "--   1. Take S = \u2102\u00b2 (qubit state space) with norm-1 states",
       "reference": "Wootters & Zurek (1982); Deutsch & Marletto (2015), Section 5",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+      "line": 218,
+      "name": "theorem finiteSpectrum_is_classical_info",
+      "kind": "theorem",
+      "decl_name": "finiteSpectrum_is_classical_info",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 2,
+      "description": "",
+      "strategy": "Two distinct List \u2115 produce distinct List UInt8 because",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+      "line": 206,
+      "name": "theorem hasMassGap_implies_vacuumExcitation_impossible",
+      "kind": "theorem",
+      "decl_name": "hasMassGap_implies_vacuumExcitation_impossible",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "**Bridge Theorem 1: HasMassGap implies vacuum excitation is impossible.**  If a self-adjoint Hamiltonian has a mass gap \u0394 > 0 (in the spectral measure sense from SpectralMeasure.lean), then the constr",
+      "strategy": "Show E vanishing on Ioo 0 \u0394 means no vector \u03c8 has \u27e8\u03c8, H\u03c8\u27e9 \u2208 (0, \u0394),",
+      "reference": "",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
@@ -3933,7 +3991,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
-      "line": 202,
+      "line": 204,
       "name": "theorem born_rule_from_algorithmic_probability",
       "kind": "theorem",
       "decl_name": "born_rule_from_algorithmic_probability",
@@ -3962,7 +4020,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 130,
+      "line": 131,
       "name": "def MLRandom",
       "kind": "def",
       "decl_name": "MLRandom",
@@ -3991,7 +4049,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 191,
+      "line": 192,
       "name": "theorem martin_lof_random_incompressible",
       "kind": "theorem",
       "decl_name": "martin_lof_random_incompressible",
@@ -4020,7 +4078,7 @@
     },
     {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
-      "line": 214,
+      "line": 215,
       "name": "theorem bennett_reversibility",
       "kind": "theorem",
       "decl_name": "bennett_reversibility",
@@ -12155,7 +12213,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
@@ -12204,8 +12262,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "blocked",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
