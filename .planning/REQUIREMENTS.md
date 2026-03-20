@@ -7,8 +7,8 @@
 
 ### Research Documentation
 
-- [ ] **REF-01**: Lean files use structured REFERENCES comment blocks with typed entries (PAPER, EXPERIMENT, TEXTBOOK, OPEN) and relevance text
-- [ ] **REF-02**: Reference scanner script extracts REFERENCES from all lean files and outputs structured JSON
+- [x] **REF-01**: Lean files use structured REFERENCES comment blocks with typed entries (PAPER, EXPERIMENT, TEXTBOOK, OPEN) and relevance text
+- [x] **REF-02**: Reference scanner script extracts REFERENCES from all lean files and outputs structured JSON
 - [ ] **REF-03**: Scanner integrates with `make end` pipeline (runs after sorry-scan, before dashboard sync)
 - [ ] **REF-04**: References stored in KV and served via existing `/api/references` endpoint
 - [ ] **REF-05**: Node detail panel displays typed reference badges with clickable links and relevance text
@@ -45,8 +45,8 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| REF-01 | Phase 09 | Pending |
-| REF-02 | Phase 09 | Pending |
+| REF-01 | Phase 09 | Complete |
+| REF-02 | Phase 09 | Complete |
 | REF-03 | Phase 09 | Pending |
 | REF-04 | Phase 09 | Pending |
 | REF-05 | Phase 10 | Pending |

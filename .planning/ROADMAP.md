@@ -92,7 +92,7 @@ Phases execute in numeric order: 09 -> 10 -> 11
 |-------|-----------|----------------|--------|-----------|
 | 01-04 | v1.0 | 11/11 | Complete | 2026-03-18 |
 | 05-08 | v2.0 | 8/8 | Complete | 2026-03-20 |
-| 09. Reference Infrastructure | v3.0 | 0/2 | Not started | - |
+| 09. Reference Infrastructure | 1/2 | In Progress|  | - |
 | 10. Dashboard References + Polish | v3.0 | 0/2 | Not started | - |
 | 11. AI Narratives | v3.0 | 0/2 | Not started | - |
 
