@@ -79,7 +79,11 @@ Plans:
   3. User can navigate graph nodes via keyboard (tab/arrow keys to move, Enter/Space to activate)
   4. Sharing a dashboard URL on Slack/Discord/Twitter shows a rich preview with title, description, and image
   5. SPA HTML responses include appropriate Cache-Control headers (API responses are not cached stale)
-**Plans**: TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 08-01-PLAN.md -- ARIA labels, landmark roles, focus trapping for modals/drawer, skip-nav link
+- [ ] 08-02-PLAN.md -- Keyboard navigation (listbox pattern), OpenGraph meta tags, Cache-Control headers
 
 ## Progress
 
@@ -90,7 +94,7 @@ Plans:
 | 05. Architecture + Performance Foundation | 2/2 | Complete   | 2026-03-19 | - |
 | 06. Theming + Animation Performance | 2/2 | Complete    | 2026-03-20 | - |
 | 07. Mobile Responsiveness | 2/2 | Complete    | 2026-03-20 | - |
-| 08. Accessibility + SEO | v2.0 | 0/TBD | Not started | - |
+| 08. Accessibility + SEO | v2.0 | 0/2 | Planning complete | - |
 
 ---
 *Roadmap created: 2026-03-19*
