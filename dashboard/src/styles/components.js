@@ -226,4 +226,15 @@ export const COMPONENT_CSS = `
   .search-bar.expanded .search-bar-phone-toggle { display: none; }
   .search-bar.collapsed button:not(.search-bar-phone-toggle) { display: none; }
 }
+
+/* === Focus Visible Outlines (keyboard users only) === */
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+.modal-close:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
 `;
