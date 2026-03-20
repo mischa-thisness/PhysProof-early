@@ -746,5 +746,8 @@ assert_no_sorry selfDual_is_yangMills
 assert_no_sorry antiSelfDual_is_yangMills
 assert_no_sorry yangMillsAction_nonneg
 assert_no_sorry yangMillsActionBundle
+assert_no_sorry CurvatureForm.equivariant
+assert_no_sorry CurvatureForm.is_horizontal
+assert_no_sorry localFieldStrength_eq_dA_plus_AwedgeA
 end PhysProof
 -- ============================================================

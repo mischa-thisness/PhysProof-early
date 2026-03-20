@@ -58,6 +58,10 @@ def collect_metrics():
     total_lean_rss = 0
     claude_agent_count = 0
     total_claude_rss = 0
+    active_worktree_agents = set()  # track distinct worktree agent IDs
+
+    import re
+    worktree_re = re.compile(r'\.claude/worktrees/(agent-[a-f0-9]+)/')
 
     for p in psutil.process_iter(["pid", "name", "cmdline", "memory_info", "cpu_percent"]):
         try:
@@ -80,13 +84,19 @@ def collect_metrics():
                     "module": module,
                 })
 
-            # Count Claude Code agent instances
+            # Count Claude Code agent instances (terminal sessions)
             if name == "claude" or (name.startswith("claude") and "launch" not in name):
-                if any("--dangerously-skip-permissions" in a or "--print" not in a for a in cmdline):
+                if any("--dangerously-skip-permissions" in a for a in cmdline):
                     mi = info.get("memory_info")
                     rss = mi.rss if mi else 0
                     claude_agent_count += 1
                     total_claude_rss += rss
+
+            # Detect active worktree agents by finding processes with
+            # .claude/worktrees/agent-<id>/ in their cmdline (lean, lake, zsh)
+            wt_match = worktree_re.search(cmd_str)
+            if wt_match:
+                active_worktree_agents.add(wt_match.group(1))
 
             # Collect lean compiler processes
             if name == "lean" or (name.startswith("lean") and "--run" not in cmd_str):
@@ -111,6 +121,44 @@ def collect_metrics():
         except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
             continue
 
+    # Count active worktree agents using two signals:
+    # 1. Processes with worktree paths in cmdline (catches lean/lake/zsh builds)
+    # 2. Worktree .lake/build dir modified recently (build artifacts = active agent)
+    # 3. Worktree created recently (directory birthtime or .git mtime within 30 min)
+    # Find the main project's .claude/worktrees (not a worktree's own copy).
+    # git --git-common-dir returns the main repo's .git even from worktrees,
+    # but may be relative to cwd — resolve relative to SCRIPT_DIR.
+    try:
+        git_common = subprocess.check_output(
+            ["git", "rev-parse", "--git-common-dir"],
+            cwd=SCRIPT_DIR, text=True, stderr=subprocess.DEVNULL
+        ).strip()
+        # Resolve relative path against SCRIPT_DIR
+        if not os.path.isabs(git_common):
+            git_common = os.path.normpath(os.path.join(SCRIPT_DIR, git_common))
+        main_project = os.path.dirname(git_common)
+    except Exception:
+        main_project = os.path.realpath(os.path.join(SCRIPT_DIR, ".."))
+    worktrees_dir = os.path.join(main_project, ".claude", "worktrees")
+    if os.path.isdir(worktrees_dir):
+        now = time.time()
+        for d in os.listdir(worktrees_dir):
+            if d.startswith("agent-") and d not in active_worktree_agents:
+                wt_path = os.path.join(worktrees_dir, d)
+                # Check .lake/build — updated during every lake build
+                lake_build = os.path.join(wt_path, ".lake", "build")
+                git_file = os.path.join(wt_path, ".git")
+                for cp in [lake_build, git_file, wt_path]:
+                    try:
+                        if os.path.exists(cp) and now - os.path.getmtime(cp) < 1800:
+                            active_worktree_agents.add(d)
+                            break
+                    except OSError:
+                        pass
+
+    worktree_agent_count = len(active_worktree_agents)
+    claude_agent_count += worktree_agent_count
+
     # Uptime and static system info
     import platform
     boot = psutil.boot_time()
@@ -133,6 +181,7 @@ def collect_metrics():
         "lake_count": len(lake_procs),
         "lake_procs": lake_procs[:8],
         "claude_agents": claude_agent_count,
+        "worktree_agents": worktree_agent_count,
         "claude_rss_gb": round(total_claude_rss / 1073741824, 2),
         "uptime": uptime_secs,
         "os": platform.freedesktop_os_release().get("NAME", "Linux"),

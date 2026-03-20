@@ -458,5 +458,6 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 -- finiteVolumeGap transitively depends on sorry'd finiteVolumeHamiltonian
+assert_no_sorry LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian
 end PhysProof
 -- ============================================================

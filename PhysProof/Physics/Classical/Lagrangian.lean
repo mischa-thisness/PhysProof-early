@@ -823,5 +823,7 @@ namespace PhysProof
 assert_no_sorry fundamental_lemma_calculus_of_variations
 assert_no_sorry isEulerLagrange
 assert_no_sorry first_variation_formula
+assert_no_sorry action_stationary_iff_eulerLagrange
+assert_no_sorry first_variation_by_parts
 end PhysProof
 -- ============================================================

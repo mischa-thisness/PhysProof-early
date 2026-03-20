@@ -1339,5 +1339,7 @@ assert_no_sorry StronglyContUnitaryGroup.generator
 -- spectralUnitaryGroup_map_add/zero, spectralUnitaryOp_inner_preserving/surjective
 -- are proved but transitively depend on sorry'd integralBounded_one/comp/adjoint
 -- These are proved but transitively depend on sorry'd integralBounded_one/comp
+assert_no_sorry spectralUnitaryGroup_inner_continuous
+assert_no_sorry stones_theorem_forward
 end PhysProof
 -- ============================================================

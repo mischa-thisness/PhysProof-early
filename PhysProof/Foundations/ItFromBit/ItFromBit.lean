@@ -86,6 +86,7 @@ spectral gap problem for infinite lattice Hamiltonians is not.
 -/
 
 import PhysProof.Foundations.ItFromBit.GapCorrectness
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
@@ -296,3 +297,10 @@ theorem it_from_bit (spec : FiniteSpectrum) (fuel : Nat)
 #print axioms it_from_bit
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry it_from_bit
+end PhysProof
+-- ============================================================
