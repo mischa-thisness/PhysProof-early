@@ -45,13 +45,55 @@
 
 ---
 
+## Milestone: v2.0 — Dashboard Overhaul
+
+**Shipped:** 2026-03-20
+**Phases:** 4 | **Plans:** 8
+
+### What Was Built
+- Split monolithic 5400-line Worker into 23 ES modules with esbuild pipeline
+- Dark/light/auto theme with system detection, 3-state toggle, `light-dark()` CSS
+- GPU-composited animations replacing CPU-heavy stroke-dashoffset and fill cycling
+- Mobile responsive layout: bottom tab bar, list view fallback, bottom drawer, 375px-2560px
+- Full WAI-ARIA accessibility: keyboard navigation, focus trapping, skip-nav, landmark roles
+- OpenGraph meta tags with dynamic proof stats, Cache-Control headers
+
+### What Worked
+- **Phase sequencing was optimal:** Architecture (05) -> Theme (06) -> Mobile (07) -> A11y+SEO (08). Each phase built cleanly on the last with no backtracking.
+- **CSS custom properties as theming foundation:** Extracting all colors in Phase 05 made theming in Phase 06 trivial — just add `light-dark()` wrappers.
+- **Human verification checkpoints at visual phases:** Caught footer spacing, tab layout, and stats toggle issues that automated checks couldn't find.
+- **Discuss -> Research -> UI-SPEC -> Plan -> Execute pipeline:** Prevented ad-hoc styling decisions. Every visual choice was locked before execution.
+
+### What Was Inefficient
+- **UI-SPEC revision loops:** Typography weight and spacing exceptions triggered BLOCK verdicts for inherited codebase values. Required justified exception documentation.
+- **Footer/search rework during Phase 07 checkpoint:** The initial mobile layout showed both journal and feed panels together. Should have asked about content splitting during discuss-phase.
+
+### Patterns Established
+- `light-dark()` CSS function for dual-theme declarations
+- 2 canonical breakpoints (599px phone, 1023px tablet) replacing scattered ad-hoc queries
+- Bottom tab bar for phone navigation with theme toggle as tab item
+- Composite widget (listbox) pattern for keyboard-navigable collections
+- Focus trap/restore pattern for modal and drawer interactions
+
+### Key Lessons
+1. Extract colors before theming — phase ordering made this seamless
+2. Consolidate breakpoints early — scattered breakpoints cause conflicting rules
+3. Mobile content splitting needs user input — ask early, not during visual review
+4. Justified exceptions > arbitrary limits — document the "why" for data-dense UIs
+
+### Cost Observations
+- Model mix: 100% Opus (per project constraint)
+- Phases 05-08 executed in a single extended session
+- UI-SPEC revision loops added ~2 checker iterations per phase
+
+---
+
 ## Cross-Milestone Trends
 
-| Metric | v1.0 |
-|--------|------|
-| Phases | 4 |
-| Plans | 11 |
-| Duration | 1 day |
-| Requirements | 16/16 |
-| Guard coverage | 145/191 (76%) |
-| Audit score | 16/16 |
+| Metric | v1.0 | v2.0 |
+|--------|------|------|
+| Phases | 4 | 4 |
+| Plans | 11 | 8 |
+| Duration | 1 day | 2 days |
+| Requirements | 16/16 | 24/24 |
+| Domain | Lean proof integrity | Dashboard frontend |
