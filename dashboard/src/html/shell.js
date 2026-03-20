@@ -258,7 +258,7 @@ var STATUS_COLORS = {
   planned: "var(--status-planned)",
 };
 var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)" };
-var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Physics \u2194 Computation \u2194 Information" };
+var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Simulation" };
 var PHASE_DISPLAY = { 6: "PHASE X" }; // Override phase number display for Phase 6
 
 function relTime(iso) {

@@ -3,7 +3,7 @@ id: constructor_task
 label: Constructor Tasks
 phase: 6
 difficulty: medium
-blocks: constructor_possible, constructor_info_medium, mass_gap_impossible
+blocks: constructor_info_medium, mass_gap_impossible
 blockedBy: bf_it_from_bit
 desc: David Deutsch's constructor theory — physics reformulated as possible/impossible transformations rather than dynamical laws
 relevance: Constructor theory provides an alternative axiomatization of physics where the mass gap becomes "the task of creating a sub-Δ particle from the vacuum is impossible." This restatement connects directly to Wheeler's "apparatus-elicited yes-or-no questions."
