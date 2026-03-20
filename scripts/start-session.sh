@@ -460,7 +460,7 @@ $LEAN_SNAPSHOT
 
 ## Your instructions for this session
 
-1. **Read this briefing AND \`EMIT-PROTOCOL.md\`** — you must emit live events during work
+1. **Read this briefing** — see CLAUDE.md "Live Feed Emit Protocol" for event types and frequency (15-25 events/session)
 2. **Emit session_start with your strategy** (single combined event — do NOT emit a separate strategy event):
    \`./scripts/emit.sh session_start "$SESSION_ID" "Your session strategy here"\`
 3. **If build is broken**: fix compilation errors first
