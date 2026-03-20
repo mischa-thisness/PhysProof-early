@@ -1,14 +1,229 @@
 {
-  "generated": "2026-03-20T15:45:25.177863",
-  "files": {},
+  "generated": "2026-03-20T15:49:17.291701",
+  "files": {
+    "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "citation": "Reed & Simon, Methods of Modern Mathematical Physics Vol I",
+          "url": null,
+          "description": "Chapter VII-VIII, spectral theorem for unbounded self-adjoint operators via projection-valued measures",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, Math. Ann. 102 (1930)",
+          "url": "https://doi.org/10.1007/BF01782338",
+          "description": "Original spectral theorem for unbounded operators in Hilbert space",
+          "urls": [
+            "https://doi.org/10.1007/BF01782338"
+          ]
+        }
+      ]
+    },
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "citation": "Reed & Simon, Methods of Modern Mathematical Physics Vol I",
+          "url": null,
+          "description": "Section VIII.7, Stone's theorem connecting one-parameter unitary groups to self-adjoint generators",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Stone, On one-parameter unitary groups in Hilbert space, Ann. Math. 33 (1932)",
+          "url": "https://doi.org/10.2307/1968538",
+          "description": "Original proof that every strongly continuous one-parameter unitary group has a self-adjoint generator",
+          "urls": [
+            "https://doi.org/10.2307/1968538"
+          ]
+        }
+      ]
+    },
+    "PhysProof/Physics/Classical/Hamiltonian.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "citation": "Arnold, Mathematical Methods of Classical Mechanics",
+          "url": null,
+          "description": "Hamiltonian formalism, Legendre transform, symplectic geometry",
+          "urls": []
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Abraham & Marsden, Foundations of Mechanics",
+          "url": null,
+          "description": "Rigorous mathematical treatment of Hamiltonian mechanics on manifolds",
+          "urls": []
+        }
+      ]
+    },
+    "PhysProof/Physics/Classical/Lagrangian.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "citation": "Arnold, Mathematical Methods of Classical Mechanics",
+          "url": null,
+          "description": "Variational principles, Euler-Lagrange equations, and symmetries",
+          "urls": []
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Goldstein, Poole & Safko, Classical Mechanics 3rd ed.",
+          "url": null,
+          "description": "Standard graduate reference for Lagrangian and Hamiltonian mechanics",
+          "urls": []
+        }
+      ]
+    },
+    "PhysProof/Physics/Classical/Maxwell.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Maxwell, A Dynamical Theory of the Electromagnetic Field, Phil. Trans. Roy. Soc. 155 (1865)",
+          "url": "https://doi.org/10.1098/rstl.1865.0008",
+          "description": "Original unification of electricity and magnetism as a gauge theory (U(1) in modern language)",
+          "urls": [
+            "https://doi.org/10.1098/rstl.1865.0008"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Jackson, Classical Electrodynamics 3rd ed.",
+          "url": null,
+          "description": "Standard reference for classical electrodynamics including gauge invariance and covariant formulation",
+          "urls": []
+        }
+      ]
+    },
+    "PhysProof/Physics/Classical/Noether.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Noether, Invariante Variationsprobleme, Nachr. d. Koenig. Gesellsch. d. Wiss. zu Goettingen (1918)",
+          "url": null,
+          "description": "Original paper proving that continuous symmetries of the action yield conservation laws",
+          "urls": []
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Olver, Applications of Lie Groups to Differential Equations",
+          "url": null,
+          "description": "Modern treatment of Noether's theorem using jet bundles and prolongations",
+          "urls": []
+        }
+      ]
+    },
+    "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Osterwalder & Schrader, Axioms for Euclidean Green's functions I, Comm. Math. Phys. 31 (1973)",
+          "url": "https://doi.org/10.1007/BF01645738",
+          "description": "OS axioms for Euclidean field theory and reconstruction theorem",
+          "urls": [
+            "https://doi.org/10.1007/BF01645738"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Osterwalder & Schrader, Axioms for Euclidean Green's functions II, Comm. Math. Phys. 42 (1975)",
+          "url": "https://doi.org/10.1007/BF01608978",
+          "description": "Corrected and strengthened version of OS reconstruction",
+          "urls": [
+            "https://doi.org/10.1007/BF01608978"
+          ]
+        }
+      ]
+    },
+    "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "citation": "Streater & Wightman, PCT, Spin and Statistics, and All That",
+          "url": null,
+          "description": "Definitive reference for axiomatic QFT and the Wightman framework",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Wightman, Quantum Field Theory in Terms of Vacuum Expectation Values, Phys. Rev. 101 (1956)",
+          "url": "https://doi.org/10.1103/PhysRev.101.860",
+          "description": "Original formulation of the axiomatic approach to QFT",
+          "urls": [
+            "https://doi.org/10.1103/PhysRev.101.860"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Bogolubov, Logunov, Oksak & Todorov, General Principles of Quantum Field Theory",
+          "url": null,
+          "description": "Encyclopedic treatment of axiomatic QFT including Wightman reconstruction",
+          "urls": []
+        },
+        {
+          "type": "EXPERIMENT",
+          "citation": "Lamb & Retherford, Fine Structure of the Hydrogen Atom by a Microwave Method, Phys. Rev. 72 (1947)",
+          "url": "https://doi.org/10.1103/PhysRev.72.241",
+          "description": "Lamb shift measurement confirming QED predictions -- motivating the axiomatic approach to QFT",
+          "urls": [
+            "https://doi.org/10.1103/PhysRev.72.241"
+          ]
+        }
+      ]
+    },
+    "PhysProof/Targets/MassGapFromLattice.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Wilson, Confinement of quarks, Phys. Rev. D 10 (1974)",
+          "url": "https://doi.org/10.1103/PhysRevD.10.2445",
+          "description": "Original lattice gauge theory formulation enabling non-perturbative QFT",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevD.10.2445"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Montvay & Munster, Quantum Fields on a Lattice",
+          "url": null,
+          "description": "Comprehensive treatment of lattice field theory and continuum limit",
+          "urls": []
+        }
+      ]
+    },
+    "PhysProof/Targets/YangMillsMassGap.lean": {
+      "references": [
+        {
+          "type": "OPEN",
+          "citation": "Clay Institute Yang-Mills Existence and Mass Gap",
+          "url": "https://www.claymath.org/millennium/yang-mills-and-mass-gap/",
+          "description": "Millennium Prize Problem -- prove existence of quantum Yang-Mills theory on R^4 with gauge group SU(N) and mass gap Delta > 0",
+          "urls": [
+            "https://www.claymath.org/millennium/yang-mills-and-mass-gap/"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Jaffe & Witten, Quantum Yang-Mills Theory",
+          "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+          "description": "Official problem statement defining the mathematical requirements for a valid solution",
+          "urls": [
+            "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf"
+          ]
+        }
+      ]
+    }
+  },
   "stats": {
-    "files_with_references": 0,
-    "total_entries": 0,
+    "files_with_references": 10,
+    "total_entries": 22,
     "by_type": {
-      "PAPER": 0,
-      "TEXTBOOK": 0,
-      "EXPERIMENT": 0,
-      "OPEN": 0
+      "PAPER": 9,
+      "TEXTBOOK": 11,
+      "EXPERIMENT": 1,
+      "OPEN": 1
     }
   }
 }

@@ -71,6 +71,15 @@ non-perturbatively. [Balaban's 14 papers](https://en.wikipedia.org/wiki/Lattice_
 (1984-1989) made the most progress toward this goal.
 -/
 
+/- REFERENCES
+PAPER: Wilson, Confinement of quarks, Phys. Rev. D 10 (1974)
+  url: https://doi.org/10.1103/PhysRevD.10.2445
+  "Original lattice gauge theory formulation enabling non-perturbative QFT"
+
+TEXTBOOK: Montvay & Munster, Quantum Fields on a Lattice
+  "Comprehensive treatment of lattice field theory and continuum limit"
+-/
+
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.Classical.YangMillsClassical

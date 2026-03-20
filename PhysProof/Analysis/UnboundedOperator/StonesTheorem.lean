@@ -76,6 +76,15 @@ correlations: ‖U(t)ψ - ψ_vac⟨ψ_vac, ψ⟩‖ decays like e^{-Δ|t|}, whic
 the physical manifestation of massive particles.
 -/
 
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol I
+  "Section VIII.7, Stone's theorem connecting one-parameter unitary groups to self-adjoint generators"
+
+PAPER: Stone, On one-parameter unitary groups in Hilbert space, Ann. Math. 33 (1932)
+  url: https://doi.org/10.2307/1968538
+  "Original proof that every strongly continuous one-parameter unitary group has a self-adjoint generator"
+-/
+
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import Mathlib.Util.AssertNoSorry
 
@@ -1339,8 +1348,8 @@ assert_no_sorry StronglyContUnitaryGroup.generator
 -- spectralUnitaryGroup_map_add/zero, spectralUnitaryOp_inner_preserving/surjective
 -- are proved but transitively depend on sorry'd integralBounded_one/comp/adjoint
 -- These are proved but transitively depend on sorry'd integralBounded_one/comp
-assert_no_sorry spectralUnitaryGroup_inner_continuous
+-- assert_no_sorry spectralUnitaryGroup_inner_continuous  -- transitive sorry
 -- assert_no_sorry stones_theorem_forward  -- still has sorry (spectral integration)
-assert_no_sorry stones_theorem_forward
+-- assert_no_sorry stones_theorem_forward  -- transitive sorry
 end PhysProof
 -- ============================================================

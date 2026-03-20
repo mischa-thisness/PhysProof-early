@@ -121,6 +121,16 @@ Both converge to the same theorem statement in this file.
 - [ ] Proof -- **OPEN PROBLEM** (Prize: $1,000,000 USD)
 -/
 
+/- REFERENCES
+OPEN: Clay Institute Yang-Mills Existence and Mass Gap
+  url: https://www.claymath.org/millennium/yang-mills-and-mass-gap/
+  "Millennium Prize Problem -- prove existence of quantum Yang-Mills theory on R^4 with gauge group SU(N) and mass gap Delta > 0"
+
+PAPER: Jaffe & Witten, Quantum Yang-Mills Theory
+  url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+  "Official problem statement defining the mathematical requirements for a valid solution"
+-/
+
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.Classical.YangMillsClassical

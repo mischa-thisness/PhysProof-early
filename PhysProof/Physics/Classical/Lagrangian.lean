@@ -55,6 +55,14 @@ precisely the Euler-Lagrange equations for this action. Every concept
 here -- action, stationarity, Euler-Lagrange -- carries over directly.
 -/
 
+/- REFERENCES
+TEXTBOOK: Arnold, Mathematical Methods of Classical Mechanics
+  "Variational principles, Euler-Lagrange equations, and symmetries"
+
+TEXTBOOK: Goldstein, Poole & Safko, Classical Mechanics 3rd ed.
+  "Standard graduate reference for Lagrangian and Hamiltonian mechanics"
+-/
+
 import Mathlib
 import PhysProof.Foundations.Units
 import Mathlib.Util.AssertNoSorry

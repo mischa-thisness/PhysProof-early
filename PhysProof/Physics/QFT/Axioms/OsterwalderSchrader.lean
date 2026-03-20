@@ -85,6 +85,16 @@ theory.
 The `OSTheory` fields all carry real mathematical content (no `True` placeholders).
 -/
 
+/- REFERENCES
+PAPER: Osterwalder & Schrader, Axioms for Euclidean Green's functions I, Comm. Math. Phys. 31 (1973)
+  url: https://doi.org/10.1007/BF01645738
+  "OS axioms for Euclidean field theory and reconstruction theorem"
+
+PAPER: Osterwalder & Schrader, Axioms for Euclidean Green's functions II, Comm. Math. Phys. 42 (1975)
+  url: https://doi.org/10.1007/BF01608978
+  "Corrected and strengthened version of OS reconstruction"
+-/
+
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import Mathlib.Util.AssertNoSorry

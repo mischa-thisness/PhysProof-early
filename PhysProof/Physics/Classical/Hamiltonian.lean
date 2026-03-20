@@ -54,6 +54,14 @@ from the Lagrangian to the Hamiltonian via the Legendre transform defined
 here, then promoting Poisson brackets to commutators.
 -/
 
+/- REFERENCES
+TEXTBOOK: Arnold, Mathematical Methods of Classical Mechanics
+  "Hamiltonian formalism, Legendre transform, symplectic geometry"
+
+TEXTBOOK: Abraham & Marsden, Foundations of Mechanics
+  "Rigorous mathematical treatment of Hamiltonian mechanics on manifolds"
+-/
+
 import Mathlib
 import PhysProof.Physics.Classical.Lagrangian
 import Mathlib.Util.AssertNoSorry

@@ -169,6 +169,22 @@ links:
   - ContinuousLinearMap (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Basic.html | mathlib
 -/
 
+/- REFERENCES
+TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That
+  "Definitive reference for axiomatic QFT and the Wightman framework"
+
+PAPER: Wightman, Quantum Field Theory in Terms of Vacuum Expectation Values, Phys. Rev. 101 (1956)
+  url: https://doi.org/10.1103/PhysRev.101.860
+  "Original formulation of the axiomatic approach to QFT"
+
+TEXTBOOK: Bogolubov, Logunov, Oksak & Todorov, General Principles of Quantum Field Theory
+  "Encyclopedic treatment of axiomatic QFT including Wightman reconstruction"
+
+EXPERIMENT: Lamb & Retherford, Fine Structure of the Hydrogen Atom by a Microwave Method, Phys. Rev. 72 (1947)
+  url: https://doi.org/10.1103/PhysRev.72.241
+  "Lamb shift measurement confirming QED predictions -- motivating the axiomatic approach to QFT"
+-/
+
 import Mathlib
 import PhysProof.Foundations.Convention
 import PhysProof.Physics.Quantum.HilbertSpaceQM

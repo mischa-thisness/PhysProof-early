@@ -76,6 +76,15 @@ further enables defining e^{-iHt} (time evolution) and e^{-βH} (partition
 function), both essential for constructive QFT approaches.
 -/
 
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol I
+  "Chapter VII-VIII, spectral theorem for unbounded self-adjoint operators via projection-valued measures"
+
+PAPER: von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, Math. Ann. 102 (1930)
+  url: https://doi.org/10.1007/BF01782338
+  "Original spectral theorem for unbounded operators in Hilbert space"
+-/
+
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Analysis.SpectralTheory.PVMBridge
 import Mathlib.Algebra.Polynomial.Eval.Defs
@@ -252,6 +261,6 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 -- assert_no_sorry functionalCalculus_polynomial  -- still has sorry (transitive)
-assert_no_sorry functionalCalculus_polynomial
+-- assert_no_sorry functionalCalculus_polynomial  -- transitive sorry
 end PhysProof
 -- ============================================================

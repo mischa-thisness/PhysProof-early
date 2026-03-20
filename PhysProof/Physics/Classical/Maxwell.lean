@@ -57,6 +57,15 @@ Mills (1954) discovered their theory by asking: what if we replace U(1)
 with a non-abelian group?
 -/
 
+/- REFERENCES
+PAPER: Maxwell, A Dynamical Theory of the Electromagnetic Field, Phil. Trans. Roy. Soc. 155 (1865)
+  url: https://doi.org/10.1098/rstl.1865.0008
+  "Original unification of electricity and magnetism as a gauge theory (U(1) in modern language)"
+
+TEXTBOOK: Jackson, Classical Electrodynamics 3rd ed.
+  "Standard reference for classical electrodynamics including gauge invariance and covariant formulation"
+-/
+
 import Mathlib
 import PhysProof.Physics.Classical.YangMillsClassical
 import PhysProof.Foundations.Convention

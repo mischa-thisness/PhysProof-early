@@ -59,6 +59,14 @@ the structure of the quantum theory and plays a key role in proving
 renormalizability.
 -/
 
+/- REFERENCES
+PAPER: Noether, Invariante Variationsprobleme, Nachr. d. Koenig. Gesellsch. d. Wiss. zu Goettingen (1918)
+  "Original paper proving that continuous symmetries of the action yield conservation laws"
+
+TEXTBOOK: Olver, Applications of Lie Groups to Differential Equations
+  "Modern treatment of Noether's theorem using jet bundles and prolongations"
+-/
+
 import Mathlib
 import PhysProof.Physics.Classical.Lagrangian
 import PhysProof.Physics.Classical.Hamiltonian
