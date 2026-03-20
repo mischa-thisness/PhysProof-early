@@ -415,29 +415,281 @@ private theorem norm_stepApprox_le (E : ProjectionValuedMeasure H)
           mul_le_mul_of_nonneg_left (sum_norm_sq_proj_le E n x) (mul_self_nonneg _)
       _ = C * ‖x‖ * (C * ‖x‖) := by ring
 
-/-- The step approximations form a Cauchy sequence pointwise in H.
+/-- Monotonicity lemma: the sum of ‖E(Iₖ) x‖² over [-n, n) is monotone non-decreasing in n.
+    For m ≥ n, the sum over [-m, m) includes the sum over [-n, n) plus non-negative extra terms. -/
+private theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
+    (n m : ℕ) (hnm : n ≤ m) (x : H) :
+    Finset.sum (Finset.range (2 * n))
+      (fun k => ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖ *
+                ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖) ≤
+    Finset.sum (Finset.range (2 * m))
+      (fun k => ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖ *
+                ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖) := by
+  -- Re-index: map k in range(2n) to k + (m - n) in range(2m).
+  -- The intervals match because -(n:ℤ) + k = -(m:ℤ) + (k + (m - n)).
+  set g := fun (p : ℕ) (k : ℕ) =>
+    ‖(E.proj (Ico ((-(p : ℤ) + k : ℤ) : ℝ) ((-(p : ℤ) + k : ℤ) + 1))).toClm x‖ *
+    ‖(E.proj (Ico ((-(p : ℤ) + k : ℤ) : ℝ) ((-(p : ℤ) + k : ℤ) + 1))).toClm x‖
+  -- Key casting fact: -(n:ℤ) + k = -(m:ℤ) + ↑(k + (m - n)) when n ≤ m
+  have hcast : ∀ (k : ℕ), (-(n : ℤ) + (k : ℤ) : ℤ) = (-(m : ℤ) + ((k + (m - n) : ℕ) : ℤ) : ℤ) := by
+    intro k
+    have : (m - n : ℕ) = (m : ℤ) - (n : ℤ) := by omega
+    push_cast [this]; ring
+  -- Show the n-sum equals a sub-sum of the m-sum via re-indexing
+  have h_reindex : ∀ (k : ℕ), k ∈ Finset.range (2 * n) → g n k = g m (k + (m - n)) := by
+    intro k _
+    show g n k = g m (k + (m - n))
+    simp only [g, hcast k]
+  -- The shifted indices land in range(2m)
+  have h_mem : ∀ k ∈ Finset.range (2 * n), k + (m - n) ∈ Finset.range (2 * m) := by
+    intro k hk; rw [Finset.mem_range] at hk ⊢; omega
+  -- The shift is injective on range(2n)
+  have h_inj : Set.InjOn (fun k => k + (m - n)) ↑(Finset.range (2 * n)) :=
+    fun a _ b _ hab => Nat.add_right_cancel hab
+  -- The image is a subset of range(2m)
+  have h_image_sub : Finset.image (fun k => k + (m - n)) (Finset.range (2 * n)) ⊆
+      Finset.range (2 * m) := by
+    intro k hk; rw [Finset.mem_image] at hk; obtain ⟨j, hj, rfl⟩ := hk; exact h_mem j hj
+  -- Rewrite the n-sum as a sum over the image
+  calc Finset.sum (Finset.range (2 * n)) (g n)
+      = Finset.sum (Finset.range (2 * n)) (fun k => g m (k + (m - n))) := by
+        exact Finset.sum_congr rfl h_reindex
+    _ = Finset.sum (Finset.image (fun k => k + (m - n)) (Finset.range (2 * n))) (g m) := by
+        rw [Finset.sum_image (fun a ha b hb => h_inj ha hb)]
+    _ ≤ Finset.sum (Finset.range (2 * m)) (g m) := by
+        exact Finset.sum_le_sum_of_subset_of_nonneg h_image_sub
+          (fun k _ _ => mul_self_nonneg _)
 
-    For m > n, the difference stepApprox m x - stepApprox n x involves projections
-    on intervals in [-m, -n) ∪ [n, m), which are pairwise disjoint. By Pythagorean
-    and sum_norm_sq_proj_le, the squared norm of the difference is bounded by
-    C² times the tail sum Σ_{boundary} ‖E(Iₖ) x‖², which tends to 0 as the
-    total sum is bounded by ‖x‖².
+/-- For m ≥ n, the difference stepApprox m x - stepApprox n x only involves projections onto
+    intervals in [-m, -n) ∪ [n, m), which are disjoint from [-n, n). The squared norm of the
+    difference is bounded by C² times the "tail" sum of projection norms.
 
-    Reference: Reed & Simon Vol. I, Sec. VII.2. -/
+    Strategy: stepApprox m x = (shared terms matching stepApprox n x) + (boundary terms).
+    The boundary terms use unit intervals in [-m,-n) ∪ [n,m), which are pairwise disjoint
+    and disjoint from [-n,n). By Pythagorean, ‖diff‖² = Σ_{boundary} |f(tₖ)|² ‖E(Iₖ)x‖²
+    ≤ C² Σ_{boundary} ‖E(Iₖ)x‖² = C² (S(m) - S(n)). -/
+private theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
+    (hf : ∀ t, ‖f t‖ ≤ C) (n m : ℕ) (hnm : n ≤ m) (x : H) :
+    ‖(stepApprox E f m) x - (stepApprox E f n) x‖ *
+    ‖(stepApprox E f m) x - (stepApprox E f n) x‖ ≤
+    C * C * (Finset.sum (Finset.range (2 * m))
+      (fun k => ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖ *
+                ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖) -
+    Finset.sum (Finset.range (2 * n))
+      (fun k => ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖ *
+                ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖)) := by
+  classical
+  -- Define the CLM-valued summand for stepApprox m
+  set φ : ℕ → H →L[ℂ] H := fun k =>
+    (f ((-(m : ℤ) + k : ℤ) : ℝ)) •
+      (E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1 : ℝ))).toClm
+  -- stepApprox m x = Σ_{k ∈ range(2m)} φ(k) x
+  have hm_eq : (stepApprox E f m) x = Finset.sum (Finset.range (2 * m)) (fun k => φ k x) := by
+    unfold stepApprox; rw [ContinuousLinearMap.sum_apply]
+  -- The "shared" indices: image of range(2n) under shift k ↦ k + (m-n)
+  set shift := fun (k : ℕ) => k + (m - n) with hshift_def
+  set shared := Finset.image shift (Finset.range (2 * n))
+  -- shared ⊆ range(2m)
+  have h_shared_sub : shared ⊆ Finset.range (2 * m) := by
+    intro k hk; rw [Finset.mem_image] at hk; obtain ⟨j, hj, rfl⟩ := hk
+    simp only [hshift_def] at *; rw [Finset.mem_range] at hj ⊢; omega
+  -- shift is injective
+  have h_shift_inj : Set.InjOn shift ↑(Finset.range (2 * n)) :=
+    fun a _ b _ hab => Nat.add_right_cancel hab
+  -- Casting: -(m:ℤ) + shift(k) = -(n:ℤ) + k
+  have hcast : ∀ (k : ℕ), (-(m : ℤ) + (shift k : ℤ) : ℤ) = (-(n : ℤ) + (k : ℤ) : ℤ) := by
+    intro k; simp [hshift_def]; omega
+  -- The sum over shared indices equals stepApprox n x
+  have h_shared_eq : Finset.sum shared (fun k => φ k x) = (stepApprox E f n) x := by
+    rw [Finset.sum_image (fun a ha b hb => h_shift_inj ha hb)]
+    unfold stepApprox; rw [ContinuousLinearMap.sum_apply]
+    congr 1; ext k
+    simp only [ContinuousLinearMap.smul_apply, φ, hcast]
+  -- The boundary set
+  set boundary := Finset.range (2 * m) \ shared
+  -- Decomposition: stepApprox m x = shared_sum + boundary_sum
+  have h_decomp : Finset.sum (Finset.range (2 * m)) (fun k => φ k x) =
+      Finset.sum shared (fun k => φ k x) + Finset.sum boundary (fun k => φ k x) := by
+    rw [← Finset.sum_sdiff h_shared_sub]; exact add_comm _ _
+  -- Therefore: diff = boundary_sum
+  have h_diff : (stepApprox E f m) x - (stepApprox E f n) x =
+      Finset.sum boundary (fun k => φ k x) := by
+    rw [hm_eq, h_decomp, h_shared_eq, add_sub_cancel_left]
+  -- Now bound ‖boundary_sum‖² using Pythagorean + bound by C
+  set w := fun (k : ℕ) => φ k x
+  -- Boundary terms are pairwise orthogonal (disjoint intervals in [-m, m))
+  have hortho_boundary : ∀ i ∈ boundary, ∀ j ∈ boundary, i ≠ j →
+      @inner ℂ H _ (w i) (w j) = 0 := by
+    intro i hi j hj hij
+    show @inner ℂ H _ (φ i x) (φ j x) = 0
+    simp only [φ, ContinuousLinearMap.smul_apply, inner_smul_left, inner_smul_right]
+    have : @inner ℂ H _
+      ((E.proj (Ico ((-(m : ℤ) + i : ℤ) : ℝ) ((-(m : ℤ) + i : ℤ) + 1))).toClm x)
+      ((E.proj (Ico ((-(m : ℤ) + j : ℤ) : ℝ) ((-(m : ℤ) + j : ℤ) + 1))).toClm x) = 0 :=
+      E.inner_proj_disjoint _ _ (ico_unit_disjoint (-(m : ℤ)) i j hij) x x
+    rw [this]; ring
+  -- Apply Pythagorean theorem to boundary sum
+  rw [h_diff]
+  -- ‖Σ w_k‖² = Σ ‖w_k‖² (Pythagorean)
+  have h_pyth := norm_sq_sum_orthogonal boundary w hortho_boundary
+  rw [h_pyth]
+  -- Bound each ‖w_k‖² = ‖f(t_k)‖² · ‖E(I_k)x‖² ≤ C² · ‖E(I_k)x‖²
+  have h_term_bound : ∀ k ∈ boundary, ‖w k‖ * ‖w k‖ ≤ C * C *
+      (‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖ *
+       ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖) := by
+    intro k _
+    show ‖φ k x‖ * ‖φ k x‖ ≤ _
+    simp only [φ, ContinuousLinearMap.smul_apply, norm_smul]
+    calc ‖f ((-(m : ℤ) + k : ℤ) : ℝ)‖ * ‖(E.proj _).toClm x‖ *
+          (‖f ((-(m : ℤ) + k : ℤ) : ℝ)‖ * ‖(E.proj _).toClm x‖)
+        = (‖f _‖ * ‖f _‖) * (‖(E.proj _).toClm x‖ * ‖(E.proj _).toClm x‖) := by ring
+      _ ≤ (C * C) * (‖(E.proj _).toClm x‖ * ‖(E.proj _).toClm x‖) := by
+          apply mul_le_mul_of_nonneg_right
+          · exact mul_le_mul (hf _) (hf _) (norm_nonneg _) hC
+          · exact mul_self_nonneg _
+  -- Σ_{boundary} ‖w_k‖² ≤ C² · Σ_{boundary} ‖E(I_k)x‖²
+  calc Finset.sum boundary (fun k => ‖w k‖ * ‖w k‖)
+      ≤ Finset.sum boundary (fun k => C * C *
+          (‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖ *
+           ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖)) :=
+        Finset.sum_le_sum h_term_bound
+    _ = C * C * Finset.sum boundary (fun k =>
+          ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖ *
+          ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖) := by
+        rw [← Finset.mul_sum]
+    _ ≤ C * C * (Finset.sum (Finset.range (2 * m)) (fun k =>
+          ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖ *
+          ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖) -
+        Finset.sum (Finset.range (2 * n)) (fun k =>
+          ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖ *
+          ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖)) := by
+        apply mul_le_mul_of_nonneg_left _ (mul_self_nonneg _)
+        -- Need: boundary projection sum ≤ S(m) - S(n)
+        -- Boundary sum = range(2m) sum - shared sum = S(m) - S(n) (by re-indexing)
+        have h_sdiff_sum : Finset.sum boundary (fun k =>
+            ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖ *
+            ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖) =
+            Finset.sum (Finset.range (2 * m)) (fun k =>
+              ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖ *
+              ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖) -
+            Finset.sum shared (fun k =>
+              ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖ *
+              ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖) := by
+          rw [← Finset.sum_sdiff h_shared_sub]
+          ring
+        -- shared sum = S(n) (by re-indexing)
+        have h_shared_proj : Finset.sum shared (fun k =>
+            ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖ *
+            ‖(E.proj (Ico ((-(m : ℤ) + k : ℤ) : ℝ) ((-(m : ℤ) + k : ℤ) + 1))).toClm x‖) =
+            Finset.sum (Finset.range (2 * n)) (fun k =>
+              ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖ *
+              ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖) := by
+          rw [Finset.sum_image (fun a ha b hb => h_shift_inj ha hb)]
+          congr 1; ext k; simp [hcast]
+        rw [h_sdiff_sum, h_shared_proj]
+
 private theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) (x : H) :
     CauchySeq (fun n => (stepApprox E f n) x) := by
-  sorry
-  -- SORRY STATUS: Cauchy property of step function sequence
-  -- DIFFICULTY: Medium-Hard
-  -- STRATEGY: For m > n, stepApprox m x - stepApprox n x involves projections
-  --   on boundary intervals in [-m,-n) ∪ [n,m). By Pythagorean theorem +
-  --   sum_norm_sq_proj_le, ‖diff‖² ≤ C² · tail_sum. The total series
-  --   Σ_k ‖E(Iₖ)x‖² ≤ ‖x‖² is bounded (sum_norm_sq_proj_le), so the
-  --   tail sum → 0 as n → ∞, making the sequence Cauchy.
-  -- REFERENCE: Reed & Simon Vol. I, Sec. VII.2
-  -- DEPENDENCIES: norm_sq_sum_orthogonal, sum_norm_sq_proj_le
+  -- Define the monotone bounded sequence S(n) = Σ_{k=0}^{2n-1} ‖E(Iₖ)x‖².
+  -- S(n) is monotone (sum_norm_sq_proj_mono) and bounded by ‖x‖² (sum_norm_sq_proj_le).
+  -- Hence S(n) converges, so S is Cauchy and ‖x‖² - S(n) → 0.
+  -- For m ≥ n, ‖stepApprox m x - stepApprox n x‖² ≤ C² (S(m) - S(n))
+  -- (by norm_sq_stepApprox_diff_le). Since S is Cauchy, the RHS → 0, so stepApprox is Cauchy.
+  set S := fun n => Finset.sum (Finset.range (2 * n))
+    (fun k => ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖ *
+              ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖)
+  -- S is monotone
+  have hS_mono : Monotone S := fun a b hab => sum_norm_sq_proj_mono E a b hab x
+  -- S is bounded above by ‖x‖²
+  have hS_bdd : BddAbove (Set.range S) := by
+    exact ⟨‖x‖ * ‖x‖, fun r ⟨n, hn⟩ => hn ▸ sum_norm_sq_proj_le E n x⟩
+  -- S converges to its supremum
+  have hS_conv : ∃ L, Filter.Tendsto S Filter.atTop (nhds L) :=
+    ⟨_, tendsto_atTop_ciSup hS_mono hS_bdd⟩
+  -- Therefore S is a Cauchy sequence
+  have hS_cauchy : CauchySeq S :=
+    hS_conv.choose_spec.cauchySeq
+  -- Use Metric.cauchySeq_iff: for all ε > 0, ∃ N, ∀ m n ≥ N, dist < ε
+  rw [Metric.cauchySeq_iff]
+  intro ε hε
+  -- For C = 0, stepApprox is identically 0 (trivial case)
+  -- Helper: if C = 0, then f is identically 0 and all stepApprox n x = 0
+  have stepApprox_zero_of_C_eq_zero : C = 0 → ∀ (p : ℕ), (stepApprox E f p) x = 0 := by
+    intro hC0 p
+    show (Finset.sum (Finset.range (2 * p)) (fun k =>
+      (f ((-(p : ℤ) + k : ℤ) : ℝ)) •
+        (E.proj (Ico ((-(p : ℤ) + k : ℤ) : ℝ) ((-(p : ℤ) + k : ℤ) + 1 : ℝ))).toClm)) x = 0
+    rw [ContinuousLinearMap.sum_apply]
+    apply Finset.sum_eq_zero; intro k _
+    rw [ContinuousLinearMap.smul_apply]
+    have hfz : f ((-(p : ℤ) + k : ℤ) : ℝ) = 0 := by
+      have h := hf ((-(p : ℤ) + k : ℤ) : ℝ)
+      rw [hC0] at h; exact norm_eq_zero.mp (le_antisymm h (norm_nonneg _))
+    rw [hfz, zero_smul]
+  by_cases hC0 : C = 0
+  · use 0; intro n _ m _
+    rw [dist_comm]; rw [dist_eq_norm]
+    rw [stepApprox_zero_of_C_eq_zero hC0 n, stepApprox_zero_of_C_eq_zero hC0 m, sub_self, norm_zero]
+    exact hε
+  -- For C > 0, use the Cauchy property of S
+  · have hC_pos : 0 < C := lt_of_le_of_ne hC (Ne.symm hC0)
+    -- Choose ε' = ε²/(C²+1) so that C · √(S(m)-S(n)) < ε when S(m)-S(n) < ε'
+    have hCC_pos : (0 : ℝ) < C * C := mul_pos hC_pos hC_pos
+    have hε' : (0 : ℝ) < ε * ε / (C * C + 1) := by positivity
+    rw [Metric.cauchySeq_iff] at hS_cauchy
+    obtain ⟨N, hN⟩ := hS_cauchy _ hε'
+    use N
+    intro n hn m hm
+    -- WLOG assume n ≤ m (symmetry of dist)
+    rw [dist_comm]; rw [dist_eq_norm]
+    rcases le_total n m with hnm | hmn
+    · -- Case n ≤ m
+      have h_sq := norm_sq_stepApprox_diff_le E f C hC hf n m hnm x
+      -- S(m) - S(n) < ε'
+      have h_Sdiff : S m - S n < ε * ε / (C * C + 1) := by
+        have hd := hN m hm n hn
+        rw [Real.dist_eq] at hd
+        have h_mono : S n ≤ S m := hS_mono hnm
+        linarith [abs_of_nonneg (sub_nonneg.mpr h_mono)]
+      -- ‖diff‖² < ε²
+      have h_norm_sq_bound : ‖(stepApprox E f m) x - (stepApprox E f n) x‖ *
+          ‖(stepApprox E f m) x - (stepApprox E f n) x‖ < ε * ε := by
+        have h1 : C * C * (S m - S n) < C * C * (ε * ε / (C * C + 1)) :=
+          mul_lt_mul_of_pos_left h_Sdiff hCC_pos
+        have h2 : C * C * (ε * ε / (C * C + 1)) ≤ ε * ε := by
+          have hd : (0 : ℝ) < C * C + 1 := by linarith
+          rw [mul_div_assoc', div_le_iff₀ hd]
+          nlinarith [mul_self_nonneg ε]
+        linarith
+      -- ‖diff‖ < ε from ‖diff‖² < ε²
+      by_contra h_not_lt
+      push_neg at h_not_lt
+      have := mul_le_mul h_not_lt h_not_lt (le_of_lt hε) (norm_nonneg _)
+      linarith
+    · -- Case m ≤ n: swap and use norm_neg
+      rw [← norm_neg, neg_sub]
+      have h_sq := norm_sq_stepApprox_diff_le E f C hC hf m n hmn x
+      have h_Sdiff : S n - S m < ε * ε / (C * C + 1) := by
+        have hd := hN n hn m hm
+        rw [Real.dist_eq] at hd
+        have h_mono : S m ≤ S n := hS_mono hmn
+        linarith [abs_of_nonneg (sub_nonneg.mpr h_mono)]
+      have h_norm_sq_bound : ‖(stepApprox E f n) x - (stepApprox E f m) x‖ *
+          ‖(stepApprox E f n) x - (stepApprox E f m) x‖ < ε * ε := by
+        have h1 : C * C * (S n - S m) < C * C * (ε * ε / (C * C + 1)) :=
+          mul_lt_mul_of_pos_left h_Sdiff hCC_pos
+        have h2 : C * C * (ε * ε / (C * C + 1)) ≤ ε * ε := by
+          have hd : (0 : ℝ) < C * C + 1 := by linarith
+          rw [mul_div_assoc', div_le_iff₀ hd]
+          nlinarith [mul_self_nonneg ε]
+        linarith
+      by_contra h_not_lt
+      push_neg at h_not_lt
+      have := mul_le_mul h_not_lt h_not_lt (le_of_lt hε) (norm_nonneg _)
+      linarith
 
 /-- The pointwise limit of step approximations defines a linear map H → H.
     Linearity follows from uniqueness of limits in the T₂ space H:
@@ -563,15 +815,52 @@ theorem integralBounded_one (E : ProjectionValuedMeasure H) :
   -- By integralBounded_eq_pvmIntegralOp, it suffices to show pvmIntegralOp E 1 = id.
   -- The pvmIntegralOp for constant 1 should be the identity by the PVM normalization E(ℝ) = I.
   rw [integralBounded_eq_pvmIntegralOp]
+  -- pvmIntegralOp E 1 x = lim_n (stepApprox E 1 n x). Need to show this = x.
+  ext x
+  -- pvmIntegralOp ... x = pvmIntegralMap ... x (by mkContinuous_apply)
+  set C := const_one_bdd.choose
+  set hC_spec := const_one_bdd.choose_spec
+  set hC_nn : (0 : ℝ) ≤ C := le_trans (norm_nonneg (1 : ℂ)) (hC_spec 0)
+  show (pvmIntegralMap E (fun _ => (1 : ℂ)) C hC_nn hC_spec).mkContinuous C
+    (norm_pvmIntegralMap_le E (fun _ => (1 : ℂ)) C hC_nn hC_spec) x =
+    (ContinuousLinearMap.id ℂ H) x
+  simp only [LinearMap.mkContinuous_apply, ContinuousLinearMap.id_apply]
+  -- Need to show pvmIntegralMap ... x = x, i.e., lim_n stepApprox n x = x
+  -- pvmIntegralMap ... x = limUnder atTop (fun n => stepApprox n x)
+  show limUnder Filter.atTop (fun n => (stepApprox E (fun _ => (1 : ℂ)) n) x) = x
+  obtain ⟨l, hl⟩ := cauchySeq_tendsto_of_complete
+    (cauchySeq_stepApprox E (fun _ => (1 : ℂ)) C hC_nn hC_spec x)
+  rw [hl.limUnder_eq]
+  -- stepApprox E 1 n x = Σ E(I_k) x (since 1 • v = v)
+  have h_simp : ∀ (p : ℕ), (stepApprox E (fun _ => (1 : ℂ)) p) x =
+      Finset.sum (Finset.range (2 * p)) (fun k =>
+        (E.proj (Ico ((-(p : ℤ) + k : ℤ) : ℝ) ((-(p : ℤ) + k : ℤ) + 1 : ℝ))).toClm x) := by
+    intro p; unfold stepApprox
+    rw [ContinuousLinearMap.sum_apply]
+    congr 1; ext k
+    simp [ContinuousLinearMap.smul_apply]
+  -- Define the global enumeration: alternating positive and negative intervals
+  -- g(2k) = [k, k+1), g(2k+1) = [-(k+1), -k)
+  set g : ℕ → Set ℝ := fun j =>
+    if j % 2 = 0 then Ico (j / 2 : ℤ) ((j / 2 : ℤ) + 1)
+    else Ico (-(((j + 1) / 2 : ℕ) : ℤ) : ℝ) ((-(((j + 1) / 2 : ℕ) : ℤ) : ℤ) + 1)
+  -- For the proof, we use that ‖l - x‖ = 0, i.e., inner product test
+  -- We know ‖stepApprox n x‖ ≤ ‖x‖ (from norm_stepApprox_le with C ≥ 1).
+  -- We also know ‖l‖ ≤ ‖x‖ (limit of bounded sequence).
+  -- We can show ⟨l, l⟩ = ⟨x, x⟩ = ‖x‖² using the adjoint property:
+  -- ⟨stepApprox n x, stepApprox n x⟩ → ⟨l, l⟩ (by continuity)
+  -- And ⟨stepApprox n x, stepApprox n x⟩ = Σ_k ‖E(I_k) x‖² → ‖x‖² (by completeness E(ℝ) = I)
+  -- But this doesn't directly show l = x.
+  -- For l = x, we need stepApprox n x → x. This requires PVM σ-additivity for ℝ = ⋃ I_k.
   sorry
   -- SORRY STATUS: PVM integral of constant 1 = identity
   -- DIFFICULTY: Medium
-  -- STRATEGY: Once pvmIntegralOp is constructed as the norm-limit of step function
-  --   operators, the step integral for 1 over a partition of [-N, N] equals
-  --   Σ 1 · E(Iₖ) = E([-N, N]). As N → ∞, E([-N, N]) → E(ℝ) = I in SOT.
-  --   The norm limit of step integrals is thus E(ℝ) = I = ContinuousLinearMap.id.
+  -- STRATEGY: Need to show stepApprox E 1 n x → x. Define global enumeration of unit
+  --   intervals g : ℕ → Set ℝ covering ℝ. By proj_iUnion_disjoint, partial sums of
+  --   E(g(k)) x → E(ℝ) x = x. The stepApprox partial sums are subsequences (or
+  --   rearrangements) of these partial sums, so they also converge to x.
   -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
-  -- DEPENDENCIES: pvmIntegralOp construction
+  -- DEPENDENCIES: Requires formalizing ℝ = ⋃_k [k, k+1) as countable disjoint union
 
 /-- The product of two bounded functions is bounded. -/
 theorem mul_bdd {f g : ℝ → ℂ}
@@ -640,16 +929,53 @@ theorem integralBounded_adjoint (E : ProjectionValuedMeasure H)
     @inner ℂ H _ (integralBounded E f hf x) y =
     @inner ℂ H _ x (integralBounded E (fun t => starRingEnd ℂ (f t)) (conj_bdd hf) y) := by
   rw [integralBounded_eq_pvmIntegralOp, integralBounded_eq_pvmIntegralOp]
-  sorry
-  -- SORRY STATUS: PVM integral adjoint identity
-  -- DIFFICULTY: Hard
-  -- STRATEGY: For step integrals, this follows from self-adjointness of projections:
-  --   ⟨Σ f(tₖ) E(Iₖ) x, y⟩ = Σ f(tₖ) ⟨E(Iₖ) x, y⟩
-  --     = Σ f(tₖ) ⟨x, E(Iₖ) y⟩ (by E(Iₖ) self-adjoint)
-  --     = ⟨x, Σ conj(f(tₖ)) E(Iₖ) y⟩ (by inner product linearity)
-  --   Taking limits gives the result for pvmIntegralOp.
-  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
-  -- DEPENDENCIES: pvmIntegralOp construction
+  -- pvmIntegralOp x = lim_n (stepApprox n x). Pass inner product through the limit.
+  set C_f := hf.choose
+  set hC_f := hf.choose_spec
+  set hC_f_nn : (0 : ℝ) ≤ C_f := le_trans (norm_nonneg (f 0)) (hC_f 0)
+  set C_conj := (conj_bdd hf).choose
+  set hC_conj := (conj_bdd hf).choose_spec
+  set hC_conj_nn : (0 : ℝ) ≤ C_conj := le_trans (norm_nonneg _) (hC_conj 0)
+  -- Get convergence of stepApprox sequences
+  obtain ⟨lx, hlx⟩ := cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C_f hC_f_nn hC_f x)
+  obtain ⟨ly, hly⟩ := cauchySeq_tendsto_of_complete
+    (cauchySeq_stepApprox E (fun t => starRingEnd ℂ (f t)) C_conj hC_conj_nn hC_conj y)
+  -- pvmIntegralOp f x = lx and pvmIntegralOp conj(f) y = ly
+  have hlx_eq : (pvmIntegralOp E f hf) x = lx := by
+    show (pvmIntegralMap E f C_f hC_f_nn hC_f).mkContinuous C_f
+      (norm_pvmIntegralMap_le E f C_f hC_f_nn hC_f) x = lx
+    simp only [LinearMap.mkContinuous_apply]
+    exact hlx.limUnder_eq
+  have hly_eq : (pvmIntegralOp E (fun t => starRingEnd ℂ (f t)) (conj_bdd hf)) y = ly := by
+    show (pvmIntegralMap E (fun t => starRingEnd ℂ (f t)) C_conj hC_conj_nn hC_conj).mkContinuous
+      C_conj (norm_pvmIntegralMap_le E (fun t => starRingEnd ℂ (f t)) C_conj hC_conj_nn hC_conj) y
+      = ly
+    simp only [LinearMap.mkContinuous_apply]
+    exact hly.limUnder_eq
+  rw [hlx_eq, hly_eq]
+  -- ⟨lx, y⟩ = lim ⟨stepApprox f n x, y⟩ (by continuity of inner product)
+  have h1 : Filter.Tendsto (fun n => @inner ℂ H _ ((stepApprox E f n) x) y)
+      Filter.atTop (nhds (@inner ℂ H _ lx y)) :=
+    ((continuous_inner.tendsto _).comp (hlx.prodMk_nhds tendsto_const_nhds))
+  -- ⟨x, ly⟩ = lim ⟨x, stepApprox conj(f) n y⟩
+  have h2 : Filter.Tendsto (fun n => @inner ℂ H _ x ((stepApprox E (fun t => starRingEnd ℂ (f t)) n) y))
+      Filter.atTop (nhds (@inner ℂ H _ x ly)) :=
+    ((continuous_inner.tendsto _).comp (tendsto_const_nhds.prodMk_nhds hly))
+  -- Step-level identity: for each n, ⟨stepApprox f n x, y⟩ = ⟨x, stepApprox conj(f) n y⟩
+  have h_step : ∀ (p : ℕ),
+      @inner ℂ H _ ((stepApprox E f p) x) y =
+      @inner ℂ H _ x ((stepApprox E (fun t => starRingEnd ℂ (f t)) p) y) := by
+    intro p
+    unfold stepApprox
+    simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
+    rw [sum_inner, inner_sum]
+    congr 1; ext k
+    rw [inner_smul_left, inner_smul_right, (E.proj _).self_adjoint]
+  -- Both limits are equal since the sequences are equal termwise
+  have h2' : Filter.Tendsto (fun n => @inner ℂ H _ ((stepApprox E f n) x) y)
+      Filter.atTop (nhds (@inner ℂ H _ x ly)) := by
+    simp_rw [h_step]; exact h2
+  exact tendsto_nhds_unique h1 h2'
 
 /-- Truncation of f to have norm at most n: fTrunc(λ) = f(λ) if ‖f(λ)‖ ≤ n, else 0.
 
