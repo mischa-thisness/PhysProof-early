@@ -639,5 +639,6 @@ assert_no_sorry HorizontalPath
 assert_no_sorry LieAlgValued1Form
 assert_no_sorry fundamentalVectorField
 -- holonomy, holonomyGroup_one_mem, parallelTransport transitively depend on sorry'd horizontalLift_exists
+-- parallelTransport_const_loop transitively depends on sorry'd horizontalLift_unique
 end PhysProof
 -- ============================================================

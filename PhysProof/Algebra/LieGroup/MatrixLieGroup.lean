@@ -1773,5 +1773,8 @@ assert_no_sorry det_surjective_onto_U1
 assert_no_sorry SpecialUnitaryGroup.expMap
 assert_no_sorry SpecialUnitaryGroup.liealgebra_dim
 -- SU2_double_covers_SO3 transitively depends on sorry'd adjoint sorrys
+-- adjointMatrix_det transitively depends on sorry'd SU(n) connected (n≥2)
+-- adjointMatrix_orthogonal and ker_subset_pair are sorry-free
+assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_orthogonal
 end PhysProof
 -- ============================================================

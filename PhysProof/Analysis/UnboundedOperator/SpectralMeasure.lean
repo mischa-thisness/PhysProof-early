@@ -935,5 +935,6 @@ end PhysProof
 namespace PhysProof
 -- integralDomain transitively depends on sorry'd integralLinearMap
 -- pvmIntegralOp depends on sorry'd cauchySeq_stepApprox (step function convergence)
+-- pvmIntegralOp transitively depends on sorry'd cauchySeq_stepApprox
 end PhysProof
 -- ============================================================
