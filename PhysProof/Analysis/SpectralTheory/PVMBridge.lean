@@ -60,6 +60,7 @@ import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.Util.AssertNoSorry
 
@@ -111,6 +112,24 @@ namespace BoundedSelfAdjoint
 
 variable (T : BoundedSelfAdjoint H)
 
+/-- A `BoundedSelfAdjoint` operator satisfies Mathlib's `IsSelfAdjoint` predicate.
+
+This bridges the gap between our concrete inner-product characterization
+(⟨Tx, y⟩ = ⟨x, Ty⟩) and Mathlib's abstract star-algebra characterization
+(star T = T, i.e., T† = T). This allows applying all Mathlib CFC results
+to `BoundedSelfAdjoint` operators.
+
+The proof shows: for bounded operators on a Hilbert space, the adjoint T†
+is uniquely determined by ⟨T†y, x⟩ = ⟨y, Tx⟩. Since our self_adjoint
+condition gives ⟨Tx, y⟩ = ⟨x, Ty⟩, we get T† = T. -/
+theorem isSelfAdjoint_toClm : IsSelfAdjoint T.toClm := by
+  change star T.toClm = T.toClm
+  ext x
+  apply @ext_inner_right ℂ H
+  intro y
+  simp only [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_left]
+  exact (T.self_adjoint x y).symm
+
 /-- The spectrum of a bounded self-adjoint operator is real.
 
 For a self-adjoint operator T (T* = T), every spectral value λ ∈ σ(T)
@@ -124,15 +143,8 @@ of a C*-algebra satisfying a* = a have real spectrum.
 Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
 Thm VII.1(a). -/
 theorem spectrum_real : ∀ z ∈ spectrum ℂ T.toClm, z.im = 0 := by
-  have hsa : IsSelfAdjoint T.toClm := by
-    change star T.toClm = T.toClm
-    ext x
-    apply @ext_inner_right ℂ H
-    intro y
-    simp only [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_left]
-    exact (T.self_adjoint x y).symm
   intro z hz
-  exact hsa.im_eq_zero_of_mem_spectrum hz
+  exact T.isSelfAdjoint_toClm.im_eq_zero_of_mem_spectrum hz
 
 /-- The spectrum of a bounded self-adjoint operator is contained in
 the interval [-‖T‖, ‖T‖].
@@ -148,6 +160,95 @@ theorem spectrum_bounded [Nontrivial H] : ∀ z ∈ spectrum ℂ T.toClm,
     ‖z‖ ≤ ‖T.toClm‖ := by
   intro z hz
   exact spectrum.norm_le_norm_of_mem hz
+
+/-- Apply the continuous functional calculus to a bounded self-adjoint operator.
+
+For a continuous function f : ℝ → ℝ and bounded self-adjoint T, f(T) is
+a well-defined bounded operator via Mathlib's CFC. Moreover, f(T) is
+again self-adjoint (by `IsSelfAdjoint.cfc`).
+
+This wraps `cfc (R := ℝ) f T.toClm` into our `BoundedSelfAdjoint` bundle.
+It is the main tool for constructing new bounded self-adjoint operators
+from existing ones, and is used in the spectral theorem and bounded transform.
+
+Properties (from CFC):
+- `id(T) = T` (cfc_id)
+- `(f · g)(T) = f(T) · g(T)` (cfc_mul)
+- `(f + g)(T) = f(T) + g(T)` (cfc_add)
+- `σ(f(T)) = f(σ(T))` (spectral mapping theorem)
+
+Reference: Reed & Simon Vol. I, Sec. VII.1 (functional calculus). -/
+noncomputable def cfcApply (f : ℝ → ℝ) : BoundedSelfAdjoint H :=
+  { toClm := cfc (R := ℝ) f T.toClm
+    self_adjoint := by
+      intro x y
+      have hsa_fT : IsSelfAdjoint (cfc (R := ℝ) f T.toClm) := IsSelfAdjoint.cfc
+      have h_star : star (cfc (R := ℝ) f T.toClm) = cfc (R := ℝ) f T.toClm := hsa_fT
+      calc @inner ℂ H _ (cfc (R := ℝ) f T.toClm x) y
+          = @inner ℂ H _ x (star (cfc (R := ℝ) f T.toClm) y) := by
+            rw [ContinuousLinearMap.star_eq_adjoint,
+                ContinuousLinearMap.adjoint_inner_right]
+        _ = @inner ℂ H _ x (cfc (R := ℝ) f T.toClm y) := by
+            rw [h_star] }
+
+/-- The underlying CLM of `cfcApply T f` is `cfc f T.toClm`. -/
+@[simp]
+theorem cfcApply_toClm (f : ℝ → ℝ) :
+    (T.cfcApply f).toClm = cfc (R := ℝ) f T.toClm := rfl
+
+/-- Applying the identity function via CFC recovers the original operator:
+    `id(T) = T`. This is the fundamental consistency check for the CFC. -/
+theorem cfcApply_id : (T.cfcApply id).toClm = T.toClm := by
+  simp only [cfcApply_toClm]
+  exact cfc_id ℝ T.toClm T.isSelfAdjoint_toClm
+
+/-- Applying a constant function via CFC gives a scalar multiple of the identity:
+    `(const r)(T) = r · I`. -/
+theorem cfcApply_const (r : ℝ) :
+    (T.cfcApply (fun _ => r)).toClm = algebraMap ℝ (H →L[ℂ] H) r := by
+  simp only [cfcApply_toClm]
+  exact cfc_const r T.toClm T.isSelfAdjoint_toClm
+
+/-- The CFC respects multiplication: `(f · g)(T) = f(T) · g(T)`.
+
+This is the homomorphism property of the functional calculus.
+In physics, this ensures that functions of observables combine correctly:
+if H is the Hamiltonian, then `e^{-iHt} = cos(Ht) - i sin(Ht)` and
+similar identities hold at the operator level.
+
+Note: this requires both f and g to be continuous on σ(T). -/
+theorem cfcApply_mul (f g : ℝ → ℝ)
+    (hf : ContinuousOn f (spectrum ℝ T.toClm))
+    (hg : ContinuousOn g (spectrum ℝ T.toClm)) :
+    (T.cfcApply (fun x => f x * g x)).toClm =
+      (T.cfcApply f).toClm * (T.cfcApply g).toClm := by
+  simp only [cfcApply_toClm]
+  exact cfc_mul f g T.toClm hf hg
+
+/-- The CFC respects addition: `(f + g)(T) = f(T) + g(T)`. -/
+theorem cfcApply_add (f g : ℝ → ℝ)
+    (hf : ContinuousOn f (spectrum ℝ T.toClm))
+    (hg : ContinuousOn g (spectrum ℝ T.toClm)) :
+    (T.cfcApply (fun x => f x + g x)).toClm =
+      (T.cfcApply f).toClm + (T.cfcApply g).toClm := by
+  simp only [cfcApply_toClm]
+  exact cfc_add T.toClm f g hf hg
+
+/-- **Spectral mapping theorem**: σ(f(T)) = f(σ(T)).
+
+The spectrum of f(T) is exactly the image of σ(T) under f.
+This is fundamental to spectral theory: it tells us that applying
+a function to an operator transforms its spectrum in the expected way.
+
+For the mass gap, if σ(H) = {0} ∪ [Δ, ∞), then σ(e^{-βH}) = {1} ∪ (0, e^{-βΔ}],
+which is how the mass gap manifests in the partition function. -/
+theorem cfcApply_spectrum [Nontrivial H]
+    (f : ℝ → ℝ)
+    (hf : ContinuousOn f (spectrum ℝ T.toClm)) :
+    spectrum ℝ (T.cfcApply f).toClm = f '' (spectrum ℝ T.toClm) := by
+  simp only [cfcApply_toClm]
+  exact @cfc_map_spectrum ℝ (H →L[ℂ] H) IsSelfAdjoint _ _ _ _ _ _ _ _ _ _
+    f T.toClm T.isSelfAdjoint_toClm hf
 
 end BoundedSelfAdjoint
 
@@ -182,22 +283,124 @@ theorem bounded_spectral_theorem (T : BoundedSelfAdjoint H) :
   -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
   --   https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
 
+/-- For a self-adjoint unbounded operator T, the imaginary unit i is in the
+resolvent set: i ∈ ρ(T).
+
+This is because σ(T) ⊆ ℝ for self-adjoint T (by `spectrum_real`), and
+i has nonzero imaginary part. The resolvent R(i) = (T - iI)^{-1} is
+therefore a well-defined bounded operator.
+
+This is a key step toward the bounded transform: the resolvent at i
+is used to construct (I + T²)^{-1} via R(i)†R(i) = (T+i)^{-1}(T-i)^{-1}
+= (T² + I)^{-1}.
+
+Reference: Reed & Simon Vol. I, Thm VIII.3 (spectrum of self-adjoint operators). -/
+theorem selfAdjoint_imagUnit_in_resolventSet {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) : Complex.I ∈ T.resolventSet := by
+  -- Complex.I ∉ T.spectrum because T.spectrum ⊆ {z | z.im = 0}
+  -- and Complex.I.im = 1 ≠ 0
+  by_contra h_not_res
+  -- h_not_res : Complex.I ∉ T.resolventSet, i.e., Complex.I ∈ T.spectrum
+  have h_spec : Complex.I ∈ T.spectrum := h_not_res
+  have h_real := UnboundedOperator.spectrum_real hsa h_spec
+  -- h_real : Complex.I.im = 0
+  simp [Complex.I_im] at h_real
+
+/-- The resolvent of a self-adjoint operator at i: R(i) = (T - iI)^{-1}.
+
+This bounded operator exists because i ∈ ρ(T) (self-adjoint operators
+have real spectrum). It has operator norm ‖R(i)‖ ≤ 1 (from the lower
+bound ‖(T-iI)x‖ ≥ ‖x‖ for symmetric T).
+
+The resolvent at i is a building block for the bounded transform:
+- R(i)† = R(-i) = (T + iI)^{-1}
+- R(i)†R(i) = (I + T²)^{-1}
+- B = T · (I + T²)^{-1/2} is defined using CFC.sqrt of R(i)†R(i)
+
+Reference: Reed & Simon Vol. I, Sec. VIII.3. -/
+noncomputable def resolventAtI (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) : H →L[ℂ] H :=
+  T.resolvent Complex.I (selfAdjoint_imagUnit_in_resolventSet hsa)
+
+/-- For a self-adjoint unbounded operator T, any z with nonzero imaginary
+part is in the resolvent set. This generalizes `selfAdjoint_imagUnit_in_resolventSet`
+to arbitrary non-real complex numbers.
+
+Reference: Reed & Simon Vol. I, Thm VIII.3. -/
+theorem selfAdjoint_nonreal_in_resolventSet {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) {z : ℂ} (hz : z.im ≠ 0) : z ∈ T.resolventSet := by
+  by_contra h_not_res
+  have h_spec : z ∈ T.spectrum := h_not_res
+  exact hz (UnboundedOperator.spectrum_real hsa h_spec)
+
+/-- The resolvent of a self-adjoint operator at -i: R(-i) = (T + iI)^{-1}. -/
+noncomputable def resolventAtNegI (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) : H →L[ℂ] H :=
+  T.resolvent (-Complex.I) (selfAdjoint_nonreal_in_resolventSet hsa (by simp [Complex.neg_im]))
+
+/-- The resolvent at i has operator norm at most 1: ‖R(i)‖ ≤ 1.
+
+This follows from the lower bound ‖(T - iI)x‖ ≥ |Im(i)| · ‖x‖ = ‖x‖
+for symmetric operators. Since R(i)y = x where (T-iI)x = y, we get
+‖R(i)y‖ = ‖x‖ ≤ ‖(T-iI)x‖ = ‖y‖.
+
+This norm bound is critical for the bounded transform: it ensures that
+R(i)†R(i) = (T²+I)^{-1} has norm at most 1, so CFC.sqrt can be applied
+to give an operator of norm at most 1.
+
+Reference: Reed & Simon Vol. I, proof of Thm VIII.3 (resolvent bound). -/
+theorem resolventAtI_norm_le_one {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) : ‖resolventAtI T hsa‖ ≤ 1 := by
+  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+  intro y
+  simp only [one_mul]
+  -- resolventAtI T hsa = T.resolvent Complex.I ...
+  set R := resolventAtI T hsa with hR_def
+  set hz := selfAdjoint_imagUnit_in_resolventSet hsa
+  -- Get the defining property of the resolvent
+  have hspec := hz.2.choose_spec y
+  obtain ⟨x, hx_shift, hx_eq⟩ := hspec
+  -- R y = ↑x, so ‖R y‖ = ‖↑x‖
+  rw [hR_def, resolventAtI, UnboundedOperator.resolvent]
+  rw [show (hz.2.choose : H →L[ℂ] H) y = (↑x : H) from hx_eq]
+  -- ‖x‖ ≤ ‖(T-iI)x‖ = ‖y‖
+  have hest := hsa.isSymmetric.norm_shiftByScalar_le Complex.I x
+  rw [Complex.I_im, abs_one, one_mul] at hest
+  calc ‖(↑x : H)‖ ≤ ‖T.shiftByScalar Complex.I x‖ := hest
+    _ = ‖y‖ := by rw [hx_shift]
+
 /-- The bounded transform: for self-adjoint T, the operator
     B = T(I + T²)^{-1/2} is a bounded self-adjoint operator
     with ‖B‖ ≤ 1.
 
     This is the key tool for reducing the unbounded spectral theorem
-    to the bounded case. We state this as an axiom to bridge the gap
-    until Mathlib's Continuous Functional Calculus properly supports
-    unbounded domains and positive-definite operator ordering. -/
+    to the bounded case.
+
+    ## Construction outline (not yet formalized)
+
+    Step 1: `i ∈ ρ(T)` (proved: `selfAdjoint_imagUnit_in_resolventSet`)
+    Step 2: Define `R_i := resolventAtI T hsa = (T - iI)^{-1}` (proved: `resolventAtI`)
+    Step 3: Show `R_i† ∘ R_i = (I + T²)^{-1}` is bounded and positive (sorry)
+    Step 4: `(I + T²)^{-1/2} := CFC.sqrt(R_i† ∘ R_i)` via the CFC (requires Step 3)
+    Step 5: Show `(I + T²)^{-1/2}` maps H into D(T) (sorry -- key analytical step)
+    Step 6: `B x := T((I + T²)^{-1/2} x)` is bounded with ‖B‖ ≤ 1 (sorry)
+    Step 7: B is self-adjoint (sorry -- follows from T self-adjoint and positivity)
+
+    Reference: Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*,
+    Prop. 10.2 (bounded transform via von Neumann's theorem). -/
 noncomputable def boundedTransform (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) : BoundedSelfAdjoint H :=
   sorry
   -- SORRY STATUS: B = T(I + T²)^{-1/2}, the bounded transform
-  -- DIFFICULTY: Hard (requires CFC or explicit spectral construction)
-  -- STRATEGY: Use spectral theorem to define via functional calculus:
-  --   B = f(T) where f(λ) = λ(1 + λ²)^{-1/2}
-  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
+  -- DIFFICULTY: Hard (requires von Neumann's theorem + CFC)
+  -- STRATEGY: See construction outline in docstring above.
+  --   Steps 1-2 are proved. Steps 3-7 need:
+  --   - Von Neumann's theorem: (I + T*T)^{-1} is bounded for closed T
+  --   - CFC.sqrt to get (I + T²)^{-1/2}
+  --   - Domain analysis: (I + T²)^{-1/2} maps H → D(T)
+  --   - Norm bound: ‖T(I+T²)^{-1/2}x‖² + ‖(I+T²)^{-1/2}x‖² = ‖x‖²
+  -- REFERENCE: Schmüdgen, Unbounded Self-adjoint Operators, Prop. 10.2
+  -- DEPENDENCIES: resolventAtI (proved), CFC.sqrt (Mathlib)
 
 end PhysProof
 
@@ -206,5 +409,18 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry BoundedSelfAdjoint.spectrum_bounded
 assert_no_sorry BoundedSelfAdjoint.spectrum_real
+assert_no_sorry BoundedSelfAdjoint.isSelfAdjoint_toClm
+assert_no_sorry BoundedSelfAdjoint.cfcApply
+assert_no_sorry BoundedSelfAdjoint.cfcApply_toClm
+assert_no_sorry BoundedSelfAdjoint.cfcApply_id
+assert_no_sorry BoundedSelfAdjoint.cfcApply_const
+assert_no_sorry BoundedSelfAdjoint.cfcApply_mul
+assert_no_sorry BoundedSelfAdjoint.cfcApply_add
+assert_no_sorry BoundedSelfAdjoint.cfcApply_spectrum
+assert_no_sorry selfAdjoint_imagUnit_in_resolventSet
+assert_no_sorry selfAdjoint_nonreal_in_resolventSet
+assert_no_sorry resolventAtI
+assert_no_sorry resolventAtNegI
+assert_no_sorry resolventAtI_norm_le_one
 end PhysProof
 -- ============================================================
