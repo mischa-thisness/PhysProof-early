@@ -887,7 +887,7 @@ function initSpinner() {
   var el = document.getElementById('claude-spinner');
   if (!el) return;
   var frames = ['\u00b7', '\u2722', '\u2733', '\u2217', '\u273b', '\u273d'];
-  var colors = ['#FF4444', '#FF8822', '#FFCC00', '#22DD77', '#3399FF', '#AA55FF'];
+  var colors = ['var(--phase-1)', 'var(--phase-2)', 'var(--phase-3)', 'var(--phase-4)', 'var(--edge-critical)', 'var(--phase-5)'];
   var i = 0;
   if (window._claudeSpinnerTimer) clearInterval(window._claudeSpinnerTimer);
   window._claudeSpinnerTimer = setInterval(function() {
@@ -1407,78 +1407,78 @@ function renderGraph() {
     SVG_DEFS = '<defs>'
     // schwartz: Gaussian bell curves (rapidly decreasing functions)
     + '<pattern id="pp-schwartz" patternUnits="userSpaceOnUse" width="32" height="18">'
-    + '<path d="M0 16 Q8 16 12 4 Q16 -2 20 4 Q24 16 32 16" fill="none" stroke="#1D9E75" stroke-width="0.9" opacity="0.25"/>'
-    + '<path d="M4 17 Q10 17 14 8 Q16 4 18 8 Q22 17 28 17" fill="none" stroke="#1D9E75" stroke-width="0.5" opacity="0.12"/>'
+    + '<path d="M0 16 Q8 16 12 4 Q16 -2 20 4 Q24 16 32 16" fill="none" style="stroke:var(--node-stroke-proven)" stroke-width="0.9" opacity="0.25"/>'
+    + '<path d="M4 17 Q10 17 14 8 Q16 4 18 8 Q22 17 28 17" fill="none" style="stroke:var(--node-stroke-proven)" stroke-width="0.5" opacity="0.12"/>'
     + '</pattern>'
     // adjoint: mirror-reflected waves (T = T*, self-adjointness)
     + '<pattern id="pp-adjoint" patternUnits="userSpaceOnUse" width="24" height="20">'
-    + '<path d="M0 10 Q6 2 12 10 Q18 18 24 10" fill="none" stroke="#1D9E75" stroke-width="0.8" opacity="0.22"/>'
-    + '<path d="M0 10 Q6 18 12 10 Q18 2 24 10" fill="none" stroke="#1D9E75" stroke-width="0.8" opacity="0.22"/>'
+    + '<path d="M0 10 Q6 2 12 10 Q18 18 24 10" fill="none" style="stroke:var(--node-stroke-proven)" stroke-width="0.8" opacity="0.22"/>'
+    + '<path d="M0 10 Q6 18 12 10 Q18 2 24 10" fill="none" style="stroke:var(--node-stroke-proven)" stroke-width="0.8" opacity="0.22"/>'
     + '</pattern>'
     // unbounded_basic: diverging rays (unbounded operators extend to infinity)
     + '<pattern id="pp-unbounded_basic" patternUnits="userSpaceOnUse" width="20" height="20">'
-    + '<line x1="10" y1="10" x2="0" y2="0" stroke="#1D9E75" stroke-width="0.6" opacity="0.20"/>'
-    + '<line x1="10" y1="10" x2="20" y2="0" stroke="#1D9E75" stroke-width="0.6" opacity="0.20"/>'
-    + '<line x1="10" y1="10" x2="0" y2="20" stroke="#1D9E75" stroke-width="0.6" opacity="0.15"/>'
-    + '<line x1="10" y1="10" x2="20" y2="20" stroke="#1D9E75" stroke-width="0.6" opacity="0.15"/>'
-    + '<circle cx="10" cy="10" r="1.5" fill="#1D9E75" opacity="0.18"/>'
+    + '<line x1="10" y1="10" x2="0" y2="0" style="stroke:var(--node-stroke-proven)" stroke-width="0.6" opacity="0.20"/>'
+    + '<line x1="10" y1="10" x2="20" y2="0" style="stroke:var(--node-stroke-proven)" stroke-width="0.6" opacity="0.20"/>'
+    + '<line x1="10" y1="10" x2="0" y2="20" style="stroke:var(--node-stroke-proven)" stroke-width="0.6" opacity="0.15"/>'
+    + '<line x1="10" y1="10" x2="20" y2="20" style="stroke:var(--node-stroke-proven)" stroke-width="0.6" opacity="0.15"/>'
+    + '<circle cx="10" cy="10" r="1.5" style="fill:var(--node-stroke-proven)" opacity="0.18"/>'
     + '</pattern>'
     // spectrum: spectral emission lines (like hydrogen spectrum)
     + '<pattern id="pp-spectrum" patternUnits="userSpaceOnUse" width="30" height="6">'
-    + '<line x1="3" y1="0" x2="3" y2="6" stroke="#D4A017" stroke-width="1.2" opacity="0.20"/>'
-    + '<line x1="8" y1="0" x2="8" y2="6" stroke="#D4A017" stroke-width="0.7" opacity="0.18"/>'
-    + '<line x1="12" y1="0" x2="12" y2="6" stroke="#D4A017" stroke-width="0.5" opacity="0.15"/>'
-    + '<line x1="15" y1="0" x2="15" y2="6" stroke="#D4A017" stroke-width="0.4" opacity="0.12"/>'
-    + '<line x1="24" y1="0" x2="24" y2="6" stroke="#D4A017" stroke-width="0.9" opacity="0.18"/>'
+    + '<line x1="3" y1="0" x2="3" y2="6" style="stroke:var(--node-stroke-axiom)" stroke-width="1.2" opacity="0.20"/>'
+    + '<line x1="8" y1="0" x2="8" y2="6" style="stroke:var(--node-stroke-axiom)" stroke-width="0.7" opacity="0.18"/>'
+    + '<line x1="12" y1="0" x2="12" y2="6" style="stroke:var(--node-stroke-axiom)" stroke-width="0.5" opacity="0.15"/>'
+    + '<line x1="15" y1="0" x2="15" y2="6" style="stroke:var(--node-stroke-axiom)" stroke-width="0.4" opacity="0.12"/>'
+    + '<line x1="24" y1="0" x2="24" y2="6" style="stroke:var(--node-stroke-axiom)" stroke-width="0.9" opacity="0.18"/>'
     + '</pattern>'
     // convention: Minkowski light cone (crossed diagonals)
     + '<pattern id="pp-convention" patternUnits="userSpaceOnUse" width="18" height="18">'
-    + '<line x1="0" y1="0" x2="18" y2="18" stroke="#1D9E75" stroke-width="0.5" opacity="0.18"/>'
-    + '<line x1="18" y1="0" x2="0" y2="18" stroke="#1D9E75" stroke-width="0.5" opacity="0.18"/>'
-    + '<line x1="9" y1="0" x2="9" y2="18" stroke="#1D9E75" stroke-width="0.3" opacity="0.10"/>'
+    + '<line x1="0" y1="0" x2="18" y2="18" style="stroke:var(--node-stroke-proven)" stroke-width="0.5" opacity="0.18"/>'
+    + '<line x1="18" y1="0" x2="0" y2="18" style="stroke:var(--node-stroke-proven)" stroke-width="0.5" opacity="0.18"/>'
+    + '<line x1="9" y1="0" x2="9" y2="18" style="stroke:var(--node-stroke-proven)" stroke-width="0.3" opacity="0.10"/>'
     + '</pattern>'
     // bf_interpreter: binary tape cells (Turing machine)
     + '<pattern id="pp-bf_interpreter" patternUnits="userSpaceOnUse" width="16" height="10">'
-    + '<rect x="1" y="1" width="6" height="8" rx="1" fill="none" stroke="#1D9E75" stroke-width="0.6" opacity="0.22"/>'
-    + '<rect x="9" y="1" width="6" height="8" rx="1" fill="#1D9E75" opacity="0.08"/>'
-    + '<rect x="9" y="1" width="6" height="8" rx="1" fill="none" stroke="#1D9E75" stroke-width="0.6" opacity="0.22"/>'
-    + '<text x="4" y="7.5" font-size="5" fill="#1D9E75" text-anchor="middle" opacity="0.25">0</text>'
-    + '<text x="12" y="7.5" font-size="5" fill="#1D9E75" text-anchor="middle" opacity="0.25">1</text>'
+    + '<rect x="1" y="1" width="6" height="8" rx="1" fill="none" style="stroke:var(--node-stroke-proven)" stroke-width="0.6" opacity="0.22"/>'
+    + '<rect x="9" y="1" width="6" height="8" rx="1" style="fill:var(--node-stroke-proven)" opacity="0.08"/>'
+    + '<rect x="9" y="1" width="6" height="8" rx="1" fill="none" style="stroke:var(--node-stroke-proven)" stroke-width="0.6" opacity="0.22"/>'
+    + '<text x="4" y="7.5" font-size="5" style="fill:var(--node-stroke-proven)" text-anchor="middle" opacity="0.25">0</text>'
+    + '<text x="12" y="7.5" font-size="5" style="fill:var(--node-stroke-proven)" text-anchor="middle" opacity="0.25">1</text>'
     + '</pattern>'
     // phys_constants: Bohr model orbits (atomic structure)
     + '<pattern id="pp-phys_constants" patternUnits="userSpaceOnUse" width="24" height="24">'
-    + '<circle cx="12" cy="12" r="4" fill="none" stroke="#1D9E75" stroke-width="0.5" opacity="0.18"/>'
-    + '<circle cx="12" cy="12" r="8" fill="none" stroke="#1D9E75" stroke-width="0.4" opacity="0.14"/>'
-    + '<circle cx="12" cy="12" r="11" fill="none" stroke="#1D9E75" stroke-width="0.3" opacity="0.10"/>'
-    + '<circle cx="12" cy="12" r="1.2" fill="#1D9E75" opacity="0.22"/>'
+    + '<circle cx="12" cy="12" r="4" fill="none" style="stroke:var(--node-stroke-proven)" stroke-width="0.5" opacity="0.18"/>'
+    + '<circle cx="12" cy="12" r="8" fill="none" style="stroke:var(--node-stroke-proven)" stroke-width="0.4" opacity="0.14"/>'
+    + '<circle cx="12" cy="12" r="11" fill="none" style="stroke:var(--node-stroke-proven)" stroke-width="0.3" opacity="0.10"/>'
+    + '<circle cx="12" cy="12" r="1.2" style="fill:var(--node-stroke-proven)" opacity="0.22"/>'
     + '</pattern>'
     // units: ruler tick marks (dimensional analysis)
     + '<pattern id="pp-units" patternUnits="userSpaceOnUse" width="14" height="10">'
-    + '<line x1="0" y1="10" x2="0" y2="4" stroke="#1D9E75" stroke-width="0.8" opacity="0.22"/>'
-    + '<line x1="7" y1="10" x2="7" y2="6" stroke="#1D9E75" stroke-width="0.5" opacity="0.15"/>'
-    + '<line x1="3.5" y1="10" x2="3.5" y2="8" stroke="#1D9E75" stroke-width="0.3" opacity="0.10"/>'
-    + '<line x1="10.5" y1="10" x2="10.5" y2="8" stroke="#1D9E75" stroke-width="0.3" opacity="0.10"/>'
+    + '<line x1="0" y1="10" x2="0" y2="4" style="stroke:var(--node-stroke-proven)" stroke-width="0.8" opacity="0.22"/>'
+    + '<line x1="7" y1="10" x2="7" y2="6" style="stroke:var(--node-stroke-proven)" stroke-width="0.5" opacity="0.15"/>'
+    + '<line x1="3.5" y1="10" x2="3.5" y2="8" style="stroke:var(--node-stroke-proven)" stroke-width="0.3" opacity="0.10"/>'
+    + '<line x1="10.5" y1="10" x2="10.5" y2="8" style="stroke:var(--node-stroke-proven)" stroke-width="0.3" opacity="0.10"/>'
     + '</pattern>'
     // bloch_theory: crystal lattice (periodic Bravais dots)
     + '<pattern id="pp-bloch_theory" patternUnits="userSpaceOnUse" width="14" height="14">'
-    + '<circle cx="0" cy="0" r="1.2" fill="#1D9E75" opacity="0.22"/>'
-    + '<circle cx="14" cy="0" r="1.2" fill="#1D9E75" opacity="0.22"/>'
-    + '<circle cx="0" cy="14" r="1.2" fill="#1D9E75" opacity="0.22"/>'
-    + '<circle cx="14" cy="14" r="1.2" fill="#1D9E75" opacity="0.22"/>'
-    + '<circle cx="7" cy="7" r="1.2" fill="#1D9E75" opacity="0.22"/>'
-    + '<line x1="0" y1="0" x2="7" y2="7" stroke="#1D9E75" stroke-width="0.3" opacity="0.12"/>'
-    + '<line x1="14" y1="0" x2="7" y2="7" stroke="#1D9E75" stroke-width="0.3" opacity="0.12"/>'
-    + '<line x1="0" y1="14" x2="7" y2="7" stroke="#1D9E75" stroke-width="0.3" opacity="0.12"/>'
-    + '<line x1="14" y1="14" x2="7" y2="7" stroke="#1D9E75" stroke-width="0.3" opacity="0.12"/>'
+    + '<circle cx="0" cy="0" r="1.2" style="fill:var(--node-stroke-proven)" opacity="0.22"/>'
+    + '<circle cx="14" cy="0" r="1.2" style="fill:var(--node-stroke-proven)" opacity="0.22"/>'
+    + '<circle cx="0" cy="14" r="1.2" style="fill:var(--node-stroke-proven)" opacity="0.22"/>'
+    + '<circle cx="14" cy="14" r="1.2" style="fill:var(--node-stroke-proven)" opacity="0.22"/>'
+    + '<circle cx="7" cy="7" r="1.2" style="fill:var(--node-stroke-proven)" opacity="0.22"/>'
+    + '<line x1="0" y1="0" x2="7" y2="7" style="stroke:var(--node-stroke-proven)" stroke-width="0.3" opacity="0.12"/>'
+    + '<line x1="14" y1="0" x2="7" y2="7" style="stroke:var(--node-stroke-proven)" stroke-width="0.3" opacity="0.12"/>'
+    + '<line x1="0" y1="14" x2="7" y2="7" style="stroke:var(--node-stroke-proven)" stroke-width="0.3" opacity="0.12"/>'
+    + '<line x1="14" y1="14" x2="7" y2="7" style="stroke:var(--node-stroke-proven)" stroke-width="0.3" opacity="0.12"/>'
     + '</pattern>'
     // Fallback for any future proven node
     + '<pattern id="pp-proven" patternUnits="userSpaceOnUse" width="28" height="14">'
-    + '<path d="M0 7 Q7 0 14 7 Q21 14 28 7" fill="none" stroke="#1D9E75" stroke-width="0.9" opacity="0.22"/>'
-    + '<path d="M0 11 Q7 4 14 11 Q21 18 28 11" fill="none" stroke="#1D9E75" stroke-width="0.5" opacity="0.14"/>'
+    + '<path d="M0 7 Q7 0 14 7 Q21 14 28 7" fill="none" style="stroke:var(--node-stroke-proven)" stroke-width="0.9" opacity="0.22"/>'
+    + '<path d="M0 11 Q7 4 14 11 Q21 18 28 11" fill="none" style="stroke:var(--node-stroke-proven)" stroke-width="0.5" opacity="0.14"/>'
     + '</pattern>'
     // Axiomatized fallback
     + '<pattern id="pp-axiom" patternUnits="userSpaceOnUse" width="12" height="12">'
-    + '<path d="M6 0 L12 6 L6 12 L0 6 Z" fill="none" stroke="#D4A017" stroke-width="0.5" opacity="0.18"/>'
+    + '<path d="M6 0 L12 6 L6 12 L0 6 Z" fill="none" style="stroke:var(--node-stroke-axiom)" stroke-width="0.5" opacity="0.18"/>'
     + '</pattern>'
     // Glow filter for proven nodes
     + '<filter id="proven-glow-filter" x="-40%" y="-40%" width="180%" height="180%">'
@@ -1574,7 +1574,7 @@ function renderGraph() {
       // Morse code 43: 4=····− 3=···−−  dot=8 dash=24 gap=8 char-gap=24
       svg += '<path d="'+d+'" fill="none" stroke="url(#rainbow-grad)" stroke-width="4" opacity="0.9"'
         + ' stroke-dasharray="8,8,8,8,8,8,8,8,24,24,8,8,8,8,8,8,24,8,24,24"'
-        + ' style="display:'+simVis+';animation:rainbow-flow 2.5s linear infinite"'
+        + ' style="display:'+simVis+';animation:rainbow-flow 3s ease-in-out infinite"'
         + dataAttr+'/>';
 
 
@@ -1628,7 +1628,7 @@ function renderGraph() {
 
   NODES.forEach(function(n) {
     var px = gx(n), py = gy(n);
-    var sc = STATUS_COLORS[n.status] || "#555";
+    var sc = STATUS_COLORS[n.status] || "var(--text-muted)";
     var isSelected = selectedNode && selectedNode.id === n.id;
     var isConnected = selectedNode && EDGES.some(function(e) {
       return (e.from === selectedNode.id && e.to === n.id) || (e.to === selectedNode.id && e.from === n.id);
@@ -1673,14 +1673,14 @@ function renderGraph() {
         + ' fill="none" stroke="url(#rainbow-grad)" stroke-width="3"'
         + ' stroke-dasharray="30 30"'
         + ' class="dp-rainbow-border"'
-        + ' style="display:'+(dpSelected ? 'inline' : 'none')+';animation:rainbow-flow 1.5s linear infinite"/>';
+        + ' style="display:'+(dpSelected ? 'inline' : 'none')+';animation:rainbow-flow 3s ease-in-out infinite"/>';
     }
 
     // Status indicator: diamond for audit, spinner for active, glyph for normal
     var dotCx = px-nodeW/2+10, dotCy = py-6;
     if (isActive && !isAudit) {
       svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="12" class="node-spinner"'
-        + ' style="animation:node-spin-color 0.84s steps(1) infinite"'
+        + ' style="animation:node-spin-color 4s ease-in-out infinite"'
         + '>\u2733</text>';
     } else if (isAudit) {
       svg += '<polygon points="'+dotCx+','+(dotCy-4)+' '+(dotCx+4)+','+dotCy+' '+dotCx+','+(dotCy+4)+' '+(dotCx-4)+','+dotCy+'" style="fill:'+sc+'"/>';
@@ -1697,7 +1697,7 @@ function renderGraph() {
     var isProven = isProvenNode;
     var isAxiomatized = isAxiomNode;
     var bottomRight = isAudit ? (n.status === 'done' ? '\u2713 audit' : 'gap') : isPlanned ? 'planned' : isProven ? 'proven' : isAxiomatized ? 'axiomatized' : n.sorry+' sorry';
-    var bottomColor = isAudit ? '#92400E' : isPlanned ? 'var(--text3)' : isProven ? (isCriticalNode ? 'var(--edge-critical)' : 'var(--status-done)') : isAxiomatized ? 'var(--node-stroke-axiom)' : 'var(--text4)';
+    var bottomColor = isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text3)' : isProven ? (isCriticalNode ? 'var(--edge-critical)' : 'var(--status-done)') : isAxiomatized ? 'var(--node-stroke-axiom)' : 'var(--text4)';
     // Physics pattern background for proven/axiomatized nodes
     if (isProvenNode) {
       // Use node-specific pattern if defined, otherwise generate one on the fly
@@ -1719,7 +1719,7 @@ function renderGraph() {
         patId = dynId;
       }
       var patRef = 'url(#' + patId + ')';
-      var provenGlowColor = isCriticalNode ? 'var(--edge-critical)' : '#22FFAA';
+      var provenGlowColor = isCriticalNode ? 'var(--edge-critical)' : 'var(--success-text)';
       svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5" fill="'+patRef+'"/>';
       // Steady glow border — 80% default, 100% when selected; blue for critical path nodes
       svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5"'
@@ -1735,12 +1735,12 @@ function renderGraph() {
       + ' font-family="\\'JetBrains Mono\\', monospace">'+bottomRight+'</text>';
 
     var diffLabel = {millennium:"\\u2605\\u2605\\u2605\\u2605\\u2605", "very-hard":"\\u2605\\u2605\\u2605\\u2605", hard:"\\u2605\\u2605\\u2605", medium:"\\u2605\\u2605", easy:"\\u2605"};
-    svg += '<text x="'+(px-nodeW/2+10)+'" y="'+(py+15)+'" font-size="6.5" style="fill:'+(isAudit ? '#92400E' : 'var(--text4)')+'"'
+    svg += '<text x="'+(px-nodeW/2+10)+'" y="'+(py+15)+'" font-size="6.5" style="fill:'+(isAudit ? 'var(--node-stroke-audit)' : 'var(--text4)')+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace">'+(diffLabel[n.difficulty] || "\\u2605")+'</text>';
 
     // Audit severity indicator dot (top-right corner)
     if (typeof n.integrity === 'number' && n.integrity < 91 && n.auditFindings > 0) {
-      var sevDotColor = n.integrity < 26 ? 'var(--red)' : n.integrity < 51 ? 'var(--warning-text)' : n.integrity < 76 ? '#eab308' : 'var(--cyan)';
+      var sevDotColor = n.integrity < 26 ? 'var(--red)' : n.integrity < 51 ? 'var(--warning-text)' : n.integrity < 76 ? 'var(--amber)' : 'var(--cyan)';
       var sevDotR = n.integrity < 26 ? 3.5 : n.integrity < 51 ? 3 : n.integrity < 76 ? 2.5 : 2;
       svg += '<circle cx="'+(px+nodeW/2-4)+'" cy="'+(py-nodeH/2+4)+'" r="'+sevDotR+'" style="fill:'+sevDotColor+'"/>';
       // Severity-based additional stroke for low integrity nodes
@@ -1855,7 +1855,7 @@ function renderDetail() {
     return;
   }
   var n = selectedNode;
-  var sc = STATUS_COLORS[n.status] || "#555";
+  var sc = STATUS_COLORS[n.status] || "var(--text-muted)";
   var blockedByNodes = NODES.filter(function(x){return (n.blockedBy||[]).indexOf(x.id) >= 0;});
   var blocksNodes = NODES.filter(function(x){return (n.blocks||[]).indexOf(x.id) >= 0;});
   var nref = n;  // metadata now on node itself (from @dashboard blocks)
@@ -1890,9 +1890,9 @@ function renderDetail() {
 
   // Integrity gauge (from audit data)
   if (typeof n.integrity === 'number') {
-    var intColor = n.integrity < 26 ? 'var(--red)' : n.integrity < 51 ? 'var(--warning-text)' : n.integrity < 76 ? '#eab308' : n.integrity < 91 ? 'var(--diff-easy)' : '#4ade80';
+    var intColor = n.integrity < 26 ? 'var(--red)' : n.integrity < 51 ? 'var(--warning-text)' : n.integrity < 76 ? 'var(--amber)' : n.integrity < 91 ? 'var(--diff-easy)' : 'var(--success-text)';
     var intLabel = n.integrity < 26 ? 'CRITICAL' : n.integrity < 51 ? 'LOW' : n.integrity < 76 ? 'FAIR' : n.integrity < 91 ? 'GOOD' : 'SOUND';
-    var intBg = n.integrity < 26 ? 'color-mix(in srgb, var(--red) 13%, transparent)' : n.integrity < 51 ? 'color-mix(in srgb, var(--warning-text) 13%, transparent)' : n.integrity < 76 ? '#eab30822' : n.integrity < 91 ? 'color-mix(in srgb, var(--diff-easy) 13%, transparent)' : '#4ade8022';
+    var intBg = n.integrity < 26 ? 'color-mix(in srgb, var(--red) 13%, transparent)' : n.integrity < 51 ? 'color-mix(in srgb, var(--warning-text) 13%, transparent)' : n.integrity < 76 ? 'color-mix(in srgb, var(--amber) 13%, transparent)' : n.integrity < 91 ? 'color-mix(in srgb, var(--diff-easy) 13%, transparent)' : 'color-mix(in srgb, var(--success-text) 13%, transparent)';
     html += '<div style="margin:6px 0;padding:6px 8px;background:var(--bg1);border-radius:4px;border:1px solid var(--border)">';
     html += '<div style="display:flex;align-items:center;gap:6px;font-size:10px">';
     html += '<span class="k" style="flex-shrink:0">Integrity:</span>';
@@ -1928,7 +1928,7 @@ function renderDetail() {
 
   // Why <difficulty>
   if (nref && nref.diffRationale) {
-    var diffColors = { millennium:"var(--pink)", "very-hard":"var(--red)", hard:"var(--amber)", medium:"#5b9bd5", easy:"var(--green)" };
+    var diffColors = { millennium:"var(--pink)", "very-hard":"var(--red)", hard:"var(--amber)", medium:"var(--badge-paper-text)", easy:"var(--green)" };
     var dc = diffColors[n.difficulty] || "var(--text4)";
     html += '<div class="detail-section">';
     html += '<div class="detail-section-title" style="color:'+dc+'">Why '+esc(n.difficulty)+'</div>';
@@ -1992,7 +1992,7 @@ function renderDetail() {
       html += '</div>';
 
       fileSorrys.forEach(function(s) {
-        var sSc = STATUS_COLORS[s.status] || '#555';
+        var sSc = STATUS_COLORS[s.status] || 'var(--text-muted)';
         var count = s.sorry_count || 1;
         var kindColor = s.kind === 'theorem' ? 'var(--edge-critical)' : (s.kind === 'def' ? 'var(--phase-5)' : 'var(--text2)');
         var kindLabel = s.kind === 'theorem' ? 'thm' : (s.kind === 'def' ? 'def' : (s.kind || '?'));
@@ -2048,8 +2048,8 @@ function renderDetail() {
       html += '<div class="detail-section">';
       html += '<div class="detail-section-title" style="color:var(--red)">Audit Findings (' + auditFindings.length + ')</div>';
       auditFindings.forEach(function(f) {
-        var sevColors = {CRITICAL:'#ef4444',HIGH:'#f59e0b',MEDIUM:'#eab308',WEAK:'#06b6d4',LOW:'#6b7280'};
-        var sevBg = {CRITICAL:'#fef2f2',HIGH:'#fffbeb',MEDIUM:'#fefce8',WEAK:'#ecfeff',LOW:'#f9fafb'};
+        var sevColors = {CRITICAL:'var(--ev-axiom-alarm)',HIGH:'var(--warning-text)',MEDIUM:'var(--amber)',WEAK:'var(--cyan)',LOW:'var(--text2)'};
+        var sevBg = {CRITICAL:'var(--bg)',HIGH:'var(--bg)',MEDIUM:'var(--bg)',WEAK:'var(--bg)',LOW:'var(--bg)'};
         var sc2 = sevColors[f.severity] || 'var(--text2)';
         var bg2 = sevBg[f.severity] || 'var(--bg1)';
         html += '<div style="margin-bottom:6px;padding:5px 8px;background:var(--bg);border-radius:4px;border-left:3px solid '+sc2+'">';
@@ -2464,9 +2464,9 @@ var TYPE_COLORS = {
   proved:'var(--green)', error:'var(--red)', insight:'var(--purple)',
   milestone:'var(--coral)', strategy:'var(--pink)', attempt:'var(--blue)',
   stuck:'var(--amber)', hypothesis:'var(--warning-text)', context:'var(--cyan)',
-  pivot:'#E86710', discovery:'#0EA5E9', translation:'#8B5CF6', counterexample:'#DC2626',
-  dependency:'#94A3B8', difficulty_revision:'#F59E0B', axiom_alarm:'#EF4444', pattern:'#14B8A6',
-  reasoning:'#0EA5E9'
+  pivot:'var(--ev-pivot)', discovery:'var(--ev-discovery)', translation:'var(--ev-translation)', counterexample:'var(--ev-counterexample)',
+  dependency:'var(--ev-dependency)', difficulty_revision:'var(--warning-text)', axiom_alarm:'var(--ev-axiom-alarm)', pattern:'var(--ev-pattern)',
+  reasoning:'var(--ev-discovery)'
 };
 
 function formatEventMessage(e) {
@@ -2678,19 +2678,19 @@ function renderSysmetricsWidget() {
   var cpuColor = latest.cpu_avg > 80 ? 'var(--red)' : latest.cpu_avg > 50 ? 'var(--amber)' : 'var(--green)';
   var memColor = latest.mem_pct > 85 ? 'var(--red)' : latest.mem_pct > 60 ? 'var(--amber)' : 'var(--green)';
 
-  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? '#E24B4A' : '#7ba2d8';
+  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? 'var(--red)' : 'var(--ant-cargo)';
   var leanCountSeries = samples.map(function(s) { return s.lean_count || 0; });
   var building = latest.lake_building;
   var leanActive = latest.lean_count > 0;
 
-  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? '#E24B4A' : '#7ba2d8';
+  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? 'var(--red)' : 'var(--ant-cargo)';
   var building = latest.lake_building;
   var leanActive = latest.lean_count > 0;
 
-  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? '#E24B4A' : '#7ba2d8';
+  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? 'var(--red)' : 'var(--ant-cargo)';
   var building = latest.lake_building;
   var leanActive = latest.lean_count > 0;
-  var leanColor = building ? '#1D9E75' : leanActive ? '#185FA5' : 'var(--text3)';
+  var leanColor = building ? 'var(--green)' : leanActive ? 'var(--blue)' : 'var(--text3)';
   var cores = (latest.cpu_per && latest.cpu_per.length) || 0;
 
   var html = '<div class="sysmetrics-widget' + staleClass + '">';
@@ -2817,27 +2817,27 @@ function renderLiveView() {
   // Ant swarm animation — SVG ant facing left (head=left, abdomen=right)
   var antSvg = '<svg class="ant-svg" viewBox="0 0 24 14" fill="none">'
     // head
-    + '<ellipse cx="4" cy="7" rx="3" ry="2.8" fill="#b0b0b0"/>'
+    + '<ellipse cx="4" cy="7" rx="3" ry="2.8" style="fill:var(--text-dim)"/>'
     // thorax
-    + '<ellipse cx="10.5" cy="7" rx="3.5" ry="3.2" fill="#999"/>'
+    + '<ellipse cx="10.5" cy="7" rx="3.5" ry="3.2" style="fill:var(--text4)"/>'
     // abdomen
-    + '<ellipse cx="18.5" cy="7" rx="4.5" ry="3.5" fill="#808080"/>'
+    + '<ellipse cx="18.5" cy="7" rx="4.5" ry="3.5" style="fill:var(--text2)"/>'
     // antennae
-    + '<path d="M2.5 5 Q0 1.5 -1 0.5" stroke="#b0b0b0" stroke-width="0.8" fill="none"/>'
-    + '<path d="M2.5 5.5 Q1.5 2.5 0.5 2" stroke="#b0b0b0" stroke-width="0.8" fill="none"/>'
+    + '<path d="M2.5 5 Q0 1.5 -1 0.5" style="stroke:var(--text-dim)" stroke-width="0.8" fill="none"/>'
+    + '<path d="M2.5 5.5 Q1.5 2.5 0.5 2" style="stroke:var(--text-dim)" stroke-width="0.8" fill="none"/>'
     // eyes
-    + '<circle cx="2.8" cy="6" r="0.6" fill="#222"/>'
+    + '<circle cx="2.8" cy="6" r="0.6" style="fill:var(--border)"/>'
     // left legs (animated group)
     + '<g class="ant-legs-l">'
-    + '<line x1="8" y1="4" x2="5.5" y2="0.5" stroke="#999" stroke-width="0.9" stroke-linecap="round"/>'
-    + '<line x1="11" y1="4" x2="9" y2="0.5" stroke="#999" stroke-width="0.9" stroke-linecap="round"/>'
-    + '<line x1="14" y1="4.5" x2="12.5" y2="1" stroke="#999" stroke-width="0.9" stroke-linecap="round"/>'
+    + '<line x1="8" y1="4" x2="5.5" y2="0.5" style="stroke:var(--text4)" stroke-width="0.9" stroke-linecap="round"/>'
+    + '<line x1="11" y1="4" x2="9" y2="0.5" style="stroke:var(--text4)" stroke-width="0.9" stroke-linecap="round"/>'
+    + '<line x1="14" y1="4.5" x2="12.5" y2="1" style="stroke:var(--text4)" stroke-width="0.9" stroke-linecap="round"/>'
     + '</g>'
     // right legs (animated group, opposite phase)
     + '<g class="ant-legs-r">'
-    + '<line x1="8" y1="10" x2="5.5" y2="13.5" stroke="#999" stroke-width="0.9" stroke-linecap="round"/>'
-    + '<line x1="11" y1="10" x2="9" y2="13.5" stroke="#999" stroke-width="0.9" stroke-linecap="round"/>'
-    + '<line x1="14" y1="9.5" x2="12.5" y2="13" stroke="#999" stroke-width="0.9" stroke-linecap="round"/>'
+    + '<line x1="8" y1="10" x2="5.5" y2="13.5" style="stroke:var(--text4)" stroke-width="0.9" stroke-linecap="round"/>'
+    + '<line x1="11" y1="10" x2="9" y2="13.5" style="stroke:var(--text4)" stroke-width="0.9" stroke-linecap="round"/>'
+    + '<line x1="14" y1="9.5" x2="12.5" y2="13" style="stroke:var(--text4)" stroke-width="0.9" stroke-linecap="round"/>'
     + '</g>'
     + '</svg>';
   html += '<div class="ant-trail">'
@@ -2882,7 +2882,7 @@ function renderLiveView() {
   var ctxStale = ctx && ctx.updated_at && (Date.now() - new Date(ctx.updated_at).getTime() > 300000);
   if (ctx && ctx.total && !ctxStale) {
     var ctxPct = ctx.pct || Math.round(ctx.used / ctx.total * 100);
-    var ctxColor = '#7ba2d8';
+    var ctxColor = 'var(--ant-cargo)';
     var ctxAge = gaugeAgeLabel(ctx.updated_at, 'context');
     ctxBar = '<div class="feed-header-sep">|</div>'
       + '<div class="feed-ctx-title" id="swarm-ctx-title">Colony context</div>'
@@ -3084,7 +3084,7 @@ var LEARN_DIAGRAMS = [
   {name:"proof-progress",title:"Proof Progress",desc:"Overall 58% progress, phase breakdown, timeline, and key milestones from 61 sessions.",tags:["meta"]}
 ];
 
-var LEARN_TAG_COLORS = {analysis:"#00d4ff",geometry:"#aa66ff",physics:"#ff6600",target:"#ffd700",meta:"#00ff88",computation:"#00ff88"};
+var LEARN_TAG_COLORS = {analysis:"var(--cyan)",geometry:"var(--purple)",physics:"var(--coral)",target:"var(--amber)",meta:"var(--green)",computation:"var(--green)"};
 
 function renderLearnView() {
   var content = document.getElementById('content');
@@ -3112,7 +3112,7 @@ function renderLearnView() {
 
   LEARN_DIAGRAMS.forEach(function(d) {
     var tags = d.tags.map(function(t) {
-      var c = LEARN_TAG_COLORS[t] || '#888';
+      var c = LEARN_TAG_COLORS[t] || 'var(--text2)';
       return '<span style="font-size:10px;padding:2px 8px;border-radius:10px;border:1px solid ' + c + '44;color:' + c + '">' + t + '</span>';
     }).join(' ');
 
@@ -3189,7 +3189,7 @@ function renderLearnView() {
       fs.scrollLeft = 0;
       document.body.style.overflow = 'hidden';
     });
-    card.addEventListener('mouseenter', function() { card.style.borderColor = 'var(--cyan)'; card.style.transform = 'translateY(-2px)'; card.style.boxShadow = '0 8px 30px #00d4ff11'; });
+    card.addEventListener('mouseenter', function() { card.style.borderColor = 'var(--cyan)'; card.style.transform = 'translateY(-2px)'; card.style.boxShadow = 'var(--modal-shadow)'; });
     card.addEventListener('mouseleave', function() { card.style.borderColor = 'var(--border)'; card.style.transform = ''; card.style.boxShadow = ''; });
   });
 
@@ -3235,12 +3235,12 @@ function loadDocuments() {
       return;
     }
     empty.style.display = 'none';
-    var AGENT_COLORS = {literature_search:'#00d4ff',citation_graph:'#aa66ff',context_analysis:'#ff6600',related_work:'#ffd700',open_problems:'#ff4466'};
+    var AGENT_COLORS = {literature_search:'var(--cyan)',citation_graph:'var(--purple)',context_analysis:'var(--coral)',related_work:'var(--amber)',open_problems:'var(--error-text)'};
     var cards = '';
     reports.forEach(function(r) {
       var date = (r.created || '').slice(0, 10);
       var agentTags = (r.agents_used || []).map(function(a) {
-        var c = AGENT_COLORS[a] || '#888';
+        var c = AGENT_COLORS[a] || 'var(--text2)';
         var label = a.replace(/_/g, ' ');
         return '<span style="font-size:9px;padding:2px 6px;border-radius:8px;border:1px solid ' + c + '44;color:' + c + '">' + label + '</span>';
       }).join(' ');
@@ -3264,7 +3264,7 @@ function loadDocuments() {
         var id = card.getAttribute('data-report-id');
         if (id) openReport(id);
       });
-      card.addEventListener('mouseenter', function() { card.style.borderColor = 'var(--cyan)'; card.style.transform = 'translateY(-2px)'; card.style.boxShadow = '0 8px 30px #00d4ff11'; });
+      card.addEventListener('mouseenter', function() { card.style.borderColor = 'var(--cyan)'; card.style.transform = 'translateY(-2px)'; card.style.boxShadow = 'var(--modal-shadow)'; });
       card.addEventListener('mouseleave', function() { card.style.borderColor = 'var(--border)'; card.style.transform = ''; card.style.boxShadow = ''; });
     });
   }).catch(function(err) {
@@ -3671,13 +3671,20 @@ function drawAnalyticsChart(series) {
   var pad = { top: 18, bottom: 22, left: 6, right: 6 };
   var cw = w - pad.left - pad.right;
   var ch = h - pad.top - pad.bottom;
+  // Resolve CSS custom properties for canvas (canvas doesn't support var())
+  var cs = getComputedStyle(document.documentElement);
+  var gridColor = cs.getPropertyValue('--border').trim() || '#222';
+  var labelColor = cs.getPropertyValue('--text-muted').trim() || '#555';
+  var lineColor = cs.getPropertyValue('--ant-cargo').trim() || '#7ba2d8';
+  var visitColor = cs.getPropertyValue('--success-text').trim() || '#22DD77';
+  var legendText = cs.getPropertyValue('--text2').trim() || '#888';
   // Grid lines
-  ctx.strokeStyle = '#222';
+  ctx.strokeStyle = gridColor;
   ctx.lineWidth = 0.5;
   for (var g = 0; g <= 3; g++) {
     var gy = pad.top + ch - (g / 3) * ch;
     ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(w - pad.right, gy); ctx.stroke();
-    ctx.fillStyle = '#555';
+    ctx.fillStyle = labelColor;
     ctx.font = '8px monospace';
     ctx.textAlign = 'right';
     ctx.fillText(Math.round(maxVal * g / 3), pad.left + 22, gy - 2);
@@ -3695,23 +3702,23 @@ function drawAnalyticsChart(series) {
   // Line for views
   ctx.beginPath();
   vals.forEach(function(v, i) { i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)); });
-  ctx.strokeStyle = '#7ba2d8';
+  ctx.strokeStyle = lineColor;
   ctx.lineWidth = 1.5;
   ctx.stroke();
   // Line for visits
   ctx.beginPath();
   visits.forEach(function(v, i) { i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)); });
-  ctx.strokeStyle = '#22DD77';
+  ctx.strokeStyle = visitColor;
   ctx.lineWidth = 1;
   ctx.setLineDash([3, 3]);
   ctx.stroke();
   ctx.setLineDash([]);
   // Dots
   vals.forEach(function(v, i) {
-    ctx.beginPath(); ctx.arc(xOf(i), yOf(v), 2, 0, Math.PI * 2); ctx.fillStyle = '#7ba2d8'; ctx.fill();
+    ctx.beginPath(); ctx.arc(xOf(i), yOf(v), 2, 0, Math.PI * 2); ctx.fillStyle = lineColor; ctx.fill();
   });
   // Date labels
-  ctx.fillStyle = '#555';
+  ctx.fillStyle = labelColor;
   ctx.font = '8px monospace';
   ctx.textAlign = 'center';
   var step = Math.max(1, Math.floor(series.length / 6));
@@ -3722,17 +3729,17 @@ function drawAnalyticsChart(series) {
     ctx.fillText(short, xOf(i), h - 4);
   });
   // Legend
-  ctx.fillStyle = '#7ba2d8';
+  ctx.fillStyle = lineColor;
   ctx.fillRect(w - 120, 4, 10, 2);
-  ctx.fillStyle = '#888';
+  ctx.fillStyle = legendText;
   ctx.font = '8px monospace';
   ctx.textAlign = 'left';
   ctx.fillText('views', w - 106, 8);
-  ctx.fillStyle = '#22DD77';
+  ctx.fillStyle = visitColor;
   ctx.setLineDash([2, 2]);
-  ctx.beginPath(); ctx.moveTo(w - 60, 5); ctx.lineTo(w - 50, 5); ctx.strokeStyle = '#22DD77'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(w - 60, 5); ctx.lineTo(w - 50, 5); ctx.strokeStyle = visitColor; ctx.lineWidth = 1; ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = '#888';
+  ctx.fillStyle = legendText;
   ctx.fillText('visits', w - 46, 8);
 }
 
