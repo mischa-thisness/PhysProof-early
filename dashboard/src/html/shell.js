@@ -15,13 +15,22 @@ const HTML_HEAD = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+  var t=localStorage.getItem('theme');
+  if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
+})();
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 88'><path d='M 20 18 V 60 A 30 30 0 0 0 80 60 V 22' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><line x1='20' y1='40' x2='40' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><line x1='60' y1='40' x2='80' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><circle cx='20' cy='11' r='9' fill='white'/><circle cx='80' cy='11' r='9' fill='none' stroke='white' stroke-width='4'/></svg>">
 <title>PhysProof — Dependency Graph</title>
 <link rel="alternate" type="application/rss+xml" title="PhysProof Session Journal" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap"
+  media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
 `;
 
@@ -193,6 +202,52 @@ const HTML_BODY = `
 </div>
 
 <script>
+// ============================================================
+// Theme toggle: 3-state cycle (dark -> light -> auto)
+// ============================================================
+
+function cycleTheme() {
+  var html = document.documentElement;
+  var current = html.getAttribute('data-theme');
+  if (current === 'dark') {
+    html.setAttribute('data-theme', 'light');
+    localStorage.setItem('theme', 'light');
+  } else if (current === 'light') {
+    html.removeAttribute('data-theme');
+    localStorage.removeItem('theme');
+  } else {
+    html.setAttribute('data-theme', 'dark');
+    localStorage.setItem('theme', 'dark');
+  }
+  applyThemeTransition();
+  updateToggleIcon();
+}
+
+function updateToggleIcon() {
+  var btn = document.querySelector('.theme-toggle');
+  if (!btn) return;
+  var current = document.documentElement.getAttribute('data-theme');
+  var icon = btn.querySelector('.theme-icon');
+  if (current === 'dark') {
+    icon.textContent = '\u263D'; // crescent moon
+    btn.title = 'Switch to light';
+  } else if (current === 'light') {
+    icon.textContent = '\u2600'; // sun
+    btn.title = 'Switch to auto';
+  } else {
+    icon.textContent = '\u25D0'; // circle half
+    btn.title = 'Switch to dark';
+  }
+}
+
+function applyThemeTransition() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('theme-transitioning');
+  setTimeout(function() {
+    document.documentElement.classList.remove('theme-transitioning');
+  }, 300);
+}
+
 // ============================================================
 // Shared constants and helpers
 // ============================================================
@@ -1484,7 +1539,7 @@ function renderGraph() {
     var statsText = compact ? ps.done+'/'+ps.total : ps.done+'/'+ps.total+' \u00b7 '+pct+'%';
     var statsColor = b.p === 6 ? 'var(--text3)' : phC;
     phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="'+statsFontSize+'" style="fill:'+statsColor+';opacity:0.9"'
-      + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="500">'
+      + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="400">'
       + statsText+'</text>';
   });
 
@@ -2623,16 +2678,16 @@ function renderSysmetricsWidget() {
   var cpuColor = latest.cpu_avg > 80 ? 'var(--red)' : latest.cpu_avg > 50 ? 'var(--amber)' : 'var(--green)';
   var memColor = latest.mem_pct > 85 ? 'var(--red)' : latest.mem_pct > 60 ? 'var(--amber)' : 'var(--green)';
 
-  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? '#E24B4A' : '#534AB7';
+  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? '#E24B4A' : '#7ba2d8';
   var leanCountSeries = samples.map(function(s) { return s.lean_count || 0; });
   var building = latest.lake_building;
   var leanActive = latest.lean_count > 0;
 
-  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? '#E24B4A' : '#534AB7';
+  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? '#E24B4A' : '#7ba2d8';
   var building = latest.lake_building;
   var leanActive = latest.lean_count > 0;
 
-  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? '#E24B4A' : '#534AB7';
+  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? '#E24B4A' : '#7ba2d8';
   var building = latest.lake_building;
   var leanActive = latest.lean_count > 0;
   var leanColor = building ? '#1D9E75' : leanActive ? '#185FA5' : 'var(--text3)';
@@ -2827,7 +2882,7 @@ function renderLiveView() {
   var ctxStale = ctx && ctx.updated_at && (Date.now() - new Date(ctx.updated_at).getTime() > 300000);
   if (ctx && ctx.total && !ctxStale) {
     var ctxPct = ctx.pct || Math.round(ctx.used / ctx.total * 100);
-    var ctxColor = '#3B82F6';
+    var ctxColor = '#7ba2d8';
     var ctxAge = gaugeAgeLabel(ctx.updated_at, 'context');
     ctxBar = '<div class="feed-header-sep">|</div>'
       + '<div class="feed-ctx-title" id="swarm-ctx-title">Colony context</div>'
@@ -2846,9 +2901,35 @@ function renderLiveView() {
       + '</div>'
       + '<div class="feed-header-sep">|</div>';
   }
+  // Agent count from sysmetrics (live process detection)
+  var sysAgents = (function() {
+    var s = appData && appData.sysmetrics;
+    if (!s || !s.length) return 0;
+    var lat = s[s.length - 1];
+    var age = lat.received_at ? Date.now() - new Date(lat.received_at).getTime() : 999999;
+    if (age > 300000) return 0; // stale
+    return lat.claude_agents || 0;
+  })();
+
+  var agentWidget = '';
+  if (sysAgents > 0) {
+    var dots = '';
+    for (var ai = 0; ai < sysAgents; ai++) {
+      dots += '<span class="agent-dot agent-running" title="agent ' + (ai + 1) + '">\uD83D\uDC1C</span>';
+    }
+    agentWidget = '<div class="feed-header-sep">|</div>'
+      + '<div class="agent-status">'
+      + '<div class="agent-dots">' + dots + '</div>'
+      + '<div class="agent-label">'
+      + '<span style="color:var(--blue)">' + sysAgents + ' agent' + (sysAgents > 1 ? 's' : '') + '</span>'
+      + '</div>'
+      + '</div>';
+  }
+
   html += '<div class="feed">'
     + '<div class="feed-header">'
     + '<div class="feed-title">Live proof activity</div>'
+    + agentWidget
     + ctxBar
     + '<div style="font-size:9px;color:var(--text3);white-space:nowrap">' + evts.length + ' events</div>'
     + '</div>'
@@ -3016,7 +3097,7 @@ function renderLearnView() {
   var html = '<div style="max-width:100%;padding:24px 30px 0;' + ff + '">'
     + '<div style="display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:16px">'
     + '<button id="learn-tab-diagrams" class="learn-tab" style="padding:10px 24px;font-size:14px;font-weight:600;color:var(--cyan);background:none;border:none;border-bottom:2px solid var(--cyan);cursor:pointer;' + ff + '">Diagrams</button>'
-    + '<button id="learn-tab-documents" class="learn-tab" style="padding:10px 24px;font-size:14px;font-weight:500;color:var(--text2);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;' + ff + '">Documents</button>'
+    + '<button id="learn-tab-documents" class="learn-tab" style="padding:10px 24px;font-size:14px;font-weight:400;color:var(--text2);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;' + ff + '">Documents</button>'
     + '</div></div>';
 
   // Diagrams section
@@ -3420,6 +3501,7 @@ async function fetchData(retries) {
     renderHeader();
     renderStats();
     renderCurrentView();
+    if (isFirstLoad) updateToggleIcon();
     // Restore open journal entries
     Object.keys(openEntries).forEach(function(id) {
       var el = document.getElementById(id);
@@ -3608,12 +3690,12 @@ function drawAnalyticsChart(series) {
   vals.forEach(function(v, i) { ctx.lineTo(xOf(i), yOf(v)); });
   ctx.lineTo(xOf(vals.length - 1), yOf(0));
   ctx.closePath();
-  ctx.fillStyle = 'rgba(69,136,232,0.12)';
+  ctx.fillStyle = 'rgba(123,162,216,0.12)';
   ctx.fill();
   // Line for views
   ctx.beginPath();
   vals.forEach(function(v, i) { i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)); });
-  ctx.strokeStyle = '#4588e8';
+  ctx.strokeStyle = '#7ba2d8';
   ctx.lineWidth = 1.5;
   ctx.stroke();
   // Line for visits
@@ -3626,7 +3708,7 @@ function drawAnalyticsChart(series) {
   ctx.setLineDash([]);
   // Dots
   vals.forEach(function(v, i) {
-    ctx.beginPath(); ctx.arc(xOf(i), yOf(v), 2, 0, Math.PI * 2); ctx.fillStyle = '#4588e8'; ctx.fill();
+    ctx.beginPath(); ctx.arc(xOf(i), yOf(v), 2, 0, Math.PI * 2); ctx.fillStyle = '#7ba2d8'; ctx.fill();
   });
   // Date labels
   ctx.fillStyle = '#555';
@@ -3640,7 +3722,7 @@ function drawAnalyticsChart(series) {
     ctx.fillText(short, xOf(i), h - 4);
   });
   // Legend
-  ctx.fillStyle = '#4588e8';
+  ctx.fillStyle = '#7ba2d8';
   ctx.fillRect(w - 120, 4, 10, 2);
   ctx.fillStyle = '#888';
   ctx.font = '8px monospace';
@@ -3778,9 +3860,9 @@ window.addEventListener('resize', function() {
       externalContainerSelector: "#hypothesis-container",
       branding: {
         appBackgroundColor: "white",
-        ctaBackgroundColor: "#4588e8",
+        ctaBackgroundColor: "#7ba2d8",
         ctaTextColor: "#ffffff",
-        accentColor: "#4588e8",
+        accentColor: "#7ba2d8",
         selectionFontFamily: "'JetBrains Mono', 'SF Mono', 'Fira Code', monospace",
         annotationFontFamily: "'JetBrains Mono', 'SF Mono', 'Fira Code', monospace"
       }
@@ -3789,6 +3871,10 @@ window.addEventListener('resize', function() {
 </script>
 <script src="https://hypothes.is/embed.js" async></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1bdcf9e4c8474019a89b508e0f635c6d", "spa": true}'></script>
+
+<button class="theme-toggle" onclick="cycleTheme()" title="Switch to dark" aria-label="Toggle color theme">
+  <span class="theme-icon">&#9680;</span>
+</button>
 
 </body>
 </html>
