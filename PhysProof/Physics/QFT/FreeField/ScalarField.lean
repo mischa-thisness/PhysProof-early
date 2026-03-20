@@ -626,5 +626,6 @@ assert_no_sorry massShellEmbed_norm_ge
 assert_no_sorry massShellEmbed_polynomialBound
 assert_no_sorry onShellEnergy_hasTemperateGrowth
 assert_no_sorry massShellEmbed_hasTemperateGrowth
+assert_no_sorry massShellRestrictionFn_memLp
 end PhysProof
 -- ============================================================

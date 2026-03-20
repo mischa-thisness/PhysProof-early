@@ -1351,5 +1351,12 @@ assert_no_sorry StronglyContUnitaryGroup.generator
 -- assert_no_sorry spectralUnitaryGroup_inner_continuous  -- transitive sorry
 -- assert_no_sorry stones_theorem_forward  -- still has sorry (spectral integration)
 -- assert_no_sorry stones_theorem_forward  -- transitive sorry
+assert_no_sorry spectralUnitaryGroup_inner_continuous
+assert_no_sorry spectralUnitaryGroup_map_add
+assert_no_sorry spectralUnitaryGroup_map_zero
+assert_no_sorry spectralUnitaryGroup_strong_continuity
+assert_no_sorry spectralUnitaryOp_inner_preserving
+assert_no_sorry spectralUnitaryOp_surjective
+assert_no_sorry stones_theorem_forward
 end PhysProof
 -- ============================================================

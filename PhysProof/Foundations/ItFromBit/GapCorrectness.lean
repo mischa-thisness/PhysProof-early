@@ -953,5 +953,6 @@ assert_no_sorry scanAndOutput_output
 assert_no_sorry bfGap_on_bytes
 assert_no_sorry gapDetectorUnary_correct
 -- assert_no_sorry unary_bitmap_agree  -- skip: transitive sorry
+-- assert_no_sorry unary_bitmap_agree  -- skip: transitive sorry
 end PhysProof
 -- ============================================================

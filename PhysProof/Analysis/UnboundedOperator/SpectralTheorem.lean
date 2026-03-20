@@ -262,5 +262,6 @@ end PhysProof
 namespace PhysProof
 -- assert_no_sorry functionalCalculus_polynomial  -- still has sorry (transitive)
 -- assert_no_sorry functionalCalculus_polynomial  -- transitive sorry
+-- assert_no_sorry functionalCalculus_polynomial  -- skip: transitive sorry
 end PhysProof
 -- ============================================================

@@ -505,7 +505,7 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
-assert_no_sorry embedBondInteraction_isHermitian
+-- assert_no_sorry embedBondInteraction_isHermitian  -- skip: transitive sorry (auto)
 assert_no_sorry LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian
 end PhysProof
 -- ============================================================

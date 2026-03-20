@@ -669,5 +669,7 @@ assert_no_sorry parallelTransport_same_fiber
 assert_no_sorry holonomy
 assert_no_sorry holonomy_spec
 -- parallelTransport_const_loop and holonomyGroup_one_mem depend on sorry'd horizontalLift_unique
+assert_no_sorry holonomyGroup_one_mem
+assert_no_sorry parallelTransport_const_loop
 end PhysProof
 -- ============================================================

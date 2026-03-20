@@ -2006,5 +2006,9 @@ namespace PhysProof
 -- integralDomain transitively depends on sorry'd integralLinearMap
 -- pvmIntegralOp depends on sorry'd cauchySeq_stepApprox (step function convergence)
 -- pvmIntegralOp transitively depends on sorry'd cauchySeq_stepApprox
+assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox
+assert_no_sorry ProjectionValuedMeasure.integralBounded_adjoint
+assert_no_sorry ProjectionValuedMeasure.integralBounded_comp
+assert_no_sorry ProjectionValuedMeasure.integralBounded_one
 end PhysProof
 -- ============================================================

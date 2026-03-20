@@ -2895,5 +2895,10 @@ assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_orthogonal
 -- assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective  -- still has sorry (transitive)
 -- assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3  -- transitive sorry
 -- assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective  -- transitive sorry
+-- assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3  -- skip: transitive sorry
+-- assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective  -- skip: transitive sorry
+assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_det
+assert_no_sorry SpecialOrthogonalGroup.ker_subset_pair
+assert_no_sorry SpecialOrthogonalGroup.surj_of_trace_pos
 end PhysProof
 -- ============================================================
