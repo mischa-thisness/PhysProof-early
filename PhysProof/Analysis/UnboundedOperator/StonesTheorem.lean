@@ -100,6 +100,14 @@ structure UnitaryOp (H : Type*) [NormedAddCommGroup H]
   /-- U is surjective -/
   surjective : Function.Surjective toClm
 
+/-- Two unitary operators with equal CLM components are equal.
+
+Since `inner_preserving` and `surjective` are `Prop`-valued fields, they are
+equal by proof irrelevance once the data field `toClm` matches. -/
+@[ext]
+theorem UnitaryOp.ext' {U V : UnitaryOp H} (h : U.toClm = V.toClm) : U = V := by
+  cases U; cases V; simp at h; subst h; rfl
+
 namespace UnitaryOp
 
 /-- The identity is unitary. -/
@@ -616,6 +624,108 @@ theorem expFun_zero : expFun (0 : ℝ) = fun _ => 1 := by
   ext u
   simp only [expFun, Complex.ofReal_zero, mul_zero, zero_mul, Complex.exp_zero]
 
+/-- The conjugate of e^{iλt} is e^{-iλt}: conj(expFun t) = expFun (-t). -/
+theorem expFun_conj (t : ℝ) : starRingEnd ℂ ∘ expFun t = expFun (-t) := by
+  funext u
+  change (starRingEnd ℂ) (Complex.exp (Complex.I * (↑t : ℂ) * (↑u : ℂ))) =
+    Complex.exp (Complex.I * (↑(-t) : ℂ) * (↑u : ℂ))
+  rw [← Complex.exp_conj]
+  congr 1
+  simp only [map_mul, Complex.conj_I, Complex.conj_ofReal, Complex.ofReal_neg]
+  ring
+
+/-- The product of conjugate: conj(e^{iλt}) · e^{iλt} = 1. -/
+theorem expFun_conj_mul (t : ℝ) :
+    (starRingEnd ℂ ∘ expFun t) * expFun t = fun _ => 1 := by
+  rw [expFun_conj]
+  have h := expFun_mul (-t) t
+  rw [neg_add_cancel] at h
+  rw [h, expFun_zero]
+
+/-- Boundedness of the product of two bounded functions. -/
+theorem mul_bdd {f g : ℝ → ℂ} (hf : ∃ C, ∀ t, ‖f t‖ ≤ C) (hg : ∃ C, ∀ t, ‖g t‖ ≤ C) :
+    ∃ C, ∀ t, ‖(f * g) t‖ ≤ C := by
+  obtain ⟨Cf, hCf⟩ := hf
+  obtain ⟨Cg, hCg⟩ := hg
+  exact ⟨Cf * Cg, fun t => by
+    simp only [Pi.mul_apply, norm_mul]
+    exact mul_le_mul (hCf t) (hCg t) (norm_nonneg _) (le_trans (norm_nonneg _) (hCf t))⟩
+
+/-- Boundedness of the constant function 1. -/
+theorem const_one_bdd : ∃ (C : ℝ), ∀ (_ : ℝ), ‖(1 : ℂ)‖ ≤ C :=
+  ⟨1, fun _ => by simp⟩
+
+-- ============================================================
+-- PVM integral infrastructure lemmas (sorry'd)
+-- These capture the fundamental algebraic properties of PVM integration
+-- that require the construction of pvmIntegralOp (currently sorry'd in
+-- SpectralMeasure.lean). Once pvmIntegralOp is built, these become
+-- straightforward consequences.
+-- ============================================================
+
+/-- PVM integral of the constant function 1 is the identity operator.
+
+    ∫ 1 dE = E(ℝ) = I, by the normalization axiom of PVMs.
+
+    Reference: Reed & Simon Vol. I, Thm VII.2. -/
+theorem ProjectionValuedMeasure.integralBounded_one (E : ProjectionValuedMeasure H) :
+    E.integralBounded (fun _ => (1 : ℂ)) ⟨1, fun _ => by simp⟩ =
+    ContinuousLinearMap.id ℂ H := by
+  sorry
+  -- SORRY STATUS: PVM integral of constant 1 equals identity
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Direct from pvmIntegralOp construction: the step function
+  --   approximants for f = 1 are Σ E(Iₖ) = E(⋃ Iₖ) → E(ℝ) = I.
+  -- DEPENDENCIES: pvmIntegralOp (SpectralMeasure.lean)
+  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
+
+/-- PVM integral multiplicativity: (∫ f dE) ∘ (∫ g dE) = ∫ (f·g) dE.
+
+    This is the fundamental algebraic property of the Borel functional calculus:
+    the PVM integral is a *-homomorphism from bounded Borel functions on ℝ to B(H).
+
+    Reference: Reed & Simon Vol. I, Thm VII.2 (Borel functional calculus). -/
+theorem ProjectionValuedMeasure.integralBounded_comp
+    (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf : ∃ C, ∀ t, ‖f t‖ ≤ C)
+    (g : ℝ → ℂ) (hg : ∃ C, ∀ t, ‖g t‖ ≤ C) :
+    (E.integralBounded f hf).comp (E.integralBounded g hg) =
+    E.integralBounded (f * g) (mul_bdd hf hg) := by
+  sorry
+  -- SORRY STATUS: Multiplicativity of PVM integral
+  -- DIFFICULTY: Hard
+  -- STRATEGY: The step function approximants satisfy this exactly:
+  --   (Σ f(tₖ) E(Iₖ))(Σ g(tⱼ) E(Iⱼ)) = Σ f(tₖ)g(tⱼ) E(Iₖ)E(Iⱼ)
+  --   = Σ f(tₖ)g(tⱼ) E(Iₖ ∩ Iⱼ) (by PVM multiplicativity)
+  --   → ∫ f·g dE in the limit.
+  -- DEPENDENCIES: pvmIntegralOp (SpectralMeasure.lean)
+  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
+
+/-- PVM integral adjoint identity: ⟪(∫ f dE) x, y⟫ = ⟪x, (∫ f̄ dE) y⟫.
+
+    The PVM integral is a *-homomorphism: the adjoint of ∫ f dE is ∫ f̄ dE.
+    This is the key identity that makes PVM integrals of unimodular
+    functions into unitary operators.
+
+    Reference: Reed & Simon Vol. I, Thm VII.2. -/
+theorem ProjectionValuedMeasure.integralBounded_adjoint
+    (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf : ∃ C, ∀ t, ‖f t‖ ≤ C)
+    (hf_conj : ∃ C, ∀ t, ‖(starRingEnd ℂ ∘ f) t‖ ≤ C)
+    (x y : H) :
+    @inner ℂ H _ (E.integralBounded f hf x) y =
+    @inner ℂ H _ x (E.integralBounded (starRingEnd ℂ ∘ f) hf_conj y) := by
+  sorry
+  -- SORRY STATUS: PVM integral adjoint identity
+  -- DIFFICULTY: Hard
+  -- STRATEGY: The step function approximants have this property:
+  --   ⟪(Σ f(tₖ) E(Iₖ)) x, y⟫ = Σ f(tₖ) ⟪E(Iₖ)x, y⟫
+  --   = Σ conj(conj(f(tₖ))) ⟪x, E(Iₖ)y⟫ (by self-adjointness of E(Iₖ))
+  --   = ⟪x, Σ conj(f(tₖ)) E(Iₖ)y⟫ = ⟪x, (Σ f̄(tₖ) E(Iₖ)) y⟫
+  --   Taking limits: ⟪(∫ f dE)x, y⟫ = ⟪x, (∫ f̄ dE)y⟫
+  -- DEPENDENCIES: pvmIntegralOp (SpectralMeasure.lean)
+  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
+
 /-- The operator U(t) = ∫ e^{iλt} dE(λ) defined via the PVM integral of a bounded
 function. Since |e^{iλt}| = 1, U(t) is a bounded operator on H.
 
@@ -637,15 +747,39 @@ theorem spectralUnitaryOp_inner_preserving (E : SpectralMeasure A hsa)
     (t : ℝ) (x y : H) :
     @inner ℂ H _ (spectralUnitaryOp E t x) (spectralUnitaryOp E t y) =
     @inner ℂ H _ x y := by
-  sorry
-  -- SORRY STATUS: Inner product preservation for spectral unitary operator
-  -- DIFFICULTY: hard
-  -- STRATEGY: Uses multiplicativity of PVM integral:
-  --   ⟨(∫ f dE) x, (∫ g dE) y⟩ = ∫ f̄·g d⟨x, E(·)y⟩
-  --   For f = g = e^{iλt}: f̄·g = e^{-iλt}·e^{iλt} = 1
-  --   So ⟨U(t)x, U(t)y⟩ = ∫ 1 d⟨x, E(·)y⟩ = ⟨x, E(ℝ)y⟩ = ⟨x, y⟩
-  -- DEPENDENCIES: sesquilinearFormOfBounded (PVM integration infrastructure)
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
+  -- ⟨U(t)x, U(t)y⟩ = ⟨x, U(-t)(U(t)y)⟩ (by adjoint: (∫ f dE)* = ∫ f̄ dE)
+  -- = ⟨x, y⟩ (since U(-t)∘U(t) = I by multiplicativity + identity)
+  unfold spectralUnitaryOp
+  -- Step 1: Use the adjoint identity: ⟪(∫ f dE)x, z⟫ = ⟪x, (∫ f̄ dE)z⟫
+  have hconj_bdd : ∃ C, ∀ s, ‖(starRingEnd ℂ ∘ expFun t) s‖ ≤ C := by
+    obtain ⟨C, hC⟩ := expFun_bdd t
+    exact ⟨C, fun s => by simp only [Function.comp, RCLike.norm_conj]; exact hC s⟩
+  rw [E.pvm.integralBounded_adjoint (expFun t) (expFun_bdd t) hconj_bdd x _]
+  -- Step 2: ⟪x, (∫ f̄ dE)(∫ f dE) y⟫
+  -- Use multiplicativity: (∫ f̄ dE) ∘ (∫ f dE) = ∫ (f̄ · f) dE
+  have hcomp_eq : (E.pvm.integralBounded (starRingEnd ℂ ∘ expFun t) hconj_bdd).comp
+      (E.pvm.integralBounded (expFun t) (expFun_bdd t)) =
+      E.pvm.integralBounded ((starRingEnd ℂ ∘ expFun t) * expFun t)
+        (mul_bdd hconj_bdd (expFun_bdd t)) := by
+    exact E.pvm.integralBounded_comp _ hconj_bdd _ (expFun_bdd t)
+  -- (∫ f̄ dE) applied to (∫ f dE) y = composition applied to y
+  rw [show E.pvm.integralBounded (starRingEnd ℂ ∘ expFun t) hconj_bdd
+      (E.pvm.integralBounded (expFun t) (expFun_bdd t) y) =
+      ((E.pvm.integralBounded (starRingEnd ℂ ∘ expFun t) hconj_bdd).comp
+        (E.pvm.integralBounded (expFun t) (expFun_bdd t))) y from rfl]
+  rw [hcomp_eq]
+  -- Goal: ⟪x, integralBounded ((conj ∘ expFun t) * expFun t) _ y⟫ = ⟪x, y⟫
+  -- (conj ∘ expFun t) * expFun t = fun _ => 1 by expFun_conj_mul
+  -- Then ∫ 1 dE = id, so this becomes ⟪x, y⟫ = ⟪x, y⟫
+  congr 1
+  -- Goal: integralBounded ((conj ∘ expFun t) * expFun t) _ y = y
+  have hone : (starRingEnd ℂ ∘ expFun t) * expFun t = fun _ => (1 : ℂ) :=
+    expFun_conj_mul t
+  have h2 : E.pvm.integralBounded ((starRingEnd ℂ ∘ expFun t) * expFun t)
+      (mul_bdd hconj_bdd (expFun_bdd t)) =
+      E.pvm.integralBounded (fun _ => (1 : ℂ)) ⟨1, fun _ => by simp⟩ := by
+    congr 1
+  rw [h2, E.pvm.integralBounded_one, ContinuousLinearMap.id_apply]
 
 /-- U(t) = ∫ e^{iλt} dE(λ) is surjective.
 
@@ -657,15 +791,30 @@ Reference: Reed & Simon Vol. I, Thm VIII.8. -/
 theorem spectralUnitaryOp_surjective (E : SpectralMeasure A hsa)
     (t : ℝ) :
     Function.Surjective (spectralUnitaryOp E t) := by
-  sorry
-  -- SORRY STATUS: Surjectivity of spectral unitary operator
-  -- DIFFICULTY: hard
-  -- STRATEGY: Construct right inverse U(-t) via integralBounded (expFun (-t)).
-  --   By multiplicativity of PVM integral:
-  --   U(t) ∘ U(-t) = ∫ e^{iλt}·e^{-iλt} dE = ∫ 1 dE = I
-  --   So for any y ∈ H, U(t)(U(-t)y) = y, proving surjectivity.
-  -- DEPENDENCIES: Multiplicativity of integralBounded (from sesquilinearFormOfBounded)
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
+  -- For any y ∈ H, set x = U(-t)y. Then U(t)x = U(t)(U(-t)y) = y.
+  -- This uses: U(t) ∘ U(-t) = ∫ (expFun t · expFun (-t)) dE = ∫ 1 dE = I
+  intro y
+  refine ⟨spectralUnitaryOp E (-t) y, ?_⟩
+  -- Need: spectralUnitaryOp E t (spectralUnitaryOp E (-t) y) = y
+  -- i.e., (spectralUnitaryOp E t).comp (spectralUnitaryOp E (-t)) y = y
+  have hcomp : (spectralUnitaryOp E t).comp (spectralUnitaryOp E (-t)) =
+      ContinuousLinearMap.id ℂ H := by
+    unfold spectralUnitaryOp
+    rw [E.pvm.integralBounded_comp (expFun t) (expFun_bdd t)
+      (expFun (-t)) (expFun_bdd (-t))]
+    -- Need: integralBounded (expFun t * expFun (-t)) _ = id
+    have hprod : expFun t * expFun (-t) = fun _ => (1 : ℂ) := by
+      rw [expFun_mul, add_neg_cancel, expFun_zero]
+    have h2 : E.pvm.integralBounded (expFun t * expFun (-t))
+        (mul_bdd (expFun_bdd t) (expFun_bdd (-t))) =
+        E.pvm.integralBounded (fun _ => (1 : ℂ)) ⟨1, fun _ => by simp⟩ := by
+      congr 1
+    rw [h2]
+    exact E.pvm.integralBounded_one
+  calc spectralUnitaryOp E t (spectralUnitaryOp E (-t) y)
+      = (spectralUnitaryOp E t).comp (spectralUnitaryOp E (-t)) y := by rfl
+    _ = (ContinuousLinearMap.id ℂ H) y := by rw [hcomp]
+    _ = y := by simp
 
 /-- U(t) = ∫ e^{iλt} dE(λ) as a UnitaryOp structure. -/
 def spectralUnitaryGroup (E : SpectralMeasure A hsa) (t : ℝ) :
@@ -687,14 +836,19 @@ theorem spectralUnitaryGroup_map_add (E : SpectralMeasure A hsa)
     (spectralUnitaryGroup E (s + t)).toClm =
     ((spectralUnitaryGroup E s).toClm).comp
       (spectralUnitaryGroup E t).toClm := by
-  sorry
-  -- SORRY STATUS: Group law for spectral unitary group
-  -- DIFFICULTY: hard
-  -- STRATEGY: By multiplicativity of PVM integral for bounded functions:
-  --   ∫ (f·g) dE = (∫ f dE) ∘ (∫ g dE)
-  --   Applied to f = e^{iλs}, g = e^{iλt}: fg = e^{iλ(s+t)} = expFun (s+t)
-  -- DEPENDENCIES: Multiplicativity of integralBounded
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
+  -- U(s+t) = ∫ e^{iλ(s+t)} dE and U(s) ∘ U(t) = (∫ e^{iλs} dE) ∘ (∫ e^{iλt} dE)
+  -- By PVM integral multiplicativity: (∫ f dE) ∘ (∫ g dE) = ∫ (f·g) dE
+  -- And expFun s * expFun t = expFun (s+t), so U(s) ∘ U(t) = ∫ expFun(s+t) dE = U(s+t)
+  change spectralUnitaryOp E (s + t) =
+    (spectralUnitaryOp E s).comp (spectralUnitaryOp E t)
+  unfold spectralUnitaryOp
+  -- Use multiplicativity: (∫ f dE) ∘ (∫ g dE) = ∫ (f * g) dE
+  rw [E.pvm.integralBounded_comp (expFun s) (expFun_bdd s)
+    (expFun t) (expFun_bdd t)]
+  -- integralBounded (expFun (s+t)) _ = integralBounded (expFun s * expFun t) _
+  -- by expFun s * expFun t = expFun (s+t)
+  congr 1
+  exact (expFun_mul s t).symm
 
 /-- U(0) = I: the identity property.
 
@@ -703,14 +857,20 @@ This follows from e^{iλ·0} = 1 for all λ, so U(0) = ∫ 1 dE = E(ℝ) = I.
 Reference: Reed & Simon Vol. I, Thm VIII.8. -/
 theorem spectralUnitaryGroup_map_zero (E : SpectralMeasure A hsa) :
     spectralUnitaryGroup E 0 = UnitaryOp.one := by
-  sorry
-  -- SORRY STATUS: Identity property of spectral unitary group
-  -- DIFFICULTY: medium
-  -- STRATEGY: expFun 0 = fun _ => 1 (proved in expFun_zero).
-  --   ∫ 1 dE = E(ℝ) = I (by PVM normalization axiom).
-  --   Need to show integralBounded E 1 = ContinuousLinearMap.id.
-  -- DEPENDENCIES: integralBounded for constant function 1
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
+  -- UnitaryOp equality is determined by toClm equality (other fields are Props)
+  -- First prove the CLM components are equal
+  have hclm : (spectralUnitaryGroup E 0).toClm = UnitaryOp.one.toClm := by
+    -- spectralUnitaryOp E 0 = integralBounded E.pvm (expFun 0) (expFun_bdd 0)
+    -- Since expFun 0 = fun _ => 1, this equals ∫ 1 dE = id
+    change spectralUnitaryOp E 0 = ContinuousLinearMap.id ℂ H
+    unfold spectralUnitaryOp
+    have h1 : E.pvm.integralBounded (expFun 0) (expFun_bdd 0) =
+        E.pvm.integralBounded (fun _ => (1 : ℂ)) ⟨1, fun _ => by simp⟩ := by
+      congr 1
+      exact expFun_zero
+    rw [h1, E.pvm.integralBounded_one]
+  -- Lift CLM equality to UnitaryOp equality
+  exact UnitaryOp.ext' hclm
 
 /-- Strong continuity: for each x ∈ H, the map t ↦ U(t)x is continuous.
 
@@ -860,7 +1020,9 @@ theorem StronglyContUnitaryGroup.generator_isSymmetric
   -- First, show the inner product expressions equal each other pointwise:
   have hkey : ∀ (t : ℝ),
       @inner ℂ H _ (((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm (↑x : H) - (↑x : H))) (↑y : H) =
-      @inner ℂ H _ (↑x : H) (((↑(-t) : ℂ) * Complex.I)⁻¹ • ((G.U (-t)).toClm (↑y : H) - (↑y : H))) := by
+      @inner ℂ H _ (↑x : H)
+        (((↑(-t) : ℂ) * Complex.I)⁻¹ •
+          ((G.U (-t)).toClm (↑y : H) - (↑y : H))) := by
     intro t
     simp only [inner_smul_left, inner_smul_right]
     -- LHS: conj((ti)⁻¹) * ⟨U(t)x - x, y⟩
