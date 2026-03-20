@@ -152,15 +152,23 @@ if [ -n "$LATEST_JOURNAL" ]; then
     echo "  Latest: $LATEST_JOURNAL ($(wc -c < "$LATEST_JOURNAL" | tr -d ' ') bytes)"
 fi
 
-# Extract expected session number from latest journal
-EXPECTED_SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "0")
+# Determine expected session number from start-session's numbering
+LATEST_SID_RAW=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "0")
+# Strip leading zeros to avoid octal interpretation (076 → 76)
+LATEST_SID=$((10#$LATEST_SID_RAW))
+EXPECTED_SID=$((LATEST_SID + 1))
+EXPECTED_PADDED=$(printf "%03d" "$EXPECTED_SID")
+EXPECTED_JOURNAL="JOURNAL/session-${EXPECTED_PADDED}.md"
+
 # Check the journal was written this session (within last 2 hours)
 if [ -n "$LATEST_JOURNAL" ]; then
     JOURNAL_AGE=$(( $(date +%s) - $(stat -c%Y "$LATEST_JOURNAL" 2>/dev/null || echo 0) ))
-    if [ "$JOURNAL_AGE" -gt 7200 ]; then
-        echo "  ⚠ WARNING: Latest journal ($LATEST_JOURNAL) is $(( JOURNAL_AGE / 3600 ))h old"
-        echo "    Did you forget to write JOURNAL/session-NNN.md this session?"
-        echo "    (Continuing anyway — but the dashboard journal list may be incomplete)"
+    if [ "$JOURNAL_AGE" -gt 7200 ] && [ ! -f "$EXPECTED_JOURNAL" ]; then
+        echo "  ⚠ No journal found for session ${EXPECTED_SID} — auto-generating stub..."
+        bash scripts/generate-journal-stub.sh "$EXPECTED_SID" 2>&1 | sed 's/^/    /'
+        # Refresh LATEST_JOURNAL after generation
+        LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+        echo "  ✅ Stub journal generated: $EXPECTED_JOURNAL"
     fi
 fi
 
