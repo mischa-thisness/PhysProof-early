@@ -765,32 +765,166 @@ theorem spectralUnitaryGroup_map_zero (E : SpectralMeasure A hsa) :
   -- Lift CLM equality to UnitaryOp equality
   exact UnitaryOp.ext' hclm
 
-/-- Strong continuity: for each x ∈ H, the map t ↦ U(t)x is continuous.
+/-- Weak continuity of the spectral unitary group: for fixed x, y ∈ H, the map
+t ↦ ⟨y, U(t)x⟩ is continuous.
 
-This is the deep analytical content of the forward direction. The proof uses
-dominated convergence for PVM integrals:
+This is the characteristic function of the cross-spectral measure μ_{y,x}:
+  ⟨y, U(t)x⟩ = ⟨y, (∫ e^{iλt} dE) x⟩ = ∫ e^{iλt} dμ_{y,x}(λ)
 
-‖U(t)x - U(s)x‖² = ∫ |e^{iλt} - e^{iλs}|² dμ_x(λ)
-
-where μ_x = ⟨x, E(·)x⟩ is the scalar spectral measure. The integrand
-|e^{iλt} - e^{iλs}|² ≤ 4 is uniformly bounded and converges pointwise
-to 0 as t → s. By dominated convergence, the integral → 0.
+Continuity follows from dominated convergence: |e^{iλt}| ≤ 1 is uniformly
+bounded, and e^{iλt} → e^{iλs} pointwise. The dominated convergence theorem
+for finite complex measures gives the result.
 
 Reference: Reed & Simon Vol. I, Thm VIII.8. -/
+private theorem spectralUnitaryGroup_inner_continuous
+    (E : SpectralMeasure A hsa) (x y : H) :
+    Continuous (fun t => @inner ℂ H _ y ((spectralUnitaryGroup E t).toClm x)) := by
+  sorry
+  -- SORRY STATUS: Weak continuity of spectral unitary group inner product
+  -- DIFFICULTY: Medium-Hard
+  -- STRATEGY: ⟨y, U(t)x⟩ = ⟨y, (∫ e^{iλt} dE) x⟩ = ∫ e^{iλt} dμ_{y,x}(λ)
+  --   where μ_{y,x}(S) = ⟨y, E(S)x⟩ is a complex measure of bounded variation.
+  --   The integrand e^{iλt} is bounded by 1, and e^{iλt} → e^{iλs} pointwise.
+  --   By dominated convergence for complex measures, the integral is continuous in t.
+  --   This requires: (1) the identity ⟨y, (∫ f dE) x⟩ = ∫ f dμ_{y,x} (from the
+  --   step function construction), and (2) dominated convergence for finite measures.
+  -- DEPENDENCIES: PVM integral-scalar measure identity, dominated convergence
+  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2 + VIII.8
+
+/-- For unitary operators, the norm squared of the difference is controlled by
+the real part of the inner product:
+  ‖U(h)x - x‖² = 2‖x‖² - 2Re⟨x, U(h)x⟩
+
+This follows from expanding the norm squared using inner product linearity
+and the unitarity property ‖U(h)x‖ = ‖x‖.
+
+Physics: The rate of departure from the initial state is governed by the
+"overlap" ⟨x, U(h)x⟩ between the initial and evolved states. For short
+times, ⟨x, U(h)x⟩ ≈ 1 - (Δx)²h²/2 where Δx is the energy uncertainty. -/
+private theorem norm_sq_unitaryOp_sub
+    (E : SpectralMeasure A hsa) (h : ℝ) (x : H) :
+    ‖(spectralUnitaryGroup E h).toClm x - x‖ ^ 2 =
+    2 * ‖x‖ ^ 2 - 2 * RCLike.re (@inner ℂ H _ x ((spectralUnitaryGroup E h).toClm x)) := by
+  have hpres := spectralUnitaryOp_inner_preserving E h x x
+  -- ‖U(h)x‖² = ‖x‖²
+  have hnorm_eq : ‖(spectralUnitaryGroup E h).toClm x‖ = ‖x‖ :=
+    (spectralUnitaryGroup E h).norm_apply x
+  -- Expand ‖U(h)x - x‖² = ⟨U(h)x - x, U(h)x - x⟩
+  -- = ‖U(h)x‖² - ⟨U(h)x, x⟩ - ⟨x, U(h)x⟩ + ‖x‖²
+  -- = ‖x‖² - ⟨U(h)x, x⟩ - ⟨x, U(h)x⟩ + ‖x‖²
+  -- = 2‖x‖² - 2Re⟨x, U(h)x⟩
+  rw [show ‖(spectralUnitaryGroup E h).toClm x - x‖ ^ 2 =
+    ‖(spectralUnitaryGroup E h).toClm x - x‖ *
+    ‖(spectralUnitaryGroup E h).toClm x - x‖ from sq _]
+  rw [← @inner_self_eq_norm_mul_norm ℂ]
+  simp only [inner_sub_left, inner_sub_right]
+  rw [show @inner ℂ H _ ((spectralUnitaryGroup E h).toClm x) ((spectralUnitaryGroup E h).toClm x) =
+    @inner ℂ H _ x x from hpres]
+  -- Re⟨U(h)x, x⟩ = Re⟨x, U(h)x⟩ (since ⟨a,b⟩ = conj ⟨b,a⟩ and Re(conj z) = Re z)
+  have hre_conj : RCLike.re (@inner ℂ H _ ((spectralUnitaryGroup E h).toClm x) x) =
+      RCLike.re (@inner ℂ H _ x ((spectralUnitaryGroup E h).toClm x)) := by
+    have : @inner ℂ H _ ((spectralUnitaryGroup E h).toClm x) x =
+        starRingEnd ℂ (@inner ℂ H _ x ((spectralUnitaryGroup E h).toClm x)) :=
+      (inner_conj_symm ((spectralUnitaryGroup E h).toClm x) x).symm
+    rw [this, RCLike.conj_re]
+  -- The goal after expanding inner_sub is:
+  -- re(⟨x,x⟩ - ⟨U(h)x, x⟩ - ⟨x, U(h)x⟩ + ⟨x,x⟩) = 2‖x‖² - 2 re⟨x,U(h)x⟩
+  -- Use linearity of re and hre_conj
+  simp only [map_sub]
+  rw [hre_conj, @inner_self_eq_norm_mul_norm ℂ]
+  ring
+
 theorem spectralUnitaryGroup_strong_continuity
     (E : SpectralMeasure A hsa) (x : H) :
     Continuous (fun t => (spectralUnitaryGroup E t).toClm x) := by
-  sorry
-  -- SORRY STATUS: Strong continuity of spectral unitary group
-  -- DIFFICULTY: hard
-  -- STRATEGY: Show ‖U(t)x - U(s)x‖² = ∫ |e^{iλt} - e^{iλs}|² dμ_x(λ)
-  --   using the Parseval-type identity ‖(∫ f dE)x‖² = ∫ |f|² dμ_x.
-  --   Then apply dominated convergence:
-  --     |e^{iλt} - e^{iλs}|² ≤ 4 (bounded)
-  --     e^{iλt} → e^{iλs} pointwise as t → s
-  --     Therefore ∫ |e^{iλt} - e^{iλs}|² dμ_x → 0 as t → s.
-  -- DEPENDENCIES: Parseval identity for PVM integrals, dominated convergence
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
+  -- Strategy: show t ↦ U(t)x is continuous by reducing to continuity at 0
+  -- via the group property + isometry, then using norm_sq_unitaryOp_sub
+  -- and weak continuity of the inner product.
+  --
+  -- Step 1: Establish that ‖U(h)x - x‖ → 0 as h → 0.
+  -- Use: ‖U(h)x - x‖² = 2‖x‖² - 2Re⟨x, U(h)x⟩ (norm_sq_unitaryOp_sub)
+  -- and h ↦ ⟨x, U(h)x⟩ is continuous (spectralUnitaryGroup_inner_continuous).
+  --
+  -- Weak continuity gives Re⟨x, U(h)x⟩ → ‖x‖², so ‖U(h)x - x‖² → 0.
+  --
+  -- Step 2: For arbitrary s, use U(t)x - U(s)x = U(s)(U(t-s)x - x) and isometry.
+  --
+  -- Re⟨x, U(h)x⟩ → ‖x‖² as h → 0
+  have h_re_conv : Filter.Tendsto
+      (fun h => RCLike.re (@inner ℂ H _ x ((spectralUnitaryGroup E h).toClm x)))
+      (nhds 0) (nhds (‖x‖ ^ 2)) := by
+    have h_inner_tend : Filter.Tendsto
+        (fun h => @inner ℂ H _ x ((spectralUnitaryGroup E h).toClm x))
+        (nhds 0) (nhds (@inner ℂ H _ x ((spectralUnitaryGroup E 0).toClm x))) :=
+      (spectralUnitaryGroup_inner_continuous E x x).continuousAt
+    have h_at_zero_inner :
+        @inner ℂ H _ x ((spectralUnitaryGroup E 0).toClm x) = @inner ℂ H _ x x := by
+      rw [spectralUnitaryGroup_map_zero]; rfl
+    rw [h_at_zero_inner] at h_inner_tend
+    have h_at_zero_val : @inner ℂ H _ x x = ((‖x‖ : ℂ) ^ 2 : ℂ) :=
+      inner_self_eq_norm_sq_to_K x
+    rw [h_at_zero_val] at h_inner_tend
+    -- h_inner_tend : Tendsto ... (nhds 0) (nhds ((↑‖x‖) ^ 2))
+    -- Need: Tendsto (Re ∘ ...) (nhds 0) (nhds (‖x‖ ^ 2))
+    have h_re := (RCLike.continuous_re.tendsto _).comp h_inner_tend
+    simp only [Function.comp_def] at h_re
+    -- h_re target: nhds (Re((↑‖x‖) ^ 2))
+    -- Re((↑‖x‖) ^ 2) = ‖x‖ ^ 2 since ↑‖x‖ is real
+    rwa [show (RCLike.re : ℂ → ℝ) ((↑‖x‖ : ℂ) ^ 2) = ‖x‖ ^ 2 from by
+      simp [sq, RCLike.mul_re]] at h_re
+  -- ‖U(h)x - x‖² → 0 as h → 0
+  have h_normsq_conv : Filter.Tendsto
+      (fun h => ‖(spectralUnitaryGroup E h).toClm x - x‖ ^ 2)
+      (nhds 0) (nhds 0) := by
+    -- ‖U(h)x - x‖² = 2‖x‖² - 2Re⟨x, U(h)x⟩
+    suffices hf : Filter.Tendsto
+        (fun h => 2 * ‖x‖ ^ 2 -
+          2 * RCLike.re (@inner ℂ H _ x ((spectralUnitaryGroup E h).toClm x)))
+        (nhds 0) (nhds 0) by
+      exact hf.congr (fun h => (norm_sq_unitaryOp_sub E h x).symm)
+    -- 2‖x‖² - 2·Re⟨x, U(h)x⟩ → 2‖x‖² - 2·‖x‖² = 0
+    have hsub : Filter.Tendsto
+        (fun h => 2 * ‖x‖ ^ 2 -
+          2 * RCLike.re (@inner ℂ H _ x ((spectralUnitaryGroup E h).toClm x)))
+        (nhds 0) (nhds (2 * ‖x‖ ^ 2 - 2 * ‖x‖ ^ 2)) :=
+      Filter.Tendsto.sub tendsto_const_nhds (h_re_conv.const_mul 2)
+    rwa [show 2 * ‖x‖ ^ 2 - 2 * ‖x‖ ^ 2 = (0 : ℝ) from by ring] at hsub
+  -- ‖U(h)x - x‖ → 0 as h → 0 (from norm² → 0 via sqrt)
+  have h_norm_conv : Filter.Tendsto
+      (fun h => ‖(spectralUnitaryGroup E h).toClm x - x‖)
+      (nhds 0) (nhds 0) := by
+    -- ‖v‖ = sqrt(‖v‖²), and sqrt is continuous at 0 with sqrt(0) = 0
+    have : Filter.Tendsto
+        (Real.sqrt ∘ (fun h => ‖(spectralUnitaryGroup E h).toClm x - x‖ ^ 2))
+        (nhds 0) (nhds (Real.sqrt 0)) :=
+      (Real.continuous_sqrt.tendsto 0).comp h_normsq_conv
+    rw [Real.sqrt_zero] at this
+    exact this.congr (fun h => by simp [Real.sqrt_sq (norm_nonneg _)])
+  -- Step 2: Use ‖U(h)x - x‖ → 0 to prove continuity at every point s.
+  rw [Metric.continuous_iff]
+  intro s ε hε
+  -- Extract δ from the norm convergence at 0
+  have h_ev : ∀ᶠ h in nhds (0 : ℝ),
+      ‖(spectralUnitaryGroup E h).toClm x - x‖ < ε := by
+    have := (Metric.tendsto_nhds.mp h_norm_conv) ε hε
+    exact this.mono (fun h hh => by
+      rwa [Real.dist_eq, sub_zero, abs_of_nonneg (norm_nonneg _)] at hh)
+  rw [Metric.eventually_nhds_iff] at h_ev
+  obtain ⟨δ, hδ_pos, hδ⟩ := h_ev
+  refine ⟨δ, hδ_pos, fun t ht => ?_⟩
+  -- ‖U(t)x - U(s)x‖ = ‖U(s)(U(t-s)x - x)‖ = ‖U(t-s)x - x‖
+  rw [dist_eq_norm]
+  have hcomp : (spectralUnitaryGroup E t).toClm x -
+      (spectralUnitaryGroup E s).toClm x =
+      (spectralUnitaryGroup E s).toClm
+        ((spectralUnitaryGroup E (t - s)).toClm x - x) := by
+    rw [map_sub]; congr 1
+    rw [← ContinuousLinearMap.comp_apply,
+        ← spectralUnitaryGroup_map_add E s (t - s)]
+    congr 1; ring
+  rw [hcomp, (spectralUnitaryGroup E s).norm_apply]
+  apply hδ
+  rwa [dist_zero_right, Real.norm_eq_abs]
 
 /-- The generator of U(t) = ∫ e^{iλt} dE(λ) extends A.
 
