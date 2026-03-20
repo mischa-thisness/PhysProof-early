@@ -2574,16 +2574,15 @@ function renderDetail() {
   // References — @dashboard ref/links + literature from references.json
   var hasRef = nref && nref.ref;
   var hasLinks = nref && nref.links && nref.links.length > 0;
-  var matchedSources = [];
-  if (refData && refData.sources && n.file) {
-    var nodePath = n.file.replace(/\.lean$/, '');
-    matchedSources = refData.sources.filter(function(src) {
-      return src.sorrys && src.sorrys.some(function(s) {
-        return s.file && s.file.replace(/\.lean$/, '').indexOf(nodePath) >= 0;
-      });
-    });
+  var fileRefs = [];
+  if (refData && refData.files && n.file) {
+    var fullPath = 'PhysProof/' + n.file;
+    var fileData = refData.files[fullPath];
+    if (fileData && fileData.references) {
+      fileRefs = fileData.references;
+    }
   }
-  if (hasRef || hasLinks || matchedSources.length > 0) {
+  if (hasRef || hasLinks || fileRefs.length > 0) {
     html += '<div class="detail-section">';
     html += '<div class="detail-section-title" style="color:var(--amber)">References</div>';
     // Primary source reference from @dashboard block
@@ -2606,32 +2605,19 @@ function renderDetail() {
         html += '</div>';
       });
     }
-    // Literature sources from references.json
-    matchedSources.forEach(function(src) {
-      var relevantSorrys = src.sorrys.filter(function(s) {
-        return s.file && s.file.replace(/\.lean$/, '').indexOf(nodePath) >= 0;
-      });
-      html += '<div style="margin-bottom:6px;padding:6px 8px;background:var(--bg);border-radius:4px;border-left:2px solid color-mix(in srgb, var(--warning-text) 27%, transparent)">';
-      html += '<div style="font-size:10px;color:var(--text-bright);font-weight:600;line-height:1.4">' + esc(src.title) + '</div>';
-      if (src.urls && src.urls.length > 0) {
-        html += '<div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:4px">';
-        src.urls.forEach(function(u) {
-          var label = 'link';
-          if (u.indexOf('ncatlab') >= 0) label = 'nLab';
-          else if (u.indexOf('arxiv') >= 0) label = 'arXiv';
-          else if (u.indexOf('doi.org') >= 0) label = 'DOI';
-          else if (u.indexOf('wikipedia') >= 0) label = 'wiki';
-          else if (u.indexOf('springer') >= 0) label = 'Springer';
-          else if (u.indexOf('press.princeton') >= 0) label = 'Princeton';
-          else if (u.indexOf('sciencedirect') >= 0) label = 'Elsevier';
-          else if (u.indexOf('bookstore.ams') >= 0) label = 'AMS';
-          else if (u.indexOf('claymath') >= 0) label = 'Clay';
-          html += '<a href="' + esc(u) + '" target="_blank" rel="noopener" style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb, var(--warning-text) 13%, transparent);color:var(--warning-text);text-decoration:none;border:1px solid color-mix(in srgb, var(--warning-text) 20%, transparent)">' + label + '</a>';
-        });
-        html += '</div>';
+    // Structured references from REFERENCES blocks (via refData.files)
+    fileRefs.forEach(function(ref) {
+      var typeLower = (ref.type || '').toLowerCase();
+      html += '<div class="ref-entry">';
+      html += '<span class="detail-link-badge ' + esc(typeLower) + '">' + esc(ref.type) + '</span>';
+      var linkUrl = (ref.urls && ref.urls.length > 0) ? ref.urls[0] : ref.url;
+      if (linkUrl) {
+        html += '<a href="' + esc(linkUrl) + '" target="_blank" rel="noopener">' + esc(ref.citation) + '</a>';
+      } else {
+        html += '<span style="color:var(--text-dim)">' + esc(ref.citation) + '</span>';
       }
-      if (relevantSorrys.length > 0) {
-        html += '<div style="font-size:8px;color:var(--text3);margin-top:3px">Cited by: ' + relevantSorrys.map(function(s) { return esc(s.name || ''); }).join(', ') + '</div>';
+      if (ref.description) {
+        html += '<div class="ref-relevance">' + esc(ref.description) + '</div>';
       }
       html += '</div>';
     });
