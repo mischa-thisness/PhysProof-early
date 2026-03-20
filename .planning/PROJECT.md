@@ -24,7 +24,7 @@ The dashboard must be fast, readable, and usable on any device — it's the publ
 
 ### Active
 
-- [ ] Mobile-responsive layout across all views (graph, live, learn)
+- [x] Mobile-responsive layout across all views (graph, live, learn) — Validated in Phase 07
 - [x] Dark/light mode theme with system preference detection and manual toggle — Validated in Phase 06
 - [ ] Fix layout blank space on left side of graph view
 - [x] Fix SVG animation CPU spike (rainbow-flow, node-spin-color, ant swarm) — Validated in Phase 06
@@ -78,4 +78,4 @@ The dashboard must be fast, readable, and usable on any device — it's the publ
 | Keep vanilla JS Worker architecture | No build step, instant deploy, Worker-native | — Pending |
 
 ---
-*Last updated: 2026-03-20 after Phase 06 completion*
+*Last updated: 2026-03-20 after Phase 07 completion*
