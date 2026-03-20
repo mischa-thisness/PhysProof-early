@@ -839,28 +839,129 @@ theorem integralBounded_one (E : ProjectionValuedMeasure H) :
     rw [ContinuousLinearMap.sum_apply]
     congr 1; ext k
     simp [ContinuousLinearMap.smul_apply]
-  -- Define the global enumeration: alternating positive and negative intervals
-  -- g(2k) = [k, k+1), g(2k+1) = [-(k+1), -k)
-  set g : ℕ → Set ℝ := fun j =>
-    if j % 2 = 0 then Ico (j / 2 : ℤ) ((j / 2 : ℤ) + 1)
-    else Ico (-(((j + 1) / 2 : ℕ) : ℤ) : ℝ) ((-(((j + 1) / 2 : ℕ) : ℤ) : ℤ) + 1)
-  -- For the proof, we use that ‖l - x‖ = 0, i.e., inner product test
-  -- We know ‖stepApprox n x‖ ≤ ‖x‖ (from norm_stepApprox_le with C ≥ 1).
-  -- We also know ‖l‖ ≤ ‖x‖ (limit of bounded sequence).
-  -- We can show ⟨l, l⟩ = ⟨x, x⟩ = ‖x‖² using the adjoint property:
-  -- ⟨stepApprox n x, stepApprox n x⟩ → ⟨l, l⟩ (by continuity)
-  -- And ⟨stepApprox n x, stepApprox n x⟩ = Σ_k ‖E(I_k) x‖² → ‖x‖² (by completeness E(ℝ) = I)
-  -- But this doesn't directly show l = x.
-  -- For l = x, we need stepApprox n x → x. This requires PVM σ-additivity for ℝ = ⋃ I_k.
-  sorry
-  -- SORRY STATUS: PVM integral of constant 1 = identity
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Need to show stepApprox E 1 n x → x. Define global enumeration of unit
-  --   intervals g : ℕ → Set ℝ covering ℝ. By proj_iUnion_disjoint, partial sums of
-  --   E(g(k)) x → E(ℝ) x = x. The stepApprox partial sums are subsequences (or
-  --   rearrangements) of these partial sums, so they also converge to x.
-  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
-  -- DEPENDENCIES: Requires formalizing ℝ = ⋃_k [k, k+1) as countable disjoint union
+  -- Strategy: Use Equiv.intEquivNat to define g : ℕ → Set ℝ as the zigzag
+  -- enumeration of integer unit intervals. By Mathlib's pairwise_disjoint_Ico_intCast
+  -- and iUnion_Ico_intCast, g covers ℝ with pairwise disjoint intervals.
+  -- The first 2n terms of g cover [-n, n), matching stepApprox E 1 n x.
+
+  -- The ℤ-indexed family of unit intervals
+  set h_int : ℤ → Set ℝ := fun z => Ico (z : ℝ) ((z : ℝ) + 1) with hh_int_def
+  -- The ℕ-indexed family via the zigzag bijection
+  set g : ℕ → Set ℝ := h_int ∘ Equiv.intEquivNat.symm with hg_def
+
+  -- g is pairwise disjoint (from the ℤ-indexed version)
+  have hg_disjoint : Pairwise (Disjoint on g) := by
+    have h_int_disj : Pairwise (Disjoint on h_int) :=
+      pairwise_disjoint_Ico_intCast ℝ
+    intro i j hij
+    simp only [Function.onFun, g, Function.comp]
+    exact h_int_disj (Equiv.intEquivNat.symm.injective.ne hij)
+
+  -- ⋃_j g(j) = univ (from the ℤ-indexed version)
+  have hg_union : ⋃ j, g j = univ := by
+    rw [show (⋃ j, g j) = ⋃ j, h_int (Equiv.intEquivNat.symm j) from rfl]
+    rw [Equiv.intEquivNat.symm.surjective.iUnion_comp h_int]
+    exact iUnion_Ico_intCast ℝ
+
+  -- By proj_iUnion_disjoint, ∑_{j<N} E(g(j)) x → E(⋃ g) x = E(ℝ) x = x
+  have hg_conv : Filter.Tendsto
+      (fun N => Finset.sum (Finset.range N) (fun j => (E.proj (g j)).toClm x))
+      Filter.atTop (nhds ((E.proj (⋃ j, g j)).toClm x)) :=
+    E.proj_iUnion_disjoint g hg_disjoint x
+
+  rw [hg_union] at hg_conv
+  -- E(ℝ) = I
+  have hE_univ : E.proj univ = OrthogonalProjection.id := E.proj_univ
+  simp only [hE_univ, OrthogonalProjection.id, ContinuousLinearMap.id_apply] at hg_conv
+
+  -- Show stepApprox E 1 n x = ∑_{j<2n} E(g(j)) x
+  -- Both sums are over the same multiset of intervals covering [-n, n).
+  -- stepApprox uses linear order k ↦ [-n+k, -n+k+1), zigzag uses intEquivNat.symm.
+  -- We build a bijection σ : range(2n) → range(2n) with intervals n k = g (σ k).
+
+  -- The integer label for the k-th step interval at level n is z = -n + k.
+  -- intEquivNat maps z to a natural number j.
+  -- σ(k) = intEquivNat(-n + k).
+
+  have h_sum_eq : ∀ (p : ℕ),
+      (stepApprox E (fun _ => (1 : ℂ)) p) x =
+      Finset.sum (Finset.range (2 * p)) (fun j => (E.proj (g j)).toClm x) := by
+    intro p
+    rw [h_simp p]
+    -- Both sides sum E(Ico z (z+1)) x over the same set of integers {-p, ..., p-1}.
+    -- LHS: k ∈ range(2p), interval = [-p+k, -p+k+1), so z = -p+k
+    -- RHS: j ∈ range(2p), interval = g(j) = Ico (intEquivNat.symm j) ...
+    -- Define σ(k) = intEquivNat(-p+k) and show it's a bijection range(2p) → range(2p).
+
+    -- Map from linear index to zigzag index
+    set σ : ℕ → ℕ := fun k =>
+      Equiv.intEquivNat (-(p : ℤ) + (k : ℤ))
+
+    -- The intervals match: the k-th step interval = g(σ k)
+    have h_eq : ∀ k ∈ Finset.range (2 * p),
+        (E.proj (Ico ((-(p : ℤ) + k : ℤ) : ℝ) ((-(p : ℤ) + k : ℤ) + 1 : ℝ))).toClm x =
+        (E.proj (g (σ k))).toClm x := by
+      intro k _
+      -- g(σ k) = h_int(intEquivNat.symm(intEquivNat(-p+k))) = h_int(-p+k) = Ico (-p+k) (-p+k+1)
+      simp only [g, Function.comp, σ, Equiv.symm_apply_apply, h_int]
+
+    -- σ is injective on range(2p)
+    have h_inj : Set.InjOn σ ↑(Finset.range (2 * p)) := by
+      intro a _ b _ hab
+      simp only [σ] at hab
+      have := Equiv.intEquivNat.injective hab
+      omega
+
+    -- σ maps range(2p) into range(2p)
+    -- intEquivNat maps n ≥ 0 to 2n and -(n+1) to 2n+1.
+    -- For k ∈ range(2p): z = -p+k ranges over {-p, ..., p-1}.
+    -- If z ≥ 0 (k ≥ p): intEquivNat(z) = 2z = 2(k-p) < 2p ✓
+    -- If z < 0 (k < p): z = -((-z-1)+1), intEquivNat(z) = 2(-z-1)+1 = 2(p-k)-1 < 2p ✓
+    have h_mem : ∀ k ∈ Finset.range (2 * p), σ k ∈ Finset.range (2 * p) := by
+      intro k hk
+      rw [Finset.mem_range] at hk ⊢
+      simp only [σ]
+      -- z = -(p:ℤ) + k ranges over {-p, ..., p-1} for k ∈ range(2p)
+      -- Case split on the integer -(p:ℤ) + k
+      cases h : (-(p : ℤ) + (k : ℤ)) with
+      | ofNat n =>
+        -- intEquivNat(n) = 2*n
+        simp only [Equiv.intEquivNat, Equiv.trans_apply, Equiv.intEquivNatSumNat,
+          Equiv.coe_fn_mk, Equiv.natSumNatEquivNat_apply, Sum.elim_inl]
+        have : (n : ℤ) = Int.ofNat n := rfl
+        omega
+      | negSucc n =>
+        -- intEquivNat(-(n+1)) = 2*n + 1
+        simp only [Equiv.intEquivNat, Equiv.trans_apply, Equiv.intEquivNatSumNat,
+          Equiv.coe_fn_mk, Equiv.natSumNatEquivNat_apply, Sum.elim_inr]
+        omega
+
+    -- Since σ is an injection from range(2p) to range(2p) (same finite cardinality),
+    -- image σ range(2p) = range(2p).
+    have h_surj : Finset.image σ (Finset.range (2 * p)) = Finset.range (2 * p) := by
+      apply Finset.eq_of_subset_of_card_le
+      · intro j hj; rw [Finset.mem_image] at hj; obtain ⟨k, hk, rfl⟩ := hj; exact h_mem k hk
+      · rw [Finset.card_image_of_injOn h_inj]
+
+    -- Rewrite the sum using the bijection
+    calc Finset.sum (Finset.range (2 * p)) (fun k =>
+          (E.proj (Ico ((-(p : ℤ) + k : ℤ) : ℝ) ((-(p : ℤ) + k : ℤ) + 1 : ℝ))).toClm x)
+        = Finset.sum (Finset.range (2 * p)) (fun k =>
+          (E.proj (g (σ k))).toClm x) := Finset.sum_congr rfl h_eq
+      _ = Finset.sum (Finset.image σ (Finset.range (2 * p))) (fun j =>
+          (E.proj (g j)).toClm x) := by
+          rw [Finset.sum_image (fun a ha b hb => h_inj ha hb)]
+      _ = Finset.sum (Finset.range (2 * p)) (fun j =>
+          (E.proj (g j)).toClm x) := by rw [h_surj]
+
+  -- Combine: stepApprox E 1 p x → x (as subsequence of the convergent series)
+  have h_tendsto : Filter.Tendsto (fun n => (stepApprox E (fun _ => (1 : ℂ)) n) x)
+      Filter.atTop (nhds x) := by
+    apply Filter.Tendsto.congr (fun p => (h_sum_eq p).symm)
+    exact hg_conv.comp (Filter.tendsto_atTop_atTop.mpr
+      (fun N => ⟨N, fun n hn => by omega⟩))
+
+  exact tendsto_nhds_unique hl h_tendsto
 
 /-- The product of two bounded functions is bounded. -/
 theorem mul_bdd {f g : ℝ → ℂ}
@@ -892,15 +993,158 @@ theorem integralBounded_comp (E : ProjectionValuedMeasure H)
     integralBounded E (f * g) (mul_bdd hf hg) := by
   rw [integralBounded_eq_pvmIntegralOp, integralBounded_eq_pvmIntegralOp,
       integralBounded_eq_pvmIntegralOp]
-  sorry
-  -- SORRY STATUS: PVM integral multiplicativity
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Once pvmIntegralOp is constructed as norm-limit of step integrals,
-  --   multiplicativity follows from PVM multiplicativity E(S ∩ T) = E(S)E(T):
-  --   (Σ f(tₖ) E(Iₖ))(Σ g(tⱼ) E(Jⱼ)) = Σ f(tₖ)g(tⱼ) E(Iₖ ∩ Jⱼ)
-  --   which converges to the step integral for fg on the common refinement.
-  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
-  -- DEPENDENCIES: pvmIntegralOp construction
+  -- Strategy: show (pvmIntegralOp f)(pvmIntegralOp g) x = pvmIntegralOp (fg) x
+  -- by showing the step approximations satisfy this at each level n
+  -- (using PVM multiplicativity on the same partition) and passing to the limit.
+
+  -- Step function level: (stepApprox f n)(stepApprox g n) x = stepApprox (fg) n x
+  -- because E(I_k)E(I_j) = 0 for k ≠ j and E(I_k)² = E(I_k).
+  -- Helper: E(I_k)E(I_j) = 0 for disjoint intervals
+  have h_proj_zero : ∀ (p : ℕ) (k j : ℕ), k ≠ j →
+      (E.proj (Ico ((-(p : ℤ) + k : ℤ) : ℝ) ((-(p : ℤ) + k : ℤ) + 1 : ℝ))).toClm.comp
+      (E.proj (Ico ((-(p : ℤ) + j : ℤ) : ℝ) ((-(p : ℤ) + j : ℤ) + 1 : ℝ))).toClm = 0 := by
+    intro p k j hkj
+    have hdisjoint : Ico ((-(p : ℤ) + k : ℤ) : ℝ) ((-(p : ℤ) + k : ℤ) + 1 : ℝ) ∩
+        Ico ((-(p : ℤ) + j : ℤ) : ℝ) ((-(p : ℤ) + j : ℤ) + 1 : ℝ) = ∅ :=
+      Set.disjoint_iff_inter_eq_empty.mp (ico_unit_disjoint (-(p : ℤ)) k j hkj)
+    have hcomp := E.proj_inter
+      (Ico ((-(p : ℤ) + k : ℤ) : ℝ) ((-(p : ℤ) + k : ℤ) + 1 : ℝ))
+      (Ico ((-(p : ℤ) + j : ℤ) : ℝ) ((-(p : ℤ) + j : ℤ) + 1 : ℝ))
+    rw [hdisjoint, E.proj_empty] at hcomp
+    have h0 : (OrthogonalProjection.zero (H := H)).toClm = 0 := rfl
+    rw [h0] at hcomp; exact hcomp.symm
+
+  have h_step_comp : ∀ (p : ℕ) (y : H),
+      (stepApprox E f p) ((stepApprox E g p) y) =
+      (stepApprox E (f * g) p) y := by
+    intro p y
+    -- Expand stepApprox as a CLM sum applied to y
+    change (stepApprox E f p) ((stepApprox E g p) y) = (stepApprox E (f * g) p) y
+    -- stepApprox E f p = ∑_k f_k • E(I_k)  (as CLMs)
+    -- stepApprox E g p = ∑_j g_j • E(I_j)  (as CLMs)
+    -- stepApprox E (f*g) p = ∑_k (fg)_k • E(I_k)  (as CLMs)
+    -- (∑ f_k • E(I_k)) applied to ((∑ g_j • E(I_j)) y)
+    -- = ∑_k f_k • E(I_k) (∑_j g_j • E(I_j) y)
+    -- = ∑_k ∑_j f_k • g_j • E(I_k)(E(I_j) y)   (by map_sum, map_smul)
+    -- = ∑_k f_k * g_k • E(I_k) y   (by PVM orthogonality on the diagonal)
+    set s := Finset.range (2 * p)
+    -- Step 1: LHS = ∑_k f_k • E(I_k) (∑_j g_j • E(I_j) y)
+    have h1 : (stepApprox E f p) ((stepApprox E g p) y) =
+        Finset.sum s (fun k =>
+          (f ((-(p : ℤ) + k : ℤ) : ℝ)) •
+          (E.proj (Ico ((-(p : ℤ) + k : ℤ) : ℝ) ((-(p : ℤ) + k : ℤ) + 1 : ℝ))).toClm
+          ((stepApprox E g p) y)) := by
+      unfold stepApprox; rw [ContinuousLinearMap.sum_apply]
+      apply Finset.sum_congr rfl; intro k _; rw [ContinuousLinearMap.smul_apply]
+    -- Step 2: Expand inner application
+    have h2 : ∀ k, (E.proj (Ico ((-(p : ℤ) + k : ℤ) : ℝ) ((-(p : ℤ) + k : ℤ) + 1 : ℝ))).toClm
+        ((stepApprox E g p) y) =
+        Finset.sum s (fun j =>
+          (g ((-(p : ℤ) + j : ℤ) : ℝ)) •
+          (E.proj (Ico ((-(p : ℤ) + k : ℤ) : ℝ) ((-(p : ℤ) + k : ℤ) + 1 : ℝ))).toClm
+          ((E.proj (Ico ((-(p : ℤ) + j : ℤ) : ℝ) ((-(p : ℤ) + j : ℤ) + 1 : ℝ))).toClm y)) := by
+      intro k; unfold stepApprox; rw [ContinuousLinearMap.sum_apply]; simp_rw [ContinuousLinearMap.smul_apply]
+      rw [map_sum]; apply Finset.sum_congr rfl; intro j _; rw [map_smul]
+    -- Step 3: RHS
+    have h3 : (stepApprox E (f * g) p) y =
+        Finset.sum s (fun k =>
+          (f ((-(p : ℤ) + k : ℤ) : ℝ) * g ((-(p : ℤ) + k : ℤ) : ℝ)) •
+          (E.proj (Ico ((-(p : ℤ) + k : ℤ) : ℝ) ((-(p : ℤ) + k : ℤ) + 1 : ℝ))).toClm y) := by
+      unfold stepApprox; rw [ContinuousLinearMap.sum_apply]
+      apply Finset.sum_congr rfl; intro k _
+      rw [ContinuousLinearMap.smul_apply]; simp [Pi.mul_apply]
+    rw [h1, h3]
+    apply Finset.sum_congr rfl; intro k hk
+    rw [h2 k, Finset.smul_sum]
+    simp_rw [smul_smul]
+    rw [Finset.sum_eq_single_of_mem k hk]
+    · congr 1; exact (E.proj _).apply_apply y
+    · intro j _ hjk
+      rw [show (E.proj _).toClm ((E.proj _).toClm y) =
+          ((E.proj _).toClm.comp (E.proj _).toClm) y from rfl,
+          h_proj_zero p k j (Ne.symm hjk)]
+      simp
+
+  -- Now pass to the limit. Goal: pvmIntegralOp f ∘ pvmIntegralOp g = pvmIntegralOp (fg)
+  -- Strategy: show both sides equal the same limit using h_step_comp.
+  ext x
+  simp only [ContinuousLinearMap.comp_apply]
+  -- pvmIntegralOp h x = lim_n (stepApprox E h n x) for any bounded h.
+  -- So it suffices to show: lim (stepApprox f n (lim (stepApprox g m x))) = lim (stepApprox (fg) n x)
+  -- Using h_step_comp: stepApprox f n (stepApprox g n x) = stepApprox (fg) n x
+  -- and the "double limit" argument.
+
+  -- Get the choose/spec for each function
+  let C_f := hf.choose; let hC_f := hf.choose_spec
+  have hC_f_nn : (0 : ℝ) ≤ C_f := le_trans (norm_nonneg (f 0)) (hC_f 0)
+  let C_g := hg.choose; let hC_g := hg.choose_spec
+  have hC_g_nn : (0 : ℝ) ≤ C_g := le_trans (norm_nonneg (g 0)) (hC_g 0)
+  let C_fg := (mul_bdd hf hg).choose; let hC_fg := (mul_bdd hf hg).choose_spec
+  have hC_fg_nn : (0 : ℝ) ≤ C_fg := le_trans (norm_nonneg ((f * g) 0)) (hC_fg 0)
+
+  -- stepApprox g n x → pvmIntegralOp g x (= lg)
+  obtain ⟨lg, hlg⟩ := cauchySeq_tendsto_of_complete
+    (cauchySeq_stepApprox E g C_g hC_g_nn hC_g x)
+  -- stepApprox f n lg → pvmIntegralOp f lg (= lfg_comp)
+  obtain ⟨lfg_comp, hlfg_comp⟩ := cauchySeq_tendsto_of_complete
+    (cauchySeq_stepApprox E f C_f hC_f_nn hC_f lg)
+  -- stepApprox (fg) n x → pvmIntegralOp (fg) x (= lfg)
+  obtain ⟨lfg, hlfg⟩ := cauchySeq_tendsto_of_complete
+    (cauchySeq_stepApprox E (f * g) C_fg hC_fg_nn hC_fg x)
+
+  -- pvmIntegralOp g x = lg
+  have hlg_eq : (pvmIntegralOp E g hg) x = lg := by
+    show (pvmIntegralMap E g C_g hC_g_nn hC_g).mkContinuous C_g
+      (norm_pvmIntegralMap_le E g C_g hC_g_nn hC_g) x = lg
+    simp only [LinearMap.mkContinuous_apply]; exact hlg.limUnder_eq
+  -- pvmIntegralOp f lg = lfg_comp
+  have hlfg_comp_eq : (pvmIntegralOp E f hf) lg = lfg_comp := by
+    show (pvmIntegralMap E f C_f hC_f_nn hC_f).mkContinuous C_f
+      (norm_pvmIntegralMap_le E f C_f hC_f_nn hC_f) lg = lfg_comp
+    simp only [LinearMap.mkContinuous_apply]; exact hlfg_comp.limUnder_eq
+  -- pvmIntegralOp (fg) x = lfg
+  have hlfg_eq : (pvmIntegralOp E (f * g) (mul_bdd hf hg)) x = lfg := by
+    show (pvmIntegralMap E (f * g) C_fg hC_fg_nn hC_fg).mkContinuous C_fg
+      (norm_pvmIntegralMap_le E (f * g) C_fg hC_fg_nn hC_fg) x = lfg
+    simp only [LinearMap.mkContinuous_apply]; exact hlfg.limUnder_eq
+
+  -- Goal: pvmIntegralOp f (pvmIntegralOp g x) = pvmIntegralOp (fg) x
+  rw [hlg_eq, hlfg_comp_eq, hlfg_eq]
+  -- Goal: lfg_comp = lfg
+  -- Show stepApprox f n (stepApprox g n x) → lfg_comp (double limit)
+  have h_comp_tends : Filter.Tendsto
+      (fun n => (stepApprox E f n) ((stepApprox E g n) x))
+      Filter.atTop (nhds lfg_comp) := by
+    have h_split : ∀ n, (stepApprox E f n) ((stepApprox E g n) x) =
+        (stepApprox E f n) lg + (stepApprox E f n) ((stepApprox E g n) x - lg) := by
+      intro n; rw [← map_add, add_sub_cancel]
+    have h_error_tends : Filter.Tendsto
+        (fun n => (stepApprox E f n) ((stepApprox E g n) x - lg))
+        Filter.atTop (nhds 0) := by
+      rw [Metric.tendsto_atTop]
+      intro ε hε
+      have hCf'_pos : 0 < max C_f 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
+      rw [Metric.tendsto_atTop] at hlg
+      obtain ⟨N, hN⟩ := hlg (ε / max C_f 1) (div_pos hε hCf'_pos)
+      exact ⟨N, fun n hn => by
+        rw [dist_zero_right]
+        calc ‖(stepApprox E f n) ((stepApprox E g n) x - lg)‖
+            ≤ max C_f 1 * ‖(stepApprox E g n) x - lg‖ := by
+              exact le_trans (norm_stepApprox_le E f C_f hC_f_nn hC_f n _)
+                (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
+          _ < max C_f 1 * (ε / max C_f 1) := by
+              apply mul_lt_mul_of_pos_left _ hCf'_pos
+              rw [← dist_eq_norm]; exact hN n hn
+          _ = ε := mul_div_cancel₀ ε (ne_of_gt hCf'_pos)⟩
+    rw [show nhds lfg_comp = nhds (lfg_comp + 0) from by rw [add_zero]]
+    exact Filter.Tendsto.congr (fun n => (h_split n).symm) (hlfg_comp.add h_error_tends)
+  -- Show stepApprox f n (stepApprox g n x) → lfg (by h_step_comp + hlfg)
+  have h_comp_eq : Filter.Tendsto
+      (fun n => (stepApprox E f n) ((stepApprox E g n) x))
+      Filter.atTop (nhds lfg) :=
+    Filter.Tendsto.congr (fun n => (h_step_comp n x).symm) hlfg
+  -- By uniqueness of limits: lfg_comp = lfg
+  exact tendsto_nhds_unique h_comp_tends h_comp_eq
 
 /-- The conjugate of a bounded function is bounded. -/
 theorem conj_bdd {f : ℝ → ℂ}
