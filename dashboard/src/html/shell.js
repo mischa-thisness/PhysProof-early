@@ -1276,6 +1276,133 @@ function getNodeStyle(node, isSelected) {
   };
 }
 
+function renderListView() {
+  if (!NODES || NODES.length === 0) {
+    return '<div class="graph-list-view"><div class="graph-list-empty">No nodes loaded</div></div>';
+  }
+  var phases = {};
+  NODES.forEach(function(n) {
+    var p = n.phase || 0;
+    if (!phases[p]) phases[p] = [];
+    phases[p].push(n);
+  });
+  var html = '<div class="graph-list-view">';
+  Object.keys(phases).sort(function(a,b){return a-b;}).forEach(function(p) {
+    html += '<div class="graph-list-phase">'
+      + 'Phase ' + p + ': ' + esc(PHASE_NAMES[p] || '') + '</div>';
+    phases[p].forEach(function(n) {
+      var style = getNodeStyle(n);
+      var statusText = n.status === 'done' ? 'done'
+        : n.sorry > 0 ? n.sorry + ' sorry' : (n.status || 'planned');
+      html += '<div class="graph-list-item" data-node="' + esc(n.id) + '">'
+        + '<span class="graph-list-dot" style="background:' + style.stroke + '"></span>'
+        + '<span class="graph-list-name">' + esc(n.label) + '</span>'
+        + '<span class="graph-list-status" style="color:' + style.stroke + '">'
+        + esc(statusText) + '</span></div>';
+    });
+  });
+  html += '</div>';
+  return html;
+}
+
+function bindListViewHandlers() {
+  document.querySelectorAll('.graph-list-item').forEach(function(el) {
+    el.addEventListener('click', function() {
+      var nodeId = el.getAttribute('data-node');
+      if (nodeId) {
+        selectedNode = NODE_MAP[nodeId] || null;
+        syncAPP();
+        renderDetailInDrawer();
+        openDrawer();
+      }
+    });
+  });
+}
+
+function renderDetailInDrawer() {
+  var drawerContent = document.getElementById('detail-drawer-content');
+  if (!drawerContent || !selectedNode) return;
+  var node = NODE_MAP[selectedNode.id || selectedNode];
+  if (!node) { drawerContent.innerHTML = '<div class="detail-empty">Node not found</div>'; return; }
+
+  // Trigger normal renderDetail which populates #detail-panel
+  var tempPanel = document.getElementById('detail-panel');
+  if (tempPanel) {
+    renderDetail();
+    // Copy the rendered HTML to the drawer
+    drawerContent.innerHTML = tempPanel.innerHTML;
+  }
+}
+
+function openDrawer() {
+  var drawer = document.getElementById('detail-drawer');
+  var scrim = document.getElementById('detail-drawer-scrim');
+  if (drawer) {
+    drawer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  if (scrim) scrim.classList.add('visible');
+}
+
+function closeDrawer() {
+  var drawer = document.getElementById('detail-drawer');
+  var scrim = document.getElementById('detail-drawer-scrim');
+  if (drawer) {
+    drawer.classList.remove('open');
+    drawer.style.transform = '';
+    document.body.style.overflow = '';
+  }
+  if (scrim) scrim.classList.remove('visible');
+}
+
+function initDrawer() {
+  var drawer = document.getElementById('detail-drawer');
+  var scrim = document.getElementById('detail-drawer-scrim');
+  if (!drawer) return;
+
+  // Scrim click closes drawer
+  if (scrim) {
+    scrim.addEventListener('click', function() { closeDrawer(); });
+  }
+
+  // Swipe-to-dismiss on handle area
+  var handleArea = drawer.querySelector('.detail-drawer-handle-area');
+  if (!handleArea) return;
+  var startY = 0;
+  var currentY = 0;
+  var isDragging = false;
+
+  handleArea.addEventListener('touchstart', function(e) {
+    startY = e.touches[0].clientY;
+    currentY = startY;
+    isDragging = true;
+    drawer.style.transition = 'none';
+  });
+
+  drawer.addEventListener('touchmove', function(e) {
+    if (!isDragging) return;
+    currentY = e.touches[0].clientY;
+    var dy = Math.max(0, currentY - startY);
+    drawer.style.transform = 'translateY(' + dy + 'px)';
+  });
+
+  drawer.addEventListener('touchend', function() {
+    if (!isDragging) return;
+    isDragging = false;
+    drawer.style.transition = 'transform 300ms ease';
+    if (currentY - startY > 100) {
+      closeDrawer();
+    } else {
+      drawer.style.transform = '';
+    }
+  });
+
+  // Prevent touch events on drawer from propagating to background
+  drawer.addEventListener('touchmove', function(e) {
+    e.stopPropagation();
+  }, { passive: true });
+}
+
 function renderGraphView() {
   var content = document.getElementById('content');
 
@@ -1291,12 +1418,24 @@ function renderGraphView() {
     + '</div>'
     + '</div>';
 
+  // Add list view (visible on phone only via CSS)
+  html += renderListView();
+
+  // Add drawer (visible on phone/tablet only via CSS)
+  html += '<div class="detail-drawer-scrim" id="detail-drawer-scrim"></div>'
+    + '<div class="detail-drawer" id="detail-drawer">'
+    + '<div class="detail-drawer-handle-area"><div class="detail-drawer-handle"></div></div>'
+    + '<div class="detail-drawer-content" id="detail-drawer-content">'
+    + '<div class="detail-empty">Tap a node to see details</div>'
+    + '</div></div>';
+
   content.innerHTML = html;
 
   renderGraph();
   renderDetail();
   renderLegend();
-
+  initDrawer();
+  bindListViewHandlers();
 }
 
 function renderGraph() {
@@ -1805,6 +1944,13 @@ function renderGraph() {
       syncAPP();
       updateSelection();
       renderDetail();
+      // Open drawer on phone/tablet for node details
+      if (selectedNode) {
+        renderDetailInDrawer();
+        openDrawer();
+      } else {
+        closeDrawer();
+      }
     }
     el.addEventListener("click", selectNode);
     el.addEventListener("keydown", function(e) {
@@ -2239,6 +2385,8 @@ function renderDetail() {
       if (target) {
         selectedNode = target;
         renderDetail();
+        renderDetailInDrawer();
+        openDrawer();
         renderGraph();
       }
     });

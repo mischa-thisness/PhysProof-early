@@ -59,4 +59,126 @@ export const COMPONENT_CSS = `
     padding: 12px;
   }
 }
+
+/* === Categorized List View (phone only, replaces SVG graph) === */
+.graph-list-view {
+  display: none;
+}
+@media (max-width: 599px) {
+  .graph-list-view { display: block; overflow-y: auto; }
+  .graph-wrap { display: none !important; }
+
+  .graph-list-phase {
+    padding: 8px 12px;
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text3);
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .graph-list-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    min-height: 44px;
+    border-bottom: 1px solid color-mix(in srgb, var(--heading-color) 3%, transparent);
+    cursor: pointer;
+  }
+  .graph-list-item:active {
+    background: var(--bg2);
+  }
+  .graph-list-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .graph-list-name {
+    font-size: 12px;
+    color: var(--text);
+    flex: 1;
+  }
+  .graph-list-status {
+    font-size: 9px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .graph-list-empty {
+    padding: 40px 16px;
+    text-align: center;
+    color: var(--text3);
+    font-size: 11px;
+  }
+}
+
+/* === Bottom Drawer (phone + tablet, for node details) === */
+.detail-drawer-scrim {
+  display: none;
+}
+.detail-drawer {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .detail-drawer-scrim {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.15);
+    z-index: 90;
+  }
+  .detail-drawer-scrim.visible {
+    display: block;
+  }
+  .detail-drawer {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-height: 55vh;
+    background: var(--bg1);
+    border-top: 1px solid var(--border3);
+    border-radius: 12px 12px 0 0;
+    z-index: 95;
+    transform: translateY(100%);
+    transition: transform 300ms ease;
+    overflow-y: auto;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+  }
+  .detail-drawer.open {
+    transform: translateY(0);
+  }
+  .detail-drawer-handle {
+    width: 36px;
+    height: 4px;
+    background: var(--border3);
+    border-radius: 2px;
+    margin: 8px auto;
+    cursor: grab;
+  }
+  .detail-drawer-handle-area {
+    padding: 12px 0 4px;
+    display: flex;
+    justify-content: center;
+    min-height: 44px;
+    align-items: center;
+  }
+  /* Hide the sidebar detail panel on tablet/phone -- drawer replaces it */
+  .right-sidebar .detail-panel { display: none; }
+}
+@media (max-width: 599px) {
+  .detail-drawer {
+    max-height: 50vh;
+    bottom: 52px;
+  }
+  .detail-drawer-scrim.visible {
+    bottom: 52px;
+  }
+}
 `;
