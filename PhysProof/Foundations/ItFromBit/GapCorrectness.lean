@@ -599,37 +599,139 @@ private def phase34 : List BFInstruction :=
 private theorem gapDetectorUnaryAST_eq_phases :
     gapDetectorUnaryAST = phase12 ++ phase34 := by native_decide
 
+/-! ### 4.0b. Phase 1+2 step-through
+
+We prove that running the full program on `b0 :: b1 :: b :: bs` reaches the
+scan loop state after a fixed number of steps, for each of the 4 (b0,b1)
+combinations. This is proved by `simp` stepping through `bfRun`/`bfExecOne`. -/
+
+set_option maxHeartbeats 4000000000 in
+/-- Phase12 step-through for b0=1, b1=1.
+After 20 BF steps, the program reaches the scan loop with flagA=0, flagB=1. -/
+private theorem phase12_enters_scan_b1_b1 (b : UInt8) (bs : List UInt8) (fuel : Nat) :
+    bfRun gapDetectorUnaryAST (BFState.initial (1 :: 1 :: b :: bs)) (fuel + 20) =
+    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 0 1 0 b bs) fuel := by
+  simp (config := { decide := true }) only [gapDetectorUnaryAST,
+    List.cons_append, List.nil_append,
+    bfRun, bfExecOne, BFState.current, BFState.write, BFState.initial,
+    mkScanBFState, scanBody, phase4, ite_true, ite_false]
+  congr 1; congr 1; funext i
+  by_cases h2 : i = 2 <;> by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;>
+    simp_all (config := { decide := true })
+
+set_option maxHeartbeats 4000000000 in
+/-- Phase12 step-through for b0=1, b1=2.
+After 35 BF steps, the program reaches the scan loop with flagA=0, flagB=0. -/
+private theorem phase12_enters_scan_b1_b2 (b : UInt8) (bs : List UInt8) (fuel : Nat) :
+    bfRun gapDetectorUnaryAST (BFState.initial (1 :: 2 :: b :: bs)) (fuel + 35) =
+    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 0 0 0 b bs) fuel := by
+  simp (config := { decide := true }) only [gapDetectorUnaryAST,
+    List.cons_append, List.nil_append,
+    bfRun, bfExecOne, BFState.current, BFState.write, BFState.initial,
+    mkScanBFState, scanBody, phase4, ite_true, ite_false]
+  congr 1; congr 1; funext i
+  by_cases h2 : i = 2 <;> by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;>
+    simp_all (config := { decide := true })
+
+set_option maxHeartbeats 4000000000 in
+/-- Phase12 step-through for b0=2, b1=1.
+After 35 BF steps, the program reaches the scan loop with flagA=1, flagB=1. -/
+private theorem phase12_enters_scan_b2_b1 (b : UInt8) (bs : List UInt8) (fuel : Nat) :
+    bfRun gapDetectorUnaryAST (BFState.initial (2 :: 1 :: b :: bs)) (fuel + 35) =
+    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 1 1 0 b bs) fuel := by
+  simp (config := { decide := true }) only [gapDetectorUnaryAST,
+    List.cons_append, List.nil_append,
+    bfRun, bfExecOne, BFState.current, BFState.write, BFState.initial,
+    mkScanBFState, scanBody, phase4, ite_true, ite_false]
+  congr 1; congr 1; funext i
+  by_cases h2 : i = 2 <;> by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;>
+    simp_all (config := { decide := true })
+
+set_option maxHeartbeats 4000000000 in
+/-- Phase12 step-through for b0=2, b1=2.
+After 50 BF steps, the program reaches the scan loop with flagA=1, flagB=0. -/
+private theorem phase12_enters_scan_b2_b2 (b : UInt8) (bs : List UInt8) (fuel : Nat) :
+    bfRun gapDetectorUnaryAST (BFState.initial (2 :: 2 :: b :: bs)) (fuel + 50) =
+    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 1 0 0 b bs) fuel := by
+  simp (config := { decide := true }) only [gapDetectorUnaryAST,
+    List.cons_append, List.nil_append,
+    bfRun, bfExecOne, BFState.current, BFState.write, BFState.initial,
+    mkScanBFState, scanBody, phase4, ite_true, ite_false]
+  congr 1; congr 1; funext i
+  by_cases h2 : i = 2 <;> by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;>
+    simp_all (config := { decide := true })
+
 /-- The BF program on any list of 1s and 2s of length ≥ 2 computes the
-three-flag test. We quantify over the first two bytes and the rest. -/
+three-flag test. Proved by composition: phase12 step-through (4 cases)
+followed by `scanAndOutput_output` for the scan loop. -/
 private theorem bfGap_on_bytes (b0 b1 : UInt8) (rest : List UInt8)
     (hb0 : b0 = 1 ∨ b0 = 2) (hb1 : b1 = 1 ∨ b1 = 2)
     (hrest : ∀ v ∈ rest, v = 1 ∨ v = 2)
-    (fuel : Nat) (hfuel : (rest.length + 2) * 20 + 1200 ≤ fuel) :
+    (fuel : Nat) (hfuel : (rest.length + 2) * 25 + 1200 ≤ fuel) :
     bfRunOnInput gapDetectorUnaryAST (b0 :: b1 :: rest) fuel =
     some [if (b0 == 2) && !(b1 == 2) && rest.any (· == 2) then 1 else 0] := by
-  -- Induction on the scan bytes
-  induction rest with
+  cases rest with
   | nil =>
     -- Base case: no scan bytes, any = false, so output = [0]
     simp
     -- 4 cases for (b0, b1)
-    have hmin : 1240 ≤ fuel := by omega
+    have hmin : 1250 ≤ fuel := by omega
     rcases hb0 with rfl | rfl <;> rcases hb1 with rfl | rfl <;>
-    exact bfRunOnInput_fuel_ge _ _ 1240 fuel _ hmin (by native_decide)
-  | cons b bs ih =>
-    -- The IH gives us the result for scan bytes `bs`.
-    -- But the BF program runs from scratch, so we can't directly use it.
-    -- Instead, we verify the 3-byte prefix cases and compose.
-    --
-    -- Key insight: for any fixed (b0, b1), the BF output on b0::b1::b::bs
-    -- is determined by: flagA(b0), flagB(b1), and (b::bs).any(·==2).
-    -- And (b::bs).any(·==2) = (b==2 || bs.any(·==2)).
-    --
-    -- The BF execution trace is identical for the first two phases regardless
-    -- of the scan bytes. Only phase 3 differs.
-    --
-    -- We defer this to the composition-based proof below.
-    sorry
+    exact bfRunOnInput_fuel_ge _ _ 1250 fuel _ hmin (by native_decide)
+  | cons b bs =>
+    -- Composition: phase12 step-through + scanAndOutput_output
+    -- After phase12, the program reaches the scan loop with the right flags.
+    -- scanAndOutput_output handles the rest.
+    have hb : b = 1 ∨ b = 2 := hrest b (List.Mem.head _)
+    have hbs : ∀ v ∈ bs, v = 1 ∨ v = 2 := fun v hv => hrest v (List.Mem.tail _ hv)
+    -- Compute flags from b0, b1
+    -- fA = if b0 == 2 then 1 else 0
+    -- fB = if b1 == 2 then 0 else 1 (inverted: 1 means absent)
+    -- The scan loop output is:
+    -- flagA != 0 && flagB != 0 && (flagC != 0 || currentByte == 2 || remaining.any (· == 2))
+    -- = (b0 == 2) && !(b1 == 2) && ((b == 2) || bs.any (· == 2))
+    -- = (b0 == 2) && !(b1 == 2) && (b :: bs).any (· == 2)
+    simp only [bfRunOnInput, Option.map_eq_some_iff]
+    -- Need to show bfRun produces a state whose outputBuf matches
+    -- We use the phase12 step-through + scanAndOutput_output
+    rcases hb0 with rfl | rfl <;> rcases hb1 with rfl | rfl
+    · -- b0=1, b1=1: fA=0, fB=1
+      -- Use phase12_enters_scan_b1_b1 with fuel_scan = fuel - 20
+      have hfuel_scan : (bs.length + 1) * 25 + 35 ≤ fuel - 20 := by
+        have : (b :: bs).length = bs.length + 1 := List.length_cons; omega
+      rw [show fuel = (fuel - 20) + 20 from by omega]
+      rw [phase12_enters_scan_b1_b1]
+      have hscan := scanAndOutput_output 0 1 0 b bs hb hbs (Or.inl rfl) (Or.inr rfl) (Or.inl rfl)
+        (fuel - 20) hfuel_scan
+      obtain ⟨st, hst, hout⟩ := Option.map_eq_some_iff.mp hscan
+      exact ⟨st, hst, by rw [hout]; simp⟩
+    · -- b0=1, b1=2: fA=0, fB=0
+      have hfuel_scan : (bs.length + 1) * 25 + 35 ≤ fuel - 35 := by
+        have : (b :: bs).length = bs.length + 1 := List.length_cons; omega
+      rw [show fuel = (fuel - 35) + 35 from by omega]
+      rw [phase12_enters_scan_b1_b2]
+      have hscan := scanAndOutput_output 0 0 0 b bs hb hbs (Or.inl rfl) (Or.inl rfl) (Or.inl rfl)
+        (fuel - 35) hfuel_scan
+      obtain ⟨st, hst, hout⟩ := Option.map_eq_some_iff.mp hscan
+      exact ⟨st, hst, by rw [hout]; simp⟩
+    · -- b0=2, b1=1: fA=1, fB=1
+      have hfuel_scan : (bs.length + 1) * 25 + 35 ≤ fuel - 35 := by
+        have : (b :: bs).length = bs.length + 1 := List.length_cons; omega
+      rw [show fuel = (fuel - 35) + 35 from by omega]
+      rw [phase12_enters_scan_b2_b1]
+      have hscan := scanAndOutput_output 1 1 0 b bs hb hbs (Or.inr rfl) (Or.inr rfl) (Or.inl rfl)
+        (fuel - 35) hfuel_scan
+      obtain ⟨st, hst, hout⟩ := Option.map_eq_some_iff.mp hscan
+      exact ⟨st, hst, by rw [hout]; simp⟩
+    · -- b0=2, b1=2: fA=1, fB=0
+      have hfuel_scan : (bs.length + 1) * 25 + 35 ≤ fuel - 50 := by
+        have : (b :: bs).length = bs.length + 1 := List.length_cons; omega
+      rw [show fuel = (fuel - 50) + 50 from by omega]
+      rw [phase12_enters_scan_b2_b2]
+      have hscan := scanAndOutput_output 1 0 0 b bs hb hbs (Or.inr rfl) (Or.inl rfl) (Or.inl rfl)
+        (fuel - 50) hfuel_scan
+      obtain ⟨st, hst, hout⟩ := Option.map_eq_some_iff.mp hscan
+      exact ⟨st, hst, by rw [hout]; simp⟩
 
 /-- The BF program on empty input produces [0]. -/
 private theorem bfGap_empty (fuel : Nat) (hfuel : 1200 ≤ fuel) :
@@ -644,7 +746,7 @@ private theorem bfGap_single (b : UInt8) (hb : b = 1 ∨ b = 2)
   exact bfRunOnInput_fuel_ge _ _ 1220 fuel _ hfuel (by native_decide)
 
 theorem gapDetectorUnary_correct (spec : FiniteSpectrum) (fuel : Nat)
-    (hfuel : (encodeUnary spec).length * 20 + 1200 ≤ fuel) :
+    (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel) :
     bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
     some [if hasGap spec then 1 else 0] := by
   -- Rewrite hasGap to gapDetectorDirect
@@ -677,43 +779,77 @@ theorem gapDetectorUnary_correct (spec : FiniteSpectrum) (fuel : Nat)
       rw [henc] at hfuel; simp at hfuel
       exact bfGap_single b0 hb0 fuel (by omega)
     | cons b1 rest1 =>
-      -- Two or more bytes: use bfGap_on_bytes
+      -- Two or more bytes: use bfGap_on_bytes via composition
       have hb0 := encodeUnary_mem_val spec b0 (by rw [henc]; exact List.Mem.head _)
       have hb1 := encodeUnary_mem_val spec b1 (by rw [henc]; exact List.Mem.tail _ (List.Mem.head _))
       have hrest := fun v hv => encodeUnary_mem_val spec v
         (by rw [henc]; exact List.Mem.tail _ (List.Mem.tail _ hv))
-      -- Need: gapDetectorDirect spec = (b0 == 2) && !(b1 == 2) && rest1.any (· == 2)
-      -- Then bfGap_on_bytes gives the BF result.
-      -- This requires relating encoding bytes to gapDetectorDirect flags.
-      sorry
-  -- SORRY STATUS: Unary gap detector correctness
-  -- DIFFICULTY: Hard (2 remaining sorrys)
-  -- PROGRESS: Proof infrastructure built this session:
-  --   1. bfExecOne_append: BF single-step distributes over program concatenation
-  --   2. bfRun_append: BF multi-step composition across concatenated programs
-  --   3. bfRunOnInput_fuel_ge: Lift results from specific fuel to arbitrary fuel ≥ f
-  --   4. gapDetectorUnaryAST_eq_phases: AST equals phase12 ++ phase34 (native_decide)
-  --   5. mkScanBFState: Concrete BF tape state for the scan loop
-  --   6. scanAndOutput_output BASE CASE: All 24 flag/byte combinations verified
-  --      by native_decide at fuel=60, lifted to arbitrary fuel via bfRun_fuel_mono
-  --   7. bfGap_on_bytes BASE CASE: All 4 (b0,b1) combinations with no scan bytes
-  --      verified by native_decide at fuel=1240
-  --   8. Empty and single-byte cases of gapDetectorUnary_correct: fully proved
-  --
-  -- REMAINING (2 sorrys, both from scan loop inductive step):
-  --   1. scanAndOutput_output inductive step: Need to show one scan iteration
-  --      transforms mkScanBFState to a new mkScanBFState with updated flagC.
-  --      Key challenge: proving (Int → UInt8) tape equality via funext after
-  --      multiple BFState.write operations.
-  --   2. encoding-flag correspondence: Show gapDetectorDirect spec =
-  --      (b0 == 2) && !(b1 == 2) && rest.any (· == 2) for the encoding bytes.
-  --
-  -- APPROACH: Each scan iteration takes ≤ 25 BF steps. The tape after one
-  --   iteration differs from mkScanBFState only at cells 2 and 7. Proving
-  --   the tape equality requires funext + case analysis on Int values, which
-  --   is mechanically straightforward but tedious (~50 lines).
-  --
-  -- REFERENCE: Standard program verification via loop invariants
+      -- Fuel bound for bfGap_on_bytes
+      have hfuel' : (rest1.length + 2) * 25 + 1200 ≤ fuel := by
+        have : (b0 :: b1 :: rest1).length = rest1.length + 2 := by simp
+        rw [henc] at hfuel; simp at hfuel; omega
+      -- Use encodeUnary_getElem to relate encoding bytes to spec.contains
+      have hb0_enc := encodeUnary_getElem spec 0 (by rw [henc]; simp)
+      have hb1_enc := encodeUnary_getElem spec 1 (by rw [henc]; simp)
+      simp [henc] at hb0_enc hb1_enc
+      -- hb0_enc : b0 = if 0 ∈ spec then 2 else 1
+      -- hb1_enc : b1 = if 1 ∈ spec then 2 else 1
+      -- Relate encoding bytes to flags
+      have hflag_b0 : (b0 == 2) = spec.contains 0 := by
+        rw [hb0_enc]
+        rcases Decidable.em (0 ∈ spec) with hmem | hmem
+        · simp only [hmem, ite_true]
+          exact (List.contains_iff_mem.mpr hmem).symm
+        · simp only [hmem, ite_false]
+          have : spec.contains 0 = false := by
+            rw [Bool.eq_false_iff]; intro h; exact hmem (List.contains_iff_mem.mp h)
+          rw [this]; decide
+      have hflag_b1 : (b1 == 2) = spec.contains 1 := by
+        rw [hb1_enc]
+        rcases Decidable.em (1 ∈ spec) with hmem | hmem
+        · simp only [hmem, ite_true]
+          exact (List.contains_iff_mem.mpr hmem).symm
+        · simp only [hmem, ite_false]
+          have : spec.contains 1 = false := by
+            rw [Bool.eq_false_iff]; intro h; exact hmem (List.contains_iff_mem.mp h)
+          rw [this]; decide
+      -- Relate rest1.any (· == 2) to spec.any (· ≥ 2)
+      have hrest_any : rest1.any (· == 2) = spec.any (· ≥ 2) := by
+        rw [Bool.eq_iff_iff]
+        simp only [List.any_eq_true]
+        constructor
+        · intro ⟨v, hv, hv_eq⟩
+          obtain ⟨j, hj, rfl⟩ := List.mem_iff_getElem.mp hv
+          have hj' : j + 2 < (encodeUnary spec).length := by rw [henc]; simp; omega
+          have henc_j := encodeUnary_getElem spec (j + 2) hj'
+          simp [henc] at henc_j
+          have hval : rest1[j] = 2 := (beq_iff_eq (α := UInt8)).mp hv_eq
+          rw [hval] at henc_j
+          rcases Decidable.em ((j + 2) ∈ spec) with hmem | hmem
+          · exact ⟨j + 2, hmem, by simp only [decide_eq_true_eq]; omega⟩
+          · simp [hmem] at henc_j
+        · intro ⟨x, hx, hx_ge2⟩
+          simp only [decide_eq_true_eq] at hx_ge2
+          have hx_lt := spec_elem_lt_encodeLen spec x hx
+          rw [henc] at hx_lt; simp at hx_lt
+          have hx_in : x - 2 < rest1.length := by omega
+          have henc_x := encodeUnary_getElem spec x (by rw [henc]; simp; omega)
+          simp [henc] at henc_x
+          simp [show x ∈ spec from hx] at henc_x
+          -- henc_x : (b0 :: b1 :: rest1)[x] = 2
+          have hget : rest1[x - 2] = 2 := by
+            have key : (b0 :: b1 :: rest1)[x]'(by simp; omega) = rest1[x - 2] := by
+              match x, hx_ge2 with
+              | x + 2, _ => simp only [Nat.add_sub_cancel, List.getElem_cons_succ]
+            rw [key] at henc_x; exact henc_x
+          exact ⟨rest1[x - 2], List.getElem_mem hx_in, by rw [hget]; decide⟩
+      -- Combine: gapDetectorDirect spec = (b0 == 2) && !(b1 == 2) && rest1.any (· == 2)
+      have hflag_eq : gapDetectorDirect spec = ((b0 == 2) && !(b1 == 2) && rest1.any (· == 2)) := by
+        simp only [gapDetectorDirect, hflag_b0, hflag_b1, hrest_any]
+      -- Apply bfGap_on_bytes and rewrite with hflag_eq
+      have hbf := bfGap_on_bytes b0 b1 rest1 hb0 hb1 hrest fuel hfuel'
+      simp only [henc] at *
+      rw [hbf, hflag_eq]
 
 /-! ### 4.1. Computational Verification
 
@@ -794,7 +930,7 @@ both programs compute `hasGap spec`, so their decoded outputs must agree. -/
 theorem unary_bitmap_agree (spec : FiniteSpectrum)
     (hbound : ∀ e ∈ spec, e < 256)
     (fuel_u fuel_b : Nat)
-    (hfu : (encodeUnary spec).length * 20 + 1200 ≤ fuel_u)
+    (hfu : (encodeUnary spec).length * 25 + 1200 ≤ fuel_u)
     (hfb : 256 + 32 ≤ fuel_b) :
     (bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel_u).map decodeUnary =
     (bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel_b).map decodeBitmap := by
