@@ -176,25 +176,86 @@ noncomputable def poincareActTestFn (g : PoincareCover) (f : SchwartzSpace4) :
       (affineMap ((WithLp.equiv 2 (Fin 4 → ℝ)) x))
   { toFun := f.toFun ∘ eucAffine
     smooth' := by
-      sorry
-      -- SORRY STATUS: Smoothness of f ∘ (affine Poincare map)
-      -- DIFFICULTY: Medium
-      -- STRATEGY: The affine map x ↦ Λ⁻¹(x - a) is smooth (it's a
-      --   polynomial map, in fact affine). Composition of smooth functions
-      --   is smooth (ContDiff.comp). Need to show the WithLp equivalences
-      --   are smooth (they are identity maps on the underlying type).
-      -- REFERENCE: Standard analysis, ContDiff.comp
+      -- The affine Poincaré map eucAffine = e.symm ∘ (M · (· - a)) ∘ e
+      -- is smooth: it's a composition of a CLE, an affine map (linear + const), and a CLE.
+      -- f.toFun is smooth (Schwartz), so the composition is smooth.
+      set e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)
+      have haff : ContDiff ℝ (⊤ : ℕ∞) affineMap :=
+        (ContinuousLinearMap.contDiff (LinearMap.toContinuousLinearMap
+          Λ_inv.val.mulVecLin)).comp (contDiff_id.sub contDiff_const)
+      exact f.smooth'.comp (e.symm.contDiff.comp (haff.comp e.contDiff))
     decay' := by
-      sorry
-      -- SORRY STATUS: Schwartz decay of f ∘ (affine Poincare map)
-      -- DIFFICULTY: Medium-Hard
-      -- STRATEGY: The affine map x ↦ Λ⁻¹(x - a) is a diffeomorphism
-      --   of ℝ⁴ with ‖affineMap x‖ ~ ‖x‖ (since Λ⁻¹ is invertible).
-      --   Therefore ‖x‖^k * ‖D^n(f ∘ affineMap)(x)‖ is bounded by
-      --   C * ‖affineMap(x)‖^k' * ‖D^n f(affineMap(x))‖ which is
-      --   bounded by Schwartz decay of f. Uses chain rule for iterated
-      --   derivatives and norm equivalence ‖x‖ ≤ C(1 + ‖Λ⁻¹(x-a)‖).
-      -- REFERENCE: Schwartz, Théorie des distributions, Ch. VII
+      -- Strategy: build a SchwartzMap via Mathlib's compCLM (which handles the
+      -- Schwartz decay bound internally), then extract its decay' field.
+      -- compCLM needs: (1) eucAffine.HasTemperateGrowth, (2) an upper bound
+      -- ‖x‖ ≤ C * (1 + ‖eucAffine x‖)^k (proved using the inverse Lorentz map).
+      open Matrix in
+      set e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)
+      -- (1) HasTemperateGrowth: eucAffine = e.symm ∘ affineMap ∘ e
+      -- where affineMap = mulVecLin - const, all temperate growth.
+      have haff : affineMap.HasTemperateGrowth := by
+        show (fun x => Λ_inv.val.mulVec (x - a)).HasTemperateGrowth
+        have heq : (fun x : Fin 4 → ℝ => Λ_inv.val.mulVec (x - a)) =
+                   (fun x => Λ_inv.val.mulVecLin x - Λ_inv.val.mulVec a) := by
+          ext x; simp [mulVec_sub]
+        rw [heq]
+        exact ((LinearMap.toContinuousLinearMap Λ_inv.val.mulVecLin).hasTemperateGrowth).sub
+          (Function.HasTemperateGrowth.const _)
+      have htg : eucAffine.HasTemperateGrowth :=
+        e.symm.hasTemperateGrowth.comp (haff.comp e.hasTemperateGrowth)
+      -- (2) Upper bound: ‖x‖ ≤ C * (1 + ‖eucAffine x‖)
+      -- Uses the inverse Lorentz map: (Λ_inv⁻¹).val * Λ_inv.val = 1
+      -- so x can be recovered from eucAffine x via norm estimates.
+      suffices hub : ∃ (k : ℕ) (C : ℝ), ∀ x, ‖x‖ ≤ C * (1 + ‖eucAffine x‖) ^ k by
+        let g : SchwartzSpace4 := SchwartzMap.compCLM ℝ htg hub f
+        have hg : (g : EuclideanSpace ℝ (Fin 4) → ℝ) = f.toFun ∘ eucAffine :=
+          SchwartzMap.compCLM_apply ℝ htg hub f
+        intro k n
+        obtain ⟨C, hC⟩ := g.decay' k n
+        exact ⟨C, fun x => by
+          rw [show f.toFun ∘ eucAffine = (g : _) from hg.symm]; exact hC x⟩
+      -- Prove: ‖x‖ ≤ C * (1 + ‖eucAffine x‖) using operator norm chain
+      set Minv_clm := LinearMap.toContinuousLinearMap (Λ_inv⁻¹).val.mulVecLin
+      set Ma := Λ_inv.val.mulVec a
+      have hinv : ∀ v : Fin 4 → ℝ, (Λ_inv⁻¹).val.mulVec (Λ_inv.val.mulVec v) = v := by
+        intro v; rw [mulVec_mulVec, RestrictedLorentzGroup.inv_val]
+        rw [nonsing_inv_mul _ (by rw [Λ_inv.prop.2.1]; exact isUnit_one), one_mulVec]
+      have hMz : ∀ z : Fin 4 → ℝ, Λ_inv.val *ᵥ z = affineMap z + Ma := by
+        intro z; simp only [affineMap, Ma, mulVec_sub]; abel
+      have heu : ∀ x, e (eucAffine x) = affineMap (e x) := fun x => e.apply_symm_apply _
+      refine ⟨1, ‖e.symm.toContinuousLinearMap‖ * ‖Minv_clm‖ * ‖e.toContinuousLinearMap‖ +
+                 ‖e.symm.toContinuousLinearMap‖ * ‖Minv_clm‖ * ‖Ma‖ + 1, fun x => ?_⟩
+      rw [pow_one]
+      calc ‖x‖
+          = ‖e.symm (e x)‖ := by rw [e.symm_apply_apply]
+        _ ≤ ‖e.symm.toContinuousLinearMap‖ * ‖e x‖ :=
+            e.symm.toContinuousLinearMap.le_opNorm _
+        _ = ‖e.symm.toContinuousLinearMap‖ *
+            ‖(Λ_inv⁻¹).val.mulVec (Λ_inv.val.mulVec (e x))‖ := by rw [hinv]
+        _ ≤ ‖e.symm.toContinuousLinearMap‖ *
+            (‖Minv_clm‖ * ‖Λ_inv.val.mulVec (e x)‖) := by
+            gcongr; exact Minv_clm.le_opNorm _
+        _ = ‖e.symm.toContinuousLinearMap‖ *
+            (‖Minv_clm‖ * ‖affineMap (e x) + Ma‖) := by rw [hMz]
+        _ ≤ ‖e.symm.toContinuousLinearMap‖ *
+            (‖Minv_clm‖ * (‖affineMap (e x)‖ + ‖Ma‖)) := by
+            gcongr; exact norm_add_le _ _
+        _ = ‖e.symm.toContinuousLinearMap‖ *
+            (‖Minv_clm‖ * (‖e (eucAffine x)‖ + ‖Ma‖)) := by rw [heu]
+        _ ≤ ‖e.symm.toContinuousLinearMap‖ *
+            (‖Minv_clm‖ * (‖e.toContinuousLinearMap‖ * ‖eucAffine x‖ + ‖Ma‖)) := by
+            gcongr; exact e.toContinuousLinearMap.le_opNorm _
+        _ = ‖e.symm.toContinuousLinearMap‖ * ‖Minv_clm‖ * ‖e.toContinuousLinearMap‖ *
+              ‖eucAffine x‖ +
+            ‖e.symm.toContinuousLinearMap‖ * ‖Minv_clm‖ * ‖Ma‖ := by ring
+        _ ≤ (‖e.symm.toContinuousLinearMap‖ * ‖Minv_clm‖ * ‖e.toContinuousLinearMap‖ +
+             ‖e.symm.toContinuousLinearMap‖ * ‖Minv_clm‖ * ‖Ma‖ + 1) *
+            (1 + ‖eucAffine x‖) := by
+            nlinarith [norm_nonneg (eucAffine x),
+                       mul_nonneg (mul_nonneg (norm_nonneg e.symm.toContinuousLinearMap)
+                         (norm_nonneg Minv_clm)) (norm_nonneg e.toContinuousLinearMap),
+                       mul_nonneg (mul_nonneg (norm_nonneg e.symm.toContinuousLinearMap)
+                         (norm_nonneg Minv_clm)) (norm_nonneg Ma)]
   }
 
 #check poincareActTestFn
