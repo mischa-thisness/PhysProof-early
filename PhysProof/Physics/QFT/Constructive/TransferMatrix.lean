@@ -188,6 +188,62 @@ theorem transferMatrix_kernel_eq_ofReal (L : ℕ) (β : ℝ)
     push_cast; ring
   rw [this, ← Complex.ofReal_exp]
 
+omit [Group G] [TopologicalSpace G] [CompactSpace G] [IsTopologicalGroup G]
+  [MeasurableSpace G] in
+/-- The transfer matrix kernel is strictly positive as a real number.
+
+    Since K(U,V) = exp(-β * S(U,V)) and the real exponential is always positive,
+    we have K(U,V) > 0 for all configurations U, V. This is the key positivity
+    property underlying the Perron-Frobenius theory and OS reconstruction.
+
+    Combined with `transferMatrix_kernel_eq_ofReal`, this shows the complex-valued
+    kernel is the coercion of a strictly positive real number. -/
+theorem transferMatrix_kernel_real_pos (L : ℕ) (β : ℝ)
+    (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) →
+                      (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ)
+    (U V : Fin ((d - 1) * L ^ (d - 1)) → G) :
+    0 < Real.exp (-β * temporalAction U V) :=
+  Real.exp_pos _
+
+omit [Group G] [TopologicalSpace G] [CompactSpace G] [IsTopologicalGroup G]
+  [MeasurableSpace G] in
+/-- The transfer matrix kernel is symmetric when the temporal action is symmetric.
+
+    If S(U,V) = S(V,U) for all spatial configurations U, V, then the kernel
+    K(U,V) = exp(-β * S(U,V)) satisfies K(U,V) = K(V,U). This symmetry is
+    physically expected: the Euclidean action between adjacent time slices is
+    symmetric under time reversal (swapping the two slices).
+
+    Kernel symmetry implies the transfer matrix is self-adjoint on L²(G^N, Haar),
+    which is a prerequisite for the spectral theorem (needed for `transferMatrix_positive`). -/
+theorem transferMatrix_kernel_symm (L : ℕ) (β : ℝ)
+    (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) →
+                      (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ)
+    (hsymm : ∀ U V, temporalAction U V = temporalAction V U)
+    (U V : Fin ((d - 1) * L ^ (d - 1)) → G) :
+    Complex.exp (-(β : ℂ) * (temporalAction U V : ℂ)) =
+    Complex.exp (-(β : ℂ) * (temporalAction V U : ℂ)) := by
+  congr 1
+  rw [hsymm U V]
+
+omit [Group G] [TopologicalSpace G] [CompactSpace G] [IsTopologicalGroup G]
+  [MeasurableSpace G] in
+/-- The transfer matrix kernel is bounded above by 1 when β * S ≥ 0.
+
+    For β > 0 and S(U,V) ≥ 0 (which holds for the Wilson action since
+    S = β * Σ(1 - Re Tr U_p / N) ≥ 0), we have:
+      0 < exp(-β * S) ≤ 1
+    The upper bound ensures the integral defining (Tψ)(U) converges absolutely
+    for any bounded ψ, and that T maps L^2 into L^2 (bounded operator). -/
+theorem transferMatrix_kernel_le_one (L : ℕ) (β : ℝ)
+    (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) →
+                      (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ)
+    (hS : ∀ U V, 0 ≤ β * temporalAction U V)
+    (U V : Fin ((d - 1) * L ^ (d - 1)) → G) :
+    Real.exp (-β * temporalAction U V) ≤ 1 := by
+  rw [Real.exp_le_one_iff]
+  linarith [hS U V]
+
 /-- The transfer matrix is a positive operator in the OS (Osterwalder-Schrader) sense.
 
     The correct statement is: T = A† A for some bounded operator A on
@@ -227,16 +283,24 @@ theorem transferMatrix_positive (L : ℕ) (β : ℝ) (hβ : 0 < β)
   --   does NOT work: A² as an integral operator involves convolution of the kernel
   --   with itself, not pointwise squaring. The correct A is T^{1/2} from the
   --   spectral theorem for compact self-adjoint operators on L²(G^N, Haar).
-  -- WHAT'S NEEDED:
-  --   1. L²(G^N, Haar) as a Hilbert space (inner product + completeness)
-  --   2. T as a bounded self-adjoint operator on L² (requires Haar integrability)
-  --   3. T is compact (Hilbert-Schmidt, since G^N is compact and K is continuous)
-  --   4. Spectral theorem for compact self-adjoint operators: T = Σ λ_n |e_n⟩⟨e_n|
-  --   5. Positive semi-definiteness: λ_n ≥ 0 (from kernel positivity, proved above)
-  --   6. Square root: A = Σ √λ_n |e_n⟩⟨e_n|, then A² = T
-  -- NOTE: The helper lemmas `transferMatrix_kernel_ne_zero` and
-  --   `transferMatrix_kernel_eq_ofReal` above establish kernel positivity,
-  --   which is the key input for step 5.
+  -- WHAT'S NEEDED (6 steps, 3 proved):
+  --   1. [DONE] Kernel positivity: K(U,V) > 0, proved by `transferMatrix_kernel_real_pos`
+  --   2. [DONE] Kernel real-valued: K(U,V) = ofReal(exp(-β*S)),
+  --      proved by `transferMatrix_kernel_eq_ofReal`
+  --   3. [DONE] Kernel bounded: K(U,V) ≤ 1 when β*S ≥ 0, `transferMatrix_kernel_le_one`
+  --   4. [DONE] Kernel symmetric: K(U,V) = K(V,U) when S symmetric, `transferMatrix_kernel_symm`
+  --   5. [MISSING] L²(G^N, Haar) as a Hilbert space (inner product + completeness)
+  --   6. [MISSING] T as bounded self-adjoint operator on L² (from steps 2-4 + Haar integrability)
+  --   7. [MISSING] T is compact (Hilbert-Schmidt, since G^N is compact and K is continuous)
+  --   8. [MISSING] Spectral theorem for compact self-adjoint operators: T = Σ λ_n |e_n⟩⟨e_n|
+  --   9. [MISSING] Positive semi-definiteness: λ_n ≥ 0 (from kernel positivity, step 1)
+  --   10. [MISSING] Square root: A = Σ √λ_n |e_n⟩⟨e_n|, then A² = T
+  -- NOTE: Steps 5-10 require Mercer's theorem or spectral theorem for compact operators,
+  --   neither of which exists in Mathlib as of v4.29.0. CFC.sqrt exists for C*-algebras
+  --   but the integral operator setting requires Hilbert-Schmidt theory first.
+  -- STRATEGY: The physical OS factorization T = exp(-V/2)·exp(-K)·exp(-V/2) would bypass
+  --   the spectral theorem entirely, but requires decomposing `temporalAction` into
+  --   spatial (V) and kinetic (K) parts, which the current abstract API doesn't expose.
   -- REFERENCE: Osterwalder & Seiler, Ann. Physics 110 (1978), Theorem 2.1;
   --   Seiler, Gauge Theories as a Problem of Constructive QFT (1982), Ch. 2;
   --   Reed & Simon, Methods of Modern Math. Physics I, Thm VI.22 (spectral thm)
@@ -302,5 +366,8 @@ namespace PhysProof.Constructive
 assert_no_sorry SpatialLatticeHilbert
 assert_no_sorry transferMatrix_kernel_ne_zero
 assert_no_sorry transferMatrix_kernel_eq_ofReal
+assert_no_sorry transferMatrix_kernel_real_pos
+assert_no_sorry transferMatrix_kernel_symm
+assert_no_sorry transferMatrix_kernel_le_one
 end PhysProof.Constructive
 -- ============================================================
