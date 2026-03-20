@@ -20,25 +20,36 @@ export default {
         return handleApiRequest(request, env, path, url);
       }
 
-      // OG image for social media previews
+      // OG image for social media previews (dynamic stats from KV)
       if (path === "/og-image.png") {
+        var done = 0, open = 0;
+        try {
+          var state = await env.PHYSPROOF.get("current-state", "json");
+          var stats = state && state.sorry_db && state.sorry_db.stats ? state.sorry_db.stats : {};
+          done = typeof stats.done === 'number' ? stats.done : 0;
+          open = typeof stats.total === 'number' ? stats.total : 0;
+        } catch (e) { /* defaults remain 0 */ }
+
         var ogSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">'
           + '<rect width="1200" height="630" fill="#0a0a0f"/>'
-          + '<g transform="translate(480, 140) scale(2.4)">'
+          + '<g transform="translate(200, 160) scale(2.4)">'
           + '<path d="M 20 18 V 60 A 30 30 0 0 0 80 60 V 22" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
           + '<line x1="20" y1="40" x2="40" y2="40" stroke="white" stroke-width="5" stroke-linecap="round"/>'
           + '<line x1="60" y1="40" x2="80" y2="40" stroke="white" stroke-width="5" stroke-linecap="round"/>'
           + '<circle cx="20" cy="11" r="9" fill="white"/>'
           + '<circle cx="80" cy="11" r="9" fill="none" stroke="white" stroke-width="4"/>'
           + '</g>'
-          + '<text x="600" y="460" text-anchor="middle" fill="white" font-family="monospace" font-size="48" font-weight="bold">PhysProof</text>'
-          + '<text x="600" y="510" text-anchor="middle" fill="#a0a0a0" font-family="monospace" font-size="24">Formal Physics in Lean4</text>'
-          + '<text x="600" y="560" text-anchor="middle" fill="#e5a624" font-family="monospace" font-size="20">Yang-Mills Mass Gap from First Principles</text>'
+          + '<text x="700" y="260" text-anchor="middle" fill="white" font-family="monospace" font-size="56" font-weight="bold">PhysProof</text>'
+          + '<text x="700" y="320" text-anchor="middle" fill="#a0a0a0" font-family="monospace" font-size="26">Formal Physics in Lean4</text>'
+          + '<rect x="200" y="460" width="800" height="60" rx="8" fill="#1a1a1a"/>'
+          + '<text x="400" y="498" text-anchor="middle" fill="#1D9E75" font-family="monospace" font-size="28" font-weight="bold">' + done + ' proved</text>'
+          + '<text x="600" y="498" text-anchor="middle" fill="#555" font-family="monospace" font-size="28">|</text>'
+          + '<text x="800" y="498" text-anchor="middle" fill="#BA7517" font-family="monospace" font-size="28" font-weight="bold">' + open + ' open</text>'
           + '</svg>';
         return new Response(ogSvg, {
           headers: {
             "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=86400"
+            "Cache-Control": "public, max-age=3600"
           }
         });
       }

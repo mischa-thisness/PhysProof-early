@@ -1701,7 +1701,7 @@ function renderGraph() {
   var nodeH = compact ? 40 : 46;
   var colW = compact ? 112 : (mid ? 126 : 140);
   var rowH = nodeH + (colW - nodeW);
-  var offX = compact ? 10 : 30;
+  var offX = compact ? 6 : 12;
   var offY = compact ? 28 : 36;
   var pad = compact ? 10 : 16;
   var labelLen = compact ? 14 : 19;
