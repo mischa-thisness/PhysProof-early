@@ -702,6 +702,41 @@ function renderHeader() {
 
   document.getElementById('header').innerHTML = renderHeaderHtml(navHtml);
 
+  // Render bottom tab bar (visible on phone only via CSS)
+  var tabBar = document.getElementById('bottom-tab-bar');
+  if (!tabBar) {
+    tabBar = document.createElement('nav');
+    tabBar.className = 'bottom-tab-bar';
+    tabBar.id = 'bottom-tab-bar';
+    tabBar.setAttribute('aria-label', 'Main navigation');
+    document.getElementById('app-shell').appendChild(tabBar);
+  }
+  tabBar.innerHTML = '<a href="/" class="bottom-tab-item' + (currentView === 'graph' ? ' active' : '') + '" data-nav="graph">'
+    + '<span class="bottom-tab-icon">&#9638;</span><span>Graph</span></a>'
+    + '<a href="/live" class="bottom-tab-item' + (currentView === 'live' ? ' active' : '') + '" data-nav="live">'
+    + '<span class="bottom-tab-icon">&#9656;</span><span>Live</span></a>'
+    + '<a href="/learn" class="bottom-tab-item' + (currentView === 'learn' ? ' active' : '') + '" data-nav="learn">'
+    + '<span class="bottom-tab-icon">&#9733;</span><span>Learn</span></a>'
+    + '<button class="bottom-tab-item" id="tab-theme-toggle">'
+    + '<span class="bottom-tab-icon" id="tab-theme-icon"></span><span>Theme</span></button>';
+
+  // Wire tab bar theme toggle
+  var tabThemeBtn = document.getElementById('tab-theme-toggle');
+  if (tabThemeBtn) {
+    var tabThemeIcon = document.getElementById('tab-theme-icon');
+    // Set icon based on current theme
+    var curTheme = document.documentElement.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (tabThemeIcon) tabThemeIcon.textContent = curTheme === 'dark' ? '\u2600' : '\u263E';
+    tabThemeBtn.addEventListener('click', function() {
+      // Reuse existing theme toggle logic
+      var existingToggle = document.querySelector('.theme-toggle');
+      if (existingToggle) existingToggle.click();
+      // Update tab icon
+      var newTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      if (tabThemeIcon) tabThemeIcon.textContent = newTheme === 'dark' ? '\u2600' : '\u263E';
+    });
+  }
+
   bindNavHandlers();
   bindSearchBar();
   initSpinner();
