@@ -419,6 +419,60 @@ theorem hermiteFunction_eigenstate (n : ℕ) (x : ℝ) :
     -- Goal: c * (k * creationOp(φ_k)(y) + creationOp(φ_k)(y)) = (k+1) * c * creationOp(φ_k)(y)
     push_cast; ring
 
+/-! ### Infrastructure for orthonormality proof -/
+
+/-- The ground state Hermite function is a real-valued Gaussian cast to ℂ.
+    φ₀(x) = π^{-1/4} · exp(-x²/2). -/
+private theorem hermiteFunction_zero_ofReal (x : ℝ) :
+    hermiteFunction 0 x = ↑(Real.pi ^ (-(1:ℝ)/4) * Real.exp (-x^2/2)) := by
+  simp only [hermiteFunction]
+  have h : -(((↑x : ℂ)) ^ 2 / 2) = (↑(-x^2/2 : ℝ) : ℂ) := by push_cast; ring
+  rw [h, ← Complex.ofReal_exp, ← Complex.ofReal_mul]
+
+/-- The rpow identity: π^{-1/4} · π^{-1/4} = π^{-1/2}. -/
+private theorem pi_rpow_neg_quarter_sq :
+    Real.pi ^ (-(1:ℝ)/4) * Real.pi ^ (-(1:ℝ)/4) = Real.pi ^ (-(1:ℝ)/2) := by
+  rw [← Real.rpow_add Real.pi_pos]; congr 1; ring
+
+/-- The squared modulus of the ground state: |φ₀(x)|² = π^{-1/2} · exp(-x²). -/
+private theorem hermiteFunction_zero_normSq (x : ℝ) :
+    starRingEnd ℂ (hermiteFunction 0 x) * hermiteFunction 0 x =
+    ↑(Real.pi ^ (-(1:ℝ)/2) * Real.exp (-x^2)) := by
+  rw [hermiteFunction_zero_ofReal, Complex.conj_ofReal, ← Complex.ofReal_mul]
+  congr 1
+  have hexp : Real.exp (-x^2/2) * Real.exp (-x^2/2) = Real.exp (-x^2) := by
+    rw [← Real.exp_add]; congr 1; ring
+  calc Real.pi ^ (-(1:ℝ)/4) * Real.exp (-x^2/2) *
+      (Real.pi ^ (-(1:ℝ)/4) * Real.exp (-x^2/2))
+      = (Real.pi ^ (-(1:ℝ)/4) * Real.pi ^ (-(1:ℝ)/4)) *
+        (Real.exp (-x^2/2) * Real.exp (-x^2/2)) := by ring
+    _ = Real.pi ^ (-(1:ℝ)/2) * Real.exp (-x^2) := by rw [pi_rpow_neg_quarter_sq, hexp]
+
+/-- The Gaussian integral: ∫ exp(-x²) dx = √π. -/
+private theorem integral_exp_neg_sq :
+    ∫ x : ℝ, Real.exp (-x^2) = Real.sqrt Real.pi := by
+  have h := integral_gaussian (1 : ℝ)
+  simp only [div_one] at h
+  have : (fun x : ℝ => Real.exp (-x^2)) = (fun x : ℝ => Real.exp (-1 * x^2)) := by
+    ext x; ring_nf
+  rw [this]; exact h
+
+/-- The normalization of the ground state: ∫ |φ₀(x)|² dx = 1. -/
+private theorem hermiteFunction_zero_normalized :
+    ∫ x : ℝ, starRingEnd ℂ (hermiteFunction 0 x) * hermiteFunction 0 x = 1 := by
+  have key : (fun x : ℝ => starRingEnd ℂ (hermiteFunction 0 x) * hermiteFunction 0 x) =
+    (fun x : ℝ => (↑(Real.pi ^ (-(1:ℝ)/2) * Real.exp (-x^2)) : ℂ)) :=
+    funext hermiteFunction_zero_normSq
+  rw [key]
+  rw [(show (∫ x : ℝ, (↑(Real.pi ^ (-(1:ℝ)/2) * Real.exp (-x^2)) : ℂ)) =
+    ↑(∫ x : ℝ, Real.pi ^ (-(1:ℝ)/2) * Real.exp (-x^2)) from integral_ofReal)]
+  -- Compute the real integral: ∫ π^{-1/2} · exp(-x²) = π^{-1/2} · √π = 1
+  have h_real : (∫ x : ℝ, Real.pi ^ (-(1:ℝ)/2) * Real.exp (-x^2)) = 1 := by
+    rw [MeasureTheory.integral_const_mul, integral_exp_neg_sq]
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_add Real.pi_pos]
+    norm_num
+  rw [h_real]; simp
+
 /-- Hermite functions form an orthonormal system in L²(ℝ). -/
 theorem hermiteFunction_orthonormal (m n : ℕ) :
     ∫ x : ℝ, starRingEnd ℂ (hermiteFunction m x) * hermiteFunction n x =
@@ -426,8 +480,15 @@ theorem hermiteFunction_orthonormal (m n : ℕ) :
   sorry
   -- SORRY STATUS: Orthonormality of Hermite functions
   -- DIFFICULTY: Hard -- requires Gaussian integrals and Hermite polynomial theory
-  -- STRATEGY: Use the recurrence relation for Hermite polynomials and
-  --   compute Gaussian integrals integral H_m(x) H_n(x) e^{-x^2} dx
+  -- STRATEGY: The proof has three components:
+  --   (a) Base case m = n = 0: proved as `hermiteFunction_zero_normalized` above
+  --   (b) Orthogonality m ≠ n: eigenstates of the number operator N with distinct
+  --       eigenvalues are orthogonal, once N is shown to be symmetric w.r.t. L²:
+  --       ∫ conj(Nf)·g = ∫ conj(f)·Ng (requires integration by parts for a and a†)
+  --   (c) Normalization m = n ≥ 1: induction using a|n+1⟩ = √(n+1)|n⟩ and
+  --       ∫ conj(a†f)·g = ∫ conj(f)·ag (adjointness of creation/annihilation)
+  --   Key dependency: integration by parts on ℝ for Hermite function products,
+  --   which requires showing these products are integrable (polynomial × Gaussian).
   -- REFERENCE: [Reed & Simon Vol. I, Ex. II.17](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
 
 /-- The ground state energy of the harmonic oscillator is ℏω/2.
