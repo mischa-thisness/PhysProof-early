@@ -472,13 +472,14 @@ $LEAN_SNAPSHOT
 7. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session. Aim for 15-25 events per session.
    Standard: strategy, attempt, code, error, insight, proved, stuck, build.
    Reasoning (emit 3-5 per session): pivot, discovery, translation, counterexample, dependency, difficulty_revision, axiom_alarm, pattern.
-8. **Before ending**, write \`$SESSION_FILE\` using the template in \`JOURNAL/TEMPLATE.md\`.
-   Include a \`## Hypothesis annotations\` section listing which annotations were used and how.
+8. **Before ending**, write \`$SESSION_FILE\`. Required sections listed in CLAUDE.md "Session Journal Requirements" (11 minimum).
+   Full template with examples: \`JOURNAL/TEMPLATE.md\`. Include \`## Hypothesis annotations\` if any were relevant.
    Update \`.sorry-db\` for any sorry you touched:
    \`python3 scripts/update-sorry.py <name> --status done\`
 9. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
    This handles: sorry scan -> CLAUDE.md update -> journal bridge -> git commit/push -> dashboard sync -> SourceHut sync.
-   **NEVER manually git commit/push or sync dashboard/SourceHut separately.**
+   For parallel sessions: merge agent worktrees, commit, write journal FIRST, then run \`make end\`.
+   \`make end\` must run on the **main** branch (it will refuse to run from worktree branches).
 BRIEF
 
 BRIEFING_SIZE=$(stat -c%s .session-briefing.md 2>/dev/null || stat -f%z .session-briefing.md 2>/dev/null || echo 0)
