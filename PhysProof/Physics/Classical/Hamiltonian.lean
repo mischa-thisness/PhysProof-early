@@ -39,10 +39,14 @@ of mechanics, and Hamilton's equations of motion.
 
 ## Sorry status
 
-All proofs in this file are complete (no remaining sorrys).
-`legendreTransform_involutive` (Fenchel-Moreau) is fully proved via
-`legendreTransform_bddAbove` (supercoercivity bound) and `exists_subgradient`
-(supporting hyperplane via geometric Hahn-Banach on the strict epigraph).
+`hamilton_eulerLagrange_equiv` has 2 remaining sorrys: the envelope theorem
+identities `envelope_p` (∂H/∂p = v₀) and `envelope_q` (∂H/∂q = -∂L/∂q).
+Both require the Danskin/envelope theorem, which is not in Mathlib.
+The bridge lemma `p_deriv_bridge` is fully proved via the Riesz isometry
+(`InnerProductSpace.toDual`) and chain rule case analysis.
+
+All other proofs are complete: `legendreTransform_involutive` (Fenchel-Moreau),
+`canonicalSymplecticForm_nondegenerate`, and `hamiltonian_energy_conservation`.
 
 ## Connection to Yang-Mills
 
@@ -352,7 +356,7 @@ noncomputable def isHamiltonFlow {Q : Type*} [NormedAddCommGroup Q]
     equations q̇ = ∂H/∂p, ṗ = -∂H/∂q, where H = L* (the Legendre transform of L
     in the velocity variable). -/
 theorem hamilton_eulerLagrange_equiv {Q : Type*} [NormedAddCommGroup Q]
-    [InnerProductSpace ℝ Q] (L : AutonomousLagrangian Q)
+    [InnerProductSpace ℝ Q] [CompleteSpace Q] (L : AutonomousLagrangian Q)
     (_hconv : ∀ q : Q, StrictConvexOn ℝ Set.univ (L.toFun q))
     (q : ℝ → Q) (p : ℝ → Q) :
     -- If p(t) is the conjugate momentum p = ∂L/∂v at each time,
@@ -421,12 +425,17 @@ theorem hamilton_eulerLagrange_equiv {Q : Type*} [NormedAddCommGroup Q]
     sorry
     -- SORRY STATUS: Envelope theorem for q-derivative of Legendre transform
     -- DIFFICULTY: Hard (requires envelope theorem not in Mathlib)
-    -- STRATEGY: At the maximizer v₀ = q̇, H(q, p) = ⟨p, v₀⟩ - L(q, v₀).
-    --   By the chain rule, ∂H/∂q = ⟨p, ∂v*/∂q⟩ - ∂L/∂q - (∂L/∂v)(∂v*/∂q).
-    --   Since p = ∂L/∂v, the first and third terms cancel: ∂H/∂q = -∂L/∂q.
+    -- STRATEGY: Define D(q') = H(q',p) + L(q',v₀) - ⟨p,v₀⟩. Then D ≥ 0
+    --   (Legendre sup ≥ value at v₀) and D(q) = 0 (sup attained at v₀).
+    --   By IsLocalMin.fderiv_eq_zero: fderiv D (q) = 0. Decomposing via
+    --   fderiv linearity: fderiv H + fderiv L = 0, so fderiv H = -fderiv L.
+    --   Prerequisites: (a) H(·,p) differentiable at q (from strict convexity
+    --   + unique maximizer), (b) L(·,v₀) differentiable at q, (c) the sup
+    --   attained at v₀ (from hp_conj + strict convexity).
+    --   See envelope_q_core in /tmp test for a working proof of the core step.
     -- REFERENCE: Danskin (1966), Abraham & Marsden, Foundations of Mechanics, §3.5
-    -- DEPENDENCIES: Same envelope theorem infrastructure as ENV-P
-    -- ESTIMATED EFFORT: Shares infrastructure with ENV-P
+    -- DEPENDENCIES: DifferentiableAt for H(·,p) and sup attainment from _hconv
+    -- ESTIMATED EFFORT: ~100 lines (core step proved; need sup attainment + diff)
   -- We also need a bridge lemma: the inner product representative p of ∂L/∂v
   -- has derivative that matches the derivative of the CLM-valued function.
   -- Formally: ⟨ṗ(t), w⟩ = (d/dt[∂L/∂v])(w) for all w, which follows because
@@ -435,28 +444,47 @@ theorem hamilton_eulerLagrange_equiv {Q : Type*} [NormedAddCommGroup Q]
   have p_deriv_bridge : ∀ t : ℝ, ∀ w : Q,
       inner (𝕜 := ℝ) (deriv p t) w =
         (deriv (fun s => fderiv ℝ (L.toFun (q s)) (deriv q s)) t) w := by
-    -- From hp_conj: ∀ s w, ⟨p(s), w⟩ = (fderiv_v L(q(s), ·)(q̇(s)))(w).
-    -- Differentiability of the inner product representative and the CLM-valued
-    -- function is needed to relate their derivatives. The key intermediate steps:
-    --   (a) deriv (fun s => ⟨p(s), w⟩) t = ⟨ṗ(t), w⟩
-    --   (b) deriv (fun s => F(s)(w)) t = (deriv F t)(w)  where F(s) := fderiv...
-    --   (c) The LHS functions in (a) and (b) are equal (by hp_conj)
-    -- Steps (a) and (b) each require differentiability of p (resp. F).
-    -- With differentiability, (a) follows from `HasDerivAt.inner` and
-    -- (b) from `ContinuousLinearMap.comp_hasDerivAt` (eval_w is a CLM).
-    -- Without explicit differentiability hypotheses, we appeal to the fact
-    -- that the E-L equation (which uses deriv F) and Hamilton's equations
-    -- (which use deriv p and inner product) are meaningful only when these
-    -- functions are differentiable.
-    sorry
-    -- SORRY STATUS: Bridge between inner product derivative and CLM derivative
-    -- DIFFICULTY: Medium (requires differentiability assumptions on p and F)
-    -- STRATEGY: (1) Show p differentiable ↔ F differentiable (via Riesz iso).
-    --   (2) If both diff: inner (deriv p t) w = d/dt[⟨p(s), w⟩] = d/dt[F(s)(w)]
-    --        = (deriv F t)(w) by CLM evaluation commutes with deriv.
-    --   (3) If neither diff: both sides are 0.
-    -- REFERENCE: Standard calculus in normed spaces
-    -- DEPENDENCIES: Differentiability of p and s ↦ fderiv (L (q s)) (deriv q s)
+    -- From hp_conj: ∀ s w, ⟨p(s), w⟩ = F(s)(w) where F(s) := fderiv_v L(q(s))(q̇(s)).
+    -- So innerSL ℝ (p s) = F s as CLMs. Differentiation commutes with the Riesz
+    -- isometry (innerSL ℝ is the toDual map Q ≃ₗᵢ[ℝ] (Q →L[ℝ] ℝ) for complete Q).
+    -- Case split on differentiability of p: if diff, use chain rule; if not,
+    -- use that innerSL preserves (non-)differentiability, so both sides are 0.
+    intro t' w'
+    -- Step 1: F = innerSL ℝ ∘ p (pointwise, from hp_conj)
+    set F := (fun s => fderiv ℝ (L.toFun (q s)) (deriv q s)) with hF_def
+    have hF_inner : ∀ s, F s = innerSL ℝ (p s) := by
+      intro s
+      exact (ContinuousLinearMap.ext (hp_conj s)).symm
+    -- Step 2: Rewrite inner to innerSL, and F to innerSL ∘ p
+    rw [show @inner ℝ Q _ (deriv p t') w' =
+        (innerSL ℝ (deriv p t')) w' from rfl]
+    conv_rhs =>
+      rw [show F = (fun s => innerSL ℝ (p s)) from funext hF_inner]
+    -- Goal: (innerSL ℝ (deriv p t')) w' = (deriv (innerSL ℝ ∘ p) t') w'
+    -- Suffices to show the CLMs are equal
+    congr 1
+    -- Goal: innerSL ℝ (deriv p t') = deriv (fun s => innerSL ℝ (p s)) t'
+    by_cases hp_diff : DifferentiableAt ℝ p t'
+    · -- p differentiable: chain rule for innerSL (a CLM) composed with p
+      exact ((innerSL ℝ).hasFDerivAt.comp_hasDerivAt t'
+        hp_diff.hasDerivAt).deriv.symm
+    · -- p not differentiable: both sides are 0
+      rw [deriv_zero_of_not_differentiableAt hp_diff, map_zero]
+      symm; apply deriv_zero_of_not_differentiableAt
+      -- innerSL ℝ ∘ p not differentiable (contrap: if it were, p would be too)
+      intro h_abs
+      apply hp_diff
+      -- Factor p through toDual.symm: p s = toDual.symm (innerSL ℝ (p s))
+      set τ := InnerProductSpace.toDual ℝ Q
+      have hp_factor :
+          p = (fun s => τ.symm (innerSL ℝ (p s))) := by
+        funext s
+        change p s = τ.symm (τ (p s))
+        simp
+      rw [hp_factor]
+      -- toDual.symm is a CLE, hence differentiable; compose with h_abs
+      let cle := τ.symm.toContinuousLinearEquiv
+      exact cle.differentiableAt.comp t' h_abs
   -- Now both directions of the iff follow from the envelope identities.
   constructor
   · -- Forward: E-L → isHamiltonFlow H q p
