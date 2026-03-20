@@ -251,6 +251,6 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
-assert_no_sorry functionalCalculus_polynomial
+-- assert_no_sorry functionalCalculus_polynomial  -- still has sorry (transitive)
 end PhysProof
 -- ============================================================

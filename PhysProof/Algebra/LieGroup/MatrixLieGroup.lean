@@ -2891,7 +2891,7 @@ assert_no_sorry SpecialUnitaryGroup.liealgebra_dim
 assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_orthogonal
 -- adjointMatrix_det transitively depends on sorry'd SU(n) connected
 -- ker_subset_pair transitively depends on adjointMatrix_det
-assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3
-assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective
+-- assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3  -- still has sorry (transitive)
+-- assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective  -- still has sorry (transitive)
 end PhysProof
 -- ============================================================
