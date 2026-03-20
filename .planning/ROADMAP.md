@@ -19,7 +19,7 @@ Phases 01-04 completed. 4 phases, 11 plans.
 - [x] **Phase 05: Architecture + Performance Foundation** - Split monolith, set up build pipeline, extract hardcoded colors to CSS vars, add reduced-motion support (completed 2026-03-19)
 - [x] **Phase 06: Theming + Animation Performance** - Dark/light theme with system detection and toggle, fix CPU-heavy SVG animations, optimize font loading (completed 2026-03-20)
 - [x] **Phase 07: Mobile Responsiveness** - Responsive layout across all views down to 375px, adaptive graph, touch-friendly controls (completed 2026-03-20)
-- [ ] **Phase 08: Accessibility + SEO** - ARIA labels, keyboard navigation, focus management, OpenGraph tags, caching headers
+- [x] **Phase 08: Accessibility + SEO** - ARIA labels, keyboard navigation, focus management, OpenGraph tags, caching headers (completed 2026-03-20)
 
 ## Phase Details
 
@@ -79,11 +79,11 @@ Plans:
   3. User can navigate graph nodes via keyboard (tab/arrow keys to move, Enter/Space to activate)
   4. Sharing a dashboard URL on Slack/Discord/Twitter shows a rich preview with title, description, and image
   5. SPA HTML responses include appropriate Cache-Control headers (API responses are not cached stale)
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 
 Plans:
 - [x] 08-01-PLAN.md -- ARIA labels, landmark roles, focus trapping for modals/drawer, skip-nav link
-- [ ] 08-02-PLAN.md -- Keyboard navigation (listbox pattern), OpenGraph meta tags, Cache-Control headers
+- [x] 08-02-PLAN.md -- Keyboard navigation (listbox pattern), OpenGraph meta tags, Cache-Control headers
 
 ## Progress
 
@@ -94,7 +94,7 @@ Plans:
 | 05. Architecture + Performance Foundation | 2/2 | Complete   | 2026-03-19 | - |
 | 06. Theming + Animation Performance | 2/2 | Complete    | 2026-03-20 | - |
 | 07. Mobile Responsiveness | 2/2 | Complete    | 2026-03-20 | - |
-| 08. Accessibility + SEO | v2.0 | 1/2 | In progress | - |
+| 08. Accessibility + SEO | 2/2 | Complete   | 2026-03-20 | - |
 
 ---
 *Roadmap created: 2026-03-19*

@@ -32,7 +32,7 @@
 
 - [x] **A11Y-01**: All interactive elements have ARIA labels or accessible names
 - [x] **A11Y-02**: Modals trap focus and restore focus on close
-- [ ] **A11Y-03**: User can navigate graph nodes via keyboard (arrow keys or tab)
+- [x] **A11Y-03**: User can navigate graph nodes via keyboard (arrow keys or tab)
 - [x] **A11Y-04**: Skip-navigation link allows jumping past header to main content
 
 ### Architecture
@@ -44,8 +44,8 @@
 
 ### SEO
 
-- [ ] **SEO-01**: OpenGraph meta tags (og:title, og:description, og:image) present on all pages
-- [ ] **SEO-02**: Caching headers set appropriately (Cache-Control for static assets, no-cache for API)
+- [x] **SEO-01**: OpenGraph meta tags (og:title, og:description, og:image) present on all pages
+- [x] **SEO-02**: Caching headers set appropriately (Cache-Control for static assets, no-cache for API)
 
 ## Future Requirements
 
@@ -96,10 +96,10 @@
 | MOBILE-05 | Phase 07 | Complete |
 | A11Y-01 | Phase 08 | Complete |
 | A11Y-02 | Phase 08 | Complete |
-| A11Y-03 | Phase 08 | Pending |
+| A11Y-03 | Phase 08 | Complete |
 | A11Y-04 | Phase 08 | Complete |
-| SEO-01 | Phase 08 | Pending |
-| SEO-02 | Phase 08 | Pending |
+| SEO-01 | Phase 08 | Complete |
+| SEO-02 | Phase 08 | Complete |
 
 **Coverage:**
 - v2.0 requirements: 24 total

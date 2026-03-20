@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Dashboard Overhaul
-current_phase: 08
-current_plan: 2
-status: executing
-stopped_at: Completed 08-01-PLAN.md
-last_updated: "2026-03-20T17:28:30Z"
+current_phase: 08 (complete)
+current_plan: 2 (complete)
+status: completed
+stopped_at: Completed 08-02-PLAN.md (v2.0 milestone complete)
+last_updated: "2026-03-20T17:40:06.685Z"
 progress:
   total_phases: 4
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 8
-  completed_plans: 7
-  percent: 88
+  completed_plans: 8
+  percent: 100
 ---
 
 # Session State
@@ -22,16 +22,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** Fast, readable, usable dashboard on any device
-**Current focus:** Phase 08 — accessibility-seo
+**Current focus:** v2.0 Dashboard Overhaul -- COMPLETE
 
 ## Position
 
 **Milestone:** v2.0 Dashboard Overhaul
-**Current phase:** 08
-**Current Plan:** 2
-**Status:** Executing Phase 08
+**Current phase:** 08 (complete)
+**Current Plan:** 2 (complete)
+**Status:** Milestone complete
 
-Progress: [████████░░] 88%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -103,11 +103,18 @@ Progress: [████████░░] 88%
 - [Phase 08]: openModal/closeModal API centralizes focus trap wiring for all 9 modals
 - [Phase 08]: Drawer gets own Escape handler in initDrawer (trapFocus Escape tries .modal-close which drawer lacks)
 
+| Phase 08 P02 | 6min | 2 tasks | 3 files |
+
+- [Phase 08]: SVG gets role=listbox via JS setAttribute after rendering (not in template literal)
+- [Phase 08]: Roving tabindex pattern for listbox composite widget (container tab stop, arrow keys move active item)
+- [Phase 08]: apiHeaders object extends corsHeaders with Cache-Control: no-cache, no-store (DRY, 39 responses)
+- [Phase 08]: OG image served as SVG since Workers cannot render raster PNG
+
 ## Blockers/Concerns
 
-None yet.
+None.
 
 ## Session Continuity
 
-Last session: 2026-03-20T17:28:30Z
-Stopped at: Completed 08-01-PLAN.md
+Last session: 2026-03-20T17:39:49.589Z
+Stopped at: Completed 08-02-PLAN.md (v2.0 milestone complete)
