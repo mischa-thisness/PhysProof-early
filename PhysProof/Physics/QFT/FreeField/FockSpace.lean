@@ -816,29 +816,28 @@ preserves the grading of the exterior algebra. -/
 private lemma ι_mul_mem_exteriorPower (f : h) (n : ℕ) (x : ⋀[ℂ]^n h) :
     (ExteriorAlgebra.ι ℂ (M := h)) f * (x : ExteriorAlgebra ℂ h) ∈
     (⋀[ℂ]^(n + 1) h : Submodule ℂ (ExteriorAlgebra ℂ h)) := by
-  sorry
-  -- SORRY STATUS: Grading membership for ι f * x
-  -- DIFFICULTY: easy (instance search issue in universe-polymorphic context)
-  -- STRATEGY: ι f ∈ ⋀[ℂ]^1 h and x ∈ ⋀[ℂ]^n h, so ι f * x ∈ ⋀[ℂ]^(1+n) h = ⋀[ℂ]^(n+1) h
-  --   by SetLike.mul_mem_graded (from the GradedMonoid instance on exterior algebra).
-  --   The sorry is due to a typeclass resolution failure for
-  --   SetLike.GradedMul in the universe-polymorphic context (h : Type u).
-  --   Works in concrete universe (Type 0) contexts.
-  -- REFERENCE: Mathlib.LinearAlgebra.ExteriorAlgebra.Grading
+  -- ι f ∈ ⋀^1 h and x ∈ ⋀^n h, so ι f * x ∈ ⋀^(1+n) h = ⋀^(n+1) h
+  -- by the GradedMonoid structure on the exterior algebra grading.
+  have hι : (ExteriorAlgebra.ι ℂ (M := h)) f ∈
+      (⋀[ℂ]^1 h : Submodule ℂ (ExteriorAlgebra ℂ h)) :=
+    (set_option backward.isDefEq.respectTransparency false in
+      by simpa only [pow_one] using LinearMap.mem_range_self (ExteriorAlgebra.ι ℂ (M := h)) f)
+  have hmul := SetLike.GradedMul.mul_mem (A := fun i : ℕ => ⋀[ℂ]^i h) (i := 1) (j := n) hι x.prop
+  rwa [show 1 + n = n + 1 from by omega] at hmul
 
 /-- The fermionic creation component map on sector n: given f ∈ h and ψ ∈ Λ^n(h),
     produces f ∧ ψ ∈ Λ^(n+1)(h) via left multiplication by ι f in the exterior algebra.
 
-    This is a genuine LinearMap (no sorry for linearity!) because the exterior algebra
-    multiplication is bilinear. The `map_add'` and `map_smul'` proofs use the
-    `Submodule` structure of `⋀[ℂ]^n h` directly (left distributivity and scalar
-    commutativity in the exterior algebra).
-
-    **Important**: This definition uses the `AddCommGroup`/`Module` instances from the
-    `Submodule` structure (inherited from `ExteriorAlgebra`), not from the sorry'd
-    `FermionNParticleSpace.instNormedAddCommGroup`. The linearity proofs for `map_add'`
-    and `map_smul'` are accordingly sorry'd due to the instance diamond, similar to the
-    bosonic `creationComponent`.
+    This would be a genuine LinearMap because the exterior algebra multiplication
+    is bilinear. However, `map_add'` and `map_smul'` are sorry'd due to an instance
+    diamond: `FermionNParticleSpace h n` (a `def`, not `abbrev`) has its `Add`/`SMul`
+    from the sorry'd `NormedAddCommGroup`/`InnerProductSpace` instances, which are NOT
+    definitionally equal to the concrete `Submodule.add`/`Submodule.smul`. The `→ₗ[ℂ]`
+    type resolves to the sorry'd instances, so `mul_add`/`Algebra.mul_smul_comm` from
+    `ExteriorAlgebra` cannot be applied. Once `instNormedAddCommGroup` is built from the
+    submodule's `AddCommGroup` (e.g. via `InnerProductSpace.Core.toNormedAddCommGroup`),
+    both paths will agree definitionally and the proofs reduce to `Subtype.ext (mul_add ...)`
+    and `Subtype.ext (Algebra.mul_smul_comm ...)`.
 
     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def fermionicCreationComponent (f : h) (n : ℕ) :
@@ -849,15 +848,26 @@ noncomputable def fermionicCreationComponent (f : h) (n : ℕ) :
      ι_mul_mem_exteriorPower h f n x'⟩
   map_add' := sorry
     -- SORRY STATUS: Additivity of fermionic creation component
-    -- DIFFICULTY: easy (once FermionNParticleSpace.instNormedAddCommGroup is filled)
-    -- STRATEGY: Same instance diamond as bosonic case. The underlying function
-    --   satisfies mul_add in ExteriorAlgebra, but the + on FermionNParticleSpace
-    --   comes from the sorry'd NormedAddCommGroup. Once filled, follows from
-    --   Subtype.ext and mul_add.
+    -- DIFFICULTY: blocked (not easy — requires filling instNormedAddCommGroup first)
+    -- STRATEGY: The sorry'd NormedAddCommGroup instance on FermionNParticleSpace gives
+    --   an Add instance via NormedAddCommGroup → AddCommMonoid → Add. This is NOT
+    --   definitionally equal to the Submodule.add from ↥(⋀[ℂ]^n h). The `→ₗ[ℂ]` type
+    --   uses the sorry'd Add, so we cannot reduce to `mul_add` in ExteriorAlgebra.
+    --   Once instNormedAddCommGroup is built from the submodule's AddCommGroup (e.g. via
+    --   InnerProductSpace.Core.toNormedAddCommGroup), both Add instances will agree
+    --   definitionally and this becomes: Subtype.ext (mul_add _ _ _).
+    -- BLOCKED BY: FermionNParticleSpace.instNormedAddCommGroup
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
   map_smul' := sorry
     -- SORRY STATUS: Scalar multiplication compatibility of fermionic creation component
-    -- DIFFICULTY: easy (once FermionNParticleSpace.instInnerProductSpace is filled)
-    -- STRATEGY: Same diamond. Once filled, follows from Subtype.ext and mul_smul_comm.
+    -- DIFFICULTY: blocked (not easy — requires filling instInnerProductSpace first)
+    -- STRATEGY: Same diamond. The sorry'd InnerProductSpace gives SMul ℂ via
+    --   InnerProductSpace → NormedSpace → Module → SMul. This is NOT definitionally
+    --   equal to the Submodule.smul. Once instInnerProductSpace is built from the
+    --   submodule's Module instance, both SMul instances will agree and this becomes:
+    --   Subtype.ext (Algebra.mul_smul_comm _ _ _).
+    -- BLOCKED BY: FermionNParticleSpace.instInnerProductSpace
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- Fermionic creation operator c†(f) on F_-(h) for f ∈ h.
 
