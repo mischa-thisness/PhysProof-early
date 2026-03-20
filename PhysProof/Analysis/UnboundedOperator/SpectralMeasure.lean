@@ -323,7 +323,7 @@ private theorem ico_unit_disjoint (a : ℤ) (j k : ℕ) (hjk : j ≠ k) :
     Summing: Σ ‖E(Iₖ) x‖² = re⟪x, Σ E(Iₖ) x⟫ ≤ ‖x‖ · ‖Σ E(Iₖ) x‖.
     Combined with Pythagorean: ‖Σ E(Iₖ) x‖² ≤ ‖x‖ · ‖Σ E(Iₖ) x‖,
     hence ‖Σ E(Iₖ) x‖ ≤ ‖x‖ and Σ ‖E(Iₖ) x‖² ≤ ‖x‖². -/
-private theorem sum_norm_sq_proj_le (E : ProjectionValuedMeasure H) (n : ℕ) (x : H) :
+theorem sum_norm_sq_proj_le (E : ProjectionValuedMeasure H) (n : ℕ) (x : H) :
     Finset.sum (Finset.range (2 * n))
       (fun k => ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖ *
                 ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖)
@@ -361,7 +361,7 @@ private theorem sum_norm_sq_proj_le (E : ProjectionValuedMeasure H) (n : ℕ) (x
 
     This uses unit-width intervals for simplicity. As n → ∞, [-n, n) expands
     to cover ℝ and the step approximations converge pointwise. -/
-private def stepApprox (E : ProjectionValuedMeasure H)
+def stepApprox (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (n : ℕ) : H →L[ℂ] H :=
   Finset.sum (Finset.range (2 * n)) (fun k =>
     (f ((-(n : ℤ) + k : ℤ) : ℝ)) •
@@ -372,7 +372,7 @@ private def stepApprox (E : ProjectionValuedMeasure H)
     Proof uses PVM orthogonality (Pythagorean theorem) to decompose the norm:
     ‖Σ f(tₖ) E(Iₖ) x‖² = Σ |f(tₖ)|² ‖E(Iₖ) x‖² ≤ C² Σ ‖E(Iₖ) x‖² ≤ C² ‖x‖².
     The last inequality is sum_norm_sq_proj_le. -/
-private theorem norm_stepApprox_le (E : ProjectionValuedMeasure H)
+theorem norm_stepApprox_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) (n : ℕ) (x : H) :
     ‖(stepApprox E f n) x‖ ≤ C * ‖x‖ := by
@@ -417,7 +417,7 @@ private theorem norm_stepApprox_le (E : ProjectionValuedMeasure H)
 
 /-- Monotonicity lemma: the sum of ‖E(Iₖ) x‖² over [-n, n) is monotone non-decreasing in n.
     For m ≥ n, the sum over [-m, m) includes the sum over [-n, n) plus non-negative extra terms. -/
-private theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
+theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n))
       (fun k => ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖ *
@@ -468,7 +468,7 @@ private theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     The boundary terms use unit intervals in [-m,-n) ∪ [n,m), which are pairwise disjoint
     and disjoint from [-n,n). By Pythagorean, ‖diff‖² = Σ_{boundary} |f(tₖ)|² ‖E(Iₖ)x‖²
     ≤ C² Σ_{boundary} ‖E(Iₖ)x‖² = C² (S(m) - S(n)). -/
-private theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
+theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) (n m : ℕ) (hnm : n ≤ m) (x : H) :
     ‖(stepApprox E f m) x - (stepApprox E f n) x‖ *
@@ -589,7 +589,7 @@ private theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
           congr 1; ext k; simp [hcast]
         rw [h_sdiff_sum, h_shared_proj]
 
-private theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H)
+theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) (x : H) :
     CauchySeq (fun n => (stepApprox E f n) x) := by
@@ -795,6 +795,39 @@ private theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
     (sesquilinearFormOfBounded E f hf_bdd) x) y = _
   rw [InnerProductSpace.continuousLinearMapOfBilin_apply]
   rfl
+
+/-- The PVM integral `integralBounded E f hf x` equals the limit of step
+    approximations `stepApprox E f n x` as `n → ∞`.
+
+    This is the fundamental approximation theorem: for any bounded function f
+    with bound C, the operator `∫ f dE` applied to x equals the pointwise limit
+    of finite Riemann-type sums `Σ_{k=-n}^{n-1} f(k) E([k,k+1)) x`.
+
+    The convergence rate depends only on E, x, and C (not on f itself), which
+    ensures uniform convergence for families of functions with the same bound.
+
+    Reference: Reed & Simon Vol. I, Thm VII.2. -/
+theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (x : H) :
+    Filter.Tendsto (fun n => (stepApprox E f n) x)
+      Filter.atTop (nhds ((integralBounded E f hf_bdd) x)) := by
+  -- integralBounded = pvmIntegralOp = pvmIntegralMap.mkContinuous
+  -- pvmIntegralMap x = limUnder atTop (stepApprox n x)
+  -- So we need stepApprox n x → integralBounded x
+  have h_eq : integralBounded E f hf_bdd = pvmIntegralOp E f hf_bdd :=
+    integralBounded_eq_pvmIntegralOp E f hf_bdd
+  set C := hf_bdd.choose
+  set hC := hf_bdd.choose_spec
+  set hC_nn : (0 : ℝ) ≤ C := le_trans (norm_nonneg (f 0)) (hC 0)
+  obtain ⟨l, hl⟩ := cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C hC_nn hC x)
+  -- pvmIntegralOp f x = l (since pvmIntegralMap x = limUnder = l)
+  have h_pvmIntOp : (pvmIntegralOp E f hf_bdd) x = l := by
+    change (pvmIntegralMap E f C hC_nn hC).mkContinuous C
+      (norm_pvmIntegralMap_le E f C hC_nn hC) x = l
+    simp only [LinearMap.mkContinuous_apply]
+    exact hl.limUnder_eq
+  rw [h_eq, h_pvmIntOp]
+  exact hl
 
 /-- The constant function 1 is bounded. -/
 theorem const_one_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖(1 : ℂ)‖ ≤ C :=
