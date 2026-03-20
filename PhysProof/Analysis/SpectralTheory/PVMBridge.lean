@@ -690,6 +690,160 @@ theorem T_gramResolvent_eq {T : UnboundedOperator H}
   -- ↑x' = R(-i) w = resolventAtNegI T hsa w
   exact hx'_eq.symm
 
+/-- S^n maps H into D(T) for all n ≥ 1.
+
+This is proved by induction: S maps H → D(T) (by `gramResolvent_maps_to_domain`),
+and for the inductive step, S^{n+1} y = S(S^n y) where S^n y ∈ H and S maps H → D(T). -/
+theorem gramResolvent_pow_maps_to_domain {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (n : ℕ) (hn : 0 < n) (y : H) :
+    ((gramResolvent T hsa) ^ n) y ∈ (T.domain : Set H) := by
+  induction n with
+  | zero => omega
+  | succ m ih =>
+    rw [pow_succ']
+    simp only [ContinuousLinearMap.mul_apply]
+    -- (gramResolvent)^(m+1) y = gramResolvent ((gramResolvent)^m y)
+    -- gramResolvent maps H → D(T)
+    exact gramResolvent_maps_to_domain hsa _
+
+/-- The composition T ∘ S as a bounded operator on all of H.
+
+Since T(Sy) = R(i)y - i · Sy for all y ∈ H (by `T_gramResolvent_eq`),
+the composition T ∘ S is the bounded operator R(i) - i · S. -/
+noncomputable def T_comp_gramResolvent_clm (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) : H →L[ℂ] H :=
+  resolventAtI T hsa - Complex.I • gramResolvent T hsa
+
+/-- T ∘ S equals the explicit bounded CLM R(i) - i·S. -/
+theorem T_comp_gramResolvent_eq {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (y : H) :
+    T.toFun ⟨gramResolvent T hsa y, gramResolvent_maps_to_domain hsa y⟩ =
+      T_comp_gramResolvent_clm T hsa y := by
+  rw [T_comp_gramResolvent_clm, ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply]
+  exact T_gramResolvent_eq hsa y
+
+/-- T(S^n y) can be expressed via the bounded operator B_S = T∘S and S^{n-1}.
+
+Specifically, T(S^n y) = B_S(S^{n-1} y) where B_S = R(i) - iS. This shows that
+T ∘ S^n is bounded for all n ≥ 1, with ‖T(S^n y)‖ ≤ ‖B_S‖ · ‖S‖^{n-1} · ‖y‖. -/
+theorem T_gramResolvent_pow_eq {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (n : ℕ) (hn : 0 < n) (y : H) :
+    T.toFun ⟨((gramResolvent T hsa) ^ n) y,
+      gramResolvent_pow_maps_to_domain hsa n hn y⟩ =
+    T_comp_gramResolvent_clm T hsa (((gramResolvent T hsa) ^ (n - 1)) y) := by
+  induction n with
+  | zero => omega
+  | succ m _ =>
+    simp only [Nat.succ_sub_one, pow_succ']
+    simp only [ContinuousLinearMap.mul_apply]
+    -- Goal: T(S(S^m y)) = B_S(S^m y)
+    -- This is exactly T_comp_gramResolvent_eq applied to S^m y
+    -- The goal already has the right form: T(S(S^m y)) = B_S(S^m y)
+    exact T_comp_gramResolvent_eq hsa _
+
+/-- The energy identity for self-adjoint operators: ‖Tx‖² + ‖x‖² = ‖(T-iI)x‖².
+
+For x ∈ D(T) of a self-adjoint T, the cross terms in ‖(T-i)x‖² cancel
+because ⟨Tx, x⟩ is real (T is symmetric). This gives:
+  ‖Tx‖² + ‖x‖² = ‖Tx - ix‖² = ‖(T-iI)x‖²
+
+Proof: ‖Tx - ix‖² = ‖Tx‖² + ‖x‖² - 2 Re⟨Tx, ix⟩.
+⟨Tx, ix⟩ = conj(i) · ⟨Tx, x⟩ = -i · ⟨Tx, x⟩.
+For self-adjoint T: ⟨Tx, x⟩ = ⟨x, Tx⟩ = conj(⟨Tx, x⟩), so ⟨Tx, x⟩ ∈ ℝ.
+Hence Re(-i · ⟨Tx, x⟩) = 0, and the cross term vanishes. -/
+theorem energy_identity {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (x : T.domain) :
+    ‖T.toFun x‖ * ‖T.toFun x‖ + ‖(↑x : H)‖ * ‖(↑x : H)‖ =
+      ‖T.shiftByScalar Complex.I x‖ * ‖T.shiftByScalar Complex.I x‖ := by
+  simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk]
+  -- Goal: ‖Tx‖·‖Tx‖ + ‖x‖·‖x‖ = ‖Tx - ix‖·‖Tx - ix‖
+  -- Expand using norm_sub_sq: ‖a - b‖² = ‖a‖² - 2 Re⟨a,b⟩ + ‖b‖²
+  rw [@norm_sub_mul_self ℂ H]
+  -- Goal: ‖Tx‖·‖Tx‖ + ‖x‖·‖x‖ =
+  --   ‖Tx‖·‖Tx‖ + ‖I•x‖·‖I•x‖ - 2 · re ⟨Tx, I•x⟩
+  -- Simplify ‖I•x‖ = ‖x‖ and show the cross term is zero
+  have hnorm_Ix : ‖Complex.I • (↑x : H)‖ = ‖(↑x : H)‖ := by
+    rw [norm_smul, Complex.norm_I, one_mul]
+  rw [hnorm_Ix]
+  -- Now need: ‖Tx‖·‖Tx‖ + ‖x‖·‖x‖ = ‖Tx‖·‖Tx‖ + ‖x‖·‖x‖ - 2·re(⟨Tx, I•x⟩)
+  -- So need: 2 · re(⟨Tx, I•x⟩) = 0
+  suffices h : RCLike.re (@inner ℂ H _ (T.toFun x) (Complex.I • (↑x : H))) = 0 by linarith
+  -- ⟨Tx, I•x⟩ = I · ⟨Tx, x⟩ (inner product is linear in 2nd argument)
+  rw [@inner_smul_right ℂ H]
+  -- Goal: re(I * ⟨Tx, x⟩) = 0
+  -- For self-adjoint T, ⟨Tx, x⟩ is real (⟨Tx, x⟩ = conj(⟨Tx, x⟩))
+  have hsym := hsa.isSymmetric x x
+  -- hsym : ⟨Tx, x⟩ = ⟨x, Tx⟩
+  have hconj : @inner ℂ H _ (T.toFun x) (↑x) =
+      starRingEnd ℂ (@inner ℂ H _ (↑x) (T.toFun x)) := (inner_conj_symm _ _).symm
+  -- hconj : ⟨Tx, x⟩ = conj(⟨x, Tx⟩)
+  -- Combined: ⟨x, Tx⟩ = ⟨Tx, x⟩ = conj(⟨x, Tx⟩)
+  rw [hsym] at hconj
+  -- hconj : ⟨x, Tx⟩ = conj(⟨x, Tx⟩), so im(⟨x, Tx⟩) = 0
+  -- Since ⟨Tx, x⟩ = ⟨x, Tx⟩ (by hsym), also im(⟨Tx, x⟩) = 0
+  have hreal_xTx : (@inner ℂ H _ (↑x) (T.toFun x)).im = 0 := by
+    have h := hconj
+    -- h : inner = conj(inner), so inner is real, hence im = 0
+    rw [starRingEnd_apply] at h
+    have him : (@inner ℂ H _ (↑x) (T.toFun x)).im =
+      (star (@inner ℂ H _ (↑x) (T.toFun x))).im := congr_arg Complex.im h
+    rw [Complex.star_def, Complex.conj_im] at him
+    -- him : im = -im
+    linarith
+  have hreal : (@inner ℂ H _ (T.toFun x) (↑x)).im = 0 := by
+    rw [hsym]; exact hreal_xTx
+  -- re(I * z) = -im(z) = 0
+  -- Complex.I = RCLike.I for ℂ
+  change RCLike.re ((RCLike.I : ℂ) * @inner ℂ H _ (T.toFun x) (↑x)) = 0
+  rw [RCLike.I_mul_re]
+  -- Goal: -im(⟨Tx, x⟩) = 0
+  rw [neg_eq_zero]
+  exact_mod_cast hreal
+
+/-- The Gram operator S commutes with the resolvent R(i).
+
+Since S = R(-i)R(i) and R(z)R(w) = R(w)R(z) (resolvents commute), we have
+S · R(i) = R(-i)R(i)R(i) = R(-i)R(i)R(i) and R(i)S = R(i)R(-i)R(i).
+By commutativity of R(i) and R(-i), these are equal.
+
+This is crucial for showing √S commutes with T (via CFC of S). -/
+theorem gramResolvent_comm_resolventAtI {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) :
+    gramResolvent T hsa * resolventAtI T hsa =
+      resolventAtI T hsa * gramResolvent T hsa := by
+  -- S * R_i = (R†R) * R = R† * R² and R_i * S = R * R†R = RR† * R
+  -- These are equal iff R† and R commute, which holds for resolvents of self-adjoint T.
+  -- Reduce to showing R(-i) and R(i) commute.
+  -- It suffices to show R(-i) * R(i) = R(i) * R(-i) (resolvent commutativity)
+  -- then S * R(i) = R(-i) * R(i)² = R(i) * R(-i) * R(i) = R(i) * S.
+  -- First, prove R(-i) * R(i) = R(i) * R(-i):
+  -- Both w₁ = R(-i)(R(i)y) and w₂ = R(i)(R(-i)y) satisfy (T²+I)w = y on D(T²),
+  -- and T²+I is injective, so w₁ = w₂.
+  have hcomm : resolventAtNegI T hsa * resolventAtI T hsa =
+      resolventAtI T hsa * resolventAtNegI T hsa := by
+    ext y
+    simp only [ContinuousLinearMap.mul_apply]
+    -- Goal: R(-i)(R(i)y) = R(i)(R(-i)y)
+    -- Both are in D(T): proved by resolventAtNegI/I_maps_to_domain
+    set w₁ := resolventAtNegI T hsa (resolventAtI T hsa y)
+    set w₂ := resolventAtI T hsa (resolventAtNegI T hsa y)
+    -- Both w₁, w₂ ∈ D(T) and are in D(T²)
+    -- Tw₁ = R(i)y - i·w₁ (from resolvent identity for R(-i))
+    -- and (T-iI)(R(i)y) = y. Similarly for w₂.
+    -- So (T²+I)w₁ = (T+iI)(T-iI)w₁' extended = y = (T-iI)(T+iI)w₂' extended
+    -- By injectivity of T²+I on D(T²), w₁ = w₂.
+    -- Full proof requires D(T²) infrastructure not yet available.
+    sorry
+  unfold gramResolvent
+  rw [star_resolventAtI_eq_resolventAtNegI hsa]
+  -- Goal: R(-i) * R(i) * R(i) = R(i) * (R(-i) * R(i))
+  set R := resolventAtI T hsa
+  set Rn := resolventAtNegI T hsa
+  change Rn * R * R = R * (Rn * R)
+  calc Rn * R * R = (Rn * R) * R := by rfl
+    _ = (R * Rn) * R := by rw [hcomm]
+    _ = R * (Rn * R) := by rw [mul_assoc]
+
 /-- The square root of the Gram operator maps H into D(T):
 for every y ∈ H, √S · y ∈ D(T).
 
@@ -767,10 +921,14 @@ noncomputable def boundedTransformClm (T : UnboundedOperator H)
     sorry
     -- SORRY STATUS: Norm bound for bounded transform CLM
     -- DIFFICULTY: Hard
-    -- STRATEGY: Use the energy identity ‖T(√Sy)‖² + ‖√Sy‖² = ‖y‖²
-    --   which gives ‖T(√Sy)‖ ≤ ‖y‖. The identity comes from:
-    --   ‖T(√Sy)‖² + ‖√Sy‖² = ⟨√Sy, T²(√Sy)⟩ + ⟨√Sy, √Sy⟩
-    --     = ⟨√Sy, (T²+I)(√Sy)⟩ = ⟨√Sy, S⁻¹(√Sy)⟩ = ⟨y, y⟩ = ‖y‖²
+    -- STRATEGY: Need ‖T(√Sy)‖ ≤ ‖y‖. By energy_identity (proved above),
+    --   ‖T(√Sy)‖² + ‖√Sy‖² = ‖(T-iI)(√Sy)‖². So it suffices to show
+    --   ‖(T-iI)(√Sy)‖² = ‖y‖² (the energy norm identity).
+    --   Proof of ‖(T-iI)(√Sy)‖² = ‖y‖²: in spectral picture,
+    --   |(λ-i)/√(1+λ²)|² = (λ²+1)/(1+λ²) = 1. Algebraically, requires
+    --   showing ⟨(T-iI)(√Sy), (T-iI)(√Sy)⟩ = ⟨y, y⟩ which needs √Sy ∈ D(T²)
+    --   or a regularization argument.
+    -- KEY HELPER: energy_identity is now proved (cross term cancellation).
     -- REFERENCE: Schmüdgen, Prop. 10.2
     )
 
@@ -784,12 +942,14 @@ theorem boundedTransformClm_isSelfAdjoint {T : UnboundedOperator H}
   sorry
   -- SORRY STATUS: Bounded transform is self-adjoint
   -- DIFFICULTY: Hard
-  -- STRATEGY: Show ⟨Bx, y⟩ = ⟨x, By⟩ using:
-  --   ⟨T(√Sx), y⟩ = ⟨√Sx, Ty⟩ (T self-adjoint on D(T), √Sx ∈ D(T))
-  --   ... then need y ∈ D(T) which we don't have in general.
-  --   Alternative: use that B = cfc (fun t ↦ t/√(1+t²)) T via the
-  --   spectral theorem for T (but that's circular).
-  --   Correct approach: use the resolvent identity and CFC on S.
+  -- STRATEGY: Reduces to showing √S commutes with T on D(T).
+  --   For y ∈ D(T) (dense): ⟨Bx, y⟩ = ⟨T(√Sx), y⟩ = ⟨√Sx, Ty⟩ (T self-adjoint)
+  --   = ⟨x, √S(Ty)⟩ (√S self-adjoint). And ⟨x, By⟩ = ⟨x, T(√Sy)⟩.
+  --   So B self-adjoint ⟺ √S(Ty) = T(√Sy) for y ∈ D(T), i.e., √S commutes with T.
+  --   Proof of commutativity: R(i)T = Id + iR(i) (proved: T_resolventAtI_eq),
+  --   so S and T commute on appropriate domains. Then √S = CFC(sqrt)(S)
+  --   commutes with everything that commutes with S.
+  -- KEY DEPENDENCY: gramSqrt_maps_to_domain (√Sy ∈ D(T) for the RHS)
   -- REFERENCE: Schmüdgen, Prop. 10.2
 
 /-- The bounded transform: for self-adjoint T, the operator
