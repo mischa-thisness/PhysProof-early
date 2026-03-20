@@ -604,9 +604,9 @@ Parallel proof session targeting N sorrys across M files
 
 Every session MUST begin by reingesting Lean source context and running a mental audit across these six dimensions. This is the **prime directive** — it ensures Continuous Learning and prevents regression.
 
-### Automated Integrity System (11 Dimensions)
+### Automated Integrity System (13 Dimensions)
 
-The session briefing (`make session`) automatically runs 11 integrity checks in step 4. Results appear in the briefing under "Integrity check (11 dimensions)". Run all checks manually with `make integrity`.
+The session briefing (`make session`) automatically runs 13 integrity checks in step 4. Results appear in the briefing under "Integrity check (13 dimensions)". Run all checks manually with `make integrity`.
 
 | Check | Script | What it catches | Standalone |
 |-------|--------|-----------------|------------|
@@ -621,13 +621,8 @@ The session briefing (`make session`) automatically runs 11 integrity checks in 
 | **#lint (all env_linters)** | `run-lint.sh` | Runs ALL Batteries+Mathlib `@[env_linter]` checks: simpNF, unusedArguments, dupNamespace, checkUnivs, synTaut, impossibleInstance, etc. | `make lint` |
 | **Import hygiene** | `check-imports.sh` | Nuclear `import Mathlib` (should be narrowed), heavy imports (>8), duplicates | `make imports` |
 | **Full axiom audit** | `axiom-audit.sh` | Checks ALL 3500+ declarations for sorry in proof terms; cross-references with sorry-db to detect **false-done** entries (DB says done, kernel says sorry) | `make axioms` |
-
-Additional standalone checks (not in `make session` by default):
-
-| Check | Script | What it does | Standalone |
-|-------|--------|--------------|------------|
-| **Environment replay** | `envcheck.sh` | Replays all `.olean` files through `lean4checker` to detect environment hacking via metaprogramming | `make envcheck` |
-| **Proof metrics** | `proof-metrics.sh` | Tracks proof term depth/complexity across sessions; detects proof bloat or suspicious shrinkage | `make proof-metrics` |
+| **Environment replay** | `envcheck.sh` | Replays all `.olean` files through `lean4checker` to detect environment hacking via metaprogramming. Auto-installs lean4checker matching project toolchain. | `make envcheck` |
+| **Proof metrics** | `proof-metrics.sh` | Tracks proof term depth/complexity across sessions in `.proof-metrics-db`; detects proof bloat or suspicious shrinkage | `make proof-metrics` |
 
 #### Axiom Contagion (`axiom-contagion.py`)
 
@@ -759,7 +754,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 1. **Goal** — what was targeted and why
 2. **What we proved** — per agent for parallel sessions, with strategy summaries
 3. **What we advanced but didn't complete** — partial progress, blockers
-4. **Session audit** — translation, noncomputable, axiom creep, contagious sorry, simp, typeclass
+4. **Session audit (13 dimensions)** — report ALL integrity check results: audit scan, vacuous, axiom trace, axiom contagion, dependency graph, signature drift, sorry docs, @[csimp] scan, #lint, import hygiene, full axiom audit, environment replay, proof metrics. Include counts and any CRITICAL/WARNING findings.
 5. **Sorry status changes** — with scanner count (open/done)
 6. **What should happen next** — prioritized, with specific strategies
 7. **What worked / what didn't** — approaches that succeeded vs failed

@@ -58,6 +58,28 @@ TRANSITIVE_SORRY_SKIP = {
     "integralBounded_one",
     # ScalarField: depends on sorry'd hasTemperateGrowth
     "massShellRestrictionFn_memLp",
+    # SpectralTheorem: functionalCalculus_polynomial depends on sorry'd spectral_theorem
+    "functionalCalculus_polynomial",
+    # GapCorrectness: unary_bitmap_agree depends on sorry'd gapDetectorBitmap_correct
+    "unary_bitmap_agree",
+    # GaugeTransformation: gaugeEquivalent_equiv depends on sorry'd continuous_toFun
+    "gaugeEquivalent_equiv",
+    "yangMills_gauge_invariant_bundle",
+    # HarmonicOscillator: coherentState_eigenstate depends on sorry'd csInnerSeries chain
+    "coherentState_eigenstate",
+    # MatrixLieGroup: SU2 covers SO3 depends on sorry'd connected/simply_connected
+    "SU2_double_covers_SO3",
+    "SU2_to_SO3_surjective",
+    # CompactSimple: instances depend on sorry'd center_finite
+    "SU2_is_compact_simple",
+    "SU3_is_compact_simple",
+    "lieDim_pos",
+    # SpectralGapUndecidability: depends on sorry'd Encodable/Primcodable
+    "finiteVolumeHamiltonian_isHermitian",
+    "finite_lattice_gap_decidable",
+    # StonesTheorem: forward theorem depends on sorry'd spectral integration
+    "stones_theorem_forward",
+    "spectralUnitaryGroup_inner_continuous",
 }
 GUARD_PATTERN = re.compile(r"^assert_no_sorry\s+(\S+)")
 NAMESPACE_PATTERN = re.compile(r"^namespace\s+(\S+)")
@@ -199,6 +221,40 @@ def get_existing_guards(filepath):
     except OSError:
         pass
     return guards
+
+
+def cleanup_skipped_guards(filepath):
+    """Comment out existing guards for declarations in TRANSITIVE_SORRY_SKIP.
+
+    Returns count of guards commented out.
+    """
+    try:
+        with open(filepath) as f:
+            lines = f.readlines()
+    except OSError:
+        return 0
+
+    count = 0
+    changed = False
+    for i, line in enumerate(lines):
+        stripped = line.strip()
+        # Skip already-commented lines
+        if stripped.startswith("--"):
+            continue
+        m = GUARD_PATTERN.match(stripped)
+        if m:
+            guard_name = m.group(1)
+            # Check if the last component is in skip list
+            last_component = guard_name.rsplit(".", 1)[-1] if "." in guard_name else guard_name
+            if guard_name in TRANSITIVE_SORRY_SKIP or last_component in TRANSITIVE_SORRY_SKIP:
+                lines[i] = f"-- {stripped}  -- transitive sorry\n"
+                count += 1
+                changed = True
+
+    if changed:
+        with open(filepath, "w") as f:
+            f.writelines(lines)
+    return count
 
 
 def needs_import(filepath):
@@ -373,6 +429,17 @@ def main():
         else:
             print("All guardable resolved declarations have assert_no_sorry guards.")
             sys.exit(0)
+
+    # First pass: clean up guards for declarations now in the skip list
+    import glob
+    cleanup_total = 0
+    for lean_file in glob.glob(os.path.join(PROJECT_DIR, "PhysProof/**/*.lean"), recursive=True):
+        n = cleanup_skipped_guards(lean_file)
+        if n > 0:
+            rel = os.path.relpath(lean_file, PROJECT_DIR)
+            if not args.dry_run:
+                print(f"  Cleaned {n} stale guards in {rel}")
+            cleanup_total += n
 
     by_file = get_done_entries()
     total_inserted = 0

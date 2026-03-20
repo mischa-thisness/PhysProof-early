@@ -101,11 +101,12 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 | Metric | Value |
 |--------|-------|
 | Lean source files | 74 |
-| Lines of Lean | 38655 |
+| Lines of Lean | ~40,000 |
 | Open sorrys | 126 (precisely typed) |
-| Proven (sorry -> done) | 239 |
+| Proven (sorry -> done) | 252 |
 | Dashboard nodes | 77 (across 6 phases) |
 | Development sessions | 77 |
+| Integrity checks | 13 dimensions (automated) |
 | Build status | Clean (`lake build` passes) |
 | Lean / Mathlib | 4.29.0-rc6 |
 
@@ -218,7 +219,7 @@ PhysProof/
 
 ## Selected proven results
 
-239 of 366 declarations have been proved. Highlights:
+252 of 378 declarations have been proved. Highlights:
 
 **Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `spectralUnitaryGroup_map_add` (Stone's theorem), `generator.domain_dense`
 
@@ -249,7 +250,7 @@ No proof assistant has ever formalized:
 
 ## Proof integrity
 
-PhysProof uses a 7-dimension automated integrity system (`make integrity`):
+PhysProof uses a 13-dimension automated integrity system (`make integrity`). All 13 checks run automatically at the start of every session (`make session`) and are reported in every session journal.
 
 | Check | What it catches |
 |-------|-----------------|
@@ -260,6 +261,12 @@ PhysProof uses a 7-dimension automated integrity system (`make integrity`):
 | **Audit scan** | Manual `@audit` tags with severity scores |
 | **Axiom trace** | `#print axioms` on milestone theorems |
 | **Sorry docs** | Missing documentation + noncomputable creep |
+| **@[csimp] scan** | `@[csimp]`/`@[implemented_by]`/`@[extern]` that can [smuggle axioms](https://github.com/leanprover/lean4/issues/7463) past `#print axioms` |
+| **#lint (17 linters)** | All Batteries+Mathlib `@[env_linter]` checks: simpNF, unusedArguments, dupNamespace, checkUnivs, synTaut, impossibleInstance, etc. |
+| **Import hygiene** | Nuclear `import Mathlib` (should be narrowed), heavy imports (>8), duplicates |
+| **Full axiom audit** | `Expr.hasSorry` on ALL 3500+ declarations; cross-references sorry-db to detect **false-done** entries |
+| **Environment replay** | [lean4checker](https://github.com/leanprover/lean4checker) replays all `.olean` files through a fresh kernel to detect environment hacking |
+| **Proof metrics** | Proof term depth/complexity tracking across sessions; detects proof bloat or suspicious shrinkage |
 
 ## Building
 
@@ -267,7 +274,10 @@ PhysProof uses a 7-dimension automated integrity system (`make integrity`):
 git clone https://git.sr.ht/~thisness-us/PhysProof-alpha && cd PhysProof-alpha
 lake exe cache get   # download pre-built Mathlib (~5 GB)
 lake build           # build everything (~8200 jobs)
+make integrity       # run all 13 proof integrity checks
 ```
+
+Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`, `make deps`, `make audit`, `make sorry-docs`, `make csimp`, `make lint`, `make imports`, `make axioms`, `make envcheck`, `make proof-metrics`.
 
 ## Feasibility
 

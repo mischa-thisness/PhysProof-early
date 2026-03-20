@@ -94,12 +94,13 @@ except: print('?|?|?|?|?')
 IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
 
 # ══════════════════════════════════════════════════════════════════════
-# STEP 4: INTEGRITY CHECK (7 checks — audit, vacuous, axiom trace,
-#          contagion, deps, signature drift, sorry docs)
+# STEP 4: INTEGRITY CHECK (13 checks — audit, vacuous, axiom trace,
+#          contagion, deps, signature drift, sorry docs, csimp, lint,
+#          imports, axiom audit, envcheck, proof metrics)
 # Combined into one section for the briefing.
-# Skip axiom trace if build is broken (would fail anyway).
+# Skip build-dependent checks if build is broken.
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [4/10] Running integrity checks (11 checks)..."
+echo "-> [4/10] Running integrity checks (13 checks)..."
 
 # 4a. Audit scan (@audit tags → .audit-db) — single invocation, capture stats output
 AUDIT_SUMMARY=$(bash scripts/audit-scan.sh --stats 2>"$TMPDIR_SESSION/audit-errors" || true)
@@ -203,7 +204,25 @@ else
     AXIOM_AUDIT_OUT="(skipped — build is broken)"
 fi
 
-echo "   Integrity checks complete (11/11)."
+# 4l. Environment replay via lean4checker (only if build is clean)
+ENVCHECK_OUT=""
+if [ "$ERRORS" -eq 0 ]; then
+    echo "   Running environment replay (lean4checker)..."
+    ENVCHECK_OUT=$(bash scripts/envcheck.sh --summary 2>/dev/null || echo "(envcheck failed or not installed)")
+else
+    ENVCHECK_OUT="(skipped — build is broken)"
+fi
+
+# 4m. Proof term metrics (only if build is clean)
+PROOF_METRICS_OUT=""
+if [ "$ERRORS" -eq 0 ]; then
+    echo "   Computing proof term metrics..."
+    PROOF_METRICS_OUT=$(bash scripts/proof-metrics.sh --summary 2>/dev/null || echo "(proof metrics failed)")
+else
+    PROOF_METRICS_OUT="(skipped — build is broken)"
+fi
+
+echo "   Integrity checks complete (13/13)."
 
 # ══════════════════════════════════════════════════════════════════════
 # STEPS 5-8: PARALLEL DATA GATHERING
@@ -364,7 +383,7 @@ $([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && ech
 | Stuck | $STUCK |
 | Raw sorry tokens | $SORRY_COUNT |
 
-## Integrity check (11 dimensions)
+## Integrity check (13 dimensions)
 
 ### Audit scan (@audit tags)
 $AUDIT_SUMMARY
@@ -398,6 +417,12 @@ $IMPORTS_OUT
 
 ### Full axiom audit (all declarations)
 $AXIOM_AUDIT_OUT
+
+### Environment replay (lean4checker)
+$ENVCHECK_OUT
+
+### Proof term metrics
+$PROOF_METRICS_OUT
 
 ## Top proof targets (ranked by impact)
 $TARGETS

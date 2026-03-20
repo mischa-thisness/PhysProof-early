@@ -187,9 +187,9 @@ sig-drift:
 sorry-docs:
 	@python3 scripts/sorry-doc-audit.py
 
-integrity: audit vacuous contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck
+integrity: audit vacuous contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics
 	@echo ""
-	@echo "Full integrity suite complete (11 checks)."
+	@echo "Full integrity suite complete (13 checks)."
 
 docs-fetch:
 	@python3 scripts/fetch-hypothesis-docs.py

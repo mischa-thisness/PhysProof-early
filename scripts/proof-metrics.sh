@@ -1,0 +1,111 @@
+#!/bin/bash
+# proof-metrics.sh — Track proof term complexity metrics
+#
+# For each proved PhysProof declaration, measures:
+#   - Proof term depth (Expr.approxDepth)
+#   - Declaration kind (theorem/def/etc.)
+#   - Whether it's noncomputable
+#
+# Stores results in .proof-metrics-db for cross-session tracking.
+
+set -euo pipefail
+
+SUMMARY_MODE=false
+[ "${1:-}" = "--summary" ] && SUMMARY_MODE=true
+
+TMPFILE=$(mktemp /tmp/physproof-metrics-XXXXXX.lean)
+trap "rm -f $TMPFILE" EXIT
+
+cat > "$TMPFILE" << 'LEANEOF'
+import PhysProof
+
+open Lean in
+#eval do
+  let env ← getEnv
+  let mut proved := 0
+  let mut totalDepth : Nat := 0
+  let mut maxDepth : Nat := 0
+  let mut maxName : Name := .anonymous
+  let mut noncompCount := 0
+
+  for (name, info) in env.constants.map₁.toList do
+    unless name.getRoot == `PhysProof do continue
+
+    match info with
+    | .thmInfo val =>
+      proved := proved + 1
+      let depth := val.value.approxDepth
+      totalDepth := totalDepth + depth
+      if depth > maxDepth then
+        maxDepth := depth
+        maxName := name
+      -- Check if noncomputable (theorems are always computable, but check anyway)
+    | .defnInfo val =>
+      if !(env.constants.map₁.contains (name ++ `_cstage1)) then
+        -- Likely noncomputable if no compiled stage
+        noncompCount := noncompCount + 1
+    | _ => continue
+
+  let avgDepth := if proved > 0 then totalDepth / proved else 0
+  IO.println s!"PROVED:{proved}"
+  IO.println s!"AVG_DEPTH:{avgDepth}"
+  IO.println s!"MAX_DEPTH:{maxDepth}"
+  IO.println s!"MAX_NAME:{maxName}"
+  IO.println s!"NONCOMP:{noncompCount}"
+LEANEOF
+
+echo "Computing proof term metrics..." >&2
+
+METRICS_OUT=$(lake env lean "$TMPFILE" 2>&1 || true)
+
+PROVED=$(echo "$METRICS_OUT" | grep '^PROVED:' | cut -d: -f2 || echo "?")
+AVG_DEPTH=$(echo "$METRICS_OUT" | grep '^AVG_DEPTH:' | cut -d: -f2 || echo "?")
+MAX_DEPTH=$(echo "$METRICS_OUT" | grep '^MAX_DEPTH:' | cut -d: -f2 || echo "?")
+MAX_NAME=$(echo "$METRICS_OUT" | grep '^MAX_NAME:' | cut -d: -f2 || echo "?")
+NONCOMP=$(echo "$METRICS_OUT" | grep '^NONCOMP:' | cut -d: -f2 || echo "?")
+
+# Save to metrics db
+python3 -c "
+import json, os
+from datetime import datetime
+
+metrics = {
+    'timestamp': datetime.now().isoformat(),
+    'proved': '$PROVED',
+    'avg_depth': '$AVG_DEPTH',
+    'max_depth': '$MAX_DEPTH',
+    'max_name': '$MAX_NAME',
+    'noncomputable_defs': '$NONCOMP',
+}
+
+# Append to history
+history_file = '.proof-metrics-db'
+history = []
+if os.path.exists(history_file):
+    try:
+        with open(history_file) as f:
+            history = json.load(f)
+    except: pass
+
+history.append(metrics)
+# Keep last 100 snapshots
+history = history[-100:]
+
+with open(history_file, 'w') as f:
+    json.dump(history, f, indent=2)
+" 2>/dev/null || true
+
+if $SUMMARY_MODE; then
+    echo "Proof metrics: $PROVED proved, avg depth $AVG_DEPTH, max depth $MAX_DEPTH ($MAX_NAME), $NONCOMP noncomputable defs."
+    exit 0
+fi
+
+echo "============================================================"
+echo "  Proof Term Metrics"
+echo "============================================================"
+echo ""
+echo "  Proved declarations:     $PROVED"
+echo "  Average proof depth:     $AVG_DEPTH"
+echo "  Maximum proof depth:     $MAX_DEPTH ($MAX_NAME)"
+echo "  Noncomputable defs:      $NONCOMP"
+echo ""

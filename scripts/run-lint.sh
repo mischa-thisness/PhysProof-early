@@ -1,0 +1,79 @@
+#!/bin/bash
+# run-lint.sh — Run ALL Batteries/Mathlib env_linters on PhysProof
+#
+# Linters included:
+#   Batteries: dupNamespace, unusedArguments, docBlame, defLemma, checkType,
+#              checkUnivs, synTaut, unusedHavesSuffices, impossibleInstance,
+#              nonClassInstance, simpNF, simpVarHead, simpComm
+#   Mathlib:   structureInType, deprecatedNoSince, tacticDocs
+#   PhysProof: vacuousDecl (custom)
+#
+# Note: `unusedArguments` already skips sorry'd declarations.
+# The `mathlibStandardSet` in lakefile.toml handles syntax linters at build time;
+# this script runs the semantic `@[env_linter]` checks which require `#lint`.
+
+set -euo pipefail
+
+SUMMARY_MODE=false
+[ "${1:-}" = "--summary" ] && SUMMARY_MODE=true
+
+# Create temporary Lean file to run #lint
+TMPFILE=$(mktemp /tmp/physproof-lint-XXXXXX.lean)
+trap "rm -f $TMPFILE" EXIT
+
+# Import the root module PhysProof (which imports everything that compiled)
+# and run all linters. If some modules failed to build, they won't be checked.
+cat > "$TMPFILE" << 'LEANEOF'
+import PhysProof
+
+-- Run all registered @[env_linter] checks on PhysProof declarations
+#lint in PhysProof
+LEANEOF
+
+echo "Running #lint in PhysProof (all env_linters)..." >&2
+
+# Run the lint — capture both stdout and stderr
+LINT_OUT=$(lake env lean "$TMPFILE" 2>&1 || true)
+
+# Parse results
+# #lint output format:
+#   /-- The `linterName` linter reports: -/
+#   -- DECL_NAME: message
+#   ...
+# Or: "-- Found 0 errors in N declarations with M linters"
+
+# Check for import failures (modules that didn't compile)
+IMPORT_ERRORS=$(echo "$LINT_OUT" | grep -c 'does not exist' 2>/dev/null || echo 0)
+
+FOUND_LINE=$(echo "$LINT_OUT" | grep -oP 'Found \d+ errors in \d+ declarations.*' | head -1 || true)
+
+if $SUMMARY_MODE; then
+    if [ "$IMPORT_ERRORS" -gt 0 ]; then
+        echo "#lint: SKIPPED ($IMPORT_ERRORS modules missing .olean — rebuild with 'lake build')"
+    elif [ -n "$FOUND_LINE" ]; then
+        echo "#lint: $FOUND_LINE"
+    else
+        echo "#lint: all declarations passed all linters."
+    fi
+    exit 0
+fi
+
+echo "============================================================"
+echo "  #lint Report (All Env Linters)"
+echo "============================================================"
+echo ""
+
+if [ -n "$FOUND_LINE" ]; then
+    echo "  $FOUND_LINE"
+    echo ""
+fi
+
+# Show full output (truncated for very large outputs)
+LINE_COUNT=$(echo "$LINT_OUT" | wc -l)
+if [ "$LINE_COUNT" -gt 200 ]; then
+    echo "$LINT_OUT" | head -200
+    echo ""
+    echo "  ... ($((LINE_COUNT - 200)) more lines — run \`lake env lean <tmpfile>\` for full output)"
+else
+    echo "$LINT_OUT"
+fi

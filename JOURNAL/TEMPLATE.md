@@ -9,6 +9,29 @@ Theorems completed with strategy summaries
 ## What we advanced but didn't complete
 Work-in-progress: partial proofs, blockers, proof sketches left as sorry
 
+## Session audit (13 dimensions)
+Report results from ALL integrity checks. Copy the summary lines from the session
+briefing's "Integrity check" section, plus note any manual audit observations.
+Format:
+
+| Check | Result |
+|-------|--------|
+| Audit scan | N findings (0 critical, 0 high, N medium) |
+| Vacuous | N findings |
+| Axiom trace | milestone_name: sorryAx/no sorryAx, CLEAN/UNEXPECTED |
+| Axiom contagion | N sorry'd defs, M downstream poisoned |
+| Dependency graph | N issues |
+| Signature drift | CLEAN / N drifts detected |
+| Sorry docs | N% coverage |
+| @[csimp] scan | N compiler-trust decls, M native_decide uses |
+| #lint | Found N errors in M declarations with K linters |
+| Import hygiene | N files, M nuclear imports, K heavy |
+| Full axiom audit | N declarations, M with sorry, K false-done |
+| Environment replay | CLEAN / N errors / SKIPPED |
+| Proof metrics | N proved, avg depth M, max depth K |
+
+Manual observations: translation fidelity, simp health, typeclass diamonds.
+
 ## Sorry status changes
 Which sorrys changed status: open->done, open->stuck, new->open, etc.
 
