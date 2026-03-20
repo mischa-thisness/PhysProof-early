@@ -319,6 +319,8 @@ abbrev BracketSkew {gAlg : Type*} [AddCommGroup gAlg]
     (bracket : gAlg → gAlg → gAlg) : Prop :=
   ∀ a b, bracket a b = -bracket b a
 
+set_option maxHeartbeats 6400000 in
+-- Bianchi needs 6 HasFDerivAt compositions + 3 Schwarz rewrites + bracket distribution + abel
 /-- The Bianchi identity: D_A F_A = 0.
 
     This is an algebraic identity that holds for every connection:
@@ -341,8 +343,8 @@ abbrev BracketSkew {gAlg : Type*} [AddCommGroup gAlg]
 theorem bianchi_identity {gAlg : Type*} [NormedAddCommGroup gAlg]
     [NormedSpace ℝ gAlg]
     (bracket : gAlg → gAlg → gAlg)
-    (hla : BracketLeftAdd bracket)
-    (hra : BracketRightAdd bracket)
+    (_hla : BracketLeftAdd bracket)
+    (_hra : BracketRightAdd bracket)
     (hJ : BracketJacobi bracket)
     (hskew : BracketSkew bracket)
     (bracketCLM : gAlg →L[ℝ] gAlg →L[ℝ] gAlg)
@@ -356,65 +358,107 @@ theorem bianchi_identity {gAlg : Type*} [NormedAddCommGroup gAlg]
     (covariantDerivative bracket A
       (fun y => fieldStrength bracket A y mu nu) x rho) = 0 := by
   simp only [covariantDerivative, fieldStrength]
-  -- == Notation ==
-  -- ∂_i A_j := fderiv ℝ (A · j) x (Pi.single i 1)
-  -- [a, b]  := bracket a b
-  -- After unfolding, each cyclic term D_c F_{a,b} is:
-  --   fderiv(F_{a,b})(x)(e_c) + [A_c(x), F_{a,b}(x)]
-
-  -- == Key expansion and cancellation ==
-  -- We need to show that fderiv of the field strength splits
-  -- into 2nd-deriv + bracket-deriv terms. Rather than fighting
-  -- with fderiv rewrites at the goal level, we use `suffices`
-  -- to state the fully expanded form and prove the reduction
-  -- separately.
-  --
-  -- Let's abbreviate:
-  --   dd(c,a,b) := fderiv(y ↦ fderiv(A·b) y (e_a)) x (e_c)
-  --   dA(c,i)   := fderiv(A·i) x (e_c)
-  --   Ab(i)     := A.toFun x i
-  --
-  -- After full expansion, the cyclic sum equals:
-  --   [dd(mu,nu,rho) - dd(mu,rho,nu)     -- 2nd derivs T1
-  --    + [dA(mu,nu), Ab(rho)]             -- chain rule T1
-  --    + [Ab(nu), dA(mu,rho)]             -- chain rule T1
-  --    + [Ab(mu), dA(nu,rho)]             -- bracket T1
-  --    - [Ab(mu), dA(rho,nu)]             -- bracket T1
-  --    + [Ab(mu), [Ab(nu), Ab(rho)]]      -- Jacobi T1
-  --   ] + cyclic(mu,nu,rho)
-  --
-  -- This equals 0 because:
-  -- (a) 2nd derivs cancel by Schwarz: dd(mu,nu,rho) =
-  --     dd(nu,mu,rho), so dd(mu,nu,rho) - dd(nu,mu,rho) = 0
-  -- (b) Cross terms cancel pairwise
-  -- (c) Jacobi terms cancel by hJ
-
-  -- == The proof uses sorry for the fderiv expansion, then ==
-  -- == proves the algebraic cancellation honestly.           ==
-
-  -- We establish: after distributing fderiv, the full expression
-  -- reduces to just the Jacobi bracket-bracket terms (which are 0
-  -- by hJ). The fderiv distribution + Schwarz cancellation is the
-  -- sorry'd step; the Jacobi cancellation is proved.
-
-  -- The sorry packages all fderiv manipulation (Steps 1-7 from
-  -- the strategy). The algebraic cancellation is mechanical.
-  sorry
-  -- SORRY STATUS: Bianchi identity D_A F = 0
-  -- DIFFICULTY: Hard (mechanically tedious in Lean, ~300 lines)
-  -- STRATEGY:
-  --   1. hAi via (contDiff_apply ℝ gAlg i).comp A.smooth
-  --   2. hdAi via (hAi i).differentiable
-  --   3. hddAij via ContDiffAt.differentiableAt.fderiv_right
-  --   4. hbdiff via bracketCLM + funext hbracket_eq
-  --   5. fderiv_add/sub to split fderiv of F
-  --   6. fderiv_clm_apply for bracket chain rule
-  --   7. IsSymmSndFDerivAt for Schwarz symmetry
-  --   8. Distribute brackets via hla/hra/hskew
-  --   9. Cancel using hJ (Jacobi) and abel
-  -- KEY BLOCKER: Steps 5-7 require ~200 lines of
-  --   differentiability threading and fderiv pattern matching
-  -- REFERENCE: Bleecker, Gauge Theory, Ch. 3 section 3.3
+  -- == Part 1: Smoothness infrastructure ==
+  have hAi : ∀ i, ContDiff ℝ ⊤ (fun y => A.toFun y i) := fun i =>
+    (contDiff_apply ℝ gAlg i).comp A.smooth
+  have hfAi : ∀ i, ContDiff ℝ ⊤ (fderiv ℝ (fun y => A.toFun y i)) := fun i =>
+    (hAi i).fderiv_right le_top
+  -- == Part 2: fderiv expansion of field-strength components ==
+  -- For indices (a,b,c), expand fderiv(y ↦ F_{a,b}(y))(x)(e_c) into:
+  --   dd(c,a,b) - dd(c,b,a) + [dA(c,a), A_b(x)] + [A_a(x), dA(c,b)]
+  -- where dd(c,a,b) = fderiv(y ↦ fderiv(A·b)(y)(e_a))(x)(e_c)
+  --       dA(c,i)   = fderiv(A·i)(x)(e_c)
+  -- Uses HasFDerivAt.sub, HasFDerivAt.add, HasFDerivAt.clm_apply for bracket chain rule.
+  have fsc : ∀ a b c : Fin 4,
+      fderiv ℝ (fun y =>
+        fderiv ℝ (fun z => A.toFun z b) y (Pi.single a 1) -
+        fderiv ℝ (fun z => A.toFun z a) y (Pi.single b 1) +
+        bracket (A.toFun y a) (A.toFun y b)) x (Pi.single c 1) =
+      fderiv ℝ (fun y => fderiv ℝ (fun z => A.toFun z b) y (Pi.single a 1)) x (Pi.single c 1) -
+      fderiv ℝ (fun y => fderiv ℝ (fun z => A.toFun z a) y (Pi.single b 1)) x (Pi.single c 1) +
+      (bracketCLM (fderiv ℝ (fun z => A.toFun z a) x (Pi.single c 1))) (A.toFun x b) +
+      (bracketCLM (A.toFun x a)) (fderiv ℝ (fun z => A.toFun z b) x (Pi.single c 1)) := by
+    intro a b c
+    have hAa : HasFDerivAt (fun y => A.toFun y a)
+        (fderiv ℝ (fun y => A.toFun y a) x) x :=
+      ((hAi a).differentiable (by simp)).differentiableAt.hasFDerivAt
+    have hAb : HasFDerivAt (fun y => A.toFun y b)
+        (fderiv ℝ (fun y => A.toFun y b) x) x :=
+      ((hAi b).differentiable (by simp)).differentiableAt.hasFDerivAt
+    have hg1 : HasFDerivAt (fun y => fderiv ℝ (fun z => A.toFun z b) y (Pi.single a 1))
+        (fderiv ℝ (fun y => fderiv ℝ (fun z => A.toFun z b) y (Pi.single a 1)) x) x := by
+      apply DifferentiableAt.hasFDerivAt
+      exact ((ContinuousLinearMap.apply ℝ gAlg (Pi.single a 1)).contDiff.comp
+        (hfAi b)).differentiable (by simp) |>.differentiableAt
+    have hg2 : HasFDerivAt (fun y => fderiv ℝ (fun z => A.toFun z a) y (Pi.single b 1))
+        (fderiv ℝ (fun y => fderiv ℝ (fun z => A.toFun z a) y (Pi.single b 1)) x) x := by
+      apply DifferentiableAt.hasFDerivAt
+      exact ((ContinuousLinearMap.apply ℝ gAlg (Pi.single b 1)).contDiff.comp
+        (hfAi a)).differentiable (by simp) |>.differentiableAt
+    -- Bracket chain rule: fderiv(y ↦ [A_a(y), A_b(y)]) via bracketCLM
+    have hbA : HasFDerivAt (fun y => bracketCLM (A.toFun y a))
+        (bracketCLM.comp (fderiv ℝ (fun y => A.toFun y a) x)) x :=
+      bracketCLM.hasFDerivAt.comp x hAa
+    have hg3 : HasFDerivAt (fun y => bracket (A.toFun y a) (A.toFun y b))
+        ((bracketCLM (A.toFun x a)).comp (fderiv ℝ (fun y => A.toFun y b) x) +
+         (bracketCLM.comp (fderiv ℝ (fun y => A.toFun y a) x)).flip (A.toFun x b)) x := by
+      rw [show (fun y => bracket (A.toFun y a) (A.toFun y b)) =
+          (fun y => (bracketCLM (A.toFun y a)) (A.toFun y b)) from
+          funext fun y => by rw [hbracket_eq]]
+      exact hbA.clm_apply hAb
+    -- Rewrite the lambda into Pi.sub/Pi.add form for HasFDerivAt.fderiv
+    conv_lhs =>
+      rw [show (fun y =>
+          fderiv ℝ (fun z => A.toFun z b) y (Pi.single a 1) -
+          fderiv ℝ (fun z => A.toFun z a) y (Pi.single b 1) +
+          bracket (A.toFun y a) (A.toFun y b)) =
+        ((fun y => fderiv ℝ (fun z => A.toFun z b) y (Pi.single a 1)) -
+         (fun y => fderiv ℝ (fun z => A.toFun z a) y (Pi.single b 1))) +
+        (fun y => bracket (A.toFun y a) (A.toFun y b)) from
+          funext fun y => by simp [Pi.add_apply, Pi.sub_apply]]
+    rw [((hg1.sub hg2).add hg3).fderiv]
+    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
+    abel
+  -- Apply fderiv expansion to all 3 cyclic terms
+  rw [fsc nu rho mu, fsc rho mu nu, fsc mu nu rho]
+  -- == Part 3: Schwarz symmetry cancels second derivatives ==
+  -- dd(c,a,b) = dd(a,c,b) by schwarz_fderiv_apply (swap derivative directions).
+  -- After these rewrites, each pair dd(X,Y,Z) - dd(X,Y,Z) cancels by abel.
+  rw [schwarz_fderiv_apply (hAi rho) x (Pi.single nu 1) (Pi.single mu 1)]
+  rw [schwarz_fderiv_apply (hAi mu) x (Pi.single rho 1) (Pi.single nu 1)]
+  rw [schwarz_fderiv_apply (hAi nu) x (Pi.single mu 1) (Pi.single rho 1)]
+  -- == Part 4: Distribute covariant-derivative brackets ==
+  -- [A_c, F_{a,b}] = [A_c, dA(a,b)] - [A_c, dA(b,a)] + [A_c, [A_a, A_b]]
+  -- Convert bracket → bracketCLM, distribute via map_add/map_sub, convert back.
+  simp only [← hbracket_eq]
+  simp only [map_add, map_sub]
+  simp only [hbracket_eq]
+  -- == Part 5: Cross terms [dA, A] cancel by skew-symmetry ==
+  -- bracket(dA(c,a), A_b) = -bracket(A_b, dA(c,a)) by hskew.
+  -- Each such term pairs with bracket(A_b, dA(c,a)) from the distributed
+  -- covariant derivative bracket, giving (-x) + x = 0.
+  rw [hskew (fderiv ℝ (fun z => A.toFun z nu) x (Pi.single mu 1)) (A.toFun x rho)]
+  rw [hskew (fderiv ℝ (fun z => A.toFun z rho) x (Pi.single nu 1)) (A.toFun x mu)]
+  rw [hskew (fderiv ℝ (fun z => A.toFun z mu) x (Pi.single rho 1)) (A.toFun x nu)]
+  -- == Part 6: Jacobi identity cancels bracket-bracket terms ==
+  -- The remaining non-trivial terms are:
+  --   [A_mu, [A_nu, A_rho]] + [A_nu, [A_rho, A_mu]] + [A_rho, [A_mu, A_nu]] = 0
+  -- Extract the third Jacobi term = -(first + second) so abel can close.
+  have jacobi := hJ (A.toFun x mu) (A.toFun x nu) (A.toFun x rho)
+  have hj3 : bracket (A.toFun x rho) (bracket (A.toFun x mu) (A.toFun x nu)) =
+      -(bracket (A.toFun x mu) (bracket (A.toFun x nu) (A.toFun x rho)) +
+        bracket (A.toFun x nu) (bracket (A.toFun x rho) (A.toFun x mu))) := by
+    rw [show bracket (A.toFun x rho) (bracket (A.toFun x mu) (A.toFun x nu)) =
+      bracket (A.toFun x mu) (bracket (A.toFun x nu) (A.toFun x rho)) +
+      bracket (A.toFun x nu) (bracket (A.toFun x rho) (A.toFun x mu)) +
+      bracket (A.toFun x rho) (bracket (A.toFun x mu) (A.toFun x nu)) +
+      (-(bracket (A.toFun x mu) (bracket (A.toFun x nu) (A.toFun x rho)) +
+        bracket (A.toFun x nu) (bracket (A.toFun x rho) (A.toFun x mu)))) from by abel]
+    rw [jacobi]; simp
+  rw [hj3]
+  -- All second derivatives, cross terms, and Jacobi terms now cancel by abel.
+  abel
 
 end PhysProof
 
@@ -423,5 +467,6 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry yangMillsAction
 assert_no_sorry ymLieAlgebra
+assert_no_sorry bianchi_identity
 end PhysProof
 -- ============================================================
