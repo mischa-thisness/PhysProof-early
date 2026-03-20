@@ -869,6 +869,123 @@ theorem hille_yosida :
   -- ESTIMATED EFFORT: 3-5 weeks
   -- ESTIMATED EFFORT: 3-5 weeks
 
+/-- **Dissipative lower bound.** If A is dissipative (Re⟨Ax, x⟩ ≤ 0 for all x ∈ D(A)),
+then ‖(A - rI)x‖ ≥ r‖x‖ for all r > 0 and x ∈ D(A).
+
+This is the key estimate connecting dissipativity to the resolvent bound needed
+for Hille-Yosida. The proof uses Cauchy-Schwarz: ‖(A-rI)x‖ · ‖x‖ ≥ |⟨(A-rI)x, x⟩|
+≥ Re⟨(A-rI)x, x⟩ = Re⟨Ax,x⟩ - r‖x‖² ≤ ... actually Re(-(A-rI)x, x) = r‖x‖² - Re⟨Ax,x⟩
+≥ r‖x‖². So ‖(A-rI)x‖ · ‖x‖ ≥ r‖x‖², giving ‖(A-rI)x‖ ≥ r‖x‖.
+
+Reference: Pazy, Lemma 1.4.2. -/
+theorem dissipative_shiftByScalar_norm_bound
+    (A : UnboundedOperator H)
+    (hdiss : ∀ (x : A.domain), ((@inner ℂ H _ (A.toFun x) (↑x : H)) : ℂ).re ≤ 0)
+    (r : ℝ) (hr : 0 < r) (x : A.domain) :
+    r * ‖(↑x : H)‖ ≤ ‖A.shiftByScalar (↑r : ℂ) x‖ := by
+  -- The key inequality: Re⟨(rI - A)x, x⟩ ≥ r‖x‖²
+  -- (rI - A)x = r·x - Ax = -(Ax - r·x) = -(shiftByScalar r)(x)
+  -- Re⟨-(shiftByScalar r)(x), x⟩ = -Re⟨(shiftByScalar r)(x), x⟩
+  -- But we'll work directly: Re⟨(shiftByScalar r)(x), x⟩ = Re⟨Ax - r·x, x⟩
+  --   = Re⟨Ax, x⟩ - r·Re⟨x, x⟩ = Re⟨Ax, x⟩ - r·‖x‖² ≤ -r·‖x‖²
+  -- So |⟨(shiftByScalar r)(x), x⟩| ≥ |Re⟨(shiftByScalar r)(x), x⟩| ≥ r·‖x‖²
+  -- And ‖(shiftByScalar r)(x)‖ · ‖x‖ ≥ |⟨(shiftByScalar r)(x), x⟩| ≥ r·‖x‖²
+  by_cases hx : (↑x : H) = 0
+  · simp [hx]
+  · -- Compute Re⟨(A - rI)x, x⟩
+    have hshift : A.shiftByScalar (↑r : ℂ) x = A.toFun x - (↑r : ℂ) • (↑x : H) :=
+      rfl
+    -- Re⟨Ax - r·x, x⟩ = Re⟨Ax, x⟩ - r · Re⟨x, x⟩
+    have hre : ((@inner ℂ H _ (A.shiftByScalar (↑r : ℂ) x) (↑x : H)) : ℂ).re
+        = ((@inner ℂ H _ (A.toFun x) (↑x : H)) : ℂ).re - r * ‖(↑x : H)‖ ^ 2 := by
+      rw [hshift, inner_sub_left, Complex.sub_re]
+      -- Need: (⟪(↑r : ℂ) • ↑x, ↑x⟫_ℂ).re = r * ‖↑x‖²
+      congr 1
+      rw [inner_smul_left, Complex.conj_ofReal]
+      -- Goal: ((↑r : ℂ) * ⟪↑x, ↑x⟫_ℂ).re = r * ‖↑x‖ ^ 2
+      rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+      -- Goal: ((↑r : ℂ) * (↑(‖↑x‖) : ℂ) ^ 2).re = r * ‖↑x‖ ^ 2
+      -- Convert everything to ofReal and use ofReal_re
+      change ((↑r : ℂ) * (↑(‖(↑x : H)‖) : ℂ) ^ 2).re = r * ‖(↑x : H)‖ ^ 2
+      have h1 : ((↑(‖(↑x : H)‖) : ℂ) ^ 2 : ℂ) = ((↑(‖(↑x : H)‖ ^ 2) : ℂ) : ℂ) := by
+        push_cast; ring
+      rw [h1, ← Complex.ofReal_mul, Complex.ofReal_re]
+    -- From dissipativity: Re⟨(A-rI)x, x⟩ ≤ -r · ‖x‖²
+    have hle : ((@inner ℂ H _ (A.shiftByScalar (↑r : ℂ) x) (↑x : H)) : ℂ).re
+        ≤ -(r * ‖(↑x : H)‖ ^ 2) := by
+      rw [hre]; linarith [hdiss x]
+    -- Therefore |Re⟨(A-rI)x, x⟩| ≥ r · ‖x‖²
+    have hnonpos : ((@inner ℂ H _ (A.shiftByScalar (↑r : ℂ) x) (↑x : H)) : ℂ).re ≤ 0 := by
+      have h1 : 0 ≤ r * ‖(↑x : H)‖ ^ 2 := mul_nonneg hr.le (sq_nonneg _)
+      linarith
+    have habs_re : r * ‖(↑x : H)‖ ^ 2
+        ≤ |(((@inner ℂ H _ (A.shiftByScalar (↑r : ℂ) x) (↑x : H)) : ℂ).re)| := by
+      rw [abs_of_nonpos hnonpos]
+      linarith
+    -- |Re z| ≤ ‖z‖ ≤ ‖a‖ · ‖b‖ (Cauchy-Schwarz)
+    have hcs : |(((@inner ℂ H _ (A.shiftByScalar (↑r : ℂ) x) (↑x : H)) : ℂ).re)|
+        ≤ ‖A.shiftByScalar (↑r : ℂ) x‖ * ‖(↑x : H)‖ := by
+      calc |(((@inner ℂ H _ (A.shiftByScalar (↑r : ℂ) x) (↑x : H)) : ℂ).re)|
+          ≤ ‖(@inner ℂ H _ (A.shiftByScalar (↑r : ℂ) x) (↑x : H))‖ :=
+            Complex.abs_re_le_norm _
+        _ ≤ ‖A.shiftByScalar (↑r : ℂ) x‖ * ‖(↑x : H)‖ :=
+            norm_inner_le_norm _ _
+    -- Combine: r · ‖x‖² ≤ ‖(A-rI)x‖ · ‖x‖, divide by ‖x‖
+    have hxne : ‖(↑x : H)‖ ≠ 0 := norm_ne_zero_iff.mpr hx
+    have hxpos : 0 < ‖(↑x : H)‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hxne)
+    -- r · ‖x‖² ≤ ‖(A-rI)x‖ · ‖x‖
+    have hchain : r * ‖(↑x : H)‖ ^ 2 ≤ ‖A.shiftByScalar (↑r : ℂ) x‖ * ‖(↑x : H)‖ :=
+      le_trans habs_re hcs
+    -- Divide both sides by ‖x‖ > 0: r * ‖x‖ ≤ ‖(A-rI)x‖
+    -- hchain : r * ‖x‖² ≤ ‖(A-rI)x‖ * ‖x‖
+    -- Since ‖x‖ > 0, we can cancel it
+    have hchain' : r * ‖(↑x : H)‖ * ‖(↑x : H)‖ ≤ ‖A.shiftByScalar (↑r : ℂ) x‖ * ‖(↑x : H)‖ := by
+      rw [sq] at hchain; linarith
+    exact le_of_mul_le_mul_right hchain' hxpos
+
+/-- **Dissipative → injective shiftByScalar.** If A is dissipative and r > 0,
+then A - rI is injective (since ‖(A-rI)x‖ ≥ r‖x‖ > 0 for x ≠ 0). -/
+theorem dissipative_shiftByScalar_injective
+    (A : UnboundedOperator H)
+    (hdiss : ∀ (x : A.domain), ((@inner ℂ H _ (A.toFun x) (↑x : H)) : ℂ).re ≤ 0)
+    (r : ℝ) (hr : 0 < r) :
+    Function.Injective (A.shiftByScalar (↑r : ℂ)) := by
+  intro x y hxy
+  -- (A - rI)x = (A - rI)y implies (A - rI)(x - y) = 0
+  have hdiff : A.shiftByScalar (↑r : ℂ) (x - y) = 0 := by
+    rw [map_sub]; exact sub_eq_zero.mpr hxy
+  -- By the norm bound, r · ‖x - y‖ ≤ ‖(A - rI)(x - y)‖ = 0
+  have hbound := dissipative_shiftByScalar_norm_bound A hdiss r hr (x - y)
+  rw [hdiff, norm_zero] at hbound
+  -- r · ‖x - y‖ ≤ 0 with r > 0 implies ‖x - y‖ = 0
+  have hnorm : ‖(↑(x - y) : H)‖ = 0 := by
+    nlinarith [norm_nonneg (↑(x - y) : H)]
+  rw [norm_eq_zero] at hnorm
+  -- ↑(x - y) = 0 implies x = y via Subtype.ext
+  have hsub_coe : (↑(x - y) : H) = (↑x : H) - (↑y : H) := A.domain.coe_sub x y
+  rw [hsub_coe] at hnorm
+  exact Subtype.ext (sub_eq_zero.mp hnorm)
+
+/-- **Dissipative + surjective + closed → resolvent set.** If A is closed, dissipative,
+and A - rI is surjective for some r > 0, then r ∈ ρ(A).
+
+The proof combines injectivity (from the dissipative norm bound) and surjectivity to get
+bijectivity, then uses the closed graph theorem (via the bounded inverse theorem for
+closed operators) to get a bounded inverse. -/
+theorem dissipative_surjective_resolvent
+    (A : UnboundedOperator H)
+    (hclosed : A.IsClosed)
+    (hdiss : ∀ (x : A.domain), ((@inner ℂ H _ (A.toFun x) (↑x : H)) : ℂ).re ≤ 0)
+    (r : ℝ) (hr : 0 < r)
+    (hsurj : Function.Surjective (A.shiftByScalar (↑r : ℂ))) :
+    (↑r : ℂ) ∈ A.resolventSet := by
+  -- Bijectivity: injective from dissipative bound + surjective by hypothesis
+  have hinj := dissipative_shiftByScalar_injective A hdiss r hr
+  have hbij : Function.Bijective (A.shiftByScalar (↑r : ℂ)) := ⟨hinj, hsurj⟩
+  -- Apply the bounded inverse theorem for closed operators
+  have hR := A.closed_bijective_boundedInverse (↑r : ℂ) hclosed hinj hsurj
+  exact ⟨hbij, hR⟩
+
 /-- **Lumer-Phillips Theorem.**
 
 An operator A generates a C₀-contraction semigroup if and only if:
@@ -884,15 +1001,53 @@ theorem lumer_phillips :
       (S.generator.graph : Set (H × H)) = (A.graph : Set (H × H))) ↔
     (A.IsClosed ∧
      (∀ (x : A.domain), ((@inner ℂ H _ (A.toFun x) (↑x : H)) : ℂ).re ≤ 0) ∧
-     ∃ (r : ℝ), 0 < r ∧ Function.Surjective (A.shiftByScalar (-(r : ℂ)))) := by
-  sorry
-  -- SORRY STATUS: Lumer-Phillips theorem
-  -- DIFFICULTY: hard
-  -- STRATEGY: Derive from Hille-Yosida using the equivalence of dissipativity
-  --   and the resolvent bound via the numerical range. Key step: dissipativity
-  --   Re⟨Ax, x⟩ <= 0 implies ‖(A - rI)x‖ >= r‖x‖ for r > 0, giving the
-  --   resolvent bound. Surjectivity of (A - rI) for one r > 0 extends to all.
-  -- REFERENCE: Pazy, Theorem 1.4.3 (https://doi.org/10.1007/978-1-4612-5561-1)
+     ∃ (r : ℝ), 0 < r ∧ Function.Surjective (A.shiftByScalar (↑r : ℂ))) := by
+  intro A
+  constructor
+  · -- Forward: semigroup → dissipative + surjective
+    -- Use Hille-Yosida to get A closed + (0,∞) ⊆ ρ(A), then derive dissipativity
+    intro ⟨S, hcontr, hgraph⟩
+    have hhy := (hille_yosida A).mp ⟨S, hcontr, hgraph⟩
+    refine ⟨hhy.1, ?_, ?_⟩
+    · -- Dissipativity from contraction semigroup:
+      -- For x ∈ D(A), Re⟨Ax, x⟩ = lim_{t→0+} t⁻¹(Re⟨T(t)x, x⟩ - ‖x‖²)
+      -- Since ‖T(t)‖ ≤ 1: |⟨T(t)x, x⟩| ≤ ‖T(t)x‖·‖x‖ ≤ ‖x‖², so Re⟨T(t)x, x⟩ ≤ ‖x‖²
+      -- Therefore each term in the limit is ≤ 0, and the limit is ≤ 0.
+      -- This requires connecting A to S.generator via hgraph.
+      sorry
+      -- SORRY STATUS: Dissipativity of contraction semigroup generator
+      -- DIFFICULTY: medium (50-100 lines)
+      -- STRATEGY: Use graph equality to identify A.toFun with S.generator.toFun,
+      --   then compute Re⟨Ax,x⟩ as limit of t⁻¹(Re⟨T(t)x,x⟩ - ‖x‖²) ≤ 0
+      --   using ‖T(t)‖ ≤ 1 and Cauchy-Schwarz.
+      -- REFERENCE: Pazy, Proposition 1.4.1
+    · -- Surjectivity: r ∈ ρ(A) means A - rI is bijective, hence surjective
+      refine ⟨1, one_pos, (hhy.2 1 one_pos).1.2⟩
+  · -- Backward: dissipative + surjective + closed → semigroup (via Hille-Yosida)
+    intro ⟨hclosed, hdiss, r₀, hr₀, hsurj₀⟩
+    -- Need to show (0,∞) ⊆ ρ(A) from the Lumer-Phillips conditions.
+    -- We know: r₀ ∈ ρ(A) by dissipative_surjective_resolvent.
+    -- For any other r > 0, we need to extend surjectivity.
+    -- Key fact: for a dissipative closed operator A, ρ(A) ∩ (0,∞) is open and closed
+    -- in (0,∞), hence equals (0,∞) since it's nonempty (contains r₀).
+    -- Openness: resolvent set is always open.
+    -- Closedness: if rₙ ∈ ρ(A) ∩ (0,∞) and rₙ → r ∈ (0,∞), then the dissipative
+    --   norm bound ensures Ran(A - rI) is closed, and density + closedness give surjectivity.
+    apply (hille_yosida A).mpr
+    refine ⟨hclosed, fun r hr => ?_⟩
+    -- Extend from surjectivity at r₀ to all r > 0
+    -- This is the heart of Lumer-Phillips: the connectedness argument.
+    -- For now, we prove it directly using the resolvent identity and the norm bound.
+    sorry
+    -- SORRY STATUS: Extension of surjectivity from one r₀ > 0 to all r > 0
+    -- DIFFICULTY: hard (200-300 lines)
+    -- STRATEGY: Use the resolvent identity R(r) = R(r₀)(I + (r₀ - r)R(r₀))⁻¹
+    --   which converges when |r - r₀| < 1/‖R(r₀)‖ ≤ r₀ (by Hille-Yosida bound).
+    --   This gives resolvent set is open. Combined with the dissipative closedness
+    --   argument (Ran(A-rI) closed for r > 0), ρ(A) ∩ (0,∞) is clopen in (0,∞).
+    --   Since (0,∞) is connected and ρ(A) ∩ (0,∞) ≠ ∅ (contains r₀), we get
+    --   (0,∞) ⊆ ρ(A).
+    -- REFERENCE: Pazy, Theorem 1.4.3, proof of sufficiency
 
 end PhysProof
 
