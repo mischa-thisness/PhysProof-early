@@ -63,7 +63,11 @@ Plans:
   2. Graph view shows node details via a mobile-appropriate UI (drawer, stacked panel, or simplified view) instead of overlapping the graph
   3. All interactive elements (nav links, buttons, toggles, graph nodes) have at least 44x44px touch targets
   4. No blank space gaps or content overflow at any viewport width from 375px to 2560px
-**Plans**: TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 07-01-PLAN.md -- Consolidate breakpoints into 2 canonical tiers, add bottom tab bar for phone navigation
+- [ ] 07-02-PLAN.md -- List view for graph on phone, bottom drawer for details, stats collapse, search collapse, visual verification
 
 ### Phase 08: Accessibility + SEO
 **Goal**: The dashboard is navigable by keyboard, screen-reader friendly, and produces rich link previews when shared
@@ -84,8 +88,8 @@ Plans:
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 05. Architecture + Performance Foundation | 2/2 | Complete   | 2026-03-19 | - |
-| 06. Theming + Animation Performance | 2/2 | Complete   | 2026-03-20 | - |
-| 07. Mobile Responsiveness | v2.0 | 0/TBD | Not started | - |
+| 06. Theming + Animation Performance | 2/2 | Complete    | 2026-03-20 | - |
+| 07. Mobile Responsiveness | v2.0 | 0/2 | Planning complete | - |
 | 08. Accessibility + SEO | v2.0 | 0/TBD | Not started | - |
 
 ---
