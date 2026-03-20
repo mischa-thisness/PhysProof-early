@@ -67,14 +67,20 @@ make parallel AGENTS=6     # specify agent count
 make blueprints            # generate static HTML blueprints to docs/blueprints/
 make latex                 # generate LaTeX files to docs/latex/
 
-# Proof integrity (individual checks)
+# Proof integrity (individual checks — 11 dimensions)
 make vacuous               # scan for vacuous (True) declarations
 make vacuous-update        # scan and tag vacuous entries in .sorry-db
 make contagion             # detect axiom contagion from sorry'd definitions
 make deps                  # validate dependency graph (cycles, dangling refs)
 make sig-drift             # check type signature drift across sessions
 make sorry-docs            # audit sorry documentation + noncomputable creep
-make integrity             # run ALL integrity checks at once
+make csimp                 # scan for @[csimp]/@[implemented_by]/@[extern] (axiom smuggling)
+make lint                  # run ALL Batteries/Mathlib env_linters (#lint in PhysProof)
+make imports               # check import hygiene (nuclear/heavy/duplicate imports)
+make axioms                # full axiom audit on ALL declarations (false-done detection)
+make envcheck              # environment replay via lean4checker (kernel verification)
+make proof-metrics         # measure proof term depth/complexity metrics
+make integrity             # run ALL integrity checks at once (11 checks)
 ```
 
 ### Dashboard
@@ -598,9 +604,9 @@ Parallel proof session targeting N sorrys across M files
 
 Every session MUST begin by reingesting Lean source context and running a mental audit across these six dimensions. This is the **prime directive** — it ensures Continuous Learning and prevents regression.
 
-### Automated Integrity System (7 Dimensions)
+### Automated Integrity System (11 Dimensions)
 
-The session briefing (`make session`) automatically runs 7 integrity checks in step 4. Results appear in the briefing under "Integrity check (7 dimensions)". Run all checks manually with `make integrity`.
+The session briefing (`make session`) automatically runs 11 integrity checks in step 4. Results appear in the briefing under "Integrity check (11 dimensions)". Run all checks manually with `make integrity`.
 
 | Check | Script | What it catches | Standalone |
 |-------|--------|-----------------|------------|
@@ -611,6 +617,17 @@ The session briefing (`make session`) automatically runs 7 integrity checks in s
 | **Dependency graph** | `validate-deps.py` | Dangling refs, circular deps, transitively blocked sorrys, asymmetric blocks | `make deps` |
 | **Signature drift** | `signature-registry.py` | Type signatures weakened across sessions (True injection, condition removal) | `make sig-drift` |
 | **Sorry docs + noncomputable** | `sorry-doc-audit.py` | Missing SORRY STATUS blocks, noncomputable creep in ItFromBit files | `make sorry-docs` |
+| **@[csimp] scan** | `csimp-scan.sh` | `@[csimp]`, `@[implemented_by]`, `@[extern]` that can smuggle axioms ([lean4#7463](https://github.com/leanprover/lean4/issues/7463)) | `make csimp` |
+| **#lint (all env_linters)** | `run-lint.sh` | Runs ALL Batteries+Mathlib `@[env_linter]` checks: simpNF, unusedArguments, dupNamespace, checkUnivs, synTaut, impossibleInstance, etc. | `make lint` |
+| **Import hygiene** | `check-imports.sh` | Nuclear `import Mathlib` (should be narrowed), heavy imports (>8), duplicates | `make imports` |
+| **Full axiom audit** | `axiom-audit.sh` | Checks ALL 3500+ declarations for sorry in proof terms; cross-references with sorry-db to detect **false-done** entries (DB says done, kernel says sorry) | `make axioms` |
+
+Additional standalone checks (not in `make session` by default):
+
+| Check | Script | What it does | Standalone |
+|-------|--------|--------------|------------|
+| **Environment replay** | `envcheck.sh` | Replays all `.olean` files through `lean4checker` to detect environment hacking via metaprogramming | `make envcheck` |
+| **Proof metrics** | `proof-metrics.sh` | Tracks proof term depth/complexity across sessions; detects proof bloat or suspicious shrinkage | `make proof-metrics` |
 
 #### Axiom Contagion (`axiom-contagion.py`)
 
@@ -647,6 +664,53 @@ Prevents the session-051 attack vector: weakening a type signature to make a sor
 #### Sorry Documentation + Noncomputable Audit (`sorry-doc-audit.py`)
 
 Every sorry should have a `-- SORRY STATUS:` block (see Sorry Documentation section). This script reports documentation coverage. Also checks that ItFromBit files remain computable — `noncomputable` declarations in those files violate the project's computability requirement.
+
+#### @[csimp] / Compiler Trust Scan (`csimp-scan.sh`)
+
+The `@[csimp]` attribute can **smuggle axioms into proofs** without `#print axioms` detecting them ([lean4#7463](https://github.com/leanprover/lean4/issues/7463)). A `@[csimp]` theorem depending on `sorry` or a false axiom silently pollutes `native_decide` proofs. This scan also checks `@[implemented_by]` and `@[extern]` (same attack surface) and counts `native_decide` usage. Currently PhysProof has 0 compiler-trust declarations but 33 `native_decide` uses.
+
+#### #lint — All Env Linters (`run-lint.sh`)
+
+Runs `#lint in PhysProof` which invokes ALL registered `@[env_linter]` checks from Batteries and Mathlib:
+- **simpNF**: simp LHS simplified by another lemma (loops/redundancy)
+- **simpVarHead**: simp lemma with variable as head symbol (never fires)
+- **simpComm**: commutativity simp lemmas without proper handling
+- **unusedArguments**: arguments never used in the body (skips sorry'd decls)
+- **dupNamespace**: `Foo.Foo.bar` double namespaces
+- **checkUnivs**: bad `max u v` universe levels
+- **defLemma**: wrong declaration kind (def vs theorem)
+- **synTaut**: syntactic tautologies (`∀ x, e = e`)
+- **unusedHavesSuffices**: dead `have` bindings in proof terms
+- **impossibleInstance**: instances with uninferrable arguments
+- **docBlame**: missing docstrings
+- **structureInType**: structures incorrectly in `Type` instead of `Prop`
+- **vacuousDecl**: PhysProof custom linter (True conclusions)
+
+Note: `mathlibStandardSet` in `lakefile.toml` already handles **syntax** linters at build time; `#lint` runs the **semantic** `@[env_linter]` checks which are separate.
+
+#### Import Hygiene (`check-imports.sh`)
+
+Checks for import anti-patterns:
+- **Nuclear imports**: `import Mathlib` (imports entire library — should be narrowed to specific submodules)
+- **Heavy imports**: files with >8 import statements
+- **Duplicate imports**: same import appearing twice in a file
+
+Currently 28 files use `import Mathlib` — these should be progressively narrowed.
+
+#### Full Axiom Audit (`axiom-audit.sh`)
+
+Runs a Lean metaprogram that checks `Expr.hasSorry` on the proof terms of ALL 3500+ PhysProof declarations. This is more reliable than grep-based sorry scanning because it checks the actual elaborated kernel proof terms, not source text. Cross-references with `.sorry-db` to detect **false-done** entries: declarations marked "done" in the DB whose kernel proof terms still contain sorry (typically from axiom contagion — depending on a sorry'd definition upstream).
+
+#### Environment Replay (`envcheck.sh`) — standalone only
+
+Uses [lean4checker](https://github.com/leanprover/lean4checker) to replay the PhysProof environment through a fresh kernel. Detects **environment hacking** — metaprogramming that corrupts the Lean `Environment` object. Builds lean4checker from source matching the project toolchain. Run via `make envcheck`.
+
+#### Proof Metrics (`proof-metrics.sh`) — standalone only
+
+Measures proof term depth/complexity for proved declarations. Tracks metrics across sessions in `.proof-metrics-db`. Useful for detecting:
+- **Abnormally small proofs** for complex statements (possible weakening)
+- **Proof size regression** (proof getting smaller without explanation)
+- **Proof-to-spec ratio** trends
 
 ### Manual Audit Dimensions
 

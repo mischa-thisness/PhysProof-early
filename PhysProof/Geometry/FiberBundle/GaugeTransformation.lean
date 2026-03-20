@@ -548,5 +548,6 @@ namespace PhysProof
 assert_no_sorry gaugeActionOnConnection
 -- assert_no_sorry gaugeEquivalent_equiv  -- still has sorry (transitive)
 assert_no_sorry yangMills_gauge_invariant_bundle
+assert_no_sorry gaugeEquivalent_equiv
 end PhysProof
 -- ============================================================

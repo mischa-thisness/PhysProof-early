@@ -229,7 +229,11 @@ payload_file = tempfile.NamedTemporaryFile(
 payload_file.write(payload)
 payload_file.close()
 
-cmd = ['curl', '-s', '-w', '\n%{http_code}', '-X', 'POST',
+resolve_opt = os.environ.get('_RESOLVE_OPT', '')
+cmd = ['curl', '-s', '-w', '\n%{http_code}']
+if resolve_opt:
+    cmd += resolve_opt.split()
+cmd += ['-X', 'POST',
        dash_url + '/api/session',
        '-H', 'Content-Type: application/json',
        '-H', 'X-Sync-Key: ' + sync_key,

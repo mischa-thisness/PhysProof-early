@@ -2893,5 +2893,7 @@ assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_orthogonal
 -- ker_subset_pair transitively depends on adjointMatrix_det
 -- assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3  -- still has sorry (transitive)
 -- assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective  -- still has sorry (transitive)
+assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3
+assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective
 end PhysProof
 -- ============================================================

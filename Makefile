@@ -13,7 +13,7 @@
 #   make sorry-ready   List ready-to-attempt sorry's
 #   make latex         Generate publishable LaTeX blueprints
 
-.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready build-dashboard deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint guard-check guard-generate clean docs-fetch docs-push contagion deps sig-drift sorry-docs integrity
+.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready build-dashboard deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint lint-compile guard-check guard-generate clean docs-fetch docs-push contagion deps sig-drift sorry-docs integrity csimp imports envcheck axioms proof-metrics
 
 help:
 	@echo "PhysProof Commands"
@@ -31,7 +31,13 @@ help:
 	@echo "  make blueprints    Generate static HTML blueprints"
 	@echo "  make latex         Generate publishable LaTeX blueprints"
 	@echo "  make vacuous       Detect vacuous theorem statements"
-	@echo "  make lint          Verify vacuous declaration linter compiles"
+	@echo "  make lint          Run ALL Batteries/Mathlib env_linters on PhysProof"
+	@echo "  make lint-compile  Verify custom vacuous declaration linter compiles"
+	@echo "  make csimp         Scan for @[csimp]/@[implemented_by]/@[extern] (axiom smuggling)"
+	@echo "  make imports       Check import hygiene (redundant/heavy/nuclear imports)"
+	@echo "  make axioms        Full axiom audit on ALL declarations (sorryAx, unexpected)"
+	@echo "  make envcheck      Environment replay via lean4checker (kernel verification)"
+	@echo "  make proof-metrics Measure proof term complexity metrics"
 	@echo "  make guard-check   Report assert_no_sorry guard coverage"
 	@echo "  make guard-generate  Insert assert_no_sorry guards from .sorry-db"
 	@echo "  make docs-fetch    Fetch phys-docs annotations from Hypothesis"
@@ -41,7 +47,7 @@ help:
 	@echo "  make deps          Validate dependency graph (cycles, dangling refs)"
 	@echo "  make sig-drift     Check type signature drift across sessions"
 	@echo "  make sorry-docs    Audit sorry documentation + noncomputable creep"
-	@echo "  make integrity     Run ALL integrity checks at once"
+	@echo "  make integrity     Run ALL integrity checks at once (11 checks)"
 	@echo "  make emit          Emit usage stats to dashboard (auto-queries API)"
 	@echo "  make monitor       Stream CPU/mem/lean metrics to dashboard"
 	@echo "  make deploy        Deploy dashboard to physproof.thisness.us"
@@ -142,8 +148,26 @@ vacuous-update:
 	@python3 scripts/detect-vacuous.py --update-db || true
 
 lint:
+	@bash scripts/run-lint.sh
+
+lint-compile:
 	@lake env lean PhysProof/Linter.lean 2>&1 | tail -5
-	@echo "Linter compiled OK. Run 'lake build' for full lint check."
+	@echo "Linter compiled OK."
+
+csimp:
+	@bash scripts/csimp-scan.sh
+
+imports:
+	@bash scripts/check-imports.sh
+
+axioms:
+	@bash scripts/axiom-audit.sh
+
+envcheck:
+	@bash scripts/envcheck.sh
+
+proof-metrics:
+	@bash scripts/proof-metrics.sh
 
 guard-check:
 	@python3 scripts/generate-guards.py --check
@@ -163,9 +187,9 @@ sig-drift:
 sorry-docs:
 	@python3 scripts/sorry-doc-audit.py
 
-integrity: audit vacuous contagion deps sig-drift sorry-docs
+integrity: audit vacuous contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck
 	@echo ""
-	@echo "Full integrity suite complete."
+	@echo "Full integrity suite complete (11 checks)."
 
 docs-fetch:
 	@python3 scripts/fetch-hypothesis-docs.py

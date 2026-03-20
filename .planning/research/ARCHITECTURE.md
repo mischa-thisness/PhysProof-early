@@ -1,521 +1,442 @@
-# Architecture Patterns: Dashboard Overhaul
+# Architecture: Research Documentation Integration (v3.0)
 
-**Domain:** Cloudflare Worker single-page application restructuring
-**Researched:** 2026-03-19
+**Domain:** Integrating structured references from Lean source files into the PhysProof dashboard
+**Researched:** 2026-03-20
+**Focus:** Data flow from `.lean` files through scanner pipeline to dashboard KV to detail panel rendering
 
-## Current Architecture Analysis
+## Current Architecture (Baseline)
 
-The dashboard is a single 5367-line `dashboard/src/index.js` Cloudflare Worker deployed as an ES module via `make deploy` (Cloudflare API + 1Password, NOT wrangler). It contains:
+The v2.0 dashboard is 23 ES modules in `dashboard/src/` bundled by esbuild into a single Cloudflare Worker. The `make end` pipeline runs 11 steps sequentially (sorry-scan, vacuous check, guard generation, CLAUDE.md update, journal bridging, git commit, dashboard sync, SourceHut sync, event emission, context/limits reporting).
 
-| Section | Lines | Content |
-|---------|-------|---------|
-| Embedded essays | 1-361 | `FUN100_MD`, `CRAZY200_MD` template literals (~500 lines of prose) |
-| Worker fetch handler | 362-834 | API routes, CORS, KV reads/writes, RSS, analytics GQL |
-| `defaultState()` + SVG constants | 836-873 | Logo SVG, Alffa SVG as string concatenation |
-| SPA HTML `<head>` + CSS | 878-1549 | All styles inline in a template literal (~670 lines CSS) |
-| HTML body + modals | 1550-1715 | 10 modal definitions, video popups, privacy policy |
-| Client-side JS | 1716-5210 | ~3500 lines: state management, graph rendering, markdown parser, search, analytics |
-| Deploy | via `scripts/deploy-dashboard.sh` | curl to CF API, also syncs CLAUDE.md + Lean files + blueprints to KV |
-
-### Current Data Flow
+### Existing Data Flow
 
 ```
-Client loads / or /live or /learn
-  |
-  +--> Worker serves SPA_HTML (single HTML string with all CSS+JS inline)
-  |
-  +--> Client JS calls /api/state?include=sessions,events,sysmetrics
-  |     |
-  |     +--> Worker reads KV keys: current-state, sessions, history, events, etc.
-  |     +--> Returns aggregated JSON
-  |
-  +--> Client renders view (graph/live/learn) into #content div
-  |
-  +--> Polls /api/state every 15-60s (adaptive: faster when active)
-  |
-  +--> Client calls /api/references, /api/fun100, etc. on demand
-
-Sync scripts (server-side):
-  push-dashboard.sh --> POST /api/sync (sorry-db, audit, build status)
-  push-dashboard.sh --> POST /api/session (journal entries)
-  emit.sh           --> POST /api/event (live activity events)
+Lean source files
+    |
+    v
+sorry-scan.sh (Python inline)
+    |-- Parses /- @dashboard ... -/ blocks --> nodes[]
+    |-- Scans sorry tokens grouped by declaration --> sorrys[]
+    |-- Extracts -- REFERENCE: / -- STRATEGY: / -- DIFFICULTY: per sorry
+    |-- Merges with previous .sorry-db (preserves status, annotations)
+    |-- Derives node status from sorry data + dependency graph
+    |
+    v
+.sorry-db (JSON)
+    |-- stats: {total, done, ready, blocked, stuck}
+    |-- sorrys: [{file, name, status, reference, strategy, ...}]
+    |-- nodes: [{id, label, phase, links[], body, ref, url, ...}]
+    |-- meta: {vacuous_count}
+    |
+    v
+push-dashboard.sh
+    |-- Reads .sorry-db, .audit-db, CLAUDE.md, README.md
+    |-- POSTs to /api/sync as JSON payload
+    |
+    v
+Worker /api/sync handler
+    |-- Stores in KV key "current-state"
+    |
+    v
+Client JS (shell.js)
+    |-- Fetches /api/state?include=sessions,events
+    |-- Builds NODES[] from state.sorry_db.nodes
+    |-- renderDetail() reads node.ref, node.links[], node.body
+    |-- Also fetches /api/references for literature sources (refData)
+    |-- Matches refData.sources to node by file path
 ```
 
-### Key Constraints (Non-Negotiable)
+### What Already Exists for References
 
-1. **Single deployed file.** Cloudflare Worker deploys a single JS file. Multi-file source is fine, but it must bundle to one output.
-2. **No framework.** Vanilla JS, no React/Vue/Svelte. PROJECT.md explicitly scopes this out.
-3. **`make deploy` unchanged.** The deploy script reads `dashboard/src/index.js` and uploads it via curl. If we use a build step, the output must land at that path (or the deploy script must be updated to read from `dist/`).
-4. **ES module format.** Worker uses `export default { async fetch() {} }` syntax.
-5. **Size limit.** Free plan: 3 MB compressed, 64 MB uncompressed. Current file is ~250KB uncompressed -- well within limits even after restructuring.
-6. **KV bindings.** The Worker accesses `env.PHYSPROOF` KV namespace and `env.SYNC_KEY`, `env.CF_ANALYTICS_TOKEN` secrets.
+**In Lean files (159 occurrences across 47 files):**
+- `-- REFERENCE: <citation text>` comments near sorry blocks
+- Extracted by sorry-scan.sh into each sorry entry's `reference` field
+- Freeform text, inconsistent format (some have URLs, some have arXiv IDs, some are just author names)
 
-## Recommended Architecture
+**In @dashboard blocks (83 nodes, all 83 have `ref`, 77 have `links`):**
+- `ref: <primary citation>` -- single primary reference per node
+- `url: <link>` -- URL for primary reference
+- `links:` section with typed entries: `title | url | type`
+- 651 total link entries across types: wiki(304), mathlib(108), paper(97), wikipedia(37), textbook(35), nlab(22), book(18), edu(12), source(14), lean(3), code(1)
 
-### Build Pipeline: esbuild Concatenation
+**In /api/references endpoint:**
+- Already exists in routes.js (line 132-135)
+- Returns `references` KV key as JSON
+- Client fetches this in shell.js and matches to nodes by file path
+- Currently the KV key appears unpopulated (no script pushes to it)
 
-Introduce `esbuild` as a zero-config bundler that concatenates multiple source files into a single Worker output. This is the standard approach for Cloudflare Workers with multi-file source.
+**In generate-research-report.py:**
+- Separate system for Hypothesis annotation-driven research reports
+- Runs scholarly searches (arXiv, Semantic Scholar, OpenAlex, Crossref)
+- Outputs to `docs/reports/*.json`, pushed via `push-reports.sh` to `/api/reports`
+- Rich structured data: papers with DOI, citation counts, authors, year
 
-```
-dashboard/
-  src/
-    index.js              <-- entry point (Worker fetch handler only)
-    content/
-      essays.js           <-- FUN100_MD, CRAZY200_MD exports
-    styles/
-      theme.js            <-- CSS custom properties, theme logic
-      base.js             <-- Reset, typography, layout
-      graph.js            <-- Graph view styles
-      live.js             <-- Live view styles
-      learn.js            <-- Learn view styles
-      components.js       <-- Modals, tooltips, search, detail panel
-      animations.js       <-- Ant swarm, spinners, rainbow effects
-      responsive.js       <-- All @media queries consolidated
-    views/
-      graph.js            <-- renderGraphView, renderGraph, renderDetail, renderLegend
-      live.js             <-- renderLiveView, event rendering, sysmetrics widget
-      learn.js            <-- renderLearnView, document loading
-    lib/
-      markdown.js         <-- renderMd, inlineMd, renderMarkdownToHtml, inlineMarkdown
-      search.js           <-- performSearch, showSearchResults, clearSearch
-      analytics.js        <-- showAnalytics, loadAnalytics, renderAnalytics, drawAnalyticsChart
-      state.js            <-- Global state (appData, NODES, selectedNode, etc.)
-      helpers.js          <-- relTime, esc, escHtml, trunc, fmtDuration
-      graph-layout.js     <-- buildNodes, mergeApiData, getNodeStyle, layout algorithm
-      svg-assets.js       <-- LOGO_SVG, ALFFA_SVG, stonesRockSVG
-    api/
-      routes.js           <-- All API route handlers extracted from fetch()
-      cors.js             <-- CORS headers, auth helper
-    html/
-      shell.js            <-- SPA_HTML skeleton (head, body shell, modal containers)
-      privacy.js          <-- PRIVACY_HTML
-  dist/
-    index.js              <-- esbuild output (what gets deployed)
-  esbuild.config.js       <-- Build config
-  package.json            <-- Add esbuild dev dependency + build script
-```
+## Recommended Architecture for v3.0
 
-**Why esbuild:** It is what Wrangler uses internally. Sub-millisecond bundling. Zero config for this use case. Produces a single ES module output. No runtime overhead -- it just concatenates and tree-shakes at build time.
+### Design Principle: Two-Layer References
 
-**Build command:**
-```bash
-npx esbuild src/index.js --bundle --format=esm --outfile=dist/index.js --minify-syntax
-```
+**Layer 1: Structured REFERENCES blocks in Lean files** (new)
+- Structured comment blocks parsed by a new scanner
+- Per-file (not per-sorry), placed near the top of each file
+- Machine-parseable format with typed entries
 
-**Deploy script change:** Update `WORKER_FILE` from `dashboard/src/index.js` to `dashboard/dist/index.js`, and run the build command first. Or add a `prebuild` step to `make deploy`.
+**Layer 2: AI-generated narratives** (new)
+- Generated at build/sync time from structured references + sorry context
+- Cached in KV, not in source files
+- Explains WHY these references matter to PhysProof
 
 ### Component Boundaries
 
-| Component | Responsibility | Communicates With |
-|-----------|---------------|-------------------|
-| `src/index.js` | Worker entry point, route dispatch | `api/routes.js`, `html/shell.js` |
-| `api/routes.js` | All `/api/*` handlers, KV reads/writes | `env.PHYSPROOF` KV, `api/cors.js` |
-| `html/shell.js` | Generates the full SPA HTML string | All `styles/*.js`, `content/essays.js` |
-| `styles/theme.js` | CSS custom property definitions for both themes | Consumed by `html/shell.js` |
-| `views/graph.js` | Graph rendering, node interaction, detail panel | `lib/state.js`, `lib/graph-layout.js` |
-| `views/live.js` | Live feed, journals, sysmetrics | `lib/state.js`, `lib/helpers.js` |
-| `views/learn.js` | Learn page, report viewer | `lib/state.js`, `lib/markdown.js` |
-| `lib/state.js` | Centralized mutable state + data fetching | All views read/write through it |
-| `lib/markdown.js` | Two markdown renderers (full + inline) | Used by views and modals |
-| `lib/search.js` | Semantic search across sorry-db | `lib/state.js`, DOM |
-| `lib/analytics.js` | Analytics modal + chart drawing | `/api/analytics`, DOM |
+| Component | Location | Responsibility | New/Modified |
+|-----------|----------|---------------|--------------|
+| REFERENCES block parser | `scripts/scan-references.py` | Parse structured reference blocks from .lean files | **NEW** |
+| Reference scanner integration | `scripts/end-session.sh` | Run scanner in make end pipeline | **Modified** (add step) |
+| Reference data file | `.references-db` | Cache parsed references as JSON | **NEW** |
+| Reference sync | `scripts/push-dashboard.sh` | Include reference data in sync payload | **Modified** |
+| Worker sync handler | `dashboard/src/api/routes.js` | Store references in KV | **Modified** |
+| Worker state endpoint | `dashboard/src/api/routes.js` | Include references in /api/state response | **Modified** |
+| Detail panel renderer | `dashboard/src/html/shell.js` | Render structured references section | **Modified** |
+| Narrative generator | `scripts/generate-narratives.py` | Generate AI narratives from references | **NEW** (deferred) |
 
-### Data Flow (Unchanged)
-
-The data flow between server and client remains identical. The restructuring is purely organizational -- the Worker still serves SPA_HTML as a single response, and the client JS still polls `/api/state`. No new endpoints, no new data sources.
+### Data Flow: End-to-End
 
 ```
-[esbuild bundles src/**/*.js] --> dist/index.js --> deploy-dashboard.sh --> CF API
+Step 1: Author writes REFERENCES block in .lean file
+=========================================================
 
-Client request --> Worker.fetch()
-  |
-  +--> /api/* --> api/routes.js handlers --> KV reads/writes --> JSON response
-  |
-  +--> / | /live | /learn --> html/shell.js builds SPA_HTML --> HTML response
-       (SPA_HTML contains all CSS from styles/*.js and all JS from views/*.js + lib/*.js)
+/- REFERENCES
+PAPER: Cubitt, Perez-Garcia & Wolf
+  arxiv: 1502.04573
+  doi: 10.1038/nature16059
+  year: 2015
+  relevance: Primary result formalized in this file
+
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. I
+  isbn: 978-0125850018
+  chapter: VIII.7
+  relevance: Stone's theorem proof strategy
+
+EXPERIMENT: ATLAS Collaboration, Observation of a new boson
+  doi: 10.1016/j.physletb.2012.08.020
+  year: 2012
+  relevance: Empirical evidence for Yang-Mills mass gap mechanism
+
+OPEN: Yang-Mills existence and mass gap
+  url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+  relevance: The target problem this module contributes to
+-/
 ```
 
-## Integration Points: New vs Modified
+Why this format:
+- Lean block comments `/- ... -/` are already used for @dashboard
+- Type-first (PAPER/TEXTBOOK/EXPERIMENT/OPEN) enables badge rendering
+- Key-value pairs under each entry are flexible and extensible
+- `relevance` field is the minimal narrative seed
 
-### New Files (Create)
+```
+Step 2: Scanner runs during make end
+=========================================================
 
-| File | Purpose | Dependencies |
-|------|---------|-------------|
-| `esbuild.config.js` | Build configuration | None (standalone) |
-| `src/styles/theme.js` | CSS custom properties + theme toggle | None |
-| `src/styles/responsive.js` | Consolidated media queries | `theme.js` (uses CSS vars) |
-| Every other `src/**/*.js` | Extracted from current monolith | Interdependent |
+end-session.sh step 1.5 (between sorry-scan and vacuous check):
+  python3 scripts/scan-references.py
 
-### Modified Files
+scan-references.py:
+  - Walks PhysProof/**/*.lean
+  - Extracts /- REFERENCES ... -/ blocks
+  - Parses into structured JSON per file
+  - Merges with existing -- REFERENCE: data from .sorry-db sorrys
+  - Writes .references-db JSON
+```
 
-| File | Change | Risk |
-|------|--------|------|
-| `scripts/deploy-dashboard.sh` | Change `WORKER_FILE` path to `dist/index.js`, add build step | LOW -- one line change + one added line |
-| `Makefile` | Add `build-dashboard` target, update `deploy` to depend on it | LOW |
-| `dashboard/package.json` | Add `esbuild` devDependency, add `build` script | LOW |
-| `dashboard/wrangler.toml` | Update `main` to `dist/index.js` (for `wrangler dev`) | LOW |
+```
+Step 3: Push to dashboard
+=========================================================
 
-### Unchanged (Must Preserve)
+push-dashboard.sh:
+  - Reads .references-db alongside .sorry-db
+  - Includes in sync payload: { sorry_db, audit, references, ... }
 
-- All `/api/*` endpoint signatures and behavior
-- KV key names and data schemas
-- `push-dashboard.sh`, `emit.sh`, and other sync scripts
-- Authentication via `X-Sync-Key` header
-- RSS feed at `/feed.xml`
-- Client-side SPA routing (popstate, VIEW_IDS)
+/api/sync handler:
+  - Stores references in KV key "references"
+  - OR embeds in "current-state" (see decision below)
+```
 
-## Patterns to Follow
+```
+Step 4: Client renders in detail panel
+=========================================================
 
-### Pattern 1: CSS Custom Properties for Theming
+/api/state response includes references data
+  OR client fetches /api/references separately (already wired)
 
-**What:** Define all colors as CSS custom properties on `:root` (light) and `[data-theme="dark"]` (or `@media (prefers-color-scheme: dark)`), with a JS toggle that persists to `localStorage`.
+renderDetail():
+  - Existing "References" section already renders node.ref + node.links
+  - ADD: structured references from REFERENCES blocks
+  - Group by type with badges (paper/textbook/experiment/open)
+  - Render relevance text inline
+  - Auto-link DOIs, arXiv IDs, ISBNs
+```
 
-**When:** Every color reference in the CSS.
+## Detailed Component Specifications
 
-**Current state:** The dashboard already uses CSS custom properties (`--bg`, `--text`, `--green`, etc.) but only defines dark values. This is the perfect foundation -- extend it, don't replace it.
+### 1. REFERENCES Block Format
 
-**Implementation:**
-```css
-/* Default: light theme */
-:root {
-  --bg: #fafafa; --bg1: #ffffff; --bg2: #f5f5f5;
-  --border: #e0e0e0; --text: #333; --text2: #666; --text3: #999;
-  --green: #1D9E75; --amber: #BA7517; --red: #E24B4A;
-  --blue: #185FA5; --purple: #534AB7; --coral: #D85A30;
-  --pink: #993556; --gray: #5F5E5A; --cyan: #0891b2;
-}
+```
+/- REFERENCES
+TYPE: Title or Author, Title
+  key: value
+  key: value
 
-/* Dark theme override */
-[data-theme="dark"] {
-  --bg: #0d0d0d; --bg1: #111; --bg2: #1a1a1a;
-  --border: #222; --text: #ccc; --text2: #888; --text3: #666;
-  /* Accent colors stay the same or get slight brightness bumps */
-}
+TYPE: Another Reference
+  key: value
+-/
+```
 
-/* System preference fallback (when no explicit choice) */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d0d0d; --bg1: #111; --bg2: #1a1a1a;
-    --border: #222; --text: #ccc; --text2: #888; --text3: #666;
+**Types:** `PAPER`, `TEXTBOOK`, `EXPERIMENT`, `OPEN`
+
+**Common keys:**
+- `arxiv:` -- arXiv ID (e.g., `1502.04573`)
+- `doi:` -- DOI (e.g., `10.1038/nature16059`)
+- `url:` -- Direct URL
+- `isbn:` -- ISBN for textbooks
+- `year:` -- Publication year
+- `chapter:` -- Chapter/section reference
+- `relevance:` -- Why this reference matters to this file (required)
+
+**Why not reuse @dashboard format:** The @dashboard block is per-node metadata for the graph. REFERENCES blocks are per-file scientific documentation. They serve different purposes and should be independently parseable. A file can have both.
+
+**Backward compatibility:** The existing `-- REFERENCE:` comments in sorry blocks will continue to work. The scanner should merge both sources: structured REFERENCES blocks provide file-level references, while `-- REFERENCE:` comments on individual sorrys link references to specific proof obligations.
+
+### 2. Scanner Script: `scripts/scan-references.py`
+
+**Input:** All `.lean` files in `PhysProof/`
+**Output:** `.references-db` JSON
+
+```json
+{
+  "generated": "2026-03-20T12:00:00",
+  "files": {
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics, Vol. I",
+          "isbn": "978-0125850018",
+          "chapter": "VIII.7",
+          "relevance": "Stone's theorem proof strategy",
+          "urls": ["https://doi.org/..."]
+        }
+      ],
+      "sorry_references": [
+        {
+          "sorry_name": "theorem stones_theorem",
+          "reference": "Reed & Simon, Methods of Modern Mathematical Physics, Vol. I, Thm VIII.7",
+          "line": 145
+        }
+      ]
+    }
+  },
+  "stats": {
+    "files_with_references": 47,
+    "total_structured": 0,
+    "total_sorry_refs": 159,
+    "by_type": {"PAPER": 0, "TEXTBOOK": 0, "EXPERIMENT": 0, "OPEN": 0}
   }
 }
 ```
 
-**JS toggle (inline in `<head>` to prevent FOUC):**
+**Design decisions:**
+- Keyed by file path (matches how nodes map to files via `node.file`)
+- Separates structured REFERENCES from sorry-level references
+- Stats enable dashboard badges ("47 files with references, 159 inline citations")
+- Auto-generates URLs from arXiv IDs (`https://arxiv.org/abs/{id}`), DOIs (`https://doi.org/{doi}`)
+
+### 3. Pipeline Integration Point
+
+**Where in `end-session.sh`:** Between step 1 (sorry scan) and step 2 (vacuous check).
+
+Rationale: The reference scanner needs access to the lean files (same as sorry scan) but does NOT depend on sorry-scan output. Running it early means the data is available when push-dashboard.sh runs in step 7.
+
+```bash
+# end-session.sh additions:
+
+# ── 1.5. Reference scan ──
+echo "-> [1.5/11] Scanning references..."
+python3 scripts/scan-references.py 2>/dev/null && echo "  References updated" || echo "  (reference scan skipped)"
+```
+
+**In `push-dashboard.sh`:** Add `.references-db` to the sync payload.
+
+```python
+# In the Python payload builder:
+references = {}
+if os.path.isfile('.references-db'):
+    with open('.references-db') as f:
+        references = json.load(f)
+
+payload = {
+    'sorry_db': sorry_db,
+    'audit': audit_db,
+    'references': references,  # NEW
+    # ... existing fields
+}
+```
+
+**In Worker `/api/sync`:**
+
 ```javascript
-// In <head> before any CSS loads:
-(function() {
-  var saved = localStorage.getItem('theme');
-  if (saved) {
-    document.documentElement.setAttribute('data-theme', saved);
-  } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-    document.documentElement.setAttribute('data-theme', 'light');
-  } else {
-    document.documentElement.setAttribute('data-theme', 'dark');
-  }
-})();
-```
-
-**Priority cascade:** `localStorage` > system preference > dark (default).
-
-**Why dark default:** The existing dashboard is dark-themed. All users have seen it dark. Making dark the default preserves the existing experience while adding light as an option.
-
-### Pattern 2: Progressive Mobile Layout Collapse
-
-**What:** Use CSS Grid with named areas that reflow at breakpoints. The graph view's 2-column layout (`graph-wrap` + `right-sidebar`) becomes a stacked layout on mobile with the detail panel as a bottom drawer.
-
-**Breakpoints (consolidated from current inconsistent set):**
-
-| Breakpoint | Layout | Rationale |
-|------------|--------|-----------|
-| >= 1200px | Full: graph + sidebar (detail + lessons) | Desktop, current default |
-| 900-1199px | Compact: graph + narrower sidebar | Tablet landscape |
-| 600-899px | Stacked: graph on top, sidebar below | Tablet portrait |
-| < 600px | Single column, bottom drawer for detail | Phone |
-
-**Current problems:**
-- 9 different `@media` queries at inconsistent breakpoints (600, 640, 700, 800, 900)
-- Mobile queries use `!important` extensively to override inline styles
-- Graph view blank space on left due to hardcoded layout coordinates
-- Detail panel has no mobile-optimized interaction pattern
-
-**Solution:**
-```css
-.main-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-areas: "graph" "detail";
-  height: 100%;
-  overflow: hidden;
-}
-
-@media (min-width: 900px) {
-  .main-layout {
-    grid-template-columns: 1fr 380px;
-    grid-template-areas: "graph detail";
-  }
+// Store references separately (already has endpoint)
+if (body.references) {
+  await env.PHYSPROOF.put("references", JSON.stringify(body.references));
 }
 ```
 
-**Mobile detail panel as bottom drawer:**
-On mobile, clicking a graph node slides up a bottom sheet (40vh max) rather than scrolling to a separate section. This preserves the graph context while showing details. Implementation: `position: fixed; bottom: 0; transform: translateY(100%); transition: transform 0.3s;` with a class toggle.
+### 4. Dashboard Rendering Changes
 
-### Pattern 3: Animation Performance Budget
+**In `shell.js` `renderDetail()`** -- the existing References section (lines 2525-2590) already renders `node.ref`, `node.links[]`, and `matchedSources` from `refData`. The modification adds a third source: structured REFERENCES from the new scanner.
 
-**What:** Audit every CSS animation and apply a strict performance budget: GPU-composited properties only (transform, opacity), no continuous animations on hidden elements, `will-change` only on actively animating elements.
+```
+Existing rendering order in detail panel:
+  1. Header (status, phase badge)
+  2. Status grid (status, difficulty, sorrys, file)
+  3. Integrity gauge
+  4. Description card
+  5. "Why this matters"
+  6. "Why <difficulty>"
+  7. Dependencies (blocked by / unblocks)
+  8. Open sorrys list
+  9. Audit findings
+  10. Documentation (body markdown)
+  11. References <-- MODIFY THIS SECTION
+  12. Millennium/special boxes
 
-**Current offenders:**
-
-| Animation | Issue | Fix |
-|-----------|-------|-----|
-| `rainbow-flow` | Animates `stroke-dashoffset` continuously on ALL SVG edge paths | Only animate on hover or for critical-path edges |
-| `node-spin-color` | Cycles `fill` on nodes (triggers repaint per frame) | Replace with `filter: hue-rotate()` (composited) or remove |
-| 3 ant swarm keyframes | 120s+ durations, `will-change` on 3 elements permanently | Use `requestAnimationFrame` + `IntersectionObserver` to pause when off-screen, remove `will-change` when idle |
-| `proven-glow` | Animates `stroke-width` (geometry change, triggers layout) | Replace with `filter: drop-shadow()` or `opacity` animation |
-| `node-pulse` | Opacity animation on planned nodes | Fine (GPU composited) -- keep |
-| `pulse-dot` | Opacity animation on sysmetrics dots | Fine -- keep |
-| Logo sparks | One-shot animation on click | Fine -- keep |
-| Stones Rock SVG | 40+ animated SVG circles with `<animate>` | Only render when learn view is active; remove from DOM otherwise |
-
-**Performance budget rule:** No more than 5 continuously-running CSS animations at any time. All others must be triggered by interaction or visibility.
-
-**Reduced-motion support:**
-```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+Modified References section:
+  11a. Primary reference (existing: node.ref + node.url)
+  11b. Structured REFERENCES entries (NEW: from .references-db via refData)
+      - Grouped by type with colored badges
+      - Paper: blue badge, auto-linked DOI/arXiv
+      - Textbook: amber badge, chapter reference
+      - Experiment: green badge, DOI link
+      - Open: pink badge, problem link
+      - Each shows relevance text
+  11c. Additional links (existing: node.links[])
+  11d. Sorry-level references (existing: matchedSources from refData)
 ```
 
-### Pattern 4: Extracting CSS as JS String Modules
+### 5. KV Storage Strategy
 
-**What:** Since the Worker must serve CSS inline in the HTML response, CSS cannot be separate files at runtime. Instead, extract CSS into JS modules that export template literal strings, which get concatenated into `SPA_HTML` at build time.
+**Decision: Use existing `references` KV key** (not embedded in `current-state`).
 
-**Example:**
+Rationale:
+- The `/api/references` endpoint already exists and is wired in the client
+- The client already fetches it lazily on first graph view load (shell.js line 3901)
+- Keeping it separate avoids bloating the main state payload (which has a 5MB guard)
+- The references data is read-only between syncs (no conflict with event writes)
+
+**KV keys after v3.0:**
+| Key | Size est. | Updated by | Read by |
+|-----|-----------|-----------|---------|
+| `current-state` | ~200KB | /api/sync | /api/state |
+| `references` | ~50-100KB | /api/sync | /api/references |
+| `sessions` | ~500KB | /api/session | /api/state |
+| `events` | ~100KB | /api/event | /api/state |
+| `report-index` | ~5KB | /api/reports | /api/reports |
+| `report:{id}` | ~20KB each | /api/reports | /api/report/:id |
+
+### 6. Client-Side Data Loading
+
+The client already has `refData` (shell.js line 405) fetched lazily from `/api/references`. The v3.0 change:
+
 ```javascript
-// src/styles/base.js
-export const BASE_CSS = `
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { height: 100%; overflow: hidden; }
-body {
-  background: var(--bg); color: var(--text);
-  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-  height: 100vh; overflow: hidden;
-  display: flex; flex-direction: column;
-}
-`;
+// Currently (line 3901):
+refData ? Promise.resolve(null) : fetch('/api/references').catch(function() { return null; })
 
-// src/styles/theme.js
-export const THEME_CSS = `
-:root { --bg: #fafafa; --bg1: #fff; ... }
-[data-theme="dark"] { --bg: #0d0d0d; --bg1: #111; ... }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ... } }
-`;
-
-// src/html/shell.js
-import { BASE_CSS } from '../styles/base.js';
-import { THEME_CSS } from '../styles/theme.js';
-// ...
-export const SPA_HTML = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<style>${THEME_CSS}${BASE_CSS}${GRAPH_CSS}${LIVE_CSS}${COMPONENT_CSS}${RESPONSIVE_CSS}</style>
-...`;
+// The structure changes from:
+//   { sources: [...] }  (currently empty/unpopulated)
+// To:
+//   { files: { "path": { references: [...], sorry_references: [...] } }, stats: {...} }
 ```
 
-esbuild inlines all of this at build time. The deployed Worker is still a single file with all CSS as template literals -- exactly like today, but the source is organized.
+The `renderDetail()` function matches by file path (already does this for `matchedSources`). The new code would:
 
-### Pattern 5: Accessibility Layer
-
-**What:** Add ARIA attributes, keyboard navigation, and focus management systematically.
-
-**Critical gaps:**
-- Graph nodes have no `role`, `aria-label`, or keyboard focus
-- Modals lack `aria-labelledby`, focus trapping
-- Navigation links have no `aria-current`
-- No skip-to-content link
-- Search results have no live region announcements
-
-**Implementation approach:** Add `role="button" tabindex="0" aria-label="${node.label}"` to graph node SVG elements. Add `aria-labelledby` to all modals (already have `role="dialog"`). Add `role="navigation"` to nav bar. Add `aria-live="polite"` to search results container.
+```javascript
+// In renderDetail(), after existing matchedSources logic:
+var fileRefs = [];
+if (refData && refData.files && n.file) {
+  var fullPath = 'PhysProof/' + n.file;
+  var fileData = refData.files[fullPath];
+  if (fileData && fileData.references) {
+    fileRefs = fileData.references;
+  }
+}
+```
 
 ## Anti-Patterns to Avoid
 
-### Anti-Pattern 1: Runtime Module Loading
+### Anti-Pattern 1: Embedding Narrative Generation in the Scanner
+**What:** Running AI text generation during `make end`
+**Why bad:** `make end` should complete in < 60 seconds. AI generation is slow, flaky, and expensive. It blocks the session end pipeline.
+**Instead:** Generate narratives asynchronously. Either: (a) pre-generate and cache when REFERENCES blocks are first written, or (b) generate on the dashboard Worker when a node detail is first opened (with caching in KV). Prefer (a) as a separate `make narratives` command.
 
-**What:** Using dynamic `import()` or fetch-based code splitting in the Worker.
+### Anti-Pattern 2: Storing References in sorry-db Nodes
+**What:** Adding reference data into the `nodes[]` array in `.sorry-db`
+**Why bad:** `.sorry-db` is already the largest payload (~200KB). Nodes already have `ref` + `links[]` + `body` from @dashboard blocks. Adding full reference data duplicates information and risks hitting the 5MB curl guard.
+**Instead:** Keep `.references-db` as a separate file with its own KV key. The client joins them by file path at render time.
 
-**Why bad:** Cloudflare Workers execute in a single-file context. There is no filesystem to load from at runtime. The bundler must resolve all imports at build time.
+### Anti-Pattern 3: Complex Comment Block Parsing
+**What:** Inventing a DSL more complex than key-value pairs
+**Why bad:** Lean comments are fragile to parse. Complex grammars create maintenance burden and confuse contributors.
+**Instead:** Keep it simple: `TYPE: title`, then indented `key: value` lines. No nested structures. No inline markup. The `relevance:` field is plain text.
 
-**Instead:** Static imports only. esbuild resolves everything to a single output file.
-
-### Anti-Pattern 2: Separate CSS Files
-
-**What:** Trying to serve CSS as a separate HTTP response (e.g., `/styles.css`).
-
-**Why bad:** The Worker serves HTML for all non-API routes. Adding CSS routes means adding route handlers, cache headers, and an extra HTTP round-trip. The current inline approach is actually correct for this architecture -- it means zero additional requests.
-
-**Instead:** Keep CSS inline in the HTML template literal. Organize it as separate JS modules that export strings. esbuild concatenates them at build time.
-
-### Anti-Pattern 3: Heavy Client-Side Theme Switching
-
-**What:** Rewriting DOM styles or toggling classes on hundreds of elements when the theme changes.
-
-**Why bad:** Causes layout thrashing and visible flicker. CSS custom properties cascade automatically.
-
-**Instead:** Toggle a single `data-theme` attribute on `<html>`. All styles that reference `var(--bg)` etc. update automatically via the cascade. Zero DOM manipulation needed beyond the one attribute change.
-
-### Anti-Pattern 4: Generating SVG Graph Server-Side
-
-**What:** Moving graph rendering to the Worker (server-side rendering).
-
-**Why bad:** The Worker has 10ms CPU time on the free plan (though we may be on paid). Graph layout with 57+ nodes, edge routing, and responsive reflow is compute-intensive. It also prevents interactive features (hover, click, zoom).
-
-**Instead:** Keep graph rendering client-side. The Worker sends data (sorry-db), the client renders the SVG.
-
-### Anti-Pattern 5: Breaking the Extract into Too Many Files
-
-**What:** Creating 50+ tiny files with 20 lines each for maximum granularity.
-
-**Why bad:** Navigation overhead during development. Import graphs become complex. Each file has boilerplate. The cognitive load of finding code increases.
-
-**Instead:** Target 15-20 files, each 150-400 lines. Group by functional area, not by individual function. The graph view is one file. The live view is one file. All helpers are one file.
-
-## Suggested Build Order
-
-The restructuring has internal dependencies. This is the recommended order:
-
-### Phase 1: Build Pipeline + File Extraction (No behavior changes)
-
-**Goal:** Split the monolith into files, add esbuild, verify the output is byte-identical (or functionally identical) to the current single file.
-
-1. **Add esbuild** to `package.json`, create `esbuild.config.js`
-2. **Extract `api/routes.js`** -- the Worker's server-side handlers. This is the cleanest cut: they have no dependencies on client-side code.
-3. **Extract `content/essays.js`** -- the two essay constants. Trivial cut.
-4. **Extract `lib/svg-assets.js`** -- logo, alffa, stones rock SVGs. Trivial cut.
-5. **Extract `html/shell.js`** and `html/privacy.js` -- the HTML template generators.
-6. **Extract `lib/helpers.js`** -- utility functions.
-7. **Extract all CSS into `styles/*.js`** -- one file per view + shared.
-8. **Extract `lib/state.js`** -- global state variables.
-9. **Extract remaining client JS** into `views/` and `lib/` modules.
-10. **Update deploy script** to build first, deploy from `dist/`.
-11. **Verify:** Deploy, confirm all views work, compare API responses.
-
-**Dependency:** None. This is the foundation.
-**Risk:** LOW. Pure refactoring with no behavior change.
-
-### Phase 2: Dark/Light Theming
-
-**Goal:** Add `data-theme` toggling with CSS custom properties. Existing dark theme becomes `[data-theme="dark"]`, new light values added to `:root`.
-
-1. **Audit all color references** in CSS. Replace any remaining hardcoded colors (e.g., `#0d0d0d` in inline styles) with `var()` references.
-2. **Define light theme values** for every custom property.
-3. **Add system preference detection** (`prefers-color-scheme` media query).
-4. **Add toggle button** in header nav.
-5. **Add FOUC prevention script** in `<head>`.
-6. **Handle SVG graph colors** -- node fills, edge strokes, phase colors all need to be theme-aware.
-7. **Test:** Both themes on all three views.
-
-**Dependency:** Phase 1 (files must be split to work on CSS modules independently).
-**Risk:** MEDIUM. SVG graph colors and inline styles are the tricky parts. The graph rendering functions hardcode colors like `#222`, `#191919` etc. These must all route through CSS custom properties or theme-aware JS constants.
-
-### Phase 3: Mobile Responsiveness
-
-**Goal:** Consolidate media queries, add bottom-drawer detail panel, fix graph layout blank space.
-
-1. **Consolidate breakpoints** to 4 clean tiers (600/900/1200).
-2. **Remove all `!important`** overrides by restructuring CSS specificity.
-3. **Implement bottom drawer** for mobile detail panel.
-4. **Fix graph viewBox** -- the blank space on the left comes from hardcoded `offX` and node positions that don't account for the container width properly.
-5. **Test on real devices** (or responsive mode in dev tools).
-
-**Dependency:** Phase 1 (responsive CSS is in its own module). Benefits from Phase 2 (theme variables simplify responsive overrides).
-**Risk:** MEDIUM. Graph layout reflow is the most complex part -- the existing responsive graph code (lines 2731-2800) already handles reflow but has edge cases.
-
-### Phase 4: Animation Performance
-
-**Goal:** Reduce CPU usage from continuous animations. Add `prefers-reduced-motion` support.
-
-1. **Replace `node-spin-color`** (fill cycling) with `filter: hue-rotate()` or remove entirely.
-2. **Throttle `rainbow-flow`** -- only animate visible/hovered edges.
-3. **Gate ant swarm** behind visibility check + reduced-motion.
-4. **Remove `will-change`** from idle elements.
-5. **Add `prefers-reduced-motion` media query** to disable all non-essential animations.
-6. **Lazy-render Stones Rock SVG** -- only create the DOM when learn view is active.
-
-**Dependency:** Phase 1 (animations are in their own CSS module).
-**Risk:** LOW-MEDIUM. Removing animations might affect the visual identity. The ant swarm in particular is a beloved feature -- throttle, don't remove.
-
-### Phase 5: Accessibility
-
-**Goal:** ARIA attributes, keyboard navigation, focus management.
-
-1. **Add ARIA labels** to all interactive SVG elements.
-2. **Add keyboard navigation** to graph nodes (arrow keys, Enter to select).
-3. **Add focus trapping** to modals.
-4. **Add skip-to-content link**.
-5. **Add `aria-live` regions** for dynamic content (search results, live feed).
-6. **Add `aria-current="page"`** to active nav link.
-
-**Dependency:** Phase 3 (mobile drawer needs focus management too). Phase 2 (theme toggle needs ARIA).
-**Risk:** LOW. Additive changes, no existing behavior modified.
-
-### Phase 6: SEO + Polish
-
-**Goal:** OpenGraph tags, font loading optimization, final cleanup.
-
-1. **Add OG meta tags** -- title, description, image (static screenshot or generated).
-2. **Optimize font loading** -- `font-display: swap` is already set via Google Fonts URL, but consider self-hosting JetBrains Mono subset.
-3. **Self-host DOMPurify + KaTeX** -- inline them or load from the Worker itself (eliminate CDN dependencies for privacy and reliability).
-4. **Cache headers** for HTML response.
-
-**Dependency:** All previous phases complete.
-**Risk:** LOW.
-
-### Phase Dependency Graph
-
-```
-Phase 1 (Build Pipeline + Split)
-  |
-  +---> Phase 2 (Theming)
-  |       |
-  |       +---> Phase 5 (Accessibility)
-  |
-  +---> Phase 3 (Mobile)
-  |       |
-  |       +---> Phase 5 (Accessibility)
-  |
-  +---> Phase 4 (Animation Perf)
-  |
-  +---> Phase 6 (SEO + Polish) [depends on all above]
-```
-
-Phases 2, 3, and 4 can be worked in parallel after Phase 1 is complete. Phase 5 should follow 2 and 3. Phase 6 is cleanup.
+### Anti-Pattern 4: Blocking Pipeline on Scanner Failure
+**What:** Failing `make end` if reference scanning hits an error
+**Why bad:** Reference scanning is nice-to-have, not critical. A parsing error in one file should never block sorry-scan, git commit, or dashboard sync.
+**Instead:** Wrap scanner in `|| true` (as shown in the pipeline integration). Log warnings but never exit nonzero.
 
 ## Scalability Considerations
 
-| Concern | Current (5.4K lines) | After split (15-20 files) | If dashboard grows to 10K+ lines |
-|---------|---------------------|---------------------------|-----------------------------------|
-| Build time | N/A (no build) | <100ms (esbuild) | <200ms |
-| Deploy size | ~250KB | ~250KB (esbuild produces same output) | Watch 3MB free limit |
-| Dev experience | Scroll to find code | Navigate by file | Consider view-per-directory |
-| CSS conflicts | All in one scope | Still global (template literals) | Consider BEM or data- scoping |
-| Graph rendering | ~60 nodes, fast | Same | If >200 nodes, consider virtual viewport |
-| Theme flicker | N/A | FOUC prevention in `<head>` | None if script stays inline |
+| Concern | At 50 files (now) | At 200 files | At 500 files |
+|---------|-------------------|-------------|-------------|
+| Scanner time | < 1s | < 3s | < 5s (just regex + file I/O) |
+| .references-db size | ~30KB | ~100KB | ~250KB |
+| KV "references" key | ~30KB | ~100KB | ~250KB (well within 25MB KV limit) |
+| Client fetch time | Negligible | ~50ms | ~100ms |
+| Detail panel rendering | Instant | Instant | May need lazy render for 20+ refs |
+
+## Build Order (Suggested Phase Structure)
+
+Given dependencies between components:
+
+```
+Phase 1: Format + Scanner (no dashboard changes needed)
+  1. Define REFERENCES block format
+  2. Write scan-references.py
+  3. Add a few REFERENCES blocks to key files as examples
+  4. Integrate into end-session.sh
+
+Phase 2: Pipeline + KV (backend plumbing)
+  5. Modify push-dashboard.sh to include .references-db
+  6. Modify /api/sync to store references in KV
+  7. Verify /api/references returns correct data
+
+Phase 3: Dashboard Rendering (frontend)
+  8. Modify renderDetail() to show structured references
+  9. Add type badges and auto-linking
+  10. Style for mobile/responsive
+
+Phase 4: Narrative Generation (optional, deferred)
+  11. Write generate-narratives.py
+  12. Add narrative text to detail panel
+  13. Caching strategy for generated narratives
+```
+
+This order ensures each phase can be tested independently. Phase 1 can ship without any dashboard changes. Phase 2 needs Phase 1. Phase 3 needs Phase 2. Phase 4 is fully optional.
 
 ## Sources
 
-- [Cloudflare Workers Limits](https://developers.cloudflare.com/workers/platform/limits/) -- 3MB free, 10MB paid, 10ms/5min CPU
-- [Cloudflare Workers Bundling](https://developers.cloudflare.com/workers/wrangler/bundling/) -- esbuild is the default bundler
-- [Cloudflare Workers Custom Builds](https://developers.cloudflare.com/workers/wrangler/custom-builds/) -- custom build step configuration
-- [CSS-Tricks Dark Mode Guide](https://css-tricks.com/a-complete-guide-to-dark-mode-on-the-web/) -- custom properties + system preference + localStorage cascade
-- [MDN prefers-color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme) -- system theme detection
-- [whitep4nth3r: Best theme toggle](https://whitep4nth3r.com/blog/best-light-dark-mode-theme-toggle-javascript/) -- localStorage > system > default cascade
-- [MDN CSS Grid Common Layouts](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Realizing_common_layouts_using_grids) -- responsive grid patterns
-- [O'Reilly SVG Performance](https://oreillymedia.github.io/Using_SVG/extras/ch19-performance.html) -- GPU-composited properties, animation budgets
-- [Chrome Hardware-Accelerated Animations](https://developer.chrome.com/blog/hardware-accelerated-animations) -- transform/opacity are composited, fill/stroke trigger repaint
-- PhysProof `dashboard/src/index.js` -- current source (5367 lines)
-- PhysProof `scripts/deploy-dashboard.sh` -- current deploy pipeline
-- PhysProof `.planning/PROJECT.md` -- project constraints and requirements
+- Existing codebase analysis: `dashboard/src/api/routes.js` (lines 132-135, /api/references endpoint)
+- Existing codebase analysis: `dashboard/src/html/shell.js` (lines 2525-2590, reference rendering in detail panel)
+- Existing codebase analysis: `scripts/sorry-scan.sh` (lines 306-309, REFERENCE extraction from sorry comments)
+- Existing codebase analysis: `scripts/end-session.sh` (11-step pipeline)
+- Existing codebase analysis: `scripts/push-dashboard.sh` (sync payload construction)
+- Existing data: 159 `-- REFERENCE:` comments across 47 files, 651 typed links in 83 @dashboard blocks
+- Confidence: **HIGH** -- all findings are from direct source code analysis, no external dependencies

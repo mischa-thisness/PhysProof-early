@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-20T11:36:09.967874",
+  "generated": "2026-03-20T14:26:30.672033",
   "stats": {
     "total_findings": 15,
     "critical": 0,
@@ -10,7 +10,7 @@
     "files_audited": 74,
     "files_with_findings": 10,
     "files_clean": 64,
-    "integrity_avg": 91
+    "integrity_avg": 92
   },
   "findings": [
     {
@@ -106,28 +106,28 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 335,
+      "line": 348,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 337,
+      "line": 350,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 339,
+      "line": 352,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 341,
+      "line": 354,
       "declaration": "yang_mills_it_from_bit"
     }
   ],
@@ -682,6 +682,46 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "id": "ope",
+      "label": "Operator Product Expansion",
+      "phase": 5,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "id": "short_distance",
+      "label": "Short-Distance Agreement",
+      "phase": 5,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "id": "local_op_assign",
+      "label": "Local Operator Map",
+      "phase": 5,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "id": "stress_tensor",
+      "label": "Stress-Energy Tensor",
+      "phase": 5,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "id": "clustering",
+      "label": "Clustering Property",
+      "phase": 5,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
       "id": "wightman",
       "label": "Wightman Axioms",
       "phase": 3,
@@ -889,6 +929,15 @@
       "findings": 2,
       "contagion": 2,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "id": "finite_mass",
+      "label": "Finite Mass (m < \u221e)",
+      "phase": 5,
+      "integrity": 100,
+      "findings": 4,
+      "auditDate": "2026-03-20"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

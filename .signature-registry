@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-20T11:36:10.590145",
+  "generated": "2026-03-20T14:26:31.301421",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -1326,7 +1326,7 @@
     },
     "wightmanFunction": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 627,
+      "line": 692,
       "kind": "def",
       "signature": "noncomputable def wightmanFunction {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (n : \u2115) (_alpha : Fin n \u2192 FI) : (Fin n \u2192 MinkowskiSpace) \u2192 \u2102",
       "hash": "e2dce64a87e1d906"
@@ -3006,56 +3006,70 @@
     },
     "UniversalInterpreter": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 93,
+      "line": 94,
       "kind": "structure",
       "signature": "structure UniversalInterpreter where /",
       "hash": "798a9e4174b98a0e"
     },
     "kolmogorovComplexity": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 108,
+      "line": 109,
       "kind": "def",
       "signature": "noncomputable def kolmogorovComplexity (U : UniversalInterpreter) (x : List UInt8) : \u2115",
       "hash": "6d90e3e0771b4fab"
     },
     "bfInterpreter": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 127,
+      "line": 128,
       "kind": "def",
       "signature": "noncomputable def bfInterpreter : UniversalInterpreter where eval",
       "hash": "31a34c25b2f616ce"
     },
     "gapDetectorLength": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 138,
+      "line": 139,
       "kind": "def",
       "signature": "def gapDetectorLength : \u2115 := gapDetectorUnaryAST.length /-! ## Part III: The Three Theorems -/ /",
       "hash": "7e3c15f5d38d1b32"
     },
     "K_hasGap_bounded": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 158,
+      "line": 159,
       "kind": "theorem",
       "signature": "theorem K_hasGap_bounded : gapDetectorLength \u2264 95",
       "hash": "73741adadc3a811b"
     },
+    "K_auxInterp_zero": {
+      "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+      "line": 192,
+      "kind": "theorem",
+      "signature": "private theorem K_auxInterp_zero : kolmogorovComplexity auxInterp [0] = 1 := by unfold kolmogorovComplexity have hex : \u2203 p, auxInterp.eval p = some [0]",
+      "hash": "56283f3140f78daf"
+    },
+    "K_auxInterp_one": {
+      "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+      "line": 208,
+      "kind": "theorem",
+      "signature": "private theorem K_auxInterp_one : kolmogorovComplexity auxInterp [1] = 0 := by unfold kolmogorovComplexity split \u00b7 next h => exfalso obtain \u27e8p, hp\u27e9",
+      "hash": "1b87a70a677d770d"
+    },
     "K_not_computable": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 181,
+      "line": 217,
       "kind": "theorem",
       "signature": "theorem K_not_computable : \u00ac \u2203 (f : \u2115 \u2192 \u2115), \u2200 (U : UniversalInterpreter) (x : List UInt8), kolmogorovComplexity U x = f x.length",
       "hash": "c898f2fa0599c909"
     },
     "invariance_theorem": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 212,
+      "line": 246,
       "kind": "theorem",
       "signature": "theorem invariance_theorem : \u2200 (U\u2081 U\u2082 : UniversalInterpreter), \u2203 (c : \u2115), \u2200 (x : List UInt8),",
       "hash": "50ff84ca5be04fc1"
     },
     "K_hasGap_witnesses_it_from_bit": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 243,
+      "line": 290,
       "kind": "theorem",
       "signature": "theorem K_hasGap_witnesses_it_from_bit (spec : FiniteSpectrum) (fuel : \u2115) (hfuel : (encodeUnary spec).length * 25 + 1200 \u2264 fuel) :",
       "hash": "bae82e0df08b55d3"
@@ -3139,73 +3153,129 @@
     },
     "information_medium_classical_copyable": {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 149,
+      "line": 147,
       "kind": "theorem",
       "signature": "theorem information_medium_classical_copyable (S : Type*) [Fintype S] [DecidableEq S] : \u2200 A : Attribute S, A \u2208 (classicalMedium S).attributes \u2192 \u2203 (copyTask : Task (S \u00d7 S)), copyTask.IsPossible",
       "hash": "4dd88095be97f800"
     },
     "quantum_no_cloning_from_constructors": {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 178,
+      "line": 176,
       "kind": "theorem",
       "signature": "theorem quantum_no_cloning_from_constructors :",
       "hash": "5d2a249ff37b1115"
     },
     "finiteSpectrum_is_classical_info": {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 218,
+      "line": 217,
       "kind": "theorem",
       "signature": "theorem finiteSpectrum_is_classical_info :",
       "hash": "0733d38588dce5d0"
     },
     "EnergyState": {
       "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
-      "line": 80,
+      "line": 85,
       "kind": "structure",
       "signature": "structure EnergyState where energy : \u211d /",
       "hash": "9957ec8a7ac9f5df"
     },
     "vacuumAttribute": {
       "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
-      "line": 84,
+      "line": 89,
       "kind": "def",
       "signature": "def vacuumAttribute : Attribute EnergyState := { s : EnergyState | s.energy = 0 } /",
       "hash": "d7cacaf0589391c3"
     },
     "lowEnergyAttribute": {
       "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
-      "line": 90,
+      "line": 95,
       "kind": "def",
       "signature": "def lowEnergyAttribute (\u0394 : \u211d) : Attribute EnergyState := { s : EnergyState | 0 < s.energy \u2227 s.energy < \u0394 } /",
       "hash": "00bd364ceba110d0"
     },
     "vacuumExcitationTask": {
       "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
-      "line": 98,
+      "line": 103,
       "kind": "def",
       "signature": "def vacuumExcitationTask (\u0394 : \u211d) : Task EnergyState where input",
       "hash": "050fae2bde7ff685"
     },
     "mass_gap_as_impossible_task": {
       "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
-      "line": 131,
+      "line": 136,
       "kind": "theorem",
       "signature": "theorem mass_gap_as_impossible_task (\u0394 : \u211d) (_h\u0394 : 0 < \u0394) :",
       "hash": "936a4139fadfcf70"
     },
     "impossible_task_means_empty_output": {
       "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
-      "line": 151,
+      "line": 156,
       "kind": "theorem",
       "signature": "theorem impossible_task_means_empty_output (\u0394 : \u211d) : (lowEnergyAttribute \u0394 = \u2205) \u2192 \u2200 (s : EnergyState), s.energy \u2265 0 \u2192 (s.energy = 0 \u2228 s.energy \u2265 \u0394)",
       "hash": "0d47e0af7979d091"
     },
+    "PhysicalEnergyState": {
+      "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+      "line": 214,
+      "kind": "structure",
+      "signature": "structure PhysicalEnergyState (allowedEnergies : Set \u211d) where /",
+      "hash": "2a4e721b9dc6358d"
+    },
+    "physicalVacuumAttribute": {
+      "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+      "line": 221,
+      "kind": "def",
+      "signature": "def physicalVacuumAttribute (allowed : Set \u211d) : Attribute (PhysicalEnergyState allowed)",
+      "hash": "922b1597f3db930d"
+    },
+    "physicalLowEnergyAttribute": {
+      "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+      "line": 227,
+      "kind": "def",
+      "signature": "def physicalLowEnergyAttribute (\u0394 : \u211d) (allowed : Set \u211d) : Attribute (PhysicalEnergyState allowed)",
+      "hash": "a9fbede072349583"
+    },
+    "physicalVacuumExcitationTask": {
+      "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+      "line": 234,
+      "kind": "def",
+      "signature": "def physicalVacuumExcitationTask (\u0394 : \u211d) (allowed : Set \u211d) : Task (PhysicalEnergyState allowed) where input",
+      "hash": "f8712f51099611ac"
+    },
+    "physicalExcitation_impossible": {
+      "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+      "line": 248,
+      "kind": "theorem",
+      "signature": "theorem physicalExcitation_impossible (\u0394 : \u211d) (allowed : Set \u211d) (h_vac : (0 : \u211d) \u2208 allowed) (h_no_gap : \u2200 e \u2208 allowed, \u00ac(0 < e \u2227 e < \u0394)) : (physicalVacuumExcitationTask \u0394 allowed).IsImpossible",
+      "hash": "d43ac91f988b1ed7"
+    },
+    "spectralEnergies": {
+      "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+      "line": 275,
+      "kind": "def",
+      "signature": "def spectralEnergies (\u0394 : \u211d) : Set \u211d := { e : \u211d | \u00ac(0 < e \u2227 e < \u0394) } /",
+      "hash": "760e8befad73fb87"
+    },
+    "zero_mem_spectralEnergies": {
+      "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+      "line": 280,
+      "kind": "theorem",
+      "signature": "theorem zero_mem_spectralEnergies (\u0394 : \u211d) : (0 : \u211d) \u2208 spectralEnergies \u0394 := fun \u27e8h, _\u27e9 => absurd h (lt_irrefl 0) /",
+      "hash": "4d99d4fef5af3aa0"
+    },
+    "spectralEnergies_no_gap": {
+      "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+      "line": 284,
+      "kind": "theorem",
+      "signature": "theorem spectralEnergies_no_gap (\u0394 : \u211d) : \u2200 e \u2208 spectralEnergies \u0394, \u00ac(0 < e \u2227 e < \u0394)",
+      "hash": "e3f97af720dd29b9"
+    },
     "hasMassGap_implies_vacuumExcitation_impossible": {
       "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
-      "line": 206,
+      "line": 317,
       "kind": "theorem",
-      "signature": "theorem hasMassGap_implies_vacuumExcitation_impossible {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 : \u211d) (hgap : HasMassGap T hsa E \u0394) : (vacuumExcitationTask \u0394).IsImpossible",
-      "hash": "34654537c43cf415"
+      "signature": "theorem hasMassGap_implies_vacuumExcitation_impossible {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 : \u211d) (_hgap : HasMassGap T hsa E \u0394) : (physicalVacuumExcitationTask \u0394 (spectralEnergies \u0394)).IsImpossible",
+      "hash": "dae00179845be8a9"
     },
     "Attribute": {
       "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
@@ -4166,30 +4236,37 @@
       "signature": "def MLRandom (s : InfSequence) : Prop := \u2200 T : MLTest, passes_test s T /",
       "hash": "6d0637b79c10cc30"
     },
-    "K_bits": {
+    "encodeBoolListAsBytes": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 150,
+      "line": 153,
       "kind": "def",
-      "signature": "noncomputable def K_bits (xs : List Bool) : WithTop \u2115 :=",
-      "hash": "7fc3f069c2a59263"
+      "signature": "def encodeBoolListAsBytes (xs : List Bool) : List UInt8 := xs.map (fun b => if b then 1 else 0) /",
+      "hash": "910894022586af88"
     },
-    "isIncompressible": {
+    "K_bits": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
       "line": 162,
       "kind": "def",
-      "signature": "def isIncompressible (s : InfSequence) : Prop := \u2203 c : \u2115, \u2200 n : \u2115,",
-      "hash": "07f29451f685f7fe"
+      "signature": "noncomputable def K_bits (U : UniversalInterpreter) (xs : List Bool) : \u2115 := kolmogorovComplexity U (encodeBoolListAsBytes xs) /",
+      "hash": "2513bf834521d1fa"
+    },
+    "isIncompressible": {
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 175,
+      "kind": "def",
+      "signature": "noncomputable def isIncompressible (U : UniversalInterpreter) (s : InfSequence) : Prop := \u2203 c : \u2115, \u2200 n : \u2115,",
+      "hash": "25240f0aaba00a7f"
     },
     "martin_lof_random_incompressible": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 192,
+      "line": 204,
       "kind": "theorem",
-      "signature": "theorem martin_lof_random_incompressible (s : InfSequence) : MLRandom s \u2194 isIncompressible s",
-      "hash": "8400958469daebb5"
+      "signature": "theorem martin_lof_random_incompressible (U : UniversalInterpreter) (s : InfSequence) : MLRandom s \u2194 isIncompressible U s",
+      "hash": "071920e30407a020"
     },
     "spectral_gap_is_compressible": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 229,
+      "line": 242,
       "kind": "theorem",
       "signature": "theorem spectral_gap_is_compressible (spec : FiniteSpectrum) :",
       "hash": "80f09615fa51feb9"
@@ -4707,49 +4784,49 @@
     },
     "AssocSection": {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 117,
+      "line": 126,
       "kind": "structure",
-      "signature": "structure AssocSection {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (F : Type*) (rho : G \u2192 F \u2192 F) where toFun : M \u2192 AssocTotalSpace PB F rho is_section : \u2200 x : M, assocProjection PB F rho (toFun x) = x /",
-      "hash": "fcc643ca83128071"
+      "signature": "structure AssocSection {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (_PB : PrincipalBundle G P M) (F : Type*) (_rho : G \u2192 F \u2192 F) where /",
+      "hash": "a908e9c672fcc7ac"
     },
     "EquivariantMap": {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 139,
+      "line": 150,
       "kind": "structure",
       "signature": "structure EquivariantMap {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (F : Type*) (rho : G \u2192 F \u2192 F) where toFun : P \u2192 F equivariant : \u2200 (p : P) (g : G), toFun (g \u2022 p) = rho g (toFun p) /",
       "hash": "0b168d99c1a4ed8b"
     },
     "functions_equiv_equivariant_maps": {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 159,
+      "line": 170,
       "kind": "theorem",
       "signature": "theorem functions_equiv_equivariant_maps {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (F : Type*) (rho : G \u2192 F \u2192 F) (hrho_one : \u2200 v, rho 1 v = v) (hrho_mul : \u2200 g\u2081 g\u2082 v, rho (g\u2081 * g\u2082) v = rho g\u2081 (rho g\u2082 v)) : Nonempty ((M \u2192 F) \u2243 (EquivariantMap PB F rho))",
       "hash": "d944275e5d4bcfb8"
     },
     "sections_equiv_equivariant_maps": {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 250,
+      "line": 264,
       "kind": "theorem",
-      "signature": "theorem sections_equiv_equivariant_maps {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (F : Type*) (rho : G \u2192 F \u2192 F) : Nonempty ((AssocSection PB F rho) \u2243 (EquivariantMap PB F rho))",
-      "hash": "242c831ec6c690b3"
+      "signature": "theorem sections_equiv_equivariant_maps {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (F : Type*) (rho : G \u2192 F \u2192 F) (hrho_one : \u2200 v, rho 1 v = v) (hrho_mul : \u2200 g\u2081 g\u2082 v, rho (g\u2081 * g\u2082) v = rho g\u2081 (rho g\u2082 v)) : Nonempty ((AssocSection PB F rho) \u2243 (EquivariantMap PB F rho))",
+      "hash": "37a37ca0acc91e03"
     },
     "AdjointBundle": {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 288,
+      "line": 307,
       "kind": "def",
       "signature": "def AdjointBundle {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) : Type _",
       "hash": "441a4c7cc9b9da27"
     },
     "CovariantDerivativeAssoc": {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 322,
+      "line": 341,
       "kind": "def",
       "signature": "def CovariantDerivativeAssoc {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (F : Type*) [AddCommGroup F] [Module \u211d F] (_rho : G \u2192 F \u2192 F) (_omega : ConnectionForm G P M PB) : Type _",
       "hash": "4e78c94542b00375"
     },
     "FrameBundle": {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 357,
+      "line": 376,
       "kind": "def",
       "signature": "def FrameBundle (_E : Type*) [TopologicalSpace _E] (n : \u2115) (M : Type*) [TopologicalSpace M] : Type _",
       "hash": "e538116dd3a972bc"
@@ -6856,70 +6933,70 @@
     },
     "SchwartzSpace4": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 125,
+      "line": 190,
       "kind": "abbrev",
       "signature": "noncomputable abbrev SchwartzSpace4 : Type := SchwartzMap (EuclideanSpace \u211d (Fin 4)) \u211d /-! ### Forward light cone and Poincare action on test functions -/ /",
       "hash": "d243d843d447776e"
     },
     "forwardLightCone": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 145,
+      "line": 210,
       "kind": "def",
       "signature": "def forwardLightCone : Set (Fin 4 \u2192 \u211d) := { p | 0 \u2264 p 0 \u2227 lorentzInner p p \u2264 0 }",
       "hash": "c462b22ed8acf0f7"
     },
     "poincareActTestFn": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 165,
+      "line": 230,
       "kind": "def",
       "signature": "noncomputable def poincareActTestFn (g : PoincareCover) (f : SchwartzSpace4) : SchwartzSpace4",
       "hash": "fcbb4cb32d66496f"
     },
     "WightmanTheory": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 293,
+      "line": 358,
       "kind": "structure",
       "signature": "structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq FieldIndex] (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where /",
       "hash": "7e6327c96942a519"
     },
     "WightmanTheory.hasMassGap": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 477,
+      "line": 542,
       "kind": "def",
       "signature": "noncomputable def WightmanTheory.hasMassGap {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (Delta : \u211d) : Prop",
       "hash": "47e438aa25691af1"
     },
     "WightmanTheory.isNontrivial": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 500,
+      "line": 565,
       "kind": "def",
       "signature": "noncomputable def WightmanTheory.isNontrivial {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : Prop",
       "hash": "8d69452f7c1471ee"
     },
     "schwingerDysonCondition": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 523,
+      "line": 588,
       "kind": "def",
       "signature": "noncomputable def schwingerDysonCondition {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d) : Prop",
       "hash": "1dbea1655e1bf452"
     },
     "WightmanTheory.hasClassicalLimit": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 561,
+      "line": 626,
       "kind": "def",
       "signature": "noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d) : Prop",
       "hash": "515db6c02075fc32"
     },
     "WightmanTheory.applyFieldOps": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 586,
+      "line": 651,
       "kind": "def",
       "signature": "noncomputable def WightmanTheory.applyFieldOps {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (ops : List (FI \u00d7 SchwartzSpace4)) : qft.commonDomain \u2192 qft.commonDomain | \u03c8 => ops.foldr (fun \u27e8\u03b1, f\u27e9 acc => qft.fieldMap \u03b1 f acc) \u03c8 /",
       "hash": "d0c830b59bb1f4e7"
     },
     "smearedWightmanFunction": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 604,
+      "line": 669,
       "kind": "def",
       "signature": "noncomputable def smearedWightmanFunction {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (ops : List (FI \u00d7 SchwartzSpace4)) : \u2102",
       "hash": "58af7457b41acb87"
@@ -7127,16 +7204,37 @@
       "signature": "theorem transferMatrix_kernel_eq_ofReal (L : \u2115) (\u03b2 : \u211d) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (U V : Fin ((d - 1) * L ^ (d - 1)) \u2192 G) : Complex.exp (-(\u03b2 : \u2102) * (temporalAction U V : \u2102)) = (Real.exp (-\u03b2 * temporalAction U V) : \u2102)",
       "hash": "a3aa8636d35c34a6"
     },
+    "transferMatrix_kernel_real_pos": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 201,
+      "kind": "theorem",
+      "signature": "theorem transferMatrix_kernel_real_pos (L : \u2115) (\u03b2 : \u211d) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (U V : Fin ((d - 1) * L ^ (d - 1)) \u2192 G) : 0 < Real.exp (-\u03b2 * temporalAction U V)",
+      "hash": "90f80f3c41125fdb"
+    },
+    "transferMatrix_kernel_symm": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 219,
+      "kind": "theorem",
+      "signature": "theorem transferMatrix_kernel_symm (L : \u2115) (\u03b2 : \u211d) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (hsymm : \u2200 U V, temporalAction U V = temporalAction V U) (U V : Fin ((d - 1) * L ^ (d - 1)) \u2192 G) : Complex.exp (-(\u03b2 : \u2102) * (temporalAction U V : \u2102)) = Complex.exp (-(\u03b2 : \u2102) * (temporalAction V U : \u2102))",
+      "hash": "4349fd925970dadc"
+    },
+    "transferMatrix_kernel_le_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 238,
+      "kind": "theorem",
+      "signature": "theorem transferMatrix_kernel_le_one (L : \u2115) (\u03b2 : \u211d) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) (hS : \u2200 U V, 0 \u2264 \u03b2 * temporalAction U V) (U V : Fin ((d - 1) * L ^ (d - 1)) \u2192 G) : Real.exp (-\u03b2 * temporalAction U V) \u2264 1",
+      "hash": "30ca0ad082038cae"
+    },
     "transferMatrix_positive": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 215,
+      "line": 271,
       "kind": "theorem",
       "signature": "theorem transferMatrix_positive (L : \u2115) (\u03b2 : \u211d) (h\u03b2 : 0 < \u03b2) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) : \u2203 (A : SpatialLatticeHilbert d L G \u2192 SpatialLatticeHilbert d L G), \u2200 (\u03c8 : SpatialLatticeHilbert d L G), transferMatrix G d L \u03b2 \u03bc temporalAction \u03c8 = A (A \u03c8)",
       "hash": "4171833f5eb81ae1"
     },
     "partitionFunction": {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 272,
+      "line": 336,
       "kind": "def",
       "signature": "noncomputable def partitionFunction (d L Nt : \u2115) (\u03b2 : \u211d) (\u03bc : MeasureTheory.Measure G) /- The temporal Wilson action kernel (sorry'd \u2014 requires trace function). SORRY STATUS: Temporal action kernel (same as in transferMatrix) DIFFICULTY: Hard STRATEGY: Specify by S_temporal(U, V) = the sum over temporal plaquettes connecting spatial config U (time t) to V (time t+1). Each temporal plaquette involves two temporal links (in direction \u03bc\u2080) and two spatial links. The kernel integrates over these temp",
       "hash": "3a9ec8c814264712"
@@ -8767,14 +8865,14 @@
     },
     "spectral_gap_hierarchy": {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 137,
+      "line": 130,
       "kind": "theorem",
       "signature": "theorem spectral_gap_hierarchy {H_qcd H_crystal : Type*} [NormedAddCommGroup H_qcd] [InnerProductSpace \u2102 H_qcd] [CompleteSpace H_qcd] [NormedAddCommGroup H_crystal] [InnerProductSpace \u2102 H_crystal] [CompleteSpace H_crystal] (Ham_qcd : UnboundedOperator H_qcd) (hsa_qcd : Ham_qcd.IsSelfAdjoint) (E_qcd : SpectralMeasure Ham_qcd hsa_qcd) (\u0394_qcd : \u211d) (hgap_qcd : HasMassGap Ham_qcd hsa_qcd E_qcd \u0394_qcd) (Ham_crystal : UnboundedOperator H_crystal) (hsa_crystal : Ham_crystal.IsSelfAdjoint) (E_crystal : Sp",
       "hash": "09d9d1e119c0241a"
     },
     "hierarchy_meets_undecidability": {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 168,
+      "line": 161,
       "kind": "theorem",
       "signature": "theorem hierarchy_meets_undecidability :",
       "hash": "e3a7cb8131bea415"
@@ -8872,56 +8970,56 @@
     },
     "yangMillsFieldContent": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 132,
+      "line": 145,
       "kind": "def",
       "signature": "noncomputable def yangMillsFieldContent (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : Type",
       "hash": "8d4d29afddec56eb"
     },
     "yangMillsFieldContent_fintype": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 137,
+      "line": 150,
       "kind": "instance",
       "signature": "noncomputable instance yangMillsFieldContent_fintype (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : Fintype (yangMillsFieldContent G)",
       "hash": "c041c3c0c3ba1123"
     },
     "yangMillsFieldContent_decidableEq": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 142,
+      "line": 155,
       "kind": "instance",
       "signature": "noncomputable instance yangMillsFieldContent_decidableEq (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : DecidableEq (yangMillsFieldContent G)",
       "hash": "5da52da35cbee0a6"
     },
     "yang_mills_existence_and_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 176,
+      "line": 189,
       "kind": "theorem",
       "signature": "theorem yang_mills_existence_and_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), /- Axioms W0-W7 are encoded in the WightmanTheory structure -/ /- Non-triviality: -/ qft.isNontrivial \u2227 /- Mass gap: there exists Delta > 0 such that H has no spectrum in (0,Delta): -/ (\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassG",
       "hash": "d2c4caa937cdbe13"
     },
     "yang_mills_lattice_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 240,
+      "line": 253,
       "kind": "theorem",
       "signature": "theorem yang_mills_lattice_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (L : \u2115) (hL : 0 < L) : \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 \u2200 (\u03b2 : \u211d) (_ : 0 < \u03b2), \u2203 (gap : \u211d), gap \u2265 \u0394",
       "hash": "9c99691ff302ab83"
     },
     "yang_mills_3d_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 260,
+      "line": 273,
       "kind": "theorem",
       "signature": "theorem yang_mills_3d_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394",
       "hash": "f0280982cc254775"
     },
     "free_scalar_has_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 281,
+      "line": 294,
       "kind": "theorem",
       "signature": "theorem free_scalar_has_mass_gap (m : \u211d) (hm : 0 < m) : (freeScalarField m hm).hasMassGap m",
       "hash": "b34c7b9addac386d"
     },
     "yang_mills_it_from_bit": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 305,
+      "line": 318,
       "kind": "theorem",
       "signature": "theorem yang_mills_it_from_bit (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (Ham : UnboundedOperator H_space) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u0394 : \u211d) (hgap : HasMassGap Ham hsa E \u0394) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec Ham) : \u2203 \u0394_fin : Nat, FiniteSpectrumHasGap",
       "hash": "ede47937b7048ba3"

@@ -99,7 +99,7 @@ IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
 # Combined into one section for the briefing.
 # Skip axiom trace if build is broken (would fail anyway).
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [4/10] Running integrity checks (7 checks)..."
+echo "-> [4/10] Running integrity checks (11 checks)..."
 
 # 4a. Audit scan (@audit tags → .audit-db) — single invocation, capture stats output
 AUDIT_SUMMARY=$(bash scripts/audit-scan.sh --stats 2>"$TMPDIR_SESSION/audit-errors" || true)
@@ -182,7 +182,28 @@ SIG_DRIFT_OUT=$(python3 scripts/signature-registry.py --summary 2>/dev/null || e
 echo "   Auditing sorry docs + noncomputable creep..."
 SORRY_DOC_OUT=$(python3 scripts/sorry-doc-audit.py --summary 2>/dev/null || echo "(sorry doc audit failed)")
 
-echo "   Integrity checks complete (7/7)."
+# 4h. @[csimp] / compiler trust scan
+echo "   Scanning for @[csimp] / compiler trust declarations..."
+CSIMP_OUT=$(bash scripts/csimp-scan.sh --summary 2>/dev/null || echo "(csimp scan failed)")
+
+# 4i. Full #lint (all Batteries/Mathlib env_linters)
+echo "   Running #lint (all env_linters)..."
+LINT_OUT=$(bash scripts/run-lint.sh --summary 2>/dev/null || echo "(lint check failed)")
+
+# 4j. Import hygiene
+echo "   Checking import hygiene..."
+IMPORTS_OUT=$(bash scripts/check-imports.sh --summary 2>/dev/null || echo "(import check failed)")
+
+# 4k. Full axiom audit (only if build is clean)
+AXIOM_AUDIT_OUT=""
+if [ "$ERRORS" -eq 0 ]; then
+    echo "   Running full axiom audit..."
+    AXIOM_AUDIT_OUT=$(bash scripts/axiom-audit.sh --summary 2>/dev/null || echo "(axiom audit failed)")
+else
+    AXIOM_AUDIT_OUT="(skipped — build is broken)"
+fi
+
+echo "   Integrity checks complete (11/11)."
 
 # ══════════════════════════════════════════════════════════════════════
 # STEPS 5-8: PARALLEL DATA GATHERING
@@ -343,7 +364,7 @@ $([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && ech
 | Stuck | $STUCK |
 | Raw sorry tokens | $SORRY_COUNT |
 
-## Integrity check (7 dimensions)
+## Integrity check (11 dimensions)
 
 ### Audit scan (@audit tags)
 $AUDIT_SUMMARY
@@ -365,6 +386,18 @@ $SIG_DRIFT_OUT
 
 ### Sorry documentation + noncomputable creep
 $SORRY_DOC_OUT
+
+### @[csimp] / compiler trust scan
+$CSIMP_OUT
+
+### #lint (all Batteries/Mathlib env_linters)
+$LINT_OUT
+
+### Import hygiene
+$IMPORTS_OUT
+
+### Full axiom audit (all declarations)
+$AXIOM_AUDIT_OUT
 
 ## Top proof targets (ranked by impact)
 $TARGETS

@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-20T11:36:10.471554",
+  "generated": "2026-03-20T14:26:31.180820",
   "stats": {
-    "sorry_definitions": 44,
-    "total_downstream_poisoned": 53,
+    "sorry_definitions": 42,
+    "total_downstream_poisoned": 49,
     "critical": 1,
     "high": 3,
-    "medium": 28,
+    "medium": 26,
     "low": 12
   },
   "chains": [
@@ -203,32 +203,6 @@
       ]
     },
     {
-      "name": "classicalMedium",
-      "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 118,
-      "kind": "def",
-      "direct_users": 2,
-      "downstream_poisoned": 2,
-      "severity": "medium",
-      "direct_user_names": [
-        "information_medium_classical_copyable",
-        "finiteSpectrum_is_classical_info"
-      ]
-    },
-    {
-      "name": "MLRandom",
-      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 131,
-      "kind": "def",
-      "direct_users": 2,
-      "downstream_poisoned": 2,
-      "severity": "medium",
-      "direct_user_names": [
-        "martin_lof_random_incompressible",
-        "spectral_gap_is_compressible"
-      ]
-    },
-    {
       "name": "embedBondInteraction",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
       "line": 182,
@@ -340,7 +314,7 @@
     {
       "name": "schwingerDysonCondition",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 523,
+      "line": 588,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -352,7 +326,7 @@
     {
       "name": "wightmanFunction",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 627,
+      "line": 692,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,

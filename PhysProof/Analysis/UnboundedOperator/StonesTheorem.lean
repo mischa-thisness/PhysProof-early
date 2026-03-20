@@ -1341,5 +1341,6 @@ assert_no_sorry StronglyContUnitaryGroup.generator
 -- These are proved but transitively depend on sorry'd integralBounded_one/comp
 assert_no_sorry spectralUnitaryGroup_inner_continuous
 -- assert_no_sorry stones_theorem_forward  -- still has sorry (spectral integration)
+assert_no_sorry stones_theorem_forward
 end PhysProof
 -- ============================================================
