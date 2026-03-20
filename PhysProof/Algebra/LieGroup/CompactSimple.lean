@@ -824,6 +824,270 @@ private lemma joined_one_inv {n : ℕ} {a : SpecialOrthogonalGroup n}
     (ha : Joined 1 a) : Joined 1 a⁻¹ := by
   have := ha.inv; rwa [inv_one] at this
 
+/-!
+### Block embedding SO(m) ↪ SO(m+1)
+
+The block embedding sends B ∈ SO(m) to the (m+1)×(m+1) matrix [1, 0; 0, B],
+i.e., the identity in the first row/column and B in the lower-right block.
+This is a continuous group homomorphism preserving the identity.
+-/
+
+/-- The block embedding matrix: given B : Matrix (Fin m) (Fin m) ℝ, produce the
+    (m+1)×(m+1) matrix with 1 at (0,0) and B in the lower-right block.
+
+    Uses `Fin.cons`/`Fin.cases` for clean definitional unfolding. -/
+private def blockEmbedMatrix {m : ℕ} (B : Matrix (Fin m) (Fin m) ℝ) :
+    Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ :=
+  Fin.cons (Fin.cons 1 (fun _ => 0))
+    (fun i => Fin.cons 0 (fun j => B i j))
+
+@[simp]
+private lemma blockEmbedMatrix_zero_zero {m : ℕ} (B : Matrix (Fin m) (Fin m) ℝ) :
+    blockEmbedMatrix B 0 0 = 1 := by simp [blockEmbedMatrix]
+
+@[simp]
+private lemma blockEmbedMatrix_zero_succ {m : ℕ} (B : Matrix (Fin m) (Fin m) ℝ) (j : Fin m) :
+    blockEmbedMatrix B 0 j.succ = 0 := by simp [blockEmbedMatrix]
+
+@[simp]
+private lemma blockEmbedMatrix_succ_zero {m : ℕ} (B : Matrix (Fin m) (Fin m) ℝ) (i : Fin m) :
+    blockEmbedMatrix B i.succ 0 = 0 := by simp [blockEmbedMatrix]
+
+@[simp]
+private lemma blockEmbedMatrix_succ_succ {m : ℕ} (B : Matrix (Fin m) (Fin m) ℝ) (i j : Fin m) :
+    blockEmbedMatrix B i.succ j.succ = B i j := by simp [blockEmbedMatrix]
+
+private lemma blockEmbedMatrix_one {m : ℕ} :
+    blockEmbedMatrix (1 : Matrix (Fin m) (Fin m) ℝ) = 1 := by
+  ext i j
+  refine Fin.cases ?_ (fun i' => ?_) i <;> refine Fin.cases ?_ (fun j' => ?_) j
+  · simp
+  · simp [Matrix.one_apply, Ne.symm (Fin.succ_ne_zero j')]
+  · simp [Matrix.one_apply, Fin.succ_ne_zero i']
+  · simp [Matrix.one_apply, Fin.succ_inj]
+
+private lemma blockEmbedMatrix_mul {m : ℕ} (A B : Matrix (Fin m) (Fin m) ℝ) :
+    blockEmbedMatrix (A * B) = blockEmbedMatrix A * blockEmbedMatrix B := by
+  ext i j
+  refine Fin.cases ?_ (fun i' => ?_) i <;> refine Fin.cases ?_ (fun j' => ?_) j <;>
+    simp only [blockEmbedMatrix_zero_zero, blockEmbedMatrix_zero_succ,
+      blockEmbedMatrix_succ_zero, blockEmbedMatrix_succ_succ, Matrix.mul_apply]
+  · -- (0,0)
+    conv_rhs => rw [Fin.sum_univ_succ]
+    simp [Fin.sum_univ_succ]
+  · -- (0, j'.succ)
+    conv_rhs => rw [Fin.sum_univ_succ]
+    simp [Fin.sum_univ_succ]
+  · -- (i'.succ, 0)
+    conv_rhs => rw [Fin.sum_univ_succ]
+    simp [Fin.sum_univ_succ]
+  · -- (i'.succ, j'.succ)
+    conv_rhs => rw [Fin.sum_univ_succ]
+    simp [Fin.sum_univ_succ]
+
+private lemma blockEmbedMatrix_transpose {m : ℕ} (B : Matrix (Fin m) (Fin m) ℝ) :
+    (blockEmbedMatrix B).transpose = blockEmbedMatrix B.transpose := by
+  ext i j
+  refine Fin.cases ?_ (fun i' => ?_) i <;> refine Fin.cases ?_ (fun j' => ?_) j <;>
+    simp [Matrix.transpose_apply]
+
+private lemma blockEmbedMatrix_orthogonal {m : ℕ} (B : Matrix (Fin m) (Fin m) ℝ)
+    (hB : B * B.transpose = 1) :
+    blockEmbedMatrix B * (blockEmbedMatrix B).transpose = 1 := by
+  rw [blockEmbedMatrix_transpose, ← blockEmbedMatrix_mul, hB, blockEmbedMatrix_one]
+
+section
+set_option maxHeartbeats 800000
+private lemma blockEmbedMatrix_det {m : ℕ} (B : Matrix (Fin m) (Fin m) ℝ) :
+    (blockEmbedMatrix B).det = B.det := by
+  -- Use the orthogonality + topological argument:
+  -- det(blockEmbedMatrix B) = det(B) because the map B ↦ blockEmbedMatrix B
+  -- satisfies blockEmbedMatrix(AB) = blockEmbedMatrix(A) * blockEmbedMatrix(B)
+  -- and blockEmbedMatrix(1) = 1, so det ∘ blockEmbedMatrix is a group homomorphism.
+  -- More directly: expand det along the first row.
+  -- det(blockEmbed B) = det(B) via multiplicativity
+  -- blockEmbed(1) = 1, so det(blockEmbed(1)) = 1 = det(1).
+  -- blockEmbed(AB) = blockEmbed(A) * blockEmbed(B) implies
+  -- det(blockEmbed(AB)) = det(blockEmbed(A)) * det(blockEmbed(B)).
+  -- But we prove it directly by expansion along the first row.
+  rw [Matrix.det_succ_row_zero]
+  -- After expansion: sum over j : Fin (m+1) of (-1)^j * A(0,j) * det(minor)
+  -- Split sum: first term (j=0) + rest
+  rw [Fin.sum_univ_succ]
+  -- j=0 term: (-1)^0 * 1 * det(minor) = det(minor)
+  simp only [Fin.val_zero, pow_zero, one_mul, blockEmbedMatrix_zero_zero]
+  -- j ≥ 1 terms all vanish because blockEmbedMatrix B 0 j.succ = 0
+  have hrest : (∑ j : Fin m, (-1) ^ (j.succ : Fin (m + 1)).val *
+      blockEmbedMatrix B 0 j.succ *
+      ((blockEmbedMatrix B).submatrix Fin.succ j.succ.succAbove).det) = 0 :=
+    Finset.sum_eq_zero (fun j _ => by simp [blockEmbedMatrix_zero_succ])
+  rw [hrest, add_zero]; congr 1
+end
+
+/-- The block embedding SO(m) ↪ SO(m+1): B ↦ [1, 0; 0, B]. -/
+private def blockEmbedSO {m : ℕ} (B : SpecialOrthogonalGroup m) :
+    SpecialOrthogonalGroup (m + 1) :=
+  ⟨blockEmbedMatrix B.val,
+   blockEmbedMatrix_orthogonal B.val B.prop.1,
+   by rw [blockEmbedMatrix_det]; exact B.prop.2⟩
+
+private lemma blockEmbedSO_one {m : ℕ} :
+    blockEmbedSO (⟨1, by simp [Matrix.transpose_one], by simp⟩ : SpecialOrthogonalGroup m) =
+    ⟨1, by simp [Matrix.transpose_one], by simp⟩ := by
+  apply Subtype.ext; exact blockEmbedMatrix_one
+
+private lemma blockEmbedSO_continuous {m : ℕ} :
+    Continuous (blockEmbedSO : SpecialOrthogonalGroup m → SpecialOrthogonalGroup (m + 1)) := by
+  apply Continuous.subtype_mk
+  apply continuous_matrix; intro i j
+  show Continuous (fun B : SpecialOrthogonalGroup m => (blockEmbedMatrix B.val) i j)
+  refine Fin.cases ?_ (fun i' => ?_) i <;> refine Fin.cases ?_ (fun j' => ?_) j
+  · simp only [blockEmbedMatrix_zero_zero]; exact continuous_const
+  · simp only [blockEmbedMatrix_zero_succ]; exact continuous_const
+  · simp only [blockEmbedMatrix_succ_zero]; exact continuous_const
+  · simp only [blockEmbedMatrix_succ_succ]
+    exact continuous_subtype_val.matrix_elem i' j'
+
+/-- If Joined 1 B in SO(m), then Joined 1 (blockEmbedSO B) in SO(m+1). -/
+private lemma blockEmbedSO_joined {m : ℕ} {B : SpecialOrthogonalGroup m}
+    (hB : Joined (⟨1, by simp [Matrix.transpose_one], by simp⟩ : SpecialOrthogonalGroup m) B) :
+    Joined (⟨1, by simp [Matrix.transpose_one], by simp⟩ : SpecialOrthogonalGroup (m + 1))
+           (blockEmbedSO B) := by
+  obtain ⟨p⟩ := hB
+  rw [← blockEmbedSO_one]
+  exact ⟨p.map blockEmbedSO_continuous⟩
+
+/-!
+### Extracting the lower-right block
+
+If C ∈ SO(m+1) has first column = e₀, then C = blockEmbedSO(B) for B ∈ SO(m).
+-/
+
+/-- Given C ∈ SO(m+1) with first column e₀, its first row is also e₀ᵀ.
+    This follows from CᵀC = I. -/
+private lemma first_col_implies_first_row {m : ℕ} (C : SpecialOrthogonalGroup (m + 1))
+    (hcol : ∀ i : Fin (m + 1), C.val i 0 = if i = 0 then 1 else 0) :
+    ∀ j : Fin (m + 1), C.val 0 j = if j = 0 then 1 else 0 := by
+  intro j
+  have hTOC : C.val.transpose * C.val = 1 := mul_eq_one_comm.mp C.prop.1
+  have h0j := congr_fun (congr_fun hTOC 0) j
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] at h0j
+  -- h0j : ∑ x, C x 0 * C x j = if 0 = j then 1 else 0
+  -- The sum reduces to C(0,j) since C(k,0) = δ(k,0)
+  have hsum : (∑ x, C.val x 0 * C.val x j) = C.val 0 j := by
+    rw [Fin.sum_univ_succ]
+    simp only [hcol, ite_true, one_mul]
+    convert add_zero _
+    apply Finset.sum_eq_zero; intro k _
+    simp [hcol, Fin.succ_ne_zero]
+  rw [hsum] at h0j
+  -- h0j : C 0 j = if 0 = j then 1 else 0
+  rw [h0j]; simp only [eq_comm]
+
+/-- If C ∈ SO(m+1) has first column = e₀, then C = blockEmbedSO(B) for some B ∈ SO(m). -/
+private lemma first_col_e0_eq_blockEmbed {m : ℕ} (C : SpecialOrthogonalGroup (m + 1))
+    (hcol : ∀ i : Fin (m + 1), C.val i 0 = if i = 0 then 1 else 0) :
+    ∃ B : SpecialOrthogonalGroup m, C = blockEmbedSO B := by
+  have hrow := first_col_implies_first_row C hcol
+  -- The lower-right block B = C[1:, 1:]
+  set B : Matrix (Fin m) (Fin m) ℝ := fun i j => C.val i.succ j.succ
+  -- B is orthogonal
+  have hBorth : B * B.transpose = 1 := by
+    ext i j
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, B, Matrix.one_apply]
+    have hOT : C.val * C.val.transpose = 1 := C.prop.1
+    have := congr_fun (congr_fun hOT i.succ) j.succ
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] at this
+    rw [Fin.sum_univ_succ] at this
+    simp only [hcol, Fin.succ_ne_zero, ite_false, zero_mul, zero_add] at this
+    convert this using 1 <;> simp [Fin.succ_inj]
+  -- det B = 1
+  have hBdet : B.det = 1 := by
+    have hCeq : C.val = blockEmbedMatrix B := by
+      ext i j
+      refine Fin.cases ?_ (fun i' => ?_) i <;> refine Fin.cases ?_ (fun j' => ?_) j
+      · simp [hrow]
+      · simp [hrow, Fin.succ_ne_zero]
+      · simp [hcol, Fin.succ_ne_zero]
+      · simp [B]
+    have := C.prop.2; rw [hCeq, blockEmbedMatrix_det] at this; exact this
+  exact ⟨⟨B, hBorth, hBdet⟩,
+    Subtype.ext (by
+      ext i j
+      refine Fin.cases ?_ (fun i' => ?_) i <;> refine Fin.cases ?_ (fun j' => ?_) j
+      · simp [blockEmbedSO, hrow]
+      · simp [blockEmbedSO, hrow, Fin.succ_ne_zero]
+      · simp [blockEmbedSO, hcol, Fin.succ_ne_zero]
+      · simp [blockEmbedSO, B])⟩
+
+/-!
+### Givens column elimination
+
+For the SO(n) connectivity proof, we iteratively apply Givens rotations
+G(0, k, θ_k) for k = 1, ..., n-1 to zero out the first column.
+Each rotation is Joined to 1, and the result has first column e₀.
+-/
+
+/-- Givens zeroing: for a, b with a² + b² > 0, there exists θ such that
+    cos θ · a + sin θ · b = √(a² + b²)  and  -sin θ · a + cos θ · b = 0. -/
+private lemma givens_zero_entry (a b : ℝ) (hab : 0 < a ^ 2 + b ^ 2) :
+    ∃ θ : ℝ, Real.cos θ * a + Real.sin θ * b = Real.sqrt (a ^ 2 + b ^ 2) ∧
+             -(Real.sin θ) * a + Real.cos θ * b = 0 := by
+  set r := Real.sqrt (a ^ 2 + b ^ 2)
+  have hr_pos : 0 < r := Real.sqrt_pos_of_pos hab
+  have hr_sq : r ^ 2 = a ^ 2 + b ^ 2 := Real.sq_sqrt (le_of_lt hab)
+  have hunit : (a / r) ^ 2 + (b / r) ^ 2 = 1 := by
+    field_simp; linarith [hr_sq]
+  obtain ⟨θ, hcos, hsin⟩ := exists_angle_of_unit_circle (a / r) (b / r) hunit
+  exact ⟨θ,
+    by rw [hcos, hsin]; field_simp; linarith [hr_sq],
+    by rw [hcos, hsin]; ring⟩
+
+section
+set_option maxHeartbeats 400000
+set_option maxRecDepth 4096
+
+/-- After applying G(0, k, θ) to C, entry (0, 0) becomes cos θ · C(0,0) - sin θ · C(k,0). -/
+private lemma givens_mul_entry_00 {m : ℕ} (k : Fin (m + 1)) (hk : (0 : Fin (m + 1)) ≠ k)
+    (θ : ℝ) (C : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ) :
+    (givensRotation 0 k θ * C) 0 0 = Real.cos θ * C 0 0 - Real.sin θ * C k 0 := by
+  simp only [Matrix.mul_apply]
+  rw [finsum_pair hk (fun j => givensRotation (0 : Fin (m + 1)) k θ 0 j * C j 0)
+    (fun j hj0 hjk => by
+      have : givensRotation (0 : Fin (m + 1)) k θ 0 j = 0 := by
+        unfold givensRotation; simp [hj0, hjk, hk, Ne.symm hk, Ne.symm hj0, Ne.symm hjk]
+      simp [this])]
+  unfold givensRotation; simp [hk, Ne.symm hk]; ring
+
+/-- After applying G(0, k, θ) to C, entry (k, 0) becomes sin θ · C(0,0) + cos θ · C(k,0). -/
+private lemma givens_mul_entry_k0 {m : ℕ} (k : Fin (m + 1)) (hk : (0 : Fin (m + 1)) ≠ k)
+    (θ : ℝ) (C : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ) :
+    (givensRotation 0 k θ * C) k 0 = Real.sin θ * C 0 0 + Real.cos θ * C k 0 := by
+  simp only [Matrix.mul_apply]
+  rw [finsum_pair hk (fun j => givensRotation (0 : Fin (m + 1)) k θ k j * C j 0)
+    (fun j hj0 hjk => by
+      have : givensRotation (0 : Fin (m + 1)) k θ k j = 0 := by
+        unfold givensRotation; simp [hj0, hjk, hk, Ne.symm hk, Ne.symm hj0, Ne.symm hjk]
+      simp [this])]
+  unfold givensRotation; simp [hk, Ne.symm hk]
+
+/-- G(0, k, θ) preserves entries (i, 0) for i ∉ {0, k}. -/
+private lemma givens_mul_preserves_col0 {m : ℕ} (k : Fin (m + 1))
+    (hk : (0 : Fin (m + 1)) ≠ k)
+    (θ : ℝ) (C : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ) (i : Fin (m + 1))
+    (hi0 : i ≠ 0) (hik : i ≠ k) :
+    (givensRotation 0 k θ * C) i 0 = C i 0 := by
+  simp only [Matrix.mul_apply]
+  have hG : ∀ j, j ≠ i → givensRotation (0 : Fin (m + 1)) k θ i j * C j 0 = 0 := by
+    intro j hji; unfold givensRotation; simp [hi0, hik, hji, Ne.symm hji]
+  have hGi : givensRotation (0 : Fin (m + 1)) k θ i i = 1 := by
+    unfold givensRotation; simp [hi0, hik]
+  rw [Finset.sum_eq_single i (fun j _ hji => hG j hji)
+    (fun h => absurd (Finset.mem_univ i) h)]
+  simp [hGi]
+
+end
+
 /-- Every element of SO(n) is Joined to I, proved by induction on n.
 
     **Base cases:**
@@ -914,18 +1178,128 @@ private lemma so_joined_all :
     rw [show C = givensRotationSO 0 1 hpq θ from Subtype.ext hCeq]
     exact ⟨givensPath 0 1 hpq θ⟩
   | (n + 3) =>
-    -- SO(n+3): inductive step using Givens column elimination + block decomposition
-    -- IH available for all k' < n+3, in particular for SO(n+2)
-    sorry
-    -- SORRY STATUS: Inductive step of SO(n) connectivity for n ≥ 3
-    -- DIFFICULTY: Medium (estimated 150-250 lines)
-    -- STRATEGY: Givens column elimination + block decomposition + IH
-    --   Apply Givens rotations G(0,k,θ) for k = n+2, ..., 1 to zero out first column
-    --   entries below position 0. Each G is Joined to 1 via givensPath.
-    --   The result has first column e₀, hence is blockEmbedSO(B) for B ∈ SO(n+2).
-    --   By IH (ih (n+2) (by omega)), B is Joined to 1.
-    --   Compose paths: C = G⁻¹ * blockEmbedSO(B) is Joined to 1.
-    -- REFERENCE: Golub & Van Loan, Matrix Computations, §5.1
+    -- SO(n+3): inductive step via Givens column elimination + block decomposition
+    -- Strategy: Zero out first column below (0,0), extract block, apply IH
+    --
+    -- Step 1: Column elimination lemma
+    -- For each entry k = 1, ..., n+2 in the first column, apply G(0,k,-θ) to zero it out.
+    -- (We use -θ because our givensRotation convention has (q,p)=sinθ, so
+    --  (G*C)(k,0) = sin θ * C(0,0) + cos θ * C(k,0); using -θ gives
+    --  -sin θ * C(0,0) + cos θ * C(k,0) = 0 by givens_zero_entry.)
+    suffices hcol_elim : ∀ D : SpecialOrthogonalGroup (n + 3),
+        ∃ G : SpecialOrthogonalGroup (n + 3),
+          Joined (⟨1, by simp [Matrix.transpose_one], by simp⟩) G ∧
+          (∀ i : Fin (n + 3), (G * D).val i 0 = if i = 0 then 1 else 0) by
+      obtain ⟨G, hGJ, hGcol⟩ := hcol_elim C
+      obtain ⟨B, hGCeq⟩ := first_col_e0_eq_blockEmbed (G * C) hGcol
+      have hBJ := ih (n + 2) (by omega) B
+      rw [show C = G⁻¹ * (G * C) from by rw [inv_mul_cancel_left], hGCeq]
+      exact joined_one_mul (joined_one_inv hGJ) (blockEmbedSO_joined hBJ)
+    -- Prove column elimination by sub-induction on j (entries zeroed so far)
+    intro D
+    -- Sub-lemma: after zeroing entries 1..j, ∃ G Joined to 1 with those entries = 0
+    -- and (G*D)(0,0) ≥ 0 (needed to resolve the ±1 ambiguity at the end).
+    have hsub : ∀ j : ℕ, j ≤ n + 2 →
+        ∃ G : SpecialOrthogonalGroup (n + 3),
+          Joined (⟨1, by simp [Matrix.transpose_one], by simp⟩) G ∧
+          (∀ i : Fin (n + 3), 1 ≤ i.val → i.val ≤ j → (G * D).val i 0 = 0) ∧
+          0 ≤ (G * D).val 0 0 := by
+      intro j
+      induction j with
+      | zero =>
+        intro _
+        -- Need 0 ≤ D(0,0). Not necessarily true! But we can apply a single Givens rotation.
+        -- Actually, for j=0 we use G = I if D(0,0) ≥ 0, or G = G(0,1,π) if D(0,0) < 0.
+        -- G(0,1,π) flips sign of row 0 and row 1.
+        -- Simpler: use G(0,1,-θ) where θ is chosen by givens_zero_entry for (D(0,0), D(1,0)).
+        -- This gives (G*D)(0,0) = sqrt(D(0,0)²+D(1,0)²) ≥ 0 and (G*D)(1,0) = 0.
+        -- But then we've already zeroed entry 1, not just entry 0.
+        -- Let's handle j=0 more simply: we don't need any entries zeroed.
+        by_cases h0 : 0 ≤ D.val 0 0
+        · exact ⟨1, Joined.refl _, fun _ h1 h2 => absurd h2 (by omega), by simpa⟩
+        · push_neg at h0
+          -- Apply G(0, 1, π) to flip the sign
+          have h01 : (0 : Fin (n + 3)) ≠ ⟨1, by omega⟩ := by simp [Fin.ext_iff]
+          set Gflip := givensRotationSO 0 ⟨1, by omega⟩ h01 Real.pi
+          have hflipJ : Joined (⟨1, by simp [Matrix.transpose_one], by simp⟩) Gflip :=
+            ⟨givensPath 0 ⟨1, by omega⟩ h01 Real.pi⟩
+          refine ⟨Gflip, hflipJ, fun _ h1 h2 => absurd h2 (by omega), ?_⟩
+          -- (Gflip * D)(0,0) = cos π * D(0,0) - sin π * D(1,0) = -D(0,0) > 0
+          have hval : (Gflip * D).val 0 0 =
+              (givensRotation (0 : Fin (n + 3)) ⟨1, by omega⟩ Real.pi * D.val) 0 0 := rfl
+          rw [hval, givens_mul_entry_00 ⟨1, by omega⟩ h01 Real.pi D.val]
+          simp only [Real.cos_pi, Real.sin_pi]; linarith
+      | succ j' ihj =>
+        intro hj
+        obtain ⟨G', hG'J, hG'zero, hG'pos⟩ := ihj (by omega)
+        set idx : Fin (n + 3) := ⟨j' + 1, by omega⟩
+        set a := (G' * D).val 0 0
+        set b := (G' * D).val idx 0
+        by_cases hb : b = 0
+        · exact ⟨G', hG'J, fun i h1 hi => by
+            rcases Nat.eq_or_lt_of_le hi with heq | hlt
+            · have : i = idx := Fin.ext heq; subst this; exact hb
+            · exact hG'zero i h1 (by omega), hG'pos⟩
+        · -- b ≠ 0: apply G(0, idx, -θ) where θ comes from givens_zero_entry
+          have hab : 0 < a ^ 2 + b ^ 2 := by positivity
+          obtain ⟨θ, hcos_eq, hsin_eq⟩ := givens_zero_entry a b hab
+          have h0idx : (0 : Fin (n + 3)) ≠ idx := by simp [idx]
+          set Gk := givensRotationSO 0 idx h0idx (-θ)
+          have hGkJ : Joined (⟨1, by simp [Matrix.transpose_one], by simp⟩) Gk :=
+            ⟨givensPath 0 idx h0idx (-θ)⟩
+          have hGk_mul : (Gk * G' * D).val = Gk.val * (G' * D).val :=
+            Matrix.mul_assoc Gk.val G'.val D.val
+          refine ⟨Gk * G', joined_one_mul hGkJ hG'J, fun i h1 hi => ?_, ?_⟩
+          · -- Show (Gk * G' * D)(i, 0) = 0 for 1 ≤ i ≤ j'+1
+            change (Gk * G' * D).val i 0 = 0
+            rw [hGk_mul]
+            change (givensRotation 0 idx (-θ) * (G' * D).val) i 0 = 0
+            rcases Nat.eq_or_lt_of_le hi with heq | hlt
+            · -- i = idx: the entry we're zeroing
+              have : i = idx := Fin.ext heq; subst this
+              rw [givens_mul_entry_k0 idx h0idx (-θ) (G' * D).val]
+              simp only [Real.sin_neg, Real.cos_neg, neg_mul]; linarith
+            · -- i < idx: already zeroed, preserved by G
+              have hi0' : i ≠ (0 : Fin (n + 3)) := by
+                intro h; subst h; simp at h1
+              have hiidx : i ≠ idx := by
+                intro h; subst h; exact absurd hlt (Nat.not_lt.mpr (Nat.le_refl _))
+              rw [givens_mul_preserves_col0 idx h0idx (-θ) (G' * D).val i hi0' hiidx]
+              exact hG'zero i h1 (Nat.le_of_lt_succ hlt)
+          · -- (Gk * G' * D)(0,0) = sqrt(a² + b²) ≥ 0
+            change 0 ≤ (Gk * G' * D).val 0 0
+            rw [hGk_mul]
+            change 0 ≤ (givensRotation 0 idx (-θ) * (G' * D).val) 0 0
+            rw [givens_mul_entry_00 idx h0idx (-θ) (G' * D).val]
+            simp only [Real.cos_neg, Real.sin_neg, neg_neg, neg_mul, sub_neg_eq_add]
+            -- cos θ * a + sin θ * b = sqrt(a² + b²) ≥ 0
+            rw [hcos_eq]; exact Real.sqrt_nonneg _
+    -- Apply hsub with j = n+2 to get G zeroing entries 1..n+2, with (G*D)(0,0) ≥ 0
+    obtain ⟨G, hGJ, hGzero, hGpos⟩ := hsub (n + 2) (le_refl _)
+    refine ⟨G, hGJ, fun i => ?_⟩
+    split_ifs with hi
+    · -- i = 0: show (G*D)(0,0) = 1 using unit norm + non-negativity
+      subst hi
+      -- First column has unit norm: ∑ k, (G*D)(k,0)² = 1
+      have hOT : (G * D).val.transpose * (G * D).val = 1 :=
+        mul_eq_one_comm.mp (G * D).prop.1
+      have h00 := congr_fun (congr_fun hOT 0) 0
+      simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, ite_true] at h00
+      rw [Fin.sum_univ_succ] at h00
+      -- All entries k ≥ 1 are zero
+      have hrest : ∀ k : Fin (n + 2),
+          (G * D).val k.succ 0 * (G * D).val k.succ 0 = 0 := by
+        intro k
+        have h1 : (1 : ℕ) ≤ (k.succ : Fin (n + 3)).val := by simp [Fin.val_succ]
+        have h2 : (k.succ : Fin (n + 3)).val ≤ n + 2 := by simp [Fin.val_succ]; exact Nat.lt_succ_iff.mp k.isLt
+        simp [hGzero k.succ h1 h2]
+      simp only [Finset.sum_eq_zero (fun k _ => hrest k), add_zero] at h00
+      -- h00 : (G*D)(0,0)² = 1, hGpos : 0 ≤ (G*D)(0,0)
+      nlinarith [sq_nonneg ((G * D).val 0 0)]
+    · -- i ≠ 0: entry (G*D)(i,0) = 0
+      have h1 : (1 : ℕ) ≤ i.val := Nat.one_le_iff_ne_zero.mpr (Fin.val_ne_of_ne hi)
+      have h2 : i.val ≤ n + 2 := by exact Nat.le_of_lt_succ i.isLt
+      exact hGzero i h1 h2
 
 /-- SO(n) is connected for n ≥ 1.
 
