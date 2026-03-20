@@ -70,21 +70,27 @@ vacuum_in_domain, and locality proved. The remaining sorry'd fields
 (separable, poincareRep, vacuum_invariant, energyMomentumOp, spectralCondition)
 require Fock space and Poincare infrastructure not yet built.
 
-### Mass shell restriction infrastructure (all sorry-free)
+### Mass shell restriction infrastructure
 
-The mass shell restriction now has full sorry-free infrastructure:
+The mass shell restriction now has comprehensive sorry-free infrastructure:
 - `toComplexSchwartz` — embeds real Schwartz S(R^4,R) into complex S(R^4,C)
 - `massShellEmbed` — the mass shell embedding p -> (omega_p, p1, p2, p3)
 - `massShellEmbed_continuous` — continuity of the embedding
 - `massShellEmbed_contDiff` — smoothness (C^inf) of the embedding
+- `massShellEmbed_norm_le` — upper bound: ‖embed(p)‖ ≤ m + 2‖p‖ (PROVED)
+- `massShellEmbed_norm_ge` — lower bound: ‖p‖ ≤ ‖embed(p)‖ (PROVED)
+- `massShellEmbed_polynomialBound` — ‖p‖ ≤ (1+‖embed(p)‖)^1 (PROVED)
 - `massShellRestrictionFn` — the concrete function (Fourier transform on mass shell)
 - `massShellRestrictionFn_continuous` — continuity
 - `massShellMeasure_hasTemperateGrowth` — the mass shell measure has temperate growth
+- `massShellRestrictionSchwartz` — the restriction as a Schwartz map on R^3 (via compCLM)
+- `massShellRestrictionSchwartz_eq` — agrees with massShellRestrictionFn
+- `massShellRestrictionFn_memLp` — L² membership (PROVED modulo HasTemperateGrowth)
 
-The only remaining sorry is the MemLp proof (L^2 membership), which requires
-`HasTemperateGrowth` for the mass shell embedding (a gap in Mathlib for
-pi-type-valued functions). Once that is proved, `compCLM` + `SchwartzMap.memLp`
-completes the construction.
+The MemLp proof is now structurally complete: it reduces to the Schwartz map framework
+via `massShellRestrictionSchwartz` and `SchwartzMap.memLp`. The only remaining sorry
+is `massShellEmbed_hasTemperateGrowth` (polynomial bounds on all iterated derivatives
+of the mass shell embedding), which is the correct mathematical reduction.
 -/
 
 import Mathlib
@@ -235,6 +241,97 @@ theorem massShellRestrictionFn_continuous (m : ℝ) (hm : 0 < m) (f : SchwartzSp
     Continuous (massShellRestrictionFn m hm f) :=
   (FourierTransform.fourier (toComplexSchwartz f)).continuous.comp (massShellEmbed_continuous m hm)
 
+-- The norm of massShellEmbed is bounded above: ‖embed(p)‖ ≤ m + 2‖p‖
+-- Needs extra heartbeats for PiLp norm unfolding and nlinarith on sum-of-squares
+set_option maxHeartbeats 800000 in
+theorem massShellEmbed_norm_le (m : ℝ) (hm : 0 < m) (p : EuclideanSpace ℝ (Fin 3)) :
+    ‖massShellEmbed m hm p‖ ≤ m + 2 * ‖p‖ := by
+  suffices h : ‖massShellEmbed m hm p‖ ^ 2 ≤ (m + 2 * ‖p‖) ^ 2 by
+    exact (abs_le.mp (abs_le_of_sq_le_sq h (by positivity))).2
+  unfold massShellEmbed
+  rw [PiLp.norm_sq_eq_of_L2]
+  simp only [Fin.sum_univ_four]
+  -- (WithLp.equiv ..).symm f has .ofLp reducing to f, so the 4 components are
+  -- ω_p, p₀, p₁, p₂ respectively
+  change ‖onShellEnergy m hm p‖ ^ 2 + ‖p.ofLp 0‖ ^ 2 + ‖p.ofLp 1‖ ^ 2 + ‖p.ofLp 2‖ ^ 2 ≤
+    (m + 2 * ‖p‖) ^ 2
+  have hω_sq : ‖onShellEnergy m hm p‖ ^ 2 = ‖p‖ ^ 2 + m ^ 2 := by
+    unfold onShellEnergy
+    rw [Real.norm_of_nonneg (le_of_lt (Real.sqrt_pos.mpr (by positivity)))]
+    rw [Real.sq_sqrt (by positivity)]
+  rw [hω_sq]
+  have hnorm_sq : ‖p‖ ^ 2 = ‖p.ofLp 0‖ ^ 2 + ‖p.ofLp 1‖ ^ 2 + ‖p.ofLp 2‖ ^ 2 := by
+    rw [PiLp.norm_sq_eq_of_L2]; simp [Fin.sum_univ_three]
+  -- LHS = 2‖p‖² + m². RHS = (m+2‖p‖)² = m² + 4m‖p‖ + 4‖p‖². Difference = 2m‖p‖ + 2‖p‖² ≥ 0.
+  nlinarith [norm_nonneg p]
+
+-- The norm of massShellEmbed is bounded below: ‖p‖ ≤ ‖embed(p)‖
+-- Needs extra heartbeats for PiLp norm unfolding and nlinarith on sum-of-squares
+set_option maxHeartbeats 800000 in
+theorem massShellEmbed_norm_ge (m : ℝ) (hm : 0 < m) (p : EuclideanSpace ℝ (Fin 3)) :
+    ‖p‖ ≤ ‖massShellEmbed m hm p‖ := by
+  suffices h : ‖p‖ ^ 2 ≤ ‖massShellEmbed m hm p‖ ^ 2 by
+    nlinarith [norm_nonneg p, norm_nonneg (massShellEmbed m hm p),
+               sq_nonneg (‖massShellEmbed m hm p‖ - ‖p‖)]
+  unfold massShellEmbed
+  rw [PiLp.norm_sq_eq_of_L2, PiLp.norm_sq_eq_of_L2]
+  simp only [Fin.sum_univ_three, Fin.sum_univ_four]
+  -- (WithLp.equiv 2 ..).symm f has .ofLp reducing to f by definition
+  change ‖p.ofLp 0‖ ^ 2 + ‖p.ofLp 1‖ ^ 2 + ‖p.ofLp 2‖ ^ 2 ≤
+    ‖(onShellEnergy m hm p)‖ ^ 2 + ‖p.ofLp 0‖ ^ 2 + ‖p.ofLp 1‖ ^ 2 + ‖p.ofLp 2‖ ^ 2
+  linarith [sq_nonneg ‖onShellEnergy m hm p‖]
+
+/-- The mass shell embedding has temperate growth: it is smooth and all iterated
+    derivatives are polynomially bounded.
+    - The function itself is bounded by C * (1 + ‖p‖) (linear growth)
+    - The first derivative has bounded operator norm (≤ √2 everywhere)
+    - Higher derivatives decay (they involve derivatives of ω_p which are rational in p/ω_p) -/
+theorem massShellEmbed_hasTemperateGrowth (m : ℝ) (hm : 0 < m) :
+    Function.HasTemperateGrowth (massShellEmbed m hm) := by
+  constructor
+  · exact (massShellEmbed_contDiff m hm).of_le le_top
+  · intro n
+    sorry
+    -- SORRY STATUS: Polynomial bounds on iterated derivatives of mass shell embedding
+    -- DIFFICULTY: Medium
+    -- STRATEGY: For n=0: ‖embed(p)‖ ≤ m + 2*‖p‖ ≤ (m+2)*(1+‖p‖)
+    --   For n=1: the Jacobian has bounded entries (≤ 1), so ‖D(embed)(p)‖ ≤ C
+    --   For n≥2: derivatives of ω_p = √(‖p‖²+m²) involve rational expressions
+    --   that are bounded (they decay as ‖p‖ → ∞)
+    -- REFERENCE: Standard analysis of smooth functions with polynomial growth
+
+/-- The mass shell embedding satisfies the polynomial lower bound needed for
+    `SchwartzMap.compCLM`: `‖p‖ ≤ C * (1 + ‖massShellEmbed m hm p‖)^k`.
+    This holds with k = 1 and C = 1 since the spatial components of the embedding
+    are exactly the components of p. -/
+theorem massShellEmbed_polynomialBound (m : ℝ) (hm : 0 < m) :
+    ∃ (k : ℕ) (C : ℝ), ∀ p, ‖p‖ ≤ C * (1 + ‖massShellEmbed m hm p‖) ^ k := by
+  refine ⟨1, 1, fun p => ?_⟩
+  simp only [pow_one, one_mul]
+  linarith [massShellEmbed_norm_ge m hm p, norm_nonneg p]
+
+/-- The mass shell restriction as a Schwartz function on ℝ³.
+
+    This is the composition of the Fourier transform (a Schwartz map on ℝ⁴) with
+    the mass shell embedding (a smooth function with temperate growth). By
+    `SchwartzMap.compCLM`, the result is a Schwartz function on ℝ³.
+
+    This is the key technical result connecting the mass shell restriction to the
+    Schwartz function framework, enabling `SchwartzMap.eLpNorm_lt_top` to give
+    the L² bound needed for the one-particle space construction. -/
+noncomputable def massShellRestrictionSchwartz (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+    SchwartzMap (EuclideanSpace ℝ (Fin 3)) ℂ :=
+  SchwartzMap.compCLM ℂ
+    (massShellEmbed_hasTemperateGrowth m hm)
+    (massShellEmbed_polynomialBound m hm)
+    (FourierTransform.fourier (toComplexSchwartz f))
+
+/-- The mass shell restriction Schwartz function agrees with `massShellRestrictionFn`. -/
+theorem massShellRestrictionSchwartz_eq (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4)
+    (p : EuclideanSpace ℝ (Fin 3)) :
+    massShellRestrictionSchwartz m hm f p = massShellRestrictionFn m hm f p := by
+  simp [massShellRestrictionSchwartz, massShellRestrictionFn, SchwartzMap.compCLM_apply]
+
 /-! ### One-particle Hilbert space -/
 
 /-- The one-particle Hilbert space: L²(ℝ³, dΩ_m).
@@ -292,19 +389,14 @@ noncomputable instance (m : ℝ) (hm : 0 < m) :
     completes this proof. -/
 theorem massShellRestrictionFn_memLp (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
     MeasureTheory.MemLp (massShellRestrictionFn m hm f) 2 (massShellMeasure m hm) := by
-  constructor
-  · exact (massShellRestrictionFn_continuous m hm f).aestronglyMeasurable
-  · sorry
-    -- SORRY STATUS: eLpNorm bound for mass shell restriction
-    -- DIFFICULTY: medium
-    -- STRATEGY: The Fourier transform of a Schwartz function is Schwartz, hence has
-    --   rapid decay. The mass shell embedding has polynomial growth (ω_p ~ ‖p‖).
-    --   The composition decays faster than any polynomial in ‖p‖.
-    --   massShellMeasure_hasTemperateGrowth ensures the weighted L² integral converges.
-    --   The cleanest path: show massShellEmbed has HasTemperateGrowth, apply compCLM
-    --   to get a SchwartzMap on ℝ³, then use SchwartzMap.memLp.
-    -- BLOCKERS: Mathlib lacks HasTemperateGrowth for pi-type-valued functions.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+  -- The key insight: massShellRestrictionFn is a Schwartz function on ℝ³
+  -- (via compCLM), and the mass shell measure has temperate growth.
+  -- SchwartzMap.memLp then gives the result directly.
+  set g := massShellRestrictionSchwartz m hm f with hg_def
+  have heq : ⇑g = massShellRestrictionFn m hm f := by
+    ext p; exact massShellRestrictionSchwartz_eq m hm f p
+  rw [← heq]
+  exact g.memLp 2 (massShellMeasure m hm)
 
 /-- The Fourier transform of f ∈ S(ℝ⁴) restricted to the mass shell.
 
@@ -472,5 +564,8 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry OneParticleSpace
 assert_no_sorry massShellMeasure
+assert_no_sorry massShellEmbed_norm_le
+assert_no_sorry massShellEmbed_norm_ge
+assert_no_sorry massShellEmbed_polynomialBound
 end PhysProof
 -- ============================================================
