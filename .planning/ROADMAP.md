@@ -46,11 +46,11 @@ Phases 01-04 completed. 4 phases, 11 plans.
   2. Running `python3 scripts/scan-references.py` produces a valid `.references-db` JSON file containing all references keyed by file path
   3. Running `make end` includes reference scanning and pushes reference data to the dashboard KV store
   4. Hitting `/api/references` on the live dashboard returns the stored reference JSON
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 09-01: Reference format definition, scanner script, and example REFERENCES blocks
-- [ ] 09-02: Pipeline integration (make end) and KV storage via /api/sync
+- [ ] 09-01-PLAN.md — Scanner script + 10 lean files seeded with REFERENCES blocks
+- [ ] 09-02-PLAN.md — Pipeline integration (end-session.sh, push-dashboard.sh, routes.js, Makefile)
 
 ### Phase 10: Dashboard References + Polish
 **Goal**: Users see structured references in node detail panels, and carryover polish items ship
