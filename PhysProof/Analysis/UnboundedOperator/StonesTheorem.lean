@@ -779,17 +779,150 @@ Reference: Reed & Simon Vol. I, Thm VIII.8. -/
 private theorem spectralUnitaryGroup_inner_continuous
     (E : SpectralMeasure A hsa) (x y : H) :
     Continuous (fun t => @inner ℂ H _ y ((spectralUnitaryGroup E t).toClm x)) := by
-  sorry
-  -- SORRY STATUS: Weak continuity of spectral unitary group inner product
-  -- DIFFICULTY: Medium-Hard
-  -- STRATEGY: ⟨y, U(t)x⟩ = ⟨y, (∫ e^{iλt} dE) x⟩ = ∫ e^{iλt} dμ_{y,x}(λ)
-  --   where μ_{y,x}(S) = ⟨y, E(S)x⟩ is a complex measure of bounded variation.
-  --   The integrand e^{iλt} is bounded by 1, and e^{iλt} → e^{iλs} pointwise.
-  --   By dominated convergence for complex measures, the integral is continuous in t.
-  --   This requires: (1) the identity ⟨y, (∫ f dE) x⟩ = ∫ f dμ_{y,x} (from the
-  --   step function construction), and (2) dominated convergence for finite measures.
-  -- DEPENDENCIES: PVM integral-scalar measure identity, dominated convergence
-  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2 + VIII.8
+  -- Strategy: Uniform limit of continuous functions is continuous.
+  -- F_n(t) = ⟨y, stepApprox E.pvm (expFun t) n x⟩ is a finite trigonometric
+  -- polynomial in t, hence continuous. F_n → f uniformly where f(t) = ⟨y, U(t)x⟩.
+  -- The uniform convergence follows from the Cauchy bound on stepApprox depending
+  -- only on C = 1 and x (not on the specific function f), so it's uniform in t.
+  -- Reference: Reed & Simon Vol. I, Thm VIII.8.
+  --
+  -- Step 1: Each step approximation inner product is continuous in t
+  -- stepApprox E.pvm (expFun t) n x = Σ_k e^{i(-n+k)t} · E(I_k) x
+  -- ⟨y, stepApprox⟩ = Σ_k e^{i(-n+k)t} · ⟨y, E(I_k) x⟩ — continuous in t
+  --
+  -- Step 2: The norm ‖U(t)x - stepApprox n x‖ is bounded uniformly in t
+  -- by √(L - S(n)) where S(n) = Σ_k ‖E(I_k) x‖², L = sup S(n)
+  -- This uses norm_sq_stepApprox_diff_le with C = 1
+  --
+  -- Step 3: Apply TendstoUniformly.continuous
+  -- Define the approximating functions
+  set f : ℝ → ℂ := fun t => @inner ℂ H _ y ((spectralUnitaryGroup E t).toClm x)
+  set F : ℕ → ℝ → ℂ := fun n t =>
+    @inner ℂ H _ y ((E.pvm.stepApprox (expFun t) n) x)
+  -- Step 1: Each F n is continuous
+  have hF_cont : ∀ n : ℕ, Continuous (F n) := by
+    intro n
+    -- ⟨y, Σ_k e^{ikt} · P_k x⟩ = Σ_k e^{ikt} · ⟨y, P_k x⟩
+    change Continuous (fun t => @inner ℂ H _ y
+      ((Finset.sum (Finset.range (2 * n)) (fun k =>
+        (expFun t ((-(n : ℤ) + k : ℤ) : ℝ)) •
+          (E.pvm.proj (Set.Ico ((-(n : ℤ) + k : ℤ) : ℝ)
+            ((-(n : ℤ) + k : ℤ) + 1 : ℝ))).toClm)) x))
+    simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply,
+               inner_sum, inner_smul_right]
+    apply continuous_finset_sum
+    intro k _
+    apply Continuous.mul
+    · -- e^{i(-n+k)t} is continuous in t
+      -- expFun t s = exp(I * t * s)
+      show Continuous (fun a =>
+        expFun a ((-(n : ℤ) + ↑k : ℤ) : ℝ))
+      unfold expFun
+      apply Complex.continuous_exp.comp
+      apply Continuous.mul
+      · exact continuous_const.mul Complex.continuous_ofReal
+      · exact continuous_const
+    · exact continuous_const
+  -- Step 2: F n → f uniformly
+  have hF_uniform : TendstoUniformly F f Filter.atTop := by
+    rw [Metric.tendstoUniformly_iff]
+    intro ε hε
+    -- Handle y = 0 case
+    by_cases hy : y = 0
+    · simp only [f, F, hy, inner_zero_left]
+      exact Filter.eventually_atTop.mpr ⟨0, fun _ _ t => by simp [dist_self, hε]⟩
+    · -- Set up the uniform bound via projection sums S(n)
+      set S := fun n : ℕ => Finset.sum (Finset.range (2 * n))
+        (fun k => ‖(E.pvm.proj (Set.Ico ((-(n : ℤ) + k : ℤ) : ℝ)
+          ((-(n : ℤ) + k : ℤ) + 1 : ℝ))).toClm x‖ *
+                  ‖(E.pvm.proj (Set.Ico ((-(n : ℤ) + k : ℤ) : ℝ)
+          ((-(n : ℤ) + k : ℤ) + 1 : ℝ))).toClm x‖)
+      have hS_mono : Monotone S :=
+        fun a b hab => E.pvm.sum_norm_sq_proj_mono a b hab x
+      have hS_bdd : BddAbove (Set.range S) :=
+        ⟨‖x‖ * ‖x‖, fun r ⟨n, hn⟩ => hn ▸ E.pvm.sum_norm_sq_proj_le n x⟩
+      have hL := tendsto_atTop_ciSup hS_mono hS_bdd
+      set L := ⨆ i, S i
+      -- We need ε' such that ‖y‖ · ε' < ε
+      have hy_pos : (0 : ℝ) < ‖y‖ + 1 := by linarith [norm_nonneg y]
+      set ε' := ε / (‖y‖ + 1) with hε'_def
+      have hε'_pos : (0 : ℝ) < ε' := div_pos hε hy_pos
+      -- S(n) → L, so eventually L - S(n) < ε'²
+      have hL_bound : ∀ᶠ n in Filter.atTop, L - S n < ε' * ε' := by
+        have hconv : Filter.Tendsto (fun n => L - S n) Filter.atTop (nhds 0) := by
+          have h1 : Filter.Tendsto (fun n => L - S n) Filter.atTop
+              (nhds (L - L)) := Filter.Tendsto.sub tendsto_const_nhds hL
+          rwa [sub_self] at h1
+        exact (Metric.tendsto_nhds.mp hconv (ε' * ε') (mul_pos hε'_pos hε'_pos)).mono
+          (fun n hn => by
+            rw [Real.dist_eq, sub_zero] at hn
+            exact lt_of_abs_lt hn)
+      -- For all n in our filter, and all t
+      filter_upwards [hL_bound] with n hn t
+      -- ‖U(t)x - stepApprox n x‖² ≤ L - S(n) (by passing stepApprox bound to limit)
+      have htend := E.pvm.integralBounded_tendsto_stepApprox (expFun t) (expFun_bdd t) x
+      -- expFun bound: ‖expFun t s‖ ≤ 1 for all s
+      have hexp1 : ∀ s : ℝ, ‖expFun t s‖ ≤ 1 := fun s => by
+        simp only [expFun, Complex.norm_exp, Complex.mul_re, Complex.mul_re,
+          Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im,
+          Complex.ofReal_re, Complex.ofReal_im]; simp
+      have h_norm_diff_sq : ‖(spectralUnitaryGroup E t).toClm x -
+          (E.pvm.stepApprox (expFun t) n) x‖ *
+          ‖(spectralUnitaryGroup E t).toClm x -
+          (E.pvm.stepApprox (expFun t) n) x‖ ≤ L - S n := by
+        -- Pass to limit in ‖stepApprox m x - stepApprox n x‖² ≤ S(m) - S(n) ≤ L - S(n)
+        -- The limit l = integralBounded x satisfies ‖l - a_n‖² ≤ L - S(n)
+        -- Proof: for m ≥ n, ‖a_m - a_n‖² ≤ S(m) - S(n) ≤ L - S(n).
+        -- Since a_m → l, ‖a_m - a_n‖² → ‖l - a_n‖². By continuity of ≤, ‖l - a_n‖² ≤ L - S(n).
+        set diff_norm_sq := fun m : ℕ =>
+          ‖(E.pvm.stepApprox (expFun t) m) x -
+            (E.pvm.stepApprox (expFun t) n) x‖ *
+          ‖(E.pvm.stepApprox (expFun t) m) x -
+            (E.pvm.stepApprox (expFun t) n) x‖
+        have h_tends : Filter.Tendsto diff_norm_sq Filter.atTop
+            (nhds (‖(spectralUnitaryGroup E t).toClm x -
+              (E.pvm.stepApprox (expFun t) n) x‖ *
+              ‖(spectralUnitaryGroup E t).toClm x -
+              (E.pvm.stepApprox (expFun t) n) x‖)) := by
+          have hsub : Filter.Tendsto
+              (fun m => (E.pvm.stepApprox (expFun t) m) x -
+                (E.pvm.stepApprox (expFun t) n) x) Filter.atTop
+              (nhds ((E.pvm.integralBounded (expFun t) (expFun_bdd t)) x -
+                (E.pvm.stepApprox (expFun t) n) x)) :=
+            htend.sub tendsto_const_nhds
+          exact ((continuous_norm.tendsto _).comp hsub).mul
+            ((continuous_norm.tendsto _).comp hsub)
+        -- For m ≥ n, diff_norm_sq m ≤ L - S n
+        have h_bound_ev : ∀ᶠ m in Filter.atTop, diff_norm_sq m ≤ L - S n := by
+          filter_upwards [Filter.Ici_mem_atTop n] with m (hm : n ≤ m)
+          have h_bound := E.pvm.norm_sq_stepApprox_diff_le (expFun t) 1 zero_le_one
+            hexp1 n m hm x
+          simp only [one_mul] at h_bound
+          exact h_bound.trans (sub_le_sub_right (le_csSup hS_bdd ⟨m, rfl⟩) _)
+        exact le_of_tendsto h_tends h_bound_ev
+      -- From ‖diff‖² ≤ L - S(n) < ε'² and Cauchy-Schwarz:
+      have h_norm_bound : ‖(spectralUnitaryGroup E t).toClm x -
+          (E.pvm.stepApprox (expFun t) n) x‖ < ε' := by
+        by_cases h0 : ‖(spectralUnitaryGroup E t).toClm x -
+            (E.pvm.stepApprox (expFun t) n) x‖ = 0
+        · rw [h0]; exact hε'_pos
+        · nlinarith [norm_nonneg ((spectralUnitaryGroup E t).toClm x -
+              (E.pvm.stepApprox (expFun t) n) x),
+            lt_of_le_of_ne (norm_nonneg _) (Ne.symm h0)]
+      -- dist (f t) (F n t) ≤ ‖y‖ · ‖diff‖ < (‖y‖ + 1) · ε' = ε
+      calc dist (f t) (F n t)
+          = ‖f t - F n t‖ := dist_eq_norm _ _
+        _ = ‖@inner ℂ H _ y ((spectralUnitaryGroup E t).toClm x -
+              (E.pvm.stepApprox (expFun t) n) x)‖ := by
+            simp only [f, F, ← inner_sub_right]
+        _ ≤ ‖y‖ * ‖(spectralUnitaryGroup E t).toClm x -
+              (E.pvm.stepApprox (expFun t) n) x‖ := norm_inner_le_norm y _
+        _ < ‖y‖ * ε' := by
+            exact mul_lt_mul_of_pos_left h_norm_bound (norm_pos_iff.mpr hy)
+        _ ≤ (‖y‖ + 1) * ε' := by nlinarith [norm_nonneg y]
+        _ = ε := by rw [hε'_def]; field_simp
+  -- Step 3: Apply TendstoUniformly.continuous
+  exact hF_uniform.continuous ((Filter.Eventually.of_forall hF_cont).frequently)
 
 /-- For unitary operators, the norm squared of the difference is controlled by
 the real part of the inner product:
