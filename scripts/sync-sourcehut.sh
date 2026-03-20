@@ -10,7 +10,7 @@ REMOTE="sourcehut"
 REF="refs/sourcehut-sync"
 MAIN_REF="refs/sourcehut-main"  # tracks which main commit was last synced
 MAIN="main"
-KEEP_PATTERN='^(PhysProof/.*\.lean$|PhysProof\.lean$|lakefile\.toml$|lean-toolchain$|lake-manifest\.json$|JOURNAL/.*\.md$|README\.md$|CLAUDE\.md$|GEMINI.*\.md$|FUN-.*\.md$|CRAZY-.*\.md$|EMIT-PROTOCOL\.md$|LICENSE$|\.sorry-db$|Makefile$|\.github/workflows/lean_action_ci\.yml$|docs/.*\.(md|svg|tex|bib|json)$)'
+KEEP_PATTERN='^(PhysProof/.*\.lean$|PhysProof\.lean$|lakefile\.toml$|lean-toolchain$|lake-manifest\.json$|JOURNAL/.*\.md$|README\.md$|CLAUDE\.md$|GEMINI.*\.md$|FUN-.*\.md$|CRAZY-.*\.md$|LICENSE$|\.sorry-db$|Makefile$|\.github/workflows/lean_action_ci\.yml$|docs/.*\.(md|svg|tex|bib|json)$)'
 # Check remote exists
 if ! git remote get-url "$REMOTE" >/dev/null 2>&1; then
   echo "⚠ Remote '$REMOTE' not configured. Add it with:"
