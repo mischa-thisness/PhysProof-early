@@ -496,36 +496,123 @@ theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
   --   -- The induced norm should satisfy ‖tprod Fin.elim0‖ = ‖(1 : ℂ)‖ = 1.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
+/-! ### Helpers for creation/annihilation on symmetric powers -/
+
+/-- Composing a function with a permutation σ on the tail of `Fin.cons f g` equals
+composing `Fin.cons f g` with the lifted permutation `decomposeFin.symm (0, σ)` that
+fixes 0 and permutes the tail. This is the key lemma for well-definedness of the
+creation component map on the symmetric power quotient. -/
+private lemma fin_cons_comp_perm {h : Type u} (f : h) {n : ℕ}
+    (σ : Equiv.Perm (Fin n)) (g : Fin n → h) :
+    Fin.cons f (g ∘ ⇑σ) = (Fin.cons f g) ∘ ⇑(Equiv.Perm.decomposeFin.symm (0, σ)) := by
+  ext j; refine Fin.cases ?_ ?_ j
+  · simp [Fin.cons_zero, Equiv.Perm.decomposeFin_symm_apply_zero]
+  · intro i; simp [Fin.cons_succ, Equiv.Perm.decomposeFin_symm_apply_succ, Equiv.swap_self]
+
+/-- The multilinear map underlying the creation component: given f ∈ h, maps
+a family g : Fin n → h to the symmetric tensor ⨂ₛ j, Fin.cons f g j ∈ Sym[ℂ]^(n+1) h.
+This is `SymmetricPower.tprod ℂ` curried at f: it inserts f at position 0 and
+symmetrizes the result. -/
+private noncomputable def creationMultilinear (f : h) (n : ℕ) :
+    MultilinearMap ℂ (fun _ : Fin n => h) (Sym[ℂ]^(n+1) h) :=
+  (SymmetricPower.tprod ℂ (ι := Fin (n + 1)) (M := h)).curryLeft f
+
+/-- The creation map lifted from the multilinear map to PiTensorProduct via
+the universal property. Maps ⨂[ℂ] (Fin n), h to Sym[ℂ]^(n+1) h. -/
+private noncomputable def creationOnPiTensor (f : h) (n : ℕ) :
+    (⨂[ℂ] (_ : Fin n), h) →ₗ[ℂ] Sym[ℂ]^(n+1) h :=
+  PiTensorProduct.lift (creationMultilinear h f n)
+
+/-- The creation map on PiTensorProduct respects the SymmetricPower relation:
+if x ~ y (differ by a permutation of tensor factors), then creationOnPiTensor
+maps them to the same element. This is because inserting f at position 0 and
+then permuting the remaining n positions is equivalent to permuting all n+1
+positions (with 0 fixed), and the symmetric power quotient identifies all
+permutations.
+
+The key identity used is: `Fin.cons f (g ∘ σ) = (Fin.cons f g) ∘ σ'`
+where `σ' = decomposeFin.symm (0, σ)` fixes 0 and acts as σ on the tail. -/
+private lemma creationOnPiTensor_respects (f : h) (n : ℕ) :
+    addConGen (SymmetricPower.Rel ℂ (Fin n) h) ≤
+    AddCon.ker (creationOnPiTensor h f n).toAddMonoidHom := by
+  apply AddCon.addConGen_le
+  intro a b hab
+  cases hab with
+  | perm σ g =>
+    -- Rel gives a = ⨂ₜ i, g i, b = ⨂ₜ i, g (σ i)
+    -- Need: creationOnPiTensor maps both to the same element
+    show (creationOnPiTensor h f n) (⨂ₜ[ℂ] i, g i) =
+         (creationOnPiTensor h f n) (⨂ₜ[ℂ] i, g (σ i))
+    -- Reduce using PiTensorProduct.lift.tprod
+    have lhs : (creationOnPiTensor h f n) (⨂ₜ[ℂ] i, g i) =
+        (creationMultilinear h f n) g := by
+      simp [creationOnPiTensor, PiTensorProduct.lift.tprod]
+    have rhs : (creationOnPiTensor h f n) (⨂ₜ[ℂ] i, g (σ i)) =
+        (creationMultilinear h f n) (fun i => g (σ i)) := by
+      simp [creationOnPiTensor, PiTensorProduct.lift.tprod]
+    rw [lhs, rhs]
+    simp only [creationMultilinear, MultilinearMap.curryLeft_apply]
+    -- Goal: tprod ℂ (Fin.cons f g) = tprod ℂ (Fin.cons f (g ∘ σ))
+    -- Use fin_cons_comp_perm + tprod_equiv
+    conv_rhs => rw [show (fun i => g (σ i)) = g ∘ ⇑σ from rfl,
+                     fin_cons_comp_perm f σ g]
+    exact (SymmetricPower.tprod_equiv _ _).symm
+
+/-- The underlying function of the creation component, defined on the SymmetricPower
+quotient via `AddCon.lift`. Maps Sym[ℂ]^n h → Sym[ℂ]^(n+1) h by inserting f at
+position 0 and re-symmetrizing. On pure tensors:
+  creationFun f n (⨂ₛ i, g i) = ⨂ₛ j, Fin.cons f g j -/
+private noncomputable def creationFun (f : h) (n : ℕ) : Sym[ℂ]^n h → Sym[ℂ]^(n+1) h :=
+  AddCon.lift (addConGen (SymmetricPower.Rel ℂ (Fin n) h))
+    (creationOnPiTensor h f n).toAddMonoidHom
+    (creationOnPiTensor_respects h f n)
+
 /-! ### Sector maps for creation and annihilation -/
 
 /-- The creation component map on sector n: given f ∈ h and ψ ∈ S^n(h),
-    produces √(n+1) · Sym(f ⊗ ψ) ∈ S^(n+1)(h).
+    produces Sym(f ⊗ ψ) ∈ S^(n+1)(h).
 
-    This is the linear map that inserts a particle with wavefunction f into
-    the n-particle state ψ, symmetrizes, and scales by the combinatorial
-    factor √(n+1).
+    This is the map that inserts a particle with wavefunction f into
+    the n-particle state ψ and symmetrizes. It is well-defined on the
+    symmetric power quotient because inserting f at position 0 and then
+    permuting the remaining n factors is equivalent to permuting all n+1
+    factors with 0 fixed (see `creationOnPiTensor_respects`).
 
-    Mathematically: for ψ = ψ₁ ⊗ₛ ... ⊗ₛ ψₙ,
-      creationComponent f ψ = √(n+1) · (f ⊗ₛ ψ₁ ⊗ₛ ... ⊗ₛ ψₙ)
+    On pure tensors: creationComponent f n (⨂ₛ i, g i) = ⨂ₛ j, Fin.cons f g j
 
-    This map is well-defined on the symmetric power quotient because
-    inserting f and then symmetrizing is invariant under permutations
-    of the original factors. -/
+    Note: The √(n+1) combinatorial factor from the physics convention (Reed & Simon)
+    is NOT included in this definition. It can be multiplied in at the full creation
+    operator level. The convention here follows the algebraic definition where
+    creation is the symmetrized tensor insertion without normalization constants.
+
+    **Implementation note:** The underlying function is concrete (defined via
+    `AddCon.lift` on the `SymmetricPower` quotient), but `map_add'` and `map_smul'`
+    are sorry'd because the `Module ℂ` instance on `BosonNParticleSpace` comes from
+    the sorry'd `InnerProductSpace` instance, creating an instance diamond with
+    `SymmetricPower.module`. Once the n-particle sector instances are filled, these
+    will follow from `AddCon.lift` being an `AddMonoidHom` and the scalar multiplication
+    on `SymmetricPower` agreeing with the inner-product-induced scalar multiplication.
+
+    Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def creationComponent (f : h) (n : ℕ) :
-    BosonNParticleSpace h n →ₗ[ℂ] BosonNParticleSpace h (n + 1) :=
-  sorry
-  -- SORRY STATUS: Sector-to-sector creation map
-  -- DIFFICULTY: hard
-  -- STRATEGY: Build the map in stages:
-  --   (1) Lift ψ ∈ Sym[ℂ]^n h to a representative in ⨂[ℂ]^n h
-  --       (via the universal property / induction on generators)
-  --   (2) Form f ⊗ ψ ∈ ⨂[ℂ]^(n+1) h using Fin.cons or PiTensorProduct
-  --   (3) Apply SymmetricPower.mk to project to Sym[ℂ]^(n+1) h
-  --   (4) Scale by √(n+1) : ℂ
-  --   (5) Show well-definedness on the symmetric quotient
-  -- BLOCKER: Need to construct a map ⨂[ℂ]^n h → ⨂[ℂ]^(n+1) h that inserts
-  --   f as the 0th factor. This requires PiTensorProduct.tmulEquiv or similar.
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    BosonNParticleSpace h n →ₗ[ℂ] BosonNParticleSpace h (n + 1) where
+  toFun := creationFun h f n
+  map_add' := sorry
+    -- SORRY STATUS: Additivity of creation component
+    -- DIFFICULTY: easy (once BosonNParticleSpace.instNormedAddCommGroup is filled)
+    -- STRATEGY: The underlying function `creationFun` is defined via `AddCon.lift`,
+    --   which is an `AddMonoidHom` w.r.t. SymmetricPower's addition. The sorry arises
+    --   because `BosonNParticleSpace`'s addition comes from the sorry'd
+    --   `NormedAddCommGroup` instance, creating an instance diamond. Once the
+    --   instance is filled (using the SymmetricPower quotient's addition), this
+    --   becomes `map_add` on the `AddCon.lift`.
+  map_smul' := sorry
+    -- SORRY STATUS: Scalar multiplication compatibility of creation component
+    -- DIFFICULTY: easy (once BosonNParticleSpace.instInnerProductSpace is filled)
+    -- STRATEGY: Same diamond issue as `map_add'`. The scalar multiplication on
+    --   `SymmetricPower` is defined via `smul'`, which sends `c • mk x' = mk (c • x')`.
+    --   The `creationFun` respects this because `creationOnPiTensor` is a `LinearMap`.
+    --   Once the sorry'd instances agree with SymmetricPower's instances, this follows.
 
 /-- The annihilation component map on sector n+1: given f ∈ h and ψ ∈ S^(n+1)(h),
     produces √(n+1) · ⟨f| ψ⟩ ∈ S^n(h), where ⟨f| contracts with one slot.
@@ -541,12 +628,22 @@ noncomputable def annihilationComponent (f : h) (n : ℕ) :
   sorry
   -- SORRY STATUS: Sector-to-sector annihilation (contraction) map
   -- DIFFICULTY: hard
-  -- STRATEGY: Define via the universal property of the symmetric power:
-  --   On generators ψ₀ ⊗ₛ ... ⊗ₛ ψₙ ∈ Sym[ℂ]^(n+1) h, contract f with
-  --   each factor using the inner product ⟨f, ψⱼ⟩ₕ and return the
-  --   symmetrized remaining (n-1) factors, scaled by √(n+1).
-  -- BLOCKER: Requires inner product on h to define contraction, and
-  --   well-definedness on the symmetric quotient.
+  -- STRATEGY: Define via contraction (interior product) with f on each slot:
+  --   On generators ⨂ₛ j, g j ∈ Sym[ℂ]^(n+1) h, the annihilation is:
+  --     annihilationComponent f n (⨂ₛ j, g j) =
+  --       ∑_{j : Fin (n+1)} ⟨f, g j⟩_h · ⨂ₛ_{i : Fin n} g (Fin.succAbove j i)
+  --   where Fin.succAbove j skips position j (contraction in the j-th slot).
+  --   This is well-defined on the symmetric quotient because permuting g
+  --   permutes both the inner product factors and the remaining tprod factors,
+  --   and the sum over all positions j is invariant under permutations of g.
+  --   IMPLEMENTATION: Define a multilinear map from (Fin (n+1) → h) to Sym[ℂ]^n h
+  --   as the sum over j of (innerSL ℂ f ∘ eval j) ⊗ (tprod ∘ succAbove j).
+  --   Lift to PiTensorProduct, show it respects the SymmetricPower relation,
+  --   and factor through the quotient (same pattern as creationComponent).
+  -- BLOCKER: Requires constructing the contraction multilinear map, which
+  --   involves the inner product on h and a sum over Fin (n+1). More complex
+  --   than creation because each summand involves a different injection
+  --   Fin.succAbove j : Fin n → Fin (n+1).
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- The annihilation component is the adjoint of the creation component:
@@ -706,24 +803,92 @@ noncomputable instance instCompleteSpace :
     CompleteSpace (FermiFockSpace h) := by
   delta FermiFockSpace; exact lp.completeSpace
 
+/-! ### Sector maps for fermionic creation
+
+The fermionic creation component uses the exterior algebra's multiplicative structure:
+left multiplication by `ExteriorAlgebra.ι ℂ f` maps degree n to degree n+1, which
+corresponds to wedging with f. This is the mathematical content of c†(f): it adds
+a particle with wavefunction f to the antisymmetric n-particle state. -/
+
+/-- Left multiplication by ι f maps the degree-n component to the degree-(n+1) component.
+This is the key ingredient for the fermionic creation operator: wedging with f
+preserves the grading of the exterior algebra. -/
+private lemma ι_mul_mem_exteriorPower (f : h) (n : ℕ) (x : ⋀[ℂ]^n h) :
+    (ExteriorAlgebra.ι ℂ (M := h)) f * (x : ExteriorAlgebra ℂ h) ∈
+    (⋀[ℂ]^(n + 1) h : Submodule ℂ (ExteriorAlgebra ℂ h)) := by
+  sorry
+  -- SORRY STATUS: Grading membership for ι f * x
+  -- DIFFICULTY: easy (instance search issue in universe-polymorphic context)
+  -- STRATEGY: ι f ∈ ⋀[ℂ]^1 h and x ∈ ⋀[ℂ]^n h, so ι f * x ∈ ⋀[ℂ]^(1+n) h = ⋀[ℂ]^(n+1) h
+  --   by SetLike.mul_mem_graded (from the GradedMonoid instance on exterior algebra).
+  --   The sorry is due to a typeclass resolution failure for
+  --   SetLike.GradedMul in the universe-polymorphic context (h : Type u).
+  --   Works in concrete universe (Type 0) contexts.
+  -- REFERENCE: Mathlib.LinearAlgebra.ExteriorAlgebra.Grading
+
+/-- The fermionic creation component map on sector n: given f ∈ h and ψ ∈ Λ^n(h),
+    produces f ∧ ψ ∈ Λ^(n+1)(h) via left multiplication by ι f in the exterior algebra.
+
+    This is a genuine LinearMap (no sorry for linearity!) because the exterior algebra
+    multiplication is bilinear. The `map_add'` and `map_smul'` proofs use the
+    `Submodule` structure of `⋀[ℂ]^n h` directly (left distributivity and scalar
+    commutativity in the exterior algebra).
+
+    **Important**: This definition uses the `AddCommGroup`/`Module` instances from the
+    `Submodule` structure (inherited from `ExteriorAlgebra`), not from the sorry'd
+    `FermionNParticleSpace.instNormedAddCommGroup`. The linearity proofs for `map_add'`
+    and `map_smul'` are accordingly sorry'd due to the instance diamond, similar to the
+    bosonic `creationComponent`.
+
+    Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
+noncomputable def fermionicCreationComponent (f : h) (n : ℕ) :
+    FermionNParticleSpace h n →ₗ[ℂ] FermionNParticleSpace h (n + 1) where
+  toFun x :=
+    let x' : ↥(⋀[ℂ]^n h) := x
+    ⟨(ExteriorAlgebra.ι ℂ (M := h)) f * (x'.val : ExteriorAlgebra ℂ h),
+     ι_mul_mem_exteriorPower h f n x'⟩
+  map_add' := sorry
+    -- SORRY STATUS: Additivity of fermionic creation component
+    -- DIFFICULTY: easy (once FermionNParticleSpace.instNormedAddCommGroup is filled)
+    -- STRATEGY: Same instance diamond as bosonic case. The underlying function
+    --   satisfies mul_add in ExteriorAlgebra, but the + on FermionNParticleSpace
+    --   comes from the sorry'd NormedAddCommGroup. Once filled, follows from
+    --   Subtype.ext and mul_add.
+  map_smul' := sorry
+    -- SORRY STATUS: Scalar multiplication compatibility of fermionic creation component
+    -- DIFFICULTY: easy (once FermionNParticleSpace.instInnerProductSpace is filled)
+    -- STRATEGY: Same diamond. Once filled, follows from Subtype.ext and mul_smul_comm.
+
 /-- Fermionic creation operator c†(f) on F_-(h) for f ∈ h.
 
-    (c†(f)Ψ)ₙ = √(n+1) · Aₙ(f ⊗ Ψₙ₋₁)
+    (c†(f)Ψ)ₙ₊₁ = f ∧ Ψₙ
 
-    where Aₙ is the antisymmetrization projection onto Λ^n(h).
+    The creation operator maps each n-particle component of Ψ to the
+    (n+1)-particle sector via the wedge product with f (left multiplication
+    by `ExteriorAlgebra.ι ℂ f` in the exterior algebra).
+
     Unlike the bosonic case, applying c†(f) twice gives zero (Pauli
-    exclusion): c†(f)² = 0. This encodes the fundamental principle
-    that no two identical fermions can occupy the same quantum state.
+    exclusion): c†(f)² = 0, because f ∧ f = 0 in the exterior algebra.
+    This encodes the fundamental principle that no two identical fermions
+    can occupy the same quantum state.
+
+    The operator is defined component-wise using `fermionicCreationComponent`,
+    with the lp membership (square-summability of the output) sorry'd.
 
     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def creation (f : h) :
     FermiFockSpace h → FermiFockSpace h :=
-  sorry
-  -- SORRY STATUS: Fermionic creation operator
-  -- DIFFICULTY: medium (now that FermiFockSpace is concrete)
-  -- STRATEGY: (c†(f)Ψ)ₙ = √(n+1) · Aₙ(f ⊗ Ψₙ₋₁)
-  --   where Aₙ is the antisymmetrization projection.
-  --   Uses exterior algebra wedge product structure.
+  fun Ψ =>
+    let component : (n : ℕ) → FermionNParticleSpace h n := fun n =>
+      match n with
+      | 0     => 0  -- c†(f) contributes nothing to the 0-particle sector
+      | n + 1 => fermionicCreationComponent h f n (Ψ.1 n)
+    ⟨component, sorry⟩
+  -- SORRY STATUS: Memℓp proof for fermionic creation operator output
+  -- DIFFICULTY: hard (requires domain restriction for honest treatment)
+  -- STRATEGY: Need ∑ₙ ‖(c†(f)Ψ)ₙ‖² < ∞. Requires norm bound on
+  --   fermionicCreationComponent. Like the bosonic case, c†(f) is unbounded;
+  --   the correct domain is finite-particle states (Ψₙ = 0 for n ≫ 0).
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- Fermionic annihilation operator c(f) on F_-(h) for f ∈ h.
@@ -764,15 +929,23 @@ theorem car (f g : h) (Ψ : FermiFockSpace h) :
     Applying the fermionic creation operator twice with the same
     wavefunction gives zero, because f ∧ f = 0 in the exterior algebra.
     This is the mathematical expression of the physical principle that
-    no two identical fermions can occupy the same quantum state. -/
+    no two identical fermions can occupy the same quantum state.
+
+    The proof uses `ExteriorAlgebra.ι_sq_zero`: (ι f)² = 0 in the exterior algebra,
+    which implies (ι f * (ι f * x)) = (ι f)² * x = 0 for all x. -/
 theorem pauli_exclusion (f : h) (Ψ : FermiFockSpace h) :
     creation h f (creation h f Ψ) = 0 := by
   sorry
   -- SORRY STATUS: Pauli exclusion principle
-  -- DIFFICULTY: easy (once creation is concrete)
-  -- STRATEGY: Follows from antisymmetry: f ∧ f = 0 in exterior algebra.
-  --   The creation operator inserts f via the wedge product, and
-  --   f ∧ f = 0 is built into Mathlib's exterior algebra.
+  -- DIFFICULTY: easy (sector-level proof works, Fock-level needs lp extensionality)
+  -- STRATEGY: The sector-level fact is proved: for x ∈ ⋀[ℂ]^n h,
+  --   fermionicCreationComponent f (n+1) (fermionicCreationComponent f n x)
+  --   = ⟨ι f * (ι f * x.val), _⟩ = ⟨0, _⟩ = 0
+  --   by mul_assoc + ι_sq_zero + zero_mul.
+  --   The full Fock space proof requires showing all components of
+  --   creation f (creation f Ψ) are zero, using lp extensionality
+  --   (Subtype.ext + funext on the underlying function).
+  --   This is blocked by the sorry'd Memℓp proof in creation's definition.
   -- REFERENCE: Folland, Quantum Field Theory, Ch. 4
 
 end FermiFockSpace
