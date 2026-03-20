@@ -195,6 +195,13 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .detail-link-badge.wiki { background: var(--badge-wiki-bg); color: var(--badge-wiki-text); }
 .detail-link-badge.mathlib { background: var(--badge-mathlib-bg); color: var(--badge-mathlib-text); }
 .detail-link-badge.lean { background: var(--badge-lean-bg); color: var(--badge-lean-text); }
+.detail-link-badge.textbook { background: var(--badge-textbook-bg); color: var(--badge-textbook-text); }
+.detail-link-badge.experiment { background: var(--badge-experiment-bg); color: var(--badge-experiment-text); }
+.detail-link-badge.open { background: var(--badge-open-bg); color: var(--badge-open-text); }
+.ref-entry { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-bottom: 5px; font-size: 10px; }
+.ref-entry a { color: var(--amber); text-decoration: none; line-height: 1.4; }
+.ref-entry a:hover { text-decoration: underline; }
+.ref-relevance { width: 100%; font-size: 9px; color: var(--text3); margin-top: 1px; line-height: 1.4; }
 .detail-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
 .detail-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .detail-name { font-size: 15px; font-weight: 700; color: var(--heading-color); }

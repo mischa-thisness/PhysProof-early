@@ -117,6 +117,12 @@ export const THEME_CSS = `
   --badge-mathlib-text: light-dark(#8944a8, #bb7bdb);
   --badge-lean-bg: light-dark(#f0ead6, #2a2a1a);
   --badge-lean-text: light-dark(#9a8832, #dbbb5b);
+  --badge-textbook-bg: light-dark(#ead6f0, #2a1a2a);
+  --badge-textbook-text: light-dark(#8944a8, #bb7bdb);
+  --badge-experiment-bg: light-dark(#d6efd6, #1a2a1a);
+  --badge-experiment-text: light-dark(#3a8a3a, #6bbd6b);
+  --badge-open-bg: light-dark(#f0ead6, #2a2a1a);
+  --badge-open-text: light-dark(#9a8832, #dbbb5b);
 
   /* Misc accent colors */
   --ant-cargo: light-dark(#4a7ab8, #7ba2d8);
