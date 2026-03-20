@@ -64,6 +64,7 @@ import PhysProof.Foundations.ConstructorTheory.Task
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Set.Basic
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
@@ -335,3 +336,10 @@ theorem hasMassGap_implies_vacuumExcitation_impossible
 end ConstructorTheory
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry ConstructorTheory.hasMassGap_implies_vacuumExcitation_impossible
+end PhysProof
+-- ============================================================

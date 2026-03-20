@@ -45,11 +45,13 @@ EVENT_TYPE="${1:-note}"
 TARGET="${2:-}"
 MESSAGE="${3:-}"
 
-# Truncate fields to reasonable lengths
+# Truncate fields to reasonable lengths (sysmetrics payloads are structured JSON, don't truncate)
 MAX_TARGET=120
-MAX_MESSAGE=500
 TARGET="${TARGET:0:$MAX_TARGET}"
-MESSAGE="${MESSAGE:0:$MAX_MESSAGE}"
+if [ "$EVENT_TYPE" != "sysmetrics" ]; then
+    MAX_MESSAGE=500
+    MESSAGE="${MESSAGE:0:$MAX_MESSAGE}"
+fi
 
 if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then
     # Silently skip if dashboard not configured — don't interrupt Claude Code's flow
@@ -103,6 +105,7 @@ if [ -n "$DASH_IP" ]; then
     RESOLVE_OPT="--resolve ${DASH_HOST}:443:${DASH_IP}"
 fi
 
+# Push to dashboard (fire-and-forget, never block Claude Code)
 # Push to dashboard (fire-and-forget, never block Claude Code)
 curl -s $RESOLVE_OPT -X POST "${DASH_URL}/api/event" \
     -H "Content-Type: application/json" \

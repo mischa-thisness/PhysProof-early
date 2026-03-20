@@ -707,7 +707,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-20T10:53:10-06:00 -->
+<!-- Last updated: 2026-03-20T14:03:35-06:00 -->
 
 ## Current Project State
 
@@ -715,34 +715,32 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 132
-- Done: 246 (genuine proofs)
+- Open: 126
+- Done: 252 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 132
+- Ready: 126
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-- `integralBounded_one` — session 075
-- `integralBounded_comp` — session 075
-- `spectralUnitaryGroup_inner_continuous` — session 075
-- `surj_of_trace_pos` — session 075
-- `bfGap_on_bytes` — session 075
-- `gapDetectorUnary_correct` — session 075
-- `cauchySeq_stepApprox` — session 074
-- `integralBounded_adjoint` — session 074
-- `spectralUnitaryGroup_strong_continuity` — session 074
-- `yangMillsEuclideanAction` — session 074
-- `gaugeActionOnConnection.linear_in_coords` — session 072
-- `gaugeActionOnConnection.reproduces_fundamental` — session 072
+- `atoms_form_crystals` — session 077
+- `hasMassGap_implies_vacuumExcitation_impossible` — session 077
+- `sections_equiv_equivariant_maps` — session 077
+- `classicalMedium` — session 077
+- `MLRandom` — session 077
+- `K_not_computable` — session 077
+- `ι_mul_mem_exteriorPower` — session 076
+- `poincareActTestFn` — session 076
+- `spectralGapMatrix` — session 076
+- `finiteVolumeHamiltonian` — session 076
+- `finiteVolumeHamiltonian_isHermitian` — session 076
+- `ssh_has_band_gap` — session 076
 
 ### Sessions Completed
-       75 sessions
+       77 sessions
 
 ### Next Priority
-1. Verify Stone's forward theorems are fully sorry-free (integralBounded cascade resolved)
-2. `gramSqrt_maps_to_domain` — polynomial approximation of √ on [0,1] + T closed
-3. `SU2_to_SO3_surjective` trace=-1 — density of {trace > -1} in SO(3)
-4. `integralDomain_dense` — PVM σ-additivity for increasing unions
-5. `spectralGenerator_extends/restriction` — dominated convergence for PVM integrals
-6. `hermiteFunction_orthonormal` — connect to Mathlib's Hermite polynomials
+1. **Deploy dashboard** (`make deploy` with 1Password) to fix sysmetrics widget
+2. **Retry rate-limited targets**: PoincareGroup sl2c, SpectralMeasure integralDomain_dense, PVMBridge gramSqrt, CompactSimple center_finite, SpectralGapUndecidability Encodable/Primcodable
+3. **Fix translation bugs**: InformationMedium (encodeUnary injectivity, copyable semantics), KolmogorovComplexity (universality axiom)
+4. **Critical path**: SpectralMeasure + PVMBridge remain highest priority

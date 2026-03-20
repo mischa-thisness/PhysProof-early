@@ -59,8 +59,8 @@ export async function handleApiRequest(request, env, path, url) {
           event.type = 'hypothesis';
           event.message = event.message.slice(13).trimStart();
         }
-        // Truncate fields to prevent oversized events
-        if (event.message && event.message.length > 500) event.message = event.message.slice(0, 500) + "...";
+        // Truncate fields to prevent oversized events (skip sysmetrics — it needs full JSON payload)
+        if (event.type !== "sysmetrics" && event.message && event.message.length > 500) event.message = event.message.slice(0, 500) + "...";
         if (event.target && event.target.length > 120) event.target = event.target.slice(0, 120) + "...";
         // Gauge events: update KV directly, skip event list (shown as widgets instead)
         if (event.type === "context" && event.message) {
@@ -105,7 +105,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (event.type === "sysmetrics" && event.message) {
           await env.PHYSPROOF.put("last-activity", event.received_at);
           try {
-            const sample = JSON.parse(event.message);
+            const sample = typeof event.message === "string" ? JSON.parse(event.message) : event.message;
             sample.received_at = event.received_at;
             const ring = await env.PHYSPROOF.get("sysmetrics", "json") || [];
             ring.push(sample);

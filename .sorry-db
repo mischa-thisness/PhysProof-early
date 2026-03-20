@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-20T10:53:10.033975",
+  "generated": "2026-03-20T14:03:35.013158",
   "stats": {
-    "total": 132,
-    "total_sorry_tokens": 154,
-    "done": 246,
+    "total": 126,
+    "total_sorry_tokens": 148,
+    "done": 252,
     "vacuous": 0,
-    "ready": 132,
+    "ready": 126,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -23,10 +23,10 @@
         "done_tokens": 66
       },
       "2": {
-        "open": 19,
-        "done": 106,
-        "open_tokens": 22,
-        "done_tokens": 106
+        "open": 18,
+        "done": 107,
+        "open_tokens": 21,
+        "done_tokens": 107
       },
       "3": {
         "open": 37,
@@ -41,16 +41,16 @@
         "done_tokens": 24
       },
       "5": {
-        "open": 4,
-        "done": 1,
-        "open_tokens": 6,
-        "done_tokens": 1
+        "open": 3,
+        "done": 2,
+        "open_tokens": 5,
+        "done_tokens": 2
       },
       "6": {
-        "open": 15,
-        "done": 1,
-        "open_tokens": 16,
-        "done_tokens": 1
+        "open": 11,
+        "done": 5,
+        "open_tokens": 12,
+        "done_tokens": 5
       },
       "7": {
         "open": 0,
@@ -3469,13 +3469,13 @@
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 181,
+      "line": 216,
       "name": "theorem K_not_computable",
       "kind": "theorem",
       "decl_name": "K_not_computable",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "--   1. Assume f computes K",
       "reference": "Li & Vitanyi (2019), Theorem 2.1.1",
@@ -3483,7 +3483,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-20T13:03:25.478285",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -3498,7 +3498,7 @@
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 212,
+      "line": 245,
       "name": "theorem invariance_theorem",
       "kind": "theorem",
       "decl_name": "invariance_theorem",
@@ -3531,9 +3531,9 @@
       "name": "def classicalMedium",
       "kind": "def",
       "decl_name": "classicalMedium",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "A classical information medium: a finite type with decidable equality.  Every finite decidable set IS a classical information medium: - Distinguishability: decidable equality lets you compare any two ",
       "strategy": "Use Classical.choice to pick any surjection A \u2192 B",
       "reference": "",
@@ -3541,7 +3541,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-20T13:03:25.478300",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -3556,7 +3556,7 @@
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 178,
+      "line": 176,
       "name": "theorem quantum_no_cloning_from_constructors",
       "kind": "theorem",
       "decl_name": "quantum_no_cloning_from_constructors",
@@ -3585,7 +3585,7 @@
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 218,
+      "line": 217,
       "name": "theorem finiteSpectrum_is_classical_info",
       "kind": "theorem",
       "decl_name": "finiteSpectrum_is_classical_info",
@@ -3614,13 +3614,13 @@
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
-      "line": 206,
+      "line": 316,
       "name": "theorem hasMassGap_implies_vacuumExcitation_impossible",
       "kind": "theorem",
       "decl_name": "hasMassGap_implies_vacuumExcitation_impossible",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Bridge Theorem 1: HasMassGap implies vacuum excitation is impossible.**  If a self-adjoint Hamiltonian has a mass gap \u0394 > 0 (in the spectral measure sense from SpectralMeasure.lean), then the constr",
       "strategy": "Show E vanishing on Ioo 0 \u0394 means no vector \u03c8 has \u27e8\u03c8, H\u03c8\u27e9 \u2208 (0, \u0394),",
       "reference": "",
@@ -3628,7 +3628,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-20T13:03:25.478310",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -3962,7 +3962,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
-      "line": 276,
+      "line": 277,
       "name": "theorem it_from_bit",
       "kind": "theorem",
       "decl_name": "it_from_bit",
@@ -4082,9 +4082,9 @@
       "name": "def MLRandom",
       "kind": "def",
       "decl_name": "MLRandom",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Martin-L\u00f6f randomness**: a sequence is ML-random if it passes every Martin-L\u00f6f test.  Equivalently: no computable statistical test can distinguish the sequence from a truly random one. The sequence ",
       "strategy": "Construct an ML test where level n = {sequences with < n/2 true bits in first 2n}",
       "reference": "",
@@ -4092,7 +4092,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-20T13:03:25.478382",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4107,7 +4107,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 192,
+      "line": 204,
       "name": "theorem martin_lof_random_incompressible",
       "kind": "theorem",
       "decl_name": "martin_lof_random_incompressible",
@@ -4223,13 +4223,13 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 250,
+      "line": 264,
       "name": "theorem sections_equiv_equivariant_maps",
       "kind": "theorem",
       "decl_name": "sections_equiv_equivariant_maps",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Expand definitions and use associated mathematical physics structural theorems. Apply standard algebraic and analytic manipulations to construct the proof.",
       "reference": "[Kobayashi-Nomizu Vol. I, \u00a7I.5](https://doi.org/10.1002/9781118165584)",
@@ -4237,7 +4237,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-20T13:03:25.478403",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4252,7 +4252,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 288,
+      "line": 307,
       "name": "def AdjointBundle",
       "kind": "def",
       "decl_name": "AdjointBundle",
@@ -4281,7 +4281,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 322,
+      "line": 341,
       "name": "def CovariantDerivativeAssoc",
       "kind": "def",
       "decl_name": "CovariantDerivativeAssoc",
@@ -4310,7 +4310,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
-      "line": 357,
+      "line": 376,
       "name": "def FrameBundle",
       "kind": "def",
       "decl_name": "FrameBundle",
@@ -7616,7 +7616,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 165,
+      "line": 230,
       "name": "def poincareActTestFn",
       "kind": "def",
       "decl_name": "poincareActTestFn",
@@ -7645,7 +7645,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 293,
+      "line": 358,
       "name": "structure WightmanTheory",
       "kind": "structure",
       "decl_name": "WightmanTheory",
@@ -7674,7 +7674,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 523,
+      "line": 588,
       "name": "def schwingerDysonCondition",
       "kind": "def",
       "decl_name": "schwingerDysonCondition",
@@ -7703,7 +7703,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 561,
+      "line": 626,
       "name": "def WightmanTheory.hasClassicalLimit",
       "kind": "def",
       "decl_name": "WightmanTheory.hasClassicalLimit",
@@ -7732,7 +7732,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 627,
+      "line": 692,
       "name": "def wightmanFunction",
       "kind": "def",
       "decl_name": "wightmanFunction",
@@ -8080,7 +8080,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 215,
+      "line": 271,
       "name": "theorem transferMatrix_positive",
       "kind": "theorem",
       "decl_name": "transferMatrix_positive",
@@ -8109,7 +8109,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 272,
+      "line": 336,
       "name": "def partitionFunction",
       "kind": "def",
       "decl_name": "partitionFunction",
@@ -10520,9 +10520,9 @@
       "name": "theorem atoms_form_crystals",
       "kind": "theorem",
       "decl_name": "atoms_form_crystals",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "This connects nuclear physics to solid-state physics.",
       "reference": "[Hastings & Koma, Commun. Math. Phys. 265 (2006); Nachtergaele & Sims](https://arxiv.org/abs/math-ph/0507008)",
@@ -10530,7 +10530,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": "2026-03-18T21:08:07.270233",
+      "last_attempt": "2026-03-20T13:03:25.479617",
       "last_attempt_notes": "Vacuous: conclusion (\u2203 \u0394, 0 < \u0394) is provable without hypothesis. Type signature needs strengthening to actually relate \u0394_band to \u0394_qcd.",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10545,7 +10545,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 137,
+      "line": 130,
       "name": "theorem spectral_gap_hierarchy",
       "kind": "theorem",
       "decl_name": "spectral_gap_hierarchy",
@@ -10951,7 +10951,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 176,
+      "line": 189,
       "name": "theorem yang_mills_existence_and_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_existence_and_mass_gap",
@@ -10980,7 +10980,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 240,
+      "line": 253,
       "name": "theorem yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_lattice_mass_gap",
@@ -11009,7 +11009,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 260,
+      "line": 273,
       "name": "theorem yang_mills_3d_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap",
@@ -12397,7 +12397,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/CellularAutomata.lean",
@@ -12503,11 +12503,11 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 4
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
-      "body": "# Mass Gap as Constructor-Theoretic Impossibility\n\n> \"The task of creating a particle with energy in (0, \u0394) from the\n>  vacuum is IMPOSSIBLE.\"\n> \u2014 Mass gap restated in constructor theory\n\n## The Insight\n\nThe standard formulation of the mass gap asks:\n  \"Does there exist a Wightman theory with a spectral gap \u0394 > 0?\"\n\nConstructor theory reformulates this as:\n  \"Is the task of exciting the vacuum to energy < \u0394 impossible?\"\n\nThis is not just a cosmetic change. It shifts the burden of proof:\n- **Standard:** CONSTRUCT a theory and PROVE it has a gap\n- **Constructor:** PROVE that a certain TASK is impossible\n\nThe impossibility formulation connects to:\n1. **No-go theorems** in physics (no-cloning, no-signaling, no-perpetual-motion)\n2. **Undecidability** (Cubitt et al.): it's undecidable WHICH tasks are impossible\n3. **\"It from Bit\"**: the mass gap IS the answer to a yes/no question about\n   task possibility\n\n## Main definitions\n\n* `vacuumExcitationTask` \u2014 the task: vacuum \u2192 particle with energy in (0, \u0394)\n* `mass_gap_as_impossible_task` \u2014 HasMassGap \u0394 \u2194 vacuumExcitationTask is impossible\n\n## References\n\n- Deutsch, D. (2013). \"Constructor Theory.\" Synthese 190(18): 4331-4359.\n- Jaffe, A. & Witten, E. (2000). \"Quantum Yang-Mills Theory.\"\n  Clay Mathematics Institute Millennium Problem Description.",
+      "body": "# Mass Gap as Constructor-Theoretic Impossibility\n\n> \"The task of creating a particle with energy in (0, \u0394) from the\n>  vacuum is IMPOSSIBLE.\"\n> \u2014 Mass gap restated in constructor theory\n\n## The Insight\n\nThe standard formulation of the mass gap asks:\n  \"Does there exist a Wightman theory with a spectral gap \u0394 > 0?\"\n\nConstructor theory reformulates this as:\n  \"Is the task of exciting the vacuum to energy < \u0394 impossible?\"\n\nThis is not just a cosmetic change. It shifts the burden of proof:\n- **Standard:** CONSTRUCT a theory and PROVE it has a gap\n- **Constructor:** PROVE that a certain TASK is impossible\n\nThe impossibility formulation connects to:\n1. **No-go theorems** in physics (no-cloning, no-signaling, no-perpetual-motion)\n2. **Undecidability** (Cubitt et al.): it's undecidable WHICH tasks are impossible\n3. **\"It from Bit\"**: the mass gap IS the answer to a yes/no question about\n   task possibility\n\n## Main definitions\n\n* `vacuumExcitationTask` \u2014 the task: vacuum \u2192 particle with energy in (0, \u0394)\n* `mass_gap_as_impossible_task` \u2014 empty low-energy attribute \u2192 task is impossible\n* `PhysicalEnergyState` \u2014 energy state constrained by allowed energies (spectrum)\n* `physicalVacuumExcitationTask` \u2014 vacuum excitation on spectrally-constrained states\n* `spectralEnergies` \u2014 complement of the gap: {e | \u00ac(0 < e \u2227 e < \u0394)}\n* `hasMassGap_implies_vacuumExcitation_impossible` \u2014 the bridge theorem\n\n## References\n\n- Deutsch, D. (2013). \"Constructor Theory.\" Synthese 190(18): 4331-4359.\n- Jaffe, A. & Witten, E. (2000). \"Quantum Yang-Mills Theory.\"\n  Clay Mathematics Institute Millennium Problem Description.",
       "id": "mass_gap_impossible",
       "label": "Mass Gap as Impossibility",
       "phase": 6,
@@ -12552,8 +12552,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
@@ -13276,7 +13276,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
@@ -13471,8 +13471,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -14208,7 +14208,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
@@ -14266,7 +14266,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
@@ -14852,6 +14852,106 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "body": "",
+      "id": "ope",
+      "label": "Operator Product Expansion",
+      "phase": 5,
+      "difficulty": "medium",
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "blockedBy": [
+        "leandojo_audit"
+      ],
+      "desc": "OPE with finite coefficients",
+      "ref": "Wilson (1969)",
+      "url": "https://en.wikipedia.org/wiki/Operator_product_expansion",
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "body": "",
+      "id": "short_distance",
+      "label": "Short-Distance Agreement",
+      "phase": 5,
+      "difficulty": "medium",
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "blockedBy": [
+        "leandojo_audit"
+      ],
+      "desc": "Match perturbative predictions",
+      "ref": "Jaffe & Witten",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "body": "",
+      "id": "local_op_assign",
+      "label": "Local Operator Map",
+      "phase": 5,
+      "difficulty": "hard",
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "blockedBy": [
+        "leandojo_audit"
+      ],
+      "desc": "Gauge-invariant polynomials to operators",
+      "ref": "Jaffe & Witten",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "body": "",
+      "id": "stress_tensor",
+      "label": "Stress-Energy Tensor",
+      "phase": 5,
+      "difficulty": "medium",
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "blockedBy": [
+        "leandojo_audit"
+      ],
+      "desc": "Conserved T_uv",
+      "ref": "Jaffe & Witten",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "body": "",
+      "id": "clustering",
+      "label": "Clustering Property",
+      "phase": 5,
+      "difficulty": "medium",
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "blockedBy": [
+        "leandojo_audit"
+      ],
+      "desc": "Correlation decay from mass gap",
+      "ref": "Jaffe & Witten",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
       "body": "# Wightman Axioms\n\n## Research by Gemini\n\n**What it is:** The first major attempt to put continuum QFT on a mathematically rigorous footing in Minkowski spacetime. The fields are defined strictly as **Operator-Valued Distributions** (OVDs) acting on a Hilbert space, rather than simple functions. It dictates rules like relativistic covariance, microcausality (fields commute at spacelike separations), and the spectrum condition (energy $\\ge 0$).\n\n**Role in PhysProof:** Standard physics textbooks play fast and loose with infinities. Wightman axioms are required to formalize what a Yang-Mills field *is* in Lean without causing logical contradictions.\n\nThe Wightman axioms are the rigorous mathematical foundation for relativistic\nquantum field theory. Formulated by Arthur Wightman in the 1950s, they specify\nexactly what it means to have a mathematically well-defined QFT on Minkowski\nspacetime. The Clay Millennium Prize problem on Yang-Mills existence and mass\ngap asks for a non-trivial Wightman theory with gauge group SU(3) and a\nspectral gap above the vacuum.\n\nHistorically, physicists worked with perturbative expansions (Feynman diagrams)\nthat, while spectacularly successful for QED, lack rigorous mathematical\nfoundations. The Wightman axioms provide the target: any rigorous construction\nof a QFT must produce a structure satisfying these axioms.\n\n## The 7 Wightman axioms\n\n**W0 -- Hilbert space:** There is a separable complex Hilbert space H.\n**W1 -- Vacuum:** There is a unique unit vector Omega in H invariant under Poincare.\n**W2 -- Poincare covariance:** Strongly-continuous unitary representation on H.\n**W3 -- Spectral condition:** Energy-momentum spectrum in the forward light cone.\n**W4 -- Field operators:** Operator-valued tempered distributions phi(f).\n**W5 -- Regularity:** Fields defined on a common dense invariant domain D in H.\n**W6 -- Covariance:** Fields transform under Poincare by spin representation.\n**W7 -- Locality (microcausality):** Spacelike-separated fields commute (bosons) or anticommute (fermions).\n\n## Main definitions\n\n- `WightmanTheory`          : a structure packaging all 7 axioms + vacuum uniqueness\n- `hasMassGap`              : the Hamiltonian has a gap Delta > 0 above the vacuum\n- `isNontrivial`            : the theory is not just the Fock vacuum\n- `hasClassicalLimit`       : the theory arises from a classical action (with EL operator)\n- `schwingerDysonCondition` : EL operator connects quantum 2-point to classical field eqs\n- `smearedWightmanFunction` : the smeared n-point function (fully defined)\n- `wightmanFunction`        : the pointwise distributional kernel (sorry, needs nuclear thm)\n- `applyFieldOps`           : iterate field operators on a domain vector\n\n## Sorry status\n\nThe `WightmanTheory` structure itself is sorry-free (it is a structure, not a proof).\nThe `wightmanFunction` distributional kernel requires the Schwartz nuclear theorem.\nThe `schwingerDysonCondition` is sorry'd (distributional calculus not yet formalized).\nThe `hasClassicalLimit` 4th conjunct references `schwingerDysonCondition` (sorry'd Prop).\nThe remaining constructions (`hasMassGap`, `isNontrivial`,\n`smearedWightmanFunction`, `applyFieldOps`) are fully defined with no sorrys.",
       "id": "wightman",
       "label": "Wightman Axioms",
@@ -14926,7 +15026,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -14989,7 +15089,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
@@ -16317,8 +16417,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
@@ -16394,6 +16494,26 @@
       "axiom_count": 0,
       "status": "blocked",
       "sorry_count": 8
+    },
+    {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "body": "",
+      "id": "finite_mass",
+      "label": "Finite Mass (m < \u221e)",
+      "phase": 5,
+      "difficulty": "easy",
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "blockedBy": [
+        "leandojo_audit"
+      ],
+      "desc": "Mass gap is finite",
+      "ref": "Jaffe & Witten",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -16490,7 +16610,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 2
     }
   ],
   "meta": {

@@ -1,12 +1,12 @@
 {
-  "generated": "2026-03-20T10:03:53.599693",
+  "generated": "2026-03-20T11:36:10.471554",
   "stats": {
-    "sorry_definitions": 48,
-    "total_downstream_poisoned": 58,
+    "sorry_definitions": 44,
+    "total_downstream_poisoned": 53,
     "critical": 1,
-    "high": 4,
-    "medium": 30,
-    "low": 13
+    "high": 3,
+    "medium": 28,
+    "low": 12
   },
   "chains": [
     {
@@ -79,23 +79,6 @@
       ]
     },
     {
-      "name": "instInnerProductSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 797,
-      "kind": "instance",
-      "direct_users": 6,
-      "downstream_poisoned": 6,
-      "severity": "high",
-      "direct_user_names": [
-        "TensorPowerHilbert.instInnerProductSpace",
-        "BosonNParticleSpace.instInnerProductSpace",
-        "FermionNParticleSpace.instInnerProductSpace",
-        "annihilationComponent_adjoint",
-        "creation_adjoint",
-        "ScalarFockSpace"
-      ]
-    },
-    {
       "name": "annihilationComponent",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 626,
@@ -111,27 +94,13 @@
     {
       "name": "fermionicCreationComponent",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 844,
+      "line": 843,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 5,
       "severity": "medium",
       "direct_user_names": [
         "creation"
-      ]
-    },
-    {
-      "name": "sl2c_to_lorentz",
-      "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
-      "line": 353,
-      "kind": "def",
-      "direct_users": 3,
-      "downstream_poisoned": 4,
-      "severity": "medium",
-      "direct_user_names": [
-        "poincareActOnRegion",
-        "PoincareCover",
-        "poincareActTestFn"
       ]
     },
     {
@@ -150,39 +119,9 @@
       ]
     },
     {
-      "name": "instNormedAddCommGroup",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 789,
-      "kind": "instance",
-      "direct_users": 4,
-      "downstream_poisoned": 4,
-      "severity": "medium",
-      "direct_user_names": [
-        "TensorPowerHilbert.instNormedAddCommGroup",
-        "BosonNParticleSpace.instNormedAddCommGroup",
-        "FermionNParticleSpace.instNormedAddCommGroup",
-        "ScalarFockSpace"
-      ]
-    },
-    {
-      "name": "instCompleteSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 802,
-      "kind": "instance",
-      "direct_users": 4,
-      "downstream_poisoned": 4,
-      "severity": "medium",
-      "direct_user_names": [
-        "BosonNParticleSpace.instCompleteSpace",
-        "FermionNParticleSpace.instCompleteSpace",
-        "OneParticleSpace",
-        "ScalarFockSpace"
-      ]
-    },
-    {
       "name": "creation",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 879,
+      "line": 889,
       "kind": "def",
       "direct_users": 4,
       "downstream_poisoned": 4,
@@ -226,7 +165,7 @@
     {
       "name": "annihilation",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 902,
+      "line": 912,
       "kind": "def",
       "direct_users": 3,
       "downstream_poisoned": 3,
@@ -240,7 +179,7 @@
     {
       "name": "instCompactSimpleLieGroupSU",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1363,
+      "line": 1368,
       "kind": "instance",
       "direct_users": 2,
       "downstream_poisoned": 2,
@@ -253,7 +192,7 @@
     {
       "name": "boundedTransformClm",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 741,
+      "line": 895,
       "kind": "def",
       "direct_users": 2,
       "downstream_poisoned": 2,
@@ -266,33 +205,46 @@
     {
       "name": "classicalMedium",
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 117,
+      "line": 118,
       "kind": "def",
       "direct_users": 2,
       "downstream_poisoned": 2,
       "severity": "medium",
       "direct_user_names": [
         "information_medium_classical_copyable",
-        "quantum_no_cloning_from_constructors"
+        "finiteSpectrum_is_classical_info"
       ]
     },
     {
-      "name": "spectralGapMatrix",
-      "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 375,
+      "name": "MLRandom",
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 131,
       "kind": "def",
       "direct_users": 2,
       "downstream_poisoned": 2,
       "severity": "medium",
       "direct_user_names": [
-        "spectralGapMatrix_continuous",
-        "neural_extends_bf_gap_detection"
+        "martin_lof_random_incompressible",
+        "spectral_gap_is_compressible"
+      ]
+    },
+    {
+      "name": "embedBondInteraction",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 182,
+      "kind": "def",
+      "direct_users": 2,
+      "downstream_poisoned": 2,
+      "severity": "medium",
+      "direct_user_names": [
+        "embedBondInteraction_isHermitian",
+        "LatticeHamiltonianDesc.finiteVolumeHamiltonian"
       ]
     },
     {
       "name": "HasDynkinType",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 296,
+      "line": 301,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -350,15 +302,15 @@
       ]
     },
     {
-      "name": "MLRandom",
-      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 130,
+      "name": "secondChernNumber",
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 675,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
       "severity": "medium",
       "direct_user_names": [
-        "martin_lof_random_incompressible"
+        "yangMills_topological_bound"
       ]
     },
     {
@@ -374,21 +326,21 @@
       ]
     },
     {
-      "name": "poincareActTestFn",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 165,
+      "name": "sl2cToLorentzMatrix",
+      "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+      "line": 448,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
       "severity": "medium",
       "direct_user_names": [
-        "WightmanTheory"
+        "sl2c_to_lorentz"
       ]
     },
     {
       "name": "schwingerDysonCondition",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 462,
+      "line": 523,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -400,7 +352,7 @@
     {
       "name": "wightmanFunction",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 566,
+      "line": 627,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -484,7 +436,7 @@
     {
       "name": "SOSimple",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1406,
+      "line": 1415,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -595,16 +547,6 @@
       "name": "ymOSTheory",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
       "line": 336,
-      "kind": "def",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
-    },
-    {
-      "name": "LatticeHamiltonianDesc.finiteVolumeHamiltonian",
-      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 170,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,

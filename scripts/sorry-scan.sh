@@ -451,11 +451,26 @@ for s in entries:
         file_sorry_statuses[f] = []
     file_sorry_statuses[f].append(s.get('status', 'open'))
 
+# Count how many nodes share each file and track assignment order
+from collections import Counter as _Counter
+_nodes_per_file = _Counter(n.get('file', '') for n in all_nodes)
+_file_node_idx = {}  # track which index this node is within its file's node list
+
+# Precompute per-file open sorry token totals
+_file_sorry_tokens = {}
+for s in entries:
+    f = s.get('file', '')
+    if s.get('status') != 'done':
+        _file_sorry_tokens[f] = _file_sorry_tokens.get(f, 0) + s.get('sorry_count', 1)
+
 # Pass 1: derive base status from sorry data (ignoring dependencies)
 node_by_id = {}
 for n in all_nodes:
     node_by_id[n.get('id', '')] = n
     f = n.get('file', '')
+    # Track this node's index among nodes sharing its file
+    idx = _file_node_idx.get(f, 0)
+    _file_node_idx[f] = idx + 1
     statuses = file_sorry_statuses.get(f, [])
     if not statuses:
         n['status'] = 'done'
@@ -472,10 +487,13 @@ for n in all_nodes:
             n['status'] = 'blocked'
         else:
             n['status'] = 'open'  # tentative — may become 'ready' or 'blocked' after dep check
-        n['sorry_count'] = sum(
-            s.get('sorry_count', 1) for s in entries
-            if s.get('file') == f and s.get('status') != 'done'
-        )
+        # Split sorry tokens among nodes sharing this file to avoid double-counting
+        total_tokens = _file_sorry_tokens.get(f, 0)
+        n_nodes = _nodes_per_file.get(f, 1)
+        base = total_tokens // n_nodes
+        remainder = total_tokens % n_nodes
+        # First 'remainder' nodes get one extra token
+        n['sorry_count'] = base + (1 if idx < remainder else 0)
 
 # Pass 2: check dependencies to distinguish open → ready or blocked
 # A node is 'ready' if all its blockedBy dependencies are 'done'

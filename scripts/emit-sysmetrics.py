@@ -191,12 +191,50 @@ def collect_metrics():
 
 
 def emit(metrics):
-    """Push metrics via emit.sh."""
-    payload = json.dumps(metrics, separators=(",", ":"))
+    """Push metrics to dashboard API via curl with DNS resolve workaround."""
+    # Load dashboard config from .env
+    env_path = os.path.join(os.path.dirname(SCRIPT_DIR), ".env")
+    dash_url = os.environ.get("PHYSPROOF_DASH_URL", "")
+    sync_key = os.environ.get("PHYSPROOF_SYNC_KEY", "")
+    if not dash_url and os.path.exists(env_path):
+        for line in open(env_path):
+            line = line.strip()
+            if line.startswith("PHYSPROOF_DASH_URL="):
+                dash_url = line.split("=", 1)[1]
+            elif line.startswith("PHYSPROOF_SYNC_KEY="):
+                sync_key = line.split("=", 1)[1]
+    if not dash_url or not sync_key:
+        return
+    event = {
+        "type": "sysmetrics",
+        "target": "",
+        "message": json.dumps(metrics, separators=(",", ":")),
+        "timestamp": metrics.get("ts", ""),
+    }
+    data = json.dumps(event)
+    # Resolve DNS via Cloudflare (local DNS may not resolve the dashboard host)
+    host = dash_url.replace("https://", "").split("/")[0]
+    resolve_opt = []
+    try:
+        ip = subprocess.check_output(
+            ["dig", "+short", host, "@1.1.1.1"],
+            timeout=3, text=True, stderr=subprocess.DEVNULL
+        ).strip().split("\n")[0]
+        if ip:
+            resolve_opt = ["--resolve", f"{host}:443:{ip}"]
+    except Exception:
+        pass
     try:
         subprocess.run(
-            [EMIT_SH, "sysmetrics", "", payload],
-            timeout=5,
+            ["curl", "-s"] + resolve_opt + [
+                "-X", "POST", f"{dash_url}/api/event",
+                "-H", "Content-Type: application/json",
+                "-H", f"X-Sync-Key: {sync_key}",
+                "-d", "@-",
+                "--max-time", "5",
+            ],
+            input=data,
+            timeout=8,
             capture_output=True,
         )
     except Exception as e:
