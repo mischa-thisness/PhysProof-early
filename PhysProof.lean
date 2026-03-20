@@ -85,6 +85,24 @@ import PhysProof.Foundations.ItFromBit.TuringComplete
 import PhysProof.Foundations.ItFromBit.GapCorrectness
 import PhysProof.Foundations.ItFromBit.ItFromBit
 
+-- Foundations: Digital Physics Extensions (Phase 6A)
+import PhysProof.Foundations.CellularAutomata
+import PhysProof.Foundations.ReversibleComputation
+import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
+import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
+
+-- Foundations: Constructor Theory (Phase 6B)
+import PhysProof.Foundations.ConstructorTheory.Task
+import PhysProof.Foundations.ConstructorTheory.InformationMedium
+import PhysProof.Foundations.ConstructorTheory.MassGapAsImpossibility
+
+-- Foundations: Probability from Computation (Phase 6C)
+import PhysProof.Foundations.Probability.MartinLofRandomness
+import PhysProof.Foundations.Probability.BornRuleFromBits
+
+-- Physics: Quantum — Information Bounds
+import PhysProof.Physics.Quantum.BekensteinBound
+
 -- Targets: Millennium Problem & Ultimate Theorems
 import PhysProof.Targets.YangMillsMassGap
 import PhysProof.Targets.MassGapFromLattice

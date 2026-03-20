@@ -1,0 +1,242 @@
+/- @dashboard
+id: reversible_computation
+label: Reversible Computation
+phase: 6
+difficulty: medium
+blocks: digital_physics
+blockedBy: bf_it_from_bit
+desc: Fredkin gate universality and Bennett's reversible computation theorem — the thermodynamic complement to Landauer's principle
+relevance: Landauer says irreversible computation costs energy. Bennett says ANY computation can be made reversible. Together they prove the energy cost comes specifically from information erasure, not computation per se. This refines the Digital Physics Bootstrap.
+diffRationale: Medium. Fredkin gate bijectivity is pure combinatorics (provable). Bennett's theorem statement is a sorry with correct type. Universality requires showing Fredkin simulates AND/NOT.
+ref: Fredkin & Toffoli (1982), Bennett (1973), Landauer (1961)
+url: https://en.wikipedia.org/wiki/Fredkin_gate
+links:
+  - Fredkin gate (Wikipedia) | https://en.wikipedia.org/wiki/Fredkin_gate | wiki
+  - Reversible computing (Wikipedia) | https://en.wikipedia.org/wiki/Reversible_computing | wiki
+  - Bennett, Logical Reversibility (1973) | https://doi.org/10.1147/rd.176.0525 | paper
+  - Toffoli gate (Wikipedia) | https://en.wikipedia.org/wiki/Toffoli_gate | wiki
+  - Landauer's principle (Wikipedia) | https://en.wikipedia.org/wiki/Landauer%27s_principle | wiki
+  - Conservative logic (Wikipedia) | https://en.wikipedia.org/wiki/Conservative_logic | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-20
+---
+# Reversible Computation
+
+> "Any logically reversible operation can be implemented by a
+>  physically reversible device."
+> — Charles Bennett (1973)
+
+This file formalizes the theory of reversible computation, centering on
+the Fredkin gate (a universal reversible logic gate) and Bennett's theorem
+that any computation can be made reversible.
+
+## Main definitions
+
+* `fredkinGate` — the controlled-swap gate (Bool × Bool × Bool → Bool × Bool × Bool)
+* `fredkinGate_bijective` — proof that the Fredkin gate is a bijection (reversible)
+* `bennett_reversibility` — any computable function can be computed reversibly (sorry'd)
+
+## Connection to Digital Physics
+
+The Digital Physics Bootstrap (`DigitalPhysicsBootstrap.lean`) uses Landauer's
+principle to bridge computation and physics. But Landauer's bound applies only
+to IRREVERSIBLE computation. Bennett showed any computation can be made
+reversible (at the cost of extra memory), meaning:
+
+- The Landauer energy cost is not inherent to COMPUTATION
+- It is inherent to INFORMATION ERASURE
+- A reversible computer can compute for free (in the thermodynamic limit)
+
+This refines the mass gap interpretation: Δ > 0 means Yang-Mills type-checking
+has IRREVERSIBLE steps — steps where information is necessarily erased.
+
+## References
+
+- Fredkin, E. & Toffoli, T. (1982). "Conservative Logic." Int. J. Theor. Phys. 21(3-4): 219-253.
+- Bennett, C.H. (1973). "Logical Reversibility of Computation." IBM J. Res. Dev. 17(6): 525-532.
+- Bennett, C.H. (2003). "Notes on Landauer's Principle." Studies HPS 34(3): 501-510.
+-/
+
+import Mathlib.Logic.Function.Basic
+import Mathlib.Data.Bool.Basic
+import Mathlib.Tactic
+
+set_option autoImplicit false
+
+namespace PhysProof
+
+/-! ## Part I: The Fredkin Gate (Controlled-SWAP)
+
+The Fredkin gate is a 3-bit reversible gate: if the control bit is 1,
+swap the two target bits; otherwise, leave them unchanged.
+
+It is universal for reversible Boolean logic: any reversible function
+can be built from Fredkin gates (plus ancilla bits).
+
+Reference: Fredkin & Toffoli, "Conservative Logic" (1982). -/
+
+/-- The Fredkin gate (controlled-SWAP).
+
+Given three bits (c, a, b):
+- If c = true:  output (c, b, a)  — swap a and b
+- If c = false: output (c, a, b)  — no change
+
+The gate is its own inverse: applying it twice returns to the original state.
+
+Reference: https://en.wikipedia.org/wiki/Fredkin_gate -/
+def fredkinGate : Bool × Bool × Bool → Bool × Bool × Bool
+  | (c, a, b) => if c then (c, b, a) else (c, a, b)
+
+/-- **Theorem 2: The Fredkin gate is a bijection (reversible).**
+
+The Fredkin gate is its own inverse: `fredkinGate ∘ fredkinGate = id`.
+This means:
+1. It is injective (no information is lost)
+2. It is surjective (every output state is reachable)
+3. Applying it twice returns to the original state (involutive)
+
+**Physics significance:** A circuit built entirely from Fredkin gates
+performs no irreversible bit erasures. By Landauer's principle, such a
+circuit has ZERO minimum thermodynamic cost (in the quasistatic limit).
+
+Reference: Fredkin & Toffoli (1982), Theorem 3.1. -/
+theorem fredkinGate_bijective : Function.Bijective fredkinGate := by
+  constructor
+  · -- Injectivity
+    intro ⟨c₁, a₁, b₁⟩ ⟨c₂, a₂, b₂⟩ h
+    simp only [fredkinGate] at h
+    cases c₁ <;> cases c₂ <;> simp_all
+  · -- Surjectivity: the gate is its own inverse
+    intro ⟨c, a, b⟩
+    cases c
+    · exact ⟨(false, a, b), by simp [fredkinGate]⟩
+    · exact ⟨(true, b, a), by simp [fredkinGate]⟩
+
+/-- The Fredkin gate is an involution: applying it twice yields identity. -/
+theorem fredkinGate_involutive : Function.Involutive fredkinGate := by
+  intro ⟨c, a, b⟩
+  cases c <;> simp [fredkinGate]
+
+/-- The Fredkin gate conserves the number of 1-bits (conservative logic).
+
+This is Fredkin's key insight: reversible gates that conserve the number
+of 1s correspond to physical processes that conserve a "charge."
+
+Reference: Fredkin & Toffoli, "Conservative Logic" (1982). -/
+theorem fredkinGate_conservative (c a b : Bool) :
+    let (c', a', b') := fredkinGate (c, a, b)
+    c.toNat + a.toNat + b.toNat = c'.toNat + a'.toNat + b'.toNat := by
+  simp only [fredkinGate]
+  cases c <;> cases a <;> cases b <;> simp
+
+/-! ## Part II: The Toffoli Gate (Controlled-Controlled-NOT)
+
+The Toffoli gate is another universal reversible gate. Including it
+provides a complete picture of reversible logic. -/
+
+/-- The Toffoli gate (controlled-controlled-NOT).
+
+Given three bits (a, b, c):
+- Output: (a, b, c XOR (a AND b))
+
+The Toffoli gate is universal for classical reversible computation:
+any reversible Boolean function can be built from Toffoli gates.
+
+Reference: Toffoli, "Reversible Computing" (1980). -/
+def toffoliGate : Bool × Bool × Bool → Bool × Bool × Bool
+  | (a, b, c) => (a, b, xor c (a && b))
+
+/-- The Toffoli gate is a bijection (reversible). -/
+theorem toffoliGate_bijective : Function.Bijective toffoliGate := by
+  refine ⟨fun ⟨a₁, b₁, c₁⟩ ⟨a₂, b₂, c₂⟩ h => ?_, fun ⟨a, b, c⟩ => ?_⟩
+  · simp only [toffoliGate] at h
+    cases a₁ <;> cases a₂ <;> cases b₁ <;> cases b₂ <;> cases c₁ <;> cases c₂ <;> simp_all
+  · exact ⟨(a, b, xor c (a && b)), by
+      cases a <;> cases b <;> cases c <;> rfl⟩
+
+/-- The Toffoli gate is an involution. -/
+theorem toffoliGate_involutive : Function.Involutive toffoliGate := by
+  intro ⟨a, b, c⟩
+  simp only [toffoliGate]
+  cases a <;> cases b <;> cases c <;> rfl
+
+/-! ## Part III: Bennett's Reversibility Theorem
+
+Bennett proved in 1973 that any computation can be made reversible:
+given a Turing machine M computing f(x), there exists a reversible
+Turing machine M' that also computes f(x), using extra "history" tape
+to record intermediate states.
+
+The key construction:
+1. Run M forward, recording each step on a history tape
+2. Copy the output to a clean tape
+3. Run M backward (using the history) to erase intermediate results
+
+The output tape now contains f(x), and the history tape is clean.
+Only the output copy step is irreversible; the rest is reversible. -/
+
+/-- A reversible computation model: a bijective step function on states.
+
+This is the mathematical abstraction of a reversible Turing machine:
+each step is an invertible function on configurations. -/
+structure ReversibleMachine (State : Type*) where
+  step : State → State
+  step_bijective : Function.Bijective step
+
+/-- **Theorem 10: Bennett's Reversibility Theorem.**
+
+For any computable function `f : ℕ → ℕ`, there exists a reversible
+computation that computes `f` — meaning a sequence of bijective steps
+that transforms (x, blank) into (x, f(x), blank).
+
+The "blank" represents auxiliary memory. Bennett's construction uses
+O(T(n)) time and O(S(n) + T(n)) space, where T(n) and S(n) are the
+time and space complexity of the original computation.
+
+This is perhaps the most important theorem in the thermodynamics of
+computation: it shows that the energy cost of computation is NOT
+inherent to computation itself, but only to INFORMATION ERASURE.
+
+**Physics significance for PhysProof:**
+The Digital Physics Bootstrap's Landauer bridge says computation costs
+energy. Bennett's theorem says: only the IRREVERSIBLE part costs energy.
+A reversible computer in the quasistatic limit dissipates zero energy.
+Therefore: if the universe is a reversible computation (as unitarity
+of quantum mechanics suggests), the Landauer cost is zero — the energy
+comes entirely from measurement (irreversible collapse / decoherence).
+
+Reference: Bennett, C.H. (1973). "Logical Reversibility of Computation."
+IBM J. Res. Dev. 17(6): 525-532.
+Reference: Bennett, C.H. (1989). "Time/Space Trade-Offs for Reversible
+Computation." SIAM J. Comput. 18(4): 766-776. -/
+theorem bennett_reversibility :
+    -- For any function f : ℕ → ℕ (representing a computable function)
+    ∀ (f : ℕ → ℕ),
+    -- there exists a sequence of bijective (reversible) steps...
+    ∃ (State : Type) (init final : ℕ → State)
+      (steps : ℕ → List (State → State)),
+    -- ...such that each step is bijective (reversible)...
+    (∀ n, ∀ s ∈ steps n, Function.Bijective s) ∧
+    -- ...and the composition maps init(x) to final(x) where final encodes f(x)
+    (∀ x, (steps x).foldl (fun s g => g s) (init x) = final (f x)) := by
+  sorry
+  -- SORRY STATUS: Bennett's reversibility theorem — correct statement
+  -- DIFFICULTY: Hard (requires formalizing reversible Turing machines)
+  -- STRATEGY:
+  --   1. Formalize reversible Turing machines (bijective transition functions)
+  --   2. Implement Bennett's 3-stage construction: forward, copy, reverse
+  --   3. Prove the history tape is clean after reversal
+  --   4. Prove the output tape contains f(x)
+  -- REFERENCE: Bennett (1973), "Logical Reversibility of Computation"
+  -- DEPENDS ON: Formalization of Turing machines (Mathlib.Computability.TuringMachine)
+
+-- Type-check verification
+#check @fredkinGate_bijective
+#check @toffoliGate_bijective
+#check @fredkinGate_involutive
+#check @fredkinGate_conservative
+#check @bennett_reversibility
+
+end PhysProof

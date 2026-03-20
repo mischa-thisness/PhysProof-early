@@ -141,13 +141,25 @@ PhysProof/
 │   │   ├── Units.lean                          # Dimensional analysis type system
 │   │   ├── PhysicalConstants.lean              # ℏ, c, G as typed quantities
 │   │   ├── Convention.lean                     # Metric signature, index conventions
-│   │   └── ItFromBit/
-│   │       ├── Brainfuck.lean                  # BF syntax, semantics, parser
-│   │       ├── Interpreter.lean                # Fuel-bounded BF interpreter
-│   │       ├── GapDetector.lean                # BF programs for spectral gap detection
-│   │       ├── TuringComplete.lean             # BF Turing completeness (RM simulation)
-│   │       ├── GapCorrectness.lean             # BF programs compute hasGap correctly
-│   │       └── ItFromBit.lean                  # Wheeler's "It from Bit" capstone
+│   │   ├── CellularAutomata.lean               # Zuse's CA substrate, reversibility (Phase 6A)
+│   │   ├── ReversibleComputation.lean          # Fredkin/Toffoli gates, Bennett's theorem (Phase 6A)
+│   │   ├── ItFromBit/
+│   │   │   ├── Brainfuck.lean                  # BF syntax, semantics, parser
+│   │   │   ├── Interpreter.lean                # Fuel-bounded BF interpreter
+│   │   │   ├── GapDetector.lean                # BF programs for spectral gap detection
+│   │   │   ├── TuringComplete.lean             # BF Turing completeness (RM simulation)
+│   │   │   ├── GapCorrectness.lean             # BF programs compute hasGap correctly
+│   │   │   └── ItFromBit.lean                  # Wheeler's "It from Bit" capstone
+│   │   ├── AlgorithmicInfo/
+│   │   │   ├── KolmogorovComplexity.lean       # K(x) definition, K≤95, incomputability (Phase 6A)
+│   │   │   └── AlgorithmicProbability.lean     # Solomonoff prior, dominance theorem (Phase 6A)
+│   │   ├── ConstructorTheory/
+│   │   │   ├── Task.lean                       # Tasks, constructors, composition (Phase 6B)
+│   │   │   ├── InformationMedium.lean          # Classical/quantum copyability (Phase 6B)
+│   │   │   └── MassGapAsImpossibility.lean     # Mass gap as impossible task (Phase 6B)
+│   │   └── Probability/
+│   │       ├── MartinLofRandomness.lean        # ML-randomness, Schnorr's theorem (Phase 6C)
+│   │       └── BornRuleFromBits.lean           # Born rule from algorithmic probability (Phase 6C)
 │   │
 │   ├── Analysis/
 │   │   ├── UnboundedOperator/
@@ -201,7 +213,8 @@ PhysProof/
 │   │   ├── Quantum/
 │   │   │   ├── HilbertSpaceQM.lean             # States, observables, Born rule
 │   │   │   ├── SchrodingerEquation.lean        # iℏ∂ψ/∂t = Hψ
-│   │   │   └── HarmonicOscillator.lean         # Fock space, creation/annihilation
+│   │   │   ├── HarmonicOscillator.lean         # Fock space, creation/annihilation
+│   │   │   └── BekensteinBound.lean            # S ≤ 2πRE information bound (Phase 6A)
 │   │   └── QFT/
 │   │       ├── Axioms/
 │   │       │   ├── WightmanAxioms.lean         # THE 7 AXIOMS
@@ -282,13 +295,29 @@ Key concepts: `UnboundedOperator` structure, adjoint/self-adjoint (symmetric ≠
 
 **File:** `Targets/YangMillsMassGap.lean` — `yang_mills_existence_and_mass_gap`. Read the source for current statement.
 
-### Phase 6: Digital Physics & Neural Verification
+### Phase 6: Digital Physics, Information Theory & Neural Verification
 
-**Files:** `Targets/DigitalPhysicsBootstrap.lean`, `Targets/NeuralVerification.lean`
+Phase 6 extends "It from Bit" into a full information-theoretic framework with four sub-phases:
 
-Phase 6 extends the "It from Bit" component in two directions:
-- **DigitalPhysicsBootstrap:** Makes Wheeler's thesis self-referential — the Lean kernel's reduction rules (β,δ,ι,ζ,η) ARE the machine code of physical law. Blocked by all prior phases.
-- **NeuralVerification:** Extends the BF gap detector to continuous spectra via verified neural networks (TorchLean). Blocked by DigitalPhysicsBootstrap.
+**Phase 6A: Information-Theoretic Foundations**
+- `Foundations/CellularAutomata.lean` — Zuse's CA substrate, determinism, reversible info conservation
+- `Foundations/ReversibleComputation.lean` — Fredkin/Toffoli gate bijectivity, Bennett's theorem
+- `AlgorithmicInfo/KolmogorovComplexity.lean` — K(x) definition, K(hasGap)≤95, incomputability, invariance
+- `AlgorithmicInfo/AlgorithmicProbability.lean` — Solomonoff prior, dominance theorem
+- `Physics/Quantum/BekensteinBound.lean` — S≤2πRE bound, dual to Landauer
+
+**Phase 6B: Constructor Theory**
+- `ConstructorTheory/Task.lean` — Tasks, constructors, possibility/impossibility, composition
+- `ConstructorTheory/InformationMedium.lean` — Classical copyability, quantum no-cloning
+- `ConstructorTheory/MassGapAsImpossibility.lean` — Mass gap restated as impossible task
+
+**Phase 6C: Probability from Computation**
+- `Probability/MartinLofRandomness.lean` — ML-randomness ↔ incompressibility (Schnorr)
+- `Probability/BornRuleFromBits.lean` — Born rule from algorithmic probability
+
+**Phase 6D: Self-Reference & Neural Verification**
+- `Targets/DigitalPhysicsBootstrap.lean` — Lean kernel = physics, self-referential bootstrap
+- `Targets/NeuralVerification.lean` — BF gap detector → continuous spectra via verified NNs
 
 
 ## Coding Standards
@@ -647,7 +676,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-20T08:27:21-06:00 -->
+<!-- Last updated: 2026-03-20T09:41:28-06:00 -->
 
 ## Current Project State
 
@@ -655,10 +684,10 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 118
+- Open: 127
 - Done: 239 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 118
+- Ready: 127
 - Blocked: 0
 - Stuck: 0
 
@@ -677,7 +706,7 @@ Build completed successfully.
 - `gaugeActionOnConnection.reproduces_fundamental` — session 072
 
 ### Sessions Completed
-       74 sessions
+       75 sessions
 
 ### Next Priority
 1. Verify Stone's forward theorems are fully sorry-free (integralBounded cascade resolved)

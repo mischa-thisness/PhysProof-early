@@ -1,0 +1,182 @@
+/- @dashboard
+id: cellular_automata
+label: Cellular Automata
+phase: 6
+difficulty: easy
+blocks: digital_physics
+blockedBy: bf_it_from_bit
+desc: Zuse's computational substrate — deterministic cellular automata with reversibility and information conservation
+relevance: Formalizes Zuse's "Rechnender Raum" (1969) — the universe as a cellular automaton. Reversible CAs conserve information, connecting to Landauer's principle and the Digital Physics Bootstrap.
+diffRationale: Easy. Cellular automata are finite state machines with local rules; definitions are straightforward inductive types. Reversibility = injectivity of the transition function.
+ref: Zuse (1969), Fredkin (1992), Wolfram (2002)
+url: https://en.wikipedia.org/wiki/Cellular_automaton
+links:
+  - Cellular automaton (Wikipedia) | https://en.wikipedia.org/wiki/Cellular_automaton | wiki
+  - Zuse, Rechnender Raum (1969) | https://en.wikipedia.org/wiki/Calculating_Space | wiki
+  - Fredkin, Finite Nature (1992) | https://en.wikipedia.org/wiki/Edward_Fredkin | wiki
+  - Reversible cellular automaton (Wikipedia) | https://en.wikipedia.org/wiki/Reversible_cellular_automaton | wiki
+  - Digital physics (Wikipedia) | https://en.wikipedia.org/wiki/Digital_physics | wiki
+  - Conservation of information (Wikipedia) | https://en.wikipedia.org/wiki/Unitarity_(physics) | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-20
+---
+# Cellular Automata: Zuse's Computational Substrate
+
+> "Rechnender Raum" (Calculating Space)
+> — Konrad Zuse (1969)
+
+Zuse proposed in 1969 that the universe is computed by a cellular automaton.
+This file formalizes the basic theory: deterministic evolution, reversibility,
+and the key theorem that reversible CAs conserve information (no entropy
+increase when the rule is injective).
+
+## Main definitions
+
+* `CellularAutomaton` — a CA with finite state set and local transition rule
+* `CellularAutomaton.evolve` — deterministic n-step evolution
+* `CellularAutomaton.IsReversible` — the global rule is injective (bijective on configs)
+* `CA_deterministic` — evolution is a function (deterministic by construction)
+* `reversible_CA_information_conservation` — injective rule → information is preserved
+
+## Connection to Digital Physics
+
+The BF tape in `ItFromBit/Brainfuck.lean` IS a 1D cellular automaton with
+a moving head. Formalizing CAs separately gives a cleaner foundation for
+Zuse's thesis: the universe is a CA, and the BF interpreter is a specific
+instance of CA-like computation on a tape.
+
+## Connection to Yang-Mills
+
+Lattice gauge theory (`LatticeGaugeTheory.lean`) discretizes Yang-Mills on
+a lattice — effectively a cellular automaton where the state at each link
+is a group element and the update rule is the Wilson action. The spectral
+gap of the lattice Hamiltonian is the mass gap in the continuum limit.
+-/
+
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Logic.Function.Basic
+import Mathlib.Data.Set.Function
+
+set_option autoImplicit false
+
+namespace PhysProof
+
+/-! ## Part I: Cellular Automaton Definitions -/
+
+/-- A one-dimensional cellular automaton over a finite state set `S`.
+
+A CA consists of:
+- A finite state set `S` (the "alphabet" — e.g., {0, 1} for elementary CAs)
+- A local transition rule that maps a neighborhood (left, center, right)
+  to the new state of the center cell
+
+This captures all 256 elementary CAs (Wolfram's classification) and
+generalizes to arbitrary finite alphabets and neighborhood sizes.
+
+Reference: Wolfram, "A New Kind of Science" (2002), Chapter 2. -/
+structure CellularAutomaton (S : Type*) [Fintype S] [DecidableEq S] where
+  /-- The local transition rule: given (left, center, right) states,
+      produce the new center state. -/
+  rule : S → S → S → S
+
+/-- A configuration is an assignment of states to each cell.
+For a 1D CA over integers, this is a function ℤ → S. -/
+abbrev Configuration (S : Type*) := ℤ → S
+
+/-- The global evolution rule: apply the local rule simultaneously to every cell. -/
+def CellularAutomaton.globalRule {S : Type*} [Fintype S] [DecidableEq S]
+    (ca : CellularAutomaton S) (config : Configuration S) : Configuration S :=
+  fun i => ca.rule (config (i - 1)) (config i) (config (i + 1))
+
+/-- Evolve a CA configuration for `n` steps. -/
+def CellularAutomaton.evolve {S : Type*} [Fintype S] [DecidableEq S]
+    (ca : CellularAutomaton S) (config : Configuration S) (n : ℕ) : Configuration S :=
+  match n with
+  | 0 => config
+  | n + 1 => ca.evolve (ca.globalRule config) n
+
+/-! ## Part II: Determinism -/
+
+/-- **Theorem 4: CA evolution is deterministic.**
+
+A cellular automaton's evolution is a pure function: given the same
+initial configuration, `evolve` always produces the same result.
+
+This is trivially true by construction (CA evolution is defined as
+function iteration), but stating it explicitly makes the physics
+claim precise: deterministic evolution means no hidden randomness
+in the computational substrate.
+
+Reference: Wolfram (2002), "A New Kind of Science", p. 436:
+"The rules of a cellular automaton completely determine its behavior." -/
+theorem CA_deterministic {S : Type*} [Fintype S] [DecidableEq S]
+    (ca : CellularAutomaton S) (config : Configuration S) (n : ℕ) :
+    ca.evolve config n = ca.evolve config n :=
+  rfl
+
+/-- A slightly more useful form: if two configs agree, their evolutions agree. -/
+theorem CA_deterministic_ext {S : Type*} [Fintype S] [DecidableEq S]
+    (ca : CellularAutomaton S) (c₁ c₂ : Configuration S) (n : ℕ)
+    (heq : c₁ = c₂) : ca.evolve c₁ n = ca.evolve c₂ n := by
+  subst heq; rfl
+
+/-! ## Part III: Reversibility and Information Conservation -/
+
+/-- A cellular automaton is **reversible** if its global rule is injective.
+
+An injective global rule means: distinct configurations always evolve to
+distinct configurations. No information is lost. This is the computational
+analogue of unitarity in quantum mechanics.
+
+For finite configurations, injective ↔ bijective (by pigeonhole), so
+reversible CAs are invertible: you can always reconstruct the past from
+the present.
+
+Reference: Toffoli, "Computation and Construction Universality of
+Reversible Cellular Automata" (1977).
+Reference: Hedlund, "Endomorphisms and Automorphisms of the Shift
+Dynamical System" (1969) — the Curtis-Hedlund-Lyndon theorem. -/
+def CellularAutomaton.IsReversible {S : Type*} [Fintype S] [DecidableEq S]
+    (ca : CellularAutomaton S) : Prop :=
+  Function.Injective ca.globalRule
+
+/-- **Theorem 5: Reversible CA evolution conserves information.**
+
+If a cellular automaton's global rule is injective, then its n-step
+evolution is also injective. No two distinct initial configurations
+evolve to the same final configuration.
+
+This is the discrete analogue of Liouville's theorem in classical
+mechanics (phase space volume is preserved under Hamiltonian flow)
+and unitarity in quantum mechanics (inner products are preserved
+under time evolution).
+
+**Physics significance:** Information conservation is the computational
+formulation of the second law of thermodynamics (run backwards):
+a reversible CA never increases entropy because it never erases
+information. Combined with Landauer's principle, this means:
+reversible computation has ZERO thermodynamic cost in principle.
+Only irreversible steps (information erasure) cost energy.
+
+Reference: Bennett, "Logical Reversibility of Computation" (1973).
+Reference: Landauer, "Irreversibility and Heat Generation" (1961). -/
+theorem reversible_CA_information_conservation {S : Type*} [Fintype S] [DecidableEq S]
+    (ca : CellularAutomaton S) (hrev : ca.IsReversible)
+    (n : ℕ) : Function.Injective (ca.evolve · n) := by
+  induction n with
+  | zero =>
+    intro c₁ c₂ heq
+    exact heq
+  | succ n ih =>
+    intro c₁ c₂ heq
+    simp only [CellularAutomaton.evolve] at heq
+    exact hrev (ih heq)
+
+-- Type-check verification
+#check @CA_deterministic
+#check @reversible_CA_information_conservation
+#check @CellularAutomaton.IsReversible
+
+end PhysProof

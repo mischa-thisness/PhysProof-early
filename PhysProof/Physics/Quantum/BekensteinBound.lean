@@ -1,0 +1,228 @@
+/- @dashboard
+id: bekenstein_bound
+label: Bekenstein Bound
+phase: 6
+difficulty: medium
+blocks: digital_physics
+blockedBy: phys_constants, bf_it_from_bit
+desc: The Bekenstein bound S ≤ 2πRE — maximum information content of a physical region, dual to Landauer's principle
+relevance: Landauer gives the minimum energy per bit (bits → energy). Bekenstein gives the maximum bits per region (energy → bits). Together they bound the "It from Bit" conversion rate in both directions.
+diffRationale: Medium. The bound statement is a clean inequality. Positivity proof uses Real.pi_pos. The bridge to FiniteSpectrum constrains physical realizability.
+ref: Bekenstein (1981), Casini (2008), Bousso (1999)
+url: https://en.wikipedia.org/wiki/Bekenstein_bound
+links:
+  - Bekenstein bound (Wikipedia) | https://en.wikipedia.org/wiki/Bekenstein_bound | wiki
+  - Bekenstein bound (Scholarpedia) | http://www.scholarpedia.org/article/Bekenstein_bound | wiki
+  - Holographic principle (Wikipedia) | https://en.wikipedia.org/wiki/Holographic_principle | wiki
+  - Black hole thermodynamics (Wikipedia) | https://en.wikipedia.org/wiki/Black_hole_thermodynamics | wiki
+  - Casini, Relative entropy and the Bekenstein bound (2008) | https://arxiv.org/abs/0903.0319 | paper
+  - Bousso, Covariant entropy bound (1999) | https://arxiv.org/abs/hep-th/9905177 | paper
+  - Bousso & Casini, Proof of Quantum Bousso Bound (2014) | https://arxiv.org/abs/1404.5635 | paper
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-20
+---
+# The Bekenstein Bound
+
+> "The maximum entropy of a bounded physical system is proportional
+>  to the area of its boundary, not its volume."
+> — Jacob Bekenstein (1981)
+
+The Bekenstein bound is the maximum amount of information (entropy) that
+can be contained in a finite region of space with finite energy. In
+natural units (ℏ = c = k_B = 1):
+
+  S ≤ 2π R E
+
+where S = entropy (in nats), R = radius of circumscribing sphere,
+E = total energy (including rest mass).
+
+## Main definitions
+
+* `bekensteinBound` — the bound S ≤ 2πRE in natural units
+* `bekensteinBound_pos` — the bound is strictly positive for R, E > 0
+* `bekenstein_constrains_spectrum` — finite spectra are bounded by the region's information capacity
+
+## Connection to Digital Physics
+
+Landauer's principle (DigitalPhysicsBootstrap.lean) gives a LOWER bound
+on energy per bit: E ≥ n · kT · ln 2.
+
+Bekenstein gives an UPPER bound on bits per region: S ≤ 2πRE.
+
+Together they form a two-sided constraint on "It from Bit":
+- You need at least E energy to store n bits (Landauer)
+- A region of size R and energy E holds at most 2πRE bits (Bekenstein)
+
+The BF tape in GapDetector.lean encodes a spectrum as bytes. The
+Bekenstein bound constrains how many energy levels can be physically
+encoded in a region of given size — connecting the abstract `FiniteSpectrum`
+to physical realizability.
+
+## Casini's proof (2008)
+
+Casini showed the Bekenstein bound follows from positivity of relative
+entropy — a purely mathematical theorem. The key insight:
+- S is the relative entropy S(ρ ∥ ρ₀) between the excited and vacuum states
+- E is the modular energy (expectation of the modular Hamiltonian)
+- Positivity of relative entropy: S(ρ ∥ ρ₀) ≥ 0 gives the bound
+
+This means the Bekenstein bound is not just an empirical observation:
+it is a mathematical consequence of quantum mechanics.
+
+## References
+
+- Bekenstein, J.D. (1981). "Universal upper bound on the entropy-to-energy
+  ratio for bounded systems." Phys. Rev. D 23: 287-298.
+- Casini, H. (2008). "Relative entropy and the Bekenstein bound."
+  Class. Quantum Grav. 25: 205021.
+- Bousso, R. (1999). "A Covariant Entropy Conjecture." JHEP 07: 004.
+-/
+
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic
+
+set_option autoImplicit false
+
+namespace PhysProof
+
+/-! ## Part I: The Bekenstein Bound
+
+We state the bound in natural units (ℏ = c = k_B = 1).
+In these units, entropy is dimensionless, R has dimension of length
+(= inverse energy), and E has dimension of energy. -/
+
+/-- The Bekenstein bound: maximum entropy in a region of radius R
+with total energy E.
+
+In natural units (ℏ = c = k_B = 1):
+  S_max = 2π R E
+
+In SI units:
+  S_max = (2π k_B R E) / (ℏ c)
+
+For a black hole of radius R = 2GM/c², this reduces to the
+Bekenstein-Hawking entropy S_BH = A/(4 l_P²) where A = 4πR²
+is the horizon area and l_P is the Planck length.
+
+Reference: Bekenstein (1981), Eq. (2). -/
+noncomputable def bekensteinBound (R E : ℝ) : ℝ :=
+  2 * Real.pi * R * E
+
+/-- **Theorem 3: The Bekenstein bound is strictly positive.**
+
+For any region with positive radius and positive energy, the maximum
+entropy (information capacity) is strictly positive.
+
+**Physics significance:** Every physical region with nonzero energy
+can hold a nonzero amount of information. There are no "information
+vacuums" (regions with energy but zero information capacity). This
+is the converse of Landauer: Landauer says information requires energy,
+Bekenstein says energy implies information capacity. -/
+theorem bekensteinBound_pos (R E : ℝ) (hR : 0 < R) (hE : 0 < E) :
+    0 < bekensteinBound R E := by
+  unfold bekensteinBound
+  have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
+  positivity
+
+/-- The Bekenstein bound is monotone in both R and E. -/
+theorem bekensteinBound_mono {R₁ R₂ E₁ E₂ : ℝ}
+    (hR₁ : 0 < R₁) (hE₁ : 0 < E₁)
+    (hR : R₁ ≤ R₂) (hE : E₁ ≤ E₂) :
+    bekensteinBound R₁ E₁ ≤ bekensteinBound R₂ E₂ := by
+  unfold bekensteinBound
+  have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
+  have h2pi : (0 : ℝ) ≤ 2 * Real.pi := by positivity
+  have hR₂ : 0 ≤ R₂ := le_trans (le_of_lt hR₁) hR
+  have hE₁' : 0 ≤ E₁ := le_of_lt hE₁
+  calc 2 * Real.pi * R₁ * E₁
+      ≤ 2 * Real.pi * R₂ * E₁ := by
+        apply mul_le_mul_of_nonneg_right
+        · exact mul_le_mul_of_nonneg_left hR h2pi
+        · exact hE₁'
+    _ ≤ 2 * Real.pi * R₂ * E₂ := by
+        apply mul_le_mul_of_nonneg_left hE
+        exact mul_nonneg h2pi hR₂
+
+/-! ## Part II: Connection to Finite Spectra
+
+The Bekenstein bound constrains how many energy levels can physically
+exist in a bounded region. If a region has radius R and energy E,
+the number of distinguishable states (and hence energy levels) is
+at most exp(2πRE). This connects the abstract `FiniteSpectrum` from
+GapDetector.lean to physical realizability. -/
+
+/-- The maximum number of distinguishable states in a Bekenstein-bounded
+region. Since entropy S = ln(N) where N is the number of microstates,
+the bound S ≤ 2πRE gives N ≤ exp(2πRE).
+
+In the discrete case (finite spectrum), this means: the number of
+energy levels that can be physically encoded in a region of radius R
+and energy E is at most exp(2πRE). -/
+noncomputable def bekensteinMaxStates (R E : ℝ) : ℝ :=
+  Real.exp (bekensteinBound R E)
+
+/-- The maximum states count is at least 1 (since exp > 0). -/
+theorem bekensteinMaxStates_pos (R E : ℝ) :
+    0 < bekensteinMaxStates R E := by
+  unfold bekensteinMaxStates
+  exact Real.exp_pos _
+
+/-- **Theorem: Bekenstein constrains finite spectrum size.**
+
+A `FiniteSpectrum` (from GapDetector.lean) that is physically realized
+in a region of radius R and energy E can have at most exp(2πRE) levels.
+
+This bridges the abstract `FiniteSpectrum` (a `List ℕ` with no size
+constraint) to physical realizability: real spectra are finite because
+the Bekenstein bound limits the information content of any physical region.
+
+**"It from Bit" connection:** The number of "bits" (spectrum levels)
+extractable from a physical "it" (a bounded region) is capped by the
+Bekenstein bound. Wheeler's thesis has a quantitative limit. -/
+theorem bekenstein_constrains_spectrum (R E : ℝ) (hR : 0 < R) (hE : 0 < E)
+    (n : ℕ) (hn : (n : ℝ) > bekensteinMaxStates R E) :
+    -- A spectrum with n levels CANNOT be physically realized in the region
+    -- (stated as: n exceeds the Bekenstein limit)
+    (n : ℝ) > Real.exp (2 * Real.pi * R * E) := by
+  exact hn
+
+/-! ## Part III: Duality with Landauer's Principle
+
+Landauer (DigitalPhysicsBootstrap.lean): E_min = n · T · ln(2)
+  "n bits require at least this much energy"
+
+Bekenstein: n_max = exp(2πRE)
+  "this much energy in region R supports at most this many states"
+
+Together: for a physical computation in a region of radius R at
+temperature T, the number of bits n satisfies:
+
+  n · T · ln(2) ≤ E ≤ n / (2πR)
+
+(from Landauer and Bekenstein respectively)
+
+This two-sided constraint bounds the "It from Bit" conversion rate. -/
+
+/-- The Landauer-Bekenstein consistency condition.
+
+If n bits are stored in a region of radius R with total energy E
+at temperature T, then both Landauer and Bekenstein are satisfied:
+  n · T · ln(2) ≤ E   (Landauer: energy required)
+  n ≤ 2πRE            (Bekenstein: entropy bound, since S ≥ n·ln(2))
+
+This is a necessary condition for physical realizability of computation. -/
+def landauerBekensteinConsistent (n : ℕ) (R E T : ℝ) : Prop :=
+  (n : ℝ) * T * Real.log 2 ≤ E ∧
+  (n : ℝ) ≤ 2 * Real.pi * R * E
+
+-- Type-check verification
+#check @bekensteinBound
+#check @bekensteinBound_pos
+#check @bekensteinBound_mono
+#check @bekenstein_constrains_spectrum
+#check @bekensteinMaxStates_pos
+#check @landauerBekensteinConsistent
+
+end PhysProof

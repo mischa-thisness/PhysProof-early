@@ -120,15 +120,15 @@ PhysProof does all of these. Even the `sorry`'d skeleton is a scientific contrib
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | 64 |
-| Lines of Lean | 34424 |
+| Lean source files | 74 |
+| Lines of Lean | 36600 |
 | Definitions | 391 |
 | Structures and classes | 70 |
 | Theorems and lemmas | 333 |
 | Instances | 69 |
-| Open sorrys | 118 (precisely typed) |
+| Open sorrys | 127 (precisely typed) |
 | Proven (sorry → done) | 228 |
-| Development sessions | 74 |
+| Development sessions | 75 |
 | Build status | Clean (`lake build` passes) |
 | Lean version | 4.29.0-rc6 |
 | Mathlib version | v4.29.0-rc6 |
@@ -149,9 +149,13 @@ Track C (Prerequisites):  Poincare Group + Operator-Valued Distributions
                                                                              +-> Yang-Mills Mass Gap (Millennium Problem)
                                                                              |
                                                                              +-> Digital Physics Bootstrap -> Neural Verification
+                                                                             |
+                                                                             +-> Phase 6A (Info Theory): Kolmogorov, Bekenstein, CAs, Reversibility
+                                                                             +-> Phase 6B (Constructor Theory): Tasks, Impossibility, No-Cloning
+                                                                             +-> Phase 6C (Probability): Born Rule, ML-Randomness, Solomonoff
 ```
 
-The free field (Phase 4) does *not* depend on geometry. It goes directly from spectral theory to Fock space to field operators. Track B feeds only into the final Yang-Mills theorem statement. Phase 6 (digital physics, neural verification) extends the "It from Bit" component and depends on all prior phases.
+The free field (Phase 4) does *not* depend on geometry. It goes directly from spectral theory to Fock space to field operators. Track B feeds only into the final Yang-Mills theorem statement. Phase 6 extends "It from Bit" into a full information-theoretic framework: algorithmic information theory (Kolmogorov, Solomonoff), constructor theory (Deutsch-Marletto), the Bekenstein bound, reversible computation (Fredkin, Bennett), and probability from computation (Born rule from bits).
 
 ## Source tree
 
@@ -161,6 +165,8 @@ PhysProof/
     Units.lean                          Dimensional analysis type system
     PhysicalConstants.lean              Typed physical constants (hbar, c, G)
     Convention.lean                     Metric signature (-,+,+,+), Lorentz inner product
+    CellularAutomata.lean               Zuse's CA substrate, reversibility, info conservation
+    ReversibleComputation.lean          Fredkin/Toffoli gates, Bennett's reversibility theorem
     ItFromBit/
       Brainfuck.lean                    BF syntax, semantics, parser
       Interpreter.lean                  Fuel-bounded BF interpreter
@@ -168,6 +174,16 @@ PhysProof/
       TuringComplete.lean              BF Turing completeness (register machine simulation)
       GapCorrectness.lean              BF gap detector correctness theorems
       ItFromBit.lean                    Wheeler's "It from Bit" capstone
+    AlgorithmicInfo/
+      KolmogorovComplexity.lean        K(x), incomputability, invariance theorem
+      AlgorithmicProbability.lean      Solomonoff universal prior, dominance theorem
+    ConstructorTheory/
+      Task.lean                         Tasks, constructors, possible/impossible
+      InformationMedium.lean            Classical copyability, quantum no-cloning
+      MassGapAsImpossibility.lean      Mass gap as constructor-theoretic impossibility
+    Probability/
+      MartinLofRandomness.lean         ML-randomness = incompressibility (Schnorr)
+      BornRuleFromBits.lean            Born rule from algorithmic probability
 
   Analysis/
     UnboundedOperator/
@@ -217,6 +233,7 @@ PhysProof/
       HilbertSpaceQM.lean              States, observables, Born rule
       SchrodingerEquation.lean          Time-dependent Schrodinger equation
       HarmonicOscillator.lean           Fock space, creation/annihilation operators
+      BekensteinBound.lean              S <= 2piRE information bound (dual to Landauer)
     CondensedMatter/
       CrystalLattice.lean              Crystal symmetries, Bravais lattices
       TightBinding.lean                 Tight-binding Hamiltonians
@@ -272,7 +289,7 @@ This says: for any compact simple Lie group G, there exists a quantum field theo
 
 ## Selected proven results
 
-228 of 350 declarations have been proved. Most proofs are infrastructure, but non-trivial results include:
+239 of 366 declarations have been proved. Most proofs are infrastructure, but non-trivial results include:
 
 **Spectral theory (Track A):**
 - `spectrum_real` -- spectrum of a self-adjoint unbounded operator is real
@@ -304,6 +321,16 @@ This says: for any compact simple Lie group G, there exists a quantum field theo
 - Fuel-bounded interpreter with faithfulness proof
 - Gap detector correctness on concrete test cases via `native_decide`
 
+**Information theory and digital physics (Phase 6, newly added):**
+- `K_hasGap_bounded` -- Kolmogorov complexity of spectral gap detection <= 95
+- `fredkinGate_bijective` -- Fredkin gate is reversible (bijection, involution)
+- `toffoliGate_bijective` -- Toffoli gate is reversible
+- `bekensteinBound_pos` -- Bekenstein bound is positive (S <= 2piRE)
+- `CA_deterministic` -- cellular automaton evolution is deterministic
+- `reversible_CA_information_conservation` -- reversible CAs preserve information
+- `task_composition_assoc` -- constructor-theoretic task composition is associative
+- `mass_gap_as_impossible_task` -- mass gap reformulated as constructor impossibility
+
 ## Mathlib gaps filled
 
 PhysProof builds infrastructure that Mathlib currently lacks:
@@ -319,6 +346,12 @@ PhysProof builds infrastructure that Mathlib currently lacks:
 | Poincare group | Nothing (PhysLean has Lorentz only) | Semidirect product with SL(2,C) cover |
 | Yang-Mills classical | Nothing | Field strength, action, Bianchi identity, gauge invariance |
 | Compact simple Lie groups | Partial | Classification, Killing form negative definiteness |
+| Kolmogorov complexity | Nothing | Definition, K(hasGap)<=95, incomputability, invariance theorem |
+| Solomonoff prior | Nothing | Universal prior definition, dominance theorem |
+| Constructor theory | Nothing | Tasks, constructors, possible/impossible, information media |
+| Bekenstein bound | Nothing | S<=2piRE, monotonicity, connection to finite spectra |
+| Reversible gates | Nothing | Fredkin/Toffoli bijectivity, involutivity, conservativity |
+| Martin-Lof randomness | Nothing | ML-random definition, incompressibility equivalence |
 
 ## Building
 
@@ -395,7 +428,7 @@ The [`JOURNAL/`](JOURNAL/) directory contains per-session development logs docum
 | 3 | Fock space + free field mass gap proof | Partially blocked by Tier 2 |
 | 4 | Full Wightman axiom verification for free scalar field | Future |
 | 5 | Yang-Mills mass gap | Beyond current mathematical knowledge |
-| 6 | Digital physics bootstrap + neural verification | Future (Phase 6) |
+| 6 | Digital physics + information theory + neural verification | In progress — 12 files, 8 proved theorems, 7 sorry'd |
 
 Tier 4 -- proving the free massive scalar field satisfies all seven Wightman axioms -- would be the **first complete Wightman axiom verification in any proof assistant**.
 

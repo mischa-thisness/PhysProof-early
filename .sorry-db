@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-20T00:23:33.965219",
+  "generated": "2026-03-20T09:41:03.894365",
   "stats": {
-    "total": 118,
-    "total_sorry_tokens": 139,
+    "total": 127,
+    "total_sorry_tokens": 148,
     "done": 239,
     "vacuous": 0,
-    "ready": 118,
+    "ready": 127,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -47,9 +47,9 @@
         "done_tokens": 1
       },
       "6": {
-        "open": 5,
+        "open": 14,
         "done": 0,
-        "open_tokens": 5,
+        "open_tokens": 14,
         "done_tokens": 0
       },
       "7": {
@@ -3381,6 +3381,151 @@
       "statement_typechecks": true
     },
     {
+      "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+      "line": 180,
+      "name": "theorem solomonoff_dominance",
+      "kind": "theorem",
+      "decl_name": "solomonoff_dominance",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "--   1. For any computable measure \u03bc, there exists a program p_\u03bc that",
+      "reference": "Li & Vitanyi (2019), Theorem 4.3.3",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+      "line": 180,
+      "name": "theorem K_not_computable",
+      "kind": "theorem",
+      "decl_name": "K_not_computable",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "--   1. Assume f computes K",
+      "reference": "Li & Vitanyi (2019), Theorem 2.1.1",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+      "line": 211,
+      "name": "theorem invariance_theorem",
+      "kind": "theorem",
+      "decl_name": "invariance_theorem",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "--   1. Given U\u2081, U\u2082, construct a \"compiler\" program p\u2081\u2082 such that",
+      "reference": "Li & Vitanyi (2019), Theorem 2.1.1",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+      "line": 117,
+      "name": "def classicalMedium",
+      "kind": "def",
+      "decl_name": "classicalMedium",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "A classical information medium: a finite type with decidable equality.  Every finite decidable set IS a classical information medium: - Distinguishability: decidable equality lets you compare any two ",
+      "strategy": "Use Classical.choice to pick any surjection A \u2192 B",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+      "line": 177,
+      "name": "theorem quantum_no_cloning_from_constructors",
+      "kind": "theorem",
+      "decl_name": "quantum_no_cloning_from_constructors",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "--   1. Take S = \u2102\u00b2 (qubit state space) with norm-1 states",
+      "reference": "Wootters & Zurek (1982); Deutsch & Marletto (2015), Section 5",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
       "line": 454,
       "name": "theorem parse_instrListToString",
@@ -3769,6 +3914,122 @@
       "description": "If a register machine halts, the compiled Brainfuck program also halts with an equivalent tape encoding.  More precisely: if `rmRun rm s\u2080 fuel = some s\u2099`, then there exists a number of steps `n` such ",
       "strategy": "Prove a step-by-step simulation lemma: each RM step corresponds",
       "reference": "[Standard simulation argument; see Jones (1997),](https://scholar.google.com/scholar?q=Standard%20simulation%20argument%3B%20see%20Jones%20%281997%29%2C)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
+      "line": 202,
+      "name": "theorem born_rule_from_algorithmic_probability",
+      "kind": "theorem",
+      "decl_name": "born_rule_from_algorithmic_probability",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "--   Phase 1: Prove the easy part (Born probabilities are non-negative and sum to 1)",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 130,
+      "name": "def MLRandom",
+      "kind": "def",
+      "decl_name": "MLRandom",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "**Martin-L\u00f6f randomness**: a sequence is ML-random if it passes every Martin-L\u00f6f test.  Equivalently: no computable statistical test can distinguish the sequence from a truly random one. The sequence ",
+      "strategy": "Construct an ML test where level n = {sequences with < n/2 true bits in first 2n}",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 191,
+      "name": "theorem martin_lof_random_incompressible",
+      "kind": "theorem",
+      "decl_name": "martin_lof_random_incompressible",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "--   Forward (random \u2192 incompressible):",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ReversibleComputation.lean",
+      "line": 214,
+      "name": "theorem bennett_reversibility",
+      "kind": "theorem",
+      "decl_name": "bennett_reversibility",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "--   1. Formalize reversible Turing machines (bijective transition functions)",
+      "reference": "Bennett (1973), \"Logical Reversibility of Computation\"",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
@@ -11668,6 +11929,350 @@
       "sorry_count": 4
     },
     {
+      "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+      "body": "# Algorithmic Probability: Solomonoff's Universal Prior\n\n> \"The probability that a universal Turing machine generates a string x\n>  when fed random bits is the sum over all programs that output x of\n>  2^{-|program|}.\"\n> \u2014 Ray Solomonoff (1964)\n\n## The Idea\n\nAlgorithmic probability assigns a probability to each finite string\nbased on how many programs produce it, weighted by program length.\nShort programs (simple descriptions) contribute more probability than\nlong programs (complex descriptions). This is Occam's razor formalized:\nsimpler explanations are more probable.\n\n## Main definitions\n\n* `solomonoffPrior` \u2014 M(x) = \u03a3 2^{-|p|} over programs p that output x\n* `solomonoff_dominance` \u2014 M dominates every computable measure\n\n## Connection to \"It from Bit\"\n\nSolomonoff's prior provides the PROBABILITY component missing from\nWheeler's thesis. \"It from Bit\" says physics reduces to computation.\nBut quantum mechanics is probabilistic \u2014 where do probabilities come\nfrom in a computational universe?\n\nAnswer: from ALGORITHMIC PROBABILITY. The probability of a physical\noutcome x is proportional to the number of short programs that produce x,\nweighted by 2^{-|program|}. The Born rule |\u03c8|\u00b2 is (conjecturally) a\nconsequence of this algorithmic weighting.\n\n## Connection to Yang-Mills\n\nSchmidhuber (2000) proposed that the universe's history is the output\nof a short program. If Yang-Mills has a mass gap, the program computing\nthe gap has length \u2264 95 (our BF gap detector). The Solomonoff prior\nassigns probability \u2265 2^{-95} to \"Yang-Mills has a gap\" \u2014 a nontrivial\nlower bound on the probability of this physical fact.\n\n## References\n\n- Solomonoff, R.J. (1964). \"A Formal Theory of Inductive Inference.\"\n  Information and Control 7(1): 1-22, 7(2): 224-254.\n- Schmidhuber, J. (2000). \"Algorithmic Theories of Everything.\"\n  arXiv:quant-ph/0011122.\n- Li, M. & Vitanyi, P. (2019). An Introduction to Kolmogorov Complexity.\n  4th ed. Springer. Chapter 4.",
+      "id": "algorithmic_probability",
+      "label": "Algorithmic Probability",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [
+        "born_rule_from_bits"
+      ],
+      "blockedBy": [
+        "kolmogorov_complexity"
+      ],
+      "desc": "Solomonoff's universal prior \u2014 the probability that a random program produces string x, connecting computation to probability",
+      "relevance": "The Solomonoff prior provides the \"probability from computation\" bridge: the probability of a physical outcome IS the algorithmic probability of its description. This is the deepest form of \"It from Bit\" \u2014 not just physics from computation, but probability from complexity.",
+      "diffRationale": "Hard. The prior definition requires prefix-free Turing machines. The dominance theorem (prior dominates all computable measures) requires careful measure theory. Core definitions are clean but proofs are substantial.",
+      "ref": "Solomonoff (1964), Schmidhuber (2000), Li & Vitanyi (2019)",
+      "url": "https://en.wikipedia.org/wiki/Solomonoff%27s_theory_of_inductive_inference",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-20",
+      "links": [
+        {
+          "title": "Solomonoff induction (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Solomonoff%27s_theory_of_inductive_inference",
+          "type": "wiki"
+        },
+        {
+          "title": "Algorithmic probability (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Algorithmic_probability",
+          "type": "wiki"
+        },
+        {
+          "title": "Universal prior (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Universal_prior",
+          "type": "wiki"
+        },
+        {
+          "title": "Schmidhuber, Algorithmic Theories of Everything",
+          "url": "https://arxiv.org/abs/quant-ph/0011122",
+          "type": "paper"
+        },
+        {
+          "title": "Li & Vitanyi (2019), Chapter 4",
+          "url": "https://doi.org/10.1007/978-3-030-11298-1",
+          "type": "paper"
+        },
+        {
+          "title": "Occam's razor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Occam%27s_razor",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+      "body": "# Kolmogorov Complexity\n\n> \"The complexity of an object is the length of the shortest\n>  program that produces it.\"\n> \u2014 Andrey Kolmogorov (1965)\n\nKolmogorov complexity K(x) measures the minimum description length of a\nstring x relative to a fixed universal description method. It is the\nfoundation of algorithmic information theory.\n\n## Main definitions\n\n* `kolmogorovComplexity` \u2014 K_U(x) relative to a universal interpreter U\n* `K_hasGap_bounded` \u2014 K(hasGap) \u2264 95 (the BF program is the witness)\n* `K_not_computable` \u2014 K is not computable (reduction from halting)\n* `invariance_theorem` \u2014 K is machine-independent up to a constant\n\n## Connection to \"It from Bit\"\n\nThe BF gap detector program in `GapDetector.lean` is 95 characters.\nThis program IS a description of the spectral gap predicate \u2014 it\nwitnesses that K(hasGap) \u2264 95. The spectral gap, a deep physical\nproperty, has LOW descriptive complexity. This is Wheeler's insight\nquantified: the \"it\" (spectral gap) is compressible into very few \"bits.\"\n\n## Connection to Yang-Mills\n\nThe Yang-Mills mass gap problem asks: does the Hamiltonian have a gap?\nIf it does, its finite approximations have gaps detectable by our 95-char\nBF program. The Kolmogorov complexity of \"Yang-Mills has a mass gap\"\nis therefore bounded \u2014 the question itself is simple, even if the answer\nis hard.\n\n## References\n\n- Kolmogorov, A.N. (1965). \"Three Approaches to the Quantitative\n  Definition of Information.\" Problems of Information Transmission 1(1): 1-7.\n- Chaitin, G.J. (1966). \"On the Length of Programs for Computing\n  Finite Binary Sequences.\" JACM 13(4): 547-569.\n- Li, M. & Vitanyi, P. (2019). An Introduction to Kolmogorov Complexity\n  and Its Applications. 4th ed. Springer.",
+      "id": "kolmogorov_complexity",
+      "label": "Kolmogorov Complexity",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "algorithmic_probability",
+        "martin_lof_randomness"
+      ],
+      "blockedBy": [
+        "bf_it_from_bit",
+        "bf_turing_complete"
+      ],
+      "desc": "Kolmogorov complexity K(x) \u2014 the shortest description length, its incomputability, and the invariance theorem",
+      "relevance": "The BF gap detector is 95 characters \u2014 a concrete upper bound on K(hasGap). Connects \"It from Bit\" to information theory: the spectral gap has low descriptive complexity.",
+      "diffRationale": "Medium. K(x) definition is clean. Incomputability proof uses halting problem (available in Mathlib). Invariance theorem is a standard result. The K_hasGap_bounded theorem is concrete (the BF program IS the witness).",
+      "ref": "Kolmogorov (1965), Chaitin (1966), Li & Vitanyi (2019)",
+      "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-20",
+      "links": [
+        {
+          "title": "Kolmogorov complexity (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
+          "type": "wiki"
+        },
+        {
+          "title": "Algorithmic information theory (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Algorithmic_information_theory",
+          "type": "wiki"
+        },
+        {
+          "title": "Chaitin's incompleteness theorem",
+          "url": "https://en.wikipedia.org/wiki/Chaitin%27s_incompleteness_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "Li & Vitanyi, An Introduction to Kolmogorov Complexity (4th ed.)",
+          "url": "https://doi.org/10.1007/978-3-030-11298-1",
+          "type": "paper"
+        },
+        {
+          "title": "Invariance theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Invariance_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "Mathlib: Computability.Halting",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Mathlib: Nat.Partrec",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Partrec.html",
+          "type": "mathlib"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 2
+    },
+    {
+      "file": "PhysProof/Foundations/CellularAutomata.lean",
+      "body": "# Cellular Automata: Zuse's Computational Substrate\n\n> \"Rechnender Raum\" (Calculating Space)\n> \u2014 Konrad Zuse (1969)\n\nZuse proposed in 1969 that the universe is computed by a cellular automaton.\nThis file formalizes the basic theory: deterministic evolution, reversibility,\nand the key theorem that reversible CAs conserve information (no entropy\nincrease when the rule is injective).\n\n## Main definitions\n\n* `CellularAutomaton` \u2014 a CA with finite state set and local transition rule\n* `CellularAutomaton.evolve` \u2014 deterministic n-step evolution\n* `CellularAutomaton.IsReversible` \u2014 the global rule is injective (bijective on configs)\n* `CA_deterministic` \u2014 evolution is a function (deterministic by construction)\n* `reversible_CA_information_conservation` \u2014 injective rule \u2192 information is preserved\n\n## Connection to Digital Physics\n\nThe BF tape in `ItFromBit/Brainfuck.lean` IS a 1D cellular automaton with\na moving head. Formalizing CAs separately gives a cleaner foundation for\nZuse's thesis: the universe is a CA, and the BF interpreter is a specific\ninstance of CA-like computation on a tape.\n\n## Connection to Yang-Mills\n\nLattice gauge theory (`LatticeGaugeTheory.lean`) discretizes Yang-Mills on\na lattice \u2014 effectively a cellular automaton where the state at each link\nis a group element and the update rule is the Wilson action. The spectral\ngap of the lattice Hamiltonian is the mass gap in the continuum limit.",
+      "id": "cellular_automata",
+      "label": "Cellular Automata",
+      "phase": 6,
+      "difficulty": "easy",
+      "blocks": [
+        "digital_physics"
+      ],
+      "blockedBy": [
+        "bf_it_from_bit"
+      ],
+      "desc": "Zuse's computational substrate \u2014 deterministic cellular automata with reversibility and information conservation",
+      "relevance": "Formalizes Zuse's \"Rechnender Raum\" (1969) \u2014 the universe as a cellular automaton. Reversible CAs conserve information, connecting to Landauer's principle and the Digital Physics Bootstrap.",
+      "diffRationale": "Easy. Cellular automata are finite state machines with local rules; definitions are straightforward inductive types. Reversibility = injectivity of the transition function.",
+      "ref": "Zuse (1969), Fredkin (1992), Wolfram (2002)",
+      "url": "https://en.wikipedia.org/wiki/Cellular_automaton",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-20",
+      "links": [
+        {
+          "title": "Cellular automaton (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cellular_automaton",
+          "type": "wiki"
+        },
+        {
+          "title": "Zuse, Rechnender Raum (1969)",
+          "url": "https://en.wikipedia.org/wiki/Calculating_Space",
+          "type": "wiki"
+        },
+        {
+          "title": "Fredkin, Finite Nature (1992)",
+          "url": "https://en.wikipedia.org/wiki/Edward_Fredkin",
+          "type": "wiki"
+        },
+        {
+          "title": "Reversible cellular automaton (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Reversible_cellular_automaton",
+          "type": "wiki"
+        },
+        {
+          "title": "Digital physics (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Digital_physics",
+          "type": "wiki"
+        },
+        {
+          "title": "Conservation of information (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Unitarity_(physics)",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
+      "body": "# Information Media in Constructor Theory\n\n> \"An information medium is a substrate whose attributes can be\n>  distinguished, permuted, and copied.\"\n> \u2014 Deutsch & Marletto (2015)\n\nThis file formalizes the constructor-theoretic definition of information.\nAn information medium is a substrate with three properties:\n1. **Distinguishability:** Any two attributes can be told apart\n2. **Permutability:** Any permutation of attributes is a possible task\n3. **Copyability:** Any attribute can be copied to a blank substrate\n\nClassical information media satisfy all three. Quantum information media\nsatisfy only 1 and 2 \u2014 copying is impossible (no-cloning theorem).\n\n## Main definitions\n\n* `InformationMedium` \u2014 a substrate satisfying distinguishability + permutability + copyability\n* `ClassicalInformationMedium` \u2014 a finite set with decidable equality (trivially copyable)\n* `information_medium_classical_copyable` \u2014 classical media are copyable\n* `quantum_no_cloning_from_constructors` \u2014 quantum media are NOT fully copyable\n\n## Connection to \"It from Bit\"\n\nThe BF gap detector works because spectral data is CLASSICAL information:\nenergy levels are distinguishable, permutable, and copyable. The encoding\n`encodeUnary` copies spectrum data onto the BF tape. If spectra were\nquantum information (superpositions of energy eigenstates), the gap\ndetector would fail \u2014 you can't copy a quantum state to read it out.\n\n\"It from Bit\" works for CLASSICAL bits. The quantum case requires\nmeasurement (collapse), which is exactly Wheeler's \"apparatus-elicited\nyes-or-no question\" \u2014 the act of measurement converts quantum information\nto classical bits, enabling \"It from Bit.\"\n\n## References\n\n- Deutsch, D. & Marletto, C. (2015). \"Constructor Theory of Information.\"\n  Proc. R. Soc. A 471(2174): 20140540.",
+      "id": "constructor_info_medium",
+      "label": "Information Medium",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "mass_gap_impossible"
+      ],
+      "blockedBy": [
+        "constructor_task"
+      ],
+      "desc": "Constructor-theoretic information media \u2014 distinguishability, permutability, and the classical/quantum copyability divide",
+      "relevance": "Formalizes Deutsch & Marletto's (2015) theory of information within constructor theory. Classical information is copyable (spectral gap detection works); quantum information is not (no-cloning). This explains WHY the BF gap detector works for finite classical spectra but fails for quantum states.",
+      "diffRationale": "Medium. Information medium is a structure with 3 properties. Classical copyability is provable. Quantum no-cloning as impossibility is a sorry (requires QM formalization).",
+      "ref": "Deutsch & Marletto (2015), \"Constructor Theory of Information\"",
+      "url": "https://en.wikipedia.org/wiki/Constructor_theory",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-20",
+      "links": [
+        {
+          "title": "Constructor Theory of Information",
+          "url": "https://arxiv.org/abs/1405.5563",
+          "type": "paper"
+        },
+        {
+          "title": "No-cloning theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/No-cloning_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "Information theory (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Information_theory",
+          "type": "wiki"
+        },
+        {
+          "title": "constructortheory.org",
+          "url": "https://www.constructortheory.org/",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 2
+    },
+    {
+      "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+      "body": "# Mass Gap as Constructor-Theoretic Impossibility\n\n> \"The task of creating a particle with energy in (0, \u0394) from the\n>  vacuum is IMPOSSIBLE.\"\n> \u2014 Mass gap restated in constructor theory\n\n## The Insight\n\nThe standard formulation of the mass gap asks:\n  \"Does there exist a Wightman theory with a spectral gap \u0394 > 0?\"\n\nConstructor theory reformulates this as:\n  \"Is the task of exciting the vacuum to energy < \u0394 impossible?\"\n\nThis is not just a cosmetic change. It shifts the burden of proof:\n- **Standard:** CONSTRUCT a theory and PROVE it has a gap\n- **Constructor:** PROVE that a certain TASK is impossible\n\nThe impossibility formulation connects to:\n1. **No-go theorems** in physics (no-cloning, no-signaling, no-perpetual-motion)\n2. **Undecidability** (Cubitt et al.): it's undecidable WHICH tasks are impossible\n3. **\"It from Bit\"**: the mass gap IS the answer to a yes/no question about\n   task possibility\n\n## Main definitions\n\n* `vacuumExcitationTask` \u2014 the task: vacuum \u2192 particle with energy in (0, \u0394)\n* `mass_gap_as_impossible_task` \u2014 HasMassGap \u0394 \u2194 vacuumExcitationTask is impossible\n\n## References\n\n- Deutsch, D. (2013). \"Constructor Theory.\" Synthese 190(18): 4331-4359.\n- Jaffe, A. & Witten, E. (2000). \"Quantum Yang-Mills Theory.\"\n  Clay Mathematics Institute Millennium Problem Description.",
+      "id": "mass_gap_impossible",
+      "label": "Mass Gap as Impossibility",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "digital_physics"
+      ],
+      "blockedBy": [
+        "constructor_task",
+        "constructor_info_medium",
+        "wightman"
+      ],
+      "desc": "The Yang-Mills mass gap restated as a constructor-theoretic impossibility \u2014 creating a sub-\u0394 particle from the vacuum is an impossible task",
+      "relevance": "This restatement shifts the mass gap from \"construct a dynamics with property X\" to \"prove task Y is impossible.\" This connects to Wheeler (\"it from bit\" = measurement is a task) and to the spectral gap undecidability (undecidable WHICH tasks are impossible).",
+      "diffRationale": "Medium. The type signature is clean; the content is a definitional reformulation of HasMassGap using constructor-theory Task/IsPossible primitives.",
+      "ref": "Deutsch (2013), Jaffe & Witten (2000)",
+      "url": "https://en.wikipedia.org/wiki/Constructor_theory",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-20",
+      "links": [
+        {
+          "title": "Constructor theory (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Constructor_theory",
+          "type": "wiki"
+        },
+        {
+          "title": "Yang-Mills mass gap (Clay)",
+          "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+          "type": "paper"
+        },
+        {
+          "title": "Mass gap (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Mass_gap",
+          "type": "wiki"
+        },
+        {
+          "title": "Spectral gap (physics)",
+          "url": "https://en.wikipedia.org/wiki/Spectral_gap_(physics)",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+      "body": "# Constructor Theory: Tasks and Constructors\n\n> \"Constructor theory is the theory of which physical transformations\n>  can be caused to happen and which cannot, and why.\"\n> \u2014 David Deutsch (2013)\n\n## The Idea\n\nStandard physics says: \"Given initial conditions and dynamical laws,\npredict the future.\" Constructor theory inverts this: \"Which transformations\nare possible, and which are impossible?\"\n\nA **task** is a specification of an input\u2192output transformation.\nA **constructor** is a system that performs a task and retains the\nability to perform it again. A task is **possible** if a constructor\nfor it exists; **impossible** if the laws of physics forbid any\nconstructor for it.\n\n## Main definitions\n\n* `Task` \u2014 a transformation specification (input attribute \u2192 output attribute)\n* `Constructor` \u2014 a system that performs a task and returns to ready state\n* `Task.compose` \u2014 sequential composition of tasks\n* `task_composition_assoc` \u2014 composition is associative (category structure)\n\n## Connection to \"It from Bit\"\n\nWheeler's \"apparatus-elicited yes-or-no question\" IS a constructor performing\na measurement task. The BF gap detector IS a constructor: given a spectrum\nencoding (input), it produces a gap/no-gap bit (output), and it can do this\nrepeatedly for any input spectrum. \"It from Bit\" in constructor language:\nthe task of extracting the spectral gap bit from a physical system is POSSIBLE.\n\n## Connection to Yang-Mills\n\nThe mass gap becomes: \"The task of creating a particle with energy in\n(0, \u0394) from the vacuum state is IMPOSSIBLE.\" This is not just a restatement \u2014\nit shifts the burden of proof from constructing a dynamics to proving an\nimpossibility, which may be more tractable.\n\n## References\n\n- Deutsch, D. (2013). \"Constructor Theory.\" Synthese 190(18): 4331-4359.\n- Deutsch, D. & Marletto, C. (2015). \"Constructor Theory of Information.\"\n  Proc. R. Soc. A 471(2174): 20140540.\n- Deutsch, D. & Marletto, C. (2025). \"Constructor Theory of Time.\"\n  arXiv:2505.08692.",
+      "id": "constructor_task",
+      "label": "Constructor Tasks",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "constructor_possible",
+        "constructor_info_medium",
+        "mass_gap_impossible"
+      ],
+      "blockedBy": [
+        "bf_it_from_bit"
+      ],
+      "desc": "David Deutsch's constructor theory \u2014 physics reformulated as possible/impossible transformations rather than dynamical laws",
+      "relevance": "Constructor theory provides an alternative axiomatization of physics where the mass gap becomes \"the task of creating a sub-\u0394 particle from the vacuum is impossible.\" This restatement connects directly to Wheeler's \"apparatus-elicited yes-or-no questions.\"",
+      "diffRationale": "Medium. Core definitions (Task, Constructor, isPossible) are clean type theory. Task composition forms a category. The hard part is connecting to physics.",
+      "ref": "Deutsch (2013), Deutsch & Marletto (2015)",
+      "url": "https://en.wikipedia.org/wiki/Constructor_theory",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-20",
+      "links": [
+        {
+          "title": "Constructor theory (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Constructor_theory",
+          "type": "wiki"
+        },
+        {
+          "title": "Deutsch, Constructor Theory (2013)",
+          "url": "https://arxiv.org/abs/1210.7439",
+          "type": "paper"
+        },
+        {
+          "title": "Deutsch & Marletto, Constructor Theory of Information (2015)",
+          "url": "https://arxiv.org/abs/1405.5563",
+          "type": "paper"
+        },
+        {
+          "title": "Marletto, Constructor Theory of Life (2015)",
+          "url": "https://doi.org/10.1098/rsif.2014.1226",
+          "type": "paper"
+        },
+        {
+          "title": "Deutsch & Marletto, Constructor Theory of Time (2025)",
+          "url": "https://arxiv.org/abs/2505.08692",
+          "type": "paper"
+        },
+        {
+          "title": "constructortheory.org",
+          "url": "https://www.constructortheory.org/",
+          "type": "wiki"
+        },
+        {
+          "title": "David Deutsch (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/David_Deutsch",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/Convention.lean",
       "body": "# Conventions\n\nThis file fixes global conventions used throughout PhysProof:\n\n- **Metric signature** : (-, +, +, +) -- the \"mostly-plus\" or\n  \"particle-physics\" convention.\n- **Index conventions** : Greek letters mu, nu run over {0,1,2,3};\n  Latin letters i, j run over spatial {1,2,3}.\n- **Inner product** : Mathlib's `inner` is linear in the *first* slot\n  (mathematicians' convention). Physics bra-ket notation <phi|psi> is\n  linear in |psi> (second slot). We use Mathlib's convention and\n  document the physics convention with comments.\n- **Natural units** : Unless otherwise stated, formulas are written\n  with hbar and c explicit. Use `NaturalUnits` instance to specialise.\n\n## Main definitions\n\n- `SpacetimeIndex` : `Fin 4` with `0` = time, `1,2,3` = space\n- `SpatialIndex` : `Fin 3`\n- `minkowskiMetric` : the (-,+,+,+) metric tensor as a bilinear form on R^4\n- `lorentzInner` : the Lorentzian inner product on R^4\n- `leviCivita4` : the totally antisymmetric 4D Levi-Civita symbol\n\n## Connection to Yang-Mills\n\nThe metric signature choice (-,+,+,+) determines the sign of the\nYang-Mills action S[A] = (1/4g^2) integral Tr(F wedge *F). The Hodge\nstar and the trace over the Lie algebra both depend on the metric, so\na consistent convention is essential for the correct sign of the mass\ngap and the positivity of the Hamiltonian.",
       "id": "convention",
@@ -12207,6 +12812,182 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
+      "body": "# Born Rule from Bits\n\n> \"The Born rule is not a separate postulate \u2014 it is a consequence\n>  of the structure of quantum mechanics and the nature of probability.\"\n> \u2014 Wojciech Zurek (2005)\n\n## The Problem\n\nThe Born rule states: the probability of measuring outcome |\u03c6\u27e9 when\nthe system is in state |\u03c8\u27e9 is p = |\u27e8\u03c6|\u03c8\u27e9|\u00b2. This is usually taken\nas a POSTULATE of quantum mechanics.\n\nBut in the \"It from Bit\" framework, we want to DERIVE everything from\ncomputation. If probability is postulated, it's not \"from bit.\"\n\n## Three Approaches\n\n1. **Zurek's envariance** (2005): Environment-assisted invariance of\n   entangled states implies the Born rule through a symmetry argument.\n   The most constructive approach.\n\n2. **Deutsch-Wallace decision theory** (1999/2012): In many-worlds,\n   a rational agent must weight branches by |amplitude|\u00b2 to make\n   optimal decisions. Controversial (accused of circularity).\n\n3. **Algorithmic probability** (Solomonoff 1964 + this file): The\n   probability of measurement outcome x is proportional to the number\n   of short programs producing x. The Born rule MUST be consistent\n   with this algorithmic weighting (by Solomonoff dominance).\n\n## Main definitions\n\n* `bornProbability` \u2014 p = |\u27e8\u03c6|\u03c8\u27e9|\u00b2 (the standard Born rule)\n* `born_rule_from_algorithmic_probability` \u2014 Born rule is consistent\n  with Solomonoff prior\n\n## Connection to \"It from Bit\"\n\nThis is the DEEPEST level of \"It from Bit\":\n- Layer 1: Physics \u2192 Computation (BF gap detector)\n- Layer 2: Thermodynamics \u2192 Information (Landauer, Bekenstein)\n- Layer 3: PROBABILITY \u2192 Computation (Born rule from bits)\n\nIf the Born rule is derived from algorithmic probability, then\nALL of quantum mechanics \u2014 not just observables, but their\nPROBABILITIES \u2014 emerges from computation.\n\n## References\n\n- Zurek, W.H. (2005). \"Probabilities from Entanglement, Born's Rule\n  from Envariance.\" Phys. Rev. A 71: 052105.\n- Deutsch, D. (1999). \"Quantum Theory of Probability and Decisions.\"\n  Proc. R. Soc. A 455: 3129-3137.\n- Wallace, D. (2012). The Emergent Multiverse. OUP.\n- Carroll, S. & Sebens, C. (2014). \"Many Worlds, the Born Rule, and\n  Self-Locating Uncertainty.\" arXiv:1405.7907.\n- Gleason, A. (1957). \"Measures on the Closed Subspaces of a Hilbert\n  Space.\" Journal of Mathematics and Mechanics 6(6): 885-893.",
+      "id": "born_rule_from_bits",
+      "label": "Born Rule from Bits",
+      "phase": 6,
+      "difficulty": "very-hard",
+      "blocks": [
+        "digital_physics"
+      ],
+      "blockedBy": [
+        "algorithmic_probability",
+        "martin_lof_randomness",
+        "hilbert_qm"
+      ],
+      "desc": "Deriving the Born rule (p = |\u03c8|\u00b2) from algorithmic probability \u2014 the deepest form of \"It from Bit\" where probability itself emerges from computation",
+      "relevance": "This is the crown jewel of the \"It from Bit\" module. If the Born rule can be DERIVED rather than POSTULATED, then probability itself is \"from bit\" \u2014 the conversion rate between quantum amplitudes and measurement outcomes is determined by algorithmic probability.",
+      "diffRationale": "Very hard. Multiple approaches exist (Zurek envariance, Deutsch-Wallace, algorithmic). Each requires substantial quantum mechanics formalization. The type signatures are the main contribution; proofs will be sorry'd.",
+      "ref": "Zurek (2005), Deutsch (1999), Solomonoff (1964)",
+      "url": "https://en.wikipedia.org/wiki/Born_rule",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-20",
+      "links": [
+        {
+          "title": "Born rule (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Born_rule",
+          "type": "wiki"
+        },
+        {
+          "title": "Zurek, Envariance (2005)",
+          "url": "https://arxiv.org/abs/quant-ph/0405161",
+          "type": "paper"
+        },
+        {
+          "title": "Deutsch, Quantum Decision Theory (1999)",
+          "url": "https://doi.org/10.1098/rspa.1999.0443",
+          "type": "paper"
+        },
+        {
+          "title": "Carroll & Sebens, Self-Locating Uncertainty (2014)",
+          "url": "https://arxiv.org/abs/1405.7907",
+          "type": "paper"
+        },
+        {
+          "title": "Wallace, The Emergent Multiverse (2012)",
+          "url": "https://doi.org/10.1093/acprof:oso/9780199546961.001.0001",
+          "type": "paper"
+        },
+        {
+          "title": "Gleason's theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Gleason%27s_theorem",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "body": "# Martin-L\u00f6f Randomness\n\n> \"A sequence is random if it passes every effective statistical test.\"\n> \u2014 Per Martin-L\u00f6f (1966)\n\n## The Idea\n\nMartin-L\u00f6f randomness captures the intuition that a \"truly random\"\nsequence should have no exploitable patterns \u2014 it should pass every\ncomputable statistical test. Equivalently (Schnorr's theorem): a\nsequence is ML-random iff its initial segments are incompressible\nin the Kolmogorov complexity sense.\n\n## Main definitions\n\n* `MLRandom` \u2014 a sequence is Martin-L\u00f6f random\n* `martin_lof_random_incompressible` \u2014 ML-random \u2194 incompressible (Schnorr)\n\n## Connection to \"It from Bit\"\n\nQuantum mechanics produces genuinely random outcomes (Bell's theorem\nrules out hidden variables). Martin-L\u00f6f randomness provides the\nCOMPUTATIONAL characterization of this randomness: a bit sequence is\n\"truly random\" iff it is algorithmically incompressible.\n\nThis closes a deep circle:\n- Wheeler: \"It from Bit\" \u2014 physics from computation\n- Bell: quantum outcomes are truly random\n- Martin-L\u00f6f: \"truly random\" = \"incompressible\" = \"maximum K(x)\"\n- Synthesis: quantum randomness IS computational incompressibility\n\nThe BF gap detector extracts COMPRESSIBLE information (the gap) from\na spectrum. The remaining information (exact energy levels beyond the\ngap question) is incompressible \u2014 it is the genuinely random part of\nquantum mechanics.\n\n## References\n\n- Martin-L\u00f6f, P. (1966). \"The definition of random sequences.\"\n  Information and Control 9(6): 602-619.\n- Schnorr, C.P. (1971). \"A unified approach to the definition of\n  random sequences.\" Mathematical Systems Theory 5(3): 246-258.\n- Li, M. & Vitanyi, P. (2019). An Introduction to Kolmogorov\n  Complexity. 4th ed. Springer. Chapter 2.\n- Nies, A. & Scholz, V. (2019). \"Martin-L\u00f6f Random Quantum States.\"\n  J. Math. Phys. 60: 092201.",
+      "id": "martin_lof_randomness",
+      "label": "Martin-L\u00f6f Randomness",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [
+        "born_rule_from_bits"
+      ],
+      "blockedBy": [
+        "kolmogorov_complexity"
+      ],
+      "desc": "Martin-L\u00f6f randomness \u2014 a sequence is random iff it passes all effective statistical tests iff it is incompressible",
+      "relevance": "Bridges physical randomness to computational randomness. A quantum measurement outcome is \"truly random\" iff its bit sequence is Martin-L\u00f6f random (incompressible). This is the rigorous form of \"quantum randomness is computational randomness.\"",
+      "diffRationale": "Hard. The definition requires enumerating effective tests (\u03a3\u2070\u2081 classes). The equivalence with incompressibility (Schnorr's theorem) requires Kolmogorov complexity. Core definitions are accessible; proofs are substantial.",
+      "ref": "Martin-L\u00f6f (1966), Schnorr (1971), Li & Vitanyi (2019)",
+      "url": "https://en.wikipedia.org/wiki/Algorithmically_random_sequence",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-20",
+      "links": [
+        {
+          "title": "Algorithmically random sequence (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Algorithmically_random_sequence",
+          "type": "wiki"
+        },
+        {
+          "title": "Martin-L\u00f6f randomness (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Algorithmically_random_sequence#Martin-L%C3%B6f_randomness",
+          "type": "wiki"
+        },
+        {
+          "title": "Schnorr's theorem",
+          "url": "https://en.wikipedia.org/wiki/Schnorr%27s_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "Kolmogorov complexity (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
+          "type": "wiki"
+        },
+        {
+          "title": "Li & Vitanyi (2019), Chapter 2",
+          "url": "https://doi.org/10.1007/978-3-030-11298-1",
+          "type": "paper"
+        },
+        {
+          "title": "Nies & Scholz, Martin-L\u00f6f Random Quantum States (2019)",
+          "url": "https://arxiv.org/abs/2008.03584",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 2
+    },
+    {
+      "file": "PhysProof/Foundations/ReversibleComputation.lean",
+      "body": "# Reversible Computation\n\n> \"Any logically reversible operation can be implemented by a\n>  physically reversible device.\"\n> \u2014 Charles Bennett (1973)\n\nThis file formalizes the theory of reversible computation, centering on\nthe Fredkin gate (a universal reversible logic gate) and Bennett's theorem\nthat any computation can be made reversible.\n\n## Main definitions\n\n* `fredkinGate` \u2014 the controlled-swap gate (Bool \u00d7 Bool \u00d7 Bool \u2192 Bool \u00d7 Bool \u00d7 Bool)\n* `fredkinGate_bijective` \u2014 proof that the Fredkin gate is a bijection (reversible)\n* `bennett_reversibility` \u2014 any computable function can be computed reversibly (sorry'd)\n\n## Connection to Digital Physics\n\nThe Digital Physics Bootstrap (`DigitalPhysicsBootstrap.lean`) uses Landauer's\nprinciple to bridge computation and physics. But Landauer's bound applies only\nto IRREVERSIBLE computation. Bennett showed any computation can be made\nreversible (at the cost of extra memory), meaning:\n\n- The Landauer energy cost is not inherent to COMPUTATION\n- It is inherent to INFORMATION ERASURE\n- A reversible computer can compute for free (in the thermodynamic limit)\n\nThis refines the mass gap interpretation: \u0394 > 0 means Yang-Mills type-checking\nhas IRREVERSIBLE steps \u2014 steps where information is necessarily erased.\n\n## References\n\n- Fredkin, E. & Toffoli, T. (1982). \"Conservative Logic.\" Int. J. Theor. Phys. 21(3-4): 219-253.\n- Bennett, C.H. (1973). \"Logical Reversibility of Computation.\" IBM J. Res. Dev. 17(6): 525-532.\n- Bennett, C.H. (2003). \"Notes on Landauer's Principle.\" Studies HPS 34(3): 501-510.",
+      "id": "reversible_computation",
+      "label": "Reversible Computation",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "digital_physics"
+      ],
+      "blockedBy": [
+        "bf_it_from_bit"
+      ],
+      "desc": "Fredkin gate universality and Bennett's reversible computation theorem \u2014 the thermodynamic complement to Landauer's principle",
+      "relevance": "Landauer says irreversible computation costs energy. Bennett says ANY computation can be made reversible. Together they prove the energy cost comes specifically from information erasure, not computation per se. This refines the Digital Physics Bootstrap.",
+      "diffRationale": "Medium. Fredkin gate bijectivity is pure combinatorics (provable). Bennett's theorem statement is a sorry with correct type. Universality requires showing Fredkin simulates AND/NOT.",
+      "ref": "Fredkin & Toffoli (1982), Bennett (1973), Landauer (1961)",
+      "url": "https://en.wikipedia.org/wiki/Fredkin_gate",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-20",
+      "links": [
+        {
+          "title": "Fredkin gate (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Fredkin_gate",
+          "type": "wiki"
+        },
+        {
+          "title": "Reversible computing (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Reversible_computing",
+          "type": "wiki"
+        },
+        {
+          "title": "Bennett, Logical Reversibility (1973)",
+          "url": "https://doi.org/10.1147/rd.176.0525",
+          "type": "paper"
+        },
+        {
+          "title": "Toffoli gate (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Toffoli_gate",
+          "type": "wiki"
+        },
+        {
+          "title": "Landauer's principle (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Landauer%27s_principle",
+          "type": "wiki"
+        },
+        {
+          "title": "Conservative logic (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Conservative_logic",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/Units.lean",
@@ -14423,6 +15204,70 @@
       "axiom_count": 0,
       "status": "ready",
       "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
+      "body": "# The Bekenstein Bound\n\n> \"The maximum entropy of a bounded physical system is proportional\n>  to the area of its boundary, not its volume.\"\n> \u2014 Jacob Bekenstein (1981)\n\nThe Bekenstein bound is the maximum amount of information (entropy) that\ncan be contained in a finite region of space with finite energy. In\nnatural units (\u210f = c = k_B = 1):\n\n  S \u2264 2\u03c0 R E\n\nwhere S = entropy (in nats), R = radius of circumscribing sphere,\nE = total energy (including rest mass).\n\n## Main definitions\n\n* `bekensteinBound` \u2014 the bound S \u2264 2\u03c0RE in natural units\n* `bekensteinBound_pos` \u2014 the bound is strictly positive for R, E > 0\n* `bekenstein_constrains_spectrum` \u2014 finite spectra are bounded by the region's information capacity\n\n## Connection to Digital Physics\n\nLandauer's principle (DigitalPhysicsBootstrap.lean) gives a LOWER bound\non energy per bit: E \u2265 n \u00b7 kT \u00b7 ln 2.\n\nBekenstein gives an UPPER bound on bits per region: S \u2264 2\u03c0RE.\n\nTogether they form a two-sided constraint on \"It from Bit\":\n- You need at least E energy to store n bits (Landauer)\n- A region of size R and energy E holds at most 2\u03c0RE bits (Bekenstein)\n\nThe BF tape in GapDetector.lean encodes a spectrum as bytes. The\nBekenstein bound constrains how many energy levels can be physically\nencoded in a region of given size \u2014 connecting the abstract `FiniteSpectrum`\nto physical realizability.\n\n## Casini's proof (2008)\n\nCasini showed the Bekenstein bound follows from positivity of relative\nentropy \u2014 a purely mathematical theorem. The key insight:\n- S is the relative entropy S(\u03c1 \u2225 \u03c1\u2080) between the excited and vacuum states\n- E is the modular energy (expectation of the modular Hamiltonian)\n- Positivity of relative entropy: S(\u03c1 \u2225 \u03c1\u2080) \u2265 0 gives the bound\n\nThis means the Bekenstein bound is not just an empirical observation:\nit is a mathematical consequence of quantum mechanics.\n\n## References\n\n- Bekenstein, J.D. (1981). \"Universal upper bound on the entropy-to-energy\n  ratio for bounded systems.\" Phys. Rev. D 23: 287-298.\n- Casini, H. (2008). \"Relative entropy and the Bekenstein bound.\"\n  Class. Quantum Grav. 25: 205021.\n- Bousso, R. (1999). \"A Covariant Entropy Conjecture.\" JHEP 07: 004.",
+      "id": "bekenstein_bound",
+      "label": "Bekenstein Bound",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "digital_physics"
+      ],
+      "blockedBy": [
+        "phys_constants",
+        "bf_it_from_bit"
+      ],
+      "desc": "The Bekenstein bound S \u2264 2\u03c0RE \u2014 maximum information content of a physical region, dual to Landauer's principle",
+      "relevance": "Landauer gives the minimum energy per bit (bits \u2192 energy). Bekenstein gives the maximum bits per region (energy \u2192 bits). Together they bound the \"It from Bit\" conversion rate in both directions.",
+      "diffRationale": "Medium. The bound statement is a clean inequality. Positivity proof uses Real.pi_pos. The bridge to FiniteSpectrum constrains physical realizability.",
+      "ref": "Bekenstein (1981), Casini (2008), Bousso (1999)",
+      "url": "https://en.wikipedia.org/wiki/Bekenstein_bound",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-20",
+      "links": [
+        {
+          "title": "Bekenstein bound (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bekenstein_bound",
+          "type": "wiki"
+        },
+        {
+          "title": "Bekenstein bound (Scholarpedia)",
+          "url": "http://www.scholarpedia.org/article/Bekenstein_bound",
+          "type": "wiki"
+        },
+        {
+          "title": "Holographic principle (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Holographic_principle",
+          "type": "wiki"
+        },
+        {
+          "title": "Black hole thermodynamics (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Black_hole_thermodynamics",
+          "type": "wiki"
+        },
+        {
+          "title": "Casini, Relative entropy and the Bekenstein bound (2008)",
+          "url": "https://arxiv.org/abs/0903.0319",
+          "type": "paper"
+        },
+        {
+          "title": "Bousso, Covariant entropy bound (1999)",
+          "url": "https://arxiv.org/abs/hep-th/9905177",
+          "type": "paper"
+        },
+        {
+          "title": "Bousso & Casini, Proof of Quantum Bousso Bound (2014)",
+          "url": "https://arxiv.org/abs/1404.5635",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
