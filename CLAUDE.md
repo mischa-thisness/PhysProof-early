@@ -89,6 +89,41 @@ Graph shows 55 nodes across 5 phases (35 existing files + 14 planned). Clicking 
 - **Session journals**: `push-dashboard.sh` bulk-POSTs all `JOURNAL/session-*.md` with full markdown. Proved count extracted from `## Sorry status changes` section. Sessions in `.claude/sessions/` are auto-bridged to `JOURNAL/` format.
 - **Hypothesis annotations**: `make session` fetches annotations tagged `phys` from Hypothesis (hypothes.is) via `scripts/fetch-hypothesis.py` and includes them in the session briefing under `## Hypothesis annotations`. After ingestion, annotations are retagged `phys-ingested`. During the session, emit `insight` events prefixed with `[hypothesis]` when an annotation informs your work. Include a `## Hypothesis annotations` section in the session journal documenting which annotations were used and how. Raw annotation data is saved to `.hypothesis-inbox.json` for programmatic access.
 
+### Live Feed Emit Protocol
+
+The live feed at `physproof.thisness.us/live` shows real-time session activity. **Emit frequently** — aim for 15-25 events per session. The feed is the primary way observers monitor parallel sessions.
+
+**Command:** `./scripts/emit.sh <type> <target> "<message>"`
+
+**When to emit (minimum for parallel sessions):**
+
+| When | Type | Example |
+|------|------|---------|
+| Session start | `session_start` | `./scripts/emit.sh session_start 075 "6 agents targeting SpectralMeasure, StonesTheorem, ..."` |
+| Build result | `build` | `./scripts/emit.sh build clean "1397 declarations, 0 errors"` |
+| Launching agents | `attempt` | `./scripts/emit.sh attempt agent-launch "Launching 6 agents: ..."` |
+| Agent completes | `insight` | `./scripts/emit.sh insight agent3-complete "Agent 3 done: boundedTransform DEFINED ..."` |
+| Sorry proved | `proved` | `./scripts/emit.sh proved integralBounded_one "∫ 1 dE = I via zigzag enumeration"` |
+| Critical milestone | `milestone` | `./scripts/emit.sh milestone pvmIntegralOp "PVM integral chain complete"` |
+| Strategy choice | `strategy` | `./scripts/emit.sh strategy session-075 "8 agents across 8 files..."` |
+| Merge status | `build` | `./scripts/emit.sh build merge "All 8 agents merged, building..."` |
+| Session end | `session_end` | `./scripts/emit.sh session_end 075 "118 open, 239 done (+8)"` |
+
+**Additional event types for interesting findings:**
+- `discovery` — found a key Mathlib lemma
+- `pivot` — changing strategy mid-proof
+- `translation` — physics concept → Lean formalization mapping
+- `difficulty_revision` — recalibrating a sorry's difficulty
+- `axiom_alarm` — sorry'd definition creating cascade risk
+- `pattern` — proof pattern that applies to multiple targets
+- `context` — token/context usage: `./scripts/emit.sh context "" "500000/1000000"`
+
+**Rules:**
+- Emit IMMEDIATELY when an agent completes — don't batch
+- Each proved sorry gets its own `proved` event
+- Include the key insight in the message, not just "proved X"
+- Sub-agents in worktrees emit directly (`.env` is copied by `setup-worktree.sh`)
+
 ## Directory Structure
 
 ```
