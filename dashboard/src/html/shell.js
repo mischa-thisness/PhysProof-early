@@ -1417,7 +1417,7 @@ function renderListView() {
     if (!phases[p]) phases[p] = [];
     phases[p].push(n);
   });
-  var html = '<div class="graph-list-view">';
+  var html = '<div class="graph-list-view" role="listbox" tabindex="0" aria-label="Node list, ' + NODES.length + ' items. Use arrow keys to navigate.">';
   Object.keys(phases).sort(function(a,b){return a-b;}).forEach(function(p) {
     html += '<div class="graph-list-phase">'
       + 'Phase ' + p + ': ' + esc(PHASE_NAMES[p] || '') + '</div>';
@@ -1425,7 +1425,7 @@ function renderListView() {
       var style = getNodeStyle(n);
       var statusText = n.status === 'done' ? 'done'
         : n.sorry > 0 ? n.sorry + ' sorry' : (n.status || 'planned');
-      html += '<div class="graph-list-item" data-node="' + esc(n.id) + '">'
+      html += '<div class="graph-list-item" role="option" tabindex="-1" aria-selected="false" data-node="' + esc(n.id) + '">'
         + '<span class="graph-list-dot" style="background:' + style.stroke + '"></span>'
         + '<span class="graph-list-name">' + esc(n.label) + '</span>'
         + '<span class="graph-list-status" style="color:' + style.stroke + '">'
@@ -1448,6 +1448,61 @@ function bindListViewHandlers() {
       }
     });
   });
+  // Set first item as active tab stop (roving tabindex)
+  var firstItem = document.querySelector('.graph-list-item');
+  if (firstItem) firstItem.setAttribute('tabindex', '0');
+
+  // Keyboard navigation for list view listbox
+  var listContainer = document.querySelector('.graph-list-view');
+  if (listContainer) {
+    listContainer.addEventListener('keydown', function(e) {
+      var items = Array.from(listContainer.querySelectorAll('[role="option"]'));
+      var current = items.findIndex(function(el) { return el.getAttribute('tabindex') === '0'; });
+      if (current === -1) current = 0;
+      var next = current;
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        next = Math.min(current + 1, items.length - 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        next = Math.max(current - 1, 0);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        next = 0;
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        next = items.length - 1;
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        var nodeId = items[current] ? items[current].getAttribute('data-node') : null;
+        if (nodeId) {
+          selectedNode = NODE_MAP[nodeId] || null;
+          syncAPP();
+          renderDetailInDrawer();
+          openDrawer();
+        }
+        return;
+      } else if (e.key === 'Escape') {
+        selectedNode = null;
+        syncAPP();
+        return;
+      } else {
+        return;
+      }
+
+      if (next !== current) {
+        items[current].setAttribute('tabindex', '-1');
+        items[current].setAttribute('aria-selected', 'false');
+        items[next].setAttribute('tabindex', '0');
+        items[next].setAttribute('aria-selected', 'true');
+        items[next].focus();
+        var nodeId = items[next].getAttribute('data-node');
+        selectedNode = NODE_MAP[nodeId] || null;
+        syncAPP();
+      }
+    });
+  }
 }
 
 function renderDetailInDrawer() {
@@ -1952,7 +2007,7 @@ function renderGraph() {
 
     var isActive = isSessionLive && !!activeFiles[n.file];
 
-    svg += '<g data-id="'+n.id+'" style="cursor:pointer" opacity="'+opacity+'" role="button" tabindex="0" aria-label="'+esc(n.label)+'">';
+    svg += '<g data-id="'+n.id+'" style="cursor:pointer" opacity="'+opacity+'" role="option" tabindex="-1" aria-selected="false" aria-label="'+esc(n.label)+'">';
 
     // Pulsing glow for the node currently being worked on
     if (isActive) {
@@ -2071,8 +2126,77 @@ function renderGraph() {
   svg += '</svg>';
   graphEl.innerHTML = svg;
 
+  // Set up SVG as listbox container with roving tabindex
+  var svgEl = graphEl.querySelector('svg');
+  if (svgEl) {
+    svgEl.setAttribute('role', 'listbox');
+    svgEl.setAttribute('tabindex', '0');
+    svgEl.setAttribute('aria-label', 'Graph, ' + NODES.length + ' nodes. Use arrow keys to navigate.');
+    // Set first node as the active tab stop
+    var firstOption = svgEl.querySelector('[role="option"]');
+    if (firstOption) firstOption.setAttribute('tabindex', '0');
+
+    // Keyboard navigation for graph listbox
+    svgEl.addEventListener('keydown', function(e) {
+      var items = Array.from(svgEl.querySelectorAll('[role="option"]'));
+      var current = items.findIndex(function(el) { return el.getAttribute('tabindex') === '0'; });
+      if (current === -1) current = 0;
+      var next = current;
+
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        next = Math.min(current + 1, items.length - 1);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        next = Math.max(current - 1, 0);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        next = 0;
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        next = items.length - 1;
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        var nodeId = items[current] ? items[current].getAttribute('data-id') : null;
+        if (nodeId) {
+          selectedNode = NODE_MAP[nodeId] || null;
+          syncAPP();
+          updateSelection();
+          renderDetail();
+          if (window.innerWidth < 1024) { renderDetailInDrawer(); openDrawer(); }
+        }
+        return;
+      } else if (e.key === 'Escape') {
+        selectedNode = null;
+        syncAPP();
+        updateSelection();
+        renderDetail();
+        closeDrawer();
+        return;
+      } else {
+        return;
+      }
+
+      // Move roving tabindex
+      if (next !== current) {
+        items[current].setAttribute('tabindex', '-1');
+        items[current].setAttribute('aria-selected', 'false');
+        items[next].setAttribute('tabindex', '0');
+        items[next].setAttribute('aria-selected', 'true');
+        items[next].focus();
+        // Update selected node for detail panel
+        var nodeId = items[next].getAttribute('data-id');
+        selectedNode = NODE_MAP[nodeId] || null;
+        syncAPP();
+        updateSelection();
+        renderDetail();
+      }
+    });
+  }
+
+  // Click handler for individual graph nodes (keyboard handled by SVG container above)
   document.querySelectorAll("[data-id]").forEach(function(el) {
-    function selectNode() {
+    el.addEventListener("click", function() {
       var id = el.getAttribute("data-id");
       if (selectedNode && selectedNode.id === id) {
         selectedNode = null;
@@ -2089,10 +2213,6 @@ function renderGraph() {
       } else {
         closeDrawer();
       }
-    }
-    el.addEventListener("click", selectNode);
-    el.addEventListener("keydown", function(e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectNode(); }
     });
   });
 
