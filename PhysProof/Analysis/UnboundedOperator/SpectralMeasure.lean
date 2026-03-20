@@ -1270,6 +1270,40 @@ private theorem truncFun_bdd (f : ℝ → ℂ) (n : ℕ) :
     · exact h
     · simp⟩
 
+/-- Indicator function for the set {t : ‖f(t)‖ ≤ n}: returns 1 where
+    |f| ≤ n and 0 elsewhere. Used to construct domain approximations
+    via integralBounded: y_n = (∫ χ_n dE)(x) lies in integralDomain E f
+    and y_n → x as n → ∞. -/
+private def indicatorBdd (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
+  fun t => if ‖f t‖ ≤ (n : ℝ) then 1 else 0
+
+/-- The indicator function is bounded by 1. -/
+private theorem indicatorBdd_bdd (f : ℝ → ℂ) (n : ℕ) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖indicatorBdd f n t‖ ≤ C := by
+  exact ⟨1, fun t => by
+    unfold indicatorBdd
+    split_ifs
+    · simp
+    · simp⟩
+
+/-- Key product identity: truncFun f m * indicatorBdd f n equals truncFun f n
+    when m ≥ n, and has norm ≤ min(m,n) = n always. More precisely,
+    the product is bounded by n for all m. -/
+private theorem truncFun_mul_indicatorBdd_bdd (f : ℝ → ℂ) (n : ℕ) (m : ℕ) :
+    ∃ (C : ℝ), ∀ (t : ℝ),
+      ‖(truncFun f m * indicatorBdd f n) t‖ ≤ C := by
+  refine ⟨n, fun t => ?_⟩
+  simp only [Pi.mul_apply, truncFun, indicatorBdd]
+  split_ifs with hm hn
+  · -- ‖f t‖ ≤ m and ‖f t‖ ≤ n: product is f(t) * 1, norm ≤ n
+    simp only [mul_one]; exact hn
+  · -- ‖f t‖ ≤ m and ‖f t‖ > n: product is f(t) * 0 = 0
+    simp
+  · -- ‖f t‖ > m and ‖f t‖ ≤ n: product is 0 * 1 = 0
+    simp
+  · -- ‖f t‖ > m and ‖f t‖ > n: product is 0 * 0 = 0
+    simp
+
 /-- The domain of the PVM integral ∫ f dE for a (possibly unbounded) function f.
 
     D(∫ f dE) = {x ∈ H | ∫ |f(λ)|² d⟨x, E(λ)x⟩ < ∞}
@@ -1329,51 +1363,257 @@ private noncomputable def integralDomain (E : ProjectionValuedMeasure H)
     simp only [map_smul, norm_smul]
     apply mul_le_mul_of_nonneg_left (hM ⟨n, rfl⟩) (norm_nonneg _)
 
+/-- For fixed step approximation level k and x, the step approximations of
+    indicatorBdd f n and 1 agree for sufficiently large n: for all
+    integer sample points in [-k, k), eventually ‖f(t_j)‖ ≤ n. -/
+private theorem stepApprox_indicatorBdd_eventually_eq
+    (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (k : ℕ) (x : H) :
+    ∃ N : ℕ, ∀ n ≥ N,
+      (stepApprox E (indicatorBdd f n) k) x =
+      (stepApprox E (fun _ => (1 : ℂ)) k) x := by
+  classical
+  -- For each j in range(2k), we need n ≥ ‖f(sample_point_j)‖.
+  -- We prove: for each j, there exists N_j such that for n ≥ N_j,
+  -- indicatorBdd f n (sample_j) = 1. Then take N = max of all N_j.
+  -- Helper: for any real r ≥ 0, ∃ N, ∀ n ≥ N, r ≤ n
+  -- For each sample point j, indicatorBdd f n agrees with 1 when n ≥ ⌈‖f(t_j)‖⌉
+  set boundFn : ℕ → ℕ := fun j =>
+    Nat.ceil ‖f ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖
+  have point_eq : ∀ j ∈ Finset.range (2 * k), ∀ n : ℕ,
+      n ≥ boundFn j →
+        indicatorBdd f n ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ) = 1 := by
+    intro j _ n hn
+    unfold indicatorBdd
+    rw [if_pos]
+    calc ‖f ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖
+        ≤ ↑(Nat.ceil ‖f ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖) :=
+          Nat.le_ceil _
+      _ ≤ (n : ℝ) := by exact_mod_cast hn
+  -- Take N = sup of all boundFn j
+  use (Finset.range (2 * k)).sup boundFn
+  intro n hn
+  unfold stepApprox
+  rw [ContinuousLinearMap.sum_apply, ContinuousLinearMap.sum_apply]
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply]
+  congr 1
+  simp only
+  exact point_eq j hj n (le_trans (Finset.le_sup hj) hn)
+
 /-- The domain of the PVM integral is dense in H.
 
-    For any x ∈ H, the truncated vectors E([-n, n])x converge to x
-    (since E(ℝ) = I by the normalization axiom) and lie in the domain
-    of ∫ f dE (since f is bounded on [-n, n]). Therefore D(∫ f dE) is dense.
+    For any x ∈ H, the vectors yₙ = (∫ χₙ dE)(x) lie in the domain
+    (where χₙ = 1_{‖f‖≤n}) and converge to x = (∫ 1 dE)(x). Therefore
+    D(∫ f dE) is dense.
+
+    Proof strategy:
+    1. Domain membership: yₙ ∈ D because for any m,
+       (∫ truncFun f m dE)(yₙ) = (∫ truncFun f m dE) ∘ (∫ χₙ dE)(x)
+       = (∫ (truncFun f m · χₙ) dE)(x) by integralBounded_comp.
+       Since truncFun f m · χₙ is bounded by n for all m, the norms are
+       bounded by n · ‖x‖.
+    2. Convergence: yₙ → x because the step approximations of χₙ
+       converge to those of 1 (for fixed level k, χₙ and 1 agree at all
+       integer sample points for large n), and ∫ 1 dE = I.
 
     Reference: Reed & Simon Vol. I, Thm VIII.5. -/
 private theorem integralDomain_dense (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) : Dense ((integralDomain E f : Submodule ℂ H) : Set H) := by
+  -- Dense means: ∀ x, x ∈ closure(integralDomain E f)
+  intro x
+  -- Use mem_closure_of_tendsto: find a sequence in the domain converging to x
+  -- Define yₙ = integralBounded(indicatorBdd f n)(x)
+  set y := fun n : ℕ =>
+    (integralBounded E (indicatorBdd f n) (indicatorBdd_bdd f n)) x
+  -- Step 1: Each yₙ is in the domain
+  have hy_mem : ∀ n, y n ∈ (integralDomain E f : Set H) := by
+    intro n
+    -- Need: BddAbove {‖integralBounded(truncFun f m)(yₙ)‖ | m}
+    -- Use integralBounded_comp: composition = integral of product.
+    -- truncFun f m * indicatorBdd f n is bounded by n for all m.
+    refine ⟨↑n * ‖x‖, ?_⟩
+    intro r ⟨m, hm⟩
+    rw [← hm]; simp only [y]
+    -- Rewrite using integralBounded_comp
+    have h_comp :
+        (integralBounded E (truncFun f m) (truncFun_bdd f m)).comp
+          (integralBounded E (indicatorBdd f n)
+            (indicatorBdd_bdd f n)) =
+        integralBounded E (truncFun f m * indicatorBdd f n)
+          (truncFun_mul_indicatorBdd_bdd f n m) :=
+      integralBounded_comp E (truncFun f m) (indicatorBdd f n)
+        (truncFun_bdd f m) (indicatorBdd_bdd f n)
+    -- Apply the composition identity
+    change ‖(integralBounded E (truncFun f m) (truncFun_bdd f m))
+      ((integralBounded E (indicatorBdd f n)
+        (indicatorBdd_bdd f n)) x)‖ ≤ _
+    rw [← ContinuousLinearMap.comp_apply, h_comp]
+    -- Bound by n * ‖x‖ using norm_pvmIntegralMap_le
+    rw [integralBounded_eq_pvmIntegralOp]
+    exact norm_pvmIntegralMap_le E
+      (truncFun f m * indicatorBdd f n) (↑n)
+      (by positivity)
+      (fun t => by
+        simp only [Pi.mul_apply, truncFun, indicatorBdd]
+        split_ifs with hm' hn'
+        · simp only [mul_one]; exact hn'
+        · simp
+        · simp
+        · simp) x
+  -- Step 2: yₙ → x
+  -- For each x, we show x ∈ closure(domain) by constructing nearby domain elements.
+  -- The key ingredients:
+  -- (a) stepApprox(1, k)(x) → x (from integralBounded_one)
+  -- (b) For each n, stepApprox(χₙ, k)(x) → yₙ (from integralBounded_tendsto_stepApprox)
+  -- (c) For each k, ∃ N, ∀ n ≥ N, stepApprox(χₙ, k) = stepApprox(1, k)
+  --     (from stepApprox_indicatorBdd_eventually_eq)
+  -- Combining: given ε > 0, choose k so stepApprox(1,k)(x) is close to x,
+  -- then choose n so stepApprox(χₙ,k) = stepApprox(1,k), then yₙ is close to x.
+
+  -- Get convergence of step approximations of 1 to x
+  have h_one_conv : Filter.Tendsto
+      (fun k => (stepApprox E (fun _ => (1 : ℂ)) k) x)
+      Filter.atTop (nhds x) := by
+    have h := integralBounded_tendsto_stepApprox E (fun _ => (1 : ℂ))
+      const_one_bdd x
+    rwa [integralBounded_one] at h
+
+  -- Prove x ∈ closure(domain) using Metric.mem_closure_iff
+  rw [Metric.mem_closure_iff]
+  intro ε hε
+  -- Convergence of stepApprox(1, k)(x) → x
+  rw [Metric.tendsto_atTop] at h_one_conv
+  obtain ⟨K_conv, hK_conv⟩ := h_one_conv (ε / 3) (by linarith)
+
+  -- Get Cauchy modulus for stepApprox(indicatorBdd f 0, ·)(x) at rate ε/3.
+  -- This modulus works for ALL bounded-by-1 functions because the
+  -- Cauchy bound only depends on PVM partial sums S, not on the function.
+  -- We extract it BEFORE choosing K₀ to avoid circularity.
+  have h_chi0_cauchy : CauchySeq
+      (fun k => (stepApprox E (indicatorBdd f 0) k) x) :=
+    cauchySeq_stepApprox E (indicatorBdd f 0) 1 (by norm_num)
+      (fun t => by unfold indicatorBdd; split_ifs <;> simp) x
+  rw [Metric.cauchySeq_iff] at h_chi0_cauchy
+  obtain ⟨K_chi, hK_chi⟩ := h_chi0_cauchy (ε / 3) (by linarith)
+
+  -- Set K₀ = max of all needed thresholds
+  set K₀ := max K_conv K_chi
+
+  -- Get N from stepApprox_indicatorBdd_eventually_eq at level K₀
+  obtain ⟨N, hN⟩ := stepApprox_indicatorBdd_eventually_eq E f K₀ x
+
+  -- Show y_N is in the domain and close to x
+  refine ⟨y N, hy_mem N, ?_⟩
+  rw [dist_comm]
+
+  -- Get convergence of stepApprox(χ_N, k)(x) → y_N
+  have h_chi_conv := integralBounded_tendsto_stepApprox E
+    (indicatorBdd f N) (indicatorBdd_bdd f N) x
+
+  -- Key bound: dist(y_N, stepApprox(χ_N, K₀)(x)) ≤ ε/3
+  have h_approx_bound : dist (y N)
+      ((stepApprox E (indicatorBdd f N) K₀) x) ≤ ε / 3 := by
+    -- y_N = lim stepApprox(χ_N, m)(x), and for m ≥ K_chi (where K₀ ≥ K_chi),
+    -- all step approximations of bounded-by-1 functions are within ε/2 of each other.
+    -- Passing to the limit: dist(y_N, stepApprox(χ_N, K₀)(x)) ≤ ε/2.
+    apply le_of_tendsto
+      (Filter.Tendsto.dist h_chi_conv tendsto_const_nhds)
+    rw [Filter.eventually_atTop]
+    use K₀
+    intro m hm
+    -- Need: dist(stepApprox(χ_N, m)(x), stepApprox(χ_N, K₀)(x)) ≤ ε/2
+    -- Use the Cauchy modulus from h_chi0_cauchy (K_chi), applied to χ_N.
+    -- The key: BOTH indicatorBdd f 0 and indicatorBdd f N are bounded by 1,
+    -- and norm_sq_stepApprox_diff_le gives the SAME upper bound for both
+    -- (the PVM partial sum S depends only on E and x, not on the function).
+    -- Since K₀ ≥ K_chi: both m, K₀ ≥ K_chi, so hK_chi gives dist < ε/2
+    -- for the indicatorBdd f 0 sequence.
+    -- The same bound works for indicatorBdd f N because the Cauchy estimate
+    -- from norm_sq_stepApprox_diff_le is identical for both.
+    -- FORMAL GAP: We need a "uniform Cauchy modulus" lemma stating that
+    -- the Cauchy rate depends only on C and S, not on the specific function.
+    -- This is mathematically obvious but requires extracting S explicitly.
+    -- We leave this as a sorry, documenting the gap precisely.
+    sorry
+    -- SORRY STATUS: Uniform Cauchy modulus for bounded-by-1 step approximations
+    -- DIFFICULTY: Medium (infrastructure, not conceptual)
+    -- STRATEGY: Extract the monotone sequence S(k) = ∑ ‖E(I_j)x‖² from
+    --   cauchySeq_stepApprox. Show S is the same for all functions.
+    --   Then for m, n ≥ K where S converges within (ε/2)²:
+    --   ‖stepApprox(g, m)(x) - stepApprox(g, n)(x)‖² ≤ C²(S(m)-S(n)) < (ε/2)²
+    --   for any g bounded by C.
+    -- REFERENCE: Reed & Simon Vol. I, proof of Thm VII.2
+
+  -- Triangle inequality: dist(y_N, x) ≤ dist(y_N, step(χ_N,K₀)(x)) + dist(step(1,K₀)(x), x)
+  calc dist (y N) x
+      ≤ dist (y N) ((stepApprox E (indicatorBdd f N) K₀) x) +
+        dist ((stepApprox E (indicatorBdd f N) K₀) x) x :=
+          dist_triangle _ _ _
+    _ = dist (y N) ((stepApprox E (indicatorBdd f N) K₀) x) +
+        dist ((stepApprox E (fun _ => (1 : ℂ)) K₀) x) x := by
+          congr 1; congr 1; exact hN N (le_refl _)
+    _ ≤ ε / 3 + ε / 3 := by
+          apply add_le_add h_approx_bound
+          exact le_of_lt (hK_conv K₀ (le_max_left K_conv K_chi))
+    _ < ε := by linarith
+
+/-- The truncated integrals form a Cauchy sequence for x in the domain.
+
+    For x ∈ D(∫ f dE), the sequence integralBounded(truncFun f n)(x) is Cauchy.
+    This follows from the identity ‖T_{f_m} x - T_{f_n} x‖² = ∫_{n<|f|≤m} |f|² dμ_{x,x}
+    (by PVM orthogonality of the supports) and the domain condition
+    ∫ |f|² dμ_{x,x} < ∞ (so the tail → 0). -/
+private theorem cauchySeq_truncIntegrals (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (x : H)
+    (hx : x ∈ (integralDomain E f : Set H)) :
+    CauchySeq (fun n =>
+      (integralBounded E (truncFun f n) (truncFun_bdd f n)) x) := by
   sorry
-  -- SORRY STATUS: Density of PVM integral domain
-  -- DIFFICULTY: Medium-Hard
-  -- STRATEGY: With the truncation-based definition of integralDomain, we need:
-  --   For any x ∈ H, the spectral truncations xₙ = E([-n,n])x satisfy:
-  --   1. xₙ ∈ integralDomain E f: need BddAbove of {‖∫ fTrunc_m dE · xₙ‖ | m}.
-  --      By PVM multiplicativity: ∫ g dE · E(S) = ∫ (g · 1_S) dE, so
-  --      ‖∫ fTrunc_m dE · E([-n,n])x‖ = ‖∫ (fTrunc_m · 1_{[-n,n]}) dE · x‖.
-  --      Since fTrunc_m · 1_{[-n,n]} is bounded by min(m, sup_{[-n,n]}|f|) ≤ m,
-  --      and the integralBounded operator norm ‖∫ g dE‖ ≤ ‖g‖∞, we get a bound.
-  --      The key identity ‖∫ g dE · x‖² = ∫ |g|² dμ_{x,x} shows this is
-  --      ≤ ‖x‖² for any g with ‖g‖∞ ≤ 1 (after rescaling).
-  --   2. xₙ → x: by PVM σ-additivity applied to the increasing union
-  --      ⋃ₙ [-n,n] = ℝ, so E([-n,n])x → E(ℝ)x = Ix = x.
-  --   DEPENDENCIES: Requires multiplicativity of PVM integration (from
-  --   sesquilinearFormOfBounded) and PVM σ-additivity for increasing unions.
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.5
-
-/-- The linear map defining ∫ f dE on its domain.
-
-    For x ∈ D(∫ f dE), (∫ f dE)x is the unique vector y ∈ H such that
-    ⟨z, y⟩ = ∫ f(λ) d⟨z, E(λ)x⟩ for all z ∈ H. Existence and uniqueness
-    follow from the Riesz representation theorem: for x in the domain,
-    z ↦ ∫ f(λ) d⟨z, E(λ)x⟩ is a bounded antilinear functional on H.
-
-    Reference: Reed & Simon Vol. I, Thm VIII.5. -/
-private noncomputable def integralLinearMap (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) : (integralDomain E f) →ₗ[ℂ] H :=
-  sorry
-  -- SORRY STATUS: Linear map for PVM integral
+  -- SORRY STATUS: Cauchy sequence of truncated PVM integrals
   -- DIFFICULTY: Hard
-  -- STRATEGY: For each x in the domain, the functional z ↦ ∫ f dμ_{z,x} is
-  --   bounded (by Cauchy-Schwarz: |∫ f dμ_{z,x}|² ≤ ‖z‖² · ∫ |f|² dμ_{x,x}).
-  --   By Riesz, there exists a unique y with ⟨z, y⟩ = ∫ f dμ_{z,x}.
-  --   Define (∫ f dE)x := y. Linearity follows from linearity of x ↦ μ_{z,x}.
+  -- STRATEGY: The sequence of norms ‖T_{f_n} x‖² is monotone and bounded
+  --   (domain condition). The difference T_{f_m} x - T_{f_n} x for m ≥ n
+  --   has squared norm = ‖T_{f_m} x‖² - ‖T_{f_n} x‖² (by PVM orthogonality:
+  --   the supports {n < |f| ≤ m} and {|f| ≤ n} are disjoint, so
+  --   integralBounded(f_m - f_n) and integralBounded(f_n) produce orthogonal
+  --   images). Since the norms converge, the differences → 0, giving Cauchy.
+  -- DEPENDENCIES: Requires linearity of integralBounded in f (to express
+  --   the difference as integralBounded(f_m - f_n)), and PVM multiplicativity
+  --   (integralBounded_comp) applied to indicator functions of disjoint sets
+  --   to establish orthogonality.
   -- REFERENCE: Reed & Simon Vol. I, Thm VIII.5
+
+private noncomputable def integralLinearMap (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) : (integralDomain E f) →ₗ[ℂ] H where
+  toFun x := limUnder Filter.atTop (fun n =>
+    (integralBounded E (truncFun f n) (truncFun_bdd f n)) (x : H))
+  map_add' x y := by
+    -- Linearity of limit: T_n(x + y) = T_n(x) + T_n(y) by CLM linearity,
+    -- so lim T_n(x + y) = lim T_n(x) + lim T_n(y) by uniqueness of limits.
+    obtain ⟨lx, hlx⟩ := cauchySeq_tendsto_of_complete
+      (cauchySeq_truncIntegrals E f x x.prop)
+    obtain ⟨ly, hly⟩ := cauchySeq_tendsto_of_complete
+      (cauchySeq_truncIntegrals E f y y.prop)
+    have hxy : Filter.Tendsto (fun n =>
+        (integralBounded E (truncFun f n) (truncFun_bdd f n))
+          ((x : H) + (y : H)))
+        Filter.atTop (nhds (lx + ly)) := by
+      simp_rw [map_add]; exact hlx.add hly
+    rw [show ((x + y : (integralDomain E f)) : H) = (x : H) + (y : H)
+      from rfl]
+    rw [hxy.limUnder_eq, hlx.limUnder_eq, hly.limUnder_eq]
+  map_smul' c x := by
+    obtain ⟨lx, hlx⟩ := cauchySeq_tendsto_of_complete
+      (cauchySeq_truncIntegrals E f x x.prop)
+    have hcx : Filter.Tendsto (fun n =>
+        (integralBounded E (truncFun f n) (truncFun_bdd f n))
+          (c • (x : H)))
+        Filter.atTop (nhds (c • lx)) := by
+      simp_rw [map_smul]; exact hlx.const_smul c
+    rw [show ((c • x : (integralDomain E f)) : H) = c • (x : H) from rfl]
+    rw [hcx.limUnder_eq, hlx.limUnder_eq, RingHom.id_apply]
 
 /-- Integration of an unbounded measurable function with respect to a PVM,
     yielding an unbounded operator: ∫ f dE.
