@@ -79,12 +79,24 @@ if os.path.isfile('CLAUDE.md'):
     with open('CLAUDE.md') as f:
         claude_md = f.read()[:50000]
 
+fun100 = ''
+if os.path.isfile('FUN-100-DONE.md'):
+    with open('FUN-100-DONE.md') as f:
+        fun100 = f.read()
+
+crazy200 = ''
+if os.path.isfile('CRAZY-200-DONE.md'):
+    with open('CRAZY-200-DONE.md') as f:
+        crazy200 = f.read()
+
 payload = {
     'sorry_db': sorry_db,
     'audit': audit_db,
     'build_status': os.environ.get('BUILD_STATUS', 'unknown'),
     'git_hash': os.environ.get('GIT_HASH', 'unknown'),
     'claude_md': claude_md,
+    'fun100': fun100,
+    'crazy200': crazy200,
 }
 with open(os.environ['PAYLOAD_FILE'], 'w') as f:
     json.dump(payload, f)
@@ -132,6 +144,11 @@ if [ -z "${SKIP_BRIDGE:-}" ]; then
 fi
 
 # Push ALL session journals with full markdown content (single bulk request)
+# Skip if SKIP_JOURNALS is set (used by start-session.sh — journals haven't changed)
+if [ -n "${SKIP_JOURNALS:-}" ]; then
+    echo "-> Skipping journal push (SKIP_JOURNALS set)"
+    exit 0
+fi
 echo "-> Pushing session journals..."
 # Use a temp file for the Python script to avoid bash double-quote escaping
 # issues with embedded \\n in curl -w and split() arguments.

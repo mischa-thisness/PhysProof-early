@@ -156,6 +156,8 @@ export async function handleApiRequest(request, env, path, url) {
         await env.PHYSPROOF.put("current-state", JSON.stringify(state));
         if (body.audit) await env.PHYSPROOF.put("audit-db", JSON.stringify(body.audit));
         if (body.claude_md) await env.PHYSPROOF.put("claude-md", body.claude_md);
+        if (body.fun100) await env.PHYSPROOF.put("fun100-done", body.fun100);
+        if (body.crazy200) await env.PHYSPROOF.put("crazy200-done", body.crazy200);
         await env.PHYSPROOF.put("last-sync", new Date().toISOString());
         const history = await env.PHYSPROOF.get("history", "json") || [];
         const stats = body.sorry_db?.stats || {};
