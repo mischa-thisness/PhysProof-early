@@ -104,6 +104,7 @@ gaps → Lean verifies NNs → Lean's kernel is BF-simulable → BF detects gaps
 import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import Mathlib.Analysis.Matrix.Spectrum
 
 set_option autoImplicit false
 
@@ -372,14 +373,23 @@ approximation.
 
 Reference: The spectral gap is well-defined and continuous as a function
 of the matrix entries (perturbation theory for eigenvalues). -/
-noncomputable def spectralGapMatrix {n : ℕ} (_H : Matrix (Fin n) (Fin n) ℝ)
-    (_hH : _H.IsHermitian) : ℝ :=
-  sorry
-  -- SORRY STATUS: Spectral gap of a Hermitian matrix
-  -- DIFFICULTY: Medium (requires eigenvalue computation)
-  -- STRATEGY: Compute eigenvalues λ₁ ≤ λ₂ ≤ ... ≤ λₙ via Mathlib's
-  --   `Matrix.IsHermitian.eigenvalues`, return λ₂ - λ₁ (or 0 if n ≤ 1)
-  -- REFERENCE: Reed & Simon Vol. IV, perturbation theory for eigenvalues
+noncomputable def spectralGapMatrix {n : ℕ} (H : Matrix (Fin n) (Fin n) ℝ)
+    (hH : H.IsHermitian) : ℝ :=
+  -- eigenvalues₀ : Fin (Fintype.card (Fin n)) → ℝ is antitone (decreasing order):
+  --   eigenvalues₀ 0 ≥ eigenvalues₀ 1 ≥ ... ≥ eigenvalues₀ (n-1)
+  -- The spectral gap is the second-smallest minus the smallest, i.e.
+  --   eigenvalues₀ (n-2) - eigenvalues₀ (n-1)    when n ≥ 2
+  --   0                                            when n ≤ 1
+  if h : 2 ≤ n then
+    let eigs := hH.eigenvalues₀
+    -- Reindex via the card identity: Fintype.card (Fin n) = n
+    let last : Fin (Fintype.card (Fin n)) :=
+      ⟨n - 1, by rw [Fintype.card_fin]; omega⟩
+    let secondLast : Fin (Fintype.card (Fin n)) :=
+      ⟨n - 2, by rw [Fintype.card_fin]; omega⟩
+    eigs secondLast - eigs last
+  else
+    0
 
 /-- The spectral gap function is continuous on the space of Hermitian matrices.
 
