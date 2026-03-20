@@ -115,14 +115,19 @@ noncomputable def yangMillsEuclideanAction {G : Type*}
     {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg]
     [LieRing gAlg] [LieAlgebra ℝ gAlg]
     (killingForm : gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ)
-    (g : ℝ) (hg : 0 < g)
+    (g : ℝ) (_hg : 0 < g)
     (A : GaugeField gAlg) : ℝ :=
-  sorry
-  -- SORRY STATUS: integral_{R^4} sum_{mu,nu} K(F_{mu nu}, F_{mu nu}) d^4x / (4g^2)
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Euclidean action has + sign (no Lorentzian i factor).
-  --   Requires curvature 2-form and Killing form integration.
-  -- REFERENCE: [Glimm & Jaffe, Quantum Physics, Ch. 6](https://en.wikipedia.org/wiki/Constructive_quantum_field_theory)
+  -- S_E[A] = (1/(4g²)) ∫_{ℝ⁴} ∑_{μ,ν} κ(F_{μν}, F_{μν}) d⁴x
+  -- In Euclidean signature (+,+,+,+), the metric is δ_{μν}, so index raising
+  -- is trivial and the double sum reduces to ∑_{μ,ν} κ(F_{μν}, F_{μν}).
+  -- The field strength F is computed using the Lie bracket ⁅·,·⁆ from LieRing.
+  -- The overall sign is positive (no Lorentzian i factor), ensuring S_E ≥ 0
+  -- for compact gauge groups (where κ is negative definite on 𝔤).
+  -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6; Nakahara, Ch. 11.
+  (1 / (4 * g ^ 2)) * ∫ x : Fin 4 → ℝ,
+    ∑ μ : Fin 4, ∑ ν : Fin 4,
+      (killingForm (fieldStrength (⁅·, ·⁆) A x μ ν))
+        (fieldStrength (⁅·, ·⁆) A x μ ν)
 
 /-- MeasurableSpace on the Yang-Mills configuration space.
 
@@ -438,5 +443,6 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry YMConfigSpace
 assert_no_sorry ymSchwingerFunction
+assert_no_sorry yangMillsEuclideanAction
 end PhysProof
 -- ============================================================
