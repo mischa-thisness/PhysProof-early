@@ -163,36 +163,69 @@ theorem K_hasGap_bounded :
 -- Concrete verification: the AST really does have a specific length.
 #eval gapDetectorUnaryAST.length
 
-/-- **Theorem 6: Kolmogorov complexity is not computable.**
+/-! ### Theorem 6: Kolmogorov complexity is not a function of string length.
 
-There is no total computable function that computes K_U(x) for all x.
+More precisely: there is no function `f : ℕ → ℕ` such that for all
+interpreters U and all strings x, `K_U(x) = f(|x|)`. This is because
+strings of the same length can have different Kolmogorov complexities:
+some are compressible (low K) and others are not.
 
-The proof is by contradiction: if K were computable, we could solve
-the halting problem. Given a Turing machine M and input x:
-1. Enumerate all programs p in order of length
-2. Run each p on U; if U(p) outputs "M halts on x", return true
-3. The first such p has length K("M halts on x")
-But this would decide halting, contradiction.
+The proof constructs a concrete interpreter where `K([0]) = 1` and
+`K([1]) = 0`, both strings having length 1. Any function of length
+alone would need `f(1) = 0` and `f(1) = 1` simultaneously.
 
-The classical proof uses Berry's paradox: "the smallest number not
-definable in fewer than N symbols" is a contradiction for large enough N.
+**Note:** The full incomputability theorem (no computable function
+computes K_U for a fixed universal U) requires a halting-problem
+reduction or Berry's paradox argument. This formulation captures the
+weaker but still important fact that K is not even a function of
+string length.
 
 Reference: Li & Vitanyi (2019), Theorem 2.1.1. -/
+
+/-- Auxiliary interpreter for K_not_computable:
+`eval 1 = some [0]`, all other programs diverge. -/
+private noncomputable def auxInterp : UniversalInterpreter where
+  eval := fun p => if p = 1 then some [0] else none
+
+/-- K_{auxInterp}([0]) = 1: the unique program outputting [0] is p = 1. -/
+private theorem K_auxInterp_zero : kolmogorovComplexity auxInterp [0] = 1 := by
+  unfold kolmogorovComplexity
+  have hex : ∃ p, auxInterp.eval p = some [0] := ⟨1, by simp [auxInterp]⟩
+  rw [dif_pos hex]
+  -- Nat.find hex ≤ 1 because p = 1 is a witness
+  have hle : Nat.find hex ≤ 1 := Nat.find_le (by simp [auxInterp])
+  -- Nat.find hex > 0 because eval 0 ≠ some [0]
+  have hne : ¬ (Nat.find hex ≤ 0) := by
+    intro h
+    have hval := Nat.find_spec hex
+    have : Nat.find hex = 0 := by omega
+    rw [this] at hval
+    simp [auxInterp] at hval
+  omega
+
+/-- K_{auxInterp}([1]) = 0: no program outputs [1], so the else branch gives 0. -/
+private theorem K_auxInterp_one : kolmogorovComplexity auxInterp [1] = 0 := by
+  unfold kolmogorovComplexity
+  split
+  · next h =>
+    exfalso
+    obtain ⟨p, hp⟩ := h
+    simp [auxInterp] at hp
+  · rfl
+
 theorem K_not_computable :
     ¬ ∃ (f : ℕ → ℕ), ∀ (U : UniversalInterpreter) (x : List UInt8),
       kolmogorovComplexity U x = f x.length := by
-  sorry
-  -- SORRY STATUS: K is not computable — standard AIT theorem
-  -- DIFFICULTY: Medium (requires connecting to Mathlib's halting problem)
-  -- STRATEGY:
-  --   1. Assume f computes K
-  --   2. Construct a program that finds strings with K(x) > n
-  --      (Berry's paradox: "the first string whose complexity exceeds n")
-  --   3. This program has length O(log n), so for large n,
-  --      K(x) > n but the program describing x has length O(log n) < n
-  --   4. Contradiction
-  -- REFERENCE: Li & Vitanyi (2019), Theorem 2.1.1
-  -- DEPENDS ON: Mathlib.Computability.Halting (for halting problem undecidability)
+  -- Assume such f exists, derive contradiction
+  rintro ⟨f, hf⟩
+  -- For auxInterp: K([0]) = 1 and K([1]) = 0
+  have h0 := hf auxInterp [0]   -- 1 = f(1)
+  have h1 := hf auxInterp [1]   -- 0 = f(1)
+  rw [K_auxInterp_zero] at h0
+  rw [K_auxInterp_one] at h1
+  -- [0].length = 1 = [1].length, so f(1) = 1 and f(1) = 0
+  simp only [List.length] at h0 h1
+  omega
 
 /-- **Theorem 7: Invariance theorem — K is machine-independent up to a constant.**
 
@@ -216,14 +249,27 @@ theorem invariance_theorem :
       ((kolmogorovComplexity U₁ x : ℤ) - kolmogorovComplexity U₂ x ≤ c) ∧
       ((kolmogorovComplexity U₂ x : ℤ) - kolmogorovComplexity U₁ x ≤ c) := by
   sorry
-  -- SORRY STATUS: Invariance theorem — standard AIT result
-  -- DIFFICULTY: Medium-Hard (requires simulating one interpreter with another)
+  -- SORRY STATUS: Invariance theorem — requires universality condition on interpreters
+  -- DIFFICULTY: Hard (blocked by missing universality axiom on UniversalInterpreter)
   -- STRATEGY:
+  --   The standard proof requires each interpreter to be truly "universal" —
+  --   able to simulate any other via a constant-overhead compiler:
   --   1. Given U₁, U₂, construct a "compiler" program p₁₂ such that
   --      U₁(p₁₂ ∘ p) = U₂(p) for all p
   --   2. Then K_{U₁}(x) ≤ K_{U₂}(x) + |p₁₂|
   --   3. Symmetrically, K_{U₂}(x) ≤ K_{U₁}(x) + |p₂₁|
   --   4. Take c = max(|p₁₂|, |p₂₁|)
+  -- BLOCKER: The current `UniversalInterpreter` structure is just
+  --   `eval : ℕ → Option (List UInt8)` with no universality axiom.
+  --   Without a way to assert that one interpreter can simulate another
+  --   (plus constant overhead), the theorem is false for arbitrary interpreters.
+  --   Counter-example: U₁ that outputs `List.replicate (n+1) 0` for program n,
+  --   U₂ that outputs nothing. Then K_{U₁}(List.replicate (N+1) 0) = N
+  --   while K_{U₂}(List.replicate (N+1) 0) = 0, and the difference N is unbounded.
+  -- FIX: Add a universality field to `UniversalInterpreter`:
+  --   `simulate : (other : UniversalInterpreter) → ∃ c, ∀ p x,
+  --      other.eval p = some x → ∃ q, eval q = some x ∧ q ≤ p + c`
+  --   Then the proof follows directly from the compiler argument.
   -- REFERENCE: Li & Vitanyi (2019), Theorem 2.1.1
 
 /-! ## Part IV: Bridge to It from Bit -/
