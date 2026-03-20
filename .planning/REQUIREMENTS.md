@@ -16,7 +16,7 @@
 ### Mobile
 
 - [x] **MOBILE-01**: All views are usable on screens down to 375px width (iPhone SE)
-- [ ] **MOBILE-02**: Graph view adapts layout for mobile (stacked or drawer-based detail panel)
+- [x] **MOBILE-02**: Graph view adapts layout for mobile (stacked or drawer-based detail panel)
 - [x] **MOBILE-03**: Navigation is accessible on mobile (no hidden-by-default critical controls)
 - [x] **MOBILE-04**: Touch targets are at least 44x44px on interactive elements
 - [x] **MOBILE-05**: Layout has no blank space or overflow issues on any viewport width
@@ -90,7 +90,7 @@
 | PERF-03 | Phase 06 | Complete |
 | PERF-04 | Phase 06 | Complete |
 | MOBILE-01 | Phase 07 | Complete |
-| MOBILE-02 | Phase 07 | Pending |
+| MOBILE-02 | Phase 07 | Complete |
 | MOBILE-03 | Phase 07 | Complete |
 | MOBILE-04 | Phase 07 | Complete |
 | MOBILE-05 | Phase 07 | Complete |
