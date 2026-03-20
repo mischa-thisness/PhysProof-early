@@ -192,14 +192,12 @@ export const COMPONENT_CSS = `
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 8px;
-    color: var(--text3);
+    font-size: 9px;
+    color: var(--amber);
     background: none;
     border: 1px solid var(--border);
     border-radius: 3px;
-    padding: 2px 8px;
-    min-height: 44px;
-    min-width: 44px;
+    padding: 4px 12px;
     cursor: pointer;
     font-family: inherit;
   }

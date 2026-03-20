@@ -582,24 +582,18 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 
 /* === PHONE TIER (<600px) — stacks with tablet rules above === */
 @media (max-width: 599px) {
-  /* Header: stack vertically */
-  .pp-header { flex-direction: column; align-items: flex-start !important; gap: 8px; }
-  .pp-header-left { gap: 10px !important; width: 100%; }
-  .pp-header-title { margin-top: 8px !important; margin-left: 0 !important; }
+  /* Header: compact on phone */
+  .pp-header { flex-direction: column; align-items: flex-start !important; gap: 4px; margin-bottom: 4px !important; }
+  .pp-header-left { gap: 6px !important; width: 100%; }
+  .pp-header-title { margin-top: 2px !important; margin-left: 0 !important; }
   .pp-header h1 { font-size: 20px !important; flex-wrap: wrap; }
   .pp-subtitle { font-size: 10px !important; }
 
-  /* Nav + search: full width, wrap below header */
-  .pp-header-nav {
-    margin-left: 0 !important; width: 100%;
-    flex-wrap: wrap; gap: 6px !important; justify-content: flex-start !important;
-  }
-  /* Hide top nav links and search on phone — bottom tab bar replaces them */
-  .pp-header-nav .nav-link { display: none; }
-  .search-bar { display: none !important; }
+  /* Hide nav links, search, and nav bar on phone — bottom tab bar replaces them */
+  .pp-header-nav { display: none !important; }
 
-  /* Stats: smaller, tighter */
-  .pp-stats { gap: 8px !important; margin-left: 0 !important; font-size: 12px; }
+  /* Stats: smaller, tighter, less margin, allow wrap for expanded extras */
+  .pp-stats { gap: 8px !important; margin-left: 0 !important; margin-top: 2px !important; font-size: 12px; flex-wrap: wrap !important; overflow-x: visible !important; }
   .pp-stat-value { font-size: 12px !important; }
   .pp-stat-label { font-size: 8px !important; }
   .pp-stat-sep { display: none; }
