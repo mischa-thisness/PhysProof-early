@@ -2153,5 +2153,7 @@ assert_no_sorry SpecialUnitaryGroup.liealgebra_dim
 -- adjointMatrix_det transitively depends on sorry'd SU(n) connected (n≥2)
 -- adjointMatrix_orthogonal and ker_subset_pair are sorry-free
 assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_orthogonal
+-- adjointMatrix_det transitively depends on sorry'd SU(n) connected
+-- ker_subset_pair transitively depends on adjointMatrix_det
 end PhysProof
 -- ============================================================

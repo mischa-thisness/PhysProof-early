@@ -1205,5 +1205,6 @@ assert_no_sorry StronglyContUnitaryGroup.generator
 -- stones_theorem_forward transitively depends on sorry'd spectral leaf sorrys
 -- spectralUnitaryGroup_map_add/zero, spectralUnitaryOp_inner_preserving/surjective
 -- are proved but transitively depend on sorry'd integralBounded_one/comp/adjoint
+-- These are proved but transitively depend on sorry'd integralBounded_one/comp
 end PhysProof
 -- ============================================================
