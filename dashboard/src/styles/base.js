@@ -566,9 +566,9 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 
 .empty { padding: 40px; text-align: center; color: var(--text3); font-size: 11px; }
 
-.wheeler-fierce-row { display:flex; align-items:center; justify-content:space-between; padding:6px 0; font-size:10px; color:var(--text-muted); }
+.wheeler-fierce-row { display:flex; align-items:center; justify-content:flex-start; gap:16px; padding:6px 0; font-size:10px; color:var(--text-muted); }
 .wheeler-fierce-row .wheeler-text { font-style:italic; cursor:pointer; }
-.wheeler-fierce-row .fierce-text { font-style:italic; letter-spacing:0.03em; white-space:nowrap; }
+.wheeler-fierce-row .fierce-text { font-style:italic; letter-spacing:0.03em; white-space:nowrap; margin-left:auto; padding-right:60px; }
 .hyper-flag { display:none; }
 
 /* ============================================================

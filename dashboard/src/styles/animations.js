@@ -16,7 +16,7 @@ export const ANIMATION_CSS = `
 /* Theme toggle FAB */
 .theme-toggle {
   position: fixed;
-  bottom: 20px;
+  bottom: 8px;
   right: 20px;
   z-index: 90;
   width: 40px;
