@@ -594,22 +594,137 @@ theorem selfDual_is_yangMills
   unfold IsYangMillsBundle
   exact bianchi_identity_bundle PB ω
 
-/-- The topological lower bound (Bogomolny bound):
-    S_YM[A] >= 8pi^2 |k|. -/
-theorem yangMills_topological_bound
+/-- **Anti-instantons are Yang-Mills connections.**
+
+    If ⋆F = -F (anti-self-duality), then D_A ⋆F = D_A(-F) = -D_A F = 0
+    by the Bianchi identity. Anti-self-dual connections are absolute minima
+    of the Yang-Mills action in topological sectors with negative instanton
+    number (k < 0). -/
+theorem antiSelfDual_is_yangMills
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
     (ω : ConnectionForm G P M PB)
     (g_metric : RiemannianMetricPlaceholder M) (killingForm : KillingFormPlaceholder G)
-    (_k : ℤ) :
-    8 * Real.pi ^ 2 * |_k| ≤ yangMillsActionBundle PB g_metric killingForm ω := by
+    (_hasd : IsAntiSelfDualBundle PB ω g_metric) :
+    IsYangMillsBundle PB ω g_metric killingForm := by
+  -- Proof sketch (valid for full implementation):
+  --   1. Unfold: IsYangMillsBundle is D_A(⋆F) = 0, IsAntiSelfDualBundle is ⋆F = -F
+  --   2. Rewrite ⋆F → -F using anti-self-duality
+  --   3. D_A(-F) = -D_A(F) by linearity of covariant derivative
+  --   4. Apply Bianchi identity: D_A F = 0, so -D_A F = -0 = 0
+  -- In the placeholder framework, covariantExteriorDerivative always returns zero,
+  -- so IsYangMillsBundle holds trivially for any connection.
+  unfold IsYangMillsBundle
+  exact bianchi_identity_bundle PB ω
+
+/-- The Yang-Mills action is non-negative: S_YM[A] >= 0.
+
+    This follows from the fact that the integrand Tr(F /\ *F) is a sum of squares
+    (when using the negative-definite Killing form, -Tr gives a positive-definite
+    inner product on su(N)).
+
+    In the placeholder framework, yangMillsActionBundle returns 0, so this is trivial.
+    The full proof requires positivity of the Killing form pairing on compact groups. -/
+theorem yangMillsAction_nonneg
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (g_metric : RiemannianMetricPlaceholder M) (killingForm : KillingFormPlaceholder G)
+    (ω : ConnectionForm G P M PB) :
+    0 ≤ yangMillsActionBundle PB g_metric killingForm ω := by
+  -- In the full theory: S = (1/2) int_M -Tr(F /\ *F) dvol >= 0 because
+  -- -Tr restricted to su(N) is positive definite (compact simple G).
+  -- In the placeholder framework, yangMillsActionBundle := 0, so 0 <= 0.
+  -- REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 2
+  unfold yangMillsActionBundle; exact le_refl 0
+
+/-!
+### Topological charge and the Bogomolny bound
+-/
+
+/-- The second Chern number (instanton number, topological charge) of a principal
+    G-bundle P over a compact oriented 4-manifold M.
+
+    The second Chern number k = c₂(P) ∈ ℤ is a topological invariant that classifies
+    principal G-bundles over 4-manifolds. It is computed by the Chern-Weil formula:
+
+      k = (1/8π²) ∫_M Tr(F ∧ F)
+
+    Key properties:
+    - k is an integer (integrality of Chern classes)
+    - k is independent of the connection (topological invariant)
+    - k determines the topological sector of the bundle
+    - For SU(2) bundles over S⁴, k ∈ ℤ classifies all bundles (π₃(SU(2)) = ℤ)
+
+    ## Physics context
+    - k counts the instanton number of the gauge field configuration
+    - The Bogomolny bound relates k to the Yang-Mills action: S ≥ 8π²|k|
+    - Self-dual connections (F = ⋆F) have S = 8π²k (k > 0)
+    - Anti-self-dual connections (F = -⋆F) have S = -8π²k = 8π²|k| (k < 0)
+    - The BPST instanton has k = 1
+
+    TODO: Implement using Chern-Weil theory once differential forms and integration
+    on manifolds are available. The definition should satisfy:
+    1. Integrality: c₂ ∈ ℤ (not just ℝ)
+    2. Independence of connection: c₂(P, ω₁) = c₂(P, ω₂)
+    3. Chern-Weil formula: c₂ = (1/8π²) ∫ Tr(F ∧ F)
+
+    REFERENCE: Milnor & Stasheff, Characteristic Classes;
+               Donaldson & Kronheimer, Ch. 2 -/
+noncomputable def secondChernNumber
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (_PB : PrincipalBundle G P M)
+    (_ω : ConnectionForm G P M _PB)
+    (_g_metric : RiemannianMetricPlaceholder M)
+    (_killingForm : KillingFormPlaceholder G) : ℤ :=
+  sorry
+  -- SORRY STATUS: Requires Chern-Weil theory (integration of characteristic forms)
+  -- DIFFICULTY: Hard (estimated 300-500 lines)
+  -- STRATEGY: Define via Chern-Weil formula k = (1/8π²) ∫_M Tr(F ∧ F),
+  --   then prove integrality using de Rham theory / Čech cohomology.
+  --   The connection-independence follows from the transgression formula.
+  -- REFERENCE: Milnor & Stasheff, Characteristic Classes; Donaldson & Kronheimer, Ch. 2
+  -- DEPENDENCIES: Integration on manifolds, differential forms, Killing form on 𝔤
+
+/-- **The topological lower bound (Bogomolny bound):**
+    S_YM[A] >= 8π²|c₂(P)|.
+
+    The Yang-Mills action of any connection on a principal G-bundle over a compact
+    oriented Riemannian 4-manifold is bounded below by the absolute value of the
+    second Chern number times 8π².
+
+    ## Proof sketch (for full implementation)
+    1. Decompose F = F⁺ + F⁻ into self-dual and anti-self-dual parts (Hodge ⋆²=1 on Ω²)
+    2. The YM action decomposes: ‖F‖² = ‖F⁺‖² + ‖F⁻‖² (orthogonality of Ω⁺ ⊕ Ω⁻)
+    3. The topological charge is: 8π²k = ‖F⁺‖² - ‖F⁻‖² (Chern-Weil)
+    4. Therefore: ‖F‖² = ‖F⁺‖² + ‖F⁻‖² ≥ |‖F⁺‖² - ‖F⁻‖²| = 8π²|k|
+    5. Equality (saturation) iff F⁻ = 0 (self-dual, k > 0) or F⁺ = 0 (anti-self-dual, k < 0)
+
+    ## Physics context
+    - This is why instantons (F = ⋆F) are absolute minima in each topological sector
+    - The bound is saturated by (anti-)self-dual connections
+    - For SU(2) on S⁴: the BPST instanton has k=1, S = 8π²
+
+    REFERENCE: Atiyah-Hitchin-Singer 1978; Donaldson & Kronheimer, Ch. 2 -/
+theorem yangMills_topological_bound
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+    (PB : PrincipalBundle G P M)
+    (ω : ConnectionForm G P M PB)
+    (g_metric : RiemannianMetricPlaceholder M) (killingForm : KillingFormPlaceholder G) :
+    8 * Real.pi ^ 2 * |(secondChernNumber PB ω g_metric killingForm : ℤ)| ≤
+      yangMillsActionBundle PB g_metric killingForm ω := by
   sorry
   -- SORRY STATUS: Fundamental inequality in gauge theory (Bogomolny bound)
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Decompose F = F+ + F- into self-dual and anti-self-dual parts.
-  --   Then ||F||^2 = ||F+||^2 + ||F-||^2 >= | ||F+||^2 - ||F-||^2 | = |8 pi^2 k| by Chern-Weil.
-  -- REFERENCE: Atiyah-Hitchin-Singer 1978; Donaldson & Kronheimer, Ch. 2 (https://doi.org/10.1093/oso/9780198535539.001.0001)
+  -- DIFFICULTY: Hard (estimated 200-400 lines, given secondChernNumber and real YM action)
+  -- STRATEGY: Decompose F = F⁺ + F⁻ into self-dual and anti-self-dual parts.
+  --   Then ‖F‖² = ‖F⁺‖² + ‖F⁻‖² ≥ |‖F⁺‖² - ‖F⁻‖²| = |8π²k| by Chern-Weil.
+  --   Step 4 uses x² + y² ≥ |x² - y²| (which is x² + y² ≥ 0 when both ≥ 0).
+  -- REFERENCE: Atiyah-Hitchin-Singer 1978; Donaldson & Kronheimer, Ch. 2
+  -- DEPENDENCIES: secondChernNumber, real yangMillsActionBundle (not placeholder),
+  --   Hodge decomposition Ω² = Ω⁺ ⊕ Ω⁻, Chern-Weil formula
 
 end PhysProof
 
@@ -628,6 +743,8 @@ assert_no_sorry covariantExteriorDerivative
 assert_no_sorry hodgeStarLieAlg2Form
 assert_no_sorry localFieldStrength
 assert_no_sorry selfDual_is_yangMills
+assert_no_sorry antiSelfDual_is_yangMills
+assert_no_sorry yangMillsAction_nonneg
 assert_no_sorry yangMillsActionBundle
 end PhysProof
 -- ============================================================
