@@ -1,7 +1,7 @@
 # Requirements: PhysProof Dashboard v3.0
 
 **Defined:** 2026-03-20
-**Core Value:** Fast, readable, and usable on any device — linking formal proofs to their scientific foundations
+**Core Value:** Fast, readable, and usable on any device -- linking formal proofs to their scientific foundations
 
 ## v3.0 Requirements
 
@@ -29,7 +29,7 @@
 
 - **REF-09**: DOI metadata enrichment via CrossRef API (auto-fill author/year/title)
 - **REF-10**: Reference search/filter in dashboard (find all nodes citing a specific paper)
-- **REF-11**: Reference graph visualization (papers → lean files bipartite graph)
+- **REF-11**: Reference graph visualization (papers -> lean files bipartite graph)
 
 ## Out of Scope
 
@@ -45,24 +45,24 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| REF-01 | TBD | Pending |
-| REF-02 | TBD | Pending |
-| REF-03 | TBD | Pending |
-| REF-04 | TBD | Pending |
-| REF-05 | TBD | Pending |
-| REF-06 | TBD | Pending |
-| REF-07 | TBD | Pending |
-| REF-08 | TBD | Pending |
-| FIX-01 | TBD | Pending |
-| OG-01 | TBD | Pending |
-| FONT-01 | TBD | Pending |
-| TOUCH-01 | TBD | Pending |
+| REF-01 | Phase 09 | Pending |
+| REF-02 | Phase 09 | Pending |
+| REF-03 | Phase 09 | Pending |
+| REF-04 | Phase 09 | Pending |
+| REF-05 | Phase 10 | Pending |
+| REF-06 | Phase 11 | Pending |
+| REF-07 | Phase 11 | Pending |
+| REF-08 | Phase 11 | Pending |
+| FIX-01 | Phase 10 | Pending |
+| OG-01 | Phase 10 | Pending |
+| FONT-01 | Phase 10 | Pending |
+| TOUCH-01 | Phase 10 | Pending |
 
 **Coverage:**
 - v3.0 requirements: 12 total
-- Mapped to phases: 0
-- Unmapped: 12
+- Mapped to phases: 12
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-20*
-*Last updated: 2026-03-20 after initial definition*
+*Last updated: 2026-03-20 after roadmap creation*
