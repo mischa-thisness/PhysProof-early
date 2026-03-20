@@ -48,7 +48,11 @@ Plans:
   3. All three views (graph, live, learn) render correctly in both themes -- no hardcoded dark-only colors leaking through
   4. SVG graph idle CPU usage stays below 5% (rainbow-flow, node-spin-color, ant swarm fixed)
   5. Fonts load without blocking first paint (no layout shift from font swap)
-**Plans**: TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 06-01-PLAN.md -- Theme infrastructure: light-dark() CSS vars, FOUC prevention, toggle button, async fonts
+- [ ] 06-02-PLAN.md -- Color migration: hex-to-var() in base.js/shell.js, GPU animation rewrites, visual verification
 
 ### Phase 07: Mobile Responsiveness
 **Goal**: The dashboard is fully usable on phones and tablets
@@ -80,10 +84,10 @@ Plans:
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 05. Architecture + Performance Foundation | 2/2 | Complete   | 2026-03-19 | - |
-| 06. Theming + Animation Performance | v2.0 | 0/TBD | Not started | - |
+| 06. Theming + Animation Performance | v2.0 | 0/2 | Planned | - |
 | 07. Mobile Responsiveness | v2.0 | 0/TBD | Not started | - |
 | 08. Accessibility + SEO | v2.0 | 0/TBD | Not started | - |
 
 ---
 *Roadmap created: 2026-03-19*
-*Last updated: 2026-03-19*
+*Last updated: 2026-03-20*
