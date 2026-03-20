@@ -457,7 +457,7 @@ theorem digital_physics_bootstrap :
     -- The It-from-Bit theorem has a correct type signature
     -- (this is verified by the kernel right now, as you read this)
     (∀ (spec : FiniteSpectrum) (fuel : ℕ)
-        (hfuel : (encodeUnary spec).length * 20 + 1200 ≤ fuel),
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
       (∃ Δ : ℕ, FiniteSpectrumHasGap spec Δ) ↔
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1])
     →
@@ -549,7 +549,7 @@ theorem universe_is_typechecker :
     (∀ r ∈ rules, (reductionPhysicsCorrespondence r).length > 0) ∧
     -- ...forming a self-consistent bootstrap with BF gap detection.
     (∀ (spec : FiniteSpectrum) (fuel : ℕ)
-        (hfuel : (encodeUnary spec).length * 20 + 1200 ≤ fuel),
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
       (∃ Δ : ℕ, FiniteSpectrumHasGap spec Δ) ↔
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1]) := by
   refine ⟨{.beta, .delta, .iota, .zeta, .eta}, ?_, ?_, ?_, ?_⟩

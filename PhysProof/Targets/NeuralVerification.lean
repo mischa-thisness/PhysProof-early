@@ -479,7 +479,7 @@ is a self-consistent computational loop for detecting spectral gaps. -/
 theorem neural_simulation_thesis :
     -- The It-from-Bit theorem for discrete spectra
     (∀ (spec : FiniteSpectrum) (fuel : ℕ)
-        (hfuel : (encodeUnary spec).length * 20 + 1200 ≤ fuel),
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
       (∃ Δ : ℕ, FiniteSpectrumHasGap spec Δ) ↔
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1])
     →
