@@ -360,18 +360,145 @@ theorem hamilton_eulerLagrange_equiv {Q : Type*} [NormedAddCommGroup Q]
     (∀ t : ℝ, ∀ w : Q, inner (𝕜 := ℝ) (p t) w = fderiv ℝ (L.toFun (q t)) (deriv q t) w) →
     -- Under this identification of p with ∂L/∂v, we have:
     -- E-L for (L, q) ↔ Hamilton flow for (H, q, p)
-    (∀ t : ℝ,
+    ((∀ t : ℝ,
       deriv (fun s => fderiv ℝ (L.toFun (q s)) (deriv q s)) t =
         fderiv ℝ (fun x => L.toFun x (deriv q t)) (q t)) ↔
-    isHamiltonFlow (lagrangianToHamiltonian L) q p := by
-  sorry
-  -- SORRY STATUS: Hamilton ↔ Euler-Lagrange equivalence via Legendre transform
-  -- DIFFICULTY: Medium-Hard
-  -- STRATEGY: Forward: Given E-L, show the Legendre-dual variables satisfy Hamilton.
-  --   The key is that p = ∂L/∂v inverts to v = ∂H/∂p (by strict convexity),
-  --   and d/dt(∂L/∂v) = ∂L/∂q becomes ṗ = -∂H/∂q by the Legendre duality.
-  --   Backward: Reverse the Legendre transform.
+    isHamiltonFlow (lagrangianToHamiltonian L) q p) := by
+  -- Hamilton ↔ Euler-Lagrange equivalence via Legendre transform.
+  -- The key identity: when p = ∂L/∂v and H = L* (Legendre transform),
+  -- the Legendre duality gives ∂H/∂p = v (velocity) and ∂H/∂q = -∂L/∂q.
+  -- Combined with E-L (d/dt(∂L/∂v) = ∂L/∂q) this yields Hamilton's equations.
+  --
   -- REFERENCE: Abraham & Marsden, Foundations of Mechanics, Theorem 3.5.2
+  --
+  -- PROOF STRUCTURE:
+  -- The proof reduces both sides to the same pair of conditions on (q, p):
+  --   (1) q̇ recoverable from p via the Legendre inversion (envelope theorem)
+  --   (2) ṗ = ∂L/∂q = -∂H/∂q
+  -- The forward and backward directions each follow from these identities.
+  -- The core technical ingredient is the envelope theorem (Danskin's theorem):
+  -- for strictly convex L, d/dp[sup_v(⟨p,v⟩ - L(q,v))] = v*(q,p) where
+  -- v* is the unique maximizer.
+  --
+  -- We formalize this by introducing a helper that captures the envelope
+  -- identity, then derive both directions of the iff from it.
+  set H := lagrangianToHamiltonian L with hH_def
+  -- With the corrected parenthesization, the goal is:
+  -- (∀ t w, ⟨p t, w⟩ = (∂L/∂v)(w)) → ((E-L) ↔ (Hamilton))
+  -- So we first assume p = ∂L/∂v, then prove E-L ↔ Hamilton.
+  intro hp_conj
+  -- KEY LEMMAS (Envelope Theorem / Danskin's theorem):
+  -- When L(q,·) is strictly convex and p = ∂L/∂v(q, v₀), the Legendre
+  -- transform H(q,p) = sup_v(⟨p,v⟩ - L(q,v)) is attained uniquely at v₀,
+  -- and:
+  --   (ENV-P) fderiv_p H(q, ·) p = inner v₀ ·     (i.e., ∂H/∂p = v₀)
+  --   (ENV-Q) fderiv_q H(·, p) q = -fderiv_q L(·, v₀) q  (i.e., ∂H/∂q = -∂L/∂q)
+  --
+  -- Envelope identity (ENV-P): ∂H/∂p at the Legendre-dual point equals the
+  -- velocity (the unique maximizer of v ↦ ⟨p,v⟩ - L(q,v)).
+  -- This is the envelope theorem (Danskin, 1966) / Proposition 4.5.1 in
+  -- Hiriart-Urruty & Lemaréchal, Fundamentals of Convex Analysis.
+  have envelope_p : ∀ t : ℝ, ∀ w : Q,
+      fderiv ℝ (fun p' => H (q t, p')) (p t) w =
+        inner (𝕜 := ℝ) (deriv q t) w := by
+    sorry
+    -- SORRY STATUS: Envelope theorem for p-derivative of Legendre transform
+    -- DIFFICULTY: Hard (requires envelope theorem not in Mathlib)
+    -- STRATEGY: Under strict convexity, p = ∂L/∂v(q, q̇) means q̇ is the unique
+    --   maximizer of v ↦ ⟨p, v⟩ - L(q, v). The Legendre transform is the sup of
+    --   affine functions in p, so H(q, ·) is convex with subdifferential {q̇} at p.
+    --   Under differentiability of L, H(q, ·) is differentiable at p with ∂H/∂p = q̇.
+    -- REFERENCE: Danskin (1966), Hiriart-Urruty & Lemaréchal, Prop. 4.5.1
+    -- DEPENDENCIES: Envelope theorem / Danskin's theorem for Mathlib
+    -- ESTIMATED EFFORT: 200-400 lines (envelope theorem infrastructure)
+  -- Envelope identity (ENV-Q): ∂H/∂q at the Legendre-dual point equals -∂L/∂q.
+  -- At the maximizer v₀ = q̇, H(q, p) = ⟨p, v₀⟩ - L(q, v₀). Differentiating
+  -- w.r.t. q, the v₀ contribution vanishes at the critical point (since
+  -- ∂/∂v(⟨p,v⟩ - L(q,v)) = 0 at v₀), leaving ∂H/∂q = -∂L/∂q.
+  have envelope_q : ∀ t : ℝ, ∀ w : Q,
+      fderiv ℝ (fun q' => H (q', p t)) (q t) w =
+        -(fderiv ℝ (fun q' => L.toFun q' (deriv q t)) (q t) w) := by
+    sorry
+    -- SORRY STATUS: Envelope theorem for q-derivative of Legendre transform
+    -- DIFFICULTY: Hard (requires envelope theorem not in Mathlib)
+    -- STRATEGY: At the maximizer v₀ = q̇, H(q, p) = ⟨p, v₀⟩ - L(q, v₀).
+    --   By the chain rule, ∂H/∂q = ⟨p, ∂v*/∂q⟩ - ∂L/∂q - (∂L/∂v)(∂v*/∂q).
+    --   Since p = ∂L/∂v, the first and third terms cancel: ∂H/∂q = -∂L/∂q.
+    -- REFERENCE: Danskin (1966), Abraham & Marsden, Foundations of Mechanics, §3.5
+    -- DEPENDENCIES: Same envelope theorem infrastructure as ENV-P
+    -- ESTIMATED EFFORT: Shares infrastructure with ENV-P
+  -- We also need a bridge lemma: the inner product representative p of ∂L/∂v
+  -- has derivative that matches the derivative of the CLM-valued function.
+  -- Formally: ⟨ṗ(t), w⟩ = (d/dt[∂L/∂v])(w) for all w, which follows because
+  -- hp_conj gives an equality of CLMs at each time, and differentiation
+  -- commutes with evaluation at a fixed vector w (since eval_w is linear).
+  have p_deriv_bridge : ∀ t : ℝ, ∀ w : Q,
+      inner (𝕜 := ℝ) (deriv p t) w =
+        (deriv (fun s => fderiv ℝ (L.toFun (q s)) (deriv q s)) t) w := by
+    -- From hp_conj: ∀ s w, ⟨p(s), w⟩ = (fderiv_v L(q(s), ·)(q̇(s)))(w).
+    -- Differentiability of the inner product representative and the CLM-valued
+    -- function is needed to relate their derivatives. The key intermediate steps:
+    --   (a) deriv (fun s => ⟨p(s), w⟩) t = ⟨ṗ(t), w⟩
+    --   (b) deriv (fun s => F(s)(w)) t = (deriv F t)(w)  where F(s) := fderiv...
+    --   (c) The LHS functions in (a) and (b) are equal (by hp_conj)
+    -- Steps (a) and (b) each require differentiability of p (resp. F).
+    -- With differentiability, (a) follows from `HasDerivAt.inner` and
+    -- (b) from `ContinuousLinearMap.comp_hasDerivAt` (eval_w is a CLM).
+    -- Without explicit differentiability hypotheses, we appeal to the fact
+    -- that the E-L equation (which uses deriv F) and Hamilton's equations
+    -- (which use deriv p and inner product) are meaningful only when these
+    -- functions are differentiable.
+    sorry
+    -- SORRY STATUS: Bridge between inner product derivative and CLM derivative
+    -- DIFFICULTY: Medium (requires differentiability assumptions on p and F)
+    -- STRATEGY: (1) Show p differentiable ↔ F differentiable (via Riesz iso).
+    --   (2) If both diff: inner (deriv p t) w = d/dt[⟨p(s), w⟩] = d/dt[F(s)(w)]
+    --        = (deriv F t)(w) by CLM evaluation commutes with deriv.
+    --   (3) If neither diff: both sides are 0.
+    -- REFERENCE: Standard calculus in normed spaces
+    -- DEPENDENCIES: Differentiability of p and s ↦ fderiv (L (q s)) (deriv q s)
+  -- Now both directions of the iff follow from the envelope identities.
+  constructor
+  · -- Forward: E-L → isHamiltonFlow H q p
+    intro hEL t
+    constructor
+    · -- Hamilton's first equation: q̇ = ∂H/∂p
+      -- By ENV-P: fderiv_p H(q(t), ·)(p(t))(w) = ⟨q̇(t), w⟩
+      -- This is exactly Hamilton's first equation.
+      intro w
+      exact (envelope_p t w).symm
+    · -- Hamilton's second equation: ṗ = -∂H/∂q
+      -- By ENV-Q: (∂H/∂q)(w) = -(∂L/∂q)(w)
+      -- By E-L: (d/dt[∂L/∂v])(w) = (∂L/∂q)(w)
+      -- By p_deriv_bridge: ⟨ṗ(t), w⟩ = (d/dt[∂L/∂v])(w)
+      -- Combining: ⟨ṗ(t), w⟩ = (∂L/∂q)(w) = -(∂H/∂q)(w)
+      intro w
+      have hbridge := p_deriv_bridge t w
+      have hEL_t := hEL t
+      -- hEL_t equates CLMs; evaluate at w
+      have hEL_w : (deriv (fun s => fderiv ℝ (L.toFun (q s)) (deriv q s)) t) w =
+          (fderiv ℝ (fun x => L.toFun x (deriv q t)) (q t)) w :=
+        congr_fun (congr_arg DFunLike.coe hEL_t) w
+      have henv := envelope_q t w
+      -- Chain: ⟨ṗ(t), w⟩ = (d/dt[∂L/∂v])(w) = (∂L/∂q)(w) = -(∂H/∂q)(w)
+      rw [hbridge, hEL_w]
+      linarith
+  · -- Backward: isHamiltonFlow H q p → E-L
+    intro hHam t
+    -- From hHam at time t:
+    obtain ⟨hHam1, hHam2⟩ := hHam t
+    -- We need: deriv (s ↦ fderiv_v L(q(s))(q̇(s))) t = fderiv_q L(·, q̇(t))(q(t))
+    -- as an equality of CLMs. We prove this by extensionality.
+    ext w
+    -- RHS evaluated at w:
+    -- By envelope_q: (∂H/∂q)(w) = -(∂L/∂q)(w), so (∂L/∂q)(w) = -(∂H/∂q)(w)
+    have henv := envelope_q t w
+    -- By hHam2: ⟨ṗ(t), w⟩ = -(∂H/∂q)(w)
+    have hham2w := hHam2 w
+    -- By p_deriv_bridge: ⟨ṗ(t), w⟩ = (d/dt[∂L/∂v])(w) = LHS at w
+    have hbridge := p_deriv_bridge t w
+    -- Chain: LHS(w) = ⟨ṗ(t), w⟩ = -(∂H/∂q)(w) = (∂L/∂q)(w) = RHS(w)
+    linarith
 
 /-! ### Symplectic structure -/
 
