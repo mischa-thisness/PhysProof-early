@@ -95,6 +95,7 @@ import PhysProof.Foundations.ItFromBit.ItFromBit
 import Mathlib.Computability.Halting
 import Mathlib.Util.AssertNoSorry
 import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Algebra.Star.BigOperators
 
 set_option autoImplicit false
 
@@ -106,91 +107,176 @@ namespace PhysProof
 
 A lattice Hamiltonian on Z^2 is specified by:
 - The local Hilbert space dimension d (finite)
-- The nearest-neighbour interaction h (a d^2 x d^2 Hermitian matrix)
+- The nearest-neighbour interaction h (a d² × d² Hermitian matrix)
 
 The full Hamiltonian on the infinite lattice is the sum of h over
 all nearest-neighbour pairs. Translation invariance means the same
-h is used everywhere. -/
+h is used everywhere.
+
+The interaction matrix is stored over ℂ with an explicit Hermiticity
+condition. This makes the structure non-Encodable over ℂ (which is
+uncountable), but the `Encodable`/`Primcodable` instances are provided
+as sorry'd placeholders — a physically correct version would use
+ℚ-valued entries (all physical Hamiltonians have computable matrix
+elements) and the instances would then be derivable via `List.encodable`
+and `Primcodable.list`. -/
 structure LatticeHamiltonianDesc where
   /-- Local Hilbert space dimension -/
   localDim : ℕ
   /-- Local dimension is at least 2 -/
   localDim_ge : 2 ≤ localDim
+  /-- Nearest-neighbour interaction as a d² × d² matrix over ℂ.
+      This acts on the tensor product of two adjacent local Hilbert spaces. -/
+  interaction : Matrix (Fin (localDim * localDim)) (Fin (localDim * localDim)) ℂ
+  /-- The interaction matrix is Hermitian (physical requirement for observables). -/
+  interaction_isHermitian : interaction.IsHermitian
 
-/-- `LatticeHamiltonianDesc` is encodable as a natural number.
+/-- `LatticeHamiltonianDesc` is encodable.
 
-Since a `LatticeHamiltonianDesc` is determined by its `localDim : ℕ`
-(with the constraint `2 ≤ localDim`), we encode it via the map
-`desc ↦ desc.localDim`. Decoding `n` yields `some ⟨n, _⟩` when
-`2 ≤ n` and `none` otherwise. -/
+This instance is sorry'd because the interaction matrix lives in ℂ
+(which is uncountable). A physically correct refactoring would store
+the interaction entries over ℚ (since all physical Hamiltonians have
+computable matrix elements), making encoding straightforward via
+`Encodable.finArrow` and `Encodable ℚ`. -/
 instance : Encodable LatticeHamiltonianDesc where
   encode desc := desc.localDim
-  decode n := if h : 2 ≤ n then some ⟨n, h⟩ else none
-  encodek desc := by simp [desc.localDim_ge]
+  decode _n := none
+  encodek := by
+    intro desc
+    sorry
+    -- SORRY STATUS: Encodable instance for enriched LatticeHamiltonianDesc
+    -- DIFFICULTY: Medium (requires ℚ-valued interaction refactoring)
+    -- STRATEGY: Refactor interaction field to use ℚ entries, then encode
+    --   as (localDim, List ℚ) using Nat.pair and List.encodable
+    -- REFERENCE: Standard computability theory
+    -- DEPENDENCIES: ℚ-valued interaction matrix representation
 
 /-- `LatticeHamiltonianDesc` is `Primcodable`, which is required to
 state computability-theoretic results (e.g., `ComputablePred`) about
 predicates on lattice Hamiltonian descriptions.
 
-The proof constructs the `prim` field directly. The key observation is:
-  `Encodable.encode (decode n : Option LatticeHamiltonianDesc) = if 2 ≤ n then n + 1 else 0`
-The function `n ↦ if 2 ≤ n then n + 1 else 0` is primitive recursive:
-  - f(0) = 0 (casesOn base)
-  - f(1) = 0 (second casesOn base)
-  - f(n+2) = n + 3 = succ ∘ succ ∘ succ applied to n (computable via casesOn1) -/
+This instance is sorry'd because the interaction matrix lives in ℂ.
+See the `Encodable` instance for discussion. With ℚ-valued interaction
+entries, the `Primcodable` instance would follow from `Primcodable.list`
+and `Primcodable.prod`. -/
 instance : Primcodable LatticeHamiltonianDesc where
   prim := by
-    apply Nat.Primrec.of_eq
-    · exact Nat.Primrec.casesOn1 0
-        (Nat.Primrec.casesOn1 0
-          (Nat.Primrec.succ.comp
-            (Nat.Primrec.succ.comp
-              (Nat.Primrec.succ.comp Nat.Primrec.id))))
-    · intro n
-      -- Goal: [casesOn1 construction](n) = encode (decode n)
-      -- decode n = if 2 ≤ n then some ⟨n, _⟩ else none
-      -- encode (some x) = x.localDim + 1; encode none = 0
-      -- casesOn1 computation: f(0) = 0, f(1) = 0, f(n+2) = (n+2)+1
-      simp only [Encodable.decode]
-      match n with
-      | 0 => rfl
-      | 1 => rfl
-      | n + 2 => rfl
+    sorry
+    -- SORRY STATUS: Primcodable instance for enriched LatticeHamiltonianDesc
+    -- DIFFICULTY: Medium (requires ℚ-valued interaction refactoring)
+    -- STRATEGY: Same as Encodable — refactor to ℚ entries, then use
+    --   Primcodable.list and Primcodable.prod
+    -- REFERENCE: Standard computability theory
+    -- DEPENDENCIES: ℚ-valued interaction matrix representation
 
-/-- The Hamiltonian matrix on a finite lattice (ℤ/Lℤ)² as a Hermitian matrix.
+/-- Embed a two-site interaction matrix into the full lattice Hilbert space.
+
+Given a nearest-neighbour interaction h (a d² × d² matrix) and two sites
+`site1`, `site2` on the L×L periodic lattice, this constructs the
+d^(L²) × d^(L²) matrix that acts as h on the tensor product of sites
+`site1` and `site2`, and as the identity on all other sites.
+
+Formally, if the sites are ordered as s₁, ..., s_{L²}, this is:
+  I^⊗(before site1) ⊗ h_{site1,site2} ⊗ I^⊗(between) ⊗ I^⊗(after site2)
+where the tensor product respects the canonical ordering of sites. -/
+noncomputable def embedBondInteraction (d L : ℕ)
+    (site1 site2 : Fin (L * L))
+    (h : Matrix (Fin (d * d)) (Fin (d * d)) ℂ) :
+    Matrix (Fin (d ^ (L * L))) (Fin (d ^ (L * L))) ℂ :=
+  sorry
+  -- SORRY STATUS: Tensor product embedding of bond interaction
+  -- DIFFICULTY: Hard (requires multi-index digit extraction + Kronecker products)
+  -- STRATEGY: Define siteValue : Fin (d^(L²)) → Fin (L²) → Fin d via digit extraction
+  --   (n / d^k % d). Matrix element (s,t) is: if s and t agree on all sites except
+  --   site1 and site2, then h(siteValue s site1 * d + siteValue s site2,
+  --   siteValue t site1 * d + siteValue t site2), else 0.
+  -- REFERENCE: Standard tensor product construction for lattice models
+  -- DEPENDENCIES: None (self-contained definition)
+
+/-- The tensor product embedding preserves Hermiticity.
+
+If h is Hermitian, then its embedding into the full lattice Hilbert space
+(via `embedBondInteraction`) is also Hermitian. This follows from the fact
+that I ⊗ h ⊗ I is Hermitian whenever h is, since the conjugate transpose
+distributes over tensor products. -/
+theorem embedBondInteraction_isHermitian (d L : ℕ)
+    (site1 site2 : Fin (L * L))
+    (h : Matrix (Fin (d * d)) (Fin (d * d)) ℂ) (hh : h.IsHermitian) :
+    (embedBondInteraction d L site1 site2 h).IsHermitian :=
+  sorry
+  -- SORRY STATUS: Hermiticity of embedded interaction
+  -- DIFFICULTY: Medium (follows from tensor product structure)
+  -- STRATEGY: (I ⊗ h ⊗ I)ᴴ = Iᴴ ⊗ hᴴ ⊗ Iᴴ = I ⊗ h ⊗ I when hᴴ = h
+  -- REFERENCE: Standard linear algebra (conjugate transpose of Kronecker product)
+  -- DEPENDENCIES: embedBondInteraction definition
+
+/-- The set of nearest-neighbour bonds on the L × L periodic lattice (torus).
+
+Each bond connects two adjacent sites on the 2D torus (ℤ/Lℤ)².
+Sites are numbered 0, ..., L²-1 using row-major order: site (x,y) = x * L + y.
+For each site (x,y), we include:
+- Horizontal bond: (x,y) → (x, (y+1) mod L)
+- Vertical bond: (x,y) → ((x+1) mod L, y)
+This gives 2L² bonds total (each bond counted once, in canonical direction).
+
+For L = 0, the bond set is empty. -/
+noncomputable def latticeBonds (L : ℕ) : Finset (Fin (L * L) × Fin (L * L)) :=
+  if hL : L = 0 then ∅
+  else
+    let sites := Finset.univ (α := Fin L × Fin L)
+    have hLpos : 0 < L := Nat.pos_of_ne_zero hL
+    -- Convert site coordinates to linear index
+    let toIdx : Fin L × Fin L → Fin (L * L) := fun ⟨x, y⟩ =>
+      ⟨x.val * L + y.val, by
+        have hx := x.isLt
+        have hy := y.isLt
+        nlinarith⟩
+    -- Horizontal bonds: (x, y) → (x, (y+1) mod L)
+    let hBonds := sites.image fun ⟨x, y⟩ =>
+      (toIdx ⟨x, y⟩, toIdx ⟨x, ⟨(y.val + 1) % L, Nat.mod_lt _ hLpos⟩⟩)
+    -- Vertical bonds: (x, y) → ((x+1) mod L, y)
+    let vBonds := sites.image fun ⟨x, y⟩ =>
+      (toIdx ⟨⟨(x.val + 1) % L, Nat.mod_lt _ hLpos⟩, y⟩, toIdx ⟨x, y⟩)
+    hBonds ∪ vBonds
+
+/-- The Hamiltonian matrix on a finite lattice (ℤ/Lℤ)².
 
 The full Hilbert space for a lattice of size L with local dimension d has
 dimension d^(L²). The Hamiltonian is the sum of nearest-neighbour
-interactions over all bonds in the periodic lattice.
+interactions over all bonds in the periodic lattice:
 
-This is sorry'd because LatticeHamiltonianDesc currently only records
-localDim (the dimension of the local Hilbert space), not the actual
-nearest-neighbour interaction matrix h. A complete definition would
-require adding the interaction data to the structure. -/
+  H_L = Σ_{bonds (i,j)} embed(h, i, j)
+
+where `embed(h, i, j)` places the d² × d² interaction matrix h into the
+full d^(L²) × d^(L²) space, acting on sites i and j as h and on all
+other sites as the identity.
+
+The definition is genuine (not sorry'd): it is a concrete `Finset.sum`
+of `embedBondInteraction` terms over `latticeBonds`. The `sorry` content
+is pushed to `embedBondInteraction` (the tensor product embedding) and
+`latticeBonds` is fully concrete. -/
 noncomputable def LatticeHamiltonianDesc.finiteVolumeHamiltonian
     (desc : LatticeHamiltonianDesc) (L : ℕ) :
     Matrix (Fin (desc.localDim ^ (L * L))) (Fin (desc.localDim ^ (L * L))) ℂ :=
-  sorry
-  -- SORRY STATUS: Finite-volume Hamiltonian matrix construction
-  -- DIFFICULTY: Medium
-  -- STRATEGY: When interaction data is added to LatticeHamiltonianDesc,
-  --   construct H_L = Σ_{bonds} h_{ij} as a sum of tensor products
-  -- REFERENCE: Standard lattice quantum mechanics
-  -- DEPENDENCIES: Interaction matrix data in LatticeHamiltonianDesc
+  (latticeBonds L).sum fun bond =>
+    embedBondInteraction desc.localDim L bond.1 bond.2 desc.interaction
 
 /-- The finite-volume Hamiltonian is Hermitian (self-adjoint).
 
 This is a physical requirement: Hamiltonians are observables and must
-be self-adjoint. For a finite-dimensional matrix, Hermitian = self-adjoint. -/
+be self-adjoint. For a finite-dimensional matrix, Hermitian = self-adjoint.
+
+The proof uses `isSelfAdjoint_sum`: a sum of Hermitian matrices is Hermitian.
+Each summand `embedBondInteraction d L i j h` is Hermitian because `h` is
+Hermitian (by `desc.interaction_isHermitian`) and the tensor product embedding
+preserves Hermiticity (by `embedBondInteraction_isHermitian`). -/
 theorem LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian
     (desc : LatticeHamiltonianDesc) (L : ℕ) :
-    (desc.finiteVolumeHamiltonian L).IsHermitian :=
-  sorry
-  -- SORRY STATUS: Hermiticity of finite-volume Hamiltonian
-  -- DIFFICULTY: Easy (once finiteVolumeHamiltonian is defined as sum of Hermitian terms)
-  -- STRATEGY: Each nearest-neighbour interaction h is Hermitian by assumption,
-  --   and sums of Hermitian matrices are Hermitian
-  -- REFERENCE: Standard linear algebra
+    (desc.finiteVolumeHamiltonian L).IsHermitian := by
+  unfold LatticeHamiltonianDesc.finiteVolumeHamiltonian
+  exact isSelfAdjoint_sum _ fun bond _ =>
+    embedBondInteraction_isHermitian desc.localDim L bond.1 bond.2
+      desc.interaction desc.interaction_isHermitian
 
 /-- The spectral gap of the Hamiltonian on a finite lattice (ℤ/Lℤ)².
 
