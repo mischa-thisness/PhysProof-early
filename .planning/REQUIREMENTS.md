@@ -7,9 +7,9 @@
 
 ### Theming
 
-- [ ] **THEME-01**: Dashboard detects system color scheme preference (prefers-color-scheme) on load
-- [ ] **THEME-02**: User can toggle between dark and light mode via visible UI control
-- [ ] **THEME-03**: Theme preference persists across sessions via localStorage
+- [x] **THEME-01**: Dashboard detects system color scheme preference (prefers-color-scheme) on load
+- [x] **THEME-02**: User can toggle between dark and light mode via visible UI control
+- [x] **THEME-03**: Theme preference persists across sessions via localStorage
 - [ ] **THEME-04**: All views (graph, live, learn) render correctly in both themes
 - [ ] **THEME-05**: SVG graph nodes and edges use theme-aware colors (not hardcoded hex)
 
@@ -25,7 +25,7 @@
 
 - [ ] **PERF-01**: SVG animations do not cause >5% CPU usage when idle (fix rainbow-flow, node-spin-color)
 - [x] **PERF-02**: Dashboard respects prefers-reduced-motion (disables non-essential animations)
-- [ ] **PERF-03**: Font loading does not block first paint (async or swap strategy)
+- [x] **PERF-03**: Font loading does not block first paint (async or swap strategy)
 - [ ] **PERF-04**: Ant swarm animations use GPU-composited properties only (transform/opacity, not left)
 
 ### Accessibility
@@ -81,13 +81,13 @@
 | ARCH-03 | Phase 05 | Complete |
 | ARCH-04 | Phase 05 | Complete |
 | PERF-02 | Phase 05 | Complete |
-| THEME-01 | Phase 06 | Pending |
-| THEME-02 | Phase 06 | Pending |
-| THEME-03 | Phase 06 | Pending |
+| THEME-01 | Phase 06 | Complete |
+| THEME-02 | Phase 06 | Complete |
+| THEME-03 | Phase 06 | Complete |
 | THEME-04 | Phase 06 | Pending |
 | THEME-05 | Phase 06 | Pending |
 | PERF-01 | Phase 06 | Pending |
-| PERF-03 | Phase 06 | Pending |
+| PERF-03 | Phase 06 | Complete |
 | PERF-04 | Phase 06 | Pending |
 | MOBILE-01 | Phase 07 | Pending |
 | MOBILE-02 | Phase 07 | Pending |

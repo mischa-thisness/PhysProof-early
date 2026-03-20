@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Dashboard Overhaul
-current_phase: 05
+current_phase: 06
 current_plan: 2
 status: executing
-stopped_at: Phase 06 UI-SPEC approved
-last_updated: "2026-03-20T02:38:07.747Z"
+stopped_at: Completed 06-01-PLAN.md
+last_updated: "2026-03-20T03:05:42.763Z"
 progress:
   total_phases: 4
   completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
-  percent: 50
+  total_plans: 4
+  completed_plans: 3
+  percent: 75
 ---
 
 # Session State
@@ -22,16 +22,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** Fast, readable, usable dashboard on any device
-**Current focus:** Phase 05 — Architecture + Performance Foundation
+**Current focus:** Phase 06 — theming-animation-performance
 
 ## Position
 
 **Milestone:** v2.0 Dashboard Overhaul
-**Current phase:** 05
+**Current phase:** 06
 **Current Plan:** 2
-**Status:** Executing Phase 05
+**Status:** Executing Phase 06
 
-Progress: [█████░░░░░] 50%
+Progress: [████████░░] 75%
 
 ## Performance Metrics
 
@@ -68,11 +68,18 @@ Progress: [█████░░░░░] 50%
 - [Phase 05]: color-mix(in srgb) for alpha-variant colors with CSS custom properties
 - [Phase 05]: Decorative art (stonesRockSVG, logo, rainbow gradient) exempt from CSS var extraction
 
+| Phase 06 P01 | 4min | 2 tasks | 3 files |
+
+- [Phase 06]: light-dark() CSS function for single-declaration dual-value color tokens
+- [Phase 06]: FOUC prevention via inline synchronous script before any link/style tags
+- [Phase 06]: Theme transition applied via temporary class (300ms timeout) to avoid permanent overhead
+- [Phase 06]: Non-color overrides use both data-theme selector and prefers-color-scheme media query
+
 ## Blockers/Concerns
 
 None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-20T02:38:07.745Z
-Stopped at: Phase 06 UI-SPEC approved
+Last session: 2026-03-20T03:05:31.967Z
+Stopped at: Completed 06-01-PLAN.md

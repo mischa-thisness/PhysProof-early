@@ -48,7 +48,7 @@ Plans:
   3. All three views (graph, live, learn) render correctly in both themes -- no hardcoded dark-only colors leaking through
   4. SVG graph idle CPU usage stays below 5% (rainbow-flow, node-spin-color, ant swarm fixed)
   5. Fonts load without blocking first paint (no layout shift from font swap)
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 
 Plans:
 - [ ] 06-01-PLAN.md -- Theme infrastructure: light-dark() CSS vars, FOUC prevention, toggle button, async fonts
@@ -84,7 +84,7 @@ Plans:
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 05. Architecture + Performance Foundation | 2/2 | Complete   | 2026-03-19 | - |
-| 06. Theming + Animation Performance | v2.0 | 0/2 | Planned | - |
+| 06. Theming + Animation Performance | 1/2 | In Progress|  | - |
 | 07. Mobile Responsiveness | v2.0 | 0/TBD | Not started | - |
 | 08. Accessibility + SEO | v2.0 | 0/TBD | Not started | - |
 
