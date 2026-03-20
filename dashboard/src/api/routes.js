@@ -2,6 +2,8 @@
 import { corsHeaders, checkAuth } from './cors.js';
 import { defaultState } from '../lib/constants.js';
 
+var apiHeaders = { ...corsHeaders, "Cache-Control": "no-cache, no-store" };
+
 export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/state") {
         const include = url.searchParams.get("include") || "";
@@ -35,12 +37,12 @@ export async function handleApiRequest(request, env, path, url) {
           contextUsage: contextUsage || null,
           usageLimits: usageLimits || null,
           sysmetrics: sysmetrics || null,
-        }, { headers: corsHeaders });
+        }, { headers: apiHeaders });
       }
 
       if (path === "/api/sysmetrics") {
         const data = await env.PHYSPROOF.get("sysmetrics", "json") || [];
-        return Response.json(data, { headers: corsHeaders });
+        return Response.json(data, { headers: apiHeaders });
       }
 
       if (path === "/api/event" && request.method === "POST") {
@@ -48,7 +50,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (authErr) return authErr;
         const eventBody = await request.text();
         if (eventBody.length > 100 * 1024) {
-          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: corsHeaders });
+          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
         }
         const event = JSON.parse(eventBody);
         event.received_at = new Date().toISOString();
@@ -74,7 +76,7 @@ export async function handleApiRequest(request, env, path, url) {
               }));
             }
           }
-          return Response.json({ ok: true }, { headers: corsHeaders });
+          return Response.json({ ok: true }, { headers: apiHeaders });
         }
         if (event.type === "limits" && event.message) {
           await env.PHYSPROOF.put("last-activity", event.received_at);
@@ -97,7 +99,7 @@ export async function handleApiRequest(request, env, path, url) {
             }
           });
           await env.PHYSPROOF.put("usage-limits", JSON.stringify(limitsData));
-          return Response.json({ ok: true }, { headers: corsHeaders });
+          return Response.json({ ok: true }, { headers: apiHeaders });
         }
         // System metrics: store as ring buffer (last 60 samples ≈ 5 min at 5s intervals)
         if (event.type === "sysmetrics" && event.message) {
@@ -110,7 +112,7 @@ export async function handleApiRequest(request, env, path, url) {
             // Keep last 60 samples
             await env.PHYSPROOF.put("sysmetrics", JSON.stringify(ring.slice(-60)));
           } catch (e) { /* ignore parse errors */ }
-          return Response.json({ ok: true }, { headers: corsHeaders });
+          return Response.json({ ok: true }, { headers: apiHeaders });
         }
         // Normal events: dedup and append to event list
         const events = await env.PHYSPROOF.get("events", "json") || [];
@@ -118,23 +120,23 @@ export async function handleApiRequest(request, env, path, url) {
         if (!isDupe) events.push(event);
         await env.PHYSPROOF.put("events", JSON.stringify(events.slice(-500)));
         await env.PHYSPROOF.put("last-activity", event.received_at);
-        return Response.json({ ok: true }, { headers: corsHeaders });
+        return Response.json({ ok: true }, { headers: apiHeaders });
       }
 
       if (path === "/api/events") {
         const events = await env.PHYSPROOF.get("events", "json") || [];
         const limit = parseInt(url.searchParams.get("limit") || "50");
-        return Response.json(events.slice(-limit), { headers: corsHeaders });
+        return Response.json(events.slice(-limit), { headers: apiHeaders });
       }
 
       if (path === "/api/references") {
         const refs = await env.PHYSPROOF.get("references", "json") || { sources: [] };
-        return Response.json(refs, { headers: corsHeaders });
+        return Response.json(refs, { headers: apiHeaders });
       }
 
       if (path === "/api/history") {
         const history = await env.PHYSPROOF.get("history", "json") || [];
-        return Response.json(history, { headers: corsHeaders });
+        return Response.json(history, { headers: apiHeaders });
       }
 
       if (path === "/api/sync" && request.method === "POST") {
@@ -142,7 +144,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (authErr) return authErr;
         const rawBody = await request.text();
         if (rawBody.length > 2 * 1024 * 1024) {
-          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: corsHeaders });
+          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
         }
         const body = JSON.parse(rawBody);
         const state = {
@@ -156,6 +158,7 @@ export async function handleApiRequest(request, env, path, url) {
         await env.PHYSPROOF.put("current-state", JSON.stringify(state));
         if (body.audit) await env.PHYSPROOF.put("audit-db", JSON.stringify(body.audit));
         if (body.claude_md) await env.PHYSPROOF.put("claude-md", body.claude_md);
+        if (body.readme) await env.PHYSPROOF.put("readme", body.readme);
         if (body.fun100) await env.PHYSPROOF.put("fun100-done", body.fun100);
         if (body.crazy200) await env.PHYSPROOF.put("crazy200-done", body.crazy200);
         await env.PHYSPROOF.put("last-sync", new Date().toISOString());
@@ -168,7 +171,7 @@ export async function handleApiRequest(request, env, path, url) {
           stuck: stats.stuck || 0, git_hash: body.git_hash || "",
         });
         await env.PHYSPROOF.put("history", JSON.stringify(history.slice(-500)));
-        return Response.json({ ok: true, timestamp: state.synced_at }, { headers: corsHeaders });
+        return Response.json({ ok: true, timestamp: state.synced_at }, { headers: apiHeaders });
       }
 
       if (path === "/api/session" && request.method === "POST") {
@@ -176,7 +179,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (authErr) return authErr;
         const rawBody = await request.text();
         if (rawBody.length > 2 * 1024 * 1024) {
-          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: corsHeaders });
+          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
         }
         const body = JSON.parse(rawBody);
         // Support bulk: { sessions: [...] } or single: { session_id, ... }
@@ -199,42 +202,47 @@ export async function handleApiRequest(request, env, path, url) {
         }
         sessions.sort(function(a, b) { return String(a.id).localeCompare(String(b.id)); });
         await env.PHYSPROOF.put("sessions", JSON.stringify(sessions.slice(-100)));
-        return Response.json({ ok: true, count: entries.length }, { headers: corsHeaders });
+        return Response.json({ ok: true, count: entries.length }, { headers: apiHeaders });
       }
 
       if (path === "/api/claude-md") {
         const claudeMd = await env.PHYSPROOF.get("claude-md") || "No CLAUDE.md synced yet.";
-        return new Response(claudeMd, { headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+        return new Response(claudeMd, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      if (path === "/api/readme") {
+        const readme = await env.PHYSPROOF.get("readme") || "No README.md synced yet.";
+        return new Response(readme, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
       }
 
       if (path === "/api/fun100") {
         const fun100 = await env.PHYSPROOF.get("fun100-done");
-        if (!fun100) return new Response("Essay not found", { status: 404, headers: corsHeaders });
-        return new Response(fun100, { headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+        if (!fun100) return new Response("Essay not found", { status: 404, headers: apiHeaders });
+        return new Response(fun100, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
       }
 
       if (path === "/api/crazy200") {
         const crazy200 = await env.PHYSPROOF.get("crazy200-done");
-        if (!crazy200) return new Response("Essay not found", { status: 404, headers: corsHeaders });
-        return new Response(crazy200, { headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+        if (!crazy200) return new Response("Essay not found", { status: 404, headers: apiHeaders });
+        return new Response(crazy200, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
       }
 
       if (path === "/api/file") {
         const filePath = url.searchParams.get("path");
         if (!filePath || !/^PhysProof\/[\w/]+\.lean$/.test(filePath)) {
-          return new Response("Invalid path", { status: 400, headers: corsHeaders });
+          return new Response("Invalid path", { status: 400, headers: apiHeaders });
         }
         const content = await env.PHYSPROOF.get("lean-file:" + filePath);
-        if (!content) return new Response("File not found", { status: 404, headers: corsHeaders });
-        return new Response(content, { headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+        if (!content) return new Response("File not found", { status: 404, headers: apiHeaders });
+        return new Response(content, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
       }
 
       if (path === "/api/blueprint") {
         const filePath = url.searchParams.get("path");
-        if (!filePath) return new Response("Missing path", { status: 400, headers: corsHeaders });
+        if (!filePath) return new Response("Missing path", { status: 400, headers: apiHeaders });
         const content = await env.PHYSPROOF.get("blueprint:" + filePath);
-        if (!content) return new Response("Blueprint not found", { status: 404, headers: corsHeaders });
-        return new Response(content, { headers: { ...corsHeaders, "Content-Type": "text/html; charset=utf-8" } });
+        if (!content) return new Response("Blueprint not found", { status: 404, headers: apiHeaders });
+        return new Response(content, { headers: { ...apiHeaders, "Content-Type": "text/html; charset=utf-8" } });
       }
 
       // === Analytics ===
@@ -244,10 +252,10 @@ export async function handleApiRequest(request, env, path, url) {
         const cacheKey = `analytics-cache-${days}d`;
         const cached = await env.PHYSPROOF.get(cacheKey, "json");
         if (cached && (Date.now() - new Date(cached.fetched_at).getTime()) < 300000) {
-          return Response.json(cached, { headers: corsHeaders });
+          return Response.json(cached, { headers: apiHeaders });
         }
         if (!env.CF_ANALYTICS_TOKEN) {
-          return Response.json({ error: "CF_ANALYTICS_TOKEN not configured. Add it via: wrangler secret put CF_ANALYTICS_TOKEN" }, { status: 500, headers: corsHeaders });
+          return Response.json({ error: "CF_ANALYTICS_TOKEN not configured. Add it via: wrangler secret put CF_ANALYTICS_TOKEN" }, { status: 500, headers: apiHeaders });
         }
         const accountTag = env.CF_ACCOUNT_TAG || "0e9177e2217d7e43ef702b28ef906314";
         const siteTag = env.CF_SITE_TAG || "d57e276361b840ab9bb2ad1c453dc732";
@@ -301,7 +309,7 @@ export async function handleApiRequest(request, env, path, url) {
         });
         const cfData = await cfResp.json();
         if (cfData.errors && cfData.errors.length) {
-          return Response.json({ error: cfData.errors[0].message }, { status: 502, headers: corsHeaders });
+          return Response.json({ error: cfData.errors[0].message }, { status: 502, headers: apiHeaders });
         }
         const acct = cfData.data?.viewer?.accounts?.[0] || {};
         const result = {
@@ -315,7 +323,7 @@ export async function handleApiRequest(request, env, path, url) {
           topDevices: acct.topDevices || [],
         };
         await env.PHYSPROOF.put(cacheKey, JSON.stringify(result), { expirationTtl: 600 });
-        return Response.json(result, { headers: corsHeaders });
+        return Response.json(result, { headers: apiHeaders });
       }
 
       // === RSS Feed ===
@@ -393,18 +401,18 @@ ${items}
         }
         const newIndex = [...indexMap.values()].sort((a, b) => (b.created || "").localeCompare(a.created || ""));
         await env.PHYSPROOF.put("report-index", JSON.stringify(newIndex));
-        return Response.json({ ok: true, count: newIndex.length }, { headers: corsHeaders });
+        return Response.json({ ok: true, count: newIndex.length }, { headers: apiHeaders });
       }
 
       if (path === "/api/reports" && request.method === "GET") {
         const index = await env.PHYSPROOF.get("report-index", "json") || [];
-        return Response.json(index, { headers: corsHeaders });
+        return Response.json(index, { headers: apiHeaders });
       }
 
       if (path.startsWith("/api/report/")) {
         const id = path.replace("/api/report/", "").replace(/[^a-z0-9]/g, "");
         const report = await env.PHYSPROOF.get("report:" + id, "json");
-        if (!report) return new Response("Not found", { status: 404, headers: corsHeaders });
+        if (!report) return new Response("Not found", { status: 404, headers: apiHeaders });
         return Response.json(report, { headers: { ...corsHeaders, "Cache-Control": "public, max-age=300" } });
       }
 
@@ -424,22 +432,22 @@ ${items}
           }
         }
         await env.PHYSPROOF.put("diagram-index", JSON.stringify([...names]));
-        return Response.json({ ok: true, count: names.length }, { headers: corsHeaders });
+        return Response.json({ ok: true, count: names.length }, { headers: apiHeaders });
       }
 
       if (path === "/api/diagrams" && request.method === "GET") {
         const index = await env.PHYSPROOF.get("diagram-index", "json") || [];
-        return Response.json(index, { headers: corsHeaders });
+        return Response.json(index, { headers: apiHeaders });
       }
 
       if (path.startsWith("/api/diagram/")) {
         const name = path.replace("/api/diagram/", "").replace(/[^a-z0-9-]/g, "");
         const svg = await env.PHYSPROOF.get("diagram:" + name);
-        if (!svg) return new Response("Not found", { status: 404, headers: corsHeaders });
+        if (!svg) return new Response("Not found", { status: 404, headers: apiHeaders });
         return new Response(svg, { headers: { ...corsHeaders, "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       }
 
-      return new Response("Not found", { status: 404, headers: corsHeaders });
+      return new Response("Not found", { status: 404, headers: apiHeaders });
 
-  return new Response("Not found", { status: 404, headers: corsHeaders });
+  return new Response("Not found", { status: 404, headers: apiHeaders });
 }

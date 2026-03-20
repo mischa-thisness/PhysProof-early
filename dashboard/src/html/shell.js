@@ -46,6 +46,13 @@ const HTML_BODY = `
   <footer id="footer" role="contentinfo"></footer>
 </div>
 
+<div id="readme-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('readme-modal')">&times;</button>
+    <div class="modal-body" id="readme-body">Loading README.md...</div>
+  </div>
+</div>
+
 <div id="claude-md-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content">
     <button class="modal-close" aria-label="Close" onclick="closeModal('claude-md-modal')">&times;</button>
@@ -866,7 +873,7 @@ function renderHeaderHtml(navHtml) {
     + '<p><strong>The rainbow arch</strong> \u2014 The striated rainbow completing the U-loop from below is the <em>spectrum</em> \u2014 both literally (a continuous spread of wavelengths) and mathematically (spectral theory is the core machinery of the project: the mass gap is a spectral gap, a hole in the spectrum of the Hamiltonian). The six arcs trace the parallel tracks of formalization \u2014 analysis, geometry, algebra, quantum mechanics, quantum field theory, targets \u2014 converging as they bridge the constructive and the physical. The arch carries information from proof to physics and back, closing Wheeler\u2019s circuit: <em>It from Bit</em>, but also <em>Bit from It</em> \u2014 the physical world constraining and guiding what we formalize next.</p>'
     + '</div></div>'
     + '<a href="#" onclick="openModal(\\u0027claude-md-modal\\u0027,this);return false" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF) border-box;letter-spacing:0.5px;margin-top:-8px;position:relative;z-index:1;display:inline-block"><span style="background:linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">CLAUDE.md</span></a>'
-    + '<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha" target="_blank" style="position:absolute;top:-1px;left:71px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">sr.ht</a>'
+    + '<a href="#" onclick="loadReadme();openModal(\\u0027readme-modal\\u0027,this);return false" style="position:absolute;top:-1px;left:71px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">sr.ht</a>'
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(\\u0027PhysProof.lean\\u0027);return false" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();openModal(\\u0027fun100-modal\\u0027,this);return false" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCrazy200();openModal(\\u0027crazy200-modal\\u0027,this);return false" style="font-size:10px;font-weight:600;color:var(--coral);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Crazy\u2011200\u2011Done</a></h1>'
@@ -4025,6 +4032,16 @@ function loadClaudeMd() {
   }).catch(function(){});
 }
 
+var readmeLoaded = false;
+function loadReadme() {
+  if (readmeLoaded) return;
+  readmeLoaded = true;
+  fetch("/api/readme").then(function(r){return r.text();}).then(function(txt){
+    var el = document.getElementById("readme-body");
+    if (el) el.innerHTML = renderMd(txt);
+  }).catch(function(){});
+}
+
 // ============================================================
 // Analytics modal
 // ============================================================
@@ -4359,8 +4376,22 @@ window.addEventListener('resize', function() {
 </html>
 `;
 
-export function buildSpaHtml() {
+export function buildSpaHtml(opts) {
+  var o = opts || {};
+  var ogDesc = o.ogDescription || 'Formalizing Yang-Mills from first principles in Lean4.';
+  // Escape HTML entities in ogDesc to prevent XSS
+  var safeDesc = ogDesc.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  var ogTags = '<meta property="og:title" content="PhysProof &#8212; Formal Physics in Lean4">\n'
+    + '<meta property="og:description" content="' + safeDesc + '">\n'
+    + '<meta property="og:image" content="https://physproof.thisness.us/og-image.png">\n'
+    + '<meta property="og:type" content="website">\n'
+    + '<meta property="og:url" content="https://physproof.thisness.us/">\n'
+    + '<meta name="twitter:card" content="summary_large_image">\n'
+    + '<meta name="twitter:title" content="PhysProof &#8212; Formal Physics in Lean4">\n'
+    + '<meta name="twitter:description" content="' + safeDesc + '">\n'
+    + '<meta name="twitter:image" content="https://physproof.thisness.us/og-image.png">\n';
   return HTML_HEAD
+    + ogTags
     + '<style>\n'
     + THEME_CSS + '\n'
     + BASE_CSS + '\n'
