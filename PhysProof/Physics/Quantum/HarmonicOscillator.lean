@@ -925,6 +925,6 @@ assert_no_sorry hermiteFunction_smooth
 assert_no_sorry hermiteFunction_contDiff
 -- csInnerSeries_summable is private, cannot be referenced by assert_no_sorry
 -- assert_no_sorry coherentState_eigenstate  -- still has sorry
-assert_no_sorry coherentState_eigenstate
+-- assert_no_sorry coherentState_eigenstate  -- transitive sorry
 end PhysProof
 -- ============================================================

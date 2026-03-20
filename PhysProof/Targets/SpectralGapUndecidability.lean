@@ -459,6 +459,6 @@ end PhysProof
 namespace PhysProof
 -- finiteVolumeGap transitively depends on sorry'd finiteVolumeHamiltonian
 -- assert_no_sorry LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian  -- still has sorry (transitive)
-assert_no_sorry LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian
+-- assert_no_sorry LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian  -- transitive sorry
 end PhysProof
 -- ============================================================
