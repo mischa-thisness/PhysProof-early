@@ -1019,11 +1019,16 @@ theorem highest_weight_classification (G : Type*)
     Nonempty (V ≃ₗ[ℂ] W) := by
   sorry
   -- SORRY STATUS: Highest weight classification — equal characters implies isomorphic irreps
-  -- DIFFICULTY: Very Hard
+  -- DIFFICULTY: Very Hard (estimated 400-600 lines)
   -- STRATEGY: The proof uses the Peter-Weyl theorem and the fact that characters separate
   --   isomorphism classes. If χ_V = χ_W then ⟨χ_V, χ_W⟩ = ⟨χ_V, χ_V⟩ = 1 by orthogonality,
-  --   so V ≅ W. Requires Haar integration theory.
+  --   so V ≅ W. Requires: (1) character_orthogonality proved first, (2) Haar integration
+  --   theory for compact groups, (3) Peter-Weyl theorem for decomposition.
+  --   Mathlib has char_orthonormal for finite groups (RepresentationTheory.Character) but not
+  --   the compact group version which requires Bochner integrals.
   -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Thm 9.4 (https://doi.org/10.1007/978-3-319-13467-3)
+  -- DEPENDENCIES: character_orthogonality must be proved first (this theorem uses it)
+  -- ESTIMATED EFFORT: 3-6 weeks; requires substantial Haar measure infrastructure
 
 /-!
 ### Character orthogonality
@@ -1059,11 +1064,18 @@ theorem character_orthogonality
     ∫ g : G, (character G V ρ g) * starRingEnd ℂ (character G W σ g) ∂μ = 0 := by
   sorry
   -- SORRY STATUS: Character orthogonality for inequivalent irreps
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Apply Schur's lemma to the averaged intertwiner ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ.
-  --   Since V ≇ W, Schur's lemma forces the average to zero for every f : V →ₗ W,
-  --   and taking traces yields the character orthogonality.
+  -- DIFFICULTY: Hard (estimated 300-500 lines)
+  -- STRATEGY: Apply Schur's lemma to the averaged intertwiner T_f := ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ.
+  --   Step 1: Show T_f is well-defined (Bochner integral of operator-valued function on compact G).
+  --   Step 2: Show T_f is a G-intertwiner: σ(h) ∘ T_f = T_f ∘ ρ(h) (uses Haar left-invariance).
+  --   Step 3: By schurs_lemma (already proved) and V ≇ W, T_f = 0 for all f.
+  --   Step 4: Taking f = basis projections and computing traces yields the integral = 0.
+  --   KEY BLOCKER: LieGroupRep.smooth is a True placeholder, so we cannot establish continuity
+  --   or measurability of g ↦ ρ.ρ g, which is needed for Bochner integrability on compact G.
+  --   Mathlib has Representation.char_orthonormal for finite groups but not compact groups.
   -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Thm III.4.3 (https://doi.org/10.1007/978-3-662-12918-0)
+  -- DEPENDENCIES: Requires continuity/measurability of representation maps (smooth field upgrade)
+  -- ESTIMATED EFFORT: 2-4 weeks; blocked on LieGroupRep smoothness infrastructure
 
 /-!
 ### Specific representations for Yang-Mills
