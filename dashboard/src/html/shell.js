@@ -258,7 +258,7 @@ var STATUS_COLORS = {
   planned: "var(--status-planned)",
 };
 var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)" };
-var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Simulation" };
+var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Physics \u2194 Computation \u2194 Information" };
 var PHASE_DISPLAY = { 6: "PHASE X" }; // Override phase number display for Phase 6
 
 function relTime(iso) {
@@ -393,8 +393,17 @@ var NODE_LAYOUT = {
   clustering:{x:1,y:10.3}, stress_tensor:{x:2.2,y:10.3},
   local_op_assign:{x:3.4,y:10.5}, short_distance:{x:5.5,y:11.2},
   ope:{x:6.7,y:10.3}, finite_mass:{x:4.5,y:11.2},
-  // Phase 6: Simulation (bottom of graph, own band)
-  digital_physics:{x:3,y:0}, neural_verification:{x:5,y:0}
+  // Phase 6: Digital Physics & Information Theory (bottom of graph, own band)
+  // Row 0: Information-theoretic foundations (6A)
+  cellular_automata:{x:0,y:0}, reversible_computation:{x:1,y:0},
+  kolmogorov_complexity:{x:2,y:0}, algorithmic_probability:{x:3,y:0},
+  bekenstein_bound:{x:4,y:0},
+  // Row 1: Constructor theory (6B) + Probability (6C)
+  constructor_task:{x:0,y:1}, constructor_info_medium:{x:1,y:1},
+  mass_gap_impossible:{x:2,y:1},
+  martin_lof_randomness:{x:3,y:1}, born_rule_from_bits:{x:4,y:1},
+  // Row 2: Self-reference & neural verification (6D)
+  digital_physics:{x:1,y:2}, neural_verification:{x:3,y:2}
 };
 
 // Fallback nodes for planned files not yet in source.
@@ -715,8 +724,10 @@ function renderHeader() {
     + '<span class="bottom-tab-icon">&#9638;</span><span>Graph</span></a>'
     + '<a href="/live" class="bottom-tab-item' + (currentView === 'live' ? ' active' : '') + '" data-nav="live">'
     + '<span class="bottom-tab-icon">&#9656;</span><span>Live</span></a>'
-    + '<a href="/learn" class="bottom-tab-item' + (currentView === 'learn' ? ' active' : '') + '" data-nav="learn">'
-    + '<span class="bottom-tab-icon">&#9733;</span><span>Learn</span></a>'
+    + '<a class="bottom-tab-item' + (currentView === 'journals' ? ' active' : '') + '" data-nav="journals">'
+    + '<span class="bottom-tab-icon">&#128214;</span><span>Journals</span></a>'
+    + '<button class="bottom-tab-item" id="tab-search-toggle" aria-label="Search">'
+    + '<span class="bottom-tab-icon">&#128269;</span><span>Search</span></button>'
     + '<button class="bottom-tab-item" id="tab-theme-toggle">'
     + '<span class="bottom-tab-icon" id="tab-theme-icon"></span><span>Theme</span></button>';
 
@@ -734,6 +745,45 @@ function renderHeader() {
       // Update tab icon
       var newTheme = document.documentElement.getAttribute('data-theme') || 'light';
       if (tabThemeIcon) tabThemeIcon.textContent = newTheme === 'dark' ? '\u2600' : '\u263E';
+    });
+  }
+
+  // Wire tab bar search button
+  var tabSearchBtn = document.getElementById('tab-search-toggle');
+  if (tabSearchBtn) {
+    tabSearchBtn.addEventListener('click', function() {
+      var searchBar = document.querySelector('.search-bar');
+      if (searchBar) {
+        // On phone, show search bar temporarily as an overlay
+        searchBar.style.display = 'flex';
+        searchBar.style.position = 'fixed';
+        searchBar.style.top = '0';
+        searchBar.style.left = '0';
+        searchBar.style.right = '0';
+        searchBar.style.zIndex = '100';
+        searchBar.style.padding = '8px 12px';
+        searchBar.style.background = 'var(--bg1)';
+        searchBar.style.borderBottom = '1px solid var(--border)';
+        var inp = searchBar.querySelector('input');
+        if (inp) { inp.style.width = '100%'; inp.style.flex = '1'; inp.focus(); }
+        // Close on blur or Escape
+        function closeSearch() {
+          searchBar.style.display = '';
+          searchBar.style.position = '';
+          searchBar.style.top = '';
+          searchBar.style.left = '';
+          searchBar.style.right = '';
+          searchBar.style.zIndex = '';
+          searchBar.style.padding = '';
+          searchBar.style.background = '';
+          searchBar.style.borderBottom = '';
+          if (inp) { inp.style.width = ''; inp.style.flex = ''; }
+        }
+        if (inp) {
+          inp.addEventListener('blur', function() { setTimeout(closeSearch, 200); }, { once: true });
+          inp.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSearch(); });
+        }
+      }
     });
   }
 
@@ -2941,13 +2991,21 @@ function renderSysmetricsWidget() {
       + latest.lean_rss_gb + ' GB</span>';
   }
   html += '</span>';
-  // Claude agent indicator
+  // Claude agent indicator — show worktree agents (proof workers) prominently
+  var worktreeCount = latest.worktree_agents || 0;
+  var terminalCount = (latest.claude_agents || 0) - worktreeCount;
+  if (terminalCount < 0) terminalCount = 0;
   var agentCount = latest.claude_agents || 0;
   if (agentCount > 0) {
     html += '<span style="display:flex;align-items:center;gap:4px;flex-shrink:0;margin-right:4px">'
-      + '<span class="sysmetrics-dot sysmetrics-dot-active"></span>'
-      + '<span class="sysmetrics-val" style="color:var(--status-done)">' + agentCount + ' agent' + (agentCount > 1 ? 's' : '') + '</span>'
-      + '<span class="sysmetrics-val" style="color:var(--text3)">' + (latest.claude_rss_gb || 0) + ' GB</span>'
+      + '<span class="sysmetrics-dot sysmetrics-dot-active"></span>';
+    if (worktreeCount > 0) {
+      html += '<span class="sysmetrics-val" style="color:var(--status-done)">' + worktreeCount + ' worker' + (worktreeCount > 1 ? 's' : '') + '</span>';
+    }
+    if (terminalCount > 0) {
+      html += '<span class="sysmetrics-val" style="color:var(--text3)">' + terminalCount + ' terminal' + (terminalCount > 1 ? 's' : '') + '</span>';
+    }
+    html += '<span class="sysmetrics-val" style="color:var(--text3)">' + (latest.claude_rss_gb || 0) + ' GB</span>'
       + '</span>';
   }
   // System stats — fill remaining space
@@ -3249,7 +3307,32 @@ function renderLiveView() {
 // ============================================================
 
 function navigateTo(viewId) {
-  if (viewId === currentView) return;
+  // "journals" is a phone-only sub-view of live — show only journal panel
+  var mobileSubView = null;
+  if (viewId === 'journals') {
+    mobileSubView = 'journals';
+    viewId = 'live';
+  } else if (viewId === 'live') {
+    mobileSubView = 'live';
+  }
+  // Clear previous mobile sub-view classes
+  document.body.classList.remove('mobile-view-live', 'mobile-view-journals');
+  if (mobileSubView && window.innerWidth < 600) {
+    document.body.classList.add('mobile-view-' + mobileSubView);
+  }
+  if (viewId === currentView && mobileSubView) {
+    // Already on live view, just toggle panels
+    window.scrollTo(0, 0);
+    // Update tab bar active state
+    var tabBar = document.getElementById('bottom-tab-bar');
+    if (tabBar) {
+      tabBar.querySelectorAll('.bottom-tab-item').forEach(function(el) { el.classList.remove('active'); });
+      var activeNav = mobileSubView === 'journals' ? 'journals' : 'live';
+      var activeEl = tabBar.querySelector('[data-nav="' + activeNav + '"]');
+      if (activeEl) activeEl.classList.add('active');
+    }
+    return;
+  }
   currentView = viewId;
   syncAPP();
   var pathMap = { graph: '/', live: '/live', learn: '/learn' };
@@ -3945,6 +4028,11 @@ function drawAnalyticsChart(series) {
 // Determine initial view from URL
 currentView = VIEW_IDS[window.location.pathname] || 'graph';
 document.title = VIEW_TITLES[currentView] || 'PhysProof';
+
+// Set mobile sub-view class on initial load
+if (currentView === 'live' && window.innerWidth < 600) {
+  document.body.classList.add('mobile-view-live');
+}
 
 // Replace initial history state so popstate works correctly
 history.replaceState({ view: currentView }, '', window.location.pathname);
