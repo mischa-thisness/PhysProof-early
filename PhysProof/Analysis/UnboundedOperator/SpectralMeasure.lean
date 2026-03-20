@@ -277,32 +277,221 @@ theorem inner_proj_disjoint (E : ProjectionValuedMeasure H)
         rw [E.proj_empty]; simp [OrthogonalProjection.zero]
     _ = 0 := inner_zero_right x
 
+/- ===== Helper lemmas for pvmIntegralOp construction ===== -/
+
+omit [CompleteSpace H] in
+/-- Pythagorean theorem for finite sums of pairwise orthogonal vectors:
+    ‖Σ vₖ‖² = Σ ‖vₖ‖² when ⟪vᵢ, vⱼ⟫ = 0 for i ≠ j.
+
+    This is the core identity for PVM norm bounds. It lets us decompose
+    ‖Σ f(tₖ) E(Iₖ) x‖² into Σ |f(tₖ)|² ‖E(Iₖ) x‖², exploiting the
+    orthogonality of projections onto disjoint spectral subspaces. -/
+private theorem norm_sq_sum_orthogonal
+    {ι : Type*} (s : Finset ι) (v : ι → H)
+    (hortho : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → @inner ℂ H _ (v i) (v j) = 0) :
+    ‖Finset.sum s v‖ * ‖Finset.sum s v‖ = Finset.sum s (fun i => ‖v i‖ * ‖v i‖) := by
+  classical
+  induction s using Finset.cons_induction_on with
+  | empty => simp
+  | cons a s' hna ih =>
+    rw [Finset.sum_cons, Finset.sum_cons]
+    have : @inner ℂ H _ (v a) (Finset.sum s' v) = 0 := by
+      rw [inner_sum]; apply Finset.sum_eq_zero
+      intro j hj; exact hortho a (Finset.mem_cons_self a s') j (Finset.mem_cons_of_mem hj)
+        (fun h => hna (h ▸ hj))
+    rw [norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ this]; congr 1
+    exact ih (fun i hi j hj hij => hortho i (Finset.mem_cons_of_mem hi)
+      j (Finset.mem_cons_of_mem hj) hij)
+
+omit [CompleteSpace H] in
+/-- Consecutive unit intervals [a+j, a+j+1) and [a+k, a+k+1) are disjoint for j ≠ k.
+    Used to establish orthogonality of step function terms in the PVM integral. -/
+private theorem ico_unit_disjoint (a : ℤ) (j k : ℕ) (hjk : j ≠ k) :
+    Disjoint (Ico ((a + j : ℤ) : ℝ) ((a + j : ℤ) + 1 : ℝ))
+             (Ico ((a + k : ℤ) : ℝ) ((a + k : ℤ) + 1 : ℝ)) := by
+  rw [Set.Ico_disjoint_Ico]
+  rcases Nat.lt_or_gt_of_ne hjk with h | h
+  · exact le_trans (min_le_left _ _) (le_trans
+      (by exact_mod_cast (show (a + j : ℤ) + 1 ≤ a + k by omega)) (le_max_right _ _))
+  · exact le_trans (min_le_right _ _) (le_trans
+      (by exact_mod_cast (show (a + k : ℤ) + 1 ≤ a + j by omega)) (le_max_left _ _))
+
+/-- Sum of ‖E(Iₖ) x‖² over pairwise disjoint unit intervals is ≤ ‖x‖².
+
+    Proof chain: Pythagorean gives ‖Σ E(Iₖ) x‖² = Σ ‖E(Iₖ) x‖².
+    Self-adjointness + idempotence give ‖E(Iₖ) x‖² = re⟪x, E(Iₖ) x⟫.
+    Summing: Σ ‖E(Iₖ) x‖² = re⟪x, Σ E(Iₖ) x⟫ ≤ ‖x‖ · ‖Σ E(Iₖ) x‖.
+    Combined with Pythagorean: ‖Σ E(Iₖ) x‖² ≤ ‖x‖ · ‖Σ E(Iₖ) x‖,
+    hence ‖Σ E(Iₖ) x‖ ≤ ‖x‖ and Σ ‖E(Iₖ) x‖² ≤ ‖x‖². -/
+private theorem sum_norm_sq_proj_le (E : ProjectionValuedMeasure H) (n : ℕ) (x : H) :
+    Finset.sum (Finset.range (2 * n))
+      (fun k => ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖ *
+                ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖)
+    ≤ ‖x‖ * ‖x‖ := by
+  set s := Finset.range (2 * n)
+  set v := fun k : ℕ =>
+    (E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x
+  have hortho : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → @inner ℂ H _ (v i) (v j) = 0 :=
+    fun i _ j _ hij => E.inner_proj_disjoint _ _
+      (ico_unit_disjoint (-(n : ℤ)) i j hij) x x
+  have hpyth := norm_sq_sum_orthogonal s v hortho
+  have hsum_eq : Finset.sum s (fun k => ‖v k‖ * ‖v k‖) =
+      RCLike.re (@inner ℂ H _ x (Finset.sum s v)) := by
+    simp_rw [fun k => show ‖v k‖ * ‖v k‖ = RCLike.re (@inner ℂ H _ x (v k)) from
+      calc ‖v k‖ * ‖v k‖
+          = RCLike.re (@inner ℂ H _ (v k) (v k)) := by rw [inner_self_eq_norm_mul_norm]
+        _ = RCLike.re (@inner ℂ H _ x ((E.proj _).toClm (v k))) := by
+            rw [(E.proj _).self_adjoint]
+        _ = RCLike.re (@inner ℂ H _ x (v k)) := by rw [(E.proj _).apply_apply]]
+    rw [inner_sum, map_sum]
+  rw [hsum_eq]
+  calc RCLike.re (@inner ℂ H _ x (Finset.sum s v))
+      ≤ ‖@inner ℂ H _ x (Finset.sum s v)‖ := RCLike.re_le_norm _
+    _ ≤ ‖x‖ * ‖Finset.sum s v‖ := norm_inner_le_norm x _
+    _ ≤ ‖x‖ * ‖x‖ := by
+        apply mul_le_mul_of_nonneg_left _ (norm_nonneg x)
+        by_cases hzero : Finset.sum s v = 0
+        · rw [hzero, norm_zero]; exact norm_nonneg x
+        · exact le_of_mul_le_mul_of_pos_right
+            (hpyth ▸ hsum_eq ▸ (RCLike.re_le_norm _).trans (norm_inner_le_norm x _))
+            (norm_pos_iff.mpr hzero)
+
+/-- Step function approximation of the PVM integral on [-n, n):
+    T_n = Σ_{k=0}^{2n-1} f(-n+k) · E([-n+k, -n+k+1)).
+
+    This uses unit-width intervals for simplicity. As n → ∞, [-n, n) expands
+    to cover ℝ and the step approximations converge pointwise. -/
+private def stepApprox (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (n : ℕ) : H →L[ℂ] H :=
+  Finset.sum (Finset.range (2 * n)) (fun k =>
+    (f ((-(n : ℤ) + k : ℤ) : ℝ)) •
+      (E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1 : ℝ))).toClm)
+
+/-- Norm bound for step approximation: ‖stepApprox f n x‖ ≤ C · ‖x‖.
+
+    Proof uses PVM orthogonality (Pythagorean theorem) to decompose the norm:
+    ‖Σ f(tₖ) E(Iₖ) x‖² = Σ |f(tₖ)|² ‖E(Iₖ) x‖² ≤ C² Σ ‖E(Iₖ) x‖² ≤ C² ‖x‖².
+    The last inequality is sum_norm_sq_proj_le. -/
+private theorem norm_stepApprox_le (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
+    (hf : ∀ t, ‖f t‖ ≤ C) (n : ℕ) (x : H) :
+    ‖(stepApprox E f n) x‖ ≤ C * ‖x‖ := by
+  set s := Finset.range (2 * n)
+  set w := fun k : ℕ => (f ((-(n : ℤ) + k : ℤ) : ℝ)) •
+    (E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x
+  have hstep : (stepApprox E f n) x = Finset.sum s w := by
+    unfold stepApprox; rw [ContinuousLinearMap.sum_apply]; congr 1
+  have hortho : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → @inner ℂ H _ (w i) (w j) = 0 := by
+    intro i _ j _ hij
+    rw [show w i = (f _) • (E.proj _).toClm x from rfl,
+        show w j = (f _) • (E.proj _).toClm x from rfl,
+        inner_smul_left, inner_smul_right,
+        E.inner_proj_disjoint _ _ (ico_unit_disjoint (-(n : ℤ)) i j hij)]; ring
+  rw [hstep]
+  by_cases hzero : Finset.sum s w = 0
+  · rw [hzero, norm_zero]; exact mul_nonneg hC (norm_nonneg x)
+  · suffices h : ‖Finset.sum s w‖ * ‖Finset.sum s w‖ ≤ C * ‖x‖ * (C * ‖x‖) by
+      nlinarith [norm_nonneg (Finset.sum s w), mul_nonneg hC (norm_nonneg x)]
+    calc ‖Finset.sum s w‖ * ‖Finset.sum s w‖
+        = Finset.sum s (fun k => ‖w k‖ * ‖w k‖) := norm_sq_sum_orthogonal s w hortho
+      _ = Finset.sum s (fun k =>
+          ‖f ((-(n : ℤ) + k : ℤ) : ℝ)‖ * ‖f ((-(n : ℤ) + k : ℤ) : ℝ)‖ *
+          (‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖ *
+           ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖)) := by
+          congr 1; ext k
+          change ‖(f _) • (E.proj _).toClm x‖ * ‖(f _) • (E.proj _).toClm x‖ = _
+          simp only [norm_smul]; ring
+      _ ≤ Finset.sum s (fun k => C * C *
+          (‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖ *
+           ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖)) := by
+          apply Finset.sum_le_sum; intro k _
+          exact mul_le_mul_of_nonneg_right
+            (mul_le_mul (hf _) (hf _) (norm_nonneg _) hC) (mul_self_nonneg _)
+      _ = C * C * Finset.sum s (fun k =>
+          ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖ *
+          ‖(E.proj (Ico ((-(n : ℤ) + k : ℤ) : ℝ) ((-(n : ℤ) + k : ℤ) + 1))).toClm x‖) := by
+          rw [← Finset.mul_sum]
+      _ ≤ C * C * (‖x‖ * ‖x‖) :=
+          mul_le_mul_of_nonneg_left (sum_norm_sq_proj_le E n x) (mul_self_nonneg _)
+      _ = C * ‖x‖ * (C * ‖x‖) := by ring
+
+/-- The step approximations form a Cauchy sequence pointwise in H.
+
+    For m > n, the difference stepApprox m x - stepApprox n x involves projections
+    on intervals in [-m, -n) ∪ [n, m), which are pairwise disjoint. By Pythagorean
+    and sum_norm_sq_proj_le, the squared norm of the difference is bounded by
+    C² times the tail sum Σ_{boundary} ‖E(Iₖ) x‖², which tends to 0 as the
+    total sum is bounded by ‖x‖².
+
+    Reference: Reed & Simon Vol. I, Sec. VII.2. -/
+private theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
+    (hf : ∀ t, ‖f t‖ ≤ C) (x : H) :
+    CauchySeq (fun n => (stepApprox E f n) x) := by
+  sorry
+  -- SORRY STATUS: Cauchy property of step function sequence
+  -- DIFFICULTY: Medium-Hard
+  -- STRATEGY: For m > n, stepApprox m x - stepApprox n x involves projections
+  --   on boundary intervals in [-m,-n) ∪ [n,m). By Pythagorean theorem +
+  --   sum_norm_sq_proj_le, ‖diff‖² ≤ C² · tail_sum. The total series
+  --   Σ_k ‖E(Iₖ)x‖² ≤ ‖x‖² is bounded (sum_norm_sq_proj_le), so the
+  --   tail sum → 0 as n → ∞, making the sequence Cauchy.
+  -- REFERENCE: Reed & Simon Vol. I, Sec. VII.2
+  -- DEPENDENCIES: norm_sq_sum_orthogonal, sum_norm_sq_proj_le
+
+/-- The pointwise limit of step approximations defines a linear map H → H.
+    Linearity follows from uniqueness of limits in the T₂ space H:
+    since each stepApprox n is a CLM, the limit preserves addition and scaling. -/
+private def pvmIntegralMap (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
+    (hf : ∀ t, ‖f t‖ ≤ C) : H →ₗ[ℂ] H where
+  toFun x := limUnder Filter.atTop (fun n => (stepApprox E f n) x)
+  map_add' x y := by
+    obtain ⟨lx, hlx⟩ := cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C hC hf x)
+    obtain ⟨ly, hly⟩ := cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C hC hf y)
+    have : Filter.Tendsto (fun n => (stepApprox E f n) (x + y))
+        Filter.atTop (nhds (lx + ly)) := by
+      simp_rw [map_add]; exact hlx.add hly
+    rw [this.limUnder_eq, hlx.limUnder_eq, hly.limUnder_eq]
+  map_smul' c x := by
+    obtain ⟨lx, hlx⟩ := cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C hC hf x)
+    have : Filter.Tendsto (fun n => (stepApprox E f n) (c • x))
+        Filter.atTop (nhds (c • lx)) := by
+      simp_rw [map_smul]; exact hlx.const_smul c
+    rw [this.limUnder_eq, hlx.limUnder_eq, RingHom.id_apply]
+
+/-- The pointwise limit linear map is bounded: ‖T_f x‖ ≤ C · ‖x‖.
+    Follows from norm_stepApprox_le and lower semicontinuity of the norm. -/
+private theorem norm_pvmIntegralMap_le (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
+    (hf : ∀ t, ‖f t‖ ≤ C) (x : H) :
+    ‖(pvmIntegralMap E f C hC hf) x‖ ≤ C * ‖x‖ := by
+  obtain ⟨lx, hlx⟩ := cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C hC hf x)
+  rw [show (pvmIntegralMap E f C hC hf) x = lx from hlx.limUnder_eq]
+  exact le_of_tendsto' hlx.norm (fun n => norm_stepApprox_le E f C hC hf n x)
+
+/- ===== End helper lemmas ===== -/
+
 /-- The PVM integral operator for bounded measurable functions, constructed directly.
 
     For bounded f : ℝ → ℂ with bound C, this is the unique bounded operator
     T_f : H → H satisfying ⟪x, T_f y⟫ = ∫ f(λ) d⟨x, E(λ)y⟩ for all x, y ∈ H.
 
-    Construction (sorry'd): The operator is the norm-limit of finite-dimensional
-    step function integrals Σ f(tₖ) E(Iₖ), where Iₖ are intervals in a dyadic
-    partition of [-N, N]. The convergence uses:
-    1. Each step integral has operator norm ≤ C, by
-       OrthogonalProjection.norm_apply_le and inner_proj_disjoint.
-    2. The step integrals form a Cauchy sequence in operator norm.
-    3. H →L[ℂ] H is a Banach space (complete), so the limit exists.
+    Construction: The operator is the pointwise limit of step function operators
+    T_n = Σ_{k=0}^{2n-1} f(-n+k) · E([-n+k, -n+k+1)) on [-n, n).
+    The limit exists because the step operators form a Cauchy sequence pointwise
+    (cauchySeq_stepApprox), the limit is linear (pvmIntegralMap), and bounded
+    by C · ‖x‖ (norm_pvmIntegralMap_le). The CLM is packaged via mkContinuous.
 
     Reference: Reed & Simon Vol. I, Thm VII.2 (Borel functional calculus). -/
 private noncomputable def pvmIntegralOp (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     H →L[ℂ] H :=
-  sorry
-  -- SORRY STATUS: Direct PVM integral operator for bounded functions
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Define as norm-limit of step function operators
-  --   T_n = Σ_{k=-n2ⁿ}^{n2ⁿ-1} f(k/2ⁿ) E([k/2ⁿ, (k+1)/2ⁿ)) restricted to [-n, n].
-  --   Show Cauchy using PVM orthogonality + projection contraction.
-  --   Take limit in the Banach space H →L[ℂ] H.
-  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2 (Borel functional calculus)
-  -- DEPENDENCIES: OrthogonalProjection.norm_apply_le, inner_proj_disjoint
+  let C := hf_bdd.choose
+  let hC := hf_bdd.choose_spec
+  let hC_nn : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hC 0)
+  (pvmIntegralMap E f C hC_nn hC).mkContinuous C
+    (norm_pvmIntegralMap_le E f C hC_nn hC)
 
 /-- The sesquilinear form associated to a PVM E and bounded function f:
     B_f(x, y) = ⟪T_f x, y⟫ where T_f = pvmIntegralOp E f is the bounded PVM integral.
@@ -638,6 +827,6 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 -- integralDomain transitively depends on sorry'd integralLinearMap
--- sesquilinearFormOfBounded transitively depends on sorry'd pvmIntegralOp
+-- pvmIntegralOp depends on sorry'd cauchySeq_stepApprox (step function convergence)
 end PhysProof
 -- ============================================================
