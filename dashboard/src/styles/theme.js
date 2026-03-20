@@ -1,79 +1,120 @@
 // Theme CSS custom properties - the single source of truth for all dashboard colors
+// Uses light-dark() for dual light/dark values, controlled by color-scheme property.
+// Manual override via data-theme attribute on <html> element.
 export const THEME_CSS = `
 :root {
+  color-scheme: light dark;
+
   /* Background tones */
-  --bg: #0d0d0d; --bg1: #111; --bg2: #1a1a1a; --bg3: #0c0c0c;
+  --bg: light-dark(#f8f9fa, #0d0d0d);
+  --bg1: light-dark(#f1f3f5, #111);
+  --bg2: light-dark(#e9ecef, #1a1a1a);
+  --bg3: light-dark(#ffffff, #0c0c0c);
 
   /* Borders */
-  --border: #222; --border2: #2a2a2a; --border3: #333;
+  --border: light-dark(#dee2e6, #222);
+  --border2: light-dark(#ced4da, #2a2a2a);
+  --border3: light-dark(#adb5bd, #333);
 
   /* Text hierarchy */
-  --text: #ccc; --text2: #888; --text3: #666; --text4: #999;
-  --heading-color: #eee; --text-bright: #ddd; --text-dim: #bbb;
-  --text-muted: #555; --text-code: #daa;
+  --text: light-dark(#495057, #ccc);
+  --text2: light-dark(#6c757d, #888);
+  --text3: light-dark(#868e96, #666);
+  --text4: light-dark(#6c757d, #999);
+  --heading-color: light-dark(#111111, #eee);
+  --text-bright: light-dark(#212529, #ddd);
+  --text-dim: light-dark(#495057, #bbb);
+  --text-muted: light-dark(#adb5bd, #555);
+  --text-code: light-dark(#8b3a3a, #daa);
 
-  /* Brand accent colors */
-  --green: #1D9E75; --amber: #BA7517; --red: #E24B4A;
-  --blue: #185FA5; --purple: #534AB7; --coral: #D85A30;
-  --pink: #993556; --gray: #5F5E5A; --cyan: #06b6d4;
+  /* Brand accent colors (darkened ~12% for WCAG AA on light bg) */
+  --green: light-dark(#177a5b, #1D9E75);
+  --amber: light-dark(#9a6213, #BA7517);
+  --red: light-dark(#c43c3b, #E24B4A);
+  --blue: light-dark(#144f8a, #185FA5);
+  --purple: light-dark(#453e9d, #534AB7);
+  --coral: light-dark(#b94c28, #D85A30);
+  --pink: light-dark(#802d48, #993556);
+  --gray: light-dark(#4e4d4a, #5F5E5A);
+  --cyan: light-dark(#0891b2, #06b6d4);
 
   /* Status colors */
-  --status-done: #1D9E75;
-  --status-ready: #BA7517;
-  --status-open: #888780;
-  --status-blocked: #5F5E5A;
-  --status-stuck: #E24B4A;
-  --status-in-progress: #185FA5;
-  --status-planned: #4A4A6A;
+  --status-done: light-dark(#177a5b, #1D9E75);
+  --status-ready: light-dark(#9a6213, #BA7517);
+  --status-open: light-dark(#6c757d, #888780);
+  --status-blocked: light-dark(#4e4d4a, #5F5E5A);
+  --status-stuck: light-dark(#c43c3b, #E24B4A);
+  --status-in-progress: light-dark(#144f8a, #185FA5);
+  --status-planned: light-dark(#6c757d, #4A4A6A);
 
-  /* Phase colors */
-  --phase-0: #C0C0C0;
-  --phase-1: #FF4444;
-  --phase-2: #FF8822;
-  --phase-3: #FFCC00;
-  --phase-4: #22DD77;
-  --phase-5: #AA55FF;
-  --phase-6: #FFFFFF;
+  /* Phase colors (decorative, high-contrast on both backgrounds) */
+  --phase-0: light-dark(#8e8e8e, #C0C0C0);
+  --phase-1: light-dark(#cc3333, #FF4444);
+  --phase-2: light-dark(#cc6d1b, #FF8822);
+  --phase-3: light-dark(#cc9900, #FFCC00);
+  --phase-4: light-dark(#1bb05f, #22DD77);
+  --phase-5: light-dark(#8844cc, #AA55FF);
+  --phase-6: light-dark(#333333, #FFFFFF);
 
   /* Graph node fills */
-  --node-fill: #191919;
-  --node-fill-selected: #222;
-  --node-fill-proven: #0f1f18;
-  --node-fill-axiom: #1f1a0f;
-  --node-fill-audit: #15120d;
-  --node-fill-planned: #131318;
-  --node-fill-simulation: #000000;
+  --node-fill: light-dark(#ffffff, #191919);
+  --node-fill-selected: light-dark(#f0f0f0, #222);
+  --node-fill-proven: light-dark(#e8f5e9, #0f1f18);
+  --node-fill-axiom: light-dark(#fef3c7, #1f1a0f);
+  --node-fill-audit: light-dark(#fef9ee, #15120d);
+  --node-fill-planned: light-dark(#f0f0f8, #131318);
+  --node-fill-simulation: light-dark(#f8f9fa, #000000);
 
-  /* Graph node strokes */
-  --node-stroke-default: #4a4a4a;
-  --node-stroke-proven: #1D9E75;
-  --node-stroke-axiom: #D4A017;
-  --node-stroke-audit: #D97706;
-  --node-stroke-planned: #3a3a50;
-  --node-stroke-critical: #3B82F6;
-  --node-stroke-simulation: #000000;
+  /* Graph node strokes (darken for light bg contrast) */
+  --node-stroke-default: light-dark(#adb5bd, #4a4a4a);
+  --node-stroke-proven: light-dark(#177a5b, #1D9E75);
+  --node-stroke-axiom: light-dark(#b08a14, #D4A017);
+  --node-stroke-audit: light-dark(#b86406, #D97706);
+  --node-stroke-planned: light-dark(#adb5bd, #3a3a50);
+  --node-stroke-critical: light-dark(#2563eb, #3B82F6);
+  --node-stroke-simulation: light-dark(#adb5bd, #000000);
 
   /* Edges and decorations */
-  --edge-default: #333;
-  --edge-critical: #3B82F6;
+  --edge-default: light-dark(#ccc, #333);
+  --edge-critical: light-dark(#2563eb, #3B82F6);
   --link-hover: var(--amber);
   --modal-bg: var(--bg1);
   --code-bg: var(--bg2);
 
   /* Difficulty badge colors */
-  --diff-easy: #22DD77;
-  --diff-medium: #BA7517;
-  --diff-hard: #E24B4A;
-  --diff-research: #AA55FF;
+  --diff-easy: light-dark(#1bb05f, #22DD77);
+  --diff-medium: light-dark(#9a6213, #BA7517);
+  --diff-hard: light-dark(#c43c3b, #E24B4A);
+  --diff-research: light-dark(#8844cc, #AA55FF);
 
   /* Active session glow colors */
-  --glow-proved: #1D9E75;
-  --glow-error: #E24B4A;
-  --glow-working: #BA7517;
+  --glow-proved: light-dark(#177a5b, #1D9E75);
+  --glow-error: light-dark(#c43c3b, #E24B4A);
+  --glow-working: light-dark(#9a6213, #BA7517);
 
   /* Severity / error colors */
-  --error-text: #ff4466;
-  --warning-text: #f59e0b;
-  --success-text: #22DD77;
+  --error-text: light-dark(#cc3344, #ff4466);
+  --warning-text: light-dark(#b8860b, #f59e0b);
+  --success-text: light-dark(#1bb05f, #22DD77);
+
+  /* Non-color theme-dependent values */
+  --modal-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  --overlay-bg: rgba(0,0,0,0.6);
+}
+
+/* Manual override selectors */
+html[data-theme="dark"]  { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; }
+
+/* Light-mode non-color overrides (light-dark() only supports color values) */
+html[data-theme="light"] {
+  --modal-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  --overlay-bg: rgba(0,0,0,0.4);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --modal-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    --overlay-bg: rgba(0,0,0,0.4);
+  }
 }
 `;
