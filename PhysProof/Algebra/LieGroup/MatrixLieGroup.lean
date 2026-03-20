@@ -1904,6 +1904,7 @@ private lemma trace_bound (R : SpecialOrthogonalGroup 3) :
       simp only [sq]; linarith
     nlinarith [sq_nonneg (R.val 0 0 - 1), sq_nonneg (R.val 1 1 - 1), sq_nonneg (R.val 2 2 - 1)]
 
+set_option maxHeartbeats 1600000 in
 /-- For R ∈ SO(3) with 1 + trace(R) > 0, construct the SU(2) preimage. -/
 private lemma surj_of_trace_pos (R : SpecialOrthogonalGroup 3)
     (htr : 0 < 1 + R.val 0 0 + R.val 1 1 + R.val 2 2) :
@@ -1975,22 +1976,480 @@ private lemma surj_of_trace_pos (R : SpecialOrthogonalGroup 3)
   have hcof22 : R.val 0 0 * R.val 1 1 - R.val 0 1 * R.val 1 0 = R.val 2 2 := by
     have h := hcofs 2 2; rw [hadj] at h
     simp at h; linarith
-  -- Now verify entry by entry. For each (i,j), expand a,b,c,d and use
-  -- cofactor + row norm identities to show the quaternion rotation matrix entry = R(i,j).
-  -- The diagonal entries use: a²+d²-b²-c² = R₀₀ etc., which follows from
-  -- a²=(1+tr)/4 and the antisymmetric part identity.
-  -- The off-diagonal entries use: 2(ab-cd) = R₀₁ etc., which follows from
-  -- b = (R₀₁-R₁₀)/(4a) and the symmetric part reconstruction from cofactors.
-  sorry
-  -- SORRY STATUS: 9 entry verifications for quaternion rotation matrix = R
-  -- DIFFICULTY: Medium (each entry is a polynomial identity in R's entries)
-  -- STRATEGY: For each (i,j), expand a²,b²,c²,d²,ab,ac,ad,bc,bd,cd using the
-  --   definitions a=√((1+tr)/4), b=(R₀₁-R₁₀)/(4a), c=(R₀₂-R₂₀)/(4a), d=(R₁₂-R₂₁)/(4a),
-  --   then use the 3 cofactor identities (hcof00, hcof11, hcof22),
-  --   3 row norms (hrow0-2), 6 off-diagonal cofactors (hcof01 etc.), and multiply
-  --   through by (4a)² = (1+tr) to clear denominators.
-  -- DEPENDENCIES: All helper lemmas above (cofactor identities, antisym_sq_identity)
-  -- ESTIMATED EFFORT: ~100 lines of careful algebra, or polyrith can likely close each entry
+  -- Extract the 6 off-diagonal cofactor identities from adj(R) = Rᵀ
+  -- adj(0,1) = R(1,0)
+  have hcof01 : -(R.val 0 1 * R.val 2 2) + R.val 0 2 * R.val 2 1 = R.val 1 0 := by
+    have h := hcofs 0 1; rw [hadj] at h; simp at h; linarith
+  -- adj(0,2) = R(2,0)
+  have hcof02 : R.val 0 1 * R.val 1 2 - R.val 0 2 * R.val 1 1 = R.val 2 0 := by
+    have h := hcofs 0 2; rw [hadj] at h; simp at h; linarith
+  -- adj(1,0) = R(0,1)
+  have hcof10 : -(R.val 1 0 * R.val 2 2) + R.val 1 2 * R.val 2 0 = R.val 0 1 := by
+    have h := hcofs 1 0; rw [hadj] at h; simp at h; linarith
+  -- adj(1,2) = R(2,1)
+  have hcof12 : -(R.val 0 0 * R.val 1 2) + R.val 0 2 * R.val 1 0 = R.val 2 1 := by
+    have h := hcofs 1 2; rw [hadj] at h; simp at h; linarith
+  -- adj(2,0) = R(0,2)
+  have hcof20 : R.val 1 0 * R.val 2 1 - R.val 1 1 * R.val 2 0 = R.val 0 2 := by
+    have h := hcofs 2 0; rw [hadj] at h; simp at h; linarith
+  -- adj(2,1) = R(1,2)
+  have hcof21 : -(R.val 0 0 * R.val 2 1) + R.val 0 1 * R.val 2 0 = R.val 1 2 := by
+    have h := hcofs 2 1; rw [hadj] at h; simp at h; linarith
+  -- Column orthogonality from RᵀR = I
+  have hort01c : R.val 0 0 * R.val 0 1 + R.val 1 0 * R.val 1 1 + R.val 2 0 * R.val 2 1 = 0 := by
+    have h := congr_fun (congr_fun hRTR 0) 1
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three, Matrix.one_apply] at h
+    linarith
+  have hort02c : R.val 0 0 * R.val 0 2 + R.val 1 0 * R.val 1 2 + R.val 2 0 * R.val 2 2 = 0 := by
+    have h := congr_fun (congr_fun hRTR 0) 2
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three, Matrix.one_apply] at h
+    linarith
+  have hort12c : R.val 0 1 * R.val 0 2 + R.val 1 1 * R.val 1 2 + R.val 2 1 * R.val 2 2 = 0 := by
+    have h := congr_fun (congr_fun hRTR 1) 2
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three, Matrix.one_apply] at h
+    linarith
+  -- Column norms from RᵀR = I
+  have hcol0 : R.val 0 0 ^ 2 + R.val 1 0 ^ 2 + R.val 2 0 ^ 2 = 1 := by
+    have h := congr_fun (congr_fun hRTR 0) 0
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+    simp only [sq]; linarith
+  have hcol1 : R.val 0 1 ^ 2 + R.val 1 1 ^ 2 + R.val 2 1 ^ 2 = 1 := by
+    have h := congr_fun (congr_fun hRTR 1) 1
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+    simp only [sq]; linarith
+  have hcol2 : R.val 0 2 ^ 2 + R.val 1 2 ^ 2 + R.val 2 2 ^ 2 = 1 := by
+    have h := congr_fun (congr_fun hRTR 2) 2
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+    simp only [sq]; linarith
+  -- Row orthogonality from RRᵀ = I
+  have hort01r : R.val 0 0 * R.val 1 0 + R.val 0 1 * R.val 1 1 + R.val 0 2 * R.val 1 2 = 0 := by
+    have h := congr_fun (congr_fun hRRT 0) 1
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three, Matrix.one_apply] at h
+    linarith
+  have hort02r : R.val 0 0 * R.val 2 0 + R.val 0 1 * R.val 2 1 + R.val 0 2 * R.val 2 2 = 0 := by
+    have h := congr_fun (congr_fun hRRT 0) 2
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three, Matrix.one_apply] at h
+    linarith
+  have hort12r : R.val 1 0 * R.val 2 0 + R.val 1 1 * R.val 2 1 + R.val 1 2 * R.val 2 2 = 0 := by
+    have h := congr_fun (congr_fun hRRT 1) 2
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three, Matrix.one_apply] at h
+    linarith
+  -- Key: a ≠ 0, so we can clear denominators
+  have ha_ne : a ≠ 0 := ne_of_gt ha_pos
+  have h4a_ne : (4 * a) ≠ 0 := by positivity
+  have h4a_sq : (4 * a) ^ 2 = 4 * (1 + tr) := by
+    have := ha_sq; ring_nf; ring_nf at this; linarith
+  -- Precompute key products (a cancels in a*b, a*c, a*d)
+  have hab : a * b = (R.val 0 1 - R.val 1 0) / 4 := by
+    rw [hb_def]; field_simp
+  have hac : a * c = (R.val 0 2 - R.val 2 0) / 4 := by
+    rw [hc_def]; field_simp
+  have had' : a * d = (R.val 1 2 - R.val 2 1) / 4 := by
+    rw [hd_def]; field_simp
+  -- b², c², d² in terms of a² and R entries
+  have hb_sq : b ^ 2 = (R.val 0 1 - R.val 1 0) ^ 2 / (4 * a) ^ 2 := by
+    rw [hb_def]; ring
+  have hc_sq : c ^ 2 = (R.val 0 2 - R.val 2 0) ^ 2 / (4 * a) ^ 2 := by
+    rw [hc_def]; ring
+  have hd_sq : d ^ 2 = (R.val 1 2 - R.val 2 1) ^ 2 / (4 * a) ^ 2 := by
+    rw [hd_def]; ring
+  -- Product c*d (denominator is (4a)² = 4(1+tr))
+  have hcd : c * d = (R.val 0 2 - R.val 2 0) * (R.val 1 2 - R.val 2 1) / (4 * a) ^ 2 := by
+    rw [hc_def, hd_def]; ring
+  have hbc : b * c = (R.val 0 1 - R.val 1 0) * (R.val 0 2 - R.val 2 0) / (4 * a) ^ 2 := by
+    rw [hb_def, hc_def]; ring
+  have hbd : b * d = (R.val 0 1 - R.val 1 0) * (R.val 1 2 - R.val 2 1) / (4 * a) ^ 2 := by
+    rw [hb_def, hd_def]; ring
+  have hdet := R.prop.2
+  rw [Matrix.det_fin_three] at hdet
+  have htr_pos : 0 < 1 + tr := by linarith
+  -- Verify entry by entry
+  ext i j; fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply]
+  -- Entry (0,0): a²+d²-b²-c² = R₀₀
+  · -- First establish pure R-entry identity (no a,b,c,d)
+    -- tr²-1+(R₁₂-R₂₁)² = 2R₀₀(1+tr), derived from hcol0+hrow1+hrow2+hcof00
+    have hR12R21 : R.val 1 2 * R.val 2 1 = R.val 1 1 * R.val 2 2 - R.val 0 0 := by
+      linarith [hcof00]
+    have hpure : tr ^ 2 - 1 + (R.val 1 2 - R.val 2 1) ^ 2 = 2 * R.val 0 0 * (1 + tr) := by
+      -- Expand (R₁₂-R₂₁)² using hR12R21, hrow1, hrow2.
+      -- Then use hcol0 (R₀₀²+R₁₀²+R₂₀²=1) to finish.
+      have hR12sq : R.val 1 2 ^ 2 = 1 - R.val 1 1 ^ 2 - R.val 1 0 ^ 2 := by linarith [hrow1]
+      have hR21sq : R.val 2 1 ^ 2 = 1 - R.val 2 2 ^ 2 - R.val 2 0 ^ 2 := by linarith [hrow2]
+      have hcol0' : R.val 1 0 ^ 2 + R.val 2 0 ^ 2 = 1 - R.val 0 0 ^ 2 := by linarith [hcol0]
+      -- (R₁₂-R₂₁)² = R₁₂²+R₂₁²-2R₁₂R₂₁
+      -- = (1-R₁₁²-R₁₀²)+(1-R₂₂²-R₂₀²)-2(R₁₁R₂₂-R₀₀)
+      -- = 2+2R₀₀-R₁₁²-R₂₂²-2R₁₁R₂₂-(R₁₀²+R₂₀²)
+      -- = 2+2R₀₀-(R₁₁+R₂₂)²-(1-R₀₀²)
+      -- = 1+2R₀₀+R₀₀²-(R₁₁+R₂₂)²
+      -- = (1+R₀₀)²-(R₁₁+R₂₂)²
+      have hR12R21_exp : (R.val 1 2 - R.val 2 1) ^ 2 =
+          (1 + R.val 0 0) ^ 2 - (R.val 1 1 + R.val 2 2) ^ 2 := by
+        -- (R₁₂-R₂₁)² = R₁₂²+R₂₁²-2R₁₂R₂₁
+        -- = (1-R₁₁²-R₁₀²) + (1-R₂₂²-R₂₀²) - 2(R₁₁R₂₂-R₀₀) [by hR12sq,hR21sq,hR12R21]
+        -- = 2+2R₀₀-R₁₁²-R₂₂²-2R₁₁R₂₂-(R₁₀²+R₂₀²) [expand]
+        -- = 2+2R₀₀-(R₁₁+R₂₂)²-(1-R₀₀²)        [by hcol0']
+        -- = 1+2R₀₀+R₀₀²-(R₁₁+R₂₂)²
+        -- = (1+R₀₀)²-(R₁₁+R₂₂)²
+        -- Certificate: 1*hR12sq + 1*hR21sq + (-2)*hR12R21 + (-1)*hcol0'
+        -- residual after substituting should be 0 by ring
+        linear_combination hR12sq + hR21sq - 2 * hR12R21 - hcol0'
+      -- Now: tr²-1+(1+R₀₀)²-(R₁₁+R₂₂)² = 2R₀₀(1+tr)
+      -- tr=(R₀₀+R₁₁+R₂₂), so R₁₁+R₂₂=tr-R₀₀
+      -- tr²-1+(1+R₀₀)²-(tr-R₀₀)²
+      -- = tr²-1+1+2R₀₀+R₀₀²-tr²+2trR₀₀-R₀₀²
+      -- = 2R₀₀+2trR₀₀ = 2R₀₀(1+tr) ✓
+      rw [hR12R21_exp]; ring
+    -- Now connect back: 2a²+2d²-1 = R₀₀
+    -- Use hunit, ha_sq, had'
+    have h2 : a ^ 2 + d ^ 2 - b ^ 2 - c ^ 2 = 2 * a ^ 2 + 2 * d ^ 2 - 1 := by linarith [hunit]
+    rw [h2]
+    -- Multiply by 4a² (positive): 8a⁴+8a²d²-4a² = 4a²R₀₀
+    -- Using a⁴=(a²)²=((1+tr)/4)² and a²d²=(ad)²=((R₁₂-R₂₁)/4)²
+    have ha2_ne : a ^ 2 ≠ 0 := by positivity
+    suffices hmul : (2 * a ^ 2 + 2 * d ^ 2 - 1) * (4 * a ^ 2) = R.val 0 0 * (4 * a ^ 2) by
+      have h4a2_ne : 4 * a ^ 2 ≠ 0 := by positivity
+      exact mul_right_cancel₀ h4a2_ne hmul
+    -- 8a⁴ + 8a²d² - 4a² = 4a²R₀₀
+    -- = 8(a²)² + 8(ad)² - 4a²
+    -- Using a²=(1+tr)/4: 8((1+tr)/4)² + 8((R₁₂-R₂₁)/4)² - (1+tr)
+    -- = (1+tr)²/2 + (R₁₂-R₂₁)²/2 - (1+tr) = (1+tr)R₀₀
+    -- i.e., (1+tr)² + (R₁₂-R₂₁)² - 2(1+tr) = 2(1+tr)R₀₀
+    -- i.e., tr²+2tr+1+(R₁₂-R₂₁)²-2-2tr = 2R₀₀+2R₀₀tr
+    -- i.e., tr²-1+(R₁₂-R₂₁)² = 2R₀₀(1+tr) ← this is hpure!
+    -- Goal: (2a²+2d²-1)*4a² = R₀₀*4a²
+    -- = 8a⁴+8a²d²-4a²  =  4a²R₀₀
+    -- = 8(a²)²+8(ad)²-4a²  (since a²d²=(ad)²)
+    -- Using ha_sq (a²=(1+tr)/4) and had' (ad=(R₁₂-R₂₁)/4):
+    -- a⁴ = ((1+tr)/4)², (ad)² = ((R₁₂-R₂₁)/4)²
+    -- LHS = 8((1+tr)/4)² + 8((R₁₂-R₂₁)/4)² - (1+tr)
+    --     = (1+tr)²/2 + (R₁₂-R₂₁)²/2 - (1+tr)
+    -- RHS = (1+tr)R₀₀
+    -- So need: (1+tr)²+(R₁₂-R₂₁)²-2(1+tr) = 2(1+tr)R₀₀
+    -- i.e., tr²-1+(R₁₂-R₂₁)² = 2(1+tr)R₀₀  ← hpure!
+    -- Use linear_combination with the coefficient: (1/2)*hpure + 2*ha_sq*ha_sq + ...
+    -- Actually just expand everything and use linear_combination:
+    -- hmul: (2a²+2d²-1)*4a² = R₀₀*4a²
+    -- ⟺  8a⁴+8a²d²-4a² - 4a²R₀₀ = 0
+    -- Certificate:
+    -- ha_sq: a² = (1+tr)/4  ⟹ 4a² = 1+tr ⟹ 4a²-(1+tr) = 0
+    -- had': a*d = (R₁₂-R₂₁)/4  ⟹ 4ad-(R₁₂-R₂₁) = 0
+    -- hpure: tr²-1+(R₁₂-R₂₁)²-2R₀₀(1+tr) = 0
+    -- We need: 8a⁴+8a²d²-4a²-4a²R₀₀ = 0
+    -- = 8a⁴+8(ad)²-4a²(1+R₀₀)
+    -- Using 4a² = 1+tr:
+    -- = 2(1+tr)·a²+8(ad)²-(1+tr)(1+R₀₀)  [since 8a⁴=8a²·a²=2·4a²·a²=2(1+tr)a²]
+    -- Actually 8a⁴ = 8a²·a² = 2·(4a²)·a² = 2(1+tr)·a² = 2·(1+tr)·(1+tr)/4 = (1+tr)²/2
+    -- And 8(ad)² = 8·(R₁₂-R₂₁)²/16 = (R₁₂-R₂₁)²/2
+    -- And 4a²(1+R₀₀) = (1+tr)(1+R₀₀)
+    -- So: (1+tr)²/2+(R₁₂-R₂₁)²/2-(1+tr)(1+R₀₀) = 0
+    -- ⟺ (1+tr)²+(R₁₂-R₂₁)²-2(1+tr)(1+R₀₀) = 0
+    -- ⟺ (1+tr)²-2(1+tr)+(R₁₂-R₂₁)²-2(1+tr)R₀₀ = 0
+    -- ⟺ (1+tr)(tr-1)+(R₁₂-R₂₁)²-2R₀₀(1+tr) = 0
+    -- ⟺ tr²-1+(R₁₂-R₂₁)²-2R₀₀(1+tr) = 0
+    -- Which is exactly hpure rearranged. ✓
+    -- Certificate: 2*a²*ha_sq + 2*had'² + (-1-R₀₀)*ha_sq + ... too complex for linear_combination
+    -- Simpler: just prove it numerically
+    have h4a2 : 4 * a ^ 2 = 1 + tr := by linarith [ha_sq]
+    have had2 : (a * d) ^ 2 = (R.val 1 2 - R.val 2 1) ^ 2 / 16 := by
+      rw [had']; ring
+    -- Now: 8a⁴+8(ad)²-4a² - 4a²R₀₀ = 0
+    -- = 2·(4a²)·a² + 8(ad)² - (4a²) - (4a²)R₀₀
+    -- = 2(1+tr)·(1+tr)/4 + (R₁₂-R₂₁)²/2 - (1+tr) - (1+tr)R₀₀
+    -- = (1+tr)²/2 + (R₁₂-R₂₁)²/2 - (1+tr)(1+R₀₀)
+    -- = [(1+tr)²+(R₁₂-R₂₁)²-2(1+tr)(1+R₀₀)] / 2
+    -- = [tr²-1+(R₁₂-R₂₁)²-2R₀₀(1+tr)] / 2  [since (1+tr)²-2(1+tr)=tr²-1]
+    -- = hpure/2 = 0. ✓
+    -- So: linear_combination should work with: 2*a²*ha_sq + ... hmm
+    -- Direct calculation:
+    -- (2a²+2d²-1)*4a² = 8a⁴+8a²d²-4a²
+    -- = 2*(4a²)*a² + 8(ad)² - 4a²
+    -- = 2*(1+tr)*((1+tr)/4) + 8*(R₁₂-R₂₁)²/16 - (1+tr)  [using h4a2, ha_sq, had2]
+    -- = (1+tr)²/2 + (R₁₂-R₂₁)²/2 - (1+tr)
+    -- And R₀₀*4a² = R₀₀*(1+tr) [using h4a2]
+    -- So need: (1+tr)²/2+(R₁₂-R₂₁)²/2-(1+tr) = R₀₀(1+tr)
+    -- i.e., (1+tr)²+(R₁₂-R₂₁)²-2(1+tr) = 2R₀₀(1+tr)
+    -- i.e., tr²+2tr+1+(R₁₂-R₂₁)²-2-2tr = 2R₀₀(1+tr)
+    -- i.e., tr²-1+(R₁₂-R₂₁)² = 2R₀₀(1+tr) ← hpure ✓
+    -- a^4 = (a^2)^2 = ((1+tr)/4)^2
+    have ha4 : a ^ 4 = (1 + tr) ^ 2 / 16 := by
+      have h := ha_sq
+      have h2 : a ^ 4 = a ^ 2 * a ^ 2 := by ring
+      rw [h2, h]; ring
+    -- d²*a² = (a*d)^2 = ((R₁₂-R₂₁)/4)^2 = (R₁₂-R₂₁)^2/16
+    have hda2 : d ^ 2 * a ^ 2 = (R.val 1 2 - R.val 2 1) ^ 2 / 16 := by
+      have h1 : d ^ 2 * a ^ 2 = (a * d) ^ 2 := by ring
+      rw [h1, had']; ring
+    -- Goal: hmul : (2*a²+2*d²-1)*4a² = R₀₀*4a²
+    -- ⟺ 8a⁴+8d²a²-4a² = 4a²R₀₀
+    -- Using ha4, hda2, h4a2:
+    -- 8*(1+tr)²/16 + 8*(R₁₂-R₂₁)²/16 - (1+tr) = (1+tr)*R₀₀
+    -- (1+tr)²/2 + (R₁₂-R₂₁)²/2 - (1+tr) = (1+tr)*R₀₀
+    -- Multiply by 2: (1+tr)²+(R₁₂-R₂₁)²-2(1+tr) = 2(1+tr)*R₀₀
+    -- = tr²-1+(R₁₂-R₂₁)² = 2R₀₀(1+tr) ← hpure
+    -- Use linear_combination to combine the hypotheses
+    linear_combination 8 * ha4 + 8 * hda2 - h4a2 - h4a2 * R.val 0 0 + (1/2) * hpure
+  -- Entry (0,1): 2*(a*b - c*d) = R₀₁
+  · -- Multiply by 4a² = (1+tr), use hab and hcd
+    have h4a2 : 4 * a ^ 2 = 1 + tr := by linarith [ha_sq]
+    have hcda2 : c * d * a ^ 2 = (R.val 0 2 - R.val 2 0) * (R.val 1 2 - R.val 2 1) / 16 := by
+      have : c * d * a ^ 2 = (a * c) * (a * d) := by ring
+      rw [this, hac, had']; ring
+    -- Pure R identity: -(R₀₁+R₁₀)(1+tr) = (R₀₂-R₂₀)(R₁₂-R₂₁)
+    have hpure : -(R.val 0 1 + R.val 1 0) * (1 + tr) =
+        (R.val 0 2 - R.val 2 0) * (R.val 1 2 - R.val 2 1) := by
+      -- Expand products using orthogonality and cofactors:
+      -- R₀₂R₁₂ = -(R₀₀R₁₀+R₀₁R₁₁)  [from hort01r]
+      -- R₂₀R₂₁ = -(R₀₀R₀₁+R₁₀R₁₁)  [from hort01c]
+      -- R₀₂R₂₁ = R₁₀+R₀₁R₂₂         [from hcof01]
+      -- R₁₂R₂₀ = R₀₁+R₁₀R₂₂         [from hcof10]
+      have h1 : R.val 0 2 * R.val 1 2 = -(R.val 0 0 * R.val 1 0 + R.val 0 1 * R.val 1 1) := by linarith [hort01r]
+      have h2 : R.val 2 0 * R.val 2 1 = -(R.val 0 0 * R.val 0 1 + R.val 1 0 * R.val 1 1) := by linarith [hort01c]
+      have h3 : R.val 0 2 * R.val 2 1 = R.val 1 0 + R.val 0 1 * R.val 2 2 := by linarith [hcof01]
+      have h4 : R.val 1 2 * R.val 2 0 = R.val 0 1 + R.val 1 0 * R.val 2 2 := by linarith [hcof10]
+      -- (R₀₂-R₂₀)(R₁₂-R₂₁) = h1.rhs - h3.rhs - h4.rhs + h2.rhs
+      -- = -(R₀₀+R₁₁+R₂₂)(R₀₁+R₁₀) - (R₀₁+R₁₀)
+      -- = -(1+tr)(R₀₁+R₁₀) ... verified by hand
+      have hexp : (R.val 0 2 - R.val 2 0) * (R.val 1 2 - R.val 2 1) =
+          R.val 0 2 * R.val 1 2 - R.val 0 2 * R.val 2 1 -
+          R.val 2 0 * R.val 1 2 + R.val 2 0 * R.val 2 1 := by ring
+      rw [hexp]; linarith [h1, h2, h3, h4]
+    -- Connect: 2(ab-cd)*4a² = R₀₁*4a²
+    have ha2_ne : (4 : ℝ) * a ^ 2 ≠ 0 := by positivity
+    suffices hmul : 2 * (a * b - c * d) * (4 * a ^ 2) = R.val 0 1 * (4 * a ^ 2) from
+      mul_right_cancel₀ ha2_ne hmul
+    -- LHS = 8a²(ab) - 8a²(cd) = 2(1+tr)(R₀₁-R₁₀)/4 - 8*hcda2
+    --      = (1+tr)(R₀₁-R₁₀)/2 - (R₀₂-R₂₀)(R₁₂-R₂₁)/2
+    -- RHS = (1+tr)R₀₁
+    -- Need: (1+tr)(R₀₁-R₁₀)-(R₀₂-R₂₀)(R₁₂-R₂₁) = 2(1+tr)R₀₁
+    -- i.e., -(1+tr)(R₀₁+R₁₀)-(R₀₂-R₂₀)(R₁₂-R₂₁) = 0 ... wait
+    -- i.e., (1+tr)(R₀₁-R₁₀)-(R₀₂-R₂₀)(R₁₂-R₂₁)-2(1+tr)R₀₁ = 0
+    -- = -(1+tr)(R₀₁+R₁₀)-(R₀₂-R₂₀)(R₁₂-R₂₁) = 0
+    -- = -(1+tr)(R₀₁+R₁₀) = (R₀₂-R₂₀)(R₁₂-R₂₁) ← hpure
+    -- Goal: 2*(a*b-c*d)*(4*a²) = R₀₁*(4*a²)
+    -- a*b = (R₀₁-R₁₀)/4, c*d = (R₀₂-R₂₀)(R₁₂-R₂₁)/(16a²)
+    -- 2*a*b = (R₀₁-R₁₀)/2
+    -- 2*c*d = (R₀₂-R₂₀)(R₁₂-R₂₁)/(8a²) = (R₀₂-R₂₀)(R₁₂-R₂₁)/(2(1+tr))
+    -- So 2(ab-cd) = (R₀₁-R₁₀)/2 - (R₀₂-R₂₀)(R₁₂-R₂₁)/(2(1+tr))
+    -- Multiply by 4a² = 1+tr:
+    -- = (R₀₁-R₁₀)(1+tr)/2 - (R₀₂-R₂₀)(R₁₂-R₂₁)/2
+    -- Need this = R₀₁(1+tr)
+    -- i.e., (R₀₁-R₁₀)(1+tr) - (R₀₂-R₂₀)(R₁₂-R₂₁) = 2R₀₁(1+tr)
+    -- i.e., -(R₀₁+R₁₀)(1+tr) = (R₀₂-R₂₀)(R₁₂-R₂₁) ← hpure
+    -- Direct: suffices to show (2*(a*b-c*d) - R₀₁) * (4*a²) = 0
+    -- Since 4*a² > 0, suffices 2*(a*b-c*d) - R₀₁ = 0
+    -- But we already have 2(ab-cd) expressed in terms of R and tr.
+    -- Alternative: show 2(ab-cd) = R₀₁ directly.
+    -- 2ab = (R₀₁-R₁₀)/2
+    -- 2cd = (R₀₂-R₂₀)(R₁₂-R₂₁)/(8a²)
+    -- 2(ab-cd) = (R₀₁-R₁₀)/2 - (R₀₂-R₂₀)(R₁₂-R₂₁)/(8a²)
+    -- = [(R₀₁-R₁₀)·4a² - (R₀₂-R₂₀)(R₁₂-R₂₁)] / (8a²)
+    -- = [(R₀₁-R₁₀)(1+tr) - (R₀₂-R₂₀)(R₁₂-R₂₁)] / (2(1+tr))
+    -- Using hpure: (R₀₂-R₂₀)(R₁₂-R₂₁) = -(R₀₁+R₁₀)(1+tr)
+    -- = [(R₀₁-R₁₀)(1+tr) + (R₀₁+R₁₀)(1+tr)] / (2(1+tr))
+    -- = [2R₀₁(1+tr)] / (2(1+tr))
+    -- = R₀₁ ✓
+    -- So I don't even need to multiply by 4a², just prove 2(ab-cd) = R₀₁ directly!
+    -- But I need to handle the division by a² in c*d.
+    -- c*d = (ac)(ad)/a² ... hmm this introduces a division.
+    -- Better: c*d*(4a²) = (ac)(ad)*4 = (R₀₂-R₂₀)(R₁₂-R₂₁)/4
+    -- So 2(ab-cd)*4a² = 8a²*ab - 8a²*cd = 2(1+tr)*ab - 2·hcda2_scaled
+    -- Let me just use the suffices at the higher level:
+    -- (2(ab-cd)-R₀₁)*4a² = (2ab-2cd-R₀₁)*4a² = 8a²ab-8a²cd-4a²R₀₁
+    -- = 2(1+tr)·(R₀₁-R₁₀)/4 - 8·(R₀₂-R₂₀)(R₁₂-R₂₁)/16 - (1+tr)R₀₁
+    -- = (1+tr)(R₀₁-R₁₀)/2 - (R₀₂-R₂₀)(R₁₂-R₂₁)/2 - (1+tr)R₀₁
+    -- = -(1+tr)(R₀₁+R₁₀)/2 - (R₀₂-R₂₀)(R₁₂-R₂₁)/2
+    -- = -[(1+tr)(R₀₁+R₁₀) + (R₀₂-R₂₀)(R₁₂-R₂₁)]/2
+    -- = -[-(R₀₂-R₂₀)(R₁₂-R₂₁) + (R₀₂-R₂₀)(R₁₂-R₂₁)]/2  [by hpure]
+    -- = 0 ✓
+    -- I need to prove: 8*a²*(a*b) = 2*(1+tr)*(R₀₁-R₁₀)/4 and 8*(c*d*a²) = (R₀₂-R₂₀)(R₁₂-R₂₁)/2
+    have hab_a2 : 8 * a ^ 2 * (a * b) = (1 + tr) * (R.val 0 1 - R.val 1 0) / 2 := by
+      rw [hab, ha_sq]; ring
+    have hcd_a2 : 8 * (c * d * a ^ 2) = (R.val 0 2 - R.val 2 0) * (R.val 1 2 - R.val 2 1) / 2 := by
+      rw [hcda2]; ring
+    -- Now goal: 2*(a*b-c*d)*4*a² = R₀₁*4*a²
+    -- Expand: 8a²·ab - 8·cda² = 4a²·R₀₁
+    have hgoal_expand : 2 * (a * b - c * d) * (4 * a ^ 2) =
+        8 * a ^ 2 * (a * b) - 8 * (c * d * a ^ 2) := by ring
+    rw [hgoal_expand, hab_a2, hcd_a2, h4a2]; linarith [hpure]
+  -- Entry (0,2): 2*(a*c + b*d) = R₀₂
+  · have h4a2 : 4 * a ^ 2 = 1 + tr := by linarith [ha_sq]
+    have hbda2 : b * d * a ^ 2 = (R.val 0 1 - R.val 1 0) * (R.val 1 2 - R.val 2 1) / 16 := by
+      have : b * d * a ^ 2 = (a * b) * (a * d) := by ring
+      rw [this, hab, had']; ring
+    -- Pure R identity: (R₀₂+R₂₀)(1+tr) = (R₀₁-R₁₀)(R₁₂-R₂₁)
+    have hpure : (R.val 0 2 + R.val 2 0) * (1 + tr) =
+        (R.val 0 1 - R.val 1 0) * (R.val 1 2 - R.val 2 1) := by
+      have h1 : R.val 0 1 * R.val 1 2 = R.val 2 0 + R.val 0 2 * R.val 1 1 := by linarith [hcof02]
+      have h2 : R.val 1 0 * R.val 2 1 = R.val 0 2 + R.val 1 1 * R.val 2 0 := by linarith [hcof20]
+      have h3 : R.val 0 1 * R.val 2 1 = -(R.val 0 0 * R.val 2 0 + R.val 0 2 * R.val 2 2) := by linarith [hort02r]
+      have h4 : R.val 1 0 * R.val 1 2 = -(R.val 0 0 * R.val 0 2 + R.val 2 0 * R.val 2 2) := by linarith [hort02c]
+      have hexp : (R.val 0 1 - R.val 1 0) * (R.val 1 2 - R.val 2 1) =
+          R.val 0 1 * R.val 1 2 - R.val 0 1 * R.val 2 1 -
+          R.val 1 0 * R.val 1 2 + R.val 1 0 * R.val 2 1 := by ring
+      rw [hexp]; linarith [h1, h2, h3, h4]
+    have ha2_ne : (4 : ℝ) * a ^ 2 ≠ 0 := by positivity
+    suffices hmul : 2 * (a * c + b * d) * (4 * a ^ 2) = R.val 0 2 * (4 * a ^ 2) from
+      mul_right_cancel₀ ha2_ne hmul
+    have hac_a2 : 8 * a ^ 2 * (a * c) = (1 + tr) * (R.val 0 2 - R.val 2 0) / 2 := by
+      rw [hac, ha_sq]; ring
+    have hbd_a2 : 8 * (b * d * a ^ 2) = (R.val 0 1 - R.val 1 0) * (R.val 1 2 - R.val 2 1) / 2 := by
+      rw [hbda2]; ring
+    have hgoal_expand : 2 * (a * c + b * d) * (4 * a ^ 2) =
+        8 * a ^ 2 * (a * c) + 8 * (b * d * a ^ 2) := by ring
+    rw [hgoal_expand, hac_a2, hbd_a2, h4a2]; linarith [hpure]
+  -- Entry (1,0): -2*(a*b + c*d) = R₁₀
+  · have h4a2 : 4 * a ^ 2 = 1 + tr := by linarith [ha_sq]
+    have hcda2 : c * d * a ^ 2 = (R.val 0 2 - R.val 2 0) * (R.val 1 2 - R.val 2 1) / 16 := by
+      have : c * d * a ^ 2 = (a * c) * (a * d) := by ring
+      rw [this, hac, had']; ring
+    -- Same hpure as (0,1)
+    have hpure : -(R.val 0 1 + R.val 1 0) * (1 + tr) =
+        (R.val 0 2 - R.val 2 0) * (R.val 1 2 - R.val 2 1) := by
+      have h1 : R.val 0 2 * R.val 1 2 = -(R.val 0 0 * R.val 1 0 + R.val 0 1 * R.val 1 1) := by linarith [hort01r]
+      have h2 : R.val 2 0 * R.val 2 1 = -(R.val 0 0 * R.val 0 1 + R.val 1 0 * R.val 1 1) := by linarith [hort01c]
+      have h3 : R.val 0 2 * R.val 2 1 = R.val 1 0 + R.val 0 1 * R.val 2 2 := by linarith [hcof01]
+      have h4 : R.val 1 2 * R.val 2 0 = R.val 0 1 + R.val 1 0 * R.val 2 2 := by linarith [hcof10]
+      have hexp : (R.val 0 2 - R.val 2 0) * (R.val 1 2 - R.val 2 1) =
+          R.val 0 2 * R.val 1 2 - R.val 0 2 * R.val 2 1 -
+          R.val 2 0 * R.val 1 2 + R.val 2 0 * R.val 2 1 := by ring
+      rw [hexp]; linarith [h1, h2, h3, h4]
+    have ha2_ne : (4 : ℝ) * a ^ 2 ≠ 0 := by positivity
+    suffices hmul : -2 * (a * b + c * d) * (4 * a ^ 2) = R.val 1 0 * (4 * a ^ 2) from
+      mul_right_cancel₀ ha2_ne hmul
+    have hab_a2 : 8 * a ^ 2 * (a * b) = (1 + tr) * (R.val 0 1 - R.val 1 0) / 2 := by
+      rw [hab, ha_sq]; ring
+    have hcd_a2 : 8 * (c * d * a ^ 2) = (R.val 0 2 - R.val 2 0) * (R.val 1 2 - R.val 2 1) / 2 := by
+      rw [hcda2]; ring
+    have hgoal_expand : -2 * (a * b + c * d) * (4 * a ^ 2) =
+        -(8 * a ^ 2 * (a * b)) - 8 * (c * d * a ^ 2) := by ring
+    rw [hgoal_expand, hab_a2, hcd_a2, h4a2]; linarith [hpure]
+  -- Entry (1,1): a²-b²+c²-d² = R₁₁
+  · have hR12R21 : R.val 0 2 * R.val 2 0 = R.val 0 0 * R.val 2 2 - R.val 1 1 := by
+      linarith [hcof11]
+    have hR02sq : R.val 0 2 ^ 2 = 1 - R.val 0 0 ^ 2 - R.val 0 1 ^ 2 := by linarith [hrow0]
+    have hR20sq : R.val 2 0 ^ 2 = 1 - R.val 2 2 ^ 2 - R.val 2 1 ^ 2 := by linarith [hrow2]
+    have hcol1' : R.val 0 1 ^ 2 + R.val 2 1 ^ 2 = 1 - R.val 1 1 ^ 2 := by linarith [hcol1]
+    have hR12R21_exp : (R.val 0 2 - R.val 2 0) ^ 2 =
+        (1 + R.val 1 1) ^ 2 - (R.val 0 0 + R.val 2 2) ^ 2 := by
+      linear_combination hR02sq + hR20sq - 2 * hR12R21 - hcol1'
+    have hpure : tr ^ 2 - 1 + (R.val 0 2 - R.val 2 0) ^ 2 = 2 * R.val 1 1 * (1 + tr) := by
+      rw [hR12R21_exp]; ring
+    have h2 : a ^ 2 - b ^ 2 + c ^ 2 - d ^ 2 = 2 * a ^ 2 + 2 * c ^ 2 - 1 := by linarith [hunit]
+    rw [h2]
+    have ha2_ne : a ^ 2 ≠ 0 := by positivity
+    have h4a2 : 4 * a ^ 2 = 1 + tr := by linarith [ha_sq]
+    suffices hmul : (2 * a ^ 2 + 2 * c ^ 2 - 1) * (4 * a ^ 2) = R.val 1 1 * (4 * a ^ 2) from
+      mul_right_cancel₀ (show (4 : ℝ) * a ^ 2 ≠ 0 by positivity) hmul
+    have ha4 : a ^ 4 = (1 + tr) ^ 2 / 16 := by
+      have h := ha_sq
+      have h2 : a ^ 4 = a ^ 2 * a ^ 2 := by ring
+      rw [h2, h]; ring
+    have hca2 : c ^ 2 * a ^ 2 = (R.val 0 2 - R.val 2 0) ^ 2 / 16 := by
+      have h1 : c ^ 2 * a ^ 2 = (a * c) ^ 2 := by ring
+      rw [h1, hac]; ring
+    linear_combination 8 * ha4 + 8 * hca2 - h4a2 - h4a2 * R.val 1 1 + (1/2) * hpure
+  -- Entry (1,2): 2*(a*d - b*c) = R₁₂
+  · have h4a2 : 4 * a ^ 2 = 1 + tr := by linarith [ha_sq]
+    have hbca2 : b * c * a ^ 2 = (R.val 0 1 - R.val 1 0) * (R.val 0 2 - R.val 2 0) / 16 := by
+      have : b * c * a ^ 2 = (a * b) * (a * c) := by ring
+      rw [this, hab, hac]; ring
+    have hpure : -(R.val 1 2 + R.val 2 1) * (1 + tr) =
+        (R.val 0 1 - R.val 1 0) * (R.val 0 2 - R.val 2 0) := by
+      have h1 : R.val 0 1 * R.val 0 2 = -(R.val 1 1 * R.val 1 2 + R.val 2 1 * R.val 2 2) := by linarith [hort12c]
+      have h2 : R.val 1 0 * R.val 2 0 = -(R.val 1 1 * R.val 2 1 + R.val 1 2 * R.val 2 2) := by linarith [hort12r]
+      have h3 : R.val 0 1 * R.val 2 0 = R.val 1 2 + R.val 0 0 * R.val 2 1 := by linarith [hcof21]
+      have h4 : R.val 1 0 * R.val 0 2 = R.val 2 1 + R.val 0 0 * R.val 1 2 := by linarith [hcof12]
+      have hexp : (R.val 0 1 - R.val 1 0) * (R.val 0 2 - R.val 2 0) =
+          R.val 0 1 * R.val 0 2 - R.val 0 1 * R.val 2 0 -
+          R.val 1 0 * R.val 0 2 + R.val 1 0 * R.val 2 0 := by ring
+      rw [hexp]; linarith [h1, h2, h3, h4]
+    have ha2_ne : (4 : ℝ) * a ^ 2 ≠ 0 := by positivity
+    suffices hmul : 2 * (a * d - b * c) * (4 * a ^ 2) = R.val 1 2 * (4 * a ^ 2) from
+      mul_right_cancel₀ ha2_ne hmul
+    have had_a2 : 8 * a ^ 2 * (a * d) = (1 + tr) * (R.val 1 2 - R.val 2 1) / 2 := by
+      rw [had', ha_sq]; ring
+    have hbc_a2 : 8 * (b * c * a ^ 2) = (R.val 0 1 - R.val 1 0) * (R.val 0 2 - R.val 2 0) / 2 := by
+      rw [hbca2]; ring
+    have hgoal_expand : 2 * (a * d - b * c) * (4 * a ^ 2) =
+        8 * a ^ 2 * (a * d) - 8 * (b * c * a ^ 2) := by ring
+    rw [hgoal_expand, had_a2, hbc_a2, h4a2]; linarith [hpure]
+  -- Entry (2,0): -2*(a*c - b*d) = R₂₀
+  · have h4a2 : 4 * a ^ 2 = 1 + tr := by linarith [ha_sq]
+    have hbda2 : b * d * a ^ 2 = (R.val 0 1 - R.val 1 0) * (R.val 1 2 - R.val 2 1) / 16 := by
+      have : b * d * a ^ 2 = (a * b) * (a * d) := by ring
+      rw [this, hab, had']; ring
+    -- Same hpure as (0,2) but negated
+    have hpure : (R.val 0 2 + R.val 2 0) * (1 + tr) =
+        (R.val 0 1 - R.val 1 0) * (R.val 1 2 - R.val 2 1) := by
+      have h1 : R.val 0 1 * R.val 1 2 = R.val 2 0 + R.val 0 2 * R.val 1 1 := by linarith [hcof02]
+      have h2 : R.val 1 0 * R.val 2 1 = R.val 0 2 + R.val 1 1 * R.val 2 0 := by linarith [hcof20]
+      have h3 : R.val 0 1 * R.val 2 1 = -(R.val 0 0 * R.val 2 0 + R.val 0 2 * R.val 2 2) := by linarith [hort02r]
+      have h4 : R.val 1 0 * R.val 1 2 = -(R.val 0 0 * R.val 0 2 + R.val 2 0 * R.val 2 2) := by linarith [hort02c]
+      have hexp : (R.val 0 1 - R.val 1 0) * (R.val 1 2 - R.val 2 1) =
+          R.val 0 1 * R.val 1 2 - R.val 0 1 * R.val 2 1 -
+          R.val 1 0 * R.val 1 2 + R.val 1 0 * R.val 2 1 := by ring
+      rw [hexp]; linarith [h1, h2, h3, h4]
+    have ha2_ne : (4 : ℝ) * a ^ 2 ≠ 0 := by positivity
+    suffices hmul : -2 * (a * c - b * d) * (4 * a ^ 2) = R.val 2 0 * (4 * a ^ 2) from
+      mul_right_cancel₀ ha2_ne hmul
+    have hac_a2 : 8 * a ^ 2 * (a * c) = (1 + tr) * (R.val 0 2 - R.val 2 0) / 2 := by
+      rw [hac, ha_sq]; ring
+    have hbd_a2 : 8 * (b * d * a ^ 2) = (R.val 0 1 - R.val 1 0) * (R.val 1 2 - R.val 2 1) / 2 := by
+      rw [hbda2]; ring
+    have hgoal_expand : -2 * (a * c - b * d) * (4 * a ^ 2) =
+        -(8 * a ^ 2 * (a * c)) + 8 * (b * d * a ^ 2) := by ring
+    rw [hgoal_expand, hac_a2, hbd_a2, h4a2]; linarith [hpure]
+  -- Entry (2,1): -2*(a*d + b*c) = R₂₁
+  · have h4a2 : 4 * a ^ 2 = 1 + tr := by linarith [ha_sq]
+    have hbca2 : b * c * a ^ 2 = (R.val 0 1 - R.val 1 0) * (R.val 0 2 - R.val 2 0) / 16 := by
+      have : b * c * a ^ 2 = (a * b) * (a * c) := by ring
+      rw [this, hab, hac]; ring
+    -- Same hpure as (1,2)
+    have hpure : -(R.val 1 2 + R.val 2 1) * (1 + tr) =
+        (R.val 0 1 - R.val 1 0) * (R.val 0 2 - R.val 2 0) := by
+      have h1 : R.val 0 1 * R.val 0 2 = -(R.val 1 1 * R.val 1 2 + R.val 2 1 * R.val 2 2) := by linarith [hort12c]
+      have h2 : R.val 1 0 * R.val 2 0 = -(R.val 1 1 * R.val 2 1 + R.val 1 2 * R.val 2 2) := by linarith [hort12r]
+      have h3 : R.val 0 1 * R.val 2 0 = R.val 1 2 + R.val 0 0 * R.val 2 1 := by linarith [hcof21]
+      have h4 : R.val 1 0 * R.val 0 2 = R.val 2 1 + R.val 0 0 * R.val 1 2 := by linarith [hcof12]
+      have hexp : (R.val 0 1 - R.val 1 0) * (R.val 0 2 - R.val 2 0) =
+          R.val 0 1 * R.val 0 2 - R.val 0 1 * R.val 2 0 -
+          R.val 1 0 * R.val 0 2 + R.val 1 0 * R.val 2 0 := by ring
+      rw [hexp]; linarith [h1, h2, h3, h4]
+    have ha2_ne : (4 : ℝ) * a ^ 2 ≠ 0 := by positivity
+    suffices hmul : -2 * (a * d + b * c) * (4 * a ^ 2) = R.val 2 1 * (4 * a ^ 2) from
+      mul_right_cancel₀ ha2_ne hmul
+    have had_a2 : 8 * a ^ 2 * (a * d) = (1 + tr) * (R.val 1 2 - R.val 2 1) / 2 := by
+      rw [had', ha_sq]; ring
+    have hbc_a2 : 8 * (b * c * a ^ 2) = (R.val 0 1 - R.val 1 0) * (R.val 0 2 - R.val 2 0) / 2 := by
+      rw [hbca2]; ring
+    have hgoal_expand : -2 * (a * d + b * c) * (4 * a ^ 2) =
+        -(8 * a ^ 2 * (a * d)) - 8 * (b * c * a ^ 2) := by ring
+    rw [hgoal_expand, had_a2, hbc_a2, h4a2]; linarith [hpure]
+  -- Entry (2,2): a²+b²-c²-d² = R₂₂
+  · have hR01R10 : R.val 0 1 * R.val 1 0 = R.val 0 0 * R.val 1 1 - R.val 2 2 := by
+      linarith [hcof22]
+    have hR01sq : R.val 0 1 ^ 2 = 1 - R.val 0 0 ^ 2 - R.val 0 2 ^ 2 := by linarith [hrow0]
+    have hR10sq : R.val 1 0 ^ 2 = 1 - R.val 1 1 ^ 2 - R.val 1 2 ^ 2 := by linarith [hrow1]
+    have hcol2' : R.val 0 2 ^ 2 + R.val 1 2 ^ 2 = 1 - R.val 2 2 ^ 2 := by linarith [hcol2]
+    have hR01R10_exp : (R.val 0 1 - R.val 1 0) ^ 2 =
+        (1 + R.val 2 2) ^ 2 - (R.val 0 0 + R.val 1 1) ^ 2 := by
+      linear_combination hR01sq + hR10sq - 2 * hR01R10 - hcol2'
+    have hpure : tr ^ 2 - 1 + (R.val 0 1 - R.val 1 0) ^ 2 = 2 * R.val 2 2 * (1 + tr) := by
+      rw [hR01R10_exp]; ring
+    have h2 : a ^ 2 + b ^ 2 - c ^ 2 - d ^ 2 = 2 * a ^ 2 + 2 * b ^ 2 - 1 := by linarith [hunit]
+    rw [h2]
+    have ha2_ne : a ^ 2 ≠ 0 := by positivity
+    have h4a2 : 4 * a ^ 2 = 1 + tr := by linarith [ha_sq]
+    suffices hmul : (2 * a ^ 2 + 2 * b ^ 2 - 1) * (4 * a ^ 2) = R.val 2 2 * (4 * a ^ 2) from
+      mul_right_cancel₀ (show (4 : ℝ) * a ^ 2 ≠ 0 by positivity) hmul
+    have ha4 : a ^ 4 = (1 + tr) ^ 2 / 16 := by
+      have h := ha_sq
+      have h2 : a ^ 4 = a ^ 2 * a ^ 2 := by ring
+      rw [h2, h]; ring
+    have hba2 : b ^ 2 * a ^ 2 = (R.val 0 1 - R.val 1 0) ^ 2 / 16 := by
+      have h1 : b ^ 2 * a ^ 2 = (a * b) ^ 2 := by ring
+      rw [h1, hab]; ring
+    linear_combination 8 * ha4 + 8 * hba2 - h4a2 - h4a2 * R.val 2 2 + (1/2) * hpure
 
 /-- ρ : SU(2) → SO(3) is surjective.
 
