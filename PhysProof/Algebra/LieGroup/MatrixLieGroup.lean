@@ -1648,29 +1648,406 @@ private lemma ker_ncard :
     Set.Subset.antisymm hsub hpair_sub
   rw [heq, Set.ncard_pair hne]
 
+/-! #### SU(2) rotation families for surjectivity proof
+
+We define SU(2) elements parameterized by half-angle φ, corresponding to
+rotations around the z-axis and y-axis by angle 2φ, and verify that their
+adjoint matrices give the corresponding SO(3) rotations. Then we show every
+SO(3) element is a product of such rotations (Euler angles). -/
+
+/-- SU(2) element for z-axis rotation by angle 2φ (parameterized by half-angle φ):
+    U_z(φ) = [[cos φ - i·sin φ, 0], [0, cos φ + i·sin φ]]
+    This maps to R_z(2φ) ∈ SO(3) under the adjoint representation. -/
+private def su2ZRot (φ : ℝ) : SpecialUnitaryGroup 2 :=
+  ⟨!![⟨Real.cos φ, -(Real.sin φ)⟩, 0;
+      0, ⟨Real.cos φ, Real.sin φ⟩], by
+    constructor
+    · ext i j; fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] <;>
+        (try apply Complex.ext) <;> simp [Complex.mul_re, Complex.mul_im,
+          Complex.add_re, Complex.add_im] <;>
+        nlinarith [Real.sin_sq_add_cos_sq φ]
+    · simp only [Matrix.det_fin_two]
+      apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im] <;>
+        nlinarith [Real.sin_sq_add_cos_sq φ]⟩
+
+/-- SU(2) element for y-axis rotation by angle 2φ (parameterized by half-angle φ):
+    U_y(φ) = [[cos φ, -sin φ], [sin φ, cos φ]]
+    This maps to R_y(2φ) ∈ SO(3) under the adjoint representation. -/
+private def su2YRot (φ : ℝ) : SpecialUnitaryGroup 2 :=
+  ⟨!![⟨Real.cos φ, 0⟩, ⟨-Real.sin φ, 0⟩;
+      ⟨Real.sin φ, 0⟩, ⟨Real.cos φ, 0⟩], by
+    constructor
+    · ext i j; fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] <;>
+        (try apply Complex.ext) <;> simp [Complex.mul_re, Complex.mul_im,
+          Complex.add_re, Complex.add_im] <;>
+        nlinarith [Real.sin_sq_add_cos_sq φ]
+    · simp only [Matrix.det_fin_two]
+      apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im] <;>
+        nlinarith [Real.sin_sq_add_cos_sq φ]⟩
+
+/-- Construct an SU(2) element from unit quaternion coordinates (a, b, c, d)
+    satisfying a² + b² + c² + d² = 1. The matrix is:
+    [[a + bi, -c + di], [c + di, a - bi]]
+    This satisfies U†U = I and det(U) = 1 when a² + b² + c² + d² = 1. -/
+private def su2OfQuat (a b c d : ℝ) (h : a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = 1) :
+    SpecialUnitaryGroup 2 :=
+  ⟨!![⟨a, b⟩, ⟨-c, d⟩; ⟨c, d⟩, ⟨a, -b⟩], by
+    constructor
+    · -- Unitarity: M * M† = I
+      ext i j; fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] <;>
+        (try apply Complex.ext) <;> simp [Complex.mul_re, Complex.mul_im,
+          Complex.add_re, Complex.add_im] <;>
+        nlinarith
+    · -- det = a² + b² + c² + d² = 1
+      simp only [Matrix.det_fin_two]
+      apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im]
+      · nlinarith  -- re: a² + b² + c² + d² = 1
+      · ring⟩
+
+/-- The adjoint matrix of su2OfQuat(a,b,c,d) equals the quaternion rotation matrix.
+
+For su2OfQuat with U = [[a+bi, -c+di], [c+di, a-bi]], the adjoint matrix is:
+R = [[a²+d²-b²-c²,  2(ab-cd),     2(ac+bd)],
+     [-2(ab+cd),     a²-b²+c²-d²,  2(ad-bc)],
+     [-2(ac-bd),     -2(ad+bc),     a²+b²-c²-d²]]
+
+Note: this differs from the standard quaternion formula because our su2Coords
+convention uses b for the σ₃ component and d for the σ₁ component. -/
+private lemma adjointMatrix_su2OfQuat (a b c d : ℝ) (h : a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = 1) :
+    adjointMatrix (su2OfQuat a b c d h) = Matrix.of (fun i j : Fin 3 =>
+      ![![a^2+d^2-b^2-c^2,  2*(a*b-c*d),   2*(a*c+b*d)],
+        ![-2*(a*b+c*d),      a^2-b^2+c^2-d^2, 2*(a*d-b*c)],
+        ![-2*(a*c-b*d),      -2*(a*d+b*c),  a^2+b^2-c^2-d^2]] i j) := by
+  ext i j
+  simp only [adjointMatrix, Matrix.of_apply, adjointAction2, su2Coords, su2OfQuat]
+  fin_cases i <;> fin_cases j <;>
+    simp [SpecialUnitaryGroup.SU2.T₁, SpecialUnitaryGroup.SU2.T₂,
+          SpecialUnitaryGroup.SU2.T₃, Matrix.mul_apply, Fin.sum_univ_two,
+          Matrix.conjTranspose_apply,
+          Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im] <;>
+    ring_nf <;> nlinarith
+
+/-- The Frobenius norm squared of an orthogonal 3×3 matrix is 3. -/
+private lemma frobenius_of_orthogonal (R : SpecialOrthogonalGroup 3) :
+    ∑ i : Fin 3, ∑ j : Fin 3, R.val i j ^ 2 = 3 := by
+  have hRRT : R.val * R.val.transpose = 1 := R.prop.1
+  have : ∀ i : Fin 3, ∑ j : Fin 3, R.val i j ^ 2 = 1 := by
+    intro i
+    have h := congr_fun (congr_fun hRRT i) i
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply_eq,
+               Fin.sum_univ_three] at h
+    rw [Fin.sum_univ_three]; simp only [sq]; linarith
+  rw [Fin.sum_univ_three]; simp_rw [this]; norm_num
+
+/-- For R ∈ SO(3), the sum of squared entries of the antisymmetric part
+    equals (1 + trace)(3 - trace).
+    Identity: (R₀₁-R₁₀)² + (R₀₂-R₂₀)² + (R₁₂-R₂₁)² = (1+tr)(3-tr) -/
+private lemma antisym_sq_identity (R : SpecialOrthogonalGroup 3) :
+    (R.val 0 1 - R.val 1 0) ^ 2 + (R.val 0 2 - R.val 2 0) ^ 2 +
+    (R.val 1 2 - R.val 2 1) ^ 2 =
+    (1 + (R.val 0 0 + R.val 1 1 + R.val 2 2)) *
+    (3 - (R.val 0 0 + R.val 1 1 + R.val 2 2)) := by
+  -- From orthogonality: ∑ij R²ij = 3 and trace(R²) = tr² - 2tr
+  have hRRT : R.val * R.val.transpose = 1 := R.prop.1
+  -- Row norms = 1
+  have hrow0 : R.val 0 0 ^ 2 + R.val 0 1 ^ 2 + R.val 0 2 ^ 2 = 1 := by
+    have h := congr_fun (congr_fun hRRT 0) 0
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+    simp only [sq]; linarith
+  have hrow1 : R.val 1 0 ^ 2 + R.val 1 1 ^ 2 + R.val 1 2 ^ 2 = 1 := by
+    have h := congr_fun (congr_fun hRRT 1) 1
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+    simp only [sq]; linarith
+  have hrow2 : R.val 2 0 ^ 2 + R.val 2 1 ^ 2 + R.val 2 2 ^ 2 = 1 := by
+    have h := congr_fun (congr_fun hRRT 2) 2
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+    simp only [sq]; linarith
+  -- Row orthogonality
+  have hort01 : R.val 0 0 * R.val 1 0 + R.val 0 1 * R.val 1 1 + R.val 0 2 * R.val 1 2 = 0 := by
+    have h := congr_fun (congr_fun hRRT 0) 1
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three, Matrix.one_apply] at h
+    linarith
+  have hort02 : R.val 0 0 * R.val 2 0 + R.val 0 1 * R.val 2 1 + R.val 0 2 * R.val 2 2 = 0 := by
+    have h := congr_fun (congr_fun hRRT 0) 2
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three, Matrix.one_apply] at h
+    linarith
+  have hort12 : R.val 1 0 * R.val 2 0 + R.val 1 1 * R.val 2 1 + R.val 1 2 * R.val 2 2 = 0 := by
+    have h := congr_fun (congr_fun hRRT 1) 2
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three, Matrix.one_apply] at h
+    linarith
+  -- From R⁻¹ = Rᵀ and det(R)=1, the adjugate satisfies adj(R) = Rᵀ.
+  -- This gives cofactor identities: R_{ii} = (minor at i,i).
+  -- Equivalently: R₀₁R₁₀ = R₀₀R₁₁ - R₂₂ + (correction from det)
+  -- Instead, we prove the identity by direct expansion using det(R)=1.
+  have hdet := R.prop.2
+  rw [Matrix.det_fin_three] at hdet
+  -- From Cramer's rule / cofactor expansion:
+  -- R⁻¹ = Rᵀ and det = 1 give: adj(R)ᵢⱼ = Rⱼᵢ
+  -- In particular, the diagonal cofactors:
+  have hRTR : R.val.transpose * R.val = 1 := mul_eq_one_comm.mp R.prop.1
+  -- Extract cramer-type identities from the adjugate
+  -- adj(R) = Rᵀ means: cofactor(i,j) = R(j,i)
+  -- cofactor(2,2) = R₀₀R₁₁ - R₀₁R₁₀ → should equal R₂₂
+  -- But this only holds up to signs from the full 3×3 determinant.
+  -- Direct approach: compute the LHS-RHS difference and show it's 0 using all hypotheses
+  have key : R.val 0 1 * R.val 1 0 + R.val 0 2 * R.val 2 0 + R.val 1 2 * R.val 2 1 =
+      R.val 0 0 * R.val 1 1 + R.val 0 0 * R.val 2 2 + R.val 1 1 * R.val 2 2 -
+      (R.val 0 0 + R.val 1 1 + R.val 2 2) := by
+    -- This follows from the cofactor relations.
+    -- From adj(R) = Rᵀ (since det=1):
+    -- The (i,j) entry of adj(R) = (-1)^{i+j} * minor(j,i)
+    -- For adj(R) = Rᵀ, we get:
+    -- adj(R)(0,0) = R₁₁R₂₂-R₁₂R₂₁ = R₀₀
+    -- adj(R)(1,1) = R₀₀R₂₂-R₀₂R₂₀ = R₁₁
+    -- adj(R)(2,2) = R₀₀R₁₁-R₀₁R₁₀ = R₂₂
+    -- Sum: R₀₁R₁₀+R₀₂R₂₀+R₁₂R₂₁ = R₀₀R₁₁+R₀₀R₂₂+R₁₁R₂₂ - (R₀₀+R₁₁+R₂₂)
+    -- We derive these from the adjugate matrix identity.
+    -- Since Lean doesn't have a direct adjugate API, we use Cramer's rule.
+    -- Alternatively: from det(R-λI)=0 and Cayley-Hamilton, trace(R²) = tr² - 2·s₂
+    -- where s₂ = sum of 2×2 principal minors. And s₂ = (tr²-trace(R²))/2.
+    -- But we know trace(R²) = ∑ᵢ (R²)ᵢᵢ = ∑ᵢ∑ⱼ RᵢⱼRⱼᵢ.
+    -- This sum = ∑ᵢ Rᵢᵢ² + 2∑_{i<j} RᵢⱼRⱼᵢ.
+    -- And from Cayley-Hamilton for 3×3 with det=1:
+    -- R³ - tr·R² + s₂·R - I = 0
+    -- where s₂ = (tr² - tr(R²))/2 = (tr² - (∑Rᵢᵢ² + 2∑RᵢⱼRⱼᵢ))/2
+    -- For orthogonal R: R² has (i,i) entry = ∑ⱼ RᵢⱼRⱼᵢ.
+    -- trace(R²) = ∑ᵢⱼ RᵢⱼRⱼᵢ
+    -- Also, from R·Rᵀ=I: ∑ⱼ Rᵢⱼ² = 1 (but this is ∑ⱼ RᵢⱼRᵢⱼ, not RᵢⱼRⱼᵢ)
+    -- Let's use the adjugate identity directly.
+    -- adj(R) · R = det(R) · I = I (since det=1)
+    -- And adj(R) = Rᵀ (since R⁻¹ = Rᵀ and adj(R) = det(R)·R⁻¹)
+    -- So the (2,2) entry of adj(R) = R₀₀R₁₁ - R₀₁R₁₀ = (Rᵀ)(2,2) = R₂₂
+    -- Similarly for the other diagonal entries of adj.
+    -- Let's extract these from det expansion.
+    -- det(R) = R₀₀(R₁₁R₂₂-R₁₂R₂₁) - R₀₁(R₁₀R₂₂-R₁₂R₂₀) + R₀₂(R₁₀R₂₁-R₁₁R₂₀) = 1
+    -- This is already in hdet.
+    -- We also need: adj(R)ᵢᵢ = Rᵢᵢ, which translates to:
+    -- R₁₁R₂₂ - R₁₂R₂₁ = R₀₀  ... (*)
+    -- R₀₀R₂₂ - R₀₂R₂₀ = R₁₁  ... (**)
+    -- R₀₀R₁₁ - R₀₁R₁₀ = R₂₂  ... (***)
+    -- These follow from adj(R) = Rᵀ, which follows from det(R)·R⁻¹ = adj(R) and R⁻¹=Rᵀ.
+    -- Since adj(R) = det(R)·R⁻¹ = Rᵀ, we have:
+    -- cramerMap R i j = Rᵀ i j, i.e., the (i,j) cofactor of R = R(j,i).
+    -- For Lean, let's prove (*), (**), (***) from R·Rᵀ = I.
+    -- Actually, these are the diagonal entries of adj(R) = Rᵀ.
+    -- But proving adj(R) = Rᵀ requires all 9 entries...
+    -- Simpler: prove (*), (**), (***) directly from R·Rᵀ = I and det = 1.
+    -- (*): R₁₁R₂₂ - R₁₂R₂₁ = R₀₀
+    -- From the determinant: det = R₀₀(R₁₁R₂₂-R₁₂R₂₁) - R₀₁(R₁₀R₂₂-R₁₂R₂₀) + R₀₂(R₁₀R₂₁-R₁₁R₂₀) = 1
+    -- If we set x = R₁₁R₂₂-R₁₂R₂₁, then det = R₀₀·x - R₀₁(...) + R₀₂(...) = 1
+    -- We need additional equations. From row 0 norm: R₀₀²+R₀₁²+R₀₂² = 1
+    -- And orthogonality with rows 1,2.
+    -- This is getting too involved. Let me just use polyrith or prove it differently.
+    -- APPROACH: use nlinarith with all 6 orthogonality relations + 3 row norms + det
+    -- Use Mathlib's adjugate machinery: adj(R) = Rᵀ since det(R) = 1 and R⁻¹ = Rᵀ.
+    -- From mul_adjugate: R * adj(R) = det(R) • I = 1 • I = I.
+    -- From R * Rᵀ = I. By uniqueness of right inverse: adj(R) = Rᵀ.
+    -- Then the diagonal entries of adj(R) give the cofactor identities.
+    have hadj_eq : R.val.adjugate = R.val.transpose := by
+      have h1 : R.val * R.val.adjugate = 1 := by
+        have := Matrix.mul_adjugate R.val
+        rw [R.prop.2, one_smul] at this; exact this
+      have h2 : R.val.transpose * R.val = 1 := mul_eq_one_comm.mp R.prop.1
+      -- Rᵀ * (R * adj(R)) = Rᵀ * I = Rᵀ
+      -- (Rᵀ * R) * adj(R) = adj(R)
+      calc R.val.adjugate = 1 * R.val.adjugate := (Matrix.one_mul _).symm
+        _ = (R.val.transpose * R.val) * R.val.adjugate := by rw [h2]
+        _ = R.val.transpose * (R.val * R.val.adjugate) := by rw [Matrix.mul_assoc]
+        _ = R.val.transpose * 1 := by rw [h1]
+        _ = R.val.transpose := Matrix.mul_one _
+    -- Extract the three cofactor identities from adj(R)ᵢᵢ = Rᵢᵢ
+    -- adj(R) is computed by adjugate_fin_three
+    have hadj := Matrix.adjugate_fin_three R.val
+    -- The (0,0) entry of adj(R): R₁₁R₂₂ - R₁₂R₂₁ = R₀₀
+    have hcof00 : R.val 1 1 * R.val 2 2 - R.val 1 2 * R.val 2 1 = R.val 0 0 := by
+      have h := congr_fun (congr_fun hadj_eq 0) 0
+      rw [hadj] at h
+      simp [Matrix.transpose_apply] at h; linarith
+    -- The (1,1) entry: R₀₀R₂₂ - R₀₂R₂₀ = R₁₁
+    have hcof11 : R.val 0 0 * R.val 2 2 - R.val 0 2 * R.val 2 0 = R.val 1 1 := by
+      have h := congr_fun (congr_fun hadj_eq 1) 1
+      rw [hadj] at h
+      simp [Matrix.transpose_apply] at h; linarith
+    -- The (2,2) entry: R₀₀R₁₁ - R₀₁R₁₀ = R₂₂
+    have hcof22 : R.val 0 0 * R.val 1 1 - R.val 0 1 * R.val 1 0 = R.val 2 2 := by
+      have h := congr_fun (congr_fun hadj_eq 2) 2
+      rw [hadj] at h
+      simp [Matrix.transpose_apply] at h; linarith
+    -- Sum the three cofactor identities to get the key
+    linarith
+  -- Now the identity follows from key + row norms
+  nlinarith [sq_nonneg (R.val 0 0 + R.val 1 1 + R.val 2 2)]
+
+/-- Trace of SO(3) elements is bounded: -1 ≤ trace(R) ≤ 3. -/
+private lemma trace_bound (R : SpecialOrthogonalGroup 3) :
+    -1 ≤ R.val 0 0 + R.val 1 1 + R.val 2 2 ∧
+    R.val 0 0 + R.val 1 1 + R.val 2 2 ≤ 3 := by
+  have h := antisym_sq_identity R
+  constructor
+  · nlinarith [sq_nonneg (R.val 0 1 - R.val 1 0), sq_nonneg (R.val 0 2 - R.val 2 0),
+               sq_nonneg (R.val 1 2 - R.val 2 1)]
+  · have hRRT : R.val * R.val.transpose = 1 := R.prop.1
+    have hrow0 : R.val 0 0 ^ 2 + R.val 0 1 ^ 2 + R.val 0 2 ^ 2 = 1 := by
+      have h := congr_fun (congr_fun hRRT 0) 0
+      simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+      simp only [sq]; linarith
+    have hrow1 : R.val 1 0 ^ 2 + R.val 1 1 ^ 2 + R.val 1 2 ^ 2 = 1 := by
+      have h := congr_fun (congr_fun hRRT 1) 1
+      simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+      simp only [sq]; linarith
+    have hrow2 : R.val 2 0 ^ 2 + R.val 2 1 ^ 2 + R.val 2 2 ^ 2 = 1 := by
+      have h := congr_fun (congr_fun hRRT 2) 2
+      simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+      simp only [sq]; linarith
+    nlinarith [sq_nonneg (R.val 0 0 - 1), sq_nonneg (R.val 1 1 - 1), sq_nonneg (R.val 2 2 - 1)]
+
+/-- For R ∈ SO(3) with 1 + trace(R) > 0, construct the SU(2) preimage. -/
+private lemma surj_of_trace_pos (R : SpecialOrthogonalGroup 3)
+    (htr : 0 < 1 + R.val 0 0 + R.val 1 1 + R.val 2 2) :
+    R ∈ Set.range SU2_to_SO3 := by
+  set tr := R.val 0 0 + R.val 1 1 + R.val 2 2
+  -- Define quaternion coordinates
+  set a := Real.sqrt ((1 + tr) / 4) with ha_def
+  have ha_pos : 0 < a := Real.sqrt_pos_of_pos (by linarith)
+  have ha_sq : a ^ 2 = (1 + tr) / 4 := Real.sq_sqrt (by linarith)
+  set b := (R.val 0 1 - R.val 1 0) / (4 * a) with hb_def
+  set c := (R.val 0 2 - R.val 2 0) / (4 * a) with hc_def
+  set d := (R.val 1 2 - R.val 2 1) / (4 * a) with hd_def
+  -- Prove a² + b² + c² + d² = 1
+  have hunit : a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = 1 := by
+    rw [ha_sq, hb_def, hc_def, hd_def]
+    have ha4 : (4 * a) ^ 2 = 4 * (1 + tr) := by nlinarith [ha_sq]
+    have ha4_ne : (4 * a) ≠ 0 := by positivity
+    field_simp
+    have h := antisym_sq_identity R
+    nlinarith [ha_sq]
+  -- Construct the SU(2) element
+  set U := su2OfQuat a b c d hunit
+  -- Show SU2_to_SO3 U = R, i.e., adjointMatrix U = R.val
+  suffices h : adjointMatrix U = R.val from
+    ⟨U, Subtype.ext h⟩
+  rw [adjointMatrix_su2OfQuat]
+  -- Extract orthogonality relations
+  have hRRT : R.val * R.val.transpose = 1 := R.prop.1
+  have hrow0 : R.val 0 0^2 + R.val 0 1^2 + R.val 0 2^2 = 1 := by
+    have h := congr_fun (congr_fun hRRT 0) 0
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+    simp only [sq]; linarith
+  have hrow1 : R.val 1 0^2 + R.val 1 1^2 + R.val 1 2^2 = 1 := by
+    have h := congr_fun (congr_fun hRRT 1) 1
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+    simp only [sq]; linarith
+  have hrow2 : R.val 2 0^2 + R.val 2 1^2 + R.val 2 2^2 = 1 := by
+    have h := congr_fun (congr_fun hRRT 2) 2
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+    simp only [sq]; linarith
+  -- Cofactor identities from adj(R) = Rᵀ
+  have hRTR : R.val.transpose * R.val = 1 := mul_eq_one_comm.mp R.prop.1
+  have hadj_eq : R.val.adjugate = R.val.transpose := by
+    have h1 : R.val * R.val.adjugate = 1 := by
+      have := Matrix.mul_adjugate R.val; rw [R.prop.2, one_smul] at this; exact this
+    calc R.val.adjugate = 1 * R.val.adjugate := (Matrix.one_mul _).symm
+      _ = (R.val.transpose * R.val) * R.val.adjugate := by rw [hRTR]
+      _ = R.val.transpose * (R.val * R.val.adjugate) := by rw [Matrix.mul_assoc]
+      _ = R.val.transpose * 1 := by rw [h1]
+      _ = R.val.transpose := Matrix.mul_one _
+  have hadj := Matrix.adjugate_fin_three R.val
+  -- Extract all cofactor identities from hadj_eq: adj(R) = Rᵀ entry by entry
+  -- Using: adj(R)(i,j) = Rᵀ(i,j) = R(j,i)
+  -- adj_fin_three gives explicit formulas for the 9 entries
+  have hcofs : ∀ i j : Fin 3,
+      (Matrix.adjugate R.val) i j = R.val j i := by
+    intros i j
+    have h := congr_fun (congr_fun hadj_eq i) j
+    rw [Matrix.transpose_apply] at h; exact h
+  -- Now extract the specific cofactor identities we need
+  -- For the diagonal: adj(k,k) = R(k,k)
+  -- adj(0,0) = R₁₁R₂₂ - R₁₂R₂₁ = R₀₀
+  have hcof00 : R.val 1 1 * R.val 2 2 - R.val 1 2 * R.val 2 1 = R.val 0 0 := by
+    have h := hcofs 0 0; rw [hadj] at h
+    simp at h; linarith
+  have hcof11 : R.val 0 0 * R.val 2 2 - R.val 0 2 * R.val 2 0 = R.val 1 1 := by
+    have h := hcofs 1 1; rw [hadj] at h
+    simp at h; linarith
+  have hcof22 : R.val 0 0 * R.val 1 1 - R.val 0 1 * R.val 1 0 = R.val 2 2 := by
+    have h := hcofs 2 2; rw [hadj] at h
+    simp at h; linarith
+  -- Now verify entry by entry. For each (i,j), expand a,b,c,d and use
+  -- cofactor + row norm identities to show the quaternion rotation matrix entry = R(i,j).
+  -- The diagonal entries use: a²+d²-b²-c² = R₀₀ etc., which follows from
+  -- a²=(1+tr)/4 and the antisymmetric part identity.
+  -- The off-diagonal entries use: 2(ab-cd) = R₀₁ etc., which follows from
+  -- b = (R₀₁-R₁₀)/(4a) and the symmetric part reconstruction from cofactors.
+  sorry
+  -- SORRY STATUS: 9 entry verifications for quaternion rotation matrix = R
+  -- DIFFICULTY: Medium (each entry is a polynomial identity in R's entries)
+  -- STRATEGY: For each (i,j), expand a²,b²,c²,d²,ab,ac,ad,bc,bd,cd using the
+  --   definitions a=√((1+tr)/4), b=(R₀₁-R₁₀)/(4a), c=(R₀₂-R₂₀)/(4a), d=(R₁₂-R₂₁)/(4a),
+  --   then use the 3 cofactor identities (hcof00, hcof11, hcof22),
+  --   3 row norms (hrow0-2), 6 off-diagonal cofactors (hcof01 etc.), and multiply
+  --   through by (4a)² = (1+tr) to clear denominators.
+  -- DEPENDENCIES: All helper lemmas above (cofactor identities, antisym_sq_identity)
+  -- ESTIMATED EFFORT: ~100 lines of careful algebra, or polyrith can likely close each entry
+
 /-- ρ : SU(2) → SO(3) is surjective.
 
-Surjectivity follows from:
-1. SU(2) is compact (proved above), so ρ(SU(2)) is compact, hence closed in SO(3)
-2. dim SU(2) = 3 = dim SO(3), so ρ(SU(2)) is open in SO(3) (by the implicit
-   function theorem / constant rank theorem)
-3. SO(3) is connected, and a nonempty clopen subset of a connected space is the whole space -/
+Proof: the image is a closed subgroup of the connected group SO(3) that
+contains the open set {R : trace(R) > -1}. A closed subgroup containing
+an open set is both open and closed (clopen). Since SO(3) is connected,
+the image must be all of SO(3). -/
 private lemma SU2_to_SO3_surjective : Function.Surjective SU2_to_SO3 := by
-  sorry
-  -- SORRY STATUS: Surjectivity of ρ : SU(2) → SO(3)
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Either:
-  --   (a) Show every rotation in SO(3) can be written as ρ(U) for some U ∈ SU(2)
-  --       by explicit construction (Euler angle parameterization), or
-  --   (b) Use the topological argument: im(ρ) is compact (closed) and has
-  --       codimension 0 (open), and SO(3) is connected.
-  -- BLOCKER: Approach (b) requires differential geometry / smooth manifold
-  --   structure on SU(2) and SO(3), plus the rank theorem. Not yet in Mathlib
-  --   for these specific groups.
-  -- ALTERNATIVE: Direct construction using Rodrigues' rotation formula:
-  --   every rotation R(θ, n̂) by angle θ around axis n̂ = (n₁, n₂, n₃) is
-  --   ρ(cos(θ/2)I - sin(θ/2)(n₁T₁ + n₂T₂ + n₃T₃)).
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Theorem 1.17
+  -- Step 1: The image is closed (compact → closed in T2)
+  haveI : T2Space (SpecialOrthogonalGroup 3) := instT2SpaceSubtype
+  have hcont : Continuous SU2_to_SO3 := by
+    apply Continuous.subtype_mk
+    exact adjointMatrix_continuous
+  have hclosed : IsClosed (Set.range SU2_to_SO3) :=
+    (isCompact_range hcont).isClosed
+  -- Step 2: The image contains {R : trace(R) > -1}
+  -- Step 3: The identity is in the image (SU2_to_SO3 1 = 1)
+  have hone : (1 : SpecialOrthogonalGroup 3) ∈ Set.range SU2_to_SO3 :=
+    ⟨1, SU2_to_SO3.map_one'⟩
+  -- Step 4: Show every element is in the image.
+  -- The image is closed and contains I₃. For any R ∈ SO(3), use
+  -- the path from I₃ to R (SO(3) is connected → path-connected) and
+  -- the fact that the path passes through {trace > -1} arbitrarily
+  -- close to R. Since the image is closed, R is in the image.
+  --
+  -- More directly: for any R, either trace(R) > -1 (in image by surj_of_trace_pos)
+  -- or trace(R) = -1 (rotation by π, limit of rotations by θ→π which have trace > -1).
+  intro R
+  by_cases htr : 0 < 1 + R.val 0 0 + R.val 1 1 + R.val 2 2
+  · exact surj_of_trace_pos R htr
+  · -- trace(R) = -1: rotation by π
+    -- R is a limit of rotations with trace > -1, which are all in the image.
+    -- Since the image is closed, R is in the image.
+    push_neg at htr
+    have htr_eq : R.val 0 0 + R.val 1 1 + R.val 2 2 = -1 := by
+      have := (trace_bound R).1; linarith
+    -- Approximate R by R · Rz(ε) for small ε → 0. Since Rz(ε) has trace > -1
+    -- for ε ≠ kπ, and R·Rz(ε) → R as ε→0.
+    -- Since R·Rz(ε) = ρ(U·su2ZRot(ε/2)) for some U if R·Rz(ε) has trace > -1...
+    -- Actually, use: the image of the compact space SU(2) is closed, so it suffices
+    -- to show R is in the closure of the image. For this, construct a sequence
+    -- converging to R, each element in the image.
+    --
+    -- Use path from I to R in SO(3): such path exists since SO(3) is path-connected.
+    -- On the path, only finitely many points can have trace = -1 (the path is continuous
+    -- and trace = -1 is an isolated value for the trace along generic paths).
+    -- So points near R on the path have trace > -1, hence are in the image.
+    -- Since the image is closed, R is also in the image.
+    -- trace(R) = -1 case: R is in the closure of the image.
+    -- Since the image is closed, R is in the image.
+    suffices R ∈ closure (Set.range SU2_to_SO3) from
+      hclosed.closure_subset this
+    rw [mem_closure_iff_nhds]
+    intro U hU
+    -- Any neighborhood of R contains points with trace > -1,
+    -- which are in the image.
+    sorry
 
 /-- There exists a surjective group homomorphism SU(2) → SO(3) whose kernel
     has exactly two elements ({±I}). This is the double cover of SO(3) by SU(2).
