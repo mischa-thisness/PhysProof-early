@@ -628,8 +628,26 @@ Always keep in mind: **physical realism vs mathematical abstraction**. A definit
 
 The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** — each session should build on prior sessions, avoid repeating mistakes, and expand the frontier of what's been formally verified. The session journal, sorry-db, and this audit protocol are the institutional memory.
 
+### Session Journal Requirements
+
+Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JOURNAL/TEMPLATE.md` (16 sections). The **required minimum** (always include these):
+
+1. **Goal** — what was targeted and why
+2. **What we proved** — per agent for parallel sessions, with strategy summaries
+3. **What we advanced but didn't complete** — partial progress, blockers
+4. **Session audit** — translation, noncomputable, axiom creep, contagious sorry, simp, typeclass
+5. **Sorry status changes** — with scanner count (open/done)
+6. **What should happen next** — prioritized, with specific strategies
+7. **What worked / what didn't** — approaches that succeeded vs failed
+8. **Proof patterns discovered** — reusable strategies, name + when to apply + key lemma
+9. **Difficulty calibration** — expected vs actual for each sorry touched
+10. **Files modified** — with line counts
+11. **How this connects to the mass gap** — one paragraph linking today's work to YM
+
+**When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
+
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-19T21:31:21-06:00 -->
+<!-- Last updated: 2026-03-20T08:27:21-06:00 -->
 
 ## Current Project State
 
@@ -637,33 +655,34 @@ The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** —
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 122
-- Done: 228 (genuine proofs)
+- Open: 118
+- Done: 239 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 122
+- Ready: 118
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-- `pvmIntegralOp` — session 073
-- `bianchi_identity` — session 073
-- `killingForm_negative_definite` — session 073
-- `spectralUnitaryGroup_map_add` — session 073
-- `spectralUnitaryGroup_map_zero` — session 073
-- `spectralUnitaryOp_surjective` — session 073
-- `spectralUnitaryOp_inner_preserving` — session 073
-- `parallelTransport_const_loop` — session 073
+- `integralBounded_one` — session 075
+- `integralBounded_comp` — session 075
+- `spectralUnitaryGroup_inner_continuous` — session 075
+- `surj_of_trace_pos` — session 075
+- `bfGap_on_bytes` — session 075
+- `gapDetectorUnary_correct` — session 075
+- `cauchySeq_stepApprox` — session 074
+- `integralBounded_adjoint` — session 074
+- `spectralUnitaryGroup_strong_continuity` — session 074
+- `yangMillsEuclideanAction` — session 074
 - `gaugeActionOnConnection.linear_in_coords` — session 072
-- `gaugeActionOnConnection.equivariant` — session 072
-- `sesquilinearFormOfBounded` — session 072
-- `OSTheory.toReflectionPositive` — session 071
+- `gaugeActionOnConnection.reproduces_fundamental` — session 072
 
 ### Sessions Completed
-       72 sessions
+       74 sessions
 
 ### Next Priority
-1. SO(n) connected inductive step — retry (lost to API outage)
-2. SU2→SO3 remaining 4 sorrys — retry (lost to API outage)
-3. Stone's remaining leaf sorrys — `stones_theorem_forward` decomposed, several lemmas proved
-4. Free scalar field Wightman axiom verification — first complete target
-5. Spectral theorem for unbounded operators
+1. Verify Stone's forward theorems are fully sorry-free (integralBounded cascade resolved)
+2. `gramSqrt_maps_to_domain` — polynomial approximation of √ on [0,1] + T closed
+3. `SU2_to_SO3_surjective` trace=-1 — density of {trace > -1} in SO(3)
+4. `integralDomain_dense` — PVM σ-additivity for increasing unions
+5. `spectralGenerator_extends/restriction` — dominated convergence for PVM integrals
+6. `hermiteFunction_orthonormal` — connect to Mathlib's Hermite polynomials
