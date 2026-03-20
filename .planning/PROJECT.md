@@ -31,10 +31,13 @@ Fast, readable, and usable on any device — it's the public face of PhysProof a
 
 ### Active
 
+- [ ] Research documentation: structured REFERENCES blocks in lean files, parsed and displayed in node detail panel
+- [ ] AI-generated narratives connecting formalizations to empirical research (generated at build/sync time, cached)
+- [ ] Reference scanner script integrated into `make end` pipeline
 - [ ] Fix layout blank space on left side of graph view
-- [ ] Dynamic OG image showing current proof stats (SEO-03, v2.1+)
-- [ ] Self-host critical fonts (eliminate Google Fonts CDN dependency, PERF-05)
-- [ ] Touch pan/zoom on SVG graph (MOBILE-06)
+- [ ] Dynamic OG image showing current proof stats
+- [ ] Self-host critical fonts (eliminate Google Fonts CDN dependency)
+- [ ] Touch pan/zoom on SVG graph
 
 ### Out of Scope
 
@@ -80,4 +83,15 @@ Fast, readable, and usable on any device — it's the public face of PhysProof a
 | WAI-ARIA listbox pattern for graph keyboard nav | Composite widget avoids 55 tab stops | ✓ Good — clean keyboard UX |
 
 ---
-*Last updated: 2026-03-20 after v2.0 milestone completion*
+## Current Milestone: v3.0 Research Documentation
+
+**Goal:** Link formal Lean proofs to their scientific foundations — papers, experiments, textbooks, and open problems — with AI-generated narratives explaining the connection.
+
+**Target features:**
+- Structured REFERENCES comment blocks in lean files (PAPER, EXPERIMENT, TEXTBOOK, OPEN)
+- Reference scanner extracts and caches references during `make end`
+- Node detail panel displays references with one-click links and AI-generated narrative
+- Carryover polish: graph blank space fix, dynamic OG image, self-host fonts, touch pan/zoom
+
+---
+*Last updated: 2026-03-20 after v3.0 milestone start*

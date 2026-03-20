@@ -1,11 +1,11 @@
 ---
 gsd_state_version: 1.0
-milestone: v2.0
-milestone_name: Dashboard Overhaul
-current_phase: 08 (complete)
+milestone: v3.0
+milestone_name: Research Documentation
+current_phase: Not started
 current_plan: Not started
-status: completed
-stopped_at: Completed 08-02-PLAN.md (v2.0 milestone complete)
+status: defining requirements
+stopped_at: Milestone v3.0 started
 last_updated: "2026-03-20T19:12:55.215Z"
 progress:
   total_phases: 4
@@ -22,16 +22,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Core value:** Fast, readable, usable dashboard on any device
-**Current focus:** v2.0 Dashboard Overhaul -- COMPLETE
+**Current focus:** v3.0 Research Documentation — defining requirements
 
 ## Position
 
-**Milestone:** v2.0 Dashboard Overhaul
-**Current phase:** 08 (complete)
-**Current Plan:** Not started
-**Status:** v2.0 milestone complete
+**Milestone:** v3.0 Research Documentation
+**Current phase:** Not started (defining requirements)
+**Current Plan:** —
+**Status:** Defining requirements
 
-Progress: [██████████] 100%
+Progress: [░░░░░░░░░░] 0%
 
 ## Performance Metrics
 
