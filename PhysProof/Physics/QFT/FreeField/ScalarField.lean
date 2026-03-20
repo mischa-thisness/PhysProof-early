@@ -281,6 +281,42 @@ theorem massShellEmbed_norm_ge (m : ℝ) (hm : 0 < m) (p : EuclideanSpace ℝ (F
     ‖(onShellEnergy m hm p)‖ ^ 2 + ‖p.ofLp 0‖ ^ 2 + ‖p.ofLp 1‖ ^ 2 + ‖p.ofLp 2‖ ^ 2
   linarith [sq_nonneg ‖onShellEnergy m hm p‖]
 
+/-- Helper: the on-shell energy ω_p = √(‖p‖² + m²) has temperate growth.
+    Decompose: ω(p) = m · √(1 + ‖p/m‖²) = m · ((1 + ‖·‖²)^(1/2))(p/m).
+    Then (1 + ‖·‖²)^(1/2) has temperate growth (Mathlib), composed with the CLM
+    p ↦ p/m preserves temperate growth, and scaling by m preserves it too. -/
+theorem onShellEnergy_hasTemperateGrowth (m : ℝ) (hm : 0 < m) :
+    Function.HasTemperateGrowth (onShellEnergy m hm) := by
+  -- Step 1: Show onShellEnergy equals m * ((1 + ‖·‖²)^(1/2) ∘ (m⁻¹ • ·))
+  suffices heq : onShellEnergy m hm =
+      fun p : EuclideanSpace ℝ (Fin 3) =>
+        m * ((fun x : EuclideanSpace ℝ (Fin 3) =>
+          (1 + ‖x‖ ^ 2) ^ ((1:ℝ)/2)) (m⁻¹ • p)) by
+    rw [heq]
+    -- m * (temperate ∘ CLM)(p) has temperate growth
+    have htg : Function.HasTemperateGrowth
+        (fun p : EuclideanSpace ℝ (Fin 3) =>
+          ((fun x : EuclideanSpace ℝ (Fin 3) =>
+            (1 + ‖x‖ ^ 2) ^ ((1:ℝ)/2)) (m⁻¹ • p))) := by
+      show Function.HasTemperateGrowth
+        ((fun x : EuclideanSpace ℝ (Fin 3) => (1 + ‖x‖ ^ 2) ^ ((1:ℝ)/2)) ∘
+          (fun p : EuclideanSpace ℝ (Fin 3) => m⁻¹ • p))
+      exact (Function.hasTemperateGrowth_one_add_norm_sq_rpow _ (1/2)).comp
+        ((m⁻¹ • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 3))).hasTemperateGrowth)
+    exact (Function.HasTemperateGrowth.const m).mul htg
+  -- Step 2: Prove the equality √(‖p‖² + m²) = m * √(1 + ‖m⁻¹ • p‖²)
+  ext p
+  simp only [onShellEnergy, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hm.le)]
+  -- Goal: √(‖p‖² + m²) = m * (1 + (m⁻¹ * ‖p‖)² )^(1/2)
+  -- Use √(a*b) = √a * √b with a = m², b = 1 + ‖p‖²/m²
+  rw [show ‖p‖ ^ 2 + m ^ 2 = m ^ 2 * (1 + (m⁻¹ * ‖p‖) ^ 2) from by
+    rw [mul_pow, inv_pow]
+    field_simp
+    ring]
+  rw [Real.sqrt_mul (by positivity : (0:ℝ) ≤ m ^ 2)]
+  rw [Real.sqrt_sq hm.le]
+  rw [Real.sqrt_eq_rpow]
+
 /-- The mass shell embedding has temperate growth: it is smooth and all iterated
     derivatives are polynomially bounded.
     - The function itself is bounded by C * (1 + ‖p‖) (linear growth)
@@ -288,17 +324,38 @@ theorem massShellEmbed_norm_ge (m : ℝ) (hm : 0 < m) (p : EuclideanSpace ℝ (F
     - Higher derivatives decay (they involve derivatives of ω_p which are rational in p/ω_p) -/
 theorem massShellEmbed_hasTemperateGrowth (m : ℝ) (hm : 0 < m) :
     Function.HasTemperateGrowth (massShellEmbed m hm) := by
-  constructor
-  · exact (massShellEmbed_contDiff m hm).of_le le_top
-  · intro n
-    sorry
-    -- SORRY STATUS: Polynomial bounds on iterated derivatives of mass shell embedding
-    -- DIFFICULTY: Medium
-    -- STRATEGY: For n=0: ‖embed(p)‖ ≤ m + 2*‖p‖ ≤ (m+2)*(1+‖p‖)
-    --   For n=1: the Jacobian has bounded entries (≤ 1), so ‖D(embed)(p)‖ ≤ C
-    --   For n≥2: derivatives of ω_p = √(‖p‖²+m²) involve rational expressions
-    --   that are bounded (they decay as ‖p‖ → ∞)
-    -- REFERENCE: Standard analysis of smooth functions with polynomial growth
+  -- Decompose: embed(p) = spatial(p) + ω(p) • e₀
+  -- where spatial is a CLM (temperate) and ω • e₀ is temperate (product of temperate functions).
+  -- Define the spatial embedding as a CLM: ℝ³ → ℝ⁴, p ↦ (0, p₁, p₂, p₃)
+  set spatial : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 4) :=
+    { toFun := fun p => (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun i =>
+        match i with
+        | 0 => 0
+        | ⟨n + 1, h⟩ => (WithLp.equiv 2 (Fin 3 → ℝ) p) ⟨n, Nat.lt_of_succ_lt_succ h⟩)
+      map_add' := fun p q => by
+        apply (WithLp.equiv 2 (Fin 4 → ℝ)).injective
+        ext i; fin_cases i <;> simp [WithLp.equiv]
+      map_smul' := fun c p => by
+        apply (WithLp.equiv 2 (Fin 4 → ℝ)).injective
+        ext i; fin_cases i <;> simp [WithLp.equiv]
+      cont := by
+        apply continuous_induced_rng.mpr
+        apply continuous_pi; intro i; fin_cases i
+        · exact continuous_const
+        all_goals exact PiLp.continuous_apply 2 (fun (_ : Fin 3) => ℝ) _ } with spatial_def
+  -- Define the basis vector e₀ in ℝ⁴
+  set e₀ : EuclideanSpace ℝ (Fin 4) :=
+    (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun i =>
+      match i with | 0 => 1 | _ => 0) with e₀_def
+  -- Prove the decomposition: embed(p) = spatial(p) + ω(p) • e₀
+  have hdecomp : massShellEmbed m hm =
+      fun p => spatial p + onShellEnergy m hm p • e₀ := by
+    ext p i : 2
+    fin_cases i <;>
+      simp [massShellEmbed, spatial, e₀, onShellEnergy, EuclideanSpace.equiv, WithLp.equiv]
+  rw [hdecomp]
+  exact spatial.hasTemperateGrowth.add
+    ((onShellEnergy_hasTemperateGrowth m hm).smul (.const e₀))
 
 /-- The mass shell embedding satisfies the polynomial lower bound needed for
     `SchwartzMap.compCLM`: `‖p‖ ≤ C * (1 + ‖massShellEmbed m hm p‖)^k`.
@@ -567,5 +624,7 @@ assert_no_sorry massShellMeasure
 assert_no_sorry massShellEmbed_norm_le
 assert_no_sorry massShellEmbed_norm_ge
 assert_no_sorry massShellEmbed_polynomialBound
+assert_no_sorry onShellEnergy_hasTemperateGrowth
+assert_no_sorry massShellEmbed_hasTemperateGrowth
 end PhysProof
 -- ============================================================
