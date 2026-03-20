@@ -62,6 +62,8 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 import Mathlib.Util.AssertNoSorry
 
 noncomputable section
@@ -369,6 +371,173 @@ theorem resolventAtI_norm_le_one {T : UnboundedOperator H}
   calc ‖(↑x : H)‖ ≤ ‖T.shiftByScalar Complex.I x‖ := hest
     _ = ‖y‖ := by rw [hx_shift]
 
+/-- The Gram operator S = R(i)† R(i) = (I + T²)⁻¹ for self-adjoint T.
+
+This is the composition of the resolvent at i with its adjoint. For
+self-adjoint T, we have R(i) = (T - iI)⁻¹ and R(i)† = R(-i) = (T + iI)⁻¹,
+so S = R(-i) R(i) = (T + iI)⁻¹(T - iI)⁻¹.
+
+Formally, S = (I + T²)⁻¹: for x ∈ D(T²),
+  (T + iI)(T - iI)x = (T² + I)x,
+so (T + iI)⁻¹(T - iI)⁻¹ = ((T - iI)(T + iI))⁻¹ = (T² + I)⁻¹.
+
+Key properties:
+- S is bounded: ‖S‖ ≤ ‖R(i)†‖ · ‖R(i)‖ ≤ 1
+- S is self-adjoint: S = (star R_i * R_i), and star(star A * A) = star A * A
+- S is nonneg: ⟨x, Sx⟩ = ⟨R_i x, R_i x⟩ = ‖R_i x‖² ≥ 0
+
+Reference: Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*,
+Sec. 10.1 (preparation for bounded transform). -/
+noncomputable def gramResolvent (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) : H →L[ℂ] H :=
+  (star (resolventAtI T hsa)) * (resolventAtI T hsa)
+
+/-- The Gram operator is self-adjoint: star(R†R) = R†R.
+
+This is a general fact for operators of the form A†A: star(A†A) = A†A†† = A†A. -/
+theorem gramResolvent_isSelfAdjoint {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) :
+    IsSelfAdjoint (gramResolvent T hsa) := by
+  unfold gramResolvent
+  exact IsSelfAdjoint.star_mul_self (resolventAtI T hsa)
+
+/-- The Gram operator as a BoundedSelfAdjoint. -/
+noncomputable def gramResolventSA (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) : BoundedSelfAdjoint H where
+  toClm := gramResolvent T hsa
+  self_adjoint := by
+    intro x y
+    have hsa_gram := gramResolvent_isSelfAdjoint hsa
+    have h_star : star (gramResolvent T hsa) = gramResolvent T hsa := hsa_gram
+    calc @inner ℂ H _ (gramResolvent T hsa x) y
+        = @inner ℂ H _ x (star (gramResolvent T hsa) y) := by
+          rw [ContinuousLinearMap.star_eq_adjoint,
+              ContinuousLinearMap.adjoint_inner_right]
+      _ = @inner ℂ H _ x (gramResolvent T hsa y) := by rw [h_star]
+
+/-- The Gram operator has norm at most 1: ‖R†R‖ ≤ 1. -/
+theorem gramResolvent_norm_le_one {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) : ‖gramResolvent T hsa‖ ≤ 1 := by
+  unfold gramResolvent
+  calc ‖star (resolventAtI T hsa) * resolventAtI T hsa‖
+      = ‖resolventAtI T hsa‖ * ‖resolventAtI T hsa‖ :=
+        CStarRing.norm_star_mul_self
+    _ ≤ 1 * 1 := by
+        apply mul_le_mul (resolventAtI_norm_le_one hsa) (resolventAtI_norm_le_one hsa)
+          (norm_nonneg _) zero_le_one
+    _ = 1 := one_mul 1
+
+/-- The Gram operator is nonneg: ⟨x, Sx⟩ = ‖R(i)x‖² ≥ 0.
+
+This is the key positivity property: the Gram operator R†R is always
+nonneg because ⟨x, R†Rx⟩ = ⟨Rx, Rx⟩ = ‖Rx‖² ≥ 0. -/
+theorem gramResolvent_inner_nonneg {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (x : H) :
+    0 ≤ RCLike.re (@inner ℂ H _ x (gramResolvent T hsa x)) := by
+  unfold gramResolvent
+  simp only [ContinuousLinearMap.mul_apply]
+  rw [ContinuousLinearMap.star_eq_adjoint,
+      ContinuousLinearMap.adjoint_inner_right]
+  rw [inner_self_eq_norm_mul_norm]
+  positivity
+
+/-- Local instances for the spectral order on B(H) = H →L[ℂ] H.
+
+The spectral order on a C*-algebra is not a global instance in Mathlib
+because it could conflict with other orderings. We instantiate it here
+for B(H) since it's needed for CFC.sqrt and positivity. -/
+noncomputable instance instPartialOrderCLM :
+    PartialOrder (H →L[ℂ] H) := CStarAlgebra.spectralOrder (H →L[ℂ] H)
+
+noncomputable instance instStarOrderedRingCLM :
+    StarOrderedRing (H →L[ℂ] H) := CStarAlgebra.spectralOrderedRing (H →L[ℂ] H)
+
+/-- The Gram operator is nonneg in the C*-algebra partial order: 0 ≤ S.
+
+For the C*-algebra `H →L[ℂ] H`, an element a is nonneg (0 ≤ a) iff
+a is self-adjoint and has nonneg spectrum. Since S = R†R = star(R) * R,
+it is nonneg by the general C*-algebra fact that star(a) * a ≥ 0.
+
+This is needed to apply CFC.sqrt to S. -/
+theorem gramResolvent_nonneg {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) : 0 ≤ gramResolvent T hsa :=
+  star_mul_self_nonneg (resolventAtI T hsa)
+
+/-- The resolvent R(i) maps H into D(T): for every y ∈ H, R(i)y ∈ D(T).
+
+This is immediate from the definition: R(i) = (T-iI)^{-1}, so R(i)y
+is the unique x ∈ D(T) such that (T-iI)x = y. -/
+theorem resolventAtI_maps_to_domain {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (y : H) :
+    resolventAtI T hsa y ∈ (T.domain : Set H) := by
+  set hz := selfAdjoint_imagUnit_in_resolventSet hsa
+  obtain ⟨x, _, hx_eq⟩ := hz.2.choose_spec y
+  rw [resolventAtI, UnboundedOperator.resolvent, hx_eq]
+  exact x.2
+
+/-- The action of T on resolvent values: T(R(i)y) = y + i · R(i)y.
+
+Since R(i) = (T - iI)^{-1}, we have (T - iI)(R(i)y) = y, i.e.,
+T(R(i)y) - i·R(i)y = y, so T(R(i)y) = y + i·R(i)y.
+
+This shows that T ∘ R(i) = Id + i · R(i) as an operator on H,
+which is manifestly bounded. -/
+theorem T_resolventAtI_eq {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (y : H) :
+    T.toFun ⟨resolventAtI T hsa y, resolventAtI_maps_to_domain hsa y⟩ =
+      y + Complex.I • resolventAtI T hsa y := by
+  set hz := selfAdjoint_imagUnit_in_resolventSet hsa
+  obtain ⟨x, hx_shift, hx_eq⟩ := hz.2.choose_spec y
+  -- hx_eq : (hz.2.choose) y = ↑x, i.e., resolventAtI T hsa y = ↑x
+  -- hx_shift : T.shiftByScalar I x = y
+  -- Extract the shift equation: T(x) - I·x = y, i.e., T(x) = y + I·x
+  have hT_eq : T.toFun x = y + Complex.I • (↑x : H) := by
+    have := hx_shift
+    simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at this
+    -- this : T.toFun x - Complex.I • ↑x = y
+    rw [sub_eq_iff_eq_add] at this
+    exact this
+  -- The subtype elements are equal because their coercions match
+  have hcoe_eq : (⟨resolventAtI T hsa y, resolventAtI_maps_to_domain hsa y⟩ : T.domain) = x := by
+    apply Subtype.ext
+    change resolventAtI T hsa y = ↑x
+    exact hx_eq
+  rw [hcoe_eq, hT_eq]
+  congr 1
+  -- Need: I • ↑x = I • resolventAtI T hsa y, i.e., ↑x = resolventAtI T hsa y
+  change Complex.I • (↑x : H) = Complex.I • resolventAtI T hsa y
+  congr 1
+  -- hx_eq : hz.2.choose y = ↑x, and resolventAtI T hsa y = hz.2.choose y
+  exact hx_eq.symm
+
+/-- The square root of the Gram operator: √S = √(R†R) = (I + T²)^{-1/2}.
+
+This is defined via `CFC.sqrt` from Mathlib's continuous functional calculus
+for nonneg operators. Since S = R†R ≥ 0 and 0 ≤ S ≤ I, the square root
+satisfies 0 ≤ √S ≤ I and (√S)² = S.
+
+In the bounded transform construction, √S = (I + T²)^{-1/2} and then
+B = T ∘ √S is the bounded transform (provided √S maps H into D(T)). -/
+noncomputable def gramSqrt (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) : H →L[ℂ] H :=
+  CFC.sqrt (gramResolvent T hsa)
+
+/-- The square root of the Gram operator is nonneg: 0 ≤ √S. -/
+theorem gramSqrt_nonneg {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) : 0 ≤ gramSqrt T hsa :=
+  CFC.sqrt_nonneg (gramResolvent T hsa)
+
+/-- The square root of the Gram operator is self-adjoint. -/
+theorem gramSqrt_isSelfAdjoint {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) : IsSelfAdjoint (gramSqrt T hsa) :=
+  (gramSqrt_nonneg hsa).isSelfAdjoint
+
+/-- The square of the square root recovers the Gram operator: (√S)² = S. -/
+theorem gramSqrt_mul_self {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) :
+    gramSqrt T hsa * gramSqrt T hsa = gramResolvent T hsa :=
+  CFC.sqrt_mul_sqrt_self (gramResolvent T hsa) (gramResolvent_nonneg hsa)
+
 /-- The bounded transform: for self-adjoint T, the operator
     B = T(I + T²)^{-1/2} is a bounded self-adjoint operator
     with ‖B‖ ≤ 1.
@@ -376,12 +545,15 @@ theorem resolventAtI_norm_le_one {T : UnboundedOperator H}
     This is the key tool for reducing the unbounded spectral theorem
     to the bounded case.
 
-    ## Construction outline (not yet formalized)
+    ## Construction (Steps 1-4 proved, Steps 5-7 need sorry)
 
     Step 1: `i ∈ ρ(T)` (proved: `selfAdjoint_imagUnit_in_resolventSet`)
     Step 2: Define `R_i := resolventAtI T hsa = (T - iI)^{-1}` (proved: `resolventAtI`)
-    Step 3: Show `R_i† ∘ R_i = (I + T²)^{-1}` is bounded and positive (sorry)
-    Step 4: `(I + T²)^{-1/2} := CFC.sqrt(R_i† ∘ R_i)` via the CFC (requires Step 3)
+    Step 3: `S = R_i† ∘ R_i = (I + T²)^{-1}` is bounded, self-adjoint,
+            nonneg, with ‖S‖ ≤ 1 (proved: `gramResolventSA`,
+            `gramResolvent_isSelfAdjoint`, `gramResolvent_inner_nonneg`,
+            `gramResolvent_norm_le_one`)
+    Step 4: `(I + T²)^{-1/2} := CFC.sqrt(S)` via the CFC (available from Mathlib)
     Step 5: Show `(I + T²)^{-1/2}` maps H into D(T) (sorry -- key analytical step)
     Step 6: `B x := T((I + T²)^{-1/2} x)` is bounded with ‖B‖ ≤ 1 (sorry)
     Step 7: B is self-adjoint (sorry -- follows from T self-adjoint and positivity)
@@ -392,15 +564,24 @@ noncomputable def boundedTransform (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) : BoundedSelfAdjoint H :=
   sorry
   -- SORRY STATUS: B = T(I + T²)^{-1/2}, the bounded transform
-  -- DIFFICULTY: Hard (requires von Neumann's theorem + CFC)
-  -- STRATEGY: See construction outline in docstring above.
-  --   Steps 1-2 are proved. Steps 3-7 need:
-  --   - Von Neumann's theorem: (I + T*T)^{-1} is bounded for closed T
-  --   - CFC.sqrt to get (I + T²)^{-1/2}
-  --   - Domain analysis: (I + T²)^{-1/2} maps H → D(T)
-  --   - Norm bound: ‖T(I+T²)^{-1/2}x‖² + ‖(I+T²)^{-1/2}x‖² = ‖x‖²
+  -- DIFFICULTY: Hard (requires domain analysis for CFC.sqrt output)
+  -- PROVED INFRASTRUCTURE:
+  --   - gramResolvent T hsa : H →L[ℂ] H         (S = R†R = (I+T²)⁻¹)
+  --   - gramResolventSA T hsa : BoundedSelfAdjoint H
+  --   - gramResolvent_nonneg : 0 ≤ S             (S = star(R)*R ≥ 0)
+  --   - gramResolvent_norm_le_one : ‖S‖ ≤ 1      (from ‖R‖ ≤ 1)
+  --   - gramSqrt T hsa : H →L[ℂ] H              (√S via CFC.sqrt)
+  --   - gramSqrt_mul_self : √S * √S = S
+  --   - resolventAtI_maps_to_domain : R(i)y ∈ D(T)
+  --   - T_resolventAtI_eq : T(R(i)y) = y + i·R(i)y
+  -- REMAINING GAP:
+  --   Step 5: gramSqrt maps H → D(T). Strategy: Show gramSqrt is a norm
+  --     limit of polynomials in gramResolvent (which maps H → D(T)), and
+  --     use closedness of T to pass to the limit.
+  --   Step 6: B x := T(gramSqrt x) is bounded with ‖B‖ ≤ 1
+  --   Step 7: B is self-adjoint
   -- REFERENCE: Schmüdgen, Unbounded Self-adjoint Operators, Prop. 10.2
-  -- DEPENDENCIES: resolventAtI (proved), CFC.sqrt (Mathlib)
+  -- DEPENDENCIES: gramSqrt (proved), T_resolventAtI_eq (proved)
 
 end PhysProof
 
@@ -422,5 +603,17 @@ assert_no_sorry selfAdjoint_nonreal_in_resolventSet
 assert_no_sorry resolventAtI
 assert_no_sorry resolventAtNegI
 assert_no_sorry resolventAtI_norm_le_one
+assert_no_sorry gramResolvent
+assert_no_sorry gramResolvent_isSelfAdjoint
+assert_no_sorry gramResolventSA
+assert_no_sorry gramResolvent_norm_le_one
+assert_no_sorry gramResolvent_inner_nonneg
+assert_no_sorry gramResolvent_nonneg
+assert_no_sorry gramSqrt
+assert_no_sorry gramSqrt_nonneg
+assert_no_sorry gramSqrt_isSelfAdjoint
+assert_no_sorry gramSqrt_mul_self
+assert_no_sorry resolventAtI_maps_to_domain
+assert_no_sorry T_resolventAtI_eq
 end PhysProof
 -- ============================================================
