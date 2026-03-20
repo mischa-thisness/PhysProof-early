@@ -13,7 +13,7 @@
 #   make sorry-ready   List ready-to-attempt sorry's
 #   make latex         Generate publishable LaTeX blueprints
 
-.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready build-dashboard deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint lint-compile guard-check guard-generate clean docs-fetch docs-push contagion deps sig-drift sorry-docs integrity csimp imports envcheck axioms proof-metrics
+.PHONY: help session parallel build check scan scan-references targets stats end sorry-list sorry-ready build-dashboard deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint lint-compile guard-check guard-generate clean docs-fetch docs-push contagion deps sig-drift sorry-docs integrity csimp imports envcheck axioms proof-metrics
 
 help:
 	@echo "PhysProof Commands"
@@ -71,6 +71,9 @@ endif
 
 scan:
 	@bash scripts/sorry-scan.sh
+
+scan-references:
+	@python3 scripts/scan-references.py
 
 targets: scan
 	@python3 scripts/next-target.py

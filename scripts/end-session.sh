@@ -3,16 +3,17 @@
 #
 # Pipeline:
 #   1. Sorry scan → update .sorry-db
-#   2. Vacuous declaration check (diff vs previous session)
-#   3. Auto-generate sorry regression guards
-#   4. Update CLAUDE.md dynamic section
-#   5. Bridge .claude/sessions/ → JOURNAL/
-#   6. Git commit + push
-#   7. Dashboard sync (sorry-db + sessions + state)
-#   8. SourceHut sync (Lean + journals only)
-#   9. Emit session_end event
-#  10. Emit final context usage (session complete = 100%)
-#  11. Refresh usage limits from API
+#   2. Reference scan → update .references-db
+#   3. Vacuous declaration check (diff vs previous session)
+#   4. Auto-generate sorry regression guards
+#   5. Update CLAUDE.md dynamic section
+#   6. Bridge .claude/sessions/ → JOURNAL/
+#   7. Git commit + push
+#   8. Dashboard sync (sorry-db + sessions + state)
+#   9. SourceHut sync (Lean + journals only)
+#  10. Emit session_end event
+#  11. Emit final context usage (session complete = 100%)
+#  12. Refresh usage limits from API
 #
 # Usage: make end MSG="session 010: prove spectrum_real"
 #        bash scripts/end-session.sh "session 010: prove spectrum_real"
@@ -48,7 +49,7 @@ echo "|   Session End — Full Pipeline            |"
 echo "+==========================================+"
 
 # ── 1. Sorry scan ──
-echo "-> [1/11] Scanning sorry's..."
+echo "-> [1/12] Scanning sorry's..."
 BEFORE_DONE=$(python3 -c "
 import json
 try:
@@ -75,8 +76,24 @@ DONE="${DONE//[!0-9]/}"; DONE="${DONE:-0}"
 READY="${READY//[!0-9]/}"; READY="${READY:-0}"
 echo "  Sorry: $TOTAL open, $DONE done, $READY ready"
 
-# ── 2. Vacuous declaration check ──
-echo "-> [2/11] Checking vacuous declarations..."
+# ── 2. Reference scan ──
+echo "-> [2/12] Scanning references..."
+if python3 scripts/scan-references.py 2>/dev/null; then
+    REF_STATS=$(python3 -c "
+import json
+try:
+    with open('.references-db') as f:
+        s = json.load(f).get('stats', {})
+    print(f\"{s.get('files_with_references',0)} files, {s.get('total_entries',0)} entries\")
+except: print('unknown')
+" 2>/dev/null || echo "unknown")
+    echo "  References: $REF_STATS"
+else
+    echo "  (reference scan skipped)"
+fi
+
+# ── 3. Vacuous declaration check ──
+echo "-> [3/12] Checking vacuous declarations..."
 # Get current vacuous count from .sorry-db metadata (set by previous session end)
 BEFORE_VACUOUS=$(python3 -c "
 import json
@@ -121,8 +138,8 @@ except Exception as e:
     print(f'  (vacuous count save failed: {e})')
 " 2>/dev/null || true
 
-# ── 3. Auto-generate sorry guards ──
-echo "-> [3/11] Updating sorry regression guards..."
+# ── 4. Auto-generate sorry guards ──
+echo "-> [4/12] Updating sorry regression guards..."
 GUARD_OUTPUT=$(python3 scripts/generate-guards.py 2>&1)
 GUARD_COUNT=$(echo "$GUARD_OUTPUT" | grep -oP 'Inserted \K\d+' || echo "0")
 if [ "$GUARD_COUNT" -gt 0 ]; then
@@ -132,8 +149,8 @@ else
     echo "  Guards up to date"
 fi
 
-# ── 4. Update CLAUDE.md ──
-echo "-> [4/11] Updating CLAUDE.md..."
+# ── 5. Update CLAUDE.md ──
+echo "-> [5/12] Updating CLAUDE.md..."
 # Pass BUILD_STATUS=clean to avoid re-running lake build after guard generation
 # (guards may have introduced errors that weren't in the session's actual build)
 if BUILD_STATUS=clean bash scripts/update-claude-context.sh 2>.claude-update-errors; then
@@ -143,8 +160,8 @@ else
     cat .claude-update-errors | head -5 | sed 's/^/    /'
 fi
 
-# ── 5. Bridge sessions + verify journal exists ──
-echo "-> [5/11] Bridging session journals..."
+# ── 6. Bridge sessions + verify journal exists ──
+echo "-> [6/12] Bridging session journals..."
 python3 scripts/bridge-journals.py 2>&1 | head -5 | sed 's/^/  /' || true
 
 LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
@@ -172,8 +189,8 @@ if [ -n "$LATEST_JOURNAL" ]; then
     fi
 fi
 
-# ── 6. Git commit + push ──
-echo "-> [6/11] Committing..."
+# ── 7. Git commit + push ──
+echo "-> [7/12] Committing..."
 git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db JOURNAL/ JOURNAL/session-*.md scripts/ dashboard/ dashboard-v2/ \
     Makefile lakefile.toml lean-toolchain PhysProof.lean README.md .gitignore \
     .claude/sessions/ docs/ .devlog/ 2>/dev/null || true
@@ -186,15 +203,15 @@ COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && echo "  Committed" || {
     fi
 }
 
-echo "-> [6b/11] Pushing to Forgejo..."
+echo "-> [7b/12] Pushing to Forgejo..."
 if git push origin main 2>&1; then
     echo "  ✅ Forgejo pushed ($(git rev-parse --short HEAD))"
 else
     echo "  ❌ Forgejo push failed"
 fi
 
-# ── 7. Dashboard sync ──
-echo "-> [7/11] Syncing dashboard..."
+# ── 8. Dashboard sync ──
+echo "-> [8/12] Syncing dashboard..."
 SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
 
 # Verify dashboard state matches local
@@ -207,28 +224,28 @@ else
     SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>/dev/null || true
 fi
 
-# ── 8. SourceHut sync ──
-echo "-> [8/11] Syncing to SourceHut..."
+# ── 9. SourceHut sync ──
+echo "-> [9/12] Syncing to SourceHut..."
 if bash scripts/sync-sourcehut.sh 2>&1 | sed 's/^/  /'; then
     echo "  ✅ SourceHut synced"
 else
     echo "  ❌ SourceHut sync failed"
 fi
 
-# ── 9. Emit session_end + final gauge readings ──
-echo "-> [9/11] Emitting session_end..."
+# ── 10. Emit session_end + final gauge readings ──
+echo "-> [10/12] Emitting session_end..."
 # Extract session ID from latest journal filename
 SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
 bash scripts/emit.sh session_end "$SID" "$MSG" 2>/dev/null || true
 
-# ── 10. Emit final context usage ──
-echo "-> [10/11] Emitting final context usage..."
+# ── 11. Emit final context usage ──
+echo "-> [11/12] Emitting final context usage..."
 # Don't hardcode 100% — the session may end early. Skip emission to preserve
 # the last accurate context reading emitted during the session.
 echo "  (skipped — using last in-session emission)"
 
-# ── 11. Refresh usage limits from API ──
-echo "-> [11/11] Emitting usage limits..."
+# ── 12. Refresh usage limits from API ──
+echo "-> [12/12] Emitting usage limits..."
 bash scripts/emit-stats.sh 2>/dev/null || true
 
 # ── Summary ──

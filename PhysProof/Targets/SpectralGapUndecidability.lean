@@ -169,29 +169,60 @@ instance : Primcodable LatticeHamiltonianDesc where
     -- REFERENCE: Standard computability theory
     -- DEPENDENCIES: ℚ-valued interaction matrix representation
 
+/-- Extract the value at site `k` from a multi-index `n` in base `d`.
+
+A number `n < d^(L*L)` encodes a configuration of `L*L` sites, each
+taking values in `{0, ..., d-1}`. The value at site `k` is the `k`-th
+digit in the base-`d` representation: `(n / d^k) % d`. -/
+private def siteValue (d : ℕ) (n : ℕ) (k : ℕ) : ℕ := (n / d ^ k) % d
+
+private theorem siteValue_lt {d : ℕ} (hd : 0 < d) (n k : ℕ) : siteValue d n k < d :=
+  Nat.mod_lt _ hd
+
+/-- Combined site index for two sites into `Fin (d * d)`.
+
+Given `siteValue d n site1 < d` and `siteValue d n site2 < d`,
+the combined index `siteValue d n site1 * d + siteValue d n site2`
+is in `Fin (d * d)`. -/
+private def combinedSiteIdx (d : ℕ) (hd : 0 < d) (n : ℕ) (site1 site2 : ℕ) :
+    Fin (d * d) :=
+  ⟨siteValue d n site1 * d + siteValue d n site2, by
+    have h1 := siteValue_lt hd n site1
+    have h2 := siteValue_lt hd n site2
+    nlinarith⟩
+
 /-- Embed a two-site interaction matrix into the full lattice Hilbert space.
 
-Given a nearest-neighbour interaction h (a d² × d² matrix) and two sites
-`site1`, `site2` on the L×L periodic lattice, this constructs the
-d^(L²) × d^(L²) matrix that acts as h on the tensor product of sites
+Given a nearest-neighbour interaction h (a d*d x d*d matrix) and two sites
+`site1`, `site2` on the L x L periodic lattice, this constructs the
+d^(L*L) x d^(L*L) matrix that acts as h on the tensor product of sites
 `site1` and `site2`, and as the identity on all other sites.
 
-Formally, if the sites are ordered as s₁, ..., s_{L²}, this is:
-  I^⊗(before site1) ⊗ h_{site1,site2} ⊗ I^⊗(between) ⊗ I^⊗(after site2)
-where the tensor product respects the canonical ordering of sites. -/
+The construction uses digit extraction: each global index `s : Fin (d^(L*L))`
+is viewed as a tuple of digits in base `d` (one digit per lattice site).
+The matrix element at `(s, t)` is:
+- `h(combined s, combined t)` if `s` and `t` agree on all sites except
+  `site1` and `site2`
+- `0` otherwise
+
+where `combined s = siteValue(s, site1) * d + siteValue(s, site2)` maps
+the two site values into a single index in `Fin (d * d)`. -/
 noncomputable def embedBondInteraction (d L : ℕ)
     (site1 site2 : Fin (L * L))
     (h : Matrix (Fin (d * d)) (Fin (d * d)) ℂ) :
     Matrix (Fin (d ^ (L * L))) (Fin (d ^ (L * L))) ℂ :=
-  sorry
-  -- SORRY STATUS: Tensor product embedding of bond interaction
-  -- DIFFICULTY: Hard (requires multi-index digit extraction + Kronecker products)
-  -- STRATEGY: Define siteValue : Fin (d^(L²)) → Fin (L²) → Fin d via digit extraction
-  --   (n / d^k % d). Matrix element (s,t) is: if s and t agree on all sites except
-  --   site1 and site2, then h(siteValue s site1 * d + siteValue s site2,
-  --   siteValue t site1 * d + siteValue t site2), else 0.
-  -- REFERENCE: Standard tensor product construction for lattice models
-  -- DEPENDENCIES: None (self-contained definition)
+  if hd : d = 0 then 0
+  else
+    have hd_pos : 0 < d := Nat.pos_of_ne_zero hd
+    Matrix.of fun s t =>
+      -- Check that s and t agree on all sites except site1 and site2
+      if (∀ k : Fin (L * L), k ≠ site1 → k ≠ site2 →
+            siteValue d s.val k.val = siteValue d t.val k.val) then
+        -- Combined indices for the two interacting sites
+        h (combinedSiteIdx d hd_pos s.val site1.val site2.val)
+          (combinedSiteIdx d hd_pos t.val site1.val site2.val)
+      else
+        0
 
 /-- The tensor product embedding preserves Hermiticity.
 
@@ -202,13 +233,30 @@ distributes over tensor products. -/
 theorem embedBondInteraction_isHermitian (d L : ℕ)
     (site1 site2 : Fin (L * L))
     (h : Matrix (Fin (d * d)) (Fin (d * d)) ℂ) (hh : h.IsHermitian) :
-    (embedBondInteraction d L site1 site2 h).IsHermitian :=
-  sorry
-  -- SORRY STATUS: Hermiticity of embedded interaction
-  -- DIFFICULTY: Medium (follows from tensor product structure)
-  -- STRATEGY: (I ⊗ h ⊗ I)ᴴ = Iᴴ ⊗ hᴴ ⊗ Iᴴ = I ⊗ h ⊗ I when hᴴ = h
-  -- REFERENCE: Standard linear algebra (conjugate transpose of Kronecker product)
-  -- DEPENDENCIES: embedBondInteraction definition
+    (embedBondInteraction d L site1 site2 h).IsHermitian := by
+  unfold embedBondInteraction
+  split
+  case isTrue hd => exact Matrix.isHermitian_zero
+  case isFalse hd =>
+    apply Matrix.IsHermitian.ext
+    intro i j
+    simp only [Matrix.of_apply]
+    -- The agreement condition is symmetric: s,t agree iff t,s agree
+    by_cases hagree : ∀ k : Fin (L * L), k ≠ site1 → k ≠ site2 →
+        siteValue d j.val k.val = siteValue d i.val k.val
+    · -- Both agree: use Hermiticity of h
+      have hagree' : ∀ k : Fin (L * L), k ≠ site1 → k ≠ site2 →
+          siteValue d i.val k.val = siteValue d j.val k.val :=
+        fun k hk1 hk2 => (hagree k hk1 hk2).symm
+      rw [if_pos hagree, if_pos hagree']
+      exact hh.apply _ _
+    · -- Both disagree: star 0 = 0
+      have hagree' : ¬ (∀ k : Fin (L * L), k ≠ site1 → k ≠ site2 →
+          siteValue d i.val k.val = siteValue d j.val k.val) := by
+        intro hc
+        exact hagree (fun k hk1 hk2 => (hc k hk1 hk2).symm)
+      rw [if_neg hagree, if_neg hagree']
+      exact star_zero _
 
 /-- The set of nearest-neighbour bonds on the L × L periodic lattice (torus).
 
@@ -251,10 +299,10 @@ where `embed(h, i, j)` places the d² × d² interaction matrix h into the
 full d^(L²) × d^(L²) space, acting on sites i and j as h and on all
 other sites as the identity.
 
-The definition is genuine (not sorry'd): it is a concrete `Finset.sum`
-of `embedBondInteraction` terms over `latticeBonds`. The `sorry` content
-is pushed to `embedBondInteraction` (the tensor product embedding) and
-`latticeBonds` is fully concrete. -/
+The definition is fully concrete (sorry-free): it is a `Finset.sum`
+of `embedBondInteraction` terms over `latticeBonds`. Both
+`embedBondInteraction` (tensor product embedding via digit extraction)
+and `latticeBonds` (periodic boundary bonds) are fully defined. -/
 noncomputable def LatticeHamiltonianDesc.finiteVolumeHamiltonian
     (desc : LatticeHamiltonianDesc) (L : ℕ) :
     Matrix (Fin (desc.localDim ^ (L * L))) (Fin (desc.localDim ^ (L * L))) ℂ :=
@@ -457,8 +505,7 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
--- finiteVolumeGap transitively depends on sorry'd finiteVolumeHamiltonian
--- assert_no_sorry LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian  -- still has sorry (transitive)
--- assert_no_sorry LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian  -- transitive sorry
+assert_no_sorry embedBondInteraction_isHermitian
+assert_no_sorry LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian
 end PhysProof
 -- ============================================================
