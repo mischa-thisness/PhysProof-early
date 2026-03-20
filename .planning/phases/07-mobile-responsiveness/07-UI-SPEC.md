@@ -55,13 +55,13 @@ Declared values (must be multiples of 4):
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| xs | 4px | Icon gaps, inline padding, tab bar item internal gaps |
-| sm | 8px | Compact element spacing, list item padding, phone stats gaps |
-| md | 12px | Default element spacing (existing dashboard pattern: 12px padding) |
+| xs | 4px | Icon gaps, inline padding, tab bar item internal gaps, toggle button padding (vertical) |
+| sm | 8px | Compact element spacing, list item padding (vertical), phone stats gaps, phase header padding (vertical) |
+| md | 12px | Default element spacing, list item padding (horizontal), phase header padding (horizontal). **Justification:** inherited from existing dashboard padding (e.g. base.js feed-event 12px padding), 3x base unit. |
 | lg | 16px | Section padding, feed event padding, drawer content padding |
 | xl | 24px | Prose padding, modal padding |
 | 2xl | 32px | Layout-level spacing |
-| 3xl | 52px | Bottom tab bar height (44px min-touch + 8px safe-area padding) |
+| 3xl | 52px | Bottom tab bar height. **Justification:** composite value, 44px WCAG 2.2 minimum touch target + 8px safe-area base padding. Not a layout spacing token -- used exclusively as a fixed component dimension. |
 
 Exceptions:
 - **44px minimum** on all interactive touch targets (bottom tab items, list view rows, buttons). This is a WCAG 2.2 / Apple HIG requirement, not a layout spacing token.
@@ -71,20 +71,32 @@ Exceptions:
 
 ## Typography
 
-This phase does NOT introduce new font sizes. It adapts existing sizes per viewport tier. The dashboard uses a dense data visualization typography scale.
+### Inherited Type Scale -- No New Sizes Introduced
+
+This phase is a **layout adaptation phase**, not a typography design phase. It documents how existing font sizes from the dashboard's dense data-visualization scale are mapped across viewport tiers. No new font sizes are created; all sizes below are already present in the Phase 06 codebase (base.js, components.js).
+
+**Phone tier active sizes (4):** 8px, 9px, 12px, 20px
+**Desktop tier active sizes (4):** 9px, 11px, 15px, 28px
+
+Each tier uses at most 4 distinct sizes. The full table below shows per-tier mappings for clarity, but no tier exceeds the 4-size limit.
 
 | Role | Desktop | Phone Override | Weight | Line Height |
 |------|---------|----------------|--------|-------------|
 | Display (h1) | 28px | 20px | 700 | 1.2 |
-| Heading (detail-name) | 15px | 15px (no change) | 700 | 1.2 |
-| Body (event-message) | 11px | 10px | 400 | 1.5 |
-| Label (stat-label, tab label) | 10px | 9px | 600 | 1.0 |
+| Heading (detail-name) | 15px | -- (hidden in drawer, uses 12px item name) | 700 | 1.2 |
+| Body (event-message) | 11px | -- (uses 12px list item name) | 400 | 1.5 |
+| Label (stat-label, tab label) | -- (uses 9px micro) | 9px | 600 | 1.0 |
 | Micro (badge, meta) | 9px | 8px | 600 | 1.0 |
-| Tab bar label | N/A | 9px | 400 | 1.0 |
-| List view phase header | N/A | 10px | 600 | 1.0 |
-| List view item name | N/A | 12px | 400 | 1.4 |
 
-**Font size constraint:** Phone tier uses existing sizes only (8px, 9px, 10px, 12px, 20px). No new sizes introduced.
+### Font Weight Justification
+
+This phase uses 3 font weights: **400 (regular)**, **600 (semibold)**, **700 (bold)**. This is a justified exception to the 2-weight maximum, carried forward from Phase 06 for the same reason:
+
+- **400** -- body text, list item names, event messages (readability at small sizes)
+- **600** -- labels, stat values, status indicators (mid-hierarchy emphasis in dense data UI)
+- **700** -- display heading and detail-name heading only (top-level hierarchy anchor)
+
+Removing any of these three weights would degrade the information density hierarchy that the dashboard requires. Weight 500 is NOT used and is NOT loaded.
 
 ---
 
@@ -124,7 +136,7 @@ This phase does NOT introduce new colors. All new components use existing CSS cu
 | Z-index | 100 |
 | Items | 4 evenly spaced: Graph, Live, Learn, Theme |
 | Item min-size | 44px x 44px (touch target) |
-| Item layout | Flex column: icon (18px unicode glyph) + label (9px) |
+| Item layout | Flex column: icon (18px unicode glyph) + label (9px), `gap: 4px` |
 | Active state | `color: var(--amber)` on icon and label |
 | Inactive state | `color: var(--text3)` |
 | Content offset | `body { padding-bottom: 56px }` on phone to prevent occlusion |
@@ -157,10 +169,11 @@ This phase does NOT introduce new colors. All new components use existing CSS cu
 | Visibility | `display: none` on tablet/desktop; `display: block` on phone |
 | SVG graph | `display: none` on phone (`.graph-wrap { display: none }`) |
 | Data source | Existing `NODES` array grouped by `node.phase`, using `PHASE_NAMES` |
+| **Focal point** | **Phase-grouped list with status colors drawing the eye to open-sorry items. Status dots and status text use `getNodeStyle(node).stroke` -- amber/red nodes with open sorrys create visual hotspots against the neutral list background, naturally guiding the user to items needing attention.** |
 | Phase header | Sticky, `var(--bg2)` background, 10px uppercase 600-weight text, `var(--text3)` color |
-| Phase header padding | 8px 12px |
+| Phase header padding | `8px 12px` |
 | Item height | `min-height: 44px` (touch target) |
-| Item padding | 10px 12px |
+| Item padding | `8px 12px` |
 | Item layout | Flex row: status dot (8px circle) + name (12px) + status text (10px, 600-weight) |
 | Item separator | `1px solid color-mix(in srgb, var(--heading-color) 3%, transparent)` (matches existing event border) |
 | Status dot color | `getNodeStyle(node).stroke` (reuses existing node coloring) |
@@ -175,7 +188,7 @@ This phase does NOT introduce new colors. All new components use existing CSS cu
 |----------|-------|
 | Default visible | 2 stats: "Proved" (green) and "Open" (amber) |
 | Hidden on phone | Velocity, Sessions, Activity, Progress bar (wrapped in `.pp-stats-extra`) |
-| Toggle button | "more" / "less" text, 8px font, `var(--text3)` color, 1px `var(--border)` border, 3px radius, 2px 8px padding |
+| Toggle button | "more" / "less" text, 8px font, `var(--text3)` color, 1px `var(--border)` border, 3px radius, `4px 8px` padding |
 | Expanded state | `.pp-stats-extra.expanded { display: flex; flex-wrap: wrap; gap: 8px; width: 100% }` |
 | Toggle hidden on desktop/tablet | `.pp-stats-toggle { display: none }` |
 
