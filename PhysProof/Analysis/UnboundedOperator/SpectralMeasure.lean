@@ -355,6 +355,113 @@ private theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
   rw [InnerProductSpace.continuousLinearMapOfBilin_apply]
   rfl
 
+/-- The constant function 1 is bounded. -/
+theorem const_one_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖(1 : ℂ)‖ ≤ C :=
+  ⟨1, fun _ => by simp [norm_one]⟩
+
+/-- PVM integral of the constant function 1 equals the identity operator: ∫ 1 dE = I.
+
+    This is a fundamental normalization property. Since E(ℝ) = I (the PVM normalization
+    axiom), integrating the constant function 1 against E recovers the identity.
+    Mathematically: for all x, y ∈ H,
+      ⟨(∫ 1 dE) x, y⟩ = ∫ 1 d⟨x, E(·)y⟩ = ⟨x, E(ℝ)y⟩ = ⟨x, y⟩
+
+    This is used to prove U(0) = I in Stone's theorem (since e^{i·0·λ} = 1).
+
+    Reference: Reed & Simon Vol. I, Thm VII.2. -/
+theorem integralBounded_one (E : ProjectionValuedMeasure H) :
+    integralBounded E (fun _ => (1 : ℂ)) const_one_bdd = ContinuousLinearMap.id ℂ H := by
+  -- By integralBounded_eq_pvmIntegralOp, it suffices to show pvmIntegralOp E 1 = id.
+  -- The pvmIntegralOp for constant 1 should be the identity by the PVM normalization E(ℝ) = I.
+  rw [integralBounded_eq_pvmIntegralOp]
+  sorry
+  -- SORRY STATUS: PVM integral of constant 1 = identity
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Once pvmIntegralOp is constructed as the norm-limit of step function
+  --   operators, the step integral for 1 over a partition of [-N, N] equals
+  --   Σ 1 · E(Iₖ) = E([-N, N]). As N → ∞, E([-N, N]) → E(ℝ) = I in SOT.
+  --   The norm limit of step integrals is thus E(ℝ) = I = ContinuousLinearMap.id.
+  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
+  -- DEPENDENCIES: pvmIntegralOp construction
+
+/-- The product of two bounded functions is bounded. -/
+theorem mul_bdd {f g : ℝ → ℂ}
+    (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖(f * g) t‖ ≤ C := by
+  obtain ⟨Cf, hCf⟩ := hf
+  obtain ⟨Cg, hCg⟩ := hg
+  refine ⟨Cf * Cg, fun t => ?_⟩
+  simp only [Pi.mul_apply, norm_mul]
+  exact mul_le_mul (hCf t) (hCg t) (norm_nonneg _) (le_trans (norm_nonneg _) (hCf t))
+
+/-- PVM integral multiplicativity: (∫ f dE) ∘ (∫ g dE) = ∫ (f · g) dE.
+
+    The PVM integral is a *-homomorphism from bounded Borel functions to B(H).
+    Multiplicativity is the key algebraic property: the composition of two
+    PVM integrals equals the PVM integral of the pointwise product.
+
+    This is used to prove:
+    - U(s+t) = U(s)U(t) in Stone's theorem (e^{iλs} · e^{iλt} = e^{iλ(s+t)})
+    - U(t)U(-t) = I for surjectivity (e^{iλt} · e^{-iλt} = 1)
+    - ⟨U(t)x, U(t)y⟩ = ⟨x, y⟩ for unitarity (via |e^{iλt}|² = 1)
+
+    Reference: Reed & Simon Vol. I, Thm VII.2 (Borel functional calculus). -/
+theorem integralBounded_comp (E : ProjectionValuedMeasure H)
+    (f g : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C) :
+    (integralBounded E f hf).comp (integralBounded E g hg) =
+    integralBounded E (f * g) (mul_bdd hf hg) := by
+  rw [integralBounded_eq_pvmIntegralOp, integralBounded_eq_pvmIntegralOp,
+      integralBounded_eq_pvmIntegralOp]
+  sorry
+  -- SORRY STATUS: PVM integral multiplicativity
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Once pvmIntegralOp is constructed as norm-limit of step integrals,
+  --   multiplicativity follows from PVM multiplicativity E(S ∩ T) = E(S)E(T):
+  --   (Σ f(tₖ) E(Iₖ))(Σ g(tⱼ) E(Jⱼ)) = Σ f(tₖ)g(tⱼ) E(Iₖ ∩ Jⱼ)
+  --   which converges to the step integral for fg on the common refinement.
+  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
+  -- DEPENDENCIES: pvmIntegralOp construction
+
+/-- The conjugate of a bounded function is bounded. -/
+theorem conj_bdd {f : ℝ → ℂ}
+    (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖starRingEnd ℂ (f t)‖ ≤ C := by
+  obtain ⟨C, hC⟩ := hf
+  exact ⟨C, fun t => by rw [RCLike.norm_conj]; exact hC t⟩
+
+/-- PVM integral adjoint identity:
+    ⟨(∫ f dE) x, y⟩ = ⟨x, (∫ f̄ dE) y⟩.
+
+    The PVM integral satisfies (∫ f dE)* = ∫ f̄ dE, i.e., the adjoint
+    of the integral of f is the integral of the complex conjugate f̄.
+    This is part of the *-homomorphism property of the Borel functional calculus.
+
+    Combined with integralBounded_comp, this gives:
+    ⟨(∫ f dE) x, (∫ g dE) y⟩ = ⟨x, (∫ f̄g dE) y⟩
+
+    This is used to prove inner product preservation ⟨U(t)x, U(t)y⟩ = ⟨x, y⟩
+    since conj(e^{iλt}) · e^{iλt} = 1.
+
+    Reference: Reed & Simon Vol. I, Thm VII.2 (Borel functional calculus). -/
+theorem integralBounded_adjoint (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (x y : H) :
+    @inner ℂ H _ (integralBounded E f hf x) y =
+    @inner ℂ H _ x (integralBounded E (fun t => starRingEnd ℂ (f t)) (conj_bdd hf) y) := by
+  rw [integralBounded_eq_pvmIntegralOp, integralBounded_eq_pvmIntegralOp]
+  sorry
+  -- SORRY STATUS: PVM integral adjoint identity
+  -- DIFFICULTY: Hard
+  -- STRATEGY: For step integrals, this follows from self-adjointness of projections:
+  --   ⟨Σ f(tₖ) E(Iₖ) x, y⟩ = Σ f(tₖ) ⟨E(Iₖ) x, y⟩
+  --     = Σ f(tₖ) ⟨x, E(Iₖ) y⟩ (by E(Iₖ) self-adjoint)
+  --     = ⟨x, Σ conj(f(tₖ)) E(Iₖ) y⟩ (by inner product linearity)
+  --   Taking limits gives the result for pvmIntegralOp.
+  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
+  -- DEPENDENCIES: pvmIntegralOp construction
+
 /-- Truncation of f to have norm at most n: fTrunc(λ) = f(λ) if ‖f(λ)‖ ≤ n, else 0.
 
     This is used to define the domain of the PVM integral via the monotone
