@@ -31,7 +31,7 @@ Phases 01-04 completed. 4 phases, 11 plans.
 
 **Milestone Goal:** Link formal Lean proofs to their scientific foundations -- papers, experiments, textbooks, and open problems -- with AI-generated narratives explaining the connection. Plus carryover polish.
 
-- [ ] **Phase 09: Reference Infrastructure** - Scanner, pipeline integration, and KV storage for structured reference data
+- [x] **Phase 09: Reference Infrastructure** - Scanner, pipeline integration, and KV storage for structured reference data (completed 2026-03-20)
 - [ ] **Phase 10: Dashboard References + Polish** - Reference display in detail panel, graph fix, OG image, fonts, touch support
 - [ ] **Phase 11: AI Narratives** - Claude Opus 4.6 narrative generation via `make narratives`, cached in KV
 
@@ -92,7 +92,7 @@ Phases execute in numeric order: 09 -> 10 -> 11
 |-------|-----------|----------------|--------|-----------|
 | 01-04 | v1.0 | 11/11 | Complete | 2026-03-18 |
 | 05-08 | v2.0 | 8/8 | Complete | 2026-03-20 |
-| 09. Reference Infrastructure | 1/2 | In Progress|  | - |
+| 09. Reference Infrastructure | 2/2 | Complete   | 2026-03-20 | - |
 | 10. Dashboard References + Polish | v3.0 | 0/2 | Not started | - |
 | 11. AI Narratives | v3.0 | 0/2 | Not started | - |
 
