@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-20T15:03:19.357198",
+  "generated": "2026-03-20T17:13:38.238900",
   "stats": {
-    "total": 126,
-    "total_sorry_tokens": 148,
-    "done": 252,
+    "total": 119,
+    "total_sorry_tokens": 141,
+    "done": 259,
     "vacuous": 0,
-    "ready": 126,
+    "ready": 119,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,28 +17,28 @@
         "done_tokens": 11
       },
       "1": {
-        "open": 27,
-        "done": 66,
-        "open_tokens": 27,
-        "done_tokens": 66
+        "open": 24,
+        "done": 69,
+        "open_tokens": 25,
+        "done_tokens": 69
       },
       "2": {
-        "open": 18,
-        "done": 107,
-        "open_tokens": 21,
-        "done_tokens": 107
+        "open": 17,
+        "done": 108,
+        "open_tokens": 19,
+        "done_tokens": 108
       },
       "3": {
-        "open": 37,
-        "done": 37,
-        "open_tokens": 51,
-        "done_tokens": 37
+        "open": 36,
+        "done": 38,
+        "open_tokens": 50,
+        "done_tokens": 38
       },
       "4": {
-        "open": 25,
-        "done": 24,
-        "open_tokens": 27,
-        "done_tokens": 24
+        "open": 23,
+        "done": 26,
+        "open_tokens": 25,
+        "done_tokens": 26
       },
       "5": {
         "open": 3,
@@ -1961,7 +1961,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 147,
+      "line": 148,
       "name": "theorem spectrum_real",
       "kind": "theorem",
       "decl_name": "spectrum_real",
@@ -1990,7 +1990,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 161,
+      "line": 162,
       "name": "theorem spectrum_bounded",
       "kind": "theorem",
       "decl_name": "spectrum_bounded",
@@ -2019,7 +2019,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 261,
+      "line": 262,
       "name": "def spectralPVM",
       "kind": "def",
       "decl_name": "spectralPVM",
@@ -2048,7 +2048,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 278,
+      "line": 279,
       "name": "theorem bounded_spectral_theorem",
       "kind": "theorem",
       "decl_name": "bounded_spectral_theorem",
@@ -2077,13 +2077,13 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 810,
+      "line": 811,
       "name": "theorem gramResolvent_comm_resolventAtI",
       "kind": "theorem",
       "decl_name": "gramResolvent_comm_resolventAtI",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The Gram operator S commutes with the resolvent R(i).  Since S = R(-i)R(i) and R(z)R(w) = R(w)R(z) (resolvents commute), we have S \u00b7 R(i) = R(-i)R(i)R(i) = R(-i)R(i)R(i) and R(i)S = R(i)R(-i)R(i). By ",
       "strategy": "",
       "reference": "",
@@ -2091,7 +2091,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-20T17:13:38.203566",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -2106,7 +2106,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 870,
+      "line": 957,
       "name": "theorem gramSqrt_maps_to_domain",
       "kind": "theorem",
       "decl_name": "gramSqrt_maps_to_domain",
@@ -2135,7 +2135,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 895,
+      "line": 982,
       "name": "def boundedTransformClm",
       "kind": "def",
       "decl_name": "boundedTransformClm",
@@ -2164,7 +2164,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 939,
+      "line": 1026,
       "name": "theorem boundedTransformClm_isSelfAdjoint",
       "kind": "theorem",
       "decl_name": "boundedTransformClm_isSelfAdjoint",
@@ -2193,7 +2193,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 977,
+      "line": 1064,
       "name": "def boundedTransform",
       "kind": "def",
       "decl_name": "boundedTransform",
@@ -2454,13 +2454,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 881,
+      "line": 998,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 2,
       "description": "**Lumer-Phillips Theorem.**  An operator A generates a C\u2080-contraction semigroup if and only if: 1. A is closed and densely defined 2. A is dissipative: Re\u27e8Ax, x\u27e9 \u2264 0 for all x \u2208 D(A) 3. Ran(A - rI) = ",
       "strategy": " Derive from Hille-Yosida using the equivalence of dissipativity",
       "reference": "[Pazy, Theorem 1.4.3](https://scholar.google.com/scholar?q=Pazy%2C%20Theorem%201.4.3)",
@@ -2719,9 +2719,9 @@
       "name": "theorem integralDomain_dense",
       "kind": "theorem",
       "decl_name": "integralDomain_dense",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "For any x \u2208 H, the truncations x_n = E([-n,n])x satisfy:",
       "reference": "Reed & Simon Vol. I, Thm VIII.5",
@@ -2729,7 +2729,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-20T17:13:38.203643",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -2744,13 +2744,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1568,
+      "line": 1638,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The truncated integrals form a Cauchy sequence for x in the domain.  For x \u2208 D(\u222b f dE), the sequence integralBounded(truncFun f n)(x) is Cauchy. This follows from the identity \u2016T_{f_m} x - T_{f_n} x\u2016\u00b2",
       "strategy": "The sequence of norms \u2016T_{f_n} x\u2016\u00b2 is monotone and bounded",
       "reference": "",
@@ -2758,7 +2758,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-20T17:13:38.203649",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -2773,7 +2773,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1588,
+      "line": 1815,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -2802,7 +2802,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1635,
+      "line": 1862,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -2831,7 +2831,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 151,
+      "line": 160,
       "name": "theorem spectral_theorem",
       "kind": "theorem",
       "decl_name": "spectral_theorem",
@@ -2860,7 +2860,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 183,
+      "line": 192,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -2889,7 +2889,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 229,
+      "line": 238,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -3005,7 +3005,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 179,
+      "line": 188,
       "name": "def generator",
       "kind": "def",
       "decl_name": "generator",
@@ -3020,35 +3020,6 @@
       "blocks": [],
       "attempts": 0,
       "last_attempt": "2026-03-19T16:55:12.772135",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 666,
-      "name": "theorem spectralUnitaryOp_inner_preserving",
-      "kind": "theorem",
-      "decl_name": "spectralUnitaryOp_inner_preserving",
-      "status": "done",
-      "difficulty": "hard",
-      "sorry_count": 0,
-      "description": "U(t) = \u222b e^{i\u03bbt} dE(\u03bb) preserves inner products: \u27e8U(t)x, U(t)y\u27e9 = \u27e8x, y\u27e9.  This is the key unitarity property. It follows from: 1. \u27e8U(t)x, U(t)y\u27e9 = \u222b |e^{i\u03bbt}|\u00b2 d\u27e8x, E(\u03bb)y\u27e9 (by multiplicativity of PVM",
-      "strategy": "Uses multiplicativity of PVM integral:",
-      "reference": "Reed & Simon Vol. I, Thm VIII.8",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-03-19T20:31:14.746031",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -3092,6 +3063,35 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 675,
+      "name": "theorem spectralUnitaryOp_inner_preserving",
+      "kind": "theorem",
+      "decl_name": "spectralUnitaryOp_inner_preserving",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "U(t) = \u222b e^{i\u03bbt} dE(\u03bb) preserves inner products: \u27e8U(t)x, U(t)y\u27e9 = \u27e8x, y\u27e9.  This is the key unitarity property. It follows from: 1. \u27e8U(t)x, U(t)y\u27e9 = \u222b |e^{i\u03bbt}|\u00b2 d\u27e8x, E(\u03bb)y\u27e9 (by multiplicativity of PVM",
+      "strategy": "Uses multiplicativity of PVM integral:",
+      "reference": "Reed & Simon Vol. I, Thm VIII.8",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-03-19T20:31:14.746031",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
       "line": 688,
       "name": "theorem ProjectionValuedMeasure.integralBounded_comp",
       "kind": "theorem",
@@ -3121,7 +3121,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 697,
+      "line": 706,
       "name": "theorem spectralUnitaryOp_surjective",
       "kind": "theorem",
       "decl_name": "spectralUnitaryOp_surjective",
@@ -3179,7 +3179,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 728,
+      "line": 737,
       "name": "theorem spectralUnitaryGroup_map_add",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_map_add",
@@ -3208,7 +3208,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 750,
+      "line": 759,
       "name": "theorem spectralUnitaryGroup_map_zero",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_map_zero",
@@ -3237,7 +3237,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 779,
+      "line": 788,
       "name": "theorem spectralUnitaryGroup_inner_continuous",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_inner_continuous",
@@ -3266,7 +3266,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 970,
+      "line": 979,
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_strong_continuity",
@@ -3295,7 +3295,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1070,
+      "line": 1079,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -3324,7 +3324,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1099,
+      "line": 1108,
       "name": "theorem spectralGenerator_restriction",
       "kind": "theorem",
       "decl_name": "spectralGenerator_restriction",
@@ -3353,7 +3353,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1126,
+      "line": 1135,
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
@@ -3382,7 +3382,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1262,
+      "line": 1271,
       "name": "theorem stones_theorem_reverse",
       "kind": "theorem",
       "decl_name": "stones_theorem_reverse",
@@ -3411,7 +3411,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1310,
+      "line": 1319,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -4575,9 +4575,9 @@
       "name": "theorem horizontalLift_exists",
       "kind": "theorem",
       "decl_name": "horizontalLift_exists",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Existence of horizontal lifts: given a connection \u03c9, a path \u03b3 in M, and a starting point p\u2080 in the fiber over \u03b3(0), there exists a horizontal lift starting at p\u2080.  This is the fundamental existence th",
       "strategy": "Solve the horizontal lift ODE: find \u03b3\u0303 with",
       "reference": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1",
@@ -4585,7 +4585,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-20T17:13:38.203893",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4600,7 +4600,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 428,
+      "line": 452,
       "name": "theorem horizontalLift_unique",
       "kind": "theorem",
       "decl_name": "horizontalLift_unique",
@@ -4629,7 +4629,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 462,
+      "line": 486,
       "name": "def parallelTransport",
       "kind": "def",
       "decl_name": "parallelTransport",
@@ -4658,7 +4658,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 515,
+      "line": 539,
       "name": "def holonomy",
       "kind": "def",
       "decl_name": "holonomy",
@@ -4687,7 +4687,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 543,
+      "line": 567,
       "name": "def holonomyGroup",
       "kind": "def",
       "decl_name": "holonomyGroup",
@@ -4716,7 +4716,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 565,
+      "line": 589,
       "name": "theorem parallelTransport_const_loop",
       "kind": "theorem",
       "decl_name": "parallelTransport_const_loop",
@@ -4745,7 +4745,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 597,
+      "line": 621,
       "name": "theorem holonomyGroup_one_mem",
       "kind": "theorem",
       "decl_name": "holonomyGroup_one_mem",
@@ -5644,7 +5644,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 88,
+      "line": 100,
       "name": "theorem legendreTransform_bddAbove",
       "kind": "theorem",
       "decl_name": "legendreTransform_bddAbove",
@@ -5673,7 +5673,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 134,
+      "line": 146,
       "name": "theorem exists_subgradient",
       "kind": "theorem",
       "decl_name": "exists_subgradient",
@@ -5702,7 +5702,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 249,
+      "line": 261,
       "name": "theorem legendreTransform_involutive",
       "kind": "theorem",
       "decl_name": "legendreTransform_involutive",
@@ -5731,7 +5731,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 337,
+      "line": 349,
       "name": "def isHamiltonFlow",
       "kind": "def",
       "decl_name": "isHamiltonFlow",
@@ -5760,13 +5760,13 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 354,
+      "line": 366,
       "name": "theorem hamilton_eulerLagrange_equiv",
       "kind": "theorem",
       "decl_name": "hamilton_eulerLagrange_equiv",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 3,
+      "sorry_count": 2,
       "description": "Hamilton's equations and the Euler-Lagrange equations are equivalent under the Legendre transform (when L is strongly convex in velocities).  Given a trajectory q(t) and the corresponding momentum p(t",
       "strategy": "Forward: Given E-L, show the Legendre-dual variables satisfy Hamilton.",
       "reference": "Abraham & Marsden, Foundations of Mechanics, Theorem 3.5.2",
@@ -5789,7 +5789,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 526,
+      "line": 562,
       "name": "theorem canonicalSymplecticForm_nondegenerate",
       "kind": "theorem",
       "decl_name": "canonicalSymplecticForm_nondegenerate",
@@ -5818,7 +5818,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 556,
+      "line": 592,
       "name": "theorem hamiltonian_energy_conservation",
       "kind": "theorem",
       "decl_name": "hamiltonian_energy_conservation",
@@ -5847,7 +5847,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Lagrangian.lean",
-      "line": 132,
+      "line": 140,
       "name": "def isEulerLagrange",
       "kind": "def",
       "decl_name": "isEulerLagrange",
@@ -5876,7 +5876,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Lagrangian.lean",
-      "line": 183,
+      "line": 191,
       "name": "theorem fundamental_lemma_calculus_of_variations",
       "kind": "theorem",
       "decl_name": "fundamental_lemma_calculus_of_variations",
@@ -5905,7 +5905,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Lagrangian.lean",
-      "line": 375,
+      "line": 383,
       "name": "theorem first_variation_formula",
       "kind": "theorem",
       "decl_name": "first_variation_formula",
@@ -5934,7 +5934,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Lagrangian.lean",
-      "line": 499,
+      "line": 507,
       "name": "theorem first_variation_by_parts",
       "kind": "theorem",
       "decl_name": "first_variation_by_parts",
@@ -5963,7 +5963,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Lagrangian.lean",
-      "line": 662,
+      "line": 670,
       "name": "theorem action_stationary_iff_eulerLagrange",
       "kind": "theorem",
       "decl_name": "action_stationary_iff_eulerLagrange",
@@ -5992,7 +5992,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
-      "line": 132,
+      "line": 141,
       "name": "def maxwellAction",
       "kind": "def",
       "decl_name": "maxwellAction",
@@ -6021,7 +6021,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
-      "line": 151,
+      "line": 160,
       "name": "theorem maxwellAction_eq_yangMills",
       "kind": "theorem",
       "decl_name": "maxwellAction_eq_yangMills",
@@ -6050,7 +6050,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
-      "line": 235,
+      "line": 244,
       "name": "theorem maxwellBianchi",
       "kind": "theorem",
       "decl_name": "maxwellBianchi",
@@ -6079,7 +6079,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
-      "line": 350,
+      "line": 359,
       "name": "theorem maxwell_3plus1",
       "kind": "theorem",
       "decl_name": "maxwell_3plus1",
@@ -6108,7 +6108,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
-      "line": 388,
+      "line": 397,
       "name": "theorem maxwell_gauge_invariance",
       "kind": "theorem",
       "decl_name": "maxwell_gauge_invariance",
@@ -6137,7 +6137,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Noether.lean",
-      "line": 120,
+      "line": 128,
       "name": "def NoetherCharge",
       "kind": "def",
       "decl_name": "NoetherCharge",
@@ -6166,7 +6166,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Noether.lean",
-      "line": 139,
+      "line": 147,
       "name": "theorem noether_conservation",
       "kind": "theorem",
       "decl_name": "noether_conservation",
@@ -6195,7 +6195,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Noether.lean",
-      "line": 279,
+      "line": 287,
       "name": "theorem translation_symmetry_implies_momentum_conservation",
       "kind": "theorem",
       "decl_name": "translation_symmetry_implies_momentum_conservation",
@@ -6224,7 +6224,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Noether.lean",
-      "line": 362,
+      "line": 370,
       "name": "theorem rotation_symmetry_implies_angular_momentum_conservation",
       "kind": "theorem",
       "decl_name": "rotation_symmetry_implies_angular_momentum_conservation",
@@ -6253,7 +6253,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Noether.lean",
-      "line": 608,
+      "line": 616,
       "name": "theorem time_translation_implies_energy_conservation",
       "kind": "theorem",
       "decl_name": "time_translation_implies_energy_conservation",
@@ -7036,7 +7036,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
-      "line": 121,
+      "line": 131,
       "name": "def timeReflection",
       "kind": "def",
       "decl_name": "timeReflection",
@@ -7065,7 +7065,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
-      "line": 541,
+      "line": 551,
       "name": "def OSTheory.hasMassGap",
       "kind": "def",
       "decl_name": "OSTheory.hasMassGap",
@@ -7616,7 +7616,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 230,
+      "line": 246,
       "name": "def poincareActTestFn",
       "kind": "def",
       "decl_name": "poincareActTestFn",
@@ -7645,7 +7645,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 358,
+      "line": 374,
       "name": "structure WightmanTheory",
       "kind": "structure",
       "decl_name": "WightmanTheory",
@@ -7674,7 +7674,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 588,
+      "line": 604,
       "name": "def schwingerDysonCondition",
       "kind": "def",
       "decl_name": "schwingerDysonCondition",
@@ -7703,7 +7703,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 626,
+      "line": 642,
       "name": "def WightmanTheory.hasClassicalLimit",
       "kind": "def",
       "decl_name": "WightmanTheory.hasClassicalLimit",
@@ -7732,7 +7732,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 692,
+      "line": 708,
       "name": "def wightmanFunction",
       "kind": "def",
       "decl_name": "wightmanFunction",
@@ -8834,13 +8834,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 289,
+      "line": 325,
       "name": "theorem massShellEmbed_hasTemperateGrowth",
       "kind": "theorem",
       "decl_name": "massShellEmbed_hasTemperateGrowth",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The mass shell embedding has temperate growth: it is smooth and all iterated derivatives are polynomially bounded. - The function itself is bounded by C * (1 + \u2016p\u2016) (linear growth) - The first derivat",
       "strategy": "For n=0: \u2016embed(p)\u2016 \u2264 m + 2*\u2016p\u2016 \u2264 (m+2)*(1+\u2016p\u2016)",
       "reference": "Standard analysis of smooth functions with polynomial growth",
@@ -8848,7 +8848,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-20T17:13:38.204625",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -8863,7 +8863,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 341,
+      "line": 398,
       "name": "def OneParticleSpace",
       "kind": "def",
       "decl_name": "OneParticleSpace",
@@ -8892,7 +8892,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 390,
+      "line": 447,
       "name": "theorem massShellRestrictionFn_memLp",
       "kind": "theorem",
       "decl_name": "massShellRestrictionFn_memLp",
@@ -8921,7 +8921,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 409,
+      "line": 466,
       "name": "def massShellRestriction",
       "kind": "def",
       "decl_name": "massShellRestriction",
@@ -8950,7 +8950,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 418,
+      "line": 475,
       "name": "def freeScalarField",
       "kind": "def",
       "decl_name": "freeScalarField",
@@ -8979,7 +8979,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 492,
+      "line": 549,
       "name": "theorem freeScalarField_isWightman",
       "kind": "theorem",
       "decl_name": "freeScalarField_isWightman",
@@ -9008,7 +9008,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 507,
+      "line": 564,
       "name": "theorem freeScalarField_massGap",
       "kind": "theorem",
       "decl_name": "freeScalarField_massGap",
@@ -9037,7 +9037,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 538,
+      "line": 595,
       "name": "theorem freeScalarField_twoPoint",
       "kind": "theorem",
       "decl_name": "freeScalarField_twoPoint",
@@ -9733,7 +9733,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 115,
+      "line": 124,
       "name": "def plaquetteHolonomy",
       "kind": "def",
       "decl_name": "plaquetteHolonomy",
@@ -9762,7 +9762,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 131,
+      "line": 140,
       "name": "def wilsonAction",
       "kind": "def",
       "decl_name": "wilsonAction",
@@ -9791,7 +9791,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 148,
+      "line": 157,
       "name": "theorem wilsonAction_continuum_limit",
       "kind": "theorem",
       "decl_name": "wilsonAction_continuum_limit",
@@ -9820,7 +9820,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 202,
+      "line": 211,
       "name": "def TimesliceHilbert",
       "kind": "def",
       "decl_name": "TimesliceHilbert",
@@ -9849,7 +9849,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 226,
+      "line": 235,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
@@ -9878,7 +9878,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 260,
+      "line": 269,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -9907,7 +9907,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 302,
+      "line": 311,
       "name": "def latticeHamiltonian",
       "kind": "def",
       "decl_name": "latticeHamiltonian",
@@ -9936,7 +9936,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 328,
+      "line": 337,
       "name": "def transferMatrix_largestEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_largestEigenvalue",
@@ -9965,7 +9965,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 354,
+      "line": 363,
       "name": "def transferMatrix_secondEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_secondEigenvalue",
@@ -9994,7 +9994,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 390,
+      "line": 399,
       "name": "def latticeMassGap",
       "kind": "def",
       "decl_name": "latticeMassGap",
@@ -10023,7 +10023,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 415,
+      "line": 424,
       "name": "theorem transferMatrix_bounded",
       "kind": "theorem",
       "decl_name": "transferMatrix_bounded",
@@ -10052,7 +10052,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 446,
+      "line": 455,
       "name": "theorem lattice_massGap_pos",
       "kind": "theorem",
       "decl_name": "lattice_massGap_pos",
@@ -10081,7 +10081,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 485,
+      "line": 494,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -10110,7 +10110,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 536,
+      "line": 545,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -10632,13 +10632,13 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 182,
+      "line": 210,
       "name": "def embedBondInteraction",
       "kind": "def",
       "decl_name": "embedBondInteraction",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Embed a two-site interaction matrix into the full lattice Hilbert space.  Given a nearest-neighbour interaction h (a d\u00b2 \u00d7 d\u00b2 matrix) and two sites `site1`, `site2` on the L\u00d7L periodic lattice, this co",
       "strategy": "Define siteValue : Fin (d^(L\u00b2)) \u2192 Fin (L\u00b2) \u2192 Fin d via digit extraction",
       "reference": "Standard tensor product construction for lattice models",
@@ -10646,7 +10646,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-20T17:13:38.204952",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10661,13 +10661,13 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 202,
+      "line": 233,
       "name": "theorem embedBondInteraction_isHermitian",
       "kind": "theorem",
       "decl_name": "embedBondInteraction_isHermitian",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The tensor product embedding preserves Hermiticity.  If h is Hermitian, then its embedding into the full lattice Hilbert space (via `embedBondInteraction`) is also Hermitian. This follows from the fac",
       "strategy": "(I \u2297 h \u2297 I)\u1d34 = I\u1d34 \u2297 h\u1d34 \u2297 I\u1d34 = I \u2297 h \u2297 I when h\u1d34 = h",
       "reference": "Standard linear algebra (conjugate transpose of Kronecker product)",
@@ -10675,7 +10675,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-20T17:13:38.204961",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10690,7 +10690,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 258,
+      "line": 306,
       "name": "def LatticeHamiltonianDesc.finiteVolumeHamiltonian",
       "kind": "def",
       "decl_name": "LatticeHamiltonianDesc.finiteVolumeHamiltonian",
@@ -10719,7 +10719,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 273,
+      "line": 321,
       "name": "theorem LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian",
       "kind": "theorem",
       "decl_name": "LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian",
@@ -10748,7 +10748,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 293,
+      "line": 341,
       "name": "def LatticeHamiltonianDesc.finiteVolumeGap",
       "kind": "def",
       "decl_name": "LatticeHamiltonianDesc.finiteVolumeGap",
@@ -10777,7 +10777,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 326,
+      "line": 374,
       "name": "def LatticeHamiltonianDesc.hasSpectralGap",
       "kind": "def",
       "decl_name": "LatticeHamiltonianDesc.hasSpectralGap",
@@ -10806,7 +10806,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 349,
+      "line": 397,
       "name": "theorem spectral_gap_undecidable",
       "kind": "theorem",
       "decl_name": "spectral_gap_undecidable",
@@ -10835,7 +10835,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 375,
+      "line": 423,
       "name": "theorem spectral_gap_halting_reduction",
       "kind": "theorem",
       "decl_name": "spectral_gap_halting_reduction",
@@ -10864,7 +10864,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 396,
+      "line": 444,
       "name": "theorem gap_detector_correct_but_not_universal",
       "kind": "theorem",
       "decl_name": "gap_detector_correct_but_not_universal",
@@ -10893,7 +10893,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 422,
+      "line": 470,
       "name": "def LatticeHamiltonianDesc.finiteVolumeHasGap",
       "kind": "def",
       "decl_name": "LatticeHamiltonianDesc.finiteVolumeHasGap",
@@ -10922,7 +10922,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 441,
+      "line": 489,
       "name": "theorem finite_lattice_gap_decidable",
       "kind": "theorem",
       "decl_name": "finite_lattice_gap_decidable",
@@ -10951,7 +10951,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 189,
+      "line": 199,
       "name": "theorem yang_mills_existence_and_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_existence_and_mass_gap",
@@ -10980,7 +10980,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 253,
+      "line": 263,
       "name": "theorem yang_mills_lattice_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_lattice_mass_gap",
@@ -11009,7 +11009,7 @@
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 273,
+      "line": 283,
       "name": "theorem yang_mills_3d_mass_gap",
       "kind": "theorem",
       "decl_name": "yang_mills_3d_mass_gap",
@@ -11682,7 +11682,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 2
     },
     {
@@ -11756,8 +11756,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 6
+      "status": "ready",
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
@@ -11973,7 +11973,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -12045,8 +12045,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -12125,7 +12125,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 2
     },
     {
@@ -13546,7 +13546,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
@@ -13840,7 +13840,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "body": "# Hamiltonian Mechanics\n\nThis file formalises the Legendre transform, the Hamiltonian formulation\nof mechanics, and Hamilton's equations of motion.\n\n## Main definitions\n\n- `LegendreTransform` : convex duality between Lagrangian and Hamiltonian\n- `Hamiltonian`       : H : Q \u00d7 Q* \u00d7 \u211d \u2192 \u211d on the cotangent bundle\n- `hamiltonianVector` : the Hamiltonian vector field (q\u0307, \u1e57)\n- `isHamiltonFlow`    : Hamilton's equations \u1e8b = {x, H}\n\n## Sorry status\n\nAll proofs in this file are complete (no remaining sorrys).\n`legendreTransform_involutive` (Fenchel-Moreau) is fully proved via\n`legendreTransform_bddAbove` (supercoercivity bound) and `exists_subgradient`\n(supporting hyperplane via geometric Hahn-Banach on the strict epigraph).\n\n## Connection to Yang-Mills\n\nThe Yang-Mills Hamiltonian H_YM generates time evolution of gauge fields\non a spatial slice. Its spectrum sigma(H_YM) = {0} union [Delta, infinity)\ndefines the mass gap Delta -- the central quantity in the Clay Millennium\nProblem. Canonical quantization of Yang-Mills theory begins by passing\nfrom the Lagrangian to the Hamiltonian via the Legendre transform defined\nhere, then promoting Poisson brackets to commutators.",
+      "body": "# Hamiltonian Mechanics\n\nThis file formalises the Legendre transform, the Hamiltonian formulation\nof mechanics, and Hamilton's equations of motion.\n\n## Main definitions\n\n- `LegendreTransform` : convex duality between Lagrangian and Hamiltonian\n- `Hamiltonian`       : H : Q \u00d7 Q* \u00d7 \u211d \u2192 \u211d on the cotangent bundle\n- `hamiltonianVector` : the Hamiltonian vector field (q\u0307, \u1e57)\n- `isHamiltonFlow`    : Hamilton's equations \u1e8b = {x, H}\n\n## Sorry status\n\n`hamilton_eulerLagrange_equiv` has 2 remaining sorrys: the envelope theorem\nidentities `envelope_p` (\u2202H/\u2202p = v\u2080) and `envelope_q` (\u2202H/\u2202q = -\u2202L/\u2202q).\nBoth require the Danskin/envelope theorem, which is not in Mathlib.\nThe bridge lemma `p_deriv_bridge` is fully proved via the Riesz isometry\n(`InnerProductSpace.toDual`) and chain rule case analysis.\n\nAll other proofs are complete: `legendreTransform_involutive` (Fenchel-Moreau),\n`canonicalSymplecticForm_nondegenerate`, and `hamiltonian_energy_conservation`.\n\n## Connection to Yang-Mills\n\nThe Yang-Mills Hamiltonian H_YM generates time evolution of gauge fields\non a spatial slice. Its spectrum sigma(H_YM) = {0} union [Delta, infinity)\ndefines the mass gap Delta -- the central quantity in the Clay Millennium\nProblem. Canonical quantization of Yang-Mills theory begins by passing\nfrom the Lagrangian to the Hamiltonian via the Legendre transform defined\nhere, then promoting Poisson brackets to commutators.",
       "id": "hamiltonian",
       "label": "Hamiltonian Mechanics",
       "phase": 2,
@@ -13907,7 +13907,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/Classical/Lagrangian.lean",
@@ -15576,7 +15576,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 15
+      "sorry_count": 14
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
@@ -16135,7 +16135,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 2
     },
     {
@@ -16493,7 +16493,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 8
+      "sorry_count": 6
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -16612,5 +16612,8 @@
       "status": "blocked",
       "sorry_count": 2
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 4
+  }
 }

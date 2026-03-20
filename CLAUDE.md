@@ -766,7 +766,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-20T14:03:35-06:00 -->
+<!-- Last updated: 2026-03-20T17:13:38-06:00 -->
 
 ## Current Project State
 
@@ -774,32 +774,33 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 126
-- Done: 252 (genuine proofs)
+- Open: 119
+- Done: 259 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 126
+- Ready: 119
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `integralDomain_dense` — session 078
+- `cauchySeq_truncIntegrals` — session 078
+- `horizontalLift_exists` — session 078
+- `embedBondInteraction` — session 078
+- `embedBondInteraction_isHermitian` — session 078
+- `gramResolvent_comm_resolventAtI` — session 078
+- `massShellEmbed_hasTemperateGrowth` — session 078
 - `atoms_form_crystals` — session 077
 - `hasMassGap_implies_vacuumExcitation_impossible` — session 077
 - `sections_equiv_equivariant_maps` — session 077
 - `classicalMedium` — session 077
 - `MLRandom` — session 077
-- `K_not_computable` — session 077
-- `ι_mul_mem_exteriorPower` — session 076
-- `poincareActTestFn` — session 076
-- `spectralGapMatrix` — session 076
-- `finiteVolumeHamiltonian` — session 076
-- `finiteVolumeHamiltonian_isHermitian` — session 076
-- `ssh_has_band_gap` — session 076
 
 ### Sessions Completed
-       77 sessions
+       78 sessions
 
 ### Next Priority
-1. **Deploy dashboard** (`make deploy` with 1Password) to fix sysmetrics widget
-2. **Retry rate-limited targets**: PoincareGroup sl2c, SpectralMeasure integralDomain_dense, PVMBridge gramSqrt, CompactSimple center_finite, SpectralGapUndecidability Encodable/Primcodable
-3. **Fix translation bugs**: InformationMedium (encodeUnary injectivity, copyable semantics), KolmogorovComplexity (universality axiom)
-4. **Critical path**: SpectralMeasure + PVMBridge remain highest priority
+1. **Deploy dashboard** (`make deploy`) to fix sysmetrics widget
+2. **gramSqrt_maps_to_domain** — polynomial approximation of √ on [0,1] + T closed. All commutativity prerequisites now proved.
+3. **PoincareGroup sl2c properties** — 4 medium/hard sorrys, needs fresh attempt
+4. **CompactSimple center_finite** — regression needs re-proving
+5. **HarmonicOscillator hermiteFunction_orthonormal** — connect to Mathlib Hermite polynomials
