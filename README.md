@@ -114,20 +114,22 @@ No proof assistant has ever formalized:
 - **Unbounded operator spectral theory** -- the backbone of quantum mechanics, absent from Mathlib
 - **Projection-valued measures** -- the spectral decomposition infrastructure for quantum observables
 
-PhysProof does all of these. Even the `sorry`'d skeleton is a scientific contribution: it provides the first machine-checked verification that these mathematical structures compose correctly across 14,000+ lines of type-checked Lean 4.
+PhysProof does all of these. Even the `sorry`'d skeleton is a scientific contribution: it provides the first machine-checked verification that these mathematical structures compose correctly across 31,000+ lines of type-checked Lean 4.
 
 ## Project status
 
 | Metric | Value |
 |--------|-------|
 | Lean source files | 64 |
-| Lines of Lean | 29251 |
-| Definitions and structures | 395 |
-| Theorems and lemmas | 177 |
+| Lines of Lean | 31,788 |
+| Definitions | 391 |
+| Structures and classes | 70 |
+| Theorems and lemmas | 333 |
+| Instances | 69 |
 | Open sorrys | 122 (precisely typed) |
-| Proven (done) | 71 |
-| Development sessions | 69 |
-| Build status | Clean (`lake build` passes, 8193 jobs) |
+| Proven (sorry → done) | 228 |
+| Development sessions | 72 |
+| Build status | Clean (`lake build` passes) |
 | Lean version | 4.29.0-rc6 |
 | Mathlib version | v4.29.0-rc6 |
 
@@ -145,9 +147,11 @@ Track C (Prerequisites):  Poincare Group + Operator-Valued Distributions
                                                                              |    Free Scalar Field (mass gap = m)
                                                                              |
                                                                              +-> Yang-Mills Mass Gap (Millennium Problem)
+                                                                             |
+                                                                             +-> Digital Physics Bootstrap -> Neural Verification
 ```
 
-The free field (Phase 4) does *not* depend on geometry. It goes directly from spectral theory to Fock space to field operators. Track B feeds only into the final Yang-Mills theorem statement.
+The free field (Phase 4) does *not* depend on geometry. It goes directly from spectral theory to Fock space to field operators. Track B feeds only into the final Yang-Mills theorem statement. Phase 6 (digital physics, neural verification) extends the "It from Bit" component and depends on all prior phases.
 
 ## Source tree
 
@@ -242,6 +246,10 @@ PhysProof/
     ItFromBitBridge.lean                BF gap detection <-> HasMassGap bridge
     SpectralGapUndecidability.lean      Spectral gap undecidability (Cubitt et al.)
     SpectralGapHierarchy.lean           QCD mass gap -> crystal band gap hierarchy
+    DigitalPhysicsBootstrap.lean        Wheeler's "It from Bit" as self-referential bootstrap
+    NeuralVerification.lean             Verified neural networks as gap detectors
+
+  Linter.lean                           Compile-time vacuous declaration linter
 ```
 
 ## The theorem statement
@@ -264,18 +272,37 @@ This says: for any compact simple Lie group G, there exists a quantum field theo
 
 ## Selected proven results
 
-Most of the library is `sorry`'d -- the primary contribution is getting the *types* right. But non-trivial theorems have been filled in:
+228 of 350 declarations have been proved. Most proofs are infrastructure, but non-trivial results include:
 
+**Spectral theory (Track A):**
 - `spectrum_real` -- spectrum of a self-adjoint unbounded operator is real
 - `residualSpectrum_empty_of_isSelfAdjoint` -- no residual spectrum for self-adjoint ops
 - `spectrum_eq_union` -- spectrum = point + continuous + residual (disjoint union)
 - `resolvent_identity` -- R(z) - R(w) = (w-z) R(z) R(w)
-- `IsSelfAdjoint.isClosable` -- self-adjoint operators are closable
 - `IsSelfAdjoint.isSymmetric` -- self-adjoint implies symmetric (converse is false for unbounded ops)
-- `IsClosed.isClosable` -- closed operators are closable
-- `antiFundamentalRepSU.map_mul'` -- conjugate representation is a homomorphism
-- `euclideanTimeReflection_involutive` -- time reflection is an involution
-- `spectral_gap_dichotomy` -- a Hamiltonian is either gapped or gapless (classical logic)
+- `pvmIntegralOp` -- PVM integral as norm-limit of step functions
+- `spectralUnitaryGroup_map_add` -- spectral unitary group is additive (Stone's theorem)
+- `sesquilinearFormOfBounded` -- sesquilinear form from bounded operator (PVM bridge)
+- `generator.domain_dense` -- generator domain is dense (Stone's theorem)
+
+**Geometry (Track B):**
+- `bianchi_identity` -- Bianchi identity for Yang-Mills curvature
+- `killingForm_negative_definite` -- Killing form is negative definite for compact simple groups
+- `gaugeActionOnConnection.equivariant` -- gauge action is equivariant
+- `holonomyGroup_one_mem` -- identity is in the holonomy group
+- `parallelTransport_const_loop` -- parallel transport around constant loop is identity
+
+**QFT and targets:**
+- `OSTheory.toReflectionPositive` -- OS theory implies reflection positivity
+- `spectral_gap_hierarchy` -- QCD mass gap and crystal band gap are the same predicate
+- `hierarchy_meets_undecidability` -- spectral gap exists AND is undecidable
+- `spectral_gap_dichotomy` -- a Hamiltonian is either gapped or gapless
+- `hasGap_iff_finiteSpectrumHasGap` -- BF output matches spectral gap (It from Bit)
+
+**It from Bit (fully proved, zero sorrys):**
+- BF syntax, semantics, parser, roundtrip theorem
+- Fuel-bounded interpreter with faithfulness proof
+- Gap detector correctness on concrete test cases via `native_decide`
 
 ## Mathlib gaps filled
 
@@ -283,13 +310,15 @@ PhysProof builds infrastructure that Mathlib currently lacks:
 
 | Component | Mathlib status | PhysProof contribution |
 |-----------|---------------|----------------------|
-| Unbounded operator library | `LinearPMap` only | Full structure: graph, closed ops, core, adjoint |
+| Unbounded operator library | `LinearPMap` only | Full structure: graph, closed ops, core, adjoint, Hellinger-Toeplitz |
 | Unbounded spectral theory | Nothing | Spectrum, resolvent, spectral measures, PVM integration |
-| Projection-valued measures | Nothing | PVM type, scalar measures, bounded/unbounded integration |
-| Stone's theorem | Nothing | Unitary group <-> self-adjoint generator |
-| C0-semigroups | Nothing | Hille-Yosida theorem structure |
-| Wightman axioms | Nothing | First formalization in any proof assistant |
+| Projection-valued measures | Nothing | PVM type, scalar measures, step function integral, norm-limit integral |
+| Stone's theorem | Nothing | Unitary group <-> self-adjoint generator (forward direction decomposed) |
+| C₀-semigroups | Nothing | Hille-Yosida theorem structure, generator density |
+| Wightman axioms | Nothing | First formalization in any proof assistant (7 axioms, all expressible) |
 | Poincare group | Nothing (PhysLean has Lorentz only) | Semidirect product with SL(2,C) cover |
+| Yang-Mills classical | Nothing | Field strength, action, Bianchi identity, gauge invariance |
+| Compact simple Lie groups | Partial | Classification, Killing form negative definiteness |
 
 ## Building
 
@@ -316,6 +345,43 @@ make scan                                           # update sorry database
 
 The file [`.sorry-db`](.sorry-db) contains a machine-readable JSON database of every `sorry` in the project, including declaration name, file location, difficulty rating, proof strategy with textbook references, and dependency information.
 
+## Proof integrity
+
+Lean's kernel guarantees that every non-`sorry` proof is correct by construction. But correctness of individual proofs is not enough -- we need to ensure that type signatures faithfully capture the intended mathematics, that sorry'd definitions don't silently poison downstream results, and that no one weakens a statement to make a `sorry` disappear.
+
+PhysProof uses a 7-dimension automated integrity system that runs at every session start (`make session`) and can be invoked manually with `make integrity`:
+
+| Check | What it catches |
+|-------|-----------------|
+| **Audit scan** | Manual `@audit` tags parsed into `.audit-db` with severity scores |
+| **Vacuous scan** | `True` conclusions, `∃ x, True`, `True` structure fields (compile-time linter + regex scanner) |
+| **Axiom trace** | `#print axioms` on milestone theorems -- flags unexpected axiom dependencies |
+| **Axiom contagion** | Sorry'd **definitions** whose values propagate downstream, creating silent axiom chains |
+| **Dependency graph** | Dangling refs, circular dependencies, transitively blocked sorrys marked "ready" |
+| **Signature drift** | Type signatures weakened across sessions (True injection, condition removal, existential gutting) |
+| **Sorry docs** | Missing sorry documentation blocks + noncomputable creep in computable-required files |
+
+### How it works
+
+**Vacuous detection** operates at two levels: a compile-time Lean linter (`PhysProof/Linter.lean`) that catches `True` conclusions during `lake build`, and a Python regex scanner (`scripts/detect-vacuous.py`) that catches patterns the linter might miss. Together they prevent the attack vector discovered in session 051, where 11 theorems were gutted to `True` and "proved" with `trivial`.
+
+**Axiom contagion** (`scripts/axiom-contagion.py`) addresses a subtler problem. A `sorry` in a theorem proof is honest -- it marks an unproved claim. A `sorry` in a definition body is dangerous: any code that depends on the *value* of that definition (not just its type) inherits the `sorry` as a silent axiom. The contagion checker traces these chains transitively and reports which milestone theorems are poisoned. For example, `sl2c_to_lorentz := sorry` poisons `PoincareCover.mul`, which poisons Wightman covariance (W6), which poisons the entire QFT construction.
+
+**Signature drift** (`scripts/signature-registry.py`) snapshots all 1000+ type signatures to `.signature-registry` and compares against the previous session. It detects weakening patterns like `True` injection (critical), existential body shortening (high), and condition removal (medium). This prevents the most dangerous form of regression: changing *what a theorem says* rather than *proving what it says*.
+
+**Dependency validation** (`scripts/validate-deps.py`) checks the `blocked_by`/`blocks` relationships in `.sorry-db` for internal consistency: dangling references (with Levenshtein typo suggestions), circular dependencies, transitively blocked sorrys, and sorry'd definitions with no downstream tracking.
+
+### Running integrity checks
+
+```bash
+make integrity     # all 7 checks
+make vacuous       # vacuous declarations only
+make contagion     # axiom contagion only
+make deps          # dependency graph validation only
+make sig-drift     # signature drift only
+make sorry-docs    # documentation + noncomputable audit only
+```
+
 ## Development journals
 
 The [`JOURNAL/`](JOURNAL/) directory contains per-session development logs documenting what was attempted, what was proven, what failed, and why.
@@ -325,10 +391,11 @@ The [`JOURNAL/`](JOURNAL/) directory contains per-session development logs docum
 | Tier | Target | Status |
 |------|--------|--------|
 | 1 | Clean theorem statement, typed skeleton | Done |
-| 2 | Complete unbounded spectral theory + PVM bridge | In progress (bottleneck) |
-| 3 | Fock space + free field mass gap proof | Blocked by Tier 2 |
+| 2 | Complete unbounded spectral theory + PVM bridge | In progress — PVM integral proved, Stone's theorem forward direction decomposed |
+| 3 | Fock space + free field mass gap proof | Partially blocked by Tier 2 |
 | 4 | Full Wightman axiom verification for free scalar field | Future |
 | 5 | Yang-Mills mass gap | Beyond current mathematical knowledge |
+| 6 | Digital physics bootstrap + neural verification | Future (Phase 6) |
 
 Tier 4 -- proving the free massive scalar field satisfies all seven Wightman axioms -- would be the **first complete Wightman axiom verification in any proof assistant**.
 

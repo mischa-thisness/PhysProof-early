@@ -65,9 +65,14 @@ make parallel AGENTS=6     # specify agent count
 make blueprints            # generate static HTML blueprints to docs/blueprints/
 make latex                 # generate LaTeX files to docs/latex/
 
-# Proof integrity
+# Proof integrity (individual checks)
 make vacuous               # scan for vacuous (True) declarations
 make vacuous-update        # scan and tag vacuous entries in .sorry-db
+make contagion             # detect axiom contagion from sorry'd definitions
+make deps                  # validate dependency graph (cycles, dangling refs)
+make sig-drift             # check type signature drift across sessions
+make sorry-docs            # audit sorry documentation + noncomputable creep
+make integrity             # run ALL integrity checks at once
 ```
 
 ### Dashboard
@@ -185,7 +190,11 @@ PhysProof/
 │       ├── MassGapFromOS.lean                   # Euclidean strategy
 │       ├── ItFromBitBridge.lean                 # Bridge: BF gap detection ↔ HasMassGap
 │       ├── SpectralGapHierarchy.lean            # Spectral gap hierarchy theorems
-│       └── SpectralGapUndecidability.lean       # Undecidability of spectral gap
+│       ├── SpectralGapUndecidability.lean       # Undecidability of spectral gap
+│       ├── DigitalPhysicsBootstrap.lean         # Wheeler's "It from Bit" as self-referential bootstrap
+│       └── NeuralVerification.lean              # Verified neural networks as universal gap detectors
+│
+├── Linter.lean                                  # Compile-time vacuous declaration linter
 ```
 
 ## Build Order (Parallel Tracks)
@@ -196,7 +205,7 @@ Phases are organized into three parallel tracks that converge at Phase 3.
 Track A (Analysis):     1A → 1B → 1C → 1.5 → 1D → 1E ──────────┐
 Track B (Geometry):     2A → 2B → 2C ────────────────────────────┤
 Track C (Prerequisites): 2.5 (Poincaré) + 2.7 (OVD) ────────────┤
-                                                                  ├→ Phase 3 → Phase 4 → Phase 5
+                                                                  ├→ Phase 3 → Phase 4 → Phase 5 → Phase 6
 ```
 
 **Key dependency facts:**
@@ -237,6 +246,14 @@ Key concepts: `UnboundedOperator` structure, adjoint/self-adjoint (symmetric ≠
 ### Phase 5: The Theorem Statement
 
 **File:** `Targets/YangMillsMassGap.lean` — `yang_mills_existence_and_mass_gap`. Read the source for current statement.
+
+### Phase 6: Digital Physics & Neural Verification
+
+**Files:** `Targets/DigitalPhysicsBootstrap.lean`, `Targets/NeuralVerification.lean`
+
+Phase 6 extends the "It from Bit" component in two directions:
+- **DigitalPhysicsBootstrap:** Makes Wheeler's thesis self-referential — the Lean kernel's reduction rules (β,δ,ι,ζ,η) ARE the machine code of physical law. Blocked by all prior phases.
+- **NeuralVerification:** Extends the BF gap detector to continuous spectra via verified neural networks (TorchLean). Blocked by DigitalPhysicsBootstrap.
 
 
 ## Coding Standards
@@ -486,49 +503,80 @@ Parallel proof session targeting N sorrys across M files
 
 Every session MUST begin by reingesting Lean source context and running a mental audit across these six dimensions. This is the **prime directive** — it ensures Continuous Learning and prevents regression.
 
-### Audit Dimensions
+### Automated Integrity System (7 Dimensions)
+
+The session briefing (`make session`) automatically runs 7 integrity checks in step 4. Results appear in the briefing under "Integrity check (7 dimensions)". Run all checks manually with `make integrity`.
+
+| Check | Script | What it catches | Standalone |
+|-------|--------|-----------------|------------|
+| **Audit scan** | `audit-scan.sh` | `@audit` tags parsed into `.audit-db` with severity scores | `make audit` |
+| **Vacuous scan** | `detect-vacuous.py` + `Linter.lean` | `True` conclusions, `∃ x, True`, `True` structure fields | `make vacuous` |
+| **Axiom trace** | Embedded in `start-session.sh` | `#print axioms` on 5 milestone theorems, flags unexpected axioms | (session only) |
+| **Axiom contagion** | `axiom-contagion.py` | Sorry'd **definitions** whose values propagate downstream (silent axiom chains) | `make contagion` |
+| **Dependency graph** | `validate-deps.py` | Dangling refs, circular deps, transitively blocked sorrys, asymmetric blocks | `make deps` |
+| **Signature drift** | `signature-registry.py` | Type signatures weakened across sessions (True injection, condition removal) | `make sig-drift` |
+| **Sorry docs + noncomputable** | `sorry-doc-audit.py` | Missing SORRY STATUS blocks, noncomputable creep in ItFromBit files | `make sorry-docs` |
+
+#### Axiom Contagion (`axiom-contagion.py`)
+
+A sorry in a **theorem proof** is honest. A sorry in a **definition body** is dangerous: downstream code that uses the sorry'd *value* inherits a silent axiom dependency invisible to sorry counting. This script:
+1. Finds all sorry'd `def`/`instance`/`abbrev` declarations
+2. Traces which other declarations reference them
+3. Builds a transitive "poison graph" showing contagion chains
+4. Flags milestone theorems that are transitively poisoned
+5. Outputs `.contagion-db` (JSON) for programmatic access
+
+Known contagion chains:
+- `sl2c_to_lorentz := sorry` → `PoincareCover.mul` → Wightman covariance (W6)
+- `BosonNParticleSpace := sorry` → 13 downstream dependents in FockSpace
+- `freeScalarField := sorry` → mass gap theorem and axiom verification
+
+#### Dependency Graph Validation (`validate-deps.py`)
+
+Validates the `blocked_by`/`blocks` relationships in `.sorry-db`:
+- **Dangling refs**: names that don't exist (with Levenshtein typo suggestions)
+- **Circular deps**: A blocks B blocks A (DFS cycle detection)
+- **Transitively blocked**: sorrys marked "ready" but indirectly blocked through a chain
+- **Asymmetric blocks**: A.blocks contains B but B.blocked_by doesn't mention A (auto-fixable with `--fix`)
+- **Untracked def sorrys**: sorry'd definitions with no `blocks[]` entries (invisible cascade risk)
+
+#### Type Signature Drift (`signature-registry.py`)
+
+Prevents the session-051 attack vector: weakening a type signature to make a sorry disappear. Snapshots all 1000+ type signatures to `.signature-registry` and compares against the previous session. Detection patterns:
+- `true_injection` (CRITICAL): `True` appeared where it wasn't before
+- `trivial_injection` (HIGH): `trivial` appeared in signature
+- `exists_weakened` (HIGH): existential body significantly shortened
+- `condition_removed` (MEDIUM): signature lost >50% of its length
+- `forall_removed` (MEDIUM): universal quantifiers dropped
+
+#### Sorry Documentation + Noncomputable Audit (`sorry-doc-audit.py`)
+
+Every sorry should have a `-- SORRY STATUS:` block (see Sorry Documentation section). This script reports documentation coverage. Also checks that ItFromBit files remain computable — `noncomputable` declarations in those files violate the project's computability requirement.
+
+### Manual Audit Dimensions
+
+Beyond the automated checks, every session should mentally audit:
 
 **1. Translation Problems** — Does the Lean formalization faithfully capture the physics/math?
 - Check type signatures against standard references (Reed & Simon, Streater & Wightman, Kobayashi-Nomizu)
 - Verify operator domains are correctly tracked (the #1 source of physics bugs)
 - Confirm conditions aren't over-simplified (e.g., symmetric vs self-adjoint, bounded vs unbounded)
-- Watch for vacuous theorem statements (e.g., `∃! x, True` has no mathematical content)
 
-**2. Contagious Noncomputables** — Is `noncomputable` spreading where it shouldn't?
-- Analysis files: `noncomputable section` is expected (depends on Classical.choice)
-- ItFromBit files: MUST remain computable — this is the whole point
-- Check if definitions inside `noncomputable section` are accidentally noncomputable when they don't need to be
-
-**3. Axiomatic Traps and Creep** — Are sorry's hiding inconsistencies?
-- **Type-level sorry's** (e.g., `def Foo : Type := sorry`) are especially dangerous — they axiomatize existence of types
-- **Definition-level sorry's** that are used in other definitions create silent axiom chains
-- **Sorry'd MonoidHom/GroupHom** used in group law definitions can make the group law inconsistent
-- Always verify: could this sorry'd definition have an inconsistent type signature?
-- Append `#print axioms MainTheorem` — `sorryAx` is expected, anything else is a red flag
-
-**4. Simp Attribute Exhaustion** — Is the simplifier healthy?
+**2. Simp Attribute Exhaustion** — Is the simplifier healthy?
 - Check `@[simp]` lemmas for complex LHS patterns that could cause loops
 - Verify no simp lemma has a LHS that matches a subterm of its RHS
-- Missing simp lemmas for basic properties (e.g., `graph_zero`, `domain_top`) slow down proofs
 
-**5. Typeclass Resolution Lag** — Are typeclass diamonds causing issues?
+**3. Typeclass Resolution Lag** — Are typeclass diamonds causing issues?
 - Trace resolution with `set_option trace.Meta.synthInstance true` on slow files
 - Watch for `NormedAddCommGroup` + `LieRing` diamond (both provide `AddCommGroup`)
-- `import Mathlib` (nuclear import) slows builds — narrow imports where possible
-- Explicit instance arguments can bypass slow resolution
-
-**6. Sorry Creep and Leakage** — Are sorry's infecting "proved" results?
-- Every sorry'd theorem used as a lemma creates invisible dependency
-- `#print axioms` on every milestone theorem — should show only `propext`, `Quot.sound`, `Classical.choice`, `sorryAx`
-- Document which sorry's are "legitimate" (open mathematical problems) vs "infrastructure" (should be provable)
 
 ### Known Audit Findings
 
-Run `make vacuous` for current vacuous declaration count. Run `python3 scripts/detect-vacuous.py --update-db` to tag them in `.sorry-db`.
+Run `make integrity` for the full automated suite. Run `make vacuous` for vacuous declarations. Run `make contagion` for axiom chain analysis.
 
-**Systemic issue (Session 051):** 11 declarations were found marked "done" that were actually vacuous `True` proofs — type signatures weakened to `True` and "proved" with `trivial`. See Core Principle #5. Use `detect-vacuous.py` to find these.
+**Systemic issue (Session 051):** 11 declarations were found marked "done" that were actually vacuous `True` proofs — type signatures weakened to `True` and "proved" with `trivial`. See Core Principle #5. The `signature-registry.py` drift detector now prevents this class of regression automatically.
 
-**Structural issues (from session 049, may be partially addressed):**
+**Structural issues (from session 049, tracked by `axiom-contagion.py`):**
 - `sl2c_to_lorentz` sorry poisons PoincareCover group law (PoincareGroup.lean)
 - `YMConfigSpace` is sorry'd TYPE with sorry'd MeasurableSpace instance (MassGapFromOS.lean)
 - `hasClassicalLimit` is too weak — doesn't connect to actual YM equations
@@ -546,7 +594,7 @@ Always keep in mind: **physical realism vs mathematical abstraction**. A definit
 The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** — each session should build on prior sessions, avoid repeating mistakes, and expand the frontier of what's been formally verified. The session journal, sorry-db, and this audit protocol are the institutional memory.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-19T11:52:24-06:00 -->
+<!-- Last updated: 2026-03-19T21:31:21-06:00 -->
 
 ## Current Project State
 
@@ -555,32 +603,32 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 122
-- Done: 209 (genuine proofs)
+- Done: 228 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
 - Ready: 122
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-- `semigroup_integral_identity` — session 070
-- `expMap` — session 070
-- `holonomyGroup_one_mem` — session 070
-- `bilinear_left` — session 070
-- `bilinear_right` — session 070
-- `generator.domain_dense` — session 069
-- `integralDomain` — session 069
-- `latticeHamiltonian` — session 069
-- `latticeMassGap` — session 069
-- `finiteVolumeGap` — session 069
-- `mkRotationSU` — session 068
-- `parallelTransport` — session 068
+- `pvmIntegralOp` — session 073
+- `bianchi_identity` — session 073
+- `killingForm_negative_definite` — session 073
+- `spectralUnitaryGroup_map_add` — session 073
+- `spectralUnitaryGroup_map_zero` — session 073
+- `spectralUnitaryOp_surjective` — session 073
+- `spectralUnitaryOp_inner_preserving` — session 073
+- `parallelTransport_const_loop` — session 073
+- `gaugeActionOnConnection.linear_in_coords` — session 072
+- `gaugeActionOnConnection.equivariant` — session 072
+- `sesquilinearFormOfBounded` — session 072
+- `OSTheory.toReflectionPositive` — session 071
 
 ### Sessions Completed
-       69 sessions
+       72 sessions
 
 ### Next Priority
-1. `bianchi_identity` — still the highest-priority hard target (multiple prior attempts)
-2. `SU2_double_covers_SO3` — adjoint action construction on su(2) ≅ ℝ³
-3. `hermiteFunction_pointwise_bound` — Kramers bound, unblocks coherent state chain
-4. `so_connected` Givens factorization — finish SO(n) connectivity
-5. `toReflectionPositive.symmetry` — needs Fin coordinate bookkeeping helper lemmas
+1. SO(n) connected inductive step — retry (lost to API outage)
+2. SU2→SO3 remaining 4 sorrys — retry (lost to API outage)
+3. Stone's remaining leaf sorrys — `stones_theorem_forward` decomposed, several lemmas proved
+4. Free scalar field Wightman axiom verification — first complete target
+5. Spectral theorem for unbounded operators

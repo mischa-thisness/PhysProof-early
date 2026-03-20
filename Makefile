@@ -13,7 +13,7 @@
 #   make sorry-ready   List ready-to-attempt sorry's
 #   make latex         Generate publishable LaTeX blueprints
 
-.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready build-dashboard deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint guard-check guard-generate clean docs-fetch docs-push
+.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready build-dashboard deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint guard-check guard-generate clean docs-fetch docs-push contagion deps sig-drift sorry-docs integrity
 
 help:
 	@echo "PhysProof Commands"
@@ -37,6 +37,11 @@ help:
 	@echo "  make docs-fetch    Fetch phys-docs annotations from Hypothesis"
 	@echo "  make docs-push     Push research reports to dashboard"
 	@echo "  make audit         Run integrity audit (parse @audit tags)"
+	@echo "  make contagion     Detect axiom contagion from sorry'd definitions"
+	@echo "  make deps          Validate dependency graph (cycles, dangling refs)"
+	@echo "  make sig-drift     Check type signature drift across sessions"
+	@echo "  make sorry-docs    Audit sorry documentation + noncomputable creep"
+	@echo "  make integrity     Run ALL integrity checks at once"
 	@echo "  make emit          Emit usage stats to dashboard (auto-queries API)"
 	@echo "  make monitor       Stream CPU/mem/lean metrics to dashboard"
 	@echo "  make deploy        Deploy dashboard to physproof.thisness.us"
@@ -145,6 +150,22 @@ guard-check:
 
 guard-generate:
 	@python3 scripts/generate-guards.py
+
+contagion:
+	@python3 scripts/axiom-contagion.py
+
+deps:
+	@python3 scripts/validate-deps.py
+
+sig-drift:
+	@python3 scripts/signature-registry.py
+
+sorry-docs:
+	@python3 scripts/sorry-doc-audit.py
+
+integrity: audit vacuous contagion deps sig-drift sorry-docs
+	@echo ""
+	@echo "Full integrity suite complete."
 
 docs-fetch:
 	@python3 scripts/fetch-hypothesis-docs.py

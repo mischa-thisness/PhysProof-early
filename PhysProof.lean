@@ -92,6 +92,8 @@ import PhysProof.Targets.MassGapFromOS
 import PhysProof.Targets.ItFromBitBridge
 import PhysProof.Targets.SpectralGapUndecidability
 import PhysProof.Targets.SpectralGapHierarchy
+import PhysProof.Targets.DigitalPhysicsBootstrap
+import PhysProof.Targets.NeuralVerification
 
 -- Run PhysProof vacuous declaration linter across all imported modules.
 -- This catches True conclusions, exists-True bodies, and True structure fields.

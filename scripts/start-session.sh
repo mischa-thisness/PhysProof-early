@@ -94,11 +94,12 @@ except: print('?|?|?|?|?')
 IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
 
 # ══════════════════════════════════════════════════════════════════════
-# STEP 4: INTEGRITY CHECK (audit scan + vacuous scan + axiom trace)
+# STEP 4: INTEGRITY CHECK (7 checks — audit, vacuous, axiom trace,
+#          contagion, deps, signature drift, sorry docs)
 # Combined into one section for the briefing.
 # Skip axiom trace if build is broken (would fail anyway).
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [4/10] Running integrity checks..."
+echo "-> [4/10] Running integrity checks (7 checks)..."
 
 # 4a. Audit scan (@audit tags → .audit-db) — single invocation, capture stats output
 AUDIT_SUMMARY=$(bash scripts/audit-scan.sh --stats 2>"$TMPDIR_SESSION/audit-errors" || true)
@@ -165,7 +166,23 @@ else
     AXIOM_TRACE="(skipped — build is broken, axiom trace would fail)"
 fi
 
-echo "   Integrity checks complete."
+# 4d. Axiom contagion (sorry'd defs used as values downstream)
+echo "   Checking axiom contagion..."
+CONTAGION_OUT=$(python3 scripts/axiom-contagion.py --summary 2>/dev/null || echo "(contagion check failed)")
+
+# 4e. Dependency graph validation (cycles, dangling refs, transitive blocks)
+echo "   Validating dependency graph..."
+DEPS_OUT=$(python3 scripts/validate-deps.py --summary 2>/dev/null || echo "(dep validation failed)")
+
+# 4f. Type signature drift (compare against previous session's snapshot)
+echo "   Checking signature drift..."
+SIG_DRIFT_OUT=$(python3 scripts/signature-registry.py --summary 2>/dev/null || echo "(signature check failed)")
+
+# 4g. Sorry documentation + noncomputable creep audit
+echo "   Auditing sorry docs + noncomputable creep..."
+SORRY_DOC_OUT=$(python3 scripts/sorry-doc-audit.py --summary 2>/dev/null || echo "(sorry doc audit failed)")
+
+echo "   Integrity checks complete (7/7)."
 
 # ══════════════════════════════════════════════════════════════════════
 # STEPS 5-8: PARALLEL DATA GATHERING
@@ -326,7 +343,7 @@ $([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && ech
 | Stuck | $STUCK |
 | Raw sorry tokens | $SORRY_COUNT |
 
-## Integrity check
+## Integrity check (7 dimensions)
 
 ### Audit scan (@audit tags)
 $AUDIT_SUMMARY
@@ -336,6 +353,18 @@ $VACUOUS_OUT
 
 ### Axiom traces (milestone theorems)
 $AXIOM_TRACE
+
+### Axiom contagion (sorry'd defs → downstream poisoning)
+$CONTAGION_OUT
+
+### Dependency graph validation
+$DEPS_OUT
+
+### Type signature drift (vs. previous session)
+$SIG_DRIFT_OUT
+
+### Sorry documentation + noncomputable creep
+$SORRY_DOC_OUT
 
 ## Top proof targets (ranked by impact)
 $TARGETS
