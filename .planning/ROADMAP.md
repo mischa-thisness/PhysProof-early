@@ -49,8 +49,8 @@ Phases 01-04 completed. 4 phases, 11 plans.
 **Plans**: 2 plans
 
 Plans:
-- [ ] 09-01-PLAN.md — Scanner script + 10 lean files seeded with REFERENCES blocks
-- [ ] 09-02-PLAN.md — Pipeline integration (end-session.sh, push-dashboard.sh, routes.js, Makefile)
+- [x] 09-01-PLAN.md — Scanner script + 10 lean files seeded with REFERENCES blocks
+- [x] 09-02-PLAN.md — Pipeline integration (end-session.sh, push-dashboard.sh, routes.js, Makefile)
 
 ### Phase 10: Dashboard References + Polish
 **Goal**: Users see structured references in node detail panels, and carryover polish items ship
@@ -62,11 +62,11 @@ Plans:
   3. Sharing a dashboard link on social media shows an OG preview image with current proof stats (open/done counts)
   4. Dashboard loads fonts without any request to fonts.googleapis.com (self-hosted or Cloudflare Fonts)
   5. Users can pan and zoom the SVG graph using touch gestures on mobile and tablet
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 10-01: Reference rendering in detail panel (badges, links, relevance text)
-- [ ] 10-02: Graph blank space fix, OG image stats, font self-hosting, touch pan/zoom
+- [ ] 10-01-PLAN.md — Reference badge rendering in detail panel (CSS + renderDetail refData.files wiring)
+- [ ] 10-02-PLAN.md — Graph blank space fix, dynamic OG image, font self-hosting, touch pan/zoom
 
 ### Phase 11: AI Narratives
 **Goal**: Each node with references has an AI-generated narrative connecting the formalization to its scientific context
@@ -92,7 +92,7 @@ Phases execute in numeric order: 09 -> 10 -> 11
 |-------|-----------|----------------|--------|-----------|
 | 01-04 | v1.0 | 11/11 | Complete | 2026-03-18 |
 | 05-08 | v2.0 | 8/8 | Complete | 2026-03-20 |
-| 09. Reference Infrastructure | 2/2 | Complete   | 2026-03-20 | - |
+| 09. Reference Infrastructure | v3.0 | 2/2 | Complete | 2026-03-20 |
 | 10. Dashboard References + Polish | v3.0 | 0/2 | Not started | - |
 | 11. AI Narratives | v3.0 | 0/2 | Not started | - |
 
