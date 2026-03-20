@@ -37,38 +37,39 @@ const HTML_HEAD = `<!DOCTYPE html>
 // HTML body, modals, client-side JavaScript, and closing tags (lines 1550-5315 of original)
 const HTML_BODY = `
 <body>
+<a href="#content" class="skip-nav">Skip to main content</a>
 
 <!-- App shell: viewport-locked layout -->
 <div id="app-shell">
-  <div id="header"></div>
-  <div id="content"></div>
-  <div id="footer"></div>
+  <header id="header" role="banner"></header>
+  <main id="content" role="main"></main>
+  <footer id="footer" role="contentinfo"></footer>
 </div>
 
 <div id="claude-md-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content">
-    <button class="modal-close" onclick="document.getElementById('claude-md-modal').style.display='none'">&times;</button>
+    <button class="modal-close" aria-label="Close" onclick="document.getElementById('claude-md-modal').style.display='none'">&times;</button>
     <div class="modal-body" id="claude-md-body">Loading CLAUDE.md...</div>
   </div>
 </div>
 
 <div id="fun100-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content">
-    <button class="modal-close" onclick="document.getElementById('fun100-modal').style.display='none'">&times;</button>
+    <button class="modal-close" aria-label="Close" onclick="document.getElementById('fun100-modal').style.display='none'">&times;</button>
     <div class="modal-body" id="fun100-body">Loading Fun-100-Done...</div>
   </div>
 </div>
 
 <div id="crazy200-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content">
-    <button class="modal-close" onclick="document.getElementById('crazy200-modal').style.display='none'">&times;</button>
+    <button class="modal-close" aria-label="Close" onclick="document.getElementById('crazy200-modal').style.display='none'">&times;</button>
     <div class="modal-body" id="crazy200-body">Loading Crazy-200-Done...</div>
   </div>
 </div>
 
-<div id="lean-file-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
+<div id="lean-file-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content" style="position:relative">
-    <button class="modal-close" onclick="document.getElementById('lean-file-modal').style.display='none'">&times;</button>
+    <button class="modal-close" aria-label="Close" onclick="document.getElementById('lean-file-modal').style.display='none'">&times;</button>
     <div class="lean-file-header">
       <div id="lean-file-title" style="font-size:12px;color:var(--amber);font-weight:600"></div>
       <button class="lean-copy" id="lean-copy-btn" title="Copy to clipboard">Copy</button>
@@ -79,18 +80,18 @@ const HTML_BODY = `
 
 <div id="blueprint-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content" style="position:relative">
-    <button class="modal-close" onclick="document.getElementById('blueprint-modal').style.display='none'">&times;</button>
+    <button class="modal-close" aria-label="Close" onclick="document.getElementById('blueprint-modal').style.display='none'">&times;</button>
     <div id="blueprint-title" style="font-size:14px;color:var(--amber);font-weight:600;margin-bottom:12px"></div>
     <div class="modal-body" id="blueprint-body" style="font-size:12px;line-height:1.6">Loading...</div>
   </div>
 </div>
 
-<div class="alffa-video-popup" id="alffa-video-popup"><button class="alffa-video-close" id="alffa-video-close">&times;</button><div id="alffa-video-content"></div></div>
-<div class="alffa-video-popup" id="wheeler-video-popup"><button class="alffa-video-close" id="wheeler-video-close">&times;</button><div id="wheeler-video-content"></div></div>
+<div class="alffa-video-popup" id="alffa-video-popup"><button class="alffa-video-close" id="alffa-video-close" aria-label="Close">&times;</button><div id="alffa-video-content"></div></div>
+<div class="alffa-video-popup" id="wheeler-video-popup"><button class="alffa-video-close" id="wheeler-video-close" aria-label="Close">&times;</button><div id="wheeler-video-content"></div></div>
 
 <div id="wheeler-essay-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content" style="max-width:700px">
-    <button class="modal-close" onclick="document.getElementById('wheeler-essay-modal').style.display='none'">&times;</button>
+    <button class="modal-close" aria-label="Close" onclick="document.getElementById('wheeler-essay-modal').style.display='none'">&times;</button>
     <div class="modal-body" style="font-size:12px;line-height:1.7">
       <h2 style="color:var(--amber);margin:0 0 2px">THE UNIVERSE AS A COMPUTER</h2>
       <div style="font-size:10px;color:var(--text3);margin-bottom:8px">John Archibald Wheeler &middot; c. 1980?</div>
@@ -150,16 +151,16 @@ const HTML_BODY = `
   </div>
 </div>
 
-<div id="journal-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
+<div id="journal-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content">
-    <button class="modal-close" onclick="document.getElementById('journal-modal').style.display='none'">&times;</button>
+    <button class="modal-close" aria-label="Close" onclick="document.getElementById('journal-modal').style.display='none'">&times;</button>
     <div id="journal-modal-body"></div>
   </div>
 </div>
 
 <div id="privacy-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content" style="max-width:600px">
-    <button class="modal-close" onclick="document.getElementById('privacy-modal').style.display='none'">&times;</button>
+    <button class="modal-close" aria-label="Close" onclick="document.getElementById('privacy-modal').style.display='none'">&times;</button>
     <div class="modal-body" style="font-size:12px;line-height:1.7">
       <h2 style="color:var(--amber);margin:0 0 8px">Privacy Policy</h2>
       <p style="color:var(--text3);font-size:10px;margin-bottom:12px">Last updated: March 17, 2026</p>
@@ -187,7 +188,7 @@ const HTML_BODY = `
 
 <div id="analytics-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content" id="analytics-modal-inner">
-    <button class="modal-close" onclick="document.getElementById('analytics-modal').style.display='none'">&times;</button>
+    <button class="modal-close" aria-label="Close" onclick="document.getElementById('analytics-modal').style.display='none'">&times;</button>
     <div class="modal-body" id="analytics-body" style="font-size:11px;line-height:1.6">
       <h2 style="color:var(--blue);margin:0 0 4px">Site Analytics</h2>
       <p style="color:var(--text3);font-size:9px;margin:0 0 12px">Powered by <a href="https://www.cloudflare.com/web-analytics/" target="_blank" style="color:var(--blue)">Cloudflare Web Analytics</a> &mdash; privacy-first, no cookies, no tracking</p>
@@ -728,7 +729,7 @@ function renderHeader() {
     + '<span class="bottom-tab-icon">&#128214;</span><span>Journals</span></a>'
     + '<button class="bottom-tab-item" id="tab-search-toggle" aria-label="Search">'
     + '<span class="bottom-tab-icon">&#128269;</span><span>Search</span></button>'
-    + '<button class="bottom-tab-item" id="tab-theme-toggle">'
+    + '<button class="bottom-tab-item" id="tab-theme-toggle" aria-label="Toggle color theme">'
     + '<span class="bottom-tab-icon" id="tab-theme-icon"></span><span>Theme</span></button>';
 
   // Wire tab bar theme toggle
@@ -798,7 +799,7 @@ function renderHeader() {
 function renderHeaderHtml(navHtml) {
   return '<div class="pp-header">'
     + '<div class="pp-header-left" style="display:flex;align-items:flex-start;gap:14px">'
-    + '<div style="display:flex;flex-direction:column;align-items:center;margin-top:6px;position:relative"><div class="logo-wrap" id="logo-wrap">${LOGO_SVG}<div class="logo-tooltip" id="logo-tooltip"><button class="tooltip-close" id="logo-tooltip-close">&times;</button>'
+    + '<div style="display:flex;flex-direction:column;align-items:center;margin-top:6px;position:relative"><div class="logo-wrap" id="logo-wrap">${LOGO_SVG}<div class="logo-tooltip" id="logo-tooltip"><button class="tooltip-close" id="logo-tooltip-close" aria-label="Close">&times;</button>'
     + '<p><strong>1. The U-loop</strong> \u2014 The overall shape references John Archibald Wheeler\u2019s \u201Cparticipatory universe\u201D diagram: a U where the observer at one end looks back at the origin, creating a self-referential loop. Wheeler argued reality is a closed circuit between observer and observed. The loop is continuous but open at the top \u2014 it reaches <em>toward</em> closure without claiming completion, mirroring the subtitle\u2019s \u201Ctoward a tractable, constructive \u2018it from bit.\u2019\u201D</p>'
     + '<p><strong>Filled dot (left) = \u201CBit\u201D</strong> \u2014 Represents constructive proof, type theory, formal information. It\u2019s solid because proofs in constructive type theory are <em>witnesses</em> \u2014 complete computational objects you can run, not just existence claims. The line merges seamlessly into it: in a constructive foundation, the formal system is self-contained and self-justifying.</p>'
     + '<p><strong>Open dot (right) = \u201CIt\u201D</strong> \u2014 Represents physics, physical reality. It\u2019s hollow because reality is what the formalization reaches toward but doesn\u2019t claim to <em>be</em>. The line meets it from outside without penetrating the interior \u2014 foundational physics is the target, not the starting material. The openness also signals the empirical: physics always has room for the next observation to reshape the structure.</p>'
@@ -812,14 +813,14 @@ function renderHeaderHtml(navHtml) {
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(\\u0027PhysProof.lean\\u0027);return false" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();document.getElementById(\\u0027fun100-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCrazy200();document.getElementById(\\u0027crazy200-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="font-size:10px;font-weight:600;color:var(--coral);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Crazy\u2011200\u2011Done</a></h1>'
-    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="document.getElementById(\\u0027wheeler-essay-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive \\u201cit from bit\\u201d</div>'
+    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="document.getElementById(\\u0027wheeler-essay-modal\\u0027).style.display=\\u0027flex\\u0027;return false" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive \\u201cit from bit\\u201d</div>'
     + '<div id="stats-inline"></div>'
     + '</div>'
     + '</div>'
     + '<div class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative">'
     + '<canvas id="stickbug-canvas" width="420" height="120" style="position:absolute;bottom:calc(100% - 4px);right:-96px;pointer-events:none;z-index:10;transform:scale(1.15);transform-origin:bottom right"></canvas>'
     + '<a href="https://adam.math.hhu.de/#/g/leanprover-community/nng4" target="_blank" rel="noopener" class="stickbug-speech">Let\\u2019s lean into Natural Numbers!</a>'
-    + '<div class="search-bar"><button class="search-bar-phone-toggle" id="search-phone-toggle" type="button">&#128269;</button><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn">\u2315</button></div>'
+    + '<div class="search-bar"><button class="search-bar-phone-toggle" id="search-phone-toggle" type="button">&#128269;</button><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn" aria-label="Search">\u2315</button></div>'
     + navHtml + '</div>'
     + '</div>';
 }
@@ -1238,7 +1239,7 @@ function renderStats() {
   if (inProgressCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--blue)">' + inProgressCount + '</div><div class="pp-stat-label">in progress</div></div>'; }
 
   // Stats toggle button (visible on phone only via CSS)
-  html += '<button class="pp-stats-toggle" id="stats-toggle-btn">more</button>';
+  html += '<button class="pp-stats-toggle" id="stats-toggle-btn" aria-expanded="false" aria-label="Toggle stats">more</button>';
 
   // Extra stats wrapped for phone collapse
   var extraHtml = '<div class="pp-stats-extra">';
@@ -1277,7 +1278,9 @@ function renderStats() {
       var extra = document.querySelector('.pp-stats-extra');
       if (extra) {
         extra.classList.toggle('expanded');
-        statsToggle.textContent = extra.classList.contains('expanded') ? 'less' : 'more';
+        var isExpanded = extra.classList.contains('expanded');
+        statsToggle.textContent = isExpanded ? 'less' : 'more';
+        statsToggle.setAttribute('aria-expanded', String(isExpanded));
       }
     });
   }
@@ -1494,8 +1497,8 @@ function renderGraphView() {
 
   // Add drawer (visible on phone/tablet only via CSS)
   html += '<div class="detail-drawer-scrim" id="detail-drawer-scrim"></div>'
-    + '<div class="detail-drawer" id="detail-drawer">'
-    + '<div class="detail-drawer-handle-area"><div class="detail-drawer-handle"></div></div>'
+    + '<div class="detail-drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-label="Node details">'
+    + '<div class="detail-drawer-handle-area" role="button" aria-label="Close drawer" tabindex="0"><div class="detail-drawer-handle"></div></div>'
     + '<div class="detail-drawer-content" id="detail-drawer-content">'
     + '<div class="detail-empty">Tap a node to see details</div>'
     + '</div></div>';

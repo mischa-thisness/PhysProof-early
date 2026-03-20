@@ -700,4 +700,23 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
     transform: scale(0.8);
     transform-origin: top left;
   }
+
+/* === Skip Navigation Link === */
+.skip-nav {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 200;
+  padding: 8px 16px;
+  background: var(--bg1);
+  color: var(--text);
+  border: 2px solid var(--amber);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-nav:focus {
+  top: 8px;
+}
 `;
