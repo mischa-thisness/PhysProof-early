@@ -18,10 +18,10 @@
 
 ### Polish
 
-- [ ] **FIX-01**: Graph view has no blank space gap on the left side
-- [ ] **OG-01**: OG preview image shows current proof stats
-- [ ] **FONT-01**: Critical fonts self-hosted (no Google Fonts CDN dependency)
-- [ ] **TOUCH-01**: SVG graph supports touch pan/zoom on mobile and tablet
+- [x] **FIX-01**: Graph view has no blank space gap on the left side
+- [x] **OG-01**: OG preview image shows current proof stats
+- [x] **FONT-01**: Critical fonts self-hosted (no Google Fonts CDN dependency)
+- [x] **TOUCH-01**: SVG graph supports touch pan/zoom on mobile and tablet
 
 ## Future Requirements
 
@@ -53,10 +53,10 @@
 | REF-06 | Phase 11 | Pending |
 | REF-07 | Phase 11 | Pending |
 | REF-08 | Phase 11 | Pending |
-| FIX-01 | Phase 10 | Pending |
-| OG-01 | Phase 10 | Pending |
-| FONT-01 | Phase 10 | Pending |
-| TOUCH-01 | Phase 10 | Pending |
+| FIX-01 | Phase 10 | Complete |
+| OG-01 | Phase 10 | Complete |
+| FONT-01 | Phase 10 | Complete |
+| TOUCH-01 | Phase 10 | Complete |
 
 **Coverage:**
 - v3.0 requirements: 12 total

@@ -5,13 +5,13 @@ milestone_name: Research Documentation
 current_phase: 10
 current_plan: 2
 status: executing
-stopped_at: Completed 10-01-PLAN.md
-last_updated: "2026-03-20T23:23:21Z"
+stopped_at: Completed 10-02-PLAN.md
+last_updated: "2026-03-20T23:27:19.447Z"
 progress:
   total_phases: 3
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 4
-  completed_plans: 3
+  completed_plans: 4
   percent: 75
 ---
 
@@ -50,7 +50,7 @@ Progress: [███████░░░] 75%
 | 07 | 2 | 21min | 11min |
 | 08 | 2 | 19min | 10min |
 | 09 | 2 | 15min | 8min |
-| 10 | 1 | 3min | 3min |
+| 10 | 2 | 9min | 5min |
 
 ## Decisions
 
@@ -63,13 +63,14 @@ Progress: [███████░░░] 75%
 - [Phase 09]: Task 1 pre-committed via worktree merge -- verified identical, no duplicate commit
 - [Phase 09]: Dashboard dist/ not tracked in git -- bundle rebuilt locally for deployment
 - [Phase 10]: Reused existing badge color palettes for new reference types (textbook=mathlib purple, experiment=wiki green, open=lean amber)
+- [Phase 10]: Variable font (single WOFF2) serves all 3 weights via Worker /fonts/ route -- no Google Fonts CDN dependency
 
 ## Blockers/Concerns
 
-- Graph blank space fix (FIX-01) requires investigation first -- root cause unknown
-- Cloudflare Fonts availability for Workers needs verification (fallback: inline WOFF2)
+- ~~Graph blank space fix (FIX-01)~~ RESOLVED: offX reduced from 30 to 12px
+- ~~Cloudflare Fonts availability~~ RESOLVED: self-hosted via esbuild binary + Worker route
 
 ## Session Continuity
 
-Last session: 2026-03-20T23:23:21Z
-Stopped at: Completed 10-01-PLAN.md
+Last session: 2026-03-20T23:27:19.445Z
+Stopped at: Completed 10-02-PLAN.md
