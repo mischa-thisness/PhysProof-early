@@ -7,4 +7,5 @@ await build({
   outfile: 'dist/index.js',
   minifySyntax: true,
   target: 'es2022',
+  loader: { '.woff2': 'binary' },
 });

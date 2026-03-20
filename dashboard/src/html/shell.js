@@ -24,12 +24,12 @@ const HTML_HEAD = `<!DOCTYPE html>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 88'><path d='M 20 18 V 60 A 30 30 0 0 0 80 60 V 22' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><line x1='20' y1='40' x2='40' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><line x1='60' y1='40' x2='80' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><circle cx='20' cy='11' r='9' fill='white'/><circle cx='80' cy='11' r='9' fill='none' stroke='white' stroke-width='4'/></svg>">
 <title>PhysProof — Dependency Graph</title>
 <link rel="alternate" type="application/rss+xml" title="PhysProof Session Journal" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap"
-  media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap"></noscript>
+<style>
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/jetbrains-mono-v21-latin-regular.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/jetbrains-mono-v21-latin-600.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/jetbrains-mono-v21-latin-700.woff2') format('woff2'); }
+</style>
+<link rel="preload" href="/fonts/jetbrains-mono-v21-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
 `;
@@ -1682,6 +1682,7 @@ function renderGraphView() {
   content.innerHTML = html;
 
   renderGraph();
+  initTouchPanZoom();
   renderDetail();
   renderLegend();
   initDrawer();
@@ -4309,6 +4310,74 @@ document.addEventListener('visibilitychange', function() {
     }
   }
 });
+
+// Touch pan/zoom for SVG graph on tablet/touch devices
+function initTouchPanZoom() {
+  var wrap = document.querySelector('.graph-wrap');
+  if (!wrap) return;
+  var svg = wrap.querySelector('svg');
+  if (!svg) return;
+
+  var state = { dist: 0, vb: null, mid: null, panning: false, startX: 0, startY: 0, startVB: null };
+
+  function getDist(touches) {
+    var dx = touches[1].clientX - touches[0].clientX;
+    var dy = touches[1].clientY - touches[0].clientY;
+    return Math.hypot(dx, dy);
+  }
+
+  function getMid(touches) {
+    return {
+      x: (touches[0].clientX + touches[1].clientX) / 2,
+      y: (touches[0].clientY + touches[1].clientY) / 2
+    };
+  }
+
+  function parseVB() {
+    var parts = svg.getAttribute('viewBox').split(/[\\s,]+/).map(Number);
+    return { x: parts[0], y: parts[1], w: parts[2], h: parts[3] };
+  }
+
+  wrap.addEventListener('touchstart', function(e) {
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      state.dist = getDist(e.touches);
+      state.mid = getMid(e.touches);
+      state.vb = parseVB();
+    } else if (e.touches.length === 1) {
+      state.panning = true;
+      state.startX = e.touches[0].clientX;
+      state.startY = e.touches[0].clientY;
+      state.startVB = parseVB();
+    }
+  }, { passive: false });
+
+  wrap.addEventListener('touchmove', function(e) {
+    if (e.touches.length === 2 && state.vb) {
+      e.preventDefault();
+      var scale = state.dist / getDist(e.touches);
+      var curMid = getMid(e.touches);
+      var ratio = state.vb.w / wrap.clientWidth;
+      var dx = (state.mid.x - curMid.x) * ratio;
+      var dy = (state.mid.y - curMid.y) * ratio;
+      var newW = state.vb.w * scale;
+      var newH = state.vb.h * scale;
+      svg.setAttribute('viewBox',
+        (state.vb.x + dx) + ' ' + (state.vb.y + dy) + ' ' + newW + ' ' + newH);
+    } else if (e.touches.length === 1 && state.panning && state.startVB) {
+      var ratio = state.startVB.w / wrap.clientWidth;
+      var dx = (state.startX - e.touches[0].clientX) * ratio;
+      var dy = (state.startY - e.touches[0].clientY) * ratio;
+      svg.setAttribute('viewBox',
+        (state.startVB.x + dx) + ' ' + (state.startVB.y + dy) + ' ' + state.startVB.w + ' ' + state.startVB.h);
+    }
+  }, { passive: false });
+
+  wrap.addEventListener('touchend', function(e) {
+    if (e.touches.length < 2) { state.vb = null; }
+    if (e.touches.length === 0) { state.panning = false; state.startVB = null; }
+  });
+}
 
 // Re-render graph on resize (debounced)
 var resizeTimer = null;

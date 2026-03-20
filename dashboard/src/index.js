@@ -4,6 +4,7 @@ import { handleApiRequest } from './api/routes.js';
 import { buildSpaHtml } from './html/shell.js';
 import { PRIVACY_HTML } from './html/privacy.js';
 import { corsHeaders } from './api/cors.js';
+import { FONTS } from './fonts/fonts.js';
 
 export default {
   async fetch(request, env) {
@@ -52,6 +53,21 @@ export default {
             "Cache-Control": "public, max-age=3600"
           }
         });
+      }
+
+      // Self-hosted font files
+      if (path.startsWith("/fonts/") && path.endsWith(".woff2")) {
+        var fontName = path.slice(7); // remove "/fonts/"
+        var fontBuf = FONTS[fontName];
+        if (fontBuf) {
+          return new Response(fontBuf, {
+            headers: {
+              "Content-Type": "font/woff2",
+              "Cache-Control": "public, max-age=31536000, immutable",
+              "Access-Control-Allow-Origin": "*"
+            }
+          });
+        }
       }
 
       // Privacy policy (standalone page)
