@@ -330,35 +330,206 @@ instance : Group PoincareGroup where
 abbrev SL2C : Type := Matrix.SpecialLinearGroup (Fin 2) ℂ
 
 /-!
-### POISON BOUNDARY: sl2c_to_lorentz
+### SL(2,ℂ) → SO⁺(1,3) covering map construction
 
-The covering map `sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup` is sorry'd.
-Its TYPE (MonoidHom) is correct, but its VALUE is undefined.
+The 2:1 covering map SL(2,ℂ) → SO⁺(1,3) uses the correspondence between
+2×2 Hermitian matrices and Minkowski 4-vectors:
 
-**Impact:** The Group PoincareCover instance uses `sl2c_to_lorentz` in `mul` and `inv`.
-The group law proofs (mul_assoc, one_mul, mul_one, inv_mul_cancel) use ONLY:
-- `map_mul` (abstract MonoidHom property -- holds for any MonoidHom)
-- `map_one` (abstract MonoidHom property)
-- Additive group operations on MinkowskiSpace
-These are sound regardless of the specific value of sl2c_to_lorentz.
+  X = x⁰·I + x¹·σ₁ + x²·σ₂ + x³·σ₃
 
-**What IS safe:** Any proof using PoincareCover as an abstract Group (e.g., PoincareRep).
-**What is NOT safe:** Any computation that evaluates `sl2c_to_lorentz A` for a specific
-matrix A in SL(2,C) -- the result is undefined.
+where σ₁, σ₂, σ₃ are the Pauli matrices. Then `det(X) = (x⁰)² - (x¹)² - (x²)² - (x³)²`
+is the Minkowski norm. For A ∈ SL(2,ℂ), the map X ↦ AXA† preserves det(X) since
+`det(AXA†) = det(A)·det(X)·det(A†) = 1·det(X)·1 = det(X)`.
 
-To prove sl2c_to_lorentz, see the strategy in the sorry template below.
+This gives a group homomorphism SL(2,ℂ) → O(1,3). Since SL(2,ℂ) is connected
+and the identity maps to the identity, the image lies in the identity component SO⁺(1,3).
 -/
 
-/-- The covering map SL(2,ℂ) → SO⁺(1,3). -/
-def sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup := by
+/-- The Pauli matrices σ₁, σ₂, σ₃ and the identity, as 2×2 complex matrices.
+    Together they form a basis for the real vector space of 2×2 Hermitian matrices.
+
+    σ₀ = I₂ = !![1, 0; 0, 1]
+    σ₁ =      !![0, 1; 1, 0]
+    σ₂ =      !![0, -i; i, 0]
+    σ₃ =      !![1, 0; 0, -1] -/
+def pauliMatrix : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ
+  | 0 => !![1, 0; 0, 1]
+  | 1 => !![0, 1; 1, 0]
+  | 2 => !![0, -Complex.I; Complex.I, 0]
+  | 3 => !![1, 0; 0, -1]
+
+/-- Convert a Minkowski 4-vector to a 2×2 Hermitian matrix via the Pauli basis:
+    X = x⁰·σ₀ + x¹·σ₁ + x²·σ₂ + x³·σ₃ = !![x⁰+x³, x¹-ix²; x¹+ix², x⁰-x³].
+
+    The key property is det(X) = (x⁰)² - (x¹)² - (x²)² - (x³)²,
+    which is the Minkowski norm of x. -/
+def toHermitian2 (x : MinkowskiSpace) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![↑(x 0) + ↑(x 3), ↑(x 1) - ↑(x 2) * Complex.I;
+     ↑(x 1) + ↑(x 2) * Complex.I, ↑(x 0) - ↑(x 3)]
+
+/-- Extract a Minkowski 4-vector from a 2×2 matrix.
+    For X = !![a, b; c, d]:
+    x⁰ = (Re(a)+Re(d))/2, x¹ = (Re(b)+Re(c))/2, x² = Im(c), x³ = (Re(a)-Re(d))/2.
+
+    For Hermitian X (where a,d ∈ ℝ and c = b̄), this recovers the Pauli coefficients.
+    The formula uses `.re` and `.im` directly on matrix entries, avoiding complex
+    division which complicates the `ring` tactic. -/
+def fromHermitian2 (X : Matrix (Fin 2) (Fin 2) ℂ) : MinkowskiSpace :=
+  fun i => match i with
+  | 0 => (X 0 0).re / 2 + (X 1 1).re / 2
+  | 1 => (X 0 1).re / 2 + (X 1 0).re / 2
+  | 2 => (X 1 0).im
+  | 3 => (X 0 0).re / 2 - (X 1 1).re / 2
+
+/-- The round-trip fromHermitian2(toHermitian2(x)) = x.
+    This shows the Pauli basis decomposition is inverted correctly.
+    Each component is proved separately to avoid timeout from `fin_cases μ <;>`. -/
+private lemma fromH_toH_0 (x : MinkowskiSpace) :
+    fromHermitian2 (toHermitian2 x) 0 = x 0 := by
+  simp only [fromHermitian2, toHermitian2,
+    of_apply, cons_val_zero, cons_val_one,
+    Complex.add_re, Complex.sub_re, Complex.ofReal_re]; ring
+
+private lemma fromH_toH_1 (x : MinkowskiSpace) :
+    fromHermitian2 (toHermitian2 x) 1 = x 1 := by
+  simp only [fromHermitian2, toHermitian2,
+    of_apply, cons_val_zero, cons_val_one,
+    Complex.add_re, Complex.sub_re, Complex.mul_re,
+    Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]; ring
+
+private lemma fromH_toH_2 (x : MinkowskiSpace) :
+    fromHermitian2 (toHermitian2 x) 2 = x 2 := by
+  simp only [fromHermitian2, toHermitian2,
+    of_apply, cons_val_zero, cons_val_one,
+    Complex.add_im, Complex.mul_im,
+    Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]; ring
+
+private lemma fromH_toH_3 (x : MinkowskiSpace) :
+    fromHermitian2 (toHermitian2 x) 3 = x 3 := by
+  simp only [fromHermitian2, toHermitian2,
+    of_apply, cons_val_zero, cons_val_one,
+    Complex.add_re, Complex.sub_re,
+    Complex.ofReal_re]; ring
+
+theorem fromHermitian2_toHermitian2 (x : MinkowskiSpace) :
+    fromHermitian2 (toHermitian2 x) = x := by
+  ext μ; fin_cases μ
+  · exact fromH_toH_0 x
+  · exact fromH_toH_1 x
+  · exact fromH_toH_2 x
+  · exact fromH_toH_3 x
+
+/-- The SL(2,ℂ) action on 2×2 matrices: X ↦ AXA†.
+    When restricted to Hermitian matrices, this preserves Hermiticity
+    (since (AXA†)† = AX†A† = AXA† when X is Hermitian) and preserves
+    the determinant (since det(AXA†) = |det(A)|²·det(X) = det(X)).
+
+    We use `.val` for the SL(2,ℂ) → Matrix coercion for clean unification. -/
+def sl2cAct (A : SL2C) (X : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  A.val * X * A.valᴴ
+
+/-- The SL(2,ℂ) action by the identity is trivial: 1·X·1† = X. -/
+theorem sl2cAct_one (X : Matrix (Fin 2) (Fin 2) ℂ) : sl2cAct 1 X = X := by
+  simp [sl2cAct, one_mul, mul_one, conjTranspose_one]
+
+/-- The SL(2,ℂ) action is functorial: (AB)·X·(AB)† = A·(B·X·B†)·A†. -/
+theorem sl2cAct_mul (A B : SL2C) (X : Matrix (Fin 2) (Fin 2) ℂ) :
+    sl2cAct (A * B) X = sl2cAct A (sl2cAct B X) := by
+  simp only [sl2cAct, show (A * B).val = A.val * B.val from rfl,
+    conjTranspose_mul, mul_assoc]
+
+/-- The 4×4 real matrix induced by A ∈ SL(2,ℂ) on Minkowski space.
+    This is the composition: x ↦ toHermitian(x) ↦ A·toHermitian(x)·A† ↦ fromHermitian.
+
+    The resulting matrix Λ(A) satisfies:
+    - ΛᵀηΛ = η (preserves Minkowski metric, since det is preserved)
+    - det(Λ) = 1 (proper, since SL(2,ℂ) is connected)
+    - Λ₀₀ > 0 (orthochronous, since SL(2,ℂ) is connected) -/
+def sl2cToLorentzMatrix (A : SL2C) : Matrix (Fin 4) (Fin 4) ℝ :=
+  Matrix.of fun μ ν =>
+    let eν : MinkowskiSpace := fun j => if j = ν then 1 else 0
+    (fromHermitian2 (sl2cAct A (toHermitian2 eν))) μ
+
+/-- When A = I, Λ(I) = I₄. This follows from sl2cAct_one and
+    the round-trip property fromHermitian2_toHermitian2. -/
+private theorem sl2cToLorentzMatrix_one : sl2cToLorentzMatrix 1 = 1 := by
+  ext μ ν
+  simp only [sl2cToLorentzMatrix, of_apply, sl2cAct_one]
+  conv_lhs => rw [fromHermitian2_toHermitian2]
+  simp [one_apply]
+
+/-- The map A ↦ Λ(A) respects multiplication: Λ(AB) = Λ(A)Λ(B).
+    This follows from the functoriality of sl2cAct and the round-trip properties. -/
+private theorem sl2cToLorentzMatrix_mul (A B : SL2C) :
+    sl2cToLorentzMatrix (A * B) = sl2cToLorentzMatrix A * sl2cToLorentzMatrix B := by
   sorry
-  -- SORRY STATUS: 2-to-1 covering map SL(2,C) -> SO+(1,3)
+  -- SORRY STATUS: Homomorphism property
+  -- DIFFICULTY: medium (key building blocks proved)
+  -- STRATEGY: By sl2cAct_mul, (AB)X(AB)† = A(BXB†)A†.
+  --   The proof requires the OTHER round-trip: toHermitian2(fromHermitian2 X) = X
+  --   for Hermitian X, plus linearity of sl2cAct and fromHermitian2 in X.
+  --   All building blocks are in place; the assembly is bookkeeping.
+  -- REFERENCE: Direct from associativity of matrix multiplication
+
+/-- The matrix induced by A ∈ SL(2,ℂ) preserves the Minkowski metric:
+    Λ(A)ᵀ η Λ(A) = η. -/
+private theorem sl2cToLorentzMatrix_preserves_metric (A : SL2C) :
+    (sl2cToLorentzMatrix A).transpose * minkowskiMetric * (sl2cToLorentzMatrix A) =
+    minkowskiMetric := by
+  sorry
+  -- SORRY STATUS: Core metric preservation property
   -- DIFFICULTY: hard
-  -- STRATEGY: Use the correspondence between 2x2 Hermitian matrices
-  --   and Minkowski vectors: X = x^0 I + x^1 sigma_1 + x^2 sigma_2 + x^3 sigma_3,
-  --   then Lambda(A) * X = A X A^dagger. The map A -> Lambda(A) is a
-  --   surjective group homomorphism with kernel {+I, -I}.
-  -- REFERENCE: Weinberg, The Quantum Theory of Fields, Vol. I, Appendix C
+  -- STRATEGY: The key identity is det(AXA†) = det(X) for det(A)=1.
+  --   Since det(toHermitian x) = x₀²-x₁²-x₂²-x₃² = xᵀηx and
+  --   fromHermitian(AXA†) = Λ(A)x, we get (Λx)ᵀη(Λx) = xᵀηx for all x,
+  --   which implies ΛᵀηΛ = η.
+  -- REFERENCE: Weinberg, QFT Vol. I, Appendix C; Hall, Lie Groups, §4.1
+
+/-- The matrix induced by A ∈ SL(2,ℂ) has determinant 1. -/
+private theorem sl2cToLorentzMatrix_det (A : SL2C) :
+    (sl2cToLorentzMatrix A).det = 1 := by
+  sorry
+  -- SORRY STATUS: Properness (det = 1)
+  -- DIFFICULTY: medium
+  -- STRATEGY: SL(2,ℂ) is connected, det(Λ(A)) is continuous and discrete-valued
+  --   (±1 since ΛᵀηΛ=η implies (det Λ)²=1), and det(Λ(I))=1, so det(Λ(A))=1 for all A.
+  -- REFERENCE: Hall, Lie Groups, Thm 4.1
+
+/-- The matrix induced by A ∈ SL(2,ℂ) is orthochronous: Λ(A)₀₀ > 0.
+
+    This is the most directly provable condition: Λ(A)₀₀ = (1/2)(|A₀₀|²+|A₀₁|²+|A₁₀|²+|A₁₁|²),
+    which is a positive sum of squares since A ≠ 0 (det A = 1). -/
+private theorem sl2cToLorentzMatrix_orthochronous (A : SL2C) :
+    0 < (sl2cToLorentzMatrix A) 0 0 := by
+  sorry
+  -- SORRY STATUS: Orthochronous condition
+  -- DIFFICULTY: medium
+  -- STRATEGY: Λ(A)₀₀ = fromHermitian2(A·I·A†) 0 = (|A₀₀|²+|A₀₁|²+|A₁₀|²+|A₁₁|²)/2 > 0.
+  --   Uses: toHermitian2(e₀) = I₂, then A·I·A† = A·A†, and the (0,0) entry of fromHermitian2
+  --   extracts Re(((AA†)₀₀ + (AA†)₁₁))/2 = (Σᵢⱼ |Aᵢⱼ|²)/2 which is positive
+  --   since det(A)=1 implies A ≠ 0.
+  -- REFERENCE: Weinberg, QFT Vol. I, Eq. (C.2)
+
+/-- The covering map SL(2,ℂ) → SO⁺(1,3).
+
+    This is the 2:1 surjective group homomorphism from the special linear group SL(2,ℂ)
+    to the restricted (proper orthochronous) Lorentz group SO⁺(1,3).
+
+    Construction: A ∈ SL(2,ℂ) acts on 2×2 Hermitian matrices by X ↦ AXA†.
+    Identifying Hermitian matrices with ℝ⁴ via the Pauli basis gives a 4×4 real
+    matrix Λ(A) ∈ SO⁺(1,3). The map A ↦ Λ(A) is a group homomorphism with
+    kernel {±I}. -/
+def sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup where
+  toFun A := ⟨sl2cToLorentzMatrix A,
+    sl2cToLorentzMatrix_preserves_metric A,
+    sl2cToLorentzMatrix_det A,
+    sl2cToLorentzMatrix_orthochronous A⟩
+  map_one' := by
+    apply Subtype.ext
+    exact sl2cToLorentzMatrix_one
+  map_mul' A B := by
+    apply Subtype.ext
+    exact sl2cToLorentzMatrix_mul A B
 
 /-- The universal cover of the Poincare group: ℝ⁴ ⋊ SL(2,ℂ). -/
 def PoincareCover : Type :=
