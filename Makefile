@@ -13,7 +13,7 @@
 #   make sorry-ready   List ready-to-attempt sorry's
 #   make latex         Generate publishable LaTeX blueprints
 
-.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready build-dashboard deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint guard-check guard-generate clean docs-fetch docs-push contagion deps sig-drift sorry-docs integrity
+.PHONY: help session parallel build check scan targets stats end sorry-list sorry-ready build-dashboard deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint guard-check guard-generate clean docs-fetch docs-generate docs-push contagion deps sig-drift sorry-docs integrity
 
 help:
 	@echo "PhysProof Commands"
@@ -35,6 +35,7 @@ help:
 	@echo "  make guard-check   Report assert_no_sorry guard coverage"
 	@echo "  make guard-generate  Insert assert_no_sorry guards from .sorry-db"
 	@echo "  make docs-fetch    Fetch phys-docs annotations from Hypothesis"
+	@echo "  make docs-generate Generate research reports from phys-docs inbox"
 	@echo "  make docs-push     Push research reports to dashboard"
 	@echo "  make audit         Run integrity audit (parse @audit tags)"
 	@echo "  make contagion     Detect axiom contagion from sorry'd definitions"
@@ -169,6 +170,9 @@ integrity: audit vacuous contagion deps sig-drift sorry-docs
 
 docs-fetch:
 	@python3 scripts/fetch-hypothesis-docs.py
+
+docs-generate:
+	@python3 scripts/generate-research-report.py
 
 docs-push:
 	@bash scripts/push-reports.sh

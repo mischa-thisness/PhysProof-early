@@ -187,6 +187,12 @@ else
     echo "  ❌ SourceHut sync failed"
 fi
 
+# ── 8.5. Stop sysmetrics monitor ──
+if pgrep -f 'emit-sysmetrics.py' > /dev/null 2>&1; then
+    echo "-> Stopping sysmetrics monitor..."
+    pkill -f 'emit-sysmetrics.py' 2>/dev/null || true
+fi
+
 # ── 9. Emit session_end + final gauge readings ──
 echo "-> [9/11] Emitting session_end..."
 # Extract session ID from latest journal filename

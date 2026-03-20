@@ -59,7 +59,9 @@ def collect_metrics():
     claude_agent_count = 0
     total_claude_rss = 0
 
-    for p in psutil.process_iter(["pid", "name", "cmdline", "memory_info", "cpu_percent"]):
+    project_dir = os.path.dirname(SCRIPT_DIR)  # PhysProof repo root
+
+    for p in psutil.process_iter(["pid", "name", "cmdline", "memory_info", "cpu_percent", "cwd"]):
         try:
             info = p.info
             name = info.get("name", "") or ""
@@ -80,9 +82,14 @@ def collect_metrics():
                     "module": module,
                 })
 
-            # Count Claude Code agent instances
+            # Count Claude Code agents working in this project
             if name == "claude" or (name.startswith("claude") and "launch" not in name):
-                if any("--dangerously-skip-permissions" in a or "--print" not in a for a in cmdline):
+                cwd = ""
+                try:
+                    cwd = p.cwd() or ""
+                except (psutil.AccessDenied, psutil.NoSuchProcess):
+                    pass
+                if cwd.startswith(project_dir):
                     mi = info.get("memory_info")
                     rss = mi.rss if mi else 0
                     claude_agent_count += 1

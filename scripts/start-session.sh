@@ -35,7 +35,7 @@ echo "+==========================================+"
 # BUILD CACHE: Skip if no .lean files changed since last clean build.
 # The cache marker is .build-clean-stamp — touched after each clean build.
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [1/10] Building project..."
+echo "-> [1/11] Building project..."
 
 BUILD_CACHED=false
 if [ -f .build-clean-stamp ]; then
@@ -70,7 +70,7 @@ echo "   Build: $([ "$ERRORS" -eq 0 ] && echo "clean" || echo "$ERRORS errors")"
 # ══════════════════════════════════════════════════════════════════════
 # STEP 2: SORRY SCAN (fast, needed for stats + targets)
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [2/10] Scanning sorry's..."
+echo "-> [2/11] Scanning sorry's..."
 SORRY_SCAN_ERR=""
 if ! bash scripts/sorry-scan.sh 2>.sorry-scan-errors; then
     SORRY_SCAN_ERR=$(cat .sorry-scan-errors 2>/dev/null || echo "unknown error")
@@ -80,7 +80,7 @@ fi
 # ══════════════════════════════════════════════════════════════════════
 # STEP 3: STATS (from sorry-db, needed for briefing header + terminal)
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [3/10] Computing stats..."
+echo "-> [3/11] Computing stats..."
 SORRY_COUNT=$(grep -rc 'sorry' --include='*.lean' PhysProof/ 2>/dev/null | awk -F: '{s+=$2}END{print s}' || echo "?")
 
 STATS=$(python3 -c "
@@ -99,7 +99,7 @@ IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
 # Combined into one section for the briefing.
 # Skip axiom trace if build is broken (would fail anyway).
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [4/10] Running integrity checks (7 checks)..."
+echo "-> [4/11] Running integrity checks (7 checks)..."
 
 # 4a. Audit scan (@audit tags → .audit-db) — single invocation, capture stats output
 AUDIT_SUMMARY=$(bash scripts/audit-scan.sh --stats 2>"$TMPDIR_SESSION/audit-errors" || true)
@@ -185,13 +185,13 @@ SORRY_DOC_OUT=$(python3 scripts/sorry-doc-audit.py --summary 2>/dev/null || echo
 echo "   Integrity checks complete (7/7)."
 
 # ══════════════════════════════════════════════════════════════════════
-# STEPS 5-8: PARALLEL DATA GATHERING
+# STEPS 5-9: PARALLEL DATA GATHERING
 #
 # These steps are independent — run them all in parallel via temp files.
 # Each background job writes its output to $TMPDIR_SESSION/<name>.
 # We `wait` for all to finish before assembling the briefing.
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [5-8] Gathering data in parallel..."
+echo "-> [5-9/11] Gathering data in parallel..."
 
 # 5. Top targets (9)
 (
@@ -236,16 +236,39 @@ PID_HYPOTHESIS=$!
 ) > "$TMPDIR_SESSION/history.md" &
 PID_HISTORY=$!
 
+# 9. Phys-docs: fetch annotations + generate research reports
+(
+    # Fetch phys-docs annotations to .hypothesis-docs-inbox.json
+    python3 scripts/fetch-hypothesis-docs.py --emit "$SESSION_ID" 2>"$TMPDIR_SESSION/docs-errors" || true
+
+    # If any new annotations fetched, generate reports
+    if [ -f .hypothesis-docs-inbox.json ] && [ -s .hypothesis-docs-inbox.json ]; then
+        DOCS_COUNT=$(python3 -c "import json; print(len(json.load(open('.hypothesis-docs-inbox.json'))))" 2>/dev/null || echo 0)
+        if [ "$DOCS_COUNT" -gt 0 ] 2>/dev/null && [ "$DOCS_COUNT" != "0" ]; then
+            python3 scripts/generate-research-report.py 2>>"$TMPDIR_SESSION/docs-errors" || echo "(report generation failed)"
+        else
+            echo "No pending phys-docs annotations."
+        fi
+    else
+        echo "No pending phys-docs annotations."
+    fi
+) > "$TMPDIR_SESSION/docs-reports.md" &
+PID_DOCS=$!
+
 # Wait for all parallel jobs
 PARALLEL_FAILURES=0
 wait $PID_TARGETS   || { echo "   (targets failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_GIT       || { echo "   (git context failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_HYPOTHESIS || { echo "   (hypothesis failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_HISTORY   || { echo "   (history failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_DOCS      || { echo "   (docs reports failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
 # Log hypothesis errors if any
 if [ -s "$TMPDIR_SESSION/hypothesis-errors" ]; then
     cat "$TMPDIR_SESSION/hypothesis-errors" | sed 's/^/   /' >&2
+fi
+if [ -s "$TMPDIR_SESSION/docs-errors" ]; then
+    cat "$TMPDIR_SESSION/docs-errors" | sed 's/^/   /' >&2
 fi
 
 # Read parallel results into variables
@@ -253,14 +276,15 @@ TARGETS=$(cat "$TMPDIR_SESSION/targets.md")
 GIT_CONTEXT=$(cat "$TMPDIR_SESSION/git-context.md")
 HYPOTHESIS_MD=$(cat "$TMPDIR_SESSION/hypothesis.md")
 HISTORY_SYNTHESIS=$(cat "$TMPDIR_SESSION/history.md")
+DOCS_REPORTS_MD=$(cat "$TMPDIR_SESSION/docs-reports.md")
 
 echo "   Parallel gather complete ($PARALLEL_FAILURES failures)"
 
 # ══════════════════════════════════════════════════════════════════════
-# STEP 9: LEAN SOURCE SNAPSHOT (full codebase — critical for context)
+# STEP 10: LEAN SOURCE SNAPSHOT (full codebase — critical for context)
 # This is the most important data for Claude. Validate it worked.
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [9/10] Capturing Lean source files..."
+echo "-> [10/11] Capturing Lean source files..."
 LEAN_SNAPSHOT=$(python3 -c "
 import glob, os, sys
 
@@ -323,9 +347,9 @@ fi
 echo "   Snapshot: ${#LEAN_SNAPSHOT} chars captured"
 
 # ══════════════════════════════════════════════════════════════════════
-# STEP 10: WRITE BRIEFING (comprehensive — use all 1M context)
+# STEP 11: WRITE BRIEFING (comprehensive — use all 1M context)
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [10/10] Writing briefing..."
+echo "-> [11/11] Writing briefing..."
 cat > .session-briefing.md << BRIEF
 # Session $SESSION_ID Briefing — $(date '+%Y-%m-%d %H:%M')
 
@@ -453,6 +477,9 @@ $GIT_CONTEXT
 
 ## Hypothesis annotations
 $HYPOTHESIS_MD
+
+## Research reports (phys-docs)
+$DOCS_REPORTS_MD
 
 $HISTORY_SYNTHESIS
 

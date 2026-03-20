@@ -73,6 +73,11 @@ make deps                  # validate dependency graph (cycles, dangling refs)
 make sig-drift             # check type signature drift across sessions
 make sorry-docs            # audit sorry documentation + noncomputable creep
 make integrity             # run ALL integrity checks at once
+
+# Research reports (phys-docs pipeline)
+make docs-fetch            # fetch phys-docs annotations from Hypothesis
+make docs-generate         # generate reports from fetched annotations
+make docs-push             # push reports to dashboard Learn > Documents
 ```
 
 ### Dashboard
@@ -88,6 +93,7 @@ Graph shows 55 nodes across 5 phases (35 existing files + 14 planned). Clicking 
 - **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration (not raw tokens). `update-sorry.py` allows command-line manipulation (via `make sorry-list`/`sorry-ready`).
 - **Session journals**: `push-dashboard.sh` bulk-POSTs all `JOURNAL/session-*.md` with full markdown. Proved count extracted from `## Sorry status changes` section. Sessions in `.claude/sessions/` are auto-bridged to `JOURNAL/` format.
 - **Hypothesis annotations**: `make session` fetches annotations tagged `phys` from Hypothesis (hypothes.is) via `scripts/fetch-hypothesis.py` and includes them in the session briefing under `## Hypothesis annotations`. After ingestion, annotations are retagged `phys-ingested`. During the session, emit `insight` events prefixed with `[hypothesis]` when an annotation informs your work. Include a `## Hypothesis annotations` section in the session journal documenting which annotations were used and how. Raw annotation data is saved to `.hypothesis-inbox.json` for programmatic access.
+- **Research reports (phys-docs)**: Tag any web page on Hypothesis with `phys-docs` to trigger automatic research report generation during `make session`. The pipeline: `fetch-hypothesis-docs.py` pulls annotations → `generate-research-report.py` runs 5 parallel research agents (literature search, citation graph, context analysis, related work, open problems) using `scholarly-search.py` (arXiv, Semantic Scholar, OpenAlex, Crossref) → `compile-report.py` assembles the report → `push-reports.sh` pushes to dashboard. Reports appear in the session briefing under `## Research reports (phys-docs)`, in `docs/reports/<slug>.{md,json}`, and on the dashboard Learn > Documents tab. Include a `## Research reports` section in the session journal documenting which reports were generated and how they informed your work. Dedup via `.reports-generated-ids` — annotations are processed once.
 
 ## Directory Structure
 
@@ -594,7 +600,7 @@ Always keep in mind: **physical realism vs mathematical abstraction**. A definit
 The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** — each session should build on prior sessions, avoid repeating mistakes, and expand the frontier of what's been formally verified. The session journal, sorry-db, and this audit protocol are the institutional memory.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-19T21:31:21-06:00 -->
+<!-- Last updated: 2026-03-19T22:45:58-06:00 -->
 
 ## Current Project State
 
@@ -603,32 +609,33 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 122
-- Done: 228 (genuine proofs)
+- Done: 231 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
 - Ready: 122
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-- `pvmIntegralOp` — session 073
-- `bianchi_identity` — session 073
-- `killingForm_negative_definite` — session 073
-- `spectralUnitaryGroup_map_add` — session 073
-- `spectralUnitaryGroup_map_zero` — session 073
-- `spectralUnitaryOp_surjective` — session 073
-- `spectralUnitaryOp_inner_preserving` — session 073
-- `parallelTransport_const_loop` — session 073
+- `cauchySeq_stepApprox` — session 074
+- `integralBounded_adjoint` — session 074
+- `spectralUnitaryGroup_strong_continuity` — session 074
+- `yangMillsEuclideanAction` — session 074
 - `gaugeActionOnConnection.linear_in_coords` — session 072
+- `gaugeActionOnConnection.reproduces_fundamental` — session 072
 - `gaugeActionOnConnection.equivariant` — session 072
 - `sesquilinearFormOfBounded` — session 072
 - `OSTheory.toReflectionPositive` — session 071
+- `semigroup_integral_identity` — session 070
+- `expMap` — session 070
+- `holonomyGroup_one_mem` — session 070
 
 ### Sessions Completed
-       72 sessions
+       73 sessions
 
 ### Next Priority
-1. SO(n) connected inductive step — retry (lost to API outage)
-2. SU2→SO3 remaining 4 sorrys — retry (lost to API outage)
-3. Stone's remaining leaf sorrys — `stones_theorem_forward` decomposed, several lemmas proved
-4. Free scalar field Wightman axiom verification — first complete target
-5. Spectral theorem for unbounded operators
+1. `integralBounded_one/comp` — need PVM σ-additivity (E(⋃ Iₖ) = Σ E(Iₖ) in SOT)
+2. `spectralUnitaryGroup_inner_continuous` — weak continuity via scalar spectral measure
+3. `boundedTransform` — show √(I+T²)⁻¹ maps H into D(T) via polynomial approximation
+4. `SU2_to_SO3_surjective` leaf sorrys — entry verification (try `polyrith`) + trace=-1 closure
+5. `annihilationComponent` — interior product / contraction construction
+6. FockSpace structural sorrys — resolve typeclass diamonds with NormedAddCo

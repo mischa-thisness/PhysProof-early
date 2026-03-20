@@ -121,14 +121,14 @@ PhysProof does all of these. Even the `sorry`'d skeleton is a scientific contrib
 | Metric | Value |
 |--------|-------|
 | Lean source files | 64 |
-| Lines of Lean | 31,788 |
+| Lines of Lean | 33009 |
 | Definitions | 391 |
 | Structures and classes | 70 |
 | Theorems and lemmas | 333 |
 | Instances | 69 |
 | Open sorrys | 122 (precisely typed) |
 | Proven (sorry → done) | 228 |
-| Development sessions | 72 |
+| Development sessions | 73 |
 | Build status | Clean (`lake build` passes) |
 | Lean version | 4.29.0-rc6 |
 | Mathlib version | v4.29.0-rc6 |
@@ -385,6 +385,23 @@ make sorry-docs    # documentation + noncomputable audit only
 ## Development journals
 
 The [`JOURNAL/`](JOURNAL/) directory contains per-session development logs documenting what was attempted, what was proven, what failed, and why.
+
+## Research reports
+
+PhysProof includes an automated scholarly research pipeline triggered by [Hypothesis](https://hypothes.is/) annotations. Tag any web page with `phys-docs` on Hypothesis, and at the next session start the pipeline:
+
+1. **Fetches** the annotation (highlighted text, research directive, source URL)
+2. **Runs 5 parallel research agents** — literature search, citation graph, context analysis, related work, open problems — querying arXiv, Semantic Scholar, OpenAlex, and Crossref
+3. **Compiles** a structured report with executive summary, key papers, cross-field connections, PhysProof-relevant findings, and open questions
+4. **Publishes** to `docs/reports/` and the [dashboard](https://physproof.thisness.us/learn) Learn > Documents tab
+
+Reports are deduplicated (each annotation is processed once) and linked in the session journal. Run manually with:
+
+```bash
+make docs-fetch      # pull phys-docs annotations from Hypothesis
+make docs-generate   # run the research pipeline
+make docs-push       # push reports to dashboard
+```
 
 ## Feasibility tiers
 

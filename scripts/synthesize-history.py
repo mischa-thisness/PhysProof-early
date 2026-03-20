@@ -271,17 +271,11 @@ def section_accumulated_knowledge(journals):
 
         if fallback_sections:
             out.append('### What worked / what we learned (accumulated)\n')
-            # Show last 15 sessions' worth (don't dump everything)
-            recent = sorted(fallback_sections, key=lambda x: -x[0])[:15]
+            # With 1M context, include all sessions — no truncation
+            recent = sorted(fallback_sections, key=lambda x: -x[0])
             for sid, text in recent:
                 out.append(f'**Session {sid:03d}:**')
-                # Truncate very long sections
-                lines = text.split('\n')
-                if len(lines) > 10:
-                    out.append('\n'.join(lines[:10]))
-                    out.append(f'  _(+{len(lines) - 10} more lines)_')
-                else:
-                    out.append(text)
+                out.append(text)
                 out.append('')
         else:
             out.append('_(No accumulated knowledge sections populated yet.)_\n')
@@ -290,11 +284,18 @@ def section_accumulated_knowledge(journals):
 
 
 def section_recent_context(journals, n=5):
-    """Section 2: Last N sessions with actionable sections only."""
+    """Section 2: Last N sessions with ALL sections, no truncation.
+
+    With 1M context, we can afford to include full journal content.
+    This gives Claude maximum context for Continuous Learning.
+    """
     out = ['## Recent session context\n']
 
     recent = journals[-n:] if len(journals) >= n else journals
     recent = list(reversed(recent))  # newest first
+
+    # For recent sessions, include ALL sections (not just RECENT_SECTIONS)
+    ALL_SECTIONS = list(HEADING_VARIANTS.keys())
 
     for j in recent:
         header = f'### Session {j.session_id:03d}'
@@ -303,13 +304,10 @@ def section_recent_context(journals, n=5):
         out.append(header + '\n')
 
         has_content = False
-        for sec_name in RECENT_SECTIONS:
+        for sec_name in ALL_SECTIONS:
             if sec_name in j.sections:
                 content = j.sections[sec_name]
-                # Truncate very long sections
-                lines = content.split('\n')
-                if len(lines) > 20:
-                    content = '\n'.join(lines[:20]) + f'\n_(+{len(lines) - 20} more lines)_'
+                # No truncation — with 1M context we include everything
                 out.append(f'**{sec_name}:** {content}\n')
                 has_content = True
 

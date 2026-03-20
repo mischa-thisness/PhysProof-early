@@ -80,9 +80,15 @@ def fetch_annotations(token):
         if len(annotations) >= result.get("total", 0):
             break
         offset += len(result["rows"])
-    filtered = [a for a in annotations if INGESTED_TAG not in a.get("tags", [])]
-    if len(filtered) < len(annotations):
-        skipped = len(annotations) - len(filtered)
+    # Hypothesis API tag search is prefix-based: tag=phys-docs also returns
+    # annotations tagged 'phys' or 'phys-docs-ingested'. Filter to exact tag match.
+    exact = [a for a in annotations if TAG in a.get("tags", [])]
+    if len(exact) < len(annotations):
+        prefix_only = len(annotations) - len(exact)
+        print(f"({prefix_only} prefix-only matches excluded)", file=sys.stderr)
+    filtered = [a for a in exact if INGESTED_TAG not in a.get("tags", [])]
+    if len(filtered) < len(exact):
+        skipped = len(exact) - len(filtered)
         print(f"({skipped} already-ingested annotations skipped)", file=sys.stderr)
     return filtered
 

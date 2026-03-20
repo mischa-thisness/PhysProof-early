@@ -70,6 +70,12 @@ can't get from spectral measures. Chose Bochner integral approach instead."
 Which Hypothesis annotations (if any) were relevant to this session's work.
 How they informed your approach — references, strategies, corrections from papers.
 
+## Research reports
+Which research reports (if any) were generated during this session's start-up from
+phys-docs annotations. Key findings from the reports that informed the session's work.
+If a report identified a paper directly relevant to a sorry target, note it here.
+Link to the report: `docs/reports/<slug>.md` or on the dashboard Learn > Documents tab.
+
 ## Files modified
 List of files changed with brief description
 

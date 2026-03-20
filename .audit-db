@@ -1,15 +1,15 @@
 {
-  "generated": "2026-03-18T22:25:54.681282",
+  "generated": "2026-03-19T22:59:50.179681",
   "stats": {
-    "total_findings": 14,
+    "total_findings": 15,
     "critical": 0,
     "high": 0,
-    "medium": 5,
+    "medium": 6,
     "weak": 0,
     "low": 0,
-    "files_audited": 62,
+    "files_audited": 64,
     "files_with_findings": 10,
-    "files_clean": 52,
+    "files_clean": 54,
     "integrity_avg": 90
   },
   "findings": [
@@ -19,7 +19,7 @@
       "type": "true-placeholder",
       "fix": "add_smooth_manifold_structure",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 99,
+      "line": 101,
       "declaration": "CompactSimpleLieGroup"
     },
     {
@@ -57,6 +57,15 @@
       "declaration": "LieAlgValued1Form"
     },
     {
+      "reason": "is_horizontal is True -- path velocity condition not enforceable (placeholder TangentData lacks path differentiation)",
+      "severity": "MEDIUM",
+      "type": "true-placeholder",
+      "fix": "add_horizontal_velocity_condition",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 392,
+      "declaration": "HorizontalPath"
+    },
+    {
       "reason": "smooth field is True -- smoothness of 2-form not enforced (placeholder TangentData lacks manifold structure)",
       "severity": "MEDIUM",
       "type": "true-placeholder",
@@ -83,14 +92,14 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 466,
+      "line": 557,
       "declaration": "lattice_to_wightman"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 428,
+      "line": 436,
       "declaration": "ym_wightman_from_os"
     },
     {
@@ -712,6 +721,16 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "id": "digital_physics",
+      "label": "Digital Physics Bootstrap",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-18"
+    },
+    {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
       "id": "bf_bridge",
       "label": "It<->Bit Bridge",
@@ -740,6 +759,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "id": "neural_verification",
+      "label": "Neural Verification Bridge",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-18"
     },
     {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",

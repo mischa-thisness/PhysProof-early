@@ -100,10 +100,17 @@ def fetch_annotations(token):
             break
         offset += len(result["rows"])
 
+    # Hypothesis API tag search is prefix-based: tag=phys also returns
+    # annotations tagged 'phys-docs', 'phys-ingested', etc. Filter to exact tag match.
+    exact = [a for a in annotations if TAG in a.get("tags", [])]
+    if len(exact) < len(annotations):
+        prefix_only = len(annotations) - len(exact)
+        print(f"({prefix_only} prefix-only matches excluded)", file=sys.stderr)
+
     # Filter out: already has phys-ingested tag, OR already in local ledger
     filtered = []
     skipped = 0
-    for a in annotations:
+    for a in exact:
         ann_id = a.get("id", "")
         if INGESTED_TAG in a.get("tags", []):
             skipped += 1

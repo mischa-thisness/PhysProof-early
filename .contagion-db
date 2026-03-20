@@ -1,12 +1,12 @@
 {
-  "generated": "2026-03-19T22:21:49.569468",
+  "generated": "2026-03-19T22:59:50.577438",
   "stats": {
-    "sorry_definitions": 43,
-    "total_downstream_poisoned": 48,
+    "sorry_definitions": 46,
+    "total_downstream_poisoned": 53,
     "critical": 1,
-    "high": 2,
-    "medium": 25,
-    "low": 15
+    "high": 4,
+    "medium": 27,
+    "low": 14
   },
   "chains": [
     {
@@ -27,6 +27,23 @@
         "annihilationComponent_adjoint",
         "creation",
         "annihilation"
+      ]
+    },
+    {
+      "name": "FermionNParticleSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 357,
+      "kind": "def",
+      "direct_users": 6,
+      "downstream_poisoned": 10,
+      "severity": "high",
+      "direct_user_names": [
+        "FermionNParticleSpace.instNormedAddCommGroup",
+        "FermionNParticleSpace.instInnerProductSpace",
+        "FermionNParticleSpace.instCompleteSpace",
+        "FermiFockSpace",
+        "fermionicCreationComponent",
+        "creation"
       ]
     },
     {
@@ -51,7 +68,7 @@
     {
       "name": "creationComponent",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 514,
+      "line": 597,
       "kind": "def",
       "direct_users": 2,
       "downstream_poisoned": 6,
@@ -62,9 +79,26 @@
       ]
     },
     {
+      "name": "instInnerProductSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 797,
+      "kind": "instance",
+      "direct_users": 6,
+      "downstream_poisoned": 6,
+      "severity": "high",
+      "direct_user_names": [
+        "TensorPowerHilbert.instInnerProductSpace",
+        "BosonNParticleSpace.instInnerProductSpace",
+        "FermionNParticleSpace.instInnerProductSpace",
+        "annihilationComponent_adjoint",
+        "creation_adjoint",
+        "ScalarFockSpace"
+      ]
+    },
+    {
       "name": "annihilationComponent",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 539,
+      "line": 626,
       "kind": "def",
       "direct_users": 2,
       "downstream_poisoned": 5,
@@ -72,6 +106,18 @@
       "direct_user_names": [
         "annihilationComponent_adjoint",
         "annihilation"
+      ]
+    },
+    {
+      "name": "fermionicCreationComponent",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 844,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 5,
+      "severity": "medium",
+      "direct_user_names": [
+        "creation"
       ]
     },
     {
@@ -89,24 +135,9 @@
       ]
     },
     {
-      "name": "FermionNParticleSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 357,
-      "kind": "def",
-      "direct_users": 4,
-      "downstream_poisoned": 4,
-      "severity": "medium",
-      "direct_user_names": [
-        "FermionNParticleSpace.instNormedAddCommGroup",
-        "FermionNParticleSpace.instInnerProductSpace",
-        "FermionNParticleSpace.instCompleteSpace",
-        "FermiFockSpace"
-      ]
-    },
-    {
       "name": "creation",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 585,
+      "line": 682,
       "kind": "def",
       "direct_users": 4,
       "downstream_poisoned": 4,
@@ -119,9 +150,39 @@
       ]
     },
     {
+      "name": "instNormedAddCommGroup",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 789,
+      "kind": "instance",
+      "direct_users": 4,
+      "downstream_poisoned": 4,
+      "severity": "medium",
+      "direct_user_names": [
+        "TensorPowerHilbert.instNormedAddCommGroup",
+        "BosonNParticleSpace.instNormedAddCommGroup",
+        "FermionNParticleSpace.instNormedAddCommGroup",
+        "ScalarFockSpace"
+      ]
+    },
+    {
+      "name": "instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 802,
+      "kind": "instance",
+      "direct_users": 4,
+      "downstream_poisoned": 4,
+      "severity": "medium",
+      "direct_user_names": [
+        "BosonNParticleSpace.instCompleteSpace",
+        "FermionNParticleSpace.instCompleteSpace",
+        "OneParticleSpace",
+        "ScalarFockSpace"
+      ]
+    },
+    {
       "name": "creation",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 719,
+      "line": 879,
       "kind": "def",
       "direct_users": 4,
       "downstream_poisoned": 4,
@@ -151,7 +212,7 @@
     {
       "name": "annihilation",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 611,
+      "line": 708,
       "kind": "def",
       "direct_users": 3,
       "downstream_poisoned": 3,
@@ -165,7 +226,7 @@
     {
       "name": "annihilation",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 737,
+      "line": 902,
       "kind": "def",
       "direct_users": 3,
       "downstream_poisoned": 3,
@@ -229,7 +290,7 @@
     {
       "name": "spectralPVM",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 259,
+      "line": 261,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -405,7 +466,7 @@
     {
       "name": "boundedTransform",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 391,
+      "line": 563,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -493,19 +554,9 @@
       "direct_user_names": []
     },
     {
-      "name": "yangMillsEuclideanAction",
-      "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 113,
-      "kind": "def",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
-    },
-    {
       "name": "YMEuclideanMeasure",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 140,
+      "line": 145,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -515,7 +566,7 @@
     {
       "name": "ymOSTheory",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 331,
+      "line": 336,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,

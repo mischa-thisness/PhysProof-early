@@ -221,6 +221,15 @@ SKIP_BUILD=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
 echo "-> Emitting session_start..."
 bash scripts/emit.sh session_start "$SESSION_ID" "Parallel session $SESSION_ID: $ACTUAL_AGENTS agents" 2>/dev/null || true
 
+# 10. Start sysmetrics emitter in background (if not already running)
+if ! pgrep -f 'emit-sysmetrics.py' > /dev/null 2>&1; then
+    echo "-> Starting sysmetrics monitor (background)..."
+    nohup python3 scripts/emit-sysmetrics.py --interval 5 > /dev/null 2>&1 &
+    echo "   PID $! — sends CPU/mem/agent count to dashboard every 5s"
+else
+    echo "-> Sysmetrics monitor already running"
+fi
+
 echo ""
 echo "  Build:    ✅ Clean"
 echo "  Sorry's:  $TOTAL open, $DONE done, $READY ready"
