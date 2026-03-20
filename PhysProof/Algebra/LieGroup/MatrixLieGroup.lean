@@ -2451,62 +2451,339 @@ private lemma surj_of_trace_pos (R : SpecialOrthogonalGroup 3)
       rw [h1, hab]; ring
     linear_combination 8 * ha4 + 8 * hba2 - h4a2 - h4a2 * R.val 2 2 + (1/2) * hpure
 
+set_option maxHeartbeats 6400000 in
+/-- Helper for SU2_to_SO3_surjective: trace=-1 case when 1+R₂₂ > 0.
+Constructs su2OfQuat(0, √((1+R₂₂)/2), -R₁₂/(2b), R₀₂/(2b)). -/
+private lemma surj_of_trace_neg1_case22 (R : SpecialOrthogonalGroup 3)
+    (htr_eq : R.val 0 0 + R.val 1 1 + R.val 2 2 = -1)
+    (hsym01 : R.val 0 1 = R.val 1 0)
+    (hsym02 : R.val 0 2 = R.val 2 0)
+    (hsym12 : R.val 1 2 = R.val 2 1)
+    (hrow0 : R.val 0 0 ^ 2 + R.val 0 1 ^ 2 + R.val 0 2 ^ 2 = 1)
+    (hrow1 : R.val 1 0 ^ 2 + R.val 1 1 ^ 2 + R.val 1 2 ^ 2 = 1)
+    (hrow2 : R.val 2 0 ^ 2 + R.val 2 1 ^ 2 + R.val 2 2 ^ 2 = 1)
+    (hort01 : R.val 0 0 * R.val 0 1 + R.val 0 1 * R.val 1 1 + R.val 0 2 * R.val 1 2 = 0)
+    (hort02 : R.val 0 0 * R.val 0 2 + R.val 0 1 * R.val 1 2 + R.val 0 2 * R.val 2 2 = 0)
+    (hort12 : R.val 0 1 * R.val 0 2 + R.val 1 1 * R.val 1 2 + R.val 1 2 * R.val 2 2 = 0)
+    (hcof00 : R.val 1 1 * R.val 2 2 - R.val 1 2 ^ 2 = R.val 0 0)
+    (hcof11 : R.val 0 0 * R.val 2 2 - R.val 0 2 ^ 2 = R.val 1 1)
+    (hcof22 : R.val 0 0 * R.val 1 1 - R.val 0 1 ^ 2 = R.val 2 2)
+    (h22 : 0 < 1 + R.val 2 2) :
+    R ∈ Set.range SU2_to_SO3 := by
+  -- Set b = √((1+R₂₂)/2)
+  set b := Real.sqrt ((1 + R.val 2 2) / 2) with hb_def
+  have hb_pos : 0 < b := Real.sqrt_pos_of_pos (by linarith)
+  have hb_sq : b ^ 2 = (1 + R.val 2 2) / 2 := Real.sq_sqrt (by linarith)
+  have hb_ne : b ≠ 0 := ne_of_gt hb_pos
+  have h2b_ne : (2 * b) ≠ 0 := by positivity
+  -- Set c = -R₁₂/(2b) and d = R₀₂/(2b)
+  set c := -(R.val 1 2) / (2 * b) with hc_def
+  set d := R.val 0 2 / (2 * b) with hd_def
+  -- Prove unit quaternion: 0² + b² + c² + d² = 1
+  have hc_sq : c ^ 2 = R.val 1 2 ^ 2 / (4 * b ^ 2) := by rw [hc_def]; ring
+  have hd_sq : d ^ 2 = R.val 0 2 ^ 2 / (4 * b ^ 2) := by rw [hd_def]; ring
+  have hunit : (0 : ℝ) ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = 1 := by
+    rw [hc_sq, hd_sq, hb_sq]
+    have h4b2 : 4 * b ^ 2 = 2 * (1 + R.val 2 2) := by linarith [hb_sq]
+    have h4b2_ne : (4 : ℝ) * b ^ 2 ≠ 0 := by positivity
+    field_simp
+    nlinarith [hrow2, hsym02, hsym12]
+  -- Construct SU(2) element
+  set U := su2OfQuat 0 b c d hunit
+  -- Key products (a = 0)
+  have hbc : b * c = -(R.val 1 2) / 2 := by rw [hc_def]; field_simp
+  have hbd : b * d = R.val 0 2 / 2 := by rw [hd_def]; field_simp
+  -- Product cd
+  have hcd : c * d = -(R.val 1 2 * R.val 0 2) / (4 * b ^ 2) := by
+    rw [hc_def, hd_def]; ring
+  -- Verify c² = (1+R₁₁)/2
+  have hc_sq' : c ^ 2 = (1 + R.val 1 1) / 2 := by
+    rw [hc_sq, hb_sq]
+    have h2R22 : 2 * ((1 + R.val 2 2) / 2) = 1 + R.val 2 2 := by ring
+    field_simp
+    -- Need: R₁₂² = (1+R₁₁)(1+R₂₂)
+    -- From hcof00: R₁₁R₂₂ - R₁₂² = R₀₀, so R₁₂² = R₁₁R₂₂ - R₀₀
+    -- = R₁₁R₂₂ - (-1-R₁₁-R₂₂) = R₁₁R₂₂ + 1 + R₁₁ + R₂₂ = (1+R₁₁)(1+R₂₂)
+    nlinarith [hcof00]
+  -- Verify d² = (1+R₀₀)/2
+  have hd_sq' : d ^ 2 = (1 + R.val 0 0) / 2 := by
+    rw [hd_sq, hb_sq]
+    field_simp
+    -- Need: R₀₂² = (1+R₀₀)(1+R₂₂)
+    nlinarith [hcof11]
+  -- Show SU2_to_SO3 U = R
+  suffices h : adjointMatrix U = R.val from
+    ⟨U, Subtype.ext h⟩
+  rw [adjointMatrix_su2OfQuat]
+  -- Precompute key identities
+  have hort_key : R.val 0 2 * R.val 1 2 = R.val 0 1 * (1 + R.val 2 2) := by
+    nlinarith [hort01]
+  have h2b2 : 2 * b ^ 2 = 1 + R.val 2 2 := by linarith [hb_sq]
+  -- After `simp only [Matrix.of_apply]`, the goals contain 0^2, 0*x terms.
+  -- Use `simp` (full) to evaluate these, then close with linarith/nlinarith.
+  have h2bc : 2 * (b * c) = -(R.val 1 2) := by nlinarith [hbc]
+  have h2bd : 2 * (b * d) = R.val 0 2 := by nlinarith [hbd]
+  -- For off-diagonal cd entry: 4b²cd = (2bc)(2bd) = -R₁₂*R₀₂
+  have hcd4 : 4 * b ^ 2 * (c * d) = -(R.val 1 2 * R.val 0 2) := by
+    have : 4 * b ^ 2 * (c * d) = (2 * (b * c)) * (2 * (b * d)) := by ring
+    rw [this, h2bc, h2bd]; ring
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.of_apply]
+  -- After `simp`, the 0^2, 0*x terms should be simplified
+  -- (0,0): d²-b²-c² = R₀₀
+  · linarith [hd_sq', hunit]
+  -- (0,1): the goal after simp is an expression involving c*d = R₀₁
+  · -- The goal should be something like -2*(c*d) = R₀₁ or -(c*d) = R₀₁
+    -- Use: hcd4 + hort_key gives 4b²(cd) = -R₀₁(1+R₂₂) = -R₀₁*2b²
+    -- So cd = -R₀₁/2, hence -2cd = R₀₁
+    -- Multiply goal by 2b² to make it linear
+    have h2b2_ne : (2 : ℝ) * b ^ 2 ≠ 0 := by positivity
+    have hcd_val : 2 * (c * d) = -(R.val 0 1) := by
+      have h4b2_eq : 4 * b ^ 2 = 2 * (1 + R.val 2 2) := by linarith [hb_sq]
+      have h1 : 4 * b ^ 2 * (c * d) + R.val 0 1 * (1 + R.val 2 2) = 0 := by
+        nlinarith [hort_key, hcd4]
+      -- (1+R₂₂) * (2cd + R₀₁) = 0
+      have h3 : (1 + R.val 2 2) * (2 * (c * d) + R.val 0 1) = 0 := by
+        linear_combination h1 - (c * d) * h4b2_eq
+      rcases mul_eq_zero.mp h3 with h4 | h4
+      · exfalso; linarith [h22]
+      · linarith
+    linarith
+  -- (0,2): b*d related to R₀₂
+  · nlinarith [hbd]
+  -- (1,0): similar to (0,1) with symmetry
+  · have hcd_val : 2 * (c * d) = -(R.val 0 1) := by
+      have h4b2_eq : 4 * b ^ 2 = 2 * (1 + R.val 2 2) := by linarith [hb_sq]
+      have h1 : 4 * b ^ 2 * (c * d) + R.val 0 1 * (1 + R.val 2 2) = 0 := by
+        nlinarith [hort_key, hcd4]
+      have h3 : (1 + R.val 2 2) * (2 * (c * d) + R.val 0 1) = 0 := by
+        linear_combination h1 - (c * d) * h4b2_eq
+      rcases mul_eq_zero.mp h3 with h4 | h4
+      · exfalso; linarith [h22]
+      · linarith
+    nlinarith [hsym01]
+  -- (1,1): c²-d² (mod sign) = R₁₁
+  · linarith [hc_sq', hunit]
+  -- (1,2): -(b*c) = R₁₂ ... after simp might be -2*(b*c) = R₁₂
+  · nlinarith [hbc]
+  -- (2,0): b*d = R₂₀ = R₀₂
+  · nlinarith [hbd, hsym02]
+  -- (2,1): -(b*c) = R₂₁ = R₁₂
+  · nlinarith [hbc, hsym12]
+  -- (2,2): b²-c²-d² = R₂₂
+  · linarith [hb_sq, hunit]
+
+set_option maxHeartbeats 3200000 in
+/-- Helper for SU2_to_SO3_surjective: trace=-1 case when R₂₂ = -1 and 1+R₁₁ > 0.
+When R₂₂ = -1, column 2 gives R₀₂ = R₁₂ = 0, so R is block diagonal.
+Constructs su2OfQuat(0, 0, √((1+R₁₁)/2), -R₀₁/(2c)). -/
+private lemma surj_of_trace_neg1_case11 (R : SpecialOrthogonalGroup 3)
+    (htr_eq : R.val 0 0 + R.val 1 1 + R.val 2 2 = -1)
+    (hsym01 : R.val 0 1 = R.val 1 0)
+    (hsym02 : R.val 0 2 = R.val 2 0)
+    (hsym12 : R.val 1 2 = R.val 2 1)
+    (hrow0 : R.val 0 0 ^ 2 + R.val 0 1 ^ 2 + R.val 0 2 ^ 2 = 1)
+    (hort01 : R.val 0 0 * R.val 0 1 + R.val 0 1 * R.val 1 1 + R.val 0 2 * R.val 1 2 = 0)
+    (hcof22 : R.val 0 0 * R.val 1 1 - R.val 0 1 ^ 2 = R.val 2 2)
+    (h22_eq : R.val 2 2 = -1)
+    (hR02_zero : R.val 0 2 = 0) (hR12_zero : R.val 1 2 = 0)
+    (h11 : 0 < 1 + R.val 1 1) :
+    R ∈ Set.range SU2_to_SO3 := by
+  -- With R₂₂ = -1, R₀₂ = R₁₂ = 0, and R₀₀ + R₁₁ = 0
+  have hR00R11 : R.val 0 0 = -(R.val 1 1) := by linarith
+  -- Set c = √((1+R₁₁)/2), d from R₀₁
+  set cv := Real.sqrt ((1 + R.val 1 1) / 2) with hc_def
+  have hc_pos : 0 < cv := Real.sqrt_pos_of_pos (by linarith)
+  have hc_sq : cv ^ 2 = (1 + R.val 1 1) / 2 := Real.sq_sqrt (by linarith)
+  have hc_ne : cv ≠ 0 := ne_of_gt hc_pos
+  -- d = -R₀₁/(2c) so that -2cd = R₀₁ (from the (0,1) entry formula with a=0, b=0)
+  -- Actually, entry (0,1) = 2*(a*b - c*d) = -2cd (with a=0, b=0)
+  -- We need -2cd = R₀₁, so d = -R₀₁/(2c)
+  set dv := -(R.val 0 1) / (2 * cv) with hd_def
+  -- Verify d² = (1+R₀₀)/2 = (1-R₁₁)/2 = (1+R₁₁-2R₁₁)/2 ... wait
+  -- d² = R₀₁²/(4c²) = R₀₁²/(2(1+R₁₁))
+  -- Need d² = (1+R₀₀)/2 = (1-R₁₁)/2  [since R₀₀ = -R₁₁]
+  -- So R₀₁²/(2(1+R₁₁)) = (1-R₁₁)/2
+  -- i.e., R₀₁² = (1-R₁₁)(1+R₁₁) = 1-R₁₁²
+  -- i.e., R₀₁² + R₁₁² = 1
+  -- From hrow0 with R₀₂=0: R₀₀² + R₀₁² = 1 → R₁₁² + R₀₁² = 1  [since R₀₀=-R₁₁] ✓
+  have hd_sq : dv ^ 2 = R.val 0 1 ^ 2 / (4 * cv ^ 2) := by rw [hd_def]; ring
+  have hunit : (0 : ℝ) ^ 2 + (0 : ℝ) ^ 2 + cv ^ 2 + dv ^ 2 = 1 := by
+    simp only [zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_add]
+    rw [hd_sq, hc_sq]
+    have h4c2_ne : (4 : ℝ) * cv ^ 2 ≠ 0 := by positivity
+    field_simp
+    nlinarith [hR02_zero]
+  set U := su2OfQuat 0 0 cv dv hunit
+  -- First compute the key products
+  have hcvdv : cv * dv = -(R.val 0 1) / 2 := by rw [hd_def]; field_simp
+  have hdv_sq' : dv ^ 2 = 1 - cv ^ 2 := by linarith [hunit]
+  -- adjointMatrix(su2OfQuat 0 0 cv dv _) entry by entry
+  suffices h : adjointMatrix U = R.val from ⟨U, Subtype.ext h⟩
+  rw [adjointMatrix_su2OfQuat]
+  -- Use symmetry to rewrite R entries involving transposed indices
+  have hR10 : R.val 1 0 = R.val 0 1 := hsym01.symm
+  have hR20 : R.val 2 0 = R.val 0 2 := hsym02.symm
+  have hR21 : R.val 2 1 = R.val 1 2 := hsym12.symm
+  -- Precompute products
+  have h2cvdv : 2 * cv * dv = -(R.val 0 1) := by nlinarith [hcvdv]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.of_apply]
+  all_goals (first
+    | linarith [hc_sq, hR00R11, hdv_sq']
+    | nlinarith [h2cvdv]
+    | linarith [hR02_zero]
+    | linarith [hR12_zero]
+    | linarith [hc_sq, hunit]
+    | nlinarith [h2cvdv, hR10]
+    | linarith [hR02_zero, hR20]
+    | linarith [hR12_zero, hR21]
+    | linarith [hunit, h22_eq])
+
+set_option maxHeartbeats 3200000 in
 /-- ρ : SU(2) → SO(3) is surjective.
 
-Proof: the image is a closed subgroup of the connected group SO(3) that
-contains the open set {R : trace(R) > -1}. A closed subgroup containing
-an open set is both open and closed (clopen). Since SO(3) is connected,
-the image must be all of SO(3). -/
+For trace(R) > -1, this follows from `surj_of_trace_pos` which constructs the
+quaternion preimage explicitly. For trace(R) = -1 (180-degree rotations),
+R is symmetric (R² = I) and we extract the rotation axis from the diagonal,
+then construct su2OfQuat(0, b, c, d) as the preimage. -/
 private lemma SU2_to_SO3_surjective : Function.Surjective SU2_to_SO3 := by
-  -- Step 1: The image is closed (compact → closed in T2)
-  haveI : T2Space (SpecialOrthogonalGroup 3) := instT2SpaceSubtype
-  have hcont : Continuous SU2_to_SO3 := by
-    apply Continuous.subtype_mk
-    exact adjointMatrix_continuous
-  have hclosed : IsClosed (Set.range SU2_to_SO3) :=
-    (isCompact_range hcont).isClosed
-  -- Step 2: The image contains {R : trace(R) > -1}
-  -- Step 3: The identity is in the image (SU2_to_SO3 1 = 1)
-  have hone : (1 : SpecialOrthogonalGroup 3) ∈ Set.range SU2_to_SO3 :=
-    ⟨1, SU2_to_SO3.map_one'⟩
-  -- Step 4: Show every element is in the image.
-  -- The image is closed and contains I₃. For any R ∈ SO(3), use
-  -- the path from I₃ to R (SO(3) is connected → path-connected) and
-  -- the fact that the path passes through {trace > -1} arbitrarily
-  -- close to R. Since the image is closed, R is in the image.
-  --
-  -- More directly: for any R, either trace(R) > -1 (in image by surj_of_trace_pos)
-  -- or trace(R) = -1 (rotation by π, limit of rotations by θ→π which have trace > -1).
   intro R
   by_cases htr : 0 < 1 + R.val 0 0 + R.val 1 1 + R.val 2 2
   · exact surj_of_trace_pos R htr
-  · -- trace(R) = -1: rotation by π
-    -- R is a limit of rotations with trace > -1, which are all in the image.
-    -- Since the image is closed, R is in the image.
+  · -- trace(R) = -1: rotation by π. Direct construction of SU(2) preimage.
     push_neg at htr
     have htr_eq : R.val 0 0 + R.val 1 1 + R.val 2 2 = -1 := by
       have := (trace_bound R).1; linarith
-    -- Approximate R by R · Rz(ε) for small ε → 0. Since Rz(ε) has trace > -1
-    -- for ε ≠ kπ, and R·Rz(ε) → R as ε→0.
-    -- Since R·Rz(ε) = ρ(U·su2ZRot(ε/2)) for some U if R·Rz(ε) has trace > -1...
-    -- Actually, use: the image of the compact space SU(2) is closed, so it suffices
-    -- to show R is in the closure of the image. For this, construct a sequence
-    -- converging to R, each element in the image.
-    --
-    -- Use path from I to R in SO(3): such path exists since SO(3) is path-connected.
-    -- On the path, only finitely many points can have trace = -1 (the path is continuous
-    -- and trace = -1 is an isolated value for the trace along generic paths).
-    -- So points near R on the path have trace > -1, hence are in the image.
-    -- Since the image is closed, R is also in the image.
-    -- trace(R) = -1 case: R is in the closure of the image.
-    -- Since the image is closed, R is in the image.
-    suffices R ∈ closure (Set.range SU2_to_SO3) from
-      hclosed.closure_subset this
-    rw [mem_closure_iff_nhds]
-    intro U hU
-    -- Any neighborhood of R contains points with trace > -1,
-    -- which are in the image.
-    sorry
+    -- Step 1: R is symmetric when trace = -1.
+    -- From antisym_sq_identity: (R₀₁-R₁₀)² + (R₀₂-R₂₀)² + (R₁₂-R₂₁)² = 2(1+tr) = 0
+    have hasq := antisym_sq_identity R
+    have hasq_zero : (R.val 0 1 - R.val 1 0) ^ 2 + (R.val 0 2 - R.val 2 0) ^ 2 +
+        (R.val 1 2 - R.val 2 1) ^ 2 = 0 := by
+      have : (1 + (R.val 0 0 + R.val 1 1 + R.val 2 2)) *
+             (3 - (R.val 0 0 + R.val 1 1 + R.val 2 2)) = 0 := by
+        rw [htr_eq]; ring
+      linarith
+    have hsq01 : (R.val 0 1 - R.val 1 0) ^ 2 = 0 := by
+      nlinarith [sq_nonneg (R.val 0 2 - R.val 2 0), sq_nonneg (R.val 1 2 - R.val 2 1)]
+    have hsq02 : (R.val 0 2 - R.val 2 0) ^ 2 = 0 := by
+      nlinarith [sq_nonneg (R.val 0 1 - R.val 1 0), sq_nonneg (R.val 1 2 - R.val 2 1)]
+    have hsq12 : (R.val 1 2 - R.val 2 1) ^ 2 = 0 := by
+      nlinarith [sq_nonneg (R.val 0 1 - R.val 1 0), sq_nonneg (R.val 0 2 - R.val 2 0)]
+    have hsym01 : R.val 0 1 = R.val 1 0 := sub_eq_zero.mp (sq_eq_zero_iff.mp hsq01)
+    have hsym02 : R.val 0 2 = R.val 2 0 := sub_eq_zero.mp (sq_eq_zero_iff.mp hsq02)
+    have hsym12 : R.val 1 2 = R.val 2 1 := sub_eq_zero.mp (sq_eq_zero_iff.mp hsq12)
+    -- Step 2: Orthogonality relations
+    have hRRT : R.val * R.val.transpose = 1 := R.prop.1
+    have hRTR : R.val.transpose * R.val = 1 := mul_eq_one_comm.mp R.prop.1
+    -- Row norms
+    have hrow0 : R.val 0 0 ^ 2 + R.val 0 1 ^ 2 + R.val 0 2 ^ 2 = 1 := by
+      have h := congr_fun (congr_fun hRRT 0) 0
+      simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+      simp only [sq]; linarith
+    have hrow1 : R.val 1 0 ^ 2 + R.val 1 1 ^ 2 + R.val 1 2 ^ 2 = 1 := by
+      have h := congr_fun (congr_fun hRRT 1) 1
+      simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+      simp only [sq]; linarith
+    have hrow2 : R.val 2 0 ^ 2 + R.val 2 1 ^ 2 + R.val 2 2 ^ 2 = 1 := by
+      have h := congr_fun (congr_fun hRRT 2) 2
+      simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+      simp only [sq]; linarith
+    -- Column norms (from RᵀR = I)
+    have hcol0 : R.val 0 0 ^ 2 + R.val 1 0 ^ 2 + R.val 2 0 ^ 2 = 1 := by
+      have h := congr_fun (congr_fun hRTR 0) 0
+      simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+      simp only [sq]; linarith
+    have hcol2 : R.val 0 2 ^ 2 + R.val 1 2 ^ 2 + R.val 2 2 ^ 2 = 1 := by
+      have h := congr_fun (congr_fun hRTR 2) 2
+      simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+      simp only [sq]; linarith
+    -- Row orthogonality (using symmetry: Rij = Rji)
+    have hort01 : R.val 0 0 * R.val 0 1 + R.val 0 1 * R.val 1 1 + R.val 0 2 * R.val 1 2 = 0 := by
+      have h := congr_fun (congr_fun hRRT 0) 1
+      simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+      -- h : R 0 0 * R 1 0 + R 0 1 * R 1 1 + R 0 2 * R 1 2 = 0
+      rw [← hsym01] at h; linarith
+    have hort02 : R.val 0 0 * R.val 0 2 + R.val 0 1 * R.val 1 2 + R.val 0 2 * R.val 2 2 = 0 := by
+      have h := congr_fun (congr_fun hRRT 0) 2
+      simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+      -- h : R 0 0 * R 2 0 + R 0 1 * R 2 1 + R 0 2 * R 2 2 = 0
+      rw [← hsym02, ← hsym12] at h; linarith
+    have hort12 : R.val 0 1 * R.val 0 2 + R.val 1 1 * R.val 1 2 + R.val 1 2 * R.val 2 2 = 0 := by
+      have h := congr_fun (congr_fun hRRT 1) 2
+      simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] at h
+      -- h : R 1 0 * R 2 0 + R 1 1 * R 2 1 + R 1 2 * R 2 2 = 0
+      rw [← hsym01, ← hsym02, ← hsym12] at h; linarith
+    -- Cofactor identities from adj(R) = Rᵀ = R (since R is symmetric)
+    have hadj_eq : R.val.adjugate = R.val.transpose := by
+      have h1 : R.val * R.val.adjugate = 1 := by
+        have := Matrix.mul_adjugate R.val; rw [R.prop.2, one_smul] at this; exact this
+      calc R.val.adjugate = 1 * R.val.adjugate := (Matrix.one_mul _).symm
+        _ = (R.val.transpose * R.val) * R.val.adjugate := by rw [hRTR]
+        _ = R.val.transpose * (R.val * R.val.adjugate) := by rw [Matrix.mul_assoc]
+        _ = R.val.transpose * 1 := by rw [h1]
+        _ = R.val.transpose := Matrix.mul_one _
+    have hadj := Matrix.adjugate_fin_three R.val
+    -- Diagonal cofactors: R₁₁R₂₂ - R₁₂² = R₀₀, etc.
+    have hcof00 : R.val 1 1 * R.val 2 2 - R.val 1 2 ^ 2 = R.val 0 0 := by
+      have h := congr_fun (congr_fun hadj_eq 0) 0
+      rw [hadj] at h; simp [Matrix.transpose_apply] at h
+      -- h : R 1 1 * R 2 2 - R 1 2 * R 2 1 = R 0 0
+      rw [← hsym12] at h; nlinarith
+    have hcof11 : R.val 0 0 * R.val 2 2 - R.val 0 2 ^ 2 = R.val 1 1 := by
+      have h := congr_fun (congr_fun hadj_eq 1) 1
+      rw [hadj] at h; simp [Matrix.transpose_apply] at h
+      -- h : R 0 0 * R 2 2 - R 0 2 * R 2 0 = R 1 1
+      rw [← hsym02] at h; nlinarith
+    have hcof22 : R.val 0 0 * R.val 1 1 - R.val 0 1 ^ 2 = R.val 2 2 := by
+      have h := congr_fun (congr_fun hadj_eq 2) 2
+      rw [hadj] at h; simp [Matrix.transpose_apply] at h
+      -- h : R 0 0 * R 1 1 - R 0 1 * R 1 0 = R 2 2
+      rw [← hsym01] at h; nlinarith
+    -- Step 3: At least one of (1+R₀₀), (1+R₁₁), (1+R₂₂) > 0
+    -- They sum to 2, each ≥ 0
+    have hdiag_sum : (1 + R.val 0 0) + (1 + R.val 1 1) + (1 + R.val 2 2) = 2 := by linarith
+    have hd0 : 0 ≤ 1 + R.val 0 0 := by nlinarith [sq_nonneg (R.val 0 1), sq_nonneg (R.val 0 2)]
+    have hd1 : 0 ≤ 1 + R.val 1 1 := by nlinarith [sq_nonneg (R.val 1 0), sq_nonneg (R.val 1 2)]
+    have hd2 : 0 ≤ 1 + R.val 2 2 := by nlinarith [sq_nonneg (R.val 2 0), sq_nonneg (R.val 2 1)]
+    -- Case split on which diagonal entry gives a positive axis component
+    by_cases h22 : 0 < 1 + R.val 2 2
+    · -- Case 1: 1 + R₂₂ > 0. Set b = √((1+R₂₂)/2), extract c and d from off-diagonals.
+      exact surj_of_trace_neg1_case22 R htr_eq hsym01 hsym02 hsym12
+        hrow0 hrow1 hrow2 hort01 hort02 hort12
+        hcof00 hcof11 hcof22 h22
+    · push_neg at h22
+      have h22_eq : R.val 2 2 = -1 := by linarith
+      -- R₂₂ = -1 → column 2: R₀₂² + R₁₂² = 0 → R₀₂ = R₁₂ = 0
+      -- From hrow2 + h22_eq: R₂₀² + R₂₁² = 0, by symmetry R₀₂ = R₁₂ = 0
+      have hrow2_zero : R.val 2 0 ^ 2 + R.val 2 1 ^ 2 = 0 := by nlinarith
+      have hR20_zero : R.val 2 0 = 0 := by
+        have := sq_nonneg (R.val 2 1); nlinarith [sq_nonneg (R.val 2 0)]
+      have hR21_zero : R.val 2 1 = 0 := by
+        have := sq_nonneg (R.val 2 0); nlinarith [sq_nonneg (R.val 2 1)]
+      have hR02_zero : R.val 0 2 = 0 := by linarith [hsym02]
+      have hR12_zero : R.val 1 2 = 0 := by linarith [hsym12]
+      by_cases h11 : 0 < 1 + R.val 1 1
+      · -- Case 2: R₂₂ = -1 and 1 + R₁₁ > 0
+        exact surj_of_trace_neg1_case11 R htr_eq hsym01 hsym02 hsym12
+          hrow0 hort01 hcof22 h22_eq hR02_zero hR12_zero h11
+      · push_neg at h11
+        have h11_eq : R.val 1 1 = -1 := by linarith
+        -- Case 3: R₂₂ = -1, R₁₁ = -1 → R₀₀ = 1
+        have h00_eq : R.val 0 0 = 1 := by linarith
+        -- R₀₁ = 0 from row 0 norm: 1 + R₀₁² + 0 = 1
+        have hR01_zero : R.val 0 1 = 0 := by nlinarith [sq_nonneg (R.val 0 1)]
+        -- R = diag(1, -1, -1). Preimage: su2OfQuat 0 0 0 1
+        have hunit : (0:ℝ) ^ 2 + (0:ℝ) ^ 2 + (0:ℝ) ^ 2 + (1:ℝ) ^ 2 = 1 := by norm_num
+        -- Construct SU(2) element and show it maps to R = diag(1,-1,-1)
+        refine ⟨su2OfQuat 0 0 0 1 hunit, Subtype.ext ?_⟩
+        show adjointMatrix (su2OfQuat 0 0 0 1 hunit) = R.val
+        rw [adjointMatrix_su2OfQuat]
+        -- All R entries are known: R₀₀=1, R₁₁=-1, R₂₂=-1, off-diags=0
+        have hR10 : R.val 1 0 = 0 := by linarith [hsym01]
+        have hR20 : R.val 2 0 = 0 := by linarith [hsym02]
+        have hR21 : R.val 2 1 = 0 := by linarith [hsym12]
+        ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.of_apply] <;>
+          linarith [h00_eq, h11_eq, h22_eq, hR01_zero, hR02_zero, hR12_zero,
+                    hR10, hR20, hR21]
 
 /-- There exists a surjective group homomorphism SU(2) → SO(3) whose kernel
     has exactly two elements ({±I}). This is the double cover of SO(3) by SU(2).
