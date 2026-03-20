@@ -25,12 +25,12 @@ The dashboard must be fast, readable, and usable on any device — it's the publ
 ### Active
 
 - [ ] Mobile-responsive layout across all views (graph, live, learn)
-- [ ] Dark/light mode theme with system preference detection and manual toggle
+- [x] Dark/light mode theme with system preference detection and manual toggle — Validated in Phase 06
 - [ ] Fix layout blank space on left side of graph view
-- [ ] Fix SVG animation CPU spike (rainbow-flow, node-spin-color, ant swarm)
-- [ ] Code architecture: split monolithic 5400-line file into logical modules
+- [x] Fix SVG animation CPU spike (rainbow-flow, node-spin-color, ant swarm) — Validated in Phase 06
+- [x] Code architecture: split monolithic 5400-line file into logical modules — Validated in Phase 05
 - [ ] Accessibility: ARIA labels, keyboard navigation, focus management
-- [ ] Performance: optimize font loading, CDN dependencies, caching headers
+- [x] Performance: optimize font loading, CDN dependencies, caching headers — Validated in Phase 06
 - [ ] SEO/sharing: OpenGraph meta tags for link previews
 
 ### Out of Scope
@@ -52,11 +52,11 @@ The dashboard must be fast, readable, and usable on any device — it's the publ
 
 **Known issues:**
 - Only 4 `@media` queries, mostly hiding elements rather than reflowing
-- No light theme — hardcoded `#0d0d0d` dark background
-- `rainbow-flow` animates `stroke-dashoffset` continuously on SVG paths
-- `node-spin-color` cycles fill colors via keyframes on graph nodes
-- 3 elaborate ant swarm animations with `will-change` and 120s+ durations
-- External CDN loads: JetBrains Mono font, DOMPurify, KaTeX
+- ~~No light theme~~ — Phase 06: dark/light/auto with system detection and 3-state toggle
+- ~~`rainbow-flow` animates `stroke-dashoffset`~~ — Phase 06: rewritten to opacity-only GPU-composited
+- ~~`node-spin-color` cycles fill colors~~ — Phase 06: rewritten to opacity pulse
+- ~~3 elaborate ant swarm animations with `will-change`~~ — Phase 06: `will-change: left` removed
+- ~~External CDN loads blocking first paint~~ — Phase 06: font async, DOMPurify deferred
 - No OG meta tags, no ARIA attributes
 
 **Deploy:** `make deploy` via Cloudflare API + 1Password auth
@@ -64,7 +64,7 @@ The dashboard must be fast, readable, and usable on any device — it's the publ
 ## Constraints
 
 - **Platform**: Cloudflare Worker — must stay within Worker size limits and APIs
-- **No framework**: Vanilla JS, no build step, no bundler
+- **No framework**: Vanilla JS, esbuild for module bundling (Phase 05)
 - **Backward compatible**: All existing API endpoints must continue working (sync scripts depend on them)
 - **Deploy process**: `make deploy` must continue to work unchanged
 
@@ -78,4 +78,4 @@ The dashboard must be fast, readable, and usable on any device — it's the publ
 | Keep vanilla JS Worker architecture | No build step, instant deploy, Worker-native | — Pending |
 
 ---
-*Last updated: 2026-03-19 after v2.0 milestone start*
+*Last updated: 2026-03-20 after Phase 06 completion*
