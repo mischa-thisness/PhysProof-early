@@ -15,11 +15,11 @@
 
 ### Mobile
 
-- [ ] **MOBILE-01**: All views are usable on screens down to 375px width (iPhone SE)
+- [x] **MOBILE-01**: All views are usable on screens down to 375px width (iPhone SE)
 - [ ] **MOBILE-02**: Graph view adapts layout for mobile (stacked or drawer-based detail panel)
-- [ ] **MOBILE-03**: Navigation is accessible on mobile (no hidden-by-default critical controls)
-- [ ] **MOBILE-04**: Touch targets are at least 44x44px on interactive elements
-- [ ] **MOBILE-05**: Layout has no blank space or overflow issues on any viewport width
+- [x] **MOBILE-03**: Navigation is accessible on mobile (no hidden-by-default critical controls)
+- [x] **MOBILE-04**: Touch targets are at least 44x44px on interactive elements
+- [x] **MOBILE-05**: Layout has no blank space or overflow issues on any viewport width
 
 ### Performance
 
@@ -89,11 +89,11 @@
 | PERF-01 | Phase 06 | Complete |
 | PERF-03 | Phase 06 | Complete |
 | PERF-04 | Phase 06 | Complete |
-| MOBILE-01 | Phase 07 | Pending |
+| MOBILE-01 | Phase 07 | Complete |
 | MOBILE-02 | Phase 07 | Pending |
-| MOBILE-03 | Phase 07 | Pending |
-| MOBILE-04 | Phase 07 | Pending |
-| MOBILE-05 | Phase 07 | Pending |
+| MOBILE-03 | Phase 07 | Complete |
+| MOBILE-04 | Phase 07 | Complete |
+| MOBILE-05 | Phase 07 | Complete |
 | A11Y-01 | Phase 08 | Pending |
 | A11Y-02 | Phase 08 | Pending |
 | A11Y-03 | Phase 08 | Pending |
