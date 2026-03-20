@@ -170,11 +170,11 @@ This phase does NOT introduce new colors. All new components use existing CSS cu
 | SVG graph | `display: none` on phone (`.graph-wrap { display: none }`) |
 | Data source | Existing `NODES` array grouped by `node.phase`, using `PHASE_NAMES` |
 | **Focal point** | **Phase-grouped list with status colors drawing the eye to open-sorry items. Status dots and status text use `getNodeStyle(node).stroke` -- amber/red nodes with open sorrys create visual hotspots against the neutral list background, naturally guiding the user to items needing attention.** |
-| Phase header | Sticky, `var(--bg2)` background, 10px uppercase 600-weight text, `var(--text3)` color |
+| Phase header | Sticky, `var(--bg2)` background, 9px uppercase 600-weight text, `var(--text3)` color |
 | Phase header padding | `8px 12px` |
 | Item height | `min-height: 44px` (touch target) |
 | Item padding | `8px 12px` |
-| Item layout | Flex row: status dot (8px circle) + name (12px) + status text (10px, 600-weight) |
+| Item layout | Flex row: status dot (8px circle) + name (12px) + status text (9px, 600-weight) |
 | Item separator | `1px solid color-mix(in srgb, var(--heading-color) 3%, transparent)` (matches existing event border) |
 | Status dot color | `getNodeStyle(node).stroke` (reuses existing node coloring) |
 | Status text | "done" / "{N} sorry" / status string |
