@@ -11,7 +11,7 @@
 - [x] **REF-02**: Reference scanner script extracts REFERENCES from all lean files and outputs structured JSON
 - [x] **REF-03**: Scanner integrates with `make end` pipeline (runs after sorry-scan, before dashboard sync)
 - [x] **REF-04**: References stored in KV and served via existing `/api/references` endpoint
-- [ ] **REF-05**: Node detail panel displays typed reference badges with clickable links and relevance text
+- [x] **REF-05**: Node detail panel displays typed reference badges with clickable links and relevance text
 - [ ] **REF-06**: AI-generated narrative (Claude Opus 4.6) connects each file's formalization to its research references
 - [ ] **REF-07**: Narratives generated via separate `make narratives` command (not inside `make end`)
 - [ ] **REF-08**: Generated narratives cached in KV and displayed in node detail panel
@@ -49,7 +49,7 @@
 | REF-02 | Phase 09 | Complete |
 | REF-03 | Phase 09 | Complete |
 | REF-04 | Phase 09 | Complete |
-| REF-05 | Phase 10 | Pending |
+| REF-05 | Phase 10 | Complete |
 | REF-06 | Phase 11 | Pending |
 | REF-07 | Phase 11 | Pending |
 | REF-08 | Phase 11 | Pending |

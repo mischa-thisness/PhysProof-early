@@ -65,7 +65,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 10-01-PLAN.md — Reference badge rendering in detail panel (CSS + renderDetail refData.files wiring)
+- [x] 10-01-PLAN.md — Reference badge rendering in detail panel (CSS + renderDetail refData.files wiring)
 - [ ] 10-02-PLAN.md — Graph blank space fix, dynamic OG image, font self-hosting, touch pan/zoom
 
 ### Phase 11: AI Narratives
@@ -93,7 +93,7 @@ Phases execute in numeric order: 09 -> 10 -> 11
 | 01-04 | v1.0 | 11/11 | Complete | 2026-03-18 |
 | 05-08 | v2.0 | 8/8 | Complete | 2026-03-20 |
 | 09. Reference Infrastructure | v3.0 | 2/2 | Complete | 2026-03-20 |
-| 10. Dashboard References + Polish | v3.0 | 0/2 | Not started | - |
+| 10. Dashboard References + Polish | v3.0 | 1/2 | In progress | - |
 | 11. AI Narratives | v3.0 | 0/2 | Not started | - |
 
 ---
