@@ -181,4 +181,51 @@ export const COMPONENT_CSS = `
     bottom: 52px;
   }
 }
+
+/* === Stats Collapse (phone only) === */
+.pp-stats-extra { /* Visible by default on desktop/tablet */ }
+.pp-stats-toggle { display: none; }
+@media (max-width: 599px) {
+  .pp-stats-extra { display: none; }
+  .pp-stats-extra.expanded { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+  .pp-stats-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    color: var(--text3);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2px 8px;
+    min-height: 44px;
+    min-width: 44px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+}
+
+/* === Search Collapse (phone only) === */
+.search-bar-phone-toggle { display: none; }
+@media (max-width: 599px) {
+  .search-bar.collapsed input { display: none; }
+  .search-bar.collapsed { width: auto; }
+  .search-bar-phone-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+    color: var(--text4);
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .search-bar-phone-toggle:hover { color: var(--amber); border-color: var(--amber); }
+  .search-bar.expanded .search-bar-phone-toggle { display: none; }
+  .search-bar.collapsed button:not(.search-bar-phone-toggle) { display: none; }
+}
 `;

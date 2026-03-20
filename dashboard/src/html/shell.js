@@ -769,7 +769,7 @@ function renderHeaderHtml(navHtml) {
     + '<div class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative">'
     + '<canvas id="stickbug-canvas" width="420" height="120" style="position:absolute;bottom:calc(100% - 4px);right:-96px;pointer-events:none;z-index:10;transform:scale(1.15);transform-origin:bottom right"></canvas>'
     + '<a href="https://adam.math.hhu.de/#/g/leanprover-community/nng4" target="_blank" rel="noopener" class="stickbug-speech">Let\\u2019s lean into Natural Numbers!</a>'
-    + '<div class="search-bar"><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn">\u2315</button></div>'
+    + '<div class="search-bar"><button class="search-bar-phone-toggle" id="search-phone-toggle" type="button">&#128269;</button><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn">\u2315</button></div>'
     + navHtml + '</div>'
     + '</div>';
 }
@@ -1186,11 +1186,17 @@ function renderStats() {
   if (blockedCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--gray)">' + blockedCount + '</div><div class="pp-stat-label">blocked</div></div>'; }
   if (stuckCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--red)">' + stuckCount + '</div><div class="pp-stat-label">stuck</div></div>'; }
   if (inProgressCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--blue)">' + inProgressCount + '</div><div class="pp-stat-label">in progress</div></div>'; }
-  html += sep;
+
+  // Stats toggle button (visible on phone only via CSS)
+  html += '<button class="pp-stats-toggle" id="stats-toggle-btn">more</button>';
+
+  // Extra stats wrapped for phone collapse
+  var extraHtml = '<div class="pp-stats-extra">';
+  extraHtml += sep;
 
   // 3. Velocity
-  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--purple)">' + velocity + '</div><div class="pp-stat-label">proofs / session</div></div>';
-  html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
+  extraHtml += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--purple)">' + velocity + '</div><div class="pp-stat-label">proofs / session</div></div>';
+  extraHtml += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
 
   // 4. Last activity + build status
   var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
@@ -1202,14 +1208,29 @@ function renderStats() {
   var buildStatus = (appData.state && appData.state.build_status) || 'unknown';
   if (latestTime) {
     var bsColor = buildStatus === 'clean' ? 'var(--green)' : 'var(--red)';
-    html += sep;
-    html += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">Last activity ' + relTime(latestTime) + ' | build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span></div></div>';
+    extraHtml += sep;
+    extraHtml += '<div class="pp-stat"><div class="pp-stat-label" style="font-size:10px">Last activity ' + relTime(latestTime) + ' | build: <span style="color:' + bsColor + '">' + esc(buildStatus) + '</span></div></div>';
   }
+
+  extraHtml += '</div>';
+  html += extraHtml;
 
   html += '</div>';
 
   var target = document.getElementById('stats-inline') || document.getElementById('stats-row');
   if (target) target.innerHTML = html;
+
+  // Bind stats toggle
+  var statsToggle = document.getElementById('stats-toggle-btn');
+  if (statsToggle) {
+    statsToggle.addEventListener('click', function() {
+      var extra = document.querySelector('.pp-stats-extra');
+      if (extra) {
+        extra.classList.toggle('expanded');
+        statsToggle.textContent = extra.classList.contains('expanded') ? 'less' : 'more';
+      }
+    });
+  }
 }
 
 // ============================================================
@@ -2497,6 +2518,27 @@ function bindSearchBar() {
     input.addEventListener('keydown', function(e) {
       if (e.key === 'Enter') performSearch(input.value);
       if (e.key === 'Escape' && _searchMode) { clearSearch(); e.stopPropagation(); }
+    });
+  }
+
+  // Search collapse for phone
+  var searchBar = document.querySelector('.search-bar');
+  var searchPhoneToggle = document.getElementById('search-phone-toggle');
+  var searchInput = searchBar ? searchBar.querySelector('input') : null;
+  if (searchBar && searchPhoneToggle && searchInput) {
+    // Start collapsed on phone (CSS handles visibility)
+    searchBar.classList.add('collapsed');
+    searchPhoneToggle.addEventListener('click', function() {
+      searchBar.classList.remove('collapsed');
+      searchBar.classList.add('expanded');
+      searchInput.style.display = '';
+      searchInput.focus();
+    });
+    searchInput.addEventListener('blur', function() {
+      if (!searchInput.value) {
+        searchBar.classList.remove('expanded');
+        searchBar.classList.add('collapsed');
+      }
     });
   }
 }
