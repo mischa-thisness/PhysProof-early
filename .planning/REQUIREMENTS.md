@@ -30,10 +30,10 @@
 
 ### Accessibility
 
-- [ ] **A11Y-01**: All interactive elements have ARIA labels or accessible names
-- [ ] **A11Y-02**: Modals trap focus and restore focus on close
+- [x] **A11Y-01**: All interactive elements have ARIA labels or accessible names
+- [x] **A11Y-02**: Modals trap focus and restore focus on close
 - [ ] **A11Y-03**: User can navigate graph nodes via keyboard (arrow keys or tab)
-- [ ] **A11Y-04**: Skip-navigation link allows jumping past header to main content
+- [x] **A11Y-04**: Skip-navigation link allows jumping past header to main content
 
 ### Architecture
 
@@ -94,10 +94,10 @@
 | MOBILE-03 | Phase 07 | Complete |
 | MOBILE-04 | Phase 07 | Complete |
 | MOBILE-05 | Phase 07 | Complete |
-| A11Y-01 | Phase 08 | Pending |
-| A11Y-02 | Phase 08 | Pending |
+| A11Y-01 | Phase 08 | Complete |
+| A11Y-02 | Phase 08 | Complete |
 | A11Y-03 | Phase 08 | Pending |
-| A11Y-04 | Phase 08 | Pending |
+| A11Y-04 | Phase 08 | Complete |
 | SEO-01 | Phase 08 | Pending |
 | SEO-02 | Phase 08 | Pending |
 

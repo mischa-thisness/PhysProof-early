@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Dashboard Overhaul
 current_phase: 08
-current_plan: Not started
-status: planning
-stopped_at: Phase 8 context gathered
-last_updated: "2026-03-20T16:56:58.203Z"
+current_plan: 2
+status: executing
+stopped_at: Completed 08-01-PLAN.md
+last_updated: "2026-03-20T17:28:30Z"
 progress:
   total_phases: 4
   completed_phases: 3
-  total_plans: 6
-  completed_plans: 6
-  percent: 100
+  total_plans: 8
+  completed_plans: 7
+  percent: 88
 ---
 
 # Session State
@@ -28,10 +28,10 @@ See: .planning/PROJECT.md (updated 2026-03-19)
 
 **Milestone:** v2.0 Dashboard Overhaul
 **Current phase:** 08
-**Current Plan:** Not started
-**Status:** Ready to plan
+**Current Plan:** 2
+**Status:** Executing Phase 08
 
-Progress: [██████████] 100%
+Progress: [████████░░] 88%
 
 ## Performance Metrics
 
@@ -97,11 +97,17 @@ Progress: [██████████] 100%
 - [Phase 07]: Live feed split into Live + Journals tabs for better mobile navigation
 - [Phase 07]: Footer hidden on phone to save vertical space
 
+| Phase 08 P01 | 13min | 2 tasks | 3 files |
+
+- [Phase 08]: JS keydown handler for focus trapping over inert attribute (explicit, works with sibling modals)
+- [Phase 08]: openModal/closeModal API centralizes focus trap wiring for all 9 modals
+- [Phase 08]: Drawer gets own Escape handler in initDrawer (trapFocus Escape tries .modal-close which drawer lacks)
+
 ## Blockers/Concerns
 
 None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-20T16:56:58.201Z
-Stopped at: Phase 8 context gathered
+Last session: 2026-03-20T17:28:30Z
+Stopped at: Completed 08-01-PLAN.md
