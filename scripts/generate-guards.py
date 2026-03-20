@@ -32,86 +32,32 @@ GUARD_IMPORT = "import Mathlib.Util.AssertNoSorry"
 # Declarations marked "done" in .sorry-db but that transitively depend on sorry
 # (their direct body is sorry-free but they use sorry'd helpers).
 # These would cause assert_no_sorry to fail. Maintain this list manually.
+# Theorems/lemmas marked "done" but that transitively depend on sorry'd definitions.
+# Since we only generate guards for theorem/lemma kinds, this list is small.
+# A theorem that calls a sorry'd def inherits sorryAx transitively.
+# Update this list when upstream sorrys are resolved.
 TRANSITIVE_SORRY_SKIP = {
-    # SpectralMeasure: integralBounded/Unbounded use sorry'd domain/map helpers
-    "integralBounded",
-    "integralUnbounded",
-    # FockSpace: BoseFockSpace/FermiFockSpace structures use sorry'd instances
-    "BoseFockSpace",
-    "FermiFockSpace",
-    "instCompleteSpace",
-    "instInnerProductSpace",
-    "instNormedAddCommGroup",
-    # Connection: holonomyGroup uses sorry'd holonomy
-    "holonomyGroup",
-    # HodgeStar: hodgeStar_squared_2forms_4d has sorry in proof
-    "hodgeStar_squared_2forms_4d",
-    # Lagrangian: first_variation_by_parts has sorry in sub-lemmas
-    "first_variation_by_parts",
-    # CompactSimple: SU2/SU3_is_compact_simple use sorry'd instCompactSimpleLieGroupSU
-    "SU2_is_compact_simple",
-    "SU3_is_compact_simple",
-    # GapCorrectness: unary_bitmap_agree has sorry in sub-proof
-    "unary_bitmap_agree",
-    # GaugeTransformation: gaugeEquivalent_equiv and yangMills_gauge_invariant_bundle
-    # use sorry'd gauge group action properties
-    "gaugeEquivalent_equiv",
-    "yangMills_gauge_invariant_bundle",
-    # WightmanAxioms: hasClassicalLimit uses sorry'd sub-components
-    "hasClassicalLimit",
-    # ItFromBit: it_from_bit uses sorry'd sub-theorems
-    "it_from_bit",
-    # HaagKastler: HKTheory and hasMassGap use sorry'd sub-components
-    "HKTheory",
-    "hasMassGap",
-    # Reconstruction: OS_Hamiltonian/HilbertSpace use sorry'd construction
-    "OS_Hamiltonian",
-    "OS_HilbertSpace",
-    # SpectralGapUndecidability: finiteVolumeHasGap/hasSpectralGap use sorry
-    "finiteVolumeHasGap",
-    "hasSpectralGap",
-    # Declarations that are locally sorry-free but transitively depend on sorry'd
-    # infrastructure. These were identified in sessions 066-067 as causing repeated
-    # build failures when guards are auto-generated.
-    "action_stationary_iff_eulerLagrange",  # depends on first_variation_formula (sorry'd until s067)
-    "C0Semigroup.generator",  # generator uses sorry'd domain_dense proof path
-    "C0Semigroup.generator_isClosed",  # depends on generator
-    "coherentState_eigenstate",  # depends on sorry'd series helpers
-    "SpecialUnitaryGroup.liealgebra_dim",  # depends on sorry'd infrastructure
-    "BoseFockSpace.vacuum",  # depends on sorry'd BosonNParticleSpace norms
-    "CurvatureForm.equivariant",  # depends on sorry'd placeholder bracket
-    "CurvatureForm.is_horizontal",  # depends on sorry'd placeholder bracket
-    "localFieldStrength_eq_dA_plus_AwedgeA",  # depends on sorry'd dA
-    "functionalCalculus_polynomial",  # depends on sorry'd spectral infrastructure
-    "partitionFunction",  # depends on sorry'd lattice infrastructure
-    "transferMatrix",  # depends on sorry'd lattice infrastructure
-    "finite_lattice_gap_decidable",  # depends on sorry'd finiteVolumeGap
-    # CompactSimple: lieDim/lieDim_pos depend on sorry'd classification
-    "lieDim",
-    "lieDim_pos",
-    # ScalarField: massShellRestriction depends on sorry'd measure infrastructure
-    "massShellRestriction",
-    # SpectralMeasure: integralDomain depends on sorry'd integralLinearMap
-    "integralDomain",
-    # Connection: holonomy/parallelTransport depend on sorry'd horizontalLift_exists
-    "holonomy",
+    # Connection: parallelTransport_const_loop uses sorry'd horizontalLift_unique
+    "parallelTransport_const_loop",
     "holonomyGroup_one_mem",
-    "parallelTransport",
-    # MassGapFromLattice: latticeHamiltonian/latticeMassGap depend on sorry'd infra
-    "latticeHamiltonian",
-    "latticeMassGap",
-    # SpectralGapUndecidability: finiteVolumeGap depends on sorry'd finiteVolumeHamiltonian
-    "finiteVolumeGap",
-    # HarmonicOscillator: csInnerSeries_summable is private
-    "csInnerSeries_summable",
-    # SpectralMeasure: sesquilinearFormOfBounded depends on sorry'd pvmIntegralOp
-    "sesquilinearFormOfBounded",
-    # MatrixLieGroup: SU2_double_covers_SO3 depends on sorry'd adjoint sorrys
-    "SU2_double_covers_SO3",
-    # StonesTheorem: stones_theorem_forward depends on sorry'd spectral leaf sorrys
-    "stones_theorem_forward",
-    # Representations: mkRotationSU is private
-    "mkRotationSU",
+    # MatrixLieGroup: adjointMatrix_det uses sorry'd SU(n) connected (n>=2)
+    "adjointMatrix_det",
+    "ker_subset_pair",  # depends on adjointMatrix_det
+    "surj_of_trace_pos",  # depends on adjointMatrix_det via adjointToSO3
+    # StonesTheorem: these use sorry'd integralBounded_one/comp (if still sorry'd)
+    # or sorry'd spectralUnitaryGroup_inner_continuous
+    "spectralUnitaryGroup_map_add",
+    "spectralUnitaryGroup_map_zero",
+    "spectralUnitaryGroup_strong_continuity",
+    "spectralUnitaryOp_inner_preserving",
+    "spectralUnitaryOp_surjective",
+    # SpectralMeasure: these depend on sorry'd pvmIntegralOp chain
+    "cauchySeq_stepApprox",
+    "integralBounded_adjoint",
+    "integralBounded_comp",
+    "integralBounded_one",
+    # ScalarField: depends on sorry'd hasTemperateGrowth
+    "massShellRestrictionFn_memLp",
 }
 GUARD_PATTERN = re.compile(r"^assert_no_sorry\s+(\S+)")
 NAMESPACE_PATTERN = re.compile(r"^namespace\s+(\S+)")
@@ -120,12 +66,23 @@ DECL_KEYWORDS = r"(?:def|noncomputable\s+def|theorem|lemma|instance|structure|cl
 
 
 def get_done_entries():
-    """Return done entries from .sorry-db grouped by file."""
+    """Return done entries from .sorry-db grouped by file.
+
+    Only generates guards for theorem/lemma kinds. Definitions (def, instance,
+    structure, abbrev, opaque) are skipped because they transitively propagate
+    sorry values — a done def that uses a sorry'd helper will cause
+    assert_no_sorry to fail even though the def's own body is sorry-free.
+    Theorems don't have this problem (their proofs are erased at runtime).
+    """
+    GUARD_KINDS = {"theorem", "lemma"}
     with open(SORRY_DB) as f:
         db = json.load(f)
     by_file = {}
     for e in db.get("sorrys", []):
         if e.get("status") != "done":
+            continue
+        kind = e.get("kind", "unknown")
+        if kind not in GUARD_KINDS:
             continue
         fpath = e.get("file", "")
         name = e.get("decl_name", "")

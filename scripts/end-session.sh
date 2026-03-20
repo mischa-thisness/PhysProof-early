@@ -20,6 +20,14 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
+# Verify we're on main — never run make end from a worktree branch
+CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+if [ "$CURRENT_BRANCH" != "main" ]; then
+    echo "ERROR: You are on branch '$CURRENT_BRANCH', not main"
+    echo "       Switch to main first: git checkout main"
+    exit 1
+fi
+
 MSG=${1:-"session update"}
 
 # Ensure session_end event is always emitted, even if a step fails
@@ -135,19 +143,31 @@ else
     cat .claude-update-errors | head -5 | sed 's/^/    /'
 fi
 
-# ── 5. Bridge sessions ──
+# ── 5. Bridge sessions + verify journal exists ──
 echo "-> [5/11] Bridging session journals..."
-python3 scripts/bridge-journals.py 2>/dev/null || true
+python3 scripts/bridge-journals.py 2>&1 | head -5 | sed 's/^/  /' || true
 
 LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
 if [ -n "$LATEST_JOURNAL" ]; then
     echo "  Latest: $LATEST_JOURNAL ($(wc -c < "$LATEST_JOURNAL" | tr -d ' ') bytes)"
 fi
 
+# Extract expected session number from latest journal
+EXPECTED_SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "0")
+# Check the journal was written this session (within last 2 hours)
+if [ -n "$LATEST_JOURNAL" ]; then
+    JOURNAL_AGE=$(( $(date +%s) - $(stat -c%Y "$LATEST_JOURNAL" 2>/dev/null || echo 0) ))
+    if [ "$JOURNAL_AGE" -gt 7200 ]; then
+        echo "  ⚠ WARNING: Latest journal ($LATEST_JOURNAL) is $(( JOURNAL_AGE / 3600 ))h old"
+        echo "    Did you forget to write JOURNAL/session-NNN.md this session?"
+        echo "    (Continuing anyway — but the dashboard journal list may be incomplete)"
+    fi
+fi
+
 # ── 6. Git commit + push ──
 echo "-> [6/11] Committing..."
-git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db JOURNAL/ JOURNAL/session-*.md scripts/ dashboard/ dashboard-v2/ \
-    Makefile lakefile.toml lean-toolchain PhysProof.lean README.md \
+git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db JOURNAL/ JOURNAL/session-*.md scripts/ dashboard/ dashboard-v2/ \
+    Makefile lakefile.toml lean-toolchain PhysProof.lean README.md .gitignore \
     .claude/sessions/ docs/ .devlog/ 2>/dev/null || true
 COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && echo "  Committed" || {
     if echo "$COMMIT_OUTPUT" | grep -q "nothing to commit"; then

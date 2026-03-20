@@ -80,8 +80,11 @@ for p in proofs[:12]:
 PYEOF
 )
 
-# Session count
-SESSION_COUNT=$(ls JOURNAL/session-*.md 2>/dev/null | wc -l | tr -d ' ')
+# Session count — use highest session number from filenames, not file count
+# (more robust: handles gaps, counts from the latest session ID)
+SESSION_COUNT=$(ls JOURNAL/session-*.md 2>/dev/null | grep -oE '[0-9]+' | sort -n | tail -1 || echo "0")
+SESSION_COUNT="${SESSION_COUNT##0}"  # strip leading zeros
+SESSION_COUNT="${SESSION_COUNT:-0}"
 
 # Next priority — from latest journal's next-session section (multiple header variants)
 NEXT_PRIORITY=$(python3 -c "
