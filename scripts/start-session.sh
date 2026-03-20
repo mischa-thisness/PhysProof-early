@@ -4,79 +4,122 @@
 #
 # Generates .session-briefing.md with everything Claude Code needs
 # to pick up where the last session left off.
+#
+# Step order is optimized: slow/gating steps first, fast steps after.
+# Independent steps 5-8 run in PARALLEL via temp files + background jobs.
+# With 1M context, the briefing is COMPREHENSIVE — no truncation.
 
 set -euo pipefail
 
 mkdir -p JOURNAL
 
-# Determine session number (find highest existing, not count of files)
+# ── Temp file cleanup ─────────────────────────────────────────────────
+TMPDIR_SESSION=$(mktemp -d /tmp/physproof-session-XXXXXX)
+trap 'rm -rf "$TMPDIR_SESSION"' EXIT
+
+# ── Determine session number ──────────────────────────────────────────
 SESSION_NUM=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sed 's/.*session-0*//' | sed 's/\.md//' | sort -n | tail -1 || echo 0)
 SESSION_NUM=${SESSION_NUM:-0}
 SESSION_NUM=$((SESSION_NUM + 1))
 SESSION_ID=$(printf '%03d' $SESSION_NUM)
 SESSION_FILE="JOURNAL/session-${SESSION_ID}.md"
+START_TIME=$(date +%s)
 
 echo "+==========================================+"
 echo "|   PhysProof Session $SESSION_ID                 |"
 echo "+==========================================+"
 
-# 1. Audit scan
-echo "-> Running audit scan..."
-if ! bash scripts/audit-scan.sh 2>.audit-scan-errors; then
-    echo "  (audit scan failed — see .audit-scan-errors)"
+# ══════════════════════════════════════════════════════════════════════
+# STEP 1: BUILD (slowest step, gates everything — run first)
+#
+# BUILD CACHE: Skip if no .lean files changed since last clean build.
+# The cache marker is .build-clean-stamp — touched after each clean build.
+# ══════════════════════════════════════════════════════════════════════
+echo "-> [1/10] Building project..."
+
+BUILD_CACHED=false
+if [ -f .build-clean-stamp ]; then
+    STAMP_MTIME=$(stat -c %Y .build-clean-stamp 2>/dev/null || stat -f %m .build-clean-stamp 2>/dev/null || echo 0)
+    NEWEST_LEAN=$(find PhysProof/ -name '*.lean' -newer .build-clean-stamp -print -quit 2>/dev/null || true)
+    LAKEFILE_CHANGED=$(find . -maxdepth 1 -name 'lakefile.*' -newer .build-clean-stamp -print -quit 2>/dev/null || true)
+    TOOLCHAIN_CHANGED=$(find . -maxdepth 1 -name 'lean-toolchain' -newer .build-clean-stamp -print -quit 2>/dev/null || true)
+    if [ -z "$NEWEST_LEAN" ] && [ -z "$LAKEFILE_CHANGED" ] && [ -z "$TOOLCHAIN_CHANGED" ]; then
+        BUILD_CACHED=true
+        echo "   Build cache hit — no .lean/lakefile/toolchain changes since last clean build"
+    fi
 fi
 
-# 2. Vacuous scan
-echo "-> Running vacuous scan..."
+if [ "$BUILD_CACHED" = false ]; then
+    BUILD_OUT=$(lake build 2>&1 || true)
+    ERRORS=$(echo "$BUILD_OUT" | grep -c "error:" 2>/dev/null || true)
+    BUILD_ERRORS=""
+    if [ "$ERRORS" -gt 0 ]; then
+        # Capture ALL build errors
+        BUILD_ERRORS=$(echo "$BUILD_OUT" | grep -B1 -A5 "error:")
+    else
+        # Clean build — touch the cache stamp
+        touch .build-clean-stamp
+    fi
+else
+    ERRORS=0
+    BUILD_ERRORS=""
+    BUILD_OUT="(cached — skipped)"
+fi
+echo "   Build: $([ "$ERRORS" -eq 0 ] && echo "clean" || echo "$ERRORS errors")"
+
+# ══════════════════════════════════════════════════════════════════════
+# STEP 2: SORRY SCAN (fast, needed for stats + targets)
+# ══════════════════════════════════════════════════════════════════════
+echo "-> [2/10] Scanning sorry's..."
+SORRY_SCAN_ERR=""
+if ! bash scripts/sorry-scan.sh 2>.sorry-scan-errors; then
+    SORRY_SCAN_ERR=$(cat .sorry-scan-errors 2>/dev/null || echo "unknown error")
+    echo "   (scan failed: $SORRY_SCAN_ERR)"
+fi
+
+# ══════════════════════════════════════════════════════════════════════
+# STEP 3: STATS (from sorry-db, needed for briefing header + terminal)
+# ══════════════════════════════════════════════════════════════════════
+echo "-> [3/10] Computing stats..."
+SORRY_COUNT=$(grep -rc 'sorry' --include='*.lean' PhysProof/ 2>/dev/null | awk -F: '{s+=$2}END{print s}' || echo "?")
+
+STATS=$(python3 -c "
+import json
+try:
+    with open('.sorry-db') as f:
+        s = json.load(f).get('stats', {})
+    print(f\"{s.get('total','?')}|{s.get('done','?')}|{s.get('ready','?')}|{s.get('blocked','?')}|{s.get('stuck','?')}\")
+except: print('?|?|?|?|?')
+" 2>/dev/null || echo "?|?|?|?|?")
+IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
+
+# ══════════════════════════════════════════════════════════════════════
+# STEP 4: INTEGRITY CHECK (audit scan + vacuous scan + axiom trace)
+# Combined into one section for the briefing.
+# Skip axiom trace if build is broken (would fail anyway).
+# ══════════════════════════════════════════════════════════════════════
+echo "-> [4/10] Running integrity checks..."
+
+# 4a. Audit scan (@audit tags → .audit-db) — single invocation, capture stats output
+AUDIT_SUMMARY=$(bash scripts/audit-scan.sh --stats 2>"$TMPDIR_SESSION/audit-errors" || true)
+if [ -s "$TMPDIR_SESSION/audit-errors" ]; then
+    AUDIT_ERR_CONTENT=$(cat "$TMPDIR_SESSION/audit-errors")
+    # Only flag as failed if no stats output was produced
+    if [ -z "$AUDIT_SUMMARY" ]; then
+        AUDIT_SUMMARY="(audit scan failed: $AUDIT_ERR_CONTENT)"
+    fi
+fi
+
+# 4b. Vacuous scan
 VACUOUS_OUT=$(python3 scripts/detect-vacuous.py --summary 2>/dev/null || echo "(vacuous scan failed)")
 
-# 3. Scan sorrys
-echo "-> Scanning sorry's..."
-if ! bash scripts/sorry-scan.sh 2>.sorry-scan-errors; then
-    echo "  (scan failed — see .sorry-scan-errors)"
-fi
+# 4c. Axiom trace on milestone theorems (only if build is clean)
+AXIOM_TRACE=""
+if [ "$ERRORS" -eq 0 ]; then
+    echo "   Tracing axioms on milestone theorems..."
+    AXIOM_TRACE=$(python3 -c "
+import subprocess, re, tempfile, os
 
-# 4. Stale sorry-db check
-echo "-> Checking sorry-db freshness..."
-SORRY_DB_STALE=""
-if [ -f .sorry-db ]; then
-    DB_MTIME=$(stat -c %Y .sorry-db 2>/dev/null || stat -f %m .sorry-db 2>/dev/null || echo 0)
-    NEWEST_LEAN=$(find PhysProof/ -name '*.lean' -printf '%T@\n' 2>/dev/null | sort -n | tail -1 | cut -d. -f1 || echo 0)
-    if [ "$NEWEST_LEAN" -gt "$DB_MTIME" ] 2>/dev/null; then
-        SORRY_DB_STALE="⚠️ .sorry-db is older than newest .lean file — sorry scan may be stale"
-    fi
-else
-    SORRY_DB_STALE="⚠️ .sorry-db does not exist — run make scan"
-fi
-
-# 5. Build
-echo "-> Building project..."
-BUILD_OUT=$(lake build 2>&1 || true)
-ERRORS=$(echo "$BUILD_OUT" | grep -c "error:" 2>/dev/null || true)
-BUILD_ERRORS=""
-if [ "$ERRORS" -gt 0 ]; then
-    BUILD_ERRORS=$(echo "$BUILD_OUT" | grep -A2 "error:" | head -60)
-fi
-
-# 6. Git diff since last session
-echo "-> Computing changes since last session..."
-LAST_SESSION_COMMIT=$(git log --all --oneline --grep="^session\|^agent:\|^chore: session\|make end" --format="%H" -1 2>/dev/null || echo "")
-GIT_DIFF_STAT=""
-if [ -n "$LAST_SESSION_COMMIT" ]; then
-    GIT_DIFF_STAT=$(git diff --stat "$LAST_SESSION_COMMIT"..HEAD 2>/dev/null || echo "(could not compute diff)")
-    if [ -z "$GIT_DIFF_STAT" ]; then
-        GIT_DIFF_STAT="(no changes since last session commit)"
-    fi
-else
-    GIT_DIFF_STAT="(could not find last session commit)"
-fi
-
-# 7. Axiom trace on milestone theorems
-echo "-> Checking axiom traces on milestone theorems..."
-AXIOM_TRACE=$(python3 -c "
-import subprocess, re
-
-# Key milestone theorems and their files
 milestones = [
     ('yang_mills_existence_and_mass_gap', 'PhysProof/Targets/YangMillsMassGap.lean'),
     ('free_scalar_has_mass_gap', 'PhysProof/Targets/YangMillsMassGap.lean'),
@@ -88,8 +131,6 @@ milestones = [
 results = []
 for name, filepath in milestones:
     try:
-        # Generate a small Lean file that just prints axioms
-        import tempfile, os
         module = filepath.replace('/', '.').replace('.lean', '')
         script = f'import {module}\n#print axioms {name}\n'
         with tempfile.NamedTemporaryFile(mode='w', suffix='.lean', dir='.', delete=False) as tf:
@@ -101,11 +142,9 @@ for name, filepath in milestones:
         finally:
             os.unlink(tf_path)
         combined = out.stdout + out.stderr
-        # Extract the axiom list
         axiom_lines = [l.strip() for l in combined.split('\n')
                       if l.strip() and not l.strip().startswith('import')
                       and 'Lean' not in l and 'lake' not in l.lower()]
-        # Check for unexpected axioms
         unexpected = [a for a in axiom_lines
                      if a and 'sorryAx' not in a
                      and 'propext' not in a
@@ -122,37 +161,132 @@ for name, filepath in milestones:
 
 print('\n'.join(results))
 " 2>/dev/null || echo "(axiom trace check failed)")
-
-# 8. Stats
-SORRY_COUNT=$(grep -rc 'sorry' --include='*.lean' PhysProof/ 2>/dev/null | awk -F: '{s+=$2}END{print s}' || echo "?")
-
-STATS=$(python3 -c "
-import json
-try:
-    with open('.sorry-db') as f:
-        s = json.load(f).get('stats', {})
-    print(f\"{s.get('total','?')}|{s.get('done','?')}|{s.get('ready','?')}|{s.get('blocked','?')}|{s.get('stuck','?')}\")
-except: print('?|?|?|?|?')
-" 2>/dev/null || echo "?|?|?|?|?")
-IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
-
-# 9. Top targets
-TARGETS=$(python3 scripts/next-target.py --top 3 2>/dev/null || echo "(run sorry-scan first)")
-
-# 10. Hypothesis annotations
-echo "-> Fetching Hypothesis annotations (tag: phys)..."
-HYPOTHESIS_MD=$(python3 scripts/fetch-hypothesis.py --emit "$SESSION_ID" 2>.hypothesis-errors || echo "")
-if [ -s .hypothesis-errors ]; then
-    cat .hypothesis-errors | sed 's/^/  /' >&2
+else
+    AXIOM_TRACE="(skipped — build is broken, axiom trace would fail)"
 fi
 
-# 11. History synthesis (replaces single previous-journal dump)
-echo "-> Synthesizing session history..."
-HISTORY_SYNTHESIS=$(python3 scripts/synthesize-history.py --recent 5 2>/dev/null || echo "(history synthesis failed)")
+echo "   Integrity checks complete."
 
-# 12. Lean source snapshot (full codebase for context)
-echo "-> Capturing Lean source files..."
+# ══════════════════════════════════════════════════════════════════════
+# STEPS 5-8: PARALLEL DATA GATHERING
+#
+# These steps are independent — run them all in parallel via temp files.
+# Each background job writes its output to $TMPDIR_SESSION/<name>.
+# We `wait` for all to finish before assembling the briefing.
+# ══════════════════════════════════════════════════════════════════════
+echo "-> [5-8] Gathering data in parallel..."
+
+# 5. Top targets (9)
+(
+    python3 scripts/next-target.py --top 9 2>/dev/null || echo "(run sorry-scan first)"
+) > "$TMPDIR_SESSION/targets.md" &
+PID_TARGETS=$!
+
+# 6. Git context (commits + file changes since last session)
+(
+    LAST_SESSION_COMMIT=$(git log --all --oneline --grep="^session\|^agent:\|^chore: session\|make end" --format="%H" -1 2>/dev/null || echo "")
+    if [ -n "$LAST_SESSION_COMMIT" ]; then
+        GIT_LOG=$(git log --oneline "$LAST_SESSION_COMMIT"..HEAD 2>/dev/null || echo "(could not compute log)")
+        GIT_DIFF_STAT=$(git diff --stat "$LAST_SESSION_COMMIT"..HEAD 2>/dev/null || echo "(could not compute diff)")
+        if [ -z "$GIT_LOG" ] && [ -z "$GIT_DIFF_STAT" ]; then
+            echo "(no changes since last session commit: $(git log --oneline -1 "$LAST_SESSION_COMMIT" 2>/dev/null))"
+        else
+            echo "### Commits since last session"
+            echo '```'
+            echo "$GIT_LOG"
+            echo '```'
+            echo ""
+            echo "### Files changed"
+            echo '```'
+            echo "$GIT_DIFF_STAT"
+            echo '```'
+        fi
+    else
+        echo "(could not find last session commit)"
+    fi
+) > "$TMPDIR_SESSION/git-context.md" &
+PID_GIT=$!
+
+# 7. Hypothesis annotations (fetch phys tag only, retag after ingestion)
+(
+    python3 scripts/fetch-hypothesis.py --emit "$SESSION_ID" 2>"$TMPDIR_SESSION/hypothesis-errors" || echo ""
+) > "$TMPDIR_SESSION/hypothesis.md" &
+PID_HYPOTHESIS=$!
+
+# 8. History synthesis (last 24 sessions, full content, no compaction)
+(
+    python3 scripts/synthesize-history.py --recent 24 2>/dev/null || echo "(history synthesis failed)"
+) > "$TMPDIR_SESSION/history.md" &
+PID_HISTORY=$!
+
+# Wait for all parallel jobs
+PARALLEL_FAILURES=0
+wait $PID_TARGETS   || { echo "   (targets failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_GIT       || { echo "   (git context failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_HYPOTHESIS || { echo "   (hypothesis failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_HISTORY   || { echo "   (history failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+
+# Log hypothesis errors if any
+if [ -s "$TMPDIR_SESSION/hypothesis-errors" ]; then
+    cat "$TMPDIR_SESSION/hypothesis-errors" | sed 's/^/   /' >&2
+fi
+
+# Read parallel results into variables
+TARGETS=$(cat "$TMPDIR_SESSION/targets.md")
+GIT_CONTEXT=$(cat "$TMPDIR_SESSION/git-context.md")
+HYPOTHESIS_MD=$(cat "$TMPDIR_SESSION/hypothesis.md")
+HISTORY_SYNTHESIS=$(cat "$TMPDIR_SESSION/history.md")
+
+echo "   Parallel gather complete ($PARALLEL_FAILURES failures)"
+
+# ══════════════════════════════════════════════════════════════════════
+# STEP 9: LEAN SOURCE SNAPSHOT (full codebase — critical for context)
+# This is the most important data for Claude. Validate it worked.
+# ══════════════════════════════════════════════════════════════════════
+echo "-> [9/10] Capturing Lean source files..."
 LEAN_SNAPSHOT=$(python3 -c "
+import glob, os, sys
+
+files = sorted(glob.glob('PhysProof/**/*.lean', recursive=True))
+if not files:
+    print('FATAL: No .lean files found in PhysProof/', file=sys.stderr)
+    sys.exit(1)
+
+total_bytes = 0
+total_lines = 0
+parts = []
+errors = []
+for f in files:
+    try:
+        with open(f, encoding='utf-8', errors='replace') as fh:
+            content = fh.read()
+        total_bytes += len(content)
+        total_lines += content.count('\n') + 1
+        rel = f  # already relative
+        parts.append(f'### {rel}\n\`\`\`lean\n{content}\n\`\`\`')
+    except OSError as e:
+        errors.append(f'ERROR reading {f}: {e}')
+
+header = f'## Lean source snapshot ({len(files)} files, {total_bytes // 1024}KB, ~{total_lines} lines)\n'
+if errors:
+    header += '\n**Read errors:**\n' + '\n'.join(f'- {e}' for e in errors) + '\n'
+
+# Sanity check
+if len(files) < 10:
+    print(f'WARNING: Only {len(files)} .lean files found — expected 50+', file=sys.stderr)
+if total_bytes < 10000:
+    print(f'WARNING: Only {total_bytes} bytes of Lean source — expected 100KB+', file=sys.stderr)
+
+print(header)
+print('\n'.join(parts))
+print(f'\n_Snapshot complete: {len(files)} files, {total_bytes:,} bytes._', file=sys.stderr)
+" 2>/dev/null)
+
+# Validate the snapshot isn't empty
+if [ -z "$LEAN_SNAPSHOT" ] || [ ${#LEAN_SNAPSHOT} -lt 1000 ]; then
+    echo "   CRITICAL: Lean snapshot failed or is too small (${#LEAN_SNAPSHOT} chars)"
+    echo "   Retrying without stderr suppression..."
+    LEAN_SNAPSHOT=$(python3 -c "
 import glob, os
 files = sorted(glob.glob('PhysProof/**/*.lean', recursive=True))
 total_bytes = 0
@@ -162,21 +296,24 @@ for f in files:
         with open(f, encoding='utf-8', errors='replace') as fh:
             content = fh.read()
         total_bytes += len(content)
-        rel = f  # already relative
-        parts.append(f'### {rel}\n\`\`\`lean\n{content}\n\`\`\`')
+        parts.append(f'### {f}\n\`\`\`lean\n{content}\n\`\`\`')
     except OSError:
         continue
-header = f'## Lean source snapshot ({len(files)} files, {total_bytes // 1024}KB)\n'
-print(header)
+print(f'## Lean source snapshot ({len(files)} files, {total_bytes // 1024}KB)\n')
 print('\n'.join(parts))
-" 2>/dev/null || echo "(Lean snapshot failed)")
+")
+fi
+echo "   Snapshot: ${#LEAN_SNAPSHOT} chars captured"
 
-# 13. Write briefing
+# ══════════════════════════════════════════════════════════════════════
+# STEP 10: WRITE BRIEFING (comprehensive — use all 1M context)
+# ══════════════════════════════════════════════════════════════════════
+echo "-> [10/10] Writing briefing..."
 cat > .session-briefing.md << BRIEF
 # Session $SESSION_ID Briefing — $(date '+%Y-%m-%d %H:%M')
 
 ## Build status
-$([ "$ERRORS" -eq 0 ] && echo "✅ Project compiles" || echo "❌ $ERRORS build errors — FIX THESE FIRST")
+$([ "$ERRORS" -eq 0 ] && echo "Project compiles cleanly." || echo "**$ERRORS build errors — FIX THESE FIRST**")
 $([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && echo '```')
 
 ## Sorry progress
@@ -187,24 +324,21 @@ $([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && ech
 | Ready to attempt | $READY |
 | Blocked | $BLOCKED |
 | Stuck | $STUCK |
+| Raw sorry tokens | $SORRY_COUNT |
 
-$( [ -n "$SORRY_DB_STALE" ] && echo "$SORRY_DB_STALE" && echo "")
-## Vacuous declarations
+## Integrity check
+
+### Audit scan (@audit tags)
+$AUDIT_SUMMARY
+
+### Vacuous declarations
 $VACUOUS_OUT
 
-## Changes since last session
-\`\`\`
-$GIT_DIFF_STAT
-\`\`\`
-
-## Axiom traces (milestone theorems)
+### Axiom traces (milestone theorems)
 $AXIOM_TRACE
 
-## Top proof targets
+## Top proof targets (ranked by impact)
 $TARGETS
-
-## Hypothesis annotations
-$HYPOTHESIS_MD
 
 ## Batch targets (easy/trivial sorrys grouped by file)
 
@@ -220,35 +354,25 @@ try:
     if not easy:
         print('No trivial/easy sorrys remaining.')
     else:
-        # Group by file basename
         by_file = {}
         for s in easy:
             basename = os.path.basename(s.get('file', ''))
             by_file.setdefault(basename, []).append(s)
-        # Sort files by cluster size descending
         clusters = sorted(by_file.items(), key=lambda x: -len(x[1]))
         print(f'{len(easy)} easy/trivial sorrys across {len(clusters)} files:')
         print()
         print('| File | Line | Sorry | Difficulty |')
         print('|------|------|-------|------------|')
-        shown = 0
+        # Show ALL easy/trivial targets — no truncation with 1M context
         for fname, group in clusters:
             for s in sorted(group, key=lambda x: x.get('line', 0)):
-                if shown >= 15:
-                    break
                 decl = s.get('decl_name', s.get('name', '?'))
                 print(f'| \`{fname}\` | {s.get(\"line\",\"?\")} | {decl} | {s.get(\"difficulty\",\"?\")} |')
-                shown += 1
-            if shown >= 15:
-                remaining = len(easy) - shown
-                if remaining > 0:
-                    print(f'| ... | | +{remaining} more | |')
-                break
 except Exception as e:
     print(f'(batch target generation failed: {e})')
 " 2>/dev/null || echo "(sorry-db not available — run make scan)")
 
-## Codebase Audit (dynamic)
+## Codebase audit (dynamic)
 
 $(python3 -c "
 import json, os
@@ -269,12 +393,12 @@ try:
         d = s.get('difficulty', 'unknown')
         by_diff[d] = by_diff.get(d, 0) + 1
 
-    # Top files by sorry count
+    # ALL files by sorry count (not just top 8)
     by_file = {}
     for s in open_s:
         f = os.path.basename(s.get('file', ''))
         by_file[f] = by_file.get(f, 0) + s.get('sorry_count', 1)
-    top_files = sorted(by_file.items(), key=lambda x: -x[1])[:8]
+    top_files = sorted(by_file.items(), key=lambda x: -x[1])
 
     print('### Sorry breakdown')
     print()
@@ -287,13 +411,19 @@ try:
     print(f'Definition/instance sorrys (cascade risk): {len(def_sorrys)}')
     print(f'Theorem/lemma sorrys: {len(thm_sorrys)}')
     print()
-    print('### Top files by open sorry tokens')
+    print('### Files by open sorry tokens')
     print()
     for f, c in top_files:
         print(f'- \`{f}\`: {c} tokens')
 except Exception as e:
     print(f'(audit generation failed: {e})')
 " 2>/dev/null || echo "(sorry-db not available — run make scan)")
+
+## Changes since last session
+$GIT_CONTEXT
+
+## Hypothesis annotations
+$HYPOTHESIS_MD
 
 $HISTORY_SYNTHESIS
 
@@ -309,7 +439,7 @@ $LEAN_SNAPSHOT
    \`./scripts/emit.sh insight <target> "[hypothesis] <what the annotation contributes>"\`
    Incorporate relevant annotations into your approach (references, strategies, corrections from papers).
 5. **Otherwise**: pick the top-ranked ready sorry from the targets above
-6. **Work loop**: edit → \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) → emit events → fix → repeat
+6. **Work loop**: edit -> \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) -> emit events -> fix -> repeat
 7. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session. Aim for 15-25 events per session.
    Standard: strategy, attempt, code, error, insight, proved, stuck, build.
    Reasoning (emit 3-5 per session): pivot, discovery, translation, counterexample, dependency, difficulty_revision, axiom_alarm, pattern.
@@ -318,48 +448,74 @@ $LEAN_SNAPSHOT
    Update \`.sorry-db\` for any sorry you touched:
    \`python3 scripts/update-sorry.py <name> --status done\`
 9. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
-   This handles: sorry scan → CLAUDE.md update → journal bridge → git commit/push → dashboard sync → SourceHut sync.
+   This handles: sorry scan -> CLAUDE.md update -> journal bridge -> git commit/push -> dashboard sync -> SourceHut sync.
    **NEVER manually git commit/push or sync dashboard/SourceHut separately.**
 BRIEF
 
-# 14. Journal file is created by Claude at session end (not as an empty skeleton)
+BRIEFING_SIZE=$(stat -c%s .session-briefing.md 2>/dev/null || stat -f%z .session-briefing.md 2>/dev/null || echo 0)
 
-# 15. Sync dashboard (sorry-db, sessions, build status)
-#     Pass actual build result so dashboard shows correct status (not "unknown")
-echo "-> Syncing dashboard..."
-if [ "$ERRORS" -eq 0 ]; then
-    BUILD_STATUS="clean" SKIP_BUILD=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
-else
-    BUILD_STATUS="broken" SKIP_BUILD=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
+# ── Briefing size guard ───────────────────────────────────────────────
+# 1M context ~ 4M chars ~ 4MB. Warn if briefing exceeds 800KB (~200K tokens).
+BRIEFING_KB=$((BRIEFING_SIZE / 1024))
+if [ "$BRIEFING_SIZE" -gt 819200 ] 2>/dev/null; then
+    echo ""
+    echo "   WARNING: Briefing is ${BRIEFING_KB}KB (>800KB)"
+    echo "   This may consume >20% of context window before Claude starts working."
+    echo "   Consider: reduce --recent count, or exclude low-value journal sections."
 fi
 
-# 16. session_start event is emitted by Claude after reading the briefing,
-#     combined with the session strategy into a single event.
-#     See EMIT-PROTOCOL.md for details.
+# ══════════════════════════════════════════════════════════════════════
+# POST-BRIEFING: Dashboard sync + stats emission
+# ══════════════════════════════════════════════════════════════════════
 
-# 17. Emit usage stats and reset context gauge for new session
-#     Context window resets to 0 at session start (Claude hasn't started yet).
-#     Usage limits are queried from the API if available.
-echo "-> Emitting initial usage stats..."
+# Sync dashboard state (sorry-db, audit-db, build status)
+# NOTE: We do NOT push session journals here — journals haven't changed
+# since last `make end`. Journal push happens only in end-session.sh.
+echo "-> Syncing dashboard state..."
+if [ "$ERRORS" -eq 0 ]; then
+    BUILD_STATUS="clean" SKIP_BUILD=1 SKIP_BRIDGE=1 SKIP_JOURNALS=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/   /'
+else
+    BUILD_STATUS="broken" SKIP_BUILD=1 SKIP_BRIDGE=1 SKIP_JOURNALS=1 bash scripts/push-dashboard.sh 2>&1 | sed 's/^/   /'
+fi
+
+# Emit ALL stats to live dashboard: context (reset to 0), usage limits, build status
+echo "-> Emitting stats to live dashboard..."
 bash scripts/emit-context.sh 0 1000000 2>/dev/null || true
 bash scripts/emit-stats.sh 2>/dev/null || true
+if [ "$ERRORS" -eq 0 ]; then
+    bash scripts/emit.sh build "$SESSION_ID" "session start: build clean" 2>/dev/null || true
+else
+    bash scripts/emit.sh build "$SESSION_ID" "session start: $ERRORS build errors" 2>/dev/null || true
+fi
+
+# Start sysmetrics emitter in background (if not already running)
+if ! pgrep -f 'emit-sysmetrics.py' > /dev/null 2>&1; then
+    echo "-> Starting sysmetrics monitor (background)..."
+    nohup python3 scripts/emit-sysmetrics.py --interval 5 > /dev/null 2>&1 &
+    echo "   PID $! — sends CPU/mem/agent count to dashboard every 5s"
+else
+    echo "-> Sysmetrics monitor already running"
+fi
+
+# ══════════════════════════════════════════════════════════════════════
+# TERMINAL SUMMARY
+# ══════════════════════════════════════════════════════════════════════
+END_TIME=$(date +%s)
+ELAPSED=$((END_TIME - START_TIME))
 
 echo ""
-echo "  Build:    $([ "$ERRORS" -eq 0 ] && echo "✅ Clean" || echo "❌ $ERRORS errors")"
+echo "  +-----------------------------------------+"
+echo "  | Session $SESSION_ID ready    (${ELAPSED}s)          |"
+echo "  +-----------------------------------------+"
+echo "  Build:    $([ "$ERRORS" -eq 0 ] && echo "clean$([ "$BUILD_CACHED" = true ] && echo ' (cached)')" || echo "$ERRORS errors — FIX FIRST")"
 echo "  Sorry's:  $TOTAL open, $DONE done, $READY ready"
+echo "  Briefing: .session-briefing.md (${BRIEFING_KB}KB)"
 echo "  Journal:  $SESSION_FILE"
 echo ""
-echo "Briefing written to .session-briefing.md"
-echo ""
-echo "=== Start Claude Code with: ==="
-echo ""
-echo "  1. Read briefing metadata + session synthesis (~600 lines of .session-briefing.md)"
-echo "  2. Run 6-dimension audit (build, vacuous, axioms)"
-echo "  3. bash scripts/mark-briefing-ingested.sh"
-echo "  4. ./scripts/emit-stats.sh && ./scripts/emit-context.sh <est> 1000000"
-echo "  5. bash scripts/mark-stats-emitted.sh"
-echo "  6. Read specific target files, then pick targets and launch agents"
-echo ""
-echo "  Emit progress: ./scripts/emit.sh <type> <target> <message>"
-echo "  When done, fill in $SESSION_FILE."
+echo "  Start Claude Code, then:"
+echo "  1. Ingest briefing (read .session-briefing.md)"
+echo "  2. bash scripts/mark-briefing-ingested.sh"
+echo "  3. ./scripts/emit-stats.sh && ./scripts/emit-context.sh <est> 1000000"
+echo "  4. bash scripts/mark-stats-emitted.sh"
+echo "  5. Pick targets and go"
 echo ""

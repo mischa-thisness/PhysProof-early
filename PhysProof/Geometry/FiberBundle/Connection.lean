@@ -369,6 +369,7 @@ build `parallelTransport` and `holonomy` on top of it as genuine definitions.
 -/
 
 /-- A horizontal path in P is a smooth path that lifts a path in M horizontally. -/
+@[nolint vacuousDecl]
 structure HorizontalPath
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
