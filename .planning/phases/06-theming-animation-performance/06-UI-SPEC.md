@@ -42,6 +42,8 @@ Declared values (must be multiples of 4):
 | 3xl | 32px | Modal box-shadow spread |
 
 Exceptions:
+- **12px (md token):** Falls outside the standard scale {4, 8, 16, 24, 32, 48, 64} but is a multiple of 4 maintaining grid alignment. This is the existing nav link and result item padding established in Phase 05. Changing it to 8px or 16px would alter the current layout outside this phase's scope. Justified exception: preserves existing layout contract.
+- **20px (xl token):** Falls outside the standard scale but is a multiple of 4 maintaining grid alignment. This is the existing layout horizontal padding for #header, #content, and #footer established in Phase 05, and also used for the FAB inset from viewport edge. Changing it to 16px or 24px would alter the current dashboard layout outside this phase's scope. Justified exception: preserves existing layout contract.
 - Theme toggle FAB: 40px circle (touch target within 36-44px range per CONTEXT.md)
 - Existing odd values (3px footer top-padding, 5px stat gap, 7px footer bottom-padding, 18px stats gap) are legacy -- this phase does NOT refactor existing spacing, only applies scale to new elements (theme toggle button, theme transition styles)
 
@@ -71,7 +73,17 @@ Font stack (primary): `'JetBrains Mono', 'SF Mono', 'Fira Code', 'Cascadia Code'
 
 Font stack (detail body text): `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`
 
-Font weights used in codebase: 400 (body), 600 (labels/badges), 700 (headings/stats)
+**Font weights: 3-weight exception (400 / 600 / 700)**
+
+This dashboard uses 3 font weights instead of the standard maximum of 2. Justification:
+
+- **400 (regular):** Body text, descriptions, secondary content. Used in ~10 declarations.
+- **600 (semibold):** Metadata labels, badges, section titles, uppercase micro-text. Used in ~40+ declarations across both base.js and shell.js. This weight carries the information-dense metadata layer (panel titles, badge text, section headers, table labels) that dominates the dashboard's UI surface area.
+- **700 (bold):** Primary headings, stat values, proven/status indicators. Used in ~15 declarations. This weight marks top-level data points and page headings that must visually separate from the 600-weight metadata layer.
+
+Consolidating 600 and 700 into a single weight would collapse the visual distinction between metadata labels (e.g., "DEPENDENCIES", "CRITICAL PATH") and primary data (e.g., "213", "Session #71", h1 headings). In a data-dense dashboard with no color differentiation between these roles, weight is the primary differentiator. 3 weights are necessary for this dashboard's information hierarchy.
+
+**Weight 500 removal:** Weight 500 appears in only 2 locations (SVG node subtitle text at shell.js:1487, inactive learn-tab at shell.js:3077) and is not declared in the type scale. It will be removed from the Google Fonts load URL. These 2 usages will be migrated to weight 400 during implementation.
 
 **Source:** Codebase grep of all font-size and font-weight declarations across 7 style modules. Font stack from base.js body rule. Fallback monospace stack extended per CONTEXT.md discretion area.
 
@@ -174,6 +186,12 @@ These use `html[data-theme="light"]` selector (not `light-dark()`, which only su
 
 ---
 
+## Visual Hierarchy
+
+Primary screen focal point: graph visualization (unchanged from Phase 05). Theme toggle is a secondary utility element positioned in the bottom-right corner to avoid competing with the graph or navigation for user attention.
+
+---
+
 ## Interaction Contract
 
 ### Theme Toggle Button
@@ -261,12 +279,14 @@ Already implemented in Phase 05 (`styles/animations.js`). When `prefers-reduced-
 | Property | Value |
 |----------|-------|
 | Font | JetBrains Mono |
-| Weights loaded | 400, 500, 600, 700 |
+| Weights loaded | 400, 600, 700 |
 | Loading strategy | Async via `media="print" onload="this.media='all'"` trick |
 | Fallback during FOUT | 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace |
 | font-display | swap (set in Google Fonts URL parameter `&display=swap`) |
 | Preconnect | `fonts.googleapis.com` and `fonts.gstatic.com` (with crossorigin) |
 | Noscript fallback | Standard blocking `<link>` inside `<noscript>` |
+
+Weight 500 has been removed from the load URL. The 2 locations using weight 500 (shell.js:1487 SVG node subtitle, shell.js:3077 inactive learn-tab) will be migrated to weight 400 during implementation.
 
 ### CDN Script Deferral
 
