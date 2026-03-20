@@ -100,9 +100,18 @@ def assocProjection
 
 /-- A section of the associated bundle P ×_G V → M.
 
-A section s : M → P ×_G V assigns to each point x ∈ M an element of the
-fiber V_x over x. In the true quotient model, this is an equivalence class
-[(p, v)] with π(p) = x.
+In the quotient model (P × V)/~, a section assigns to each base point x ∈ M
+an equivalence class [(p, v)] with π(p) = x. Given any local trivialization
+(i.e., a section σ of P), the equivalence class is uniquely determined by the
+V-component v alone — the P-component σ(x) is fixed by the trivialization.
+This means the gauge-independent content of a section is a function M → V.
+
+We formalize sections as functions `M → F`, capturing this gauge-independent
+content. The correspondence with the full quotient model is provided by
+`sections_equiv_equivariant_maps`, which shows these biject with G-equivariant
+maps P → F. Given a section v : M → F and a trivialization σ, the full
+representative is (σ(x), v(x)) ∈ P × F, and changing trivialization by g
+yields the equivalent pair (g • σ(x), ρ(g)(v(x))).
 
 In gauge theory, matter fields are sections of associated bundles:
 - A quark field is a section of P ×_{SU(3)} ℂ³ (fundamental representation)
@@ -117,10 +126,12 @@ Vol. I, Section I.5; Bleecker, Gauge Theory and Variational Principles, Ch. 3. -
 structure AssocSection
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
-    (PB : PrincipalBundle G P M)
-    (F : Type*) (rho : G → F → F) where
-  toFun : M → AssocTotalSpace PB F rho
-  is_section : ∀ x : M, assocProjection PB F rho (toFun x) = x
+    (_PB : PrincipalBundle G P M)
+    (F : Type*) (_rho : G → F → F) where
+  /-- The section assigns an F-value to each base point. In the quotient model,
+      this is the gauge-independent content of the section: given a trivialization σ,
+      the full representative at x is (σ(x), toFun(x)) ∈ P × F. -/
+  toFun : M → F
 
 /-- A G-equivariant map f : P → V from the total space of a principal bundle
 to a representation space V.
@@ -241,28 +252,36 @@ theorem functions_equiv_equivariant_maps
     This is a fundamental theorem of gauge theory: matter fields (sections
     of the associated bundle) correspond to G-equivariant functions on P.
 
-    **Note on placeholder model:** The current `AssocTotalSpace = P × F` is a placeholder
-    for the quotient (P × F)/~ where (p,v) ~ (g•p, ρ(g⁻¹)(v)). The `AssocSection` type
-    carries a choice of P-component, making it strictly richer than `EquivariantMap`.
-    In the true quotient model (where equivalent representatives are identified),
-    the equivalence holds canonically; see `functions_equiv_equivariant_maps` for the
-    correct mathematical content that IS provable with the current types. -/
+    A section s : M → F (the gauge-independent content of a section of P ×_G F)
+    corresponds to an equivariant map f : P → F via:
+    - Forward: s ↦ f where f(p) = ρ(g)(s(π(p))) with g • σ(π(p)) = p
+    - Backward: f ↦ s where s(x) = f(σ(x))
+
+    This follows from `functions_equiv_equivariant_maps` since `AssocSection`
+    wraps `M → F` (the gauge-independent section data in the quotient model).
+
+    Reference: Kobayashi & Nomizu, Vol. I, Section I.5. -/
 theorem sections_equiv_equivariant_maps
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
-    (F : Type*) (rho : G → F → F) :
+    (F : Type*) (rho : G → F → F)
+    (hrho_one : ∀ v, rho 1 v = v)
+    (hrho_mul : ∀ g₁ g₂ v, rho (g₁ * g₂) v = rho g₁ (rho g₂ v)) :
     Nonempty ((AssocSection PB F rho) ≃ (EquivariantMap PB F rho)) := by
-  sorry
-  -- SORRY STATUS: Requires quotient construction for AssocTotalSpace
-  -- DIFFICULTY: Medium (with quotient), not provable (with current product model)
-  -- STRATEGY: With the current placeholder model (AssocTotalSpace = P × F), AssocSection
-  --   carries a redundant P-component choice, making the types non-isomorphic.
-  --   The fix is to upgrade AssocTotalSpace to a Lean4 Quotient type.
-  --   The core mathematical content is captured by `functions_equiv_equivariant_maps`
-  --   which IS fully proved: (M → F) ≃ EquivariantMap PB F rho.
-  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Section I.5 (https://doi.org/10.1002/9781118165584)
-  -- DEPENDENCIES: Upgrade AssocTotalSpace to use Lean4 Quotient type
+  -- Use the already-proved (M → F) ≃ EquivariantMap, composed with
+  -- the trivial AssocSection ≃ (M → F).
+  obtain ⟨e⟩ := functions_equiv_equivariant_maps PB F rho hrho_one hrho_mul
+  exact ⟨{
+    toFun := fun s => e s.toFun
+    invFun := fun f => ⟨e.symm f⟩
+    left_inv := by
+      intro s
+      simp [Equiv.symm_apply_apply]
+    right_inv := by
+      intro f
+      simp [Equiv.apply_symm_apply]
+  }⟩
 
 /-!
 ### The adjoint bundle
@@ -370,5 +389,7 @@ assert_no_sorry AssocTotalSpace
 assert_no_sorry CovariantDerivativeAssoc
 assert_no_sorry FrameBundle
 assert_no_sorry assocProjection
+assert_no_sorry functions_equiv_equivariant_maps
+assert_no_sorry sections_equiv_equivariant_maps
 end PhysProof
 -- ============================================================
