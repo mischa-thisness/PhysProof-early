@@ -141,7 +141,10 @@ structure LieAlgValued1Form
       manifold structure needed to state smoothness. Once SmoothManifoldWithCorners
       is set up on P and 𝔤, replace with: Smooth I I' (uncurry apply).
       This is a known limitation of the placeholder infrastructure, not a fake proof. -/
-  -- @audit severity:MEDIUM type:true-placeholder fix:add_smooth_1form_condition reason:smooth field is True -- smoothness of 1-form not enforced (placeholder TangentData lacks manifold structure)
+  -- @audit severity:MEDIUM type:true-placeholder
+  -- fix:add_smooth_1form_condition
+  -- reason:smooth field is True -- smoothness of 1-form not enforced
+  -- (placeholder TangentData lacks manifold structure)
   smooth : True := trivial
 
 /-- The adjoint action Ad : G → Aut(𝔤) as a placeholder function.
@@ -343,6 +346,52 @@ theorem horizontalLift_is_horizontal (ω : ConnectionForm G P M PB) (p : P)
     cases ω.form.apply p v_H; rfl
   rw [heq, hcoords]
 
+/-- The horizontal distribution is G-equivariant: if v is horizontal at p,
+    then the pushforward of v under R_g is horizontal at g • p.
+
+    In the placeholder framework, the pushforward of v under R_g is represented
+    as ⟨g • p, v.coords⟩ (same coordinates at the translated point). The proof
+    uses the equivariance axiom: ω(g • p, R_g*v) = Ad(g⁻¹)(ω(p, v)) and the
+    fact that adjointAction is currently the identity (placeholder), so
+    Ad(g⁻¹)(0) = 0.
+
+    REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.1.2 -/
+theorem horizontalSpace_equivariant (ω : ConnectionForm G P M PB)
+    (g : G) (p : P) (v : TangentData P)
+    (hv : v ∈ ω.horizontalSpace p) :
+    (⟨g • p, v.coords⟩ : TangentData P) ∈
+      ω.horizontalSpace (g • p) := by
+  unfold horizontalSpace at hv ⊢
+  simp only [Set.mem_setOf_eq] at hv ⊢
+  -- By equivariance: ω(g•p, ⟨g•p, v.coords⟩) = Ad(g⁻¹)(ω(p,v))
+  rw [ω.equivariant g p v]
+  -- Ad(g⁻¹)(ω(p, v)) = ω(p, v) since adjointAction is identity
+  unfold adjointAction
+  -- ω(p, v) = 0 by hypothesis
+  exact hv
+
+/-- The horizontal lift is G-equivariant: horizontally lifting v at
+    g • p gives the same coordinates as horizontally lifting v at p,
+    but based at g • p.
+
+    In the placeholder framework (adjointAction = identity), the
+    connection form evaluates the same at g • p as at p (up to the
+    equivariance relation), so the horizontal projection is the same.
+
+    REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.1 -/
+theorem horizontalLift_equivariant (ω : ConnectionForm G P M PB)
+    (g : G) (p : P) (v : TangentData M) :
+    (horizontalLift ω (g • p) v).coords =
+      (horizontalLift ω p v).coords := by
+  unfold horizontalLift
+  simp only
+  -- By equivariance: ω(g•p,⟨g•p,v.coords⟩) = Ad(g⁻¹)(ω(p,⟨p,v.coords⟩))
+  -- Since adjointAction is identity: Ad(g⁻¹)(X) = X
+  have heq := ω.equivariant g p ⟨p, v.coords⟩
+  unfold adjointAction at heq
+  -- heq : ω.form.apply (g•p) ⟨g•p,v.coords⟩ = ω.form.apply p ⟨p,v.coords⟩
+  rw [heq]
+
 open Classical in
 /-- The local gauge potential A = σ*ω obtained by pulling back the connection
     form via a local section σ : U → P.
@@ -403,7 +452,11 @@ structure HorizontalPath
       Once SmoothManifoldWithCorners and path derivatives are available, replace with:
         ω.form.apply (lift t) (tangentVector_of_path lift t) = LieAlgebraOf.zero G
       This is a known limitation of the placeholder infrastructure, not a fake proof. -/
-  -- @audit severity:MEDIUM type:true-placeholder fix:add_horizontal_velocity_condition reason:is_horizontal is True -- path velocity condition not enforceable (placeholder TangentData lacks path differentiation)
+  -- @audit severity:MEDIUM type:true-placeholder
+  -- fix:add_horizontal_velocity_condition
+  -- reason:is_horizontal is True -- path velocity condition not
+  -- enforceable (placeholder TangentData lacks path
+  -- differentiation)
   is_horizontal : True := trivial
 
 /-- Existence of horizontal lifts: given a connection ω, a path γ in M, and a starting
@@ -682,6 +735,8 @@ assert_no_sorry parallelTransport_fiber
 assert_no_sorry parallelTransport_same_fiber
 assert_no_sorry holonomy
 assert_no_sorry holonomy_spec
+assert_no_sorry ConnectionForm.horizontalSpace_equivariant
+assert_no_sorry ConnectionForm.horizontalLift_equivariant
 -- assert_no_sorry holonomyGroup_one_mem  -- skip: depends on sorry'd horizontalLift_unique
 -- assert_no_sorry parallelTransport_const_loop  -- skip: depends on sorry'd horizontalLift_unique
 assert_no_sorry holonomyGroup_one_mem
