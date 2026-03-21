@@ -986,6 +986,145 @@ theorem dissipative_surjective_resolvent
   have hR := A.closed_bijective_boundedInverse (↑r : ℂ) hclosed hinj hsurj
   exact ⟨hbij, hR⟩
 
+/-- **Dissipative resolvent norm bound.** If A is closed and dissipative, and
+r > 0 is in the resolvent set, then ‖R(r, A)‖ ≤ 1/r.
+
+This follows from the dissipative norm bound: for every y ∈ H, if x = R(r)y
+(so (A - rI)x = y), then r‖x‖ ≤ ‖(A-rI)x‖ = ‖y‖, giving ‖R(r)y‖ ≤ (1/r)‖y‖.
+
+Reference: Pazy, Lemma 1.4.2 (consequence). -/
+theorem dissipative_resolvent_norm_le
+    (A : UnboundedOperator H)
+    (hdiss : ∀ (x : A.domain), ((@inner ℂ H _ (A.toFun x) (↑x : H)) : ℂ).re ≤ 0)
+    (r : ℝ) (hr : 0 < r)
+    (hr_res : (↑r : ℂ) ∈ A.resolventSet) :
+    ‖A.resolvent (↑r : ℂ) hr_res‖ ≤ r⁻¹ := by
+  -- R = A.resolvent r is the bounded resolvent operator
+  set R := A.resolvent (↑r : ℂ) hr_res
+  -- R_spec: for every y, ∃ x ∈ D(A) with (A-rI)x = y and R y = ↑x
+  have R_spec := hr_res.2.choose_spec
+  -- Show ‖R‖ ≤ 1/r by bounding ‖R y‖ for each y
+  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity : (0 : ℝ) ≤ r⁻¹)
+  intro y
+  obtain ⟨x, hx_shift, hR_eq⟩ := R_spec y
+  -- R y = ↑x and (A - rI) x = y
+  -- By dissipative bound: r * ‖x‖ ≤ ‖(A - rI)x‖ = ‖y‖
+  have hbound := dissipative_shiftByScalar_norm_bound A hdiss r hr x
+  rw [hx_shift] at hbound
+  -- ‖R y‖ = ‖↑x‖ ≤ (1/r) * ‖y‖
+  -- R y = ↑x by definition
+  have hRy : ‖R y‖ = ‖(↑x : H)‖ := by rw [show R y = ↑x from hR_eq]
+  rw [hRy]
+  -- From r * ‖x‖ ≤ ‖y‖, get ‖x‖ ≤ r⁻¹ * ‖y‖
+  rwa [le_inv_mul_iff₀ hr]
+
+/-- **Quantitative resolvent ball.** If z₀ ∈ ρ(A) and w is within distance 1/‖R(z₀)‖ of z₀,
+then w ∈ ρ(A). This is the quantitative content of resolventSet_isOpen. -/
+theorem resolventSet_mem_of_dist_lt
+    (A : UnboundedOperator H)
+    (z₀ : ℂ) (hz₀ : z₀ ∈ A.resolventSet)
+    (w : ℂ) (hw : ‖w - z₀‖ * ‖A.resolvent z₀ hz₀‖ < 1) :
+    w ∈ A.resolventSet := by
+  -- Extract from resolventSet_isOpen
+  have hopen := @UnboundedOperator.resolventSet_isOpen _ _ _ _ A
+  rw [Metric.isOpen_iff] at hopen
+  obtain ⟨ε, hε_pos, hball⟩ := hopen z₀ hz₀
+  -- We need dist w z₀ < ε.
+  -- From the proof of resolventSet_isOpen, ε = ‖R₀‖⁻¹ in the non-degenerate case.
+  -- But we can't extract this directly. Instead, use that resolventSet_isOpen
+  -- is proved via Neumann series; we re-derive the needed membership.
+  -- Use the fact that resolventSet is open and z₀ is in it.
+  -- Since ‖(w - z₀) • R₀‖ < 1, I - (w-z₀)R₀ is invertible.
+  set R₀ := A.resolvent z₀ hz₀ with hR₀_def
+  have R₀_spec := hz₀.2.choose_spec
+  -- Same Neumann series argument as resolventSet_isOpen
+  have hnorm : ‖(w - z₀) • R₀‖ < 1 := by rwa [norm_smul]
+  set S := (w - z₀) • R₀ with hS_def
+  have hunit : IsUnit (1 - S) := isUnit_one_sub_of_norm_lt_one hnorm
+  obtain ⟨u, hu⟩ := hunit
+  set R_w := (↑u⁻¹ : H →L[ℂ] H).comp R₀ with hR_w_def
+  have hu_inv : ∀ v : H, (↑u : H →L[ℂ] H) ((↑u⁻¹ : H →L[ℂ] H) v) = v := by
+    intro v; show ((↑u : H →L[ℂ] H) * ↑u⁻¹) v = v; simp [u.mul_inv]
+  have hu_inv' : ∀ v : H, (↑u⁻¹ : H →L[ℂ] H) ((↑u : H →L[ℂ] H) v) = v := by
+    intro v; show ((↑u⁻¹ : H →L[ℂ] H) * ↑u) v = v; simp [u.inv_mul]
+  have hu_eq : (↑u : H →L[ℂ] H) = 1 - S := hu
+  have hR_w_fp : ∀ y : H, R_w y = R₀ (y + (w - z₀) • R_w y) := by
+    intro y
+    have h1 : (↑u : H →L[ℂ] H) (R_w y) = R₀ y := by
+      simp only [hR_w_def, ContinuousLinearMap.comp_apply]; exact hu_inv (R₀ y)
+    rw [hu_eq] at h1
+    simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.one_apply,
+      hS_def, ContinuousLinearMap.smul_apply] at h1
+    rw [map_add, map_smul]
+    exact sub_eq_iff_eq_add.mp h1
+  have hinj₀ := hz₀.1.1
+  have hsurj : ∀ y : H, ∃ x₀ : A.domain,
+      A.shiftByScalar w x₀ = y ∧ R_w y = (↑x₀ : H) := by
+    intro y
+    obtain ⟨x₀, hx₀_shift, hR₀_eq⟩ := R₀_spec (y + (w - z₀) • R_w y)
+    have hRx₀ : R_w y = (↑x₀ : H) := (hR_w_fp y).trans hR₀_eq
+    refine ⟨x₀, ?_, hRx₀⟩
+    simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at hx₀_shift ⊢
+    rw [hRx₀] at hx₀_shift
+    have h := sub_eq_iff_eq_add.mp hx₀_shift
+    rw [h, sub_smul]; abel
+  constructor
+  · constructor
+    · -- Injective
+      intro a b hab
+      have hsub : A.shiftByScalar w (a - b) = 0 := by rw [map_sub, hab, sub_self]
+      have hrel : A.shiftByScalar z₀ (a - b) = (w - z₀) • (↑(a - b) : H) := by
+        simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at hsub ⊢
+        have : A.toFun (a - b) = w • (↑(a - b) : H) := sub_eq_zero.mp hsub
+        rw [this, sub_smul]
+      obtain ⟨xab, hxab_shift, hxab_R⟩ := R₀_spec (A.shiftByScalar z₀ (a - b))
+      change R₀ (A.shiftByScalar z₀ (a - b)) = ↑xab at hxab_R
+      have hxab_eq : xab = a - b := hinj₀ (by rw [hxab_shift])
+      have hfp : (↑(a - b) : H) = S (↑(a - b) : H) := by
+        have h1 : (↑xab : H) = ↑(a - b) := congr_arg Subtype.val hxab_eq
+        have h2 : R₀ ((w - z₀) • (↑(a - b) : H)) = ↑(a - b) := by
+          rw [← hrel, hxab_R, h1]
+        rw [hS_def, ContinuousLinearMap.smul_apply, ← map_smul R₀ (w - z₀), h2]
+      have hzero : (↑u : H →L[ℂ] H) (↑(a - b) : H) = 0 := by
+        rw [hu_eq]; simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.one_apply]
+        exact sub_eq_zero.mpr hfp
+      have hcoe : (↑(a - b) : H) = 0 := by rw [← hu_inv' (↑(a - b) : H), hzero, map_zero]
+      rw [Submodule.coe_sub] at hcoe
+      exact Subtype.ext (sub_eq_zero.mp hcoe)
+    · intro y; exact ⟨(hsurj y).choose, (hsurj y).choose_spec.1⟩
+  · exact ⟨R_w, fun y => ⟨(hsurj y).choose, (hsurj y).choose_spec⟩⟩
+
+/-- **Dissipative resolvent doubling.** If A is dissipative and s > 0 is in ρ(A),
+then any s' with 0 < s' < 2s is also in ρ(A).
+
+This combines the dissipative resolvent norm bound ‖R(s)‖ ≤ 1/s with the quantitative
+resolvent ball. Since |s' - s| < s and ‖R(s)‖ ≤ 1/s, we get
+‖(s' - s) • R(s)‖ ≤ |s' - s| / s < 1. -/
+theorem dissipative_resolvent_doubling
+    (A : UnboundedOperator H)
+    (hdiss : ∀ (x : A.domain), ((@inner ℂ H _ (A.toFun x) (↑x : H)) : ℂ).re ≤ 0)
+    (s : ℝ) (hs : 0 < s) (hs_res : (↑s : ℂ) ∈ A.resolventSet)
+    (s' : ℝ) (hs' : 0 < s') (hs'_lt : s' < 2 * s) :
+    (↑s' : ℂ) ∈ A.resolventSet := by
+  apply resolventSet_mem_of_dist_lt A (↑s : ℂ) hs_res (↑s' : ℂ)
+  -- Goal: ‖↑s' - ↑s‖ * ‖R(s)‖ < 1
+  -- ‖↑s' - ↑s‖ = ‖↑(s' - s)‖ = |s' - s|
+  have hdist : ‖(↑s' : ℂ) - (↑s : ℂ)‖ = |s' - s| := by
+    rw [← Complex.ofReal_sub]; exact Complex.norm_real (s' - s)
+  rw [hdist]
+  -- |s' - s| < s since 0 < s' < 2s
+  have habs_lt : |s' - s| < s := by
+    rw [abs_lt]; constructor <;> linarith
+  -- ‖R(s)‖ ≤ 1/s
+  have hnorm := dissipative_resolvent_norm_le A hdiss s hs hs_res
+  -- |s' - s| * ‖R(s)‖ ≤ |s' - s| / s < s / s = 1
+  calc |s' - s| * ‖A.resolvent (↑s) hs_res‖
+      ≤ |s' - s| * s⁻¹ := by
+        apply mul_le_mul_of_nonneg_left hnorm (abs_nonneg _)
+    _ < s * s⁻¹ := by
+        apply mul_lt_mul_of_pos_right habs_lt (inv_pos.mpr hs)
+    _ = 1 := mul_inv_cancel₀ (ne_of_gt hs)
+
 /-- **Lumer-Phillips Theorem.**
 
 An operator A generates a C₀-contraction semigroup if and only if:
@@ -1011,16 +1150,106 @@ theorem lumer_phillips :
     refine ⟨hhy.1, ?_, ?_⟩
     · -- Dissipativity from contraction semigroup:
       -- For x ∈ D(A), Re⟨Ax, x⟩ = lim_{t→0+} t⁻¹(Re⟨T(t)x, x⟩ - ‖x‖²)
-      -- Since ‖T(t)‖ ≤ 1: |⟨T(t)x, x⟩| ≤ ‖T(t)x‖·‖x‖ ≤ ‖x‖², so Re⟨T(t)x, x⟩ ≤ ‖x‖²
+      -- Since ‖T(t)‖ ≤ 1: Re⟨T(t)x, x⟩ ≤ ‖T(t)x‖·‖x‖ ≤ ‖x‖²
       -- Therefore each term in the limit is ≤ 0, and the limit is ≤ 0.
-      -- This requires connecting A to S.generator via hgraph.
-      sorry
-      -- SORRY STATUS: Dissipativity of contraction semigroup generator
-      -- DIFFICULTY: medium (50-100 lines)
-      -- STRATEGY: Use graph equality to identify A.toFun with S.generator.toFun,
-      --   then compute Re⟨Ax,x⟩ as limit of t⁻¹(Re⟨T(t)x,x⟩ - ‖x‖²) ≤ 0
-      --   using ‖T(t)‖ ≤ 1 and Cauchy-Schwarz.
-      -- REFERENCE: Pazy, Proposition 1.4.1
+      -- Reference: Pazy, Proposition 1.4.1.
+      intro x
+      -- Step 1: Use graph equality to find x' in the generator domain
+      -- with ↑x' = ↑x and S.generator.toFun x' = A.toFun x
+      have hx_in_graph : ((↑x : H), A.toFun x) ∈ (A.graph : Set (H × H)) :=
+        ⟨x, rfl⟩
+      rw [← hgraph] at hx_in_graph
+      obtain ⟨x', hx'⟩ := hx_in_graph
+      -- hx' : (↑x', S.generator.toFun x') = (↑x, A.toFun x)
+      have hval_eq : (↑x' : H) = (↑x : H) := congr_arg Prod.fst hx'
+      have hfun_eq : S.generator.toFun x' = A.toFun x := congr_arg Prod.snd hx'
+      -- Step 2: Re⟨A.toFun x, ↑x⟩ = Re⟨S.generator.toFun x', ↑x'⟩
+      rw [← hfun_eq, ← hval_eq]
+      -- Step 3: The generator value is a limit:
+      -- S.generator.toFun x' = lim_{t→0+} t⁻¹ (T(t)(↑x') - ↑x')
+      have hlim := x'.property.choose_spec
+      -- hlim : Tendsto (fun t => if h : 0 ≤ t then t⁻¹ • (T(t)(↑x') - ↑x') else 0)
+      --        (nhdsWithin 0 (Ioi 0)) (nhds (S.generator.toFun x'))
+      -- Step 4: Re⟨·, ↑x'⟩ is continuous, so apply it to the limit
+      -- Re⟨y, ↑x'⟩ = (⟪y, ↑x'⟫_ℂ).re
+      set v := (↑x' : H) with hv_def
+      set Av := S.generator.toFun x' with hAv_def
+      -- The map y ↦ (⟪y, v⟫_ℂ).re is continuous (composition of continuous maps)
+      have hre_cont : Continuous (fun y : H => ((@inner ℂ H _ y v) : ℂ).re) := by
+        exact Complex.continuous_re.comp (continuous_id.inner continuous_const)
+      -- Apply this continuous function to the filter limit
+      have hre_lim : Tendsto
+          (fun t : ℝ => ((@inner ℂ H _
+            (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ v - v)
+             else 0) v) : ℂ).re)
+          (nhdsWithin (0 : ℝ) (Ioi 0))
+          (nhds ((@inner ℂ H _ Av v) : ℂ).re) :=
+        (hre_cont.continuousAt.tendsto.comp hlim)
+      -- Step 5: On Ioi 0, the dif simplifies, and each term is ≤ 0
+      -- For t > 0: t⁻¹ • (T(t)v - v) has inner product with v equal to
+      --   t⁻¹ · (Re⟨T(t)v, v⟩ - ‖v‖²)
+      -- Since ‖T(t)‖ ≤ 1: Re⟨T(t)v, v⟩ ≤ |⟨T(t)v, v⟩| ≤ ‖T(t)v‖ · ‖v‖ ≤ ‖v‖²
+      -- Therefore t⁻¹(Re⟨T(t)v, v⟩ - ‖v‖²) ≤ 0
+      have hle_evt : ∀ᶠ t in nhdsWithin (0 : ℝ) (Ioi 0),
+          ((@inner ℂ H _
+            (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ v - v) else 0)
+            v) : ℂ).re ≤ 0 := by
+        apply eventually_nhdsWithin_of_forall
+        intro t ht
+        have ht_pos : 0 < t := Set.mem_Ioi.mp ht
+        simp only [dif_pos (le_of_lt ht_pos)]
+        -- Goal: Re⟨t⁻¹ • (T(t)v - v), v⟩ ≤ 0
+        -- = t⁻¹ · Re⟨T(t)v - v, v⟩ = t⁻¹ · (Re⟨T(t)v, v⟩ - Re⟨v, v⟩)
+        -- = t⁻¹ · (Re⟨T(t)v, v⟩ - ‖v‖²)
+        -- Convert ℝ-smul to ℂ-smul for inner_smul_left
+        rw [show (t⁻¹ : ℝ) • (S.T ⟨t, le_of_lt ht_pos⟩ v - v)
+            = (↑(t⁻¹ : ℝ) : ℂ) • (S.T ⟨t, le_of_lt ht_pos⟩ v - v) from
+            (Complex.coe_smul t⁻¹ _).symm]
+        rw [inner_smul_left, Complex.conj_ofReal]
+        -- Goal: ((↑(t⁻¹) : ℂ) * ⟪T(t)v - v, v⟫_ℂ).re ≤ 0
+        -- ((↑r : ℂ) * z).re = r * z.re
+        simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+        -- Now: t⁻¹ * Re⟨T(t)v - v, v⟩ ≤ 0
+        -- Re⟨T(t)v - v, v⟩ = Re⟨T(t)v, v⟩ - Re⟨v, v⟩ = Re⟨T(t)v, v⟩ - ‖v‖²
+        rw [inner_sub_left, Complex.sub_re]
+        rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+        -- Goal: t⁻¹ * ((⟪T(t)v, v⟫_ℂ).re - ↑(‖v‖^2)) ≤ 0
+        -- Since t⁻¹ > 0, suffices to show Re⟨T(t)v, v⟩ ≤ ‖v‖²
+        apply mul_nonpos_of_nonneg_of_nonpos (le_of_lt (inv_pos.mpr ht_pos))
+        -- Goal: (⟪T(t)v, v⟫_ℂ).re - ↑(‖v‖^2) ≤ 0
+        -- Equivalently: Re⟨T(t)v, v⟩ ≤ ‖v‖²
+        -- By Cauchy-Schwarz: |⟨T(t)v, v⟩| ≤ ‖T(t)v‖ · ‖v‖ ≤ ‖T(t)‖ · ‖v‖ · ‖v‖ ≤ ‖v‖²
+        have hcontr_t := hcontr ⟨t, le_of_lt ht_pos⟩
+        -- hcontr_t : ‖S.T ⟨t, _⟩‖ ≤ 1
+        have hTv_bound : ‖S.T ⟨t, le_of_lt ht_pos⟩ v‖ ≤ ‖v‖ := by
+          calc ‖S.T ⟨t, le_of_lt ht_pos⟩ v‖
+              ≤ ‖S.T ⟨t, le_of_lt ht_pos⟩‖ * ‖v‖ :=
+                (S.T ⟨t, le_of_lt ht_pos⟩).le_opNorm v
+            _ ≤ 1 * ‖v‖ := by apply mul_le_mul_of_nonneg_right hcontr_t (norm_nonneg _)
+            _ = ‖v‖ := one_mul _
+        have hcs : ((@inner ℂ H _ (S.T ⟨t, le_of_lt ht_pos⟩ v) v) : ℂ).re ≤ ‖v‖ ^ 2 := by
+          calc ((@inner ℂ H _ (S.T ⟨t, le_of_lt ht_pos⟩ v) v) : ℂ).re
+              ≤ ‖(@inner ℂ H _ (S.T ⟨t, le_of_lt ht_pos⟩ v) v : ℂ)‖ :=
+                Complex.re_le_norm _
+            _ ≤ ‖S.T ⟨t, le_of_lt ht_pos⟩ v‖ * ‖v‖ :=
+                norm_inner_le_norm _ _
+            _ ≤ ‖v‖ * ‖v‖ := by
+                apply mul_le_mul_of_nonneg_right hTv_bound (norm_nonneg _)
+            _ = ‖v‖ ^ 2 := by ring
+        -- re_inner ≤ ‖v‖² implies re_inner - (↑‖v‖^2).re ≤ 0
+        -- We need: (↑‖v‖ ^ 2).re = ‖v‖ ^ 2
+        have hreal : ((↑‖v‖ : ℂ) ^ 2).re = ‖v‖ ^ 2 := by
+          have : ((↑‖v‖ : ℂ) ^ 2) = (↑(‖v‖ ^ 2) : ℂ) := by
+            rw [Complex.ofReal_pow]
+          rw [this, Complex.ofReal_re]
+        -- Goal: (⟪T(t)v, v⟫_ℂ).re - (↑‖v‖ ^ 2).re ≤ 0
+        -- The goal is sub_nonpos. Apply sub_nonpos.mpr and rewrite hreal.
+        apply sub_nonpos.mpr
+        calc (⟪(S.T ⟨t, le_of_lt ht_pos⟩) v, v⟫_ℂ).re
+            ≤ ‖v‖ ^ 2 := hcs
+          _ = ((↑‖v‖ : ℂ) ^ 2).re := hreal.symm
+      -- Step 6: Limit of ≤ 0 is ≤ 0
+      exact le_of_tendsto hre_lim hle_evt
     · -- Surjectivity: r ∈ ρ(A) means A - rI is bijective, hence surjective
       refine ⟨1, one_pos, (hhy.2 1 one_pos).1.2⟩
   · -- Backward: dissipative + surjective + closed → semigroup (via Hille-Yosida)
@@ -1035,19 +1264,42 @@ theorem lumer_phillips :
     --   norm bound ensures Ran(A - rI) is closed, and density + closedness give surjectivity.
     apply (hille_yosida A).mpr
     refine ⟨hclosed, fun r hr => ?_⟩
-    -- Extend from surjectivity at r₀ to all r > 0
-    -- This is the heart of Lumer-Phillips: the connectedness argument.
-    -- For now, we prove it directly using the resolvent identity and the norm bound.
-    sorry
-    -- SORRY STATUS: Extension of surjectivity from one r₀ > 0 to all r > 0
-    -- DIFFICULTY: hard (200-300 lines)
-    -- STRATEGY: Use the resolvent identity R(r) = R(r₀)(I + (r₀ - r)R(r₀))⁻¹
-    --   which converges when |r - r₀| < 1/‖R(r₀)‖ ≤ r₀ (by Hille-Yosida bound).
-    --   This gives resolvent set is open. Combined with the dissipative closedness
-    --   argument (Ran(A-rI) closed for r > 0), ρ(A) ∩ (0,∞) is clopen in (0,∞).
-    --   Since (0,∞) is connected and ρ(A) ∩ (0,∞) ≠ ∅ (contains r₀), we get
-    --   (0,∞) ⊆ ρ(A).
-    -- REFERENCE: Pazy, Theorem 1.4.3, proof of sufficiency
+    -- Extend from surjectivity at r₀ to all r > 0 via the doubling argument.
+    -- Step 1: r₀ ∈ ρ(A) by dissipative_surjective_resolvent
+    have hr₀_res : (↑r₀ : ℂ) ∈ A.resolventSet :=
+      dissipative_surjective_resolvent A hclosed hdiss r₀ hr₀ hsurj₀
+    -- Step 2: By induction, s_n = r₀ * (3/2)^n ∈ ρ(A) for all n.
+    -- Each step uses dissipative_resolvent_doubling with s_{n+1} = (3/2) · s_n < 2 · s_n.
+    have hseq : ∀ (n : ℕ), (↑(r₀ * (3/2 : ℝ)^n) : ℂ) ∈ A.resolventSet := by
+      intro n
+      induction n with
+      | zero => simp; exact hr₀_res
+      | succ n ih =>
+        -- s_{n+1} = r₀ * (3/2)^{n+1} = (3/2) * s_n
+        -- 0 < s_{n+1} since r₀ > 0 and (3/2)^{n+1} > 0
+        set s_n := r₀ * (3/2 : ℝ)^n with hs_n_def
+        set s_next := r₀ * (3/2 : ℝ)^(n+1) with hs_next_def
+        have hs_n_pos : 0 < s_n := mul_pos hr₀ (pow_pos (by norm_num : (0:ℝ) < 3/2) n)
+        have hs_next_pos : 0 < s_next := mul_pos hr₀ (pow_pos (by norm_num : (0:ℝ) < 3/2) (n+1))
+        have hs_next_eq : s_next = s_n * (3/2) := by
+          simp only [hs_next_def, hs_n_def, pow_succ]; ring
+        have hs_next_lt : s_next < 2 * s_n := by
+          rw [hs_next_eq]; nlinarith
+        exact dissipative_resolvent_doubling A hdiss s_n hs_n_pos ih s_next hs_next_pos hs_next_lt
+    -- Step 3: For the target r > 0, find n such that r < 2 * s_n.
+    -- Since s_n = r₀ * (3/2)^n → ∞, such n exists by the Archimedean property.
+    have harch : ∃ (n : ℕ), r < 2 * (r₀ * (3/2 : ℝ)^n) := by
+      -- r < 2 * r₀ * (3/2)^n ↔ r / (2 * r₀) < (3/2)^n
+      -- Since (3/2)^n → ∞ (Archimedean), such n exists.
+      obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (r / (2 * r₀)) (show (1 : ℝ) < 3/2 from by norm_num)
+      refine ⟨n, ?_⟩
+      rw [div_lt_iff₀ (by linarith : (0:ℝ) < 2 * r₀)] at hn
+      nlinarith
+    obtain ⟨n, hn⟩ := harch
+    -- Apply the doubling lemma to get r ∈ ρ(A)
+    set s_n := r₀ * (3/2 : ℝ)^n with hs_n_def
+    have hs_n_pos : 0 < s_n := mul_pos hr₀ (pow_pos (by norm_num : (0:ℝ) < 3/2) n)
+    exact dissipative_resolvent_doubling A hdiss s_n hs_n_pos (hseq n) r hr hn
 
 end PhysProof
 
