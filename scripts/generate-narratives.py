@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""generate-narratives.py -- Generate AI narratives for PhysProof files with references.
+
+Uses Claude Opus 4.6 to produce layered scientific narratives connecting each
+formalization file to its cited research. Reads .references-db and .sorry-db,
+outputs .narratives-db JSON with cached narratives.
+
+Follows the scan-references.py pattern: atomic JSON write, progress output.
+
+Usage:
+    python3 scripts/generate-narratives.py           # generate narratives
+    python3 scripts/generate-narratives.py --dry-run  # validate without API calls
+"""
+
+import hashlib
+import json
+import os
+import sys
+import time
+from datetime import datetime, timezone
+
+# ---------------------------------------------------------------------------
+# Configuration
+# ---------------------------------------------------------------------------
+
+REFERENCES_DB = ".references-db"
+SORRY_DB = ".sorry-db"
+NARRATIVES_DB = ".narratives-db"
+API_URL = "https://api.anthropic.com/v1/messages"
+MODEL = "claude-opus-4-6"
+MAX_TOKENS = 1024
+TIMEOUT_SECONDS = 60
+MAX_RETRIES = 2
+RETRY_DELAYS = [5, 15]
+
+SYSTEM_PROMPT = """\
+You are writing scientific narratives for PhysProof, a Lean 4 library that formalizes physics from first principles toward the Yang-Mills existence and mass gap problem.
+
+Write a single paragraph (5-8 sentences, 150-250 words) with this structure:
+1. Accessible hook: one sentence explaining what this formalizes and why it matters (for any reader)
+2. Technical context: proof strategy, which references it follows, key mathematical choices
+3. Experimental/empirical connection: how the formalized theory relates to real-world physics (if applicable)
+4. Formalization status: what's proved vs. sorry'd, and what the gaps mean
+
+Write in prose, not bullet points. Use plain language for the hook, then increase technical depth. Do not use markdown formatting -- output plain text only."""
+
+
+# ---------------------------------------------------------------------------
+# .env loading (dotenv-style, no external dependency)
+# ---------------------------------------------------------------------------
+
+def load_dotenv(path=".env"):
+    """Load KEY=VALUE pairs from .env file into os.environ (if not already set)."""
+    if not os.path.isfile(path):
+        return
+    try:
+        with open(path) as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                if "=" not in line:
+                    continue
+                key, _, value = line.partition("=")
+                key = key.strip()
+                value = value.strip().strip('"').strip("'")
+                if key and key not in os.environ:
+                    os.environ[key] = value
+    except (IOError, UnicodeDecodeError):
+        pass
+
+
+# ---------------------------------------------------------------------------
+# Data loading
+# ---------------------------------------------------------------------------
+
+def load_references_db():
+    """Load .references-db JSON. Exit with error if missing."""
+    if not os.path.isfile(REFERENCES_DB):
+        print(f"ERROR: {REFERENCES_DB} not found. Run 'make scan-references' first.", file=sys.stderr)
+        sys.exit(1)
+    with open(REFERENCES_DB) as f:
+        return json.load(f)
+
+
+def load_sorry_db():
+    """Load .sorry-db JSON. Warn and return empty structure if missing."""
+    if not os.path.isfile(SORRY_DB):
+        print(f"WARNING: {SORRY_DB} not found. Narratives will lack sorry status context.", file=sys.stderr)
+        return {"sorrys": []}
+    with open(SORRY_DB) as f:
+        return json.load(f)
+
+
+def load_narratives_db():
+    """Load existing .narratives-db for cache lookup. Return empty dict if missing."""
+    if not os.path.isfile(NARRATIVES_DB):
+        return {"files": {}}
+    try:
+        with open(NARRATIVES_DB) as f:
+            return json.load(f)
+    except (json.JSONDecodeError, IOError):
+        return {"files": {}}
+
+
+# ---------------------------------------------------------------------------
+# Sorry summary for a file
+# ---------------------------------------------------------------------------
+
+def sorry_summary_for_file(sorry_db, file_path):
+    """Compute {total, done, open} sorry counts for a given file path."""
+    sorrys = sorry_db.get("sorrys", [])
+    file_sorrys = [s for s in sorrys if s.get("file") == file_path]
+    total = len(file_sorrys)
+    done = sum(1 for s in file_sorrys if s.get("status") == "done")
+    open_count = total - done
+    return {"total": total, "done": done, "open": open_count}
+
+
+def docstrings_for_file(sorry_db, file_path):
+    """Extract unique body and desc fields from .sorry-db entries for a file."""
+    sorrys = sorry_db.get("sorrys", [])
+    file_sorrys = [s for s in sorrys if s.get("file") == file_path]
+    seen = set()
+    parts = []
+    for s in file_sorrys:
+        for field in ("description", "body", "desc"):
+            val = s.get(field, "")
+            if val and val not in seen:
+                seen.add(val)
+                parts.append(val)
+    return "\n".join(parts) if parts else "No documentation available"
+
+
+# ---------------------------------------------------------------------------
+# Input hash for cache invalidation
+# ---------------------------------------------------------------------------
+
+def compute_input_hash(file_refs, sorry_summary):
+    """SHA-256 hash of references + sorry summary, truncated to 16 chars."""
+    payload = json.dumps({"refs": file_refs, "sorry": sorry_summary}, sort_keys=True)
+    return hashlib.sha256(payload.encode()).hexdigest()[:16]
+
+
+# ---------------------------------------------------------------------------
+# Anthropic API call
+# ---------------------------------------------------------------------------
+
+def build_user_prompt(file_path, references, docstring, sorry_summary):
+    """Build the per-file user prompt."""
+    return f"""\
+Generate a scientific narrative for this Lean 4 formalization file.
+
+FILE: {file_path}
+
+REFERENCES:
+{json.dumps(references, indent=2)}
+
+MODULE DOCUMENTATION:
+{docstring}
+
+SORRY STATUS:
+- Total declarations with sorry: {sorry_summary['total']}
+- Proved (done): {sorry_summary['done']}
+- Open sorry's: {sorry_summary['open']}
+
+Write the narrative paragraph now."""
+
+
+def call_anthropic_api(api_key, user_prompt):
+    """Call the Anthropic Messages API with retry logic. Returns (text, tokens) or raises."""
+    import urllib.request
+    import urllib.error
+
+    headers = {
+        "Content-Type": "application/json",
+        "x-api-key": api_key,
+        "anthropic-version": "2023-06-01",
+    }
+    body = json.dumps({
+        "model": MODEL,
+        "max_tokens": MAX_TOKENS,
+        "system": SYSTEM_PROMPT,
+        "messages": [{"role": "user", "content": user_prompt}],
+    }).encode()
+
+    last_error = None
+    for attempt in range(1 + MAX_RETRIES):
+        try:
+            req = urllib.request.Request(API_URL, data=body, headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
+                resp_data = json.loads(resp.read().decode())
+                text = resp_data["content"][0]["text"]
+                tokens = resp_data.get("usage", {}).get("output_tokens", 0)
+                return text, tokens
+        except urllib.error.HTTPError as e:
+            status = e.code
+            last_error = e
+            if status in (429, 500, 502, 503, 529) and attempt < MAX_RETRIES:
+                delay = RETRY_DELAYS[attempt] if attempt < len(RETRY_DELAYS) else 15
+                print(f"    (retry {attempt + 1}/{MAX_RETRIES} after {status}, waiting {delay}s)", file=sys.stderr)
+                time.sleep(delay)
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            last_error = e
+            if attempt < MAX_RETRIES:
+                delay = RETRY_DELAYS[attempt] if attempt < len(RETRY_DELAYS) else 15
+                print(f"    (retry {attempt + 1}/{MAX_RETRIES} after network error, waiting {delay}s)", file=sys.stderr)
+                time.sleep(delay)
+                continue
+            raise
+
+    raise last_error
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
+def main():
+    dry_run = "--dry-run" in sys.argv
+
+    # Load .env for ANTHROPIC_API_KEY
+    load_dotenv()
+
+    api_key = os.environ.get("ANTHROPIC_API_KEY", "")
+
+    if not dry_run and not api_key:
+        print("ERROR: ANTHROPIC_API_KEY not set. Add it to .env or export it.", file=sys.stderr)
+        sys.exit(1)
+
+    # Load input data
+    refs_db = load_references_db()
+    sorry_db = load_sorry_db()
+    existing_narratives = load_narratives_db()
+
+    files = refs_db.get("files", {})
+    n_files = len(files)
+
+    if n_files == 0:
+        print("No files with references found in .references-db. Nothing to do.")
+        sys.exit(0)
+
+    if dry_run:
+        print(f"[dry-run] Validating inputs for {n_files} files...")
+    else:
+        print(f"Generating AI narratives for {n_files} files...")
+
+    # Track results
+    result_files = {}
+    stats = {
+        "files_with_narratives": 0,
+        "files_generated": 0,
+        "files_cached": 0,
+        "files_failed": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+    }
+
+    for idx, (file_path, file_data) in enumerate(sorted(files.items()), 1):
+        file_refs = file_data.get("references", [])
+        sorry_sum = sorry_summary_for_file(sorry_db, file_path)
+        input_hash = compute_input_hash(file_refs, sorry_sum)
+
+        # Check cache
+        cached = existing_narratives.get("files", {}).get(file_path, {})
+        if cached.get("input_hash") == input_hash and cached.get("narrative"):
+            print(f"  [{idx}/{n_files}] {file_path}... [cached]")
+            result_files[file_path] = cached
+            stats["files_cached"] += 1
+            stats["files_with_narratives"] += 1
+            stats["total_tokens"] += cached.get("tokens_used", 0)
+            continue
+
+        if dry_run:
+            print(f"  [dry-run] Would generate narrative for: {file_path}")
+            stats["files_generated"] += 1
+            continue
+
+        # Build prompt and call API
+        docstring = docstrings_for_file(sorry_db, file_path)
+        user_prompt = build_user_prompt(file_path, file_refs, docstring, sorry_sum)
+
+        try:
+            text, tokens = call_anthropic_api(api_key, user_prompt)
+            result_files[file_path] = {
+                "narrative": text,
+                "input_hash": input_hash,
+                "generated_at": datetime.now(timezone.utc).isoformat(),
+                "tokens_used": tokens,
+            }
+            stats["files_generated"] += 1
+            stats["files_with_narratives"] += 1
+            stats["total_tokens"] += tokens
+            print(f"  [{idx}/{n_files}] {file_path}... done ({tokens} tokens)")
+        except Exception as e:
+            error_msg = str(e)
+            print(f"  [{idx}/{n_files}] {file_path}... FAILED: {error_msg}", file=sys.stderr)
+            stats["files_failed"] += 1
+
+    if dry_run:
+        print(f"\n[dry-run] Would generate {stats['files_generated']} narratives. No API calls made.")
+        sys.exit(0)
+
+    # Calculate cost estimate ($15/MTok output for Opus)
+    stats["estimated_cost_usd"] = round(stats["total_tokens"] * 0.000075, 2)
+
+    # Build output
+    db = {
+        "generated": datetime.now(timezone.utc).isoformat(),
+        "model": MODEL,
+        "files": result_files,
+        "stats": stats,
+    }
+
+    # Atomic write via tmpfile + os.replace
+    tmp_file = NARRATIVES_DB + ".tmp"
+    with open(tmp_file, "w") as f:
+        json.dump(db, f, indent=2)
+    os.replace(tmp_file, NARRATIVES_DB)
+
+    print(f"\nGenerated {stats['files_generated']} narratives "
+          f"({stats['files_cached']} cached, {stats['files_failed']} failed). "
+          f"Total tokens: {stats['total_tokens']}")
+
+
+if __name__ == "__main__":
+    main()
