@@ -1007,6 +1007,7 @@ noncomputable def fermionicCreationComponent (f : h) (n : ℕ) :
     simp only [RingHom.id_apply]
     exact Algebra.mul_smul_comm r ((ExteriorAlgebra.ι ℂ (M := h)) f) x.val
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Left contraction (interior product) with a dual vector d maps the degree-(n+1)
     component of the exterior algebra to the degree-n component. This is proved by
     induction on the exterior algebra using `contractLeft_ι_mul`.
@@ -1016,18 +1017,59 @@ private lemma contractLeft_mem_exteriorPower (d : Module.Dual ℂ h) (n : ℕ)
     (x : FermionNParticleSpace h (n + 1)) :
     CliffordAlgebra.contractLeft d ((x : ↥(⋀[ℂ]^(n + 1) h)).val : ExteriorAlgebra ℂ h) ∈
     (⋀[ℂ]^n h : Submodule ℂ (ExteriorAlgebra ℂ h)) := by
-  sorry
-  -- SORRY STATUS: Grading preservation for Clifford contraction on exterior algebra
-  -- DIFFICULTY: medium (estimated 40-60 lines)
-  -- STRATEGY (VERIFIED): Induction on k, prove ∀ k, y ∈ ι.range^(k+1) → d⌋y ∈ ι.range^k.
-  --   Base (k=0): y = ι c, d⌋(ι c) = d(c) • 1 - ι c * 0 = d(c) ∈ ι.range^0 = ⊤.
-  --   Step (k+1→k+2): y ∈ ι.range * ι.range^(k+1), use Submodule.mul_induction_on.
-  --     For generator (ι c) * b: d⌋(ι c * b) = d(c) • b - ι c * (d⌋b)
-  --     by contractLeft_ι_mul. d(c) • b ∈ ι.range^(k+1) (smul_mem), and
-  --     ι c * (d⌋b) ∈ ι.range * ι.range^k = ι.range^(k+1) by IH (mul_mem_mul).
-  -- BLOCKER: Submodule ℂ (ExteriorAlgebra ℂ h) lacks HPow instance from
-  --   Algebra.Operations despite ExteriorAlgebra being an Algebra. Likely import issue.
-  -- REFERENCE: Bourbaki, Algebra IX
+  -- Prove: ∀ k, y ∈ ⋀^(k+1) → d⌋y ∈ ⋀^k, by induction on k.
+  -- Key tool: contractLeft_ι_mul + Submodule.mul_induction_on.
+  -- Note: ⋀[ℂ]^k h is notation for ExteriorAlgebra.exteriorPower ℂ k h,
+  -- which is an abbrev for (ι ℂ).range ^ k. The notation handles variable k
+  -- even though raw Submodule ^ k fails typeclass synthesis.
+  set ιR := LinearMap.range (ExteriorAlgebra.ι ℂ : h →ₗ[ℂ] ExteriorAlgebra ℂ h)
+  suffices aux : ∀ (k : ℕ) (y : ExteriorAlgebra ℂ h),
+      y ∈ (⋀[ℂ]^(k + 1) h : Submodule ℂ (ExteriorAlgebra ℂ h)) →
+      CliffordAlgebra.contractLeft d y ∈
+        (⋀[ℂ]^k h : Submodule ℂ (ExteriorAlgebra ℂ h)) by
+    exact aux n x.val x.prop
+  intro k
+  induction k with
+  | zero =>
+    -- y ∈ ⋀^1 = ιR. So y = ι c for some c.
+    intro y hy
+    -- ⋀^(0+1) = ⋀^1 = ιR
+    have : (⋀[ℂ]^(0 + 1) h : Submodule ℂ _) = ιR := by
+      show ιR ^ (0 + 1) = ιR; simp [pow_one]
+    rw [this] at hy
+    obtain ⟨c, rfl⟩ := LinearMap.mem_range.mp hy
+    rw [show (ExteriorAlgebra.ι ℂ) c = (ExteriorAlgebra.ι ℂ) c * 1 from (mul_one _).symm]
+    rw [CliffordAlgebra.contractLeft_ι_mul, CliffordAlgebra.contractLeft_one, mul_zero, sub_zero]
+    -- d(c) • 1 ∈ ⋀^0 = ⊤ (ιR^0 = 1 = ⊤ for submodule algebra)
+    show d c • (1 : ExteriorAlgebra ℂ h) ∈ (ιR ^ 0 : Submodule ℂ _)
+    rw [pow_zero, Submodule.one_eq_span]
+    exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
+  | succ k ih =>
+    -- y ∈ ⋀^(k+2) = ιR * ⋀^(k+1)
+    intro y hy
+    have hpow : (⋀[ℂ]^(k + 1 + 1) h : Submodule ℂ _) =
+        ιR * (⋀[ℂ]^(k + 1) h : Submodule ℂ _) := by
+      show ιR ^ (k + 2) = ιR * ιR ^ (k + 1); rw [pow_succ']
+    rw [hpow] at hy
+    refine Submodule.mul_induction_on hy ?_ ?_
+    · -- Generator: y = (ι c) * b with b ∈ ⋀^(k+1)
+      intro a ha b hb
+      obtain ⟨c, rfl⟩ := LinearMap.mem_range.mp ha
+      rw [CliffordAlgebra.contractLeft_ι_mul]
+      -- Goal: d(c) • b - (ι c) * (d⌋b) ∈ ⋀^(k+1) = ιR * ⋀^k
+      have hgoal : (⋀[ℂ]^(k + 1) h : Submodule ℂ _) =
+          ιR * (⋀[ℂ]^k h : Submodule ℂ _) := by
+        show ιR ^ (k + 1) = ιR * ιR ^ k; rw [pow_succ']
+      rw [hgoal]
+      apply sub_mem
+      · -- d(c) • b ∈ ιR * ⋀^k: b ∈ ⋀^(k+1) = ιR * ⋀^k
+        rw [← hgoal]
+        exact Submodule.smul_mem _ _ hb
+      · -- ι c * (d⌋b) ∈ ιR * ⋀^k
+        exact Submodule.mul_mem_mul (LinearMap.mem_range.mpr ⟨c, rfl⟩) (ih b hb)
+    · intro x₁ x₂ h₁ h₂
+      rw [map_add]
+      exact add_mem h₁ h₂
 
 /-- The fermionic annihilation component map on sector n+1: given f ∈ h and ψ ∈ Λ^(n+1)(h),
     produces the contraction of ψ with f, landing in Λ^n(h).
