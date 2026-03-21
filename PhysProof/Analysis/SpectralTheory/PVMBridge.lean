@@ -1019,25 +1019,168 @@ noncomputable def boundedTransformClm (T : UnboundedOperator H)
     -- REFERENCE: Schmüdgen, Prop. 10.2
     )
 
+/-- The resolvent at i is a left inverse of (T-iI) on D(T):
+R(i)((T-iI)x) = ↑x for x ∈ D(T).
+
+This follows from the bijectivity of (T-iI) in the resolvent set definition:
+since (T-iI) is injective and R(i)(y) gives THE unique preimage, applying
+R(i) to (T-iI)(x) recovers x. -/
+theorem resolventAtI_left_inverse {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (x : T.domain) :
+    resolventAtI T hsa (T.shiftByScalar Complex.I x) = (↑x : H) := by
+  set hz := selfAdjoint_imagUnit_in_resolventSet hsa
+  set y := T.shiftByScalar Complex.I x with hy_def
+  obtain ⟨x', hx'_shift, hx'_eq⟩ := hz.2.choose_spec y
+  -- hx'_shift : T.shiftByScalar I x' = y = (T-iI)x
+  -- hx'_eq : R(i) y = ↑x'
+  -- Since (T-iI) is injective and (T-iI)x' = y = (T-iI)x, we get x' = x
+  have hinj := hz.1.1
+  -- hinj : Function.Injective (T.shiftByScalar I)
+  have hx_eq : x' = x := by
+    apply hinj
+    rw [hx'_shift]
+  rw [resolventAtI, UnboundedOperator.resolvent, hx'_eq, hx_eq]
+
+/-- √S commutes with T on D(T): for x ∈ D(T), T(√S x) = √S(T x).
+
+This is the key algebraic identity for proving the bounded transform is
+self-adjoint. The proof uses the commutativity of √S with R(i):
+
+1. For x ∈ D(T), let w = (T-iI)x ∈ H. Then x = R(i)w.
+2. √S(x) = √S(R(i)w) = R(i)(√S w) by gramSqrt_comm_resolventAtI.
+3. Since R(i)(√S w) ∈ D(T), we have (T-iI)(√S x) = (T-iI)(R(i)(√S w)) = √S w.
+4. But √S w = √S((T-iI)x) = √S(Tx) - i·√S x.
+5. So (T-iI)(√S x) = √S(Tx) - i·√S x.
+6. Expanding: T(√S x) - i·√S x = √S(Tx) - i·√S x.
+7. Cancel -i·√S x: T(√S x) = √S(Tx). -/
+theorem gramSqrt_comm_T_on_domain {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (x : T.domain) :
+    T.toFun ⟨gramSqrt T hsa (↑x : H),
+      gramSqrt_maps_to_domain hsa (↑x)⟩ =
+      gramSqrt T hsa (T.toFun x) := by
+  -- √S commutes with R(i): √S(R(i)z) = R(i)(√S z) for all z
+  have hcomm_apply : ∀ z : H,
+      gramSqrt T hsa (resolventAtI T hsa z) =
+        resolventAtI T hsa (gramSqrt T hsa z) := by
+    intro z
+    have h := gramSqrt_comm_resolventAtI hsa
+    have := congr_fun (congr_arg DFunLike.coe h) z
+    simpa [ContinuousLinearMap.mul_apply] using this
+  -- Key: R(i)((T-iI)x) = ↑x (resolvent left inverse)
+  have hRi_inv := resolventAtI_left_inverse hsa x
+  -- √S(↑x) = √S(R(i)((T-iI)x)) = R(i)(√S((T-iI)x))
+  set w := T.shiftByScalar Complex.I x with hw_def
+  have h_sqrtx_eq : gramSqrt T hsa (↑x : H) =
+      resolventAtI T hsa (gramSqrt T hsa w) := by
+    rw [← hcomm_apply w, hRi_inv]
+  -- So √S(↑x) ∈ D(T) as R(i)(something), and
+  -- (T-iI)(√S(↑x)) = (T-iI)(R(i)(√S(w))) = √S(w)
+  -- Use T_resolventAtI_eq: T(R(i)(z)) = z + i·R(i)(z)
+  -- to get T(√S(↑x)) = √S(w) + i·√S(↑x)
+  -- Then √S(w) = √S((T-iI)(x)) = √S(Tx - ix) = √S(Tx) - i·√S(↑x)
+  -- So T(√S(↑x)) = √S(Tx) - i·√S(↑x) + i·√S(↑x) = √S(Tx)
+  -- Compute T(R(i)(√S w)) using T_resolventAtI_eq
+  have h_T_eq := T_resolventAtI_eq hsa (gramSqrt T hsa w)
+  -- h_T_eq : T(R(i)(√S w)) = √S w + i · R(i)(√S w)
+  -- The domain element for √S(↑x) matches R(i)(√S w)
+  have hdom_eq :
+    (⟨gramSqrt T hsa (↑x : H),
+      gramSqrt_maps_to_domain hsa (↑x)⟩ : T.domain) =
+    ⟨resolventAtI T hsa (gramSqrt T hsa w),
+      resolventAtI_maps_to_domain hsa (gramSqrt T hsa w)⟩ := by
+    apply Subtype.ext; exact h_sqrtx_eq
+  rw [hdom_eq, h_T_eq]
+  -- Goal: √S(w) + i · R(i)(√S w) = √S(T x)
+  -- where w = (T-iI)(x) = T(x) - i·↑x
+  -- √S(w) = √S(T(x) - i·↑x) = √S(T(x)) - i · √S(↑x)
+  -- And R(i)(√S w) = √S(↑x) by h_sqrtx_eq
+  -- So LHS = √S(T(x)) - i·√S(↑x) + i·√S(↑x) = √S(T(x))
+  -- w = (T-iI)(x) = T(x) - i·↑x
+  have h_w_expand : w = T.toFun x - Complex.I • (↑x : H) := by
+    simp only [hw_def, UnboundedOperator.shiftByScalar,
+      LinearMap.coe_mk, AddHom.coe_mk]
+  -- R(i)(√S w) = √S(↑x) (from h_sqrtx_eq)
+  have h_Ri_sqrtw : resolventAtI T hsa (gramSqrt T hsa w) =
+      gramSqrt T hsa (↑x : H) := h_sqrtx_eq.symm
+  -- The goal after h_T_eq and hdom_eq is:
+  -- √S(w) + i · R(i)(√S w) = √S(T x)
+  -- Rewrite R(i)(√S w) = √S(↑x)
+  rw [h_Ri_sqrtw]
+  -- Goal: √S(w) + i · √S(↑x) = √S(T x)
+  -- Rewrite √S(w) = √S(T(x) - i·↑x) = √S(Tx) - i·√S(↑x)
+  rw [h_w_expand, map_sub, map_smul]
+  -- Goal: √S(Tx) - i·√S(↑x) + i·√S(↑x) = √S(Tx)
+  abel
+
 /-- The bounded transform CLM is self-adjoint: star(B) = B.
 
-This follows from T being self-adjoint and √S being self-adjoint
-and commuting with the resolvent (as all are functions of T). -/
+The proof uses:
+1. `gramSqrt_comm_T_on_domain`: T(√S x) = √S(Tx) for x ∈ D(T)
+2. T's self-adjointness: ⟨Tu, v⟩ = ⟨u, Tv⟩ for u, v ∈ D(T)
+3. √S's self-adjointness as a bounded operator: ⟨√S u, v⟩ = ⟨u, √S v⟩
+4. Density of D(T) to extend from D(T) to all of H -/
 theorem boundedTransformClm_isSelfAdjoint {T : UnboundedOperator H}
     (hsa : T.IsSelfAdjoint) :
     IsSelfAdjoint (boundedTransformClm T hsa) := by
-  sorry
-  -- SORRY STATUS: Bounded transform is self-adjoint
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Reduces to showing √S commutes with T on D(T).
-  --   For y ∈ D(T) (dense): ⟨Bx, y⟩ = ⟨T(√Sx), y⟩ = ⟨√Sx, Ty⟩ (T self-adjoint)
-  --   = ⟨x, √S(Ty)⟩ (√S self-adjoint). And ⟨x, By⟩ = ⟨x, T(√Sy)⟩.
-  --   So B self-adjoint ⟺ √S(Ty) = T(√Sy) for y ∈ D(T), i.e., √S commutes with T.
-  --   Proof of commutativity: R(i)T = Id + iR(i) (proved: T_resolventAtI_eq),
-  --   so S and T commute on appropriate domains. Then √S = CFC(sqrt)(S)
-  --   commutes with everything that commutes with S.
-  -- KEY DEPENDENCY: gramSqrt_maps_to_domain (√Sy ∈ D(T) for the RHS)
-  -- REFERENCE: Schmüdgen, Prop. 10.2
+  -- IsSelfAdjoint means star(B) = B, i.e. B† = B
+  change star (boundedTransformClm T hsa) = boundedTransformClm T hsa
+  set B := boundedTransformClm T hsa with hB_def
+  -- Show (star B) = B by extensionality + density of D(T)
+  ext x
+  -- For each x, show (star B) x = B x
+  -- Equivalently, (star B) x - B x = 0
+  -- Use density: ⟨v, (star B) x - B x⟩ = 0 for all v in D(T) (dense)
+  -- implies (star B) x - B x = 0
+  have hsub : (star B) x - B x = 0 := by
+    apply T.domain_dense.eq_zero_of_inner_right ℂ
+    intro v hv
+    -- v ∈ D(T). Get domain element.
+    set v_dom : T.domain := ⟨v, hv⟩
+    set sqrtSx : T.domain := ⟨gramSqrt T hsa x,
+      gramSqrt_maps_to_domain hsa x⟩
+    -- ⟨v, (star B)x - Bx⟩ = ⟨v, (star B)x⟩ - ⟨v, Bx⟩
+    rw [@inner_sub_right ℂ H]
+    -- ⟨v, (star B)x⟩ = ⟨v, B†x⟩ = ⟨Bv, x⟩
+    have h_star_inner : @inner ℂ H _ v ((star B) x) =
+        @inner ℂ H _ (B v) x := by
+      rw [ContinuousLinearMap.star_eq_adjoint,
+        ContinuousLinearMap.adjoint_inner_right]
+    rw [h_star_inner]
+    -- Goal: ⟨Bv, x⟩ - ⟨v, Bx⟩ = 0
+    -- Chain: ⟨v, Bx⟩ = ⟨Tv, √Sx⟩ = ⟨√S(Tv), x⟩ = ⟨T(√Sv), x⟩ = ⟨Bv, x⟩
+    -- Step 1: ⟨v, Bx⟩ = ⟨v, T(√Sx)⟩ (def of B)
+    -- Step 2: = ⟨Tv, √Sx⟩ (T self-adjoint, both v and √Sx in D(T))
+    have h_sa : @inner ℂ H _ v (B x) =
+        @inner ℂ H _ (T.toFun v_dom)
+          (gramSqrt T hsa x) := by
+      show @inner ℂ H _ v
+        (T.toFun sqrtSx) =
+        @inner ℂ H _ (T.toFun v_dom)
+          (↑sqrtSx)
+      exact (hsa.isSymmetric v_dom sqrtSx).symm
+    -- Step 3: ⟨Tv, √Sx⟩ = ⟨√S(Tv), x⟩ (√S bounded SA)
+    have hsa_sqrt := gramSqrt_isSelfAdjoint hsa
+    have h_sqrt_sa :
+        @inner ℂ H _ (T.toFun v_dom) (gramSqrt T hsa x) =
+        @inner ℂ H _
+          (gramSqrt T hsa (T.toFun v_dom)) x := by
+      conv_lhs =>
+        rw [show gramSqrt T hsa x =
+          (star (gramSqrt T hsa)) x from by
+          rw [hsa_sqrt.star_eq]]
+      rw [ContinuousLinearMap.star_eq_adjoint,
+        ContinuousLinearMap.adjoint_inner_right]
+    -- Step 4: ⟨√S(Tv), x⟩ = ⟨T(√Sv), x⟩ = ⟨Bv, x⟩ (commutativity)
+    have h_comm :
+        @inner ℂ H _
+          (gramSqrt T hsa (T.toFun v_dom)) x =
+        @inner ℂ H _ (B v) x := by
+      congr 1
+      exact (gramSqrt_comm_T_on_domain hsa v_dom).symm
+    -- Combine: ⟨Bv, x⟩ - ⟨v, Bx⟩ = ⟨Bv, x⟩ - ⟨Bv, x⟩ = 0
+    rw [← h_comm, ← h_sqrt_sa, ← h_sa, sub_self]
+  -- (star B) x - B x = 0 implies (star B) x = B x
+  exact sub_eq_zero.mp hsub
 
 /-- The bounded transform: for self-adjoint T, the operator
 B = T(I + T²)^{-1/2} is a bounded self-adjoint operator
