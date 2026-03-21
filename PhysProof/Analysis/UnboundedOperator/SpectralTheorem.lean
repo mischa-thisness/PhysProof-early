@@ -133,6 +133,124 @@ def SpectralMeasure.Represents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     @inner ℂ H _ (T.toFun ⟨x, hxT⟩) y =
     @inner ℂ H _ ((E.pvm.integralUnbounded idℂ).toFun ⟨x, hxE⟩) y
 
+/-- The inverse bounded transform map: `ψ(λ) = λ / √(1 + λ²)`.
+
+This maps ℝ → (-1, 1) and is the inverse of `φ(t) = t / √(1 - t²)`.
+It is used to define the pushforward PVM: given the spectral PVM `E_B`
+of the bounded transform B, the spectral PVM of T is
+`E_T(S) = E_B(ψ(S))` where ψ⁻¹ = φ.
+
+The identity λ = φ(ψ(λ)) = ψ(λ) / √(1 - ψ(λ)²) gives the spectral
+representation: T = ∫ λ dE_T(λ) = ∫ φ(t) dE_B(t). -/
+private def invBoundedTransformFun : ℝ → ℝ :=
+  fun t => t / Real.sqrt (1 + t ^ 2)
+
+/-- The pushforward PVM through the inverse bounded transform map.
+
+Given a PVM `E_B` for the bounded transform B (supported on [-1,1]),
+define `E_T(S) := E_B(ψ⁻¹(S))` where `ψ(λ) = λ/√(1+λ²)`.
+
+This construction implements the key step of the spectral theorem:
+lifting the bounded spectral theorem for B to an unbounded spectral
+theorem for T via change of variables.
+
+The PVM axioms transfer because preimage preserves set operations:
+- `ψ⁻¹(∅) = ∅` → `E_T(∅) = E_B(∅) = 0`
+- `ψ⁻¹(ℝ) = ℝ` (since ψ is a bijection ℝ → (-1,1), and E_B is
+  supported on [-1,1]) → `E_T(ℝ) = E_B(ℝ) = I`
+- `ψ⁻¹(S ∩ T) = ψ⁻¹(S) ∩ ψ⁻¹(T)` → multiplicativity
+- `ψ⁻¹(⋃ᵢ Sᵢ) = ⋃ᵢ ψ⁻¹(Sᵢ)` → sigma-additivity
+
+Reference: Reed & Simon Vol. I, Thm VIII.4 (proof via bounded transform);
+Schmüdgen, *Unbounded Self-adjoint Operators*, Prop. 5.9. -/
+private def pushforwardPVM (E_B : ProjectionValuedMeasure H) :
+    ProjectionValuedMeasure H where
+  proj := fun S => E_B.proj (invBoundedTransformFun ⁻¹' S)
+  proj_empty := by simp [Set.preimage_empty, E_B.proj_empty]
+  proj_univ := by
+    -- ψ⁻¹(ℝ) = ℝ since ψ is a total function
+    simp [Set.preimage_univ, E_B.proj_univ]
+  proj_inter := by
+    intro S T'
+    simp only [Set.preimage_inter]
+    exact E_B.proj_inter _ _
+  proj_iUnion_disjoint := by
+    intro f hf x
+    simp only [Set.preimage_iUnion]
+    exact E_B.proj_iUnion_disjoint (fun i => invBoundedTransformFun ⁻¹' f i)
+      (fun i j hij => by
+        simp only [Function.onFun]
+        rw [Set.disjoint_iff_inter_eq_empty, ← Set.preimage_inter]
+        have h := hf hij
+        simp only [Function.onFun] at h
+        rw [h.inter_eq, Set.preimage_empty]) x
+
+/-- Construction of the spectral PVM for an unbounded self-adjoint operator T.
+
+This constructs E_T from the bounded transform:
+1. Form B = T(I + T²)^{-1/2} (bounded self-adjoint, proved in PVMBridge)
+2. Get E_B = spectralPVM(B) (PVM for bounded B, sorry'd in PVMBridge)
+3. Push forward: E_T(S) = E_B(ψ⁻¹(S)) where ψ(λ) = λ/√(1+λ²)
+
+The resulting E_T is the unique spectral measure for T. -/
+private def constructSpectralPVM (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) : ProjectionValuedMeasure H :=
+  pushforwardPVM (spectralPVM (boundedTransform T hsa))
+
+/-- The spectral measure constructed from the bounded transform represents T.
+
+This is the core verification for the spectral theorem: the PVM obtained
+by pushing forward the bounded transform's PVM through the inverse
+bounded transform map correctly represents T in the sense that:
+- D(T) = D(∫ λ dE_T(λ))
+- ⟨Tx, y⟩ = ⟨(∫ λ dE_T(λ))x, y⟩ for all x ∈ D(T), y ∈ H
+
+The argument uses:
+- bounded_spectral_theorem: B = ∫ t dE_B(t)
+- Change of variables: ∫ λ dE_T(λ) = ∫ φ(t) dE_B(t) where φ(t) = t/√(1-t²)
+- B = T√S where √S = (I+T²)^{-1/2}, so T = B/√S = φ(B) on D(T)
+
+Reference: Reed & Simon Vol. I, proof of Thm VIII.4;
+Schmüdgen, *Unbounded Self-adjoint Operators*, proof of Thm 5.9. -/
+private theorem constructSpectralPVM_represents (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) :
+    (SpectralMeasure.mk (constructSpectralPVM T hsa)).Represents T hsa := by
+  sorry
+  -- SORRY STATUS: Representation property for constructed spectral PVM
+  -- DIFFICULTY: Very hard (~200 lines)
+  -- STRATEGY: Use bounded_spectral_theorem for B = boundedTransform T hsa,
+  --   then change of variables via invBoundedTransformFun.
+  --   Domain equality D(T) = D(∫ λ dE_T(λ)) uses the energy identity
+  --   (proved in PVMBridge) relating ‖Tx‖² to ∫ |λ|² d⟨x, E_T(λ)x⟩.
+  --   Inner product equality uses the chain:
+  --   ⟨Tx, y⟩ = ⟨B(√S⁻¹x), y⟩ = ∫ t d⟨√S⁻¹x, E_B(t)y⟩ [bounded spectral thm]
+  --           = ∫ λ d⟨x, E_T(λ)y⟩ [change of variables]
+  -- REFERENCE: Reed & Simon Vol I, proof of Thm VIII.4
+  -- DEPENDENCIES: bounded_spectral_theorem (PVMBridge.lean)
+
+/-- Uniqueness of the spectral measure: any two PVMs representing T must agree.
+
+If E₁ and E₂ both satisfy T = ∫ λ dEᵢ(λ), then E₁ = E₂. The proof uses
+the Stone-Weierstrass theorem: the polynomials in λ are dense in C(σ(T)),
+and the moments ⟨x, Tⁿx⟩ determine the scalar measures μ_{x,x}. Since
+a PVM is determined by its scalar measures (via polarization), E₁ = E₂.
+
+Reference: Reed & Simon Vol. I, Thm VIII.6 (uniqueness);
+Schmüdgen, *Unbounded Self-adjoint Operators*, Thm 5.8 (uniqueness part). -/
+private theorem spectralMeasure_unique (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) (E₁ E₂ : SpectralMeasure T hsa)
+    (hE₁ : E₁.Represents T hsa) (hE₂ : E₂.Represents T hsa) : E₁ = E₂ := by
+  sorry
+  -- SORRY STATUS: Uniqueness of spectral measure
+  -- DIFFICULTY: Hard (~150 lines)
+  -- STRATEGY: Show E₁.pvm = E₂.pvm by proving the scalar measures agree.
+  --   For all x, the measures μ_{x,x}^{(1)} and μ_{x,x}^{(2)} agree on
+  --   polynomials (from the representation property), hence on all Borel
+  --   sets by Stone-Weierstrass + Riesz-Markov uniqueness.
+  --   Then E₁.pvm.proj S = E₂.pvm.proj S for all S by polarization.
+  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.6
+  -- DEPENDENCIES: Stone-Weierstrass theorem (in Mathlib), functional calculus
+
 /-- **The Spectral Theorem for Unbounded Self-Adjoint Operators.**
 
 Every self-adjoint operator T on a Hilbert space H admits a unique
@@ -147,26 +265,25 @@ This is the fundamental theorem of spectral theory. It decomposes any
 self-adjoint operator into a "weighted sum" of orthogonal projections,
 generalizing the finite-dimensional eigenvalue decomposition.
 
-## Proof strategy (not yet implemented)
+## Proof strategy
 
-Via the bounded transform: B = T(I + T²)^{-1/2} is bounded self-adjoint
-with ‖B‖ ≤ 1. Apply the bounded spectral theorem to B, then push forward
-the spectral measure through t ↦ t/√(1-t²) to recover E_T.
-Uniqueness follows from the Stone-Weierstrass theorem: the spectral
-measure is determined by its moments ⟨x, T^n x⟩.
+Via the bounded transform (Schmüdgen, Prop. 10.2):
+1. Form B = T(I + T²)^{-1/2}, a bounded self-adjoint operator (PVMBridge.lean)
+2. Apply spectralPVM to B to get PVM E_B (sorry'd in PVMBridge.lean)
+3. Push forward E_B through ψ(λ) = λ/√(1+λ²) to get E_T
+4. Verify E_T represents T (constructSpectralPVM_represents)
+5. Uniqueness via Stone-Weierstrass (spectralMeasure_unique)
 
 Reference: Reed & Simon Vol. I, Thm VIII.6;
 Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Thm 5.8. -/
 theorem spectral_theorem (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) :
     ∃! (E : SpectralMeasure T hsa), E.Represents T hsa := by
-  sorry
-  -- SORRY STATUS: Spectral theorem for unbounded self-adjoint operators
-  -- DIFFICULTY: very-hard
-  -- STRATEGY: Bounded transform B = T(I + T²)^{-1/2}, apply bounded spectral
-  --   theorem to B, push forward spectral measure via t ↦ t/√(1-t²),
-  --   verify representation. Uniqueness via Stone-Weierstrass.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.6
-  -- DEPENDENCIES: PVMBridge.lean (boundedTransform, spectralPVM, bounded_spectral_theorem)
+  -- Step 1: Construct the spectral measure via bounded transform
+  set E : SpectralMeasure T hsa := ⟨constructSpectralPVM T hsa⟩
+  -- Step 2: Prove existence (E represents T)
+  have hE : E.Represents T hsa := constructSpectralPVM_represents T hsa
+  -- Step 3: Prove uniqueness
+  exact ⟨E, hE, fun E' hE' => spectralMeasure_unique T hsa E' E hE' hE⟩
 
 /-- **Borel Functional Calculus for Unbounded Self-Adjoint Operators.**
 
