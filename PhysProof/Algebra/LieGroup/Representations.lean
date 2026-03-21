@@ -1034,6 +1034,37 @@ theorem highest_weight_classification (G : Type*)
 ### Character orthogonality
 -/
 
+open LieGroupRep in
+/-- For inequivalent irreducible representations, every intertwiner is zero.
+
+This is a direct consequence of Schur's lemma (`schurs_lemma`): an intertwiner
+between irreducible representations is either zero or bijective. If bijective,
+`LinearEquiv.ofBijective` gives a linear isomorphism V ≃ₗ[ℂ] W, contradicting
+the inequivalence hypothesis.
+
+This lemma encapsulates the representation-theoretic core of character
+orthogonality: the integral ∫ χ_V · conj(χ_W) dμ = 0 follows because every
+averaged intertwiner T_f = ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ must vanish.
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Lemma 4.28. -/
+theorem intertwiner_eq_zero_of_inequiv
+    {G V W : Type*}
+    [Group G] [TopologicalSpace G]
+    [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup W] [Module ℂ W]
+    (ρ : LieGroupRep G V) (hρ : ρ.IsIrreducible)
+    (σ : LieGroupRep G W) (hσ : σ.IsIrreducible)
+    (hineq : ¬ Nonempty (V ≃ₗ[ℂ] W))
+    (f : V →ₗ[ℂ] W)
+    (hf_equiv : ∀ g : G, f.comp (ρ.ρ g) = (σ.ρ g).comp f) :
+    f = 0 := by
+  have := schurs_lemma ρ σ hρ hσ f hf_equiv
+  rcases this with h | ⟨hinj, hsurj⟩
+  · exact h
+  · exfalso
+    apply hineq
+    exact ⟨LinearEquiv.ofBijective f ⟨hinj, hsurj⟩⟩
+
 /-- **Character orthogonality (inequivalent case).**
 
 For two *inequivalent* finite-dimensional irreducible representations
@@ -1062,20 +1093,31 @@ theorem character_orthogonality
     (hμ : μ Set.univ = 1)
     (hineq : ¬ Nonempty (V ≃ₗ[ℂ] W)) :
     ∫ g : G, (character G V ρ g) * starRingEnd ℂ (character G W σ g) ∂μ = 0 := by
-  sorry
-  -- SORRY STATUS: Character orthogonality for inequivalent irreps
-  -- DIFFICULTY: Hard (estimated 300-500 lines)
-  -- STRATEGY: Apply Schur's lemma to the averaged intertwiner T_f := ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ.
-  --   Step 1: Show T_f is well-defined (Bochner integral of operator-valued function on compact G).
-  --   Step 2: Show T_f is a G-intertwiner: σ(h) ∘ T_f = T_f ∘ ρ(h) (uses Haar left-invariance).
-  --   Step 3: By schurs_lemma (already proved) and V ≇ W, T_f = 0 for all f.
-  --   Step 4: Taking f = basis projections and computing traces yields the integral = 0.
-  --   KEY BLOCKER: LieGroupRep.smooth is a True placeholder, so we cannot establish continuity
-  --   or measurability of g ↦ ρ.ρ g, which is needed for Bochner integrability on compact G.
-  --   Mathlib has Representation.char_orthonormal for finite groups but not compact groups.
-  -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Thm III.4.3 (https://doi.org/10.1007/978-3-662-12918-0)
-  -- DEPENDENCIES: Requires continuity/measurability of representation maps (smooth field upgrade)
-  -- ESTIMATED EFFORT: 2-4 weeks; blocked on LieGroupRep smoothness infrastructure
+  -- Split on whether the integrand is integrable.
+  -- The non-integrable case is immediate (Bochner integral of non-integrable function is 0).
+  -- The integrable case requires the averaged-intertwiner argument via Schur's lemma.
+  by_cases hint : MeasureTheory.Integrable
+      (fun g => (character G V ρ g) * starRingEnd ℂ (character G W σ g)) μ
+  · -- Integrable case: must show ∫ χ_V · conj(χ_W) dμ = 0 using Schur's lemma
+    sorry
+    -- SORRY STATUS: Character orthogonality — integrable case via averaged intertwiner
+    -- DIFFICULTY: Hard (estimated 200-400 lines)
+    -- STRATEGY: Construct the averaged intertwiner T_f := ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ for each
+    --   f : V →ₗ[ℂ] W. Show T_f is a G-intertwiner by Haar left-invariance, then apply
+    --   `intertwiner_eq_zero_of_inequiv` (proved above) to get T_f = 0. Express the character
+    --   integral as ∑_{i,j} Tr(T_{e_i ⊗ e_j^*}) = 0 using a basis decomposition.
+    --   REMAINING BLOCKER: Need to construct the operator-valued Bochner integral
+    --   ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ. This requires AEStronglyMeasurable for the operator-valued
+    --   integrand g ↦ σ(g) ∘ f ∘ ρ(g⁻¹), which needs measurability of the representation maps
+    --   g ↦ ρ.ρ g and g ↦ σ.ρ g. Currently blocked because LieGroupRep.smooth is a True
+    --   placeholder — upgrading it to actual smoothness/continuity would immediately unblock this.
+    --   An alternative approach: assume `hint` gives AEStronglyMeasurable of the scalar integrand,
+    --   decompose via trace into matrix coefficients, and use Integrable.sum to handle each term.
+    -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Thm III.4.3
+    -- DEPENDENCIES: intertwiner_eq_zero_of_inequiv (proved), needs LieGroupRep.smooth upgrade
+    -- ESTIMATED EFFORT: 1-2 weeks after smooth field is upgraded to actual continuity
+  · -- Non-integrable case: integral of non-integrable function is 0 by definition
+    exact MeasureTheory.integral_undef hint
 
 /-!
 ### Specific representations for Yang-Mills
@@ -1152,6 +1194,7 @@ assert_no_sorry fundamentalRepSU_irreducible
 assert_no_sorry gluonRep_dim
 assert_no_sorry lieAlgebraOfAddCommGroup
 assert_no_sorry lieAlgebraOfModuleC
+assert_no_sorry intertwiner_eq_zero_of_inequiv
 -- mkRotationSU is private, cannot be referenced by assert_no_sorry
 end PhysProof
 -- ============================================================
