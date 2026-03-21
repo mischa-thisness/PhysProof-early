@@ -63,17 +63,20 @@ import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Analysis.Normed.Module.Dual
 import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import Mathlib.Analysis.Distribution.TemperateGrowth
+import Mathlib.Analysis.Distribution.TemperedDistribution
 import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
   url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
-  "Ch. V: tempered distributions S'(R^n) as continuous linear functionals on S(R^n); Fourier transform on S'"
+  "Ch. V: tempered distributions S'(R^n) as continuous linear \
+  functionals on S(R^n); Fourier transform on S'"
 
 TEXTBOOK: Rudin, Functional Analysis (2nd ed.), McGraw-Hill 1991
   "Ch. 7: tempered distributions; Dirac delta; distributional derivatives; Fourier transform"
 
-TEXTBOOK: Hormander, The Analysis of Linear Partial Differential Operators I (2nd ed.), Springer 1990
+TEXTBOOK: Hormander, The Analysis of Linear Partial Differential \
+  Operators I (2nd ed.), Springer 1990
   url: https://doi.org/10.1007/978-3-642-61497-2
   "Ch. 7.1: tempered distributions and their Fourier transforms; nuclear topology on S"
 
@@ -271,25 +274,93 @@ def deriv (T : TemperedDistribution n) (i : Fin n) : TemperedDistribution n :=
   T.comp (-(LineDeriv.lineDerivOpCLM ℝ (SchwartzSpace n)
     (EuclideanSpace.single i (1 : ℝ))))
 
+end TemperedDistribution
+
+/-! ## Complex Tempered Distributions via Mathlib
+
+The Fourier transform on tempered distributions requires complex-valued Schwartz
+functions as test functions, because the Fourier kernel e^{-2πi⟨x,ξ⟩} is complex.
+Mathlib provides the correct framework:
+
+  `TemperedDistribution E F = 𝓢(E, ℂ) →Lₚₜ[ℂ] F`
+
+with Fourier transform as an automorphism (`instFourierTransform`, `instFourierPair`).
+
+The PhysProof types `TemperedDistribution n` and `TemperedDistributionC n` use
+real-valued Schwartz functions `𝓢(ℝⁿ, ℝ)` as domain, which is incompatible
+with the Fourier transform (it does not preserve `𝓢(ℝⁿ, ℝ)`). For Fourier
+analysis, downstream code (WightmanAxioms, ScalarField) should use Mathlib's
+`TemperedDistribution (EuclideanSpace ℝ (Fin n)) ℂ` directly.
+
+Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
+  Thm IX.2 (Fourier transform as automorphism of S'). -/
+
+open scoped SchwartzMap
+
+/-- Complex tempered distributions on ℝⁿ via Mathlib's framework.
+
+This is the mathematically correct type for Fourier analysis on distributions:
+  𝓢'(ℝⁿ, ℂ) = 𝓢(ℝⁿ, ℂ) →Lₚₜ[ℂ] ℂ
+
+The Fourier transform is an automorphism of this space via Mathlib's
+`TemperedDistribution.instFourierTransform`. -/
+abbrev MathTemperedDistributionC (n : ℕ) : Type :=
+  _root_.TemperedDistribution (EuclideanSpace ℝ (Fin n)) ℂ
+
+/-- The Fourier transform on complex tempered distributions.
+
+Defined by duality: ⟨𝓕T, φ⟩ = ⟨T, 𝓕φ⟩ for φ ∈ 𝓢(ℝⁿ, ℂ).
+This is sorry-free, using Mathlib's `instFourierTransform` instance. -/
+def MathTemperedDistributionC.fourier {n : ℕ}
+    (T : MathTemperedDistributionC n) : MathTemperedDistributionC n :=
+  FourierTransform.fourier T
+
+/-- The inverse Fourier transform on complex tempered distributions.
+Sorry-free via Mathlib. -/
+def MathTemperedDistributionC.fourierInv {n : ℕ}
+    (T : MathTemperedDistributionC n) : MathTemperedDistributionC n :=
+  FourierTransform.fourierInv T
+
+/-- The Fourier transform is involutive on tempered distributions:
+𝓕⁻¹(𝓕 T) = T. Sorry-free via Mathlib's `instFourierPair`. -/
+theorem MathTemperedDistributionC.fourierInv_fourier {n : ℕ}
+    (T : MathTemperedDistributionC n) :
+    FourierTransform.fourierInv (FourierTransform.fourier T) = T :=
+  FourierTransform.fourierInv_fourier_eq T
+
+/-- 𝓕(𝓕⁻¹ T) = T. Sorry-free via Mathlib's `instFourierInvPair`. -/
+theorem MathTemperedDistributionC.fourier_fourierInv {n : ℕ}
+    (T : MathTemperedDistributionC n) :
+    FourierTransform.fourier (FourierTransform.fourierInv T) = T :=
+  FourierTransform.fourier_fourierInv_eq T
+
+namespace TemperedDistribution
+
+variable {n : ℕ}
+
 /-- The Fourier transform of a tempered distribution.
-    Defined by duality: (FT)(φ) = T(Fφ). -/
-def fourierTransform (T : TemperedDistribution n) : TemperedDistribution n := by
+
+**TYPE ISSUE**: This definition has type
+`TemperedDistribution n → TemperedDistribution n`,
+but the Fourier transform on distributions requires complex test
+functions. The Fourier kernel e^{-2πi⟨x,ξ⟩} is complex-valued,
+so 𝓕 does NOT preserve `𝓢(ℝⁿ, ℝ)`. This means the duality
+pairing `⟨𝓕T, φ⟩ = ⟨T, 𝓕φ⟩` does not type-check when `T` acts
+on real Schwartz functions and `𝓕φ` is complex-valued.
+
+**RESOLUTION**: Use `MathTemperedDistributionC n` (= Mathlib's
+`𝓢'(ℝⁿ, ℂ)`) instead, which has a sorry-free Fourier transform
+via `MathTemperedDistributionC.fourier`. -/
+def fourierTransform
+    (T : TemperedDistribution n) : TemperedDistribution n := by
   sorry
-  -- SORRY STATUS: Fourier transform on real-valued S'(ℝⁿ) — TYPE MISMATCH
-  -- DIFFICULTY: Hard (requires type refactoring, not just a proof)
-  -- EXPLANATION: The Fourier transform maps 𝓢(ℝⁿ,ℂ) → 𝓢(ℝⁿ,ℂ) but does NOT
-  --   preserve 𝓢(ℝⁿ,ℝ) since the kernel e^{-2πi⟨x,ξ⟩} is complex-valued.
-  --   Our `TemperedDistribution n = 𝓢(ℝⁿ,ℝ) →L[ℝ] ℝ` is real-valued, so the
-  --   Fourier transform cannot close back into this type.
-  -- RESOLUTION: Mathlib (v4.29) already provides the correct complex version:
-  --   `TemperedDistribution E F = 𝓢(E,ℂ) →Lₚₜ[ℂ] F` with instances
-  --   `TemperedDistribution.instFourierTransform` (𝓕 : 𝓢'(E,F) → 𝓢'(E,F))
-  --   and `TemperedDistribution.instFourierPair` (𝓕⁻(𝓕 f) = f).
-  --   Downstream code (WightmanAxioms, OperatorValuedDistribution) should use
-  --   Mathlib's `TemperedDistribution E F` directly for Fourier analysis.
-  --   This PhysProof real-valued variant is useful only for real-linear functionals.
+  -- SORRY STATUS: UNFIXABLE — type signature is wrong
+  -- DIFFICULTY: N/A (type error, not a proof gap)
+  -- EXPLANATION: 𝓕 : 𝓢(ℝⁿ,ℂ) → 𝓢(ℝⁿ,ℂ) does NOT
+  --   preserve 𝓢(ℝⁿ,ℝ). The duality ⟨𝓕T, φ⟩ = ⟨T, 𝓕φ⟩
+  --   cannot type-check for T : 𝓢(ℝⁿ,ℝ) →L[ℝ] ℝ.
+  -- RESOLUTION: Use MathTemperedDistributionC.fourier
   -- REFERENCE: Reed & Simon Vol. I, Thm IX.2
-  --   Mathlib: `Mathlib.Analysis.Distribution.TemperedDistribution`
 
 end TemperedDistribution
 
@@ -302,5 +373,9 @@ assert_no_sorry TemperedDistribution.delta
 assert_no_sorry TemperedDistribution.deriv
 assert_no_sorry TemperedDistribution.ofFunction
 assert_no_sorry TemperedDistribution.ofFunction_integrable
+assert_no_sorry MathTemperedDistributionC.fourier
+assert_no_sorry MathTemperedDistributionC.fourierInv
+assert_no_sorry MathTemperedDistributionC.fourierInv_fourier
+assert_no_sorry MathTemperedDistributionC.fourier_fourierInv
 end PhysProof
 -- ============================================================
