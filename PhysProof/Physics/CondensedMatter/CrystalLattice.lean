@@ -67,6 +67,17 @@ and `BlochTheory.lean`, which establish band gaps as instances of the
 same `HasMassGap` predicate used for Yang-Mills.
 -/
 
+/- REFERENCES
+TEXTBOOK: Ashcroft & Mermin, Solid State Physics
+  "Ch. 4-5: Bravais lattices, reciprocal lattices, Brillouin zones, and the 14 Bravais lattice types in 3D"
+
+TEXTBOOK: Kittel, Introduction to Solid State Physics
+  "Ch. 1-2: crystal structure, lattice types, reciprocal lattice, and diffraction conditions"
+
+TEXTBOOK: Grosso & Parravicini, Solid State Physics
+  "Ch. 1: crystal symmetries, Bravais lattices, point groups, and space groups"
+-/
+
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse

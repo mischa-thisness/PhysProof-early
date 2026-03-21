@@ -72,6 +72,21 @@ step toward the Yang-Mills mass gap — both involve showing the
 spectrum of a Hamiltonian has a gap above the ground state.
 -/
 
+/- REFERENCES
+TEXTBOOK: Ashcroft & Mermin, Solid State Physics
+  "Ch. 8: Bloch's theorem, crystal momentum, and the formation of energy bands in periodic potentials"
+
+PAPER: Bloch 1929
+  url: https://doi.org/10.1007/BF01339455
+  "Uber die Quantenmechanik der Elektronen in Kristallgittern — original paper proving that electron wavefunctions in periodic potentials have the Bloch form"
+
+TEXTBOOK: Ashcroft & Mermin, Solid State Physics
+  "Ch. 12: direct and indirect band gaps, classification of conductors, semiconductors, and insulators"
+
+TEXTBOOK: Kittel, Introduction to Solid State Physics
+  "Ch. 7: energy bands, nearly-free-electron model, Brillouin zone boundaries"
+-/
+
 import PhysProof.Physics.CondensedMatter.CrystalLattice
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2

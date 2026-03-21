@@ -57,6 +57,32 @@ but did not complete the mass gap. This remains the frontier.
 * `ContinuumMassGap` -- the mass gap Delta survives the limit
 -/
 
+/- REFERENCES
+PAPER: Balaban 1984-1989 (series)
+  url: https://doi.org/10.1007/BF01215223
+  "Renormalization group approach to lattice gauge field theories — multi-scale RG establishing UV stability for 4D Yang-Mills"
+
+PAPER: Gross & Wilczek 1973
+  url: https://doi.org/10.1103/PhysRevLett.30.1343
+  "Ultraviolet behavior of non-abelian gauge theories — discovery of asymptotic freedom"
+
+PAPER: Politzer 1973
+  url: https://doi.org/10.1103/PhysRevLett.30.1346
+  "Reliable perturbative results for strong interactions — independent discovery of asymptotic freedom"
+
+PAPER: Jaffe & Witten 2000
+  url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+  "Clay Millennium Prize problem statement — the continuum limit with mass gap is the core challenge"
+
+TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  "Ch. 18-19: constructive field theory, cluster expansions, and the continuum limit"
+
+TEXTBOOK: Montvay & Munster, Quantum Fields on a Lattice
+  url: https://doi.org/10.1017/CBO9780511470783
+  "Ch. 6-7: continuum limit, renormalization group, and asymptotic scaling on the lattice"
+-/
+
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import Mathlib.Util.AssertNoSorry
 

@@ -73,6 +73,27 @@ of positive-time test functions), not `PUnit`. All dependent definitions
 carry honest types with `sorry` proofs.
 -/
 
+/- REFERENCES
+PAPER: Osterwalder & Schrader 1973
+  url: https://doi.org/10.1007/BF01645738
+  "Axioms for Euclidean Green's functions I — OS axioms and the reconstruction theorem (Commun. Math. Phys. 31)"
+
+PAPER: Osterwalder & Schrader 1975
+  url: https://doi.org/10.1007/BF01608978
+  "Axioms for Euclidean Green's functions II — Thm 4.3: full reconstruction from OS axioms to Wightman theory (Commun. Math. Phys. 42)"
+
+TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  "Ch. 6: OS reconstruction, reflection positivity, and the connection between Euclidean and Minkowski QFT"
+
+TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That
+  "Section 2.4: Wick rotation, analytic continuation, and the Schwinger function formalism"
+
+PAPER: Nelson 1973
+  url: https://doi.org/10.1063/1.1666011
+  "Construction of quantum fields from Markoff fields — Euclidean approach to constructive QFT"
+-/
+
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader

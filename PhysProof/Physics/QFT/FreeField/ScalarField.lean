@@ -93,6 +93,26 @@ is `massShellEmbed_hasTemperateGrowth` (polynomial bounds on all iterated deriva
 of the mass shell embedding), which is the correct mathematical reduction.
 -/
 
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II
+  "Ch. X.7: free scalar field construction, mass shell, Segal quantization, and verification of Wightman axioms"
+
+TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That
+  "Ch. 3: the free scalar field as the canonical example of a Wightman theory, two-point function, and spectral properties"
+
+TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  "Ch. 1-2: free field construction, Fock space, and the mass gap m of the free scalar field"
+
+TEXTBOOK: Folland, Quantum Field Theory: A Tourist Guide for Mathematicians
+  url: https://bookstore.ams.org/surv-149
+  "Ch. 5: free scalar field, Klein-Gordon equation, Lorentz-invariant mass shell measure d^3p/2omega_p"
+
+TEXTBOOK: Bogolubov, Logunov, Oksak & Todorov, General Principles of Quantum Field Theory
+  url: https://doi.org/10.1007/978-94-009-0491-0
+  "Ch. 7: free fields, Wightman functions, and the Pauli-Jordan propagator"
+-/
+
 import Mathlib
 import PhysProof.Physics.QFT.FreeField.FockSpace
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms

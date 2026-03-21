@@ -51,6 +51,27 @@ essential for the OS reconstruction to work.
 * `partitionFunction` -- Z = Tr(T^{N_t}) as a Euclidean path integral
 -/
 
+/- REFERENCES
+PAPER: Kogut & Susskind 1975
+  url: https://doi.org/10.1103/PhysRevD.11.395
+  "Hamiltonian formulation of Wilson's lattice gauge theories — transfer matrix connecting Euclidean and Hamiltonian formulations"
+
+TEXTBOOK: Montvay & Munster, Quantum Fields on a Lattice
+  url: https://doi.org/10.1017/CBO9780511470783
+  "Ch. 5: transfer matrix, temporal gauge, Hamiltonian limit, and the connection Z = Tr(T^N)"
+
+TEXTBOOK: Creutz, Quarks, Gluons and Lattices
+  "Ch. 8: transfer matrix method, Hilbert space on a time slice, and extraction of the spectrum"
+
+TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  "Ch. 6, 18: transfer matrix, reflection positivity, and the OS reconstruction from lattice data"
+
+PAPER: Kogut 1979
+  url: https://doi.org/10.1103/RevModPhys.51.659
+  "Section IV.A: transfer matrix construction, spatial lattice Hilbert space L^2(G^links, Haar)"
+-/
+
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic

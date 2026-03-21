@@ -48,6 +48,27 @@ are fully proven. `schrodingerWavefunction` now uses Mathlib's Laplacian
 `hydrogen_hamiltonian_selfadjoint`) are `sorry`-filled with real type signatures.
 -/
 
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II
+  "Ch. X: the Schrodinger equation, self-adjoint extensions, Kato-Rellich theorem for Coulomb potentials"
+
+TEXTBOOK: Teschl, Mathematical Methods in Quantum Mechanics
+  url: https://doi.org/10.1090/gsm/157
+  "Ch. 5-6: Stone's theorem, one-parameter unitary groups, and the Schrodinger equation as their infinitesimal generator"
+
+TEXTBOOK: Sakurai, Modern Quantum Mechanics
+  url: https://doi.org/10.1017/9781108587280
+  "Ch. 2.1: time evolution operator, Schrodinger vs Heisenberg pictures, and stationary states"
+
+PAPER: Stone 1932
+  url: https://doi.org/10.1073/pnas.18.1.83
+  "On one-parameter unitary groups in Hilbert space — Stone's theorem: U(t) = e^{-iHt} iff H is self-adjoint"
+
+TEXTBOOK: Griffiths, Introduction to Quantum Mechanics
+  url: https://doi.org/10.1017/9781316995433
+  "Ch. 2: time-independent Schrodinger equation, stationary states, and the hydrogen atom"
+-/
+
 import Mathlib
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Foundations.PhysicalConstants

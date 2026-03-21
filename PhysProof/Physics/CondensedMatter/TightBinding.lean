@@ -72,6 +72,22 @@ The `toUnboundedOperator` wrapper shows that `HasMassGap` applies
 uniformly from a 2-site SSH chain to infinite-dimensional QFT Hamiltonians.
 -/
 
+/- REFERENCES
+TEXTBOOK: Ashcroft & Mermin, Solid State Physics
+  "Ch. 10: the tight-binding (LCAO) method for computing band structure from atomic orbitals"
+
+PAPER: Su, Schrieffer & Heeger 1979
+  url: https://doi.org/10.1103/PhysRevLett.42.1698
+  "Solitons in polyacetylene — the SSH model with alternating hopping amplitudes and topological band gap"
+
+TEXTBOOK: Altland & Simons, Condensed Matter Field Theory
+  "Ch. 2.2: tight-binding models, Hubbard model, and band theory from second quantization"
+
+PAPER: Asboth, Oroszlany & Palyi 2016
+  url: https://doi.org/10.1007/978-3-319-25607-8
+  "A Short Course on Topological Insulators — SSH model as simplest topological insulator"
+-/
+
 import PhysProof.Physics.CondensedMatter.CrystalLattice
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.Analysis.InnerProductSpace.Basic

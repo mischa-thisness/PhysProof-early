@@ -49,6 +49,26 @@ This file is **sorry-free**. All theorems are fully proven:
 `timeEvolution_unitary`, and `ehrenfest`.
 -/
 
+/- REFERENCES
+TEXTBOOK: von Neumann, Mathematical Foundations of Quantum Mechanics
+  "Ch. III-IV: Hilbert space formulation, self-adjoint operators as observables, and the spectral theorem for measurement"
+
+TEXTBOOK: Sakurai, Modern Quantum Mechanics
+  url: https://doi.org/10.1017/9781108587280
+  "Ch. 1: states as kets in Hilbert space, observables as Hermitian operators, Born rule, and the uncertainty principle"
+
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. I
+  "Ch. VII-VIII: self-adjoint operators, spectral theorem, and functional calculus — the rigorous foundation"
+
+TEXTBOOK: Griffiths, Introduction to Quantum Mechanics
+  url: https://doi.org/10.1017/9781316995433
+  "Ch. 1, 3: measurement postulates, Born rule, and the generalized uncertainty principle"
+
+TEXTBOOK: Teschl, Mathematical Methods in Quantum Mechanics
+  url: https://doi.org/10.1090/gsm/157
+  "Ch. 2-3: Hilbert space axioms, self-adjointness criteria, and the spectral theorem for unbounded operators"
+-/
+
 import Mathlib
 import Mathlib.Util.AssertNoSorry
 

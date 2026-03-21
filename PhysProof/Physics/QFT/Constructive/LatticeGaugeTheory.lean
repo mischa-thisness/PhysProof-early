@@ -112,6 +112,31 @@ links:
   - Bochner integral (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Integral/Bochner/Basic.html | mathlib
 -/
 
+/- REFERENCES
+PAPER: Wilson 1974
+  url: https://doi.org/10.1103/PhysRevD.10.2445
+  "Confinement of quarks — introduction of lattice gauge theory, Wilson action, and the area law criterion for confinement"
+
+TEXTBOOK: Montvay & Munster, Quantum Fields on a Lattice
+  url: https://doi.org/10.1017/CBO9780511470783
+  "Ch. 3-5: lattice gauge theory foundations, plaquette action, Wilson loops, and gauge invariance"
+
+TEXTBOOK: Creutz, Quarks, Gluons and Lattices
+  "Ch. 4-6: lattice formulation, link variables, plaquettes, and the Wilson action"
+
+TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  "Ch. 18: lattice approximations to quantum field theories"
+
+PAPER: Jaffe & Witten 2000
+  url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+  "Clay Millennium Prize — lattice gauge theory as the primary non-perturbative regularization for the mass gap problem"
+
+PAPER: Kogut 1979
+  url: https://doi.org/10.1103/RevModPhys.51.659
+  "An introduction to lattice gauge theory and spin systems — comprehensive review of lattice methods"
+-/
+
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 import Mathlib.Topology.Algebra.Group.Compact
 import Mathlib.MeasureTheory.Integral.Bochner.Basic

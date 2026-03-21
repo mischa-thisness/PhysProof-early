@@ -77,6 +77,30 @@ sufficiently nice properties yields Wightman fields.
 - `HKTheory` fields: all have real types (no `True` placeholders)
 -/
 
+/- REFERENCES
+PAPER: Haag & Kastler 1964
+  url: https://doi.org/10.1063/1.1704187
+  "An algebraic approach to quantum field theory — the original formulation of AQFT via nets of C*-algebras"
+
+TEXTBOOK: Haag, Local Quantum Physics
+  url: https://doi.org/10.1007/978-3-642-61458-3
+  "Ch. III: the Haag-Kastler axioms (isotony, locality, covariance, vacuum, spectrum condition), Ch. V: mass gap and correlation decay"
+
+TEXTBOOK: Bratteli & Robinson, Operator Algebras and Quantum Statistical Mechanics, Vol. I
+  "Thm 2.3.16: GNS construction for C*-algebras"
+
+PAPER: Doplicher, Haag & Roberts 1971
+  url: https://doi.org/10.1007/BF01877742
+  "Local observables and particle statistics — superselection sectors from representations of the net"
+
+PAPER: Borchers 1962
+  url: https://doi.org/10.1007/BF02731446
+  "On the structure of the algebra of field operators — Wightman to Haag-Kastler construction"
+
+TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That
+  "Relationship between Wightman field theory and algebraic QFT approaches"
+-/
+
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import Mathlib.Util.AssertNoSorry

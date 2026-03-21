@@ -57,6 +57,25 @@ while half-integer-spin representations require the double cover SL(2,C).
 * `PhysProof.PoincareRep` -- unitary representation on Hilbert space
 -/
 
+/- REFERENCES
+TEXTBOOK: Weinberg, The Quantum Theory of Fields, Vol. I
+  "Ch. 2: relativistic quantum mechanics, Poincare algebra, and Wigner's classification of particles by mass and spin"
+
+PAPER: Wigner 1939
+  url: https://doi.org/10.2307/1968551
+  "On unitary representations of the inhomogeneous Lorentz group — classification of elementary particles as irreducible unitary representations"
+
+TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That
+  "Ch. 1: the Poincare group, its Lie algebra, and the role of unitary representations in QFT axiomatics"
+
+TEXTBOOK: Haag, Local Quantum Physics
+  url: https://doi.org/10.1007/978-3-642-61458-3
+  "Ch. I.3: Poincare group, universal cover SL(2,C), and covariance in quantum field theory"
+
+TEXTBOOK: Barut & Raczka, Theory of Group Representations and Applications
+  "Ch. 17: representations of the Poincare group, induced representations, little group method"
+-/
+
 import PhysProof.Foundations.Convention
 import Mathlib.GroupTheory.SemidirectProduct
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
@@ -670,5 +689,7 @@ assert_no_sorry PoincareCover
 assert_no_sorry PoincareGroup
 assert_no_sorry SL2C
 assert_no_sorry lorentzAction
+assert_no_sorry sl2cToLorentzMatrix_mul
+assert_no_sorry sl2cToLorentzMatrix_orthochronous
 end PhysProof
 -- ============================================================

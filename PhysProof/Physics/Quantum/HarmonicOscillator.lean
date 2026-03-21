@@ -71,6 +71,27 @@ Note: `hermiteFunction_orthonormal` is PROVED modulo `creation_annihilation_L2_a
   `summable_rpow_div_sqrt_factorial` (ratio test for ∑ r^n/√(n!)).
 -/
 
+/- REFERENCES
+TEXTBOOK: Sakurai, Modern Quantum Mechanics
+  url: https://doi.org/10.1017/9781108587280
+  "Ch. 2.3: harmonic oscillator via algebraic method (creation/annihilation operators), energy eigenvalues E_n = hbar*omega*(n+1/2)"
+
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. I
+  "Ch. V.3: spectral theory of the harmonic oscillator, Hermite functions as eigenbasis of L^2(R)"
+
+TEXTBOOK: Folland, Quantum Field Theory: A Tourist Guide for Mathematicians
+  url: https://bookstore.ams.org/surv-149
+  "Ch. 1: harmonic oscillator as the building block of free field theory — each mode is an oscillator"
+
+TEXTBOOK: Griffiths, Introduction to Quantum Mechanics
+  url: https://doi.org/10.1017/9781316995433
+  "Ch. 2.3: harmonic oscillator by ladder operators, Hermite polynomials, and zero-point energy"
+
+TEXTBOOK: Teschl, Mathematical Methods in Quantum Mechanics
+  url: https://doi.org/10.1090/gsm/157
+  "Ch. 8: oscillator algebra, coherent states, and the connection to Fock space"
+-/
+
 import Mathlib
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import Mathlib.Util.AssertNoSorry
@@ -1111,5 +1132,6 @@ assert_no_sorry hermiteFunction_contDiff
 -- csInnerSeries_summable is private, cannot be referenced by assert_no_sorry
 -- assert_no_sorry coherentState_eigenstate  -- still has sorry
 -- assert_no_sorry coherentState_eigenstate  -- transitive sorry
+assert_no_sorry hermiteFunction_orthonormal
 end PhysProof
 -- ============================================================

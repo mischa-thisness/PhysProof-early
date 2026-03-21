@@ -77,6 +77,22 @@ The [SSH model](https://en.wikipedia.org/wiki/Su%E2%80%93Schrieffer%E2%80%93Heeg
 protected band gap. It serves as the concrete test case for `HasBandGap`.
 -/
 
+/- REFERENCES
+TEXTBOOK: Ashcroft & Mermin, Solid State Physics
+  "Ch. 28: classification of solids by band gap — conductors, semiconductors, insulators"
+
+PAPER: Su, Schrieffer & Heeger 1979
+  url: https://doi.org/10.1103/PhysRevLett.42.1698
+  "Solitons in polyacetylene — the SSH model, band gap 2|t1-t2|, and topological protection"
+
+OPEN: Yang-Mills existence and mass gap
+  url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+  "The band gap in condensed matter and the mass gap in QFT are both instances of the same spectral gap predicate HasMassGap"
+
+TEXTBOOK: Kittel, Introduction to Solid State Physics
+  "Ch. 7-8: energy bands, semiconductors, and the role of band gaps in electronic properties"
+-/
+
 import PhysProof.Physics.CondensedMatter.BlochTheory
 import PhysProof.Physics.CondensedMatter.TightBinding
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure

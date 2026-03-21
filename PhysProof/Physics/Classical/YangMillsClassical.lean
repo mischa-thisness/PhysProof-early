@@ -86,6 +86,28 @@ links:
   - Mathlib: Finset.sum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Group/Finset.html | mathlib
 -/
 
+/- REFERENCES
+PAPER: Yang & Mills 1954
+  url: https://doi.org/10.1103/PhysRev.96.191
+  "Conservation of isotopic spin and isotopic gauge invariance — the original paper introducing non-abelian gauge theory"
+
+TEXTBOOK: Bleecker, Gauge Theory and Variational Principles
+  "Ch. 3, 8: gauge transformations, field strength, Yang-Mills action, gauge invariance (Thm 3.3.1)"
+
+TEXTBOOK: Peskin & Schroeder, An Introduction to Quantum Field Theory
+  "Eq. (15.81): Yang-Mills action in component form; Ch. 15: non-abelian gauge invariance"
+
+TEXTBOOK: Nakahara, Geometry, Topology and Physics
+  "Ch. 11.1-11.3: connections, curvature, and the Bianchi identity for gauge fields"
+
+TEXTBOOK: Baez & Muniain, Gauge Fields, Knots and Gravity
+  "Part II: differential-geometric formulation of Yang-Mills equations"
+
+PAPER: Jaffe & Witten 2000
+  url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+  "Clay Millennium Prize problem statement — the Yang-Mills existence and mass gap problem"
+-/
+
 import Mathlib
 import PhysProof.Foundations.Convention
 import Mathlib.Util.AssertNoSorry

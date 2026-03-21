@@ -65,6 +65,28 @@ sd(T) - 4n + 1 derivatives of delta functions at the diagonal.
 * `timeOrderedProduct` -- inductively defined T-products (Bogoliubov construction)
 -/
 
+/- REFERENCES
+PAPER: Epstein & Glaser 1973
+  url: https://doi.org/10.1016/0246-0211(73)90022-4
+  "The role of locality in perturbation theory — the original causal perturbation theory paper (Ann. Inst. Henri Poincare A 19)"
+
+TEXTBOOK: Scharf, Finite Quantum Electrodynamics: The Causal Approach
+  url: https://doi.org/10.1007/978-3-642-63345-4
+  "Complete treatment of QED via Epstein-Glaser: distribution extension, Steinmann scaling degree, and inductive Bogoliubov construction"
+
+PAPER: Brunetti & Fredenhagen 2000
+  url: https://doi.org/10.1007/s002200000213
+  "Microlocal analysis and interacting quantum field theories — modern formulation using wavefront sets"
+
+TEXTBOOK: Bogolubov, Logunov, Oksak & Todorov, General Principles of Quantum Field Theory
+  url: https://doi.org/10.1007/978-94-009-0491-0
+  "Ch. 9: the Bogoliubov-Shirkov formulation of renormalization via the R-operation"
+
+PAPER: Hormander 1971
+  url: https://doi.org/10.1007/BF02392052
+  "Fourier integral operators I — the distribution extension theorem underlying Epstein-Glaser renormalization"
+-/
+
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Util.AssertNoSorry

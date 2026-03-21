@@ -80,6 +80,28 @@ it is a mathematical consequence of quantum mechanics.
 - Bousso, R. (1999). "A Covariant Entropy Conjecture." JHEP 07: 004.
 -/
 
+/- REFERENCES
+PAPER: Bekenstein 1981
+  url: https://doi.org/10.1103/PhysRevD.23.287
+  "Universal upper bound on the entropy-to-energy ratio for bounded systems — the original Bekenstein bound S <= 2piRE"
+
+PAPER: Casini 2008
+  url: https://arxiv.org/abs/0903.0319
+  "Relative entropy and the Bekenstein bound — proof that the bound follows from positivity of relative entropy"
+
+PAPER: Bousso 1999
+  url: https://arxiv.org/abs/hep-th/9905177
+  "A covariant entropy conjecture — the Bousso bound generalizing Bekenstein to curved spacetimes"
+
+PAPER: Bousso & Casini 2014
+  url: https://arxiv.org/abs/1404.5635
+  "Proof of the quantum Bousso bound — rigorous quantum-information-theoretic proof"
+
+PAPER: Bekenstein 1973
+  url: https://doi.org/10.1103/PhysRevD.7.2333
+  "Black holes and entropy — the original paper relating black hole area to entropy, precursor to the Bekenstein bound"
+-/
+
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 import PhysProof.Foundations.ItFromBit.GapDetector

@@ -108,6 +108,27 @@ symmetric tensor powers and exterior powers. The Fock space instances
 `lp`'s instances. Creation, annihilation, vacuum, CCR, CAR remain sorry'd.
 -/
 
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II
+  "Ch. X.7: Fock space, creation and annihilation operators, canonical commutation and anticommutation relations"
+
+TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  "Ch. 1-2: Fock space construction, second quantization, and the free field Hamiltonian"
+
+TEXTBOOK: Bogolubov, Logunov, Oksak & Todorov, General Principles of Quantum Field Theory
+  url: https://doi.org/10.1007/978-94-009-0491-0
+  "Ch. 5: symmetric and antisymmetric Fock spaces, Segal quantization"
+
+PAPER: Fock 1932
+  url: https://doi.org/10.1007/BF01339714
+  "Konfigurationsraum und zweite Quantelung — original construction of the Fock space for variable particle number"
+
+TEXTBOOK: Folland, Quantum Field Theory: A Tourist Guide for Mathematicians
+  url: https://bookstore.ams.org/surv-149
+  "Ch. 4: Fock space, creation/annihilation operators, and the spin-statistics connection"
+-/
+
 import Mathlib
 import Mathlib.Util.AssertNoSorry
 
