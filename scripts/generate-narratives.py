@@ -26,8 +26,7 @@ from datetime import datetime, timezone
 REFERENCES_DB = ".references-db"
 SORRY_DB = ".sorry-db"
 NARRATIVES_DB = ".narratives-db"
-API_URL = "https://api.anthropic.com/v1/messages"
-MODEL = "claude-opus-4-6"
+MODEL = "opus"
 MAX_TOKENS = 1024
 TIMEOUT_SECONDS = 60
 MAX_RETRIES = 2
@@ -167,46 +166,51 @@ SORRY STATUS:
 Write the narrative paragraph now."""
 
 
-def call_anthropic_api(api_key, user_prompt):
-    """Call the Anthropic Messages API with retry logic. Returns (text, tokens) or raises."""
-    import urllib.request
-    import urllib.error
+def call_claude_cli(user_prompt):
+    """Call Claude via the claude CLI (uses OAuth session token). Returns (text, tokens) or raises."""
+    import subprocess
 
-    headers = {
-        "Content-Type": "application/json",
-        "x-api-key": api_key,
-        "anthropic-version": "2023-06-01",
-    }
-    body = json.dumps({
-        "model": MODEL,
-        "max_tokens": MAX_TOKENS,
-        "system": SYSTEM_PROMPT,
-        "messages": [{"role": "user", "content": user_prompt}],
-    }).encode()
+    cmd = [
+        "claude", "-p",
+        "--model", MODEL,
+        "--output-format", "json",
+        "--system-prompt", SYSTEM_PROMPT,
+        "--no-session-persistence",
+    ]
 
     last_error = None
     for attempt in range(1 + MAX_RETRIES):
         try:
-            req = urllib.request.Request(API_URL, data=body, headers=headers, method="POST")
-            with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
-                resp_data = json.loads(resp.read().decode())
-                text = resp_data["content"][0]["text"]
-                tokens = resp_data.get("usage", {}).get("output_tokens", 0)
-                return text, tokens
-        except urllib.error.HTTPError as e:
-            status = e.code
-            last_error = e
-            if status in (429, 500, 502, 503, 529) and attempt < MAX_RETRIES:
-                delay = RETRY_DELAYS[attempt] if attempt < len(RETRY_DELAYS) else 15
-                print(f"    (retry {attempt + 1}/{MAX_RETRIES} after {status}, waiting {delay}s)", file=sys.stderr)
-                time.sleep(delay)
-                continue
-            raise
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            result = subprocess.run(
+                cmd,
+                input=user_prompt,
+                capture_output=True,
+                text=True,
+                timeout=TIMEOUT_SECONDS,
+            )
+            if result.returncode != 0:
+                raise RuntimeError(f"claude CLI exited {result.returncode}: {result.stderr.strip()}")
+
+            # Output is a JSON array of events; find the "result" event
+            events = json.loads(result.stdout)
+            if not isinstance(events, list):
+                events = [events]
+            text = ""
+            tokens = 0
+            for evt in events:
+                if evt.get("type") == "result":
+                    text = evt.get("result", "")
+                    usage = evt.get("usage", {})
+                    tokens = usage.get("output_tokens", 0)
+                    break
+            if not text:
+                raise RuntimeError("No result event in claude CLI output")
+            return text, tokens
+        except (subprocess.TimeoutExpired, RuntimeError, json.JSONDecodeError) as e:
             last_error = e
             if attempt < MAX_RETRIES:
                 delay = RETRY_DELAYS[attempt] if attempt < len(RETRY_DELAYS) else 15
-                print(f"    (retry {attempt + 1}/{MAX_RETRIES} after network error, waiting {delay}s)", file=sys.stderr)
+                print(f"    (retry {attempt + 1}/{MAX_RETRIES}, waiting {delay}s)", file=sys.stderr)
                 time.sleep(delay)
                 continue
             raise
@@ -221,14 +225,13 @@ def call_anthropic_api(api_key, user_prompt):
 def main():
     dry_run = "--dry-run" in sys.argv
 
-    # Load .env for ANTHROPIC_API_KEY
-    load_dotenv()
-
-    api_key = os.environ.get("ANTHROPIC_API_KEY", "")
-
-    if not dry_run and not api_key:
-        print("ERROR: ANTHROPIC_API_KEY not set. Add it to .env or export it.", file=sys.stderr)
-        sys.exit(1)
+    # Auth: uses claude CLI which handles its own OAuth
+    if not dry_run:
+        import shutil
+        if not shutil.which("claude"):
+            print("ERROR: 'claude' CLI not found. Install Claude Code first.", file=sys.stderr)
+            sys.exit(1)
+        print("Auth: claude CLI (OAuth session)")
 
     # Load input data
     refs_db = load_references_db()
@@ -283,7 +286,7 @@ def main():
         user_prompt = build_user_prompt(file_path, file_refs, docstring, sorry_sum)
 
         try:
-            text, tokens = call_anthropic_api(api_key, user_prompt)
+            text, tokens = call_claude_cli(user_prompt)
             result_files[file_path] = {
                 "narrative": text,
                 "input_hash": input_hash,
