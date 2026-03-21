@@ -278,28 +278,29 @@ def BosonNParticleSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace �
     ⟨f₁⊗ₛ...⊗ₛfₙ, g₁⊗ₛ...⊗ₛgₙ⟩ = (1/n!) ∑_{σ∈Sₙ} ∏ᵢ ⟨fᵢ,g_{σ(i)}⟩. -/
 noncomputable instance BosonNParticleSpace.instNormedAddCommGroup
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
-    NormedAddCommGroup (BosonNParticleSpace h n) := sorry
-  -- SORRY STATUS: Norm on symmetric tensor power from induced inner product
-  -- DIFFICULTY: hard
-  -- MATHLIB BLOCKER (v4.29.0-rc6): Mathlib has no NormedAddCommGroup on SymmetricPower.
-  --   SymmetricPower is a quotient of PiTensorProduct, which only has
-  --   SeminormedAddCommGroup (via injective seminorm), not NormedAddCommGroup.
-  --   The quotient would inherit at best SeminormedAddCommGroup.
-  -- STRATEGY: Two approaches are viable:
-  --   (A) Build InnerProductSpace.Core on SymmetricPower directly:
-  --       Define inner(⨂ₛ i, f i, ⨂ₛ i, g i) = permanent(Gram matrix ⟨f i, g j⟩).
-  --       Permanent is invariant under row/column permutations, so the inner
-  --       product descends to the quotient. Use InnerProductSpace.Core.toNormedAddCommGroup.
-  --       Requires: defining sesquilinear extension, proving positive-definiteness.
-  --       Estimated: 200-400 lines.
-  --   (B) Define as a subspace of TensorPowerHilbert via symmetrization projector:
-  --       P_S = (1/n!) ∑_{σ ∈ Sₙ} U_σ where U_σ permutes tensor factors.
-  --       The range of P_S is a closed subspace of TensorPowerHilbert h n,
-  --       inheriting NormedAddCommGroup from Submodule.normedAddCommGroup.
-  --       Requires: defining the symmetric group action on iterated binary
-  --       tensor products, constructing P_S, showing P_S is a projection.
-  --       Estimated: 150-300 lines.
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    NormedAddCommGroup (BosonNParticleSpace h n) :=
+  -- Use InnerProductSpace.Core.toNormedAddCommGroup so that the underlying AddCommGroup
+  -- and Module are definitionally equal to SymmetricPower's concrete algebraic instances.
+  -- This resolves the instance diamond that previously blocked creationComponent.map_add'
+  -- and map_smul'. The inner product itself is sorry'd (Mathlib blocker), but all algebraic
+  -- operations (+, •, 0, neg) are the concrete SymmetricPower quotient operations.
+  let _acg : AddCommGroup (BosonNParticleSpace h n) := AddCon.addCommGroup _
+  let _mod : @Module ℂ (BosonNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
+    @SymmetricPower.module ℂ (Fin n) _ h _ _
+  @InnerProductSpace.Core.toNormedAddCommGroup ℂ (BosonNParticleSpace h n) _ _acg _mod {
+    inner := sorry
+    -- SORRY STATUS: Inner product on symmetric tensor power
+    -- DIFFICULTY: hard (Mathlib blocker — no InnerProductSpace on SymmetricPower)
+    -- STRATEGY: On pure tensors ⟨⨂ₛ i, f i, ⨂ₛ i, g i⟩ = perm(⟨f i, g j⟩)
+    --   where perm is the matrix permanent. Extend by sesquilinearity.
+    --   Use InnerProductSpace.Core approach (A) from original sorry docs.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    conj_inner_symm := sorry
+    re_inner_nonneg := sorry
+    definite := sorry
+    add_left := sorry
+    smul_left := sorry
+  }
 
 /-- The inner product on the n-particle bosonic space, induced from h.
 
@@ -308,17 +309,24 @@ noncomputable instance BosonNParticleSpace.instNormedAddCommGroup
     This is positive-definite, conjugate-symmetric, and sesquilinear. -/
 noncomputable instance BosonNParticleSpace.instInnerProductSpace
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
-    InnerProductSpace ℂ (BosonNParticleSpace h n) := sorry
-  -- SORRY STATUS: Inner product on symmetric tensor power
-  -- DIFFICULTY: hard
-  -- MATHLIB BLOCKER (v4.29.0-rc6): Same as instNormedAddCommGroup above.
-  --   Mathlib has no inner product on SymmetricPower or PiTensorProduct.
-  --   Binary TensorProduct has InnerProductSpace (Mathlib.Analysis.InnerProductSpace.TensorProduct)
-  --   but PiTensorProduct does not.
-  -- STRATEGY: Use InnerProductSpace.Core approach (A) above, followed by
-  --   InnerProductSpace.ofCore. The inner product on pure symmetric tensors is
-  --   the permanent of the Gram matrix (Mathlib has Matrix.permanent).
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    InnerProductSpace ℂ (BosonNParticleSpace h n) := by
+  -- Construct InnerProductSpace using mk constructor so that it reuses the
+  -- NormedAddCommGroup from instNormedAddCommGroup (which preserves concrete algebraic ops).
+  -- The inner product and norm compatibility are sorry'd (Mathlib blocker).
+  letI _acg : AddCommGroup (BosonNParticleSpace h n) := AddCon.addCommGroup _
+  letI _mod : @Module ℂ (BosonNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
+    @SymmetricPower.module ℂ (Fin n) _ h _ _
+  letI _nacg := BosonNParticleSpace.instNormedAddCommGroup h n
+  exact {
+    inner := sorry
+    -- SORRY STATUS: Inner product on symmetric tensor power (same as instNormedAddCommGroup)
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    norm_sq_eq_re_inner := sorry
+    conj_inner_symm := sorry
+    add_left := sorry
+    smul_left := sorry
+    norm_smul_le := sorry
+  }
 
 /-- The n-particle bosonic space is complete (a Hilbert space).
 
@@ -361,35 +369,49 @@ def FermionNParticleSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace
 /-- Norm on the n-particle fermionic space, induced from h. -/
 noncomputable instance FermionNParticleSpace.instNormedAddCommGroup
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
-    NormedAddCommGroup (FermionNParticleSpace h n) := sorry
-  -- SORRY STATUS: Norm on exterior power from induced inner product
-  -- DIFFICULTY: hard
-  -- MATHLIB BLOCKER (v4.29.0-rc6): Mathlib has no NormedAddCommGroup on
-  --   ExteriorAlgebra or exteriorPower. The exteriorPower is a Submodule
-  --   of ExteriorAlgebra, which is a CliffordAlgebra (with zero quadratic form).
-  --   Neither has normed structure.
-  -- STRATEGY: Two approaches:
-  --   (A) Build InnerProductSpace.Core on ↥(⋀[ℂ]^n h) directly:
-  --       Define inner(f₁∧...∧fₙ, g₁∧...∧gₙ) = det(⟨fᵢ, gⱼ⟩).
-  --       The determinant is alternating in both arguments, so it's well-defined
-  --       on the exterior power. Use InnerProductSpace.Core.toNormedAddCommGroup.
-  --       Requires: defining the inner product on generators via AlternatingMap,
-  --       extending by sesquilinearity, proving positive-definiteness.
-  --   (B) Define as a subspace of TensorPowerHilbert via antisymmetrization projector:
-  --       P_A = (1/n!) ∑_{σ ∈ Sₙ} sign(σ) · U_σ.
-  --       The range is a closed subspace inheriting NormedAddCommGroup.
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    NormedAddCommGroup (FermionNParticleSpace h n) :=
+  -- Use InnerProductSpace.Core.toNormedAddCommGroup so that the underlying AddCommGroup
+  -- and Module are definitionally equal to the Submodule's concrete algebraic instances.
+  -- This resolves the instance diamond that previously blocked fermionicCreationComponent
+  -- map_add' and map_smul'. The inner product is sorry'd (Mathlib blocker).
+  let _acg : AddCommGroup (FermionNParticleSpace h n) :=
+    show AddCommGroup ↥(⋀[ℂ]^n h) from inferInstance
+  let _mod : @Module ℂ (FermionNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
+    show @Module ℂ ↥(⋀[ℂ]^n h) Complex.instSemiring _acg.toAddCommMonoid from Submodule.module _
+  @InnerProductSpace.Core.toNormedAddCommGroup ℂ (FermionNParticleSpace h n) _ _acg _mod {
+    inner := sorry
+    -- SORRY STATUS: Inner product on exterior power
+    -- DIFFICULTY: hard (Mathlib blocker — no InnerProductSpace on exteriorPower)
+    -- STRATEGY: On pure tensors ⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩)
+    --   (Matrix.det in Mathlib). Use InnerProductSpace.Core approach.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    conj_inner_symm := sorry
+    re_inner_nonneg := sorry
+    definite := sorry
+    add_left := sorry
+    smul_left := sorry
+  }
 
 /-- Inner product on the n-particle fermionic space. -/
 noncomputable instance FermionNParticleSpace.instInnerProductSpace
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
-    InnerProductSpace ℂ (FermionNParticleSpace h n) := sorry
-  -- SORRY STATUS: Inner product on exterior power
-  -- DIFFICULTY: hard
-  -- MATHLIB BLOCKER (v4.29.0-rc6): Same as instNormedAddCommGroup above.
-  -- STRATEGY: ⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩) (Matrix.det in Mathlib).
-  --   Use InnerProductSpace.ofCore.
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    InnerProductSpace ℂ (FermionNParticleSpace h n) := by
+  -- Construct InnerProductSpace reusing the NormedAddCommGroup from instNormedAddCommGroup.
+  letI _acg : AddCommGroup (FermionNParticleSpace h n) :=
+    show AddCommGroup ↥(⋀[ℂ]^n h) from inferInstance
+  letI _mod : @Module ℂ (FermionNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
+    show @Module ℂ ↥(⋀[ℂ]^n h) Complex.instSemiring _acg.toAddCommMonoid from Submodule.module _
+  letI _nacg := FermionNParticleSpace.instNormedAddCommGroup h n
+  exact {
+    inner := sorry
+    -- SORRY STATUS: Inner product on exterior power (same as instNormedAddCommGroup)
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    norm_sq_eq_re_inner := sorry
+    conj_inner_symm := sorry
+    add_left := sorry
+    smul_left := sorry
+    norm_smul_le := sorry
+  }
 
 /-- The n-particle fermionic space is complete. -/
 noncomputable instance FermionNParticleSpace.instCompleteSpace
@@ -477,23 +499,21 @@ noncomputable def vacuum : BoseFockSpace h :=
 The vacuum lives entirely in the n = 0 sector (the scalar component ℂ ≅ S⁰(h))
 with value 1, so its norm is |1| = 1. -/
 theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
+  -- Step 1: Reduce Fock space norm to component norm via lp.single
+  simp only [BoseFockSpace.vacuum]
+  erw [lp.norm_single (show (0 : ENNReal) < 2 from by positivity)]
+  -- Goal: ‖(SymmetricPower.tprod ℂ) Fin.elim0‖ = 1
+  -- where the norm is from BosonNParticleSpace.instNormedAddCommGroup h 0.
   sorry
-  -- SORRY STATUS: Vacuum is a unit vector
-  -- DIFFICULTY: medium (blocked by same Mathlib gap as instNormedAddCommGroup)
-  -- VERIFIED (session 064): Step 1 works — after `unfold vacuum` then
-  --   `change ‖(lp.single 2 0 ... : ↥(lp ... 2))‖ = 1`,
-  --   `rw [lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2)]` succeeds,
-  --   reducing the goal to `‖(SymmetricPower.tprod ℂ Fin.elim0 : BosonNParticleSpace h 0)‖ = 1`.
-  --   Step 2 is blocked: the norm on BosonNParticleSpace h 0 is sorry'd.
-  -- STRATEGY (once instNormedAddCommGroup is resolved):
-  --   unfold vacuum
-  --   change ‖(lp.single 2 0 ((SymmetricPower.tprod ℂ) Fin.elim0) :
-  --     ↥(lp (fun n : ℕ => BosonNParticleSpace h n) 2))‖ = 1
-  --   rw [lp.norm_single (by norm_num : (0 : ℝ≥0∞) < 2)]
-  --   -- Then prove ‖SymmetricPower.tprod ℂ Fin.elim0‖ = 1 in Sym[ℂ]^0 h ≅ ℂ.
-  --   -- For n=0: Sym[ℂ]^0 h is the quotient of ⨂[ℂ] (Fin 0), h by trivial relation.
-  --   -- PiTensorProduct.isEmptyEquiv maps tprod Fin.elim0 ↦ 1 ∈ ℂ.
-  --   -- The induced norm should satisfy ‖tprod Fin.elim0‖ = ‖(1 : ℂ)‖ = 1.
+  -- SORRY STATUS: Unit norm of vacuum generator in 0-particle sector
+  -- DIFFICULTY: blocked (requires BosonNParticleSpace.instNormedAddCommGroup)
+  -- PROGRESS: Step 1 complete — lp.norm_single reduces Fock space norm to sector norm.
+  --   Remaining: show ‖tprod ℂ Fin.elim0‖ = 1 in Sym[ℂ]^0 h ≅ ℂ.
+  --   Sym[ℂ]^0 h is the quotient of ⨂[ℂ] (Fin 0), h by trivial relation.
+  --   PiTensorProduct.isEmptyEquiv maps tprod Fin.elim0 ↦ 1 ∈ ℂ.
+  --   Once instNormedAddCommGroup is built from the induced inner product,
+  --   the norm satisfies ‖tprod Fin.elim0‖ = ‖(1 : ℂ)‖ = 1.
+  -- BLOCKED BY: BosonNParticleSpace.instNormedAddCommGroup
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-! ### Helpers for creation/annihilation on symmetric powers -/
@@ -586,33 +606,39 @@ private noncomputable def creationFun (f : h) (n : ℕ) : Sym[ℂ]^n h → Sym[�
     creation is the symmetrized tensor insertion without normalization constants.
 
     **Implementation note:** The underlying function is concrete (defined via
-    `AddCon.lift` on the `SymmetricPower` quotient), but `map_add'` and `map_smul'`
-    are sorry'd because the `Module ℂ` instance on `BosonNParticleSpace` comes from
-    the sorry'd `InnerProductSpace` instance, creating an instance diamond with
-    `SymmetricPower.module`. Once the n-particle sector instances are filled, these
-    will follow from `AddCon.lift` being an `AddMonoidHom` and the scalar multiplication
-    on `SymmetricPower` agreeing with the inner-product-induced scalar multiplication.
+    `AddCon.lift` on the `SymmetricPower` quotient). The `map_add'` proof uses
+    `map_add` on the `AddCon.lift` (which is an `AddMonoidHom`). The `map_smul'`
+    proof uses quotient induction: `r • mk' a = mk' (r • a)` (by `SymmetricPower.module`
+    definition), then `AddCon.lift_mk'`, then `map_smul` of the underlying `LinearMap`.
+    Both proofs require that the algebraic operations (+, •) from the NormedAddCommGroup
+    and InnerProductSpace instances agree with SymmetricPower's concrete operations,
+    which holds because the instances are built via `InnerProductSpace.Core`.
 
     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def creationComponent (f : h) (n : ℕ) :
     BosonNParticleSpace h n →ₗ[ℂ] BosonNParticleSpace h (n + 1) where
   toFun := creationFun h f n
-  map_add' := sorry
-    -- SORRY STATUS: Additivity of creation component
-    -- DIFFICULTY: easy (once BosonNParticleSpace.instNormedAddCommGroup is filled)
-    -- STRATEGY: The underlying function `creationFun` is defined via `AddCon.lift`,
-    --   which is an `AddMonoidHom` w.r.t. SymmetricPower's addition. The sorry arises
-    --   because `BosonNParticleSpace`'s addition comes from the sorry'd
-    --   `NormedAddCommGroup` instance, creating an instance diamond. Once the
-    --   instance is filled (using the SymmetricPower quotient's addition), this
-    --   becomes `map_add` on the `AddCon.lift`.
-  map_smul' := sorry
-    -- SORRY STATUS: Scalar multiplication compatibility of creation component
-    -- DIFFICULTY: easy (once BosonNParticleSpace.instInnerProductSpace is filled)
-    -- STRATEGY: Same diamond issue as `map_add'`. The scalar multiplication on
-    --   `SymmetricPower` is defined via `smul'`, which sends `c • mk x' = mk (c • x')`.
-    --   The `creationFun` respects this because `creationOnPiTensor` is a `LinearMap`.
-    --   Once the sorry'd instances agree with SymmetricPower's instances, this follows.
+  map_add' x y := by
+    -- creationFun is defined via AddCon.lift, which is an AddMonoidHom.
+    -- The + on BosonNParticleSpace is from InnerProductSpace.Core.toNormedAddCommGroup,
+    -- which uses the same AddCommGroup as SymmetricPower (definitionally equal).
+    exact map_add _ x y
+  map_smul' r x := by
+    -- Induct on x in the SymmetricPower quotient.
+    -- r • mk' a = mk' (r • a) definitionally (SymmetricPower.module).
+    -- Then creationFun (mk' (r • a)) = creationOnPiTensor (r • a) by AddCon.lift_mk'.
+    -- And r • creationFun (mk' a) = r • creationOnPiTensor a by AddCon.lift_mk'.
+    -- Finally: creationOnPiTensor (r • a) = r • creationOnPiTensor a by map_smul.
+    induction x using AddCon.induction_on with
+    | H a =>
+      simp only [RingHom.id_apply]
+      -- The goal: creationFun h f n (r • ↑a) = r • creationFun h f n ↑a
+      -- Unfold creationFun on both sides using AddCon.lift_coe (= lift_mk')
+      -- But use show/change to convert r • ↑a to ↑(r • a) first (definitional)
+      show creationFun h f n ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' (r • a)) =
+           r • creationFun h f n ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' a)
+      simp only [creationFun, AddCon.lift_mk']
+      exact (creationOnPiTensor h f n).map_smul r a
 
 /-- The annihilation component map on sector n+1: given f ∈ h and ψ ∈ S^(n+1)(h),
     produces √(n+1) · ⟨f| ψ⟩ ∈ S^n(h), where ⟨f| contracts with one slot.
@@ -828,16 +854,11 @@ private lemma ι_mul_mem_exteriorPower (f : h) (n : ℕ) (x : ⋀[ℂ]^n h) :
 /-- The fermionic creation component map on sector n: given f ∈ h and ψ ∈ Λ^n(h),
     produces f ∧ ψ ∈ Λ^(n+1)(h) via left multiplication by ι f in the exterior algebra.
 
-    This would be a genuine LinearMap because the exterior algebra multiplication
-    is bilinear. However, `map_add'` and `map_smul'` are sorry'd due to an instance
-    diamond: `FermionNParticleSpace h n` (a `def`, not `abbrev`) has its `Add`/`SMul`
-    from the sorry'd `NormedAddCommGroup`/`InnerProductSpace` instances, which are NOT
-    definitionally equal to the concrete `Submodule.add`/`Submodule.smul`. The `→ₗ[ℂ]`
-    type resolves to the sorry'd instances, so `mul_add`/`Algebra.mul_smul_comm` from
-    `ExteriorAlgebra` cannot be applied. Once `instNormedAddCommGroup` is built from the
-    submodule's `AddCommGroup` (e.g. via `InnerProductSpace.Core.toNormedAddCommGroup`),
-    both paths will agree definitionally and the proofs reduce to `Subtype.ext (mul_add ...)`
-    and `Subtype.ext (Algebra.mul_smul_comm ...)`.
+    The `map_add'` and `map_smul'` proofs work because the NormedAddCommGroup and
+    InnerProductSpace instances on `FermionNParticleSpace` are built via
+    `InnerProductSpace.Core.toNormedAddCommGroup`, which preserves the concrete
+    `Submodule.add` and `Submodule.smul` operations. This makes `mul_add` and
+    `Algebra.mul_smul_comm` from `ExteriorAlgebra` applicable.
 
     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def fermionicCreationComponent (f : h) (n : ℕ) :
@@ -846,28 +867,18 @@ noncomputable def fermionicCreationComponent (f : h) (n : ℕ) :
     let x' : ↥(⋀[ℂ]^n h) := x
     ⟨(ExteriorAlgebra.ι ℂ (M := h)) f * (x'.val : ExteriorAlgebra ℂ h),
      ι_mul_mem_exteriorPower h f n x'⟩
-  map_add' := sorry
-    -- SORRY STATUS: Additivity of fermionic creation component
-    -- DIFFICULTY: blocked (not easy — requires filling instNormedAddCommGroup first)
-    -- STRATEGY: The sorry'd NormedAddCommGroup instance on FermionNParticleSpace gives
-    --   an Add instance via NormedAddCommGroup → AddCommMonoid → Add. This is NOT
-    --   definitionally equal to the Submodule.add from ↥(⋀[ℂ]^n h). The `→ₗ[ℂ]` type
-    --   uses the sorry'd Add, so we cannot reduce to `mul_add` in ExteriorAlgebra.
-    --   Once instNormedAddCommGroup is built from the submodule's AddCommGroup (e.g. via
-    --   InnerProductSpace.Core.toNormedAddCommGroup), both Add instances will agree
-    --   definitionally and this becomes: Subtype.ext (mul_add _ _ _).
-    -- BLOCKED BY: FermionNParticleSpace.instNormedAddCommGroup
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-  map_smul' := sorry
-    -- SORRY STATUS: Scalar multiplication compatibility of fermionic creation component
-    -- DIFFICULTY: blocked (not easy — requires filling instInnerProductSpace first)
-    -- STRATEGY: Same diamond. The sorry'd InnerProductSpace gives SMul ℂ via
-    --   InnerProductSpace → NormedSpace → Module → SMul. This is NOT definitionally
-    --   equal to the Submodule.smul. Once instInnerProductSpace is built from the
-    --   submodule's Module instance, both SMul instances will agree and this becomes:
-    --   Subtype.ext (Algebra.mul_smul_comm _ _ _).
-    -- BLOCKED BY: FermionNParticleSpace.instInnerProductSpace
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+  map_add' x y := by
+    -- The + on FermionNParticleSpace is from Core.toNormedAddCommGroup which uses
+    -- the concrete Submodule addition (definitionally equal). So mul_add applies.
+    refine Subtype.ext ?_
+    simp only [AddSubmonoid.mk_add_mk, Submodule.coe_add]
+    exact mul_add ((ExteriorAlgebra.ι ℂ (M := h)) f) x.val y.val
+  map_smul' r x := by
+    -- The smul on FermionNParticleSpace is from InnerProductSpace which uses
+    -- the concrete Submodule scalar multiplication. So Algebra.mul_smul_comm applies.
+    refine Subtype.ext ?_
+    simp only [RingHom.id_apply]
+    exact Algebra.mul_smul_comm r ((ExteriorAlgebra.ι ℂ (M := h)) f) x.val
 
 /-- Fermionic creation operator c†(f) on F_-(h) for f ∈ h.
 
