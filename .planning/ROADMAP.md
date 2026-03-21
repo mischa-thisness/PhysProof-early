@@ -76,11 +76,11 @@ Plans:
   1. Running `make narratives` generates explanatory text for nodes with references using Claude Opus 4.6
   2. `make narratives` is a standalone command, fully independent of `make end` (does not slow the session-end pipeline)
   3. Generated narratives appear in the node detail panel alongside the structured references
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 11-01: Narrative generation script and `make narratives` command
-- [ ] 11-02: Narrative KV storage, caching, and detail panel display
+- [ ] 11-01-PLAN.md — Narrative generation script (`generate-narratives.py`) and `make narratives` command
+- [ ] 11-02-PLAN.md — Narrative KV storage, /api/narratives endpoint, and detail panel rendering
 
 ## Progress
 
@@ -93,7 +93,7 @@ Phases execute in numeric order: 09 -> 10 -> 11
 | 01-04 | v1.0 | 11/11 | Complete | 2026-03-18 |
 | 05-08 | v2.0 | 8/8 | Complete | 2026-03-20 |
 | 09. Reference Infrastructure | v3.0 | 2/2 | Complete | 2026-03-20 |
-| 10. Dashboard References + Polish | 2/2 | Complete   | 2026-03-20 | - |
+| 10. Dashboard References + Polish | 2/2 | Complete    | 2026-03-20 | - |
 | 11. AI Narratives | v3.0 | 0/2 | Not started | - |
 
 ---
