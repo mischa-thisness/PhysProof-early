@@ -52,16 +52,22 @@ Proved:
 - `hermiteFunction_smooth`    : all Hermite functions are C^∞
 - `hermiteFunction_eigenstate`: N|n⟩ = n|n⟩ (induction using CCR)
 - `hermiteFunction_three_term_succ`: √(n+1)φ_n + √(n+2)φ_{n+2} = √2 x φ_{n+1} (three-term recurrence)
+- `hermiteFunction_conj`      : conj(φ_n(x)) = φ_n(x) (real-valuedness via chain rule)
+- `hermiteFunction_inner_comm`: ⟨φ_m, φ_n⟩ = ⟨φ_n, φ_m⟩ (symmetry from real-valuedness)
+- `hermiteFunction_orthonormal`: ⟨φ_m, φ_n⟩ = δ_{mn} (induction on n using adjointness)
 
 Definitions provided:
 - `hermiteFunction`           : recursive definition via creation operator
 - `coherentState`             : series expansion over Hermite functions
 
 Remaining sorry:
-- `hermiteFunction_orthonormal`     : ⟨φ_m, φ_n⟩ = δ_{mn} (needs Gaussian integral theory)
+- `creation_annihilation_L2_adjoint` : ⟨φ_m, a†φ_n⟩ = ⟨aφ_m, φ_n⟩ (integration by parts)
 - `hermiteFunction_pointwise_bound` : |φ_n(x)| ≤ M for fixed x (Kramers bound)
 - `csInnerSeries_deriv_summable_bound` : uniform ‖(c_n φ_n)'‖ bound (needs ‖φ_n'‖_∞ estimate)
-Note: `csInnerSeries_summable` is proved using `hermiteFunction_pointwise_bound` +
+Note: `hermiteFunction_orthonormal` is PROVED modulo `creation_annihilation_L2_adjoint`.
+  The adjointness lemma needs integration by parts via Mathlib's
+  `integral_mul_deriv_eq_deriv_mul_of_integrable` plus integrability of Hermite function products.
+  `csInnerSeries_summable` is proved using `hermiteFunction_pointwise_bound` +
   `summable_rpow_div_sqrt_factorial` (ratio test for ∑ r^n/√(n!)).
 -/
 
@@ -419,6 +425,36 @@ theorem hermiteFunction_eigenstate (n : ℕ) (x : ℝ) :
     -- Goal: c * (k * creationOp(φ_k)(y) + creationOp(φ_k)(y)) = (k+1) * c * creationOp(φ_k)(y)
     push_cast; ring
 
+/-! ### Annihilation operator on Hermite functions (needed for orthonormality) -/
+
+/-- The annihilation operator on the (n+1)-th Hermite function gives √(n+1) times the n-th:
+    a|n+1⟩ = √(n+1)|n⟩.
+
+    Proof: φ_{n+1} = (1/√(n+1)) a† φ_n, so
+    a φ_{n+1} = (1/√(n+1)) a(a† φ_n) = (1/√(n+1))(N φ_n + φ_n)
+              = (1/√(n+1))((n+1) φ_n) = √(n+1) φ_n. -/
+private theorem annihilationOp_hermiteFunction_succ' (n : ℕ) (x : ℝ) :
+    annihilationOp (hermiteFunction (n + 1)) x =
+    ↑(Real.sqrt (↑(n + 1) : ℝ)) * hermiteFunction n x := by
+  simp only [hermiteFunction]
+  set c := (↑(1 / Real.sqrt (↑(n + 1) : ℝ)) : ℂ) with hc_def
+  rw [show annihilationOp (fun y => c * creationOp (hermiteFunction n) y) x =
+      c * annihilationOp (creationOp (hermiteFunction n)) x from
+      annihilationOp_const_mul c (creationOp (hermiteFunction n)) x]
+  rw [aa_dag_eq (hermiteFunction n) (hermiteFunction_contDiff n)]
+  rw [hermiteFunction_eigenstate]
+  have h_pos : (0 : ℝ) < (↑(n + 1) : ℝ) := by positivity
+  have h_sqrt_ne : Real.sqrt (↑(n + 1) : ℝ) ≠ 0 := Real.sqrt_ne_zero'.mpr h_pos
+  have h_key : (1 / Real.sqrt (↑(n + 1) : ℝ)) * (↑(n + 1) : ℝ) = Real.sqrt (↑(n + 1) : ℝ) := by
+    rw [one_div, inv_mul_eq_div, div_eq_iff h_sqrt_ne, ← sq]
+    exact (Real.sq_sqrt h_pos.le).symm
+  have h_key_C : c * ((↑n : ℂ) + 1) = ↑(Real.sqrt (↑(n + 1) : ℝ)) := by
+    rw [hc_def, show (↑n : ℂ) + 1 = ↑((↑(n + 1) : ℕ) : ℝ) from by push_cast; ring,
+      ← Complex.ofReal_mul]; exact congrArg _ h_key
+  have : c * (↑n * hermiteFunction n x + hermiteFunction n x) =
+      c * (↑n + 1) * hermiteFunction n x := by ring
+  rw [this, h_key_C]
+
 /-! ### Infrastructure for orthonormality proof -/
 
 /-- The ground state Hermite function is a real-valued Gaussian cast to ℂ.
@@ -473,23 +509,172 @@ private theorem hermiteFunction_zero_normalized :
     norm_num
   rw [h_real]; simp
 
-/-- Hermite functions form an orthonormal system in L²(ℝ). -/
+/-- Hermite functions are real-valued: conj(φ_n(x)) = φ_n(x).
+
+    Proof by induction on n:
+    - φ₀ is a real Gaussian (proved as hermiteFunction_zero_ofReal).
+    - φ_{n+1} = (c : ℝ) * creationOp(φ_n). The creation operator is
+      a†ψ(x) = (1/√2)(x·ψ(x) − ψ'(x)) after I·(-I·z) = z.
+      If ψ is real-valued and ψ' is real-valued, then a†ψ is real-valued.
+      For the derivative step: conj commutes with ℝ-derivatives of ℂ-valued functions
+      because conj is continuous ℝ-linear:
+        deriv(conj ∘ f) = conj ∘ (deriv f) (chain rule for CLE). -/
+private theorem hermiteFunction_conj (n : ℕ) (x : ℝ) :
+    starRingEnd ℂ (hermiteFunction n x) = hermiteFunction n x := by
+  -- We prove the stronger ∀ x statement by induction, needed for derivative step
+  suffices h : ∀ y, starRingEnd ℂ (hermiteFunction n y) = hermiteFunction n y from h x
+  induction n with
+  | zero =>
+    intro y
+    rw [hermiteFunction_zero_ofReal]
+    exact Complex.conj_ofReal _
+  | succ k ih =>
+    intro y
+    simp only [hermiteFunction]
+    -- Goal: conj(↑(1/√(k+1)) * creationOp(φ_k)(y)) = ↑(1/√(k+1)) * creationOp(φ_k)(y)
+    rw [map_mul, Complex.conj_ofReal]
+    congr 1
+    -- Goal: conj(creationOp(φ_k)(y)) = creationOp(φ_k)(y)
+    -- Unfold creationOp, compute using I*(-I*z)=z, apply IH to φ_k and φ_k'
+    unfold creationOp positionOp momentumOp
+    simp only [Complex.real_smul, map_mul, map_sub, Complex.conj_ofReal, Complex.conj_I, map_neg]
+    rw [ih y]
+    -- conj(deriv φ_k y) = deriv φ_k y: conj is continuous ℝ-linear, so
+    -- deriv(conj ∘ f) = conj(deriv f) by chain rule, and conj ∘ φ_k = φ_k by IH.
+    have hφ_diff : DifferentiableAt ℝ (hermiteFunction k) y :=
+      (hermiteFunction_contDiff k (k := 1)).differentiable (by decide) |>.differentiableAt
+    have hd : starRingEnd ℂ (deriv (hermiteFunction k) y) = deriv (hermiteFunction k) y := by
+      -- Key: deriv(conjCLE ∘ f) x = conjCLE(deriv f x) by chain rule with linear map.
+      -- Since conjCLE ∘ φ_k = φ_k (by IH), deriv φ_k y = conjCLE(deriv φ_k y).
+      set L := (Complex.conjCLE : ℂ →L[ℝ] ℂ) with hL_def
+      have h_eq : L ∘ (hermiteFunction k) = hermiteFunction k := by
+        ext z; simp [hL_def, Complex.conjCLE_apply, ih z]
+      -- deriv(L ∘ φ_k) y = L(deriv φ_k y) by chain rule for CLM ∘ function
+      have h_chain : HasDerivAt (L ∘ hermiteFunction k) (L (deriv (hermiteFunction k) y)) y :=
+        L.hasFDerivAt.comp_hasDerivAt y hφ_diff.hasDerivAt
+      -- But L ∘ φ_k = φ_k, so HasDerivAt φ_k (L (deriv φ_k y)) y
+      rw [h_eq] at h_chain
+      -- This means L(deriv φ_k y) = deriv φ_k y (uniqueness of derivatives)
+      have huniq := h_chain.deriv
+      rw [hφ_diff.hasDerivAt.deriv] at huniq
+      -- starRingEnd ℂ = L = conjCLE
+      change L (deriv (hermiteFunction k) y) = deriv (hermiteFunction k) y
+      exact huniq.symm
+    rw [hd]
+    ring
+
+/-- The L²(ℝ) inner product of Hermite functions is symmetric:
+    ⟨φ_m, φ_n⟩ = ⟨φ_n, φ_m⟩.
+
+    This follows from real-valuedness: conj(φ_m(x)) = φ_m(x), so
+    conj(φ_m) · φ_n = φ_m · φ_n = φ_n · φ_m = conj(φ_n) · φ_m. -/
+private theorem hermiteFunction_inner_comm (m n : ℕ) :
+    ∫ x : ℝ, starRingEnd ℂ (hermiteFunction m x) * hermiteFunction n x =
+    ∫ x : ℝ, starRingEnd ℂ (hermiteFunction n x) * hermiteFunction m x := by
+  congr 1; ext x
+  rw [hermiteFunction_conj m, hermiteFunction_conj n]
+  ring
+
+/-- **L² adjointness of creation and annihilation operators on Hermite functions.**
+
+    ⟨φ_m, a†φ_n⟩ = ⟨aφ_m, φ_n⟩
+
+    This is the key integration-by-parts result for the orthonormality proof.
+    It follows from the fact that a = (x + d/dx)/√2 and a† = (x − d/dx)/√2,
+    so ⟨f, a†g⟩ − ⟨af, g⟩ reduces to ∫ conj(f)·g' + ∫ conj(f')·g = 0
+    by integration by parts (boundary terms vanish since Hermite functions are Schwartz class). -/
+private theorem creation_annihilation_L2_adjoint (m n : ℕ) :
+    ∫ x : ℝ, starRingEnd ℂ (hermiteFunction m x) * creationOp (hermiteFunction n) x =
+    ∫ x : ℝ, starRingEnd ℂ (annihilationOp (hermiteFunction m) x) * hermiteFunction n x := by
+  sorry
+  -- SORRY STATUS: L² adjointness of creation/annihilation on Hermite functions
+  -- DIFFICULTY: Hard — requires integration by parts on ℝ for ℂ-valued Schwartz functions
+  -- STRATEGY: Expand creationOp and annihilationOp, use real-valuedness (hermiteFunction_conj),
+  --   reduce to ∫ φ_m · φ_n' = −∫ φ_m' · φ_n, which is Mathlib's
+  --   integral_mul_deriv_eq_deriv_mul_of_integrable with vanishing boundary terms.
+  --   Requires: (1) integrability of φ_m·φ_n, φ_m·φ_n', φ_m'·φ_n (all polynomial×Gaussian)
+  --             (2) HasDerivAt for Hermite functions (from hermiteFunction_smooth)
+  -- REFERENCE: Integration by parts, Mathlib.MeasureTheory.Integral.IntegralEqImproper
+  -- DEPENDENCIES: hermiteFunction_conj, hermiteFunction_smooth
+
+/-- The definition of hermiteFunction at successor indices as a pointwise equation. -/
+private theorem hermiteFunction_succ_eq (n : ℕ) (x : ℝ) :
+    hermiteFunction (n + 1) x =
+    ↑(1 / Real.sqrt (↑(n + 1) : ℝ)) * creationOp (hermiteFunction n) x := rfl
+
+/-- Pull out the real constant from the inner product with φ_{n+1}:
+    ⟨f, φ_{n+1}⟩ = (1/√(n+1)) * ⟨f, a†φ_n⟩. -/
+private theorem hermiteFunction_inner_succ_right (f : ℝ → ℂ) (n : ℕ) :
+    (fun x => starRingEnd ℂ (f x) * hermiteFunction (n + 1) x) =
+    fun x => ↑(1 / Real.sqrt (↑(n + 1) : ℝ)) *
+      (starRingEnd ℂ (f x) * creationOp (hermiteFunction n) x) := by
+  ext x; rw [hermiteFunction_succ_eq]; ring
+
+/-- Hermite functions form an orthonormal system in L²(ℝ).
+
+    Proof by induction on `n` for all `m` simultaneously, using:
+    - Base case n = 0: normalization of φ₀ and vacuum annihilation (a|0⟩ = 0)
+    - Step n → n+1: reduce ⟨φ_m, φ_{n+1}⟩ via φ_{n+1} = (1/√(n+1))a†φ_n,
+      then use adjointness to get √(m)/√(n+1)·⟨φ_{m-1}, φ_n⟩ (or 0 if m=0) -/
 theorem hermiteFunction_orthonormal (m n : ℕ) :
     ∫ x : ℝ, starRingEnd ℂ (hermiteFunction m x) * hermiteFunction n x =
     if m = n then 1 else 0 := by
-  sorry
-  -- SORRY STATUS: Orthonormality of Hermite functions
-  -- DIFFICULTY: Hard -- requires Gaussian integrals and Hermite polynomial theory
-  -- STRATEGY: The proof has three components:
-  --   (a) Base case m = n = 0: proved as `hermiteFunction_zero_normalized` above
-  --   (b) Orthogonality m ≠ n: eigenstates of the number operator N with distinct
-  --       eigenvalues are orthogonal, once N is shown to be symmetric w.r.t. L²:
-  --       ∫ conj(Nf)·g = ∫ conj(f)·Ng (requires integration by parts for a and a†)
-  --   (c) Normalization m = n ≥ 1: induction using a|n+1⟩ = √(n+1)|n⟩ and
-  --       ∫ conj(a†f)·g = ∫ conj(f)·ag (adjointness of creation/annihilation)
-  --   Key dependency: integration by parts on ℝ for Hermite function products,
-  --   which requires showing these products are integrable (polynomial × Gaussian).
-  -- REFERENCE: [Reed & Simon Vol. I, Ex. II.17](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  -- We prove ∀ m, ⟨φ_m, φ_n⟩ = δ_{m,n} by induction on n, so the IH is ∀ m
+  suffices h : ∀ m, ∫ x : ℝ, starRingEnd ℂ (hermiteFunction m x) * hermiteFunction n x =
+      if m = n then 1 else 0 from h m
+  -- Helper: pull a real constant out of the integral
+  have pull_const : ∀ (c : ℝ) (f : ℝ → ℂ),
+      ∫ x : ℝ, (↑c : ℂ) * f x = (↑c : ℂ) * ∫ x : ℝ, f x :=
+    fun c f => MeasureTheory.integral_const_mul (↑c : ℂ) f
+  -- Helper: integrand with a|0⟩ = 0 vanishes
+  have annihilation_vacuum_integral : ∀ (j : ℕ),
+      (∫ x : ℝ, starRingEnd ℂ (annihilationOp (hermiteFunction 0) x) *
+        hermiteFunction j x) = 0 := by
+    intro j
+    have : (fun x : ℝ => starRingEnd ℂ (annihilationOp (hermiteFunction 0) x) *
+        hermiteFunction j x) = fun _ => 0 := by
+      ext x; rw [annihilationOp_vacuum]; simp
+    rw [this, MeasureTheory.integral_zero]
+  induction n with
+  | zero =>
+    intro m
+    match m with
+    | 0 => simp only [↓reduceIte]; exact hermiteFunction_zero_normalized
+    | Nat.succ k =>
+      simp only [Nat.succ_ne_zero, ↓reduceIte]
+      rw [hermiteFunction_inner_comm]
+      rw [hermiteFunction_inner_succ_right (hermiteFunction 0) k, pull_const]
+      rw [creation_annihilation_L2_adjoint 0 k, annihilation_vacuum_integral, mul_zero]
+  | succ j ih_j =>
+    intro m
+    match m with
+    | 0 =>
+      simp only [Nat.zero_ne_add_one, ↓reduceIte]
+      rw [hermiteFunction_inner_succ_right (hermiteFunction 0) j, pull_const]
+      rw [creation_annihilation_L2_adjoint 0 j, annihilation_vacuum_integral, mul_zero]
+    | Nat.succ k =>
+      simp only [show (k + 1 = j + 1) ↔ (k = j) from by omega]
+      rw [hermiteFunction_inner_succ_right (hermiteFunction (k + 1)) j, pull_const]
+      rw [creation_annihilation_L2_adjoint (k + 1) j]
+      -- a|k+1⟩ = √(k+1)|k⟩: rewrite integrand to factor out √(k+1)
+      rw [show (fun x : ℝ => starRingEnd ℂ (annihilationOp (hermiteFunction (k + 1)) x) *
+          hermiteFunction j x) =
+          fun x => ↑(Real.sqrt (↑(k + 1) : ℝ)) *
+            (starRingEnd ℂ (hermiteFunction k x) * hermiteFunction j x) from by
+        ext x; rw [annihilationOp_hermiteFunction_succ' k, map_mul, Complex.conj_ofReal,
+          hermiteFunction_conj]; ring]
+      rw [pull_const]
+      -- Apply IH: ⟨φ_k, φ_j⟩ = δ_{k,j} (ih_j is now ∀ m, ...)
+      rw [ih_j k]
+      -- Simplify: (1/√(j+1)) * √(k+1) * δ_{k,j}
+      split_ifs with h
+      · -- k = j: (1/√(k+1)) * (√(k+1) * 1) = 1
+        subst h
+        rw [mul_one, ← Complex.ofReal_mul]
+        rw [show (1 / Real.sqrt ↑(k + 1)) * Real.sqrt ↑(k + 1) = 1 from by field_simp]
+        simp
+      · -- k ≠ j: anything * 0 = 0
+        simp
 
 /-- The ground state energy of the harmonic oscillator is ℏω/2.
 
