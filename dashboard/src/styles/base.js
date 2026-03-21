@@ -177,45 +177,62 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .graph-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 .graph-wrap svg { width: 100%; min-width: 320px; display: block; }
 .detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; overflow-y: auto; max-height: 100%; }
-.sidebar-mascot { flex: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 0; overflow: visible; }
-.sidebar-mascot object { width: 160%; max-width: none; display: block; margin-bottom: -20px; }
+.sidebar-mascot { position: fixed; bottom: 32px; right: 0; width: 386px; pointer-events: none; z-index: 0; display: flex; justify-content: center; }
+.sidebar-mascot svg { width: 160%; max-width: none; display: block; height: auto; opacity: 0.85; }
 .detail-panel::-webkit-scrollbar { width: 4px; }
 .detail-panel::-webkit-scrollbar-track { background: transparent; }
 .detail-panel::-webkit-scrollbar-thumb { background: var(--border3); border-radius: 2px; }
-.detail-empty { padding: 16px; color: var(--text3); font-size: 13px; text-align: center; font-style: italic; height: 100%; display: flex; align-items: center; justify-content: center; }
-.detail-content { padding: 16px; }
-.detail-section { margin-bottom: 12px; }
-.detail-section-title { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; padding-bottom: 3px; border-bottom: 1px solid var(--bg2); }
-.detail-section-body { font-size: 11px; color: var(--text4); line-height: 1.55; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-.detail-prose { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-.code-block { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace; }
-.detail-link { display: flex; align-items: center; gap: 6px; font-size: 10px; margin-bottom: 3px; }
-.detail-link a { color: var(--amber); text-decoration: none; line-height: 1.4; }
-.detail-link a:hover { text-decoration: underline; }
-.detail-link-badge { font-size: 8px; padding: 1px 4px; border-radius: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; flex-shrink: 0; }
-.detail-link-badge.paper { background: var(--badge-paper-bg); color: var(--badge-paper-text); }
-.detail-link-badge.wiki { background: var(--badge-wiki-bg); color: var(--badge-wiki-text); }
-.detail-link-badge.mathlib { background: var(--badge-mathlib-bg); color: var(--badge-mathlib-text); }
-.detail-link-badge.lean { background: var(--badge-lean-bg); color: var(--badge-lean-text); }
-.detail-link-badge.textbook { background: var(--badge-textbook-bg); color: var(--badge-textbook-text); }
-.detail-link-badge.experiment { background: var(--badge-experiment-bg); color: var(--badge-experiment-text); }
-.detail-link-badge.open { background: var(--badge-open-bg); color: var(--badge-open-text); }
-.ref-entry { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-bottom: 5px; font-size: 10px; }
-.ref-entry a { color: var(--amber); text-decoration: none; line-height: 1.4; }
-.ref-entry a:hover { text-decoration: underline; }
-.ref-relevance { width: 100%; font-size: 9px; color: var(--text3); margin-top: 1px; line-height: 1.4; }
-.narrative-prose { font-size: 12px; line-height: 1.7; color: var(--text); padding: 10px 12px; background: var(--bg2); border-radius: 4px; border-left: 3px solid var(--amber); }
-.detail-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-.detail-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.detail-name { font-size: 15px; font-weight: 700; color: var(--heading-color); }
-.detail-badge { font-size: 9px; padding: 2px 6px; border-radius: 3px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; font-size: 11px; }
-.detail-grid .k { color: var(--text3); }
-.detail-grid .v { color: var(--text-dim); }
-.detail-file { font-size: 10px; color: var(--text3); margin-bottom: 10px; word-break: break-all; }
-.dep-title { font-size: 10px; font-weight: 600; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
-.dep-item { font-size: 11px; color: var(--text2); display: flex; align-items: center; gap: 4px; margin-bottom: 2px; }
-.millennium-box { margin-top: 12px; padding: 10px; border-radius: 6px; background: color-mix(in srgb, var(--pink) 7%, transparent); border: 1px solid color-mix(in srgb, var(--pink) 20%, transparent); font-size: 11px; color: var(--pink); line-height: 1.5; }
+.detail-empty { padding: 16px; color: var(--text3); font-size: 10px; text-align: center; font-style: italic; height: 100%; display: flex; align-items: center; justify-content: center; }
+
+/* Detail panel — unified type scale: 13px name, 10px body, 8px labels */
+.detail-content { padding: 12px; font-size: 10px; color: var(--text); line-height: 1.5; }
+.detail-content a { color: var(--amber); text-decoration: none; }
+.detail-content a:hover { text-decoration: underline; }
+
+/* Header: icon + name + phase badge on one line */
+.detail-header { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
+.detail-header-icon { font-size: 13px; flex-shrink: 0; }
+.detail-name { font-size: 13px; font-weight: 700; color: var(--heading-color); flex: 1; }
+.detail-badge { font-size: 8px; padding: 2px 5px; border-radius: 3px; font-weight: 600; letter-spacing: 0.03em; flex-shrink: 0; }
+
+/* Meta: status, difficulty, sorrys, file — all inline */
+.detail-meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--text3); font-size: 10px; margin-bottom: 8px; }
+.detail-meta .v { color: var(--text); }
+
+/* Integrity bar: thin 4px strip, no labels */
+.detail-integrity { height: 4px; background: var(--bg2); border-radius: 2px; overflow: hidden; margin-bottom: 8px; }
+.detail-integrity-fill { height: 100%; border-radius: 2px; transition: width 0.3s; }
+
+/* Sections: one consistent title style */
+.detail-section { margin-bottom: 10px; }
+.detail-section-title { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); margin-bottom: 4px; }
+
+/* Narrative: primary prose block with subtle left border */
+.detail-narrative { font-size: 10px; line-height: 1.6; color: var(--text); padding: 8px 10px; border-left: 2px solid var(--border3); margin-bottom: 8px; }
+
+/* Description: secondary muted prose */
+.detail-desc { font-size: 10px; line-height: 1.6; color: var(--text2); margin-bottom: 8px; }
+
+/* Dependencies: compact clickable lists */
+.detail-dep { font-size: 10px; color: var(--text2); display: flex; align-items: center; gap: 4px; padding: 1px 0; }
+.detail-dep a { color: var(--text2); text-decoration: none; }
+.detail-dep a:hover { color: var(--amber); }
+
+/* Sorry items: compact, name + desc only */
+.detail-sorry { padding: 3px 0; border-bottom: 1px solid var(--border); }
+.detail-sorry:last-child { border-bottom: none; }
+.detail-sorry-name { font-size: 10px; color: var(--text); font-weight: 600; }
+.detail-sorry-desc { font-size: 10px; color: var(--text3); margin-top: 1px; }
+
+/* References: small type tags */
+.detail-ref { display: flex; align-items: baseline; gap: 5px; padding: 2px 0; font-size: 10px; }
+.detail-ref-tag { font-size: 8px; padding: 1px 4px; border-radius: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; flex-shrink: 0; color: var(--text3); background: var(--bg2); }
+
+/* Documentation prose */
+.detail-doc { font-size: 10px; line-height: 1.6; color: var(--text); }
+
+/* Millennium special box */
+.millennium-box { margin-top: 8px; padding: 8px 10px; border-radius: 4px; background: color-mix(in srgb, var(--pink) 7%, transparent); border: 1px solid color-mix(in srgb, var(--pink) 15%, transparent); font-size: 10px; color: var(--pink); line-height: 1.5; }
 
 .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; margin-bottom: 4px; justify-content: center; padding: 0 16px; }
 .legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--text3); }
@@ -544,6 +561,15 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .ev-milestone { background: color-mix(in srgb, var(--coral) 3%, transparent); border-left: 2px solid var(--coral); }
 .ev-error .event-message { color: var(--error-msg); }
 .ev-context .event-icon { background: color-mix(in srgb, var(--cyan) 12%, transparent); color: var(--cyan); }
+.ev-sysmetrics .event-icon { background: color-mix(in srgb, var(--text3) 12%, transparent); color: var(--text3); }
+.ev-limits .event-icon { background: color-mix(in srgb, var(--cyan) 12%, transparent); color: var(--cyan); }
+.ev-infra { opacity: 0.5; }
+.ev-infra:hover { opacity: 0.8; }
+.infra-toggle { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; }
+.infra-toggle input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 12px; height: 12px; border: 1px solid var(--border); border-radius: 2px; background: var(--bg); cursor: pointer; position: relative; flex-shrink: 0; }
+.infra-toggle input[type="checkbox"]:checked { background: var(--text3); border-color: var(--text3); }
+.infra-toggle input[type="checkbox"]:checked::after { content: ''; position: absolute; left: 3px; top: 1px; width: 4px; height: 7px; border: solid var(--bg); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.infra-toggle-label { font-size: 8px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; }
 .hypothesis-badge { display: inline-block; background: color-mix(in srgb, var(--warning-text) 13%, transparent); color: var(--warning-text); border: 1px solid color-mix(in srgb, var(--warning-text) 27%, transparent); border-radius: 3px; padding: 0 5px; font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 6px 2px 0; vertical-align: middle; }
 
 /* === Gauge Shared === */

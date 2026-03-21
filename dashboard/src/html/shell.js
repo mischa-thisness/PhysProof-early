@@ -1666,9 +1666,7 @@ function renderGraphView() {
     + '<div class="detail-panel" id="detail-panel">'
     + '<div class="detail-empty">Click a node to inspect</div>'
     + '</div>'
-    + '<div class="sidebar-mascot">'
-    + '<object type="image/svg+xml" data="/mascot.svg" aria-label="PhysProof mascot"></object>'
-    + '</div>'
+    + '<div class="sidebar-mascot" id="sidebar-mascot"></div>'
     + '</div>'
     + '</div>';
 
@@ -1691,6 +1689,92 @@ function renderGraphView() {
   renderLegend();
   initDrawer();
   bindListViewHandlers();
+
+  // Load mascot SVG inline (preserves animations, no white background)
+  var mascotEl = document.getElementById('sidebar-mascot');
+  if (mascotEl) {
+    fetch('/mascot.svg').then(function(r) { return r.text(); }).then(function(svg) {
+      mascotEl.innerHTML = svg;
+      initMascotInteractions(mascotEl);
+    });
+  }
+}
+
+function initMascotInteractions(container) {
+  var svgEl = container.querySelector('svg');
+  if (!svgEl) return;
+
+  // --- Whiskers follow mouse ---
+  var wLeft = svgEl.querySelectorAll('.whiskers-left line');
+  var wRight = svgEl.querySelectorAll('.whiskers-right line');
+  // Store original positions
+  var wlOrig = [], wrOrig = [];
+  wLeft.forEach(function(l) {
+    wlOrig.push({ x2: parseFloat(l.getAttribute('x2')), y2: parseFloat(l.getAttribute('y2')) });
+  });
+  wRight.forEach(function(l) {
+    wrOrig.push({ x2: parseFloat(l.getAttribute('x2')), y2: parseFloat(l.getAttribute('y2')) });
+  });
+
+  var mouseX = 0.5, mouseY = 0.5; // normalized 0-1
+  document.addEventListener('mousemove', function(e) {
+    mouseX = e.clientX / window.innerWidth;
+    mouseY = e.clientY / window.innerHeight;
+  });
+
+  function updateWhiskers() {
+    var dx = (mouseX - 0.5) * 24;  // -12 to +12 px offset
+    var dy = (mouseY - 0.5) * 14;  // -7 to +7 px offset
+    wLeft.forEach(function(l, i) {
+      if (wlOrig[i]) {
+        l.setAttribute('x2', (wlOrig[i].x2 + dx * 1.2).toFixed(1));
+        l.setAttribute('y2', (wlOrig[i].y2 + dy).toFixed(1));
+      }
+    });
+    wRight.forEach(function(l, i) {
+      if (wrOrig[i]) {
+        l.setAttribute('x2', (wrOrig[i].x2 + dx * 1.2).toFixed(1));
+        l.setAttribute('y2', (wrOrig[i].y2 + dy).toFixed(1));
+      }
+    });
+    requestAnimationFrame(updateWhiskers);
+  }
+  updateWhiskers();
+
+  // --- Tail sine-wave warp ---
+  var tailPaths = svgEl.querySelectorAll('.tail path');
+  var tailOrig = [];
+  tailPaths.forEach(function(p) {
+    tailOrig.push(p.getAttribute('d'));
+  });
+
+  function warpPoint(x, y, t, baseX, baseY) {
+    // Distance from tail base determines warp amplitude
+    var dist = Math.sqrt((x - baseX) * (x - baseX) + (y - baseY) * (y - baseY));
+    var factor = Math.min(dist / 120, 1);  // 0 at base, 1 at tip
+    var wave = Math.sin(t * 2.5 + dist * 0.03) * factor * 3;
+    return { x: x + wave * 0.4, y: y + wave };
+  }
+
+  function warpPath(d, t, baseX, baseY) {
+    return d.replace(/(-?\d+\.?\d*),(-?\d+\.?\d*)/g, function(m, xs, ys) {
+      var x = parseFloat(xs), y = parseFloat(ys);
+      var w = warpPoint(x, y, t, baseX, baseY);
+      return w.x.toFixed(1) + ',' + w.y.toFixed(1);
+    });
+  }
+
+  var tailBaseX = 460, tailBaseY = 438;
+  function animateTail() {
+    var t = Date.now() / 1000;
+    tailPaths.forEach(function(p, i) {
+      if (tailOrig[i]) {
+        p.setAttribute('d', warpPath(tailOrig[i], t, tailBaseX, tailBaseY));
+      }
+    });
+    requestAnimationFrame(animateTail);
+  }
+  animateTail();
 }
 
 function renderGraph() {
@@ -2351,232 +2435,56 @@ function updateSelection() {
 function renderDetail() {
   var panel = document.getElementById("detail-panel");
   if (!panel) return;
+  var mascotEl = document.getElementById('sidebar-mascot');
   if (!selectedNode) {
     panel.innerHTML = '<div class="detail-empty">Click a node to inspect</div>';
+    if (mascotEl) mascotEl.style.display = '';
     return;
   }
+  if (mascotEl) mascotEl.style.display = 'none';
   var n = selectedNode;
   var sc = STATUS_COLORS[n.status] || "var(--text-muted)";
   var blockedByNodes = NODES.filter(function(x){return (n.blockedBy||[]).indexOf(x.id) >= 0;});
   var blocksNodes = NODES.filter(function(x){return (n.blocks||[]).indexOf(x.id) >= 0;});
-  var nref = n;  // metadata now on node itself (from @dashboard blocks)
+  var nref = n;
 
   var html = '<div class="detail-content">';
 
-  // Header
+  // 1. Header: status icon + name + phase badge (one line)
   html += '<div class="detail-header">';
-  html += '<span style="color:'+sc+';font-size:13px;margin-right:4px">'+(STATUS_ICONS[n.status] || '\u25CF')+'</span>';
-  html += '<a href="#" class="detail-name blueprint-link" data-file="PhysProof/'+esc(n.file || '')+'" title="View proof blueprint" style="flex:1;color:var(--heading-color);text-decoration:none;border-bottom:1px dashed var(--border)">'+esc(n.label)+'</a>';
+  html += '<span class="detail-header-icon" style="color:'+sc+'">'+(STATUS_ICONS[n.status] || '\u25CF')+'</span>';
+  html += '<a href="#" class="detail-name blueprint-link" data-file="PhysProof/'+esc(n.file || '')+'" title="View proof blueprint">'+esc(n.label)+'</a>';
   html += '<span class="detail-badge" style="background:color-mix(in srgb, '+PHASE_COLORS[n.phase]+' 13%, transparent);color:'+PHASE_COLORS[n.phase]+'">Phase '+n.phase+'</span>';
   html += '</div>';
 
-  // Status grid
-  html += '<div class="detail-grid">';
-  var sorryDisplay;
+  // 2. Meta: status, difficulty, sorrys, file — all inline
+  html += '<div class="detail-meta">';
+  html += '<span>' + esc(n.status) + '</span>';
+  html += '<span>\u00b7</span>';
+  html += '<span>' + esc(n.difficulty) + '</span>';
+  html += '<span>\u00b7</span>';
   if (n.status === 'done' && n.sorry === 0 && !n.axiom_count) {
-    sorryDisplay = '<span style="color:var(--status-done);font-weight:700">\u2713 Proven</span>';
+    html += '<span class="v">\u2713 proven</span>';
   } else if (n.status === 'done' && n.sorry === 0 && n.axiom_count > 0) {
-    sorryDisplay = '<span style="color:var(--node-stroke-axiom);font-weight:700">\u26A1 Axiomatized</span> <span style="font-size:9px;color:var(--text2)">(' + n.axiom_count + ' axiom' + (n.axiom_count !== 1 ? 's' : '') + ')</span>';
+    html += '<span class="v">\u26A1 ' + n.axiom_count + ' axiom' + (n.axiom_count !== 1 ? 's' : '') + '</span>';
   } else {
-    sorryDisplay = String(n.sorry);
+    html += '<span>' + n.sorry + ' sorry' + (n.sorry !== 1 ? 's' : '') + '</span>';
   }
-  [["Status", n.status], ["Difficulty", n.difficulty]].forEach(function(kv) {
-    html += '<div><span class="k">'+kv[0]+': </span><span class="v">'+esc(String(kv[1]))+'</span></div>';
-  });
-  html += '<div><span class="k">Sorry\u2019s: </span><span class="v">'+sorryDisplay+'</span></div>';
   if (n.file) {
-    html += '<div><span class="k">File: </span><a href="#" class="lean-file-link" data-file="PhysProof/'+esc(n.file)+'" title="View Lean source file" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--border)">'+esc((n.file||"").split("/").pop())+'</a></div>';
+    html += '<span>\u00b7</span>';
+    html += '<a href="#" class="lean-file-link" data-file="PhysProof/'+esc(n.file)+'" title="View Lean source">'+esc((n.file||"").split("/").pop())+'</a>';
   }
   html += '</div>';
 
-  // Integrity gauge (from audit data)
+  // 3. Integrity bar (thin 4px, no labels)
   if (typeof n.integrity === 'number') {
     var intColor = n.integrity < 26 ? 'var(--red)' : n.integrity < 51 ? 'var(--warning-text)' : n.integrity < 76 ? 'var(--amber)' : n.integrity < 91 ? 'var(--diff-easy)' : 'var(--success-text)';
-    var intLabel = n.integrity < 26 ? 'CRITICAL' : n.integrity < 51 ? 'LOW' : n.integrity < 76 ? 'FAIR' : n.integrity < 91 ? 'GOOD' : 'SOUND';
-    var intBg = n.integrity < 26 ? 'color-mix(in srgb, var(--red) 13%, transparent)' : n.integrity < 51 ? 'color-mix(in srgb, var(--warning-text) 13%, transparent)' : n.integrity < 76 ? 'color-mix(in srgb, var(--amber) 13%, transparent)' : n.integrity < 91 ? 'color-mix(in srgb, var(--diff-easy) 13%, transparent)' : 'color-mix(in srgb, var(--success-text) 13%, transparent)';
-    html += '<div style="margin:6px 0;padding:6px 8px;background:var(--bg1);border-radius:4px;border:1px solid var(--border)">';
-    html += '<div style="display:flex;align-items:center;gap:6px;font-size:10px">';
-    html += '<span class="k" style="flex-shrink:0">Integrity:</span>';
-    html += '<div style="flex:1;height:8px;background:var(--bg2);border-radius:4px;overflow:hidden">';
-    html += '<div style="width:'+n.integrity+'%;height:100%;background:'+intColor+';border-radius:4px;transition:width 0.3s"></div>';
-    html += '</div>';
-    html += '<span style="color:'+intColor+';font-weight:700;font-size:9px;flex-shrink:0">'+n.integrity+'%</span>';
-    html += '<span style="font-size:7px;padding:1px 4px;border-radius:2px;background:'+intBg+';color:'+intColor+';font-weight:600;flex-shrink:0">'+intLabel+'</span>';
-    html += '</div>';
-    if (n.contagion > 0) {
-      html += '<div style="font-size:8px;color:'+(n.contagion > 10 ? 'var(--warning-text)' : 'var(--text2)')+';margin-top:3px">';
-      html += '\u26A0 Contagion: '+n.contagion+' downstream declarations affected';
-      html += '</div>';
-    }
+    html += '<div class="detail-integrity" title="Integrity: '+n.integrity+'%'+(n.contagion > 0 ? ' \u2014 '+n.contagion+' downstream affected' : '')+'">';
+    html += '<div class="detail-integrity-fill" style="width:'+n.integrity+'%;background:'+intColor+'"></div>';
     html += '</div>';
   }
 
-
-  // Description card — always shown
-  if (nref && nref.desc) {
-    html += '<div class="detail-prose" style="margin-bottom:12px;padding:8px 10px;border-radius:4px;background:var(--bg2);border:1px solid var(--border2)">';
-    html += '<div style="font-size:11px;color:var(--text);line-height:1.55">'+renderInline(nref.desc)+'</div>';
-    html += '</div>';
-  }
-
-  // Why this matters
-  if (nref && nref.relevance) {
-    html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" style="color:var(--amber)">Why this matters</div>';
-    html += '<div class="detail-section-body">'+renderInline(nref.relevance)+'</div>';
-    html += '</div>';
-  }
-
-  // Why <difficulty>
-  if (nref && nref.diffRationale) {
-    var diffColors = { millennium:"var(--pink)", "very-hard":"var(--red)", hard:"var(--amber)", medium:"var(--badge-paper-text)", easy:"var(--green)" };
-    var dc = diffColors[n.difficulty] || "var(--text4)";
-    html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" style="color:'+dc+'">Why '+esc(n.difficulty)+'</div>';
-    html += '<div class="detail-section-body">'+renderInline(nref.diffRationale)+'</div>';
-    html += '</div>';
-  }
-
-  // Dependencies
-  if (blockedByNodes.length > 0) {
-    html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" style="color:var(--red)">Blocked by</div>';
-    blockedByNodes.forEach(function(bn) {
-      html += '<div class="dep-item">';
-      html += '<span style="color:'+STATUS_COLORS[bn.status]+'">'+(STATUS_ICONS[bn.status]||"")+'</span> ';
-      html += '<a href="#" class="dep-nav-link" data-node-id="'+esc(bn.id)+'" title="Navigate to dependency" style="color:var(--text2);text-decoration:none;border-bottom:1px dashed var(--border3)">'+esc(bn.label)+'</a>';
-      if (bn.sorry > 0) html += ' <span style="font-size:8px;color:var(--text3)">('+bn.sorry+' sorry'+(bn.sorry!==1?'s':'')+')</span>';
-      html += '</div>';
-    });
-    html += '</div>';
-  }
-
-  if (blocksNodes.length > 0) {
-    html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" style="color:var(--green)">Unblocks</div>';
-    blocksNodes.forEach(function(bn) {
-      html += '<div class="dep-item">';
-      html += '<span style="color:'+STATUS_COLORS[bn.status]+'">'+(STATUS_ICONS[bn.status]||"")+'</span> ';
-      html += '<a href="#" class="dep-nav-link" data-node-id="'+esc(bn.id)+'" title="Navigate to dependent node" style="color:var(--text2);text-decoration:none;border-bottom:1px dashed var(--border3)">'+esc(bn.label)+'</a>';
-      if (bn.sorry > 0) html += ' <span style="font-size:8px;color:var(--text3)">('+bn.sorry+' sorry'+(bn.sorry!==1?'s':'')+')</span>';
-      html += '</div>';
-    });
-    html += '</div>';
-  }
-
-  // Sorrys in this file
-  if (n.file && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) {
-    var nodePath = n.file.replace(/\\.lean$/, '');
-    var fileSorrys = appData.state.sorry_db.sorrys.filter(function(s) {
-      if (!s.file || s.status === 'done') return false;
-      var sf = s.file.replace(/\\.lean$/, '');
-      return sf.indexOf(nodePath) >= 0;
-    });
-    if (fileSorrys.length > 0) {
-      var totalTokens = fileSorrys.reduce(function(a, s) { return a + (s.sorry_count || 1); }, 0);
-      var withStrategy = fileSorrys.filter(function(s) { return s.strategy; }).length;
-      var withRef = fileSorrys.filter(function(s) { return s.reference; }).length;
-      var thms = fileSorrys.filter(function(s) { return s.kind === 'theorem'; }).length;
-      var defs = fileSorrys.filter(function(s) { return s.kind === 'def'; }).length;
-
-      html += '<div class="detail-section">';
-      html += '<div class="detail-section-title" style="color:var(--cyan)">Open sorrys (' + totalTokens + ' sorry tokens in ' + fileSorrys.length + ' declarations)</div>';
-
-      // Summary badges
-      html += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">';
-      if (thms) html += '<span style="font-size:8px;padding:2px 6px;border-radius:3px;background:color-mix(in srgb, var(--blue) 13%, transparent);color:var(--edge-critical)">'+thms+' theorems</span>';
-      if (defs) html += '<span style="font-size:8px;padding:2px 6px;border-radius:3px;background:color-mix(in srgb, var(--purple) 13%, transparent);color:var(--phase-5)">'+defs+' definitions</span>';
-      if (withStrategy) html += '<span style="font-size:8px;padding:2px 6px;border-radius:3px;background:color-mix(in srgb, var(--green) 13%, transparent);color:var(--diff-easy)">'+withStrategy+' have strategy</span>';
-      if (withRef) html += '<span style="font-size:8px;padding:2px 6px;border-radius:3px;background:color-mix(in srgb, var(--amber) 13%, transparent);color:var(--amber)">'+withRef+' have references</span>';
-      var needsResearch = fileSorrys.filter(function(s) { return !s.strategy && !s.reference; }).length;
-      if (needsResearch) html += '<span style="font-size:8px;padding:2px 6px;border-radius:3px;background:color-mix(in srgb, var(--red) 13%, transparent);color:var(--red)">'+needsResearch+' need research</span>';
-      html += '</div>';
-
-      fileSorrys.forEach(function(s) {
-        var sSc = STATUS_COLORS[s.status] || 'var(--text-muted)';
-        var count = s.sorry_count || 1;
-        var kindColor = s.kind === 'theorem' ? 'var(--edge-critical)' : (s.kind === 'def' ? 'var(--phase-5)' : 'var(--text2)');
-        var kindLabel = s.kind === 'theorem' ? 'thm' : (s.kind === 'def' ? 'def' : (s.kind || '?'));
-
-        html += '<div style="margin-bottom:8px;padding:6px 8px;background:var(--bg);border-radius:4px;border-left:2px solid '+sSc+'">';
-
-        // Header row: kind badge, name, sorry count, difficulty
-        html += '<div style="display:flex;align-items:center;gap:5px;font-size:10px;margin-bottom:3px">';
-        html += '<span style="font-size:7px;padding:1px 4px;border-radius:2px;background:'+kindColor+'22;color:'+kindColor+';font-weight:700;text-transform:uppercase;flex-shrink:0">'+kindLabel+'</span>';
-        html += '<span style="font-family:monospace;color:var(--text-bright);font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+esc(s.name || '')+'">'+esc(s.name || 'unknown')+'</span>';
-        if (count > 1) {
-          html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:var(--amber);color:var(--bg);font-weight:700;flex-shrink:0">'+count+'</span>';
-        }
-        if (s.difficulty && s.difficulty !== 'unknown') {
-          var diffColors = {easy:'var(--diff-easy)','medium':'var(--phase-3)','hard':'var(--phase-2)','very-hard':'var(--phase-1)','millennium':'var(--phase-5)'};
-          html += '<span style="font-size:7px;color:'+(diffColors[s.difficulty]||'var(--text2)')+';flex-shrink:0;font-weight:600">'+esc(s.difficulty)+'</span>';
-        }
-        html += '</div>';
-
-        // Description
-        if (s.description) {
-          html += '<div style="font-size:9px;color:var(--text2);line-height:1.5;margin-top:2px">'+renderInline(s.description)+'</div>';
-        }
-
-        // Strategy
-        if (s.strategy) {
-          html += '<div style="font-size:9px;color:var(--diff-easy);line-height:1.4;margin-top:4px"><span style="font-weight:600;color:color-mix(in srgb, var(--diff-easy) 67%, transparent)">Strategy:</span> '+renderInline(s.strategy)+'</div>';
-        }
-
-        // Reference
-        if (s.reference) {
-          html += '<div style="font-size:9px;color:var(--amber);line-height:1.4;margin-top:2px"><span style="font-weight:600;color:color-mix(in srgb, var(--amber) 67%, transparent)">Ref:</span> '+renderInline(s.reference)+'</div>';
-        }
-
-        // Estimated lines
-        if (s.estimated_lines && s.estimated_lines > 0) {
-          html += '<div style="font-size:8px;color:var(--text3);margin-top:2px">~'+s.estimated_lines+' lines est.</div>';
-        }
-
-        html += '</div>';
-      });
-      html += '</div>';
-    }
-  }
-
-  // Audit findings (from .audit-db)
-  if (n.file && n.auditFindings > 0 && appData && appData.state && appData.state._auditFindings) {
-    var nodePath = 'PhysProof/' + (n.file || '');
-    var auditFindings = appData.state._auditFindings.filter(function(f) {
-      return f.file && f.file.indexOf(nodePath.replace(/\.lean$/, '')) >= 0 && f.severity;
-    });
-    if (auditFindings.length > 0) {
-      html += '<div class="detail-section">';
-      html += '<div class="detail-section-title" style="color:var(--red)">Audit Findings (' + auditFindings.length + ')</div>';
-      auditFindings.forEach(function(f) {
-        var sevColors = {CRITICAL:'var(--ev-axiom-alarm)',HIGH:'var(--warning-text)',MEDIUM:'var(--amber)',WEAK:'var(--cyan)',LOW:'var(--text2)'};
-        var sevBg = {CRITICAL:'var(--bg)',HIGH:'var(--bg)',MEDIUM:'var(--bg)',WEAK:'var(--bg)',LOW:'var(--bg)'};
-        var sc2 = sevColors[f.severity] || 'var(--text2)';
-        var bg2 = sevBg[f.severity] || 'var(--bg1)';
-        html += '<div style="margin-bottom:6px;padding:5px 8px;background:var(--bg);border-radius:4px;border-left:3px solid '+sc2+'">';
-        html += '<div style="display:flex;align-items:center;gap:5px;font-size:9px;margin-bottom:2px">';
-        html += '<span style="font-size:7px;padding:1px 4px;border-radius:2px;background:'+sc2+'22;color:'+sc2+';font-weight:700">'+esc(f.severity || '')+'</span>';
-        html += '<span style="color:var(--text2);font-size:8px">'+esc(f.type || '')+'</span>';
-        if (f.line) html += '<span style="color:var(--text-muted);font-size:8px">L'+f.line+'</span>';
-        html += '</div>';
-        if (f.reason) {
-          html += '<div style="font-size:9px;color:var(--text2);line-height:1.4">'+esc(f.reason)+'</div>';
-        }
-        html += '</div>';
-      });
-      html += '</div>';
-    }
-  }
-
-  // Body — full markdown documentation from @dashboard block
-  if (nref && nref.body) {
-    html += '<div class="detail-section" style="margin-bottom:12px">';
-    html += '<div class="detail-section-title" style="color:var(--text2)">Documentation</div>';
-    html += '<div class="detail-prose" style="font-size:11px;line-height:1.6">'+renderMd(nref.body)+'</div>';
-    html += '</div>';
-  }
-
-  // Scientific narrative — AI-generated context for the formalization
+  // 4. Narrative prose (primary content block)
   var narrative = null;
   if (narrativeData && narrativeData.files && n.file) {
     var narrPath = 'PhysProof/' + n.file;
@@ -2586,13 +2494,88 @@ function renderDetail() {
     }
   }
   if (narrative) {
-    html += '<div class="detail-section" style="margin-bottom:12px">';
-    html += '<div class="detail-section-title" style="color:var(--text2)">Scientific Context</div>';
-    html += '<div class="narrative-prose">' + esc(narrative) + '</div>';
+    html += '<div class="detail-narrative">' + esc(narrative) + '</div>';
+  }
+
+  // 5. Description (secondary, muted — only if narrative is absent or desc adds info)
+  if (nref && nref.desc) {
+    if (narrative) {
+      html += '<div class="detail-desc">' + renderInline(nref.desc) + '</div>';
+    } else {
+      html += '<div class="detail-narrative">' + renderInline(nref.desc) + '</div>';
+    }
+  }
+
+  // 6. Dependencies (blocked by / unblocks as compact lists)
+  if (blockedByNodes.length > 0) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title">Blocked by</div>';
+    blockedByNodes.forEach(function(bn) {
+      html += '<div class="detail-dep">';
+      html += '<span style="color:'+STATUS_COLORS[bn.status]+'">'+(STATUS_ICONS[bn.status]||"")+'</span>';
+      html += '<a href="#" class="dep-nav-link" data-node-id="'+esc(bn.id)+'">'+esc(bn.label)+'</a>';
+      html += '</div>';
+    });
     html += '</div>';
   }
 
-  // References — @dashboard ref/links + literature from references.json
+  if (blocksNodes.length > 0) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title">Unblocks</div>';
+    blocksNodes.forEach(function(bn) {
+      html += '<div class="detail-dep">';
+      html += '<span style="color:'+STATUS_COLORS[bn.status]+'">'+(STATUS_ICONS[bn.status]||"")+'</span>';
+      html += '<a href="#" class="dep-nav-link" data-node-id="'+esc(bn.id)+'">'+esc(bn.label)+'</a>';
+      html += '</div>';
+    });
+    html += '</div>';
+  }
+
+  // 7. Open sorrys (compact: name + description only)
+  if (n.file && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) {
+    var nodePath = n.file.replace(/\\.lean$/, '');
+    var fileSorrys = appData.state.sorry_db.sorrys.filter(function(s) {
+      if (!s.file || s.status === 'done') return false;
+      var sf = s.file.replace(/\\.lean$/, '');
+      return sf.indexOf(nodePath) >= 0;
+    });
+    if (fileSorrys.length > 0) {
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title">Open sorrys (' + fileSorrys.length + ')</div>';
+      fileSorrys.forEach(function(s) {
+        html += '<div class="detail-sorry">';
+        html += '<div class="detail-sorry-name">' + esc(s.name || 'unknown') + '</div>';
+        if (s.description) {
+          html += '<div class="detail-sorry-desc">' + renderInline(s.description) + '</div>';
+        }
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+  }
+
+  // Audit findings (from .audit-db)
+  if (n.file && n.auditFindings > 0 && appData && appData.state && appData.state._auditFindings) {
+    var nodePath2 = 'PhysProof/' + (n.file || '');
+    var auditFindings = appData.state._auditFindings.filter(function(f) {
+      return f.file && f.file.indexOf(nodePath2.replace(/\.lean$/, '')) >= 0 && f.severity;
+    });
+    if (auditFindings.length > 0) {
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title">Audit findings (' + auditFindings.length + ')</div>';
+      auditFindings.forEach(function(f) {
+        html += '<div class="detail-sorry">';
+        html += '<div class="detail-sorry-name">' + esc(f.severity || '') + ' \u00b7 ' + esc(f.type || '') + (f.line ? ' \u00b7 L' + f.line : '') + '</div>';
+        if (f.reason) {
+          html += '<div class="detail-sorry-desc">' + esc(f.reason) + '</div>';
+        }
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+  }
+
+  // 8. References (small tags + links)
   var hasRef = nref && nref.ref;
   var hasLinks = nref && nref.links && nref.links.length > 0;
   var fileRefs = [];
@@ -2605,47 +2588,48 @@ function renderDetail() {
   }
   if (hasRef || hasLinks || fileRefs.length > 0) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" style="color:var(--amber)">References</div>';
-    // Primary source reference from @dashboard block
+    html += '<div class="detail-section-title">References</div>';
     if (hasRef) {
-      html += '<div class="detail-link">';
-      html += '<span class="detail-link-badge" style="background:var(--bg2);color:var(--amber)">source</span>';
+      html += '<div class="detail-ref">';
+      html += '<span class="detail-ref-tag">src</span>';
       if (nref.url) {
         html += '<a href="'+nref.url+'" target="_blank" rel="noopener">'+esc(nref.ref)+'</a>';
       } else {
-        html += '<span style="color:var(--amber)">'+esc(nref.ref)+'</span>';
+        html += '<span>'+esc(nref.ref)+'</span>';
       }
       html += '</div>';
     }
-    // Additional research links from @dashboard block
     if (hasLinks) {
       nref.links.forEach(function(link) {
-        html += '<div class="detail-link">';
-        html += '<span class="detail-link-badge '+esc(link.type)+'">'+esc(link.type)+'</span>';
+        html += '<div class="detail-ref">';
+        html += '<span class="detail-ref-tag">'+esc(link.type)+'</span>';
         html += '<a href="'+link.url+'" target="_blank" rel="noopener">'+esc(link.title)+'</a>';
         html += '</div>';
       });
     }
-    // Structured references from REFERENCES blocks (via refData.files)
     fileRefs.forEach(function(ref) {
-      var typeLower = (ref.type || '').toLowerCase();
-      html += '<div class="ref-entry">';
-      html += '<span class="detail-link-badge ' + esc(typeLower) + '">' + esc(ref.type) + '</span>';
+      html += '<div class="detail-ref">';
+      html += '<span class="detail-ref-tag">' + esc(ref.type) + '</span>';
       var linkUrl = (ref.urls && ref.urls.length > 0) ? ref.urls[0] : ref.url;
       if (linkUrl) {
         html += '<a href="' + esc(linkUrl) + '" target="_blank" rel="noopener">' + esc(ref.citation) + '</a>';
       } else {
-        html += '<span style="color:var(--text-dim)">' + esc(ref.citation) + '</span>';
-      }
-      if (ref.description) {
-        html += '<div class="ref-relevance">' + esc(ref.description) + '</div>';
+        html += '<span>' + esc(ref.citation) + '</span>';
       }
       html += '</div>';
     });
     html += '</div>';
   }
 
-  // Millennium special box
+  // 9. Documentation (if exists)
+  if (nref && nref.body) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title">Documentation</div>';
+    html += '<div class="detail-doc">'+renderMd(nref.body)+'</div>';
+    html += '</div>';
+  }
+
+  // 10. Millennium box (special case)
   if (n.id === "ym_mass_gap") {
     html += '<div class="millennium-box">Clay Millennium Prize Problem #6. Worth $1,000,000. '
       + 'Every dependency must be discharged first. Then this sorry requires a mathematical breakthrough '
@@ -2972,7 +2956,7 @@ var ICONS = {
   attempt:'\\u25b6', error:'\\u2717', insight:'\\u2726', proved:'\\u2713', stuck:'\\u23f8',
   code:'{ }', strategy:'\\u25ce', milestone:'\\u2605', build:'\\u2699',
   session_start:'\\u2192', session_end:'\\u25a1', note:'\\u00b7', hypothesis:'\\u2690',
-  context:'\\u25a8', limits:'\\u25a8',
+  context:'\\u25a8', limits:'\\u25a8', sysmetrics:'\\u2261',
   pivot:'\\u21bb', discovery:'\\u2603', translation:'\\u2194', counterexample:'\\u2298',
   dependency:'\\u2193', difficulty_revision:'\\u2195', axiom_alarm:'\\u26a0', pattern:'\\u2261'
 };
@@ -2980,7 +2964,7 @@ var TYPE_LABELS = {
   attempt:'attempt', error:'error', insight:'insight', proved:'proved',
   stuck:'stuck', code:'code', strategy:'strategy', milestone:'milestone',
   build:'build', session_start:'session', session_end:'done', note:'note', hypothesis:'hypothesis',
-  context:'context', limits:'limits',
+  context:'context', limits:'limits', sysmetrics:'sysmetrics',
   pivot:'pivot', discovery:'discovery', translation:'translation', counterexample:'counterexample',
   dependency:'dependency', difficulty_revision:'difficulty', axiom_alarm:'axiom alarm', pattern:'pattern'
 };
@@ -2988,6 +2972,7 @@ var TYPE_COLORS = {
   proved:'var(--green)', error:'var(--red)', insight:'var(--purple)',
   milestone:'var(--coral)', strategy:'var(--pink)', attempt:'var(--blue)',
   stuck:'var(--amber)', hypothesis:'var(--warning-text)', context:'var(--cyan)',
+  sysmetrics:'var(--text3)', limits:'var(--cyan)',
   pivot:'var(--ev-pivot)', discovery:'var(--ev-discovery)', translation:'var(--ev-translation)', counterexample:'var(--ev-counterexample)',
   dependency:'var(--ev-dependency)', difficulty_revision:'var(--warning-text)', axiom_alarm:'var(--ev-axiom-alarm)', pattern:'var(--ev-pattern)',
   reasoning:'var(--ev-discovery)'
@@ -3440,16 +3425,22 @@ function renderLiveView() {
     + '<div style="font-size:9px;color:var(--text3);white-space:nowrap">' + evts.length + ' events</div>'
     + '</div>'
     + renderSysmetricsWidget()
-    + '<div id="event-filters" style="padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border)">'
+    + '<div id="event-filters" style="padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border)">'
     + ['all','proved','insight','hypothesis','reasoning','strategy','attempt','error','code','build','session','milestone'].map(function(f) {
         var fc = TYPE_COLORS[f] || 'var(--text3)';
         return '<button class="nav-link event-filter-btn' + (f === 'all' ? ' active' : '') + '" data-filter="' + f + '" style="font-size:8px;padding:2px 8px' + (f !== 'all' ? ';border-color:' + fc + '44' : '') + '">' + f + '</button>';
       }).join('')
+    + '<span style="flex:1"></span>'
+    + '<label class="infra-toggle" title="Show infrastructure events (sysmetrics, limits, context)">'
+    + '<input type="checkbox" id="infra-toggle-cb">'
+    + '<span class="infra-toggle-label">infra</span>'
+    + '</label>'
     + '</div>'
     + '<div id="event-list">'
     + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
-    + evts.filter(function(e) { return e.type !== 'context' && e.type !== 'limits'; }).slice(0, 200).map(function(e) {
-        return '<div class="event ev-' + esc(e.type) + '">'
+    + evts.slice(0, 300).map(function(e) {
+        var isInfra = e.type === 'sysmetrics' || e.type === 'context' || e.type === 'limits';
+        return '<div class="event ev-' + esc(e.type) + (isInfra ? ' ev-infra' : '') + '" style="' + (isInfra ? 'display:none' : '') + '">'
           + '<div class="event-top">'
           + '<div class="event-icon">' + (ICONS[e.type] || '\\u00b7') + '</div>'
           + '<div class="event-type" style="color:' + (TYPE_COLORS[e.type] || 'var(--text3)') + '">' + esc(TYPE_LABELS[e.type] || e.type) + '</div>'
@@ -3507,28 +3498,40 @@ function renderLiveView() {
 
   // Bind event filter buttons
   var filterBtns = document.querySelectorAll('.event-filter-btn');
+  var infraToggle = document.getElementById('infra-toggle-cb');
+  function applyEventFilters() {
+    var activeBtn = document.querySelector('.event-filter-btn.active');
+    var filter = activeBtn ? activeBtn.getAttribute('data-filter') : 'all';
+    var showInfra = infraToggle && infraToggle.checked;
+    var eventEls = document.querySelectorAll('#event-list .event');
+    var reasoningTypes = ['pivot','discovery','translation','counterexample','dependency','difficulty_revision','axiom_alarm','pattern'];
+    eventEls.forEach(function(el) {
+      var cls = el.className || '';
+      var isInfra = cls.indexOf('ev-infra') >= 0;
+      // Infrastructure events: hide unless toggle is on
+      if (isInfra && !showInfra) { el.style.display = 'none'; return; }
+      if (filter === 'all') { el.style.display = ''; return; }
+      var match = false;
+      if (filter === 'session') {
+        match = cls.indexOf('ev-session_start') >= 0 || cls.indexOf('ev-session_end') >= 0;
+      } else if (filter === 'reasoning') {
+        match = reasoningTypes.some(function(rt) { return cls.indexOf('ev-' + rt) >= 0; });
+      } else {
+        match = cls.indexOf('ev-' + filter) >= 0;
+      }
+      el.style.display = match ? '' : 'none';
+    });
+  }
   filterBtns.forEach(function(btn) {
     btn.addEventListener('click', function() {
       filterBtns.forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
-      var filter = btn.getAttribute('data-filter');
-      var eventEls = document.querySelectorAll('#event-list .event');
-      var reasoningTypes = ['pivot','discovery','translation','counterexample','dependency','difficulty_revision','axiom_alarm','pattern'];
-      eventEls.forEach(function(el) {
-        if (filter === 'all') { el.style.display = ''; return; }
-        var cls = el.className || '';
-        var match = false;
-        if (filter === 'session') {
-          match = cls.indexOf('ev-session_start') >= 0 || cls.indexOf('ev-session_end') >= 0;
-        } else if (filter === 'reasoning') {
-          match = reasoningTypes.some(function(rt) { return cls.indexOf('ev-' + rt) >= 0; });
-        } else {
-          match = cls.indexOf('ev-' + filter) >= 0;
-        }
-        el.style.display = match ? '' : 'none';
-      });
+      applyEventFilters();
     });
   });
+  if (infraToggle) {
+    infraToggle.addEventListener('change', applyEventFilters);
+  }
 
   // Trigger ant animation on new session_start events
   var latestEvents = appData && appData.events || [];
