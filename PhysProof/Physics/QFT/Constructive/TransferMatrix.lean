@@ -311,12 +311,16 @@ theorem transferMatrix_positive (L : ℕ) (β : ℝ) (hβ : 0 < β)
         transferMatrix G d L β μ temporalAction ψ = A (A ψ) := by
   sorry
   -- SORRY STATUS: OS factorization of transfer matrix
-  -- DIFFICULTY: Hard
+  -- DIFFICULTY: Hard (rated medium in sorry-db but should be hard)
   -- BLOCKER: Requires spectral square root T^{1/2} of the integral operator T.
   --   The naive approach of halving the exponent (exp(-β*S/2) instead of exp(-β*S))
   --   does NOT work: A² as an integral operator involves convolution of the kernel
-  --   with itself, not pointwise squaring. The correct A is T^{1/2} from the
-  --   spectral theorem for compact self-adjoint operators on L²(G^N, Haar).
+  --   with itself, not pointwise squaring. Specifically, if A has kernel L(U,V), then
+  --   (A∘A) has kernel ∫_W L(U,W) * L(W,V) dμ(W), NOT L(U,V)². So defining A with
+  --   kernel exp(-β*S/2) gives (A²)_kernel = ∫_W exp(-β*S(U,W)/2)*exp(-β*S(W,V)/2) dμ(W)
+  --   which is NOT equal to exp(-β*S(U,V)) in general.
+  --   The correct A is T^{1/2} from the spectral theorem for compact self-adjoint
+  --   operators on L²(G^N, Haar), via Mercer's theorem.
   -- WHAT'S NEEDED (10 steps, 4 proved):
   --   1. [DONE] Kernel positivity: K(U,V) > 0, proved by `transferMatrix_kernel_real_pos`
   --   2. [DONE] Kernel real-valued: K(U,V) = ofReal(exp(-β*S)),
@@ -332,9 +336,21 @@ theorem transferMatrix_positive (L : ℕ) (β : ℝ) (hβ : 0 < β)
   -- NOTE: Steps 5-10 require Mercer's theorem or spectral theorem for compact operators,
   --   neither of which exists in Mathlib as of v4.29.0. CFC.sqrt exists for C*-algebras
   --   but the integral operator setting requires Hilbert-Schmidt theory first.
-  -- STRATEGY: The physical OS factorization T = exp(-V/2)·exp(-K)·exp(-V/2) would bypass
-  --   the spectral theorem entirely, but requires decomposing `temporalAction` into
-  --   spatial (V) and kinetic (K) parts, which the current abstract API doesn't expose.
+  -- ALTERNATIVE STRATEGIES CONSIDERED AND REJECTED (session 083):
+  --   (a) Half-exponent kernel: Define A with kernel exp(-β*S/2). Fails because
+  --       operator composition = kernel convolution ≠ pointwise product.
+  --   (b) OS physical decomposition: T = exp(-V/2)·exp(-K)·exp(-V/2) with
+  --       A = exp(-K/2)·exp(-V/2). Would bypass spectral theory, but requires
+  --       decomposing `temporalAction` into spatial (V) and kinetic (K) parts,
+  --       which the current abstract API doesn't expose. Would need to add these
+  --       as hypotheses, changing the theorem signature.
+  --   (c) Direct construction from positivity: The kernel exp(-β*S) > 0 gives
+  --       T as a positivity-improving operator, but this is a DIFFERENT notion of
+  --       positivity (Perron-Frobenius) from the spectral factorization T = A².
+  --   (d) Rescaling T: T itself, id, or constant multiples all fail because
+  --       composition is not multiplicative on integral kernels.
+  -- RECOMMENDATION: Either (1) add Hilbert-Schmidt/Mercer infrastructure to the
+  --   project, or (2) modify signature to accept the OS decomposition as a hypothesis.
   -- REFERENCE: Osterwalder & Seiler, Ann. Physics 110 (1978), Theorem 2.1;
   --   Seiler, Gauge Theories as a Problem of Constructive QFT (1982), Ch. 2;
   --   Reed & Simon, Methods of Modern Math. Physics I, Thm VI.22 (spectral thm)
