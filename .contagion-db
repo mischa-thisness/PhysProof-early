@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-20T23:40:29.497540",
+  "generated": "2026-03-21T00:31:17.437499",
   "stats": {
-    "sorry_definitions": 41,
-    "total_downstream_poisoned": 56,
+    "sorry_definitions": 36,
+    "total_downstream_poisoned": 45,
     "critical": 1,
     "high": 2,
-    "medium": 28,
+    "medium": 23,
     "low": 10
   },
   "chains": [
@@ -80,21 +80,6 @@
       ]
     },
     {
-      "name": "vonNeumannEntropy",
-      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 177,
-      "kind": "def",
-      "direct_users": 4,
-      "downstream_poisoned": 4,
-      "severity": "medium",
-      "direct_user_names": [
-        "vonNeumannEntropy_nonneg",
-        "vonNeumannEntropy_zero_iff_pure",
-        "strongSubadditivity",
-        "QDarwinismSetup"
-      ]
-    },
-    {
       "name": "creation",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 708,
@@ -140,20 +125,6 @@
       ]
     },
     {
-      "name": "fragmentMutualInfo",
-      "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 137,
-      "kind": "def",
-      "direct_users": 3,
-      "downstream_poisoned": 3,
-      "severity": "medium",
-      "direct_user_names": [
-        "minSufficientFraction",
-        "complementary_redundancy",
-        "StrongQuantumDarwinism"
-      ]
-    },
-    {
       "name": "annihilation",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 734,
@@ -192,32 +163,6 @@
       "direct_user_names": [
         "SU2_is_compact_simple",
         "SU3_is_compact_simple"
-      ]
-    },
-    {
-      "name": "boundedTransformClm",
-      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1056,
-      "kind": "def",
-      "direct_users": 2,
-      "downstream_poisoned": 2,
-      "severity": "medium",
-      "direct_user_names": [
-        "boundedTransformClm_isSelfAdjoint",
-        "boundedTransform"
-      ]
-    },
-    {
-      "name": "pureStateDensity",
-      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 124,
-      "kind": "def",
-      "direct_users": 2,
-      "downstream_poisoned": 2,
-      "severity": "medium",
-      "direct_user_names": [
-        "pureStateDensity_isPure",
-        "strongSubadditivity"
       ]
     },
     {
@@ -296,25 +241,13 @@
     {
       "name": "predictabilitySieveEntropy",
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
-      "line": 271,
+      "line": 380,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
       "severity": "medium",
       "direct_user_names": [
         "pointer_states_minimize_entropy"
-      ]
-    },
-    {
-      "name": "secondChernNumber",
-      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 697,
-      "kind": "def",
-      "direct_users": 1,
-      "downstream_poisoned": 1,
-      "severity": "medium",
-      "direct_user_names": [
-        "yangMills_topological_bound"
       ]
     },
     {
@@ -368,7 +301,7 @@
     {
       "name": "coherentState",
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 826,
+      "line": 886,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,

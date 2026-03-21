@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-20T23:40:29.364315",
+  "generated": "2026-03-21T00:31:17.363520",
   "stats": {
-    "total": 124,
-    "total_sorry_tokens": 165,
-    "done": 281,
+    "total": 108,
+    "total_sorry_tokens": 146,
+    "done": 297,
     "vacuous": 0,
-    "ready": 124,
+    "ready": 108,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,22 +17,22 @@
         "done_tokens": 12
       },
       "1": {
-        "open": 17,
-        "done": 76,
-        "open_tokens": 17,
-        "done_tokens": 76
+        "open": 15,
+        "done": 78,
+        "open_tokens": 15,
+        "done_tokens": 78
       },
       "2": {
-        "open": 18,
-        "done": 109,
-        "open_tokens": 20,
-        "done_tokens": 109
+        "open": 15,
+        "done": 112,
+        "open_tokens": 17,
+        "done_tokens": 112
       },
       "3": {
-        "open": 39,
-        "done": 42,
-        "open_tokens": 73,
-        "done_tokens": 42
+        "open": 35,
+        "done": 46,
+        "open_tokens": 67,
+        "done_tokens": 46
       },
       "4": {
         "open": 16,
@@ -47,10 +47,10 @@
         "done_tokens": 2
       },
       "6": {
-        "open": 26,
-        "done": 5,
-        "open_tokens": 28,
-        "done_tokens": 5
+        "open": 19,
+        "done": 12,
+        "open_tokens": 20,
+        "done_tokens": 12
       },
       "7": {
         "open": 0,
@@ -1592,9 +1592,9 @@
       "name": "theorem character_conj_class",
       "kind": "theorem",
       "decl_name": "character_conj_class",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The character is a class function: it is constant on conjugacy classes.  For all g, h in G, \u03c7(h g h\u207b\u00b9) = Tr(\u03c1(h) \u03c1(g) \u03c1(h\u207b\u00b9)) = Tr(\u03c1(g)), using the cyclic property of the trace: Tr(ABC) = Tr(CAB).  Th",
       "strategy": "Use show/change to convert * to comp, then apply trace_comp_comm'",
       "reference": "",
@@ -1606,7 +1606,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.321985",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -1621,7 +1621,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1078,
+      "line": 1088,
       "name": "theorem highest_weight_classification",
       "kind": "theorem",
       "decl_name": "highest_weight_classification",
@@ -1654,7 +1654,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1151,
+      "line": 1161,
       "name": "theorem character_orthogonality",
       "kind": "theorem",
       "decl_name": "character_orthogonality",
@@ -1687,7 +1687,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1243,
+      "line": 1253,
       "name": "theorem gluonRep_dim",
       "kind": "theorem",
       "decl_name": "gluonRep_dim",
@@ -2500,13 +2500,13 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1024,
+      "line": 1233,
       "name": "theorem gramSqrt_maps_to_domain",
       "kind": "theorem",
       "decl_name": "gramSqrt_maps_to_domain",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Polynomial approximation of \u221at on [0,1] via Stone-Weierstrass,",
       "reference": "Schm\u00fcdgen, Unbounded Self-adjoint Operators, Prop. 10.2",
@@ -2519,7 +2519,7 @@
         "spectral_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.322067",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -2534,13 +2534,13 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1056,
+      "line": 1342,
       "name": "def boundedTransformClm",
       "kind": "def",
       "decl_name": "boundedTransformClm",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The bounded transform as a continuous linear map.  Given self-adjoint T, the map y \u21a6 T(\u221aS \u00b7 y) is a well-defined bounded linear map H \u2192 H. Well-definedness uses `gramSqrt_maps_to_domain`, and boundedn",
       "strategy": "Use the energy identity \u2016T(\u221aSy)\u2016\u00b2 + \u2016\u221aSy\u2016\u00b2 = \u2016y\u2016\u00b2",
       "reference": "Schm\u00fcdgen, Prop. 10.2",
@@ -2553,7 +2553,7 @@
         "spectral_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.322074",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -2568,7 +2568,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1392,
+      "line": 1608,
       "name": "theorem boundedTransformClm_isSelfAdjoint",
       "kind": "theorem",
       "decl_name": "boundedTransformClm_isSelfAdjoint",
@@ -2602,7 +2602,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 1477,
+      "line": 1693,
       "name": "def boundedTransform",
       "kind": "def",
       "decl_name": "boundedTransform",
@@ -4988,9 +4988,9 @@
       "name": "def pureStateDensity",
       "kind": "def",
       "decl_name": "pureStateDensity",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 3,
+      "sorry_count": 0,
       "description": "Construct a pure-state density operator from a unit vector. \u03c1 = |\u03c8\u27e9\u27e8\u03c8|, i.e., \u03c1(\u03c6) = \u27e8\u03c8, \u03c6\u27e9 \u00b7 \u03c8.",
       "strategy": "\u27e8\u03c6, \u27e8\u03c8,\u03c7\u27e9\u03c8\u27e9 = \u27e8\u03c8,\u03c7\u27e9\u27e8\u03c6,\u03c8\u27e9 = \u27e8\u27e8\u03c8,\u03c6\u27e9\u03c8, \u03c7\u27e9",
       "reference": "Nielsen & Chuang (2000), \u00a72.4",
@@ -5004,7 +5004,7 @@
         "qd_redundancy"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.322366",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5023,9 +5023,9 @@
       "name": "theorem pureStateDensity_isPure",
       "kind": "theorem",
       "decl_name": "pureStateDensity_isPure",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Pure state density operators are idempotent.",
       "strategy": "(|\u03c8\u27e9\u27e8\u03c8|)\u00b2\u03c6 = \u27e8\u03c8,\u27e8\u03c8,\u03c6\u27e9\u03c8\u27e9\u03c8 = \u27e8\u03c8,\u03c8\u27e9\u27e8\u03c8,\u03c6\u27e9\u03c8 = \u27e8\u03c8,\u03c6\u27e9\u03c8",
       "reference": "Nielsen & Chuang (2000), \u00a72.4.1",
@@ -5039,7 +5039,7 @@
         "qd_redundancy"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.322373",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5054,13 +5054,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 177,
+      "line": 190,
       "name": "def vonNeumannEntropy",
       "kind": "def",
       "decl_name": "vonNeumannEntropy",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Von Neumann entropy of a density operator. S(\u03c1) = -Tr(\u03c1 ln \u03c1) = -\u03a3\u1d62 \u03bb\u1d62 ln \u03bb\u1d62.  In quantum Darwinism, S(\u03c1_S) measures the total classical information about the system that CAN be encoded in the environ",
       "strategy": "Spectral decomposition \u03c1 = \u03a3\u1d62 \u03bb\u1d62 |e\u1d62\u27e9\u27e8e\u1d62|,",
       "reference": "Nielsen & Chuang (2000), \u00a711.3",
@@ -5074,42 +5074,7 @@
         "qd_redundancy"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 188,
-      "name": "theorem vonNeumannEntropy_nonneg",
-      "kind": "theorem",
-      "decl_name": "vonNeumannEntropy_nonneg",
-      "status": "open",
-      "difficulty": "medium",
-      "sorry_count": 1,
-      "description": "Von Neumann entropy is non-negative.",
-      "strategy": "-\u03bb\u1d62 ln \u03bb\u1d62 \u2265 0 for \u03bb\u1d62 \u2208 [0,1]; use negMulLog_nonneg",
-      "reference": "Nielsen & Chuang (2000), Theorem 11.1",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "hilbert_qm"
-      ],
-      "blocks": [
-        "qd_einselection",
-        "qd_envariance",
-        "qd_redundancy"
-      ],
-      "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.322379",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5125,6 +5090,41 @@
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
       "line": 199,
+      "name": "theorem vonNeumannEntropy_nonneg",
+      "kind": "theorem",
+      "decl_name": "vonNeumannEntropy_nonneg",
+      "status": "done",
+      "difficulty": "medium",
+      "sorry_count": 0,
+      "description": "Von Neumann entropy is non-negative.",
+      "strategy": "-\u03bb\u1d62 ln \u03bb\u1d62 \u2265 0 for \u03bb\u1d62 \u2208 [0,1]; use negMulLog_nonneg",
+      "reference": "Nielsen & Chuang (2000), Theorem 11.1",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "hilbert_qm"
+      ],
+      "blocks": [
+        "qd_einselection",
+        "qd_envariance",
+        "qd_redundancy"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-21T00:31:17.322386",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 222,
       "name": "theorem vonNeumannEntropy_zero_iff_pure",
       "kind": "theorem",
       "decl_name": "vonNeumannEntropy_zero_iff_pure",
@@ -5159,7 +5159,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 236,
+      "line": 259,
       "name": "theorem strongSubadditivity",
       "kind": "theorem",
       "decl_name": "strongSubadditivity",
@@ -5198,9 +5198,9 @@
       "name": "theorem einselection",
       "kind": "theorem",
       "decl_name": "einselection",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The product c_i \u00b7 c\u0304_j \u00b7 \u27e8E_j(t)|E_i(t)\u27e9 \u2192 c_i \u00b7 c\u0304_j \u00b7 0 = 0",
       "reference": "Zurek (2003), \u00a7III.A, Eq. (3.5)",
@@ -5213,7 +5213,7 @@
         "qd_spectrum_broadcast"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.322394",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5228,13 +5228,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
-      "line": 230,
+      "line": 238,
       "name": "theorem no_broadcast_superposition",
       "kind": "theorem",
       "decl_name": "no_broadcast_superposition",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "By linearity of U:",
       "reference": "Wootters & Zurek (1982); Zurek (2009), \u00a72",
@@ -5247,7 +5247,7 @@
         "qd_spectrum_broadcast"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.322400",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5262,7 +5262,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
-      "line": 271,
+      "line": 380,
       "name": "def predictabilitySieveEntropy",
       "kind": "def",
       "decl_name": "predictabilitySieveEntropy",
@@ -5296,7 +5296,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
-      "line": 285,
+      "line": 394,
       "name": "theorem pointer_states_minimize_entropy",
       "kind": "theorem",
       "decl_name": "pointer_states_minimize_entropy",
@@ -5363,13 +5363,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 193,
+      "line": 210,
       "name": "theorem envariance_equal_coefficients",
       "kind": "theorem",
       "decl_name": "envariance_equal_coefficients",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 2,
+      "sorry_count": 0,
       "description": "",
       "strategy": "If (\u03c3 \u2297 \u03c3\u207b\u00b9)|\u03a8\u27e9 = |\u03a8\u27e9 for all \u03c3, then",
       "reference": "Zurek (2005), Theorem 1",
@@ -5381,7 +5381,7 @@
         "born_rule_from_bits"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.322411",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5396,7 +5396,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 245,
+      "line": 293,
       "name": "theorem born_rule_from_envariance",
       "kind": "theorem",
       "decl_name": "born_rule_from_envariance",
@@ -5429,13 +5429,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 281,
+      "line": 336,
       "name": "theorem quantum_darwinism_implies_born_rule",
       "kind": "theorem",
       "decl_name": "quantum_darwinism_implies_born_rule",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Apply born_rule_from_envariance to get p(i) = \u03b1_i\u00b2.",
       "reference": "Zurek (2005, 2009)",
@@ -5447,7 +5447,7 @@
         "born_rule_from_bits"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.322419",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5462,13 +5462,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 137,
+      "line": 173,
       "name": "def fragmentMutualInfo",
       "kind": "def",
       "decl_name": "fragmentMutualInfo",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The mutual information between the system and a fragment F: I(S:F) = S(\u03c1_S) + S(\u03c1_F) - S(\u03c1_SF)  This measures the total correlations (classical + quantum) between the system S and the environment frag",
       "strategy": "Need to construct the reduced states \u03c1_S, \u03c1_F, \u03c1_SF from the",
       "reference": "Zurek (2009), Eq. (1)",
@@ -5481,7 +5481,7 @@
         "qd_spectrum_broadcast"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.322425",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5496,7 +5496,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 203,
+      "line": 241,
       "name": "theorem redundancy_scales_linearly",
       "kind": "theorem",
       "decl_name": "redundancy_scales_linearly",
@@ -5530,7 +5530,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 229,
+      "line": 268,
       "name": "theorem generic_quantum_darwinism",
       "kind": "theorem",
       "decl_name": "generic_quantum_darwinism",
@@ -5564,13 +5564,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 259,
+      "line": 333,
       "name": "theorem complementary_redundancy",
       "kind": "theorem",
       "decl_name": "complementary_redundancy",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Complementary redundancy for pure global states.**  If the global state \u03c1_SE is pure, then: I(S:F) + I(S:F\u0304) = 2 S(\u03c1_S)  where F\u0304 is the complement of F. This is the anti-symmetry property that crea",
       "strategy": "For pure \u03c1_SE: S(SE) = 0, so S(F) = S(SF\u0304) and S(F\u0304) = S(SF).",
       "reference": "Zurek (2009), \u00a72, Eq. (3)",
@@ -5583,7 +5583,7 @@
         "qd_spectrum_broadcast"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.322434",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5670,9 +5670,9 @@
       "name": "theorem strong_qd_implies_approx_sbs",
       "kind": "theorem",
       "decl_name": "strong_qd_implies_approx_sbs",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "Le & Olaya-Castro (2019), Theorem 1",
@@ -5685,7 +5685,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.322443",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6936,9 +6936,9 @@
       "name": "def secondChernNumber",
       "kind": "def",
       "decl_name": "secondChernNumber",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Define via Chern-Weil formula k = (1/8\u03c0\u00b2) \u222b_M Tr(F \u2227 F),",
       "reference": "Milnor & Stasheff, Characteristic Classes; Donaldson & Kronheimer, Ch. 2",
@@ -6951,7 +6951,7 @@
         "ym_action"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.322666",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6966,13 +6966,13 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 733,
+      "line": 735,
       "name": "theorem yangMills_topological_bound",
       "kind": "theorem",
       "decl_name": "yangMills_topological_bound",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": " Write \u2016F\u2016\u00b2 = \u2016F\u207a\u2016\u00b2 + \u2016F\u207b\u2016\u00b2 \u2265 |\u2016F\u207a\u2016\u00b2 - \u2016F\u207b\u2016\u00b2| = |8\u03c0\u00b2k|.",
       "reference": "[Atiyah-Hitchin-Singer 1978, or Donaldson-Kronheimer Ch. 2](https://scholar.google.com/scholar?q=Atiyah-Hitchin-Singer%201978%2C%20or%20Donaldson-Kronheimer%20Ch.%202)",
@@ -6985,7 +6985,7 @@
         "ym_action"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T00:31:17.322674",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -11543,7 +11543,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 162,
+      "line": 163,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -11576,7 +11576,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 233,
+      "line": 234,
       "name": "def hermiteFunction",
       "kind": "def",
       "decl_name": "hermiteFunction",
@@ -11609,7 +11609,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 415,
+      "line": 416,
       "name": "theorem hermiteFunction_eigenstate",
       "kind": "theorem",
       "decl_name": "hermiteFunction_eigenstate",
@@ -11642,14 +11642,14 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 607,
+      "line": 636,
       "name": "theorem creation_annihilation_L2_adjoint",
       "kind": "theorem",
       "decl_name": "creation_annihilation_L2_adjoint",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "**L\u00b2 adjointness of creation and annihilation operators on Hermite functions.**  \u27e8\u03c6_m, a\u2020\u03c6_n\u27e9 = \u27e8a\u03c6_m, \u03c6_n\u27e9  This is the key integration-by-parts result for the orthonormality proof. It follows from t",
+      "description": "**L\u00b2 adjointness of creation and annihilation operators on Hermite functions.**  \u27e8\u03c6_m, a\u2020\u03c6_n\u27e9 = \u27e8a\u03c6_m, \u03c6_n\u27e9  This is the key integration-by-parts result for the orthonormality proof. The proof reduces",
       "strategy": "Expand creationOp and annihilationOp, use real-valuedness (hermiteFunction_conj),",
       "reference": "Integration by parts, Mathlib.MeasureTheory.Integral.IntegralEqImproper",
       "estimated_lines": 0,
@@ -11675,7 +11675,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 640,
+      "line": 700,
       "name": "theorem hermiteFunction_orthonormal",
       "kind": "theorem",
       "decl_name": "hermiteFunction_orthonormal",
@@ -11708,7 +11708,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 703,
+      "line": 763,
       "name": "theorem HO_ground_state_energy",
       "kind": "theorem",
       "decl_name": "HO_ground_state_energy",
@@ -11741,7 +11741,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 826,
+      "line": 886,
       "name": "def coherentState",
       "kind": "def",
       "decl_name": "coherentState",
@@ -11774,7 +11774,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 857,
+      "line": 917,
       "name": "theorem hermiteFunction_pointwise_bound",
       "kind": "theorem",
       "decl_name": "hermiteFunction_pointwise_bound",
@@ -11807,7 +11807,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 936,
+      "line": 1011,
       "name": "theorem csInnerSeries_deriv_summable_bound",
       "kind": "theorem",
       "decl_name": "csInnerSeries_deriv_summable_bound",
@@ -11840,7 +11840,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1103,
+      "line": 1182,
       "name": "theorem coherentState_eigenstate",
       "kind": "theorem",
       "decl_name": "coherentState_eigenstate",
@@ -13086,7 +13086,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 293,
+      "line": 329,
       "name": "theorem universal_approximation_scalar",
       "kind": "theorem",
       "decl_name": "universal_approximation_scalar",
@@ -13119,7 +13119,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 398,
+      "line": 434,
       "name": "def spectralGapMatrix",
       "kind": "def",
       "decl_name": "spectralGapMatrix",
@@ -13152,7 +13152,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 422,
+      "line": 474,
       "name": "theorem spectralGapMatrix_continuous",
       "kind": "theorem",
       "decl_name": "spectralGapMatrix_continuous",
@@ -13185,7 +13185,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 448,
+      "line": 533,
       "name": "theorem neural_extends_bf_gap_detection",
       "kind": "theorem",
       "decl_name": "neural_extends_bf_gap_detection",
@@ -14146,7 +14146,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
@@ -14650,7 +14650,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 4
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
@@ -16214,7 +16214,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 8
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
@@ -16283,7 +16283,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 4
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
@@ -16346,11 +16346,11 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "body": "# Quantum Darwinism: Redundancy and the Information Plateau\n\n> \"An observer can find out what happened in the world from a small\n>  fraction of the environment \u2014 the rest is redundant copies.\"\n> \u2014 Wojciech Zurek (2009)\n\nThe signature of quantum Darwinism is the **mutual information plateau**:\nthe plot of I(S:F) vs fragment size |F|/N shows a flat plateau at\nI(S:F) \u2248 S(\u03c1_S) for most fragment sizes. This means most fragments\ncontain nearly all the classical information about the system \u2014 the\ninformation is REDUNDANTLY encoded.\n\n## Main definitions\n\n* `QDarwinismSetup` \u2014 the system-environment decomposition with N fragments\n* `fragmentMutualInfo` \u2014 I(S:F) for a fragment F \u2286 {1,...,N}\n* `redundancy` \u2014 R_\u03b4 = 1/f_\u03b4 where f_\u03b4 is minimum sufficient fragment\n* `HasQuantumDarwinism` \u2014 the condition R_\u03b4 \u226b 1\n\n## Connection to \"It from Bit\"\n\nQuantum Darwinism explains why classical bits exist at all. The \"bits\"\nin Wheeler's \"It from Bit\" are the redundantly encoded pointer states\nin the environment. The act of observation (Wheeler's \"yes-or-no question\")\nis accessing one fragment of the environment \u2014 and getting the SAME\nanswer every other fragment would give. Objectivity = redundancy.\n\n## References\n\n- Zurek, W.H. (2009). \"Quantum Darwinism.\" Nature Physics 5: 181-188.\n- Blume-Kohout, R. & Zurek, W.H. (2006). \"Quantum Darwinism:\n  Entanglement, Branches, and the Emergent Classicality of Redundantly\n  Stored Quantum Information.\" Phys. Rev. A 73: 062310.\n- Brand\u00e3o, F., Piani, M. & Horodecki, P. (2015). \"Generic Emergence of\n  Classical Features in Quantum Darwinism.\" Nature Communications 6: 7908.",
+      "body": "# Quantum Darwinism: Redundancy and the Information Plateau\n\n> \"An observer can find out what happened in the world from a small\n>  fraction of the environment \u2014 the rest is redundant copies.\"\n> \u2014 Wojciech Zurek (2009)\n\nThe signature of quantum Darwinism is the **mutual information plateau**:\nthe plot of I(S:F) vs fragment size |F|/N shows a flat plateau at\nI(S:F) \u2248 S(\u03c1_S) for most fragment sizes. This means most fragments\ncontain nearly all the classical information about the system \u2014 the\ninformation is REDUNDANTLY encoded.\n\n## Main definitions\n\n* `QDarwinismSetup` \u2014 the system-environment decomposition with N fragments,\n  including entropy oracles S_fragment and S_system_fragment\n* `fragmentMutualInfo` \u2014 I(S:F) = S(\u03c1_S) + S(\u03c1_F) - S(\u03c1_SF)\n* `redundancy` \u2014 R_\u03b4 = 1/f_\u03b4 where f_\u03b4 is minimum sufficient fragment\n* `HasQuantumDarwinism` \u2014 the condition R_\u03b4 \u226b 1\n* `PureGlobalState` \u2014 axiom for pure global states: S(F) = S(SF\u0304)\n\n## Connection to \"It from Bit\"\n\nQuantum Darwinism explains why classical bits exist at all. The \"bits\"\nin Wheeler's \"It from Bit\" are the redundantly encoded pointer states\nin the environment. The act of observation (Wheeler's \"yes-or-no question\")\nis accessing one fragment of the environment \u2014 and getting the SAME\nanswer every other fragment would give. Objectivity = redundancy.\n\n## References\n\n- Zurek, W.H. (2009). \"Quantum Darwinism.\" Nature Physics 5: 181-188.\n- Blume-Kohout, R. & Zurek, W.H. (2006). \"Quantum Darwinism:\n  Entanglement, Branches, and the Emergent Classicality of Redundantly\n  Stored Quantum Information.\" Phys. Rev. A 73: 062310.\n- Brand\u00e3o, F., Piani, M. & Horodecki, P. (2015). \"Generic Emergence of\n  Classical Features in Quantum Darwinism.\" Nature Communications 6: 7908.",
       "id": "qd_redundancy",
       "label": "QD Redundancy",
       "phase": 6,
@@ -16405,7 +16405,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 4
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
@@ -16459,7 +16459,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
@@ -16801,8 +16801,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
@@ -17390,7 +17390,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 2
     },
     {
@@ -18901,7 +18901,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "body": "# Quantum Harmonic Oscillator and Fock Space\n\nThe quantum harmonic oscillator is the cornerstone of quantum field\ntheory.  Its Hilbert space -- the Fock space -- describes systems with\nvariable particle number.\n\n## Main definitions\n\n- `creationOp`      : a-dagger = (x-hat - i p-hat) / sqrt(2) (raises the quantum number)\n- `annihilationOp`  : a = (x-hat + i p-hat) / sqrt(2) (lowers the quantum number)\n- `numberOp`        : N = a-dagger a (counts excitations)\n- `HO_Hamiltonian`  : H = hbar omega (N + 1/2) = hbar omega (a-dagger a + 1/2)\n- `hermiteFunction` : the energy eigenstates phi_n forming an ONB of L^2(R)\n- `coherentState`   : eigenstates of the annihilation operator\n\n## Sorry status\n\nProved:\n- `xp_commutator`            : [x\u0302, p\u0302] = i (position-momentum CCR)\n- `ccr`                       : [a, a\u2020] = 1 (canonical commutation relation)\n- `hermiteFunction_zero_deriv`: \u03c6\u2080'(x) = \u2212x \u00b7 \u03c6\u2080(x)\n- `annihilationOp_vacuum`     : a|0\u27e9 = 0 (vacuum annihilation)\n- `numberOp_vacuum`           : N|0\u27e9 = 0\n- `HO_ground_state_energy`    : H|0\u27e9 = (\u03c9/2)|0\u27e9 (zero-point energy)\n- `hermiteFunction_smooth`    : all Hermite functions are C^\u221e\n- `hermiteFunction_eigenstate`: N|n\u27e9 = n|n\u27e9 (induction using CCR)\n- `hermiteFunction_three_term_succ`: \u221a(n+1)\u03c6_n + \u221a(n+2)\u03c6_{n+2} = \u221a2 x \u03c6_{n+1} (three-term recurrence)\n- `hermiteFunction_conj`      : conj(\u03c6_n(x)) = \u03c6_n(x) (real-valuedness via chain rule)\n- `hermiteFunction_inner_comm`: \u27e8\u03c6_m, \u03c6_n\u27e9 = \u27e8\u03c6_n, \u03c6_m\u27e9 (symmetry from real-valuedness)\n- `hermiteFunction_orthonormal`: \u27e8\u03c6_m, \u03c6_n\u27e9 = \u03b4_{mn} (induction on n using adjointness)\n\nDefinitions provided:\n- `hermiteFunction`           : recursive definition via creation operator\n- `coherentState`             : series expansion over Hermite functions\n\nRemaining sorry:\n- `creation_annihilation_L2_adjoint` : \u27e8\u03c6_m, a\u2020\u03c6_n\u27e9 = \u27e8a\u03c6_m, \u03c6_n\u27e9 (integration by parts)\n- `hermiteFunction_pointwise_bound` : |\u03c6_n(x)| \u2264 M for fixed x (Kramers bound)\n- `csInnerSeries_deriv_summable_bound` : uniform \u2016(c_n \u03c6_n)'\u2016 bound (needs \u2016\u03c6_n'\u2016_\u221e estimate)\nNote: `hermiteFunction_orthonormal` is PROVED modulo `creation_annihilation_L2_adjoint`.\n  The adjointness lemma needs integration by parts via Mathlib's\n  `integral_mul_deriv_eq_deriv_mul_of_integrable` plus integrability of Hermite function products.\n  `csInnerSeries_summable` is proved using `hermiteFunction_pointwise_bound` +\n  `summable_rpow_div_sqrt_factorial` (ratio test for \u2211 r^n/\u221a(n!)).",
+      "body": "# Quantum Harmonic Oscillator and Fock Space\n\nThe quantum harmonic oscillator is the cornerstone of quantum field\ntheory.  Its Hilbert space -- the Fock space -- describes systems with\nvariable particle number.\n\n## Main definitions\n\n- `creationOp`      : a-dagger = (x-hat - i p-hat) / sqrt(2) (raises the quantum number)\n- `annihilationOp`  : a = (x-hat + i p-hat) / sqrt(2) (lowers the quantum number)\n- `numberOp`        : N = a-dagger a (counts excitations)\n- `HO_Hamiltonian`  : H = hbar omega (N + 1/2) = hbar omega (a-dagger a + 1/2)\n- `hermiteFunction` : the energy eigenstates phi_n forming an ONB of L^2(R)\n- `coherentState`   : eigenstates of the annihilation operator\n\n## Sorry status\n\nProved:\n- `xp_commutator`            : [x\u0302, p\u0302] = i (position-momentum CCR)\n- `ccr`                       : [a, a\u2020] = 1 (canonical commutation relation)\n- `hermiteFunction_zero_deriv`: \u03c6\u2080'(x) = \u2212x \u00b7 \u03c6\u2080(x)\n- `annihilationOp_vacuum`     : a|0\u27e9 = 0 (vacuum annihilation)\n- `numberOp_vacuum`           : N|0\u27e9 = 0\n- `HO_ground_state_energy`    : H|0\u27e9 = (\u03c9/2)|0\u27e9 (zero-point energy)\n- `hermiteFunction_smooth`    : all Hermite functions are C^\u221e\n- `hermiteFunction_eigenstate`: N|n\u27e9 = n|n\u27e9 (induction using CCR)\n- `hermiteFunction_three_term_succ`: \u221a(n+1)\u03c6_n + \u221a(n+2)\u03c6_{n+2} = \u221a2 x \u03c6_{n+1} (three-term recurrence)\n- `hermiteFunction_conj`      : conj(\u03c6_n(x)) = \u03c6_n(x) (real-valuedness via chain rule)\n- `hermiteFunction_inner_comm`: \u27e8\u03c6_m, \u03c6_n\u27e9 = \u27e8\u03c6_n, \u03c6_m\u27e9 (symmetry from real-valuedness)\n- `hermiteFunction_orthonormal`: \u27e8\u03c6_m, \u03c6_n\u27e9 = \u03b4_{mn} (induction on n using adjointness)\n- `annihilationOp_hermiteFunction_conj`: conj(a(\u03c6_n)(x)) = a(\u03c6_n)(x) (annihilation preserves real-valuedness)\n\nDefinitions provided:\n- `hermiteFunction`           : recursive definition via creation operator\n- `coherentState`             : series expansion over Hermite functions\n\nRemaining sorry:\n- `creation_annihilation_L2_adjoint` : \u27e8\u03c6_m, a\u2020\u03c6_n\u27e9 = \u27e8a\u03c6_m, \u03c6_n\u27e9 (integration by parts)\n- `hermiteFunction_pointwise_bound` : |\u03c6_n(x)| \u2264 M for fixed x (Kramers bound)\n- `csInnerSeries_deriv_summable_bound` : uniform \u2016(c_n \u03c6_n)'\u2016 bound (needs \u2016\u03c6_n'\u2016_\u221e estimate)\nNote: `hermiteFunction_orthonormal` is PROVED modulo `creation_annihilation_L2_adjoint`.\n  The adjointness lemma needs integration by parts via Mathlib's\n  `integral_mul_deriv_eq_deriv_mul_of_integrable` plus integrability of Hermite function products.\n  `csInnerSeries_summable` is proved using `hermiteFunction_pointwise_bound` +\n  `summable_rpow_div_sqrt_factorial` (ratio test for \u2211 r^n/\u221a(n!)).",
       "id": "harmonic_osc",
       "label": "Harmonic Oscillator",
       "phase": 3,

@@ -234,6 +234,15 @@ theorem relu_eq_of_pos {x : ℝ} (hx : 0 ≤ x) : relu x = x :=
 theorem relu_eq_zero_of_neg {x : ℝ} (hx : x ≤ 0) : relu x = 0 :=
   max_eq_left hx
 
+/-- ReLU is continuous, since it is the maximum of two continuous
+functions (the constant 0 and the identity). -/
+theorem relu_continuous : Continuous relu :=
+  continuous_const.max continuous_id
+
+/-- ReLU is monotone: if x ≤ y then relu(x) ≤ relu(y). -/
+theorem relu_mono : Monotone relu :=
+  fun _ _ h => max_le_max_left 0 h
+
 /-- A single-hidden-layer ReLU MLP: f(x) = W₂ · relu(W₁ · x + b₁) + b₂.
 
 This is the architecture used in the Universal Approximation Theorem.
@@ -255,6 +264,33 @@ noncomputable def reluMLP {n m k : ℕ}
     (W₂ : Matrix (Fin k) (Fin m) ℝ) (b₂ : Fin k → ℝ)
     (x : Fin n → ℝ) : Fin k → ℝ :=
   fun i => (∑ j : Fin m, W₂ i j * relu (∑ l : Fin n, W₁ j l * x l + b₁ j)) + b₂ i
+
+/-- A ReLU MLP is continuous in its input.
+
+Each component is a finite sum of products of constants with ReLU of
+affine functions, all of which are continuous. This is the key fact
+enabling the neural network to approximate continuous functions: the
+approximant itself is continuous.
+
+Reference: George et al. (2026), Theorem 2.1 (differentiability
+implies continuity; here we prove the weaker continuity directly). -/
+theorem reluMLP_continuous {n m k : ℕ}
+    (W₁ : Matrix (Fin m) (Fin n) ℝ) (b₁ : Fin m → ℝ)
+    (W₂ : Matrix (Fin k) (Fin m) ℝ) (b₂ : Fin k → ℝ) :
+    Continuous (reluMLP W₁ b₁ W₂ b₂) := by
+  apply continuous_pi
+  intro i
+  apply Continuous.add
+  · apply continuous_finset_sum
+    intro j _
+    apply Continuous.const_mul
+    apply relu_continuous.comp
+    apply Continuous.add
+    · apply continuous_finset_sum
+      intro l _
+      exact (continuous_apply l).const_mul _
+    · exact continuous_const
+  · exact continuous_const
 
 /-! ## Part III: Universal Approximation Theorem
 
@@ -413,6 +449,22 @@ noncomputable def spectralGapMatrix {n : ℕ} (H : Matrix (Fin n) (Fin n) ℝ)
   else
     0
 
+/-- The spectral gap of a Hermitian matrix is non-negative.
+
+Since eigenvalues₀ is antitone (decreasing), we have
+eigenvalues₀ (n-2) ≥ eigenvalues₀ (n-1), so the gap is ≥ 0. -/
+theorem spectralGapMatrix_nonneg {n : ℕ} (H : Matrix (Fin n) (Fin n) ℝ)
+    (hH : H.IsHermitian) : 0 ≤ spectralGapMatrix H hH := by
+  unfold spectralGapMatrix
+  split
+  · -- n ≥ 2: gap = eigenvalues₀ (n-2) - eigenvalues₀ (n-1) ≥ 0
+    -- since eigenvalues₀ is antitone and n-2 ≤ n-1
+    apply sub_nonneg.mpr
+    apply hH.eigenvalues₀_antitone
+    exact Fin.mk_le_mk.mpr (by omega)
+  · -- n < 2: gap = 0 ≥ 0
+    exact le_refl 0
+
 /-- The spectral gap function is continuous on the space of Hermitian matrices.
 
 This follows from the fact that eigenvalues of Hermitian matrices depend
@@ -422,13 +474,46 @@ Reference: Weyl (1912); Kato, Perturbation Theory, Ch. II -/
 theorem spectralGapMatrix_continuous (n : ℕ) :
     Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
       spectralGapMatrix p.1 p.2) := by
-  sorry
-  -- SORRY STATUS: Continuity of spectral gap w.r.t. matrix entries
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Use Weyl's inequality: |λᵢ(A) - λᵢ(B)| ≤ ‖A - B‖_op,
-  --   which gives Lipschitz continuity of each eigenvalue, hence
-  --   continuity of the gap λ₂ - λ₁.
-  -- REFERENCE: Kato, Perturbation Theory for Linear Operators, Ch. II
+  by_cases h : 2 ≤ n
+  · -- The hard case: n ≥ 2, need eigenvalue continuity (Kato perturbation theory)
+    sorry
+    -- SORRY STATUS: Continuity of spectral gap for n ≥ 2
+    -- DIFFICULTY: Medium
+    -- STRATEGY: Use Weyl's inequality: |λᵢ(A) - λᵢ(B)| ≤ ‖A - B‖_op,
+    --   which gives Lipschitz continuity of each eigenvalue, hence
+    --   continuity of the gap λ₂ - λ₁. Alternatively, use the fact that
+    --   sorted roots of a monic polynomial (charpoly) with all real roots
+    --   depend continuously on the polynomial coefficients.
+    --   The charpoly is polynomial in matrix entries, hence continuous.
+    -- REFERENCE: Kato, Perturbation Theory for Linear Operators, Ch. II;
+    --   Weyl (1912), Das asymptotische Verteilungsgesetz
+  · -- When n < 2, spectralGapMatrix is constantly 0, hence continuous
+    have : (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
+      spectralGapMatrix p.1 p.2) = fun _ => 0 := by
+      ext p
+      simp only [spectralGapMatrix, h, ↓reduceDIte]
+    rw [this]
+    exact continuous_const
+
+/-- Flatten a matrix to a vector by row-major ordering.
+
+This is the encoding used to feed an n×n Hermitian matrix to a neural
+network with n² inputs. The flattening is via the canonical equivalence
+Fin n × Fin n ≃ Fin (n * n) from Mathlib. -/
+noncomputable def flattenMatrix {n : ℕ} (H : Matrix (Fin n) (Fin n) ℝ) :
+    Fin (n * n) → ℝ :=
+  fun k => H ((finProdFinEquiv.symm k).1) ((finProdFinEquiv.symm k).2)
+
+/-- Flattening a matrix to a vector is continuous.
+
+`flattenMatrix` is just coordinate reindexing via `finProdFinEquiv`, so
+it is a continuous linear map (each output component is a single matrix
+entry, which is a continuous projection). -/
+theorem flattenMatrix_continuous (n : ℕ) :
+    Continuous (fun H : Matrix (Fin n) (Fin n) ℝ => flattenMatrix H) := by
+  apply continuous_pi
+  intro k
+  exact continuous_apply_apply _ _
 
 /-- **Neural gap detection extends BF gap detection.**
 
@@ -449,21 +534,27 @@ theorem neural_extends_bf_gap_detection
     (n : ℕ) (hn : 2 ≤ n) (ε : ℝ) (hε : 0 < ε) (R : ℝ) (hR : 0 < R) :
     -- For Hermitian matrices with entries bounded by R:
     ∃ (m : ℕ) -- number of hidden units
-      (net : Matrix (Fin (n * n)) (Fin 1) ℝ → ℝ), -- the network (flattened input)
-      -- The network approximates the spectral gap to within ε
+      (W₁ : Matrix (Fin m) (Fin (n * n)) ℝ) (b₁ : Fin m → ℝ)
+      (W₂ : Matrix (Fin 1) (Fin m) ℝ) (b₂ : Fin 1 → ℝ),
+      -- The ReLU MLP approximates the spectral gap to within ε
       ∀ (H : Matrix (Fin n) (Fin n) ℝ) (hH : H.IsHermitian),
         (∀ i j, |H i j| ≤ R) →
-        |net (fun _ _ => 0) - spectralGapMatrix H hH| ≤ ε := by
+        |reluMLP W₁ b₁ W₂ b₂ (flattenMatrix H) 0 -
+          spectralGapMatrix H hH| ≤ ε := by
   sorry
-  -- SORRY STATUS: Neural gap detection via UAT
+  -- SORRY STATUS: Neural gap detection via UAT applied to spectral gap
   -- DIFFICULTY: Hard
   -- STRATEGY:
-  --   1. The spectral gap function is continuous (spectralGapMatrix_continuous)
-  --   2. The set {H hermitian | ‖H‖_∞ ≤ R} is compact
-  --   3. By UAT (universal_approximation_scalar generalized to ℝⁿ),
-  --      there exists a ReLU MLP approximating the gap to within ε
-  --   4. Flatten the n×n matrix to ℝ^(n²) for the network input
-  -- REFERENCE: George et al. (2026), Appendix E
+  --   1. The spectral gap function is continuous
+  --      (spectralGapMatrix_continuous)
+  --   2. The set {H hermitian | |H i j| ≤ R} is compact (closed +
+  --      bounded in finite dims)
+  --   3. flattenMatrix is continuous (it's just coordinate reindexing)
+  --   4. By UAT (universal_approximation_scalar generalized to ℝⁿ²),
+  --      there exists a ReLU MLP approximating gap ∘ flatten⁻¹ to ε
+  --   5. Package the MLP parameters (W₁, b₁, W₂, b₂)
+  -- REFERENCE: George et al. (2026), Appendix E;
+  --   Cybenko (1989); Hornik (1991)
 
 /-! ## Part VI: The Neural Simulation Thesis
 

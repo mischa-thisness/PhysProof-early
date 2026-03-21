@@ -68,6 +68,7 @@ Einselection is PREREQUISITE to quantum Darwinism:
 
 import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.DensityOperator
+import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 PAPER: Zurek 1981
@@ -197,13 +198,21 @@ theorem einselection {d : ℕ} (model : PureDecoherenceModel d H_S H_E)
         (fun t => model.amplitudes i * starRingEnd ℂ (model.amplitudes j) *
           @inner ℂ _ _ (model.env_evolved t j) (model.env_evolved t i))
         Filter.atTop (nhds 0) := by
-  sorry
-  -- SORRY STATUS: einselection theorem
-  -- DIFFICULTY: Medium
-  -- STRATEGY: The product c_i · c̄_j · ⟨E_j(t)|E_i(t)⟩ → c_i · c̄_j · 0 = 0
-  --   since the inner product → 0 (decoherence) and the amplitudes are constant.
-  --   Use Filter.Tendsto.const_mul.
-  -- REFERENCE: Zurek (2003), §III.A, Eq. (3.5)
+  intro i j hij
+  -- The constant prefactor c_i · c̄_j is fixed; the inner product → 0.
+  -- So the product → c_i · c̄_j · 0 = 0.
+  have h_inner_tends : Filter.Tendsto
+      (fun t => @inner ℂ _ _ (model.env_evolved t j) (model.env_evolved t i))
+      Filter.atTop (nhds 0) :=
+    hdecohere j i (Ne.symm hij)
+  -- Use: const_function tends to const, inner product tends to 0,
+  -- their product tends to const * 0 = 0.
+  have h_prod := Filter.Tendsto.mul
+    (f := fun _ => model.amplitudes i * starRingEnd ℂ (model.amplitudes j))
+    (g := fun t => @inner ℂ _ _ (model.env_evolved t j) (model.env_evolved t i))
+    tendsto_const_nhds h_inner_tends
+  simp [mul_zero] at h_prod
+  exact h_prod
 
 /-! ## Part III: No-Broadcasting of Superpositions
 
@@ -240,17 +249,118 @@ theorem no_broadcast_superposition
     (hαβ : ‖α‖ ^ 2 + ‖β‖ ^ 2 = 1) :
     ¬ ∃ f : H_E,
       U ((α • s 0 + β • s 1) ⊗ₜ[ℂ] E₀) = (α • s 0 + β • s 1) ⊗ₜ[ℂ] f := by
-  sorry
-  -- SORRY STATUS: no-broadcasting of superpositions
-  -- DIFFICULTY: Medium
-  -- STRATEGY: By linearity of U:
-  --   U((α|s₀⟩ + β|s₁⟩) ⊗ |E₀⟩) = αU(|s₀⟩⊗|E₀⟩) + βU(|s₁⟩⊗|E₀⟩)
-  --     = α|s₀⟩|E₀'⟩ + β|s₁⟩|E₁'⟩
-  --   If this equals (α|s₀⟩ + β|s₁⟩) ⊗ |f⟩, then taking inner product with
-  --   |s₀⟩: α|E₀'⟩ = α|f⟩ ⟹ |f⟩ = |E₀'⟩
-  --   |s₁⟩: β|E₁'⟩ = β|f⟩ ⟹ |f⟩ = |E₁'⟩
-  --   So |E₀'⟩ = |E₁'⟩, contradicting ⟨E₀'|E₁'⟩ = 0.
-  -- REFERENCE: Wootters & Zurek (1982); Zurek (2009), §2
+  -- By linearity of the unitary U:
+  --   U((α·s₀ + β·s₁) ⊗ E₀) = α·(s₀ ⊗ E₀') + β·(s₁ ⊗ E₁')
+  -- If this is a product state (α·s₀ + β·s₁) ⊗ f, then taking inner products
+  -- with s₀ ⊗ E₀' and s₁ ⊗ E₁' forces f = E₀' = E₁', contradicting orthogonality.
+  intro ⟨f, hf⟩
+  -- Useful inner product facts from orthonormality
+  have hs00 : @inner ℂ H_S _ (s 0) (s 0) = 1 :=
+    inner_self_eq_one_of_norm_eq_one (hs.norm_eq_one 0)
+  have hs11 : @inner ℂ H_S _ (s 1) (s 1) = 1 :=
+    inner_self_eq_one_of_norm_eq_one (hs.norm_eq_one 1)
+  have hs01 : @inner ℂ H_S _ (s 0) (s 1) = 0 :=
+    hs.inner_eq_zero (by decide : (0 : Fin 2) ≠ 1)
+  have hs10 : @inner ℂ H_S _ (s 1) (s 0) = 0 :=
+    hs.inner_eq_zero (by decide : (1 : Fin 2) ≠ 0)
+  have hE00 : @inner ℂ H_E _ (E_copy 0) (E_copy 0) = 1 :=
+    inner_self_eq_one_of_norm_eq_one (hE_norm 0)
+  have hE11 : @inner ℂ H_E _ (E_copy 1) (E_copy 1) = 1 :=
+    inner_self_eq_one_of_norm_eq_one (hE_norm 1)
+  have hE10 : @inner ℂ H_E _ (E_copy 1) (E_copy 0) = 0 := by
+    rw [← inner_conj_symm]; simp [hE_ortho]
+  -- Step 1: Rewrite U's action using linearity + broadcast hypothesis
+  have hU_linear : U ((α • s 0 + β • s 1) ⊗ₜ[ℂ] E₀) =
+      α • (s 0 ⊗ₜ[ℂ] E_copy 0) + β • (s 1 ⊗ₜ[ℂ] E_copy 1) := by
+    have h1 : (α • s 0 + β • s 1) ⊗ₜ[ℂ] E₀ =
+        α • (s 0 ⊗ₜ[ℂ] E₀) + β • (s 1 ⊗ₜ[ℂ] E₀) := by
+      rw [TensorProduct.add_tmul, TensorProduct.smul_tmul', TensorProduct.smul_tmul']
+    rw [h1, map_add, map_smul, map_smul, hbroadcast 0, hbroadcast 1]
+  -- Step 2: Equate the two expressions
+  rw [hU_linear] at hf
+  -- Step 3: Take inner product with (s 0 ⊗ₜ E_copy 0) on both sides
+  -- Compute: ⟨s0⊗E0', α•(s0⊗E0') + β•(s1⊗E1')⟩ = α
+  have hlhs0 : @inner ℂ _ _ (s 0 ⊗ₜ[ℂ] E_copy 0)
+      (α • (s 0 ⊗ₜ[ℂ] E_copy 0) + β • (s 1 ⊗ₜ[ℂ] E_copy 1)) = α := by
+    -- `α • (s 0 ⊗ₜ E_copy 0)` reduces to `(α • s 0) ⊗ₜ E_copy 0` via smul_tmul'.
+    -- First unfold the smul, then use inner_tmul.
+    simp only [TensorProduct.smul_tmul']
+    rw [inner_add_right, TensorProduct.inner_tmul, TensorProduct.inner_tmul,
+      inner_smul_right, inner_smul_right, hs00, hs01, hE00, hE_ortho]
+    ring
+  -- Compute: ⟨s0⊗E0', (α•s0+β•s1)⊗f⟩ = α * ⟨E0',f⟩
+  have hrhs0 : @inner ℂ _ _ (s 0 ⊗ₜ[ℂ] E_copy 0) ((α • s 0 + β • s 1) ⊗ₜ[ℂ] f)
+      = α * @inner ℂ H_E _ (E_copy 0) f := by
+    rw [TensorProduct.inner_tmul, inner_add_right, inner_smul_right, inner_smul_right,
+      hs00, hs01, mul_one, mul_zero, add_zero]
+  have hinner0 : α = α * @inner ℂ H_E _ (E_copy 0) f := by
+    have := congrArg (@inner ℂ _ _ (s 0 ⊗ₜ[ℂ] E_copy 0)) hf
+    rw [hlhs0, hrhs0] at this; exact this
+  -- Step 4: Similarly with (s 1 ⊗ₜ E_copy 1)
+  have hlhs1 : @inner ℂ _ _ (s 1 ⊗ₜ[ℂ] E_copy 1)
+      (α • (s 0 ⊗ₜ[ℂ] E_copy 0) + β • (s 1 ⊗ₜ[ℂ] E_copy 1)) = β := by
+    simp only [TensorProduct.smul_tmul']
+    rw [inner_add_right, TensorProduct.inner_tmul, TensorProduct.inner_tmul,
+      inner_smul_right, inner_smul_right, hs10, hs11, hE10, hE11]
+    ring
+  have hrhs1 : @inner ℂ _ _ (s 1 ⊗ₜ[ℂ] E_copy 1) ((α • s 0 + β • s 1) ⊗ₜ[ℂ] f)
+      = β * @inner ℂ H_E _ (E_copy 1) f := by
+    rw [TensorProduct.inner_tmul, inner_add_right, inner_smul_right, inner_smul_right,
+      hs10, hs11, mul_zero, zero_add, mul_one]
+  have hinner1 : β = β * @inner ℂ H_E _ (E_copy 1) f := by
+    have := congrArg (@inner ℂ _ _ (s 1 ⊗ₜ[ℂ] E_copy 1)) hf
+    rw [hlhs1, hrhs1] at this; exact this
+  -- Step 5: From α = α · ⟨E0',f⟩ and α ≠ 0, get ⟨E0',f⟩ = 1
+  have hif0 : @inner ℂ H_E _ (E_copy 0) f = 1 := by
+    -- hinner0 : α = α * inner(E_copy 0, f), so α * inner = α * 1
+    have h : α * @inner ℂ H_E _ (E_copy 0) f = α * 1 := by rw [mul_one]; exact hinner0.symm
+    exact mul_left_cancel₀ hα h
+  have hif1 : @inner ℂ H_E _ (E_copy 1) f = 1 := by
+    have h : β * @inner ℂ H_E _ (E_copy 1) f = β * 1 := by rw [mul_one]; exact hinner1.symm
+    exact mul_left_cancel₀ hβ h
+  -- Step 6: Get ‖f‖ = 1 via Cauchy-Schwarz + inner product = 1
+  -- |⟨E0',f⟩| ≤ ‖E0'‖·‖f‖. We have ⟨E0',f⟩ = 1 and ‖E0'‖ = 1, so ‖f‖ ≥ 1.
+  -- Similarly ‖f‖ ≤ ‖E0'‖⁻¹ · |⟨E0',f⟩| by a different route.
+  -- Simpler: use abs_inner_le_norm to get 1 ≤ ‖E0'‖ * ‖f‖ = ‖f‖
+  -- Then use norm preservation by U to get ‖f‖ = 1.
+  have hfnorm : ‖f‖ = 1 := by
+    -- f ≠ 0 because inner(E_copy 0, f) = 1 ≠ 0
+    have hf_ne : f ≠ 0 := by
+      intro hf0; rw [hf0] at hif0; simp at hif0
+    -- From the equation hf, norms of both sides match
+    have h_norm_eq := congrArg (‖·‖) hf
+    simp only [TensorProduct.norm_tmul] at h_norm_eq
+    -- h_norm_eq now relates the two norms. We know α•s0+β•s1 ≠ 0 since hα
+    -- Let's just check ‖sum on LHS‖ = ‖product on RHS‖
+    -- Actually, use U preserving norms more directly
+    have hU_eq := U.norm_map ((α • s 0 + β • s 1) ⊗ₜ[ℂ] E₀)
+    rw [hU_linear] at hU_eq
+    -- hU_eq : ‖α • (s 0 ⊗ₜ E_copy 0) + β • (s 1 ⊗ₜ E_copy 1)‖ =
+    --         ‖(α • s 0 + β • s 1) ⊗ₜ E₀‖
+    -- From hf: LHS = ‖(α • s 0 + β • s 1) ⊗ₜ f‖ (since the terms are equal)
+    rw [h_norm_eq] at hU_eq
+    -- hU_eq : ‖α•s0+β•s1‖ * ‖f‖ = ‖(α•s0+β•s1) ⊗ₜ E₀‖
+    rw [TensorProduct.norm_tmul, hE₀, mul_one] at hU_eq
+    -- hU_eq : ‖α•s0+β•s1‖ * ‖f‖ = ‖α•s0+β•s1‖
+    -- ‖α•s0+β•s1‖ ≠ 0 because α ≠ 0 and pointer states are orthonormal
+    have hψ_ne : ‖α • s 0 + β • s 1‖ ≠ 0 := by
+      rw [norm_ne_zero_iff]; intro h0
+      -- Taking inner product of 0 = α•s0 + β•s1 with s 0:
+      have : @inner ℂ H_S _ (s 0) (α • s 0 + β • s 1) = 0 := by rw [h0]; simp
+      rw [inner_add_right, inner_smul_right, inner_smul_right, hs00, hs01] at this
+      simp at this; exact hα this
+    have : ‖f‖ * ‖α • s 0 + β • s 1‖ = 1 * ‖α • s 0 + β • s 1‖ := by
+      rw [mul_comm ‖f‖, hU_eq, one_mul]
+    exact mul_right_cancel₀ hψ_ne this
+  -- Step 7: inner(E0',f) = 1 with ‖E0'‖ = ‖f‖ = 1 implies E0' = f
+  have hE0f : E_copy 0 = f :=
+    (inner_eq_one_iff_of_norm_eq_one (hE_norm 0) hfnorm).mp hif0
+  have hE1f : E_copy 1 = f :=
+    (inner_eq_one_iff_of_norm_eq_one (hE_norm 1) hfnorm).mp hif1
+  -- Step 8: E_copy 0 = E_copy 1, contradicting ⟨E0',E1'⟩ = 0 with ‖E0'‖ = 1
+  have : E_copy 0 = E_copy 1 := hE0f.trans hE1f.symm
+  rw [this, inner_self_eq_one_of_norm_eq_one (hE_norm 1)] at hE_ortho
+  exact one_ne_zero hE_ortho
 
 /-! ## Part IV: Predictability Sieve
 
@@ -310,3 +420,11 @@ theorem pointer_states_minimize_entropy {d : ℕ}
 end QuantumDarwinism
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry QuantumDarwinism.einselection
+assert_no_sorry QuantumDarwinism.no_broadcast_superposition
+end PhysProof
+-- ============================================================

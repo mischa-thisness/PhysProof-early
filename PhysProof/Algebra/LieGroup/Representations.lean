@@ -1039,12 +1039,22 @@ theorem character_conj_class
     (ρ : LieGroupRep G V) (g h : G) :
     character G V ρ (h * g * h⁻¹) = character G V ρ g := by
   simp only [character]
-  -- trace cyclicity: tr(ρ(h·g·h⁻¹)) = tr(ρ(g))
-  sorry
-  -- SORRY STATUS: Known theorem (trace cyclicity for class functions)
-  -- DIFFICULTY: Medium — needs bridging MonoidHom.map_mul (HMul on End)
-  -- with LinearMap.trace_comp_comm' (comp). Type unification issue.
-  -- STRATEGY: Use show/change to convert * to comp, then apply trace_comp_comm'
+  -- Rewrite ρ(h * g * h⁻¹) using the monoid homomorphism property
+  have hmul1 : ρ.ρ (h * g * h⁻¹) = ρ.ρ (h * g) * ρ.ρ h⁻¹ := ρ.ρ.map_mul _ _
+  have hmul2 : ρ.ρ (h * g) = ρ.ρ h * ρ.ρ g := ρ.ρ.map_mul _ _
+  rw [hmul1, hmul2]
+  -- Convert * on End (HMul) to comp (LinearMap.comp)
+  simp only [Module.End.mul_eq_comp]
+  -- Goal: trace((ρ(h) ∘ ρ(g)) ∘ ρ(h⁻¹)) = trace(ρ(g))
+  -- By trace cyclicity: tr(A ∘ B) = tr(B ∘ A)
+  rw [LinearMap.trace_comp_comm']
+  -- Goal: trace(ρ(h⁻¹) ∘ (ρ(h) ∘ ρ(g))) = trace(ρ(g))
+  rw [← LinearMap.comp_assoc]
+  -- Goal: trace((ρ(h⁻¹) ∘ ρ(h)) ∘ ρ(g)) = trace(ρ(g))
+  have hinv : (ρ.ρ h⁻¹).comp (ρ.ρ h) = LinearMap.id := by
+    rw [← Module.End.mul_eq_comp, ← ρ.ρ.map_mul, inv_mul_cancel, ρ.ρ.map_one,
+      Module.End.one_eq_id]
+  rw [hinv, LinearMap.id_comp]
 
 /-- The character of the trivial representation is the constant function dim V.
 
@@ -1263,7 +1273,7 @@ assert_no_sorry lieAlgebraOfAddCommGroup
 assert_no_sorry lieAlgebraOfModuleC
 assert_no_sorry intertwiner_eq_zero_of_inequiv
 assert_no_sorry character_at_one
--- assert_no_sorry character_conj_class  -- skip: HMul/comp unification issue in trace_comp_comm'
+assert_no_sorry character_conj_class
 assert_no_sorry character_trivial
 -- mkRotationSU is private, cannot be referenced by assert_no_sorry
 end PhysProof

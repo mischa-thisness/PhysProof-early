@@ -60,6 +60,7 @@ for quantum Darwinism:
 
 import Mathlib
 import PhysProof.Physics.Quantum.HilbertSpaceQM
+import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 TEXTBOOK: von Neumann 1932
@@ -128,28 +129,28 @@ noncomputable def pureStateDensity {H : Type*}
   op := {
     toFun := fun φ => (@inner ℂ H _ ψ φ) • ψ
     map_add' := by
-      intro x y; simp [inner_add_right, add_smul]
+      intro x y; simp [add_smul]
     map_smul' := by
-      intro c x; simp [inner_smul_right, smul_smul]
+      intro c x; simp [smul_smul]
   }
   hermitian := by
-    sorry
-    -- SORRY STATUS: hermiticity of pure state density operator
-    -- DIFFICULTY: Easy
-    -- STRATEGY: ⟨φ, ⟨ψ,χ⟩ψ⟩ = ⟨ψ,χ⟩⟨φ,ψ⟩ = ⟨⟨ψ,φ⟩ψ, χ⟩
-    -- REFERENCE: Nielsen & Chuang (2000), §2.4
+    intro φ χ
+    simp only [LinearMap.coe_mk, AddHom.coe_mk]
+    rw [inner_smul_right, inner_smul_left, inner_conj_symm, mul_comm]
   pos := by
-    sorry
-    -- SORRY STATUS: positivity of pure state density operator
-    -- DIFFICULTY: Easy
-    -- STRATEGY: ⟨φ, ⟨ψ,φ⟩ψ⟩.re = (⟨ψ,φ⟩·⟨φ,ψ⟩).re = |⟨ψ,φ⟩|² ≥ 0
-    -- REFERENCE: Nielsen & Chuang (2000), §2.4
+    intro φ
+    simp only [LinearMap.coe_mk, AddHom.coe_mk, inner_smul_right]
+    rw [← inner_conj_symm (𝕜 := ℂ) ψ φ, mul_comm]
+    show 0 ≤ RCLike.re (@inner ℂ H _ φ ψ * (starRingEnd ℂ) (@inner ℂ H _ φ ψ))
+    rw [RCLike.re_eq_norm_of_mul_conj]
+    exact norm_nonneg _
   trace_one := by
-    sorry
-    -- SORRY STATUS: trace of pure state density operator
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Tr(|ψ⟩⟨ψ|) = Σᵢ ⟨eᵢ,⟨ψ,eᵢ⟩ψ⟩ = ‖ψ‖² = 1
-    -- REFERENCE: Nielsen & Chuang (2000), §2.4
+    set b := stdOrthonormalBasis ℂ H
+    rw [LinearMap.trace_eq_sum_inner _ b]
+    simp only [LinearMap.coe_mk, AddHom.coe_mk, inner_smul_right]
+    rw [OrthonormalBasis.sum_inner_mul_inner b ψ ψ,
+        inner_self_eq_norm_sq_to_K, _hψ]
+    simp
 
 /-- Pure state density operators are idempotent. -/
 theorem pureStateDensity_isPure {H : Type*}
@@ -157,15 +158,28 @@ theorem pureStateDensity_isPure {H : Type*}
     [FiniteDimensional ℂ H]
     (ψ : H) (hψ : ‖ψ‖ = 1) :
     (pureStateDensity ψ hψ).IsPure := by
-  sorry
-  -- SORRY STATUS: pure state density operators are idempotent
-  -- DIFFICULTY: Easy
-  -- STRATEGY: (|ψ⟩⟨ψ|)²φ = ⟨ψ,⟨ψ,φ⟩ψ⟩ψ = ⟨ψ,ψ⟩⟨ψ,φ⟩ψ = ⟨ψ,φ⟩ψ
-  -- REFERENCE: Nielsen & Chuang (2000), §2.4.1
+  unfold DensityOperator.IsPure pureStateDensity
+  simp only
+  ext φ
+  simp only [LinearMap.comp_apply, LinearMap.coe_mk, AddHom.coe_mk,
+    inner_smul_right, inner_self_eq_norm_sq_to_K (𝕜 := ℂ), hψ]
+  simp
 
 /-! ## Part II: Von Neumann Entropy
 
 S(ρ) = -Tr(ρ ln ρ) = -Σᵢ λᵢ ln λᵢ where λᵢ are eigenvalues. -/
+
+/-- A density operator's `op` is symmetric (self-adjoint). -/
+theorem DensityOperator.isSymmetric {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (ρ : DensityOperator H) :
+    ρ.op.IsSymmetric :=
+  fun x y => (ρ.hermitian x y).symm
+
+/-- A density operator's `op` is positive. -/
+theorem DensityOperator.isPositive {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (ρ : DensityOperator H) :
+    ρ.op.IsPositive :=
+  ⟨ρ.isSymmetric, fun x => by rw [ρ.isSymmetric x x]; exact ρ.pos x⟩
 
 /-- Von Neumann entropy of a density operator.
 S(ρ) = -Tr(ρ ln ρ) = -Σᵢ λᵢ ln λᵢ.
@@ -177,23 +191,33 @@ Reference: von Neumann (1932), Ch. V; Nielsen & Chuang (2000), §11.3. -/
 noncomputable def vonNeumannEntropy
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [FiniteDimensional ℂ H] (ρ : DensityOperator H) : ℝ :=
-  sorry
-  -- SORRY STATUS: von Neumann entropy definition
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Spectral decomposition ρ = Σᵢ λᵢ |eᵢ⟩⟨eᵢ|,
-  --   then S = -Σᵢ Real.negMulLog λᵢ using Mathlib's negMulLog.
-  -- REFERENCE: Nielsen & Chuang (2000), §11.3
+  let n := Module.finrank ℂ H
+  let hn : Module.finrank ℂ H = n := rfl
+  let eigs := ρ.isSymmetric.eigenvalues hn
+  ∑ i : Fin n, Real.negMulLog (eigs i)
 
 /-- Von Neumann entropy is non-negative. -/
 theorem vonNeumannEntropy_nonneg
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [FiniteDimensional ℂ H] (ρ : DensityOperator H) :
     0 ≤ vonNeumannEntropy ρ := by
-  sorry
-  -- SORRY STATUS: entropy non-negativity
-  -- DIFFICULTY: Medium
-  -- STRATEGY: -λᵢ ln λᵢ ≥ 0 for λᵢ ∈ [0,1]; use negMulLog_nonneg
-  -- REFERENCE: Nielsen & Chuang (2000), Theorem 11.1
+  unfold vonNeumannEntropy
+  apply Finset.sum_nonneg
+  intro i _
+  apply Real.negMulLog_nonneg
+  · -- 0 ≤ eigenvalue: from positivity
+    exact ρ.isPositive.nonneg_eigenvalues rfl i
+  · -- eigenvalue ≤ 1: eigenvalues are non-negative and sum to trace = 1
+    have hnn : ∀ j, (0 : ℝ) ≤ ρ.isSymmetric.eigenvalues rfl j :=
+      fun j => ρ.isPositive.nonneg_eigenvalues rfl j
+    have htrace : ∑ j, ρ.isSymmetric.eigenvalues rfl j = 1 := by
+      have h := ρ.isSymmetric.re_trace_eq_sum_eigenvalues (n := Module.finrank ℂ H) rfl
+      rw [ρ.trace_one] at h
+      simpa using h.symm
+    have hle : ρ.isSymmetric.eigenvalues rfl i ≤
+        ∑ j, ρ.isSymmetric.eigenvalues rfl j :=
+      Finset.single_le_sum (fun j _ => hnn j) (Finset.mem_univ i)
+    linarith
 
 /-- Von Neumann entropy is zero iff the state is pure. -/
 theorem vonNeumannEntropy_zero_iff_pure
@@ -249,6 +273,8 @@ theorem strongSubadditivity
 -- Type-check verification
 #check @DensityOperator
 #check @DensityOperator.IsPure
+#check @DensityOperator.isSymmetric
+#check @DensityOperator.isPositive
 #check @pureStateDensity
 #check @pureStateDensity_isPure
 #check @vonNeumannEntropy
@@ -260,3 +286,11 @@ theorem strongSubadditivity
 end QuantumDarwinism
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry QuantumDarwinism.pureStateDensity_isPure
+assert_no_sorry QuantumDarwinism.vonNeumannEntropy_nonneg
+end PhysProof
+-- ============================================================

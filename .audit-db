@@ -1,15 +1,15 @@
 {
-  "generated": "2026-03-20T22:44:13.279119",
+  "generated": "2026-03-21T00:01:27.035345",
   "stats": {
-    "total_findings": 15,
+    "total_findings": 16,
     "critical": 0,
     "high": 0,
     "medium": 6,
     "weak": 0,
     "low": 0,
-    "files_audited": 74,
-    "files_with_findings": 10,
-    "files_clean": 64,
+    "files_audited": 79,
+    "files_with_findings": 11,
+    "files_clean": 68,
     "integrity_avg": 92
   },
   "findings": [
@@ -44,8 +44,15 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 836,
+      "line": 976,
       "declaration": "functionalCalculus_polynomial"
+    },
+    {
+      "reason": "simplified_type",
+      "severity": "medium",
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 243,
+      "declaration": "strongSubadditivity"
     },
     {
       "severity": "MEDIUM",
@@ -74,14 +81,14 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 632,
+      "line": 735,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 634,
+      "line": 737,
       "declaration": "freeScalarField_twoPoint"
     },
     {
@@ -452,6 +459,56 @@
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
       "id": "martin_lof_randomness",
       "label": "Martin-L\u00f6f Randomness",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "id": "qd_density_operator",
+      "label": "Density Operators",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
+      "id": "qd_einselection",
+      "label": "Einselection",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+      "id": "qd_envariance",
+      "label": "Envariance",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
+      "id": "qd_redundancy",
+      "label": "QD Redundancy",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+      "id": "qd_spectrum_broadcast",
+      "label": "Spectrum Broadcast",
       "phase": 6,
       "integrity": 100,
       "findings": 0,
@@ -933,7 +990,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-03-20"
+      "auditDate": "2026-03-21"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

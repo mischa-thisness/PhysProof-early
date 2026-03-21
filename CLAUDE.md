@@ -826,7 +826,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-20T23:40:29-06:00 -->
+<!-- Last updated: 2026-03-21T00:31:17-06:00 -->
 
 ## Current Project State
 
@@ -834,33 +834,33 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 124
-- Done: 281 (genuine proofs)
+- Open: 108
+- Done: 297 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 124
+- Ready: 108
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-- `functionalCalculus_comp` — session 081
-- `inst_Encodable_LatticeHamiltonianDesc` — session 081
-- `inst_Primcodable_LatticeHamiltonianDesc` — session 081
-- `pauli_exclusion` — session 080
-- `wilsonAction_continuum_limit` — session 080
-- `transferMatrix_bounded` — session 080
-- `tendsto_product_tfc` — session 080
-- `compile` — session 080
-- `ymOSTheory` — session 080
-- `ym_euclidean_covariance` — session 080
-- `ym_cluster_decomposition` — session 080
-- `ym_reflection_positive` — session 080
+- `pureStateDensity` — session 082
+- `pureStateDensity_isPure` — session 082
+- `vonNeumannEntropy` — session 082
+- `vonNeumannEntropy_nonneg` — session 082
+- `einselection` — session 082
+- `no_broadcast_superposition` — session 082
+- `envariance_equal_coefficients` — session 082
+- `quantum_darwinism_implies_born_rule` — session 082
+- `fragmentMutualInfo` — session 082
+- `complementary_redundancy` — session 082
+- `strong_qd_implies_approx_sbs` — session 082
+- `gramSqrt_maps_to_domain` — session 082
 
 ### Sessions Completed
-       81 sessions
+       82 sessions
 
 ### Next Priority
-1. **`gramSqrt_maps_to_domain`** (PVMBridge) — THE critical path blocker. All algebra proved. Needs: density approx + Cauchy argument + graph closedness (~100 lines)
-2. **`boundedTransformClm`** (PVMBridge) — follows immediately from gramSqrt_maps_to_domain
-3. **`spectral_theorem`** (SpectralTheorem) — follows from boundedTransformClm
-4. **`character_conj_class`** (Representations) — fix HMul/comp coercion, ~30 lines
-5. **Fix false statements**: InformationMedium encodeUnary, ItFromBitBridge spe
+1. **`spectralPVM`** + **`bounded_spectral_theorem`** (PVMBridge) — now unblocked! Construct PVM from bounded transform
+2. **`spectral_theorem`** (SpectralTheorem) — once PVM constructed, this follows
+3. **`vonNeumannEntropy_zero_iff_pure`** (DensityOperator) — medium, ~50 lines
+4. **`schmidt_decomposition_exists`** (Envariance) — needs SVD bridge to Mathlib
+5. **Strengthen vacuous signatures** in MassGapFromLattice (wilsonAction_continuum_limit, transferMatrix_bounded)

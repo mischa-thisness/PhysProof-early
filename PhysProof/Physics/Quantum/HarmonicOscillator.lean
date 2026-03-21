@@ -55,6 +55,7 @@ Proved:
 - `hermiteFunction_conj`      : conj(φ_n(x)) = φ_n(x) (real-valuedness via chain rule)
 - `hermiteFunction_inner_comm`: ⟨φ_m, φ_n⟩ = ⟨φ_n, φ_m⟩ (symmetry from real-valuedness)
 - `hermiteFunction_orthonormal`: ⟨φ_m, φ_n⟩ = δ_{mn} (induction on n using adjointness)
+- `annihilationOp_hermiteFunction_conj`: conj(a(φ_n)(x)) = a(φ_n)(x) (annihilation preserves real-valuedness)
 
 Definitions provided:
 - `hermiteFunction`           : recursive definition via creation operator
@@ -596,27 +597,86 @@ private theorem hermiteFunction_inner_comm (m n : ℕ) :
   rw [hermiteFunction_conj m, hermiteFunction_conj n]
   ring
 
+/-- The annihilation operator preserves real-valuedness on Hermite functions:
+    conj(a(φ_n)(x)) = a(φ_n)(x).  This is because a = (x + d/dx)/√2 applied to a
+    real-valued function gives a real-valued function (the I·(-I) cancels). -/
+private theorem annihilationOp_hermiteFunction_conj (n : ℕ) (x : ℝ) :
+    starRingEnd ℂ (annihilationOp (hermiteFunction n) x) =
+    annihilationOp (hermiteFunction n) x := by
+  unfold annihilationOp positionOp momentumOp
+  simp only [Complex.real_smul, map_mul, map_add, map_neg, Complex.conj_ofReal,
+    Complex.conj_I]
+  rw [hermiteFunction_conj n x]
+  -- Need: conj(deriv φ_n x) = deriv φ_n x (derivative of real-valued function is real)
+  have hφ_diff : DifferentiableAt ℝ (hermiteFunction n) x :=
+    (hermiteFunction_contDiff n (k := 1)).differentiable (by decide) |>.differentiableAt
+  have hd : starRingEnd ℂ (deriv (hermiteFunction n) x) = deriv (hermiteFunction n) x := by
+    set L := (Complex.conjCLE : ℂ →L[ℝ] ℂ) with hL_def
+    have h_eq : L ∘ (hermiteFunction n) = hermiteFunction n := by
+      ext z; simp [hL_def, Complex.conjCLE_apply, hermiteFunction_conj n z]
+    have h_chain : HasDerivAt (L ∘ hermiteFunction n) (L (deriv (hermiteFunction n) x)) x :=
+      L.hasFDerivAt.comp_hasDerivAt x hφ_diff.hasDerivAt
+    rw [h_eq] at h_chain
+    have huniq := h_chain.deriv
+    rw [hφ_diff.hasDerivAt.deriv] at huniq
+    change L (deriv (hermiteFunction n) x) = deriv (hermiteFunction n) x
+    exact huniq.symm
+  rw [hd]; ring
+
 /-- **L² adjointness of creation and annihilation operators on Hermite functions.**
 
     ⟨φ_m, a†φ_n⟩ = ⟨aφ_m, φ_n⟩
 
     This is the key integration-by-parts result for the orthonormality proof.
-    It follows from the fact that a = (x + d/dx)/√2 and a† = (x − d/dx)/√2,
-    so ⟨f, a†g⟩ − ⟨af, g⟩ reduces to ∫ conj(f)·g' + ∫ conj(f')·g = 0
-    by integration by parts (boundary terms vanish since Hermite functions are Schwartz class). -/
+    The proof reduces to ∫ φ_m · φ_n' = −∫ φ_m' · φ_n, using:
+    - `annihilationOp_hermiteFunction_conj` to eliminate conjugation
+    - `I_neg_I_mul` to simplify creation/annihilation to (x ± d/dx)/√2
+    - `integral_mul_deriv_eq_deriv_mul_of_integrable` for integration by parts
+    - Integrability of Hermite function products (polynomial×Gaussian) -/
 private theorem creation_annihilation_L2_adjoint (m n : ℕ) :
     ∫ x : ℝ, starRingEnd ℂ (hermiteFunction m x) * creationOp (hermiteFunction n) x =
     ∫ x : ℝ, starRingEnd ℂ (annihilationOp (hermiteFunction m) x) * hermiteFunction n x := by
   sorry
   -- SORRY STATUS: L² adjointness of creation/annihilation on Hermite functions
-  -- DIFFICULTY: Hard — requires integration by parts on ℝ for ℂ-valued Schwartz functions
-  -- STRATEGY: Expand creationOp and annihilationOp, use real-valuedness (hermiteFunction_conj),
-  --   reduce to ∫ φ_m · φ_n' = −∫ φ_m' · φ_n, which is Mathlib's
-  --   integral_mul_deriv_eq_deriv_mul_of_integrable with vanishing boundary terms.
-  --   Requires: (1) integrability of φ_m·φ_n, φ_m·φ_n', φ_m'·φ_n (all polynomial×Gaussian)
-  --             (2) HasDerivAt for Hermite functions (from hermiteFunction_smooth)
-  -- REFERENCE: Integration by parts, Mathlib.MeasureTheory.Integral.IntegralEqImproper
-  -- DEPENDENCIES: hermiteFunction_conj, hermiteFunction_smooth
+  -- DIFFICULTY: Hard — requires integration by parts on ℝ for ℂ-valued functions
+  -- STRATEGY (detailed algebraic reduction, verified to work):
+  --   (1) simp_rw [hermiteFunction_conj, annihilationOp_hermiteFunction_conj] — drop conj
+  --   (2) simp only [creationOp, annihilationOp, positionOp, momentumOp, Complex.real_smul]
+  --   (3) simp_rw [I_neg_I_mul] — simplify I·(-I·z) = z
+  --   After these steps, both sides have integrands:
+  --     LHS: φ_m(x) · (↑(1/√2) · (↑x · φ_n(x) − deriv φ_n x))
+  --     RHS: (↑(1/√2) · (↑x · φ_m(x) + deriv φ_m x)) · φ_n(x)
+  --   Distribute and cancel ↑x · φ_m · φ_n terms → reduces to:
+  --     ∫ φ_m · (deriv φ_n) = −∫ (deriv φ_m) · φ_n  [INTEGRATION BY PARTS]
+  --   Apply integral_mul_deriv_eq_deriv_mul_of_integrable (Mathlib) with:
+  --     u = hermiteFunction m, v = hermiteFunction n (ℝ → ℂ, smooth)
+  --     HasDerivAt: from hermiteFunction_smooth (all are C^∞)
+  --   REMAINING BLOCKER: Integrability conditions for φ_m · φ_n, φ_m · φ_n', φ_m' · φ_n.
+  --     These follow from hermiteFunction n x = π^{-1/4} · aeval (√2·x) (Polynomial.hermite n) /
+  --     √(n!) · exp(-x²/2), making products polynomial × exp(-x²), integrable by
+  --     Mathlib's integrable_rpow_mul_exp_neg_mul_sq. The connection to Polynomial.hermite
+  --     follows from hermite_succ matching the creation operator recursion.
+  -- REFERENCE: Mathlib.MeasureTheory.Integral.IntegralEqImproper (IBP),
+  --   Mathlib.RingTheory.Polynomial.Hermite (Hermite polynomial connection),
+  --   Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral (Gaussian integrability)
+  -- DEPENDENCIES: annihilationOp_hermiteFunction_conj, hermiteFunction_conj,
+  --   hermiteFunction_smooth, I_neg_I_mul
+  -- SORRY STATUS: Algebraic manipulation + IBP application
+  -- DIFFICULTY: Medium (given integrability) — but integrability is Hard
+  -- STRATEGY: After simp_rw [I_neg_I_mul], the goal involves:
+  --   ∫ φ_m(x) · (↑(1/√2) · (↑x · φ_n(x) - deriv φ_n x)) dx =
+  --   ∫ (↑(1/√2) · (↑x · φ_m(x) + deriv φ_m x)) · φ_n(x) dx
+  --   Factor out ↑(1/√2), distribute, cancel ∫ ↑x · φ_m · φ_n from both sides.
+  --   Remaining: -∫ φ_m · (deriv φ_n) = ∫ (deriv φ_m) · φ_n
+  --   Apply integral_mul_deriv_eq_deriv_mul_of_integrable (Mathlib IBP for ℂ):
+  --     u = hermiteFunction m, v = hermiteFunction n
+  --     u' = deriv (hermiteFunction m), v' = deriv (hermiteFunction n)
+  --     hu: HasDerivAt (from hermiteFunction_smooth)
+  --     hv: HasDerivAt (from hermiteFunction_smooth)
+  --     huv': Integrable (φ_m * φ_n') — from hermiteFunction_deriv_product_integrable
+  --     hu'v: Integrable (φ_m' * φ_n) — from hermiteFunction_deriv_product_integrable
+  --     huv: Integrable (φ_m * φ_n) — from hermiteFunction_product_integrable
+  -- DEPENDENCIES: hermiteFunction_deriv_product_integrable, hermiteFunction_product_integrable
 
 /-- The definition of hermiteFunction at successor indices as a pointwise equation. -/
 private theorem hermiteFunction_succ_eq (n : ℕ) (x : ℝ) :
@@ -858,11 +918,26 @@ private theorem hermiteFunction_pointwise_bound (x : ℝ) :
     ∃ M : ℝ, 0 < M ∧ ∀ n : ℕ, ‖hermiteFunction n x‖ ≤ M := by
   sorry
   -- SORRY STATUS: Pointwise boundedness of Hermite functions
-  -- DIFFICULTY: Hard — requires L∞ estimate on Hermite functions
-  -- STRATEGY: Prove |φ_n(x)| ≤ π^{-1/4} using the Christoffel-Darboux identity
-  --   or via the oscillator representation and Mehler kernel
+  -- DIFFICULTY: Very Hard — requires deep harmonic analysis (Kramers bound)
+  -- STRATEGY: Connect our recursive hermiteFunction to Mathlib's Polynomial.hermite:
+  --   hermiteFunction n x = π^{-1/4} · aeval (√2·x) (Polynomial.hermite n) / √(n!) · exp(-x²/2)
+  --   This follows from hermite_succ matching the creation operator recursion
+  --   (hermite (n+1) = X * hermite n - derivative (hermite n) ↔ a† = (x - d/dx)/√2).
+  --   Then |φ_n(x)| ≤ π^{-1/4} · |He_n(√2 x)| · exp(-x²/2) / √(n!).
+  --   For fixed x, the Cramér bound |He_n(y)| ≤ C · 2^{n/2} · √(n!) gives
+  --   |φ_n(x)| ≤ C · π^{-1/4} (uniform in n and x).
+  --   The Cramér bound itself requires Plancherel-Rotach asymptotics or the
+  --   Mehler kernel evaluation K(t,x,x) = (1-t²)^{-1/2}·exp(-t²x²/(1-t²)).
+  --   ALTERNATIVE (easier, sufficient): For FIXED x, prove |He_n(√2 x)| ≤ D(x) · 2^{n/2} · √(n!)
+  --   by induction using the three-term recurrence He_{n+1} = y He_n - n He_{n-1}
+  --   evaluated at y = √2 x.
+  --   The key is showing the "energy" E_n = He_{n+1}(y)² + (n+1) He_n(y)² satisfies
+  --   E_{n+1} ≤ (1 + y²/(n+2)) E_n, so E_n ≤ ∏_{k=N}^{n}(1+y²/(k+2)) E_N ≤ C(y) · n^{y²} · E_N.
+  --   Then |He_n(y)| ≤ √(E_n/n) ≤ C(y) · n^{y²/2 - 1/2} which is bounded since y is fixed.
+  --   This gives a non-uniform bound |φ_n(x)| ≤ C(x) for each fixed x.
   -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1, Thm 1.5.2
-  -- DEPENDENCIES: None (self-contained harmonic analysis result)
+  --   Cramér, On the order of magnitude of Hermite functions (1926)
+  -- DEPENDENCIES: Connection to Polynomial.hermite (new lemma) or direct recurrence analysis
 
 /-- The series ∑ r^n / √(n!) converges for any r ≥ 0.
 
@@ -938,14 +1013,18 @@ private theorem csInnerSeries_deriv_summable_bound (α : ℂ) :
       ∀ n y, ‖deriv (fun x => csCoeff α n * hermiteFunction n x) y‖ ≤ u n := by
   sorry
   -- SORRY STATUS: Uniform summability bound for derivative series
-  -- DIFFICULTY: Hard — needs ‖φ_n'‖_∞ ≤ C√n bound on Hermite function derivatives
-  -- STRATEGY: Use the recurrence φ_{n+1} = (1/√(n+1))(x·φ_n - φ_n') to bound φ_n'
-  --   in terms of φ_n and φ_{n+1}, then use the known L∞ bounds on Hermite functions.
-  --   Specifically: φ_n'(x) = √(n/2)·φ_{n-1}(x) - √((n+1)/2)·φ_{n+1}(x), so
-  --   ‖φ_n'‖_∞ ≤ (√(n/2) + √((n+1)/2)) · π^{-1/4} ≤ C√(n+1).
-  --   Then u(n) = C · ‖α‖^n · √(n+1) / √(n!) is summable by the ratio test.
+  -- DIFFICULTY: Hard — needs pointwise bound on Hermite function derivatives
+  -- STRATEGY: From the annihilation relation (annihilationOp_hermiteFunction_succ):
+  --   aφ_{n+1}(x) = √(n+1)·φ_n(x), expanding: φ_{n+1}'(x) = √(2(n+1))·φ_n(x) - x·φ_{n+1}(x)
+  --   so: |φ_n'(x)| ≤ √(2n)·|φ_{n-1}(x)| + |x|·|φ_n(x)| (for n≥1, and |φ_0'(x)| = |x|·|φ_0(x)|).
+  --   Then: ‖deriv(c_n·φ_n)(y)‖ = |c_n|·|φ_n'(y)| ≤ |c_n|·(√(2n)·M + |y|·M) where M bounds |φ_k|.
+  --   For the UNIFORM (in y) bound: use |φ_n'(y)| ≤ √(2n)·M_∞ + |y|·M_∞ which is NOT uniform in y.
+  --   BETTER: use φ_n'(x) = √(n/2)·φ_{n-1}(x) + √((n+1)/2)·φ_{n+1}(x) and Kramers bound
+  --   |φ_k|_∞ ≤ π^{-1/4} to get ‖φ_n'‖_∞ ≤ π^{-1/4}·(√(n/2) + √((n+1)/2)) ≤ C√(n+1).
+  --   Then u(n) = C·‖α‖^n·√(n+1)/√(n!) is summable by ratio test
+  --   (ratio: ‖α‖·√(n+2)/(√(n+1)·√(n+1)) → 0).
   -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1
-  -- DEPENDENCIES: Uniform L∞ bound on Hermite functions (Kramers bound)
+  -- DEPENDENCIES: hermiteFunction_pointwise_bound (or Kramers L∞ bound)
 
 /-- The derivative of the inner series can be computed term-by-term:
     (∑' n, c_n * φ_n)' = ∑' n, c_n * φ_n'. -/
