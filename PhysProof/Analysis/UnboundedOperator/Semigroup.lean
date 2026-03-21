@@ -78,6 +78,27 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Engel & Nagel, One-Parameter Semigroups for Linear Evolution Equations, Springer 2000
+  url: https://doi.org/10.1007/b97696
+  "Ch. II: C_0-semigroups; infinitesimal generators; Hille-Yosida theorem (Thm II.3.8); Lumer-Phillips theorem (Thm II.3.15)"
+
+TEXTBOOK: Pazy, Semigroups of Linear Operators and Applications to PDEs, Springer 1983
+  url: https://doi.org/10.1007/978-1-4612-5561-1
+  "Ch. 1: strongly continuous semigroups; Thm 1.2.4 (generator domain dense via approximate identities); Thm 1.4.3 (generator is closed)"
+
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. II, Academic Press 1975
+  url: https://doi.org/10.1016/B978-0-12-585002-5.X5001-8
+  "Ch. X.8: semigroups and their generators; connection to Stone's theorem via Wick rotation"
+
+PAPER: Hille, Functional Analysis and Semi-Groups, AMS Colloq. Publ. Vol. 31, 1948
+  "Original development of semigroup generation theory for linear operators"
+
+PAPER: Lumer & Phillips, Dissipative Operators in a Banach Space, Pacific J. Math. 11 (1961) 679-698
+  url: https://doi.org/10.2140/pjm.1961.11.679
+  "Lumer-Phillips theorem: dissipative operators with range condition generate contraction semigroups"
+-/
+
 noncomputable section
 
 namespace PhysProof
@@ -1309,5 +1330,6 @@ namespace PhysProof
 assert_no_sorry C0Semigroup.generator
 assert_no_sorry C0Semigroup.generator_isClosed
 assert_no_sorry C0Semigroup.semigroup_integral_identity
+assert_no_sorry lumer_phillips
 end PhysProof
 -- ============================================================

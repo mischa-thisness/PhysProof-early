@@ -68,6 +68,27 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  "Ch. VII, Thm VII.11: spectrum of self-adjoint operators is real; resolvent identity; Neumann series"
+
+TEXTBOOK: Kato, Perturbation Theory for Linear Operators (2nd ed.), Springer 1976
+  url: https://doi.org/10.1007/978-3-642-66282-9
+  "Ch. V.3: resolvent set and spectrum for unbounded operators; resolvent estimates"
+
+TEXTBOOK: Schmudgen, Unbounded Self-adjoint Operators on Hilbert Space, Springer 2012
+  url: https://doi.org/10.1007/978-94-007-4753-1
+  "Ch. 2: spectrum, resolvent, and spectral decomposition into point, continuous, and residual spectrum"
+
+TEXTBOOK: Conway, A Course in Functional Analysis (2nd ed.), Springer 1990
+  url: https://doi.org/10.1007/978-1-4757-4383-8
+  "Ch. X: spectrum of unbounded operators; reality of spectrum for self-adjoint operators"
+
+TEXTBOOK: Dunford & Schwartz, Linear Operators Part II: Spectral Theory, Wiley 1963
+  "Ch. XII-XIII: spectral theory for unbounded operators; resolvent and spectral decomposition"
+-/
+
 noncomputable section
 
 namespace PhysProof

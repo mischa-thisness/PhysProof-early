@@ -62,6 +62,28 @@ import Mathlib.MeasureTheory.Group.Arithmetic
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Bogachev, Gaussian Measures, AMS Mathematical Surveys and Monographs Vol. 62, 1998
+  url: https://bookstore.ams.org/surv-62
+  "Ch. 2: Gaussian measures on Hilbert spaces; characteristic function identity; Cameron-Martin theorem (Thm 2.6.1)"
+
+TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View (2nd ed.), Springer 1987
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  "Ch. 3: Gaussian measures as the mathematical foundation for Euclidean path integrals"
+
+PAPER: Cameron & Martin, Transformations of Wiener Integrals under Translations, 1944
+  url: https://doi.org/10.2307/1969276
+  "Original Cameron-Martin theorem: absolute continuity of translated Gaussian measures"
+
+PAPER: Feldman, Equivalence and Perpendicularity of Gaussian Processes, 1958
+  url: https://doi.org/10.2140/pjm.1958.8.699
+  "Feldman-Hajek theorem: two Gaussian measures are either equivalent or mutually singular"
+
+TEXTBOOK: Simon, Functional Integration and Quantum Physics (2nd ed.), AMS Chelsea 2005
+  url: https://doi.org/10.1090/chel/351
+  "Gaussian measures on path spaces; connection to Euclidean QFT and Feynman-Kac formula"
+-/
+
 noncomputable section
 
 namespace PhysProof

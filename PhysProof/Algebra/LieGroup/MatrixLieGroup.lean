@@ -61,6 +61,25 @@ We build on these and add Lie group structure where Mathlib is incomplete.
 import Mathlib
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Hall, Lie Groups, Lie Algebras, and Representations (2nd ed.), Springer 2015
+  url: https://doi.org/10.1007/978-3-319-13467-3
+  "Ch. 1-3: matrix Lie groups SU(n), SO(n), Sp(n); Lie algebras su(n), so(n); exponential map"
+
+TEXTBOOK: Knapp, Lie Groups Beyond an Introduction (2nd ed.), Birkhauser 2002
+  "Ch. I: SU(n) and SO(n) as compact Lie groups; Killing form and its properties"
+
+TEXTBOOK: Brocker & tom Dieck, Representations of Compact Lie Groups, Springer 1985
+  "Ch. I.1: matrix groups as closed subgroups of GL(n); automatic Lie group structure"
+
+TEXTBOOK: Stillwell, Naive Lie Theory, Springer 2008
+  url: https://doi.org/10.1007/978-0-387-78215-7
+  "Accessible introduction to SU(2), SO(3), and the SU(2)->SO(3) double cover"
+
+PAPER: Weyl, The Classical Groups: Their Invariants and Representations, Princeton 1939
+  "Foundation of the classical theory of SU(n), SO(n), Sp(n) and their representations"
+-/
+
 noncomputable section
 
 namespace PhysProof

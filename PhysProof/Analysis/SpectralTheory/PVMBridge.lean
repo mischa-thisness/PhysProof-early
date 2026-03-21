@@ -67,6 +67,27 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  "Ch. VII: spectral theorem for bounded self-adjoint operators via PVMs; Thm VII.2"
+
+TEXTBOOK: Schmudgen, Unbounded Self-adjoint Operators on Hilbert Space, Springer 2012
+  url: https://doi.org/10.1007/978-94-007-4753-1
+  "Ch. 5: bounded transform B = T(I + T^2)^{-1/2} reducing unbounded to bounded spectral theory"
+
+TEXTBOOK: Conway, A Course in Functional Analysis (2nd ed.), Springer 1990
+  url: https://doi.org/10.1007/978-1-4757-4383-8
+  "Ch. IX: spectral theorem via continuous functional calculus; PVM construction"
+
+PAPER: von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, Math. Ann. 102 (1930) 49-131
+  url: https://doi.org/10.1007/BF01782338
+  "Original spectral theorem for unbounded self-adjoint operators via PVMs"
+
+TEXTBOOK: Kadison & Ringrose, Fundamentals of the Theory of Operator Algebras Vol. I, Academic Press 1983
+  "Ch. 5: C*-algebras and continuous functional calculus; foundation for the CFC approach"
+-/
+
 noncomputable section
 
 namespace PhysProof

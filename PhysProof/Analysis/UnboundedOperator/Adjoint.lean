@@ -76,6 +76,27 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  "Ch. VIII: adjoint of unbounded operators; Thm VIII.1 (D(T*) dense iff T closable); symmetric vs self-adjoint distinction"
+
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. II, Academic Press 1975
+  url: https://doi.org/10.1016/B978-0-12-585002-5.X5001-8
+  "Ch. X: self-adjoint extensions; essentially self-adjoint operators; deficiency indices"
+
+TEXTBOOK: Schmudgen, Unbounded Self-adjoint Operators on Hilbert Space, Springer 2012
+  url: https://doi.org/10.1007/978-94-007-4753-1
+  "Ch. 1-3: comprehensive treatment of adjoint operators, closability, and self-adjointness criteria"
+
+PAPER: Hellinger & Toeplitz, Grundlagen fur eine Theorie der unendlichen Matrizen, Math. Ann. 69 (1910) 289-330
+  "Hellinger-Toeplitz theorem: an everywhere-defined symmetric operator is bounded"
+
+TEXTBOOK: Kato, Perturbation Theory for Linear Operators (2nd ed.), Springer 1976
+  url: https://doi.org/10.1007/978-3-642-66282-9
+  "Ch. V: self-adjoint extensions and perturbation of self-adjoint operators"
+-/
+
 noncomputable section
 
 namespace PhysProof

@@ -67,6 +67,28 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  "Ch. VIII: unbounded operators on Hilbert spaces; dense domains; closed operators; graph topology; cores"
+
+TEXTBOOK: Schmudgen, Unbounded Self-adjoint Operators on Hilbert Space, Springer 2012
+  url: https://doi.org/10.1007/978-94-007-4753-1
+  "Ch. 1: basic definitions and properties of unbounded operators; closability; extensions"
+
+TEXTBOOK: Kato, Perturbation Theory for Linear Operators (2nd ed.), Springer 1976
+  url: https://doi.org/10.1007/978-3-642-66282-9
+  "Ch. III-IV: closedness, closability, graph norm; perturbation of closed operators"
+
+PAPER: von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, Math. Ann. 102 (1930) 49-131
+  url: https://doi.org/10.1007/BF01782338
+  "Foundation of unbounded operator theory in Hilbert spaces; closed graph theorem applications"
+
+TEXTBOOK: Weidmann, Linear Operators in Hilbert Spaces, Springer 1980
+  url: https://doi.org/10.1007/978-1-4612-6027-1
+  "Ch. 4-5: unbounded operators, closed operators, and the graph topology"
+-/
+
 noncomputable section
 
 namespace PhysProof

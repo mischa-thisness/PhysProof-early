@@ -74,6 +74,31 @@ import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+PAPER: Nachtergaele & Sims, Lieb-Robinson Bounds and the Exponential Clustering Theorem, Comm. Math. Phys. 265 (2006) 119-130
+  url: https://arxiv.org/abs/math-ph/0506030
+  "Exponential clustering theorem: spectral gap implies exponential decay of connected correlations"
+
+PAPER: Hastings & Koma, Spectral Gap and Exponential Decay of Correlations, Comm. Math. Phys. 265 (2006) 781-804
+  url: https://arxiv.org/abs/math-ph/0507008
+  "Converse direction: exponential decay of all correlations implies spectral gap"
+
+PAPER: Hastings, Lieb-Schultz-Mattis in Higher Dimensions, Phys. Rev. B 69 (2004) 104431
+  url: https://arxiv.org/abs/cond-mat/0305505
+  "Extension of Lieb-Robinson bounds to higher-dimensional lattice systems"
+
+PAPER: Lieb & Robinson, The Finite Group Velocity of Quantum Spin Systems, Comm. Math. Phys. 28 (1972) 251-257
+  url: https://doi.org/10.1007/BF01645779
+  "Original Lieb-Robinson bound: finite propagation speed in quantum lattice systems"
+
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. IV, Academic Press 1978
+  "Ch. XIII: spectral analysis and scattering theory; ground states and spectral gaps"
+
+TEXTBOOK: Nachtergaele & Sims, Quantum Spin Systems, Lectures on Quantum Information (2006)
+  url: https://arxiv.org/abs/0712.3318
+  "Survey of Lieb-Robinson bounds and their applications to spectral gap problems"
+-/
+
 set_option autoImplicit false
 
 noncomputable section

@@ -65,6 +65,27 @@ import PhysProof.Analysis.Distribution.TemperedDistribution
 import PhysProof.Analysis.UnboundedOperator.Basic
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That, Princeton 1964
+  url: https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
+  "Ch. 3: operator-valued distributions as the mathematical type of quantum fields; common dense invariant domain"
+
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. II, Academic Press 1975
+  url: https://doi.org/10.1016/B978-0-12-585002-5.X5001-8
+  "Ch. IX-X: operator-valued distributions in the Wightman framework; domain requirements"
+
+TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View (2nd ed.), Springer 1987
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  "Ch. 6-8: rigorous construction of OVDs in constructive QFT models"
+
+PAPER: Wightman, Quantum Field Theory in Terms of Vacuum Expectation Values, 1956
+  url: https://doi.org/10.1103/PhysRev.101.860
+  "Original formulation of quantum fields as operator-valued tempered distributions"
+
+TEXTBOOK: Bogolubov, Logunov, Oksak & Todorov, General Principles of Quantum Field Theory, Kluwer 1990
+  "Ch. 7-9: detailed treatment of operator-valued distributions and Wightman functions"
+-/
+
 noncomputable section
 
 namespace PhysProof

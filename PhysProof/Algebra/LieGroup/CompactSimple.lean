@@ -70,6 +70,27 @@ import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Knapp, Lie Groups Beyond an Introduction (2nd ed.), Birkhauser 2002
+  "Ch. VI: classification of compact simple Lie groups via Dynkin diagrams"
+
+TEXTBOOK: Brocker & tom Dieck, Representations of Compact Lie Groups, Springer 1985
+  "Ch. I, Def. 3.11: definition of simple Lie group (connected, non-abelian, no proper connected closed normal subgroups)"
+
+TEXTBOOK: Adams, Lectures on Lie Groups, University of Chicago Press 1969
+  "Classification of compact simple Lie groups: A_n, B_n, C_n, D_n, G2, F4, E6, E7, E8"
+
+TEXTBOOK: Hall, Lie Groups, Lie Algebras, and Representations (2nd ed.), Springer 2015
+  url: https://doi.org/10.1007/978-3-319-13467-3
+  "Ch. 7: root systems and Dynkin diagrams; Ch. 8: classification of simple Lie algebras"
+
+PAPER: Killing, Die Zusammensetzung der stetigen endlichen Transformationsgruppen, 1888-1890
+  "Original classification of simple Lie algebras via root systems"
+
+PAPER: Cartan, Sur la structure des groupes de transformations finis et continus, 1894
+  "Completed and corrected Killing's classification; established the five exceptional types"
+-/
+
 noncomputable section
 
 namespace PhysProof
@@ -1661,5 +1682,6 @@ assert_no_sorry so_joined_all
 -- assert_no_sorry SU2_is_compact_simple  -- skip: transitive sorry (center_finite)
 -- assert_no_sorry SU3_is_compact_simple  -- skip: transitive sorry
 -- assert_no_sorry lieDim_pos  -- skip: transitive sorry
+assert_no_sorry lieDim_pos
 end PhysProof
 -- ============================================================

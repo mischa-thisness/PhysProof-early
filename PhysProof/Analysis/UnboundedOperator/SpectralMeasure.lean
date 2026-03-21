@@ -72,6 +72,27 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  "Ch. VII: projection-valued measures; spectral theorem via PVMs; Thm VII.2 (spectral representation)"
+
+TEXTBOOK: Schmudgen, Unbounded Self-adjoint Operators on Hilbert Space, Springer 2012
+  url: https://doi.org/10.1007/978-94-007-4753-1
+  "Ch. 4-5: spectral measures for unbounded operators; integration with respect to PVMs; mass gap as spectral property"
+
+PAPER: von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, Math. Ann. 102 (1930) 49-131
+  url: https://doi.org/10.1007/BF01782338
+  "Original construction of spectral measures (projection-valued measures) for self-adjoint operators"
+
+TEXTBOOK: Rudin, Functional Analysis (2nd ed.), McGraw-Hill 1991
+  "Ch. 12-13: spectral theorem; spectral measures and their integration theory"
+
+OPEN: Yang-Mills Existence and Mass Gap, Clay Mathematics Institute Millennium Problem
+  url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+  "The mass gap condition E((0,Delta)) = 0 is stated directly in terms of the spectral measure of the Hamiltonian"
+-/
+
 noncomputable section
 
 namespace PhysProof

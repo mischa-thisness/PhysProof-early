@@ -65,6 +65,28 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+PAPER: Osterwalder & Schrader, Axioms for Euclidean Green's Functions, Comm. Math. Phys. 31 (1973) 83-112
+  url: https://doi.org/10.1007/BF01645738
+  "Original formulation of the OS axioms including reflection positivity (OS2)"
+
+PAPER: Osterwalder & Schrader, Axioms for Euclidean Green's Functions II, Comm. Math. Phys. 42 (1975) 281-305
+  url: https://doi.org/10.1007/BF01608978
+  "Reconstruction theorem: OS axioms imply existence of a Wightman QFT; OS Hilbert space construction (Thm 2.1)"
+
+PAPER: Neeb & Olafsson, Reflection Positivity: A Representation Theoretic Perspective, 2018
+  url: https://arxiv.org/abs/1802.09037
+  "Modern treatment of reflection positivity from the representation theory viewpoint"
+
+TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View (2nd ed.), Springer 1987
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  "Ch. 6: OS reconstruction; reflection positivity and the physical Hilbert space; OS Hamiltonian (Thm 6.1.2)"
+
+TEXTBOOK: Simon, The P(phi)_2 Euclidean (Quantum) Field Theory, Princeton 1974
+  url: https://press.princeton.edu/books/paperback/9780691081441/the-pphi2-euclidean-quantum-field-theory
+  "First rigorous construction using reflection positivity in 2D scalar field theory"
+-/
+
 noncomputable section
 
 namespace PhysProof

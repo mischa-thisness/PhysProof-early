@@ -54,6 +54,26 @@ import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Hall, Lie Groups, Lie Algebras, and Representations (2nd ed.), Springer 2015
+  url: https://doi.org/10.1007/978-3-319-13467-3
+  "Ch. 4: representations of Lie groups and Lie algebras; Ch. 7: adjoint representation; Killing form"
+
+TEXTBOOK: Fulton & Harris, Representation Theory: A First Course, Springer 1991
+  url: https://doi.org/10.1007/978-1-4612-0979-9
+  "Fundamental and adjoint representations; Schur's lemma; character theory"
+
+TEXTBOOK: Knapp, Representation Theory of Semisimple Groups, Princeton 2001
+  "Adjoint representation, Killing form, and irreducibility for compact simple Lie groups"
+
+PAPER: Schur, Neue Begruendung der Theorie der Gruppencharaktere, 1905
+  "Schur's lemma: the unique invariant bilinear form on a simple Lie algebra (up to scale)"
+
+TEXTBOOK: Kirillov, An Introduction to Lie Groups and Lie Algebras, Cambridge 2008
+  url: https://doi.org/10.1017/CBO9780511755156
+  "Ch. 4: representations of Lie algebras; adjoint and coadjoint representations"
+-/
+
 noncomputable section
 
 namespace PhysProof
