@@ -404,9 +404,13 @@ fi
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase D: Committing + pushing..."
 git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db .references-db .contagion-db \
-    .signature-registry JOURNAL/ JOURNAL/session-*.md scripts/ dashboard/ dashboard-v2/ \
+    .signature-registry .proof-metrics-db JOURNAL/ JOURNAL/session-*.md scripts/ \
+    dashboard/ dashboard-v2/ \
     Makefile lakefile.toml lean-toolchain PhysProof.lean README.md .gitignore \
     .claude/sessions/ docs/ .devlog/ Linter.lean 2>/dev/null || true
+
+# Safety net: also add any tracked files that are modified but not yet staged
+git diff --name-only | xargs -r git add 2>/dev/null || true
 
 COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && echo "  Committed" || {
     if echo "$COMMIT_OUTPUT" | grep -q "nothing to commit"; then
