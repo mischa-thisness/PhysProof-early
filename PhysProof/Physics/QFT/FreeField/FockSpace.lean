@@ -640,37 +640,159 @@ noncomputable def creationComponent (f : h) (n : ℕ) :
       simp only [creationFun, AddCon.lift_mk']
       exact (creationOnPiTensor h f n).map_smul r a
 
+/-- For fixed f ∈ h and j : Fin (n+1), the multilinear contraction map at slot j:
+    g ↦ ⟨f, g j⟩ • (⨂ₛ[ℂ] i, g (j.succAbove i))
+    This takes the inner product with f at position j and forms the symmetric tensor
+    product of the remaining n positions.
+
+    This map is multilinear in all (n+1) arguments because:
+    - In coordinate j: ⟨f, •⟩ is linear, and the tprod doesn't depend on g j
+    - In coordinate k ≠ j: ⟨f, g j⟩ is a scalar, and the tprod is multilinear -/
+private noncomputable def contractionAtJ (f : h) (n : ℕ) (j : Fin (n + 1)) :
+    MultilinearMap ℂ (fun _ : Fin (n + 1) => h) (Sym[ℂ]^n h) where
+  toFun g := @inner ℂ h _ f (g j) •
+    SymmetricPower.tprod ℂ (ι := Fin n) (M := h) (fun i => g (j.succAbove i))
+  map_update_add' g k x y := by
+    by_cases hjk : j = k
+    · -- k = j: inner product is additive, tprod doesn't depend on position j
+      subst hjk
+      simp only [Function.update_self]
+      have htprod : ∀ v, (fun i => Function.update g j v (j.succAbove i)) =
+          fun i => g (j.succAbove i) := by
+        intro v; ext i
+        have : j.succAbove i ≠ j := Fin.succAbove_ne j i
+        simp [this]
+      rw [htprod, htprod, htprod, inner_add_right, add_smul]
+    · -- k ≠ j: inner product unchanged, tprod is additive at the preimage of k
+      have hj : ∀ v, Function.update g k v j = g j := by
+        intro v; simp [hjk]
+      rw [hj, hj, hj]
+      -- k ≠ j implies k is in the range of succAbove j
+      have hk_range : k ∈ Set.range (j.succAbove) := by
+        rwa [Fin.range_succAbove, Set.mem_compl_iff, Set.mem_singleton_iff, eq_comm, ← ne_eq]
+      obtain ⟨i₀, hi₀⟩ := hk_range
+      -- Updating g at k then composing with succAbove j = updating (g ∘ succAbove j) at i₀
+      have h_eq : ∀ v, (fun i => Function.update g k v (j.succAbove i)) =
+          Function.update (fun i => g (j.succAbove i)) i₀ v := by
+        intro v; ext i
+        simp only [Function.update_apply]
+        by_cases hi : i = i₀
+        · simp [hi, ← hi₀]
+        · have : j.succAbove i ≠ k := by
+            rw [← hi₀]; exact fun heq => hi (Fin.succAbove_right_injective heq)
+          simp [hi, this]
+      rw [h_eq, h_eq, h_eq, ← smul_add,
+          (SymmetricPower.tprod ℂ (ι := Fin n) (M := h)).map_update_add]
+  map_update_smul' g k c x := by
+    by_cases hjk : j = k
+    · -- k = j: inner product scaled, tprod unchanged
+      subst hjk
+      simp only [Function.update_self]
+      have htprod : ∀ v, (fun i => Function.update g j v (j.succAbove i)) =
+          fun i => g (j.succAbove i) := by
+        intro v; ext i
+        have : j.succAbove i ≠ j := Fin.succAbove_ne j i
+        simp [this]
+      rw [htprod, htprod, inner_smul_right, mul_comm, mul_smul, smul_comm]
+    · -- k ≠ j: inner product unchanged, tprod scaled at preimage
+      have hj : ∀ v, Function.update g k v j = g j := by
+        intro v; simp [hjk]
+      rw [hj, hj]
+      have hk_range : k ∈ Set.range (j.succAbove) := by
+        rwa [Fin.range_succAbove, Set.mem_compl_iff, Set.mem_singleton_iff, eq_comm, ← ne_eq]
+      obtain ⟨i₀, hi₀⟩ := hk_range
+      have h_eq : ∀ v, (fun i => Function.update g k v (j.succAbove i)) =
+          Function.update (fun i => g (j.succAbove i)) i₀ v := by
+        intro v; ext i
+        simp only [Function.update_apply]
+        by_cases hi : i = i₀
+        · simp [hi, ← hi₀]
+        · have : j.succAbove i ≠ k := by
+            rw [← hi₀]; exact fun heq => hi (Fin.succAbove_right_injective heq)
+          simp [hi, this]
+      rw [h_eq, h_eq, smul_comm,
+          (SymmetricPower.tprod ℂ (ι := Fin n) (M := h)).map_update_smul]
+
+/-- The total annihilation multilinear map: sum of contractions at all positions j.
+    On generators: g ↦ ∑_{j : Fin(n+1)} ⟨f, g j⟩ • ⨂ₛ i, g(succAbove j i)
+    This sums the inner-product contraction over all (n+1) particle positions. -/
+private noncomputable def annihilationMultilinear (f : h) (n : ℕ) :
+    MultilinearMap ℂ (fun _ : Fin (n + 1) => h) (Sym[ℂ]^n h) :=
+  ∑ j : Fin (n + 1), contractionAtJ h f n j
+
+/-- The annihilation map lifted from the multilinear map to PiTensorProduct via
+    the universal property. Maps ⨂[ℂ] (Fin (n+1)), h to Sym[ℂ]^n h. -/
+private noncomputable def annihilationOnPiTensor (f : h) (n : ℕ) :
+    (⨂[ℂ] (_ : Fin (n + 1)), h) →ₗ[ℂ] Sym[ℂ]^n h :=
+  PiTensorProduct.lift (annihilationMultilinear h f n)
+
+/-- The annihilation map on PiTensorProduct respects the SymmetricPower relation:
+    if x ~ y (differ by a permutation of tensor factors), then annihilationOnPiTensor
+    maps them to the same element. This is because the sum ∑_j ⟨f, g j⟩ • ⨂ₛ ... is
+    invariant under permutation of g: reindexing the sum by σ and using the symmetric
+    power's identification of permuted tensors gives the same result. -/
+private lemma annihilationOnPiTensor_respects (f : h) (n : ℕ) :
+    addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h) ≤
+    AddCon.ker (annihilationOnPiTensor h f n).toAddMonoidHom := by
+  apply AddCon.addConGen_le
+  intro a b hab
+  cases hab with
+  | perm σ g =>
+    show (annihilationOnPiTensor h f n) (⨂ₜ[ℂ] i, g i) =
+         (annihilationOnPiTensor h f n) (⨂ₜ[ℂ] i, g (σ i))
+    simp only [annihilationOnPiTensor, PiTensorProduct.lift.tprod,
+               annihilationMultilinear, MultilinearMap.sum_apply]
+    -- LHS: ∑ j, ⟨f, g j⟩ • ⨂ₛ i, g(succAbove j i)
+    -- RHS: ∑ j, ⟨f, g(σ j)⟩ • ⨂ₛ i, g(σ(succAbove j i))
+    -- Reindex RHS with σ: ∑ j, g(σ j) = ∑ j', g j' (by Equiv.sum_comp)
+    -- Then use SymmetricPower.tprod_equiv to handle the tprod permutation.
+    sorry
+    -- SORRY STATUS: Well-definedness of annihilation on symmetric quotient
+    -- DIFFICULTY: medium
+    -- STRATEGY: Reindex the sum by σ (Equiv.sum_comp), then show each summand
+    --   matches using SymmetricPower.tprod_equiv to identify the permuted tprod.
+    --   The key permutation is: i ↦ σ(succAbove (σ⁻¹ j) i) composed with
+    --   (succAbove j)⁻¹ gives a permutation of Fin n.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+
+/-- The underlying function of the annihilation component, defined on the SymmetricPower
+    quotient via `AddCon.lift`. Maps Sym[ℂ]^(n+1) h → Sym[ℂ]^n h by contracting with f.
+    On pure tensors:
+      annihilationFun f n (⨂ₛ j, g j) = ∑_j ⟨f, g j⟩ • (⨂ₛ i, g (succAbove j i)) -/
+private noncomputable def annihilationFun (f : h) (n : ℕ) :
+    Sym[ℂ]^(n + 1) h → Sym[ℂ]^n h :=
+  AddCon.lift (addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h))
+    (annihilationOnPiTensor h f n).toAddMonoidHom
+    (annihilationOnPiTensor_respects h f n)
+
 /-- The annihilation component map on sector n+1: given f ∈ h and ψ ∈ S^(n+1)(h),
-    produces √(n+1) · ⟨f| ψ⟩ ∈ S^n(h), where ⟨f| contracts with one slot.
+    contracts ψ with f across all particle slots.
 
-    Mathematically: for ψ = ψ₀ ⊗ₛ ψ₁ ⊗ₛ ... ⊗ₛ ψₙ,
-      annihilationComponent f ψ = √(n+1) · ∑_{j=0}^{n} ⟨f, ψⱼ⟩ · (⊗ₛ_{i≠j} ψᵢ) / (n+1)
-                                 = (1/√(n+1)) · ∑_{j=0}^{n} ⟨f, ψⱼ⟩ · (⊗ₛ_{i≠j} ψᵢ)
+    On generators ⨂ₛ j, g j ∈ Sym[ℂ]^(n+1) h:
+      annihilationComponent f n (⨂ₛ j, g j) =
+        ∑_{j : Fin (n+1)} ⟨f, g j⟩_h · ⨂ₛ_{i : Fin n} g (Fin.succAbove j i)
 
-    Equivalently, this is the adjoint of creationComponent f n with respect
-    to the inner products on S^n(h) and S^(n+1)(h). -/
+    This is well-defined on the symmetric quotient because the sum over all
+    contraction positions is invariant under permutations of the tensor factors.
+
+    The √(n+1) combinatorial factor from the physics convention (Reed & Simon)
+    is NOT included, matching the convention for creationComponent.
+
+    Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def annihilationComponent (f : h) (n : ℕ) :
-    BosonNParticleSpace h (n + 1) →ₗ[ℂ] BosonNParticleSpace h n :=
-  sorry
-  -- SORRY STATUS: Sector-to-sector annihilation (contraction) map
-  -- DIFFICULTY: hard
-  -- STRATEGY: Define via contraction (interior product) with f on each slot:
-  --   On generators ⨂ₛ j, g j ∈ Sym[ℂ]^(n+1) h, the annihilation is:
-  --     annihilationComponent f n (⨂ₛ j, g j) =
-  --       ∑_{j : Fin (n+1)} ⟨f, g j⟩_h · ⨂ₛ_{i : Fin n} g (Fin.succAbove j i)
-  --   where Fin.succAbove j skips position j (contraction in the j-th slot).
-  --   This is well-defined on the symmetric quotient because permuting g
-  --   permutes both the inner product factors and the remaining tprod factors,
-  --   and the sum over all positions j is invariant under permutations of g.
-  --   IMPLEMENTATION: Define a multilinear map from (Fin (n+1) → h) to Sym[ℂ]^n h
-  --   as the sum over j of (innerSL ℂ f ∘ eval j) ⊗ (tprod ∘ succAbove j).
-  --   Lift to PiTensorProduct, show it respects the SymmetricPower relation,
-  --   and factor through the quotient (same pattern as creationComponent).
-  -- BLOCKER: Requires constructing the contraction multilinear map, which
-  --   involves the inner product on h and a sum over Fin (n+1). More complex
-  --   than creation because each summand involves a different injection
-  --   Fin.succAbove j : Fin n → Fin (n+1).
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    BosonNParticleSpace h (n + 1) →ₗ[ℂ] BosonNParticleSpace h n where
+  toFun := annihilationFun h f n
+  map_add' x y := by
+    -- annihilationFun is defined via AddCon.lift, which is an AddMonoidHom.
+    exact map_add _ x y
+  map_smul' r x := by
+    induction x using AddCon.induction_on with
+    | H a =>
+      simp only [RingHom.id_apply]
+      show annihilationFun h f n ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' (r • a)) =
+           r • annihilationFun h f n ((addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h)).mk' a)
+      simp only [annihilationFun, AddCon.lift_mk']
+      exact (annihilationOnPiTensor h f n).map_smul r a
 
 /-- The annihilation component is the adjoint of the creation component:
     ⟨creationComponent f n ψ, φ⟩_{S^(n+1)} = ⟨ψ, annihilationComponent f n φ⟩_{S^n}
@@ -871,7 +993,6 @@ noncomputable def fermionicCreationComponent (f : h) (n : ℕ) :
     -- The + on FermionNParticleSpace is from Core.toNormedAddCommGroup which uses
     -- the concrete Submodule addition (definitionally equal). So mul_add applies.
     refine Subtype.ext ?_
-    simp only [AddSubmonoid.mk_add_mk, Submodule.coe_add]
     exact mul_add ((ExteriorAlgebra.ι ℂ (M := h)) f) x.val y.val
   map_smul' r x := by
     -- The smul on FermionNParticleSpace is from InnerProductSpace which uses
@@ -879,6 +1000,54 @@ noncomputable def fermionicCreationComponent (f : h) (n : ℕ) :
     refine Subtype.ext ?_
     simp only [RingHom.id_apply]
     exact Algebra.mul_smul_comm r ((ExteriorAlgebra.ι ℂ (M := h)) f) x.val
+
+/-- Left contraction (interior product) with a dual vector d maps the degree-(n+1)
+    component of the exterior algebra to the degree-n component. This is proved by
+    induction on the exterior algebra using `contractLeft_ι_mul`.
+
+    In physics: this is the fermionic annihilation acting on a single sector. -/
+private lemma contractLeft_mem_exteriorPower (d : Module.Dual ℂ h) (n : ℕ)
+    (x : FermionNParticleSpace h (n + 1)) :
+    CliffordAlgebra.contractLeft d ((x : ↥(⋀[ℂ]^(n + 1) h)).val : ExteriorAlgebra ℂ h) ∈
+    (⋀[ℂ]^n h : Submodule ℂ (ExteriorAlgebra ℂ h)) := by
+  sorry
+  -- SORRY STATUS: Grading preservation for Clifford contraction on exterior algebra
+  -- DIFFICULTY: medium
+  -- STRATEGY: Induction on x using exterior algebra generators.
+  --   Base: contractLeft d (ι a₀ * ... * ι aₙ) reduces via contractLeft_ι_mul
+  --   to d(a₀) • (ι a₁ * ... * ι aₙ) - ι a₀ * contractLeft d (ι a₁ * ... * ι aₙ).
+  --   By induction, contractLeft d (ι a₁ * ... * ι aₙ) ∈ ⋀^(n-1) h,
+  --   so ι a₀ * contractLeft d (...) ∈ ⋀^n h (by GradedMul), and the scalar term
+  --   d(a₀) • (ι a₁ * ... * ι aₙ) ∈ ⋀^n h. The sum is in ⋀^n h.
+  -- REFERENCE: Bourbaki, Algebra IX
+
+/-- The fermionic annihilation component map on sector n+1: given f ∈ h and ψ ∈ Λ^(n+1)(h),
+    produces the contraction of ψ with f, landing in Λ^n(h).
+
+    This uses `CliffordAlgebra.contractLeft` from Mathlib, which implements the interior
+    product (left contraction) on the Clifford algebra. Since `ExteriorAlgebra ℂ h` is
+    `CliffordAlgebra (0 : QuadraticForm ℂ h)`, this specializes to the exterior algebra.
+    The dual vector used is `⟨f, •⟩_h` (the inner product with f, linear in the second
+    argument via Lean/Mathlib convention).
+
+    On generators: fermionicAnnihilationComponent f n (ι a₀ ∧ ... ∧ ι aₙ) =
+      ∑_{j=0}^{n} (-1)^j ⟨f, aⱼ⟩ · (ι a₀ ∧ ... â̂ⱼ ... ∧ ι aₙ)
+
+    Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
+noncomputable def fermionicAnnihilationComponent (f : h) (n : ℕ) :
+    FermionNParticleSpace h (n + 1) →ₗ[ℂ] FermionNParticleSpace h n where
+  toFun x :=
+    let x' : ↥(⋀[ℂ]^(n + 1) h) := x
+    ⟨CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap) (x'.val : ExteriorAlgebra ℂ h),
+     contractLeft_mem_exteriorPower h ((innerSL ℂ f).toLinearMap) n x⟩
+  map_add' x y := by
+    apply Subtype.ext
+    exact map_add _ _ _
+  map_smul' r x := by
+    apply Subtype.ext
+    show CliffordAlgebra.contractLeft _ (r • (x : ↥(⋀[ℂ]^(n + 1) h)).val) =
+         r • CliffordAlgebra.contractLeft _ (x : ↥(⋀[ℂ]^(n + 1) h)).val
+    exact map_smul _ _ _
 
 /-- Fermionic creation operator c†(f) on F_-(h) for f ∈ h.
 
@@ -914,19 +1083,28 @@ noncomputable def creation (f : h) :
 
 /-- Fermionic annihilation operator c(f) on F_-(h) for f ∈ h.
 
-The adjoint of the fermionic creation operator c†(f). Removes a
-particle with wavefunction f from the antisymmetric n-particle state by
-contraction in the first slot. Satisfies c(f)|0⟩ = 0 (the vacuum contains
-no particles to annihilate).
+    (c(f)Ψ)ₙ = fermionicAnnihilationComponent f n (Ψₙ₊₁)
 
-Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
+    The annihilation operator maps each (n+1)-particle component of Ψ to the
+    n-particle sector via the interior product (left contraction) with f using
+    `CliffordAlgebra.contractLeft`. It removes a particle with wavefunction f
+    from the antisymmetric state.
+
+    Satisfies c(f)|0⟩ = 0 (the vacuum contains no particles to annihilate),
+    and together with creation satisfies the CAR: {c(f), c†(g)} = ⟨f,g⟩·I.
+
+    Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def annihilation (f : h) :
     FermiFockSpace h → FermiFockSpace h :=
-  sorry
-  -- SORRY STATUS: Fermionic annihilation operator
-  -- DIFFICULTY: medium (now that FermiFockSpace is concrete)
-  -- STRATEGY: Adjoint of fermionic creation operator, defined via
-  --   contraction with f in the first slot of Λ^(n+1)(h).
+  fun Ψ =>
+    let component : (n : ℕ) → FermionNParticleSpace h n := fun n =>
+      fermionicAnnihilationComponent h f n (Ψ.1 (n + 1))
+    ⟨component, sorry⟩
+  -- SORRY STATUS: Memℓp proof for fermionic annihilation operator output
+  -- DIFFICULTY: hard (requires domain restriction for honest treatment)
+  -- STRATEGY: Need ∑ₙ ‖(c(f)Ψ)ₙ‖² < ∞. Requires norm bound on
+  --   fermionicAnnihilationComponent. Like creation, c(f) is unbounded;
+  --   the correct domain is finite-particle states (Ψₙ = 0 for n ≫ 0).
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-- **Canonical Anti-Commutation Relations (CAR):**
