@@ -1260,8 +1260,12 @@ assert_no_sorry gramResolvent_comm_resolventAtI
 assert_no_sorry gramSqrt_comm_resolventAtI
 assert_no_sorry gramSqrt_comm_gramResolvent
 assert_no_sorry gramSqrt_gramResolvent_maps_to_domain
--- boundedTransform is defined via proved code but transitively depends on
--- sorry'd lemmas (gramSqrt_maps_to_domain, boundedTransformClm norm bound,
--- boundedTransformClm_isSelfAdjoint), so assert_no_sorry would fail.
+assert_no_sorry resolventAtI_left_inverse
+-- gramSqrt_comm_T_on_domain: proved but transitively depends on
+-- gramSqrt_maps_to_domain (sorry), so assert_no_sorry fails.
+-- boundedTransformClm_isSelfAdjoint: proved but transitively depends on
+-- gramSqrt_maps_to_domain (sorry), so assert_no_sorry fails.
+-- boundedTransform: defined via proved code but transitively depends on
+-- sorry'd lemmas (gramSqrt_maps_to_domain, boundedTransformClm norm bound).
 end PhysProof
 -- ============================================================
