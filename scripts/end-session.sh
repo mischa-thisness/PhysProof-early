@@ -1,19 +1,39 @@
 #!/bin/bash
 # end-session.sh — Complete session end pipeline
 #
+# Goals (in priority order):
+#   1. INTEGRITY: Catch regressions before they leave the session
+#   2. DOCUMENTATION: Keep journals, README, CLAUDE.md current and complete
+#   3. ENGAGING FEED: Emit a rich session recap to the live dashboard
+#   4. ACCURACY: Verify sorry-db matches reality, no false-done entries
+#
 # Pipeline:
-#   1. Sorry scan → update .sorry-db
-#   2. Reference scan → update .references-db
-#   3. Vacuous declaration check (diff vs previous session)
-#   4. Auto-generate sorry regression guards
-#   5. Update CLAUDE.md dynamic section
-#   6. Bridge .claude/sessions/ → JOURNAL/
-#   7. Git commit + push
-#   8. Dashboard sync (sorry-db + sessions + state)
-#   9. SourceHut sync (Lean + journals only)
-#  10. Emit session_end event
-#  11. Emit final context usage (session complete = 100%)
-#  12. Refresh usage limits from API
+#
+#   Phase A: Scan + integrity
+#     1. Sorry scan → .sorry-db
+#     2. Reference scan → .references-db
+#     3. Vacuous regression check
+#     4. Signature drift snapshot (catch type weakening)
+#     5. Axiom contagion check (catch new poisoned chains)
+#     6. Bridge .claude/sessions/ → JOURNAL/
+#
+#   Phase B: Documentation + artifacts
+#     7. Auto-generate sorry regression guards
+#     8. Update CLAUDE.md dynamic section
+#     9. Validate journal completeness (11 required sections)
+#    10. Sorry documentation coverage report
+#
+#   Phase C: Cleanup
+#    11. Worktree cleanup
+#
+#   Phase D: Commit + push
+#    12. Git commit + push to Forgejo
+#
+#   Phase E: Sync + emit
+#    13. Dashboard sync
+#    14. SourceHut sync
+#    15. Emit rich session recap (achievements, proofs, narrative)
+#    16. Emit usage limits
 #
 # Usage: make end MSG="session 010: prove spectrum_real"
 #        bash scripts/end-session.sh "session 010: prove spectrum_real"
@@ -30,6 +50,7 @@ if [ "$CURRENT_BRANCH" != "main" ]; then
 fi
 
 MSG=${1:-"session update"}
+START_TIME=$(date +%s)
 
 # Ensure session_end event is always emitted, even if a step fails
 cleanup_on_exit() {
@@ -44,12 +65,15 @@ cleanup_on_exit() {
 }
 trap cleanup_on_exit EXIT
 
+# Temp dir for parallel output
+TMPDIR_END=$(mktemp -d /tmp/physproof-end-XXXXXX)
+trap 'rm -rf "$TMPDIR_END"' EXIT
+
 echo "+==========================================+"
 echo "|   Session End — Full Pipeline            |"
 echo "+==========================================+"
 
-# ── 1. Sorry scan ──
-echo "-> [1/12] Scanning sorry's..."
+# Capture before-counts for diff summary
 BEFORE_DONE=$(python3 -c "
 import json
 try:
@@ -59,42 +83,6 @@ except: print(0)
 " 2>/dev/null || echo 0)
 BEFORE_DONE="${BEFORE_DONE//[!0-9]/}"; BEFORE_DONE="${BEFORE_DONE:-0}"
 
-if ! bash scripts/sorry-scan.sh 2>.sorry-scan-errors; then
-    echo "  (scan failed — see .sorry-scan-errors)"
-fi
-
-AFTER=$(python3 -c "
-import json
-with open('.sorry-db') as f:
-    s = json.load(f).get('stats', {})
-print(f\"{s.get('total',0)}|{s.get('done',0)}|{s.get('ready',0)}\")
-" 2>/dev/null || echo "0|0|0")
-IFS='|' read -r TOTAL DONE READY <<< "$AFTER"
-# Sanitize to integers (protect against non-numeric values)
-TOTAL="${TOTAL//[!0-9]/}"; TOTAL="${TOTAL:-0}"
-DONE="${DONE//[!0-9]/}"; DONE="${DONE:-0}"
-READY="${READY//[!0-9]/}"; READY="${READY:-0}"
-echo "  Sorry: $TOTAL open, $DONE done, $READY ready"
-
-# ── 2. Reference scan ──
-echo "-> [2/12] Scanning references..."
-if python3 scripts/scan-references.py 2>/dev/null; then
-    REF_STATS=$(python3 -c "
-import json
-try:
-    with open('.references-db') as f:
-        s = json.load(f).get('stats', {})
-    print(f\"{s.get('files_with_references',0)} files, {s.get('total_entries',0)} entries\")
-except: print('unknown')
-" 2>/dev/null || echo "unknown")
-    echo "  References: $REF_STATS"
-else
-    echo "  (reference scan skipped)"
-fi
-
-# ── 3. Vacuous declaration check ──
-echo "-> [3/12] Checking vacuous declarations..."
-# Get current vacuous count from .sorry-db metadata (set by previous session end)
 BEFORE_VACUOUS=$(python3 -c "
 import json
 try:
@@ -105,25 +93,134 @@ except: print(-1)
 " 2>/dev/null || echo "-1")
 BEFORE_VACUOUS="${BEFORE_VACUOUS//[!0-9-]/}"; BEFORE_VACUOUS="${BEFORE_VACUOUS:--1}"
 
-AFTER_VACUOUS=$(python3 scripts/detect-vacuous.py --json 2>/dev/null | python3 -c "
+# ══════════════════════════════════════════════════════════════════════
+# PHASE A: Scan + integrity (6 parallel jobs)
+#
+# The core integrity checks run here — BEFORE we commit, so regressions
+# are caught and reported while the session is still active.
+# ══════════════════════════════════════════════════════════════════════
+echo "-> Phase A: Scanning + integrity (6 parallel jobs)..."
+
+# 1. Sorry scan
+(
+    bash scripts/sorry-scan.sh 2>"$TMPDIR_END/sorry-scan-errors" || true
+    python3 -c "
+import json
+with open('.sorry-db') as f:
+    s = json.load(f).get('stats', {})
+print(f\"{s.get('total',0)}|{s.get('done',0)}|{s.get('ready',0)}\")
+" 2>/dev/null || echo "0|0|0"
+) > "$TMPDIR_END/sorry-stats" &
+PID_SORRY=$!
+
+# 2. Reference scan
+(
+    python3 scripts/scan-references.py 2>/dev/null && python3 -c "
+import json
+try:
+    with open('.references-db') as f:
+        s = json.load(f).get('stats', {})
+    print(f\"{s.get('files_with_references',0)} files, {s.get('total_entries',0)} entries\")
+except: print('unknown')
+" 2>/dev/null || echo "(reference scan skipped)"
+) > "$TMPDIR_END/ref-stats" &
+PID_REFS=$!
+
+# 3. Vacuous regression check
+(
+    python3 scripts/detect-vacuous.py --json 2>/dev/null | python3 -c "
 import json, sys
 try: print(json.load(sys.stdin).get('total', 0))
 except: print(0)
-" 2>/dev/null || echo "0")
-AFTER_VACUOUS="${AFTER_VACUOUS//[!0-9]/}"; AFTER_VACUOUS="${AFTER_VACUOUS:-0}"
+" 2>/dev/null || echo "0"
+) > "$TMPDIR_END/vacuous-count" &
+PID_VACUOUS=$!
 
+# 4. Signature drift snapshot — catches type weakening done during this session
+(
+    python3 scripts/signature-registry.py --summary 2>/dev/null || echo "(signature check failed)"
+) > "$TMPDIR_END/sig-drift" &
+PID_SIG_DRIFT=$!
+
+# 5. Axiom contagion — catches new sorry'd defs poisoning downstream
+(
+    python3 scripts/axiom-contagion.py --summary 2>/dev/null || echo "(contagion check failed)"
+) > "$TMPDIR_END/contagion" &
+PID_CONTAGION=$!
+
+# 6. Bridge .claude/sessions/ → JOURNAL/
+(
+    python3 scripts/bridge-journals.py 2>&1 || true
+) > "$TMPDIR_END/bridge-output" &
+PID_BRIDGE=$!
+
+# Wait for Phase A
+wait $PID_SORRY      || echo "  (sorry scan failed)"
+wait $PID_REFS       || echo "  (reference scan failed)"
+wait $PID_VACUOUS    || echo "  (vacuous check failed)"
+wait $PID_SIG_DRIFT  || echo "  (signature drift failed)"
+wait $PID_CONTAGION  || echo "  (contagion check failed)"
+wait $PID_BRIDGE     || echo "  (journal bridge failed)"
+
+# Read Phase A results
+IFS='|' read -r TOTAL DONE READY < "$TMPDIR_END/sorry-stats" || { TOTAL=0; DONE=0; READY=0; }
+TOTAL="${TOTAL//[!0-9]/}"; TOTAL="${TOTAL:-0}"
+DONE="${DONE//[!0-9]/}"; DONE="${DONE:-0}"
+READY="${READY//[!0-9]/}"; READY="${READY:-0}"
+
+REF_STATS=$(cat "$TMPDIR_END/ref-stats" 2>/dev/null || echo "unknown")
+AFTER_VACUOUS=$(cat "$TMPDIR_END/vacuous-count" 2>/dev/null || echo "0")
+AFTER_VACUOUS="${AFTER_VACUOUS//[!0-9]/}"; AFTER_VACUOUS="${AFTER_VACUOUS:-0}"
+SIG_DRIFT_OUT=$(cat "$TMPDIR_END/sig-drift" 2>/dev/null || echo "")
+CONTAGION_OUT=$(cat "$TMPDIR_END/contagion" 2>/dev/null || echo "")
+
+NEW_PROOFS=$((DONE - BEFORE_DONE))
+echo "  Sorry: $TOTAL open, $DONE done (+$NEW_PROOFS this session), $READY ready"
+echo "  References: $REF_STATS"
+
+# ── Integrity gate: halt on CRITICAL regressions ──
+INTEGRITY_WARNINGS=0
+
+# Vacuous regression
 if [ "$BEFORE_VACUOUS" = "-1" ]; then
-    echo "  Vacuous: $AFTER_VACUOUS (no baseline — first run)"
-elif [ "$AFTER_VACUOUS" -gt "$BEFORE_VACUOUS" ]; then
-    echo "  WARNING: New vacuous declarations detected ($BEFORE_VACUOUS -> $AFTER_VACUOUS)"
-    python3 scripts/detect-vacuous.py 2>/dev/null | grep -E "CRITICAL|HIGH|MEDIUM" | head -10 | sed 's/^/    /' || true
-elif [ "$AFTER_VACUOUS" -lt "$BEFORE_VACUOUS" ]; then
-    echo "  Vacuous: $AFTER_VACUOUS (reduced from $BEFORE_VACUOUS)"
+    echo "  Vacuous: $AFTER_VACUOUS (first baseline)"
+elif [ "$AFTER_VACUOUS" -gt "$BEFORE_VACUOUS" ] 2>/dev/null; then
+    echo "  !! VACUOUS REGRESSION: $BEFORE_VACUOUS -> $AFTER_VACUOUS"
+    python3 scripts/detect-vacuous.py 2>/dev/null | grep -E "CRITICAL|HIGH|MEDIUM" | head -10 | sed 's/^/     /' || true
+    INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
+elif [ "$AFTER_VACUOUS" -lt "$BEFORE_VACUOUS" ] 2>/dev/null; then
+    echo "  Vacuous: $AFTER_VACUOUS (improved from $BEFORE_VACUOUS)"
 else
     echo "  Vacuous: $AFTER_VACUOUS (unchanged)"
 fi
 
-# Store current count in .sorry-db for next session
+# Signature drift — any drift is a warning
+if echo "$SIG_DRIFT_OUT" | grep -qi "CRITICAL\|true_injection\|trivial_injection"; then
+    echo "  !! SIGNATURE DRIFT DETECTED:"
+    echo "$SIG_DRIFT_OUT" | grep -iE "CRITICAL|true_injection|trivial_injection|condition_removed" | head -5 | sed 's/^/     /'
+    INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
+elif echo "$SIG_DRIFT_OUT" | grep -qi "drift\|changed\|weakened"; then
+    echo "  Signatures: $(echo "$SIG_DRIFT_OUT" | head -1)"
+else
+    echo "  Signatures: stable"
+fi
+
+# Contagion — report new chains
+if echo "$CONTAGION_OUT" | grep -qi "milestone.*POISONED\|new.*chain"; then
+    echo "  !! NEW CONTAGION:"
+    echo "$CONTAGION_OUT" | grep -i "POISONED\|new" | head -3 | sed 's/^/     /'
+    INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
+else
+    echo "  Contagion: $(echo "$CONTAGION_OUT" | head -1)"
+fi
+
+if [ "$INTEGRITY_WARNINGS" -gt 0 ]; then
+    echo ""
+    echo "  *** $INTEGRITY_WARNINGS INTEGRITY WARNING(S) — review before next session ***"
+    echo ""
+fi
+
+# Store vacuous count in .sorry-db for next session's baseline
 python3 -c "
 import json
 try:
@@ -134,66 +231,183 @@ try:
     db['meta']['vacuous_count'] = $AFTER_VACUOUS
     with open('.sorry-db', 'w') as f:
         json.dump(db, f, indent=2)
-except Exception as e:
-    print(f'  (vacuous count save failed: {e})')
+except: pass
 " 2>/dev/null || true
 
-# ── 4. Auto-generate sorry guards ──
-echo "-> [4/12] Updating sorry regression guards..."
-GUARD_OUTPUT=$(python3 scripts/generate-guards.py 2>&1)
+# ══════════════════════════════════════════════════════════════════════
+# PHASE B: Documentation + artifacts (parallel)
+#
+# Generate guards, update docs, validate journal quality.
+# ══════════════════════════════════════════════════════════════════════
+echo "-> Phase B: Documentation + artifacts..."
+
+# 7. Sorry regression guards
+(
+    python3 scripts/generate-guards.py 2>&1
+) > "$TMPDIR_END/guard-output" &
+PID_GUARDS=$!
+
+# 8. Update CLAUDE.md + README.md
+(
+    BUILD_STATUS=clean bash scripts/update-claude-context.sh 2>&1
+) > "$TMPDIR_END/claude-update" &
+PID_CLAUDE=$!
+
+# 9. Journal completeness validation
+(
+    LATEST=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+    if [ -z "$LATEST" ]; then
+        echo "NO_JOURNAL"
+    else
+        python3 -c "
+import re, sys
+
+REQUIRED = [
+    'Goal',
+    'What we proved',
+    'Sorry status changes',
+    'What should happen next',
+    'What worked',
+    'Proof patterns discovered',
+    'Difficulty calibration',
+    'Files modified',
+    'How this connects to the mass gap',
+]
+
+with open('$LATEST') as f:
+    content = f.read()
+
+found = []
+missing = []
+for section in REQUIRED:
+    # Match heading with optional parenthetical suffix
+    pattern = r'^## ' + re.escape(section)
+    if re.search(pattern, content, re.MULTILINE):
+        found.append(section)
+    else:
+        # Try common variants
+        variants = {
+            'What we proved': ['What I proved', 'Progress'],
+            'What should happen next': ['Next session should', 'Next session'],
+            'What worked': [\"What worked / what didn't\", \"What didn't work\"],
+            'How this connects to the mass gap': ['Mass gap', 'It from Bit'],
+            'Sorry status changes': ['Sorry status'],
+        }
+        matched = False
+        for v in variants.get(section, []):
+            if re.search(r'^## ' + re.escape(v), content, re.MULTILINE):
+                found.append(section)
+                matched = True
+                break
+        if not matched:
+            missing.append(section)
+
+print(f'{len(found)}/{len(REQUIRED)} sections present')
+if missing:
+    print('MISSING: ' + ', '.join(missing))
+else:
+    print('COMPLETE')
+" 2>/dev/null || echo "(journal check failed)"
+    fi
+) > "$TMPDIR_END/journal-check" &
+PID_JOURNAL=$!
+
+# 10. Sorry documentation coverage
+(
+    python3 scripts/sorry-doc-audit.py --summary 2>/dev/null || echo "(sorry doc audit failed)"
+) > "$TMPDIR_END/sorry-docs" &
+PID_SORRY_DOCS=$!
+
+# Wait for Phase B
+wait $PID_GUARDS    || echo "  (guard generation failed)"
+wait $PID_CLAUDE    || echo "  (CLAUDE.md update failed)"
+wait $PID_JOURNAL   || echo "  (journal check failed)"
+wait $PID_SORRY_DOCS || echo "  (sorry docs failed)"
+
+# Report Phase B
+GUARD_OUTPUT=$(cat "$TMPDIR_END/guard-output" 2>/dev/null || echo "")
 GUARD_COUNT=$(echo "$GUARD_OUTPUT" | grep -oP 'Inserted \K\d+' || echo "0")
-if [ "$GUARD_COUNT" -gt 0 ]; then
-    echo "  Inserted $GUARD_COUNT new assert_no_sorry guards"
-    echo "$GUARD_OUTPUT" | grep "^  " | head -5 | sed 's/^/  /'
+if [ "$GUARD_COUNT" -gt 0 ] 2>/dev/null; then
+    echo "  Guards: inserted $GUARD_COUNT new assert_no_sorry"
 else
-    echo "  Guards up to date"
+    echo "  Guards: up to date"
 fi
 
-# ── 5. Update CLAUDE.md ──
-echo "-> [5/12] Updating CLAUDE.md..."
-# Pass BUILD_STATUS=clean to avoid re-running lake build after guard generation
-# (guards may have introduced errors that weren't in the session's actual build)
-if BUILD_STATUS=clean bash scripts/update-claude-context.sh 2>.claude-update-errors; then
-    echo "  ✅ CLAUDE.md updated"
+CLAUDE_OUTPUT=$(cat "$TMPDIR_END/claude-update" 2>/dev/null || echo "")
+if echo "$CLAUDE_OUTPUT" | grep -q "updated"; then
+    echo "  CLAUDE.md + README.md: updated"
 else
-    echo "  ⚠ CLAUDE.md update failed — see .claude-update-errors"
-    cat .claude-update-errors | head -5 | sed 's/^/    /'
+    echo "  CLAUDE.md: $(echo "$CLAUDE_OUTPUT" | head -1)"
 fi
 
-# ── 6. Bridge sessions + verify journal exists ──
-echo "-> [6/12] Bridging session journals..."
-python3 scripts/bridge-journals.py 2>&1 | head -5 | sed 's/^/  /' || true
+JOURNAL_CHECK=$(cat "$TMPDIR_END/journal-check" 2>/dev/null || echo "")
+if echo "$JOURNAL_CHECK" | grep -q "COMPLETE"; then
+    echo "  Journal: $(echo "$JOURNAL_CHECK" | head -1) — complete"
+elif echo "$JOURNAL_CHECK" | grep -q "MISSING"; then
+    echo "  Journal: $(echo "$JOURNAL_CHECK" | head -1)"
+    echo "    $(echo "$JOURNAL_CHECK" | grep MISSING | head -1)"
+elif echo "$JOURNAL_CHECK" | grep -q "NO_JOURNAL"; then
+    echo "  ⚠ Journal: not found for this session"
+else
+    echo "  Journal: $(echo "$JOURNAL_CHECK" | head -1)"
+fi
 
+SORRY_DOCS_OUT=$(cat "$TMPDIR_END/sorry-docs" 2>/dev/null || echo "")
+echo "  Sorry docs: $(echo "$SORRY_DOCS_OUT" | head -1)"
+
+# ══════════════════════════════════════════════════════════════════════
+# PHASE C: Cleanup
+# ══════════════════════════════════════════════════════════════════════
+echo "-> Phase C: Cleanup..."
+
+# Worktree cleanup
+WORKTREE_COUNT=0
+while IFS= read -r wt_path; do
+    [ -z "$wt_path" ] && continue
+    git worktree remove --force "$wt_path" 2>/dev/null || rm -rf "$wt_path"
+    WORKTREE_COUNT=$((WORKTREE_COUNT + 1))
+done < <(git worktree list 2>/dev/null | grep '\.claude/worktrees/' | awk '{print $1}')
+
+# Clean orphaned worktree branches
+BRANCH_COUNT=0
+while IFS= read -r branch; do
+    [ -z "$branch" ] && continue
+    branch=$(echo "$branch" | xargs)
+    git branch -D "$branch" 2>/dev/null && BRANCH_COUNT=$((BRANCH_COUNT + 1))
+done < <(git branch 2>/dev/null | grep 'worktree-agent')
+
+if [ "$WORKTREE_COUNT" -gt 0 ] || [ "$BRANCH_COUNT" -gt 0 ]; then
+    echo "  Cleaned $WORKTREE_COUNT worktrees, $BRANCH_COUNT branches"
+else
+    echo "  No stale worktrees"
+fi
+
+# Journal stub generation if needed
 LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
 if [ -n "$LATEST_JOURNAL" ]; then
-    echo "  Latest: $LATEST_JOURNAL ($(wc -c < "$LATEST_JOURNAL" | tr -d ' ') bytes)"
-fi
+    LATEST_SID_RAW=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "0")
+    LATEST_SID=$((10#$LATEST_SID_RAW))
+    EXPECTED_SID=$((LATEST_SID + 1))
+    EXPECTED_PADDED=$(printf "%03d" "$EXPECTED_SID")
+    EXPECTED_JOURNAL="JOURNAL/session-${EXPECTED_PADDED}.md"
 
-# Determine expected session number from start-session's numbering
-LATEST_SID_RAW=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "0")
-# Strip leading zeros to avoid octal interpretation (076 → 76)
-LATEST_SID=$((10#$LATEST_SID_RAW))
-EXPECTED_SID=$((LATEST_SID + 1))
-EXPECTED_PADDED=$(printf "%03d" "$EXPECTED_SID")
-EXPECTED_JOURNAL="JOURNAL/session-${EXPECTED_PADDED}.md"
-
-# Check the journal was written this session (within last 2 hours)
-if [ -n "$LATEST_JOURNAL" ]; then
     JOURNAL_AGE=$(( $(date +%s) - $(stat -c%Y "$LATEST_JOURNAL" 2>/dev/null || echo 0) ))
     if [ "$JOURNAL_AGE" -gt 7200 ] && [ ! -f "$EXPECTED_JOURNAL" ]; then
-        echo "  ⚠ No journal found for session ${EXPECTED_SID} — auto-generating stub..."
+        echo "  ⚠ Auto-generating journal stub for session ${EXPECTED_SID}..."
         bash scripts/generate-journal-stub.sh "$EXPECTED_SID" 2>&1 | sed 's/^/    /'
-        # Refresh LATEST_JOURNAL after generation
         LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
-        echo "  ✅ Stub journal generated: $EXPECTED_JOURNAL"
     fi
 fi
 
-# ── 7. Git commit + push ──
-echo "-> [7/12] Committing..."
-git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db JOURNAL/ JOURNAL/session-*.md scripts/ dashboard/ dashboard-v2/ \
+# ══════════════════════════════════════════════════════════════════════
+# PHASE D: Commit + push
+# ══════════════════════════════════════════════════════════════════════
+echo "-> Phase D: Committing + pushing..."
+git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db .references-db .contagion-db \
+    .signature-registry JOURNAL/ JOURNAL/session-*.md scripts/ dashboard/ dashboard-v2/ \
     Makefile lakefile.toml lean-toolchain PhysProof.lean README.md .gitignore \
-    .claude/sessions/ docs/ .devlog/ 2>/dev/null || true
+    .claude/sessions/ docs/ .devlog/ Linter.lean 2>/dev/null || true
+
 COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && echo "  Committed" || {
     if echo "$COMMIT_OUTPUT" | grep -q "nothing to commit"; then
         echo "  (nothing to commit)"
@@ -203,60 +417,171 @@ COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && echo "  Committed" || {
     fi
 }
 
-echo "-> [7b/12] Pushing to Forgejo..."
 if git push origin main 2>&1; then
-    echo "  ✅ Forgejo pushed ($(git rev-parse --short HEAD))"
+    echo "  Forgejo: pushed ($(git rev-parse --short HEAD))"
 else
-    echo "  ❌ Forgejo push failed"
+    echo "  Forgejo: push failed"
 fi
 
-# ── 8. Dashboard sync ──
-echo "-> [8/12] Syncing dashboard..."
-SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
+# ══════════════════════════════════════════════════════════════════════
+# PHASE E: Sync + emit rich session recap
+#
+# The session_end event should tell a STORY — what was achieved, what
+# was discovered, what the key insight was. Observers watching the live
+# dashboard should feel the session's impact.
+# ══════════════════════════════════════════════════════════════════════
+echo "-> Phase E: Syncing + emitting..."
 
-# Verify dashboard state matches local
-DASH_HASH=$(curl -s "${PHYSPROOF_DASH_URL:-https://physproof.thisness.us}/api/state" 2>/dev/null | python3 -c "import json,sys; print(json.load(sys.stdin).get('state',{}).get('git_hash','?'))" 2>/dev/null || echo "?")
-LOCAL_HASH=$(git rev-parse --short HEAD)
-if [ "$DASH_HASH" = "$LOCAL_HASH" ]; then
-    echo "  ✅ Dashboard hash matches local ($LOCAL_HASH)"
-else
-    echo "  ⚠ Dashboard hash ($DASH_HASH) ≠ local ($LOCAL_HASH) — re-syncing..."
-    SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>/dev/null || true
-fi
-
-# ── 9. SourceHut sync ──
-echo "-> [9/12] Syncing to SourceHut..."
-if bash scripts/sync-sourcehut.sh 2>&1 | sed 's/^/  /'; then
-    echo "  ✅ SourceHut synced"
-else
-    echo "  ❌ SourceHut sync failed"
-fi
-
-# ── 10. Emit session_end + final gauge readings ──
-echo "-> [10/12] Emitting session_end..."
-# Extract session ID from latest journal filename
 SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
-bash scripts/emit.sh session_end "$SID" "$MSG" 2>/dev/null || true
 
-# ── 11. Emit final context usage ──
-echo "-> [11/12] Emitting final context usage..."
-# Don't hardcode 100% — the session may end early. Skip emission to preserve
-# the last accurate context reading emitted during the session.
-echo "  (skipped — using last in-session emission)"
+# Build a rich session recap message for the live feed
+SESSION_RECAP=$(python3 -c "
+import re, glob
 
-# ── 12. Refresh usage limits from API ──
-echo "-> [12/12] Emitting usage limits..."
-bash scripts/emit-stats.sh 2>/dev/null || true
+new_proofs = $NEW_PROOFS
+total_done = $DONE
+total_open = $TOTAL
 
-# ── Summary ──
-NEW_PROOFS=$((DONE - BEFORE_DONE))
+# Extract proved theorems from sorry status changes (cleanest source)
+proved_names = []
+journals = sorted(glob.glob('JOURNAL/session-*.md'), reverse=True)
+if journals:
+    with open(journals[0]) as f:
+        content = f.read()
+    m = re.search(r'## Sorry status changes?\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
+    if m:
+        for line in m.group(1).split('\n'):
+            if '**done**' in line or '→ done' in line:
+                nm = re.search(r'\x60([a-zA-Z_][a-zA-Z0-9_.]*)\x60', line)
+                if nm:
+                    proved_names.append(nm.group(1))
+
+# Extract goal for narrative context
+goal = ''
+if journals:
+    gm = re.search(r'^## Goal\s*\n(.+)', content, re.MULTILINE)
+    if gm:
+        goal = gm.group(1).strip()[:100]
+
+# Build the recap — this goes to the live dashboard feed
+parts = []
+if new_proofs > 0:
+    parts.append(f'{new_proofs} proved')
+    if proved_names:
+        named = proved_names[:5]
+        parts.append(': ' + ', '.join(named))
+        if len(proved_names) > 5:
+            parts.append(f' (+{len(proved_names) - 5} more)')
+elif goal:
+    parts.append(goal)
+else:
+    parts.append('session complete')
+
+parts.append(f'. {total_open} open, {total_done} done')
+
+print(''.join(parts)[:500])
+" 2>/dev/null || echo "$MSG")
+
+# Parallel: dashboard sync, SourceHut sync, session recap emit, usage stats
+(
+    SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1
+) > "$TMPDIR_END/dashboard-sync" &
+PID_DASH=$!
+
+(
+    bash scripts/sync-sourcehut.sh 2>&1
+) > "$TMPDIR_END/sourcehut-sync" &
+PID_SRHT=$!
+
+bash scripts/emit.sh session_end "$SID" "$SESSION_RECAP" 2>/dev/null &
+PID_EMIT_END=$!
+
+bash scripts/emit-stats.sh 2>/dev/null &
+PID_EMIT_STATS=$!
+
+# If proofs were made, emit individual proved events for the feed
+if [ "$NEW_PROOFS" -gt 0 ]; then
+    python3 -c "
+import json, re, glob, subprocess, os
+
+journals = sorted(glob.glob('JOURNAL/session-*.md'), reverse=True)
+if not journals:
+    exit()
+with open(journals[0]) as f:
+    content = f.read()
+
+# Find sorry status changes: name → done
+m = re.search(r'## Sorry status changes?\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
+if not m:
+    exit()
+
+emit = os.path.join(os.path.dirname(os.path.abspath('$0')), 'scripts', 'emit.sh')
+for line in m.group(1).split('\n'):
+    if '**done**' in line or '→ done' in line:
+        nm = re.search(r'\`([^\`]+)\`', line)
+        if nm:
+            name = nm.group(1)
+            # Extract approach if present (text after the status marker)
+            approach = ''
+            am = re.search(r'(?:\*\*done\*\*|→ done)[^—]*—\s*(.*)', line)
+            if am:
+                approach = am.group(1).strip()[:200]
+            msg = f'{name} proved'
+            if approach:
+                msg += f': {approach}'
+            subprocess.run([emit, 'proved', name, msg],
+                          timeout=5, capture_output=True)
+" 2>/dev/null || true &
+PID_EMIT_PROOFS=$!
+fi
+
+# Wait for network operations
+wait $PID_DASH       || echo "  (dashboard sync failed)"
+wait $PID_SRHT       || echo "  (SourceHut sync failed)"
+wait $PID_EMIT_END   || true
+wait $PID_EMIT_STATS || true
+[ -n "${PID_EMIT_PROOFS:-}" ] && wait $PID_EMIT_PROOFS 2>/dev/null || true
+
+# Report Phase E
+DASH_OUTPUT=$(cat "$TMPDIR_END/dashboard-sync" 2>/dev/null || echo "")
+if echo "$DASH_OUTPUT" | grep -q "Dashboard synced"; then
+    echo "  Dashboard: synced"
+else
+    echo "  Dashboard: $(echo "$DASH_OUTPUT" | grep -E '✅|❌' | head -1 || echo 'check failed')"
+fi
+
+SRHT_OUTPUT=$(cat "$TMPDIR_END/sourcehut-sync" 2>/dev/null || echo "")
+if echo "$SRHT_OUTPUT" | grep -q "synced\|up to date"; then
+    echo "  SourceHut: synced"
+else
+    echo "  SourceHut: $(echo "$SRHT_OUTPUT" | tail -1)"
+fi
+
+echo "  Live feed: $SESSION_RECAP"
+
+# Kill sysmetrics daemon (no longer needed after session ends)
+pkill -f 'emit-sysmetrics.py' 2>/dev/null && echo "  Sysmetrics: daemon stopped" || true
+
+# ══════════════════════════════════════════════════════════════════════
+# SUMMARY
+# ══════════════════════════════════════════════════════════════════════
+END_TIME=$(date +%s)
+ELAPSED=$((END_TIME - START_TIME))
+
 echo ""
 echo "+==========================================+"
-echo "|   Session Complete                       |"
+echo "|   Session $SID Complete    (${ELAPSED}s)          |"
 echo "+==========================================+"
-echo "|   Sorry:  $(printf '%-32s' "$TOTAL open")|"
+echo "|                                          |"
 if [ "$NEW_PROOFS" -gt 0 ]; then
-echo "|   Proved: $(printf '%-32s' "$NEW_PROOFS new this session")|"
+echo "|   Proved: $(printf '%-30s' "$NEW_PROOFS new this session")|"
 fi
-echo "|   Ready:  $(printf '%-32s' "$READY targets for next session")|"
+echo "|   Done:   $(printf '%-30s' "$DONE (of $((TOTAL + DONE)))")|"
+echo "|   Open:   $(printf '%-30s' "$TOTAL remaining")|"
+echo "|   Ready:  $(printf '%-30s' "$READY for next session")|"
+if [ "$INTEGRITY_WARNINGS" -gt 0 ]; then
+echo "|                                          |"
+echo "|   ⚠ $INTEGRITY_WARNINGS integrity warning(s)               |"
+fi
+echo "|                                          |"
 echo "+==========================================+"

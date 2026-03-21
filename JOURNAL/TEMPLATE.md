@@ -1,13 +1,21 @@
-# Session NNN — YYYY-MM-DD (witty relevant blub)
+# Session NNN — YYYY-MM-DD (one-line flavor: "the Fock space diamond falls", "Lagrangian goes sorry-free")
 
 ## Goal
-What sorry you targeted and why
+What sorry you targeted, WHY it matters (what it unblocks, where it sits on the critical path),
+and what your strategy was going in. One paragraph, not a list.
 
 ## What we proved
-Theorems completed with strategy summaries
+For each proof: the theorem name, the key insight that made it work, the approach (2-3 sentences),
+and how many lines it took. For parallel sessions, organize by agent with module names.
+
+Not: "- `theorem_name` — proved"
+But: "- `hermiteFunction_orthonormal` — Hermite functions form an orthonormal system. Proved by
+      induction: base case uses Gaussian integral normalization, inductive step uses ladder operator
+      commutation relations (a†φₙ = √(n+1)φₙ₊₁). The key was that inner product symmetry lets us
+      reduce to a 1D recursion. 80 lines."
 
 ## What we advanced but didn't complete
-Work-in-progress: partial proofs, blockers, proof sketches left as sorry
+Partial progress with SPECIFIC blockers. Not "stuck on X" but "X needs Y which needs Z because..."
 
 ## Session audit (13 dimensions)
 Report results from ALL integrity checks. Copy the summary lines from the session
@@ -33,10 +41,18 @@ Format:
 Manual observations: translation fidelity, simp health, typeclass diamonds.
 
 ## Sorry status changes
-Which sorrys changed status: open->done, open->stuck, new->open, etc.
+Which sorrys changed status, with scanner counts:
+- `theorem_name`: open → **done** (Agent N, approach summary)
+- `other_theorem`: open → stuck (blocker: specific reason)
 
-## Next session should
-Concrete next steps with specific proof strategies that multiple agents can run concurrently (without interfering with dependencies)
+Scanner: NNN open, NNN done (+N this session)
+
+## What should happen next
+Concrete next steps with specific proof strategies. For each target:
+1. The sorry name and file
+2. WHY it's the right next target (what it unblocks)
+3. A concrete strategy (which Mathlib lemmas, which approach)
+4. Expected difficulty (easy/medium/hard) and estimated lines
 
 ## What worked / what didn't
 Approaches that succeeded vs failed — technical details future sessions need
@@ -98,17 +114,27 @@ List of files changed with brief description
 
 ## The strange thing we learned
 Something surprising or counterintuitive from this session, explained so a
-curious high schooler could follow it. The best entries reveal why math isn't
+curious person could follow it. The best entries reveal why formalization isn't
 what people think it is — why a "trivial" fact takes 100 lines, why two things
 that sound the same are secretly different, why a field of physics turns on a
 single definition getting its types right.
 
+Examples from past sessions:
+- "Symmetric ≠ self-adjoint for unbounded operators. In finite dimensions they're
+  the same. In infinite dimensions, the domain of T* can be strictly larger than
+  the domain of T, even when T is symmetric. This is why quantum mechanics needs
+  von Neumann's deficiency theory — not all observables are what they seem."
+- "The Hodge star ★ applied twice gives (-1)^{k(n-k)} times identity — but only
+  on PURE k-forms. On mixed-grade forms it's meaningless. We had a theorem that
+  claimed it held for all forms. Lean caught us: the type signature literally
+  cannot express the statement without restricting to a fixed grade."
+
 ## How this connects to the mass gap
 One paragraph: how does today's work pull the thread toward the Yang-Mills
-millennium problem? Even tiny steps connect. A band gap in a crystal lattice
-IS a mass gap applied to a simpler operator. A Maxwell action IS Yang-Mills
-with G = U(1). A bounded transform lets an infinite-dimensional monster
-masquerade as something tame. Draw the line from today to the million dollars.
+millennium problem? Even tiny steps connect. Draw the line from today's proofs
+to the million dollars. Not "this is important" but HOW it connects — through
+which intermediary theorems, which mathematical structures, which physical
+phenomena.
 
 ## It from Bit
 Wheeler's question: does every physical quantity derive from yes-no questions?

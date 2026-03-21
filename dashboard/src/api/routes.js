@@ -207,7 +207,19 @@ export async function handleApiRequest(request, env, path, url) {
           };
           if (idx >= 0) { sessions[idx] = entry; } else { sessions.push(entry); }
         }
-        sessions.sort(function(a, b) { return String(a.id).localeCompare(String(b.id)); });
+        // Deduplicate: if both padded and unpadded IDs exist (e.g. "079" and "79"), keep only the padded one
+        const seen = new Map();
+        for (const s of sessions) {
+          const numKey = String(parseInt(s.id, 10));
+          const existing = seen.get(numKey);
+          if (!existing || String(s.id).length >= String(existing.id).length) {
+            seen.set(numKey, s);
+          }
+        }
+        const deduped = Array.from(seen.values());
+        sessions.length = 0;
+        sessions.push(...deduped);
+        sessions.sort(function(a, b) { return parseInt(a.id, 10) - parseInt(b.id, 10); });
         await env.PHYSPROOF.put("sessions", JSON.stringify(sessions.slice(-100)));
         return Response.json({ ok: true, count: entries.length }, { headers: apiHeaders });
       }

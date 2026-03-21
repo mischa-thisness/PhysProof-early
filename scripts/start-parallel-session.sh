@@ -167,13 +167,13 @@ WORKFLOW:
    - Write the proof replacing the sorry
    - Build: lake build {module}
    - If it fails, read the error, adjust, rebuild
-4. Emit events as you work:
-   ./scripts/emit.sh strategy "{target_name}" "your strategy"
-   ./scripts/emit.sh attempt "{target_name}" "what you're trying"
-   ./scripts/emit.sh error "{target_name}" "build error summary"
-   ./scripts/emit.sh insight "{target_name}" "key discovery"
-   ./scripts/emit.sh proved "{target_name}" "N lines, approach summary"
-   ./scripts/emit.sh stuck "{target_name}" "why you're stuck"
+4. Emit events throughout — aim for 3-5 events per agent:
+   ./scripts/emit.sh strategy "{target_name}" "planned approach + key Mathlib lemmas"
+   ./scripts/emit.sh discovery "{target_name}" "found key lemma: Name — why it matters"
+   ./scripts/emit.sh proved "{target_name}" "N lines, approach + the key insight"
+   ./scripts/emit.sh stuck "{target_name}" "specific blocker: what failed and why"
+   ./scripts/emit.sh pivot "{target_name}" "strategy A failed because X, switching to Y"
+   ./scripts/emit.sh insight "{target_name}" "physics insight or unexpected finding"
 5. After all targets attempted, report results:
    - Which sorrys you proved (with line counts and approach)
    - Which you couldn't prove (with specific blockers)

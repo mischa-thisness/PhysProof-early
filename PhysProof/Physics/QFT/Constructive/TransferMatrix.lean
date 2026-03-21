@@ -51,27 +51,6 @@ essential for the OS reconstruction to work.
 * `partitionFunction` -- Z = Tr(T^{N_t}) as a Euclidean path integral
 -/
 
-/- REFERENCES
-PAPER: Kogut & Susskind 1975
-  url: https://doi.org/10.1103/PhysRevD.11.395
-  "Hamiltonian formulation of Wilson's lattice gauge theories — transfer matrix connecting Euclidean and Hamiltonian formulations"
-
-TEXTBOOK: Montvay & Munster, Quantum Fields on a Lattice
-  url: https://doi.org/10.1017/CBO9780511470783
-  "Ch. 5: transfer matrix, temporal gauge, Hamiltonian limit, and the connection Z = Tr(T^N)"
-
-TEXTBOOK: Creutz, Quarks, Gluons and Lattices
-  "Ch. 8: transfer matrix method, Hilbert space on a time slice, and extraction of the spectrum"
-
-TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
-  url: https://doi.org/10.1007/978-1-4612-4728-9
-  "Ch. 6, 18: transfer matrix, reflection positivity, and the OS reconstruction from lattice data"
-
-PAPER: Kogut 1979
-  url: https://doi.org/10.1103/RevModPhys.51.659
-  "Section IV.A: transfer matrix construction, spatial lattice Hilbert space L^2(G^links, Haar)"
--/
-
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -265,6 +244,40 @@ theorem transferMatrix_kernel_le_one (L : ℕ) (β : ℝ)
   rw [Real.exp_le_one_iff]
   linarith [hS U V]
 
+omit [Group G] [TopologicalSpace G] [CompactSpace G] [IsTopologicalGroup G]
+  [MeasurableSpace G] in
+/-- The transfer matrix kernel is non-negative as a real number.
+
+    This is the weak version of `transferMatrix_kernel_real_pos`, useful when
+    non-negativity (rather than strict positivity) suffices — e.g., for
+    positivity of sums and integrals involving the kernel.
+
+    Reference: immediate from exp(x) > 0 for all real x. -/
+theorem transferMatrix_kernel_nonneg_real (L : ℕ) (β : ℝ)
+    (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) →
+                      (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ)
+    (U V : Fin ((d - 1) * L ^ (d - 1)) → G) :
+    0 ≤ Real.exp (-β * temporalAction U V) :=
+  le_of_lt (Real.exp_pos _)
+
+omit [Group G] [TopologicalSpace G] [CompactSpace G] [IsTopologicalGroup G]
+  [MeasurableSpace G] in
+/-- Product of two transfer matrix kernels is the kernel with summed actions.
+
+    exp(-β * S₁) * exp(-β * S₂) = exp(-β * (S₁ + S₂))
+
+    This factorization is the key reason the partition function Z = Tr(T^{N_t})
+    equals the Euclidean path integral ∫ exp(-S_total): iterating the transfer
+    matrix N_t times produces a product of N_t kernels, one per time step,
+    whose product is exp(-β * Σ_t S_temporal(t)), i.e., exp(-S_Wilson).
+
+    Reference: Creutz, Quarks, Gluons and Lattices, Ch. 8 -/
+theorem transferMatrix_kernel_mul (β : ℝ)
+    (S₁ S₂ : ℝ) :
+    Real.exp (-β * S₁) * Real.exp (-β * S₂) = Real.exp (-β * (S₁ + S₂)) := by
+  rw [← Real.exp_add]
+  ring_nf
+
 /-- The transfer matrix is a positive operator in the OS (Osterwalder-Schrader) sense.
 
     The correct statement is: T = A† A for some bounded operator A on
@@ -304,7 +317,7 @@ theorem transferMatrix_positive (L : ℕ) (β : ℝ) (hβ : 0 < β)
   --   does NOT work: A² as an integral operator involves convolution of the kernel
   --   with itself, not pointwise squaring. The correct A is T^{1/2} from the
   --   spectral theorem for compact self-adjoint operators on L²(G^N, Haar).
-  -- WHAT'S NEEDED (6 steps, 3 proved):
+  -- WHAT'S NEEDED (10 steps, 4 proved):
   --   1. [DONE] Kernel positivity: K(U,V) > 0, proved by `transferMatrix_kernel_real_pos`
   --   2. [DONE] Kernel real-valued: K(U,V) = ofReal(exp(-β*S)),
   --      proved by `transferMatrix_kernel_eq_ofReal`
@@ -390,5 +403,7 @@ assert_no_sorry transferMatrix_kernel_eq_ofReal
 assert_no_sorry transferMatrix_kernel_real_pos
 assert_no_sorry transferMatrix_kernel_symm
 assert_no_sorry transferMatrix_kernel_le_one
+assert_no_sorry transferMatrix_kernel_nonneg_real
+assert_no_sorry transferMatrix_kernel_mul
 end PhysProof.Constructive
 -- ============================================================

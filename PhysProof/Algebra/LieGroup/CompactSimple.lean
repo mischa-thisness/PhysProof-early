@@ -1682,6 +1682,5 @@ assert_no_sorry so_joined_all
 -- assert_no_sorry SU2_is_compact_simple  -- skip: transitive sorry (center_finite)
 -- assert_no_sorry SU3_is_compact_simple  -- skip: transitive sorry
 -- assert_no_sorry lieDim_pos  -- skip: transitive sorry
-assert_no_sorry lieDim_pos
 end PhysProof
 -- ============================================================

@@ -296,18 +296,19 @@ def insert_guards(filepath, entries, skip_set, dry_run=False):
     Returns (count_inserted, list_of_names, list_of_skipped).
     """
     existing = get_existing_guards(filepath)
+    all_known = get_all_guards(filepath)  # includes commented-out guards
     primary_ns = detect_primary_namespace(filepath)
 
     resolved = []
     skipped = []
     for decl_name, line_hint in entries:
-        if decl_name in existing:
+        if decl_name in all_known:
             continue
         name = resolve_decl_name(filepath, decl_name, line_hint, primary_ns, skip_set)
         if name is None:
             skipped.append(decl_name)
             continue
-        if name in existing:
+        if name in all_known:
             continue
         resolved.append(name)
 

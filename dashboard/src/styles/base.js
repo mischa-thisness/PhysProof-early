@@ -67,11 +67,12 @@ body {
 .pp-progress-pct { font-size: 10px; color: var(--text2); font-weight: 600; }
 @keyframes node-pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.7; } }
 @keyframes proven-glow { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
-@keyframes node-spin-color { 0%,100% { opacity: 0.5; } 50% { opacity: 1.0; } }
+@keyframes node-spin-color { 0% { fill: #FF4444; } 17% { fill: #FF8822; } 33% { fill: #FFCC00; } 50% { fill: #22DD77; } 67% { fill: #3399FF; } 83% { fill: #AA55FF; } 100% { fill: #FF4444; } }
+@keyframes node-glow-rainbow { 0% { stroke: #FF4444; filter: drop-shadow(0 0 43px #FF4444); } 17% { stroke: #FF8822; filter: drop-shadow(0 0 43px #FF8822); } 33% { stroke: #FFCC00; filter: drop-shadow(0 0 43px #FFCC00); } 50% { stroke: #22DD77; filter: drop-shadow(0 0 43px #22DD77); } 67% { stroke: #3399FF; filter: drop-shadow(0 0 43px #3399FF); } 83% { stroke: #AA55FF; filter: drop-shadow(0 0 43px #AA55FF); } 100% { stroke: #FF4444; filter: drop-shadow(0 0 43px #FF4444); } }
 @keyframes rainbow-flow { 0%,100% { opacity: 0.7; } 50% { opacity: 1.0; } }
 
 /* === Logo Tooltip === */
-.logo-wrap { position: relative; cursor: pointer; flex-shrink: 0; }
+.logo-wrap { position: relative; cursor: pointer; flex-shrink: 0; color: light-dark(#111, #eee); }
 @keyframes rainbow-border {
   0% { border-color: var(--red); }
   16% { border-color: var(--coral); }
@@ -513,12 +514,13 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .sysmetrics-label { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text3); min-width: 30px; flex-shrink: 0; }
 .sysmetrics-val { font-size: 9px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; }
 .sysmetrics-bar { flex: 1 1 0; min-width: 40px; height: 4px; background: var(--bg); border-radius: 2px; overflow: hidden; border: 1px solid var(--border); display: flex; }
-.sysmetrics-core { flex: 1 1 0; height: 10px; border-radius: 1px; min-width: 3px; }
+.sysmetrics-core { flex: 0 0 auto; width: 3px; height: 10px; border-radius: 1px; }
 .sysmetrics-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-.sysmetrics-dot-active { background: var(--green); box-shadow: 0 0 4px color-mix(in srgb, var(--green) 53%, transparent); animation: pulse-dot 2s ease-in-out infinite; }
+.sysmetrics-dot-active { background: var(--ant-cargo); box-shadow: 0 0 43px 4px var(--ant-cargo); animation: pulse-build 2s ease-in-out infinite; overflow: visible; position: relative; z-index: 1; }
+.sysmetrics-dot-agents { background: var(--green); box-shadow: 0 0 4px color-mix(in srgb, var(--green) 53%, transparent); }
 .sysmetrics-dot-lean { background: var(--blue); box-shadow: 0 0 3px color-mix(in srgb, var(--blue) 40%, transparent); }
 .sysmetrics-dot-idle { background: var(--text3); opacity: 0.3; }
-@keyframes pulse-dot { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+@keyframes pulse-build { 0%,100% { opacity:1; box-shadow: 0 0 43px 4px var(--ant-cargo); } 50% { opacity:0.7; box-shadow: 0 0 20px 2px var(--ant-cargo); } }
 .sysmetrics-modules { display: inline-flex; gap: 4px; flex-wrap: wrap; }
 .sysmetrics-module { font-size: 8px; padding: 1px 5px; background: color-mix(in srgb, var(--blue) 8%, transparent); border: 1px solid color-mix(in srgb, var(--blue) 19%, transparent); border-radius: 3px; color: var(--sysmetrics-module-text); white-space: nowrap; }
 .event { padding: 10px 16px; border-bottom: 1px solid color-mix(in srgb, var(--heading-color) 2%, transparent); transition: background .15s; }

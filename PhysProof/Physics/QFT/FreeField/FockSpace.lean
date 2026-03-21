@@ -108,27 +108,6 @@ symmetric tensor powers and exterior powers. The Fock space instances
 `lp`'s instances. Creation, annihilation, vacuum, CCR, CAR remain sorry'd.
 -/
 
-/- REFERENCES
-TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II
-  "Ch. X.7: Fock space, creation and annihilation operators, canonical commutation and anticommutation relations"
-
-TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
-  url: https://doi.org/10.1007/978-1-4612-4728-9
-  "Ch. 1-2: Fock space construction, second quantization, and the free field Hamiltonian"
-
-TEXTBOOK: Bogolubov, Logunov, Oksak & Todorov, General Principles of Quantum Field Theory
-  url: https://doi.org/10.1007/978-94-009-0491-0
-  "Ch. 5: symmetric and antisymmetric Fock spaces, Segal quantization"
-
-PAPER: Fock 1932
-  url: https://doi.org/10.1007/BF01339714
-  "Konfigurationsraum und zweite Quantelung — original construction of the Fock space for variable particle number"
-
-TEXTBOOK: Folland, Quantum Field Theory: A Tourist Guide for Mathematicians
-  url: https://bookstore.ams.org/surv-149
-  "Ch. 4: Fock space, creation/annihilation operators, and the spin-statistics connection"
--/
-
 import Mathlib
 import Mathlib.Util.AssertNoSorry
 
@@ -977,18 +956,28 @@ theorem car (f g : h) (Ψ : FermiFockSpace h) :
     which implies (ι f * (ι f * x)) = (ι f)² * x = 0 for all x. -/
 theorem pauli_exclusion (f : h) (Ψ : FermiFockSpace h) :
     creation h f (creation h f Ψ) = 0 := by
-  sorry
-  -- SORRY STATUS: Pauli exclusion principle
-  -- DIFFICULTY: easy (sector-level proof works, Fock-level needs lp extensionality)
-  -- STRATEGY: The sector-level fact is proved: for x ∈ ⋀[ℂ]^n h,
-  --   fermionicCreationComponent f (n+1) (fermionicCreationComponent f n x)
-  --   = ⟨ι f * (ι f * x.val), _⟩ = ⟨0, _⟩ = 0
-  --   by mul_assoc + ι_sq_zero + zero_mul.
-  --   The full Fock space proof requires showing all components of
-  --   creation f (creation f Ψ) are zero, using lp extensionality
-  --   (Subtype.ext + funext on the underlying function).
-  --   This is blocked by the sorry'd Memℓp proof in creation's definition.
-  -- REFERENCE: Folland, Quantum Field Theory, Ch. 4
+  -- Show all Fock space components are zero using lp extensionality.
+  -- The key identity is (ι f)² = 0 in the exterior algebra (ExteriorAlgebra.ι_sq_zero).
+  apply lp.ext; funext n
+  change (creation h f (creation h f Ψ)).1 n =
+    (0 : ↥(lp (fun n => FermionNParticleSpace h n) 2)).1 n
+  rw [lp.coeFn_zero]
+  match n with
+  | 0 => rfl  -- 0-particle component is always 0 by definition of creation
+  | 1 =>
+    -- At n=1: fermionicCreationComponent f 0 ((creation f Ψ).1 0)
+    --       = fermionicCreationComponent f 0 0 = 0 (linear map sends 0 to 0)
+    change fermionicCreationComponent h f 0 ((creation h f Ψ).1 0) = 0
+    exact map_zero _
+  | n + 2 =>
+    -- At n+2: fermionicCreationComponent f (n+1) (fermionicCreationComponent f n (Ψ.1 n))
+    -- Uses ι f * (ι f * x.val) = (ι f * ι f) * x.val = 0 * x.val = 0
+    change fermionicCreationComponent h f (n + 1)
+      (fermionicCreationComponent h f n (Ψ.1 n)) = 0
+    apply Subtype.ext
+    simp only [fermionicCreationComponent, LinearMap.coe_mk, AddHom.coe_mk]
+    rw [← mul_assoc, ExteriorAlgebra.ι_sq_zero, zero_mul]
+    rfl
 
 end FermiFockSpace
 
@@ -999,5 +988,7 @@ end PhysProof
 namespace PhysProof
 -- BoseFockSpace.vacuum transitively depends on sorry'd BosonNParticleSpace.instNormedAddCommGroup
 assert_no_sorry FermiFockSpace.ι_mul_mem_exteriorPower
+-- pauli_exclusion proof is real but transitively depends on sorry'd Memlp in creation def
+-- assert_no_sorry FermiFockSpace.pauli_exclusion
 end PhysProof
 -- ============================================================

@@ -67,7 +67,7 @@ make parallel AGENTS=6     # specify agent count
 make blueprints            # generate static HTML blueprints to docs/blueprints/
 make latex                 # generate LaTeX files to docs/latex/
 
-# Proof integrity (individual checks — 11 dimensions)
+# Proof integrity (individual checks — 13 dimensions)
 make vacuous               # scan for vacuous (True) declarations
 make vacuous-update        # scan and tag vacuous entries in .sorry-db
 make contagion             # detect axiom contagion from sorry'd definitions
@@ -80,57 +80,97 @@ make imports               # check import hygiene (nuclear/heavy/duplicate impor
 make axioms                # full axiom audit on ALL declarations (false-done detection)
 make envcheck              # environment replay via lean4checker (kernel verification)
 make proof-metrics         # measure proof term depth/complexity metrics
-make integrity             # run ALL integrity checks at once (11 checks)
+make integrity             # run ALL integrity checks at once (13 checks)
 ```
+
+### Session Lifecycle
+
+**`make session`** — Prepares a session briefing (`.session-briefing.md`). Pipeline:
+
+1. **Build** — `lake build` with caching (skips if no `.lean` files changed)
+2. **Sorry scan** — updates `.sorry-db` with dependency-aware `blocks/blocked_by` fields
+3. **Stats** — sorry counts from `.sorry-db`
+4. **13 integrity checks** — run in parallel waves:
+   - Wave 1 (8 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports
+   - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
+   - Wave 3 (overlapped): #lint
+   - Steps 5-8 (targets, git context, hypothesis, history) run concurrently with Wave 1
+5. **Lean source snapshot** — all 79 `.lean` files captured for Claude's context
+6. **Briefing assembly** — comprehensive `.session-briefing.md` with integrity results, targets ranked by dependency-weighted score, batch targets, codebase audit, git diff, hypothesis annotations, full journal archive
+
+**`make end MSG="session NNN: what was done"`** — Wraps up the session. Pipeline:
+
+- **Phase A (parallel scans):** sorry scan, reference scan, vacuous regression check, signature drift snapshot, axiom contagion check, journal bridge
+- **Phase B (parallel artifacts):** sorry regression guards (`assert_no_sorry`), CLAUDE.md + README.md update, journal completeness validation (checks for all 9 required sections), sorry documentation coverage report
+- **Phase C (cleanup):** stale worktree removal + orphan branch cleanup
+- **Phase D (commit):** `git add` all project files (including `.references-db`, `.contagion-db`, `.signature-registry`) + `git commit` + `git push origin main`
+- **Phase E (parallel sync + emit):** dashboard sync, SourceHut sync, rich session recap emit (auto-generated from journal sorry status changes — names each proved theorem), individual `proved` events for the live feed, usage limit refresh
+
+Integrity gates in Phase A catch regressions BEFORE commit:
+- `!! VACUOUS REGRESSION` — new True-typed declarations
+- `!! SIGNATURE DRIFT DETECTED` — type signatures weakened
+- `!! NEW CONTAGION` — sorry'd definitions poisoning milestone theorems
+
+**`make parallel`** — Like `make session` but lighter: sorry scan + build check + target assignment (`assign-targets.py` partitions ready sorrys by file for N agents). Requires clean build.
 
 ### Dashboard
 
 Live at **https://physproof.thisness.us/** — 2 views: graph (`/`), live feed (`/live`).
-Graph shows 77 nodes across 6 phases (74 source files + planned targets). Phase 6 nodes cover the information-theoretic foundations (Kolmogorov, Solomonoff, constructor theory, Bekenstein, reversible computation, Born rule). Clicking a node shows its sorry details inline. Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
+Graph shows 88 nodes across 7 phases. Clicking a node shows its sorry details inline. Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
 
 - **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)
 - **Deploy**: `make deploy` — uses Cloudflare API via 1Password (NOT `wrangler deploy`)
-- **Session end**: ALWAYS run `make end` (or `bash scripts/end-session.sh "msg"`) at end of every session. This is the SINGLE entry point that updates everything: sorry scan (`sorry-scan.sh`, `next-target.py`, `update-sorry.py`) → bridge `.claude/sessions/` (`bridge-journals.py`) → JOURNAL/ → git commit/push → dashboard sync (`push-dashboard.sh`, `deploy-dashboard.sh`) → SourceHut sync. The `/session-end` skill alone only updates `.claude/sessions/` — it does NOT sync the dashboard.
-- **Data sync**: `push-dashboard.sh` syncs sorry-db (graph nodes) + session journals (journal list) + build status (status bar). Auto-bridges `.claude/sessions/` → `JOURNAL/` for missing entries using `bridge-journals.py`. Post-commit hook runs this in background. `emit.sh` pushes live events during sessions.
+- **Live feed**: `/live` shows substantive events only by default (sysmetrics/limits/context filtered). Toggle "infra" checkbox to show infrastructure events. The feed is the primary way observers follow session progress — emit engaging events (see Live Feed Emit Protocol below).
+- **Data sync**: `push-dashboard.sh` syncs sorry-db (graph nodes with dependency-weighted scores) + session journals (full markdown) + build status. `emit.sh` pushes live events. Both run automatically via `make end`.
 - **Diagnostics tools**: Use `lean-oracle.sh` for rich build feedback on specific modules (e.g. `make check F=Analysis.UnboundedOperator.Basic`).
-- **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration (not raw tokens). `update-sorry.py` allows command-line manipulation (via `make sorry-list`/`sorry-ready`).
+- **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration (not raw tokens), propagates `blockedBy` from `@dashboard` YAML into sorry-level `blocks/blocked_by` fields, and derives node status from the dependency graph. `update-sorry.py` allows command-line manipulation (via `make sorry-list`/`sorry-ready`).
 - **Session journals**: `push-dashboard.sh` bulk-POSTs all `JOURNAL/session-*.md` with full markdown. Proved count extracted from `## Sorry status changes` section. Sessions in `.claude/sessions/` are auto-bridged to `JOURNAL/` format.
 - **Hypothesis annotations**: `make session` fetches annotations tagged `phys` from Hypothesis (hypothes.is) via `scripts/fetch-hypothesis.py` and includes them in the session briefing under `## Hypothesis annotations`. After ingestion, annotations are retagged `phys-ingested`. During the session, emit `insight` events prefixed with `[hypothesis]` when an annotation informs your work. Include a `## Hypothesis annotations` section in the session journal documenting which annotations were used and how. Raw annotation data is saved to `.hypothesis-inbox.json` for programmatic access.
 
 ### Live Feed Emit Protocol
 
-The live feed at `physproof.thisness.us/live` shows real-time session activity. **Emit frequently** — aim for 15-25 events per session. The feed is the primary way observers monitor parallel sessions.
+The live feed at `physproof.thisness.us/live` shows real-time session activity. **Emit frequently** — aim for 15-25 events per session. The feed is the primary way observers follow the project. Infrastructure events (sysmetrics, limits, context) are filtered by default — only substantive events appear.
 
 **Command:** `./scripts/emit.sh <type> <target> "<message>"`
 
-**When to emit (minimum for parallel sessions):**
+**What makes a GOOD event message:**
+- Names the specific theorem/definition/lemma
+- Explains the KEY INSIGHT (the "why", not just "what")
+- Connects to physics when relevant
+- Is interesting to read, not just informative
 
-| When | Type | Example |
-|------|------|---------|
-| Session start | `session_start` | `./scripts/emit.sh session_start 075 "6 agents targeting SpectralMeasure, StonesTheorem, ..."` |
-| Build result | `build` | `./scripts/emit.sh build clean "1397 declarations, 0 errors"` |
-| Launching agents | `attempt` | `./scripts/emit.sh attempt agent-launch "Launching 6 agents: ..."` |
-| Agent completes | `insight` | `./scripts/emit.sh insight agent3-complete "Agent 3 done: boundedTransform DEFINED ..."` |
-| Sorry proved | `proved` | `./scripts/emit.sh proved integralBounded_one "∫ 1 dE = I via zigzag enumeration"` |
-| Critical milestone | `milestone` | `./scripts/emit.sh milestone pvmIntegralOp "PVM integral chain complete"` |
-| Strategy choice | `strategy` | `./scripts/emit.sh strategy session-075 "8 agents across 8 files..."` |
-| Merge status | `build` | `./scripts/emit.sh build merge "All 8 agents merged, building..."` |
-| Session end | `session_end` | `./scripts/emit.sh session_end 075 "118 open, 239 done (+8)"` |
+**What makes a BAD event message:**
+- Generic: "Launching 10 agents across 10 files"
+- Dry status: "Build clean, 0 errors"
+- No insight: "proved theorem_name"
 
-**Additional event types for interesting findings:**
-- `discovery` — found a key Mathlib lemma
-- `pivot` — changing strategy mid-proof
-- `translation` — physics concept → Lean formalization mapping
-- `difficulty_revision` — recalibrating a sorry's difficulty
-- `axiom_alarm` — sorry'd definition creating cascade risk
-- `pattern` — proof pattern that applies to multiple targets
-- `context` — token/context usage: `./scripts/emit.sh context "" "500000/1000000"`
+**Event types — when to use each:**
+
+| Type | When | Good example |
+|------|------|-------------|
+| `session_start` | Session begins | `"8 agents: PVMBridge (THE critical path blocker), SpectralTheorem (functional calculus), FockSpace (instance diamond), PoincareGroup (sl2c matrix properties)"` |
+| `strategy` | Planning approach | `"gramSqrt_maps_to_domain: will try approximation via pₙ(S)→√S where pₙ are Bernstein polynomials. Key: need T(pₙ(S)x) Cauchy, which follows if T is closed + pₙ(S) converges in graph norm"` |
+| `proved` | Sorry eliminated | `"hermiteFunction_orthonormal: N\|n> = n\|n> by induction using CCR. Also proved: hermiteFunction_smooth, creationOp_contDiff, aa_dag_eq (+5 supporting lemmas)"` |
+| `discovery` | Found key lemma | `"Found Dense.eq_of_inner_left in Mathlib.Analysis.InnerProductSpace.Dual — THE missing extensionality lemma for adjoint uniqueness. Eliminates need for custom helper"` |
+| `pivot` | Strategy failed | `"Bounded transform fails for gramSqrt: T isn't densely defined on the range. Switching to Cayley transform which only needs closedness, not density"` |
+| `stuck` | Hit hard blocker | `"character_orthogonality blocked: LieGroupRep.smooth is a True placeholder. Can't construct measurable averaged intertwiner without actual smoothness. Needs upstream fix"` |
+| `insight` | Unexpected finding | `"STATEMENT BUG in hodgeStar_hodgeStar: claims ★★ω = (-1)^{k(n-k)}ω for ALL ω, but k is a free parameter. FALSE for mixed-grade forms. Fixed: added ω ∈ ⋀^k V hypothesis"` |
+| `milestone` | Module complete | `"Lagrangian.lean is SORRY-FREE! Full Euler-Lagrange chain proved: fundamental lemma → IBP → first variation → Hamilton's principle. 4 theorems, 0 sorry"` |
+| `pattern` | Reusable approach | `"Orthogonal complement trick: to show X is closed, rewrite as Y⊥ (always closed in Hilbert spaces). Used in: Adjoint.spectrum, Semigroup.generator_domain, SpectralTheorem.spectrum_positive"` |
+| `translation` | Physics→Lean | `"Physicist's gauge invariance → ∀ g : GaugeGroup, yangMillsAction (gaugeTransform g A) = yangMillsAction A. The key is: gaugeTransform acts on connections, not on the base manifold"` |
+| `counterexample` | Wrong statement | `"Spectrum of unbounded op is NOT compact — only closed. The resolvent fails to be compact in general. Must weaken theorem: σ(T) is closed, not σ(T) is compact"` |
+| `axiom_alarm` | Cascade risk | `"sl2c_to_lorentz := sorry is used in PoincareCover.mul — if it doesn't preserve multiplication, the Poincare group law is INCONSISTENT. 8 downstream dependents at risk"` |
+| `difficulty_revision` | Recalibrate | `"lieDim_pos: rated TRIVIAL but needs explicit basis construction for so(n). Revising to MEDIUM — requires LinearEquiv + finite-dimensional argument"` |
+| `build` | Compilation | `"All 8 agents merged, 1571 declarations, 0 errors. 5 new proofs survived merge"` |
+| `session_end` | Session over | `"8 proved: hermiteFunction_orthonormal, lumer_phillips, sl2cToLorentzMatrix_mul, center_totallyDisconnected, intertwiner_eq_zero_of_inequiv (+3 more). 114 open, 267 done"` |
+| `error` | Build failure | `"FockSpace.lean:729 — universe mismatch: BosonNParticleSpace lives in Type 1 but InnerProductSpace expects Type. Need ULift or universe constraint on one-particle space"` |
 
 **Rules:**
 - Emit IMMEDIATELY when an agent completes — don't batch
-- Each proved sorry gets its own `proved` event
-- Include the key insight in the message, not just "proved X"
+- Each proved sorry gets its own `proved` event with the key insight
 - Sub-agents in worktrees emit directly (`.env` is copied by `setup-worktree.sh`)
+- **Use `discovery`, `pivot`, `pattern`, `counterexample` liberally** — these are rare (only 1 `stuck`, 0 `pivot`, 0 `discovery` in 9000+ events!) but are the most engaging event types. Every session has moments of surprise or strategy change — emit them
+- The `session_end` message is auto-generated by `make end` from the journal's sorry status changes — write the journal BEFORE running `make end`
 
 ## Directory Structure
 
@@ -165,9 +205,15 @@ PhysProof/
 │   │   │   ├── Task.lean                       # Tasks, constructors, composition (Phase 6B)
 │   │   │   ├── InformationMedium.lean          # Classical/quantum copyability (Phase 6B)
 │   │   │   └── MassGapAsImpossibility.lean     # Mass gap as impossible task (Phase 6B)
-│   │   └── Probability/
-│   │       ├── MartinLofRandomness.lean        # ML-randomness, Schnorr's theorem (Phase 6C)
-│   │       └── BornRuleFromBits.lean           # Born rule from algorithmic probability (Phase 6C)
+│   │   ├── Probability/
+│   │   │   ├── MartinLofRandomness.lean        # ML-randomness, Schnorr's theorem (Phase 6C)
+│   │   │   └── BornRuleFromBits.lean           # Born rule from algorithmic probability (Phase 6C)
+│   │   └── QuantumDarwinism/
+│   │       ├── DensityOperator.lean            # Density matrices, partial trace, von Neumann entropy (Phase 6D)
+│   │       ├── Einselection.lean               # Pointer states, decoherence, predictability sieve (Phase 6D)
+│   │       ├── Redundancy.lean                 # Redundancy R_δ, QD condition, info plateau (Phase 6D)
+│   │       ├── SpectrumBroadcast.lean          # Spectrum broadcast structure, strong QD (Phase 6D)
+│   │       └── Envariance.lean                 # Environment-assisted invariance, Born rule derivation (Phase 6D)
 │   │
 │   ├── Analysis/
 │   │   ├── UnboundedOperator/
@@ -266,7 +312,8 @@ LAYER 2 — INFORMATION BRIDGE (connecting both directions)
   Landauer's principle: bits → energy (lower bound on computation cost)
   Bekenstein bound: energy → bits (upper bound on information capacity)
   Constructor theory: physics = possible/impossible tasks
-  Born rule: probability from algorithmic complexity
+  Quantum Darwinism: quantum → classical (einselection + redundancy = objectivity)
+  Born rule: probability from algorithmic complexity + envariance
 
 LAYER 3 — PHYSICS (top-down)
   Spectral theory → PVMs → Stone's theorem → Wightman axioms
@@ -334,7 +381,7 @@ Key concepts: `UnboundedOperator` structure, adjoint/self-adjoint (symmetric ≠
 
 ### Phase 6: Digital Physics, Information Theory & Neural Verification
 
-Phase 6 extends "It from Bit" into a full information-theoretic framework with four sub-phases:
+Phase 6 extends "It from Bit" into a full information-theoretic framework with five sub-phases:
 
 **Phase 6A: Information-Theoretic Foundations**
 - `Foundations/CellularAutomata.lean` — Zuse's CA substrate, determinism, reversible info conservation
@@ -352,7 +399,14 @@ Phase 6 extends "It from Bit" into a full information-theoretic framework with f
 - `Probability/MartinLofRandomness.lean` — ML-randomness ↔ incompressibility (Schnorr)
 - `Probability/BornRuleFromBits.lean` — Born rule from algorithmic probability
 
-**Phase 6D: Self-Reference & Neural Verification**
+**Phase 6D: Quantum Darwinism (classicality from quantum)**
+- `QuantumDarwinism/DensityOperator.lean` — Density matrices, partial trace, von Neumann entropy, mutual info
+- `QuantumDarwinism/Einselection.lean` — Pointer states, decoherence, predictability sieve, no-broadcast
+- `QuantumDarwinism/Redundancy.lean` — Redundancy R_δ, QD condition, info plateau, generic emergence
+- `QuantumDarwinism/SpectrumBroadcast.lean` — Spectrum broadcast structure, strong QD, SBS characterization
+- `QuantumDarwinism/Envariance.lean` — Environment-assisted invariance, Born rule from envariance
+
+**Phase 6E: Self-Reference & Neural Verification**
 - `Targets/DigitalPhysicsBootstrap.lean` — Lean kernel = physics, self-referential bootstrap
 - `Targets/NeuralVerification.lean` — BF gap detector → continuous spectra via verified NNs
 
@@ -518,13 +572,19 @@ YOUR TARGETS:
 WORKFLOW:
 1. Read the file and understand the context around each sorry
 2. Read CLAUDE.md for project conventions
-3. For each target:
-   - Study the type signature
+3. For each target, attempt the proof:
+   - Study the type signature and surrounding context
    - Search .lake/packages/mathlib/ for relevant lemmas
    - Write the proof replacing the sorry
    - Build: lake build PhysProof.Path.To.File
-   - Iterate until it compiles
-4. Emit events: ./scripts/emit.sh <type> <target> <message>
+   - If it fails, read the error, adjust, rebuild
+4. Emit events throughout — aim for 3-5 events per agent:
+   ./scripts/emit.sh strategy "{target}" "your planned approach"
+   ./scripts/emit.sh discovery "{target}" "found key Mathlib lemma: Name"
+   ./scripts/emit.sh proved "{target}" "N lines, approach + key insight"
+   ./scripts/emit.sh stuck "{target}" "specific blocker: what failed and why"
+   ./scripts/emit.sh pivot "{target}" "strategy A failed because X, switching to Y"
+   ./scripts/emit.sh insight "{target}" "unexpected finding or physics insight"
 5. Commit your changes in the worktree:
    git add PhysProof/Path/To/File.lean
    git commit -m "agent: Module.Name — summary of what was proved"
@@ -766,7 +826,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-20T17:13:38-06:00 -->
+<!-- Last updated: 2026-03-20T23:40:29-06:00 -->
 
 ## Current Project State
 
@@ -774,33 +834,33 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 119
-- Done: 259 (genuine proofs)
+- Open: 124
+- Done: 281 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 119
+- Ready: 124
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-- `integralDomain_dense` — session 078
-- `cauchySeq_truncIntegrals` — session 078
-- `horizontalLift_exists` — session 078
-- `embedBondInteraction` — session 078
-- `embedBondInteraction_isHermitian` — session 078
-- `gramResolvent_comm_resolventAtI` — session 078
-- `massShellEmbed_hasTemperateGrowth` — session 078
-- `atoms_form_crystals` — session 077
-- `hasMassGap_implies_vacuumExcitation_impossible` — session 077
-- `sections_equiv_equivariant_maps` — session 077
-- `classicalMedium` — session 077
-- `MLRandom` — session 077
+- `functionalCalculus_comp` — session 081
+- `inst_Encodable_LatticeHamiltonianDesc` — session 081
+- `inst_Primcodable_LatticeHamiltonianDesc` — session 081
+- `pauli_exclusion` — session 080
+- `wilsonAction_continuum_limit` — session 080
+- `transferMatrix_bounded` — session 080
+- `tendsto_product_tfc` — session 080
+- `compile` — session 080
+- `ymOSTheory` — session 080
+- `ym_euclidean_covariance` — session 080
+- `ym_cluster_decomposition` — session 080
+- `ym_reflection_positive` — session 080
 
 ### Sessions Completed
-       78 sessions
+       81 sessions
 
 ### Next Priority
-1. **Deploy dashboard** (`make deploy`) to fix sysmetrics widget
-2. **gramSqrt_maps_to_domain** — polynomial approximation of √ on [0,1] + T closed. All commutativity prerequisites now proved.
-3. **PoincareGroup sl2c properties** — 4 medium/hard sorrys, needs fresh attempt
-4. **CompactSimple center_finite** — regression needs re-proving
-5. **HarmonicOscillator hermiteFunction_orthonormal** — connect to Mathlib Hermite polynomials
+1. **`gramSqrt_maps_to_domain`** (PVMBridge) — THE critical path blocker. All algebra proved. Needs: density approx + Cauchy argument + graph closedness (~100 lines)
+2. **`boundedTransformClm`** (PVMBridge) — follows immediately from gramSqrt_maps_to_domain
+3. **`spectral_theorem`** (SpectralTheorem) — follows from boundedTransformClm
+4. **`character_conj_class`** (Representations) — fix HMul/comp coercion, ~30 lines
+5. **Fix false statements**: InformationMedium encodeUnary, ItFromBitBridge spe

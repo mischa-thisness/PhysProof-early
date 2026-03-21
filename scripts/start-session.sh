@@ -94,144 +94,75 @@ except: print('?|?|?|?|?')
 IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
 
 # ══════════════════════════════════════════════════════════════════════
-# STEP 4: INTEGRITY CHECK (13 checks — audit, vacuous, axiom trace,
-#          contagion, deps, signature drift, sorry docs, csimp, lint,
-#          imports, axiom audit, envcheck, proof metrics)
-# Combined into one section for the briefing.
-# Skip build-dependent checks if build is broken.
+# STEPS 4-8: PARALLEL INTEGRITY CHECKS + DATA GATHERING
+#
+# 13 integrity checks are grouped into 3 waves by dependency:
+#   Wave 1 (8 checks): read-only on .lean/.sorry-db — fully parallel
+#   Wave 2 (4 checks): require clean build — parallel after Wave 1
+#   Wave 3 (1 check):  #lint compiles a .lean file — started early, overlaps Wave 2
+#
+# Steps 5-8 (targets, git, hypothesis, history) are independent of
+# integrity checks and run concurrently with Wave 1.
+#
+# All jobs write output to $TMPDIR_SESSION/<name> temp files.
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [4/10] Running integrity checks (13 checks)..."
+echo "-> [4-8] Running integrity checks (13) + data gathering in parallel..."
 
-# 4a. Audit scan (@audit tags → .audit-db) — single invocation, capture stats output
-AUDIT_SUMMARY=$(bash scripts/audit-scan.sh --stats 2>"$TMPDIR_SESSION/audit-errors" || true)
-if [ -s "$TMPDIR_SESSION/audit-errors" ]; then
-    AUDIT_ERR_CONTENT=$(cat "$TMPDIR_SESSION/audit-errors")
-    # Only flag as failed if no stats output was produced
-    if [ -z "$AUDIT_SUMMARY" ]; then
-        AUDIT_SUMMARY="(audit scan failed: $AUDIT_ERR_CONTENT)"
-    fi
-fi
+# ── Wave 1 (no build dependency) + Steps 5-8 — all launched together ──
+
+# 4a. Audit scan (@audit tags → .audit-db)
+(
+    bash scripts/audit-scan.sh --stats 2>"$TMPDIR_SESSION/audit-errors" || true
+) > "$TMPDIR_SESSION/audit.out" &
+PID_AUDIT=$!
 
 # 4b. Vacuous scan
-VACUOUS_OUT=$(python3 scripts/detect-vacuous.py --summary 2>/dev/null || echo "(vacuous scan failed)")
-
-# 4c. Axiom trace on milestone theorems (only if build is clean)
-AXIOM_TRACE=""
-if [ "$ERRORS" -eq 0 ]; then
-    echo "   Tracing axioms on milestone theorems..."
-    AXIOM_TRACE=$(python3 -c "
-import subprocess, re, tempfile, os
-
-milestones = [
-    ('yang_mills_existence_and_mass_gap', 'PhysProof/Targets/YangMillsMassGap.lean'),
-    ('free_scalar_has_mass_gap', 'PhysProof/Targets/YangMillsMassGap.lean'),
-    ('spectral_theorem', 'PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean'),
-    ('stones_theorem', 'PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean'),
-    ('it_from_bit', 'PhysProof/Foundations/ItFromBit/ItFromBit.lean'),
-]
-
-results = []
-for name, filepath in milestones:
-    try:
-        module = filepath.replace('/', '.').replace('.lean', '')
-        script = f'import {module}\n#print axioms {name}\n'
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.lean', dir='.', delete=False) as tf:
-            tf.write(script)
-            tf_path = tf.name
-        try:
-            out = subprocess.run(['lake', 'env', 'lean', tf_path],
-                               capture_output=True, text=True, timeout=60)
-        finally:
-            os.unlink(tf_path)
-        combined = out.stdout + out.stderr
-        axiom_lines = [l.strip() for l in combined.split('\n')
-                      if l.strip() and not l.strip().startswith('import')
-                      and 'Lean' not in l and 'lake' not in l.lower()]
-        unexpected = [a for a in axiom_lines
-                     if a and 'sorryAx' not in a
-                     and 'propext' not in a
-                     and 'Quot.sound' not in a
-                     and 'Classical.choice' not in a
-                     and name not in a
-                     and 'depends on' not in a.lower()
-                     and \"'\" not in a]
-        status = 'CLEAN' if not unexpected else f'UNEXPECTED: {unexpected}'
-        has_sorry = any('sorryAx' in a for a in axiom_lines)
-        results.append(f'- \`{name}\`: {\"sorryAx\" if has_sorry else \"no sorryAx\"} | {status}')
-    except Exception as e:
-        results.append(f'- \`{name}\`: (check failed: {e})')
-
-print('\n'.join(results))
-" 2>/dev/null || echo "(axiom trace check failed)")
-else
-    AXIOM_TRACE="(skipped — build is broken, axiom trace would fail)"
-fi
+(
+    python3 scripts/detect-vacuous.py --summary 2>/dev/null || echo "(vacuous scan failed)"
+) > "$TMPDIR_SESSION/vacuous.out" &
+PID_VACUOUS=$!
 
 # 4d. Axiom contagion (sorry'd defs used as values downstream)
-echo "   Checking axiom contagion..."
-CONTAGION_OUT=$(python3 scripts/axiom-contagion.py --summary 2>/dev/null || echo "(contagion check failed)")
+(
+    python3 scripts/axiom-contagion.py --summary 2>/dev/null || echo "(contagion check failed)"
+) > "$TMPDIR_SESSION/contagion.out" &
+PID_CONTAGION=$!
 
 # 4e. Dependency graph validation (cycles, dangling refs, transitive blocks)
-echo "   Validating dependency graph..."
-DEPS_OUT=$(python3 scripts/validate-deps.py --summary 2>/dev/null || echo "(dep validation failed)")
+(
+    python3 scripts/validate-deps.py --summary 2>/dev/null || echo "(dep validation failed)"
+) > "$TMPDIR_SESSION/deps.out" &
+PID_DEPS=$!
 
 # 4f. Type signature drift (compare against previous session's snapshot)
-echo "   Checking signature drift..."
-SIG_DRIFT_OUT=$(python3 scripts/signature-registry.py --summary 2>/dev/null || echo "(signature check failed)")
+(
+    python3 scripts/signature-registry.py --summary 2>/dev/null || echo "(signature check failed)"
+) > "$TMPDIR_SESSION/sig-drift.out" &
+PID_SIG_DRIFT=$!
 
 # 4g. Sorry documentation + noncomputable creep audit
-echo "   Auditing sorry docs + noncomputable creep..."
-SORRY_DOC_OUT=$(python3 scripts/sorry-doc-audit.py --summary 2>/dev/null || echo "(sorry doc audit failed)")
+(
+    python3 scripts/sorry-doc-audit.py --summary 2>/dev/null || echo "(sorry doc audit failed)"
+) > "$TMPDIR_SESSION/sorry-docs.out" &
+PID_SORRY_DOCS=$!
 
 # 4h. @[csimp] / compiler trust scan
-echo "   Scanning for @[csimp] / compiler trust declarations..."
-CSIMP_OUT=$(bash scripts/csimp-scan.sh --summary 2>/dev/null || echo "(csimp scan failed)")
-
-# 4i. Full #lint (all Batteries/Mathlib env_linters)
-echo "   Running #lint (all env_linters)..."
-LINT_OUT=$(bash scripts/run-lint.sh --summary 2>/dev/null || echo "(lint check failed)")
+(
+    bash scripts/csimp-scan.sh --summary 2>/dev/null || echo "(csimp scan failed)"
+) > "$TMPDIR_SESSION/csimp.out" &
+PID_CSIMP=$!
 
 # 4j. Import hygiene
-echo "   Checking import hygiene..."
-IMPORTS_OUT=$(bash scripts/check-imports.sh --summary 2>/dev/null || echo "(import check failed)")
+(
+    bash scripts/check-imports.sh --summary 2>/dev/null || echo "(import check failed)"
+) > "$TMPDIR_SESSION/imports.out" &
+PID_IMPORTS=$!
 
-# 4k. Full axiom audit (only if build is clean)
-AXIOM_AUDIT_OUT=""
-if [ "$ERRORS" -eq 0 ]; then
-    echo "   Running full axiom audit..."
-    AXIOM_AUDIT_OUT=$(bash scripts/axiom-audit.sh --summary 2>/dev/null || echo "(axiom audit failed)")
-else
-    AXIOM_AUDIT_OUT="(skipped — build is broken)"
-fi
-
-# 4l. Environment replay via lean4checker (only if build is clean)
-ENVCHECK_OUT=""
-if [ "$ERRORS" -eq 0 ]; then
-    echo "   Running environment replay (lean4checker)..."
-    ENVCHECK_OUT=$(bash scripts/envcheck.sh --summary 2>/dev/null || echo "(envcheck failed or not installed)")
-else
-    ENVCHECK_OUT="(skipped — build is broken)"
-fi
-
-# 4m. Proof term metrics (only if build is clean)
-PROOF_METRICS_OUT=""
-if [ "$ERRORS" -eq 0 ]; then
-    echo "   Computing proof term metrics..."
-    PROOF_METRICS_OUT=$(bash scripts/proof-metrics.sh --summary 2>/dev/null || echo "(proof metrics failed)")
-else
-    PROOF_METRICS_OUT="(skipped — build is broken)"
-fi
-
-echo "   Integrity checks complete (13/13)."
-
-# ══════════════════════════════════════════════════════════════════════
-# STEPS 5-8: PARALLEL DATA GATHERING
-#
-# These steps are independent — run them all in parallel via temp files.
-# Each background job writes its output to $TMPDIR_SESSION/<name>.
-# We `wait` for all to finish before assembling the briefing.
-# ══════════════════════════════════════════════════════════════════════
-echo "-> [5-8] Gathering data in parallel..."
+# 4i. #lint (Wave 3 — slowest check, start early so it overlaps everything)
+(
+    bash scripts/run-lint.sh --summary 2>/dev/null || echo "(lint check failed)"
+) > "$TMPDIR_SESSION/lint.out" &
+PID_LINT=$!
 
 # 5. Top targets (9)
 (
@@ -276,25 +207,152 @@ PID_HYPOTHESIS=$!
 ) > "$TMPDIR_SESSION/history.md" &
 PID_HISTORY=$!
 
-# Wait for all parallel jobs
+# ── Wait for Wave 1 + Steps 5-8 ──────────────────────────────────────
 PARALLEL_FAILURES=0
-wait $PID_TARGETS   || { echo "   (targets failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
-wait $PID_GIT       || { echo "   (git context failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
-wait $PID_HYPOTHESIS || { echo "   (hypothesis failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
-wait $PID_HISTORY   || { echo "   (history failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+
+# Wave 1 integrity checks
+wait $PID_AUDIT       || { echo "   (audit scan failed)";    PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_VACUOUS     || { echo "   (vacuous scan failed)";  PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_CONTAGION   || { echo "   (contagion failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_DEPS        || { echo "   (deps failed)";          PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_SIG_DRIFT   || { echo "   (sig drift failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_SORRY_DOCS  || { echo "   (sorry docs failed)";    PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_CSIMP       || { echo "   (csimp failed)";         PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_IMPORTS     || { echo "   (imports failed)";       PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+
+echo "   Wave 1 complete (8 checks)"
+
+# Read Wave 1 results into variables
+AUDIT_SUMMARY=$(cat "$TMPDIR_SESSION/audit.out")
+if [ -s "$TMPDIR_SESSION/audit-errors" ]; then
+    AUDIT_ERR_CONTENT=$(cat "$TMPDIR_SESSION/audit-errors")
+    if [ -z "$AUDIT_SUMMARY" ]; then
+        AUDIT_SUMMARY="(audit scan failed: $AUDIT_ERR_CONTENT)"
+    fi
+fi
+VACUOUS_OUT=$(cat "$TMPDIR_SESSION/vacuous.out")
+CONTAGION_OUT=$(cat "$TMPDIR_SESSION/contagion.out")
+DEPS_OUT=$(cat "$TMPDIR_SESSION/deps.out")
+SIG_DRIFT_OUT=$(cat "$TMPDIR_SESSION/sig-drift.out")
+SORRY_DOC_OUT=$(cat "$TMPDIR_SESSION/sorry-docs.out")
+CSIMP_OUT=$(cat "$TMPDIR_SESSION/csimp.out")
+IMPORTS_OUT=$(cat "$TMPDIR_SESSION/imports.out")
+
+# Steps 5-8 data gathering
+wait $PID_TARGETS     || { echo "   (targets failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_GIT         || { echo "   (git context failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_HYPOTHESIS  || { echo "   (hypothesis failed)";  PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_HISTORY     || { echo "   (history failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
 # Log hypothesis errors if any
 if [ -s "$TMPDIR_SESSION/hypothesis-errors" ]; then
     cat "$TMPDIR_SESSION/hypothesis-errors" | sed 's/^/   /' >&2
 fi
 
-# Read parallel results into variables
+# Read steps 5-8 results into variables
 TARGETS=$(cat "$TMPDIR_SESSION/targets.md")
 GIT_CONTEXT=$(cat "$TMPDIR_SESSION/git-context.md")
 HYPOTHESIS_MD=$(cat "$TMPDIR_SESSION/hypothesis.md")
 HISTORY_SYNTHESIS=$(cat "$TMPDIR_SESSION/history.md")
 
-echo "   Parallel gather complete ($PARALLEL_FAILURES failures)"
+echo "   Data gathering complete"
+
+# ── Wave 2 (build-dependent checks — parallel) ───────────────────────
+if [ "$ERRORS" -eq 0 ]; then
+    echo "   Wave 2: build-dependent checks (4 in parallel)..."
+
+    # 4c. Axiom trace on milestone theorems
+    (
+        python3 -c "
+import subprocess, re, tempfile, os
+
+milestones = [
+    ('yang_mills_existence_and_mass_gap', 'PhysProof/Targets/YangMillsMassGap.lean'),
+    ('free_scalar_has_mass_gap', 'PhysProof/Targets/YangMillsMassGap.lean'),
+    ('spectral_theorem', 'PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean'),
+    ('stones_theorem', 'PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean'),
+    ('it_from_bit', 'PhysProof/Foundations/ItFromBit/ItFromBit.lean'),
+]
+
+results = []
+for name, filepath in milestones:
+    try:
+        module = filepath.replace('/', '.').replace('.lean', '')
+        script = f'import {module}\n#print axioms {name}\n'
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.lean', dir='.', delete=False) as tf:
+            tf.write(script)
+            tf_path = tf.name
+        try:
+            out = subprocess.run(['lake', 'env', 'lean', tf_path],
+                               capture_output=True, text=True, timeout=60)
+        finally:
+            os.unlink(tf_path)
+        combined = out.stdout + out.stderr
+        axiom_lines = [l.strip() for l in combined.split('\n')
+                      if l.strip() and not l.strip().startswith('import')
+                      and 'Lean' not in l and 'lake' not in l.lower()]
+        unexpected = [a for a in axiom_lines
+                     if a and 'sorryAx' not in a
+                     and 'propext' not in a
+                     and 'Quot.sound' not in a
+                     and 'Classical.choice' not in a
+                     and name not in a
+                     and 'depends on' not in a.lower()
+                     and \"'\" not in a]
+        status = 'CLEAN' if not unexpected else f'UNEXPECTED: {unexpected}'
+        has_sorry = any('sorryAx' in a for a in axiom_lines)
+        results.append(f'- \`{name}\`: {\"sorryAx\" if has_sorry else \"no sorryAx\"} | {status}')
+    except Exception as e:
+        results.append(f'- \`{name}\`: (check failed: {e})')
+
+print('\n'.join(results))
+" 2>/dev/null || echo "(axiom trace check failed)"
+    ) > "$TMPDIR_SESSION/axiom-trace.out" &
+    PID_AXIOM_TRACE=$!
+
+    # 4k. Full axiom audit
+    (
+        bash scripts/axiom-audit.sh --summary 2>/dev/null || echo "(axiom audit failed)"
+    ) > "$TMPDIR_SESSION/axiom-audit.out" &
+    PID_AXIOM_AUDIT=$!
+
+    # 4l. Environment replay via lean4checker
+    (
+        bash scripts/envcheck.sh --summary 2>/dev/null || echo "(envcheck failed or not installed)"
+    ) > "$TMPDIR_SESSION/envcheck.out" &
+    PID_ENVCHECK=$!
+
+    # 4m. Proof term metrics
+    (
+        bash scripts/proof-metrics.sh --summary 2>/dev/null || echo "(proof metrics failed)"
+    ) > "$TMPDIR_SESSION/proof-metrics.out" &
+    PID_PROOF_METRICS=$!
+
+    # Wait for Wave 2
+    wait $PID_AXIOM_TRACE   || { echo "   (axiom trace failed)";   PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+    wait $PID_AXIOM_AUDIT   || { echo "   (axiom audit failed)";   PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+    wait $PID_ENVCHECK      || { echo "   (envcheck failed)";      PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+    wait $PID_PROOF_METRICS || { echo "   (proof metrics failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+
+    AXIOM_TRACE=$(cat "$TMPDIR_SESSION/axiom-trace.out")
+    AXIOM_AUDIT_OUT=$(cat "$TMPDIR_SESSION/axiom-audit.out")
+    ENVCHECK_OUT=$(cat "$TMPDIR_SESSION/envcheck.out")
+    PROOF_METRICS_OUT=$(cat "$TMPDIR_SESSION/proof-metrics.out")
+
+    echo "   Wave 2 complete (4 checks)"
+else
+    AXIOM_TRACE="(skipped — build is broken, axiom trace would fail)"
+    AXIOM_AUDIT_OUT="(skipped — build is broken)"
+    ENVCHECK_OUT="(skipped — build is broken)"
+    PROOF_METRICS_OUT="(skipped — build is broken)"
+fi
+
+# ── Wave 3: #lint (started with Wave 1, wait for it now) ─────────────
+echo "   Waiting for #lint..."
+wait $PID_LINT || { echo "   (lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+LINT_OUT=$(cat "$TMPDIR_SESSION/lint.out")
+
+echo "   Integrity checks complete (13/13, $PARALLEL_FAILURES failures)"
 
 # ══════════════════════════════════════════════════════════════════════
 # STEP 9: LEAN SOURCE SNAPSHOT (full codebase — critical for context)

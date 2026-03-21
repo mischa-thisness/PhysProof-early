@@ -40,9 +40,43 @@ def collect_metrics():
     """Collect a single snapshot of system + lean metrics."""
     import datetime
 
+    # RAPL energy sample — read before and after cpu_percent's 0.5s sleep
+    rapl_path = "/sys/class/powercap/intel-rapl:0/energy_uj"
+    rapl_uj_0 = None
+    try:
+        with open(rapl_path) as f:
+            rapl_uj_0 = int(f.read().strip())
+    except (OSError, ValueError):
+        pass
+
     # CPU — per-core percentages (interval=0.5 for a quick sample)
     cpu_per = psutil.cpu_percent(interval=0.5, percpu=True)
     cpu_avg = round(sum(cpu_per) / len(cpu_per), 1) if cpu_per else 0
+
+    # RAPL energy sample 2 — compute watts from delta
+    pkg_watts = None
+    if rapl_uj_0 is not None:
+        try:
+            with open(rapl_path) as f:
+                rapl_uj_1 = int(f.read().strip())
+            delta_uj = rapl_uj_1 - rapl_uj_0
+            if delta_uj < 0:  # counter wrapped
+                delta_uj += 2**32
+            pkg_watts = round(delta_uj / 500000, 1)  # 0.5s interval, uj→W
+        except (OSError, ValueError):
+            pass
+
+    # CPU temperature — package temp from coretemp (Fahrenheit)
+    cpu_temp = None
+    try:
+        temps = psutil.sensors_temperatures()
+        if "coretemp" in temps:
+            for t in temps["coretemp"]:
+                if "Package" in (t.label or ""):
+                    cpu_temp = round(t.current * 9 / 5 + 32, 0)
+                    break
+    except Exception:
+        pass
 
     # Memory
     mem = psutil.virtual_memory()
@@ -183,6 +217,8 @@ def collect_metrics():
         "claude_agents": claude_agent_count,
         "worktree_agents": worktree_agent_count,
         "claude_rss_gb": round(total_claude_rss / 1073741824, 2),
+        "pkg_watts": pkg_watts,
+        "cpu_temp": cpu_temp,
         "uptime": uptime_secs,
         "os": platform.freedesktop_os_release().get("NAME", "Linux"),
         "kernel": platform.release(),
@@ -236,6 +272,7 @@ def emit(metrics):
             input=data,
             timeout=8,
             capture_output=True,
+            text=True,
         )
     except Exception as e:
         print(f"emit failed: {e}", file=sys.stderr)
@@ -250,7 +287,12 @@ def main():
         if idx + 1 < len(args):
             interval = max(2, int(args[idx + 1]))
 
-    print(f"emit-sysmetrics: collecting every {interval}s (Ctrl+C to stop)", file=sys.stderr)
+    stats_interval = 60  # run emit-stats.sh every 60s
+    stats_script = os.path.join(SCRIPT_DIR, "emit-stats.sh")
+
+    print(f"emit-sysmetrics: collecting every {interval}s, stats every {stats_interval}s (Ctrl+C to stop)", file=sys.stderr)
+
+    elapsed_since_stats = stats_interval  # emit immediately on first loop
 
     while _running:
         try:
@@ -261,6 +303,20 @@ def main():
                 break
         except Exception as e:
             print(f"collection error: {e}", file=sys.stderr)
+
+        # Periodically run emit-stats.sh for usage limit gauges
+        elapsed_since_stats += interval
+        if elapsed_since_stats >= stats_interval and not once:
+            elapsed_since_stats = 0
+            try:
+                subprocess.run(
+                    [stats_script],
+                    timeout=15,
+                    capture_output=True,
+                    text=True,
+                )
+            except Exception as e:
+                print(f"emit-stats error: {e}", file=sys.stderr)
 
         if not once:
             # Sleep in small increments for responsive shutdown

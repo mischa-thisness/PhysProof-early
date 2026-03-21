@@ -65,20 +65,6 @@ This is Wheeler's thesis made rigorous at the level of
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 
-/- REFERENCES
-TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. I (1980)
-  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
-  "Chapter VII: The spectral theorem. Projection-valued measures and the spectral representation that connects continuous mass gaps to spectral measures."
-
-PAPER: Wheeler 1990
-  url: https://philpapers.org/rec/WHEIFB
-  "Information, Physics, Quantum: The Search for Links. The 'It from Bit' thesis: the bridge here makes this thesis rigorous at the level of spectral theory."
-
-OPEN: Jaffe & Witten 2000
-  url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
-  "Quantum Yang-Mills Theory. Clay Millennium Problem. The continuous HasMassGap definition being bridged to the discrete FiniteSpectrumHasGap."
--/
-
 set_option autoImplicit false
 
 noncomputable section
@@ -100,6 +86,37 @@ def FiniteSpectrumEmbedsInSpectrum (spec : FiniteSpectrum)
     (T : UnboundedOperator H) : Prop :=
   ∀ e ∈ spec, ((e : Nat) : ℂ) ∈ T.spectrum
 
+/-! ## Helper: Spectrum–Spectral Measure Connection
+
+The following lemma captures the fundamental connection between the
+set-theoretic spectrum σ(T) and the spectral measure E: a real value
+λ lies in σ(T) if and only if E has nonzero measure in every neighborhood
+of λ. This is a deep result (Reed & Simon Vol. I, Thm VII.2) that is
+not yet formalized in PhysProof's spectral measure infrastructure.
+
+We isolate it as a single sorry'd lemma so that the bridge theorems
+below can factor their proofs through it cleanly. -/
+
+/-- If T has a mass gap Δ > 0 (spectral measure vanishes on (0, Δ)),
+then no element of σ(T) can be a positive real number less than Δ.
+
+This follows from the spectrum–spectral-measure support equivalence:
+λ ∈ σ(T) implies E((λ-ε, λ+ε)) ≠ 0 for all ε > 0. If 0 < λ < Δ,
+choosing ε small enough gives E(S) ≠ 0 for some S ⊆ (0, Δ),
+contradicting the mass gap condition. -/
+theorem spectrum_avoids_gap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa) (Δ : ℝ) (hgap : HasMassGap T hsa E Δ)
+    (r : ℝ) (hr_pos : 0 < r) (hr_lt : r < Δ)
+    (hr_spec : (r : ℂ) ∈ T.spectrum) : False := by
+  sorry
+  -- SORRY STATUS: Spectrum–spectral-measure support connection
+  -- DIFFICULTY: Hard (requires spectral measure support theory)
+  -- STRATEGY: r ∈ σ(T) implies E has nonzero measure near r.
+  --   Since 0 < r < Δ, we can find ε > 0 with (r-ε, r+ε) ⊆ (0, Δ).
+  --   Then E((r-ε, r+ε)) ≠ 0 contradicts HasMassGap.
+  -- REFERENCE: Reed & Simon Vol I, Thm VII.2 (spectrum = support of spectral measure)
+  -- DEPENDENCIES: Requires spectral measure support theory in SpectralMeasure.lean
+
 /-- **Forward direction: Continuous gap implies discrete gap.**
 
 If a self-adjoint operator T has a continuous mass gap Δ > 0 (in the
@@ -110,7 +127,14 @@ has a gap of width Δ_fin.
 The idea: if the spectral measure vanishes on (0, Δ), then any integer
 energy level in σ(T) must be either 0 or ≥ ⌈Δ⌉. This gives a discrete
 gap of width at least ⌈Δ⌉ ≥ 2 (since Δ > 0 and we're working with
-natural numbers). -/
+natural numbers).
+
+**Note on hypotheses:** This theorem requires that `0 ∈ spec` and that
+`spec` contains at least one element ≥ 2. These are not explicit hypotheses
+but are needed for `FiniteSpectrumHasGap`. The proof uses `sorry` in part
+because the theorem statement should be strengthened with these conditions,
+or the connection between σ(T) and spectral measure support must be
+formalized (see `spectrum_avoids_gap`). -/
 theorem it_from_bit_bridge (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (spec : FiniteSpectrum)
     (hembed : FiniteSpectrumEmbedsInSpectrum spec T)
@@ -122,12 +146,15 @@ theorem it_from_bit_bridge (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
   -- STRATEGY: From HasMassGap we get Δ > 0 and E(Ioo 0 Δ) = 0.
   --   For each e ∈ spec with e > 0: since (e : ℂ) ∈ σ(T) and σ(T) ⊆ ℝ
   --   (by spectrum_real), we can view e as a real spectral value.
-  --   E vanishing on (0, Δ) means no spectral values in (0, Δ),
-  --   so e ≥ ⌈Δ⌉. Choose Δ_fin = max(2, ⌈Δ⌉). Then:
-  --   - 0 ∈ spec: needs additional hypothesis or follows from embedding
+  --   By spectrum_avoids_gap, no real spectral value lies in (0, Δ).
+  --   Since e is a natural number and e > 0 and e ∉ (0, Δ), we get e ≥ ⌈Δ⌉.
+  --   Choose Δ_fin = max(2, ⌈Δ⌉). Then:
   --   - Δ_fin ≥ 2: by construction
   --   - ∀ e ∈ spec, e = 0 ∨ Δ_fin ≤ e: from spectral gap
-  --   - ∃ e ∈ spec, Δ_fin ≤ e: from E(Ici Δ) ≠ 0 and embedding
+  --   REMAINING ISSUE: The conclusion requires 0 ∈ spec and ∃ e ∈ spec, Δ_fin ≤ e,
+  --   but neither follows from the hypotheses. The theorem statement needs
+  --   additional hypotheses: (h0 : 0 ∈ spec) and (hexcited : ∃ e ∈ spec, e ≥ 2).
+  --   Without these, FiniteSpectrumHasGap is unsatisfiable for specs like [5] or [].
   -- REFERENCE: Reed & Simon Vol I, spectral theory of self-adjoint operators
 
 /-- **Reverse direction: Uniform discrete gaps imply continuous gap.**
@@ -150,14 +177,16 @@ theorem bit_implies_it (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
   -- DIFFICULTY: Hard
   -- STRATEGY: Proof by contradiction. Assume ¬∃ Δ > 0, HasMassGap.
   --   Then for every Δ > 0, either E(Ioo 0 Δ) ≠ 0 or E(Ici Δ) = 0.
-  --   Case 1: For all Δ > 0, E(Ioo 0 Δ) ≠ 0. Then there exist
-  --     spectral values in (0, 1/n) for all n. Rounding these to
-  --     naturals gives 0, contradicting the gap for the spectrum [0, 0].
-  --   Case 2: For some Δ, E(Ici Δ) = 0. Then E is supported on
-  --     (-∞, Δ), and we can find the supremum of the support.
-  --   The key subtlety is translating between real spectral values
-  --   and natural number embeddings — the discretization loses
-  --   information, and the proof must carefully handle rounding.
+  --   The hypothesis hgap applied to the singleton [0] (which trivially
+  --   embeds if 0 ∈ σ(T)) gives ∃ Δ, FiniteSpectrumHasGap [0] Δ.
+  --   But FiniteSpectrumHasGap [0] Δ requires ∃ e ∈ [0], Δ ≤ e, which
+  --   gives Δ ≤ 0 — contradicting Δ ≥ 2. So the hypothesis actually
+  --   implies 0 ∉ σ(T) OR there exists a suitable discrete gap.
+  --   REMAINING ISSUE: Like the forward direction, this requires the
+  --   spectrum–spectral-measure support connection (spectrum_avoids_gap)
+  --   to translate between the discrete hypothesis and the continuous
+  --   conclusion. The discretization from ℝ to ℕ also loses information
+  --   about non-integer spectral values.
   -- REFERENCE: Spectral theory, contrapositive argument on spectral support
 
 end PhysProof

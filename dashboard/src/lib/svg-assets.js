@@ -5,14 +5,14 @@
 // Logo SVG v3 (Wheeler U-loop + mass gap turnstile, refined geometry)
 export const LOGO_SVG = '<svg viewBox="0 0 81 117" width="66" height="95" fill="none" style="flex-shrink:0;overflow:visible">'
 // Left vertical + right vertical
-+ '<path d="M10 17V79" stroke="#EEEEEE" stroke-width="7" stroke-linecap="square"/>'
-+ '<path d="M71 21V79" stroke="#EEEEEE" stroke-width="7" stroke-linecap="square"/>'
++ '<path d="M10 17V79" stroke="currentColor" stroke-width="7" stroke-linecap="square"/>'
++ '<path d="M71 21V79" stroke="currentColor" stroke-width="7" stroke-linecap="square"/>'
 // Turnstile bars
-+ '<path d="M10 49H30" stroke="#EEEEEE" stroke-width="7" stroke-linecap="square"/>'
-+ '<path d="M51 49H71" stroke="#EEEEEE" stroke-width="7" stroke-linecap="square"/>'
++ '<path d="M10 49H30" stroke="currentColor" stroke-width="7" stroke-linecap="square"/>'
++ '<path d="M51 49H71" stroke="currentColor" stroke-width="7" stroke-linecap="square"/>'
 // Filled dot (bit) and hollow dot (it)
-+ '<path d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="#EEEEEE"/>'
-+ '<path d="M71 1.25C75.8325 1.25 79.75 5.16751 79.75 10C79.75 14.8325 75.8325 18.75 71 18.75C66.1675 18.75 62.25 14.8325 62.25 10C62.25 5.16751 66.1675 1.25 71 1.25Z" stroke="#EEEEEE" stroke-width="2.5"/>'
++ '<path d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="currentColor"/>'
++ '<path d="M71 1.25C75.8325 1.25 79.75 5.16751 79.75 10C79.75 14.8325 75.8325 18.75 71 18.75C66.1675 18.75 62.25 14.8325 62.25 10C62.25 5.16751 66.1675 1.25 71 1.25Z" stroke="currentColor" stroke-width="2.5"/>'
 // 4-pointed star sparks in turnstile gap (hidden, animated by JS)
 + '<g id="logo-sparks" style="opacity:0">'
 + '<path d="M37 49C37 47.5 38 46 38 46C38 46 39 47.5 39 49C39 50.5 38 52 38 52C38 52 37 50.5 37 49Z" fill="#FF4444" class="logo-spark" style="transform-origin:38px 49px"/>'

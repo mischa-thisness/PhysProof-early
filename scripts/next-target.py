@@ -41,15 +41,29 @@ def score_sorry(s):
     def_bonus = 5 if is_def else 0
     return blocks * 10 - diff * 3 - attempts * 2 - stuck + has_strategy + def_bonus
 
-def check_unblocked(sorry, all_sorrys):
-    """Check if all blockers are resolved."""
+def check_unblocked(sorry, all_sorrys, node_status=None):
+    """Check if all blockers are resolved.
+
+    blocked_by may contain sorry names OR dashboard node IDs.
+    We check both: sorry-db entries by name, and nodes by ID.
+    """
     blocked_by = sorry.get('blocked_by', [])
     if not blocked_by:
         return True
     for blocker in blocked_by:
+        # Check as sorry name first
         blocker_entries = [s for s in all_sorrys if s['name'] == blocker]
-        if not blocker_entries or blocker_entries[0].get('status') != 'done':
-            return False
+        if blocker_entries:
+            if blocker_entries[0].get('status') != 'done':
+                return False
+            continue
+        # Check as dashboard node ID
+        if node_status and blocker in node_status:
+            if node_status[blocker] != 'done':
+                return False
+            continue
+        # Unknown blocker — treat as unresolved (conservative)
+        return False
     return True
 
 def main():
@@ -62,6 +76,13 @@ def main():
     db = load_db()
     all_sorrys = db.get('sorrys', [])
 
+    # Build node status map for resolving dashboard node ID blockers
+    node_status = {}
+    for n in db.get('nodes', []):
+        nid = n.get('id', '')
+        if nid:
+            node_status[nid] = n.get('status', 'open')
+
     valid_statuses = {'ready', 'open'}
     if args.all:
         valid_statuses.update({'stuck', 'blocked', 'in-progress'})
@@ -73,7 +94,7 @@ def main():
             continue
         if status not in valid_statuses:
             continue
-        if not check_unblocked(s, all_sorrys):
+        if not check_unblocked(s, all_sorrys, node_status):
             continue
 
         targets.append({

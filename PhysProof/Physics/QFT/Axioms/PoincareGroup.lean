@@ -57,30 +57,14 @@ while half-integer-spin representations require the double cover SL(2,C).
 * `PhysProof.PoincareRep` -- unitary representation on Hilbert space
 -/
 
-/- REFERENCES
-TEXTBOOK: Weinberg, The Quantum Theory of Fields, Vol. I
-  "Ch. 2: relativistic quantum mechanics, Poincare algebra, and Wigner's classification of particles by mass and spin"
-
-PAPER: Wigner 1939
-  url: https://doi.org/10.2307/1968551
-  "On unitary representations of the inhomogeneous Lorentz group — classification of elementary particles as irreducible unitary representations"
-
-TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That
-  "Ch. 1: the Poincare group, its Lie algebra, and the role of unitary representations in QFT axiomatics"
-
-TEXTBOOK: Haag, Local Quantum Physics
-  url: https://doi.org/10.1007/978-3-642-61458-3
-  "Ch. I.3: Poincare group, universal cover SL(2,C), and covariance in quantum field theory"
-
-TEXTBOOK: Barut & Raczka, Theory of Group Representations and Applications
-  "Ch. 17: representations of the Poincare group, induced representations, little group method"
--/
-
 import PhysProof.Foundations.Convention
 import Mathlib.GroupTheory.SemidirectProduct
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Util.AssertNoSorry
 
 noncomputable section
@@ -88,6 +72,9 @@ noncomputable section
 namespace PhysProof
 
 open Matrix
+
+/-- Negation in SL(2,ℂ) requires knowing that Fin 2 has even cardinality. -/
+instance : Fact (Even (Fintype.card (Fin 2))) := ⟨⟨1, by simp [Fintype.card_fin]⟩⟩
 
 /-- Minkowski spacetime ℝ⁴ with the (-,+,+,+) metric.
     Canonical definition — imported by WightmanAxioms and HaagKastler. -/
@@ -551,32 +538,197 @@ private theorem sl2cToLorentzMatrix_mul (A B : SL2C) :
       add_zero, zero_add, Fin.isValue, basisVec4] at hlhs <;>
     exact hlhs
 
+/-- The determinant of the Hermitian matrix encoding equals the Minkowski norm. -/
+private lemma det_toHermitian2 (x : MinkowskiSpace) :
+    (toHermitian2 x).det = ↑(x 0 ^ 2 - x 1 ^ 2 - x 2 ^ 2 - x 3 ^ 2) := by
+  simp only [toHermitian2, det_fin_two, of_apply, cons_val_zero, cons_val_one, Fin.isValue]
+  push_cast; ring_nf; simp only [Complex.I_sq]; ring
+
+/-- The SL(2,ℂ) action preserves the determinant: det(AXA†) = det(X). -/
+private lemma det_sl2cAct (A : SL2C) (X : Matrix (Fin 2) (Fin 2) ℂ) :
+    (sl2cAct A X).det = X.det := by
+  simp only [sl2cAct]
+  rw [det_mul, det_mul, det_conjTranspose]
+  have hdet : A.val.det = 1 := A.prop
+  simp [hdet]
+
+/-- The Minkowski quadratic form of x as a matrix product. -/
+private lemma minkowski_quadratic (x : MinkowskiSpace) :
+    dotProduct x (minkowskiMetric.mulVec x) = -(x 0 ^ 2) + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 := by
+  simp only [dotProduct, mulVec, dotProduct, minkowskiMetric, diagonal_apply,
+    Fin.sum_univ_four]
+  simp (config := { decide := true }) only [Fin.isValue, if_true, if_false]
+  ring
+
+/-- The Minkowski quadratic form is preserved by the Lorentz matrix. -/
+private lemma sl2c_preserves_quadratic (A : SL2C) (x : MinkowskiSpace) :
+    dotProduct ((sl2cToLorentzMatrix A).mulVec x)
+      (minkowskiMetric.mulVec ((sl2cToLorentzMatrix A).mulVec x)) =
+    dotProduct x (minkowskiMetric.mulVec x) := by
+  set Λ := sl2cToLorentzMatrix A
+  have hmv : Λ.mulVec x = fromHermitian2 (sl2cAct A (toHermitian2 x)) :=
+    sl2cToLorentzMatrix_mulVec A x
+  have hH : (sl2cAct A (toHermitian2 x))ᴴ = sl2cAct A (toHermitian2 x) :=
+    sl2cAct_hermitian A _ (toHermitian2_hermitian x)
+  have hrt : toHermitian2 (fromHermitian2 (sl2cAct A (toHermitian2 x))) =
+    sl2cAct A (toHermitian2 x) := toHermitian2_fromHermitian2 _ hH
+  rw [minkowski_quadratic, minkowski_quadratic]
+  -- det(toHermitian2(Λx)) = (Λx)₀² - (Λx)₁² - (Λx)₂² - (Λx)₃²
+  have h1 := det_toHermitian2 (Λ.mulVec x)
+  -- det(toHermitian2 x) = x₀² - x₁² - x₂² - x₃²
+  have h2 := det_toHermitian2 x
+  -- det(toHermitian2(Λx)) = det(AXA†) = det(X) = det(toHermitian2 x)
+  -- via: toH(Λx) = toH(fromH(sl2cAct A (toH x))) = sl2cAct A (toH x)
+  have h3 : (toHermitian2 (Λ.mulVec x)).det = (toHermitian2 x).det := by
+    rw [hmv, hrt]; exact det_sl2cAct A _
+  rw [h1, h2] at h3
+  have h4 := Complex.ofReal_injective h3
+  linarith
+
+/-- Polarization: if a symmetric real matrix M satisfies x^T M x = 0 for all x, then M = 0.
+    Uses the standard trick with basis vectors e_i and e_i + e_j. -/
+private lemma symmetric_quadratic_zero_imp_zero (M : Matrix (Fin 4) (Fin 4) ℝ)
+    (hS : M.transpose = M)
+    (hQ : ∀ x : Fin 4 → ℝ, dotProduct x (M.mulVec x) = 0) : M = 0 := by
+  ext i j
+  by_cases hij : i = j
+  · subst hij
+    have := hQ (fun k => if k = i then 1 else 0)
+    simp only [mulVec, dotProduct, Fin.sum_univ_four, mul_apply] at this
+    fin_cases i <;> simp_all (config := { decide := true })
+  · have hii := hQ (fun k => if k = i then 1 else 0)
+    have hjj := hQ (fun k => if k = j then 1 else 0)
+    have hij_sum := hQ (fun k => if k = i then 1 else if k = j then 1 else 0)
+    have hMsym : M i j = M j i := by
+      have := congr_fun (congr_fun hS i) j
+      simp [transpose_apply] at this; exact this.symm
+    simp only [mulVec, dotProduct, Fin.sum_univ_four, mul_apply] at hii hjj hij_sum
+    fin_cases i <;> fin_cases j <;> simp_all (config := { decide := true }) <;> nlinarith
+
 private theorem sl2cToLorentzMatrix_preserves_metric (A : SL2C) :
     (sl2cToLorentzMatrix A).transpose * minkowskiMetric * (sl2cToLorentzMatrix A) =
     minkowskiMetric := by
-  sorry
-  -- SORRY STATUS: Core metric preservation property (building blocks proved)
-  -- DIFFICULTY: hard (polarization step remaining)
-  -- STRATEGY: All key ingredients proved in this session:
-  --   1. det(AXA†) = det(X) for det(A)=1 (via det_mul + det_conjTranspose)
-  --   2. det(toHermitian2 x) = x₀²-x₁²-x₂²-x₃² (via det_fin_two)
-  --   3. sl2cToLorentzMatrix_mulVec: Λx = fromH(sl2cAct A (toH x)) [PROVED]
-  --   4. toHermitian2_fromHermitian2 round-trip on Hermitian [PROVED]
-  --   These give: ∀ x, xᵀ(ΛᵀηΛ)x = xᵀηx (quadratic forms agree).
-  --   Missing: polarization lemma to go from quadratic to bilinear.
-  --   For symmetric M, xᵀMx=0 ∀x implies M=0. The proof is ~60 lines of bookkeeping.
-  -- REFERENCE: Weinberg, QFT Vol. I, Appendix C; Hall, Lie Groups, §4.1
+  set Λ := sl2cToLorentzMatrix A
+  set M := Λ.transpose * minkowskiMetric * Λ - minkowskiMetric with hM_def
+  suffices hM : M = 0 by exact sub_eq_zero.mp hM
+  apply symmetric_quadratic_zero_imp_zero
+  · -- M is symmetric
+    ext i j
+    have hη := minkowskiMetric_symm
+    simp only [hM_def, transpose_apply, sub_apply, mul_apply, Fin.sum_univ_four]
+    fin_cases i <;> fin_cases j <;> simp_all (config := { decide := true }) <;> ring
+  · -- x^T M x = 0 for all x
+    intro x
+    simp only [hM_def, sub_mulVec, dotProduct_sub]
+    -- x^T(Λ^T η Λ)x = (Λx)^T η (Λx)
+    -- First: (Λ^T η Λ) *ᵥ x = Λ^T *ᵥ (η *ᵥ (Λ *ᵥ x))
+    have step1 : (Λ.transpose * minkowskiMetric * Λ).mulVec x =
+        Λ.transpose.mulVec (minkowskiMetric.mulVec (Λ.mulVec x)) := by
+      simp only [mulVec_mulVec, mul_assoc]
+    rw [step1]
+    -- x^T * (Λ^T *ᵥ y) = (Λ *ᵥ x)^T * y, i.e., x ⬝ (Λ^T *ᵥ y) = (Λ *ᵥ x) ⬝ y
+    set y := minkowskiMetric.mulVec (Λ.mulVec x)
+    have step2 : dotProduct x (Λ.transpose.mulVec y) =
+        dotProduct (Λ.mulVec x) y := by
+      rw [dotProduct_mulVec x Λ.transpose y, vecMul_transpose]
+    rw [step2]
+    linarith [sl2c_preserves_quadratic A x]
+
+/-- det(Λ(A))² = 1 for all A ∈ SL(2,ℂ), from the metric preservation identity. -/
+private lemma sl2cToLorentzMatrix_det_sq (A : SL2C) :
+    (sl2cToLorentzMatrix A).det ^ 2 = 1 := by
+  have h1 := congr_arg Matrix.det (sl2cToLorentzMatrix_preserves_metric A)
+  simp only [det_mul, det_transpose] at h1
+  have heta : minkowskiMetric.det = -1 := by
+    simp only [minkowskiMetric, det_diagonal, Fin.prod_univ_four]
+    simp (config := { decide := true }) only [Fin.isValue, if_true, if_false]
+    norm_num
+  rw [heta] at h1; nlinarith
+
+/-- The SL(2,ℂ) action is invariant under negation: Λ(-A) = Λ(A).
+    This follows from (-A)X(-A)† = (-1)²·AXA† = AXA†. -/
+private lemma sl2cToLorentzMatrix_neg (A : SL2C) :
+    sl2cToLorentzMatrix (-A) = sl2cToLorentzMatrix A := by
+  ext μ ν
+  simp only [sl2cToLorentzMatrix, of_apply]
+  congr 1
+  simp only [sl2cAct]
+  show (-A).val * _ * (-A).valᴴ = A.val * _ * A.valᴴ
+  simp only [SpecialLinearGroup.coe_neg,
+    Matrix.neg_mul, Matrix.mul_neg, conjTranspose_neg, neg_neg]
+
+/-- Cayley-Hamilton for 2×2 SL(2,ℂ) matrices: A² = tr(A)·A - I. -/
+private lemma sl2c_cayley_hamilton (A : SL2C) :
+    A.val * A.val = (A.val 0 0 + A.val 1 1) • A.val - 1 := by
+  have hdet : A.val 0 0 * A.val 1 1 - A.val 0 1 * A.val 1 0 = 1 := by
+    have := A.prop; rw [det_fin_two] at this; exact this
+  ext i j
+  simp only [mul_apply, Fin.sum_univ_two, smul_apply, smul_eq_mul, sub_apply, one_apply]
+  fin_cases i <;> fin_cases j <;> simp (config := { decide := true })
+  · linear_combination -hdet
+  · ring
+  · ring
+  · linear_combination -hdet
+
+/-- Cayley-Hamilton square root: For A ∈ SL(2,ℂ) with tr(A) + 2 ≠ 0,
+    there exists B ∈ SL(2,ℂ) with B * B = A.
+    Construction: B = (A + I) / √(tr(A) + 2), using Cayley-Hamilton A² = tr(A)·A - I. -/
+private lemma sl2c_has_sqrt_of_trace (A : SL2C)
+    (htr : A.val 0 0 + A.val 1 1 + 2 ≠ 0) :
+    ∃ B : SL2C, B * B = A := by
+  obtain ⟨s, hs⟩ := IsAlgClosed.exists_eq_mul_self (A.val 0 0 + A.val 1 1 + 2)
+  have hs_ne : s ≠ 0 := by
+    intro h; rw [h, zero_mul] at hs; exact htr hs
+  have hBdet : (s⁻¹ • (A.val + 1)).det = 1 := by
+    rw [det_smul, Fintype.card_fin, inv_pow, show s ^ 2 = s * s from sq s, ← hs]
+    have hdet : A.val 0 0 * A.val 1 1 - A.val 0 1 * A.val 1 0 = 1 := by
+      have := A.prop; rw [det_fin_two] at this; exact this
+    have hdetAI : (A.val + 1).det = A.val 0 0 + A.val 1 1 + 2 := by
+      rw [show A.val + (1 : Matrix (Fin 2) (Fin 2) ℂ) =
+          !![A.val 0 0 + 1, A.val 0 1; A.val 1 0, A.val 1 1 + 1] from by
+        ext i j; fin_cases i <;> fin_cases j <;> simp [of_apply]]
+      simp only [det_fin_two, of_apply, cons_val_zero, cons_val_one]
+      linear_combination hdet
+    rw [hdetAI, inv_mul_cancel₀ htr]
+  refine ⟨⟨s⁻¹ • (A.val + 1), hBdet⟩, ?_⟩
+  apply Subtype.ext
+  change s⁻¹ • (A.val + 1) * (s⁻¹ • (A.val + 1)) = A.val
+  rw [smul_mul_assoc, Matrix.mul_smul, smul_smul]
+  rw [show s⁻¹ * s⁻¹ = (s * s)⁻¹ from by field_simp, ← hs]
+  have hCH := sl2c_cayley_hamilton A
+  have hAI_sq : (A.val + 1) * (A.val + 1) = (A.val 0 0 + A.val 1 1 + 2) • A.val := by
+    have expand : (A.val + 1) * (A.val + 1) = A.val * A.val + A.val + A.val + 1 := by
+      simp [Matrix.add_mul, Matrix.mul_add]; abel
+    rw [expand, hCH, add_smul]
+    ext i j; simp only [add_apply, sub_apply, smul_apply, smul_eq_mul, one_apply]; ring
+  rw [hAI_sq, smul_smul, inv_mul_cancel₀ htr, one_smul]
+
+/-- For a square B * B, det(Λ(B * B)) = det(Λ(B))² = 1. -/
+private lemma sl2cToLorentzMatrix_det_of_sq (B : SL2C) :
+    (sl2cToLorentzMatrix (B * B)).det = 1 := by
+  rw [sl2cToLorentzMatrix_mul, det_mul]
+  have hb := sl2cToLorentzMatrix_det_sq B
+  nlinarith [sq_abs (sl2cToLorentzMatrix B).det]
 
 private theorem sl2cToLorentzMatrix_det (A : SL2C) :
     (sl2cToLorentzMatrix A).det = 1 := by
-  sorry
-  -- SORRY STATUS: Properness (det = 1)
-  -- DIFFICULTY: medium
-  -- STRATEGY: From ΛᵀηΛ=η (once proved), det(Λ)²=1, so det(Λ)=±1.
-  --   Λ(I)=I₄ has det 1 [sl2cToLorentzMatrix_one]. SL(2,ℂ) is path-connected,
-  --   det∘Λ is continuous, so det(Λ(A))=1 for all A.
-  --   Alternative: direct algebraic computation using sl2cToLorentzMatrix_mul.
-  -- REFERENCE: Hall, Lie Groups, Thm 4.1
+  -- det(Λ(A))² = 1. If tr(A) + 2 ≠ 0, A = B² via Cayley-Hamilton sqrt,
+  -- so det(Λ(A)) = det(Λ(B))² = 1. If tr(A) + 2 = 0, use Λ(-A) = Λ(A)
+  -- and tr(-A) + 2 ≠ 0 to reduce to the first case.
+  by_cases htr : A.val 0 0 + A.val 1 1 + 2 ≠ 0
+  · obtain ⟨B, hB⟩ := sl2c_has_sqrt_of_trace A htr
+    rw [← hB]; exact sl2cToLorentzMatrix_det_of_sq B
+  · push_neg at htr
+    have htr_neg : (-A).val 0 0 + (-A).val 1 1 + 2 ≠ 0 := by
+      rw [SpecialLinearGroup.coe_neg]; simp only [Matrix.neg_apply]
+      intro h
+      -- h: -A.val 0 0 + -A.val 1 1 + 2 = 0 and htr: A.val 0 0 + A.val 1 1 + 2 = 0
+      -- Adding: 4 = 0, contradiction.
+      have : (4 : ℂ) = 0 := by linear_combination h + htr
+      norm_num at this
+    rw [← sl2cToLorentzMatrix_neg]
+    obtain ⟨B, hB⟩ := sl2c_has_sqrt_of_trace (-A) htr_neg
+    rw [← hB]; exact sl2cToLorentzMatrix_det_of_sq B
 
 private lemma sl2cToLorentzMatrix_00_eq (A : SL2C) :
     (sl2cToLorentzMatrix A) 0 0 =
@@ -689,7 +841,9 @@ assert_no_sorry PoincareCover
 assert_no_sorry PoincareGroup
 assert_no_sorry SL2C
 assert_no_sorry lorentzAction
+assert_no_sorry sl2cToLorentzMatrix_det
 assert_no_sorry sl2cToLorentzMatrix_mul
 assert_no_sorry sl2cToLorentzMatrix_orthochronous
+assert_no_sorry sl2cToLorentzMatrix_preserves_metric
 end PhysProof
 -- ============================================================

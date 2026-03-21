@@ -339,64 +339,278 @@ private theorem tendsto_tfc (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
   rw [integralUnbounded_eq_limUnder, hL.limUnder_eq]
   exact hL
 
-/-- The product truncation sequence `(∫ f_n · g_n dE) x` converges to `(∫ fg dE) x`.
+/- The product truncation sequence (∫ f_n · g_n dE) x converges to (∫ fg dE) x.
+The proof uses a factorization: tfc f n * tfc g n = prodInd f g n * tfc (f*g) (n*n). -/
 
-For x ∈ D(fg(T)), the sequence n ↦ (∫ (tfc f n · tfc g n) dE) x converges to
-(∫ fg dE) x. This is a dominated convergence result:
-- tfc f n · tfc g n → f · g pointwise as n → ∞
-- |tfc f n(t) · tfc g n(t)| ≤ |f(t) · g(t)| for all t (monotone truncation)
-- x ∈ D(fg(T)) provides the integrability condition
+/-- Indicator function for {t : ‖f(t)‖ ≤ n ∧ ‖g(t)‖ ≤ n}. Returns 1 on this set, 0 elsewhere.
+Used to factorize the product truncation: tfc f n * tfc g n = prodInd f g n * tfc (f*g) (n²). -/
+private def prodInd (f g : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
+  fun t => if ‖f t‖ ≤ (n : ℝ) ∧ ‖g t‖ ≤ (n : ℝ) then 1 else 0
 
-The key difficulty is that `tfc f n · tfc g n ≠ tfc (f * g) n` in general
-(different truncation sets), but both are dominated by |f · g| and converge
-to f · g pointwise, so they give the same limit in D(fg(T)). -/
+/-- The product indicator is bounded by 1. -/
+private theorem prodInd_bdd (f g : ℝ → ℂ) (n : ℕ) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖prodInd f g n t‖ ≤ C := by
+  exact ⟨1, fun t => by unfold prodInd; split_ifs <;> simp⟩
+
+/-- Factorization: tfc f n * tfc g n = prodInd f g n * tfc (f*g) (n*n).
+When |f(t)| ≤ n and |g(t)| ≤ n: both sides equal f(t)*g(t).
+Otherwise: both sides are 0. -/
+private theorem product_tfc_factorization (f g : ℝ → ℂ) (n : ℕ) :
+    tfc f n * tfc g n = prodInd f g n * tfc (f * g) (n * n) := by
+  ext t; simp only [Pi.mul_apply]
+  show (if ‖f t‖ ≤ (n : ℝ) then f t else 0) * (if ‖g t‖ ≤ (n : ℝ) then g t else 0) =
+    (if ‖f t‖ ≤ (n : ℝ) ∧ ‖g t‖ ≤ (n : ℝ) then 1 else 0) *
+      (if ‖(f * g) t‖ ≤ ((n * n : ℕ) : ℝ) then (f * g) t else 0)
+  by_cases hf : ‖f t‖ ≤ (n : ℝ) <;> by_cases hg : ‖g t‖ ≤ (n : ℝ)
+  · -- Both bounded
+    simp only [hf, hg, and_self, ite_true, one_mul, Pi.mul_apply]
+    have hfg : ‖f t * g t‖ ≤ ((n * n : ℕ) : ℝ) := by
+      rw [norm_mul]; push_cast
+      exact mul_le_mul hf hg (norm_nonneg _) (le_trans (norm_nonneg _) hf)
+    simp only [hfg, ite_true]
+  · -- f bounded, g not
+    simp only [hf, hg, and_false, ite_true, ite_false, mul_zero, zero_mul]
+  · -- f not bounded, g bounded
+    simp only [hf, hg, false_and, ite_false, ite_true, zero_mul]
+  · -- Neither bounded
+    simp only [hf, hg, false_and, ite_false, zero_mul]
+
+/-- Norm bound for integralBounded: ‖(∫ f dE) x‖ ≤ C * ‖x‖ where C bounds f.
+Derived from step approximation convergence and norm_stepApprox_le. -/
+private theorem norm_integralBounded_le (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C)
+    (hf_bdd : ∃ C, ∀ t, ‖f t‖ ≤ C) (x : H) :
+    ‖(E.integralBounded f hf_bdd) x‖ ≤ C * ‖x‖ := by
+  have h_tend := E.integralBounded_tendsto_stepApprox f hf_bdd x
+  exact le_of_tendsto' h_tend.norm (fun n => E.norm_stepApprox_le f C hC hf n x)
+
+/-- For each step approximation level k, the step approximations of prodInd and 1
+agree for sufficiently large n (at the 2k integer sample points in [-k,k)). -/
+private theorem stepApprox_prodInd_eventually_eq
+    (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ) (k : ℕ) (x : H) :
+    ∃ N : ℕ, ∀ n ≥ N,
+      (E.stepApprox (prodInd f g n) k) x =
+      (E.stepApprox (fun _ => (1 : ℂ)) k) x := by
+  classical
+  -- For each sample point j, prodInd f g n agrees with 1 when
+  -- n ≥ max(⌈‖f(t_j)‖⌉, ⌈‖g(t_j)‖⌉)
+  set boundFn : ℕ → ℕ := fun j =>
+    max (Nat.ceil ‖f ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖)
+        (Nat.ceil ‖g ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖)
+  have point_eq : ∀ j ∈ Finset.range (2 * k), ∀ n : ℕ,
+      n ≥ boundFn j →
+        prodInd f g n ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ) = 1 := by
+    intro j _ n hn
+    unfold prodInd
+    rw [if_pos]
+    constructor
+    · calc ‖f ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖
+          ≤ ↑(Nat.ceil ‖f ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖) := Nat.le_ceil _
+        _ ≤ (n : ℝ) := by exact_mod_cast le_trans (le_max_left _ _) hn
+    · calc ‖g ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖
+          ≤ ↑(Nat.ceil ‖g ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖) := Nat.le_ceil _
+        _ ≤ (n : ℝ) := by exact_mod_cast le_trans (le_max_right _ _) hn
+  use (Finset.range (2 * k)).sup boundFn
+  intro n hn
+  unfold ProjectionValuedMeasure.stepApprox
+  rw [ContinuousLinearMap.sum_apply, ContinuousLinearMap.sum_apply]
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply]
+  congr 1; simp only
+  exact point_eq j hj n (le_trans (Finset.le_sup hj) hn)
+
 private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ)
     (x : H) (hx : x ∈ (E.integralUnbounded (f * g)).domain) :
     Filter.Tendsto
       (fun n => (E.integralBounded (tfc f n * tfc g n)
         (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))) x)
       Filter.atTop (nhds ((E.integralUnbounded (f * g)).toFun ⟨x, hx⟩)) := by
-  sorry
-  -- SORRY STATUS: Dominated convergence for product truncations of PVM integrals
-  -- DIFFICULTY: Hard (~200 lines)
-  -- STRATEGY: Show tfc f n · tfc g n and tfc (f*g) n give the same limit:
-  --   Step 1: Both converge to f·g pointwise.
-  --   Step 2: Both are dominated by |f·g| (since |tfc h n| ≤ |h| pointwise).
-  --   Step 3: For x ∈ D(fg(T)), both truncation schemes give bounded sequences
-  --     of norms ‖(∫ h_n dE) x‖, so both are Cauchy and convergent.
-  --   Step 4: The limits agree because for all y ∈ H,
-  --     ⟨(∫ h_n dE) x, y⟩ = ∫ h_n d⟨y, E(·)x⟩ → ∫ fg d⟨y, E(·)x⟩
-  --     by scalar dominated convergence.
-  --   This is essentially the dominated convergence theorem for PVM integrals,
-  --   a fundamental result not yet in the PhysProof codebase.
-  -- REFERENCE: Reed & Simon Vol I, Thm VIII.5(a)
+  -- Target limit
+  set L := (E.integralUnbounded (f * g)).toFun ⟨x, hx⟩
+  -- Standard truncation converges
+  have h_std := tendsto_tfc E (f * g) ⟨x, hx⟩
+  -- Step 1: Factor P_n = (∫ chi_n dE)((∫ tfc(f*g)(n*n) dE)(x))
+  -- where chi_n = prodInd f g n
+  have h_factor : ∀ n,
+      (E.integralBounded (tfc f n * tfc g n)
+        (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))) x =
+      (E.integralBounded (prodInd f g n) (prodInd_bdd f g n))
+        ((E.integralBounded (tfc (f * g) (n * n)) (tfc_bdd (f * g) (n * n))) x) := by
+    intro n
+    -- By integralBounded_comp: (∫ chi dE) ∘ (∫ h dE) = ∫ (chi * h) dE
+    have h_comp := E.integralBounded_comp (prodInd f g n)
+      (tfc (f * g) (n * n)) (prodInd_bdd f g n) (tfc_bdd (f * g) (n * n))
+    -- tfc f n * tfc g n = prodInd * tfc(f*g)(n*n) (factorization)
+    have h_eq := product_tfc_factorization f g n
+    -- The integralBounded values agree (by ib_fun_indep on the function equality)
+    have h_ib := ib_fun_indep E h_eq
+      (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))
+      (ProjectionValuedMeasure.mul_bdd (prodInd_bdd f g n) (tfc_bdd (f * g) (n * n)))
+    rw [h_ib]
+    exact (congr_fun (congr_arg DFunLike.coe h_comp) x).symm
+  -- Step 2: (∫ tfc(f*g)(n*n) dE)(x) → L (subsequence of standard convergence)
+  -- The subsequence n ↦ n*n of ℕ tends to atTop
+  have h_sq_tend : Filter.Tendsto (fun n : ℕ => n * n) Filter.atTop Filter.atTop :=
+    Filter.Tendsto.atTop_mul_atTop Filter.tendsto_id Filter.tendsto_id
+  have h_sub : Filter.Tendsto
+      (fun n => (E.integralBounded (tfc (f * g) (n * n))
+        (tfc_bdd (f * g) (n * n))) x)
+      Filter.atTop (nhds L) := by
+    exact h_std.comp h_sq_tend
+  -- Step 3: (∫ prodInd dE)(y) → y for all y (chi_n → 1 at integer points)
+  -- More precisely: ‖(∫ chi_n dE)(y) - y‖ → 0
+  -- We use: (∫ chi_n dE)(y) is close to y because stepApprox(chi_n, k) ≈ stepApprox(1, k)
+  -- Step 4: Triangle inequality to conclude
+  -- ‖P_n - L‖ = ‖F_n(a_n) - L‖ ≤ ‖F_n(a_n) - F_n(L)‖ + ‖F_n(L) - L‖
+  -- ≤ 1 * ‖a_n - L‖ + ‖F_n(L) - L‖ → 0
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  -- Get N1 from a_n → L
+  rw [Metric.tendsto_atTop] at h_sub
+  obtain ⟨N1, hN1⟩ := h_sub (ε / 2) (by linarith)
+  -- Get N2 from F_n(L) → L
+  -- Need: ‖(∫ prodInd f g n dE)(L) - L‖ < ε/2 for large n
+  -- This uses the step approximation convergence argument
+  -- F_n(L) = lim_k stepApprox(chi_n, k)(L)
+  -- For each k, eventually stepApprox(chi_n, k) = stepApprox(1, k)
+  -- And lim_k stepApprox(1, k)(L) = (∫ 1 dE)(L) = L
+  -- Get the convergence of (∫ 1 dE)(L) = L
+  have h_one_conv : Filter.Tendsto
+      (fun k => (E.stepApprox (fun _ => (1 : ℂ)) k) L)
+      Filter.atTop (nhds L) := by
+    have h := E.integralBounded_tendsto_stepApprox (fun _ => (1 : ℂ))
+      ProjectionValuedMeasure.const_one_bdd L
+    rwa [E.integralBounded_one, ContinuousLinearMap.id_apply] at h
+  -- Use the uniform Cauchy machinery to show F_n(L) → L
+  -- First establish the S partial sums for the Cauchy estimate
+  set S := fun k => Finset.sum (Finset.range (2 * k))
+    (fun j =>
+      ‖(E.proj (Set.Ico ((-(k : ℤ) + j : ℤ) : ℝ)
+        ((-(k : ℤ) + j : ℤ) + 1))).toClm L‖ *
+      ‖(E.proj (Set.Ico ((-(k : ℤ) + j : ℤ) : ℝ)
+        ((-(k : ℤ) + j : ℤ) + 1))).toClm L‖)
+  have hS_mono : Monotone S :=
+    fun a b hab => ProjectionValuedMeasure.sum_norm_sq_proj_mono E a b hab L
+  have hS_bdd : BddAbove (Set.range S) :=
+    ⟨‖L‖ * ‖L‖, fun r ⟨n, hn⟩ => hn ▸ ProjectionValuedMeasure.sum_norm_sq_proj_le E n L⟩
+  have hS_cauchy : CauchySeq S :=
+    (⟨_, tendsto_atTop_ciSup hS_mono hS_bdd⟩ : ∃ L, Filter.Tendsto S Filter.atTop (nhds L)).choose_spec.cauchySeq
+  -- Get K from S Cauchy at rate (ε/4)²/2
+  have hε4 : (0 : ℝ) < (ε / 4) * (ε / 4) / 2 := by positivity
+  rw [Metric.cauchySeq_iff] at hS_cauchy
+  obtain ⟨K_chi, hK_chi⟩ := hS_cauchy _ hε4
+  -- Get K_conv from stepApprox(1, k)(L) → L at rate ε/4
+  rw [Metric.tendsto_atTop] at h_one_conv
+  obtain ⟨K_conv, hK_conv⟩ := h_one_conv (ε / 4) (by linarith)
+  set K₀ := max K_conv K_chi
+  -- Get N_chi from stepApprox_prodInd_eventually_eq at level K₀
+  obtain ⟨N_chi, hN_chi⟩ := stepApprox_prodInd_eventually_eq E f g K₀ L
+  -- Uniform Cauchy bound for functions bounded by 1
+  have h_uniform_cauchy : ∀ (h : ℝ → ℂ), (∀ t, ‖h t‖ ≤ 1) →
+      ∀ (p q : ℕ), p ≥ K_chi → q ≥ K_chi →
+        dist ((E.stepApprox h p) L) ((E.stepApprox h q) L) ≤ ε / 4 := by
+    intro h hh p q hp hq
+    rw [dist_eq_norm]
+    rcases le_total p q with hpq | hqp
+    · have h_sq := E.norm_sq_stepApprox_diff_le h 1 (by norm_num) hh p q hpq L
+      have h_Sdiff : S q - S p < (ε / 4) * (ε / 4) / 2 := by
+        have hd := hK_chi q hq p hp
+        rw [Real.dist_eq] at hd
+        linarith [abs_nonneg (S q - S p),
+                  abs_of_nonneg (sub_nonneg.mpr (hS_mono hpq))]
+      have h_norm_sq : ‖(E.stepApprox h q) L - (E.stepApprox h p) L‖ *
+          ‖(E.stepApprox h q) L - (E.stepApprox h p) L‖ < ε / 4 * (ε / 4) := by
+        calc ‖(E.stepApprox h q) L - (E.stepApprox h p) L‖ *
+              ‖(E.stepApprox h q) L - (E.stepApprox h p) L‖
+            ≤ 1 * 1 * (S q - S p) := by linarith
+          _ < (ε / 4) * (ε / 4) := by nlinarith
+      rw [← norm_neg, neg_sub]
+      by_contra h_not; push_neg at h_not
+      nlinarith [norm_nonneg ((E.stepApprox h q) L - (E.stepApprox h p) L)]
+    · have h_sq := E.norm_sq_stepApprox_diff_le h 1 (by norm_num) hh q p hqp L
+      have h_Sdiff : S p - S q < (ε / 4) * (ε / 4) / 2 := by
+        have hd := hK_chi p hp q hq
+        rw [Real.dist_eq] at hd
+        linarith [abs_nonneg (S p - S q),
+                  abs_of_nonneg (sub_nonneg.mpr (hS_mono hqp))]
+      have h_norm_sq : ‖(E.stepApprox h p) L - (E.stepApprox h q) L‖ *
+          ‖(E.stepApprox h p) L - (E.stepApprox h q) L‖ < ε / 4 * (ε / 4) := by
+        calc ‖(E.stepApprox h p) L - (E.stepApprox h q) L‖ *
+              ‖(E.stepApprox h p) L - (E.stepApprox h q) L‖
+            ≤ 1 * 1 * (S p - S q) := by linarith
+          _ < (ε / 4) * (ε / 4) := by nlinarith
+      by_contra h_not; push_neg at h_not
+      nlinarith [norm_nonneg ((E.stepApprox h p) L - (E.stepApprox h q) L)]
+  -- Show ‖F_n(L) - L‖ < ε/2 for n ≥ N_chi
+  have h_Fn_close : ∀ n ≥ N_chi,
+      dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n)) L) L < ε / 2 := by
+    intro n hn
+    -- F_n(L) is the limit of stepApprox(chi_n, k)(L) as k → ∞
+    have h_chi_conv := E.integralBounded_tendsto_stepApprox
+      (prodInd f g n) (prodInd_bdd f g n) L
+    -- For k ≥ K₀: stepApprox(chi_n, K₀)(L) = stepApprox(1, K₀)(L)
+    have h_step_eq := hN_chi n hn
+    -- Bound: dist(F_n(L), L) ≤ dist(F_n(L), stepApprox(chi_n, K₀)(L))
+    --                          + dist(stepApprox(1, K₀)(L), L)
+    -- First bound: F_n(L) close to stepApprox(chi_n, K₀)(L) via uniform Cauchy
+    have h_approx_bound : dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n)) L)
+        ((E.stepApprox (prodInd f g n) K₀) L) ≤ ε / 4 := by
+      apply le_of_tendsto
+        (Filter.Tendsto.dist h_chi_conv tendsto_const_nhds)
+      rw [Filter.eventually_atTop]; use K₀
+      intro m hm
+      exact h_uniform_cauchy (prodInd f g n)
+        (fun t => by unfold prodInd; split_ifs <;> simp)
+        m K₀ (le_trans (le_max_right K_conv K_chi) hm)
+        (le_max_right K_conv K_chi)
+    -- Use step equality: stepApprox(chi_n, K₀) = stepApprox(1, K₀)
+    rw [h_step_eq] at h_approx_bound
+    calc dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n)) L) L
+        ≤ dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n)) L)
+            ((E.stepApprox (fun _ => (1 : ℂ)) K₀) L) +
+          dist ((E.stepApprox (fun _ => (1 : ℂ)) K₀) L) L := dist_triangle _ _ _
+      _ < ε / 4 + ε / 4 := by
+            exact add_lt_add_of_le_of_lt h_approx_bound
+              (hK_conv K₀ (le_max_left K_conv K_chi))
+      _ = ε / 2 := by ring
+  -- Combine: P_n → L using factorization + norm bound
+  use max N1 N_chi
+  intro n hn
+  rw [dist_eq_norm]
+  -- P_n = F_n(a_n) where a_n = (∫ tfc(f*g)(n*n) dE)(x)
+  rw [h_factor n]
+  set F_n := E.integralBounded (prodInd f g n) (prodInd_bdd f g n)
+  set a_n := (E.integralBounded (tfc (f * g) (n * n)) (tfc_bdd (f * g) (n * n))) x
+  -- ‖F_n(a_n) - L‖ ≤ ‖F_n(a_n) - F_n(L)‖ + ‖F_n(L) - L‖
+  -- Step A: triangle inequality
+  have h_tri : ‖F_n a_n - L‖ ≤ ‖F_n a_n - F_n L‖ + ‖F_n L - L‖ := by
+    have : F_n a_n - L = (F_n a_n - F_n L) + (F_n L - L) := by abel
+    rw [this]; exact norm_add_le _ _
+  -- Step B: ‖F_n(a_n - L)‖ ≤ ‖a_n - L‖
+  have h_norm_bound : ‖F_n (a_n - L)‖ ≤ 1 * ‖a_n - L‖ :=
+    norm_integralBounded_le E (prodInd f g n) 1 (by norm_num)
+      (fun t => by unfold prodInd; split_ifs <;> simp) (prodInd_bdd f g n) (a_n - L)
+  -- Step C: ‖a_n - L‖ < ε/2
+  have h_an : dist a_n L < ε / 2 :=
+    hN1 n (le_trans (le_max_left N1 N_chi) hn)
+  -- Step D: ‖F_n(L) - L‖ < ε/2
+  have h_fn : dist (F_n L) L < ε / 2 :=
+    h_Fn_close n (le_trans (le_max_right N1 N_chi) hn)
+  -- Combine
+  rw [dist_eq_norm] at h_an h_fn
+  calc ‖F_n a_n - L‖
+      ≤ ‖F_n a_n - F_n L‖ + ‖F_n L - L‖ := h_tri
+    _ = ‖F_n (a_n - L)‖ + ‖F_n L - L‖ := by rw [map_sub]
+    _ ≤ 1 * ‖a_n - L‖ + ‖F_n L - L‖ := add_le_add h_norm_bound (le_refl _)
+    _ = ‖a_n - L‖ + ‖F_n L - L‖ := by rw [one_mul]
+    _ < ε / 2 + ε / 2 := add_lt_add h_an h_fn
+    _ = ε := by ring
 
-/-- The functional calculus preserves multiplication: (fg)(T) and f(T)g(T)
-agree on the intersection of their domains.
-
-More precisely, if x lies in the domain of g(T), and g(T)x lies in
-the domain of f(T), and x lies in the domain of (fg)(T), then
-(fg)(T)x = f(T)(g(T)x).
-
-This is the statement that the Borel functional calculus is a
-*-homomorphism on appropriate domains.
-
-## Proof structure
-
-The proof reduces to showing that two sequences have the same limit:
-
-1. **Product truncation sequence**: `(∫ f_n · g_n dE) x → (∫ fg dE) x`
-   where `f_n = tfc f n`, `g_n = tfc g n` (dominated convergence).
-
-2. **Composition sequence**: `(∫ f_n dE)((∫ g_n dE) x) → (∫ f dE)((∫ g dE) x)`
-   (double limit argument).
-
-3. **Bridge**: `(∫ f_n dE)((∫ g_n dE) x) = (∫ f_n · g_n dE) x` for all n
-   (by `integralBounded_comp`, the proved multiplicativity for bounded functions).
-
-By (1) and (3), the composition sequence converges to `(∫ fg dE) x` = LHS.
-By (2), the composition sequence converges to `(∫ f dE)((∫ g dE) x)` = RHS.
-By uniqueness of limits in a Hausdorff space: LHS = RHS. -/
+/- The functional calculus preserves multiplication: (fg)(T) = f(T)g(T) on appropriate domains.
+Proof via inner product + density: for z in D(f(T)), inner(LHS, z) = inner(RHS, z) using
+the adjoint identity and convergence of both y_n and w_n. -/
+/-- Composition of functional calculus: `(fg)(T) x = f(T)(g(T) x)` on appropriate domains. -/
 theorem functionalCalculus_comp (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (f g : ℝ → ℂ) :
     ∀ (x : H)
@@ -441,32 +655,280 @@ theorem functionalCalculus_comp (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint
       (nhds ((E.pvm.integralUnbounded (f * g)).toFun ⟨x, hxfg⟩)) :=
     Filter.Tendsto.congr h_comp_eq_prod h_prod_to_lhs
 
-  -- Step 4: Composition seq → RHS (double limit: f_n(T) → f(T) and g_n(T)x → g(T)x)
-  -- This is the hard part: showing the same sequence also converges to f(T)(g(T)x).
-  -- Key insight: g_n(T)x → g(T)x (by tendsto_tfc), and f(T) is the limit of f_n(T)
-  -- applied pointwise. The convergence of f_n(T)(g_n(T)x) to f(T)(g(T)x) requires
-  -- a double limit interchange argument.
+  -- Step 4: LHS = RHS via inner product + density argument.
+  -- Strategy: show ⟨LHS, z⟩ = ⟨RHS, z⟩ for all z in D(f(T)) (which is dense),
+  -- then conclude by Dense.eq_of_inner_left.
   --
-  -- Standard proof (Reed & Simon): decompose into bounded × unbounded case first.
-  -- For bounded f_n: f_n(T) is a CLM, so f_n(T)(g_n(T)x) = f_n(T)(g(T)x + error_n)
-  --   = f_n(T)(g(T)x) + f_n(T)(error_n). The first term → f(T)(g(T)x) by tendsto_tfc.
-  --   The second term → 0 by the norm bound ‖f_n(T)‖ combined with error_n → 0.
-  --
-  -- However, ‖f_n(T)‖ can grow without bound (up to n), so the splitting argument
-  -- requires more care. The correct approach uses the algebraic identity from
-  -- integralBounded_comp to avoid the splitting entirely.
-  sorry
-  -- SORRY STATUS: Convergence of composition sequence to RHS
-  -- DIFFICULTY: Hard (double limit argument, ~150 lines)
-  -- STRATEGY: Show (∫ f_n dE)((∫ g_n dE) x) → (∫ f dE)((∫ g dE) x) by:
-  --   (a) For bounded f_n, use CLM continuity: f_n(T)(g_n(T)x) = f_n(T)(g(T)x + err)
-  --       where err → 0 and f_n(T)(err) controlled by integralBounded_comp
-  --   (b) Then take n → ∞ using tendsto_tfc for g(T)x ∈ D(f(T))
-  --   Alternatively, this follows from tendsto_product_tfc + h_comp_eq_prod + the fact
-  --   that the composition sequence converges (by the Cauchy property of both factors),
-  --   which gives convergence to SOME limit. By h_comp_to_lhs, that limit = LHS.
-  --   Then LHS = RHS needs the independent double-limit argument.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.5(b)
+  -- Key chain: ⟨LHS, z⟩ = lim_n ⟨c_n, z⟩  (inner product continuous)
+  --   = lim_n ⟨y_n, (∫ conj(f_n) dE)(z)⟩  (adjoint identity)
+  --   → ⟨y, (∫ conj(f) dE)(z)⟩  (both y_n → y and w_n → w by tendsto_tfc)
+  --   = ⟨(∫ f dE)(y), z⟩  (adjoint in reverse)
+  --   = ⟨RHS, z⟩
+
+  set LHS := (E.pvm.integralUnbounded (f * g)).toFun ⟨x, hxfg⟩
+  set RHS := (E.pvm.integralUnbounded f).toFun
+    ⟨(E.pvm.integralUnbounded g).toFun ⟨x, hxg⟩, hgxf⟩
+  set y := (E.pvm.integralUnbounded g).toFun ⟨x, hxg⟩
+  set y_n := fun n => (E.pvm.integralBounded (tfc g n) (tfc_bdd g n)) x
+
+  -- y_n → y
+  have h_yn_to_y : Filter.Tendsto y_n Filter.atTop (nhds y) :=
+    tendsto_tfc E.pvm g ⟨x, hxg⟩
+
+  -- conj(tfc f n) = tfc(conj f) n (norms are equal)
+  have h_conj_tfc : ∀ n, (fun t => starRingEnd ℂ (tfc f n t)) =
+      tfc (fun t => starRingEnd ℂ (f t)) n := by
+    intro n; ext t; unfold tfc
+    simp only [RCLike.norm_conj]; split_ifs <;> simp [map_zero]
+
+  -- D(f(T)) = D(conj(f)(T)) (same domain, since |conj f| = |f|)
+  -- The domain of ∫ conj(f) dE = integralDomain E (conj f) uses truncFun
+  -- which truncates by norm. Since ‖conj(f(t))‖ = ‖f(t)‖, the domains are equal.
+
+  -- For z ∈ D(f(T)): (∫ conj(tfc f n) dE)(z) → (∫ conj(f) dE)(z)
+  -- This uses: conj(tfc f n) = tfc(conj f) n, so by tendsto_tfc for conj f.
+
+  -- Inner product of LHS with any z ∈ D(f(T)) equals inner product of RHS with z
+  suffices h_inner : ∀ z ∈ (E.pvm.integralUnbounded f).domain,
+      @inner ℂ H _ LHS z = @inner ℂ H _ RHS z by
+    exact ((E.pvm.integralUnbounded f).domain_dense).eq_of_inner_left ℂ h_inner
+
+  intro z hz_f
+  -- Step 4a: ⟨LHS, z⟩ = lim_n ⟨c_n, z⟩
+  have h_lhs_inner : Filter.Tendsto
+      (fun n => @inner ℂ H _ ((E.pvm.integralBounded (tfc f n * tfc g n)
+        (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))) x) z)
+      Filter.atTop (nhds (@inner ℂ H _ LHS z)) :=
+    (h_prod_to_lhs.inner tendsto_const_nhds)
+
+  -- Step 4b: ⟨c_n, z⟩ = ⟨y_n, w_n⟩ where w_n = (∫ conj(f_n) dE)(z)
+  have h_inner_eq : ∀ n, @inner ℂ H _
+      ((E.pvm.integralBounded (tfc f n * tfc g n)
+        (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))) x) z =
+      @inner ℂ H _ (y_n n)
+        ((E.pvm.integralBounded (fun t => starRingEnd ℂ (tfc f n t))
+          (ProjectionValuedMeasure.conj_bdd (tfc_bdd f n))) z) := by
+    intro n
+    rw [h_comp_eq_prod n]
+    exact E.pvm.integralBounded_adjoint (tfc f n) (tfc_bdd f n)
+      ((E.pvm.integralBounded (tfc g n) (tfc_bdd g n)) x) z
+
+  -- Step 4c: w_n → w where w = (∫ conj(f) dE)(z)
+  -- Use: conj(tfc f n) = tfc(conj f) n, and z ∈ D(f(T)) = D(conj(f)(T))
+  -- Need: z ∈ D(∫ conj(f) dE). Since ‖conj(f(t))‖ = ‖f(t)‖, the domain
+  -- membership is the same as for f.
+  -- D(∫ conj(f) dE) = D(∫ f dE) since the internal truncFun satisfies
+  -- truncFun(conj ∘ f)(m) = conj ∘ truncFun(f)(m) (because ‖conj(f(t))‖ = ‖f(t)‖).
+  -- Since tfc is definitionally equal to truncFun, and we have the conjugate norm
+  -- equality, the integralBounded norms match via ib_fun_indep + adjoint.
+  have hz_conjf : z ∈ (E.pvm.integralUnbounded (fun t => starRingEnd ℂ (f t))).domain := by
+    -- Domain membership transfers from f to conj(f) since ‖T_{conj(h)} z‖ = ‖T_h z‖
+    -- for each bounded truncation h = tfc f n.
+    -- Key chain: ‖T_{conj(h)} z‖² = ⟨z, T_{h·conj(h)} z⟩ = ⟨z, T_{conj(h)·h} z⟩ = ‖T_h z‖²
+    -- via integralBounded_adjoint + integralBounded_comp + pointwise commutativity.
+
+    -- The domain of integralUnbounded is integralDomain which uses truncFun (= tfc).
+    -- hz_f : BddAbove (range (fun n => ‖T_{tfc(f,n)} z‖))
+    -- Goal:  BddAbove (range (fun n => ‖T_{tfc(conj∘f,n)} z‖))
+    -- Strategy: show the norms are equal for each n, transfer BddAbove.
+
+    -- Step 1: Show ‖T_{conj(h)} z‖ = ‖T_h z‖ for each bounded h = tfc f n
+    suffices h_norm_eq : ∀ n : ℕ,
+        ‖(E.pvm.integralBounded (tfc (fun t => starRingEnd ℂ (f t)) n)
+          (tfc_bdd (fun t => starRingEnd ℂ (f t)) n)) z‖ =
+        ‖(E.pvm.integralBounded (tfc f n) (tfc_bdd f n)) z‖ by
+      -- Transfer BddAbove using the norm equality
+      -- tfc and truncFun are definitionally equal, so domain membership
+      -- unfolds to BddAbove of the tfc norms
+      obtain ⟨M, hM⟩ := hz_f
+      exact ⟨M, fun r ⟨n, hn⟩ => hn ▸ (h_norm_eq n).le.trans (hM ⟨n, rfl⟩)⟩
+
+    intro n
+    -- For each n, h_n := tfc f n is bounded, and tfc(conj∘f)(n) = conj(tfc f n)
+    -- by h_conj_tfc (reversed: tfc(conj∘f) n = conj(tfc f n))
+    set h_n := tfc f n
+    set ch_n := tfc (fun t => starRingEnd ℂ (f t)) n
+    set Th := E.pvm.integralBounded h_n (tfc_bdd f n)
+    set Tch := E.pvm.integralBounded ch_n (tfc_bdd (fun t => starRingEnd ℂ (f t)) n)
+
+    -- ch_n = conj(h_n) as functions
+    have h_eq_conj : ch_n = (fun t => starRingEnd ℂ (h_n t)) := by
+      ext t; simp only [ch_n, h_n, tfc, RCLike.norm_conj]
+      split_ifs with h1
+      · rfl
+      · simp [map_zero]
+
+    -- T_{ch_n} and T_{conj(h_n)} agree (via ib_fun_indep)
+    have h_Tch_eq : (Tch : H →L[ℂ] H) =
+        E.pvm.integralBounded (fun t => starRingEnd ℂ (h_n t))
+          (ProjectionValuedMeasure.conj_bdd (tfc_bdd f n)) :=
+      ib_fun_indep E.pvm h_eq_conj _ _
+
+    -- Show ‖Tch z‖² = ‖Th z‖² via inner product identities
+    -- ‖Tch z‖² = ⟨Tch z, Tch z⟩ₘ where (·)ₘ means take real part
+    -- By adjoint for conj(h_n): ⟨T_{conj(h)} z, v⟩ = ⟨z, T_{conj(conj(h))} v⟩ = ⟨z, T_h v⟩
+    -- Set v = Tch z: ⟨Tch z, Tch z⟩ = ⟨z, Th (Tch z)⟩ = ⟨z, T_{h·conj(h)} z⟩
+    -- Similarly ‖Th z‖² = ⟨Th z, Th z⟩ = ⟨z, T_{conj(h)}(Th z)⟩ = ⟨z, T_{conj(h)·h} z⟩
+    -- Since h·conj(h) = conj(h)·h pointwise, both are equal.
+
+    -- Use sq_eq_sq' approach: show ‖·‖² are equal via inner products
+    have h_norm_sq : @inner ℂ H _ (Tch z) (Tch z) = @inner ℂ H _ (Th z) (Th z) := by
+      -- LHS: ⟨Tch z, Tch z⟩ = ⟨z, T_h (Tch z)⟩ (adjoint for conj(h), then conj(conj(h)) = h)
+      set Th_adj := E.pvm.integralBounded (fun t => starRingEnd ℂ (h_n t))
+        (ProjectionValuedMeasure.conj_bdd (tfc_bdd f n))
+      -- ⟨T_{conj(h)} z, Tch z⟩ = ⟨z, T_{conj(conj(h))} (Tch z)⟩
+      -- But we use adjoint in the OTHER direction: ⟨Th z, v⟩ = ⟨z, T_{conj(h)} v⟩
+      -- So ⟨z, T_{conj(h)} v⟩ = ⟨Th z, v⟩
+      -- We need: ⟨Tch z, Tch z⟩
+      -- Use adjoint for h_n with x = z, y = Tch z:
+      -- ⟨Th z, Tch z⟩ = ⟨z, T_{conj(h)} (Tch z)⟩  ...(*)
+      -- That doesn't immediately give us ⟨Tch z, Tch z⟩.
+      -- Instead use adjoint for ch_n (= conj(h_n)):
+      -- ⟨Tch z, Tch z⟩ = ⟨z, T_{conj(ch_n)} (Tch z)⟩
+      -- and conj(ch_n) = conj(conj(h_n)) = h_n
+      -- So ⟨Tch z, Tch z⟩ = ⟨z, Th (Tch z)⟩
+
+      -- ⟨Tch z, Tch z⟩ = ⟨z, T_{conj(ch)} (Tch z)⟩ where conj(ch) = h
+      have h_lhs : @inner ℂ H _ (Tch z) (Tch z) =
+          @inner ℂ H _ z
+            ((E.pvm.integralBounded (fun t => starRingEnd ℂ (ch_n t))
+              (ProjectionValuedMeasure.conj_bdd (tfc_bdd _ n))) (Tch z)) := by
+        rw [ContinuousLinearMap.ext_iff] at h_Tch_eq
+        rw [E.pvm.integralBounded_adjoint ch_n
+          (tfc_bdd (fun t => starRingEnd ℂ (f t)) n) z (Tch z)]
+
+      -- conj(ch_n) = conj(conj(h_n)) = h_n
+      have h_conj_conj : (fun t => starRingEnd ℂ (ch_n t)) = h_n := by
+        ext t; simp only [ch_n, h_n, tfc, RCLike.norm_conj]
+        split_ifs with h1
+        · exact star_star (f t)
+        · exact map_zero (starRingEnd ℂ)
+
+      -- T_{conj(ch)} = T_h (via ib_fun_indep)
+      have h_Tconjch_eq_Th :
+          (E.pvm.integralBounded (fun t => starRingEnd ℂ (ch_n t))
+            (ProjectionValuedMeasure.conj_bdd (tfc_bdd _ n)) : H →L[ℂ] H) =
+          (Th : H →L[ℂ] H) := by
+        exact ib_fun_indep E.pvm h_conj_conj _ _
+
+      -- So ⟨Tch z, Tch z⟩ = ⟨z, Th (Tch z)⟩
+      rw [h_lhs, show (E.pvm.integralBounded (fun t => starRingEnd ℂ (ch_n t))
+        (ProjectionValuedMeasure.conj_bdd (tfc_bdd _ n)) (Tch z)) =
+        Th (Tch z) from congr_fun (congr_arg DFunLike.coe h_Tconjch_eq_Th) (Tch z)]
+
+      -- Now ⟨Th z, Th z⟩ = ⟨z, T_{conj(h)} (Th z)⟩
+      have h_rhs : @inner ℂ H _ (Th z) (Th z) =
+          @inner ℂ H _ z (Th_adj (Th z)) := by
+        rw [E.pvm.integralBounded_adjoint h_n (tfc_bdd f n) z (Th z)]
+
+      rw [h_rhs]
+      -- Goal: ⟨z, Th (Tch z)⟩ = ⟨z, T_{conj(h)} (Th z)⟩
+      -- By comp: Th ∘ Tch = T_{h·conj(h)} and T_{conj(h)} ∘ Th = T_{conj(h)·h}
+      -- h·conj(h) = conj(h)·h pointwise
+
+      -- Th ∘ Tch = Th ∘ T_{conj(h)} (by h_Tch_eq) = T_{h · conj(h)}
+      set conj_bdd_n := ProjectionValuedMeasure.conj_bdd (tfc_bdd f n)
+      have h_comp1 :
+          Th.comp (E.pvm.integralBounded
+            (fun t => starRingEnd ℂ (h_n t)) conj_bdd_n) =
+          E.pvm.integralBounded
+            (h_n * (fun t => starRingEnd ℂ (h_n t)))
+            (ProjectionValuedMeasure.mul_bdd
+              (tfc_bdd f n) conj_bdd_n) :=
+        E.pvm.integralBounded_comp h_n _ (tfc_bdd f n) _
+
+      -- T_{conj(h)} ∘ Th = T_{conj(h) · h}
+      have h_comp2 : Th_adj.comp Th =
+          E.pvm.integralBounded
+            ((fun t => starRingEnd ℂ (h_n t)) * h_n)
+            (ProjectionValuedMeasure.mul_bdd
+              conj_bdd_n (tfc_bdd f n)) :=
+        E.pvm.integralBounded_comp _ h_n _ (tfc_bdd f n)
+
+      -- h · conj(h) = conj(h) · h pointwise
+      have h_comm : h_n * (fun t => starRingEnd ℂ (h_n t)) =
+          (fun t => starRingEnd ℂ (h_n t)) * h_n := by
+        ext t; simp [Pi.mul_apply, mul_comm]
+
+      congr 1
+      -- Th(Tch z) = (Th ∘ Tch)(z) = (Th ∘ T_{conj(h)})(z) (by h_Tch_eq)
+      rw [show Tch z = (E.pvm.integralBounded (fun t => starRingEnd ℂ (h_n t))
+        (ProjectionValuedMeasure.conj_bdd (tfc_bdd f n))) z from
+        congr_fun (congr_arg DFunLike.coe h_Tch_eq) z]
+      change (Th.comp (E.pvm.integralBounded (fun t => starRingEnd ℂ (h_n t))
+        (ProjectionValuedMeasure.conj_bdd (tfc_bdd f n)))) z =
+        (Th_adj.comp Th) z
+      rw [h_comp1, h_comp2]
+      exact congr_fun (congr_arg DFunLike.coe (ib_fun_indep E.pvm h_comm _ _)) z
+
+    -- Extract norm equality from inner product equality
+    -- From h_norm_sq (inner product equality) extract norm equality
+    -- re⟨v,v⟩ = ‖v‖² by inner_self_eq_norm_sq, and h_norm_sq gives ⟨v,v⟩ = ⟨w,w⟩
+    have h_re_eq : ‖Tch z‖ ^ 2 = ‖Th z‖ ^ 2 := by
+      have h1 : RCLike.re (@inner ℂ H _ (Tch z) (Tch z)) = ‖Tch z‖ ^ 2 :=
+        inner_self_eq_norm_sq (𝕜 := ℂ) (Tch z)
+      have h2 : RCLike.re (@inner ℂ H _ (Th z) (Th z)) = ‖Th z‖ ^ 2 :=
+        inner_self_eq_norm_sq (𝕜 := ℂ) (Th z)
+      have h3 : RCLike.re (@inner ℂ H _ (Tch z) (Tch z)) =
+                RCLike.re (@inner ℂ H _ (Th z) (Th z)) := congr_arg RCLike.re h_norm_sq
+      linarith
+    nlinarith [norm_nonneg (Tch z), norm_nonneg (Th z),
+      sq_nonneg (‖Tch z‖ - ‖Th z‖)]
+
+  set w_n := fun n => (E.pvm.integralBounded (fun t => starRingEnd ℂ (tfc f n t))
+    (ProjectionValuedMeasure.conj_bdd (tfc_bdd f n))) z
+  set w := (E.pvm.integralUnbounded (fun t => starRingEnd ℂ (f t))).toFun ⟨z, hz_conjf⟩
+
+  have h_wn_to_w : Filter.Tendsto w_n Filter.atTop (nhds w) := by
+    -- conj(tfc f n) = tfc(conj f) n, so this is tendsto_tfc for conj f
+    have h_conj_tend := tendsto_tfc E.pvm (fun t => starRingEnd ℂ (f t)) ⟨z, hz_conjf⟩
+    -- The two sequences agree at each n: w_n n and the tfc(conj f) version give same result
+    refine Filter.Tendsto.congr (fun n => ?_) h_conj_tend
+    -- Goal: integralBounded(tfc(conj f) n)(z) = w_n n = integralBounded(conj(tfc f n))(z)
+    -- i.e., need to show LHS of tendsto_tfc = w_n n
+    -- w_n n = integralBounded(conj(tfc f n))(z) [by definition]
+    -- tendsto_tfc produces integralBounded(tfc(conj f)(n))(z) [internally]
+    -- These are equal by h_conj_tfc: conj(tfc f n) = tfc(conj f)(n)
+    -- Since tfc = truncFun definitionally, the internal and external agree.
+    dsimp only [w_n]
+    have h_eq : tfc (fun t => starRingEnd ℂ (f t)) n =
+        (fun t => starRingEnd ℂ (tfc f n t)) := (h_conj_tfc n).symm
+    exact congr_fun (congr_arg DFunLike.coe
+      (ib_fun_indep E.pvm h_eq
+        (tfc_bdd (fun t => starRingEnd ℂ (f t)) n)
+        (ProjectionValuedMeasure.conj_bdd (tfc_bdd f n)))) z
+
+  -- Step 4d: ⟨y_n, w_n⟩ → ⟨y, w⟩
+  have h_inner_conv : Filter.Tendsto
+      (fun n => @inner ℂ H _ (y_n n) (w_n n))
+      Filter.atTop (nhds (@inner ℂ H _ y w)) :=
+    h_yn_to_y.inner h_wn_to_w
+
+  -- Step 4e: ⟨y, w⟩ = ⟨RHS, z⟩ (adjoint identity in reverse)
+  have h_rhs_inner : @inner ℂ H _ y w = @inner ℂ H _ RHS z := by
+    -- w = (∫ conj(f) dE)(z), RHS = (∫ f dE)(y)
+    -- ⟨y, (∫ conj(f) dE)(z)⟩ = ⟨(∫ f dE)(y), z⟩ by adjoint of the unbounded operator
+    -- For the unbounded case: use that both sides are limits of the bounded case
+    -- ⟨y, w⟩ = lim_n ⟨y, w_n n⟩ (by continuity of inner)
+    --        = lim_n ⟨(∫ tfc f n dE)(y), z⟩ (by adjoint for bounded case)
+    --        → ⟨(∫ f dE)(y), z⟩ (by tendsto_tfc for y ∈ D(f(T)))
+    have h1 : Filter.Tendsto
+        (fun n => @inner ℂ H _ y (w_n n))
+        Filter.atTop (nhds (@inner ℂ H _ y w)) :=
+      (tendsto_const_nhds).inner h_wn_to_w
+    have h2 : ∀ n, @inner ℂ H _ y (w_n n) =
+        @inner ℂ H _ ((E.pvm.integralBounded (tfc f n) (tfc_bdd f n)) y) z := by
+      intro n
+      rw [← E.pvm.integralBounded_adjoint (tfc f n) (tfc_bdd f n) y z]
+    have h3 : Filter.Tendsto
+        (fun n => @inner ℂ H _ ((E.pvm.integralBounded (tfc f n) (tfc_bdd f n)) y) z)
+        Filter.atTop (nhds (@inner ℂ H _ RHS z)) :=
+      (tendsto_tfc E.pvm f ⟨y, hgxf⟩).inner tendsto_const_nhds
+    exact tendsto_nhds_unique (h1.congr h2) h3
+
+  -- Combine: ⟨LHS, z⟩ = lim ⟨c_n, z⟩ = lim ⟨y_n, w_n⟩ = ⟨y, w⟩ = ⟨RHS, z⟩
+  have h_chain := tendsto_nhds_unique (h_lhs_inner.congr h_inner_eq) h_inner_conv
+  rw [h_chain, h_rhs_inner]
 
 /-- Evaluate a real polynomial p ∈ ℝ[X] as a complex-valued function ℝ → ℂ.
 This is the function t ↦ p(t) viewed in ℂ, which is the integrand for the
@@ -521,5 +983,7 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 -- assert_no_sorry functionalCalculus_polynomial  -- skip: transitive sorry
+assert_no_sorry tendsto_product_tfc
+assert_no_sorry functionalCalculus_comp
 end PhysProof
 -- ============================================================

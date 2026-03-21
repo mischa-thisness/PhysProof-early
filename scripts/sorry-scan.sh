@@ -511,6 +511,73 @@ for n in all_nodes:
         )
         n['status'] = 'ready' if all_deps_done else 'blocked'
 
+# Pass 3: propagate node-level blockedBy/blocks into sorry-level blocked_by/blocks
+# This makes the scoring algorithm (blocks*10 - difficulty*3) aware of mathematical importance.
+#
+# Strategy:
+#   - file_to_node_ids: file → [node_id, ...] (a sorry belongs to all nodes for its file)
+#   - reverse_blocks: node_id → [node_ids that depend on it] (reverse of blockedBy)
+#   - For each sorry: blocked_by = union of blockedBy from all its file's nodes
+#                     blocks = union of reverse_blocks from all its file's nodes
+#   - Only fill empty fields (preserve manually-set values from old DB)
+
+from collections import defaultdict as _defaultdict
+
+# Build file → node_ids mapping
+_file_to_node_ids = _defaultdict(list)
+for n in all_nodes:
+    f = n.get('file', '')
+    nid = n.get('id', '')
+    if f and nid:
+        _file_to_node_ids[f].append(nid)
+
+# Build reverse_blocks: node_id → [node_ids that list it in blockedBy]
+_reverse_blocks = _defaultdict(set)
+for n in all_nodes:
+    nid = n.get('id', '')
+    for dep in n.get('blockedBy', []):
+        _reverse_blocks[dep].add(nid)
+
+# Also incorporate the explicit 'blocks' field from nodes (if present in source)
+for n in all_nodes:
+    nid = n.get('id', '')
+    for target in n.get('blocks', []):
+        _reverse_blocks[nid].add(target)
+
+# Propagate into sorry entries
+_sorry_dep_stats = {'blocked_by_set': 0, 'blocks_set': 0}
+for entry in entries:
+    f = entry.get('file', '')
+    node_ids = _file_to_node_ids.get(f, [])
+    if not node_ids:
+        continue
+
+    # Collect blocked_by: union of blockedBy from all nodes for this file
+    node_blocked_by = set()
+    for nid in node_ids:
+        node = node_by_id.get(nid)
+        if node:
+            for dep in node.get('blockedBy', []):
+                node_blocked_by.add(dep)
+
+    # Collect blocks: union of reverse_blocks for all nodes for this file
+    node_blocks = set()
+    for nid in node_ids:
+        node_blocks.update(_reverse_blocks.get(nid, set()))
+
+    # Only fill empty fields — preserve manually-set values
+    if not entry.get('blocked_by'):
+        if node_blocked_by:
+            entry['blocked_by'] = sorted(node_blocked_by)
+            _sorry_dep_stats['blocked_by_set'] += 1
+
+    if not entry.get('blocks'):
+        if node_blocks:
+            entry['blocks'] = sorted(node_blocks)
+            _sorry_dep_stats['blocks_set'] += 1
+
+print(f"  Dependency propagation: {_sorry_dep_stats['blocked_by_set']} sorrys got blocked_by, {_sorry_dep_stats['blocks_set']} sorrys got blocks")
+
 vacuous_entries = [s for s in done_entries if s.get('vacuous')]
 genuine_done_entries = [s for s in done_entries if not s.get('vacuous')]
 

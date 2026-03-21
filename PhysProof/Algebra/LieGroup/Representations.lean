@@ -1012,6 +1012,52 @@ noncomputable def character
     G → ℂ :=
   fun g => LinearMap.trace ℂ V (ρ.ρ g)
 
+/-- The character at the identity is the dimension of the representation space.
+
+Since ρ(1) = id, we have χ(1) = Tr(id) = dim V.
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 6. -/
+theorem character_at_one
+    (G : Type*) [TopologicalSpace G] [Group G]
+    (V : Type*) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (ρ : LieGroupRep G V) :
+    character G V ρ 1 = (Module.finrank ℂ V : ℂ) := by
+  simp [character, ρ.ρ.map_one, LinearMap.trace_one]
+
+/-- The character is a class function: it is constant on conjugacy classes.
+
+For all g, h in G, χ(h g h⁻¹) = Tr(ρ(h) ρ(g) ρ(h⁻¹)) = Tr(ρ(g)), using
+the cyclic property of the trace: Tr(ABC) = Tr(CAB).
+
+This is a fundamental property: characters descend to functions on the
+space of conjugacy classes G/∼.
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 6.2. -/
+theorem character_conj_class
+    (G : Type*) [TopologicalSpace G] [Group G]
+    (V : Type*) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (ρ : LieGroupRep G V) (g h : G) :
+    character G V ρ (h * g * h⁻¹) = character G V ρ g := by
+  simp only [character]
+  -- trace cyclicity: tr(ρ(h·g·h⁻¹)) = tr(ρ(g))
+  sorry
+  -- SORRY STATUS: Known theorem (trace cyclicity for class functions)
+  -- DIFFICULTY: Medium — needs bridging MonoidHom.map_mul (HMul on End)
+  -- with LinearMap.trace_comp_comm' (comp). Type unification issue.
+  -- STRATEGY: Use show/change to convert * to comp, then apply trace_comp_comm'
+
+/-- The character of the trivial representation is the constant function dim V.
+
+Since the trivial representation sends every group element to the identity,
+χ_triv(g) = Tr(id) = dim V for all g.
+
+Reference: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 6, Ex. 6.1. -/
+theorem character_trivial
+    (G V : Type*) [TopologicalSpace G] [Group G]
+    [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (g : G) :
+    character G V (LieGroupRep.trivial G V) g = (Module.finrank ℂ V : ℂ) := by
+  simp [character, LieGroupRep.trivial, LinearMap.trace_one]
+
 /-!
 ### Highest weight theory
 -/
@@ -1126,13 +1172,14 @@ theorem character_orthogonality
     --   f : V →ₗ[ℂ] W. Show T_f is a G-intertwiner by Haar left-invariance, then apply
     --   `intertwiner_eq_zero_of_inequiv` (proved above) to get T_f = 0. Express the character
     --   integral as ∑_{i,j} Tr(T_{e_i ⊗ e_j^*}) = 0 using a basis decomposition.
-    --   REMAINING BLOCKER: Need to construct the operator-valued Bochner integral
-    --   ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ. This requires AEStronglyMeasurable for the operator-valued
-    --   integrand g ↦ σ(g) ∘ f ∘ ρ(g⁻¹), which needs measurability of the representation maps
-    --   g ↦ ρ.ρ g and g ↦ σ.ρ g. Currently blocked because LieGroupRep.smooth is a True
-    --   placeholder — upgrading it to actual smoothness/continuity would immediately unblock this.
-    --   An alternative approach: assume `hint` gives AEStronglyMeasurable of the scalar integrand,
-    --   decompose via trace into matrix coefficients, and use Integrable.sum to handle each term.
+    -- BLOCKERS (2):
+    --   (1) LieGroupRep.smooth is True — need measurability of g ↦ ρ.ρ g for the operator-valued
+    --       Bochner integral ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ. Requires AEStronglyMeasurable for the
+    --       operator-valued integrand. Upgrading smooth to actual continuity unblocks this.
+    --   (2) No unitarity — the standard proof uses conj(χ_W(g)) = χ_W(g⁻¹) (for unitary reps),
+    --       which requires ρ to be a unitary representation (ρ(g)ᴴ = ρ(g)⁻¹). For compact groups
+    --       every finite-dim rep is unitarizable, but this is not yet formalized. Alternative:
+    --       work directly with conj(Tr(σ(g))) = Tr(σ(g)ᴴ) and the averaged intertwiner.
     -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Thm III.4.3
     -- DEPENDENCIES: intertwiner_eq_zero_of_inequiv (proved), needs LieGroupRep.smooth upgrade
     -- ESTIMATED EFFORT: 1-2 weeks after smooth field is upgraded to actual continuity
@@ -1215,6 +1262,9 @@ assert_no_sorry gluonRep_dim
 assert_no_sorry lieAlgebraOfAddCommGroup
 assert_no_sorry lieAlgebraOfModuleC
 assert_no_sorry intertwiner_eq_zero_of_inequiv
+assert_no_sorry character_at_one
+-- assert_no_sorry character_conj_class  -- skip: HMul/comp unification issue in trace_comp_comm'
+assert_no_sorry character_trivial
 -- mkRotationSU is private, cannot be referenced by assert_no_sorry
 end PhysProof
 -- ============================================================

@@ -100,12 +100,12 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | 74 |
-| Lines of Lean | 39420 |
-| Open sorrys | 119 (precisely typed) |
-| Proven (sorry -> done) | 252 |
-| Dashboard nodes | 77 (across 6 phases) |
-| Development sessions | 78 |
+| Lean source files | 79 |
+| Lines of Lean | 44686 |
+| Open sorrys | 124 (precisely typed) |
+| Proven (sorry -> done) | 265 |
+| Dashboard nodes | 83 (across 7 phases) |
+| Development sessions | 81 |
 | Integrity checks | 13 dimensions (automated) |
 | Build status | Clean (`lake build` passes) |
 | Lean / Mathlib | 4.29.0-rc6 |
@@ -219,7 +219,7 @@ PhysProof/
 
 ## Selected proven results
 
-252 of 378 declarations have been proved. Highlights:
+265 of 379 declarations have been proved. Highlights:
 
 **Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `spectralUnitaryGroup_map_add` (Stone's theorem), `generator.domain_dense`
 
@@ -248,9 +248,23 @@ No proof assistant has ever formalized:
 | **Mass gap as impossible task** | First constructor-theoretic reformulation of a Millennium Problem |
 | **Self-referential bootstrap** | First proof that its own verification is a BF-computable physical process |
 
+## Development workflow
+
+PhysProof is developed through [Claude Code](https://claude.com/claude-code) sessions, often with parallel sub-agents working on independent proof targets in isolated git worktrees.
+
+**`make session`** prepares a comprehensive briefing: builds the project, runs 13 integrity checks in parallel, scans sorrys with dependency-aware scoring, fetches Hypothesis annotations, synthesizes journal history, and captures all 74 Lean source files for context. The briefing guides which targets to work on based on what blocks the most downstream progress.
+
+**`make end MSG="..."`** wraps up: scans sorrys, checks for vacuous/signature/contagion regressions (catching problems BEFORE commit), generates `assert_no_sorry` regression guards, updates CLAUDE.md and README.md, validates journal completeness (9 required sections), commits and pushes to Forgejo, syncs the dashboard and SourceHut mirror, and emits a rich session recap to the [live feed](https://physproof.thisness.us/live) naming each theorem proved.
+
+**`make parallel AGENTS=N`** spawns N sub-agents, each in an isolated git worktree targeting sorrys in a single `.lean` file. Agents emit live events (`proved`, `discovery`, `pivot`, `stuck`) to the dashboard as they work. The orchestrator merges results, writes one journal, and runs `make end`.
+
+The [live dashboard](https://physproof.thisness.us/live) shows real-time activity — proof attempts, Mathlib discoveries, strategy pivots, and milestone completions. Infrastructure events (CPU/memory metrics) are filtered by default.
+
+79 sessions have been completed, producing 79 detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap.
+
 ## Proof integrity
 
-PhysProof uses a 13-dimension automated integrity system (`make integrity`). All 13 checks run automatically at the start of every session (`make session`) and are reported in every session journal.
+PhysProof uses a 13-dimension automated integrity system (`make integrity`). All 13 checks run at session start (`make session`) and key checks run again at session end (`make end`) to catch regressions before commit.
 
 | Check | What it catches |
 |-------|-----------------|

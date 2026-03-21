@@ -952,6 +952,52 @@ theorem gramSqrt_gramResolvent_maps_to_domain {T : UnboundedOperator H}
   rw [h_eq]
   exact gramResolvent_maps_to_domain hsa (gramSqrt T hsa y)
 
+/-- The action of T on the resolvent at -i: T(R(-i)y) = y - i · R(-i)y.
+
+This is the analogue of `T_resolventAtI_eq` for R(-i) = (T+iI)^{-1}.
+Since (T+iI)(R(-i)y) = y, we get T(R(-i)y) + i·R(-i)y = y,
+hence T(R(-i)y) = y - i·R(-i)y.
+
+This identity, combined with T_resolventAtI_eq, is used to compute
+inner products involving S = R(-i)R(i) = (T²+I)^{-1}. -/
+theorem T_resolventAtNegI_eq {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (y : H) :
+    T.toFun ⟨resolventAtNegI T hsa y, resolventAtNegI_maps_to_domain hsa y⟩ =
+      y - Complex.I • resolventAtNegI T hsa y := by
+  set hz_neg := selfAdjoint_nonreal_in_resolventSet hsa
+    (z := -Complex.I) (by simp [Complex.neg_im])
+  obtain ⟨x', hx'_shift, hx'_eq⟩ := hz_neg.2.choose_spec y
+  have hcoe_eq :
+    (⟨resolventAtNegI T hsa y,
+      resolventAtNegI_maps_to_domain hsa y⟩ : T.domain) = x' := by
+    apply Subtype.ext
+    exact hx'_eq
+  rw [hcoe_eq]
+  simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at hx'_shift
+  rw [neg_smul, sub_neg_eq_add] at hx'_shift
+  -- hx'_shift : T.toFun x' + I • ↑x' = y
+  have hTx' : T.toFun x' = y - Complex.I • (↑x' : H) := by
+    rw [eq_sub_iff_add_eq]; exact hx'_shift
+  rw [hTx']
+  congr 1; congr 1
+  exact hx'_eq.symm
+
+/-- The resolvent left inverse for R(-i): R(-i)((T+iI)x) = ↑x for x ∈ D(T).
+
+This is the analogue of `resolventAtI_left_inverse` for the resolvent at -i. -/
+theorem resolventAtNegI_left_inverse {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (x : T.domain) :
+    resolventAtNegI T hsa (T.shiftByScalar (-Complex.I) x) = (↑x : H) := by
+  set hz_neg := selfAdjoint_nonreal_in_resolventSet hsa
+    (z := -Complex.I) (by simp [Complex.neg_im])
+  set y := T.shiftByScalar (-Complex.I) x with hy_def
+  obtain ⟨x', hx'_shift, hx'_eq⟩ := hz_neg.2.choose_spec y
+  have hinj := hz_neg.1.1
+  have hx_eq : x' = x := by
+    apply hinj
+    rw [hx'_shift]
+  rw [resolventAtNegI, UnboundedOperator.resolvent, hx'_eq, hx_eq]
+
 /-- The square root of the Gram operator maps H into D(T):
 for every y ∈ H, √S · y ∈ D(T).
 
@@ -979,16 +1025,23 @@ theorem gramSqrt_maps_to_domain {T : UnboundedOperator H}
     (hsa : T.IsSelfAdjoint) (y : H) :
     gramSqrt T hsa y ∈ (T.domain : Set H) := by
   sorry
-  -- SORRY STATUS: √S maps H → D(T), key step for bounded transform
-  -- DIFFICULTY: Very hard (500+ lines estimated)
-  -- STRATEGY: Polynomial approximation of √t on [0,1] via Stone-Weierstrass,
-  --   show each polynomial p_n(S) maps into D(T), then use:
-  --   - p_n(S)y → √S y (CFC isometry gives operator norm convergence)
-  --   - T(p_n(S)y) converges (express via bounded T∘S)
-  --   - T is closed (IsSelfAdjoint.isClosed), so limit is in D(T)
-  -- REFERENCE: Schmüdgen, Unbounded Self-adjoint Operators, Prop. 10.2
-  -- DEPENDENCIES: gramResolvent_maps_to_domain, T_gramResolvent_eq,
-  --   IsSelfAdjoint.isClosed (Adjoint.lean), CFC isometry (Mathlib)
+  -- SORRY STATUS: √S maps H → D(T), the critical path blocker.
+  -- DIFFICULTY: Very hard
+  -- STRATEGY (fully developed, see lemmas below gramSqrt_maps_to_domain):
+  --   1. gramSqrt_maps_domain_to_domain: √S maps D(T) → D(T) (PROVED, no sorry dep)
+  --   2. norm_T_gramSqrt_le_on_domain: ‖T(√Sv)‖ ≤ ‖v‖ for v∈D(T) (PROVED, no sorry dep)
+  --   3. Approximate y by y_n ∈ D(T) (density)
+  --   4. √S(y_n) → √S(y) (continuity)
+  --   5. ‖T(√S(y_n-y_m))‖ ≤ ‖y_n-y_m‖ → 0 (Cauchy, using step 2)
+  --   6. T is closed (hsa.isClosed), so √S(y) ∈ D(T)
+  --   BLOCKER: The Cauchy argument in step 5 needs T(√S(y_n)) expressed as
+  --   a function of y_n that respects linearity of T on different domain elements.
+  --   Specifically, T(√S(y_n-y_m)) is T applied to √S(y_n-y_m) ∈ D(T), and the
+  --   norm bound gives ‖T(√S(y_n-y_m))‖ ≤ ‖y_n-y_m‖. The technical challenge is
+  --   showing that the T values of the sequence form a Cauchy sequence in H, which
+  --   requires careful handling of Subtype coercions for the graph closedness argument.
+  -- REFERENCE: Schmüdgen, Prop. 10.2
+  -- DEPENDENCIES: norm_T_gramSqrt_le_on_domain, energy_identity, IsSelfAdjoint.isClosed
 
 /-- The bounded transform as a continuous linear map.
 
@@ -1132,6 +1185,202 @@ theorem gramSqrt_comm_T_on_domain {T : UnboundedOperator H}
   rw [h_w_expand, map_sub, map_smul]
   -- Goal: √S(Tx) - i·√S(↑x) + i·√S(↑x) = √S(Tx)
   abel
+
+/-- √S maps elements of D(T) into D(T), without using gramSqrt_maps_to_domain.
+
+For x ∈ D(T), write x = R(i)w where w = (T-iI)x. Then
+√S(x) = √S(R(i)w) = R(i)(√Sw) ∈ D(T) (by resolventAtI_maps_to_domain).
+
+This is weaker than gramSqrt_maps_to_domain (which says √S maps ALL of H into
+D(T)) but it's proved WITHOUT any circular dependency. It's the key bootstrap
+for proving gramSqrt_maps_to_domain itself. -/
+theorem gramSqrt_maps_domain_to_domain {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (x : T.domain) :
+    gramSqrt T hsa (↑x : H) ∈ (T.domain : Set H) := by
+  -- x = R(i)((T-iI)x) by resolventAtI_left_inverse
+  set w := T.shiftByScalar Complex.I x
+  have hx_eq : (↑x : H) = resolventAtI T hsa w := by
+    exact (resolventAtI_left_inverse hsa x).symm
+  rw [hx_eq]
+  -- √S(R(i)w) = R(i)(√Sw) by commutativity
+  have hcomm_apply :
+      gramSqrt T hsa (resolventAtI T hsa w) =
+        resolventAtI T hsa (gramSqrt T hsa w) := by
+    have h := gramSqrt_comm_resolventAtI hsa
+    have := congr_fun (congr_arg DFunLike.coe h) w
+    simpa [ContinuousLinearMap.mul_apply] using this
+  rw [hcomm_apply]
+  exact resolventAtI_maps_to_domain hsa (gramSqrt T hsa w)
+
+/-- For x ∈ D(T), T(√S x) = √S(T x) using only gramSqrt_maps_domain_to_domain.
+
+This is the same identity as gramSqrt_comm_T_on_domain but proved without
+gramSqrt_maps_to_domain, using the weaker gramSqrt_maps_domain_to_domain. -/
+theorem gramSqrt_comm_T_domain {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (x : T.domain) :
+    T.toFun ⟨gramSqrt T hsa (↑x : H),
+      gramSqrt_maps_domain_to_domain hsa x⟩ =
+      gramSqrt T hsa (T.toFun x) := by
+  -- Same proof as gramSqrt_comm_T_on_domain, with different domain proof
+  have hcomm_apply : ∀ z : H,
+      gramSqrt T hsa (resolventAtI T hsa z) =
+        resolventAtI T hsa (gramSqrt T hsa z) := by
+    intro z
+    have h := gramSqrt_comm_resolventAtI hsa
+    have := congr_fun (congr_arg DFunLike.coe h) z
+    simpa [ContinuousLinearMap.mul_apply] using this
+  have hRi_inv := resolventAtI_left_inverse hsa x
+  set w := T.shiftByScalar Complex.I x with hw_def
+  have h_sqrtx_eq : gramSqrt T hsa (↑x : H) =
+      resolventAtI T hsa (gramSqrt T hsa w) := by
+    rw [← hcomm_apply w, hRi_inv]
+  have h_T_eq := T_resolventAtI_eq hsa (gramSqrt T hsa w)
+  have hdom_eq :
+    (⟨gramSqrt T hsa (↑x : H),
+      gramSqrt_maps_domain_to_domain hsa x⟩ : T.domain) =
+    ⟨resolventAtI T hsa (gramSqrt T hsa w),
+      resolventAtI_maps_to_domain hsa (gramSqrt T hsa w)⟩ := by
+    apply Subtype.ext; exact h_sqrtx_eq
+  rw [hdom_eq, h_T_eq]
+  have h_Ri_sqrtw : resolventAtI T hsa (gramSqrt T hsa w) =
+      gramSqrt T hsa (↑x : H) := h_sqrtx_eq.symm
+  rw [h_Ri_sqrtw]
+  have h_w_expand : w = T.toFun x - Complex.I • (↑x : H) := by
+    simp only [hw_def, UnboundedOperator.shiftByScalar,
+      LinearMap.coe_mk, AddHom.coe_mk]
+  rw [h_w_expand, map_sub, map_smul]
+  abel
+
+/-- For x ∈ D(T), (T-iI)(√Sx) = √S((T-iI)x).
+Version without gramSqrt_maps_to_domain dependency. -/
+theorem shift_gramSqrt_domain {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (x : T.domain) :
+    T.shiftByScalar Complex.I
+      ⟨gramSqrt T hsa (↑x : H),
+        gramSqrt_maps_domain_to_domain hsa x⟩ =
+    gramSqrt T hsa (T.shiftByScalar Complex.I x) := by
+  simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk,
+    AddHom.coe_mk]
+  rw [map_sub, map_smul, ← gramSqrt_comm_T_domain hsa x]
+
+/-- Key identity: for y ∈ D(T), (T-iI)(√Sy) = √S((T-iI)y).
+
+This follows from √S commuting with T on D(T) (gramSqrt_comm_T_on_domain):
+  (T-iI)(√Sy) = T(√Sy) - i·√Sy = √S(Ty) - i·√S(↑y) = √S(Ty - i·↑y) = √S((T-iI)y)
+
+This identity is the key to showing ‖(T-iI)∘√S‖ ≤ 1 on D(T). -/
+theorem shift_gramSqrt_on_domain {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (x : T.domain) :
+    T.shiftByScalar Complex.I
+      ⟨gramSqrt T hsa (↑x : H),
+        gramSqrt_maps_to_domain hsa (↑x)⟩ =
+    gramSqrt T hsa (T.shiftByScalar Complex.I x) := by
+  simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk,
+    AddHom.coe_mk]
+  rw [map_sub, map_smul, ← gramSqrt_comm_T_on_domain hsa x]
+
+/-- Gram operator applied to the shift: S((T-iI)y) = R(-i)(↑y) for y ∈ D(T).
+
+This follows from S = R(-i)∘R(i) and the resolvent left inverse R(i)((T-iI)y) = ↑y. -/
+theorem gramResolvent_shift_eq {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (x : T.domain) :
+    gramResolvent T hsa (T.shiftByScalar Complex.I x) =
+      resolventAtNegI T hsa (↑x : H) := by
+  unfold gramResolvent
+  simp only [ContinuousLinearMap.mul_apply]
+  rw [star_resolventAtI_eq_resolventAtNegI hsa]
+  congr 1
+  exact resolventAtI_left_inverse hsa x
+
+/-- Inner product identity: ⟨(T-iI)y, R(-i)(↑y)⟩ = ‖y‖² for y ∈ D(T).
+
+This is the core computation for the energy norm identity on D(T).
+Uses self-adjointness to compute:
+⟨T(y)-i·y, R(-i)(y)⟩ = ⟨y, T(R(-i)y)⟩ + i·⟨y, R(-i)y⟩
+  = ⟨y, y-i·R(-i)y⟩ + i·⟨y, R(-i)y⟩ = ‖y‖² -/
+theorem inner_shift_resolventAtNegI {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (x : T.domain) :
+    @inner ℂ H _ (T.shiftByScalar Complex.I x)
+      (resolventAtNegI T hsa (↑x : H)) =
+      ((‖(↑x : H)‖ : ℝ) * (‖(↑x : H)‖ : ℝ) : ℝ) := by
+  simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk,
+    AddHom.coe_mk]
+  set v : T.domain := ⟨resolventAtNegI T hsa (↑x : H),
+    resolventAtNegI_maps_to_domain hsa (↑x : H)⟩
+  have hTv := T_resolventAtNegI_eq hsa (↑x : H)
+  rw [@inner_sub_left ℂ H, @inner_smul_left ℂ H]
+  rw [hsa.isSymmetric x v]
+  rw [hTv]
+  rw [@inner_sub_right ℂ H, @inner_smul_right ℂ H]
+  simp [Complex.conj_I, sq]
+
+/-- Inner product of √Sw with itself equals ⟨w, Sw⟩.
+
+Uses √S self-adjoint and (√S)²=S:
+⟨√Sw, √Sw⟩ = ⟨w, (√S)†(√S)w⟩ = ⟨w, (√S)²w⟩ = ⟨w, Sw⟩. -/
+theorem inner_gramSqrt_self {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (w : H) :
+    @inner ℂ H _ (gramSqrt T hsa w) (gramSqrt T hsa w) =
+      @inner ℂ H _ w (gramResolvent T hsa w) := by
+  -- ⟨√Sw, √Sw⟩ = ⟨w, S w⟩ using star_mul_self_apply and (√S)²=S
+  have hsa_sqrt := gramSqrt_isSelfAdjoint hsa
+  -- Replace the first √Sw by (star √S)w
+  conv_lhs =>
+    rw [show @inner ℂ H _ (gramSqrt T hsa w)
+        (gramSqrt T hsa w) =
+      @inner ℂ H _ ((star (gramSqrt T hsa)) w)
+        (gramSqrt T hsa w) from by
+      rw [hsa_sqrt.star_eq]]
+  rw [ContinuousLinearMap.star_eq_adjoint,
+    ContinuousLinearMap.adjoint_inner_left]
+  -- Goal: ⟨w, √S(√S w)⟩ = ⟨w, S w⟩
+  congr 1
+  -- Goal: √S(√S w) = S w
+  have := congr_fun (congr_arg DFunLike.coe
+    (gramSqrt_mul_self hsa)) w
+  simpa [ContinuousLinearMap.mul_apply] using this
+
+/-- Energy norm identity on D(T): ‖T(√Sv)‖² + ‖√Sv‖² = ‖v‖².
+
+The key quantitative identity for the bounded transform. -/
+theorem norm_sq_energy_on_domain {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (v : T.domain) :
+    ‖T.toFun ⟨gramSqrt T hsa (↑v : H),
+      gramSqrt_maps_domain_to_domain hsa v⟩‖ *
+    ‖T.toFun ⟨gramSqrt T hsa (↑v : H),
+      gramSqrt_maps_domain_to_domain hsa v⟩‖ +
+    ‖gramSqrt T hsa (↑v : H)‖ *
+      ‖gramSqrt T hsa (↑v : H)‖ =
+    ‖(↑v : H)‖ * ‖(↑v : H)‖ := by
+  set sqrtSv : T.domain := ⟨gramSqrt T hsa (↑v : H),
+    gramSqrt_maps_domain_to_domain hsa v⟩
+  have h_energy := energy_identity hsa sqrtSv
+  rw [h_energy]
+  have h_shift := shift_gramSqrt_domain hsa v
+  rw [h_shift]
+  set w := T.shiftByScalar Complex.I v
+  -- ‖√Sw‖² = re⟨√Sw, √Sw⟩ = re⟨w, Sw⟩
+  rw [show ‖gramSqrt T hsa w‖ * ‖gramSqrt T hsa w‖ =
+    RCLike.re (@inner ℂ H _ (gramSqrt T hsa w)
+      (gramSqrt T hsa w)) from
+    (inner_self_eq_norm_mul_norm (𝕜 := ℂ) _).symm]
+  rw [inner_gramSqrt_self hsa w]
+  rw [gramResolvent_shift_eq hsa v]
+  rw [inner_shift_resolventAtNegI hsa v]
+  simp
+
+/-- Norm bound on D(T): ‖T(√Sv)‖ ≤ ‖v‖ for v ∈ D(T).
+
+From ‖T(√Sv)‖² + ‖√Sv‖² = ‖v‖² and ‖√Sv‖² ≥ 0. -/
+theorem norm_T_gramSqrt_le_on_domain {T : UnboundedOperator H}
+    (hsa : T.IsSelfAdjoint) (v : T.domain) :
+    ‖T.toFun ⟨gramSqrt T hsa (↑v : H),
+      gramSqrt_maps_domain_to_domain hsa v⟩‖ ≤
+      ‖(↑v : H)‖ := by
+  have h_id := norm_sq_energy_on_domain hsa v
+  apply nonneg_le_nonneg_of_sq_le_sq (norm_nonneg _)
+  -- Goal: a * a ≤ b * b where a = ‖T(√Sv)‖, b = ‖v‖
+  linarith [mul_self_nonneg (‖gramSqrt T hsa (↑v : H)‖)]
 
 /-- The bounded transform CLM is self-adjoint: star(B) = B.
 

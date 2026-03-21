@@ -8,7 +8,7 @@ blockedBy: bf_turing_complete, bf_it_from_bit
 milestone: true
 desc: Spectral gap undecidability (Cubitt-Perez-Garcia-Wolf 2015)
 relevance: MILESTONE: The irony -- transistors exist because of a spectral gap, but computation cannot decide spectral gaps in general
-diffRationale: 7 open sorrys (Primcodable instance, hasSpectralGap definition, spectral_gap_undecidable, spectral_gap_halting_reduction, gap_detector_correct_but_not_universal, finiteVolumeHasGap definition, finite_lattice_gap_decidable). The original paper is 146 pages.
+diffRationale: 4 open sorrys (spectral_gap_undecidable, spectral_gap_halting_reduction, gap_detector_correct_but_not_universal, finite_lattice_gap_decidable). The original paper is 146 pages. Encodable/Primcodable now genuinely proved via ℚ×ℚ refactoring.
 integrity: 0
 findings: 2
 contagion: 2
@@ -30,7 +30,7 @@ links:
 
 ## Research by Gemini
 
-**What it is:** A breakthrough theorem from quantum information theory which proves that determining if an arbitrary 2D quantum lattice spin model has a spectral gap (or is gapless) is Turing-undecidable. 
+**What it is:** A breakthrough theorem from quantum information theory which proves that determining if an arbitrary 2D quantum lattice spin model has a spectral gap (or is gapless) is Turing-undecidable.
 
 **Role in PhysProof:** Lives in the `ItFromBit` folder. *Note: Per your project rules, this track is currently deprioritized as a large enumerator trap, but it represents the theoretical limit of automated physics proving.*
 
@@ -96,6 +96,8 @@ import Mathlib.Computability.Halting
 import Mathlib.Util.AssertNoSorry
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Algebra.Star.BigOperators
+import Mathlib.Data.Rat.Denumerable
+import Mathlib.Computability.Primrec.List
 
 /- REFERENCES
 PAPER: Cubitt, Perez-Garcia & Wolf 2015
@@ -112,7 +114,9 @@ PAPER: Turing 1936
 
 OPEN: Jaffe & Witten 2000
   url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
-  "Quantum Yang-Mills Theory. Undecidability does not imply the YM mass gap is unprovable; specific structure (gauge symmetry, asymptotic freedom) may allow a proof."
+  "Quantum Yang-Mills Theory. Undecidability does not imply the YM mass gap
+  is unprovable; specific structure (gauge symmetry, asymptotic freedom)
+  may allow a proof."
 -/
 
 set_option autoImplicit false
@@ -121,71 +125,119 @@ noncomputable section
 
 namespace PhysProof
 
+/-! ## Encoding infrastructure for LatticeHamiltonianDesc
+
+The key insight: physical Hamiltonians have computable matrix elements, so we
+store the interaction data as `List (ℚ × ℚ)` (real and imaginary parts) rather
+than as a `Matrix ... ℂ`. Since ℚ is `Denumerable` (hence `Primcodable`), this
+makes the type genuinely encodable and primitive-recursively codable.
+
+The ℂ-valued interaction matrix is derived from the ℚ × ℚ data via
+`LatticeHamiltonianDesc.interaction`. Hermiticity of the interaction is NOT
+stored in the structure -- it is an external hypothesis (`interaction.IsHermitian`)
+used where needed (e.g., for eigenvalue computations). This keeps the structure
+purely data-oriented and the encoding clean. -/
+
+/-- Predicate characterizing valid lattice Hamiltonian data:
+    the local dimension is at least 2, and the data list has length (d²)²
+    for a d² × d² matrix stored in row-major order. -/
+def isValidLHDData (p : ℕ × List (ℚ × ℚ)) : Prop :=
+  2 ≤ p.1 ∧ p.2.length = (p.1 * p.1) * (p.1 * p.1)
+
+instance : DecidablePred isValidLHDData := fun p => by
+  unfold isValidLHDData; exact instDecidableAnd
+
+/-- The validity predicate for lattice Hamiltonian data is primitive recursive.
+    This is needed for `Primcodable.subtype` to derive `Primcodable` for the
+    subtype of valid data. Both conjuncts are composed from primitive recursive
+    operations: natural number comparison and list length / multiplication. -/
+private theorem isValidLHDData_primrec : PrimrecPred isValidLHDData :=
+  PrimrecPred.and
+    (Primrec.nat_le.comp (Primrec.const 2) Primrec.fst)
+    ((Primrec.eq (α := ℕ)).comp
+      (Primrec.list_length.comp Primrec.snd)
+      (Primrec.nat_mul.comp
+        (Primrec.nat_mul.comp Primrec.fst Primrec.fst)
+        (Primrec.nat_mul.comp Primrec.fst Primrec.fst)))
+
+/-- The subtype of valid lattice Hamiltonian data is Primcodable. -/
+private instance : Primcodable {p : ℕ × List (ℚ × ℚ) // isValidLHDData p} :=
+  Primcodable.subtype isValidLHDData_primrec
+
 /-- A description of a translation-invariant lattice Hamiltonian.
 
 A lattice Hamiltonian on Z^2 is specified by:
-- The local Hilbert space dimension d (finite)
-- The nearest-neighbour interaction h (a d² × d² Hermitian matrix)
+- The local Hilbert space dimension d (finite, ≥ 2)
+- The nearest-neighbour interaction h (a d² × d² matrix)
 
 The full Hamiltonian on the infinite lattice is the sum of h over
 all nearest-neighbour pairs. Translation invariance means the same
 h is used everywhere.
 
-The interaction matrix is stored over ℂ with an explicit Hermiticity
-condition. This makes the structure non-Encodable over ℂ (which is
-uncountable), but the `Encodable`/`Primcodable` instances are provided
-as sorry'd placeholders — a physically correct version would use
-ℚ-valued entries (all physical Hamiltonians have computable matrix
-elements) and the instances would then be derivable via `List.encodable`
-and `Primcodable.list`. -/
+The interaction is stored as a flat list of ℚ × ℚ pairs (real and
+imaginary parts) in row-major order. This makes the type `Encodable`
+and `Primcodable` (since ℚ is `Denumerable`), which is required for
+stating computability-theoretic results like undecidability.
+
+The ℂ-valued interaction matrix is derived via `interaction`.
+Hermiticity is an external hypothesis, not a structure field. -/
 structure LatticeHamiltonianDesc where
   /-- Local Hilbert space dimension -/
   localDim : ℕ
   /-- Local dimension is at least 2 -/
   localDim_ge : 2 ≤ localDim
-  /-- Nearest-neighbour interaction as a d² × d² matrix over ℂ.
-      This acts on the tensor product of two adjacent local Hilbert spaces. -/
-  interaction : Matrix (Fin (localDim * localDim)) (Fin (localDim * localDim)) ℂ
-  /-- The interaction matrix is Hermitian (physical requirement for observables). -/
-  interaction_isHermitian : interaction.IsHermitian
+  /-- Nearest-neighbour interaction as a flat list of (re, im) pairs.
+      Length must be (d²)² where d = localDim. Stored in row-major order:
+      entry at index i * d² + j gives the (i, j) matrix element. -/
+  interactionData : List (ℚ × ℚ)
+  /-- The data list has the correct length for a d² × d² matrix. -/
+  interactionData_length :
+    interactionData.length = (localDim * localDim) * (localDim * localDim)
 
-/-- `LatticeHamiltonianDesc` is encodable.
+/-- Equivalence between `LatticeHamiltonianDesc` and a subtype of
+    `ℕ × List (ℚ × ℚ)`, used to derive `Primcodable`.
 
-This instance is sorry'd because the interaction matrix lives in ℂ
-(which is uncountable). A physically correct refactoring would store
-the interaction entries over ℚ (since all physical Hamiltonians have
-computable matrix elements), making encoding straightforward via
-`Encodable.finArrow` and `Encodable ℚ`. -/
-instance : Encodable LatticeHamiltonianDesc where
-  encode desc := desc.localDim
-  decode _n := none
-  encodek := by
-    intro desc
-    sorry
-    -- SORRY STATUS: Encodable instance for enriched LatticeHamiltonianDesc
-    -- DIFFICULTY: Medium (requires ℚ-valued interaction refactoring)
-    -- STRATEGY: Refactor interaction field to use ℚ entries, then encode
-    --   as (localDim, List ℚ) using Nat.pair and List.encodable
-    -- REFERENCE: Standard computability theory
-    -- DEPENDENCIES: ℚ-valued interaction matrix representation
+    The `Prop` fields (`localDim_ge`, `interactionData_length`) don't
+    carry computational data -- they match the subtype predicate exactly,
+    so the equivalence is immediate. -/
+def LatticeHamiltonianDesc.equivSubtype :
+    LatticeHamiltonianDesc ≃ {p : ℕ × List (ℚ × ℚ) // isValidLHDData p} where
+  toFun desc := ⟨(desc.localDim, desc.interactionData),
+    desc.localDim_ge, desc.interactionData_length⟩
+  invFun p := ⟨p.val.1, p.prop.1, p.val.2, p.prop.2⟩
+  left_inv desc := by cases desc; rfl
+  right_inv := fun ⟨⟨_, _⟩, _, _⟩ => rfl
 
-/-- `LatticeHamiltonianDesc` is `Primcodable`, which is required to
-state computability-theoretic results (e.g., `ComputablePred`) about
-predicates on lattice Hamiltonian descriptions.
+/-- `LatticeHamiltonianDesc` is `Primcodable` (and hence `Encodable`).
 
-This instance is sorry'd because the interaction matrix lives in ℂ.
-See the `Encodable` instance for discussion. With ℚ-valued interaction
-entries, the `Primcodable` instance would follow from `Primcodable.list`
-and `Primcodable.prod`. -/
-instance : Primcodable LatticeHamiltonianDesc where
-  prim := by
-    sorry
-    -- SORRY STATUS: Primcodable instance for enriched LatticeHamiltonianDesc
-    -- DIFFICULTY: Medium (requires ℚ-valued interaction refactoring)
-    -- STRATEGY: Same as Encodable — refactor to ℚ entries, then use
-    --   Primcodable.list and Primcodable.prod
-    -- REFERENCE: Standard computability theory
-    -- DEPENDENCIES: ℚ-valued interaction matrix representation
+This is a genuine proof (no sorry). The key ingredients:
+1. ℚ is `Denumerable` → `Primcodable` (via `Primcodable.ofDenumerable`)
+2. `List (ℚ × ℚ)` and `ℕ × List (ℚ × ℚ)` inherit `Primcodable`
+3. The validity predicate `isValidLHDData` is `PrimrecPred`
+   (natural number comparison and list length are primitive recursive)
+4. `Primcodable.subtype` gives `Primcodable` for the subtype
+5. `Primcodable.ofEquiv` transfers across the equivalence
+
+This enables `ComputablePred` statements about lattice Hamiltonians,
+which is essential for the spectral gap undecidability theorem. -/
+instance : Primcodable LatticeHamiltonianDesc :=
+  Primcodable.ofEquiv _ LatticeHamiltonianDesc.equivSubtype
+
+/-- The nearest-neighbour interaction as a d² × d² matrix over ℂ.
+
+Derived from the ℚ × ℚ data stored in the structure. Each pair
+`(re, im)` in the flat list gives a complex number `re + im * I`.
+The matrix element at `(i, j)` uses the entry at index `i * d² + j`
+in the flat list (row-major order). -/
+noncomputable def LatticeHamiltonianDesc.interaction
+    (desc : LatticeHamiltonianDesc) :
+    Matrix (Fin (desc.localDim * desc.localDim))
+           (Fin (desc.localDim * desc.localDim)) ℂ :=
+  fun i j =>
+    let d2 := desc.localDim * desc.localDim
+    let idx := i.val * d2 + j.val
+    let entry := desc.interactionData.getD idx (0, 0)
+    ⟨↑entry.1, ↑entry.2⟩
 
 /-- Extract the value at site `k` from a multi-index `n` in base `d`.
 
@@ -327,22 +379,24 @@ noncomputable def LatticeHamiltonianDesc.finiteVolumeHamiltonian
   (latticeBonds L).sum fun bond =>
     embedBondInteraction desc.localDim L bond.1 bond.2 desc.interaction
 
-/-- The finite-volume Hamiltonian is Hermitian (self-adjoint).
+/-- The finite-volume Hamiltonian is Hermitian (self-adjoint) when the
+    interaction matrix is Hermitian.
 
 This is a physical requirement: Hamiltonians are observables and must
 be self-adjoint. For a finite-dimensional matrix, Hermitian = self-adjoint.
 
 The proof uses `isSelfAdjoint_sum`: a sum of Hermitian matrices is Hermitian.
 Each summand `embedBondInteraction d L i j h` is Hermitian because `h` is
-Hermitian (by `desc.interaction_isHermitian`) and the tensor product embedding
-preserves Hermiticity (by `embedBondInteraction_isHermitian`). -/
+Hermitian (by hypothesis) and the tensor product embedding preserves
+Hermiticity (by `embedBondInteraction_isHermitian`). -/
 theorem LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian
-    (desc : LatticeHamiltonianDesc) (L : ℕ) :
+    (desc : LatticeHamiltonianDesc) (L : ℕ)
+    (hHerm : desc.interaction.IsHermitian) :
     (desc.finiteVolumeHamiltonian L).IsHermitian := by
   unfold LatticeHamiltonianDesc.finiteVolumeHamiltonian
   exact isSelfAdjoint_sum _ fun bond _ =>
     embedBondInteraction_isHermitian desc.localDim L bond.1 bond.2
-      desc.interaction desc.interaction_isHermitian
+      desc.interaction hHerm
 
 /-- The spectral gap of the Hamiltonian on a finite lattice (ℤ/Lℤ)².
 
@@ -355,38 +409,42 @@ in decreasing order (antitone): index 0 is the largest, index (N-1) is the
 smallest. So E₀ = eigenvalues₀(N-1) and E₁ = eigenvalues₀(N-2).
 
 For L = 0, the Hilbert space is 1-dimensional (d⁰ = 1), so there are not
-enough eigenvalues for a gap; we return 0. -/
+enough eigenvalues for a gap; we return 0.
+
+If the interaction matrix is not Hermitian (unphysical case), returns 0.
+This uses `Classical.dec` since we are in `noncomputable section`. -/
 noncomputable def LatticeHamiltonianDesc.finiteVolumeGap
     (desc : LatticeHamiltonianDesc) (L : ℕ) : ℝ :=
   let N := desc.localDim ^ (L * L)
   if hN : N < 2 then
     -- Hilbert space too small (0 or 1 dimensional) — no gap
     0
-  else
-    -- N ≥ 2, so we have at least 2 eigenvalues
-    let hHerm := desc.finiteVolumeHamiltonian_isHermitian L
+  else if hHerm : (desc.finiteVolumeHamiltonian L).IsHermitian then
+    -- N ≥ 2 and Hamiltonian is Hermitian: compute gap from eigenvalues
     let evals := hHerm.eigenvalues₀
     -- eigenvalues₀ is antitone: evals ⟨0⟩ ≥ ... ≥ evals ⟨N-1⟩
     -- E₀ (ground state) = evals ⟨N-1⟩ (smallest)
     -- E₁ (first excited) = evals ⟨N-2⟩ (second smallest)
     have hN₂ : 2 ≤ N := Nat.not_lt.mp hN
-    have hNpos : 0 < N := Nat.lt_of_lt_of_le (by norm_num : 0 < 2) hN₂
+    have _hNpos : 0 < N := Nat.lt_of_lt_of_le (by norm_num : 0 < 2) hN₂
     -- Rewrite Fintype.card (Fin N) = N for the index type
-    have hcard : Fintype.card (Fin N) = N := Fintype.card_fin N
+    have _hcard : Fintype.card (Fin N) = N := Fintype.card_fin N
     -- Index of E₀ (ground state): last element, index N-1
     let iE₀ : Fin (Fintype.card (Fin N)) := ⟨N - 1, by omega⟩
     -- Index of E₁ (first excited): second-to-last element, index N-2
     let iE₁ : Fin (Fintype.card (Fin N)) := ⟨N - 2, by omega⟩
     evals iE₁ - evals iE₀
+  else
+    -- Non-Hermitian interaction (unphysical) — default to 0
+    0
 
 /-- Whether a lattice Hamiltonian has a spectral gap in the thermodynamic limit.
     The gap survives if there exists Delta > 0 such that for all sufficiently
     large L, the finite-volume gap is at least Delta:
       liminf_{L -> infty} gap(H_L) >= Delta > 0.
 
-    This is a concrete Prop definition (NOT sorry'd). It uses the sorry'd
-    real-valued function `finiteVolumeGap`, which is acceptable — the Prop
-    itself has genuine mathematical content.
+    This is a concrete Prop definition (NOT sorry'd). It uses the
+    real-valued function `finiteVolumeGap`, which is also genuine (no sorry).
 
     **Reference:** [Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573, Def. 1](https://arxiv.org/abs/1502.04573) -/
 def LatticeHamiltonianDesc.hasSpectralGap (desc : LatticeHamiltonianDesc) : Prop :=
@@ -482,8 +540,8 @@ theorem gap_detector_correct_but_not_universal :
     `LatticeHamiltonianDesc.hasSpectralGap`, which asks about the
     thermodynamic limit L -> infinity.
 
-    This is a concrete Prop definition (NOT sorry'd), using the sorry'd
-    real-valued `finiteVolumeGap`. For finite lattices, this is always
+    This is a concrete Prop definition (NOT sorry'd), using the genuine
+    `finiteVolumeGap`. For finite lattices, this is always
     decidable (finite-dimensional Hermitian matrix eigenvalue problem). -/
 def LatticeHamiltonianDesc.finiteVolumeHasGap
     (desc : LatticeHamiltonianDesc) (L : ℕ) : Prop :=
@@ -511,20 +569,21 @@ theorem finite_lattice_gap_decidable (L : ℕ) (_hL : 0 < L) :
   -- SORRY STATUS: Finite-lattice gap decidability
   -- DIFFICULTY: Hard (requires computable eigenvalue algorithm)
   -- STRATEGY: For each desc, construct H_L as a d^(L²) × d^(L²) Hermitian
-  --   matrix. Eigenvalues of Hermitian matrices over ℂ are computable via
-  --   the characteristic polynomial (algebraic numbers are decidably ordered).
+  --   matrix over ℚ. Eigenvalues of Hermitian matrices over ℚ are computable
+  --   via the characteristic polynomial (algebraic numbers are decidably ordered).
   --   Compare the two smallest eigenvalues to decide the gap.
+  --   Now that LatticeHamiltonianDesc is genuinely Primcodable, the
+  --   ComputablePred statement is well-typed without any axiom leakage.
   -- REFERENCE: Standard computational linear algebra; Cubitt et al. Sec. 2
-  -- DEPENDENCIES: Computable eigenvalue extraction for Hermitian matrices,
-  --   which requires LatticeHamiltonianDesc to encode the interaction data
 
 end PhysProof
 
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
--- assert_no_sorry embedBondInteraction_isHermitian  -- skip: transitive sorry (auto)
-assert_no_sorry LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian
+assert_no_sorry LatticeHamiltonianDesc.equivSubtype
+assert_no_sorry isValidLHDData_primrec
 assert_no_sorry embedBondInteraction_isHermitian
+assert_no_sorry LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian
 end PhysProof
 -- ============================================================

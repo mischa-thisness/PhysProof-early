@@ -70,27 +70,41 @@ vacuum_in_domain, and locality proved. The remaining sorry'd fields
 (separable, poincareRep, vacuum_invariant, energyMomentumOp, spectralCondition)
 require Fock space and Poincare infrastructure not yet built.
 
-### Mass shell restriction infrastructure
+### On-shell energy infrastructure (SORRY-FREE)
 
-The mass shell restriction now has comprehensive sorry-free infrastructure:
+The on-shell energy ω_p = √(‖p‖² + m²) has comprehensive proved properties:
+- `onShellEnergy_pos` — ω_p > 0 for all p
+- `onShellEnergy_sq` — ω_p² = ‖p‖² + m² (mass shell relation)
+- `onShellEnergy_ge_mass` — ω_p ≥ m (key for mass gap)
+- `onShellEnergy_zero` — ω_0 = m (rest mass)
+- `onShellEnergy_contDiff` — C^∞ smoothness
+- `onShellEnergy_hasTemperateGrowth` — polynomial bounds on derivatives
+
+### Mass shell measure infrastructure (SORRY-FREE)
+
+- `massShellMeasure` — dΩ_m = d³p / (2ω_p)
+- `massShellDensity_pos` — 1/(2ω_p) > 0
+- `massShellDensity_le` — 1/(2ω_p) ≤ 1/(2m)
+- `massShellMeasure_le_smul_volume` — dΩ_m ≤ (1/(2m)) · d³p
+- `massShellMeasure_sigmaFinite` — sigma-finiteness
+- `massShellMeasure_hasTemperateGrowth` — temperate growth
+
+### Mass shell restriction infrastructure (SORRY-FREE)
+
 - `toComplexSchwartz` — embeds real Schwartz S(R^4,R) into complex S(R^4,C)
 - `massShellEmbed` — the mass shell embedding p -> (omega_p, p1, p2, p3)
 - `massShellEmbed_continuous` — continuity of the embedding
 - `massShellEmbed_contDiff` — smoothness (C^inf) of the embedding
-- `massShellEmbed_norm_le` — upper bound: ‖embed(p)‖ ≤ m + 2‖p‖ (PROVED)
-- `massShellEmbed_norm_ge` — lower bound: ‖p‖ ≤ ‖embed(p)‖ (PROVED)
-- `massShellEmbed_polynomialBound` — ‖p‖ ≤ (1+‖embed(p)‖)^1 (PROVED)
+- `massShellEmbed_norm_le` — upper bound: ‖embed(p)‖ ≤ m + 2‖p‖
+- `massShellEmbed_norm_ge` — lower bound: ‖p‖ ≤ ‖embed(p)‖
+- `massShellEmbed_polynomialBound` — ‖p‖ ≤ (1+‖embed(p)‖)^1
+- `massShellEmbed_hasTemperateGrowth` — temperate growth
 - `massShellRestrictionFn` — the concrete function (Fourier transform on mass shell)
 - `massShellRestrictionFn_continuous` — continuity
-- `massShellMeasure_hasTemperateGrowth` — the mass shell measure has temperate growth
 - `massShellRestrictionSchwartz` — the restriction as a Schwartz map on R^3 (via compCLM)
 - `massShellRestrictionSchwartz_eq` — agrees with massShellRestrictionFn
-- `massShellRestrictionFn_memLp` — L² membership (PROVED modulo HasTemperateGrowth)
-
-The MemLp proof is now structurally complete: it reduces to the Schwartz map framework
-via `massShellRestrictionSchwartz` and `SchwartzMap.memLp`. The only remaining sorry
-is `massShellEmbed_hasTemperateGrowth` (polynomial bounds on all iterated derivatives
-of the mass shell embedding), which is the correct mathematical reduction.
+- `massShellRestrictionFn_memLp` — L² membership
+- `massShellRestriction` — the mass shell restriction as an L² element
 -/
 
 /- REFERENCES
@@ -148,6 +162,36 @@ theorem onShellEnergy_contDiff (m : ℝ) (hm : 0 < m) :
   unfold onShellEnergy
   exact ContDiff.sqrt ((contDiff_norm_sq ℝ).add contDiff_const) (fun p => by positivity)
 
+/-- The on-shell energy satisfies ω_p² = ‖p‖² + m², the mass shell relation.
+    This is the algebraic identity underlying the Klein-Gordon equation. -/
+theorem onShellEnergy_sq (m : ℝ) (hm : 0 < m) (p : EuclideanSpace ℝ (Fin 3)) :
+    onShellEnergy m hm p ^ 2 = ‖p‖ ^ 2 + m ^ 2 := by
+  unfold onShellEnergy
+  rw [Real.sq_sqrt (by positivity)]
+
+/-- The on-shell energy is at least m: ω_p = √(‖p‖² + m²) ≥ m.
+    Equality holds when p = 0 (the particle at rest). This is the key
+    inequality for the mass gap: single-particle energies are bounded
+    below by the mass m. -/
+theorem onShellEnergy_ge_mass (m : ℝ) (hm : 0 < m)
+    (p : EuclideanSpace ℝ (Fin 3)) : m ≤ onShellEnergy m hm p := by
+  unfold onShellEnergy
+  calc m = Real.sqrt (m ^ 2) := by rw [Real.sqrt_sq hm.le]
+    _ ≤ Real.sqrt (‖p‖ ^ 2 + m ^ 2) := by
+        apply Real.sqrt_le_sqrt; linarith [sq_nonneg ‖p‖]
+
+/-- The on-shell energy at zero momentum equals the mass: ω_0 = m. -/
+theorem onShellEnergy_zero (m : ℝ) (hm : 0 < m) :
+    onShellEnergy m hm 0 = m := by
+  unfold onShellEnergy
+  simp [Real.sqrt_sq hm.le]
+
+/-- The mass shell density 1/(2ω_p) is positive for all p. -/
+theorem massShellDensity_pos (m : ℝ) (hm : 0 < m) (p : EuclideanSpace ℝ (Fin 3)) :
+    0 < 1 / (2 * onShellEnergy m hm p) := by
+  apply div_pos one_pos
+  exact mul_pos two_pos (onShellEnergy_pos m hm p)
+
 /-- The Lorentz-invariant mass shell measure: dΩ_m with density
     1/(2ω_p) relative to Lebesgue measure d³p on ℝ³,
     where ω_p = √(|p|² + m²) is the on-shell energy. -/
@@ -164,6 +208,14 @@ theorem massShellDensity_le (m : ℝ) (hm : 0 < m) (p : EuclideanSpace ℝ (Fin 
   calc m = Real.sqrt (m ^ 2) := by rw [Real.sqrt_sq (le_of_lt hm)]
     _ ≤ Real.sqrt (‖p‖ ^ 2 + m ^ 2) := by
         apply Real.sqrt_le_sqrt; linarith [sq_nonneg ‖p‖]
+
+/-- The mass shell measure is sigma-finite. This follows from the fact that it has
+    density `ENNReal.ofReal (1 / (2 * ω_p))` with respect to Lebesgue measure on ℝ³,
+    and Lebesgue measure is sigma-finite. -/
+noncomputable instance massShellMeasure_sigmaFinite (m : ℝ) (hm : 0 < m) :
+    MeasureTheory.SigmaFinite (massShellMeasure m hm) := by
+  unfold massShellMeasure
+  exact MeasureTheory.SigmaFinite.withDensity_ofReal _
 
 /-- The mass shell measure is bounded above by (1/(2m)) times Lebesgue measure.
     This follows from the density bound ω_p ≥ m, giving 1/(2ω_p) ≤ 1/(2m). -/
@@ -495,29 +547,78 @@ noncomputable def massShellRestriction (m : ℝ) (hm : 0 < m)
 noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
     WightmanTheory Unit (ScalarFockSpace m hm) where
   separable := sorry
+    -- SORRY STATUS: Separability of the Fock space F_+(L²(dΩ_m))
+    -- DIFFICULTY: Medium (Mathlib gap)
+    -- STRATEGY: The Fock space is lp over BosonNParticleSpace, which are separable
+    --   Hilbert spaces (quotients of tensor products of L²). Mathlib lacks
+    --   SeparableSpace for the lp sequence space. Options:
+    --   (a) Prove separability of lp directly (countable dense subset from
+    --       finite-particle states with rational coefficients)
+    --   (b) Wait for Mathlib to add lp.separableSpace
+    -- BLOCKED BY: Missing Mathlib instance: SeparableSpace (lp E 2) for separable E
+    -- REFERENCE: Reed & Simon Vol. I, Thm II.6
   commonDomain := ⊤
   domain_dense := by rw [Submodule.top_coe]; exact dense_univ
   vacuum := BoseFockSpace.vacuum (OneParticleSpace m hm)
   vacuum_in_domain := Submodule.mem_top
   vacuum_norm := BoseFockSpace.vacuum_norm (OneParticleSpace m hm)
   poincareRep := sorry
+    -- SORRY STATUS: Poincare representation on Fock space
+    -- DIFFICULTY: Hard
+    -- STRATEGY: Second quantization Γ(U) of the one-particle representation
+    --   U : PoincareCover → U(L²(dΩ_m)). For each g = (a, Λ) in PoincareCover:
+    --   (Γ(U(g))Ψ)_n = U(g)^⊗n Ψ_n. Requires:
+    --   (a) One-particle representation: (U(g)f)(p) = e^{ip·a} f(Λ⁻¹p)
+    --   (b) Tensor product extension to n-particle sectors
+    --   (c) lp membership of the result
+    -- BLOCKED BY: One-particle Poincare representation (PoincareGroup.lean)
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7; Folland QFT Ch. 4
   poincareRep_unitary := sorry
     -- SORRY STATUS: Unitarity of Poincare representation on Fock space
-    -- DIFFICULTY: Medium
+    -- DIFFICULTY: Medium (follows from poincareRep)
     -- STRATEGY: The Poincare representation on Fock space is constructed via
     --   second quantization of the one-particle representation, which is unitary.
+    --   Unitarity of Γ(U) follows from unitarity of U sector-by-sector.
     -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
   vacuum_invariant := sorry
+    -- SORRY STATUS: Poincare invariance of the Fock vacuum
+    -- DIFFICULTY: Easy (once poincareRep is defined)
+    -- STRATEGY: Γ(U(g))|0⟩ = |0⟩ because U(g)^⊗0 = id on S⁰(h) ≅ ℂ,
+    --   and the vacuum is the unit in the 0-particle sector.
+    -- REFERENCE: Reed & Simon Vol. II, Prop X.41
   vacuum_unique := sorry
+    -- SORRY STATUS: Uniqueness of the Poincare-invariant vacuum
+    -- DIFFICULTY: Medium
+    -- STRATEGY: Suppose Γ(U(g))Ψ = Ψ for all g. Then U(g)^⊗n Ψ_n = Ψ_n
+    --   for each n. For n ≥ 1, the one-particle representation U is irreducible
+    --   (mass m > 0 Wigner representation), so U^⊗n has no invariant vectors.
+    --   Therefore Ψ_n = 0 for n ≥ 1, and Ψ = Ψ_0 · |0⟩.
+    -- REFERENCE: Reed & Simon Vol. II, Thm X.41; Wigner classification
   energyMomentumOp := sorry
+    -- SORRY STATUS: Energy-momentum operators on Fock space
+    -- DIFFICULTY: Hard
+    -- STRATEGY: Define P_μ as the generator of translations: for the free field,
+    --   (P_μ Ψ)_n(p₁,...,p_n) = (∑ᵢ (p_i)_μ) · Ψ_n(p₁,...,p_n).
+    --   P_0 = H = ∫ ω_p a†(p)a(p) d³p/(2π)³ is the free Hamiltonian.
+    --   Spectrum: σ(H) = {0} ∪ [m, ∞).
+    -- BLOCKED BY: UnboundedOperator on Fock space, domain definition
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
   momentum_selfAdjoint := sorry
     -- SORRY STATUS: All 4 energy-momentum operators are self-adjoint
-    -- DIFFICULTY: Medium
-    -- STRATEGY: P_mu are generators of the translation subgroup of the
+    -- DIFFICULTY: Medium (follows from energyMomentumOp)
+    -- STRATEGY: P_μ are generators of the translation subgroup of the
     --   Poincare representation on Fock space. By Stone's theorem, they
     --   are self-adjoint.
     -- REFERENCE: Reed & Simon Vol. II, Thm X.41
   spectralMeasureH := sorry
+    -- SORRY STATUS: Spectral measure of the free Hamiltonian
+    -- DIFFICULTY: Hard
+    -- STRATEGY: Apply the spectral theorem to the self-adjoint operator P_0.
+    --   The spectral measure is concentrated on {0} ∪ [m, ∞):
+    --   E({0}) = |Ω⟩⟨Ω| (vacuum projection)
+    --   E([a,b]) for a ≥ m integrates over the n-particle mass shell sectors.
+    -- BLOCKED BY: SpectralTheorem applied to energyMomentumOp 0
+    -- REFERENCE: Reed & Simon Vol. II, Prop X.45
   jointSpectralMeasure := sorry
     -- SORRY STATUS: Joint spectral measure of 4-momentum on Fock space
     -- DIFFICULTY: Hard
@@ -527,10 +628,12 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
     -- REFERENCE: Reed & Simon Vol. I, Thm VIII.6
   spectralCondition := sorry
     -- SORRY STATUS: Spectral condition for free scalar field
-    -- DIFFICULTY: Medium
+    -- DIFFICULTY: Medium (once jointSpectralMeasure is defined)
     -- STRATEGY: The joint spectrum of the free field energy-momentum is
-    --   {0} union {p : p^2 = m^2, p_0 > 0} union {multi-particle continuum},
+    --   {0} ∪ {p : p² = m², p₀ > 0} ∪ {multi-particle continuum},
     --   all of which lie in the forward light cone V+.
+    --   For n-particle states: p₀ = Σᵢ ω(pᵢ) ≥ nm ≥ 0 and
+    --   p₀² - |p⃗|² = (Σω)² - |Σp⃗|² ≥ (nm)² ≥ 0 by Cauchy-Schwarz.
     -- REFERENCE: Streater & Wightman, PCT, Ch. 3
   fieldMap := fun _ _ => LinearMap.id
   spinRep := fun _ _ _ => 1
@@ -647,5 +750,10 @@ assert_no_sorry massShellEmbed_polynomialBound
 assert_no_sorry onShellEnergy_hasTemperateGrowth
 assert_no_sorry massShellEmbed_hasTemperateGrowth
 assert_no_sorry massShellRestrictionFn_memLp
+assert_no_sorry onShellEnergy_sq
+assert_no_sorry onShellEnergy_ge_mass
+assert_no_sorry onShellEnergy_zero
+assert_no_sorry massShellDensity_pos
+assert_no_sorry massShellMeasure_sigmaFinite
 end PhysProof
 -- ============================================================

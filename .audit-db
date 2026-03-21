@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-20T17:41:03.812283",
+  "generated": "2026-03-20T22:44:13.279119",
   "stats": {
     "total_findings": 15,
     "critical": 0,
@@ -19,7 +19,7 @@
       "type": "true-placeholder",
       "fix": "add_smooth_manifold_structure",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 114,
+      "line": 135,
       "declaration": "CompactSimpleLieGroup"
     },
     {
@@ -28,7 +28,7 @@
       "type": "true-placeholder",
       "fix": "add_smooth_rep_condition",
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 85,
+      "line": 105,
       "declaration": "LieGroupRep"
     },
     {
@@ -37,32 +37,28 @@
       "type": "true-placeholder",
       "fix": "add_characteristic_function_identity",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 111,
+      "line": 133,
       "declaration": "GaussianMeasure"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 254,
+      "line": 836,
       "declaration": "functionalCalculus_polynomial"
     },
     {
-      "reason": "smooth field is True -- smoothness of 1-form not enforced (placeholder TangentData lacks manifold structure)",
       "severity": "MEDIUM",
       "type": "true-placeholder",
-      "fix": "add_smooth_1form_condition",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "line": 130,
       "declaration": "LieAlgValued1Form"
     },
     {
-      "reason": "is_horizontal is True -- path velocity condition not enforceable (placeholder TangentData lacks path differentiation)",
       "severity": "MEDIUM",
       "type": "true-placeholder",
-      "fix": "add_horizontal_velocity_condition",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 392,
+      "line": 441,
       "declaration": "HorizontalPath"
     },
     {
@@ -71,35 +67,35 @@
       "type": "true-placeholder",
       "fix": "add_smooth_2form_condition",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 161,
+      "line": 183,
       "declaration": "LieAlgValued2Form"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 612,
+      "line": 632,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 614,
+      "line": 634,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 566,
+      "line": 569,
       "declaration": "lattice_to_wightman"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 436,
+      "line": 431,
       "declaration": "ym_wightman_from_os"
     },
     {

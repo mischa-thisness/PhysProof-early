@@ -100,6 +100,13 @@ import PhysProof.Foundations.ConstructorTheory.MassGapAsImpossibility
 import PhysProof.Foundations.Probability.MartinLofRandomness
 import PhysProof.Foundations.Probability.BornRuleFromBits
 
+-- Foundations: Quantum Darwinism (Phase 6D — classicality from quantum)
+import PhysProof.Foundations.QuantumDarwinism.DensityOperator
+import PhysProof.Foundations.QuantumDarwinism.Einselection
+import PhysProof.Foundations.QuantumDarwinism.Redundancy
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast
+import PhysProof.Foundations.QuantumDarwinism.Envariance
+
 -- Physics: Quantum — Information Bounds
 import PhysProof.Physics.Quantum.BekensteinBound
 

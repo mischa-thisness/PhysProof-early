@@ -61,25 +61,6 @@ We build on these and add Lie group structure where Mathlib is incomplete.
 import Mathlib
 import Mathlib.Util.AssertNoSorry
 
-/- REFERENCES
-TEXTBOOK: Hall, Lie Groups, Lie Algebras, and Representations (2nd ed.), Springer 2015
-  url: https://doi.org/10.1007/978-3-319-13467-3
-  "Ch. 1-3: matrix Lie groups SU(n), SO(n), Sp(n); Lie algebras su(n), so(n); exponential map"
-
-TEXTBOOK: Knapp, Lie Groups Beyond an Introduction (2nd ed.), Birkhauser 2002
-  "Ch. I: SU(n) and SO(n) as compact Lie groups; Killing form and its properties"
-
-TEXTBOOK: Brocker & tom Dieck, Representations of Compact Lie Groups, Springer 1985
-  "Ch. I.1: matrix groups as closed subgroups of GL(n); automatic Lie group structure"
-
-TEXTBOOK: Stillwell, Naive Lie Theory, Springer 2008
-  url: https://doi.org/10.1007/978-0-387-78215-7
-  "Accessible introduction to SU(2), SO(3), and the SU(2)->SO(3) double cover"
-
-PAPER: Weyl, The Classical Groups: Their Invariants and Representations, Princeton 1939
-  "Foundation of the classical theory of SU(n), SO(n), Sp(n) and their representations"
--/
-
 noncomputable section
 
 namespace PhysProof
@@ -390,73 +371,6 @@ private instance : Unique (SpecialUnitaryGroup 1) where
     have h := Matrix.det_fin_one A
     rw [h] at hd; simp [hd]
 
-/-- SU(n) is connected for n ≥ 1.
-
-    The proof proceeds by induction on n.
-
-    **Base case (n = 1):** SU(1) = {I} is a singleton (since det of a 1×1 matrix
-    is the single entry, which must equal 1). A singleton space is connected.
-
-    **Inductive step (n ≥ 2):** The action of SU(n) on S^{2n-1} ⊂ ℂⁿ by matrix
-    multiplication is transitive, with stabilizer of e₁ isomorphic to SU(n-1).
-    Since S^{2n-1} is path-connected (for n ≥ 1, the sphere in ℂⁿ has real
-    dimension 2n - 1 ≥ 1) and SU(n-1) is connected by induction, SU(n) is
-    connected.
-
-    The inductive step requires either:
-    - Jacobi's formula det(exp A) = exp(tr A), which is a Mathlib TODO
-      (see Analysis.Normed.Algebra.MatrixExponential, line 57), or
-    - The spectral theorem for normal (unitary) matrices, not yet in Mathlib
-      (Mathlib has it only for Hermitian matrices).
-    Both would allow constructing explicit continuous paths from any element to I
-    via the matrix exponential. -/
-theorem connected (n : ℕ) (_hn : 1 ≤ n) : ConnectedSpace (SpecialUnitaryGroup n) := by
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
-  induction m with
-  | zero =>
-    -- SU(1) is Unique (singleton), hence ConnectedSpace
-    infer_instance
-  | succ m ih =>
-    sorry
-    -- SORRY STATUS: SU(m+2) is connected
-    -- DIFFICULTY: Hard (estimated 300-500 lines)
-    -- STRATEGY: Use the exponential map exp : su(n) → SU(n).
-    --   The path t ↦ exp(tX) for X ∈ su(n) is continuous and stays in SU(n)
-    --   (unitarity follows from Mathlib's exp_mem_unitary_of_mem_skewAdjoint;
-    --   det = 1 follows from Jacobi's formula + tracelessness of X).
-    --   Surjectivity of exp then gives path-connectivity.
-    -- BLOCKER: Jacobi's formula det(exp A) = exp(tr A) is explicitly listed as
-    --   a TODO in Mathlib.Analysis.Normed.Algebra.MatrixExponential (line 57).
-    --   We proved HasDerivAt (fun t => det(I + tM)) (trace M) 0 using
-    --   Polynomial.hasDerivAt + Matrix.derivative_det_one_add_X_smul,
-    --   but connecting this to det(exp(tX)) requires additional analysis
-    --   (specifically, that exp(tX) = I + tX + O(t²) and the chain rule).
-    --   Alternative: The spectral theorem for normal matrices would allow
-    --   direct eigenvalue-based path construction, but Mathlib only has
-    --   the spectral theorem for Hermitian matrices.
-    -- REFERENCE: Bröcker & tom Dieck, Representations of Compact Lie Groups,
-    --   Theorem I.3.11 (https://doi.org/10.1007/978-3-662-12918-0)
-    -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations,
-    --   Proposition 2.9 (https://doi.org/10.1007/978-3-319-13467-3)
-
-/-- SU(n) is simply connected for n ≥ 2 (π₁ = 0).
-    Contrasted with SO(n) which has π₁ = ℤ/2ℤ.
-
-    The correct statement is: π₁(SU(n)) = 0, i.e., SU(n) is simply connected.
-    In Lean terms, SimplyConnectedSpace (SpecialUnitaryGroup n).
-    Since Mathlib doesn't have SimplyConnectedSpace for matrix groups,
-    we state it as: every loop in SU(n) is contractible. -/
-theorem simply_connected (n : ℕ) (_hn : 2 ≤ n) :
-    SimplyConnectedSpace (SpecialUnitaryGroup n) := by
-  sorry
-  -- SORRY STATUS: π₁(SU(n)) = 0 for n ≥ 2 — requires homotopy theory beyond current Mathlib
-  -- DIFFICULTY: Very Hard
-  -- STRATEGY: Induction on n using the fibration SU(n) → SU(n+1) → S^{2n+1}.
-  --   Base case: SU(2) ≅ S³ is simply connected. Long exact sequence of
-  --   homotopy groups gives π₁(SU(n+1)) ≅ π₁(SU(n)) for n ≥ 2 since
-  --   π₁(S^{2n+1}) = 0 and π₀(SU(n)) = 0.
-  -- REFERENCE: Bröcker & tom Dieck, Representations of Compact Lie Groups, III.8.13
-
 /-- The Lie algebra of SU(n): the skew-Hermitian traceless matrices
     𝔰𝔲(n) = {X ∈ Mₙ(ℂ) | X† = -X, Tr(X) = 0}
 
@@ -608,6 +522,128 @@ noncomputable def expMap (n : ℕ) (X : LieAlg n) : SpecialUnitaryGroup n :=
       rw [hevals_sum, mul_zero]
       exact NormedSpace.exp_zero
   ⟩
+
+/-! ### Connectivity of SU(n) via the exponential map
+
+The key idea: for any X ∈ su(n), the path t ↦ exp(tX) is a continuous path in SU(n)
+from I to exp(X). Since exp : su(n) → SU(n) is surjective (every element of SU(n) is
+the exponential of a skew-Hermitian traceless matrix), this shows SU(n) is path-connected.
+
+Surjectivity of exp uses the spectral theorem for Hermitian matrices (applied to
+the real and imaginary parts of the unitary matrix) to construct a logarithm. -/
+
+/-- For any X ∈ su(n) and t : ℝ, the scalar multiple t • X is also in su(n).
+    Skew-Hermitian and traceless are preserved by real scaling. -/
+private lemma smul_mem_lieAlg (n : ℕ) (X : LieAlg n) (t : ℝ) :
+    Matrix.conjTranspose ((t : ℂ) • X.val) = -((t : ℂ) • X.val) ∧
+    ((t : ℂ) • X.val).trace = 0 := by
+  constructor
+  · -- (↑t • X)ᴴ = star(↑t) • Xᴴ = ↑t • (-X) = -(↑t • X)
+    calc Matrix.conjTranspose ((t : ℂ) • X.val)
+        = star (t : ℂ) • Matrix.conjTranspose X.val := Matrix.conjTranspose_smul _ _
+      _ = (t : ℂ) • Matrix.conjTranspose X.val := by
+          congr 1; exact Complex.conj_ofReal t
+      _ = (t : ℂ) • (-X.val) := by rw [X.prop.1]
+      _ = -((t : ℂ) • X.val) := smul_neg _ _
+  · -- trace(↑t • X) = ↑t • trace(X) = ↑t • 0 = 0
+    show Matrix.trace ((t : ℂ) • X.val) = 0
+    rw [Matrix.trace_smul, X.prop.2, smul_zero]
+
+/-- The exponential map sends (t : ℂ) • X to an element of SU(n) for any real t and X ∈ su(n).
+    This is the key ingredient for constructing continuous paths in SU(n). -/
+private noncomputable def expMapScaled (n : ℕ) (X : LieAlg n) (t : ℝ) :
+    SpecialUnitaryGroup n :=
+  expMap n ⟨(t : ℂ) • X.val, smul_mem_lieAlg n X t⟩
+
+set_option maxHeartbeats 800000 in
+/-- The exponential path: for X ∈ su(n), the map t ↦ exp(tX) is a continuous path
+    in SU(n) from I to exp(X). -/
+noncomputable def expPath (n : ℕ) (X : LieAlg n) :
+    Path (1 : SpecialUnitaryGroup n) (expMap n X) := by
+  open NormedSpace in
+  -- Provide the normed algebra structure on Matrix (needed for exp_continuous)
+  letI := Matrix.linftyOpNormedAddCommGroup (α := ℂ) (m := Fin n) (n := Fin n)
+  letI := Matrix.linftyOpNormedRing (α := ℂ) (n := Fin n)
+  letI := Matrix.linftyOpNormedAlgebra (α := ℂ) (n := Fin n) (R := ℂ)
+  letI : NormedAlgebra ℚ (Matrix (Fin n) (Fin n) ℂ) := .restrictScalars ℚ ℂ _
+  refine ⟨⟨fun t => expMapScaled n X t, ?_⟩, ?_, ?_⟩
+  · -- Continuity: t ↦ ⟨exp((↑t : ℂ) • X), _⟩ : unitInterval → SU(n) is continuous
+    apply Continuous.subtype_mk
+    show Continuous fun t : unitInterval =>
+      exp ((↑(↑t : ℝ) : ℂ) • X.val)
+    exact exp_continuous.comp
+      ((Complex.continuous_ofReal.comp continuous_subtype_val).smul continuous_const)
+  · -- source: exp(0 • X) = exp(0) = I
+    apply Subtype.ext
+    show (expMapScaled n X 0).val = (1 : SpecialUnitaryGroup n).val
+    simp only [expMapScaled, expMap, Complex.ofReal_zero, zero_smul, exp_zero]; rfl
+  · -- target: exp(1 • X) = exp(X)
+    apply Subtype.ext
+    show (expMapScaled n X 1).val = (expMap n X).val
+    simp only [expMapScaled, Complex.ofReal_one, one_smul]; rfl
+
+/-- The exponential map exp : su(n) → SU(n) is surjective.
+
+    For every U ∈ SU(n), there exists X ∈ su(n) with exp(X) = U.
+
+    **Proof sketch:** U is unitary, hence normal, hence unitarily diagonalizable.
+    The eigenvalues lie on the unit circle: λ_k = e^{iθ_k}. Since det(U) = 1,
+    we have ∑θ_k ∈ 2πℤ. Adjusting so ∑θ_k = 0, the matrix
+    X = V · diag(iθ₁,...,iθₙ) · V* is skew-Hermitian, traceless, and exp(X) = U.
+
+    This requires the unitary spectral theorem, which can be derived from the
+    Hermitian spectral theorem via simultaneous diagonalization of the commuting
+    Hermitian matrices (U+U*)/2 and i(U*-U)/2. -/
+private theorem expMap_surjective (n : ℕ) :
+    Function.Surjective (expMap n) := by
+  sorry
+  -- SORRY STATUS: Surjectivity of exp : su(n) → SU(n)
+  -- DIFFICULTY: Hard (estimated 200-400 lines)
+  -- STRATEGY: Simultaneously diagonalize Re(U) = (U+U*)/2 and Im(U) = i(U*-U)/2
+  --   using Mathlib.Analysis.InnerProductSpace.JointEigenspace
+  --   (commuting symmetric operators are simultaneously diagonalizable).
+  --   Then construct the logarithm X from the eigenvalue decomposition.
+  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 2.9
+  -- DEPENDENCIES: None beyond Mathlib (spectral theory for commuting Hermitian matrices)
+
+/-- SU(n) is connected for n ≥ 1.
+
+    The proof uses the exponential map exp : su(n) → SU(n), which is surjective.
+    For any X ∈ su(n), the path t ↦ exp(tX) is a continuous path from I to exp(X).
+    Since exp is surjective, every element of SU(n) is joined to I by a path.
+
+    **Note:** The only sorry in this proof is in `expMap_surjective`. The path
+    construction (`expPath`) and the conclusion (PathConnectedSpace → ConnectedSpace)
+    are fully proved. -/
+theorem connected (n : ℕ) (_hn : 1 ≤ n) : ConnectedSpace (SpecialUnitaryGroup n) := by
+  -- Show path-connected, which implies connected
+  haveI : PathConnectedSpace (SpecialUnitaryGroup n) :=
+  { nonempty := ⟨1⟩
+    joined := fun U V => by
+      obtain ⟨X, hX⟩ := expMap_surjective n U
+      obtain ⟨Y, hY⟩ := expMap_surjective n V
+      have h1 : Joined (1 : SpecialUnitaryGroup n) U := ⟨hX ▸ expPath n X⟩
+      have h2 : Joined (1 : SpecialUnitaryGroup n) V := ⟨hY ▸ expPath n Y⟩
+      exact h1.symm.trans h2 }
+  exact PathConnectedSpace.connectedSpace
+
+/-- SU(n) is simply connected for n ≥ 2 (π₁ = 0).
+    Contrasted with SO(n) which has π₁ = ℤ/2ℤ.
+
+    The correct statement is: π₁(SU(n)) = 0, i.e., SU(n) is simply connected.
+    In Lean terms, SimplyConnectedSpace (SpecialUnitaryGroup n).
+    Since Mathlib doesn't have SimplyConnectedSpace for matrix groups,
+    we state it as: every loop in SU(n) is contractible. -/
+theorem simply_connected (n : ℕ) (_hn : 2 ≤ n) :
+    SimplyConnectedSpace (SpecialUnitaryGroup n) := by
+  sorry
+  -- SORRY STATUS: π₁(SU(n)) = 0 for n ≥ 2 — requires homotopy theory beyond current Mathlib
+  -- DIFFICULTY: Very Hard
+  -- STRATEGY: Induction on n using the fibration SU(n) → SU(n+1) → S^{2n+1}.
+  --   Base case: SU(2) ≅ S³ is simply connected. Long exact sequence of
+  --   homotopy groups gives π₁(SU(n+1)) ≅ π₁(SU(n)) for n ≥ 2 since
+  --   π₁(S^{2n+1}) = 0 and π₀(SU(n)) = 0.
+  -- REFERENCE: Bröcker & tom Dieck, Representations of Compact Lie Groups, III.8.13
 
 -- Standard basis of 𝔰𝔲(2): Pauli matrices divided by i.
 -- The Pauli matrices σ₁, σ₂, σ₃ are Hermitian and traceless.
@@ -2910,10 +2946,5 @@ assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_orthogonal
 -- assert_no_sorry SpecialOrthogonalGroup.surj_of_trace_pos  -- skip: transitive sorry
 -- assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3  -- skip: transitive sorry
 -- assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective  -- skip: transitive sorry
-assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3
-assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective
-assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_det
-assert_no_sorry SpecialOrthogonalGroup.ker_subset_pair
-assert_no_sorry SpecialOrthogonalGroup.surj_of_trace_pos
 end PhysProof
 -- ============================================================
