@@ -2484,26 +2484,19 @@ function renderDetail() {
     html += '</div>';
   }
 
-  // 4. Narrative prose (primary content block)
+  // 4. Combined prose: narrative + description + documentation in one block
   var narrative = null;
   if (narrativeData && narrativeData.files && n.file) {
-    var narrPath = 'PhysProof/' + n.file;
-    var narrEntry = narrativeData.files[narrPath];
-    if (narrEntry && narrEntry.narrative) {
-      narrative = narrEntry.narrative;
-    }
+    var narrEntry = narrativeData.files['PhysProof/' + n.file];
+    if (narrEntry && narrEntry.narrative) narrative = narrEntry.narrative;
   }
-  if (narrative) {
-    html += '<div class="detail-narrative">' + esc(narrative) + '</div>';
-  }
-
-  // 5. Description (secondary, muted — only if narrative is absent or desc adds info)
-  if (nref && nref.desc) {
-    if (narrative) {
-      html += '<div class="detail-desc">' + renderInline(nref.desc) + '</div>';
-    } else {
-      html += '<div class="detail-narrative">' + renderInline(nref.desc) + '</div>';
-    }
+  var hasProseContent = narrative || (nref && nref.desc) || (nref && nref.body);
+  if (hasProseContent) {
+    html += '<div class="detail-narrative">';
+    if (narrative) html += '<p>' + esc(narrative) + '</p>';
+    if (nref && nref.desc) html += '<p>' + renderInline(nref.desc) + '</p>';
+    if (nref && nref.body) html += renderMd(nref.body);
+    html += '</div>';
   }
 
   // 6. Dependencies (blocked by / unblocks as compact lists)
@@ -2621,15 +2614,7 @@ function renderDetail() {
     html += '</div>';
   }
 
-  // 9. Documentation (if exists)
-  if (nref && nref.body) {
-    html += '<div class="detail-section">';
-    html += '<div class="detail-section-title">Documentation</div>';
-    html += '<div class="detail-doc">'+renderMd(nref.body)+'</div>';
-    html += '</div>';
-  }
-
-  // 10. Millennium box (special case)
+  // 9. Millennium box (special case)
   if (n.id === "ym_mass_gap") {
     html += '<div class="millennium-box">Clay Millennium Prize Problem #6. Worth $1,000,000. '
       + 'Every dependency must be discharged first. Then this sorry requires a mathematical breakthrough '
