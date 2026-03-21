@@ -13,7 +13,7 @@
 #   make sorry-ready   List ready-to-attempt sorry's
 #   make latex         Generate publishable LaTeX blueprints
 
-.PHONY: help session parallel build check scan scan-references targets stats end sorry-list sorry-ready build-dashboard deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint lint-compile guard-check guard-generate clean docs-fetch docs-push contagion deps sig-drift sorry-docs integrity csimp imports envcheck axioms proof-metrics
+.PHONY: help session parallel build check scan scan-references targets stats end sorry-list sorry-ready build-dashboard deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint lint-compile guard-check guard-generate clean docs-fetch docs-push contagion deps sig-drift sorry-docs integrity csimp imports envcheck axioms proof-metrics narratives
 
 help:
 	@echo "PhysProof Commands"
@@ -38,6 +38,7 @@ help:
 	@echo "  make axioms        Full axiom audit on ALL declarations (sorryAx, unexpected)"
 	@echo "  make envcheck      Environment replay via lean4checker (kernel verification)"
 	@echo "  make proof-metrics Measure proof term complexity metrics"
+	@echo "  make narratives    Generate AI narratives for referenced nodes"
 	@echo "  make guard-check   Report assert_no_sorry guard coverage"
 	@echo "  make guard-generate  Insert assert_no_sorry guards from .sorry-db"
 	@echo "  make docs-fetch    Fetch phys-docs annotations from Hypothesis"
@@ -74,6 +75,10 @@ scan:
 
 scan-references:
 	@python3 scripts/scan-references.py
+
+narratives:
+	@echo "Generating AI narratives..."
+	@python3 scripts/generate-narratives.py
 
 targets: scan
 	@python3 scripts/next-target.py
