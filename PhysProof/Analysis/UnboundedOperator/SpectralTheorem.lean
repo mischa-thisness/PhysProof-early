@@ -228,28 +228,78 @@ private theorem constructSpectralPVM_represents (T : UnboundedOperator H)
   -- REFERENCE: Reed & Simon Vol I, proof of Thm VIII.4
   -- DEPENDENCIES: bounded_spectral_theorem (PVMBridge.lean)
 
+/-- Core lemma for spectral measure uniqueness: if two PVMs both represent
+the same self-adjoint operator T (via integralUnbounded idℂ), then their
+projections agree on every set.
+
+The mathematical argument (Reed & Simon, Thm VIII.6):
+1. From Represents, both PVMs give the same unbounded integral of idℂ (= T).
+2. By functionalCalculus_comp, the moments agree: for all x ∈ D(Tⁿ),
+   ∫ λⁿ d⟨x, E₁(λ)x⟩ = ⟨x, Tⁿx⟩ = ∫ λⁿ d⟨x, E₂(λ)x⟩.
+3. The scalar measures μᵢ_x(S) = ⟨x, Eᵢ(S)x⟩ are positive finite measures
+   with the same moments. By the Hamburger moment problem uniqueness (or
+   by Stone-Weierstrass + Riesz-Markov), μ₁_x = μ₂_x for all x.
+4. By polarization: ⟨x, E₁(S)y⟩ = ⟨x, E₂(S)y⟩ for all x, y.
+5. By Riesz: E₁.proj(S) = E₂.proj(S).
+
+Note: Steps 3-5 require genuine measure-theoretic arguments beyond the
+integer-width step approximations used by `integralBounded`. The step
+approximation integral samples functions at integer points, so it only
+captures PVM behavior on integer-width intervals. The full uniqueness
+argument needs either:
+(a) Hamburger moment problem uniqueness (moments of compactly supported
+    measures on ℝ determine the measure), or
+(b) Characteristic function uniqueness (Mathlib: `Measure.ext_of_charFun`),
+    noting that the char. function is determined by Stone's unitary group
+    U(t) = e^{itT}, which depends only on T.
+Both approaches require connecting the PVM to genuine measure-theoretic
+objects, not just the step-approximation-based `integralBounded`.
+
+Reference: Reed & Simon Vol. I, Thm VIII.6 (uniqueness of spectral measure). -/
+private theorem proj_eq_of_represents (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint)
+    (E₁ E₂ : ProjectionValuedMeasure H)
+    (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
+    (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
+    (S : Set ℝ) : E₁.proj S = E₂.proj S := by
+  sorry
+  -- SORRY STATUS: Projection equality from representation
+  -- DIFFICULTY: Very hard (~200 lines)
+  -- STRATEGY: Steps 1-5 as described in the docstring.
+  --   Key Mathlib dependencies:
+  --   (a) functionalCalculus_comp (proved above) for polynomial moments
+  --   (b) Stone-Weierstrass density or characteristic function uniqueness
+  --       (Mathlib: Measure.ext_of_charFun)
+  --   (c) Polarization identity for sesquilinear forms
+  --   (d) Riesz lemma for inner product spaces
+  -- REFERENCE: Reed & Simon Vol I, proof of Theorem VIII.6
+  -- DEPENDENCIES: functionalCalculus_comp (proved above)
+
 /-- Uniqueness of the spectral measure: any two PVMs representing T must agree.
 
-If E₁ and E₂ both satisfy T = ∫ λ dEᵢ(λ), then E₁ = E₂. The proof uses
-the Stone-Weierstrass theorem: the polynomials in λ are dense in C(σ(T)),
-and the moments ⟨x, Tⁿx⟩ determine the scalar measures μ_{x,x}. Since
-a PVM is determined by its scalar measures (via polarization), E₁ = E₂.
+If E₁ and E₂ both satisfy T = ∫ λ dEᵢ(λ), then E₁ = E₂. The proof reduces
+`SpectralMeasure` equality to pointwise `OrthogonalProjection` equality via
+structure extensionality, then applies `proj_eq_of_represents` for the deep
+measure-theoretic uniqueness step.
 
 Reference: Reed & Simon Vol. I, Thm VIII.6 (uniqueness);
 Schmüdgen, *Unbounded Self-adjoint Operators*, Thm 5.8 (uniqueness part). -/
 private theorem spectralMeasure_unique (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) (E₁ E₂ : SpectralMeasure T hsa)
     (hE₁ : E₁.Represents T hsa) (hE₂ : E₂.Represents T hsa) : E₁ = E₂ := by
-  sorry
-  -- SORRY STATUS: Uniqueness of spectral measure
-  -- DIFFICULTY: Hard (~150 lines)
-  -- STRATEGY: Show E₁.pvm = E₂.pvm by proving the scalar measures agree.
-  --   For all x, the measures μ_{x,x}^{(1)} and μ_{x,x}^{(2)} agree on
-  --   polynomials (from the representation property), hence on all Borel
-  --   sets by Stone-Weierstrass + Riesz-Markov uniqueness.
-  --   Then E₁.pvm.proj S = E₂.pvm.proj S for all S by polarization.
-  -- REFERENCE: Reed & Simon Vol I, Theorem VIII.6
-  -- DEPENDENCIES: Stone-Weierstrass theorem (in Mathlib), functional calculus
+  -- Reduce to showing E₁.pvm.proj = E₂.pvm.proj pointwise.
+  -- SpectralMeasure and ProjectionValuedMeasure equality is determined by
+  -- the proj field (all other fields are Prop-valued).
+  suffices h_proj : ∀ S, E₁.pvm.proj S = E₂.pvm.proj S by
+    have hp : E₁.pvm.proj = E₂.pvm.proj := funext h_proj
+    obtain ⟨⟨p₁, _, _, _, _⟩⟩ := E₁
+    obtain ⟨⟨p₂, _, _, _, _⟩⟩ := E₂
+    simp only [SpectralMeasure.mk.injEq, ProjectionValuedMeasure.mk.injEq]
+    change p₁ = p₂ at hp; subst hp; rfl
+  -- Apply the core lemma: proj_eq_of_represents gives projection equality
+  -- for each Borel set S, using the deep moment uniqueness argument.
+  intro S
+  exact proj_eq_of_represents T hsa E₁.pvm E₂.pvm hE₁ hE₂ S
 
 /-- **The Spectral Theorem for Unbounded Self-Adjoint Operators.**
 
