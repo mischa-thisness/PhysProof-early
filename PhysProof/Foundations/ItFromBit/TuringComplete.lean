@@ -73,6 +73,20 @@ undecidability limits what any program can determine.
 
 import PhysProof.Foundations.ItFromBit.Brainfuck
 
+/- REFERENCES
+PAPER: Boehm 1964
+  url: https://doi.org/10.1007/BF02166679
+  "On a Family of Turing Machines and the Related Programming Language. ICC Bulletin 3: 185-194. Proves that simple languages with increment/decrement/branch are Turing complete; the theoretical basis for BF's universality."
+
+TEXTBOOK: Jones, Computability and Complexity from a Programming Perspective (1997)
+  url: https://doi.org/10.7551/mitpress/2003.001.0001
+  "Chapter 3: Universal programs and simulation. The standard simulation argument used in brainfuck_simulates_register_machine."
+
+PAPER: Turing 1936
+  url: https://doi.org/10.1112/plms/s2-42.1.230
+  "On Computable Numbers, with an Application to the Entscheidungsproblem. Proc. London Math. Soc. s2-42: 230-265. Defines Turing machines and establishes the halting problem undecidability that makes Turing completeness meaningful."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

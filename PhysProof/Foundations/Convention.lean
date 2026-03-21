@@ -58,6 +58,19 @@ gap and the positivity of the Hamiltonian.
 
 import Mathlib
 
+/- REFERENCES
+TEXTBOOK: Peskin & Schroeder, An Introduction to Quantum Field Theory (1995)
+  url: https://doi.org/10.1201/9780429503559
+  "Appendix: Conventions and Feynman Rules. Establishes the (-,+,+,+) metric signature used here."
+
+TEXTBOOK: Weinberg, The Quantum Theory of Fields, Vol. I (1995)
+  url: https://doi.org/10.1017/CBO9781139644167
+  "Chapter 2: Relativistic Quantum Mechanics. Uses (+,-,-,-) signature; our choice of (-,+,+,+) requires sign awareness when translating."
+
+TEXTBOOK: Misner, Thorne & Wheeler, Gravitation (1973)
+  "Section 2.4: Metric tensor and signature conventions. Discusses the two major conventions and their impact on signs throughout physics."
+-/
+
 namespace PhysProof
 
 /-! ### Index types -/

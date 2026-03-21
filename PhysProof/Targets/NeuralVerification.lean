@@ -106,6 +106,28 @@ import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import Mathlib.Analysis.Matrix.Spectrum
 
+/- REFERENCES
+PAPER: George, Cruden, Zhong, Zhang & Anandkumar 2026
+  url: https://arxiv.org/abs/2602.22631
+  "TorchLean: Formalizing Neural Networks in Lean. Theorem 2.1: backpropagation computes the adjoint Frechet derivative. Section 2.4: Interval Bound Propagation for certified bounds. Appendix E: universal approximation."
+
+PAPER: Cybenko 1989
+  url: https://doi.org/10.1007/BF02551274
+  "Approximation by Superpositions of a Sigmoidal Function. Math. Control Signals Systems 2: 303-314. The Universal Approximation Theorem for single-hidden-layer networks."
+
+PAPER: Hornik 1991
+  url: https://doi.org/10.1016/0893-6080(91)90009-T
+  "Approximation Capabilities of Multilayer Feedforward Networks. Neural Networks 4(2): 251-257. Extends the UAT to show density of MLPs in C(K) for compact K."
+
+PAPER: Hwang, Shin, Kim, Park & Cho 2025
+  url: https://doi.org/10.1007/978-3-031-98679-6_14
+  "Robust Universal Approximators. Extends UAT to networks with certified robustness properties relevant to IBP verification."
+
+PAPER: Wheeler 1990
+  url: https://philpapers.org/rec/WHEIFB
+  "Information, Physics, Quantum: The Search for Links. Neural networks extend the BF gap detector from discrete to continuous, maintaining the It-from-Bit connection."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

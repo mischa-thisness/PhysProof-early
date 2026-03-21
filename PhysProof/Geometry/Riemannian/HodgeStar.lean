@@ -64,6 +64,20 @@ import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Nakahara, Geometry, Topology and Physics (2nd ed., 2003)
+  url: https://doi.org/10.1201/9781315275826
+  "Section 7.9: Hodge star operator. Equation (7.171): the involution property *^2 = (-1)^{k(n-k)} on k-forms in n dimensions."
+
+TEXTBOOK: Warner, Foundations of Differentiable Manifolds and Lie Groups (1983)
+  url: https://doi.org/10.1007/978-1-4757-1799-0
+  "Chapter 6: The Hodge theorem. Defines the codifferential delta = *d*, the Hodge-de Rham Laplacian, and harmonic forms."
+
+TEXTBOOK: Jost, Riemannian Geometry and Geometric Analysis (7th ed., 2017)
+  url: https://doi.org/10.1007/978-3-319-61860-9
+  "Section 4.1: Differential forms and the Hodge star. Clean construction via oriented orthonormal bases and the volume form."
+-/
+
 noncomputable section
 
 namespace PhysProof

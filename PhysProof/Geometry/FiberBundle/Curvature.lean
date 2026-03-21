@@ -70,6 +70,28 @@ import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I (1963)
+  url: https://doi.org/10.1002/9781118165584
+  "Chapter II, Section 5: Curvature form and structure equation F = dw + [w,w]. Proposition II.5.1 (curvature is horizontal), Theorem II.5.4 (Bianchi identity D_w F = 0)."
+
+TEXTBOOK: Nakahara, Geometry, Topology and Physics (2nd ed., 2003)
+  url: https://doi.org/10.1201/9781315275826
+  "Section 10.3: Local field strength F = dA + A wedge A. Section 7.9: Hodge star and the Yang-Mills action S = int Tr(F wedge *F)."
+
+TEXTBOOK: Donaldson & Kronheimer, The Geometry of Four-Manifolds (1990)
+  url: https://doi.org/10.1093/oso/9780198535539.001.0001
+  "Chapter 2: Connections and curvature. The Yang-Mills action, Bogomolny bound S >= 8pi^2|k|, and self-dual instantons as absolute minima."
+
+PAPER: Atiyah, Hitchin & Singer 1978
+  url: https://doi.org/10.1098/rspa.1978.0143
+  "Self-Duality in Four-Dimensional Riemannian Geometry. Proc. R. Soc. A 362: 425-461. The decomposition of 2-forms into self-dual and anti-self-dual parts, and the topological lower bound on the Yang-Mills action."
+
+TEXTBOOK: Milnor & Stasheff, Characteristic Classes (1974)
+  url: https://doi.org/10.1515/9781400881826
+  "The second Chern number (instanton number) and Chern-Weil theory relating curvature to topology."
+-/
+
 noncomputable section
 
 namespace PhysProof

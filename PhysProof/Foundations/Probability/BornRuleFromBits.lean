@@ -88,6 +88,32 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
 
+/- REFERENCES
+PAPER: Born 1926
+  url: https://doi.org/10.1007/BF01397477
+  "Zur Quantenmechanik der Stossvorgaenge. Z. Phys. 37: 863-867. Original statement of the Born rule: p = |<phi|psi>|^2."
+
+PAPER: Zurek 2005
+  url: https://doi.org/10.1103/PhysRevA.71.052105
+  "Probabilities from Entanglement, Born's Rule from Envariance. Phys. Rev. A 71: 052105. Derives Born rule from environment-assisted invariance (envariance) of entangled states."
+
+PAPER: Deutsch 1999
+  url: https://doi.org/10.1098/rspa.1999.0443
+  "Quantum Theory of Probability and Decisions. Proc. R. Soc. A 455: 3129-3137. Decision-theoretic derivation of Born rule in many-worlds."
+
+TEXTBOOK: Wallace, The Emergent Multiverse (2012)
+  url: https://doi.org/10.1093/acprof:oso/9780199546961.001.0001
+  "Chapter 5: Probability in the Everett interpretation. Extends Deutsch's argument to full decision-theoretic framework."
+
+PAPER: Gleason 1957
+  url: https://doi.org/10.1512/iumj.1957.6.56050
+  "Measures on the Closed Subspaces of a Hilbert Space. J. Math. Mech. 6(6): 885-893. Proves the Born rule is the UNIQUE probability measure consistent with the Hilbert space structure (dim >= 3)."
+
+PAPER: Solomonoff 1964
+  url: https://doi.org/10.1016/S0019-9958(64)90131-7
+  "A Formal Theory of Inductive Inference. Solomonoff dominance (from AlgorithmicProbability.lean) provides the consistency constraint between Born probabilities and algorithmic probability."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

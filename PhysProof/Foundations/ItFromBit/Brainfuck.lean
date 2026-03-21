@@ -64,6 +64,21 @@ gap detector -> correctness -> It from Bit -> bridge to `HasMassGap`.
 -/
 
 import Mathlib.Util.AssertNoSorry
+
+/- REFERENCES
+PAPER: Mueller 1993
+  url: https://esolangs.org/wiki/Brainfuck
+  "Brainfuck language specification. Defines the 8-instruction Turing-complete language operating on a byte tape."
+
+PAPER: Wheeler 1990
+  url: https://philpapers.org/rec/WHEIFB
+  "Information, Physics, Quantum: The Search for Links. Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics. Proposes 'It from Bit': every physical quantity derives from binary yes/no observations."
+
+TEXTBOOK: Winskel, The Formal Semantics of Programming Languages (1993)
+  url: https://doi.org/10.7551/mitpress/3054.001.0001
+  "Chapters 2-3: Operational semantics. The small-step semantics formalization (BFStep) follows the standard inductive relation approach."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

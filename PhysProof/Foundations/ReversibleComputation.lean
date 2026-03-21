@@ -64,6 +64,28 @@ import Mathlib.Data.Bool.Basic
 import Mathlib.Tactic
 import Mathlib.Analysis.InnerProductSpace.Basic
 
+/- REFERENCES
+PAPER: Fredkin & Toffoli 1982
+  url: https://doi.org/10.1007/BF01857727
+  "Conservative Logic. Int. J. Theor. Phys. 21(3-4): 219-253. Introduces the Fredkin gate (controlled-SWAP) and proves universality for reversible Boolean logic. Theorem 3.1: bijectivity."
+
+PAPER: Bennett 1973
+  url: https://doi.org/10.1147/rd.176.0525
+  "Logical Reversibility of Computation. IBM J. Res. Dev. 17(6): 525-532. Proves any computation can be made reversible at the cost of extra memory (the 3-stage forward-copy-reverse construction)."
+
+PAPER: Landauer 1961
+  url: https://doi.org/10.1147/rd.53.0183
+  "Irreversibility and Heat Generation in the Computing Process. IBM J. Res. Dev. 5(3): 183-191. Establishes kT ln 2 energy cost per irreversible bit erasure; Bennett's theorem shows this cost is avoidable for reversible computation."
+
+PAPER: Toffoli 1980
+  url: https://doi.org/10.1007/3-540-10003-2_104
+  "Reversible Computing. Automata, Languages and Programming, LNCS 85: 632-644. Introduces the Toffoli gate (controlled-controlled-NOT) and proves its universality."
+
+PAPER: Bennett 1989
+  url: https://doi.org/10.1137/0218053
+  "Time/Space Trade-Offs for Reversible Computation. SIAM J. Comput. 18(4): 766-776. Optimizes the reversible simulation to use O(T^{1+epsilon}) time and O(S log T) space."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

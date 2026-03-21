@@ -65,6 +65,20 @@ This is Wheeler's thesis made rigorous at the level of
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 
+/- REFERENCES
+TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. I (1980)
+  url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  "Chapter VII: The spectral theorem. Projection-valued measures and the spectral representation that connects continuous mass gaps to spectral measures."
+
+PAPER: Wheeler 1990
+  url: https://philpapers.org/rec/WHEIFB
+  "Information, Physics, Quantum: The Search for Links. The 'It from Bit' thesis: the bridge here makes this thesis rigorous at the level of spectral theory."
+
+OPEN: Jaffe & Witten 2000
+  url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+  "Quantum Yang-Mills Theory. Clay Millennium Problem. The continuous HasMassGap definition being bridged to the discrete FiniteSpectrumHasGap."
+-/
+
 set_option autoImplicit false
 
 noncomputable section

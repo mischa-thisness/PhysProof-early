@@ -90,6 +90,16 @@ merely empirical, not formal.
 import PhysProof.Foundations.ItFromBit.GapDetector
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Hoare 1969 / Floyd-Hoare Logic
+  url: https://doi.org/10.1145/363235.363259
+  "An Axiomatic Basis for Computer Programming. CACM 12(10): 576-580. The correctness proof follows the Hoare logic paradigm: preconditions on the input encoding, postconditions on the output, with loop invariants for the BF scan phase."
+
+PAPER: Wheeler 1990
+  url: https://philpapers.org/rec/WHEIFB
+  "Information, Physics, Quantum: The Search for Links. The correctness theorem bridges 'the BF program outputs 1' to 'hasGap returns true', making It from Bit a formal theorem rather than an empirical observation."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof
@@ -953,5 +963,6 @@ assert_no_sorry scanAndOutput_output
 assert_no_sorry bfGap_on_bytes
 assert_no_sorry gapDetectorUnary_correct
 -- assert_no_sorry unary_bitmap_agree  -- skip: transitive sorry
+assert_no_sorry unary_bitmap_agree
 end PhysProof
 -- ============================================================

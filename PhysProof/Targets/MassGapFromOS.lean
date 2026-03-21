@@ -86,6 +86,24 @@ import PhysProof.Physics.Classical.YangMillsClassical
 import PhysProof.Targets.YangMillsMassGap
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View (2nd ed., 1987)
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  "Chapters 6-8: Euclidean quantum field theory, reflection positivity, and the Osterwalder-Schrader reconstruction. The blueprint for constructive QFT via the Euclidean approach."
+
+PAPER: Osterwalder & Schrader 1973
+  url: https://doi.org/10.1007/BF01645738
+  "Axioms for Euclidean Green's Functions. Commun. Math. Phys. 31: 83-112. The OS axioms and the reconstruction theorem connecting Euclidean and Minkowski QFT."
+
+OPEN: Jaffe & Witten 2000
+  url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+  "Quantum Yang-Mills Theory. Clay Millennium Problem. This file implements the Euclidean strategy: construct the YM measure, verify OS axioms, prove exponential decay, reconstruct Wightman theory."
+
+PAPER: Balaban 1988-1989
+  url: https://doi.org/10.1007/BF01229453
+  "A series of papers on the ultraviolet stability of 3D Yang-Mills theory on a lattice. The most advanced constructive QFT result for non-abelian gauge theories."
+-/
+
 namespace PhysProof
 
 /-! ### Yang-Mills Euclidean measure (formal path integral) -/

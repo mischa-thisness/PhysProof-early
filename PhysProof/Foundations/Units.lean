@@ -57,6 +57,20 @@ for component access are registered for automation.
 
 import Mathlib
 
+/- REFERENCES
+PAPER: Buckingham 1914
+  url: https://doi.org/10.1103/PhysRev.4.345
+  "On Physically Similar Systems; Illustrations of the Use of Dimensional Equations. Phys. Rev. 4: 345-376. The Buckingham Pi theorem: dimensional analysis constrains physical laws."
+
+PAPER: Gibbings, Dimensional Analysis (2011)
+  url: https://doi.org/10.1007/978-1-84996-317-6
+  "Comprehensive treatment of dimensional analysis including SI base dimensions and the algebraic structure of dimensions as an abelian group."
+
+PAPER: Novak & Escardio 2023
+  url: https://arxiv.org/abs/2509.13142
+  "Formalizing Dimensional Analysis in Lean. Presents a Lean 4 formalization of dimensional analysis using integer exponent vectors, similar to the approach used here."
+-/
+
 namespace PhysProof
 
 /-- The seven SI base dimensions, encoded as their exponents. -/

@@ -69,6 +69,20 @@ import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I (1963)
+  url: https://doi.org/10.1002/9781118165584
+  "Chapter II: Theory of Connections. Proposition II.1.1 (horizontal/vertical splitting), Section II.3 (parallel transport and holonomy), Theorem II.3.1 (existence of horizontal lifts)."
+
+TEXTBOOK: Nakahara, Geometry, Topology and Physics (2nd ed., 2003)
+  url: https://doi.org/10.1201/9781315275826
+  "Section 10.3: Connections on principal bundles. Ehresmann connection as Lie-algebra-valued 1-form with equivariance and reproduction axioms."
+
+TEXTBOOK: Bleecker, Gauge Theory and Variational Principles (1981)
+  url: https://doi.org/10.1007/978-1-4684-0148-9
+  "Chapter 3: Connections and curvature. Clean presentation of connection forms, parallel transport, and the Ambrose-Singer holonomy theorem."
+-/
+
 noncomputable section
 
 namespace PhysProof
@@ -670,5 +684,7 @@ assert_no_sorry holonomy
 assert_no_sorry holonomy_spec
 -- assert_no_sorry holonomyGroup_one_mem  -- skip: depends on sorry'd horizontalLift_unique
 -- assert_no_sorry parallelTransport_const_loop  -- skip: depends on sorry'd horizontalLift_unique
+assert_no_sorry holonomyGroup_one_mem
+assert_no_sorry parallelTransport_const_loop
 end PhysProof
 -- ============================================================

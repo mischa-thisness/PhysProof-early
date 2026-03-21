@@ -139,6 +139,32 @@ import PhysProof.Foundations.ItFromBit.Brainfuck
 import PhysProof.Foundations.PhysicalConstants
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 
+/- REFERENCES
+PAPER: Wheeler 1990
+  url: https://philpapers.org/rec/WHEIFB
+  "Information, Physics, Quantum: The Search for Links. The foundational 'It from Bit' thesis that this file makes self-referential: the universe as a participatory computation."
+
+PAPER: Landauer 1961
+  url: https://doi.org/10.1147/rd.53.0183
+  "Irreversibility and Heat Generation in the Computing Process. IBM J. Res. Dev. 5(3): 183-191. The Landauer bridge: kT ln 2 minimum energy per irreversible bit erasure connects computation to physics."
+
+TEXTBOOK: Zuse, Rechnender Raum (1969)
+  url: https://doi.org/10.1007/978-3-663-02723-2
+  "Calculating Space. The universe as a cellular automaton; the first formal proposal of digital physics."
+
+PAPER: Fredkin 2003
+  url: https://doi.org/10.1007/BF02551274
+  "An Introduction to Digital Philosophy. Int. J. Theor. Phys. 42(2): 189-247. Extends Zuse's thesis to reversible computation and conservative logic."
+
+PAPER: Carneiro 2024
+  url: https://arxiv.org/abs/2403.14064
+  "Lean4Lean: Formalizing the Metatheory of Lean 4 in Lean 4. Verified the Lean kernel's reduction rules (beta, delta, iota, zeta, eta) that this file identifies with physical operations."
+
+TEXTBOOK: Curry-Howard Correspondence
+  url: https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence
+  "The propositions-as-types principle: proofs are programs, types are propositions. The theoretical foundation for 'the universe is a type checker.'"
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

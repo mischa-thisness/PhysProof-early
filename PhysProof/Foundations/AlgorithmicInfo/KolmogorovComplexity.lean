@@ -72,6 +72,20 @@ import PhysProof.Foundations.ItFromBit.ItFromBit
 import Mathlib.Computability.Halting
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+PAPER: Kolmogorov 1965
+  url: https://doi.org/10.1016/S0019-9958(65)90225-8
+  "Three Approaches to the Quantitative Definition of Information. Problems of Information Transmission 1(1): 1-7. Defines K(x) as the shortest description length."
+
+PAPER: Chaitin 1966
+  url: https://doi.org/10.1145/321356.321363
+  "On the Length of Programs for Computing Finite Binary Sequences. JACM 13(4): 547-569. Independent co-discoverer; connects to program-size complexity."
+
+TEXTBOOK: Li & Vitanyi, An Introduction to Kolmogorov Complexity and Its Applications (4th ed., 2019)
+  url: https://doi.org/10.1007/978-3-030-11298-1
+  "Definition 2.1.2 (Kolmogorov complexity), Theorem 2.1.1 (invariance theorem), Section 2.5 (incomputability of K). The standard reference for algorithmic information theory."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

@@ -66,6 +66,20 @@ import PhysProof.Foundations.ItFromBit.GapDetector
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Set.Prod
 
+/- REFERENCES
+PAPER: Deutsch & Marletto 2015
+  url: https://doi.org/10.1098/rspa.2014.0540
+  "Constructor Theory of Information. Proc. R. Soc. A 471(2174): 20140540. Defines information media via distinguishability, permutability, and copyability (Definition 4.1). Classical vs quantum information is the copyability divide (Section 5, Theorem 5.2)."
+
+PAPER: Wootters & Zurek 1982
+  url: https://doi.org/10.1038/299802a0
+  "A Single Quantum Cannot Be Cloned. Nature 299: 802-803. The no-cloning theorem: quantum information media are not fully copyable."
+
+PAPER: Deutsch 2013
+  url: https://doi.org/10.1007/s11229-013-0279-z
+  "Constructor Theory. Synthese 190(18): 4331-4359. The general framework in which information media are defined."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

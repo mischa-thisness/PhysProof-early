@@ -76,6 +76,24 @@ import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import PhysProof.Linter
 
+/- REFERENCES
+PAPER: Solomonoff 1964
+  url: https://doi.org/10.1016/S0019-9958(64)90131-7
+  "A Formal Theory of Inductive Inference. Information and Control 7(1): 1-22, 7(2): 224-254. Introduces the universal a priori probability (Solomonoff prior) M(x) = sum 2^{-|p|} over programs producing x."
+
+PAPER: Schmidhuber 2000
+  url: https://arxiv.org/abs/quant-ph/0011122
+  "Algorithmic Theories of Everything. Proposes the universe's history as output of a short program; connects algorithmic probability to physics."
+
+TEXTBOOK: Li & Vitanyi, An Introduction to Kolmogorov Complexity and Its Applications (4th ed., 2019)
+  url: https://doi.org/10.1007/978-3-030-11298-1
+  "Chapter 4: Solomonoff prior definition (Def 4.3.1), dominance theorem (Thm 4.3.3), Kraft inequality, and prefix-free machines."
+
+PAPER: Levin 1974
+  url: https://doi.org/10.1016/S0019-9958(74)80023-9
+  "Laws of Information Conservation and Aspects of the Foundation of Probability Theory. Independent co-discoverer of algorithmic probability."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

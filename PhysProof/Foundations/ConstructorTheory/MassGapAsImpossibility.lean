@@ -66,6 +66,20 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Data.Set.Basic
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+PAPER: Deutsch 2013
+  url: https://doi.org/10.1007/s11229-013-0279-z
+  "Constructor Theory. Synthese 190(18): 4331-4359. Section 4: possible vs impossible tasks as the fundamental dichotomy of physical law."
+
+OPEN: Jaffe & Witten 2000
+  url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+  "Quantum Yang-Mills Theory. Clay Mathematics Institute Millennium Problem description. The mass gap restated here as an impossible task: creating a sub-Delta particle from the vacuum is forbidden by the laws of physics."
+
+PAPER: Cubitt, Perez-Garcia & Wolf 2015
+  url: https://doi.org/10.1038/nature16059
+  "Undecidability of the Spectral Gap. Nature 528: 207-211. Proves it is undecidable WHICH vacuum excitation tasks are impossible for general lattice Hamiltonians."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

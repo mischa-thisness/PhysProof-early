@@ -60,6 +60,32 @@ import Mathlib.Logic.Function.Basic
 import Mathlib.Data.Set.Function
 import PhysProof.Foundations.ItFromBit.Brainfuck
 
+/- REFERENCES
+TEXTBOOK: Zuse, Rechnender Raum (1969)
+  url: https://doi.org/10.1007/978-3-663-02723-2
+  "Calculating Space. Proposes the universe as a cellular automaton; the foundational text of digital physics."
+
+TEXTBOOK: Wolfram, A New Kind of Science (2002)
+  url: https://www.wolframscience.com/nks/
+  "Chapter 2: elementary cellular automata classification. Chapter 12: computational universality of CAs."
+
+PAPER: Toffoli 1977
+  url: https://doi.org/10.1016/0022-0000(77)90033-1
+  "Computation and Construction Universality of Reversible Cellular Automata. JCSS 15: 213-231. Proves reversible CAs are universal for computation."
+
+PAPER: Hedlund 1969
+  url: https://doi.org/10.1007/BF01691062
+  "Endomorphisms and Automorphisms of the Shift Dynamical System. Math. Syst. Theory 3: 320-375. Curtis-Hedlund-Lyndon theorem characterizing CA global maps."
+
+PAPER: Bennett 1973
+  url: https://doi.org/10.1147/rd.176.0525
+  "Logical Reversibility of Computation. IBM J. Res. Dev. 17(6): 525-532. Connects reversible CAs to thermodynamics via information conservation."
+
+PAPER: Landauer 1961
+  url: https://doi.org/10.1147/rd.53.0183
+  "Irreversibility and Heat Generation in the Computing Process. IBM J. Res. Dev. 5(3): 183-191. Establishes kT ln 2 minimum energy cost for irreversible bit erasure."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

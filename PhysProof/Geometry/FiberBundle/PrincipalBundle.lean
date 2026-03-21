@@ -64,6 +64,20 @@ group action infrastructure.
 import Mathlib
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I (1963)
+  url: https://doi.org/10.1002/9781118165584
+  "Chapter I: Differentiable Manifolds and Fiber Bundles. Sections I.3-I.5: principal bundles, local trivializations, transition functions and the cocycle condition."
+
+TEXTBOOK: Nakahara, Geometry, Topology and Physics (2nd ed., 2003)
+  url: https://doi.org/10.1201/9781315275826
+  "Chapter 9: Fibre Bundles. Section 9.3: principal bundles, gauge transformations, and the relation to gauge theory."
+
+TEXTBOOK: Husemoller, Fibre Bundles (3rd ed., 1994)
+  url: https://doi.org/10.1007/978-1-4757-2261-1
+  "Chapter 4: Principal bundles and classifying spaces. The standard reference for the algebraic topology of bundles."
+-/
+
 noncomputable section
 
 namespace PhysProof

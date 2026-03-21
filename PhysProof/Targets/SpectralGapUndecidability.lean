@@ -97,6 +97,24 @@ import Mathlib.Util.AssertNoSorry
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Algebra.Star.BigOperators
 
+/- REFERENCES
+PAPER: Cubitt, Perez-Garcia & Wolf 2015
+  url: https://arxiv.org/abs/1502.04573
+  "Undecidability of the Spectral Gap. arXiv:1502.04573 (146 pages). Full proof that the spectral gap problem for 2D translation-invariant lattice Hamiltonians is Turing-undecidable, via reduction from the halting problem using aperiodic tilings and quantum phase estimation."
+
+PAPER: Cubitt, Perez-Garcia & Wolf 2015 (Nature)
+  url: https://doi.org/10.1038/nature16059
+  "Undecidability of the Spectral Gap. Nature 528: 207-211. The condensed version of the main result."
+
+PAPER: Turing 1936
+  url: https://doi.org/10.1112/plms/s2-42.1.230
+  "On Computable Numbers, with an Application to the Entscheidungsproblem. The halting problem undecidability that the spectral gap reduction relies on."
+
+OPEN: Jaffe & Witten 2000
+  url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+  "Quantum Yang-Mills Theory. Undecidability does not imply the YM mass gap is unprovable; specific structure (gauge symmetry, asymptotic freedom) may allow a proof."
+-/
+
 set_option autoImplicit false
 
 noncomputable section
@@ -507,5 +525,6 @@ end PhysProof
 namespace PhysProof
 -- assert_no_sorry embedBondInteraction_isHermitian  -- skip: transitive sorry (auto)
 assert_no_sorry LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian
+assert_no_sorry embedBondInteraction_isHermitian
 end PhysProof
 -- ============================================================

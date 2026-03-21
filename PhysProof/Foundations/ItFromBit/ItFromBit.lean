@@ -88,6 +88,20 @@ spectral gap problem for infinite lattice Hamiltonians is not.
 import PhysProof.Foundations.ItFromBit.GapCorrectness
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+PAPER: Wheeler 1990
+  url: https://philpapers.org/rec/WHEIFB
+  "Information, Physics, Quantum: The Search for Links. Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics. pp. 354-368. The source of the 'It from Bit' thesis formalized in this capstone theorem."
+
+OPEN: Jaffe & Witten 2000
+  url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+  "Quantum Yang-Mills Theory. The Yang-Mills mass gap is the 'it' at the top of the PhysProof architecture; this file provides the 'bit' at the bottom."
+
+PAPER: Cubitt, Perez-Garcia & Wolf 2015
+  url: https://arxiv.org/abs/1502.04573
+  "Undecidability of the Spectral Gap. The finite case (this file) is decidable; the general case is not. This tension is the deepest limit of It from Bit."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

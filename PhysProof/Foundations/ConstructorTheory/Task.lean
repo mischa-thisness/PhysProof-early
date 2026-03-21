@@ -76,6 +76,20 @@ import Mathlib.Data.Set.Basic
 import Mathlib.Order.Defs.PartialOrder
 import PhysProof.Linter
 
+/- REFERENCES
+PAPER: Deutsch 2013
+  url: https://arxiv.org/abs/1210.7439
+  "Constructor Theory. Synthese 190(18): 4331-4359. Definitions 1-3: Task, Constructor, Possible/Impossible. Section 3.1: task composition and category structure."
+
+PAPER: Deutsch & Marletto 2015
+  url: https://arxiv.org/abs/1405.5563
+  "Constructor Theory of Information. Proc. R. Soc. A 471(2174): 20140540. Extends constructor theory to information; builds on Task primitives defined here."
+
+PAPER: Deutsch & Marletto 2025
+  url: https://arxiv.org/abs/2505.08692
+  "Constructor Theory of Time. Extends constructor theory to temporal structure."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

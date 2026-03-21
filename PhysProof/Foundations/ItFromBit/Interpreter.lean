@@ -63,6 +63,16 @@ to concrete computation.
 
 import PhysProof.Foundations.ItFromBit.Brainfuck
 
+/- REFERENCES
+TEXTBOOK: Winskel, The Formal Semantics of Programming Languages (1993)
+  url: https://doi.org/10.7551/mitpress/3054.001.0001
+  "Chapter 4: Inductive definitions and proofs. The soundness proof (bfExecOne_implies_step) uses the standard bisimulation technique relating executable interpreters to inductive semantics."
+
+PAPER: Wheeler 1990
+  url: https://philpapers.org/rec/WHEIFB
+  "Information, Physics, Quantum: The Search for Links. The interpreter bridges executable computation to formal semantics, ensuring BF demonstrations are logically meaningful."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

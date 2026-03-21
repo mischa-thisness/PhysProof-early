@@ -76,6 +76,23 @@ import PhysProof.Physics.CondensedMatter.BandGap
 import PhysProof.Targets.SpectralGapUndecidability
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+OPEN: Jaffe & Witten 2000
+  url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+  "Quantum Yang-Mills Theory. The QCD mass gap (~200 MeV) at one end of the spectral hierarchy."
+
+PAPER: Cubitt, Perez-Garcia & Wolf 2015
+  url: https://doi.org/10.1038/nature16059
+  "Undecidability of the Spectral Gap. Nature 528: 207-211. The general spectral gap problem is undecidable, yet specific instances (silicon band gap, QCD mass gap) are resolved."
+
+TEXTBOOK: Ashcroft & Mermin, Solid State Physics (1976)
+  "Chapter 28: Band theory of semiconductors. The silicon band gap (~1.1 eV) at the other end of the hierarchy that enables the transistors running this proof."
+
+PAPER: Wilson 1974
+  url: https://doi.org/10.1103/PhysRevD.10.2445
+  "Confinement of Quarks. Phys. Rev. D 10: 2445. Color confinement in QCD: the mass gap implies quarks are permanently bound into hadrons, which form atoms, which form crystals."
+-/
+
 set_option autoImplicit false
 
 noncomputable section

@@ -72,6 +72,20 @@ import PhysProof.Foundations.ItFromBit.Brainfuck
 import PhysProof.Foundations.ItFromBit.Interpreter
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+PAPER: Wheeler 1990
+  url: https://philpapers.org/rec/WHEIFB
+  "Information, Physics, Quantum: The Search for Links. The gap detector is the 'bit' in 'It from Bit': a concrete 95-instruction BF program that answers the yes/no question 'does this spectrum have a gap?'"
+
+OPEN: Jaffe & Witten 2000
+  url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+  "Quantum Yang-Mills Theory. Clay Millennium Problem. The gap detector applies to finite approximations of the Yang-Mills Hamiltonian spectrum."
+
+PAPER: Cubitt, Perez-Garcia & Wolf 2015
+  url: https://arxiv.org/abs/1502.04573
+  "Undecidability of the Spectral Gap. Nature 528: 207-211. Shows no such program can work for all infinite lattice Hamiltonians, but for finite spectra the gap detector is provably correct."
+-/
+
 set_option autoImplicit false
 
 namespace PhysProof

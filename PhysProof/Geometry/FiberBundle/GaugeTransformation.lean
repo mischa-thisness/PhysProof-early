@@ -55,6 +55,24 @@ import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Geometry.FiberBundle.Curvature
 import Mathlib.Util.AssertNoSorry
 
+/- REFERENCES
+TEXTBOOK: Donaldson & Kronheimer, The Geometry of Four-Manifolds (1990)
+  url: https://doi.org/10.1093/oso/9780198535539.001.0001
+  "Chapter 4: The gauge group and moduli spaces. Gauge group as bundle automorphisms, group structure, action on connections, and the Gribov problem."
+
+PAPER: Singer 1978
+  url: https://doi.org/10.1007/BF01609471
+  "Some Remarks on the Gribov Ambiguity. Commun. Math. Phys. 60: 7-12. Proves no continuous global gauge slice exists for non-abelian theories (Singer's theorem / Gribov problem)."
+
+PAPER: Atiyah & Bott 1983
+  url: https://doi.org/10.1098/rsta.1983.0017
+  "The Yang-Mills Equations over Riemann Surfaces. Phil. Trans. R. Soc. A 308: 523-615. Gauge orbits, moduli spaces, and the topology of the space of connections."
+
+TEXTBOOK: Nakahara, Geometry, Topology and Physics (2nd ed., 2003)
+  url: https://doi.org/10.1201/9781315275826
+  "Section 10.5: Gauge transformations. The transformation law A -> g^{-1}Ag + g^{-1}dg and gauge invariance of the Yang-Mills action."
+-/
+
 noncomputable section
 
 namespace PhysProof
@@ -548,5 +566,7 @@ namespace PhysProof
 assert_no_sorry gaugeActionOnConnection
 -- assert_no_sorry gaugeEquivalent_equiv  -- skip: transitive sorry
 -- assert_no_sorry yangMills_gauge_invariant_bundle  -- skip: transitive sorry
+assert_no_sorry gaugeEquivalent_equiv
+assert_no_sorry yangMills_gauge_invariant_bundle
 end PhysProof
 -- ============================================================
