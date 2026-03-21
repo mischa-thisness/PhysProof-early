@@ -582,29 +582,165 @@ noncomputable def expPath (n : ℕ) (X : LieAlg n) :
     show (expMapScaled n X 1).val = (expMap n X).val
     simp only [expMapScaled, Complex.ofReal_one, one_smul]; rfl
 
+/-- Every unitary matrix over ℂ[Fin n] is unitarily diagonalizable: there exists a
+    unitary V and unit-circle values f such that U = V * diagonal(f) * V*.
+
+    This is the **normal matrix spectral theorem** restricted to unitary matrices.
+    It follows from the simultaneous diagonalization of the commuting Hermitian
+    matrices (U + U*)/2 and i(U* - U)/2, which is available in Mathlib for
+    linear maps (LinearMap.IsSymmetric.directSum_isInternal_of_commute) but
+    requires bridging to the matrix setting.
+
+    The eigenvalues lie on the unit circle because U is unitary:
+    if Uv = λv then ‖v‖ = ‖Uv‖ = |λ| ‖v‖, so |λ| = 1. -/
+private theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
+    ∃ (V : Matrix.unitaryGroup (Fin n) ℂ) (f : Fin n → ℂ),
+      (∀ j, ‖f j‖ = 1) ∧
+      U.val = V.val * Matrix.diagonal f * star V.val := by
+  sorry
+  -- SORRY STATUS: Normal spectral theorem for unitary matrices
+  -- DIFFICULTY: Hard (estimated 150-250 lines)
+  -- STRATEGY: Write A = (U + U*)/2 (Hermitian), B = i(U* - U)/2 (Hermitian).
+  --   AB = BA (from UU* = U*U). Apply Matrix.IsHermitian.spectral_theorem to A,
+  --   show V*BV commutes with diag(eigenvalues of A) and is Hermitian,
+  --   hence block-diagonal in eigenspaces of A. Within each block,
+  --   further diagonalize B. Combine into a joint eigenbasis V.
+  --   Then V*UV = diag(a_j + ib_j) with a_j² + b_j² = 1 (unit circle).
+  -- REFERENCE: Horn & Johnson, Matrix Analysis, Thm 2.5.4
+  -- DEPENDENCIES: Mathlib.Analysis.InnerProductSpace.JointEigenspace (exists for linear maps,
+  --   needs bridge to matrices). Or direct block-diagonal argument.
+
+/-- For complex numbers on the unit circle, the complex logarithm gives a
+    purely imaginary number iθ with θ ∈ (-π, π]. -/
+private lemma log_unit_circle (z : ℂ) (hz : ‖z‖ = 1) :
+    Complex.exp (Complex.log z) = z ∧ (Complex.log z).re = 0 := by
+  constructor
+  · exact Complex.exp_log (by rw [ne_eq, ← norm_eq_zero]; linarith)
+  · simp [Complex.log_re, hz, Real.log_one]
+
+/-- Given unit-circle eigenvalues with product 1, we can adjust their logs so the
+    imaginary parts sum to 0 (tracelessness condition).
+
+    If det U = ∏ λ_j = 1, then ∑ arg(λ_j) ∈ 2πℤ, so subtracting 2π·k/n from
+    one angle makes the total sum 0 while preserving exp(iθ_j) = λ_j. -/
+private lemma adjust_angles (n : ℕ) (f : Fin n → ℂ)
+    (habs : ∀ j, ‖f j‖ = 1) (hprod : ∏ j, f j = 1) :
+    ∃ θ : Fin n → ℝ,
+      (∀ j, Complex.exp (↑(θ j) * Complex.I) = f j) ∧
+      ∑ j, θ j = 0 := by
+  sorry
+  -- SORRY STATUS: Angle adjustment for tracelessness
+  -- DIFFICULTY: Medium (estimated 40-80 lines)
+  -- STRATEGY: Set θ_j = Complex.arg (f j) for j ≥ 1. For j = 0, set
+  --   θ_0 = Complex.arg (f 0) - 2π·k where k = (∑_{j≥1} θ_j + arg(f 0))/(2π) ∈ ℤ.
+  --   The key identity: ∏ exp(iθ_j) = exp(i∑θ_j) = 1 iff ∑θ_j ∈ 2πℤ.
+  --   Since exp(i·arg(z)) = z/|z| = z for |z|=1, the construction works.
+  -- REFERENCE: Standard complex analysis
+
+set_option backward.isDefEq.respectTransparency false in
 /-- The exponential map exp : su(n) → SU(n) is surjective.
 
     For every U ∈ SU(n), there exists X ∈ su(n) with exp(X) = U.
 
-    **Proof sketch:** U is unitary, hence normal, hence unitarily diagonalizable.
-    The eigenvalues lie on the unit circle: λ_k = e^{iθ_k}. Since det(U) = 1,
-    we have ∑θ_k ∈ 2πℤ. Adjusting so ∑θ_k = 0, the matrix
-    X = V · diag(iθ₁,...,iθₙ) · V* is skew-Hermitian, traceless, and exp(X) = U.
-
-    This requires the unitary spectral theorem, which can be derived from the
-    Hermitian spectral theorem via simultaneous diagonalization of the commuting
-    Hermitian matrices (U+U*)/2 and i(U*-U)/2. -/
+    **Proof structure:**
+    1. Diagonalize U = V diag(λ_j) V* where |λ_j| = 1 (unitary_diag).
+    2. Find angles θ_j with exp(iθ_j) = λ_j and ∑θ_j = 0 (adjust_angles).
+    3. Construct X = V · diag(iθ₁,...,iθₙ) · V* ∈ su(n).
+       Note: diag(iθ_j) is skew-Hermitian since conj(iθ) = -iθ for real θ.
+    4. Verify exp(X) = U using exp_unitary_conj and exp_diagonal. -/
 private theorem expMap_surjective (n : ℕ) :
     Function.Surjective (expMap n) := by
-  sorry
-  -- SORRY STATUS: Surjectivity of exp : su(n) → SU(n)
-  -- DIFFICULTY: Hard (estimated 200-400 lines)
-  -- STRATEGY: Simultaneously diagonalize Re(U) = (U+U*)/2 and Im(U) = i(U*-U)/2
-  --   using Mathlib.Analysis.InnerProductSpace.JointEigenspace
-  --   (commuting symmetric operators are simultaneously diagonalizable).
-  --   Then construct the logarithm X from the eigenvalue decomposition.
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Prop. 2.9
-  -- DEPENDENCIES: None beyond Mathlib (spectral theory for commuting Hermitian matrices)
+  open NormedSpace in
+  letI : IsTopologicalRing (Matrix (Fin n) (Fin n) ℂ) := Matrix.topologicalRing
+  intro ⟨U, hU_unitary, hU_det⟩
+  -- Step 1: Diagonalize U = V diag(f) V*
+  have hU_mem : U ∈ Matrix.unitaryGroup (Fin n) ℂ := by
+    rw [Matrix.mem_unitaryGroup_iff]
+    rwa [Matrix.star_eq_conjTranspose]
+  obtain ⟨V, f, habs, hU_eq⟩ := unitary_diag n ⟨U, hU_mem⟩
+  -- Step 2: det(U) = 1 implies ∏ f j = 1
+  have hprod : ∏ j, f j = 1 := by
+    have h1 : U.det = (V.val * Matrix.diagonal f * star V.val).det := by rw [← hU_eq]
+    rw [hU_det] at h1
+    rw [det_unitary_conj n V (Matrix.diagonal f)] at h1
+    rw [Matrix.det_diagonal] at h1
+    exact h1.symm
+  -- Step 3: Find angles θ_j with exp(iθ_j) = f j and ∑θ_j = 0
+  obtain ⟨θ, hθ_exp, hθ_sum⟩ := adjust_angles n f habs hprod
+  -- Step 4: Construct X ∈ su(n)
+  -- X = V * diagonal(fun j => I * θ_j) * V* is skew-Hermitian and traceless
+  -- Note: iθ for real θ is skew-Hermitian scalar: conj(iθ) = -iθ
+  set Xdiag : Matrix (Fin n) (Fin n) ℂ :=
+    Matrix.diagonal (fun j => Complex.I * ↑(θ j)) with hXdiag_def
+  set X : Matrix (Fin n) (Fin n) ℂ := V.val * Xdiag * star V.val with hX_def
+  -- Step 4a: X is skew-Hermitian
+  have hX_skew : Matrix.conjTranspose X = -X := by
+    -- conjTranspose of diagonal(i * θ_j) = diagonal(-i * θ_j) = -diagonal(i * θ_j)
+    have hXdiag_conj : Matrix.conjTranspose Xdiag = -Xdiag := by
+      rw [hXdiag_def]
+      ext i j
+      simp only [Matrix.conjTranspose_apply, Matrix.diagonal_apply, Matrix.neg_apply]
+      -- Split on whether j = i (this is what conjTranspose looks at: M†_{ij} = conj(M_{ji}))
+      by_cases hij : i = j
+      · -- Diagonal case: star(I * θ_i) = -(I * θ_i)
+        subst hij
+        simp only [↓reduceIte]
+        -- star on ℂ is the same as starRingEnd ℂ = Complex.conj
+        change starRingEnd ℂ (Complex.I * ↑(θ i)) = -(Complex.I * ↑(θ i))
+        simp only [map_mul, Complex.conj_I, Complex.conj_ofReal]
+        ring
+      · -- Off-diagonal: both sides are 0
+        have hji : j ≠ i := fun h => hij h.symm
+        simp [hij, hji]
+    -- X = V * Xdiag * V†, so X† = V†† * Xdiag† * V† = V * (-Xdiag) * V† = -X
+    rw [hX_def]
+    -- Rewrite star V as conjTranspose V
+    have hstar_eq : star V.val = Matrix.conjTranspose V.val := (Matrix.star_eq_conjTranspose _).symm
+    rw [hstar_eq]
+    rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,
+        Matrix.conjTranspose_conjTranspose, hXdiag_conj]
+    simp [Matrix.neg_mul, Matrix.mul_neg, mul_assoc]
+  -- Step 4b: X is traceless
+  have hX_trace : X.trace = 0 := by
+    -- trace(V * Xdiag * V*) = trace(Xdiag) via: trace is invariant under unitary conjugation
+    -- We use det_unitary_conj as inspiration, but for trace we use trace_mul_cycle
+    -- trace(A * B * C) = trace(C * A * B)
+    -- Strategy: show trace(X) = trace(Xdiag) using similarity invariance
+    have hVinv : star V.val * V.val = 1 := by
+      have := V.prop; rw [Matrix.mem_unitaryGroup_iff'] at this; exact this
+    -- trace(V * Xdiag * star V) = trace(Xdiag)
+    have htrace_eq : X.trace = Xdiag.trace := by
+      rw [hX_def]
+      -- trace(V * Xdiag * star V) = trace(star V * V * Xdiag) by cyclic permutation
+      -- First, V * Xdiag * star V is already (V * Xdiag) * star V by left-association
+      rw [Matrix.trace_mul_comm (V.val * Xdiag) (star V.val)]
+      -- Now: trace(star V * (V * Xdiag)) = trace(Xdiag)
+      rw [← Matrix.mul_assoc, hVinv, Matrix.one_mul]
+    rw [htrace_eq]
+    -- trace(Xdiag) = ∑ (i * θ_j) = i * ∑ θ_j = i * 0 = 0
+    simp only [hXdiag_def, Matrix.trace_diagonal]
+    rw [show ∑ j, Complex.I * ↑(θ j) = Complex.I * ∑ j, ↑(θ j) from by rw [Finset.mul_sum]]
+    rw [show (∑ j : Fin n, (↑(θ j) : ℂ)) = ↑(∑ j : Fin n, θ j) from by push_cast; rfl]
+    rw [hθ_sum]; simp
+  -- Step 4c: Form the LieAlg element
+  have hX_mem : Matrix.conjTranspose X = -X ∧ X.trace = 0 := ⟨hX_skew, hX_trace⟩
+  refine ⟨⟨X, hX_mem⟩, ?_⟩
+  -- Step 5: Show expMap n ⟨X, hX_mem⟩ = U
+  apply Subtype.ext
+  show (exp X : Matrix (Fin n) (Fin n) ℂ) = U
+  -- exp(V * Xdiag * V*) = V * exp(Xdiag) * V*
+  rw [hX_def, exp_unitary_conj n V Xdiag]
+  -- exp(diagonal(i * θ_j)) = diagonal(exp(i * θ_j)) = diagonal(f)
+  suffices h : exp Xdiag = Matrix.diagonal f by
+    rw [h, ← hU_eq]
+  rw [hXdiag_def, Matrix.exp_diagonal]
+  congr 1
+  ext j
+  simp only [Pi.exp_def, Function.comp]
+  -- NormedSpace.exp (I * ↑(θ j)) = Complex.exp (↑(θ j) * I) = f j
+  rw [← Complex.exp_eq_exp_ℂ]
+  rw [show Complex.I * ↑(θ j) = ↑(θ j) * Complex.I from mul_comm _ _]
+  exact hθ_exp j
 
 /-- SU(n) is connected for n ≥ 1.
 
