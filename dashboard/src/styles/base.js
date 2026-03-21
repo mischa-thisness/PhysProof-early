@@ -177,6 +177,8 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .graph-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 .graph-wrap svg { width: 100%; min-width: 320px; display: block; }
 .detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; overflow-y: auto; max-height: 100%; }
+.sidebar-mascot { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 16px; }
+.sidebar-mascot svg { width: 100%; height: 100%; max-height: 400px; opacity: 1; }
 .detail-panel::-webkit-scrollbar { width: 4px; }
 .detail-panel::-webkit-scrollbar-track { background: transparent; }
 .detail-panel::-webkit-scrollbar-thumb { background: var(--border3); border-radius: 2px; }
@@ -202,6 +204,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .ref-entry a { color: var(--amber); text-decoration: none; line-height: 1.4; }
 .ref-entry a:hover { text-decoration: underline; }
 .ref-relevance { width: 100%; font-size: 9px; color: var(--text3); margin-top: 1px; line-height: 1.4; }
+.narrative-prose { font-size: 12px; line-height: 1.7; color: var(--text); padding: 10px 12px; background: var(--bg2); border-radius: 4px; border-left: 3px solid var(--amber); }
 .detail-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
 .detail-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .detail-name { font-size: 15px; font-weight: 700; color: var(--heading-color); }
