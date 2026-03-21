@@ -5,6 +5,7 @@ import { buildSpaHtml } from './html/shell.js';
 import { PRIVACY_HTML } from './html/privacy.js';
 import { corsHeaders } from './api/cors.js';
 import { FONTS } from './fonts/fonts.js';
+import { MASCOT_SVG } from './assets/mascot.js';
 
 export default {
   async fetch(request, env) {
@@ -68,6 +69,16 @@ export default {
             }
           });
         }
+      }
+
+      // Mascot SVG (animated fox-hedgehog)
+      if (path === "/mascot.svg") {
+        return new Response(MASCOT_SVG, {
+          headers: {
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=86400"
+          }
+        });
       }
 
       // Privacy policy (standalone page)

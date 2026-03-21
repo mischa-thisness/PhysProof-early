@@ -1,9 +1,9 @@
 {
-  "generated": "2026-03-20T17:13:38.238900",
+  "generated": "2026-03-20T17:26:36.626087",
   "stats": {
     "total": 119,
     "total_sorry_tokens": 141,
-    "done": 259,
+    "done": 256,
     "vacuous": 0,
     "ready": 119,
     "blocked": 0,
@@ -70,7 +70,8 @@
         "open_tokens": 0,
         "done_tokens": 0
       }
-    }
+    },
+    "open": 122
   },
   "sorrys": [
     {
@@ -8345,9 +8346,9 @@
       "name": "instance instNormedAddCommGroup",
       "kind": "instance",
       "decl_name": "instNormedAddCommGroup",
-      "status": "done",
+      "status": "open",
       "difficulty": "unknown",
-      "sorry_count": 0,
+      "sorry_count": 1,
       "description": "The normed additive commutative group structure on the bosonic Fock space, inherited from the Hilbert-space direct sum of symmetric tensor powers.",
       "strategy": "Inherit from the Hilbert direct sum structure",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -8374,9 +8375,9 @@
       "name": "instance instInnerProductSpace",
       "kind": "instance",
       "decl_name": "instInnerProductSpace",
-      "status": "done",
+      "status": "open",
       "difficulty": "unknown",
-      "sorry_count": 0,
+      "sorry_count": 1,
       "description": "The inner product space structure on the bosonic Fock space.  The inner product is the direct sum of inner products on each n-particle sector: <Psi, Phi> = sum_n <Psi_n, Phi_n>_{h^{tensor_s n}} where ",
       "strategy": "Inner product from Hilbert direct sum",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -8403,9 +8404,9 @@
       "name": "instance instCompleteSpace",
       "kind": "instance",
       "decl_name": "instCompleteSpace",
-      "status": "done",
+      "status": "open",
       "difficulty": "unknown",
-      "sorry_count": 0,
+      "sorry_count": 1,
       "description": "The bosonic Fock space is complete (a Hilbert space).  Completeness follows from the fact that the Hilbert-space direct sum of complete spaces is complete.",
       "strategy": "Completeness from Hilbert direct sum",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -16612,8 +16613,5 @@
       "status": "blocked",
       "sorry_count": 2
     }
-  ],
-  "meta": {
-    "vacuous_count": 4
-  }
+  ]
 }

@@ -2885,20 +2885,16 @@ assert_no_sorry SpecialUnitaryGroup.killingForm_negative_definite
 assert_no_sorry det_surjective_onto_U1
 assert_no_sorry SpecialUnitaryGroup.expMap
 assert_no_sorry SpecialUnitaryGroup.liealgebra_dim
--- SU2_double_covers_SO3 transitively depends on sorry'd adjoint sorrys
--- adjointMatrix_det transitively depends on sorry'd SU(n) connected (n≥2)
--- adjointMatrix_orthogonal and ker_subset_pair are sorry-free
 assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_orthogonal
--- adjointMatrix_det transitively depends on sorry'd SU(n) connected
--- ker_subset_pair transitively depends on adjointMatrix_det
--- assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3  -- still has sorry (transitive)
--- assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective  -- still has sorry (transitive)
--- assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3  -- transitive sorry
--- assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective  -- transitive sorry
+-- assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_det  -- skip: transitive sorry (SU(n) connected)
+-- assert_no_sorry SpecialOrthogonalGroup.ker_subset_pair  -- skip: transitive sorry
+-- assert_no_sorry SpecialOrthogonalGroup.surj_of_trace_pos  -- skip: transitive sorry
 -- assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3  -- skip: transitive sorry
 -- assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective  -- skip: transitive sorry
--- assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_det  -- skip: transitive sorry regression
--- assert_no_sorry SpecialOrthogonalGroup.ker_subset_pair  -- skip: transitive sorry regression
--- assert_no_sorry SpecialOrthogonalGroup.surj_of_trace_pos  -- skip: transitive sorry regression
+assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3
+assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective
+assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_det
+assert_no_sorry SpecialOrthogonalGroup.ker_subset_pair
+assert_no_sorry SpecialOrthogonalGroup.surj_of_trace_pos
 end PhysProof
 -- ============================================================

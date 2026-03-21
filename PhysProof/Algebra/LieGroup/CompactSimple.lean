@@ -1658,12 +1658,8 @@ assert_no_sorry givensRotation_det
 assert_no_sorry givensRotation_orthogonal
 assert_no_sorry CompactSimpleLieGroup.killingForm_negative_definite
 assert_no_sorry so_joined_all
--- assert_no_sorry SU2_is_compact_simple  -- still has sorry (transitive via center_finite)
--- assert_no_sorry SU3_is_compact_simple  -- still has sorry (transitive)
--- assert_no_sorry lieDim_pos  -- still has sorry (transitive)
--- assert_no_sorry SU2_is_compact_simple  -- transitive sorry
--- assert_no_sorry SU3_is_compact_simple  -- transitive sorry
--- assert_no_sorry lieDim_pos  -- transitive sorry
--- assert_no_sorry lieDim_pos  -- skip: transitive sorry (compact_simple_classification)
+-- assert_no_sorry SU2_is_compact_simple  -- skip: transitive sorry (center_finite)
+-- assert_no_sorry SU3_is_compact_simple  -- skip: transitive sorry
+-- assert_no_sorry lieDim_pos  -- skip: transitive sorry
 end PhysProof
 -- ============================================================

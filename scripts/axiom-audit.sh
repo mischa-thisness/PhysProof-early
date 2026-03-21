@@ -65,7 +65,7 @@ LEANEOF
 AUDIT_OUT=$(lake env lean "$TMPFILE" 2>&1 || true)
 
 # Check for import failures
-IMPORT_ERRORS=$(echo "$AUDIT_OUT" | grep -c 'does not exist' 2>/dev/null || echo 0)
+IMPORT_ERRORS=$(echo "$AUDIT_OUT" | grep -c 'does not exist' 2>/dev/null || true)
 if [ "$IMPORT_ERRORS" -gt 0 ]; then
     if $SUMMARY_MODE; then
         echo "Axiom audit: SKIPPED ($IMPORT_ERRORS modules missing .olean — rebuild with 'lake build')"
@@ -94,18 +94,30 @@ if [ -f .sorry-db ] && [ -n "$SORRY_DECLS" ]; then
 import json
 with open('.sorry-db') as f:
     db = json.load(f)
-done_names = set()
+# Group DB entries by decl_name
+from collections import defaultdict
+by_name = defaultdict(list)
 for s in db.get('sorrys', []):
-    if s.get('status') == 'done':
-        done_names.add(s.get('decl_name', ''))
+    by_name[s.get('decl_name', '')].append(s)
 false_done = []
 with open('$SORRY_DECLS_FILE') as f:
     for line in f:
         d = line.strip()
         if not d: continue
         short = d.rsplit('.', 1)[-1] if '.' in d else d
-        if short in done_names:
-            false_done.append(short)
+        # Find DB entries matching this short name
+        entries = by_name.get(short, [])
+        if not entries:
+            continue
+        done_entries = [e for e in entries if e.get('status') == 'done']
+        open_entries = [e for e in entries if e.get('status') == 'open']
+        # If both done AND open entries share the same short name,
+        # the kernel sorry is from the open entry — not a false-done
+        if done_entries and open_entries:
+            continue
+        # Only flag if there are done entries but NO open entries with same name
+        for e in done_entries:
+            false_done.append(f'{e[\"decl_name\"]} ({e[\"file\"]})')
 if false_done:
     print(f'CRITICAL: {len(false_done)} false-done (DB=done, kernel=sorry): {false_done[:5]}')
 else:

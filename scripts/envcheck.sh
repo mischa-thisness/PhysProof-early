@@ -77,7 +77,7 @@ REPLAY_OUT=$("$CHECKER_BIN" --search-path .lake/build/lib PhysProof 2>&1 || true
 REPLAY_EXIT=$?
 
 # Parse results
-ERROR_COUNT=$(echo "$REPLAY_OUT" | grep -c 'error' 2>/dev/null || echo 0)
+ERROR_COUNT=$(echo "$REPLAY_OUT" | grep -c 'error' 2>/dev/null || true)
 DECL_COUNT=$(echo "$REPLAY_OUT" | grep -oP '\d+ declarations' | head -1 || echo "? declarations")
 
 if $SUMMARY_MODE; then

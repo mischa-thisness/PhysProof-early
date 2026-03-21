@@ -558,7 +558,7 @@ Parallel proof session targeting N sorrys across M files
 - `target_a`: open → **done** (Agent 1)
 - `target_b`: open → stuck (Agent 1)
 ...
-```
+
 
 ### Key files
 

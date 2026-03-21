@@ -177,8 +177,8 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .graph-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 .graph-wrap svg { width: 100%; min-width: 320px; display: block; }
 .detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; overflow-y: auto; max-height: 100%; }
-.sidebar-mascot { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 16px; }
-.sidebar-mascot svg { width: 100%; height: 100%; max-height: 400px; opacity: 1; }
+.sidebar-mascot { flex: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 0; overflow: visible; }
+.sidebar-mascot object { width: 160%; max-width: none; display: block; margin-bottom: -20px; }
 .detail-panel::-webkit-scrollbar { width: 4px; }
 .detail-panel::-webkit-scrollbar-track { background: transparent; }
 .detail-panel::-webkit-scrollbar-thumb { background: var(--border3); border-radius: 2px; }

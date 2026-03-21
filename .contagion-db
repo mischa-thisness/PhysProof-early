@@ -1,12 +1,12 @@
 {
-  "generated": "2026-03-20T14:52:21.016448",
+  "generated": "2026-03-20T17:51:13.913030",
   "stats": {
-    "sorry_definitions": 42,
-    "total_downstream_poisoned": 49,
+    "sorry_definitions": 41,
+    "total_downstream_poisoned": 46,
     "critical": 1,
     "high": 3,
-    "medium": 26,
-    "low": 12
+    "medium": 24,
+    "low": 13
   },
   "chains": [
     {
@@ -136,7 +136,7 @@
     {
       "name": "freeScalarField",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 418,
+      "line": 475,
       "kind": "def",
       "direct_users": 4,
       "downstream_poisoned": 4,
@@ -192,7 +192,7 @@
     {
       "name": "boundedTransformClm",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 895,
+      "line": 982,
       "kind": "def",
       "direct_users": 2,
       "downstream_poisoned": 2,
@@ -200,19 +200,6 @@
       "direct_user_names": [
         "boundedTransformClm_isSelfAdjoint",
         "boundedTransform"
-      ]
-    },
-    {
-      "name": "embedBondInteraction",
-      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 182,
-      "kind": "def",
-      "direct_users": 2,
-      "downstream_poisoned": 2,
-      "severity": "medium",
-      "direct_user_names": [
-        "embedBondInteraction_isHermitian",
-        "LatticeHamiltonianDesc.finiteVolumeHamiltonian"
       ]
     },
     {
@@ -242,7 +229,7 @@
     {
       "name": "spectralPVM",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 261,
+      "line": 262,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -314,25 +301,13 @@
     {
       "name": "schwingerDysonCondition",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 588,
+      "line": 604,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
       "severity": "medium",
       "direct_user_names": [
         "WightmanTheory.hasClassicalLimit"
-      ]
-    },
-    {
-      "name": "wightmanFunction",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 692,
-      "kind": "def",
-      "direct_users": 1,
-      "downstream_poisoned": 1,
-      "severity": "medium",
-      "direct_user_names": [
-        "IsHermitian"
       ]
     },
     {
@@ -362,7 +337,7 @@
     {
       "name": "transferMatrix",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 226,
+      "line": 235,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -374,7 +349,7 @@
     {
       "name": "operatorLogTransferMatrix",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 260,
+      "line": 269,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -386,7 +361,7 @@
     {
       "name": "transferMatrix_largestEigenvalue",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 328,
+      "line": 337,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -398,7 +373,7 @@
     {
       "name": "transferMatrix_secondEigenvalue",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 354,
+      "line": 363,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -441,6 +416,16 @@
       "name": "OS_timeSemigroup",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "line": 417,
+      "kind": "def",
+      "direct_users": 0,
+      "downstream_poisoned": 0,
+      "severity": "low",
+      "direct_user_names": []
+    },
+    {
+      "name": "wightmanFunction",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 708,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,

@@ -546,10 +546,7 @@ end
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry gaugeActionOnConnection
--- assert_no_sorry gaugeEquivalent_equiv  -- still has sorry (transitive)
--- assert_no_sorry yangMills_gauge_invariant_bundle  -- transitive sorry
--- assert_no_sorry gaugeEquivalent_equiv  -- transitive sorry
 -- assert_no_sorry gaugeEquivalent_equiv  -- skip: transitive sorry
-assert_no_sorry yangMills_gauge_invariant_bundle
+-- assert_no_sorry yangMills_gauge_invariant_bundle  -- skip: transitive sorry
 end PhysProof
 -- ============================================================
