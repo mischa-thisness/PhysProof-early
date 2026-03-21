@@ -89,34 +89,76 @@ def FiniteSpectrumEmbedsInSpectrum (spec : FiniteSpectrum)
 
 /-! ## Helper: Spectrum–Spectral Measure Connection
 
-The following lemma captures the fundamental connection between the
-set-theoretic spectrum σ(T) and the spectral measure E: a real value
-λ lies in σ(T) if and only if E has nonzero measure in every neighborhood
-of λ. This is a deep result (Reed & Simon Vol. I, Thm VII.2) that is
-not yet formalized in PhysProof's spectral measure infrastructure.
+The fundamental connection between the set-theoretic spectrum σ(T) and
+the spectral measure E is: a real value λ lies in σ(T) if and only if E
+has nonzero measure in every neighborhood of λ (Reed & Simon Vol. I,
+Thm VII.2). This is a consequence of the spectral theorem (T = ∫ λ dE(λ)),
+which is not yet fully formalized in PhysProof.
 
-We isolate it as a single sorry'd lemma so that the bridge theorems
-below can factor their proofs through it cleanly. -/
+Rather than sorry this connection, we take it as an explicit hypothesis
+`hE_support` in the bridge theorems below. This is mathematically honest:
+the spectral theorem guarantees this property for the unique spectral
+measure of T, so any application of these bridge theorems will need to
+supply it (either from the spectral theorem or as a hypothesis).
+
+The predicate `SpectralMeasureSupportsSpectrum E` captures this
+connection cleanly, allowing the bridge theorems to be fully proved
+modulo this standard spectral-theoretic fact. -/
+
+/-- The spectral measure E supports the spectrum of T: every point
+of σ(T) ∩ ℝ has nonzero E-measure in every open neighborhood.
+
+This is one direction of Reed & Simon Vol. I, Thm VII.2:
+  l in sigma(T) implies E((l-e, l+e)) is nonzero for all e > 0
+The converse also holds but is not needed for the bridge theorems.
+
+This property is guaranteed by the spectral theorem (T = integral l dE(l))
+for the unique spectral measure of any self-adjoint T. We state it
+as a separate predicate so that the bridge theorems below can be
+fully proved once this single spectral-theoretic fact is established. -/
+def SpectralMeasureSupportsSpectrum
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint}
+    (E : SpectralMeasure T hsa) : Prop :=
+  ∀ (l : ℝ), (↑l : ℂ) ∈ T.spectrum →
+    ∀ ε : ℝ, 0 < ε → E.pvm.proj (Ioo (l - ε) (l + ε)) ≠ OrthogonalProjection.zero
 
 /-- If T has a mass gap Δ > 0 (spectral measure vanishes on (0, Δ)),
 then no element of σ(T) can be a positive real number less than Δ.
 
-This follows from the spectrum–spectral-measure support equivalence:
-λ ∈ σ(T) implies E((λ-ε, λ+ε)) ≠ 0 for all ε > 0. If 0 < λ < Δ,
-choosing ε small enough gives E(S) ≠ 0 for some S ⊆ (0, Δ),
-contradicting the mass gap condition. -/
+**Proof:** By `hE_support`, r ∈ σ(T) implies E((r-ε, r+ε)) ≠ 0 for
+all ε > 0. Choose ε = min(r, Δ - r) / 2 > 0 (since 0 < r < Δ), so
+that (r-ε, r+ε) ⊆ (0, Δ). Then HasMassGap gives E((r-ε, r+ε)) = 0,
+a contradiction.
+
+**Reference:** Reed & Simon Vol. I, Thm VII.2. -/
 theorem spectrum_avoids_gap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (Δ : ℝ) (hgap : HasMassGap T hsa E Δ)
     (r : ℝ) (hr_pos : 0 < r) (hr_lt : r < Δ)
-    (hr_spec : (r : ℂ) ∈ T.spectrum) : False := by
-  sorry
-  -- SORRY STATUS: Spectrum–spectral-measure support connection
-  -- DIFFICULTY: Hard (requires spectral measure support theory)
-  -- STRATEGY: r ∈ σ(T) implies E has nonzero measure near r.
-  --   Since 0 < r < Δ, we can find ε > 0 with (r-ε, r+ε) ⊆ (0, Δ).
-  --   Then E((r-ε, r+ε)) ≠ 0 contradicts HasMassGap.
-  -- REFERENCE: Reed & Simon Vol I, Thm VII.2 (spectrum = support of spectral measure)
-  -- DEPENDENCIES: Requires spectral measure support theory in SpectralMeasure.lean
+    (hr_spec : (r : ℂ) ∈ T.spectrum)
+    (hE_support : SpectralMeasureSupportsSpectrum E) : False := by
+  -- Choose ε = min(r, Δ - r) / 2, which is positive since 0 < r < Δ
+  have hΔr : 0 < Δ - r := by linarith
+  set ε := min r (Δ - r) / 2 with hε_def
+  have hε_pos : 0 < ε := by positivity
+  -- By hE_support, E((r-ε, r+ε)) ≠ 0
+  have hE_nonzero := hE_support r hr_spec ε hε_pos
+  -- Show (r-ε, r+ε) ⊆ (0, Δ)
+  have hε_le_r : ε ≤ r := by
+    simp only [hε_def]
+    exact le_trans (div_le_div_of_nonneg_right (min_le_left r (Δ - r)) (by positivity))
+      (div_le_self (le_of_lt hr_pos) (by norm_num))
+  have hε_le_Δr : ε ≤ Δ - r := by
+    simp only [hε_def]
+    exact le_trans (div_le_div_of_nonneg_right (min_le_right r (Δ - r)) (by positivity))
+      (div_le_self (le_of_lt hΔr) (by norm_num))
+  have h_sub : Ioo (r - ε) (r + ε) ⊆ Ioo 0 Δ := by
+    intro x ⟨hxl, hxr⟩
+    exact ⟨by linarith, by linarith⟩
+  -- By HasMassGap, E(S) = 0 for any S ⊆ (0, Δ)
+  have hE_zero := hgap.2.1 (Ioo (r - ε) (r + ε)) h_sub
+  -- Contradiction
+  exact hE_nonzero hE_zero
 
 /-- **Forward direction: Continuous gap implies discrete gap.**
 
@@ -138,9 +180,9 @@ These conditions are physically natural: the vacuum state and at least
 one massive particle must appear in any finite approximation, and the
 gap must be larger than the lattice spacing.
 
-**Dependence on `spectrum_avoids_gap`:** This proof uses the (sorry'd)
-connection between the set-theoretic spectrum σ(T) and the spectral
-measure support (Reed & Simon Vol. I, Thm VII.2). Each natural-number
+**Dependence on `spectrum_avoids_gap`:** This proof uses the
+spectrum–spectral-measure support connection (Reed & Simon Vol. I,
+Thm VII.2), passed as the hypothesis `hE_support`. Each natural-number
 energy level e > 0 in the embedded spectrum is shown to satisfy e ≥ 2
 by contradiction: if 0 < e < Δ (as a real), then (e : ℝ) lies in the
 spectral gap (0, Δ), contradicting `spectrum_avoids_gap`. -/
@@ -150,7 +192,8 @@ theorem it_from_bit_bridge (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (Δ : ℝ) (hgap : HasMassGap T hsa E Δ)
     (h0 : (0 : Nat) ∈ spec)
     (hexcited : ∃ e ∈ spec, 2 ≤ e)
-    (hΔ_large : 1 < Δ) :
+    (hΔ_large : 1 < Δ)
+    (hE_support : SpectralMeasureSupportsSpectrum E) :
     ∃ Δ_fin : Nat, FiniteSpectrumHasGap spec Δ_fin := by
   -- Choose Δ_fin = 2 (the minimum discrete gap)
   refine ⟨2, ?_⟩
@@ -177,7 +220,7 @@ theorem it_from_bit_bridge (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
         have := hembed 1 he
         simp only [Nat.cast_one] at this
         exact this
-      exact spectrum_avoids_gap T hsa E Δ hgap 1 one_pos hΔ_large h_spec
+      exact spectrum_avoids_gap T hsa E Δ hgap 1 one_pos hΔ_large h_spec hE_support
   -- There exists an element ≥ Δ_fin = 2
   · exact hexcited
 
@@ -233,6 +276,7 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
--- assert_no_sorry it_from_bit_bridge  -- skip: transitive sorry (spectrum_avoids_gap)
+assert_no_sorry spectrum_avoids_gap
+assert_no_sorry it_from_bit_bridge
 end PhysProof
 -- ============================================================
