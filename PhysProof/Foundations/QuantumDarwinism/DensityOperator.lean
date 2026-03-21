@@ -224,11 +224,105 @@ theorem vonNeumannEntropy_zero_iff_pure
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [FiniteDimensional ℂ H] (ρ : DensityOperator H) :
     vonNeumannEntropy ρ = 0 ↔ ρ.IsPure := by
-  sorry
-  -- SORRY STATUS: entropy zero iff pure
-  -- DIFFICULTY: Medium
-  -- STRATEGY: S=0 ⟺ each λᵢ ∈ {0,1} ⟺ rank 1 ⟺ ρ²=ρ
-  -- REFERENCE: Nielsen & Chuang (2000), Theorem 11.1
+  set n := Module.finrank ℂ H
+  set hn : Module.finrank ℂ H = n := rfl
+  set eigs := ρ.isSymmetric.eigenvalues hn
+  set b := ρ.isSymmetric.eigenvectorBasis hn
+  -- Eigenvalue facts we'll reuse
+  have hnn : ∀ i, (0 : ℝ) ≤ eigs i := fun i => ρ.isPositive.nonneg_eigenvalues rfl i
+  have hle : ∀ i, eigs i ≤ 1 := by
+    intro i
+    have htrace : ∑ j, eigs j = 1 := by
+      have h := ρ.isSymmetric.re_trace_eq_sum_eigenvalues (n := n) rfl
+      rw [ρ.trace_one] at h; simpa using h.symm
+    calc eigs i ≤ ∑ j, eigs j :=
+          Finset.single_le_sum (fun j _ => hnn j) (Finset.mem_univ i)
+      _ = 1 := htrace
+  have htrace : ∑ j, eigs j = 1 := by
+    have h := ρ.isSymmetric.re_trace_eq_sum_eigenvalues (n := n) rfl
+    rw [ρ.trace_one] at h; simpa using h.symm
+  -- Key lemma: negMulLog x = 0 for x ∈ [0,1] iff x = 0 or x = 1
+  have negMulLog_zero_iff : ∀ i, Real.negMulLog (eigs i) = 0 ↔ eigs i = 0 ∨ eigs i = 1 := by
+    intro i
+    constructor
+    · intro h
+      unfold Real.negMulLog at h
+      simp only [neg_mul, neg_eq_zero] at h
+      rcases mul_eq_zero.mp h with heq | hlog
+      · left; exact heq
+      · rw [Real.log_eq_zero] at hlog
+        rcases hlog with h0 | h1 | hm1
+        · left; exact h0
+        · right; exact h1
+        · linarith [hnn i]
+    · rintro (h | h) <;> simp [h]
+  -- Key lemma: eigenvalue in {0,1} implies eigenvalue² = eigenvalue
+  have sq_eq_of_zero_or_one : ∀ i, (eigs i = 0 ∨ eigs i = 1) → eigs i ^ 2 = eigs i := by
+    intro i h; rcases h with h | h <;> simp [h]
+  -- Key lemma: eigenvalue² = eigenvalue implies eigenvalue in {0,1}
+  have zero_or_one_of_sq_eq : ∀ i, eigs i ^ 2 = eigs i → (eigs i = 0 ∨ eigs i = 1) := by
+    intro i h
+    have : eigs i * (eigs i - 1) = 0 := by nlinarith [h]
+    rcases mul_eq_zero.mp this with h0 | h1
+    · left; exact h0
+    · right; linarith
+  constructor
+  · -- Forward: S(ρ) = 0 → ρ is pure (i.e., ρ² = ρ)
+    intro hS
+    unfold vonNeumannEntropy at hS
+    -- Sum of non-negative terms = 0 implies each term = 0
+    have hall : ∀ i, Real.negMulLog (eigs i) = 0 := by
+      have hnn' : ∀ i ∈ Finset.univ, 0 ≤ Real.negMulLog (eigs i) :=
+        fun i _ => Real.negMulLog_nonneg (hnn i) (hle i)
+      exact fun i => (Finset.sum_eq_zero_iff_of_nonneg hnn').mp hS i (Finset.mem_univ i)
+    -- Each eigenvalue is 0 or 1
+    have h01 : ∀ i, eigs i = 0 ∨ eigs i = 1 := fun i => (negMulLog_zero_iff i).mp (hall i)
+    -- Show ρ² = ρ by checking on eigenvector basis
+    unfold DensityOperator.IsPure
+    apply b.toBasis.ext
+    intro i
+    simp only [LinearMap.comp_apply]
+    -- ρ(eᵢ) = λᵢ eᵢ, so ρ(ρ(eᵢ)) = λᵢ² eᵢ = λᵢ eᵢ
+    have happ : ρ.op (b i) = (eigs i : ℂ) • b i :=
+      ρ.isSymmetric.apply_eigenvectorBasis hn i
+    rw [show b.toBasis i = b i from rfl]
+    rw [happ, map_smul, happ, smul_smul]
+    congr 1
+    -- λᵢ * λᵢ = λᵢ because λᵢ ∈ {0,1}
+    have hsq : eigs i ^ 2 = eigs i := sq_eq_of_zero_or_one i (h01 i)
+    have : (eigs i : ℝ) * eigs i = eigs i := by nlinarith [hsq]
+    exact_mod_cast this
+  · -- Backward: ρ is pure → S(ρ) = 0
+    intro hpure
+    unfold vonNeumannEntropy
+    apply Finset.sum_eq_zero
+    intro i _
+    apply (negMulLog_zero_iff i).mpr
+    -- From ρ² = ρ, extract eigenvalue condition
+    apply zero_or_one_of_sq_eq
+    -- ρ²(eᵢ) = ρ(eᵢ) implies λᵢ² = λᵢ
+    have happ : ρ.op (b i) = (eigs i : ℂ) • b i :=
+      ρ.isSymmetric.apply_eigenvectorBasis hn i
+    have hcomp : (ρ.op.comp ρ.op) (b i) = ρ.op (b i) := by
+      unfold DensityOperator.IsPure at hpure; rw [hpure]
+    simp only [LinearMap.comp_apply] at hcomp
+    rw [happ, map_smul, happ, smul_smul] at hcomp
+    -- Now hcomp: (↑(eigs i) * ↑(eigs i)) • b i = ↑(eigs i) • b i
+    have hbi : (b : Fin n → H) i ≠ 0 :=
+      (ρ.isSymmetric.hasEigenvector_eigenvectorBasis hn i).2
+    -- Extract scalar from smul equation using nonzero vector
+    have hceq : (eigs i : ℂ) * (eigs i : ℂ) = (eigs i : ℂ) := by
+      by_contra h
+      have hsub : ((eigs i : ℂ) * (eigs i : ℂ) - (eigs i : ℂ)) • b i = 0 := by
+        rw [sub_smul, hcomp, sub_self]
+      rw [smul_eq_zero] at hsub
+      exact hsub.elim (fun hc => h (sub_eq_zero.mp hc)) hbi
+    -- Extract real equality from complex equality
+    have hre : eigs i * eigs i = eigs i := by
+      have : (↑(eigs i * eigs i) : ℂ) = ↑(eigs i) := by
+        push_cast; exact hceq
+      exact_mod_cast this
+    nlinarith [hre]
 
 /-! ## Part III: Quantum Mutual Information
 
@@ -292,5 +386,6 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry QuantumDarwinism.pureStateDensity_isPure
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_nonneg
+assert_no_sorry QuantumDarwinism.vonNeumannEntropy_zero_iff_pure
 end PhysProof
 -- ============================================================
