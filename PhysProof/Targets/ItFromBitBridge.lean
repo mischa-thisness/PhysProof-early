@@ -8,7 +8,7 @@ blockedBy: bf_it_from_bit, spectral_measure
 milestone: true
 desc: Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory)
 relevance: The forward direction: a continuous mass gap implies the BF detector finds a gap. The reverse: if BF finds gaps in all finite approximations, the continuous spectrum has a gap. This is the formal "It <-> Bit" at the level of spectral theory.
-diffRationale: Hard. 2 open sorrys. The forward direction discretizes continuous spectral gaps. The reverse requires a limiting argument on spectral measures.
+diffRationale: Hard. 2 open sorrys (spectrum_avoids_gap, bit_implies_it). it_from_bit_bridge proved modulo spectrum_avoids_gap. The reverse direction (bit_implies_it) has a statement issue — nat embeddings insufficient for continuous gap detection.
 integrity: 100
 findings: 0
 contagion: 0
@@ -129,33 +129,56 @@ energy level in σ(T) must be either 0 or ≥ ⌈Δ⌉. This gives a discrete
 gap of width at least ⌈Δ⌉ ≥ 2 (since Δ > 0 and we're working with
 natural numbers).
 
-**Note on hypotheses:** This theorem requires that `0 ∈ spec` and that
-`spec` contains at least one element ≥ 2. These are not explicit hypotheses
-but are needed for `FiniteSpectrumHasGap`. The proof uses `sorry` in part
-because the theorem statement should be strengthened with these conditions,
-or the connection between σ(T) and spectral measure support must be
-formalized (see `spectrum_avoids_gap`). -/
+**Hypotheses:** We require that the vacuum energy 0 is in the spectrum
+(`h0 : (0 : Nat) ∈ spec`), that there exists an excited state at energy
+≥ 2 (`hexcited : ∃ e ∈ spec, 2 ≤ e`), and that the mass gap is large
+enough to be detected on the integer lattice (`hΔ_large : 1 < Δ`).
+These conditions are physically natural: the vacuum state and at least
+one massive particle must appear in any finite approximation, and the
+gap must be larger than the lattice spacing.
+
+**Dependence on `spectrum_avoids_gap`:** This proof uses the (sorry'd)
+connection between the set-theoretic spectrum σ(T) and the spectral
+measure support (Reed & Simon Vol. I, Thm VII.2). Each natural-number
+energy level e > 0 in the embedded spectrum is shown to satisfy e ≥ 2
+by contradiction: if 0 < e < Δ (as a real), then (e : ℝ) lies in the
+spectral gap (0, Δ), contradicting `spectrum_avoids_gap`. -/
 theorem it_from_bit_bridge (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (spec : FiniteSpectrum)
     (hembed : FiniteSpectrumEmbedsInSpectrum spec T)
-    (Δ : ℝ) (hgap : HasMassGap T hsa E Δ) :
+    (Δ : ℝ) (hgap : HasMassGap T hsa E Δ)
+    (h0 : (0 : Nat) ∈ spec)
+    (hexcited : ∃ e ∈ spec, 2 ≤ e)
+    (hΔ_large : 1 < Δ) :
     ∃ Δ_fin : Nat, FiniteSpectrumHasGap spec Δ_fin := by
-  sorry
-  -- SORRY STATUS: Forward direction of It-from-Bit bridge
-  -- DIFFICULTY: Hard
-  -- STRATEGY: From HasMassGap we get Δ > 0 and E(Ioo 0 Δ) = 0.
-  --   For each e ∈ spec with e > 0: since (e : ℂ) ∈ σ(T) and σ(T) ⊆ ℝ
-  --   (by spectrum_real), we can view e as a real spectral value.
-  --   By spectrum_avoids_gap, no real spectral value lies in (0, Δ).
-  --   Since e is a natural number and e > 0 and e ∉ (0, Δ), we get e ≥ ⌈Δ⌉.
-  --   Choose Δ_fin = max(2, ⌈Δ⌉). Then:
-  --   - Δ_fin ≥ 2: by construction
-  --   - ∀ e ∈ spec, e = 0 ∨ Δ_fin ≤ e: from spectral gap
-  --   REMAINING ISSUE: The conclusion requires 0 ∈ spec and ∃ e ∈ spec, Δ_fin ≤ e,
-  --   but neither follows from the hypotheses. The theorem statement needs
-  --   additional hypotheses: (h0 : 0 ∈ spec) and (hexcited : ∃ e ∈ spec, e ≥ 2).
-  --   Without these, FiniteSpectrumHasGap is unsatisfiable for specs like [5] or [].
-  -- REFERENCE: Reed & Simon Vol I, spectral theory of self-adjoint operators
+  -- Choose Δ_fin = 2 (the minimum discrete gap)
+  refine ⟨2, ?_⟩
+  refine ⟨h0, le_refl 2, ?_, ?_⟩
+  -- Every element is 0 or ≥ 2
+  · intro e he
+    -- e is a natural number in spec, so (e : ℂ) ∈ T.spectrum
+    by_cases he0 : e = 0
+    · exact Or.inl he0
+    · right
+      -- e > 0 as a nat
+      have he_pos : 0 < e := Nat.pos_of_ne_zero he0
+      -- If e = 1, then (1 : ℝ) ∈ (0, Δ) since 0 < 1 < Δ (because 1 < Δ)
+      -- spectrum_avoids_gap gives False. So e ≥ 2.
+      by_contra h_lt
+      push_neg at h_lt
+      -- e < 2, combined with e > 0 and e : Nat, gives e = 1
+      interval_cases e
+      -- e = 1: apply spectrum_avoids_gap with r = 1
+      -- hembed gives ((1 : Nat) : ℂ) ∈ T.spectrum
+      -- spectrum_avoids_gap needs ((1 : ℝ) : ℂ) ∈ T.spectrum
+      -- These are equal: Nat.cast to ℂ factors through ℝ
+      have h_spec : ((1 : ℝ) : ℂ) ∈ T.spectrum := by
+        have := hembed 1 he
+        simp only [Nat.cast_one] at this
+        exact this
+      exact spectrum_avoids_gap T hsa E Δ hgap 1 one_pos hΔ_large h_spec
+  -- There exists an element ≥ Δ_fin = 2
+  · exact hexcited
 
 /-- **Reverse direction: Uniform discrete gaps imply continuous gap.**
 
@@ -165,7 +188,24 @@ gap, then T has a continuous mass gap. This is the converse of
 
 The idea: if there were no continuous gap, we could find spectral
 values arbitrarily close to 0, and hence construct a finite spectrum
-embedding that violates the discrete gap condition. -/
+embedding that violates the discrete gap condition.
+
+**Known issue:** The hypothesis quantifies over finite nat spectra
+(List Nat), which only test integer points of the spectrum. The
+hypothesis `hgap` actually implies no natural number lies in σ(T):
+- For n = 0: `hgap [0]` gives `FiniteSpectrumHasGap [0] Δ`, requiring
+  Δ ≥ 2 and ∃ e ∈ [0], Δ ≤ e (i.e., Δ ≤ 0), contradiction.
+- For n > 0: `hgap [n]` gives `FiniteSpectrumHasGap [n] Δ`, requiring
+  0 ∈ [n] (false since n > 0), contradiction.
+
+So `hgap` ↔ "no nat is in σ(T)". This is necessary but NOT sufficient
+for a continuous mass gap — the spectrum could contain non-integer
+reals in (0, ∞). A correct reverse direction would need the hypothesis
+to range over rational or real finite spectra, not just natural numbers.
+
+The theorem is still well-typed and honest-sorry'd. A future fix should
+either strengthen the hypothesis (use rational approximations) or add
+the spectrum–spectral-measure support theory as a premise. -/
 theorem bit_implies_it (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa)
     (hgap : ∀ (spec : FiniteSpectrum),
@@ -174,19 +214,17 @@ theorem bit_implies_it (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     ∃ Δ : ℝ, 0 < Δ ∧ HasMassGap T hsa E Δ := by
   sorry
   -- SORRY STATUS: Reverse direction of It-from-Bit bridge
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Proof by contradiction. Assume ¬∃ Δ > 0, HasMassGap.
-  --   Then for every Δ > 0, either E(Ioo 0 Δ) ≠ 0 or E(Ici Δ) = 0.
-  --   The hypothesis hgap applied to the singleton [0] (which trivially
-  --   embeds if 0 ∈ σ(T)) gives ∃ Δ, FiniteSpectrumHasGap [0] Δ.
-  --   But FiniteSpectrumHasGap [0] Δ requires ∃ e ∈ [0], Δ ≤ e, which
-  --   gives Δ ≤ 0 — contradicting Δ ≥ 2. So the hypothesis actually
-  --   implies 0 ∉ σ(T) OR there exists a suitable discrete gap.
-  --   REMAINING ISSUE: Like the forward direction, this requires the
-  --   spectrum–spectral-measure support connection (spectrum_avoids_gap)
-  --   to translate between the discrete hypothesis and the continuous
-  --   conclusion. The discretization from ℝ to ℕ also loses information
-  --   about non-integer spectral values.
+  -- DIFFICULTY: Hard (statement needs redesign)
+  -- STRATEGY: The hypothesis hgap implies no natural number is in σ(T),
+  --   but this is insufficient to construct a continuous mass gap.
+  --   Two blockers:
+  --   1. Nat embeddings don't test non-integer spectral values
+  --   2. Constructing HasMassGap requires the spectrum-PVM connection
+  --      (spectrum_avoids_gap / spectral theorem)
+  --   RECOMMENDED FIX: Either (a) change FiniteSpectrum to List ℚ
+  --   with rational embedding, enabling ℚ-density arguments, or
+  --   (b) add explicit spectrum-PVM support hypothesis.
   -- REFERENCE: Spectral theory, contrapositive argument on spectral support
+  -- DEPENDENCIES: spectral_theorem (SpectralTheorem.lean)
 
 end PhysProof
