@@ -94,6 +94,11 @@ if os.path.isfile('CRAZY-200-DONE.md'):
     with open('CRAZY-200-DONE.md') as f:
         crazy200 = f.read()
 
+curious300 = ''
+if os.path.isfile('CURIOUS-300-DONE.md'):
+    with open('CURIOUS-300-DONE.md') as f:
+        curious300 = f.read()
+
 references = {}
 if os.path.isfile('.references-db'):
     with open('.references-db') as f:
@@ -113,6 +118,7 @@ payload = {
     'readme': readme,
     'fun100': fun100,
     'crazy200': crazy200,
+    'curious300': curious300,
     'references': references,
     'narratives': narratives,
 }

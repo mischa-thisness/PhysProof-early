@@ -6,7 +6,7 @@ PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-c
 
 Every definition typechecks. Every `sorry` is a precisely typed hole documenting exactly what remains to be proven.
 
-**Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[The First 100 Proofs](FUN-100-DONE.md)** | **[Proofs 101-200](CRAZY-200-DONE.md)**
+**Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[The First 100 Proofs](FUN-100-DONE.md)** | **[Proofs 101-200](CRAZY-200-DONE.md)** | **[Proofs 201-302](CURIOUS-300-DONE.md)**
 
 ---
 
@@ -103,7 +103,7 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 | Lean source files | 79 |
 | Lines of Lean | 46074 |
 | Open sorrys | 109 (precisely typed) |
-| Proven (sorry -> done) | 265 |
+| Proven (sorry -> done) | 302 |
 | Dashboard nodes | 83 (across 7 phases) |
 | Development sessions | 83 |
 | Integrity checks | 13 dimensions (automated) |
@@ -219,7 +219,7 @@ PhysProof/
 
 ## Selected proven results
 
-265 of 379 declarations have been proved. Highlights:
+302 of 411 declarations have been proved. Highlights:
 
 **Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `spectralUnitaryGroup_map_add` (Stone's theorem), `generator.domain_dense`
 

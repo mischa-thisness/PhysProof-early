@@ -671,6 +671,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* Hide decorative elements on phone to save space */
   .pp-header h1 a[onclick*="fun100"] { display: none; }
   .pp-header h1 a[onclick*="crazy200"] { display: none; }
+  .pp-header h1 a[onclick*="curious300"] { display: none; }
   .alffa-wrap { display: none !important; }
 
   /* Logo: smaller on mobile */
