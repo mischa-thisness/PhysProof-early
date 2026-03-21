@@ -1228,5 +1228,6 @@ namespace PhysProof
 assert_no_sorry FermiFockSpace.ι_mul_mem_exteriorPower
 -- pauli_exclusion proof is real but transitively depends on sorry'd Memlp in creation def
 -- assert_no_sorry FermiFockSpace.pauli_exclusion
+assert_no_sorry FermiFockSpace.contractLeft_mem_exteriorPower
 end PhysProof
 -- ============================================================

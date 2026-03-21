@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-21T13:06:09.913436",
+  "generated": "2026-03-21T16:39:14.478549",
   "stats": {
-    "total": 109,
-    "total_sorry_tokens": 147,
-    "done": 302,
+    "total": 108,
+    "total_sorry_tokens": 146,
+    "done": 303,
     "vacuous": 0,
-    "ready": 109,
+    "ready": 108,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -29,10 +29,10 @@
         "done_tokens": 113
       },
       "3": {
-        "open": 35,
-        "done": 48,
-        "open_tokens": 67,
-        "done_tokens": 48
+        "open": 34,
+        "done": 49,
+        "open_tokens": 66,
+        "done_tokens": 49
       },
       "4": {
         "open": 16,
@@ -697,7 +697,40 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 596,
+      "line": 599,
+      "name": "theorem simultaneous_diag_commuting_hermitian",
+      "kind": "theorem",
+      "decl_name": "simultaneous_diag_commuting_hermitian",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Apply spectral_theorem to A: A = V\u2081 diag(a) V\u2081*.",
+      "reference": "Horn & Johnson, Matrix Analysis, Thm 2.5.4",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "compact_simple",
+        "digital_physics",
+        "representations"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 617,
       "name": "theorem unitary_diag",
       "kind": "theorem",
       "decl_name": "unitary_diag",
@@ -730,13 +763,13 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 626,
+      "line": 646,
       "name": "lemma adjust_angles",
       "kind": "lemma",
       "decl_name": "adjust_angles",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Given unit-circle eigenvalues with product 1, we can adjust their logs so the imaginary parts sum to 0 (tracelessness condition).  If det U = \u220f \u03bb_j = 1, then \u2211 arg(\u03bb_j) \u2208 2\u03c0\u2124, so subtracting 2\u03c0\u00b7k/n fr",
       "strategy": "Set \u03b8_j = Complex.arg (f j) for j \u2265 1. For j = 0, set",
       "reference": "Standard complex analysis",
@@ -748,7 +781,7 @@
         "representations"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T16:39:14.433474",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -763,7 +796,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 651,
+      "line": 723,
       "name": "theorem expMap_surjective",
       "kind": "theorem",
       "decl_name": "expMap_surjective",
@@ -796,7 +829,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 754,
+      "line": 826,
       "name": "theorem connected",
       "kind": "theorem",
       "decl_name": "connected",
@@ -829,7 +862,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 773,
+      "line": 845,
       "name": "theorem simply_connected",
       "kind": "theorem",
       "decl_name": "simply_connected",
@@ -862,7 +895,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 833,
+      "line": 905,
       "name": "theorem pauli_comm_T1_T2",
       "kind": "theorem",
       "decl_name": "pauli_comm_T1_T2",
@@ -895,7 +928,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 839,
+      "line": 911,
       "name": "theorem pauli_comm_T2_T3",
       "kind": "theorem",
       "decl_name": "pauli_comm_T2_T3",
@@ -928,40 +961,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 845,
-      "name": "theorem pauli_comm_T3_T1",
-      "kind": "theorem",
-      "decl_name": "pauli_comm_T3_T1",
-      "status": "done",
-      "difficulty": "easy",
-      "sorry_count": 0,
-      "description": "[T\u2082, T\u2083] = T\u2081 \u2014 cyclic permutation of the \ud835\udd30\ud835\udd32(2) structure constants.",
-      "strategy": "",
-      "reference": "Hall, Lie Groups, Lie Algebras, and Representations, Example 3.27",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [
-        "compact_simple",
-        "digital_physics",
-        "representations"
-      ],
-      "attempts": 0,
-      "last_attempt": "2026-03-17T20:38:27.291837",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 856,
+      "line": 928,
       "name": "def killingForm",
       "kind": "def",
       "decl_name": "killingForm",
@@ -994,7 +994,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 860,
+      "line": 932,
       "name": "theorem killingForm_negative_definite",
       "kind": "theorem",
       "decl_name": "killingForm_negative_definite",
@@ -1027,7 +1027,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1033,
+      "line": 1105,
       "name": "theorem liealgebra_dim'",
       "kind": "theorem",
       "decl_name": "liealgebra_dim'",
@@ -1060,7 +1060,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1280,
+      "line": 1352,
       "name": "lemma adjointMatrix_orthogonal",
       "kind": "lemma",
       "decl_name": "adjointMatrix_orthogonal",
@@ -1093,7 +1093,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1301,
+      "line": 1373,
       "name": "lemma adjointMatrix_det",
       "kind": "lemma",
       "decl_name": "adjointMatrix_det",
@@ -1126,7 +1126,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1620,
+      "line": 1692,
       "name": "lemma ker_subset_pair",
       "kind": "lemma",
       "decl_name": "ker_subset_pair",
@@ -1159,7 +1159,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2100,
+      "line": 2172,
       "name": "lemma surj_of_trace_pos",
       "kind": "lemma",
       "decl_name": "surj_of_trace_pos",
@@ -1192,7 +1192,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2839,
+      "line": 2911,
       "name": "lemma SU2_to_SO3_surjective",
       "kind": "lemma",
       "decl_name": "SU2_to_SO3_surjective",
@@ -1225,7 +1225,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2986,
+      "line": 3058,
       "name": "theorem SU2_double_covers_SO3",
       "kind": "theorem",
       "decl_name": "SU2_double_covers_SO3",
@@ -1258,7 +1258,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3010,
+      "line": 3082,
       "name": "theorem det_surjective_onto_U1",
       "kind": "theorem",
       "decl_name": "det_surjective_onto_U1",
@@ -1291,7 +1291,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3052,
+      "line": 3124,
       "name": "def SU_into_SL",
       "kind": "def",
       "decl_name": "SU_into_SL",
@@ -10992,7 +10992,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 782,
+      "line": 798,
       "name": "def annihilationComponent",
       "kind": "def",
       "decl_name": "annihilationComponent",
@@ -11024,7 +11024,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 802,
+      "line": 818,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -11056,7 +11056,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 830,
+      "line": 846,
       "name": "def creation",
       "kind": "def",
       "decl_name": "creation",
@@ -11088,7 +11088,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 856,
+      "line": 872,
       "name": "def annihilation",
       "kind": "def",
       "decl_name": "annihilation",
@@ -11120,7 +11120,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 877,
+      "line": 893,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -11152,7 +11152,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 897,
+      "line": 913,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -11184,7 +11184,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 964,
+      "line": 980,
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "\u03b9_mul_mem_exteriorPower",
@@ -11216,7 +11216,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 986,
+      "line": 1002,
       "name": "def fermionicCreationComponent",
       "kind": "def",
       "decl_name": "fermionicCreationComponent",
@@ -11248,13 +11248,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1009,
+      "line": 1026,
       "name": "lemma contractLeft_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "contractLeft_mem_exteriorPower",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Left contraction (interior product) with a dual vector d maps the degree-(n+1) component of the exterior algebra to the degree-n component. This is proved by induction on the exterior algebra using `c",
       "strategy": "Induction on x using exterior algebra generators.",
       "reference": "Bourbaki, Algebra IX",
@@ -11265,7 +11265,7 @@
         "free_field"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T16:39:14.435102",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -11280,7 +11280,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1115,
+      "line": 1175,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -11312,7 +11312,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1135,
+      "line": 1195,
       "name": "theorem pauli_exclusion",
       "kind": "theorem",
       "decl_name": "pauli_exclusion",
@@ -12442,7 +12442,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 107,
+      "line": 108,
       "name": "theorem spectrum_avoids_gap",
       "kind": "theorem",
       "decl_name": "spectrum_avoids_gap",
@@ -12478,7 +12478,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 146,
+      "line": 147,
       "name": "theorem it_from_bit_bridge",
       "kind": "theorem",
       "decl_name": "it_from_bit_bridge",
@@ -12514,7 +12514,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 209,
+      "line": 210,
       "name": "theorem bit_implies_it",
       "kind": "theorem",
       "decl_name": "bit_implies_it",
@@ -18887,7 +18887,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 37
+      "sorry_count": 36
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",

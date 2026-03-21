@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-21T13:06:09.639138",
+  "generated": "2026-03-21T16:39:14.175523",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -17,7 +17,7 @@
     },
     "killingForm_negative_definite": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 860,
+      "line": 932,
       "kind": "theorem",
       "signature": "theorem killingForm_negative_definite (n : \u2115) (hn : 2 \u2264 n) : \u2200 X : LieAlg n, X.val \u2260 0 \u2192 killingForm n X X < 0",
       "hash": "86cc9fff886d00f8"
@@ -605,14 +605,14 @@
     },
     "instGroup": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 939,
+      "line": 1011,
       "kind": "instance",
       "signature": "instance instGroup (n : \u2115) : Group (SpecialOrthogonalGroup n) where mul A B",
       "hash": "23d2380eee88cfbd"
     },
     "LieAlg": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1025,
+      "line": 1097,
       "kind": "def",
       "signature": "def LieAlg (n : \u2115) : Type := { X : Matrix (Fin n) (Fin n) \u211d // Matrix.transpose X = -X } /",
       "hash": "8fec8d1c3d6e2ea8"
@@ -666,401 +666,408 @@
       "signature": "noncomputable def expPath (n : \u2115) (X : LieAlg n) : Path (1 : SpecialUnitaryGroup n) (expMap n X)",
       "hash": "d02ee7d28610dfde"
     },
+    "simultaneous_diag_commuting_hermitian": {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 599,
+      "kind": "theorem",
+      "signature": "private theorem simultaneous_diag_commuting_hermitian (n : \u2115) (A B : Matrix (Fin n) (Fin n) \u2102) (hA : A.IsHermitian) (hB : B.IsHermitian) (hcomm : A * B = B * A) : \u2203 (V : Matrix.unitaryGroup (Fin n) \u2102) (a b : Fin n \u2192 \u211d), A = V.val * Matrix.diagonal (fun j => (a j : \u2102)) * star V.val \u2227 B = V.val * Matrix.diagonal (fun j => (b j : \u2102)) * star V.val",
+      "hash": "853840997f624a77"
+    },
     "unitary_diag": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 596,
+      "line": 617,
       "kind": "theorem",
       "signature": "private theorem unitary_diag (n : \u2115) (U : Matrix.unitaryGroup (Fin n) \u2102) : \u2203 (V : Matrix.unitaryGroup (Fin n) \u2102) (f : Fin n \u2192 \u2102), (\u2200 j, \u2016f j\u2016 = 1) \u2227 U.val = V.val * Matrix.diagonal f * star V.val",
       "hash": "ae8df8041f643342"
     },
     "log_unit_circle": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 615,
+      "line": 635,
       "kind": "lemma",
       "signature": "private lemma log_unit_circle (z : \u2102) (hz : \u2016z\u2016 = 1) : Complex.exp (Complex.log z) = z \u2227 (Complex.log z).re = 0",
       "hash": "52cc6fe13b8af0f4"
     },
     "adjust_angles": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 626,
+      "line": 646,
       "kind": "lemma",
       "signature": "private lemma adjust_angles (n : \u2115) (f : Fin n \u2192 \u2102) (habs : \u2200 j, \u2016f j\u2016 = 1) (hprod : \u220f j, f j = 1) : \u2203 \u03b8 : Fin n \u2192 \u211d, (\u2200 j, Complex.exp (\u2191(\u03b8 j) * Complex.I) = f j) \u2227 \u2211 j, \u03b8 j = 0",
       "hash": "51f3951608e9dc07"
     },
     "expMap_surjective": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 651,
+      "line": 723,
       "kind": "theorem",
       "signature": "private theorem expMap_surjective (n : \u2115) : Function.Surjective (expMap n)",
       "hash": "f2d9549086738783"
     },
     "connected": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 754,
+      "line": 826,
       "kind": "theorem",
       "signature": "theorem connected (n : \u2115) (_hn : 1 \u2264 n) : ConnectedSpace (SpecialUnitaryGroup n) := by",
       "hash": "25b5d1930cdad0a6"
     },
     "simply_connected": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 773,
+      "line": 845,
       "kind": "theorem",
       "signature": "theorem simply_connected (n : \u2115) (_hn : 2 \u2264 n) : SimplyConnectedSpace (SpecialUnitaryGroup n)",
       "hash": "3fe0be756e610368"
     },
     "T\u2081": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 790,
+      "line": 862,
       "kind": "def",
       "signature": "def T\u2081 : LieAlg 2 := \u27e8!![0, -(Complex.I/2); -(Complex.I/2), 0], by constructor \u00b7",
       "hash": "cae56e38c440f85e"
     },
     "T\u2082": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 803,
+      "line": 875,
       "kind": "def",
       "signature": "def T\u2082 : LieAlg 2 := \u27e8!![(0 : \u2102), -1/2; 1/2, 0], by constructor \u00b7",
       "hash": "cc4b76bc2b13bf95"
     },
     "T\u2083": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 815,
+      "line": 887,
       "kind": "def",
       "signature": "def T\u2083 : LieAlg 2 := \u27e8!![-(Complex.I/2 : \u2102), 0; 0, (Complex.I/2)], by constructor \u00b7",
       "hash": "7324a4a459ea2773"
     },
     "pauli_comm_T1_T2": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 833,
+      "line": 905,
       "kind": "theorem",
       "signature": "theorem pauli_comm_T1_T2 : (T\u2081.val * T\u2082.val - T\u2082.val * T\u2081.val : Matrix (Fin 2) (Fin 2) \u2102) = T\u2083.val",
       "hash": "1350230394f9edb7"
     },
     "pauli_comm_T2_T3": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 839,
+      "line": 911,
       "kind": "theorem",
       "signature": "theorem pauli_comm_T2_T3 : (T\u2082.val * T\u2083.val - T\u2083.val * T\u2082.val : Matrix (Fin 2) (Fin 2) \u2102) = T\u2081.val",
       "hash": "ea1dc080f5ee2b81"
     },
     "pauli_comm_T3_T1": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 845,
+      "line": 917,
       "kind": "theorem",
       "signature": "theorem pauli_comm_T3_T1 : (T\u2083.val * T\u2081.val - T\u2081.val * T\u2083.val : Matrix (Fin 2) (Fin 2) \u2102) = T\u2082.val",
       "hash": "33df23d457b27065"
     },
     "killingForm": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 856,
+      "line": 928,
       "kind": "def",
       "signature": "noncomputable def killingForm (n : \u2115) (X Y : LieAlg n) : \u211d := 2 * (n : \u211d) * (Matrix.trace (X.val * Y.val)).re /",
       "hash": "0381a784e1a3743a"
     },
     "SpecialOrthogonalGroup": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 928,
+      "line": 1000,
       "kind": "def",
       "signature": "def SpecialOrthogonalGroup (n : \u2115) : Type := { A : Matrix (Fin n) (Fin n) \u211d // A * Matrix.transpose A = 1 \u2227 A.det = 1 }",
       "hash": "e9ce0b9f245262e7"
     },
     "liealgebra_dim'": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1033,
+      "line": 1105,
       "kind": "theorem",
       "signature": "theorem liealgebra_dim' (n : \u2115) :",
       "hash": "e79bf44ad24b8785"
     },
     "adjointAction2": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1074,
+      "line": 1146,
       "kind": "def",
       "signature": "private def adjointAction2 (U : SpecialUnitaryGroup 2) (X : Matrix (Fin 2) (Fin 2) \u2102) : Matrix (Fin 2) (Fin 2) \u2102",
       "hash": "5a88a4cb3dd1dd9d"
     },
     "adjointAction2_skewHerm": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1079,
+      "line": 1151,
       "kind": "lemma",
       "signature": "private lemma adjointAction2_skewHerm (U : SpecialUnitaryGroup 2) (X : Matrix (Fin 2) (Fin 2) \u2102) (hX : Matrix.conjTranspose X = -X) : Matrix.conjTranspose (adjointAction2 U X) = -(adjointAction2 U X)",
       "hash": "bf823e9a56a51ce9"
     },
     "adjointAction2_trace": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1090,
+      "line": 1162,
       "kind": "lemma",
       "signature": "private lemma adjointAction2_trace (U : SpecialUnitaryGroup 2) (X : Matrix (Fin 2) (Fin 2) \u2102) : (adjointAction2 U X).trace = X.trace",
       "hash": "5036bb28f50946c6"
     },
     "su2Coords": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1106,
+      "line": 1178,
       "kind": "def",
       "signature": "private def su2Coords (X : Matrix (Fin 2) (Fin 2) \u2102) : Fin 3 \u2192 \u211d := ![-2 * (X 0 1).im, -2 * (X 0 1).re, -2 * (X 0 0).im] /",
       "hash": "c09f97ad23eceb9d"
     },
     "adjointMatrix": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1112,
+      "line": 1184,
       "kind": "def",
       "signature": "private def adjointMatrix (U : SpecialUnitaryGroup 2) : Matrix (Fin 3) (Fin 3) \u211d :=",
       "hash": "d19ff306b0835905"
     },
     "su2Coords_inner_eq_trace": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1159,
+      "line": 1231,
       "kind": "lemma",
       "signature": "private lemma su2Coords_inner_eq_trace (X Y : Matrix (Fin 2) (Fin 2) \u2102) (hXskew : Matrix.conjTranspose X = -X) (hXtr : X.trace = 0) (hYskew : Matrix.conjTranspose Y = -Y) (hYtr : Y.trace = 0) : \u2211 i : Fin 3, su2Coords X i * su2Coords Y i = -2 * (X * Y).trace.re",
       "hash": "7407fc47d822066a"
     },
     "pauli_trace_orthogonal": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1223,
+      "line": 1295,
       "kind": "lemma",
       "signature": "private lemma pauli_trace_orthogonal (i j : Fin 3) : -2 * (![SpecialUnitaryGroup.SU2.T\u2081.val, SpecialUnitaryGroup.SU2.T\u2082.val, SpecialUnitaryGroup.SU2.T\u2083.val] i * ![SpecialUnitaryGroup.SU2.T\u2081.val, SpecialUnitaryGroup.SU2.T\u2082.val, SpecialUnitaryGroup.SU2.T\u2083.val] j).trace.re = (1 : Matrix (Fin 3) (Fin 3) \u211d) i j",
       "hash": "81672e61d6412e12"
     },
     "adjointMatrix_transpose_mul": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1238,
+      "line": 1310,
       "kind": "lemma",
       "signature": "private lemma adjointMatrix_transpose_mul (U : SpecialUnitaryGroup 2) : Matrix.transpose (adjointMatrix U) * adjointMatrix U = 1",
       "hash": "fe77bc2d22bd382a"
     },
     "adjointMatrix_orthogonal": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1280,
+      "line": 1352,
       "kind": "lemma",
       "signature": "private lemma adjointMatrix_orthogonal (U : SpecialUnitaryGroup 2) : adjointMatrix U * Matrix.transpose (adjointMatrix U) = 1",
       "hash": "afb357a4fb3eb7fb"
     },
     "adjointMatrix_continuous": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1286,
+      "line": 1358,
       "kind": "lemma",
       "signature": "private lemma adjointMatrix_continuous : Continuous (fun U : SpecialUnitaryGroup 2 => adjointMatrix U)",
       "hash": "099f2e0ac51b74a8"
     },
     "adjointMatrix_det": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1301,
+      "line": 1373,
       "kind": "lemma",
       "signature": "private lemma adjointMatrix_det (U : SpecialUnitaryGroup 2) : (adjointMatrix U).det = 1",
       "hash": "6c899672c5a48e09"
     },
     "adjointToSO3": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1354,
+      "line": 1426,
       "kind": "def",
       "signature": "private def adjointToSO3 (U : SpecialUnitaryGroup 2) : SpecialOrthogonalGroup 3 := \u27e8adjointMatrix U, adjointMatrix_orthogonal U, adjointMatrix_det U\u27e9 /",
       "hash": "746f4d9dc9ef1233"
     },
     "su2Coords_add": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1370,
+      "line": 1442,
       "kind": "lemma",
       "signature": "private lemma su2Coords_add (X Y : Matrix (Fin 2) (Fin 2) \u2102) : \u2200 i : Fin 3, su2Coords (X + Y) i = su2Coords X i + su2Coords Y i",
       "hash": "9eccc36175b9f2ad"
     },
     "su2Coords_smul": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1374,
+      "line": 1446,
       "kind": "lemma",
       "signature": "private lemma su2Coords_smul (r : \u211d) (X : Matrix (Fin 2) (Fin 2) \u2102) : \u2200 i : Fin 3, su2Coords (r \u2022 X) i = r * su2Coords X i",
       "hash": "de7069ad6a966f5c"
     },
     "su2_basis_expansion": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1382,
+      "line": 1454,
       "kind": "lemma",
       "signature": "private lemma su2_basis_expansion (X : Matrix (Fin 2) (Fin 2) \u2102) (hskew : Matrix.conjTranspose X = -X) (htr : X.trace = 0) : X = su2Coords X 0 \u2022 SpecialUnitaryGroup.SU2.T\u2081.val + su2Coords X 1 \u2022 SpecialUnitaryGroup.SU2.T\u2082.val + su2Coords X 2 \u2022 SpecialUnitaryGroup.SU2.T\u2083.val",
       "hash": "a40bc51ef3db36b5"
     },
     "adjointMatrix_acts_on_basis": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1445,
+      "line": 1517,
       "kind": "lemma",
       "signature": "private lemma adjointMatrix_acts_on_basis (U : SpecialUnitaryGroup 2) (j : Fin 3) : \u2200 i : Fin 3, su2Coords (adjointAction2 U (![SpecialUnitaryGroup.SU2.T\u2081.val, SpecialUnitaryGroup.SU2.T\u2082.val, SpecialUnitaryGroup.SU2.T\u2083.val] j)) i = adjointMatrix U i j",
       "hash": "441be6ad34560737"
     },
     "adjointAction2_smul": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1456,
+      "line": 1528,
       "kind": "lemma",
       "signature": "private lemma adjointAction2_smul (U : SpecialUnitaryGroup 2) (r : \u211d) (X : Matrix (Fin 2) (Fin 2) \u2102) : adjointAction2 U (r \u2022 X) = r \u2022 adjointAction2 U X",
       "hash": "59553691f5870705"
     },
     "adjointAction2_add": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1463,
+      "line": 1535,
       "kind": "lemma",
       "signature": "private lemma adjointAction2_add (U : SpecialUnitaryGroup 2) (X Y : Matrix (Fin 2) (Fin 2) \u2102) : adjointAction2 U (X + Y) = adjointAction2 U X + adjointAction2 U Y",
       "hash": "2cc140b026299026"
     },
     "adjointToSO3_mul": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1470,
+      "line": 1542,
       "kind": "lemma",
       "signature": "private lemma adjointToSO3_mul (U V : SpecialUnitaryGroup 2) : adjointToSO3 (U * V) = adjointToSO3 U * adjointToSO3 V",
       "hash": "36e3f53d7975abb8"
     },
     "adjointToSO3_one": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1544,
+      "line": 1616,
       "kind": "lemma",
       "signature": "private lemma adjointToSO3_one : adjointToSO3 (1 : SpecialUnitaryGroup 2) = (1 : SpecialOrthogonalGroup 3)",
       "hash": "3b0b8de1f7542322"
     },
     "SU2_to_SO3": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1568,
+      "line": 1640,
       "kind": "def",
       "signature": "private def SU2_to_SO3 : SpecialUnitaryGroup 2 \u2192* SpecialOrthogonalGroup 3 where toFun",
       "hash": "a4b91f2dc9a3fae5"
     },
     "negIdentitySU2": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1574,
+      "line": 1646,
       "kind": "def",
       "signature": "private def negIdentitySU2 : SpecialUnitaryGroup 2 := \u27e8-1, by constructor \u00b7 simp [Matrix.conjTranspose_neg, Matrix.conjTranspose_one] \u00b7 simp [Matrix.det_neg, Fintype.card_fin]\u27e9 /",
       "hash": "2f13ed453e399582"
     },
     "negIdentitySU2_ne_one": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1581,
+      "line": 1653,
       "kind": "lemma",
       "signature": "private lemma negIdentitySU2_ne_one : negIdentitySU2 \u2260 (1 : SpecialUnitaryGroup 2) := by intro h have hval",
       "hash": "fe8097ff1d09253f"
     },
     "negIdentitySU2_mem_ker": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1591,
+      "line": 1663,
       "kind": "lemma",
       "signature": "private lemma negIdentitySU2_mem_ker : negIdentitySU2 \u2208 SU2_to_SO3.ker := by rw [MonoidHom.mem_ker]",
       "hash": "74d04d73754e1749"
     },
     "ker_subset_pair": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1620,
+      "line": 1692,
       "kind": "lemma",
       "signature": "private lemma ker_subset_pair : (SU2_to_SO3.ker : Set (SpecialUnitaryGroup 2)) \u2286 {1, negIdentitySU2}",
       "hash": "c925efc6f82f2b44"
     },
     "ker_ncard": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1820,
+      "line": 1892,
       "kind": "lemma",
       "signature": "private lemma ker_ncard : Set.ncard (SU2_to_SO3.ker : Set (SpecialUnitaryGroup 2)) = 2",
       "hash": "84c6387383ea0c20"
     },
     "su2ZRot": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1852,
+      "line": 1924,
       "kind": "def",
       "signature": "private def su2ZRot (\u03c6 : \u211d) : SpecialUnitaryGroup 2 := \u27e8!![\u27e8Real.cos \u03c6, -(Real.sin \u03c6)\u27e9, 0; 0, \u27e8Real.cos \u03c6, Real.sin \u03c6\u27e9], by constructor \u00b7 ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] <;> (try apply Complex.ext) <;> simp [Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im] <;> nlinarith [Real.sin_sq_add_cos_sq \u03c6] \u00b7 simp only [Matrix.det_fin_two] apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im] <;> nlinarith [",
       "hash": "4bf3b62bf845355e"
     },
     "su2YRot": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1868,
+      "line": 1940,
       "kind": "def",
       "signature": "private def su2YRot (\u03c6 : \u211d) : SpecialUnitaryGroup 2 := \u27e8!![\u27e8Real.cos \u03c6, 0\u27e9, \u27e8-Real.sin \u03c6, 0\u27e9; \u27e8Real.sin \u03c6, 0\u27e9, \u27e8Real.cos \u03c6, 0\u27e9], by constructor \u00b7 ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] <;> (try apply Complex.ext) <;> simp [Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im] <;> nlinarith [Real.sin_sq_add_cos_sq \u03c6] \u00b7 simp only [Matrix.det_fin_two] apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im] <;> nli",
       "hash": "d38447c6a19f41e8"
     },
     "adjointMatrix_su2OfQuat": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1910,
+      "line": 1982,
       "kind": "lemma",
       "signature": "private lemma adjointMatrix_su2OfQuat (a b c d : \u211d) (h : a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = 1) : adjointMatrix (su2OfQuat a b c d h) = Matrix.of (fun i j : Fin 3 => ![![a^2+d^2-b^2-c^2, 2*(a*b-c*d), 2*(a*c+b*d)], ![-2*(a*b+c*d), a^2-b^2+c^2-d^2, 2*(a*d-b*c)], ![-2*(a*c-b*d), -2*(a*d+b*c), a^2+b^2-c^2-d^2]] i j)",
       "hash": "10e70bdec328e60a"
     },
     "frobenius_of_orthogonal": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1925,
+      "line": 1997,
       "kind": "lemma",
       "signature": "private lemma frobenius_of_orthogonal (R : SpecialOrthogonalGroup 3) : \u2211 i : Fin 3, \u2211 j : Fin 3, R.val i j ^ 2 = 3",
       "hash": "557ccecd1a6f9ded"
     },
     "antisym_sq_identity": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1939,
+      "line": 2011,
       "kind": "lemma",
       "signature": "private lemma antisym_sq_identity (R : SpecialOrthogonalGroup 3) : (R.val 0 1 - R.val 1 0) ^ 2 + (R.val 0 2 - R.val 2 0) ^ 2 + (R.val 1 2 - R.val 2 1) ^ 2 = (1 + (R.val 0 0 + R.val 1 1 + R.val 2 2)) * (3 - (R.val 0 0 + R.val 1 1 + R.val 2 2))",
       "hash": "862d043e7f1a3b2c"
     },
     "trace_bound": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2076,
+      "line": 2148,
       "kind": "lemma",
       "signature": "private lemma trace_bound (R : SpecialOrthogonalGroup 3) : -1 \u2264 R.val 0 0 + R.val 1 1 + R.val 2 2 \u2227 R.val 0 0 + R.val 1 1 + R.val 2 2 \u2264 3",
       "hash": "9ac76c8673a3f498"
     },
     "surj_of_trace_pos": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2100,
+      "line": 2172,
       "kind": "lemma",
       "signature": "private lemma surj_of_trace_pos (R : SpecialOrthogonalGroup 3) (htr : 0 < 1 + R.val 0 0 + R.val 1 1 + R.val 2 2) : R \u2208 Set.range SU2_to_SO3",
       "hash": "56006c92671b0186"
     },
     "surj_of_trace_neg1_case22": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2648,
+      "line": 2720,
       "kind": "lemma",
       "signature": "private lemma surj_of_trace_neg1_case22 (R : SpecialOrthogonalGroup 3) (htr_eq : R.val 0 0 + R.val 1 1 + R.val 2 2 = -1) (hsym01 : R.val 0 1 = R.val 1 0) (hsym02 : R.val 0 2 = R.val 2 0) (hsym12 : R.val 1 2 = R.val 2 1) (hrow0 : R.val 0 0 ^ 2 + R.val 0 1 ^ 2 + R.val 0 2 ^ 2 = 1) (hrow1 : R.val 1 0 ^ 2 + R.val 1 1 ^ 2 + R.val 1 2 ^ 2 = 1) (hrow2 : R.val 2 0 ^ 2 + R.val 2 1 ^ 2 + R.val 2 2 ^ 2 = 1) (hort01 : R.val 0 0 * R.val 0 1 + R.val 0 1 * R.val 1 1 + R.val 0 2 * R.val 1 2 = 0) (hort02 : R.val",
       "hash": "f73d523a9925d858"
     },
     "surj_of_trace_neg1_case11": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2770,
+      "line": 2842,
       "kind": "lemma",
       "signature": "private lemma surj_of_trace_neg1_case11 (R : SpecialOrthogonalGroup 3) (htr_eq : R.val 0 0 + R.val 1 1 + R.val 2 2 = -1) (hsym01 : R.val 0 1 = R.val 1 0) (hsym02 : R.val 0 2 = R.val 2 0) (hsym12 : R.val 1 2 = R.val 2 1) (hrow0 : R.val 0 0 ^ 2 + R.val 0 1 ^ 2 + R.val 0 2 ^ 2 = 1) (hort01 : R.val 0 0 * R.val 0 1 + R.val 0 1 * R.val 1 1 + R.val 0 2 * R.val 1 2 = 0) (hcof22 : R.val 0 0 * R.val 1 1 - R.val 0 1 ^ 2 = R.val 2 2) (h22_eq : R.val 2 2 = -1) (hR02_zero : R.val 0 2 = 0) (hR12_zero : R.val 1",
       "hash": "1995f488cf5fcf1f"
     },
     "SU2_to_SO3_surjective": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2839,
+      "line": 2911,
       "kind": "lemma",
       "signature": "private lemma SU2_to_SO3_surjective : Function.Surjective SU2_to_SO3 := by intro R by_cases htr : 0 < 1 + R.val 0 0 + R.val 1 1 + R.val 2 2 \u00b7 exact surj_of_trace_pos R htr \u00b7",
       "hash": "c1eff0c05a2f5efd"
     },
     "SU2_double_covers_SO3": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2986,
+      "line": 3058,
       "kind": "theorem",
       "signature": "theorem SU2_double_covers_SO3 : \u2203 (\u03c1 : SpecialUnitaryGroup 2 \u2192* SpecialOrthogonalGroup 3), Function.Surjective \u03c1 \u2227 Set.ncard (\u03c1.ker : Set (SpecialUnitaryGroup 2)) = 2",
       "hash": "384f0894e869b868"
     },
     "UnitaryGroup": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3000,
+      "line": 3072,
       "kind": "def",
       "signature": "def UnitaryGroup (n : \u2115) : Type := { A : Matrix (Fin n) (Fin n) \u2102 // A * Matrix.conjTranspose A = 1 }",
       "hash": "f6a46bed0336429a"
     },
     "det_surjective_onto_U1": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3010,
+      "line": 3082,
       "kind": "theorem",
       "signature": "theorem det_surjective_onto_U1 (n : \u2115) (hn : 1 \u2264 n) : \u2200 z : \u2102, \u2016z\u2016 = 1 \u2192 \u2203 A : UnitaryGroup n, (A.val).det = z",
       "hash": "c6023b43e4e87276"
     },
     "SU_into_U": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3042,
+      "line": 3114,
       "kind": "def",
       "signature": "def SU_into_U (n : \u2115) (A : SpecialUnitaryGroup n) : UnitaryGroup n := \u27e8A.val, A.prop.1\u27e9 /",
       "hash": "5c381b25c1cf4f84"
     },
     "SO_into_O": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3046,
+      "line": 3118,
       "kind": "def",
       "signature": "def SO_into_O (n : \u2115) (A : SpecialOrthogonalGroup n) : { B : Matrix (Fin n) (Fin n) \u211d // B * Matrix.transpose B = 1 }",
       "hash": "cb63450d9d1926ff"
     },
     "SU_into_SL": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3052,
+      "line": 3124,
       "kind": "def",
       "signature": "def SU_into_SL (n : \u2115) (A : SpecialUnitaryGroup n) : Matrix.SpecialLinearGroup (Fin n) \u2102",
       "hash": "cd2f486fbc067810"
@@ -8382,21 +8389,21 @@
     },
     "instNormedAddCommGroup": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 937,
+      "line": 953,
       "kind": "instance",
       "signature": "noncomputable instance instNormedAddCommGroup : NormedAddCommGroup (FermiFockSpace h)",
       "hash": "9ba082eda53f211a"
     },
     "instInnerProductSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 945,
+      "line": 961,
       "kind": "instance",
       "signature": "noncomputable instance instInnerProductSpace : InnerProductSpace \u2102 (FermiFockSpace h)",
       "hash": "9b8977fbc63ea5b0"
     },
     "instCompleteSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 950,
+      "line": 966,
       "kind": "instance",
       "signature": "noncomputable instance instCompleteSpace : CompleteSpace (FermiFockSpace h)",
       "hash": "031b6d66da8587d7"
@@ -8438,35 +8445,35 @@
     },
     "annihilationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 782,
+      "line": 798,
       "kind": "def",
       "signature": "noncomputable def annihilationComponent (f : h) (n : \u2115) : BosonNParticleSpace h (n + 1) \u2192\u2097[\u2102] BosonNParticleSpace h n where toFun",
       "hash": "d58fd7dea0c98ea0"
     },
     "annihilationComponent_adjoint": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 802,
+      "line": 818,
       "kind": "theorem",
       "signature": "theorem annihilationComponent_adjoint (f : h) (n : \u2115) (\u03c8 : BosonNParticleSpace h n) (\u03c6 : BosonNParticleSpace h (n + 1)) : @inner \u2102 _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner (creationComponent h f n \u03c8) \u03c6 = @inner \u2102 _ (BosonNParticleSpace.instInnerProductSpace h n).toInner \u03c8 (annihilationComponent h f n \u03c6)",
       "hash": "e0c6c24e5c10648f"
     },
     "creation": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1069,
+      "line": 1129,
       "kind": "def",
       "signature": "noncomputable def creation (f : h) : FermiFockSpace h \u2192 FermiFockSpace h",
       "hash": "a9e33041a1e3b83e"
     },
     "annihilation": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1097,
+      "line": 1157,
       "kind": "def",
       "signature": "noncomputable def annihilation (f : h) : FermiFockSpace h \u2192 FermiFockSpace h",
       "hash": "7fb57dd230d58634"
     },
     "creation_adjoint": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 877,
+      "line": 893,
       "kind": "theorem",
       "signature": "theorem creation_adjoint (f : h) (\u03a6 \u03a8 : BoseFockSpace h) : @inner \u2102 _ (instInnerProductSpace h).toInner (creation h f \u03a6) \u03a8 = @inner \u2102 _ (instInnerProductSpace h).toInner \u03a6 (annihilation h f \u03a8)",
       "hash": "2bb1ab62ddbde1f0"
@@ -8480,49 +8487,49 @@
     },
     "FermiFockSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 927,
+      "line": 943,
       "kind": "def",
       "signature": "noncomputable def FermiFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] : Type u",
       "hash": "b76083055c8a2efa"
     },
     "\u03b9_mul_mem_exteriorPower": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 964,
+      "line": 980,
       "kind": "lemma",
       "signature": "private lemma \u03b9_mul_mem_exteriorPower (f : h) (n : \u2115) (x : \u22c0[\u2102]^n h) : (ExteriorAlgebra.\u03b9 \u2102 (M",
       "hash": "5fd6d7767cc21524"
     },
     "fermionicCreationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 986,
+      "line": 1002,
       "kind": "def",
       "signature": "noncomputable def fermionicCreationComponent (f : h) (n : \u2115) : FermionNParticleSpace h n \u2192\u2097[\u2102] FermionNParticleSpace h (n + 1) where toFun x",
       "hash": "2e0e53202ff11523"
     },
     "contractLeft_mem_exteriorPower": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1009,
+      "line": 1026,
       "kind": "lemma",
       "signature": "private lemma contractLeft_mem_exteriorPower (d : Module.Dual \u2102 h) (n : \u2115) (x : FermionNParticleSpace h (n + 1)) : CliffordAlgebra.contractLeft d ((x : \u21a5(\u22c0[\u2102]^(n + 1) h)).val : ExteriorAlgebra \u2102 h) \u2208 (\u22c0[\u2102]^n h : Submodule \u2102 (ExteriorAlgebra \u2102 h))",
       "hash": "c116be589bb9157f"
     },
     "fermionicAnnihilationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1037,
+      "line": 1097,
       "kind": "def",
       "signature": "noncomputable def fermionicAnnihilationComponent (f : h) (n : \u2115) : FermionNParticleSpace h (n + 1) \u2192\u2097[\u2102] FermionNParticleSpace h n where toFun x",
       "hash": "57d0dd52390d592a"
     },
     "car": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1115,
+      "line": 1175,
       "kind": "theorem",
       "signature": "theorem car (f g : h) (\u03a8 : FermiFockSpace h) : annihilation h f (creation h g \u03a8) + creation h g (annihilation h f \u03a8) = (inner (\ud835\udd5c",
       "hash": "702ab8cd0a82c033"
     },
     "pauli_exclusion": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1135,
+      "line": 1195,
       "kind": "theorem",
       "signature": "theorem pauli_exclusion (f : h) (\u03a8 : FermiFockSpace h) : creation h f (creation h f \u03a8) = 0",
       "hash": "86368f608bd2e6d7"
@@ -9635,28 +9642,28 @@
     },
     "FiniteSpectrumEmbedsInSpectrum": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 84,
+      "line": 85,
       "kind": "def",
       "signature": "def FiniteSpectrumEmbedsInSpectrum (spec : FiniteSpectrum) {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (T : UnboundedOperator H) : Prop",
       "hash": "2b5693d05613effb"
     },
     "spectrum_avoids_gap": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 107,
+      "line": 108,
       "kind": "theorem",
       "signature": "theorem spectrum_avoids_gap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 : \u211d) (hgap : HasMassGap T hsa E \u0394) (r : \u211d) (hr_pos : 0 < r) (hr_lt : r < \u0394) (hr_spec : (r : \u2102) \u2208 T.spectrum) : False",
       "hash": "4583efe5152e6527"
     },
     "it_from_bit_bridge": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 146,
+      "line": 147,
       "kind": "theorem",
       "signature": "theorem it_from_bit_bridge (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec T) (\u0394 : \u211d) (hgap : HasMassGap T hsa E \u0394) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203 e \u2208 spec, 2 \u2264 e) (h\u0394_large : 1 < \u0394) : \u2203 \u0394_fin : Nat, FiniteSpectrumHasGap spec \u0394_fin",
       "hash": "8e8ef3ea8c62a9b2"
     },
     "bit_implies_it": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 209,
+      "line": 210,
       "kind": "theorem",
       "signature": "theorem bit_implies_it (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hgap : \u2200 (spec : FiniteSpectrum), FiniteSpectrumEmbedsInSpectrum spec T \u2192 \u2203 \u0394, FiniteSpectrumHasGap spec \u0394) : \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 HasMassGap T hsa E \u0394",
       "hash": "2c1f221768e127fa"

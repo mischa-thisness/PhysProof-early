@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-21T13:06:10.045148",
+  "generated": "2026-03-21T16:39:14.558736",
   "stats": {
-    "sorry_definitions": 37,
+    "sorry_definitions": 36,
     "total_downstream_poisoned": 47,
     "critical": 2,
     "high": 2,
-    "medium": 23,
+    "medium": 22,
     "low": 10
   },
   "chains": [
@@ -83,22 +83,9 @@
       ]
     },
     {
-      "name": "fermionicCreationComponent",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 986,
-      "kind": "def",
-      "direct_users": 2,
-      "downstream_poisoned": 5,
-      "severity": "medium",
-      "direct_user_names": [
-        "creation",
-        "pauli_exclusion"
-      ]
-    },
-    {
       "name": "creation",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 830,
+      "line": 846,
       "kind": "def",
       "direct_users": 4,
       "downstream_poisoned": 4,
@@ -113,7 +100,7 @@
     {
       "name": "creation",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1069,
+      "line": 1129,
       "kind": "def",
       "direct_users": 4,
       "downstream_poisoned": 4,
@@ -143,7 +130,7 @@
     {
       "name": "annihilation",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 856,
+      "line": 872,
       "kind": "def",
       "direct_users": 3,
       "downstream_poisoned": 3,
@@ -157,7 +144,7 @@
     {
       "name": "annihilation",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1097,
+      "line": 1157,
       "kind": "def",
       "direct_users": 3,
       "downstream_poisoned": 3,
