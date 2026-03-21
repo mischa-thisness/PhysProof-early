@@ -14,7 +14,7 @@
 - [x] **REF-05**: Node detail panel displays typed reference badges with clickable links and relevance text
 - [x] **REF-06**: AI-generated narrative (Claude Opus 4.6) connects each file's formalization to its research references
 - [x] **REF-07**: Narratives generated via separate `make narratives` command (not inside `make end`)
-- [ ] **REF-08**: Generated narratives cached in KV and displayed in node detail panel
+- [x] **REF-08**: Generated narratives cached in KV and displayed in node detail panel
 
 ### Polish
 
@@ -52,7 +52,7 @@
 | REF-05 | Phase 10 | Complete |
 | REF-06 | Phase 11 | Complete |
 | REF-07 | Phase 11 | Complete |
-| REF-08 | Phase 11 | Pending |
+| REF-08 | Phase 11 | Complete |
 | FIX-01 | Phase 10 | Complete |
 | OG-01 | Phase 10 | Complete |
 | FONT-01 | Phase 10 | Complete |

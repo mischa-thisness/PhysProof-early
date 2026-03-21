@@ -33,7 +33,7 @@ Phases 01-04 completed. 4 phases, 11 plans.
 
 - [x] **Phase 09: Reference Infrastructure** - Scanner, pipeline integration, and KV storage for structured reference data (completed 2026-03-20)
 - [x] **Phase 10: Dashboard References + Polish** - Reference display in detail panel, graph fix, OG image, fonts, touch support (completed 2026-03-20)
-- [ ] **Phase 11: AI Narratives** - Claude Opus 4.6 narrative generation via `make narratives`, cached in KV
+- [x] **Phase 11: AI Narratives** - Claude Opus 4.6 narrative generation via `make narratives`, cached in KV (completed 2026-03-21)
 
 ## Phase Details
 
@@ -94,7 +94,7 @@ Phases execute in numeric order: 09 -> 10 -> 11
 | 05-08 | v2.0 | 8/8 | Complete | 2026-03-20 |
 | 09. Reference Infrastructure | v3.0 | 2/2 | Complete | 2026-03-20 |
 | 10. Dashboard References + Polish | 2/2 | Complete    | 2026-03-20 | - |
-| 11. AI Narratives | v3.0 | 1/2 | In progress | - |
+| 11. AI Narratives | 2/2 | Complete   | 2026-03-21 | - |
 
 ---
 *Roadmap created: 2026-03-19*
