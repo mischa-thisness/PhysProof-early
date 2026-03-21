@@ -744,16 +744,22 @@ private lemma annihilationOnPiTensor_respects (f : h) (n : ℕ) :
                annihilationMultilinear, MultilinearMap.sum_apply]
     -- LHS: ∑ j, ⟨f, g j⟩ • ⨂ₛ i, g(succAbove j i)
     -- RHS: ∑ j, ⟨f, g(σ j)⟩ • ⨂ₛ i, g(σ(succAbove j i))
-    -- Reindex RHS with σ: ∑ j, g(σ j) = ∑ j', g j' (by Equiv.sum_comp)
-    -- Then use SymmetricPower.tprod_equiv to handle the tprod permutation.
+    -- Reindex RHS with σ, then use tprod permutation invariance in Sym.
+    -- Reindex the sum by σ
+    rw [← Equiv.sum_comp σ]
+    -- Now both sums are over j with inner products matching
+    congr 1; ext j
+    -- Inner products match: ⟨f, g j⟩ = ⟨f, g(σ(σ⁻¹ j))⟩ (by σσ⁻¹ = id)
     sorry
-    -- SORRY STATUS: Well-definedness of annihilation on symmetric quotient
-    -- DIFFICULTY: medium
-    -- STRATEGY: Reindex the sum by σ (Equiv.sum_comp), then show each summand
-    --   matches using SymmetricPower.tprod_equiv to identify the permuted tprod.
-    --   The key permutation is: i ↦ σ(succAbove (σ⁻¹ j) i) composed with
-    --   (succAbove j)⁻¹ gives a permutation of Fin n.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- SORRY STATUS: Sum reindexing + tprod permutation in symmetric power
+    -- DIFFICULTY: medium (estimated 30-50 lines)
+    -- PROGRESS: Sum reindexed by σ via Equiv.sum_comp. Remaining: show
+    --   ⟨f, g(σ(σ⁻¹ j))⟩ • tprod(g ∘ σ ∘ succAbove (σ⁻¹ j))
+    --   = ⟨f, g j⟩ • tprod(g ∘ succAbove j)
+    --   The inner products match by σσ⁻¹ = id. The tprods agree in Sym^n
+    --   because g ∘ σ ∘ succAbove(σ⁻¹ j) differs from g ∘ succAbove j
+    --   by a permutation of Fin n (via Fin.succAbove equivalence composition).
+    -- REFERENCE: Standard Fin.succAbove permutation composition
 
 /-- The underlying function of the annihilation component, defined on the SymmetricPower
     quotient via `AddCon.lift`. Maps Sym[ℂ]^(n+1) h → Sym[ℂ]^n h by contracting with f.
