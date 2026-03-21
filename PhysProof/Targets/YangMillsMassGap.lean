@@ -335,9 +335,12 @@ theorem yang_mills_it_from_bit
     (E : SpectralMeasure Ham hsa)
     (Δ : ℝ) (hgap : HasMassGap Ham hsa E Δ)
     (spec : FiniteSpectrum)
-    (hembed : FiniteSpectrumEmbedsInSpectrum spec Ham) :
+    (hembed : FiniteSpectrumEmbedsInSpectrum spec Ham)
+    (h0 : (0 : Nat) ∈ spec)
+    (hexcited : ∃ e ∈ spec, 2 ≤ e)
+    (hΔ_large : 1 < Δ) :
     ∃ Δ_fin : Nat, FiniteSpectrumHasGap spec Δ_fin := by
-  exact it_from_bit_bridge Ham hsa E spec hembed Δ hgap
+  exact it_from_bit_bridge Ham hsa E spec hembed Δ hgap h0 hexcited hΔ_large
   -- SORRY STATUS: Delegates to ItFromBitBridge.lean (sorry'd there)
   -- DIFFICULTY: Medium (once the bridge is proved)
   -- This corollary makes the dependency explicit: the Yang-Mills

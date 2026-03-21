@@ -81,19 +81,27 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Zurek 2005
   url: https://doi.org/10.1103/PhysRevA.71.052105
-  "Probabilities from Entanglement, Born's Rule from Envariance. Phys. Rev. A 71: 052105. The main envariance paper. Theorem 1: equal Schmidt coefficients ⟹ equiprobable. Theorem 2: extension to Born rule via rational approximation."
+  "Probabilities from Entanglement, Born's Rule from Envariance.
+  Phys. Rev. A 71: 052105. Theorem 1: equal Schmidt coefficients
+  ⟹ equiprobable. Theorem 2: Born rule via rational approximation."
 
 PAPER: Zurek 2003
   url: https://doi.org/10.1103/RevModPhys.75.715
-  "Section VI: Probabilities from Envariance. Rev. Mod. Phys. 75: 715-775. First statement of the envariance argument in the context of decoherence."
+  "Section VI: Probabilities from Envariance.
+  Rev. Mod. Phys. 75: 715-775. First envariance argument
+  in the context of decoherence."
 
 PAPER: Barnum 2003
   url: https://doi.org/10.1007/s10701-004-1941-6
-  "No-signalling-based version of Zurek's derivation of quantum probabilities. Found. Phys. 33: 1665-1680. Clarifies the assumptions needed for the envariance derivation."
+  "No-signalling-based version of Zurek's derivation of quantum
+  probabilities. Found. Phys. 33: 1665-1680. Clarifies the
+  assumptions needed for the envariance derivation."
 
 TEXTBOOK: Zurek 2025
   url: https://doi.org/10.1017/9781009387545
-  "Decoherence and Quantum Darwinism: From Quantum Foundations to Classical Reality. Cambridge University Press. Chapter 5: The definitive treatment of envariance."
+  "Decoherence and Quantum Darwinism: From Quantum Foundations
+  to Classical Reality. Cambridge University Press. Chapter 5:
+  The definitive treatment of envariance."
 -/
 
 set_option autoImplicit false
@@ -367,6 +375,7 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry QuantumDarwinism.envariance_equal_coefficients
+-- quantum_darwinism_implies_born_rule: transitively sorry'd via born_rule_from_envariance
 assert_no_sorry QuantumDarwinism.quantum_darwinism_implies_born_rule
 end PhysProof
 -- ============================================================

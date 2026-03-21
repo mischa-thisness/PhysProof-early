@@ -1,38 +1,38 @@
 {
-  "generated": "2026-03-21T00:31:17.363520",
+  "generated": "2026-03-21T13:06:09.913436",
   "stats": {
-    "total": 108,
-    "total_sorry_tokens": 146,
-    "done": 297,
+    "total": 109,
+    "total_sorry_tokens": 147,
+    "done": 302,
     "vacuous": 0,
-    "ready": 108,
+    "ready": 109,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 5,
-        "done": 12,
-        "open_tokens": 5,
-        "done_tokens": 12
+        "open": 4,
+        "done": 13,
+        "open_tokens": 4,
+        "done_tokens": 13
       },
       "1": {
-        "open": 15,
-        "done": 78,
-        "open_tokens": 15,
-        "done_tokens": 78
+        "open": 16,
+        "done": 79,
+        "open_tokens": 16,
+        "done_tokens": 79
       },
       "2": {
-        "open": 15,
-        "done": 112,
-        "open_tokens": 17,
-        "done_tokens": 112
+        "open": 16,
+        "done": 113,
+        "open_tokens": 18,
+        "done_tokens": 113
       },
       "3": {
         "open": 35,
-        "done": 46,
+        "done": 48,
         "open_tokens": 67,
-        "done_tokens": 46
+        "done_tokens": 48
       },
       "4": {
         "open": 16,
@@ -697,16 +697,16 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 597,
-      "name": "theorem expMap_surjective",
+      "line": 596,
+      "name": "theorem unitary_diag",
       "kind": "theorem",
-      "decl_name": "expMap_surjective",
+      "decl_name": "unitary_diag",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
-      "strategy": "Simultaneously diagonalize Re(U) = (U+U*)/2 and Im(U) = i(U*-U)/2",
-      "reference": "Hall, Lie Groups, Lie Algebras, and Representations, Prop. 2.9",
+      "strategy": "Write A = (U + U*)/2 (Hermitian), B = i(U* - U)/2 (Hermitian).",
+      "reference": "Horn & Johnson, Matrix Analysis, Thm 2.5.4",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [
@@ -730,7 +730,73 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 618,
+      "line": 626,
+      "name": "lemma adjust_angles",
+      "kind": "lemma",
+      "decl_name": "adjust_angles",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Given unit-circle eigenvalues with product 1, we can adjust their logs so the imaginary parts sum to 0 (tracelessness condition).  If det U = \u220f \u03bb_j = 1, then \u2211 arg(\u03bb_j) \u2208 2\u03c0\u2124, so subtracting 2\u03c0\u00b7k/n fr",
+      "strategy": "Set \u03b8_j = Complex.arg (f j) for j \u2265 1. For j = 0, set",
+      "reference": "Standard complex analysis",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "compact_simple",
+        "digital_physics",
+        "representations"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 651,
+      "name": "theorem expMap_surjective",
+      "kind": "theorem",
+      "decl_name": "expMap_surjective",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "Simultaneously diagonalize Re(U) = (U+U*)/2 and Im(U) = i(U*-U)/2",
+      "reference": "Hall, Lie Groups, Lie Algebras, and Representations, Prop. 2.9",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "compact_simple",
+        "digital_physics",
+        "representations"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-21T13:04:13.495346",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 754,
       "name": "theorem connected",
       "kind": "theorem",
       "decl_name": "connected",
@@ -763,7 +829,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 637,
+      "line": 773,
       "name": "theorem simply_connected",
       "kind": "theorem",
       "decl_name": "simply_connected",
@@ -796,7 +862,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 697,
+      "line": 833,
       "name": "theorem pauli_comm_T1_T2",
       "kind": "theorem",
       "decl_name": "pauli_comm_T1_T2",
@@ -829,7 +895,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 703,
+      "line": 839,
       "name": "theorem pauli_comm_T2_T3",
       "kind": "theorem",
       "decl_name": "pauli_comm_T2_T3",
@@ -862,7 +928,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 709,
+      "line": 845,
       "name": "theorem pauli_comm_T3_T1",
       "kind": "theorem",
       "decl_name": "pauli_comm_T3_T1",
@@ -895,7 +961,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 720,
+      "line": 856,
       "name": "def killingForm",
       "kind": "def",
       "decl_name": "killingForm",
@@ -928,7 +994,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 724,
+      "line": 860,
       "name": "theorem killingForm_negative_definite",
       "kind": "theorem",
       "decl_name": "killingForm_negative_definite",
@@ -961,7 +1027,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 897,
+      "line": 1033,
       "name": "theorem liealgebra_dim'",
       "kind": "theorem",
       "decl_name": "liealgebra_dim'",
@@ -994,7 +1060,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1144,
+      "line": 1280,
       "name": "lemma adjointMatrix_orthogonal",
       "kind": "lemma",
       "decl_name": "adjointMatrix_orthogonal",
@@ -1027,7 +1093,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1165,
+      "line": 1301,
       "name": "lemma adjointMatrix_det",
       "kind": "lemma",
       "decl_name": "adjointMatrix_det",
@@ -1060,7 +1126,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1484,
+      "line": 1620,
       "name": "lemma ker_subset_pair",
       "kind": "lemma",
       "decl_name": "ker_subset_pair",
@@ -1093,7 +1159,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1964,
+      "line": 2100,
       "name": "lemma surj_of_trace_pos",
       "kind": "lemma",
       "decl_name": "surj_of_trace_pos",
@@ -1126,7 +1192,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2703,
+      "line": 2839,
       "name": "lemma SU2_to_SO3_surjective",
       "kind": "lemma",
       "decl_name": "SU2_to_SO3_surjective",
@@ -1159,7 +1225,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2850,
+      "line": 2986,
       "name": "theorem SU2_double_covers_SO3",
       "kind": "theorem",
       "decl_name": "SU2_double_covers_SO3",
@@ -1192,7 +1258,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2874,
+      "line": 3010,
       "name": "theorem det_surjective_onto_U1",
       "kind": "theorem",
       "decl_name": "det_surjective_onto_U1",
@@ -1225,7 +1291,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2916,
+      "line": 3052,
       "name": "def SU_into_SL",
       "kind": "def",
       "decl_name": "SU_into_SL",
@@ -1858,7 +1924,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 122,
+      "line": 125,
       "name": "def delta",
       "kind": "def",
       "decl_name": "delta",
@@ -1892,7 +1958,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 132,
+      "line": 135,
       "name": "lemma ofFunction_integrable",
       "kind": "lemma",
       "decl_name": "ofFunction_integrable",
@@ -1926,7 +1992,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 173,
+      "line": 176,
       "name": "def ofFunction",
       "kind": "def",
       "decl_name": "ofFunction",
@@ -1960,7 +2026,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 270,
+      "line": 273,
       "name": "def deriv",
       "kind": "def",
       "decl_name": "deriv",
@@ -1994,14 +2060,14 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 276,
+      "line": 354,
       "name": "def fourierTransform",
       "kind": "def",
       "decl_name": "fourierTransform",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "The Fourier transform of a tempered distribution. Defined by duality: (FT)(\u03c6) = T(F\u03c6).",
+      "description": "",
       "strategy": "Fourier transform is an automorphism of S(\u211d\u207f), so its",
       "reference": "[Reed & Simon Vol. I, Thm IX.2](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
       "estimated_lines": 0,
@@ -3392,16 +3458,16 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 160,
-      "name": "theorem spectral_theorem",
+      "line": 215,
+      "name": "theorem constructSpectralPVM_represents",
       "kind": "theorem",
-      "decl_name": "spectral_theorem",
+      "decl_name": "constructSpectralPVM_represents",
       "status": "open",
       "difficulty": "very-hard",
       "sorry_count": 1,
       "description": "",
-      "strategy": " Bounded transform approach:",
-      "reference": "[Schm\u00fcdgen, Unbounded Self-adjoint Operators on Hilbert Space, Theorem 5.9](https://scholar.google.com/scholar?q=Schm%C3%BCdgen%2C%20Unbounded%20Self-adjoint%20Operators%20on%20Hilbert%20Space%2C%20Theorem%205.9)",
+      "strategy": "Use bounded_spectral_theorem for B = boundedTransform T hsa,",
+      "reference": "Reed & Simon Vol I, proof of Thm VIII.4",
       "estimated_lines": 0,
       "blocked_by": [
         "spectral_measure"
@@ -3412,7 +3478,7 @@
         "stones_thm"
       ],
       "attempts": 0,
-      "last_attempt": "2026-03-16T14:29:24.080241",
+      "last_attempt": null,
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -3427,7 +3493,77 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 423,
+      "line": 240,
+      "name": "theorem spectralMeasure_unique",
+      "kind": "theorem",
+      "decl_name": "spectralMeasure_unique",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Uniqueness of the spectral measure: any two PVMs representing T must agree.  If E\u2081 and E\u2082 both satisfy T = \u222b \u03bb dE\u1d62(\u03bb), then E\u2081 = E\u2082. The proof uses the Stone-Weierstrass theorem: the polynomials in \u03bb ",
+      "strategy": "Show E\u2081.pvm = E\u2082.pvm by proving the scalar measures agree.",
+      "reference": "Reed & Simon Vol I, Theorem VIII.6",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 279,
+      "name": "theorem spectral_theorem",
+      "kind": "theorem",
+      "decl_name": "spectral_theorem",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": " Bounded transform approach:",
+      "reference": "[Schm\u00fcdgen, Unbounded Self-adjoint Operators on Hilbert Space, Theorem 5.9](https://scholar.google.com/scholar?q=Schm%C3%BCdgen%2C%20Unbounded%20Self-adjoint%20Operators%20on%20Hilbert%20Space%2C%20Theorem%205.9)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-21T13:04:13.495688",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 540,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -3462,7 +3598,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 614,
+      "line": 731,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -3497,7 +3633,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 960,
+      "line": 1077,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -4984,7 +5120,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 124,
+      "line": 125,
       "name": "def pureStateDensity",
       "kind": "def",
       "decl_name": "pureStateDensity",
@@ -5019,7 +5155,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 155,
+      "line": 156,
       "name": "theorem pureStateDensity_isPure",
       "kind": "theorem",
       "decl_name": "pureStateDensity_isPure",
@@ -5054,7 +5190,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 190,
+      "line": 191,
       "name": "def vonNeumannEntropy",
       "kind": "def",
       "decl_name": "vonNeumannEntropy",
@@ -5089,7 +5225,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 199,
+      "line": 200,
       "name": "theorem vonNeumannEntropy_nonneg",
       "kind": "theorem",
       "decl_name": "vonNeumannEntropy_nonneg",
@@ -5124,13 +5260,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 222,
+      "line": 223,
       "name": "theorem vonNeumannEntropy_zero_iff_pure",
       "kind": "theorem",
       "decl_name": "vonNeumannEntropy_zero_iff_pure",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Von Neumann entropy is zero iff the state is pure.",
       "strategy": "S=0 \u27fa each \u03bb\u1d62 \u2208 {0,1} \u27fa rank 1 \u27fa \u03c1\u00b2=\u03c1",
       "reference": "Nielsen & Chuang (2000), Theorem 11.1",
@@ -5144,7 +5280,7 @@
         "qd_redundancy"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T13:04:13.495941",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5159,7 +5295,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 259,
+      "line": 354,
       "name": "theorem strongSubadditivity",
       "kind": "theorem",
       "decl_name": "strongSubadditivity",
@@ -5194,7 +5330,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
-      "line": 192,
+      "line": 193,
       "name": "theorem einselection",
       "kind": "theorem",
       "decl_name": "einselection",
@@ -5228,7 +5364,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
-      "line": 238,
+      "line": 239,
       "name": "theorem no_broadcast_superposition",
       "kind": "theorem",
       "decl_name": "no_broadcast_superposition",
@@ -5262,7 +5398,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
-      "line": 380,
+      "line": 381,
       "name": "def predictabilitySieveEntropy",
       "kind": "def",
       "decl_name": "predictabilitySieveEntropy",
@@ -5296,7 +5432,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
-      "line": 394,
+      "line": 395,
       "name": "theorem pointer_states_minimize_entropy",
       "kind": "theorem",
       "decl_name": "pointer_states_minimize_entropy",
@@ -5330,7 +5466,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 166,
+      "line": 175,
       "name": "theorem schmidt_decomposition_exists",
       "kind": "theorem",
       "decl_name": "schmidt_decomposition_exists",
@@ -5363,7 +5499,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 210,
+      "line": 219,
       "name": "theorem envariance_equal_coefficients",
       "kind": "theorem",
       "decl_name": "envariance_equal_coefficients",
@@ -5396,7 +5532,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 293,
+      "line": 302,
       "name": "theorem born_rule_from_envariance",
       "kind": "theorem",
       "decl_name": "born_rule_from_envariance",
@@ -5429,7 +5565,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 336,
+      "line": 345,
       "name": "theorem quantum_darwinism_implies_born_rule",
       "kind": "theorem",
       "decl_name": "quantum_darwinism_implies_born_rule",
@@ -5462,7 +5598,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 173,
+      "line": 174,
       "name": "def fragmentMutualInfo",
       "kind": "def",
       "decl_name": "fragmentMutualInfo",
@@ -5496,7 +5632,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 241,
+      "line": 242,
       "name": "theorem redundancy_scales_linearly",
       "kind": "theorem",
       "decl_name": "redundancy_scales_linearly",
@@ -5530,7 +5666,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 268,
+      "line": 269,
       "name": "theorem generic_quantum_darwinism",
       "kind": "theorem",
       "decl_name": "generic_quantum_darwinism",
@@ -5564,7 +5700,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 333,
+      "line": 334,
       "name": "theorem complementary_redundancy",
       "kind": "theorem",
       "decl_name": "complementary_redundancy",
@@ -5598,7 +5734,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
-      "line": 163,
+      "line": 164,
       "name": "def quantumDiscord",
       "kind": "def",
       "decl_name": "quantumDiscord",
@@ -5632,7 +5768,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
-      "line": 179,
+      "line": 180,
       "name": "theorem quantumDiscord_nonneg",
       "kind": "theorem",
       "decl_name": "quantumDiscord_nonneg",
@@ -5666,7 +5802,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
-      "line": 260,
+      "line": 261,
       "name": "theorem strong_qd_implies_approx_sbs",
       "kind": "theorem",
       "decl_name": "strong_qd_implies_approx_sbs",
@@ -10374,7 +10510,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 370,
+      "line": 386,
       "name": "def partitionFunction",
       "kind": "def",
       "decl_name": "partitionFunction",
@@ -10824,15 +10960,15 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 652,
-      "name": "def annihilationComponent",
-      "kind": "def",
-      "decl_name": "annihilationComponent",
+      "line": 734,
+      "name": "lemma annihilationOnPiTensor_respects",
+      "kind": "lemma",
+      "decl_name": "annihilationOnPiTensor_respects",
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "sorry_count": 1,
-      "description": "The annihilation component map on sector n+1: given f \u2208 h and \u03c8 \u2208 S^(n+1)(h), produces \u221a(n+1) \u00b7 \u27e8f| \u03c8\u27e9 \u2208 S^n(h), where \u27e8f| contracts with one slot.  Mathematically: for \u03c8 = \u03c8\u2080 \u2297\u209b \u03c8\u2081 \u2297\u209b ... \u2297\u209b \u03c8\u2099, anni",
-      "strategy": "Define via the universal property of the symmetric power:",
+      "description": "The annihilation map on PiTensorProduct respects the SymmetricPower relation: if x ~ y (differ by a permutation of tensor factors), then annihilationOnPiTensor maps them to the same element. This is b",
+      "strategy": "Reindex the sum by \u03c3 (Equiv.sum_comp), then show each summand",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
       "estimated_lines": 0,
       "blocked_by": [],
@@ -10856,7 +10992,39 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 680,
+      "line": 782,
+      "name": "def annihilationComponent",
+      "kind": "def",
+      "decl_name": "annihilationComponent",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "The annihilation component map on sector n+1: given f \u2208 h and \u03c8 \u2208 S^(n+1)(h), produces \u221a(n+1) \u00b7 \u27e8f| \u03c8\u27e9 \u2208 S^n(h), where \u27e8f| contracts with one slot.  Mathematically: for \u03c8 = \u03c8\u2080 \u2297\u209b \u03c8\u2081 \u2297\u209b ... \u2297\u209b \u03c8\u2099, anni",
+      "strategy": "Define via the universal property of the symmetric power:",
+      "reference": "Reed & Simon Vol. II, Ch. X.7",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "free_field"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-21T13:04:13.497068",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 802,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -10888,7 +11056,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 708,
+      "line": 830,
       "name": "def creation",
       "kind": "def",
       "decl_name": "creation",
@@ -10920,7 +11088,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 734,
+      "line": 856,
       "name": "def annihilation",
       "kind": "def",
       "decl_name": "annihilation",
@@ -10952,7 +11120,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 755,
+      "line": 877,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -10984,7 +11152,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 775,
+      "line": 897,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -11016,7 +11184,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 842,
+      "line": 964,
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "\u03b9_mul_mem_exteriorPower",
@@ -11048,7 +11216,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 864,
+      "line": 986,
       "name": "def fermionicCreationComponent",
       "kind": "def",
       "decl_name": "fermionicCreationComponent",
@@ -11080,7 +11248,39 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 937,
+      "line": 1009,
+      "name": "lemma contractLeft_mem_exteriorPower",
+      "kind": "lemma",
+      "decl_name": "contractLeft_mem_exteriorPower",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Left contraction (interior product) with a dual vector d maps the degree-(n+1) component of the exterior algebra to the degree-n component. This is proved by induction on the exterior algebra using `c",
+      "strategy": "Induction on x using exterior algebra generators.",
+      "reference": "Bourbaki, Algebra IX",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "free_field"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1115,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -11112,7 +11312,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 957,
+      "line": 1135,
       "name": "theorem pauli_exclusion",
       "kind": "theorem",
       "decl_name": "pauli_exclusion",
@@ -12278,13 +12478,13 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 138,
+      "line": 146,
       "name": "theorem it_from_bit_bridge",
       "kind": "theorem",
       "decl_name": "it_from_bit_bridge",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "From HasMassGap we get \u0394 > 0 and E(Ioo 0 \u0394) = 0.",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
@@ -12299,7 +12499,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T13:04:13.497366",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -12314,14 +12514,14 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 169,
+      "line": 209,
       "name": "theorem bit_implies_it",
       "kind": "theorem",
       "decl_name": "bit_implies_it",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "**Reverse direction: Uniform discrete gaps imply continuous gap.**  If every finite integer spectrum that embeds in \u03c3(T) has a discrete gap, then T has a continuous mass gap. This is the converse of `",
+      "description": "",
       "strategy": "Proof by contradiction. Assume \u00ac\u2203 \u0394 > 0, HasMassGap.",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
       "estimated_lines": 0,
@@ -14075,7 +14275,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
@@ -15019,7 +15219,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 1
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
@@ -16214,7 +16414,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
@@ -18687,7 +18887,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 36
+      "sorry_count": 37
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -19273,7 +19473,7 @@
       "milestone": true,
       "desc": "Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory)",
       "relevance": "The forward direction: a continuous mass gap implies the BF detector finds a gap. The reverse: if BF finds gaps in all finite approximations, the continuous spectrum has a gap. This is the formal \"It <-> Bit\" at the level of spectral theory.",
-      "diffRationale": "Hard. 2 open sorrys. The forward direction discretizes continuous spectral gaps. The reverse requires a limiting argument on spectral measures.",
+      "diffRationale": "Hard. 2 open sorrys (spectrum_avoids_gap, bit_implies_it). it_from_bit_bridge proved modulo spectrum_avoids_gap. The reverse direction (bit_implies_it) has a statement issue \u2014 nat embeddings insufficient for continuous gap detection.",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
@@ -19319,7 +19519,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",

@@ -64,6 +64,7 @@ This is Wheeler's thesis made rigorous at the level of
 
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
@@ -228,3 +229,10 @@ theorem bit_implies_it (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
   -- DEPENDENCIES: spectral_theorem (SpectralTheorem.lean)
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry it_from_bit_bridge
+end PhysProof
+-- ============================================================

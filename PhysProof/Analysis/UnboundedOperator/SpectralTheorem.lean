@@ -1102,5 +1102,6 @@ namespace PhysProof
 -- assert_no_sorry functionalCalculus_polynomial  -- skip: transitive sorry
 assert_no_sorry tendsto_product_tfc
 assert_no_sorry functionalCalculus_comp
+assert_no_sorry spectral_theorem
 end PhysProof
 -- ============================================================

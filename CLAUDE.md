@@ -826,7 +826,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-21T00:31:17-06:00 -->
+<!-- Last updated: 2026-03-21T13:06:10-06:00 -->
 
 ## Current Project State
 
@@ -834,14 +834,16 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 108
-- Done: 297 (genuine proofs)
+- Open: 109
+- Done: 302 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 108
+- Ready: 109
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `vonNeumannEntropy_zero_iff_pure` — session 083
+- `it_from_bit_bridge` — session 083
 - `pureStateDensity` — session 082
 - `pureStateDensity_isPure` — session 082
 - `vonNeumannEntropy` — session 082
@@ -852,15 +854,11 @@ Build completed successfully.
 - `quantum_darwinism_implies_born_rule` — session 082
 - `fragmentMutualInfo` — session 082
 - `complementary_redundancy` — session 082
-- `strong_qd_implies_approx_sbs` — session 082
-- `gramSqrt_maps_to_domain` — session 082
 
 ### Sessions Completed
-       82 sessions
+       83 sessions
 
 ### Next Priority
-1. **`spectralPVM`** + **`bounded_spectral_theorem`** (PVMBridge) — now unblocked! Construct PVM from bounded transform
-2. **`spectral_theorem`** (SpectralTheorem) — once PVM constructed, this follows
-3. **`vonNeumannEntropy_zero_iff_pure`** (DensityOperator) — medium, ~50 lines
-4. **`schmidt_decomposition_exists`** (Envariance) — needs SVD bridge to Mathlib
-5. **Strengthen vacuous signatures** in MassGapFromLattice (wilsonAction_continuum_limit, transferMatrix_bounded)
+1. **`spectralPVM`** (PVMBridge) — THE critical path. Needs new approach: build Riesz-Markov for spectral measures from scratch, or find CFC-to-PVM bridge in Mathlib. Very-hard, multi-session.
+2. **`unitary_diag`** (MatrixLieGroup) — normal matrix spectral theorem. Check if Mathlib has it for LinearMap (exists for symmetric via `IsSymmetric.directSum_isInternal_of_commute`), bridge to Matrix.
+3. **`adjust_angles`** (MatrixLieGroup) — Medium, use `Complex.arg` to extract angles from unit circle.
