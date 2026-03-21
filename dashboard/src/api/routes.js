@@ -134,6 +134,11 @@ export async function handleApiRequest(request, env, path, url) {
         return Response.json(refs, { headers: apiHeaders });
       }
 
+      if (path === "/api/narratives") {
+        const narratives = await env.PHYSPROOF.get("narratives", "json") || { files: {} };
+        return Response.json(narratives, { headers: apiHeaders });
+      }
+
       if (path === "/api/history") {
         const history = await env.PHYSPROOF.get("history", "json") || [];
         return Response.json(history, { headers: apiHeaders });
@@ -162,6 +167,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.fun100) await env.PHYSPROOF.put("fun100-done", body.fun100);
         if (body.crazy200) await env.PHYSPROOF.put("crazy200-done", body.crazy200);
         if (body.references) await env.PHYSPROOF.put("references", JSON.stringify(body.references));
+        if (body.narratives) await env.PHYSPROOF.put("narratives", JSON.stringify(body.narratives));
         await env.PHYSPROOF.put("last-sync", new Date().toISOString());
         const history = await env.PHYSPROOF.get("history", "json") || [];
         const stats = body.sorry_db?.stats || {};

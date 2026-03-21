@@ -99,6 +99,11 @@ if os.path.isfile('.references-db'):
     with open('.references-db') as f:
         references = json.load(f)
 
+narratives = {}
+if os.path.isfile('.narratives-db'):
+    with open('.narratives-db') as f:
+        narratives = json.load(f)
+
 payload = {
     'sorry_db': sorry_db,
     'audit': audit_db,
@@ -109,6 +114,7 @@ payload = {
     'fun100': fun100,
     'crazy200': crazy200,
     'references': references,
+    'narratives': narratives,
 }
 with open(os.environ['PAYLOAD_FILE'], 'w') as f:
     json.dump(payload, f)
