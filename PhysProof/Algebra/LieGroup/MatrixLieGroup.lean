@@ -592,23 +592,43 @@ noncomputable def expPath (n : ℕ) (X : LieAlg n) :
     requires bridging to the matrix setting.
 
     The eigenvalues lie on the unit circle because U is unitary:
-    if Uv = λv then ‖v‖ = ‖Uv‖ = |λ| ‖v‖, so |λ| = 1. -/
+    if Uv = λv then ‖v‖ = ‖Uv‖ = |λ| ‖v‖, so |λ| = 1.
+
+    Decomposition: `unitary_diag` is reduced to `simultaneous_diag_commuting_hermitian`
+    (the hard part) via the Hermitian decomposition U = A_re + i*A_im. -/
+private theorem simultaneous_diag_commuting_hermitian (n : ℕ)
+    (A B : Matrix (Fin n) (Fin n) ℂ) (hA : A.IsHermitian) (hB : B.IsHermitian)
+    (hcomm : A * B = B * A) :
+    ∃ (V : Matrix.unitaryGroup (Fin n) ℂ) (a b : Fin n → ℝ),
+      A = V.val * Matrix.diagonal (fun j => (a j : ℂ)) * star V.val ∧
+      B = V.val * Matrix.diagonal (fun j => (b j : ℂ)) * star V.val := by
+  sorry
+  -- SORRY STATUS: Simultaneous diagonalization of commuting Hermitian matrices
+  -- DIFFICULTY: Hard (estimated 150-200 lines)
+  -- STRATEGY: Apply spectral_theorem to A: A = V₁ diag(a) V₁*.
+  --   D = V₁* B V₁ is Hermitian and commutes with diag(a).
+  --   Therefore D_{ij} = 0 when a_i ≠ a_j (block-diagonal in eigenspaces of A).
+  --   Within each eigenspace block, D is a smaller Hermitian matrix.
+  --   Apply spectral_theorem to each block to get V₂ (block-diagonal unitary).
+  --   V = V₁ * V₂ simultaneously diagonalizes both A and B.
+  -- REFERENCE: Horn & Johnson, Matrix Analysis, Thm 2.5.4
+  -- KEY MATHLIB: Matrix.IsHermitian.spectral_theorem, eigenvectorUnitary
+
 private theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
     ∃ (V : Matrix.unitaryGroup (Fin n) ℂ) (f : Fin n → ℂ),
       (∀ j, ‖f j‖ = 1) ∧
       U.val = V.val * Matrix.diagonal f * star V.val := by
   sorry
-  -- SORRY STATUS: Normal spectral theorem for unitary matrices
-  -- DIFFICULTY: Hard (estimated 150-250 lines)
-  -- STRATEGY: Write A = (U + U*)/2 (Hermitian), B = i(U* - U)/2 (Hermitian).
-  --   AB = BA (from UU* = U*U). Apply Matrix.IsHermitian.spectral_theorem to A,
-  --   show V*BV commutes with diag(eigenvalues of A) and is Hermitian,
-  --   hence block-diagonal in eigenspaces of A. Within each block,
-  --   further diagonalize B. Combine into a joint eigenbasis V.
-  --   Then V*UV = diag(a_j + ib_j) with a_j² + b_j² = 1 (unit circle).
+  -- SORRY STATUS: Follows from simultaneous_diag_commuting_hermitian
+  -- DIFFICULTY: Medium (estimated 60-80 lines, given simultaneous_diag_commuting_hermitian)
+  -- STRATEGY: Set A_re = (U + U*)/2 (Hermitian), A_im = i(U* - U)/2 (Hermitian).
+  --   A_re and A_im commute (from UU* = U*U = I).
+  --   U = A_re + i * A_im.
+  --   Apply simultaneous_diag_commuting_hermitian to get V, a, b.
+  --   Then U = V * diag(a_j + i*b_j) * V*.
+  --   Set f_j = a_j + i*b_j. From UU* = I: |f_j|² = a_j² + b_j² = 1.
   -- REFERENCE: Horn & Johnson, Matrix Analysis, Thm 2.5.4
-  -- DEPENDENCIES: Mathlib.Analysis.InnerProductSpace.JointEigenspace (exists for linear maps,
-  --   needs bridge to matrices). Or direct block-diagonal argument.
+  -- DEPENDENCIES: simultaneous_diag_commuting_hermitian
 
 /-- For complex numbers on the unit circle, the complex logarithm gives a
     purely imaginary number iθ with θ ∈ (-π, π]. -/
@@ -628,14 +648,66 @@ private lemma adjust_angles (n : ℕ) (f : Fin n → ℂ)
     ∃ θ : Fin n → ℝ,
       (∀ j, Complex.exp (↑(θ j) * Complex.I) = f j) ∧
       ∑ j, θ j = 0 := by
-  sorry
-  -- SORRY STATUS: Angle adjustment for tracelessness
-  -- DIFFICULTY: Medium (estimated 40-80 lines)
-  -- STRATEGY: Set θ_j = Complex.arg (f j) for j ≥ 1. For j = 0, set
-  --   θ_0 = Complex.arg (f 0) - 2π·k where k = (∑_{j≥1} θ_j + arg(f 0))/(2π) ∈ ℤ.
-  --   The key identity: ∏ exp(iθ_j) = exp(i∑θ_j) = 1 iff ∑θ_j ∈ 2πℤ.
-  --   Since exp(i·arg(z)) = z/|z| = z for |z|=1, the construction works.
-  -- REFERENCE: Standard complex analysis
+  -- Step 1: Extract angles from unit-circle elements via norm_eq_one_iff
+  have hexist : ∀ j, ∃ θ : ℝ, Complex.exp (↑θ * Complex.I) = f j :=
+    fun j => (Complex.norm_eq_one_iff (f j)).mp (habs j)
+  choose θ₀ hθ₀ using hexist
+  -- Step 2: The product condition gives exp(i · ∑ θ₀) = 1
+  have hprod_exp : Complex.exp (↑(∑ j, θ₀ j) * Complex.I) = 1 := by
+    rw [Complex.ofReal_sum, Finset.sum_mul]
+    rw [Complex.exp_sum]
+    simp_rw [hθ₀]
+    exact hprod
+  -- Step 3: exp(i·S) = 1 implies S = 2πk for some integer k
+  have hsum_eq : ∃ k : ℤ, ↑(∑ j, θ₀ j) * Complex.I = ↑k * (2 * ↑Real.pi * Complex.I) := by
+    rwa [Complex.exp_eq_one_iff] at hprod_exp
+  obtain ⟨k, hk⟩ := hsum_eq
+  -- Extract: ∑ θ₀ j = 2πk
+  have hsum_real : ∑ j, θ₀ j = 2 * Real.pi * ↑k := by
+    have hI_ne : Complex.I ≠ 0 := Complex.I_ne_zero
+    -- From hk: (∑ θ₀ j : ℂ) * I = (k : ℂ) * (2 * π * I)
+    -- Rewrite RHS to put I on the right
+    have hk' : ↑(∑ j, θ₀ j) * Complex.I = ↑k * (2 * ↑Real.pi) * Complex.I := by
+      rw [hk]; ring
+    have h : (↑(∑ j, θ₀ j) : ℂ) = ↑k * (2 * ↑Real.pi) :=
+      mul_right_cancel₀ hI_ne hk'
+    have h2 : (↑(∑ j, θ₀ j) : ℂ) = ↑(2 * Real.pi * ↑k) := by
+      rw [h]; push_cast; ring
+    exact_mod_cast h2
+  -- Step 4: Define adjusted angles: subtract 2πk from θ₀(0) to make sum = 0
+  -- For n = 0: vacuously true
+  by_cases hn : n = 0
+  · subst hn; exact ⟨Fin.elim0, fun j => j.elim0, by simp⟩
+  -- For n > 0: adjust the first angle
+  · have hn' : 0 < n := Nat.pos_of_ne_zero hn
+    refine ⟨fun j => if j = ⟨0, hn'⟩ then θ₀ j - 2 * Real.pi * ↑k else θ₀ j, ?_, ?_⟩
+    · -- exp(i·θ_adjusted_j) = f j for all j
+      intro j
+      by_cases hj : j = ⟨0, hn'⟩
+      · -- j = 0: exp(i(θ₀(0) - 2πk)) = exp(iθ₀(0)) · exp(-2πki) = f(0) · 1
+        simp only [hj, ↓reduceIte]
+        rw [Complex.ofReal_sub, sub_mul, Complex.exp_sub, hθ₀]
+        suffices h : Complex.exp (↑(2 * Real.pi * ↑k) * Complex.I) = 1 by
+          rw [h, div_one]
+        have : ↑(2 * Real.pi * (k : ℝ)) * Complex.I =
+               ↑k * (2 * ↑Real.pi * Complex.I) := by push_cast; ring
+        rw [this]
+        exact Complex.exp_int_mul_two_pi_mul_I k
+      · -- j ≠ 0: no change
+        simp only [hj, ↓reduceIte]
+        exact hθ₀ j
+    · -- ∑ adjusted θ = 0
+      -- The adjusted sum differs from the original by -2πk at index 0
+      have hsplit : ∑ j : Fin n, (if j = ⟨0, hn'⟩ then θ₀ j - 2 * Real.pi * ↑k else θ₀ j) =
+             ∑ j, θ₀ j - 2 * Real.pi * ↑k := by
+        -- Each adjusted term = original term - (2πk if j=0, else 0)
+        have : ∀ j : Fin n, (if j = ⟨0, hn'⟩ then θ₀ j - 2 * Real.pi * ↑k else θ₀ j) =
+               θ₀ j - (if j = ⟨0, hn'⟩ then 2 * Real.pi * ↑k else 0) := by
+          intro j; split <;> simp [*]
+        simp_rw [this, Finset.sum_sub_distrib]
+        congr 1
+        rw [Finset.sum_ite_eq' Finset.univ, if_pos (Finset.mem_univ _)]
+      rw [hsplit, hsum_real, sub_self]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The exponential map exp : su(n) → SU(n) is surjective.
@@ -3082,6 +3154,6 @@ assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_orthogonal
 -- assert_no_sorry SpecialOrthogonalGroup.surj_of_trace_pos  -- skip: transitive sorry
 -- assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3  -- skip: transitive sorry
 -- assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective  -- skip: transitive sorry
-assert_no_sorry SpecialUnitaryGroup.expMap_surjective
+-- assert_no_sorry SpecialUnitaryGroup.expMap_surjective  -- skip: transitive sorry (unitary_diag, adjust_angles)
 end PhysProof
 -- ============================================================

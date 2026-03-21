@@ -1012,13 +1012,15 @@ private lemma contractLeft_mem_exteriorPower (d : Module.Dual ℂ h) (n : ℕ)
     (⋀[ℂ]^n h : Submodule ℂ (ExteriorAlgebra ℂ h)) := by
   sorry
   -- SORRY STATUS: Grading preservation for Clifford contraction on exterior algebra
-  -- DIFFICULTY: medium
-  -- STRATEGY: Induction on x using exterior algebra generators.
-  --   Base: contractLeft d (ι a₀ * ... * ι aₙ) reduces via contractLeft_ι_mul
-  --   to d(a₀) • (ι a₁ * ... * ι aₙ) - ι a₀ * contractLeft d (ι a₁ * ... * ι aₙ).
-  --   By induction, contractLeft d (ι a₁ * ... * ι aₙ) ∈ ⋀^(n-1) h,
-  --   so ι a₀ * contractLeft d (...) ∈ ⋀^n h (by GradedMul), and the scalar term
-  --   d(a₀) • (ι a₁ * ... * ι aₙ) ∈ ⋀^n h. The sum is in ⋀^n h.
+  -- DIFFICULTY: medium (estimated 40-60 lines)
+  -- STRATEGY (VERIFIED): Induction on k, prove ∀ k, y ∈ ι.range^(k+1) → d⌋y ∈ ι.range^k.
+  --   Base (k=0): y = ι c, d⌋(ι c) = d(c) • 1 - ι c * 0 = d(c) ∈ ι.range^0 = ⊤.
+  --   Step (k+1→k+2): y ∈ ι.range * ι.range^(k+1), use Submodule.mul_induction_on.
+  --     For generator (ι c) * b: d⌋(ι c * b) = d(c) • b - ι c * (d⌋b)
+  --     by contractLeft_ι_mul. d(c) • b ∈ ι.range^(k+1) (smul_mem), and
+  --     ι c * (d⌋b) ∈ ι.range * ι.range^k = ι.range^(k+1) by IH (mul_mem_mul).
+  -- BLOCKER: Submodule ℂ (ExteriorAlgebra ℂ h) lacks HPow instance from
+  --   Algebra.Operations despite ExteriorAlgebra being an Algebra. Likely import issue.
   -- REFERENCE: Bourbaki, Algebra IX
 
 /-- The fermionic annihilation component map on sector n+1: given f ∈ h and ψ ∈ Λ^(n+1)(h),

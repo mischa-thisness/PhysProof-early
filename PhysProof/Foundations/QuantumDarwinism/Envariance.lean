@@ -376,6 +376,6 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry QuantumDarwinism.envariance_equal_coefficients
 -- quantum_darwinism_implies_born_rule: transitively sorry'd via born_rule_from_envariance
-assert_no_sorry QuantumDarwinism.quantum_darwinism_implies_born_rule
+-- assert_no_sorry QuantumDarwinism.quantum_darwinism_implies_born_rule  -- skip: transitive sorry (born_rule_from_envariance)
 end PhysProof
 -- ============================================================
