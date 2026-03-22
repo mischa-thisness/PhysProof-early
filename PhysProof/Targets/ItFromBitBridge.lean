@@ -68,8 +68,6 @@ import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
-noncomputable section
-
 namespace PhysProof
 
 open Set
