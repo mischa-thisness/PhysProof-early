@@ -78,8 +78,6 @@ TEXTBOOK: Jost, Riemannian Geometry and Geometric Analysis (7th ed., 2017)
   "Section 4.1: Differential forms and the Hodge star. Clean construction via oriented orthonormal bases and the volume form."
 -/
 
-noncomputable section
-
 namespace PhysProof
 
 open scoped Module
@@ -221,7 +219,7 @@ lemma shuffleSign_mul_shuffleSign_compl (n : ℕ)
     maps each basis element `e_S` (indexed by subset S) to `shuffleSign(S) * e_{S^c}` and
     extends by linearity. The `vol` parameter is included in the API for future generality
     but the current implementation uses the canonical volume form determined by the ONB. -/
-def hodgeStar (n : ℕ) (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+noncomputable def hodgeStar (n : ℕ) (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] (hdim : Module.finrank ℝ V = n)
     (_vol : ExteriorAlgebra ℝ V) :
     ExteriorAlgebra ℝ V →ₗ[ℝ] ExteriorAlgebra ℝ V :=
@@ -333,7 +331,7 @@ codifferential.
 
 Reference: Warner, Foundations of Differentiable Manifolds and Lie Groups, Ch. 6;
 Nakahara, Geometry, Topology and Physics, Section 7.9. -/
-def codifferential (n : ℕ) (V : Type*) [NormedAddCommGroup V]
+noncomputable def codifferential (n : ℕ) (V : Type*) [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     (hdim : Module.finrank ℝ V = n)
     (vol : ExteriorAlgebra ℝ V)

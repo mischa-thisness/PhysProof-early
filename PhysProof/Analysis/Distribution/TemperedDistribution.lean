@@ -87,8 +87,6 @@ TEXTBOOK: Strichartz, A Guide to Distribution Theory and Fourier Transforms, Wor
   "Accessible treatment of tempered distributions and their Fourier transforms in R^n"
 -/
 
-noncomputable section
-
 namespace PhysProof
 
 /-- A tempered distribution on ℝⁿ is a continuous linear functional
@@ -122,7 +120,7 @@ variable {n : ℕ}
 
 Point evaluation is continuous on Schwartz space because Schwartz seminorms
 control pointwise values: ‖f(x)‖ ≤ seminorm 0 0 f for all x. -/
-def delta (x₀ : EuclideanSpace ℝ (Fin n)) : TemperedDistribution n :=
+noncomputable def delta (x₀ : EuclideanSpace ℝ (Fin n)) : TemperedDistribution n :=
   (BoundedContinuousFunction.evalCLM ℝ x₀).comp
     (SchwartzMap.toBoundedContinuousFunctionCLM ℝ _ _)
 
@@ -173,7 +171,7 @@ private lemma ofFunction_integrable
 The integral converges because φ ∈ S(ℝⁿ) decreases faster than any
 polynomial while f grows at most polynomially. Continuity follows from
 seminorm estimates on S(ℝⁿ). -/
-def ofFunction (f : EuclideanSpace ℝ (Fin n) → ℝ) (hcont : Continuous f)
+noncomputable def ofFunction (f : EuclideanSpace ℝ (Fin n) → ℝ) (hcont : Continuous f)
     (hgrowth : ∃ (C : ℝ) (N : ℕ), ∀ x, ‖f x‖ ≤ C * (1 + ‖x‖) ^ N) :
     TemperedDistribution n :=
   let C := hgrowth.choose
@@ -270,7 +268,7 @@ def ofFunction (f : EuclideanSpace ℝ (Fin n) → ℝ) (hcont : Continuous f)
 Differentiation in the i-th coordinate direction is a continuous linear map
 on Schwartz space (Mathlib's `lineDerivOpCLM`), so the distributional derivative
 is defined by precomposition with its negation. -/
-def deriv (T : TemperedDistribution n) (i : Fin n) : TemperedDistribution n :=
+noncomputable def deriv (T : TemperedDistribution n) (i : Fin n) : TemperedDistribution n :=
   T.comp (-(LineDeriv.lineDerivOpCLM ℝ (SchwartzSpace n)
     (EuclideanSpace.single i (1 : ℝ))))
 
@@ -311,13 +309,13 @@ abbrev MathTemperedDistributionC (n : ℕ) : Type :=
 
 Defined by duality: ⟨𝓕T, φ⟩ = ⟨T, 𝓕φ⟩ for φ ∈ 𝓢(ℝⁿ, ℂ).
 This is sorry-free, using Mathlib's `instFourierTransform` instance. -/
-def MathTemperedDistributionC.fourier {n : ℕ}
+noncomputable def MathTemperedDistributionC.fourier {n : ℕ}
     (T : MathTemperedDistributionC n) : MathTemperedDistributionC n :=
   FourierTransform.fourier T
 
 /-- The inverse Fourier transform on complex tempered distributions.
 Sorry-free via Mathlib. -/
-def MathTemperedDistributionC.fourierInv {n : ℕ}
+noncomputable def MathTemperedDistributionC.fourierInv {n : ℕ}
     (T : MathTemperedDistributionC n) : MathTemperedDistributionC n :=
   FourierTransform.fourierInv T
 

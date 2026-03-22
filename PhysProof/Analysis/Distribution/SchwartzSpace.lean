@@ -68,8 +68,6 @@ PAPER: Schwartz, Theorie des distributions, Hermann 1950-1951
   "Original systematic development of distribution theory and the Schwartz space"
 -/
 
-noncomputable section
-
 namespace PhysProof
 
 /-- The Schwartz space S(ℝⁿ) of rapidly decreasing smooth functions.
@@ -89,7 +87,7 @@ in this topology iff all derivatives converge uniformly with polynomial
 weights. This is strictly finer than any single Lp topology.
 
 This instance is inherited from Mathlib's `SchwartzMap` topology. -/
-instance (n : ℕ) : TopologicalSpace (SchwartzSpace n) :=
+noncomputable instance (n : ℕ) : TopologicalSpace (SchwartzSpace n) :=
   inferInstance
 
 /-- Schwartz functions on ℝⁿ form an additive commutative group.
@@ -97,7 +95,7 @@ instance (n : ℕ) : TopologicalSpace (SchwartzSpace n) :=
 Pointwise addition and negation preserve rapid decrease and smoothness,
 so S(ℝⁿ) is closed under these operations. This instance is inherited
 from Mathlib's `SchwartzMap`. -/
-instance (n : ℕ) : AddCommGroup (SchwartzSpace n) :=
+noncomputable instance (n : ℕ) : AddCommGroup (SchwartzSpace n) :=
   inferInstance
 
 /-- Schwartz functions on ℝⁿ form a module over ℝ.
@@ -106,7 +104,7 @@ Scalar multiplication (c * f)(x) = c * f(x) preserves rapid decrease and
 smoothness. Combined with the additive group structure, this makes S(ℝⁿ)
 a real topological vector space. This instance is inherited from Mathlib's
 `SchwartzMap`. -/
-instance (n : ℕ) : Module ℝ (SchwartzSpace n) :=
+noncomputable instance (n : ℕ) : Module ℝ (SchwartzSpace n) :=
   inferInstance
 
 /-- Schwartz functions are dense in Lp(ℝⁿ) for 1 ≤ p < ∞.

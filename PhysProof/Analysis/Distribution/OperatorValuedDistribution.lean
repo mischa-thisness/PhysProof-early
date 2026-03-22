@@ -86,8 +86,6 @@ TEXTBOOK: Bogolubov, Logunov, Oksak & Todorov, General Principles of Quantum Fie
   "Ch. 7-9: detailed treatment of operator-valued distributions and Wightman functions"
 -/
 
-noncomputable section
-
 namespace PhysProof
 
 /-- An operator-valued tempered distribution on a Hilbert space H.

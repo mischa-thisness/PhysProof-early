@@ -73,8 +73,6 @@ TEXTBOOK: Nakahara, Geometry, Topology and Physics (2nd ed., 2003)
   "Section 10.5: Gauge transformations. The transformation law A -> g^{-1}Ag + g^{-1}dg and gauge invariance of the Yang-Mills action."
 -/
 
-noncomputable section
-
 namespace PhysProof
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -557,8 +555,6 @@ theorem gribov_no_global_gauge
   -- ESTIMATED EFFORT: Research-level (open formalization problem)
 
 end PhysProof
-
-end
 
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
