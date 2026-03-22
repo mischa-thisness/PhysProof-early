@@ -860,35 +860,81 @@ theorem generator_isClosed : S.generator.IsClosed := by
 
 end C0Semigroup
 
+/-- **Hille-Yosida: Forward direction.**
+
+If A generates a C₀-contraction semigroup T(t), then:
+1. A is closed (proved in `generator_isClosed`)
+2. For all r > 0, r ∈ ρ(A) with resolvent given by the Laplace transform:
+   R(r,A)x = ∫₀^∞ e^{-rt} T(t)x dt
+
+The resolvent bound ‖R(r,A)‖ ≤ 1/r follows from the contraction property
+‖T(t)‖ ≤ 1 and direct estimation of the integral.
+
+Reference: Pazy, *Semigroups of Linear Operators*, Theorem 1.3.1 (→). -/
+theorem hille_yosida_forward (A : UnboundedOperator H)
+    (S : C0Semigroup H) (hcontr : S.IsContraction)
+    (hgraph : (S.generator.graph : Set (H × H)) = (A.graph : Set (H × H))) :
+    A.IsClosed ∧ ∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet := by
+  sorry
+  -- SORRY STATUS: Hille-Yosida forward direction
+  -- DIFFICULTY: hard (estimated 300-400 lines)
+  -- STRATEGY: A is closed since generator is closed (generator_isClosed) and graphs are equal.
+  --   For the resolvent: define R(r)x = ∫₀^∞ e^{-rt} T(t)x dt (Bochner integral).
+  --   Integrability: ‖e^{-rt}T(t)x‖ ≤ e^{-rt}‖x‖ (contraction).
+  --   Bound: ‖R(r)x‖ ≤ (1/r)‖x‖.
+  --   Show R(r) is the inverse of (A - rI): for x ∈ D(A), use integral identity
+  --   and closedness to verify (A - r)R(r) = I and R(r)(A - r) = I on D(A).
+  -- REFERENCE: Pazy, Theorem 1.3.1 (→)
+
+/-- **Hille-Yosida: Reverse direction.**
+
+If A is closed, densely defined, and (0,∞) ⊆ ρ(A) with the resolvent bound
+‖R(r,A)‖ ≤ 1/r, then A generates a C₀-contraction semigroup.
+
+The construction uses the Yosida approximation:
+  A_n = n A R(n, A) = n²R(n, A) - nI
+These are bounded operators with:
+- A_n → A on D(A) (strong convergence)
+- ‖e^{tA_n}‖ ≤ 1 (contraction property)
+- T_n(t) := e^{tA_n} → T(t) strongly, where T is the desired semigroup
+
+Reference: Pazy, *Semigroups of Linear Operators*, Theorem 1.3.1 (←). -/
+theorem hille_yosida_reverse (A : UnboundedOperator H)
+    (hclosed : A.IsClosed)
+    (hres : ∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet) :
+    ∃ (S : C0Semigroup H), S.IsContraction ∧
+      (S.generator.graph : Set (H × H)) = (A.graph : Set (H × H)) := by
+  sorry
+  -- SORRY STATUS: Hille-Yosida reverse direction (Yosida approximation)
+  -- DIFFICULTY: very-hard (estimated 500-600 lines)
+  -- STRATEGY: Yosida approximation:
+  --   1. Define A_n = n²R(n,A) - nI (bounded operators)
+  --   2. Show ‖e^{tA_n}‖ ≤ 1 for all t ≥ 0
+  --   3. Show A_n x → Ax for x ∈ D(A)
+  --   4. Show T_n(t)x = e^{tA_n}x converges for each x (Cauchy from step 3)
+  --   5. Define T(t)x = lim T_n(t)x
+  --   6. Verify T is a C₀-contraction semigroup
+  --   7. Show generator of T equals A (using closedness + step 3)
+  --   Key Mathlib tools: NormedRing.exp, exp_add, opNorm_exp_le
+  -- REFERENCE: Pazy, Theorem 1.3.1 (←)
+  -- ESTIMATED EFFORT: 3-5 weeks
+
 /-- **The Hille-Yosida Theorem.**
 
 A closed, densely defined operator A on a Hilbert space generates a
 C₀-contraction semigroup if and only if:
 1. A is closed and densely defined
 2. For all real r > 0, r ∈ ρ(A) (the resolvent set)
-3. ‖R(r, A)‖ ≤ 1/r for all r > 0
-
-This characterizes exactly which operators generate well-posed
-evolution equations du/dt = Au. -/
+3. ‖R(r, A)‖ ≤ 1/r for all r > 0 -/
 theorem hille_yosida :
     ∀ (A : UnboundedOperator H),
     (∃ (S : C0Semigroup H), S.IsContraction ∧
       (S.generator.graph : Set (H × H)) = (A.graph : Set (H × H))) ↔
     (A.IsClosed ∧
      ∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet) := by
-  sorry
-  -- SORRY STATUS: Hille-Yosida theorem -- major result
-  -- DIFFICULTY: very-hard (estimated 800+ lines fully formalized)
-  -- STRATEGY:
-  --   Forward: Given semigroup T(t), show R(r,A)x = integral_0^infty e^{-rt} T(t)x dt
-  --     converges for r > 0 and satisfies the resolvent bound ‖R(r,A)‖ <= 1/r.
-  --   Reverse: Construct semigroup via Yosida approximation:
-  --     A_n = nA R(n,A) (bounded operators), T_n(t) = e^{tA_n}
-  --     Show T_n(t)x -> T(t)x and the limit is a C₀-contraction semigroup.
-  --     Key estimates: ‖A_n x - Ax‖ -> 0 for x in D(A), ‖T_n(t)‖ <= 1.
-  -- REFERENCE: Pazy, Theorem 1.3.1 (https://doi.org/10.1007/978-1-4612-5561-1)
-  -- ESTIMATED EFFORT: 3-5 weeks
-  -- ESTIMATED EFFORT: 3-5 weeks
+  intro A
+  exact ⟨fun ⟨S, hcontr, hgraph⟩ => hille_yosida_forward A S hcontr hgraph,
+    fun ⟨hclosed, hres⟩ => hille_yosida_reverse A hclosed hres⟩
 
 /-- **Dissipative lower bound.** If A is dissipative (Re⟨Ax, x⟩ ≤ 0 for all x ∈ D(A)),
 then ‖(A - rI)x‖ ≥ r‖x‖ for all r > 0 and x ∈ D(A).

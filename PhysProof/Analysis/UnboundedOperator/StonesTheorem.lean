@@ -1317,6 +1317,50 @@ theorem StronglyContUnitaryGroup.generator_isSymmetric
   simp_rw [hkey] at h1
   exact tendsto_nhds_unique h1 h2
 
+/-- **Range(A + iI) = H for the generator of a unitary group.**
+
+For any z ∈ H, the vector w = -i ∫₀^∞ e^{-s} U(s)z ds lies in D(A)
+and satisfies (A - (-i))w = z, i.e., (A + i)w = z.
+
+The construction uses the Bochner integral of the exponentially decaying
+orbit t ↦ e^{-t} U(t)z. The key calculations:
+- Integrability: ‖e^{-t} U(t)z‖ = e^{-t}‖z‖ (unitarity), so integrable on (0,∞)
+- Domain membership: U(h)w - w = e^h ∫_h^∞ e^{-s}U(s)z ds - ∫_0^∞ = (e^h-1)∫_h^∞ - ∫_0^h
+  The difference quotient (U(h)w - w)/(ih) converges by FTC
+- Value: Aw = iw - z, so (A + i)w = z
+
+Reference: Reed & Simon Vol. I, Thm VIII.8 (reverse direction). -/
+theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective
+    (G : StronglyContUnitaryGroup H) :
+    Function.Surjective ((G.generator).shiftByScalar (-Complex.I)) := by
+  sorry
+  -- SORRY STATUS: Range(A + i) = H for unitary group generator
+  -- DIFFICULTY: hard (estimated 200-300 lines)
+  -- STRATEGY: For each z ∈ H, construct w = -i ∫₀^∞ e^{-s} U(s)z ds via Bochner
+  --   integral. Show w ∈ D(A) using the shift formula:
+  --   U(t)(∫₀^∞) = e^t ∫_t^∞, then the difference quotient (U(t)w-w)/(it)
+  --   converges to iw - z by FTC. Thus Aw = iw - z and (A+i)w = z.
+  --   Key Mathlib tools: exp_neg_integrableOn_Ioi, ContinuousLinearMap.integral_comp_comm,
+  --   intervalIntegral.integral_comp_add_left, FTC.
+  -- DEPS: Bochner integral of operator-valued functions (in Mathlib)
+  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
+
+/-- **Range(A - iI) = H for the generator of a unitary group.**
+
+Symmetric to `generator_shiftByScalarI_surjective`: for any z ∈ H,
+w = i ∫₀^∞ e^{-s} U(-s)z ds lies in D(A) and satisfies (A - i)w = z.
+
+Reference: Reed & Simon Vol. I, Thm VIII.8 (reverse direction). -/
+theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective
+    (G : StronglyContUnitaryGroup H) :
+    Function.Surjective ((G.generator).shiftByScalar Complex.I) := by
+  sorry
+  -- SORRY STATUS: Range(A - i) = H for unitary group generator
+  -- DIFFICULTY: hard (estimated 200-300 lines, symmetric to shiftByScalarI_surjective)
+  -- STRATEGY: Same as shiftByScalarI_surjective but with U(-s) and reversed sign:
+  --   w = i ∫₀^∞ e^{-s} U(-s)z ds, then Aw = -iw - z and (A-i)w = z.
+  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
+
 /-- **Stone's Theorem (Reverse Direction).**
 
 Every strongly continuous one-parameter unitary group has a self-adjoint
@@ -1328,8 +1372,9 @@ generator. The proof structure follows Reed & Simon Vol I, Theorem VIII.8:
 3. The preimage of z under (A ∓ iI) is constructed as ∓i ∫₀^∞ e^{∓t} U(t)z dt,
    using the Bochner integral against the decaying exponential.
 
-The domain density of the generator (currently sorry'd in the generator
-definition) is also required. -/
+The algebraic core: given Ran(A±i) = H and symmetry, for z ∈ D(A*) we find
+x₀ ∈ D(A) with (A+i)x₀ = A*z + iz, then show z - x₀ ⊥ Ran(A-i) = H,
+forcing z = x₀ ∈ D(A). -/
 theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) :
     (StronglyContUnitaryGroup.generator G).IsSelfAdjoint := by
   set A := G.generator
@@ -1343,37 +1388,86 @@ theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) :
       -- z ∈ D(A), so Az exists. For any x ∈ D(A), ⟨z, Ax⟩ = ⟨Az, x⟩ by symmetry
       refine ⟨A.toFun ⟨z, hz⟩, fun x => ?_⟩
       exact (G.generator_isSymmetric ⟨z, hz⟩ x).symm
-    · -- D(A*) ⊆ D(A): this is the hard direction, requires Range(A ± i) = H
-      -- For symmetric operators, D(A*) ⊆ D(A) iff Range(A + i) and Range(A - i) are
-      -- both dense (and closed, which follows from symmetry).
-      -- The key construction: for z ∈ D(A*), build the preimage of (A*z ∓ iz)
-      -- under (A ± i) using the Laplace-type integral ∓i∫₀^∞ e^{∓t} U(t) dt.
+    · -- D(A*) ⊆ D(A): requires Range(A ± i) = H (Reed & Simon VIII.3)
       intro hz
-      -- Step 1: For symmetric A, ‖(A ± i)x‖ ≥ ‖x‖, so Range(A ± i) is closed.
-      -- Step 2: Show Range(A + i) is dense by the Bochner integral construction:
-      --   For any x ∈ H, set y_+ := -i ∫₀^∞ e^{-s} U(s)x ds (Bochner integral)
-      --   Then y_+ ∈ D(A) and (A + i)y_+ = x.
-      --   The key calculation: the difference quotient
-      --     (U(t)y_+ - y_+)/(it)
-      --     = (1/it)(U(t)(-i∫₀^∞ e^{-s}U(s)x ds) - (-i∫₀^∞ ...))
-      --   converges to (i y_+ - x) / i = y_+ + ix (using the shift U(t)∫₀^∞ = e^t ∫_t^∞ trick).
-      --   So the generator limit gives Ay_+ = iy_+ - x,
-      --   hence (A+i)y_+ = iy_+ - x + iy_+ = x.
-      -- Step 3: Similarly Range(A - i) is dense.
-      -- Step 4: Since Range(A ± i) are closed and dense, they equal H.
-      -- Step 5: For z ∈ D(A*), write z as (A+i)x for some x ∈ D(A). Then
-      --   z ∈ D(A) follows from the surjectivity of (A+i).
-      --
-      -- The full proof requires Bochner integration of t ↦ e^{-t} U(t)z over [0,∞)
-      -- in the Hilbert space H, which is available in Mathlib but requires setting up
-      -- integrability, the shift formula, and passage to the limit.
-      sorry
-      -- SORRY STATUS: Reverse inclusion D(A*) ⊆ D(A) for unitary group generator
-      -- DIFFICULTY: very-hard
-      -- STRATEGY: Show Range(A ± i) = H using the integral construction
-      --   y_± = ∓i ∫₀^∞ e^{∓t} U(t)x dt, which lies in D(A) and satisfies
-      --   (A ± i)y_± = x. Then for z ∈ D(A*), decompose z using these preimages.
-      -- REFERENCE: Reed & Simon Vol I, Theorem VIII.8
+      -- hz : z ∈ A.adjointDomain, i.e., ∃ z*, ∀ x ∈ D(A), ⟨z, Ax⟩ = ⟨z*, x⟩
+      -- Extract the adjoint witness z* = A*z
+      obtain ⟨z_star, hz_star⟩ := hz
+      -- Step 1: Surjectivity of (A + iI) on D(A) → H
+      -- (Bochner integral construction: y = -i ∫₀^∞ e^{-s} U(s)x ds ∈ D(A), (A+i)y = x)
+      have hplus_surj : Function.Surjective (A.shiftByScalar (-Complex.I)) :=
+        G.generator_shiftByScalarI_surjective
+      -- Step 2: Surjectivity of (A - iI) on D(A) → H
+      have hminus_surj : Function.Surjective (A.shiftByScalar Complex.I) :=
+        G.generator_shiftByScalarNegI_surjective
+      -- Step 3: Since Ran(A + i) = H, find x₀ ∈ D(A) with (A + i)x₀ = z* + i·z
+      -- i.e., (A - (-i))x₀ = z* + i·z
+      obtain ⟨x₀, hx₀⟩ := hplus_surj (z_star + Complex.I • z)
+      -- (A - (-i))x₀ = A(x₀) - (-i)·x₀ = A(x₀) + i·x₀ = z* + iz
+      -- Step 4: Show z - x₀ ⊥ Ran(A - i), hence z = x₀ ∈ D(A)
+      -- Set v = z - ↑x₀
+      set v := z - (↑x₀ : H) with hv_def
+      -- Claim: v ⊥ Ran(A - iI), i.e., ⟨v, (A - i)w⟩ = 0 for all w ∈ D(A)
+      -- Since Ran(A - i) = H and v ⊥ Ran(A - i), v = 0, so z = ↑x₀ ∈ D(A).
+      suffices hv_zero : v = 0 by
+        rw [hv_def, sub_eq_zero] at hv_zero
+        rw [hv_zero]
+        exact x₀.property
+      -- Show v ⊥ Ran(A - iI) by computing ⟨v, (A - i)w⟩ for w ∈ D(A)
+      -- v = z - x₀, and:
+      -- ⟨v, (A - i)w⟩ = ⟨v, Aw⟩ - i⟨v, w⟩
+      -- ⟨z, Aw⟩ = ⟨z*, w⟩  (z ∈ D(A*), adjoint relation)
+      -- ⟨x₀, Aw⟩ = ⟨Ax₀, w⟩  (symmetry, since x₀ ∈ D(A))
+      -- So ⟨v, Aw⟩ = ⟨z*, w⟩ - ⟨Ax₀, w⟩
+      -- And (A + i)x₀ = z* + iz, so Ax₀ = z* + iz - ix₀ = z* + i(z - x₀) = z* + iv
+      -- Therefore ⟨Ax₀, w⟩ = ⟨z* + iv, w⟩ = ⟨z*, w⟩ + ⟨iv, w⟩
+      -- ⟨v, Aw⟩ = ⟨z*, w⟩ - ⟨z*, w⟩ - ⟨iv, w⟩ = -⟨iv, w⟩
+      -- In Mathlib convention (conj-linear in 1st): ⟨iv, w⟩ = conj(i)·⟨v, w⟩ = -i·⟨v, w⟩
+      -- So ⟨v, Aw⟩ = -(-i·⟨v, w⟩) = i·⟨v, w⟩
+      -- Therefore ⟨v, (A - i)w⟩ = i·⟨v, w⟩ - i·⟨v, w⟩ = 0. ✓
+      have hv_orth : ∀ w : A.domain, @inner ℂ H _ v (A.shiftByScalar Complex.I w) = 0 := by
+        intro w
+        -- Expand shiftByScalar: (A - i)w = Aw - i·w
+        have hshift : A.shiftByScalar Complex.I w = A.toFun w - Complex.I • (↑w : H) := rfl
+        rw [hshift]
+        -- ⟨v, Aw - iw⟩ = ⟨v, Aw⟩ - ⟨v, iw⟩
+        rw [inner_sub_right]
+        -- Compute ⟨v, Aw⟩ = ⟨z, Aw⟩ - ⟨↑x₀, Aw⟩
+        have hv_inner_Aw : @inner ℂ H _ v (A.toFun w) =
+            @inner ℂ H _ z (A.toFun w) - @inner ℂ H _ (↑x₀ : H) (A.toFun w) := by
+          rw [hv_def, inner_sub_left]
+        -- ⟨z, Aw⟩ = ⟨z*, ↑w⟩ (adjoint relation)
+        have hz_Aw := hz_star w
+        -- ⟨↑x₀, Aw⟩ = ⟨A(x₀), ↑w⟩ (symmetry)
+        have hx₀_Aw : @inner ℂ H _ (↑x₀ : H) (A.toFun w) =
+            @inner ℂ H _ (A.toFun x₀) (↑w : H) :=
+          (G.generator_isSymmetric x₀ w).symm
+        -- From (A + i)x₀ = z* + iz, i.e., A(x₀) + i·x₀ = z* + iz
+        -- A(x₀) - (-i)·x₀ = z* + iz
+        -- shiftByScalar (-i) x₀ = A(x₀) - (-i)·x₀ = A(x₀) + i·x₀
+        have hAx₀ : A.toFun x₀ = z_star + Complex.I • v := by
+          have hshift_eq : A.shiftByScalar (-Complex.I) x₀ = z_star + Complex.I • z := hx₀
+          simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at hshift_eq
+          -- hshift_eq : A.toFun x₀ - (-I) • ↑x₀ = z* + I•z
+          -- i.e., A.toFun x₀ + I • ↑x₀ = z* + I • z  (since -(-I) = I)
+          -- So A.toFun x₀ = z* + I•z - I•↑x₀ = z* + I•(z - ↑x₀) = z* + I•v
+          have h1 : A.toFun x₀ = z_star + Complex.I • z - Complex.I • (↑x₀ : H) := by
+            have : A.toFun x₀ = (z_star + Complex.I • z) + (-Complex.I) • (↑x₀ : H) := by
+              rwa [sub_eq_iff_eq_add] at hshift_eq
+            rw [this]; simp only [neg_smul]; abel
+          rw [h1, hv_def]; simp only [smul_sub]; abel
+        rw [hv_inner_Aw, hz_Aw, hx₀_Aw, hAx₀]
+        -- Goal: ⟨z*, ↑w⟩ - ⟨z* + I•v, ↑w⟩ - ⟨v, I•↑w⟩ = 0
+        -- Expand: ⟨z* + I•v, ↑w⟩ = ⟨z*, ↑w⟩ + ⟨I•v, ↑w⟩
+        rw [inner_add_left, inner_smul_left, inner_smul_right]
+        simp only [Complex.conj_I]
+        ring
+      -- v ⊥ all of Ran(A - i), and Ran(A - i) = H, so v = 0
+      have hv_orth_all : ∀ y : H, @inner ℂ H _ v y = 0 := by
+        intro y
+        obtain ⟨w, hw⟩ := hminus_surj y
+        rw [← hw, hv_orth w]
+      exact inner_self_eq_zero.mp (hv_orth_all v)
   · -- Part 2: Value agreement
     intro x hmem
     -- x ∈ D(A), hmem : ↑x ∈ A.adjointDomain
