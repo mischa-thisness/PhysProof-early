@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-21T19:46:01.999799",
+  "generated": "2026-03-21T20:21:59.569011",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -2113,6 +2113,46 @@
         }
       ]
     },
+    "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Glimm, Jaffe & Spencer 1975",
+          "url": "https://doi.org/10.1007/BF01609397",
+          "description": "Phase transitions for \u03c6\u2074\u2082 quantum fields \u2014 foundational use of cluster expansion",
+          "urls": [
+            "https://doi.org/10.1007/BF01609397"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Brydges 1984",
+          "url": "https://doi.org/10.1007/3-540-16777-3_74",
+          "description": "A Short Course on Cluster Expansions \u2014 Les Houches lecture introducing polymer model framework",
+          "urls": [
+            "https://doi.org/10.1007/3-540-16777-3_74"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Koteck\u00fd & Preiss 1986",
+          "url": "https://doi.org/10.1007/BF01596529",
+          "description": "Cluster expansion for abstract polymer models \u2014 the KP condition for absolute convergence",
+          "urls": [
+            "https://doi.org/10.1007/BF01596529"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View",
+          "url": "https://doi.org/10.1007/978-1-4612-4728-9",
+          "description": "Ch. 18: cluster expansions and polymer models for constructive QFT",
+          "urls": [
+            "https://doi.org/10.1007/978-1-4612-4728-9"
+          ]
+        }
+      ]
+    },
     "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean": {
       "references": [
         {
@@ -2224,6 +2264,35 @@
           "urls": [
             "https://doi.org/10.1103/RevModPhys.51.659"
           ]
+        }
+      ]
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Osterwalder & Schrader, Axioms for Euclidean Green's functions I, Comm. Math. Phys. 31 (1973)",
+          "url": "https://doi.org/10.1007/BF01645738",
+          "description": "OS axioms for Euclidean field theory and reconstruction theorem",
+          "urls": [
+            "https://doi.org/10.1007/BF01645738"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Osterwalder & Schrader, Axioms for Euclidean Green's functions II, Comm. Math. Phys. 42 (1975)",
+          "url": "https://doi.org/10.1007/BF01608978",
+          "description": "Corrected and strengthened version of OS reconstruction",
+          "urls": [
+            "https://doi.org/10.1007/BF01608978"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View",
+          "url": null,
+          "description": "Standard reference for constructive QFT",
+          "urls": []
         }
       ]
     },
@@ -2738,11 +2807,11 @@
     }
   },
   "stats": {
-    "files_with_references": 71,
-    "total_entries": 285,
+    "files_with_references": 73,
+    "total_entries": 292,
     "by_type": {
-      "PAPER": 134,
-      "TEXTBOOK": 141,
+      "PAPER": 139,
+      "TEXTBOOK": 143,
       "EXPERIMENT": 2,
       "OPEN": 8
     }

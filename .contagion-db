@@ -1,12 +1,12 @@
 {
-  "generated": "2026-03-21T19:46:02.453447",
+  "generated": "2026-03-21T20:22:00.081032",
   "stats": {
-    "sorry_definitions": 32,
+    "sorry_definitions": 33,
     "total_downstream_poisoned": 45,
     "critical": 0,
     "high": 3,
     "medium": 19,
-    "low": 10
+    "low": 11
   },
   "chains": [
     {
@@ -349,6 +349,16 @@
       "name": "wightmanFunction",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
       "line": 708,
+      "kind": "def",
+      "direct_users": 0,
+      "downstream_poisoned": 0,
+      "severity": "low",
+      "direct_user_names": []
+    },
+    {
+      "name": "thermodynamic_limit_full",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 203,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,

@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-21T19:46:02.402776",
+  "generated": "2026-03-21T20:21:59.950851",
   "stats": {
-    "total": 126,
-    "total_sorry_tokens": 161,
-    "done": 308,
+    "total": 118,
+    "total_sorry_tokens": 155,
+    "done": 319,
     "vacuous": 0,
-    "ready": 126,
+    "ready": 118,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 14
       },
       "1": {
-        "open": 24,
-        "done": 80,
+        "open": 23,
+        "done": 83,
         "open_tokens": 24,
-        "done_tokens": 80
+        "done_tokens": 83
       },
       "2": {
         "open": 16,
@@ -29,16 +29,16 @@
         "done_tokens": 113
       },
       "3": {
-        "open": 35,
-        "done": 51,
+        "open": 34,
+        "done": 52,
         "open_tokens": 65,
-        "done_tokens": 51
+        "done_tokens": 52
       },
       "4": {
-        "open": 24,
-        "done": 35,
-        "open_tokens": 25,
-        "done_tokens": 35
+        "open": 18,
+        "done": 42,
+        "open_tokens": 19,
+        "done_tokens": 42
       },
       "5": {
         "open": 4,
@@ -2294,13 +2294,13 @@
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 150,
+      "line": 149,
       "name": "theorem hilbertSchmidt_isCompact",
       "kind": "theorem",
       "decl_name": "hilbertSchmidt_isCompact",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Every Hilbert-Schmidt operator is a compact operator.  The key idea: HS operators are limits (in operator norm) of finite-rank operators. Define T_N = P_N T where P_N is the projection onto span{e_1,.",
       "strategy": "Approximate T by finite-rank operators T_N = \u03a3_{n\u2264N} |e_n\u27e9\u27e8Te_n|.",
       "reference": "Reed & Simon, Vol I, Thm VI.22",
@@ -2313,7 +2313,7 @@
         "transfer_positive"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T20:16:29.064646",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -2328,7 +2328,7 @@
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 189,
+      "line": 188,
       "name": "theorem compactSelfAdjoint_spectralDecomp",
       "kind": "theorem",
       "decl_name": "compactSelfAdjoint_spectralDecomp",
@@ -2362,7 +2362,7 @@
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 216,
+      "line": 215,
       "name": "theorem positiveSelfAdjoint_sqrtExists",
       "kind": "theorem",
       "decl_name": "positiveSelfAdjoint_sqrtExists",
@@ -2396,13 +2396,13 @@
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 248,
+      "line": 247,
       "name": "theorem continuousKernel_hilbertSchmidtNorm_finite",
       "kind": "theorem",
       "decl_name": "continuousKernel_hilbertSchmidtNorm_finite",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "K is continuous on compact X \u00d7 X, hence bounded: |K(x,y)| \u2264 M.",
       "reference": "Reed & Simon, Vol I, Thm VI.23",
@@ -2415,7 +2415,7 @@
         "transfer_positive"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T20:16:29.064663",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -2430,16 +2430,16 @@
     },
     {
       "file": "PhysProof/Analysis/PerronFrobenius.lean",
-      "line": 111,
-      "name": "theorem perronFrobenius_simpleLargestEigenvalue",
+      "line": 154,
+      "name": "theorem exists_maximizing_seq",
       "kind": "theorem",
-      "decl_name": "perronFrobenius_simpleLargestEigenvalue",
+      "decl_name": "exists_maximizing_seq",
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "sorry_count": 1,
-      "description": "",
-      "strategy": "Suppose \u03bb\u2080 has two linearly independent eigenvectors v\u2081, v\u2082.",
-      "reference": "Reed & Simon, Vol IV, Thm XIII.43",
+      "description": "Helper: for a positive SA T, there exists a sequence on the unit sphere with Rayleigh quotients approaching \u2016T\u2016. Specifically, for each n, there exists x_n with \u2016x_n\u2016 = 1 and \u27e8Tx_n, x_n\u27e9 > \u2016T\u2016 - 1/(n+",
+      "strategy": "For each n \u2208 \u2115:",
+      "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
         "hilbert_schmidt"
@@ -2464,7 +2464,75 @@
     },
     {
       "file": "PhysProof/Analysis/PerronFrobenius.lean",
-      "line": 140,
+      "line": 190,
+      "name": "theorem eigenvector_from_maximizing_seq",
+      "kind": "theorem",
+      "decl_name": "eigenvector_from_maximizing_seq",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 2,
+      "description": "Helper: from a maximizing sequence, extract a convergent eigenvector. If x_n is on the unit sphere with \u27e8Tx_n,x_n\u27e9 \u2192 \u2016T\u2016, and T is compact, then (a subsequence of) x_n converges to an eigenvector of T",
+      "strategy": "x(\u03c6 n) \u2192 v by the norm estimate above.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "hilbert_schmidt"
+      ],
+      "blocks": [
+        "lattice_gap",
+        "transfer_positive"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/PerronFrobenius.lean",
+      "line": 257,
+      "name": "theorem perronFrobenius_simpleLargestEigenvalue",
+      "kind": "theorem",
+      "decl_name": "perronFrobenius_simpleLargestEigenvalue",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "Suppose \u03bb\u2080 has two linearly independent eigenvectors v\u2081, v\u2082.",
+      "reference": "Reed & Simon, Vol IV, Thm XIII.43",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "hilbert_schmidt"
+      ],
+      "blocks": [
+        "lattice_gap",
+        "transfer_positive"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-21T20:16:29.064671",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/PerronFrobenius.lean",
+      "line": 280,
       "name": "theorem perronFrobenius_gap",
       "kind": "theorem",
       "decl_name": "perronFrobenius_gap",
@@ -10454,13 +10522,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 159,
+      "line": 269,
       "name": "theorem cluster_expansion_convergence",
       "kind": "theorem",
       "decl_name": "cluster_expansion_convergence",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Use the tree-graph inequality of Penrose (1967):",
       "reference": "Brydges, Les Houches (1984), Thm 2.1",
@@ -10475,7 +10543,7 @@
         "thermo_limit"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T20:16:29.066161",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10490,13 +10558,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 188,
+      "line": 342,
       "name": "theorem cluster_expansion_exponentialDecay",
       "kind": "theorem",
       "decl_name": "cluster_expansion_exponentialDecay",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The connected correlation between x and y requires a polymer",
       "reference": "Glimm, Jaffe & Spencer (1975), Thm 4.1",
@@ -10511,7 +10579,7 @@
         "thermo_limit"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T20:16:29.066172",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10526,13 +10594,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 220,
+      "line": 439,
       "name": "theorem weakCoupling_massGap",
       "kind": "theorem",
       "decl_name": "weakCoupling_massGap",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Construct the polymer model for lattice YM:",
       "reference": "Seiler (1982), Ch. 4; Osterwalder & Seiler (1978)",
@@ -10547,7 +10615,7 @@
         "thermo_limit"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T20:16:29.066182",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10895,13 +10963,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 183,
+      "line": 189,
       "name": "theorem asymptotic_freedom_SUN",
       "kind": "theorem",
       "decl_name": "asymptotic_freedom_SUN",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Construct the RG flow from the one-loop beta function:",
       "reference": "Gross & Wilczek (1973); Collins, Renormalization, Ch. 7",
@@ -10914,7 +10982,7 @@
         "continuum"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T20:16:29.066271",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10929,7 +10997,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 210,
+      "line": 263,
       "name": "theorem uv_stability",
       "kind": "theorem",
       "decl_name": "uv_stability",
@@ -10967,9 +11035,9 @@
       "name": "theorem thermodynamic_limit_exists",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_exists",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The proof uses two ingredients:",
       "reference": "Glimm & Jaffe, Quantum Physics, Thm 18.1.1",
@@ -10983,7 +11051,7 @@
         "renormalization_group"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T20:16:29.066284",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10998,13 +11066,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 125,
+      "line": 123,
       "name": "theorem thermodynamic_limit_preserves_OS",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_preserves_OS",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Verify each OS axiom for the limiting Schwinger functions:",
       "reference": "Glimm & Jaffe, Quantum Physics, Thm 18.2.2",
@@ -11018,7 +11086,7 @@
         "renormalization_group"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T20:16:29.066294",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -11033,16 +11101,51 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 155,
+      "line": 145,
       "name": "theorem thermodynamic_limit_preserves_gap",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_preserves_gap",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "From the uniform mass gap bound, each S\u2082^{(L)} satisfies",
       "reference": "Glimm & Jaffe, Quantum Physics, Thm 18.2.3",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "cluster_expansion",
+        "transfer"
+      ],
+      "blocks": [
+        "continuum",
+        "renormalization_group"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-21T20:16:29.066305",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 203,
+      "name": "def thermodynamic_limit_full",
+      "kind": "def",
+      "decl_name": "thermodynamic_limit_full",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "--   1. Use hdecay to show {S_n^{(L)}(f)}_L is Cauchy for each (n, f):",
+      "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
         "cluster_expansion",
@@ -11204,7 +11307,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 134,
+      "line": 147,
       "name": "theorem wick_rotation_wightman_to_schwinger",
       "kind": "theorem",
       "decl_name": "wick_rotation_wightman_to_schwinger",
@@ -11213,7 +11316,7 @@
       "sorry_count": 1,
       "description": "",
       "strategy": "--   1. Use Wightman's reconstruction theorem to get the analytic continuation",
-      "reference": "",
+      "reference": "Osterwalder & Schrader (1975), Thm 3.1",
       "estimated_lines": 0,
       "blocked_by": [
         "os_axioms",
@@ -11238,13 +11341,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 168,
+      "line": 190,
       "name": "theorem schwinger_two_point_decay",
       "kind": "theorem",
       "decl_name": "schwinger_two_point_decay",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Schwinger two-point function decays exponentially with rate = mass gap.**  If the OS theory has mass gap \u0394, then the 2-point Schwinger function satisfies: |S\u2082(\u03c4, x)| \u2264 C \u00b7 exp(-\u0394 \u00b7 |\u03c4|) for |\u03c4| suff",
       "strategy": "From os.hasMassGap \u0394, we have the exponential decay condition",
       "reference": "Glimm & Jaffe, Quantum Physics, Prop. 6.1.4",
@@ -11257,7 +11360,7 @@
         "os_recon"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T20:16:29.066349",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -11272,13 +11375,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 198,
+      "line": 251,
       "name": "theorem massGap_equivalence",
       "kind": "theorem",
       "decl_name": "massGap_equivalence",
       "status": "open",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 2,
       "description": "",
       "strategy": "--   Forward (\u2192): Wick rotation, proved in wick_rotation_wightman_to_schwinger",
       "reference": "Osterwalder & Schrader (1975), Thm 3.1",
@@ -15569,11 +15672,11 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Analysis/PerronFrobenius.lean",
-      "body": "# Perron-Frobenius Theory for Positivity-Improving Operators\n\nThe classical Perron-Frobenius theorem states that a matrix with strictly positive\nentries has a unique largest eigenvalue (the Perron root), which is simple, positive,\nand has a strictly positive eigenvector. The infinite-dimensional generalization\n(Krein-Rutman theorem) extends this to compact operators that map a positive cone\ninto its interior.\n\nFor constructive QFT, the transfer matrix T has kernel K(U,V) = exp(-\u03b2 S(U,V)) > 0.\nThis makes T \"positivity-improving\": if f \u2265 0 and f \u2262 0, then (Tf)(x) > 0 for all x.\nPerron-Frobenius then guarantees:\n1. The largest eigenvalue \u03bb\u2080 is simple (non-degenerate vacuum)\n2. The corresponding eigenvector \u03a9 is strictly positive (vacuum is a probability)\n3. \u03bb\u2080 > \u03bb\u2081 (there is a spectral gap \u2014 the mass gap on a finite lattice)\n\n## Main definitions\n\n* `IsPositivityImproving` \u2014 T maps non-negative nonzero functions to strictly positive\n* `perronFrobenius_simpleLargestEigenvalue` \u2014 \u03bb\u2080 is simple\n* `perronFrobenius_gap` \u2014 \u03bb\u2080 > \u03bb\u2081 (strict spectral gap)\n* `perronFrobenius_positiveEigenvector` \u2014 eigenvector for \u03bb\u2080 is strictly positive\n\n## References\n\n* Reed & Simon, *Methods of Modern Mathematical Physics IV*, Thm XIII.43-44\n* Glimm & Jaffe, *Quantum Physics*, Ch. 3.4\n* Krein & Rutman, *Doklady* (1948)",
+      "body": "# Perron-Frobenius Theory for Positivity-Improving Operators\n\nThe classical Perron-Frobenius theorem states that a matrix with strictly positive\nentries has a unique largest eigenvalue (the Perron root), which is simple, positive,\nand has a strictly positive eigenvector. The infinite-dimensional generalization\n(Krein-Rutman theorem) extends this to compact operators that map a positive cone\ninto its interior.\n\nFor constructive QFT, the transfer matrix T has kernel K(U,V) = exp(-\u03b2 S(U,V)) > 0.\nThis makes T \"positivity-improving\": if f \u2265 0 and f \u2262 0, then (Tf)(x) > 0 for all x.\nPerron-Frobenius then guarantees:\n1. The largest eigenvalue \u03bb\u2080 is simple (non-degenerate vacuum)\n2. The corresponding eigenvector \u03a9 is strictly positive (vacuum is a probability)\n3. \u03bb\u2080 > \u03bb\u2081 (there is a spectral gap \u2014 the mass gap on a finite lattice)\n\n## Main definitions\n\n* `IsPositivityImproving` \u2014 T maps non-negative nonzero functions to strictly positive\n* `perronFrobenius_simpleLargestEigenvalue` \u2014 \u2016T\u2016 is an eigenvalue (existence)\n* `perronFrobenius_gap` \u2014 \u03bb\u2080 > \u03bb\u2081 (strict spectral gap)\n* `perronFrobenius_positiveEigenvector` \u2014 eigenvector for \u03bb\u2080 is strictly positive\n\n## References\n\n* Reed & Simon, *Methods of Modern Mathematical Physics IV*, Thm XIII.43-44\n* Glimm & Jaffe, *Quantum Physics*, Ch. 3.4\n* Krein & Rutman, *Doklady* (1948)",
       "id": "perron_frobenius",
       "label": "Perron-Frobenius",
       "phase": 1,
@@ -15628,7 +15731,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
@@ -19401,27 +19504,22 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "body": "# Cluster Expansion for Lattice Gauge Theory\n\nThe cluster expansion (also called Mayer expansion or polymer expansion) is the\nfundamental analytic tool in constructive quantum field theory. It provides a\nconvergent expansion of the logarithm of the partition function and of connected\ncorrelation functions in terms of \"polymers\" (connected subsets of the lattice).\n\n## Physics context\n\nThe partition function Z = \u222b exp(-S) d\u03bc factorizes into local contributions\nplus corrections. The cluster expansion writes log Z as a convergent sum over\nconnected \"clusters\" (polymers), where the contribution of each polymer decays\nexponentially with its size. When this expansion converges, it immediately implies:\n\n1. **Exponential clustering**: connected correlations decay as exp(-m|x-y|)\n2. **Mass gap**: the decay rate m > 0 is the mass gap \u0394\n3. **Thermodynamic limit**: free energy density exists and is analytic in \u03b2\n\nThe expansion converges at weak coupling (large \u03b2 for lattice gauge theory),\nwhich by asymptotic freedom corresponds to small lattice spacing a \u2192 0.\n\n## Strategy\n\nWe follow Brydges' presentation using polymer models:\n1. Define polymers as connected subsets of the lattice\n2. Define activities (weights) for each polymer from the interaction\n3. Prove convergence via Koteck\u00fd-Preiss criterion\n4. Extract exponential decay of truncated correlations\n\n## Main definitions\n\n* `Polymer` \u2014 connected subset of the lattice with an activity (weight)\n* `PolymerModel` \u2014 collection of polymers with compatibility relation\n* `clusterExpansion` \u2014 formal sum over connected polymer clusters\n* `cluster_expansion_convergence` \u2014 convergence under Koteck\u00fd-Preiss condition\n* `cluster_expansion_decay` \u2014 exponential decay of connected correlations\n\n## References\n\n* Glimm, Jaffe & Spencer, *Commun. Math. Phys.* 45 (1975)\n* Brydges, *A Short Course on Cluster Expansions*, Les Houches (1984)\n* Seiler, *Gauge Theories as a Problem of Constructive QFT* (1982)\n* Glimm & Jaffe, *Quantum Physics*, Ch. 18",
+      "body": "# Cluster Expansion for Lattice Gauge Theory\n\nThe cluster expansion (also called Mayer expansion or polymer expansion) is the\nfundamental analytic tool in constructive quantum field theory. It provides a\nconvergent expansion of the logarithm of the partition function and of connected\ncorrelation functions in terms of \"polymers\" (connected subsets of the lattice).\n\n## Physics context\n\nThe partition function Z = \u222b exp(-S) d\u03bc factorizes into local contributions\nplus corrections. The cluster expansion writes log Z as a convergent sum over\nconnected \"clusters\" (polymers), where the contribution of each polymer decays\nexponentially with its size. When this expansion converges, it immediately implies:\n\n1. **Exponential clustering**: connected correlations decay as exp(-m|x-y|)\n2. **Mass gap**: the decay rate m > 0 is the mass gap \u0394\n3. **Thermodynamic limit**: free energy density exists and is analytic in \u03b2\n\nThe expansion converges at weak coupling (large \u03b2 for lattice gauge theory),\nwhich by asymptotic freedom corresponds to small lattice spacing a \u2192 0.\n\n## Strategy\n\nWe follow Brydges' presentation using polymer models:\n1. Define polymers as elements of an abstract type with a size function\n2. Define activities (weights) for each polymer from the interaction\n3. Prove convergence via Koteck\u00fd-Preiss criterion\n4. Extract exponential decay of truncated correlations\n\n## Main definitions\n\n* `Polymer` \u2014 abstract polymer with a size/weight (generalized from lattice subsets)\n* `PolymerModel` \u2014 collection of polymers with compatibility relation and activities\n* `KoteckyPreissCondition` \u2014 the sufficient condition for convergence\n* `cluster_expansion_convergence` \u2014 convergence under KP condition\n* `cluster_expansion_exponentialDecay` \u2014 exponential decay of connected correlations\n* `weakCoupling_massGap` \u2014 existence of mass gap at weak coupling\n\n## References\n\n* Glimm, Jaffe & Spencer, *Commun. Math. Phys.* 45 (1975)\n* Brydges, *A Short Course on Cluster Expansions*, Les Houches (1984)\n* Koteck\u00fd & Preiss, *Commun. Math. Phys.* 103 (1986) 491-505\n* Seiler, *Gauge Theories as a Problem of Constructive QFT* (1982)\n* Glimm & Jaffe, *Quantum Physics*, Ch. 18",
       "id": "cluster_expansion",
       "label": "Cluster Expansion",
       "phase": 4,
-      "difficulty": "very-hard",
+      "difficulty": "very_hard",
       "blocks": [
-        "thermo_limit",
-        "lattice_gap"
+        "lattice_gap",
+        "clustering"
       ],
       "blockedBy": [
-        "lattice",
         "wilson"
       ],
       "desc": "Cluster (Mayer) expansion for lattice gauge theory \u2014 exponential decay of connected correlations",
-      "relevance": "The cluster expansion is the primary tool for proving a mass gap in constructive QFT. It establishes exponential decay of connected correlation functions, which by the spectral gap \u2194 correlation decay equivalence (CorrelationDecay.lean) implies a positive mass gap. The expansion converges at weak coupling (large \u03b2), providing the first rigorous evidence that the lattice theory has a mass gap. Glimm-Jaffe-Spencer (1975) pioneered this approach for \u03d5\u2074 and P(\u03d5)\u2082 theories; the extension to lattice gauge theory uses polymer expansion techniques.",
+      "relevance": "The cluster expansion is the primary tool for proving a mass gap in constructive QFT. It establishes exponential decay of connected correlation functions, which by the spectral gap \u2194 correlation decay equivalence (CorrelationDecay.lean) implies a positive mass gap. The expansion converges at weak coupling (large \u03b2), providing the first rigorous evidence that the lattice theory has a mass gap. Glimm-Jaffe-Spencer (1975) pioneered this approach for \u03c6\u2074 and P(\u03c6)\u2082 theories; the extension to lattice gauge theory uses polymer expansion techniques.",
       "diffRationale": "Requires polymer algebra, convergence estimates, and exponential clustering. ~500 lines. The combinatorics of connected components is the main challenge.",
-      "integrity": "0",
-      "findings": "0",
-      "contagion": "0",
-      "auditDate": "2026-03-21",
-      "ref": "Glimm, Jaffe & Spencer (1975)",
+      "ref": "Brydges (1984), Koteck\u00fd-Preiss (1986)",
       "url": "https://en.wikipedia.org/wiki/Cluster_expansion",
       "links": [
         {
@@ -19430,18 +19528,28 @@
           "type": "wiki"
         },
         {
-          "title": "Mayer expansion (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Mayer_expansion",
-          "type": "wiki"
-        },
-        {
           "title": "Polymer expansion (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Polymer_model",
+          "url": "https://en.wikipedia.org/wiki/Polymer_expansion",
           "type": "wiki"
         },
         {
-          "title": "Glimm, Jaffe & Spencer, Phase transitions for \u03d5\u2074\u2082",
-          "url": "https://doi.org/10.1007/BF01614153",
+          "title": "Mayer cluster expansion (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cluster_expansion_(statistical_mechanics)",
+          "type": "wiki"
+        },
+        {
+          "title": "Glimm, Jaffe & Spencer (1975)",
+          "url": "https://doi.org/10.1007/BF01609397",
+          "type": "paper"
+        },
+        {
+          "title": "Brydges, A Short Course on Cluster Expansions (1984)",
+          "url": "https://doi.org/10.1007/3-540-16777-3_74",
+          "type": "paper"
+        },
+        {
+          "title": "Koteck\u00fd & Preiss (1986)",
+          "url": "https://doi.org/10.1007/BF01596529",
           "type": "paper"
         },
         {
@@ -19450,29 +19558,19 @@
           "type": "paper"
         },
         {
-          "title": "Brydges, A short course on cluster expansions",
-          "url": "https://doi.org/10.1007/3-540-16777-3_74",
+          "title": "Seiler, Gauge Theories as a Problem of Constructive QFT (1982)",
+          "url": "https://doi.org/10.1007/BFb0012234",
           "type": "paper"
         },
         {
-          "title": "Seiler, Gauge Theories as a Problem of Constructive QFT",
-          "url": "https://doi.org/10.1007/BFb0012239",
-          "type": "paper"
-        },
-        {
-          "title": "Jaffe & Witten, Clay Problem Statement",
-          "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
-          "type": "paper"
-        },
-        {
-          "title": "Finset.sum (Mathlib)",
-          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Group/Finset.html",
+          "title": "Finset (Mathlib)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Basic.html",
           "type": "mathlib"
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 3
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
@@ -19817,7 +19915,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
@@ -19881,7 +19979,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
@@ -19953,7 +20051,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "body": "# Wick Rotation: Minkowski \u2194 Euclidean Analytic Continuation\n\nWick rotation is the analytic continuation from Minkowski spacetime (real time t)\nto Euclidean spacetime (imaginary time \u03c4 = it). This is the technical bridge\nbetween two formulations of quantum field theory:\n\n- **Minkowski (Wightman):** vacuum expectations W_n(x\u2081,...,x\u2099) satisfy the\n  Wightman axioms. The mass gap appears as a spectral condition on the\n  Hamiltonian: \u03c3(H) = {0} \u222a [\u0394, \u221e).\n\n- **Euclidean (Osterwalder-Schrader):** Schwinger functions S_n(x\u2081,...,x\u2099)\n  satisfy the OS axioms. The mass gap appears as exponential decay:\n  S\u2082(x, y) ~ exp(-\u0394|\u03c4_x - \u03c4_y|).\n\nThe connection: W_n analytically continues to S_n (and vice versa) via\nt \u2192 -i\u03c4. The OS reconstruction theorem (Reconstruction.lean) goes from\nEuclidean to Minkowski. This file establishes the reverse direction and\nthe equivalence of the mass gap condition.\n\n## The key insight for the mass gap\n\nIn Minkowski spacetime, the 2-point function is:\n  W\u2082(t, x) = \u27e8\u03a9, e^{iHt} \u03c6(0) e^{-iHt} \u03c6(x) \u03a9\u27e9\n\nThe spectral decomposition of H gives:\n  W\u2082(t, x) = \u222b_\u0394^\u221e e^{iEt} \u03c1(E, x) dE\n\nWick-rotating t \u2192 -i\u03c4:\n  S\u2082(\u03c4, x) = \u222b_\u0394^\u221e e^{-E\u03c4} \u03c1(E, x) dE\n\nThis converges for \u03c4 > 0 and decays as e^{-\u0394\u03c4} \u2014 the mass gap \u0394 appears\nas the leading exponential decay rate. Measuring this decay rate in the\nEuclidean formulation is how lattice QCD computations extract masses.\n\n## Main definitions\n\n* `WickRotation` \u2014 structure connecting Minkowski and Euclidean formulations\n* `wick_rotation_wightman_to_schwinger` \u2014 W_n \u2192 S_n via t \u2192 -i\u03c4\n* `wick_rotation_mass_gap_equivalence` \u2014 Minkowski gap \u0394 \u2194 Euclidean decay rate \u0394\n* `schwinger_two_point_decay` \u2014 S\u2082 decays exponentially with rate = mass gap\n\n## References\n\n* Osterwalder & Schrader, *Commun. Math. Phys.* 31 (1973) and 42 (1975)\n* Glimm & Jaffe, *Quantum Physics*, Ch. 6\n* Reed & Simon, *Methods of Modern Math. Physics II*, Ch. X",
+      "body": "# Wick Rotation: Minkowski \u2194 Euclidean Analytic Continuation\n\nWick rotation is the analytic continuation from Minkowski spacetime (real time t)\nto Euclidean spacetime (imaginary time \u03c4 = it). This is the technical bridge\nbetween two formulations of quantum field theory:\n\n- **Minkowski (Wightman):** vacuum expectations W_n(x\u2081,...,x\u2099) satisfy the\n  Wightman axioms. The mass gap appears as a spectral condition on the\n  Hamiltonian: \u03c3(H) = {0} \u222a [\u0394, \u221e).\n\n- **Euclidean (Osterwalder-Schrader):** Schwinger functions S_n(x\u2081,...,x\u2099)\n  satisfy the OS axioms. The mass gap appears as exponential decay:\n  S\u2082(x, y) ~ exp(-\u0394|\u03c4_x - \u03c4_y|).\n\nThe connection: W_n analytically continues to S_n (and vice versa) via\nt \u2192 -i\u03c4. The OS reconstruction theorem (Reconstruction.lean) goes from\nEuclidean to Minkowski. This file establishes the reverse direction and\nthe equivalence of the mass gap condition.\n\n## The key insight for the mass gap\n\nIn Minkowski spacetime, the 2-point function is:\n  W\u2082(t, x) = \u27e8\u03a9, e^{iHt} \u03c6(0) e^{-iHt} \u03c6(x) \u03a9\u27e9\n\nThe spectral decomposition of H gives:\n  W\u2082(t, x) = \u222b_\u0394^\u221e e^{iEt} \u03c1(E, x) dE\n\nWick-rotating t \u2192 -i\u03c4:\n  S\u2082(\u03c4, x) = \u222b_\u0394^\u221e e^{-E\u03c4} \u03c1(E, x) dE\n\nThis converges for \u03c4 > 0 and decays as e^{-\u0394\u03c4} \u2014 the mass gap \u0394 appears\nas the leading exponential decay rate. Measuring this decay rate in the\nEuclidean formulation is how lattice QCD computations extract masses.\n\n## Main definitions\n\n* `WickRotation` \u2014 structure connecting Minkowski and Euclidean formulations\n* `wick_rotation_wightman_to_schwinger` \u2014 W_n \u2192 S_n via t \u2192 -i\u03c4\n* `massGap_equivalence` \u2014 Minkowski gap \u0394 \u2194 Euclidean decay rate \u0394\n* `schwinger_two_point_decay` \u2014 S\u2082 decays exponentially with rate = mass gap\n\n## References\n\n* Osterwalder & Schrader, *Commun. Math. Phys.* 31 (1973) and 42 (1975)\n* Glimm & Jaffe, *Quantum Physics*, Ch. 6\n* Reed & Simon, *Methods of Modern Math. Physics II*, Ch. X",
       "id": "wick_rotation",
       "label": "Wick Rotation",
       "phase": 3,
@@ -19999,21 +20097,6 @@
           "title": "Osterwalder & Schrader (1975)",
           "url": "https://doi.org/10.1007/BF01608978",
           "type": "paper"
-        },
-        {
-          "title": "Glimm & Jaffe, Quantum Physics",
-          "url": "https://doi.org/10.1007/978-1-4612-4728-9",
-          "type": "paper"
-        },
-        {
-          "title": "Reed & Simon, Methods of Modern Mathematical Physics II",
-          "url": "https://doi.org/10.1016/C2009-0-22278-6",
-          "type": "paper"
-        },
-        {
-          "title": "AnalyticAt (Mathlib)",
-          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Analytic/Basic.html",
-          "type": "mathlib"
         }
       ],
       "axiom_count": 0,

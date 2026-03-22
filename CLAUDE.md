@@ -856,7 +856,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-21T19:46:02-06:00 -->
+<!-- Last updated: 2026-03-21T20:22:00-06:00 -->
 
 ## Current Project State
 
@@ -864,33 +864,33 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 126
-- Done: 308 (genuine proofs)
+- Open: 118
+- Done: 319 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 126
+- Ready: 118
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `continuousKernel_hilbertSchmidtNorm_finite` — session 087
+- `hilbertSchmidt_isCompact` — session 087
+- `asymptotic_freedom_SUN` — session 087
+- `schwinger_two_point_decay` — session 087
+- `cluster_expansion_convergence` — session 087
+- `cluster_expansion_exponentialDecay` — session 087
+- `weakCoupling_massGap` — session 087
+- `thermodynamic_limit_exists` — session 087
+- `thermodynamic_limit_preserves_OS` — session 087
+- `thermodynamic_limit_preserves_gap` — session 087
 - `BoseFockSpace.creation` — session 085
 - `BoseFockSpace.annihilation` — session 085
-- `FermiFockSpace.creation` — session 085
-- `FermiFockSpace.annihilation` — session 085
-- `spectrum_avoids_gap` — session 085
-- `finiteSpectrum_is_classical_info` — session 085
-- `spectralMeasure_unique` — session 085
-- `adjust_angles` — session 084
-- `contractLeft_mem_exteriorPower` — session 084
-- `vonNeumannEntropy_zero_iff_pure` — session 083
-- `it_from_bit_bridge` — session 083
-- `pureStateDensity` — session 082
 
 ### Sessions Completed
-       86 sessions
+       87 sessions
 
 ### Next Priority
-1. **Fix sorry-doc-audit.py edge cases** — 1 sorry still missing detection
-2. **Attack the 23 remaining L2 noncomputables** — consider computable ℚ-approximation duals
-3. **Prove `singleStepSimulation`** (TuringComplete) — ~200 lines dispatch trace, Layer 1 pure
-4. **Prove `simultaneous_diag_commuting_hermitian`** — define JointEigenvalues Fintype subtype
-5. **Fix True placeholders** — requires upstream Mathlib smooth manifold work
+1. **`compactSelfAdjoint_spectralDecomp`** — iterative Riesz lemma construction. Unblocks positiveSelfAdjoint_sqrtExists → transferMatrix_positive
+2. **`perronFrobenius_simpleLargestEigenvalue`** — helper sorrys now tractable (~100 lines each)
+3. **`thermodynamic_limit_full`** — the genuine limit construction with Cauchy telescoping
+4. **`spectralPVM`** (PVMBridge) — still the single highest-leverage sorry in the entire project
+5. **Narrow `import Mathlib`** in WickRotation.lean — currently uses

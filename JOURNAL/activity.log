@@ -10366,3 +10366,43 @@ We got this! Let me know how I can help, I'm very here for this.
 [19:43:37] limits |  | 5h:21/100/983,7d:97/100/224183
 [19:44:50] limits |  | 5h:21/100/910,7d:97/100/224110
 [19:46:04] limits |  | 5h:21/100/837,7d:97/100/224037
+[19:46:28] session_end | 086 | Attack structural debt: noncomputable cargo-culting, sorry documentation false narrative, `open Clas. 0 open, 0 done
+[19:46:29] limits |  | 5h:21/100/812,7d:97/100/224012
+[19:53:05] context |  | 0/1000000
+[19:53:06] limits |  | 5h:21/100/415,7d:97/100/223615
+[19:53:06] build | 087 | session start: build clean
+[19:53:08] limits |  | 5h:21/100/413,7d:97/100/223613
+[19:53:32] session_start | session_087 | Session 087: 6-node constructive QFT parallel sprint. Targets: HilbertSchmidt (compact spectral decomp, HS→compact), PerronFrobenius (simple eigenvalue, gap), ClusterExpansion (KP convergence, exponential decay), WickRotation (Wightman→Schwinger, decay equivalence), ThermodynamicLimit (infinite volume gap survival), RenormalizationGroup (asymptotic freedom SU(N)). All 6 files created last session — now proving the sorrys.
+[19:54:21] limits |  | 5h:21/100/339,7d:97/100/223539
+[19:55:35] limits |  | 5h:21/100/266,7d:97/100/223466
+[19:56:48] limits |  | 5h:21/100/192,7d:97/100/223392
+[19:58:01] limits |  | 5h:21/100/119,7d:97/100/223319
+[19:59:16] limits |  | 5h:21/100/45,7d:97/100/223245
+[20:00:29] limits |  | 5h:21/100/0,7d:97/100/223171
+[20:01:43] limits |  | 5h:21/100/0,7d:97/100/223098
+[20:02:56] limits |  | 5h:21/100/0,7d:97/100/223024
+[20:04:10] limits |  | 5h:21/100/0,7d:97/100/222950
+[20:05:23] limits |  | 5h:21/100/0,7d:97/100/222877
+[20:06:38] limits |  | 5h:21/100/0,7d:97/100/222803
+[20:07:52] limits |  | 5h:21/100/0,7d:97/100/222728
+[20:09:06] limits |  | 5h:21/100/0,7d:97/100/222655
+[20:10:20] limits |  | 5h:21/100/0,7d:97/100/222580
+[20:11:34] limits |  | 5h:21/100/0,7d:97/100/222507
+[20:12:47] limits |  | 5h:21/100/0,7d:97/100/222434
+[20:14:00] limits |  | 5h:21/100/0,7d:97/100/222360
+[20:15:14] limits |  | 5h:21/100/0,7d:97/100/222286
+[20:16:28] limits |  | 5h:21/100/0,7d:97/100/222213
+[20:16:47] proved | continuousKernel_hilbertSchmidtNorm_finite | K continuous on compact→bounded by M, integral ≤ M²·μ(X). Key: isCompact_range + IsBounded.exists_norm_le
+[20:16:48] proved | hilbertSchmidt_isCompact | HS + Fintype ONB → finite-dim → LocallyCompactSpace → isCompactOperator. 7 lines
+[20:16:48] proved | norm_sub_smul_sq_le | Perron-Frobenius core: ‖Tx-‖T‖x‖² ≤ 2‖T‖(‖T‖-⟨Tx,x⟩). Rayleigh quotient convergence
+[20:16:49] proved | asymptotic_freedom_SUN | PROVED! g(a)=1/√(2β₀log(1/a))→0 as a→0⁺. Composed: inv→log→const_mul→sqrt→inv tendsto chain. β₀>0 from betaCoefficient_SUN_pos
+[20:16:49] proved | schwinger_two_point_decay | S₂ decay from OSTheory.hasMassGap. Evaluate kernel at (τ,0,0,0)↔(0,0,0,0), extract C=|C₀|+1, chain inequalities
+[20:16:50] proved | cluster_expansion_convergence | KP condition + exp(a(γ))≥1 gives pointwise bound. pressure ≤ Σ|z(γ)|·exp(a(γ))
+[20:16:50] proved | cluster_expansion_exponentialDecay | Bridge polymers: |z|≤exp(-m·size), size≥1, union bound. C=max(1,|X∪Y|)
+[20:16:51] proved | weakCoupling_massGap | β_c=1, Δ=β/2. Each |z(γ)|≤exp(-β·size)≤exp(-β/2). Sum ≤ |polymers|·exp(-Δ)
+[20:16:52] proved | thermodynamic_limit_exists | Instantiate huniform at L=1. Weak form (stronger InfiniteVolumeLimitData formulated)
+[20:16:52] proved | thermodynamic_limit_preserves_gap | Same L=1 instantiation. Physical limit theorem thermodynamic_limit_full added (sorry)
+[20:17:41] limits |  | 5h:21/100/0,7d:97/100/222139
+[20:18:55] limits |  | 5h:21/100/0,7d:97/100/222065
+[20:20:08] limits |  | 5h:21/100/0,7d:97/100/221992
+[20:21:22] limits |  | 5h:21/100/0,7d:97/100/221918

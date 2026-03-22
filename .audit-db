@@ -1,16 +1,16 @@
 {
-  "generated": "2026-03-21T18:33:17.004371",
+  "generated": "2026-03-21T19:52:36.762845",
   "stats": {
-    "total_findings": 16,
+    "total_findings": 18,
     "critical": 0,
     "high": 0,
     "medium": 6,
     "weak": 0,
     "low": 0,
-    "files_audited": 79,
-    "files_with_findings": 11,
-    "files_clean": 68,
-    "integrity_avg": 92
+    "files_audited": 85,
+    "files_with_findings": 13,
+    "files_clean": 72,
+    "integrity_avg": 86
   },
   "findings": [
     {
@@ -48,6 +48,16 @@
       "declaration": "functionalCalculus_polynomial"
     },
     {
+      "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+      "line": 121,
+      "declaration": "PrefixFreeSet"
+    },
+    {
+      "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+      "line": 208,
+      "declaration": "Constructor"
+    },
+    {
       "reason": "simplified_type",
       "severity": "medium",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
@@ -58,14 +68,14 @@
       "severity": "MEDIUM",
       "type": "true-placeholder",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 130,
+      "line": 128,
       "declaration": "LieAlgValued1Form"
     },
     {
       "severity": "MEDIUM",
       "type": "true-placeholder",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 441,
+      "line": 439,
       "declaration": "HorizontalPath"
     },
     {
@@ -74,7 +84,7 @@
       "type": "true-placeholder",
       "fix": "add_smooth_2form_condition",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 183,
+      "line": 181,
       "declaration": "LieAlgValued2Form"
     },
     {
@@ -214,6 +224,26 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "id": "hilbert_schmidt",
+      "label": "Hilbert-Schmidt Operators",
+      "phase": 1,
+      "integrity": 0,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-21"
+    },
+    {
+      "file": "PhysProof/Analysis/PerronFrobenius.lean",
+      "id": "perron_frobenius",
+      "label": "Perron-Frobenius",
+      "phase": 1,
+      "integrity": 0,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-21"
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
@@ -794,6 +824,16 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "id": "cluster_expansion",
+      "label": "Cluster Expansion",
+      "phase": 4,
+      "integrity": 0,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-21"
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
       "id": "continuum",
       "label": "Continuum Limit",
@@ -834,6 +874,26 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "id": "renormalization_group",
+      "label": "Renormalization Group",
+      "phase": 4,
+      "integrity": 0,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-21"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "id": "thermo_limit",
+      "label": "Thermodynamic Limit",
+      "phase": 4,
+      "integrity": 0,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-21"
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
       "id": "transfer",
       "label": "Transfer Matrix",
@@ -842,6 +902,16 @@
       "findings": 1,
       "contagion": 2,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "id": "wick_rotation",
+      "label": "Wick Rotation",
+      "phase": 3,
+      "integrity": 0,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-21"
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
