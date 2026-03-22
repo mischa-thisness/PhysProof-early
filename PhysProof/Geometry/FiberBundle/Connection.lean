@@ -512,12 +512,24 @@ theorem horizontalLift_unique
     (h_start : hp₁.lift ⟨0, by norm_num⟩ = hp₂.lift ⟨0, by norm_num⟩) :
     ∀ t, hp₁.lift t = hp₂.lift t := by
   sorry
-  -- SORRY STATUS: Requires ODE uniqueness on the total space (same as horizontalLift_exists)
-  -- DIFFICULTY: Hard (same as horizontalLift_exists)
-  -- STRATEGY: Apply Picard-Lindelöf uniqueness to the horizontal lift ODE.
-  --   Two solutions with the same initial condition must agree on [0,1].
+  -- SORRY STATUS: BLOCKED by placeholder is_horizontal field (True) in HorizontalPath
+  -- DIFFICULTY: Hard — requires infrastructure not yet available
+  -- BLOCKER: HorizontalPath.is_horizontal is currently `True` (placeholder), meaning
+  --   a HorizontalPath only requires covering (proj preservation). Two lifts that cover
+  --   the same base path and agree at t=0 need NOT agree everywhere — the fiber at each
+  --   t is a G-torsor with |G| points, and without a velocity/horizontality constraint
+  --   there is nothing forcing the lifts to pick the same fiber point at each t.
+  --   This theorem is UNPROVABLE with the current definition of HorizontalPath.
+  -- PATH FORWARD: Replace `is_horizontal : True` with a genuine condition, either:
+  --   (a) Full ODE condition: ω(dγ̃/dt) = 0 — requires smooth path differentiation
+  --       infrastructure (SmoothManifoldWithCorners on P, tangent vectors of paths)
+  --   (b) Continuity + connection-compatible: require the lift to be continuous and
+  --       compatible with the horizontal distribution — still needs smooth structure
+  --   Once is_horizontal encodes an actual ODE, apply Picard-Lindelöf uniqueness
+  --   (Mathlib.Analysis.ODE.PicardLindelof) to two solutions with same initial condition.
   -- REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2
-  -- DEPENDENCIES: Mathlib ODE theory (Mathlib.Analysis.ODE.PicardLindelof)
+  -- DEPENDENCIES: Smooth manifold infrastructure for TangentData, path derivatives,
+  --   and Mathlib ODE theory (Mathlib.Analysis.ODE.PicardLindelof)
 
 /-- Parallel transport along a path γ : [0,1] → M.
 
