@@ -439,11 +439,12 @@ noncomputable def OS_timeSemigroup (os : OSTheory) (τ : ℝ) :
     OS_HilbertSpace os → OS_HilbertSpace os := by
   sorry
   -- SORRY STATUS: Time-translation semigroup on OS Hilbert space
-  -- DIFFICULTY: hard
+  -- DIFFICULTY: Hard
   -- STRATEGY: Define T_τ on test functions via time shift, show it preserves
   --   the OS seminorm (using reflection positivity), so it descends to the
   --   quotient and extends to the completion by uniform continuity.
   -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1
+  -- DEPENDENCIES: OSTheory.toReflectionPositive (proved), OS_HilbertSpace (proved)
 
 /-- The OS time-translation semigroup forms a C₀-contraction semigroup
     on the OS Hilbert space.
@@ -474,7 +475,7 @@ theorem OS_timeSemigroup_c0 (os : OSTheory) :
       S.IsContraction := by
   sorry
   -- SORRY STATUS: C₀-contraction semigroup from Euclidean time translation
-  -- DIFFICULTY: very-hard
+  -- DIFFICULTY: Very-hard
   -- STRATEGY:
   --   1. Complexify the real OS Hilbert space: H_ℂ = OSHilbertSpace ⊗_ℝ ℂ
   --   2. Extend time translations ℝ-linearly to H_ℂ
@@ -482,6 +483,8 @@ theorem OS_timeSemigroup_c0 (os : OSTheory) :
   --   4. Show strong continuity from continuity of S₂ in test function topology
   --   5. Show contraction ‖T(t)‖ ≤ 1 from reflection positivity (OS2)
   -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1
+  -- DEPENDENCIES: OS_timeSemigroup (sorry'd in this file),
+  --   OS_HilbertSpace (proved), C0Semigroup (from Semigroup.lean)
 
 /-- The Hamiltonian H ≥ 0 on the OS Hilbert space, defined as the
     infinitesimal generator of the time-translation semigroup via Hille-Yosida.
@@ -532,7 +535,7 @@ theorem OS_reconstruction (os : OSTheory) :
       qft.isNontrivial := by
   sorry
   -- SORRY STATUS: OS reconstruction theorem
-  -- DIFFICULTY: very-hard
+  -- DIFFICULTY: Very-hard
   -- STRATEGY:
   --   1. Complexify OS_HilbertSpace to get a complex Hilbert space H_ℂ
   --   2. Construct vacuum Ω ∈ H_ℂ (image of the constant function 1)
@@ -543,6 +546,8 @@ theorem OS_reconstruction (os : OSTheory) :
   --   5. Verify all 7 Wightman axioms (W0-W7)
   --   6. Show nontriviality from the existence of non-trivial Schwinger functions
   -- REFERENCE: Osterwalder & Schrader (1975) Thm 4.3
+  -- DEPENDENCIES: OS_timeSemigroup (sorry'd), OS_timeSemigroup_c0 (sorry'd),
+  --   OS_HilbertSpace (proved), WightmanTheory (WightmanAxioms.lean)
 
 /-! ### Mass gap equivalence -/
 
@@ -571,10 +576,12 @@ theorem OS_massGap_implies_Wightman_massGap (os : OSTheory) (Δ : ℝ) (hΔ : 0 
       qft.hasMassGap Δ := by
   sorry
   -- SORRY STATUS: Mass gap transfer from Euclidean to Minkowski
-  -- DIFFICULTY: hard
+  -- DIFFICULTY: Hard
   -- STRATEGY: The decay rate of e^{-tau H} equals the spectral gap of H
-  --   (Perron-Frobenius type argument for Euclidean time evolution)
+  --   (Perron-Frobenius type argument for Euclidean time evolution).
+  --   Exponential decay of S₂ at rate Δ implies σ(H) ∩ (0, Δ) = ∅.
   -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 7
+  -- DEPENDENCIES: OS_reconstruction (sorry'd), OS_timeSemigroup_c0 (sorry'd)
 
 /-- The Wightman mass gap implies the Euclidean mass gap (converse direction).
 
@@ -591,10 +598,13 @@ theorem Wightman_massGap_implies_OS_massGap {FI : Type*} [Fintype FI] [Decidable
     ∃ os : OSTheory, os.hasMassGap Δ := by
   sorry
   -- SORRY STATUS: Converse: Minkowski -> Euclidean mass gap
-  -- DIFFICULTY: hard
+  -- DIFFICULTY: Hard
   -- STRATEGY: Wick-rotate the Wightman functions to obtain Schwinger functions,
-  --   then show spectral gap of H implies exponential decay of S_2
+  --   then show spectral gap of H implies exponential decay of S_2.
+  --   The spectral theorem gives ‖e^{-τH} P_⊥‖ ≤ e^{-Δτ}, which translates
+  --   to S₂(x, y) ~ e^{-Δ|τ_x - τ_y|} at large Euclidean time separation.
   -- REFERENCE: Osterwalder & Schrader (1975)
+  -- DEPENDENCIES: Wightman_to_OS (sorry'd in this file)
 
 /-! ### Wightman -> OS direction -/
 
@@ -624,12 +634,15 @@ theorem Wightman_to_OS {FI : Type*} [Fintype FI] [DecidableEq FI]
           os.schwingerFn n (euclideanTransformTestFn n R a f) = os.schwingerFn n f := by
   sorry
   -- SORRY STATUS: Wightman -> OS via Wick rotation
-  -- DIFFICULTY: hard
+  -- DIFFICULTY: Hard
   -- STRATEGY: Analytically continue Wightman n-point functions from
   --   real time to imaginary time using the spectral condition (which
   --   guarantees analyticity in the forward tube). The conclusion asserts
   --   that the resulting Schwinger functions satisfy Euclidean covariance (OS1).
+  --   Key step: the spectral condition (W3) implies analyticity in the
+  --   "forward tube" {z : Im(z⁰) > 0}, enabling Wick rotation t → -iτ.
   -- REFERENCE: Streater & Wightman, PCT, Spin and Statistics, section 2.4
+  -- DEPENDENCIES: WightmanTheory (WightmanAxioms.lean), OSTheory (OsterwalderSchrader.lean)
 
 end PhysProof
 

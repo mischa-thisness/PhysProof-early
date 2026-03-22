@@ -456,9 +456,13 @@ theorem DynkinType.dim_pos : ∀ τ : DynkinType, 0 < τ.dim := by
 def HasDynkinType (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] (τ : DynkinType) : Prop := sorry
   -- SORRY STATUS: Dynkin type classification predicate
-  -- DIFFICULTY: Very hard (requires root system construction)
-  -- STRATEGY: Build root system of G from maximal torus, classify
+  -- DIFFICULTY: Very-hard (requires root system construction)
+  -- STRATEGY: Build root system of G from maximal torus T ⊂ G, classify it
+  --   by computing the Cartan matrix, and match to a DynkinType.
+  --   Requires: maximal torus existence, adjoint representation, root spaces.
   -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Ch. VI
+  -- DEPENDENCIES: CompactSimpleLieGroup (proved), RootSystem (proved),
+  --   smooth_structure (True placeholder — needs real Lie group formalization)
 
 /-- The classification theorem: every compact simple Lie group corresponds to a
     Dynkin diagram type. -/
@@ -467,9 +471,13 @@ theorem compact_simple_classification (G : Type*) [TopologicalSpace G] [Group G]
     ∃ τ : DynkinType, HasDynkinType G τ := by
   sorry
   -- SORRY STATUS: Classification of compact simple Lie groups
-  -- DIFFICULTY: Very hard
-  -- STRATEGY: Construct maximal torus, root system, match to Dynkin type
+  -- DIFFICULTY: Very-hard
+  -- STRATEGY: Construct maximal torus T ⊂ G (existence via fixed-point theorem
+  --   on the Lie algebra), extract root system from the adjoint representation
+  --   restricted to T, classify the root system by matching its Cartan matrix
+  --   to one of the 9 Dynkin types (A, B, C, D, E₆, E₇, E₈, F₄, G₂).
   -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Ch. VI
+  -- DEPENDENCIES: HasDynkinType (sorry'd def in this file)
 
 /-- The dimension of the Lie algebra of a compact simple Lie group G.
     For SU(n), this is n^2 - 1. For SO(n), this is n(n-1)/2.
