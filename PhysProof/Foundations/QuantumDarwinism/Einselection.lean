@@ -362,7 +362,125 @@ theorem no_broadcast_superposition
   rw [this, inner_self_eq_one_of_norm_eq_one (hE_norm 1)] at hE_ortho
   exact one_ne_zero hE_ortho
 
-/-! ## Part IV: Predictability Sieve
+/-! ## Part IV: Partial Trace Over Environment
+
+The partial trace Tr_E maps operators on H_S ⊗ H_E to operators on H_S.
+For a linear map T on the tensor product, the partial trace is defined by:
+
+  ⟨φ, Tr_E(T) ψ⟩ = Σⱼ ⟨φ ⊗ eⱼ, T(ψ ⊗ eⱼ)⟩
+
+where {eⱼ} is any orthonormal basis of H_E.
+
+Reference: Nielsen & Chuang (2000), §2.4.3. -/
+
+/-- Partial trace over the environment: Tr_E(T) maps H_S operators.
+
+⟨φ, Tr_E(T) ψ⟩_S = Σⱼ ⟨φ ⊗ eⱼ, T(ψ ⊗ eⱼ)⟩_{S⊗E}
+
+The result is independent of the choice of orthonormal basis (by
+invariance of trace under basis change), but we fix one for definiteness.
+
+Reference: Nielsen & Chuang (2000), Definition 2.49. -/
+noncomputable def partialTraceE
+    (T : (H_S ⊗[ℂ] H_E) →ₗ[ℂ] (H_S ⊗[ℂ] H_E)) : H_S →ₗ[ℂ] H_S :=
+  let bE := stdOrthonormalBasis ℂ H_E
+  let bS := stdOrthonormalBasis ℂ H_S
+  -- Define via matrix elements in the system basis:
+  -- (Tr_E T)_{ab} = Σⱼ ⟨sₐ ⊗ eⱼ, T(s_b ⊗ eⱼ)⟩
+  ∑ j : Fin (Module.finrank ℂ H_E), {
+    toFun := fun ψ => ∑ a : Fin (Module.finrank ℂ H_S),
+      @inner ℂ (H_S ⊗[ℂ] H_E) _
+        (bS a ⊗ₜ[ℂ] bE j)
+        (T (ψ ⊗ₜ[ℂ] bE j)) • bS a
+    map_add' := by
+      intro x y
+      simp only [TensorProduct.add_tmul, map_add, inner_add_right, add_smul]
+      rw [← Finset.sum_add_distrib]
+    map_smul' := by
+      intro c x
+      simp only [RingHom.id_apply]
+      have hrew : ∀ a, @inner ℂ (H_S ⊗[ℂ] H_E) _
+          (bS a ⊗ₜ[ℂ] bE j)
+          (T ((c • x) ⊗ₜ[ℂ] bE j)) • bS a =
+        c • (@inner ℂ (H_S ⊗[ℂ] H_E) _
+          (bS a ⊗ₜ[ℂ] bE j)
+          (T (x ⊗ₜ[ℂ] bE j)) • bS a) := by
+        intro a
+        have h1 : (c • x) ⊗ₜ[ℂ] bE j = c • (x ⊗ₜ[ℂ] bE j) :=
+          TensorProduct.smul_tmul' c x (bE j)
+        rw [h1, map_smul, inner_smul_right, smul_smul]
+      simp_rw [hrew, ← Finset.smul_sum]
+  }
+
+/-- The "environment slice" of a bipartite state: for each environment
+basis vector eⱼ, the slice Φⱼ ∈ H_S contains the system-side components.
+
+Φⱼ is defined by the property: ⟨s_a, Φⱼ⟩ = ⟨s_a ⊗ eⱼ, Φ⟩ for all s_a.
+
+Physically, Φⱼ is the unnormalized system state conditioned on measuring
+the environment in state eⱼ.
+
+For a product state Φ = ψ ⊗ χ, we get Φⱼ = ⟨eⱼ, χ⟩ · ψ. -/
+noncomputable def envSlice
+    (Φ : H_S ⊗[ℂ] H_E) (j : Fin (Module.finrank ℂ H_E)) : H_S :=
+  let bS := stdOrthonormalBasis ℂ H_S
+  let bE := stdOrthonormalBasis ℂ H_E
+  ∑ a : Fin (Module.finrank ℂ H_S),
+    @inner ℂ (H_S ⊗[ℂ] H_E) _ (bS a ⊗ₜ[ℂ] bE j) Φ • bS a
+
+/-- The reduced density operator from partial trace of a pure state.
+
+For a bipartite state Φ ∈ H_S ⊗ H_E, the reduced density operator is:
+
+  ρ_S = Tr_E(|Φ⟩⟨Φ|) = Σⱼ |Φⱼ⟩⟨Φⱼ|
+
+where Φⱼ = (id_S ⊗ ⟨eⱼ|) Φ is the environment slice. This decomposition
+makes positivity and self-adjointness manifest:
+- Each |Φⱼ⟩⟨Φⱼ| is positive semidefinite
+- Each |Φⱼ⟩⟨Φⱼ| is self-adjoint
+- Sum of positive self-adjoint operators is positive self-adjoint
+
+Reference: Nielsen & Chuang (2000), §2.4.3. -/
+noncomputable def reducedDensityOp
+    (Φ : H_S ⊗[ℂ] H_E) : H_S →ₗ[ℂ] H_S :=
+  ∑ j : Fin (Module.finrank ℂ H_E), {
+    toFun := fun ψ => @inner ℂ H_S _ (envSlice Φ j) ψ • envSlice Φ j
+    map_add' := by intro x y; simp [inner_add_right, add_smul]
+    map_smul' := by intro c x; simp [inner_smul_right, smul_smul]
+  }
+
+/-! ## Part V: Properties of Reduced Density Operator -/
+
+/-- The reduced density operator from partial trace of a pure state
+is symmetric (self-adjoint).
+
+This is manifest from the decomposition ρ_S = Σⱼ |Φⱼ⟩⟨Φⱼ|: each
+rank-1 operator |Φⱼ⟩⟨Φⱼ| is self-adjoint, and the sum of self-adjoint
+operators is self-adjoint.
+
+⟨x, |Φⱼ⟩⟨Φⱼ|y⟩ = ⟨Φⱼ, y⟩ · ⟨x, Φⱼ⟩
+                  = conj(⟨y, Φⱼ⟩) · ⟨x, Φⱼ⟩ = ⟨|Φⱼ⟩⟨Φⱼ|x, y⟩ -/
+theorem reducedDensityOp_isSymmetric
+    (Φ : H_S ⊗[ℂ] H_E) :
+    (reducedDensityOp Φ).IsSymmetric := by
+  intro x y
+  -- IsSymmetric wants: ⟨reducedDensityOp Φ x, y⟩ = ⟨x, reducedDensityOp Φ y⟩
+  -- reducedDensityOp = Σⱼ |Φⱼ⟩⟨Φⱼ|
+  show @inner ℂ H_S _ (reducedDensityOp Φ x) y =
+       @inner ℂ H_S _ x (reducedDensityOp Φ y)
+  unfold reducedDensityOp
+  simp only [LinearMap.sum_apply, LinearMap.coe_mk, AddHom.coe_mk]
+  -- LHS: ⟨Σⱼ ⟨Φⱼ, x⟩ • Φⱼ, y⟩, RHS: ⟨x, Σⱼ ⟨Φⱼ, y⟩ • Φⱼ⟩
+  rw [sum_inner, inner_sum]
+  -- Now both are sums over j
+  apply Finset.sum_congr rfl
+  intro j _
+  -- Goal: ⟨⟨Φⱼ, x⟩ • Φⱼ, y⟩ = ⟨x, ⟨Φⱼ, y⟩ • Φⱼ⟩
+  rw [inner_smul_left, inner_smul_right]
+  -- Goal: conj(⟨Φⱼ, x⟩) * ⟨Φⱼ, y⟩ = ⟨Φⱼ, y⟩ * ⟨x, Φⱼ⟩
+  rw [inner_conj_symm, mul_comm]
+
+/-! ## Part VI: Predictability Sieve
 
 The predictability sieve identifies pointer states as those that
 MINIMIZE entropy production under decoherence. This generalizes
@@ -377,21 +495,116 @@ by U(t), the reduced system entropy is:
 
 Pointer states minimize S_pred.
 
+The entropy is computed from the eigenvalues of the reduced density
+operator Tr_E(|Φ⟩⟨Φ|), where Φ = U(ψ ⊗ E₀) is the evolved state.
+This is a self-adjoint positive operator, so its eigenvalues are real
+and non-negative. We use the symmetry proof `reducedDensityOp_isSymmetric`
+to access the eigenvalue decomposition.
+
 Reference: Zurek (1993), Phys. Rev. D 47; Zurek (2003), §II.C. -/
 noncomputable def predictabilitySieveEntropy
     (U : (H_S ⊗[ℂ] H_E) ≃ₗᵢ[ℂ] (H_S ⊗[ℂ] H_E))
-    (E₀ : H_E) (hE₀ : ‖E₀‖ = 1)
-    (ψ : H_S) (hψ : ‖ψ‖ = 1) : ℝ :=
-  sorry
-  -- SORRY STATUS: predictability sieve entropy
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Construct ρ₀ = |ψ⟩⟨ψ| ⊗ |E₀⟩⟨E₀| as a DensityOperator on H_S ⊗ H_E,
-  --   evolve to U ρ₀ U†, take partial trace, compute von Neumann entropy.
-  -- REFERENCE: Zurek (2003), §II.C, Eq. (2.26)
+    (E₀ : H_E) (_hE₀ : ‖E₀‖ = 1)
+    (ψ : H_S) (_hψ : ‖ψ‖ = 1) : ℝ :=
+  -- The evolved state Φ = U(ψ ⊗ E₀)
+  let Φ := U (ψ ⊗ₜ[ℂ] E₀)
+  -- The reduced density operator ρ_S = Tr_E(|Φ⟩⟨Φ|)
+  let ρ_S := reducedDensityOp Φ
+  -- ρ_S is symmetric, so we can use eigenvalue decomposition
+  let hρ_sym := reducedDensityOp_isSymmetric Φ
+  let n := Module.finrank ℂ H_S
+  let eigs := hρ_sym.eigenvalues (rfl : Module.finrank ℂ H_S = n)
+  -- S(ρ_S) = -Σᵢ λᵢ ln λᵢ = Σᵢ negMulLog(λᵢ)
+  ∑ i : Fin n, Real.negMulLog (eigs i)
 
-/-- Pointer states minimize the predictability sieve entropy:
+/-- For a product state ψ ⊗ χ, the environment slice Φⱼ = ⟨eⱼ, χ⟩ · ψ. -/
+theorem envSlice_tmul (ψ : H_S) (χ : H_E)
+    (j : Fin (Module.finrank ℂ H_E)) :
+    envSlice (ψ ⊗ₜ[ℂ] χ) j =
+      @inner ℂ H_E _ ((stdOrthonormalBasis ℂ H_E) j) χ • ψ := by
+  unfold envSlice
+  simp only
+  conv_lhs =>
+    arg 2; ext a
+    rw [TensorProduct.inner_tmul]
+  -- Each term is ⟨s_a, ψ⟩ * ⟨e_j, χ⟩ • s_a
+  -- Rewrite as ⟨e_j, χ⟩ * ⟨s_a, ψ⟩ • s_a = ⟨e_j, χ⟩ • (⟨s_a, ψ⟩ • s_a)
+  set bS' := stdOrthonormalBasis ℂ H_S
+  set bE' := stdOrthonormalBasis ℂ H_E
+  conv_lhs =>
+    arg 2; ext a
+    rw [show @inner ℂ H_S _ (bS' a) ψ * @inner ℂ H_E _ (bE' j) χ =
+        @inner ℂ H_E _ (bE' j) χ * @inner ℂ H_S _ (bS' a) ψ from mul_comm _ _,
+      mul_smul]
+  rw [← Finset.smul_sum]
+  -- Σ_a ⟨s_a, ψ⟩ • s_a = ψ by basis reconstruction
+  congr 1
+  exact (stdOrthonormalBasis ℂ H_S).sum_repr' ψ
+
+/-- For a product state ψ ⊗ χ with ‖χ‖ = 1, the reduced density operator
+is the rank-1 projector |ψ⟩⟨ψ|:  ρ_S(φ) = ⟨ψ, φ⟩ · ψ. -/
+theorem reducedDensityOp_tmul (ψ : H_S) (χ : H_E) (hχ : ‖χ‖ = 1) :
+    ∀ φ : H_S, reducedDensityOp (ψ ⊗ₜ[ℂ] χ) φ = @inner ℂ H_S _ ψ φ • ψ := by
+  intro φ
+  unfold reducedDensityOp
+  simp only [LinearMap.sum_apply, LinearMap.coe_mk, AddHom.coe_mk]
+  -- After envSlice_tmul: Φⱼ = ⟨eⱼ, χ⟩ • ψ
+  simp_rw [envSlice_tmul]
+  -- Each term: ⟨⟨eⱼ,χ⟩ • ψ, φ⟩ • (⟨eⱼ,χ⟩ • ψ)
+  simp only [inner_smul_left, smul_smul]
+  -- = Σⱼ conj(⟨eⱼ,χ⟩) * ⟨ψ,φ⟩ * ⟨eⱼ,χ⟩ • ψ
+  -- = ⟨ψ,φ⟩ • ψ · Σⱼ conj(⟨eⱼ,χ⟩) * ⟨eⱼ,χ⟩
+  -- = ⟨ψ,φ⟩ • ψ · Σⱼ |⟨eⱼ,χ⟩|² = ⟨ψ,φ⟩ • ψ · ‖χ‖² = ⟨ψ,φ⟩ • ψ
+  rw [← Finset.sum_smul]
+  congr 1
+  -- Goal: Σⱼ starRingEnd ℂ (⟨eⱼ,χ⟩) * ⟨ψ,φ⟩ * ⟨eⱼ,χ⟩ = ⟨ψ,φ⟩
+  -- Factor out ⟨ψ,φ⟩:
+  conv_lhs =>
+    arg 2; ext j
+    rw [show starRingEnd ℂ (@inner ℂ H_E _
+      ((stdOrthonormalBasis ℂ H_E) j) χ) *
+      @inner ℂ H_S _ ψ φ * @inner ℂ H_E _
+      ((stdOrthonormalBasis ℂ H_E) j) χ =
+      @inner ℂ H_S _ ψ φ * (starRingEnd ℂ (@inner ℂ H_E _
+        ((stdOrthonormalBasis ℂ H_E) j) χ) * @inner ℂ H_E _
+        ((stdOrthonormalBasis ℂ H_E) j) χ) from by ring]
+  rw [← Finset.mul_sum]
+  -- Σⱼ conj(⟨eⱼ,χ⟩) * ⟨eⱼ,χ⟩ = Σⱼ ‖⟨eⱼ,χ⟩‖² = ‖χ‖²
+  have hparseval : ∑ j, starRingEnd ℂ (@inner ℂ H_E _
+      ((stdOrthonormalBasis ℂ H_E) j) χ) * @inner ℂ H_E _
+      ((stdOrthonormalBasis ℂ H_E) j) χ = 1 := by
+    -- conj(⟨eⱼ,χ⟩) * ⟨eⱼ,χ⟩ = ⟨χ,eⱼ⟩ * ⟨eⱼ,χ⟩
+    conv_lhs =>
+      arg 2; ext j
+      rw [inner_conj_symm]
+    -- Σⱼ ⟨χ, eⱼ⟩ * ⟨eⱼ, χ⟩ = ⟨χ, χ⟩ by Parseval
+    rw [(stdOrthonormalBasis ℂ H_E).sum_inner_mul_inner χ χ]
+    rw [inner_self_eq_norm_sq_to_K, hχ]
+    simp
+  rw [hparseval, mul_one]
+
+/-- The reduced density operator of a product state (with unit env) is idempotent. -/
+theorem reducedDensityOp_tmul_idempotent
+    (ψ : H_S) (hψ : ‖ψ‖ = 1) (χ : H_E) (hχ : ‖χ‖ = 1) :
+    ∀ φ : H_S, (reducedDensityOp (ψ ⊗ₜ[ℂ] χ)).comp (reducedDensityOp (ψ ⊗ₜ[ℂ] χ)) φ =
+      reducedDensityOp (ψ ⊗ₜ[ℂ] χ) φ := by
+  intro φ
+  simp only [LinearMap.comp_apply]
+  rw [reducedDensityOp_tmul ψ χ hχ φ, reducedDensityOp_tmul ψ χ hχ]
+  rw [inner_smul_right, inner_self_eq_norm_sq_to_K, hψ]
+  simp
+
+/-- **Pointer states minimize the predictability sieve entropy:**
 if |sᵢ⟩ is a pointer state (commutes with the interaction), then
-S_pred(sᵢ) = 0 (no entropy production = no decoherence). -/
+S_pred(sᵢ) = 0 (no entropy production = no decoherence).
+
+**Proof:** The pointer state sᵢ evolves as U(sᵢ ⊗ E₀) = sᵢ ⊗ Eᵢ
+(product state preserved). The reduced density operator of a product
+state is the rank-1 projector |sᵢ⟩⟨sᵢ|, which is idempotent. An
+idempotent self-adjoint operator has eigenvalues in {0, 1}, and
+negMulLog vanishes on both, so the entropy sum is zero.
+
+Reference: Zurek (2003), §II.C. -/
 theorem pointer_states_minimize_entropy {d : ℕ}
     (model : PureDecoherenceModel d H_S H_E)
     (U : (H_S ⊗[ℂ] H_E) ≃ₗᵢ[ℂ] (H_S ⊗[ℂ] H_E))
@@ -401,13 +614,65 @@ theorem pointer_states_minimize_entropy {d : ℕ}
     predictabilitySieveEntropy U model.env_init model.henv_norm
       (model.pointer_states i)
       (by rw [Orthonormal.norm_eq_one model.hortho]) = 0 := by
-  sorry
-  -- SORRY STATUS: pointer states have zero entropy production
-  -- DIFFICULTY: Medium
-  -- STRATEGY: If |sᵢ⟩ is a pointer state, then U(|sᵢ⟩⊗|E₀⟩) = |sᵢ⟩⊗|Eᵢ⟩.
-  --   The global state remains a product, so Tr_E(U ρ U†) = |sᵢ⟩⟨sᵢ|,
-  --   which is pure, so S = 0.
-  -- REFERENCE: Zurek (2003), §II.C
+  -- Unfold predictabilitySieveEntropy to the sum of negMulLog(eigenvalues)
+  unfold predictabilitySieveEntropy
+  simp only
+  -- The evolved state Φ = U(sᵢ ⊗ E₀) = sᵢ ⊗ Eᵢ (by hU)
+  set Φ := U (model.pointer_states i ⊗ₜ[ℂ] model.env_init)
+  set ρ := reducedDensityOp Φ
+  set hρ_sym := reducedDensityOp_isSymmetric Φ
+  set n := Module.finrank ℂ H_S
+  set eigs := hρ_sym.eigenvalues (rfl : Module.finrank ℂ H_S = n)
+  set bv := hρ_sym.eigenvectorBasis (rfl : Module.finrank ℂ H_S = n)
+  -- Show each eigenvalue is 0 or 1 (from idempotency)
+  have heig_01 : ∀ k : Fin n, eigs k = 0 ∨ eigs k = 1 := by
+    intro k
+    -- ρ is idempotent on product states
+    have hΦ_eq : Φ = model.pointer_states i ⊗ₜ[ℂ] model.env_evolved 1 i := by
+      exact hU i
+    -- ρ acts as |sᵢ⟩⟨sᵢ| on all vectors
+    have hρ_act : ∀ φ : H_S, ρ φ = @inner ℂ H_S _
+        (model.pointer_states i) φ • model.pointer_states i := by
+      intro φ; change reducedDensityOp Φ φ = _
+      rw [hΦ_eq]; exact reducedDensityOp_tmul _ _ (model.henv_evolved_norm 1 i) φ
+    -- ρ² = ρ pointwise
+    have hρ_idem : ∀ φ : H_S, ρ (ρ φ) = ρ φ := by
+      intro φ
+      rw [hρ_act (ρ φ), hρ_act φ, inner_smul_right,
+        inner_self_eq_norm_sq_to_K, model.hortho.norm_eq_one i]
+      simp
+    -- The eigenvector bv k satisfies ρ(bv k) = eigs k • bv k
+    have happ : ρ (bv k) = (eigs k : ℂ) • bv k :=
+      hρ_sym.apply_eigenvectorBasis (rfl : Module.finrank ℂ H_S = n) k
+    -- ρ(ρ(bv k)) = ρ(bv k)
+    have hcomp := hρ_idem (bv k)
+    -- ρ(eigs k • bv k) = eigs k • ρ(bv k) = eigs k • (eigs k • bv k)
+    rw [happ] at hcomp
+    change ρ ((eigs k : ℂ) • bv k) = _ at hcomp
+    rw [map_smul, happ, smul_smul] at hcomp
+    -- hcomp: (eigs k * eigs k) • bv k = eigs k • bv k
+    -- Extract scalar equality from smul equality
+    have hbv_ne : (bv : Fin n → H_S) k ≠ 0 :=
+      (hρ_sym.hasEigenvector_eigenvectorBasis (rfl : Module.finrank ℂ H_S = n) k).2
+    have hceq : (eigs k : ℂ) * (eigs k : ℂ) = (eigs k : ℂ) := by
+      by_contra h
+      have hsub : ((eigs k : ℂ) * (eigs k : ℂ) - (eigs k : ℂ)) • bv k = 0 := by
+        rw [sub_smul, hcomp, sub_self]
+      rw [smul_eq_zero] at hsub
+      exact hsub.elim (fun hc => h (sub_eq_zero.mp hc)) hbv_ne
+    -- Convert complex equality to real
+    have hre : eigs k * eigs k = eigs k := by
+      have : (↑(eigs k * eigs k) : ℂ) = ↑(eigs k) := by push_cast; exact hceq
+      exact_mod_cast this
+    -- x² = x ⟹ x = 0 ∨ x = 1
+    have : eigs k * (eigs k - 1) = 0 := by nlinarith [hre]
+    rcases mul_eq_zero.mp this with h0 | h1
+    · left; exact h0
+    · right; linarith
+  -- Now show the sum of negMulLog is 0
+  apply Finset.sum_eq_zero
+  intro k _
+  rcases heig_01 k with h | h <;> simp [h]
 
 -- Type-check verification
 #check @PointerObservable
@@ -415,7 +680,15 @@ theorem pointer_states_minimize_entropy {d : ℕ}
 #check @PureDecoherenceModel.HasDecoherence
 #check @einselection
 #check @no_broadcast_superposition
+#check @partialTraceE
+#check @envSlice
+#check @reducedDensityOp
+#check @reducedDensityOp_isSymmetric
+#check @envSlice_tmul
+#check @reducedDensityOp_tmul
+#check @reducedDensityOp_tmul_idempotent
 #check @predictabilitySieveEntropy
+#check @pointer_states_minimize_entropy
 
 end QuantumDarwinism
 
@@ -426,5 +699,10 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry QuantumDarwinism.einselection
 assert_no_sorry QuantumDarwinism.no_broadcast_superposition
+assert_no_sorry QuantumDarwinism.reducedDensityOp_isSymmetric
+assert_no_sorry QuantumDarwinism.envSlice_tmul
+assert_no_sorry QuantumDarwinism.reducedDensityOp_tmul
+assert_no_sorry QuantumDarwinism.reducedDensityOp_tmul_idempotent
+assert_no_sorry QuantumDarwinism.pointer_states_minimize_entropy
 end PhysProof
 -- ============================================================
