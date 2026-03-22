@@ -224,7 +224,7 @@ In TorchLean, ReLU has a `NodeFDerivCorrectAt` proof under the side
 condition x ≠ 0, with gradient 0 at the kink point by convention.
 
 Reference: George et al. (2026), Table 6 -/
-noncomputable def relu (x : ℝ) : ℝ := max 0 x
+def relu (x : ℝ) : ℝ := max 0 x
 
 theorem relu_nonneg (x : ℝ) : 0 ≤ relu x := le_max_left 0 x
 
@@ -259,7 +259,7 @@ In TorchLean, this would be defined as a `TorchLean.Program` with
 two `NN.Seq` layers compiled to an SSA/DAG graph via the compiled backend.
 
 Reference: George et al. (2026), Section 2.1, Figure 3 -/
-noncomputable def reluMLP {n m k : ℕ}
+def reluMLP {n m k : ℕ}
     (W₁ : Matrix (Fin m) (Fin n) ℝ) (b₁ : Fin m → ℝ)
     (W₂ : Matrix (Fin k) (Fin m) ℝ) (b₂ : Fin k → ℝ)
     (x : Fin n → ℝ) : Fin k → ℝ :=
@@ -500,7 +500,7 @@ theorem spectralGapMatrix_continuous (n : ℕ) :
 This is the encoding used to feed an n×n Hermitian matrix to a neural
 network with n² inputs. The flattening is via the canonical equivalence
 Fin n × Fin n ≃ Fin (n * n) from Mathlib. -/
-noncomputable def flattenMatrix {n : ℕ} (H : Matrix (Fin n) (Fin n) ℝ) :
+def flattenMatrix {n : ℕ} (H : Matrix (Fin n) (Fin n) ℝ) :
     Fin (n * n) → ℝ :=
   fun k => H ((finProdFinEquiv.symm k).1) ((finProdFinEquiv.symm k).2)
 
