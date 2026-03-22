@@ -69,8 +69,6 @@ import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
 
-noncomputable section
-
 namespace PhysProof
 
 /-!
@@ -143,7 +141,7 @@ structure LieAlgValued1Form
 
     TODO: Replace with the genuine adjoint action once `LieAlgebraOf G` is upgraded to
     `TangentSpace I (1 : G)` and smooth structure is available. -/
-noncomputable def adjointAction
+def adjointAction
     (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
     G → LieAlgebraOf G → LieAlgebraOf G :=
   fun _g X => X
@@ -384,7 +382,7 @@ open Classical in
 
     For v ∈ T_x M, the pullback is (σ*ω)(v) = ω(dσ(v)) where dσ(v) is the
     pushforward of v to T_{σ(x)} P. At points outside U, the form is zero. -/
-def localGaugePotential (ω : ConnectionForm G P M PB) (U : Set M)
+noncomputable def localGaugePotential (ω : ConnectionForm G P M PB) (U : Set M)
     (σ : PrincipalBundle.LocalSection PB U) :
     LieAlgValued1Form G M :=
   { apply := fun x v =>
@@ -548,7 +546,7 @@ theorem horizontalLift_unique
     currently sorry'd) to obtain the horizontal lift, then evaluates it at t = 1.
     The sorry in `horizontalLift_exists` is the single point where ODE theory is needed;
     the definition of `parallelTransport` itself is sorry-free given that input. -/
-def parallelTransport
+noncomputable def parallelTransport
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     {PB : PrincipalBundle G P M}
@@ -713,8 +711,6 @@ theorem holonomyGroup_one_mem
   exact (huniq 1 h1).symm
 
 end PhysProof
-
-end
 
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)

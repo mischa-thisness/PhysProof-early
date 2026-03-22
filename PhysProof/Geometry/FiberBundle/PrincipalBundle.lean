@@ -78,8 +78,6 @@ TEXTBOOK: Husemoller, Fibre Bundles (3rd ed., 1994)
   "Chapter 4: Principal bundles and classifying spaces. The standard reference for the algebraic topology of bundles."
 -/
 
-noncomputable section
-
 namespace PhysProof
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -179,7 +177,7 @@ theorem stabilizer_trivial {G : Type*} [Group G] [TopologicalSpace G] [IsTopolog
 /-- The canonical equivariant map: given a trivialization, the transition function is G-valued.
     For local sections sigma_U and sigma_V, the transition function g_{UV}(x) is the unique
     group element such that g_{UV}(x) . sigma_U(x) = sigma_V(x). -/
-def transitionFunction (U V : Set M)
+noncomputable def transitionFunction (U V : Set M)
     (sigma_U : LocalSection PB U)
     (sigma_V : LocalSection PB V) : ∀ x ∈ U ∩ V, G := by
   intro x hx
@@ -418,8 +416,6 @@ theorem determined_by_function (f : GaugeTransformation PB) :
 end GaugeTransformation
 
 end PhysProof
-
-end
 
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)

@@ -92,8 +92,6 @@ TEXTBOOK: Milnor & Stasheff, Characteristic Classes (1974)
   "The second Chern number (instanton number) and Chern-Weil theory relating curvature to topology."
 -/
 
-noncomputable section
-
 namespace PhysProof
 
 /-!
@@ -327,7 +325,7 @@ open Classical in
 
     The pushforward of tangent vectors from M to P uses the section's differential:
     for v ∈ T_x M, dσ(v) ∈ T_{σ(x)} P has the same coordinate representation. -/
-def localFieldStrength
+noncomputable def localFieldStrength
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
@@ -504,7 +502,7 @@ def KillingFormPlaceholder (_G : Type*) [Group _G]
 
     TODO: Replace with genuine Hodge star using the metric once differential
     forms infrastructure is available. -/
-noncomputable def hodgeStarLieAlg2Form
+def hodgeStarLieAlg2Form
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (_PB : PrincipalBundle G P M)
@@ -534,7 +532,7 @@ noncomputable def hodgeStarLieAlg2Form
     TODO: Implement using integration over M once measure and volume form
     infrastructure is available.
     REFERENCE: Donaldson & Kronheimer, Geometry of Four-Manifolds, Ch. 2 -/
-noncomputable def yangMillsActionBundle
+def yangMillsActionBundle
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (PB : PrincipalBundle G P M)
@@ -694,7 +692,7 @@ theorem yangMillsAction_nonneg
 
     REFERENCE: Milnor & Stasheff, Characteristic Classes;
                Donaldson & Kronheimer, Ch. 2 -/
-noncomputable def secondChernNumber
+def secondChernNumber
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
     (_PB : PrincipalBundle G P M)
@@ -754,8 +752,6 @@ theorem yangMills_topological_bound
   simp only [secondChernNumber, yangMillsActionBundle, Int.cast_zero, abs_zero, mul_zero, le_refl]
 
 end PhysProof
-
-end
 
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)

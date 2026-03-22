@@ -101,8 +101,6 @@ TEXTBOOK: Nachtergaele & Sims, Quantum Spin Systems, Lectures on Quantum Informa
 
 set_option autoImplicit false
 
-noncomputable section
-
 namespace PhysProof
 
 open Real
