@@ -121,8 +121,6 @@ OPEN: Jaffe & Witten 2000
 
 set_option autoImplicit false
 
-noncomputable section
-
 namespace PhysProof
 
 /-! ## Encoding infrastructure for LatticeHamiltonianDesc
@@ -338,7 +336,7 @@ For each site (x,y), we include:
 This gives 2L² bonds total (each bond counted once, in canonical direction).
 
 For L = 0, the bond set is empty. -/
-noncomputable def latticeBonds (L : ℕ) : Finset (Fin (L * L) × Fin (L * L)) :=
+def latticeBonds (L : ℕ) : Finset (Fin (L * L) × Fin (L * L)) :=
   if hL : L = 0 then ∅
   else
     let sites := Finset.univ (α := Fin L × Fin L)
@@ -412,7 +410,7 @@ For L = 0, the Hilbert space is 1-dimensional (d⁰ = 1), so there are not
 enough eigenvalues for a gap; we return 0.
 
 If the interaction matrix is not Hermitian (unphysical case), returns 0.
-This uses `Classical.dec` since we are in `noncomputable section`. -/
+This uses `Classical.dec` for the Hermiticity check. -/
 noncomputable def LatticeHamiltonianDesc.finiteVolumeGap
     (desc : LatticeHamiltonianDesc) (L : ℕ) : ℝ :=
   let N := desc.localDim ^ (L * L)
