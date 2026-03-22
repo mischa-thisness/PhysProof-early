@@ -898,7 +898,14 @@ theorem band_gap_it_from_bit
     ∃ (Δ_fin : ℕ), FiniteSpectrumHasGap spec Δ_fin :=
   -- The band gap IS a mass gap, so the ItFromBit bridge applies directly
   it_from_bit_bridge H_crystal hsa E spec hembed Δ hgap h0 hexcited hΔ_large sorry
-  -- sorry: SpectralMeasureSupportsSpectrum — follows from spectral theorem (Reed & Simon VII.2)
+  -- SORRY STATUS: SpectralMeasureSupportsSpectrum — spectral measure supports finite spectrum
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Show that the finite spectrum `spec` is supported by the spectral measure E.
+  --   Use the spectral theorem: eigenvalues of H_crystal lie in σ(H_crystal), and E assigns
+  --   nonzero projections to sets containing spectral points. The finite embedding hypothesis
+  --   `hembed` should give the needed connection.
+  -- REFERENCE: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.2
+  -- DEPENDENCIES: Spectral theorem (SpectralTheorem.lean), PVM properties (SpectralMeasure.lean)
 
 end PhysProof
 

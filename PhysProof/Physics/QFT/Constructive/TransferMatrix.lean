@@ -310,6 +310,9 @@ theorem transferMatrix_positive (L : ℕ) (β : ℝ) (hβ : 0 < β)
   sorry
   -- SORRY STATUS: OS factorization of transfer matrix
   -- DIFFICULTY: Hard (rated medium in sorry-db but should be hard)
+  -- STRATEGY: Prove T is compact self-adjoint on L²(G^N, Haar), apply spectral theorem
+  --   to get T = Σ λ_n |e_n⟩⟨e_n|, then define A = Σ √λ_n |e_n⟩⟨e_n| so A² = T.
+  -- REFERENCE: Osterwalder & Seiler, Ann. Physics 110 (1978); Kogut, Rev. Mod. Phys. 51 (1979) IV.B
   -- BLOCKER: Requires spectral square root T^{1/2} of the integral operator T.
   --   The naive approach of halving the exponent (exp(-β*S/2) instead of exp(-β*S))
   --   does NOT work: A² as an integral operator involves convolution of the kernel

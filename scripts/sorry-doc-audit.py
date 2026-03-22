@@ -75,8 +75,15 @@ def audit_sorry_docs(lean_dir):
         # Find all sorry occurrences (outside comments — simplified check)
         # Strip block comments first
         clean = re.sub(r'/-.*?-/', '', content, flags=re.DOTALL)
+        clean_lines = clean.split('\n')
 
-        for i, line in enumerate(clean.split('\n')):
+        # Build mapping from clean-line index to original-file line number.
+        # After stripping block comments, we need to find each clean line
+        # in the original to report correct line numbers.
+        # Strategy: find the sorry in the original file by matching
+        # the surrounding code context.
+
+        for i, line in enumerate(clean_lines):
             # Skip line comments
             code_part = line.split('--')[0] if '--' in line else line
             if 'sorry' not in code_part:
@@ -87,12 +94,23 @@ def audit_sorry_docs(lean_dir):
                 continue
 
             stats['total_sorrys'] += 1
-            line_num = i + 1
+
+            # Find the original line number by searching for this sorry
+            # in the original file. Use the stripped line's content to match.
+            stripped_sorry_line = line.rstrip()
+            line_num = i + 1  # fallback: stripped line number
+            for orig_idx, orig_line in enumerate(lines):
+                orig_code = orig_line.split('--')[0] if '--' in orig_line else orig_line
+                if re.search(r'\bsorry\b', orig_code) and orig_line.rstrip() == stripped_sorry_line:
+                    line_num = orig_idx + 1
+                    break
 
             # Look for SORRY STATUS comment within 15 lines after sorry
+            # Use clean_lines (not original lines) to match the sorry's
+            # position in the stripped content
             context_start = max(0, i - 2)
-            context_end = min(len(lines), i + 16)
-            context = '\n'.join(lines[context_start:context_end])
+            context_end = min(len(clean_lines), i + 16)
+            context = '\n'.join(clean_lines[context_start:context_end])
 
             has_required = all(
                 re.search(rf'--\s*{field}:', context, re.IGNORECASE)
