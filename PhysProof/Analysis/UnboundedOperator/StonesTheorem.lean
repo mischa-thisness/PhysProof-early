@@ -1518,12 +1518,7 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry StronglyContUnitaryGroup.generator
--- stones_theorem_forward transitively depends on sorry'd spectral leaf sorrys
--- spectralUnitaryGroup_map_add/zero, spectralUnitaryOp_inner_preserving/surjective
--- are proved but transitively depend on sorry'd integralBounded_one/comp/adjoint
--- These are proved but transitively depend on sorry'd integralBounded_one/comp
--- assert_no_sorry spectralUnitaryGroup_inner_continuous  -- transitive sorry
--- assert_no_sorry stones_theorem_forward  -- still has sorry (spectral integration)
+assert_no_sorry StronglyContUnitaryGroup.generator_isSymmetric
 assert_no_sorry spectralUnitaryGroup_inner_continuous
 assert_no_sorry spectralUnitaryGroup_map_add
 assert_no_sorry spectralUnitaryGroup_map_zero
@@ -1532,5 +1527,11 @@ assert_no_sorry spectralUnitaryOp_inner_preserving
 assert_no_sorry spectralUnitaryOp_surjective
 -- assert_no_sorry stones_theorem_forward  -- skip: transitive sorry via
 -- spectralGenerator_extends/restriction (need PVM dominated convergence)
+-- assert_no_sorry stones_theorem_reverse  -- skip: transitively sorry'd via
+-- generator_shiftByScalarI_surjective + generator_shiftByScalarNegI_surjective
+-- (algebraic core proved, Bochner integral sorrys remain)
+-- assert_no_sorry stones_theorem  -- skip: blocked on stones_theorem_forward + reverse
+-- Remaining sorrys: spectralGenerator_extends/restriction (PVM dominated convergence),
+-- generator_shiftByScalarI/NegI_surjective (Bochner integral), stones_theorem (full bijection)
 end PhysProof
 -- ============================================================

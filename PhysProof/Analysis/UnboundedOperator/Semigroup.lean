@@ -1383,6 +1383,8 @@ namespace PhysProof
 assert_no_sorry C0Semigroup.generator
 assert_no_sorry C0Semigroup.generator_isClosed
 assert_no_sorry C0Semigroup.semigroup_integral_identity
--- assert_no_sorry lumer_phillips  -- skip: transitive sorry
+-- assert_no_sorry hille_yosida  -- skip: proved from forward+reverse, but transitively sorry'd
+-- assert_no_sorry lumer_phillips  -- skip: proved from hille_yosida, transitively sorry'd
+-- Remaining sorrys: hille_yosida_forward (resolvent via Laplace), hille_yosida_reverse (Yosida approx)
 end PhysProof
 -- ============================================================
