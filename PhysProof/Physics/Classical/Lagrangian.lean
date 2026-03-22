@@ -88,7 +88,7 @@ structure ConfigurationSpace where
       = L(position, velocity, time).
 
     For autonomous systems, L does not depend on time. -/
-noncomputable abbrev Lagrangian (Q : Type*) [NormedAddCommGroup Q]
+abbrev Lagrangian (Q : Type*) [NormedAddCommGroup Q]
     [InnerProductSpace ℝ Q] :=
   Q × Q × ℝ → ℝ
 
@@ -108,7 +108,7 @@ noncomputable def kineticMinusPotential (Q : Type*) [NormedAddCommGroup Q]
 /-! ### Paths -/
 
 /-- A smooth path in Q between times a and b. -/
-noncomputable def SmoothPath (Q : Type*) [NormedAddCommGroup Q]
+def SmoothPath (Q : Type*) [NormedAddCommGroup Q]
     [NormedSpace ℝ Q] (_a _b : ℝ) :=
   { q : ℝ → Q // ContDiff ℝ ⊤ q }
 
@@ -137,7 +137,7 @@ noncomputable def action (Q : Type*) [NormedAddCommGroup Q]
     where ∂₁L means the derivative of L with respect to its first argument
     (position) and ∂₂L means the derivative with respect to its second
     argument (velocity). -/
-noncomputable def isEulerLagrange (L : AutonomousLagrangian ℝ)
+def isEulerLagrange (L : AutonomousLagrangian ℝ)
     (q : ℝ → ℝ) : Prop :=
   ∀ t : ℝ,
     -- d/dt (∂L/∂q̇) = ∂L/∂q evaluated along the trajectory q
@@ -162,7 +162,7 @@ noncomputable def autonomousAction (L : AutonomousLagrangian ℝ)
       deriv (fun ε => ∫_a^b L(q(t) + ε·η(t), q̇(t) + ε·η̇(t)) dt) 0 = 0
 
     This is the variational form of Hamilton's principle. -/
-noncomputable def isActionStationary (L : AutonomousLagrangian ℝ)
+def isActionStationary (L : AutonomousLagrangian ℝ)
     (a b : ℝ) (q : ℝ → ℝ) : Prop :=
   ∀ η : ℝ → ℝ, ContDiff ℝ 2 η → η a = 0 → η b = 0 →
     deriv (fun ε => ∫ t in a..b,

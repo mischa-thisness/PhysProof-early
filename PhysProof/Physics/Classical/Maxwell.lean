@@ -88,7 +88,7 @@ abbrev u1LieAlgebra := ℝ
 /-! ### Electromagnetic potential and field -/
 
 /-- An electromagnetic potential (gauge field): a smooth ℝ-valued 1-form. -/
-noncomputable def ElectromagneticPotential :=
+def ElectromagneticPotential :=
   GaugeField u1LieAlgebra
 
 /-- The electromagnetic field tensor F_μν = ∂_μA_ν − ∂_νA_μ.
@@ -109,7 +109,7 @@ equations are linear: the self-interaction term [A_mu, A_nu] in the
 Yang-Mills field strength vanishes identically for U(1).
 
 Reference: Bleecker, Gauge Theory and Variational Principles, Ch. 2. -/
-noncomputable def u1Bracket : ℝ → ℝ → ℝ := fun a b => ⁅a, b⁆
+def u1Bracket : ℝ → ℝ → ℝ := fun a b => ⁅a, b⁆
 
 /-- The U(1) Lie bracket vanishes: [a, b] = 0 for all a, b in the
 abelian Lie algebra ℝ. This is the algebraic reason why electromagnetism
@@ -218,7 +218,7 @@ as the continuity equation d_mu J^mu = 0. The inhomogeneous Maxwell
 equations couple the field strength to the current: d_mu F^{mu nu} = J^nu.
 
 Reference: Jackson, Classical Electrodynamics, Ch. 11. -/
-noncomputable def FourCurrent :=
+def FourCurrent :=
   (Fin 4 → ℝ) → (Fin 4 → ℝ)
 
 /-- A gauge potential A solves Maxwell's equations with source J if the
@@ -231,7 +231,7 @@ a single equation. The sum over mu raises the first index using the
 Minkowski metric.
 
 Reference: Jackson, Classical Electrodynamics, Ch. 6. -/
-noncomputable def isMaxwellSolution (A : ElectromagneticPotential)
+def isMaxwellSolution (A : ElectromagneticPotential)
     (J : FourCurrent) : Prop :=
   ∀ x : Fin 4 → ℝ, ∀ ν : Fin 4,
     ∑ μ : Fin 4, fderiv ℝ (fun y => electromagneticTensor A y μ ν) x (Pi.single μ 1) =
@@ -324,7 +324,7 @@ noncomputable def magneticField (A : ElectromagneticPotential)
       ∑_{i : Fin 3} ∂_{i+1} E_i(x) = J₀(x).
     This is the ν = 0 (time) component of the covariant Maxwell equation
     ∂_μ F^{μν} = J^ν after 3+1 decomposition. -/
-noncomputable def gaussLaw (A : ElectromagneticPotential) (J : FourCurrent)
+def gaussLaw (A : ElectromagneticPotential) (J : FourCurrent)
     (x : Fin 4 → ℝ) : Prop :=
   ∑ i : Fin 3, fderiv ℝ (fun y => electricField A y i) x
     (Pi.single (Fin.succ i) 1) = J x 0
@@ -335,7 +335,7 @@ noncomputable def gaussLaw (A : ElectromagneticPotential) (J : FourCurrent)
 
     The μ = 0 term gives −∂_t E_k (since F_{0,k+1} = −E_k),
     and the spatial sum gives (∇×B)_k. -/
-noncomputable def ampereLaw (A : ElectromagneticPotential) (J : FourCurrent)
+def ampereLaw (A : ElectromagneticPotential) (J : FourCurrent)
     (x : Fin 4 → ℝ) (k : Fin 3) : Prop :=
   ∑ μ : Fin 4, fderiv ℝ (fun y => electromagneticTensor A y μ (Fin.succ k)) x
     (Pi.single μ 1) = J x (Fin.succ k)

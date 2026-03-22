@@ -141,7 +141,7 @@ class YMGaugeGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop where
 
     TODO: Replace with `TangentSpace I (1 : G)` once G has a
     `SmoothManifoldWithCorners` instance. -/
-noncomputable def ymLieAlgebra (G : Type*) [TopologicalSpace G] [Group G]
+def ymLieAlgebra (G : Type*) [TopologicalSpace G] [Group G]
     [YMGaugeGroup G] : Type :=
   ℕ → ℝ
 
