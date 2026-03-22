@@ -111,7 +111,7 @@ noncomputable abbrev HO_Hilbert :=
   MeasureTheory.Lp ℂ 2 (MeasureTheory.MeasureSpace.volume (α := ℝ))
 
 /-- The position operator x̂ψ(x) = x · ψ(x) on L²(ℝ). -/
-noncomputable def positionOp : (ℝ → ℂ) → (ℝ → ℂ) :=
+def positionOp : (ℝ → ℂ) → (ℝ → ℂ) :=
   fun ψ x => (x : ℂ) * ψ x
 
 /-- The momentum operator p̂ψ(x) = −i ∂ψ/∂x on L²(ℝ). -/

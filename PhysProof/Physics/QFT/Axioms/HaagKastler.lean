@@ -126,7 +126,7 @@ algebras of observables. Any bounded causally convex open region can be
 expressed as a union of double cones.
 
 Reference: Haag, Local Quantum Physics, Ch. III.1. -/
-noncomputable def DoubleCone (x y : MinkowskiSpace) : Set MinkowskiSpace :=
+def DoubleCone (x y : MinkowskiSpace) : Set MinkowskiSpace :=
   -- z is in the causal future of x and causal past of y:
   -- (z - x) is future-pointing causal: z₀ ≥ x₀ and η(z-x, z-x) ≤ 0
   -- (y - z) is future-pointing causal: y₀ ≥ z₀ and η(y-z, y-z) ≤ 0
@@ -144,7 +144,7 @@ observables localized in O'. This encodes Einstein causality -- measurements
 in spacelike-separated regions cannot influence each other.
 
 Reference: Haag, Local Quantum Physics, Ch. III.1. -/
-noncomputable def causalComplement (O : Set MinkowskiSpace) : Set MinkowskiSpace :=
+def causalComplement (O : Set MinkowskiSpace) : Set MinkowskiSpace :=
   -- x is spacelike-separated from every point in O: η(x-y, x-y) > 0
   { x | ∀ y ∈ O, lorentzInner (x - y) (x - y) > 0 }
 
@@ -199,7 +199,7 @@ SO⁺(1,3) covering map, we extract the Lorentz transformation via
 `sl2c_to_lorentz` and translate.
 
 Reference: Haag, Local Quantum Physics, Ch. III.2. -/
-noncomputable def poincareActOnRegion (g : PoincareCover) (O : Set MinkowskiSpace) :
+def poincareActOnRegion (g : PoincareCover) (O : Set MinkowskiSpace) :
     Set MinkowskiSpace :=
   let (a, A) := g
   (fun x => lorentzAction (sl2c_to_lorentz A) x + a) '' O
@@ -362,7 +362,7 @@ algebraic framework.
 
 Reference: Haag, Local Quantum Physics, Ch. V;
 Fredenhagen, On the existence of the real time evolution in QFT (1985). -/
-noncomputable def HKTheory.hasMassGap (hk : HKTheory) (Δ : ℝ) : Prop :=
+def HKTheory.hasMassGap (hk : HKTheory) (Δ : ℝ) : Prop :=
   0 < Δ ∧
   -- Exponential decay of truncated correlations:
   -- For all pairs of regions O₁, O₂ and all observables a₁ ∈ A(O₁),
