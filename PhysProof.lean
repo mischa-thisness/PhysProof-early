@@ -37,6 +37,10 @@ import PhysProof.Analysis.Distribution.SchwartzSpace
 import PhysProof.Analysis.Distribution.TemperedDistribution
 import PhysProof.Analysis.Distribution.OperatorValuedDistribution
 
+-- Analysis: Hilbert-Schmidt & Perron-Frobenius (Constructive QFT infrastructure)
+import PhysProof.Analysis.HilbertSchmidt
+import PhysProof.Analysis.PerronFrobenius
+
 -- Analysis: Functional Integrals & Spectral Gap Structure
 import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
 import PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity
@@ -76,6 +80,10 @@ import PhysProof.Physics.QFT.Renormalization.EpsteinGlaser
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit
+import PhysProof.Physics.QFT.Constructive.ClusterExpansion
+import PhysProof.Physics.QFT.Constructive.WickRotation
+import PhysProof.Physics.QFT.Constructive.ThermodynamicLimit
+import PhysProof.Physics.QFT.Constructive.RenormalizationGroup
 
 -- Foundations: It from Bit / Computation
 import PhysProof.Foundations.ItFromBit.Brainfuck

@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-21T18:29:11.265983",
+  "generated": "2026-03-21T19:46:02.402776",
   "stats": {
-    "total": 108,
-    "total_sorry_tokens": 143,
+    "total": 126,
+    "total_sorry_tokens": 161,
     "done": 308,
     "vacuous": 0,
-    "ready": 108,
+    "ready": 126,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,9 +17,9 @@
         "done_tokens": 14
       },
       "1": {
-        "open": 17,
+        "open": 24,
         "done": 80,
-        "open_tokens": 17,
+        "open_tokens": 24,
         "done_tokens": 80
       },
       "2": {
@@ -29,15 +29,15 @@
         "done_tokens": 113
       },
       "3": {
-        "open": 32,
+        "open": 35,
         "done": 51,
-        "open_tokens": 62,
+        "open_tokens": 65,
         "done_tokens": 51
       },
       "4": {
-        "open": 16,
+        "open": 24,
         "done": 35,
-        "open_tokens": 17,
+        "open_tokens": 25,
         "done_tokens": 35
       },
       "5": {
@@ -250,7 +250,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 465,
+      "line": 469,
       "name": "theorem compact_simple_classification",
       "kind": "theorem",
       "decl_name": "compact_simple_classification",
@@ -285,7 +285,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 502,
+      "line": 510,
       "name": "theorem lieDim_pos",
       "kind": "theorem",
       "decl_name": "lieDim_pos",
@@ -320,7 +320,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 792,
+      "line": 800,
       "name": "theorem givensRotation_orthogonal",
       "kind": "theorem",
       "decl_name": "givensRotation_orthogonal",
@@ -355,7 +355,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 835,
+      "line": 843,
       "name": "theorem givensRotation_det",
       "kind": "theorem",
       "decl_name": "givensRotation_det",
@@ -390,7 +390,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1293,
+      "line": 1301,
       "name": "lemma so_joined_all",
       "kind": "lemma",
       "decl_name": "so_joined_all",
@@ -425,7 +425,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1524,
+      "line": 1532,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -460,7 +460,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1571,
+      "line": 1579,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -495,7 +495,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1663,
+      "line": 1671,
       "name": "theorem SU2_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU2_is_compact_simple",
@@ -530,7 +530,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1666,
+      "line": 1674,
       "name": "theorem SU3_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU3_is_compact_simple",
@@ -1787,7 +1787,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 143,
+      "line": 141,
       "name": "def wightmanFunction",
       "kind": "def",
       "decl_name": "wightmanFunction",
@@ -1822,7 +1822,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 154,
+      "line": 152,
       "name": "theorem adjointFieldMap_exists",
       "kind": "theorem",
       "decl_name": "adjointFieldMap_exists",
@@ -1857,7 +1857,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 223,
+      "line": 221,
       "name": "def adjoint",
       "kind": "def",
       "decl_name": "adjoint",
@@ -1892,7 +1892,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/SchwartzSpace.lean",
-      "line": 115,
+      "line": 113,
       "name": "theorem schwartzSpace_denseRange_toLp",
       "kind": "theorem",
       "decl_name": "schwartzSpace_denseRange_toLp",
@@ -1924,7 +1924,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 125,
+      "line": 123,
       "name": "def delta",
       "kind": "def",
       "decl_name": "delta",
@@ -1958,7 +1958,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 135,
+      "line": 133,
       "name": "lemma ofFunction_integrable",
       "kind": "lemma",
       "decl_name": "ofFunction_integrable",
@@ -1992,7 +1992,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 176,
+      "line": 174,
       "name": "def ofFunction",
       "kind": "def",
       "decl_name": "ofFunction",
@@ -2026,7 +2026,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 273,
+      "line": 271,
       "name": "def deriv",
       "kind": "def",
       "decl_name": "deriv",
@@ -2060,7 +2060,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
-      "line": 354,
+      "line": 352,
       "name": "def fourierTransform",
       "kind": "def",
       "decl_name": "fourierTransform",
@@ -2259,8 +2259,246 @@
       "statement_typechecks": true
     },
     {
-      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
       "line": 125,
+      "name": "theorem hilbertSchmidtNormSq_basis_independent",
+      "kind": "theorem",
+      "decl_name": "hilbertSchmidtNormSq_basis_independent",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "The Hilbert-Schmidt norm is independent of the choice of orthonormal basis.  If {e_n} and {f_m} are two ONBs and \u2211_n \u2016Te_n\u2016\u00b2 < \u221e, then \u2211_m \u2016Tf_m\u2016\u00b2 < \u221e and the two sums are equal. This follows from Par",
+      "strategy": "Apply Parseval's identity twice:",
+      "reference": "Reed & Simon, Methods of Modern Math. Physics I, Thm VI.22",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_thm"
+      ],
+      "blocks": [
+        "perron_frobenius",
+        "transfer_positive"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "line": 150,
+      "name": "theorem hilbertSchmidt_isCompact",
+      "kind": "theorem",
+      "decl_name": "hilbertSchmidt_isCompact",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Every Hilbert-Schmidt operator is a compact operator.  The key idea: HS operators are limits (in operator norm) of finite-rank operators. Define T_N = P_N T where P_N is the projection onto span{e_1,.",
+      "strategy": "Approximate T by finite-rank operators T_N = \u03a3_{n\u2264N} |e_n\u27e9\u27e8Te_n|.",
+      "reference": "Reed & Simon, Vol I, Thm VI.22",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_thm"
+      ],
+      "blocks": [
+        "perron_frobenius",
+        "transfer_positive"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "line": 189,
+      "name": "theorem compactSelfAdjoint_spectralDecomp",
+      "kind": "theorem",
+      "decl_name": "compactSelfAdjoint_spectralDecomp",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Eigenvectors are orthonormal",
+      "strategy": "Use the min-max characterization (Courant-Fischer).",
+      "reference": "Reed & Simon, Vol I, Thm VI.16; Conway, Thm II.5.1",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_thm"
+      ],
+      "blocks": [
+        "perron_frobenius",
+        "transfer_positive"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "line": 216,
+      "name": "theorem positiveSelfAdjoint_sqrtExists",
+      "kind": "theorem",
+      "decl_name": "positiveSelfAdjoint_sqrtExists",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "From the spectral decomposition T = \u03a3 \u03bb_n |e_n\u27e9\u27e8e_n| (with \u03bb_n \u2265 0),",
+      "reference": "Reed & Simon, Vol I, Thm VI.9",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_thm"
+      ],
+      "blocks": [
+        "perron_frobenius",
+        "transfer_positive"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "line": 248,
+      "name": "theorem continuousKernel_hilbertSchmidtNorm_finite",
+      "kind": "theorem",
+      "decl_name": "continuousKernel_hilbertSchmidtNorm_finite",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "K is continuous on compact X \u00d7 X, hence bounded: |K(x,y)| \u2264 M.",
+      "reference": "Reed & Simon, Vol I, Thm VI.23",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_thm"
+      ],
+      "blocks": [
+        "perron_frobenius",
+        "transfer_positive"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/PerronFrobenius.lean",
+      "line": 111,
+      "name": "theorem perronFrobenius_simpleLargestEigenvalue",
+      "kind": "theorem",
+      "decl_name": "perronFrobenius_simpleLargestEigenvalue",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Suppose \u03bb\u2080 has two linearly independent eigenvectors v\u2081, v\u2082.",
+      "reference": "Reed & Simon, Vol IV, Thm XIII.43",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "hilbert_schmidt"
+      ],
+      "blocks": [
+        "lattice_gap",
+        "transfer_positive"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/PerronFrobenius.lean",
+      "line": 140,
+      "name": "theorem perronFrobenius_gap",
+      "kind": "theorem",
+      "decl_name": "perronFrobenius_gap",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "From perronFrobenius_simpleLargestEigenvalue, \u03bb\u2080 is simple.",
+      "reference": "Reed & Simon, Vol IV, Thm XIII.44",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "hilbert_schmidt"
+      ],
+      "blocks": [
+        "lattice_gap",
+        "transfer_positive"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 123,
       "name": "def UnboundedOperator.IsGroundState",
       "kind": "def",
       "decl_name": "UnboundedOperator.IsGroundState",
@@ -2294,7 +2532,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 305,
+      "line": 303,
       "name": "theorem spectral_gap_implies_exponential_decay",
       "kind": "theorem",
       "decl_name": "spectral_gap_implies_exponential_decay",
@@ -2328,7 +2566,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 355,
+      "line": 353,
       "name": "theorem exponential_decay_implies_spectral_gap",
       "kind": "theorem",
       "decl_name": "exponential_decay_implies_spectral_gap",
@@ -2362,7 +2600,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 388,
+      "line": 386,
       "name": "theorem spectral_gap_dichotomy",
       "kind": "theorem",
       "decl_name": "spectral_gap_dichotomy",
@@ -4333,7 +4571,7 @@
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
-      "line": 198,
+      "line": 200,
       "name": "theorem solomonoff_dominance",
       "kind": "theorem",
       "decl_name": "solomonoff_dominance",
@@ -4436,7 +4674,7 @@
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 132,
+      "line": 133,
       "name": "def classicalMedium",
       "kind": "def",
       "decl_name": "classicalMedium",
@@ -4469,7 +4707,7 @@
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 190,
+      "line": 191,
       "name": "theorem quantum_no_cloning_from_constructors",
       "kind": "theorem",
       "decl_name": "quantum_no_cloning_from_constructors",
@@ -4502,7 +4740,7 @@
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 239,
+      "line": 240,
       "name": "theorem finiteSpectrum_is_classical_info",
       "kind": "theorem",
       "decl_name": "finiteSpectrum_is_classical_info",
@@ -6172,7 +6410,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 111,
+      "line": 109,
       "name": "structure LieAlgValued1Form",
       "kind": "structure",
       "decl_name": "LieAlgValued1Form",
@@ -6207,7 +6445,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 152,
+      "line": 150,
       "name": "def fundamentalVectorField",
       "kind": "def",
       "decl_name": "fundamentalVectorField",
@@ -6242,7 +6480,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 168,
+      "line": 166,
       "name": "structure ConnectionForm",
       "kind": "structure",
       "decl_name": "ConnectionForm",
@@ -6277,7 +6515,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 213,
+      "line": 211,
       "name": "theorem horizontal_vertical_split",
       "kind": "theorem",
       "decl_name": "horizontal_vertical_split",
@@ -6312,7 +6550,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 274,
+      "line": 272,
       "name": "def IsFlat",
       "kind": "def",
       "decl_name": "IsFlat",
@@ -6347,7 +6585,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 300,
+      "line": 298,
       "name": "def horizontalLift",
       "kind": "def",
       "decl_name": "horizontalLift",
@@ -6382,7 +6620,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 387,
+      "line": 385,
       "name": "def localGaugePotential",
       "kind": "def",
       "decl_name": "localGaugePotential",
@@ -6417,7 +6655,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 422,
+      "line": 420,
       "name": "structure HorizontalPath",
       "kind": "structure",
       "decl_name": "HorizontalPath",
@@ -6452,7 +6690,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 456,
+      "line": 454,
       "name": "theorem horizontalLift_exists",
       "kind": "theorem",
       "decl_name": "horizontalLift_exists",
@@ -6487,7 +6725,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 505,
+      "line": 503,
       "name": "theorem horizontalLift_unique",
       "kind": "theorem",
       "decl_name": "horizontalLift_unique",
@@ -6522,7 +6760,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 551,
+      "line": 549,
       "name": "def parallelTransport",
       "kind": "def",
       "decl_name": "parallelTransport",
@@ -6557,7 +6795,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 604,
+      "line": 602,
       "name": "def holonomy",
       "kind": "def",
       "decl_name": "holonomy",
@@ -6592,7 +6830,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 632,
+      "line": 630,
       "name": "def holonomyGroup",
       "kind": "def",
       "decl_name": "holonomyGroup",
@@ -6627,7 +6865,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 654,
+      "line": 652,
       "name": "theorem parallelTransport_const_loop",
       "kind": "theorem",
       "decl_name": "parallelTransport_const_loop",
@@ -6662,7 +6900,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 686,
+      "line": 684,
       "name": "theorem holonomyGroup_one_mem",
       "kind": "theorem",
       "decl_name": "holonomyGroup_one_mem",
@@ -6697,7 +6935,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 238,
+      "line": 236,
       "name": "def CurvatureForm",
       "kind": "def",
       "decl_name": "CurvatureForm",
@@ -6731,7 +6969,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 275,
+      "line": 273,
       "name": "theorem CurvatureForm.is_horizontal",
       "kind": "theorem",
       "decl_name": "CurvatureForm.is_horizontal",
@@ -6765,7 +7003,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 299,
+      "line": 297,
       "name": "theorem CurvatureForm.equivariant",
       "kind": "theorem",
       "decl_name": "CurvatureForm.equivariant",
@@ -6799,7 +7037,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 330,
+      "line": 328,
       "name": "def localFieldStrength",
       "kind": "def",
       "decl_name": "localFieldStrength",
@@ -6833,7 +7071,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 370,
+      "line": 368,
       "name": "theorem localFieldStrength_eq_dA_plus_AwedgeA",
       "kind": "theorem",
       "decl_name": "localFieldStrength_eq_dA_plus_AwedgeA",
@@ -6867,7 +7105,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 419,
+      "line": 417,
       "name": "def covariantExteriorDerivative",
       "kind": "def",
       "decl_name": "covariantExteriorDerivative",
@@ -6901,7 +7139,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 445,
+      "line": 443,
       "name": "theorem bianchi_identity_bundle",
       "kind": "theorem",
       "decl_name": "bianchi_identity_bundle",
@@ -6935,7 +7173,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 482,
+      "line": 480,
       "name": "def RiemannianMetricPlaceholder",
       "kind": "def",
       "decl_name": "RiemannianMetricPlaceholder",
@@ -6969,7 +7207,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 507,
+      "line": 505,
       "name": "def hodgeStarLieAlg2Form",
       "kind": "def",
       "decl_name": "hodgeStarLieAlg2Form",
@@ -7003,7 +7241,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 537,
+      "line": 535,
       "name": "def yangMillsActionBundle",
       "kind": "def",
       "decl_name": "yangMillsActionBundle",
@@ -7037,7 +7275,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 558,
+      "line": 556,
       "name": "def IsYangMillsBundle",
       "kind": "def",
       "decl_name": "IsYangMillsBundle",
@@ -7071,7 +7309,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 576,
+      "line": 574,
       "name": "def IsSelfDualBundle",
       "kind": "def",
       "decl_name": "IsSelfDualBundle",
@@ -7105,7 +7343,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 589,
+      "line": 587,
       "name": "def IsAntiSelfDualBundle",
       "kind": "def",
       "decl_name": "IsAntiSelfDualBundle",
@@ -7139,7 +7377,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 602,
+      "line": 600,
       "name": "theorem selfDual_is_yangMills",
       "kind": "theorem",
       "decl_name": "selfDual_is_yangMills",
@@ -7173,7 +7411,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 697,
+      "line": 695,
       "name": "def secondChernNumber",
       "kind": "def",
       "decl_name": "secondChernNumber",
@@ -7207,7 +7445,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 735,
+      "line": 733,
       "name": "theorem yangMills_topological_bound",
       "kind": "theorem",
       "decl_name": "yangMills_topological_bound",
@@ -7241,7 +7479,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 132,
+      "line": 130,
       "name": "def GaugeTransformation.inv'",
       "kind": "def",
       "decl_name": "GaugeTransformation.inv'",
@@ -7274,7 +7512,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 191,
+      "line": 189,
       "name": "theorem GaugeTransformation.ext'",
       "kind": "theorem",
       "decl_name": "GaugeTransformation.ext'",
@@ -7307,7 +7545,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 332,
+      "line": 330,
       "name": "def gaugeActionOnConnection",
       "kind": "def",
       "decl_name": "gaugeActionOnConnection",
@@ -7340,7 +7578,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 397,
+      "line": 395,
       "name": "theorem yangMills_gauge_invariant_bundle",
       "kind": "theorem",
       "decl_name": "yangMills_gauge_invariant_bundle",
@@ -7373,7 +7611,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 423,
+      "line": 421,
       "name": "theorem gaugeEquivalent_equiv",
       "kind": "theorem",
       "decl_name": "gaugeEquivalent_equiv",
@@ -7406,7 +7644,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 544,
+      "line": 542,
       "name": "theorem gribov_no_global_gauge",
       "kind": "theorem",
       "decl_name": "gribov_no_global_gauge",
@@ -7439,7 +7677,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
-      "line": 182,
+      "line": 180,
       "name": "def transitionFunction",
       "kind": "def",
       "decl_name": "transitionFunction",
@@ -7474,7 +7712,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
-      "line": 196,
+      "line": 194,
       "name": "theorem transition_cocycle",
       "kind": "theorem",
       "decl_name": "transition_cocycle",
@@ -7509,7 +7747,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
-      "line": 260,
+      "line": 258,
       "name": "theorem global_section_iff_trivial",
       "kind": "theorem",
       "decl_name": "global_section_iff_trivial",
@@ -7544,7 +7782,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
-      "line": 393,
+      "line": 391,
       "name": "theorem determined_by_function",
       "kind": "theorem",
       "decl_name": "determined_by_function",
@@ -7579,7 +7817,7 @@
     },
     {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
-      "line": 224,
+      "line": 222,
       "name": "def hodgeStar",
       "kind": "def",
       "decl_name": "hodgeStar",
@@ -7611,7 +7849,7 @@
     },
     {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
-      "line": 279,
+      "line": 277,
       "name": "theorem hodgeStar_hodgeStar",
       "kind": "theorem",
       "decl_name": "hodgeStar_hodgeStar",
@@ -7643,7 +7881,7 @@
     },
     {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
-      "line": 298,
+      "line": 296,
       "name": "theorem hodgeStar_squared_2forms_4d",
       "kind": "theorem",
       "decl_name": "hodgeStar_squared_2forms_4d",
@@ -7675,7 +7913,7 @@
     },
     {
       "file": "PhysProof/Geometry/Riemannian/HodgeStar.lean",
-      "line": 336,
+      "line": 334,
       "name": "def codifferential",
       "kind": "def",
       "decl_name": "codifferential",
@@ -8816,8 +9054,8 @@
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "The band gap of any gapped crystal Hamiltonian is detected by the ItFromBit gap detector, via the HasMassGap -> FiniteSpectrumHasGap bridge.  This connects transistor physics to computation theory: th",
-      "strategy": "",
-      "reference": "",
+      "strategy": "Show that the finite spectrum `spec` is supported by the spectral measure E.",
+      "reference": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Thm VII.2",
       "estimated_lines": 0,
       "blocked_by": [
         "bf_bridge",
@@ -8844,7 +9082,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/BlochTheory.lean",
-      "line": 172,
+      "line": 170,
       "name": "def hasIndirectBandGap",
       "kind": "def",
       "decl_name": "hasIndirectBandGap",
@@ -8878,7 +9116,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
-      "line": 130,
+      "line": 128,
       "name": "def BravaisLattice.position",
       "kind": "def",
       "decl_name": "BravaisLattice.position",
@@ -8911,7 +9149,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
-      "line": 162,
+      "line": 160,
       "name": "def BravaisLattice.reciprocalBasis",
       "kind": "def",
       "decl_name": "BravaisLattice.reciprocalBasis",
@@ -8944,7 +9182,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
-      "line": 183,
+      "line": 181,
       "name": "def BrillouinZone",
       "kind": "def",
       "decl_name": "BrillouinZone",
@@ -8977,7 +9215,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 129,
+      "line": 127,
       "name": "def sshModel",
       "kind": "def",
       "decl_name": "sshModel",
@@ -9011,7 +9249,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 159,
+      "line": 157,
       "name": "theorem TightBindingHamiltonian.matrix_isHermitian",
       "kind": "theorem",
       "decl_name": "TightBindingHamiltonian.matrix_isHermitian",
@@ -9045,7 +9283,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 172,
+      "line": 170,
       "name": "def TightBindingHamiltonian.toCLM",
       "kind": "def",
       "decl_name": "TightBindingHamiltonian.toCLM",
@@ -9079,7 +9317,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 183,
+      "line": 181,
       "name": "def TightBindingHamiltonian.toUnboundedOperator",
       "kind": "def",
       "decl_name": "TightBindingHamiltonian.toUnboundedOperator",
@@ -9113,7 +9351,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 192,
+      "line": 190,
       "name": "theorem TightBindingHamiltonian.isSelfAdjoint",
       "kind": "theorem",
       "decl_name": "TightBindingHamiltonian.isSelfAdjoint",
@@ -9147,7 +9385,7 @@
     },
     {
       "file": "PhysProof/Physics/CondensedMatter/TightBinding.lean",
-      "line": 250,
+      "line": 248,
       "name": "theorem TightBindingHamiltonian.spectrum_eq_eigenvalues",
       "kind": "theorem",
       "decl_name": "TightBindingHamiltonian.spectrum_eq_eigenvalues",
@@ -9796,7 +10034,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 468,
+      "line": 469,
       "name": "theorem OS_timeSemigroup_c0",
       "kind": "theorem",
       "decl_name": "OS_timeSemigroup_c0",
@@ -9831,7 +10069,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 496,
+      "line": 499,
       "name": "def OS_Hamiltonian",
       "kind": "def",
       "decl_name": "OS_Hamiltonian",
@@ -9866,7 +10104,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 529,
+      "line": 532,
       "name": "theorem OS_reconstruction",
       "kind": "theorem",
       "decl_name": "OS_reconstruction",
@@ -9901,7 +10139,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 567,
+      "line": 572,
       "name": "theorem OS_massGap_implies_Wightman_massGap",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap",
@@ -9936,7 +10174,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 587,
+      "line": 594,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -9971,7 +10209,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 617,
+      "line": 627,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -10215,8 +10453,116 @@
       "statement_typechecks": true
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 159,
+      "name": "theorem cluster_expansion_convergence",
+      "kind": "theorem",
+      "decl_name": "cluster_expansion_convergence",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Use the tree-graph inequality of Penrose (1967):",
+      "reference": "Brydges, Les Houches (1984), Thm 2.1",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "lattice",
+        "wilson"
+      ],
+      "blocks": [
+        "lattice_gap",
+        "renormalization_group",
+        "thermo_limit"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 188,
+      "name": "theorem cluster_expansion_exponentialDecay",
+      "kind": "theorem",
+      "decl_name": "cluster_expansion_exponentialDecay",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "The connected correlation between x and y requires a polymer",
+      "reference": "Glimm, Jaffe & Spencer (1975), Thm 4.1",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "lattice",
+        "wilson"
+      ],
+      "blocks": [
+        "lattice_gap",
+        "renormalization_group",
+        "thermo_limit"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 220,
+      "name": "theorem weakCoupling_massGap",
+      "kind": "theorem",
+      "decl_name": "weakCoupling_massGap",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Construct the polymer model for lattice YM:",
+      "reference": "Seiler (1982), Ch. 4; Osterwalder & Seiler (1978)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "lattice",
+        "wilson"
+      ],
+      "blocks": [
+        "lattice_gap",
+        "renormalization_group",
+        "thermo_limit"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 158,
+      "line": 156,
       "name": "def ContinuumLimitExists",
       "kind": "def",
       "decl_name": "ContinuumLimitExists",
@@ -10251,7 +10597,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 177,
+      "line": 175,
       "name": "def ContinuumMassGap",
       "kind": "def",
       "decl_name": "ContinuumMassGap",
@@ -10286,7 +10632,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "line": 209,
+      "line": 207,
       "name": "theorem yang_mills_continuum_limit",
       "kind": "theorem",
       "decl_name": "yang_mills_continuum_limit",
@@ -10321,7 +10667,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 221,
+      "line": 219,
       "name": "def plaquetteVariable",
       "kind": "def",
       "decl_name": "plaquetteVariable",
@@ -10359,7 +10705,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 240,
+      "line": 238,
       "name": "def wilsonAction",
       "kind": "def",
       "decl_name": "wilsonAction",
@@ -10397,7 +10743,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 273,
+      "line": 271,
       "name": "theorem plaquetteVariable_gauge_transform",
       "kind": "theorem",
       "decl_name": "plaquetteVariable_gauge_transform",
@@ -10435,7 +10781,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 308,
+      "line": 306,
       "name": "theorem wilsonAction_gauge_invariant",
       "kind": "theorem",
       "decl_name": "wilsonAction_gauge_invariant",
@@ -10473,7 +10819,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 333,
+      "line": 331,
       "name": "def wilsonLoop",
       "kind": "def",
       "decl_name": "wilsonLoop",
@@ -10511,7 +10857,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 354,
+      "line": 352,
       "name": "def LatticeMassGap",
       "kind": "def",
       "decl_name": "LatticeMassGap",
@@ -10548,8 +10894,181 @@
       "statement_typechecks": true
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 183,
+      "name": "theorem asymptotic_freedom_SUN",
+      "kind": "theorem",
+      "decl_name": "asymptotic_freedom_SUN",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Construct the RG flow from the one-loop beta function:",
+      "reference": "Gross & Wilczek (1973); Collins, Renormalization, Ch. 7",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "cluster_expansion",
+        "thermo_limit"
+      ],
+      "blocks": [
+        "continuum"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 210,
+      "name": "theorem uv_stability",
+      "kind": "theorem",
+      "decl_name": "uv_stability",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "This is Balaban's main result, summarized as:",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "cluster_expansion",
+        "thermo_limit"
+      ],
+      "blocks": [
+        "continuum"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 96,
+      "name": "theorem thermodynamic_limit_exists",
+      "kind": "theorem",
+      "decl_name": "thermodynamic_limit_exists",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "The proof uses two ingredients:",
+      "reference": "Glimm & Jaffe, Quantum Physics, Thm 18.1.1",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "cluster_expansion",
+        "transfer"
+      ],
+      "blocks": [
+        "continuum",
+        "renormalization_group"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 125,
+      "name": "theorem thermodynamic_limit_preserves_OS",
+      "kind": "theorem",
+      "decl_name": "thermodynamic_limit_preserves_OS",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Verify each OS axiom for the limiting Schwinger functions:",
+      "reference": "Glimm & Jaffe, Quantum Physics, Thm 18.2.2",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "cluster_expansion",
+        "transfer"
+      ],
+      "blocks": [
+        "continuum",
+        "renormalization_group"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 155,
+      "name": "theorem thermodynamic_limit_preserves_gap",
+      "kind": "theorem",
+      "decl_name": "thermodynamic_limit_preserves_gap",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "From the uniform mass gap bound, each S\u2082^{(L)} satisfies",
+      "reference": "Glimm & Jaffe, Quantum Physics, Thm 18.2.3",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "cluster_expansion",
+        "transfer"
+      ],
+      "blocks": [
+        "continuum",
+        "renormalization_group"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 87,
+      "line": 85,
       "name": "def SpatialLatticeHilbert",
       "kind": "def",
       "decl_name": "SpatialLatticeHilbert",
@@ -10583,7 +11102,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 125,
+      "line": 123,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
@@ -10617,7 +11136,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 305,
+      "line": 303,
       "name": "theorem transferMatrix_positive",
       "kind": "theorem",
       "decl_name": "transferMatrix_positive",
@@ -10651,7 +11170,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 386,
+      "line": 387,
       "name": "def partitionFunction",
       "kind": "def",
       "decl_name": "partitionFunction",
@@ -10671,6 +11190,108 @@
       ],
       "attempts": 0,
       "last_attempt": "2026-03-18T18:57:16.342090",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 134,
+      "name": "theorem wick_rotation_wightman_to_schwinger",
+      "kind": "theorem",
+      "decl_name": "wick_rotation_wightman_to_schwinger",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "--   1. Use Wightman's reconstruction theorem to get the analytic continuation",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "os_axioms",
+        "wightman"
+      ],
+      "blocks": [
+        "os_recon"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 168,
+      "name": "theorem schwinger_two_point_decay",
+      "kind": "theorem",
+      "decl_name": "schwinger_two_point_decay",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "**Schwinger two-point function decays exponentially with rate = mass gap.**  If the OS theory has mass gap \u0394, then the 2-point Schwinger function satisfies: |S\u2082(\u03c4, x)| \u2264 C \u00b7 exp(-\u0394 \u00b7 |\u03c4|) for |\u03c4| suff",
+      "strategy": "From os.hasMassGap \u0394, we have the exponential decay condition",
+      "reference": "Glimm & Jaffe, Quantum Physics, Prop. 6.1.4",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "os_axioms",
+        "wightman"
+      ],
+      "blocks": [
+        "os_recon"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 198,
+      "name": "theorem massGap_equivalence",
+      "kind": "theorem",
+      "decl_name": "massGap_equivalence",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "--   Forward (\u2192): Wick rotation, proved in wick_rotation_wightman_to_schwinger",
+      "reference": "Osterwalder & Schrader (1975), Thm 3.1",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "os_axioms",
+        "wightman"
+      ],
+      "blocks": [
+        "os_recon"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10717,7 +11338,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 311,
+      "line": 342,
       "name": "instance BosonNParticleSpace.instInnerProductSpace",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instInnerProductSpace",
@@ -10749,7 +11370,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 336,
+      "line": 399,
       "name": "instance BosonNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instCompleteSpace",
@@ -10781,7 +11402,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 371,
+      "line": 434,
       "name": "instance FermionNParticleSpace.instNormedAddCommGroup",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instNormedAddCommGroup",
@@ -10813,7 +11434,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 397,
+      "line": 493,
       "name": "instance FermionNParticleSpace.instInnerProductSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instInnerProductSpace",
@@ -10845,7 +11466,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 418,
+      "line": 543,
       "name": "instance FermionNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instCompleteSpace",
@@ -10877,7 +11498,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 449,
+      "line": 574,
       "name": "opaque BoseFockSpace",
       "kind": "opaque",
       "decl_name": "BoseFockSpace",
@@ -10909,7 +11530,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 463,
+      "line": 590,
       "name": "instance instNormedAddCommGroup",
       "kind": "instance",
       "decl_name": "instNormedAddCommGroup",
@@ -10941,7 +11562,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 472,
+      "line": 599,
       "name": "instance instInnerProductSpace",
       "kind": "instance",
       "decl_name": "instInnerProductSpace",
@@ -10973,7 +11594,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 480,
+      "line": 607,
       "name": "instance instCompleteSpace",
       "kind": "instance",
       "decl_name": "instCompleteSpace",
@@ -11005,7 +11626,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 491,
+      "line": 618,
       "name": "def vacuum",
       "kind": "def",
       "decl_name": "vacuum",
@@ -11037,7 +11658,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 504,
+      "line": 631,
       "name": "theorem vacuum_norm",
       "kind": "theorem",
       "decl_name": "vacuum_norm",
@@ -11069,7 +11690,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 621,
+      "line": 748,
       "name": "def creationComponent",
       "kind": "def",
       "decl_name": "creationComponent",
@@ -11101,7 +11722,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 737,
+      "line": 864,
       "name": "lemma annihilationOnPiTensor_respects",
       "kind": "lemma",
       "decl_name": "annihilationOnPiTensor_respects",
@@ -11133,7 +11754,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 801,
+      "line": 928,
       "name": "def annihilationComponent",
       "kind": "def",
       "decl_name": "annihilationComponent",
@@ -11165,7 +11786,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 821,
+      "line": 948,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -11197,7 +11818,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 852,
+      "line": 984,
       "name": "def creation",
       "kind": "def",
       "decl_name": "creation",
@@ -11229,7 +11850,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 875,
+      "line": 1008,
       "name": "def annihilation",
       "kind": "def",
       "decl_name": "annihilation",
@@ -11261,7 +11882,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 892,
+      "line": 1025,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -11293,7 +11914,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 912,
+      "line": 1047,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -11325,7 +11946,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 981,
+      "line": 1120,
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "\u03b9_mul_mem_exteriorPower",
@@ -11357,7 +11978,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1003,
+      "line": 1142,
       "name": "def fermionicCreationComponent",
       "kind": "def",
       "decl_name": "fermionicCreationComponent",
@@ -11389,7 +12010,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1027,
+      "line": 1166,
       "name": "lemma contractLeft_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "contractLeft_mem_exteriorPower",
@@ -11421,7 +12042,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1167,
+      "line": 1308,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -11453,7 +12074,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1192,
+      "line": 1338,
       "name": "theorem pauli_exclusion",
       "kind": "theorem",
       "decl_name": "pauli_exclusion",
@@ -11791,7 +12412,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 146,
+      "line": 144,
       "name": "def scalingDegree",
       "kind": "def",
       "decl_name": "scalingDegree",
@@ -11822,7 +12443,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 160,
+      "line": 158,
       "name": "theorem distribution_extension_exists",
       "kind": "theorem",
       "decl_name": "distribution_extension_exists",
@@ -11853,7 +12474,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 180,
+      "line": 178,
       "name": "def timeOrderedProduct",
       "kind": "def",
       "decl_name": "timeOrderedProduct",
@@ -12583,7 +13204,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 135,
+      "line": 133,
       "name": "theorem spectrum_avoids_gap",
       "kind": "theorem",
       "decl_name": "spectrum_avoids_gap",
@@ -12619,7 +13240,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 189,
+      "line": 187,
       "name": "theorem it_from_bit_bridge",
       "kind": "theorem",
       "decl_name": "it_from_bit_bridge",
@@ -12655,7 +13276,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 253,
+      "line": 251,
       "name": "theorem bit_implies_it",
       "kind": "theorem",
       "decl_name": "bit_implies_it",
@@ -13559,7 +14180,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 131,
+      "line": 129,
       "name": "theorem atoms_form_crystals",
       "kind": "theorem",
       "decl_name": "atoms_form_crystals",
@@ -13593,7 +14214,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
-      "line": 147,
+      "line": 145,
       "name": "theorem spectral_gap_hierarchy",
       "kind": "theorem",
       "decl_name": "spectral_gap_hierarchy",
@@ -13767,7 +14388,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 280,
+      "line": 278,
       "name": "def embedBondInteraction",
       "kind": "def",
       "decl_name": "embedBondInteraction",
@@ -13802,7 +14423,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 303,
+      "line": 301,
       "name": "theorem embedBondInteraction_isHermitian",
       "kind": "theorem",
       "decl_name": "embedBondInteraction_isHermitian",
@@ -13837,7 +14458,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 376,
+      "line": 374,
       "name": "def LatticeHamiltonianDesc.finiteVolumeHamiltonian",
       "kind": "def",
       "decl_name": "LatticeHamiltonianDesc.finiteVolumeHamiltonian",
@@ -13872,7 +14493,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 392,
+      "line": 390,
       "name": "theorem LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian",
       "kind": "theorem",
       "decl_name": "LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian",
@@ -13907,7 +14528,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 416,
+      "line": 414,
       "name": "def LatticeHamiltonianDesc.finiteVolumeGap",
       "kind": "def",
       "decl_name": "LatticeHamiltonianDesc.finiteVolumeGap",
@@ -13942,7 +14563,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 450,
+      "line": 448,
       "name": "def LatticeHamiltonianDesc.hasSpectralGap",
       "kind": "def",
       "decl_name": "LatticeHamiltonianDesc.hasSpectralGap",
@@ -13977,7 +14598,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 473,
+      "line": 471,
       "name": "theorem spectral_gap_undecidable",
       "kind": "theorem",
       "decl_name": "spectral_gap_undecidable",
@@ -14012,7 +14633,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 499,
+      "line": 497,
       "name": "theorem spectral_gap_halting_reduction",
       "kind": "theorem",
       "decl_name": "spectral_gap_halting_reduction",
@@ -14047,7 +14668,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 520,
+      "line": 518,
       "name": "theorem gap_detector_correct_but_not_universal",
       "kind": "theorem",
       "decl_name": "gap_detector_correct_but_not_universal",
@@ -14082,7 +14703,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 546,
+      "line": 544,
       "name": "def LatticeHamiltonianDesc.finiteVolumeHasGap",
       "kind": "def",
       "decl_name": "LatticeHamiltonianDesc.finiteVolumeHasGap",
@@ -14117,7 +14738,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 565,
+      "line": 563,
       "name": "theorem finite_lattice_gap_decidable",
       "kind": "theorem",
       "decl_name": "finite_lattice_gap_decidable",
@@ -14885,6 +15506,129 @@
       "axiom_count": 0,
       "status": "blocked",
       "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "body": "# Hilbert-Schmidt and Trace Class Operators\n\nHilbert-Schmidt operators are bounded linear operators T : H \u2192 H on a separable\nHilbert space such that \u2211_n \u2016T e_n\u2016\u00b2 < \u221e for some (equivalently, any) orthonormal\nbasis {e_n}. They form a two-sided *-ideal in B(H), are always compact, and their\ncomposition with another HS operator is trace class.\n\nThe HS norm \u2016T\u2016\u2082 = (\u2211 \u2016Te_n\u2016\u00b2)^{1/2} is independent of the choice of ONB and\nsatisfies \u2016T\u2016\u2082 \u2265 \u2016T\u2016 (operator norm). The HS operators form a Hilbert space\nwith inner product \u27e8S, T\u27e9\u2082 = \u2211 \u27e8Se_n, Te_n\u27e9.\n\nFor the PhysProof project, HS operators are essential because:\n1. The transfer matrix T of lattice gauge theory has a continuous kernel on a\n   compact domain G^N, hence is Hilbert-Schmidt.\n2. HS \u27f9 compact \u27f9 spectral decomposition T = \u03a3 \u03bb_n |e_n\u27e9\u27e8e_n|\n3. The square root A = \u03a3 \u221a\u03bb_n |e_n\u27e9\u27e8e_n| gives T = A\u2020A (OS factorization).\n\n## Main definitions\n\n* `IsHilbertSchmidt` \u2014 T is Hilbert-Schmidt: \u2211 \u2016Te_n\u2016\u00b2 < \u221e\n* `hilbertSchmidtNorm` \u2014 \u2016T\u2016_HS = (\u2211 \u2016Te_n\u2016\u00b2)^{1/2}\n* `IsTraceClass` \u2014 T is trace class: \u2211 s_n(T) < \u221e (singular values)\n* `hilbertSchmidt_isCompact` \u2014 HS operators are compact\n* `hilbertSchmidt_spectralDecomp` \u2014 spectral decomposition for compact self-adjoint\n* `hilbertSchmidt_sqrtExists` \u2014 positive compact HS \u27f9 \u2203 A, T = A\u2020A\n\n## References\n\n* Reed & Simon, *Methods of Modern Mathematical Physics I*, Ch. VI\n* Simon, *Trace Ideals and Their Applications*, Ch. 2\n* Conway, *A Course in Functional Analysis*, Ch. II",
+      "id": "hilbert_schmidt",
+      "label": "Hilbert-Schmidt Operators",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [
+        "transfer_positive",
+        "perron_frobenius"
+      ],
+      "blockedBy": [
+        "spectral_thm"
+      ],
+      "desc": "Hilbert-Schmidt and trace class operators \u2014 compact operator spectral infrastructure",
+      "relevance": "Hilbert-Schmidt operators have \u2211\u2016Te_n\u2016\u00b2 < \u221e for any ONB. They form a two-sided ideal in B(H), are always compact, and their composition is trace class. The transfer matrix T for lattice gauge theory is Hilbert-Schmidt (continuous kernel on compact domain), so its spectral decomposition T = \u03a3 \u03bb_n |e_n\u27e9\u27e8e_n| follows. Without this, transferMatrix_positive (T = A\u2020A) cannot be proved.",
+      "diffRationale": "Requires defining the HS norm, proving basis-independence, establishing compactness, and connecting to Mathlib's IsCompactOperator and LinearMap.trace. ~400 lines.",
+      "integrity": "0",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-21",
+      "ref": "Reed & Simon Vol I, Ch VI",
+      "url": "https://en.wikipedia.org/wiki/Hilbert%E2%80%93Schmidt_operator",
+      "links": [
+        {
+          "title": "Hilbert-Schmidt operator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Hilbert%E2%80%93Schmidt_operator",
+          "type": "wiki"
+        },
+        {
+          "title": "Trace class operator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Trace_class",
+          "type": "wiki"
+        },
+        {
+          "title": "Compact operator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Compact_operator",
+          "type": "wiki"
+        },
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics I",
+          "url": "https://doi.org/10.1016/C2009-0-22278-6",
+          "type": "paper"
+        },
+        {
+          "title": "Schatten class (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schatten_norm",
+          "type": "wiki"
+        },
+        {
+          "title": "IsCompactOperator (Mathlib)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Normed/Operator/Compact.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "LinearMap.trace (Mathlib)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Trace.html",
+          "type": "mathlib"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 5
+    },
+    {
+      "file": "PhysProof/Analysis/PerronFrobenius.lean",
+      "body": "# Perron-Frobenius Theory for Positivity-Improving Operators\n\nThe classical Perron-Frobenius theorem states that a matrix with strictly positive\nentries has a unique largest eigenvalue (the Perron root), which is simple, positive,\nand has a strictly positive eigenvector. The infinite-dimensional generalization\n(Krein-Rutman theorem) extends this to compact operators that map a positive cone\ninto its interior.\n\nFor constructive QFT, the transfer matrix T has kernel K(U,V) = exp(-\u03b2 S(U,V)) > 0.\nThis makes T \"positivity-improving\": if f \u2265 0 and f \u2262 0, then (Tf)(x) > 0 for all x.\nPerron-Frobenius then guarantees:\n1. The largest eigenvalue \u03bb\u2080 is simple (non-degenerate vacuum)\n2. The corresponding eigenvector \u03a9 is strictly positive (vacuum is a probability)\n3. \u03bb\u2080 > \u03bb\u2081 (there is a spectral gap \u2014 the mass gap on a finite lattice)\n\n## Main definitions\n\n* `IsPositivityImproving` \u2014 T maps non-negative nonzero functions to strictly positive\n* `perronFrobenius_simpleLargestEigenvalue` \u2014 \u03bb\u2080 is simple\n* `perronFrobenius_gap` \u2014 \u03bb\u2080 > \u03bb\u2081 (strict spectral gap)\n* `perronFrobenius_positiveEigenvector` \u2014 eigenvector for \u03bb\u2080 is strictly positive\n\n## References\n\n* Reed & Simon, *Methods of Modern Mathematical Physics IV*, Thm XIII.43-44\n* Glimm & Jaffe, *Quantum Physics*, Ch. 3.4\n* Krein & Rutman, *Doklady* (1948)",
+      "id": "perron_frobenius",
+      "label": "Perron-Frobenius",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [
+        "lattice_gap",
+        "transfer_positive"
+      ],
+      "blockedBy": [
+        "hilbert_schmidt"
+      ],
+      "desc": "Perron-Frobenius theory for positivity-improving operators \u2014 unique ground state and spectral gap",
+      "relevance": "The transfer matrix of lattice gauge theory has a strictly positive kernel (exp(-\u03b2S) > 0), making it positivity-improving. Perron-Frobenius guarantees the largest eigenvalue \u03bb\u2080 is simple (non-degenerate ground state) and strictly dominates \u03bb\u2081 (spectral gap exists). Without this, lattice_massGap_pos cannot be proved \u2014 the gap might vanish due to eigenvalue degeneracy.",
+      "diffRationale": "Requires positive cone theory, Krein-Rutman theorem, and connection to compact operator spectral decomposition. ~300 lines.",
+      "integrity": "0",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-21",
+      "ref": "Reed & Simon Vol IV, Ch XIII.12",
+      "url": "https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem",
+      "links": [
+        {
+          "title": "Perron-Frobenius theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "Krein-Rutman theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Krein%E2%80%93Rutman_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "Positivity-improving operator",
+          "url": "https://en.wikipedia.org/wiki/Positive_operator",
+          "type": "wiki"
+        },
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics IV",
+          "url": "https://doi.org/10.1016/C2009-0-22278-6",
+          "type": "paper"
+        },
+        {
+          "title": "Glimm & Jaffe, Quantum Physics",
+          "url": "https://doi.org/10.1007/978-1-4612-4728-9",
+          "type": "paper"
+        },
+        {
+          "title": "IsCompactOperator (Mathlib)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Normed/Operator/Compact.html",
+          "type": "mathlib"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
@@ -18656,6 +19400,81 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "body": "# Cluster Expansion for Lattice Gauge Theory\n\nThe cluster expansion (also called Mayer expansion or polymer expansion) is the\nfundamental analytic tool in constructive quantum field theory. It provides a\nconvergent expansion of the logarithm of the partition function and of connected\ncorrelation functions in terms of \"polymers\" (connected subsets of the lattice).\n\n## Physics context\n\nThe partition function Z = \u222b exp(-S) d\u03bc factorizes into local contributions\nplus corrections. The cluster expansion writes log Z as a convergent sum over\nconnected \"clusters\" (polymers), where the contribution of each polymer decays\nexponentially with its size. When this expansion converges, it immediately implies:\n\n1. **Exponential clustering**: connected correlations decay as exp(-m|x-y|)\n2. **Mass gap**: the decay rate m > 0 is the mass gap \u0394\n3. **Thermodynamic limit**: free energy density exists and is analytic in \u03b2\n\nThe expansion converges at weak coupling (large \u03b2 for lattice gauge theory),\nwhich by asymptotic freedom corresponds to small lattice spacing a \u2192 0.\n\n## Strategy\n\nWe follow Brydges' presentation using polymer models:\n1. Define polymers as connected subsets of the lattice\n2. Define activities (weights) for each polymer from the interaction\n3. Prove convergence via Koteck\u00fd-Preiss criterion\n4. Extract exponential decay of truncated correlations\n\n## Main definitions\n\n* `Polymer` \u2014 connected subset of the lattice with an activity (weight)\n* `PolymerModel` \u2014 collection of polymers with compatibility relation\n* `clusterExpansion` \u2014 formal sum over connected polymer clusters\n* `cluster_expansion_convergence` \u2014 convergence under Koteck\u00fd-Preiss condition\n* `cluster_expansion_decay` \u2014 exponential decay of connected correlations\n\n## References\n\n* Glimm, Jaffe & Spencer, *Commun. Math. Phys.* 45 (1975)\n* Brydges, *A Short Course on Cluster Expansions*, Les Houches (1984)\n* Seiler, *Gauge Theories as a Problem of Constructive QFT* (1982)\n* Glimm & Jaffe, *Quantum Physics*, Ch. 18",
+      "id": "cluster_expansion",
+      "label": "Cluster Expansion",
+      "phase": 4,
+      "difficulty": "very-hard",
+      "blocks": [
+        "thermo_limit",
+        "lattice_gap"
+      ],
+      "blockedBy": [
+        "lattice",
+        "wilson"
+      ],
+      "desc": "Cluster (Mayer) expansion for lattice gauge theory \u2014 exponential decay of connected correlations",
+      "relevance": "The cluster expansion is the primary tool for proving a mass gap in constructive QFT. It establishes exponential decay of connected correlation functions, which by the spectral gap \u2194 correlation decay equivalence (CorrelationDecay.lean) implies a positive mass gap. The expansion converges at weak coupling (large \u03b2), providing the first rigorous evidence that the lattice theory has a mass gap. Glimm-Jaffe-Spencer (1975) pioneered this approach for \u03d5\u2074 and P(\u03d5)\u2082 theories; the extension to lattice gauge theory uses polymer expansion techniques.",
+      "diffRationale": "Requires polymer algebra, convergence estimates, and exponential clustering. ~500 lines. The combinatorics of connected components is the main challenge.",
+      "integrity": "0",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-21",
+      "ref": "Glimm, Jaffe & Spencer (1975)",
+      "url": "https://en.wikipedia.org/wiki/Cluster_expansion",
+      "links": [
+        {
+          "title": "Cluster expansion (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Cluster_expansion",
+          "type": "wiki"
+        },
+        {
+          "title": "Mayer expansion (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Mayer_expansion",
+          "type": "wiki"
+        },
+        {
+          "title": "Polymer expansion (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Polymer_model",
+          "type": "wiki"
+        },
+        {
+          "title": "Glimm, Jaffe & Spencer, Phase transitions for \u03d5\u2074\u2082",
+          "url": "https://doi.org/10.1007/BF01614153",
+          "type": "paper"
+        },
+        {
+          "title": "Glimm & Jaffe, Quantum Physics",
+          "url": "https://doi.org/10.1007/978-1-4612-4728-9",
+          "type": "paper"
+        },
+        {
+          "title": "Brydges, A short course on cluster expansions",
+          "url": "https://doi.org/10.1007/3-540-16777-3_74",
+          "type": "paper"
+        },
+        {
+          "title": "Seiler, Gauge Theories as a Problem of Constructive QFT",
+          "url": "https://doi.org/10.1007/BFb0012239",
+          "type": "paper"
+        },
+        {
+          "title": "Jaffe & Witten, Clay Problem Statement",
+          "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+          "type": "paper"
+        },
+        {
+          "title": "Finset.sum (Mathlib)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Group/Finset.html",
+          "type": "mathlib"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 3
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
       "body": "# Continuum Limit of Lattice Gauge Theory\n\nThe continuum limit is the process of taking the lattice spacing a -> 0 while\ntuning the bare coupling g(a) via the renormalization group to maintain fixed\nphysical observables. This is where the lattice regularization meets the\ncontinuum theory.\n\n## This IS the Millennium Problem\n\nProving that the continuum limit of 4D Yang-Mills lattice gauge theory\n(a) exists, (b) satisfies the OS axioms (or equivalently Wightman axioms),\nand (c) has a positive mass gap Delta > 0 -- this is precisely the Clay\nMillennium Prize problem on Yang-Mills existence and mass gap.\n\nThe key difficulty is controlling the theory across all length scales\nsimultaneously. Asymptotic freedom (Gross, Wilczek, Politzer 1973, Nobel\n2004) tells us the coupling g(a) -> 0 as a -> 0, which means the UV\nbehavior is perturbatively tractable. But the mass gap is a fundamentally\nnon-perturbative phenomenon -- it requires controlling the IR behavior\nwhere the coupling is strong.\n\nBalaban's monumental series of papers (1984-1989) established UV stability\nfor 4D lattice Yang-Mills using a rigorous multi-scale renormalization group,\nbut did not complete the mass gap. This remains the frontier.\n\n## Main definitions\n\n* `RGFlow` -- renormalization group flow for the gauge coupling g(a)\n* `AsymptoticFreedom` -- g(a) -> 0 as a -> 0+\n* `ContinuumLimitExists` -- Schwinger functions converge as a -> 0\n* `ContinuumMassGap` -- the mass gap Delta survives the limit",
       "id": "continuum",
@@ -18917,6 +19736,154 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "body": "# Renormalization Group for Lattice Yang-Mills\n\nThe renormalization group (RG) is the key framework for connecting lattice\ngauge theory at finite spacing a to the continuum limit a \u2192 0. It describes\nhow the effective description of a theory changes as we integrate out\nshort-distance degrees of freedom.\n\n## The Block-Spin Idea (Kadanoff 1966, Wilson 1971)\n\nConsider a lattice \u039b with spacing a. The block-spin RG transformation R:\n1. Groups sites into blocks of size L^d (coarse-graining by factor L)\n2. Averages the field within each block (decimation)\n3. Rescales so the new lattice has the same spacing a (but volume L^{-d})\n4. The effective coupling g' = R(g) changes: this is the RG flow\n\nThe RG flow is a discrete dynamical system on the space of couplings.\nThe beta function \u03b2(g) = dg/d(log a) is its infinitesimal generator.\n\n## Asymptotic Freedom (Gross-Wilczek-Politzer 1973, Nobel 2004)\n\nFor SU(N) Yang-Mills, the one-loop beta function is:\n  \u03b2(g) = -\u03b2\u2080 g\u00b3 + O(g\u2075), where \u03b2\u2080 = 11N/(48\u03c0\u00b2) > 0\n\nSince \u03b2\u2080 > 0, \u03b2(g) < 0 for small g: the coupling DECREASES toward the UV.\nThis means:\n- UV (short distances, small a): g(a) \u2192 0 (perturbation theory works)\n- IR (long distances, large a): g(a) grows (non-perturbative, confinement)\n\nThe mass gap is an IR phenomenon: it requires controlling the theory where\nthe coupling is strong. This is why the mass gap problem is so hard \u2014\nperturbation theory cannot see it.\n\n## Balaban's Program (1984-1989)\n\nTadeusz Balaban wrote ~14 papers (~500 pages total) developing a rigorous\nmulti-scale RG for 4D lattice Yang-Mills. Key results:\n1. UV stability: the partition function is well-defined after renormalization\n2. The effective action remains in a \"safe\" region of coupling space\n3. The RG flow converges (in a suitable sense) as the UV cutoff is removed\n\nBalaban's program establishes the existence of the continuum limit but does\nNOT prove the mass gap. The mass gap requires additional IR control.\n\n## Main definitions\n\n* `BlockSpinTransformation` \u2014 RG transformation (coarse-graining + rescaling)\n* `RGStep` \u2014 one step of the RG: integrate out short-distance modes\n* `betaFunction_SUN` \u2014 one-loop beta function for SU(N)\n* `asymptotic_freedom_SUN` \u2014 \u03b2\u2080 > 0 for SU(N), N \u2265 2\n* `uv_stability` \u2014 Balaban's UV stability result (sorry'd)\n\n## References\n\n* Balaban, *Commun. Math. Phys.* 95, 98, 99, 109, 116, 119 (1984-1989)\n* Gross & Wilczek, *Phys. Rev. Lett.* 30 (1973)\n* Politzer, *Phys. Rev. Lett.* 30 (1973)\n* Wilson & Kogut, *Phys. Reports* 12 (1974)",
+      "id": "renormalization_group",
+      "label": "Renormalization Group",
+      "phase": 4,
+      "difficulty": "very-hard",
+      "blocks": [
+        "continuum"
+      ],
+      "blockedBy": [
+        "thermo_limit",
+        "cluster_expansion"
+      ],
+      "desc": "Block-spin RG transformation and asymptotic freedom \u2014 controlling the continuum limit a \u2192 0",
+      "relevance": "The renormalization group (RG) is the framework for controlling the continuum limit. Balaban's monumental program (1984-1989, ~500 pages) uses a rigorous multi-scale RG to establish UV stability of 4D Yang-Mills. The RG transformation integrates out short-distance (UV) degrees of freedom while preserving long-distance (IR) physics. Asymptotic freedom (\u03b2(g) < 0 for small g) ensures the theory becomes weakly coupled in the UV, making each RG step perturbatively tractable. The mass gap question is whether the long-distance effective theory has a gap \u2014 this is the non-perturbative IR challenge.",
+      "diffRationale": "Defining the block-spin RG and asymptotic freedom is moderate (~200 lines). Proving UV stability or mass gap requires Balaban's analysis (~500 pages) and is beyond current scope. We scaffold the definitions and state the key theorems with sorrys.",
+      "integrity": "0",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-21",
+      "ref": "Balaban (1984-1989)",
+      "url": "https://en.wikipedia.org/wiki/Renormalization_group",
+      "links": [
+        {
+          "title": "Renormalization group (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Renormalization_group",
+          "type": "wiki"
+        },
+        {
+          "title": "Asymptotic freedom (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Asymptotic_freedom",
+          "type": "wiki"
+        },
+        {
+          "title": "Block spin (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Block_spin",
+          "type": "wiki"
+        },
+        {
+          "title": "Beta function (physics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Beta_function_(physics)",
+          "type": "wiki"
+        },
+        {
+          "title": "Balaban, RG approach I (1984)",
+          "url": "https://doi.org/10.1007/BF01215223",
+          "type": "paper"
+        },
+        {
+          "title": "Balaban, Large field renormalization (1989)",
+          "url": "https://doi.org/10.1007/BF02096729",
+          "type": "paper"
+        },
+        {
+          "title": "Gross & Wilczek (1973)",
+          "url": "https://doi.org/10.1103/PhysRevLett.30.1343",
+          "type": "paper"
+        },
+        {
+          "title": "Politzer (1973)",
+          "url": "https://doi.org/10.1103/PhysRevLett.30.1346",
+          "type": "paper"
+        },
+        {
+          "title": "Jaffe & Witten, Clay Problem Statement",
+          "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+          "type": "paper"
+        },
+        {
+          "title": "Glimm & Jaffe, Quantum Physics",
+          "url": "https://doi.org/10.1007/978-1-4612-4728-9",
+          "type": "paper"
+        },
+        {
+          "title": "Wilson & Kogut, RG and the epsilon expansion",
+          "url": "https://doi.org/10.1016/0370-1573(74)90023-4",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 2
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "body": "# Thermodynamic (Infinite Volume) Limit\n\nThe thermodynamic limit is the passage from a finite lattice \u039b_L = {0,...,L-1}^d\nto the infinite lattice \u2124^d. For the Yang-Mills mass gap problem, this is a\ncritical intermediate step:\n\n  Finite lattice (L) \u2192 Infinite volume (L \u2192 \u221e) \u2192 Continuum (a \u2192 0)\n\nThe finite-lattice Schwinger functions S_n^{(L)}(x\u2081,...,x\u2099) are computed from\nthe partition function Z_L = \u222b exp(-S_W) d\u03bc on the finite lattice \u039b_L. The\nthermodynamic limit establishes that:\n\n1. **Existence:** S_n^{(L)} \u2192 S_n^{(\u221e)} as L \u2192 \u221e\n2. **OS axioms survive:** The limiting S_n^{(\u221e)} satisfy the OS axioms\n3. **Mass gap survives:** If \u0394(L) \u2265 \u0394\u2080 > 0 uniformly in L, then \u0394(\u221e) \u2265 \u0394\u2080\n\nThe cluster expansion (ClusterExpansion.lean) provides the uniform bounds needed:\nexponential decay of connected correlations with rate m > 0, independent of L,\ndirectly gives the existence of the thermodynamic limit and mass gap \u2265 m.\n\n## Main definitions\n\n* `InfiniteVolumeSchwingerFunctions` \u2014 limit of finite-volume Schwinger functions\n* `thermodynamic_limit_exists` \u2014 existence of the limit via compactness\n* `thermodynamic_limit_preserves_OS` \u2014 limiting theory satisfies OS axioms\n* `thermodynamic_limit_preserves_gap` \u2014 mass gap survives L \u2192 \u221e\n\n## References\n\n* Glimm & Jaffe, *Quantum Physics*, Ch. 18\n* Seiler, *Gauge Theories as a Problem of Constructive QFT*, Ch. 3\n* Glimm, Jaffe & Spencer, *Commun. Math. Phys.* 45 (1975)",
+      "id": "thermo_limit",
+      "label": "Thermodynamic Limit",
+      "phase": 4,
+      "difficulty": "very-hard",
+      "blocks": [
+        "continuum"
+      ],
+      "blockedBy": [
+        "cluster_expansion",
+        "transfer"
+      ],
+      "desc": "Infinite volume limit \u2014 Schwinger functions converge as lattice volume V \u2192 \u221e and mass gap survives",
+      "relevance": "The finite-lattice mass gap \u0394(a, L) must survive as L \u2192 \u221e (infinite volume) before we can take a \u2192 0 (continuum limit). Without the thermodynamic limit, the lattice mass gap might be an artifact of finite-size effects (infrared cutoff). The cluster expansion provides the uniform bounds needed: if correlations decay exponentially with rate m, then the infinite-volume limit exists and has mass gap \u2265 m. This is step 2 of the 4-step Yang-Mills strategy (after finite-lattice gap, before continuum limit, before OS reconstruction).",
+      "diffRationale": "Requires compactness arguments for measures, uniform bounds from cluster expansion, and verification that the limiting Schwinger functions still satisfy OS axioms. ~350 lines.",
+      "integrity": "0",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-21",
+      "ref": "Glimm & Jaffe, Quantum Physics Ch. 18",
+      "url": "https://en.wikipedia.org/wiki/Thermodynamic_limit",
+      "links": [
+        {
+          "title": "Thermodynamic limit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermodynamic_limit",
+          "type": "wiki"
+        },
+        {
+          "title": "Infinite volume limit (nLab)",
+          "url": "https://ncatlab.org/nlab/show/thermodynamic+limit",
+          "type": "wiki"
+        },
+        {
+          "title": "Glimm & Jaffe, Quantum Physics",
+          "url": "https://doi.org/10.1007/978-1-4612-4728-9",
+          "type": "paper"
+        },
+        {
+          "title": "Seiler, Gauge Theories as a Problem of Constructive QFT",
+          "url": "https://doi.org/10.1007/BFb0012239",
+          "type": "paper"
+        },
+        {
+          "title": "Glimm, Jaffe & Spencer (1975)",
+          "url": "https://doi.org/10.1007/BF01614153",
+          "type": "paper"
+        },
+        {
+          "title": "Filter.Tendsto (Mathlib)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Basic.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "MeasureTheory.Measure (Mathlib)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/MeasureSpace.html",
+          "type": "mathlib"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 3
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
       "body": "# Transfer Matrix for Lattice Gauge Theory\n\nThe transfer matrix T is the bridge between the Euclidean lattice formulation\n(statistical mechanics) and the Hamiltonian formulation (quantum mechanics).\nFor a lattice with N_t time slices and periodic boundary conditions, the\npartition function factorizes as Z = Tr(T^{N_t}).\n\nThe key insight: the eigenvalues of T are exp(-E_n * a) where E_n are the\nenergy eigenvalues and a is the lattice spacing. The mass gap is therefore\nDelta = (E_1 - E_0) = -log(lambda_1 / lambda_0) / a, where lambda_0 > lambda_1\nare the two largest eigenvalues.\n\nThe transfer matrix acts on the Hilbert space of states on a single spatial\ntime-slice: L^2(G^{spatial links}, product Haar measure). It decomposes into\na \"kinetic\" part (from temporal plaquettes, involving the Laplacian on G) and\na \"potential\" part (from spatial plaquettes, a multiplication operator).\nThe positivity T = A^dagger A (where A = exp(-a V/2) exp(-a K/2)) is\nessential for the OS reconstruction to work.\n\n## Main definitions\n\n* `SpatialLatticeHilbert` -- L^2(G^{spatial links}) on a spatial slice\n* `transferMatrix` -- the transfer matrix T as a Bochner integral operator\n* `transferMatrix_positive` -- T is a positive operator\n* `partitionFunction` -- Z = Tr(T^{N_t}) as a Euclidean path integral",
       "id": "transfer",
@@ -18983,6 +19950,75 @@
       "axiom_count": 0,
       "status": "ready",
       "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "body": "# Wick Rotation: Minkowski \u2194 Euclidean Analytic Continuation\n\nWick rotation is the analytic continuation from Minkowski spacetime (real time t)\nto Euclidean spacetime (imaginary time \u03c4 = it). This is the technical bridge\nbetween two formulations of quantum field theory:\n\n- **Minkowski (Wightman):** vacuum expectations W_n(x\u2081,...,x\u2099) satisfy the\n  Wightman axioms. The mass gap appears as a spectral condition on the\n  Hamiltonian: \u03c3(H) = {0} \u222a [\u0394, \u221e).\n\n- **Euclidean (Osterwalder-Schrader):** Schwinger functions S_n(x\u2081,...,x\u2099)\n  satisfy the OS axioms. The mass gap appears as exponential decay:\n  S\u2082(x, y) ~ exp(-\u0394|\u03c4_x - \u03c4_y|).\n\nThe connection: W_n analytically continues to S_n (and vice versa) via\nt \u2192 -i\u03c4. The OS reconstruction theorem (Reconstruction.lean) goes from\nEuclidean to Minkowski. This file establishes the reverse direction and\nthe equivalence of the mass gap condition.\n\n## The key insight for the mass gap\n\nIn Minkowski spacetime, the 2-point function is:\n  W\u2082(t, x) = \u27e8\u03a9, e^{iHt} \u03c6(0) e^{-iHt} \u03c6(x) \u03a9\u27e9\n\nThe spectral decomposition of H gives:\n  W\u2082(t, x) = \u222b_\u0394^\u221e e^{iEt} \u03c1(E, x) dE\n\nWick-rotating t \u2192 -i\u03c4:\n  S\u2082(\u03c4, x) = \u222b_\u0394^\u221e e^{-E\u03c4} \u03c1(E, x) dE\n\nThis converges for \u03c4 > 0 and decays as e^{-\u0394\u03c4} \u2014 the mass gap \u0394 appears\nas the leading exponential decay rate. Measuring this decay rate in the\nEuclidean formulation is how lattice QCD computations extract masses.\n\n## Main definitions\n\n* `WickRotation` \u2014 structure connecting Minkowski and Euclidean formulations\n* `wick_rotation_wightman_to_schwinger` \u2014 W_n \u2192 S_n via t \u2192 -i\u03c4\n* `wick_rotation_mass_gap_equivalence` \u2014 Minkowski gap \u0394 \u2194 Euclidean decay rate \u0394\n* `schwinger_two_point_decay` \u2014 S\u2082 decays exponentially with rate = mass gap\n\n## References\n\n* Osterwalder & Schrader, *Commun. Math. Phys.* 31 (1973) and 42 (1975)\n* Glimm & Jaffe, *Quantum Physics*, Ch. 6\n* Reed & Simon, *Methods of Modern Math. Physics II*, Ch. X",
+      "id": "wick_rotation",
+      "label": "Wick Rotation",
+      "phase": 3,
+      "difficulty": "very-hard",
+      "blocks": [
+        "os_recon"
+      ],
+      "blockedBy": [
+        "wightman",
+        "os_axioms"
+      ],
+      "desc": "Analytic continuation between Minkowski and Euclidean QFT \u2014 the bridge between Wightman and OS formulations",
+      "relevance": "Wick rotation (t \u2192 -i\u03c4) converts the oscillatory Minkowski path integral \u222b exp(iS) into the convergent Euclidean integral \u222b exp(-S_E). For the mass gap, this is critical: the Euclidean 2-point function decays as exp(-\u0394\u03c4) where \u0394 is the mass gap, turning a spectral condition (hard) into a decay estimate (tractable). The OS reconstruction theorem goes from Euclidean \u2192 Minkowski; Wick rotation goes from Minkowski \u2192 Euclidean. Together they establish the equivalence needed for the continuum limit strategy.",
+      "diffRationale": "Requires complex analysis (analytic continuation in time), distribution theory (Schwinger functions as distributions), and careful domain control. ~400 lines.",
+      "integrity": "0",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-21",
+      "ref": "Osterwalder & Schrader (1973)",
+      "url": "https://en.wikipedia.org/wiki/Wick_rotation",
+      "links": [
+        {
+          "title": "Wick rotation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Wick_rotation",
+          "type": "wiki"
+        },
+        {
+          "title": "Schwinger function (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schwinger_function",
+          "type": "wiki"
+        },
+        {
+          "title": "Analytic continuation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Analytic_continuation",
+          "type": "wiki"
+        },
+        {
+          "title": "Osterwalder & Schrader (1973)",
+          "url": "https://doi.org/10.1007/BF01645738",
+          "type": "paper"
+        },
+        {
+          "title": "Osterwalder & Schrader (1975)",
+          "url": "https://doi.org/10.1007/BF01608978",
+          "type": "paper"
+        },
+        {
+          "title": "Glimm & Jaffe, Quantum Physics",
+          "url": "https://doi.org/10.1007/978-1-4612-4728-9",
+          "type": "paper"
+        },
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics II",
+          "url": "https://doi.org/10.1016/C2009-0-22278-6",
+          "type": "paper"
+        },
+        {
+          "title": "AnalyticAt (Mathlib)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Analytic/Basic.html",
+          "type": "mathlib"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",

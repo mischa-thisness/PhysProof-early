@@ -96,7 +96,7 @@ make integrity             # run ALL integrity checks at once (14 checks)
    - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
    - Wave 3 (overlapped): #lint
    - Steps 5-8 (targets, git context, hypothesis, history) run concurrently with Wave 1
-5. **Lean source snapshot** — all 79 `.lean` files captured for Claude's context
+5. **Lean source snapshot** — all 85 `.lean` files captured for Claude's context
 6. **Briefing assembly** — comprehensive `.session-briefing.md` with integrity results, targets ranked by dependency-weighted score, batch targets, codebase audit, git diff, hypothesis annotations, full journal archive
 
 **`make end MSG="session NNN: what was done"`** — Wraps up the session. Pipeline:
@@ -232,6 +232,8 @@ PhysProof/
 │   │   ├── FunctionalIntegral/
 │   │   │   ├── GaussianMeasure.lean            # Measure theory for infinite-dimensional spaces
 │   │   │   └── ReflectionPositivity.lean       # Osterwalder-Schrader reflection positivity
+│   │   ├── HilbertSchmidt.lean                  # Hilbert-Schmidt and trace class operators
+│   │   ├── PerronFrobenius.lean                 # Perron-Frobenius theory for positivity-improving operators
 │   │   ├── SpectralGap/
 │   │   │   └── CorrelationDecay.lean           # Spectral gap implies exponential decay
 │   │   └── SpectralTheory/
@@ -283,7 +285,11 @@ PhysProof/
 │   │       ├── Constructive/
 │   │       │   ├── ContinuumLimit.lean         # Taking the limit a → 0
 │   │       │   ├── LatticeGaugeTheory.lean     # Wilson actions and lattice fields
-│   │       │   └── TransferMatrix.lean         # Hamiltonian formulation from lattice
+│   │       │   ├── TransferMatrix.lean         # Hamiltonian formulation from lattice
+│   │       │   ├── ClusterExpansion.lean        # Cluster (Mayer) expansion, polymer models
+│   │       │   ├── WickRotation.lean           # Wick rotation, Minkowski ↔ Euclidean bridge
+│   │       │   ├── ThermodynamicLimit.lean     # Infinite volume limit, mass gap survival
+│   │       │   └── RenormalizationGroup.lean   # Block-spin RG, asymptotic freedom
 │   │       └── Renormalization/
 │   │           └── EpsteinGlaser.lean          # Causal perturbation theory
 │   │
@@ -350,7 +356,7 @@ Each phase must `lake build` successfully before starting the next phase in its 
 
 ### Phase 0: Project Skeleton (COMPLETE)
 
-All 74 files exist with correct imports and type signatures. `lake build` succeeds.
+All 85 files exist with correct imports and type signatures. `lake build` succeeds.
 
 ### Phases 1-5: Read the Source Files
 
@@ -362,6 +368,8 @@ All 74 files exist with correct imports and type signatures. `lake build` succee
 
 Key concepts: `UnboundedOperator` structure, adjoint/self-adjoint (symmetric ≠ self-adjoint!), spectrum/resolvent, PVMs, spectral theorem via bounded transform, Stone's theorem, C₀-semigroups. **Critical subtlety:** Symmetric ≠ self-adjoint for unbounded operators — the #1 source of errors in physics.
 
+**Infrastructure files:** `Analysis/HilbertSchmidt.lean` (Hilbert-Schmidt and trace class operators) and `Analysis/PerronFrobenius.lean` (Perron-Frobenius theory for positivity-improving operators) provide supporting analysis used by the spectral theory stack and the constructive QFT pipeline.
+
 ### Phase 2: Geometry + Prerequisites (Tracks B & C)
 
 **Track B:** `Geometry/FiberBundle/{PrincipalBundle,Connection,Curvature,GaugeTransformation,AssociatedBundle}.lean`, `Geometry/Riemannian/HodgeStar.lean`, `Physics/Classical/YangMillsClassical.lean`
@@ -372,9 +380,11 @@ Key concepts: `UnboundedOperator` structure, adjoint/self-adjoint (symmetric ≠
 
 **File:** `Physics/QFT/Axioms/WightmanAxioms.lean` — all tracks converge here. 7 axioms (W0-W7), `WightmanTheory.hasMassGap`, `WightmanTheory.isNontrivial`.
 
-### Phase 4: Free Field Theory
+### Phase 4: Free Field Theory & Constructive QFT
 
 **Files:** `Physics/QFT/FreeField/{ScalarField,FockSpace}.lean` — does NOT depend on geometry. First complete proof target: free scalar field satisfying Wightman axioms with mass gap = m.
+
+**Constructive QFT pipeline:** `Physics/QFT/Constructive/` builds the full lattice-to-continuum path: Lattice Gauge Theory → Transfer Matrix → Cluster Expansion → Thermodynamic Limit → Wick Rotation → Renormalization Group → Continuum Limit. This is the primary strategy for establishing Yang-Mills existence with mass gap.
 
 ### Phase 5: The Theorem Statement
 
@@ -846,7 +856,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-21T18:29:11-06:00 -->
+<!-- Last updated: 2026-03-21T19:46:02-06:00 -->
 
 ## Current Project State
 
@@ -854,10 +864,10 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 108
+- Open: 126
 - Done: 308 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 108
+- Ready: 126
 - Blocked: 0
 - Stuck: 0
 
@@ -876,11 +886,11 @@ Build completed successfully.
 - `pureStateDensity` — session 082
 
 ### Sessions Completed
-       85 sessions
+       86 sessions
 
 ### Next Priority
-1. **`singleStepSimulation`** (TuringComplete) — ~200 lines dispatch trace, pure computation, Layer 1
-2. **`simultaneous_diag_commuting_hermitian`** — define JointEigenvalues Fintype subtype to bridge Mathlib gap
-3. **`proj_eq_of_represents`** — Hamburger moment uniqueness or Measure.ext_of_charFun
-4. **`bit_implies_it`** — fix statement: List ℕ → List ℚ with rational density argument
-5. **Noncomputable reduction** — audit the 49 L2 constructive opportunities, try making key defs computable (sol
+1. **Fix sorry-doc-audit.py edge cases** — 1 sorry still missing detection
+2. **Attack the 23 remaining L2 noncomputables** — consider computable ℚ-approximation duals
+3. **Prove `singleStepSimulation`** (TuringComplete) — ~200 lines dispatch trace, Layer 1 pure
+4. **Prove `simultaneous_diag_commuting_hermitian`** — define JointEigenvalues Fintype subtype
+5. **Fix True placeholders** — requires upstream Mathlib smooth manifold work

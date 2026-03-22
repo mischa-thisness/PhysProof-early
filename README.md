@@ -100,12 +100,12 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | 79 |
-| Lines of Lean | 46626 |
-| Open sorrys | 108 (precisely typed) |
+| Lean source files | 85 |
+| Lines of Lean | 48047 |
+| Open sorrys | 126 (precisely typed) |
 | Proven (sorry -> done) | 302 |
-| Dashboard nodes | 83 (across 7 phases) |
-| Development sessions | 85 |
+| Dashboard nodes | 89 (across 7 phases) |
+| Development sessions | 86 |
 | Integrity checks | 13 dimensions (automated) |
 | Build status | Clean (`lake build` passes) |
 | Lean / Mathlib | 4.29.0-rc6 |
@@ -135,7 +135,7 @@ ML-randomness ←──────────────────── Bo
 Three parallel tracks converge at the Wightman axioms, then diverge into physics and information theory:
 
 ```
-Track A (Analysis):       Unbounded Ops → Spectrum → PVM → Spectral Theorem → Stone's
+Track A (Analysis):       Unbounded Ops → Spectrum → PVM → Spectral Theorem → Stone's → Hilbert-Schmidt → Perron-Frobenius
 Track B (Geometry):       Lie Groups → Bundles → Connections → Curvature → YM Action
 Track C (Prerequisites):  Poincare Group + Operator-Valued Distributions
                                                                           ↘
@@ -187,6 +187,8 @@ PhysProof/
       StonesTheorem.lean                U(t) = exp(-iHt), unitary groups
       Semigroup.lean                    C₀-semigroups, Hille-Yosida
     SpectralTheory/PVMBridge.lean       CFC-to-PVM bridge, bounded transform
+    HilbertSchmidt.lean                 Hilbert-Schmidt/trace class operators
+    PerronFrobenius.lean                Perron-Frobenius: unique ground state, spectral gap
     Distribution/                       Schwartz space, tempered distributions, OVDs
     FunctionalIntegral/                 Gaussian measures, reflection positivity
     SpectralGap/CorrelationDecay.lean   Spectral gap ↔ exponential decay
@@ -204,6 +206,10 @@ PhysProof/
       Axioms/                           THE 7 WIGHTMAN AXIOMS, OS, Haag-Kastler, Poincare
       FreeField/                        Fock space, free massive scalar
       Constructive/                     Lattice gauge theory, transfer matrix, continuum limit
+        ClusterExpansion.lean             Cluster (Mayer) expansion, polymer models
+        WickRotation.lean                 Wick rotation, Minkowski ↔ Euclidean bridge
+        ThermodynamicLimit.lean           Infinite volume limit, gap survival
+        RenormalizationGroup.lean         Block-spin RG, asymptotic freedom
       Renormalization/EpsteinGlaser     Causal perturbation theory
 
   Targets/                              The summit
@@ -247,6 +253,7 @@ No proof assistant has ever formalized:
 | **Bekenstein bound formalized** | First formalization of the information capacity of physical regions |
 | **Mass gap as impossible task** | First constructor-theoretic reformulation of a Millennium Problem |
 | **Self-referential bootstrap** | First proof that its own verification is a BF-computable physical process |
+| **Constructive QFT pipeline in Lean** | Full lattice → cluster expansion → thermodynamic limit → Wick rotation → RG → continuum limit pipeline |
 
 ## Development workflow
 
@@ -299,6 +306,7 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 |------|--------|--------|
 | 1 | Typed skeleton, all imports, `lake build` passes | Done |
 | 2 | Unbounded spectral theory + PVM bridge | In progress |
+| 2.5 | Constructive QFT pipeline (cluster expansion, Perron-Frobenius, thermodynamic limit) | Scaffolded |
 | 3 | Fock space + free field mass gap | Partially blocked by Tier 2 |
 | 4 | Free scalar field satisfies all 7 Wightman axioms | Future |
 | 5 | Yang-Mills mass gap | Beyond current mathematical knowledge |
