@@ -152,7 +152,7 @@ namespace PhysProof
     For SU(2) (weak): 4 x 3 = 12 field components (4 spacetime x 3 W-bosons).
 
     **Reference:** Peskin & Schroeder, 15.2 -/
-noncomputable def yangMillsFieldContent (G : Type*)
+def yangMillsFieldContent (G : Type*)
     [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
     Type :=
   Fin 4 × Fin (lieDim G)

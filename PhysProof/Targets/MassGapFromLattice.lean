@@ -109,7 +109,7 @@ structure LatticePlaquette (N : ℕ) where
 
 /-- A lattice gauge field: an assignment of a group element U in G
     to each directed link (x, mu). -/
-noncomputable def LatticeGaugeField (G : Type*) [Group G] (N : ℕ) :=
+def LatticeGaugeField (G : Type*) [Group G] (N : ℕ) :=
   LatticeLink N → G
 
 /-- Shift a lattice site by one step in direction d (periodic boundary conditions). -/
@@ -121,7 +121,7 @@ def shiftSite {N : ℕ} (s : LatticeSite N) (d : Fin 4) : LatticeSite N :=
 /-- The plaquette holonomy: the ordered product of link variables around
     a plaquette U_p = U(x,mu) U(x+mu,nu) U(x+nu,mu)^{-1} U(x,nu)^{-1}.
     This approximates exp(ia^2 F_{mu nu}) in the continuum limit. -/
-noncomputable def plaquetteHolonomy {G : Type*} [Group G] {N : ℕ}
+def plaquetteHolonomy {G : Type*} [Group G] {N : ℕ}
     (U : LatticeGaugeField G N) (p : LatticePlaquette N) : G :=
   let x := p.site
   let μ := p.dir1
@@ -190,7 +190,7 @@ structure SpatialLink (N : ℕ) where
 /-- A spatial gauge field configuration on one timeslice: an assignment
     of a group element to each spatial link. This is the configuration space
     for the transfer matrix formalism. -/
-noncomputable def SpatialGaugeConfig (G : Type*) [Group G] (N : ℕ) :=
+def SpatialGaugeConfig (G : Type*) [Group G] (N : ℕ) :=
   SpatialLink N → G
 
 /-! ### Transfer matrix -/

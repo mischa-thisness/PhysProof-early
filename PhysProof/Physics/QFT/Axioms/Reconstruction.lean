@@ -419,7 +419,7 @@ noncomputable def OSTheory.toReflectionPositive (os : OSTheory) :
 
     Reference: Osterwalder & Schrader (1975), Thm 2.1;
     Glimm & Jaffe, Quantum Physics, Ch. 6 -/
-noncomputable def OS_HilbertSpace (os : OSTheory) : Type :=
+def OS_HilbertSpace (os : OSTheory) : Type :=
   ReflPos.OSHilbertSpace os.toReflectionPositive
 
 /-! ### Reconstructed semigroup and Hamiltonian -/
