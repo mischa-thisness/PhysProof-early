@@ -94,8 +94,6 @@ import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
-noncomputable section
-
 namespace PhysProof
 
 /-- A Bloch wave in d dimensions: psi_k(r) = e^{i k . r} u_k(r)
