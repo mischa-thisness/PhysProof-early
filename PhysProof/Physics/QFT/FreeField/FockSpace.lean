@@ -884,22 +884,35 @@ private lemma annihilationOnPiTensor_respects (f : h) (n : ℕ) :
     -- Reindex RHS sum by σ⁻¹
     rw [← Equiv.sum_comp σ]
     congr 1; ext j
-    simp only [Equiv.Perm.apply_inv_self, contractionAtJ, MultilinearMap.coe_mk]
-    -- Goal: ⟨f, g j⟩ • tprod(g ∘ succAbove j) = ⟨f, g j⟩ • tprod(g ∘ σ ∘ succAbove (σ⁻¹ j))
-    -- Inner products match already. For the tprod:
-    -- g ∘ σ ∘ succAbove(σ⁻¹ j) and g ∘ succAbove j differ by a permutation of Fin n.
-    -- In Sym^n, tprod respects permutations (tprod_equiv).
+    simp only [contractionAtJ, MultilinearMap.coe_mk]
+    -- Goal: inner ℂ f (g (σ j)) • ⨂ₛ (i : Fin n), g ((σ j).succAbove i) =
+    --       inner ℂ f (g (σ j)) • ⨂ₛ (i : Fin n), g (σ (j.succAbove i))
+    -- The inner products match, so use congr 1 to reduce to tprod equality.
     congr 1
-    -- Remaining: tprod(g ∘ succAbove j) = tprod(g ∘ σ ∘ succAbove(σ⁻¹ j)) in Sym^n
-    sorry
-    -- SORRY STATUS: tprod permutation for succAbove composition
-    -- DIFFICULTY: medium (20-30 lines)
-    -- STRATEGY: Construct τ : Perm (Fin n) with succAbove j ∘ τ = σ ∘ succAbove(σ⁻¹ j).
-    --   Then g ∘ σ ∘ succAbove(σ⁻¹ j) = (g ∘ succAbove j) ∘ τ, and tprod_equiv gives
-    --   tprod((g ∘ succAbove j) ∘ τ) = tprod(g ∘ succAbove j).
-    --   τ exists because σ maps Fin(n+1) \ {σ⁻¹ j} to Fin(n+1) \ {j}, and
-    --   succAbove bijects Fin n with Fin(n+1) \ {k} for each k.
-    -- REFERENCE: Fin.succAbove composition with permutations
+    -- Goal: ⨂ₛ i, g ((σ j).succAbove i) = ⨂ₛ i, g (σ (j.succAbove i))
+    -- σ ∘ succAbove j maps Fin n injectively into {σ j}ᶜ (since succAbove j misses j,
+    -- and σ is injective). succAbove(σ j) also maps Fin n bijectively to {σ j}ᶜ.
+    -- So τ = (succAbove(σ j))⁻¹ ∘ σ ∘ (succAbove j) is a permutation of Fin n.
+    have hφ_ne : ∀ i, σ (j.succAbove i) ≠ σ j := by
+      intro i hc
+      exact Fin.succAbove_ne j i (σ.injective hc)
+    have hφ_inj : Function.Injective (fun i => σ (j.succAbove i)) := by
+      intro a b hab
+      exact Fin.succAbove_right_injective (σ.injective hab)
+    choose τ_fun hτ_spec using fun i => Fin.exists_succAbove_eq (hφ_ne i)
+    have hτ_inj : Function.Injective τ_fun := by
+      intro a b hab
+      have : (σ j).succAbove (τ_fun a) = (σ j).succAbove (τ_fun b) := by rw [hab]
+      rw [hτ_spec, hτ_spec] at this
+      exact hφ_inj this
+    set τ : Equiv.Perm (Fin n) := Equiv.ofBijective τ_fun
+      (Finite.injective_iff_bijective.mp hτ_inj)
+    have hτ_apply : ∀ i, τ i = τ_fun i := by
+      intro i; rfl
+    conv_rhs => rw [show (fun i => g (σ (j.succAbove i))) =
+      (fun i => g ((σ j).succAbove (τ i))) from by
+        ext i; rw [hτ_apply, ← hτ_spec i]]
+    exact (SymmetricPower.tprod_equiv τ (fun i => g ((σ j).succAbove i))).symm
 
 /-- The underlying function of the annihilation component, defined on the SymmetricPower
     quotient via `AddCon.lift`. Maps Sym[ℂ]^(n+1) h → Sym[ℂ]^n h by contracting with f.
@@ -1410,5 +1423,7 @@ assert_no_sorry FermiFockSpace.ι_mul_mem_exteriorPower
 -- transitively depends on sorry'd BosonNParticleSpace/FermionNParticleSpace instances
 -- assert_no_sorry FermiFockSpace.pauli_exclusion
 assert_no_sorry FermiFockSpace.contractLeft_mem_exteriorPower
+-- annihilationOnPiTensor_respects proved (session 084+): sorry-free but private,
+-- and annihilationComponent transitively depends on sorry'd BosonNParticleSpace instances
 end PhysProof
 -- ============================================================
