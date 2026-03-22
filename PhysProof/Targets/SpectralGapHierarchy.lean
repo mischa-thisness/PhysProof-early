@@ -95,8 +95,6 @@ PAPER: Wilson 1974
 
 set_option autoImplicit false
 
-noncomputable section
-
 namespace PhysProof
 
 /-- Confinement: a mass gap implies stable bound states.
