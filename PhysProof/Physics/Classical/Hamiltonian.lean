@@ -324,7 +324,7 @@ theorem legendreTransform_involutive {V : Type*} [NormedAddCommGroup V]
       = H(position, momentum, time).
 
     For autonomous systems the time argument is dropped. -/
-noncomputable abbrev HamiltonianFn (Q : Type*) [NormedAddCommGroup Q]
+abbrev HamiltonianFn (Q : Type*) [NormedAddCommGroup Q]
     [InnerProductSpace ℝ Q] :=
   Q × Q × ℝ → ℝ
 
@@ -346,7 +346,7 @@ noncomputable def lagrangianToHamiltonian {Q : Type*} [NormedAddCommGroup Q]
 
     Equivalently: ẋ = X_H(x) where X_H is the Hamiltonian vector field
     and the symplectic structure on T*Q is the canonical one. -/
-noncomputable def isHamiltonFlow {Q : Type*} [NormedAddCommGroup Q]
+def isHamiltonFlow {Q : Type*} [NormedAddCommGroup Q]
     [InnerProductSpace ℝ Q] (H : Q × Q → ℝ) (q p : ℝ → Q) : Prop :=
   ∀ t : ℝ,
     -- q̇ᵢ = ∂H/∂pᵢ: the velocity is the gradient of H w.r.t. momentum
@@ -541,7 +541,7 @@ theorem hamilton_eulerLagrange_equiv {Q : Type*} [NormedAddCommGroup Q]
 /-- The canonical symplectic form on T*Q.
 
     ω = ∑ᵢ dqᵢ ∧ dpᵢ. -/
-noncomputable def canonicalSymplecticForm {Q : Type*} [NormedAddCommGroup Q]
+def canonicalSymplecticForm {Q : Type*} [NormedAddCommGroup Q]
     [InnerProductSpace ℝ Q] :
     Q × Q → Q × Q → ℝ :=
   fun ⟨dq₁, dp₁⟩ ⟨dq₂, dp₂⟩ =>
