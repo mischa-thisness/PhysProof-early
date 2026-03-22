@@ -721,9 +721,53 @@ noncomputable def wightmanFunction {FI : Type*} [Fintype FI] [DecidableEq FI]
   --   infrastructure or the Schwartz kernel theorem.
   -- REFERENCE: Streater & Wightman, PCT, Ch. 3; Reed & Simon Vol. I, Thm V.12
 
+/-- The zero-point Wightman function is 1: W_0 = <Omega, Omega> = 1.
+
+This is the normalization condition for Wightman functions. With no
+field insertions, the vacuum expectation value is just the inner
+product of the vacuum with itself, which equals 1 since ||Omega|| = 1. -/
+theorem smearedWightmanFunction_nil {FI : Type*}
+    [Fintype FI] [DecidableEq FI]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FI H) :
+    smearedWightmanFunction qft [] = 1 := by
+  simp only [smearedWightmanFunction, WightmanTheory.applyFieldOps, List.foldr_nil]
+  rw [inner_self_eq_norm_sq_to_K]
+  simp [qft.vacuum_norm]
+
+/-- Applying field operators to the empty list is the identity. -/
+theorem WightmanTheory.applyFieldOps_nil {FI : Type*}
+    [Fintype FI] [DecidableEq FI]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FI H) (ψ : qft.commonDomain) :
+    qft.applyFieldOps [] ψ = ψ := by
+  simp [WightmanTheory.applyFieldOps]
+
+/-- Applying field operators distributes over cons. -/
+theorem WightmanTheory.applyFieldOps_cons {FI : Type*}
+    [Fintype FI] [DecidableEq FI]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H]
+    (qft : WightmanTheory FI H) (α : FI) (f : SchwartzSpace4)
+    (ops : List (FI × SchwartzSpace4)) (ψ : qft.commonDomain) :
+    qft.applyFieldOps ((α, f) :: ops) ψ =
+    qft.fieldMap α f (qft.applyFieldOps ops ψ) := by
+  simp [WightmanTheory.applyFieldOps]
+
 -- Wightman function definitions type-check
 #check @WightmanTheory.applyFieldOps
 #check @smearedWightmanFunction
 #check @wightmanFunction
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards
+namespace PhysProof
+assert_no_sorry smearedWightmanFunction_nil
+assert_no_sorry WightmanTheory.applyFieldOps_nil
+assert_no_sorry WightmanTheory.applyFieldOps_cons
+end PhysProof
+-- ============================================================

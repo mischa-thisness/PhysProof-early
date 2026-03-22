@@ -422,29 +422,218 @@ noncomputable def OSTheory.toReflectionPositive (os : OSTheory) :
 def OS_HilbertSpace (os : OSTheory) : Type :=
   ReflPos.OSHilbertSpace os.toReflectionPositive
 
+/-! ### Time translation infrastructure
+
+The OS semigroup is built from Euclidean time translation of test functions.
+For τ ≥ 0, the map f ↦ (x ↦ f(x₀ - τ, x₁, x₂, x₃)) shifts the time
+argument backward, so test functions supported in {t > 0} remain supported
+in {t > τ} ⊂ {t > 0}. This map descends to the SeparationQuotient (quotient
+by the OS null space) and extends to the Completion (OS Hilbert space) by
+uniform continuity, where the contraction property ‖T_τ f‖ ≤ ‖f‖ follows
+from reflection positivity (OS2).
+-/
+
+/-- Backward time translation preserves positive-time support.
+
+For τ ≥ 0, the map f ↦ f(· - τ e₀) maps functions supported in {t > 0}
+to functions supported in {t > τ} ⊂ {t > 0}. This is the key observation
+enabling the OS time-translation semigroup: the semigroup acts by shifting
+test functions deeper into the positive-time half-space.
+
+Concretely: `timeTranslateTestFn (-τ) f` evaluates f at `(x₀ - τ, x₁, x₂, x₃)`.
+If f is supported in {t > 0}, then f(x₀ - τ, ...) ≠ 0 requires x₀ - τ > 0,
+i.e., x₀ > τ ≥ 0, so the translated function is supported in {t > 0}.
+
+Reference: Glimm & Jaffe, Quantum Physics, Ch. 6 -/
+theorem timeTranslateTestFn_preserves_positiveTime (τ : ℝ) (hτ : 0 ≤ τ)
+    (f : EuclideanSpace ℝ (Fin 4) → ℝ)
+    (hf : ReflPos.supportedInPositiveTime f) :
+    ReflPos.supportedInPositiveTime (ReflPos.timeTranslateTestFn (-τ) f) := by
+  intro x hx
+  -- timeTranslateTestFn (-τ) f x = f(euclideanTimeTranslation τ x)
+  -- where euclideanTimeTranslation τ x has time component x₀ - τ.
+  -- If this is nonzero, then by hf, x₀ - τ > 0, hence x₀ > τ ≥ 0.
+  unfold ReflPos.timeTranslateTestFn at hx
+  simp only [neg_neg] at hx
+  have hsupp := hf _ hx
+  -- The translated point has time component x₀ - τ, and hf says it's in {t > 0}
+  rw [ReflPos.positiveTimeHalfSpace, Set.mem_setOf_eq] at hsupp ⊢
+  -- hsupp says the 0th coordinate of (euclideanTimeTranslation τ x) > 0
+  -- euclideanTimeTranslation τ x has 0th coord = x₀ - τ
+  have htime : EuclideanSpace.equiv (Fin 4) ℝ
+      (ReflPos.euclideanTimeTranslation τ x) 0 =
+      EuclideanSpace.equiv (Fin 4) ℝ x 0 - τ := by
+    simp [ReflPos.euclideanTimeTranslation, EuclideanSpace.equiv]
+  rw [htime] at hsupp
+  linarith
+
+/-- Backward time translation defines a linear map on positive-time test functions.
+
+For τ ≥ 0, the map f ↦ timeTranslateTestFn (-τ) f is ℝ-linear and preserves
+the positive-time support condition, so it restricts to a linear endomorphism
+of `positiveTimeTestFunctions`. -/
+noncomputable def timeTranslateOnPositiveTime (τ : ℝ) (hτ : 0 ≤ τ) :
+    ReflPos.positiveTimeTestFunctions →ₗ[ℝ] ReflPos.positiveTimeTestFunctions where
+  toFun f :=
+    ⟨ReflPos.timeTranslateTestFn (-τ) f,
+     timeTranslateTestFn_preserves_positiveTime τ hτ f f.prop⟩
+  map_add' f g := by
+    ext x; simp [ReflPos.timeTranslateTestFn]
+  map_smul' a f := by
+    ext x; simp [ReflPos.timeTranslateTestFn]
+
+/-- Euclidean time translation by zero is the identity. -/
+private theorem euclideanTimeTranslation_zero (x : EuclideanSpace ℝ (Fin 4)) :
+    ReflPos.euclideanTimeTranslation 0 x = x := by
+  unfold ReflPos.euclideanTimeTranslation
+  ext i; simp [EuclideanSpace.equiv]
+
+/-- Euclidean time translations compose: T_s ∘ T_t = T_{s+t}. -/
+private theorem euclideanTimeTranslation_comp (s t : ℝ) (x : EuclideanSpace ℝ (Fin 4)) :
+    ReflPos.euclideanTimeTranslation s (ReflPos.euclideanTimeTranslation t x) =
+    ReflPos.euclideanTimeTranslation (s + t) x := by
+  unfold ReflPos.euclideanTimeTranslation
+  ext i
+  simp [EuclideanSpace.equiv]
+  split_ifs <;> ring
+
+/-- Time translation by zero is the identity. -/
+theorem timeTranslateTestFn_zero (f : EuclideanSpace ℝ (Fin 4) → ℝ) :
+    ReflPos.timeTranslateTestFn 0 f = f := by
+  ext x
+  simp only [ReflPos.timeTranslateTestFn, neg_zero]
+  rw [euclideanTimeTranslation_zero]
+
+/-- Time translations compose: T_{s} ∘ T_{t} = T_{s+t} at the test function level. -/
+theorem timeTranslateTestFn_comp (s t : ℝ)
+    (f : EuclideanSpace ℝ (Fin 4) → ℝ) :
+    ReflPos.timeTranslateTestFn s (ReflPos.timeTranslateTestFn t f) =
+    ReflPos.timeTranslateTestFn (s + t) f := by
+  ext x
+  simp only [ReflPos.timeTranslateTestFn]
+  -- Goal: f(eucTimeTransl (-s) (eucTimeTransl (-t) x))
+  --     = f(eucTimeTransl (-(s+t)) x)
+  conv_lhs => rw [euclideanTimeTranslation_comp]
+  congr 1; congr 1; ring
+
+/-- The semigroup law for `timeTranslateOnPositiveTime`:
+    T_{τ₁} ∘ T_{τ₂} = T_{τ₁ + τ₂} on positive-time test functions.
+
+    This is the algebraic semigroup property at the pre-Hilbert space level.
+    To obtain the semigroup law on the OS Hilbert space (completion), one needs
+    the uniform continuity (contraction) property. -/
+theorem timeTranslateOnPositiveTime_comp (τ₁ τ₂ : ℝ) (hτ₁ : 0 ≤ τ₁) (hτ₂ : 0 ≤ τ₂) :
+    (timeTranslateOnPositiveTime τ₁ hτ₁).comp
+      (timeTranslateOnPositiveTime τ₂ hτ₂) =
+    timeTranslateOnPositiveTime (τ₁ + τ₂) (add_nonneg hτ₁ hτ₂) := by
+  ext f x
+  simp only [timeTranslateOnPositiveTime, LinearMap.coe_comp, LinearMap.coe_mk,
+    AddHom.coe_mk, Function.comp_apply, Submodule.coe_mk]
+  -- Need: timeTranslateTestFn (-τ₁) (timeTranslateTestFn (-τ₂) f) x
+  --     = timeTranslateTestFn (-(τ₁ + τ₂)) f x
+  have := congr_fun (timeTranslateTestFn_comp (-τ₁) (-τ₂) f) x
+  simp only [neg_add_rev] at this
+  -- this : timeTranslateTestFn (-τ₁) (timeTranslateTestFn (-τ₂) f) x
+  --      = timeTranslateTestFn (-τ₂ + -τ₁) f x
+  rw [this]
+  congr 1; ring
+
+/-- Time translation by zero is the identity on positive-time test functions. -/
+theorem timeTranslateOnPositiveTime_zero :
+    timeTranslateOnPositiveTime 0 (le_refl 0) =
+    LinearMap.id := by
+  ext f x
+  simp only [timeTranslateOnPositiveTime, LinearMap.coe_mk, AddHom.coe_mk,
+    LinearMap.id_coe, id_eq, Submodule.coe_mk]
+  simp only [neg_zero]
+  exact congr_fun (timeTranslateTestFn_zero f) x
+
+/-- Time reflection anticommutes with time translation:
+    T_τ ∘ (· ∘ θ) = (T_{-τ} ·) ∘ θ on test functions.
+
+    Concretely: T_τ(f ∘ θ)(x) = f(θ(x₀ + τ, x)) = f(-x₀ - τ, x₁, x₂, x₃)
+    and (T_{-τ} f ∘ θ)(x) = T_{-τ} f(-x₀, x) = f(-x₀ + (-τ), x) = same.
+
+    In other words, θ ∘ T_τ = T_{-τ} ∘ θ when acting by composition on both
+    sides, expressing that time reflection and time translation "anticommute":
+    reflecting then shifting by +τ equals shifting by -τ then reflecting.
+
+    This is key for the OS contraction property:
+    S₂(θ(T_τ f), T_τ f) = S₂(T_{-τ}(θf), T_τ f), and the result then
+    follows from the structure of the Schwinger 2-point function.
+
+    Reference: Glimm & Jaffe, Quantum Physics, Ch. 6 -/
+theorem timeTranslate_comp_theta (τ : ℝ)
+    (f : EuclideanSpace ℝ (Fin 4) → ℝ) :
+    ReflPos.timeTranslateTestFn τ (f ∘ ReflPos.euclideanTimeReflection) =
+    (ReflPos.timeTranslateTestFn (-τ) f) ∘ ReflPos.euclideanTimeReflection := by
+  ext x
+  simp only [ReflPos.timeTranslateTestFn, Function.comp,
+    ReflPos.euclideanTimeReflection, ReflPos.euclideanTimeTranslation,
+    EuclideanSpace.equiv]
+  congr 1; ext i; simp
+  split_ifs with h <;> ring
+
 /-! ### Reconstructed semigroup and Hamiltonian -/
 
-/-- The Euclidean time-translation semigroup e^{-τH} on the OS Hilbert space.
+/-- **Contraction property** of time translation in the OS seminorm.
 
-    Time translation by τ > 0 acts on positive-time test functions by
-    shifting the time coordinate: (T_τ f)(x) = f(x + τ e₀). Since τ > 0,
-    if f is supported in {t > 0}, then T_τ f is supported in {t > -τ},
-    which still contains {t > 0}. This induces a well-defined operator on
-    the quotient and extends by continuity to the completion.
+For τ ≥ 0 and any positive-time test function f, the time-translated
+function T_τ f satisfies:
+  S₂(θ(T_τ f), T_τ f) ≤ S₂(θf, f)
 
-    Reflection positivity (OS2) ensures ‖T_τ‖ ≤ 1 (contraction property).
+This is THE key inequality that makes the OS semigroup construction work.
+It says that time translation is a contraction in the OS seminorm
+‖f‖² = S₂(θf, f), and hence is uniformly continuous and extends to the
+completion of the separation quotient.
 
-    Reference: Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1 -/
+The proof sketch (Glimm-Jaffe, Ch. 6):
+1. By `timeTranslate_comp_theta`, θ(T_τ f) = T_{-τ}(θf).
+2. So S₂(θ(T_τ f), T_τ f) = S₂(T_{-τ}(θf), T_τ f).
+3. This is S₂ evaluated on a "time-shifted" pair: one argument shifted by -τ
+   (into positive time) and one by +τ (deeper into positive time).
+4. Using the semigroup property of the Schwinger function and reflection
+   positivity (OS2), this is bounded by S₂(θf, f).
+
+The detailed argument involves writing S₂(T_{-τ}(θf), T_τ f) as a
+Schwinger function integral where the two points are separated by an
+additional 2τ in Euclidean time, and using the positive semi-definiteness
+from OS2 to conclude the bound.
+
+Reference: Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1 -/
+theorem OS_contraction_property (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ)
+    (f : ReflPos.positiveTimeTestFunctions) :
+    ReflPos.osForm os.toReflectionPositive
+      (timeTranslateOnPositiveTime τ hτ f)
+      (timeTranslateOnPositiveTime τ hτ f) ≤
+    ReflPos.osForm os.toReflectionPositive f f := by
+  sorry
+  -- SORRY STATUS: OS contraction for time translation
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Use timeTranslate_comp_theta to rewrite θ(T_τ f) as T_{-τ}(θf),
+  --   then show S₂(T_{-τ}(θf), T_τ f) ≤ S₂(θf, f) by writing the LHS as
+  --   a Schwinger function with 2τ extra Euclidean time separation, and using
+  --   OS2 (reflection positivity).
+  -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1
+  -- BLOCKED BY: Need to express S₂ on time-translated test functions in terms
+  --   of the original S₂ with shifted time arguments, which requires the
+  --   Schwinger function's Euclidean covariance (OS1) and time-translation
+  --   invariance.
+
 noncomputable def OS_timeSemigroup (os : OSTheory) (τ : ℝ) :
     OS_HilbertSpace os → OS_HilbertSpace os := by
   sorry
   -- SORRY STATUS: Time-translation semigroup on OS Hilbert space
   -- DIFFICULTY: Hard
-  -- STRATEGY: Define T_τ on test functions via time shift, show it preserves
-  --   the OS seminorm (using reflection positivity), so it descends to the
-  --   quotient and extends to the completion by uniform continuity.
+  -- STRATEGY: Use timeTranslateOnPositiveTime (proved) and
+  --   OS_contraction_property (sorry'd) to show T_τ is uniformly continuous
+  --   in the OS seminorm. Then:
+  --   1. SeparationQuotient.map lifts T_τ to the quotient
+  --   2. UniformSpace.Completion.map extends to the completion
+  --   The contraction property (OS_contraction_property) is the key sorry.
   -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1
-  -- DEPENDENCIES: OSTheory.toReflectionPositive (proved), OS_HilbertSpace (proved)
+  -- DEPENDENCIES: timeTranslateOnPositiveTime (proved),
+  --   OS_contraction_property (sorry'd)
 
 /-- The OS time-translation semigroup forms a C₀-contraction semigroup
     on the OS Hilbert space.
@@ -650,5 +839,12 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry OSTheory.toReflectionPositive
+assert_no_sorry timeTranslateTestFn_preserves_positiveTime
+assert_no_sorry timeTranslateOnPositiveTime
+assert_no_sorry timeTranslateTestFn_zero
+assert_no_sorry timeTranslateTestFn_comp
+assert_no_sorry timeTranslateOnPositiveTime_comp
+assert_no_sorry timeTranslateOnPositiveTime_zero
+assert_no_sorry timeTranslate_comp_theta
 end PhysProof
 -- ============================================================
