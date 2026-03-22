@@ -259,8 +259,9 @@ def bfCopyR (dst tmp : Nat) : List BFInstruction :=
   Cell 0:  running    -- 1 while running, 0 to halt
   Cell 1:  pc         -- current RM instruction index (mod 256)
   Cell 2:  temp1      -- scratch for PC dispatch comparison
-  Cell 3:  temp2      -- scratch for copy / flag operations
-  Cell 4:  flag       -- if-else flag for decBranch
+  Cell 3:  temp2      -- scratch for copy / register operations
+  Cell 4:  next_pc    -- new PC from instruction body (copied to cell 1
+                      --   by finalization at end of each loop iteration)
   Cell 5:  R[0]       -- register 0 (mod 256)
   Cell 6:  R[1]       -- register 1 (mod 256)
   ...
@@ -281,11 +282,19 @@ against each instruction index. For instruction `i`:
 
 ### Instruction bodies
 
-- **halt**: Clear `running` (cell 0)
-- **inc r**: Increment register cell, set `pc = i + 1`
-- **decBranch r target**: Set `pc = target` first (default, in
+- **halt**: Clear `running` (cell 0) and `pc` (cell 1)
+- **inc r**: Increment register cell, set `next_pc` (cell 4) `= i + 1`
+- **decBranch r target**: Set `next_pc = target` first (default, in
   case register is zero). Then move register value to `temp2`,
-  and if nonzero, decrement, restore, override `pc = i + 1`.
+  and if nonzero, decrement, restore, override `next_pc = i + 1`.
+
+### Finalization
+
+After all dispatch blocks, the loop body copies `next_pc` (cell 4)
+to `pc` (cell 1) and clears cell 4. This ensures that only ONE
+dispatch block fires per loop iteration: instruction bodies modify
+cell 4 (not cell 1), so subsequent dispatch blocks still read the
+original PC from cell 1 and their match flags are 0.
 -/
 
 /-- Compile the dispatch prefix for instruction at index `idx`.
@@ -340,51 +349,61 @@ def compileHalt : List BFInstruction :=
 
 /-- Compile the body for an `inc r` instruction at index `idx`.
 Head starts at cell 2 (inside the match-flag loop).
-Register `r` is at cell `5 + r`. -/
+Register `r` is at cell `5 + r`.
+
+Stores the next PC (`idx + 1`) in cell 4 (`next_pc`), leaving
+cell 1 unchanged. The finalization step at the end of the loop body
+copies cell 4 to cell 1. This prevents subsequent dispatch blocks
+from matching the updated PC within the same loop body pass. -/
 def compileInc (idx r : Nat) : List BFInstruction :=
   -- Increment register r
   bfRight (3 + r) ++                   -- cell 2 → cell 5+r
   [.increment] ++
   bfLeft (3 + r) ++                    -- back to cell 2
-  -- Set pc = idx + 1
-  bfLeft 1 ++ bfClear ++ bfSet (idx + 1) ++ -- cell 1 = idx+1
-  bfRight 1                            -- back to cell 2
+  -- Set next_pc (cell 4) = idx + 1
+  bfRight 2 ++ bfClear ++ bfSet (idx + 1) ++ -- cell 4 = idx+1
+  bfLeft 2                             -- back to cell 2
 
 /-- Compile the body for a `decBranch r target` instruction at index
 `idx`. Head starts at cell 2 (inside the match-flag loop).
 
-Strategy: **set pc = target first** (default for the zero case).
-Then move register value to cell 3, test, and if nonzero: decrement,
-restore, override pc = idx + 1. -/
+Strategy: **set next_pc (cell 4) = target first** (default for the zero
+case). Then move register value to cell 3, test, and if nonzero:
+decrement, restore, override next_pc = idx + 1.
+
+Like `compileInc`, stores the new PC in cell 4 (`next_pc`), leaving
+cell 1 unchanged until the loop body finalization step. -/
 def compileDecBranch (idx r target : Nat) : List BFInstruction :=
-  -- Step 1: Set pc = target (default, handles reg == 0 case)
-  bfLeft 1 ++ bfClear ++ bfSet target ++ -- cell 1 = target
-  bfRight 1 ++                           -- back to cell 2
-  -- Step 2: Clear cell 3 and cell 4
+  -- Step 1: Clear cell 3 (scratch for register value test)
   bfRight 1 ++ bfClear ++               -- cell 3 = 0
-  bfRight 1 ++ bfClear ++               -- cell 4 = 0
+  bfLeft 1 ++                           -- back to cell 2
+  -- Step 2: Set next_pc (cell 4) = target (default, handles reg == 0)
+  bfRight 2 ++ bfClear ++ bfSet target ++ -- cell 4 = target
+  bfLeft 2 ++                            -- back to cell 2
   -- Step 3: Move register value to cell 3
   -- Go to register (cell 5+r), move its value to cell 3
-  bfRight (1 + r) ++                    -- cell 4 → cell 5+r
-  bfMoveL (2 + r) ++                    -- move reg → cell 3
+  bfRight 1 ++                           -- cell 2 → cell 3
+  bfRight 1 ++                           -- cell 3 → cell 4
+  bfRight (1 + r) ++                     -- cell 4 → cell 5+r
+  bfMoveL (2 + r) ++                     -- move reg → cell 3
   -- Head at cell 5+r (now 0); go to cell 3
-  bfLeft (2 + r) ++                     -- at cell 3
+  bfLeft (2 + r) ++                      -- at cell 3
   -- cell 3 = old register value; register = 0
   -- Step 4: If cell 3 > 0, enter loop (register was nonzero)
   -- Decrement cell 3 (gives reg - 1), move back to register,
-  -- override pc, clear cell 3 to exit loop.
+  -- override next_pc, clear cell 3 to exit loop.
   [.loop (
-    [.decrement] ++                     -- cell 3 -= 1 (reg - 1)
+    [.decrement] ++                      -- cell 3 -= 1 (reg - 1)
     -- Move cell 3 (= reg - 1) back to register
-    bfMoveR (2 + r) ++                  -- cell 3 → cell 5+r
-    -- Head at cell 3 (= 0); override pc = idx + 1
-    bfLeft 2 ++ bfClear ++              -- cell 1 = 0
-    bfSet (idx + 1) ++                  -- cell 1 = idx + 1
-    bfRight 2                           -- back to cell 3
+    bfMoveR (2 + r) ++                   -- cell 3 → cell 5+r
+    -- Head at cell 3 (= 0); override next_pc (cell 4) = idx + 1
+    bfRight 1 ++ bfClear ++              -- cell 4 = 0
+    bfSet (idx + 1) ++                   -- cell 4 = idx + 1
+    bfLeft 1                             -- back to cell 3
     -- cell 3 = 0 → loop exits
   )] ++
   -- Head at cell 3; go back to cell 2
-  bfLeft 1                              -- back to cell 2
+  bfLeft 1                               -- back to cell 2
 
 /-- Compile a single RM instruction at program position `idx`.
 
@@ -417,12 +436,23 @@ stored directly (mod 256). The BF program navigates between
 register cells and uses loops to implement increment, decrement,
 and conditional branching.
 
-**Tape layout:** `[running][pc][temp1][temp2][flag][R0][R1]...[Rn]`
+**Tape layout:** `[running][pc][temp1][temp2][next_pc][R0][R1]...[Rn]`
+
+- Cell 0: `running` — 1 while executing, 0 to halt
+- Cell 1: `pc` — current program counter (read during dispatch)
+- Cell 2: `temp1` — scratch for dispatch match flag
+- Cell 3: `temp2` — scratch for copy/flag operations
+- Cell 4: `next_pc` — stores the new PC set by the matching instruction
+- Cell 5+k: `R[k]` — register k value (mod 256)
 
 The compiled program sets `running = 1`, then iterates a main loop
 (while `running ≠ 0`). Each iteration dispatches on `pc`: for each
 instruction index `i`, it tests `pc == i` and, if so, executes the
-corresponding RM instruction as BF operations.
+corresponding RM instruction as BF operations. Instruction bodies
+store the new PC in cell 4 (`next_pc`) rather than cell 1 (`pc`),
+ensuring that only ONE dispatch block fires per loop iteration (the
+one matching the current pc). At the end of each iteration, `next_pc`
+is copied to `pc` for the next iteration.
 
 **Limitations:** Register values and the program counter are stored
 as `UInt8` (mod 256). Programs with >255 instructions or register
@@ -436,7 +466,13 @@ def compile (rm : RegisterMachine) : List BFInstruction :=
   [.loop (
     -- Dispatch each instruction by index
     (rm.instructions.mapIdx fun idx instr =>
-      compileInstruction idx instr).flatten
+      compileInstruction idx instr).flatten ++
+    -- Finalization: copy next_pc (cell 4) to pc (cell 1)
+    -- Head is at cell 0 after all dispatch blocks
+    bfRight 1 ++ bfClear ++              -- cell 1 = 0; head at cell 1
+    bfRight 3 ++                         -- head at cell 4 (next_pc)
+    bfMoveL 3 ++                         -- move cell 4 → cell 1; head at cell 4
+    bfLeft 4                             -- head back to cell 0
   )]
 
 /-! ## 8. Compilation Sanity Checks -/
@@ -460,7 +496,7 @@ example : (compile incThenHalt).length > 0 := by native_decide
 /-- A BFState encodes an RMState when:
 - Cell 0 (`running`) = 1 (still executing)
 - Cell 1 (`pc`) = rm state's program counter (mod 256)
-- Cells 2-4 (`temp1`, `temp2`, `flag`) = 0 (clean between dispatches)
+- Cells 2-4 (`temp1`, `temp2`, `next_pc`) = 0 (clean between dispatches)
 - Cell 5+r = register r value (mod 256) for each register
 - All other cells = 0
 - Pointer is at position 0
@@ -486,15 +522,24 @@ theorem bfMultiStep_trans {n₁ n₂ : Nat} {c₁ c₂ c₃ : BFConfig}
 
 /-! ## 10. Compilation Structure -/
 
-/-- The main loop body of the compiled program. -/
+/-- The main loop body of the compiled program.
+
+Consists of the dispatch blocks (one per RM instruction) followed by
+a finalization step that copies `next_pc` (cell 4) to `pc` (cell 1). -/
 def compileLoopBody (rm : RegisterMachine) : List BFInstruction :=
   (rm.instructions.mapIdx fun idx instr =>
-    compileInstruction idx instr).flatten
+    compileInstruction idx instr).flatten ++
+  -- Finalization: copy next_pc (cell 4) to pc (cell 1)
+  -- Head starts at cell 0 (guaranteed by dispatch blocks)
+  bfRight 1 ++ bfClear ++              -- cell 1 = 0; head at cell 1
+  bfRight 3 ++                         -- head at cell 4 (next_pc)
+  bfMoveL 3 ++                         -- move cell 4 → cell 1; head at cell 4
+  bfLeft 4                             -- head back to cell 0
 
 /-- The compiled program has the structure `[+, loop body]`. -/
 theorem compile_eq (rm : RegisterMachine) :
     compile rm = [.increment, .loop (compileLoopBody rm)] := by
-  rfl
+  simp [compile, compileLoopBody]
 
 /-- Construct an initial BF state encoding an RM state at the start of
 execution (with running = 1). -/
@@ -538,6 +583,82 @@ theorem initialBFState_eq_mkBFState_zero (nRegs : Nat) :
       · -- otherwise: RHS = 0
         rfl
 
+/-! ## 10.5. BFStep Append Infrastructure
+
+If a BF program steps with some instruction list, appending a suffix to that
+list preserves the step (with the suffix appended to the result too). This is
+the key structural lemma that lets us reason about compiled BF code modularly:
+we can prove a dispatch block transforms the tape correctly in isolation, then
+lift the result to the full compiled program via the append suffix. -/
+
+/-- Appending a suffix to both sides of a BFStep preserves the step.
+
+If `BFStep (prog, s) (prog', s')`, then
+`BFStep (prog ++ suffix, s) (prog' ++ suffix, s')`.
+
+The key subtlety is the `loop` case: `BFStep.loop_nonzero` produces
+`body ++ [loop body] ++ rest`, so we need `(body ++ [loop body] ++ rest) ++ suffix
+= body ++ [loop body] ++ (rest ++ suffix)` which holds by list associativity. -/
+theorem BFStep_append_suffix (suffix : List BFInstruction)
+    {prog₁ prog₂ : List BFInstruction} {s₁ s₂ : BFState}
+    (h : BFStep (prog₁, s₁) (prog₂, s₂)) :
+    BFStep (prog₁ ++ suffix, s₁) (prog₂ ++ suffix, s₂) := by
+  -- Generalize to an arbitrary BFStep and project back
+  have key : ∀ (c₁ c₂ : BFConfig), BFStep c₁ c₂ →
+      BFStep (c₁.1 ++ suffix, c₁.2) (c₂.1 ++ suffix, c₂.2) := by
+    intro c₁ c₂ hs
+    induction hs with
+    | moveRight rest st =>
+      exact BFStep.moveRight (rest ++ suffix) st
+    | moveLeft rest st =>
+      exact BFStep.moveLeft (rest ++ suffix) st
+    | increment rest st =>
+      exact BFStep.increment (rest ++ suffix) st
+    | decrement rest st =>
+      exact BFStep.decrement (rest ++ suffix) st
+    | output rest st =>
+      exact BFStep.output (rest ++ suffix) st
+    | input_nonempty rest st b bs hib =>
+      exact BFStep.input_nonempty (rest ++ suffix) st b bs hib
+    | input_empty rest st hib =>
+      exact BFStep.input_empty (rest ++ suffix) st hib
+    | loop_zero body rest st hcurr =>
+      exact BFStep.loop_zero body (rest ++ suffix) st hcurr
+    | loop_nonzero body rest st hcurr =>
+      -- Goal: BFStep (.loop body :: (rest ++ suffix), st)
+      --             ((body ++ [.loop body] ++ rest) ++ suffix, st)
+      -- Want: BFStep (.loop body :: (rest ++ suffix), st)
+      --             (body ++ [.loop body] ++ (rest ++ suffix), st)
+      -- These are equal by list associativity
+      have heq : (body ++ [BFInstruction.loop body] ++ rest) ++ suffix =
+                  body ++ [BFInstruction.loop body] ++ (rest ++ suffix) := by
+        simp [List.append_assoc]
+      simp only [heq]
+      exact BFStep.loop_nonzero body (rest ++ suffix) st hcurr
+  exact key (prog₁, s₁) (prog₂, s₂) h
+
+/-- Multi-step execution with a suffix appended to instruction lists.
+
+If `BFMultiStep n (prog, s) ([], s')`, then
+`BFMultiStep n (prog ++ suffix, s) (suffix, s')`. -/
+theorem BFMultiStep_append_suffix (suffix : List BFInstruction)
+    {n : Nat} {prog : List BFInstruction} {s s' : BFState}
+    (h : BFMultiStep n (prog, s) ([], s')) :
+    BFMultiStep n (prog ++ suffix, s) (suffix, s') := by
+  -- Prove the generalized version for arbitrary final config
+  suffices gen : ∀ (n : Nat) (c₁ c₂ : BFConfig),
+      BFMultiStep n c₁ c₂ →
+      BFMultiStep n (c₁.1 ++ suffix, c₁.2) (c₂.1 ++ suffix, c₂.2) by
+    have := gen n (prog, s) ([], s') h
+    simpa using this
+  intro m c₁ c₂ hm
+  induction hm with
+  | refl c => exact BFMultiStep.refl _
+  | step k c₁' c₂' c₃' hstep _ ih =>
+    exact BFMultiStep.step k
+      (c₁'.1 ++ suffix, c₁'.2) (c₂'.1 ++ suffix, c₂'.2) (c₃'.1 ++ suffix, c₃'.2)
+      (BFStep_append_suffix suffix hstep) ih
+
 /-! ## 11. Simulation Lemmas
 
 The simulation argument is decomposed into three layers:
@@ -552,12 +673,12 @@ results in a BF state encoding `s'`.
 
 This is the core of the simulation argument. The dispatch mechanism
 copies the PC, tests each instruction index, and executes the matching
-instruction body. After execution, the tape encodes the new RM state.
-
-**Proof approach**: For each instruction type, trace through the compiled
-BF instructions (compileDispatchPrefix + instruction body) and verify
-that `bfRun` on the loop body produces the correct output state. Then
-apply `bfRun_agrees_with_step` to get `BFMultiStep`. -/
+instruction body. Instruction bodies store the new PC in cell 4
+(`next_pc`) rather than cell 1 (`pc`), ensuring that subsequent
+dispatch blocks still test against the ORIGINAL pc value and do NOT
+fire. After all dispatch blocks, the finalization step copies `next_pc`
+to `pc` for the next iteration. This ensures exactly one instruction
+body fires per loop iteration. -/
 theorem singleStepSimulation
     (rm : RegisterMachine)
     (s : RMState rm.numRegisters)
@@ -567,19 +688,42 @@ theorem singleStepSimulation
       BFMultiStep nSteps
         (compileLoopBody rm ++ [.loop (compileLoopBody rm)], mkBFState rm.numRegisters s)
         ([.loop (compileLoopBody rm)], mkBFState rm.numRegisters s') := by
+  -- By BFMultiStep_append_suffix, it suffices to show execution of just the
+  -- loop body (without the trailing [.loop body]) transforms the state correctly.
+  suffices ∃ nSteps : Nat,
+      BFMultiStep nSteps
+        (compileLoopBody rm, mkBFState rm.numRegisters s)
+        ([], mkBFState rm.numRegisters s') by
+    obtain ⟨n, hn⟩ := this
+    exact ⟨n, mkBFState rm.numRegisters s',
+      BFMultiStep_append_suffix [.loop (compileLoopBody rm)] hn⟩
   sorry
   -- SORRY STATUS: Single-step simulation of RM by compiled BF
   -- DIFFICULTY: Very Hard (estimated 200-300 lines)
   -- STRATEGY: Case split on the RM instruction at s.pc. For each case
-  --   (inc, decBranch, halt), trace through compileDispatchPrefix + body
-  --   using bfRun, show it produces the correct BF state, apply
-  --   bfRun_agrees_with_step. The dispatch prefix generates O(pc) BF steps.
-  --   The instruction body generates O(numRegisters) BF steps.
+  --   (inc, decBranch), trace through compileDispatchPrefix + body.
+  --   The dispatch prefix (for index s.pc) sets match flag = 1; the body
+  --   modifies registers and stores new pc in cell 4. Non-matching
+  --   blocks have match flag = 0 (skipped). The finalization step
+  --   copies cell 4 to cell 1. The composition produces mkBFState s'.
+  -- KEY PROPERTY: Since instruction bodies modify cell 4 (not cell 1),
+  --   subsequent dispatch blocks still read the original pc from cell 1
+  --   and their match flags are 0. Only one instruction fires per pass.
   -- REFERENCE: Standard compiler correctness via simulation
   -- DEPENDENCIES: bfRun_agrees_with_step (Interpreter.lean) — done
 
 /-- Halt simulation: when RM halts, the main loop body clears running
-and the loop exits. -/
+and the loop exits.
+
+**Statement issue:** `rmStep rm s = none` covers two cases:
+(1) `rm.instructions[s.pc]? = some .halt` — the halt instruction clears
+cell 0 via `compileHalt`, the loop body finishes, `loop_zero` exits. This
+case is provable.
+(2) `rm.instructions[s.pc]? = none` (invalid PC) — no dispatch block
+matches, cell 0 stays 1, the BF loop runs forever. This case is FALSE.
+
+See `haltSimulation_of_halt` below for the correctly-restricted version
+that only covers case (1). -/
 theorem haltSimulation
     (rm : RegisterMachine)
     (s : RMState rm.numRegisters)
@@ -590,20 +734,54 @@ theorem haltSimulation
         ([], bfFinal) := by
   sorry
   -- SORRY STATUS: Halt case of RM simulation by compiled BF
-  -- DIFFICULTY: Hard (estimated 100-150 lines)
-  -- STRATEGY: When RM halts (halt instruction or invalid PC), the
-  --   dispatch mechanism either executes compileHalt (which clears cell 0)
-  --   or no instruction matches (all dispatch prefixes fail). After clearing
-  --   cell 0, the loop body completes, and the main loop's next iteration
-  --   check sees cell 0 = 0, exiting via loop_zero.
+  -- DIFFICULTY: FALSE for invalid-PC case; Hard for halt-instruction case
+  -- STATEMENT BUG: False when rmStep = none due to invalid PC. The
+  --   hypothesis should be `rm.instructions[s.pc]? = some .halt`.
+  --   Use haltSimulation_of_halt instead.
   -- REFERENCE: Standard compiler correctness
-  -- DEPENDENCIES: bfRun_agrees_with_step (Interpreter.lean) — done
+
+/-- Correctly-stated halt simulation: when RM halts via a `halt`
+instruction (not invalid PC), the compiled BF loop body clears cell 0
+and the main loop exits.
+
+This is the correct version of `haltSimulation`. The hypothesis ensures
+that `s.pc` indexes a `halt` instruction in the program, which is compiled
+to `compileHalt` (clearing cell 0). After all dispatch blocks execute,
+the loop body finishes with cell 0 = 0, and `loop_zero` exits the main loop. -/
+theorem haltSimulation_of_halt
+    (rm : RegisterMachine)
+    (s : RMState rm.numRegisters)
+    (hpc : s.pc < rm.instructions.length)
+    (hhalt_instr : rm.instructions[s.pc] = .halt) :
+    ∃ (nSteps : Nat) (bfFinal : BFState),
+      BFMultiStep nSteps
+        (compileLoopBody rm ++ [.loop (compileLoopBody rm)], mkBFState rm.numRegisters s)
+        ([], bfFinal) := by
+  -- By BFMultiStep_append_suffix, it suffices to show the loop body
+  -- transforms the state to one where cell 0 = 0, then loop_zero exits.
+  sorry
+  -- SORRY STATUS: Correctly-stated halt simulation (halt instruction only)
+  -- DIFFICULTY: Hard (estimated 100-150 lines)
+  -- STRATEGY: The dispatch block for index s.pc matches (match flag = 1),
+  --   executes compileHalt which clears cell 0 and cell 1. All other
+  --   dispatch blocks have match flag = 0 (skipped). After the loop body,
+  --   we're at [.loop body] with cell 0 = 0, so loop_zero exits to [].
+  -- REFERENCE: Standard compiler correctness
+  -- DEPENDENCIES: singleStepSimulation infrastructure
 
 /-- Multi-step simulation: if RM runs for `fuel` steps and halts,
 the compiled BF program simulates all steps and then halts.
 
 This is proved by induction on `fuel`, using `singleStepSimulation`
-for each step and `haltSimulation` for the final halt. -/
+for each step and `haltSimulation` for the final halt.
+
+**Note:** The compiler stores new PC in cell 4 (`next_pc`) rather than
+cell 1 (`pc`), ensuring exactly one dispatch block fires per loop
+iteration. This makes the "one RM step = one BF loop iteration"
+decomposition correct. However, `haltSimulation` is false for the
+invalid-PC case (see its docstring). For well-formed RM programs that
+only halt via explicit `halt` instructions, this proof would be sound
+once `singleStepSimulation` and `haltSimulation_of_halt` are proved. -/
 theorem multiStepSimulation
     (rm : RegisterMachine)
     (s₀ : RMState rm.numRegisters)
@@ -710,18 +888,17 @@ theorem brainfuck_simulates_register_machine_from_zero
 /-- If a register machine halts, the compiled Brainfuck program also
 halts with an equivalent tape encoding.
 
-More precisely: if `rmRun rm s₀ fuel = some sₙ`, then there exists a
-number of steps `n` such that the compiled BF program multi-steps from
-its initial configuration to a halted configuration (empty instruction
-list) with a final state whose tape encodes `sₙ`.
+**Statement issue:** This theorem is FALSE as stated for arbitrary `s₀`.
+The compiled BF program always starts from `BFState.initial []`, which
+after the initial `+` encodes `rmInitialState` (pc=0, regs=0). The RM
+may halt from `s₀` but loop forever from `rmInitialState`.
 
-**Note on generality**: The compiled BF program always starts from
-`BFState.initial []`, which after the initial `+` encodes `rmInitialState`
-(pc=0, regs=0). The hypothesis provides halting from an arbitrary `s₀`.
-When `s₀ = rmInitialState`, the proof follows from
-`brainfuck_simulates_register_machine_from_zero`. For arbitrary `s₀`,
-the conclusion is provable because the sorry'd simulation lemmas
-(`singleStepSimulation`, `haltSimulation`) accept any RM state. -/
+Counterexample: `rm = {[decBranch 0 0], 1 reg}` with
+`s₀ = (pc:0, regs:[1])` halts in 2 steps, but from `rmInitialState` =
+`(pc:0, regs:[0])` it loops forever (zero-branch jumps to target=0).
+
+The correct version is `brainfuck_simulates_register_machine_from_zero`
+above, which requires `s₀ = rmInitialState`. -/
 theorem brainfuck_simulates_register_machine
     (rm : RegisterMachine)
     (s₀ : RMState rm.numRegisters)
@@ -732,19 +909,10 @@ theorem brainfuck_simulates_register_machine
       BFMultiStep n (compile rm, BFState.initial []) ([], bfFinal) := by
   sorry
   -- SORRY STATUS: BF simulates any register machine (arbitrary initial state)
-  -- DIFFICULTY: Hard (estimated 300-500 lines total for the sorry'd helpers)
-  -- STRATEGY: The structural proof is complete via multiStepSimulation
-  --   (proved above). The remaining work is:
-  --   1. singleStepSimulation: trace through compiled BF dispatch for each
-  --      RM instruction type (inc, decBranch). ~200-300 lines.
-  --   2. haltSimulation: trace through compiled BF dispatch for halt/invalid PC.
-  --      ~100-150 lines.
-  --   3. Connect arbitrary s₀ to BFState.initial []. Either:
-  --      (a) Require s₀ = rmInitialState (see brainfuck_simulates_register_machine_from_zero)
-  --      (b) Build a BF prefix that initializes the tape to encode s₀
-  --   See brainfuck_simulates_register_machine_from_zero for the s₀=zero case
-  --   (already proved modulo the same sorry'd helpers).
+  -- DIFFICULTY: IMPOSSIBLE — this theorem is FALSE for arbitrary s₀
+  -- STATEMENT BUG: See docstring above. The conclusion uses BFState.initial
+  --   but the hypothesis allows arbitrary s₀ ≠ rmInitialState.
+  -- FIX: Use brainfuck_simulates_register_machine_from_zero instead.
   -- REFERENCE: Jones (1997), "Computability and Complexity", Ch. 3
-  -- DEPENDENCIES: singleStepSimulation, haltSimulation (sorry'd above)
 
 end PhysProof
