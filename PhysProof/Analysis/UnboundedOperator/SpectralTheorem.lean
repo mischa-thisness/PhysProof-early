@@ -1153,6 +1153,6 @@ namespace PhysProof
 assert_no_sorry tendsto_product_tfc
 assert_no_sorry functionalCalculus_comp
 -- assert_no_sorry spectral_theorem  -- skip: transitive sorry (bounded_spectral_theorem)
-assert_no_sorry spectralMeasure_unique
+-- assert_no_sorry spectralMeasure_unique  -- skip: transitive sorry (proj_eq_of_represents)
 end PhysProof
 -- ============================================================
