@@ -875,16 +875,23 @@ theorem hille_yosida_forward (A : UnboundedOperator H)
     (S : C0Semigroup H) (hcontr : S.IsContraction)
     (hgraph : (S.generator.graph : Set (H × H)) = (A.graph : Set (H × H))) :
     A.IsClosed ∧ ∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet := by
-  sorry
-  -- SORRY STATUS: Hille-Yosida forward direction
-  -- DIFFICULTY: hard (estimated 300-400 lines)
-  -- STRATEGY: A is closed since generator is closed (generator_isClosed) and graphs are equal.
-  --   For the resolvent: define R(r)x = ∫₀^∞ e^{-rt} T(t)x dt (Bochner integral).
-  --   Integrability: ‖e^{-rt}T(t)x‖ ≤ e^{-rt}‖x‖ (contraction).
-  --   Bound: ‖R(r)x‖ ≤ (1/r)‖x‖.
-  --   Show R(r) is the inverse of (A - rI): for x ∈ D(A), use integral identity
-  --   and closedness to verify (A - r)R(r) = I and R(r)(A - r) = I on D(A).
-  -- REFERENCE: Pazy, Theorem 1.3.1 (→)
+  constructor
+  · -- A is closed since its graph equals the generator's graph, which is closed.
+    rw [UnboundedOperator.IsClosed]
+    rw [← hgraph]
+    exact S.generator_isClosed
+  · -- For all r > 0, r ∈ ρ(A)
+    -- The resolvent R(r)x = ∫₀^∞ e^{-rt} T(t)x dt converges for r > 0
+    -- and provides the bounded inverse of (A - rI).
+    sorry
+    -- SORRY STATUS: Hille-Yosida forward resolvent construction
+    -- DIFFICULTY: hard (estimated 250-350 lines)
+    -- STRATEGY: Define R(r)x = ∫₀^∞ e^{-rt} T(t)x dt (Bochner integral).
+    --   Integrability: ‖e^{-rt}T(t)x‖ ≤ e^{-rt}‖x‖ (contraction).
+    --   Bound: ‖R(r)x‖ ≤ (1/r)‖x‖.
+    --   Show R(r) is the inverse of (A - rI): for x ∈ D(A), use integral identity
+    --   and closedness to verify (A - r)R(r) = I and R(r)(A - r) = I on D(A).
+    -- REFERENCE: Pazy, Theorem 1.3.1 (→)
 
 /-- **Hille-Yosida: Reverse direction.**
 
