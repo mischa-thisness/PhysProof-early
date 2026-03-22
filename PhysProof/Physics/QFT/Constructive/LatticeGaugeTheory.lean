@@ -143,8 +143,6 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Util.AssertNoSorry
 
-noncomputable section
-
 namespace PhysProof.Constructive
 
 variable (d : ℕ) (G : Type*) [Group G] [TopologicalSpace G] [CompactSpace G]
@@ -237,7 +235,7 @@ def plaquetteVariable {L : ℕ}
 
     The plaquette set is passed explicitly since our lattice site type
     uses ℤ coordinates (not necessarily finite without periodic identification). -/
-def wilsonAction {L : ℕ}
+noncomputable def wilsonAction {L : ℕ}
     (β : ℝ)
     (tr : G → ℂ) -- trace in fundamental representation
     (dimRep : ℕ)
@@ -351,7 +349,7 @@ def wilsonLoop {L : ℕ}
       uniformly in lattice volume is a key step toward the mass gap.
     - The ratio λ₁/λ₀ controls the exponential decay of correlations:
       ⟨O(t) O(0)⟩ ~ (λ₁/λ₀)^t for large t. -/
-def LatticeMassGap
+noncomputable def LatticeMassGap
     (ev₀ ev₁ : ℝ) -- two largest eigenvalues of the transfer matrix (λ₀ > λ₁ > 0)
     (a : ℝ) -- lattice spacing
     : ℝ :=

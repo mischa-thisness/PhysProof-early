@@ -60,8 +60,6 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Util.AssertNoSorry
 
-noncomputable section
-
 namespace PhysProof.Constructive
 
 variable (d : ℕ) (G : Type*) [Group G] [TopologicalSpace G] [CompactSpace G]

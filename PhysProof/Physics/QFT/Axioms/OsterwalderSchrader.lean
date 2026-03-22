@@ -142,7 +142,7 @@ positive semi-definite inner product, from which the physical Hilbert
 space is constructed by quotienting out null vectors and completing.
 
 Reference: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975). -/
-noncomputable def positiveHalfSpace : Set EuclideanSpace4 :=
+def positiveHalfSpace : Set EuclideanSpace4 :=
   {x | x 0 > 0}
 
 /-! ### Schwinger functions -/
@@ -163,7 +163,7 @@ Currently modeled as a functional (ℝ^{4n} -> ℝ) -> ℝ rather than as a
 proper element of the dual Schwartz space S'(ℝ^{4n}).
 
 Reference: Glimm & Jaffe, Quantum Physics, Ch. 6. -/
-noncomputable def SchwingerFunction (n : ℕ) : Type :=
+def SchwingerFunction (n : ℕ) : Type :=
   (EuclideanSpace ℝ (Fin (4 * n)) → ℝ) → ℝ
   -- SORRY STATUS: Proper type should be S'(ℝ^{4n}) = (SchwartzMap ℝ ℝ^{4n})' (dual)
   -- Mathlib has SchwartzMap but the dual (tempered distributions) needs more work
@@ -497,7 +497,7 @@ structure OSTheory where
     condition ensures the integral is well-defined.
 
     Reference: Glimm & Jaffe, Quantum Physics, Ch. 6, Def. 6.1.1. -/
-noncomputable def isReflectionPositive
+def isReflectionPositive
     (μ : MeasureTheory.Measure (EuclideanSpace4 → ℝ)) : Prop :=
   ∀ (F : (EuclideanSpace4 → ℝ) → ℂ),
     -- F is measurable
@@ -548,7 +548,7 @@ noncomputable def combinePoints (x y : EuclideanSpace4) :
     The exponential decay S₂ ~ e^{−Δτ} is the Euclidean analogue of the
     Minkowski-space statement that the lowest-lying state above the vacuum
     has mass ≥ Δ (Streater & Wightman, PCT, Spin and Statistics, Ch. 4). -/
-noncomputable def OSTheory.hasMassGap (os : OSTheory) (Δ : ℝ) : Prop :=
+def OSTheory.hasMassGap (os : OSTheory) (Δ : ℝ) : Prop :=
   0 < Δ ∧
   ∃ (C : ℝ) (K : EuclideanSpace ℝ (Fin (4 * 2)) → ℝ),
     -- K represents S₂: the Schwinger functional agrees with integration against K

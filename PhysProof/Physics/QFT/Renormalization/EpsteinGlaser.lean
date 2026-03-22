@@ -91,8 +91,6 @@ import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Util.AssertNoSorry
 
-noncomputable section
-
 open Filter Set Topology
 
 namespace PhysProof
@@ -143,7 +141,7 @@ origin. This ambiguity is precisely the renormalization freedom.
 
 Reference: Epstein & Glaser, Ann. Inst. Henri Poincare A 19 (1973), Def. 4;
 Scharf, Finite Quantum Electrodynamics, Ch. 3. -/
-def scalingDegree (T : (Fin 4 → ℝ) → ℝ) : ℕ :=
+noncomputable def scalingDegree (T : (Fin 4 → ℝ) → ℝ) : ℕ :=
   sInf {ω : ℕ | ∀ x : Fin 4 → ℝ,
     Tendsto (fun t => t ^ (ω : ℝ) * T (t • x))
       (nhdsWithin 0 (Ioi 0)) (nhds 0)}
