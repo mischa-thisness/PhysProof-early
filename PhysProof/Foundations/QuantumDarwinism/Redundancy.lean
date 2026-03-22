@@ -171,7 +171,7 @@ In quantum Darwinism, I(S:F) ≈ S(ρ_S) means the fragment F contains
 nearly all the classical information about the system.
 
 Reference: Zurek (2009), Eq. (1). -/
-noncomputable def fragmentMutualInfo {N : ℕ}
+def fragmentMutualInfo {N : ℕ}
     (setup : QDarwinismSetup N) (F : Finset (Fin N)) : ℝ :=
   setup.system_entropy + setup.S_fragment F - setup.S_system_fragment F
 

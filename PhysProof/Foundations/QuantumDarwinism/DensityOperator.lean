@@ -335,7 +335,7 @@ In quantum Darwinism, I(S:F) is THE key quantity: it measures how
 much a fragment F of the environment "knows" about the system S.
 
 Reference: Nielsen & Chuang (2000), §11.3.3. -/
-noncomputable def quantumMutualInfo (S_A S_B S_AB : ℝ) : ℝ :=
+def quantumMutualInfo (S_A S_B S_AB : ℝ) : ℝ :=
   S_A + S_B - S_AB
 
 /-- Quantum mutual information is non-negative (from subadditivity). -/

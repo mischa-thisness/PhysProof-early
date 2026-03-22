@@ -228,7 +228,7 @@ def Dimension.charge : Dimension := ⟨0, 0, 1, 1, 0, 0, 0⟩
     `Quantity d` is the type of real numbers that carry dimension `d`.
     Arithmetic operations are defined only when dimensions match or
     combine correctly. -/
-noncomputable abbrev Quantity (_d : Dimension) : Type := ℝ
+abbrev Quantity (_d : Dimension) : Type := ℝ
 
 /-- Every `Quantity d` inherits the real-number field structure. -/
 noncomputable instance (d : Dimension) : Field (Quantity d) :=
@@ -236,12 +236,12 @@ noncomputable instance (d : Dimension) : Field (Quantity d) :=
 
 /-- Scalar multiplication: a dimensionless number times a quantity of
     dimension `d` yields a quantity of dimension `d`. -/
-noncomputable def Quantity.smul {d : Dimension} (r : ℝ) (q : Quantity d) :
+def Quantity.smul {d : Dimension} (r : ℝ) (q : Quantity d) :
     Quantity d :=
   r * q
 
 /-- Multiplication of quantities adds their dimensions. -/
-noncomputable def Quantity.mul {d e : Dimension} (q : Quantity d)
+def Quantity.mul {d e : Dimension} (q : Quantity d)
     (r : Quantity e) : Quantity (d + e) :=
   (q : ℝ) * (r : ℝ)
 
@@ -256,10 +256,10 @@ noncomputable def Quantity.zpow {d : Dimension} (q : Quantity d) (n : ℤ) :
   (q : ℝ) ^ n
 
 /-- The zero quantity of any dimension. -/
-noncomputable def Quantity.zero (d : Dimension) : Quantity d := (0 : ℝ)
+def Quantity.zero (d : Dimension) : Quantity d := (0 : ℝ)
 
 /-- Two quantities of the same dimension can be added. -/
-noncomputable def Quantity.add {d : Dimension} (q r : Quantity d) :
+def Quantity.add {d : Dimension} (q r : Quantity d) :
     Quantity d :=
   (q : ℝ) + (r : ℝ)
 
