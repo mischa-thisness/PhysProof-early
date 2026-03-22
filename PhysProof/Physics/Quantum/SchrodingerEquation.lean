@@ -227,7 +227,7 @@ theorem stationary_states_orthogonal (T : Observable H)
     The Laplacian Δψ(t, ·) at x equals ∑_i ∂²ψ(t, ·)/∂x_i² evaluated at x,
     computed via the second iterated Fréchet derivative contracted against
     the canonical covariant tensor of the inner product. -/
-noncomputable def schrodingerWavefunction (m : ℝ) (_hm : 0 < m)
+def schrodingerWavefunction (m : ℝ) (_hm : 0 < m)
     (V : EuclideanSpace ℝ (Fin 3) → ℝ)
     (ψ : ℝ → EuclideanSpace ℝ (Fin 3) → ℂ) : Prop :=
   ∀ t : ℝ, ∀ x : EuclideanSpace ℝ (Fin 3),

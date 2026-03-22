@@ -88,7 +88,7 @@ def QuantumState (H : Type*) [NormedAddCommGroup H]
 
 /-- The vacuum state (when it exists) is a distinguished ground state
     of the Hamiltonian with eigenvalue 0. -/
-noncomputable def isVacuumState (Ω : H) (H_op : H →L[ℂ] H) : Prop :=
+def isVacuumState (Ω : H) (H_op : H →L[ℂ] H) : Prop :=
   ‖Ω‖ = 1 ∧ H_op Ω = 0
 
 /-! ### Observables (bounded approximation) -/
@@ -146,7 +146,7 @@ noncomputable def stdDev (A : Observable H) (ψ : QuantumState H) : ℝ :=
 /-! ### Commutator -/
 
 /-- The commutator [A, B] = AB − BA of two bounded operators. -/
-noncomputable def commutator (A B : H →L[ℂ] H) : H →L[ℂ] H :=
+def commutator (A B : H →L[ℂ] H) : H →L[ℂ] H :=
   A * B - B * A
 
 /-- Two observables are compatible (simultaneously measurable) iff [A,B] = 0. -/

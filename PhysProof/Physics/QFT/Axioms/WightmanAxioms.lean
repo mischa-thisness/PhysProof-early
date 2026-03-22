@@ -203,7 +203,7 @@ namespace PhysProof
 
 /-- The Schwartz space S(R^4) of rapidly-decreasing smooth functions.
     SchwartzMap takes (domain, codomain) both with NormedAddCommGroup + NormedSpace R. -/
-noncomputable abbrev SchwartzSpace4 : Type :=
+abbrev SchwartzSpace4 : Type :=
   SchwartzMap (EuclideanSpace ℝ (Fin 4)) ℝ
 
 /-! ### Forward light cone and Poincare action on test functions -/
@@ -555,7 +555,7 @@ structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq 
     of the lightest glueball, predicted to be ~1.5 GeV by lattice simulations.
 
     **Reference:** Jaffe & Witten, Clay Millennium Problem Statement -/
-noncomputable def WightmanTheory.hasMassGap {FI : Type*} [Fintype FI] [DecidableEq FI]
+def WightmanTheory.hasMassGap {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H)
     (Delta : ℝ) : Prop :=
@@ -578,7 +578,7 @@ noncomputable def WightmanTheory.hasMassGap {FI : Type*} [Fintype FI] [Decidable
     **Note:** In a free field theory with mass m > 0, the single-particle
     state φ(f)Ω for f with support in momentum space near the mass shell
     is orthogonal to Ω, so nontriviality is immediate. -/
-noncomputable def WightmanTheory.isNontrivial {FI : Type*} [Fintype FI] [DecidableEq FI]
+def WightmanTheory.isNontrivial {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H) :
     Prop :=
@@ -601,7 +601,7 @@ noncomputable def WightmanTheory.isNontrivial {FI : Type*} [Fintype FI] [Decidab
     classical field equations described by D, not just any bounded-below action.
 
     **Reference:** Glimm & Jaffe, *Quantum Physics*, Ch. 6 -/
-noncomputable def schwingerDysonCondition {FI : Type*}
+def schwingerDysonCondition {FI : Type*}
     [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H)
@@ -639,7 +639,7 @@ noncomputable def schwingerDysonCondition {FI : Type*}
 
     **Reference:** Glimm & Jaffe, *Quantum Physics*, Ch. 6;
     Streater & Wightman, *PCT, Spin and Statistics*, Ch. 3 -/
-noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*}
+def WightmanTheory.hasClassicalLimit {FI : Type*}
     [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H)
@@ -664,7 +664,7 @@ noncomputable def WightmanTheory.hasClassicalLimit {FI : Type*}
 
     This is well-defined because the common domain is invariant under
     field operators (W5 axiom). -/
-noncomputable def WightmanTheory.applyFieldOps {FI : Type*} [Fintype FI] [DecidableEq FI]
+def WightmanTheory.applyFieldOps {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H]
     (qft : WightmanTheory FI H)

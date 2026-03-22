@@ -199,7 +199,7 @@ SO⁺(1,3) covering map, we extract the Lorentz transformation via
 `sl2c_to_lorentz` and translate.
 
 Reference: Haag, Local Quantum Physics, Ch. III.2. -/
-noncomputable def poincareActOnRegion (g : PoincareCover) (O : Set MinkowskiSpace) :
+def poincareActOnRegion (g : PoincareCover) (O : Set MinkowskiSpace) :
     Set MinkowskiSpace :=
   let (a, A) := g
   (fun x => lorentzAction (sl2c_to_lorentz A) x + a) '' O

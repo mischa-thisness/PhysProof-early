@@ -128,7 +128,7 @@ semi-definite for observables F, G supported in the positive-time half-space
 with a positive-definite inner product.
 
 Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Def. 2.1. -/
-noncomputable def timeReflection : EuclideanSpace4 → EuclideanSpace4 :=
+def timeReflection : EuclideanSpace4 → EuclideanSpace4 :=
   fun x =>
     let e := WithLp.equiv 2 (∀ _ : Fin 4, ℝ)
     e.symm (Function.update (e x) 0 (-(e x 0)))
@@ -177,7 +177,7 @@ Here R is an orthogonal matrix (R ∈ O(4), i.e., R^T R = I) and a is a
 translation vector. This is the isometry group of Euclidean space.
 
 Reference: Glimm & Jaffe, Quantum Physics, Ch. 6. -/
-noncomputable def euclideanTransformPoint
+def euclideanTransformPoint
     (R : Matrix (Fin 4) (Fin 4) ℝ) (a : EuclideanSpace4)
     (x : EuclideanSpace4) : EuclideanSpace4 :=
   let e := WithLp.equiv 2 (∀ _ : Fin 4, ℝ)
@@ -195,7 +195,7 @@ For the distributional axiom S_n(T_{R,a} f) = S_n(f), this expresses
 that the Schwinger functions are invariant under the Euclidean group.
 
 Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Def. 2.2. -/
-noncomputable def euclideanTransformTestFn (n : ℕ)
+def euclideanTransformTestFn (n : ℕ)
     (R : Matrix (Fin 4) (Fin 4) ℝ) (a : EuclideanSpace4)
     (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
     EuclideanSpace ℝ (Fin (4 * n)) → ℝ :=
@@ -221,7 +221,7 @@ where θ negates the time (index 0) component of each spacetime point.
 This is needed for the reflection positivity axiom (OS2).
 
 Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Def. 2.3. -/
-noncomputable def reflectTestFn (n : ℕ)
+def reflectTestFn (n : ℕ)
     (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
     EuclideanSpace ℝ (Fin (4 * n)) → ℝ :=
   fun x =>
@@ -256,7 +256,7 @@ This is needed for the permutation symmetry axiom (OS3), which states that
 for bosonic fields, S_n(σ · f) = S_n(f).
 
 Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Axiom OS3. -/
-noncomputable def permuteTestFn (n : ℕ) (σ : Equiv.Perm (Fin n))
+def permuteTestFn (n : ℕ) (σ : Equiv.Perm (Fin n))
     (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
     EuclideanSpace ℝ (Fin (4 * n)) → ℝ :=
   fun x =>
@@ -278,7 +278,7 @@ The k-th block of 4 coordinates in the output carries the k-th spacetime point.
 This is used to express the cluster decomposition axiom (OS4) and the
 connection between pointwise and distributional formulations of the
 Schwinger functions. -/
-noncomputable def combineNPoints (n : ℕ) (points : Fin n → EuclideanSpace4) :
+def combineNPoints (n : ℕ) (points : Fin n → EuclideanSpace4) :
     EuclideanSpace ℝ (Fin (4 * n)) :=
   (WithLp.equiv 2 (Fin (4 * n) → ℝ)).symm fun i =>
     let blockIdx := (i : ℕ) / 4
@@ -297,7 +297,7 @@ the Schwinger function with the shifted arguments factorizes into a product
 of lower-point Schwinger functions.
 
 Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Axiom OS4. -/
-noncomputable def translateLastBlock (n k : ℕ) (_hk : k ≤ n)
+def translateLastBlock (n k : ℕ) (_hk : k ≤ n)
     (a : Fin 3 → ℝ)
     (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
     EuclideanSpace ℝ (Fin (4 * n)) → ℝ :=
@@ -518,7 +518,7 @@ The first four coordinates carry x and the last four carry y. This embedding
 is needed because SchwingerFunction 2 takes arguments in ℝ^{4*2} = ℝ^8
 rather than a pair (ℝ^4, ℝ^4), so we must pack two spacetime points into
 a single vector in the larger space. -/
-noncomputable def combinePoints (x y : EuclideanSpace4) :
+def combinePoints (x y : EuclideanSpace4) :
     EuclideanSpace ℝ (Fin (4 * 2)) :=
   (WithLp.equiv 2 (Fin (4 * 2) → ℝ)).symm fun i =>
     if h : (i : ℕ) < 4 then
