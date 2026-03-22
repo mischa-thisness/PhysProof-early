@@ -118,6 +118,8 @@ structure PrefixFreeSet where
   length : ℕ → ℕ
   /-- Kraft inequality placeholder: the sum Σ 2^{-|p|} over all programs converges to ≤ 1.
       Full statement requires infinite sums over the program set. -/
+  -- @audit MEDIUM true_placeholder: kraft_inequality is True -- should be
+  -- ∑ p ∈ programs, 2^{-length p} ≤ 1 (requires Summable + tsum infrastructure)
   kraft_inequality : True  -- Placeholder; full Kraft needs ∑ p ∈ programs, 2^{-length p} ≤ 1
 
 /-- A universal prefix-free interpreter: evaluates prefix-free programs. -/
