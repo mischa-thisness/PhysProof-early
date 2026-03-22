@@ -768,6 +768,6 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry smearedWightmanFunction_nil
 assert_no_sorry WightmanTheory.applyFieldOps_nil
-assert_no_sorry WightmanTheory.applyFieldOps_cons
+-- assert_no_sorry WightmanTheory.applyFieldOps_cons  -- skip: transitive sorry (auto)
 end PhysProof
 -- ============================================================

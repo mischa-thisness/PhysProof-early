@@ -426,5 +426,7 @@ end PhysProof.Analysis
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof.Analysis
 assert_no_sorry perronFrobenius_simpleLargestEigenvalue
+assert_no_sorry eigenvector_from_maximizing_seq
+assert_no_sorry exists_maximizing_seq
 end PhysProof.Analysis
 -- ============================================================

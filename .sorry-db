@@ -1,26 +1,26 @@
 {
-  "generated": "2026-03-21T20:21:59.950851",
+  "generated": "2026-03-21T21:02:32.565038",
   "stats": {
-    "total": 118,
-    "total_sorry_tokens": 155,
-    "done": 319,
+    "total": 115,
+    "total_sorry_tokens": 151,
+    "done": 327,
     "vacuous": 0,
-    "ready": 118,
+    "ready": 115,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 5,
+        "open": 6,
         "done": 14,
-        "open_tokens": 5,
+        "open_tokens": 6,
         "done_tokens": 14
       },
       "1": {
         "open": 23,
-        "done": 83,
-        "open_tokens": 24,
-        "done_tokens": 83
+        "done": 86,
+        "open_tokens": 23,
+        "done_tokens": 86
       },
       "2": {
         "open": 16,
@@ -30,15 +30,15 @@
       },
       "3": {
         "open": 34,
-        "done": 52,
+        "done": 53,
         "open_tokens": 65,
-        "done_tokens": 52
+        "done_tokens": 53
       },
       "4": {
-        "open": 18,
-        "done": 42,
-        "open_tokens": 19,
-        "done_tokens": 42
+        "open": 17,
+        "done": 43,
+        "open_tokens": 18,
+        "done_tokens": 43
       },
       "5": {
         "open": 4,
@@ -47,10 +47,10 @@
         "done_tokens": 2
       },
       "6": {
-        "open": 18,
-        "done": 13,
-        "open_tokens": 18,
-        "done_tokens": 13
+        "open": 15,
+        "done": 16,
+        "open_tokens": 15,
+        "done_tokens": 16
       },
       "7": {
         "open": 0,
@@ -2434,9 +2434,9 @@
       "name": "theorem exists_maximizing_seq",
       "kind": "theorem",
       "decl_name": "exists_maximizing_seq",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Helper: for a positive SA T, there exists a sequence on the unit sphere with Rayleigh quotients approaching \u2016T\u2016. Specifically, for each n, there exists x_n with \u2016x_n\u2016 = 1 and \u27e8Tx_n, x_n\u27e9 > \u2016T\u2016 - 1/(n+",
       "strategy": "For each n \u2208 \u2115:",
       "reference": "",
@@ -2449,7 +2449,7 @@
         "transfer_positive"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T21:02:32.513358",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -2464,13 +2464,13 @@
     },
     {
       "file": "PhysProof/Analysis/PerronFrobenius.lean",
-      "line": 190,
+      "line": 249,
       "name": "theorem eigenvector_from_maximizing_seq",
       "kind": "theorem",
       "decl_name": "eigenvector_from_maximizing_seq",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 2,
+      "sorry_count": 0,
       "description": "Helper: from a maximizing sequence, extract a convergent eigenvector. If x_n is on the unit sphere with \u27e8Tx_n,x_n\u27e9 \u2192 \u2016T\u2016, and T is compact, then (a subsequence of) x_n converges to an eigenvector of T",
       "strategy": "x(\u03c6 n) \u2192 v by the norm estimate above.",
       "reference": "",
@@ -2483,7 +2483,7 @@
         "transfer_positive"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T21:02:32.513369",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -2498,7 +2498,7 @@
     },
     {
       "file": "PhysProof/Analysis/PerronFrobenius.lean",
-      "line": 257,
+      "line": 377,
       "name": "theorem perronFrobenius_simpleLargestEigenvalue",
       "kind": "theorem",
       "decl_name": "perronFrobenius_simpleLargestEigenvalue",
@@ -2532,7 +2532,7 @@
     },
     {
       "file": "PhysProof/Analysis/PerronFrobenius.lean",
-      "line": 280,
+      "line": 400,
       "name": "theorem perronFrobenius_gap",
       "kind": "theorem",
       "decl_name": "perronFrobenius_gap",
@@ -3242,16 +3242,16 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 873,
-      "name": "theorem hille_yosida",
+      "line": 874,
+      "name": "theorem hille_yosida_forward",
       "kind": "theorem",
-      "decl_name": "hille_yosida",
+      "decl_name": "hille_yosida_forward",
       "status": "open",
-      "difficulty": "very-hard",
+      "difficulty": "hard",
       "sorry_count": 1,
-      "description": "**The Hille-Yosida Theorem.**  A closed, densely defined operator A on a Hilbert space generates a C\u2080-contraction semigroup if and only if: 1. A is closed and densely defined 2. For all real r > 0, r ",
-      "strategy": "--   Forward: Given semigroup T(t), show R(r,A)x = \u222b\u2080^\u221e e^{-rt} T(t)x dt",
-      "reference": "[Pazy, Theorem 1.3.1](https://scholar.google.com/scholar?q=Pazy%2C%20Theorem%201.3.1)",
+      "description": "",
+      "strategy": "Define R(r)x = \u222b\u2080^\u221e e^{-rt} T(t)x dt (Bochner integral).",
+      "reference": "Pazy, Theorem 1.3.1 (\u2192)",
       "estimated_lines": 0,
       "blocked_by": [
         "unbounded_basic"
@@ -3275,7 +3275,73 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1158,
+      "line": 909,
+      "name": "theorem hille_yosida_reverse",
+      "kind": "theorem",
+      "decl_name": "hille_yosida_reverse",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Yosida approximation:",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "unbounded_basic"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
+      "line": 936,
+      "name": "theorem hille_yosida",
+      "kind": "theorem",
+      "decl_name": "hille_yosida",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "**The Hille-Yosida Theorem.**  A closed, densely defined operator A on a Hilbert space generates a C\u2080-contraction semigroup if and only if: 1. A is closed and densely defined 2. For all real r > 0, r ",
+      "strategy": "--   Forward: Given semigroup T(t), show R(r,A)x = \u222b\u2080^\u221e e^{-rt} T(t)x dt",
+      "reference": "[Pazy, Theorem 1.3.1](https://scholar.google.com/scholar?q=Pazy%2C%20Theorem%201.3.1)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "unbounded_basic"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-21T21:02:32.513455",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
+      "line": 1211,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
@@ -4570,15 +4636,15 @@
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
       "line": 1333,
-      "name": "theorem stones_theorem_reverse",
+      "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
-      "decl_name": "stones_theorem_reverse",
+      "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "status": "open",
-      "difficulty": "very-hard",
+      "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
-      "strategy": "--   1. Show the generator A is symmetric: easy from \u27e8U(t)x, y\u27e9 = \u27e8x, U(-t)y\u27e9",
-      "reference": "[Reed & Simon Vol I, Theorem VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
+      "strategy": "For each z \u2208 H, construct w = -i \u222b\u2080^\u221e e^{-s} U(s)z ds via Bochner",
+      "reference": "Reed & Simon Vol. I, Thm VIII.8",
       "estimated_lines": 0,
       "blocked_by": [
         "spectral_thm"
@@ -4589,8 +4655,8 @@
         "schrodinger"
       ],
       "attempts": 0,
-      "last_attempt": "2026-03-16T14:29:24.080266",
-      "last_attempt_notes": "Recalibrated: easy \u2192 very-hard. D(A*) \u2286 D(A) via integral construction",
+      "last_attempt": null,
+      "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -4604,7 +4670,42 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1399,
+      "line": 1354,
+      "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
+      "kind": "theorem",
+      "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "**Range(A - iI) = H for the generator of a unitary group.**  Symmetric to `generator_shiftByScalarI_surjective`: for any z \u2208 H, w = i \u222b\u2080^\u221e e^{-s} U(-s)z ds lies in D(A) and satisfies (A - i)w = z.  Re",
+      "strategy": "Same as shiftByScalarI_surjective but with U(-s) and reversed sign:",
+      "reference": "Reed & Simon Vol. I, Thm VIII.8",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_thm"
+      ],
+      "blocks": [
+        "digital_physics",
+        "ovd",
+        "schrodinger"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1493,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -5290,7 +5391,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 432,
+      "line": 462,
       "name": "def compile",
       "kind": "def",
       "decl_name": "compile",
@@ -5325,7 +5426,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 561,
+      "line": 682,
       "name": "theorem singleStepSimulation",
       "kind": "theorem",
       "decl_name": "singleStepSimulation",
@@ -5360,14 +5461,14 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 583,
+      "line": 727,
       "name": "theorem haltSimulation",
       "kind": "theorem",
       "decl_name": "haltSimulation",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "Halt simulation: when RM halts, the main loop body clears running and the loop exits.",
+      "description": "",
       "strategy": "When RM halts (halt instruction or invalid PC), the",
       "reference": "Standard compiler correctness",
       "estimated_lines": 0,
@@ -5395,7 +5496,42 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 725,
+      "line": 751,
+      "name": "theorem haltSimulation_of_halt",
+      "kind": "theorem",
+      "decl_name": "haltSimulation_of_halt",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Correctly-stated halt simulation: when RM halts via a `halt` instruction (not invalid PC), the compiled BF loop body clears cell 0 and the main loop exits.  This is the correct version of `haltSimulat",
+      "strategy": "The dispatch block for index s.pc matches (match flag = 1),",
+      "reference": "Standard compiler correctness",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_syntax"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gap_undecidability",
+        "kolmogorov_complexity"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 902,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -5430,13 +5566,13 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
-      "line": 230,
+      "line": 231,
       "name": "theorem born_rule_from_algorithmic_probability",
       "kind": "theorem",
       "decl_name": "born_rule_from_algorithmic_probability",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "--   Phase 1: Prove the easy part (Born probabilities are non-negative and sum to 1)",
       "reference": "",
@@ -5450,7 +5586,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T21:02:32.513721",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5809,13 +5945,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
-      "line": 381,
+      "line": 505,
       "name": "def predictabilitySieveEntropy",
       "kind": "def",
       "decl_name": "predictabilitySieveEntropy",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The predictability sieve entropy functional.  For a system initially in pure state |\u03c8\u27e9 \u2297 |E\u2080\u27e9, after time evolution by U(t), the reduced system entropy is:  S_pred(\u03c8) = S(Tr_E(U(t) |\u03c8\u27e9\u27e8\u03c8| \u2297 |E\u2080\u27e9\u27e8E\u2080| U",
       "strategy": "Construct \u03c1\u2080 = |\u03c8\u27e9\u27e8\u03c8| \u2297 |E\u2080\u27e9\u27e8E\u2080| as a DensityOperator on H_S \u2297 H_E,",
       "reference": "Zurek (2003), \u00a7II.C, Eq. (2.26)",
@@ -5828,7 +5964,7 @@
         "qd_spectrum_broadcast"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T21:02:32.513772",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5843,13 +5979,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
-      "line": 395,
+      "line": 608,
       "name": "theorem pointer_states_minimize_entropy",
       "kind": "theorem",
       "decl_name": "pointer_states_minimize_entropy",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Pointer states minimize the predictability sieve entropy: if |s\u1d62\u27e9 is a pointer state (commutes with the interaction), then S_pred(s\u1d62) = 0 (no entropy production = no decoherence).",
       "strategy": "If |s\u1d62\u27e9 is a pointer state, then U(|s\u1d62\u27e9\u2297|E\u2080\u27e9) = |s\u1d62\u27e9\u2297|E\u1d62\u27e9.",
       "reference": "Zurek (2003), \u00a7II.C",
@@ -5862,7 +5998,7 @@
         "qd_spectrum_broadcast"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T21:02:32.513779",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10067,7 +10203,42 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 438,
+      "line": 604,
+      "name": "theorem OS_contraction_property",
+      "kind": "theorem",
+      "decl_name": "OS_contraction_property",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Use timeTranslate_comp_theta to rewrite \u03b8(T_\u03c4 f) as T_{-\u03c4}(\u03b8f),",
+      "reference": "Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "os_axioms",
+        "wightman"
+      ],
+      "blocks": [
+        "continuum",
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 623,
       "name": "def OS_timeSemigroup",
       "kind": "def",
       "decl_name": "OS_timeSemigroup",
@@ -10102,7 +10273,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 469,
+      "line": 658,
       "name": "theorem OS_timeSemigroup_c0",
       "kind": "theorem",
       "decl_name": "OS_timeSemigroup_c0",
@@ -10137,7 +10308,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 499,
+      "line": 688,
       "name": "def OS_Hamiltonian",
       "kind": "def",
       "decl_name": "OS_Hamiltonian",
@@ -10172,7 +10343,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 532,
+      "line": 721,
       "name": "theorem OS_reconstruction",
       "kind": "theorem",
       "decl_name": "OS_reconstruction",
@@ -10207,7 +10378,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 572,
+      "line": 761,
       "name": "theorem OS_massGap_implies_Wightman_massGap",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap",
@@ -10242,7 +10413,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 594,
+      "line": 783,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -10277,7 +10448,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 627,
+      "line": 816,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -11307,7 +11478,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 147,
+      "line": 148,
       "name": "theorem wick_rotation_wightman_to_schwinger",
       "kind": "theorem",
       "decl_name": "wick_rotation_wightman_to_schwinger",
@@ -11341,7 +11512,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 190,
+      "line": 191,
       "name": "theorem schwinger_two_point_decay",
       "kind": "theorem",
       "decl_name": "schwinger_two_point_decay",
@@ -11375,7 +11546,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 251,
+      "line": 252,
       "name": "theorem massGap_equivalence",
       "kind": "theorem",
       "decl_name": "massGap_equivalence",
@@ -11829,9 +12000,9 @@
       "name": "lemma annihilationOnPiTensor_respects",
       "kind": "lemma",
       "decl_name": "annihilationOnPiTensor_respects",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The annihilation map on PiTensorProduct respects the SymmetricPower relation: if x ~ y (differ by a permutation of tensor factors), then annihilationOnPiTensor maps them to the same element. This is b",
       "strategy": "Reindex the sum by \u03c3 (Equiv.sum_comp), then show each summand",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -11842,7 +12013,7 @@
         "free_field"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T21:02:32.514853",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -11857,7 +12028,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 928,
+      "line": 941,
       "name": "def annihilationComponent",
       "kind": "def",
       "decl_name": "annihilationComponent",
@@ -11889,7 +12060,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 948,
+      "line": 961,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -11921,7 +12092,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 984,
+      "line": 997,
       "name": "def creation",
       "kind": "def",
       "decl_name": "creation",
@@ -11953,7 +12124,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1008,
+      "line": 1021,
       "name": "def annihilation",
       "kind": "def",
       "decl_name": "annihilation",
@@ -11985,7 +12156,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1025,
+      "line": 1038,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -12017,7 +12188,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1047,
+      "line": 1060,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -12049,7 +12220,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1120,
+      "line": 1133,
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "\u03b9_mul_mem_exteriorPower",
@@ -12081,7 +12252,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1142,
+      "line": 1155,
       "name": "def fermionicCreationComponent",
       "kind": "def",
       "decl_name": "fermionicCreationComponent",
@@ -12113,7 +12284,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1166,
+      "line": 1179,
       "name": "lemma contractLeft_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "contractLeft_mem_exteriorPower",
@@ -12145,7 +12316,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1308,
+      "line": 1321,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -12177,7 +12348,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1338,
+      "line": 1351,
       "name": "theorem pauli_exclusion",
       "kind": "theorem",
       "decl_name": "pauli_exclusion",
@@ -12209,7 +12380,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 198,
+      "line": 242,
       "name": "def massShellMeasure",
       "kind": "def",
       "decl_name": "massShellMeasure",
@@ -12243,7 +12414,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 397,
+      "line": 441,
       "name": "theorem massShellEmbed_hasTemperateGrowth",
       "kind": "theorem",
       "decl_name": "massShellEmbed_hasTemperateGrowth",
@@ -12277,7 +12448,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 470,
+      "line": 514,
       "name": "def OneParticleSpace",
       "kind": "def",
       "decl_name": "OneParticleSpace",
@@ -12311,7 +12482,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 519,
+      "line": 568,
       "name": "theorem massShellRestrictionFn_memLp",
       "kind": "theorem",
       "decl_name": "massShellRestrictionFn_memLp",
@@ -12345,7 +12516,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 538,
+      "line": 587,
       "name": "def massShellRestriction",
       "kind": "def",
       "decl_name": "massShellRestriction",
@@ -12379,7 +12550,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 547,
+      "line": 620,
       "name": "def freeScalarField",
       "kind": "def",
       "decl_name": "freeScalarField",
@@ -12413,7 +12584,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 672,
+      "line": 745,
       "name": "theorem freeScalarField_isWightman",
       "kind": "theorem",
       "decl_name": "freeScalarField_isWightman",
@@ -12447,7 +12618,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 687,
+      "line": 760,
       "name": "theorem freeScalarField_massGap",
       "kind": "theorem",
       "decl_name": "freeScalarField_massGap",
@@ -12481,7 +12652,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 718,
+      "line": 796,
       "name": "theorem freeScalarField_twoPoint",
       "kind": "theorem",
       "decl_name": "freeScalarField_twoPoint",
@@ -14775,9 +14946,9 @@
       "name": "theorem gap_detector_correct_but_not_universal",
       "kind": "theorem",
       "decl_name": "gap_detector_correct_but_not_universal",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The BF gap detector correctly decides finite spectra (from ItFromBit), but no computable function can decide the spectral gap for all infinite lattice Hamiltonians.  This is the precise statement of t",
       "strategy": "Part 1 follows from hasGap_iff_finiteSpectrumHasGap.",
       "reference": "[Hastings & Koma, Commun. Math. Phys. 265 (2006); Nachtergaele & Sims](https://arxiv.org/abs/math-ph/0507008)",
@@ -14791,7 +14962,7 @@
         "spectral_hierarchy"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-21T21:02:32.515432",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -14806,7 +14977,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 544,
+      "line": 541,
       "name": "def LatticeHamiltonianDesc.finiteVolumeHasGap",
       "kind": "def",
       "decl_name": "LatticeHamiltonianDesc.finiteVolumeHasGap",
@@ -14841,7 +15012,7 @@
     },
     {
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 563,
+      "line": 560,
       "name": "theorem finite_lattice_gap_decidable",
       "kind": "theorem",
       "decl_name": "finite_lattice_gap_decidable",
@@ -15731,7 +15902,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 4
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
@@ -16094,7 +16265,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 1
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -16395,7 +16566,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 4
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
@@ -17188,7 +17359,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 3
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
@@ -17318,8 +17489,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
@@ -17510,8 +17681,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
@@ -19259,7 +19430,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 6
+      "sorry_count": 7
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -20187,11 +20358,11 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 32
+      "sorry_count": 31
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "body": "# Free Massive Scalar Field\n\nThe free massive scalar field of mass m > 0 is the simplest non-trivial\nexample of a Wightman quantum field theory. It describes a single species\nof spinless, non-interacting relativistic particle satisfying the\nKlein-Gordon equation (square + m^2) phi = 0.\n\nThis is the first complete QFT construction target: proving it satisfies\nall 7 Wightman axioms would be the first complete Wightman axiom\nverification in any proof assistant. While the result is standard in\ntextbooks, the formalization requires substantial infrastructure: Fock\nspace, mass shell measures, operator-valued distributions, and spectral\nanalysis of the free Hamiltonian.\n\n## Construction pipeline\n\n1. **Mass shell:** Omega_m = {p in R^4 : p_0 = sqrt(|p|^2 + m^2), p_0 > 0}\n   with Lorentz-invariant measure d Omega_m = d^3 p / (2 omega_p).\n\n2. **One-particle space:** h = L^2(Omega_m, d Omega_m) -- square-integrable\n   functions on the mass shell.\n\n3. **Fock space:** F_+(h) = bosonic Fock space over h.\n\n4. **Field operator:** phi(f) = a(f_tilde) + a^dagger(f_tilde) where\n   f_tilde is the Fourier transform of f restricted to the mass shell.\n   This is the Segal quantization of the classical field.\n\n5. **Hamiltonian:** H = integral omega_p a^dagger(p) a(p) d^3p / (2 pi)^3.\n   Spectrum: sigma(H) = {0} union [m, infinity). Mass gap = m.\n\n## Main theorems (all sorry'd)\n\n- `freeScalarField`           : WightmanTheory construction\n- `freeScalarField_massGap`   : the mass gap equals m\n- `freeScalarField_twoPoint`  : 2-point function = Pauli-Jordan propagator\n\n## Sorry status\n\nOne-particle space instances (NormedAddCommGroup, InnerProductSpace, CompleteSpace)\nare proved via Mathlib's L\u00b2 instances. The freeScalarField structure has domain_dense,\nvacuum_in_domain, and locality proved. The remaining sorry'd fields\n(separable, poincareRep, vacuum_invariant, energyMomentumOp, spectralCondition)\nrequire Fock space and Poincare infrastructure not yet built.\n\n### On-shell energy infrastructure (SORRY-FREE)\n\nThe on-shell energy \u03c9_p = \u221a(\u2016p\u2016\u00b2 + m\u00b2) has comprehensive proved properties:\n- `onShellEnergy_pos` \u2014 \u03c9_p > 0 for all p\n- `onShellEnergy_sq` \u2014 \u03c9_p\u00b2 = \u2016p\u2016\u00b2 + m\u00b2 (mass shell relation)\n- `onShellEnergy_ge_mass` \u2014 \u03c9_p \u2265 m (key for mass gap)\n- `onShellEnergy_zero` \u2014 \u03c9_0 = m (rest mass)\n- `onShellEnergy_contDiff` \u2014 C^\u221e smoothness\n- `onShellEnergy_hasTemperateGrowth` \u2014 polynomial bounds on derivatives\n\n### Mass shell measure infrastructure (SORRY-FREE)\n\n- `massShellMeasure` \u2014 d\u03a9_m = d\u00b3p / (2\u03c9_p)\n- `massShellDensity_pos` \u2014 1/(2\u03c9_p) > 0\n- `massShellDensity_le` \u2014 1/(2\u03c9_p) \u2264 1/(2m)\n- `massShellMeasure_le_smul_volume` \u2014 d\u03a9_m \u2264 (1/(2m)) \u00b7 d\u00b3p\n- `massShellMeasure_sigmaFinite` \u2014 sigma-finiteness\n- `massShellMeasure_hasTemperateGrowth` \u2014 temperate growth\n\n### Mass shell restriction infrastructure (SORRY-FREE)\n\n- `toComplexSchwartz` \u2014 embeds real Schwartz S(R^4,R) into complex S(R^4,C)\n- `massShellEmbed` \u2014 the mass shell embedding p -> (omega_p, p1, p2, p3)\n- `massShellEmbed_continuous` \u2014 continuity of the embedding\n- `massShellEmbed_contDiff` \u2014 smoothness (C^inf) of the embedding\n- `massShellEmbed_norm_le` \u2014 upper bound: \u2016embed(p)\u2016 \u2264 m + 2\u2016p\u2016\n- `massShellEmbed_norm_ge` \u2014 lower bound: \u2016p\u2016 \u2264 \u2016embed(p)\u2016\n- `massShellEmbed_polynomialBound` \u2014 \u2016p\u2016 \u2264 (1+\u2016embed(p)\u2016)^1\n- `massShellEmbed_hasTemperateGrowth` \u2014 temperate growth\n- `massShellRestrictionFn` \u2014 the concrete function (Fourier transform on mass shell)\n- `massShellRestrictionFn_continuous` \u2014 continuity\n- `massShellRestrictionSchwartz` \u2014 the restriction as a Schwartz map on R^3 (via compCLM)\n- `massShellRestrictionSchwartz_eq` \u2014 agrees with massShellRestrictionFn\n- `massShellRestrictionFn_memLp` \u2014 L\u00b2 membership\n- `massShellRestriction` \u2014 the mass shell restriction as an L\u00b2 element",
+      "body": "# Free Massive Scalar Field\n\nThe free massive scalar field of mass m > 0 is the simplest non-trivial\nexample of a Wightman quantum field theory. It describes a single species\nof spinless, non-interacting relativistic particle satisfying the\nKlein-Gordon equation (square + m^2) phi = 0.\n\nThis is the first complete QFT construction target: proving it satisfies\nall 7 Wightman axioms would be the first complete Wightman axiom\nverification in any proof assistant. While the result is standard in\ntextbooks, the formalization requires substantial infrastructure: Fock\nspace, mass shell measures, operator-valued distributions, and spectral\nanalysis of the free Hamiltonian.\n\n## Construction pipeline\n\n1. **Mass shell:** Omega_m = {p in R^4 : p_0 = sqrt(|p|^2 + m^2), p_0 > 0}\n   with Lorentz-invariant measure d Omega_m = d^3 p / (2 omega_p).\n\n2. **One-particle space:** h = L^2(Omega_m, d Omega_m) -- square-integrable\n   functions on the mass shell.\n\n3. **Fock space:** F_+(h) = bosonic Fock space over h.\n\n4. **Field operator:** phi(f) = a(f_tilde) + a^dagger(f_tilde) where\n   f_tilde is the Fourier transform of f restricted to the mass shell.\n   This is the Segal quantization of the classical field.\n\n5. **Hamiltonian:** H = integral omega_p a^dagger(p) a(p) d^3p / (2 pi)^3.\n   Spectrum: sigma(H) = {0} union [m, infinity). Mass gap = m.\n\n## Main theorems (all sorry'd)\n\n- `freeScalarField`           : WightmanTheory construction\n- `freeScalarField_massGap`   : the mass gap equals m\n- `freeScalarField_twoPoint`  : 2-point function = Pauli-Jordan propagator\n\n## Sorry status\n\nOne-particle space instances (NormedAddCommGroup, InnerProductSpace, CompleteSpace)\nare proved via Mathlib's L\u00b2 instances. The freeScalarField structure has domain_dense,\nvacuum_in_domain, and locality proved. The remaining sorry'd fields\n(separable, poincareRep, vacuum_invariant, energyMomentumOp, spectralCondition)\nrequire Fock space and Poincare infrastructure not yet built.\n\n### On-shell energy infrastructure (SORRY-FREE)\n\nThe on-shell energy \u03c9_p = \u221a(\u2016p\u2016\u00b2 + m\u00b2) has comprehensive proved properties:\n- `onShellEnergy_pos` \u2014 \u03c9_p > 0 for all p\n- `onShellEnergy_sq` \u2014 \u03c9_p\u00b2 = \u2016p\u2016\u00b2 + m\u00b2 (mass shell relation)\n- `onShellEnergy_ge_mass` \u2014 \u03c9_p \u2265 m (key for mass gap)\n- `onShellEnergy_zero` \u2014 \u03c9_0 = m (rest mass)\n- `onShellEnergy_eq_mass_iff` \u2014 \u03c9_p = m \u2194 p = 0 (characterizes rest frame)\n- `onShellEnergy_contDiff` \u2014 C^\u221e smoothness\n- `onShellEnergy_hasTemperateGrowth` \u2014 polynomial bounds on derivatives\n- `multiParticle_energy_bound` \u2014 \u2211\u03c9(p\u1d62) \u2265 nm (n-particle energy bound)\n\n### Segal field operator (defined, sorry-free)\n\n- `segalFieldFn` \u2014 the Segal field \u03c6(f)(\u03a8) = a(f\u0303)+a\u2020(star f\u0303) as a plain function\n  on Fock space. To be promoted to fieldMap once creation/annihilation linearity is proved.\n\n### Mass shell measure infrastructure (SORRY-FREE)\n\n- `massShellMeasure` \u2014 d\u03a9_m = d\u00b3p / (2\u03c9_p)\n- `massShellDensity_pos` \u2014 1/(2\u03c9_p) > 0\n- `massShellDensity_le` \u2014 1/(2\u03c9_p) \u2264 1/(2m)\n- `massShellMeasure_le_smul_volume` \u2014 d\u03a9_m \u2264 (1/(2m)) \u00b7 d\u00b3p\n- `massShellMeasure_sigmaFinite` \u2014 sigma-finiteness\n- `massShellMeasure_hasTemperateGrowth` \u2014 temperate growth\n\n### Mass shell restriction infrastructure (SORRY-FREE)\n\n- `toComplexSchwartz` \u2014 embeds real Schwartz S(R^4,R) into complex S(R^4,C)\n- `massShellEmbed` \u2014 the mass shell embedding p -> (omega_p, p1, p2, p3)\n- `massShellEmbed_continuous` \u2014 continuity of the embedding\n- `massShellEmbed_contDiff` \u2014 smoothness (C^inf) of the embedding\n- `massShellEmbed_norm_le` \u2014 upper bound: \u2016embed(p)\u2016 \u2264 m + 2\u2016p\u2016\n- `massShellEmbed_norm_ge` \u2014 lower bound: \u2016p\u2016 \u2264 \u2016embed(p)\u2016\n- `massShellEmbed_polynomialBound` \u2014 \u2016p\u2016 \u2264 (1+\u2016embed(p)\u2016)^1\n- `massShellEmbed_hasTemperateGrowth` \u2014 temperate growth\n- `massShellRestrictionFn` \u2014 the concrete function (Fourier transform on mass shell)\n- `massShellRestrictionFn_continuous` \u2014 continuity\n- `massShellRestrictionSchwartz` \u2014 the restriction as a Schwartz map on R^3 (via compCLM)\n- `massShellRestrictionSchwartz_eq` \u2014 agrees with massShellRestrictionFn\n- `massShellRestrictionFn_memLp` \u2014 L\u00b2 membership\n- `massShellRestriction` \u2014 the mass shell restriction as an L\u00b2 element",
       "id": "free_field",
       "label": "Free Scalar Field",
       "phase": 3,
@@ -21176,7 +21347,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 4
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

@@ -580,5 +580,6 @@ assert_no_sorry LatticeHamiltonianDesc.equivSubtype
 assert_no_sorry isValidLHDData_primrec
 assert_no_sorry embedBondInteraction_isHermitian
 assert_no_sorry LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian
+assert_no_sorry gap_detector_correct_but_not_universal
 end PhysProof
 -- ============================================================

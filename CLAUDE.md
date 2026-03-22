@@ -856,7 +856,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-21T20:22:00-06:00 -->
+<!-- Last updated: 2026-03-21T21:02:32-06:00 -->
 
 ## Current Project State
 
@@ -864,33 +864,32 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 118
-- Done: 319 (genuine proofs)
+- Open: 115
+- Done: 327 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 118
+- Ready: 115
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `annihilationOnPiTensor_respects` — session 088
+- `exists_maximizing_seq` — session 088
+- `eigenvector_from_maximizing_seq` — session 088
+- `pointer_states_minimize_entropy` — session 088
+- `predictabilitySieveEntropy` — session 088
+- `born_rule_from_algorithmic_probability` — session 088
 - `continuousKernel_hilbertSchmidtNorm_finite` — session 087
 - `hilbertSchmidt_isCompact` — session 087
 - `asymptotic_freedom_SUN` — session 087
 - `schwinger_two_point_decay` — session 087
 - `cluster_expansion_convergence` — session 087
 - `cluster_expansion_exponentialDecay` — session 087
-- `weakCoupling_massGap` — session 087
-- `thermodynamic_limit_exists` — session 087
-- `thermodynamic_limit_preserves_OS` — session 087
-- `thermodynamic_limit_preserves_gap` — session 087
-- `BoseFockSpace.creation` — session 085
-- `BoseFockSpace.annihilation` — session 085
 
 ### Sessions Completed
-       87 sessions
+       88 sessions
 
 ### Next Priority
-1. **`compactSelfAdjoint_spectralDecomp`** — iterative Riesz lemma construction. Unblocks positiveSelfAdjoint_sqrtExists → transferMatrix_positive
-2. **`perronFrobenius_simpleLargestEigenvalue`** — helper sorrys now tractable (~100 lines each)
-3. **`thermodynamic_limit_full`** — the genuine limit construction with Cauchy telescoping
-4. **`spectralPVM`** (PVMBridge) — still the single highest-leverage sorry in the entire project
-5. **Narrow `import Mathlib`** in WickRotation.lean — currently uses
+1. Fix `freeScalarField` fieldMap placeholder → use `segalFieldFn`
+2. Prove `singleStepSimulation` (TuringComplete, ~200 lines dispatch trace)
+3. InnerProductSpace on SymmetricPower (Mathlib contribution) — unblocks 4+ FockSpace sorrys
+4. `generator_shiftByScalarI_surjective` (StonesTheorem) — Bochner integral on half-line

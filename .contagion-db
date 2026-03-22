@@ -1,12 +1,12 @@
 {
-  "generated": "2026-03-21T20:22:00.081032",
+  "generated": "2026-03-21T21:02:32.559159",
   "stats": {
-    "sorry_definitions": 33,
+    "sorry_definitions": 31,
     "total_downstream_poisoned": 45,
     "critical": 0,
     "high": 3,
-    "medium": 19,
-    "low": 11
+    "medium": 18,
+    "low": 10
   },
   "chains": [
     {
@@ -73,7 +73,7 @@
     {
       "name": "freeScalarField",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 547,
+      "line": 620,
       "kind": "def",
       "direct_users": 4,
       "downstream_poisoned": 4,
@@ -137,19 +137,6 @@
       ]
     },
     {
-      "name": "creationComponent",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 748,
-      "kind": "def",
-      "direct_users": 2,
-      "downstream_poisoned": 2,
-      "severity": "medium",
-      "direct_user_names": [
-        "annihilationComponent_adjoint",
-        "creation"
-      ]
-    },
-    {
       "name": "HasDynkinType",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
       "line": 456,
@@ -186,18 +173,6 @@
       ]
     },
     {
-      "name": "predictabilitySieveEntropy",
-      "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
-      "line": 381,
-      "kind": "def",
-      "direct_users": 1,
-      "downstream_poisoned": 1,
-      "severity": "medium",
-      "direct_user_names": [
-        "pointer_states_minimize_entropy"
-      ]
-    },
-    {
       "name": "gaugeTransform",
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
       "line": 227,
@@ -219,6 +194,18 @@
       "severity": "medium",
       "direct_user_names": [
         "WightmanTheory.hasClassicalLimit"
+      ]
+    },
+    {
+      "name": "wightmanFunction",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 708,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "WightmanTheory.applyFieldOps_cons"
       ]
     },
     {
@@ -338,17 +325,7 @@
     {
       "name": "OS_timeSemigroup",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 438,
-      "kind": "def",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
-    },
-    {
-      "name": "wightmanFunction",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 708,
+      "line": 622,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,

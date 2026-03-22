@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-21T19:52:36.762845",
+  "generated": "2026-03-21T20:27:57.385120",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -10,7 +10,7 @@
     "files_audited": 85,
     "files_with_findings": 13,
     "files_clean": 72,
-    "integrity_avg": 86
+    "integrity_avg": 88
   },
   "findings": [
     {
@@ -828,10 +828,8 @@
       "id": "cluster_expansion",
       "label": "Cluster Expansion",
       "phase": 4,
-      "integrity": 0,
-      "findings": 0,
-      "contagion": 0,
-      "auditDate": "2026-03-21"
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
