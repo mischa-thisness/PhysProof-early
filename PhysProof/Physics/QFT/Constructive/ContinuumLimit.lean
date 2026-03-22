@@ -86,8 +86,6 @@ TEXTBOOK: Montvay & Munster, Quantum Fields on a Lattice
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import Mathlib.Util.AssertNoSorry
 
-noncomputable section
-
 namespace PhysProof.Constructive
 
 /-- The renormalization group (RG) flow for the gauge coupling constant.
