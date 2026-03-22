@@ -297,10 +297,41 @@ noncomputable instance BosonNParticleSpace.instNormedAddCommGroup
     --   Use InnerProductSpace.Core approach (A) from original sorry docs.
     -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
     conj_inner_symm := sorry
+    -- SORRY STATUS: Conjugate symmetry of symmetric tensor power inner product
+    -- DIFFICULTY: Hard (Mathlib blocker — no InnerProductSpace on SymmetricPower)
+    -- STRATEGY: Follows from conjugate symmetry of h's inner product applied to
+    --   the permanent formula: conj(perm(⟨f_i, g_j⟩)) = perm(conj(⟨f_i, g_j⟩))
+    --   = perm(⟨g_j, f_i⟩) by conjugate symmetry of h.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd above in this Core block)
     re_inner_nonneg := sorry
+    -- SORRY STATUS: Non-negativity of symmetric tensor power inner product
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: ⟨x, x⟩ = perm(⟨f_i, f_j⟩) ≥ 0 for pure tensors by Schur product
+    --   theorem / positive semidefiniteness of the Gram-like matrix.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd above)
     definite := sorry
+    -- SORRY STATUS: Definiteness of symmetric tensor power inner product
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: If ⟨x, x⟩ = 0 then x = 0, by induction on tensor rank using
+    --   faithfulness of the permanent inner product on symmetric tensors.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner, re_inner_nonneg (sorry'd above)
     add_left := sorry
+    -- SORRY STATUS: Additivity of symmetric tensor power inner product
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: Extend from bilinearity on pure tensors (permanent is multilinear)
+    --   to all of S^n(h) by universal property of the symmetric power quotient.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd above)
     smul_left := sorry
+    -- SORRY STATUS: Scalar multiplication for symmetric tensor power inner product
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: ⟨c • x, y⟩ = starRingEnd c * ⟨x, y⟩ follows from sesquilinearity of
+    --   the permanent formula on pure tensors, extended to quotient.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd above)
   }
 
 /-- The inner product on the n-particle bosonic space, induced from h.
@@ -323,10 +354,42 @@ noncomputable instance BosonNParticleSpace.instInnerProductSpace
     -- SORRY STATUS: Inner product on symmetric tensor power (same as instNormedAddCommGroup)
     -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
     norm_sq_eq_re_inner := sorry
+    -- SORRY STATUS: Norm-inner product compatibility for bosonic sector
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: ‖x‖² = Re⟨x, x⟩ follows from the construction: the norm is
+    --   defined FROM the inner product via InnerProductSpace.Core, so this is
+    --   definitional once the inner product is defined.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd in instNormedAddCommGroup)
     conj_inner_symm := sorry
+    -- SORRY STATUS: Conjugate symmetry for bosonic InnerProductSpace
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: Same as instNormedAddCommGroup.conj_inner_symm — the inner product
+    --   must be the SAME function. Currently sorry'd because the Core inner product
+    --   in instNormedAddCommGroup is also sorry'd.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd in instNormedAddCommGroup)
     add_left := sorry
+    -- SORRY STATUS: Left additivity for bosonic InnerProductSpace
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: Same inner product as instNormedAddCommGroup; additivity follows
+    --   from multilinearity of the permanent formula.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd in instNormedAddCommGroup)
     smul_left := sorry
+    -- SORRY STATUS: Scalar multiplication for bosonic InnerProductSpace
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: Same inner product as instNormedAddCommGroup; sesquilinearity
+    --   follows from the permanent formula.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd in instNormedAddCommGroup)
     norm_smul_le := sorry
+    -- SORRY STATUS: Norm-smul bound for bosonic InnerProductSpace
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: ‖c • x‖ ≤ ‖c‖ * ‖x‖ follows from the inner product definition:
+    --   ‖c • x‖² = |c|² ‖x‖² by sesquilinearity, hence ‖c • x‖ = |c| ‖x‖ ≤ ‖c‖ ‖x‖.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner, norm_sq_eq_re_inner (sorry'd above)
   }
 
 /-- The n-particle bosonic space is complete (a Hilbert space).
@@ -387,10 +450,43 @@ noncomputable instance FermionNParticleSpace.instNormedAddCommGroup
     --   (Matrix.det in Mathlib). Use InnerProductSpace.Core approach.
     -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
     conj_inner_symm := sorry
+    -- SORRY STATUS: Conjugate symmetry of exterior power inner product
+    -- DIFFICULTY: Hard (Mathlib blocker — no InnerProductSpace on exteriorPower)
+    -- STRATEGY: Follows from conjugate symmetry of h's inner product applied to
+    --   the determinant formula: conj(det(⟨f_i, g_j⟩)) = det(conj(⟨f_i, g_j⟩))
+    --   = det(⟨g_j, f_i⟩) = det(⟨g_i, f_j⟩)^T = det(⟨g_i, f_j⟩) by transpose.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd above in this Core block)
     re_inner_nonneg := sorry
+    -- SORRY STATUS: Non-negativity of exterior power inner product
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: ⟨x, x⟩ = det(⟨f_i, f_j⟩) for pure antisymmetric tensors.
+    --   The Gram matrix (⟨f_i, f_j⟩) is positive semidefinite, and det of a
+    --   positive semidefinite matrix is ≥ 0.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd above)
     definite := sorry
+    -- SORRY STATUS: Definiteness of exterior power inner product
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: If ⟨x, x⟩ = 0 then x = 0. For pure tensors, det(Gram) = 0
+    --   implies the vectors are linearly dependent, hence the wedge product is 0.
+    --   Extend to linear combinations by positive definiteness.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner, re_inner_nonneg (sorry'd above)
     add_left := sorry
+    -- SORRY STATUS: Additivity of exterior power inner product
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: ⟨x + y, z⟩ = ⟨x, z⟩ + ⟨y, z⟩ by multilinearity of the determinant
+    --   formula, extended from pure wedge products to all of ⋀^n h.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd above)
     smul_left := sorry
+    -- SORRY STATUS: Scalar multiplication for exterior power inner product
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: ⟨c • x, y⟩ = starRingEnd c * ⟨x, y⟩ by sesquilinearity of the
+    --   determinant formula on pure wedge products.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd above)
   }
 
 /-- Inner product on the n-particle fermionic space. -/
@@ -408,10 +504,39 @@ noncomputable instance FermionNParticleSpace.instInnerProductSpace
     -- SORRY STATUS: Inner product on exterior power (same as instNormedAddCommGroup)
     -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
     norm_sq_eq_re_inner := sorry
+    -- SORRY STATUS: Norm-inner product compatibility for fermionic sector
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: ‖x‖² = Re⟨x, x⟩ is definitional once the inner product is
+    --   available, since the norm is built FROM the inner product via Core.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd in FermionNParticleSpace.instNormedAddCommGroup)
     conj_inner_symm := sorry
+    -- SORRY STATUS: Conjugate symmetry for fermionic InnerProductSpace
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: Same inner product as instNormedAddCommGroup; conjugate symmetry
+    --   follows from the determinant formula (see instNormedAddCommGroup docs).
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd in instNormedAddCommGroup)
     add_left := sorry
+    -- SORRY STATUS: Left additivity for fermionic InnerProductSpace
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: Same inner product as instNormedAddCommGroup; multilinearity
+    --   of the determinant formula.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd in instNormedAddCommGroup)
     smul_left := sorry
+    -- SORRY STATUS: Scalar multiplication for fermionic InnerProductSpace
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: Same inner product as instNormedAddCommGroup; sesquilinearity
+    --   of the determinant formula.
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner (sorry'd in instNormedAddCommGroup)
     norm_smul_le := sorry
+    -- SORRY STATUS: Norm-smul bound for fermionic InnerProductSpace
+    -- DIFFICULTY: Hard (Mathlib blocker)
+    -- STRATEGY: ‖c • x‖ ≤ ‖c‖ * ‖x‖ by sesquilinearity: ‖c • x‖² = |c|² ‖x‖².
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- DEPENDENCIES: inner, norm_sq_eq_re_inner (sorry'd above)
   }
 
 /-- The n-particle fermionic space is complete. -/
@@ -828,10 +953,14 @@ theorem annihilationComponent_adjoint (f : h) (n : ℕ)
       ψ (annihilationComponent h f n φ) := by
   sorry
   -- SORRY STATUS: Adjointness of creation/annihilation sector maps
-  -- DIFFICULTY: medium (once sector maps are concrete)
+  -- DIFFICULTY: Medium (once sector maps are concrete)
   -- STRATEGY: Direct computation using the inner product formulas on
-  --   symmetric tensor powers.
+  --   symmetric tensor powers. For pure tensors:
+  --   ⟨tprod(Fin.cons f g), tprod(h)⟩ = perm of inner products.
+  --   The insertion at position 0 (creation) and contraction (annihilation)
+  --   are adjoint via the permanent formula.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+  -- DEPENDENCIES: BosonNParticleSpace.instInnerProductSpace (sorry'd — Mathlib blocker)
 
 /-! ### Creation and annihilation operators -/
 
@@ -898,10 +1027,12 @@ theorem creation_adjoint (f : h) (Φ Ψ : BoseFockSpace h) :
     @inner ℂ _ (instInnerProductSpace h).toInner Φ (annihilation h f Ψ) := by
   sorry
   -- SORRY STATUS: Creation/annihilation adjointness on Fock space
-  -- DIFFICULTY: medium (once sector adjointness is proved)
+  -- DIFFICULTY: Medium (once sector adjointness is proved)
   -- STRATEGY: Unfold inner product as ∑'ₙ ⟨(a†(f)Φ)ₙ, Ψₙ⟩, rearrange using
   --   annihilationComponent_adjoint, re-index the sum.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+  -- DEPENDENCIES: annihilationComponent_adjoint (sorry'd in this file),
+  --   BosonNParticleSpace.instInnerProductSpace (sorry'd — Mathlib blocker)
 
 /-- **Canonical Commutation Relations (CCR):**
     [a(f), a†(g)] = ⟨f, g⟩ · I   for f, g ∈ h.
@@ -919,12 +1050,14 @@ theorem ccr (f g : h) (Ψ : BoseFockSpace h) :
     (inner (𝕜 := ℂ) f g : ℂ) • Ψ := by
   sorry
   -- SORRY STATUS: Canonical commutation relations
-  -- DIFFICULTY: medium (once creation/annihilation sector maps are concrete)
+  -- DIFFICULTY: Medium (once creation/annihilation sector maps are concrete)
   -- STRATEGY: Show equality component-wise in each sector. On sector n:
   --   (a(f)a†(g))ₙ Ψ = annihilationComponent f n (creationComponent g n Ψₙ)
   --   (a†(g)a(f))ₙ Ψ = creationComponent g (n-1) (annihilationComponent f (n-1) Ψₙ)
   --   Their difference is ⟨f,g⟩ · Ψₙ by the symmetric power identity.
   -- REFERENCE: Reed & Simon Vol. I, Section VIII.5
+  -- DEPENDENCIES: creationComponent, annihilationComponent (sorry-free),
+  --   BosonNParticleSpace.instInnerProductSpace (sorry'd — Mathlib blocker)
 
 end BoseFockSpace
 
@@ -1178,10 +1311,14 @@ theorem car (f g : h) (Ψ : FermiFockSpace h) :
     (inner (𝕜 := ℂ) f g : ℂ) • Ψ := by
   sorry
   -- SORRY STATUS: Canonical anti-commutation relations
-  -- DIFFICULTY: medium (once creation/annihilation are concrete)
+  -- DIFFICULTY: Medium (once creation/annihilation are concrete)
   -- STRATEGY: Direct computation from fermionic creation/annihilation
-  --   definitions acting on antisymmetric tensor sectors.
+  --   definitions acting on antisymmetric tensor sectors. On sector n:
+  --   c(f)c†(g) + c†(g)c(f) acts on Λ^n(h) as ⟨f,g⟩ · id.
+  --   Uses contractLeft_ι_mul: d⌋(ι g · x) = d(g) · x - ι g · (d⌋x).
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+  -- DEPENDENCIES: fermionicCreationComponent, fermionicAnnihilationComponent (sorry-free),
+  --   FermionNParticleSpace.instInnerProductSpace (sorry'd — Mathlib blocker)
 
 open Classical in
 /-- Helper: each component of `creation h f Φ` is either 0 (at sector 0, or when the
