@@ -77,8 +77,15 @@ The on-shell energy ω_p = √(‖p‖² + m²) has comprehensive proved propert
 - `onShellEnergy_sq` — ω_p² = ‖p‖² + m² (mass shell relation)
 - `onShellEnergy_ge_mass` — ω_p ≥ m (key for mass gap)
 - `onShellEnergy_zero` — ω_0 = m (rest mass)
+- `onShellEnergy_eq_mass_iff` — ω_p = m ↔ p = 0 (characterizes rest frame)
 - `onShellEnergy_contDiff` — C^∞ smoothness
 - `onShellEnergy_hasTemperateGrowth` — polynomial bounds on derivatives
+- `multiParticle_energy_bound` — ∑ω(pᵢ) ≥ nm (n-particle energy bound)
+
+### Segal field operator (defined, sorry-free)
+
+- `segalFieldFn` — the Segal field φ(f)(Ψ) = a(f̃)+a†(star f̃) as a plain function
+  on Fock space. To be promoted to fieldMap once creation/annihilation linearity is proved.
 
 ### Mass shell measure infrastructure (SORRY-FREE)
 
@@ -185,6 +192,43 @@ theorem onShellEnergy_zero (m : ℝ) (hm : 0 < m) :
     onShellEnergy m hm 0 = m := by
   unfold onShellEnergy
   simp [Real.sqrt_sq hm.le]
+
+/-- The on-shell energy equals the mass if and only if the momentum vanishes:
+    ω_p = m ↔ p = 0. This characterizes the rest frame of the particle.
+    The mass gap is *exactly* m because the infimum of single-particle
+    energies is achieved at p = 0. -/
+theorem onShellEnergy_eq_mass_iff (m : ℝ) (hm : 0 < m)
+    (p : EuclideanSpace ℝ (Fin 3)) :
+    onShellEnergy m hm p = m ↔ p = 0 := by
+  constructor
+  · intro h
+    -- ω_p = m means √(‖p‖² + m²) = m, so ‖p‖² + m² = m², so ‖p‖² = 0, so p = 0
+    unfold onShellEnergy at h
+    have hsq : ‖p‖ ^ 2 + m ^ 2 = m ^ 2 := by
+      have : (Real.sqrt (‖p‖ ^ 2 + m ^ 2)) ^ 2 = m ^ 2 := by rw [h]
+      rwa [Real.sq_sqrt (by positivity)] at this
+    have : ‖p‖ ^ 2 = 0 := by linarith
+    have : ‖p‖ = 0 := by nlinarith [norm_nonneg p]
+    exact norm_eq_zero.mp this
+  · intro h
+    rw [h]
+    exact onShellEnergy_zero m hm
+
+/-- The total energy of n particles is at least n times the mass m.
+    This is the key inequality for the mass gap: n-particle states have
+    energy ≥ nm ≥ m (for n ≥ 1), so there is no spectrum in (0, m).
+
+    For momenta p₁, ..., pₙ ∈ ℝ³:
+      ∑ᵢ ω(pᵢ) ≥ ∑ᵢ m = n · m
+    since each ω(pᵢ) ≥ m by `onShellEnergy_ge_mass`. -/
+theorem multiParticle_energy_bound (m : ℝ) (hm : 0 < m) (n : ℕ)
+    (momenta : Fin n → EuclideanSpace ℝ (Fin 3)) :
+    (n : ℝ) * m ≤ ∑ i, onShellEnergy m hm (momenta i) := by
+  calc (n : ℝ) * m = ∑ _i : Fin n, m := by simp [Finset.sum_const, Finset.card_fin]
+    _ ≤ ∑ i, onShellEnergy m hm (momenta i) := by
+        apply Finset.sum_le_sum
+        intro i _
+        exact onShellEnergy_ge_mass m hm (momenta i)
 
 /-- The mass shell density 1/(2ω_p) is positive for all p. -/
 theorem massShellDensity_pos (m : ℝ) (hm : 0 < m) (p : EuclideanSpace ℝ (Fin 3)) :
@@ -485,6 +529,11 @@ noncomputable instance (m : ℝ) (hm : 0 < m) :
   unfold OneParticleSpace
   exact MeasureTheory.Lp.instCompleteSpace
 
+noncomputable instance (m : ℝ) (hm : 0 < m) :
+    Star (OneParticleSpace m hm) := by
+  unfold OneParticleSpace
+  exact inferInstance
+
 /-! ### Free scalar Fock space -/
 
 /-- The Fock space for the free scalar field:
@@ -539,6 +588,30 @@ noncomputable def massShellRestriction (m : ℝ) (hm : 0 < m)
     (f : SchwartzSpace4) :
     OneParticleSpace m hm :=
   (massShellRestrictionFn_memLp m hm f).toLp (massShellRestrictionFn m hm f)
+
+/-- The Segal field operator as a plain function on Fock space:
+    φ(f)(Ψ) = a(f̃_m) Ψ + a†(conj f̃_m) Ψ
+
+    where f̃_m = massShellRestriction m hm f is the Fourier transform of f
+    restricted to the mass shell, and a, a† are the Fock space annihilation
+    and creation operators.
+
+    This is the actual quantum field operator for the free scalar field.
+    It maps n-particle states to superpositions of (n-1)- and (n+1)-particle
+    states. To be promoted to a proper `fieldMap` (linear map on the common
+    domain), linearity of creation/annihilation must be proved.
+
+    **Physics:** φ(f) creates a particle with wave packet f̃_m and
+    annihilates a particle with wave packet conj(f̃_m). The sum ensures
+    the field operator is self-adjoint (Hermitian) when f is real-valued.
+
+    **Reference:** Reed & Simon Vol. II, §X.7; Glimm & Jaffe Ch. 3 -/
+noncomputable def segalFieldFn (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+    ScalarFockSpace m hm → ScalarFockSpace m hm :=
+  fun Ψ =>
+    BoseFockSpace.annihilation (OneParticleSpace m hm) (massShellRestriction m hm f) Ψ +
+    BoseFockSpace.creation (OneParticleSpace m hm)
+      (star (massShellRestriction m hm f)) Ψ
 
 /-- The free scalar field operator φ(f) = a(f̃) + a†(conj f̃).
 
@@ -688,12 +761,17 @@ theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m) :
     (freeScalarField m hm).hasMassGap m := by
   sorry
   -- SORRY STATUS: Free scalar field has mass gap m
-  -- DIFFICULTY: medium
+  -- DIFFICULTY: medium (once energyMomentumOp and spectralMeasureH are filled)
   -- STRATEGY:
-  --   1. Show H|0> = 0 (vacuum has zero energy)
-  --   2. Show H|p> = omega_p |p> >= m (single-particle spectrum >= m)
-  --   3. Show multi-particle states have energy >= 2m
-  --   4. Conclude the gap is exactly m
+  --   1. Show H|0⟩ = 0 (vacuum has zero energy)
+  --   2. Show H|p⟩ = ω_p|p⟩ ≥ m|p⟩ (single-particle spectrum ≥ m)
+  --      INFRASTRUCTURE READY: `onShellEnergy_ge_mass` proves ω_p ≥ m
+  --   3. Show n-particle states have energy ≥ nm (sums of on-shell energies)
+  --      INFRASTRUCTURE READY: `multiParticle_energy_bound` proves ∑ω(pᵢ) ≥ nm
+  --   4. Show the gap is *exactly* m (infimum achieved at p = 0)
+  --      INFRASTRUCTURE READY: `onShellEnergy_eq_mass_iff` proves ω_p = m ↔ p = 0
+  --   5. Conclude σ(H) = {0} ∪ [m, ∞) so E((0,m)) = 0 and E([m,∞)) ≠ 0
+  -- BLOCKED BY: energyMomentumOp (sorry'd), spectralMeasureH (sorry'd)
   -- REFERENCE: Reed & Simon Vol. II, Prop X.45
 
 /-- **The smeared 2-point function of the free scalar field equals the
@@ -722,14 +800,22 @@ theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
       (massShellRestriction m hm g) := by
   sorry
   -- SORRY STATUS: Smeared 2-point function = L² inner product of mass shell restrictions
-  -- DIFFICULTY: medium
-  -- STRATEGY:
+  -- DIFFICULTY: medium (once fieldMap is replaced with the actual Segal field)
+  -- PREREQUISITE: freeScalarField.fieldMap is currently `fun _ _ => LinearMap.id`
+  --   (a placeholder). For this theorem to be true, fieldMap must be the Segal field
+  --   operator φ(f) = a(f̃_m) + a†(star(f̃_m)) acting on the common domain.
+  --   The actual Segal field function is defined as `segalFieldFn` in this file.
+  --   To promote it to fieldMap, creation/annihilation must be proved linear
+  --   (currently a function, not a LinearMap on the Submodule).
+  -- STRATEGY (once fieldMap is the Segal field):
   --   1. Unfold smearedWightmanFunction to get ⟨Ω, φ(f)(φ(g)Ω)⟩
-  --   2. Expand φ(f) = a(f̃_m) + a†(conj f̃_m) using the Segal field definition
+  --   2. Expand φ(f) = a(f̃_m) + a†(star f̃_m) using the Segal field definition
   --   3. Apply a(f̃_m)Ω = 0 (annihilation kills vacuum)
-  --   4. Compute ⟨Ω, a†(conj f̃_m) a†(conj g̃_m) Ω⟩ = 0 (wrong particle number)
-  --   5. The surviving term is ⟨Ω, a(f̃_m) a†(conj g̃_m) Ω⟩ = ⟨f̃_m, g̃_m⟩
+  --   4. Compute ⟨Ω, a†(star f̃_m) a†(star g̃_m) Ω⟩ = 0 (wrong particle number)
+  --   5. The surviving term is ⟨Ω, a(f̃_m) a†(star g̃_m) Ω⟩ = ⟨f̃_m, g̃_m⟩
   --      by the CCR [a(f̃), a†(g̃)] = ⟨f̃, g̃⟩
+  -- BLOCKED BY: fieldMap placeholder (must be replaced with segalFieldFn),
+  --   creation/annihilation linearity, CCR (ccr sorry in FockSpace.lean)
   -- REFERENCE: Reed & Simon Vol. II, Prop X.44; Folland, QFT, §4.3
 
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
@@ -753,6 +839,8 @@ assert_no_sorry massShellRestrictionFn_memLp
 assert_no_sorry onShellEnergy_sq
 assert_no_sorry onShellEnergy_ge_mass
 assert_no_sorry onShellEnergy_zero
+assert_no_sorry onShellEnergy_eq_mass_iff
+assert_no_sorry multiParticle_energy_bound
 assert_no_sorry massShellDensity_pos
 assert_no_sorry massShellMeasure_sigmaFinite
 end PhysProof
