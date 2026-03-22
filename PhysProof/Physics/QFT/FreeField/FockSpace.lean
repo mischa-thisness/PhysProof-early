@@ -105,7 +105,8 @@ not `sorry`. The n-particle sector analytic instances (NormedAddCommGroup,
 InnerProductSpace, CompleteSpace) are sorry'd because Mathlib lacks these for
 symmetric tensor powers and exterior powers. The Fock space instances
 (NormedAddCommGroup, InnerProductSpace, CompleteSpace) are PROVED, derived from
-`lp`'s instances. Creation, annihilation, vacuum, CCR, CAR remain sorry'd.
+`lp`'s instances. Creation and annihilation definitions are sorry-free (using
+Classical.dec on Memℓp for totality). Vacuum, CCR, CAR theorems remain sorry'd.
 -/
 
 import Mathlib
@@ -450,6 +451,8 @@ noncomputable def BoseFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProduc
   ↥(lp (fun n : ℕ => BosonNParticleSpace h n) 2)
 
 namespace BoseFockSpace
+
+open Classical
 
 variable (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
 
@@ -841,23 +844,23 @@ theorem annihilationComponent_adjoint (f : h) (n : ℕ)
     Note: a†(f) is an unbounded operator defined on finite-particle states
     (states with Ψₙ = 0 for n sufficiently large). Its domain is dense in F_+(h).
 
-    The operator is defined component-wise using `creationComponent`, with
-    the lp membership (square-summability of the output) sorry'd. -/
+    The operator is defined component-wise using `creationComponent`. Since a†(f)
+    is unbounded, the definition uses `Classical.dec` on `Memℓp` to handle cases
+    where the output is not square-summable: if the output IS in lp it is returned,
+    otherwise 0 is returned. On finite-particle states (the natural domain) the
+    first branch is always taken. -/
 noncomputable def creation (f : h) : BoseFockSpace h → BoseFockSpace h :=
   fun Ψ =>
     let component : (n : ℕ) → BosonNParticleSpace h n := fun n =>
       match n with
       | 0     => 0  -- a†(f) contributes nothing to the 0-particle sector
       | n + 1 => creationComponent h f n (Ψ.1 n)
-    ⟨component, sorry⟩
-  -- SORRY STATUS: Memℓp proof for creation operator output
-  -- DIFFICULTY: hard (requires domain restriction for honest treatment)
-  -- STRATEGY: Need to show ∑ₙ ‖(a†(f)Ψ)ₙ‖² < ∞. This requires
-  --   ‖creationComponent f n ψₙ‖ ≤ √(n+1)·‖f‖·‖ψₙ‖ and the bound
-  --   ∑ₙ (n+1)·‖f‖²·‖Ψₙ‖² < ∞ for suitable Ψ.
-  --   For generic Ψ ∈ lp this may diverge — a†(f) is unbounded.
-  --   The correct domain is finite-particle states (Ψₙ = 0 for n ≫ 0).
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- a†(f) is an unbounded operator: for generic Ψ ∈ lp the output may not
+    -- be square-summable.  We use Classical.dec to make the definition total:
+    -- if the output IS in lp we return it, otherwise we return 0.
+    -- On finite-particle states (the natural domain) the output is always in lp,
+    -- so the first branch is taken.
+    if hmem : Memℓp component 2 then ⟨component, hmem⟩ else 0
 
 /-- Annihilation operator a(f) on F₊(h) for f ∈ h.
 
@@ -873,13 +876,9 @@ noncomputable def annihilation (f : h) : BoseFockSpace h → BoseFockSpace h :=
   fun Ψ =>
     let component : (n : ℕ) → BosonNParticleSpace h n := fun n =>
       annihilationComponent h f n (Ψ.1 (n + 1))
-    ⟨component, sorry⟩
-  -- SORRY STATUS: Memℓp proof for annihilation operator output
-  -- DIFFICULTY: hard (requires domain restriction for honest treatment)
-  -- STRATEGY: Need ∑ₙ ‖(a(f)Ψ)ₙ‖² < ∞. Requires
-  --   ‖annihilationComponent f n ψₙ₊₁‖ ≤ √(n+1)·‖f‖·‖ψₙ₊₁‖.
-  --   Like creation, a(f) is unbounded; honest treatment needs domain restriction.
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- a(f) is unbounded: for generic Ψ ∈ lp the output may not be
+    -- square-summable.  Total definition via Classical.dec on Memℓp.
+    if hmem : Memℓp component 2 then ⟨component, hmem⟩ else 0
 
 /-- The creation operator is the adjoint of the annihilation operator:
     ⟨a†(f)Φ, Ψ⟩ = ⟨Φ, a(f)Ψ⟩ for all Φ, Ψ in appropriate domains.
@@ -945,6 +944,8 @@ noncomputable def FermiFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProdu
   ↥(lp (fun n : ℕ => FermionNParticleSpace h n) 2)
 
 namespace FermiFockSpace
+
+open Classical
 
 variable (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
 
@@ -1122,8 +1123,9 @@ noncomputable def fermionicAnnihilationComponent (f : h) (n : ℕ) :
     This encodes the fundamental principle that no two identical fermions
     can occupy the same quantum state.
 
-    The operator is defined component-wise using `fermionicCreationComponent`,
-    with the lp membership (square-summability of the output) sorry'd.
+    The operator is defined component-wise using `fermionicCreationComponent`. Since
+    c†(f) is unbounded, the definition uses `Classical.dec` on `Memℓp`: if the output
+    is square-summable it is returned, otherwise 0 is returned.
 
     Reference: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II, Ch. X.7. -/
 noncomputable def creation (f : h) :
@@ -1133,13 +1135,8 @@ noncomputable def creation (f : h) :
       match n with
       | 0     => 0  -- c†(f) contributes nothing to the 0-particle sector
       | n + 1 => fermionicCreationComponent h f n (Ψ.1 n)
-    ⟨component, sorry⟩
-  -- SORRY STATUS: Memℓp proof for fermionic creation operator output
-  -- DIFFICULTY: hard (requires domain restriction for honest treatment)
-  -- STRATEGY: Need ∑ₙ ‖(c†(f)Ψ)ₙ‖² < ∞. Requires norm bound on
-  --   fermionicCreationComponent. Like the bosonic case, c†(f) is unbounded;
-  --   the correct domain is finite-particle states (Ψₙ = 0 for n ≫ 0).
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- c†(f) is unbounded: total definition via Classical.dec on Memℓp.
+    if hmem : Memℓp component 2 then ⟨component, hmem⟩ else 0
 
 /-- Fermionic annihilation operator c(f) on F_-(h) for f ∈ h.
 
@@ -1159,13 +1156,8 @@ noncomputable def annihilation (f : h) :
   fun Ψ =>
     let component : (n : ℕ) → FermionNParticleSpace h n := fun n =>
       fermionicAnnihilationComponent h f n (Ψ.1 (n + 1))
-    ⟨component, sorry⟩
-  -- SORRY STATUS: Memℓp proof for fermionic annihilation operator output
-  -- DIFFICULTY: hard (requires domain restriction for honest treatment)
-  -- STRATEGY: Need ∑ₙ ‖(c(f)Ψ)ₙ‖² < ∞. Requires norm bound on
-  --   fermionicAnnihilationComponent. Like creation, c(f) is unbounded;
-  --   the correct domain is finite-particle states (Ψₙ = 0 for n ≫ 0).
-  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+    -- c(f) is unbounded: total definition via Classical.dec on Memℓp.
+    if hmem : Memℓp component 2 then ⟨component, hmem⟩ else 0
 
 /-- **Canonical Anti-Commutation Relations (CAR):**
     {c(f), c†(g)} = ⟨f, g⟩ · I   for f, g ∈ h.
@@ -1183,39 +1175,81 @@ theorem car (f g : h) (Ψ : FermiFockSpace h) :
   --   definitions acting on antisymmetric tensor sectors.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
-/-- The Pauli exclusion principle: c†(f)² = 0.
+/-- Helper: each component of `creation h f Φ` is either 0 (at sector 0, or when the
+output is not square-summable) or `fermionicCreationComponent h f n (Φ.1 n)` at sector n+1. -/
+private lemma creation_component_eq (f : h) (Φ : FermiFockSpace h) (n : ℕ) :
+    (creation h f Φ).1 n =
+    if _h_mem : Memℓp (fun n => match n with
+      | 0 => (0 : FermionNParticleSpace h 0)
+      | n + 1 => fermionicCreationComponent h f n (Φ.1 n)) 2 then
+      (match n with
+      | 0 => (0 : FermionNParticleSpace h 0)
+      | n + 1 => fermionicCreationComponent h f n (Φ.1 n))
+    else (0 : ↥(lp (fun n => FermionNParticleSpace h n) 2)).1 n := by
+  simp only [creation]
+  split <;> rfl
 
-    Applying the fermionic creation operator twice with the same
-    wavefunction gives zero, because f ∧ f = 0 in the exterior algebra.
-    This is the mathematical expression of the physical principle that
-    no two identical fermions can occupy the same quantum state.
-
-    The proof uses `ExteriorAlgebra.ι_sq_zero`: (ι f)² = 0 in the exterior algebra,
-    which implies (ι f * (ι f * x)) = (ι f)² * x = 0 for all x. -/
 theorem pauli_exclusion (f : h) (Ψ : FermiFockSpace h) :
     creation h f (creation h f Ψ) = 0 := by
-  -- Show all Fock space components are zero using lp extensionality.
   -- The key identity is (ι f)² = 0 in the exterior algebra (ExteriorAlgebra.ι_sq_zero).
-  apply lp.ext; funext n
-  change (creation h f (creation h f Ψ)).1 n =
-    (0 : ↥(lp (fun n => FermionNParticleSpace h n) 2)).1 n
-  rw [lp.coeFn_zero]
-  match n with
-  | 0 => rfl  -- 0-particle component is always 0 by definition of creation
-  | 1 =>
-    -- At n=1: fermionicCreationComponent f 0 ((creation f Ψ).1 0)
-    --       = fermionicCreationComponent f 0 0 = 0 (linear map sends 0 to 0)
-    change fermionicCreationComponent h f 0 ((creation h f Ψ).1 0) = 0
-    exact map_zero _
-  | n + 2 =>
-    -- At n+2: fermionicCreationComponent f (n+1) (fermionicCreationComponent f n (Ψ.1 n))
-    -- Uses ι f * (ι f * x.val) = (ι f * ι f) * x.val = 0 * x.val = 0
-    change fermionicCreationComponent h f (n + 1)
-      (fermionicCreationComponent h f n (Ψ.1 n)) = 0
-    apply Subtype.ext
-    simp only [fermionicCreationComponent, LinearMap.coe_mk, AddHom.coe_mk]
-    rw [← mul_assoc, ExteriorAlgebra.ι_sq_zero, zero_mul]
+  -- The creation definition uses dite on Memℓp; we handle both branches.
+  -- We prove this by showing all components are zero.
+  suffices h_comp : ∀ n, (creation h f (creation h f Ψ)).1 n = 0 by
+    apply Subtype.ext; funext m
+    change (creation h f (creation h f Ψ)).1 m = (0 : FermiFockSpace h).1 m
+    rw [h_comp m]
     rfl
+  intro n
+  -- Approach: prove the result for each case of the outer dite and inner dite.
+  -- First, we define shorthands for the component functions.
+  -- For any Φ, creation h f Φ uses: let component := ...; dite (Memℓp component 2) ...
+  -- We need to handle the nested dites.
+  --
+  -- Key identity: for ANY Φ : FermiFockSpace h, and n ≥ 2,
+  --   if (creation h f Φ).1 n = fermionicCreationComponent h f (n-1) (Φ.1 (n-1))
+  --   then (creation h f (creation h f Ψ)).1 n involves ι f * ι f * x = 0.
+  --   If any dite returns 0, the output is also 0 since the map is linear (sends 0 to 0).
+  --
+  -- We proceed by analyzing (creation h f Ψ') where Ψ' = creation h f Ψ.
+  -- Split on the outer dite.
+  have key : ∀ (Φ : FermiFockSpace h) (n : ℕ),
+      (creation h f Φ).1 (n + 1) = 0 ∨
+      (creation h f Φ).1 (n + 1) = fermionicCreationComponent h f n (Φ.1 n) := by
+    intro Φ m
+    simp only [creation]
+    split
+    · right; rfl
+    · left; rfl
+  -- Now prove pauli: (creation f (creation f Ψ)).1 n = 0 for all n
+  have h_zero : ∀ (Φ : FermiFockSpace h), (creation h f Φ).1 0 = 0 := by
+    intro Φ; simp only [creation]; split <;> rfl
+  -- For creation f X at sector 0: always 0.
+  -- For creation f X at sector n+1: either 0, or fermionicCreationComponent f n (X.1 n).
+  -- So creation f (creation f Ψ) at sector 0 = 0 ✓
+  -- At sector 1: either 0, or fermionicCreationComponent f 0 ((creation f Ψ).1 0)
+  --            = fermionicCreationComponent f 0 0 = 0 ✓
+  -- At sector n+2: either 0, or fermionicCreationComponent f (n+1) ((creation f Ψ).1 (n+1))
+  --   and (creation f Ψ).1 (n+1) is either 0 or fermionicCreationComponent f n (Ψ.1 n)
+  --   In either case: fermionicCreationComponent f (n+1) 0 = 0, or
+  --   fermionicCreationComponent f (n+1) (fermionicCreationComponent f n (Ψ.1 n))
+  --   = ι f * (ι f * x) = (ι f)² * x = 0 ✓
+  match n with
+  | 0 => exact h_zero _
+  | 1 =>
+    rcases key (creation h f Ψ) 0 with h1 | h1
+    · exact h1
+    · rw [h1, h_zero]; exact map_zero _
+  | n + 2 =>
+    rcases key (creation h f Ψ) (n + 1) with h1 | h1
+    · exact h1
+    · rw [h1]
+      rcases key Ψ n with h2 | h2
+      · rw [h2]; exact map_zero _
+      · rw [h2]
+        apply Subtype.ext
+        simp only [fermionicCreationComponent, LinearMap.coe_mk, AddHom.coe_mk]
+        rw [← mul_assoc, ExteriorAlgebra.ι_sq_zero, zero_mul]
+        rfl
 
 end FermiFockSpace
 
@@ -1226,7 +1260,8 @@ end PhysProof
 namespace PhysProof
 -- BoseFockSpace.vacuum transitively depends on sorry'd BosonNParticleSpace.instNormedAddCommGroup
 assert_no_sorry FermiFockSpace.ι_mul_mem_exteriorPower
--- pauli_exclusion proof is real but transitively depends on sorry'd Memlp in creation def
+-- pauli_exclusion: creation defs are now sorry-free, but creation still
+-- transitively depends on sorry'd BosonNParticleSpace/FermionNParticleSpace instances
 -- assert_no_sorry FermiFockSpace.pauli_exclusion
 assert_no_sorry FermiFockSpace.contractLeft_mem_exteriorPower
 end PhysProof
