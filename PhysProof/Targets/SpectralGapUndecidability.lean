@@ -521,13 +521,10 @@ theorem gap_detector_correct_but_not_universal :
       (∃ (Δ : ℕ), FiniteSpectrumHasGap spec Δ) ↔
       hasGap spec = true) ∧
     -- Part 2: No computable function decides all lattice gaps
-    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap) :=
-  sorry
-  -- SORRY STATUS: Combined decidability/undecidability result
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Part 1 follows from hasGap_iff_finiteSpectrumHasGap.
-  --   Part 2 is spectral_gap_undecidable.
-  -- REFERENCE: [Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573](https://arxiv.org/abs/1502.04573)
+    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc =>
+      desc.hasSpectralGap) :=
+  ⟨fun spec => (hasGap_iff_finiteSpectrumHasGap spec).symm,
+   spectral_gap_undecidable⟩
 
 /-- Whether the Hamiltonian on a finite lattice (Z/LZ)^2 has a positive gap,
     i.e., the difference between the two smallest eigenvalues of H_L is positive.

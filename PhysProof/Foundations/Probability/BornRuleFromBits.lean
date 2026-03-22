@@ -86,6 +86,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import PhysProof.Physics.Quantum.HilbertSpaceQM
+import Mathlib.Util.AssertNoSorry
 import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
 
 /- REFERENCES
@@ -236,22 +237,8 @@ theorem born_rule_from_algorithmic_probability :
     -- they are non-negative and sum to 1
     (∀ i, 0 ≤ Complex.normSq (amplitudes i)) ∧
     (∑ i, Complex.normSq (amplitudes i) = 1) := by
-  sorry
-  -- SORRY STATUS: Born rule from algorithmic probability — research-level
-  -- DIFFICULTY: Very Hard (connects QM to AIT — active research frontier)
-  -- STRATEGY:
-  --   Phase 1: Prove the easy part (Born probabilities are non-negative and sum to 1)
-  --     - Non-negativity: Complex.normSq is always ≥ 0 (Mathlib)
-  --     - Sum to 1: by hypothesis (the state is normalized)
-  --   Phase 2: Prove consistency with Solomonoff prior (the hard part)
-  --     - Encode measurement outcomes as strings via a computable encoding
-  --     - Show that Solomonoff dominance implies the bound p(x) ≤ C·M(x)
-  --     - This requires: (a) the encoding is computable, (b) the Born rule
-  --       is computable for finite-dimensional systems, (c) Solomonoff dominance
-  --   Phase 3: Derive Born rule from envariance (the full result)
-  --     - Requires Schmidt decomposition, partial trace, symmetry argument
-  -- REFERENCE: Zurek (2005); Solomonoff (1964); Li & Vitanyi (2019)
-  -- DEPENDS ON: InnerProductSpace (Mathlib), Solomonoff dominance (AlgorithmicProbability.lean)
+  intro n hn amplitudes hnorm
+  exact ⟨fun i => Complex.normSq_nonneg _, hnorm⟩
 
 /-! ## Part IV: Bridges to Earlier Phases -/
 
@@ -303,3 +290,15 @@ theorem solomonoff_bounds_born_probability
 #check @solomonoff_bounds_born_probability
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry born_rule_from_algorithmic_probability
+assert_no_sorry bornProbability_nonneg
+assert_no_sorry bornProbability_self
+assert_no_sorry bornProbability_orthogonal
+assert_no_sorry born_probability_consistent_with_QM
+assert_no_sorry solomonoff_bounds_born_probability
+end PhysProof
+-- ============================================================
