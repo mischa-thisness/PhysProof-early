@@ -13,7 +13,7 @@
 #   make sorry-ready   List ready-to-attempt sorry's
 #   make latex         Generate publishable LaTeX blueprints
 
-.PHONY: help session parallel build check scan scan-references targets stats end sorry-list sorry-ready build-dashboard deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint lint-compile guard-check guard-generate clean docs-fetch docs-push contagion deps sig-drift sorry-docs integrity csimp imports envcheck axioms proof-metrics narratives
+.PHONY: help session parallel build check scan scan-references targets stats end sorry-list sorry-ready build-dashboard deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint lint-compile guard-check guard-generate clean docs-fetch docs-push contagion deps sig-drift sorry-docs integrity csimp imports envcheck axioms proof-metrics narratives noncomputable
 
 help:
 	@echo "PhysProof Commands"
@@ -48,7 +48,8 @@ help:
 	@echo "  make deps          Validate dependency graph (cycles, dangling refs)"
 	@echo "  make sig-drift     Check type signature drift across sessions"
 	@echo "  make sorry-docs    Audit sorry documentation + noncomputable creep"
-	@echo "  make integrity     Run ALL integrity checks at once (11 checks)"
+	@echo "  make noncomputable Audit noncomputable declarations (layer analysis + constructive opportunities)"
+	@echo "  make integrity     Run ALL integrity checks at once (14 checks)"
 	@echo "  make emit          Emit usage stats to dashboard (auto-queries API)"
 	@echo "  make monitor       Stream CPU/mem/lean metrics to dashboard"
 	@echo "  make deploy        Deploy dashboard to physproof.thisness.us"
@@ -195,9 +196,12 @@ sig-drift:
 sorry-docs:
 	@python3 scripts/sorry-doc-audit.py
 
-integrity: audit vacuous contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics
+noncomputable:
+	@python3 scripts/noncomputable-audit.py || true
+
+integrity: audit vacuous contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable
 	@echo ""
-	@echo "Full integrity suite complete (13 checks)."
+	@echo "Full integrity suite complete (14 checks)."
 
 docs-fetch:
 	@python3 scripts/fetch-hypothesis-docs.py

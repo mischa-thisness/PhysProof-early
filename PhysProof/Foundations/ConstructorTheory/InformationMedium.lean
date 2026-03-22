@@ -65,6 +65,7 @@ import PhysProof.Foundations.ConstructorTheory.Task
 import PhysProof.Foundations.ItFromBit.GapDetector
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Set.Prod
+import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 PAPER: Deutsch & Marletto 2015
@@ -257,3 +258,10 @@ theorem finiteSpectrum_is_classical_info :
 end ConstructorTheory
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry ConstructorTheory.finiteSpectrum_is_classical_info
+end PhysProof
+-- ============================================================

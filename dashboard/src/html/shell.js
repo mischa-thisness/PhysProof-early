@@ -3446,7 +3446,7 @@ function renderLiveView() {
     + '<div class="feed-header">'
     + '<div class="feed-title">Live proof activity</div>'
     + ctxBar
-    + '<div style="font-size:9px;color:var(--text3);white-space:nowrap">' + evts.length + ' events</div>'
+    + '<div style="font-size:9px;color:var(--text3);white-space:nowrap">last ' + evts.length + ' events</div>'
     + '</div>'
     + renderSysmetricsWidget()
     + '<div id="event-filters" style="padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border)">'
@@ -4253,11 +4253,14 @@ function drawAnalyticsChart(series) {
   var ch = h - pad.top - pad.bottom;
   // Resolve CSS custom properties for canvas (canvas doesn't support var())
   var cs = getComputedStyle(document.documentElement);
-  var gridColor = cs.getPropertyValue('--border').trim() || '#222';
-  var labelColor = cs.getPropertyValue('--text-muted').trim() || '#555';
+  // Use brighter colors for chart readability on dark backgrounds
+  var isDark = (cs.getPropertyValue('color-scheme').trim() === 'dark') ||
+    window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var gridColor = isDark ? '#444' : (cs.getPropertyValue('--border').trim() || '#ddd');
+  var labelColor = isDark ? '#999' : (cs.getPropertyValue('--text2').trim() || '#666');
   var lineColor = cs.getPropertyValue('--ant-cargo').trim() || '#7ba2d8';
   var visitColor = cs.getPropertyValue('--success-text').trim() || '#22DD77';
-  var legendText = cs.getPropertyValue('--text2').trim() || '#888';
+  var legendText = isDark ? '#aaa' : (cs.getPropertyValue('--text2').trim() || '#666');
   // Grid lines
   ctx.strokeStyle = gridColor;
   ctx.lineWidth = 0.5;

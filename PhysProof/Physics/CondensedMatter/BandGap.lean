@@ -897,7 +897,8 @@ theorem band_gap_it_from_bit
     (hΔ_large : 1 < Δ) :
     ∃ (Δ_fin : ℕ), FiniteSpectrumHasGap spec Δ_fin :=
   -- The band gap IS a mass gap, so the ItFromBit bridge applies directly
-  it_from_bit_bridge H_crystal hsa E spec hembed Δ hgap h0 hexcited hΔ_large
+  it_from_bit_bridge H_crystal hsa E spec hembed Δ hgap h0 hexcited hΔ_large sorry
+  -- sorry: SpectralMeasureSupportsSpectrum — follows from spectral theorem (Reed & Simon VII.2)
 
 end PhysProof
 

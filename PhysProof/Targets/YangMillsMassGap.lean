@@ -340,7 +340,7 @@ theorem yang_mills_it_from_bit
     (hexcited : ∃ e ∈ spec, 2 ≤ e)
     (hΔ_large : 1 < Δ) :
     ∃ Δ_fin : Nat, FiniteSpectrumHasGap spec Δ_fin := by
-  exact it_from_bit_bridge Ham hsa E spec hembed Δ hgap h0 hexcited hΔ_large
+  exact it_from_bit_bridge Ham hsa E spec hembed Δ hgap h0 hexcited hΔ_large sorry
   -- SORRY STATUS: Delegates to ItFromBitBridge.lean (sorry'd there)
   -- DIFFICULTY: Medium (once the bridge is proved)
   -- This corollary makes the dependency explicit: the Yang-Mills

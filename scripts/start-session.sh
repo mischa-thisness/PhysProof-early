@@ -158,6 +158,12 @@ PID_CSIMP=$!
 ) > "$TMPDIR_SESSION/imports.out" &
 PID_IMPORTS=$!
 
+# 4k. Noncomputable audit (layer analysis + constructive opportunities)
+(
+    python3 scripts/noncomputable-audit.py --summary 2>/dev/null || echo "(noncomputable audit failed)"
+) > "$TMPDIR_SESSION/noncomputable.out" &
+PID_NONCOMPUTABLE=$!
+
 # 4i. #lint (Wave 3 — slowest check, start early so it overlaps everything)
 (
     bash scripts/run-lint.sh --summary 2>/dev/null || echo "(lint check failed)"
@@ -217,10 +223,11 @@ wait $PID_CONTAGION   || { echo "   (contagion failed)";     PARALLEL_FAILURES=$
 wait $PID_DEPS        || { echo "   (deps failed)";          PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_SIG_DRIFT   || { echo "   (sig drift failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_SORRY_DOCS  || { echo "   (sorry docs failed)";    PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_NONCOMPUTABLE || { echo "   (noncomputable audit failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_CSIMP       || { echo "   (csimp failed)";         PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_IMPORTS     || { echo "   (imports failed)";       PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
-echo "   Wave 1 complete (8 checks)"
+echo "   Wave 1 complete (9 checks)"
 
 # Read Wave 1 results into variables
 AUDIT_SUMMARY=$(cat "$TMPDIR_SESSION/audit.out")
@@ -237,6 +244,7 @@ SIG_DRIFT_OUT=$(cat "$TMPDIR_SESSION/sig-drift.out")
 SORRY_DOC_OUT=$(cat "$TMPDIR_SESSION/sorry-docs.out")
 CSIMP_OUT=$(cat "$TMPDIR_SESSION/csimp.out")
 IMPORTS_OUT=$(cat "$TMPDIR_SESSION/imports.out")
+NONCOMPUTABLE_OUT=$(cat "$TMPDIR_SESSION/noncomputable.out")
 
 # Steps 5-8 data gathering
 wait $PID_TARGETS     || { echo "   (targets failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
@@ -352,7 +360,7 @@ echo "   Waiting for #lint..."
 wait $PID_LINT || { echo "   (lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 LINT_OUT=$(cat "$TMPDIR_SESSION/lint.out")
 
-echo "   Integrity checks complete (13/13, $PARALLEL_FAILURES failures)"
+echo "   Integrity checks complete (14/14, $PARALLEL_FAILURES failures)"
 
 # ══════════════════════════════════════════════════════════════════════
 # STEP 9: LEAN SOURCE SNAPSHOT (full codebase — critical for context)
@@ -441,7 +449,7 @@ $([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && ech
 | Stuck | $STUCK |
 | Raw sorry tokens | $SORRY_COUNT |
 
-## Integrity check (13 dimensions)
+## Integrity check (14 dimensions)
 
 ### Audit scan (@audit tags)
 $AUDIT_SUMMARY
@@ -481,6 +489,9 @@ $ENVCHECK_OUT
 
 ### Proof term metrics
 $PROOF_METRICS_OUT
+
+### Noncomputable audit (constructive computability)
+$NONCOMPUTABLE_OUT
 
 ## Top proof targets (ranked by impact)
 $TARGETS

@@ -67,7 +67,7 @@ make parallel AGENTS=6     # specify agent count
 make blueprints            # generate static HTML blueprints to docs/blueprints/
 make latex                 # generate LaTeX files to docs/latex/
 
-# Proof integrity (individual checks — 13 dimensions)
+# Proof integrity (individual checks — 14 dimensions)
 make vacuous               # scan for vacuous (True) declarations
 make vacuous-update        # scan and tag vacuous entries in .sorry-db
 make contagion             # detect axiom contagion from sorry'd definitions
@@ -80,7 +80,8 @@ make imports               # check import hygiene (nuclear/heavy/duplicate impor
 make axioms                # full axiom audit on ALL declarations (false-done detection)
 make envcheck              # environment replay via lean4checker (kernel verification)
 make proof-metrics         # measure proof term depth/complexity metrics
-make integrity             # run ALL integrity checks at once (13 checks)
+make noncomputable         # audit noncomputable declarations (layer analysis + constructive opportunities)
+make integrity             # run ALL integrity checks at once (14 checks)
 ```
 
 ### Session Lifecycle
@@ -90,8 +91,8 @@ make integrity             # run ALL integrity checks at once (13 checks)
 1. **Build** — `lake build` with caching (skips if no `.lean` files changed)
 2. **Sorry scan** — updates `.sorry-db` with dependency-aware `blocks/blocked_by` fields
 3. **Stats** — sorry counts from `.sorry-db`
-4. **13 integrity checks** — run in parallel waves:
-   - Wave 1 (8 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports
+4. **14 integrity checks** — run in parallel waves:
+   - Wave 1 (9 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable
    - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
    - Wave 3 (overlapped): #lint
    - Steps 5-8 (targets, git context, hypothesis, history) run concurrently with Wave 1
@@ -664,9 +665,9 @@ Parallel proof session targeting N sorrys across M files
 
 Every session MUST begin by reingesting Lean source context and running a mental audit across these six dimensions. This is the **prime directive** — it ensures Continuous Learning and prevents regression.
 
-### Automated Integrity System (13 Dimensions)
+### Automated Integrity System (14 Dimensions)
 
-The session briefing (`make session`) automatically runs 13 integrity checks in step 4. Results appear in the briefing under "Integrity check (13 dimensions)". Run all checks manually with `make integrity`.
+The session briefing (`make session`) automatically runs 14 integrity checks in step 4. Results appear in the briefing under "Integrity check (14 dimensions)". Run all checks manually with `make integrity`.
 
 | Check | Script | What it catches | Standalone |
 |-------|--------|-----------------|------------|
@@ -683,6 +684,7 @@ The session briefing (`make session`) automatically runs 13 integrity checks in 
 | **Full axiom audit** | `axiom-audit.sh` | Checks ALL 3500+ declarations for sorry in proof terms; cross-references with sorry-db to detect **false-done** entries (DB says done, kernel says sorry) | `make axioms` |
 | **Environment replay** | `envcheck.sh` | Replays all `.olean` files through `lean4checker` to detect environment hacking via metaprogramming. Auto-installs lean4checker matching project toolchain. | `make envcheck` |
 | **Proof metrics** | `proof-metrics.sh` | Tracks proof term depth/complexity across sessions in `.proof-metrics-db`; detects proof bloat or suspicious shrinkage | `make proof-metrics` |
+| **Noncomputable audit** | `noncomputable-audit.py` | Classifies all `noncomputable` declarations by layer (Computation/Bridge/Physics), flags Layer 1 violations, identifies constructive opportunities in Layer 2 | `make noncomputable` |
 
 #### Axiom Contagion (`axiom-contagion.py`)
 
@@ -767,6 +769,24 @@ Measures proof term depth/complexity for proved declarations. Tracks metrics acr
 - **Proof size regression** (proof getting smaller without explanation)
 - **Proof-to-spec ratio** trends
 
+#### Noncomputable Audit (`noncomputable-audit.py`)
+
+Classifies every `noncomputable` declaration by **layer** and **reason**, enforcing the project's "It from Bit" thesis that computation should remain computable:
+
+**Three layers:**
+- **Layer 1 (Computation):** `ItFromBit/`, `CellularAutomata.lean`, `ReversibleComputation.lean` — MUST have 0 noncomputable declarations. A Layer 1 violation means the computation track has been polluted with classical analysis.
+- **Layer 2 (Information Bridge):** `AlgorithmicInfo/`, `ConstructorTheory/`, `Probability/`, `QuantumDarwinism/`, `BekensteinBound.lean`, bridge targets — SHOULD favor constructive definitions. When analysis types force noncomputable, consider providing a parallel computable approximation.
+- **Layer 3 (Physics):** Everything else — expected noncomputable due to analysis on ℝ, ℂ, Hilbert spaces.
+
+**Reason classification:**
+- `analysis` — Depends on ℝ, ℂ, norms, integrals (inherent, unavoidable)
+- `transitive` — Inherits from noncomputable dependency
+- `classical_choice` — Uses `Classical.choice`/`Classical.dec` directly (flag for Layer 2)
+- `unnecessary_alias` — Type alias that may not need noncomputable (cleanup candidate)
+- `sorry_dep` — Noncomputable due to sorry'd dependency
+
+**Exit code:** Nonzero if any Layer 1 violations detected (blocks session if computation track is polluted).
+
 ### Manual Audit Dimensions
 
 Beyond the automated checks, every session should mentally audit:
@@ -814,7 +834,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 1. **Goal** — what was targeted and why
 2. **What we proved** — per agent for parallel sessions, with strategy summaries
 3. **What we advanced but didn't complete** — partial progress, blockers
-4. **Session audit (13 dimensions)** — report ALL integrity check results: audit scan, vacuous, axiom trace, axiom contagion, dependency graph, signature drift, sorry docs, @[csimp] scan, #lint, import hygiene, full axiom audit, environment replay, proof metrics. Include counts and any CRITICAL/WARNING findings.
+4. **Session audit (14 dimensions)** — report ALL integrity check results: audit scan, vacuous, axiom trace, axiom contagion, dependency graph, signature drift, sorry docs, @[csimp] scan, #lint, import hygiene, full axiom audit, environment replay, proof metrics, noncomputable audit. Include counts and any CRITICAL/WARNING findings.
 5. **Sorry status changes** — with scanner count (open/done)
 6. **What should happen next** — prioritized, with specific strategies
 7. **What worked / what didn't** — approaches that succeeded vs failed
@@ -826,7 +846,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-21T16:39:14-06:00 -->
+<!-- Last updated: 2026-03-21T18:29:11-06:00 -->
 
 ## Current Project State
 
@@ -835,30 +855,32 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 108
-- Done: 303 (genuine proofs)
+- Done: 308 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
 - Ready: 108
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `BoseFockSpace.creation` — session 085
+- `BoseFockSpace.annihilation` — session 085
+- `FermiFockSpace.creation` — session 085
+- `FermiFockSpace.annihilation` — session 085
+- `spectrum_avoids_gap` — session 085
+- `finiteSpectrum_is_classical_info` — session 085
+- `spectralMeasure_unique` — session 085
+- `adjust_angles` — session 084
+- `contractLeft_mem_exteriorPower` — session 084
 - `vonNeumannEntropy_zero_iff_pure` — session 083
 - `it_from_bit_bridge` — session 083
 - `pureStateDensity` — session 082
-- `pureStateDensity_isPure` — session 082
-- `vonNeumannEntropy` — session 082
-- `vonNeumannEntropy_nonneg` — session 082
-- `einselection` — session 082
-- `no_broadcast_superposition` — session 082
-- `envariance_equal_coefficients` — session 082
-- `quantum_darwinism_implies_born_rule` — session 082
-- `fragmentMutualInfo` — session 082
-- `complementary_redundancy` — session 082
 
 ### Sessions Completed
-       83 sessions
+       85 sessions
 
 ### Next Priority
-1. **`spectralPVM`** (PVMBridge) — THE critical path. Needs new approach: build Riesz-Markov for spectral measures from scratch, or find CFC-to-PVM bridge in Mathlib. Very-hard, multi-session.
-2. **`unitary_diag`** (MatrixLieGroup) — normal matrix spectral theorem. Check if Mathlib has it for LinearMap (exists for symmetric via `IsSymmetric.directSum_isInternal_of_commute`), bridge to Matrix.
-3. **`adjust_angles`** (MatrixLieGroup) — Medium, use `Complex.arg` to extract angles from unit circle.
+1. **`singleStepSimulation`** (TuringComplete) — ~200 lines dispatch trace, pure computation, Layer 1
+2. **`simultaneous_diag_commuting_hermitian`** — define JointEigenvalues Fintype subtype to bridge Mathlib gap
+3. **`proj_eq_of_represents`** — Hamburger moment uniqueness or Measure.ext_of_charFun
+4. **`bit_implies_it`** — fix statement: List ℕ → List ℚ with rational density argument
+5. **Noncomputable reduction** — audit the 49 L2 constructive opportunities, try making key defs computable (sol
