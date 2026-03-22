@@ -205,6 +205,9 @@ structure Constructor {S : Type*} (task : Task S) where
   /-- The constructor retains its ability to perform the task.
       (Captured by `transform` being a total function — it works on ANY
       input state, repeatedly. Placeholder for a full repeatability axiom.) -/
+  -- @audit MEDIUM true_placeholder: retains_ability is True -- should express
+  -- that the constructor can be re-used (e.g. transform preserves a "ready" state,
+  -- or there's a witness that the constructor's internal state is restored)
   retains_ability : True  -- Implicit in the totality of `transform`
 
 /-! ## Part IV: Possibility and Impossibility -/

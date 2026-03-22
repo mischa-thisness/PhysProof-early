@@ -452,7 +452,9 @@ noncomputable def BoseFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProduc
 
 namespace BoseFockSpace
 
-open Classical
+-- Classical decidability is needed only for `creation` and `annihilation` below
+-- (they use `dite` on `Memℓp component 2`, which is not decidable constructively).
+-- All other definitions in this namespace are constructive.
 
 variable (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
 
@@ -833,6 +835,7 @@ theorem annihilationComponent_adjoint (f : h) (n : ℕ)
 
 /-! ### Creation and annihilation operators -/
 
+open Classical in
 /-- Creation operator a†(f) on F₊(h) for f ∈ h.
 
     (a†(f)Ψ)ₙ₊₁ = creationComponent f n (Ψₙ)
@@ -862,6 +865,7 @@ noncomputable def creation (f : h) : BoseFockSpace h → BoseFockSpace h :=
     -- so the first branch is taken.
     if hmem : Memℓp component 2 then ⟨component, hmem⟩ else 0
 
+open Classical in
 /-- Annihilation operator a(f) on F₊(h) for f ∈ h.
 
     (a(f)Ψ)ₙ = annihilationComponent f n (Ψₙ₊₁)
@@ -945,7 +949,9 @@ noncomputable def FermiFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProdu
 
 namespace FermiFockSpace
 
-open Classical
+-- Classical decidability is needed only for `creation` and `annihilation` below
+-- (they use `dite` on `Memℓp component 2`, which is not decidable constructively).
+-- All other definitions in this namespace are constructive.
 
 variable (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
 
@@ -1110,6 +1116,7 @@ noncomputable def fermionicAnnihilationComponent (f : h) (n : ℕ) :
          r • CliffordAlgebra.contractLeft _ (x : ↥(⋀[ℂ]^(n + 1) h)).val
     exact map_smul _ _ _
 
+open Classical in
 /-- Fermionic creation operator c†(f) on F_-(h) for f ∈ h.
 
     (c†(f)Ψ)ₙ₊₁ = f ∧ Ψₙ
@@ -1138,6 +1145,7 @@ noncomputable def creation (f : h) :
     -- c†(f) is unbounded: total definition via Classical.dec on Memℓp.
     if hmem : Memℓp component 2 then ⟨component, hmem⟩ else 0
 
+open Classical in
 /-- Fermionic annihilation operator c(f) on F_-(h) for f ∈ h.
 
     (c(f)Ψ)ₙ = fermionicAnnihilationComponent f n (Ψₙ₊₁)
@@ -1175,6 +1183,7 @@ theorem car (f g : h) (Ψ : FermiFockSpace h) :
   --   definitions acting on antisymmetric tensor sectors.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
+open Classical in
 /-- Helper: each component of `creation h f Φ` is either 0 (at sector 0, or when the
 output is not square-summable) or `fermionicCreationComponent h f n (Φ.1 n)` at sector n+1. -/
 private lemma creation_component_eq (f : h) (Φ : FermiFockSpace h) (n : ℕ) :
