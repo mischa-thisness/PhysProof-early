@@ -164,25 +164,84 @@ private theorem exists_maximizing_seq
   -- ‖T‖ = sup_x |rayleighQuotient(x)|
   have hT_eq_sup : ‖T‖ = ⨆ x, |T.rayleighQuotient x| :=
     T.norm_eq_iSup_rayleighQuotient hsym
-  -- For each n, choose y_n with |rayleighQuotient(y_n)| > ‖T‖ - 1/(n+1)
-  -- Then normalize to get a unit vector x_n.
-  -- Since rayleighQuotient is 0-homogeneous, ⟨T x_n, x_n⟩ = rayleighQuotient(y_n) ≥ 0
-  -- (by positivity), and the inner product on the unit sphere approximates ‖T‖.
-  sorry
-  -- SORRY STATUS: Maximizing sequence construction
-  -- DIFFICULTY: Medium (~80 lines)
-  -- STRATEGY: For each n ∈ ℕ:
-  --   1. Have ‖T‖ - 1/(n+1) < ‖T‖ = sup |rayleighQuotient|
-  --   2. By exists_lt_of_lt_ciSup', get y_n with |rayleighQuotient(y_n)| > ‖T‖ - 1/(n+1)
-  --   3. y_n ≠ 0 (since rayleighQuotient(0) = 0 < ‖T‖ - 1/(n+1) for large n)
-  --   4. Set x_n = y_n / ‖y_n‖. Then ‖x_n‖ = 1.
-  --   5. rayleighQuotient is 0-homogeneous: rayleighQuotient(x_n) = rayleighQuotient(y_n)
-  --   6. ⟨Tx_n, x_n⟩ = rayleighQuotient(x_n) (since ‖x_n‖ = 1)
-  --   7. By positivity, rayleighQuotient(x_n) ≥ 0, so |rayleighQuotient| = rayleighQuotient
-  --   8. Squeeze: ‖T‖ - 1/(n+1) < ⟨Tx_n, x_n⟩ ≤ ‖T‖, and 1/(n+1) → 0
-  -- Key Mathlib: exists_lt_of_lt_ciSup', ContinuousLinearMap.rayleigh_smul,
-  --   tendsto_const_nhds, Filter.Tendsto.congr, squeeze_zero_norm
-  -- REFERENCE: Standard functional analysis
+  -- For each n, choose a unit vector x_n with ⟨Tx_n, x_n⟩ close to ‖T‖.
+  -- On the unit sphere, ⟨Tx, x⟩ = rayleighQuotient(x), and for positive T this is ≥ 0.
+  -- Step 1: For each n, find a unit vector with inner product close to ‖T‖
+  have hchoice : ∀ n : ℕ, ∃ x : H, ‖x‖ = 1 ∧
+      ‖T‖ - 1 / (↑n + 1) < @inner ℝ H _ (T x) x := by
+    intro n
+    have hlt : ‖T‖ - 1 / (↑n + 1) < ‖T‖ := by
+      linarith [Nat.one_div_pos_of_nat (n := n) (α := ℝ)]
+    -- Since ‖T‖ = sup |rayleighQuotient|, there exists y with |rayleighQuotient(y)| close to ‖T‖
+    have : ¬ (∀ y : H, |T.rayleighQuotient y| ≤ ‖T‖ - 1 / (↑n + 1)) := by
+      intro hall
+      have hle : (⨆ x, |T.rayleighQuotient x|) ≤ ‖T‖ - 1 / (↑n + 1) :=
+        ciSup_le hall
+      linarith [hT_eq_sup]
+    push_neg at this
+    obtain ⟨y, hy⟩ := this
+    by_cases hy0 : y = 0
+    · -- When y = 0: |rayleighQuotient(0)| = 0, so ‖T‖ - 1/(n+1) < 0.
+      -- Any unit vector works since ⟨Tv, v⟩ ≥ 0 > ‖T‖ - 1/(n+1).
+      simp [hy0, ContinuousLinearMap.rayleighQuotient_apply_zero] at hy
+      -- hy : ‖T‖ < (↑n + 1)⁻¹
+      have ⟨z, hz⟩ : ∃ z : H, z ≠ 0 := by
+        by_contra h; push_neg at h
+        exact hnonzero (ContinuousLinearMap.ext (fun x => by simp [h x]))
+      refine ⟨‖z‖⁻¹ • z, ?_, ?_⟩
+      · rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr hz)]
+      · have h1d : 1 / ((n : ℝ) + 1) = ((↑n : ℝ) + 1)⁻¹ := one_div _
+        have hneg : ‖T‖ - 1 / (↑n + 1) < 0 := by rw [h1d]; linarith
+        linarith [hpos (‖z‖⁻¹ • z)]
+    · -- y ≠ 0: normalize y
+      refine ⟨‖y‖⁻¹ • y, ?_, ?_⟩
+      · rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr hy0)]
+      · -- ⟨T(y/‖y‖), y/‖y‖⟩ = rayleighQuotient(y)
+        -- Use homogeneity of rayleighQuotient
+        have hynorm : (‖y‖ : ℝ) ≠ 0 := norm_ne_zero_iff.mpr hy0
+        -- rayleighQuotient(‖y‖⁻¹ • y) = rayleighQuotient(y)
+        have hsmul := T.rayleigh_smul y (inv_ne_zero hynorm)
+        -- On a unit vector, rayleighQuotient = reApplyInnerSelf = inner product (for ℝ)
+        have hnorm_unit : ‖‖y‖⁻¹ • y‖ = 1 := by
+          rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hynorm]
+        -- rayleighQuotient(v) = ⟪Tv, v⟫ / ‖v‖² = ⟪Tv, v⟫ / 1 = ⟪Tv, v⟫ for ‖v‖ = 1
+        have : T.rayleighQuotient (‖y‖⁻¹ • y) =
+            @inner ℝ H _ (T (‖y‖⁻¹ • y)) (‖y‖⁻¹ • y) := by
+          simp [ContinuousLinearMap.rayleighQuotient, ContinuousLinearMap.reApplyInnerSelf_apply,
+            hnorm_unit, RCLike.re_to_real]
+        rw [← this, hsmul]
+        -- Now need: ‖T‖ - 1/(n+1) < rayleighQuotient(y)
+        -- We have: ‖T‖ - 1/(n+1) < |rayleighQuotient(y)|
+        -- And rayleighQuotient ≥ 0 for positive T
+        have hrayleigh_nonneg : 0 ≤ T.rayleighQuotient y := by
+          simp only [ContinuousLinearMap.rayleighQuotient,
+            ContinuousLinearMap.reApplyInnerSelf_apply, RCLike.re_to_real]
+          exact div_nonneg (hpos y) (sq_nonneg _)
+        linarith [abs_of_nonneg hrayleigh_nonneg]
+  -- Step 2: Build the sequence
+  choose x hx_norm hx_inner using hchoice
+  refine ⟨x, hx_norm, ?_⟩
+  -- Squeeze: ‖T‖ - 1/(n+1) < ⟨Tx_n, x_n⟩ ≤ ‖T‖, and 1/(n+1) → 0
+  -- Upper bound: ⟨Tx, x⟩ ≤ ‖T‖ for unit vectors
+  have hinner_le : ∀ n, @inner ℝ H _ (T (x n)) (x n) ≤ ‖T‖ := by
+    intro n
+    calc @inner ℝ H _ (T (x n)) (x n)
+        ≤ ‖@inner ℝ H _ (T (x n)) (x n)‖ := le_abs_self _
+      _ ≤ ‖T (x n)‖ * ‖x n‖ := norm_inner_le_norm _ _
+      _ ≤ (‖T‖ * ‖x n‖) * ‖x n‖ := by gcongr; exact T.le_opNorm _
+      _ = ‖T‖ := by rw [hx_norm n, mul_one, mul_one]
+  -- Squeeze between ‖T‖ - 1/(n+1) (which → ‖T‖) and ‖T‖ (constant)
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le
+  · -- Lower bound: ‖T‖ - 1/(n+1) → ‖T‖
+    have h0 : Filter.Tendsto (fun n : ℕ => (1 : ℝ) / ((↑n : ℝ) + 1))
+        Filter.atTop (nhds 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+    have hsub : Filter.Tendsto (fun n : ℕ => ‖T‖ - (1 : ℝ) / ((↑n : ℝ) + 1))
+        Filter.atTop (nhds (‖T‖ - 0)) := tendsto_const_nhds.sub h0
+    simp only [sub_zero] at hsub
+    exact hsub
+  · exact tendsto_const_nhds
+  · intro n; exact le_of_lt (hx_inner n)
+  · exact hinner_le
 
 /-- Helper: from a maximizing sequence, extract a convergent eigenvector.
 If x_n is on the unit sphere with ⟨Tx_n,x_n⟩ → ‖T‖, and T is compact,
@@ -221,20 +280,81 @@ private theorem eigenvector_from_maximizing_seq
   -- The key step is extracting the limit of x ∘ φ from the two convergences:
   --   T(x(φ n)) → w  and  T(x(φ n)) - ‖T‖ x(φ n) → 0
   -- giving ‖T‖ x(φ n) → w, i.e., x(φ n) → w/‖T‖.
-  set v := ‖T‖⁻¹ • w with hv_def
-  refine ⟨v, ?_, ?_⟩
-  · -- ‖v‖ = 1: follows from x(φ n) → v and ‖x(φ n)‖ = 1
-    sorry
-    -- SORRY STATUS: ‖v‖ = 1 from limit of unit vectors
-    -- DIFFICULTY: Medium (~30 lines)
-    -- STRATEGY: x(φ n) → v by the norm estimate above.
-    --   ‖v‖ = lim ‖x(φ n)‖ = 1 by Filter.Tendsto.norm.
-  · -- T v = ‖T‖ v: by continuity of T and the limit.
-    sorry
-    -- SORRY STATUS: T v = ‖T‖ • v from continuity
-    -- DIFFICULTY: Medium (~30 lines)
-    -- STRATEGY: x(φ n) → v gives T(x(φ n)) → T v (continuity).
-    --   But T(x(φ n)) → w = ‖T‖ • v. By uniqueness of limits, T v = ‖T‖ • v.
+  -- Notation: let v := ‖T‖⁻¹ • w (the candidate eigenvector)
+  -- Key step: ‖T(x(φ n)) - ‖T‖ • x(φ n)‖ → 0
+  -- From norm_sub_smul_sq_le: ‖T x - ‖T‖ • x‖² ≤ 2‖T‖(‖T‖ - ⟨Tx, x⟩) → 0
+  -- Note: hφ_tendsto is about (fun n => T (x n)) ∘ φ
+  have hTxφ : Filter.Tendsto (fun n => T (x (φ n))) Filter.atTop (nhds w) := hφ_tendsto
+  -- The gap ‖T‖ - ⟨T(x(φ n)), x(φ n)⟩ → 0
+  have hgap_tends : Filter.Tendsto (fun n => ‖T‖ - @inner ℝ H _ (T (x (φ n))) (x (φ n)))
+      Filter.atTop (nhds 0) := by
+    have h1 : Filter.Tendsto (fun _ : ℕ => ‖T‖) Filter.atTop (nhds ‖T‖) :=
+      tendsto_const_nhds
+    have h2 := h1.sub hφ_rayleigh
+    simp only [sub_self] at h2; exact h2
+  -- Upper bound for ⟨Tx,x⟩ on unit vectors
+  have hinner_le_norm : ∀ n, @inner ℝ H _ (T (x (φ n))) (x (φ n)) ≤ ‖T‖ := by
+    intro n
+    calc @inner ℝ H _ (T (x (φ n))) (x (φ n))
+        ≤ ‖@inner ℝ H _ (T (x (φ n))) (x (φ n))‖ := le_abs_self _
+      _ ≤ ‖T (x (φ n))‖ * ‖x (φ n)‖ := norm_inner_le_norm _ _
+      _ ≤ (‖T‖ * ‖x (φ n)‖) * ‖x (φ n)‖ := by gcongr; exact T.le_opNorm _
+      _ = ‖T‖ := by rw [hx_norm (φ n), mul_one, mul_one]
+  -- ‖T(x(φ n)) - ‖T‖ • x(φ n)‖ → 0 via squeeze with √(2‖T‖ * gap)
+  -- Upper bound: 2‖T‖ * gap → 0
+  have hbound_tends : Filter.Tendsto (fun n =>
+      2 * ‖T‖ * (‖T‖ - @inner ℝ H _ (T (x (φ n))) (x (φ n))))
+      Filter.atTop (nhds 0) := by
+    have h1 := hgap_tends.const_mul (2 * ‖T‖)
+    simp only [mul_zero] at h1
+    exact h1.congr (fun n => by ring)
+  -- √(bound) → 0
+  have hsqrt_tends : Filter.Tendsto (fun n =>
+      Real.sqrt (2 * ‖T‖ * (‖T‖ - @inner ℝ H _ (T (x (φ n))) (x (φ n)))))
+      Filter.atTop (nhds 0) := by
+    rw [show (0 : ℝ) = Real.sqrt 0 from Real.sqrt_zero.symm]
+    exact Filter.Tendsto.sqrt hbound_tends
+  -- T(x(φ n)) - ‖T‖ • x(φ n) → 0 via squeeze_zero_norm
+  have hresid : Filter.Tendsto (fun n => T (x (φ n)) - ‖T‖ • x (φ n))
+      Filter.atTop (nhds 0) := by
+    apply tendsto_zero_iff_norm_tendsto_zero.mpr
+    exact squeeze_zero_norm (fun n => by
+      rw [Real.norm_of_nonneg (norm_nonneg _)]
+      calc ‖T (x (φ n)) - ‖T‖ • x (φ n)‖
+          = Real.sqrt (‖T (x (φ n)) - ‖T‖ • x (φ n)‖ ^ 2) :=
+            (Real.sqrt_sq (norm_nonneg _)).symm
+        _ ≤ Real.sqrt (2 * ‖T‖ * (‖T‖ - @inner ℝ H _ (T (x (φ n))) (x (φ n)))) :=
+            Real.sqrt_le_sqrt (norm_sub_smul_sq_le T hsa (x (φ n)) (hx_norm (φ n))))
+      hsqrt_tends
+  -- ‖T‖ • x(φ n) → w
+  have hsmul_conv : Filter.Tendsto (fun n => ‖T‖ • x (φ n))
+      Filter.atTop (nhds w) := by
+    have : Filter.Tendsto (fun n => T (x (φ n)) - (T (x (φ n)) - ‖T‖ • x (φ n)))
+        Filter.atTop (nhds (w - 0)) := hTxφ.sub hresid
+    simp only [sub_sub_cancel, sub_zero] at this
+    exact this
+  -- Define v := ‖T‖⁻¹ • w
+  set v' := ‖T‖⁻¹ • w with hv'_def
+  -- x(φ n) → v'
+  have hx_conv : Filter.Tendsto (fun n => x (φ n)) Filter.atTop (nhds v') := by
+    rw [hv'_def]
+    have : Filter.Tendsto (fun n => ‖T‖⁻¹ • (‖T‖ • x (φ n)))
+        Filter.atTop (nhds (‖T‖⁻¹ • w)) :=
+      hsmul_conv.const_smul ‖T‖⁻¹
+    simp only [smul_smul, inv_mul_cancel₀ (ne_of_gt hT_pos), one_smul] at this
+    exact this
+  refine ⟨v', ?_, ?_⟩
+  · -- ‖v'‖ = 1: limit of unit vectors
+    have hnorm_conv : Filter.Tendsto (fun n => ‖x (φ n)‖) Filter.atTop (nhds ‖v'‖) :=
+      hx_conv.norm
+    have hconst : Filter.Tendsto (fun _ : ℕ => (1 : ℝ)) Filter.atTop (nhds ‖v'‖) :=
+      hnorm_conv.congr (fun n => hx_norm (φ n))
+    exact (tendsto_nhds_unique tendsto_const_nhds hconst).symm
+  · -- T v' = ‖T‖ • v'
+    have hTv : Filter.Tendsto (fun n => T (x (φ n))) Filter.atTop (nhds (T v')) :=
+      (T.continuous.tendsto v').comp hx_conv
+    have hTv_w : T v' = w := tendsto_nhds_unique hTv hTxφ
+    rw [hTv_w, hv'_def, smul_smul, mul_inv_cancel₀ (ne_of_gt hT_pos), one_smul]
 
 /-- **Perron-Frobenius: a compact positive self-adjoint operator has ‖T‖ as eigenvalue.**
 
