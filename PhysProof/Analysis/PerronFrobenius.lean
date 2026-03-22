@@ -222,19 +222,62 @@ private theorem eigenvector_from_maximizing_seq
   --   T(x(φ n)) → w  and  T(x(φ n)) - ‖T‖ x(φ n) → 0
   -- giving ‖T‖ x(φ n) → w, i.e., x(φ n) → w/‖T‖.
   set v := ‖T‖⁻¹ • w with hv_def
+  -- Step 1: Show ‖T(x(φ n)) - ‖T‖ • x(φ n)‖² → 0
+  -- From norm_sub_smul_sq_le: ‖Tx - ‖T‖x‖² ≤ 2‖T‖(‖T‖ - ⟨Tx,x⟩) → 0
+  have hresid_sq : Filter.Tendsto
+      (fun n => ‖T (x (φ n)) - ‖T‖ • x (φ n)‖ ^ 2) Filter.atTop (nhds 0) := by
+    have h_upper : ∀ n, ‖T (x (φ n)) - ‖T‖ • x (φ n)‖ ^ 2 ≤
+        2 * ‖T‖ * (‖T‖ - @inner ℝ H _ (T (x (φ n))) (x (φ n))) :=
+      fun n => norm_sub_smul_sq_le T hsa (x (φ n)) (hx_norm (φ n))
+    apply tendsto_of_tendsto_of_tendsto_of_le_of_le
+        tendsto_const_nhds _ (fun n => sq_nonneg _) h_upper
+    -- Need: 2 * ‖T‖ * (‖T‖ - ⟨T(x(φ n)), x(φ n)⟩) → 2 * ‖T‖ * 0 = 0
+    have : Filter.Tendsto (fun n => ‖T‖ - @inner ℝ H _ (T (x (φ n))) (x (φ n)))
+        Filter.atTop (nhds (‖T‖ - ‖T‖)) :=
+      tendsto_const_nhds.sub hφ_rayleigh
+    rw [sub_self] at this
+    have := this.const_mul (2 * ‖T‖)
+    simp only [mul_zero] at this
+    exact this
+  -- From ‖...‖² → 0, get ‖...‖ → 0
+  have hresid : Filter.Tendsto
+      (fun n => ‖T (x (φ n)) - ‖T‖ • x (φ n)‖) Filter.atTop (nhds 0) := by
+    rw [← Real.sqrt_zero]
+    exact (hresid_sq.sqrt).congr
+      (fun n => Real.sqrt_sq (norm_nonneg _))
+  -- Step 2: From T(x(φ n)) → w and ‖T(x(φ n)) - ‖T‖ x(φ n)‖ → 0,
+  -- deduce ‖T‖ x(φ n) → w
+  have hsmul_conv : Filter.Tendsto (fun n => ‖T‖ • x (φ n))
+      Filter.atTop (nhds w) := by
+    have hresid' : Filter.Tendsto (fun n => T (x (φ n)) - ‖T‖ • x (φ n))
+        Filter.atTop (nhds 0) :=
+      tendsto_zero_iff_norm_tendsto_zero.mpr hresid
+    have : Filter.Tendsto
+        (fun n => T (x (φ n)) - (T (x (φ n)) - ‖T‖ • x (φ n)))
+        Filter.atTop (nhds (w - 0)) :=
+      hφ_tendsto.sub hresid'
+    simp only [sub_sub_cancel, sub_zero] at this
+    exact this
+  -- Step 3: x(φ n) → ‖T‖⁻¹ • w = v
+  have hx_conv : Filter.Tendsto (fun n => x (φ n))
+      Filter.atTop (nhds v) := by
+    have : Filter.Tendsto (fun n => ‖T‖⁻¹ • (‖T‖ • x (φ n)))
+        Filter.atTop (nhds (‖T‖⁻¹ • w)) :=
+      hsmul_conv.const_smul _
+    simp only [inv_smul_smul₀ (ne_of_gt hT_pos)] at this
+    exact this
   refine ⟨v, ?_, ?_⟩
   · -- ‖v‖ = 1: follows from x(φ n) → v and ‖x(φ n)‖ = 1
-    sorry
-    -- SORRY STATUS: ‖v‖ = 1 from limit of unit vectors
-    -- DIFFICULTY: Medium (~30 lines)
-    -- STRATEGY: x(φ n) → v by the norm estimate above.
-    --   ‖v‖ = lim ‖x(φ n)‖ = 1 by Filter.Tendsto.norm.
-  · -- T v = ‖T‖ v: by continuity of T and the limit.
-    sorry
-    -- SORRY STATUS: T v = ‖T‖ • v from continuity
-    -- DIFFICULTY: Medium (~30 lines)
-    -- STRATEGY: x(φ n) → v gives T(x(φ n)) → T v (continuity).
-    --   But T(x(φ n)) → w = ‖T‖ • v. By uniqueness of limits, T v = ‖T‖ • v.
+    have hv_norm : Filter.Tendsto (fun n => ‖x (φ n)‖) Filter.atTop (nhds ‖v‖) :=
+      hx_conv.norm
+    simp only [hx_norm] at hv_norm
+    exact (tendsto_nhds_unique tendsto_const_nhds hv_norm).symm
+  · -- T v = ‖T‖ • v: by continuity of T and uniqueness of limits
+    have hTv : Filter.Tendsto (fun n => T (x (φ n))) Filter.atTop (nhds (T v)) :=
+      (T.continuous.tendsto v).comp hx_conv
+    have := tendsto_nhds_unique hTv hφ_tendsto
+    -- T v = w, and v = ‖T‖⁻¹ • w, so w = ‖T‖ • v
+    rw [this, hv_def, smul_smul, mul_inv_cancel₀ (ne_of_gt hT_pos), one_smul]
 
 /-- **Perron-Frobenius: a compact positive self-adjoint operator has ‖T‖ as eigenvalue.**
 
@@ -304,7 +347,10 @@ end PhysProof.Analysis
 
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
+-- NOTE: perronFrobenius_simpleLargestEigenvalue depends on
+-- exists_maximizing_seq and eigenvector_from_maximizing_seq
+-- which still have sorry. Guard deferred until helpers are proved.
 namespace PhysProof.Analysis
--- assert_no_sorry perronFrobenius_simpleLargestEigenvalue  -- skip: transitive sorry
+assert_no_sorry continuousKernel_hilbertSchmidtNorm_finite
 end PhysProof.Analysis
 -- ============================================================
