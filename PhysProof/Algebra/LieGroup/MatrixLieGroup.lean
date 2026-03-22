@@ -604,22 +604,29 @@ private theorem simultaneous_diag_commuting_hermitian (n : ℕ)
       B = V.val * Matrix.diagonal (fun j => (b j : ℂ)) * star V.val := by
   sorry
   -- SORRY STATUS: Simultaneous diagonalization of commuting Hermitian matrices
-  -- DIFFICULTY: Hard (estimated 150-200 lines)
-  -- STRATEGY: Apply spectral_theorem to A: A = V₁ diag(a) V₁*.
-  --   D = V₁* B V₁ is Hermitian and commutes with diag(a).
-  --   Therefore D_{ij} = 0 when a_i ≠ a_j (block-diagonal in eigenspaces of A).
-  --   Within each eigenspace block, D is a smaller Hermitian matrix.
-  --   Apply spectral_theorem to each block to get V₂ (block-diagonal unitary).
-  --   V = V₁ * V₂ simultaneously diagonalizes both A and B.
+  -- DIFFICULTY: Hard (estimated 200+ lines)
+  -- STRATEGY: The ideal approach uses directSum_isInternal_of_commute from
+  --   Mathlib.Analysis.InnerProductSpace.JointEigenspace to get joint eigenspace
+  --   decomposition. BLOCKER: subordinateOrthonormalBasis requires Fintype on the
+  --   sigma type Σ (i : ℂ × ℂ), Fin (finrank (V i)), which in turn needs Fintype (ℂ × ℂ)
+  --   — impossible since ℂ is infinite. The single-matrix spectral theorem avoids this
+  --   by using Eigenvalues T (a Fintype subtype of ℂ).
+  --   FIX NEEDED: Either (1) define a JointEigenvalues subtype that IS Fintype,
+  --   (2) provide a manual Fintype instance for the sigma type via
+  --   Basis.fintypeIndexOfRankLtAleph0 on the collectedOrthonormalBasis, or
+  --   (3) use the sequential approach: diag A, then within each eigenspace of A
+  --   (invariant under B by commutativity), diag B restricted.
   -- REFERENCE: Horn & Johnson, Matrix Analysis, Thm 2.5.4
-  -- KEY MATHLIB: Matrix.IsHermitian.spectral_theorem, eigenvectorUnitary
+  -- KEY MATHLIB: LinearMap.IsSymmetric.directSum_isInternal_of_commute,
+  --   Matrix.IsHermitian.spectral_theorem, eigenvectorUnitary,
+  --   conjStarAlgAut_star_eigenvectorUnitary
 
 private theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
     ∃ (V : Matrix.unitaryGroup (Fin n) ℂ) (f : Fin n → ℂ),
       (∀ j, ‖f j‖ = 1) ∧
       U.val = V.val * Matrix.diagonal f * star V.val := by
   sorry
-  -- SORRY STATUS: Follows from simultaneous_diag_commuting_hermitian
+  -- SORRY STATUS: Unitary diag via simultaneous_diag_commuting_hermitian
   -- DIFFICULTY: Medium (estimated 60-80 lines, given simultaneous_diag_commuting_hermitian)
   -- STRATEGY: Set A_re = (U + U*)/2 (Hermitian), A_im = i(U* - U)/2 (Hermitian).
   --   A_re and A_im commute (from UU* = U*U = I).
