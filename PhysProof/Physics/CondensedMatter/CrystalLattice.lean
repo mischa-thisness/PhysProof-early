@@ -85,8 +85,6 @@ import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
-noncomputable section
-
 namespace PhysProof
 
 open scoped ComplexConjugate
@@ -127,7 +125,7 @@ combination R = sum_i n_i a_i of the lattice basis vectors.
 
 This maps the abstract integer coordinates (n_1, ..., n_d) to the
 physical position vector in Euclidean space. -/
-def BravaisLattice.position {d : ℕ} (_L : BravaisLattice d)
+noncomputable def BravaisLattice.position {d : ℕ} (_L : BravaisLattice d)
     (_n : LatticeSiteVec d) : EuclideanSpace ℝ (Fin d) :=
   Finset.univ.sum fun i : Fin d => ((_n i : ℤ) : ℝ) • _L.basis i
 
@@ -150,7 +148,7 @@ def ReciprocalLattice (d : ℕ) (_L : BravaisLattice d) :=
 
 /-- The matrix of basis vectors: A_ij = (a_i)_j, where a_i is viewed
 as a function Fin d → ℝ via the EuclideanSpace equivalence. -/
-def BravaisLattice.basisMatrix {d : ℕ}
+noncomputable def BravaisLattice.basisMatrix {d : ℕ}
     (L : BravaisLattice d) : Matrix (Fin d) (Fin d) ℝ :=
   Matrix.of fun i j => (EuclideanSpace.equiv (Fin d) ℝ (L.basis i)) j
 
@@ -159,7 +157,7 @@ def BravaisLattice.basisMatrix {d : ℕ}
 The reciprocal basis vectors are the rows of 2π (Aᵀ)⁻¹ where A is the
 matrix of basis vectors. Equivalently, b_i = 2π (A⁻¹)ᵀ e_i, the i-th
 column of 2π (A⁻¹)ᵀ. -/
-def BravaisLattice.reciprocalBasis {d : ℕ}
+noncomputable def BravaisLattice.reciprocalBasis {d : ℕ}
     (_L : BravaisLattice d) : ReciprocalLattice d _L :=
   let A := _L.basisMatrix
   let B := (2 * Real.pi) • A⁻¹ᵀ
@@ -171,7 +169,7 @@ Reciprocal lattice vectors play a central role in solid-state physics:
 they determine the Bragg diffraction conditions (von Laue condition),
 the Brillouin zone boundaries, and the Umklapp processes in phonon
 scattering. -/
-def BravaisLattice.reciprocalLatticeVec {d : ℕ}
+noncomputable def BravaisLattice.reciprocalLatticeVec {d : ℕ}
     (L : BravaisLattice d) (n : LatticeSiteVec d) : EuclideanSpace ℝ (Fin d) :=
   Finset.univ.sum fun i : Fin d => ((n i : ℤ) : ℝ) • L.reciprocalBasis i
 

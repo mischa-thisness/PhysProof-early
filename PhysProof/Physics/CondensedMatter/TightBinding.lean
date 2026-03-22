@@ -97,8 +97,6 @@ import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
-noncomputable section
-
 namespace PhysProof
 
 /-- A tight-binding Hamiltonian on N sites.
@@ -169,7 +167,7 @@ theorem TightBindingHamiltonian.matrix_isHermitian {N : ℕ}
 
 /-- The tight-binding Hamiltonian as a continuous linear map on C^N.
 Since the space is finite-dimensional, this is automatically bounded. -/
-def TightBindingHamiltonian.toCLM {N : ℕ}
+noncomputable def TightBindingHamiltonian.toCLM {N : ℕ}
     (H : TightBindingHamiltonian N) :
     EuclideanSpace ℂ (Fin N) →L[ℂ] EuclideanSpace ℂ (Fin N) :=
   ⟨Matrix.toEuclideanLin H.toMatrix,
@@ -180,7 +178,7 @@ def TightBindingHamiltonian.toCLM {N : ℕ}
 This is the key bridge: a bounded operator on a finite-dimensional space
 is trivially an unbounded operator with full domain. This lets us apply
 the entire spectral gap / HasMassGap framework to band gap problems. -/
-def TightBindingHamiltonian.toUnboundedOperator {N : ℕ}
+noncomputable def TightBindingHamiltonian.toUnboundedOperator {N : ℕ}
     (H : TightBindingHamiltonian N)
     [Fact (0 < N)] :
     UnboundedOperator (EuclideanSpace ℂ (Fin N)) :=
