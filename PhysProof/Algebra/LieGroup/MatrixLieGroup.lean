@@ -602,40 +602,193 @@ private theorem simultaneous_diag_commuting_hermitian (n : ℕ)
     ∃ (V : Matrix.unitaryGroup (Fin n) ℂ) (a b : Fin n → ℝ),
       A = V.val * Matrix.diagonal (fun j => (a j : ℂ)) * star V.val ∧
       B = V.val * Matrix.diagonal (fun j => (b j : ℂ)) * star V.val := by
-  sorry
-  -- SORRY STATUS: Simultaneous diagonalization of commuting Hermitian matrices
-  -- DIFFICULTY: Hard (estimated 200+ lines)
-  -- STRATEGY: The ideal approach uses directSum_isInternal_of_commute from
-  --   Mathlib.Analysis.InnerProductSpace.JointEigenspace to get joint eigenspace
-  --   decomposition. BLOCKER: subordinateOrthonormalBasis requires Fintype on the
-  --   sigma type Σ (i : ℂ × ℂ), Fin (finrank (V i)), which in turn needs Fintype (ℂ × ℂ)
-  --   — impossible since ℂ is infinite. The single-matrix spectral theorem avoids this
-  --   by using Eigenvalues T (a Fintype subtype of ℂ).
-  --   FIX NEEDED: Either (1) define a JointEigenvalues subtype that IS Fintype,
-  --   (2) provide a manual Fintype instance for the sigma type via
-  --   Basis.fintypeIndexOfRankLtAleph0 on the collectedOrthonormalBasis, or
-  --   (3) use the sequential approach: diag A, then within each eigenspace of A
-  --   (invariant under B by commutativity), diag B restricted.
-  -- REFERENCE: Horn & Johnson, Matrix Analysis, Thm 2.5.4
-  -- KEY MATHLIB: LinearMap.IsSymmetric.directSum_isInternal_of_commute,
-  --   Matrix.IsHermitian.spectral_theorem, eigenvectorUnitary,
-  --   conjStarAlgAut_star_eigenvectorUnitary
+  classical
+  -- Step 1: Convert to symmetric linear maps
+  set T_A := A.toEuclideanLin with hT_A_def
+  set T_B := B.toEuclideanLin with hT_B_def
+  have hTA : T_A.IsSymmetric := Matrix.isHermitian_iff_isSymmetric.mp hA
+  have hTB : T_B.IsSymmetric := Matrix.isHermitian_iff_isSymmetric.mp hB
+  -- Step 2: Show the linear maps commute
+  have hcommLin : Commute T_A T_B := by
+    rw [Commute, SemiconjBy]
+    ext v : 1
+    simp only [T_A, T_B, Module.End.mul_apply, Matrix.toEuclideanLin, Matrix.toLpLin_apply]
+    congr 1
+    simp only [Matrix.mulVec_mulVec, hcomm]
+  -- Step 3: Joint eigenspace decomposition
+  -- The joint eigenspaces form an orthogonal family and exhaust the space.
+  have horth := LinearMap.IsSymmetric.orthogonalFamily_eigenspace_inf_eigenspace hTA hTB
+  -- Step 4: Restrict to non-trivial joint eigenspaces
+  -- Key types: the non-trivial joint eigenspaces are indexed by a Fintype.
+  let JointEig := { p : ℂ × ℂ //
+    (Module.End.eigenspace T_A p.2 ⊓ Module.End.eigenspace T_B p.1) ≠ ⊥ }
+  -- JointEig is Fintype: there are finitely many eigenvalue pairs
+  letI : Fintype JointEig := by
+    apply Set.Finite.fintype
+    show Set.Finite {p : ℂ × ℂ |
+      (Module.End.eigenspace T_A p.2 ⊓ Module.End.eigenspace T_B p.1) ≠ ⊥}
+    apply Set.Finite.subset (s := Set.range (fun (p : Module.End.Eigenvalues T_A ×
+        Module.End.Eigenvalues T_B) => (p.2.val, p.1.val)))
+    · exact Set.finite_range _
+    · intro ⟨α, β⟩ hne
+      exact ⟨(⟨β, ne_bot_of_le_ne_bot hne inf_le_left⟩,
+              ⟨α, ne_bot_of_le_ne_bot hne inf_le_right⟩), rfl⟩
+  -- The decomposition restricted to JointEig
+  have hdecomp : DirectSum.IsInternal
+      (fun (i : ℂ × ℂ) => Module.End.eigenspace T_A i.2 ⊓ Module.End.eigenspace T_B i.1) :=
+    LinearMap.IsSymmetric.directSum_isInternal_of_commute hTA hTB hcommLin
+  have hdecomp' : DirectSum.IsInternal
+      (fun (p : JointEig) =>
+        Module.End.eigenspace T_A p.val.2 ⊓ Module.End.eigenspace T_B p.val.1) :=
+    DirectSum.isInternal_ne_bot_iff.mpr hdecomp
+  have horth' : OrthogonalFamily ℂ
+      (fun (p : JointEig) =>
+        (Module.End.eigenspace T_A p.val.2 ⊓ Module.End.eigenspace T_B p.val.1 :
+          Submodule ℂ (EuclideanSpace ℂ (Fin n))))
+      (fun p =>
+        (Module.End.eigenspace T_A p.val.2 ⊓ Module.End.eigenspace T_B p.val.1).subtypeₗᵢ) :=
+    horth.comp Subtype.val_injective
+  -- Step 5: Extract orthonormal basis of joint eigenvectors
+  have hdim : Module.finrank ℂ (EuclideanSpace ℂ (Fin n)) = n := by
+    rw [finrank_euclideanSpace, Fintype.card_fin]
+  let basis : OrthonormalBasis (Fin n) ℂ (EuclideanSpace ℂ (Fin n)) :=
+    hdecomp'.subordinateOrthonormalBasis hdim horth'
+  -- Each basis vector belongs to some joint eigenspace
+  -- subordinateOrthonormalBasisIndex tells us which joint eigenvalue pair
+  let idx : Fin n → JointEig :=
+    fun i => hdecomp'.subordinateOrthonormalBasisIndex hdim i horth'
+  have hmem : ∀ i, basis i ∈
+      Module.End.eigenspace T_A (idx i).val.2 ⊓ Module.End.eigenspace T_B (idx i).val.1 :=
+    fun i => hdecomp'.subordinateOrthonormalBasis_subordinate hdim i horth'
+  -- Extract eigenvalue functions
+  -- Each basis vector is a joint eigenvector: T_A(v_i) = α_i v_i and T_B(v_i) = β_i v_i
+  -- The eigenvalues are real (since T_A, T_B are symmetric over ℂ, eigenvalues are real)
+  let α : Fin n → ℂ := fun i => (idx i).val.2  -- eigenvalue of A
+  let β : Fin n → ℂ := fun i => (idx i).val.1  -- eigenvalue of B
+  -- Step 6: Build the unitary matrix from the basis
+  let V : Matrix.unitaryGroup (Fin n) ℂ :=
+    ⟨(EuclideanSpace.basisFun (Fin n) ℂ).toBasis.toMatrix basis.toBasis,
+     (EuclideanSpace.basisFun (Fin n) ℂ).toMatrix_orthonormalBasis_mem_unitary basis⟩
+  -- Step 7: Show eigenvalues are real
+  have hα_real : ∀ i, ∃ r : ℝ, α i = (r : ℂ) := by
+    intro i
+    have hev := (Submodule.mem_inf.mp (hmem i)).1
+    have hne : basis i ≠ 0 := basis.toBasis.ne_zero i
+    exact ⟨Complex.re (α i), (RCLike.conj_eq_iff_re.mp
+      (hTA.conj_eigenvalue_eq_self (Module.End.hasEigenvalue_of_hasEigenvector ⟨hev, hne⟩))).symm⟩
+  have hβ_real : ∀ i, ∃ r : ℝ, β i = (r : ℂ) := by
+    intro i
+    have hev := (Submodule.mem_inf.mp (hmem i)).2
+    have hne : basis i ≠ 0 := basis.toBasis.ne_zero i
+    exact ⟨Complex.re (β i), (RCLike.conj_eq_iff_re.mp
+      (hTB.conj_eigenvalue_eq_self (Module.End.hasEigenvalue_of_hasEigenvector ⟨hev, hne⟩))).symm⟩
+  choose a_vals ha_vals using hα_real
+  choose b_vals hb_vals using hβ_real
+  -- Step 8: Prove the decomposition
+  -- Helper: extract the eigenvector equation from the eigenspace membership
+  -- The key fact: if v ∈ eigenspace T α, then T_A(v) = α • v, i.e., A *ᵥ v = α • v
+  -- (after converting from linear map to matrix action)
+  have hA_eigenvec : ∀ j, T_A (basis j) = (a_vals j : ℂ) • (basis j) := by
+    intro j
+    have hev := (Submodule.mem_inf.mp (hmem j)).1
+    rw [Module.End.mem_eigenspace_iff] at hev
+    rwa [show (idx j).val.2 = α j from rfl, ha_vals j] at hev
+  have hB_eigenvec : ∀ j, T_B (basis j) = (b_vals j : ℂ) • (basis j) := by
+    intro j
+    have hev := (Submodule.mem_inf.mp (hmem j)).2
+    rw [Module.End.mem_eigenspace_iff] at hev
+    rwa [show (idx j).val.1 = β j from rfl, hb_vals j] at hev
+  -- Strategy: show A = V * diag(a) * star V by proving the equivalent
+  -- star V * A * V = diag(a), then conjugating back.
+  -- We use the injective map to EuclideanLin to check equality.
+
+  -- The unitary V has the property: V * e_j = basis j (column extraction)
+  -- and star V * basis j = e_j (by unitarity).
+  -- Then (star V * A * V) * e_j = star V * A * basis_j = star V * (a_j • basis_j)
+  --   = a_j • (star V * basis_j) = a_j • e_j = diag(a) * e_j
+
+  -- Helper to convert eigenvector eqn into matrix form
+  have hdiag_helper : ∀ (M : Matrix (Fin n) (Fin n) ℂ) (T_M : EuclideanSpace ℂ (Fin n) →ₗ[ℂ]
+      EuclideanSpace ℂ (Fin n)) (c : Fin n → ℝ),
+      T_M = M.toEuclideanLin →
+      (∀ j, T_M (basis j) = (c j : ℂ) • basis j) →
+      M = V.val * Matrix.diagonal (fun j => (c j : ℂ)) * star V.val := by
+    intro M T_M c hTM heigen
+    -- It suffices to show star V * M * V = diagonal c
+    suffices h : star V.val * M * V.val = Matrix.diagonal (fun j => (c j : ℂ)) by
+      have hVV : V.val * star V.val = 1 := Unitary.coe_mul_star_self V
+      calc M = 1 * M * 1 := by rw [Matrix.one_mul, Matrix.mul_one]
+        _ = (V.val * star V.val) * M * (V.val * star V.val) := by
+            rw [hVV]
+        _ = V.val * (star V.val * M * V.val) * star V.val := by
+            simp only [Matrix.mul_assoc]
+        _ = V.val * Matrix.diagonal (fun j => (c j : ℂ)) * star V.val := by
+            rw [h]
+    -- Show star V * M * V = diagonal c
+    -- We follow the pattern of conjStarAlgAut_star_eigenvectorUnitary in Mathlib.
+    -- Step 1: establish key mulVec identities for our custom basis
+    -- V *ᵥ single j 1 = basis j (column extraction)
+    have hV_mulVec : ∀ j, Matrix.mulVec V.val (Pi.single j 1) = ⇑(basis j) := by
+      intro j
+      simp only [V, Matrix.mulVec_single_one]
+      rfl
+    -- star V * basis j = single j 1 (inverse)
+    have hstarV_mulVec : ∀ j, Matrix.mulVec (star V.val) ⇑(basis j) = Pi.single j 1 := by
+      intro j
+      rw [← hV_mulVec j, Matrix.mulVec_mulVec, Unitary.coe_star_mul_self, Matrix.one_mulVec]
+    -- M * basis j = c_j • basis j (eigenvector equation, from linear map to matrix)
+    have hM_mulVec : ∀ j, Matrix.mulVec M ⇑(basis j) = (c j : ℂ) • ⇑(basis j) := by
+      intro j
+      -- heigen j : T_M (basis j) = (c j : ℂ) • basis j
+      -- T_M = M.toEuclideanLin, so T_M v = M *ᵥ v (up to PiLp coercions)
+      have h := heigen j
+      rw [hTM] at h
+      -- M.toEuclideanLin (basis j) = M *ᵥ (basis j)  (as PiLp elements)
+      -- Extract the underlying function
+      ext k
+      have := congr_arg (fun (v : EuclideanSpace ℂ (Fin n)) => (v : Fin n → ℂ) k) h
+      simpa [Matrix.toEuclideanLin, Matrix.toLpLin_apply, Pi.smul_apply, smul_eq_mul] using this
+    -- Step 2: prove star V * M * V = diagonal c
+    -- Proof by checking mulVec on standard basis: two matrices equal iff same mulVec on all vectors
+    -- Prove star V * M * V = diagonal c by checking mulVec on standard basis
+    have hmv : ∀ j, Matrix.mulVec (star V.val * M * V.val) (Pi.single j 1) =
+        Matrix.mulVec (Matrix.diagonal (fun j => (c j : ℂ))) (Pi.single j 1) := by
+      intro j
+      -- Unfold using mulVec_mulVec (backwards direction)
+      -- (A * B) *ᵥ v = A *ᵥ (B *ᵥ v)  [← mulVec_mulVec]
+      rw [Matrix.mul_assoc, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
+      rw [hV_mulVec j, hM_mulVec j, Matrix.mulVec_smul, hstarV_mulVec j]
+      -- RHS: diagonal(c) *ᵥ e_j = c_j • e_j
+      rw [Matrix.diagonal_mulVec_single]
+      ext k
+      simp [Pi.single_apply, Pi.smul_apply, smul_eq_mul, mul_one, mul_comm]
+    -- Now extract matrix entries from mulVec
+    ext i j
+    have hj := congr_fun (hmv j) i
+    simp only [Matrix.mulVec_single_one] at hj
+    exact hj
+  refine ⟨V, a_vals, b_vals, ?_, ?_⟩
+  · exact hdiag_helper A T_A a_vals hT_A_def hA_eigenvec
+  · exact hdiag_helper B T_B b_vals hT_B_def hB_eigenvec
 
 private theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
     ∃ (V : Matrix.unitaryGroup (Fin n) ℂ) (f : Fin n → ℂ),
       (∀ j, ‖f j‖ = 1) ∧
       U.val = V.val * Matrix.diagonal f * star V.val := by
+  -- Hermitian decomposition: A_re = (U + U*)/2, A_im = I(U* - U)/2
+  -- U = A_re + I * A_im, both Hermitian and commuting.
+  -- Apply simultaneous_diag to get V, a, b.
+  -- Then f_j = a_j + I*b_j with |f_j| = 1 from unitarity.
   sorry
   -- SORRY STATUS: Unitary diag via simultaneous_diag_commuting_hermitian
-  -- DIFFICULTY: Medium (estimated 60-80 lines, given simultaneous_diag_commuting_hermitian)
-  -- STRATEGY: Set A_re = (U + U*)/2 (Hermitian), A_im = i(U* - U)/2 (Hermitian).
-  --   A_re and A_im commute (from UU* = U*U = I).
-  --   U = A_re + i * A_im.
+  -- DIFFICULTY: Medium (estimated 60-80 lines)
+  -- STRATEGY: Set A_re = (U + U*)/2 (Hermitian), A_im = I(U* - U)/2 (Hermitian).
+  --   Show they commute (from UU* = U*U = I).
+  --   U = A_re + I * A_im.
   --   Apply simultaneous_diag_commuting_hermitian to get V, a, b.
-  --   Then U = V * diag(a_j + i*b_j) * V*.
-  --   Set f_j = a_j + i*b_j. From UU* = I: |f_j|² = a_j² + b_j² = 1.
+  --   Set f_j = a_j + I*b_j. From UU* = I: |f_j|² = 1.
   -- REFERENCE: Horn & Johnson, Matrix Analysis, Thm 2.5.4
-  -- DEPENDENCIES: simultaneous_diag_commuting_hermitian
+  -- DEPENDENCIES: simultaneous_diag_commuting_hermitian (now proved)
 
 /-- For complex numbers on the unit circle, the complex logarithm gives a
     purely imaginary number iθ with θ ∈ (-π, π]. -/
