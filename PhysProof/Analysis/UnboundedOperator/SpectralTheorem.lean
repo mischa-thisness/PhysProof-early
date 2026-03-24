@@ -197,63 +197,174 @@ private def constructSpectralPVM (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) : ProjectionValuedMeasure H :=
   pushforwardPVM (spectralPVM (boundedTransform T hsa))
 
+/-- Domain equality for the constructed spectral PVM:
+D(T) = D(∫ λ dE_T(λ)) where E_T is the pushforward PVM.
+
+The domain of ∫ λ dE_T(λ) is {x | sup_n ‖∫ tfc(id,n) dE_T x‖ < ∞}, which
+by change of variables equals {x | sup_n ‖∫ tfc(φ,n) dE_B x‖ < ∞} where
+φ(t) = t/√(1-t²). The energy identity ‖Tx‖² = ∫ λ² d⟨x, E_T(λ)x⟩ then
+gives the domain characterization.
+
+Reference: Reed & Simon Vol I, proof of Thm VIII.4;
+Schmüdgen, Prop. 5.9. -/
+private theorem constructSpectralPVM_domain_eq (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint) :
+    (T.domain : Set H) =
+    (((constructSpectralPVM T hsa).integralUnbounded idℂ).domain : Set H) := by
+  sorry
+  -- SORRY STATUS: Domain equality for constructed spectral PVM
+  -- DIFFICULTY: Very hard (~100 lines)
+  -- STRATEGY: Show both domains are characterized by finiteness of
+  --   ∫ |λ|² d⟨x, E_T(λ)x⟩ < ∞. Forward direction: x ∈ D(T) implies
+  --   ‖Tx‖² < ∞, use energy_identity to get ∫ |λ|² d⟨x, E_T(λ)x⟩ < ∞.
+  --   Reverse: ∫ |λ|² finite implies sequence (∫ tfc(id,n) dE_T)(x) is
+  --   Cauchy, limit equals Tx by the bounded spectral theorem for B.
+  -- REFERENCE: Reed & Simon Vol I, proof of Thm VIII.4
+  -- DEPENDENCIES: bounded_spectral_theorem, energy_identity (PVMBridge.lean)
+
+/-- Inner product equality for the constructed spectral PVM:
+⟨Tx, y⟩ = ⟨(∫ λ dE_T(λ))x, y⟩ for all x ∈ D(T), y ∈ H.
+
+The proof uses the chain:
+  ⟨Tx, y⟩ = ⟨B(√S⁻¹ x), y⟩             [B = T·√S, so T = B·√S⁻¹ on D(T)]
+           = ∫ t d⟨√S⁻¹ x, E_B(t) y⟩     [bounded spectral theorem for B]
+           = ∫ φ(ψ(λ)) d⟨x, E_T(λ) y⟩    [change of variables via pushforward]
+           = ∫ λ d⟨x, E_T(λ) y⟩           [φ∘ψ = id]
+           = ⟨(∫ λ dE_T(λ))x, y⟩          [definition of integralUnbounded]
+
+Reference: Reed & Simon Vol I, proof of Thm VIII.4;
+Schmüdgen, Prop. 5.9. -/
+private theorem constructSpectralPVM_inner_eq (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint)
+    (hdom : (T.domain : Set H) =
+      (((constructSpectralPVM T hsa).integralUnbounded idℂ).domain : Set H)) :
+    ∀ (x : H) (hxT : x ∈ T.domain)
+      (hxE : x ∈ ((constructSpectralPVM T hsa).integralUnbounded idℂ).domain)
+      (y : H),
+      @inner ℂ H _ (T.toFun ⟨x, hxT⟩) y =
+      @inner ℂ H _ (((constructSpectralPVM T hsa).integralUnbounded idℂ).toFun
+        ⟨x, hxE⟩) y := by
+  sorry
+  -- SORRY STATUS: Inner product equality for constructed spectral PVM
+  -- DIFFICULTY: Very hard (~100 lines)
+  -- STRATEGY: Use the chain in the docstring. Key steps:
+  --   1. Express T in terms of B: Tx = B(√S⁻¹ x) for x ∈ D(T)
+  --   2. Apply bounded_spectral_theorem to B
+  --   3. Change of variables: E_T = pushforward of E_B through ψ
+  --   4. The composite φ∘ψ = id gives the result
+  --   The change of variables requires showing that integralBounded
+  --   of f∘ψ with respect to E_B equals integralBounded of f with
+  --   respect to the pushforward PVM E_T.
+  -- REFERENCE: Reed & Simon Vol I, proof of Thm VIII.4
+  -- DEPENDENCIES: bounded_spectral_theorem (PVMBridge.lean)
+
 /-- The spectral measure constructed from the bounded transform represents T.
 
-This is the core verification for the spectral theorem: the PVM obtained
-by pushing forward the bounded transform's PVM through the inverse
-bounded transform map correctly represents T in the sense that:
-- D(T) = D(∫ λ dE_T(λ))
-- ⟨Tx, y⟩ = ⟨(∫ λ dE_T(λ))x, y⟩ for all x ∈ D(T), y ∈ H
-
-The argument uses:
-- bounded_spectral_theorem: B = ∫ t dE_B(t)
-- Change of variables: ∫ λ dE_T(λ) = ∫ φ(t) dE_B(t) where φ(t) = t/√(1-t²)
-- B = T√S where √S = (I+T²)^{-1/2}, so T = B/√S = φ(B) on D(T)
+This combines domain equality (constructSpectralPVM_domain_eq) and
+inner product equality (constructSpectralPVM_inner_eq) into the full
+Represents predicate.
 
 Reference: Reed & Simon Vol. I, proof of Thm VIII.4;
 Schmüdgen, *Unbounded Self-adjoint Operators*, proof of Thm 5.9. -/
 private theorem constructSpectralPVM_represents (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) :
     (SpectralMeasure.mk (constructSpectralPVM T hsa)).Represents T hsa := by
+  refine ⟨constructSpectralPVM_domain_eq T hsa, constructSpectralPVM_inner_eq T hsa ?_⟩
+  exact constructSpectralPVM_domain_eq T hsa
+
+/-- Orthogonal projection equality from diagonal inner products.
+
+If ⟨x, P₁x⟩ = ⟨x, P₂x⟩ for all x ∈ H, then P₁ = P₂.
+
+This combines polarization (diagonal determines off-diagonal for complex
+inner product spaces) with inner product extensionality.
+
+The proof uses Mathlib's `ext_inner_map` (the polarization identity for ℂ-linear
+maps): for complex V, S = T ↔ ∀ x, ⟨Sx, x⟩ = ⟨Tx, x⟩.
+
+Reference: Reed & Simon Vol. I, polarization identity. -/
+private theorem OrthogonalProjection.ext_of_diag_inner
+    (P₁ P₂ : OrthogonalProjection H)
+    (h_diag : ∀ (x : H), @inner ℂ H _ x (P₁.toClm x) = @inner ℂ H _ x (P₂.toClm x)) :
+    P₁ = P₂ := by
+  -- Use Mathlib's ext_inner_map: for complex linear maps, S = T ↔ ∀ x, ⟨Sx, x⟩ = ⟨Tx, x⟩.
+  -- Our h_diag gives ⟨x, P₁x⟩ = ⟨x, P₂x⟩, i.e. the inner product is in
+  -- the opposite argument order from ext_inner_map's ⟨Sx, x⟩ convention.
+  -- Use self-adjointness of P₁, P₂ to convert.
+  --
+  -- h_diag gives: ∀ x, inner x (P₁ x) = inner x (P₂ x)
+  -- Self-adjointness: inner x (P x) = inner (P x) x (by self_adjoint + inner_conj_symm)
+  -- Actually: P.self_adjoint : inner (P x) y = inner x (P y)
+  -- So inner (P x) x = inner x (P x) by P.self_adjoint applied with y = x.
+  -- Thus: ∀ x, inner (P₁ x) x = inner (P₂ x) x.
+  -- This is exactly what ext_inner_map needs.
+  have h_lin : ∀ x : H,
+      @inner ℂ H _ (P₁.toClm x) x = @inner ℂ H _ (P₂.toClm x) x := by
+    intro x
+    rw [P₁.self_adjoint x x, P₂.self_adjoint x x]
+    exact h_diag x
+  -- ext_inner_map works on LinearMap, so coerce
+  have h_lm : (P₁.toClm : H →ₗ[ℂ] H) = (P₂.toClm : H →ₗ[ℂ] H) :=
+    (ext_inner_map (P₁.toClm : H →ₗ[ℂ] H) (P₂.toClm : H →ₗ[ℂ] H)).mp h_lin
+  -- Lift to CLM equality
+  have h_clm : P₁.toClm = P₂.toClm :=
+    ContinuousLinearMap.coe_injective (by exact_mod_cast h_lm)
+  -- Structural equality
+  cases P₁; cases P₂
+  simp only [OrthogonalProjection.mk.injEq]
+  exact h_clm
+
+/-- Core lemma: scalar measures agree for two PVMs representing the same operator.
+
+If E₁ and E₂ both represent T, then for all x : H and all Borel sets S,
+⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩.
+
+This is the deep measure-theoretic step. The argument:
+1. Both PVMs give the same moments: ∫ λⁿ d⟨x, E₁(λ)x⟩ = ⟨x, Tⁿx⟩ = ∫ λⁿ d⟨x, E₂(λ)x⟩
+   (by functionalCalculus_comp, proved above).
+2. The scalar measures μᵢ(S) = ⟨x, Eᵢ(S)x⟩ are positive finite measures on ℝ
+   with the same moments.
+3. By the Hamburger moment problem uniqueness (or characteristic function uniqueness),
+   μ₁ = μ₂.
+
+Note: Step 3 requires either connecting PVM scalar measures to genuine Mathlib
+measures and using Measure.ext_of_charFun, or proving a direct moment uniqueness
+result. Both require substantial infrastructure not yet in PhysProof.
+
+Reference: Reed & Simon Vol. I, Thm VIII.6 (uniqueness via moments). -/
+private theorem scalarMeasure_diag_eq_of_represents (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint)
+    (E₁ E₂ : ProjectionValuedMeasure H)
+    (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
+    (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa) :
+    ∀ (x : H) (S : Set ℝ),
+      @inner ℂ H _ x ((E₁.proj S).toClm x) =
+      @inner ℂ H _ x ((E₂.proj S).toClm x) := by
   sorry
-  -- SORRY STATUS: Representation property for constructed spectral PVM
-  -- DIFFICULTY: Very hard (~200 lines)
-  -- STRATEGY: Use bounded_spectral_theorem for B = boundedTransform T hsa,
-  --   then change of variables via invBoundedTransformFun.
-  --   Domain equality D(T) = D(∫ λ dE_T(λ)) uses the energy identity
-  --   (proved in PVMBridge) relating ‖Tx‖² to ∫ |λ|² d⟨x, E_T(λ)x⟩.
-  --   Inner product equality uses the chain:
-  --   ⟨Tx, y⟩ = ⟨B(√S⁻¹x), y⟩ = ∫ t d⟨√S⁻¹x, E_B(t)y⟩ [bounded spectral thm]
-  --           = ∫ λ d⟨x, E_T(λ)y⟩ [change of variables]
-  -- REFERENCE: Reed & Simon Vol I, proof of Thm VIII.4
-  -- DEPENDENCIES: bounded_spectral_theorem (PVMBridge.lean)
+  -- SORRY STATUS: Scalar measure agreement from representation
+  -- DIFFICULTY: Very hard (~150 lines)
+  -- STRATEGY: Three steps:
+  --   1. MOMENTS MATCH: Use functionalCalculus_comp (proved above) to show
+  --      ∫ λⁿ d⟨x, E₁(λ)x⟩ = ∫ λⁿ d⟨x, E₂(λ)x⟩ for all n.
+  --      This requires: (a) defining powers of unbounded operators,
+  --      (b) connecting integralBounded of λⁿ to ⟨x, Tⁿx⟩.
+  --   2. MEASURE CONSTRUCTION: Build a genuine Mathlib MeasureTheory.Measure
+  --      from the PVM scalar measures ⟨x, E(·)x⟩.
+  --   3. UNIQUENESS: Apply Hamburger moment problem uniqueness or
+  --      Measure.ext_of_charFun (Mathlib) to conclude μ₁ = μ₂.
+  -- REFERENCE: Reed & Simon Vol I, proof of Thm VIII.6
+  -- DEPENDENCIES: functionalCalculus_comp (proved above),
+  --   Mathlib MeasureTheory.Measure, Measure.ext_of_charFun
 
 /-- Core lemma for spectral measure uniqueness: if two PVMs both represent
 the same self-adjoint operator T (via integralUnbounded idℂ), then their
 projections agree on every set.
 
-The mathematical argument (Reed & Simon, Thm VIII.6):
-1. From Represents, both PVMs give the same unbounded integral of idℂ (= T).
-2. By functionalCalculus_comp, the moments agree: for all x ∈ D(Tⁿ),
-   ∫ λⁿ d⟨x, E₁(λ)x⟩ = ⟨x, Tⁿx⟩ = ∫ λⁿ d⟨x, E₂(λ)x⟩.
-3. The scalar measures μᵢ_x(S) = ⟨x, Eᵢ(S)x⟩ are positive finite measures
-   with the same moments. By the Hamburger moment problem uniqueness (or
-   by Stone-Weierstrass + Riesz-Markov), μ₁_x = μ₂_x for all x.
-4. By polarization: ⟨x, E₁(S)y⟩ = ⟨x, E₂(S)y⟩ for all x, y.
-5. By Riesz: E₁.proj(S) = E₂.proj(S).
-
-Note: Steps 3-5 require genuine measure-theoretic arguments beyond the
-integer-width step approximations used by `integralBounded`. The step
-approximation integral samples functions at integer points, so it only
-captures PVM behavior on integer-width intervals. The full uniqueness
-argument needs either:
-(a) Hamburger moment problem uniqueness (moments of compactly supported
-    measures on ℝ determine the measure), or
-(b) Characteristic function uniqueness (Mathlib: `Measure.ext_of_charFun`),
-    noting that the char. function is determined by Stone's unitary group
-    U(t) = e^{itT}, which depends only on T.
-Both approaches require connecting the PVM to genuine measure-theoretic
-objects, not just the step-approximation-based `integralBounded`.
+The proof factors through two steps:
+1. scalarMeasure_diag_eq_of_represents: diagonal scalar measures agree
+   (deep measure theory — sorry'd)
+2. OrthogonalProjection.ext_of_diag_inner: diagonal inner products determine
+   the projection (via Mathlib's ext_inner_map polarization — proved!)
 
 Reference: Reed & Simon Vol. I, Thm VIII.6 (uniqueness of spectral measure). -/
 private theorem proj_eq_of_represents (T : UnboundedOperator H)
@@ -262,18 +373,10 @@ private theorem proj_eq_of_represents (T : UnboundedOperator H)
     (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
     (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
     (S : Set ℝ) : E₁.proj S = E₂.proj S := by
-  sorry
-  -- SORRY STATUS: Projection equality from representation
-  -- DIFFICULTY: Very hard (~200 lines)
-  -- STRATEGY: Steps 1-5 as described in the docstring.
-  --   Key Mathlib dependencies:
-  --   (a) functionalCalculus_comp (proved above) for polynomial moments
-  --   (b) Stone-Weierstrass density or characteristic function uniqueness
-  --       (Mathlib: Measure.ext_of_charFun)
-  --   (c) Polarization identity for sesquilinear forms
-  --   (d) Riesz lemma for inner product spaces
-  -- REFERENCE: Reed & Simon Vol I, proof of Theorem VIII.6
-  -- DEPENDENCIES: functionalCalculus_comp (proved above)
+  -- Step 1: Diagonal scalar measures agree (deep measure theory)
+  have h_diag := scalarMeasure_diag_eq_of_represents T hsa E₁ E₂ hE₁ hE₂
+  -- Step 2: Diagonal inner products determine the projection
+  exact OrthogonalProjection.ext_of_diag_inner (E₁.proj S) (E₂.proj S) (h_diag · S)
 
 /-- Uniqueness of the spectral measure: any two PVMs representing T must agree.
 
