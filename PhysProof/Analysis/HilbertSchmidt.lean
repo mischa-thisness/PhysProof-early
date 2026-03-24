@@ -59,7 +59,10 @@ For the PhysProof project, HS operators are essential because:
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Spectrum
+import Mathlib.Analysis.InnerProductSpace.Trace
+import Mathlib.Analysis.InnerProductSpace.StarOrder
 import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import Mathlib.Analysis.Normed.Operator.Compact
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
@@ -127,14 +130,26 @@ theorem hilbertSchmidtNormSq_basis_independent (T : H →L[ℂ] H)
     (b₁ : OrthonormalBasis ι₁ ℂ H) (b₂ : OrthonormalBasis ι₂ ℂ H)
     (hsum : ∃ C : ℝ, ∑ n, ‖T (b₁ n)‖ ^ 2 ≤ C) :
     hilbertSchmidtNormSq T b₁ = hilbertSchmidtNormSq T b₂ := by
-  sorry
-  -- SORRY STATUS: Basis independence of HS norm
-  -- DIFFICULTY: Medium (~100 lines)
-  -- STRATEGY: Both indices Fintype → finite-dimensional. Use LinearMap.trace:
-  --   ∑_n ‖T(e_n)‖² = re(Tr(T†T)) and Tr is basis-independent.
-  --   Alternatively: Parseval + swap sums + adjoint, but cross-index-type
-  --   generalization is nontrivial in Lean.
-  -- REFERENCE: Reed & Simon, Methods of Modern Math. Physics I, Thm VI.22
+  -- Both bases are Fintype-indexed, so H is finite-dimensional.
+  -- Strategy: ∑_n ‖T(eₙ)‖² = re(Tr(T†T)), and Tr is basis-independent.
+  -- Use ContinuousLinearMap.apply_norm_sq_eq_inner_adjoint_right to rewrite
+  -- ‖T x‖² = re ⟨x, T†T x⟩, then LinearMap.trace_eq_sum_inner for basis-independence.
+  simp only [hilbertSchmidtNormSq]
+  -- Both bases are Fintype-indexed, so H is finite-dimensional.
+  -- Use: ‖T x‖² = re ⟪x, (T†T) x⟫, then ∑ᵢ ⟪bᵢ, f(bᵢ)⟫ = Tr(f) which is basis-independent.
+  -- Both sums equal re(Tr(T†T)):
+  set S := (T.adjoint ∘L T : H →L[ℂ] H)
+  -- Step 1: rewrite ∑ ‖T(b₁ n)‖² = re(Tr(T†T))
+  have h1 : ∑ n, ‖T (b₁ n)‖ ^ 2 = RCLike.re (LinearMap.trace ℂ H (↑S : H →ₗ[ℂ] H)) := by
+    simp_rw [T.apply_norm_sq_eq_inner_adjoint_right, ← map_sum]
+    congr 1
+    exact (LinearMap.trace_eq_sum_inner (↑S : H →ₗ[ℂ] H) b₁).symm
+  -- Step 2: rewrite ∑ ‖T(b₂ m)‖² = re(Tr(T†T))
+  have h2 : ∑ m, ‖T (b₂ m)‖ ^ 2 = RCLike.re (LinearMap.trace ℂ H (↑S : H →ₗ[ℂ] H)) := by
+    simp_rw [T.apply_norm_sq_eq_inner_adjoint_right, ← map_sum]
+    congr 1
+    exact (LinearMap.trace_eq_sum_inner (↑S : H →ₗ[ℂ] H) b₂).symm
+  rw [h1, h2]
 
 /-- Every Hilbert-Schmidt operator is a compact operator.
 
@@ -192,12 +207,20 @@ theorem compactSelfAdjoint_spectralDecomp (T : H →L[ℂ] H)
   sorry
   -- SORRY STATUS: Compact self-adjoint spectral decomposition
   -- DIFFICULTY: Hard (~300 lines)
-  -- STRATEGY: Use the min-max characterization (Courant-Fischer).
-  --   1. Show ‖T‖ or -‖T‖ is an eigenvalue (Riesz lemma for compact operators)
-  --   2. Eigenspace is finite-dimensional (compactness)
-  --   3. Restrict to orthogonal complement, repeat inductively
-  --   4. The eigenvalues exhaust σ(T) \ {0}, and → 0 since T is compact
-  --   Key Mathlib: IsCompactOperator, InnerProductSpace.Dual
+  -- STRATEGY: This needs the compact operator spectral theorem (not in Mathlib as of v4.29.0).
+  --   STRUCTURE ISSUE: CompactSpectralDecomp indexes eigenvectors by ℕ with orthonormality
+  --   ⟨eᵢ, eⱼ⟩ = δᵢⱼ, which requires infinitely many orthonormal vectors. This structure
+  --   cannot be filled when H is finite-dimensional (dim H < ∞).
+  --   FOR INFINITE-DIMENSIONAL H: Need to prove:
+  --   1. Show ‖T‖ or -‖T‖ is an eigenvalue (variational characterization + compactness)
+  --   2. Eigenspace is finite-dimensional (compactness of T)
+  --   3. Restrict T to (eigenspace)⊥, repeat inductively to get all eigenvalues
+  --   4. Eigenvalues → 0 since T is compact (else bounded away, contradiction)
+  --   5. Eigenvectors + ONB of ker(T) give full ONB of H
+  --   Key Mathlib gaps: IsCompactOperator has no eigenvalue/eigenvector theory yet.
+  --   ALTERNATIVE: Redesign CompactSpectralDecomp to index by a general countable type,
+  --   or add [SeparableSpace H] and derive infinite-dimensionality from
+  --   IsCompactOperator + nontrivial.
   -- REFERENCE: Reed & Simon, Vol I, Thm VI.16; Conway, Thm II.5.1
 
 /-- For a positive compact self-adjoint operator, there exists a square root
@@ -219,17 +242,33 @@ theorem positiveSelfAdjoint_sqrtExists (T : H →L[ℂ] H)
     ∃ A : H →L[ℂ] H,
       (∀ x y : H, @inner ℂ H _ (A x) y = @inner ℂ H _ x (A y)) ∧  -- A is self-adjoint
       (∀ x : H, T x = A (A x)) := by                                -- T = A²
-  sorry
-  -- SORRY STATUS: Square root of positive compact operator
-  -- DIFFICULTY: Hard (~200 lines)
-  -- STRATEGY: From the spectral decomposition T = Σ λ_n |e_n⟩⟨e_n| (with λ_n ≥ 0),
-  --   define A = Σ √λ_n |e_n⟩⟨e_n|.
-  --   1. A is well-defined: √λ_n → 0 since λ_n → 0, so A is compact
-  --   2. A is self-adjoint: eigenvalues √λ_n are real
-  --   3. A² = T: (Σ √λ_n P_n)(Σ √λ_m P_m) = Σ λ_n P_n by orthogonality
-  --   Alternatively, use CFC.sqrt from Mathlib (continuous functional calculus)
-  --   but this requires T to be in a C*-algebra context.
-  -- REFERENCE: Reed & Simon, Vol I, Thm VI.9
+  -- Strategy: Use CFC.sqrt from Mathlib's continuous functional calculus.
+  -- H →L[ℂ] H is a CStarAlgebra with StarOrderedRing, so CFC works.
+  -- Step 1: Derive IsSelfAdjoint T and 0 ≤ T from the hypotheses
+  have hTsym : (T : H →ₗ[ℂ] H).IsSymmetric := hsa
+  have hTsa : IsSelfAdjoint T := hTsym.isSelfAdjoint
+  have hTpos : T.IsPositive := by
+    refine ⟨hTsym, fun x => ?_⟩
+    rw [ContinuousLinearMap.reApplyInnerSelf]
+    exact hpos x
+  have hT_nonneg : (0 : H →L[ℂ] H) ≤ T := by
+    rwa [ContinuousLinearMap.le_def, sub_zero]
+  -- Step 2: Define A = CFC.sqrt T
+  refine ⟨CFC.sqrt T, ?_, ?_⟩
+  -- Step 3: A is self-adjoint
+  · intro x y
+    -- CFC.sqrt T is nonneg, hence self-adjoint
+    have hA_nonneg : (0 : H →L[ℂ] H) ≤ CFC.sqrt T := CFC.sqrt_nonneg T
+    have hA_sa : IsSelfAdjoint (CFC.sqrt T) := IsSelfAdjoint.of_nonneg hA_nonneg
+    exact hA_sa.isSymmetric x y
+  -- Step 4: T = A²  (CFC.sqrt_mul_sqrt_self gives sqrt(T) * sqrt(T) = T)
+  · intro x
+    have hmul := CFC.sqrt_mul_sqrt_self T hT_nonneg
+    -- hmul : CFC.sqrt T * CFC.sqrt T = T
+    -- So for all x: T x = (CFC.sqrt T * CFC.sqrt T) x = CFC.sqrt T (CFC.sqrt T x)
+    have : T = CFC.sqrt T * CFC.sqrt T := hmul.symm
+    conv_lhs => rw [this]
+    rfl
 
 /-- Continuous kernels on compact domains define Hilbert-Schmidt operators.
 
@@ -277,5 +316,7 @@ end PhysProof.Analysis
 namespace PhysProof.Analysis
 assert_no_sorry continuousKernel_hilbertSchmidtNorm_finite
 assert_no_sorry hilbertSchmidt_isCompact
+assert_no_sorry hilbertSchmidtNormSq_basis_independent
+assert_no_sorry positiveSelfAdjoint_sqrtExists
 end PhysProof.Analysis
 -- ============================================================
