@@ -856,7 +856,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-21T21:02:32-06:00 -->
+<!-- Last updated: 2026-03-24T10:05:59-06:00 -->
 
 ## Current Project State
 
@@ -886,10 +886,9 @@ Build completed successfully.
 - `cluster_expansion_exponentialDecay` — session 087
 
 ### Sessions Completed
-       88 sessions
+       89 sessions
 
 ### Next Priority
-1. Fix `freeScalarField` fieldMap placeholder → use `segalFieldFn`
-2. Prove `singleStepSimulation` (TuringComplete, ~200 lines dispatch trace)
-3. InnerProductSpace on SymmetricPower (Mathlib contribution) — unblocks 4+ FockSpace sorrys
-4. `generator_shiftByScalarI_surjective` (StonesTheorem) — Bochner integral on half-line
+1. `simultaneous_diag_commuting_hermitian` — use Approach B (sequential diag + off-diagonal vanishing from commutativity)
+2. `spectral_theorem` — connect existing bounded transform infrastructure to the statement
+3. `singleStepSimulation` (TuringComplete) — tape-level dispatch tracing
