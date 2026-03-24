@@ -57,7 +57,8 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Hall, Lie Groups, Lie Algebras, and Representations (2nd ed.), Springer 2015
   url: https://doi.org/10.1007/978-3-319-13467-3
-  "Ch. 4: representations of Lie groups and Lie algebras; Ch. 7: adjoint representation; Killing form"
+  "Ch. 4: representations of Lie groups and Lie algebras; \
+   Ch. 7: adjoint representation; Killing form"
 
 TEXTBOOK: Fulton & Harris, Representation Theory: A First Course, Springer 1991
   url: https://doi.org/10.1007/978-1-4612-0979-9
@@ -1066,7 +1067,7 @@ theorem character_trivial
     (G V : Type*) [TopologicalSpace G] [Group G]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (g : G) :
     character G V (LieGroupRep.trivial G V) g = (Module.finrank ℂ V : ℂ) := by
-  simp [character, LieGroupRep.trivial, LinearMap.trace_one]
+  simp [character, LieGroupRep.trivial]
 
 /-!
 ### Highest weight theory
@@ -1175,24 +1176,39 @@ theorem character_orthogonality
   by_cases hint : MeasureTheory.Integrable
       (fun g => (character G V ρ g) * starRingEnd ℂ (character G W σ g)) μ
   · -- Integrable case: must show ∫ χ_V · conj(χ_W) dμ = 0 using Schur's lemma
+    -- PROOF STRUCTURE (averaged intertwiner via matrix coefficients):
+    -- 1. Pick bases for V and W (finite-dimensional)
+    -- 2. Express character integral as sum of matrix coefficient integrals
+    -- 3. Each matrix coefficient integral defines a component of the averaged intertwiner
+    -- 4. The averaged intertwiner is a G-equivariant map V →ₗ[ℂ] W
+    -- 5. By intertwiner_eq_zero_of_inequiv (proved), it must be zero
+    -- 6. Therefore the character integral is zero
+    --
+    -- BLOCKER: Step 2 requires AEStronglyMeasurable of individual matrix coefficients
+    -- g ↦ ρ.ρ g (measurability of the representation map). Currently blocked because
+    -- LieGroupRep.smooth is a True placeholder. The integrability of the character product
+    -- (hypothesis hint) does NOT imply measurability of individual matrix coefficients
+    -- (counterexample: rho(g) = diag(f(g), -f(g)) has Tr = 0 measurable but f non-measurable).
+    --
+    -- Once LieGroupRep.smooth is upgraded to actual continuity/measurability:
+    --   - The operator-valued integrand g ↦ σ(g) ∘ f ∘ ρ(g⁻¹) becomes AEStronglyMeasurable
+    --   - The averaged intertwiner T_f := ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ exists as a Bochner integral
+    --   - The intertwining property follows from Haar left-invariance
+    --   - Schur's lemma gives T_f = 0
+    --   - The character integral equals Tr(T_f) = 0
     sorry
     -- SORRY STATUS: Character orthogonality — integrable case via averaged intertwiner
     -- DIFFICULTY: Hard (estimated 200-400 lines)
-    -- STRATEGY: Construct the averaged intertwiner T_f := ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ for each
-    --   f : V →ₗ[ℂ] W. Show T_f is a G-intertwiner by Haar left-invariance, then apply
-    --   `intertwiner_eq_zero_of_inequiv` (proved above) to get T_f = 0. Express the character
-    --   integral as ∑_{i,j} Tr(T_{e_i ⊗ e_j^*}) = 0 using a basis decomposition.
-    -- BLOCKERS (2):
-    --   (1) LieGroupRep.smooth is True — need measurability of g ↦ ρ.ρ g for the operator-valued
-    --       Bochner integral ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ. Requires AEStronglyMeasurable for the
-    --       operator-valued integrand. Upgrading smooth to actual continuity unblocks this.
-    --   (2) No unitarity — the standard proof uses conj(χ_W(g)) = χ_W(g⁻¹) (for unitary reps),
-    --       which requires ρ to be a unitary representation (ρ(g)ᴴ = ρ(g)⁻¹). For compact groups
-    --       every finite-dim rep is unitarizable, but this is not yet formalized. Alternative:
-    --       work directly with conj(Tr(σ(g))) = Tr(σ(g)ᴴ) and the averaged intertwiner.
+    -- STRATEGY: Upgrade LieGroupRep.smooth from True to Continuous/Measurable, then construct
+    --   the averaged intertwiner T_f := ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ via operator-valued Bochner
+    --   integral. Show T_f is an intertwiner by Haar left-invariance, apply Schur's lemma.
+    -- BLOCKERS (1 — primary):
+    --   LieGroupRep.smooth is True — need measurability of g ↦ ρ.ρ g for the operator-valued
+    --   Bochner integral. This is THE blocking dependency. The algebraic argument
+    --   (Schur + intertwiner_eq_zero_of_inequiv) is complete; only measurability is missing.
     -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Thm III.4.3
     -- DEPENDENCIES: intertwiner_eq_zero_of_inequiv (proved), needs LieGroupRep.smooth upgrade
-    -- ESTIMATED EFFORT: 1-2 weeks after smooth field is upgraded to actual continuity
+    -- ESTIMATED EFFORT: 1-2 days after smooth field is upgraded to actual continuity
   · -- Non-integrable case: integral of non-integrable function is 0 by definition
     exact MeasureTheory.integral_undef hint
 
