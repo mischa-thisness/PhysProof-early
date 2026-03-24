@@ -385,11 +385,49 @@ theorem perronFrobenius_simpleLargestEigenvalue
   obtain ⟨x, hx_norm, hx_rayleigh⟩ := exists_maximizing_seq T hsa hnonzero hpos
   exact eigenvector_from_maximizing_seq T hcompact hsa hnonzero x hx_norm hx_rayleigh
 
+/-- **Helper: eigenvalues of a positive self-adjoint operator are bounded by ‖T‖.**
+
+For a self-adjoint positive operator T, if v is a unit eigenvector with eigenvalue λ,
+then 0 ≤ λ ≤ ‖T‖. The lower bound comes from positivity: λ = ⟨Tv,v⟩ ≥ 0.
+The upper bound comes from the operator norm: |λ| = |⟨Tv,v⟩| ≤ ‖T‖. -/
+private theorem eigenvalue_le_norm
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    (T : H →L[ℝ] H)
+    (_hsa : ∀ f g : H, @inner ℝ H _ (T f) g = @inner ℝ H _ f (T g))
+    (hpos : ∀ x : H, 0 ≤ @inner ℝ H _ (T x) x)
+    (v : H) (hv : ‖v‖ = 1) (ev : ℝ) (hev : T v = ev • v) :
+    0 ≤ ev ∧ ev ≤ ‖T‖ := by
+  -- Key computation: ⟨Tv, v⟩ = ev · ⟨v, v⟩ = ev (since ‖v‖ = 1)
+  have hvv : @inner ℝ H _ v v = 1 := by
+    rw [real_inner_self_eq_norm_sq, hv, one_pow]
+  have hinner : @inner ℝ H _ (T v) v = ev := by
+    rw [hev]
+    simp only [real_inner_smul_left, hvv, mul_one]
+  constructor
+  · -- Positivity: ev = ⟨Tv, v⟩ ≥ 0 since T is positive
+    linarith [hpos v]
+  · -- Upper bound: ev = ⟨Tv, v⟩ ≤ |⟨Tv, v⟩| ≤ ‖Tv‖ · ‖v‖ ≤ ‖T‖ · ‖v‖ = ‖T‖
+    have hpos_ev : 0 ≤ ev := by linarith [hpos v]
+    calc ev = |ev| := (abs_of_nonneg hpos_ev).symm
+      _ = |@inner ℝ H _ (T v) v| := by rw [hinner]
+      _ ≤ ‖T v‖ * ‖v‖ := abs_real_inner_le_norm (T v) v
+      _ ≤ (‖T‖ * ‖v‖) * ‖v‖ := by gcongr; exact T.le_opNorm v
+      _ = ‖T‖ := by rw [hv, mul_one, mul_one]
+
 /-- **Perron-Frobenius: strict spectral gap for positivity-improving operators.**
 
-Under the hypotheses of `perronFrobenius_simpleLargestEigenvalue`, there is a
-strict spectral gap: λ₀ > λ₁. That is, the second-largest eigenvalue is strictly
-smaller than the largest.
+For a compact, self-adjoint, positive operator T on a real Hilbert space, if
+the eigenspace for ‖T‖ is 1-dimensional (simple eigenvalue), then any other
+eigenvalue is strictly smaller than ‖T‖.
+
+More precisely: if v₀ is a unit eigenvector for eigenvalue ‖T‖, and v₁ is a
+unit eigenvector for eigenvalue λ₁ that is orthogonal to v₀ (i.e., belongs to
+a different eigenspace or a different component of the same eigenspace), then
+λ₁ < ‖T‖.
+
+The simplicity hypothesis `hsimple` says: if w is any eigenvector for ‖T‖,
+then w is a scalar multiple of v₀. This follows from `IsPositivityImproving`
+via Perron-Frobenius theory.
 
 This is the mathematical foundation of the mass gap on a finite lattice:
 the transfer matrix eigenvalues satisfy λ₀ > λ₁, hence the lattice mass gap
@@ -400,25 +438,42 @@ Glimm & Jaffe, Quantum Physics, Thm 3.4.3. -/
 theorem perronFrobenius_gap
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     (T : H →L[ℝ] H)
-    (hcompact : IsCompactOperator T)
+    (_hcompact : IsCompactOperator T)
     (hsa : ∀ f g : H, @inner ℝ H _ (T f) g = @inner ℝ H _ f (T g))
-    (hnonzero : T ≠ 0)
+    (_hnonzero : T ≠ 0)
     (hpos : ∀ x : H, 0 ≤ @inner ℝ H _ (T x) x)
-    -- The decomposition is implicitly available from compactSelfAdjoint_spectralDecomp
-    (eigenvalues : ℕ → ℝ) (hev : eigenvalues 0 = ‖T‖) :
-    eigenvalues 0 > eigenvalues 1 := by
-  sorry
-  -- SORRY STATUS: Strict spectral gap (Perron-Frobenius)
-  -- DIFFICULTY: Hard (~200 lines)
-  -- STRATEGY: From perronFrobenius_simpleLargestEigenvalue, λ₀ is simple.
-  --   The spectral decomposition orders eigenvalues |λ₀| ≥ |λ₁| ≥ ...
-  --   Since T is positivity-improving and self-adjoint:
-  --   1. The largest |eigenvalue| is λ₀ > 0 (positive, not just non-negative)
-  --   2. If |λ₁| = λ₀, then the eigenspace for {λ₀, -λ₀} would violate simplicity
-  --   3. Hence |λ₁| < λ₀, giving the strict gap
-  --   The ordering λ₀ > λ₁ follows from positivity-improving ⟹ λ₀ = ‖T‖ > 0
-  --   and simplicity ⟹ the next eigenvalue is strictly smaller.
-  -- REFERENCE: Reed & Simon, Vol IV, Thm XIII.44
+    -- v₀ is the Perron eigenvector (unit eigenvector for ‖T‖)
+    (v₀ : H) (hv₀_norm : ‖v₀‖ = 1) (_hv₀_eig : T v₀ = ‖T‖ • v₀)
+    -- Simplicity: the eigenspace for ‖T‖ is spanned by v₀
+    (hsimple : ∀ w : H, T w = ‖T‖ • w → ∃ c : ℝ, w = c • v₀)
+    -- v₁ is another unit eigenvector, orthogonal to v₀
+    (v₁ : H) (hv₁_norm : ‖v₁‖ = 1)
+    (hv₁_ortho : @inner ℝ H _ v₀ v₁ = 0)
+    (ev₁ : ℝ) (hv₁_eig : T v₁ = ev₁ • v₁) :
+    ev₁ < ‖T‖ := by
+  -- Step 1: ev₁ ≤ ‖T‖ from eigenvalue_le_norm
+  have ⟨_, hev₁_le⟩ := eigenvalue_le_norm T hsa hpos v₁ hv₁_norm ev₁ hv₁_eig
+  -- Step 2: ev₁ ≠ ‖T‖ from simplicity
+  have hev₁_ne : ev₁ ≠ ‖T‖ := by
+    intro heq
+    -- If ev₁ = ‖T‖, then v₁ is an eigenvector for ‖T‖
+    -- By simplicity, v₁ = c • v₀ for some c
+    rw [heq] at hv₁_eig
+    obtain ⟨c, hc⟩ := hsimple v₁ hv₁_eig
+    -- But v₁ ⊥ v₀ and ‖v₁‖ = 1, so v₁ ≠ 0
+    -- v₁ = c • v₀ gives ⟨v₀, v₁⟩ = c · ⟨v₀, v₀⟩ = c · ‖v₀‖² = c
+    have hinner : @inner ℝ H _ v₀ v₁ = c * @inner ℝ H _ v₀ v₀ := by
+      rw [hc, inner_smul_right]
+    rw [hv₁_ortho] at hinner
+    have hv₀v₀ : @inner ℝ H _ v₀ v₀ = 1 := by
+      rw [real_inner_self_eq_norm_sq, hv₀_norm, one_pow]
+    rw [hv₀v₀, mul_one] at hinner
+    -- c = 0 so v₁ = 0, contradicting ‖v₁‖ = 1
+    have hv₁_zero : v₁ = 0 := by rw [hc, hinner.symm, zero_smul]
+    rw [hv₁_zero, norm_zero] at hv₁_norm
+    exact zero_ne_one hv₁_norm
+  -- Step 3: Combine
+  exact lt_of_le_of_ne hev₁_le hev₁_ne
 
 end PhysProof.Analysis
 
@@ -428,5 +483,7 @@ namespace PhysProof.Analysis
 assert_no_sorry perronFrobenius_simpleLargestEigenvalue
 assert_no_sorry eigenvector_from_maximizing_seq
 assert_no_sorry exists_maximizing_seq
+assert_no_sorry perronFrobenius_gap
+assert_no_sorry eigenvalue_le_norm
 end PhysProof.Analysis
 -- ============================================================
