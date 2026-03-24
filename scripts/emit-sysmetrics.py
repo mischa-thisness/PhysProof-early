@@ -27,6 +27,10 @@ except ImportError:
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 EMIT_SH = os.path.join(SCRIPT_DIR, "emit.sh")
 
+# Disk I/O rate tracking (need previous sample to compute delta)
+_prev_disk = None
+_prev_disk_time = None
+
 # Graceful shutdown
 _running = True
 def _handle_signal(sig, frame):
@@ -82,6 +86,25 @@ def collect_metrics():
     mem = psutil.virtual_memory()
     swap = psutil.swap_memory()
 
+    # Disk I/O rates (MB/s from delta between samples)
+    global _prev_disk, _prev_disk_time
+    disk_read_mbs = None
+    disk_write_mbs = None
+    try:
+        dc = psutil.disk_io_counters()
+        now_t = time.time()
+        if _prev_disk is not None and _prev_disk_time is not None:
+            dt = now_t - _prev_disk_time
+            if dt > 0:
+                disk_read_mbs = round((dc.read_bytes - _prev_disk.read_bytes) / dt / 1048576, 1)
+                disk_write_mbs = round((dc.write_bytes - _prev_disk.write_bytes) / dt / 1048576, 1)
+                if disk_read_mbs < 0: disk_read_mbs = 0
+                if disk_write_mbs < 0: disk_write_mbs = 0
+        _prev_disk = dc
+        _prev_disk_time = now_t
+    except Exception:
+        pass
+
     # Load average
     load = list(psutil.getloadavg())
 
@@ -97,7 +120,7 @@ def collect_metrics():
     import re
     worktree_re = re.compile(r'\.claude/worktrees/(agent-[a-f0-9]+)/')
 
-    for p in psutil.process_iter(["pid", "name", "cmdline", "memory_info", "cpu_percent"]):
+    for p in psutil.process_iter(["pid", "name", "cmdline", "memory_info", "cpu_percent", "create_time"]):
         try:
             info = p.info
             name = info.get("name", "") or ""
@@ -146,11 +169,18 @@ def collect_metrics():
                         if "PhysProof." in module:
                             module = module[module.index("PhysProof."):]
                         break
+                elapsed_s = 0
+                try:
+                    ct = info.get("create_time", 0)
+                    if ct: elapsed_s = round(time.time() - ct, 1)
+                except Exception:
+                    pass
                 lean_procs.append({
                     "pid": info["pid"],
                     "rss_mb": round(rss / 1048576, 1),
                     "cpu": info.get("cpu_percent", 0),
                     "module": module,
+                    "elapsed_s": elapsed_s,
                 })
         except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
             continue
@@ -208,6 +238,10 @@ def collect_metrics():
         "mem_avail_gb": round(mem.available / 1073741824, 1),
         "load": [round(l, 2) for l in load],
         "swap_pct": round(swap.percent, 1),
+        "swap_used_gb": round(swap.used / 1073741824, 1),
+        "swap_total_gb": round(swap.total / 1073741824, 1),
+        "disk_read_mbs": disk_read_mbs,
+        "disk_write_mbs": disk_write_mbs,
         "lean_count": len(lean_procs),
         "lean_rss_gb": round(total_lean_rss / 1073741824, 2),
         "lean_procs": lean_procs[:8],  # cap to avoid oversized payloads

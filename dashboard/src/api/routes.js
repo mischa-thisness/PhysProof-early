@@ -31,7 +31,7 @@ export async function handleApiRequest(request, env, path, url) {
           sessionCount: safeSessions.length,
           totalSessionProven: 0,
           history: safeHistory.slice(-100),
-          events: safeEvents.slice(-200),
+          events: safeEvents.slice(-1000),
           lastSync,
           lastActivity,
           contextUsage: contextUsage || null,

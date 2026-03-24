@@ -1,32 +1,32 @@
 {
-  "generated": "2026-03-24T10:05:58.904255",
+  "generated": "2026-03-24T13:32:56.228814",
   "stats": {
-    "total": 115,
-    "total_sorry_tokens": 151,
-    "done": 327,
+    "total": 114,
+    "total_sorry_tokens": 150,
+    "done": 336,
     "vacuous": 0,
-    "ready": 115,
+    "ready": 114,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 6,
+        "open": 11,
         "done": 14,
-        "open_tokens": 6,
+        "open_tokens": 11,
         "done_tokens": 14
       },
       "1": {
-        "open": 23,
-        "done": 86,
-        "open_tokens": 23,
-        "done_tokens": 86
+        "open": 20,
+        "done": 92,
+        "open_tokens": 20,
+        "done_tokens": 92
       },
       "2": {
-        "open": 16,
-        "done": 113,
-        "open_tokens": 18,
-        "done_tokens": 113
+        "open": 15,
+        "done": 114,
+        "open_tokens": 17,
+        "done_tokens": 114
       },
       "3": {
         "open": 34,
@@ -47,10 +47,10 @@
         "done_tokens": 2
       },
       "6": {
-        "open": 15,
-        "done": 16,
-        "open_tokens": 15,
-        "done_tokens": 16
+        "open": 13,
+        "done": 18,
+        "open_tokens": 13,
+        "done_tokens": 18
       },
       "7": {
         "open": 0,
@@ -701,9 +701,9 @@
       "name": "theorem simultaneous_diag_commuting_hermitian",
       "kind": "theorem",
       "decl_name": "simultaneous_diag_commuting_hermitian",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Apply spectral_theorem to A: A = V\u2081 diag(a) V\u2081*.",
       "reference": "Horn & Johnson, Matrix Analysis, Thm 2.5.4",
@@ -715,7 +715,7 @@
         "representations"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T13:31:01.879617",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -730,7 +730,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 624,
+      "line": 774,
       "name": "theorem unitary_diag",
       "kind": "theorem",
       "decl_name": "unitary_diag",
@@ -763,7 +763,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 653,
+      "line": 806,
       "name": "lemma adjust_angles",
       "kind": "lemma",
       "decl_name": "adjust_angles",
@@ -796,7 +796,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 730,
+      "line": 883,
       "name": "theorem expMap_surjective",
       "kind": "theorem",
       "decl_name": "expMap_surjective",
@@ -829,7 +829,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 833,
+      "line": 986,
       "name": "theorem connected",
       "kind": "theorem",
       "decl_name": "connected",
@@ -862,7 +862,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 852,
+      "line": 1005,
       "name": "theorem simply_connected",
       "kind": "theorem",
       "decl_name": "simply_connected",
@@ -895,7 +895,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 912,
+      "line": 1065,
       "name": "theorem pauli_comm_T1_T2",
       "kind": "theorem",
       "decl_name": "pauli_comm_T1_T2",
@@ -928,7 +928,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 918,
+      "line": 1071,
       "name": "theorem pauli_comm_T2_T3",
       "kind": "theorem",
       "decl_name": "pauli_comm_T2_T3",
@@ -961,7 +961,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 935,
+      "line": 1088,
       "name": "def killingForm",
       "kind": "def",
       "decl_name": "killingForm",
@@ -994,7 +994,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 939,
+      "line": 1092,
       "name": "theorem killingForm_negative_definite",
       "kind": "theorem",
       "decl_name": "killingForm_negative_definite",
@@ -1027,7 +1027,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1112,
+      "line": 1265,
       "name": "theorem liealgebra_dim'",
       "kind": "theorem",
       "decl_name": "liealgebra_dim'",
@@ -1060,7 +1060,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1359,
+      "line": 1512,
       "name": "lemma adjointMatrix_orthogonal",
       "kind": "lemma",
       "decl_name": "adjointMatrix_orthogonal",
@@ -1093,7 +1093,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1380,
+      "line": 1533,
       "name": "lemma adjointMatrix_det",
       "kind": "lemma",
       "decl_name": "adjointMatrix_det",
@@ -1126,7 +1126,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1699,
+      "line": 1852,
       "name": "lemma ker_subset_pair",
       "kind": "lemma",
       "decl_name": "ker_subset_pair",
@@ -1159,7 +1159,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2179,
+      "line": 2332,
       "name": "lemma surj_of_trace_pos",
       "kind": "lemma",
       "decl_name": "surj_of_trace_pos",
@@ -1192,7 +1192,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2918,
+      "line": 3071,
       "name": "lemma SU2_to_SO3_surjective",
       "kind": "lemma",
       "decl_name": "SU2_to_SO3_surjective",
@@ -1225,7 +1225,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3065,
+      "line": 3218,
       "name": "theorem SU2_double_covers_SO3",
       "kind": "theorem",
       "decl_name": "SU2_double_covers_SO3",
@@ -1258,7 +1258,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3089,
+      "line": 3242,
       "name": "theorem det_surjective_onto_U1",
       "kind": "theorem",
       "decl_name": "det_surjective_onto_U1",
@@ -1291,7 +1291,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3131,
+      "line": 3284,
       "name": "def SU_into_SL",
       "kind": "def",
       "decl_name": "SU_into_SL",
@@ -1324,7 +1324,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 99,
+      "line": 100,
       "name": "structure LieGroupRep",
       "kind": "structure",
       "decl_name": "LieGroupRep",
@@ -1357,7 +1357,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 181,
+      "line": 182,
       "name": "theorem schurs_lemma",
       "kind": "theorem",
       "decl_name": "schurs_lemma",
@@ -1390,7 +1390,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 260,
+      "line": 261,
       "name": "theorem schurs_lemma_endo",
       "kind": "theorem",
       "decl_name": "schurs_lemma_endo",
@@ -1423,7 +1423,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 356,
+      "line": 357,
       "name": "instance lieAlgebraOfAddCommGroup",
       "kind": "instance",
       "decl_name": "lieAlgebraOfAddCommGroup",
@@ -1456,7 +1456,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 451,
+      "line": 452,
       "name": "instance lieAlgebraOfModuleC",
       "kind": "instance",
       "decl_name": "lieAlgebraOfModuleC",
@@ -1489,7 +1489,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 508,
+      "line": 509,
       "name": "def adjointRep",
       "kind": "def",
       "decl_name": "adjointRep",
@@ -1522,7 +1522,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 581,
+      "line": 582,
       "name": "def fundamentalRepSU",
       "kind": "def",
       "decl_name": "fundamentalRepSU",
@@ -1555,7 +1555,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 649,
+      "line": 650,
       "name": "def mkRotationSU",
       "kind": "def",
       "decl_name": "mkRotationSU",
@@ -1588,7 +1588,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 933,
+      "line": 934,
       "name": "theorem fundamentalRepSU_irreducible",
       "kind": "theorem",
       "decl_name": "fundamentalRepSU_irreducible",
@@ -1621,7 +1621,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 981,
+      "line": 982,
       "name": "def antiFundamentalRepSU",
       "kind": "def",
       "decl_name": "antiFundamentalRepSU",
@@ -1654,7 +1654,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1036,
+      "line": 1037,
       "name": "theorem character_conj_class",
       "kind": "theorem",
       "decl_name": "character_conj_class",
@@ -1687,7 +1687,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1088,
+      "line": 1089,
       "name": "theorem highest_weight_classification",
       "kind": "theorem",
       "decl_name": "highest_weight_classification",
@@ -1720,7 +1720,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1161,
+      "line": 1162,
       "name": "theorem character_orthogonality",
       "kind": "theorem",
       "decl_name": "character_orthogonality",
@@ -1753,7 +1753,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1253,
+      "line": 1269,
       "name": "theorem gluonRep_dim",
       "kind": "theorem",
       "decl_name": "gluonRep_dim",
@@ -2260,13 +2260,13 @@
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 125,
+      "line": 128,
       "name": "theorem hilbertSchmidtNormSq_basis_independent",
       "kind": "theorem",
       "decl_name": "hilbertSchmidtNormSq_basis_independent",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The Hilbert-Schmidt norm is independent of the choice of orthonormal basis.  If {e_n} and {f_m} are two ONBs and \u2211_n \u2016Te_n\u2016\u00b2 < \u221e, then \u2211_m \u2016Tf_m\u2016\u00b2 < \u221e and the two sums are equal. This follows from Par",
       "strategy": "Apply Parseval's identity twice:",
       "reference": "Reed & Simon, Methods of Modern Math. Physics I, Thm VI.22",
@@ -2279,7 +2279,7 @@
         "transfer_positive"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T13:31:01.879752",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -2294,7 +2294,7 @@
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 149,
+      "line": 164,
       "name": "theorem hilbertSchmidt_isCompact",
       "kind": "theorem",
       "decl_name": "hilbertSchmidt_isCompact",
@@ -2328,7 +2328,7 @@
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 188,
+      "line": 203,
       "name": "theorem compactSelfAdjoint_spectralDecomp",
       "kind": "theorem",
       "decl_name": "compactSelfAdjoint_spectralDecomp",
@@ -2362,13 +2362,13 @@
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 215,
+      "line": 238,
       "name": "theorem positiveSelfAdjoint_sqrtExists",
       "kind": "theorem",
       "decl_name": "positiveSelfAdjoint_sqrtExists",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "From the spectral decomposition T = \u03a3 \u03bb_n |e_n\u27e9\u27e8e_n| (with \u03bb_n \u2265 0),",
       "reference": "Reed & Simon, Vol I, Thm VI.9",
@@ -2381,7 +2381,7 @@
         "transfer_positive"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T13:31:01.879761",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -2396,7 +2396,7 @@
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 247,
+      "line": 286,
       "name": "theorem continuousKernel_hilbertSchmidtNorm_finite",
       "kind": "theorem",
       "decl_name": "continuousKernel_hilbertSchmidtNorm_finite",
@@ -2532,13 +2532,13 @@
     },
     {
       "file": "PhysProof/Analysis/PerronFrobenius.lean",
-      "line": 400,
+      "line": 438,
       "name": "theorem perronFrobenius_gap",
       "kind": "theorem",
       "decl_name": "perronFrobenius_gap",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "From perronFrobenius_simpleLargestEigenvalue, \u03bb\u2080 is simple.",
       "reference": "Reed & Simon, Vol IV, Thm XIII.44",
@@ -2551,7 +2551,7 @@
         "transfer_positive"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T13:31:01.879777",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -3275,7 +3275,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 909,
+      "line": 1055,
       "name": "theorem hille_yosida_reverse",
       "kind": "theorem",
       "decl_name": "hille_yosida_reverse",
@@ -3308,7 +3308,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 936,
+      "line": 1082,
       "name": "theorem hille_yosida",
       "kind": "theorem",
       "decl_name": "hille_yosida",
@@ -3341,7 +3341,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1211,
+      "line": 1357,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
@@ -3830,13 +3830,85 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 215,
-      "name": "theorem constructSpectralPVM_represents",
+      "line": 210,
+      "name": "theorem constructSpectralPVM_domain_eq",
       "kind": "theorem",
-      "decl_name": "constructSpectralPVM_represents",
+      "decl_name": "constructSpectralPVM_domain_eq",
       "status": "open",
       "difficulty": "very-hard",
       "sorry_count": 1,
+      "description": "Domain equality for the constructed spectral PVM: D(T) = D(\u222b \u03bb dE_T(\u03bb)) where E_T is the pushforward PVM.  The domain of \u222b \u03bb dE_T(\u03bb) is {x | sup_n \u2016\u222b tfc(id,n) dE_T x\u2016 < \u221e}, which by change of variabl",
+      "strategy": "Show both domains are characterized by finiteness of",
+      "reference": "Reed & Simon Vol I, proof of Thm VIII.4",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 237,
+      "name": "theorem constructSpectralPVM_inner_eq",
+      "kind": "theorem",
+      "decl_name": "constructSpectralPVM_inner_eq",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Use the chain in the docstring. Key steps:",
+      "reference": "Reed & Simon Vol I, proof of Thm VIII.4",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 269,
+      "name": "theorem constructSpectralPVM_represents",
+      "kind": "theorem",
+      "decl_name": "constructSpectralPVM_represents",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
       "description": "",
       "strategy": "Use bounded_spectral_theorem for B = boundedTransform T hsa,",
       "reference": "Reed & Simon Vol I, proof of Thm VIII.4",
@@ -3850,7 +3922,7 @@
         "stones_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T13:31:01.879897",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -3865,22 +3937,23 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 259,
-      "name": "theorem proj_eq_of_represents",
+      "line": 335,
+      "name": "theorem scalarMeasure_diag_eq_of_represents",
       "kind": "theorem",
-      "decl_name": "proj_eq_of_represents",
+      "decl_name": "scalarMeasure_diag_eq_of_represents",
       "status": "open",
       "difficulty": "very-hard",
       "sorry_count": 1,
       "description": "",
-      "strategy": "Steps 1-5 as described in the docstring.",
-      "reference": "Reed & Simon Vol I, proof of Theorem VIII.6",
+      "strategy": "Three steps:",
+      "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
         "spectral_measure"
       ],
       "blocks": [
         "digital_physics",
+        "hilbert_schmidt",
         "mass_gap_def",
         "stones_thm"
       ],
@@ -3900,7 +3973,42 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 287,
+      "line": 370,
+      "name": "theorem proj_eq_of_represents",
+      "kind": "theorem",
+      "decl_name": "proj_eq_of_represents",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "Steps 1-5 as described in the docstring.",
+      "reference": "Reed & Simon Vol I, proof of Theorem VIII.6",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-24T13:31:01.879902",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 390,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -3935,7 +4043,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 329,
+      "line": 432,
       "name": "theorem spectral_theorem",
       "kind": "theorem",
       "decl_name": "spectral_theorem",
@@ -3970,7 +4078,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 590,
+      "line": 693,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -4005,7 +4113,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 781,
+      "line": 884,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -4040,7 +4148,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1127,
+      "line": 1230,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -4530,7 +4638,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1079,
+      "line": 1145,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -4565,13 +4673,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1154,
+      "line": 1259,
       "name": "theorem spectralGenerator_restriction",
       "kind": "theorem",
       "decl_name": "spectralGenerator_restriction",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "If x \u2208 D(generator), the limit lim_{t\u21920} (U(t)x-x)/(it) = y exists.",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -4585,7 +4693,7 @@
         "schrodinger"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T13:31:01.879983",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4600,7 +4708,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1197,
+      "line": 1359,
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
@@ -4635,7 +4743,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1333,
+      "line": 1386,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
@@ -4670,7 +4778,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1354,
+      "line": 1407,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
@@ -4705,7 +4813,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1493,
+      "line": 1546,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -4995,7 +5103,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": "2026-03-18T21:44:56.820297",
+      "last_attempt": "2026-03-24T13:31:01.880014",
       "last_attempt_notes": "sorry-free since session 038, scanner false positive fixed",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5426,7 +5534,112 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 682,
+      "line": 805,
+      "name": "theorem dispatchBlock_nonmatching",
+      "kind": "theorem",
+      "decl_name": "dispatchBlock_nonmatching",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Executing a non-matching dispatch block (idx \u2260 pc) is a no-op on the essential state. The dispatch prefix computes `match_flag = 0`, the conditional loop is skipped, and the block returns to cell 0 wi",
+      "strategy": "Unfold compileInstruction and compileDispatchPrefix.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_syntax"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gap_undecidability",
+        "kolmogorov_complexity"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 828,
+      "name": "theorem dispatchBlock_matching_halt",
+      "kind": "theorem",
+      "decl_name": "dispatchBlock_matching_halt",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Executing a matching halt dispatch block (idx = pc, instr = halt) clears cell 0 (running = 0) and cell 1 (pc = 0).",
+      "strategy": "Unfold compileInstruction and compileDispatchPrefix.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_syntax"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gap_undecidability",
+        "kolmogorov_complexity"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 850,
+      "name": "theorem dispatchBlock_matching_inc",
+      "kind": "theorem",
+      "decl_name": "dispatchBlock_matching_inc",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Executing a matching inc dispatch block correctly modifies the tape.",
+      "strategy": "Similar to halt case but with compileInc body.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_syntax"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gap_undecidability",
+        "kolmogorov_complexity"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 932,
       "name": "theorem singleStepSimulation",
       "kind": "theorem",
       "decl_name": "singleStepSimulation",
@@ -5461,7 +5674,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 727,
+      "line": 977,
       "name": "theorem haltSimulation",
       "kind": "theorem",
       "decl_name": "haltSimulation",
@@ -5496,14 +5709,84 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 751,
+      "line": 1110,
+      "name": "theorem bfMultiStep_bfMoveL",
+      "kind": "theorem",
+      "decl_name": "bfMultiStep_bfMoveL",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Execute `bfMoveL d` (for d > 0): moves the current cell's value to the cell `d` positions to the left. Zeroes the source cell, adds to the destination cell. Pointer position is unchanged. All other ce",
+      "strategy": "Each loop iteration consists of:",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_syntax"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gap_undecidability",
+        "kolmogorov_complexity"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 1181,
+      "name": "theorem finalization_preserves_cell0",
+      "kind": "theorem",
+      "decl_name": "finalization_preserves_cell0",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "The compile loop body decomposes into dispatch blocks + finalization.",
+      "strategy": "After bfRight 1 + bfClear + bfRight 3, pointer is at 4.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_syntax"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gap_undecidability",
+        "kolmogorov_complexity"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 1211,
       "name": "theorem haltSimulation_of_halt",
       "kind": "theorem",
       "decl_name": "haltSimulation_of_halt",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "Correctly-stated halt simulation: when RM halts via a `halt` instruction (not invalid PC), the compiled BF loop body clears cell 0 and the main loop exits.  This is the correct version of `haltSimulat",
+      "description": "",
       "strategy": "The dispatch block for index s.pc matches (match flag = 1),",
       "reference": "Standard compiler correctness",
       "estimated_lines": 0,
@@ -5531,7 +5814,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 902,
+      "line": 1385,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -6013,14 +6296,14 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 175,
+      "line": 287,
       "name": "theorem schmidt_decomposition_exists",
       "kind": "theorem",
       "decl_name": "schmidt_decomposition_exists",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "The bipartite state reconstructed from its Schmidt decomposition: |\u03a8\u27e9 = \u03a3\u1d62 \u03b1\u1d62 |s\u1d62\u27e9 \u2297 |e\u1d62\u27e9",
+      "description": "Every bipartite state in a finite-dimensional space has a Schmidt decomposition. This is the bipartite version of the SVD.",
       "strategy": "Use the singular value decomposition (SVD).",
       "reference": "Nielsen & Chuang (2000), Theorem 2.7",
       "estimated_lines": 0,
@@ -6046,7 +6329,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 219,
+      "line": 348,
       "name": "theorem envariance_equal_coefficients",
       "kind": "theorem",
       "decl_name": "envariance_equal_coefficients",
@@ -6079,7 +6362,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 302,
+      "line": 431,
       "name": "theorem born_rule_from_envariance",
       "kind": "theorem",
       "decl_name": "born_rule_from_envariance",
@@ -6112,7 +6395,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 345,
+      "line": 493,
       "name": "theorem quantum_darwinism_implies_born_rule",
       "kind": "theorem",
       "decl_name": "quantum_darwinism_implies_born_rule",
@@ -6281,13 +6564,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
-      "line": 164,
+      "line": 279,
       "name": "def quantumDiscord",
       "kind": "def",
       "decl_name": "quantumDiscord",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "\u03b4(S|F) = I(S:F) - J(S|F) where",
       "reference": "Ollivier & Zurek (2001); Henderson & Vedral (2001)",
@@ -6300,7 +6583,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T13:31:01.880146",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6315,13 +6598,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
-      "line": 180,
+      "line": 305,
       "name": "theorem quantumDiscord_nonneg",
       "kind": "theorem",
       "decl_name": "quantumDiscord_nonneg",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Quantum discord is non-negative.",
       "strategy": "J(S|F) \u2264 I(S:F) follows from the Holevo bound:",
       "reference": "Ollivier & Zurek (2001), Theorem 1",
@@ -6334,7 +6617,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T13:31:01.880151",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6349,7 +6632,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
-      "line": 261,
+      "line": 395,
       "name": "theorem strong_qd_implies_approx_sbs",
       "kind": "theorem",
       "decl_name": "strong_qd_implies_approx_sbs",
@@ -15351,7 +15634,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
@@ -15843,7 +16126,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Analysis/PerronFrobenius.lean",
@@ -15901,8 +16184,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
@@ -16418,7 +16701,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
@@ -16566,7 +16849,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
@@ -17359,7 +17642,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 4
+      "sorry_count": 9
     },
     {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
@@ -17857,8 +18140,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",

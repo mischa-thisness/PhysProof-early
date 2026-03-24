@@ -852,11 +852,12 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 9. **Difficulty calibration** — expected vs actual for each sorry touched
 10. **Files modified** — with line counts
 11. **How this connects to the mass gap** — one paragraph linking today's work to YM
+12. **What was strange or interesting** — one paragraph of what was found to strange or interesting, something that exhbits intelligence 
 
 **When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-24T10:05:59-06:00 -->
+<!-- Last updated: 2026-03-24T13:32:56-06:00 -->
 
 ## Current Project State
 
@@ -864,31 +865,32 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 115
-- Done: 327 (genuine proofs)
+- Open: 114
+- Done: 336 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 115
+- Ready: 114
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `simultaneous_diag_commuting_hermitian` — session 090
+- `perronFrobenius_gap` — session 090
+- `hilbertSchmidtNormSq_basis_independent` — session 090
+- `positiveSelfAdjoint_sqrtExists` — session 090
+- `quantumDiscord` — session 090
+- `quantumDiscord_nonneg` — session 090
+- `spectralGenerator_restriction` — session 090
 - `annihilationOnPiTensor_respects` — session 088
 - `exists_maximizing_seq` — session 088
 - `eigenvector_from_maximizing_seq` — session 088
 - `pointer_states_minimize_entropy` — session 088
 - `predictabilitySieveEntropy` — session 088
-- `born_rule_from_algorithmic_probability` — session 088
-- `continuousKernel_hilbertSchmidtNorm_finite` — session 087
-- `hilbertSchmidt_isCompact` — session 087
-- `asymptotic_freedom_SUN` — session 087
-- `schwinger_two_point_decay` — session 087
-- `cluster_expansion_convergence` — session 087
-- `cluster_expansion_exponentialDecay` — session 087
 
 ### Sessions Completed
-       89 sessions
+       90 sessions
 
 ### Next Priority
-1. `simultaneous_diag_commuting_hermitian` — use Approach B (sequential diag + off-diagonal vanishing from commutativity)
-2. `spectral_theorem` — connect existing bounded transform infrastructure to the statement
-3. `singleStepSimulation` (TuringComplete) — tape-level dispatch tracing
+1. **`unitary_diag`** — now unblocked by `simultaneous_diag`. Needs Hermitian decomposition U=(U+U*)/2+i(U*-U)/2 and unit-circle eigenvalue extraction.
+2. **`hille_yosida_forward` surjectivity** — all prerequisites proved (dissipativity, norm bound, injectivity). Need closed range + dense range argument.
+3. **`singleStepSimulation`** — dispatch block tracing. The infrastructure (bfClear, bfRight/Left, concat) is now in place.
+4. **`constructSpectralPVM_domain_eq/inner_eq`** — targeted leaf sorry

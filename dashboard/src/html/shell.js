@@ -3178,124 +3178,195 @@ function renderSysmetricsWidget() {
   var latest = samples[samples.length - 1];
   var ageMs = latest.received_at ? Date.now() - new Date(latest.received_at).getTime() : 999999;
   var stale = ageMs > 60000;
-  if (stale && ageMs > 300000) return ''; // hide if >5 min stale
+  if (stale && ageMs > 300000) return '';
 
-  // Extract time series for sparklines
+  // Time series
   var cpuSeries = samples.map(function(s) { return s.cpu_avg || 0; });
-  var memSeries = samples.map(function(s) { return s.mem_pct || 0; });
   var loadSeries = samples.map(function(s) { return (s.load && s.load[0]) || 0; });
-  var leanRssSeries = samples.map(function(s) { return s.lean_rss_gb || 0; });
+  var wattsSeries = samples.map(function(s) { return s.pkg_watts || 0; });
+  var tempSeries = samples.map(function(s) { return s.cpu_temp || 0; });
 
   var staleClass = stale ? ' gauge-stale' : '';
-  var cpuColor = latest.cpu_avg > 80 ? 'var(--red)' : latest.cpu_avg > 50 ? 'var(--amber)' : 'var(--green)';
-  var memColor = latest.mem_pct > 85 ? 'var(--red)' : latest.mem_pct > 60 ? 'var(--amber)' : 'var(--green)';
-
-  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? 'var(--red)' : 'var(--ant-cargo)';
-  var leanCountSeries = samples.map(function(s) { return s.lean_count || 0; });
+  var cores = (latest.cpu_per && latest.cpu_per.length) || latest.cpu_count || 0;
   var building = latest.lake_building;
   var leanActive = latest.lean_count > 0;
 
-  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? 'var(--red)' : 'var(--ant-cargo)';
-  var building = latest.lake_building;
-  var leanActive = latest.lean_count > 0;
+  // Severity: value against warn/crit thresholds, returns base or escalated color
+  function sev(val, warn, crit, base) {
+    if (val >= crit) return 'var(--red)';
+    if (val >= warn) return 'var(--amber)';
+    return base;
+  }
 
-  var loadColor = (latest.load && latest.load[0] > latest.cpu_count) ? 'var(--red)' : 'var(--ant-cargo)';
-  var building = latest.lake_building;
-  var leanActive = latest.lean_count > 0;
-  var leanColor = building ? 'var(--green)' : leanActive ? 'var(--blue)' : 'var(--text3)';
-  var cores = (latest.cpu_per && latest.cpu_per.length) || 0;
+  // Row accent colors — one hue family per row for visual cohesion
+  var C = 'var(--cyan)';   // CPU row
+  var M = 'var(--green)';  // Memory row
+  var IO = 'var(--text3)'; // I/O row
 
   var html = '<div class="sysmetrics-widget' + staleClass + '">';
 
-  // Row 1: Lean status dot+label | CPU sparkline | MEM bar | LOAD
+  // ── ROW 1: CPU ──────────────────────────────────────────
   html += '<div class="sysmetrics-row">';
-  // Lean indicator — left anchor
-  html += '<span style="display:flex;align-items:center;gap:5px;flex-shrink:0;margin-right:4px">';
-  if (building) {
-    html += '<span class="sysmetrics-dot sysmetrics-dot-active"></span>'
-      + '<span class="sysmetrics-label" style="color:var(--ant-cargo);min-width:0;font-size:9px">LAKE BUILD</span>';
-  } else if (leanActive) {
-    html += '<span class="sysmetrics-dot sysmetrics-dot-lean"></span>'
-      + '<span class="sysmetrics-label" style="color:var(--blue);min-width:0;font-size:9px">LEAN ACTIVE</span>';
-  } else {
-    html += '<span class="sysmetrics-dot sysmetrics-dot-idle"></span>'
-      + '<span class="sysmetrics-label" style="min-width:0;opacity:0.35;font-size:9px">LEAN IDLE</span>';
-  }
-  if (leanActive) {
-    html += '<span class="sysmetrics-val" style="color:' + leanColor + '">'
-      + latest.lean_count + ' procs</span>'
-      + '<span class="sysmetrics-val" style="color:' + leanColor + '">'
-      + latest.lean_rss_gb + ' GB</span>';
-  }
-  html += '</span>';
-  // Claude agent indicator — show worktree agents (proof workers) prominently
-  var worktreeCount = latest.worktree_agents || 0;
-  var terminalCount = (latest.claude_agents || 0) - worktreeCount;
-  if (terminalCount < 0) terminalCount = 0;
-  var agentCount = latest.claude_agents || 0;
-  if (agentCount > 0) {
-    html += '<span style="display:flex;align-items:center;gap:4px;flex-shrink:0;margin-right:4px">'
-      + '<span class="sysmetrics-dot sysmetrics-dot-agents"></span>';
-    if (worktreeCount > 0) {
-      html += '<span class="sysmetrics-val" style="color:var(--status-done)">' + worktreeCount + ' worker' + (worktreeCount > 1 ? 's' : '') + '</span>';
-    }
-    if (terminalCount > 0) {
-      html += '<span class="sysmetrics-val" style="color:var(--text3)">' + terminalCount + ' terminal' + (terminalCount > 1 ? 's' : '') + '</span>';
-    }
-    html += '<span class="sysmetrics-val" style="color:var(--text3)">' + (latest.claude_rss_gb || 0) + ' GB</span>'
-      + '</span>';
-  }
-  // System stats — fill remaining space
-  html += '<div class="sysmetrics-cell">'
-    + '<span class="sysmetrics-label">CPU</span>'
-    + sparklineSvg(cpuSeries, 80, 14, cpuColor)
-    + '<span class="sysmetrics-val" style="color:' + cpuColor + '">' + latest.cpu_avg + '%</span>'
-    + '</div>'
-    + '<div class="sysmetrics-cell">'
-    + '<span class="sysmetrics-label">MEM</span>'
-    + '<div class="sysmetrics-bar"><div class="context-meter-fill" style="width:' + latest.mem_pct + '%;background:' + memColor + '"></div></div>'
-    + '<span class="sysmetrics-val" style="color:' + memColor + '">' + latest.mem_used_gb + '/' + latest.mem_total_gb + 'G</span>'
-    + '</div>'
-    + '<div class="sysmetrics-cell">'
-    + '<span class="sysmetrics-label">LOAD</span>'
-    + sparklineSvg(loadSeries, 80, 14, loadColor)
-    + '<span class="sysmetrics-val" style="color:' + loadColor + '">'
-    + (latest.load ? latest.load[0] : '--') + '/' + cores
-    + '</span>'
-    + '</div>'
-    + '</div>';
 
-  // Module tags row (if compiling)
-  var moduleTags = [];
-  if (latest.lean_procs && latest.lean_procs.length > 0) {
-    latest.lean_procs.slice(0, 6).forEach(function(lp) {
-      if (lp.module) { var parts = lp.module.split('.'); var short = parts.slice(-3).join('.'); moduleTags.push({ label: short, title: lp.module + ' | PID ' + lp.pid + ' | ' + lp.rss_mb + ' MB' }); }
-    });
-  } else if (latest.lake_procs && latest.lake_procs.length > 0) {
-    latest.lake_procs.slice(0, 6).forEach(function(lp) {
-      if (lp.module) { var parts = lp.module.split('.'); var short = parts.slice(-3).join('.'); moduleTags.push({ label: short, title: lp.module + ' | lake build (PID ' + lp.pid + ')' }); }
-    });
-  }
-  if (moduleTags.length > 0) {
-    html += '<div class="sysmetrics-row" style="gap:4px;flex-wrap:wrap">';
-    moduleTags.forEach(function(t) {
-      html += '<span class="sysmetrics-module" title="' + esc(t.title) + '">' + esc(t.label) + '</span>';
-    });
-    html += '</div>';
-  }
-  // Row 2: core heatmap
-  html += '<div class="sysmetrics-row" style="gap:2px">';
   // Core heatmap
-  html += '<span class="sysmetrics-label" style="margin-right:2px;flex-shrink:0;min-width:0">' + cores + ' cores</span>';
+  html += '<span class="sysm-group" style="gap:2px">';
+  html += '<span class="sysmetrics-label" style="color:' + C + '">' + cores + ' CORES</span>';
   if (latest.cpu_per && latest.cpu_per.length > 1) {
     latest.cpu_per.forEach(function(pct) {
-      var r = pct > 80 ? 226 : pct > 50 ? 186 : pct > 20 ? 29 : 40;
-      var g = pct > 80 ? 75 : pct > 50 ? 117 : pct > 20 ? 158 : 60;
-      var b = pct > 80 ? 74 : pct > 50 ? 23 : pct > 20 ? 117 : 60;
-      html += '<div class="sysmetrics-core" style="background:rgb(' + r + ',' + g + ',' + b + ')" title="Core ' + pct + '%"></div>';
+      var r, g, b;
+      if (pct > 80)      { r = 226; g = 75;  b = 74; }   // red
+      else if (pct > 50) { r = 186; g = 117; b = 23; }   // amber
+      else               { r = 30;  g = Math.round(80 + pct * 1.4); b = Math.round(100 + pct * 1.3); } // cyan scale
+      html += '<div class="sysmetrics-core" style="background:rgb(' + r + ',' + g + ',' + b + ')" title="' + pct + '%"></div>';
     });
   }
-  // Kernel + uptime
+  html += '</span>';
+
+  // CPU usage
+  var cpuColor = sev(latest.cpu_avg, 50, 80, C);
+  html += '<div class="sysmetrics-cell">'
+    + '<span class="sysmetrics-label" style="color:' + C + '">USAGE</span>'
+    + sparklineSvg(cpuSeries, 80, 14, cpuColor)
+    + '<span class="sysmetrics-val" style="color:' + cpuColor + '">' + latest.cpu_avg + '%</span>'
+    + '</div>';
+
+  // CPU watts
+  if (latest.pkg_watts != null) {
+    var wattsColor = sev(latest.pkg_watts, 80, 130, C);
+    html += '<div class="sysmetrics-cell">'
+      + '<span class="sysmetrics-label" style="color:' + C + '">WATT</span>'
+      + sparklineSvg(wattsSeries, 60, 14, wattsColor)
+      + '<span class="sysmetrics-val" style="color:' + wattsColor + '">' + latest.pkg_watts + 'W</span>'
+      + '</div>';
+  }
+
+  // CPU temp
+  if (latest.cpu_temp != null) {
+    var tempColor = sev(latest.cpu_temp, 185, 210, C);
+    html += '<div class="sysmetrics-cell">'
+      + '<span class="sysmetrics-label" style="color:' + C + '">TEMP</span>'
+      + sparklineSvg(tempSeries, 60, 14, tempColor)
+      + '<span class="sysmetrics-val" style="color:' + tempColor + '">' + latest.cpu_temp + '\u00b0F</span>'
+      + '</div>';
+  }
+
+  html += '</div>';
+
+  // ── ROW 2: MEMORY & LOAD ───────────────────────────────
+  html += '<div class="sysmetrics-row">';
+
+  // Lean/Lake status + memory
+  var leanLabelColor = building ? 'var(--ant-cargo)' : leanActive ? M : 'var(--text3)';
+  html += '<span class="sysm-group">';
+  if (building) {
+    html += '<span class="sysmetrics-dot sysmetrics-dot-active"></span>'
+      + '<span class="sysmetrics-label" style="color:var(--ant-cargo);min-width:0">LAKE BUILD</span>';
+  } else if (leanActive) {
+    html += '<span class="sysmetrics-dot sysmetrics-dot-lean"></span>'
+      + '<span class="sysmetrics-label" style="color:' + M + ';min-width:0">LEAN ACTIVE</span>';
+  } else {
+    html += '<span class="sysmetrics-dot sysmetrics-dot-idle"></span>'
+      + '<span class="sysmetrics-label" style="min-width:0;opacity:0.35">LEAN IDLE</span>';
+  }
+  if (leanActive) {
+    html += '<span class="sysmetrics-val" style="color:' + leanLabelColor + '">'
+      + latest.lean_count + ' procs (' + latest.lean_rss_gb + 'G)</span>';
+  }
+  html += '</span>';
+
+  // Claude agents + memory
+  var worktreeCount = latest.worktree_agents || 0;
+  var terminalCount = Math.max(0, (latest.claude_agents || 0) - worktreeCount);
+  if (latest.claude_agents > 0) {
+    html += '<span class="sysm-group">'
+      + '<span class="sysmetrics-dot sysmetrics-dot-agents"></span>';
+    var agentParts = [];
+    if (worktreeCount > 0) agentParts.push(worktreeCount + ' worker' + (worktreeCount > 1 ? 's' : ''));
+    if (terminalCount > 0) agentParts.push(terminalCount + ' terminal' + (terminalCount > 1 ? 's' : ''));
+    html += '<span class="sysmetrics-val" style="color:' + M + '">' + agentParts.join(', ')
+      + ' (' + (latest.claude_rss_gb || 0) + 'G)</span>'
+      + '</span>';
+  }
+
+  // MEM bar
+  var memColor = sev(latest.mem_pct, 60, 85, M);
+  html += '<div class="sysmetrics-cell">'
+    + '<span class="sysmetrics-label" style="color:' + M + '">MEM</span>'
+    + '<div class="sysmetrics-bar"><div class="context-meter-fill" style="width:' + latest.mem_pct + '%;background:' + memColor + '"></div></div>'
+    + '<span class="sysmetrics-val" style="color:' + memColor + '">' + latest.mem_used_gb + '/' + latest.mem_total_gb + 'G</span>'
+    + '</div>';
+
+  // SWAP bar
+  if (latest.swap_total_gb > 0 || latest.swap_used_gb > 0) {
+    var swapPct = latest.swap_total_gb > 0 ? (latest.swap_used_gb / latest.swap_total_gb * 100) : 0;
+    var swapColor = sev(swapPct, 25, 75, M);
+    html += '<div class="sysmetrics-cell">'
+      + '<span class="sysmetrics-label" style="color:' + M + '">SWAP</span>'
+      + '<div class="sysmetrics-bar"><div class="context-meter-fill" style="width:' + swapPct + '%;background:' + swapColor + '"></div></div>'
+      + '<span class="sysmetrics-val" style="color:' + swapColor + '">' + (latest.swap_used_gb || 0) + '/' + (latest.swap_total_gb || 0) + 'G</span>'
+      + '</div>';
+  }
+
+  // LOAD
+  var loadNorm = cores > 0 ? (latest.load ? latest.load[0] / cores * 100 : 0) : 0;
+  var loadColor = sev(loadNorm, 75, 100, M);
+  html += '<div class="sysmetrics-cell">'
+    + '<span class="sysmetrics-label" style="color:' + M + '">LOAD</span>'
+    + sparklineSvg(loadSeries, 60, 14, loadColor)
+    + '<span class="sysmetrics-val" style="color:' + loadColor + '">'
+    + (latest.load ? latest.load[0] : '--') + '/' + cores + '</span>'
+    + '</div>';
+
+  html += '</div>';
+
+  // ── ROW 3: I/O, BUILD, SYSTEM ──────────────────────────
+  html += '<div class="sysmetrics-row">';
+
+  // Disk I/O
+  if (latest.disk_read_mbs != null || latest.disk_write_mbs != null) {
+    var readMb = latest.disk_read_mbs || 0;
+    var writeMb = latest.disk_write_mbs || 0;
+    var diskMax = Math.max(readMb, writeMb);
+    var diskColor = sev(diskMax, 200, 500, IO);
+    html += '<div class="sysmetrics-cell" style="flex:0 1 auto">'
+      + '<span class="sysmetrics-label" style="color:' + IO + '">DISK</span>'
+      + '<span class="sysmetrics-val" style="color:' + diskColor + '">R:' + readMb + ' W:' + writeMb + ' MB/s</span>'
+      + '</div>';
+  }
+
+  // Build progress (module count during lake build)
+  if (building && latest.lake_count > 0) {
+    html += '<div class="sysmetrics-cell" style="flex:0 1 auto">'
+      + '<span class="sysmetrics-label" style="color:var(--ant-cargo)">BUILD</span>'
+      + '<span class="sysmetrics-val" style="color:var(--ant-cargo)">' + latest.lake_count + ' module' + (latest.lake_count > 1 ? 's' : '') + '</span>'
+      + '</div>';
+  }
+
+  // Longest-running lean proc (flags stuck compilations)
+  if (latest.lean_procs && latest.lean_procs.length > 0) {
+    var longest = 0;
+    var longestMod = '';
+    latest.lean_procs.forEach(function(lp) {
+      var el = lp.elapsed_s || 0;
+      if (el > longest) { longest = el; longestMod = lp.module || ''; }
+    });
+    if (longest > 5) {
+      var lMin = Math.floor(longest / 60);
+      var lSec = Math.round(longest % 60);
+      var longStr = lMin > 0 ? lMin + 'm' + (lSec < 10 ? '0' : '') + lSec + 's' : lSec + 's';
+      var longColor = sev(longest, 120, 300, IO);
+      html += '<div class="sysmetrics-cell" style="flex:0 1 auto">'
+        + '<span class="sysmetrics-label" style="color:' + IO + '">LONGEST</span>'
+        + '<span class="sysmetrics-val" style="color:' + longColor + '">' + longStr + '</span>';
+      if (longestMod) {
+        var parts = longestMod.split('.'); var shortMod = parts.slice(-2).join('.');
+        html += '<span class="sysmetrics-val" style="color:var(--text3);font-weight:400;font-size:8px">' + esc(shortMod) + '</span>';
+      }
+      html += '</div>';
+    }
+  }
+
+  // Kernel + uptime (right-aligned)
   var uptimeStr = '';
   if (latest.uptime) {
     var us = latest.uptime;
@@ -3304,35 +3375,38 @@ function renderSysmetricsWidget() {
     var um = Math.floor(us / 60);
     uptimeStr = (ud > 0 ? ud + 'd ' : '') + uh + 'h ' + um + 'm';
   }
-  html += '<span style="margin-left:8px;display:flex;align-items:center;gap:6px;flex-shrink:0;color:var(--text3);font-size:8px">';
-  if (latest.kernel) {
-    html += '<span>' + esc(latest.kernel) + '</span>';
+  if (latest.kernel || uptimeStr) {
+    html += '<span class="sysm-right">';
+    if (latest.kernel) html += '<span>' + esc(latest.kernel) + '</span>';
+    if (uptimeStr) html += '<span>up ' + esc(uptimeStr) + '</span>';
+    html += '</span>';
   }
-  if (uptimeStr) {
-    html += '<span>up ' + esc(uptimeStr) + '</span>';
-  }
-  html += '</span>';
-  // CPU wattage (RAPL)
-  if (latest.pkg_watts != null) {
-    var wattsSeries = samples.map(function(s) { return s.pkg_watts || 0; });
-    var wattsColor = latest.pkg_watts > 60 ? 'var(--red)' : latest.pkg_watts > 35 ? 'var(--amber)' : 'var(--ant-cargo)';
-    html += '<div class="sysmetrics-cell" style="margin-left:12px">'
-      + '<span class="sysmetrics-label">CPU</span>'
-      + sparklineSvg(wattsSeries, 15, 14, wattsColor)
-      + '<span class="sysmetrics-val" style="color:' + wattsColor + '">' + latest.pkg_watts + 'W</span>'
-      + '</div>';
-  }
-  // CPU temperature
-  if (latest.cpu_temp != null) {
-    var tempSeries = samples.map(function(s) { return s.cpu_temp || 0; });
-    var tempColor = latest.cpu_temp > 194 ? 'var(--red)' : latest.cpu_temp > 167 ? 'var(--amber)' : 'var(--ant-cargo)';
-    html += '<div class="sysmetrics-cell" style="margin-left:12px">'
-      + '<span class="sysmetrics-label">TEMP</span>'
-      + sparklineSvg(tempSeries, 15, 14, tempColor)
-      + '<span class="sysmetrics-val" style="color:' + tempColor + '">' + latest.cpu_temp + '\\u00b0F</span>'
-      + '</div>';
-  }
+
   html += '</div>';
+
+  // ── ROW 4: Active proofs (module tags) ──────────────────
+  var moduleTags = [];
+  var procs = (latest.lean_procs && latest.lean_procs.length > 0) ? latest.lean_procs
+    : (latest.lake_procs && latest.lake_procs.length > 0) ? latest.lake_procs : [];
+  procs.slice(0, 8).forEach(function(lp) {
+    if (lp.module) {
+      var parts = lp.module.split('.');
+      var short = parts.slice(-3).join('.');
+      var title = lp.module + (lp.pid ? ' | PID ' + lp.pid : '') + (lp.rss_mb ? ' | ' + lp.rss_mb + ' MB' : '');
+      if (lp.elapsed_s) {
+        var em = Math.floor(lp.elapsed_s / 60); var es = Math.round(lp.elapsed_s % 60);
+        title += ' | ' + (em > 0 ? em + 'm' + es + 's' : es + 's');
+      }
+      moduleTags.push({ label: short, title: title });
+    }
+  });
+  if (moduleTags.length > 0) {
+    html += '<div class="sysmetrics-row sysmetrics-tags">';
+    moduleTags.forEach(function(t) {
+      html += '<span class="sysmetrics-module" title="' + esc(t.title) + '">' + esc(t.label) + '</span>';
+    });
+    html += '</div>';
+  }
 
   html += '</div>';
   return html;
@@ -3450,7 +3524,7 @@ function renderLiveView() {
     + '</div>'
     + renderSysmetricsWidget()
     + '<div id="event-filters" style="padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border)">'
-    + ['all','proved','insight','hypothesis','reasoning','strategy','attempt','error','code','build','session','milestone'].map(function(f) {
+    + ['all','proved','discovery','insight','pivot','strategy','stuck','error','build','milestone'].map(function(f) {
         var fc = TYPE_COLORS[f] || 'var(--text3)';
         return '<button class="nav-link event-filter-btn' + (f === 'all' ? ' active' : '') + '" data-filter="' + f + '" style="font-size:8px;padding:2px 8px' + (f !== 'all' ? ';border-color:' + fc + '44' : '') + '">' + f + '</button>';
       }).join('')
@@ -3462,7 +3536,7 @@ function renderLiveView() {
     + '</div>'
     + '<div id="event-list">'
     + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
-    + evts.slice(0, 300).map(function(e) {
+    + evts.slice(0, 1000).map(function(e) {
         var isInfra = e.type === 'sysmetrics' || e.type === 'context' || e.type === 'limits';
         return '<div class="event ev-' + esc(e.type) + (isInfra ? ' ev-infra' : '') + '" style="' + (isInfra ? 'display:none' : '') + '">'
           + '<div class="event-top">'
@@ -3528,7 +3602,6 @@ function renderLiveView() {
     var filter = activeBtn ? activeBtn.getAttribute('data-filter') : 'all';
     var showInfra = infraToggle && infraToggle.checked;
     var eventEls = document.querySelectorAll('#event-list .event');
-    var reasoningTypes = ['pivot','discovery','translation','counterexample','dependency','difficulty_revision','axiom_alarm','pattern'];
     eventEls.forEach(function(el) {
       var cls = el.className || '';
       var isInfra = cls.indexOf('ev-infra') >= 0;
@@ -3536,10 +3609,8 @@ function renderLiveView() {
       if (isInfra && !showInfra) { el.style.display = 'none'; return; }
       if (filter === 'all') { el.style.display = ''; return; }
       var match = false;
-      if (filter === 'session') {
-        match = cls.indexOf('ev-session_start') >= 0 || cls.indexOf('ev-session_end') >= 0;
-      } else if (filter === 'reasoning') {
-        match = reasoningTypes.some(function(rt) { return cls.indexOf('ev-' + rt) >= 0; });
+      if (filter === 'milestone') {
+        match = cls.indexOf('ev-milestone') >= 0 || cls.indexOf('ev-session_start') >= 0 || cls.indexOf('ev-session_end') >= 0;
       } else {
         match = cls.indexOf('ev-' + filter) >= 0;
       }

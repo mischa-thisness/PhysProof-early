@@ -518,11 +518,13 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .sysmetrics-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 .sysmetrics-dot-active { background: var(--ant-cargo); box-shadow: 0 0 43px 4px var(--ant-cargo); animation: pulse-build 2s ease-in-out infinite; overflow: visible; position: relative; z-index: 1; }
 .sysmetrics-dot-agents { background: var(--green); box-shadow: 0 0 4px color-mix(in srgb, var(--green) 53%, transparent); }
-.sysmetrics-dot-lean { background: var(--blue); box-shadow: 0 0 3px color-mix(in srgb, var(--blue) 40%, transparent); }
+.sysmetrics-dot-lean { background: var(--green); box-shadow: 0 0 3px color-mix(in srgb, var(--green) 40%, transparent); }
 .sysmetrics-dot-idle { background: var(--text3); opacity: 0.3; }
 @keyframes pulse-build { 0%,100% { opacity:1; box-shadow: 0 0 43px 4px var(--ant-cargo); } 50% { opacity:0.7; box-shadow: 0 0 20px 2px var(--ant-cargo); } }
-.sysmetrics-modules { display: inline-flex; gap: 4px; flex-wrap: wrap; }
-.sysmetrics-module { font-size: 8px; padding: 1px 5px; background: color-mix(in srgb, var(--blue) 8%, transparent); border: 1px solid color-mix(in srgb, var(--blue) 19%, transparent); border-radius: 3px; color: var(--sysmetrics-module-text); white-space: nowrap; }
+.sysm-group { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; margin-right: 4px; }
+.sysm-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; color: var(--text3); font-size: 8px; }
+.sysmetrics-tags { gap: 4px; flex-wrap: wrap; }
+.sysmetrics-module { font-size: 8px; padding: 1px 5px; background: color-mix(in srgb, var(--cyan) 8%, transparent); border: 1px solid color-mix(in srgb, var(--cyan) 19%, transparent); border-radius: 3px; color: var(--sysmetrics-module-text); white-space: nowrap; }
 .event { padding: 10px 16px; border-bottom: 1px solid color-mix(in srgb, var(--heading-color) 2%, transparent); transition: background .15s; }
 .event:hover { background: color-mix(in srgb, var(--heading-color) 1%, transparent); }
 .event-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }

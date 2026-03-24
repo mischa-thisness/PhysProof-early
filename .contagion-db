@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-24T10:05:58.970528",
+  "generated": "2026-03-24T13:32:56.260464",
   "stats": {
-    "sorry_definitions": 31,
-    "total_downstream_poisoned": 45,
-    "critical": 0,
-    "high": 3,
-    "medium": 18,
+    "sorry_definitions": 30,
+    "total_downstream_poisoned": 46,
+    "critical": 1,
+    "high": 2,
+    "medium": 17,
     "low": 10
   },
   "chains": [
@@ -14,20 +14,20 @@
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
       "line": 221,
       "kind": "def",
-      "direct_users": 10,
-      "downstream_poisoned": 10,
-      "severity": "high",
+      "direct_users": 13,
+      "downstream_poisoned": 13,
+      "severity": "critical",
       "direct_user_names": [
+        "hilbertSchmidtNormSq_basis_independent",
         "adjoint_isClosed",
         "IsSelfAdjoint.isClosed",
         "le_adjoint_adjoint",
         "for",
         "extensionality,",
+        "eigenvalues_gram_nonneg",
+        "inner_gram_eigenvectors",
         "expectationValue_real",
-        "isCompatible",
-        "timeEvolution_unitary",
-        "schrodinger_unitarity",
-        "stationary_states_orthogonal"
+        "isCompatible"
       ]
     },
     {
@@ -109,19 +109,6 @@
       "direct_user_names": [
         "bounded_spectral_theorem",
         "for"
-      ]
-    },
-    {
-      "name": "quantumDiscord",
-      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
-      "line": 164,
-      "kind": "def",
-      "direct_users": 2,
-      "downstream_poisoned": 2,
-      "severity": "medium",
-      "direct_user_names": [
-        "quantumDiscord_nonneg",
-        "sbs_born_probabilities"
       ]
     },
     {
