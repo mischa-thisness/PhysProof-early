@@ -1068,6 +1068,72 @@ theorem spectralUnitaryGroup_strong_continuity
   apply hδ
   rwa [dist_zero_right, Real.norm_eq_abs]
 
+-- ============================================================
+-- Generator symmetry (moved here to enable algebraic proof of
+-- spectralGenerator_restriction)
+-- ============================================================
+
+/-- The generator of a strongly continuous unitary group is symmetric:
+⟨Ax, y⟩ = ⟨x, Ay⟩ for all x, y in the domain of the generator.
+
+This follows from unitarity: ⟨U(t)x, y⟩ = ⟨x, U(-t)y⟩, which gives
+⟨(U(t)x - x)/(it), y⟩ = ⟨x, (U(-t)y - y)/(it)⟩ (after conjugation
+of the scalar). Taking t → 0 through nonzero values, the LHS tends to
+⟨Ax, y⟩ and the RHS tends to ⟨x, Ay⟩ (using a substitution s = -t). -/
+theorem StronglyContUnitaryGroup.generator_isSymmetric
+    (G : StronglyContUnitaryGroup H) :
+    (StronglyContUnitaryGroup.generator G).IsSymmetric := by
+  set A := G.generator
+  intro x y
+  have hx_spec := x.property.choose_spec
+  have hy_spec := y.property.choose_spec
+  have hkey : ∀ (t : ℝ),
+      @inner ℂ H _ (((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm (↑x : H) - (↑x : H))) (↑y : H) =
+      @inner ℂ H _ (↑x : H)
+        (((↑(-t) : ℂ) * Complex.I)⁻¹ •
+          ((G.U (-t)).toClm (↑y : H) - (↑y : H))) := by
+    intro t
+    simp only [inner_smul_left, inner_smul_right]
+    have hinner : @inner ℂ H _ ((G.U t).toClm (↑x : H) - (↑x : H)) (↑y : H) =
+        @inner ℂ H _ (↑x : H) ((G.U (-t)).toClm (↑y : H) - (↑y : H)) := by
+      rw [inner_sub_left, inner_sub_right]
+      rw [G.inner_unitaryGroup_neg t (↑x : H) (↑y : H)]
+    rw [hinner]
+    congr 1
+    rw [map_inv₀, map_mul, Complex.conj_ofReal, Complex.conj_I]
+    simp only [neg_mul, Complex.ofReal_neg]
+    ring
+  have h1 : Filter.Tendsto
+      (fun t : ℝ => @inner ℂ H _
+        (((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm (↑x : H) - (↑x : H))) (↑y : H))
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
+      (nhds (@inner ℂ H _ (A.toFun x) (↑y : H))) :=
+    Filter.Tendsto.inner hx_spec tendsto_const_nhds
+  have h2 : Filter.Tendsto
+      (fun t : ℝ => @inner ℂ H _ (↑x : H)
+        (((↑(-t) : ℂ) * Complex.I)⁻¹ • ((G.U (-t)).toClm (↑y : H) - (↑y : H))))
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
+      (nhds (@inner ℂ H _ (↑x : H) (A.toFun y))) := by
+    have hcomp : Filter.Tendsto (fun t : ℝ =>
+        ((↑(-t) : ℂ) * Complex.I)⁻¹ • ((G.U (-t)).toClm (↑y : H) - (↑y : H)))
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
+        (nhds (A.toFun y)) := by
+      have hneg : Filter.Tendsto (fun t : ℝ => -t) (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
+          (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) := by
+        apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
+        · show Filter.Tendsto (fun t : ℝ => -t) (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds (0 : ℝ))
+          have : Filter.Tendsto (fun t : ℝ => -t) (nhds (0 : ℝ)) (nhds (0 : ℝ)) := by
+            have := continuous_neg.tendsto (0 : ℝ)
+            simpa [neg_zero] using this
+          exact this.mono_left nhdsWithin_le_nhds
+        · exact eventually_nhdsWithin_of_forall fun t ht => by
+            simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at ht ⊢
+            exact neg_ne_zero.mpr ht
+      exact hy_spec.comp hneg
+    exact Filter.Tendsto.inner tendsto_const_nhds hcomp
+  simp_rw [hkey] at h1
+  exact tendsto_nhds_unique h1 h2
+
 /-- The generator of U(t) = ∫ e^{iλt} dE(λ) extends A.
 
 For x ∈ D(A), the difference quotient (U(t)x - x)/(it) converges to Ax:
@@ -1140,48 +1206,144 @@ theorem spectralGenerator_extends (E : SpectralMeasure A hsa)
   -- Construct the graph membership witness
   exact ⟨⟨x, hx_gen⟩, Prod.ext rfl h_gen_val⟩
 
+/-- The adjoint domain is contravariant under operator extension.
+
+If B extends A (graph(A) ⊆ graph(B)), then D(B*) ⊆ D(A*). This is because
+membership in D(B*) requires the inner product identity to hold for ALL
+x ∈ D(B), which is a stronger condition than for all x ∈ D(A) ⊆ D(B).
+
+This is a standard fact in unbounded operator theory. See Reed & Simon Vol. I,
+the discussion after Definition VIII.1. -/
+theorem adjointDomain_antitone_of_extension {S T : UnboundedOperator H}
+    (hext : T.IsExtensionOf S) :
+    (T.adjointDomain : Set H) ⊆ (S.adjointDomain : Set H) := by
+  intro y hy
+  -- hy : y ∈ T.adjointDomain, i.e., ∃ z, ∀ x ∈ D(T), ⟨y, Tx⟩ = ⟨z, x⟩
+  obtain ⟨z, hz⟩ := hy
+  -- Show y ∈ S.adjointDomain: ∃ z, ∀ x ∈ D(S), ⟨y, Sx⟩ = ⟨z, x⟩
+  refine ⟨z, fun x => ?_⟩
+  -- x ∈ D(S), so (↑x, S.toFun x) ∈ graph(S) ⊆ graph(T) by hext
+  have hx_in_T : (↑x, S.toFun x) ∈ (T.graph : Set (H × H)) :=
+    hext ⟨x, rfl⟩
+  obtain ⟨⟨x', hx'⟩, hpair⟩ := hx_in_T
+  -- hpair : (↑⟨x', hx'⟩, T.toFun ⟨x', hx'⟩) = (↑x, S.toFun x)
+  have hx_eq : x' = (↑x : H) := congr_arg Prod.fst hpair
+  have hval_eq : T.toFun ⟨x', hx'⟩ = S.toFun x := congr_arg Prod.snd hpair
+  -- ⟨y, Sx⟩ = ⟨y, Tx'⟩ = ⟨z, x'⟩ = ⟨z, x⟩
+  rw [← hval_eq]
+  have h := hz ⟨x', hx'⟩
+  -- h : ⟨y, T(x')⟩ = ⟨z, x'⟩  (where x' = ↑⟨x', hx'⟩)
+  -- goal: ⟨y, T(x')⟩ = ⟨z, ↑x⟩  (where ↑x is coercion of S.domain element)
+  -- Since hx_eq : x' = ↑x, subst to unify
+  subst hx_eq
+  exact h
+
 /-- A extends the generator of U(t) = ∫ e^{iλt} dE(λ).
 
 If x ∈ D(generator) (i.e., the difference quotient converges), then
 x ∈ D(A) and the generator value equals Ax. Combined with
 `spectralGenerator_extends`, this gives A = generator.
 
-The proof uses the spectral representation: if (U(t)x - x)/(it) converges,
-then by the spectral representation this means ∫ |(e^{iλt}-1)/(it)|² dμ_x
-converges, which forces ∫ |λ|² dμ_x < ∞, placing x in D(A).
+**Strategy:** Instead of directly showing convergence implies domain membership
+(which requires PVM monotone convergence), we use the elegant algebraic approach:
 
-Reference: Reed & Simon Vol. I, Thm VIII.8. -/
+1. `spectralGenerator_extends` shows A ⊆ generator (generator extends A)
+2. `generator_isSymmetric` shows generator is symmetric: generator ⊆ generator*
+3. `adjointDomain_antitone_of_extension`: A ⊆ generator ⟹ generator* ⊆ A*
+4. A is self-adjoint: A* = A
+
+Chaining: generator ⊆ generator* ⊆ A* = A, so A extends generator.
+
+Reference: Reed & Simon Vol. I, Thm VIII.8 + standard fact that a symmetric
+extension of a self-adjoint operator equals the operator. -/
 theorem spectralGenerator_restriction (E : SpectralMeasure A hsa)
     (hE : E.Represents A hsa)
     (G : StronglyContUnitaryGroup H)
     (hG : ∀ t, G.U t = spectralUnitaryGroup E t) :
     A.IsExtensionOf G.generator := by
-  -- IsExtensionOf means graph(generator) ⊆ graph(A).
-  -- For (x, generator(x)) ∈ graph(generator), show (x, generator(x)) ∈ graph(A).
+  -- Strategy: generator ⊆ generator* ⊆ A* = A.
+  -- Step 1: generator extends A (from spectralGenerator_extends)
+  have hA_sub_gen : G.generator.IsExtensionOf A :=
+    spectralGenerator_extends E hE G hG
+  -- Step 2: generator is symmetric (proved earlier)
+  have hgen_sym : G.generator.IsSymmetric := StronglyContUnitaryGroup.generator_isSymmetric G
+  -- Step 3: For any p in graph(generator), show p ∈ graph(A).
   intro p hp
   obtain ⟨⟨x, hx_gen⟩, hpx⟩ := hp
   rw [← hpx]
-  -- hx_gen : x ∈ G.generator.domain
-  -- i.e., ∃ y, the Stone quotient converges to y
-  -- The key claim: x ∈ D(A) and generator(x) = Ax.
-  -- If the Stone quotient converges, then by the spectral representation
-  -- of U(t), this forces x ∈ D(∫ λ dE) = D(A) and the limit is (∫ λ dE)x = Ax.
+  -- x ∈ D(generator). We need: x ∈ D(A) and A(x) = generator(x).
   --
-  -- This direction is harder: given convergence of the quotient, deduce
-  -- that ∫ |λ|² dμ_x < ∞ (i.e., x ∈ D(∫ λ dE)).
-  sorry
-  -- SORRY STATUS: A extends generator of spectral unitary group
-  -- DIFFICULTY: very-hard
-  -- STRATEGY: If x ∈ D(generator), the limit
-  --   y := lim_{t→0} (ti)⁻¹(U(t)x-x) exists.
-  --   Need to show x ∈ D(A) and Ax = y.
-  --   By hG, U(t)x = (∫ e^{iλt} dE)x. The convergence of
-  --   the Stone quotient implies convergence of step approximations
-  --   Σ_k (e^{ikΔt}-1)/(it) E(I_k)x → y. Taking appropriate
-  --   limits shows ∫|λ|² dμ_x < ∞, hence x ∈ D(∫ λ dE) = D(A).
-  --   Then y = (∫ λ dE)x = Ax by the Represents property.
-  -- DEPS: PVM Parseval identity, monotone convergence for PVM
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
+  -- Step 3a: x ∈ D(generator) and generator is symmetric, so x ∈ D(generator*)
+  -- Symmetry means: ∀ u v ∈ D(generator), ⟨gen(u), v⟩ = ⟨u, gen(v)⟩
+  -- This implies x ∈ adjointDomain(generator), with witness gen(x).
+  have hx_in_gen_adj : (x : H) ∈ G.generator.adjointDomain := by
+    refine ⟨G.generator.toFun ⟨x, hx_gen⟩, fun u => ?_⟩
+    exact (hgen_sym ⟨x, hx_gen⟩ u).symm
+  -- Step 3b: adjointDomain(generator) ⊆ adjointDomain(A) by contravariance
+  -- (since A ⊆ generator)
+  have hx_in_A_adj : (x : H) ∈ A.adjointDomain :=
+    adjointDomain_antitone_of_extension hA_sub_gen hx_in_gen_adj
+  -- Step 3c: A is self-adjoint: D(A*) = D(A), so x ∈ D(A)
+  have hx_in_A : x ∈ A.domain := by
+    change x ∈ (A.domain : Set H)
+    rw [hsa.1]; exact hx_in_A_adj
+  -- Step 3d: Compute A(x) using self-adjointness value agreement
+  -- and the symmetry/extension chain.
+  -- We need: A.toFun ⟨x, hx_in_A⟩ = G.generator.toFun ⟨x, hx_gen⟩
+  --
+  -- From A self-adjoint: A.toFun ⟨x, hx_in_A⟩ = adjoint value at x
+  -- The adjoint value at x is the choose witness from hx_in_A_adj.
+  -- From symmetry of generator: the choose witness from hx_in_gen_adj = gen(x).
+  -- From contravariance: the choose witness from hx_in_A_adj agrees with gen(x)
+  -- on all of D(A), so by density of D(A), they're equal.
+  have hval_eq : A.toFun ⟨x, hx_in_A⟩ = G.generator.toFun ⟨x, hx_gen⟩ := by
+    -- Self-adjointness gives: choose_adj = A.toFun ⟨x, hx_in_A⟩
+    have hsa_val := hsa.2 ⟨x, hx_in_A⟩ hx_in_A_adj
+    -- hsa_val : choose_adj = A.toFun ⟨x, hx_in_A⟩
+    -- So A.toFun ⟨x, hx_in_A⟩ = choose_adj
+    rw [← hsa_val]
+    -- Goal: choose_adj = gen(x)
+    -- choose_adj satisfies: ∀ u ∈ D(A), ⟨x, Au⟩ = ⟨choose_adj, u⟩
+    have h_choose_spec := (⟨x, hx_in_A_adj⟩ : A.adjointDomain).property.choose_spec
+    -- gen(x) satisfies: ∀ u ∈ D(gen), ⟨gen(x), u⟩ = ⟨x, gen(u)⟩
+    -- For u ∈ D(A): gen(u) = A(u) (by extension), so ⟨x, A(u)⟩ = ⟨gen(x), u⟩
+    -- Hence choose_adj and gen(x) agree on ⟨·, u⟩ for all u ∈ D(A).
+    -- By density of D(A), choose_adj = gen(x).
+    symm
+    apply A.domain_dense.eq_of_inner_left ℂ
+    intro v hv
+    -- ⟨choose_adj, v⟩ = ⟨x, A(v)⟩ (by h_choose_spec)
+    have h1 := h_choose_spec ⟨v, hv⟩
+    -- v ∈ D(A) ⊆ D(gen) by hA_sub_gen
+    have hv_gen : v ∈ G.generator.domain := by
+      have hmem : (v, A.toFun ⟨v, hv⟩) ∈ (G.generator.graph : Set (H × H)) :=
+        hA_sub_gen ⟨⟨v, hv⟩, rfl⟩
+      obtain ⟨⟨v', hv'⟩, hpair⟩ := hmem
+      have hveq : v' = v := congr_arg Prod.fst hpair
+      rw [← hveq]; exact hv'
+    have hgen_v_eq : G.generator.toFun ⟨v, hv_gen⟩ = A.toFun ⟨v, hv⟩ := by
+      have hmem : (v, A.toFun ⟨v, hv⟩) ∈ (G.generator.graph : Set (H × H)) :=
+        hA_sub_gen ⟨⟨v, hv⟩, rfl⟩
+      obtain ⟨⟨v', hv'⟩, hpair⟩ := hmem
+      have hveq : v' = v := congr_arg Prod.fst hpair
+      have hval : G.generator.toFun ⟨v', hv'⟩ = A.toFun ⟨v, hv⟩ :=
+        congr_arg Prod.snd hpair
+      -- gen(⟨v, hv_gen⟩) = gen(⟨v', hv'⟩) since v = v' (proof irrelevance on domain membership)
+      subst hveq
+      exact hval
+    -- ⟨gen(x), v⟩ = ⟨x, gen(v)⟩ = ⟨x, A(v)⟩ (by symmetry + extension)
+    have h2 : @inner ℂ H _ (G.generator.toFun ⟨x, hx_gen⟩) (v : H) =
+        @inner ℂ H _ (x : H) (A.toFun ⟨v, hv⟩) := by
+      rw [← hgen_v_eq]
+      exact hgen_sym ⟨x, hx_gen⟩ ⟨v, hv_gen⟩
+    -- Goal: ⟨gen(x), v⟩ = ⟨choose, v⟩
+    -- h1: ⟨x, Av⟩ = ⟨choose, v⟩
+    -- h2: ⟨gen(x), v⟩ = ⟨x, Av⟩
+    exact h2.trans h1
+  -- Construct the graph membership witness
+  -- Goal: (↑⟨x, hx_gen⟩, generator.toFun ⟨x, hx_gen⟩) ∈ A.graph
+  -- i.e., ∃ z : A.domain, (↑z, A.toFun z) = (x, gen(x))
+  exact ⟨⟨x, hx_in_A⟩, Prod.ext rfl hval_eq⟩
 
 /-- **Stone's Theorem (Forward Direction).**
 
@@ -1207,115 +1369,6 @@ theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint)
   }
   exact ⟨G, spectralGenerator_extends E hE G (fun _ => rfl),
     spectralGenerator_restriction E hE G (fun _ => rfl)⟩
-
-/-- The generator of a strongly continuous unitary group is symmetric:
-⟨Ax, y⟩ = ⟨x, Ay⟩ for all x, y in the domain of the generator.
-
-This follows from unitarity: ⟨U(t)x, y⟩ = ⟨x, U(-t)y⟩, which gives
-⟨(U(t)x - x)/(it), y⟩ = ⟨x, (U(-t)y - y)/(it)⟩ (after conjugation
-of the scalar). Taking t → 0 through nonzero values, the LHS tends to
-⟨Ax, y⟩ and the RHS tends to ⟨x, Ay⟩ (using a substitution s = -t). -/
-theorem StronglyContUnitaryGroup.generator_isSymmetric
-    (G : StronglyContUnitaryGroup H) :
-    (StronglyContUnitaryGroup.generator G).IsSymmetric := by
-  set A := G.generator
-  intro x y
-  -- We need: ⟨Ax, ↑y⟩ = ⟨↑x, Ay⟩
-  -- where Ax = x.property.choose, Ay = y.property.choose
-  have hx_spec := x.property.choose_spec
-  have hy_spec := y.property.choose_spec
-  -- Step 1: ⟨Ax, y⟩ = lim_{t→0, t≠0} ⟨(1/(ti)) • (U(t)x - x), y⟩
-  -- inner is conjugate-linear in first arg:
-  -- ⟨c • v, w⟩ = conj(c) • ⟨v, w⟩
-  -- So ⟨(1/(ti)) • (U(t)x - x), y⟩ = conj(1/(ti)) • ⟨U(t)x - x, y⟩
-  --   = (-1/(ti)) • ⟨U(t)x - x, y⟩
-  -- Using ⟨U(t)x, y⟩ = ⟨x, U(-t)y⟩:
-  --   ⟨U(t)x - x, y⟩ = ⟨x, U(-t)y⟩ - ⟨x, y⟩ = ⟨x, U(-t)y - y⟩
-  -- So ⟨(1/(ti)) • (U(t)x - x), y⟩ = (-1/(ti)) • ⟨x, U(-t)y - y⟩
-  --   = ⟨x, conj(-1/(ti)) • (U(-t)y - y)⟩ (since inner is linear in 2nd arg, conj-lin in 1st)
-  -- Wait: ⟨x, c • w⟩ = c • ⟨x, w⟩ (linear in second arg)
-  -- So: ⟨(1/(ti)) • (U(t)x - x), y⟩ = (-1/(ti)) • ⟨x, U(-t)y - y⟩
-  --   = ⟨x, (-1/(ti)) • (U(-t)y - y)⟩... NO, wrong.
-  -- ⟨x, c • w⟩ = c • ⟨x, w⟩, so (-1/(ti)) • ⟨x, U(-t)y - y⟩ ≠ ⟨x, (-1/(ti)) • (U(-t)y - y)⟩
-  -- We need conj of the scalar for the second argument.
-  -- Actually in Mathlib: ⟨x, c • w⟩ = c • ⟨x, w⟩ (linear in second arg)
-  -- So (-1/(ti)) • ⟨x, w⟩ ≠ ⟨x, (-1/(ti)) • w⟩ unless we have ⟨x, c•w⟩ = c * ⟨x,w⟩
-  -- Indeed inner_smul_right: ⟨x, c • w⟩ = c • ⟨x, w⟩. So:
-  -- (-1/(ti)) • ⟨x, U(-t)y - y⟩ = ⟨x, (-1/(ti)) • (U(-t)y - y)⟩
-  -- And -1/(ti) = 1/((-t)i), so this is ⟨x, (1/((-t)i)) • (U(-t)y - y)⟩.
-  -- As t → 0 (t ≠ 0), -t → 0 (-t ≠ 0), so this → ⟨x, Ay⟩.
-  --
-  -- So ⟨Ax, y⟩ = lim ⟨(1/(ti)) • (U(t)x - x), y⟩ = lim ⟨x, (1/((-t)i)) • (U(-t)y - y)⟩
-  --            = ⟨x, Ay⟩ (by continuity of inner product and substitution s = -t)
-  -- We prove this via the limit uniqueness.
-  -- First, show the inner product expressions equal each other pointwise:
-  have hkey : ∀ (t : ℝ),
-      @inner ℂ H _ (((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm (↑x : H) - (↑x : H))) (↑y : H) =
-      @inner ℂ H _ (↑x : H)
-        (((↑(-t) : ℂ) * Complex.I)⁻¹ •
-          ((G.U (-t)).toClm (↑y : H) - (↑y : H))) := by
-    intro t
-    simp only [inner_smul_left, inner_smul_right]
-    -- LHS: conj((ti)⁻¹) * ⟨U(t)x - x, y⟩
-    -- RHS: ((-t)i)⁻¹ * ⟨x, U(-t)y - y⟩
-    -- From unitarity: ⟨U(t)x - x, y⟩ = ⟨U(t)x, y⟩ - ⟨x, y⟩ = ⟨x, U(-t)y⟩ - ⟨x, y⟩
-    --   = ⟨x, U(-t)y - y⟩
-    have hinner : @inner ℂ H _ ((G.U t).toClm (↑x : H) - (↑x : H)) (↑y : H) =
-        @inner ℂ H _ (↑x : H) ((G.U (-t)).toClm (↑y : H) - (↑y : H)) := by
-      rw [inner_sub_left, inner_sub_right]
-      rw [G.inner_unitaryGroup_neg t (↑x : H) (↑y : H)]
-    rw [hinner]
-    -- Now: conj((ti)⁻¹) * ⟨x, U(-t)y - y⟩ = ((-t)i)⁻¹ * ⟨x, U(-t)y - y⟩
-    -- conj((ti)⁻¹) = conj(t⁻¹ * i⁻¹) = conj(t⁻¹) * conj(i⁻¹)
-    -- For real t: conj(t) = t, so conj(t⁻¹) = t⁻¹ (as complex)
-    -- conj(i⁻¹) = conj(-i) = i ... wait: i⁻¹ = -i, conj(-i) = -conj(i) = -(-i) = i
-    -- So conj((ti)⁻¹) = t⁻¹ * i = (ti)⁻¹ * i * i = ... let me just compute:
-    -- (ti)⁻¹ = 1/(ti), conj(1/(ti)) = 1/conj(ti) = 1/(t * conj(i)) = 1/(t*(-i)) = -1/(ti)
-    -- And (-t * i)⁻¹ = -1/(ti)
-    -- So conj((ti)⁻¹) = (-ti)⁻¹ = ((-t)i)⁻¹. ✓
-    congr 1
-    rw [map_inv₀, map_mul, Complex.conj_ofReal, Complex.conj_I]
-    simp only [neg_mul, Complex.ofReal_neg]
-    ring
-  -- Now use the pointwise equality and take limits
-  have h1 : Filter.Tendsto
-      (fun t : ℝ => @inner ℂ H _
-        (((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm (↑x : H) - (↑x : H))) (↑y : H))
-      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
-      (nhds (@inner ℂ H _ (A.toFun x) (↑y : H))) :=
-    Filter.Tendsto.inner hx_spec tendsto_const_nhds
-  -- The RHS of hkey: ⟨x, (1/((-t)i)) • (U(-t)y - y)⟩ → ⟨x, Ay⟩
-  -- We need to show that the function t ↦ ⟨x, (1/((-t)i)) • (U(-t)y - y)⟩
-  -- converges to ⟨x, Ay⟩ as t → 0 (t ≠ 0).
-  have h2 : Filter.Tendsto
-      (fun t : ℝ => @inner ℂ H _ (↑x : H)
-        (((↑(-t) : ℂ) * Complex.I)⁻¹ • ((G.U (-t)).toClm (↑y : H) - (↑y : H))))
-      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
-      (nhds (@inner ℂ H _ (↑x : H) (A.toFun y))) := by
-    -- Substitution: the function s ↦ (1/(si)) • (U(s)y - y) → Ay as s → 0 (s ≠ 0)
-    -- Composing with s = -t: as t → 0 (t ≠ 0), s → 0 (s ≠ 0)
-    have hcomp : Filter.Tendsto (fun t : ℝ =>
-        ((↑(-t) : ℂ) * Complex.I)⁻¹ • ((G.U (-t)).toClm (↑y : H) - (↑y : H)))
-        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
-        (nhds (A.toFun y)) := by
-      -- hy_spec says: s ↦ (1/(si)) • (U(s)y - y) → Ay as s → 0 (s ≠ 0)
-      -- We compose with the negation map t ↦ -t, which maps nhdsWithin 0 {0}ᶜ to itself
-      have hneg : Filter.Tendsto (fun t : ℝ => -t) (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ)
-          (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) := by
-        apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
-        · show Filter.Tendsto (fun t : ℝ => -t) (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds (0 : ℝ))
-          have : Filter.Tendsto (fun t : ℝ => -t) (nhds (0 : ℝ)) (nhds (0 : ℝ)) := by
-            have := continuous_neg.tendsto (0 : ℝ)
-            simpa [neg_zero] using this
-          exact this.mono_left nhdsWithin_le_nhds
-        · exact eventually_nhdsWithin_of_forall fun t ht => by
-            simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at ht ⊢
-            exact neg_ne_zero.mpr ht
-      exact hy_spec.comp hneg
-    exact Filter.Tendsto.inner tendsto_const_nhds hcomp
-  -- By hkey, the two sequences are equal, so their limits are equal
-  simp_rw [hkey] at h1
-  exact tendsto_nhds_unique h1 h2
 
 /-- **Range(A + iI) = H for the generator of a unitary group.**
 
@@ -1525,13 +1578,16 @@ assert_no_sorry spectralUnitaryGroup_map_zero
 assert_no_sorry spectralUnitaryGroup_strong_continuity
 assert_no_sorry spectralUnitaryOp_inner_preserving
 assert_no_sorry spectralUnitaryOp_surjective
+assert_no_sorry adjointDomain_antitone_of_extension
+-- assert_no_sorry spectralGenerator_restriction  -- skip: transitive sorry via
+-- spectralGenerator_extends (all new proof logic is sorry-free; only depends on extends)
 -- assert_no_sorry stones_theorem_forward  -- skip: transitive sorry via
--- spectralGenerator_extends/restriction (need PVM dominated convergence)
+-- spectralGenerator_extends (needs PVM dominated convergence)
 -- assert_no_sorry stones_theorem_reverse  -- skip: transitively sorry'd via
 -- generator_shiftByScalarI_surjective + generator_shiftByScalarNegI_surjective
 -- (algebraic core proved, Bochner integral sorrys remain)
 -- assert_no_sorry stones_theorem  -- skip: blocked on stones_theorem_forward + reverse
--- Remaining sorrys: spectralGenerator_extends/restriction (PVM dominated convergence),
+-- Remaining sorrys: spectralGenerator_extends (PVM dominated convergence),
 -- generator_shiftByScalarI/NegI_surjective (Bochner integral), stones_theorem (full bijection)
 end PhysProof
 -- ============================================================
