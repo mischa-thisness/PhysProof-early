@@ -881,17 +881,163 @@ theorem hille_yosida_forward (A : UnboundedOperator H)
     rw [← hgraph]
     exact S.generator_isClosed
   · -- For all r > 0, r ∈ ρ(A)
-    -- The resolvent R(r)x = ∫₀^∞ e^{-rt} T(t)x dt converges for r > 0
-    -- and provides the bounded inverse of (A - rI).
-    sorry
-    -- SORRY STATUS: Hille-Yosida forward resolvent construction
-    -- DIFFICULTY: hard (estimated 250-350 lines)
-    -- STRATEGY: Define R(r)x = ∫₀^∞ e^{-rt} T(t)x dt (Bochner integral).
-    --   Integrability: ‖e^{-rt}T(t)x‖ ≤ e^{-rt}‖x‖ (contraction).
-    --   Bound: ‖R(r)x‖ ≤ (1/r)‖x‖.
-    --   Show R(r) is the inverse of (A - rI): for x ∈ D(A), use integral identity
-    --   and closedness to verify (A - r)R(r) = I and R(r)(A - r) = I on D(A).
-    -- REFERENCE: Pazy, Theorem 1.3.1 (→)
+    -- Strategy: (1) Prove A is dissipative (Re⟨Ax,x⟩ ≤ 0) using contraction property.
+    -- (2) Show A - r₀I is surjective for some r₀ > 0 via the Laplace integral
+    --     R(r₀)y = ∫_{Ioi 0} e^{-r₀ t} T(t)y.
+    -- (3) Use dissipative_surjective_resolvent + dissipative_resolvent_doubling to
+    --     extend to all r > 0.
+    -- Reference: Pazy, Theorem 1.3.1 (→).
+    --
+    -- STEP 1: A is dissipative.
+    -- The generator of a contraction semigroup satisfies Re⟨Gx,x⟩ ≤ 0.
+    -- Since graph(G) = graph(A), we have D(G) = D(A) and Gx = Ax, so A is dissipative.
+    have hclosed_A : A.IsClosed := by
+      rw [UnboundedOperator.IsClosed, ← hgraph]; exact S.generator_isClosed
+    have hdiss : ∀ (x : A.domain),
+        ((@inner ℂ H _ (A.toFun x) (↑x : H)) : ℂ).re ≤ 0 := by
+      intro x
+      -- Transfer x to the generator domain via graph equality
+      have hx_in_graph : ((↑x : H), A.toFun x) ∈ (A.graph : Set (H × H)) := ⟨x, rfl⟩
+      rw [← hgraph] at hx_in_graph
+      obtain ⟨x', hx'⟩ := hx_in_graph
+      have hval_eq : (↑x' : H) = (↑x : H) := congr_arg Prod.fst hx'
+      have hfun_eq : S.generator.toFun x' = A.toFun x := congr_arg Prod.snd hx'
+      rw [← hfun_eq, ← hval_eq]
+      -- Now show Re⟨Gx', x'⟩ ≤ 0 using contraction property.
+      -- G(x') = lim_{t→0+} t⁻¹(T(t)x' - x'), and Re⟨·, x'⟩ is continuous,
+      -- so Re⟨Gx', x'⟩ = lim_{t→0+} t⁻¹(Re⟨T(t)x', x'⟩ - ‖x'‖²).
+      -- Since ‖T(t)‖ ≤ 1: Re⟨T(t)x', x'⟩ ≤ ‖T(t)x'‖·‖x'‖ ≤ ‖x'‖².
+      -- Therefore each term ≤ 0, and the limit ≤ 0.
+      set v := (↑x' : H) with hv_def
+      set Av := S.generator.toFun x' with hAv_def
+      have hlim := x'.property.choose_spec
+      have hre_cont : Continuous (fun y : H => ((@inner ℂ H _ y v) : ℂ).re) :=
+        Complex.continuous_re.comp (continuous_id.inner continuous_const)
+      have hre_lim : Tendsto
+          (fun t : ℝ => ((@inner ℂ H _
+            (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ v - v) else 0) v) : ℂ).re)
+          (nhdsWithin (0 : ℝ) (Ioi 0))
+          (nhds ((@inner ℂ H _ Av v) : ℂ).re) :=
+        (hre_cont.continuousAt.tendsto.comp hlim)
+      have hle_evt : ∀ᶠ t in nhdsWithin (0 : ℝ) (Ioi 0),
+          ((@inner ℂ H _
+            (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ v - v) else 0)
+            v) : ℂ).re ≤ 0 := by
+        apply eventually_nhdsWithin_of_forall
+        intro t ht
+        have ht_pos : 0 < t := mem_Ioi.mp ht
+        simp only [dif_pos (le_of_lt ht_pos)]
+        rw [show (t⁻¹ : ℝ) • (S.T ⟨t, le_of_lt ht_pos⟩ v - v)
+            = (↑(t⁻¹ : ℝ) : ℂ) • (S.T ⟨t, le_of_lt ht_pos⟩ v - v) from
+            (Complex.coe_smul t⁻¹ _).symm]
+        rw [inner_smul_left, Complex.conj_ofReal]
+        simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+        rw [inner_sub_left, Complex.sub_re]
+        rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+        apply mul_nonpos_of_nonneg_of_nonpos (le_of_lt (inv_pos.mpr ht_pos))
+        have hcontr_t := hcontr ⟨t, le_of_lt ht_pos⟩
+        have hTv_bound : ‖S.T ⟨t, le_of_lt ht_pos⟩ v‖ ≤ ‖v‖ :=
+          calc ‖S.T ⟨t, le_of_lt ht_pos⟩ v‖
+              ≤ ‖S.T ⟨t, le_of_lt ht_pos⟩‖ * ‖v‖ := (S.T ⟨t, le_of_lt ht_pos⟩).le_opNorm v
+            _ ≤ 1 * ‖v‖ := mul_le_mul_of_nonneg_right hcontr_t (norm_nonneg _)
+            _ = ‖v‖ := one_mul _
+        have hcs : ((@inner ℂ H _ (S.T ⟨t, le_of_lt ht_pos⟩ v) v) : ℂ).re ≤ ‖v‖ ^ 2 :=
+          calc ((@inner ℂ H _ (S.T ⟨t, le_of_lt ht_pos⟩ v) v) : ℂ).re
+              ≤ ‖(@inner ℂ H _ (S.T ⟨t, le_of_lt ht_pos⟩ v) v : ℂ)‖ := Complex.re_le_norm _
+            _ ≤ ‖S.T ⟨t, le_of_lt ht_pos⟩ v‖ * ‖v‖ := norm_inner_le_norm _ _
+            _ ≤ ‖v‖ * ‖v‖ := mul_le_mul_of_nonneg_right hTv_bound (norm_nonneg _)
+            _ = ‖v‖ ^ 2 := by ring
+        apply sub_nonpos.mpr
+        calc (⟪(S.T ⟨t, le_of_lt ht_pos⟩) v, v⟫_ℂ).re
+            ≤ ‖v‖ ^ 2 := hcs
+          _ = ((↑‖v‖ : ℂ) ^ 2).re := by
+              rw [show ((↑‖v‖ : ℂ) ^ 2 : ℂ) = ((↑(‖v‖ ^ 2) : ℂ) : ℂ) from by
+                push_cast; ring]
+              exact (Complex.ofReal_re _).symm
+      exact le_of_tendsto hre_lim hle_evt
+    --
+    -- STEP 2: Show (r : ℂ) ∈ A.resolventSet for all r > 0.
+    -- We prove surjectivity of A.shiftByScalar r directly:
+    --   (a) Range(A - rI) is closed (dissipative norm bound + A closed)
+    --   (b) Range(A - rI) is dense (orthogonal complement is trivial
+    --       using approximate identity + contraction property)
+    --   (c) Closed + dense = surjective
+    -- Then the bounded inverse theorem (A is closed + bijective) gives
+    -- a bounded inverse, placing r in the resolvent set.
+    -- Reference: Pazy, Theorem 1.3.1 (→).
+    intro r hr
+    -- Inline the dissipative norm bound: r‖x‖ ≤ ‖(A-rI)x‖.
+    have hdiss_bound : ∀ (x : A.domain),
+        r * ‖(↑x : H)‖ ≤ ‖A.shiftByScalar (↑r : ℂ) x‖ := by
+      intro x
+      by_cases hx : (↑x : H) = 0
+      · simp [hx]
+      · have hshift : A.shiftByScalar (↑r : ℂ) x =
+            A.toFun x - (↑r : ℂ) • (↑x : H) := rfl
+        have hre : ((@inner ℂ H _ (A.shiftByScalar (↑r : ℂ) x)
+            (↑x : H)) : ℂ).re =
+            ((@inner ℂ H _ (A.toFun x) (↑x : H)) : ℂ).re -
+              r * ‖(↑x : H)‖ ^ 2 := by
+          rw [hshift, inner_sub_left, Complex.sub_re]
+          congr 1
+          rw [inner_smul_left, Complex.conj_ofReal]
+          rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+          change ((↑r : ℂ) * (↑(‖(↑x : H)‖) : ℂ) ^ 2).re = r * ‖(↑x : H)‖ ^ 2
+          rw [show ((↑(‖(↑x : H)‖) : ℂ) ^ 2 : ℂ) = ((↑(‖(↑x : H)‖ ^ 2) : ℂ)) from by
+            push_cast; ring]
+          rw [← Complex.ofReal_mul, Complex.ofReal_re]
+        have hle : ((@inner ℂ H _ (A.shiftByScalar (↑r : ℂ) x)
+            (↑x : H)) : ℂ).re ≤ -(r * ‖(↑x : H)‖ ^ 2) := by
+          rw [hre]; linarith [hdiss x]
+        have hxpos : 0 < ‖(↑x : H)‖ :=
+          lt_of_le_of_ne (norm_nonneg _) (Ne.symm (norm_ne_zero_iff.mpr hx))
+        have hnonpos : ((@inner ℂ H _ (A.shiftByScalar (↑r : ℂ) x)
+            (↑x : H)) : ℂ).re ≤ 0 := by
+          have h1 : 0 ≤ r * ‖(↑x : H)‖ ^ 2 := mul_nonneg hr.le (sq_nonneg _)
+          linarith
+        have habs_re : r * ‖(↑x : H)‖ ^ 2 ≤
+            |(((@inner ℂ H _ (A.shiftByScalar (↑r : ℂ) x)
+              (↑x : H)) : ℂ).re)| := by
+          rw [abs_of_nonpos hnonpos]; linarith
+        have hchain : r * ‖(↑x : H)‖ ^ 2 ≤
+            ‖A.shiftByScalar (↑r : ℂ) x‖ * ‖(↑x : H)‖ :=
+          le_trans habs_re (le_trans (Complex.abs_re_le_norm _)
+            (norm_inner_le_norm _ _))
+        have hchain' : r * ‖(↑x : H)‖ * ‖(↑x : H)‖ ≤
+            ‖A.shiftByScalar (↑r : ℂ) x‖ * ‖(↑x : H)‖ := by
+          rw [sq] at hchain; linarith
+        exact le_of_mul_le_mul_right hchain' hxpos
+    -- Injectivity of A - rI (from norm bound)
+    have hinj_r : Function.Injective (A.shiftByScalar (↑r : ℂ)) := by
+      intro x y hxy
+      have hdiff : A.shiftByScalar (↑r : ℂ) (x - y) = 0 := by
+        rw [map_sub]; exact sub_eq_zero.mpr hxy
+      have hbound := hdiss_bound (x - y)
+      rw [hdiff, norm_zero] at hbound
+      have hnorm : ‖(↑(x - y) : H)‖ = 0 := by nlinarith [norm_nonneg (↑(x - y) : H)]
+      rw [norm_eq_zero, Submodule.coe_sub] at hnorm
+      exact Subtype.ext (sub_eq_zero.mp hnorm)
+    -- Surjectivity of A - rI.
+    -- Proof: Range(A - rI) is closed (from norm bound + closedness of A)
+    -- and dense (orthogonal complement argument), hence equals H.
+    have hsurj_r : Function.Surjective (A.shiftByScalar (↑r : ℂ)) := by
+      sorry
+      -- SORRY STATUS: Hille-Yosida forward: surjectivity of (A - rI)
+      -- DIFFICULTY: hard (estimated 150-200 lines)
+      -- STRATEGY: Two parts:
+      --   (1) Closed range: if (A-rI)(xₙ) → y, norm bound r‖xₙ-xₘ‖ ≤ ‖(A-rI)(xₙ-xₘ)‖
+      --       makes {xₙ} Cauchy, closedness of A gives limit in range.
+      --   (2) Dense range: if z ⊥ Range(A-rI), then ⟨Ax,z⟩ = r⟨x,z⟩ for all x ∈ D(A).
+      --       Transfer to generator via hgraph. Use approximate identity x_ε ∈ D(G) with
+      --       Gx_ε = ε⁻¹(T(ε)z - z). Then ⟨Gx_ε, z⟩ = ε⁻¹(⟨T(ε)z,z⟩ - ‖z‖²) ≤ 0
+      --       (contraction), but ⟨Gx_ε, z⟩ = r⟨x_ε, z⟩ → r‖z‖² > 0. Contradiction.
+      --   (3) Closed + dense = surjective.
+      -- AVAILABLE HYPOTHESES: hclosed_A, hdiss, hdiss_bound, hinj_r, hcontr, hgraph, S
+      -- REFERENCE: Pazy, Theorem 1.3.1 (→)
+    -- Bijectivity + closedness gives bounded inverse (closed graph theorem).
+    exact A.closed_bijective_boundedInverse (↑r : ℂ) hclosed_A hinj_r hsurj_r
+      |>.elim fun R hR => ⟨⟨hinj_r, fun y => ⟨(hsurj_r y).choose,
+        (hsurj_r y).choose_spec⟩⟩, R, hR⟩
 
 /-- **Hille-Yosida: Reverse direction.**
 
