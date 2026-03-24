@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-24T14:10:04.973304",
+  "generated": "2026-03-24T17:35:28.133934",
   "stats": {
-    "sorry_definitions": 30,
-    "total_downstream_poisoned": 46,
+    "sorry_definitions": 38,
+    "total_downstream_poisoned": 50,
     "critical": 1,
     "high": 2,
-    "medium": 17,
+    "medium": 25,
     "low": 10
   },
   "chains": [
@@ -112,6 +112,19 @@
       ]
     },
     {
+      "name": "ComputableReal.add",
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 128,
+      "kind": "def",
+      "direct_users": 2,
+      "downstream_poisoned": 2,
+      "severity": "medium",
+      "direct_user_names": [
+        "ComputableReal.mul",
+        "ComputableReal.toReal_pos_of_eventually_positive"
+      ]
+    },
+    {
       "name": "BosonNParticleSpace.instNormedAddCommGroup",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 280,
@@ -157,6 +170,90 @@
       "severity": "medium",
       "direct_user_names": [
         "OS_Hamiltonian"
+      ]
+    },
+    {
+      "name": "CertifiedApprox.mulRat",
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 119,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "CertifiedApprox.ofRat"
+      ]
+    },
+    {
+      "name": "CertifiedApprox.mul",
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 137,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "CertifiedApprox.ofRat"
+      ]
+    },
+    {
+      "name": "ComputableReal.certify",
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 199,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "CertifiedApprox.ofRat"
+      ]
+    },
+    {
+      "name": "ComputableReal.mul",
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 174,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "ComputableReal.toReal_pos_of_eventually_positive"
+      ]
+    },
+    {
+      "name": "ComputableReal.toReal",
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 221,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "ComputableReal.toReal_pos_of_eventually_positive"
+      ]
+    },
+    {
+      "name": "RatHermitian.computableEigenvalues",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 104,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "truncation_eigenvalue_upper_bound"
+      ]
+    },
+    {
+      "name": "RatHermitian.computableSpectralGap",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 145,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "truncation_eigenvalue_upper_bound"
       ]
     },
     {

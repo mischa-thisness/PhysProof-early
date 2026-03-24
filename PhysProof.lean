@@ -99,6 +99,13 @@ import PhysProof.Foundations.ReversibleComputation
 import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
 import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
 
+-- Foundations: Computable Analysis (Phase 6 — Computable Physics)
+import PhysProof.Foundations.ComputableAnalysis.ComputableReal
+import PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation
+import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
+import PhysProof.Foundations.ComputableAnalysis.NeuralApproximation
+import PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence
+
 -- Foundations: Constructor Theory (Phase 6B)
 import PhysProof.Foundations.ConstructorTheory.Task
 import PhysProof.Foundations.ConstructorTheory.InformationMedium

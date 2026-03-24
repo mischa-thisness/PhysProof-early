@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-24T14:10:04.702696",
+  "generated": "2026-03-24T17:35:27.779826",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -3752,6 +3752,356 @@
       "kind": "theorem",
       "signature": "theorem bf_tape_is_CA_configuration :",
       "hash": "f8d1f397e785d6c5"
+    },
+    "CertifiedApprox": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 64,
+      "kind": "structure",
+      "signature": "structure CertifiedApprox (true_value : \u211d) where /",
+      "hash": "df91523f106b9684"
+    },
+    "CertifiedApprox.add": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 79,
+      "kind": "def",
+      "signature": "def CertifiedApprox.add {a b : \u211d} (x : CertifiedApprox a) (y : CertifiedApprox b) : CertifiedApprox (a + b) where value",
+      "hash": "e577d87d1fc3fa82"
+    },
+    "CertifiedApprox.neg": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 95,
+      "kind": "def",
+      "signature": "def CertifiedApprox.neg {a : \u211d} (x : CertifiedApprox a) : CertifiedApprox (-a) where value",
+      "hash": "8a29fc24fc160cee"
+    },
+    "CertifiedApprox.sub": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 109,
+      "kind": "def",
+      "signature": "def CertifiedApprox.sub {a b : \u211d} (x : CertifiedApprox a) (y : CertifiedApprox b) : CertifiedApprox (a - b)",
+      "hash": "21aa2183be8522fb"
+    },
+    "CertifiedApprox.mulRat": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 119,
+      "kind": "def",
+      "signature": "def CertifiedApprox.mulRat {a : \u211d} (x : CertifiedApprox a) (q : \u211a) : CertifiedApprox (a * (q : \u211d)) where value",
+      "hash": "f4457b10988e4f11"
+    },
+    "CertifiedApprox.mul": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 137,
+      "kind": "def",
+      "signature": "def CertifiedApprox.mul {a b : \u211d} (x : CertifiedApprox a) (y : CertifiedApprox b) (bound_a : \u211a) (bound_b : \u211a) (_ha : |a| \u2264 bound_a) (_hb : |b| \u2264 bound_b) : CertifiedApprox (a * b) where value",
+      "hash": "5b96dfddab89deca"
+    },
+    "CertifiedApprox.certifiesPositive": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 163,
+      "kind": "def",
+      "signature": "def CertifiedApprox.certifiesPositive {v : \u211d} (approx : CertifiedApprox v) : Prop",
+      "hash": "27221bb95278e80b"
+    },
+    "CertifiedApprox.positive_of_certifiesPositive": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 170,
+      "kind": "theorem",
+      "signature": "theorem CertifiedApprox.positive_of_certifiesPositive {v : \u211d} (approx : CertifiedApprox v) (h : approx.certifiesPositive) : 0 < v",
+      "hash": "f977f2578f311606"
+    },
+    "CertifiedApprox.precision_witness": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 183,
+      "kind": "theorem",
+      "signature": "theorem CertifiedApprox.precision_witness {v : \u211d} (approx : CertifiedApprox v) (\u03b5 : \u211d) (h\u03b5 : (approx.radius : \u211d) < \u03b5) : |v - (approx.value : \u211d)| < \u03b5",
+      "hash": "b9911a04ff3e65dd"
+    },
+    "ComputableReal.certify": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 199,
+      "kind": "def",
+      "signature": "noncomputable def ComputableReal.certify (x : ComputableReal) (n : \u2115) : CertifiedApprox x.toReal where value",
+      "hash": "ebd3221ca2b7e731"
+    },
+    "CertifiedApprox.zero": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 215,
+      "kind": "def",
+      "signature": "def CertifiedApprox.zero : CertifiedApprox (0 : \u211d) where value",
+      "hash": "9fc2f4b3eed1b0b8"
+    },
+    "CertifiedApprox.ofRat": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 224,
+      "kind": "def",
+      "signature": "def CertifiedApprox.ofRat (q : \u211a) : CertifiedApprox (q : \u211d) where value",
+      "hash": "0e2b047c1ff57b02"
+    },
+    "ComputableReal": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 89,
+      "kind": "structure",
+      "signature": "structure ComputableReal where /",
+      "hash": "2da1c2d8139fa584"
+    },
+    "computableZero": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 105,
+      "kind": "def",
+      "signature": "def computableZero : ComputableReal where approx",
+      "hash": "c6cc1b7e98eb344a"
+    },
+    "computableOne": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 110,
+      "kind": "def",
+      "signature": "def computableOne : ComputableReal where approx",
+      "hash": "2095562fc15e39db"
+    },
+    "computableFromRat": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 115,
+      "kind": "def",
+      "signature": "def computableFromRat (q : \u211a) : ComputableReal where approx",
+      "hash": "e7fc8a23b5d9bd86"
+    },
+    "ComputableReal.add": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 128,
+      "kind": "def",
+      "signature": "def ComputableReal.add (x y : ComputableReal) : ComputableReal where approx",
+      "hash": "c90c700b17ba0467"
+    },
+    "ComputableReal.neg": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 142,
+      "kind": "def",
+      "signature": "def ComputableReal.neg (x : ComputableReal) : ComputableReal where approx",
+      "hash": "b50e563b5dcd7940"
+    },
+    "ComputableReal.sub": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 152,
+      "kind": "def",
+      "signature": "def ComputableReal.sub (x y : ComputableReal) : ComputableReal := x.add y.neg /",
+      "hash": "aceb6d719906c456"
+    },
+    "ComputableReal.approx_bound": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 158,
+      "kind": "theorem",
+      "signature": "theorem ComputableReal.approx_bound (x : ComputableReal) (n : \u2115) : |x.approx n| \u2264 |x.approx 0| + 1",
+      "hash": "a9e918c8ec30e489"
+    },
+    "ComputableReal.mul": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 174,
+      "kind": "def",
+      "signature": "def ComputableReal.mul (x y : ComputableReal) : ComputableReal where approx",
+      "hash": "fc575097f5408e72"
+    },
+    "ComputableReal.toReal": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 221,
+      "kind": "def",
+      "signature": "noncomputable def ComputableReal.toReal (x : ComputableReal) : \u211d :=",
+      "hash": "ea9375e1fe7cbdd7"
+    },
+    "ComputableReal.error_bound": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 240,
+      "kind": "theorem",
+      "signature": "theorem ComputableReal.error_bound (x : ComputableReal) (n : \u2115) : |x.toReal - (x.approx n : \u211d)| \u2264 1 / ((n : \u211d) + 1)",
+      "hash": "2731eb29185ce3b5"
+    },
+    "ComputableReal.toReal_add": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 255,
+      "kind": "theorem",
+      "signature": "theorem ComputableReal.toReal_add (x y : ComputableReal) : (x.add y).toReal = x.toReal + y.toReal",
+      "hash": "6b91acae0b31a83d"
+    },
+    "ComputableReal.toReal_neg": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 269,
+      "kind": "theorem",
+      "signature": "theorem ComputableReal.toReal_neg (x : ComputableReal) : x.neg.toReal = -x.toReal",
+      "hash": "d2deaa41f7103681"
+    },
+    "ComputableReal.toReal_fromRat": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 278,
+      "kind": "theorem",
+      "signature": "theorem ComputableReal.toReal_fromRat (q : \u211a) : (computableFromRat q).toReal = (q : \u211d)",
+      "hash": "7c0b7f599e5ffd83"
+    },
+    "ComputableReal.toReal_zero": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 288,
+      "kind": "theorem",
+      "signature": "theorem ComputableReal.toReal_zero : computableZero.toReal = 0",
+      "hash": "3a6a3d1f3d906f9e"
+    },
+    "ComputableReal.isEventuallyPositive": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 305,
+      "kind": "def",
+      "signature": "def ComputableReal.isEventuallyPositive (x : ComputableReal) : Prop := \u2203 n : \u2115, x.approx n - 1 / (\u2191n + 1) > 0 /",
+      "hash": "94e9a5dc0cd80a72"
+    },
+    "ComputableReal.toReal_pos_of_eventually_positive": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 309,
+      "kind": "theorem",
+      "signature": "theorem ComputableReal.toReal_pos_of_eventually_positive (x : ComputableReal) (h : x.isEventuallyPositive) : 0 < x.toReal",
+      "hash": "0107f0b5a68534e6"
+    },
+    "RatHermitian": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 59,
+      "kind": "structure",
+      "signature": "structure RatHermitian (n : \u2115) where /",
+      "hash": "4775e072c43905ca"
+    },
+    "RatHermitian.toRealMatrix": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 68,
+      "kind": "def",
+      "signature": "noncomputable def RatHermitian.toRealMatrix {n : \u2115} (H : RatHermitian n) : Matrix (Fin n) (Fin n) \u211d",
+      "hash": "1132be60cfc05af0"
+    },
+    "RatHermitian.isHermitian": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 76,
+      "kind": "theorem",
+      "signature": "theorem RatHermitian.isHermitian {n : \u2115} (H : RatHermitian n) : (Matrix.IsHermitian (H.toRealMatrix.map (fun r => (r : \u2102))))",
+      "hash": "7712bae990bd9ffe"
+    },
+    "RatHermitian.toComplexMatrix": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 87,
+      "kind": "def",
+      "signature": "noncomputable def RatHermitian.toComplexMatrix {n : \u2115} (H : RatHermitian n) : Matrix (Fin n) (Fin n) \u2102",
+      "hash": "eee6a60da502597d"
+    },
+    "RatHermitian.computableEigenvalues": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 104,
+      "kind": "def",
+      "signature": "def RatHermitian.computableEigenvalues {n : \u2115} (H : RatHermitian n) (_hn : 0 < n) : Fin n \u2192 ComputableReal",
+      "hash": "9f3b31dcdb5b64a5"
+    },
+    "RatHermitian.computableEigenvalues_agree": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 123,
+      "kind": "theorem",
+      "signature": "theorem RatHermitian.computableEigenvalues_agree {n : \u2115} [Fintype (Fin n)] [DecidableEq (Fin n)] (H : RatHermitian n) (hn : 0 < n) : \u2200 i : Fin n, (H.computableEigenvalues hn i).toReal = H.isHermitian.eigenvalues i",
+      "hash": "73285cd362fb51e3"
+    },
+    "RatHermitian.computableSpectralGap": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 145,
+      "kind": "def",
+      "signature": "def RatHermitian.computableSpectralGap {n : \u2115} (H : RatHermitian n) (hn : 2 \u2264 n) : ComputableReal",
+      "hash": "94436bcd96ce735d"
+    },
+    "RatHermitian.toFiniteSpectrum": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 171,
+      "kind": "def",
+      "signature": "def RatHermitian.toFiniteSpectrum {n : \u2115} (H : RatHermitian n) (scale : \u2115) : FiniteSpectrum",
+      "hash": "45ea10cddefbf672"
+    },
+    "RatHermitian.gapDetector_agrees": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 185,
+      "kind": "theorem",
+      "signature": "theorem RatHermitian.gapDetector_agrees {n : \u2115} (H : RatHermitian n) (hn : 2 \u2264 n) (\u0394 : \u211a) (_h\u0394 : 0 < \u0394) (scale : \u2115) (_hscale : 2 / \u0394 < \u2191scale) :",
+      "hash": "c44e8f1fd1c09b81"
+    },
+    "truncation_eigenvalue_upper_bound": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 215,
+      "kind": "theorem",
+      "signature": "theorem truncation_eigenvalue_upper_bound {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_T : H \u2192L[\u2102] H) (_hsa : IsSelfAdjoint _T) (_N : \u2115) (_hN : 2 \u2264 _N) :",
+      "hash": "bafd73b72a3f8db2"
+    },
+    "CertifiedNeuralApprox": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 60,
+      "kind": "structure",
+      "signature": "structure CertifiedNeuralApprox (n k : \u2115) (f : (Fin n \u2192 \u211d) \u2192 (Fin k \u2192 \u211d)) (domain : Set (Fin n \u2192 \u211d)) where /",
+      "hash": "885116d603bd4772"
+    },
+    "universal_approximation_certified": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 94,
+      "kind": "theorem",
+      "signature": "theorem universal_approximation_certified (n k : \u2115) (f : (Fin n \u2192 \u211d) \u2192 (Fin k \u2192 \u211d)) (_hf : Continuous f) (K : Set (Fin n \u2192 \u211d)) (_hK : IsCompact K) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 (approx : CertifiedNeuralApprox n k f K), approx.\u03b5 \u2264 \u03b5",
+      "hash": "059db42718c7c9fd"
+    },
+    "neural_certified_gap_detection": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 123,
+      "kind": "theorem",
+      "signature": "theorem neural_certified_gap_detection (n : \u2115) (hn : 2 \u2264 n)",
+      "hash": "ce55082abde5b177"
+    },
+    "neural_extends_bf_gap_detector": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 159,
+      "kind": "theorem",
+      "signature": "theorem neural_extends_bf_gap_detector (max_dim : \u2115) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) :",
+      "hash": "9490f6975b1f903a"
+    },
+    "neural_output_computable_on_rationals": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 189,
+      "kind": "theorem",
+      "signature": "theorem neural_output_computable_on_rationals (n k hidden : \u2115) (W\u2081 : Matrix (Fin hidden) (Fin n) \u211a) (b\u2081 : Fin hidden \u2192 \u211a) (W\u2082 : Matrix (Fin k) (Fin hidden) \u211a) (b\u2082 : Fin k \u2192 \u211a) (x : Fin n \u2192 \u211a) :",
+      "hash": "5d50c635d6c1fa45"
+    },
+    "PhysicalPrediction": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+      "line": 70,
+      "kind": "structure",
+      "signature": "structure PhysicalPrediction where /",
+      "hash": "3e47687ef01b346a"
+    },
+    "physical_predictions_are_computable": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+      "line": 110,
+      "kind": "theorem",
+      "signature": "theorem physical_predictions_are_computable (pred : PhysicalPrediction) : \u2203 (gap : ComputableReal),",
+      "hash": "0c32e4b368161ba1"
+    },
+    "digital_physics_prediction_bootstrap": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+      "line": 140,
+      "kind": "theorem",
+      "signature": "theorem digital_physics_prediction_bootstrap (_pred : PhysicalPrediction) :",
+      "hash": "5f97ada35676da00"
+    },
+    "bekenstein_limits_prediction_precision": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+      "line": 164,
+      "kind": "theorem",
+      "signature": "theorem bekenstein_limits_prediction_precision (R E : \u211d) (hR : 0 < R) (hE : 0 < E) :",
+      "hash": "943c74315acf9375"
+    },
+    "computable_physics_complete_bridge": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+      "line": 190,
+      "kind": "theorem",
+      "signature": "theorem computable_physics_complete_bridge (n : \u2115) (hn : 2 \u2264 n) (H : RatHermitian n) (scale : \u2115) :",
+      "hash": "30459c09ad95dc93"
+    },
+    "it_from_bit_for_predictions": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+      "line": 209,
+      "kind": "theorem",
+      "signature": "theorem it_from_bit_for_predictions :",
+      "hash": "769b8fa9cbeb069e"
     },
     "InformationMedium": {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",

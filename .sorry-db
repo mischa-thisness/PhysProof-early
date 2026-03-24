@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-24T14:10:04.950237",
+  "generated": "2026-03-24T17:35:28.025601",
   "stats": {
-    "total": 114,
-    "total_sorry_tokens": 150,
+    "total": 136,
+    "total_sorry_tokens": 173,
     "done": 336,
     "vacuous": 0,
-    "ready": 114,
+    "ready": 136,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -47,9 +47,9 @@
         "done_tokens": 2
       },
       "6": {
-        "open": 13,
+        "open": 35,
         "done": 18,
-        "open_tokens": 13,
+        "open_tokens": 36,
         "done_tokens": 18
       },
       "7": {
@@ -4934,6 +4934,769 @@
       "blocks": [
         "algorithmic_probability",
         "martin_lof_randomness"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 119,
+      "name": "def CertifiedApprox.mulRat",
+      "kind": "def",
+      "decl_name": "CertifiedApprox.mulRat",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "Multiply a certified approximation by a known rational constant.  If |a - x| \u2264 r, then |qa - qx| = |q| \u00b7 |a - x| \u2264 |q| \u00b7 r.",
+      "strategy": "Factor out |q| using abs_mul, then mul_le_mul_of_nonneg_left.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "computable_real"
+      ],
+      "blocks": [
+        "finite_dim_spectral",
+        "neural_approx",
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 137,
+      "name": "def CertifiedApprox.mul",
+      "kind": "def",
+      "decl_name": "CertifiedApprox.mul",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 2,
+      "description": "Multiply two certified approximations.  If |a - x| \u2264 r\u2081 and |b - y| \u2264 r\u2082, and we know bounds |a| \u2264 A, |b| \u2264 B, then |ab - xy| \u2264 A\u00b7r\u2082 + B\u00b7r\u2081 + r\u2081\u00b7r\u2082.",
+      "strategy": "ab - xy = a(b-y) + y(a-x) + (a-x)(b-y).",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "computable_real"
+      ],
+      "blocks": [
+        "finite_dim_spectral",
+        "neural_approx",
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 170,
+      "name": "theorem CertifiedApprox.positive_of_certifiesPositive",
+      "kind": "theorem",
+      "decl_name": "CertifiedApprox.positive_of_certifiesPositive",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "If a CertifiedApprox certifies positive, the true value is positive.  Proof: v \u2265 value - radius > 0 (since value > radius).",
+      "strategy": "|v - value| \u2264 radius and value > radius imply v > 0",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "computable_real"
+      ],
+      "blocks": [
+        "finite_dim_spectral",
+        "neural_approx",
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "line": 199,
+      "name": "def ComputableReal.certify",
+      "kind": "def",
+      "decl_name": "ComputableReal.certify",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "Extract a CertifiedApprox from a ComputableReal at precision n.  The n-th approximation has error \u2264 1/(n+1). This converts the infinite stream of approximations into a single certified value at a chos",
+      "strategy": "Follows immediately from ComputableReal.error_bound",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "computable_real"
+      ],
+      "blocks": [
+        "finite_dim_spectral",
+        "neural_approx",
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 128,
+      "name": "def ComputableReal.add",
+      "kind": "def",
+      "decl_name": "ComputableReal.add",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Computable addition: (x + y).approx n = x.approx (2n+1) + y.approx (2n+1).  We evaluate both arguments at doubled precision so that the combined error stays within 1/(n+1): |x.approx(2n+1) - x_true| \u2264",
+      "strategy": "|x(2m+1) + y(2m+1) - x(2n+1) - y(2n+1)|",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_it_from_bit"
+      ],
+      "blocks": [
+        "certified_approx",
+        "finite_dim_spectral",
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 174,
+      "name": "def ComputableReal.mul",
+      "kind": "def",
+      "decl_name": "ComputableReal.mul",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Computable multiplication.  (x * y).approx n uses precision index k chosen so that the product error is within 1/(n+1). With B = max(|x.approx 0|, |y.approx 0|) + 2, we need |x - x_true| \u2264 1/(2B(n+1))",
+      "strategy": "|x_m y_m - x_n y_n| = |x_m(y_m - y_n) + y_n(x_m - x_n)|",
+      "reference": "Weihrauch, Computable Analysis, Theorem 4.3.1",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_it_from_bit"
+      ],
+      "blocks": [
+        "certified_approx",
+        "finite_dim_spectral",
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 221,
+      "name": "def ComputableReal.toReal",
+      "kind": "def",
+      "decl_name": "ComputableReal.toReal",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Build IsCauSeq abs (fun n => (x.approx n : \u211d)) from cauchy_rate",
+      "reference": "Mathlib.Data.Real.Basic (Real.ofCauchy)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_it_from_bit"
+      ],
+      "blocks": [
+        "certified_approx",
+        "finite_dim_spectral",
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 240,
+      "name": "theorem ComputableReal.error_bound",
+      "kind": "theorem",
+      "decl_name": "ComputableReal.error_bound",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "The error bound: each rational approximation is within 1/(n+1) of the true real value.  This is the key computational guarantee: to get N digits of precision, evaluate `approx` at index `10^N`. The er",
+      "strategy": "toReal is the limit of (approx k : \u211d) as k \u2192 \u221e.",
+      "reference": "Weihrauch, Computable Analysis, Proposition 4.1.4",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_it_from_bit"
+      ],
+      "blocks": [
+        "certified_approx",
+        "finite_dim_spectral",
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 255,
+      "name": "theorem ComputableReal.toReal_add",
+      "kind": "theorem",
+      "decl_name": "ComputableReal.toReal_add",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "toReal preserves addition.",
+      "strategy": "Both sides are limits of Cauchy sequences.",
+      "reference": "Standard real analysis (Rudin, PMA, Thm 3.3)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_it_from_bit"
+      ],
+      "blocks": [
+        "certified_approx",
+        "finite_dim_spectral",
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 269,
+      "name": "theorem ComputableReal.toReal_neg",
+      "kind": "theorem",
+      "decl_name": "ComputableReal.toReal_neg",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "toReal preserves negation.",
+      "strategy": "neg.approx n = -(x.approx n). Limit of negation = negation of limit.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_it_from_bit"
+      ],
+      "blocks": [
+        "certified_approx",
+        "finite_dim_spectral",
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 278,
+      "name": "theorem ComputableReal.toReal_fromRat",
+      "kind": "theorem",
+      "decl_name": "ComputableReal.toReal_fromRat",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "toReal preserves negation.",
+      "strategy": "Constant sequence (q, q, q, ...) converges to q.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_it_from_bit"
+      ],
+      "blocks": [
+        "certified_approx",
+        "finite_dim_spectral",
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 288,
+      "name": "theorem ComputableReal.toReal_zero",
+      "kind": "theorem",
+      "decl_name": "ComputableReal.toReal_zero",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "toReal sends computableZero to 0.",
+      "strategy": "computableZero = computableFromRat 0, then toReal_fromRat 0",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_it_from_bit"
+      ],
+      "blocks": [
+        "certified_approx",
+        "finite_dim_spectral",
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "line": 309,
+      "name": "theorem ComputableReal.toReal_pos_of_eventually_positive",
+      "kind": "theorem",
+      "decl_name": "ComputableReal.toReal_pos_of_eventually_positive",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "If a ComputableReal is eventually positive, its real value is positive.",
+      "strategy": "\u2203 n, approx n - 1/(n+1) > 0. By error_bound,",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_it_from_bit"
+      ],
+      "blocks": [
+        "certified_approx",
+        "finite_dim_spectral",
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 76,
+      "name": "theorem RatHermitian.isHermitian",
+      "kind": "theorem",
+      "decl_name": "RatHermitian.isHermitian",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "The real matrix of a RatHermitian is Hermitian.  For real matrices, IsHermitian means A\u1d34 = A, i.e., A\u1d40 = A (since conjugation is trivial on \u211d). This follows from H.sym.",
+      "strategy": "H.sym gives entries i j = entries j i. Cast \u211a \u2192 \u211d \u2192 \u2102 preserves equality.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "certified_approx"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 104,
+      "name": "def RatHermitian.computableEigenvalues",
+      "kind": "def",
+      "decl_name": "RatHermitian.computableEigenvalues",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "1. Compute det(entries - \u03bbI) symbolically as polynomial in \u211a[\u03bb]",
+      "reference": "Yap, Fundamental Problems of Algorithmic Algebra (2000), Ch. 6",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "certified_approx"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 123,
+      "name": "theorem RatHermitian.computableEigenvalues_agree",
+      "kind": "theorem",
+      "decl_name": "RatHermitian.computableEigenvalues_agree",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "The computable eigenvalues agree with Mathlib's eigenvalues.  When embedded into \u211d, our ComputableReal eigenvalues equal Mathlib's `IsHermitian.eigenvalues` (which are noncomputable, selected by Class",
+      "strategy": "Both are roots of the same characteristic polynomial.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "certified_approx"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 145,
+      "name": "def RatHermitian.computableSpectralGap",
+      "kind": "def",
+      "decl_name": "RatHermitian.computableSpectralGap",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "The spectral gap of a RatHermitian, as a ComputableReal.  For a matrix with eigenvalues \u03bb\u2081 \u2264 \u03bb\u2082 \u2264 ... \u2264 \u03bb\u2099, the spectral gap is \u03bb\u2082 - \u03bb\u2081 (the difference between the two smallest eigenvalues).",
+      "strategy": "Sort the computableEigenvalues, subtract the first from the second.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "certified_approx"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 185,
+      "name": "theorem RatHermitian.gapDetector_agrees",
+      "kind": "theorem",
+      "decl_name": "RatHermitian.gapDetector_agrees",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "The gap detector agrees with the spectral gap on scaled spectra.  If the RatHermitian has a spectral gap \u0394 and the scale is large enough (scale > 2/\u0394), then `hasGap` returns true on the discretized sp",
+      "strategy": "If eigenvalues have gap \u2265 \u0394, then after scaling by `scale`,",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "certified_approx"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 94,
+      "name": "theorem universal_approximation_certified",
+      "kind": "theorem",
+      "decl_name": "universal_approximation_certified",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Cybenko/Hornik: for continuous f on compact K, \u2203 single-layer",
+      "reference": "Cybenko, Math. Control Signals Systems 2 (1989) 303-314",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "certified_approx",
+        "neural_verification"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 123,
+      "name": "theorem neural_certified_gap_detection",
+      "kind": "theorem",
+      "decl_name": "neural_certified_gap_detection",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "**Neural certified gap detection.**  If a neural network approximates the spectral gap function to within \u03b5, and the network's output (certified via interval bound propagation) exceeds 2\u03b5 on a specifi",
+      "strategy": "From _cert.approx_bound at x:",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "certified_approx",
+        "neural_verification"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 159,
+      "name": "theorem neural_extends_bf_gap_detector",
+      "kind": "theorem",
+      "decl_name": "neural_extends_bf_gap_detector",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Define the continuous gap indicator function",
+      "reference": "Hornik, Neural Networks 4 (1991) 251-257",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "certified_approx",
+        "neural_verification"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+      "line": 110,
+      "name": "theorem physical_predictions_are_computable",
+      "kind": "theorem",
+      "decl_name": "physical_predictions_are_computable",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Use RatHermitian.computableSpectralGap to get the gap as",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "certified_approx",
+        "computable_real",
+        "finite_dim_spectral",
+        "neural_approx"
+      ],
+      "blocks": [
+        "digital_physics"
       ],
       "attempts": 0,
       "last_attempt": null,
@@ -14621,7 +15384,9 @@
         "digital_physics",
         "spectral_measure"
       ],
-      "blocks": [],
+      "blocks": [
+        "neural_approx"
+      ],
       "attempts": 0,
       "last_attempt": null,
       "last_attempt_notes": "",
@@ -14654,7 +15419,9 @@
         "digital_physics",
         "spectral_measure"
       ],
-      "blocks": [],
+      "blocks": [
+        "neural_approx"
+      ],
       "attempts": 0,
       "last_attempt": "2026-03-20T10:50:16.459637",
       "last_attempt_notes": "",
@@ -14687,7 +15454,9 @@
         "digital_physics",
         "spectral_measure"
       ],
-      "blocks": [],
+      "blocks": [
+        "neural_approx"
+      ],
       "attempts": 0,
       "last_attempt": null,
       "last_attempt_notes": "",
@@ -14720,7 +15489,9 @@
         "digital_physics",
         "spectral_measure"
       ],
-      "blocks": [],
+      "blocks": [
+        "neural_approx"
+      ],
       "attempts": 0,
       "last_attempt": null,
       "last_attempt_notes": "",
@@ -17031,6 +17802,144 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "body": "# Certified Approximations\n\nA certified approximation packages a rational value with a proven error\nbound relative to a (possibly noncomputable) real value. This is the\nformal currency of computable physics: every prediction about the\nphysical world is a CertifiedApprox.\n\n## Main definitions\n\n- `CertifiedApprox`              : value + radius + proof\n- `CertifiedApprox.add`          : error propagation for addition\n- `CertifiedApprox.neg`          : error propagation for negation\n- `CertifiedApprox.mulRat`       : multiplication by rational constant\n- `CertifiedApprox.certifiesPositive` : certifies true value > 0\n- `ComputableReal.certify`       : extract CertifiedApprox at precision n\n\n## Connection to Physics\n\nIn quantum mechanics, a measurement yields a rational number (finite\nprecision instrument reading) that approximates the true expectation\nvalue \u27e8\u03c8|A|\u03c8\u27e9 \u2208 \u211d. The `CertifiedApprox` structure formalizes this:\nthe `value` is the instrument reading, the `radius` is the measurement\nuncertainty, and the `bound` is the proof that the reading is within\nthe uncertainty of the true value.",
+      "id": "certified_approx",
+      "label": "Certified Approximation",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "finite_dim_spectral",
+        "prediction_equiv"
+      ],
+      "blockedBy": [
+        "computable_real"
+      ],
+      "desc": "Rational value + error radius + proof certificate \u2014 the currency of computable physics predictions",
+      "relevance": "Every physical prediction is a CertifiedApprox \u2014 a rational number a computer can output, together with a machine-checked proof that it approximates the true value within a known radius. This makes \"good enough for predictions\" formally precise.",
+      "diffRationale": "Structure definition and basic operations are straightforward. Error propagation uses only the triangle inequality. The mul operation requires auxiliary bounds.",
+      "ref": "Tucker, Validated Numerics (2011)",
+      "url": "https://en.wikipedia.org/wiki/Validated_numerics",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-24",
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 5
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "body": "# Computable Real Numbers\n\nA computable real number is a program that produces rational approximations\nwith a known convergence rate. This is the foundational type for the\nComputable Physics infrastructure: every definition built on ComputableReal\nis computable (no Classical.choice) until the single crossing point `toReal`\nembeds it into Mathlib's \u211d.\n\n## Main definitions\n\n- `ComputableReal`       : the core type (\u2115 \u2192 \u211a with Cauchy rate)\n- `ComputableReal.add`   : computable addition\n- `ComputableReal.neg`   : computable negation\n- `ComputableReal.sub`   : computable subtraction\n- `ComputableReal.mul`   : computable multiplication\n- `ComputableReal.toReal` : noncomputable embedding into \u211d (THE crossing point)\n- `ComputableReal.error_bound` : |toReal x \u2212 approx n| \u2264 1/(n+1)\n\n## Connection to It from Bit\n\nThe computation track (Layer 1) establishes that BF programs detect spectral\ngaps in finite spectra. ComputableReal extends this: spectral gaps in\nCONTINUOUS spectra are computable reals \u2014 programs that produce rational\napproximations converging to the true gap. The gap isn't a Platonic real\nnumber selected by Classical.choice; it's a computation that runs forever,\nproducing better approximations at each step.\n\n## References\n\n- Weihrauch, Computable Analysis: An Introduction (2000)\n- Pour-El & Richards, Computability in Analysis and Physics (1989)\n- Bishop & Bridges, Constructive Analysis (1985)",
+      "id": "computable_real",
+      "label": "Computable Reals",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "certified_approx",
+        "finite_dim_spectral",
+        "prediction_equiv"
+      ],
+      "blockedBy": [
+        "bf_it_from_bit"
+      ],
+      "desc": "Real numbers as programs producing \u211a approximations with certified Cauchy rate \u2014 the foundational type for computable physics",
+      "relevance": "Classical.choice enters physics through \u211d. ComputableReal provides an alternative where every real number IS a computation (a program \u2115 \u2192 \u211a). The single noncomputable crossing point (toReal) makes the boundary between computation and classical math explicit and formal.",
+      "diffRationale": "Structure definition and basic arithmetic are straightforward. The toReal embedding requires CauSeq bridging. Homomorphism lemmas (toReal_add) need CauSeq equivalence class reasoning.",
+      "ref": "Weihrauch, Computable Analysis (2000)",
+      "url": "https://en.wikipedia.org/wiki/Computable_number",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-24",
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 9
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "body": "# Computable Finite-Dimensional Spectral Theory\n\nEigenvalues of Hermitian matrices with rational entries are algebraic\nnumbers, hence computable to arbitrary precision. This file provides\nthe infrastructure connecting computable analysis (ComputableReal) to\nMathlib's Matrix.IsHermitian.eigenvalues and to the BF gap detector.\n\n## Main definitions\n\n- `RatHermitian n`                    : Hermitian matrix with \u211a entries\n- `RatHermitian.computableEigenvalues` : eigenvalues as ComputableReals\n- `RatHermitian.computableSpectralGap` : gap as ComputableReal\n- `RatHermitian.toFiniteSpectrum`      : round to FiniteSpectrum for BF gap detector\n- `truncation_eigenvalue_bound`        : min-max principle for truncation error\n\n## Connection to BandGap.lean\n\nBandGap.lean proves `ssh_has_band_gap` using Mathlib's `eigenvalues` (noncomputable).\nThis file provides the computable counterpart: `RatHermitian.computableSpectralGap`\ngives the same gap as a ComputableReal \u2014 a program that produces rational\napproximations converging to the true gap.",
+      "id": "finite_dim_spectral",
+      "label": "Computable Spectral Theory",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "blockedBy": [
+        "certified_approx",
+        "band_gap"
+      ],
+      "desc": "Computable eigenvalues for rational Hermitian matrices \u2014 spectral theory without Classical.choice",
+      "relevance": "Eigenvalues of Hermitian matrices ARE computable (roots of the characteristic polynomial). This file makes that explicit: RatHermitian matrices have ComputableReal eigenvalues, connecting finite-dimensional spectral theory to the BF gap detector.",
+      "diffRationale": "Structure definitions are easy. The computableEigenvalues sorry is hard \u2014 requires polynomial root isolation (Sturm's theorem). The truncation bound requires Courant-Fischer min-max.",
+      "ref": "Yap, Fundamental Problems of Algorithmic Algebra (2000)",
+      "url": "https://en.wikipedia.org/wiki/Eigenvalue_algorithm",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-24",
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 5
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "body": "# Neural Network Certified Approximation\n\nNeural networks provide computable function approximators with\nprovable error bounds. This file extends NeuralVerification.lean's\ninfrastructure (ReLU MLPs, interval bound propagation) to produce\nCertifiedApprox certificates for continuous spectral computations.\n\n## Main definitions\n\n- `CertifiedNeuralApprox`             : network + proven error bound\n- `neural_certified_gap_detection`     : IBP certificate \u2192 true gap > 0\n- `universal_approximation_certified`  : UAT with error bound\n- `neural_extends_bf_gap_detector`     : continuous extension of BF detector\n\n## Philosophy: from 95 characters to certified approximation\n\nThe BF gap detector is a 95-character program that decides gaps in\nFINITE spectra exactly. A neural network is a smooth function that\napproximates gap detection in CONTINUOUS spectra approximately. The\nCertifiedNeuralApprox structure makes the approximation PROVABLY\ngood enough: if the IBP-certified lower bound exceeds the UAT error,\nthe continuous gap is certified positive.",
+      "id": "neural_approx",
+      "label": "Neural Approximation",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "blockedBy": [
+        "certified_approx",
+        "neural_verification"
+      ],
+      "desc": "Neural networks as certified function approximators \u2014 extending the BF gap detector from discrete to continuous spectra",
+      "relevance": "The BF gap detector works on finite spectra. Neural networks extend this to continuous spectra with certified error bounds. This bridges Layer 1 (discrete computation) to Layer 3 (continuous spectral theory) via learnable function approximation.",
+      "diffRationale": "Structures are easy. The UAT and IBP connection theorems are hard \u2014 they depend on NeuralVerification.lean's sorry'd universal_approximation_scalar and end-to-end IBP propagation.",
+      "ref": "Cybenko, Approximation by Superpositions of a Sigmoidal Function (1989)",
+      "url": "https://en.wikipedia.org/wiki/Universal_approximation_theorem",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-24",
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 3
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+      "body": "# Prediction Equivalence: Computable \u2194 Classical Physics\n\nThe capstone of the Computable Physics infrastructure: every physical\nPREDICTION about a finite-dimensional quantum system can be computed\nto arbitrary precision without Classical.choice.\n\n## Main theorems\n\n- `physical_predictions_are_computable` : the main theorem\n- `digital_physics_prediction_bootstrap` : self-referential closure\n- `bekenstein_limits_prediction_precision` : information bound\n- `computable_physics_complete_bridge` : full Layer 1 \u2194 Layer 3 bridge\n\n## The argument\n\n1. Every physical system in a bounded region has finitely many\n   distinguishable states (Bekenstein bound, BekensteinBound.lean)\n2. Every finite-dimensional Hamiltonian with rational entries has\n   computable eigenvalues (FiniteDimSpectral.lean)\n3. Every eigenvalue computation produces CertifiedApprox values\n   (CertifiedApproximation.lean)\n4. Every CertifiedApprox can be computed by a BF program\n   (via TuringComplete.lean: RM \u2192 BF)\n5. The BF program computing the prediction IS a physical system\n   (Landauer's principle, DigitalPhysicsBootstrap.lean)\n6. That physical system's spectrum has a computable prediction too (by 1-4)\n7. Fixed point: physics predicting physics predicting physics...\n\n## Wheeler's \"It from Bit\" closure\n\nThe theorem `digital_physics_prediction_bootstrap` formalizes step 5-7:\nthe computation of a physical prediction is itself a physical process\nwith a positive energy cost (Landauer) and bounded information content\n(Bekenstein). The prediction is self-consistently computable.",
+      "id": "prediction_equiv",
+      "label": "Prediction Equivalence",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [
+        "digital_physics"
+      ],
+      "blockedBy": [
+        "computable_real",
+        "certified_approx",
+        "finite_dim_spectral",
+        "neural_approx"
+      ],
+      "desc": "Every physical prediction is computable \u2014 the capstone theorem connecting discrete computation to continuous physics",
+      "relevance": "THE main theorem of the Computable Physics infrastructure. States that for any finite-dimensional physical system, every measurement prediction can be computed to arbitrary precision by a concrete program (ultimately a BF program). Classical.choice is unnecessary for predictions.",
+      "diffRationale": "The bootstrap theorem is provable (uses existing landauerBound_pos). The main prediction theorem depends on the entire chain (ComputableReal \u2192 eigenvalues \u2192 gap). The Bekenstein connection is direct.",
+      "ref": "Wheeler, \"It from Bit\" in Sakharov Memorial Lectures on Physics (1990)",
+      "url": "https://en.wikipedia.org/wiki/Digital_physics",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-24",
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
@@ -21751,6 +22660,6 @@
     }
   ],
   "meta": {
-    "vacuous_count": 4
+    "vacuous_count": 80
   }
 }

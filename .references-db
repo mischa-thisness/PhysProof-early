@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-24T14:10:04.645858",
+  "generated": "2026-03-24T17:35:27.716640",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -824,6 +824,26 @@
           "urls": [
             "https://doi.org/10.1147/rd.53.0183"
           ]
+        }
+      ]
+    },
+    "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "citation": "Weihrauch, Computable Analysis: An Introduction",
+          "url": "https://doi.org/10.1007/978-3-642-56999-9",
+          "description": "Type Two Effectivity (TTE) framework for computable analysis",
+          "urls": [
+            "https://doi.org/10.1007/978-3-642-56999-9"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Bishop & Bridges, Constructive Analysis",
+          "url": null,
+          "description": "Constructive approach to real analysis without Classical.choice",
+          "urls": []
         }
       ]
     },
@@ -2807,11 +2827,11 @@
     }
   },
   "stats": {
-    "files_with_references": 73,
-    "total_entries": 292,
+    "files_with_references": 74,
+    "total_entries": 294,
     "by_type": {
       "PAPER": 139,
-      "TEXTBOOK": 143,
+      "TEXTBOOK": 145,
       "EXPERIMENT": 2,
       "OPEN": 8
     }

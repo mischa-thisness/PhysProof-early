@@ -857,7 +857,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-24T14:10:05-06:00 -->
+<!-- Last updated: 2026-03-24T17:35:28-06:00 -->
 
 ## Current Project State
 
@@ -865,32 +865,33 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 114
+- Open: 136
 - Done: 336 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 114
+- Ready: 136
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-- `simultaneous_diag_commuting_hermitian` — session 090
-- `perronFrobenius_gap` — session 090
-- `hilbertSchmidtNormSq_basis_independent` — session 090
-- `positiveSelfAdjoint_sqrtExists` — session 090
-- `quantumDiscord` — session 090
-- `quantumDiscord_nonneg` — session 090
-- `spectralGenerator_restriction` — session 090
 - `annihilationOnPiTensor_respects` — session 088
 - `exists_maximizing_seq` — session 088
 - `eigenvector_from_maximizing_seq` — session 088
 - `pointer_states_minimize_entropy` — session 088
 - `predictabilitySieveEntropy` — session 088
+- `born_rule_from_algorithmic_probability` — session 088
+- `continuousKernel_hilbertSchmidtNorm_finite` — session 087
+- `hilbertSchmidt_isCompact` — session 087
+- `asymptotic_freedom_SUN` — session 087
+- `schwinger_two_point_decay` — session 087
+- `cluster_expansion_convergence` — session 087
+- `cluster_expansion_exponentialDecay` — session 087
 
 ### Sessions Completed
        90 sessions
 
 ### Next Priority
-1. **`unitary_diag`** — now unblocked by `simultaneous_diag`. Needs Hermitian decomposition U=(U+U*)/2+i(U*-U)/2 and unit-circle eigenvalue extraction.
-2. **`hille_yosida_forward` surjectivity** — all prerequisites proved (dissipativity, norm bound, injectivity). Need closed range + dense range argument.
-3. **`singleStepSimulation`** — dispatch block tracing. The infrastructure (bfClear, bfRight/Left, concat) is now in place.
-4. **`constructSpectralPVM_domain_eq/inner_eq`** — targeted leaf sorry
+1. **Prove ComputableReal.add cauchy_rate** — the index arithmetic `min(2m+1,2n+1) ≥ 2·min(m,n)+1` with ℚ division bound
+2. **Prove CertifiedApprox.positive_of_certifiesPositive** — abs_le decomposition, ~10 lines
+3. **Prove ComputableReal.toReal** — CauSeq construction via exists_nat_gt, ~30 lines
+4. **Add ComputableAnalysis to noncomputable-audit.py** LAYER2_PATHS
+5. **Computable eigenvalue infrastructure** — polynomial root isolation is the big missing piece
