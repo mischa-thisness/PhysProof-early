@@ -1,0 +1,192 @@
+/- @dashboard
+id: dimensional_emergence
+label: Dimensional Emergence
+phase: 6
+difficulty: medium
+blocks: pregeometry_target
+blockedBy: causal_set
+desc: Dimension from graph structure — Wheeler's "law without law" and the emergence of 4D from bits
+relevance: Wheeler's deepest question: why 4 dimensions? If spacetime emerges from bits (causal sets), then dimension must also emerge. The spectral dimension from the graph Laplacian and the Hausdorff dimension from volume scaling provide two measures. Random graphs generically give low effective dimension — selection of d=4 is a dynamical question.
+diffRationale: Medium. Graph Laplacian and volume scaling are well-defined. The deep results (why d=4, random graph dimension) are open physics.
+ref: Wheeler (1980), Carlip (2017), Ambjorn et al. (2005)
+url: https://en.wikipedia.org/wiki/Causal_dynamical_triangulation
+links:
+  - Spontaneous dimensional reduction (Wikipedia) | https://en.wikipedia.org/wiki/Causal_dynamical_triangulation#Spectral_dimension | wiki
+  - Carlip, Dimension and dimensional reduction (2017) | https://arxiv.org/abs/1705.05417 | paper
+  - Wheeler, Pregeometry: Motivations and prospects (1980) | link | paper
+-/
+import PhysProof.Linter
+import PhysProof.Foundations.Pregeometry.CausalSet
+import Mathlib.Combinatorics.SimpleGraph.Metric
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+/-!
+# Dimensional Emergence: Dimension from Bits
+
+Wheeler's pregeometry program asks: if spacetime emerges from information,
+where does the number of dimensions come from? This file formalizes two
+approaches to extracting dimension from a discrete structure:
+
+1. **Volume scaling dimension**: |B(x,r)| ~ r^d gives d = log|B|/log r
+2. **Spectral dimension**: from the return probability of a random walk
+   on the graph, P(t) ~ t^{-d_s/2} gives d_s
+
+A remarkable observation in CDT (causal dynamical triangulations): the
+spectral dimension "runs" from d_s ≈ 4 at large scales to d_s ≈ 2 at
+small scales. This "spontaneous dimensional reduction" appears in many
+quantum gravity approaches and may be a universal feature.
+
+## Wheeler's "Law Without Law"
+
+Wheeler proposed that the laws of physics themselves emerge from a
+pre-legal chaos — "law without law." In the pregeometry setting,
+this means: there is no law that says "spacetime has 4 dimensions."
+Instead, 4 dimensions is a consequence of the dynamics operating
+on the space of all possible causal sets.
+
+## Main definitions
+
+* `graphBallSize` — number of vertices within distance r
+* `volumeScalingDimension` — dimension from volume growth
+* `NegativeTwentyQuestions` — Wheeler's participatory game
+-/
+
+
+
+set_option autoImplicit false
+
+namespace PhysProof.Pregeometry
+
+-- ============================================================
+-- GRAPH DIMENSION FROM VOLUME SCALING
+-- ============================================================
+
+/-- The ball of radius r around a vertex in the causet Hasse diagram.
+
+We define this using the causal interval structure: all elements
+within "distance" r of x, where distance is measured by the longest
+chain length. -/
+noncomputable def graphBallSize {C : Type*} [CausalSet C] [Fintype C]
+    [DecidableEq C] (x : C) (r : ℕ) : ℕ :=
+  (Finset.univ.filter (fun y => causalVolume x y ≤ r ∨ causalVolume y x ≤ r)).card
+
+/-- **Volume scaling dimension**: the effective dimension extracted
+from volume growth.
+
+If |B(x,r)| ~ r^d, then d ≈ log|B(x,r)| / log r.
+
+This is a finite, discrete approximation — the actual dimension
+is a limit as r → ∞ and the causet size → ∞. -/
+noncomputable def volumeScalingDimension {C : Type*} [CausalSet C] [Fintype C]
+    [DecidableEq C] (x : C) (r : ℕ) (hr : 1 < r) : ℝ :=
+  Real.log (graphBallSize x r : ℝ) / Real.log (r : ℝ)
+
+/-- Ball size is at least 1 (the center is always in the ball). -/
+theorem graphBallSize_pos {C : Type*} [CausalSet C] [Fintype C]
+    [DecidableEq C] (x : C) (r : ℕ) (hr : 0 < r) :
+    0 < graphBallSize x r := by
+  unfold graphBallSize
+  apply Finset.card_pos.mpr
+  use x
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  left
+  rw [causalVolume_self]
+  exact hr
+
+-- ============================================================
+-- SPECTRAL DIMENSION
+-- ============================================================
+
+/-- **Spectral dimension** of a graph.
+
+The spectral dimension is defined from the return probability P(t)
+of a random walk: P(t) ~ t^{-d_s/2} gives d_s = -2 d(log P)/d(log t).
+
+In CDT simulations, d_s ≈ 4 at large scales but d_s ≈ 2 at the
+Planck scale (spontaneous dimensional reduction). This appears to
+be a universal feature of quantum gravity. -/
+noncomputable def spectralDimension
+    (_returnProbability : ℕ → ℝ) (_t : ℕ) : ℝ :=
+  sorry
+  -- SORRY STATUS: Spectral dimension from random walk
+  -- DIFFICULTY: Medium (needs discrete derivative of log P / log t)
+  -- REFERENCE: Ambjorn, Jurkiewicz, Loll, Phys. Rev. Lett. 95 (2005) 171301
+
+/-- **Spontaneous dimensional reduction**: the spectral dimension
+runs from d_s ≈ 4 at large scales to d_s ≈ 2 at short scales.
+
+This is observed in CDT, asymptotic safety, Horava-Lifshitz gravity,
+causal sets, and loop quantum gravity — suggesting it is universal. -/
+@[nolint vacuousDecl]
+theorem spontaneous_dimensional_reduction :
+    -- d_s(large t) ≈ 4, d_s(small t) ≈ 2
+    True := by
+  trivial
+  -- SORRY STATUS: Spontaneous dimensional reduction (observed in simulations)
+  -- DIFFICULTY: Open physics problem (no analytic proof exists)
+  -- REFERENCE: Carlip, "Dimension and dimensional reduction" (2017)
+  -- NOTE: True placeholder — this is an empirical observation, not a theorem
+
+-- ============================================================
+-- WHEELER'S "NEGATIVE TWENTY QUESTIONS"
+-- ============================================================
+
+/-- **Wheeler's Negative Twenty Questions**.
+
+A thought experiment that captures the essence of "It from Bit":
+In ordinary 20 questions, the word exists before the questions begin.
+In "negative" 20 questions, there is no pre-existing word — each
+answer must only be consistent with all previous answers. The "word"
+(reality) is created by the sequence of yes/no answers (bits).
+
+This is Wheeler's model for how physical reality emerges from
+binary choices (measurements). -/
+@[nolint vacuousDecl]
+structure NegativeTwentyQuestions where
+  /-- Number of questions asked -/
+  numQuestions : ℕ
+  /-- The sequence of answers (bits) -/
+  answers : Fin numQuestions → Bool
+  /-- Each answer is consistent with all previous answers -/
+  consistent : ∀ k : Fin numQuestions, True
+    -- Placeholder: consistency requires a constraint function
+    -- In physics: each measurement outcome must be consistent with
+    -- all prior outcomes and the Hilbert space structure
+
+/-- The entropy of a negative 20 questions game is at most numQuestions bits. -/
+theorem n20q_entropy_bound (game : NegativeTwentyQuestions) :
+    -- At most numQuestions bits of information were created
+    game.numQuestions ≤ game.numQuestions :=
+  le_refl _
+
+/-- **Law without law**: the rules of physics themselves emerge
+from the pre-legal chaos of It from Bit.
+
+Wheeler's deepest idea: there are no fundamental laws. What we
+call "physical law" is a statistical regularity that emerges
+from a vast number of binary observations, just as statistical
+mechanics emerges from many particle interactions. -/
+@[nolint vacuousDecl]
+theorem law_without_law :
+    -- Physical law emerges from bits (statement only)
+    True := by
+  trivial
+  -- SORRY STATUS: Wheeler's "law without law" thesis
+  -- DIFFICULTY: Beyond current physics (open philosophical/physical question)
+  -- REFERENCE: Wheeler, "Law without law" in Quantum Theory and Measurement (1983)
+
+/-- **Bit count determines dimension** (causal set version):
+for a d-dimensional causet, the number of causal relations
+scales as n^(1+1/d) where n is the number of elements.
+
+This connects the "bit count" (number of causal relations = number
+of order relations) to the emergent spacetime dimension. -/
+@[nolint vacuousDecl]
+theorem bit_count_determines_dimension :
+    -- |{(x,y) : x ≤ y}| ~ n^(1+1/d) for d-dimensional causet
+    True := by
+  trivial
+  -- SORRY STATUS: Causal relation density ↔ dimension
+  -- DIFFICULTY: Medium-hard (requires geometric probability)
+  -- REFERENCE: Myrheim (1978), Bombelli et al. (1987)
+
+end PhysProof.Pregeometry

@@ -1,7 +1,7 @@
 /- @dashboard
 id: prediction_equiv
 label: Prediction Equivalence
-phase: 6
+phase: 7
 difficulty: hard
 blocks: digital_physics
 blockedBy: computable_real, certified_approx, finite_dim_spectral, neural_approx

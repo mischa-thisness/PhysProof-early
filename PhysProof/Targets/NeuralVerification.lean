@@ -1,7 +1,7 @@
 /- @dashboard
 id: neural_verification
 label: Neural Verification Bridge
-phase: 6
+phase: 7
 difficulty: very-hard
 blocks:
 blockedBy: digital_physics, bf_it_from_bit, spectral_measure

@@ -1,7 +1,7 @@
 /- @dashboard
 id: computable_real
 label: Computable Reals
-phase: 6
+phase: 7
 difficulty: medium
 blocks: certified_approx, finite_dim_spectral, prediction_equiv
 blockedBy: bf_it_from_bit

@@ -1,7 +1,7 @@
 /- @dashboard
 id: qd_spectrum_broadcast
 label: Spectrum Broadcast
-phase: 6
+phase: 8
 difficulty: very-hard
 blocks: digital_physics
 blockedBy: qd_redundancy, qd_einselection

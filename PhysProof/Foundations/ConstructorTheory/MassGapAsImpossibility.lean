@@ -1,7 +1,7 @@
 /- @dashboard
 id: mass_gap_impossible
 label: Mass Gap as Impossibility
-phase: 6
+phase: 8
 difficulty: medium
 blocks: digital_physics
 blockedBy: constructor_task, constructor_info_medium, wightman

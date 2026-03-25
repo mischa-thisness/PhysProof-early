@@ -1,7 +1,7 @@
 /- @dashboard
 id: neural_approx
 label: Neural Approximation
-phase: 6
+phase: 7
 difficulty: hard
 blocks: prediction_equiv
 blockedBy: certified_approx, neural_verification

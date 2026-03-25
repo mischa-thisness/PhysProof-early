@@ -1,7 +1,7 @@
 /- @dashboard
 id: digital_physics
 label: Digital Physics Bootstrap
-phase: 6
+phase: 8
 difficulty: very-hard
 blocks: neural_verification
 blockedBy: adjoint, associated_bundle, band_gap, bf_bridge, bf_gap_correctness, bf_gap_detector, bf_interpreter, bf_it_from_bit, bf_syntax, bf_turing_complete, bloch_theory, compact_simple, connection, continuum, convention, corr_decay, crystal_lattice, curvature, epstein_glaser, fock, free_field, gap_undecidability, gauge_transform, gaussian, haag_kastler, hamiltonian, harmonic_osc, hilbert_qm, hodge, lagrangian, lattice, lattice_gap, mass_gap_def, mass_gap_lattice, mass_gap_os, matrix_lie, maxwell, noether, os_axioms, os_recon, ovd, phys_constants, poincare, principal_bundle, pvm_bridge, refl_pos, representations, schrodinger, schwartz, semigroup, spectral_hierarchy, spectral_measure, spectral_thm, spectrum, stones_thm, tempered_dist, tight_binding, transfer, unbounded_basic, units, wightman, wilson, ym_action, ym_equations, ym_mass_gap

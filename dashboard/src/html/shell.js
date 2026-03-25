@@ -361,7 +361,7 @@ var STATUS_COLORS = {
   planned: "var(--status-planned)",
 };
 var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)", 7: "var(--phase-7)", 8: "var(--phase-8)" };
-var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Information", 7: "Computable Physics", 8: "Pregeometry" };
+var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Pregeometry", 7: "Computable Physics", 8: "Simulation" };
 var PHASE_DISPLAY = { 8: "PHASE X" }; // Override phase number display for Phase 8
 
 function relTime(iso) {
@@ -534,32 +534,32 @@ var NODE_LAYOUT = {
   clustering:{x:1,y:10.3}, stress_tensor:{x:2.2,y:10.3},
   local_op_assign:{x:3.4,y:10.5}, short_distance:{x:5.5,y:11.2},
   ope:{x:6.7,y:10.3}, finite_mass:{x:4.5,y:11.2},
-  // Phase 6: Digital Physics & Information Theory (bottom of graph, own band)
-  // Row 0: Information-theoretic foundations (6A)
-  cellular_automata:{x:0,y:0}, reversible_computation:{x:1,y:0},
-  kolmogorov_complexity:{x:2,y:0}, algorithmic_probability:{x:3,y:0},
-  bekenstein_bound:{x:4,y:0},
-  // Row 1: Constructor theory (6B) + Probability (6C)
-  constructor_task:{x:0,y:1}, constructor_info_medium:{x:1,y:1},
-  mass_gap_impossible:{x:2,y:1},
-  martin_lof_randomness:{x:3,y:1}, born_rule_from_bits:{x:4,y:1},
-  // Row 2: Quantum Darwinism (6D)
-  qd_einselection:{x:5,y:1}, qd_envariance:{x:6,y:1},
-  qd_redundancy:{x:7,y:1}, qd_spectrum_broadcast:{x:7,y:0},
-  nonlocal_realism:{x:6,y:0}, bell_theorem:{x:5,y:2},
-  // Row 3: Self-reference (6E)
-  digital_physics:{x:1,y:3},
-  // Phase 7: Computable Physics + Neural Verification
-  computable_real:{x:0,y:0}, certified_approx:{x:1,y:0},
-  finite_dim_spectral:{x:2,y:0}, neural_approx:{x:3,y:0},
-  prediction_equiv:{x:4,y:0}, neural_verification:{x:5,y:0},
-  // Phase 8: Pregeometry (spacetime from information)
+  // Phase 6: Pregeometry (spacetime from information)
   causal_set:{x:0,y:0}, causal_embedding:{x:1,y:0},
   regge_calculus:{x:2,y:0}, tensor_network:{x:3,y:0},
   dimensional_emergence:{x:4,y:0},
   lcqft:{x:0,y:1}, jacobson_derivation:{x:1,y:1},
   wheeler_dewitt:{x:2,y:1}, holographic_entropy:{x:3,y:1},
-  pregeometry_target:{x:4,y:1}
+  pregeometry_target:{x:4,y:1},
+  // Phase 7: Computable Physics + Neural Verification
+  computable_real:{x:0,y:0}, certified_approx:{x:1,y:0},
+  finite_dim_spectral:{x:2,y:0}, neural_approx:{x:3,y:0},
+  prediction_equiv:{x:4,y:0}, neural_verification:{x:5,y:0},
+  // Phase 8 (PHASE X): Simulation — Digital Physics & Information Theory
+  // Row 0: Information-theoretic foundations
+  cellular_automata:{x:0,y:0}, reversible_computation:{x:1,y:0},
+  kolmogorov_complexity:{x:2,y:0}, algorithmic_probability:{x:3,y:0},
+  bekenstein_bound:{x:4,y:0},
+  // Row 1: Constructor theory + Probability
+  constructor_task:{x:0,y:1}, constructor_info_medium:{x:1,y:1},
+  mass_gap_impossible:{x:2,y:1},
+  martin_lof_randomness:{x:3,y:1}, born_rule_from_bits:{x:4,y:1},
+  // Row 2: Quantum Darwinism
+  qd_einselection:{x:5,y:1}, qd_envariance:{x:6,y:1},
+  qd_redundancy:{x:7,y:1}, qd_spectrum_broadcast:{x:7,y:0},
+  nonlocal_realism:{x:6,y:0}, bell_theorem:{x:5,y:2},
+  // Row 3: Self-reference
+  digital_physics:{x:1,y:3}
 };
 
 // Fallback nodes for planned files not yet in source.
@@ -2150,24 +2150,24 @@ function _renderGraphInner(graphEl) {
     var lblCharW = compact ? 6.5 : 8.5;
     var lblW = phLabel.length * lblCharW + 16;
     var lblH = compact ? 20 : 26;
-    var titleBgFill = b.p === 6 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
+    var titleBgFill = b.p === 8 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
     phaseLabelsHtml += '<rect x="0" y="'+(b.y)+'" width="'+lblW+'" height="'+lblH+'" style="fill:'+titleBgFill+';opacity:0.9"/>';
-    var titleColor = b.p === 6 ? 'var(--text3)' : phC;
+    var titleColor = b.p === 8 ? 'var(--text3)' : phC;
     phaseLabelsHtml += '<text x="8" y="'+(b.y + lblH - 6)+'" font-size="'+phLabelFontSize+'" style="fill:'+titleColor+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600" letter-spacing="0.08em">'
       + phLabel+'</text>';
     var barW = compact ? 80 : 140, barH = compact ? 6 : 8, barX = W - barW - 8, barY = b.y + (compact ? 5 : 7);
     var statsFontSize = compact ? 10 : 14;
-    var barBgFill = b.p === 6 ? 'var(--text-muted)' : 'var(--bg2)';
-    var barFillOpacity = b.p === 6 ? '1' : '0.7';
-    var labelBgFill = b.p === 6 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
+    var barBgFill = b.p === 8 ? 'var(--text-muted)' : 'var(--bg2)';
+    var barFillOpacity = b.p === 8 ? '1' : '0.7';
+    var labelBgFill = b.p === 8 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
     phaseLabelsHtml += '<rect x="'+(barX-6)+'" y="'+(b.y)+'" width="'+(barW+20)+'" height="'+lblH+'" style="fill:'+labelBgFill+';opacity:0.9"/>';
     phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+barW+'" height="'+barH+'" rx="3" style="fill:'+barBgFill+'"/>';
     if (pctW > 0) {
       phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+(barW * pctW / 100)+'" height="'+barH+'" rx="3" style="fill:'+phC+';opacity:'+barFillOpacity+'"/>';
     }
     var statsText = compact ? ps.done+'/'+ps.total : ps.done+'/'+ps.total+' \u00b7 '+pct+'%';
-    var statsColor = b.p === 6 ? 'var(--text3)' : phC;
+    var statsColor = b.p === 8 ? 'var(--text3)' : phC;
     phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="'+statsFontSize+'" style="fill:'+statsColor+';opacity:0.9"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="400">'
       + statsText+'</text>';

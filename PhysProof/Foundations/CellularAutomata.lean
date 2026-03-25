@@ -1,7 +1,7 @@
 /- @dashboard
 id: cellular_automata
 label: Cellular Automata
-phase: 6
+phase: 8
 difficulty: easy
 blocks: digital_physics
 blockedBy: bf_it_from_bit

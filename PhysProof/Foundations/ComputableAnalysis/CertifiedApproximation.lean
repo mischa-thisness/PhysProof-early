@@ -1,7 +1,7 @@
 /- @dashboard
 id: certified_approx
 label: Certified Approximation
-phase: 6
+phase: 7
 difficulty: medium
 blocks: finite_dim_spectral, prediction_equiv
 blockedBy: computable_real

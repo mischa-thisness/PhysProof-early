@@ -1,7 +1,7 @@
 /- @dashboard
 id: constructor_task
 label: Constructor Tasks
-phase: 6
+phase: 8
 difficulty: medium
 blocks: constructor_info_medium, mass_gap_impossible
 blockedBy: bf_it_from_bit

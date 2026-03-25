@@ -1,7 +1,7 @@
 /- @dashboard
 id: martin_lof_randomness
 label: Martin-Löf Randomness
-phase: 6
+phase: 8
 difficulty: hard
 blocks: born_rule_from_bits
 blockedBy: kolmogorov_complexity

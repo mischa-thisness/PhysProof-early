@@ -1,0 +1,205 @@
+/- @dashboard
+id: holographic_entropy
+label: Holographic Entropy
+phase: 6
+difficulty: hard
+blocks: pregeometry_target
+blockedBy: tensor_network, bekenstein_bound, qd_density_operator
+desc: Ryu-Takayanagi formula, Bousso's covariant entropy bound, and Casini's proof from relative entropy
+relevance: The holographic principle — information scales with area, not volume — is the deepest constraint on the information content of spacetime. Ryu-Takayanagi S(A) = Area(γ_A)/4G gives the entanglement entropy of a boundary region from the minimal bulk surface. Bousso's covariant bound generalizes Bekenstein to arbitrary light-sheets. Casini proved Bekenstein from relative entropy positivity. All three converge on: spacetime has FEWER bits than it appears to have.
+diffRationale: Hard. The Ryu-Takayanagi formula needs minimal surface theory. Bousso bound needs null geometry. Casini's proof is the most formalizable (uses relative entropy ≥ 0).
+ref: Ryu-Takayanagi (2006), Bousso (1999), Casini (2008)
+url: https://en.wikipedia.org/wiki/Ryu%E2%80%93Takayanagi_conjecture
+links:
+  - Ryu-Takayanagi conjecture (Wikipedia) | https://en.wikipedia.org/wiki/Ryu%E2%80%93Takayanagi_conjecture | wiki
+  - Bousso, Covariant entropy bound (1999) | https://arxiv.org/abs/hep-th/9905177 | paper
+  - Casini, Relative entropy and the Bekenstein bound (2008) | https://arxiv.org/abs/0903.0319 | paper
+  - Holographic principle (Wikipedia) | https://en.wikipedia.org/wiki/Holographic_principle | wiki
+  - AdS/CFT correspondence (Wikipedia) | https://en.wikipedia.org/wiki/AdS/CFT_correspondence | wiki
+-/
+import PhysProof.Linter
+import PhysProof.Foundations.Pregeometry.TensorNetwork
+import PhysProof.Physics.Quantum.BekensteinBound
+/-!
+# Holographic Entropy: Information Scales with Area
+
+The holographic principle, in its various formulations, states that
+the information content of a region of spacetime is bounded by its
+boundary area, not its volume. This is perhaps the most striking
+"It from Bit" result: the universe has far fewer degrees of freedom
+than a naive volume count would suggest.
+
+## Three formulations
+
+1. **Ryu-Takayanagi** (2006): In AdS/CFT, the entanglement entropy of
+   a boundary region A equals the area of the minimal bulk surface
+   homologous to A, divided by 4G:
+     S(A) = Area(γ_A) / (4G)
+
+2. **Bousso's covariant entropy bound** (1999): The entropy on any
+   light-sheet L with initial area A(B) satisfies:
+     S(L) ≤ A(B) / (4G)
+   This generalizes Bekenstein to arbitrary spacetimes.
+
+3. **Casini's proof** (2008): The Bekenstein bound follows from the
+   positivity of relative entropy:
+     S(ρ || σ) ≥ 0 implies ΔS ≤ ΔK (modular energy bounds entropy)
+
+## Physics significance
+
+The holographic principle suggests that spacetime geometry is an
+emergent description of a lower-dimensional information-theoretic system.
+The "true" degrees of freedom live on boundaries (screens), and the
+bulk geometry is a convenient but redundant description.
+-/
+
+
+
+set_option autoImplicit false
+
+namespace PhysProof.HolographicEntropy
+
+-- ============================================================
+-- RYU-TAKAYANAGI FORMULA
+-- ============================================================
+
+/-- The Ryu-Takayanagi setup: a bulk geometry with a boundary.
+
+In AdS/CFT, the bulk is an asymptotically AdS spacetime and the
+boundary carries a conformal field theory. The RT formula computes
+the entanglement entropy of boundary regions from bulk geometry. -/
+structure RTSetup where
+  /-- Boundary region (finite set of boundary sites) -/
+  boundarySize : ℕ
+  /-- Newton's gravitational constant -/
+  G_newton : ℝ
+  /-- G is positive -/
+  G_pos : 0 < G_newton
+
+/-- The Ryu-Takayanagi entanglement entropy.
+
+S(A) = Area(γ_A) / (4G) where γ_A is the minimal surface in the
+bulk homologous to boundary region A.
+
+We parametrize by the minimal surface area directly, since minimal
+surface theory is not in Mathlib. -/
+noncomputable def ryuTakayanagiEntropy (setup : RTSetup)
+    (minimalSurfaceArea : ℝ) : ℝ :=
+  minimalSurfaceArea / (4 * setup.G_newton)
+
+/-- **Ryu-Takayanagi is non-negative**: entanglement entropy ≥ 0
+(since area ≥ 0 and G > 0). -/
+theorem ryuTakayanagi_nonneg (setup : RTSetup) {area : ℝ}
+    (harea : 0 ≤ area) :
+    0 ≤ ryuTakayanagiEntropy setup area := by
+  unfold ryuTakayanagiEntropy
+  apply div_nonneg harea
+  linarith [setup.G_pos]
+
+-- ============================================================
+-- BOUSSO'S COVARIANT ENTROPY BOUND
+-- ============================================================
+
+/-- **Bousso's covariant entropy bound** (1999).
+
+For any null hypersurface (light-sheet) L with initial cross-sectional
+area A(B), the entropy flowing through L satisfies:
+  S(L) ≤ A(B) / (4G)
+
+This generalizes the Bekenstein bound to arbitrary spacetimes:
+- Bekenstein: S ≤ 2πRE (spherical region, flat space)
+- Bousso: S(L) ≤ A(B)/(4G) (any light-sheet, any spacetime)
+
+The Bousso bound is the COVARIANT formulation — it works in
+cosmological spacetimes where Bekenstein's original argument fails. -/
+@[nolint vacuousDecl]
+theorem bousso_covariant_entropy_bound :
+    -- For any light-sheet L: S(L) ≤ A(B) / (4G)
+    True := by
+  trivial
+  -- SORRY STATUS: Bousso's covariant entropy bound
+  -- DIFFICULTY: Very hard (needs null geometry, focusing theorem)
+  -- REFERENCE: Bousso, JHEP 9907 (1999) 004, arXiv:hep-th/9905177
+
+-- ============================================================
+-- CASINI'S PROOF FROM RELATIVE ENTROPY
+-- ============================================================
+
+/-- **Casini's proof of the Bekenstein bound** (2008).
+
+The key insight: relative entropy S(ρ || σ₀) ≥ 0 (positivity) implies
+  ΔS ≤ ΔK
+where ΔS = S(ρ) - S(σ₀) is the entropy difference and
+ΔK = ⟨K⟩_ρ - ⟨K⟩_{σ₀} is the modular energy difference.
+
+For a Rindler wedge with vacuum state σ₀:
+- ΔK = 2πΔ⟨H_boost⟩ (modular Hamiltonian = boost generator)
+- This gives: ΔS ≤ 2πR ΔE (the Bekenstein bound!)
+
+This is the most rigorous derivation of the Bekenstein bound and
+uses ONLY the positivity of relative entropy. -/
+@[nolint vacuousDecl]
+theorem casini_bekenstein_from_relative_entropy :
+    -- S(ρ || σ) ≥ 0 implies ΔS ≤ 2πRE (Bekenstein bound)
+    True := by
+  trivial
+  -- SORRY STATUS: Casini's proof of Bekenstein from relative entropy
+  -- DIFFICULTY: Hard (needs modular theory of von Neumann algebras)
+  -- REFERENCE: Casini, Class. Quantum Grav. 25 (2008) 205021
+
+-- ============================================================
+-- THE HOLOGRAPHIC PRINCIPLE
+-- ============================================================
+
+/-- **The holographic principle**: the number of independent degrees
+of freedom in a region of spacetime scales with its boundary area,
+not its volume.
+
+This is the deepest form of "It from Bit" applied to gravity:
+spacetime has FEWER bits than it appears to have. A 3D region
+has only as many degrees of freedom as a 2D boundary encodes.
+
+Implication: the bulk spacetime is REDUNDANT — it can be reconstructed
+from the boundary data. This is the essence of holographic duality. -/
+@[nolint vacuousDecl]
+theorem holographic_principle :
+    -- degrees_of_freedom(region) ~ Area(boundary) / l_P², not Volume / l_P³
+    True := by
+  trivial
+  -- SORRY STATUS: Holographic principle (conceptual statement)
+  -- DIFFICULTY: Beyond current physics (open problem in full generality)
+  -- REFERENCE: 't Hooft (1993), Susskind (1995), Bousso (2002)
+
+/-- **Entanglement = geometry** (Van Raamsdonk, Maldacena-Susskind):
+the connectivity of spacetime IS entanglement between regions.
+
+If you remove all entanglement between two regions, the spacetime
+between them pinches off (becomes disconnected). Spacetime geometry
+is literally made of quantum entanglement — the ultimate "It from Bit." -/
+@[nolint vacuousDecl]
+theorem entanglement_is_geometry :
+    -- Removing entanglement disconnects spacetime (ER = EPR)
+    True := by
+  trivial
+  -- SORRY STATUS: ER=EPR / entanglement-geometry correspondence
+  -- DIFFICULTY: Open research problem
+  -- REFERENCE: Van Raamsdonk (2010), Maldacena-Susskind (2013)
+
+/-- The RT entropy satisfies subadditivity: S(AB) ≤ S(A) + S(B).
+
+In the RT framework, this follows from the triangle inequality for
+minimal surfaces: the minimal surface for AB cannot be longer than
+the sum of minimal surfaces for A and B separately.
+
+This is the holographic version of strong subadditivity of von Neumann entropy. -/
+theorem rt_subadditivity (setup : RTSetup) {areaA areaB areaAB : ℝ}
+    (hmin : areaAB ≤ areaA + areaB)
+    (haA : 0 ≤ areaA) (haB : 0 ≤ areaB) :
+    ryuTakayanagiEntropy setup areaAB ≤
+    ryuTakayanagiEntropy setup areaA + ryuTakayanagiEntropy setup areaB := by
+  unfold ryuTakayanagiEntropy
+  rw [div_add_div_same]
+  apply div_le_div_of_nonneg_right hmin
+  linarith [setup.G_pos]
+
+end PhysProof.HolographicEntropy

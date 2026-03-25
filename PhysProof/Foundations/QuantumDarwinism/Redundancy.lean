@@ -1,7 +1,7 @@
 /- @dashboard
 id: qd_redundancy
 label: QD Redundancy
-phase: 6
+phase: 8
 difficulty: hard
 blocks: qd_spectrum_broadcast
 blockedBy: qd_density_operator, qd_einselection

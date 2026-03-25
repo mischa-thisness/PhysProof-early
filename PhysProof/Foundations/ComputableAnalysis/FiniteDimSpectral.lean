@@ -1,7 +1,7 @@
 /- @dashboard
 id: finite_dim_spectral
 label: Computable Spectral Theory
-phase: 6
+phase: 7
 difficulty: hard
 blocks: prediction_equiv
 blockedBy: certified_approx, band_gap

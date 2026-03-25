@@ -1,7 +1,7 @@
 /- @dashboard
 id: reversible_computation
 label: Reversible Computation
-phase: 6
+phase: 8
 difficulty: medium
 blocks: digital_physics
 blockedBy: bf_it_from_bit

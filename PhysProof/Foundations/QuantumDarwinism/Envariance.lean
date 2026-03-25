@@ -1,7 +1,7 @@
 /- @dashboard
 id: qd_envariance
 label: Envariance
-phase: 6
+phase: 8
 difficulty: hard
 blocks: born_rule_from_bits
 blockedBy: qd_density_operator
