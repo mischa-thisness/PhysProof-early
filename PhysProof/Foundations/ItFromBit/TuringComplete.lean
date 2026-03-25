@@ -2537,13 +2537,119 @@ theorem dispatchBlock_matching_halt
   -- Then back to loop: cell 2 = 0, loop_zero exits
   -- Then bfLeft 2: pointer 2 → 0
   -- This requires detailed tracing of compileHalt
-  sorry
-  -- SORRY STATUS: Matching halt dispatch block — proof structure clear
-  -- DIFFICULTY: Hard (estimated 80 lines after dispatchPrefix)
-  -- STRATEGY: After prefix (cell 2 = 1), loop enters. Body:
-  --   bfClear (cell 2 = 0), compileHalt (clears cells 0, 1),
-  --   returns to cell 2. Loop exits. bfLeft 2 returns to cell 0.
-  -- DEPENDENCIES: dispatchPrefix_matching (sorry'd)
+  -- suffix = [.loop (bfClear ++ compileHalt ++ [])] ++ bfLeft 2
+  -- After dispatch prefix, we have (suffix, s₁) with cell 2 = 1
+  -- Step 2: Loop enters (cell 2 = 1)
+  let loopBody := bfClear ++ compileHalt ++ ([] : List BFInstruction)
+  have hsuffix_eq : suffix = [BFInstruction.loop loopBody] ++ bfLeft 2 := by
+    simp [suffix, loopBody]
+  -- loop_nonzero: enters body
+  have hloopEntry : BFStep ([BFInstruction.loop loopBody] ++ bfLeft 2, s₁)
+      (loopBody ++ [BFInstruction.loop loopBody] ++ bfLeft 2, s₁) :=
+    BFStep.loop_nonzero loopBody (bfLeft 2) s₁ hcurr₁
+  -- Step 3: bfClear at cell 2 (pointer = 2)
+  -- loopBody = bfClear ++ compileHalt ++ []
+  -- loopBody ++ [.loop loopBody] ++ bfLeft 2 = bfClear ++ (compileHalt ++ [] ++ [.loop loopBody] ++ bfLeft 2)
+  let afterClear := compileHalt ++ ([] : List BFInstruction) ++ [BFInstruction.loop loopBody] ++ bfLeft 2
+  obtain ⟨n_cl, s_cl, h_cl, hzero_cl, hptr_cl, hother_cl, hinp_cl, hout_cl⟩ :=
+    bfMultiStep_bfClear afterClear s₁
+  have hptr_clv : s_cl.pointer = 2 := by rw [hptr_cl, hptr₁]
+  -- After bfClear: cell 2 = 0, other cells preserved
+  -- Step 4: compileHalt = bfLeft 2 ++ bfClear ++ bfRight 1 ++ bfClear ++ bfRight 1
+  -- compileHalt body starts at pointer 2
+  -- bfLeft 2: ptr 2 → 0
+  obtain ⟨sL2, hL2, hptrL2, htapeL2, hinpL2, houtL2⟩ :=
+    bfMultiStep_bfLeft 2 (bfClear ++ bfRight 1 ++ bfClear ++ bfRight 1 ++
+      [] ++ [BFInstruction.loop loopBody] ++ bfLeft 2) s_cl
+  have hptrL2v : sL2.pointer = 0 := by rw [hptrL2, hptr_clv]; omega
+  -- bfClear at cell 0: clears running
+  obtain ⟨n_cl0, s_cl0, h_cl0, hzero_cl0, hptr_cl0, hother_cl0, hinp_cl0, hout_cl0⟩ :=
+    bfMultiStep_bfClear (bfRight 1 ++ bfClear ++ bfRight 1 ++
+      [] ++ [BFInstruction.loop loopBody] ++ bfLeft 2) sL2
+  have hptr_cl0v : s_cl0.pointer = 0 := by rw [hptr_cl0, hptrL2v]
+  -- bfRight 1: ptr 0 → 1
+  obtain ⟨sR1, hR1, hptrR1, htapeR1, hinpR1, houtR1⟩ :=
+    bfMultiStep_bfRight 1 (bfClear ++ bfRight 1 ++
+      [] ++ [BFInstruction.loop loopBody] ++ bfLeft 2) s_cl0
+  have hptrR1v : sR1.pointer = 1 := by rw [hptrR1, hptr_cl0v]; omega
+  -- bfClear at cell 1: clears pc
+  obtain ⟨n_cl1, s_cl1, h_cl1, hzero_cl1, hptr_cl1, hother_cl1, hinp_cl1, hout_cl1⟩ :=
+    bfMultiStep_bfClear (bfRight 1 ++ [] ++ [BFInstruction.loop loopBody] ++ bfLeft 2) sR1
+  have hptr_cl1v : s_cl1.pointer = 1 := by rw [hptr_cl1, hptrR1v]
+  -- bfRight 1: ptr 1 → 2
+  obtain ⟨sR2, hR2, hptrR2, htapeR2, hinpR2, houtR2⟩ :=
+    bfMultiStep_bfRight 1 ([] ++ [BFInstruction.loop loopBody] ++ bfLeft 2) s_cl1
+  have hptrR2v : sR2.pointer = 2 := by rw [hptrR2, hptr_cl1v]; omega
+  -- After compileHalt body: cell 0 = 0, cell 1 = 0, cell 2 = 0, ptr at 2
+  -- Cell 2 at sR2 = 0 (from s_cl clear, preserved through bfLeft/bfClear/bfRight)
+  have hsR2_cell2 : sR2.tape 2 = 0 := by
+    rw [htapeR2, hother_cl1 2 (by rw [hptrR1v]; omega), htapeR1, hother_cl0 2 (by rw [hptrL2v]; omega),
+      htapeL2, ← hptr₁]; exact hzero_cl
+  -- Now at: ([] ++ [.loop loopBody] ++ bfLeft 2, sR2)
+  -- = ([.loop loopBody] ++ bfLeft 2, sR2)
+  -- Cell 2 = 0, so loop_zero exits
+  have hsR2_curr : sR2.current = 0 := by
+    simp only [BFState.current, hptrR2v]; exact hsR2_cell2
+  have hloopExit : BFStep ([BFInstruction.loop loopBody] ++ bfLeft 2, sR2) (bfLeft 2, sR2) := by
+    simp only [List.cons_append]
+    exact BFStep.loop_zero loopBody (bfLeft 2) sR2 hsR2_curr
+  -- bfLeft 2: ptr 2 → 0
+  obtain ⟨sFin, hFin, hptrFin, htapeFin, hinpFin, houtFin⟩ := bfMultiStep_bfLeft 2 [] sR2
+  have hptrFinv : sFin.pointer = 0 := by rw [hptrFin, hptrR2v]; omega
+  -- Track final cell values
+  have hFin_cell0 : sFin.tape 0 = 0 := by
+    rw [htapeFin, htapeR2, hother_cl1 0 (by rw [hptrR1v]; omega), htapeR1]
+    rw [← hptrL2v]; exact hzero_cl0
+  have hFin_cell1 : sFin.tape 1 = 0 := by
+    rw [htapeFin, htapeR2]; rw [← hptrR1v]; exact hzero_cl1
+  have hFin_cell2 : sFin.tape 2 = 0 := by rw [htapeFin]; exact hsR2_cell2
+  have hFin_cell3 : sFin.tape 3 = 0 := by
+    rw [htapeFin, htapeR2, hother_cl1 3 (by rw [hptrR1v]; omega), htapeR1,
+      hother_cl0 3 (by rw [hptrL2v]; omega), htapeL2, hother_cl 3 (by rw [hptr₁]; omega)]
+    exact hc3₁
+  have hFin_inp : sFin.inputBuf = [] :=
+    hinpFin.trans (hinpR2.trans (hinp_cl1.trans (hinpR1.trans (hinp_cl0.trans (hinpL2.trans (hinp_cl.trans hinp₁))))))
+  have hFin_out : sFin.outputBuf = [] :=
+    houtFin.trans (houtR2.trans (hout_cl1.trans (houtR1.trans (hout_cl0.trans (houtL2.trans (hout_cl.trans hout₁))))))
+  -- Compose all steps
+  -- Need: compileDispatchPrefix ++ suffix → ([], sFin)
+  -- h₁: prefix ++ suffix → (suffix, s₁)
+  -- hloopEntry: ([.loop body] ++ bfLeft 2, s₁) → (body ++ [.loop body] ++ bfLeft 2, s₁)
+  -- The body execution: bfClear + bfLeft 2 + bfClear + bfRight 1 + bfClear + bfRight 1
+  -- hloopExit: ([.loop body] ++ bfLeft 2, sR2) → (bfLeft 2, sR2)
+  -- hFin: bfLeft 2 → ([], sFin)
+  -- First compose the body segments: h_cl, hL2, h_cl0, hR1, h_cl1, hR2
+  -- These all have matching suffixes because they pass the rest along
+  -- The tricky part: matching list associations
+  -- loopBody ++ [.loop loopBody] ++ bfLeft 2
+  --   = bfClear ++ compileHalt ++ [] ++ [.loop loopBody] ++ bfLeft 2
+  --   = bfClear ++ afterClear  (by definition of afterClear)
+  -- So h_cl expects (bfClear ++ afterClear) and produces (afterClear, s_cl)
+  -- afterClear = compileHalt ++ [] ++ [.loop loopBody] ++ bfLeft 2
+  -- compileHalt = bfLeft 2 ++ bfClear ++ bfRight 1 ++ bfClear ++ bfRight 1
+  -- So afterClear = bfLeft 2 ++ bfClear ++ bfRight 1 ++ bfClear ++ bfRight 1 ++ [] ++ [.loop loopBody] ++ bfLeft 2
+  -- Which is what hL2 expects as its rest
+  -- Compose body:
+  have hBody : ∃ n, BFMultiStep n
+      (loopBody ++ [BFInstruction.loop loopBody] ++ bfLeft 2, s₁)
+      ([BFInstruction.loop loopBody] ++ bfLeft 2, sR2) := by
+    -- loopBody ++ [.loop loopBody] ++ bfLeft 2 = bfClear ++ afterClear
+    have hassoc : loopBody ++ [BFInstruction.loop loopBody] ++ bfLeft 2 =
+        bfClear ++ afterClear := by
+      simp [loopBody, afterClear, compileHalt, List.append_assoc]
+    rw [hassoc]
+    exact ⟨_, bfMultiStep_trans h_cl
+      (bfMultiStep_trans hL2 (bfMultiStep_trans h_cl0
+        (bfMultiStep_trans hR1 (bfMultiStep_trans h_cl1 hR2))))⟩
+  obtain ⟨nBody, hBody⟩ := hBody
+  -- Now compose: entry + body + exit + bfLeft 2
+  rw [hsuffix_eq]
+  exact ⟨_, sFin, bfMultiStep_trans h₁
+    (bfMultiStep_trans (BFMultiStep.step 0 _ _ _ hloopEntry (BFMultiStep.refl _))
+      (bfMultiStep_trans hBody
+        (bfMultiStep_trans (BFMultiStep.step 0 _ _ _ hloopExit (BFMultiStep.refl _))
+          hFin))),
+    hptrFinv, hFin_cell0, hFin_cell1, hFin_cell2, hFin_cell3, hFin_inp, hFin_out⟩
 
 /-- Executing a matching inc dispatch block correctly modifies the tape. -/
 theorem dispatchBlock_matching_inc
