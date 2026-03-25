@@ -1332,5 +1332,6 @@ assert_no_sorry hermiteFunction_contDiff
 -- assert_no_sorry coherentState_eigenstate  -- still has sorry
 -- assert_no_sorry coherentState_eigenstate  -- transitive sorry
 -- assert_no_sorry hermiteFunction_orthonormal  -- skip: transitive sorry
+assert_no_sorry creation_annihilation_L2_adjoint
 end PhysProof
 -- ============================================================

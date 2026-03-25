@@ -20,8 +20,9 @@ export async function handleApiRequest(request, env, path, url) {
           env.PHYSPROOF.get("context-usage", "json"),
           env.PHYSPROOF.get("usage-limits", "json"),
           wantSysmetrics ? env.PHYSPROOF.get("sysmetrics", "json") : Promise.resolve(null),
+          env.PHYSPROOF.get("universe-metrics", "json"),
         ];
-        const [state, sessions, history, events, lastSync, lastActivity, contextUsage, usageLimits, sysmetrics] = await Promise.all(fetches);
+        const [state, sessions, history, events, lastSync, lastActivity, contextUsage, usageLimits, sysmetrics, universeMetrics] = await Promise.all(fetches);
         const safeSessions = sessions || [];
         const safeHistory = history || [];
         const safeEvents = events || [];
@@ -37,11 +38,26 @@ export async function handleApiRequest(request, env, path, url) {
           contextUsage: contextUsage || null,
           usageLimits: usageLimits || null,
           sysmetrics: sysmetrics || null,
+          universeMetrics: universeMetrics || null,
         }, { headers: apiHeaders });
       }
 
       if (path === "/api/sysmetrics") {
         const data = await env.PHYSPROOF.get("sysmetrics", "json") || [];
+        return Response.json(data, { headers: apiHeaders });
+      }
+
+      if (path === "/api/universe-metrics" && request.method === "POST") {
+        const authErr = checkAuth(request, env);
+        if (authErr) return authErr;
+        const body = await request.text();
+        if (body.length > 512 * 1024) return new Response("Too large", { status: 413 });
+        await env.PHYSPROOF.put("universe-metrics", body);
+        return Response.json({ ok: true }, { headers: apiHeaders });
+      }
+
+      if (path === "/api/universe-metrics") {
+        const data = await env.PHYSPROOF.get("universe-metrics", "json") || null;
         return Response.json(data, { headers: apiHeaders });
       }
 

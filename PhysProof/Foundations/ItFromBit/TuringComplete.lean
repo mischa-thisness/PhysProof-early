@@ -84,6 +84,7 @@ undecidability limits what any program can determine.
 
 import PhysProof.Foundations.ItFromBit.Brainfuck
 import PhysProof.Foundations.ItFromBit.Interpreter
+import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 PAPER: Boehm 1964
@@ -1712,3 +1713,11 @@ theorem brainfuck_simulates_register_machine
   -- REFERENCE: Jones (1997), "Computability and Complexity", Ch. 3
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry bfMultiStep_bfMoveL
+assert_no_sorry finalization_preserves_cell0
+end PhysProof
+-- ============================================================

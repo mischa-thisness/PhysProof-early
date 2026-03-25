@@ -1,20 +1,20 @@
 {
-  "generated": "2026-03-24T19:03:54.094179",
+  "generated": "2026-03-24T21:24:37.937983",
   "stats": {
-    "total": 126,
-    "total_sorry_tokens": 162,
-    "done": 346,
+    "total": 121,
+    "total_sorry_tokens": 157,
+    "done": 357,
     "vacuous": 0,
-    "ready": 126,
+    "ready": 121,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 11,
-        "done": 14,
-        "open_tokens": 11,
-        "done_tokens": 14
+        "open": 9,
+        "done": 16,
+        "open_tokens": 9,
+        "done_tokens": 16
       },
       "1": {
         "open": 20,
@@ -23,16 +23,16 @@
         "done_tokens": 92
       },
       "2": {
-        "open": 15,
-        "done": 114,
-        "open_tokens": 17,
-        "done_tokens": 114
+        "open": 14,
+        "done": 115,
+        "open_tokens": 16,
+        "done_tokens": 115
       },
       "3": {
-        "open": 34,
-        "done": 53,
-        "open_tokens": 65,
-        "done_tokens": 53
+        "open": 37,
+        "done": 54,
+        "open_tokens": 68,
+        "done_tokens": 54
       },
       "4": {
         "open": 17,
@@ -47,10 +47,10 @@
         "done_tokens": 2
       },
       "6": {
-        "open": 25,
-        "done": 28,
-        "open_tokens": 25,
-        "done_tokens": 28
+        "open": 20,
+        "done": 35,
+        "open_tokens": 20,
+        "done_tokens": 35
       },
       "7": {
         "open": 0,
@@ -734,9 +734,9 @@
       "name": "theorem unitary_diag",
       "kind": "theorem",
       "decl_name": "unitary_diag",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Write A = (U + U*)/2 (Hermitian), B = i(U* - U)/2 (Hermitian).",
       "reference": "Horn & Johnson, Matrix Analysis, Thm 2.5.4",
@@ -748,7 +748,7 @@
         "representations"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T21:21:08.954116",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -763,7 +763,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 806,
+      "line": 958,
       "name": "lemma adjust_angles",
       "kind": "lemma",
       "decl_name": "adjust_angles",
@@ -796,7 +796,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 883,
+      "line": 1035,
       "name": "theorem expMap_surjective",
       "kind": "theorem",
       "decl_name": "expMap_surjective",
@@ -829,7 +829,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 986,
+      "line": 1138,
       "name": "theorem connected",
       "kind": "theorem",
       "decl_name": "connected",
@@ -862,7 +862,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1005,
+      "line": 1157,
       "name": "theorem simply_connected",
       "kind": "theorem",
       "decl_name": "simply_connected",
@@ -895,7 +895,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1065,
+      "line": 1217,
       "name": "theorem pauli_comm_T1_T2",
       "kind": "theorem",
       "decl_name": "pauli_comm_T1_T2",
@@ -928,7 +928,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1071,
+      "line": 1223,
       "name": "theorem pauli_comm_T2_T3",
       "kind": "theorem",
       "decl_name": "pauli_comm_T2_T3",
@@ -961,7 +961,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1088,
+      "line": 1240,
       "name": "def killingForm",
       "kind": "def",
       "decl_name": "killingForm",
@@ -994,7 +994,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1092,
+      "line": 1244,
       "name": "theorem killingForm_negative_definite",
       "kind": "theorem",
       "decl_name": "killingForm_negative_definite",
@@ -1027,7 +1027,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1265,
+      "line": 1417,
       "name": "theorem liealgebra_dim'",
       "kind": "theorem",
       "decl_name": "liealgebra_dim'",
@@ -1060,7 +1060,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1512,
+      "line": 1664,
       "name": "lemma adjointMatrix_orthogonal",
       "kind": "lemma",
       "decl_name": "adjointMatrix_orthogonal",
@@ -1093,7 +1093,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1533,
+      "line": 1685,
       "name": "lemma adjointMatrix_det",
       "kind": "lemma",
       "decl_name": "adjointMatrix_det",
@@ -1126,7 +1126,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1852,
+      "line": 2004,
       "name": "lemma ker_subset_pair",
       "kind": "lemma",
       "decl_name": "ker_subset_pair",
@@ -1159,7 +1159,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2332,
+      "line": 2484,
       "name": "lemma surj_of_trace_pos",
       "kind": "lemma",
       "decl_name": "surj_of_trace_pos",
@@ -1192,7 +1192,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3071,
+      "line": 3223,
       "name": "lemma SU2_to_SO3_surjective",
       "kind": "lemma",
       "decl_name": "SU2_to_SO3_surjective",
@@ -1225,7 +1225,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3218,
+      "line": 3370,
       "name": "theorem SU2_double_covers_SO3",
       "kind": "theorem",
       "decl_name": "SU2_double_covers_SO3",
@@ -1258,7 +1258,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3242,
+      "line": 3394,
       "name": "theorem det_surjective_onto_U1",
       "kind": "theorem",
       "decl_name": "det_surjective_onto_U1",
@@ -1291,7 +1291,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3284,
+      "line": 3436,
       "name": "def SU_into_SL",
       "kind": "def",
       "decl_name": "SU_into_SL",
@@ -3275,7 +3275,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1055,
+      "line": 1344,
       "name": "theorem hille_yosida_reverse",
       "kind": "theorem",
       "decl_name": "hille_yosida_reverse",
@@ -3308,7 +3308,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1082,
+      "line": 1371,
       "name": "theorem hille_yosida",
       "kind": "theorem",
       "decl_name": "hille_yosida",
@@ -3341,7 +3341,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1357,
+      "line": 1646,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
@@ -4951,7 +4951,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
-      "line": 119,
+      "line": 120,
       "name": "def CertifiedApprox.mulRat",
       "kind": "def",
       "decl_name": "CertifiedApprox.mulRat",
@@ -4986,7 +4986,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
-      "line": 140,
+      "line": 141,
       "name": "def CertifiedApprox.mul",
       "kind": "def",
       "decl_name": "CertifiedApprox.mul",
@@ -5021,7 +5021,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
-      "line": 212,
+      "line": 213,
       "name": "theorem CertifiedApprox.positive_of_certifiesPositive",
       "kind": "theorem",
       "decl_name": "CertifiedApprox.positive_of_certifiesPositive",
@@ -5056,7 +5056,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
-      "line": 245,
+      "line": 246,
       "name": "def ComputableReal.certify",
       "kind": "def",
       "decl_name": "ComputableReal.certify",
@@ -5091,7 +5091,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 128,
+      "line": 129,
       "name": "def ComputableReal.add",
       "kind": "def",
       "decl_name": "ComputableReal.add",
@@ -5126,13 +5126,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 191,
+      "line": 192,
       "name": "def ComputableReal.mul",
       "kind": "def",
       "decl_name": "ComputableReal.mul",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Computable multiplication.  (x * y).approx n uses precision index k chosen so that the product error is within 1/(n+1). With B = max(|x.approx 0|, |y.approx 0|) + 2, we need |x - x_true| \u2264 1/(2B(n+1))",
       "strategy": "|x_m y_m - x_n y_n| = |x_m(y_m - y_n) + y_n(x_m - x_n)|",
       "reference": "Weihrauch, Computable Analysis, Theorem 4.3.1",
@@ -5146,7 +5146,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T21:21:08.954531",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5161,7 +5161,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 238,
+      "line": 314,
       "name": "def ComputableReal.toReal",
       "kind": "def",
       "decl_name": "ComputableReal.toReal",
@@ -5196,7 +5196,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 263,
+      "line": 339,
       "name": "theorem ComputableReal.error_bound",
       "kind": "theorem",
       "decl_name": "ComputableReal.error_bound",
@@ -5231,13 +5231,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 284,
+      "line": 360,
       "name": "theorem ComputableReal.toReal_add",
       "kind": "theorem",
       "decl_name": "ComputableReal.toReal_add",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "toReal preserves addition.",
       "strategy": "Both sides are limits of Cauchy sequences.",
       "reference": "Standard real analysis (Rudin, PMA, Thm 3.3)",
@@ -5251,7 +5251,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T21:21:08.954546",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5266,7 +5266,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 298,
+      "line": 408,
       "name": "theorem ComputableReal.toReal_neg",
       "kind": "theorem",
       "decl_name": "ComputableReal.toReal_neg",
@@ -5301,7 +5301,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 308,
+      "line": 418,
       "name": "theorem ComputableReal.toReal_fromRat",
       "kind": "theorem",
       "decl_name": "ComputableReal.toReal_fromRat",
@@ -5336,7 +5336,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 318,
+      "line": 428,
       "name": "theorem ComputableReal.toReal_zero",
       "kind": "theorem",
       "decl_name": "ComputableReal.toReal_zero",
@@ -5371,13 +5371,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 338,
+      "line": 448,
       "name": "theorem ComputableReal.toReal_pos_of_eventually_positive",
       "kind": "theorem",
       "decl_name": "ComputableReal.toReal_pos_of_eventually_positive",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "If a ComputableReal is eventually positive, its real value is positive.",
       "strategy": "\u2203 n, approx n - 1/(n+1) > 0. By error_bound,",
       "reference": "",
@@ -5391,7 +5391,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T21:21:08.954565",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5410,9 +5410,9 @@
       "name": "theorem RatHermitian.isHermitian",
       "kind": "theorem",
       "decl_name": "RatHermitian.isHermitian",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The real matrix of a RatHermitian is Hermitian.  For real matrices, IsHermitian means A\u1d34 = A, i.e., A\u1d40 = A (since conjugation is trivial on \u211d). This follows from H.sym.",
       "strategy": "H.sym gives entries i j = entries j i. Cast \u211a \u2192 \u211d \u2192 \u2102 preserves equality.",
       "reference": "",
@@ -5425,7 +5425,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T21:21:08.954570",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5440,7 +5440,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 105,
+      "line": 108,
       "name": "def RatHermitian.computableEigenvalues",
       "kind": "def",
       "decl_name": "RatHermitian.computableEigenvalues",
@@ -5474,7 +5474,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 124,
+      "line": 127,
       "name": "theorem RatHermitian.computableEigenvalues_agree",
       "kind": "theorem",
       "decl_name": "RatHermitian.computableEigenvalues_agree",
@@ -5508,13 +5508,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 146,
+      "line": 149,
       "name": "def RatHermitian.computableSpectralGap",
       "kind": "def",
       "decl_name": "RatHermitian.computableSpectralGap",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The spectral gap of a RatHermitian, as a ComputableReal.  For a matrix with eigenvalues \u03bb\u2081 \u2264 \u03bb\u2082 \u2264 ... \u2264 \u03bb\u2099, the spectral gap is \u03bb\u2082 - \u03bb\u2081 (the difference between the two smallest eigenvalues).",
       "strategy": "Sort the computableEigenvalues, subtract the first from the second.",
       "reference": "",
@@ -5527,7 +5527,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T21:21:08.954578",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5542,7 +5542,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 187,
+      "line": 188,
       "name": "theorem RatHermitian.gapDetector_agrees",
       "kind": "theorem",
       "decl_name": "RatHermitian.gapDetector_agrees",
@@ -5614,9 +5614,9 @@
       "name": "theorem neural_certified_gap_detection",
       "kind": "theorem",
       "decl_name": "neural_certified_gap_detection",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Neural certified gap detection.**  If a neural network approximates the spectral gap function to within \u03b5, and the network's output (certified via interval bound propagation) exceeds 2\u03b5 on a specifi",
       "strategy": "From _cert.approx_bound at x:",
       "reference": "",
@@ -5629,7 +5629,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T21:21:08.954585",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5648,9 +5648,9 @@
       "name": "theorem neural_extends_bf_gap_detector",
       "kind": "theorem",
       "decl_name": "neural_extends_bf_gap_detector",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Define the continuous gap indicator function",
       "reference": "Hornik, Neural Networks 4 (1991) 251-257",
@@ -5663,7 +5663,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T21:21:08.954590",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5866,7 +5866,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": "2026-03-24T13:31:01.880014",
+      "last_attempt": "2026-03-24T21:21:08.954610",
       "last_attempt_notes": "sorry-free since session 038, scanner false positive fixed",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6297,7 +6297,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 805,
+      "line": 882,
       "name": "theorem dispatchBlock_nonmatching",
       "kind": "theorem",
       "decl_name": "dispatchBlock_nonmatching",
@@ -6332,7 +6332,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 828,
+      "line": 905,
       "name": "theorem dispatchBlock_matching_halt",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_halt",
@@ -6367,7 +6367,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 850,
+      "line": 927,
       "name": "theorem dispatchBlock_matching_inc",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_inc",
@@ -6402,7 +6402,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 932,
+      "line": 1009,
       "name": "theorem singleStepSimulation",
       "kind": "theorem",
       "decl_name": "singleStepSimulation",
@@ -6437,7 +6437,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 977,
+      "line": 1054,
       "name": "theorem haltSimulation",
       "kind": "theorem",
       "decl_name": "haltSimulation",
@@ -6472,13 +6472,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1110,
+      "line": 1187,
       "name": "theorem bfMultiStep_bfMoveL",
       "kind": "theorem",
       "decl_name": "bfMultiStep_bfMoveL",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Execute `bfMoveL d` (for d > 0): moves the current cell's value to the cell `d` positions to the left. Zeroes the source cell, adds to the destination cell. Pointer position is unchanged. All other ce",
       "strategy": "Each loop iteration consists of:",
       "reference": "",
@@ -6492,7 +6492,7 @@
         "kolmogorov_complexity"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T21:21:08.954675",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6507,13 +6507,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1181,
+      "line": 1475,
       "name": "theorem finalization_preserves_cell0",
       "kind": "theorem",
       "decl_name": "finalization_preserves_cell0",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The compile loop body decomposes into dispatch blocks + finalization.",
       "strategy": "After bfRight 1 + bfClear + bfRight 3, pointer is at 4.",
       "reference": "",
@@ -6527,7 +6527,7 @@
         "kolmogorov_complexity"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T21:21:08.954681",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6542,7 +6542,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1211,
+      "line": 1524,
       "name": "theorem haltSimulation_of_halt",
       "kind": "theorem",
       "decl_name": "haltSimulation_of_halt",
@@ -6577,7 +6577,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1385,
+      "line": 1698,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -7059,14 +7059,80 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 287,
+      "line": 303,
+      "name": "theorem gram_eigenvalue_sum_eq_norm_sq",
+      "kind": "theorem",
+      "decl_name": "gram_eigenvalue_sum_eq_norm_sq",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "**Gram eigenvalue sum equals norm squared**: \u03a3_k \u03bc_k = \u2016\u03a8\u2016\u00b2. The eigenvalues of T\u2020T sum to \u2016\u03a8\u2016\u00b2 because \u03a3 \u03bc_k = Tr(T\u2020T) = \u03a3 \u2016T(vb_k)\u2016\u00b2 = \u03a3 \u2016\u03c6_k\u2016\u00b2 = \u2016\u03a8\u2016\u00b2 (Parseval in the tensor product).",
+      "strategy": "\u03a3 \u03bc_k = Tr(T\u2020T) by spectral theorem. Tr(T\u2020T) = \u03a3_k \u27e8v_k, T\u2020T v_k\u27e9",
+      "reference": "Linear algebra standard result",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "qd_density_operator"
+      ],
+      "blocks": [
+        "born_rule_from_bits"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+      "line": 372,
+      "name": "theorem tensorToLinearMap_basis_indep",
+      "kind": "theorem",
+      "decl_name": "tensorToLinearMap_basis_indep",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Use ext to reduce to showing agreement on all vectors e.",
+      "reference": "Linear algebra standard result",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "qd_density_operator"
+      ],
+      "blocks": [
+        "born_rule_from_bits"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+      "line": 410,
       "name": "theorem schmidt_decomposition_exists",
       "kind": "theorem",
       "decl_name": "schmidt_decomposition_exists",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "Every bipartite state in a finite-dimensional space has a Schmidt decomposition. This is the bipartite version of the SVD.",
+      "description": "",
       "strategy": "Use the singular value decomposition (SVD).",
       "reference": "Nielsen & Chuang (2000), Theorem 2.7",
       "estimated_lines": 0,
@@ -7092,7 +7158,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 348,
+      "line": 467,
       "name": "theorem envariance_equal_coefficients",
       "kind": "theorem",
       "decl_name": "envariance_equal_coefficients",
@@ -7125,7 +7191,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 431,
+      "line": 550,
       "name": "theorem born_rule_from_envariance",
       "kind": "theorem",
       "decl_name": "born_rule_from_envariance",
@@ -7158,7 +7224,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 493,
+      "line": 612,
       "name": "theorem quantum_darwinism_implies_born_rule",
       "kind": "theorem",
       "decl_name": "quantum_darwinism_implies_born_rule",
@@ -13924,16 +13990,16 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 636,
-      "name": "theorem creation_annihilation_L2_adjoint",
+      "line": 631,
+      "name": "theorem hermiteFunction_product_integrable",
       "kind": "theorem",
-      "decl_name": "creation_annihilation_L2_adjoint",
+      "decl_name": "hermiteFunction_product_integrable",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "**L\u00b2 adjointness of creation and annihilation operators on Hermite functions.**  \u27e8\u03c6_m, a\u2020\u03c6_n\u27e9 = \u27e8a\u03c6_m, \u03c6_n\u27e9  This is the key integration-by-parts result for the orthonormality proof. The proof reduces",
-      "strategy": "Expand creationOp and annihilationOp, use real-valuedness (hermiteFunction_conj),",
-      "reference": "Integration by parts, Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+      "description": "Products of Hermite functions are integrable: \u222b |\u03c6_m(x) \u00b7 \u03c6_n(x)| < \u221e. Hermite functions are polynomial\u00d7Gaussian, so products are polynomial \u00d7 exp(-x\u00b2), integrable.",
+      "strategy": "Prove Gaussian bound \u2016\u03c6_n(x)\u2016 \u2264 C_n\u00b7(1+x\u00b2)^n\u00b7exp(-x\u00b2/4) by induction,",
+      "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1",
       "estimated_lines": 0,
       "blocked_by": [
         "hilbert_qm"
@@ -13957,7 +14023,139 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 700,
+      "line": 642,
+      "name": "theorem hermiteFunction_deriv_product_integrable",
+      "kind": "theorem",
+      "decl_name": "hermiteFunction_deriv_product_integrable",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Products of a Hermite function with a derivative of another are integrable.",
+      "strategy": "Use derivative formula \u03c6_n' = \u221a(2n)\u00b7\u03c6_{n-1} - x\u00b7\u03c6_n to reduce",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "hilbert_qm"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 652,
+      "name": "theorem hermiteFunction_deriv_product_integrable'",
+      "kind": "theorem",
+      "decl_name": "hermiteFunction_deriv_product_integrable'",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Products of a derivative with a Hermite function are integrable.",
+      "strategy": "Same approach.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "hilbert_qm"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 662,
+      "name": "theorem hermiteFunction_x_product_integrable",
+      "kind": "theorem",
+      "decl_name": "hermiteFunction_x_product_integrable",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Products of (\u2191x * \u03c6_m * \u03c6_n) are integrable.",
+      "strategy": "Same Gaussian bound approach; the extra x adds one power to the polynomial.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "hilbert_qm"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 683,
+      "name": "theorem creation_annihilation_L2_adjoint",
+      "kind": "theorem",
+      "decl_name": "creation_annihilation_L2_adjoint",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "**L\u00b2 adjointness of creation and annihilation operators on Hermite functions.**  \u27e8\u03c6_m, a\u2020\u03c6_n\u27e9 = \u27e8a\u03c6_m, \u03c6_n\u27e9  This is the key integration-by-parts result for the orthonormality proof. The proof reduces",
+      "strategy": "Expand creationOp and annihilationOp, use real-valuedness (hermiteFunction_conj),",
+      "reference": "Integration by parts, Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "hilbert_qm"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-24T21:21:08.955832",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 820,
       "name": "theorem hermiteFunction_orthonormal",
       "kind": "theorem",
       "decl_name": "hermiteFunction_orthonormal",
@@ -13990,7 +14188,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 763,
+      "line": 883,
       "name": "theorem HO_ground_state_energy",
       "kind": "theorem",
       "decl_name": "HO_ground_state_energy",
@@ -14023,7 +14221,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 886,
+      "line": 1006,
       "name": "def coherentState",
       "kind": "def",
       "decl_name": "coherentState",
@@ -14056,7 +14254,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 917,
+      "line": 1037,
       "name": "theorem hermiteFunction_pointwise_bound",
       "kind": "theorem",
       "decl_name": "hermiteFunction_pointwise_bound",
@@ -14089,7 +14287,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1011,
+      "line": 1131,
       "name": "theorem csInnerSeries_deriv_summable_bound",
       "kind": "theorem",
       "decl_name": "csInnerSeries_deriv_summable_bound",
@@ -14122,7 +14320,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1182,
+      "line": 1302,
       "name": "theorem coherentState_eigenstate",
       "kind": "theorem",
       "decl_name": "coherentState_eigenstate",
@@ -16405,7 +16603,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
@@ -17855,8 +18053,8 @@
       "contagion": "0",
       "auditDate": "2026-03-24",
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 3
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
@@ -17883,7 +18081,7 @@
       "auditDate": "2026-03-24",
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
@@ -17910,7 +18108,7 @@
       "auditDate": "2026-03-24",
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
@@ -18551,7 +18749,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 9
+      "sorry_count": 7
     },
     {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
@@ -18937,7 +19135,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
@@ -21831,7 +22029,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 3
+      "sorry_count": 6
     },
     {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",

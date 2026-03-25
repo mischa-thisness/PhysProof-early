@@ -483,5 +483,7 @@ assert_no_sorry ComputableReal.error_bound
 assert_no_sorry ComputableReal.toReal_fromRat
 assert_no_sorry ComputableReal.toReal_neg
 assert_no_sorry ComputableReal.toReal_zero
+assert_no_sorry ComputableReal.toReal_add
+assert_no_sorry ComputableReal.toReal_pos_of_eventually_positive
 end PhysProof
 -- ============================================================

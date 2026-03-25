@@ -3469,5 +3469,7 @@ assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_orthogonal
 -- assert_no_sorry SpecialUnitaryGroup.expMap_surjective  -- skip: transitive sorry (unitary_diag, adjust_angles)
 assert_no_sorry SpecialUnitaryGroup.adjust_angles
 assert_no_sorry SpecialUnitaryGroup.simultaneous_diag_commuting_hermitian
+assert_no_sorry SpecialUnitaryGroup.connected
+assert_no_sorry SpecialUnitaryGroup.unitary_diag
 end PhysProof
 -- ============================================================

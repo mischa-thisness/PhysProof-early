@@ -854,10 +854,10 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 11. **How this connects to the mass gap** — one paragraph linking today's work to YM
 12. **What was strange or interesting** — one paragraph of what was found to strange or interesting, something that exhbits intelligence 
 
-**When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
+**When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-24T19:03:54-06:00 -->
+<!-- Last updated: 2026-03-24T21:24:38-06:00 -->
 
 ## Current Project State
 
@@ -865,33 +865,32 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 126
-- Done: 346 (genuine proofs)
+- Open: 121
+- Done: 357 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 126
+- Ready: 121
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-- `ComputableReal.toReal` — session 091
-- `ComputableReal.error_bound` — session 091
-- `ComputableReal.toReal_fromRat` — session 091
-- `ComputableReal.toReal_zero` — session 091
-- `ComputableReal.toReal_neg` — session 091
-- `ComputableReal.add` — session 091
-- `CertifiedApprox.positive_of_certifiesPositive` — session 091
-- `CertifiedApprox.mulRat` — session 091
-- `CertifiedApprox.mul` — session 091
-- `ComputableReal.certify` — session 091
-- `annihilationOnPiTensor_respects` — session 088
-- `exists_maximizing_seq` — session 088
+- `ComputableReal.toReal_pos_of_eventually_positive` — session 092
+- `ComputableReal.mul.cauchy_rate` — session 092
+- `ComputableReal.toReal_add` — session 092
+- `RatHermitian.isHermitian` — session 092
+- `RatHermitian.computableSpectralGap` — session 092
+- `finalization_preserves_cell0` — session 092
+- `bfMultiStep_bfMoveL` — session 092
+- `creation_annihilation_L2_adjoint` — session 092
+- `hille_yosida_forward` — session 092
+- `unitary_diag` — session 092
+- `normalized_T_images_orthonormal` — session 092
+- `neural_certified_gap_detection` — session 092
 
 ### Sessions Completed
-       91 sessions
+       92 sessions
 
 ### Next Priority
-1. Prove `toReal_pos_of_eventually_positive` (unblocked by error_bound, ~15 lines)
-2. Prove `ComputableReal.mul` cauchy_rate (~50 lines)
-3. Add ComputableAnalysis/ to LAYER2_PATHS in noncomputable-audit.py
-4. Attack FiniteDimSpectral eigenvalue infrastructure (hard — root isolation)
-5. Return to main project sorrys: simultaneous_diag, spectral_theorem
+1. **hermiteFunction_product_integrable** (HarmonicOscillator, 4 sorrys) — polynomial × Gaussian integrability, medium, ~30 lines each. Unblocks creation_annihilation_L2_adjoint leaf dependencies.
+2. **expMap_surjective** (MatrixLieGroup) — now UNBLOCKED by unitary_diag. Medium-hard, ~50 lines.
+3. **hille_yosida_forward dense range leaf** (Semigroup) — prove approximate identity ∈ D(G). Extract reusable lemma from domain_dense section. Medium, ~40 lines.
+4. **schmidt_decomposition_exists** (Enva

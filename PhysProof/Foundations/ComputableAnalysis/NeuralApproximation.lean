@@ -42,6 +42,7 @@ the continuous gap is certified positive.
 import PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation
 import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
 import PhysProof.Targets.NeuralVerification
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -208,3 +209,11 @@ theorem neural_output_computable_on_rationals
 #check neural_output_computable_on_rationals
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry neural_certified_gap_detection
+assert_no_sorry neural_extends_bf_gap_detector
+end PhysProof
+-- ============================================================

@@ -165,6 +165,36 @@ const HTML_BODY = `
   </div>
 </div>
 
+<div id="energy-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="max-width:520px">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('energy-modal')">&times;</button>
+    <div class="modal-body" style="white-space:normal">
+      <h2 style="color:var(--purple);margin:0 0 2px">ENERGY PER PROOF</h2>
+      <div style="font-size:10px;color:var(--text3);margin-bottom:12px">Landauer&rsquo;s principle applied to formal verification</div>
+      <p style="margin:0 0 10px">Erasing 1 bit of information costs at minimum <strong>kT ln(2) = 2.87&times;10&sup1;&sup2;&sup1; J</strong> at 300K. Every <code>sorry</code> eliminated is bits of proof term written to the kernel &mdash; an irreversible computation with a thermodynamic floor.</p>
+      <h3 style="color:var(--text2);margin:12px 0 6px">Calculation</h3>
+      <pre style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:10px;line-height:1.6;margin:0 0 10px" id="energy-modal-calc"></pre>
+      <h3 style="color:var(--text2);margin:12px 0 6px">The Bootstrap</h3>
+      <p style="margin:0">The Lean kernel checking physics <em>IS</em> a physical computation &mdash; subject to the very energy bounds it formalizes (Landauer, Bekenstein). We burn 10&#x00B2;&#x2070;&times; the thermodynamic minimum to verify each theorem. The gap between our efficiency and the Landauer floor is itself a measure of how far computation has to go.</p>
+    </div>
+  </div>
+</div>
+
+<div id="entropy-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="max-width:520px">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('entropy-modal')">&times;</button>
+    <div class="modal-body" style="white-space:normal">
+      <h2 style="color:var(--purple);margin:0 0 2px">PROOF ENTROPY</h2>
+      <div style="font-size:10px;color:var(--text3);margin-bottom:12px">Shannon entropy of the PhysProof token stream</div>
+      <p style="margin:0 0 10px">H = &minus;&sum; p(t) log&#x2082; p(t) over all tokens in the codebase. This measures the information density of the proof corpus &mdash; how much surprise each token carries.</p>
+      <h3 style="color:var(--text2);margin:12px 0 6px">Calculation</h3>
+      <pre style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:10px;line-height:1.6;margin:0 0 10px" id="entropy-modal-calc"></pre>
+      <h3 style="color:var(--text2);margin:12px 0 6px">What it means</h3>
+      <p style="margin:0"><strong>High entropy</strong> = diverse, creative proofs with varied vocabulary. <strong>Low entropy</strong> = repetitive, mechanical patterns. A codebase that formalizes both BF interpreters and Yang&ndash;Mills axioms should have high entropy &mdash; it spans computation and physics in a single token stream.</p>
+    </div>
+  </div>
+</div>
+
 <div id="journal-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content">
     <button class="modal-close" aria-label="Close" onclick="closeModal('journal-modal')">&times;</button>
@@ -360,6 +390,88 @@ function renderInline(s) {
 function toggleJournal(sid) {
   var el = document.getElementById('je-' + sid);
   if (el) el.classList.toggle('open');
+}
+
+function showStatTip(which) {
+  var um = appData && appData.universeMetrics;
+  if (!um) return;
+  var lines = [];
+  if (which === 'energy' && um.energy) {
+    var en = um.energy;
+    var epj = en.est_joules_per_proof;
+    var epStr = epj > 1000 ? Math.round(epj / 1000) + ' kJ' : epj + ' J';
+    var logR = en.landauer_ratio > 0 ? Math.log10(en.landauer_ratio).toFixed(1) : '?';
+    var liveW = '';
+    var sm = appData && appData.sysmetrics;
+    if (sm && sm.length) { var lt = sm[sm.length - 1]; if (lt.pkg_watts != null) liveW = lt.pkg_watts + 'W'; }
+    lines = [
+      'ENERGY PER PROOF',
+      '',
+      "Landauer's principle: erasing 1 bit costs at",
+      'minimum kT ln(2) = 2.87\u00d710\u207b\u00b2\u00b9 J at 300K.',
+      '',
+      'Calculation:',
+      '  Avg session: ~45W \u00d7 3h = 486 kJ',
+      '  Avg proofs/session: ~3.7',
+      '  \u2192 ' + epStr + ' per proof',
+    ];
+    if (liveW) lines.push('  Live CPU draw: ' + liveW);
+    lines = lines.concat([
+      '',
+      'Landauer floor: ' + en.landauer_per_proof_sci + ' J',
+      '  (~400Kbit proof term \u00d7 kT ln 2)',
+      'Efficiency gap: 10^' + logR + '\u00d7',
+      '',
+      'We burn 10\u00b2\u2070 times the thermodynamic',
+      'minimum to verify each theorem. The Lean',
+      'kernel checking physics IS a physical',
+      'computation \u2014 subject to the very energy',
+      'bounds it formalizes (Landauer, Bekenstein).',
+    ]);
+  } else if (which === 'entropy' && um.entropy) {
+    var ent = um.entropy;
+    var maxE = Math.log2(ent.unique_tokens);
+    lines = [
+      'PROOF ENTROPY',
+      '',
+      'Shannon entropy of the codebase token stream:',
+      'H = -\u2211 p(t) log\u2082 p(t) over all tokens.',
+      '',
+      'Calculation:',
+      '  Unique tokens: ' + ent.unique_tokens.toLocaleString(),
+      '  Total tokens: ' + ent.total_tokens.toLocaleString(),
+      '  H = ' + ent.entropy + ' bits per token',
+      '',
+      'Max possible: log\u2082(' + ent.unique_tokens.toLocaleString() + ') = ' + maxE.toFixed(1) + ' bits',
+      'Efficiency: ' + (ent.entropy / maxE * 100).toFixed(1) + '%',
+      '',
+      'High entropy = diverse, creative proofs.',
+      'Low entropy = repetitive, mechanical.',
+      'This measures the information density of',
+      'the entire PhysProof proof corpus.',
+    ];
+  }
+  if (!lines.length) return;
+  // Show in a tooltip overlay
+  var existing = document.getElementById('stat-tip-overlay');
+  if (existing) existing.remove();
+  var overlay = document.createElement('div');
+  overlay.id = 'stat-tip-overlay';
+  overlay.className = 'stat-tip-overlay';
+  overlay.onclick = function() { overlay.remove(); };
+  var box = document.createElement('div');
+  box.className = 'stat-tip-box';
+  box.onclick = function(e) { e.stopPropagation(); };
+  var pre = document.createElement('pre');
+  pre.textContent = lines.join('\\n');
+  var close = document.createElement('button');
+  close.className = 'stat-tip-close';
+  close.textContent = '\u00d7';
+  close.onclick = function() { overlay.remove(); };
+  box.appendChild(close);
+  box.appendChild(pre);
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
 }
 
 function showSessionModal(idx) {
@@ -1375,7 +1487,18 @@ function renderStats() {
   extraHtml += sep;
 
   // 3. Velocity
-  extraHtml += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--purple)">' + velocity + '</div><div class="pp-stat-label">proofs / session</div></div>';
+  // Energy per proof + entropy from universe metrics
+  var um = appData && appData.universeMetrics;
+  if (um && um.energy) {
+    var en = um.energy;
+    var epj = en.est_joules_per_proof;
+    var epStr = epj > 1000 ? Math.round(epj / 1000) + ' kJ' : epj + ' J';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;energy&quot;)"><div class="pp-stat-value" style="color:var(--purple)">' + epStr + '</div><div class="pp-stat-label">energy / proof</div></div>';
+  }
+  if (um && um.entropy) {
+    var ent = um.entropy;
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;entropy&quot;)"><div class="pp-stat-value" style="color:var(--purple)">' + ent.entropy + '</div><div class="pp-stat-label">proof entropy</div></div>';
+  }
   extraHtml += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
 
   // 4. Last activity + build status
@@ -3172,6 +3295,79 @@ function sparklineSvg(values, w, h, color) {
     + '</svg>';
 }
 
+function renderUniversePanel() {
+  var um = appData && appData.universeMetrics;
+  if (!um) return '<div class="universe-panel"><div class="univ-empty">Awaiting universe metrics...<br><code>python3 scripts/compute-universe-metrics.py</code></div></div>';
+
+  var html = '<div class="universe-panel">';
+  html += '<div class="univ-header">Computational Universe</div>';
+
+  // ── BOOTSTRAP CHAIN ───────────────────────────────────
+  var bs = um.bootstrap;
+  if (bs && bs.links) {
+    html += '<div class="univ-section">';
+    html += '<div class="univ-label">BOOTSTRAP CHAIN <span class="univ-dim">' + bs.completed + '/' + bs.total + ' links closed</span></div>';
+    html += '<svg class="univ-bootstrap" viewBox="0 0 480 36" preserveAspectRatio="xMidYMid meet">';
+    var segW = 480 / bs.links.length;
+    var gap = 2;
+    bs.links.forEach(function(link, i) {
+      var x = i * segW + gap / 2;
+      var w = segW - gap;
+      var fillH = 16 * link.ratio;
+      var baseColor = link.status === 'complete' ? 'var(--green)' : link.ratio > 0 ? 'var(--purple)' : 'var(--border)';
+      // Background segment
+      html += '<rect x="' + x + '" y="0" width="' + w + '" height="16" rx="2" fill="var(--bg)" stroke="var(--border)" stroke-width="0.5"/>';
+      // Fill
+      if (link.ratio > 0) {
+        html += '<rect x="' + x + '" y="' + (16 - fillH) + '" width="' + w + '" height="' + fillH + '" rx="2" fill="' + baseColor + '" opacity="0.7"/>';
+      }
+      // Label
+      html += '<text x="' + (x + w / 2) + '" y="28" text-anchor="middle" fill="var(--text3)" font-size="5.5" font-family="monospace">' + esc(link.short) + '</text>';
+      // Ratio text
+      if (link.ratio > 0 && link.ratio < 1) {
+        html += '<text x="' + (x + w / 2) + '" y="11" text-anchor="middle" fill="var(--text)" font-size="5" font-family="monospace">' + Math.round(link.ratio * 100) + '%</text>';
+      } else if (link.status === 'complete') {
+        html += '<text x="' + (x + w / 2) + '" y="11" text-anchor="middle" fill="var(--green)" font-size="6" font-family="monospace">\u2713</text>';
+      }
+    });
+    html += '</svg></div>';
+  }
+
+  // ── ROW: KOLMOGOROV ──────────────────────────────────
+  html += '<div class="univ-row">';
+
+  // Kolmogorov density
+  var kol = um.kolmogorov;
+  if (kol && kol.modules) {
+    html += '<div class="univ-card" style="flex:2">';
+    html += '<div class="univ-label">KOLMOGOROV DENSITY <span class="univ-dim">compressed bytes/declaration</span></div>';
+    var maxDens = kol.modules.length > 0 ? kol.modules[kol.modules.length - 1].density : 1;
+    var showMods = kol.modules.slice(0, 8);
+    showMods.forEach(function(m) {
+      var pct = maxDens > 0 ? Math.round(m.density / maxDens * 100) : 0;
+      var shortName = m.name.split('.').slice(-2).join('.');
+      html += '<div class="univ-krow">'
+        + '<span class="univ-kname">' + esc(shortName) + '</span>'
+        + '<div class="univ-kbar"><div class="univ-kbar-fill" style="width:' + pct + '%"></div></div>'
+        + '<span class="univ-kval">' + m.density + '</span>'
+        + '</div>';
+    });
+    html += '<div class="univ-sub" style="margin-top:4px">' + kol.all_count + ' modules | avg ' + kol.avg_density + ' B/decl | overall compression ' + Math.round((1 - kol.overall_ratio) * 100) + '%</div>';
+    html += '</div>';
+  }
+
+  html += '</div>';
+
+  // ── TIMESTAMP ─────────────────────────────────────────
+  if (um.computed_at) {
+    var age = Math.round((Date.now() - new Date(um.computed_at).getTime()) / 60000);
+    html += '<div class="univ-footer">' + (age < 1 ? 'just now' : age + 'm ago') + '</div>';
+  }
+
+  html += '</div>';
+  return html;
+}
+
 function renderSysmetricsWidget() {
   var samples = appData && appData.sysmetrics;
   if (!samples || !samples.length) return '';
@@ -3199,7 +3395,7 @@ function renderSysmetricsWidget() {
   }
 
   // Row accent colors — one hue family per row for visual cohesion
-  var C = 'var(--cyan)';   // CPU row
+  var C = 'var(--blue)';   // CPU row
   var M = 'var(--green)';  // Memory row
   var IO = 'var(--text3)'; // I/O row
 
@@ -3259,8 +3455,12 @@ function renderSysmetricsWidget() {
   var leanLabelColor = building ? 'var(--ant-cargo)' : leanActive ? M : 'var(--text3)';
   html += '<span class="sysm-group">';
   if (building) {
-    html += '<span class="sysmetrics-dot sysmetrics-dot-active"></span>'
-      + '<span class="sysmetrics-label" style="color:var(--ant-cargo);min-width:0">LAKE BUILD</span>';
+    html += '<span class="sysmetrics-dot sysmetrics-dot-active">'
+      + '<span class="opalite-orbit opalite-orbit-1"><span class="opalite-moon opalite-moon-1"></span></span>'
+      + '<span class="opalite-orbit opalite-orbit-2"><span class="opalite-moon opalite-moon-2"></span></span>'
+      + '<span class="opalite-orbit opalite-orbit-3"><span class="opalite-moon opalite-moon-3"></span></span>'
+      + '</span>'
+      + '<span class="sysmetrics-label" style="color:var(--cyan);min-width:0">LAKE BUILD</span>';
   } else if (leanActive) {
     html += '<span class="sysmetrics-dot sysmetrics-dot-lean"></span>'
       + '<span class="sysmetrics-label" style="color:' + M + ';min-width:0">LEAN ACTIVE</span>';
@@ -3489,7 +3689,7 @@ function renderLiveView() {
         + '</div>';
     }).join('');
   }
-  html += '</div>';
+  html += '</div>'; // close journal-panel
 
   var ctxBar = '';
   var ctx = appData && appData.contextUsage;
@@ -3516,6 +3716,7 @@ function renderLiveView() {
       + '</div>'
       + '<div class="feed-header-sep">|</div>';
   }
+  html += '<div class="right-col">';
   html += '<div class="feed">'
     + '<div class="feed-header">'
     + '<div class="feed-title">Live proof activity</div>'
@@ -3560,10 +3761,12 @@ function renderLiveView() {
     + '</div>'
     + '</div>';
 
-  html += '</div>';
+  html += renderUniversePanel();
 
+  html += '</div>'; // close right-col
 
-  html += '</div>';
+  html += '</div>'; // close main
+  html += '</div>'; // close live-container
   content.innerHTML = html;
 
   // Compute exact ant positions from actual DOM elements

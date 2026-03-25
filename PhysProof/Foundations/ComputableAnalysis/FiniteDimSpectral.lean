@@ -43,6 +43,7 @@ import PhysProof.Foundations.ItFromBit.GapDetector
 import PhysProof.Linter
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Hermitian
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -246,3 +247,10 @@ theorem truncation_eigenvalue_upper_bound
 #check truncation_eigenvalue_upper_bound
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry RatHermitian.isHermitian
+end PhysProof
+-- ============================================================
