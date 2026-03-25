@@ -1,27 +1,18 @@
 {
-  "generated": "2026-03-25T16:15:06.273224",
+  "generated": "2026-03-25T17:04:07.628392",
   "stats": {
-    "total_findings": 23,
+    "total_findings": 22,
     "critical": 0,
     "high": 0,
-    "medium": 6,
+    "medium": 5,
     "weak": 0,
     "low": 0,
     "files_audited": 103,
-    "files_with_findings": 15,
-    "files_clean": 88,
+    "files_with_findings": 14,
+    "files_clean": 89,
     "integrity_avg": 90
   },
   "findings": [
-    {
-      "reason": "smooth_structure field is True -- auto-satisfies smooth manifold axiom for all instances",
-      "severity": "MEDIUM",
-      "type": "true-placeholder",
-      "fix": "add_smooth_manifold_structure",
-      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 135,
-      "declaration": "CompactSimpleLieGroup"
-    },
     {
       "reason": "smooth field is True -- smoothness of representation map not enforced",
       "severity": "MEDIUM",
@@ -51,7 +42,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1609,
+      "line": 1801,
       "declaration": "functionalCalculus_polynomial"
     },
     {

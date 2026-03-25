@@ -256,6 +256,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .lean-copy:hover { color:var(--green); border-color:var(--green); }
 #lean-file-body pre { background:var(--bg1) !important; border-radius:6px; padding:16px; overflow-x:auto; }
 #lean-file-body code { background:none !important; }
+.phase-title-link:hover text { opacity:0.8; }
+.phase-title-link:hover rect { opacity:1 !important; }
+.lean-source { white-space:pre !important; overflow-x:auto; }
+.lean-source pre { white-space:pre !important; }
+.lean-source .shiki .comment, .lean-source span[style*="color:#6A737D"], .lean-source span[style*="color: #6A737D"] { color:#8b949e !important; }
 .lean-file-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-right:30px; }
 .modal-body { font-size:11px; color:var(--text-dim); line-height:1.7; white-space:pre-wrap; }
 .modal-body h1,.modal-body h2,.modal-body h3 { color:var(--heading-color); margin:12px 0 4px; }

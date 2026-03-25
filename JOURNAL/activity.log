@@ -11211,3 +11211,52 @@ We got this! Let me know how I can help, I'm very here for this.
 [16:56:11] limits |  | 5h:4/100/7430,7d:27/100/493430
 [16:57:24] limits |  | 5h:4/100/7356,7d:27/100/493356
 [16:58:15] build | 098 | All 6 agents merged, build clean (0 errors, 2330 declarations). 4 proved (center_finite, totalBondDim, LocMorphism.comp, pushforward_stepApprox_eq→9 lemmas), 1 stuck (finite_lattice_gap_decidable), 1 investigation (axiom-audit false-done fix). 120 open, 383 done.
+[16:58:31] session_end | 098 | First session using `make supersession`. Parallel proof session targeting 4 easy sorrys, the #1 spec. 0 open, 0 done
+[16:58:31] limits |  | 5h:4/100/7289,7d:27/100/493289
+[17:04:39] context |  | 0/1000000
+[17:04:40] limits |  | 5h:4/100/6921,7d:27/100/492921
+[17:04:40] build | 099 | session start: build clean
+[17:04:42] limits |  | 5h:4/100/6919,7d:27/100/492919
+[17:05:55] limits |  | 5h:4/100/6845,7d:27/100/492845
+[17:06:37] limits |  | 5h:4/100/6804,7d:27/100/492804
+[17:06:37] context |  | 0/1000000
+[17:07:08] session_start | 099 | Targets: SpectralTheorem critical path (pushforward_integralBounded_eq is FALSE per session 098 — need architectural fix), batch medium sorrys (temporalPlaquetteAction, haltSimulation), fix calibrate-difficulty.py regression, fix proof-metrics.sh broken output
+[17:07:09] limits |  | 5h:4/100/6772,7d:27/100/492772
+[17:08:22] limits |  | 5h:4/100/6699,7d:27/100/492699
+[17:09:36] limits |  | 5h:4/100/6625,7d:27/100/492625
+[17:10:49] limits |  | 5h:4/100/6552,7d:27/100/492552
+[17:12:02] limits |  | 5h:4/100/6478,7d:27/100/492478
+[17:13:16] limits |  | 5h:4/100/6405,7d:27/100/492405
+[17:14:29] limits |  | 5h:4/100/6332,7d:27/100/492332
+[17:15:44] limits |  | 5h:4/100/6257,7d:27/100/492257
+[17:16:58] limits |  | 5h:4/100/6182,7d:27/100/492182
+[17:18:13] limits |  | 5h:4/100/6108,7d:27/100/492108
+[17:19:27] limits |  | 5h:4/100/6034,7d:27/100/492034
+[17:20:40] limits |  | 5h:4/100/5960,7d:27/100/491960
+[17:21:55] limits |  | 5h:41/100/5885,7d:32/100/491885
+[17:23:08] limits |  | 5h:41/100/5812,7d:32/100/491812
+[17:24:24] limits |  | 5h:41/100/5737,7d:32/100/491737
+[17:25:39] limits |  | 5h:41/100/5662,7d:32/100/491662
+[17:26:52] limits |  | 5h:42/100/5588,7d:32/100/491588
+[17:28:09] limits |  | 5h:42/100/5511,7d:32/100/491511
+[17:29:23] limits |  | 5h:42/100/5438,7d:32/100/491438
+[17:30:37] limits |  | 5h:42/100/5364,7d:32/100/491364
+[17:31:50] limits |  | 5h:42/100/5290,7d:32/100/491290
+[17:33:04] limits |  | 5h:42/100/5216,7d:32/100/491216
+[17:34:17] limits |  | 5h:43/100/5143,7d:32/100/491143
+[17:35:33] limits |  | 5h:43/100/5067,7d:32/100/491067
+[17:36:48] limits |  | 5h:43/100/4993,7d:32/100/490993
+[17:38:01] limits |  | 5h:43/100/4919,7d:32/100/490919
+[17:39:15] limits |  | 5h:43/100/4845,7d:32/100/490845
+[17:40:29] limits |  | 5h:43/100/4771,7d:32/100/490771
+[17:41:43] limits |  | 5h:43/100/4698,7d:32/100/490698
+[17:42:56] limits |  | 5h:43/100/4624,7d:32/100/490624
+[17:44:10] limits |  | 5h:43/100/4550,7d:32/100/490550
+[17:44:14] insight | proof-metrics | ROOT CAUSE: Lean metaprogram used #eval do (IO monad) but getEnv needs CoreM. Also Expr.approxDepth returns UInt32 not Nat. Fixed: now shows 2549 proved, avg depth 32, max 255
+[17:44:15] proved | temporalPlaquetteAction | Wilson temporal plaquette action: β·Σ_x Σ_i (1 - tr(U)/n). Key: temporalPlaquetteHolonomy already did the hard work — just needed trace+dim parameters
+[17:44:15] proved | haltSimulation_of_halt | ~200 lines. When RM halts via explicit halt instruction, compiled BF halts. Chain: mkBFState → dispatch blocks → matching halt → cell0=0 → loop exits. Also found haltSimulation is FALSE (invalid PC case loops forever)
+[17:44:16] counterexample | haltSimulation | FALSE as stated: rmStep=none covers both halt AND invalid PC. For invalid PC, no dispatch matches, cell 0 stays 1, BF loops forever. Only haltSimulation_of_halt (explicit halt) is provable
+[17:44:17] proved | SpectralTheorem | 2 new lemmas: stepApprox_eq_of_proj_Ico_eq + integralBounded_inner_eq_of_stepApprox_eq. Also confirmed scalarMeasure_eq is NOT provable from integralBounded hypothesis (integer-grid limitation)
+[17:44:17] proved | Pregeometry | 13 items across 3 files: spectralDimension defined (CDT formula), 7 CausalSet lemmas (link/interval/volume/monotonicity), 3 ReggeCalculus theorems (action additivity, empty, diagonal)
+[17:45:24] limits |  | 5h:43/100/4476,7d:32/100/490476
+[17:46:11] build | 099 | All 5 agents merged, build clean (0 errors, 2341 declarations). 3 proved (temporalPlaquetteAction, haltSimulation_of_halt, spectralDimension), 2 SpectralTheorem helpers proved, 13 pregeometry items, proof-metrics FIXED, 1 false statement found. 117 open, 386 done.

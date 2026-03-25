@@ -1,20 +1,20 @@
 {
-  "generated": "2026-03-25T16:58:22.619382",
+  "generated": "2026-03-25T17:46:12.267773",
   "stats": {
-    "total": 120,
-    "total_sorry_tokens": 157,
-    "done": 383,
+    "total": 117,
+    "total_sorry_tokens": 154,
+    "done": 386,
     "vacuous": 0,
-    "ready": 120,
+    "ready": 117,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 10,
-        "done": 22,
-        "open_tokens": 10,
-        "done_tokens": 22
+        "open": 9,
+        "done": 23,
+        "open_tokens": 9,
+        "done_tokens": 23
       },
       "1": {
         "open": 19,
@@ -35,10 +35,10 @@
         "done_tokens": 60
       },
       "4": {
-        "open": 17,
-        "done": 44,
-        "open_tokens": 18,
-        "done_tokens": 44
+        "open": 16,
+        "done": 45,
+        "open_tokens": 17,
+        "done_tokens": 45
       },
       "5": {
         "open": 4,
@@ -47,10 +47,10 @@
         "done_tokens": 2
       },
       "6": {
-        "open": 8,
-        "done": 2,
-        "open_tokens": 8,
-        "done_tokens": 2
+        "open": 7,
+        "done": 3,
+        "open_tokens": 7,
+        "done_tokens": 3
       },
       "7": {
         "open": 8,
@@ -4009,7 +4009,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 811,
+      "line": 879,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -4045,7 +4045,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 861,
+      "line": 961,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -4081,7 +4081,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 901,
+      "line": 998,
       "name": "theorem scalarMeasure_diag_eq_of_represents",
       "kind": "theorem",
       "decl_name": "scalarMeasure_diag_eq_of_represents",
@@ -4117,7 +4117,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 925,
+      "line": 1022,
       "name": "theorem proj_eq_of_represents",
       "kind": "theorem",
       "decl_name": "proj_eq_of_represents",
@@ -4152,7 +4152,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 945,
+      "line": 1042,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -4187,7 +4187,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 987,
+      "line": 1084,
       "name": "theorem spectral_theorem",
       "kind": "theorem",
       "decl_name": "spectral_theorem",
@@ -4222,7 +4222,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1248,
+      "line": 1345,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -4257,7 +4257,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1439,
+      "line": 1536,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -4292,7 +4292,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1785,
+      "line": 1882,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -6665,9 +6665,9 @@
         "gap_undecidability",
         "kolmogorov_complexity"
       ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-03-25T17:45:08.388862",
+      "last_attempt_notes": "[fail] Prove for both halt and invalid PC cases: FALSE as stated: rmStep=none covers invalid PC case where BF loops forever. Only haltSimulation_of_halt (explicit halt instruction) is provable",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -6821,7 +6821,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2505,
+      "line": 2506,
       "name": "theorem dispatchBlock_matching_halt",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_halt",
@@ -6856,7 +6856,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2655,
+      "line": 2650,
       "name": "theorem dispatchBlock_matching_inc",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_inc",
@@ -6891,7 +6891,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2878,
+      "line": 2873,
       "name": "theorem finalization_preserves_cell0",
       "kind": "theorem",
       "decl_name": "finalization_preserves_cell0",
@@ -6926,13 +6926,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2927,
+      "line": 3118,
       "name": "theorem haltSimulation_of_halt",
       "kind": "theorem",
       "decl_name": "haltSimulation_of_halt",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The dispatch block for index s.pc matches (match flag = 1),",
       "reference": "Standard compiler correctness",
@@ -6946,7 +6946,7 @@
         "kolmogorov_complexity"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T17:45:03.489170",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6961,7 +6961,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3101,
+      "line": 3301,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -7000,9 +7000,9 @@
       "name": "def spectralDimension",
       "kind": "def",
       "decl_name": "spectralDimension",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Spectral dimension** of a graph.  The spectral dimension is defined from the return probability P(t) of a random walk: P(t) ~ t^{-d_s/2} gives d_s = -2 d(log P)/d(log t).  In CDT simulations, d_s \u2248 ",
       "strategy": "",
       "reference": "Ambjorn, Jurkiewicz, Loll, Phys. Rev. Lett. 95 (2005) 171301",
@@ -7014,7 +7014,7 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T17:45:03.538936",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -15774,13 +15774,13 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 299,
+      "line": 301,
       "name": "def temporalPlaquetteAction",
       "kind": "def",
       "decl_name": "temporalPlaquetteAction",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The holonomies are already computed by temporalPlaquetteHolonomy.",
       "reference": "",
@@ -15791,7 +15791,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T17:45:03.435210",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -15806,7 +15806,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 345,
+      "line": 337,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
@@ -15838,7 +15838,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 391,
+      "line": 383,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -15870,7 +15870,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 433,
+      "line": 425,
       "name": "def latticeHamiltonian",
       "kind": "def",
       "decl_name": "latticeHamiltonian",
@@ -15902,7 +15902,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 459,
+      "line": 451,
       "name": "def transferMatrix_largestEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_largestEigenvalue",
@@ -15934,7 +15934,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 485,
+      "line": 477,
       "name": "def transferMatrix_secondEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_secondEigenvalue",
@@ -15966,7 +15966,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 521,
+      "line": 513,
       "name": "def latticeMassGap",
       "kind": "def",
       "decl_name": "latticeMassGap",
@@ -15998,7 +15998,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 546,
+      "line": 538,
       "name": "theorem transferMatrix_bounded",
       "kind": "theorem",
       "decl_name": "transferMatrix_bounded",
@@ -16030,7 +16030,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 576,
+      "line": 568,
       "name": "theorem lattice_massGap_pos",
       "kind": "theorem",
       "decl_name": "lattice_massGap_pos",
@@ -16062,7 +16062,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 615,
+      "line": 607,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -16094,7 +16094,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 666,
+      "line": 658,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -19597,7 +19597,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 4
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
@@ -19758,8 +19758,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
@@ -23818,7 +23818,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "body": "# Yang-Mills Mass Gap: Lattice Strategy\n\nThe [lattice gauge theory](https://en.wikipedia.org/wiki/Lattice_gauge_theory)\nstrategy for the [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nproceeds as follows:\n\n1. **Discretise** spacetime to a finite lattice Lambda = (Z/NZ)^4 with\n   lattice spacing a > 0.\n\n2. **Define** the [Wilson](https://en.wikipedia.org/wiki/Wilson_action)\n   lattice gauge theory with the plaquette action.\n\n3. **Prove** mass gap on the finite lattice using the\n   [transfer matrix](https://en.wikipedia.org/wiki/Transfer-matrix_method).\n\n4. **Control** the [continuum limit](https://en.wikipedia.org/wiki/Continuum_limit) a -> 0.\n\n5. **Reconstruct** the Wightman theory via\n   [Osterwalder-Schrader](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms).\n\n## Main definitions\n\n* `PhysProof.LatticeSite` / `PhysProof.LatticeLink` / `PhysProof.LatticePlaquette` -- lattice geometry\n* `PhysProof.SpatialSite` / `PhysProof.SpatialLink` / `PhysProof.SpatialGaugeConfig` -- timeslice geometry\n* `PhysProof.shiftSpatialSite` -- periodic boundary shift on spatial lattice\n* `PhysProof.LatticeGaugeField` -- assignment of group elements to links\n* `PhysProof.wilsonAction` -- the Wilson plaquette action\n* `PhysProof.TimesliceHilbert` -- L^2(G^{spatial links}, Haar) = functions on spatial configs\n* `PhysProof.temporalPlaquetteHolonomy` -- V(x)\u00b7U'(x,i)\u00b7V(x+\u00ea_i)\u207b\u00b9\u00b7U(x,i)\u207b\u00b9 (sorry-free)\n* `PhysProof.transferMatrix` -- Bochner integral kernel operator (sorry in temporalPlaquetteAction)\n* `PhysProof.latticeHamiltonian` -- H = -(1/a) log T\n\n## Key theorems\n\n* `PhysProof.lattice_massGap_pos` -- mass gap > 0 on any finite lattice\n* `PhysProof.lattice_massGap_uniform` -- **KEY OPEN PROBLEM**: gap survives continuum limit\n* `PhysProof.lattice_to_wightman` -- continuum limit gives Wightman theory\n\n## Connection to Yang-Mills\n\nThis is one of two main attack strategies for the\n[Millennium Prize Problem](https://en.wikipedia.org/wiki/Millennium_Prize_Problems).\nThe lattice approach has the advantage that finite-lattice mass gaps are\nprovable (finite-dimensional Hilbert space), but the continuum limit\nrequires controlling [asymptotic freedom](https://en.wikipedia.org/wiki/Asymptotic_freedom)\nnon-perturbatively. [Balaban's 14 papers](https://en.wikipedia.org/wiki/Lattice_gauge_theory)\n(1984-1989) made the most progress toward this goal.",
+      "body": "# Yang-Mills Mass Gap: Lattice Strategy\n\nThe [lattice gauge theory](https://en.wikipedia.org/wiki/Lattice_gauge_theory)\nstrategy for the [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nproceeds as follows:\n\n1. **Discretise** spacetime to a finite lattice Lambda = (Z/NZ)^4 with\n   lattice spacing a > 0.\n\n2. **Define** the [Wilson](https://en.wikipedia.org/wiki/Wilson_action)\n   lattice gauge theory with the plaquette action.\n\n3. **Prove** mass gap on the finite lattice using the\n   [transfer matrix](https://en.wikipedia.org/wiki/Transfer-matrix_method).\n\n4. **Control** the [continuum limit](https://en.wikipedia.org/wiki/Continuum_limit) a -> 0.\n\n5. **Reconstruct** the Wightman theory via\n   [Osterwalder-Schrader](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms).\n\n## Main definitions\n\n* `PhysProof.LatticeSite` / `PhysProof.LatticeLink` / `PhysProof.LatticePlaquette` -- lattice geometry\n* `PhysProof.SpatialSite` / `PhysProof.SpatialLink` / `PhysProof.SpatialGaugeConfig` -- timeslice geometry\n* `PhysProof.shiftSpatialSite` -- periodic boundary shift on spatial lattice\n* `PhysProof.LatticeGaugeField` -- assignment of group elements to links\n* `PhysProof.wilsonAction` -- the Wilson plaquette action\n* `PhysProof.TimesliceHilbert` -- L^2(G^{spatial links}, Haar) = functions on spatial configs\n* `PhysProof.temporalPlaquetteHolonomy` -- V(x)\u00b7U'(x,i)\u00b7V(x+\u00ea_i)\u207b\u00b9\u00b7U(x,i)\u207b\u00b9 (sorry-free)\n* `PhysProof.transferMatrix` -- Bochner integral kernel operator (temporalPlaquetteAction now sorry-free)\n* `PhysProof.latticeHamiltonian` -- H = -(1/a) log T\n\n## Key theorems\n\n* `PhysProof.lattice_massGap_pos` -- mass gap > 0 on any finite lattice\n* `PhysProof.lattice_massGap_uniform` -- **KEY OPEN PROBLEM**: gap survives continuum limit\n* `PhysProof.lattice_to_wightman` -- continuum limit gives Wightman theory\n\n## Connection to Yang-Mills\n\nThis is one of two main attack strategies for the\n[Millennium Prize Problem](https://en.wikipedia.org/wiki/Millennium_Prize_Problems).\nThe lattice approach has the advantage that finite-lattice mass gaps are\nprovable (finite-dimensional Hilbert space), but the continuum limit\nrequires controlling [asymptotic freedom](https://en.wikipedia.org/wiki/Asymptotic_freedom)\nnon-perturbatively. [Balaban's 14 papers](https://en.wikipedia.org/wiki/Lattice_gauge_theory)\n(1984-1989) made the most progress toward this goal.",
       "id": "mass_gap_lattice",
       "label": "Lattice Strategy",
       "phase": 4,
@@ -23829,7 +23829,7 @@
       "blockedBy": [],
       "desc": "Lattice approach to proving the Yang-Mills mass gap via discrete approximation",
       "relevance": "One of the main attack strategies: prove the mass gap on a finite lattice, then take the continuum limit. Wilson's lattice gauge theory provides a non-perturbative definition.",
-      "diffRationale": "Hard. 7 open sorrys. transferMatrix is now a genuine Bochner integral kernel (sorry confined to temporalPlaquetteAction). temporalPlaquetteHolonomy is sorry-free group algebra. Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. lattice_massGap_uniform is the KEY unsolved part.",
+      "diffRationale": "Hard. 6 open sorrys. transferMatrix is a genuine Bochner integral kernel (temporalPlaquetteAction now sorry-free). temporalPlaquetteHolonomy is sorry-free group algebra. Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. lattice_massGap_uniform is the KEY unsolved part.",
       "integrity": "45",
       "findings": "0",
       "contagion": "0",
@@ -23880,7 +23880,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 7
+      "sorry_count": 6
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",

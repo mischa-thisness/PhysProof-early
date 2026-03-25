@@ -923,7 +923,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-25T16:58:22-06:00 -->
+<!-- Last updated: 2026-03-25T17:46:12-06:00 -->
 
 ## Current Project State
 
@@ -931,14 +931,17 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 120
-- Done: 383 (genuine proofs)
+- Open: 117
+- Done: 386 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 120
+- Ready: 117
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `temporalPlaquetteAction` — session 099
+- `haltSimulation_of_halt` — session 099
+- `spectralDimension` — session 099
 - `center_finite` — session 098
 - `TensorNetwork.totalBondDim` — session 098
 - `LocMorphism.comp` — session 098
@@ -948,14 +951,12 @@ Build completed successfully.
 - `dispatchPrefix_matching` — session 095
 - `dispatchBlock_matching_halt` — session 095
 - `dispatchBlock_matching_inc` — session 095
-- `dm2_loop_correct` — session 095
-- `vacuum_norm` — session 095
-- `hF_lim` — session 094
 
 ### Sessions Completed
-       98 sessions
+       99 sessions
 
 ### Next Priority
-1. **Fix the spectral theorem architecture** — `pushforward_integralBounded_eq` is false. Need to bypass `integralBounded` for pushforward PVM and work directly with bounded transform + scalar measures (option C from session 095 notes).
-2. **Prove `scalarMeasure_eq_of_bounded_integrals_agree`** — the uniqueness lemma (line 669, hard, unblocks 4). This is the new critical path since pushforward approach needs rethinking.
-3. **Fix proof-metrics.sh** — still producing all `"?"`. The Lean metaprogra
+1. **Fix `haltSimulation` statement** — restrict hypothesis to explicit halt instruction (not invalid PC)
+2. **Prove the Vandermonde core** of `bounded_integrals_agree_of_represents` — the key remaining piece for SpectralTheorem uniqueness
+3. **Fix `scalarMeasure_eq` statement** — needs finer partition infrastructure or direct measure-theoretic argument
+4. **Prove `singleStepSimulation`** in TuringComplete.lean — the other major ItFromBit target
