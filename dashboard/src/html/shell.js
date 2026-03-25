@@ -1910,7 +1910,7 @@ function renderGraph() {
       if (!phaseNodes[ln.phase]) phaseNodes[ln.phase] = [];
       phaseNodes[ln.phase].push(ln);
     });
-    [0,1,2,3,4,5,6].forEach(function(p) {
+    [0,1,2,3,4,5,6,7,8].forEach(function(p) {
       var pn = phaseNodes[p];
       if (!pn) return;
       // Sort by original y then x to preserve reading order
@@ -1959,7 +1959,7 @@ function renderGraph() {
   var phaseGap = compact ? 16 : 24;
   var phaseYStart = {};
   var cumY = 0;
-  [0,1,2,3,4,5,6].forEach(function(p) {
+  [0,1,2,3,4,5,6,7,8].forEach(function(p) {
     var m = phaseMeta[p];
     if (!m) return;
     phaseYStart[p] = cumY;
@@ -1982,7 +1982,7 @@ function renderGraph() {
   var W = offX * 2 + (maxLX + 1) * colW;
   var svgH = cumY - phaseGap + 10;
 
-  var phaseBgs = [0,1,2,3,4,5,6].map(function(p) {
+  var phaseBgs = [0,1,2,3,4,5,6,7,8].map(function(p) {
     var m = phaseMeta[p];
     if (!m) return null;
     var rows = m.maxY - m.minY;
@@ -2110,7 +2110,7 @@ function renderGraph() {
   // Phase tinted backgrounds (drawn first, behind everything)
   phaseBgs.forEach(function(b) {
     var phC = PHASE_COLORS[b.p];
-    var bandOpacity = b.p === 8 ? '0.85' : '0.12';
+    var bandOpacity = '0.12';
     svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" style="fill:'+phC+';opacity:'+bandOpacity+'"/>';
   });
 
