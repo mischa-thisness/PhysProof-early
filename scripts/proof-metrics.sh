@@ -20,32 +20,37 @@ cat > "$TMPFILE" << 'LEANEOF'
 import PhysProof
 
 open Lean in
-#eval do
+#eval show CoreM Unit from do
   let env ← getEnv
-  let mut proved := 0
-  let mut totalDepth : Nat := 0
-  let mut maxDepth : Nat := 0
-  let mut maxName : Name := .anonymous
-  let mut noncompCount := 0
+  let provedRef ← IO.mkRef (0 : Nat)
+  let totalDepthRef ← IO.mkRef (0 : Nat)
+  let maxDepthRef ← IO.mkRef (0 : Nat)
+  let maxNameRef ← IO.mkRef (Name.anonymous)
+  let noncompRef ← IO.mkRef (0 : Nat)
 
-  for (name, info) in env.constants.map₁.toList do
-    unless name.getRoot == `PhysProof do continue
+  env.constants.map₁.forM fun name info => do
+    unless name.getRoot == `PhysProof do return
 
     match info with
     | .thmInfo val =>
-      proved := proved + 1
-      let depth := val.value.approxDepth
-      totalDepth := totalDepth + depth
-      if depth > maxDepth then
-        maxDepth := depth
-        maxName := name
-      -- Check if noncomputable (theorems are always computable, but check anyway)
+      provedRef.modify (· + 1)
+      let depth := val.value.approxDepth.toNat
+      totalDepthRef.modify (· + depth)
+      let curMax ← maxDepthRef.get
+      if depth > curMax then
+        maxDepthRef.set depth
+        maxNameRef.set name
     | .defnInfo val =>
-      if !(env.constants.map₁.contains (name ++ `_cstage1)) then
-        -- Likely noncomputable if no compiled stage
-        noncompCount := noncompCount + 1
-    | _ => continue
+      -- Noncomputable definitions have opaque hints
+      if val.hints matches .opaque then
+        noncompRef.modify (· + 1)
+    | _ => return
 
+  let proved ← provedRef.get
+  let totalDepth ← totalDepthRef.get
+  let maxDepth ← maxDepthRef.get
+  let maxName ← maxNameRef.get
+  let noncompCount ← noncompRef.get
   let avgDepth := if proved > 0 then totalDepth / proved else 0
   IO.println s!"PROVED:{proved}"
   IO.println s!"AVG_DEPTH:{avgDepth}"
