@@ -2124,6 +2124,84 @@ function _renderGraphInner(graphEl) {
     + '<stop offset="85%" stop-color="#AA55FF"/>'
     + '<stop offset="100%" stop-color="#FF4444"/>'
     + '</linearGradient>'
+    // Glow filter for proof particles
+    + '<filter id="particle-glow-filter" x="-100%" y="-100%" width="300%" height="300%">'
+    + '<feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>'
+    + '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>'
+    + '</filter>'
+    // Phase background patterns (physics motifs)
+    // Phase 0 - Primordial: binary digits
+    + '<pattern id="phase-bg-0" patternUnits="userSpaceOnUse" width="60" height="40">'
+    + '<text x="5" y="12" font-size="8" font-family="monospace" fill="currentColor" opacity="0.5">0</text>'
+    + '<text x="25" y="28" font-size="8" font-family="monospace" fill="currentColor" opacity="0.4">1</text>'
+    + '<text x="45" y="16" font-size="8" font-family="monospace" fill="currentColor" opacity="0.3">1</text>'
+    + '<text x="15" y="36" font-size="8" font-family="monospace" fill="currentColor" opacity="0.35">0</text>'
+    + '<text x="50" y="34" font-size="8" font-family="monospace" fill="currentColor" opacity="0.45">1</text>'
+    + '</pattern>'
+    // Phase 1 - Foundations: wave function psi curves
+    + '<pattern id="phase-bg-1" patternUnits="userSpaceOnUse" width="80" height="30">'
+    + '<path d="M0 15 Q10 5 20 15 Q30 25 40 15 Q50 5 60 15 Q70 25 80 15" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>'
+    + '<text x="65" y="10" font-size="7" font-family="serif" font-style="italic" fill="currentColor" opacity="0.4">\u03C8</text>'
+    + '</pattern>'
+    // Phase 2 - Classical Gauge: connection/fiber vertical lines
+    + '<pattern id="phase-bg-2" patternUnits="userSpaceOnUse" width="40" height="50">'
+    + '<line x1="10" y1="0" x2="10" y2="50" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>'
+    + '<line x1="30" y1="0" x2="30" y2="50" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>'
+    + '<path d="M10 15 Q20 10 30 15" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.4"/>'
+    + '<path d="M10 35 Q20 30 30 35" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.4"/>'
+    + '</pattern>'
+    // Phase 3 - Axiomatic QFT: field operator symbols phi
+    + '<pattern id="phase-bg-3" patternUnits="userSpaceOnUse" width="50" height="40">'
+    + '<text x="10" y="18" font-size="10" font-family="serif" font-style="italic" fill="currentColor" opacity="0.4">\u03C6</text>'
+    + '<text x="35" y="32" font-size="8" font-family="serif" fill="currentColor" opacity="0.3">\u2297</text>'
+    + '</pattern>'
+    // Phase 4 - Lattice: grid pattern
+    + '<pattern id="phase-bg-4" patternUnits="userSpaceOnUse" width="20" height="20">'
+    + '<rect x="0" y="0" width="20" height="20" fill="none" stroke="currentColor" stroke-width="0.4" opacity="0.35"/>'
+    + '<circle cx="0" cy="0" r="1" fill="currentColor" opacity="0.4"/>'
+    + '<circle cx="20" cy="0" r="1" fill="currentColor" opacity="0.4"/>'
+    + '<circle cx="0" cy="20" r="1" fill="currentColor" opacity="0.4"/>'
+    + '<circle cx="20" cy="20" r="1" fill="currentColor" opacity="0.4"/>'
+    + '</pattern>'
+    // Phase 5 - The Prize: star/diamond pattern
+    + '<pattern id="phase-bg-5" patternUnits="userSpaceOnUse" width="40" height="40">'
+    + '<polygon points="20,2 24,14 36,14 26,22 30,34 20,26 10,34 14,22 4,14 16,14" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.4"/>'
+    + '</pattern>'
+    // Phase 6 - Pregeometry: causal set dots and links
+    + '<pattern id="phase-bg-6" patternUnits="userSpaceOnUse" width="50" height="50">'
+    + '<circle cx="10" cy="10" r="1.5" fill="currentColor" opacity="0.4"/>'
+    + '<circle cx="35" cy="15" r="1.5" fill="currentColor" opacity="0.35"/>'
+    + '<circle cx="20" cy="35" r="1.5" fill="currentColor" opacity="0.4"/>'
+    + '<circle cx="42" cy="40" r="1.5" fill="currentColor" opacity="0.35"/>'
+    + '<line x1="10" y1="10" x2="35" y2="15" stroke="currentColor" stroke-width="0.4" opacity="0.3"/>'
+    + '<line x1="10" y1="10" x2="20" y2="35" stroke="currentColor" stroke-width="0.4" opacity="0.3"/>'
+    + '<line x1="35" y1="15" x2="42" y2="40" stroke="currentColor" stroke-width="0.4" opacity="0.3"/>'
+    + '<line x1="20" y1="35" x2="42" y2="40" stroke="currentColor" stroke-width="0.4" opacity="0.3"/>'
+    + '</pattern>'
+    // Phase 7 - Computable: circuit/logic gate traces
+    + '<pattern id="phase-bg-7" patternUnits="userSpaceOnUse" width="60" height="30">'
+    + '<path d="M0 15 L15 15 L15 5 L30 5 L30 15 L45 15" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.4"/>'
+    + '<path d="M15 25 L30 25 L30 15" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>'
+    + '<circle cx="45" cy="15" r="2" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.35"/>'
+    + '</pattern>'
+    // Phase 8 - Simulation/Phase X: Matrix-style falling characters
+    + '<pattern id="phase-bg-8" patternUnits="userSpaceOnUse" width="30" height="60">'
+    + '<line x1="5" y1="0" x2="5" y2="60" stroke="currentColor" stroke-width="0.3" opacity="0.15"/>'
+    + '<line x1="15" y1="0" x2="15" y2="60" stroke="currentColor" stroke-width="0.3" opacity="0.1"/>'
+    + '<line x1="25" y1="0" x2="25" y2="60" stroke="currentColor" stroke-width="0.3" opacity="0.12"/>'
+    + '<text x="5" y="12" font-size="6" font-family="monospace" fill="currentColor" text-anchor="middle" opacity="0.3">0</text>'
+    + '<text x="15" y="28" font-size="6" font-family="monospace" fill="currentColor" text-anchor="middle" opacity="0.2">1</text>'
+    + '<text x="25" y="44" font-size="6" font-family="monospace" fill="currentColor" text-anchor="middle" opacity="0.25">\u03BB</text>'
+    + '<text x="5" y="52" font-size="6" font-family="monospace" fill="currentColor" text-anchor="middle" opacity="0.2">\u2208</text>'
+    + '</pattern>'
+    // CSS animations for edges and nodes (inside SVG <style>)
+    + '<style>'
+    + '@keyframes edgeFlow { to { stroke-dashoffset: -20; } }'
+    + '@keyframes edgeFlowFast { to { stroke-dashoffset: -20; } }'
+    + '@keyframes nodeBreath { 0%,100% { opacity:0.7; } 50% { opacity:1; } }'
+    + '@keyframes criticalPulse { 0%,100% { opacity:0.3; } 50% { opacity:0.8; } }'
+    + '@keyframes heatPulse { 0%,100% { opacity:0.4; } 50% { opacity:0.8; } }'
+    + '</style>'
     + '</defs>';
   }
 
@@ -2136,6 +2214,35 @@ function _renderGraphInner(graphEl) {
     var bandOpacity = b.p === 8 ? '0.92' : '0.12';
     svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" style="fill:'+phC+';opacity:'+bandOpacity+'"/>';
   });
+
+  // Physics motif overlays on each phase band
+  phaseBgs.forEach(function(b) {
+    if (b.p === 8) return; // Phase X has its own styling
+    var motifOpacity = b.p === 8 ? '0.04' : '0.06';
+    var phC = PHASE_COLORS[b.p];
+    svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="url(#phase-bg-'+b.p+')" style="color:'+phC+';opacity:'+motifOpacity+'"/>';
+  });
+  // Phase 8 motif with different opacity
+  phaseBgs.forEach(function(b) {
+    if (b.p !== 8) return;
+    svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="url(#phase-bg-8)" style="color:var(--simulation-text);opacity:0.08"/>';
+  });
+
+  // Phase divider lines between adjacent phase bands (gradient fade: transparent -> color -> transparent)
+  for (var pdi = 0; pdi < phaseBgs.length - 1; pdi++) {
+    var pdCurr = phaseBgs[pdi];
+    var pdNext = phaseBgs[pdi + 1];
+    var pdY = pdCurr.y + pdCurr.h;
+    var pdColor = PHASE_COLORS[pdNext.p];
+    var pdGradId = 'pd-grad-' + pdi;
+    svg += '<defs><linearGradient id="'+pdGradId+'" x1="0" y1="0" x2="1" y2="0">'
+      + '<stop offset="0%" style="stop-color:'+pdColor+'" stop-opacity="0"/>'
+      + '<stop offset="30%" style="stop-color:'+pdColor+'" stop-opacity="1"/>'
+      + '<stop offset="70%" style="stop-color:'+pdColor+'" stop-opacity="1"/>'
+      + '<stop offset="100%" style="stop-color:'+pdColor+'" stop-opacity="0"/>'
+      + '</linearGradient></defs>';
+    svg += '<rect x="0" y="'+pdY+'" width="'+W+'" height="1" fill="url(#'+pdGradId+')" opacity="0.3"/>';
+  }
 
   // Edges drawn next (see below), then phase labels drawn on top after edges
   var phaseLabelsHtml = '';
@@ -2187,6 +2294,8 @@ function _renderGraphInner(graphEl) {
   }
   // Edges: all rendered but hidden by default, revealed on node selection via updateSelection()
   // Simulation edges (to digital_physics) are ALWAYS visible with rainbow strobe.
+  // Collect proved edges for particle animation (max 30)
+  var provedEdgePaths = [];
   EDGES.forEach(function(e) {
     var d = edgePath(e);
     if (!d) return;
@@ -2206,18 +2315,45 @@ function _renderGraphInner(graphEl) {
         + ' stroke-dasharray="8,8,8,8,8,8,8,8,24,24,8,8,8,8,8,8,24,8,24,24"'
         + ' style="display:'+simVis+';animation:rainbow-flow 3s ease-in-out infinite"'
         + dataAttr+'/>';
-
-
-
-
     } else if (isCritical) {
+      // Critical path: glow background
       svg += '<path d="'+d+'" fill="none" style="stroke:var(--edge-critical);stroke-width:4;opacity:0.12;display:'+vis+'"'+dataAttr+'/>';
-      svg += '<path d="'+d+'" fill="none" style="stroke:var(--edge-critical);stroke-width:2;opacity:0.9;display:'+vis+'"'+dataAttr+'/>';
+      // Critical path: main stroke with animated dash flow (fast: 1s)
+      svg += '<path d="'+d+'" fill="none" stroke-dasharray="6 4"'
+        + ' style="stroke:var(--edge-critical);stroke-width:2;opacity:0.9;display:'+vis+';animation:edgeFlowFast 1s linear infinite"'
+        + dataAttr+'/>';
+      // Critical path pulse: breathing overlay
+      svg += '<path d="'+d+'" fill="none" filter="url(#proven-glow-filter)"'
+        + ' style="stroke:var(--edge-critical);stroke-width:3;display:'+vis+';animation:criticalPulse 3s ease-in-out infinite"'
+        + dataAttr+' class="critical-pulse-edge"/>';
     } else if (isAuditEdge) {
-      svg += '<path d="'+d+'" fill="none" stroke-dasharray="4 3" style="stroke:var(--node-stroke-audit);stroke-width:1.2;opacity:0.7;display:'+vis+'"'+dataAttr+'/>';
+      svg += '<path d="'+d+'" fill="none" stroke-dasharray="4 3"'
+        + ' style="stroke:var(--node-stroke-audit);stroke-width:1.2;opacity:0.7;display:'+vis+';animation:edgeFlow 3s linear infinite"'
+        + dataAttr+'/>';
     } else {
-      svg += '<path d="'+d+'" fill="none" style="stroke:var(--amber);stroke-width:1.5;opacity:0.8;display:'+vis+'"'+dataAttr+'/>';
+      // Normal edges with animated dash flow (3s)
+      svg += '<path d="'+d+'" fill="none" stroke-dasharray="6 4"'
+        + ' style="stroke:var(--amber);stroke-width:1.5;opacity:0.8;display:'+vis+';animation:edgeFlow 3s linear infinite"'
+        + dataAttr+'/>';
     }
+    // Collect proved edges for particles (source node is proven, non-simulation)
+    if (!isSimEdge && provedEdgePaths.length < 30) {
+      var srcNode = NODE_MAP[e.from];
+      if (srcNode && srcNode.status === 'done' && srcNode.sorry === 0) {
+        provedEdgePaths.push({ d: d, from: e.from, to: e.to });
+      }
+    }
+  });
+
+  // Proof particles: animated circles flowing along proved edges
+  provedEdgePaths.forEach(function(pe, idx) {
+    var dur = 4 + (idx * 1.37 % 4); // 4-8s pseudo-random per edge
+    var peVis = selectedNode && (selectedNode.id === pe.from || selectedNode.id === pe.to) ? 'inline' : 'none';
+    svg += '<circle r="2" fill="var(--particle-color)" opacity="0.7" filter="url(#particle-glow-filter)"'
+      + ' data-from="'+pe.from+'" data-to="'+pe.to+'"'
+      + ' style="display:'+peVis+'">'
+      + '<animateMotion dur="'+dur.toFixed(1)+'s" repeatCount="indefinite" path="'+pe.d+'"/>'
+      + '</circle>';
   });
 
   // Phase labels on top of edges
@@ -2256,6 +2392,17 @@ function _renderGraphInner(graphEl) {
     }
   }
 
+  // Build sorry fill ratio lookup (file -> {total, done}) for progress fill bars
+  var sorryFillMap = {};
+  allSorrys.forEach(function(s) {
+    var sf = (s.file || '').replace(/^PhysProof\//, '');
+    if (!sorryFillMap[sf]) sorryFillMap[sf] = { total: 0, done: 0 };
+    var sc = s.sorry_count || 1;
+    sorryFillMap[sf].total += sc;
+    if (s.status === 'done') sorryFillMap[sf].done += sc;
+  });
+
+  var nodeBreathIdx = 0; // Counter for staggering proven node heartbeat animation
   NODES.forEach(function(n) {
     var px = gx(n), py = gy(n);
     var sc = STATUS_COLORS[n.status] || "var(--text-muted)";
@@ -2286,6 +2433,13 @@ function _renderGraphInner(graphEl) {
         + (n.id === "ym_mass_gap" ? '' : ' stroke-dasharray="3 2"') + '/>';
     }
 
+    // Session heat overlay: amber glow for nodes modified in current session
+    if (isActive && n.phase !== 8) {
+      svg += '<rect x="'+(px-nodeW/2-3)+'" y="'+(py-nodeH/2-3)+'" width="'+(nodeW+6)+'" height="'+(nodeH+6)+'" rx="7"'
+        + ' fill="none" stroke="var(--heat-glow)" stroke-width="2" filter="url(#proven-glow-filter)"'
+        + ' style="opacity:0.6;animation:heatPulse 3s ease-in-out infinite"/>';
+    }
+
     var ns = getNodeStyle(n, isSelected);
     var isPlanned = ns.isPlanned;
     var isCriticalNode = ns.isCritical;
@@ -2295,6 +2449,29 @@ function _renderGraphInner(graphEl) {
     svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5"'
       + ' style="fill:'+ns.fill+';stroke:'+ns.stroke+';stroke-width:'+ns.strokeW+'"'
       + ns.dash +'/>';
+
+    // Sorry progress fill: colored rect from bottom showing completion ratio
+    if (n.phase !== 8 && !isPlanned) {
+      var fillRatio = 0;
+      if (n.status === 'done' && n.sorry === 0) {
+        fillRatio = 1.0;
+      } else {
+        var sfm = sorryFillMap[n.file];
+        if (sfm && sfm.total > 0) {
+          fillRatio = sfm.done / sfm.total;
+        } else if (n.sorry > 0) {
+          fillRatio = 0; // has open sorrys but no DB data — show empty
+        } else {
+          fillRatio = 0.5; // no sorry data at all — show half
+        }
+      }
+      if (fillRatio > 0 && fillRatio < 1) {
+        var fillH = Math.round(fillRatio * nodeH);
+        var fillY = py - nodeH/2 + (nodeH - fillH);
+        svg += '<rect x="'+(px-nodeW/2+1)+'" y="'+fillY+'" width="'+(nodeW-2)+'" height="'+fillH+'" rx="4"'
+          + ' style="fill:'+phColor+';opacity:0.15"/>';
+      }
+    }
 
     // Digital Physics Bootstrap: thick flowing rainbow border (only when selected)
     if (n.id === "digital_physics") {
@@ -2352,9 +2529,12 @@ function _renderGraphInner(graphEl) {
       var patRef = 'url(#' + patId + ')';
       var provenGlowColor = isCriticalNode ? 'var(--edge-critical)' : 'var(--success-text)';
       svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5" fill="'+patRef+'"/>';
-      // Steady glow border — 80% default, 100% when selected; blue for critical path nodes
+      // Node heartbeat: proven nodes breathe with staggered animation-delay
+      var breathDelay = (nodeBreathIdx * 0.7) % 4;
+      nodeBreathIdx++;
       svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5"'
         + ' fill="none" stroke="'+provenGlowColor+'" stroke-width="2" filter="url(#proven-glow-filter)"'
+        + ' style="animation:nodeBreath 4s ease-in-out infinite;animation-delay:'+breathDelay.toFixed(1)+'s"'
         + ' opacity="'+(isSelected ? '1' : '0.8')+'"/>';
     } else if (isAxiomatized) {
       var axPatId = 'pp-' + n.id;
@@ -2480,6 +2660,9 @@ function _renderGraphInner(graphEl) {
     });
   });
 
+  // Hover minicard: floating HTML tooltip on node hover
+  setupHoverMinicard(graphEl);
+
   // Animate node spinner characters (rainbow symbol cycle)
   initNodeSpinners();
 }
@@ -2497,6 +2680,75 @@ function initNodeSpinners() {
       nodeSpinners.forEach(function(s) { s.textContent = nsFrames[nsIdx]; });
     }, 140);
   }
+}
+
+function setupHoverMinicard(graphEl) {
+  // Create or reuse floating minicard element
+  var card = document.getElementById('graph-hover-minicard');
+  if (!card) {
+    card = document.createElement('div');
+    card.id = 'graph-hover-minicard';
+    card.style.cssText = 'position:absolute;z-index:50;pointer-events:none;display:none;'
+      + 'background:var(--bg1);border:1px solid var(--border2);border-radius:8px;'
+      + 'padding:10px 12px;max-width:260px;font-family:"JetBrains Mono",monospace;'
+      + 'font-size:11px;line-height:1.5;box-shadow:0 4px 16px rgba(0,0,0,0.3);'
+      + 'color:var(--text);transition:opacity 120ms ease;opacity:0;';
+    graphEl.style.position = 'relative';
+    graphEl.appendChild(card);
+  }
+  var hideTimer = null;
+  var showTimer = null;
+
+  graphEl.querySelectorAll('g[data-id]').forEach(function(el) {
+    el.addEventListener('mouseenter', function(evt) {
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+      if (showTimer) clearTimeout(showTimer);
+      showTimer = setTimeout(function() {
+        var id = el.getAttribute('data-id');
+        var n = NODE_MAP[id];
+        if (!n) return;
+
+        var diffStars = DIFF_STARS[n.difficulty] || '\u2605';
+        var desc = (n.desc || '').length > 80 ? n.desc.substring(0, 77) + '...' : (n.desc || '');
+        var blocksCount = (n.blocks || []).length;
+        var statusLine = n.status === 'done' && n.sorry === 0 ? '<span style="color:var(--status-done);font-weight:600">\u2713 proven</span>'
+          : n.sorry > 0 ? '<span style="color:var(--status-ready)">' + n.sorry + ' sorry</span>'
+          : '<span style="color:var(--text3)">' + (n.status || 'planned') + '</span>';
+        var phColor = PHASE_COLORS[n.phase] || 'var(--text2)';
+
+        card.innerHTML = '<div style="font-weight:700;color:var(--heading-color);margin-bottom:4px">' + esc(n.label) + '</div>'
+          + (desc ? '<div style="color:var(--text2);margin-bottom:4px">' + esc(desc) + '</div>' : '')
+          + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'
+          + '<span style="color:var(--amber)">' + diffStars + '</span>'
+          + statusLine
+          + (blocksCount > 0 ? '<span style="color:var(--text3)">blocks ' + blocksCount + '</span>' : '')
+          + '</div>';
+        card.style.borderColor = phColor;
+
+        // Position relative to the graph container
+        var containerRect = graphEl.getBoundingClientRect();
+        var elRect = el.getBoundingClientRect();
+        var cardX = elRect.left - containerRect.left + elRect.width / 2 + 20;
+        var cardY = elRect.top - containerRect.top - 10;
+        // Keep card inside container bounds
+        if (cardX + 260 > containerRect.width) cardX = cardX - 280;
+        if (cardX < 0) cardX = 10;
+        card.style.left = cardX + 'px';
+        card.style.top = cardY + 'px';
+        card.style.display = 'block';
+        // Force reflow then animate in
+        card.offsetHeight;
+        card.style.opacity = '1';
+      }, 200); // small delay to avoid flicker
+    });
+    el.addEventListener('mouseleave', function() {
+      if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+      hideTimer = setTimeout(function() {
+        card.style.opacity = '0';
+        setTimeout(function() { card.style.display = 'none'; }, 130);
+      }, 100);
+    });
+  });
 }
 
 function updateSelection() {
@@ -2534,9 +2786,9 @@ function updateSelection() {
   graphEl.querySelectorAll(".dp-rainbow-border").forEach(function(el) {
     el.style.display = isDigitalSelected ? "inline" : "none";
   });
-  // Show/hide edges based on connection to selected node
+  // Show/hide edges and proof particles based on connection to selected node
   // Simulation edges (to digital_physics) only show when digital_physics is selected
-  graphEl.querySelectorAll("path[data-from]").forEach(function(el) {
+  graphEl.querySelectorAll("path[data-from], circle[data-from]").forEach(function(el) {
     var from = el.getAttribute("data-from");
     var to = el.getAttribute("data-to");
     var isSimEdge = to === 'digital_physics' && from !== 'neural_verification';
@@ -3681,7 +3933,7 @@ function renderLiveView() {
         + '</span>'
         + '</div>'
         + '<div class="journal-content">'
-        + (s.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;max-height:280px;opacity:0.9">' + s.svg + '</div>' : '')
+        + (s.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + s.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ') + '</div>' : '')
         + (hasContent ? renderMd(s.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(s.summary || 'No content') + '</div>')
         + '</div>'
         + '</div>';
@@ -4367,10 +4619,7 @@ async function fetchData(retries) {
                 var vis = popups[i].style.opacity === '1';
                 popups[i].style.opacity = vis ? '0' : '1';
                 popups[i].style.pointerEvents = vis ? 'none' : 'auto';
-                if (container) {
-                  container.style.maxHeight = vis ? '280px' : 'none';
-                  container.style.overflow = vis ? 'hidden' : 'visible';
-                }
+                // no container resize needed — SVG scales via viewBox
                 break;
               }
             }
@@ -4379,9 +4628,7 @@ async function fetchData(retries) {
           if (cls.indexOf('svg-popup') >= 0 && cls.indexOf('svg-popup-btn') < 0 && node.style && node.style.opacity === '1') {
             node.style.opacity = '0';
             node.style.pointerEvents = 'none';
-            var ctr = node.closest ? node.closest('.journal-svg') : null;
-            if (!ctr) { var p = node; while (p && !(p.className && typeof p.className === 'string' && p.className.indexOf('journal-svg') >= 0)) p = p.parentNode; ctr = p; }
-            if (ctr) { ctr.style.maxHeight = '280px'; ctr.style.overflow = 'hidden'; }
+            // no container resize needed — SVG scales via viewBox
             return;
           }
           node = node.parentNode;

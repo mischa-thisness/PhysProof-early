@@ -48,7 +48,7 @@ export const THEME_CSS = `
   --status-planned: light-dark(#6c757d, #4A4A6A);
 
   /* Phase colors — rainbow spectrum 0→X (red→violet→white) */
-  --phase-0: light-dark(#9e3040, #E84868);   /* deep rose — primordial */
+  --phase-0: light-dark(#6c757d, #888888);   /* grey — primordial */
   --phase-1: light-dark(#cc3333, #FF4444);   /* red — foundations */
   --phase-2: light-dark(#cc6d1b, #FF8822);   /* orange — classical gauge */
   --phase-3: light-dark(#cc9900, #FFCC00);   /* gold — axiomatic QFT */
@@ -134,6 +134,10 @@ export const THEME_CSS = `
   --ant-cargo: light-dark(#4a7ab8, #7ba2d8);
   --sysmetrics-module-text: light-dark(#3a7ec0, #6da3e0);
   --code-block-bg: light-dark(#f1f3f5, #0a0a0a);
+
+  /* Graph animation colors */
+  --particle-color: light-dark(#177a5b, #1D9E75);
+  --heat-glow: light-dark(#cc8800, #ffaa00);
 
   /* Non-color theme-dependent values */
   --modal-shadow: 0 8px 32px rgba(0,0,0,0.6);
