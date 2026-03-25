@@ -775,20 +775,172 @@ private theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
     ∃ (V : Matrix.unitaryGroup (Fin n) ℂ) (f : Fin n → ℂ),
       (∀ j, ‖f j‖ = 1) ∧
       U.val = V.val * Matrix.diagonal f * star V.val := by
-  -- Hermitian decomposition: A_re = (U + U*)/2, A_im = I(U* - U)/2
-  -- U = A_re + I * A_im, both Hermitian and commuting.
-  -- Apply simultaneous_diag to get V, a, b.
-  -- Then f_j = a_j + I*b_j with |f_j| = 1 from unitarity.
-  sorry
-  -- SORRY STATUS: Unitary diag via simultaneous_diag_commuting_hermitian
-  -- DIFFICULTY: Medium (estimated 60-80 lines)
-  -- STRATEGY: Set A_re = (U + U*)/2 (Hermitian), A_im = I(U* - U)/2 (Hermitian).
-  --   Show they commute (from UU* = U*U = I).
-  --   U = A_re + I * A_im.
-  --   Apply simultaneous_diag_commuting_hermitian to get V, a, b.
-  --   Set f_j = a_j + I*b_j. From UU* = I: |f_j|² = 1.
-  -- REFERENCE: Horn & Johnson, Matrix Analysis, Thm 2.5.4
-  -- DEPENDENCIES: simultaneous_diag_commuting_hermitian (now proved)
+  open Matrix Complex in
+  -- Hermitian decomposition: U = A_re + I • A_im where both are Hermitian and commute.
+  -- Then apply simultaneous_diag_commuting_hermitian and recover eigenvalues on unit circle.
+  set M := U.val with hM_def
+  have hUU : star M * M = 1 := Unitary.coe_star_mul_self U
+  have hMU : M * star M = 1 := Unitary.coe_mul_star_self U
+  -- Step 1: Define Hermitian decomposition
+  set A_re := (2 : ℂ)⁻¹ • (M + star M) with hA_re_def
+  set A_im := (2 : ℂ)⁻¹ • (Complex.I • (star M - M)) with hA_im_def
+  -- Step 2: A_re is Hermitian
+  have hA_re_herm : A_re.IsHermitian := by
+    rw [IsHermitian, hA_re_def, conjTranspose_smul, conjTranspose_add]
+    -- Need: star 2⁻¹ • (Mᴴ + (star M)ᴴ) = 2⁻¹ • (M + star M)
+    -- star 2⁻¹ = 2⁻¹ (since 2 is real), Mᴴ = star M, (star M)ᴴ = M
+    rw [show (star (2 : ℂ)⁻¹) = (2 : ℂ)⁻¹ from by
+      simp [Complex.conj_ofNat]]
+    congr 1
+    rw [show Mᴴ = star M from (star_eq_conjTranspose M).symm]
+    rw [show (star M)ᴴ = M from by
+      rw [← star_eq_conjTranspose]; exact star_star M]
+    exact add_comm (star M) M
+  -- Step 3: A_im is Hermitian
+  have hA_im_herm : A_im.IsHermitian := by
+    rw [IsHermitian, hA_im_def, conjTranspose_smul, conjTranspose_smul, conjTranspose_sub]
+    rw [show (star (2 : ℂ)⁻¹) = (2 : ℂ)⁻¹ from by
+      simp [starRingEnd_apply, Complex.conj_ofNat]]
+    rw [show star Complex.I = -Complex.I from conj_I]
+    rw [show Mᴴ = star M from star_eq_conjTranspose M |>.symm]
+    rw [show (star M)ᴴ = M from by
+      rw [← star_eq_conjTranspose]; exact star_star M]
+    rw [neg_smul, smul_sub, neg_sub]
+    -- Goal: 2⁻¹ • I • star M - 2⁻¹ • I • M = 2⁻¹ • I • (star M - M)
+    ext i j
+    simp only [smul_apply, sub_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  -- Step 4: A_re and A_im commute
+  have hcomm : A_re * A_im = A_im * A_re := by
+    -- Key: from M * star M = star M * M (= 1), both A_re * A_im and A_im * A_re
+    -- reduce to the same scalar multiple of (M + star M) * (star M - M)
+    -- Use Algebra.smul_mul_assoc and smul_comm to factor out scalars
+    simp only [hA_re_def, hA_im_def]
+    -- (c • P) * (d • Q) = c • d • (P * Q) for scalar c, d over ℂ
+    -- Both sides become (2⁻¹)² • I • (M + star M) * (star M - M)
+    -- Need: (M + star M) * (star M - M) = (star M - M) * (M + star M)
+    -- which follows from hMU and hUU
+    -- Prove via: both expand to star M * star M - M * M + (1 - 1)
+    have hN : M * star M - star M * M = 0 := by
+      rw [hMU, hUU, sub_self]
+    -- (M + star M)(star M - M) = M*star M - M² + star M*star M - (star M)*M
+    -- = (M*star M - star M*M) + star M*star M - M²
+    -- = 0 + star M*star M - M² (by hN)
+    -- (star M - M)(M + star M) = star M*M - M² + star M*star M - M*star M
+    -- = -(M*star M - star M*M) + star M*star M - M²
+    -- = 0 + star M*star M - M² (by hN)
+    have hprod_comm : (M + star M) * (star M - M) = (star M - M) * (M + star M) := by
+      have hcomm_M : M * star M = star M * M := by rw [hMU, hUU]
+      -- Both sides expand to star M * star M - M * M + (M*star M - star M*M)
+      -- = star M * star M - M * M + 0  (by hcomm_M)
+      have lhs : (M + star M) * (star M - M) =
+          M * star M - M * M + (star M * star M - star M * M) := by noncomm_ring
+      have rhs : (star M - M) * (M + star M) =
+          star M * M - M * M + (star M * star M - M * star M) := by noncomm_ring
+      rw [lhs, rhs, hcomm_M]
+    -- Now the scalar manipulation: pull scalars through matrix multiplication
+    simp only [Algebra.smul_mul_assoc, Algebra.mul_smul_comm]
+    -- Goal should be about I • 2⁻¹ • LHS = 2⁻¹ • I • RHS
+    -- Need smul_comm to swap scalar order, then congr
+    rw [show Complex.I • (2 : ℂ)⁻¹ • ((M + star M) * (star M - M)) =
+        (2 : ℂ)⁻¹ • Complex.I • ((M + star M) * (star M - M)) from by
+      rw [smul_comm]]
+    rw [hprod_comm]
+  -- Step 5: Apply simultaneous diagonalization
+  obtain ⟨V, a, b, hA_re_diag, hA_im_diag⟩ :=
+    simultaneous_diag_commuting_hermitian n A_re A_im hA_re_herm hA_im_herm hcomm
+  -- Step 6: U = A_re + I • A_im (reconstruction)
+  have hU_reconstr : M = A_re + Complex.I • A_im := by
+    simp only [hA_re_def, hA_im_def]
+    ext i j
+    simp only [add_apply, smul_apply, Pi.smul_apply, smul_eq_mul,
+      star_apply, sub_apply, starRingEnd_apply]
+    -- Goal: M i j = 2⁻¹ * (M i j + star(M j i)) + I * (2⁻¹ * (I * (star(M j i) - M i j)))
+    -- The key is I*I = -1. Rearrange to use it.
+    have hI2 : Complex.I * Complex.I = -1 := I_mul_I
+    -- Manually simplify: I * (c * (I * x)) = c * (I * I) * x = c * (-1) * x = -c * x
+    rw [show Complex.I * (2⁻¹ * (Complex.I * (star (M j i) - M i j))) =
+      2⁻¹ * (Complex.I * Complex.I * (star (M j i) - M i j)) from by ring]
+    rw [hI2]
+    ring
+  -- Step 7: Define eigenvalue function f
+  set f : Fin n → ℂ := fun j => (a j : ℂ) + Complex.I * (b j : ℂ) with hf_def
+  -- Step 8: U = V * diagonal(f) * star V
+  have hU_diag : M = V.val * diagonal f * star V.val := by
+    rw [hU_reconstr, hA_re_diag, hA_im_diag]
+    -- Both sides are V * (some diagonal) * V*. Work entirely entry-level.
+    ext i j
+    simp only [mul_apply, add_apply, smul_apply, diagonal_apply,
+      Pi.smul_apply, smul_eq_mul, hf_def, star_apply]
+    -- Reduce: combine the two sums via distributivity
+    -- LHS: ∑_k (∑_l V_il * δ_lk * a_l) * V*_kj + I * ∑_k (∑_l V_il * δ_lk * b_l) * V*_kj
+    -- RHS: ∑_k (∑_l V_il * δ_lk * (a_l + I*b_l)) * V*_kj
+    -- Factor: A*c + I*(B*c) = (A + I*B)*c, then sum over inner ite
+    simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl; intro k _
+    -- Goal: (∑ V*δ*a)*V* + I*((∑ V*δ*b)*V*) = (∑ V*δ*(a+Ib))*V*
+    -- Factor out *V* on both sides
+    rw [show (∑ x, V.val i x * if x = k then ↑(a x) else 0) * star (V.val j k) +
+        Complex.I * ((∑ x, V.val i x * if x = k then ↑(b x) else 0) * star (V.val j k)) =
+        ((∑ x, V.val i x * if x = k then ↑(a x) else 0) +
+         Complex.I * (∑ x, V.val i x * if x = k then ↑(b x) else 0)) * star (V.val j k) from
+        by ring]
+    congr 1
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl; intro l _
+    by_cases hl : l = k <;> simp [hl] <;> ring
+  -- Step 9: Show ‖f j‖ = 1 from unitarity
+  have hf_norm : ∀ j, ‖f j‖ = 1 := by
+    intro j
+    -- From star M * M = 1, conjugate both sides by V to get
+    -- diag(star f) * diag(f) = 1, so star(f j) * f j = 1
+    have hVstarV : star V.val * V.val = 1 := Unitary.coe_star_mul_self V
+    have hVVstar : V.val * star V.val = 1 := Unitary.coe_mul_star_self V
+    -- star of diagonal form
+    have hstarDiag : star (V.val * diagonal f * star V.val) =
+        V.val * diagonal (star f) * star V.val := by
+      simp only [StarMul.star_mul, star_star, star_eq_conjTranspose,
+        conjTranspose_mul, conjTranspose_conjTranspose,
+        diagonal_conjTranspose, mul_assoc]
+    -- From unitarity: star M * M = 1
+    have h1 : V.val * diagonal (star f) * star V.val *
+        (V.val * diagonal f * star V.val) = 1 := by
+      rw [← hstarDiag, ← hU_diag]; exact hUU
+    -- Simplify: V * diag(star f) * (V* V) * diag(f) * V* = V * diag(star f * f) * V*
+    have h2 : V.val * (diagonal (star f) * diagonal f) * star V.val = 1 := by
+      have : V.val * diagonal (star f) * star V.val *
+          (V.val * diagonal f * star V.val) =
+          V.val * (diagonal (star f) * (star V.val * V.val) * diagonal f) *
+          star V.val := by simp only [mul_assoc]
+      rw [this, hVstarV, mul_one] at h1; exact h1
+    -- Extract diagonal identity
+    have h3 : diagonal (star f) * diagonal f = 1 := by
+      calc diagonal (star f) * diagonal f
+          = 1 * (diagonal (star f) * diagonal f) * 1 := by
+            rw [one_mul, mul_one]
+        _ = (star V.val * V.val) * (diagonal (star f) * diagonal f) *
+            (star V.val * V.val) := by rw [hVstarV]
+        _ = star V.val * (V.val * (diagonal (star f) * diagonal f) *
+            star V.val) * V.val := by simp only [mul_assoc]
+        _ = star V.val * 1 * V.val := by rw [h2]
+        _ = 1 := by rw [mul_one, hVstarV]
+    -- Extract pointwise: star(f j) * f j = 1
+    have h4 : starRingEnd ℂ (f j) * f j = 1 := by
+      have := congr_fun (congr_fun h3 j) j
+      simp only [diagonal_mul_diagonal, Pi.mul_apply, diagonal_apply,
+        eq_self_iff_true, if_true, one_apply] at this
+      exact this
+    -- ‖f j‖ = 1 from conj(f j) * f j = 1
+    -- ‖f j‖² = normSq(f j), and normSq(f j) = (conj(f j) * f j).re = 1
+    have h5 : Complex.normSq (f j) = 1 := by
+      have : (Complex.normSq (f j) : ℂ) = (1 : ℂ) := by
+        rw [Complex.normSq_eq_conj_mul_self, h4]
+      exact_mod_cast this
+    have h6 : ‖f j‖ ^ 2 = 1 := by
+      rw [Complex.normSq_eq_norm_sq] at h5; exact h5
+    have hnn : (0 : ℝ) ≤ ‖f j‖ := norm_nonneg _
+    nlinarith [sq_nonneg (‖f j‖ - 1)]
+  exact ⟨V, f, hf_norm, hU_diag⟩
 
 /-- For complex numbers on the unit circle, the complex logarithm gives a
     purely imaginary number iθ with θ ∈ (-π, π]. -/
