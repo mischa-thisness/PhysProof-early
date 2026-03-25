@@ -198,6 +198,42 @@ theorem mem_causalFuture_self {C : Type*} [CausalSet C] [Fintype C] [DecidableLE
     x ∈ causalFuture x := by
   simp [causalFuture]
 
+/-- A link implies strict ordering. -/
+theorem IsLink.lt {C : Type*} [CausalSet C] {x y : C}
+    (h : IsLink x y) : x < y :=
+  h.1
+
+/-- The left endpoint is in the causal interval [x, y] when x ≤ y. -/
+theorem mem_causalInterval_left {C : Type*} [CausalSet C] {x y : C}
+    (h : x ≤ y) : x ∈ causalInterval x y := by
+  simp [causalInterval, Finset.mem_Icc, h]
+
+/-- The right endpoint is in the causal interval [x, y] when x ≤ y. -/
+theorem mem_causalInterval_right {C : Type*} [CausalSet C] {x y : C}
+    (h : x ≤ y) : y ∈ causalInterval x y := by
+  simp [causalInterval, Finset.mem_Icc, h]
+
+/-- The causal volume is at least 1 when x ≤ y (the interval contains x). -/
+theorem causalVolume_pos_of_le {C : Type*} [CausalSet C] {x y : C}
+    (h : x ≤ y) : 0 < causalVolume x y := by
+  unfold causalVolume
+  apply Finset.card_pos.mpr
+  exact ⟨x, mem_causalInterval_left h⟩
+
+/-- The causal past is monotone: if x ≤ y, then past(x) ⊆ past(y). -/
+theorem causalPast_mono {C : Type*} [CausalSet C] [Fintype C] [DecidableLE C]
+    {x y : C} (h : x ≤ y) : causalPast x ⊆ causalPast y := by
+  intro z hz
+  simp only [causalPast, Finset.mem_filter, Finset.mem_univ, true_and] at hz ⊢
+  exact le_trans hz h
+
+/-- The causal future is monotone: if x ≤ y, then future(y) ⊆ future(x). -/
+theorem causalFuture_mono {C : Type*} [CausalSet C] [Fintype C] [DecidableLE C]
+    {x y : C} (h : x ≤ y) : causalFuture y ⊆ causalFuture x := by
+  intro z hz
+  simp only [causalFuture, Finset.mem_filter, Finset.mem_univ, true_and] at hz ⊢
+  exact le_trans h hz
+
 -- ============================================================
 -- CONNECTION TO IT FROM BIT
 -- ============================================================
