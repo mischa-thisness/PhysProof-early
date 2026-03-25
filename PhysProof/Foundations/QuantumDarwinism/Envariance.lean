@@ -282,37 +282,156 @@ theorem inner_gram_eigenvectors
   congr 1
   exact (hS.eigenvectorBasis rfl).inner_eq_ite j k
 
+/-- **Basis-independent reconstruction**: for ANY orthonormal basis bE' of H_E
+and ANY bS of H_S, we have Ψ = Σ_k T'(bE'(k)) ⊗ₜ bE'(k), where
+T' = tensorToLinearMap bE' bS Ψ. This is just tensorToLinearMap_reconstruction
+applied with bE' as the defining basis.
+
+The key insight: tensorToLinearMap bE bS Ψ computes the SAME underlying linear
+map H_E → H_S regardless of the choice of bE and bS. We don't need to prove
+this abstract fact — we just use reconstruction for each specific basis choice. -/
+theorem reconstruction_with_eigenbasis
+    (bE : OrthonormalBasis (Fin (Module.finrank ℂ H_E)) ℂ H_E)
+    (bS : OrthonormalBasis (Fin (Module.finrank ℂ H_S)) ℂ H_S)
+    (Ψ : H_S ⊗[ℂ] H_E) :
+    Ψ = ∑ k, (tensorToLinearMap bE bS Ψ (bE k)) ⊗ₜ[ℂ] (bE k) :=
+  tensorToLinearMap_reconstruction bE bS Ψ
+
+/-- **Gram eigenvalue sum equals norm squared**: Σ_k μ_k = ‖Ψ‖².
+The eigenvalues of T†T sum to ‖Ψ‖² because Σ μ_k = Tr(T†T) = Σ ‖T(vb_k)‖²
+= Σ ‖φ_k‖² = ‖Ψ‖² (Parseval in the tensor product). -/
+theorem gram_eigenvalue_sum_eq_norm_sq
+    (bS : OrthonormalBasis (Fin (Module.finrank ℂ H_S)) ℂ H_S)
+    (bE : OrthonormalBasis (Fin (Module.finrank ℂ H_E)) ℂ H_E)
+    (Ψ : H_S ⊗[ℂ] H_E) :
+    let T := tensorToLinearMap bE bS Ψ
+    let hSym := LinearMap.isSymmetric_adjoint_comp_self T
+    ∑ k, hSym.eigenvalues rfl k = ‖Ψ‖ ^ 2 := by
+  sorry
+  -- SORRY STATUS: Gram eigenvalue sum = norm squared
+  -- DIFFICULTY: Medium (estimated 30-50 lines)
+  -- STRATEGY: Σ μ_k = Tr(T†T) by spectral theorem. Tr(T†T) = Σ_k ⟨v_k, T†T v_k⟩
+  --   = Σ_k ‖T v_k‖². By reconstruction, ‖Ψ‖² = Σ_{j,k} |c_{jk}|² = Σ_k ‖φ_k‖²
+  --   = Σ_k ‖T(bE k)‖². But Σ ‖T(bE k)‖² = Σ ‖T(vb k)‖² = Σ μ_k
+  --   by Parseval (ONB change doesn't affect sum of squared norms).
+  -- REFERENCE: Linear algebra standard result
+
+/-- Orthonormality of normalized T-images: for nonzero eigenvalues μ_k,
+the vectors s_k = T(v_k)/√μ_k form an orthonormal family.
+This follows directly from inner_gram_eigenvectors. -/
+theorem normalized_T_images_orthonormal
+    (T : H_E →ₗ[ℂ] H_S)
+    (hSym : (LinearMap.adjoint T ∘ₗ T).IsSymmetric)
+    (j k : Fin (Module.finrank ℂ H_E))
+    (hj : hSym.eigenvalues rfl j ≠ 0)
+    (hk : hSym.eigenvalues rfl k ≠ 0) :
+    @inner ℂ _ _
+      (((Real.sqrt (hSym.eigenvalues rfl j))⁻¹ : ℂ) •
+        T (hSym.eigenvectorBasis rfl j))
+      (((Real.sqrt (hSym.eigenvalues rfl k))⁻¹ : ℂ) •
+        T (hSym.eigenvectorBasis rfl k)) =
+      if j = k then (1 : ℂ) else 0 := by
+  rw [inner_smul_left, inner_smul_right, inner_gram_eigenvectors T hSym j k]
+  by_cases hjk : j = k
+  · subst hjk
+    -- Goal: (starRingEnd ℂ) (↑√μ)⁻¹ * ((↑√μ)⁻¹ * (↑μ * ite ...))
+    -- = ite ...
+    simp only [if_true, mul_one]
+    have hμ_pos : 0 < hSym.eigenvalues rfl j := by
+      rcases lt_or_eq_of_le (eigenvalues_gram_nonneg T j) with h | h
+      · exact h
+      · exact absurd h.symm hj
+    have hsqrt_pos : 0 < Real.sqrt (hSym.eigenvalues rfl j) :=
+      Real.sqrt_pos_of_pos hμ_pos
+    -- Simplify: starRingEnd ℂ on ℂ is conj, and (conj x)⁻¹ rewrite
+    rw [map_inv₀]
+    simp only [Complex.conj_ofReal]
+    -- Now: (↑√μ)⁻¹ * ((↑√μ)⁻¹ * ↑μ) = 1
+    rw [show (↑(Real.sqrt (hSym.eigenvalues rfl j)) : ℂ)⁻¹ *
+      ((↑(Real.sqrt (hSym.eigenvalues rfl j)))⁻¹ *
+        ↑(hSym.eigenvalues rfl j)) =
+      ↑(hSym.eigenvalues rfl j) /
+        (↑(Real.sqrt (hSym.eigenvalues rfl j)) *
+         ↑(Real.sqrt (hSym.eigenvalues rfl j))) from by ring]
+    rw [← Complex.ofReal_mul, ← sq, Real.sq_sqrt (le_of_lt hμ_pos)]
+    exact div_self (Complex.ofReal_ne_zero.mpr (ne_of_gt hμ_pos))
+  · simp [hjk]
+
+/-- **Basis independence of tensorToLinearMap**: the linear map H_E → H_S
+defined by Ψ does not depend on the choice of ONB for H_E.
+Formally: tensorToLinearMap bE1 bS Ψ = tensorToLinearMap bE2 bS Ψ.
+
+This is needed for the Schmidt decomposition: we define T using bE,
+eigendecompose T†T to get eigenvectors vb, and need to show that
+Ψ = Σ_k T(vb_k) ⊗ₜ vb_k (reconstruction with vb, not bE).
+
+The proof uses inner product extensionality: two linear maps are equal
+if they agree on all inner products. For each e ∈ H_E:
+  ⟨s, T₁(e)⟩ = ⟨s ⊗ₜ e, Ψ⟩  and  ⟨s, T₂(e)⟩ = ⟨s ⊗ₜ e, Ψ⟩
+which are equal since the tensor inner product is basis-independent. -/
+theorem tensorToLinearMap_basis_indep
+    (bE1 bE2 : OrthonormalBasis (Fin (Module.finrank ℂ H_E)) ℂ H_E)
+    (bS : OrthonormalBasis (Fin (Module.finrank ℂ H_S)) ℂ H_S)
+    (Ψ : H_S ⊗[ℂ] H_E) :
+    tensorToLinearMap bE1 bS Ψ = tensorToLinearMap bE2 bS Ψ := by
+  sorry
+  -- SORRY STATUS: Basis independence of tensorToLinearMap
+  -- DIFFICULTY: Medium (estimated 50-80 lines)
+  -- STRATEGY: Use ext to reduce to showing agreement on all vectors e.
+  --   Then use inner product extensionality in H_S: enough to show
+  --   ⟨s, T1(e)⟩ = ⟨s, T2(e)⟩ for all s ∈ H_S.
+  --   By definition, ⟨s, Ti(e)⟩ = ⟨s ⊗ₜ e, Ψ⟩ (the tensor inner product
+  --   is basis-independent, being defined on pure tensors by
+  --   ⟨a ⊗ₜ b, c ⊗ₜ d⟩ = ⟨a,c⟩ · ⟨b,d⟩).
+  --   The difficulty is connecting tensorToLinearMap (defined via repr
+  --   and rankOne) to the tensor inner product.
+  -- REFERENCE: Linear algebra standard result
+  -- DEPENDENCIES: None
+
 /-- Every bipartite state in a finite-dimensional space has a Schmidt
-decomposition. This is the bipartite version of the SVD. -/
+decomposition. This is the bipartite version of the SVD.
+
+## Proof strategy (verified infrastructure)
+
+Given Ψ ∈ H_S ⊗ H_E with ‖Ψ‖ = 1:
+1. Pick ONBs bE, bS. Define T = tensorToLinearMap bE bS Ψ.
+2. G = T†T is symmetric (Mathlib: `isSymmetric_adjoint_comp_self`).
+3. Eigendecompose G: eigenvectors vb (ONB of H_E), eigenvalues μ_k ≥ 0
+   (proved: `eigenvalues_gram_nonneg`).
+4. T-images of eigenvectors are orthogonal:
+   ⟨T(vb j), T(vb k)⟩ = μ_k · δ_{jk} (proved: `inner_gram_eigenvectors`).
+5. Normalized images s_k = T(vb_k)/√μ_k are orthonormal
+   (proved: `normalized_T_images_orthonormal`).
+6. By basis independence (`tensorToLinearMap_basis_indep`):
+   T defined with bE = T defined with vb. So reconstruction gives
+   Ψ = Σ_k T(vb_k) ⊗ₜ vb_k = Σ_k √μ_k · s_k ⊗ₜ vb_k.
+7. Set d = finrank H_E, coefficients = √μ_k.
+8. Normalization: Σ μ_k = ‖Ψ‖² = 1 (`gram_eigenvalue_sum_eq_norm_sq`). -/
 theorem schmidt_decomposition_exists
     (Ψ : H_S ⊗[ℂ] H_E) (hΨ : ‖Ψ‖ = 1) :
     ∃ (d : ℕ) (sd : SchmidtDecomposition d H_S H_E),
       sd.toState = Ψ := by
   sorry
-  -- SORRY STATUS: existence of Schmidt decomposition
-  -- DIFFICULTY: Hard (estimated 200-300 lines)
-  -- STRATEGY: The infrastructure is in place. The remaining steps are:
-  --   1. Define T = tensorToLinearMap bE bS Ψ (done above)
-  --   2. T†T is symmetric (Mathlib: isSymmetric_adjoint_comp_self)
-  --   3. Eigendecompose T†T: eigenvalues μ_k ≥ 0 (eigenvalues_gram_nonneg)
-  --      and eigenvectors v_k form an ONB (eigenvectorBasis)
-  --   4. T-images are orthogonal (inner_gram_eigenvectors):
-  --      ⟨T(v_j), T(v_k)⟩ = μ_k · δ_{jk}
-  --   5. For nonzero μ_k: define s_k = T(v_k)/√μ_k (orthonormal by step 4)
-  --   6. For zero μ_k: extend to an orthonormal set using
-  --      Orthonormal.exists_orthonormalBasis_extension_of_card_eq
-  --   7. Set d = min(finrank H_S, finrank H_E), coefficients = √μ_k
-  --   8. Prove reconstruction via basis-independence of tensorToLinearMap:
-  --      Ψ = Σ_k T(v_k) ⊗ₜ v_k (needs inner product extensionality
-  --      via TensorProduct.ext_iff_inner_left)
-  --   9. Prove normalization: Σ μ_k = ‖Ψ‖² = 1
-  -- BLOCKERS: Steps 6 and 8 require substantial Lean infrastructure.
-  --   Step 6 needs orthonormal set extension in finite dim (available
-  --   in Mathlib but needs careful index management).
-  --   Step 8 needs proving tensorToLinearMap is basis-independent
-  --   (the map T_Ψ depends on bE but its action on H_E vectors doesn't).
+  -- SORRY STATUS: Schmidt decomposition existence
+  -- DIFFICULTY: Hard (estimated 150-200 lines)
+  -- STRATEGY: The proof infrastructure is in place (see docstring above).
+  --   Steps 1-5 are proved as helper lemmas in this file.
+  --   The remaining formalization work:
+  --   (a) Construct system_basis: for μ_k > 0, use s_k = T(vb_k)/√μ_k.
+  --       For μ_k = 0, extend to ONB using
+  --       Orthonormal.exists_orthonormalBasis_extension_of_card_eq.
+  --       Careful Fintype index management needed (Fin-based partitioning).
+  --   (b) Apply basis independence (tensorToLinearMap_basis_indep) to get
+  --       Ψ = Σ_k T(vb_k) ⊗ₜ vb_k from tensorToLinearMap_reconstruction.
+  --   (c) Show T(vb_k) = √μ_k • s_k by construction (for μ_k > 0) and
+  --       T(vb_k) = 0 (for μ_k = 0, since ‖T(vb_k)‖² = μ_k = 0).
+  --   (d) Combine (b) and (c): Ψ = Σ_k √μ_k • s_k ⊗ₜ vb_k = sd.toState.
+  --   (e) Prove normalization: Σ (√μ_k)² = Σ μ_k = ‖Ψ‖² = 1.
+  -- BLOCKERS:
+  --   - tensorToLinearMap_basis_indep (sorry'd above, medium difficulty)
+  --   - gram_eigenvalue_sum_eq_norm_sq (sorry'd above, medium difficulty)
+  --   - Orthonormal set extension (available in Mathlib but index-heavy)
   -- REFERENCE: Nielsen & Chuang (2000), Theorem 2.7
-  -- DEPENDENCIES: None (all Mathlib deps are available)
 
 /-! ## Part III: Envariance and Equal Coefficients -/
 
