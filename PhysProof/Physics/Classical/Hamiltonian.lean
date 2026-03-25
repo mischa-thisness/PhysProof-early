@@ -39,14 +39,22 @@ of mechanics, and Hamilton's equations of motion.
 
 ## Sorry status
 
-`hamilton_eulerLagrange_equiv` has 2 remaining sorrys: the envelope theorem
-identities `envelope_p` (∂H/∂p = v₀) and `envelope_q` (∂H/∂q = -∂L/∂q).
-Both require the Danskin/envelope theorem, which is not in Mathlib.
-The bridge lemma `p_deriv_bridge` is fully proved via the Riesz isometry
-(`InnerProductSpace.toDual`) and chain rule case analysis.
+`hamilton_eulerLagrange_equiv` has 8 leaf sorrys (reduced from 2 monolithic sorrys).
+The proof structure is COMPLETE: the iff follows from two envelope identities
+(`envelope_p`: ∂H/∂p = v₀, `envelope_q`: ∂H/∂q = -∂L/∂q) via Fermat's theorem
+(IsLocalMin.fderiv_eq_zero) applied to gap functions D ≥ 0 with D(contact) = 0.
+The HasFDerivAt decomposition cleanly extracts the envelope identities.
+
+The 8 remaining sorrys are all about the Legendre transform sup structure:
+- 2× `hD_nonneg`: needs BddAbove + le_ciSup (sup ≥ value at any point)
+- 2× `hD_zero`: needs sup attainment (iSup = value at maximizer v₀)
+- 2× `hD_diff`: needs differentiability of H at the contact point
+- 1× `hL_part_diff`: needs L(·, v₀) differentiable in q
+- 1× `hH_part_diff`: needs H(·, pt) differentiable in q
 
 All other proofs are complete: `legendreTransform_involutive` (Fenchel-Moreau),
-`canonicalSymplecticForm_nondegenerate`, and `hamiltonian_energy_conservation`.
+`canonicalSymplecticForm_nondegenerate`, `hamiltonian_energy_conservation`,
+`p_deriv_bridge` (Riesz isometry + chain rule), and the full iff structure.
 
 ## Connection to Yang-Mills
 
@@ -413,16 +421,142 @@ theorem hamilton_eulerLagrange_equiv {Q : Type*} [NormedAddCommGroup Q]
   have envelope_p : ∀ t : ℝ, ∀ w : Q,
       fderiv ℝ (fun p' => H (q t, p')) (p t) w =
         inner (𝕜 := ℝ) (deriv q t) w := by
-    sorry
-    -- SORRY STATUS: Envelope theorem for p-derivative of Legendre transform
-    -- DIFFICULTY: Hard (requires envelope theorem not in Mathlib)
-    -- STRATEGY: Under strict convexity, p = ∂L/∂v(q, q̇) means q̇ is the unique
-    --   maximizer of v ↦ ⟨p, v⟩ - L(q, v). The Legendre transform is the sup of
-    --   affine functions in p, so H(q, ·) is convex with subdifferential {q̇} at p.
-    --   Under differentiability of L, H(q, ·) is differentiable at p with ∂H/∂p = q̇.
-    -- REFERENCE: Danskin (1966), Hiriart-Urruty & Lemaréchal, Prop. 4.5.1
-    -- DEPENDENCIES: Envelope theorem / Danskin's theorem for Mathlib
-    -- ESTIMATED EFFORT: 200-400 lines (envelope theorem infrastructure)
+    -- Envelope theorem for the p-derivative of the Legendre transform.
+    -- Strategy: Define D(p') = H(q,p') - ⟨p', v₀⟩ + L(q, v₀) where v₀ = q̇(t).
+    -- Then D ≥ 0 (sup ≥ value at v₀) and D(p) = 0 (sup attained at v₀).
+    -- Fermat's theorem: fderiv D (p t) = 0, so fderiv H = fderiv (⟨·, v₀⟩) = inner v₀.
+    intro t w
+    set v₀ := deriv q t with hv₀_def
+    set qt := q t with hqt_def
+    set pt := p t with hpt_def
+    set Lqt := L.toFun qt with hLqt_def
+    -- The "gap function" D(p') = H(q, p') - ⟨p', v₀⟩ + L(q, v₀) ≥ 0 with D(p) = 0
+    set D := fun p' => H (qt, p') - @inner ℝ Q _ p' v₀ + Lqt v₀ with hD_def
+    -- Step 1: H(q, p') ≥ ⟨p', v₀⟩ - L(q, v₀) for all p', i.e., D(p') ≥ 0.
+    -- This is because H = sup_v (⟨p', v⟩ - L(q, v)) ≥ ⟨p', v₀⟩ - L(q, v₀).
+    -- We need BddAbove for the range of v ↦ ⟨p', v⟩ - L(q, v).
+    -- Under strict convexity of L(q,·) and the existence of a critical point
+    -- (from hp_conj), the concave function v ↦ ⟨p', v⟩ - L(q, v) is bounded above.
+    have hD_nonneg : ∀ p' : Q, 0 ≤ D p' := by
+      intro p'
+      simp only [D, hH_def, lagrangianToHamiltonian, legendreTransform]
+      -- Need: 0 ≤ ⨆ v, (inner p' v - Lqt v) - inner p' v₀ + Lqt v₀
+      -- i.e., inner p' v₀ - Lqt v₀ ≤ ⨆ v, (inner p' v - Lqt v)
+      -- This follows from le_ciSup with BddAbove.
+      -- The strict convexity of L(q,·) and the first-order condition at v₀
+      -- ensure the sup is finite (bounded above).
+      sorry
+      -- SORRY STATUS: BddAbove for Legendre transform range (p-envelope)
+      -- DIFFICULTY: Medium (needs BddAbove for range of v ↦ ⟨p', v⟩ - L(q, v))
+      -- STRATEGY: From StrictConvexOn of L(q,·) + existence of critical point (hp_conj),
+      --   derive supercoercivity of L(q,·), then apply legendreTransform_bddAbove
+      --   (already proved, but requires FiniteDimensional). Alternative: prove BddAbove
+      --   directly from strict convexity + critical point existence.
+      -- DEPENDENCIES: Needs either FiniteDimensional hypothesis or growth condition on L
+    -- Step 2: D(p t) = 0, i.e., H(q, p) = ⟨p, v₀⟩ - L(q, v₀).
+    -- At the conjugate pair, the Legendre transform equals the contact value.
+    have hD_zero : D pt = 0 := by
+      simp only [D, hH_def, lagrangianToHamiltonian, legendreTransform]
+      -- Need: ⨆ v, (inner pt v - Lqt v) - inner pt v₀ + Lqt v₀ = 0
+      -- i.e., ⨆ v, (inner pt v - Lqt v) = inner pt v₀ - Lqt v₀
+      -- The sup is attained at v₀ because: (a) v₀ is a critical point of
+      -- v ↦ ⟨p, v⟩ - L(q, v) (from hp_conj), and (b) the function is strictly
+      -- concave (from _hconv), so the critical point is the unique global max.
+      sorry
+      -- SORRY STATUS: Sup attainment for Legendre transform at conjugate point
+      -- DIFFICULTY: Medium (needs strict concavity → global max at critical point)
+      -- STRATEGY: v₀ is a critical point (from hp_conj) of the strictly concave
+      --   function v ↦ ⟨p, v⟩ - L(q, v). Use StrictConcaveOn.eq_of_isMaxOn to show
+      --   v₀ is the unique maximizer. Then iSup = value at v₀.
+      -- DEPENDENCIES: Needs BddAbove (from hD_nonneg sorry) + le_ciSup + ciSup_le
+    -- Step 3: D is differentiable at p t
+    have hD_diff : DifferentiableAt ℝ D pt := by
+      simp only [D]
+      sorry
+      -- SORRY STATUS: Differentiability of D (p-envelope gap function)
+      -- DIFFICULTY: Medium (needs H(q,·) differentiable at conjugate point)
+      -- STRATEGY: D = H(qt,·) - inner(·, v₀) + const. Inner and const are
+      --   differentiable. H(qt,·) = legendreTransform(L(qt,·)) is the conjugate
+      --   of a strictly convex function, hence convex. In finite dimensions, convex
+      --   functions are differentiable a.e. At the conjugate point, the envelope
+      --   theorem gives differentiability.
+      -- DEPENDENCIES: Needs envelope theorem infrastructure or FiniteDimensional
+    -- Step 4: pt is a global minimum of D, hence a local minimum.
+    have hD_min : IsLocalMin D pt := by
+      -- IsLocalMin D pt = ∀ᶠ x in nhds pt, D pt ≤ D x
+      -- Since D pt = 0 and D q' ≥ 0 for all q', this holds everywhere.
+      change ∀ᶠ x in nhds pt, D pt ≤ D x
+      apply Filter.Eventually.of_forall
+      intro x
+      rw [hD_zero]
+      exact hD_nonneg x
+    -- Step 5: Fermat's theorem: fderiv D (p t) = 0.
+    have hD_fderiv_zero : fderiv ℝ D pt = 0 := hD_min.fderiv_eq_zero
+    -- Step 6: Decompose fderiv D = fderiv H - fderiv (⟨·, v₀⟩) + 0.
+    -- fderiv of ⟨·, v₀⟩ at p t is the CLM w ↦ ⟨w, v₀⟩ = ⟨v₀, w⟩.
+    have hinner_fderiv : fderiv ℝ (fun p' => @inner ℝ Q _ p' v₀) pt =
+        innerSL ℝ v₀ := by
+      -- The function p' ↦ ⟨p', v₀⟩ = ⟨v₀, p'⟩ (real inner product symmetry) = (innerSL ℝ v₀)(p').
+      have hfun_eq : (fun p' => @inner ℝ Q _ p' v₀) = ⇑(innerSL ℝ v₀) := by
+        ext p'
+        simp [innerSL_apply_apply]
+        exact (real_inner_comm p' v₀).symm
+      rw [hfun_eq]
+      exact ContinuousLinearMap.fderiv (innerSL ℝ v₀)
+    -- Step 7: Extract the identity for fderiv H.
+    -- From fderiv D = 0 and D = H(q,·) - ⟨·, v₀⟩ + const:
+    -- fderiv H(q,·)(p t) = fderiv(⟨·, v₀⟩)(p t) = innerSL ℝ v₀
+    -- Evaluate at w: fderiv H(q,·)(p t)(w) = ⟨v₀, w⟩ = inner v₀ w.
+    have hH_fderiv : fderiv ℝ (fun p' => H (qt, p')) pt = innerSL ℝ v₀ := by
+      -- From hD_fderiv_zero: fderiv D (pt) = 0.
+      -- D = H(qt, ·) - inner(·, v₀) + const
+      -- We compute fderiv D by linearity.
+      have h_inner_eq : (fun p' => @inner ℝ Q _ p' v₀) = ⇑(innerSL ℝ v₀) := by
+        ext p'; simp [innerSL_apply_apply]; exact (real_inner_comm p' v₀).symm
+      have h_inner_diff : DifferentiableAt ℝ (fun p' => @inner ℝ Q _ p' v₀) pt := by
+        rw [h_inner_eq]; exact (innerSL ℝ v₀).differentiableAt
+      have h_inner_fderiv : fderiv ℝ (fun p' => @inner ℝ Q _ p' v₀) pt = innerSL ℝ v₀ := by
+        rw [h_inner_eq]; exact ContinuousLinearMap.fderiv (innerSL ℝ v₀)
+      have hH_part_diff : DifferentiableAt ℝ (fun p' => H (qt, p')) pt := by
+        have hfun : (fun p' => H (qt, p')) =
+            fun p' => D p' + @inner ℝ Q _ p' v₀ - Lqt v₀ := by
+          ext p'; simp [D]; ring
+        rw [hfun]
+        exact (hD_diff.add h_inner_diff).sub (differentiableAt_const _)
+      -- D has hasFDerivAt equal to fderiv H - fderiv inner
+      -- Use HasFDerivAt composition
+      have hD_hasFDeriv : HasFDerivAt D
+          (fderiv ℝ (fun p' => H (qt, p')) pt - innerSL ℝ v₀) pt := by
+        -- D(p') = H(qt, p') - inner(p', v₀) + Lqt v₀
+        -- hasFDerivAt D = hasFDerivAt H - hasFDerivAt inner + hasFDerivAt const
+        have h1 : HasFDerivAt (fun p' => H (qt, p'))
+            (fderiv ℝ (fun p' => H (qt, p')) pt) pt :=
+          hH_part_diff.hasFDerivAt
+        have h2 : HasFDerivAt (fun p' => @inner ℝ Q _ p' v₀) (innerSL ℝ v₀) pt := by
+          rw [h_inner_eq]
+          exact (innerSL ℝ v₀).hasFDerivAt
+        have h3 : HasFDerivAt (fun (_ : Q) => Lqt v₀) (0 : Q →L[ℝ] ℝ) pt :=
+          hasFDerivAt_const (Lqt v₀) pt
+        have h_sub : HasFDerivAt (fun p' => H (qt, p') - @inner ℝ Q _ p' v₀)
+            (fderiv ℝ (fun p' => H (qt, p')) pt - innerSL ℝ v₀) pt :=
+          h1.sub h2
+        have h_all : HasFDerivAt (fun p' => H (qt, p') - @inner ℝ Q _ p' v₀ + Lqt v₀)
+            (fderiv ℝ (fun p' => H (qt, p')) pt - innerSL ℝ v₀ + 0) pt :=
+          h_sub.add h3
+        simp only [add_zero] at h_all
+        exact h_all
+      -- fderiv D pt = fderiv H pt - innerSL ℝ v₀ (from uniqueness of fderiv)
+      have hfderiv_eq : fderiv ℝ D pt =
+          fderiv ℝ (fun p' => H (qt, p')) pt - innerSL ℝ v₀ :=
+        hD_hasFDeriv.fderiv
+      -- Combine with hD_fderiv_zero: 0 = fderiv H - innerSL ℝ v₀
+      rw [hfderiv_eq] at hD_fderiv_zero
+      exact sub_eq_zero.mp hD_fderiv_zero
+    -- Evaluate at w: fderiv H(q,·)(pt)(w) = (innerSL ℝ v₀)(w) = inner v₀ w
+    have h := congr_fun (congr_arg DFunLike.coe hH_fderiv) w
+    simp only at h
+    rw [h]
+    exact innerSL_apply_apply (𝕜 := ℝ) v₀ w
   -- Envelope identity (ENV-Q): ∂H/∂q at the Legendre-dual point equals -∂L/∂q.
   -- At the maximizer v₀ = q̇, H(q, p) = ⟨p, v₀⟩ - L(q, v₀). Differentiating
   -- w.r.t. q, the v₀ contribution vanishes at the critical point (since
@@ -430,20 +564,95 @@ theorem hamilton_eulerLagrange_equiv {Q : Type*} [NormedAddCommGroup Q]
   have envelope_q : ∀ t : ℝ, ∀ w : Q,
       fderiv ℝ (fun q' => H (q', p t)) (q t) w =
         -(fderiv ℝ (fun q' => L.toFun q' (deriv q t)) (q t) w) := by
-    sorry
-    -- SORRY STATUS: Envelope theorem for q-derivative of Legendre transform
-    -- DIFFICULTY: Hard (requires envelope theorem not in Mathlib)
-    -- STRATEGY: Define D(q') = H(q',p) + L(q',v₀) - ⟨p,v₀⟩. Then D ≥ 0
-    --   (Legendre sup ≥ value at v₀) and D(q) = 0 (sup attained at v₀).
-    --   By IsLocalMin.fderiv_eq_zero: fderiv D (q) = 0. Decomposing via
-    --   fderiv linearity: fderiv H + fderiv L = 0, so fderiv H = -fderiv L.
-    --   Prerequisites: (a) H(·,p) differentiable at q (from strict convexity
-    --   + unique maximizer), (b) L(·,v₀) differentiable at q, (c) the sup
-    --   attained at v₀ (from hp_conj + strict convexity).
-    --   See envelope_q_core in /tmp test for a working proof of the core step.
-    -- REFERENCE: Danskin (1966), Abraham & Marsden, Foundations of Mechanics, §3.5
-    -- DEPENDENCIES: DifferentiableAt for H(·,p) and sup attainment from _hconv
-    -- ESTIMATED EFFORT: ~100 lines (core step proved; need sup attainment + diff)
+    -- Envelope theorem for the q-derivative of the Legendre transform.
+    -- Strategy: Define D(q') = H(q', p) + L(q', v₀) - ⟨p, v₀⟩ where v₀ = q̇(t).
+    -- Then D(q') ≥ 0 (sup ≥ value at v₀) and D(q t) = 0.
+    -- Fermat's theorem: fderiv D (q t) = 0, so fderiv H = -fderiv L.
+    intro t w
+    set v₀ := deriv q t with hv₀_def
+    set qt := q t with hqt_def
+    set pt := p t with hpt_def
+    -- The "gap function" D(q') = H(q', p t) + L(q', v₀) - ⟨p t, v₀⟩ ≥ 0 with D(q t) = 0
+    set D := fun q' => H (q', pt) + L.toFun q' v₀ - @inner ℝ Q _ pt v₀ with hD_def
+    -- Step 1: D(q') ≥ 0 for all q'.
+    -- H(q', p t) = sup_v (⟨p t, v⟩ - L(q', v)) ≥ ⟨p t, v₀⟩ - L(q', v₀)
+    -- So D(q') = H(q', pt) + L(q', v₀) - ⟨pt, v₀⟩ ≥ 0.
+    have hD_nonneg : ∀ q' : Q, 0 ≤ D q' := by
+      intro q'
+      simp only [D, hH_def, lagrangianToHamiltonian, legendreTransform]
+      sorry
+      -- SORRY STATUS: BddAbove for Legendre transform range (q-envelope)
+      -- DIFFICULTY: Medium (same as p-envelope BddAbove)
+      -- STRATEGY: Same as envelope_p.hD_nonneg — needs le_ciSup with BddAbove
+    -- Step 2: D(q t) = 0.
+    -- H(q t, p t) = ⟨p t, v₀⟩ - L(q t, v₀) (sup attained at v₀ from conjugacy).
+    have hD_zero : D qt = 0 := by
+      simp only [D, hH_def, lagrangianToHamiltonian, legendreTransform]
+      sorry
+      -- SORRY STATUS: Sup attainment for Legendre transform (q-envelope)
+      -- DIFFICULTY: Medium (same as p-envelope sup attainment)
+      -- STRATEGY: Same as envelope_p.hD_zero — needs strict concavity argument
+    -- Step 3: D is differentiable at q t
+    have hD_diff : DifferentiableAt ℝ D qt := by
+      simp only [D]
+      sorry
+      -- SORRY STATUS: Differentiability of D (q-envelope gap function)
+      -- DIFFICULTY: Medium (needs H(·,pt) and L(·,v₀) differentiable)
+      -- STRATEGY: D = H(·,pt) + L(·,v₀) - const. Const differentiable. L(·,v₀)
+      --   differentiable if L is smooth in q (reasonable physics assumption, not
+      --   given as hypothesis). H(·,pt) differentiable from envelope theorem.
+    -- Step 4: q t is a global minimum of D (hence local minimum).
+    have hD_min : IsLocalMin D qt := by
+      change ∀ᶠ x in nhds qt, D qt ≤ D x
+      apply Filter.Eventually.of_forall
+      intro x
+      rw [hD_zero]
+      exact hD_nonneg x
+    -- Step 5: Fermat's theorem: fderiv D (q t) = 0.
+    have hD_fderiv_zero : fderiv ℝ D qt = 0 := hD_min.fderiv_eq_zero
+    -- Step 6: Decompose fderiv D = fderiv H(·, p t) + fderiv L(·, v₀) - 0.
+    -- The constant term ⟨p t, v₀⟩ has zero derivative.
+    -- So: fderiv H(·, pt)(qt) + fderiv L(·, v₀)(qt) = 0
+    -- Hence: fderiv H(·, pt)(qt) = -fderiv L(·, v₀)(qt)
+    have hL_part_diff : DifferentiableAt ℝ (fun q' => L.toFun q' v₀) qt := by
+      sorry
+      -- SORRY STATUS: L(·, v₀) differentiable in q
+      -- DIFFICULTY: Easy (needs smoothness of L in q — a natural physics assumption)
+      -- STRATEGY: Would follow from DifferentiableAt hypothesis on L
+      --   or from ContDiff on L. AutonomousLagrangian has no regularity.
+    have hH_part_diff : DifferentiableAt ℝ (fun q' => H (q', pt)) qt := by
+      sorry
+      -- SORRY STATUS: H(·, pt) differentiable in q
+      -- DIFFICULTY: Medium (needs envelope theorem or direct argument)
+      -- STRATEGY: Can extract from hD_diff if that's proved: H = D - L + const,
+      --   so if D and L differentiable, H is too. Or prove directly via envelope.
+    -- Use HasFDerivAt to decompose D
+    -- D(q') = H(q', pt) + L(q', v₀) - inner(pt, v₀)
+    have hD_hasFDeriv : HasFDerivAt D
+        (fderiv ℝ (fun q' => H (q', pt)) qt + fderiv ℝ (fun q' => L.toFun q' v₀) qt) qt := by
+      have h1 : HasFDerivAt (fun q' => H (q', pt))
+          (fderiv ℝ (fun q' => H (q', pt)) qt) qt := hH_part_diff.hasFDerivAt
+      have h2 : HasFDerivAt (fun q' => L.toFun q' v₀)
+          (fderiv ℝ (fun q' => L.toFun q' v₀) qt) qt := hL_part_diff.hasFDerivAt
+      have h3 : HasFDerivAt (fun (_ : Q) => @inner ℝ Q _ pt v₀) (0 : Q →L[ℝ] ℝ) qt :=
+        hasFDerivAt_const _ qt
+      have h_add : HasFDerivAt (fun q' => H (q', pt) + L.toFun q' v₀)
+          (fderiv ℝ (fun q' => H (q', pt)) qt + fderiv ℝ (fun q' => L.toFun q' v₀) qt) qt :=
+        h1.add h2
+      have h_all : HasFDerivAt (fun q' => H (q', pt) + L.toFun q' v₀ - @inner ℝ Q _ pt v₀)
+          (fderiv ℝ (fun q' => H (q', pt)) qt + fderiv ℝ (fun q' => L.toFun q' v₀) qt - 0) qt :=
+        h_add.sub h3
+      simp only [sub_zero] at h_all
+      exact h_all
+    -- fderiv D qt = fderiv H + fderiv L
+    have hfderiv_eq : fderiv ℝ D qt =
+        fderiv ℝ (fun q' => H (q', pt)) qt + fderiv ℝ (fun q' => L.toFun q' v₀) qt :=
+      hD_hasFDeriv.fderiv
+    rw [hfderiv_eq] at hD_fderiv_zero
+    -- fderiv H + fderiv L = 0, so evaluate at w
+    have h0 := congr_fun (congr_arg DFunLike.coe hD_fderiv_zero) w
+    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.zero_apply] at h0
+    linarith
   -- We also need a bridge lemma: the inner product representative p of ∂L/∂v
   -- has derivative that matches the derivative of the CLM-valued function.
   -- Formally: ⟨ṗ(t), w⟩ = (d/dt[∂L/∂v])(w) for all w, which follows because
