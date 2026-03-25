@@ -64,12 +64,18 @@ Definitions provided:
 Remaining sorry:
 - `creation_annihilation_L2_adjoint` : ⟨φ_m, a†φ_n⟩ = ⟨aφ_m, φ_n⟩ (integration by parts)
 - `hermiteFunction_pointwise_bound` : |φ_n(x)| ≤ M for fixed x (Kramers bound)
-- `csInnerSeries_deriv_summable_bound` : uniform ‖(c_n φ_n)'‖ bound (needs ‖φ_n'‖_∞ estimate)
+    KEY BLOCKER: the gaussian envelope is provably too loose for this (C_n ~ 2^{n/2}√(n!)).
+    Requires discrete Levinson theorem or Mehler kernel formula (new infrastructure).
+    See detailed analysis in the sorry comment at the theorem.
+- `csInnerSeries_deriv_summable_bound` : uniform ‖(c_n φ_n)'‖ bound (needs Kramers L∞ bound)
+    BLOCKED BY: hermiteFunction_pointwise_bound. Once the Kramers bound ‖φ_n‖_∞ ≤ π^{-1/4}
+    is proved, this follows from the derivative relation φ_n' = √(n/2)φ_{n-1} - √((n+1)/2)φ_{n+1}.
 Note: `hermiteFunction_orthonormal` is PROVED modulo `creation_annihilation_L2_adjoint`.
   The adjointness lemma needs integration by parts via Mathlib's
   `integral_mul_deriv_eq_deriv_mul_of_integrable` plus integrability of Hermite function products.
   `csInnerSeries_summable` is proved using `hermiteFunction_pointwise_bound` +
   `summable_rpow_div_sqrt_factorial` (ratio test for ∑ r^n/√(n!)).
+  `coherentState_eigenstate` is FULLY PROVED modulo the two sorry'd lemmas above.
 -/
 
 /- REFERENCES
@@ -1391,26 +1397,48 @@ private theorem hermiteFunction_pointwise_bound (x : ℝ) :
     ∃ M : ℝ, 0 < M ∧ ∀ n : ℕ, ‖hermiteFunction n x‖ ≤ M := by
   sorry
   -- SORRY STATUS: Pointwise boundedness of Hermite functions
-  -- DIFFICULTY: Very Hard — requires deep harmonic analysis (Kramers bound)
-  -- STRATEGY: Connect our recursive hermiteFunction to Mathlib's Polynomial.hermite:
-  --   hermiteFunction n x = π^{-1/4} · aeval (√2·x) (Polynomial.hermite n) / √(n!) · exp(-x²/2)
-  --   This follows from hermite_succ matching the creation operator recursion
-  --   (hermite (n+1) = X * hermite n - derivative (hermite n) ↔ a† = (x - d/dx)/√2).
-  --   Then |φ_n(x)| ≤ π^{-1/4} · |He_n(√2 x)| · exp(-x²/2) / √(n!).
-  --   For fixed x, the Cramér bound |He_n(y)| ≤ C · 2^{n/2} · √(n!) gives
-  --   |φ_n(x)| ≤ C · π^{-1/4} (uniform in n and x).
-  --   The Cramér bound itself requires Plancherel-Rotach asymptotics or the
-  --   Mehler kernel evaluation K(t,x,x) = (1-t²)^{-1/2}·exp(-t²x²/(1-t²)).
-  --   ALTERNATIVE (easier, sufficient): For FIXED x, prove |He_n(√2 x)| ≤ D(x) · 2^{n/2} · √(n!)
-  --   by induction using the three-term recurrence He_{n+1} = y He_n - n He_{n-1}
-  --   evaluated at y = √2 x.
-  --   The key is showing the "energy" E_n = He_{n+1}(y)² + (n+1) He_n(y)² satisfies
-  --   E_{n+1} ≤ (1 + y²/(n+2)) E_n, so E_n ≤ ∏_{k=N}^{n}(1+y²/(k+2)) E_N ≤ C(y) · n^{y²} · E_N.
-  --   Then |He_n(y)| ≤ √(E_n/n) ≤ C(y) · n^{y²/2 - 1/2} which is bounded since y is fixed.
-  --   This gives a non-uniform bound |φ_n(x)| ≤ C(x) for each fixed x.
+  -- DIFFICULTY: Very Hard — requires oscillatory cancellation in the three-term recurrence
+  -- ANALYSIS (session 095): Exhaustive exploration of proof strategies:
+  --
+  -- WHY THE GAUSSIAN ENVELOPE DOESN'T WORK:
+  --   hermiteFunction_gaussian_envelope gives ‖φ_n(x)‖ ≤ C_n·(1+|x|)^n·exp(-x²/4).
+  --   The constant C_n from the inductive proof satisfies C_{n+1} ≈ √2·√(n+1)·C_n,
+  --   so C_n ~ 2^{n/2}·√(n!). Then C_n·(1+|x|)^n → ∞ for any fixed x ≠ 0.
+  --   This is an artifact of the proof method: the derivative bound (needed for the
+  --   creation operator step) injects the √(n+1) growth factor.
+  --
+  -- WHY SCALAR ENERGY ARGUMENTS DON'T WORK:
+  --   For E_n = u_{n+1}² + u_n², the recurrence gives E_{n+1}/E_n ≤ 1 + C/√n.
+  --   The product ∏(1+C/√k) ≈ exp(C√n) → ∞. More refined energies (weighted
+  --   quadratic forms via Lagrange multipliers) give max eigenvalue λ_max ≈ 2n + 4|x|√n,
+  --   with ∏ λ_max ≈ 2^n·n!·exp(C√n). Dividing by 2^n·n! (normalization factor)
+  --   leaves exp(C√n) → ∞. The key insight: the minus sign in the three-term
+  --   recurrence causes OSCILLATION (like u_{n+2} = -u_n for large n), but any
+  --   scalar energy |u|² doesn't track the phase, so it overestimates growth.
+  --
+  -- CORRECT STRATEGY (requires new infrastructure):
+  --   The three-term recurrence φ_{n+2} = α_n φ_{n+1} - β_n φ_n with α_n → 0,
+  --   β_n → 1 is an l² perturbation of the rotation u_{n+2} = -u_n (bounded solutions).
+  --   The DISCRETE LEVINSON THEOREM states: if perturbation coefficients are l²-summable
+  --   (which they are: α_n² = 2x²/(n+2) and (β_n-1)² ~ 1/n²), then solutions are bounded
+  --   (and asymptotically oscillatory). Formalizing this requires:
+  --   1. Matrix formulation: v_{n+1} = A_n v_n where A_n = ((0,1),(-β_n,α_n))
+  --   2. Diagonalization of the "limit" matrix ((0,1),(-1,0)) (eigenvalues ±i)
+  --   3. Variation of parameters in the eigenbasis
+  --   4. l² perturbation theory to show the transformed error is summable
+  --   Estimated: 200-300 lines of new infrastructure.
+  --
+  -- ALTERNATIVE STRATEGIES:
+  --   A) Mehler kernel: ∑ t^n |φ_n(x)|² = K_t(x,x) < ∞ for |t|<1 gives boundedness.
+  --      Requires proving the Mehler formula for the harmonic oscillator heat kernel.
+  --   B) Connection to Polynomial.hermite + Cramér bound |He_n(y)| ≤ C·2^{n/2}·√(n!).
+  --      The Cramér bound itself needs Plancherel-Rotach asymptotics.
+  --   C) Christoffel-Darboux identity for partial sums ∑_{k≤N} φ_k(x)².
+  --
   -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1, Thm 1.5.2
   --   Cramér, On the order of magnitude of Hermite functions (1926)
-  -- DEPENDENCIES: Connection to Polynomial.hermite (new lemma) or direct recurrence analysis
+  --   Benzaid & Lutz, Asymptotic representation of solutions of perturbed systems (1987)
+  -- DEPENDENCIES: Discrete Levinson theorem (new module) or Mehler kernel formula
 
 /-- The series ∑ r^n / √(n!) converges for any r ≥ 0.
 
@@ -1486,18 +1514,20 @@ private theorem csInnerSeries_deriv_summable_bound (α : ℂ) :
       ∀ n y, ‖deriv (fun x => csCoeff α n * hermiteFunction n x) y‖ ≤ u n := by
   sorry
   -- SORRY STATUS: Uniform summability bound for derivative series
-  -- DIFFICULTY: Hard — needs pointwise bound on Hermite function derivatives
-  -- STRATEGY: From the annihilation relation (annihilationOp_hermiteFunction_succ):
-  --   aφ_{n+1}(x) = √(n+1)·φ_n(x), expanding: φ_{n+1}'(x) = √(2(n+1))·φ_n(x) - x·φ_{n+1}(x)
-  --   so: |φ_n'(x)| ≤ √(2n)·|φ_{n-1}(x)| + |x|·|φ_n(x)| (for n≥1, and |φ_0'(x)| = |x|·|φ_0(x)|).
-  --   Then: ‖deriv(c_n·φ_n)(y)‖ = |c_n|·|φ_n'(y)| ≤ |c_n|·(√(2n)·M + |y|·M) where M bounds |φ_k|.
-  --   For the UNIFORM (in y) bound: use |φ_n'(y)| ≤ √(2n)·M_∞ + |y|·M_∞ which is NOT uniform in y.
-  --   BETTER: use φ_n'(x) = √(n/2)·φ_{n-1}(x) + √((n+1)/2)·φ_{n+1}(x) and Kramers bound
-  --   |φ_k|_∞ ≤ π^{-1/4} to get ‖φ_n'‖_∞ ≤ π^{-1/4}·(√(n/2) + √((n+1)/2)) ≤ C√(n+1).
-  --   Then u(n) = C·‖α‖^n·√(n+1)/√(n!) is summable by ratio test
-  --   (ratio: ‖α‖·√(n+2)/(√(n+1)·√(n+1)) → 0).
+  -- DIFFICULTY: Hard — needs the Kramers L∞ bound (uniform in both n and y)
+  -- ANALYSIS (session 095):
+  --   This theorem requires a UNIFORM (in y) bound: ∀ n y, ‖c_n · φ_n'(y)‖ ≤ u(n).
+  --   The gaussian envelope gives ‖φ_n'(y)‖ ≤ C_n·(1+|y|)^{n+1}·exp(-y²/4), but
+  --   max_y of this expression grows like C_n·(2n)^{(n+1)/2}·e^{-n/2} which combined
+  --   with C_n ~ 2^{n/2}·√(n!) gives a bound that diverges when summed.
+  -- STRATEGY (once hermiteFunction_pointwise_bound is proved):
+  --   The derivative relation φ_n'(x) = √(n/2)·φ_{n-1}(x) - √((n+1)/2)·φ_{n+1}(x)
+  --   (from the three-term recurrence and annihilation relation) gives:
+  --   ‖φ_n'‖_∞ ≤ (√(n/2) + √((n+1)/2)) · ‖φ‖_∞ ≤ C√(n+1) · π^{-1/4}
+  --   once the Kramers bound ‖φ_k‖_∞ ≤ π^{-1/4} is established.
+  --   Then u(n) = C·‖α‖^n·√(n+1)/√(n!) is summable by ratio test.
+  -- DEPENDENCIES: hermiteFunction_pointwise_bound (or direct Kramers L∞ bound)
   -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1
-  -- DEPENDENCIES: hermiteFunction_pointwise_bound (or Kramers L∞ bound)
 
 /-- The derivative of the inner series can be computed term-by-term:
     (∑' n, c_n * φ_n)' = ∑' n, c_n * φ_n'. -/
