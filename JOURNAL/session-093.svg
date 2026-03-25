@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <radialGradient id="gapGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8879d2" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#8879d2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="proofGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f777cd" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#e54cb2" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#e54cb2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lvlGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e54cb2" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#e54cb2" stop-opacity="0.7"/>
+      <stop offset="85%" stop-color="#e54cb2" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#e54cb2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lvlDim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e54cb2" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#e54cb2" stop-opacity="0.45"/>
+      <stop offset="85%" stop-color="#e54cb2" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#e54cb2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vacGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f777cd" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#f777cd" stop-opacity="0.9"/>
+      <stop offset="85%" stop-color="#f777cd" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f777cd" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="blur5"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+    <style>
+      @keyframes breathe { 0%,100% { opacity:1 } 50% { opacity:0.6 } }
+      @keyframes breatheSlow { 0%,100% { opacity:1 } 50% { opacity:0.7 } }
+      @keyframes gapShimmer { 0%,100% { opacity:0.12 } 33% { opacity:0.2 } 66% { opacity:0.08 } }
+      @keyframes proofPulse { 0%,100% { r:3; opacity:0.9 } 50% { r:5; opacity:0.5 } }
+      @keyframes drift {
+        0% { transform:translateX(80px); opacity:0 }
+        5% { opacity:0.7 } 95% { opacity:0.7 }
+        100% { transform:translateX(820px); opacity:0 }
+      }
+      @keyframes textGlow { 0%,100% { opacity:0.5 } 50% { opacity:0.3 } }
+      @keyframes waveOsc { 0%,100% { transform:translateY(0) } 25% { transform:translateY(-4px) }
+        75% { transform:translateY(3px) } }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="500" fill="#08090f"/>
+
+  <!-- Faint grid -->
+  <g opacity="0.06">
+    <line x1="150" y1="0" x2="150" y2="500" stroke="#4ed94e" stroke-width="0.5"/>
+    <line x1="300" y1="0" x2="300" y2="500" stroke="#4ed94e" stroke-width="0.5"/>
+    <line x1="450" y1="0" x2="450" y2="500" stroke="#4ed94e" stroke-width="0.5"/>
+    <line x1="600" y1="0" x2="600" y2="500" stroke="#4ed94e" stroke-width="0.5"/>
+    <line x1="750" y1="0" x2="750" y2="500" stroke="#4ed94e" stroke-width="0.5"/>
+    <line x1="0" y1="80" x2="900" y2="80" stroke="#4ed94e" stroke-width="0.5"/>
+    <line x1="0" y1="160" x2="900" y2="160" stroke="#4ed94e" stroke-width="0.5"/>
+    <line x1="0" y1="240" x2="900" y2="240" stroke="#4ed94e" stroke-width="0.5"/>
+    <line x1="0" y1="320" x2="900" y2="320" stroke="#4ed94e" stroke-width="0.5"/>
+    <line x1="0" y1="400" x2="900" y2="400" stroke="#4ed94e" stroke-width="0.5"/>
+  </g>
+
+  <!-- Mass gap region -->
+  <ellipse cx="450" cy="367.5" rx="350" ry="62" fill="url(#gapGlow)"
+           style="animation: gapShimmer 7s ease-in-out infinite" filter="url(#blur8)"/>
+
+  <g opacity="0.06">
+    <path d="M80,362.5 Q250,352.5 450,367.5 Q650,382.5 820,362.5"
+          stroke="#8879d2" fill="none" stroke-width="1"
+          style="animation: waveOsc 8s ease-in-out infinite"/>
+    <path d="M80,375.5 Q200,385.5 400,372.5 Q600,362.5 820,375.5"
+          stroke="#8879d2" fill="none" stroke-width="0.7"
+          style="animation: waveOsc 6s ease-in-out infinite; animation-delay: -2s"/>
+  </g>
+
+  <line x1="80" y1="420" x2="820" y2="420" stroke="url(#vacGrad)" stroke-width="2.8"
+        style="animation: breatheSlow 8s ease-in-out infinite"/>
+  <line x1="80" y1="420" x2="820" y2="420" stroke="#f777cd" stroke-width="12"
+        opacity="0.12" filter="url(#blur5)"/>
+  <text x="35" y="424" font-family="monospace" font-size="10" fill="#f777cd" opacity="0.6">E&#x2080;</text>
+
+  <line x1="80" y1="315" x2="820" y2="315" stroke="url(#lvlGrad)" stroke-width="2"
+        style="animation: breathe 6s ease-in-out infinite; animation-delay: -1s"/>
+  <line x1="80" y1="315" x2="820" y2="315" stroke="#e54cb2" stroke-width="8"
+        opacity="0.08" filter="url(#blur3)"/>
+  <text x="35" y="319" font-family="monospace" font-size="10" fill="#e54cb2" opacity="0.5">E&#x2081;</text>
+
+  <line x1="80" y1="284" x2="820" y2="284" stroke="url(#lvlDim)" stroke-width="1.4"
+        opacity="0.58" style="animation: breathe 5.0s ease-in-out infinite; animation-delay: -2.6s"/>
+
+  <line x1="80" y1="264" x2="820" y2="264" stroke="url(#lvlDim)" stroke-width="1.3"
+        opacity="0.52" style="animation: breathe 5.5s ease-in-out infinite; animation-delay: -3.9s"/>
+
+  <line x1="80" y1="249" x2="820" y2="249" stroke="url(#lvlDim)" stroke-width="1.2"
+        opacity="0.46" style="animation: breathe 6.0s ease-in-out infinite; animation-delay: -5.2s"/>
+
+  <line x1="80" y1="237" x2="820" y2="237" stroke="url(#lvlDim)" stroke-width="1.1"
+        opacity="0.40" style="animation: breathe 6.5s ease-in-out infinite; animation-delay: -6.5s"/>
+
+  <line x1="80" y1="225" x2="820" y2="225" stroke="url(#lvlDim)" stroke-width="1.0"
+        opacity="0.34" style="animation: breathe 7.0s ease-in-out infinite; animation-delay: -0.8s"/>
+
+  <line x1="80" y1="213" x2="820" y2="213" stroke="url(#lvlDim)" stroke-width="0.9"
+        opacity="0.28" style="animation: breathe 7.5s ease-in-out infinite; animation-delay: -2.1s"/>
+
+  <line x1="80" y1="201" x2="820" y2="201" stroke="url(#lvlDim)" stroke-width="0.8"
+        opacity="0.25" style="animation: breathe 8.0s ease-in-out infinite; animation-delay: -3.4s"/>
+
+  <line x1="80" y1="189" x2="820" y2="189" stroke="url(#lvlDim)" stroke-width="0.7"
+        opacity="0.25" style="animation: breathe 8.5s ease-in-out infinite; animation-delay: -4.7s"/>
+
+  <line x1="80" y1="177" x2="820" y2="177" stroke="url(#lvlDim)" stroke-width="0.6"
+        opacity="0.25" style="animation: breathe 9.0s ease-in-out infinite; animation-delay: -6.0s"/>
+
+  <line x1="80" y1="165" x2="820" y2="165" stroke="url(#lvlDim)" stroke-width="0.6"
+        opacity="0.25" style="animation: breathe 9.5s ease-in-out infinite; animation-delay: -0.3s"/>
+
+  <g opacity="0.2">
+    <line x1="855" y1="320" x2="855" y2="415" stroke="#8879d2" stroke-width="1" stroke-dasharray="3,3"/>
+    <line x1="850" y1="320" x2="860" y2="320" stroke="#8879d2" stroke-width="1"/>
+    <line x1="850" y1="415" x2="860" y2="415" stroke="#8879d2" stroke-width="1"/>
+  </g>
+  <text x="860" y="371.5" font-family="serif" font-size="18" fill="#8879d2" opacity="0.35"
+        font-style="italic">&#916;</text>
+
+  <circle cx="0" cy="420" r="1.3" fill="#4ed94e" opacity="0"
+          style="animation: drift 16s linear infinite; animation-delay: -0s"/>
+
+  <circle cx="0" cy="315" r="1.3" fill="#4ed94e" opacity="0"
+          style="animation: drift 19s linear infinite; animation-delay: -4s"/>
+
+  <circle cx="0" cy="284" r="1.3" fill="#4ed94e" opacity="0"
+          style="animation: drift 22s linear infinite; animation-delay: -8s"/>
+
+  <circle cx="0" cy="264" r="1.3" fill="#4ed94e" opacity="0"
+          style="animation: drift 25s linear infinite; animation-delay: -12s"/>
+
+  <g transform="translate(680, 460)" opacity="0.3">
+    <circle cx="0" cy="0" r="1.8" fill="#4ed94e"
+            style="animation: waveOsc 4.0s ease-in-out infinite; animation-delay: -0.0s"/>
+    <circle cx="16" cy="0" r="1.8" fill="#4ed94e"
+            style="animation: waveOsc 3.7s ease-in-out infinite; animation-delay: -0.5s"/>
+    <circle cx="32" cy="0" r="1.8" fill="#4ed94e"
+            style="animation: waveOsc 3.4s ease-in-out infinite; animation-delay: -1.0s"/>
+    <circle cx="48" cy="0" r="1.8" fill="#4ed94e"
+            style="animation: waveOsc 3.1s ease-in-out infinite; animation-delay: -1.5s"/>
+    <circle cx="64" cy="0" r="1.8" fill="#4ed94e"
+            style="animation: waveOsc 2.8s ease-in-out infinite; animation-delay: -2.0s"/>
+    <circle cx="80" cy="0" r="1.8" fill="#4ed94e"
+            style="animation: waveOsc 2.5s ease-in-out infinite; animation-delay: -2.5s"/>
+    <circle cx="96" cy="0" r="2.2" fill="#4ed94e" opacity="0.9"/>
+    <text x="102" y="4" font-family="serif" font-size="11" fill="#4ed94e" opacity="0.6">&#8594; &#8477;</text>
+  </g>
+
+  <!-- Spectral theorem -->
+  <text x="450" y="490" text-anchor="middle" font-family="monospace" font-size="11"
+        fill="#e54cb2" opacity="0.35" style="animation: textGlow 8s ease-in-out infinite">
+    T = &#8747; &#955; dE(&#955;)
+  </text>
+
+  <!-- Session info -->
+  <text x="80" y="34" font-family="monospace" font-size="9" fill="#4ed94e" opacity="0.2">
+    session 093 &#183; 8 agents &#183; 366 proved &#183; 115 open
+  </text>
+
+  <!-- Proved count highlight -->
+  <text x="820" y="34" text-anchor="end" font-family="monospace" font-size="9" fill="#f777cd" opacity="0.3">
+    0 theorems this session
+  </text>
+
+</svg>

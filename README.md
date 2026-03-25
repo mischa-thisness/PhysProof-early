@@ -59,8 +59,8 @@ Between Yang-Mills (hard physics) and It from Bit (computation), PhysProof build
 
 **How complex is the mass gap question?**
 - The [Kolmogorov complexity](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) of spectral gap detection is ≤ 95 -- the BF program IS the witness (proved: `K_hasGap_bounded`)
-- The [invariance theorem](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) says the choice of programming language doesn't matter (sorry'd)
-- K(x) itself is [uncomputable](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) -- reduction from the halting problem (sorry'd)
+- The [invariance theorem](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) says the choice of programming language doesn't matter (proved: `invariance_theorem`)
+- K(x) itself is [uncomputable](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) -- reduction from the halting problem (proved: `K_not_computable`)
 
 **What does "impossible" mean in physics?**
 - [Constructor theory](PhysProof/Foundations/ConstructorTheory/Task.lean) (Deutsch & Marletto) reformulates physics as which tasks are possible vs impossible
@@ -68,9 +68,9 @@ Between Yang-Mills (hard physics) and It from Bit (computation), PhysProof build
 - Classical information is [copyable](PhysProof/Foundations/ConstructorTheory/InformationMedium.lean), quantum is not -- this explains WHY the BF gap detector works on classical spectra (proved: `information_medium_classical_copyable`)
 
 **Where do probabilities come from?**
-- The [Solomonoff prior](PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean) assigns probability from program length -- short descriptions are more probable (sorry'd: `solomonoff_dominance`)
+- The [Solomonoff prior](PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean) assigns probability from program length -- short descriptions are more probable (proved: `solomonoff_dominance`)
 - The [Born rule](PhysProof/Foundations/Probability/BornRuleFromBits.lean) (p = |ψ|²) is consistent with algorithmic probability (sorry'd: `born_rule_from_algorithmic_probability`)
-- A sequence is ["truly random"](PhysProof/Foundations/Probability/MartinLofRandomness.lean) iff it is incompressible -- Martin-Lof randomness = Kolmogorov incompressibility (sorry'd: `martin_lof_random_incompressible`)
+- A sequence is ["truly random"](PhysProof/Foundations/Probability/MartinLofRandomness.lean) iff it is incompressible -- Martin-Lof randomness = Kolmogorov incompressibility (forward direction proved: `martin_lof_random_incompressible`)
 
 **Can computation be free?**
 - [Reversible gates](PhysProof/Foundations/ReversibleComputation.lean) (Fredkin, Toffoli) are bijections -- zero information loss (proved: `fredkinGate_bijective`, `toffoliGate_bijective`)
@@ -101,12 +101,13 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 | Metric | Value |
 |--------|-------|
 | Lean source files | 90 |
-| Lines of Lean | 56951 |
+| Lines of Lean | 56956 |
 | Open sorrys | 120 (precisely typed) |
-| Proven (sorry -> done) | 302 |
-| Dashboard nodes | 89 (across 7 phases) |
+| Proven (sorry -> done) | 371 |
+| Declarations | 2037 (+3497 auto-generated) |
+| Dashboard nodes | 99 (across 7 phases) |
 | Development sessions | 94 |
-| Integrity checks | 13 dimensions (automated) |
+| Integrity checks | 14 dimensions (automated) |
 | Build status | Clean (`lake build` passes) |
 | Lean / Mathlib | 4.29.0-rc6 |
 
@@ -225,17 +226,21 @@ PhysProof/
 
 ## Selected proven results
 
-302 of 411 declarations have been proved. Highlights:
+371 of 491 declarations have been proved. Highlights:
 
-**Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `spectralUnitaryGroup_map_add` (Stone's theorem), `generator.domain_dense`
+**Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `functionalCalculus_comp` (f(T)g(T) = (fg)(T)), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
 
-**Geometry:** `bianchi_identity`, `killingForm_negative_definite`, `gaugeActionOnConnection.equivariant`, `parallelTransport_const_loop`
+**Geometry:** `bianchi_identity`, `killingForm_negative_definite`, `gaugeActionOnConnection.equivariant`, `unitary_diag` (spectral theorem for unitaries → expMap_surjective cascade)
 
-**QFT:** `OSTheory.toReflectionPositive`, `spectral_gap_hierarchy` (QCD gap = crystal band gap), `hierarchy_meets_undecidability` (gap exists AND is undecidable)
+**QFT:** `OSTheory.toReflectionPositive`, `spectral_gap_hierarchy` (QCD gap = crystal band gap), `vonNeumannEntropy_zero_iff_pure`, `creation_annihilation_L2_adjoint` (L2 adjointness of ladder operators)
 
-**It from Bit (zero sorrys):** BF syntax/semantics/parser, interpreter faithfulness, `hasGap_iff_finiteSpectrumHasGap`, `universe_is_typechecker`, `digital_physics_bootstrap`
+**It from Bit (zero sorrys):** BF syntax/semantics/parser, interpreter faithfulness, `hasGap_iff_finiteSpectrumHasGap`, `universe_is_typechecker`, `digital_physics_bootstrap`, `dispatchBlock_nonmatching` (BF→RM dispatch)
 
-**Information theory:** `K_hasGap_bounded` (K ≤ 95), `fredkinGate_bijective`, `toffoliGate_bijective`, `bekensteinBound_pos`, `reversible_CA_information_conservation`, `task_composition_assoc`, `mass_gap_as_impossible_task`, `bornProbability_nonneg`, `solomonoffPrior_nonneg`
+**Information theory:** `K_hasGap_bounded` (K ≤ 95), `invariance_theorem` (K well-defined up to constant), `solomonoff_dominance` (universal prior dominates computable measures), `quantum_no_cloning_from_constructors`, `bekensteinBound_pos`, `fredkinGate_bijective`, `mass_gap_as_impossible_task`
+
+**Quantum Darwinism:** `einselection` (decoherence), `no_broadcast_superposition` (no-cloning from linearity), `envariance_equal_coefficients`, `vonNeumannEntropy_nonneg`, `complementary_redundancy`
+
+**Computable Analysis:** `ComputableReal.lean` (sorry-free: toReal, error_bound, arithmetic, homomorphisms), `CertifiedApproximation.lean` (sorry-free)
 
 ## Firsts
 
@@ -267,11 +272,11 @@ PhysProof is developed through [Claude Code](https://claude.com/claude-code) ses
 
 The [live dashboard](https://physproof.thisness.us/live) shows real-time activity — proof attempts, Mathlib discoveries, strategy pivots, and milestone completions. Infrastructure events (CPU/memory metrics) are filtered by default.
 
-79 sessions have been completed, producing 79 detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap.
+94 sessions have been completed, producing 94 detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap.
 
 ## Proof integrity
 
-PhysProof uses a 13-dimension automated integrity system (`make integrity`). All 13 checks run at session start (`make session`) and key checks run again at session end (`make end`) to catch regressions before commit.
+PhysProof uses a 14-dimension automated integrity system (`make integrity`). All 14 checks run at session start (`make session`) and key checks run again at session end (`make end`) to catch regressions before commit.
 
 | Check | What it catches |
 |-------|-----------------|
@@ -285,7 +290,8 @@ PhysProof uses a 13-dimension automated integrity system (`make integrity`). All
 | **@[csimp] scan** | `@[csimp]`/`@[implemented_by]`/`@[extern]` that can [smuggle axioms](https://github.com/leanprover/lean4/issues/7463) past `#print axioms` |
 | **#lint (17 linters)** | All Batteries+Mathlib `@[env_linter]` checks: simpNF, unusedArguments, dupNamespace, checkUnivs, synTaut, impossibleInstance, etc. |
 | **Import hygiene** | Nuclear `import Mathlib` (should be narrowed), heavy imports (>8), duplicates |
-| **Full axiom audit** | `Expr.hasSorry` on ALL 3500+ declarations; cross-references sorry-db to detect **false-done** entries |
+| **Full axiom audit** | `Expr.hasSorry` on ALL 4000+ declarations; cross-references sorry-db to detect **false-done** entries |
+| **Noncomputable audit** | Classifies all `noncomputable` declarations by layer (Computation/Bridge/Physics); flags Layer 1 violations |
 | **Environment replay** | [lean4checker](https://github.com/leanprover/lean4checker) replays all `.olean` files through a fresh kernel to detect environment hacking |
 | **Proof metrics** | Proof term depth/complexity tracking across sessions; detects proof bloat or suspicious shrinkage |
 
@@ -295,10 +301,10 @@ PhysProof uses a 13-dimension automated integrity system (`make integrity`). All
 git clone https://git.sr.ht/~thisness-us/PhysProof-alpha && cd PhysProof-alpha
 lake exe cache get   # download pre-built Mathlib (~5 GB)
 lake build           # build everything (~8200 jobs)
-make integrity       # run all 13 proof integrity checks
+make integrity       # run all 14 proof integrity checks
 ```
 
-Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`, `make deps`, `make audit`, `make sorry-docs`, `make csimp`, `make lint`, `make imports`, `make axioms`, `make envcheck`, `make proof-metrics`.
+Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`, `make deps`, `make audit`, `make sorry-docs`, `make csimp`, `make lint`, `make imports`, `make axioms`, `make envcheck`, `make proof-metrics`, `make noncomputable`.
 
 ## Feasibility
 
@@ -310,7 +316,7 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 | 3 | Fock space + free field mass gap | Partially blocked by Tier 2 |
 | 4 | Free scalar field satisfies all 7 Wightman axioms | Future |
 | 5 | Yang-Mills mass gap | Beyond current mathematical knowledge |
-| 6 | Information-theoretic foundations + digital physics | In progress -- 22 files, 20+ proved theorems |
+| 6 | Information-theoretic foundations + digital physics | In progress -- 27 files, 50+ proved theorems |
 
 ## License
 
