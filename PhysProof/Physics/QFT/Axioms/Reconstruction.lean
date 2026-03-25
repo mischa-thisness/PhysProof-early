@@ -574,6 +574,218 @@ theorem timeTranslate_comp_theta (τ : ℝ)
   congr 1; ext i; simp
   split_ifs with h <;> ring
 
+/-! ### Time-translation invariance of S₂
+
+The 2-point Schwinger function S₂ from `os.toReflectionPositive` is invariant
+under simultaneous time translation of both arguments. This follows from OS1
+(Euclidean covariance) with R = I and a pure time translation. -/
+
+/-- The product test function commutes with simultaneous time translation:
+    translating both arguments of S₂ by the same amount τ gives the same
+    product test function as applying `euclideanTransformTestFn 2 I a` with
+    the appropriate time-translation vector a.
+
+    This is the key bridge between the `timeTranslateTestFn` infrastructure
+    (which operates on single ℝ⁴ test functions) and the `euclideanTransformTestFn`
+    infrastructure (which operates on the full ℝ⁸ argument of S₂). -/
+private theorem product_testfn_simultaneous_translate (os : OSTheory) (τ : ℝ)
+    (g h : EuclideanSpace ℝ (Fin 4) → ℝ) :
+    os.schwingerFn 2 (fun p =>
+      let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+      let x : EuclideanSpace ℝ (Fin 4) :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+      let y : EuclideanSpace ℝ (Fin 4) :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+      ReflPos.timeTranslateTestFn τ g x * ReflPos.timeTranslateTestFn τ h y) =
+    os.schwingerFn 2 (fun p =>
+      let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+      let x : EuclideanSpace ℝ (Fin 4) :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+      let y : EuclideanSpace ℝ (Fin 4) :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+      g x * h y) := by
+  -- Strategy: Show that the LHS test function equals euclideanTransformTestFn 2 I a applied
+  -- to the RHS test function, where a = (-τ, 0, 0, 0). Then use OS1.
+  -- The Euclidean transform with R = I, a = (-τ, 0, 0, 0) shifts the 0th component of each
+  -- 4-block by +τ, which is exactly what timeTranslateTestFn τ does.
+  let a : EuclideanSpace ℝ (Fin 4) := (WithLp.equiv 2 (Fin 4 → ℝ)).symm
+    (fun i => if i = 0 then -τ else 0)
+  have hR : (1 : Matrix (Fin 4) (Fin 4) ℝ) * (1 : Matrix (Fin 4) (Fin 4) ℝ).transpose = 1 := by
+    simp
+  -- Show that euclideanTransformTestFn with R=I, a = (-τ, 0, 0, 0) gives time translation
+  have heq : (fun p =>
+      let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+      let x : EuclideanSpace ℝ (Fin 4) :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+      let y : EuclideanSpace ℝ (Fin 4) :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+      ReflPos.timeTranslateTestFn τ g x * ReflPos.timeTranslateTestFn τ h y) =
+    euclideanTransformTestFn 2 1 a (fun p =>
+      let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+      let x : EuclideanSpace ℝ (Fin 4) :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+      let y : EuclideanSpace ℝ (Fin 4) :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+      g x * h y) := by
+    -- Both sides evaluate g(x₀+τ, x₁, x₂, x₃) * h(y₀+τ, y₁, y₂, y₃).
+    ext p; unfold euclideanTransformTestFn
+    simp only [ReflPos.timeTranslateTestFn, ReflPos.euclideanTimeTranslation,
+      EuclideanSpace.equiv, WithLp.equiv, PiLp.continuousLinearEquiv_symm_apply,
+      PiLp.continuousLinearEquiv_apply]
+    -- After unfolding, both sides are g(arg1) * h(arg2).
+    -- We need to show the arguments match. Use congr for the multiplication,
+    -- then congr for the function applications, then ext on the Fin 4 arguments.
+    congr 1
+    · -- First factor: g argument match
+      congr 1; ext ⟨k, hk⟩
+      simp only [Matrix.one_apply, ite_mul, one_mul, zero_mul,
+        Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, a, Equiv.apply_symm_apply]
+      -- k < 4, so k/4 = 0, k%4 = k, blockIdx*4 + compIdx = 0*4+k = k
+      -- Fin (Fin 4) comparison: (⟨k%4,_⟩ : Fin 4) = 0 iff k = 0
+      -- also (⟨k,hk⟩ : Fin 4) = 0 iff k = 0
+      have : k / 4 * 4 + k % 4 = k := by omega
+      have : k % 4 = k := by omega
+      -- After these simplifications the two sides match
+      -- After have/simp, both sides should be a simple expression.
+      -- Goal: if k=0 then p_k + τ else p_k = p_k - (if k=0 then -τ else 0)
+      -- which simplifies to p_k + τ = p_k - (-τ) or p_k = p_k - 0.
+      by_cases hk0 : (⟨k, hk⟩ : Fin 4) = 0
+      · simp [hk0, Fin.ext_iff.mp hk0]
+      · simp only [hk0, ↓reduceIte, sub_zero]
+        have hidx : ↑k / 4 * 4 + ↑k % 4 = ↑k := by omega
+        have hmod : k % 4 ≠ 0 := by
+          intro h; exact hk0 (Fin.ext (by simp; omega))
+        simp [hidx, show ¬(k % 4 = 0) from hmod]
+    · -- Second factor: h argument match
+      congr 1; ext ⟨k, hk⟩
+      simp only [Matrix.one_apply, ite_mul, one_mul, zero_mul,
+        Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, a, Equiv.apply_symm_apply]
+      by_cases hk0 : (⟨k, hk⟩ : Fin 4) = 0
+      · simp [hk0, Fin.ext_iff.mp hk0]
+      · simp only [hk0, ↓reduceIte, sub_zero]
+        have hkdiv : k / 4 = 0 := Nat.div_eq_of_lt hk
+        have hkmod : k % 4 = k := Nat.mod_eq_of_lt hk
+        have hkne : k ≠ 0 := by intro h; exact hk0 (Fin.ext (by simp [h]))
+        simp [hkdiv, hkmod, hkne]
+  rw [heq]
+  exact os.euclidean_covariance 2 1 hR a _
+
+/-- Time-translation invariance of S₂: simultaneously translating both arguments
+    of the OS 2-point function by the same amount τ leaves it unchanged.
+
+    This follows from OS1 (Euclidean covariance) with R = I and translation
+    a = (-τ, 0, 0, 0), which shifts both spacetime point arguments by τ in
+    the time direction simultaneously.
+
+    Reference: Osterwalder & Schrader (1973), Axiom E1. -/
+theorem OS_S2_timeTranslation_invariance (os : OSTheory) (τ : ℝ)
+    (g h : EuclideanSpace ℝ (Fin 4) → ℝ) :
+    os.toReflectionPositive.S₂ (ReflPos.timeTranslateTestFn τ g)
+      (ReflPos.timeTranslateTestFn τ h) =
+    os.toReflectionPositive.S₂ g h := by
+  -- Unfold toReflectionPositive.S₂ to get the product test function form
+  change os.schwingerFn 2 (fun p =>
+      let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+      let x : EuclideanSpace ℝ (Fin 4) :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+      let y : EuclideanSpace ℝ (Fin 4) :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+      ReflPos.timeTranslateTestFn τ g x * ReflPos.timeTranslateTestFn τ h y) =
+    os.schwingerFn 2 (fun p =>
+      let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+      let x : EuclideanSpace ℝ (Fin 4) :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+      let y : EuclideanSpace ℝ (Fin 4) :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+      g x * h y)
+  exact product_testfn_simultaneous_translate os τ g h
+
+/-- **Key reduction for the contraction property.**
+
+    `osForm(T_τ f, T_τ f) = osForm(f, T_{2τ} f)` where `T_τ` denotes
+    `timeTranslateOnPositiveTime τ`.
+
+    This reduces the contraction property to showing that the OS form
+    decreases when the second argument is shifted deeper into positive time.
+
+    Proof sketch:
+    1. `osForm(T_τ f, T_τ f) = S₂((T_τ f) ∘ θ, T_τ f)` by definition
+    2. `= S₂(T_{-τ}(f ∘ θ), T_τ f)` by `timeTranslate_comp_theta`
+       (note: we use the variant from timeTranslateOnPositiveTime, which uses
+       timeTranslateTestFn (-τ), hence the sign)
+    3. `= S₂(f ∘ θ, T_{2τ} f)` by time-translation invariance with shift τ
+    4. `= osForm(f, T_{2τ} f)` by definition
+
+    Reference: Glimm & Jaffe, Quantum Physics, Ch. 6 -/
+theorem OS_contraction_key_reduction (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ)
+    (f : ReflPos.positiveTimeTestFunctions) :
+    ReflPos.osForm os.toReflectionPositive
+      (timeTranslateOnPositiveTime τ hτ f)
+      (timeTranslateOnPositiveTime τ hτ f) =
+    ReflPos.osForm os.toReflectionPositive f
+      (timeTranslateOnPositiveTime (2 * τ) (by linarith) f) := by
+  -- Unfold osForm to S₂
+  unfold ReflPos.osForm
+  -- Step 1: Rewrite (T_τ f) ∘ θ using timeTranslate_comp_theta
+  -- timeTranslateOnPositiveTime τ hτ f = timeTranslateTestFn (-τ) f.val as a function
+  -- (timeTranslateTestFn (-τ) f.val) ∘ θ = timeTranslateTestFn τ (f.val ∘ θ)
+  -- by timeTranslate_comp_theta: T_τ(g ∘ θ) = (T_{-τ} g) ∘ θ, so (T_{-τ} f) ∘ θ = T_τ(f ∘ θ)
+  have h_theta : ((timeTranslateOnPositiveTime τ hτ f : EuclideanSpace ℝ (Fin 4) → ℝ) ∘
+    ReflPos.euclideanTimeReflection) =
+    ReflPos.timeTranslateTestFn τ ((f : EuclideanSpace ℝ (Fin 4) → ℝ) ∘
+      ReflPos.euclideanTimeReflection) :=
+    (timeTranslate_comp_theta τ f.val).symm
+  rw [h_theta]
+  -- Now LHS is S₂(T_τ(f ∘ θ), T_{-τ}(f)), RHS is S₂(f ∘ θ, T_{-2τ}(f))
+  -- The second argument on the LHS is timeTranslateOnPositiveTime τ hτ f
+  -- = timeTranslateTestFn (-τ) f as a function.
+  -- Strategy: Use time-translation invariance with shift (-τ):
+  --   S₂(T_{-τ}(T_τ(f ∘ θ)), T_{-τ}(T_{-τ} f)) = S₂(T_τ(f ∘ θ), T_{-τ} f)
+  -- LHS of that: S₂(T_0(f ∘ θ), T_{-2τ} f) = S₂(f ∘ θ, T_{-2τ} f)
+  -- Rewrite using composition: T_τ(g) = T_{-τ}(T_{-τ}(T_τ g)) ... messy.
+  -- Better: directly use the invariance theorem.
+  -- We want: S₂(T_τ(f ∘ θ), T_{-τ} f) = S₂(f ∘ θ, T_{-2τ} f)
+  -- This is S₂(T_{-τ}(T_{-τ}(...)), T_{-τ}(T_0 f)) ... not clean.
+  -- Cleanest: T_τ g = T_{-τ}^{-1}(g), so use inv with S₂(T_{-τ}^{-1}(f∘θ), T_{-τ}(f))
+  -- = S₂(T_{-τ}(T_{-τ}^{-1}(f∘θ)), T_{-τ}(T_{-τ}(f))) by invariance^{-1}
+  -- Use: S₂(g, h) = S₂(T_t g, T_t h) by invariance (backward direction).
+  -- With t = -τ, g = T_τ(f∘θ), h = T_{-τ} f:
+  -- S₂(T_τ(f∘θ), T_{-τ} f) = S₂(T_{-τ}(T_τ(f∘θ)), T_{-τ}(T_{-τ} f))
+  -- Now T_{-τ}(T_τ g) = T_0 g = g (by comp + zero)
+  -- And T_{-τ}(T_{-τ} f) = T_{-2τ} f (by comp)
+  -- So = S₂(f∘θ, T_{-2τ} f) ✓
+  conv_lhs =>
+    rw [show os.toReflectionPositive.S₂
+        (ReflPos.timeTranslateTestFn τ ((↑f : EuclideanSpace ℝ (Fin 4) → ℝ) ∘
+          ReflPos.euclideanTimeReflection))
+        (↑(timeTranslateOnPositiveTime τ hτ f) : EuclideanSpace ℝ (Fin 4) → ℝ)
+      = os.toReflectionPositive.S₂
+        (ReflPos.timeTranslateTestFn (-τ) (ReflPos.timeTranslateTestFn τ
+          ((↑f : EuclideanSpace ℝ (Fin 4) → ℝ) ∘ ReflPos.euclideanTimeReflection)))
+        (ReflPos.timeTranslateTestFn (-τ)
+          (↑(timeTranslateOnPositiveTime τ hτ f) : EuclideanSpace ℝ (Fin 4) → ℝ))
+      from (OS_S2_timeTranslation_invariance os (-τ) _ _).symm]
+  -- Now simplify: T_{-τ}(T_τ(f∘θ)) = T_0(f∘θ) = f∘θ
+  rw [timeTranslateTestFn_comp, show -τ + τ = (0 : ℝ) from by ring,
+      timeTranslateTestFn_zero]
+  -- And T_{-τ}(T_{-τ} f) = T_{-2τ} f
+  -- timeTranslateOnPositiveTime τ hτ f has value timeTranslateTestFn (-τ) f.val
+  -- So T_{-τ}(timeTranslateTestFn (-τ) f.val) = timeTranslateTestFn (-2τ) f.val
+  -- by timeTranslateTestFn_comp
+  congr 1
+  -- Need: T_{-τ}(timeTranslateTestFn (-τ) f.val) = timeTranslateTestFn (-(2*τ)) f.val
+  show ReflPos.timeTranslateTestFn (-τ)
+    (↑(timeTranslateOnPositiveTime τ hτ f) : EuclideanSpace ℝ (Fin 4) → ℝ) =
+    ↑(timeTranslateOnPositiveTime (2 * τ) (by linarith) f)
+  -- Both sides are test functions, so prove pointwise
+  ext x
+  simp only [timeTranslateOnPositiveTime, LinearMap.coe_mk, AddHom.coe_mk]
+  -- LHS: timeTranslateTestFn (-τ) (timeTranslateTestFn (-τ) f.val) x
+  -- RHS: timeTranslateTestFn (-(2 * τ)) f.val x
+  have := congr_fun (timeTranslateTestFn_comp (-τ) (-τ) (↑f)) x
+  simp only [show -τ + -τ = -(2 * τ) from by ring] at this
+  exact this
+
 /-! ### Reconstructed semigroup and Hamiltonian -/
 
 /-- **Contraction property** of time translation in the OS seminorm.
@@ -846,5 +1058,7 @@ assert_no_sorry timeTranslateTestFn_comp
 assert_no_sorry timeTranslateOnPositiveTime_comp
 assert_no_sorry timeTranslateOnPositiveTime_zero
 assert_no_sorry timeTranslate_comp_theta
+assert_no_sorry OS_S2_timeTranslation_invariance
+assert_no_sorry OS_contraction_key_reduction
 end PhysProof
 -- ============================================================
