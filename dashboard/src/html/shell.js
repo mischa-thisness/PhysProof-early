@@ -4324,25 +4324,21 @@ async function fetchData(retries) {
     if (restoredFeed) restoredFeed.scrollTop = feedScrollTop;
     var restoredEventList = document.getElementById('event-list');
     if (restoredEventList) restoredEventList.scrollTop = eventScrollTop;
-    // SVG popup: use event delegation on document (inline SVG onclick attrs don't fire)
+    // SVG popup: event delegation (inline SVG onclick attrs don't fire, classList unreliable on SVG)
     if (!window._svgPopupWired) {
       window._svgPopupWired = true;
+      function hasCls(el, c) { var a = el && el.getAttribute && el.getAttribute('class'); return a && a.indexOf(c) >= 0; }
       document.addEventListener('click', function(e) {
-        // Walk up from click target to find svg-popup-btn or svg-popup
-        var node = e.target;
-        var maxDepth = 8;
-        while (node && maxDepth-- > 0) {
-          if (node.classList && node.classList.contains('svg-popup-btn')) {
+        var node = e.target, d = 10;
+        while (node && d-- > 0) {
+          if (hasCls(node, 'svg-popup-btn')) {
             e.stopPropagation();
-            var svg = node.closest('svg');
-            if (svg) {
-              var popup = svg.querySelector('.svg-popup');
-              if (popup) popup.classList.toggle('show');
-            }
+            var s = node; while (s && s.nodeName !== 'svg') s = s.parentNode;
+            if (s) { var p = s.querySelector('[class*="svg-popup"]'); if (p && !hasCls(p, 'svg-popup-btn')) { var c = (p.getAttribute('class')||''); p.setAttribute('class', c.indexOf('show')>=0 ? c.replace(' show','') : c+' show'); } }
             return;
           }
-          if (node.classList && node.classList.contains('svg-popup') && node.classList.contains('show')) {
-            node.classList.remove('show');
+          if (hasCls(node, 'svg-popup') && hasCls(node, 'show')) {
+            node.setAttribute('class', (node.getAttribute('class')||'').replace(' show',''));
             return;
           }
           node = node.parentNode;
