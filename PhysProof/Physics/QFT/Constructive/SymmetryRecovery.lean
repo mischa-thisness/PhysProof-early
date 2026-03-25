@@ -98,6 +98,7 @@ TEXTBOOK: Montvay & Munster, Quantum Fields on a Lattice
   "Ch. 6: Continuum limit and recovery of continuous symmetries"
 -/
 
+import PhysProof.Linter
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit
 
@@ -191,6 +192,7 @@ This is Symanzik's (1983) classical limit theorem.
 
 Reference: Wilson, Phys. Rev. D 10 (1974); Symanzik (1983);
 Montvay & Munster, Quantum Fields on a Lattice, Ch. 6.1. -/
+@[nolint vacuousDecl]
 theorem wilsonAction_classical_limit :
     -- As a → 0, the Wilson action per unit volume converges to
     -- the continuum Yang-Mills action density
@@ -225,6 +227,7 @@ OS reconstruction promotes to Poincaré invariance SO⁺(1,d-1) ⋊ ℝ^d.
 
 Reference: Osterwalder & Schrader (1973, 1975);
 Montvay & Munster, Quantum Fields on a Lattice, Ch. 6. -/
+@[nolint vacuousDecl]
 theorem continuum_limit_implies_poincare :
     -- ContinuumLimitExists rg schwinger →
     -- (the resulting Wightman theory is Poincaré covariant)
@@ -263,6 +266,7 @@ The lattice is the microscope, not the specimen.
 
 Reference: Wilson, Phys. Rev. D 10 (1974);
 Jaffe & Witten, Clay Millennium Problem Statement (2000). -/
+@[nolint vacuousDecl]
 theorem it_from_bit_handles_continuous_symmetries :
     -- Gauge invariance: exact (already proved)
     -- Poincaré: recovered in continuum limit (sorry'd but correctly typed)

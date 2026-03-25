@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-25T09:30:09.224486",
+  "generated": "2026-03-25T10:55:26.781625",
   "stats": {
     "sorry_definitions": 30,
     "total_downstream_poisoned": 50,
@@ -54,7 +54,7 @@
     {
       "name": "FermionNParticleSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 429,
+      "line": 497,
       "kind": "def",
       "direct_users": 11,
       "downstream_poisoned": 11,
@@ -116,7 +116,7 @@
     {
       "name": "BosonNParticleSpace.instNormedAddCommGroup",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 280,
+      "line": 364,
       "kind": "instance",
       "direct_users": 1,
       "downstream_poisoned": 2,
@@ -200,7 +200,7 @@
     {
       "name": "BosonNParticleSpace.instInnerProductSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 342,
+      "line": 410,
       "kind": "instance",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -212,7 +212,7 @@
     {
       "name": "FermionNParticleSpace.instNormedAddCommGroup",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 434,
+      "line": 502,
       "kind": "instance",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -224,7 +224,7 @@
     {
       "name": "coherentState",
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1359,
+      "line": 1365,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -234,21 +234,21 @@
       ]
     },
     {
-      "name": "transferMatrix",
+      "name": "temporalPlaquetteAction",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 239,
+      "line": 299,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
       "severity": "medium",
       "direct_user_names": [
-        "transferMatrix_positive"
+        "transferMatrix"
       ]
     },
     {
       "name": "operatorLogTransferMatrix",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 273,
+      "line": 391,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -260,7 +260,7 @@
     {
       "name": "transferMatrix_largestEigenvalue",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 341,
+      "line": 459,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -272,7 +272,7 @@
     {
       "name": "transferMatrix_secondEigenvalue",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 367,
+      "line": 485,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -314,7 +314,7 @@
     {
       "name": "OS_timeSemigroup",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 622,
+      "line": 834,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -334,7 +334,7 @@
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 399,
+      "line": 467,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -344,7 +344,7 @@
     {
       "name": "FermionNParticleSpace.instInnerProductSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 493,
+      "line": 561,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -354,7 +354,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 543,
+      "line": 611,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,

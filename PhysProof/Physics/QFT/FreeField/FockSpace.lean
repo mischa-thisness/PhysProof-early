@@ -1672,5 +1672,6 @@ assert_no_sorry FermiFockSpace.contractLeft_mem_exteriorPower
 -- annihilationOnPiTensor_respects proved (session 084+): sorry-free but private,
 -- and annihilationComponent transitively depends on sorry'd BosonNParticleSpace instances
 assert_no_sorry BoseFockSpace.annihilationOnPiTensor_respects
+assert_no_sorry BoseFockSpace.vacuum_norm
 end PhysProof
 -- ============================================================

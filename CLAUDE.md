@@ -214,7 +214,8 @@ PhysProof/
 │   │       ├── Einselection.lean               # Pointer states, decoherence, predictability sieve (Phase 6D)
 │   │       ├── Redundancy.lean                 # Redundancy R_δ, QD condition, info plateau (Phase 6D)
 │   │       ├── SpectrumBroadcast.lean          # Spectrum broadcast structure, strong QD (Phase 6D)
-│   │       └── Envariance.lean                 # Environment-assisted invariance, Born rule derivation (Phase 6D)
+│   │       ├── Envariance.lean                 # Environment-assisted invariance, Born rule derivation (Phase 6D)
+│   │       └── NonlocalRealism.lean            # Bell + QD → "It from Bit" ≠ LHV (Phase 6D)
 │   │
 │   ├── Analysis/
 │   │   ├── UnboundedOperator/
@@ -271,7 +272,8 @@ PhysProof/
 │   │   │   ├── HilbertSpaceQM.lean             # States, observables, Born rule
 │   │   │   ├── SchrodingerEquation.lean        # iℏ∂ψ/∂t = Hψ
 │   │   │   ├── HarmonicOscillator.lean         # Fock space, creation/annihilation
-│   │   │   └── BekensteinBound.lean            # S ≤ 2πRE information bound (Phase 6A)
+│   │   │   ├── BekensteinBound.lean            # S ≤ 2πRE information bound (Phase 6A)
+│   │   │   └── BellTheorem.lean                # Bell's inequality, CHSH, Tsirelson bound (Phase 6C)
 │   │   └── QFT/
 │   │       ├── Axioms/
 │   │       │   ├── WightmanAxioms.lean         # THE 7 AXIOMS
@@ -289,7 +291,8 @@ PhysProof/
 │   │       │   ├── ClusterExpansion.lean        # Cluster (Mayer) expansion, polymer models
 │   │       │   ├── WickRotation.lean           # Wick rotation, Minkowski ↔ Euclidean bridge
 │   │       │   ├── ThermodynamicLimit.lean     # Infinite volume limit, mass gap survival
-│   │       │   └── RenormalizationGroup.lean   # Block-spin RG, asymptotic freedom
+│   │       │   ├── RenormalizationGroup.lean   # Block-spin RG, asymptotic freedom
+│   │       │   └── SymmetryRecovery.lean       # Lattice → continuum symmetry recovery (Phase 4)
 │   │       └── Renormalization/
 │   │           └── EpsteinGlaser.lean          # Causal perturbation theory
 │   │
@@ -409,6 +412,7 @@ Phase 6 extends "It from Bit" into a full information-theoretic framework with f
 **Phase 6C: Probability from Computation**
 - `Probability/MartinLofRandomness.lean` — ML-randomness ↔ incompressibility (Schnorr)
 - `Probability/BornRuleFromBits.lean` — Born rule from algorithmic probability
+- `Physics/Quantum/BellTheorem.lean` — Bell's inequality, CHSH, Tsirelson bound, no-LHV (SORRY-FREE)
 
 **Phase 6D: Quantum Darwinism (classicality from quantum)**
 - `QuantumDarwinism/DensityOperator.lean` — Density matrices, partial trace, von Neumann entropy, mutual info
@@ -416,6 +420,7 @@ Phase 6 extends "It from Bit" into a full information-theoretic framework with f
 - `QuantumDarwinism/Redundancy.lean` — Redundancy R_δ, QD condition, info plateau, generic emergence
 - `QuantumDarwinism/SpectrumBroadcast.lean` — Spectrum broadcast structure, strong QD, SBS characterization
 - `QuantumDarwinism/Envariance.lean` — Environment-assisted invariance, Born rule from envariance
+- `QuantumDarwinism/NonlocalRealism.lean` — Bell + QD → Wheeler's bit ≠ hidden variable (SORRY-FREE)
 
 **Phase 6E: Self-Reference & Neural Verification**
 - `Targets/DigitalPhysicsBootstrap.lean` — Lean kernel = physics, self-referential bootstrap
@@ -857,7 +862,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-24T23:13:06-06:00 -->
+<!-- Last updated: 2026-03-25T10:55:26-06:00 -->
 
 ## Current Project State
 
@@ -865,33 +870,33 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 120
-- Done: 371 (genuine proofs)
+- Open: 114
+- Done: 379 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 120
+- Ready: 114
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `hamilton_eulerLagrange_equiv` — session 095
+- `dispatchPrefix_nonmatching` — session 095
+- `dispatchPrefix_matching` — session 095
+- `dispatchBlock_matching_halt` — session 095
+- `dispatchBlock_matching_inc` — session 095
+- `dm2_loop_correct` — session 095
+- `vacuum_norm` — session 095
 - `hF_lim` — session 094
 - `generator_shiftByScalarNegI_surjective` — session 094
 - `hermiteFunction_gaussian_envelope` — session 094
 - `invariance_theorem` — session 094
 - `martin_lof_random_incompressible` — session 094
-- `hermiteFunction_product_integrable` — session 093
-- `hermiteFunction_deriv_product_integrable` — session 093
-- `hermiteFunction_deriv_product_integrable'` — session 093
-- `hermiteFunction_x_product_integrable` — session 093
-- `hille_yosida_forward` — session 093
-- `dispatchBlock_nonmatching` — session 093
-- `gram_eigenvalue_sum_eq_norm_sq` — session 093
 
 ### Sessions Completed
-       94 sessions
+       95 sessions
 
 ### Next Priority
-1. **dispatchPrefix_nonmatching** cell tracking (TuringComplete) — fix pointer vs non-pointer case splits
-2. **kraft_counting_lemma** (MartinLofRandomness) — counting argument for compressible strings
-3. **hamilton_eulerLagrange_equiv** Legendre leaf sorrys — BddAbove, attainment, differentiability
-4. **SpectralTheorem focused sorrys** — pushforward_integralBounded_eq, bounded_integrals_agree
-5. **hermiteFunction_pointwise_bound** — Kramers L∞ bound (now possible via Gaussian envelope)
+1. **Fix SpectralTheorem stepApprox** — refine to 1/m-width intervals or restructure pushforward
+2. **Fix KolmogorovComplexity K definition** — bit-length instead of index, ∞ for non-producible
+3. **singleStepSimulation** — now unblocked by dispatch prefix proofs
+4. **Discrete Levinson theorem** — enables hermiteFunction_pointwise_bound
+5. **OS contraction inequality** — the one remaining step after key reduction

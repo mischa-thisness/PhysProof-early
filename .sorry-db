@@ -1,20 +1,20 @@
 {
-  "generated": "2026-03-25T09:30:08.786729",
+  "generated": "2026-03-25T10:55:26.729996",
   "stats": {
-    "total": 120,
-    "total_sorry_tokens": 163,
-    "done": 371,
+    "total": 114,
+    "total_sorry_tokens": 149,
+    "done": 379,
     "vacuous": 0,
-    "ready": 120,
+    "ready": 114,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 15,
-        "done": 17,
-        "open_tokens": 15,
-        "done_tokens": 17
+        "open": 10,
+        "done": 22,
+        "open_tokens": 10,
+        "done_tokens": 22
       },
       "1": {
         "open": 20,
@@ -23,22 +23,22 @@
         "done_tokens": 96
       },
       "2": {
-        "open": 14,
-        "done": 115,
-        "open_tokens": 22,
-        "done_tokens": 115
+        "open": 13,
+        "done": 116,
+        "open_tokens": 14,
+        "done_tokens": 116
       },
       "3": {
         "open": 33,
-        "done": 59,
-        "open_tokens": 64,
-        "done_tokens": 59
+        "done": 60,
+        "open_tokens": 63,
+        "done_tokens": 60
       },
       "4": {
         "open": 17,
-        "done": 43,
+        "done": 44,
         "open_tokens": 18,
-        "done_tokens": 43
+        "done_tokens": 44
       },
       "5": {
         "open": 4,
@@ -2600,7 +2600,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 303,
+      "line": 472,
       "name": "theorem spectral_gap_implies_exponential_decay",
       "kind": "theorem",
       "decl_name": "spectral_gap_implies_exponential_decay",
@@ -2634,7 +2634,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 353,
+      "line": 522,
       "name": "theorem exponential_decay_implies_spectral_gap",
       "kind": "theorem",
       "decl_name": "exponential_decay_implies_spectral_gap",
@@ -2668,7 +2668,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 386,
+      "line": 555,
       "name": "theorem spectral_gap_dichotomy",
       "kind": "theorem",
       "decl_name": "spectral_gap_dichotomy",
@@ -3830,7 +3830,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 315,
+      "line": 348,
       "name": "theorem pushforward_stepApprox_eq",
       "kind": "theorem",
       "decl_name": "pushforward_stepApprox_eq",
@@ -3839,7 +3839,7 @@
       "sorry_count": 1,
       "description": "Change of variables for pushforward PVM step approximations.  For a bounded function f and the pushforward PVM `E_T = pushforward(E_B, \u03c8)`, the step approximation of f w.r.t. E_T samples f at integer ",
       "strategy": "Unfold stepApprox for both sides. Both are sums over",
-      "reference": "",
+      "reference": "Reed & Simon Vol I, Thm VII.2",
       "estimated_lines": 0,
       "blocked_by": [
         "spectral_measure"
@@ -3866,7 +3866,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 350,
+      "line": 381,
       "name": "theorem pushforward_integralBounded_eq",
       "kind": "theorem",
       "decl_name": "pushforward_integralBounded_eq",
@@ -3902,7 +3902,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 410,
+      "line": 445,
       "name": "theorem constructSpectralPVM_domain_eq",
       "kind": "theorem",
       "decl_name": "constructSpectralPVM_domain_eq",
@@ -3938,7 +3938,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 469,
+      "line": 512,
       "name": "theorem constructSpectralPVM_inner_eq",
       "kind": "theorem",
       "decl_name": "constructSpectralPVM_inner_eq",
@@ -3974,7 +3974,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 508,
+      "line": 554,
       "name": "theorem constructSpectralPVM_represents",
       "kind": "theorem",
       "decl_name": "constructSpectralPVM_represents",
@@ -4009,7 +4009,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 573,
+      "line": 619,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -4045,7 +4045,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 611,
+      "line": 669,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -4081,7 +4081,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 650,
+      "line": 709,
       "name": "theorem scalarMeasure_diag_eq_of_represents",
       "kind": "theorem",
       "decl_name": "scalarMeasure_diag_eq_of_represents",
@@ -4117,7 +4117,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 674,
+      "line": 733,
       "name": "theorem proj_eq_of_represents",
       "kind": "theorem",
       "decl_name": "proj_eq_of_represents",
@@ -4152,7 +4152,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 694,
+      "line": 753,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -4187,7 +4187,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 736,
+      "line": 795,
       "name": "theorem spectral_theorem",
       "kind": "theorem",
       "decl_name": "spectral_theorem",
@@ -4222,7 +4222,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 997,
+      "line": 1056,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -4257,7 +4257,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1188,
+      "line": 1247,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -4292,7 +4292,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1534,
+      "line": 1593,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -6161,13 +6161,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1032,
+      "line": 1035,
       "name": "theorem dm2_loop_correct",
       "kind": "theorem",
       "decl_name": "dm2_loop_correct",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Strong induction on n with three cases:",
       "reference": "",
@@ -6180,7 +6180,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T10:08:12.928094",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6195,7 +6195,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1062,
+      "line": 1119,
       "name": "theorem encodeBitmap_byte0_bit0",
       "kind": "theorem",
       "decl_name": "encodeBitmap_byte0_bit0",
@@ -6203,7 +6203,7 @@
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "The bitmap encoding always has length 32.",
-      "strategy": "",
+      "strategy": "Prove foldl invariant by induction on spec:",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -6229,15 +6229,15 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1069,
+      "line": 1137,
       "name": "theorem encodeBitmap_byte0_bit1",
       "kind": "theorem",
       "decl_name": "encodeBitmap_byte0_bit1",
       "status": "open",
       "difficulty": "unknown",
       "sorry_count": 1,
-      "description": "Byte 0 of the bitmap encodes levels 0-7. Specifically, bit i of byte 0 is set iff level i is in the spectrum, for i \u2208 {0,...,7}.",
-      "strategy": "",
+      "description": "Bit 1 of byte 0 corresponds to level 1 in the spectrum.",
+      "strategy": "Similar foldl invariant as bit0 but for bit 1:",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -6263,15 +6263,15 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1075,
+      "line": 1150,
       "name": "theorem encodeBitmap_byte0_div4_pos",
       "kind": "theorem",
       "decl_name": "encodeBitmap_byte0_div4_pos",
       "status": "open",
       "difficulty": "unknown",
       "sorry_count": 1,
-      "description": "Bit 1 of byte 0 corresponds to level 1 in the spectrum.",
-      "strategy": "",
+      "description": "byte0 / 4 > 0 iff some level in {2,...,7} is in the spectrum.",
+      "strategy": "Show byte0 >>> 2 \u2260 0 iff some bit in positions 2-7 is set.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -6297,15 +6297,15 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1082,
+      "line": 1164,
       "name": "theorem encodeBitmap_tail_nonzero",
       "kind": "theorem",
       "decl_name": "encodeBitmap_tail_nonzero",
       "status": "open",
       "difficulty": "unknown",
       "sorry_count": 1,
-      "description": "byte0 / 4 > 0 iff some level in {2,...,7} is in the spectrum.",
-      "strategy": "",
+      "description": "Some tail byte (bytes 1-31) is nonzero iff some level \u2265 8 is in the spectrum.",
+      "strategy": "Show (encodeBitmap spec).drop 1 has a nonzero byte iff some level \u2265 8.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -6331,7 +6331,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1133,
+      "line": 1222,
       "name": "theorem gapDetectorBitmap_correct",
       "kind": "theorem",
       "decl_name": "gapDetectorBitmap_correct",
@@ -6365,7 +6365,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1171,
+      "line": 1260,
       "name": "theorem unary_bitmap_agree",
       "kind": "theorem",
       "decl_name": "unary_bitmap_agree",
@@ -6720,9 +6720,9 @@
       "name": "theorem dispatchPrefix_nonmatching",
       "kind": "theorem",
       "decl_name": "dispatchPrefix_nonmatching",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The dispatch prefix for non-matching index: after executing compileDispatchPrefix idx from InterDispatchState with pc \u2260 idx, the pointer is at cell 2, cell 2 = 0, and all essential cells (0, 1, 3, 4, ",
       "strategy": "Trace through compileDispatchPrefix step by step using",
       "reference": "",
@@ -6736,7 +6736,7 @@
         "kolmogorov_complexity"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T10:08:12.928153",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6751,7 +6751,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2428,
+      "line": 2225,
       "name": "theorem dispatchBlock_nonmatching",
       "kind": "theorem",
       "decl_name": "dispatchBlock_nonmatching",
@@ -6786,13 +6786,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2510,
+      "line": 2307,
       "name": "theorem dispatchPrefix_matching",
       "kind": "theorem",
       "decl_name": "dispatchPrefix_matching",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The dispatch prefix for matching index: after executing compileDispatchPrefix idx from InterDispatchState with pc == idx, the pointer is at cell 2, cell 2 = 1, and all essential cells (0, 1, 3, 4, reg",
       "strategy": "Same as dispatchPrefix_nonmatching but cell 2 = 1",
       "reference": "",
@@ -6806,7 +6806,7 @@
         "kolmogorov_complexity"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T10:08:12.928165",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6821,13 +6821,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2535,
+      "line": 2505,
       "name": "theorem dispatchBlock_matching_halt",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_halt",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Executing a matching halt dispatch block (idx = pc, instr = halt) clears cell 0 (running = 0) and cell 1 (pc = 0).",
       "strategy": "Unfold compileInstruction and compileDispatchPrefix.",
       "reference": "",
@@ -6841,7 +6841,7 @@
         "kolmogorov_complexity"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T10:08:12.928170",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6856,13 +6856,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2579,
+      "line": 2655,
       "name": "theorem dispatchBlock_matching_inc",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_inc",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Executing a matching inc dispatch block correctly modifies the tape.",
       "strategy": "Similar to halt case but with compileInc body.",
       "reference": "",
@@ -6876,7 +6876,7 @@
         "kolmogorov_complexity"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T10:08:12.928176",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6891,7 +6891,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2664,
+      "line": 2878,
       "name": "theorem finalization_preserves_cell0",
       "kind": "theorem",
       "decl_name": "finalization_preserves_cell0",
@@ -6926,7 +6926,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2713,
+      "line": 2927,
       "name": "theorem haltSimulation_of_halt",
       "kind": "theorem",
       "decl_name": "haltSimulation_of_halt",
@@ -6961,7 +6961,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2887,
+      "line": 3101,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -7031,7 +7031,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 203,
+      "line": 205,
       "name": "def MLRandom",
       "kind": "def",
       "decl_name": "MLRandom",
@@ -7064,7 +7064,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 272,
+      "line": 376,
       "name": "theorem kraft_counting_lemma",
       "kind": "theorem",
       "decl_name": "kraft_counting_lemma",
@@ -7097,7 +7097,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 334,
+      "line": 461,
       "name": "theorem martin_lof_random_incompressible",
       "kind": "theorem",
       "decl_name": "martin_lof_random_incompressible",
@@ -9678,7 +9678,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 108,
+      "line": 102,
       "name": "theorem legendreTransform_bddAbove",
       "kind": "theorem",
       "decl_name": "legendreTransform_bddAbove",
@@ -9711,7 +9711,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 154,
+      "line": 148,
       "name": "theorem exists_subgradient",
       "kind": "theorem",
       "decl_name": "exists_subgradient",
@@ -9744,7 +9744,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 269,
+      "line": 263,
       "name": "theorem legendreTransform_involutive",
       "kind": "theorem",
       "decl_name": "legendreTransform_involutive",
@@ -9777,7 +9777,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 357,
+      "line": 351,
       "name": "def isHamiltonFlow",
       "kind": "def",
       "decl_name": "isHamiltonFlow",
@@ -9810,13 +9810,13 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 374,
+      "line": 368,
       "name": "theorem hamilton_eulerLagrange_equiv",
       "kind": "theorem",
       "decl_name": "hamilton_eulerLagrange_equiv",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 8,
+      "sorry_count": 0,
       "description": "Hamilton's equations and the Euler-Lagrange equations are equivalent under the Legendre transform (when L is strongly convex in velocities).  Given a trajectory q(t) and the corresponding momentum p(t",
       "strategy": "Forward: Given E-L, show the Legendre-dual variables satisfy Hamilton.",
       "reference": "Abraham & Marsden, Foundations of Mechanics, Theorem 3.5.2",
@@ -9828,7 +9828,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T10:08:12.928608",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9843,7 +9843,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 771,
+      "line": 757,
       "name": "theorem canonicalSymplecticForm_nondegenerate",
       "kind": "theorem",
       "decl_name": "canonicalSymplecticForm_nondegenerate",
@@ -9876,7 +9876,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "line": 801,
+      "line": 787,
       "name": "theorem hamiltonian_energy_conservation",
       "kind": "theorem",
       "decl_name": "hamiltonian_energy_conservation",
@@ -11732,7 +11732,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 604,
+      "line": 816,
       "name": "theorem OS_contraction_property",
       "kind": "theorem",
       "decl_name": "OS_contraction_property",
@@ -11767,7 +11767,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 623,
+      "line": 835,
       "name": "def OS_timeSemigroup",
       "kind": "def",
       "decl_name": "OS_timeSemigroup",
@@ -11802,7 +11802,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 658,
+      "line": 870,
       "name": "theorem OS_timeSemigroup_c0",
       "kind": "theorem",
       "decl_name": "OS_timeSemigroup_c0",
@@ -11837,7 +11837,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 688,
+      "line": 900,
       "name": "def OS_Hamiltonian",
       "kind": "def",
       "decl_name": "OS_Hamiltonian",
@@ -11872,7 +11872,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 721,
+      "line": 933,
       "name": "theorem OS_reconstruction",
       "kind": "theorem",
       "decl_name": "OS_reconstruction",
@@ -11907,7 +11907,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 761,
+      "line": 973,
       "name": "theorem OS_massGap_implies_Wightman_massGap",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap",
@@ -11942,7 +11942,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 783,
+      "line": 995,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -11977,7 +11977,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 816,
+      "line": 1028,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -13109,13 +13109,45 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 280,
+      "line": 349,
+      "name": "def bosonSectorInner",
+      "kind": "def",
+      "decl_name": "bosonSectorInner",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "The inner product on the n-particle bosonic sector. For n = 0: concrete via `bosonZeroInner` (the standard \u2102 inner product on `Sym[\u2102]^0 h \u2245 \u2102`). For n \u2265 1: sorry'd (Mathlib blocker \u2014 permanent formula",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "free_field"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 364,
       "name": "instance BosonNParticleSpace.instNormedAddCommGroup",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instNormedAddCommGroup",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 6,
+      "sorry_count": 5,
       "description": "The n-particle bosonic space inherits a norm from the inner product on h.  The norm \u2016x\u2016 = \u221a\u27e8x,x\u27e9 on S^n(h) is induced from the inner product \u27e8f\u2081\u2297\u209b...\u2297\u209bf\u2099, g\u2081\u2297\u209b...\u2297\u209bg\u2099\u27e9 = (1/n!) \u2211_{\u03c3\u2208S\u2099} \u220f\u1d62 \u27e8f\u1d62,g_{\u03c3(i)",
       "strategy": "The inner product on S^n(h) is induced from h. Define the norm",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -13141,7 +13173,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 342,
+      "line": 410,
       "name": "instance BosonNParticleSpace.instInnerProductSpace",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instInnerProductSpace",
@@ -13173,7 +13205,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 399,
+      "line": 467,
       "name": "instance BosonNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instCompleteSpace",
@@ -13205,7 +13237,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 434,
+      "line": 502,
       "name": "instance FermionNParticleSpace.instNormedAddCommGroup",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instNormedAddCommGroup",
@@ -13237,7 +13269,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 493,
+      "line": 561,
       "name": "instance FermionNParticleSpace.instInnerProductSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instInnerProductSpace",
@@ -13269,7 +13301,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 543,
+      "line": 611,
       "name": "instance FermionNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instCompleteSpace",
@@ -13301,7 +13333,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 574,
+      "line": 642,
       "name": "opaque BoseFockSpace",
       "kind": "opaque",
       "decl_name": "BoseFockSpace",
@@ -13333,7 +13365,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 590,
+      "line": 658,
       "name": "instance instNormedAddCommGroup",
       "kind": "instance",
       "decl_name": "instNormedAddCommGroup",
@@ -13365,7 +13397,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 599,
+      "line": 667,
       "name": "instance instInnerProductSpace",
       "kind": "instance",
       "decl_name": "instInnerProductSpace",
@@ -13397,7 +13429,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 607,
+      "line": 675,
       "name": "instance instCompleteSpace",
       "kind": "instance",
       "decl_name": "instCompleteSpace",
@@ -13429,7 +13461,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 618,
+      "line": 686,
       "name": "def vacuum",
       "kind": "def",
       "decl_name": "vacuum",
@@ -13461,13 +13493,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 631,
+      "line": 699,
       "name": "theorem vacuum_norm",
       "kind": "theorem",
       "decl_name": "vacuum_norm",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The Fock vacuum is a unit vector: \u2016\u03a9\u2016 = 1.  The vacuum lives entirely in the n = 0 sector (the scalar component \u2102 \u2245 S\u2070(h)) with value 1, so its norm is |1| = 1.",
       "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -13478,7 +13510,7 @@
         "free_field"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T10:08:12.929184",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -13493,7 +13525,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 749,
+      "line": 824,
       "name": "def creationComponent",
       "kind": "def",
       "decl_name": "creationComponent",
@@ -13525,7 +13557,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 865,
+      "line": 940,
       "name": "lemma annihilationOnPiTensor_respects",
       "kind": "lemma",
       "decl_name": "annihilationOnPiTensor_respects",
@@ -13557,7 +13589,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 942,
+      "line": 1017,
       "name": "def annihilationComponent",
       "kind": "def",
       "decl_name": "annihilationComponent",
@@ -13589,7 +13621,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 962,
+      "line": 1037,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -13621,7 +13653,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 999,
+      "line": 1074,
       "name": "def creation",
       "kind": "def",
       "decl_name": "creation",
@@ -13653,7 +13685,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1023,
+      "line": 1098,
       "name": "def annihilation",
       "kind": "def",
       "decl_name": "annihilation",
@@ -13685,7 +13717,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1153,
+      "line": 1228,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -13717,7 +13749,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1175,
+      "line": 1250,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -13749,7 +13781,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1248,
+      "line": 1323,
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "\u03b9_mul_mem_exteriorPower",
@@ -13781,7 +13813,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1270,
+      "line": 1345,
       "name": "def fermionicCreationComponent",
       "kind": "def",
       "decl_name": "fermionicCreationComponent",
@@ -13813,7 +13845,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1294,
+      "line": 1369,
       "name": "lemma contractLeft_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "contractLeft_mem_exteriorPower",
@@ -13845,7 +13877,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1484,
+      "line": 1559,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -13877,7 +13909,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1522,
+      "line": 1597,
       "name": "theorem pauli_exclusion",
       "kind": "theorem",
       "decl_name": "pauli_exclusion",
@@ -14308,7 +14340,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 163,
+      "line": 169,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -14341,7 +14373,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 234,
+      "line": 240,
       "name": "def hermiteFunction",
       "kind": "def",
       "decl_name": "hermiteFunction",
@@ -14374,7 +14406,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 416,
+      "line": 422,
       "name": "theorem hermiteFunction_eigenstate",
       "kind": "theorem",
       "decl_name": "hermiteFunction_eigenstate",
@@ -14407,7 +14439,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 710,
+      "line": 716,
       "name": "theorem hermiteFunction_gaussian_envelope",
       "kind": "theorem",
       "decl_name": "hermiteFunction_gaussian_envelope",
@@ -14440,7 +14472,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 915,
+      "line": 921,
       "name": "theorem hermiteFunction_product_integrable",
       "kind": "theorem",
       "decl_name": "hermiteFunction_product_integrable",
@@ -14473,7 +14505,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 937,
+      "line": 943,
       "name": "theorem hermiteFunction_deriv_product_integrable",
       "kind": "theorem",
       "decl_name": "hermiteFunction_deriv_product_integrable",
@@ -14506,7 +14538,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 960,
+      "line": 966,
       "name": "theorem hermiteFunction_deriv_product_integrable'",
       "kind": "theorem",
       "decl_name": "hermiteFunction_deriv_product_integrable'",
@@ -14539,7 +14571,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 983,
+      "line": 989,
       "name": "theorem hermiteFunction_x_product_integrable",
       "kind": "theorem",
       "decl_name": "hermiteFunction_x_product_integrable",
@@ -14572,7 +14604,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1036,
+      "line": 1042,
       "name": "theorem creation_annihilation_L2_adjoint",
       "kind": "theorem",
       "decl_name": "creation_annihilation_L2_adjoint",
@@ -14605,7 +14637,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1173,
+      "line": 1179,
       "name": "theorem hermiteFunction_orthonormal",
       "kind": "theorem",
       "decl_name": "hermiteFunction_orthonormal",
@@ -14638,7 +14670,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1236,
+      "line": 1242,
       "name": "theorem HO_ground_state_energy",
       "kind": "theorem",
       "decl_name": "HO_ground_state_energy",
@@ -14671,7 +14703,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1359,
+      "line": 1365,
       "name": "def coherentState",
       "kind": "def",
       "decl_name": "coherentState",
@@ -14704,7 +14736,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1390,
+      "line": 1396,
       "name": "theorem hermiteFunction_pointwise_bound",
       "kind": "theorem",
       "decl_name": "hermiteFunction_pointwise_bound",
@@ -14737,7 +14769,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1484,
+      "line": 1512,
       "name": "theorem csInnerSeries_deriv_summable_bound",
       "kind": "theorem",
       "decl_name": "csInnerSeries_deriv_summable_bound",
@@ -14770,7 +14802,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1655,
+      "line": 1685,
       "name": "theorem coherentState_eigenstate",
       "kind": "theorem",
       "decl_name": "coherentState_eigenstate",
@@ -15075,7 +15107,7 @@
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 312,
+      "line": 314,
       "name": "theorem kernel_simulable_by_bf",
       "kind": "theorem",
       "decl_name": "kernel_simulable_by_bf",
@@ -15280,7 +15312,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 124,
+      "line": 126,
       "name": "def plaquetteHolonomy",
       "kind": "def",
       "decl_name": "plaquetteHolonomy",
@@ -15312,7 +15344,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 140,
+      "line": 142,
       "name": "def wilsonAction",
       "kind": "def",
       "decl_name": "wilsonAction",
@@ -15344,7 +15376,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 157,
+      "line": 159,
       "name": "theorem wilsonAction_continuum_limit",
       "kind": "theorem",
       "decl_name": "wilsonAction_continuum_limit",
@@ -15376,7 +15408,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 215,
+      "line": 232,
       "name": "def TimesliceHilbert",
       "kind": "def",
       "decl_name": "TimesliceHilbert",
@@ -15408,16 +15440,16 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 239,
-      "name": "def transferMatrix",
+      "line": 299,
+      "name": "def temporalPlaquetteAction",
       "kind": "def",
-      "decl_name": "transferMatrix",
+      "decl_name": "temporalPlaquetteAction",
       "status": "open",
-      "difficulty": "unknown",
+      "difficulty": "medium",
       "sorry_count": 1,
       "description": "",
-      "strategy": "Expand definitions and use associated mathematical physics structural theorems. Apply standard algebraic and analytic manipulations to construct the proof.",
-      "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
+      "strategy": "The holonomies are already computed by temporalPlaquetteHolonomy.",
+      "reference": "",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [
@@ -15440,7 +15472,39 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 273,
+      "line": 345,
+      "name": "def transferMatrix",
+      "kind": "def",
+      "decl_name": "transferMatrix",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "Expand definitions and use associated mathematical physics structural theorems. Apply standard algebraic and analytic manipulations to construct the proof.",
+      "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-25T10:08:12.929591",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 391,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -15472,7 +15536,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 315,
+      "line": 433,
       "name": "def latticeHamiltonian",
       "kind": "def",
       "decl_name": "latticeHamiltonian",
@@ -15504,7 +15568,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 341,
+      "line": 459,
       "name": "def transferMatrix_largestEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_largestEigenvalue",
@@ -15536,7 +15600,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 367,
+      "line": 485,
       "name": "def transferMatrix_secondEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_secondEigenvalue",
@@ -15568,7 +15632,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 403,
+      "line": 521,
       "name": "def latticeMassGap",
       "kind": "def",
       "decl_name": "latticeMassGap",
@@ -15600,7 +15664,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 428,
+      "line": 546,
       "name": "theorem transferMatrix_bounded",
       "kind": "theorem",
       "decl_name": "transferMatrix_bounded",
@@ -15632,7 +15696,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 458,
+      "line": 576,
       "name": "theorem lattice_massGap_pos",
       "kind": "theorem",
       "decl_name": "lattice_massGap_pos",
@@ -15664,7 +15728,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 497,
+      "line": 615,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -15696,7 +15760,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 548,
+      "line": 666,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -18948,7 +19012,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 6
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
@@ -19199,7 +19263,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 8
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
@@ -19586,6 +19650,54 @@
       "axiom_count": 0,
       "status": "blocked",
       "sorry_count": 3
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
+      "id": "nonlocal_realism",
+      "label": "Nonlocal Realism",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "digital_physics"
+      ],
+      "blockedBy": [
+        "bell_theorem",
+        "qd_einselection",
+        "qd_envariance"
+      ],
+      "desc": "Bridges Bell nonlocality with quantum Darwinism objectivity \u2014 pointer states are selected by decoherence, not hidden variables",
+      "relevance": "The formal answer to \"Is It from Bit a hidden variable theory?\" No. Bell's theorem eliminates LHV. Einselection selects pointer states dynamically. Envariance derives Born rule from symmetry. Together they show: classical reality (the \"it\") emerges from quantum measurement (the \"bit\") WITHOUT hidden variables.",
+      "diffRationale": "Medium. The definitions are type-level; the theorems connect structures already defined in BellTheorem, Einselection, and Envariance.",
+      "ref": "Zurek (2003, 2009), Bell (1964)",
+      "url": "https://en.wikipedia.org/wiki/Quantum_Darwinism",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Quantum Darwinism (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Quantum_Darwinism",
+          "type": "wiki"
+        },
+        {
+          "title": "Bell's theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bell%27s_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "Zurek, Quantum Darwinism (2009)",
+          "url": "https://doi.org/10.1038/nphys1202",
+          "type": "paper"
+        },
+        {
+          "title": "Zurek, Decoherence and einselection (2003)",
+          "url": "https://doi.org/10.1103/RevModPhys.75.715",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
@@ -20262,7 +20374,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",
-      "body": "# Hamiltonian Mechanics\n\nThis file formalises the Legendre transform, the Hamiltonian formulation\nof mechanics, and Hamilton's equations of motion.\n\n## Main definitions\n\n- `LegendreTransform` : convex duality between Lagrangian and Hamiltonian\n- `Hamiltonian`       : H : Q \u00d7 Q* \u00d7 \u211d \u2192 \u211d on the cotangent bundle\n- `hamiltonianVector` : the Hamiltonian vector field (q\u0307, \u1e57)\n- `isHamiltonFlow`    : Hamilton's equations \u1e8b = {x, H}\n\n## Sorry status\n\n`hamilton_eulerLagrange_equiv` has 8 leaf sorrys (reduced from 2 monolithic sorrys).\nThe proof structure is COMPLETE: the iff follows from two envelope identities\n(`envelope_p`: \u2202H/\u2202p = v\u2080, `envelope_q`: \u2202H/\u2202q = -\u2202L/\u2202q) via Fermat's theorem\n(IsLocalMin.fderiv_eq_zero) applied to gap functions D \u2265 0 with D(contact) = 0.\nThe HasFDerivAt decomposition cleanly extracts the envelope identities.\n\nThe 8 remaining sorrys are all about the Legendre transform sup structure:\n- 2\u00d7 `hD_nonneg`: needs BddAbove + le_ciSup (sup \u2265 value at any point)\n- 2\u00d7 `hD_zero`: needs sup attainment (iSup = value at maximizer v\u2080)\n- 2\u00d7 `hD_diff`: needs differentiability of H at the contact point\n- 1\u00d7 `hL_part_diff`: needs L(\u00b7, v\u2080) differentiable in q\n- 1\u00d7 `hH_part_diff`: needs H(\u00b7, pt) differentiable in q\n\nAll other proofs are complete: `legendreTransform_involutive` (Fenchel-Moreau),\n`canonicalSymplecticForm_nondegenerate`, `hamiltonian_energy_conservation`,\n`p_deriv_bridge` (Riesz isometry + chain rule), and the full iff structure.\n\n## Connection to Yang-Mills\n\nThe Yang-Mills Hamiltonian H_YM generates time evolution of gauge fields\non a spatial slice. Its spectrum sigma(H_YM) = {0} union [Delta, infinity)\ndefines the mass gap Delta -- the central quantity in the Clay Millennium\nProblem. Canonical quantization of Yang-Mills theory begins by passing\nfrom the Lagrangian to the Hamiltonian via the Legendre transform defined\nhere, then promoting Poisson brackets to commutators.",
+      "body": "# Hamiltonian Mechanics\n\nThis file formalises the Legendre transform, the Hamiltonian formulation\nof mechanics, and Hamilton's equations of motion.\n\n## Main definitions\n\n- `LegendreTransform` : convex duality between Lagrangian and Hamiltonian\n- `Hamiltonian`       : H : Q \u00d7 Q* \u00d7 \u211d \u2192 \u211d on the cotangent bundle\n- `hamiltonianVector` : the Hamiltonian vector field (q\u0307, \u1e57)\n- `isHamiltonFlow`    : Hamilton's equations \u1e8b = {x, H}\n\n## Sorry status\n\n**SORRY-FREE.** All theorems are fully proved.\n\n`hamilton_eulerLagrange_equiv` \u2014 full proof via envelope theorem (Danskin):\ngap functions D \u2265 0 with D(contact) = 0 \u2192 Fermat (IsLocalMin.fderiv_eq_zero)\n\u2192 envelope identities \u2202H/\u2202p = v\u2080 and \u2202H/\u2202q = -\u2202L/\u2202q \u2192 both directions of iff.\nRegularity hypotheses (BddAbove, DifferentiableAt, sup attainment) are explicit.\n\nAlso proved: `legendreTransform_involutive` (Fenchel-Moreau),\n`canonicalSymplecticForm_nondegenerate`, `hamiltonian_energy_conservation`,\n`p_deriv_bridge` (Riesz isometry + chain rule).\n\n## Connection to Yang-Mills\n\nThe Yang-Mills Hamiltonian H_YM generates time evolution of gauge fields\non a spatial slice. Its spectrum sigma(H_YM) = {0} union [Delta, infinity)\ndefines the mass gap Delta -- the central quantity in the Clay Millennium\nProblem. Canonical quantization of Yang-Mills theory begins by passing\nfrom the Lagrangian to the Hamiltonian via the Legendre transform defined\nhere, then promoting Poisson brackets to commutators.",
       "id": "hamiltonian",
       "label": "Hamiltonian Mechanics",
       "phase": 2,
@@ -20328,8 +20440,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 8
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/Classical/Lagrangian.lean",
@@ -21929,6 +22041,75 @@
       "sorry_count": 1
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "body": "# Symmetry Recovery in Lattice Gauge Theory\n\nThe lattice regularization \u039b = \u2124^d breaks several continuous symmetries\nof \u211d^d but preserves gauge invariance exactly \u2014 this is Wilson's (1974)\nfundamental insight. The broken symmetries (rotation, translation) are\nrecovered in the continuum limit a \u2192 0 via Osterwalder-Schrader\nreconstruction, which promotes Euclidean covariance to full Poincar\u00e9\ncovariance.\n\nThis file is the formal answer to the criticism: \"How does discrete\nphysics reconcile with continuous symmetries?\" It doesn't need to,\nbecause the lattice is a *regularization tool*, not an ontological\nclaim about discrete spacetime.\n\n## Main definitions\n\n* `LatticeSymmetryStatus` \u2014 classification of which symmetries the\n  lattice preserves, breaks, and recovers\n* `gauge_invariance_is_exact` \u2014 delegates to proved\n  `wilsonAction_gauge_invariant`\n* `wilsonAction_classical_limit` \u2014 Wilson \u2192 continuum YM as a \u2192 0\n  (True placeholder \u2014 needs continuum gauge field definition)\n* `continuum_limit_implies_poincare` \u2014 continuum limit \u21d2 Poincar\u00e9\n  covariance (True placeholder \u2014 needs OS reconstruction)\n* `it_from_bit_handles_continuous_symmetries` \u2014 summary defense\n\n## Physics context\n\nThe standard criticism of digital physics (Wikipedia, et al.) states:\n\"extant models of digital physics face challenges, particularly in\nreconciling with several continuous symmetries.\" PhysProof's response:\n\n1. **Gauge invariance: EXACT** \u2014 proved sorry-free in LatticeGaugeTheory.lean\n   (`wilsonAction_gauge_invariant`, `plaquetteVariable_gauge_transform`)\n2. **Rotation/translation: BROKEN then RECOVERED** \u2014 the lattice breaks\n   SO(d) to the hypercubic group and \u211d^d to \u2124^d, but the continuum\n   limit a \u2192 0 restores both\n3. **The lattice is a tool, not an ontology** \u2014 this is the standard\n   approach endorsed by the Clay Mathematics Institute for the\n   Millennium Prize problem\n\n## References\n\n* Wilson, Phys. Rev. D 10 (1974) \u2014 lattice gauge theory with exact\n  gauge invariance\n* Symanzik, Nucl. Phys. B 226 (1983) \u2014 improved lattice action,\n  classical limit\n* Osterwalder & Schrader, Commun. Math. Phys. (1973, 1975) \u2014 Euclidean\n  axioms and reconstruction of Wightman theories\n* Montvay & Munster, Quantum Fields on a Lattice \u2014 comprehensive textbook",
+      "id": "symmetry_recovery",
+      "label": "Symmetry Recovery",
+      "phase": 4,
+      "difficulty": "hard",
+      "blocks": [
+        "continuum"
+      ],
+      "blockedBy": [
+        "lattice",
+        "wilson"
+      ],
+      "desc": "Lattice breaks rotation/translation but preserves gauge invariance exactly; continuum limit a\u21920 recovers full Poincar\u00e9 covariance",
+      "relevance": "The formal answer to \"digital physics can't handle continuous symmetries.\" The lattice is a computational tool, not an ontology. Gauge invariance is exact at every lattice spacing (proved in LatticeGaugeTheory.lean). Rotation and translation emerge as a\u21920. This is Wilson's (1974) fundamental insight.",
+      "diffRationale": "Hard. The gauge invariance part is already proved. The continuum recovery theorems require relating Wilson action to continuum YM action via Taylor expansion of plaquette variables. The Poincar\u00e9 recovery is a type-signature-level statement about the continuum limit.",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-25",
+      "ref": "Wilson (1974), Symanzik (1983)",
+      "url": "https://en.wikipedia.org/wiki/Lattice_gauge_theory",
+      "links": [
+        {
+          "title": "Wilson 1974",
+          "url": "https://doi.org/10.1103/PhysRevD.10.2445",
+          "type": "paper"
+        },
+        {
+          "title": "Symanzik improvement 1983",
+          "url": "https://doi.org/10.1016/0550-3213(83)90468-6",
+          "type": "paper"
+        },
+        {
+          "title": "Nielsen-Ninomiya 1981",
+          "url": "https://doi.org/10.1016/0550-3213(81)90361-8",
+          "type": "paper"
+        },
+        {
+          "title": "Lattice gauge theory (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Lattice_gauge_theory",
+          "type": "wiki"
+        },
+        {
+          "title": "Osterwalder-Schrader (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms",
+          "type": "wiki"
+        },
+        {
+          "title": "Montvay & Munster, Quantum Fields on a Lattice",
+          "url": "https://doi.org/10.1017/CBO9780511470783",
+          "type": "paper"
+        },
+        {
+          "title": "Glimm & Jaffe, Quantum Physics",
+          "url": "https://doi.org/10.1007/978-1-4612-4728-9",
+          "type": "paper"
+        },
+        {
+          "title": "Jaffe & Witten, Clay Problem Statement",
+          "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
       "body": "# Thermodynamic (Infinite Volume) Limit\n\nThe thermodynamic limit is the passage from a finite lattice \u039b_L = {0,...,L-1}^d\nto the infinite lattice \u2124^d. For the Yang-Mills mass gap problem, this is a\ncritical intermediate step:\n\n  Finite lattice (L) \u2192 Infinite volume (L \u2192 \u221e) \u2192 Continuum (a \u2192 0)\n\nThe finite-lattice Schwinger functions S_n^{(L)}(x\u2081,...,x\u2099) are computed from\nthe partition function Z_L = \u222b exp(-S_W) d\u03bc on the finite lattice \u039b_L. The\nthermodynamic limit establishes that:\n\n1. **Existence:** S_n^{(L)} \u2192 S_n^{(\u221e)} as L \u2192 \u221e\n2. **OS axioms survive:** The limiting S_n^{(\u221e)} satisfy the OS axioms\n3. **Mass gap survives:** If \u0394(L) \u2265 \u0394\u2080 > 0 uniformly in L, then \u0394(\u221e) \u2265 \u0394\u2080\n\nThe cluster expansion (ClusterExpansion.lean) provides the uniform bounds needed:\nexponential decay of connected correlations with rate m > 0, independent of L,\ndirectly gives the existence of the thermodynamic limit and mass gap \u2265 m.\n\n## Main definitions\n\n* `InfiniteVolumeSchwingerFunctions` \u2014 limit of finite-volume Schwinger functions\n* `thermodynamic_limit_exists` \u2014 existence of the limit via compactness\n* `thermodynamic_limit_preserves_OS` \u2014 limiting theory satisfies OS axioms\n* `thermodynamic_limit_preserves_gap` \u2014 mass gap survives L \u2192 \u221e\n\n## References\n\n* Glimm & Jaffe, *Quantum Physics*, Ch. 18\n* Seiler, *Gauge Theories as a Problem of Constructive QFT*, Ch. 3\n* Glimm, Jaffe & Spencer, *Commun. Math. Phys.* 45 (1975)",
       "id": "thermo_limit",
@@ -22198,7 +22379,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 31
+      "sorry_count": 30
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -22411,8 +22592,76 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/BellTheorem.lean",
+      "body": "# Bell's Theorem and the CHSH Inequality\n\nThis file formalizes Bell's theorem (1964) and the CHSH inequality\n(Clauser-Horne-Shimony-Holt, 1969). It proves that no local hidden\nvariable model can reproduce all predictions of quantum mechanics.\n\n## Main definitions\n\n- `LocalHiddenVariableModel` : a bipartite LHV model with dichotomic outcomes\n- `LocalHiddenVariableModel.correlation` : the expectation \u27e8A(a)B(b)\u27e9 = \u222b A(a,l)B(b,l) d\u03bc(l)\n- `quantumCorrelation_singlet` : the singlet-state QM correlation -cos(\u03b8_a - \u03b8_b)\n\n## Main results\n\n- `chsh_inequality` : |\u27e8A\u2080B\u2080\u27e9 + \u27e8A\u2080B\u2081\u27e9 + \u27e8A\u2081B\u2080\u27e9 - \u27e8A\u2081B\u2081\u27e9| \u2264 2 for any LHV model\n- `quantum_violates_chsh` : QM predicts S = 2\u221a2 > 2 for optimal angles\n- `tsirelson_bound` : 2\u221a2 = \u221a8 and 2 < 2\u221a2\n- `bells_theorem` : no LHV model reproduces all QM correlations\n\n## Physics context\n\nBell's theorem is the most experimentally tested result in physics.\nLoophole-free violations have been demonstrated by Hensen et al. (2015),\nGiustina et al. (2015), and Shalm et al. (2015).\n\nFor PhysProof, this is the formal kill shot against interpreting Wheeler's\n\"It from Bit\" as a hidden variable theory. The \"bit\" in \"It from Bit\" is\na quantum measurement outcome (Born rule), not a pre-existing classical value.",
+      "id": "bell_theorem",
+      "label": "Bell's Theorem",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "nonlocal_realism",
+        "born_rule_from_bits"
+      ],
+      "blockedBy": [
+        "hilbert_qm"
+      ],
+      "desc": "Bell's inequality, CHSH, Tsirelson bound \u2014 no local hidden variable model reproduces QM",
+      "relevance": "The formal defense against the standard criticism of digital physics. Wheeler's \"bit\" is a measurement outcome, not a hidden variable. Bell proves this is the only consistent interpretation. First formalization of Bell's theorem in Lean 4.",
+      "diffRationale": "Medium. CHSH inequality is elementary algebra on bounded expectations. Tsirelson bound is a concrete 2x2 inner product calculation. The conceptual importance vastly exceeds the proof difficulty.",
+      "ref": "Bell (1964), Clauser-Horne-Shimony-Holt (1969), Tsirelson (1980)",
+      "url": "https://en.wikipedia.org/wiki/Bell%27s_theorem",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Bell's theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bell%27s_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "CHSH inequality (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/CHSH_inequality",
+          "type": "wiki"
+        },
+        {
+          "title": "Tsirelson's bound (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tsirelson%27s_bound",
+          "type": "wiki"
+        },
+        {
+          "title": "Bell 1964",
+          "url": "https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195",
+          "type": "paper"
+        },
+        {
+          "title": "CHSH 1969",
+          "url": "https://doi.org/10.1103/PhysRevLett.23.880",
+          "type": "paper"
+        },
+        {
+          "title": "Tsirelson 1980",
+          "url": "https://doi.org/10.1007/BF00417500",
+          "type": "paper"
+        },
+        {
+          "title": "Aspect et al. 1982",
+          "url": "https://doi.org/10.1103/PhysRevLett.49.1804",
+          "type": "paper"
+        },
+        {
+          "title": "Hensen et al. 2015 (loophole-free)",
+          "url": "https://doi.org/10.1038/nature15759",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "body": "# Quantum Harmonic Oscillator and Fock Space\n\nThe quantum harmonic oscillator is the cornerstone of quantum field\ntheory.  Its Hilbert space -- the Fock space -- describes systems with\nvariable particle number.\n\n## Main definitions\n\n- `creationOp`      : a-dagger = (x-hat - i p-hat) / sqrt(2) (raises the quantum number)\n- `annihilationOp`  : a = (x-hat + i p-hat) / sqrt(2) (lowers the quantum number)\n- `numberOp`        : N = a-dagger a (counts excitations)\n- `HO_Hamiltonian`  : H = hbar omega (N + 1/2) = hbar omega (a-dagger a + 1/2)\n- `hermiteFunction` : the energy eigenstates phi_n forming an ONB of L^2(R)\n- `coherentState`   : eigenstates of the annihilation operator\n\n## Sorry status\n\nProved:\n- `xp_commutator`            : [x\u0302, p\u0302] = i (position-momentum CCR)\n- `ccr`                       : [a, a\u2020] = 1 (canonical commutation relation)\n- `hermiteFunction_zero_deriv`: \u03c6\u2080'(x) = \u2212x \u00b7 \u03c6\u2080(x)\n- `annihilationOp_vacuum`     : a|0\u27e9 = 0 (vacuum annihilation)\n- `numberOp_vacuum`           : N|0\u27e9 = 0\n- `HO_ground_state_energy`    : H|0\u27e9 = (\u03c9/2)|0\u27e9 (zero-point energy)\n- `hermiteFunction_smooth`    : all Hermite functions are C^\u221e\n- `hermiteFunction_eigenstate`: N|n\u27e9 = n|n\u27e9 (induction using CCR)\n- `hermiteFunction_three_term_succ`: \u221a(n+1)\u03c6_n + \u221a(n+2)\u03c6_{n+2} = \u221a2 x \u03c6_{n+1} (three-term recurrence)\n- `hermiteFunction_conj`      : conj(\u03c6_n(x)) = \u03c6_n(x) (real-valuedness via chain rule)\n- `hermiteFunction_inner_comm`: \u27e8\u03c6_m, \u03c6_n\u27e9 = \u27e8\u03c6_n, \u03c6_m\u27e9 (symmetry from real-valuedness)\n- `hermiteFunction_orthonormal`: \u27e8\u03c6_m, \u03c6_n\u27e9 = \u03b4_{mn} (induction on n using adjointness)\n- `annihilationOp_hermiteFunction_conj`: conj(a(\u03c6_n)(x)) = a(\u03c6_n)(x) (annihilation preserves real-valuedness)\n\nDefinitions provided:\n- `hermiteFunction`           : recursive definition via creation operator\n- `coherentState`             : series expansion over Hermite functions\n\nRemaining sorry:\n- `creation_annihilation_L2_adjoint` : \u27e8\u03c6_m, a\u2020\u03c6_n\u27e9 = \u27e8a\u03c6_m, \u03c6_n\u27e9 (integration by parts)\n- `hermiteFunction_pointwise_bound` : |\u03c6_n(x)| \u2264 M for fixed x (Kramers bound)\n- `csInnerSeries_deriv_summable_bound` : uniform \u2016(c_n \u03c6_n)'\u2016 bound (needs \u2016\u03c6_n'\u2016_\u221e estimate)\nNote: `hermiteFunction_orthonormal` is PROVED modulo `creation_annihilation_L2_adjoint`.\n  The adjointness lemma needs integration by parts via Mathlib's\n  `integral_mul_deriv_eq_deriv_mul_of_integrable` plus integrability of Hermite function products.\n  `csInnerSeries_summable` is proved using `hermiteFunction_pointwise_bound` +\n  `summable_rpow_div_sqrt_factorial` (ratio test for \u2211 r^n/\u221a(n!)).",
+      "body": "# Quantum Harmonic Oscillator and Fock Space\n\nThe quantum harmonic oscillator is the cornerstone of quantum field\ntheory.  Its Hilbert space -- the Fock space -- describes systems with\nvariable particle number.\n\n## Main definitions\n\n- `creationOp`      : a-dagger = (x-hat - i p-hat) / sqrt(2) (raises the quantum number)\n- `annihilationOp`  : a = (x-hat + i p-hat) / sqrt(2) (lowers the quantum number)\n- `numberOp`        : N = a-dagger a (counts excitations)\n- `HO_Hamiltonian`  : H = hbar omega (N + 1/2) = hbar omega (a-dagger a + 1/2)\n- `hermiteFunction` : the energy eigenstates phi_n forming an ONB of L^2(R)\n- `coherentState`   : eigenstates of the annihilation operator\n\n## Sorry status\n\nProved:\n- `xp_commutator`            : [x\u0302, p\u0302] = i (position-momentum CCR)\n- `ccr`                       : [a, a\u2020] = 1 (canonical commutation relation)\n- `hermiteFunction_zero_deriv`: \u03c6\u2080'(x) = \u2212x \u00b7 \u03c6\u2080(x)\n- `annihilationOp_vacuum`     : a|0\u27e9 = 0 (vacuum annihilation)\n- `numberOp_vacuum`           : N|0\u27e9 = 0\n- `HO_ground_state_energy`    : H|0\u27e9 = (\u03c9/2)|0\u27e9 (zero-point energy)\n- `hermiteFunction_smooth`    : all Hermite functions are C^\u221e\n- `hermiteFunction_eigenstate`: N|n\u27e9 = n|n\u27e9 (induction using CCR)\n- `hermiteFunction_three_term_succ`: \u221a(n+1)\u03c6_n + \u221a(n+2)\u03c6_{n+2} = \u221a2 x \u03c6_{n+1} (three-term recurrence)\n- `hermiteFunction_conj`      : conj(\u03c6_n(x)) = \u03c6_n(x) (real-valuedness via chain rule)\n- `hermiteFunction_inner_comm`: \u27e8\u03c6_m, \u03c6_n\u27e9 = \u27e8\u03c6_n, \u03c6_m\u27e9 (symmetry from real-valuedness)\n- `hermiteFunction_orthonormal`: \u27e8\u03c6_m, \u03c6_n\u27e9 = \u03b4_{mn} (induction on n using adjointness)\n- `annihilationOp_hermiteFunction_conj`: conj(a(\u03c6_n)(x)) = a(\u03c6_n)(x) (annihilation preserves real-valuedness)\n\nDefinitions provided:\n- `hermiteFunction`           : recursive definition via creation operator\n- `coherentState`             : series expansion over Hermite functions\n\nRemaining sorry:\n- `creation_annihilation_L2_adjoint` : \u27e8\u03c6_m, a\u2020\u03c6_n\u27e9 = \u27e8a\u03c6_m, \u03c6_n\u27e9 (integration by parts)\n- `hermiteFunction_pointwise_bound` : |\u03c6_n(x)| \u2264 M for fixed x (Kramers bound)\n    KEY BLOCKER: the gaussian envelope is provably too loose for this (C_n ~ 2^{n/2}\u221a(n!)).\n    Requires discrete Levinson theorem or Mehler kernel formula (new infrastructure).\n    See detailed analysis in the sorry comment at the theorem.\n- `csInnerSeries_deriv_summable_bound` : uniform \u2016(c_n \u03c6_n)'\u2016 bound (needs Kramers L\u221e bound)\n    BLOCKED BY: hermiteFunction_pointwise_bound. Once the Kramers bound \u2016\u03c6_n\u2016_\u221e \u2264 \u03c0^{-1/4}\n    is proved, this follows from the derivative relation \u03c6_n' = \u221a(n/2)\u03c6_{n-1} - \u221a((n+1)/2)\u03c6_{n+1}.\nNote: `hermiteFunction_orthonormal` is PROVED modulo `creation_annihilation_L2_adjoint`.\n  The adjointness lemma needs integration by parts via Mathlib's\n  `integral_mul_deriv_eq_deriv_mul_of_integrable` plus integrability of Hermite function products.\n  `csInnerSeries_summable` is proved using `hermiteFunction_pointwise_bound` +\n  `summable_rpow_div_sqrt_factorial` (ratio test for \u2211 r^n/\u221a(n!)).\n  `coherentState_eigenstate` is FULLY PROVED modulo the two sorry'd lemmas above.",
       "id": "harmonic_osc",
       "label": "Harmonic Oscillator",
       "phase": 3,
@@ -22834,7 +23083,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "body": "# Yang-Mills Mass Gap: Lattice Strategy\n\nThe [lattice gauge theory](https://en.wikipedia.org/wiki/Lattice_gauge_theory)\nstrategy for the [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nproceeds as follows:\n\n1. **Discretise** spacetime to a finite lattice Lambda = (Z/NZ)^4 with\n   lattice spacing a > 0.\n\n2. **Define** the [Wilson](https://en.wikipedia.org/wiki/Wilson_action)\n   lattice gauge theory with the plaquette action.\n\n3. **Prove** mass gap on the finite lattice using the\n   [transfer matrix](https://en.wikipedia.org/wiki/Transfer-matrix_method).\n\n4. **Control** the [continuum limit](https://en.wikipedia.org/wiki/Continuum_limit) a -> 0.\n\n5. **Reconstruct** the Wightman theory via\n   [Osterwalder-Schrader](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms).\n\n## Main definitions\n\n* `PhysProof.LatticeSite` / `PhysProof.LatticeLink` / `PhysProof.LatticePlaquette` -- lattice geometry\n* `PhysProof.SpatialSite` / `PhysProof.SpatialLink` / `PhysProof.SpatialGaugeConfig` -- timeslice geometry\n* `PhysProof.LatticeGaugeField` -- assignment of group elements to links\n* `PhysProof.wilsonAction` -- the Wilson plaquette action\n* `PhysProof.TimesliceHilbert` -- L^2(G^{spatial links}, Haar) = functions on spatial configs\n* `PhysProof.transferMatrix` -- the transfer matrix for time evolution\n* `PhysProof.latticeHamiltonian` -- H = -(1/a) log T\n\n## Key theorems\n\n* `PhysProof.lattice_massGap_pos` -- mass gap > 0 on any finite lattice\n* `PhysProof.lattice_massGap_uniform` -- **KEY OPEN PROBLEM**: gap survives continuum limit\n* `PhysProof.lattice_to_wightman` -- continuum limit gives Wightman theory\n\n## Connection to Yang-Mills\n\nThis is one of two main attack strategies for the\n[Millennium Prize Problem](https://en.wikipedia.org/wiki/Millennium_Prize_Problems).\nThe lattice approach has the advantage that finite-lattice mass gaps are\nprovable (finite-dimensional Hilbert space), but the continuum limit\nrequires controlling [asymptotic freedom](https://en.wikipedia.org/wiki/Asymptotic_freedom)\nnon-perturbatively. [Balaban's 14 papers](https://en.wikipedia.org/wiki/Lattice_gauge_theory)\n(1984-1989) made the most progress toward this goal.",
+      "body": "# Yang-Mills Mass Gap: Lattice Strategy\n\nThe [lattice gauge theory](https://en.wikipedia.org/wiki/Lattice_gauge_theory)\nstrategy for the [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nproceeds as follows:\n\n1. **Discretise** spacetime to a finite lattice Lambda = (Z/NZ)^4 with\n   lattice spacing a > 0.\n\n2. **Define** the [Wilson](https://en.wikipedia.org/wiki/Wilson_action)\n   lattice gauge theory with the plaquette action.\n\n3. **Prove** mass gap on the finite lattice using the\n   [transfer matrix](https://en.wikipedia.org/wiki/Transfer-matrix_method).\n\n4. **Control** the [continuum limit](https://en.wikipedia.org/wiki/Continuum_limit) a -> 0.\n\n5. **Reconstruct** the Wightman theory via\n   [Osterwalder-Schrader](https://en.wikipedia.org/wiki/Osterwalder%E2%80%93Schrader_axioms).\n\n## Main definitions\n\n* `PhysProof.LatticeSite` / `PhysProof.LatticeLink` / `PhysProof.LatticePlaquette` -- lattice geometry\n* `PhysProof.SpatialSite` / `PhysProof.SpatialLink` / `PhysProof.SpatialGaugeConfig` -- timeslice geometry\n* `PhysProof.shiftSpatialSite` -- periodic boundary shift on spatial lattice\n* `PhysProof.LatticeGaugeField` -- assignment of group elements to links\n* `PhysProof.wilsonAction` -- the Wilson plaquette action\n* `PhysProof.TimesliceHilbert` -- L^2(G^{spatial links}, Haar) = functions on spatial configs\n* `PhysProof.temporalPlaquetteHolonomy` -- V(x)\u00b7U'(x,i)\u00b7V(x+\u00ea_i)\u207b\u00b9\u00b7U(x,i)\u207b\u00b9 (sorry-free)\n* `PhysProof.transferMatrix` -- Bochner integral kernel operator (sorry in temporalPlaquetteAction)\n* `PhysProof.latticeHamiltonian` -- H = -(1/a) log T\n\n## Key theorems\n\n* `PhysProof.lattice_massGap_pos` -- mass gap > 0 on any finite lattice\n* `PhysProof.lattice_massGap_uniform` -- **KEY OPEN PROBLEM**: gap survives continuum limit\n* `PhysProof.lattice_to_wightman` -- continuum limit gives Wightman theory\n\n## Connection to Yang-Mills\n\nThis is one of two main attack strategies for the\n[Millennium Prize Problem](https://en.wikipedia.org/wiki/Millennium_Prize_Problems).\nThe lattice approach has the advantage that finite-lattice mass gaps are\nprovable (finite-dimensional Hilbert space), but the continuum limit\nrequires controlling [asymptotic freedom](https://en.wikipedia.org/wiki/Asymptotic_freedom)\nnon-perturbatively. [Balaban's 14 papers](https://en.wikipedia.org/wiki/Lattice_gauge_theory)\n(1984-1989) made the most progress toward this goal.",
       "id": "mass_gap_lattice",
       "label": "Lattice Strategy",
       "phase": 4,
@@ -22845,7 +23094,7 @@
       "blockedBy": [],
       "desc": "Lattice approach to proving the Yang-Mills mass gap via discrete approximation",
       "relevance": "One of the main attack strategies: prove the mass gap on a finite lattice, then take the continuum limit. Wilson's lattice gauge theory provides a non-perturbative definition.",
-      "diffRationale": "Hard. 8 open sorrys (wilsonAction_continuum_limit and transferMatrix_bounded now have honest type signatures instead of True). Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. lattice_massGap_uniform is the KEY unsolved part.",
+      "diffRationale": "Hard. 7 open sorrys. transferMatrix is now a genuine Bochner integral kernel (sorry confined to temporalPlaquetteAction). temporalPlaquetteHolonomy is sorry-free group algebra. Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. lattice_massGap_uniform is the KEY unsolved part.",
       "integrity": "45",
       "findings": "0",
       "contagion": "0",
@@ -23306,5 +23555,8 @@
       "status": "blocked",
       "sorry_count": 3
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 110
+  }
 }

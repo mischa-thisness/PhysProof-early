@@ -3122,5 +3122,9 @@ namespace PhysProof
 assert_no_sorry bfMultiStep_bfMoveL
 assert_no_sorry finalization_preserves_cell0
 -- assert_no_sorry dispatchBlock_nonmatching  -- skip: transitive sorry (dispatchPrefix_nonmatching)
+assert_no_sorry dispatchBlock_matching_halt
+assert_no_sorry dispatchBlock_matching_inc
+assert_no_sorry dispatchPrefix_matching
+assert_no_sorry dispatchPrefix_nonmatching
 end PhysProof
 -- ============================================================

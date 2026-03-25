@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-24T23:13:05.677936",
+  "generated": "2026-03-25T10:55:26.390158",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -2287,6 +2287,55 @@
         }
       ]
     },
+    "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Wilson 1974",
+          "url": "https://doi.org/10.1103/PhysRevD.10.2445",
+          "description": "Confinement of quarks \u2014 lattice gauge theory preserves gauge invariance exactly",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevD.10.2445"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Symanzik 1983",
+          "url": "https://doi.org/10.1016/0550-3213(83)90468-6",
+          "description": "Continuum limit and improved action \u2014 classical limit of Wilson action",
+          "urls": [
+            "https://doi.org/10.1016/0550-3213(83)90468-6"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Osterwalder & Schrader 1973",
+          "url": "https://doi.org/10.1007/BF01645738",
+          "description": "Axioms for Euclidean Green's functions \u2014 reconstruction theorem",
+          "urls": [
+            "https://doi.org/10.1007/BF01645738"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Osterwalder & Schrader 1975",
+          "url": "https://doi.org/10.1007/BF01608978",
+          "description": "Axioms for Euclidean Green's functions II \u2014 OS positivity",
+          "urls": [
+            "https://doi.org/10.1007/BF01608978"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Montvay & Munster, Quantum Fields on a Lattice",
+          "url": "https://doi.org/10.1017/CBO9780511470783",
+          "description": "Ch. 6: Continuum limit and recovery of continuous symmetries",
+          "urls": [
+            "https://doi.org/10.1017/CBO9780511470783"
+          ]
+        }
+      ]
+    },
     "PhysProof/Physics/QFT/Constructive/WickRotation.lean": {
       "references": [
         {
@@ -2827,11 +2876,11 @@
     }
   },
   "stats": {
-    "files_with_references": 74,
-    "total_entries": 294,
+    "files_with_references": 75,
+    "total_entries": 299,
     "by_type": {
-      "PAPER": 139,
-      "TEXTBOOK": 145,
+      "PAPER": 143,
+      "TEXTBOOK": 146,
       "EXPERIMENT": 2,
       "OPEN": 8
     }

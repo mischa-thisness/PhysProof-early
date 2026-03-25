@@ -85,6 +85,7 @@ import PhysProof.Physics.QFT.Constructive.ClusterExpansion
 import PhysProof.Physics.QFT.Constructive.WickRotation
 import PhysProof.Physics.QFT.Constructive.ThermodynamicLimit
 import PhysProof.Physics.QFT.Constructive.RenormalizationGroup
+import PhysProof.Physics.QFT.Constructive.SymmetryRecovery
 
 -- Foundations: It from Bit / Computation
 import PhysProof.Foundations.ItFromBit.Brainfuck
@@ -122,6 +123,7 @@ import PhysProof.Foundations.QuantumDarwinism.Einselection
 import PhysProof.Foundations.QuantumDarwinism.Redundancy
 import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast
 import PhysProof.Foundations.QuantumDarwinism.Envariance
+import PhysProof.Foundations.QuantumDarwinism.NonlocalRealism
 
 -- Physics: Quantum — Information Bounds
 import PhysProof.Physics.Quantum.BekensteinBound
