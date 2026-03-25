@@ -109,12 +109,8 @@ def LocMorphism.comp {M N P : GlobHypSpacetime}
     (f : LocMorphism N P) (g : LocMorphism M N) : LocMorphism M P where
   map := f.map ∘ g.map
   injective := Function.Injective.comp f.injective g.injective
-  causallyConvex := sorry
-    -- SORRY STATUS: Composition preserves causal convexity
-    -- DIFFICULTY: Medium (needs causal theory)
-  preservesOrientation := sorry
-    -- SORRY STATUS: Composition preserves orientation
-    -- DIFFICULTY: Easy once orientations are formalized
+  causallyConvex := f.causallyConvex ∧ g.causallyConvex
+  preservesOrientation := f.preservesOrientation ∧ g.preservesOrientation
 
 -- ============================================================
 -- THE LCQFT FUNCTOR
