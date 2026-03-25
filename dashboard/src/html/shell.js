@@ -1900,14 +1900,14 @@ function _renderGraphInner(graphEl) {
   var compact = containerW < 700;
   var mid = !compact && containerW < 1000;
 
-  var nodeW = compact ? 100 : 120;
-  var nodeH = compact ? 40 : 46;
-  var colW = compact ? 112 : (mid ? 126 : 140);
+  var nodeW = compact ? 110 : 140;
+  var nodeH = compact ? 50 : 56;
+  var colW = compact ? 122 : (mid ? 146 : 158);
   var rowH = nodeH + (colW - nodeW);
   var offX = compact ? 6 : 12;
   var offY = compact ? 28 : 36;
   var pad = compact ? 10 : 16;
-  var labelLen = compact ? 14 : 19;
+  var labelLen = compact ? 28 : 36;
   var fontSize = compact ? 7 : 8;
 
   // Determine max columns that fit
@@ -2484,7 +2484,7 @@ function _renderGraphInner(graphEl) {
     }
 
     // Status indicator: diamond for audit, spinner for active, glyph for normal
-    var dotCx = px-nodeW/2+10, dotCy = py-6;
+    var dotCx = px-nodeW/2+10, dotCy = py-nodeH/2+10;
     if (isActive && !isAudit) {
       svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="10" class="node-spinner"'
         + ' style="opacity:0.7;animation:node-spin-color 3s linear infinite"'
@@ -2497,9 +2497,43 @@ function _renderGraphInner(graphEl) {
     }
 
     var textFill = ns.isSimulation ? 'var(--simulation-text)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text2)' : 'var(--heading-color)';
-    svg += '<text x="'+(px-nodeW/2+19)+'" y="'+(py-3)+'" font-size="'+fontSize+'" style="fill:'+textFill+'"'
-      + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="'+(n.milestone ? 600 : 400)+'">'
-      + esc(trunc(n.label, labelLen)) + '</text>';
+    // Two-line label: split at word boundary near midpoint
+    var fullLabel = n.label || '';
+    var maxLineChars = compact ? 13 : 17;
+    var line1 = fullLabel, line2 = '';
+    if (fullLabel.length > maxLineChars) {
+      // Find best split point (space nearest midpoint)
+      var mid_pt = Math.floor(fullLabel.length / 2);
+      var bestSplit = -1;
+      for (var si = mid_pt; si >= Math.max(mid_pt - 6, 0); si--) {
+        if (fullLabel[si] === ' ' || fullLabel[si] === '-') { bestSplit = si; break; }
+      }
+      if (bestSplit < 0) {
+        for (var si = mid_pt + 1; si < Math.min(mid_pt + 6, fullLabel.length); si++) {
+          if (fullLabel[si] === ' ' || fullLabel[si] === '-') { bestSplit = si; break; }
+        }
+      }
+      if (bestSplit > 0) {
+        line1 = fullLabel.substring(0, bestSplit + (fullLabel[bestSplit] === '-' ? 1 : 0));
+        line2 = fullLabel.substring(bestSplit + 1);
+        if (line1.length > maxLineChars) line1 = trunc(line1, maxLineChars);
+        if (line2.length > maxLineChars) line2 = trunc(line2, maxLineChars);
+      } else {
+        line1 = trunc(fullLabel, maxLineChars);
+      }
+    }
+    var textX = px - nodeW/2 + 19;
+    var textY1 = line2 ? py - 9 : py - 3;
+    var textY2 = py + 2;
+    var fontW = n.milestone ? 600 : 400;
+    svg += '<text x="'+textX+'" y="'+textY1+'" font-size="'+fontSize+'" style="fill:'+textFill+'"'
+      + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="'+fontW+'">'
+      + esc(line1) + '</text>';
+    if (line2) {
+      svg += '<text x="'+textX+'" y="'+textY2+'" font-size="'+fontSize+'" style="fill:'+textFill+';opacity:0.85"'
+        + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="'+fontW+'">'
+        + esc(line2) + '</text>';
+    }
 
     // Bottom-right label: audit gap/done vs sorry count
     var isProven = isProvenNode;
@@ -2541,12 +2575,12 @@ function _renderGraphInner(graphEl) {
       svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5" fill="url(#'+axPatId+')"/>';
       svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5" fill="none" stroke="var(--node-stroke-axiom)" stroke-width="1.4" opacity="0.5" stroke-dasharray="3 1.5"/>';
     }
-    svg += '<text x="'+(px+nodeW/2-6)+'" y="'+(py+15)+'" font-size="7" style="fill:'+bottomColor+'" text-anchor="end"'
+    svg += '<text x="'+(px+nodeW/2-6)+'" y="'+(py+nodeH/2-5)+'" font-size="7" style="fill:'+bottomColor+'" text-anchor="end"'
       + ' font-weight="'+(isProven || isAxiomatized ? '700' : '400')+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace">'+bottomRight+'</text>';
 
     var diffLabel = {millennium:"\\u2605\\u2605\\u2605\\u2605\\u2605", "very-hard":"\\u2605\\u2605\\u2605\\u2605", hard:"\\u2605\\u2605\\u2605", medium:"\\u2605\\u2605", easy:"\\u2605"};
-    svg += '<text x="'+(px-nodeW/2+10)+'" y="'+(py+15)+'" font-size="6.5" style="fill:'+(isAudit ? 'var(--node-stroke-audit)' : 'var(--text4)')+'"'
+    svg += '<text x="'+(px-nodeW/2+10)+'" y="'+(py+nodeH/2-5)+'" font-size="6.5" style="fill:'+(isAudit ? 'var(--node-stroke-audit)' : 'var(--text4)')+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace">'+(diffLabel[n.difficulty] || "\\u2605")+'</text>';
 
     // Audit severity indicator dot (top-right corner)
