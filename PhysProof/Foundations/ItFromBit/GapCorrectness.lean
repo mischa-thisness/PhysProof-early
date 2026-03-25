@@ -1024,7 +1024,10 @@ After the loop completes:
 - cell 2 = q + n / 2 (as UInt8)
 - cell 7 = 0
 
-Fuel cost: 52 * n + 1 (at most 52 steps per iteration + 1 for loop exit).
+Fuel bound: 52 * n + 1 suffices. The actual fuel consumed per iteration pair
+is 99 (47 for toggle 0→1 via `dm2_step0` + 52 for toggle 1→0 via `dm2_step1`)
+plus 1 for the loop exit check. The remaining fuel is existentially quantified
+since the exact cost depends on parity.
 
 The proof uses the per-iteration step-throughs `dm2_step0` and `dm2_step1`
 composed via strong induction on n. Each pair of iterations (toggle 0→1)
@@ -1032,23 +1035,77 @@ transforms (v, 0, q) into (v-2, 0, q+1). -/
 private theorem dm2_loop_correct (n : Nat) (hn : n ≤ 255) (q : UInt8)
     (rest : Int → UInt8) (inp : List UInt8) (outp : List UInt8)
     (prog : List BFInstruction) (fuel : Nat) (hfuel : 52 * n + 1 ≤ fuel) :
+    ∃ fuel_rem, fuel_rem ≤ fuel ∧
     bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog)
       (mkDm2St n.toUInt8 0 q rest inp outp) fuel =
     bfRun prog
       (mkDm2St 0 (n % 2).toUInt8 (q + (n / 2).toUInt8) rest inp outp)
-      (fuel - (52 * n + 1)) := by
-  sorry
-  -- SORRY STATUS: Divmod2 loop correctness (inductive)
-  -- DIFFICULTY: Medium (estimated 100-150 lines)
-  -- STRATEGY: Strong induction on n with three cases:
-  --   n=0: dm2_loop_exit (proved)
-  --   n=1: dm2_step0 + dm2_loop_exit (per-iteration lemmas proved)
-  --   n=k+2: dm2_step0 + dm2_step1 + IH on k
-  --   The main technical difficulty is UInt8 arithmetic:
-  --   (k+2).toUInt8 - 1 - 1 = k.toUInt8 and
-  --   q + (k/2 + 1).toUInt8 = (q + 1) + (k/2).toUInt8
-  --   Both hold for k ≤ 253 but need careful Nat↔UInt8 reasoning.
-  -- DEPENDENCIES: dm2_step0, dm2_step1, dm2_loop_exit (all proved above)
+      fuel_rem := by
+  -- Induction on n using the + 2 structure
+  suffices ∀ (k : Nat), k ≤ 255 → ∀ (q : UInt8) (fuel : Nat),
+      52 * k + 1 ≤ fuel →
+      ∃ fuel_rem, fuel_rem ≤ fuel ∧
+      bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog)
+        (mkDm2St k.toUInt8 0 q rest inp outp) fuel =
+      bfRun prog
+        (mkDm2St 0 (k % 2).toUInt8 (q + (k / 2).toUInt8) rest inp outp)
+        fuel_rem from this n hn q fuel hfuel
+  intro k
+  induction k using Nat.strongRecOn with
+  | _ k ih =>
+  intro hk q fuel hfuel
+  -- Case analysis: k = 0, k = 1, or k ≥ 2
+  by_cases hk0 : k = 0
+  · -- k = 0: loop exits immediately (cell 0 = 0)
+    subst hk0
+    have h0 : (0 : Nat).toUInt8 = 0 := by native_decide
+    refine ⟨fuel - 1, by omega, ?_⟩
+    rw [h0, show fuel = (fuel - 1) + 1 from by omega,
+      dm2_loop_exit rest inp outp 0 q prog (fuel - 1)]
+    simp [h0]
+  · by_cases hk1 : k = 1
+    · -- k = 1: dm2_step0 then loop exit
+      subst hk1
+      have h1eq : (1 : Nat).toUInt8 = 1 := by native_decide
+      refine ⟨fuel - 48, by omega, ?_⟩
+      rw [h1eq, show fuel = (fuel - 47) + 47 from by omega,
+        dm2_step0 1 q (by decide) rest inp outp prog (fuel - 47)]
+      rw [show (1 : UInt8) - 1 = 0 from by decide,
+        show fuel - 47 = (fuel - 48) + 1 from by omega,
+        dm2_loop_exit rest inp outp 1 q prog (fuel - 48)]
+      simp only [show 1 % 2 = 1 from by omega, show 1 / 2 = 0 from by omega]
+      simp [show (0 : Nat).toUInt8 = 0 from by native_decide]
+    · -- k ≥ 2: dm2_step0 + dm2_step1 + IH on (k - 2)
+      have hk_ge2 : k ≥ 2 := by omega
+      -- UInt8 arithmetic helpers
+      have hne : k.toUInt8 ≠ 0 := by
+        intro h; have := UInt8.toNat_inj.mpr h
+        simp [UInt8.toNat_ofNat] at this; omega
+      have hne_sub1 : k.toUInt8 - 1 ≠ 0 := by
+        intro h; have := UInt8.toNat_inj.mpr h
+        simp [UInt8.toNat_sub, UInt8.toNat_ofNat] at this; omega
+      have hsub2 : k.toUInt8 - 1 - 1 = (k - 2).toUInt8 := by
+        apply UInt8.toNat_inj.mp
+        simp [UInt8.toNat_sub, UInt8.toNat_ofNat]; omega
+      -- Apply IH on (k - 2) which is < k
+      have hk2 : k - 2 ≤ 255 := by omega
+      have hfuel_k2 : 52 * (k - 2) + 1 ≤ fuel - 99 := by omega
+      obtain ⟨fuel_rem, hfr_le, hfr_eq⟩ :=
+        ih (k - 2) (by omega) hk2 (q + 1) (fuel - 99) hfuel_k2
+      refine ⟨fuel_rem, by omega, ?_⟩
+      -- Step 1: dm2_step0 (47 BF steps)
+      rw [show fuel = (fuel - 47) + 47 from by omega,
+        dm2_step0 k.toUInt8 q hne rest inp outp prog (fuel - 47)]
+      -- Step 2: dm2_step1 (52 BF steps)
+      rw [show fuel - 47 = (fuel - 99) + 52 from by omega,
+        dm2_step1 (k.toUInt8 - 1) q hne_sub1 rest inp outp prog (fuel - 99)]
+      rw [hsub2, hfr_eq]
+      -- Simplify: k % 2 = (k-2) % 2 and (q+1)+(k-2)/2 = q+k/2
+      have hmod : k % 2 = (k - 2) % 2 := by omega
+      have hadd : (q + 1) + ((k - 2) / 2).toUInt8 = q + (k / 2).toUInt8 := by
+        apply UInt8.toNat_inj.mp
+        simp [UInt8.toNat_add, UInt8.toNat_ofNat]; omega
+      rw [hmod, hadd]
 
 /-! ### 5.1. Bitmap encoding properties -/
 
@@ -1063,27 +1120,59 @@ private theorem encodeBitmap_byte0_bit0 (spec : FiniteSpectrum) :
     (encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) &&& 1 =
     if spec.contains 0 then 1 else 0 := by
   simp only [encodeBitmap, List.range, List.range.loop]
-  sorry -- Bit extraction from foldl. Needs spec-level reasoning about bit 0.
+  sorry
+  -- SORRY STATUS: Bitmap byte 0, bit 0 extraction
+  -- DIFFICULTY: Medium (estimated 80-120 lines)
+  -- STRATEGY: Prove foldl invariant by induction on spec:
+  --   (spec.foldl f acc) &&& 1 = (acc &&& 1) ||| (if 0 ∈ spec then 1 else 0)
+  --   where f acc level = if level/8 == 0 then acc ||| (1 <<< (level%8)) else acc
+  --   Key bit-level facts (proved in session 095):
+  --   - Nat.and_one_is_mod: n &&& 1 = n % 2
+  --   - Nat.testBit_or + testBit_zero: (a ||| 1) &&& 1 = 1
+  --   - For k > 0: (a ||| 2^k) &&& 1 = a &&& 1 (2^k is even, OR preserves bit 0)
+  --   - Helper: decide_eq_decide_iff for extracting iff from decide equality
+  -- DEPENDENCIES: None (self-contained bit manipulation)
 
 /-- Bit 1 of byte 0 corresponds to level 1 in the spectrum. -/
 private theorem encodeBitmap_byte0_bit1 (spec : FiniteSpectrum) :
     ((encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) >>> 1) &&& 1 =
     if spec.contains 1 then 1 else 0 := by
-  sorry -- Bit extraction: (byte0 >> 1) & 1 = bit 1
+  sorry
+  -- SORRY STATUS: Bitmap byte 0, bit 1 extraction
+  -- DIFFICULTY: Medium (estimated 80-120 lines, parallel to bit0)
+  -- STRATEGY: Similar foldl invariant as bit0 but for bit 1:
+  --   ((spec.foldl f acc) >>> 1) &&& 1 = ((acc >>> 1) &&& 1) ||| (if 1 ∈ spec then 1 else 0)
+  --   The shift-right commutes with the foldl because only level=1 affects bit 1.
+  --   Uses same Nat.testBit infrastructure as bit0 proof.
+  -- DEPENDENCIES: Same bit-level helpers as byte0_bit0
 
 /-- byte0 / 4 > 0 iff some level in {2,...,7} is in the spectrum. -/
 private theorem encodeBitmap_byte0_div4_pos (spec : FiniteSpectrum)
     (hbound : ∀ e ∈ spec, e < 256) :
     ((encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) >>> 2 ≠ 0) ↔
     (∃ e ∈ spec, 2 ≤ e ∧ e < 8) := by
-  sorry -- byte0/4 > 0 iff any bit 2-7 set iff some level 2-7 present
+  sorry
+  -- SORRY STATUS: Bitmap byte 0 upper bits extraction
+  -- DIFFICULTY: Medium-Hard (estimated 100-150 lines)
+  -- STRATEGY: Show byte0 >>> 2 ≠ 0 iff some bit in positions 2-7 is set.
+  --   Foldl invariant: byte0 >>> 2 = spec.foldl (fun acc level =>
+  --     if level < 8 ∧ 2 ≤ level then acc ||| (1 <<< (level - 2)) else acc) 0
+  --   Then: nonzero iff some element in the foldl set a bit.
+  -- DEPENDENCIES: Bit-level helpers, foldl invariant machinery
 
 /-- Some tail byte (bytes 1-31) is nonzero iff some level ≥ 8 is in the spectrum. -/
 private theorem encodeBitmap_tail_nonzero (spec : FiniteSpectrum)
     (hbound : ∀ e ∈ spec, e < 256) :
     ((encodeBitmap spec).drop 1).any (· != 0) = true ↔
     (∃ e ∈ spec, 8 ≤ e) := by
-  sorry -- Tail bytes encode levels 8-255
+  sorry
+  -- SORRY STATUS: Bitmap tail bytes nonzero
+  -- DIFFICULTY: Medium (estimated 80-100 lines)
+  -- STRATEGY: Show (encodeBitmap spec).drop 1 has a nonzero byte iff some level ≥ 8.
+  --   Each tail byte j (1 ≤ j ≤ 31) encodes levels 8j to 8j+7.
+  --   Forward: if level ≥ 8 in spec, byte (level/8) has bit (level%8) set → nonzero.
+  --   Backward: if some tail byte nonzero, some bit is set → corresponding level ∈ spec.
+  -- DEPENDENCIES: encodeBitmap unfolding, List.any properties
 
 /-! ### 5.2. Bitmap correctness via native_decide on canonical forms
 
