@@ -582,7 +582,11 @@ def generate_svg(info: dict) -> str:
   <line x1="{thermo_x}" y1="{thermo_bot-1}" x2="{thermo_x+14}" y2="{thermo_bot-1}"
         stroke="#2244aa" stroke-width="0.5" opacity="0.5"/>
   <text x="{thermo_x+18}" y="{thermo_bot+3}" font-family="monospace" font-size="6"
-        fill="#5577aa" opacity="0.4">10&#x207B;&#xB9;&#x2075; J</text>''')
+        fill="#5577aa" opacity="0.4">10&#x207B;&#xB9;&#x2075; J</text>
+  <!-- Thermometer label -->
+  <text x="{thermo_x+7}" y="{thermo_bot+14}" text-anchor="middle"
+        font-family="monospace" font-size="6" fill="{primary_dim}" opacity="0.35"
+        writing-mode="lr">ENERGY</text>''')
 
     # Energy label
     if energy_kj >= 1:
@@ -607,6 +611,8 @@ def generate_svg(info: dict) -> str:
         if segments:
             total_weight = sum(w for _, _, w in segments)
             parts.append(f'\n  <!-- Difficulty Spectrum -->')
+            parts.append(f'  <text x="{spec_x - 4}" y="{spec_y + 5}" text-anchor="end"'
+                         f' font-family="monospace" font-size="6" fill="{primary_dim}" opacity="0.35">DIFFICULTY</text>')
             cx = spec_x
             for name, diff, weight in segments:
                 seg_w = max(6, int(spec_w * weight / total_weight))
@@ -614,6 +620,11 @@ def generate_svg(info: dict) -> str:
                 parts.append(f'  <rect x="{cx}" y="{spec_y}" width="{seg_w}" height="6" rx="3"'
                              f' fill="{color}" opacity="0.6"/>')
                 cx += seg_w
+            # Legend ticks
+            parts.append(f'  <text x="{spec_x}" y="{spec_y + 14}" font-family="monospace" font-size="5"'
+                         f' fill="#44bb66" opacity="0.35">easy</text>')
+            parts.append(f'  <text x="{spec_x + spec_w}" y="{spec_y + 14}" text-anchor="end"'
+                         f' font-family="monospace" font-size="5" fill="#ff4444" opacity="0.35">hard</text>')
 
     # ---- 6. Proof Orbit Ring (center, if proofs > 0) ----
     total_proofs = info['done_count'] or 1
@@ -625,7 +636,11 @@ def generate_svg(info: dict) -> str:
   <!-- Proof Orbit Ring -->
   <circle cx="{ring_cx}" cy="{ring_cy}" r="{ring_r}" fill="none"
           stroke="{primary_dim}" stroke-width="0.8"
-          style="animation: ringBreathe 5s ease-in-out infinite"/>''')
+          style="animation: ringBreathe 5s ease-in-out infinite"/>
+  <text x="{ring_cx + ring_r + 8}" y="{ring_cy - 4}"
+        font-family="monospace" font-size="6" fill="{primary_dim}" opacity="0.3"
+        transform="rotate(90, {ring_cx + ring_r + 8}, {ring_cy - 4})"
+        >&#8730;{total_proofs} PROOFS</text>''')
         # This-session dots on the ring (brighter)
         for i in range(min(proved, 20)):
             angle = (i * 360.0 / max(proved, 1)) * math.pi / 180
@@ -643,6 +658,9 @@ def generate_svg(info: dict) -> str:
     # ---- 2. Proof Constellation (center, if proofs > 0) ----
     if has_proofs:
         parts.append(f'\n  <!-- Proof Constellation -->')
+        parts.append(f'  <text x="{ring_cx}" y="{ring_cy - ring_r - 12}" text-anchor="middle"'
+                     f' font-family="monospace" font-size="8" fill="{primary}" opacity="0.25"'
+                     f' letter-spacing="0.15em">{proved} THEOREM{"S" if proved != 1 else ""} PROVED</text>')
         star_positions = []
         n_stars = min(proved, 16)
         # Spiral placement within the orbit ring
@@ -706,7 +724,10 @@ def generate_svg(info: dict) -> str:
         # Agent colors — spread around hue wheel
         parts.append(f'\n  <!-- Agent Swarm: {n_agents} agents -->')
         parts.append(f'  <text x="{ring_cx}" y="{ring_cy + 4}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="7" fill="{accent}" opacity="0.35">orchestrator</text>')
+                     f' font-family="monospace" font-size="7" fill="{accent}" opacity="0.4">&#9650; orchestrator</text>')
+        parts.append(f'  <text x="{ring_cx}" y="{ring_cy + 14}" text-anchor="middle"'
+                     f' font-family="monospace" font-size="6" fill="{accent}" opacity="0.25">'
+                     f'{n_agents} PARALLEL AGENTS</text>')
 
         for i in range(n_agents):
             agent_hue = (base_hue + i * (360 / n_agents)) % 360
@@ -737,6 +758,9 @@ def generate_svg(info: dict) -> str:
         trunk_h = tree_base_y - tree_top_y
 
         parts.append(f'\n  <!-- File Tree: {info["files_new"]} new files -->')
+        parts.append(f'  <text x="{tree_x}" y="{tree_base_y + 14}" text-anchor="middle"'
+                     f' font-family="monospace" font-size="6" fill="{accent}" opacity="0.3">'
+                     f'{info["files_new"]} NEW FILES</text>')
         # Trunk
         parts.append(f'  <line x1="{tree_x}" y1="{tree_base_y}" x2="{tree_x}" y2="{tree_top_y}"'
                      f' stroke="{accent}" stroke-width="1.5" opacity="0.3"'
@@ -765,6 +789,9 @@ def generate_svg(info: dict) -> str:
     rain_x_max = 890
 
     parts.append(f'\n  <!-- Token Rain -->')
+    parts.append(f'  <text x="{(rain_x_min + rain_x_max) // 2}" y="42" text-anchor="middle"'
+                 f' font-family="monospace" font-size="6" fill="{primary_dim}" opacity="0.25"'
+                 f' writing-mode="lr">TOKENS</text>')
     for i in range(density):
         sym = lean_symbols[i % len(lean_symbols)]
         rx = int(rng_float(i + 70, rain_x_min, rain_x_max))
@@ -789,6 +816,8 @@ def generate_svg(info: dict) -> str:
     wave_path = ' '.join(wave_points)
     parts.append(f'''
   <!-- Entropy Wave -->
+  <text x="48" y="{wave_y + 3}" text-anchor="end"
+        font-family="monospace" font-size="6" fill="{primary_dim}" opacity="0.25">ENTROPY</text>
   <polyline points="{wave_path}" fill="none"
             stroke="{primary}" stroke-width="1" opacity="0.15"
             style="animation: waveFloat 6s ease-in-out infinite"/>''')
@@ -811,22 +840,26 @@ def generate_svg(info: dict) -> str:
 
     parts.append(f'''
   <!-- Context Window Gauge -->
+  <text x="{gauge_x - 4}" y="{gauge_y + 5}" text-anchor="end"
+        font-family="monospace" font-size="6" fill="{primary_dim}" opacity="0.3">CONTEXT</text>
   <rect x="{gauge_x}" y="{gauge_y}" width="{gauge_w}" height="{gauge_h}" rx="3"
         fill="#0e1028" stroke="{primary_dim}" stroke-width="0.4" opacity="0.5"/>
   <rect x="{gauge_x}" y="{gauge_y}" width="{fill_w}" height="{gauge_h}" rx="3"
         fill="url(#contextGrad)" opacity="0.6"
         style="animation: gaugeShine 4s ease-in-out infinite"/>
   <text x="{gauge_x + gauge_w + 8}" y="{gauge_y + 5}" font-family="monospace" font-size="7"
-        fill="{primary_dim}" opacity="0.4">~{info['context_pct']}%</text>''')
+        fill="{primary_dim}" opacity="0.4">~{info['context_pct']}% of 1M</text>''')
 
     # ---- Labels: session info (top), equation + quote (bottom) ----
     # Top info bar
     theme_tag = info['themes'][0] if info['themes'] else 'general'
     agent_txt = f'{info["agent_count"]} agents' if is_parallel else '1 agent'
+    files_txt = f' &#183; {info["files_new"]} new files' if info['files_new'] > 0 else ''
+    lines_txt = f' &#183; {info["lines_added"]} lines' if info['lines_added'] > 0 else ''
     parts.append(f'''
   <!-- Session info -->
-  <text x="50" y="12" font-family="monospace" font-size="9" fill="{accent}" opacity="0.25">
-    session {sn:03d} &#183; {agent_txt} &#183; {proved} proved &#183; {info['open_count']} open
+  <text x="50" y="12" font-family="monospace" font-size="9" fill="{accent}" opacity="0.3">
+    SESSION {sn:03d} &#183; {theme_tag} &#183; {agent_txt} &#183; {proved} proved &#183; {info['open_count']} open{files_txt}{lines_txt}
   </text>''')
 
     # Bottom: equation + quote
