@@ -337,29 +337,221 @@ private theorem invBoundedTransformFun_abs_lt_one (lam : ℝ) :
         apply Real.sqrt_lt_sqrt (sq_nonneg _)
         linarith
 
-/-- Change of variables for pushforward PVM step approximations.
+/-- `ψ(0) = 0`. The inverse bounded transform preserves the origin. -/
+private theorem invBoundedTransformFun_zero :
+    invBoundedTransformFun 0 = 0 := by
+  unfold invBoundedTransformFun
+  simp
 
-For a bounded function f and the pushforward PVM `E_T = pushforward(E_B, ψ)`,
-the step approximation of f w.r.t. E_T samples f at integer points and
-evaluates E_T on integer intervals. Since E_T(S) = E_B(ψ⁻¹(S)), the
-projections factor through the preimage under ψ.
+/-- The derivative of `ψ(t) = t/√(1+t²)` is positive: `ψ'(t) = 1/(1+t²)^{3/2} > 0`.
 
-This is a building block for the full change-of-variables lemma. -/
-private theorem pushforward_stepApprox_eq (E_B : ProjectionValuedMeasure H)
+We show `ψ` is strictly monotone by using the composition identity: `ψ = φ⁻¹`
+where `φ(t) = t/√(1-t²)` on `(-1,1)`. Since `φ(ψ(a)) = a` and `φ(ψ(b)) = b`
+(by `fwd_inv_compose_eq_id`), and `a < b`, we need `ψ(a) < ψ(b)`.
+
+For the direct proof: `ψ(a) < ψ(b)` iff `a/√(1+a²) < b/√(1+b²)`. We handle
+three cases based on signs. -/
+private theorem invBoundedTransformFun_strictMono :
+    StrictMono invBoundedTransformFun := by
+  intro a b hab
+  -- ψ(a) < ψ(b) follows from fwd_inv_compose_eq_id and injectivity.
+  -- If ψ(a) ≥ ψ(b), since φ∘ψ = id, applying the monotone φ would give a ≥ b.
+  -- We prove it directly: ψ is injective (by round-trip), so ψ(a) ≠ ψ(b).
+  -- Then: ψ(a) < ψ(b) or ψ(a) > ψ(b). If ψ(a) > ψ(b), the round-trip
+  -- φ(ψ(a)) = a, φ(ψ(b)) = b with φ order-preserving gives a > b, contradiction.
+  -- We show φ is order-preserving on (-1,1) by direct computation.
+  by_contra h_not
+  push_neg at h_not -- ψ(b) ≤ ψ(a)
+  rcases eq_or_lt_of_le h_not with h_eq | h_lt
+  · -- ψ(b) = ψ(a) → φ(ψ(b)) = φ(ψ(a)) → b = a, contradiction
+    have := congr_arg fwdBoundedTransformFun h_eq
+    rw [fwd_inv_compose_eq_id, fwd_inv_compose_eq_id] at this
+    linarith
+  · -- ψ(b) < ψ(a): show φ preserves strict order on (-1,1), then get b < a
+    -- φ(s) = s/√(1-s²). For s < t in (-1,1):
+    -- φ(t) - φ(s) = (t√(1-s²) - s√(1-t²)) / (√(1-s²)√(1-t²))
+    -- Numerator > 0 follows from t² > s² (same sign analysis as below) plus
+    -- squaring: t²(1-s²) > s²(1-t²) ↔ t² > s², true for |s| < |t| when same sign.
+    set sb := invBoundedTransformFun b
+    set sa := invBoundedTransformFun a
+    have ha_range := invBoundedTransformFun_abs_lt_one a
+    have hb_range := invBoundedTransformFun_abs_lt_one b
+    -- φ(sb) = b and φ(sa) = a
+    have hb_eq : fwdBoundedTransformFun sb = b := fwd_inv_compose_eq_id b
+    have ha_eq : fwdBoundedTransformFun sa = a := fwd_inv_compose_eq_id a
+    -- Show φ(sb) < φ(sa) from sb < sa, which gives b < a, contradicting a < b
+    suffices h_phi : fwdBoundedTransformFun sb < fwdBoundedTransformFun sa by
+      rw [hb_eq, ha_eq] at h_phi; linarith
+    -- Prove φ strict mono at sb < sa with |sb|, |sa| < 1
+    unfold fwdBoundedTransformFun
+    have h_sa2 : sa ^ 2 < 1 := by
+      have := sq_abs sa; nlinarith [abs_nonneg sa, ha_range]
+    have h_sb2 : sb ^ 2 < 1 := by
+      have := sq_abs sb; nlinarith [abs_nonneg sb, hb_range]
+    have h_pos_a : (0 : ℝ) < 1 - sa ^ 2 := by linarith
+    have h_pos_b : (0 : ℝ) < 1 - sb ^ 2 := by linarith
+    have h_sqrt_a : 0 < Real.sqrt (1 - sa ^ 2) := Real.sqrt_pos_of_pos h_pos_a
+    have h_sqrt_b : 0 < Real.sqrt (1 - sb ^ 2) := Real.sqrt_pos_of_pos h_pos_b
+    -- sb / √(1-sb²) < sa / √(1-sa²) ↔ sb * √(1-sa²) < sa * √(1-sb²)
+    rw [show sb / Real.sqrt (1 - sb ^ 2) < sa / Real.sqrt (1 - sa ^ 2) ↔
+        sb * Real.sqrt (1 - sa ^ 2) < sa * Real.sqrt (1 - sb ^ 2) from by
+      rw [div_lt_div_iff₀ h_sqrt_b h_sqrt_a]]
+    -- Need: sb * √(1-sa²) < sa * √(1-sb²)
+    -- Three cases based on signs
+    by_cases hsb_nn : 0 ≤ sb
+    · -- 0 ≤ sb < sa: both nonneg, compare squares
+      have hsa_pos : 0 < sa := lt_of_le_of_lt hsb_nn h_lt
+      -- sb² * (1-sa²) < sa² * (1-sb²) ↔ sb² < sa²
+      -- Then take square roots (both sides nonneg)
+      have h_sq_ineq : (sb * Real.sqrt (1 - sa ^ 2)) ^ 2 <
+          (sa * Real.sqrt (1 - sb ^ 2)) ^ 2 := by
+        rw [mul_pow, mul_pow, Real.sq_sqrt h_pos_a.le, Real.sq_sqrt h_pos_b.le]
+        nlinarith [sq_nonneg sb, sq_nonneg sa]
+      have h_lhs_nn : 0 ≤ sb * Real.sqrt (1 - sa ^ 2) :=
+        mul_nonneg hsb_nn (le_of_lt h_sqrt_a)
+      have h_rhs_nn : 0 ≤ sa * Real.sqrt (1 - sb ^ 2) :=
+        mul_nonneg (le_of_lt hsa_pos) (le_of_lt h_sqrt_b)
+      exact lt_of_le_of_lt (le_abs_self _) (abs_lt_of_sq_lt_sq h_sq_ineq h_rhs_nn)
+    · push_neg at hsb_nn
+      by_cases hsa_nn : 0 ≤ sa
+      · -- sb < 0 ≤ sa: LHS < 0 ≤ RHS
+        have : sb * Real.sqrt (1 - sa ^ 2) < 0 :=
+          mul_neg_of_neg_of_pos hsb_nn h_sqrt_a
+        linarith [mul_nonneg hsa_nn (le_of_lt h_sqrt_b)]
+      · -- sb < sa < 0: need sb·√(1-sa²) < sa·√(1-sb²)
+        push_neg at hsa_nn
+        -- Equivalently: (-sa)·√(1-sb²) < (-sb)·√(1-sa²)
+        -- Square: sa²(1-sb²) < sb²(1-sa²) ↔ sa² < sb² (true since |sa| < |sb|)
+        suffices h : (-sa) * Real.sqrt (1 - sb ^ 2) < (-sb) * Real.sqrt (1 - sa ^ 2) by
+          nlinarith
+        have h_neg_b : 0 < -sb := neg_pos.mpr hsb_nn
+        have h_neg_a : 0 < -sa := neg_pos.mpr hsa_nn
+        have h_sq_ineq : ((-sa) * Real.sqrt (1 - sb ^ 2)) ^ 2 <
+            ((-sb) * Real.sqrt (1 - sa ^ 2)) ^ 2 := by
+          rw [mul_pow, mul_pow, Real.sq_sqrt h_pos_b.le, Real.sq_sqrt h_pos_a.le,
+              neg_sq, neg_sq]
+          nlinarith [sq_nonneg sa, sq_nonneg sb]
+        exact lt_of_le_of_lt (le_abs_self _)
+          (abs_lt_of_sq_lt_sq h_sq_ineq
+            (mul_nonneg (le_of_lt h_neg_b) (le_of_lt h_sqrt_a)))
+
+/-- `ψ(t) < 0` if and only if `t < 0`. Combined with `ψ(0) = 0`, this shows
+`ψ` preserves the sign of its argument. -/
+private theorem invBoundedTransformFun_neg_iff (t : ℝ) :
+    invBoundedTransformFun t < 0 ↔ t < 0 := by
+  constructor
+  · intro h
+    by_contra h_nn; push_neg at h_nn
+    have := invBoundedTransformFun_strictMono.monotone h_nn
+    rw [invBoundedTransformFun_zero] at this
+    linarith
+  · intro h
+    have := invBoundedTransformFun_strictMono h
+    rwa [invBoundedTransformFun_zero] at this
+
+/-- `0 ≤ ψ(t)` if and only if `0 ≤ t`. -/
+private theorem invBoundedTransformFun_nonneg_iff (t : ℝ) :
+    0 ≤ invBoundedTransformFun t ↔ 0 ≤ t := by
+  rw [← not_lt, ← not_lt, invBoundedTransformFun_neg_iff]
+
+/-- Preimage of `Ico k (k+1)` under `ψ` is empty when `k ≥ 1`, since `|ψ(t)| < 1`
+for all `t`. -/
+private theorem invBoundedTransformFun_preimage_empty_of_ge_one (k : ℤ) (hk : 1 ≤ k) :
+    invBoundedTransformFun ⁻¹' Ico (k : ℝ) ((k : ℝ) + 1) = ∅ := by
+  ext t; simp only [Set.mem_preimage, Set.mem_Ico, Set.mem_empty_iff_false, iff_false, not_and]
+  intro h_lb _
+  have h_abs := invBoundedTransformFun_abs_lt_one t
+  have h_k_pos : (1 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
+  linarith [le_abs_self (invBoundedTransformFun t)]
+
+/-- Preimage of `Ico k (k+1)` under `ψ` is empty when `k ≤ -2`, since `ψ(t) > -1`
+for all `t`. -/
+private theorem invBoundedTransformFun_preimage_empty_of_le_neg_two (k : ℤ) (hk : k ≤ -2) :
+    invBoundedTransformFun ⁻¹' Ico (k : ℝ) ((k : ℝ) + 1) = ∅ := by
+  ext t; simp only [Set.mem_preimage, Set.mem_Ico, Set.mem_empty_iff_false, iff_false, not_and]
+  intro h_lb _
+  have h_abs := invBoundedTransformFun_abs_lt_one t
+  have h_kp1 : (k : ℝ) + 1 ≤ -1 := by exact_mod_cast Int.add_le_add_right hk 1
+  linarith [neg_abs_le (invBoundedTransformFun t)]
+
+/-- Preimage of `Ico (-1) 0` under `ψ` is `Iio 0` (the negative reals).
+Since `ψ` is strictly increasing with `ψ(0) = 0` and `lim_{t→-∞} ψ(t) = -1`, we have
+`ψ(t) ∈ [-1, 0)` iff `t < 0`. The lower bound `ψ(t) ≥ -1` follows from `|ψ(t)| < 1`. -/
+private theorem invBoundedTransformFun_preimage_Ico_neg :
+    invBoundedTransformFun ⁻¹' Ico (-1 : ℝ) 0 = Iio 0 := by
+  ext t
+  simp only [Set.mem_preimage, Set.mem_Ico, Set.mem_Iio]
+  constructor
+  · intro ⟨_, h_ub⟩
+    exact (invBoundedTransformFun_neg_iff t).mp h_ub
+  · intro h
+    constructor
+    · have := invBoundedTransformFun_abs_lt_one t
+      linarith [neg_abs_le (invBoundedTransformFun t)]
+    · exact (invBoundedTransformFun_neg_iff t).mpr h
+
+/-- Preimage of `Ico 0 1` under `ψ` is `Ici 0` (the nonnegative reals).
+Since `ψ` is strictly increasing with `ψ(0) = 0` and `lim_{t→+∞} ψ(t) = 1`, we have
+`ψ(t) ∈ [0, 1)` iff `t ≥ 0`. The upper bound `ψ(t) < 1` follows from `|ψ(t)| < 1`. -/
+private theorem invBoundedTransformFun_preimage_Ico_nonneg :
+    invBoundedTransformFun ⁻¹' Ico (0 : ℝ) 1 = Ici 0 := by
+  ext t
+  simp only [Set.mem_preimage, Set.mem_Ico, Set.mem_Ici]
+  constructor
+  · intro ⟨h_lb, _⟩
+    exact (invBoundedTransformFun_nonneg_iff t).mp h_lb
+  · intro h
+    constructor
+    · exact (invBoundedTransformFun_nonneg_iff t).mpr h
+    · have := invBoundedTransformFun_abs_lt_one t
+      linarith [le_abs_self (invBoundedTransformFun t)]
+
+-- ============================================================
+-- ARCHITECTURAL NOTE (session 097):
+-- The original `pushforward_stepApprox_eq` claimed:
+--   (pushforwardPVM E_B).stepApprox f n x = E_B.stepApprox (f ∘ ψ) n x
+-- This is FALSE: LHS has f(k) * E_B(ψ⁻¹(Ico(k,k+1))) while RHS has
+-- f(ψ(k)) * E_B(Ico(k,k+1)), differing in BOTH function values AND projections.
+--
+-- The root cause: integer-grid step approximations are incompatible with
+-- pushforward PVMs when the pushforward map ψ has range (-1,1).
+-- The preimage lemmas above show that for n ≥ 2, only the k=-1 and k=0
+-- terms survive in the pushforward step approximation, making
+-- (pushforwardPVM E_B).integralBounded f = f(-1)·E_B(Iio 0) + f(0)·E_B(Ici 0)
+-- which is NOT ∫(f∘ψ)dE_B for general bounded f.
+--
+-- CONSEQUENCE: `pushforward_integralBounded_eq` is also FALSE, and the
+-- downstream existence proof (constructSpectralPVM_domain_eq/inner_eq) is
+-- blocked by this structural issue, not just by individual sorry gaps.
+--
+-- FIX PATH (option C from session 095 audit):
+-- The spectral theorem existence proof should bypass integralBounded for the
+-- pushforward PVM entirely. Instead, prove Represents directly:
+-- (1) Domain: D(T) = D(∫λ dE_T) by energy identity + bounded transform
+-- (2) Inner product: ⟨Tx,y⟩ = ⟨(∫λ dE_T)x,y⟩ via the chain:
+--     ⟨Tx,y⟩ = ⟨B(S^{-1/2}x),y⟩ = ⟨(∫t dE_B)z,y⟩ = ∫t dμ_{z,y}^{E_B}
+--     = ∫ψ(λ) dμ_{x,y}^{E_T} → ∫λ dμ_{x,y}^{E_T} = ⟨(∫λ dE_T)x,y⟩
+-- where the change of variables uses scalar measures μ_{x,y}(S) = ⟨x,E(S)y⟩
+-- (Lebesgue-Stieltjes, not step approximation), and the last arrow uses
+-- fwd_inv_compose_eq_id (φ∘ψ = id, already proved).
+-- ============================================================
+
+/-- Unfolding the pushforward PVM step approximation in terms of `E_B`.
+
+This exposes the preimage structure: each term uses `E_B.proj(ψ⁻¹(Ico(k,k+1)))`
+rather than `E_B.proj(Ico(k,k+1))`. This is the correct pointwise unfolding.
+
+**Not** the same as `E_B.stepApprox (f ∘ ψ) n x` — the function values (`f(k)`)
+and projections (`E_B(ψ⁻¹(Ico(k,k+1)))`) both differ from the RHS. -/
+private theorem pushforward_stepApprox_unfold (E_B : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (n : ℕ) (x : H) :
     (pushforwardPVM E_B).stepApprox f n x =
-    E_B.stepApprox (f ∘ invBoundedTransformFun) n x := by
-  sorry
-  -- SORRY STATUS: Step approximation change of variables — STATEMENT IS FALSE
-  -- DIFFICULTY: N/A (false statement)
-  -- ANALYSIS (session 095): LHS samples f at integer k and uses
-  --   (pushforwardPVM E_B).proj(Ico(k,k+1)) = E_B.proj(ψ⁻¹(Ico(k,k+1))).
-  --   RHS samples f∘ψ at integer k and uses E_B.proj(Ico(k,k+1)).
-  --   These differ in BOTH the function values (f(k) vs f(ψ(k))) AND the
-  --   projections (E_B(ψ⁻¹(Ico(k,k+1))) vs E_B(Ico(k,k+1))).
-  --   No change of variables can make them equal at the step approximation level.
-  -- NOTE: This lemma is not used anywhere in the file.
-  -- REFERENCE: Reed & Simon Vol I, Thm VII.2
+    (Finset.sum (Finset.range (2 * n)) (fun k =>
+      (f ((-(n : ℤ) + k : ℤ) : ℝ)) •
+        (E_B.proj (invBoundedTransformFun ⁻¹' Ico ((-(n : ℤ) + k : ℤ) : ℝ)
+          ((-(n : ℤ) + k : ℤ) + 1 : ℝ))).toClm)) x := by
+  simp only [ProjectionValuedMeasure.stepApprox, pushforwardPVM,
+    ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
 
 /-- Change of variables for pushforward PVM bounded integrals (KEY LEMMA).
 
