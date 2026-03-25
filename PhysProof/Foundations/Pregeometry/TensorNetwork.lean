@@ -19,6 +19,7 @@ links:
 -/
 import PhysProof.Linter
 import Mathlib.Combinatorics.SimpleGraph.Basic
+import Mathlib.Combinatorics.SimpleGraph.Finite
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 /-!
@@ -77,10 +78,8 @@ structure TensorNetwork (V : Type*) [Fintype V] [DecidableEq V] where
 the product of all bond dimensions on edges. -/
 noncomputable def TensorNetwork.totalBondDim {V : Type*} [Fintype V] [DecidableEq V]
     (tn : TensorNetwork V) : ℕ :=
-  sorry
-  -- SORRY STATUS: Total bond dimension product
-  -- DIFFICULTY: Easy-medium (needs edge enumeration from SimpleGraph)
-  -- STRATEGY: Sum log(bondDim) over edges, or product over edge set
+  haveI : DecidableRel tn.graph.Adj := Classical.decRel _
+  tn.graph.edgeFinset.prod (Sym2.lift ⟨tn.bondDim, tn.bondDim_symm⟩)
 
 -- ============================================================
 -- MERA (MULTISCALE ENTANGLEMENT RENORMALIZATION ANSATZ)
