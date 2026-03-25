@@ -637,13 +637,14 @@ theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
   sorry
   -- SORRY STATUS: Unit norm of vacuum generator in 0-particle sector
   -- DIFFICULTY: blocked (requires BosonNParticleSpace.instNormedAddCommGroup)
-  -- PROGRESS: Step 1 complete — lp.norm_single reduces Fock space norm to sector norm.
+  -- PROGRESS: Step 1 complete — lp.norm_single reduces Fock space norm to sector norm:
+  --   ‖vacuum‖ = ‖tprod ℂ Fin.elim0‖ where norm is from instNormedAddCommGroup h 0.
   --   Remaining: show ‖tprod ℂ Fin.elim0‖ = 1 in Sym[ℂ]^0 h ≅ ℂ.
-  --   Sym[ℂ]^0 h is the quotient of ⨂[ℂ] (Fin 0), h by trivial relation.
-  --   PiTensorProduct.isEmptyEquiv maps tprod Fin.elim0 ↦ 1 ∈ ℂ.
-  --   Once instNormedAddCommGroup is built from the induced inner product,
-  --   the norm satisfies ‖tprod Fin.elim0‖ = ‖(1 : ℂ)‖ = 1.
-  -- BLOCKED BY: BosonNParticleSpace.instNormedAddCommGroup
+  --   The norm comes from InnerProductSpace.Core.toNormedAddCommGroup with inner := sorry,
+  --   so we cannot compute the norm on any specific element. Once the inner product
+  --   is filled in (as the permanent formula, which for n=0 gives ⟨1,1⟩_ℂ = 1),
+  --   the norm will satisfy ‖tprod Fin.elim0‖ = √Re⟨tprod Fin.elim0, tprod Fin.elim0⟩ = 1.
+  -- BLOCKED BY: BosonNParticleSpace.instNormedAddCommGroup (inner := sorry)
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
 
 /-! ### Helpers for creation/annihilation on symmetric powers -/
@@ -966,14 +967,15 @@ theorem annihilationComponent_adjoint (f : h) (n : ℕ)
       ψ (annihilationComponent h f n φ) := by
   sorry
   -- SORRY STATUS: Adjointness of creation/annihilation sector maps
-  -- DIFFICULTY: Medium (once sector maps are concrete)
-  -- STRATEGY: Direct computation using the inner product formulas on
-  --   symmetric tensor powers. For pure tensors:
-  --   ⟨tprod(Fin.cons f g), tprod(h)⟩ = perm of inner products.
-  --   The insertion at position 0 (creation) and contraction (annihilation)
-  --   are adjoint via the permanent formula.
+  -- DIFFICULTY: Medium (once sector inner products are concrete)
+  -- STRATEGY: For pure tensors, ⟨tprod(Fin.cons f g), tprod(k)⟩_{S^(n+1)} is the permanent
+  --   of the (n+1)×(n+1) Gram matrix. Expanding along the first row (corresponding to f)
+  --   gives ∑_j ⟨f, k_j⟩ · perm(Gram_{without row 0, col j}) = ⟨tprod g, annihilation(f)(tprod k)⟩_{S^n}.
+  --   This is the permanent identity: a†(f)* = a(f).
+  -- BLOCKED BY: BosonNParticleSpace.instInnerProductSpace (inner := sorry)
+  --   The inner product instances use @inner ... := sorry in both sectors (n and n+1).
+  --   Without concrete inner products, the adjointness statement is vacuous.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-  -- DEPENDENCIES: BosonNParticleSpace.instInnerProductSpace (sorry'd — Mathlib blocker)
 
 /-! ### Creation and annihilation operators -/
 
@@ -1025,6 +1027,119 @@ noncomputable def annihilation (f : h) : BoseFockSpace h → BoseFockSpace h :=
     -- a(f) is unbounded: for generic Ψ ∈ lp the output may not be
     -- square-summable.  Total definition via Classical.dec on Memℓp.
     if hmem : Memℓp component 2 then ⟨component, hmem⟩ else 0
+
+/-- Annihilation of the vacuum is zero: a(f)|0⟩ = 0.
+
+    The vacuum has all components zero except at sector 0. The annihilation operator
+    maps sector n+1 to sector n, so it reads from sectors 1, 2, ... of the vacuum,
+    which are all zero. Since the annihilation component maps are linear (map 0 to 0),
+    all output components are zero, the Memℓp condition holds trivially, and the
+    result is the zero element of the Fock space.
+
+    This is the defining property of the vacuum in the Fock space formalism:
+    there are no particles to annihilate. -/
+theorem vacuum_annihilation (f : h) :
+    annihilation h f (vacuum h) = 0 := by
+  -- Strategy: show all components of annihilation f vacuum are 0.
+  -- The vacuum is lp.single 2 0 v, so (vacuum h).1 (n+1) = 0 for all n.
+  -- The annihilation definition uses dite on Memℓp.
+  -- Following the pattern from pauli_exclusion: analyze dite branches.
+  have hvac : ∀ n, (vacuum h).1 (n + 1) = 0 := fun n => by
+    simp only [vacuum]
+    exact lp.single_apply_ne 2 0 _ (by omega : n + 1 ≠ 0)
+  -- The component function for annihilation f (vacuum h) is:
+  --   fun n => annihilationComponent h f n ((vacuum h).1 (n + 1))
+  -- Since (vacuum h).1 (n + 1) = 0, each component is annihilationComponent f n 0 = 0.
+  -- The annihilation uses: if Memℓp component 2 then ⟨component, _⟩ else 0
+  -- In both branches, the result is 0 component-wise.
+  suffices h_comp : ∀ n, (annihilation h f (vacuum h)).1 n = 0 by
+    apply Subtype.ext; funext n
+    exact h_comp n
+  intro n
+  -- The key insight for each component of annihilation:
+  -- annihilation reads (vacuum h).1 (n + 1) = 0, applies the linear map
+  -- which sends 0 to 0. So the component function is identically 0.
+  -- Regardless of which dite branch, the component is 0.
+  show (annihilation h f (vacuum h)).1 n = 0
+  -- Unfold annihilation
+  simp only [annihilation]
+  split
+  · -- Memℓp holds: the n-th component is annihilationComponent f n ((vacuum h).1 (n + 1))
+    -- which equals annihilationComponent f n 0 = 0
+    simp only [hvac n, map_zero]
+  · -- Memℓp fails: result is (0 : BoseFockSpace h)
+    rfl
+
+/-- Creation at sector 0 is always zero: (a†(f)Ψ)₀ = 0.
+
+    The creation operator maps sector n to sector n+1, so it never contributes
+    to the 0-particle sector. This holds regardless of the Memℓp branch. -/
+theorem creation_sector0 (f : h) (Ψ : BoseFockSpace h) :
+    (creation h f Ψ).1 0 = 0 := by
+  simp only [creation]
+  split <;> rfl
+
+/-- Annihilation of zero is zero: a(f)(0) = 0.
+
+    The zero element of the Fock space has all components zero. Annihilation reads
+    each component and applies the linear annihilationComponent, which maps 0 to 0. -/
+theorem annihilation_zero (f : h) :
+    annihilation h f (0 : BoseFockSpace h) = 0 := by
+  -- Use the same pattern as vacuum_annihilation: component-wise proof with dite split
+  suffices h_comp : ∀ n, (annihilation h f (0 : BoseFockSpace h)).1 n = 0 by
+    apply Subtype.ext; funext n; exact h_comp n
+  intro n
+  -- (0 : BoseFockSpace h).1 m = 0 for all m
+  have h0 : ∀ m, (0 : BoseFockSpace h).1 m = (0 : BosonNParticleSpace h m) := fun _ => rfl
+  show (annihilation h f (0 : BoseFockSpace h)).1 n = 0
+  simp only [annihilation]
+  split
+  · -- Memℓp holds: component = annihilationComponent f n (0.1 (n+1))
+    simp only [h0, map_zero]
+  · -- Memℓp fails: result is 0
+    rfl
+
+/-- Creation of zero is zero: a†(f)(0) = 0.
+
+    The zero element of the Fock space has all components zero. Creation reads
+    each component and applies the linear creationComponent, which maps 0 to 0. -/
+theorem creation_zero (f : h) :
+    creation h f (0 : BoseFockSpace h) = 0 := by
+  suffices h_comp : ∀ n, (creation h f (0 : BoseFockSpace h)).1 n = 0 by
+    apply Subtype.ext; funext n; exact h_comp n
+  intro n
+  have h0 : ∀ m, (0 : BoseFockSpace h).1 m = (0 : BosonNParticleSpace h m) := fun _ => rfl
+  show (creation h f (0 : BoseFockSpace h)).1 n = 0
+  simp only [creation]
+  split
+  · -- Memℓp holds: at sector 0, creation contributes 0; at sector n+1, creation maps 0 to 0
+    match n with
+    | 0 => rfl
+    | n + 1 => simp only [h0, map_zero]
+  · -- Memℓp fails: result is 0
+    rfl
+
+/-- Helper: each component of bosonic `creation h f Ψ` at sector n+1 is either 0
+(when the output is not square-summable) or `creationComponent h f n (Ψ.1 n)`.
+At sector 0, it is always 0. This factorizes the dite branching. -/
+theorem creation_component_eq (f : h) (Ψ : BoseFockSpace h) (n : ℕ) :
+    (creation h f Ψ).1 (n + 1) = 0 ∨
+    (creation h f Ψ).1 (n + 1) = creationComponent h f n (Ψ.1 n) := by
+  simp only [creation]
+  split
+  · right; rfl
+  · left; rfl
+
+/-- Helper: each component of bosonic `annihilation h f Ψ` at sector n is either 0
+(when the output is not square-summable) or `annihilationComponent h f n (Ψ.1 (n+1))`.
+This factorizes the dite branching. -/
+theorem annihilation_component_eq (f : h) (Ψ : BoseFockSpace h) (n : ℕ) :
+    (annihilation h f Ψ).1 n = 0 ∨
+    (annihilation h f Ψ).1 n = annihilationComponent h f n (Ψ.1 (n + 1)) := by
+  simp only [annihilation]
+  split
+  · right; rfl
+  · left; rfl
 
 /-- The creation operator is the adjoint of the annihilation operator:
     ⟨a†(f)Φ, Ψ⟩ = ⟨Φ, a(f)Ψ⟩ for all Φ, Ψ in appropriate domains.
@@ -1313,6 +1428,54 @@ noncomputable def annihilation (f : h) :
     -- c(f) is unbounded: total definition via Classical.dec on Memℓp.
     if hmem : Memℓp component 2 then ⟨component, hmem⟩ else 0
 
+/-- Fermionic creation at sector 0 is always zero: (c†(f)Ψ)₀ = 0.
+
+    The creation operator maps sector n to sector n+1, so it never contributes
+    to the 0-particle sector. This holds regardless of the Memℓp branch. -/
+theorem creation_sector0 (f : h) (Ψ : FermiFockSpace h) :
+    (creation h f Ψ).1 0 = 0 := by
+  simp only [creation]
+  split <;> rfl
+
+/-- Fermionic annihilation of zero is zero: c(f)(0) = 0. -/
+theorem annihilation_zero (f : h) :
+    annihilation h f (0 : FermiFockSpace h) = 0 := by
+  suffices h_comp : ∀ n, (annihilation h f (0 : FermiFockSpace h)).1 n = 0 by
+    apply Subtype.ext; funext n; exact h_comp n
+  intro n
+  have h0 : ∀ m, (0 : FermiFockSpace h).1 m = (0 : FermionNParticleSpace h m) := fun _ => rfl
+  show (annihilation h f (0 : FermiFockSpace h)).1 n = 0
+  simp only [annihilation]
+  split
+  · simp only [h0, map_zero]
+  · rfl
+
+/-- Fermionic creation of zero is zero: c†(f)(0) = 0. -/
+theorem creation_zero (f : h) :
+    creation h f (0 : FermiFockSpace h) = 0 := by
+  suffices h_comp : ∀ n, (creation h f (0 : FermiFockSpace h)).1 n = 0 by
+    apply Subtype.ext; funext n; exact h_comp n
+  intro n
+  have h0 : ∀ m, (0 : FermiFockSpace h).1 m = (0 : FermionNParticleSpace h m) := fun _ => rfl
+  show (creation h f (0 : FermiFockSpace h)).1 n = 0
+  simp only [creation]
+  split
+  · match n with
+    | 0 => rfl
+    | n + 1 => simp only [h0, map_zero]
+  · rfl
+
+/-- Helper: each component of fermionic `annihilation h f Ψ` at sector n is either 0
+(when the output is not square-summable) or `fermionicAnnihilationComponent h f n (Ψ.1 (n+1))`.
+This factorizes the dite branching. -/
+theorem annihilation_component_eq (f : h) (Ψ : FermiFockSpace h) (n : ℕ) :
+    (annihilation h f Ψ).1 n = 0 ∨
+    (annihilation h f Ψ).1 n = fermionicAnnihilationComponent h f n (Ψ.1 (n + 1)) := by
+  simp only [annihilation]
+  split
+  · right; rfl
+  · left; rfl
+
 /-- **Canonical Anti-Commutation Relations (CAR):**
     {c(f), c†(g)} = ⟨f, g⟩ · I   for f, g ∈ h.
 
@@ -1324,14 +1487,22 @@ theorem car (f g : h) (Ψ : FermiFockSpace h) :
     (inner (𝕜 := ℂ) f g : ℂ) • Ψ := by
   sorry
   -- SORRY STATUS: Canonical anti-commutation relations
-  -- DIFFICULTY: Medium (once creation/annihilation are concrete)
-  -- STRATEGY: Direct computation from fermionic creation/annihilation
-  --   definitions acting on antisymmetric tensor sectors. On sector n:
-  --   c(f)c†(g) + c†(g)c(f) acts on Λ^n(h) as ⟨f,g⟩ · id.
-  --   Uses contractLeft_ι_mul: d⌋(ι g · x) = d(g) · x - ι g · (d⌋x).
+  -- DIFFICULTY: Medium (once sector inner products are concrete)
+  -- STRATEGY: Two-step proof:
+  --   (1) Sector-level algebraic identity (purely algebraic, no inner product needed):
+  --       On each sector n, d⌋(ι g · x) + ι g · (d⌋x) = d(g) · x = ⟨f,g⟩ · x
+  --       follows directly from Mathlib's contractLeft_ι_mul rearranged.
+  --       For n=0: the second term is 0 (creation contributes nothing at sector 0),
+  --       and d⌋(ι g · x₀) = d(g)·x₀ since d⌋x₀ = 0 (contractLeft_algebraMap kills scalars).
+  --   (2) Lifting through dite(Memℓp): requires showing creation/annihilation preserve
+  --       square-summability, i.e., ‖fermionicCreationComponent g n x‖ ≤ C·‖x‖ uniformly
+  --       in n. This needs the sorry'd norm on FermionNParticleSpace.
+  -- BLOCKED BY: FermionNParticleSpace.instNormedAddCommGroup (inner := sorry)
+  --   Without concrete norms, we cannot determine which branch of the Memℓp dite is
+  --   taken in creation/annihilation, making the Fock-space-level equality unprovable.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
   -- DEPENDENCIES: fermionicCreationComponent, fermionicAnnihilationComponent (sorry-free),
-  --   FermionNParticleSpace.instInnerProductSpace (sorry'd — Mathlib blocker)
+  --   FermionNParticleSpace.instNormedAddCommGroup (sorry'd — Mathlib blocker)
 
 open Classical in
 /-- Helper: each component of `creation h f Φ` is either 0 (at sector 0, or when the
