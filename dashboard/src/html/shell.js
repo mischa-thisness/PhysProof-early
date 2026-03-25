@@ -2395,7 +2395,7 @@ function _renderGraphInner(graphEl) {
   // Build sorry fill ratio lookup (file -> {total, done}) for progress fill bars
   var sorryFillMap = {};
   allSorrys.forEach(function(s) {
-    var sf = (s.file || '').replace(/^PhysProof\//, '');
+    var sf = (s.file || '').replace(/^PhysProof\\//, '');
     if (!sorryFillMap[sf]) sorryFillMap[sf] = { total: 0, done: 0 };
     var sc = s.sorry_count || 1;
     sorryFillMap[sf].total += sc;
