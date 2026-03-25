@@ -193,9 +193,32 @@ theorem regge_parallels_wilson :
     True := by
   trivial
 
+/-- **Regge action additivity**: the Regge action over a disjoint union
+of hinge sets equals the sum of individual actions.
+
+This is the discrete analog of: the Einstein-Hilbert action over
+disjoint spacetime regions is additive. -/
+theorem reggeAction_disjUnion {d : ℕ} (mesh : SimplicialMesh d)
+    (s₁ s₂ : Finset (Hinge d mesh)) (hdisj : Disjoint s₁ s₂) :
+    reggeAction mesh (s₁.disjUnion s₂ hdisj) =
+      reggeAction mesh s₁ + reggeAction mesh s₂ := by
+  unfold reggeAction
+  exact Finset.sum_disjUnion ..
+
+/-- The empty Regge action is zero. -/
+theorem reggeAction_empty {d : ℕ} (mesh : SimplicialMesh d) :
+    reggeAction mesh ∅ = 0 := by
+  unfold reggeAction
+  exact Finset.sum_empty
+
 /-- Edge length symmetry from the mesh. -/
 theorem edgeLengthSq_symm {d : ℕ} (mesh : SimplicialMesh d)
     (v w : mesh.vertices) : mesh.edgeLengthSq v w = mesh.edgeLengthSq w v :=
   mesh.symmetric v w
+
+/-- The diagonal edge length is zero. -/
+theorem edgeLengthSq_self {d : ℕ} (mesh : SimplicialMesh d)
+    (v : mesh.vertices) : mesh.edgeLengthSq v v = 0 :=
+  mesh.diagonal_zero v
 
 end PhysProof.Pregeometry

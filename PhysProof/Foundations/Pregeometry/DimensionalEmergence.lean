@@ -105,11 +105,28 @@ In CDT simulations, d_s ≈ 4 at large scales but d_s ≈ 2 at the
 Planck scale (spontaneous dimensional reduction). This appears to
 be a universal feature of quantum gravity. -/
 noncomputable def spectralDimension
-    (_returnProbability : ℕ → ℝ) (_t : ℕ) : ℝ :=
-  sorry
-  -- SORRY STATUS: Spectral dimension from random walk
-  -- DIFFICULTY: Medium (needs discrete derivative of log P / log t)
-  -- REFERENCE: Ambjorn, Jurkiewicz, Loll, Phys. Rev. Lett. 95 (2005) 171301
+    (returnProbability : ℕ → ℝ) (t : ℕ) : ℝ :=
+  -- d_s(t) = -2 t P'(t)/P(t) using finite-difference: P'(t) ≈ P(t+1) - P(t)
+  -- When P(t) > 0, this gives d_s = -2t(P(t+1) - P(t))/P(t)
+  -- Reference: Ambjorn, Jurkiewicz, Loll, Phys. Rev. Lett. 95 (2005) 171301
+  if returnProbability t = 0 then 0
+  else -2 * (t : ℝ) * (returnProbability (t + 1) - returnProbability t) / returnProbability t
+
+/-- At t = 0, the spectral dimension is zero (no time ⟹ no dimension). -/
+theorem spectralDimension_zero (P : ℕ → ℝ) :
+    spectralDimension P 0 = 0 := by
+  unfold spectralDimension
+  simp
+
+/-- When the return probability is constant (no diffusion), spectralDimension = 0.
+
+A constant return probability means the walker isn't spreading out, so the
+effective dimension is zero — there's nowhere to diffuse to. -/
+theorem spectralDimension_of_constant (P : ℕ → ℝ) (hconst : ∀ t, P (t + 1) = P t)
+    (t : ℕ) : spectralDimension P t = 0 := by
+  unfold spectralDimension
+  rw [hconst t]
+  simp
 
 /-- **Spontaneous dimensional reduction**: the spectral dimension
 runs from d_s ≈ 4 at large scales to d_s ≈ 2 at short scales.
