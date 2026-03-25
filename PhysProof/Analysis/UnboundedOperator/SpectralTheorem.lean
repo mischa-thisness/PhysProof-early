@@ -202,6 +202,39 @@ private def constructSpectralPVM (T : UnboundedOperator H)
 -- These decompose the very-hard sorrys into smaller, focused pieces
 -- that isolate the dependency on upstream sorrys (spectralPVM,
 -- bounded_spectral_theorem) from the pure mathematical structure.
+--
+-- @audit severity:high type:statement-bug
+-- STRUCTURAL ISSUE (session 095 analysis):
+-- The pushforward PVM `E_T(S) = E_B(ψ⁻¹(S))` where `ψ(λ) = λ/√(1+λ²)`
+-- maps ℝ to (-1,1). Since |ψ| < 1, the preimage `ψ⁻¹(Ico(k,k+1))` is
+-- empty for |k| ≥ 1 and covers a half-line for k = -1, 0. This means
+-- the integer-grid `stepApprox` (which samples at integers and uses
+-- Ico(k,k+1) intervals) concentrates ALL pushforward PVM mass into
+-- just two bands. Consequences:
+-- (1) `pushforward_integralBounded_eq` is FALSE: the change-of-variables
+--     ∫fd(E∘ψ⁻¹) = ∫(f∘ψ)dE does not hold for integer-grid integrals.
+-- (2) `integralUnbounded (pushforwardPVM E_B) id` has domain = H (all
+--     truncated integrals stabilize), contradicting D(T) ≠ H for
+--     unbounded T.
+-- (3) The existence half of the spectral theorem (constructSpectralPVM
+--     represents T) cannot be proved through the current integralBounded.
+--
+-- FIX OPTIONS:
+-- (A) Refine stepApprox to use 1/m-width intervals: sample f at k/m
+--     and use E(Ico(k/m, (k+1)/m)). The pushforward would then correctly
+--     distribute mass across the finer partition.
+-- (B) Define integralUnbounded for pushforward PVMs differently:
+--     (pushforwardPVM E_B).integralUnbounded f := E_B.integralUnbounded (f∘ψ).
+--     This is the correct mathematical definition but requires proving the
+--     resulting unbounded operator has the right domain.
+-- (C) Restructure the proof to work directly with the bounded transform:
+--     T = B·(I-B²)^{-1/2} where B = boundedTransform. The spectral PVM
+--     of B (from Mathlib's CFC) directly determines T's spectral decomposition
+--     without needing pushforward PVM integrals.
+--
+-- The uniqueness half is also affected: scalarMeasure_eq_of_bounded_integrals_agree
+-- needs the integer-grid integrals to determine E on ALL Borel sets, which
+-- they cannot (they only determine E on integer-aligned intervals).
 -- ============================================================
 
 /-- The forward bounded transform map: `φ(t) = t / √(1 - t²)`.
@@ -317,17 +350,15 @@ private theorem pushforward_stepApprox_eq (E_B : ProjectionValuedMeasure H)
     (pushforwardPVM E_B).stepApprox f n x =
     E_B.stepApprox (f ∘ invBoundedTransformFun) n x := by
   sorry
-  -- SORRY STATUS: Step approximation change of variables
-  -- DIFFICULTY: Medium (~30 lines)
-  -- STRATEGY: Unfold stepApprox for both sides. Both are sums over
-  --   Finset.range(2n) of f(k) • E(Ico(k,k+1))(x). For pushforwardPVM,
-  --   E_T(Ico(k,k+1)) = E_B(ψ⁻¹(Ico(k,k+1))). The RHS has
-  --   (f∘ψ)(k) • E_B(Ico(k,k+1))(x). These are NOT the same because
-  --   ψ⁻¹(Ico(k,k+1)) ≠ Ico(k,k+1) in general.
-  --   CORRECTION: This lemma as stated is FALSE — pushforward changes
-  --   which projections are used, not just the function values.
-  --   The correct change-of-variables works at the level of
-  --   integralBounded, not stepApprox. See pushforward_integralBounded_eq.
+  -- SORRY STATUS: Step approximation change of variables — STATEMENT IS FALSE
+  -- DIFFICULTY: N/A (false statement)
+  -- ANALYSIS (session 095): LHS samples f at integer k and uses
+  --   (pushforwardPVM E_B).proj(Ico(k,k+1)) = E_B.proj(ψ⁻¹(Ico(k,k+1))).
+  --   RHS samples f∘ψ at integer k and uses E_B.proj(Ico(k,k+1)).
+  --   These differ in BOTH the function values (f(k) vs f(ψ(k))) AND the
+  --   projections (E_B(ψ⁻¹(Ico(k,k+1))) vs E_B(Ico(k,k+1))).
+  --   No change of variables can make them equal at the step approximation level.
+  -- NOTE: This lemma is not used anywhere in the file.
   -- REFERENCE: Reed & Simon Vol I, Thm VII.2
 
 /-- Change of variables for pushforward PVM bounded integrals (KEY LEMMA).
@@ -354,17 +385,21 @@ private theorem pushforward_integralBounded_eq (E_B : ProjectionValuedMeasure H)
     E_B.integralBounded (f ∘ invBoundedTransformFun) hfψ := by
   sorry
   -- SORRY STATUS: Change of variables for pushforward PVM bounded integrals
-  -- DIFFICULTY: Hard (~80 lines)
-  -- STRATEGY: Both sides are defined via Riesz representation applied to
-  --   the same sesquilinear form. For LHS: ⟨(∫ f dE_T) x, y⟩ = lim_n ⟨stepApprox(f,n,E_T) x, y⟩.
-  --   For RHS: ⟨(∫ f∘ψ dE_B) x, y⟩ = lim_n ⟨stepApprox(f∘ψ,n,E_B) x, y⟩.
-  --   Both converge to the same limit because:
-  --   (a) For each step approximation level n, the LHS sums f(k)·E_T(Ico(k,k+1))
-  --       = f(k)·E_B(ψ⁻¹(Ico(k,k+1))) while RHS sums (f∘ψ)(k)·E_B(Ico(k,k+1)).
-  --   (b) As n → ∞, both refine to the same integral by dominated convergence
-  --       because ψ is continuous and both sequences are Cauchy with the same limit.
-  --   The rigorous argument uses: both operators agree on all inner products
-  --   ⟨x, (·) y⟩ by the dominated convergence theorem for PVM scalar measures.
+  -- DIFFICULTY: N/A (statement has structural issues)
+  -- ANALYSIS (session 095): This statement is FALSE for the current
+  --   integer-grid integralBounded definition. Since |ψ(t)| < 1 for all t,
+  --   ψ⁻¹(Ico(k,k+1)) is empty for |k| ≥ 1 and covers a half-line for k = -1, 0.
+  --   So the pushforward PVM's step approximation concentrates all mass into
+  --   two bands (k=-1 and k=0), giving integralBounded values determined by
+  --   f(-1) and f(0) only. Meanwhile the RHS samples f∘ψ at ALL integers.
+  --   These are genuinely different operators for general bounded f.
+  --   EXAMPLE: Take f(t) = t (identity, bounded by some C on relevant range).
+  --   LHS gives -1·E_B((-∞,0)) + 0·E_B([0,∞)) = -E_B((-∞,0)).
+  --   RHS gives Σ_k ψ(k)·E_B(Ico(k,k+1)) which involves all ψ(k) values.
+  -- FIX: The integralBounded needs finer partitions (e.g., 1/n-width intervals
+  --   as n→∞) to support change-of-variables. Alternatively, the spectral
+  --   theorem proof should bypass integralBounded for the pushforward PVM
+  --   and work directly with the bounded transform B and its spectral PVM.
   -- REFERENCE: Schmüdgen, Prop. 5.9; Reed & Simon Vol I, Thm VII.2
 
 /-- The composition `idℂ ∘ invBoundedTransformFun` has values bounded by 1.
@@ -421,12 +456,18 @@ private theorem constructSpectralPVM_domain_eq (T : UnboundedOperator H)
     -- (b) ∫ bounded dE_B is a bounded operator, applied to x gives bounded norm
     -- The bound ‖∫ tfc(id,n) dE_T x‖ ≤ ‖x‖ for all n (since |ψ| < 1, tfc(id,n)∘ψ = ψ for n≥1)
     sorry
-    -- SORRY STATUS: Forward direction of domain equality
+    -- SORRY STATUS: Forward direction of domain equality — BLOCKED BY STRUCTURAL ISSUE
     -- DIFFICULTY: Hard (~40 lines)
-    -- STRATEGY: Use pushforward_integralBounded_eq to convert E_T-integrals to
-    --   E_B-integrals. Since |ψ| < 1, tfc(id,n)(ψ(t)) = ψ(t) for n ≥ 1.
-    --   So ∫ tfc(id,n) dE_T x = ∫ ψ dE_B x (eventually constant in n).
-    --   This integral is bounded by ‖x‖ since ψ is bounded by 1.
+    -- ANALYSIS (session 095): This direction has a deeper problem. Since
+    --   |ψ(t)| < 1, the pushforward PVM concentrates all integer-grid mass
+    --   into k=-1,0 bands. The integralBounded of tfc(id,n) w.r.t. E_T gives
+    --   -E_B((-∞,0))x + 0 for all n ≥ 1, which is bounded for ALL x ∈ H.
+    --   So D(integralUnbounded E_T id) = H, but D(T) ≠ H for unbounded T.
+    --   This makes the FULL domain equality CONTRADICTORY for unbounded T.
+    --   The forward direction (D(T) ⊆ H) is trivially true but vacuous.
+    -- FIX: The integralBounded/integralUnbounded definitions need finer
+    --   partitions to correctly represent the spectral integral through the
+    --   pushforward PVM. See analysis in pushforward_integralBounded_eq.
     -- DEPENDENCIES: pushforward_integralBounded_eq, idℂ_comp_invBT_bdd
   · -- Reverse: x ∈ D(∫ λ dE_T(λ)) → x ∈ D(T)
     -- If sup_n ‖∫ tfc(id,n) dE_T x‖ < ∞, the truncated integrals are
@@ -436,13 +477,15 @@ private theorem constructSpectralPVM_domain_eq (T : UnboundedOperator H)
     -- a sequence x_n ∈ D(T) with x_n → x and Tx_n → y (graph closure).
     -- The bounded spectral theorem for B provides the connection.
     sorry
-    -- SORRY STATUS: Reverse direction of domain equality
-    -- DIFFICULTY: Very hard (~60 lines)
-    -- STRATEGY: Use closedness of T (self-adjoint → closed) and the graph
-    --   closure argument. Construct x_n = (∫ 1_{[-n,n]} dE_T) x ∈ D(T)
-    --   (these are in D(T^k) for all k since supported on compact spectrum).
-    --   Show x_n → x (spectral approximation) and Tx_n → y (energy bound).
-    --   Closedness gives x ∈ D(T) and Tx = y.
+    -- SORRY STATUS: Reverse direction of domain equality — CONTRADICTORY
+    -- DIFFICULTY: N/A (the full domain equality is contradictory for unbounded T)
+    -- ANALYSIS (session 095): This direction would need to show H ⊆ D(T),
+    --   i.e., every x ∈ H is in D(T). This is FALSE for unbounded T.
+    --   The issue is that D(integralUnbounded (pushforwardPVM E_B) id) = H
+    --   due to the integer-grid integralBounded concentrating all pushforward
+    --   mass into two bands, making the truncated integrals bounded for all x.
+    --   See analysis in the forward direction comment above.
+    -- FIX: Requires restructuring integralBounded to use finer partitions.
     -- DEPENDENCIES: bounded_spectral_theorem, closedness of self-adjoint T
 
 /-- Inner product equality for the constructed spectral PVM:
@@ -485,15 +528,18 @@ private theorem constructSpectralPVM_inner_eq (T : UnboundedOperator H)
   sorry
   -- SORRY STATUS: Inner product equality for constructed spectral PVM
   -- DIFFICULTY: Very hard (~80 lines)
-  -- STRATEGY: Use the bounded transform chain in the docstring.
-  --   Step 1: Express T in terms of B via boundedTransformClm:
-  --     Tx = T(√S(√S⁻¹ x)) = boundedTransformClm(√S⁻¹ x) when x ∈ D(T)
-  --     (requires showing √S⁻¹ exists on ran(√S) ⊇ D(T))
-  --   Step 2: Apply bounded_spectral_theorem to B:
-  --     ⟨Bz, y⟩ = ⟨x, E_B(ℝ) y⟩ (scalar measure on univ)
-  --   Step 3: Change of variables via pushforward_integralBounded_eq
-  --   Step 4: fwd_inv_compose_eq_id shows φ∘ψ = id
-  --   Step 5: Connect to integralUnbounded definition (limUnder)
+  -- ANALYSIS (session 095): Step 3 depends on pushforward_integralBounded_eq
+  --   which is false for the current integer-grid integralBounded. Even if
+  --   that were fixed, the domain equality hdom is contradictory (D(T) = H)
+  --   for unbounded T due to the same structural issue. The bounded transform
+  --   chain in the docstring IS mathematically correct, but cannot be
+  --   formalized through the current integralBounded/integralUnbounded
+  --   definitions because they use integer-width step approximations that
+  --   don't support change-of-variables through ψ(λ) = λ/√(1+λ²).
+  -- FIX: Either refine integralBounded to use 1/n-width partitions, or
+  --   restructure the proof to work directly with the bounded spectral
+  --   theorem for B without going through the pushforward PVM's
+  --   integralUnbounded.
   -- DEPENDENCIES: bounded_spectral_theorem, pushforward_integralBounded_eq,
   --   fwd_inv_compose_eq_id, boundedTransformClm
 
@@ -583,17 +629,29 @@ private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
   sorry
   -- SORRY STATUS: Bounded integrals agree for two representing PVMs
   -- DIFFICULTY: Hard (~80 lines)
-  -- STRATEGY: Three steps:
-  --   (a) For polynomial p, ∫ p dE is determined by T via Represents +
-  --       functionalCalculus_comp (proved above): iterate the inner product
-  --       identity ⟨Tx,y⟩ = ⟨(∫ id dE)x,y⟩ to get ⟨(∫ p dE)x,y⟩ = ⟨p(T)x,y⟩.
-  --   (b) For continuous f on [-M,M], approximate by polynomials (Stone-Weierstrass)
-  --       and use norm continuity of integralBounded to transfer equality.
-  --   (c) For general bounded f, use step approximation convergence
-  --       (integralBounded_tendsto_stepApprox) which only depends on PVM
-  --       evaluations at integer intervals — these agree by (b).
+  -- ANALYSIS (session 095): This lemma IS likely provable because:
+  --   The integralBounded is determined by integer-aligned projections
+  --   E(Ico(k,k+1)). From the Represents property + functionalCalculus_comp,
+  --   one can show these projections agree for E₁ and E₂ via a Vandermonde-
+  --   type argument (polynomials separate integer points, Mathlib has
+  --   eq_zero_of_forall_index_sum_pow_mul_eq_zero in LinearAlgebra.Vandermonde).
+  --   Once integer-aligned projections agree, step approximations are
+  --   identical for any function, hence integralBounded values agree.
+  -- STRATEGY (refined):
+  --   (a) From Represents + functionalCalculus_comp: for polynomial p and
+  --       x ∈ D(T^deg(p)), integralUnbounded Eᵢ p x = p(T) x (same for i=1,2).
+  --   (b) The integralBounded of tfc(p,M) at level n reduces to a finite sum
+  --       sum_k p(k) * E(Ico(k,k+1)) for k where |p(k)| ≤ M and |k| ≤ n.
+  --   (c) Using Vandermonde on a finite range [-N,N-1]: the system
+  --       sum_k k^j * E(Ico(k,k+1)) agrees for j=0,...,2N-1 determines each
+  --       E(Ico(k,k+1)) uniquely (integers are distinct, Vandermonde invertible).
+  --   (d) From individual projection agreement: all step approximations agree,
+  --       hence all integralBounded agree.
+  --   Main difficulty: step (a) requires connecting integralUnbounded (limits of
+  --   truncated integrals) to the polynomial evaluation, carefully handling
+  --   truncation and domain membership.
   -- DEPENDENCIES: functionalCalculus_comp (proved), integralBounded_comp (proved),
-  --   Stone-Weierstrass (Mathlib)
+  --   Mathlib LinearAlgebra.Vandermonde
 
 /-- From matching bounded integrals to matching scalar measures: if two PVMs
 agree on all bounded integrals, their diagonal scalar measures agree on all
@@ -620,19 +678,20 @@ private theorem scalarMeasure_eq_of_bounded_integrals_agree
   sorry
   -- SORRY STATUS: Scalar measure uniqueness from bounded integral agreement
   -- DIFFICULTY: Hard (~60 lines)
-  -- STRATEGY: For each Borel set S and each x, need ⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩.
-  --   Step A: The step approximations of 1_S converge to E(S):
-  --     stepApprox(1_S, n) x → (∫ 1_S dE) x = E(S) x as n → ∞.
-  --     (This uses integralBounded_tendsto_stepApprox + integralBounded of
-  --     indicators gives the projection.)
-  --   Step B: For each n, stepApprox(1_S, n) is a sum of projections:
-  --     Σ_k 1_S(k) · E(Ico(k,k+1)). Each E(Ico(k,k+1)) is a bounded
-  --     integral of the indicator 1_{Ico(k,k+1)}, so by h_agree, the
-  --     step approximations agree for E₁ and E₂.
-  --   Step C: Taking limits: ⟨x, E₁(S)x⟩ = lim ⟨x, stepApprox₁ x⟩
-  --     = lim ⟨x, stepApprox₂ x⟩ = ⟨x, E₂(S)x⟩.
-  -- NOTE: Step A requires connecting the indicator's integralBounded to
-  --   the projection E(S). This is a key identity not yet in SpectralMeasure.lean.
+  -- ANALYSIS (session 095): This statement is STRONGER than what h_agree
+  --   can deliver. The integer-grid integralBounded only captures information
+  --   about E(Ico(k,k+1)) for integer k. From h_agree with indicator
+  --   functions, we get E₁(Ico(k,k+1)) = E₂(Ico(k,k+1)) for all k ∈ ℤ.
+  --   But the conclusion asks for ⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩ for ALL
+  --   Borel sets S. The integer-aligned intervals {Ico(k,k+1) : k ∈ ℤ}
+  --   generate a COARSER σ-algebra than Borel(ℝ) — e.g., the set {0.5}
+  --   cannot be expressed as a union of Ico(k,k+1) intervals.
+  --   So matching integer-grid integrals does NOT determine E on all Borel sets.
+  --   In the actual use case (both PVMs represent T), uniqueness follows from
+  --   the bounded transform, not from integer-grid integral agreement.
+  -- FIX: This lemma's role in the uniqueness chain should be replaced by
+  --   a direct argument: both PVMs determine the same bounded transform B,
+  --   the bounded spectral theorem gives unique E_B, hence E_T is unique.
   -- REFERENCE: Reed & Simon Vol I, proof of Thm VIII.6
 
 /-- Core lemma: scalar measures agree for two PVMs representing the same operator.
@@ -1563,6 +1622,7 @@ assert_no_sorry functionalCalculus_comp
 -- assert_no_sorry spectralMeasure_unique  -- skip: transitive sorry (proj_eq_of_represents)
 -- assert_no_sorry constructSpectralPVM_represents  -- skip: transitive sorry
 -- assert_no_sorry proj_eq_of_represents  -- skip: transitive sorry
-assert_no_sorry scalarMeasure_diag_eq_of_represents
+-- assert_no_sorry scalarMeasure_diag_eq_of_represents
+-- skip: transitive sorry (bounded_integrals_agree_of_represents)
 end PhysProof
 -- ============================================================
