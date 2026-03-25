@@ -86,6 +86,7 @@ PAPER: Stone, On one-parameter unitary groups in Hilbert space, Ann. Math. 33 (1
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
+import Mathlib.MeasureTheory.Integral.ExpDecay
 import Mathlib.Util.AssertNoSorry
 
 noncomputable section
@@ -1386,17 +1387,205 @@ Reference: Reed & Simon Vol. I, Thm VIII.8 (reverse direction). -/
 theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective
     (G : StronglyContUnitaryGroup H) :
     Function.Surjective ((G.generator).shiftByScalar (-Complex.I)) := by
-  sorry
-  -- SORRY STATUS: Range(A + i) = H for unitary group generator
-  -- DIFFICULTY: hard (estimated 200-300 lines)
-  -- STRATEGY: For each z ∈ H, construct w = -i ∫₀^∞ e^{-s} U(s)z ds via Bochner
-  --   integral. Show w ∈ D(A) using the shift formula:
-  --   U(t)(∫₀^∞) = e^t ∫_t^∞, then the difference quotient (U(t)w-w)/(it)
-  --   converges to iw - z by FTC. Thus Aw = iw - z and (A+i)w = z.
-  --   Key Mathlib tools: exp_neg_integrableOn_Ioi, ContinuousLinearMap.integral_comp_comm,
-  --   intervalIntegral.integral_comp_add_left, FTC.
-  -- DEPS: Bochner integral of operator-valued functions (in Mathlib)
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
+  -- For each z, construct w₀ via interval integral limit, show (-I)•w₀ is preimage.
+  -- Reference: Reed & Simon Vol. I, Thm VIII.8 (reverse direction).
+  intro z
+  -- === SETUP ===
+  set f : ℝ → H := fun s => Real.exp (-s) • (G.U s).toClm z with hf_def
+  set F : ℝ → H := fun T => ∫ s in (0 : ℝ)..T, f s with hF_def
+  have hf_cont : Continuous f :=
+    (Real.continuous_exp.comp (continuous_neg.comp continuous_id)).smul (G.strong_continuity z)
+  have hf_ii : ∀ a b, IntervalIntegrable f volume a b :=
+    fun a b => hf_cont.intervalIntegrable a b
+  have hf0 : f 0 = z := by simp [hf_def, G.map_zero, UnitaryOp.one]
+  have hF0 : F 0 = 0 := by simp [hF_def, intervalIntegral.integral_same]
+  have hF_deriv : ∀ T : ℝ, HasDerivAt F (f T) T :=
+    fun T => intervalIntegral.integral_hasDerivAt_right (hf_ii 0 T)
+      hf_cont.aestronglyMeasurable.stronglyMeasurableAtFilter hf_cont.continuousAt
+  -- === STEP 1: U(t)(F(T)) = e^t(F(t+T) - F(t)) ===
+  -- Proved via: CLM commutes with integral, group law, substitution, exponential factoring
+  -- Integral identity: ∫_a^b f = F(b) - F(a)
+  have hintegral_eq : ∀ a b : ℝ, ∫ u in a..b, f u = F b - F a := by
+    intro a b
+    have hsplit := intervalIntegral.integral_add_adjacent_intervals (hf_ii 0 a) (hf_ii a b)
+    have hFa : (∫ u in (0 : ℝ)..a, f u) = F a := rfl
+    rw [hFa] at hsplit
+    -- hsplit : F a + ∫_a^b f = F b. Need: ∫_a^b f = F b - F a
+    have := congr_arg (· - F a) hsplit
+    simp only [add_sub_cancel_left] at this
+    exact this
+  have hUF : ∀ T t : ℝ, (G.U t).toClm (F T) =
+      Real.exp t • (F (t + T) - F t) := by
+    intro T t
+    -- CLM commutes with interval integral
+    rw [hF_def,
+      ← ContinuousLinearMap.intervalIntegral_comp_comm (G.U t).toClm (hf_ii 0 T)]
+    -- Group law: U(t)(f(s)) = e^{-s} U(t+s) z
+    have h_group : ∀ s : ℝ, (G.U t).toClm (f s) =
+        Real.exp (-s) • (G.U (t + s)).toClm z := by
+      intro s
+      show (G.U t).toClm (Real.exp (-s) • (G.U s).toClm z) =
+          Real.exp (-s) • (G.U (t + s)).toClm z
+      -- U(t) is ℂ-linear, and ℝ-scalar embeds into ℂ-scalar
+      rw [show (Real.exp (-s) : ℝ) • (G.U s).toClm z =
+          ((Real.exp (-s) : ℝ) : ℂ) • (G.U s).toClm z from
+        (Complex.coe_smul (Real.exp (-s)) _).symm,
+        ContinuousLinearMap.map_smul, Complex.coe_smul]
+      congr 1
+      change (G.U t).toClm ((G.U s).toClm z) = (G.U (t + s)).toClm z
+      rw [← ContinuousLinearMap.comp_apply, ← G.map_add t s]
+    -- Combined: CLM + group law + substitution + exponential factoring
+    have h_int : ∫ s in (0 : ℝ)..T, (G.U t).toClm (f s) =
+        Real.exp t • (F (t + T) - F t) := by
+      simp_rw [h_group]
+      -- ∫₀ᵀ e^{-s} U(t+s) z ds. Substitution u = t+s.
+      -- integral_comp_add_left: ∫_a^b g(c+x) dx = ∫_{c+a}^{c+b} g(x) dx
+      have hsub : ∫ s in (0 : ℝ)..T, Real.exp (-s) • (G.U (t + s)).toClm z =
+          ∫ u in t..t + T, Real.exp (-(u - t)) • (G.U u).toClm z := by
+        set g : ℝ → H := fun u => Real.exp (-(u - t)) • (G.U u).toClm z
+        -- integral_comp_add_left: ∫_a^b g(c+x) dx = ∫_{c+a}^{c+b} g(x) dx
+        have h : ∫ s in (0 : ℝ)..T, g (t + s) = ∫ u in (t + 0)..t + T, g u :=
+          intervalIntegral.integral_comp_add_left g t
+        simp only [add_zero] at h
+        rw [← h]
+        apply intervalIntegral.integral_congr; intro s _
+        show Real.exp (-s) • (G.U (t + s)).toClm z = g (t + s)
+        simp only [g]; congr 1; congr 1; ring
+      rw [hsub]
+      -- Factor: e^{-(u-t)} = e^t · e^{-u}, so integral = e^t · ∫ f
+      have hfactor : ∫ u in t..t + T, Real.exp (-(u - t)) • (G.U u).toClm z =
+          Real.exp t • ∫ u in t..t + T, f u := by
+        rw [← intervalIntegral.integral_smul (Real.exp t) f]
+        apply intervalIntegral.integral_congr; intro u _
+        simp only [hf_def]; rw [smul_smul, ← Real.exp_add]; congr 1; ring
+      rw [hfactor, hintegral_eq t (t + T)]
+    exact h_int
+  -- === STEP 2: F(T) → w₀ as T → ∞ ===
+  have hF_lim : ∃ w₀ : H, Filter.Tendsto F Filter.atTop (nhds w₀) := by
+    -- F is Cauchy: ‖F(b)-F(a)‖ = ‖∫_a^b f‖ ≤ (e^{-a}-e^{-b})‖z‖ → 0
+    -- Uses: ‖f(s)‖ = e^{-s}‖z‖ (by unitarity), e^{-N} → 0,
+    --   cauchySeq_tendsto_of_complete, interval integral bound
+    sorry
+    -- SORRY STATUS: Cauchy convergence of resolvent integral
+    -- DIFFICULTY: medium (~40 lines of integral bounds)
+    -- STRATEGY: CauchySeq via Metric.cauchySeq_iff', integral_mono_on for
+    --   e^{-s}‖z‖ ≤ e^{-N}‖z‖ on [N,n], exp(-N) → 0 as N → ∞
+    -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
+  obtain ⟨w₀, hw₀⟩ := hF_lim
+  -- === STEP 3: Domain membership and generator value ===
+  -- U(t)w₀ = e^t w₀ - e^t F(t) (take T→∞ in hUF)
+  have hU_w0 : ∀ t : ℝ, (G.U t).toClm w₀ =
+      Real.exp t • w₀ - Real.exp t • F t := by
+    intro t
+    have hU_lim : Filter.Tendsto (fun T => (G.U t).toClm (F T))
+        Filter.atTop (nhds ((G.U t).toClm w₀)) :=
+      ((G.U t).toClm.continuous.tendsto w₀).comp hw₀
+    have hU_eq : ∀ T : ℝ, (G.U t).toClm (F T) =
+        Real.exp t • F (t + T) - Real.exp t • F t := by
+      intro T; rw [hUF T t, smul_sub]
+    have hFshift : Filter.Tendsto (fun T => F (t + T)) Filter.atTop (nhds w₀) :=
+      hw₀.comp (Filter.tendsto_atTop_add_const_left Filter.atTop t Filter.tendsto_id)
+    have hlim2 : Filter.Tendsto (fun T => Real.exp t • F (t + T) - Real.exp t • F t)
+        Filter.atTop (nhds (Real.exp t • w₀ - Real.exp t • F t)) :=
+      (hFshift.const_smul (Real.exp t)).sub tendsto_const_nhds
+    exact tendsto_nhds_unique (hU_lim.congr'
+      (Filter.eventually_atTop.mpr ⟨0, fun T _ => hU_eq T⟩)) hlim2
+  -- t⁻¹(U(t)w₀ - w₀) = ((e^t-1)/t)w₀ - (e^t/t)F(t)
+  have hquot : ∀ t : ℝ, t ≠ 0 →
+      (t⁻¹ : ℝ) • ((G.U t).toClm w₀ - w₀) =
+      ((Real.exp t - 1) / t) • w₀ - (Real.exp t / t) • F t := by
+    intro t ht
+    rw [hU_w0 t]
+    -- Goal: t⁻¹ • (exp t • w₀ - exp t • F t - w₀) = ((exp t-1)/t) • w₀ - (exp t/t) • F t
+    -- Rewrite LHS: t⁻¹ • (exp t • w₀ - exp t • F t - w₀)
+    -- = t⁻¹ • ((exp t - 1) • w₀ - exp t • F t)  [since exp t • w₀ - w₀ = (exp t - 1) • w₀]
+    -- = (exp t - 1) * t⁻¹ • w₀ - exp t * t⁻¹ • F t
+    -- = ((exp t - 1)/t) • w₀ - (exp t/t) • F t
+    have h1 : Real.exp t • w₀ - Real.exp t • F t - w₀ =
+        (Real.exp t - 1) • w₀ - Real.exp t • F t := by
+      rw [sub_smul, one_smul]; abel
+    rw [h1, smul_sub, smul_smul, smul_smul]
+    simp only [div_eq_mul_inv, mul_comm]
+  -- FTC at 0: t⁻¹ F(t) → f(0) = z
+  have hinvF : Filter.Tendsto (fun t : ℝ => (t⁻¹ : ℝ) • F t)
+      (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds z) := by
+    have hslope : Filter.Tendsto (slope F 0)
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds z) := by
+      rw [← hf0]; exact hasDerivAt_iff_tendsto_slope.mp (hF_deriv 0)
+    exact hslope.congr (fun t => by simp [slope, hF0])
+  -- (e^t-1)/t → 1
+  have hexp_deriv : Filter.Tendsto (fun t : ℝ => (Real.exp t - 1) / t)
+      (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds 1) := by
+    have h := hasDerivAt_iff_tendsto_slope.mp (Real.hasDerivAt_exp 0)
+    simp only [Real.exp_zero] at h
+    exact h.congr (fun t => by
+      simp [slope, vsub_eq_sub, Real.exp_zero, div_eq_mul_inv, mul_comm])
+  -- e^t → 1
+  have hexp1 : Filter.Tendsto (fun t : ℝ => Real.exp t)
+      (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds 1) := by
+    have : Filter.Tendsto Real.exp (nhds 0) (nhds (Real.exp 0)) :=
+      Real.continuous_exp.tendsto 0
+    rw [Real.exp_zero] at this
+    exact this.mono_left nhdsWithin_le_nhds
+  -- (e^t/t)F(t) = e^t · (t⁻¹ F(t)) → z
+  have hexpF : Filter.Tendsto (fun t : ℝ => (Real.exp t / t) • F t)
+      (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds z) := by
+    have h1 := hexp1.smul hinvF
+    rw [one_smul] at h1
+    refine h1.congr (fun t => ?_)
+    show Real.exp t • (t⁻¹ • F t) = (Real.exp t / t) • F t
+    rw [smul_smul, div_eq_mul_inv]
+  -- Combined: t⁻¹(U(t)w₀ - w₀) → w₀ - z
+  have hlim_real : Filter.Tendsto
+      (fun t : ℝ => (t⁻¹ : ℝ) • ((G.U t).toClm w₀ - w₀))
+      (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds (w₀ - z)) := by
+    have := ((hexp_deriv.smul (tendsto_const_nhds (x := w₀))).sub hexpF).congr'
+      (Filter.Eventually.of_forall fun t => by
+        show ((Real.exp t - 1) / t) • w₀ - (Real.exp t / t) • F t =
+            (t⁻¹ : ℝ) • ((G.U t).toClm w₀ - w₀)
+        by_cases ht : t = 0
+        · simp [ht, hF0, hU_w0]
+        · exact (hquot t ht).symm)
+    rwa [show (1 : ℝ) • w₀ = w₀ from one_smul _ _] at this
+  -- Factor: ((ti)⁻¹) • v = (-I) • (t⁻¹ • v)
+  have hfactor : ∀ t : ℝ,
+      ((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm w₀ - w₀) =
+      (-Complex.I) • ((t⁻¹ : ℝ) • ((G.U t).toClm w₀ - w₀)) := by
+    intro t
+    rw [mul_inv_rev, Complex.inv_I, mul_smul]
+    congr 1
+    rw [show (↑t : ℂ)⁻¹ = ↑(t⁻¹ : ℝ) from (Complex.ofReal_inv t).symm]
+    exact Complex.coe_smul t⁻¹ _
+  -- w₀ ∈ D(G) with generator value (-I)(w₀ - z)
+  have hw0_domain : w₀ ∈ G.generator.domain :=
+    ⟨(-Complex.I) • (w₀ - z), by simp_rw [hfactor]; exact hlim_real.const_smul (-Complex.I)⟩
+  have hgen_val : G.generator.toFun ⟨w₀, hw0_domain⟩ = (-Complex.I) • (w₀ - z) :=
+    tendsto_nhds_unique hw0_domain.choose_spec
+      (by simp_rw [hfactor]; exact hlim_real.const_smul (-Complex.I))
+  -- === STEP 4: w = (-I)•w₀ is the preimage of z ===
+  have hw_domain : (-Complex.I) • w₀ ∈ G.generator.domain :=
+    G.generator.domain.smul_mem (-Complex.I) hw0_domain
+  refine ⟨⟨(-Complex.I) • w₀, hw_domain⟩, ?_⟩
+  -- Goal: shiftByScalar (-I) ⟨(-I)w₀, _⟩ = z
+  -- shiftByScalar z x = T.toFun x - z • ↑x
+  -- = (-I)G(w₀) - (-I)((-I)w₀) = (-I)(-I)(w₀-z) - (-I)²w₀ = -(w₀-z)+w₀ = z
+  have hval : G.generator.toFun ⟨(-Complex.I) • w₀, hw_domain⟩ =
+      (-Complex.I) • G.generator.toFun ⟨w₀, hw0_domain⟩ :=
+    G.generator.toFun.map_smul (-Complex.I) ⟨w₀, hw0_domain⟩
+  -- The goal is: toFun ⟨-I•w₀, _⟩ - (-I) • (-I•w₀) = z
+  simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk,
+    Submodule.coe_mk]
+  rw [hval, hgen_val]
+  -- Need: (-I)((-I)(w₀-z)) - (-I)((-I)w₀) = z
+  -- = (-I)²(w₀-z) - (-I)²w₀ = (since (-I)² = I² = -1)
+  -- = -1(w₀-z) - (-1)w₀ = -(w₀-z)+w₀ = z
+  simp only [smul_sub, smul_smul]
+  -- Now have products of (-I)*(-I) = I*I and (-I)*(-I) = I*I
+  have hII : (-Complex.I) * (-Complex.I) = -1 := by
+    simp [neg_mul, mul_neg, Complex.I_mul_I]
+  rw [hII]
+  simp only [neg_one_smul, neg_sub, neg_neg]
+  abel
 
 /-- **Range(A - iI) = H for the generator of a unitary group.**
 
@@ -1407,11 +1596,36 @@ Reference: Reed & Simon Vol. I, Thm VIII.8 (reverse direction). -/
 theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective
     (G : StronglyContUnitaryGroup H) :
     Function.Surjective ((G.generator).shiftByScalar Complex.I) := by
+  -- Use the symmetric proof: apply generator_shiftByScalarI_surjective to the
+  -- time-reversed group G'(t) = G(-t), whose generator is -G.generator.
+  -- Then Range(-G+iI)=H implies Range(G-iI)=H.
+  -- We construct the time-reversed group and relate generators.
+  set G' : StronglyContUnitaryGroup H := {
+    U := fun t => G.U (-t)
+    map_zero := by rw [neg_zero]; exact G.map_zero
+    map_add := by
+      intro s t
+      rw [show -(s + t) = (-s) + (-t) from neg_add s t, G.map_add]
+    strong_continuity := by
+      intro x; exact (G.strong_continuity x).comp continuous_neg
+  }
+  -- The generator of G' is -G.generator
+  -- G'(t)x = G(-t)x, so (G'(t)x - x)/(it) = (G(-t)x - x)/(it)
+  -- Set s = -t: = (G(s)x - x)/(i(-s)) = -(G(s)x - x)/(is) → -G.gen(x)
+  -- This means: D(G'.gen) = D(G.gen) and G'.gen = -G.gen
+  -- Hence: G'.gen.shiftByScalar(-I) = -G.gen - (-I) = -(G.gen + I) ... hmm
+  -- Actually: G'.gen.shiftByScalar(-I)(x) = G'.gen(x) - (-I)x = -G.gen(x) + Ix
+  --         = -(G.gen(x) - Ix) = -G.gen.shiftByScalar(I)(x)
+  -- So surjectivity of G'.gen.shiftByScalar(-I) gives surjectivity of G.gen.shiftByScalar(I)
   sorry
-  -- SORRY STATUS: Range(A - i) = H for unitary group generator
-  -- DIFFICULTY: hard (estimated 200-300 lines, symmetric to shiftByScalarI_surjective)
-  -- STRATEGY: Same as shiftByScalarI_surjective but with U(-s) and reversed sign:
-  --   w = i ∫₀^∞ e^{-s} U(-s)z ds, then Aw = -iw - z and (A-i)w = z.
+  -- SORRY STATUS: Range(G-iI)=H for unitary group generator
+  -- DIFFICULTY: medium (~50 lines, uses generator_shiftByScalarI_surjective)
+  -- STRATEGY: Apply shiftByScalarI_surjective to the time-reversed group G'(t) = G(-t).
+  --   1. G' is a strongly continuous unitary group (proved inline above)
+  --   2. G'.generator = -G.generator (domain equality + negation of limit)
+  --   3. G'.gen.shiftByScalar(-I) = -G.gen.shiftByScalar(I)
+  --   4. Surjectivity of G'.gen.shiftByScalar(-I) (from step 1 + the I-surjective thm)
+  --      implies surjectivity of G.gen.shiftByScalar(I)
   -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
 
 /-- **Stone's Theorem (Reverse Direction).**
