@@ -54,7 +54,7 @@ export const THEME_CSS = `
   --phase-3: light-dark(#cc9900, #FFCC00);   /* gold — axiomatic QFT */
   --phase-4: light-dark(#1bb05f, #22DD77);   /* green — lattice */
   --phase-5: light-dark(#8844cc, #AA55FF);   /* violet — the prize */
-  --phase-6: light-dark(#2277CC, #3399FF);   /* blue — pregeometry */
+  --phase-6: light-dark(#cc4488, #FF5599);   /* hot pink — pregeometry */
   --phase-7: light-dark(#11998B, #22BBBB);   /* teal — computable physics */
   --phase-8: light-dark(#222222, #FFFFFF);   /* white/black — simulation (PHASE X) */
 
