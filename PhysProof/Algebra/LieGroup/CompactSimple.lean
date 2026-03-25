@@ -131,9 +131,20 @@ class CompactSimpleLieGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop wh
       finite (discrete) normal subgroups like the center. -/
   simple : ∀ (N : Subgroup G), N.Normal → IsClosed (N : Set G) →
     ConnectedSpace N → N = ⊥ ∨ N = ⊤
-  /-- G is a smooth manifold and multiplication is smooth (placeholder) -/
-  -- @audit severity:MEDIUM type:true-placeholder fix:add_smooth_manifold_structure reason:smooth_structure field is True -- auto-satisfies smooth manifold axiom for all instances
-  smooth_structure : True
+  /-- G has no small subgroups: there is a neighborhood of the identity containing no
+      nontrivial subgroup. This is equivalent to G being a Lie group (Gleason-Yamabe /
+      Hilbert's 5th problem). Replaces the former `smooth_structure : True` placeholder.
+
+      For concrete groups (SU(n), SO(n)), this follows from the matrix topology:
+      matrices near I in GL(n,ℂ) have all eigenvalues near 1, so any subgroup in a
+      sufficiently small ball must be trivial (eigenvalue argument).
+
+      **Key consequence:** Combined with `center_totallyDisconnected` and van Dantzig's
+      theorem (Mathlib: `exist_openNormalSubgroup_sub_open_nhds_of_one`), this implies
+      the center is discrete, hence finite (`center_finite`).
+
+      Reference: Montgomery-Zippin, Topological Transformation Groups, 1955 -/
+  noSmallSubgroups : ∃ U ∈ nhds (1 : G), ∀ H : Subgroup G, (H : Set G) ⊆ U → H = ⊥
 
 namespace CompactSimpleLieGroup
 
@@ -327,30 +338,79 @@ theorem center_totallyDisconnected (G : Type*) [TopologicalSpace G]
 /-- The center of a compact simple Lie group is finite.
 
     **Mathematical argument:** By `center_totallyDisconnected`, Z(G) is totally
-    disconnected. By `center_isCompact`, Z(G) is compact. A compact totally disconnected
-    subgroup of a Lie group is finite (it has topological dimension 0, and compact
-    0-dimensional subsets of finite-dimensional manifolds are finite).
-
-    **Implementation note (session 079):** The helper lemmas `center_isClosed`,
-    `center_isCompact`, `center_subgroup_normal`, and the intermediate result
-    `center_totallyDisconnected` advance the proof. The final gap (compact +
-    totally disconnected → finite) requires the smooth manifold structure to be
-    non-trivially formalized (`smooth_structure` is currently a True placeholder).
+    disconnected. By `center_isCompact`, Z(G) is compact. By `noSmallSubgroups`,
+    there exists a neighborhood U of 1 in G with no nontrivial subgroups. By van
+    Dantzig's theorem (Mathlib: `exist_openNormalSubgroup_sub_open_nhds_of_one`),
+    any open neighborhood of 1 in the profinite group Z(G) contains an open normal
+    subgroup. That subgroup embeds into G inside U, hence is trivial by NSS. So {1}
+    is open in Z(G), making Z(G) discrete. Compact + discrete = finite.
 
     Reference: Knapp, Lie Groups Beyond an Introduction, Cor. IV.4.25 -/
 theorem center_finite (G : Type*) [TopologicalSpace G] [Group G]
     [hG : CompactSimpleLieGroup G] :
     Set.Finite (Subgroup.center G : Set G) := by
-  sorry
-  -- SORRY STATUS: Center finiteness for abstract compact simple Lie groups
-  -- DIFFICULTY: Hard (requires Lie group theory for final step)
-  -- STRATEGY: center_totallyDisconnected + center_isCompact establish that Z(G) is
-  --   compact and totally disconnected. The final step (→ finite) requires that G is a
-  --   Lie group: totally disconnected compact subsets of finite-dimensional manifolds
-  --   are finite. This requires smooth_structure to be non-trivially formalized.
-  -- DEPENDENCIES: Smooth manifold structure on G (currently True placeholder),
-  --   center_totallyDisconnected (currently sorry)
-  -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Cor. IV.4.25
+  haveI := hG.topGroup
+  haveI := hG.compact
+  haveI := hG.connected
+  haveI := hG.t2
+  -- Step 1: Z(G) as a subtype is compact, T2, totally disconnected
+  set Z := Subgroup.center G with hZ_def
+  haveI : CompactSpace (↥Z) :=
+    (center_isClosed G).isClosedEmbedding_subtypeVal.compactSpace
+  haveI : T2Space (↥Z) := inferInstance
+  haveI : TotallyDisconnectedSpace (↥Z) :=
+    totallyDisconnectedSpace_subtype_iff.mpr (center_totallyDisconnected G)
+  haveI : IsTopologicalGroup (↥Z) := inferInstance
+  -- Step 2: Get the NSS neighborhood from G
+  obtain ⟨U, hU_nhds, hU_nss⟩ := hG.noSmallSubgroups
+  -- Step 3: Find an open set V with 1 ∈ V ⊆ U
+  rw [mem_nhds_iff] at hU_nhds
+  obtain ⟨V, hVU, hVopen, h1V⟩ := hU_nhds
+  -- Step 4: The preimage of V in Z is an open neighborhood of 1 in Z
+  have hV_Z_open : IsOpen (Subtype.val ⁻¹' V : Set ↥Z) :=
+    hVopen.preimage continuous_subtype_val
+  have h1_V_Z : (1 : ↥Z) ∈ Subtype.val ⁻¹' V := by
+    simp [h1V]
+  -- Step 5: By van Dantzig, there's an open normal subgroup H of Z inside V ∩ Z
+  have hV_Z_nhds : Subtype.val ⁻¹' V ∈ nhds (1 : ↥Z) :=
+    hV_Z_open.mem_nhds h1_V_Z
+  have hV_Z_open' : IsOpen (Subtype.val ⁻¹' V : Set ↥Z) := hV_Z_open
+  obtain ⟨H, hH_sub⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one
+    hV_Z_open' h1_V_Z
+  -- Step 6: Map H to a subgroup of G. It lands inside V ⊆ U, so by NSS it's trivial.
+  -- H is an open normal subgroup of Z. Map it to G via the inclusion Z ↪ G.
+  let H_in_G := H.toSubgroup.map Z.subtype
+  have hH_in_U : (H_in_G : Set G) ⊆ U := by
+    intro x hx
+    simp only [H_in_G, Subgroup.coe_map, Set.mem_image] at hx
+    obtain ⟨⟨g, hg_Z⟩, hg_H, rfl⟩ := hx
+    apply hVU
+    exact hH_sub hg_H
+  have hH_triv : H_in_G = ⊥ := hU_nss H_in_G hH_in_U
+  -- Step 7: H is trivial, so {1} ⊆ H = H, meaning H = ⊥ in Z
+  have hH_bot : H.toSubgroup = ⊥ := by
+    ext ⟨x, hx_Z⟩
+    simp only [Subgroup.mem_bot]
+    constructor
+    · intro hx_H
+      have : (⟨x, hx_Z⟩ : ↥Z).val ∈ (H_in_G : Set G) := by
+        simp only [H_in_G, Subgroup.coe_map, Set.mem_image]
+        exact ⟨⟨x, hx_Z⟩, hx_H, rfl⟩
+      rw [hH_triv] at this
+      simp [Subgroup.mem_bot] at this
+      exact Subtype.ext this
+    · intro h; rw [h]; exact H.toSubgroup.one_mem
+  -- Step 8: Since the trivial subgroup is open in Z, Z is discrete
+  have h1_open : IsOpen ({1} : Set ↥Z) := by
+    have : ({1} : Set ↥Z) = (H.toSubgroup : Set ↥Z) := by
+      rw [hH_bot]; simp [Subgroup.coe_bot]
+    rw [this]
+    exact H.isOpen'
+  haveI : DiscreteTopology (↥Z) :=
+    discreteTopology_of_isOpen_singleton_one h1_open
+  -- Step 9: Compact + discrete = finite (as a type, then transfer to set)
+  haveI : Finite (↥Z) := finite_of_compact_of_discrete
+  exact Set.finite_coe_iff.mp inferInstance
 
 end CompactSimpleLieGroup
 
@@ -462,7 +522,7 @@ def HasDynkinType (G : Type*) [TopologicalSpace G] [Group G]
   --   Requires: maximal torus existence, adjoint representation, root spaces.
   -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Ch. VI
   -- DEPENDENCIES: CompactSimpleLieGroup (proved), RootSystem (proved),
-  --   smooth_structure (True placeholder — needs real Lie group formalization)
+  --   noSmallSubgroups (NSS axiom — replaces former smooth_structure placeholder)
 
 /-- The classification theorem: every compact simple Lie group corresponds to a
     Dynkin diagram type. -/
@@ -1563,7 +1623,14 @@ instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
   --   (https://doi.org/10.1007/978-1-4757-2453-0)
   -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Cor. 3.47
   --   (https://doi.org/10.1007/978-3-319-13467-3)
-  smooth_structure := trivial
+  noSmallSubgroups := by
+    sorry
+    -- SORRY STATUS: No small subgroups for SU(n) (matrix groups)
+    -- DIFFICULTY: Medium (eigenvalue argument)
+    -- STRATEGY: Show that for ε small enough, if A ∈ SU(n) with ‖A - I‖ < ε, and A^k = I
+    --   for some k, then A = I. Key: eigenvalues of A are on the unit circle, and if close
+    --   to 1, iterating them can't return to 1 unless they ARE 1.
+    -- REFERENCE: Montgomery-Zippin, Topological Transformation Groups, Ch. 4
 
 /-- SO(n) is a topological group: matrix multiplication and transpose
     inversion are continuous in the subspace topology. -/
@@ -1601,7 +1668,13 @@ instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
   --   (https://doi.org/10.1007/978-1-4757-2453-0)
   -- REFERENCE: Hall, Lie Groups, Cor. 3.47
   --   (https://doi.org/10.1007/978-3-319-13467-3)
-  smooth_structure := trivial
+  noSmallSubgroups := by
+    sorry
+    -- SORRY STATUS: No small subgroups for SO(n) (matrix groups)
+    -- DIFFICULTY: Medium (same eigenvalue argument as SU(n))
+    -- STRATEGY: Same as SU(n): eigenvalues near 1 on the unit circle can't generate
+    --   nontrivial cyclic subgroups. For SO(n), eigenvalues come in conjugate pairs.
+    -- REFERENCE: Montgomery-Zippin, Topological Transformation Groups, Ch. 4
 
 /-!
 ### The exceptional groups
