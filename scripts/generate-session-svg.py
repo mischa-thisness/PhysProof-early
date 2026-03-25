@@ -596,12 +596,12 @@ def generate_svg(info: dict) -> str:
         parts.append(f'''  <text x="{thermo_x+7}" y="{thermo_top-6}" text-anchor="middle"
         font-family="monospace" font-size="9" fill="#5577aa" opacity="0.6">0 kJ</text>''')
 
-    # ---- 10. Difficulty Spectrum Bar (top, if proofs > 0) ----
+    # ---- 10. Difficulty Spectrum Bar (vertical, left side, if proofs > 0) ----
     if has_proofs:
-        spec_x = 60
-        spec_y = 18
-        spec_w = 740
-        # Compute segment widths
+        spec_x = 44
+        spec_top = 50
+        spec_h = 390
+        # Compute segment heights
         segments = []
         for name in info['proved_names'][:20]:
             diff = info['difficulties'].get(name, 'medium')
@@ -610,26 +610,26 @@ def generate_svg(info: dict) -> str:
             segments.append((name, diff, difficulty_width(diff)))
         if segments:
             total_weight = sum(w for _, _, w in segments)
-            parts.append(f'\n  <!-- Difficulty Spectrum -->')
-            parts.append(f'  <text x="{spec_x - 4}" y="{spec_y + 5}" text-anchor="end"'
+            parts.append(f'\n  <!-- Difficulty Spectrum (vertical) -->')
+            parts.append(f'  <text x="{spec_x + 4}" y="{spec_top - 6}"'
                          f' font-family="monospace" font-size="9" fill="{primary_dim}" opacity="0.6">DIFFICULTY</text>')
-            cx = spec_x
+            cy = spec_top
             for name, diff, weight in segments:
-                seg_w = max(6, int(spec_w * weight / total_weight))
+                seg_h = max(4, int(spec_h * weight / total_weight))
                 color = difficulty_color(diff)
-                parts.append(f'  <rect x="{cx}" y="{spec_y}" width="{seg_w}" height="6" rx="3"'
+                parts.append(f'  <rect x="{spec_x}" y="{cy}" width="8" height="{seg_h}" rx="3"'
                              f' fill="{color}" opacity="0.6"/>')
-                cx += seg_w
-            # Legend ticks
-            parts.append(f'  <text x="{spec_x}" y="{spec_y + 14}" font-family="monospace" font-size="7"'
+                cy += seg_h
+            # Legend: easy at top, hard at bottom
+            parts.append(f'  <text x="{spec_x + 12}" y="{spec_top + 8}" font-family="monospace" font-size="7"'
                          f' fill="#44bb66" opacity="0.5">easy</text>')
-            parts.append(f'  <text x="{spec_x + spec_w}" y="{spec_y + 14}" text-anchor="end"'
+            parts.append(f'  <text x="{spec_x + 12}" y="{spec_top + spec_h - 2}"'
                          f' font-family="monospace" font-size="7" fill="#ff4444" opacity="0.5">hard</text>')
 
     # ---- 6. Proof Orbit Ring (center, if proofs > 0) ----
     total_proofs = info['done_count'] or 1
-    ring_r = min(160, 50 + int(math.sqrt(total_proofs) * 5))
-    ring_cx, ring_cy = 450, 255
+    ring_r = min(150, 50 + int(math.sqrt(total_proofs) * 5))
+    ring_cx, ring_cy = 470, 260
 
     if has_proofs:
         parts.append(f'''
@@ -831,24 +831,24 @@ def generate_svg(info: dict) -> str:
                  f' stroke="{accent}" stroke-width="0.6" opacity="0.08"'
                  f' style="animation: waveFloat 8s ease-in-out infinite; animation-delay: -2s"/>')
 
-    # ---- 5. Context Window Gauge (bottom, always) ----
-    gauge_x = 50
-    gauge_y = 482
-    gauge_w = 740
-    gauge_h = 6
-    fill_w = int(gauge_w * info['context_pct'] / 100)
+    # ---- 5. Context Window Gauge (vertical, left side, always) ----
+    ctx_x = 56 if has_proofs else 42  # shift left if no difficulty bar
+    ctx_top = 50
+    ctx_h = 390
+    ctx_fill_h = int(ctx_h * info['context_pct'] / 100)
+    ctx_fill_top = ctx_top + ctx_h - ctx_fill_h
 
     parts.append(f'''
-  <!-- Context Window Gauge -->
-  <text x="{gauge_x - 4}" y="{gauge_y + 5}" text-anchor="end"
-        font-family="monospace" font-size="9" fill="{primary_dim}" opacity="0.5">CONTEXT</text>
-  <rect x="{gauge_x}" y="{gauge_y}" width="{gauge_w}" height="{gauge_h}" rx="3"
+  <!-- Context Window Gauge (vertical) -->
+  <text x="{ctx_x + 4}" y="{ctx_top - 6}"
+        font-family="monospace" font-size="9" fill="{primary_dim}" opacity="0.6">CONTEXT</text>
+  <rect x="{ctx_x}" y="{ctx_top}" width="8" height="{ctx_h}" rx="3"
         fill="#0e1028" stroke="{primary_dim}" stroke-width="0.4" opacity="0.5"/>
-  <rect x="{gauge_x}" y="{gauge_y}" width="{fill_w}" height="{gauge_h}" rx="3"
+  <rect x="{ctx_x}" y="{ctx_fill_top}" width="8" height="{ctx_fill_h}" rx="3"
         fill="url(#contextGrad)" opacity="0.6"
         style="animation: gaugeShine 4s ease-in-out infinite"/>
-  <text x="{gauge_x + gauge_w + 8}" y="{gauge_y + 5}" font-family="monospace" font-size="9"
-        fill="{primary_dim}" opacity="0.55">~{info['context_pct']}% of 1M token context window</text>''')
+  <text x="{ctx_x + 12}" y="{ctx_top + ctx_h + 12}" font-family="monospace" font-size="8"
+        fill="{primary_dim}" opacity="0.55">~{info['context_pct']}%</text>''')
 
     # ---- Labels: session info (top), equation + quote (bottom) ----
     # Top info bar
