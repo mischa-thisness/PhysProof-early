@@ -1,10 +1,10 @@
 {
-  "generated": "2026-03-24T21:24:37.999799",
+  "generated": "2026-03-24T22:23:33.229228",
   "stats": {
     "sorry_definitions": 30,
-    "total_downstream_poisoned": 47,
-    "critical": 1,
-    "high": 2,
+    "total_downstream_poisoned": 50,
+    "critical": 3,
+    "high": 0,
     "medium": 17,
     "low": 10
   },
@@ -14,8 +14,8 @@
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
       "line": 221,
       "kind": "def",
-      "direct_users": 14,
-      "downstream_poisoned": 14,
+      "direct_users": 15,
+      "downstream_poisoned": 15,
       "severity": "critical",
       "direct_user_names": [
         "hilbertSchmidtNormSq_basis_independent",
@@ -26,8 +26,8 @@
         "extensionality,",
         "eigenvalues_gram_nonneg",
         "inner_gram_eigenvectors",
-        "normalized_T_images_orthonormal",
-        "expectationValue_real"
+        "gram_eigenvalue_sum_eq_norm_sq",
+        "normalized_T_images_orthonormal"
       ]
     },
     {
@@ -35,9 +35,9 @@
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 272,
       "kind": "def",
-      "direct_users": 9,
-      "downstream_poisoned": 9,
-      "severity": "high",
+      "direct_users": 11,
+      "downstream_poisoned": 11,
+      "severity": "critical",
       "direct_user_names": [
         "BosonNParticleSpace.instNormedAddCommGroup",
         "BosonNParticleSpace.instInnerProductSpace",
@@ -47,7 +47,8 @@
         "annihilationComponent",
         "annihilationComponent_adjoint",
         "creation",
-        "annihilation"
+        "annihilation",
+        "annihilation_zero"
       ]
     },
     {
@@ -55,9 +56,9 @@
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 429,
       "kind": "def",
-      "direct_users": 9,
-      "downstream_poisoned": 9,
-      "severity": "high",
+      "direct_users": 11,
+      "downstream_poisoned": 11,
+      "severity": "critical",
       "direct_user_names": [
         "FermionNParticleSpace.instNormedAddCommGroup",
         "FermionNParticleSpace.instInnerProductSpace",
@@ -67,7 +68,8 @@
         "fermionicAnnihilationComponent",
         "creation",
         "annihilation",
-        "car"
+        "annihilation_zero",
+        "creation_zero"
       ]
     },
     {
@@ -150,7 +152,7 @@
     {
       "name": "RatHermitian.computableEigenvalues",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 108,
+      "line": 109,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -222,7 +224,7 @@
     {
       "name": "coherentState",
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1006,
+      "line": 1175,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,

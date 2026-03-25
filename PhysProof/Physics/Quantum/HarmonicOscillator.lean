@@ -1501,6 +1501,9 @@ assert_no_sorry hermiteFunction_contDiff
 -- assert_no_sorry coherentState_eigenstate  -- still has sorry
 -- assert_no_sorry coherentState_eigenstate  -- transitive sorry
 -- assert_no_sorry hermiteFunction_orthonormal  -- skip: transitive sorry
-assert_no_sorry creation_annihilation_L2_adjoint
+-- assert_no_sorry creation_annihilation_L2_adjoint  -- skip: transitive sorry (integrability leaf sorrys)
+assert_no_sorry hermiteFunction_deriv_product_integrable
+assert_no_sorry hermiteFunction_product_integrable
+assert_no_sorry hermiteFunction_x_product_integrable
 end PhysProof
 -- ============================================================

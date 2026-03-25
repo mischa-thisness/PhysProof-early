@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-24T21:24:37.691366",
+  "generated": "2026-03-24T22:23:32.921679",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -2600,7 +2600,7 @@
     },
     "generator": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 188,
+      "line": 189,
       "kind": "def",
       "signature": "def generator : UnboundedOperator H where domain",
       "hash": "d3fe8bfd0eaaf5c4"
@@ -2626,72 +2626,79 @@
       "signature": "theorem generator_isClosed : S.generator.IsClosed := by rw [UnboundedOperator.IsClosed]",
       "hash": "d91849138af86b8a"
     },
+    "approx_ident_in_generator_domain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
+      "line": 871,
+      "kind": "theorem",
+      "signature": "theorem approx_ident_in_generator_domain (x : H) (t : \u211d) (ht : 0 < t) : let f : \u211d \u2192 H",
+      "hash": "44c2a7a80cf559ad"
+    },
     "hille_yosida_forward": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 874,
+      "line": 1045,
       "kind": "theorem",
       "signature": "theorem hille_yosida_forward (A : UnboundedOperator H) (S : C0Semigroup H) (hcontr : S.IsContraction) (hgraph : (S.generator.graph : Set (H \u00d7 H)) = (A.graph : Set (H \u00d7 H))) : A.IsClosed \u2227 \u2200 (r : \u211d), 0 < r \u2192 (r : \u2102) \u2208 A.resolventSet",
       "hash": "d0550887c6a365c4"
     },
     "hille_yosida_reverse": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1344,
+      "line": 1550,
       "kind": "theorem",
       "signature": "theorem hille_yosida_reverse (A : UnboundedOperator H) (hclosed : A.IsClosed) (hres : \u2200 (r : \u211d), 0 < r \u2192 (r : \u2102) \u2208 A.resolventSet) : \u2203 (S : C0Semigroup H), S.IsContraction \u2227 (S.generator.graph : Set (H \u00d7 H)) = (A.graph : Set (H \u00d7 H))",
       "hash": "8d86ecc8e60c00b7"
     },
     "hille_yosida": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1371,
+      "line": 1577,
       "kind": "theorem",
       "signature": "theorem hille_yosida : \u2200 (A : UnboundedOperator H), (\u2203 (S : C0Semigroup H), S.IsContraction \u2227 (S.generator.graph : Set (H \u00d7 H)) = (A.graph : Set (H \u00d7 H))) \u2194 (A.IsClosed \u2227 \u2200 (r : \u211d), 0 < r \u2192 (r : \u2102) \u2208 A.resolventSet)",
       "hash": "bcc5500fe4e19504"
     },
     "dissipative_shiftByScalar_norm_bound": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1390,
+      "line": 1596,
       "kind": "theorem",
       "signature": "theorem dissipative_shiftByScalar_norm_bound (A : UnboundedOperator H) (hdiss : \u2200 (x : A.domain), ((@inner \u2102 H _ (A.toFun x) (\u2191x : H)) : \u2102).re \u2264 0) (r : \u211d) (hr : 0 < r) (x : A.domain) : r * \u2016(\u2191x : H)\u2016 \u2264 \u2016A.shiftByScalar (\u2191r : \u2102) x\u2016",
       "hash": "4403ea75c779608e"
     },
     "dissipative_shiftByScalar_injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1457,
+      "line": 1663,
       "kind": "theorem",
       "signature": "theorem dissipative_shiftByScalar_injective (A : UnboundedOperator H) (hdiss : \u2200 (x : A.domain), ((@inner \u2102 H _ (A.toFun x) (\u2191x : H)) : \u2102).re \u2264 0) (r : \u211d) (hr : 0 < r) : Function.Injective (A.shiftByScalar (\u2191r : \u2102))",
       "hash": "d5d6cbf352044f40"
     },
     "dissipative_surjective_resolvent": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1484,
+      "line": 1690,
       "kind": "theorem",
       "signature": "theorem dissipative_surjective_resolvent (A : UnboundedOperator H) (hclosed : A.IsClosed) (hdiss : \u2200 (x : A.domain), ((@inner \u2102 H _ (A.toFun x) (\u2191x : H)) : \u2102).re \u2264 0) (r : \u211d) (hr : 0 < r) (hsurj : Function.Surjective (A.shiftByScalar (\u2191r : \u2102))) : (\u2191r : \u2102) \u2208 A.resolventSet",
       "hash": "71c6b2049289c9b2"
     },
     "dissipative_resolvent_norm_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1505,
+      "line": 1711,
       "kind": "theorem",
       "signature": "theorem dissipative_resolvent_norm_le (A : UnboundedOperator H) (hdiss : \u2200 (x : A.domain), ((@inner \u2102 H _ (A.toFun x) (\u2191x : H)) : \u2102).re \u2264 0) (r : \u211d) (hr : 0 < r) (hr_res : (\u2191r : \u2102) \u2208 A.resolventSet) : \u2016A.resolvent (\u2191r : \u2102) hr_res\u2016 \u2264 r\u207b\u00b9",
       "hash": "50cacb6c0a519001"
     },
     "resolventSet_mem_of_dist_lt": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1532,
+      "line": 1738,
       "kind": "theorem",
       "signature": "theorem resolventSet_mem_of_dist_lt (A : UnboundedOperator H) (z\u2080 : \u2102) (hz\u2080 : z\u2080 \u2208 A.resolventSet) (w : \u2102) (hw : \u2016w - z\u2080\u2016 * \u2016A.resolvent z\u2080 hz\u2080\u2016 < 1) : w \u2208 A.resolventSet",
       "hash": "0d4302751995c2a3"
     },
     "dissipative_resolvent_doubling": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1612,
+      "line": 1818,
       "kind": "theorem",
       "signature": "theorem dissipative_resolvent_doubling (A : UnboundedOperator H) (hdiss : \u2200 (x : A.domain), ((@inner \u2102 H _ (A.toFun x) (\u2191x : H)) : \u2102).re \u2264 0) (s : \u211d) (hs : 0 < s) (hs_res : (\u2191s : \u2102) \u2208 A.resolventSet) (s' : \u211d) (hs' : 0 < s') (hs'_lt : s' < 2 * s) : (\u2191s' : \u2102) \u2208 A.resolventSet",
       "hash": "7c997fa55bb9fabe"
     },
     "lumer_phillips": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1646,
+      "line": 1852,
       "kind": "theorem",
       "signature": "theorem lumer_phillips : \u2200 (A : UnboundedOperator H), (\u2203 (S : C0Semigroup H), S.IsContraction \u2227 (S.generator.graph : Set (H \u00d7 H)) = (A.graph : Set (H \u00d7 H))) \u2194 (A.IsClosed \u2227 (\u2200 (x : A.domain), ((@inner \u2102 H _ (A.toFun x) (\u2191x : H)) : \u2102).re \u2264 0) \u2227 \u2203 (r : \u211d), 0 < r \u2227 Function.Surjective (A.shiftByScalar (\u2191r : \u2102)))",
       "hash": "9ea4a8d3e0c9bf09"
@@ -3328,252 +3335,252 @@
     },
     "UnitaryOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 103,
+      "line": 104,
       "kind": "structure",
       "signature": "structure UnitaryOp (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where /",
       "hash": "97afdda7ca76d874"
     },
     "UnitaryOp.ext'": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 117,
+      "line": 118,
       "kind": "theorem",
       "signature": "theorem UnitaryOp.ext' {U V : UnitaryOp H} (h : U.toClm = V.toClm) : U = V := by cases U; cases V; simp only at h; subst h; rfl",
       "hash": "f07964c0eae85d74"
     },
     "one": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 123,
+      "line": 124,
       "kind": "def",
       "signature": "def one : UnitaryOp H where toClm",
       "hash": "8f36d0098e9b835e"
     },
     "comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 129,
+      "line": 130,
       "kind": "def",
       "signature": "def comp (U V : UnitaryOp H) : UnitaryOp H where toClm",
       "hash": "40df904fc5b92a65"
     },
     "norm_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 140,
+      "line": 141,
       "kind": "theorem",
       "signature": "theorem norm_apply (U : UnitaryOp H) (x : H) : \u2016U.toClm x\u2016 = \u2016x\u2016 := by have h",
       "hash": "9804e8cdd71ab56c"
     },
     "injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 150,
+      "line": 151,
       "kind": "theorem",
       "signature": "theorem injective (U : UnitaryOp H) : Function.Injective U.toClm := by intro x y h have : \u2016x - y\u2016 = 0",
       "hash": "066c18e4b992cece"
     },
     "StronglyContUnitaryGroup": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 166,
+      "line": 167,
       "kind": "structure",
       "signature": "structure StronglyContUnitaryGroup (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where /",
       "hash": "5f37dcd1d5a8c98d"
     },
     "inner_unitaryGroup_neg": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 488,
+      "line": 489,
       "kind": "theorem",
       "signature": "theorem inner_unitaryGroup_neg (G : StronglyContUnitaryGroup H) (t : \u211d) (x y : H) : @inner \u2102 H _ ((G.U t).toClm x) y = @inner \u2102 H _ x ((G.U (-t)).toClm y)",
       "hash": "10c398d49d204759"
     },
     "apply_neg_cancel": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 508,
+      "line": 509,
       "kind": "theorem",
       "signature": "theorem apply_neg_cancel (G : StronglyContUnitaryGroup H) (t : \u211d) (x : H) : (G.U (-t)).toClm ((G.U t).toClm x) = x",
       "hash": "16e820ec5e6d7440"
     },
     "neg_apply_cancel": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 520,
+      "line": 521,
       "kind": "theorem",
       "signature": "theorem neg_apply_cancel (G : StronglyContUnitaryGroup H) (t : \u211d) (x : H) : (G.U t).toClm ((G.U (-t)).toClm x) = x",
       "hash": "1d2da4e99273171e"
     },
     "generator_domain_invariant": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 543,
+      "line": 544,
       "kind": "theorem",
       "signature": "theorem generator_domain_invariant (G : StronglyContUnitaryGroup H) (s : \u211d) (x : H) (hx : x \u2208 G.generator.domain) : (G.U s).toClm x \u2208 G.generator.domain",
       "hash": "804d19a6d97ae68a"
     },
     "generator_commutes_value": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 571,
+      "line": 572,
       "kind": "theorem",
       "signature": "theorem generator_commutes_value (G : StronglyContUnitaryGroup H) (s : \u211d) (x : G.generator.domain) : G.generator.toFun \u27e8(G.U s).toClm \u2191x, G.generator_domain_invariant s \u2191x x.property\u27e9 = (G.U s).toClm (G.generator.toFun x)",
       "hash": "38e552e97057e7e0"
     },
     "expFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 611,
+      "line": 612,
       "kind": "def",
       "signature": "def expFun (t : \u211d) : \u211d \u2192 \u2102 := fun s => Complex.exp (Complex.I * (t : \u2102) * (s : \u2102)) /",
       "hash": "fde5b7fad7d98481"
     },
     "expFun_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 615,
+      "line": 616,
       "kind": "theorem",
       "signature": "theorem expFun_bdd (t : \u211d) : \u2203 (C : \u211d), \u2200 (s : \u211d), \u2016expFun t s\u2016 \u2264 C := \u27e81, fun s => by simp only [expFun, Complex.norm_exp] rw [Complex.mul_re, Complex.mul_re, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_re, Complex.ofReal_im] simp\u27e9 /",
       "hash": "6aa081fdfbd892dc"
     },
     "expFun_mul": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 624,
+      "line": 625,
       "kind": "theorem",
       "signature": "theorem expFun_mul (s t : \u211d) : expFun s * expFun t = expFun (s + t) := by ext u simp only [expFun, Pi.mul_apply, \u2190 Complex.exp_add] congr 1 push_cast ring /",
       "hash": "7e6b960da92d1cf8"
     },
     "expFun_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 632,
+      "line": 633,
       "kind": "theorem",
       "signature": "theorem expFun_zero : expFun (0 : \u211d) = fun _ => 1 := by ext u simp only [expFun, Complex.ofReal_zero, mul_zero, zero_mul, Complex.exp_zero] /",
       "hash": "1db1970711700673"
     },
     "expFun_conj": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 637,
+      "line": 638,
       "kind": "theorem",
       "signature": "theorem expFun_conj (t : \u211d) : starRingEnd \u2102 \u2218 expFun t = expFun (-t) := by funext u change (starRingEnd \u2102) (Complex.exp (Complex.I * (\u2191t : \u2102) * (\u2191u : \u2102))) = Complex.exp (Complex.I * (\u2191(-t) : \u2102) * (\u2191u : \u2102)) rw [\u2190 Complex.exp_conj] congr 1 simp only [map_mul, Complex.conj_I, Complex.conj_ofReal, Complex.ofReal_neg] ring /",
       "hash": "12d5f6b6e715228c"
     },
     "expFun_conj_mul": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 647,
+      "line": 648,
       "kind": "theorem",
       "signature": "theorem expFun_conj_mul (t : \u211d) : (starRingEnd \u2102 \u2218 expFun t) * expFun t = fun _ => 1",
       "hash": "2d1df236a5af57f4"
     },
     "spectralUnitaryOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 663,
+      "line": 664,
       "kind": "def",
       "signature": "def spectralUnitaryOp (E : SpectralMeasure A hsa) (t : \u211d) : H \u2192L[\u2102] H",
       "hash": "93adb9ad6aa5f2c7"
     },
     "spectralUnitaryOp_inner_preserving": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 675,
+      "line": 676,
       "kind": "theorem",
       "signature": "theorem spectralUnitaryOp_inner_preserving (E : SpectralMeasure A hsa) (t : \u211d) (x y : H) : @inner \u2102 H _ (spectralUnitaryOp E t x) (spectralUnitaryOp E t y) = @inner \u2102 H _ x y",
       "hash": "4986f0795916cdac"
     },
     "spectralUnitaryOp_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 706,
+      "line": 707,
       "kind": "theorem",
       "signature": "theorem spectralUnitaryOp_surjective (E : SpectralMeasure A hsa) (t : \u211d) : Function.Surjective (spectralUnitaryOp E t)",
       "hash": "333386891c8ec31f"
     },
     "spectralUnitaryGroup": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 723,
+      "line": 724,
       "kind": "def",
       "signature": "def spectralUnitaryGroup (E : SpectralMeasure A hsa) (t : \u211d) : UnitaryOp H where toClm",
       "hash": "89fb8bf1c70fbf95"
     },
     "spectralUnitaryGroup_map_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 737,
+      "line": 738,
       "kind": "theorem",
       "signature": "theorem spectralUnitaryGroup_map_add (E : SpectralMeasure A hsa) (s t : \u211d) : (spectralUnitaryGroup E (s + t)).toClm = ((spectralUnitaryGroup E s).toClm).comp (spectralUnitaryGroup E t).toClm",
       "hash": "56083bea7e528566"
     },
     "spectralUnitaryGroup_map_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 759,
+      "line": 760,
       "kind": "theorem",
       "signature": "theorem spectralUnitaryGroup_map_zero (E : SpectralMeasure A hsa) : spectralUnitaryGroup E 0 = UnitaryOp.one",
       "hash": "a9c4619e7dad32ab"
     },
     "spectralUnitaryGroup_inner_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 788,
+      "line": 789,
       "kind": "theorem",
       "signature": "private theorem spectralUnitaryGroup_inner_continuous (E : SpectralMeasure A hsa) (x y : H) : Continuous (fun t => @inner \u2102 H _ y ((spectralUnitaryGroup E t).toClm x))",
       "hash": "f945b17b1ec67bd4"
     },
     "norm_sq_unitaryOp_sub": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 946,
+      "line": 947,
       "kind": "theorem",
       "signature": "private theorem norm_sq_unitaryOp_sub (E : SpectralMeasure A hsa) (h : \u211d) (x : H) : \u2016(spectralUnitaryGroup E h).toClm x - x\u2016 ^ 2 = 2 * \u2016x\u2016 ^ 2 - 2 * RCLike.re (@inner \u2102 H _ x ((spectralUnitaryGroup E h).toClm x))",
       "hash": "ee59ec6414a6599a"
     },
     "spectralUnitaryGroup_strong_continuity": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 979,
+      "line": 980,
       "kind": "theorem",
       "signature": "theorem spectralUnitaryGroup_strong_continuity (E : SpectralMeasure A hsa) (x : H) : Continuous (fun t => (spectralUnitaryGroup E t).toClm x)",
       "hash": "1f1752bb602448f5"
     },
     "StronglyContUnitaryGroup.generator_isSymmetric": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1083,
+      "line": 1084,
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_isSymmetric (G : StronglyContUnitaryGroup H) : (StronglyContUnitaryGroup.generator G).IsSymmetric",
       "hash": "aa18de609c277772"
     },
     "spectralGenerator_extends": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1145,
+      "line": 1146,
       "kind": "theorem",
       "signature": "theorem spectralGenerator_extends (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : G.generator.IsExtensionOf A",
       "hash": "f7071447733d95ad"
     },
     "adjointDomain_antitone_of_extension": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1217,
+      "line": 1218,
       "kind": "theorem",
       "signature": "theorem adjointDomain_antitone_of_extension {S T : UnboundedOperator H} (hext : T.IsExtensionOf S) : (T.adjointDomain : Set H) \u2286 (S.adjointDomain : Set H)",
       "hash": "f90a4ac84d12d224"
     },
     "spectralGenerator_restriction": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1259,
+      "line": 1260,
       "kind": "theorem",
       "signature": "theorem spectralGenerator_restriction (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : A.IsExtensionOf G.generator",
       "hash": "2584aadd9ed4a9bf"
     },
     "stones_theorem_forward": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1359,
+      "line": 1360,
       "kind": "theorem",
       "signature": "theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint) (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) : \u2203 (G : StronglyContUnitaryGroup H), G.generator.IsExtensionOf A \u2227 A.IsExtensionOf G.generator",
       "hash": "fbc3523893c0189c"
     },
     "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1386,
+      "line": 1387,
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective (G : StronglyContUnitaryGroup H) : Function.Surjective ((G.generator).shiftByScalar (-Complex.I))",
       "hash": "6bf8275528ace274"
     },
     "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1407,
+      "line": 1596,
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective (G : StronglyContUnitaryGroup H) : Function.Surjective ((G.generator).shiftByScalar Complex.I)",
       "hash": "aaff76e027b8ba5f"
     },
     "stones_theorem_reverse": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1431,
+      "line": 1645,
       "kind": "theorem",
       "signature": "theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) : (StronglyContUnitaryGroup.generator G).IsSelfAdjoint",
       "hash": "00a9ce49285fd4e9"
     },
     "stones_theorem": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1546,
+      "line": 1760,
       "kind": "theorem",
       "signature": "theorem stones_theorem : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H),",
       "hash": "f52cf4ed0bef1352"
@@ -3608,17 +3615,17 @@
     },
     "ComputableMeasure": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
-      "line": 169,
+      "line": 187,
       "kind": "structure",
-      "signature": "structure ComputableMeasure where /",
-      "hash": "6577940c8456006f"
+      "signature": "structure ComputableMeasure (U : PrefixFreeInterpreter) where /",
+      "hash": "27814e2f3669818a"
     },
     "solomonoff_dominance": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
-      "line": 200,
+      "line": 241,
       "kind": "theorem",
-      "signature": "theorem solomonoff_dominance : \u2200 (U : PrefixFreeInterpreter) (\u03bc : ComputableMeasure), \u2203 (c : \u211d) (_ : 0 < c), \u2200 (x : List UInt8), solomonoffPrior U x \u2265 c * \u03bc.prob x",
-      "hash": "a4aa6912a31e304f"
+      "signature": "theorem solomonoff_dominance : \u2200 (U : PrefixFreeInterpreter) (\u03bc : ComputableMeasure U), \u2203 (c : \u211d) (_ : 0 < c), \u2200 (x : List UInt8), solomonoffPrior U x \u2265 c * \u03bc.prob x",
+      "hash": "0518306612b4a652"
     },
     "UniversalInterpreter": {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
@@ -3958,105 +3965,105 @@
     },
     "RatHermitian": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 60,
+      "line": 61,
       "kind": "structure",
       "signature": "structure RatHermitian (n : \u2115) where /",
       "hash": "4775e072c43905ca"
     },
     "RatHermitian.toRealMatrix": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 69,
+      "line": 70,
       "kind": "def",
       "signature": "noncomputable def RatHermitian.toRealMatrix {n : \u2115} (H : RatHermitian n) : Matrix (Fin n) (Fin n) \u211d",
       "hash": "1132be60cfc05af0"
     },
     "RatHermitian.isHermitian": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 77,
+      "line": 78,
       "kind": "theorem",
       "signature": "theorem RatHermitian.isHermitian {n : \u2115} (H : RatHermitian n) : (Matrix.IsHermitian (H.toRealMatrix.map (fun r => (r : \u2102))))",
       "hash": "7712bae990bd9ffe"
     },
     "RatHermitian.toComplexMatrix": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 91,
+      "line": 92,
       "kind": "def",
       "signature": "noncomputable def RatHermitian.toComplexMatrix {n : \u2115} (H : RatHermitian n) : Matrix (Fin n) (Fin n) \u2102",
       "hash": "eee6a60da502597d"
     },
     "RatHermitian.computableEigenvalues": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 108,
+      "line": 109,
       "kind": "def",
       "signature": "def RatHermitian.computableEigenvalues {n : \u2115} (H : RatHermitian n) (_hn : 0 < n) : Fin n \u2192 ComputableReal",
       "hash": "9f3b31dcdb5b64a5"
     },
     "RatHermitian.computableEigenvalues_agree": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 127,
+      "line": 128,
       "kind": "theorem",
       "signature": "theorem RatHermitian.computableEigenvalues_agree {n : \u2115} [Fintype (Fin n)] [DecidableEq (Fin n)] (H : RatHermitian n) (hn : 0 < n) : \u2200 i : Fin n, (H.computableEigenvalues hn i).toReal = H.isHermitian.eigenvalues i",
       "hash": "73285cd362fb51e3"
     },
     "RatHermitian.computableSpectralGap": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 149,
+      "line": 150,
       "kind": "def",
       "signature": "def RatHermitian.computableSpectralGap {n : \u2115} (H : RatHermitian n) (hn : 2 \u2264 n) : ComputableReal",
       "hash": "94436bcd96ce735d"
     },
     "RatHermitian.toFiniteSpectrum": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 173,
+      "line": 174,
       "kind": "def",
       "signature": "def RatHermitian.toFiniteSpectrum {n : \u2115} (H : RatHermitian n) (scale : \u2115) : FiniteSpectrum",
       "hash": "45ea10cddefbf672"
     },
     "RatHermitian.gapDetector_agrees": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 188,
+      "line": 189,
       "kind": "theorem",
       "signature": "theorem RatHermitian.gapDetector_agrees {n : \u2115} (H : RatHermitian n) (hn : 2 \u2264 n) (\u0394 : \u211a) (_h\u0394 : 0 < \u0394) (scale : \u2115) (_hscale : 2 / \u0394 < \u2191scale) :",
       "hash": "c44e8f1fd1c09b81"
     },
     "truncation_eigenvalue_upper_bound": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 219,
+      "line": 220,
       "kind": "theorem",
       "signature": "theorem truncation_eigenvalue_upper_bound {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_T : H \u2192L[\u2102] H) (_hsa : IsSelfAdjoint _T) (_N : \u2115) (_hN : 2 \u2264 _N) :",
       "hash": "bafd73b72a3f8db2"
     },
     "CertifiedNeuralApprox": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 60,
+      "line": 61,
       "kind": "structure",
       "signature": "structure CertifiedNeuralApprox (n k : \u2115) (f : (Fin n \u2192 \u211d) \u2192 (Fin k \u2192 \u211d)) (domain : Set (Fin n \u2192 \u211d)) where /",
       "hash": "885116d603bd4772"
     },
     "universal_approximation_certified": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 94,
+      "line": 95,
       "kind": "theorem",
       "signature": "theorem universal_approximation_certified (n k : \u2115) (f : (Fin n \u2192 \u211d) \u2192 (Fin k \u2192 \u211d)) (_hf : Continuous f) (K : Set (Fin n \u2192 \u211d)) (_hK : IsCompact K) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 (approx : CertifiedNeuralApprox n k f K), approx.\u03b5 \u2264 \u03b5",
       "hash": "059db42718c7c9fd"
     },
     "neural_certified_gap_detection": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 123,
+      "line": 124,
       "kind": "theorem",
       "signature": "theorem neural_certified_gap_detection (n : \u2115) (hn : 2 \u2264 n)",
       "hash": "ce55082abde5b177"
     },
     "neural_extends_bf_gap_detector": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 159,
+      "line": 160,
       "kind": "theorem",
       "signature": "theorem neural_extends_bf_gap_detector (max_dim : \u2115) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) :",
       "hash": "9490f6975b1f903a"
     },
     "neural_output_computable_on_rationals": {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 186,
+      "line": 187,
       "kind": "theorem",
       "signature": "theorem neural_output_computable_on_rationals (n k hidden : \u2115) (W\u2081 : Matrix (Fin hidden) (Fin n) \u211a) (b\u2081 : Fin hidden \u2192 \u211a) (W\u2082 : Matrix (Fin k) (Fin hidden) \u211a) (b\u2082 : Fin k \u2192 \u211a) (x : Fin n \u2192 \u211a) :",
       "hash": "5d50c635d6c1fa45"
@@ -4105,35 +4112,35 @@
     },
     "InformationMedium": {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 109,
+      "line": 113,
       "kind": "structure",
       "signature": "structure InformationMedium (S : Type*) where /",
       "hash": "45a206fa6a9f5633"
     },
     "classicalMedium": {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 133,
+      "line": 137,
       "kind": "def",
       "signature": "def classicalMedium (S : Type*) [Fintype S] [DecidableEq S] : InformationMedium S where attributes",
       "hash": "b6bd2d8818dfb7f4"
     },
     "information_medium_classical_copyable": {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 162,
+      "line": 166,
       "kind": "theorem",
       "signature": "theorem information_medium_classical_copyable (S : Type*) [Fintype S] [DecidableEq S] : \u2200 A : Attribute S, A \u2208 (classicalMedium S).attributes \u2192 \u2203 (copyTask : Task (S \u00d7 S)), copyTask.IsPossible",
       "hash": "4dd88095be97f800"
     },
     "quantum_no_cloning_from_constructors": {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 191,
+      "line": 210,
       "kind": "theorem",
       "signature": "theorem quantum_no_cloning_from_constructors :",
       "hash": "5d2a249ff37b1115"
     },
     "finiteSpectrum_is_classical_info": {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 240,
+      "line": 267,
       "kind": "theorem",
       "signature": "theorem finiteSpectrum_is_classical_info :",
       "hash": "0733d38588dce5d0"
@@ -4980,371 +4987,406 @@
     },
     "RegisterMachine": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 135,
+      "line": 136,
       "kind": "structure",
       "signature": "structure RegisterMachine where instructions : List RMInstruction numRegisters : Nat deriving Repr /-! ## 3. Machine State -/ /",
       "hash": "29a2153cdf3cba6c"
     },
     "RMState": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 146,
+      "line": 147,
       "kind": "structure",
       "signature": "structure RMState (numRegs : Nat) where pc : Nat regs : Fin numRegs \u2192 Nat /-! ## 4. Single-Step Execution -/ /",
       "hash": "910020670a76eac4"
     },
     "rmStep": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 157,
+      "line": 158,
       "kind": "def",
       "signature": "def rmStep (rm : RegisterMachine) (s : RMState rm.numRegisters) : Option (RMState rm.numRegisters)",
       "hash": "ebce9f443fe729c1"
     },
     "rmRun": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 187,
+      "line": 188,
       "kind": "def",
       "signature": "def rmRun (rm : RegisterMachine) (s : RMState rm.numRegisters) : Nat \u2192 Option (RMState rm.numRegisters) | 0 => none | fuel + 1 => match rmStep rm s with | none => some s | some s' => rmRun rm s' fuel /-! ## 6. BF Code Generation Primitives These helpers generate BF instruction sequences for common tape operations. All are pure functions on `List BFInstruction` \u2014 no sorry, no noncomputable. -/ /",
       "hash": "c26e05665b737522"
     },
     "bfRight": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 202,
+      "line": 203,
       "kind": "def",
       "signature": "def bfRight (n : Nat) : List BFInstruction := List.replicate n .moveRight /",
       "hash": "b8b77d56e229f116"
     },
     "bfLeft": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 206,
+      "line": 207,
       "kind": "def",
       "signature": "def bfLeft (n : Nat) : List BFInstruction := List.replicate n .moveLeft /",
       "hash": "0468dd6c29d6b086"
     },
     "bfClear": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 210,
+      "line": 211,
       "kind": "def",
       "signature": "def bfClear : List BFInstruction := [.loop [.decrement]] /",
       "hash": "62195ef0ca2bedb3"
     },
     "bfSet": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 214,
+      "line": 215,
       "kind": "def",
       "signature": "def bfSet (v : Nat) : List BFInstruction := List.replicate v .increment /",
       "hash": "107458162284eb55"
     },
     "bfDec": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 218,
+      "line": 219,
       "kind": "def",
       "signature": "def bfDec (n : Nat) : List BFInstruction := List.replicate n .decrement /",
       "hash": "69bf2256bec90bef"
     },
     "bfMoveR": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 225,
+      "line": 226,
       "kind": "def",
       "signature": "def bfMoveR (d : Nat) : List BFInstruction := if d = 0 then [] else [.loop (bfRight d ++ [.increment] ++ bfLeft d ++ [.decrement])] /",
       "hash": "ec10df83859cbba2"
     },
     "bfMoveL": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 232,
+      "line": 233,
       "kind": "def",
       "signature": "def bfMoveL (d : Nat) : List BFInstruction := if d = 0 then [] else [.loop (bfLeft d ++ [.increment] ++ bfRight d ++ [.decrement])] /",
       "hash": "939b7ce07f0f5334"
     },
     "bfSplitR": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 239,
+      "line": 240,
       "kind": "def",
       "signature": "def bfSplitR (d1 d2 : Nat) : List BFInstruction := if d1 = 0 \u2228 d2 = 0 then [] else [.loop (bfRight d1 ++ [.increment] ++ bfRight (d2 - d1) ++ [.increment] ++ bfLeft d2 ++ [.decrement])] /",
       "hash": "f72184b1584eb34e"
     },
     "bfCopyR": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 248,
+      "line": 249,
       "kind": "def",
       "signature": "def bfCopyR (dst tmp : Nat) : List BFInstruction :=",
       "hash": "1c5eaaa1f6e571ce"
     },
     "compileDispatchPrefix": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 310,
+      "line": 311,
       "kind": "def",
       "signature": "def compileDispatchPrefix (idx : Nat) : List BFInstruction :=",
       "hash": "94d93ae4f49ed822"
     },
     "compileHalt": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 343,
+      "line": 344,
       "kind": "def",
       "signature": "def compileHalt : List BFInstruction :=",
       "hash": "f8c77d9085956b85"
     },
     "compileInc": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 358,
+      "line": 359,
       "kind": "def",
       "signature": "def compileInc (idx r : Nat) : List BFInstruction :=",
       "hash": "bc1be50913847028"
     },
     "compileDecBranch": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 376,
+      "line": 377,
       "kind": "def",
       "signature": "def compileDecBranch (idx r target : Nat) : List BFInstruction :=",
       "hash": "4f60ba84c66e7d00"
     },
     "compileInstruction": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 412,
+      "line": 413,
       "kind": "def",
       "signature": "def compileInstruction (idx : Nat) (instr : RMInstruction) : List BFInstruction",
       "hash": "3be9bc5cc8bb3670"
     },
     "compile": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 462,
+      "line": 463,
       "kind": "def",
       "signature": "def compile (rm : RegisterMachine) : List BFInstruction :=",
       "hash": "6960eda5d0f6933b"
     },
     "trivialRM": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 481,
+      "line": 482,
       "kind": "def",
       "signature": "private def trivialRM : RegisterMachine := { instructions",
       "hash": "83e2e58be44a69cb"
     },
     "incThenHalt": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 488,
+      "line": 489,
       "kind": "def",
       "signature": "private def incThenHalt : RegisterMachine := { instructions",
       "hash": "0afe090f299197c3"
     },
     "bfEncodesRM": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 518,
+      "line": 519,
       "kind": "def",
       "signature": "def bfEncodesRM (nRegs : Nat) (rmSt : RMState nRegs) (bfSt : BFState) : Prop := bfSt.tape 0 = 1 \u2227",
       "hash": "6a330dc0459efc7a"
     },
     "bfMultiStep_trans": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 527,
+      "line": 528,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_trans {n\u2081 n\u2082 : Nat} {c\u2081 c\u2082 c\u2083 : BFConfig} (h\u2081 : BFMultiStep n\u2081 c\u2081 c\u2082) (h\u2082 : BFMultiStep n\u2082 c\u2082 c\u2083) : BFMultiStep (n\u2081 + n\u2082) c\u2081 c\u2083",
       "hash": "49edd26a52d6f4ec"
     },
     "compileLoopBody": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 543,
+      "line": 544,
       "kind": "def",
       "signature": "def compileLoopBody (rm : RegisterMachine) : List BFInstruction := (rm.instructions.mapIdx fun idx instr => compileInstruction idx instr).flatten ++",
       "hash": "d777800a13f8f535"
     },
     "compile_eq": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 554,
+      "line": 555,
       "kind": "theorem",
       "signature": "theorem compile_eq (rm : RegisterMachine) : compile rm = [.increment, .loop (compileLoopBody rm)]",
       "hash": "ebeffdb19569465e"
     },
     "mkBFState": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 560,
+      "line": 561,
       "kind": "def",
       "signature": "def mkBFState (nRegs : Nat) (rmSt : RMState nRegs) : BFState := { tape",
       "hash": "6c3f72e568ece1a0"
     },
     "rmInitialState": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 572,
+      "line": 573,
       "kind": "def",
       "signature": "def rmInitialState (nRegs : Nat) : RMState nRegs := { pc",
       "hash": "0533790037f19c6c"
     },
     "initialBFState_eq_mkBFState_zero": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 577,
+      "line": 578,
       "kind": "theorem",
       "signature": "theorem initialBFState_eq_mkBFState_zero (nRegs : Nat) : (BFState.initial []).write ((BFState.initial []).current + 1) = mkBFState nRegs (rmInitialState nRegs)",
       "hash": "20ad12af1ead0bd8"
     },
     "BFStep_append_suffix": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 616,
+      "line": 617,
       "kind": "theorem",
       "signature": "theorem BFStep_append_suffix (suffix : List BFInstruction) {prog\u2081 prog\u2082 : List BFInstruction} {s\u2081 s\u2082 : BFState} (h : BFStep (prog\u2081, s\u2081) (prog\u2082, s\u2082)) : BFStep (prog\u2081 ++ suffix, s\u2081) (prog\u2082 ++ suffix, s\u2082)",
       "hash": "1d03851e8df96b33"
     },
     "BFMultiStep_append_suffix": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 658,
+      "line": 659,
       "kind": "theorem",
       "signature": "theorem BFMultiStep_append_suffix (suffix : List BFInstruction) {n : Nat} {prog : List BFInstruction} {s s' : BFState} (h : BFMultiStep n (prog, s) ([], s')) : BFMultiStep n (prog ++ suffix, s) (suffix, s')",
       "hash": "73738a21071ebac9"
     },
     "bfMultiStep_concat": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 692,
+      "line": 693,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_concat {n\u2081 n\u2082 : Nat} {prog\u2081 prog\u2082 : List BFInstruction} {s\u2081 s\u2082 s\u2083 : BFState} (h\u2081 : BFMultiStep n\u2081 (prog\u2081, s\u2081) ([], s\u2082)) (h\u2082 : BFMultiStep n\u2082 (prog\u2082, s\u2082) ([], s\u2083)) : BFMultiStep (n\u2081 + n\u2082) (prog\u2081 ++ prog\u2082, s\u2081) ([], s\u2083)",
       "hash": "02d66201d5259e9b"
     },
     "bfMultiStep_of_bfRun": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 704,
+      "line": 705,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_of_bfRun {prog : List BFInstruction} {s s' : BFState} {fuel : Nat} (h : bfRun prog s fuel = some s') : \u2203 n, BFMultiStep n (prog, s) ([], s')",
       "hash": "a2351429c8dc27ea"
     },
     "bfMultiStep_segment": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 712,
+      "line": 713,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_segment {prog suffix : List BFInstruction} {s s' : BFState} {fuel : Nat} (h : bfRun prog s fuel = some s') : \u2203 n, BFMultiStep n (prog ++ suffix, s) (suffix, s')",
       "hash": "40bf16a12ece4c84"
     },
     "bfMultiStep_bfRight": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 740,
+      "line": 741,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_bfRight (n : Nat) (rest : List BFInstruction) (s : BFState) : \u2203 s', BFMultiStep n (bfRight n ++ rest, s) (rest, s') \u2227 s'.pointer = s.pointer + n \u2227 s'.tape = s.tape \u2227 s'.inputBuf = s.inputBuf \u2227 s'.outputBuf = s.outputBuf",
       "hash": "b3772e0849777f60"
     },
     "bfMultiStep_bfLeft": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 764,
+      "line": 765,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_bfLeft (n : Nat) (rest : List BFInstruction) (s : BFState) : \u2203 s', BFMultiStep n (bfLeft n ++ rest, s) (rest, s') \u2227 s'.pointer = s.pointer - n \u2227 s'.tape = s.tape \u2227 s'.inputBuf = s.inputBuf \u2227 s'.outputBuf = s.outputBuf",
       "hash": "4e1f277ab838841d"
     },
     "bfMultiStep_bfDec": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 787,
+      "line": 788,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_bfDec (n : Nat) (rest : List BFInstruction) (s : BFState) : \u2203 s', BFMultiStep n (bfDec n ++ rest, s) (rest, s') \u2227 s'.tape s.pointer = s.tape s.pointer - UInt8.ofNat n \u2227 s'.pointer = s.pointer \u2227 (\u2200 i, i \u2260 s.pointer \u2192 s'.tape i = s.tape i) \u2227 s'.inputBuf = s.inputBuf \u2227 s'.outputBuf = s.outputBuf",
       "hash": "e3abea8359dd1643"
     },
     "bfMultiStep_bfSet": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 827,
+      "line": 828,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_bfSet (v : Nat) (rest : List BFInstruction) (s : BFState) : \u2203 s', BFMultiStep v (bfSet v ++ rest, s) (rest, s') \u2227 s'.tape s.pointer = s.tape s.pointer + UInt8.ofNat v \u2227 s'.pointer = s.pointer \u2227 (\u2200 i, i \u2260 s.pointer \u2192 s'.tape i = s.tape i) \u2227 s'.inputBuf = s.inputBuf \u2227 s'.outputBuf = s.outputBuf",
       "hash": "1664db07470c4ac6"
     },
     "InterDispatchState": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 865,
+      "line": 866,
       "kind": "def",
       "signature": "def InterDispatchState (nRegs : Nat) (running : UInt8) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) : Prop",
       "hash": "874c7392f88c8a7e"
     },
+    "dispatchPrefix_nonmatching": {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 880,
+      "kind": "theorem",
+      "signature": "theorem dispatchPrefix_nonmatching (idx nRegs : Nat) (running : UInt8) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (rest : List BFInstruction) (hstate : InterDispatchState nRegs running pc nextPc regs s) (hne : UInt8.ofNat idx \u2260 pc) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (compileDispatchPrefix idx ++ rest, s) (rest, s') \u2227 s'.pointer = 2 \u2227 s'.tape 0 = running \u2227 s'.tape 1 = pc \u2227 s'.tape 2 = 0 \u2227 s'.tape 3 = 0 \u2227 s'.tape 4 = nextPc \u2227 (\u2200 (i : Fin nRegs), s'.tape",
+      "hash": "e98be2172456fd31"
+    },
     "dispatchBlock_nonmatching": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 882,
+      "line": 909,
       "kind": "theorem",
       "signature": "theorem dispatchBlock_nonmatching (idx : Nat) (instr : RMInstruction) (nRegs : Nat) (running : UInt8) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (hstate : InterDispatchState nRegs running pc nextPc regs s) (hne : UInt8.ofNat idx \u2260 pc) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (compileInstruction idx instr, s) ([], s') \u2227 InterDispatchState nRegs running pc nextPc regs s'",
       "hash": "86b357ec7e9dd658"
     },
+    "dispatchPrefix_matching": {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 991,
+      "kind": "theorem",
+      "signature": "theorem dispatchPrefix_matching (idx nRegs : Nat) (running : UInt8) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (rest : List BFInstruction) (hstate : InterDispatchState nRegs running pc nextPc regs s) (hpc_eq : UInt8.ofNat idx = pc) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (compileDispatchPrefix idx ++ rest, s) (rest, s') \u2227 s'.pointer = 2 \u2227 s'.tape 0 = running \u2227 s'.tape 1 = pc \u2227 s'.tape 2 = 1 \u2227 s'.tape 3 = 0 \u2227 s'.tape 4 = nextPc \u2227 (\u2200 (i : Fin nRegs), s'.tape",
+      "hash": "7ad1784cb19ce124"
+    },
     "dispatchBlock_matching_halt": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 905,
+      "line": 1016,
       "kind": "theorem",
       "signature": "theorem dispatchBlock_matching_halt (idx : Nat) (nRegs : Nat) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (hstate : InterDispatchState nRegs 1 pc nextPc regs s) (hpc_eq : UInt8.ofNat idx = pc) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (compileInstruction idx .halt, s) ([], s') \u2227 s'.pointer = 0 \u2227 s'.tape 0 = 0 \u2227 s'.tape 1 = 0 \u2227 s'.tape 2 = 0 \u2227 s'.tape 3 = 0 \u2227 s'.inputBuf = [] \u2227 s'.outputBuf = []",
       "hash": "5f9632f43951021d"
     },
     "dispatchBlock_matching_inc": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 927,
+      "line": 1060,
       "kind": "theorem",
       "signature": "theorem dispatchBlock_matching_inc (idx r : Nat) (nRegs : Nat) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (hstate : InterDispatchState nRegs 1 pc nextPc regs s) (hpc_eq : UInt8.ofNat idx = pc) (hr : r < nRegs) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (compileInstruction idx (.inc r), s) ([], s') \u2227 s'.pointer = 0 \u2227 s'.tape 0 = 1 \u2227 s'.tape 1 = pc \u2227 s'.tape 2 = 0 \u2227 s'.tape 3 = 0 \u2227 s'.tape 4 = UInt8.ofNat (idx + 1) \u2227 s'.tape (5 + r) = UInt8.ofNat (regs \u27e8r, hr\u27e9 ",
       "hash": "6f5f0ebbc847983e"
     },
     "dispatchBlocks_nonmatching": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 961,
+      "line": 1106,
       "kind": "theorem",
       "signature": "theorem dispatchBlocks_nonmatching (blocks : List (Nat \u00d7 RMInstruction)) (nRegs : Nat) (running : UInt8) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (hstate : InterDispatchState nRegs running pc nextPc regs s) (hne : \u2200 p \u2208 blocks, UInt8.ofNat p.1 \u2260 pc) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps ((blocks.map fun p => compileInstruction p.1 p.2).flatten, s) ([], s') \u2227 InterDispatchState nRegs running pc nextPc regs s'",
       "hash": "006d323ec740a59d"
     },
     "singleStepSimulation": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1009,
+      "line": 1154,
       "kind": "theorem",
       "signature": "theorem singleStepSimulation (rm : RegisterMachine) (s : RMState rm.numRegisters) (s' : RMState rm.numRegisters) (hstep : rmStep rm s = some s') : \u2203 (nSteps : Nat) (bfMid : BFState), BFMultiStep nSteps (compileLoopBody rm ++ [.loop (compileLoopBody rm)], mkBFState rm.numRegisters s) ([.loop (compileLoopBody rm)], mkBFState rm.numRegisters s')",
       "hash": "8da53ba2a5591822"
     },
     "haltSimulation": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1054,
+      "line": 1199,
       "kind": "theorem",
       "signature": "theorem haltSimulation (rm : RegisterMachine) (s : RMState rm.numRegisters) (hhalt : rmStep rm s = none) : \u2203 (nSteps : Nat) (bfFinal : BFState), BFMultiStep nSteps (compileLoopBody rm ++ [.loop (compileLoopBody rm)], mkBFState rm.numRegisters s) ([], bfFinal)",
       "hash": "947bfc81068a42a6"
     },
     "finalizationCode": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1075,
+      "line": 1220,
       "kind": "def",
       "signature": "private def finalizationCode : List BFInstruction := bfRight 1 ++ bfClear ++ bfRight 3 ++ bfMoveL 3 ++ bfLeft 4 /",
       "hash": "f7d4b158a272b5b0"
     },
     "bfMultiStep_bfClear": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1082,
+      "line": 1227,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_bfClear (rest : List BFInstruction) (s : BFState) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (bfClear ++ rest, s) (rest, s') \u2227 s'.tape s.pointer = 0 \u2227 s'.pointer = s.pointer \u2227 (\u2200 i, i \u2260 s.pointer \u2192 s'.tape i = s.tape i) \u2227 s'.inputBuf = s.inputBuf \u2227 s'.outputBuf = s.outputBuf",
       "hash": "7e0b4cc6105425b4"
     },
     "bfMultiStep_bfMoveL": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1187,
+      "line": 1332,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_bfMoveL (d : Nat) (hd : d > 0) (rest : List BFInstruction) (s : BFState) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (bfMoveL d ++ rest, s) (rest, s') \u2227 s'.tape s.pointer = 0 \u2227 s'.tape (s.pointer - d) = s.tape (s.pointer - d) + s.current \u2227 s'.pointer = s.pointer \u2227 (\u2200 i, i \u2260 s.pointer \u2192 i \u2260 s.pointer - \u2191d \u2192 s'.tape i = s.tape i) \u2227 s'.inputBuf = s.inputBuf \u2227 s'.outputBuf = s.outputBuf",
       "hash": "d19fd83130d13e12"
     },
+    "bfMultiStep_bfMoveR": {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 1613,
+      "kind": "theorem",
+      "signature": "theorem bfMultiStep_bfMoveR (d : Nat) (hd : d > 0) (rest : List BFInstruction) (s : BFState) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (bfMoveR d ++ rest, s) (rest, s') \u2227 s'.tape s.pointer = 0 \u2227 s'.tape (s.pointer + d) = s.tape (s.pointer + d) + s.current \u2227 s'.pointer = s.pointer \u2227 (\u2200 i, i \u2260 s.pointer \u2192 i \u2260 s.pointer + \u2191d \u2192 s'.tape i = s.tape i) \u2227 s'.inputBuf = s.inputBuf \u2227 s'.outputBuf = s.outputBuf",
+      "hash": "03910f8a86a323c6"
+    },
+    "bfMultiStep_bfSplitR": {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 1779,
+      "kind": "theorem",
+      "signature": "theorem bfMultiStep_bfSplitR (d1 d2 : Nat) (hd1 : d1 > 0) (hd2 : d2 > 0) (hle : d1 \u2264 d2) (hne_d : d1 \u2260 d2) (rest : List BFInstruction) (s : BFState) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (bfSplitR d1 d2 ++ rest, s) (rest, s') \u2227 s'.tape s.pointer = 0 \u2227 s'.tape (s.pointer + d1) = s.tape (s.pointer + d1) + s.current \u2227 s'.tape (s.pointer + d2) = s.tape (s.pointer + d2) + s.current \u2227 s'.pointer = s.pointer \u2227 (\u2200 i, i \u2260 s.pointer \u2192 i \u2260 s.pointer + \u2191d1 \u2192 i \u2260 s.pointer + \u2191d2 \u2192 s'.tape i =",
+      "hash": "f5663db704ff2153"
+    },
+    "bfMultiStep_bfCopyR": {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 2022,
+      "kind": "theorem",
+      "signature": "theorem bfMultiStep_bfCopyR (dst tmp : Nat) (hdst : dst > 0) (htmp : tmp > 0) (hne : dst \u2260 tmp) (hle : dst \u2264 tmp) (rest : List BFInstruction) (s : BFState) (hdst0 : s.tape (s.pointer + \u2191dst) = 0) (htmp0 : s.tape (s.pointer + \u2191tmp) = 0) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (bfCopyR dst tmp ++ rest, s) (rest, s') \u2227 s'.tape s.pointer = s.tape s.pointer \u2227 s'.tape (s.pointer + \u2191dst) = s.current \u2227 s'.tape (s.pointer + \u2191tmp) = 0 \u2227 s'.pointer = s.pointer \u2227 (\u2200 i, i \u2260 s.pointer \u2192 i \u2260 s.po",
+      "hash": "5d88d50801a14b90"
+    },
     "compileLoopBody_eq": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1466,
+      "line": 2137,
       "kind": "theorem",
       "signature": "theorem compileLoopBody_eq (rm : RegisterMachine) : compileLoopBody rm = (rm.instructions.mapIdx fun idx instr => compileInstruction idx instr).flatten ++ finalizationCode",
       "hash": "1ef85814aeb41ae3"
     },
     "finalization_preserves_cell0": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1475,
+      "line": 2146,
       "kind": "theorem",
       "signature": "theorem finalization_preserves_cell0 (s : BFState) (hptr : s.pointer = 0) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (finalizationCode, s) ([], s') \u2227 s'.tape 0 = s.tape 0 \u2227 s'.pointer = 0",
       "hash": "62caf1ce67fc5b73"
     },
     "haltSimulation_of_halt": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1524,
+      "line": 2195,
       "kind": "theorem",
       "signature": "theorem haltSimulation_of_halt (rm : RegisterMachine) (s : RMState rm.numRegisters) (hpc : s.pc < rm.instructions.length) (hhalt_instr : rm.instructions[s.pc] = .halt) : \u2203 (nSteps : Nat) (bfFinal : BFState), BFMultiStep nSteps (compileLoopBody rm ++ [.loop (compileLoopBody rm)], mkBFState rm.numRegisters s) ([], bfFinal)",
       "hash": "f8d884de0dafe386"
     },
     "multiStepSimulation": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1581,
+      "line": 2252,
       "kind": "theorem",
       "signature": "theorem multiStepSimulation (rm : RegisterMachine) (s\u2080 : RMState rm.numRegisters) (fuel : Nat) (s\u2099 : RMState rm.numRegisters) (hrun : rmRun rm s\u2080 fuel = some s\u2099) : \u2203 (nSteps : Nat) (bfFinal : BFState), BFMultiStep nSteps ([.loop (compileLoopBody rm)], mkBFState rm.numRegisters s\u2080) ([], bfFinal)",
       "hash": "3b138ade33dd1b2d"
     },
     "brainfuck_simulates_register_machine_from_zero": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1660,
+      "line": 2331,
       "kind": "theorem",
       "signature": "theorem brainfuck_simulates_register_machine_from_zero (rm : RegisterMachine) (fuel : Nat) (s\u2099 : RMState rm.numRegisters) (hrun : rmRun rm (rmInitialState rm.numRegisters) fuel = some s\u2099) : \u2203 (n : Nat) (bfFinal : BFState), BFMultiStep n (compile rm, BFState.initial []) ([], bfFinal)",
       "hash": "04542c5478524cc9"
     },
     "brainfuck_simulates_register_machine": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1698,
+      "line": 2369,
       "kind": "theorem",
       "signature": "theorem brainfuck_simulates_register_machine (rm : RegisterMachine) (s\u2080 : RMState rm.numRegisters) (fuel : Nat) (s\u2099 : RMState rm.numRegisters) (hrun : rmRun rm s\u2080 fuel = some s\u2099) : \u2203 (n : Nat) (bfFinal : BFState), BFMultiStep n (compile rm, BFState.initial []) ([], bfFinal)",
       "hash": "01f6fa191523e286"
@@ -5811,72 +5853,79 @@
       "signature": "theorem reconstruction_with_eigenbasis (bE : OrthonormalBasis (Fin (Module.finrank \u2102 H_E)) \u2102 H_E) (bS : OrthonormalBasis (Fin (Module.finrank \u2102 H_S)) \u2102 H_S) (\u03a8 : H_S \u2297[\u2102] H_E) : \u03a8 = \u2211 k, (tensorToLinearMap bE bS \u03a8 (bE k)) \u2297\u209c[\u2102] (bE k)",
       "hash": "4cbdf1538e3120f5"
     },
+    "norm_sq_tensor_sum": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+      "line": 304,
+      "kind": "theorem",
+      "signature": "private theorem norm_sq_tensor_sum {n : \u2115} (\u03c6 : Fin n \u2192 H_S) (bE : OrthonormalBasis (Fin n) \u2102 H_E) : \u2016\u2211 k, \u03c6 k \u2297\u209c[\u2102] (bE k)\u2016 ^ 2 = \u2211 k, \u2016\u03c6 k\u2016 ^ 2",
+      "hash": "ea2883909c32e154"
+    },
     "gram_eigenvalue_sum_eq_norm_sq": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 303,
+      "line": 326,
       "kind": "theorem",
       "signature": "theorem gram_eigenvalue_sum_eq_norm_sq (bS : OrthonormalBasis (Fin (Module.finrank \u2102 H_S)) \u2102 H_S) (bE : OrthonormalBasis (Fin (Module.finrank \u2102 H_E)) \u2102 H_E) (\u03a8 : H_S \u2297[\u2102] H_E) : let T",
       "hash": "8184dbcc75c2d1ca"
     },
     "normalized_T_images_orthonormal": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 322,
+      "line": 349,
       "kind": "theorem",
       "signature": "theorem normalized_T_images_orthonormal (T : H_E \u2192\u2097[\u2102] H_S) (hSym : (LinearMap.adjoint T \u2218\u2097 T).IsSymmetric) (j k : Fin (Module.finrank \u2102 H_E)) (hj : hSym.eigenvalues rfl j \u2260 0) (hk : hSym.eigenvalues rfl k \u2260 0) : @inner \u2102 _ _ (((Real.sqrt (hSym.eigenvalues rfl j))\u207b\u00b9 : \u2102) \u2022 T (hSym.eigenvectorBasis rfl j)) (((Real.sqrt (hSym.eigenvalues rfl k))\u207b\u00b9 : \u2102) \u2022 T (hSym.eigenvectorBasis rfl k)) = if j = k then (1 : \u2102) else 0",
       "hash": "5c93fbfcf91b078c"
     },
     "tensorToLinearMap_basis_indep": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 372,
+      "line": 407,
       "kind": "theorem",
       "signature": "theorem tensorToLinearMap_basis_indep (bE1 bE2 : OrthonormalBasis (Fin (Module.finrank \u2102 H_E)) \u2102 H_E) (bS : OrthonormalBasis (Fin (Module.finrank \u2102 H_S)) \u2102 H_S) (\u03a8 : H_S \u2297[\u2102] H_E) : tensorToLinearMap bE1 bS \u03a8 = tensorToLinearMap bE2 bS \u03a8",
       "hash": "323c9f8a70b565d6"
     },
     "schmidt_decomposition_exists": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 410,
+      "line": 440,
       "kind": "theorem",
       "signature": "theorem schmidt_decomposition_exists (\u03a8 : H_S \u2297[\u2102] H_E) (h\u03a8 : \u2016\u03a8\u2016 = 1) : \u2203 (d : \u2115) (sd : SchmidtDecomposition d H_S H_E), sd.toState = \u03a8",
       "hash": "f88dd64e5d3e2d4c"
     },
     "perm_invariant_is_constant": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 442,
+      "line": 484,
       "kind": "theorem",
       "signature": "theorem perm_invariant_is_constant {d : \u2115} (f : Fin d \u2192 \u211d) (hinv : \u2200 \u03c3 : Equiv.Perm (Fin d), \u2200 i, f (\u03c3 i) = f i) : \u2200 i j : Fin d, f i = f j",
       "hash": "d97a343d31af01b7"
     },
     "envariance_equal_coefficients": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 467,
+      "line": 509,
       "kind": "theorem",
       "signature": "theorem envariance_equal_coefficients {d : \u2115} (hd : 0 < d) (sd : SchmidtDecomposition d H_S H_E) (h_coeff_inv : \u2200 \u03c3 : Equiv.Perm (Fin d), \u2200 i, sd.coefficients (\u03c3 i) = sd.coefficients i) : \u2200 i j : Fin d, sd.coefficients i = sd.coefficients j",
       "hash": "d4d2af023a6626f9"
     },
     "EnvarianceAxiom": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 484,
+      "line": 526,
       "kind": "def",
       "signature": "def EnvarianceAxiom (d : \u2115) (prob : Fin d \u2192 \u211d) (sd : SchmidtDecomposition d H_S H_E) : Prop",
       "hash": "f96ce19365e8270e"
     },
     "born_rule_equal_coefficients": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 503,
+      "line": 545,
       "kind": "theorem",
       "signature": "theorem born_rule_equal_coefficients {d : \u2115} (hd : 0 < d) (sd : SchmidtDecomposition d H_S H_E) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd) (heq : \u2200 i j : Fin d, sd.coefficients i = sd.coefficients j) : \u2200 i, prob i = 1 / d",
       "hash": "f0720f7199ec67b1"
     },
     "born_rule_from_envariance": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 550,
+      "line": 592,
       "kind": "theorem",
       "signature": "theorem born_rule_from_envariance {d : \u2115} (hd : 0 < d) (sd : SchmidtDecomposition d H_S H_E) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd) :",
       "hash": "f1e20c4c77a4e96a"
     },
     "quantum_darwinism_implies_born_rule": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 612,
+      "line": 654,
       "kind": "theorem",
       "signature": "theorem quantum_darwinism_implies_born_rule {d : \u2115} (hd : 0 < d) (model : PureDecoherenceModel d H_S H_E) (sd : SchmidtDecomposition d H_S H_E) (hsd : \u2200 i, sd.coefficients i = \u2016model.amplitudes i\u2016) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd) :",
       "hash": "b61b5dde06824f7e"
@@ -9593,21 +9642,21 @@
     },
     "instNormedAddCommGroup": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1106,
+      "line": 1221,
       "kind": "instance",
       "signature": "noncomputable instance instNormedAddCommGroup : NormedAddCommGroup (FermiFockSpace h)",
       "hash": "9ba082eda53f211a"
     },
     "instInnerProductSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1114,
+      "line": 1229,
       "kind": "instance",
       "signature": "noncomputable instance instInnerProductSpace : InnerProductSpace \u2102 (FermiFockSpace h)",
       "hash": "9b8977fbc63ea5b0"
     },
     "instCompleteSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1119,
+      "line": 1234,
       "kind": "instance",
       "signature": "noncomputable instance instCompleteSpace : CompleteSpace (FermiFockSpace h)",
       "hash": "031b6d66da8587d7"
@@ -9626,58 +9675,107 @@
       "signature": "theorem vacuum_norm : \u2016BoseFockSpace.vacuum h\u2016 = 1 := by",
       "hash": "5a99986f6816ff01"
     },
+    "fin_cons_comp_perm": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 656,
+      "kind": "lemma",
+      "signature": "private lemma fin_cons_comp_perm {h : Type u} (f : h) {n : \u2115} (\u03c3 : Equiv.Perm (Fin n)) (g : Fin n \u2192 h) : Fin.cons f (g \u2218 \u21d1\u03c3) = (Fin.cons f g) \u2218 \u21d1(Equiv.Perm.decomposeFin.symm (0, \u03c3))",
+      "hash": "f3ad5d13434e9109"
+    },
     "creationOnPiTensor_respects": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 685,
+      "line": 686,
       "kind": "lemma",
       "signature": "private lemma creationOnPiTensor_respects (f : h) (n : \u2115) : addConGen (SymmetricPower.Rel \u2102 (Fin n) h) \u2264 AddCon.ker (creationOnPiTensor h f n).toAddMonoidHom",
       "hash": "2e8606a8b315d9a4"
     },
     "creationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 748,
+      "line": 749,
       "kind": "def",
       "signature": "noncomputable def creationComponent (f : h) (n : \u2115) : BosonNParticleSpace h n \u2192\u2097[\u2102] BosonNParticleSpace h (n + 1) where toFun",
       "hash": "4b76854fecf714eb"
     },
     "annihilationOnPiTensor_respects": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 864,
+      "line": 865,
       "kind": "lemma",
       "signature": "private lemma annihilationOnPiTensor_respects (f : h) (n : \u2115) : addConGen (SymmetricPower.Rel \u2102 (Fin (n + 1)) h) \u2264 AddCon.ker (annihilationOnPiTensor h f n).toAddMonoidHom",
       "hash": "3fa4130e771a66d1"
     },
     "annihilationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 941,
+      "line": 942,
       "kind": "def",
       "signature": "noncomputable def annihilationComponent (f : h) (n : \u2115) : BosonNParticleSpace h (n + 1) \u2192\u2097[\u2102] BosonNParticleSpace h n where toFun",
       "hash": "d58fd7dea0c98ea0"
     },
     "annihilationComponent_adjoint": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 961,
+      "line": 962,
       "kind": "theorem",
       "signature": "theorem annihilationComponent_adjoint (f : h) (n : \u2115) (\u03c8 : BosonNParticleSpace h n) (\u03c6 : BosonNParticleSpace h (n + 1)) : @inner \u2102 _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner (creationComponent h f n \u03c8) \u03c6 = @inner \u2102 _ (BosonNParticleSpace.instInnerProductSpace h n).toInner \u03c8 (annihilationComponent h f n \u03c6)",
       "hash": "e0c6c24e5c10648f"
     },
     "creation": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1284,
+      "line": 1399,
       "kind": "def",
       "signature": "noncomputable def creation (f : h) : FermiFockSpace h \u2192 FermiFockSpace h",
       "hash": "a9e33041a1e3b83e"
     },
     "annihilation": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1308,
+      "line": 1423,
       "kind": "def",
       "signature": "noncomputable def annihilation (f : h) : FermiFockSpace h \u2192 FermiFockSpace h",
       "hash": "7fb57dd230d58634"
     },
+    "vacuum_annihilation": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1041,
+      "kind": "theorem",
+      "signature": "theorem vacuum_annihilation (f : h) : annihilation h f (vacuum h) = 0",
+      "hash": "10148baf24e206f3"
+    },
+    "creation_sector0": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1435,
+      "kind": "theorem",
+      "signature": "theorem creation_sector0 (f : h) (\u03a8 : FermiFockSpace h) : (creation h f \u03a8).1 0 = 0",
+      "hash": "1e739363c0cc79fb"
+    },
+    "annihilation_zero": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1441,
+      "kind": "theorem",
+      "signature": "theorem annihilation_zero (f : h) : annihilation h f (0 : FermiFockSpace h) = 0",
+      "hash": "151068e77e755a36"
+    },
+    "creation_zero": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1454,
+      "kind": "theorem",
+      "signature": "theorem creation_zero (f : h) : creation h f (0 : FermiFockSpace h) = 0",
+      "hash": "b576214b4bd8cbd6"
+    },
+    "creation_component_eq": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1510,
+      "kind": "lemma",
+      "signature": "private lemma creation_component_eq (f : h) (\u03a6 : FermiFockSpace h) (n : \u2115) : (creation h f \u03a6).1 n = if _h_mem : Mem\u2113p (fun n => match n with | 0 => (0 : FermionNParticleSpace h 0) | n + 1 => fermionicCreationComponent h f n (\u03a6.1 n)) 2 then (match n with | 0 => (0 : FermionNParticleSpace h 0) | n + 1 => fermionicCreationComponent h f n (\u03a6.1 n)) else (0 : \u21a5(lp (fun n => FermionNParticleSpace h n) 2)).1 n",
+      "hash": "76e985a20a061ff7"
+    },
+    "annihilation_component_eq": {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1471,
+      "kind": "theorem",
+      "signature": "theorem annihilation_component_eq (f : h) (\u03a8 : FermiFockSpace h) (n : \u2115) : (annihilation h f \u03a8).1 n = 0 \u2228 (annihilation h f \u03a8).1 n = fermionicAnnihilationComponent h f n (\u03a8.1 (n + 1))",
+      "hash": "f89363d54e0690d3"
+    },
     "creation_adjoint": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1038,
+      "line": 1153,
       "kind": "theorem",
       "signature": "theorem creation_adjoint (f : h) (\u03a6 \u03a8 : BoseFockSpace h) : @inner \u2102 _ (instInnerProductSpace h).toInner (creation h f \u03a6) \u03a8 = @inner \u2102 _ (instInnerProductSpace h).toInner \u03a6 (annihilation h f \u03a8)",
       "hash": "2bb1ab62ddbde1f0"
@@ -9691,56 +9789,49 @@
     },
     "FermiFockSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1092,
+      "line": 1207,
       "kind": "def",
       "signature": "noncomputable def FermiFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] : Type u",
       "hash": "b76083055c8a2efa"
     },
     "\u03b9_mul_mem_exteriorPower": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1133,
+      "line": 1248,
       "kind": "lemma",
       "signature": "private lemma \u03b9_mul_mem_exteriorPower (f : h) (n : \u2115) (x : \u22c0[\u2102]^n h) : (ExteriorAlgebra.\u03b9 \u2102 (M",
       "hash": "5fd6d7767cc21524"
     },
     "fermionicCreationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1155,
+      "line": 1270,
       "kind": "def",
       "signature": "noncomputable def fermionicCreationComponent (f : h) (n : \u2115) : FermionNParticleSpace h n \u2192\u2097[\u2102] FermionNParticleSpace h (n + 1) where toFun x",
       "hash": "2e0e53202ff11523"
     },
     "contractLeft_mem_exteriorPower": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1179,
+      "line": 1294,
       "kind": "lemma",
       "signature": "private lemma contractLeft_mem_exteriorPower (d : Module.Dual \u2102 h) (n : \u2115) (x : FermionNParticleSpace h (n + 1)) : CliffordAlgebra.contractLeft d ((x : \u21a5(\u22c0[\u2102]^(n + 1) h)).val : ExteriorAlgebra \u2102 h) \u2208 (\u22c0[\u2102]^n h : Submodule \u2102 (ExteriorAlgebra \u2102 h))",
       "hash": "c116be589bb9157f"
     },
     "fermionicAnnihilationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1250,
+      "line": 1365,
       "kind": "def",
       "signature": "noncomputable def fermionicAnnihilationComponent (f : h) (n : \u2115) : FermionNParticleSpace h (n + 1) \u2192\u2097[\u2102] FermionNParticleSpace h n where toFun x",
       "hash": "57d0dd52390d592a"
     },
     "car": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1321,
+      "line": 1484,
       "kind": "theorem",
       "signature": "theorem car (f g : h) (\u03a8 : FermiFockSpace h) : annihilation h f (creation h g \u03a8) + creation h g (annihilation h f \u03a8) = (inner (\ud835\udd5c",
       "hash": "702ab8cd0a82c033"
     },
-    "creation_component_eq": {
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1339,
-      "kind": "lemma",
-      "signature": "private lemma creation_component_eq (f : h) (\u03a6 : FermiFockSpace h) (n : \u2115) : (creation h f \u03a6).1 n = if _h_mem : Mem\u2113p (fun n => match n with | 0 => (0 : FermionNParticleSpace h 0) | n + 1 => fermionicCreationComponent h f n (\u03a6.1 n)) 2 then (match n with | 0 => (0 : FermionNParticleSpace h 0) | n + 1 => fermionicCreationComponent h f n (\u03a6.1 n)) else (0 : \u21a5(lp (fun n => FermionNParticleSpace h n) 2)).1 n",
-      "hash": "76e985a20a061ff7"
-    },
     "pauli_exclusion": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1351,
+      "line": 1522,
       "kind": "theorem",
       "signature": "theorem pauli_exclusion (f : h) (\u03a8 : FermiFockSpace h) : creation h f (creation h f \u03a8) = 0",
       "hash": "86368f608bd2e6d7"
@@ -10361,219 +10452,254 @@
       "signature": "private theorem annihilationOp_hermiteFunction_conj (n : \u2115) (x : \u211d) : starRingEnd \u2102 (annihilationOp (hermiteFunction n) x) = annihilationOp (hermiteFunction n) x",
       "hash": "b910e6c2054961c3"
     },
+    "integrable_abs_pow_mul_gaussian": {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 634,
+      "kind": "lemma",
+      "signature": "private lemma integrable_abs_pow_mul_gaussian (N : \u2115) {b : \u211d} (hb : 0 < b) : MeasureTheory.Integrable (fun x : \u211d => |x| ^ N * Real.exp (-b * x ^ 2))",
+      "hash": "dd56f952f26dd09a"
+    },
+    "one_add_abs_pow_le": {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 649,
+      "kind": "lemma",
+      "signature": "private lemma one_add_abs_pow_le (x : \u211d) (N : \u2115) : (1 + |x|) ^ N \u2264 2 ^ N * (1 + |x| ^ N)",
+      "hash": "aef7a87fc5b0207a"
+    },
+    "integrable_poly_gaussian": {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 663,
+      "kind": "lemma",
+      "signature": "private lemma integrable_poly_gaussian (N : \u2115) {b : \u211d} (hb : 0 < b) : MeasureTheory.Integrable (fun x : \u211d => (1 + |x|) ^ N * Real.exp (-b * x ^ 2))",
+      "hash": "7be6e4b6e4e33f0e"
+    },
+    "gaussian_bound_integrable": {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 680,
+      "kind": "lemma",
+      "signature": "private lemma gaussian_bound_integrable {f : \u211d \u2192 \u2102} {b : \u211d} (hb : 0 < b) {N : \u2115} {C : \u211d} (hbound : \u2200 x : \u211d, \u2016f x\u2016 \u2264 C * (1 + |x|) ^ N * Real.exp (-b * x ^ 2)) (hf_meas : MeasureTheory.AEStronglyMeasurable f MeasureTheory.MeasureSpace.volume) : MeasureTheory.Integrable f",
+      "hash": "0b437dcbab6378b6"
+    },
+    "hermiteFunction_gaussian_envelope": {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 710,
+      "kind": "theorem",
+      "signature": "private theorem hermiteFunction_gaussian_envelope (n : \u2115) : \u2203 C : \u211d, 0 < C \u2227 (\u2200 x : \u211d, \u2016hermiteFunction n x\u2016 \u2264 C * (1 + |x|) ^ n * Real.exp (-(1/4) * x ^ 2)) \u2227 (\u2200 x : \u211d, \u2016deriv (hermiteFunction n) x\u2016 \u2264 C * (1 + |x|) ^ (n + 1) * Real.exp (-(1/4) * x ^ 2))",
+      "hash": "28a8178cf841ba9b"
+    },
     "hermiteFunction_product_integrable": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 631,
+      "line": 731,
       "kind": "theorem",
       "signature": "private theorem hermiteFunction_product_integrable (m n : \u2115) : MeasureTheory.Integrable (fun x : \u211d => hermiteFunction m x * hermiteFunction n x)",
       "hash": "2d9cc639b435b077"
     },
     "hermiteFunction_deriv_product_integrable": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 642,
+      "line": 753,
       "kind": "theorem",
       "signature": "private theorem hermiteFunction_deriv_product_integrable (m n : \u2115) : MeasureTheory.Integrable (fun x : \u211d => hermiteFunction m x * deriv (hermiteFunction n) x)",
       "hash": "6036106316ad76e2"
     },
     "hermiteFunction_deriv_product_integrable'": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 652,
+      "line": 776,
       "kind": "theorem",
       "signature": "private theorem hermiteFunction_deriv_product_integrable' (m n : \u2115) : MeasureTheory.Integrable (fun x : \u211d => deriv (hermiteFunction m) x * hermiteFunction n x)",
       "hash": "9b4218299910e06a"
     },
     "hermiteFunction_x_product_integrable": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 662,
+      "line": 799,
       "kind": "theorem",
       "signature": "private theorem hermiteFunction_x_product_integrable (m n : \u2115) : MeasureTheory.Integrable (fun x : \u211d => (\u2191x : \u2102) * hermiteFunction m x * hermiteFunction n x)",
       "hash": "fde554ec7c492cb0"
     },
     "creation_annihilation_L2_adjoint": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 683,
+      "line": 852,
       "kind": "theorem",
       "signature": "private theorem creation_annihilation_L2_adjoint (m n : \u2115) : \u222b x : \u211d, starRingEnd \u2102 (hermiteFunction m x) * creationOp (hermiteFunction n) x = \u222b x : \u211d, starRingEnd \u2102 (annihilationOp (hermiteFunction m) x) * hermiteFunction n x",
       "hash": "99ace3abf1b95e3d"
     },
     "hermiteFunction_succ_eq": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 802,
+      "line": 971,
       "kind": "theorem",
       "signature": "private theorem hermiteFunction_succ_eq (n : \u2115) (x : \u211d) : hermiteFunction (n + 1) x = \u2191(1 / Real.sqrt (\u2191(n + 1) : \u211d)) * creationOp (hermiteFunction n) x",
       "hash": "4ebdde27c60c2ebc"
     },
     "hermiteFunction_inner_succ_right": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 808,
+      "line": 977,
       "kind": "theorem",
       "signature": "private theorem hermiteFunction_inner_succ_right (f : \u211d \u2192 \u2102) (n : \u2115) : (fun x => starRingEnd \u2102 (f x) * hermiteFunction (n + 1) x) = fun x => \u2191(1 / Real.sqrt (\u2191(n + 1) : \u211d)) * (starRingEnd \u2102 (f x) * creationOp (hermiteFunction n) x)",
       "hash": "b9278d2750bcaf20"
     },
     "hermiteFunction_orthonormal": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 820,
+      "line": 989,
       "kind": "theorem",
       "signature": "theorem hermiteFunction_orthonormal (m n : \u2115) : \u222b x : \u211d, starRingEnd \u2102 (hermiteFunction m x) * hermiteFunction n x = if m = n then 1 else 0",
       "hash": "f5f999dded7c62a6"
     },
     "HO_ground_state_energy": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 883,
+      "line": 1052,
       "kind": "theorem",
       "signature": "theorem HO_ground_state_energy (\u03c9 : \u211d) (h\u03c9 : 0 < \u03c9) (x : \u211d) : HO_Hamiltonian \u03c9 h\u03c9 (hermiteFunction 0) x = (\u03c9 / 2 : \u2102) * hermiteFunction 0 x",
       "hash": "9763f427f73271c6"
     },
     "annihilationOp_add": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 896,
+      "line": 1065,
       "kind": "theorem",
       "signature": "private theorem annihilationOp_add (f g : \u211d \u2192 \u2102) (x : \u211d) (hf : DifferentiableAt \u211d f x) (hg : DifferentiableAt \u211d g x) : annihilationOp (fun y => f y + g y) x = annihilationOp f x + annihilationOp g x",
       "hash": "532491c0939ee76f"
     },
     "annihilationOp_hermiteFunction_succ": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 910,
+      "line": 1079,
       "kind": "theorem",
       "signature": "private theorem annihilationOp_hermiteFunction_succ (n : \u2115) (x : \u211d) : annihilationOp (hermiteFunction (n + 1)) x = \u2191(Real.sqrt (\u2191(n + 1) : \u211d)) * hermiteFunction n x",
       "hash": "ae10a8b8dc0fbf32"
     },
     "annihilationOp_hermiteFunction_succ_fun": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 943,
+      "line": 1112,
       "kind": "theorem",
       "signature": "private theorem annihilationOp_hermiteFunction_succ_fun (n : \u2115) : annihilationOp (hermiteFunction (n + 1)) = fun x => \u2191(Real.sqrt (\u2191(n + 1) : \u211d)) * hermiteFunction n x",
       "hash": "3b677b4fa5974c63"
     },
     "hermiteFunction_three_term_succ": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 955,
+      "line": 1124,
       "kind": "theorem",
       "signature": "theorem hermiteFunction_three_term_succ (n : \u2115) (x : \u211d) : \u2191(Real.sqrt (\u2191(n + 1) : \u211d)) * hermiteFunction n x + \u2191(Real.sqrt (\u2191(n + 2) : \u211d)) * hermiteFunction (n + 2) x = \u2191(Real.sqrt 2) * \u2191x * hermiteFunction (n + 1) x",
       "hash": "ea1acfceb8aebbd6"
     },
     "coherentState": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1006,
+      "line": 1175,
       "kind": "def",
       "signature": "noncomputable def coherentState (\u03b1 : \u2102) : \u211d \u2192 \u2102 := fun x => Complex.exp (-(Complex.normSq \u03b1 / 2 : \u2102)) * \u2211' (n : \u2115), (\u03b1 ^ n / \u2191(Real.sqrt (\u2191(Nat.factorial n) : \u211d))) * hermiteFunction n x /",
       "hash": "1b0800292b426550"
     },
     "coherentState_eq": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1019,
+      "line": 1188,
       "kind": "theorem",
       "signature": "private theorem coherentState_eq (\u03b1 : \u2102) (x : \u211d) : coherentState \u03b1 x = Complex.exp (-(Complex.normSq \u03b1 / 2 : \u2102)) * csInnerSeries \u03b1 x",
       "hash": "9366fef1aca451d3"
     },
     "csCoeff_hermiteFunction_differentiable": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1025,
+      "line": 1194,
       "kind": "theorem",
       "signature": "private theorem csCoeff_hermiteFunction_differentiable (\u03b1 : \u2102) (n : \u2115) : Differentiable \u211d (fun x => csCoeff \u03b1 n * hermiteFunction n x)",
       "hash": "c6658df80a795ea6"
     },
     "hermiteFunction_pointwise_bound": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1037,
+      "line": 1206,
       "kind": "theorem",
       "signature": "private theorem hermiteFunction_pointwise_bound (x : \u211d) : \u2203 M : \u211d, 0 < M \u2227 \u2200 n : \u2115, \u2016hermiteFunction n x\u2016 \u2264 M",
       "hash": "3f3db4df9508309b"
     },
     "summable_rpow_div_sqrt_factorial": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1067,
+      "line": 1236,
       "kind": "theorem",
       "signature": "private theorem summable_rpow_div_sqrt_factorial (r : \u211d) (hr : 0 \u2264 r) : Summable (fun n => r ^ n / Real.sqrt (\u2191(Nat.factorial n) : \u211d))",
       "hash": "e23030457e66d3d1"
     },
     "csInnerSeries_summable": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1104,
+      "line": 1273,
       "kind": "theorem",
       "signature": "private theorem csInnerSeries_summable (\u03b1 : \u2102) (x : \u211d) : Summable (fun n => csCoeff \u03b1 n * hermiteFunction n x)",
       "hash": "7e0978201fd87ad6"
     },
     "csInnerSeries_deriv_summable_bound": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1131,
+      "line": 1300,
       "kind": "theorem",
       "signature": "private theorem csInnerSeries_deriv_summable_bound (\u03b1 : \u2102) : \u2203 u : \u2115 \u2192 \u211d, Summable u \u2227 \u2200 n y, \u2016deriv (fun x => csCoeff \u03b1 n * hermiteFunction n x) y\u2016 \u2264 u n",
       "hash": "1632dded4f0ad091"
     },
     "deriv_csInnerSeries": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1151,
+      "line": 1320,
       "kind": "theorem",
       "signature": "private theorem deriv_csInnerSeries (\u03b1 : \u2102) (x : \u211d) : deriv (csInnerSeries \u03b1) x = \u2211' n, deriv (fun y => csCoeff \u03b1 n * hermiteFunction n y) x",
       "hash": "4d3052a20fc92d62"
     },
     "csInnerSeries_differentiable": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1159,
+      "line": 1328,
       "kind": "theorem",
       "signature": "private theorem csInnerSeries_differentiable (\u03b1 : \u2102) : Differentiable \u211d (csInnerSeries \u03b1)",
       "hash": "e155f14db179f130"
     },
     "coherentState_differentiable": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1167,
+      "line": 1336,
       "kind": "theorem",
       "signature": "private theorem coherentState_differentiable (\u03b1 : \u2102) : Differentiable \u211d (coherentState \u03b1)",
       "hash": "427c1c5a15cb1caf"
     },
     "deriv_coherentState": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1176,
+      "line": 1345,
       "kind": "theorem",
       "signature": "private theorem deriv_coherentState (\u03b1 : \u2102) (x : \u211d) : deriv (coherentState \u03b1) x = Complex.exp (-(Complex.normSq \u03b1 / 2 : \u2102)) * deriv (csInnerSeries \u03b1) x",
       "hash": "7fd39d6b666d696f"
     },
     "csCoeff_shift": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1188,
+      "line": 1357,
       "kind": "theorem",
       "signature": "private theorem csCoeff_shift (\u03b1 : \u2102) (n : \u2115) : csCoeff \u03b1 (n + 1) * \u2191(Real.sqrt (\u2191(n + 1) : \u211d)) = \u03b1 * csCoeff \u03b1 n",
       "hash": "54a1c75bd3fb4c0e"
     },
     "annihilationOp_tsum_exchange": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1214,
+      "line": 1383,
       "kind": "theorem",
       "signature": "private theorem annihilationOp_tsum_exchange (\u03b1 : \u2102) (x : \u211d) : annihilationOp (csInnerSeries \u03b1) x = \u2211' n, annihilationOp (fun y => csCoeff \u03b1 n * hermiteFunction n y) x",
       "hash": "5239513622094258"
     },
     "annihilationOp_csInnerSeries": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1239,
+      "line": 1408,
       "kind": "theorem",
       "signature": "private theorem annihilationOp_csInnerSeries (\u03b1 : \u2102) (x : \u211d) : annihilationOp (csInnerSeries \u03b1) x = \u2211' n, csCoeff \u03b1 n * annihilationOp (hermiteFunction n) x",
       "hash": "efa038fd9cfac56b"
     },
     "csCoeff_annihilation_shift": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1248,
+      "line": 1417,
       "kind": "theorem",
       "signature": "private theorem csCoeff_annihilation_shift (\u03b1 : \u2102) (n : \u2115) (x : \u211d) : csCoeff \u03b1 (n + 1) * annihilationOp (hermiteFunction (n + 1)) x = \u03b1 * (csCoeff \u03b1 n * hermiteFunction n x)",
       "hash": "707050b02d5f0803"
     },
     "annihilation_series_eq": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1262,
+      "line": 1431,
       "kind": "theorem",
       "signature": "private theorem annihilation_series_eq (\u03b1 : \u2102) (x : \u211d) (hsumm : Summable (fun n => csCoeff \u03b1 n * annihilationOp (hermiteFunction n) x)) : \u2211' n, csCoeff \u03b1 n * annihilationOp (hermiteFunction n) x = \u03b1 * csInnerSeries \u03b1 x",
       "hash": "ab7cb53babdbe6b4"
     },
     "csInnerSeries_annihilation_summable": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1282,
+      "line": 1451,
       "kind": "theorem",
       "signature": "private theorem csInnerSeries_annihilation_summable (\u03b1 : \u2102) (x : \u211d) : Summable (fun n => csCoeff \u03b1 n * annihilationOp (hermiteFunction n) x)",
       "hash": "5cac8c555656b5a5"
     },
     "coherentState_eigenstate": {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1302,
+      "line": 1471,
       "kind": "theorem",
       "signature": "theorem coherentState_eigenstate (\u03b1 : \u2102) (x : \u211d) : annihilationOp (coherentState \u03b1) x = \u03b1 * coherentState \u03b1 x",
       "hash": "0ea8933c8a93ddb2"

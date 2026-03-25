@@ -324,6 +324,12 @@ wait $PID_CLAUDE    || echo "  (CLAUDE.md update failed)"
 wait $PID_JOURNAL   || echo "  (journal check failed)"
 wait $PID_SORRY_DOCS || echo "  (sorry docs failed)"
 
+# 10b. Generate session SVG visualization
+LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+if [ -n "$LATEST_J" ]; then
+    python3 scripts/generate-session-svg.py "$LATEST_J" 2>/dev/null | sed 's/^/  /' || true
+fi
+
 # Report Phase B
 GUARD_OUTPUT=$(cat "$TMPDIR_END/guard-output" 2>/dev/null || echo "")
 GUARD_COUNT=$(echo "$GUARD_OUTPUT" | grep -oP 'Inserted \K\d+' || echo "0")
@@ -500,6 +506,12 @@ PID_SRHT=$!
 bash scripts/emit.sh session_end "$SID" "$SESSION_RECAP" 2>/dev/null &
 PID_EMIT_END=$!
 
+# Universe metrics (Kolmogorov density, bootstrap chain, etc.)
+(
+    python3 scripts/compute-universe-metrics.py 2>&1
+) > "$TMPDIR_END/universe-metrics" &
+PID_UNIV=$!
+
 bash scripts/emit-stats.sh 2>/dev/null &
 PID_EMIT_STATS=$!
 
@@ -542,6 +554,7 @@ fi
 # Wait for network operations
 wait $PID_DASH       || echo "  (dashboard sync failed)"
 wait $PID_SRHT       || echo "  (SourceHut sync failed)"
+wait $PID_UNIV       || echo "  (universe metrics failed)"
 wait $PID_EMIT_END   || true
 wait $PID_EMIT_STATS || true
 [ -n "${PID_EMIT_PROOFS:-}" ] && wait $PID_EMIT_PROOFS 2>/dev/null || true

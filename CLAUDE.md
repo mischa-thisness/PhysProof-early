@@ -857,7 +857,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-24T21:24:38-06:00 -->
+<!-- Last updated: 2026-03-24T22:23:33-06:00 -->
 
 ## Current Project State
 
@@ -865,32 +865,33 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 121
-- Done: 357 (genuine proofs)
+- Open: 115
+- Done: 366 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 121
+- Ready: 115
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `hermiteFunction_product_integrable` — session 093
+- `hermiteFunction_deriv_product_integrable` — session 093
+- `hermiteFunction_deriv_product_integrable'` — session 093
+- `hermiteFunction_x_product_integrable` — session 093
+- `hille_yosida_forward` — session 093
+- `dispatchBlock_nonmatching` — session 093
+- `gram_eigenvalue_sum_eq_norm_sq` — session 093
+- `quantum_no_cloning_from_constructors` — session 093
+- `solomonoff_dominance` — session 093
 - `ComputableReal.toReal_pos_of_eventually_positive` — session 092
 - `ComputableReal.mul.cauchy_rate` — session 092
 - `ComputableReal.toReal_add` — session 092
-- `RatHermitian.isHermitian` — session 092
-- `RatHermitian.computableSpectralGap` — session 092
-- `finalization_preserves_cell0` — session 092
-- `bfMultiStep_bfMoveL` — session 092
-- `creation_annihilation_L2_adjoint` — session 092
-- `hille_yosida_forward` — session 092
-- `unitary_diag` — session 092
-- `normalized_T_images_orthonormal` — session 092
-- `neural_certified_gap_detection` — session 092
 
 ### Sessions Completed
-       92 sessions
+       93 sessions
 
 ### Next Priority
-1. **hermiteFunction_product_integrable** (HarmonicOscillator, 4 sorrys) — polynomial × Gaussian integrability, medium, ~30 lines each. Unblocks creation_annihilation_L2_adjoint leaf dependencies.
-2. **expMap_surjective** (MatrixLieGroup) — now UNBLOCKED by unitary_diag. Medium-hard, ~50 lines.
-3. **hille_yosida_forward dense range leaf** (Semigroup) — prove approximate identity ∈ D(G). Extract reusable lemma from domain_dense section. Medium, ~40 lines.
-4. **schmidt_decomposition_exists** (Enva
+1. **hermiteFunction_gaussian_envelope** (HarmonicOscillator) — inductive Gaussian bound, medium, ~80 lines
+2. **StonesTheorem Cauchy convergence leaf** — ∫₀ᵀ e^{-s}U(s)z ds Cauchy, easy, ~40 lines
+3. **StonesTheorem NegI surjectivity leaf** — generator of time-reversed group, medium, ~50 lines
+4. **dispatchPrefix_nonmatching** (TuringComplete) — compose bfCopyR+bfDec+NOT pattern, hard, ~150 lines
+5. **dispatchPrefix_matching** (TuringComplete) — same for matching case, hard, ~150 lines

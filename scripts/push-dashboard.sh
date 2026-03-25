@@ -230,11 +230,18 @@ for path in files:
     # Deduplicate: if both sections count the same proofs, use max
     if proved == 0 and 'proved' in content.lower():
         proved = 1  # At least 1 if the word 'proved' appears
+    # Check for companion SVG
+    svg_path = path.replace('.md', '.svg')
+    svg_content = ''
+    if os.path.exists(svg_path):
+        with open(svg_path) as sf:
+            svg_content = sf.read()
     entries.append({
         'session_id': sid,
         'goal': goal,
         'markdown': content,
         'sorrys_proved': proved,
+        'svg': svg_content,
     })
 
 entries.sort(key=lambda e: e['session_id'])

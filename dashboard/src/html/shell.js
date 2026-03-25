@@ -395,7 +395,6 @@ function toggleJournal(sid) {
 function showStatTip(which) {
   var um = appData && appData.universeMetrics;
   if (!um) return;
-  var lines = [];
   if (which === 'energy' && um.energy) {
     var en = um.energy;
     var epj = en.est_joules_per_proof;
@@ -404,74 +403,31 @@ function showStatTip(which) {
     var liveW = '';
     var sm = appData && appData.sysmetrics;
     if (sm && sm.length) { var lt = sm[sm.length - 1]; if (lt.pkg_watts != null) liveW = lt.pkg_watts + 'W'; }
-    lines = [
-      'ENERGY PER PROOF',
-      '',
-      "Landauer's principle: erasing 1 bit costs at",
-      'minimum kT ln(2) = 2.87\u00d710\u207b\u00b2\u00b9 J at 300K.',
-      '',
-      'Calculation:',
-      '  Avg session: ~45W \u00d7 3h = 486 kJ',
-      '  Avg proofs/session: ~3.7',
-      '  \u2192 ' + epStr + ' per proof',
-    ];
-    if (liveW) lines.push('  Live CPU draw: ' + liveW);
-    lines = lines.concat([
-      '',
-      'Landauer floor: ' + en.landauer_per_proof_sci + ' J',
-      '  (~400Kbit proof term \u00d7 kT ln 2)',
-      'Efficiency gap: 10^' + logR + '\u00d7',
-      '',
-      'We burn 10\u00b2\u2070 times the thermodynamic',
-      'minimum to verify each theorem. The Lean',
-      'kernel checking physics IS a physical',
-      'computation \u2014 subject to the very energy',
-      'bounds it formalizes (Landauer, Bekenstein).',
-    ]);
+    var calc = 'Avg session:        ~45W x 3h = 486 kJ' + '\\n'
+      + 'Avg proofs/session: ~3.7' + '\\n'
+      + 'Energy per proof:   ' + epStr + '\\n'
+      + (liveW ? 'Live CPU draw:      ' + liveW + '\\n' : '')
+      + '\\n'
+      + 'Landauer floor:     ' + en.landauer_per_proof_sci + ' J' + '\\n'
+      + '  (~400Kbit proof x kT ln 2)' + '\\n'
+      + 'Efficiency gap:     10^' + logR + 'x' + '\\n'
+      + 'Total proofs:       ' + en.total_proofs;
+    var el = document.getElementById('energy-modal-calc');
+    if (el) el.textContent = calc;
+    openModal('energy-modal');
   } else if (which === 'entropy' && um.entropy) {
     var ent = um.entropy;
     var maxE = Math.log2(ent.unique_tokens);
-    lines = [
-      'PROOF ENTROPY',
-      '',
-      'Shannon entropy of the codebase token stream:',
-      'H = -\u2211 p(t) log\u2082 p(t) over all tokens.',
-      '',
-      'Calculation:',
-      '  Unique tokens: ' + ent.unique_tokens.toLocaleString(),
-      '  Total tokens: ' + ent.total_tokens.toLocaleString(),
-      '  H = ' + ent.entropy + ' bits per token',
-      '',
-      'Max possible: log\u2082(' + ent.unique_tokens.toLocaleString() + ') = ' + maxE.toFixed(1) + ' bits',
-      'Efficiency: ' + (ent.entropy / maxE * 100).toFixed(1) + '%',
-      '',
-      'High entropy = diverse, creative proofs.',
-      'Low entropy = repetitive, mechanical.',
-      'This measures the information density of',
-      'the entire PhysProof proof corpus.',
-    ];
+    var calc = 'Unique tokens:  ' + ent.unique_tokens.toLocaleString() + '\\n'
+      + 'Total tokens:   ' + ent.total_tokens.toLocaleString() + '\\n'
+      + 'H =             ' + ent.entropy + ' bits/token' + '\\n'
+      + '\\n'
+      + 'Max possible:   log2(' + ent.unique_tokens.toLocaleString() + ') = ' + maxE.toFixed(1) + ' bits' + '\\n'
+      + 'Efficiency:     ' + (ent.entropy / maxE * 100).toFixed(1) + '%';
+    var el = document.getElementById('entropy-modal-calc');
+    if (el) el.textContent = calc;
+    openModal('entropy-modal');
   }
-  if (!lines.length) return;
-  // Show in a tooltip overlay
-  var existing = document.getElementById('stat-tip-overlay');
-  if (existing) existing.remove();
-  var overlay = document.createElement('div');
-  overlay.id = 'stat-tip-overlay';
-  overlay.className = 'stat-tip-overlay';
-  overlay.onclick = function() { overlay.remove(); };
-  var box = document.createElement('div');
-  box.className = 'stat-tip-box';
-  box.onclick = function(e) { e.stopPropagation(); };
-  var pre = document.createElement('pre');
-  pre.textContent = lines.join('\\n');
-  var close = document.createElement('button');
-  close.className = 'stat-tip-close';
-  close.textContent = '\u00d7';
-  close.onclick = function() { overlay.remove(); };
-  box.appendChild(close);
-  box.appendChild(pre);
-  overlay.appendChild(box);
-  document.body.appendChild(overlay);
 }
 
 function showSessionModal(idx) {
@@ -2667,6 +2623,47 @@ function renderDetail() {
     }
   }
 
+  // Kolmogorov density for this node's file
+  if (n.file && appData && appData.universeMetrics && appData.universeMetrics.kolmogorov) {
+    var kolModName = n.file.replace(/\\.lean$/, '').replace(/\\//g, '.');
+    var kolMods = appData.universeMetrics.kolmogorov.modules || [];
+    var kolAll = appData.universeMetrics.kolmogorov;
+    var kolMatch = null;
+    for (var ki = 0; ki < kolMods.length; ki++) {
+      if (kolMods[ki].name === kolModName || kolMods[ki].name.indexOf(kolModName) >= 0 || kolModName.indexOf(kolMods[ki].name) >= 0) {
+        kolMatch = kolMods[ki]; break;
+      }
+    }
+    if (!kolMatch) {
+      // Try matching on last 2 segments
+      var kolShort = kolModName.split('.').slice(-2).join('.');
+      for (var kj = 0; kj < kolMods.length; kj++) {
+        if (kolMods[kj].name.indexOf(kolShort) >= 0) { kolMatch = kolMods[kj]; break; }
+      }
+    }
+    if (kolMatch) {
+      var kolPct = kolAll.avg_density > 0 ? Math.round(kolMatch.density / kolAll.avg_density * 100) : 100;
+      var kolColor = kolPct < 60 ? 'var(--green)' : kolPct < 100 ? 'var(--purple)' : 'var(--text3)';
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title">Kolmogorov density</div>';
+      html += '<div style="display:flex;align-items:center;gap:8px;margin:4px 0">';
+      html += '<span style="font-size:16px;font-weight:700;color:' + kolColor + '">' + kolMatch.density + '</span>';
+      html += '<span style="font-size:9px;color:var(--text3)">bytes/decl</span>';
+      html += '</div>';
+      html += '<div style="display:flex;gap:12px;font-size:9px;color:var(--text3);margin:2px 0">';
+      html += '<span>raw: ' + (kolMatch.raw / 1024).toFixed(1) + ' KB</span>';
+      html += '<span>compressed: ' + (kolMatch.compressed / 1024).toFixed(1) + ' KB</span>';
+      html += '<span>ratio: ' + Math.round((1 - kolMatch.ratio) * 100) + '%</span>';
+      html += '<span>' + kolMatch.declarations + ' decls</span>';
+      html += '</div>';
+      html += '<div style="height:3px;background:var(--bg);border-radius:2px;margin-top:4px;overflow:hidden;border:1px solid var(--border)">';
+      html += '<div style="height:100%;width:' + Math.min(kolPct, 200) + '%;max-width:100%;background:' + kolColor + ';opacity:0.6;border-radius:2px"></div>';
+      html += '</div>';
+      html += '<div style="font-size:8px;color:var(--text3);margin-top:2px">' + kolPct + '% of avg (' + kolAll.avg_density + ' B/decl across ' + kolAll.all_count + ' modules)</div>';
+      html += '</div>';
+    }
+  }
+
   // 5. Combined prose: narrative + description + documentation in one block
   var narrative = null;
   if (narrativeData && narrativeData.files && n.file) {
@@ -3295,77 +3292,76 @@ function sparklineSvg(values, w, h, color) {
     + '</svg>';
 }
 
-function renderUniversePanel() {
+function renderBootstrapBar() {
   var um = appData && appData.universeMetrics;
-  if (!um) return '<div class="universe-panel"><div class="univ-empty">Awaiting universe metrics...<br><code>python3 scripts/compute-universe-metrics.py</code></div></div>';
-
-  var html = '<div class="universe-panel">';
-  html += '<div class="univ-header">Computational Universe</div>';
-
-  // ── BOOTSTRAP CHAIN ───────────────────────────────────
+  if (!um || !um.bootstrap || !um.bootstrap.links) return '';
   var bs = um.bootstrap;
-  if (bs && bs.links) {
-    html += '<div class="univ-section">';
-    html += '<div class="univ-label">BOOTSTRAP CHAIN <span class="univ-dim">' + bs.completed + '/' + bs.total + ' links closed</span></div>';
-    html += '<svg class="univ-bootstrap" viewBox="0 0 480 36" preserveAspectRatio="xMidYMid meet">';
-    var segW = 480 / bs.links.length;
-    var gap = 2;
-    bs.links.forEach(function(link, i) {
-      var x = i * segW + gap / 2;
-      var w = segW - gap;
-      var fillH = 16 * link.ratio;
-      var baseColor = link.status === 'complete' ? 'var(--green)' : link.ratio > 0 ? 'var(--purple)' : 'var(--border)';
-      // Background segment
-      html += '<rect x="' + x + '" y="0" width="' + w + '" height="16" rx="2" fill="var(--bg)" stroke="var(--border)" stroke-width="0.5"/>';
-      // Fill
-      if (link.ratio > 0) {
-        html += '<rect x="' + x + '" y="' + (16 - fillH) + '" width="' + w + '" height="' + fillH + '" rx="2" fill="' + baseColor + '" opacity="0.7"/>';
-      }
-      // Label
-      html += '<text x="' + (x + w / 2) + '" y="28" text-anchor="middle" fill="var(--text3)" font-size="5.5" font-family="monospace">' + esc(link.short) + '</text>';
-      // Ratio text
-      if (link.ratio > 0 && link.ratio < 1) {
-        html += '<text x="' + (x + w / 2) + '" y="11" text-anchor="middle" fill="var(--text)" font-size="5" font-family="monospace">' + Math.round(link.ratio * 100) + '%</text>';
-      } else if (link.status === 'complete') {
-        html += '<text x="' + (x + w / 2) + '" y="11" text-anchor="middle" fill="var(--green)" font-size="6" font-family="monospace">\u2713</text>';
-      }
-    });
-    html += '</svg></div>';
-  }
-
-  // ── ROW: KOLMOGOROV ──────────────────────────────────
-  html += '<div class="univ-row">';
-
-  // Kolmogorov density
-  var kol = um.kolmogorov;
-  if (kol && kol.modules) {
-    html += '<div class="univ-card" style="flex:2">';
-    html += '<div class="univ-label">KOLMOGOROV DENSITY <span class="univ-dim">compressed bytes/declaration</span></div>';
-    var maxDens = kol.modules.length > 0 ? kol.modules[kol.modules.length - 1].density : 1;
-    var showMods = kol.modules.slice(0, 8);
-    showMods.forEach(function(m) {
-      var pct = maxDens > 0 ? Math.round(m.density / maxDens * 100) : 0;
-      var shortName = m.name.split('.').slice(-2).join('.');
-      html += '<div class="univ-krow">'
-        + '<span class="univ-kname">' + esc(shortName) + '</span>'
-        + '<div class="univ-kbar"><div class="univ-kbar-fill" style="width:' + pct + '%"></div></div>'
-        + '<span class="univ-kval">' + m.density + '</span>'
-        + '</div>';
-    });
-    html += '<div class="univ-sub" style="margin-top:4px">' + kol.all_count + ' modules | avg ' + kol.avg_density + ' B/decl | overall compression ' + Math.round((1 - kol.overall_ratio) * 100) + '%</div>';
+  // Bootstrap chain descriptions for tooltips
+  var linkDescs = {
+    'BF': 'BF Interpreter\\nBrainfuck syntax, semantics, and fuel-bounded interpreter.\\nThe base computation layer \\u2014 everything computes from here.',
+    'TC': 'Turing Completeness\\nBF simulates register machines \\u2192 Turing-complete.\\nProves BF can compute anything computable.',
+    'GAP': 'Gap Detection\\nBF programs that detect spectral gaps.\\nComputation reaches into physics: programs that answer \\u201cdoes this operator have a gap?\\u201d',
+    'K(x)': 'Kolmogorov Complexity\\nK(x) = shortest program producing x.\\nThe BF gap detector has K \\u2264 95 bytes \\u2014 the mass gap is algorithmically simple.',
+    'SOL': 'Solomonoff Prior\\nM(x) = \\u2211 2^{-|p|} over programs producing x.\\nDominance theorem: M dominates all computable measures.',
+    'BORN': 'Born Rule from Bits\\nP(outcome) = |\\u27e8\\u03c8|outcome\\u27e9|\\u00b2 derived from algorithmic probability.\\nQuantum probability emerges from computation.',
+    'SPEC': 'Spectral Theory\\nT = \\u222b \\u03bb dE(\\u03bb) \\u2014 self-adjoint operators decomposed by PVMs.\\nThe mathematical backbone of quantum observables.',
+    'STONE': "Stone's Theorem\\nU(t) = e^{-iHt} \\u2194 H self-adjoint.\\nUnitary time evolution and Hamiltonians are two views of the same thing.",
+    'W-AX': 'Wightman Axioms\\n7 axioms defining relativistic QFT.\\nThe rigorous foundation: Hilbert space + Poincar\\u00e9 covariance + locality + spectrum condition.',
+    'FREE': 'Free Scalar Field\\nThe first complete QFT: massive scalar satisfying all Wightman axioms.\\nMass gap = m proves the concept works.',
+    'YM': 'Yang\\u2013Mills Mass Gap\\nThe Millennium Prize Problem: \\u2203 QFT with gauge group SU(n), mass gap \\u0394 > 0.\\nThe hard target.',
+    'IfB': 'It from Bit\\nWheeler\\u2019s thesis: the Lean kernel checking YM IS a BF-equivalent computation.\\nThe loop closes: physics \\u2192 computation \\u2192 physics.'
+  };
+  var html = '<div class="bootstrap-bar">';
+  html += '<div class="bs-segs">';
+  bs.links.forEach(function(link, i) {
+    var pct = Math.round(link.ratio * 100);
+    var cls = link.status === 'complete' ? 'bs-complete' : link.ratio > 0 ? 'bs-partial' : 'bs-empty';
+    html += '<div class="bs-seg ' + cls + '" onclick="showBootstrapTip(' + i + ', this)" title="' + esc(link.name) + '">';
+    html += '<div class="bs-fill" style="width:' + pct + '%"></div>';
+    html += '<span class="bs-pct">' + (link.status === 'complete' ? '\\u2713' : pct > 0 ? pct + '%' : '') + '</span>';
     html += '</div>';
-  }
-
+  });
   html += '</div>';
-
-  // ── TIMESTAMP ─────────────────────────────────────────
-  if (um.computed_at) {
-    var age = Math.round((Date.now() - new Date(um.computed_at).getTime()) / 60000);
-    html += '<div class="univ-footer">' + (age < 1 ? 'just now' : age + 'm ago') + '</div>';
-  }
-
+  html += '<div class="bs-labels">';
+  bs.links.forEach(function(link) {
+    html += '<span>' + esc(link.short) + '</span>';
+  });
+  html += '</div>';
   html += '</div>';
   return html;
+}
+
+function showBootstrapTip(idx, el) {
+  var um = appData && appData.universeMetrics;
+  if (!um || !um.bootstrap) return;
+  var link = um.bootstrap.links[idx];
+  if (!link) return;
+  var descs = ['BF Interpreter: Brainfuck syntax, semantics, and fuel-bounded interpreter. The base computation layer.','Turing Completeness: BF simulates register machines. Proves BF can compute anything computable.','Gap Detection: BF programs that detect spectral gaps. Computation reaches into physics.','Kolmogorov K(x): shortest program producing x. The BF gap detector has K<=95 bytes.','Solomonoff Prior: M(x) = sum 2^-|p|. Dominance theorem: M dominates all computable measures.','Born Rule from Bits: P = |<psi|outcome>|^2 derived from algorithmic probability.','Spectral Theory: T = integral lambda dE(lambda). Self-adjoint operators decomposed by PVMs.','Stone\\'s Theorem: U(t) = e^{-iHt}. Unitary evolution and Hamiltonians are equivalent.','Wightman Axioms: 7 axioms defining relativistic QFT rigorously.','Free Scalar Field: first complete QFT satisfying all Wightman axioms with mass gap = m.','Yang-Mills Mass Gap: the Millennium Prize Problem. Exists QFT with gauge group SU(n), gap > 0.','It from Bit: Wheeler\\'s thesis. The Lean kernel checking YM IS a BF-equivalent computation.'];
+  var desc = descs[idx] || link.name;
+  // Remove existing
+  var old = document.getElementById('bs-tip-popup');
+  if (old) { old.remove(); return; }
+  // Position near the clicked segment
+  var rect = el.getBoundingClientRect();
+  var popup = document.createElement('div');
+  popup.id = 'bs-tip-popup';
+  popup.className = 'bs-tip-popup visible';
+  popup.innerHTML = '<button class="alffa-video-close" onclick="document.getElementById(\\'bs-tip-popup\\').remove()">&times;</button>'
+    + '<div class="bs-tip-title">' + link.name + '</div>'
+    + '<div class="bs-tip-stats">' + link.done + '/' + link.total + ' proved \\u2014 ' + Math.round(link.ratio * 100) + '%</div>'
+    + '<div class="bs-tip-desc">' + desc + '</div>';
+  popup.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - 300)) + 'px';
+  popup.style.top = (rect.bottom + 8) + 'px';
+  document.body.appendChild(popup);
+  // Close on outside click
+  setTimeout(function() {
+    document.addEventListener('click', function handler(e) {
+      if (!popup.contains(e.target) && !el.contains(e.target)) {
+        popup.remove();
+        document.removeEventListener('click', handler);
+      }
+    });
+  }, 50);
 }
 
 function renderSysmetricsWidget() {
@@ -3448,45 +3444,8 @@ function renderSysmetricsWidget() {
 
   html += '</div>';
 
-  // ── ROW 2: MEMORY & LOAD ───────────────────────────────
+  // ── ROW 2: MEM, SWAP, LOAD, DISK, SYSTEM ───────────────
   html += '<div class="sysmetrics-row">';
-
-  // Lean/Lake status + memory
-  var leanLabelColor = building ? 'var(--ant-cargo)' : leanActive ? M : 'var(--text3)';
-  html += '<span class="sysm-group">';
-  if (building) {
-    html += '<span class="sysmetrics-dot sysmetrics-dot-active">'
-      + '<span class="opalite-orbit opalite-orbit-1"><span class="opalite-moon opalite-moon-1"></span></span>'
-      + '<span class="opalite-orbit opalite-orbit-2"><span class="opalite-moon opalite-moon-2"></span></span>'
-      + '<span class="opalite-orbit opalite-orbit-3"><span class="opalite-moon opalite-moon-3"></span></span>'
-      + '</span>'
-      + '<span class="sysmetrics-label" style="color:var(--cyan);min-width:0">LAKE BUILD</span>';
-  } else if (leanActive) {
-    html += '<span class="sysmetrics-dot sysmetrics-dot-lean"></span>'
-      + '<span class="sysmetrics-label" style="color:' + M + ';min-width:0">LEAN ACTIVE</span>';
-  } else {
-    html += '<span class="sysmetrics-dot sysmetrics-dot-idle"></span>'
-      + '<span class="sysmetrics-label" style="min-width:0;opacity:0.35">LEAN IDLE</span>';
-  }
-  if (leanActive) {
-    html += '<span class="sysmetrics-val" style="color:' + leanLabelColor + '">'
-      + latest.lean_count + ' procs (' + latest.lean_rss_gb + 'G)</span>';
-  }
-  html += '</span>';
-
-  // Claude agents + memory
-  var worktreeCount = latest.worktree_agents || 0;
-  var terminalCount = Math.max(0, (latest.claude_agents || 0) - worktreeCount);
-  if (latest.claude_agents > 0) {
-    html += '<span class="sysm-group">'
-      + '<span class="sysmetrics-dot sysmetrics-dot-agents"></span>';
-    var agentParts = [];
-    if (worktreeCount > 0) agentParts.push(worktreeCount + ' worker' + (worktreeCount > 1 ? 's' : ''));
-    if (terminalCount > 0) agentParts.push(terminalCount + ' terminal' + (terminalCount > 1 ? 's' : ''));
-    html += '<span class="sysmetrics-val" style="color:' + M + '">' + agentParts.join(', ')
-      + ' (' + (latest.claude_rss_gb || 0) + 'G)</span>'
-      + '</span>';
-  }
 
   // MEM bar
   var memColor = sev(latest.mem_pct, 60, 85, M);
@@ -3517,11 +3476,6 @@ function renderSysmetricsWidget() {
     + (latest.load ? latest.load[0] : '--') + '/' + cores + '</span>'
     + '</div>';
 
-  html += '</div>';
-
-  // ── ROW 3: I/O, BUILD, SYSTEM ──────────────────────────
-  html += '<div class="sysmetrics-row">';
-
   // Disk I/O
   if (latest.disk_read_mbs != null || latest.disk_write_mbs != null) {
     var readMb = latest.disk_read_mbs || 0;
@@ -3534,46 +3488,14 @@ function renderSysmetricsWidget() {
       + '</div>';
   }
 
-  // Build progress (module count during lake build)
-  if (building && latest.lake_count > 0) {
-    html += '<div class="sysmetrics-cell" style="flex:0 1 auto">'
-      + '<span class="sysmetrics-label" style="color:var(--ant-cargo)">BUILD</span>'
-      + '<span class="sysmetrics-val" style="color:var(--ant-cargo)">' + latest.lake_count + ' module' + (latest.lake_count > 1 ? 's' : '') + '</span>'
-      + '</div>';
-  }
-
-  // Longest-running lean proc (flags stuck compilations)
-  if (latest.lean_procs && latest.lean_procs.length > 0) {
-    var longest = 0;
-    var longestMod = '';
-    latest.lean_procs.forEach(function(lp) {
-      var el = lp.elapsed_s || 0;
-      if (el > longest) { longest = el; longestMod = lp.module || ''; }
-    });
-    if (longest > 5) {
-      var lMin = Math.floor(longest / 60);
-      var lSec = Math.round(longest % 60);
-      var longStr = lMin > 0 ? lMin + 'm' + (lSec < 10 ? '0' : '') + lSec + 's' : lSec + 's';
-      var longColor = sev(longest, 120, 300, IO);
-      html += '<div class="sysmetrics-cell" style="flex:0 1 auto">'
-        + '<span class="sysmetrics-label" style="color:' + IO + '">LONGEST</span>'
-        + '<span class="sysmetrics-val" style="color:' + longColor + '">' + longStr + '</span>';
-      if (longestMod) {
-        var parts = longestMod.split('.'); var shortMod = parts.slice(-2).join('.');
-        html += '<span class="sysmetrics-val" style="color:var(--text3);font-weight:400;font-size:8px">' + esc(shortMod) + '</span>';
-      }
-      html += '</div>';
-    }
-  }
-
   // Kernel + uptime (right-aligned)
   var uptimeStr = '';
   if (latest.uptime) {
-    var us = latest.uptime;
-    var ud = Math.floor(us / 86400); us %= 86400;
-    var uh = Math.floor(us / 3600); us %= 3600;
-    var um = Math.floor(us / 60);
-    uptimeStr = (ud > 0 ? ud + 'd ' : '') + uh + 'h ' + um + 'm';
+    var us2 = latest.uptime;
+    var ud2 = Math.floor(us2 / 86400); us2 %= 86400;
+    var uh2 = Math.floor(us2 / 3600); us2 %= 3600;
+    var um2 = Math.floor(us2 / 60);
+    uptimeStr = (ud2 > 0 ? ud2 + 'd ' : '') + uh2 + 'h ' + um2 + 'm';
   }
   if (latest.kernel || uptimeStr) {
     html += '<span class="sysm-right">';
@@ -3584,7 +3506,56 @@ function renderSysmetricsWidget() {
 
   html += '</div>';
 
-  // ── ROW 4: Active proofs (module tags) ──────────────────
+  // ── ROW 3: LEAN STATUS, AGENTS, MODULE TAGS ────────────
+  html += '<div class="sysmetrics-row">';
+
+  // Lean/Lake status + memory
+  var leanLabelColor = building ? 'var(--ant-cargo)' : leanActive ? M : 'var(--text3)';
+  html += '<span class="sysm-group">';
+  if (building) {
+    var lakeFileCount = Math.max(1, latest.lake_count || 1);
+    var orbTilts = ['rotateX(0deg)', 'rotateX(55deg)', 'rotateX(-40deg) rotateY(30deg)', 'rotateX(70deg) rotateY(-20deg)', 'rotateX(-60deg) rotateY(50deg)', 'rotateX(30deg) rotateY(-40deg)'];
+    html += '<span class="sysmetrics-dot sysmetrics-dot-active">';
+    for (var oi = 0; oi < Math.min(lakeFileCount, 6); oi++) {
+      var orbR = 15 + oi * 3;
+      var orbSpeed = 2.2 + oi * 0.7;
+      var orbDelay = oi * 0.4;
+      var tilt = orbTilts[oi % orbTilts.length];
+      html += '<span class="opalite-orbit" style="--orb-tilt:' + tilt + ';--orb-r:' + orbR + 'px;animation:opalite-orbit ' + orbSpeed + 's linear ' + orbDelay + 's infinite"><span class="opalite-moon"></span></span>';
+    }
+    html += '</span>'
+      + '<span class="sysmetrics-label" style="color:var(--cyan);min-width:0">LAKE BUILD</span>';
+    if (latest.lake_count > 0) {
+      html += '<span class="sysmetrics-val" style="color:var(--cyan)">' + latest.lake_count + ' module' + (latest.lake_count > 1 ? 's' : '') + '</span>';
+    }
+  } else if (leanActive) {
+    html += '<span class="sysmetrics-dot sysmetrics-dot-lean"></span>'
+      + '<span class="sysmetrics-label" style="color:' + M + ';min-width:0">LEAN ACTIVE</span>';
+  } else {
+    html += '<span class="sysmetrics-dot sysmetrics-dot-idle"></span>'
+      + '<span class="sysmetrics-label" style="min-width:0;opacity:0.35">LEAN IDLE</span>';
+  }
+  if (leanActive) {
+    html += '<span class="sysmetrics-val" style="color:' + leanLabelColor + '">'
+      + latest.lean_count + ' procs (' + latest.lean_rss_gb + 'G)</span>';
+  }
+  html += '</span>';
+
+  // Claude agents + memory
+  var worktreeCount = latest.worktree_agents || 0;
+  var terminalCount = Math.max(0, (latest.claude_agents || 0) - worktreeCount);
+  if (latest.claude_agents > 0) {
+    html += '<span class="sysm-group">'
+      + '<span class="sysmetrics-dot sysmetrics-dot-agents"></span>';
+    var agentParts = [];
+    if (worktreeCount > 0) agentParts.push(worktreeCount + ' worker' + (worktreeCount > 1 ? 's' : ''));
+    if (terminalCount > 0) agentParts.push(terminalCount + ' terminal' + (terminalCount > 1 ? 's' : ''));
+    html += '<span class="sysmetrics-val" style="color:' + M + '">' + agentParts.join(', ')
+      + ' (' + (latest.claude_rss_gb || 0) + 'G)</span>'
+      + '</span>';
+  }
+
+  // Module tags (actively building files) — inline on same row
   var moduleTags = [];
   var procs = (latest.lean_procs && latest.lean_procs.length > 0) ? latest.lean_procs
     : (latest.lake_procs && latest.lake_procs.length > 0) ? latest.lake_procs : [];
@@ -3601,12 +3572,12 @@ function renderSysmetricsWidget() {
     }
   });
   if (moduleTags.length > 0) {
-    html += '<div class="sysmetrics-row sysmetrics-tags">';
     moduleTags.forEach(function(t) {
       html += '<span class="sysmetrics-module" title="' + esc(t.title) + '">' + esc(t.label) + '</span>';
     });
-    html += '</div>';
   }
+
+  html += '</div>';
 
   html += '</div>';
   return html;
@@ -3664,7 +3635,8 @@ function renderLiveView() {
     + '<div class="journal-header"><span>Session journal</span>'
     + '<div class="feed-header-sep">|</div>'
     + renderJournalHeaderLimits()
-    + '<a href="/feed.xml" target="_blank" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>';
+    + '<a href="/feed.xml" target="_blank" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>'
+    + renderBootstrapBar();
   if (sessions.length === 0) {
     html += '<div class="journal-empty">No sessions recorded yet.<br>Push via <code>POST /api/session</code></div>';
   } else {
@@ -3684,6 +3656,7 @@ function renderLiveView() {
         + '</span>'
         + '</div>'
         + '<div class="journal-content">'
+        + (s.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;max-height:280px;opacity:0.9">' + s.svg + '</div>' : '')
         + (hasContent ? renderMd(s.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(s.summary || 'No content') + '</div>')
         + '</div>'
         + '</div>';
@@ -3760,8 +3733,6 @@ function renderLiveView() {
       }).join('')
     + '</div>'
     + '</div>';
-
-  html += renderUniversePanel();
 
   html += '</div>'; // close right-col
 

@@ -219,6 +219,7 @@ export async function handleApiRequest(request, env, path, url) {
             goal: item.goal || "",
             result: item.result || "",
             markdown: item.markdown || "",
+            svg: item.svg || (existing ? existing.svg || "" : ""),
             sorrys_proved: item.sorrys_proved || 0,
             timestamp: existing ? existing.timestamp : new Date().toISOString(),
           };

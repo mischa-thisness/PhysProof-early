@@ -75,6 +75,7 @@ lower bound on the probability of this physical fact.
 import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import PhysProof.Linter
+import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 PAPER: Solomonoff 1964
@@ -266,3 +267,10 @@ theorem solomonoff_dominance :
 #check @solomonoff_dominance
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry solomonoff_dominance
+end PhysProof
+-- ============================================================

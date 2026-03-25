@@ -59,11 +59,6 @@ body {
 .pp-stat { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; flex-shrink: 0; }
 .pp-stat-clickable { cursor: pointer; border-bottom: 1px dotted var(--border); padding-bottom: 1px; }
 .pp-stat-clickable:hover .pp-stat-value { filter: brightness(1.3); }
-.stat-tip-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(2px); }
-.stat-tip-box { background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; max-width: 420px; position: relative; box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
-.stat-tip-box pre { margin: 0; font-size: 11px; line-height: 1.6; color: var(--text); white-space: pre-wrap; font-family: var(--font-mono, monospace); }
-.stat-tip-close { position: absolute; top: 8px; right: 10px; background: none; border: none; color: var(--text3); font-size: 16px; cursor: pointer; padding: 2px 6px; }
-.stat-tip-close:hover { color: var(--text); }
 .pp-stat-value { font-size: 14px; font-weight: 700; }
 .pp-stat-label { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; }
 .pp-stat-sub { font-size: 10px; color: var(--text3); margin-left: 2px; }
@@ -545,7 +540,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
     0 0 80px 30px rgba(6,182,212,0.1),
     inset 0 -3px 5px rgba(180,120,220,0.3),
     inset 0 2px 3px rgba(255,255,255,0.5);
-  animation: opalite-glow 3s ease-in-out infinite;
+  animation: opalite-glow 5s ease-in-out infinite;
   margin-top: -4px;
 }
 /* Rotating shimmer overlay — conic iridescence creates the spin illusion */
@@ -563,38 +558,23 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   animation: opalite-spin 2.5s linear infinite;
   mix-blend-mode: screen;
 }
-/* Orbiting file shapes — 3 moons per building file */
-.opalite-orbit { position: absolute; top: 50%; left: 50%; width: 0; height: 0; pointer-events: none; animation-timing-function: linear; animation-iteration-count: infinite; }
-.opalite-orbit-1 { animation: orbit-1 2.4s linear infinite; }
-.opalite-orbit-2 { animation: orbit-2 3.1s linear infinite; }
-.opalite-orbit-3 { animation: orbit-3 3.8s linear infinite; }
+/* Orbiting file moons — 1 per lake build file, dynamically generated */
+.opalite-orbit { position: absolute; top: 50%; left: 50%; width: 0; height: 0; pointer-events: none; }
 .opalite-moon {
   position: absolute; border-radius: 50%; pointer-events: none;
-}
-.opalite-moon-1 { width: 4px; height: 4px; top: -2px; left: -2px;
-  background: radial-gradient(circle at 40% 35%, #fff 0%, #a0e8ff 50%, #3db8d6 100%);
-  box-shadow: 0 0 6px 2px rgba(6,182,212,0.6), 0 0 12px 4px rgba(6,182,212,0.25);
-}
-.opalite-moon-2 { width: 3px; height: 3px; top: -1.5px; left: -1.5px;
-  background: radial-gradient(circle at 40% 35%, #fff 0%, #d4b8ff 50%, #9a6dd7 100%);
-  box-shadow: 0 0 5px 2px rgba(160,120,220,0.55), 0 0 10px 3px rgba(160,120,220,0.2);
-}
-.opalite-moon-3 { width: 3.5px; height: 3.5px; top: -1.75px; left: -1.75px;
-  background: radial-gradient(circle at 40% 35%, #fff 0%, #ffc8dd 50%, #d4699b 100%);
-  box-shadow: 0 0 5px 2px rgba(220,120,170,0.5), 0 0 10px 3px rgba(220,120,170,0.2);
+  width: 3.5px; height: 3.5px; top: -1.75px; left: -1.75px;
+  background: radial-gradient(circle at 40% 35%, #fff 0%, #c0b8ff 50%, #7a6dd7 100%);
+  box-shadow: 0 0 5px 2px rgba(120,100,210,0.5), 0 0 10px 3px rgba(120,100,210,0.2);
 }
 .sysmetrics-dot-agents { background: var(--green); box-shadow: 0 0 4px color-mix(in srgb, var(--green) 53%, transparent); }
 .sysmetrics-dot-lean { background: var(--green); box-shadow: 0 0 3px color-mix(in srgb, var(--green) 40%, transparent); }
 .sysmetrics-dot-idle { background: var(--text3); opacity: 0.3; }
 @keyframes opalite-glow {
-  0%,100% { box-shadow: 0 3px 6px rgba(0,0,0,0.4), 0 0 24px 8px rgba(6,182,212,0.7), 0 0 50px 18px rgba(6,182,212,0.3), 0 0 80px 30px rgba(6,182,212,0.1), inset 0 -3px 5px rgba(180,120,220,0.3), inset 0 2px 3px rgba(255,255,255,0.5); }
-  50% { box-shadow: 0 3px 6px rgba(0,0,0,0.4), 0 0 30px 10px rgba(6,182,212,0.8), 0 0 60px 22px rgba(6,182,212,0.4), 0 0 90px 35px rgba(6,182,212,0.15), inset 0 -3px 5px rgba(200,140,240,0.4), inset 0 2px 3px rgba(255,255,255,0.6); }
+  0%,100% { transform: scale(0.7); opacity: 0.45; box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 0 10px 4px rgba(6,182,212,0.35), 0 0 20px 8px rgba(6,182,212,0.15), 0 0 30px 12px rgba(6,182,212,0.05), inset 0 -2px 3px rgba(180,120,220,0.2), inset 0 1px 2px rgba(255,255,255,0.3); }
+  50% { transform: scale(1.2); opacity: 1; box-shadow: 0 3px 6px rgba(0,0,0,0.4), 0 0 28px 10px rgba(6,182,212,0.75), 0 0 55px 20px rgba(6,182,212,0.35), 0 0 80px 30px rgba(6,182,212,0.12), inset 0 -3px 5px rgba(200,140,240,0.4), inset 0 2px 3px rgba(255,255,255,0.6); }
 }
 @keyframes opalite-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-/* 3 elliptical orbits at different tilts and radii */
-@keyframes orbit-1 { from { transform: rotate(0deg)   translateX(16px) rotate(0deg); }   to { transform: rotate(360deg) translateX(16px) rotate(-360deg); } }
-@keyframes orbit-2 { from { transform: rotate(0deg)   rotateX(55deg) translateX(19px) rotate(0deg); }   to { transform: rotate(360deg) rotateX(55deg) translateX(19px) rotate(-360deg); } }
-@keyframes orbit-3 { from { transform: rotate(0deg)   rotateX(-40deg) rotateY(30deg) translateX(22px) rotate(0deg); }   to { transform: rotate(360deg) rotateX(-40deg) rotateY(30deg) translateX(22px) rotate(-360deg); } }
+@keyframes opalite-orbit { from { transform: var(--orb-tilt) rotate(0deg) translateX(var(--orb-r)) rotate(0deg); } to { transform: var(--orb-tilt) rotate(360deg) translateX(var(--orb-r)) rotate(-360deg); } }
 .sysm-group { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; margin-right: 4px; }
 .sysm-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; color: var(--text3); font-size: 8px; border-left: 1px solid var(--border); padding-left: 12px; }
 .sysmetrics-tags { gap: 4px; flex-wrap: wrap; }
@@ -623,8 +603,29 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .univ-kval { font-size: 7px; color: var(--text3); width: 28px; flex-shrink: 0; text-align: right; font-variant-numeric: tabular-nums; }
 .univ-chain { margin-top: 4px; font-size: 7px; line-height: 1.6; }
 .univ-chain-node { color: var(--purple); background: color-mix(in srgb, var(--purple) 8%, transparent); padding: 1px 4px; border-radius: 2px; border: 1px solid color-mix(in srgb, var(--purple) 15%, transparent); }
-.univ-footer { padding: 4px 16px 6px; font-size: 7px; color: var(--text3); text-align: right; }
-.univ-empty { padding: 20px 16px; font-size: 10px; color: var(--text3); text-align: center; line-height: 1.6; }
+/* === Bootstrap Chain Bar (journal header) === */
+.bootstrap-bar { padding: 6px 16px 4px; border-bottom: 1px solid var(--border); }
+.bootstrap-bar { display: flex; flex-direction: column; gap: 2px; }
+.bootstrap-bar > div:first-child { display: none; }
+.bootstrap-bar { display: block; }
+.bootstrap-bar > .bs-labels { display: flex; }
+.bs-segs { display: flex; gap: 2px; }
+.bs-seg { flex: 1; height: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 2px; position: relative; cursor: pointer; overflow: hidden; vertical-align: top; margin: 0 1px; }
+.bs-seg:hover { border-color: var(--text3); }
+.bs-fill { position: absolute; bottom: 0; left: 0; height: 100%; border-radius: 1px; transition: width 0.3s; }
+.bs-complete .bs-fill { width: 100% !important; background: var(--green); opacity: 0.7; }
+.bs-partial .bs-fill { background: var(--purple); opacity: 0.7; }
+.bs-empty .bs-fill { background: var(--border); opacity: 0.3; }
+.bs-pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 7px; font-weight: 600; color: var(--text); pointer-events: none; font-variant-numeric: tabular-nums; }
+.bs-complete .bs-pct { color: var(--green); }
+.bs-labels { display: flex; gap: 2px; padding: 0 1px; }
+.bs-labels span { flex: 1; text-align: center; font-size: 6px; color: var(--text3); font-family: var(--font-mono, monospace); text-transform: uppercase; letter-spacing: 0.03em; }
+/* Bootstrap segment tooltip popup — styled like alffa video popups */
+.bs-tip-popup { display: none; position: fixed; z-index: 1000; width: 280px; background: var(--bg); border: 2px solid var(--purple); border-radius: 8px; padding: 12px 14px; box-shadow: var(--modal-shadow); animation: rainbow-border-subtle 12s linear infinite; }
+.bs-tip-popup.visible { display: block; }
+.bs-tip-title { font-size: 12px; font-weight: 700; color: var(--purple); margin-bottom: 4px; }
+.bs-tip-stats { font-size: 10px; color: var(--text2); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.bs-tip-desc { font-size: 10px; color: var(--text3); line-height: 1.5; }
 
 .event { padding: 10px 16px; border-bottom: 1px solid color-mix(in srgb, var(--heading-color) 2%, transparent); transition: background .15s; }
 .event:hover { background: color-mix(in srgb, var(--heading-color) 1%, transparent); }

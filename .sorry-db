@@ -1,26 +1,26 @@
 {
-  "generated": "2026-03-24T21:24:37.937983",
+  "generated": "2026-03-24T22:23:33.186780",
   "stats": {
-    "total": 121,
-    "total_sorry_tokens": 157,
-    "done": 357,
+    "total": 115,
+    "total_sorry_tokens": 151,
+    "done": 366,
     "vacuous": 0,
-    "ready": 121,
+    "ready": 115,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 9,
-        "done": 16,
-        "open_tokens": 9,
-        "done_tokens": 16
+        "open": 10,
+        "done": 17,
+        "open_tokens": 10,
+        "done_tokens": 17
       },
       "1": {
-        "open": 20,
-        "done": 92,
-        "open_tokens": 20,
-        "done_tokens": 92
+        "open": 19,
+        "done": 93,
+        "open_tokens": 19,
+        "done_tokens": 93
       },
       "2": {
         "open": 14,
@@ -29,10 +29,10 @@
         "done_tokens": 115
       },
       "3": {
-        "open": 37,
-        "done": 54,
-        "open_tokens": 68,
-        "done_tokens": 54
+        "open": 34,
+        "done": 58,
+        "open_tokens": 65,
+        "done_tokens": 58
       },
       "4": {
         "open": 17,
@@ -47,10 +47,10 @@
         "done_tokens": 2
       },
       "6": {
-        "open": 20,
-        "done": 35,
-        "open_tokens": 20,
-        "done_tokens": 35
+        "open": 17,
+        "done": 38,
+        "open_tokens": 17,
+        "done_tokens": 38
       },
       "7": {
         "open": 0,
@@ -3242,13 +3242,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 874,
+      "line": 1045,
       "name": "theorem hille_yosida_forward",
       "kind": "theorem",
       "decl_name": "hille_yosida_forward",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Define R(r)x = \u222b\u2080^\u221e e^{-rt} T(t)x dt (Bochner integral).",
       "reference": "Pazy, Theorem 1.3.1 (\u2192)",
@@ -3260,7 +3260,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T22:21:38.845090",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -3275,7 +3275,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1344,
+      "line": 1550,
       "name": "theorem hille_yosida_reverse",
       "kind": "theorem",
       "decl_name": "hille_yosida_reverse",
@@ -3308,7 +3308,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1371,
+      "line": 1577,
       "name": "theorem hille_yosida",
       "kind": "theorem",
       "decl_name": "hille_yosida",
@@ -3341,7 +3341,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1646,
+      "line": 1852,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
@@ -4288,7 +4288,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 188,
+      "line": 189,
       "name": "def generator",
       "kind": "def",
       "decl_name": "generator",
@@ -4358,7 +4358,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 675,
+      "line": 676,
       "name": "theorem spectralUnitaryOp_inner_preserving",
       "kind": "theorem",
       "decl_name": "spectralUnitaryOp_inner_preserving",
@@ -4428,7 +4428,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 706,
+      "line": 707,
       "name": "theorem spectralUnitaryOp_surjective",
       "kind": "theorem",
       "decl_name": "spectralUnitaryOp_surjective",
@@ -4498,7 +4498,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 737,
+      "line": 738,
       "name": "theorem spectralUnitaryGroup_map_add",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_map_add",
@@ -4533,7 +4533,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 759,
+      "line": 760,
       "name": "theorem spectralUnitaryGroup_map_zero",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_map_zero",
@@ -4568,7 +4568,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 788,
+      "line": 789,
       "name": "theorem spectralUnitaryGroup_inner_continuous",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_inner_continuous",
@@ -4603,7 +4603,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 979,
+      "line": 980,
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_strong_continuity",
@@ -4638,7 +4638,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1145,
+      "line": 1146,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -4673,7 +4673,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1259,
+      "line": 1260,
       "name": "theorem spectralGenerator_restriction",
       "kind": "theorem",
       "decl_name": "spectralGenerator_restriction",
@@ -4708,7 +4708,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1359,
+      "line": 1360,
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
@@ -4743,7 +4743,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1386,
+      "line": 1387,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
@@ -4778,7 +4778,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1407,
+      "line": 1596,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
@@ -4813,7 +4813,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1546,
+      "line": 1760,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -4848,13 +4848,13 @@
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
-      "line": 200,
+      "line": 241,
       "name": "theorem solomonoff_dominance",
       "kind": "theorem",
       "decl_name": "solomonoff_dominance",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "--   1. For any computable measure \u03bc, there exists a program p_\u03bc that",
       "reference": "Li & Vitanyi (2019), Theorem 4.3.3",
@@ -4866,7 +4866,7 @@
         "born_rule_from_bits"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T22:21:38.845261",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5406,7 +5406,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 77,
+      "line": 78,
       "name": "theorem RatHermitian.isHermitian",
       "kind": "theorem",
       "decl_name": "RatHermitian.isHermitian",
@@ -5440,7 +5440,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 108,
+      "line": 109,
       "name": "def RatHermitian.computableEigenvalues",
       "kind": "def",
       "decl_name": "RatHermitian.computableEigenvalues",
@@ -5474,7 +5474,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 127,
+      "line": 128,
       "name": "theorem RatHermitian.computableEigenvalues_agree",
       "kind": "theorem",
       "decl_name": "RatHermitian.computableEigenvalues_agree",
@@ -5508,7 +5508,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 149,
+      "line": 150,
       "name": "def RatHermitian.computableSpectralGap",
       "kind": "def",
       "decl_name": "RatHermitian.computableSpectralGap",
@@ -5542,7 +5542,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 188,
+      "line": 189,
       "name": "theorem RatHermitian.gapDetector_agrees",
       "kind": "theorem",
       "decl_name": "RatHermitian.gapDetector_agrees",
@@ -5576,7 +5576,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 94,
+      "line": 95,
       "name": "theorem universal_approximation_certified",
       "kind": "theorem",
       "decl_name": "universal_approximation_certified",
@@ -5610,7 +5610,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 123,
+      "line": 124,
       "name": "theorem neural_certified_gap_detection",
       "kind": "theorem",
       "decl_name": "neural_certified_gap_detection",
@@ -5644,7 +5644,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 159,
+      "line": 160,
       "name": "theorem neural_extends_bf_gap_detector",
       "kind": "theorem",
       "decl_name": "neural_extends_bf_gap_detector",
@@ -5714,7 +5714,7 @@
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 133,
+      "line": 137,
       "name": "def classicalMedium",
       "kind": "def",
       "decl_name": "classicalMedium",
@@ -5747,13 +5747,13 @@
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 191,
+      "line": 210,
       "name": "theorem quantum_no_cloning_from_constructors",
       "kind": "theorem",
       "decl_name": "quantum_no_cloning_from_constructors",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "--   1. Take S = \u2102\u00b2 (qubit state space) with norm-1 states",
       "reference": "Wootters & Zurek (1982); Deutsch & Marletto (2015), Section 5",
@@ -5765,7 +5765,7 @@
         "mass_gap_impossible"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T22:21:38.845355",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5780,7 +5780,7 @@
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
-      "line": 240,
+      "line": 267,
       "name": "theorem finiteSpectrum_is_classical_info",
       "kind": "theorem",
       "decl_name": "finiteSpectrum_is_classical_info",
@@ -6262,7 +6262,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 462,
+      "line": 463,
       "name": "def compile",
       "kind": "def",
       "decl_name": "compile",
@@ -6297,15 +6297,15 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 882,
-      "name": "theorem dispatchBlock_nonmatching",
+      "line": 880,
+      "name": "theorem dispatchPrefix_nonmatching",
       "kind": "theorem",
-      "decl_name": "dispatchBlock_nonmatching",
+      "decl_name": "dispatchPrefix_nonmatching",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "Executing a non-matching dispatch block (idx \u2260 pc) is a no-op on the essential state. The dispatch prefix computes `match_flag = 0`, the conditional loop is skipped, and the block returns to cell 0 wi",
-      "strategy": "Unfold compileInstruction and compileDispatchPrefix.",
+      "description": "The dispatch prefix for non-matching index: after executing compileDispatchPrefix idx from InterDispatchState with pc \u2260 idx, the pointer is at cell 2, cell 2 = 0, and all essential cells (0, 1, 3, 4, ",
+      "strategy": "Trace through compileDispatchPrefix step by step using",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -6332,7 +6332,77 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 905,
+      "line": 909,
+      "name": "theorem dispatchBlock_nonmatching",
+      "kind": "theorem",
+      "decl_name": "dispatchBlock_nonmatching",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "Executing a non-matching dispatch block (idx \u2260 pc) is a no-op on the essential state. The dispatch prefix computes `match_flag = 0`, the conditional loop is skipped, and the block returns to cell 0 wi",
+      "strategy": "Unfold compileInstruction and compileDispatchPrefix.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_syntax"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gap_undecidability",
+        "kolmogorov_complexity"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-24T22:21:38.845428",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 991,
+      "name": "theorem dispatchPrefix_matching",
+      "kind": "theorem",
+      "decl_name": "dispatchPrefix_matching",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "The dispatch prefix for matching index: after executing compileDispatchPrefix idx from InterDispatchState with pc == idx, the pointer is at cell 2, cell 2 = 1, and all essential cells (0, 1, 3, 4, reg",
+      "strategy": "Same as dispatchPrefix_nonmatching but cell 2 = 1",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_syntax"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gap_undecidability",
+        "kolmogorov_complexity"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 1016,
       "name": "theorem dispatchBlock_matching_halt",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_halt",
@@ -6367,7 +6437,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 927,
+      "line": 1060,
       "name": "theorem dispatchBlock_matching_inc",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_inc",
@@ -6402,7 +6472,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1009,
+      "line": 1154,
       "name": "theorem singleStepSimulation",
       "kind": "theorem",
       "decl_name": "singleStepSimulation",
@@ -6437,7 +6507,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1054,
+      "line": 1199,
       "name": "theorem haltSimulation",
       "kind": "theorem",
       "decl_name": "haltSimulation",
@@ -6472,7 +6542,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1187,
+      "line": 1332,
       "name": "theorem bfMultiStep_bfMoveL",
       "kind": "theorem",
       "decl_name": "bfMultiStep_bfMoveL",
@@ -6507,7 +6577,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1475,
+      "line": 2146,
       "name": "theorem finalization_preserves_cell0",
       "kind": "theorem",
       "decl_name": "finalization_preserves_cell0",
@@ -6542,7 +6612,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1524,
+      "line": 2195,
       "name": "theorem haltSimulation_of_halt",
       "kind": "theorem",
       "decl_name": "haltSimulation_of_halt",
@@ -6577,7 +6647,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1698,
+      "line": 2369,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -7059,13 +7129,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 303,
+      "line": 326,
       "name": "theorem gram_eigenvalue_sum_eq_norm_sq",
       "kind": "theorem",
       "decl_name": "gram_eigenvalue_sum_eq_norm_sq",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Gram eigenvalue sum equals norm squared**: \u03a3_k \u03bc_k = \u2016\u03a8\u2016\u00b2. The eigenvalues of T\u2020T sum to \u2016\u03a8\u2016\u00b2 because \u03a3 \u03bc_k = Tr(T\u2020T) = \u03a3 \u2016T(vb_k)\u2016\u00b2 = \u03a3 \u2016\u03c6_k\u2016\u00b2 = \u2016\u03a8\u2016\u00b2 (Parseval in the tensor product).",
       "strategy": "\u03a3 \u03bc_k = Tr(T\u2020T) by spectral theorem. Tr(T\u2020T) = \u03a3_k \u27e8v_k, T\u2020T v_k\u27e9",
       "reference": "Linear algebra standard result",
@@ -7077,7 +7147,7 @@
         "born_rule_from_bits"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T22:21:38.845508",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -7092,7 +7162,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 372,
+      "line": 407,
       "name": "theorem tensorToLinearMap_basis_indep",
       "kind": "theorem",
       "decl_name": "tensorToLinearMap_basis_indep",
@@ -7125,7 +7195,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 410,
+      "line": 440,
       "name": "theorem schmidt_decomposition_exists",
       "kind": "theorem",
       "decl_name": "schmidt_decomposition_exists",
@@ -7158,7 +7228,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 467,
+      "line": 509,
       "name": "theorem envariance_equal_coefficients",
       "kind": "theorem",
       "decl_name": "envariance_equal_coefficients",
@@ -7191,7 +7261,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 550,
+      "line": 592,
       "name": "theorem born_rule_from_envariance",
       "kind": "theorem",
       "decl_name": "born_rule_from_envariance",
@@ -7224,7 +7294,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 612,
+      "line": 654,
       "name": "theorem quantum_darwinism_implies_born_rule",
       "kind": "theorem",
       "decl_name": "quantum_darwinism_implies_born_rule",
@@ -13076,7 +13146,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 748,
+      "line": 749,
       "name": "def creationComponent",
       "kind": "def",
       "decl_name": "creationComponent",
@@ -13108,7 +13178,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 864,
+      "line": 865,
       "name": "lemma annihilationOnPiTensor_respects",
       "kind": "lemma",
       "decl_name": "annihilationOnPiTensor_respects",
@@ -13140,7 +13210,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 941,
+      "line": 942,
       "name": "def annihilationComponent",
       "kind": "def",
       "decl_name": "annihilationComponent",
@@ -13172,7 +13242,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 961,
+      "line": 962,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -13204,7 +13274,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 997,
+      "line": 999,
       "name": "def creation",
       "kind": "def",
       "decl_name": "creation",
@@ -13236,7 +13306,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1021,
+      "line": 1023,
       "name": "def annihilation",
       "kind": "def",
       "decl_name": "annihilation",
@@ -13268,7 +13338,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1038,
+      "line": 1153,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -13300,7 +13370,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1060,
+      "line": 1175,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -13332,7 +13402,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1133,
+      "line": 1248,
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "\u03b9_mul_mem_exteriorPower",
@@ -13364,7 +13434,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1155,
+      "line": 1270,
       "name": "def fermionicCreationComponent",
       "kind": "def",
       "decl_name": "fermionicCreationComponent",
@@ -13396,7 +13466,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1179,
+      "line": 1294,
       "name": "lemma contractLeft_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "contractLeft_mem_exteriorPower",
@@ -13428,7 +13498,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1321,
+      "line": 1484,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -13460,7 +13530,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1351,
+      "line": 1522,
       "name": "theorem pauli_exclusion",
       "kind": "theorem",
       "decl_name": "pauli_exclusion",
@@ -13990,13 +14060,46 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 631,
-      "name": "theorem hermiteFunction_product_integrable",
+      "line": 710,
+      "name": "theorem hermiteFunction_gaussian_envelope",
       "kind": "theorem",
-      "decl_name": "hermiteFunction_product_integrable",
+      "decl_name": "hermiteFunction_gaussian_envelope",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
+      "description": "Gaussian envelope for Hermite functions and their derivatives: for each n, there exists C > 0 such that \u2016\u03c6_n(x)\u2016 \u2264 C \u00b7 (1+|x|)^n \u00b7 exp(\u2212x\u00b2/4) and \u2016\u03c6_n'(x)\u2016 \u2264 C \u00b7 (1+|x|)^(n+1) \u00b7 exp(\u2212x\u00b2/4).",
+      "strategy": "Base n=0: \u2016\u03c6_0(x)\u2016 = \u03c0^{-1/4}\u00b7exp(-x\u00b2/2) \u2264 \u03c0^{-1/4}\u00b7exp(-x\u00b2/4)",
+      "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Prop. 1.5.1",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "hilbert_qm"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 731,
+      "name": "theorem hermiteFunction_product_integrable",
+      "kind": "theorem",
+      "decl_name": "hermiteFunction_product_integrable",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
       "description": "Products of Hermite functions are integrable: \u222b |\u03c6_m(x) \u00b7 \u03c6_n(x)| < \u221e. Hermite functions are polynomial\u00d7Gaussian, so products are polynomial \u00d7 exp(-x\u00b2), integrable.",
       "strategy": "Prove Gaussian bound \u2016\u03c6_n(x)\u2016 \u2264 C_n\u00b7(1+x\u00b2)^n\u00b7exp(-x\u00b2/4) by induction,",
       "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1",
@@ -14008,7 +14111,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T22:21:38.846592",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -14023,13 +14126,13 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 642,
+      "line": 753,
       "name": "theorem hermiteFunction_deriv_product_integrable",
       "kind": "theorem",
       "decl_name": "hermiteFunction_deriv_product_integrable",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Products of a Hermite function with a derivative of another are integrable.",
       "strategy": "Use derivative formula \u03c6_n' = \u221a(2n)\u00b7\u03c6_{n-1} - x\u00b7\u03c6_n to reduce",
       "reference": "",
@@ -14041,7 +14144,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T22:21:38.846601",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -14056,13 +14159,13 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 652,
+      "line": 776,
       "name": "theorem hermiteFunction_deriv_product_integrable'",
       "kind": "theorem",
       "decl_name": "hermiteFunction_deriv_product_integrable'",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Products of a derivative with a Hermite function are integrable.",
       "strategy": "Same approach.",
       "reference": "",
@@ -14074,7 +14177,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T22:21:38.846610",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -14089,13 +14192,13 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 662,
+      "line": 799,
       "name": "theorem hermiteFunction_x_product_integrable",
       "kind": "theorem",
       "decl_name": "hermiteFunction_x_product_integrable",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Products of (\u2191x * \u03c6_m * \u03c6_n) are integrable.",
       "strategy": "Same Gaussian bound approach; the extra x adds one power to the polynomial.",
       "reference": "",
@@ -14107,7 +14210,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T22:21:38.846618",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -14122,7 +14225,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 683,
+      "line": 852,
       "name": "theorem creation_annihilation_L2_adjoint",
       "kind": "theorem",
       "decl_name": "creation_annihilation_L2_adjoint",
@@ -14155,7 +14258,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 820,
+      "line": 989,
       "name": "theorem hermiteFunction_orthonormal",
       "kind": "theorem",
       "decl_name": "hermiteFunction_orthonormal",
@@ -14188,7 +14291,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 883,
+      "line": 1052,
       "name": "theorem HO_ground_state_energy",
       "kind": "theorem",
       "decl_name": "HO_ground_state_energy",
@@ -14221,7 +14324,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1006,
+      "line": 1175,
       "name": "def coherentState",
       "kind": "def",
       "decl_name": "coherentState",
@@ -14254,7 +14357,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1037,
+      "line": 1206,
       "name": "theorem hermiteFunction_pointwise_bound",
       "kind": "theorem",
       "decl_name": "hermiteFunction_pointwise_bound",
@@ -14287,7 +14390,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1131,
+      "line": 1300,
       "name": "theorem csInnerSeries_deriv_summable_bound",
       "kind": "theorem",
       "decl_name": "csInnerSeries_deriv_summable_bound",
@@ -14320,7 +14423,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1302,
+      "line": 1471,
       "name": "theorem coherentState_eigenstate",
       "kind": "theorem",
       "decl_name": "coherentState_eigenstate",
@@ -17517,7 +17620,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -17875,8 +17978,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
@@ -18184,8 +18287,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
@@ -18749,7 +18852,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 7
+      "sorry_count": 8
     },
     {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
@@ -19135,7 +19238,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 4
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
@@ -22029,7 +22132,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 6
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
