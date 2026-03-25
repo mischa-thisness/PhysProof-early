@@ -623,60 +623,180 @@ private theorem annihilationOp_hermiteFunction_conj (n : ℕ) (x : ℝ) :
     exact huniq.symm
   rw [hd]; ring
 
-/-- **L² adjointness of creation and annihilation operators on Hermite functions.**
+/-! ### Integrability of Hermite function products -/
 
-    ⟨φ_m, a†φ_n⟩ = ⟨aφ_m, φ_n⟩
+/-- Products of Hermite functions are integrable: ∫ |φ_m(x) · φ_n(x)| < ∞.
+    Hermite functions are polynomial×Gaussian, so products are
+    polynomial × exp(-x²), integrable. -/
+private theorem hermiteFunction_product_integrable (m n : ℕ) :
+    MeasureTheory.Integrable
+      (fun x : ℝ => hermiteFunction m x * hermiteFunction n x) := by
+  sorry
+  -- SORRY STATUS: Integrability of Hermite function products
+  -- DIFFICULTY: Hard — needs polynomial×Gaussian decomposition
+  -- STRATEGY: Prove Gaussian bound ‖φ_n(x)‖ ≤ C_n·(1+x²)^n·exp(-x²/4) by induction,
+  --   then products bounded by integrable function.
+  -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1
+
+/-- Products of a Hermite function with a derivative of another are integrable. -/
+private theorem hermiteFunction_deriv_product_integrable (m n : ℕ) :
+    MeasureTheory.Integrable
+      (fun x : ℝ => hermiteFunction m x * deriv (hermiteFunction n) x) := by
+  sorry
+  -- SORRY STATUS: Integrability of Hermite × derivative products
+  -- DIFFICULTY: Hard — same infrastructure as product_integrable
+  -- STRATEGY: Use derivative formula φ_n' = √(2n)·φ_{n-1} - x·φ_n to reduce
+  --   to Hermite function products, or use Gaussian bound on derivatives.
+
+/-- Products of a derivative with a Hermite function are integrable. -/
+private theorem hermiteFunction_deriv_product_integrable' (m n : ℕ) :
+    MeasureTheory.Integrable
+      (fun x : ℝ => deriv (hermiteFunction m) x * hermiteFunction n x) := by
+  sorry
+  -- SORRY STATUS: Integrability of derivative × Hermite function products
+  -- DIFFICULTY: Hard — symmetric to hermiteFunction_deriv_product_integrable
+  -- STRATEGY: Same approach.
+
+
+/-- Products of (↑x * φ_m * φ_n) are integrable. -/
+private theorem hermiteFunction_x_product_integrable (m n : ℕ) :
+    MeasureTheory.Integrable
+      (fun x : ℝ => (↑x : ℂ) * hermiteFunction m x * hermiteFunction n x) := by
+  sorry
+  -- SORRY STATUS: Integrability of x-weighted Hermite function products
+  -- DIFFICULTY: Hard — same infrastructure as product_integrable
+  -- STRATEGY: Same Gaussian bound approach; the extra x adds one power to the polynomial.
+
+/-- **L2 adjointness of creation and annihilation operators on Hermite functions.**
+
+    <<phi_m, a-dagger phi_n>> = <<a phi_m, phi_n>>
 
     This is the key integration-by-parts result for the orthonormality proof.
-    The proof reduces to ∫ φ_m · φ_n' = −∫ φ_m' · φ_n, using:
-    - `annihilationOp_hermiteFunction_conj` to eliminate conjugation
-    - `I_neg_I_mul` to simplify creation/annihilation to (x ± d/dx)/√2
-    - `integral_mul_deriv_eq_deriv_mul_of_integrable` for integration by parts
-    - Integrability of Hermite function products (polynomial×Gaussian) -/
+    The proof reduces to showing integral phi_m * (deriv phi_n) = - integral (deriv phi_m) * phi_n,
+    which is Mathlib's `integral_mul_deriv_eq_deriv_mul_of_integrable`.
+
+    Strategy:
+    1. Drop conjugation using real-valuedness (hermiteFunction_conj)
+    2. Unfold creation/annihilation and simplify I*(-I*z) = z
+    3. The x*phi_m*phi_n terms cancel between LHS and RHS
+    4. Apply integration by parts for the derivative terms -/
 private theorem creation_annihilation_L2_adjoint (m n : ℕ) :
     ∫ x : ℝ, starRingEnd ℂ (hermiteFunction m x) * creationOp (hermiteFunction n) x =
     ∫ x : ℝ, starRingEnd ℂ (annihilationOp (hermiteFunction m) x) * hermiteFunction n x := by
-  sorry
-  -- SORRY STATUS: L² adjointness of creation/annihilation on Hermite functions
-  -- DIFFICULTY: Hard — requires integration by parts on ℝ for ℂ-valued functions
-  -- STRATEGY (detailed algebraic reduction, verified to work):
-  --   (1) simp_rw [hermiteFunction_conj, annihilationOp_hermiteFunction_conj] — drop conj
-  --   (2) simp only [creationOp, annihilationOp, positionOp, momentumOp, Complex.real_smul]
-  --   (3) simp_rw [I_neg_I_mul] — simplify I·(-I·z) = z
-  --   After these steps, both sides have integrands:
-  --     LHS: φ_m(x) · (↑(1/√2) · (↑x · φ_n(x) − deriv φ_n x))
-  --     RHS: (↑(1/√2) · (↑x · φ_m(x) + deriv φ_m x)) · φ_n(x)
-  --   Distribute and cancel ↑x · φ_m · φ_n terms → reduces to:
-  --     ∫ φ_m · (deriv φ_n) = −∫ (deriv φ_m) · φ_n  [INTEGRATION BY PARTS]
-  --   Apply integral_mul_deriv_eq_deriv_mul_of_integrable (Mathlib) with:
-  --     u = hermiteFunction m, v = hermiteFunction n (ℝ → ℂ, smooth)
-  --     HasDerivAt: from hermiteFunction_smooth (all are C^∞)
-  --   REMAINING BLOCKER: Integrability conditions for φ_m · φ_n, φ_m · φ_n', φ_m' · φ_n.
-  --     These follow from hermiteFunction n x = π^{-1/4} · aeval (√2·x) (Polynomial.hermite n) /
-  --     √(n!) · exp(-x²/2), making products polynomial × exp(-x²), integrable by
-  --     Mathlib's integrable_rpow_mul_exp_neg_mul_sq. The connection to Polynomial.hermite
-  --     follows from hermite_succ matching the creation operator recursion.
-  -- REFERENCE: Mathlib.MeasureTheory.Integral.IntegralEqImproper (IBP),
-  --   Mathlib.RingTheory.Polynomial.Hermite (Hermite polynomial connection),
-  --   Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral (Gaussian integrability)
-  -- DEPENDENCIES: annihilationOp_hermiteFunction_conj, hermiteFunction_conj,
-  --   hermiteFunction_smooth, I_neg_I_mul
-  -- SORRY STATUS: Algebraic manipulation + IBP application
-  -- DIFFICULTY: Medium (given integrability) — but integrability is Hard
-  -- STRATEGY: After simp_rw [I_neg_I_mul], the goal involves:
-  --   ∫ φ_m(x) · (↑(1/√2) · (↑x · φ_n(x) - deriv φ_n x)) dx =
-  --   ∫ (↑(1/√2) · (↑x · φ_m(x) + deriv φ_m x)) · φ_n(x) dx
-  --   Factor out ↑(1/√2), distribute, cancel ∫ ↑x · φ_m · φ_n from both sides.
-  --   Remaining: -∫ φ_m · (deriv φ_n) = ∫ (deriv φ_m) · φ_n
-  --   Apply integral_mul_deriv_eq_deriv_mul_of_integrable (Mathlib IBP for ℂ):
-  --     u = hermiteFunction m, v = hermiteFunction n
-  --     u' = deriv (hermiteFunction m), v' = deriv (hermiteFunction n)
-  --     hu: HasDerivAt (from hermiteFunction_smooth)
-  --     hv: HasDerivAt (from hermiteFunction_smooth)
-  --     huv': Integrable (φ_m * φ_n') — from hermiteFunction_deriv_product_integrable
-  --     hu'v: Integrable (φ_m' * φ_n) — from hermiteFunction_deriv_product_integrable
-  --     huv: Integrable (φ_m * φ_n) — from hermiteFunction_product_integrable
-  -- DEPENDENCIES: hermiteFunction_deriv_product_integrable, hermiteFunction_product_integrable
+  -- Step 1: Drop conjugation (Hermite functions are real-valued)
+  simp_rw [hermiteFunction_conj, annihilationOp_hermiteFunction_conj]
+  -- Step 2: Unfold creation and annihilation operators
+  simp only [creationOp, annihilationOp, positionOp, momentumOp, Complex.real_smul]
+  -- Step 3: Simplify I * (-I * z) = z
+  simp_rw [I_neg_I_mul]
+  -- At this point:
+  -- LHS integrand: φ_m(x) * (↑(1/√2) * (↑x * φ_n(x) - deriv φ_n x))
+  -- RHS integrand: (↑(1/√2) * (↑x * φ_m(x) + deriv φ_m x)) * φ_n(x)
+  -- After simp_rw, both sides have integrands involving
+  -- ↑(1/√2) * (↑x * φ ± derivatives). The x*φ_m*φ_n terms are the same on both sides.
+  -- The difference is: LHS has -φ_m*φ_n', RHS has +φ_m'*φ_n.
+  -- IBP gives: ∫ φ_m*φ_n' = -∫ φ_m'*φ_n, making these equal.
+  --
+  -- We express this as: LHS - RHS = c * ∫ (-φ_m*φ_n' - φ_m'*φ_n) = 0 (by IBP).
+  -- Approach: show the difference of integrands integrates to 0.
+  have h_diff_zero : ∀ x : ℝ,
+      hermiteFunction m x *
+        (↑(1 / Real.sqrt 2) * (↑x * hermiteFunction n x - deriv (hermiteFunction n) x)) -
+      ↑(1 / Real.sqrt 2) * (↑x * hermiteFunction m x + deriv (hermiteFunction m) x) *
+        hermiteFunction n x =
+      ↑(1 / Real.sqrt 2) * (-(hermiteFunction m x * deriv (hermiteFunction n) x) -
+        deriv (hermiteFunction m) x * hermiteFunction n x) := by
+    intro x; ring
+  -- Show LHS - RHS = 0 by integrating the difference
+  suffices h : ∫ x : ℝ, (hermiteFunction m x *
+      (↑(1 / Real.sqrt 2) * (↑x * hermiteFunction n x - deriv (hermiteFunction n) x)) -
+    ↑(1 / Real.sqrt 2) * (↑x * hermiteFunction m x + deriv (hermiteFunction m) x) *
+      hermiteFunction n x) = 0 by
+    -- Integrability of LHS and RHS (follows from integrability of constituents)
+    have hL : MeasureTheory.Integrable (fun x => hermiteFunction m x *
+        (↑(1 / Real.sqrt 2) * (↑x * hermiteFunction n x - deriv (hermiteFunction n) x))) := by
+      have h1 := hermiteFunction_x_product_integrable m n
+      have h2 := hermiteFunction_deriv_product_integrable m n
+      rw [show (fun x => hermiteFunction m x *
+          (↑(1 / Real.sqrt 2) * (↑x * hermiteFunction n x - deriv (hermiteFunction n) x))) =
+        fun x => ↑(1 / Real.sqrt 2) *
+          (↑x * hermiteFunction m x * hermiteFunction n x -
+           hermiteFunction m x * deriv (hermiteFunction n) x) from by ext; ring]
+      exact (h1.sub h2).const_mul _
+    have hR : MeasureTheory.Integrable (fun x => ↑(1 / Real.sqrt 2) *
+        (↑x * hermiteFunction m x + deriv (hermiteFunction m) x) *
+        hermiteFunction n x) := by
+      have h1 := hermiteFunction_x_product_integrable m n
+      have h2 := hermiteFunction_deriv_product_integrable' m n
+      rw [show (fun x => ↑(1 / Real.sqrt 2) *
+          (↑x * hermiteFunction m x + deriv (hermiteFunction m) x) *
+          hermiteFunction n x) =
+        fun x => ↑(1 / Real.sqrt 2) *
+          (↑x * hermiteFunction m x * hermiteFunction n x +
+           deriv (hermiteFunction m) x * hermiteFunction n x) from by ext; ring]
+      exact (h1.add h2).const_mul _
+    rwa [MeasureTheory.integral_sub hL hR, sub_eq_zero] at h
+  -- Simplify the integrand using h_diff_zero
+  simp_rw [h_diff_zero]
+  -- Apply IBP: ∫ φ_m * φ_n' = -∫ φ_m' * φ_n
+  have h_ibp : ∫ x : ℝ, hermiteFunction m x * deriv (hermiteFunction n) x =
+      -(∫ x : ℝ, deriv (hermiteFunction m) x * hermiteFunction n x) :=
+    MeasureTheory.integral_mul_deriv_eq_deriv_mul_of_integrable
+      (fun x _ => ((hermiteFunction_contDiff m (k := 1)).differentiable
+        (by decide)).differentiableAt.hasDerivAt)
+      (fun x _ => ((hermiteFunction_contDiff n (k := 1)).differentiable
+        (by decide)).differentiableAt.hasDerivAt)
+      (hermiteFunction_deriv_product_integrable m n)
+      (hermiteFunction_deriv_product_integrable' m n)
+      (hermiteFunction_product_integrable m n)
+  -- We need: ∫ c*(-(φ_m*φ_n') - φ_m'*φ_n) = 0
+  -- Key insight: φ_m*φ_n' + φ_m'*φ_n integrates to 0 by IBP.
+  -- After factoring: the integrand = c * (-(φ_m*φ_n' + φ_m'*φ_n)).
+  -- It suffices to show ∫(φ_m*φ_n' + φ_m'*φ_n) = 0.
+  have h_sum_zero : ∫ x : ℝ, (hermiteFunction m x * deriv (hermiteFunction n) x +
+      deriv (hermiteFunction m) x * hermiteFunction n x) = 0 := by
+    rw [MeasureTheory.integral_add
+      (hermiteFunction_deriv_product_integrable m n)
+      (hermiteFunction_deriv_product_integrable' m n)]
+    rw [h_ibp]; ring
+  -- Now show the integral is zero using h_sum_zero.
+  -- The integrand is c * (-(a + b)) = -(c * (a + b)) = -(c*a + c*b).
+  -- But we just need: if ∫(a+b) = 0, then ∫ c*(-(a+b)) = c * (-(∫(a+b))) = c * 0 = 0.
+  rw [show (fun x : ℝ => (↑(1 / Real.sqrt 2) : ℂ) *
+      (-(hermiteFunction m x * deriv (hermiteFunction n) x) -
+        deriv (hermiteFunction m) x * hermiteFunction n x)) =
+    fun x => -(↑(1 / Real.sqrt 2) : ℂ) *
+      (hermiteFunction m x * deriv (hermiteFunction n) x +
+        deriv (hermiteFunction m) x * hermiteFunction n x) from by ext; ring]
+  rw [show (fun x => -(↑(1 / Real.sqrt 2) : ℂ) *
+      (hermiteFunction m x * deriv (hermiteFunction n) x +
+        deriv (hermiteFunction m) x * hermiteFunction n x)) =
+    fun x => -((↑(1 / Real.sqrt 2) : ℂ) *
+      (hermiteFunction m x * deriv (hermiteFunction n) x +
+        deriv (hermiteFunction m) x * hermiteFunction n x)) from by ext; ring]
+  rw [MeasureTheory.integral_neg]
+  -- Show the integral is c * 0 = 0
+  rw [neg_eq_zero]
+  have : ∀ x, (↑(1 / Real.sqrt 2) : ℂ) *
+      (hermiteFunction m x * deriv (hermiteFunction n) x +
+        deriv (hermiteFunction m) x * hermiteFunction n x) =
+    (↑(1 / Real.sqrt 2) : ℂ) * (hermiteFunction m x * deriv (hermiteFunction n) x) +
+    (↑(1 / Real.sqrt 2) : ℂ) * (deriv (hermiteFunction m) x * hermiteFunction n x) :=
+    fun x => mul_add _ _ _
+  simp_rw [this]
+  rw [MeasureTheory.integral_add
+    ((hermiteFunction_deriv_product_integrable m n).const_mul _)
+    ((hermiteFunction_deriv_product_integrable' m n).const_mul _)]
+  -- Factor constants out using explicit applications of integral_const_mul
+  have hf1 : ∫ a, (↑(1 / Real.sqrt 2) : ℂ) *
+      (hermiteFunction m a * deriv (hermiteFunction n) a) =
+    (↑(1 / Real.sqrt 2) : ℂ) * ∫ a, hermiteFunction m a * deriv (hermiteFunction n) a :=
+    MeasureTheory.integral_const_mul _ _
+  have hf2 : ∫ a, (↑(1 / Real.sqrt 2) : ℂ) *
+      (deriv (hermiteFunction m) a * hermiteFunction n a) =
+    (↑(1 / Real.sqrt 2) : ℂ) * ∫ a, deriv (hermiteFunction m) a * hermiteFunction n a :=
+    MeasureTheory.integral_const_mul _ _
+  rw [hf1, hf2, h_ibp]; ring
 
 /-- The definition of hermiteFunction at successor indices as a pointwise equation. -/
 private theorem hermiteFunction_succ_eq (n : ℕ) (x : ℝ) :
