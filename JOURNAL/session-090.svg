@@ -77,36 +77,28 @@
     <circle cx="122" cy="117" r="0.4" fill="#fff"/>
   </g>
 
-  <!-- Energy Thermometer -->
-  <rect x="16" y="70" width="14" height="350" rx="7"
-        fill="#0a0c1e" stroke="#722db7" stroke-width="0.5" opacity="0.6"/>
-  <rect x="17" y="237" width="12" height="183" rx="6"
-        fill="url(#thermoGrad)" opacity="0.85"
-        style="animation: breathe 6s ease-in-out infinite"/>
-  <!-- Landauer floor tick -->
-  <line x1="16" y1="419" x2="30" y2="419"
-        stroke="#2244aa" stroke-width="0.5" opacity="0.5"/>
-  <text x="34" y="423" font-family="monospace" font-size="7"
-        fill="#5577aa" opacity="0.5">10&#x207B;&#xB9;&#x2075; J</text>
-  <!-- Thermometer label -->
-  <text x="23" y="52" text-anchor="middle"
-        font-family="monospace" font-size="8" fill="#722db7" opacity="0.6"
-        letter-spacing="0.1em">ENERGY</text>
-  <text x="23" y="62" text-anchor="middle"
-        font-family="monospace" font-size="9" fill="#ed5eed" opacity="0.85">1051 kJ</text>
+  <!-- Energy Gauge -->
+  <text x="20" y="46" font-family="monospace" font-size="10"
+        fill="#9e4bf0" opacity="0.7" font-weight="600">ENERGY</text>
+  <rect x="20" y="50" width="120" height="10" rx="5"
+        fill="#0e1028" stroke="#722db7" stroke-width="0.5" opacity="0.5"/>
+  <rect x="20" y="50" width="63" height="10" rx="5"
+        fill="url(#thermoGrad)" opacity="0.85"/>
+  <text x="148" y="59" font-family="monospace" font-size="10"
+        fill="#ed5eed" opacity="0.85">1051 kJ</text>
 
-  <!-- Difficulty Spectrum (vertical) -->
-  <text x="53" y="52" font-family="monospace" font-size="7" fill="#722db7" opacity="0.6">DIFF.</text>
-  <rect x="48" y="70" width="12" height="43" rx="3" fill="#ddcc22" opacity="0.6"/>
-  <rect x="48" y="113" width="12" height="43" rx="3" fill="#ddcc22" opacity="0.6"/>
-  <rect x="48" y="156" width="12" height="43" rx="3" fill="#ddcc22" opacity="0.6"/>
-  <rect x="48" y="199" width="12" height="43" rx="3" fill="#ddcc22" opacity="0.6"/>
-  <rect x="48" y="242" width="12" height="43" rx="3" fill="#ddcc22" opacity="0.6"/>
-  <rect x="48" y="285" width="12" height="43" rx="3" fill="#ddcc22" opacity="0.6"/>
-  <rect x="48" y="328" width="12" height="43" rx="3" fill="#ddcc22" opacity="0.6"/>
-  <rect x="48" y="371" width="12" height="43" rx="3" fill="#ddcc22" opacity="0.6"/>
-  <text x="54" y="62" font-family="monospace" font-size="6" fill="#44bb66" opacity="0.5">easy</text>
-  <text x="54" y="432" font-family="monospace" font-size="6" fill="#ff4444" opacity="0.5">hard</text>
+  <!-- Difficulty Gauge -->
+  <text x="20" y="78" font-family="monospace" font-size="10"
+        fill="#9e4bf0" opacity="0.7" font-weight="600">DIFFICULTY</text>
+  <rect x="20" y="82" width="15" height="10" rx="3" fill="#ddcc22" opacity="0.7"/>
+  <rect x="35" y="82" width="15" height="10" rx="3" fill="#ddcc22" opacity="0.7"/>
+  <rect x="50" y="82" width="15" height="10" rx="3" fill="#ddcc22" opacity="0.7"/>
+  <rect x="65" y="82" width="15" height="10" rx="3" fill="#ddcc22" opacity="0.7"/>
+  <rect x="80" y="82" width="15" height="10" rx="3" fill="#ddcc22" opacity="0.7"/>
+  <rect x="95" y="82" width="15" height="10" rx="3" fill="#ddcc22" opacity="0.7"/>
+  <rect x="110" y="82" width="15" height="10" rx="3" fill="#ddcc22" opacity="0.7"/>
+  <rect x="125" y="82" width="15" height="10" rx="3" fill="#ddcc22" opacity="0.7"/>
+  <text x="148" y="91" font-family="monospace" font-size="9" fill="#88aa66" opacity="0.6">easy&#x2192;hard</text>
 
   <!-- Proof Orbit Ring -->
   <circle cx="470" cy="260" r="55" fill="none"
@@ -207,16 +199,16 @@
             style="animation: waveFloat 6s ease-in-out infinite"/>
   <polyline points="50,475.2 54,476.2 58,476.6 62,476.5 66,475.8 70,474.6 74,472.9 78,470.9 82,468.5 86,466.0 90,463.3 94,460.7 98,458.3 102,456.1 106,454.2 110,452.8 114,451.8 118,451.4 122,451.6 126,452.3 130,453.5 134,455.1 138,457.2 142,459.6 146,462.1 150,464.8 154,467.4 158,469.8 162,472.0 166,473.9 170,475.3 174,476.2 178,476.6 182,476.4 186,475.7 190,474.5 194,472.8 198,470.7 202,468.3 206,465.8 210,463.1 214,460.5 218,458.1 222,455.9 226,454.1 230,452.7 234,451.8 238,451.4 242,451.6 246,452.3 250,453.6 254,455.3 258,457.4 262,459.8 266,462.3 270,465.0 274,467.6 278,470.0 282,472.2 286,474.0 290,475.4 294,476.3 298,476.6 302,476.4 306,475.6 310,474.4 314,472.6 318,470.5 322,468.1 326,465.6 330,462.9 334,460.3 338,457.9 342,455.7 346,453.9 350,452.6 354,451.7 358,451.4 362,451.6 366,452.4 370,453.7 374,455.5 378,457.6 382,460.0 386,462.5 390,465.2 394,467.8 398,470.2 402,472.4 406,474.1 410,475.5 414,476.3 418,476.6 422,476.3 426,475.5 430,474.2 434,472.5 438,470.3 442,467.9 446,465.3 450,462.7 454,460.1 458,457.7 462,455.6 466,453.8 470,452.5 474,451.7 478,451.4 482,451.7 486,452.5 490,453.8 494,455.6 498,457.8 502,460.2 506,462.8 510,465.4 514,468.0 518,470.4 522,472.5 526,474.3 530,475.6 534,476.4 538,476.6 542,476.3 546,475.5 550,474.1 554,472.3 558,470.2 562,467.7 566,465.1 570,462.5 574,459.9 578,457.5 582,455.4 586,453.7 590,452.4 594,451.6 598,451.4 602,451.7 606,452.6 610,454.0 614,455.8 618,457.9 622,460.4 626,463.0 630,465.6 634,468.2 638,470.6 642,472.7 646,474.4 650,475.6 654,476.4 658,476.6 662,476.2 666,475.4 670,474.0 674,472.2 678,470.0 682,467.5 686,464.9 690,462.3 694,459.7 698,457.3 702,455.3 706,453.6 710,452.3 714,451.6 718,451.4 722,451.8 726,452.7 730,454.1 734,455.9 738,458.1 742,460.6 746,463.2 750,465.8 754,468.4 758,470.7 762,472.8 766,474.5 770,475.7 774,476.4 778,476.6 782,476.2 786,475.3 790,473.8 794,472.0 798,469.8 802,467.3 806,464.7 810,462.1 814,459.5 818,457.2 822,455.1 826,453.4 830,452.2 834,451.6 838,451.4 842,451.8 846,452.8 850,454.2 854,456.1 858,458.3" fill="none" stroke="#44ff88" stroke-width="0.6" opacity="0.08" style="animation: waveFloat 8s ease-in-out infinite; animation-delay: -2s"/>
 
-  <!-- Context Window Gauge (vertical) -->
-  <text x="79" y="52"
-        font-family="monospace" font-size="7" fill="#722db7" opacity="0.6">CTX</text>
-  <rect x="74" y="70" width="12" height="350" rx="3"
+  <!-- Context Window Gauge -->
+  <text x="20" y="110" font-family="monospace" font-size="10"
+        fill="#9e4bf0" opacity="0.7" font-weight="600">CONTEXT</text>
+  <rect x="20" y="114" width="120" height="10" rx="5"
         fill="#0e1028" stroke="#722db7" stroke-width="0.4" opacity="0.5"/>
-  <rect x="74" y="210" width="12" height="210" rx="3"
+  <rect x="20" y="114" width="72" height="10" rx="5"
         fill="url(#contextGrad)" opacity="0.6"
         style="animation: gaugeShine 4s ease-in-out infinite"/>
-  <text x="86" y="432" font-family="monospace" font-size="8"
-        fill="#722db7" opacity="0.55">~60%</text>
+  <text x="148" y="123" font-family="monospace" font-size="10"
+        fill="#722db7" opacity="0.6">~60% of 1M</text>
 
   <!-- Session info -->
   <text x="50" y="12" font-family="monospace" font-size="10" fill="#44ff88" opacity="0.4">
