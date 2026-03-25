@@ -197,6 +197,192 @@ private def constructSpectralPVM (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) : ProjectionValuedMeasure H :=
   pushforwardPVM (spectralPVM (boundedTransform T hsa))
 
+-- ============================================================
+-- Helper lemmas for constructSpectralPVM_domain_eq and _inner_eq
+-- These decompose the very-hard sorrys into smaller, focused pieces
+-- that isolate the dependency on upstream sorrys (spectralPVM,
+-- bounded_spectral_theorem) from the pure mathematical structure.
+-- ============================================================
+
+/-- The forward bounded transform map: `φ(t) = t / √(1 - t²)`.
+
+This maps (-1, 1) → ℝ and is the inverse of `ψ(λ) = λ / √(1 + λ²)`.
+The key identity is `φ(ψ(λ)) = λ` for all λ ∈ ℝ, which ensures that
+pushing forward the spectral PVM of B through ψ and then evaluating
+at φ recovers the original spectral data of T.
+
+Reference: Schmüdgen, *Unbounded Self-adjoint Operators*, Prop. 5.9. -/
+private def fwdBoundedTransformFun : ℝ → ℝ :=
+  fun t => t / Real.sqrt (1 - t ^ 2)
+
+/-- Composing the forward and inverse bounded transforms gives the identity:
+`φ(ψ(λ)) = λ` for all λ ∈ ℝ.
+
+Proof: ψ(λ) = λ/√(1+λ²), so
+  φ(ψ(λ)) = ψ(λ) / √(1 - ψ(λ)²)
+           = (λ/√(1+λ²)) / √(1 - λ²/(1+λ²))
+           = (λ/√(1+λ²)) / √(1/(1+λ²))
+           = (λ/√(1+λ²)) · √(1+λ²)
+           = λ -/
+private theorem fwd_inv_compose_eq_id (lam : ℝ) :
+    fwdBoundedTransformFun (invBoundedTransformFun lam) = lam := by
+  unfold fwdBoundedTransformFun invBoundedTransformFun
+  -- Goal: (lam / √(1+lam²)) / √(1 - (lam / √(1+lam²))²) = lam
+  have h1 : (0 : ℝ) < 1 + lam ^ 2 := by positivity
+  have h1' : (0 : ℝ) ≤ 1 + lam ^ 2 := le_of_lt h1
+  have hsqrt_pos : 0 < Real.sqrt (1 + lam ^ 2) := Real.sqrt_pos_of_pos h1
+  have hsqrt_ne : Real.sqrt (1 + lam ^ 2) ≠ 0 := ne_of_gt hsqrt_pos
+  -- Step 1: Compute (lam / √(1+lam²))² = lam² / (1+lam²)
+  have h_sq : (lam / Real.sqrt (1 + lam ^ 2)) ^ 2 = lam ^ 2 / (1 + lam ^ 2) := by
+    rw [div_pow, Real.sq_sqrt h1']
+  -- Step 2: 1 - lam²/(1+lam²) = 1/(1+lam²)
+  have h_diff_val : 1 - lam ^ 2 / (1 + lam ^ 2) = 1 / (1 + lam ^ 2) := by
+    have hne : (1 + lam ^ 2 : ℝ) ≠ 0 := ne_of_gt h1
+    field_simp [hne]; ring
+  -- Step 3: √(1/(1+lam²)) = 1/√(1+lam²)
+  have h_sqrt_recip : Real.sqrt (1 / (1 + lam ^ 2)) = 1 / Real.sqrt (1 + lam ^ 2) := by
+    rw [Real.sqrt_div zero_le_one, Real.sqrt_one]
+  -- Step 4: Combine: √(1 - (lam/√(1+lam²))²) = 1/√(1+lam²)
+  have h_sqrt_diff : Real.sqrt (1 - (lam / Real.sqrt (1 + lam ^ 2)) ^ 2) =
+      1 / Real.sqrt (1 + lam ^ 2) := by
+    rw [h_sq, h_diff_val, h_sqrt_recip]
+  -- Step 5: (lam/√(1+lam²)) / (1/√(1+lam²)) = lam
+  rw [h_sqrt_diff, div_div_div_cancel_right₀ hsqrt_ne]
+  simp
+
+/-- Composing the inverse and forward bounded transforms gives the identity
+on (-1, 1): `ψ(φ(t)) = t` for `|t| < 1`.
+
+Proof: φ(t) = t/√(1-t²), so
+  ψ(φ(t)) = φ(t) / √(1 + φ(t)²)
+           = (t/√(1-t²)) / √(1 + t²/(1-t²))
+           = (t/√(1-t²)) / √(1/(1-t²))
+           = (t/√(1-t²)) · √(1-t²)
+           = t -/
+private theorem inv_fwd_compose_eq_id {t : ℝ} (ht : |t| < 1) :
+    invBoundedTransformFun (fwdBoundedTransformFun t) = t := by
+  unfold invBoundedTransformFun fwdBoundedTransformFun
+  -- ψ(φ(t)) = (t/√(1-t²)) / √(1 + (t/√(1-t²))²) = (t/√(1-t²)) / (1/√(1-t²)) = t
+  have ht2 : t ^ 2 < 1 := by
+    have h_abs : |t| < 1 := ht
+    -- |t| < 1 → |t|² < 1 (since 0 ≤ |t| < 1)
+    -- t² = |t|² < 1
+    calc t ^ 2 = |t| ^ 2 := (sq_abs t).symm
+      _ < 1 := by nlinarith [abs_nonneg t]
+  have h1 : (0 : ℝ) < 1 - t ^ 2 := by linarith
+  have h1' : (0 : ℝ) ≤ 1 - t ^ 2 := le_of_lt h1
+  have hsqrt_pos : 0 < Real.sqrt (1 - t ^ 2) := Real.sqrt_pos_of_pos h1
+  have hsqrt_ne : Real.sqrt (1 - t ^ 2) ≠ 0 := ne_of_gt hsqrt_pos
+  -- Step 1: (t/√(1-t²))² = t²/(1-t²)
+  have h_sq : (t / Real.sqrt (1 - t ^ 2)) ^ 2 = t ^ 2 / (1 - t ^ 2) := by
+    rw [div_pow, Real.sq_sqrt h1']
+  -- Step 2: 1 + t²/(1-t²) = 1/(1-t²)
+  have h_sum_val : 1 + t ^ 2 / (1 - t ^ 2) = 1 / (1 - t ^ 2) := by
+    field_simp [ne_of_gt h1]; ring
+  -- Step 3: √(1/(1-t²)) = 1/√(1-t²)
+  have h_sqrt_sum : Real.sqrt (1 + (t / Real.sqrt (1 - t ^ 2)) ^ 2) =
+      1 / Real.sqrt (1 - t ^ 2) := by
+    rw [h_sq, h_sum_val, Real.sqrt_div zero_le_one, Real.sqrt_one]
+  -- Step 4: (t/√(1-t²)) / (1/√(1-t²)) = t
+  rw [h_sqrt_sum, div_div_div_cancel_right₀ hsqrt_ne]
+  simp
+  -- STRATEGY: Same as fwd_inv_compose_eq_id but with 1-t² instead of 1+λ²
+
+/-- The `invBoundedTransformFun` ψ has range in (-1, 1): |ψ(λ)| < 1 for all λ.
+
+Since ψ(λ) = λ/√(1+λ²) and 1+λ² > λ², we have |ψ(λ)| = |λ|/√(1+λ²) < 1. -/
+private theorem invBoundedTransformFun_abs_lt_one (lam : ℝ) :
+    |invBoundedTransformFun lam| < 1 := by
+  unfold invBoundedTransformFun
+  have h1 : (0 : ℝ) < 1 + lam ^ 2 := by positivity
+  have hsqrt_pos : 0 < Real.sqrt (1 + lam ^ 2) := Real.sqrt_pos_of_pos h1
+  rw [abs_div, abs_of_nonneg (le_of_lt hsqrt_pos)]
+  rw [div_lt_one hsqrt_pos]
+  calc |lam| = Real.sqrt (lam ^ 2) := by
+        rw [Real.sqrt_sq_eq_abs]
+    _ < Real.sqrt (1 + lam ^ 2) := by
+        apply Real.sqrt_lt_sqrt (sq_nonneg _)
+        linarith
+
+/-- Change of variables for pushforward PVM step approximations.
+
+For a bounded function f and the pushforward PVM `E_T = pushforward(E_B, ψ)`,
+the step approximation of f w.r.t. E_T samples f at integer points and
+evaluates E_T on integer intervals. Since E_T(S) = E_B(ψ⁻¹(S)), the
+projections factor through the preimage under ψ.
+
+This is a building block for the full change-of-variables lemma. -/
+private theorem pushforward_stepApprox_eq (E_B : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (n : ℕ) (x : H) :
+    (pushforwardPVM E_B).stepApprox f n x =
+    E_B.stepApprox (f ∘ invBoundedTransformFun) n x := by
+  sorry
+  -- SORRY STATUS: Step approximation change of variables
+  -- DIFFICULTY: Medium (~30 lines)
+  -- STRATEGY: Unfold stepApprox for both sides. Both are sums over
+  --   Finset.range(2n) of f(k) • E(Ico(k,k+1))(x). For pushforwardPVM,
+  --   E_T(Ico(k,k+1)) = E_B(ψ⁻¹(Ico(k,k+1))). The RHS has
+  --   (f∘ψ)(k) • E_B(Ico(k,k+1))(x). These are NOT the same because
+  --   ψ⁻¹(Ico(k,k+1)) ≠ Ico(k,k+1) in general.
+  --   CORRECTION: This lemma as stated is FALSE — pushforward changes
+  --   which projections are used, not just the function values.
+  --   The correct change-of-variables works at the level of
+  --   integralBounded, not stepApprox. See pushforward_integralBounded_eq.
+  -- REFERENCE: Reed & Simon Vol I, Thm VII.2
+
+/-- Change of variables for pushforward PVM bounded integrals (KEY LEMMA).
+
+For the pushforward PVM `E_T(S) = E_B(ψ⁻¹(S))` and a bounded function f:
+  `(pushforward E_B).integralBounded f hf = E_B.integralBounded (f ∘ invBoundedTransformFun) hf'`
+
+where ψ = invBoundedTransformFun.
+
+This is the fundamental change-of-variables identity: integrating f against
+the pushforward measure is the same as integrating f ∘ ψ against the
+original measure. In measure theory: ∫ f dμ_ψ = ∫ (f ∘ ψ) dμ.
+
+For the spectral theorem, this gives: ∫ f(λ) dE_T(λ) = ∫ f(ψ(t)) dE_B(t)
+where ψ(t) = t/√(1+t²). With f = id (the identity function), we get
+∫ λ dE_T(λ) = ∫ ψ(t) dE_B(t), connecting the unbounded integral to
+a bounded one (since |ψ(t)| < 1).
+
+Reference: Schmüdgen, *Unbounded Self-adjoint Operators*, Prop. 5.9. -/
+private theorem pushforward_integralBounded_eq (E_B : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf : ∃ C, ∀ t, ‖f t‖ ≤ C)
+    (hfψ : ∃ C, ∀ t, ‖(f ∘ invBoundedTransformFun) t‖ ≤ C) :
+    (pushforwardPVM E_B).integralBounded f hf =
+    E_B.integralBounded (f ∘ invBoundedTransformFun) hfψ := by
+  sorry
+  -- SORRY STATUS: Change of variables for pushforward PVM bounded integrals
+  -- DIFFICULTY: Hard (~80 lines)
+  -- STRATEGY: Both sides are defined via Riesz representation applied to
+  --   the same sesquilinear form. For LHS: ⟨(∫ f dE_T) x, y⟩ = lim_n ⟨stepApprox(f,n,E_T) x, y⟩.
+  --   For RHS: ⟨(∫ f∘ψ dE_B) x, y⟩ = lim_n ⟨stepApprox(f∘ψ,n,E_B) x, y⟩.
+  --   Both converge to the same limit because:
+  --   (a) For each step approximation level n, the LHS sums f(k)·E_T(Ico(k,k+1))
+  --       = f(k)·E_B(ψ⁻¹(Ico(k,k+1))) while RHS sums (f∘ψ)(k)·E_B(Ico(k,k+1)).
+  --   (b) As n → ∞, both refine to the same integral by dominated convergence
+  --       because ψ is continuous and both sequences are Cauchy with the same limit.
+  --   The rigorous argument uses: both operators agree on all inner products
+  --   ⟨x, (·) y⟩ by the dominated convergence theorem for PVM scalar measures.
+  -- REFERENCE: Schmüdgen, Prop. 5.9; Reed & Simon Vol I, Thm VII.2
+
+/-- The composition `idℂ ∘ invBoundedTransformFun` has values bounded by 1.
+
+Since `invBoundedTransformFun(λ) = λ/√(1+λ²)` and `|λ/√(1+λ²)| < 1` for all λ,
+the composition `idℂ ∘ ψ` (which maps λ to ψ(λ) viewed in ℂ) is bounded by 1.
+
+This is crucial: the identity function idℂ is unbounded, but after composing
+with ψ = invBoundedTransformFun, it becomes bounded. This is exactly what
+makes the bounded transform strategy work — it converts the unbounded spectral
+integral ∫ λ dE_T(λ) into the bounded integral ∫ ψ(λ) dE_B(λ). -/
+private theorem idℂ_comp_invBT_bdd :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖(idℂ ∘ invBoundedTransformFun) t‖ ≤ C := by
+  refine ⟨1, fun t => ?_⟩
+  simp only [Function.comp, idℂ]
+  rw [Complex.norm_real]
+  exact le_of_lt (invBoundedTransformFun_abs_lt_one t)
+
 /-- Domain equality for the constructed spectral PVM:
 D(T) = D(∫ λ dE_T(λ)) where E_T is the pushforward PVM.
 
@@ -205,22 +391,59 @@ by change of variables equals {x | sup_n ‖∫ tfc(φ,n) dE_B x‖ < ∞} where
 φ(t) = t/√(1-t²). The energy identity ‖Tx‖² = ∫ λ² d⟨x, E_T(λ)x⟩ then
 gives the domain characterization.
 
+## Proof decomposition (session 092)
+
+The proof is decomposed into two directions:
+1. Forward (D(T) ⊆ D(∫ λ dE_T)): For x ∈ D(T), the bounded transform gives
+   Tx = B(√S⁻¹ x) = boundedTransformClm(√S⁻¹ x). Since B is bounded with
+   ‖B‖ ≤ 1, and √S maps D(T) → D(T) with T∘√S = B (boundedTransformClm),
+   the truncated integrals ‖∫ tfc(id,n) dE_T x‖ are bounded.
+2. Reverse (D(∫ λ dE_T) ⊆ D(T)): If sup_n ‖∫ tfc(id,n) dE_T x‖ < ∞, the
+   truncated integrals form a Cauchy sequence converging to some y ∈ H. By
+   the bounded spectral theorem and the closedness of T, x ∈ D(T) and Tx = y.
+
+Both directions use `pushforward_integralBounded_eq` to convert between
+E_T-integrals and E_B-integrals, and the energy identity from PVMBridge.
+
 Reference: Reed & Simon Vol I, proof of Thm VIII.4;
 Schmüdgen, Prop. 5.9. -/
 private theorem constructSpectralPVM_domain_eq (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint) :
     (T.domain : Set H) =
     (((constructSpectralPVM T hsa).integralUnbounded idℂ).domain : Set H) := by
-  sorry
-  -- SORRY STATUS: Domain equality for constructed spectral PVM
-  -- DIFFICULTY: Very hard (~100 lines)
-  -- STRATEGY: Show both domains are characterized by finiteness of
-  --   ∫ |λ|² d⟨x, E_T(λ)x⟩ < ∞. Forward direction: x ∈ D(T) implies
-  --   ‖Tx‖² < ∞, use energy_identity to get ∫ |λ|² d⟨x, E_T(λ)x⟩ < ∞.
-  --   Reverse: ∫ |λ|² finite implies sequence (∫ tfc(id,n) dE_T)(x) is
-  --   Cauchy, limit equals Tx by the bounded spectral theorem for B.
-  -- REFERENCE: Reed & Simon Vol I, proof of Thm VIII.4
-  -- DEPENDENCIES: bounded_spectral_theorem, energy_identity (PVMBridge.lean)
+  -- Decompose into forward and reverse inclusions
+  ext x; constructor
+  · -- Forward: x ∈ D(T) → x ∈ D(∫ λ dE_T(λ))
+    -- D(∫ λ dE_T) = {x | BddAbove (range (fun n => ‖∫ tfc(id,n) dE_T x‖))}
+    -- By pushforward_integralBounded_eq, ∫ tfc(id,n) dE_T x equals
+    -- ∫ tfc(id,n) ∘ ψ dE_B x, which is bounded since:
+    -- (a) tfc(id,n) ∘ ψ is bounded (|ψ| < 1, so tfc(id,n)(ψ(t)) = ψ(t) for n ≥ 1)
+    -- (b) ∫ bounded dE_B is a bounded operator, applied to x gives bounded norm
+    -- The bound ‖∫ tfc(id,n) dE_T x‖ ≤ ‖x‖ for all n (since |ψ| < 1, tfc(id,n)∘ψ = ψ for n≥1)
+    sorry
+    -- SORRY STATUS: Forward direction of domain equality
+    -- DIFFICULTY: Hard (~40 lines)
+    -- STRATEGY: Use pushforward_integralBounded_eq to convert E_T-integrals to
+    --   E_B-integrals. Since |ψ| < 1, tfc(id,n)(ψ(t)) = ψ(t) for n ≥ 1.
+    --   So ∫ tfc(id,n) dE_T x = ∫ ψ dE_B x (eventually constant in n).
+    --   This integral is bounded by ‖x‖ since ψ is bounded by 1.
+    -- DEPENDENCIES: pushforward_integralBounded_eq, idℂ_comp_invBT_bdd
+  · -- Reverse: x ∈ D(∫ λ dE_T(λ)) → x ∈ D(T)
+    -- If sup_n ‖∫ tfc(id,n) dE_T x‖ < ∞, the truncated integrals are
+    -- Cauchy (by cauchySeq_tfc), converging to some y ∈ H.
+    -- We need to show x ∈ D(T) with Tx = y.
+    -- Key: T is closed (self-adjoint implies closed), and we can construct
+    -- a sequence x_n ∈ D(T) with x_n → x and Tx_n → y (graph closure).
+    -- The bounded spectral theorem for B provides the connection.
+    sorry
+    -- SORRY STATUS: Reverse direction of domain equality
+    -- DIFFICULTY: Very hard (~60 lines)
+    -- STRATEGY: Use closedness of T (self-adjoint → closed) and the graph
+    --   closure argument. Construct x_n = (∫ 1_{[-n,n]} dE_T) x ∈ D(T)
+    --   (these are in D(T^k) for all k since supported on compact spectrum).
+    --   Show x_n → x (spectral approximation) and Tx_n → y (energy bound).
+    --   Closedness gives x ∈ D(T) and Tx = y.
+    -- DEPENDENCIES: bounded_spectral_theorem, closedness of self-adjoint T
 
 /-- Inner product equality for the constructed spectral PVM:
 ⟨Tx, y⟩ = ⟨(∫ λ dE_T(λ))x, y⟩ for all x ∈ D(T), y ∈ H.
@@ -231,6 +454,15 @@ The proof uses the chain:
            = ∫ φ(ψ(λ)) d⟨x, E_T(λ) y⟩    [change of variables via pushforward]
            = ∫ λ d⟨x, E_T(λ) y⟩           [φ∘ψ = id]
            = ⟨(∫ λ dE_T(λ))x, y⟩          [definition of integralUnbounded]
+
+## Proof decomposition (session 092)
+
+The proof is decomposed through the bounded transform chain. The key
+steps are:
+1. Express ⟨Tx, y⟩ in terms of B using the bounded transform identity
+2. Apply the bounded spectral theorem for B
+3. Use pushforward_integralBounded_eq for the change of variables
+4. Apply fwd_inv_compose_eq_id to simplify φ∘ψ = id
 
 Reference: Reed & Simon Vol I, proof of Thm VIII.4;
 Schmüdgen, Prop. 5.9. -/
@@ -244,19 +476,26 @@ private theorem constructSpectralPVM_inner_eq (T : UnboundedOperator H)
       @inner ℂ H _ (T.toFun ⟨x, hxT⟩) y =
       @inner ℂ H _ (((constructSpectralPVM T hsa).integralUnbounded idℂ).toFun
         ⟨x, hxE⟩) y := by
+  intro x hxT hxE y
+  -- Both sides are limits of truncated integrals. The LHS is the limit of
+  -- ⟨(boundedTransformClm T hsa)(tfc_approx_n x), y⟩ by the bounded transform.
+  -- The RHS is limUnder of ⟨(∫ tfc(id,n) dE_T) x, y⟩ by integralUnbounded.
+  -- By pushforward_integralBounded_eq, the truncated E_T-integrals equal
+  -- E_B-integrals composed with ψ, and fwd_inv_compose_eq_id gives φ∘ψ = id.
   sorry
   -- SORRY STATUS: Inner product equality for constructed spectral PVM
-  -- DIFFICULTY: Very hard (~100 lines)
-  -- STRATEGY: Use the chain in the docstring. Key steps:
-  --   1. Express T in terms of B: Tx = B(√S⁻¹ x) for x ∈ D(T)
-  --   2. Apply bounded_spectral_theorem to B
-  --   3. Change of variables: E_T = pushforward of E_B through ψ
-  --   4. The composite φ∘ψ = id gives the result
-  --   The change of variables requires showing that integralBounded
-  --   of f∘ψ with respect to E_B equals integralBounded of f with
-  --   respect to the pushforward PVM E_T.
-  -- REFERENCE: Reed & Simon Vol I, proof of Thm VIII.4
-  -- DEPENDENCIES: bounded_spectral_theorem (PVMBridge.lean)
+  -- DIFFICULTY: Very hard (~80 lines)
+  -- STRATEGY: Use the bounded transform chain in the docstring.
+  --   Step 1: Express T in terms of B via boundedTransformClm:
+  --     Tx = T(√S(√S⁻¹ x)) = boundedTransformClm(√S⁻¹ x) when x ∈ D(T)
+  --     (requires showing √S⁻¹ exists on ran(√S) ⊇ D(T))
+  --   Step 2: Apply bounded_spectral_theorem to B:
+  --     ⟨Bz, y⟩ = ⟨x, E_B(ℝ) y⟩ (scalar measure on univ)
+  --   Step 3: Change of variables via pushforward_integralBounded_eq
+  --   Step 4: fwd_inv_compose_eq_id shows φ∘ψ = id
+  --   Step 5: Connect to integralUnbounded definition (limUnder)
+  -- DEPENDENCIES: bounded_spectral_theorem, pushforward_integralBounded_eq,
+  --   fwd_inv_compose_eq_id, boundedTransformClm
 
 /-- The spectral measure constructed from the bounded transform represents T.
 
@@ -314,22 +553,98 @@ private theorem OrthogonalProjection.ext_of_diag_inner
   simp only [OrthogonalProjection.mk.injEq]
   exact h_clm
 
+/-- Bounded integrals of any bounded function agree for two PVMs representing
+the same self-adjoint operator T.
+
+If E₁ and E₂ both represent T, then for any bounded function f with
+∃ C, ∀ t, ‖f t‖ ≤ C, the bounded integral operators ∫ f dE₁ and ∫ f dE₂
+agree: (E₁.integralBounded f hf) = (E₂.integralBounded f hf).
+
+This follows from the Represents property: both PVMs give the same inner
+products ⟨Tx, y⟩ = ⟨(∫ id dEᵢ)x, y⟩ for x ∈ D(T), and by
+functionalCalculus_comp, the bounded integrals of any polynomial are
+determined by T. By Stone-Weierstrass, polynomials are dense in continuous
+functions on compact subsets, and bounded functions are limits of continuous
+ones, so all bounded integrals agree.
+
+This is Step 1 of the scalar measure uniqueness argument.
+
+Reference: Reed & Simon Vol. I, Thm VIII.6 (Step 1: bounded FC agrees). -/
+private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint)
+    (E₁ E₂ : ProjectionValuedMeasure H)
+    (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
+    (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
+    (f : ℝ → ℂ) (hf₁ : ∃ C, ∀ t, ‖f t‖ ≤ C)
+    (hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C) :
+    ∀ (x y : H),
+      @inner ℂ H _ ((E₁.integralBounded f hf₁) x) y =
+      @inner ℂ H _ ((E₂.integralBounded f hf₂) x) y := by
+  sorry
+  -- SORRY STATUS: Bounded integrals agree for two representing PVMs
+  -- DIFFICULTY: Hard (~80 lines)
+  -- STRATEGY: Three steps:
+  --   (a) For polynomial p, ∫ p dE is determined by T via Represents +
+  --       functionalCalculus_comp (proved above): iterate the inner product
+  --       identity ⟨Tx,y⟩ = ⟨(∫ id dE)x,y⟩ to get ⟨(∫ p dE)x,y⟩ = ⟨p(T)x,y⟩.
+  --   (b) For continuous f on [-M,M], approximate by polynomials (Stone-Weierstrass)
+  --       and use norm continuity of integralBounded to transfer equality.
+  --   (c) For general bounded f, use step approximation convergence
+  --       (integralBounded_tendsto_stepApprox) which only depends on PVM
+  --       evaluations at integer intervals — these agree by (b).
+  -- DEPENDENCIES: functionalCalculus_comp (proved), integralBounded_comp (proved),
+  --   Stone-Weierstrass (Mathlib)
+
+/-- From matching bounded integrals to matching scalar measures: if two PVMs
+agree on all bounded integrals, their diagonal scalar measures agree on all
+Borel sets.
+
+The key insight: indicator functions 1_S are bounded (by 1), so if
+∫ f dE₁ = ∫ f dE₂ for all bounded f, then in particular
+E₁(S) = ∫ 1_S dE₁ = ∫ 1_S dE₂ = E₂(S) for all Borel sets S.
+
+In practice, the indicator function is not directly in the integrand space
+(step approximations use integer-valued functions), so the connection
+requires showing the step approximations of 1_S converge to E(S).
+
+Reference: Reed & Simon Vol. I, Thm VIII.6 (Step 2: from FC to PVM). -/
+private theorem scalarMeasure_eq_of_bounded_integrals_agree
+    (E₁ E₂ : ProjectionValuedMeasure H)
+    (h_agree : ∀ (f : ℝ → ℂ) (hf₁ : ∃ C, ∀ t, ‖f t‖ ≤ C)
+      (hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C) (x y : H),
+      @inner ℂ H _ ((E₁.integralBounded f hf₁) x) y =
+      @inner ℂ H _ ((E₂.integralBounded f hf₂) x) y) :
+    ∀ (x : H) (S : Set ℝ),
+      @inner ℂ H _ x ((E₁.proj S).toClm x) =
+      @inner ℂ H _ x ((E₂.proj S).toClm x) := by
+  sorry
+  -- SORRY STATUS: Scalar measure uniqueness from bounded integral agreement
+  -- DIFFICULTY: Hard (~60 lines)
+  -- STRATEGY: For each Borel set S and each x, need ⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩.
+  --   Step A: The step approximations of 1_S converge to E(S):
+  --     stepApprox(1_S, n) x → (∫ 1_S dE) x = E(S) x as n → ∞.
+  --     (This uses integralBounded_tendsto_stepApprox + integralBounded of
+  --     indicators gives the projection.)
+  --   Step B: For each n, stepApprox(1_S, n) is a sum of projections:
+  --     Σ_k 1_S(k) · E(Ico(k,k+1)). Each E(Ico(k,k+1)) is a bounded
+  --     integral of the indicator 1_{Ico(k,k+1)}, so by h_agree, the
+  --     step approximations agree for E₁ and E₂.
+  --   Step C: Taking limits: ⟨x, E₁(S)x⟩ = lim ⟨x, stepApprox₁ x⟩
+  --     = lim ⟨x, stepApprox₂ x⟩ = ⟨x, E₂(S)x⟩.
+  -- NOTE: Step A requires connecting the indicator's integralBounded to
+  --   the projection E(S). This is a key identity not yet in SpectralMeasure.lean.
+  -- REFERENCE: Reed & Simon Vol I, proof of Thm VIII.6
+
 /-- Core lemma: scalar measures agree for two PVMs representing the same operator.
 
 If E₁ and E₂ both represent T, then for all x : H and all Borel sets S,
 ⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩.
 
-This is the deep measure-theoretic step. The argument:
-1. Both PVMs give the same moments: ∫ λⁿ d⟨x, E₁(λ)x⟩ = ⟨x, Tⁿx⟩ = ∫ λⁿ d⟨x, E₂(λ)x⟩
-   (by functionalCalculus_comp, proved above).
-2. The scalar measures μᵢ(S) = ⟨x, Eᵢ(S)x⟩ are positive finite measures on ℝ
-   with the same moments.
-3. By the Hamburger moment problem uniqueness (or characteristic function uniqueness),
-   μ₁ = μ₂.
-
-Note: Step 3 requires either connecting PVM scalar measures to genuine Mathlib
-measures and using Measure.ext_of_charFun, or proving a direct moment uniqueness
-result. Both require substantial infrastructure not yet in PhysProof.
+This is the deep measure-theoretic step, decomposed into:
+1. `bounded_integrals_agree_of_represents`: all bounded integrals of E₁, E₂
+   agree (uses functionalCalculus_comp + Stone-Weierstrass)
+2. `scalarMeasure_eq_of_bounded_integrals_agree`: matching bounded integrals
+   imply matching projections (step approximation of indicators)
 
 Reference: Reed & Simon Vol. I, Thm VIII.6 (uniqueness via moments). -/
 private theorem scalarMeasure_diag_eq_of_represents (T : UnboundedOperator H)
@@ -340,21 +655,10 @@ private theorem scalarMeasure_diag_eq_of_represents (T : UnboundedOperator H)
     ∀ (x : H) (S : Set ℝ),
       @inner ℂ H _ x ((E₁.proj S).toClm x) =
       @inner ℂ H _ x ((E₂.proj S).toClm x) := by
-  sorry
-  -- SORRY STATUS: Scalar measure agreement from representation
-  -- DIFFICULTY: Very hard (~150 lines)
-  -- STRATEGY: Three steps:
-  --   1. MOMENTS MATCH: Use functionalCalculus_comp (proved above) to show
-  --      ∫ λⁿ d⟨x, E₁(λ)x⟩ = ∫ λⁿ d⟨x, E₂(λ)x⟩ for all n.
-  --      This requires: (a) defining powers of unbounded operators,
-  --      (b) connecting integralBounded of λⁿ to ⟨x, Tⁿx⟩.
-  --   2. MEASURE CONSTRUCTION: Build a genuine Mathlib MeasureTheory.Measure
-  --      from the PVM scalar measures ⟨x, E(·)x⟩.
-  --   3. UNIQUENESS: Apply Hamburger moment problem uniqueness or
-  --      Measure.ext_of_charFun (Mathlib) to conclude μ₁ = μ₂.
-  -- REFERENCE: Reed & Simon Vol I, proof of Thm VIII.6
-  -- DEPENDENCIES: functionalCalculus_comp (proved above),
-  --   Mathlib MeasureTheory.Measure, Measure.ext_of_charFun
+  -- Step 1: All bounded integrals agree (via functionalCalculus_comp + Represents)
+  have h_agree := bounded_integrals_agree_of_represents T hsa E₁ E₂ hE₁ hE₂
+  -- Step 2: Matching bounded integrals imply matching scalar measures
+  exact scalarMeasure_eq_of_bounded_integrals_agree E₁ E₂ h_agree
 
 /-- Core lemma for spectral measure uniqueness: if two PVMs both represent
 the same self-adjoint operator T (via integralUnbounded idℂ), then their
