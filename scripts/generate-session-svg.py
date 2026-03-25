@@ -359,10 +359,10 @@ def generate_svg(info: dict) -> str:
   </text>
 
   <!-- Interactive popup explainer (click "?" to show, click popup to dismiss) -->
-  <g class="svg-popup-btn" onclick="var p=this.parentNode.querySelector('.svg-popup');p.classList.toggle('show')" transform="translate(862, 472)">
-    <circle cx="0" cy="0" r="14" fill="#10122a" stroke="{accent}" stroke-width="1.5" opacity="0.85"/>
-    <circle cx="0" cy="0" r="14" fill="none" stroke="{accent}" stroke-width="4" opacity="0.15" filter="url(#glow5)"/>
-    <text x="0" y="5" text-anchor="middle" font-family="serif" font-size="15" fill="{accent}" font-weight="bold">?</text>
+  <g class="svg-popup-btn" onclick="var p=this.parentNode.querySelector('.svg-popup');p.classList.toggle('show')" transform="translate(875, 25)">
+    <circle cx="0" cy="0" r="16" fill="#0e1028" stroke="{accent}" stroke-width="1.5" opacity="0.9"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="{accent}" stroke-width="5" opacity="0.2" filter="url(#glow5)"/>
+    <text x="0" y="6" text-anchor="middle" font-family="serif" font-size="17" fill="{accent}" font-weight="bold">?</text>
   </g>
   <g class="svg-popup" transform="translate(450, 250)" onclick="this.classList.remove('show')">
     <rect x="-195" y="-115" width="390" height="230" rx="12" fill="#0a0c1e" stroke="{accent}" stroke-width="1" opacity="0.95"/>
