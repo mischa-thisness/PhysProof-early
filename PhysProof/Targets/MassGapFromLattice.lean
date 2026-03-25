@@ -7,7 +7,7 @@ blocks: ym_mass_gap
 blockedBy:
 desc: Lattice approach to proving the Yang-Mills mass gap via discrete approximation
 relevance: One of the main attack strategies: prove the mass gap on a finite lattice, then take the continuum limit. Wilson's lattice gauge theory provides a non-perturbative definition.
-diffRationale: Hard. 7 open sorrys. transferMatrix is now a genuine Bochner integral kernel (sorry confined to temporalPlaquetteAction). temporalPlaquetteHolonomy is sorry-free group algebra. Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. lattice_massGap_uniform is the KEY unsolved part.
+diffRationale: Hard. 6 open sorrys. transferMatrix is a genuine Bochner integral kernel (temporalPlaquetteAction now sorry-free). temporalPlaquetteHolonomy is sorry-free group algebra. Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. lattice_massGap_uniform is the KEY unsolved part.
 integrity: 45
 findings: 0
 contagion: 0
@@ -53,7 +53,7 @@ proceeds as follows:
 * `PhysProof.wilsonAction` -- the Wilson plaquette action
 * `PhysProof.TimesliceHilbert` -- L^2(G^{spatial links}, Haar) = functions on spatial configs
 * `PhysProof.temporalPlaquetteHolonomy` -- V(x)·U'(x,i)·V(x+ê_i)⁻¹·U(x,i)⁻¹ (sorry-free)
-* `PhysProof.transferMatrix` -- Bochner integral kernel operator (sorry in temporalPlaquetteAction)
+* `PhysProof.transferMatrix` -- Bochner integral kernel operator (temporalPlaquetteAction now sorry-free)
 * `PhysProof.latticeHamiltonian` -- H = -(1/a) log T
 
 ## Key theorems
@@ -289,31 +289,23 @@ theorem plaquetteHolonomy_one {G : Type*} [Group G] {N : ℕ}
     of G, which depends on the specific Lie group (dim of fund. rep).
 
     **Construction:** The plaquette holonomies are computed by
-    `temporalPlaquetteHolonomy` (no sorry). The sorry is ONLY in the trace
-    function `Tr : G → ℝ`, which requires a matrix representation of G.
-    The formula would be:
-      S_temporal = Σ_{x, i} (1 - (1/n) Re Tr(temporalPlaquetteHolonomy U U' V x i))
+    `temporalPlaquetteHolonomy` (sorry-free). The trace function `Tr : G → ℝ`
+    and the dimension `n` of the fundamental representation are passed as
+    parameters (matching the pattern of `wilsonAction`).
+    For SU(n), `trace` is Re(matrix trace of the defining rep).
+    The formula is:
+      S_temporal = β · Σ_{x, i} (1 - (1/n) trace(temporalPlaquetteHolonomy U U' V x i))
 
     **Reference:** Creutz, Quarks, Gluons and Lattices, Ch. 8, Eqs. (8.3)-(8.5);
     Kogut & Susskind, Phys. Rev. D 11 (1975) -/
 noncomputable def temporalPlaquetteAction {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]
     [CompactSimpleLieGroup G] {N : ℕ} (_β : ℝ)
+    (trace : G → ℝ) (n : ℕ)
     (_U_spatial _U'_spatial : SpatialGaugeConfig G N)
     (_V_temporal : SpatialSite N → G) : ℝ :=
-  sorry
-  -- SORRY STATUS: Temporal plaquette action for Wilson transfer matrix
-  -- DIFFICULTY: Medium (given a trace function)
-  -- STRATEGY: The holonomies are already computed by temporalPlaquetteHolonomy.
-  --   What remains is to evaluate the trace. The definition would be:
-  --     _β * ∑ x : SpatialSite N, ∑ i : Fin 3,
-  --       (1 - (1 / (n : ℝ)) * trace (temporalPlaquetteHolonomy _U_spatial _U'_spatial _V_temporal x i))
-  --   The key missing ingredient is Tr : G → ℝ in the fundamental representation.
-  --   For SU(n), this is Re(matrix trace of the defining rep).
-  --   Requires: A representation theory module providing trace for compact
-  --   simple Lie groups (Representations.lean has the structure but not the
-  --   trace function for the abstract CompactSimpleLieGroup typeclass).
-  -- REFERENCE: Wilson (1974); Creutz, Ch. 8
+  _β * ∑ x : SpatialSite N, ∑ i : Fin 3,
+    (1 - (1 / (n : ℝ)) * trace (temporalPlaquetteHolonomy _U_spatial _U'_spatial _V_temporal x i))
 
 /-- The transfer matrix T for the Wilson action.
 
@@ -345,7 +337,7 @@ noncomputable def temporalPlaquetteAction {G : Type*}
 noncomputable def transferMatrix {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]
     [CompactSimpleLieGroup G]
-    {N : ℕ} (_β : ℝ) :
+    {N : ℕ} (_β : ℝ) (trace : G → ℝ) (n : ℕ) :
     TimesliceHilbert G N → TimesliceHilbert G N :=
   fun ψ U =>
     -- Equip G with its Borel sigma-algebra and Haar measure
@@ -362,13 +354,13 @@ noncomputable def transferMatrix {G : Type*}
     -- The outer integral applies this kernel to ψ.
     ∫ (U' : SpatialGaugeConfig G N),
       (∫ (V : SpatialSite N → G),
-        Complex.exp (-((_β : ℂ) * ↑(temporalPlaquetteAction _β U U' V)))
+        Complex.exp (-((_β : ℂ) * ↑(temporalPlaquetteAction _β trace n U U' V)))
       ∂μ_temporal) * ψ U'
     ∂μ_spatial
-  -- The transfer matrix is now a genuine integral kernel operator:
+  -- The transfer matrix is a genuine integral kernel operator:
   --   T = ∫∫ exp(-S_temporal) ψ dμ_temporal dμ_spatial
-  -- The remaining sorry is confined to `temporalPlaquetteAction` — the
-  -- real-valued function computing the temporal Wilson plaquette action.
+  -- temporalPlaquetteAction is now sorry-free — it computes the Wilson
+  -- plaquette action using the trace in the fundamental representation.
   -- All integration structure (Haar measure, Bochner integral, product
   -- measure) is genuine Lean4/Mathlib.
 
@@ -701,7 +693,8 @@ assert_no_sorry shiftSpatialSite
 assert_no_sorry temporalPlaquetteHolonomy
 assert_no_sorry temporalPlaquetteHolonomy_one
 assert_no_sorry plaquetteHolonomy_one
--- transferMatrix is a genuine Bochner integral (sorry only in temporalPlaquetteAction)
+assert_no_sorry temporalPlaquetteAction
+-- transferMatrix is a genuine Bochner integral (temporalPlaquetteAction now sorry-free)
 -- latticeHamiltonian and latticeMassGap transitively depend on sorry'd infrastructure
 end PhysProof
 -- ============================================================
