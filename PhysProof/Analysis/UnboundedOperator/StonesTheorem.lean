@@ -1462,15 +1462,24 @@ theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective
     exact h_int
   -- === STEP 2: F(T) → w₀ as T → ∞ ===
   have hF_lim : ∃ w₀ : H, Filter.Tendsto F Filter.atTop (nhds w₀) := by
-    -- F is Cauchy: ‖F(b)-F(a)‖ = ‖∫_a^b f‖ ≤ (e^{-a}-e^{-b})‖z‖ → 0
-    -- Uses: ‖f(s)‖ = e^{-s}‖z‖ (by unitarity), e^{-N} → 0,
-    --   cauchySeq_tendsto_of_complete, interval integral bound
-    sorry
-    -- SORRY STATUS: Cauchy convergence of resolvent integral
-    -- DIFFICULTY: medium (~40 lines of integral bounds)
-    -- STRATEGY: CauchySeq via Metric.cauchySeq_iff', integral_mono_on for
-    --   e^{-s}‖z‖ ≤ e^{-N}‖z‖ on [N,n], exp(-N) → 0 as N → ∞
-    -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
+    -- Strategy: show f is IntegrableOn (Ioi 0), then apply
+    -- intervalIntegral_tendsto_integral_Ioi to get F(T) → ∫_{Ioi 0} f.
+    -- The norm bound ‖f(s)‖ = e^{-s}‖z‖ (by unitarity of U(s)) gives integrability
+    -- since e^{-s} is integrable on (0,∞).
+    have hf_norm : ∀ s : ℝ, ‖f s‖ = Real.exp (-s) * ‖z‖ := by
+      intro s
+      simp only [hf_def, norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
+      rw [(G.U s).norm_apply z]
+    -- Integrability of f on (0, ∞) via norm bound
+    have hf_integrableOn : MeasureTheory.IntegrableOn f (Set.Ioi 0) := by
+      apply MeasureTheory.Integrable.mono'
+        ((exp_neg_integrableOn_Ioi 0 one_pos).mul_const ‖z‖)
+        hf_cont.aestronglyMeasurable.restrict
+      filter_upwards with s
+      rw [hf_norm]
+      simp only [neg_mul, one_mul, le_refl]
+    exact ⟨∫ x in Set.Ioi 0, f x, MeasureTheory.intervalIntegral_tendsto_integral_Ioi
+      0 hf_integrableOn Filter.tendsto_id⟩
   obtain ⟨w₀, hw₀⟩ := hF_lim
   -- === STEP 3: Domain membership and generator value ===
   -- U(t)w₀ = e^t w₀ - e^t F(t) (take T→∞ in hUF)
@@ -1609,24 +1618,87 @@ theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective
     strong_continuity := by
       intro x; exact (G.strong_continuity x).comp continuous_neg
   }
-  -- The generator of G' is -G.generator
-  -- G'(t)x = G(-t)x, so (G'(t)x - x)/(it) = (G(-t)x - x)/(it)
-  -- Set s = -t: = (G(s)x - x)/(i(-s)) = -(G(s)x - x)/(is) → -G.gen(x)
-  -- This means: D(G'.gen) = D(G.gen) and G'.gen = -G.gen
-  -- Hence: G'.gen.shiftByScalar(-I) = -G.gen - (-I) = -(G.gen + I) ... hmm
-  -- Actually: G'.gen.shiftByScalar(-I)(x) = G'.gen(x) - (-I)x = -G.gen(x) + Ix
-  --         = -(G.gen(x) - Ix) = -G.gen.shiftByScalar(I)(x)
-  -- So surjectivity of G'.gen.shiftByScalar(-I) gives surjectivity of G.gen.shiftByScalar(I)
-  sorry
-  -- SORRY STATUS: Range(G-iI)=H for unitary group generator
-  -- DIFFICULTY: medium (~50 lines, uses generator_shiftByScalarI_surjective)
-  -- STRATEGY: Apply shiftByScalarI_surjective to the time-reversed group G'(t) = G(-t).
-  --   1. G' is a strongly continuous unitary group (proved inline above)
-  --   2. G'.generator = -G.generator (domain equality + negation of limit)
-  --   3. G'.gen.shiftByScalar(-I) = -G.gen.shiftByScalar(I)
-  --   4. Surjectivity of G'.gen.shiftByScalar(-I) (from step 1 + the I-surjective thm)
-  --      implies surjectivity of G.gen.shiftByScalar(I)
-  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
+  -- Step 1: G'.gen.shiftByScalar(-I) is surjective
+  have hG'_surj := G'.generator_shiftByScalarI_surjective
+  -- Step 2: Negation maps the punctured neighborhood of 0 to itself
+  -- Neg.neg : ℝ → ℝ is continuous at 0, Neg.neg 0 = 0, and it maps {0}ᶜ into {0}ᶜ.
+  have hneg_tendsto : Filter.Tendsto (Neg.neg : ℝ → ℝ)
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) := by
+    refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
+    · have h := (continuous_neg.tendsto (0 : ℝ)).mono_left
+          (nhdsWithin_le_nhds (α := ℝ) (a := 0) (s := {0}ᶜ))
+      simp only [neg_zero] at h
+      exact h
+    · exact eventually_nhdsWithin_of_forall fun t ht => by
+        simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at ht ⊢
+        exact neg_ne_zero.mpr ht
+  -- Step 3: Domain transfer: D(G'.gen) → D(G.gen) with value negation
+  have hdom_transfer : ∀ (w : G'.generator.domain),
+      ∃ (hw_G : (↑w : H) ∈ G.generator.domain),
+      G.generator.toFun ⟨↑w, hw_G⟩ = -G'.generator.toFun w := by
+    intro ⟨w, hw⟩
+    obtain ⟨y', hy'⟩ := hw
+    have hy'_eq : G'.generator.toFun ⟨w, ⟨y', hy'⟩⟩ = y' :=
+      tendsto_nhds_unique (⟨y', hy'⟩ : w ∈ G'.generator.domain).choose_spec hy'
+    -- Key pointwise identity: G quotient at s = -(G' quotient at (-s))
+    -- because (sI)⁻¹ = -((-s)I)⁻¹ and G.U s = G'.U (-s)
+    set Q := fun (t : ℝ) => ((↑t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm w - w)
+    set Q' := fun (t : ℝ) => ((↑t : ℂ) * Complex.I)⁻¹ • ((G'.U t).toClm w - w)
+    -- G'.U (-s) = G.U s by definition of G'
+    have hGG' : ∀ s : ℝ, (G'.U (-s)).toClm w = (G.U s).toClm w := by
+      intro s; show (G.U (- -s)).toClm w = (G.U s).toClm w; rw [neg_neg]
+    have hpointwise : ∀ s : ℝ, Q s = -(Q' (-s)) := by
+      intro s
+      show ((↑s : ℂ) * Complex.I)⁻¹ • ((G.U s).toClm w - w) =
+        -(((↑(-s) : ℂ) * Complex.I)⁻¹ • ((G'.U (-s)).toClm w - w))
+      rw [hGG' s]
+      -- Now: ((sI)⁻¹) • v = -((-sI)⁻¹ • v)  where v = (G.U s).toClm w - w
+      -- Chain: ↑(-s) = -(↑s), then -(↑s)*I = -(↑s*I), then (-(↑s*I))⁻¹ = -((↑s*I)⁻¹),
+      -- then (-c)•v = -(c•v), so RHS = -(-(c•v)) = c•v = LHS.
+      rw [show (↑(-s) : ℂ) = -(↑s : ℂ) from Complex.ofReal_neg s]
+      rw [show -(↑s : ℂ) * Complex.I = -((↑s : ℂ) * Complex.I) from neg_mul _ _]
+      rw [show (-(((↑s : ℂ) * Complex.I)))⁻¹ = -(((↑s : ℂ) * Complex.I)⁻¹) from neg_inv.symm]
+      rw [show (-(((↑s : ℂ) * Complex.I)⁻¹)) • ((G.U s).toClm w - w) =
+          -(((↑s : ℂ) * Complex.I)⁻¹ • ((G.U s).toClm w - w)) from neg_smul _ _]
+      rw [neg_neg]
+    -- G' quotient at (-s) → y' (composing G' quotient with s ↦ -s)
+    have h1 : Filter.Tendsto (Q' ∘ Neg.neg)
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds y') :=
+      hy'.comp hneg_tendsto
+    -- So -(G' quotient at (-s)) → -y'
+    have h2 : Filter.Tendsto (fun s => -(Q' (-s)))
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds (-y')) :=
+      (continuous_neg.tendsto y').comp h1
+    -- By the pointwise identity, the G quotient converges to -y'
+    have hG_conv : Filter.Tendsto Q
+        (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds (-y')) :=
+      h2.congr (fun s => (hpointwise s).symm)
+    refine ⟨⟨-y', hG_conv⟩, ?_⟩
+    have hG_dom : w ∈ G.generator.domain := ⟨-y', hG_conv⟩
+    exact (tendsto_nhds_unique hG_dom.choose_spec hG_conv).trans (by rw [hy'_eq])
+  -- Step 4: Transfer surjectivity
+  intro z
+  obtain ⟨⟨w, hw'⟩, hpre⟩ := hG'_surj (-z)
+  obtain ⟨hw_G, hval_neg⟩ := hdom_transfer ⟨w, hw'⟩
+  refine ⟨⟨w, hw_G⟩, ?_⟩
+  simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at hpre ⊢
+  rw [hval_neg]
+  -- hpre : G'.gen(w) - (-I) • w = -z
+  -- Goal: -G'.gen(w) - I • w = z
+  -- Negate both sides of hpre and rearrange
+  have h1 : -(G'.generator.toFun ⟨w, hw'⟩ - (-Complex.I) • w) = -(-z) := congr_arg Neg.neg hpre
+  simp only [neg_sub, neg_neg, neg_smul] at h1
+  -- h1 should be: (-Complex.I) • w + -(G'.gen(w)) = z ... or similar
+  -- Let's try: -(a - b) = b - a, so -(-I•w) - (-G'.gen(w)) = z, i.e. I•w - G'.gen(w)
+  -- Actually, let me just use abel after establishing the right form
+  -- From hpre: G'.gen(w) = (-I) • w + (-z), so -G'.gen(w) = -(-I)•w + z = I•w + z
+  -- Then -G'.gen(w) - I•w = z. QED.
+  -- More directly:
+  have h2 : G'.generator.toFun ⟨w, hw'⟩ = (-Complex.I) • w + (-z) := by
+    have := sub_eq_iff_eq_add.mp hpre; rw [add_comm] at this; exact this
+  rw [h2]
+  simp only [neg_add, neg_neg, neg_smul]
+  abel
 
 /-- **Stone's Theorem (Reverse Direction).**
 
