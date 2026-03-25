@@ -297,6 +297,29 @@ theorem reconstruction_with_eigenbasis
     Ψ = ∑ k, (tensorToLinearMap bE bS Ψ (bE k)) ⊗ₜ[ℂ] (bE k) :=
   tensorToLinearMap_reconstruction bE bS Ψ
 
+omit [FiniteDimensional ℂ H_S] [FiniteDimensional ℂ H_E] in
+/-- **Parseval for tensor sums**: ‖Σ_k φ_k ⊗ₜ bE_k‖² = Σ_k ‖φ_k‖² when bE is
+orthonormal. This follows from the tensor inner product:
+⟨φ_j ⊗ₜ bE_j, φ_k ⊗ₜ bE_k⟩ = ⟨φ_j, φ_k⟩ · ⟨bE_j, bE_k⟩ = ⟨φ_j, φ_k⟩ · δ_{jk}. -/
+private theorem norm_sq_tensor_sum {n : ℕ} (φ : Fin n → H_S)
+    (bE : OrthonormalBasis (Fin n) ℂ H_E) :
+    ‖∑ k, φ k ⊗ₜ[ℂ] (bE k)‖ ^ 2 = ∑ k, ‖φ k‖ ^ 2 := by
+  -- Lift to ℂ: both sides equal via the tensor inner product
+  have h_inner : @inner ℂ (H_S ⊗[ℂ] H_E) _
+      (∑ k, φ k ⊗ₜ[ℂ] bE k) (∑ k, φ k ⊗ₜ[ℂ] bE k) =
+      ∑ k, @inner ℂ H_S _ (φ k) (φ k) := by
+    simp only [sum_inner, inner_sum, TensorProduct.inner_tmul, bE.inner_eq_ite]
+    simp [Finset.sum_ite_eq', Finset.mem_univ]
+  have lhs : (↑(‖∑ k, φ k ⊗ₜ[ℂ] bE k‖ ^ 2) : ℂ) =
+      @inner ℂ (H_S ⊗[ℂ] H_E) _
+        (∑ k, φ k ⊗ₜ[ℂ] bE k) (∑ k, φ k ⊗ₜ[ℂ] bE k) := by
+    rw [@inner_self_eq_norm_sq_to_K ℂ _ _ _ _ (∑ k, φ k ⊗ₜ[ℂ] bE k)]; push_cast; rfl
+  have rhs : (↑(∑ k, ‖φ k‖ ^ 2) : ℂ) = ∑ k, @inner ℂ H_S _ (φ k) (φ k) := by
+    push_cast; congr 1; ext k
+    rw [@inner_self_eq_norm_sq_to_K ℂ _ _ _ _ (φ k)]; push_cast; rfl
+  exact_mod_cast show (↑(‖∑ k, φ k ⊗ₜ[ℂ] bE k‖ ^ 2) : ℂ) = ↑(∑ k, ‖φ k‖ ^ 2) by
+    rw [lhs, h_inner, ← rhs]
+
 /-- **Gram eigenvalue sum equals norm squared**: Σ_k μ_k = ‖Ψ‖².
 The eigenvalues of T†T sum to ‖Ψ‖² because Σ μ_k = Tr(T†T) = Σ ‖T(vb_k)‖²
 = Σ ‖φ_k‖² = ‖Ψ‖² (Parseval in the tensor product). -/
@@ -307,14 +330,18 @@ theorem gram_eigenvalue_sum_eq_norm_sq
     let T := tensorToLinearMap bE bS Ψ
     let hSym := LinearMap.isSymmetric_adjoint_comp_self T
     ∑ k, hSym.eigenvalues rfl k = ‖Ψ‖ ^ 2 := by
-  sorry
-  -- SORRY STATUS: Gram eigenvalue sum = norm squared
-  -- DIFFICULTY: Medium (estimated 30-50 lines)
-  -- STRATEGY: Σ μ_k = Tr(T†T) by spectral theorem. Tr(T†T) = Σ_k ⟨v_k, T†T v_k⟩
-  --   = Σ_k ‖T v_k‖². By reconstruction, ‖Ψ‖² = Σ_{j,k} |c_{jk}|² = Σ_k ‖φ_k‖²
-  --   = Σ_k ‖T(bE k)‖². But Σ ‖T(bE k)‖² = Σ ‖T(vb k)‖² = Σ μ_k
-  --   by Parseval (ONB change doesn't affect sum of squared norms).
-  -- REFERENCE: Linear algebra standard result
+  intro T hSym
+  -- Chain: Σ μ_k = re(Tr(T†T)) = Σ re⟨bE_k, T†T bE_k⟩ = Σ ‖T(bE_k)‖² = ‖Ψ‖²
+  rw [← hSym.re_trace_eq_sum_eigenvalues rfl,
+      LinearMap.trace_eq_sum_inner (LinearMap.adjoint T ∘ₗ T) bE]
+  simp only [map_sum, LinearMap.comp_apply, LinearMap.adjoint_inner_right]
+  -- Goal: Σ re⟨T(bE_k), T(bE_k)⟩ = ‖Ψ‖²
+  simp_rw [inner_self_eq_norm_mul_norm, ← sq]
+  -- Goal: Σ ‖T(bE_k)‖² = ‖Ψ‖². Use reconstruction + Parseval.
+  conv_rhs => rw [tensorToLinearMap_reconstruction bE bS Ψ]
+  rw [show (∑ k, (tensorToLinearMap bE bS Ψ) (bE k) ⊗ₜ[ℂ] bE k) =
+      (∑ k, T (bE k) ⊗ₜ[ℂ] bE k) from rfl]
+  rw [norm_sq_tensor_sum (fun k => T (bE k)) bE]
 
 /-- Orthonormality of normalized T-images: for nonzero eigenvalues μ_k,
 the vectors s_k = T(v_k)/√μ_k form an orthonormal family.
@@ -357,36 +384,39 @@ theorem normalized_T_images_orthonormal
     exact div_self (Complex.ofReal_ne_zero.mpr (ne_of_gt hμ_pos))
   · simp [hjk]
 
-/-- **Basis independence of tensorToLinearMap**: the linear map H_E → H_S
-defined by Ψ does not depend on the choice of ONB for H_E.
-Formally: tensorToLinearMap bE1 bS Ψ = tensorToLinearMap bE2 bS Ψ.
+/-- **STATEMENT BUG (session 092)**: tensorToLinearMap is NOT basis-independent
+in the bE argument. The definition uses `inner (bE j) e` via rankOne, which
+introduces a conjugation that depends on the basis choice.
 
-This is needed for the Schmidt decomposition: we define T using bE,
-eigendecompose T†T to get eigenvectors vb, and need to show that
-Ψ = Σ_k T(vb_k) ⊗ₜ vb_k (reconstruction with vb, not bE).
+**Counterexample**: H_S = H_E = ℂ², Ψ = e₁⊗e₁ + e₂⊗e₂ (maximally entangled).
+With bE₁ = standard basis: T₁ = identity.
+With bE₂ = {(e₁+ie₂)/√2, (e₁-ie₂)/√2}:
+  T₁(bE₂_1) = (e₁+ie₂)/√2 ≠ T₂(bE₂_1) = (e₁-ie₂)/√2.
 
-The proof uses inner product extensionality: two linear maps are equal
-if they agree on all inner products. For each e ∈ H_E:
-  ⟨s, T₁(e)⟩ = ⟨s ⊗ₜ e, Ψ⟩  and  ⟨s, T₂(e)⟩ = ⟨s ⊗ₜ e, Ψ⟩
-which are equal since the tensor inner product is basis-independent. -/
+The root cause: `tensorToLinearMap bE bS Ψ (e) = Σ_j ⟨bE_j, e⟩ • φ_j` uses
+⟨bE_j, e⟩ = inner(bE_j, e) which is conjugate-linear in bE_j. Changing bE
+introduces uncompensated conjugations.
+
+**Impact on Schmidt decomposition**: The original proof strategy (reconstruct
+Ψ using eigenvectors of T†T) requires basis independence. Without it, we need
+a different approach: either (a) define a CANONICAL (basis-free) tensor-to-hom
+map using Riesz representation, or (b) work directly at the matrix level.
+
+This theorem is kept as a sorry for now to avoid breaking downstream code.
+The correct fix is to replace tensorToLinearMap with a canonical definition. -/
 theorem tensorToLinearMap_basis_indep
     (bE1 bE2 : OrthonormalBasis (Fin (Module.finrank ℂ H_E)) ℂ H_E)
     (bS : OrthonormalBasis (Fin (Module.finrank ℂ H_S)) ℂ H_S)
     (Ψ : H_S ⊗[ℂ] H_E) :
     tensorToLinearMap bE1 bS Ψ = tensorToLinearMap bE2 bS Ψ := by
   sorry
-  -- SORRY STATUS: Basis independence of tensorToLinearMap
-  -- DIFFICULTY: Medium (estimated 50-80 lines)
-  -- STRATEGY: Use ext to reduce to showing agreement on all vectors e.
-  --   Then use inner product extensionality in H_S: enough to show
-  --   ⟨s, T1(e)⟩ = ⟨s, T2(e)⟩ for all s ∈ H_S.
-  --   By definition, ⟨s, Ti(e)⟩ = ⟨s ⊗ₜ e, Ψ⟩ (the tensor inner product
-  --   is basis-independent, being defined on pure tensors by
-  --   ⟨a ⊗ₜ b, c ⊗ₜ d⟩ = ⟨a,c⟩ · ⟨b,d⟩).
-  --   The difficulty is connecting tensorToLinearMap (defined via repr
-  --   and rankOne) to the tensor inner product.
-  -- REFERENCE: Linear algebra standard result
-  -- DEPENDENCIES: None
+  -- SORRY STATUS: FALSE AS STATED — see docstring above
+  -- DIFFICULTY: N/A — statement is incorrect
+  -- STRATEGY: Must fix tensorToLinearMap definition. The correct canonical map
+  --   T_Ψ : H_E → H_S should satisfy ⟨s, T_Ψ(e)⟩ = conj(⟨s ⊗ₜ e, Ψ⟩)
+  --   for all s, e. This requires a conjugate-linear construction or
+  --   composition with complex conjugation. See Nielsen & Chuang Thm 2.7.
+  -- REFERENCE: Session 092 analysis
 
 /-- Every bipartite state in a finite-dimensional space has a Schmidt
 decomposition. This is the bipartite version of the SVD.
@@ -414,22 +444,34 @@ theorem schmidt_decomposition_exists
   sorry
   -- SORRY STATUS: Schmidt decomposition existence
   -- DIFFICULTY: Hard (estimated 150-200 lines)
-  -- STRATEGY: The proof infrastructure is in place (see docstring above).
-  --   Steps 1-5 are proved as helper lemmas in this file.
-  --   The remaining formalization work:
-  --   (a) Construct system_basis: for μ_k > 0, use s_k = T(vb_k)/√μ_k.
-  --       For μ_k = 0, extend to ONB using
-  --       Orthonormal.exists_orthonormalBasis_extension_of_card_eq.
-  --       Careful Fintype index management needed (Fin-based partitioning).
-  --   (b) Apply basis independence (tensorToLinearMap_basis_indep) to get
-  --       Ψ = Σ_k T(vb_k) ⊗ₜ vb_k from tensorToLinearMap_reconstruction.
-  --   (c) Show T(vb_k) = √μ_k • s_k by construction (for μ_k > 0) and
-  --       T(vb_k) = 0 (for μ_k = 0, since ‖T(vb_k)‖² = μ_k = 0).
-  --   (d) Combine (b) and (c): Ψ = Σ_k √μ_k • s_k ⊗ₜ vb_k = sd.toState.
-  --   (e) Prove normalization: Σ (√μ_k)² = Σ μ_k = ‖Ψ‖² = 1.
+  -- STRATEGY (REVISED session 092): The original strategy used
+  --   tensorToLinearMap_basis_indep, which is FALSE (see above).
+  --   gram_eigenvalue_sum_eq_norm_sq is now PROVED.
+  --
+  --   CORRECT APPROACH: Work at the matrix/coefficient level.
+  --   (a) Pick ONBs bS, bE. Express Ψ = Σ_{i,j} c_{ij} bS_i ⊗ₜ bE_j.
+  --   (b) Form the Gram matrix G_{jk} = Σ_i conj(c_{ij}) c_{ik} = (C†C)_{jk}.
+  --   (c) G is represented as a LinearMap H_E → H_E via the bE basis.
+  --       Use IsSymmetric.eigenvectorBasis to get eigenvalues μ_k ≥ 0
+  --       and eigenvectors v_k (ONB of H_E).
+  --   (d) New environment basis: e_k = v_k (already an ONB of H_E).
+  --   (e) New system basis: for μ_k > 0, define s_k = (1/√μ_k) Σ_i (Cv_k)_i bS_i.
+  --       These are orthonormal (from eigenvalue property).
+  --       For μ_k = 0, extend to ONB.
+  --   (f) Reconstruction: Ψ = Σ_k √μ_k s_k ⊗ₜ e_k. This requires showing
+  --       that the coefficient transform C → Σ_k σ_k u_k v_k† is correct,
+  --       which follows from the completeness of the eigenvector basis.
+  --   (g) Normalization: Σ μ_k = ‖Ψ‖² = 1 (gram_eigenvalue_sum_eq_norm_sq).
+  --
+  --   ALTERNATIVE: Define a CANONICAL basis-free tensor-to-hom map
+  --   T : H_E → H_S satisfying ⟨s, T(e)⟩ = conj(⟨s ⊗ₜ e, Ψ⟩). This
+  --   requires conjugate-linear maps or composition with star. Then the
+  --   original strategy (eigendecompose T†T, reconstruct) works.
+  --
   -- BLOCKERS:
-  --   - tensorToLinearMap_basis_indep (sorry'd above, medium difficulty)
-  --   - gram_eigenvalue_sum_eq_norm_sq (sorry'd above, medium difficulty)
+  --   - tensorToLinearMap_basis_indep is FALSE (need canonical definition)
+  --   - gram_eigenvalue_sum_eq_norm_sq: PROVED (session 092)
+  --   - Matrix-level SVD reconstruction (hard, ~100 lines)
   --   - Orthonormal set extension (available in Mathlib but index-heavy)
   -- REFERENCE: Nielsen & Chuang (2000), Theorem 2.7
 
