@@ -373,5 +373,6 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry K_not_computable
+assert_no_sorry invariance_theorem
 end PhysProof
 -- ============================================================

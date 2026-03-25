@@ -1875,5 +1875,7 @@ assert_no_sorry adjointDomain_antitone_of_extension
 -- assert_no_sorry stones_theorem  -- skip: blocked on stones_theorem_forward + reverse
 -- Remaining sorrys: spectralGenerator_extends (PVM dominated convergence),
 -- generator_shiftByScalarI/NegI_surjective (Bochner integral), stones_theorem (full bijection)
+assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarI_surjective
+assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective
 end PhysProof
 -- ============================================================

@@ -1563,5 +1563,6 @@ assert_no_sorry functionalCalculus_comp
 -- assert_no_sorry spectralMeasure_unique  -- skip: transitive sorry (proj_eq_of_represents)
 -- assert_no_sorry constructSpectralPVM_represents  -- skip: transitive sorry
 -- assert_no_sorry proj_eq_of_represents  -- skip: transitive sorry
+assert_no_sorry scalarMeasure_diag_eq_of_represents
 end PhysProof
 -- ============================================================
