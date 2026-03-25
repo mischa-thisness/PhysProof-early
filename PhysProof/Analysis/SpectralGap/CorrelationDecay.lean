@@ -179,11 +179,180 @@ class SpatialSeparation {H : Type*} [NormedAddCommGroup H]
   /-- The distance between the supports of A and B is at least d. -/
   separated : 0 < _d
 
-/-! ## Helper lemmas
+/-! ## Basic properties of connected correlations
 
-The following helper lemmas establish basic norm bounds for
-inner products and connected correlations. These are building
-blocks for the exponential clustering theorem. -/
+Algebraic and norm properties of the connected correlation function.
+These are building blocks for the exponential clustering theorem. -/
+
+/-- The connected correlation vanishes when the left operator is zero:
+C(0, B) = ⟨Ω, 0·BΩ⟩ - ⟨Ω, 0Ω⟩⟨Ω, BΩ⟩ = 0. -/
+theorem connectedCorrelation_zero_left {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    (B : H →L[ℂ] H) (Omega : H) :
+    connectedCorrelation 0 B Omega = 0 := by
+  unfold connectedCorrelation
+  simp [ContinuousLinearMap.comp_zero, ContinuousLinearMap.zero_apply,
+        inner_zero_right, zero_mul]
+
+/-- The connected correlation vanishes when the right operator is zero:
+C(A, 0) = ⟨Ω, 0·AΩ⟩ - ⟨Ω, AΩ⟩⟨Ω, 0Ω⟩ = 0. -/
+theorem connectedCorrelation_zero_right {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : H →L[ℂ] H) (Omega : H) :
+    connectedCorrelation A 0 Omega = 0 := by
+  unfold connectedCorrelation
+  simp [ContinuousLinearMap.zero_comp, ContinuousLinearMap.zero_apply,
+        inner_zero_right, mul_zero]
+
+/-- The connected correlation with the identity operator vanishes:
+C(A, I) = ⟨Ω, A Ω⟩ - ⟨Ω, A Ω⟩⟨Ω, Ω⟩ = 0 when ‖Ω‖ = 1.
+
+This is physically obvious: the identity is the "do nothing" observable,
+so it carries no correlation information. Mathematically, it follows from
+⟨Ω, Ω⟩ = 1 for a normalized state. -/
+theorem connectedCorrelation_id_right {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : H →L[ℂ] H) (Omega : H) (hΩ : ‖Omega‖ = 1) :
+    connectedCorrelation A (ContinuousLinearMap.id ℂ H) Omega = 0 := by
+  unfold connectedCorrelation
+  simp only [ContinuousLinearMap.id_comp, ContinuousLinearMap.id_apply]
+  have : @inner ℂ H _ Omega Omega = (1 : ℂ) := by
+    rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ), hΩ]; norm_num
+  rw [this, mul_one, sub_self]
+
+/-- The connected correlation with the identity on the left vanishes:
+C(I, B) = ⟨Ω, B Ω⟩ - ⟨Ω, Ω⟩⟨Ω, B Ω⟩ = 0 when ‖Ω‖ = 1. -/
+theorem connectedCorrelation_id_left {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    (B : H →L[ℂ] H) (Omega : H) (hΩ : ‖Omega‖ = 1) :
+    connectedCorrelation (ContinuousLinearMap.id ℂ H) B Omega = 0 := by
+  unfold connectedCorrelation
+  simp only [ContinuousLinearMap.comp_id, ContinuousLinearMap.id_apply]
+  have : @inner ℂ H _ Omega Omega = (1 : ℂ) := by
+    rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ), hΩ]; norm_num
+  rw [this, one_mul, sub_self]
+
+/-- Scalar multiples factor out of the connected correlation (left):
+C(c • A, B) = c * C(A, B). The connected correlation is linear in the
+first argument. -/
+theorem connectedCorrelation_smul_left {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    (c : ℂ) (A B : H →L[ℂ] H) (Omega : H) :
+    connectedCorrelation (c • A) B Omega =
+    c * connectedCorrelation A B Omega := by
+  unfold connectedCorrelation
+  simp only [ContinuousLinearMap.comp_smul, ContinuousLinearMap.smul_apply,
+             inner_smul_right, ContinuousLinearMap.smul_apply]
+  ring
+
+/-- Scalar multiples factor out of the connected correlation (right):
+C(A, c • B) = c * C(A, B). The connected correlation is linear in the
+second argument. -/
+theorem connectedCorrelation_smul_right {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    (c : ℂ) (A B : H →L[ℂ] H) (Omega : H) :
+    connectedCorrelation A (c • B) Omega =
+    c * connectedCorrelation A B Omega := by
+  unfold connectedCorrelation
+  simp only [ContinuousLinearMap.smul_comp, ContinuousLinearMap.smul_apply,
+             inner_smul_right]
+  ring
+
+/-- The exponential decay bound is monotone in the gap: a larger spectral
+gap gives a tighter bound. If Δ₁ ≤ Δ₂ and d > 0, then
+exp(-Δ₂ * d) ≤ exp(-Δ₁ * d).
+
+Physically: a larger mass gap means shorter correlation length (ξ = 1/Δ),
+so correlations decay faster. -/
+theorem exp_neg_gap_monotone (Δ₁ Δ₂ d : ℝ) (h : Δ₁ ≤ Δ₂) (hd : 0 < d) :
+    exp (-Δ₂ * d) ≤ exp (-Δ₁ * d) := by
+  apply exp_le_exp.mpr
+  linarith [mul_le_mul_of_nonneg_right h hd.le]
+
+/-- The exponential decay bound is monotone in the distance: more
+spatial separation gives stronger decay. If d₁ ≤ d₂ and Δ > 0,
+then exp(-Δ * d₂) ≤ exp(-Δ * d₁). -/
+theorem exp_neg_gap_distance_monotone (Δ d₁ d₂ : ℝ) (hΔ : 0 < Δ)
+    (h : d₁ ≤ d₂) :
+    exp (-Δ * d₂) ≤ exp (-Δ * d₁) := by
+  apply exp_le_exp.mpr
+  linarith [mul_le_mul_of_nonneg_left h hΔ.le]
+
+/-- The mass gap is positive (extraction from HasMassGap). -/
+theorem HasMassGap.gap_pos {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint}
+    {E : SpectralMeasure T hsa} {Δ : ℝ}
+    (hgap : HasMassGap T hsa E Δ) : 0 < Δ :=
+  hgap.1
+
+/-- The spectral projection vanishes in the gap interval (extraction
+from HasMassGap). For any Borel set S ⊆ (0, Δ), the spectral
+projection E(S) = 0. There are no states with energy in the gap. -/
+theorem HasMassGap.proj_gap_zero {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint}
+    {E : SpectralMeasure T hsa} {Δ : ℝ}
+    (hgap : HasMassGap T hsa E Δ) (S : Set ℝ) (hS : S ⊆ Set.Ioo 0 Δ) :
+    E.pvm.proj S = OrthogonalProjection.zero :=
+  hgap.2.1 S hS
+
+/-- There exist excited states at or above the gap energy
+(extraction from HasMassGap). -/
+theorem HasMassGap.excited_states_exist {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint}
+    {E : SpectralMeasure T hsa} {Δ : ℝ}
+    (hgap : HasMassGap T hsa E Δ) :
+    E.pvm.proj (Set.Ici Δ) ≠ OrthogonalProjection.zero :=
+  hgap.2.2
+
+/-- A larger gap is also a gap: if HasMassGap for Δ, then HasMassGap
+for any Δ' ≤ Δ with 0 < Δ'.
+
+Physically: if the lightest particle has mass at least Δ, then it
+certainly has mass at least Δ' for any smaller Δ'. The gap interval
+(0, Δ') ⊆ (0, Δ) is still empty.
+
+Note: the converse (increasing the gap) does NOT hold in general,
+because there might be spectrum in [Δ', Δ). -/
+theorem HasMassGap.weaken {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint}
+    {E : SpectralMeasure T hsa} {Δ : ℝ}
+    (hgap : HasMassGap T hsa E Δ)
+    (Δ' : ℝ) (hΔ' : 0 < Δ') (hle : Δ' ≤ Δ) :
+    HasMassGap T hsa E Δ' := by
+  refine ⟨hΔ', fun S hS => hgap.2.1 S (Set.Subset.trans hS ?_), ?_⟩
+  · exact Set.Ioo_subset_Ioo_right hle
+  · intro heq
+    -- We need to show this leads to a contradiction with hgap.2.2
+    -- If E(Ici Δ') = 0, we derive E(Ici Δ) = 0, contradicting the mass gap.
+    -- Key: Ici Δ ⊆ Ici Δ' (since Δ' ≤ Δ), so Ici Δ' ∩ Ici Δ = Ici Δ.
+    -- By proj_inter: E(Ici Δ).toClm = E(Ici Δ').toClm ∘ E(Ici Δ).toClm
+    -- Since E(Ici Δ') = zero, its toClm = 0, so E(Ici Δ).toClm = 0.
+    have hset : Set.Ici Δ' ∩ Set.Ici Δ = Set.Ici Δ :=
+      Set.inter_eq_right.mpr (Set.Ici_subset_Ici.mpr hle)
+    have hclm : (E.pvm.proj (Set.Ici Δ)).toClm =
+        (E.pvm.proj (Set.Ici Δ')).toClm.comp (E.pvm.proj (Set.Ici Δ)).toClm := by
+      rw [← E.pvm.proj_inter, hset]
+    have hzero : (E.pvm.proj (Set.Ici Δ')).toClm = 0 := by rw [heq]; rfl
+    -- Now E(Ici Δ).toClm = 0 ∘ E(Ici Δ).toClm = 0
+    have hEΔ_zero : (E.pvm.proj (Set.Ici Δ)).toClm = 0 := by
+      rw [hclm, hzero, ContinuousLinearMap.zero_comp]
+    -- If E(Ici Δ).toClm = 0, then E(Ici Δ) = OrthogonalProjection.zero
+    apply hgap.2.2
+    -- Two OrthogonalProjections are equal iff their toClm fields are equal
+    set P := E.pvm.proj (Set.Ici Δ) with hP_def
+    have hP0 : P.toClm = (OrthogonalProjection.zero (H := H)).toClm := hEΔ_zero
+    -- OrthogonalProjection is a structure with one data field (toClm)
+    -- plus two proof fields. So equality of toClm implies equality.
+    exact OrthogonalProjection.mk.injEq P.toClm P.idempotent P.self_adjoint
+      (OrthogonalProjection.zero (H := H)).toClm
+      (OrthogonalProjection.zero (H := H)).idempotent
+      (OrthogonalProjection.zero (H := H)).self_adjoint |>.mpr hP0
+
+/-! ## Norm bounds for inner products and correlations -/
 
 /-- The expectation value ⟨Ω, AΩ⟩ of a bounded operator A in a
 normalized state Ω is bounded by the operator norm:
@@ -400,5 +569,21 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry UnboundedOperator.IsGroundState
 assert_no_sorry spectral_gap_dichotomy
+assert_no_sorry connectedCorrelation_zero_left
+assert_no_sorry connectedCorrelation_zero_right
+assert_no_sorry connectedCorrelation_id_right
+assert_no_sorry connectedCorrelation_id_left
+assert_no_sorry connectedCorrelation_smul_left
+assert_no_sorry connectedCorrelation_smul_right
+assert_no_sorry exp_neg_gap_monotone
+assert_no_sorry exp_neg_gap_distance_monotone
+assert_no_sorry HasMassGap.gap_pos
+assert_no_sorry HasMassGap.proj_gap_zero
+assert_no_sorry HasMassGap.excited_states_exist
+assert_no_sorry HasMassGap.weaken
+assert_no_sorry expectation_norm_le
+assert_no_sorry connectedCorrelation_norm_le
+assert_no_sorry exp_neg_gap_le_one
+assert_no_sorry exp_neg_gap_pos
 end PhysProof
 -- ============================================================
