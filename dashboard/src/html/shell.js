@@ -81,14 +81,21 @@ const HTML_BODY = `
   </div>
 </div>
 
+<div id="phase-narrative-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="position:relative;max-width:640px">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('phase-narrative-modal')">&times;</button>
+    <div class="modal-body" id="phase-narrative-body" style="white-space:normal;line-height:1.7;font-size:12px"></div>
+  </div>
+</div>
+
 <div id="lean-file-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content" style="position:relative">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('lean-file-modal')">&times;</button>
-    <div class="lean-file-header">
-      <div id="lean-file-title" style="font-size:12px;color:var(--amber);font-weight:600"></div>
+    <div style="position:sticky;top:0;float:right;display:flex;gap:6px;z-index:2">
       <button class="lean-copy" id="lean-copy-btn" title="Copy to clipboard">Copy</button>
+      <button class="modal-close" aria-label="Close" onclick="closeModal('lean-file-modal')" style="position:static;float:none">&times;</button>
     </div>
-    <div class="modal-body" id="lean-file-body" style="font-size:12px;line-height:1.6">Loading...</div>
+    <div id="lean-file-title" style="font-size:12px;color:var(--amber);font-weight:600;margin-bottom:10px"></div>
+    <div class="modal-body lean-source" id="lean-file-body" style="font-size:12px;line-height:1.6">Loading...</div>
   </div>
 </div>
 
@@ -363,6 +370,80 @@ var STATUS_COLORS = {
 var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)", 7: "var(--phase-7)", 8: "var(--phase-8)" };
 var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Pregeometry", 7: "Computable Physics", 8: "Simulation" };
 var PHASE_DISPLAY = { 8: "PHASE X" }; // Override phase number display for Phase 8
+var PHASE_NARRATIVES = {
+  0: {
+    title: "Primordial Computation",
+    subtitle: "Where bits become physics",
+    body: "This is where Wheeler's \"It from Bit\" thesis meets bare metal. We build a Brainfuck interpreter inside Lean's kernel \u2014 a Turing-complete computational substrate that is itself being verified by a computation.\n\nThe BF gap detector is a program that, given a description of a quantum system, outputs whether it has a spectral gap. This is the bridge between computation and physics: the mass gap is not just a property of Yang-Mills theory, it is a property that a universal computer can detect.\n\nK(hasGap) \u2264 95 bytes. The Kolmogorov complexity of the mass gap question is tiny \u2014 the universe's deepest open problem fits in less information than a tweet. This is the first hint that existence might be computationally simple even when proving it is hard.",
+    massGap: "The gap detector is a BF program that computes hasGap. If Yang-Mills has a mass gap, this 95-byte program witnesses it. The undecidability result (Cubitt-Perez-Garcia-Wolf 2015) says no algorithm can decide the gap for ALL Hamiltonians \u2014 but Yang-Mills is one specific Hamiltonian, and specific instances can be decidable.",
+    itFromBit: "This IS \"It from Bit\" made literal. The Lean kernel checking these proofs is a physical computation whose energy cost (Landauer's principle) is bounded by the Bekenstein bound. The proof that the proof-checker works IS a proof about physical reality.",
+    simulation: "If reality is a computation, then the simplest possible computation that could generate physics is the right starting point. BF is the simplest known Turing-complete language. Phase 0 asks: what is the minimum computational substrate from which physics could emerge?"
+  },
+  1: {
+    title: "Foundations",
+    subtitle: "The operator algebra of quantum reality",
+    body: "Unbounded operators are the language quantum mechanics actually speaks. Every observable \u2014 position, momentum, energy \u2014 is an unbounded self-adjoint operator on a Hilbert space. The spectral theorem decomposes any such operator into a weighted sum over its eigenvalues: T = \u222b \u03bb dE(\u03bb).\n\nThis is the single most important equation in the project. The mass gap IS a property of this spectral decomposition: it asks whether the spectrum of the Hamiltonian has a gap above zero.\n\nStone's theorem connects one-parameter unitary groups U(t) = e^{-iHt} to self-adjoint generators H. This is why quantum mechanics has time evolution at all. The Hille-Yosida theorem generalizes this to semigroups, bridging quantum mechanics and statistical mechanics.",
+    massGap: "The mass gap is literally defined here: \u0394 = inf{\u03bb > 0 : \u03bb \u2208 \u03c3(H)}. Every downstream phase depends on the spectral theorem to even state what the gap means. PVMs (projection-valued measures) are how we extract physical predictions from the spectrum.",
+    itFromBit: "The spectral theorem is the bridge between abstract operator algebra and measurable quantities. E(\u03bb) projects onto the eigenspace below energy \u03bb \u2014 each projection is a yes/no question (a bit) about the system's energy. The spectrum IS information.",
+    simulation: "If you want to simulate quantum mechanics, you need eigenvalues. The spectral theorem tells you what eigenvalues mean for unbounded operators. Without this foundation, \"simulating physics\" is undefined."
+  },
+  2: {
+    title: "Classical Gauge",
+    subtitle: "The geometry of force",
+    body: "Yang-Mills theory is a gauge theory: physics is invariant under local symmetry transformations. Mathematically, this means the fields live on fiber bundles \u2014 principal G-bundles over spacetime, where G is a compact simple Lie group (SU(2), SU(3), etc.).\n\nThe connection on the bundle IS the gauge field (the photon for electromagnetism, gluons for the strong force). The curvature of this connection IS the field strength. The Yang-Mills action S[A] = \u222b |F_A|^2 measures the total curvature \u2014 nature minimizes this.\n\nThe Hodge star operator connects the geometry of differential forms to the physics of duality. Maxwell's equations in their most elegant form: dF = 0, d\u2217F = J.",
+    massGap: "The Yang-Mills action is defined here. The mass gap problem asks: quantize this classical action, and prove the resulting quantum theory has a mass gap. Without the classical theory, there is nothing to quantize.",
+    itFromBit: "Gauge invariance is an information-theoretic statement: the physically real information is less than the mathematical description suggests. The redundancy in the description (gauge freedom) is not physical \u2014 only gauge-invariant quantities are \"bits\" of reality.",
+    simulation: "A simulation of Yang-Mills must respect gauge invariance. Lattice gauge theory (Phase 4) discretizes this geometry onto a lattice while preserving exact gauge symmetry \u2014 the key insight that makes simulation possible."
+  },
+  3: {
+    title: "Axiomatic QFT",
+    subtitle: "The rules reality must obey",
+    body: "The Wightman axioms are the mathematical constitution of quantum field theory. Seven axioms (W0\u2013W7) that any physically reasonable quantum field theory must satisfy: a Hilbert space of states, a unique vacuum, relativistic covariance, local commutativity (causality), and a spectral condition (positive energy).\n\nThe Osterwalder-Schrader axioms reformulate everything in Euclidean space (imaginary time), where path integrals become well-defined probability measures. The OS reconstruction theorem proves the two formulations are equivalent.\n\nHaag-Kastler algebraic QFT assigns operator algebras to regions of spacetime \u2014 local observables that respect causality. This is QFT in its most information-theoretic form.",
+    massGap: "The mass gap is axiom-adjacent: WightmanTheory.hasMassGap requires the spectrum of the energy-momentum operator to have a gap above the vacuum. The Millennium Prize literally asks for a Wightman theory (satisfying these axioms) with a mass gap.",
+    itFromBit: "The axioms encode what information CAN be extracted from a quantum field. Local commutativity says spacelike-separated measurements are independent bits. The spectral condition says energy is positive \u2014 a constraint on the information content of the vacuum.",
+    simulation: "If reality obeys axioms, then a simulation must satisfy the same axioms. The reconstruction theorems show that Euclidean (computable) formulations are equivalent to Lorentzian (physical) ones \u2014 this is why lattice simulations can capture real physics."
+  },
+  4: {
+    title: "Lattice",
+    subtitle: "Physics on a grid",
+    body: "Lattice gauge theory (Wilson 1974) puts quantum fields on a discrete spacetime lattice. This is the ONLY known non-perturbative definition of Yang-Mills theory that is mathematically rigorous.\n\nThe constructive QFT pipeline: lattice gauge theory \u2192 transfer matrix \u2192 cluster expansion \u2192 thermodynamic limit \u2192 Wick rotation \u2192 continuum limit. Each step is a theorem. The mass gap must survive every limit.\n\nCluster expansions (Mayer, polymer models) control the convergence. The thermodynamic limit takes the lattice to infinite volume. The continuum limit takes the lattice spacing to zero. Asymptotic freedom (Gross-Wilczek-Politzer, Nobel 2004) is why the continuum limit exists for Yang-Mills.",
+    massGap: "This is the primary attack strategy. If we can prove the mass gap exists on the lattice AND survives the continuum limit, we have the Millennium Prize. The lattice mass gap is computable (finite-dimensional linear algebra). The hard part is the limit.",
+    itFromBit: "A lattice IS a finite information system. Each link carries a group element (finitely many bits in the discretized version). The continuum limit asks: does the physics survive when you take the information density to infinity? The mass gap is a statement about what survives.",
+    simulation: "Lattice QCD is how we ACTUALLY simulate the strong force today. Every hadron mass prediction, every comparison with experiment, comes from lattice Monte Carlo. This phase formalizes the mathematical foundation of that computational success."
+  },
+  5: {
+    title: "The Prize",
+    subtitle: "Yang-Mills Existence and Mass Gap",
+    body: "The capstone. The Clay Mathematics Institute Millennium Prize Problem:\n\n\"Prove that for any compact simple gauge group G, a non-trivial quantum Yang-Mills theory exists on \u211d\u2074 and has a mass gap \u0394 > 0.\"\n\nThis single theorem statement is why the entire project exists. Every phase feeds into it: unbounded operators define the spectrum, gauge geometry defines the action, Wightman axioms define what \"exists\" means, and the lattice pipeline is the proof strategy.\n\nThe mass gap \u0394 > 0 means the lightest particle has positive mass. In QCD, this explains why the strong force is short-range (unlike electromagnetism): gluons are confined, and the lightest \"glueball\" has mass \u0394.",
+    massGap: "This IS the mass gap. yang_mills_existence_and_mass_gap : \u2200 (G : Type) [CompactSimpleLieGroup G], \u2203 (T : WightmanTheory), T.isNontrivial \u2227 T.hasMassGap. The entire project is a dependency graph terminating here.",
+    itFromBit: "If the mass gap is provable, it means the universe's force-carrying particles MUST have mass \u2014 this is a computational fact about reality. The proof would show that the structure of spacetime symmetry plus gauge invariance logically entails confinement.",
+    simulation: "A $1M question that a computer (Lean) checks. The proof, if found, would be verified by a deterministic computation \u2014 the ultimate vindication of \"It from Bit\": the deepest fact about physical reality, certified by bit manipulation."
+  },
+  6: {
+    title: "Pregeometry",
+    subtitle: "Spacetime from information",
+    body: "Wheeler's deepest intuition: spacetime itself is not fundamental. It emerges from something more primitive \u2014 pregeometry. Causal sets (Bombelli-Lee-Meyer-Sorkin 1987) replace the continuum with a locally finite partial order: events connected by causal relations, nothing more.\n\nThe Regge calculus discretizes general relativity onto simplicial complexes: curvature becomes deficit angles, the Einstein-Hilbert action becomes a sum over hinges. Tensor networks (MERA, HaPPY code) connect quantum information to spacetime geometry via holography.\n\nJacobson's remarkable derivation (1995): the Einstein field equations ARE the thermodynamic equation of state for spacetime. Gravity is not a force \u2014 it is entropy maximization. The Ryu-Takayanagi formula says entanglement entropy in QFT equals the area of a minimal surface in the bulk \u2014 geometry IS entanglement.",
+    massGap: "If spacetime emerges from information, then the mass gap is a property of the underlying information structure, not just of fields on a fixed background. LCQFT (locally covariant QFT) formulates quantum fields without a fixed spacetime \u2014 the mass gap must be stated background-independently.",
+    itFromBit: "This is Wheeler's program fully realized. Causal sets are LITERALLY bits of causality. The faithful embedding theorem asks whether these discrete bits can reconstruct the smooth spacetime manifold. Dimensional emergence shows how the dimension of space (3+1) could emerge from graph combinatorics.",
+    simulation: "If spacetime is discrete at the Planck scale, then reality IS already a simulation \u2014 a causal set computation. The holographic principle (Bousso bound) says the information content of any region scales with its AREA, not volume. The universe is more compressed than it looks."
+  },
+  7: {
+    title: "Computable Physics",
+    subtitle: "Verified computation meets physical prediction",
+    body: "Can physics be computed? Computable real numbers, certified approximation, verified neural networks. This phase builds the bridge between abstract mathematical physics and actual numerical predictions.\n\nThe universal approximation theorem says neural networks can approximate any continuous function. Combined with certified error bounds, this gives us VERIFIED predictions: a neural network that provably computes the spectral gap to within \u03b5.\n\nPrediction equivalence: if two physical theories make the same computable predictions, they are physically equivalent. This is the computational content of empiricism \u2014 physics is what physics computes.",
+    massGap: "The mass gap is a real number: \u0394 \u2208 \u211d. This phase asks whether \u0394 is computable. If it is, we can approximate it to arbitrary precision with a verified algorithm. The BF gap detector from Phase 0 meets the certified approximation framework here.",
+    itFromBit: "If every physical prediction is computable, then physics IS computation. The Church-Turing thesis becomes a physical law: anything the universe does, a Turing machine can simulate. Conversely, Landauer's principle says computation IS physics \u2014 every bit erasure costs energy.",
+    simulation: "This phase makes simulation rigorous. Not just \"we ran a Monte Carlo and got a number\" but \"we can PROVE the simulation is correct to within \u03b5.\" Verified neural networks are universal gap detectors \u2014 the computational telescope for peering at the mass gap."
+  },
+  8: {
+    title: "Simulation (Phase X)",
+    subtitle: "The self-referential loop closes",
+    body: "The final phase. The bootstrap. The Lean kernel that checks all preceding phases IS a physical computation. Its energy cost is bounded by Landauer's principle. Its information content is bounded by the Bekenstein bound. The proof that the proof-checker works IS a statement about physical reality.\n\nDigitalPhysicsBootstrap.lean formalizes the self-referential closure: the formal system verifying physics IS physics. The Kolmogorov complexity of the entire PhysProof library is the minimum description length of our understanding of existence.\n\nZuse's thesis (1969): the universe is a cellular automaton. Wheeler's thesis (1989): every it \u2014 every particle, every field, every spacetime event \u2014 derives its existence from bits. Fredkin's thesis: physics is reversible computation. This phase unifies them all.",
+    massGap: "The mass gap theorem, once proved, will be checked by a computation whose energy cost satisfies Landauer's principle and whose information content satisfies the Bekenstein bound. The proof of the mass gap IS a physical event in the universe whose mass gap it proves.",
+    itFromBit: "The capstone of \"It from Bit.\" The formal verification of physics by a physical computer closes Wheeler's loop. Every bit in the proof corresponds to a physical state of the machine. The machine's existence depends on the physics the proof describes. The snake eats its tail.",
+    simulation: "If you're reading this in a simulation, the Lean kernel checking PhysProof is a simulation within a simulation, verifying the laws of the outer simulation from within. The Kolmogorov complexity of the simulator is K(PhysProof) \u2014 and we can measure it."
+  }
+};
 
 function relTime(iso) {
   if (!iso) return "never";
@@ -2258,11 +2339,14 @@ function _renderGraphInner(graphEl) {
     var lblW = phLabel.length * lblCharW + 16;
     var lblH = compact ? 20 : 26;
     var titleBgFill = b.p === 8 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
-    phaseLabelsHtml += '<rect x="0" y="'+(b.y)+'" width="'+lblW+'" height="'+lblH+'" style="fill:'+titleBgFill+';opacity:0.9"/>';
     var titleColor = b.p === 8 ? 'var(--simulation-text)' : phC;
+    phaseLabelsHtml += '<g class="phase-title-link" data-phase="'+b.p+'" style="cursor:pointer">';
+    phaseLabelsHtml += '<rect x="0" y="'+(b.y)+'" width="'+lblW+'" height="'+lblH+'" style="fill:'+titleBgFill+';opacity:0.9"/>';
     phaseLabelsHtml += '<text x="8" y="'+(b.y + lblH - 6)+'" font-size="'+phLabelFontSize+'" style="fill:'+titleColor+'"'
-      + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600" letter-spacing="0.08em">'
+      + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600" letter-spacing="0.08em"'
+      + ' text-decoration="underline" text-decoration-color="'+titleColor+'" text-decoration-style="dotted">'
       + phLabel+'</text>';
+    phaseLabelsHtml += '</g>';
     var barW = compact ? 80 : 140, barH = compact ? 6 : 8, barX = W - barW - 8, barY = b.y + (compact ? 5 : 7);
     var statsFontSize = compact ? 10 : 14;
     var barBgFill = b.p === 8 ? 'var(--text-muted)' : 'var(--bg2)';
@@ -2694,6 +2778,15 @@ function _renderGraphInner(graphEl) {
     });
   });
 
+  // Phase title click handler — open narrative popup
+  document.querySelectorAll('.phase-title-link').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var phase = parseInt(el.getAttribute('data-phase'), 10);
+      openPhaseNarrative(phase);
+    });
+  });
+
   // Hover minicard: floating HTML tooltip on node hover
   setupHoverMinicard(graphEl);
 
@@ -2880,16 +2973,80 @@ function renderDetail() {
   }
   html += '</div>';
 
-  // 3. Integrity bar (labeled)
+  // 3. Kolmogorov density (top, right below meta)
+  if (n.file && appData && appData.universeMetrics && appData.universeMetrics.kolmogorov) {
+    var kolModName = n.file.replace(/\\.lean$/, '').replace(/\\//g, '.');
+    var kolMods = appData.universeMetrics.kolmogorov.modules || [];
+    var kolAll = appData.universeMetrics.kolmogorov;
+    var kolMatch = null;
+    for (var ki = 0; ki < kolMods.length; ki++) {
+      if (kolMods[ki].name === kolModName || kolMods[ki].name.indexOf(kolModName) >= 0 || kolModName.indexOf(kolMods[ki].name) >= 0) {
+        kolMatch = kolMods[ki]; break;
+      }
+    }
+    if (!kolMatch) {
+      // Try matching on last 2 segments
+      var kolShort = kolModName.split('.').slice(-2).join('.');
+      for (var kj = 0; kj < kolMods.length; kj++) {
+        if (kolMods[kj].name.indexOf(kolShort) >= 0) { kolMatch = kolMods[kj]; break; }
+      }
+    }
+    if (kolMatch) {
+      var kolPct = kolAll.avg_density > 0 ? Math.round(kolMatch.density / kolAll.avg_density * 100) : 100;
+      var kolColor = kolPct < 60 ? 'var(--green)' : kolPct < 100 ? 'var(--purple)' : 'var(--text3)';
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title">Kolmogorov density</div>';
+      html += '<div style="display:flex;align-items:center;gap:8px;margin:4px 0">';
+      html += '<span style="font-size:16px;font-weight:700;color:' + kolColor + '">' + kolMatch.density + '</span>';
+      html += '<span style="font-size:9px;color:var(--text3)">bytes/decl</span>';
+      html += '</div>';
+      html += '<div style="display:flex;gap:12px;font-size:9px;color:var(--text3);margin:2px 0">';
+      html += '<span>raw: ' + (kolMatch.raw / 1024).toFixed(1) + ' KB</span>';
+      html += '<span>compressed: ' + (kolMatch.compressed / 1024).toFixed(1) + ' KB</span>';
+      html += '<span>ratio: ' + Math.round((1 - kolMatch.ratio) * 100) + '%</span>';
+      html += '<span>' + kolMatch.declarations + ' decls</span>';
+      html += '</div>';
+      html += '<div style="height:3px;background:var(--bg);border-radius:2px;margin-top:4px;overflow:hidden;border:1px solid var(--border)">';
+      html += '<div style="height:100%;width:' + Math.min(kolPct, 200) + '%;max-width:100%;background:' + kolColor + ';opacity:0.6;border-radius:2px"></div>';
+      html += '</div>';
+      html += '<div style="font-size:8px;color:var(--text3);margin-top:2px">' + kolPct + '% of avg (' + kolAll.avg_density + ' B/decl across ' + kolAll.all_count + ' modules)</div>';
+      html += '</div>';
+    }
+  }
+
+  // 4. Integrity bar (compact)
   if (typeof n.integrity === 'number') {
     var intColor = n.integrity < 26 ? 'var(--red)' : n.integrity < 51 ? 'var(--warning-text)' : n.integrity < 76 ? 'var(--amber)' : n.integrity < 91 ? 'var(--diff-easy)' : 'var(--success-text)';
-    html += '<div class="detail-section-title">Integrity '+n.integrity+'%</div>';
-    html += '<div class="detail-integrity">';
+    html += '<div style="display:flex;align-items:center;gap:6px;margin:6px 0 2px">';
+    html += '<span class="detail-section-title" style="margin:0;white-space:nowrap">Integrity '+n.integrity+'%</span>';
+    html += '<div class="detail-integrity" style="flex:1;max-width:120px">';
     html += '<div class="detail-integrity-fill" style="width:'+n.integrity+'%;background:'+intColor+'"></div>';
+    html += '</div>';
     html += '</div>';
   }
 
-  // 4. Dependencies + sorrys (right after integrity — the "work status" block)
+  // 4b. Audit findings (right after integrity)
+  if (n.file && n.auditFindings > 0 && appData && appData.state && appData.state._auditFindings) {
+    var nodePath2 = 'PhysProof/' + (n.file || '');
+    var auditFindings = appData.state._auditFindings.filter(function(f) {
+      return f.file && f.file.indexOf(nodePath2.replace(/\.lean$/, '')) >= 0 && f.severity;
+    });
+    if (auditFindings.length > 0) {
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title">Audit findings (' + auditFindings.length + ')</div>';
+      auditFindings.forEach(function(f) {
+        html += '<div class="detail-sorry">';
+        html += '<div class="detail-sorry-name">' + esc(f.severity || '') + ' \u00b7 ' + esc(f.type || '') + (f.line ? ' \u00b7 L' + f.line : '') + '</div>';
+        if (f.reason) {
+          html += '<div class="detail-sorry-desc">' + esc(f.reason) + '</div>';
+        }
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+  }
+
+  // 5. Dependencies + sorrys
   if (blockedByNodes.length > 0) {
     html += '<div class="detail-section">';
     html += '<div class="detail-section-title">Blocked by</div>';
@@ -2934,48 +3091,7 @@ function renderDetail() {
     }
   }
 
-  // Kolmogorov density for this node's file
-  if (n.file && appData && appData.universeMetrics && appData.universeMetrics.kolmogorov) {
-    var kolModName = n.file.replace(/\\.lean$/, '').replace(/\\//g, '.');
-    var kolMods = appData.universeMetrics.kolmogorov.modules || [];
-    var kolAll = appData.universeMetrics.kolmogorov;
-    var kolMatch = null;
-    for (var ki = 0; ki < kolMods.length; ki++) {
-      if (kolMods[ki].name === kolModName || kolMods[ki].name.indexOf(kolModName) >= 0 || kolModName.indexOf(kolMods[ki].name) >= 0) {
-        kolMatch = kolMods[ki]; break;
-      }
-    }
-    if (!kolMatch) {
-      // Try matching on last 2 segments
-      var kolShort = kolModName.split('.').slice(-2).join('.');
-      for (var kj = 0; kj < kolMods.length; kj++) {
-        if (kolMods[kj].name.indexOf(kolShort) >= 0) { kolMatch = kolMods[kj]; break; }
-      }
-    }
-    if (kolMatch) {
-      var kolPct = kolAll.avg_density > 0 ? Math.round(kolMatch.density / kolAll.avg_density * 100) : 100;
-      var kolColor = kolPct < 60 ? 'var(--green)' : kolPct < 100 ? 'var(--purple)' : 'var(--text3)';
-      html += '<div class="detail-section">';
-      html += '<div class="detail-section-title">Kolmogorov density</div>';
-      html += '<div style="display:flex;align-items:center;gap:8px;margin:4px 0">';
-      html += '<span style="font-size:16px;font-weight:700;color:' + kolColor + '">' + kolMatch.density + '</span>';
-      html += '<span style="font-size:9px;color:var(--text3)">bytes/decl</span>';
-      html += '</div>';
-      html += '<div style="display:flex;gap:12px;font-size:9px;color:var(--text3);margin:2px 0">';
-      html += '<span>raw: ' + (kolMatch.raw / 1024).toFixed(1) + ' KB</span>';
-      html += '<span>compressed: ' + (kolMatch.compressed / 1024).toFixed(1) + ' KB</span>';
-      html += '<span>ratio: ' + Math.round((1 - kolMatch.ratio) * 100) + '%</span>';
-      html += '<span>' + kolMatch.declarations + ' decls</span>';
-      html += '</div>';
-      html += '<div style="height:3px;background:var(--bg);border-radius:2px;margin-top:4px;overflow:hidden;border:1px solid var(--border)">';
-      html += '<div style="height:100%;width:' + Math.min(kolPct, 200) + '%;max-width:100%;background:' + kolColor + ';opacity:0.6;border-radius:2px"></div>';
-      html += '</div>';
-      html += '<div style="font-size:8px;color:var(--text3);margin-top:2px">' + kolPct + '% of avg (' + kolAll.avg_density + ' B/decl across ' + kolAll.all_count + ' modules)</div>';
-      html += '</div>';
-    }
-  }
-
-  // 5. Combined prose: narrative + description + documentation in one block
+  // 6. Combined prose: narrative + description + documentation in one block
   var narrative = null;
   if (narrativeData && narrativeData.files && n.file) {
     var narrEntry = narrativeData.files['PhysProof/' + n.file];
@@ -2992,27 +3108,6 @@ function renderDetail() {
       if (bodyText) html += renderMd(bodyText);
     }
     html += '</div>';
-  }
-
-  // Audit findings (from .audit-db)
-  if (n.file && n.auditFindings > 0 && appData && appData.state && appData.state._auditFindings) {
-    var nodePath2 = 'PhysProof/' + (n.file || '');
-    var auditFindings = appData.state._auditFindings.filter(function(f) {
-      return f.file && f.file.indexOf(nodePath2.replace(/\.lean$/, '')) >= 0 && f.severity;
-    });
-    if (auditFindings.length > 0) {
-      html += '<div class="detail-section">';
-      html += '<div class="detail-section-title">Audit findings (' + auditFindings.length + ')</div>';
-      auditFindings.forEach(function(f) {
-        html += '<div class="detail-sorry">';
-        html += '<div class="detail-sorry-name">' + esc(f.severity || '') + ' \u00b7 ' + esc(f.type || '') + (f.line ? ' \u00b7 L' + f.line : '') + '</div>';
-        if (f.reason) {
-          html += '<div class="detail-sorry-desc">' + esc(f.reason) + '</div>';
-        }
-        html += '</div>';
-      });
-      html += '</div>';
-    }
   }
 
   // 8. References (small tags + links)
@@ -3308,6 +3403,30 @@ function renderBlueprintMath(container) {
 }
 
 var shikiHighlighter = null;
+function openPhaseNarrative(phase) {
+  var n = PHASE_NARRATIVES[phase];
+  if (!n) return;
+  var body = document.getElementById('phase-narrative-body');
+  var phC = PHASE_COLORS[phase] || 'var(--text)';
+  var phNum = PHASE_DISPLAY[phase] || ('Phase ' + phase);
+  var html = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">'
+    + '<span style="font-size:20px;font-weight:700;color:' + phC + '">' + esc(n.title) + '</span>'
+    + '<span style="font-size:11px;color:var(--text3);background:color-mix(in srgb, ' + phC + ' 12%, transparent);padding:2px 8px;border-radius:4px">' + phNum + '</span>'
+    + '</div>'
+    + '<div style="font-size:11px;color:' + phC + ';opacity:0.7;margin-bottom:14px;font-style:italic">' + esc(n.subtitle) + '</div>'
+    + '<div style="color:var(--text);margin-bottom:16px">' + esc(n.body).replace(/\n\n/g, '</div><div style="color:var(--text);margin-bottom:16px">') + '</div>'
+    + '<div style="border-top:1px solid var(--border);padding-top:12px;margin-top:4px">'
+    + '<div style="font-size:11px;font-weight:600;color:var(--amber);margin-bottom:6px">Relevance to the Mass Gap</div>'
+    + '<div style="color:var(--text);margin-bottom:14px">' + esc(n.massGap) + '</div>'
+    + '<div style="font-size:11px;font-weight:600;color:var(--green);margin-bottom:6px">It from Bit</div>'
+    + '<div style="color:var(--text);margin-bottom:14px">' + esc(n.itFromBit) + '</div>'
+    + '<div style="font-size:11px;font-weight:600;color:var(--purple);margin-bottom:6px">Simulation</div>'
+    + '<div style="color:var(--text)">' + esc(n.simulation) + '</div>'
+    + '</div>';
+  body.innerHTML = html;
+  openModal('phase-narrative-modal');
+}
+
 function openLeanFile(filePath) {
   var body = document.getElementById('lean-file-body');
   var title = document.getElementById('lean-file-title');
