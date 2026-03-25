@@ -292,7 +292,7 @@ private lemma bosonZeroPiTensorToℂ_respects (h : Type u) [NormedAddCommGroup h
     addConGen (SymmetricPower.Rel ℂ (Fin 0) h) ≤ AddCon.ker (bosonZeroPiTensorToℂ h) := by
   apply AddCon.addConGen_le; intro a b hab
   cases hab with | perm σ g =>
-    show bosonZeroPiTensorToℂ h (⨂ₜ[ℂ] i, g i) = bosonZeroPiTensorToℂ h (⨂ₜ[ℂ] i, g (σ i))
+    change bosonZeroPiTensorToℂ h (⨂ₜ[ℂ] i, g i) = bosonZeroPiTensorToℂ h (⨂ₜ[ℂ] i, g (σ i))
     simp [bosonZeroPiTensorToℂ, PiTensorProduct.isEmptyEquiv_apply_tprod]
 
 /-- The additive map `Sym[ℂ]^0 h → ℂ` lifted from `isEmptyEquiv` through the
@@ -329,7 +329,7 @@ private lemma symZeroToℂ_injective (h : Type u) [NormedAddCommGroup h] [InnerP
 private lemma symZeroToℂ_tprod (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] :
     symZeroToℂ h (SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0) = 1 := by
   unfold symZeroToℂ
-  show (addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).lift (bosonZeroPiTensorToℂ h)
+  change (addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).lift (bosonZeroPiTensorToℂ h)
     (bosonZeroPiTensorToℂ_respects h)
     ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk' (PiTensorProduct.tprod ℂ Fin.elim0)) = 1
   rw [AddCon.lift_mk']
@@ -714,7 +714,7 @@ theorem vacuum_norm : ‖BoseFockSpace.vacuum h‖ = 1 := by
   --   = conj(1) * 1 = 1
   -- So √(re(1)) = √1 = 1
   -- Reduce Nat.rec ... 0 to the base case (bosonZeroInner)
-  show Real.sqrt (RCLike.re (bosonZeroInner h
+  change Real.sqrt (RCLike.re (bosonZeroInner h
     (SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0)
     (SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0))) = 1
   unfold bosonZeroInner
