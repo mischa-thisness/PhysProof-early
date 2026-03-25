@@ -4324,18 +4324,31 @@ async function fetchData(retries) {
     if (restoredFeed) restoredFeed.scrollTop = feedScrollTop;
     var restoredEventList = document.getElementById('event-list');
     if (restoredEventList) restoredEventList.scrollTop = eventScrollTop;
-    // Wire up SVG popup buttons (onclick attrs don't fire on inline SVGs)
-    document.querySelectorAll('.journal-svg .svg-popup-btn').forEach(function(btn) {
-      btn.style.cursor = 'pointer';
-      btn.onclick = function(e) {
-        e.stopPropagation();
-        var popup = btn.closest('svg').querySelector('.svg-popup');
-        if (popup) popup.classList.toggle('show');
-      };
-    });
-    document.querySelectorAll('.journal-svg .svg-popup').forEach(function(popup) {
-      popup.onclick = function() { popup.classList.remove('show'); };
-    });
+    // SVG popup: use event delegation on document (inline SVG onclick attrs don't fire)
+    if (!window._svgPopupWired) {
+      window._svgPopupWired = true;
+      document.addEventListener('click', function(e) {
+        // Walk up from click target to find svg-popup-btn or svg-popup
+        var node = e.target;
+        var maxDepth = 8;
+        while (node && maxDepth-- > 0) {
+          if (node.classList && node.classList.contains('svg-popup-btn')) {
+            e.stopPropagation();
+            var svg = node.closest('svg');
+            if (svg) {
+              var popup = svg.querySelector('.svg-popup');
+              if (popup) popup.classList.toggle('show');
+            }
+            return;
+          }
+          if (node.classList && node.classList.contains('svg-popup') && node.classList.contains('show')) {
+            node.classList.remove('show');
+            return;
+          }
+          node = node.parentNode;
+        }
+      });
+    }
   } catch (err) {
     if (retries > 0) {
       await new Promise(function(r) { setTimeout(r, 1000); });
