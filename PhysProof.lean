@@ -57,6 +57,7 @@ import PhysProof.Physics.Classical.Maxwell
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Physics.Quantum.SchrodingerEquation
 import PhysProof.Physics.Quantum.HarmonicOscillator
+import PhysProof.Physics.Quantum.BellTheorem
 
 -- Physics: Condensed Matter (Applications of QM)
 import PhysProof.Physics.CondensedMatter.CrystalLattice
