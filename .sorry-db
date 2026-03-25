@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-25T16:10:57.291976",
+  "generated": "2026-03-25T16:58:22.619382",
   "stats": {
-    "total": 124,
-    "total_sorry_tokens": 160,
-    "done": 379,
+    "total": 120,
+    "total_sorry_tokens": 157,
+    "done": 383,
     "vacuous": 0,
-    "ready": 124,
+    "ready": 120,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,16 +17,16 @@
         "done_tokens": 22
       },
       "1": {
-        "open": 20,
-        "done": 96,
-        "open_tokens": 21,
-        "done_tokens": 96
+        "open": 19,
+        "done": 97,
+        "open_tokens": 20,
+        "done_tokens": 97
       },
       "2": {
-        "open": 13,
-        "done": 116,
-        "open_tokens": 14,
-        "done_tokens": 116
+        "open": 12,
+        "done": 117,
+        "open_tokens": 15,
+        "done_tokens": 117
       },
       "3": {
         "open": 33,
@@ -47,10 +47,10 @@
         "done_tokens": 2
       },
       "6": {
-        "open": 10,
-        "done": 0,
-        "open_tokens": 11,
-        "done_tokens": 0
+        "open": 8,
+        "done": 2,
+        "open_tokens": 8,
+        "done_tokens": 2
       },
       "7": {
         "open": 8,
@@ -110,7 +110,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 146,
+      "line": 157,
       "name": "theorem liealgebra_simple",
       "kind": "theorem",
       "decl_name": "liealgebra_simple",
@@ -145,7 +145,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 166,
+      "line": 177,
       "name": "theorem killingForm_negative_definite",
       "kind": "theorem",
       "decl_name": "killingForm_negative_definite",
@@ -180,13 +180,13 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 341,
+      "line": 349,
       "name": "theorem center_finite",
       "kind": "theorem",
       "decl_name": "center_finite",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Use the Lie group-Lie algebra correspondence. For representations, apply Schur's Lemma and Weyl's character formula.",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -200,7 +200,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": "2026-03-18T23:22:18.460868",
+      "last_attempt": "2026-03-25T16:57:00.452824",
       "last_attempt_notes": "Center is trivial by simplicity (closed normal, non-abelian rules out top). Added T2Space to typeclass.",
       "tags": [],
       "dummy_model_candidate": null,
@@ -215,7 +215,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 456,
+      "line": 516,
       "name": "def HasDynkinType",
       "kind": "def",
       "decl_name": "HasDynkinType",
@@ -250,7 +250,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 469,
+      "line": 529,
       "name": "theorem compact_simple_classification",
       "kind": "theorem",
       "decl_name": "compact_simple_classification",
@@ -285,7 +285,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 510,
+      "line": 570,
       "name": "theorem lieDim_pos",
       "kind": "theorem",
       "decl_name": "lieDim_pos",
@@ -320,7 +320,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 800,
+      "line": 860,
       "name": "theorem givensRotation_orthogonal",
       "kind": "theorem",
       "decl_name": "givensRotation_orthogonal",
@@ -355,7 +355,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 843,
+      "line": 903,
       "name": "theorem givensRotation_det",
       "kind": "theorem",
       "decl_name": "givensRotation_det",
@@ -390,7 +390,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1301,
+      "line": 1361,
       "name": "lemma so_joined_all",
       "kind": "lemma",
       "decl_name": "so_joined_all",
@@ -425,13 +425,13 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1532,
+      "line": 1592,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 2,
       "description": "SU(n) is a compact simple Lie group for n >= 2.",
       "strategy": "Construct explicit non-commuting matrices in SU(n), e.g. embed SU(2) generators",
       "reference": "Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)",
@@ -460,13 +460,13 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1579,
+      "line": 1646,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 2,
       "description": "SO(n) is a compact simple Lie group for n >= 3 (and n /= 4).",
       "strategy": "Use the Lie group-Lie algebra correspondence. For representations, apply Schur's Lemma and Weyl's character formula.",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -495,7 +495,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1671,
+      "line": 1744,
       "name": "theorem SU2_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU2_is_compact_simple",
@@ -530,7 +530,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1674,
+      "line": 1747,
       "name": "theorem SU3_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU3_is_compact_simple",
@@ -3834,9 +3834,9 @@
       "name": "theorem pushforward_stepApprox_eq",
       "kind": "theorem",
       "decl_name": "pushforward_stepApprox_eq",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Change of variables for pushforward PVM step approximations.  For a bounded function f and the pushforward PVM `E_T = pushforward(E_B, \u03c8)`, the step approximation of f w.r.t. E_T samples f at integer ",
       "strategy": "Unfold stepApprox for both sides. Both are sums over",
       "reference": "Reed & Simon Vol I, Thm VII.2",
@@ -3851,8 +3851,8 @@
         "stones_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-03-25T16:57:00.660820",
+      "last_attempt_notes": "Statement was false; replaced with 9 true lemmas about invBoundedTransformFun",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -3866,7 +3866,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 381,
+      "line": 573,
       "name": "theorem pushforward_integralBounded_eq",
       "kind": "theorem",
       "decl_name": "pushforward_integralBounded_eq",
@@ -3902,7 +3902,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 445,
+      "line": 637,
       "name": "theorem constructSpectralPVM_domain_eq",
       "kind": "theorem",
       "decl_name": "constructSpectralPVM_domain_eq",
@@ -3938,7 +3938,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 512,
+      "line": 704,
       "name": "theorem constructSpectralPVM_inner_eq",
       "kind": "theorem",
       "decl_name": "constructSpectralPVM_inner_eq",
@@ -3974,7 +3974,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 554,
+      "line": 746,
       "name": "theorem constructSpectralPVM_represents",
       "kind": "theorem",
       "decl_name": "constructSpectralPVM_represents",
@@ -4009,7 +4009,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 619,
+      "line": 811,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -4045,7 +4045,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 669,
+      "line": 861,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -4081,7 +4081,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 709,
+      "line": 901,
       "name": "theorem scalarMeasure_diag_eq_of_represents",
       "kind": "theorem",
       "decl_name": "scalarMeasure_diag_eq_of_represents",
@@ -4117,7 +4117,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 733,
+      "line": 925,
       "name": "theorem proj_eq_of_represents",
       "kind": "theorem",
       "decl_name": "proj_eq_of_represents",
@@ -4152,7 +4152,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 753,
+      "line": 945,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -4187,7 +4187,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 795,
+      "line": 987,
       "name": "theorem spectral_theorem",
       "kind": "theorem",
       "decl_name": "spectral_theorem",
@@ -4222,7 +4222,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1056,
+      "line": 1248,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -4257,7 +4257,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1247,
+      "line": 1439,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -4292,7 +4292,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1593,
+      "line": 1785,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -7093,13 +7093,13 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 78,
+      "line": 79,
       "name": "def TensorNetwork.totalBondDim",
       "kind": "def",
       "decl_name": "TensorNetwork.totalBondDim",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Bond dimension on each edge",
       "strategy": "Sum log(bondDim) over edges, or product over edge set",
       "reference": "",
@@ -7112,7 +7112,7 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T16:57:00.506551",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -11473,9 +11473,9 @@
       "name": "def LocMorphism.comp",
       "kind": "def",
       "decl_name": "LocMorphism.comp",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 2,
+      "sorry_count": 0,
       "description": "Identity morphism in Loc.",
       "strategy": "",
       "reference": "",
@@ -11488,7 +11488,7 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T16:57:00.560095",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -11503,7 +11503,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 180,
+      "line": 176,
       "name": "theorem haagKastler_is_lcqft_on_minkowski",
       "kind": "theorem",
       "decl_name": "haagKastler_is_lcqft_on_minkowski",
@@ -11537,7 +11537,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 203,
+      "line": 199,
       "name": "theorem relative_cauchy_evolution",
       "kind": "theorem",
       "decl_name": "relative_cauchy_evolution",
@@ -11571,7 +11571,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 219,
+      "line": 215,
       "name": "theorem minkowski_recovers_poincare",
       "kind": "theorem",
       "decl_name": "minkowski_recovers_poincare",
@@ -17117,7 +17117,7 @@
       "kind": "theorem",
       "decl_name": "finite_lattice_gap_decidable",
       "status": "open",
-      "difficulty": "easy",
+      "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "The finite-volume Hamiltonian H_L is a Hermitian matrix of",
@@ -17131,9 +17131,9 @@
         "digital_physics",
         "spectral_hierarchy"
       ],
-      "attempts": 0,
-      "last_attempt": "2026-03-18T23:22:18.590190",
-      "last_attempt_notes": "Proved via ComputablePred. Depends on sorry'd finiteVolumeGap.",
+      "attempts": 1,
+      "last_attempt": "2026-03-25T16:57:08.066605",
+      "last_attempt_notes": "[fail] Direct ComputablePred construction from finite matrix eigenvalues: ComputablePred requires Sturm sequences for rational polynomial root isolation \u2014 not in Mathlib v4.29. Blocked by computableEigenvalues sorry.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -17379,7 +17379,7 @@
       ],
       "axiom_count": 10,
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 6
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
@@ -18518,7 +18518,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 7
+      "sorry_count": 6
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
@@ -19887,8 +19887,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
@@ -21756,7 +21756,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",

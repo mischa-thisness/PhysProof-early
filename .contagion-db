@@ -1,12 +1,12 @@
 {
-  "generated": "2026-03-25T16:10:57.396698",
+  "generated": "2026-03-25T16:58:22.693211",
   "stats": {
-    "sorry_definitions": 35,
-    "total_downstream_poisoned": 54,
+    "sorry_definitions": 33,
+    "total_downstream_poisoned": 52,
     "critical": 3,
     "high": 0,
-    "medium": 20,
-    "low": 12
+    "medium": 19,
+    "low": 11
   },
   "chains": [
     {
@@ -90,7 +90,7 @@
     {
       "name": "instCompactSimpleLieGroupSU",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1532,
+      "line": 1592,
       "kind": "instance",
       "direct_users": 2,
       "downstream_poisoned": 2,
@@ -127,19 +127,6 @@
       ]
     },
     {
-      "name": "LocMorphism.comp",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 108,
-      "kind": "def",
-      "direct_users": 2,
-      "downstream_poisoned": 2,
-      "severity": "medium",
-      "direct_user_names": [
-        "LocCovQFT",
-        "push_comp_eq"
-      ]
-    },
-    {
       "name": "BosonNParticleSpace.instNormedAddCommGroup",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 364,
@@ -154,7 +141,7 @@
     {
       "name": "HasDynkinType",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 456,
+      "line": 516,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -322,7 +309,7 @@
     {
       "name": "SOSimple",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1579,
+      "line": 1646,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -343,16 +330,6 @@
       "name": "spectralDimension",
       "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
       "line": 107,
-      "kind": "def",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
-    },
-    {
-      "name": "TensorNetwork.totalBondDim",
-      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 78,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,

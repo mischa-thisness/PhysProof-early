@@ -923,7 +923,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-25T16:10:57-06:00 -->
+<!-- Last updated: 2026-03-25T16:58:22-06:00 -->
 
 ## Current Project State
 
@@ -931,14 +931,18 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 124
-- Done: 379 (genuine proofs)
+- Open: 120
+- Done: 383 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 124
+- Ready: 120
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `center_finite` — session 098
+- `TensorNetwork.totalBondDim` — session 098
+- `LocMorphism.comp` — session 098
+- `pushforward_stepApprox_eq` — session 098
 - `hamilton_eulerLagrange_equiv` — session 095
 - `dispatchPrefix_nonmatching` — session 095
 - `dispatchPrefix_matching` — session 095
@@ -947,16 +951,11 @@ Build completed successfully.
 - `dm2_loop_correct` — session 095
 - `vacuum_norm` — session 095
 - `hF_lim` — session 094
-- `generator_shiftByScalarNegI_surjective` — session 094
-- `hermiteFunction_gaussian_envelope` — session 094
-- `invariance_theorem` — session 094
-- `martin_lof_random_incompressible` — session 094
 
 ### Sessions Completed
-       97 sessions
+       98 sessions
 
 ### Next Priority
-1. **Fix `proof-metrics.sh`** — the Lean metaprogram isn't extracting `approxDepth` values. Investigate why all fields are `"?"`.
-2. **Add exit codes** to advisory-only scripts (contagion, deps, sig-drift, sorry-docs, csimp, imports, lint, proof-metrics) so `make integrity` can actually gate.
-3. **Build `error-memory.py`** — persistent index mapping elaborator error patterns to known solutions. Closes the "re-derive same fix" feedback loop.
-4. **Build `pattern-matcher.py`** — structured `.patter
+1. **Fix the spectral theorem architecture** — `pushforward_integralBounded_eq` is false. Need to bypass `integralBounded` for pushforward PVM and work directly with bounded transform + scalar measures (option C from session 095 notes).
+2. **Prove `scalarMeasure_eq_of_bounded_integrals_agree`** — the uniqueness lemma (line 669, hard, unblocks 4). This is the new critical path since pushforward approach needs rethinking.
+3. **Fix proof-metrics.sh** — still producing all `"?"`. The Lean metaprogra
