@@ -623,49 +623,218 @@ private theorem annihilationOp_hermiteFunction_conj (n : ℕ) (x : ℝ) :
     exact huniq.symm
   rw [hd]; ring
 
+/-! ### Integrability infrastructure: polynomial × Gaussian bounds -/
+
+section IntegrabilityInfra
+
+open MeasureTheory Filter Real
+
+/-- |x|^N × exp(−b x²) is integrable for b > 0 and any N : ℕ.
+    Follows from `integrable_rpow_mul_exp_neg_mul_sq` via the norm trick. -/
+private lemma integrable_abs_pow_mul_gaussian (N : ℕ) {b : ℝ} (hb : 0 < b) :
+    MeasureTheory.Integrable (fun x : ℝ => |x| ^ N * Real.exp (-b * x ^ 2)) := by
+  have hs : (-1 : ℝ) < (N : ℝ) := by exact_mod_cast (show (-1 : ℤ) < N by omega)
+  have h := integrable_rpow_mul_exp_neg_mul_sq hb hs
+  -- h : Integrable (fun x => x ^ (↑N : ℝ) * exp(-b * x²))
+  -- We need: Integrable (fun x => |x| ^ N * exp(-b * x²))
+  -- |x|^N * exp(-bx²) = |x^N * exp(-bx²)| since |x|^N = |x^N| and exp > 0
+  -- So this equals ‖rpow-version‖, and Integrable f → Integrable ‖f‖
+  refine h.norm.congr (Filter.Eventually.of_forall fun x => ?_)
+  simp only [Real.norm_eq_abs, abs_mul, abs_of_nonneg (Real.exp_pos _).le]
+  congr 1
+  -- |x ^ (↑N : ℝ)| = |x ^ N| = |x| ^ N  (rpow_natCast + abs_pow)
+  rw [Real.rpow_natCast, abs_pow]
+
+/-- (1 + |x|)^N ≤ 2^N × (1 + |x|^N). -/
+private lemma one_add_abs_pow_le (x : ℝ) (N : ℕ) :
+    (1 + |x|) ^ N ≤ 2 ^ N * (1 + |x| ^ N) := by
+  calc (1 + |x|) ^ N
+      ≤ (2 * max 1 |x|) ^ N := by
+        exact pow_le_pow_left₀ (by linarith [abs_nonneg x])
+          (by linarith [le_max_left 1 |x|, le_max_right 1 |x|]) N
+    _ = 2 ^ N * (max 1 |x|) ^ N := by rw [mul_pow]
+    _ ≤ 2 ^ N * (1 + |x| ^ N) := by
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        rcases le_or_gt |x| 1 with h | h
+        · rw [max_eq_left h]; simp only [one_pow]; linarith [pow_nonneg (abs_nonneg x) N]
+        · rw [max_eq_right h.le]; linarith
+
+/-- (1 + |x|)^N × exp(−b x²) is integrable for b > 0. -/
+private lemma integrable_poly_gaussian (N : ℕ) {b : ℝ} (hb : 0 < b) :
+    MeasureTheory.Integrable
+      (fun x : ℝ => (1 + |x|) ^ N * Real.exp (-b * x ^ 2)) := by
+  have hg := ((integrable_exp_neg_mul_sq hb).add
+    (integrable_abs_pow_mul_gaussian N hb)).const_mul (2 ^ N : ℝ)
+  have hcont : Continuous (fun x : ℝ => (1 + |x|) ^ N * Real.exp (-b * x ^ 2)) := by
+    apply Continuous.mul
+    · exact (continuous_const.add continuous_abs).pow N
+    · exact (show Continuous (fun x : ℝ => -b * x ^ 2) from by fun_prop).rexp
+  exact hg.mono' hcont.aestronglyMeasurable (Filter.Eventually.of_forall fun x => by
+    rw [Real.norm_of_nonneg (mul_nonneg (by positivity) (Real.exp_pos _).le)]
+    calc (1 + |x|) ^ N * Real.exp (-b * x ^ 2)
+        ≤ 2 ^ N * (1 + |x| ^ N) * Real.exp (-b * x ^ 2) :=
+          mul_le_mul_of_nonneg_right (one_add_abs_pow_le x N) (Real.exp_pos _).le
+      _ = 2 ^ N * (Real.exp (-b * x ^ 2) + |x| ^ N * Real.exp (-b * x ^ 2)) := by ring)
+
+/-- A ℂ-valued function with Gaussian envelope bound is integrable. -/
+private lemma gaussian_bound_integrable {f : ℝ → ℂ} {b : ℝ} (hb : 0 < b)
+    {N : ℕ} {C : ℝ}
+    (hbound : ∀ x : ℝ, ‖f x‖ ≤ C * (1 + |x|) ^ N * Real.exp (-b * x ^ 2))
+    (hf_meas : MeasureTheory.AEStronglyMeasurable f MeasureTheory.MeasureSpace.volume) :
+    MeasureTheory.Integrable f := by
+  rcases le_or_gt C 0 with hC | hC
+  · -- If C ≤ 0, then ‖f x‖ ≤ 0 for all x (since (1+|x|)^N * exp(...) > 0)
+    -- so f = 0 a.e., hence integrable
+    have hf_zero : ∀ x, f x = 0 := fun x => by
+      have := hbound x
+      have hpos : 0 < (1 + |x|) ^ N * Real.exp (-b * x ^ 2) := by positivity
+      have : ‖f x‖ ≤ 0 := le_trans this (by nlinarith)
+      exact norm_eq_zero.mp (le_antisymm this (norm_nonneg _))
+    exact (integrable_zero _ _ _).congr (Filter.Eventually.of_forall fun x => (hf_zero x).symm)
+  · exact ((integrable_poly_gaussian N hb).const_mul C).mono' hf_meas
+      (Filter.Eventually.of_forall fun x => le_trans (hbound x) (by rw [mul_assoc]))
+
+/-! ### Gaussian envelope bound for Hermite functions
+
+The key technical lemma: each Hermite function satisfies a Gaussian envelope bound
+  ‖φ_n(x)‖ ≤ C_n · (1 + |x|)^n · exp(−x²/4)
+for some constant C_n. This is proved by induction using the recursive definition
+  φ_{n+1}(x) = (1/√(n+1)√2) · (x · φ_n(x) − φ_n'(x))
+together with the derivative relation (from annihilation)
+  φ_n'(x) = √(2n) · φ_{n−1}(x) − x · φ_n(x). -/
+
+/-- Gaussian envelope for Hermite functions and their derivatives:
+    for each n, there exists C > 0 such that
+    ‖φ_n(x)‖ ≤ C · (1+|x|)^n · exp(−x²/4) and
+    ‖φ_n'(x)‖ ≤ C · (1+|x|)^(n+1) · exp(−x²/4). -/
+private theorem hermiteFunction_gaussian_envelope (n : ℕ) :
+    ∃ C : ℝ, 0 < C ∧
+    (∀ x : ℝ, ‖hermiteFunction n x‖ ≤ C * (1 + |x|) ^ n * Real.exp (-(1/4) * x ^ 2)) ∧
+    (∀ x : ℝ, ‖deriv (hermiteFunction n) x‖ ≤
+      C * (1 + |x|) ^ (n + 1) * Real.exp (-(1/4) * x ^ 2)) := by
+  sorry
+  -- SORRY STATUS: Gaussian envelope for Hermite functions
+  -- DIFFICULTY: Hard — requires induction on n with careful constant tracking
+  -- STRATEGY: Base n=0: ‖φ_0(x)‖ = π^{-1/4}·exp(-x²/2) ≤ π^{-1/4}·exp(-x²/4)
+  --   Derivative: ‖φ_0'(x)‖ = π^{-1/4}·|x|·exp(-x²/2) ≤ π^{-1/4}·(1+|x|)·exp(-x²/4)
+  --   Step: φ_{n+1} = (1/√(n+1)√2)(x·φ_n - φ_n') where φ_n' = √(2n)φ_{n-1} - xφ_n.
+  --   IH gives bounds on φ_n, φ_n', φ_{n-1}. Track constants through the recursion.
+  -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Prop. 1.5.1
+  -- DEPENDENCIES: Purely analytical; no dependencies on other sorrys.
+
 /-! ### Integrability of Hermite function products -/
 
 /-- Products of Hermite functions are integrable: ∫ |φ_m(x) · φ_n(x)| < ∞.
-    Hermite functions are polynomial×Gaussian, so products are
-    polynomial × exp(-x²), integrable. -/
+    Proof: the Gaussian envelope bounds give
+    ‖φ_m(x)·φ_n(x)‖ ≤ C_m·C_n·(1+|x|)^(m+n)·exp(−x²/2),
+    which is integrable by `integrable_poly_gaussian`. -/
 private theorem hermiteFunction_product_integrable (m n : ℕ) :
     MeasureTheory.Integrable
       (fun x : ℝ => hermiteFunction m x * hermiteFunction n x) := by
-  sorry
-  -- SORRY STATUS: Integrability of Hermite function products
-  -- DIFFICULTY: Hard — needs polynomial×Gaussian decomposition
-  -- STRATEGY: Prove Gaussian bound ‖φ_n(x)‖ ≤ C_n·(1+x²)^n·exp(-x²/4) by induction,
-  --   then products bounded by integrable function.
-  -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1
+  obtain ⟨Cm, hCm, hbm, _⟩ := hermiteFunction_gaussian_envelope m
+  obtain ⟨Cn, hCn, hbn, _⟩ := hermiteFunction_gaussian_envelope n
+  apply gaussian_bound_integrable (by norm_num : (0:ℝ) < 1/2)
+    (N := m + n) (C := Cm * Cn)
+  · intro x
+    calc ‖hermiteFunction m x * hermiteFunction n x‖
+        = ‖hermiteFunction m x‖ * ‖hermiteFunction n x‖ := norm_mul _ _
+      _ ≤ (Cm * (1 + |x|) ^ m * Real.exp (-(1/4) * x ^ 2)) *
+          (Cn * (1 + |x|) ^ n * Real.exp (-(1/4) * x ^ 2)) :=
+        mul_le_mul (hbm x) (hbn x) (norm_nonneg _) (by positivity)
+      _ = Cm * Cn * ((1 + |x|) ^ m * (1 + |x|) ^ n) *
+          (Real.exp (-(1/4) * x ^ 2) * Real.exp (-(1/4) * x ^ 2)) := by ring
+      _ = Cm * Cn * (1 + |x|) ^ (m + n) * Real.exp (-(1/2) * x ^ 2) := by
+          rw [pow_add, ← Real.exp_add]; ring_nf
+  · exact ((hermiteFunction_smooth m).continuous.aestronglyMeasurable.mul
+      (hermiteFunction_smooth n).continuous.aestronglyMeasurable)
 
-/-- Products of a Hermite function with a derivative of another are integrable. -/
+/-- Products of a Hermite function with a derivative of another are integrable.
+    Uses the derivative Gaussian envelope from `hermiteFunction_gaussian_envelope`. -/
 private theorem hermiteFunction_deriv_product_integrable (m n : ℕ) :
     MeasureTheory.Integrable
       (fun x : ℝ => hermiteFunction m x * deriv (hermiteFunction n) x) := by
-  sorry
-  -- SORRY STATUS: Integrability of Hermite × derivative products
-  -- DIFFICULTY: Hard — same infrastructure as product_integrable
-  -- STRATEGY: Use derivative formula φ_n' = √(2n)·φ_{n-1} - x·φ_n to reduce
-  --   to Hermite function products, or use Gaussian bound on derivatives.
+  obtain ⟨Cm, hCm, hbm, _⟩ := hermiteFunction_gaussian_envelope m
+  obtain ⟨Cn, hCn, _, hdbn⟩ := hermiteFunction_gaussian_envelope n
+  apply gaussian_bound_integrable (by norm_num : (0:ℝ) < 1/2)
+    (N := m + n + 1) (C := Cm * Cn)
+  · intro x
+    calc ‖hermiteFunction m x * deriv (hermiteFunction n) x‖
+        = ‖hermiteFunction m x‖ * ‖deriv (hermiteFunction n) x‖ := norm_mul _ _
+      _ ≤ (Cm * (1 + |x|) ^ m * Real.exp (-(1/4) * x ^ 2)) *
+          (Cn * (1 + |x|) ^ (n + 1) * Real.exp (-(1/4) * x ^ 2)) :=
+        mul_le_mul (hbm x) (hdbn x) (norm_nonneg _) (by positivity)
+      _ = Cm * Cn * ((1 + |x|) ^ m * (1 + |x|) ^ (n + 1)) *
+          (Real.exp (-(1/4) * x ^ 2) * Real.exp (-(1/4) * x ^ 2)) := by ring
+      _ = Cm * Cn * (1 + |x|) ^ (m + n + 1) * Real.exp (-(1/2) * x ^ 2) := by
+          rw [show m + n + 1 = m + (n + 1) from by omega]
+          rw [pow_add, ← Real.exp_add]; ring_nf
+  · exact ((hermiteFunction_smooth m).continuous.aestronglyMeasurable.mul
+      ((contDiff_infty.mp (hermiteFunction_smooth n) 1).continuous_deriv le_rfl).aestronglyMeasurable)
 
-/-- Products of a derivative with a Hermite function are integrable. -/
+/-- Products of a derivative with a Hermite function are integrable.
+    Symmetric to `hermiteFunction_deriv_product_integrable`. -/
 private theorem hermiteFunction_deriv_product_integrable' (m n : ℕ) :
     MeasureTheory.Integrable
       (fun x : ℝ => deriv (hermiteFunction m) x * hermiteFunction n x) := by
-  sorry
-  -- SORRY STATUS: Integrability of derivative × Hermite function products
-  -- DIFFICULTY: Hard — symmetric to hermiteFunction_deriv_product_integrable
-  -- STRATEGY: Same approach.
+  obtain ⟨Cm, hCm, _, hdbm⟩ := hermiteFunction_gaussian_envelope m
+  obtain ⟨Cn, hCn, hbn, _⟩ := hermiteFunction_gaussian_envelope n
+  apply gaussian_bound_integrable (by norm_num : (0:ℝ) < 1/2)
+    (N := m + n + 1) (C := Cm * Cn)
+  · intro x
+    calc ‖deriv (hermiteFunction m) x * hermiteFunction n x‖
+        = ‖deriv (hermiteFunction m) x‖ * ‖hermiteFunction n x‖ := norm_mul _ _
+      _ ≤ (Cm * (1 + |x|) ^ (m + 1) * Real.exp (-(1/4) * x ^ 2)) *
+          (Cn * (1 + |x|) ^ n * Real.exp (-(1/4) * x ^ 2)) :=
+        mul_le_mul (hdbm x) (hbn x) (norm_nonneg _) (by positivity)
+      _ = Cm * Cn * ((1 + |x|) ^ (m + 1) * (1 + |x|) ^ n) *
+          (Real.exp (-(1/4) * x ^ 2) * Real.exp (-(1/4) * x ^ 2)) := by ring
+      _ = Cm * Cn * (1 + |x|) ^ (m + n + 1) * Real.exp (-(1/2) * x ^ 2) := by
+          rw [show m + n + 1 = m + 1 + n from by omega]
+          rw [pow_add, ← Real.exp_add]; ring_nf
+  · exact (((contDiff_infty.mp (hermiteFunction_smooth m) 1).continuous_deriv le_rfl).aestronglyMeasurable.mul
+      (hermiteFunction_smooth n).continuous.aestronglyMeasurable)
 
-
-/-- Products of (↑x * φ_m * φ_n) are integrable. -/
+/-- Products of (↑x * φ_m * φ_n) are integrable.
+    The extra factor of x adds one power to the polynomial envelope. -/
 private theorem hermiteFunction_x_product_integrable (m n : ℕ) :
     MeasureTheory.Integrable
       (fun x : ℝ => (↑x : ℂ) * hermiteFunction m x * hermiteFunction n x) := by
-  sorry
-  -- SORRY STATUS: Integrability of x-weighted Hermite function products
-  -- DIFFICULTY: Hard — same infrastructure as product_integrable
-  -- STRATEGY: Same Gaussian bound approach; the extra x adds one power to the polynomial.
+  obtain ⟨Cm, hCm, hbm, _⟩ := hermiteFunction_gaussian_envelope m
+  obtain ⟨Cn, hCn, hbn, _⟩ := hermiteFunction_gaussian_envelope n
+  apply gaussian_bound_integrable (by norm_num : (0:ℝ) < 1/2)
+    (N := m + n + 1) (C := Cm * Cn)
+  · intro x
+    have h1 : |x| ≤ 1 + |x| := le_add_of_nonneg_left (by norm_num)
+    have hexp : Real.exp (-(1/4) * x ^ 2) * Real.exp (-(1/4) * x ^ 2) =
+        Real.exp (-(1/2) * x ^ 2) := by rw [← Real.exp_add]; ring_nf
+    have hpow : (1 + |x|) * ((1 + |x|) ^ m * (1 + |x|) ^ n) =
+        (1 + |x|) ^ (m + n + 1) := by
+      rw [← pow_add, ← pow_succ']
+    -- ‖(↑x) * φ_m * φ_n‖ ≤ |x| * (‖φ_m‖ * ‖φ_n‖) via submultiplicativity
+    calc ‖(↑x : ℂ) * hermiteFunction m x * hermiteFunction n x‖
+        ≤ ‖(↑x : ℂ) * hermiteFunction m x‖ * ‖hermiteFunction n x‖ := norm_mul_le _ _
+      _ ≤ (‖(↑x : ℂ)‖ * ‖hermiteFunction m x‖) * ‖hermiteFunction n x‖ :=
+          mul_le_mul_of_nonneg_right (norm_mul_le _ _) (norm_nonneg _)
+      _ = |x| * ‖hermiteFunction m x‖ * ‖hermiteFunction n x‖ := by
+          rw [Complex.norm_real, Real.norm_eq_abs]
+      _ ≤ |x| * (Cm * (1 + |x|) ^ m * Real.exp (-(1/4) * x ^ 2)) *
+          (Cn * (1 + |x|) ^ n * Real.exp (-(1/4) * x ^ 2)) :=
+        mul_le_mul (mul_le_mul_of_nonneg_left (hbm x) (abs_nonneg _))
+          (hbn x) (norm_nonneg _) (by positivity)
+      _ = Cm * Cn * |x| * (1 + |x|) ^ m * (1 + |x|) ^ n *
+          (Real.exp (-(1/4) * x ^ 2) * Real.exp (-(1/4) * x ^ 2)) := by ring
+      _ = Cm * Cn * |x| * (1 + |x|) ^ m * (1 + |x|) ^ n *
+          Real.exp (-(1/2) * x ^ 2) := by rw [hexp]
+      _ ≤ Cm * Cn * (1 + |x|) * (1 + |x|) ^ m * (1 + |x|) ^ n *
+          Real.exp (-(1/2) * x ^ 2) := by gcongr
+      _ = Cm * Cn * ((1 + |x|) * ((1 + |x|) ^ m * (1 + |x|) ^ n)) *
+          Real.exp (-(1/2) * x ^ 2) := by ring
+      _ = Cm * Cn * (1 + |x|) ^ (m + n + 1) * Real.exp (-(1/2) * x ^ 2) := by rw [hpow]
+  · exact ((Complex.ofRealCLM.continuous.mul
+      (hermiteFunction_smooth m).continuous).mul
+      (hermiteFunction_smooth n).continuous).aestronglyMeasurable
+
+end IntegrabilityInfra
 
 /-- **L2 adjointness of creation and annihilation operators on Hermite functions.**
 
