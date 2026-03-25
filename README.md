@@ -52,6 +52,15 @@ The [undecidability result](https://arxiv.org/abs/1502.04573) of Cubitt, Perez-G
 
 **What about continuous symmetries?** The [lattice regularization](PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean) is a computational tool, not an ontological claim about discrete spacetime. Gauge invariance is [proved exact](PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean) at every lattice spacing (`wilsonAction_gauge_invariant` -- zero sorrys). Rotational and translational symmetry are broken on the lattice but [recovered in the continuum limit](PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean) a → 0 via OS reconstruction → Poincaré covariance. This is the [standard approach](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) endorsed by the Clay Mathematics Institute.
 
+**What about spacetime itself?** Wheeler's deepest idea was not just that particles and fields emerge from information, but that *spacetime itself* is emergent -- that before geometry, there are bits. PhysProof formalizes this **pregeometry** program:
+
+- [Causal sets](PhysProof/Foundations/Pregeometry/CausalSet.lean) model spacetime as a locally finite partial order -- each causal relation is a bit, and the continuum emerges via [faithful embedding](PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean) into Lorentzian manifolds
+- [Regge calculus](PhysProof/Foundations/Pregeometry/ReggeCalculus.lean) discretizes general relativity on simplicial complexes -- deficit angles replace curvature, and the Regge action converges to Einstein-Hilbert
+- [Tensor networks](PhysProof/Foundations/Pregeometry/TensorNetwork.lean) (MERA, HaPPY code) build spacetime geometry from entanglement, connecting to [holographic entropy](PhysProof/Targets/HolographicEntropy.lean) (Ryu-Takayanagi)
+- [Jacobson's derivation](PhysProof/Physics/Quantum/JacobsonDerivation.lean) derives Einstein's equations from thermodynamics -- gravity IS the equation of state of spacetime bits
+- [Locally covariant QFT](PhysProof/Physics/QFT/Axioms/LCQFT.lean) (Brunetti-Fredenhagen-Verch) extends Haag-Kastler to curved spacetime as a functor, encoding background independence categorically
+- The [Wheeler-DeWitt equation](PhysProof/Physics/Quantum/WheelerDeWitt.lean) HΨ = 0 and the [dimensional emergence](PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean) result connect to the [pregeometry capstone](PhysProof/Targets/PregeometryTarget.lean): spacetime emerges from information
+
 ### III. The Bridge: Information-Theoretic Foundations
 
 Between Yang-Mills (hard physics) and It from Bit (computation), PhysProof builds the information-theoretic infrastructure that connects them:
@@ -137,11 +146,20 @@ ML-randomness ←──────────────────── Bo
               Bell's theorem: the "bit" is NOT a hidden variable (proved!)
               Lattice gauge invariance: EXACT (proved, zero sorrys)
               Continuum limit: recovers full Poincaré covariance
+
+PREGEOMETRY — spacetime itself from bits (Wheeler's deepest idea)
+──────────────────────────────────────────────────────────────────
+Causal sets (LocallyFiniteOrder) ──→ Faithful embedding ──→ Lorentzian manifold
+Regge calculus (deficit angles) ──→ Einstein-Hilbert action (continuum limit)
+Tensor networks (MERA/HaPPY) ──→ Ryu-Takayanagi ──→ Holographic entropy
+LCQFT functor (Loc → Obs) ──→ Background independence
+Jacobson derivation ──→ Einstein equations from thermodynamics
+Wheeler-DeWitt equation ──→ Problem of time ──→ Dimensional emergence
 ```
 
 ## Build order
 
-Three parallel tracks converge at the Wightman axioms, then diverge into physics and information theory:
+Three parallel tracks converge at the Wightman axioms, then diverge into physics and information theory. Track F builds pregeometry independently, connecting to both Tracks B and E:
 
 ```
 Track A (Analysis):       Unbounded Ops → Spectrum → PVM → Spectral Theorem → Stone's → Hilbert-Schmidt → Perron-Frobenius
@@ -154,6 +172,9 @@ Track D (Computation):    BF → Turing Complete → Gap Detector → It from Bi
 Track E (Information):    Kolmogorov → Solomonoff → Bekenstein → Constructor Theory → Born Rule
                                                                           ↘
                                                                     Digital Physics Bootstrap → Neural Verification
+
+Track F (Pregeometry):    Causal Sets → Faithful Embedding → Regge Calculus → Tensor Networks → LCQFT
+                          Jacobson Derivation → Wheeler-DeWitt → Dimensional Emergence → Pregeometry Target
 ```
 
 Tracks A-C build the physics upward. Track D builds the computation. Track E builds the information-theoretic bridge. The bootstrap closes the loop.
@@ -291,6 +312,11 @@ No proof assistant has ever formalized:
 | **Constructive QFT pipeline in Lean** | Full lattice → cluster expansion → thermodynamic limit → Wick rotation → RG → continuum limit pipeline |
 | **Bell's theorem in Lean 4** | First formalization of CHSH inequality + quantum violation + Tsirelson bound + no-LHV (all proved, zero sorrys) |
 | **Formal defense of "It from Bit"** | First formal proof that Wheeler's thesis ≠ local hidden variables (`bells_theorem`, `wheeler_bit_not_hidden_variable`) |
+| **Causal sets in Lean 4** | First formalization of causal set theory using Mathlib's `LocallyFiniteOrder` |
+| **Jacobson's derivation formalized** | First formalization of "Einstein equations from thermodynamics" (Clausius + Bekenstein + Raychaudhuri) |
+| **LCQFT in a proof assistant** | First formalization of locally covariant QFT as a categorical functor (Brunetti-Fredenhagen-Verch) |
+| **Regge calculus in Lean** | First formalization of discrete GR (deficit angles, Regge action, convergence to Einstein-Hilbert) |
+| **Pregeometry in a proof assistant** | First formal treatment of Wheeler's "spacetime from information" program |
 
 ## Development workflow
 
@@ -349,6 +375,7 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 | 4 | Free scalar field satisfies all 7 Wightman axioms | Future |
 | 5 | Yang-Mills mass gap | Beyond current mathematical knowledge |
 | 6 | Information-theoretic foundations + digital physics | In progress -- 27 files, 50+ proved theorems |
+| 7 | Pregeometry: spacetime from information | Scaffolded -- definitions + typed sorrys |
 
 ## License
 

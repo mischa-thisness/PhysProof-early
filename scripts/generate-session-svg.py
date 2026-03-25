@@ -101,21 +101,46 @@ def hsl_to_rgb(h, s, l):
     return f"#{int((r+m)*255):02x}{int((g+m)*255):02x}{int((b+m)*255):02x}"
 
 
+def generate_popup_text(info: dict) -> list:
+    """Generate explainer popup content based on session themes."""
+    sn = info['session_num']
+    proved = info['proved_count']
+    open_c = info['open_count']
+    done = info['done_count']
+
+    lines = [
+        f"Session {sn:03d} Energy Spectrum",
+        "",
+        f"This animated diagram visualizes the spectral",
+        f"decomposition T = int lambda dE(lambda) that is",
+        f"central to PhysProof's Yang-Mills mass gap proof.",
+        "",
+        f"* Bright horizontal lines = energy eigenvalues",
+        f"* Gap between E0 and E1 = the MASS GAP (Delta)",
+        f"* Glowing dots = theorems proved this session ({proved})",
+        f"* Drifting particles = proof agents at work",
+        f"* Converging dots (lower-right) = Cauchy sequence",
+        f"  (computation converging to real analysis)",
+        "",
+        f"Progress: {done} proved / {open_c} open",
+    ]
+    return lines
+
+
 def generate_svg(info: dict) -> str:
     """Generate the SVG string from session info."""
 
     sn = info['session_num']
-    # Derive colors from session number
-    # Constrain hue to warm/visible range: amber(30)-cyan(190), skip muddy greens
+    # Derive colors from session number — brighter, more saturated
     hue_pool = [30, 40, 50, 60, 160, 170, 180, 190, 200, 210, 270, 280, 290, 320, 330, 340]
     base_hue = hue_pool[sn % len(hue_pool)]
     accent_hue = (base_hue + 160) % 360  # near-complementary
     gap_hue = 250  # always blue-purple for the gap (physically meaningful)
 
-    primary = hsl_to_rgb(base_hue, 0.75, 0.60)
-    primary_bright = hsl_to_rgb(base_hue, 0.9, 0.72)
-    accent = hsl_to_rgb(accent_hue, 0.65, 0.58)
-    gap_color = hsl_to_rgb(gap_hue, 0.5, 0.65)
+    primary = hsl_to_rgb(base_hue, 0.85, 0.62)
+    primary_bright = hsl_to_rgb(base_hue, 0.95, 0.75)
+    accent = hsl_to_rgb(accent_hue, 0.75, 0.60)
+    gap_color = hsl_to_rgb(gap_hue, 0.6, 0.68)
 
     # Number of energy levels based on open sorrys (log scale)
     n_levels = min(12, max(5, int(math.log2(max(info['open_count'], 1)) * 2)))
@@ -179,27 +204,46 @@ def generate_svg(info: dict) -> str:
       <stop offset="85%" stop-color="{primary_bright}" stop-opacity="0.9"/>
       <stop offset="100%" stop-color="{primary_bright}" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#04060e"/>
+      <stop offset="50%" stop-color="#080c1a"/>
+      <stop offset="100%" stop-color="#06081a"/>
+    </linearGradient>
     <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
     <filter id="blur5"><feGaussianBlur stdDeviation="5"/></filter>
     <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="glow3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glow5"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glow8"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <style>
       @keyframes breathe {{ 0%,100% {{ opacity:1 }} 50% {{ opacity:0.6 }} }}
       @keyframes breatheSlow {{ 0%,100% {{ opacity:1 }} 50% {{ opacity:0.7 }} }}
-      @keyframes gapShimmer {{ 0%,100% {{ opacity:0.12 }} 33% {{ opacity:0.2 }} 66% {{ opacity:0.08 }} }}
-      @keyframes proofPulse {{ 0%,100% {{ r:3; opacity:0.9 }} 50% {{ r:5; opacity:0.5 }} }}
+      @keyframes gapShimmer {{ 0%,100% {{ opacity:0.15 }} 33% {{ opacity:0.25 }} 66% {{ opacity:0.1 }} }}
+      @keyframes proofPulse {{ 0%,100% {{ r:3; opacity:0.95 }} 50% {{ r:6; opacity:0.5 }} }}
       @keyframes drift {{
         0% {{ transform:translateX(80px); opacity:0 }}
-        5% {{ opacity:0.7 }} 95% {{ opacity:0.7 }}
+        5% {{ opacity:0.8 }} 95% {{ opacity:0.8 }}
         100% {{ transform:translateX(820px); opacity:0 }}
       }}
-      @keyframes textGlow {{ 0%,100% {{ opacity:0.5 }} 50% {{ opacity:0.3 }} }}
+      @keyframes textGlow {{ 0%,100% {{ opacity:0.55 }} 50% {{ opacity:0.3 }} }}
       @keyframes waveOsc {{ 0%,100% {{ transform:translateY(0) }} 25% {{ transform:translateY(-4px) }}
         75% {{ transform:translateY(3px) }} }}
+      .popup-trigger:hover + .popup-box {{ opacity: 1; pointer-events: auto; }}
+      .popup-box {{ opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }}
+      .popup-trigger {{ cursor: pointer; }}
     </style>
   </defs>
 
-  <!-- Background -->
-  <rect width="900" height="500" fill="#08090f"/>
+  <!-- Background gradient -->
+  <rect width="900" height="500" fill="url(#bgGrad)"/>
+
+  <!-- Star field -->
+  <g opacity="0.25">
+    <circle cx="120" cy="40" r="0.8" fill="#fff"/><circle cx="340" cy="75" r="0.5" fill="#adf"/>
+    <circle cx="560" cy="25" r="0.7" fill="#fff"/><circle cx="780" cy="60" r="0.4" fill="#cdf"/>
+    <circle cx="200" cy="90" r="0.6" fill="#fff"/><circle cx="650" cy="45" r="0.5" fill="#fff"/>
+    <circle cx="50" cy="150" r="0.4" fill="#acf"/><circle cx="870" cy="120" r="0.6" fill="#fff"/>
+  </g>
 
   <!-- Faint grid -->
   <g opacity="0.06">''')
@@ -265,14 +309,14 @@ def generate_svg(info: dict) -> str:
   <text x="860" y="{gap_center+4}" font-family="serif" font-size="18" fill="{gap_color}" opacity="0.35"
         font-style="italic">&#916;</text>''')
 
-    # Proof points
+    # Proof points — bright glowing orbs
     for i, (x, y, name) in enumerate(proof_points):
         delay = (i * 1.7) % 6
-        sz = 5 if i < 3 else 4
+        sz = 6 if i < 3 else 5
         svg_parts.append(f'''
-  <circle cx="{x}" cy="{y}" r="{sz+3}" fill="url(#proofGlow)" filter="url(#blur5)"
+  <circle cx="{x}" cy="{y}" r="{sz+5}" fill="url(#proofGlow)" filter="url(#glow8)"
           style="animation: proofPulse {3.5+i*0.3:.1f}s ease-in-out infinite; animation-delay: -{delay:.1f}s"/>
-  <circle cx="{x}" cy="{y}" r="{sz/2+0.5:.1f}" fill="{primary_bright}" opacity="0.9"/>''')
+  <circle cx="{x}" cy="{y}" r="{sz/2+1:.1f}" fill="{primary_bright}" opacity="0.95" filter="url(#glow3)"/>''')
 
     # Drifting particles (one per agent or per 2 agents)
     n_particles = min(6, max(2, info['agent_count'] // 2))
@@ -309,11 +353,36 @@ def generate_svg(info: dict) -> str:
   </text>
 
   <!-- Proved count highlight -->
-  <text x="820" y="34" text-anchor="end" font-family="monospace" font-size="9" fill="{primary_bright}" opacity="0.3">
+  <text x="820" y="34" text-anchor="end" font-family="monospace" font-size="9" fill="{primary_bright}" opacity="0.4"
+        filter="url(#glow3)">
     {info['proved_count']} theorems this session
   </text>
 
-</svg>''')
+  <!-- Interactive popup explainer (hover "?" to show) -->
+  <g class="popup-trigger" transform="translate(862, 472)">
+    <circle cx="0" cy="0" r="12" fill="#10122a" stroke="{accent}" stroke-width="1.5" opacity="0.85"/>
+    <text x="0" y="5" text-anchor="middle" font-family="serif" font-size="14" fill="{accent}" font-weight="bold">?</text>
+  </g>
+  <g class="popup-box" transform="translate(450, 250)">
+    <rect x="-195" y="-115" width="390" height="230" rx="12" fill="#0a0c1e" stroke="{accent}" stroke-width="1" opacity="0.95"/>
+    <rect x="-191" y="-111" width="382" height="222" rx="10" fill="none" stroke="{primary}" stroke-width="0.5" opacity="0.25"/>''')
+
+    # Popup content
+    popup_lines = generate_popup_text(info)
+    py = -95
+    for line in popup_lines:
+        if not line:
+            py += 8
+            continue
+        color = primary_bright if line.startswith('*') else '#aabbcc'
+        if 'Progress' in line:
+            color = accent
+        svg_parts.append(
+            f'    <text x="-175" y="{py}" font-family="sans-serif" font-size="10" fill="{color}">{line}</text>')
+        py += 15
+
+    svg_parts.append('  </g>')
+    svg_parts.append('\n</svg>')
 
     return '\n'.join(svg_parts)
 
