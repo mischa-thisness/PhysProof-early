@@ -1565,7 +1565,7 @@ function getNodeStyle(node, isSelected) {
   var isAxiom = !isAudit && !isPlanned && node.status === 'done' && node.sorry === 0 && node.axiom_count > 0;
   var isSimulation = node.phase === 8;
   return {
-    sc: isSimulation ? 'var(--phase-8)' : sc, isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom,
+    sc: isSimulation ? 'var(--phase-8)' : sc, isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom, isSimulation: isSimulation,
     stroke: isSimulation ? 'var(--node-stroke-simulation)' : isSelected ? sc : isProven ? 'var(--node-stroke-proven)' : isAxiom ? 'var(--node-stroke-axiom)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--node-stroke-planned)' : isCritical ? 'var(--node-stroke-critical)' : 'var(--node-stroke-default)',
     strokeW: isSimulation ? 2 : isSelected ? 1.5 : isProven ? 1.5 : isAxiom ? 1.2 : isAudit ? 1.2 : isCritical ? 1.5 : 1,
     fill: isSimulation ? 'var(--node-fill-simulation)' : isSelected ? 'var(--node-fill-selected)' : isProven ? 'var(--node-fill-proven)' : isAxiom ? 'var(--node-fill-axiom)' : isAudit ? 'var(--node-fill-audit)' : isPlanned ? 'var(--node-fill-planned)' : 'var(--node-fill)',
@@ -2133,7 +2133,7 @@ function _renderGraphInner(graphEl) {
   // Phase tinted backgrounds (drawn first, behind everything)
   phaseBgs.forEach(function(b) {
     var phC = PHASE_COLORS[b.p];
-    var bandOpacity = '0.12';
+    var bandOpacity = b.p === 8 ? '0.92' : '0.12';
     svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" style="fill:'+phC+';opacity:'+bandOpacity+'"/>';
   });
 
@@ -2152,7 +2152,7 @@ function _renderGraphInner(graphEl) {
     var lblH = compact ? 20 : 26;
     var titleBgFill = b.p === 8 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
     phaseLabelsHtml += '<rect x="0" y="'+(b.y)+'" width="'+lblW+'" height="'+lblH+'" style="fill:'+titleBgFill+';opacity:0.9"/>';
-    var titleColor = b.p === 8 ? 'var(--text3)' : phC;
+    var titleColor = b.p === 8 ? 'var(--simulation-text)' : phC;
     phaseLabelsHtml += '<text x="8" y="'+(b.y + lblH - 6)+'" font-size="'+phLabelFontSize+'" style="fill:'+titleColor+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600" letter-spacing="0.08em">'
       + phLabel+'</text>';
@@ -2167,7 +2167,7 @@ function _renderGraphInner(graphEl) {
       phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+(barW * pctW / 100)+'" height="'+barH+'" rx="3" style="fill:'+phC+';opacity:'+barFillOpacity+'"/>';
     }
     var statsText = compact ? ps.done+'/'+ps.total : ps.done+'/'+ps.total+' \u00b7 '+pct+'%';
-    var statsColor = b.p === 8 ? 'var(--text3)' : phC;
+    var statsColor = b.p === 8 ? 'var(--simulation-text-muted)' : phC;
     phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="'+statsFontSize+'" style="fill:'+statsColor+';opacity:0.9"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="400">'
       + statsText+'</text>';
@@ -2319,7 +2319,8 @@ function _renderGraphInner(graphEl) {
       svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="10" style="fill:'+sc+'">'+statusIcon+'</text>';
     }
 
-    svg += '<text x="'+(px-nodeW/2+19)+'" y="'+(py-3)+'" font-size="'+fontSize+'" style="fill:'+(isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text2)' : 'var(--heading-color)')+'"'
+    var textFill = ns.isSimulation ? 'var(--simulation-text)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text2)' : 'var(--heading-color)';
+    svg += '<text x="'+(px-nodeW/2+19)+'" y="'+(py-3)+'" font-size="'+fontSize+'" style="fill:'+textFill+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="'+(n.milestone ? 600 : 400)+'">'
       + esc(trunc(n.label, labelLen)) + '</text>';
 
@@ -2327,7 +2328,7 @@ function _renderGraphInner(graphEl) {
     var isProven = isProvenNode;
     var isAxiomatized = isAxiomNode;
     var bottomRight = isAudit ? (n.status === 'done' ? '\u2713 audit' : 'gap') : isPlanned ? 'planned' : isProven ? 'proven' : isAxiomatized ? 'axiomatized' : n.sorry+' sorry';
-    var bottomColor = isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text3)' : isProven ? (isCriticalNode ? 'var(--edge-critical)' : 'var(--status-done)') : isAxiomatized ? 'var(--node-stroke-axiom)' : 'var(--text4)';
+    var bottomColor = ns.isSimulation ? 'var(--simulation-text-muted)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text3)' : isProven ? (isCriticalNode ? 'var(--edge-critical)' : 'var(--status-done)') : isAxiomatized ? 'var(--node-stroke-axiom)' : 'var(--text4)';
     // Physics pattern background for proven/axiomatized nodes
     if (isProvenNode) {
       // Use node-specific pattern if defined, otherwise generate one on the fly
