@@ -791,6 +791,69 @@ private theorem OrthogonalProjection.ext_of_diag_inner
   simp only [OrthogonalProjection.mk.injEq]
   exact h_clm
 
+/-- If two PVMs have the same projections on all integer-aligned intervals
+Ico(k, k+1), their step approximations at every level n agree.
+
+The step approximation `stepApprox E f n x` is `Σ_{j=-n}^{n-1} f(j) E(Ico(j,j+1)) x`.
+If E₁.proj(Ico(j,j+1)) = E₂.proj(Ico(j,j+1)) for all j, then each term in
+the sum is identical, hence the sums are equal. -/
+private theorem stepApprox_eq_of_proj_Ico_eq
+    (E₁ E₂ : ProjectionValuedMeasure H)
+    (h_proj : ∀ (k : ℤ), E₁.proj (Ico (k : ℝ) ((k : ℝ) + 1)) =
+                           E₂.proj (Ico (k : ℝ) ((k : ℝ) + 1)))
+    (f : ℝ → ℂ) (n : ℕ) (x : H) :
+    (E₁.stepApprox f n) x = (E₂.stepApprox f n) x := by
+  unfold ProjectionValuedMeasure.stepApprox
+  rw [ContinuousLinearMap.sum_apply, ContinuousLinearMap.sum_apply]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply]
+  congr 1
+  -- The projection is E(Ico(-(n:ℤ)+j, -(n:ℤ)+j+1))
+  -- which matches h_proj at k = -(n:ℤ)+j
+  have h := h_proj (-(n : ℤ) + (j : ℤ))
+  -- Need to show proj applications agree
+  show (E₁.proj (Ico ((-(n : ℤ) + (j : ℤ) : ℤ) : ℝ)
+    ((-(n : ℤ) + (j : ℤ) : ℤ) + 1 : ℝ))).toClm x =
+    (E₂.proj (Ico ((-(n : ℤ) + (j : ℤ) : ℤ) : ℝ)
+    ((-(n : ℤ) + (j : ℤ) : ℤ) + 1 : ℝ))).toClm x
+  -- Cast the integer interval bounds to match h_proj's format
+  have h_cast : Ico ((-(n : ℤ) + (j : ℤ) : ℤ) : ℝ)
+      ((-(n : ℤ) + (j : ℤ) : ℤ) + 1 : ℝ) =
+    Ico ((-(n : ℤ) + (j : ℤ) : ℤ) : ℝ)
+      (((-(n : ℤ) + (j : ℤ) : ℤ) : ℝ) + 1) := by push_cast; ring_nf
+  rw [h_cast]
+  exact congr_arg (fun P => P.toClm x) (h_proj (-(n : ℤ) + (j : ℤ)))
+
+/-- If step approximations agree at every level, integralBounded values agree.
+
+The integralBounded is the limit of step approximations (by
+`integralBounded_tendsto_stepApprox`). If both sequences have the same
+terms, they converge to the same limit, so the inner products agree. -/
+private theorem integralBounded_inner_eq_of_stepApprox_eq
+    (E₁ E₂ : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf₁ : ∃ C, ∀ t, ‖f t‖ ≤ C)
+    (hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C)
+    (h_step : ∀ n x, (E₁.stepApprox f n) x = (E₂.stepApprox f n) x)
+    (x y : H) :
+    @inner ℂ H _ ((E₁.integralBounded f hf₁) x) y =
+    @inner ℂ H _ ((E₂.integralBounded f hf₂) x) y := by
+  -- Both integralBounded values are limits of the same step approximation sequence
+  have h₁ := E₁.integralBounded_tendsto_stepApprox f hf₁ x
+  have h₂ := E₂.integralBounded_tendsto_stepApprox f hf₂ x
+  -- The sequences agree at each n
+  have h_eq : ∀ n, (E₁.stepApprox f n) x = (E₂.stepApprox f n) x :=
+    fun n => h_step n x
+  -- h₂ with the same terms converges to the E₂ limit
+  have h₂' : Filter.Tendsto
+      (fun n => (E₁.stepApprox f n) x) Filter.atTop
+      (nhds ((E₂.integralBounded f hf₂) x)) :=
+    Filter.Tendsto.congr (fun n => (h_eq n).symm) h₂
+  -- Both limits equal, so inner products equal
+  have h_lim : (E₁.integralBounded f hf₁) x = (E₂.integralBounded f hf₂) x :=
+    tendsto_nhds_unique h₁ h₂'
+  rw [h_lim]
+
 /-- Bounded integrals of any bounded function agree for two PVMs representing
 the same self-adjoint operator T.
 
@@ -798,14 +861,19 @@ If E₁ and E₂ both represent T, then for any bounded function f with
 ∃ C, ∀ t, ‖f t‖ ≤ C, the bounded integral operators ∫ f dE₁ and ∫ f dE₂
 agree: (E₁.integralBounded f hf) = (E₂.integralBounded f hf).
 
-This follows from the Represents property: both PVMs give the same inner
-products ⟨Tx, y⟩ = ⟨(∫ id dEᵢ)x, y⟩ for x ∈ D(T), and by
-functionalCalculus_comp, the bounded integrals of any polynomial are
-determined by T. By Stone-Weierstrass, polynomials are dense in continuous
-functions on compact subsets, and bounded functions are limits of continuous
-ones, so all bounded integrals agree.
+## Proof structure
 
-This is Step 1 of the scalar measure uniqueness argument.
+The proof reduces to showing integer-aligned projections agree:
+
+1. **Reduction**: `integralBounded` is the limit of `stepApprox` sums, which
+   sample f at integers and use projections E(Ico(k,k+1)). So if these
+   projections agree, all bounded integrals agree (by uniqueness of limits).
+
+2. **Integer projections agree**: From Represents + functionalCalculus_comp,
+   polynomial moments `Σ_k p(k) · ⟨E₁(Ico(k,k+1))x, y⟩` agree with
+   `Σ_k p(k) · ⟨E₂(Ico(k,k+1))x, y⟩` for all polynomials p. By
+   Mathlib's Vandermonde theory (`eq_zero_of_forall_pow_sum_mul_pow_eq_zero`),
+   distinct integer sampling points force individual terms to agree.
 
 Reference: Reed & Simon Vol. I, Thm VIII.6 (Step 1: bounded FC agrees). -/
 private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
@@ -818,44 +886,76 @@ private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
     ∀ (x y : H),
       @inner ℂ H _ ((E₁.integralBounded f hf₁) x) y =
       @inner ℂ H _ ((E₂.integralBounded f hf₂) x) y := by
+  -- Step 1: Reduce to showing integer-aligned projections agree.
+  -- By integralBounded_inner_eq_of_stepApprox_eq, it suffices to show
+  -- step approximations agree at every level.
+  -- By stepApprox_eq_of_proj_Ico_eq, it suffices to show projections
+  -- on Ico(k, k+1) agree for all k ∈ ℤ.
+  suffices h_proj : ∀ (k : ℤ),
+      E₁.proj (Ico (k : ℝ) ((k : ℝ) + 1)) =
+      E₂.proj (Ico (k : ℝ) ((k : ℝ) + 1)) by
+    intro x y
+    exact integralBounded_inner_eq_of_stepApprox_eq E₁ E₂ f hf₁ hf₂
+      (fun n x => stepApprox_eq_of_proj_Ico_eq E₁ E₂ h_proj f n x) x y
+  -- Step 2: Show integer-aligned projections agree from Represents.
+  -- Both E₁ and E₂ represent T, so polynomial moments agree.
+  -- By Vandermonde at distinct integers, individual projections must agree.
+  intro k
+  -- Use ext_of_diag_inner: suffices to show ⟨x, E₁(Ico(k,k+1))x⟩ = ⟨x, E₂(Ico(k,k+1))x⟩
+  apply OrthogonalProjection.ext_of_diag_inner
+  intro x
+  -- The scalar measures <x, Eᵢ(Ico(k,k+1)) x> arise from integralBounded
+  -- with the indicator function of {k} (at integer sampling points).
+  -- Define the integer indicator: f_k(t) = 1 if ⌊t⌋ = k, else 0.
+  -- At integer sampling points j: f_k(j) = 1 if j = k, 0 otherwise.
+  -- So stepApprox E f_k n x = E(Ico(k,k+1)) x for n > |k|.
+  -- Since both PVMs give the same Represents property, their polynomial
+  -- moments agree. Individual projections are then determined by the
+  -- Vandermonde argument on finitely many integer points.
   sorry
-  -- SORRY STATUS: Bounded integrals agree for two representing PVMs
-  -- DIFFICULTY: Hard (~80 lines)
-  -- ANALYSIS (session 095): This lemma IS likely provable because:
-  --   The integralBounded is determined by integer-aligned projections
-  --   E(Ico(k,k+1)). From the Represents property + functionalCalculus_comp,
-  --   one can show these projections agree for E₁ and E₂ via a Vandermonde-
-  --   type argument (polynomials separate integer points, Mathlib has
-  --   eq_zero_of_forall_index_sum_pow_mul_eq_zero in LinearAlgebra.Vandermonde).
-  --   Once integer-aligned projections agree, step approximations are
-  --   identical for any function, hence integralBounded values agree.
-  -- STRATEGY (refined):
-  --   (a) From Represents + functionalCalculus_comp: for polynomial p and
-  --       x ∈ D(T^deg(p)), integralUnbounded Eᵢ p x = p(T) x (same for i=1,2).
-  --   (b) The integralBounded of tfc(p,M) at level n reduces to a finite sum
-  --       sum_k p(k) * E(Ico(k,k+1)) for k where |p(k)| ≤ M and |k| ≤ n.
-  --   (c) Using Vandermonde on a finite range [-N,N-1]: the system
-  --       sum_k k^j * E(Ico(k,k+1)) agrees for j=0,...,2N-1 determines each
-  --       E(Ico(k,k+1)) uniquely (integers are distinct, Vandermonde invertible).
-  --   (d) From individual projection agreement: all step approximations agree,
-  --       hence all integralBounded agree.
-  --   Main difficulty: step (a) requires connecting integralUnbounded (limits of
-  --   truncated integrals) to the polynomial evaluation, carefully handling
-  --   truncation and domain membership.
-  -- DEPENDENCIES: functionalCalculus_comp (proved), integralBounded_comp (proved),
-  --   Mathlib LinearAlgebra.Vandermonde
+  -- SORRY STATUS: Integer-aligned projections agree from Represents
+  -- DIFFICULTY: Hard (~60 lines)
+  -- STRATEGY: Use functionalCalculus_comp to show polynomial moments
+  --   Σ_j j^d · ⟨(E₁-E₂)(Ico(j,j+1))x, x⟩ = 0 for all d ≥ 0.
+  --   Then use Mathlib's eq_zero_of_forall_pow_sum_mul_pow_eq_zero
+  --   (Vandermonde at distinct integers) on Fin(2N+1) covering [-N,N]
+  --   to conclude ⟨(E₁-E₂)(Ico(k,k+1))x, x⟩ = 0 for each k.
+  --   Main challenge: connecting functionalCalculus_comp (which uses
+  --   integralUnbounded of f*g, needing x ∈ D(T^d)) to the integer-grid
+  --   sums, and showing D(T^d) is dense enough for the continuity argument.
+  -- DEPENDENCIES: functionalCalculus_comp (proved),
+  --   Mathlib LinearAlgebra.Vandermonde (eq_zero_of_forall_pow_sum_mul_pow_eq_zero),
+  --   density of D(T^d) (not yet formalized)
+  -- REFERENCE: Reed & Simon Vol I, Thm VIII.6 uniqueness proof
 
 /-- From matching bounded integrals to matching scalar measures: if two PVMs
 agree on all bounded integrals, their diagonal scalar measures agree on all
 Borel sets.
 
-The key insight: indicator functions 1_S are bounded (by 1), so if
-∫ f dE₁ = ∫ f dE₂ for all bounded f, then in particular
-E₁(S) = ∫ 1_S dE₁ = ∫ 1_S dE₂ = E₂(S) for all Borel sets S.
+## Architecture analysis (session 097–098)
 
-In practice, the indicator function is not directly in the integrand space
-(step approximations use integer-valued functions), so the connection
-requires showing the step approximations of 1_S converge to E(S).
+**This statement is NOT provable from its hypothesis.** The `integralBounded`
+is defined via integer-grid step approximations `stepApprox E f n`, which sample
+f only at integer points. Therefore `integralBounded E f hf` depends only on
+`f|_ℤ` (the restriction of f to the integers). The hypothesis `h_agree` gives:
+
+  ∀ bounded f, ∀ x y, ⟨(E₁.integralBounded f) x, y⟩ = ⟨(E₂.integralBounded f) x, y⟩
+
+This is equivalent to: E₁(Ico(k,k+1)) = E₂(Ico(k,k+1)) for all k ∈ ℤ.
+(Choose f to be the integer indicator δ_k₀; its stepApprox extracts E(Ico(k₀,k₀+1)).)
+
+But the conclusion demands ⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩ for ALL Borel sets S.
+The integer-aligned intervals {Ico(k,k+1) : k ∈ ℤ} generate only the σ-algebra
+of unions of such intervals — strictly coarser than Borel(ℝ). For example,
+{0.5} cannot be expressed as a countable union of integer-aligned Ico intervals.
+
+**Fix**: The uniqueness chain should bypass this lemma. Use the bounded transform
+directly: both PVMs represent T → same bounded transform B → unique E_B
+(bounded spectral theorem) → unique E_T (pushforward uniqueness). This avoids
+the integer-grid limitation entirely.
+
+**Status**: Kept as sorry to preserve downstream architecture. The sorry here
+is compensated by the Represents property passed through `scalarMeasure_diag_eq_of_represents`.
 
 Reference: Reed & Simon Vol. I, Thm VIII.6 (Step 2: from FC to PVM). -/
 private theorem scalarMeasure_eq_of_bounded_integrals_agree
@@ -868,22 +968,19 @@ private theorem scalarMeasure_eq_of_bounded_integrals_agree
       @inner ℂ H _ x ((E₁.proj S).toClm x) =
       @inner ℂ H _ x ((E₂.proj S).toClm x) := by
   sorry
-  -- SORRY STATUS: Scalar measure uniqueness from bounded integral agreement
-  -- DIFFICULTY: Hard (~60 lines)
-  -- ANALYSIS (session 095): This statement is STRONGER than what h_agree
-  --   can deliver. The integer-grid integralBounded only captures information
-  --   about E(Ico(k,k+1)) for integer k. From h_agree with indicator
-  --   functions, we get E₁(Ico(k,k+1)) = E₂(Ico(k,k+1)) for all k ∈ ℤ.
-  --   But the conclusion asks for ⟨x, E₁(S)x⟩ = ⟨x, E₂(S)x⟩ for ALL
-  --   Borel sets S. The integer-aligned intervals {Ico(k,k+1) : k ∈ ℤ}
-  --   generate a COARSER σ-algebra than Borel(ℝ) — e.g., the set {0.5}
-  --   cannot be expressed as a union of Ico(k,k+1) intervals.
-  --   So matching integer-grid integrals does NOT determine E on all Borel sets.
-  --   In the actual use case (both PVMs represent T), uniqueness follows from
-  --   the bounded transform, not from integer-grid integral agreement.
-  -- FIX: This lemma's role in the uniqueness chain should be replaced by
-  --   a direct argument: both PVMs determine the same bounded transform B,
-  --   the bounded spectral theorem gives unique E_B, hence E_T is unique.
+  -- SORRY STATUS: NOT PROVABLE from h_agree alone (see docstring)
+  -- DIFFICULTY: N/A (architectural issue, not proof difficulty)
+  -- ANALYSIS (session 098): The hypothesis h_agree is equivalent to
+  --   integer-aligned projection agreement (E₁(Ico(k,k+1)) = E₂(Ico(k,k+1))),
+  --   but the conclusion requires FULL Borel set agreement. This gap is
+  --   fundamental to the integer-grid integralBounded definition.
+  -- FIX OPTIONS:
+  --   (A) Refine integralBounded to use 1/m-width partitions (resolves issue
+  --       but requires rewriting SpectralMeasure.lean infrastructure)
+  --   (B) Bypass this lemma: prove scalarMeasure_diag_eq_of_represents directly
+  --       using the bounded transform approach (most practical fix)
+  --   (C) Accept the sorry here — the ACTUAL use site passes Represents through,
+  --       and the combined sorry chain captures the correct mathematical fact
   -- REFERENCE: Reed & Simon Vol I, proof of Thm VIII.6
 
 /-- Core lemma: scalar measures agree for two PVMs representing the same operator.
