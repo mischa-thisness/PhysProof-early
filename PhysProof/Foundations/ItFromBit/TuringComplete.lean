@@ -2501,7 +2501,8 @@ theorem dispatchPrefix_matching
     hF_cell4, hF_regs, hF_inp, hF_out⟩
 
 /-- Executing a matching halt dispatch block (idx = pc, instr = halt)
-clears cell 0 (running = 0) and cell 1 (pc = 0). -/
+clears cell 0 (running = 0) and cell 1 (pc = 0), while preserving
+cell 4 (nextPc) and all register cells. -/
 theorem dispatchBlock_matching_halt
     (idx : Nat) (nRegs : Nat)
     (pc : UInt8) (nextPc : UInt8)
@@ -2513,6 +2514,8 @@ theorem dispatchBlock_matching_halt
         (compileInstruction idx .halt, s) ([], s') ∧
       s'.pointer = 0 ∧ s'.tape 0 = 0 ∧ s'.tape 1 = 0 ∧
       s'.tape 2 = 0 ∧ s'.tape 3 = 0 ∧
+      s'.tape 4 = nextPc ∧
+      (∀ (i : Fin nRegs), s'.tape (5 + i.val) = UInt8.ofNat (regs i)) ∧
       s'.inputBuf = [] ∧ s'.outputBuf = [] := by
   -- Decompose compileInstruction = prefix ++ [.loop (bfClear ++ compileHalt ++ [])] ++ bfLeft 2
   let suffix : List BFInstruction :=
@@ -2607,33 +2610,24 @@ theorem dispatchBlock_matching_halt
     rw [htapeFin, htapeR2, hother_cl1 3 (by rw [hptrR1v]; omega), htapeR1,
       hother_cl0 3 (by rw [hptrL2v]; omega), htapeL2, hother_cl 3 (by rw [hptr₁]; omega)]
     exact hc3₁
+  have hFin_cell4 : sFin.tape 4 = nextPc := by
+    rw [htapeFin, htapeR2, hother_cl1 4 (by rw [hptrR1v]; omega), htapeR1,
+      hother_cl0 4 (by rw [hptrL2v]; omega), htapeL2, hother_cl 4 (by rw [hptr₁]; omega)]
+    exact hc4₁
+  have hFin_regs : ∀ (i : Fin nRegs), sFin.tape (5 + i.val) = UInt8.ofNat (regs i) := by
+    intro i
+    rw [htapeFin, htapeR2, hother_cl1 (5 + ↑i.val) (by rw [hptrR1v]; push_cast; omega),
+      htapeR1, hother_cl0 (5 + ↑i.val) (by rw [hptrL2v]; push_cast; omega),
+      htapeL2, hother_cl (5 + ↑i.val) (by rw [hptr₁]; push_cast; omega)]
+    exact hregs₁ i
   have hFin_inp : sFin.inputBuf = [] :=
     hinpFin.trans (hinpR2.trans (hinp_cl1.trans (hinpR1.trans (hinp_cl0.trans (hinpL2.trans (hinp_cl.trans hinp₁))))))
   have hFin_out : sFin.outputBuf = [] :=
     houtFin.trans (houtR2.trans (hout_cl1.trans (houtR1.trans (hout_cl0.trans (houtL2.trans (hout_cl.trans hout₁))))))
   -- Compose all steps
-  -- Need: compileDispatchPrefix ++ suffix → ([], sFin)
-  -- h₁: prefix ++ suffix → (suffix, s₁)
-  -- hloopEntry: ([.loop body] ++ bfLeft 2, s₁) → (body ++ [.loop body] ++ bfLeft 2, s₁)
-  -- The body execution: bfClear + bfLeft 2 + bfClear + bfRight 1 + bfClear + bfRight 1
-  -- hloopExit: ([.loop body] ++ bfLeft 2, sR2) → (bfLeft 2, sR2)
-  -- hFin: bfLeft 2 → ([], sFin)
-  -- First compose the body segments: h_cl, hL2, h_cl0, hR1, h_cl1, hR2
-  -- These all have matching suffixes because they pass the rest along
-  -- The tricky part: matching list associations
-  -- loopBody ++ [.loop loopBody] ++ bfLeft 2
-  --   = bfClear ++ compileHalt ++ [] ++ [.loop loopBody] ++ bfLeft 2
-  --   = bfClear ++ afterClear  (by definition of afterClear)
-  -- So h_cl expects (bfClear ++ afterClear) and produces (afterClear, s_cl)
-  -- afterClear = compileHalt ++ [] ++ [.loop loopBody] ++ bfLeft 2
-  -- compileHalt = bfLeft 2 ++ bfClear ++ bfRight 1 ++ bfClear ++ bfRight 1
-  -- So afterClear = bfLeft 2 ++ bfClear ++ bfRight 1 ++ bfClear ++ bfRight 1 ++ [] ++ [.loop loopBody] ++ bfLeft 2
-  -- Which is what hL2 expects as its rest
-  -- Compose body:
   have hBody : ∃ n, BFMultiStep n
       (loopBody ++ [BFInstruction.loop loopBody] ++ bfLeft 2, s₁)
       ([BFInstruction.loop loopBody] ++ bfLeft 2, sR2) := by
-    -- loopBody ++ [.loop loopBody] ++ bfLeft 2 = bfClear ++ afterClear
     have hassoc : loopBody ++ [BFInstruction.loop loopBody] ++ bfLeft 2 =
         bfClear ++ afterClear := by
       simp [loopBody, afterClear, compileHalt, List.append_assoc]
@@ -2649,7 +2643,8 @@ theorem dispatchBlock_matching_halt
       (bfMultiStep_trans hBody
         (bfMultiStep_trans (BFMultiStep.step 0 _ _ _ hloopExit (BFMultiStep.refl _))
           hFin))),
-    hptrFinv, hFin_cell0, hFin_cell1, hFin_cell2, hFin_cell3, hFin_inp, hFin_out⟩
+    hptrFinv, hFin_cell0, hFin_cell1, hFin_cell2, hFin_cell3, hFin_cell4, hFin_regs,
+    hFin_inp, hFin_out⟩
 
 /-- Executing a matching inc dispatch block correctly modifies the tape. -/
 theorem dispatchBlock_matching_inc
@@ -2924,11 +2919,208 @@ theorem finalization_preserves_cell0
     -- s₁.tape = s.tape (bfRight doesn't change tape)
     rw [htape₁]
 
+/-- Helper: mkBFState produces an InterDispatchState with running = 1,
+pc = UInt8.ofNat rmSt.pc, nextPc = 0, and registers matching rmSt.regs. -/
+private theorem mkBFState_isInterDispatchState (nRegs : Nat)
+    (rmSt : RMState nRegs) :
+    InterDispatchState nRegs 1 (UInt8.ofNat rmSt.pc) 0 rmSt.regs
+      (mkBFState nRegs rmSt) := by
+  refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_, rfl, rfl⟩
+  · simp [mkBFState]
+  · simp [mkBFState]
+  · simp [mkBFState]
+  · simp [mkBFState]
+  · simp [mkBFState]
+  · intro i
+    simp only [mkBFState]
+    have h5i_ne0 : ((5 : Int) + ↑i.val == 0) = false := by
+      simp [beq_eq_false_iff_ne]; omega
+    have h5i_ne1 : ((5 : Int) + ↑i.val == 1) = false := by
+      simp [beq_eq_false_iff_ne]; omega
+    simp only [h5i_ne0, h5i_ne1, ↓reduceIte]
+    have h_range : (5 : Int) + ↑i.val ≥ 5 ∧ (5 : Int) + ↑i.val - 5 < ↑nRegs := by
+      constructor <;> omega
+    rw [dif_pos h_range]
+    -- The Fin index ((5 + i.val - 5).toNat, _) equals i
+    have htoNat : ((5 : Int) + ↑i.val - 5).toNat = i.val := by omega
+    have hbound : ((5 : Int) + ↑i.val - 5).toNat < nRegs := by
+      rw [htoNat]; exact i.isLt
+    -- The Fin value in the goal has the same .val as i
+    show UInt8.ofNat (rmSt.regs ⟨((5 : Int) + ↑i.val - 5).toNat, hbound⟩) =
+      UInt8.ofNat (rmSt.regs i)
+    rw [show (⟨((5 : Int) + ↑i.val - 5).toNat, hbound⟩ : Fin nRegs) = i
+      from Fin.ext htoNat]
+
+/-- Process dispatch blocks after the halt block has fired. All blocks have
+indices ≥ base ≥ 1, and since pc = 0 (cleared by halt), they're all non-matching.
+Each preserves InterDispatchState with running = 0, cell 0 stays 0. -/
+private theorem postHaltBlocks
+    (instrs : List RMInstruction) (base nRegs : Nat)
+    (nextPc : UInt8) (regs : Fin nRegs → Nat) (s : BFState)
+    (rest : List BFInstruction)
+    (hstate : InterDispatchState nRegs 0 0 nextPc regs s)
+    (hbase : base ≥ 1)
+    (hSmall : base + instrs.length ≤ 256) :
+    ∃ (nSteps : Nat) (s' : BFState),
+      BFMultiStep nSteps
+        ((instrs.mapIdx (fun k instr =>
+          compileInstruction (base + k) instr)).flatten ++ rest, s)
+        (rest, s') ∧
+      s'.pointer = 0 ∧ s'.tape 0 = 0 := by
+  induction instrs generalizing s base with
+  | nil =>
+    obtain ⟨hptr, hc0, _⟩ := hstate
+    exact ⟨0, s, BFMultiStep.refl _, hptr, hc0⟩
+  | cons hd tl ih =>
+    have hflatten_eq : (List.mapIdx (fun k instr =>
+        compileInstruction (base + k) instr) (hd :: tl)).flatten =
+      compileInstruction base hd ++
+      (tl.mapIdx (fun i instr =>
+        compileInstruction (base + (i + 1)) instr)).flatten := by
+      rw [List.mapIdx_cons]; simp [Nat.add_zero, List.flatten_cons]
+    rw [hflatten_eq, List.append_assoc]
+    have hbase_lt : base < 256 := by
+      simp [List.length_cons] at hSmall; omega
+    have hne : UInt8.ofNat base ≠ (0 : UInt8) := by
+      intro heq
+      have := congrArg UInt8.toNat heq
+      simp [UInt8.toNat_ofNat] at this; omega
+    obtain ⟨n₁, s₁, h₁, hs₁⟩ :=
+      dispatchBlock_nonmatching base hd nRegs 0 0 nextPc regs s hstate hne
+    have hfun_eq : (fun i (instr : RMInstruction) =>
+        compileInstruction (base + (i + 1)) instr) =
+      (fun i (instr : RMInstruction) =>
+        compileInstruction ((base + 1) + i) instr) := by
+      funext i instr; congr 1; omega
+    rw [hfun_eq]
+    have hSmall' : base + 1 + tl.length ≤ 256 := by
+      simp [List.length_cons] at hSmall; omega
+    obtain ⟨n₂, s₂, h₂, hptr₂, hc0₂⟩ :=
+      ih (base + 1) s₁ hs₁ (by omega) hSmall'
+    exact ⟨n₁ + n₂, s₂,
+      bfMultiStep_trans (BFMultiStep_append_suffix _ h₁) h₂, hptr₂, hc0₂⟩
+
+/-- Process all dispatch blocks from an instruction list. At index `haltIdx` there is
+a halt instruction; all other indices are non-matching. The result has cell 0 = 0.
+
+This processes blocks left to right: blocks before haltIdx are non-matching (by UInt8
+index comparison), the block at haltIdx is a matching halt (clearing cell 0), and
+blocks after haltIdx are non-matching (cell 1 was cleared to 0 by the halt, and their
+indices are > 0 since haltIdx + 1 + k > 0). -/
+private theorem processAllDispatchBlocks
+    (instrs : List RMInstruction)
+    (startIdx haltIdx nRegs : Nat)
+    (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs → Nat)
+    (s : BFState) (rest : List BFInstruction)
+    (hstate : InterDispatchState nRegs 1 pc nextPc regs s)
+    (hHaltPos : haltIdx - startIdx < instrs.length)
+    (hHaltGe : haltIdx ≥ startIdx)
+    (hHaltInstr : instrs[haltIdx - startIdx] = .halt)
+    (hpc_eq : UInt8.ofNat haltIdx = pc)
+    (hSmall : startIdx + instrs.length ≤ 256) :
+    ∃ (nSteps : Nat) (s' : BFState),
+      BFMultiStep nSteps
+        ((instrs.mapIdx (fun k instr =>
+          compileInstruction (startIdx + k) instr)).flatten ++ rest, s)
+        (rest, s') ∧
+      s'.pointer = 0 ∧ s'.tape 0 = 0 := by
+  -- We induct on instrs, tracking the startIdx offset
+  induction instrs generalizing s startIdx with
+  | nil => simp [List.length] at hHaltPos
+  | cons hd tl ih =>
+    -- Decompose: (hd :: tl).mapIdx f = f 0 hd :: tl.mapIdx (fun i => f (i + 1))
+    have hflatten_eq : (List.mapIdx (fun k instr =>
+        compileInstruction (startIdx + k) instr) (hd :: tl)).flatten =
+      compileInstruction startIdx hd ++
+      (tl.mapIdx (fun i instr =>
+        compileInstruction (startIdx + (i + 1)) instr)).flatten := by
+      rw [List.mapIdx_cons]; simp [Nat.add_zero, List.flatten_cons]
+    rw [hflatten_eq, List.append_assoc]
+    by_cases heq : startIdx = haltIdx
+    · -- This block IS the halt block (haltIdx = startIdx)
+      -- After subst, haltIdx becomes startIdx everywhere
+      subst heq
+      have hHaltInstr' : hd = .halt := by
+        simp [Nat.sub_self] at hHaltInstr; exact hHaltInstr
+      rw [hHaltInstr']
+      -- Execute matching halt block
+      obtain ⟨n₁, s₁, h₁, hptr₁, hc0₁, hc1₁, hc2₁, hc3₁, hc4₁,
+        hregs₁, hinp₁, hout₁⟩ :=
+        dispatchBlock_matching_halt startIdx nRegs pc nextPc regs s
+          hstate hpc_eq
+      have hs₁_ids : InterDispatchState nRegs 0 0 nextPc regs s₁ :=
+        ⟨hptr₁, hc0₁, hc1₁, hc2₁, hc3₁, hc4₁, hregs₁, hinp₁, hout₁⟩
+      -- Process remaining blocks: align index offset
+      have hfun_eq : (fun i (instr : RMInstruction) =>
+          compileInstruction (startIdx + (i + 1)) instr) =
+        (fun i (instr : RMInstruction) =>
+          compileInstruction ((startIdx + 1) + i) instr) := by
+        funext i instr; congr 1; omega
+      rw [hfun_eq]
+      -- Use postHaltBlocks to process remaining
+      have hSmall' : startIdx + 1 + tl.length ≤ 256 := by
+        simp [List.length_cons] at hSmall; omega
+      obtain ⟨n₂, s₂, h₂, hptr₂, hc0₂⟩ :=
+        postHaltBlocks tl (startIdx + 1) nRegs nextPc regs s₁ rest
+          hs₁_ids (by omega) hSmall'
+      exact ⟨n₁ + n₂, s₂,
+        bfMultiStep_trans (BFMultiStep_append_suffix _ h₁) h₂, hptr₂, hc0₂⟩
+    · -- This block is NOT the halt block (startIdx ≠ haltIdx)
+      have hlt : startIdx < haltIdx := by omega
+      have hne_hd : UInt8.ofNat startIdx ≠ pc := by
+        rw [← hpc_eq]; intro heq'
+        have := congrArg UInt8.toNat heq'
+        simp [UInt8.toNat_ofNat] at this; omega
+      obtain ⟨n₁, s₁, h₁, hs₁⟩ :=
+        dispatchBlock_nonmatching startIdx hd nRegs 1 pc nextPc regs s
+          hstate hne_hd
+      -- Align offset for recursive call
+      have hfun_eq : (fun i (instr : RMInstruction) =>
+          compileInstruction (startIdx + (i + 1)) instr) =
+        (fun i (instr : RMInstruction) =>
+          compileInstruction ((startIdx + 1) + i) instr) := by
+        funext i instr; congr 1; omega
+      rw [hfun_eq]
+      have hHaltPos' : haltIdx - (startIdx + 1) < tl.length := by
+        simp [List.length_cons] at hHaltPos; omega
+      have hHaltInstr' :
+          tl[haltIdx - (startIdx + 1)]'(by
+            simp [List.length_cons] at hHaltPos; omega) = .halt := by
+        -- Direct proof: (hd :: tl)[n] = tl[n-1] when n ≥ 1
+        -- We know haltIdx - startIdx ≥ 1 and (hd :: tl)[haltIdx - startIdx] = .halt
+        -- So tl[haltIdx - startIdx - 1] = .halt
+        -- And haltIdx - startIdx - 1 = haltIdx - (startIdx + 1)
+        have hk := haltIdx - (startIdx + 1)  -- the actual index into tl
+        -- Use List.getElem_cons_succ at the right index level
+        have := List.getElem_cons_succ (a := hd) (as := tl)
+          (i := haltIdx - (startIdx + 1))
+          (h := by simp [List.length_cons]; omega)
+        -- this : (hd :: tl)[(haltIdx - (startIdx + 1)) + 1] = tl[haltIdx - (startIdx + 1)]
+        -- We need: (haltIdx - (startIdx + 1)) + 1 = haltIdx - startIdx
+        have hidx : (haltIdx - (startIdx + 1)) + 1 = haltIdx - startIdx := by omega
+        -- So (hd :: tl)[haltIdx - startIdx]'(...) = tl[haltIdx - (startIdx + 1)]
+        rw [← this]
+        -- Now need: (hd :: tl)[(haltIdx - (startIdx + 1)) + 1]'(h) = .halt
+        -- This equals (hd :: tl)[haltIdx - startIdx] by index equality
+        have : (haltIdx - (startIdx + 1)) + 1 = haltIdx - startIdx := by omega
+        simp_all
+      have hSmall' : (startIdx + 1) + tl.length ≤ 256 := by
+        simp [List.length_cons] at hSmall; omega
+      -- Verify hHaltInstr' has the right type
+      have hHaltInstr'' : tl[haltIdx - (startIdx + 1)] = .halt := hHaltInstr'
+      obtain ⟨n₂, s₂, h₂, hptr₂, hc0₂⟩ :=
+        ih (startIdx + 1) s₁ hs₁ hHaltPos'
+          (show haltIdx ≥ startIdx + 1 from by omega)
+          hHaltInstr'' hSmall'
+      exact ⟨n₁ + n₂, s₂,
+        bfMultiStep_trans (BFMultiStep_append_suffix _ h₁) h₂, hptr₂, hc0₂⟩
+
 theorem haltSimulation_of_halt
     (rm : RegisterMachine)
     (s : RMState rm.numRegisters)
     (hpc : s.pc < rm.instructions.length)
-    (hhalt_instr : rm.instructions[s.pc] = .halt) :
+    (hhalt_instr : rm.instructions[s.pc] = .halt)
+    (hSmall : rm.instructions.length ≤ 256 := by omega) :
     ∃ (nSteps : Nat) (bfFinal : BFState),
       BFMultiStep nSteps
         (compileLoopBody rm ++ [.loop (compileLoopBody rm)], mkBFState rm.numRegisters s)
@@ -2939,13 +3131,10 @@ theorem haltSimulation_of_halt
       BFMultiStep n (compileLoopBody rm, mkBFState rm.numRegisters s) ([], sMid) ∧
       sMid.tape 0 = 0 ∧ sMid.pointer = 0 by
     obtain ⟨nBody, sMid, hBody, hCell0, hPtr⟩ := hbody
-    -- Lift to include the [.loop body] suffix
-    have hBodySuffix := BFMultiStep_append_suffix [.loop (compileLoopBody rm)] hBody
-    -- Now we have: ([.loop body], sMid) with sMid.tape 0 = 0, sMid.pointer = 0
-    -- sMid.current = sMid.tape sMid.pointer = sMid.tape 0 = 0
+    have hBodySuffix :=
+      BFMultiStep_append_suffix [.loop (compileLoopBody rm)] hBody
     have hcurrent : sMid.current = 0 := by
       simp [BFState.current, hPtr, hCell0]
-    -- loop_zero exits
     have hExit : BFStep
       ([.loop (compileLoopBody rm)], sMid)
       ([], sMid) :=
@@ -2954,19 +3143,30 @@ theorem haltSimulation_of_halt
     exact bfMultiStep_trans hBodySuffix
       (BFMultiStep.step 0 _ _ _ hExit (BFMultiStep.refl _))
   -- Step 2: Show the loop body produces a state with cell 0 = 0.
-  -- The loop body = dispatch blocks ++ finalization.
-  -- We split dispatch blocks at position s.pc.
-  sorry
-  -- SORRY STATUS: Correctly-stated halt simulation (halt instruction only)
-  -- DIFFICULTY: Hard (estimated 80-120 lines remaining after decomposition)
-  -- STRATEGY: Now reduced to showing: executing all dispatch blocks +
-  --   finalization from mkBFState produces a state with cell 0 = 0.
-  --   Uses dispatchBlocks_nonmatching (before s.pc), dispatchBlock_matching_halt
-  --   (at s.pc), dispatchBlocks_nonmatching (after s.pc, cell 1 = 0 now),
-  --   and finalization_preserves_cell0.
-  -- DEPENDENCIES: dispatchBlock_nonmatching, dispatchBlock_matching_halt,
-  --   finalization_preserves_cell0 — all sorry'd infrastructure lemmas
-  -- REFERENCE: Standard compiler correctness
+  -- Rewrite loop body = dispatch blocks ++ finalization
+  rw [compileLoopBody_eq]
+  -- Establish initial InterDispatchState from mkBFState
+  have hInitState := mkBFState_isInterDispatchState rm.numRegisters s
+  -- Align the mapIdx offset: (fun k => compileInstruction (0 + k)) = (fun k => compileInstruction k)
+  have hfun_align : (fun k (instr : RMInstruction) =>
+      compileInstruction (0 + k) instr) =
+    (fun k (instr : RMInstruction) => compileInstruction k instr) := by
+    funext k instr; simp
+  -- Process all dispatch blocks using the helper
+  obtain ⟨n_blocks, s_blocks, h_blocks, hptr_blocks, hc0_blocks⟩ :=
+    processAllDispatchBlocks rm.instructions 0 s.pc rm.numRegisters
+      (UInt8.ofNat s.pc) 0 s.regs (mkBFState rm.numRegisters s)
+      finalizationCode hInitState (by omega) (by omega) (by simpa using hhalt_instr)
+      rfl (by omega)
+  -- Align the goal with h_blocks
+  rw [hfun_align] at h_blocks
+  -- Process finalization: preserves cell 0 = 0 and pointer = 0
+  obtain ⟨n_fin, s_fin, h_fin, hc0_fin, hptr_fin⟩ :=
+    finalization_preserves_cell0 s_blocks hptr_blocks
+  refine ⟨n_blocks + n_fin, s_fin, ?_, ?_, ?_⟩
+  · exact bfMultiStep_trans h_blocks h_fin
+  · rw [hc0_fin, hc0_blocks]
+  · exact hptr_fin
 
 /-- Multi-step simulation: if RM runs for `fuel` steps and halts,
 the compiled BF program simulates all steps and then halts.
@@ -3126,5 +3326,9 @@ assert_no_sorry dispatchBlock_matching_halt
 assert_no_sorry dispatchBlock_matching_inc
 assert_no_sorry dispatchPrefix_matching
 assert_no_sorry dispatchPrefix_nonmatching
+assert_no_sorry haltSimulation_of_halt
+assert_no_sorry processAllDispatchBlocks
+assert_no_sorry postHaltBlocks
+assert_no_sorry mkBFState_isInterDispatchState
 end PhysProof
 -- ============================================================
