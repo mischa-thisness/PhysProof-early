@@ -2013,11 +2013,11 @@ function _renderGraphInner(graphEl) {
 
   // Phase progress: read from sorry_db.stats.phases (authoritative, computed by sorry-scan.sh)
   var phaseStats = {};
-  for (var pp = 0; pp <= 6; pp++) phaseStats[pp] = { total: 0, done: 0 };
+  for (var pp = 0; pp <= 8; pp++) phaseStats[pp] = { total: 0, done: 0 };
   var _db = (appData && appData.state && appData.state.sorry_db) || {};
   var apiPhases = ((_db.stats || {}).phases) || {};
   if (Object.keys(apiPhases).length > 0) {
-    for (var pp = 0; pp <= 6; pp++) {
+    for (var pp = 0; pp <= 8; pp++) {
       var ap = apiPhases[String(pp)] || {};
       phaseStats[pp].done = ap.done_tokens || 0;
       phaseStats[pp].total = (ap.open_tokens || 0) + (ap.done_tokens || 0);
@@ -2026,6 +2026,7 @@ function _renderGraphInner(graphEl) {
     // Fallback: compute from NODES if sorry-db has no phase stats yet
     NODES.forEach(function(n) {
       if (n.status === 'planned') return;
+      if (!phaseStats[n.phase]) phaseStats[n.phase] = { total: 0, done: 0 };
       phaseStats[n.phase].total += n.sorry;
       if (n.status === 'done') phaseStats[n.phase].done += n.sorry;
     });
