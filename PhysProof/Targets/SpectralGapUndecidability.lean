@@ -563,13 +563,22 @@ theorem finite_lattice_gap_decidable (L : ℕ) (_hL : 0 < L) :
   sorry
   -- SORRY STATUS: Finite-lattice gap decidability
   -- DIFFICULTY: Hard (requires computable eigenvalue algorithm)
-  -- STRATEGY: For each desc, construct H_L as a d^(L²) × d^(L²) Hermitian
-  --   matrix over ℚ. Eigenvalues of Hermitian matrices over ℚ are computable
-  --   via the characteristic polynomial (algebraic numbers are decidably ordered).
-  --   Compare the two smallest eigenvalues to decide the gap.
-  --   Now that LatticeHamiltonianDesc is genuinely Primcodable, the
-  --   ComputablePred statement is well-typed without any axiom leakage.
-  -- REFERENCE: Standard computational linear algebra; Cubitt et al. Sec. 2
+  -- STRATEGY: For each desc, H_L is a d^(L²) × d^(L²) symmetric matrix
+  --   over ℚ (interaction data is ℚ×ℚ). The gap > 0 iff the smallest
+  --   eigenvalue has multiplicity exactly 1, equivalently the square-free
+  --   part of charpoly shares its smallest root with charpoly but not with
+  --   gcd(charpoly, charpoly'). All these operations are computable over ℚ
+  --   but require: (a) Sturm sequences for root counting/comparison, or
+  --   (b) algebraic number comparison via resultants. Neither exists in
+  --   Mathlib v4.29. Specifically blocked on:
+  --   1. Matrix.charpoly is noncomputable (uses ring ops that need decidableEq)
+  --   2. No formalized Sturm chain for polynomial root isolation
+  --   3. No Computable/Primrec infrastructure for matrix operations
+  --   Once FiniteDimSpectral.computableEigenvalues is proved, this follows
+  --   by composing the computable eigenvalue gap with the Primcodable encoding.
+  -- DEPENDENCIES: FiniteDimSpectral.computableEigenvalues
+  -- REFERENCE: Standard computational linear algebra; Cubitt et al. Sec. 2;
+  --   Yap "Fundamental Problems of Algorithmic Algebra" Ch. 6 (Sturm theory)
 
 end PhysProof
 
