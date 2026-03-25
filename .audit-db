@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-25T11:05:09.752130",
+  "generated": "2026-03-25T15:11:44.968506",
   "stats": {
     "total_findings": 23,
     "critical": 0,
@@ -7,10 +7,10 @@
     "medium": 6,
     "weak": 0,
     "low": 0,
-    "files_audited": 93,
+    "files_audited": 103,
     "files_with_findings": 15,
-    "files_clean": 78,
-    "integrity_avg": 89
+    "files_clean": 88,
+    "integrity_avg": 90
   },
   "findings": [
     {
@@ -396,7 +396,7 @@
       "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
       "id": "certified_approx",
       "label": "Certified Approximation",
-      "phase": 6,
+      "phase": 7,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -406,7 +406,7 @@
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
       "id": "computable_real",
       "label": "Computable Reals",
-      "phase": 6,
+      "phase": 7,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -416,7 +416,7 @@
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
       "id": "finite_dim_spectral",
       "label": "Computable Spectral Theory",
-      "phase": 6,
+      "phase": 7,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -426,7 +426,7 @@
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "id": "neural_approx",
       "label": "Neural Approximation",
-      "phase": 6,
+      "phase": 7,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -436,7 +436,7 @@
       "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
       "id": "prediction_equiv",
       "label": "Prediction Equivalence",
-      "phase": 6,
+      "phase": 7,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -551,6 +551,46 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "id": "causal_set",
+      "label": "Causal Sets",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "id": "dimensional_emergence",
+      "label": "Dimensional Emergence",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "id": "causal_embedding",
+      "label": "Faithful Embedding",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "id": "regge_calculus",
+      "label": "Regge Calculus",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "id": "tensor_network",
+      "label": "Tensor Networks",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
@@ -820,6 +860,14 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "id": "lcqft",
+      "label": "Locally Covariant QFT",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
       "id": "os_axioms",
       "label": "OS Axioms",
@@ -1077,6 +1125,14 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "id": "jacobson_derivation",
+      "label": "Jacobson Derivation",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
       "id": "schrodinger",
       "label": "Schrodinger Eq.",
@@ -1087,6 +1143,14 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "id": "wheeler_dewitt",
+      "label": "Wheeler-DeWitt",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
       "id": "digital_physics",
       "label": "Digital Physics Bootstrap",
@@ -1095,6 +1159,14 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-18"
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "id": "holographic_entropy",
+      "label": "Holographic Entropy",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
@@ -1130,11 +1202,19 @@
       "file": "PhysProof/Targets/NeuralVerification.lean",
       "id": "neural_verification",
       "label": "Neural Verification Bridge",
-      "phase": 6,
+      "phase": 7,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-18"
+    },
+    {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "id": "pregeometry_target",
+      "label": "Pregeometry Capstone",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",

@@ -119,7 +119,7 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 | Proven (sorry -> done) | 371 |
 | Declarations | 2037 (+3497 auto-generated) |
 | Dashboard nodes | 99 (across 7 phases) |
-| Development sessions | 96 |
+| Development sessions | 97 |
 | Integrity checks | 14 dimensions (automated) |
 | Build status | Clean (`lake build` passes) |
 | Lean / Mathlib | 4.29.0-rc6 |
@@ -169,15 +169,15 @@ Track C (Prerequisites):  Poincare Group + Operator-Valued Distributions
                                                                     Wightman Axioms → Free Field → Yang-Mills
                                                                           ↗
 Track D (Computation):    BF → Turing Complete → Gap Detector → It from Bit
-Track E (Information):    Kolmogorov → Solomonoff → Bekenstein → Constructor Theory → Born Rule
+Track E (Information):    Kolmogorov → Solomonoff → Bekenstein → Constructor Theory → Bell → Born Rule
                                                                           ↘
-                                                                    Digital Physics Bootstrap → Neural Verification
-
-Track F (Pregeometry):    Causal Sets → Faithful Embedding → Regge Calculus → Tensor Networks → LCQFT
-                          Jacobson Derivation → Wheeler-DeWitt → Dimensional Emergence → Pregeometry Target
+                                                                    Phase 6: Digital Physics Bootstrap
+Track F (Computable):     ComputableReal → CertifiedApprox → FiniteDimSpectral → Phase 7: Neural Verification
+Track G (Pregeometry):    Causal Sets → Faithful Embedding → Regge → Tensor Networks → LCQFT
+                          Jacobson → Wheeler-DeWitt → Dimensional Emergence → Phase 8: Pregeometry Capstone
 ```
 
-Tracks A-C build the physics upward. Track D builds the computation. Track E builds the information-theoretic bridge. The bootstrap closes the loop.
+Tracks A-C build the physics. Track D builds computation. Track E bridges information. Track F verifies computability. Track G builds pregeometry (spacetime from bits).
 
 ## Source tree
 
@@ -374,8 +374,9 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 | 3 | Fock space + free field mass gap | Partially blocked by Tier 2 |
 | 4 | Free scalar field satisfies all 7 Wightman axioms | Future |
 | 5 | Yang-Mills mass gap | Beyond current mathematical knowledge |
-| 6 | Information-theoretic foundations + digital physics | In progress -- 27 files, 50+ proved theorems |
-| 7 | Pregeometry: spacetime from information | Scaffolded -- definitions + typed sorrys |
+| 6 | Information foundations + digital physics | In progress -- 17 nodes, Bell's theorem proved |
+| 7 | Computable physics + neural verification | In progress -- 6 nodes |
+| 8 | Pregeometry: spacetime from information | Scaffolded -- 10 nodes, definitions + typed sorrys |
 
 ## License
 

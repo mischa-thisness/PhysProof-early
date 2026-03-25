@@ -1563,9 +1563,9 @@ function getNodeStyle(node, isSelected) {
   var isAudit = !!node.audit;
   var isProven = !isAudit && !isPlanned && node.status === 'done' && node.sorry === 0 && !node.axiom_count;
   var isAxiom = !isAudit && !isPlanned && node.status === 'done' && node.sorry === 0 && node.axiom_count > 0;
-  var isSimulation = node.phase === 6;
+  var isSimulation = node.phase === 8;
   return {
-    sc: isSimulation ? 'var(--phase-6)' : sc, isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom,
+    sc: isSimulation ? 'var(--phase-8)' : sc, isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom,
     stroke: isSimulation ? 'var(--node-stroke-simulation)' : isSelected ? sc : isProven ? 'var(--node-stroke-proven)' : isAxiom ? 'var(--node-stroke-axiom)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--node-stroke-planned)' : isCritical ? 'var(--node-stroke-critical)' : 'var(--node-stroke-default)',
     strokeW: isSimulation ? 2 : isSelected ? 1.5 : isProven ? 1.5 : isAxiom ? 1.2 : isAudit ? 1.2 : isCritical ? 1.5 : 1,
     fill: isSimulation ? 'var(--node-fill-simulation)' : isSelected ? 'var(--node-fill-selected)' : isProven ? 'var(--node-fill-proven)' : isAxiom ? 'var(--node-fill-axiom)' : isAudit ? 'var(--node-fill-audit)' : isPlanned ? 'var(--node-fill-planned)' : 'var(--node-fill)',

@@ -5,6 +5,7 @@
 # to find transitively redundant imports in PhysProof files.
 
 set -euo pipefail
+shopt -s globstar  # Required for PhysProof/**/*.lean to recurse
 
 SUMMARY_MODE=false
 [ "${1:-}" = "--summary" ] && SUMMARY_MODE=true

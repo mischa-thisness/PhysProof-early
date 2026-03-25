@@ -47,14 +47,16 @@ export const THEME_CSS = `
   --status-in-progress: light-dark(#144f8a, #185FA5);
   --status-planned: light-dark(#6c757d, #4A4A6A);
 
-  /* Phase colors (decorative, high-contrast on both backgrounds) */
-  --phase-0: light-dark(#8e8e8e, #C0C0C0);
-  --phase-1: light-dark(#cc3333, #FF4444);
-  --phase-2: light-dark(#cc6d1b, #FF8822);
-  --phase-3: light-dark(#cc9900, #FFCC00);
-  --phase-4: light-dark(#1bb05f, #22DD77);
-  --phase-5: light-dark(#8844cc, #AA55FF);
-  --phase-6: light-dark(#333333, #FFFFFF);
+  /* Phase colors — rainbow spectrum 0→X (red→violet→white) */
+  --phase-0: light-dark(#9e3040, #E84868);   /* deep rose — primordial */
+  --phase-1: light-dark(#cc3333, #FF4444);   /* red — foundations */
+  --phase-2: light-dark(#cc6d1b, #FF8822);   /* orange — classical gauge */
+  --phase-3: light-dark(#cc9900, #FFCC00);   /* gold — axiomatic QFT */
+  --phase-4: light-dark(#1bb05f, #22DD77);   /* green — lattice */
+  --phase-5: light-dark(#8844cc, #AA55FF);   /* violet — the prize */
+  --phase-6: light-dark(#2277CC, #3399FF);   /* blue — pregeometry */
+  --phase-7: light-dark(#11998B, #22BBBB);   /* teal — computable physics */
+  --phase-8: light-dark(#222222, #FFFFFF);   /* white/black — simulation (PHASE X) */
 
   /* Graph node fills */
   --node-fill: light-dark(#ffffff, #191919);

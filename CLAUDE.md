@@ -56,32 +56,42 @@ lake env lean --run Mathlib/Tactic/Find.lean  # or use LeanSearch web tool
 # Run all tests
 lake build PhysProof.Test
 
-# Deploy dashboard to physproof.thisness.us (requires 1Password auth)
-make deploy
+# Session lifecycle
+make session               # prepare new Claude Code session (build + scan + integrity + briefing)
+make end                   # wrap up session (scan + commit + push)
+make parallel              # parallel session (default: 12 agents; AGENTS=6 to override)
 
-# Start a parallel session (orchestrator + sub-agents)
-make parallel              # default: up to 12 agents
-make parallel AGENTS=6     # specify agent count
+# Build & query
+make build                 # build + error analysis
+make check F=...           # build single module
+make scan                  # update .sorry-db + scan references
+make targets               # show top proof targets (runs scan first)
+make stats                 # project statistics
+make sorry                 # list ready sorrys (ALL=1 for all)
 
-# Blueprint and documentation
-make blueprints            # generate static HTML blueprints to docs/blueprints/
-make latex                 # generate LaTeX files to docs/latex/
+# Integrity (13 standalone — axiom trace is session-only, making 14 total)
+make integrity             # run ALL 13 standalone checks
+make vacuous               # detect vacuous declarations (UPDATE=1 to tag DB)
+make lint                  # run env_linters + compile custom linter
+# Individual checks also available: audit contagion deps sig-drift sorry-docs
+#   csimp imports axioms envcheck proof-metrics noncomputable
 
-# Proof integrity (individual checks — 14 dimensions)
-make vacuous               # scan for vacuous (True) declarations
-make vacuous-update        # scan and tag vacuous entries in .sorry-db
-make contagion             # detect axiom contagion from sorry'd definitions
-make deps                  # validate dependency graph (cycles, dangling refs)
-make sig-drift             # check type signature drift across sessions
-make sorry-docs            # audit sorry documentation + noncomputable creep
-make csimp                 # scan for @[csimp]/@[implemented_by]/@[extern] (axiom smuggling)
-make lint                  # run ALL Batteries/Mathlib env_linters (#lint in PhysProof)
-make imports               # check import hygiene (nuclear/heavy/duplicate imports)
-make axioms                # full axiom audit on ALL declarations (false-done detection)
-make envcheck              # environment replay via lean4checker (kernel verification)
-make proof-metrics         # measure proof term depth/complexity metrics
-make noncomputable         # audit noncomputable declarations (layer analysis + constructive opportunities)
-make integrity             # run ALL integrity checks at once (14 checks)
+# Continuous learning
+make calibrate             # show deadends + apply difficulty calibrations from journals
+make guards                # generate assert_no_sorry guards (CHECK=1 for report only)
+
+# Dashboard & publishing
+make regenerate            # refresh all: references + narratives + metrics + diagrams + sync
+make deploy                # deploy dashboard to physproof.thisness.us
+make blueprints            # generate HTML blueprints (FORMAT=latex for LaTeX)
+make docs                  # fetch Hypothesis annotations + push reports
+make emit                  # emit stats (STREAM=1 for continuous monitoring)
+make sync-srht             # sync to SourceHut
+
+# Attempt history (script-level)
+python3 scripts/attempt-log.py <name> --session N --strategy "..." --result fail --reason "..."
+python3 scripts/attempt-log.py <name> --show        # show attempt history
+python3 scripts/attempt-log.py <name> --suggest     # show what NOT to try
 ```
 
 ### Session Lifecycle
@@ -96,7 +106,7 @@ make integrity             # run ALL integrity checks at once (14 checks)
    - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
    - Wave 3 (overlapped): #lint
    - Steps 5-8 (targets, git context, hypothesis, history) run concurrently with Wave 1
-5. **Lean source snapshot** — all 85 `.lean` files captured for Claude's context
+5. **Lean source snapshot** — all `.lean` files captured for Claude's context
 6. **Briefing assembly** — comprehensive `.session-briefing.md` with integrity results, targets ranked by dependency-weighted score, batch targets, codebase audit, git diff, hypothesis annotations, full journal archive
 
 **`make end MSG="session NNN: what was done"`** — Wraps up the session. Pipeline:
@@ -317,7 +327,7 @@ PhysProof/
 │       ├── HolographicEntropy.lean              # Ryu-Takayanagi, Bousso bound, Casini proof (Phase 6H)
 │       └── PregeometryTarget.lean               # Wheeler's thesis: spacetime from information (Phase 6K)
 │
-├── Linter.lean                                  # Compile-time vacuous declaration linter
+│   └── Linter.lean                              # Compile-time vacuous declaration linter
 ```
 
 ## Conceptual Architecture
@@ -362,24 +372,26 @@ Track C (Prerequisites):   2.5 (Poincaré) + 2.7 (OVD) ────────�
                                                                      ├→ Phase 3 → Phase 4 → Phase 5
 Track D (Computation):     BF → Turing → Gap Detector → It from Bit ┘       ↓
 Track E (Information):     Kolmogorov → Solomonoff → Bekenstein ─────────→ Phase 6 (Bootstrap)
-                           Constructor Theory → Born Rule ───────────────→
-Track F (Pregeometry):     Causal Sets → Faithful Embedding → Regge Calculus
-                           Tensor Networks → Holographic Entropy
-                           LCQFT → Jacobson → Wheeler-DeWitt
-                           All → Dimensional Emergence → Pregeometry Capstone
+                           Constructor Theory → Bell → Born Rule ──────→
+Track F (Computable):      ComputableReal → CertifiedApprox ───────────→ Phase 7 (Neural Verification)
+Track G (Pregeometry):     Causal Sets → Faithful Embedding → Regge ───→ Phase 8 (Pregeometry Capstone)
+                           Tensor Networks → Holographic Entropy ──────→
+                           LCQFT → Jacobson → Wheeler-DeWitt ─────────→
 ```
 
 **Key dependency facts:**
 - Phase 4 (free field) does NOT depend on Phase 2 (geometry). The free field uses: one-particle Hilbert space → Fock space → field operators → Wightman. No bundles or connections needed.
 - Phase 2 feeds only into Phase 5 (the Yang-Mills theorem statement).
-- Tracks A, B, C, D, E, and F can be developed independently and in parallel.
-- Phase 6 depends on Track D (It from Bit) but NOT on Tracks A-C. The information-theoretic foundations are independently developable.
+- Tracks A-G can be developed independently and in parallel.
+- Phase 6 depends on Track D (It from Bit) but NOT on Tracks A-C.
+- Phase 7 (Computable Physics) depends on Phase 6 (certified approximation needs Bekenstein/Landauer).
+- Phase 8 (Pregeometry) depends on Phase 6 (Bekenstein, Bell) but NOT on Phase 7.
 
 Each phase must `lake build` successfully before starting the next phase in its track.
 
 ### Phase 0: Project Skeleton (COMPLETE)
 
-All 85 files exist with correct imports and type signatures. `lake build` succeeds.
+All 103 files exist with correct imports and type signatures. `lake build` succeeds.
 
 ### Phases 1-5: Read the Source Files
 
@@ -413,9 +425,9 @@ Key concepts: `UnboundedOperator` structure, adjoint/self-adjoint (symmetric ≠
 
 **File:** `Targets/YangMillsMassGap.lean` — `yang_mills_existence_and_mass_gap`. Read the source for current statement.
 
-### Phase 6: Digital Physics, Information Theory & Neural Verification
+### Phase 6: Information Foundations (17 nodes)
 
-Phase 6 extends "It from Bit" into a full information-theoretic framework with eleven sub-phases:
+The information-theoretic bridge between computation and physics.
 
 **Phase 6A: Information-Theoretic Foundations**
 - `Foundations/CellularAutomata.lean` — Zuse's CA substrate, determinism, reversible info conservation
@@ -442,34 +454,33 @@ Phase 6 extends "It from Bit" into a full information-theoretic framework with e
 - `QuantumDarwinism/Envariance.lean` — Environment-assisted invariance, Born rule from envariance
 - `QuantumDarwinism/NonlocalRealism.lean` — Bell + QD → Wheeler's bit ≠ hidden variable (SORRY-FREE)
 
-**Phase 6E: Self-Reference & Neural Verification**
+**Phase 6E: Self-Reference**
 - `Targets/DigitalPhysicsBootstrap.lean` — Lean kernel = physics, self-referential bootstrap
+
+### Phase 7: Computable Physics (6 nodes)
+
+Verified computation meets physical prediction.
+
+- `ComputableAnalysis/ComputableReal.lean` — Computable real numbers, arithmetic, error bounds
+- `ComputableAnalysis/CertifiedApproximation.lean` — Certified approximation framework
+- `ComputableAnalysis/FiniteDimSpectral.lean` — Computable eigenvalues for rational Hermitian matrices
+- `ComputableAnalysis/NeuralApproximation.lean` — Universal approximation with certified error
+- `ComputableAnalysis/PredictionEquivalence.lean` — Physical predictions are computable
 - `Targets/NeuralVerification.lean` — BF gap detector → continuous spectra via verified NNs
 
-### Phase 6F-6K: Pregeometry (Spacetime from Information)
+### Phase 8: Pregeometry (10 nodes) — PHASE X
 
-Wheeler's program completed: spacetime itself emerges from bits.
+Wheeler's full program: spacetime itself emerges from bits.
 
-**Phase 6F: Causal Structure from Bits**
 - `Pregeometry/CausalSet.lean` — Causal sets as locally finite partial orders (Bombelli-Lee-Meyer-Sorkin 1987)
 - `Pregeometry/FaithfulEmbedding.lean` — Embedding in Lorentzian manifolds, Hauptvermutung statement
-
-**Phase 6G: Discrete Geometry**
-- `Pregeometry/ReggeCalculus.lean` — Simplicial GR: deficit angles = curvature, Regge action (parallel to Wilson action for gauge theory)
-
-**Phase 6H: Holographic Structure**
+- `Pregeometry/ReggeCalculus.lean` — Simplicial GR: deficit angles = curvature, Regge action
 - `Pregeometry/TensorNetwork.lean` — MERA, HaPPY code, discrete Ryu-Takayanagi
-- `Targets/HolographicEntropy.lean` — Ryu-Takayanagi formula, Bousso bound, Casini's proof
-
-**Phase 6I: Background-Independent QFT**
-- `Physics/QFT/Axioms/LCQFT.lean` — Locally covariant QFT as functor Loc → Obs (Brunetti-Fredenhagen-Verch 2003), extends Haag-Kastler to curved spacetimes
-
-**Phase 6J: Gravity from Information**
-- `Physics/Quantum/JacobsonDerivation.lean` — Einstein equations from Clausius + Bekenstein + Raychaudhuri (Jacobson 1995)
-- `Physics/Quantum/WheelerDeWitt.lean` — The timeless Schrödinger equation HΨ = 0, problem of time
-
-**Phase 6K: Wheeler's Pregeometry (Capstone)**
 - `Pregeometry/DimensionalEmergence.lean` — Dimension from graph structure, law without law
+- `Physics/QFT/Axioms/LCQFT.lean` — Locally covariant QFT functor Loc → Obs (Brunetti-Fredenhagen-Verch 2003)
+- `Physics/Quantum/JacobsonDerivation.lean` — Einstein equations from thermodynamics (Jacobson 1995)
+- `Physics/Quantum/WheelerDeWitt.lean` — Minisuperspace HΨ = 0, problem of time
+- `Targets/HolographicEntropy.lean` — Ryu-Takayanagi formula, Bousso bound, Casini's proof
 - `Targets/PregeometryTarget.lean` — The full thesis: spacetime emerges from information
 
 
@@ -724,11 +735,11 @@ Parallel proof session targeting N sorrys across M files
 
 ## Session Audit Protocol
 
-Every session MUST begin by reingesting Lean source context and running a mental audit across these six dimensions. This is the **prime directive** — it ensures Continuous Learning and prevents regression.
+Every session MUST begin by reingesting Lean source context and running the audit protocol below. This is the **prime directive** — it ensures Continuous Learning and prevents regression.
 
 ### Automated Integrity System (14 Dimensions)
 
-The session briefing (`make session`) automatically runs 14 integrity checks in step 4. Results appear in the briefing under "Integrity check (14 dimensions)". Run all checks manually with `make integrity`.
+The session briefing (`make session`) automatically runs 14 integrity checks in step 4 (13 standalone + axiom trace which is session-only). Results appear in the briefing under "Integrity check (14 dimensions)". Run 13 standalone checks manually with `make integrity`.
 
 | Check | Script | What it catches | Standalone |
 |-------|--------|-----------------|------------|
@@ -742,7 +753,7 @@ The session briefing (`make session`) automatically runs 14 integrity checks in 
 | **@[csimp] scan** | `csimp-scan.sh` | `@[csimp]`, `@[implemented_by]`, `@[extern]` that can smuggle axioms ([lean4#7463](https://github.com/leanprover/lean4/issues/7463)) | `make csimp` |
 | **#lint (all env_linters)** | `run-lint.sh` | Runs ALL Batteries+Mathlib `@[env_linter]` checks: simpNF, unusedArguments, dupNamespace, checkUnivs, synTaut, impossibleInstance, etc. | `make lint` |
 | **Import hygiene** | `check-imports.sh` | Nuclear `import Mathlib` (should be narrowed), heavy imports (>8), duplicates | `make imports` |
-| **Full axiom audit** | `axiom-audit.sh` | Checks ALL 3500+ declarations for sorry in proof terms; cross-references with sorry-db to detect **false-done** entries (DB says done, kernel says sorry) | `make axioms` |
+| **Full axiom audit** | `axiom-audit.sh` | Checks ALL PhysProof declarations for sorry in proof terms; cross-references with sorry-db to detect **false-done** entries (DB says done, kernel says sorry) | `make axioms` |
 | **Environment replay** | `envcheck.sh` | Replays all `.olean` files through `lean4checker` to detect environment hacking via metaprogramming. Auto-installs lean4checker matching project toolchain. | `make envcheck` |
 | **Proof metrics** | `proof-metrics.sh` | Tracks proof term depth/complexity across sessions in `.proof-metrics-db`; detects proof bloat or suspicious shrinkage | `make proof-metrics` |
 | **Noncomputable audit** | `noncomputable-audit.py` | Classifies all `noncomputable` declarations by layer (Computation/Bridge/Physics), flags Layer 1 violations, identifies constructive opportunities in Layer 2 | `make noncomputable` |
@@ -772,7 +783,7 @@ Validates the `blocked_by`/`blocks` relationships in `.sorry-db`:
 
 #### Type Signature Drift (`signature-registry.py`)
 
-Prevents the session-051 attack vector: weakening a type signature to make a sorry disappear. Snapshots all 1000+ type signatures to `.signature-registry` and compares against the previous session. Detection patterns:
+Prevents the session-051 attack vector: weakening a type signature to make a sorry disappear. Snapshots all type signatures to `.signature-registry` and compares against the previous session. Detection patterns:
 - `true_injection` (CRITICAL): `True` appeared where it wasn't before
 - `trivial_injection` (HIGH): `trivial` appeared in signature
 - `exists_weakened` (HIGH): existential body significantly shortened
@@ -785,7 +796,7 @@ Every sorry should have a `-- SORRY STATUS:` block (see Sorry Documentation sect
 
 #### @[csimp] / Compiler Trust Scan (`csimp-scan.sh`)
 
-The `@[csimp]` attribute can **smuggle axioms into proofs** without `#print axioms` detecting them ([lean4#7463](https://github.com/leanprover/lean4/issues/7463)). A `@[csimp]` theorem depending on `sorry` or a false axiom silently pollutes `native_decide` proofs. This scan also checks `@[implemented_by]` and `@[extern]` (same attack surface) and counts `native_decide` usage. Currently PhysProof has 0 compiler-trust declarations but 33 `native_decide` uses.
+The `@[csimp]` attribute can **smuggle axioms into proofs** without `#print axioms` detecting them ([lean4#7463](https://github.com/leanprover/lean4/issues/7463)). A `@[csimp]` theorem depending on `sorry` or a false axiom silently pollutes `native_decide` proofs. This scan also checks `@[implemented_by]` and `@[extern]` (same attack surface) and counts `native_decide` usage. Currently PhysProof has 0 compiler-trust declarations but 51 `native_decide` uses.
 
 #### #lint — All Env Linters (`run-lint.sh`)
 
@@ -803,6 +814,10 @@ Runs `#lint in PhysProof` which invokes ALL registered `@[env_linter]` checks fr
 - **docBlame**: missing docstrings
 - **structureInType**: structures incorrectly in `Type` instead of `Prop`
 - **vacuousDecl**: PhysProof custom linter (True conclusions)
+- **checkType**: type-checking validation (Batteries)
+- **nonClassInstance**: non-class instance detection (Batteries)
+- **deprecatedNoSince**: deprecated items missing since version (Mathlib)
+- **tacticDocs**: tactic documentation coverage (Mathlib)
 
 Note: `mathlibStandardSet` in `lakefile.toml` already handles **syntax** linters at build time; `#lint` runs the **semantic** `@[env_linter]` checks which are separate.
 
@@ -813,7 +828,7 @@ Checks for import anti-patterns:
 - **Heavy imports**: files with >8 import statements
 - **Duplicate imports**: same import appearing twice in a file
 
-Currently 28 files use `import Mathlib` — these should be progressively narrowed.
+Currently 34 files use `import Mathlib` — these should be progressively narrowed.
 
 #### Full Axiom Audit (`axiom-audit.sh`)
 
@@ -908,7 +923,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-25T14:50:19-06:00 -->
+<!-- Last updated: 2026-03-25T16:10:57-06:00 -->
 
 ## Current Project State
 
@@ -938,11 +953,10 @@ Build completed successfully.
 - `martin_lof_random_incompressible` — session 094
 
 ### Sessions Completed
-       96 sessions
+       97 sessions
 
 ### Next Priority
-1. **Fix build regression in FockSpace.lean** — `assert_no_sorry BoseFockSpace.vacuum_norm` was commented out (transitive sorry dep). This is the right fix but should be tracked.
-2. **Prove easy pregeometry sorrys** — `deSitter_turning_point` (algebra), `LocMorphism.comp` fields, `deficitAngle` for 2D case
-3. **Continue SpectralTheorem stepApprox fix** — still the highest-impact target
-4. **KolmogorovComplexity K definition** — bit-length instead of index
-5. **singleStepSimulation** — unblocked 
+1. **Fix `proof-metrics.sh`** — the Lean metaprogram isn't extracting `approxDepth` values. Investigate why all fields are `"?"`.
+2. **Add exit codes** to advisory-only scripts (contagion, deps, sig-drift, sorry-docs, csimp, imports, lint, proof-metrics) so `make integrity` can actually gate.
+3. **Build `error-memory.py`** — persistent index mapping elaborator error patterns to known solutions. Closes the "re-derive same fix" feedback loop.
+4. **Build `pattern-matcher.py`** — structured `.patter

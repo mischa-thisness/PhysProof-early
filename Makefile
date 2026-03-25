@@ -1,66 +1,103 @@
 # PhysProof Makefile — Continuous Learning Tooling
 #
-# Usage:
-#   make session       Prepare for a new Claude Code session
-#   make build         Build the full project with error analysis
-#   make check F=...   Build a single module (e.g. F=Analysis.UnboundedOperator.Basic)
-#   make scan          Update the sorry database
-#   make targets       Show highest-impact proof targets
-#   make stats         Full project statistics
-#   make parallel      Prepare parallel session (orchestrator + sub-agents)
-#   make end           Wrap up session (scan + commit + summary)
-#   make sorry-list    List all sorry's with status
-#   make sorry-ready   List ready-to-attempt sorry's
-#   make latex         Generate publishable LaTeX blueprints
+# Usage: make help
 
-.PHONY: help session parallel build check scan scan-references targets stats end sorry-list sorry-ready build-dashboard deploy diagrams sync-srht blueprints latex vacuous audit emit monitor lint lint-compile guard-check guard-generate clean docs-fetch docs-push contagion deps sig-drift sorry-docs integrity csimp imports envcheck axioms proof-metrics narratives noncomputable
+.PHONY: help session supersession parallel build check scan targets stats end sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean
+# Aliases (backward compat)
+.PHONY: sorry-list sorry-ready scan-references narratives diagrams latex vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index build-dashboard
 
 help:
 	@echo "PhysProof Commands"
-	@echo "────────────────────────────────────"
-	@echo "  make session       Prepare new Claude Code session"
-	@echo "  make build         Build + error analysis"
-	@echo "  make check F=...   Build single module"
-	@echo "  make scan          Update .sorry-db"
-	@echo "  make targets       Show top proof targets"
-	@echo "  make stats         Project statistics"
-	@echo "  make parallel      Prepare parallel session (multiple sub-agents)"
-	@echo "  make end           Wrap up session"
-	@echo "  make sorry-list    List all sorry entries"
-	@echo "  make sorry-ready   List ready sorry entries"
-	@echo "  make blueprints    Generate static HTML blueprints"
-	@echo "  make latex         Generate publishable LaTeX blueprints"
-	@echo "  make vacuous       Detect vacuous theorem statements"
-	@echo "  make lint          Run ALL Batteries/Mathlib env_linters on PhysProof"
-	@echo "  make lint-compile  Verify custom vacuous declaration linter compiles"
-	@echo "  make csimp         Scan for @[csimp]/@[implemented_by]/@[extern] (axiom smuggling)"
-	@echo "  make imports       Check import hygiene (redundant/heavy/nuclear imports)"
-	@echo "  make axioms        Full axiom audit on ALL declarations (sorryAx, unexpected)"
-	@echo "  make envcheck      Environment replay via lean4checker (kernel verification)"
-	@echo "  make proof-metrics Measure proof term complexity metrics"
-	@echo "  make narratives    Generate AI narratives for referenced nodes"
-	@echo "  make guard-check   Report assert_no_sorry guard coverage"
-	@echo "  make guard-generate  Insert assert_no_sorry guards from .sorry-db"
-	@echo "  make docs-fetch    Fetch phys-docs annotations from Hypothesis"
-	@echo "  make docs-push     Push research reports to dashboard"
-	@echo "  make audit         Run integrity audit (parse @audit tags)"
-	@echo "  make contagion     Detect axiom contagion from sorry'd definitions"
-	@echo "  make deps          Validate dependency graph (cycles, dangling refs)"
-	@echo "  make sig-drift     Check type signature drift across sessions"
-	@echo "  make sorry-docs    Audit sorry documentation + noncomputable creep"
-	@echo "  make noncomputable Audit noncomputable declarations (layer analysis + constructive opportunities)"
-	@echo "  make integrity     Run ALL integrity checks at once (14 checks)"
-	@echo "  make emit          Emit usage stats to dashboard (auto-queries API)"
-	@echo "  make monitor       Stream CPU/mem/lean metrics to dashboard"
-	@echo "  make deploy        Deploy dashboard to physproof.thisness.us"
-	@echo "  make sync-srht     Sync Lean+journals to SourceHut"
-	@echo "  make clean         Clean build artifacts"
+	@echo "════════════════════════════════════════════════════════════════"
+	@echo ""
+	@echo "  Session lifecycle"
+	@echo "  ─────────────────────────────────────────────────────────────"
+	@echo "  make session           Prepare new Claude Code session"
+	@echo "  make supersession      EVERYTHING: session + calibrate + guards + regenerate + blueprints"
+	@echo "  make end               Wrap up session (scan + commit + push)"
+	@echo "  make parallel          Prepare parallel session (N sub-agents)"
+	@echo ""
+	@echo "  Build & query"
+	@echo "  ─────────────────────────────────────────────────────────────"
+	@echo "  make build             Build + error analysis"
+	@echo "  make check F=...       Build single module"
+	@echo "  make scan              Update .sorry-db + references"
+	@echo "  make targets           Show top proof targets"
+	@echo "  make stats             Project statistics"
+	@echo "  make sorry             List sorry entries (ALL=1 for all)"
+	@echo ""
+	@echo "  Integrity"
+	@echo "  ─────────────────────────────────────────────────────────────"
+	@echo "  make integrity         Run ALL 13 standalone checks"
+	@echo "  make vacuous           Detect vacuous declarations (UPDATE=1 to tag DB)"
+	@echo "  make lint              Run env_linters + compile custom linter"
+	@echo "    Individual: audit contagion deps sig-drift sorry-docs csimp"
+	@echo "                imports axioms envcheck proof-metrics noncomputable"
+	@echo ""
+	@echo "  Continuous learning"
+	@echo "  ─────────────────────────────────────────────────────────────"
+	@echo "  make calibrate         Deadends + difficulty calibration from journals"
+	@echo "  make guards            Generate assert_no_sorry guards (CHECK=1 for report)"
+	@echo ""
+	@echo "  Dashboard & publishing"
+	@echo "  ─────────────────────────────────────────────────────────────"
+	@echo "  make regenerate        Refresh all: references + narratives + metrics + sync"
+	@echo "  make deploy            Deploy dashboard to physproof.thisness.us"
+	@echo "  make blueprints        Generate blueprints (FORMAT=latex for LaTeX)"
+	@echo "  make docs              Fetch Hypothesis annotations + push reports"
+	@echo "  make emit              Emit stats (STREAM=1 for continuous monitoring)"
+	@echo "  make sync-srht         Sync to SourceHut"
+	@echo ""
+	@echo "  Housekeeping"
+	@echo "  ─────────────────────────────────────────────────────────────"
+	@echo "  make clean             Clean build artifacts"
+
+# ── Session lifecycle ────────────────────────────────────────
 
 session:
 	@bash scripts/start-session.sh
 
+supersession:
+	@echo "╔══════════════════════════════════════════════════════════════╗"
+	@echo "║  SUPER SESSION START — comprehensive audit + refresh       ║"
+	@echo "╚══════════════════════════════════════════════════════════════╝"
+	@echo ""
+	@echo "Phase 1/5: Difficulty calibration from journals..."
+	@python3 scripts/calibrate-difficulty.py --apply 2>&1 | sed 's/^/  /'
+	@echo ""
+	@echo "Phase 2/5: Core session (build + scan + 14 integrity + briefing)..."
+	@bash scripts/start-session.sh
+	@echo ""
+	@echo "Phase 3/5: Guards + deadend analysis..."
+	@python3 scripts/generate-guards.py 2>&1 | tail -3 | sed 's/^/  /'
+	@python3 scripts/attempt-log.py --deadends 2>&1 | sed 's/^/  /'
+	@echo ""
+	@echo "Phase 4/5: Dashboard regeneration (references + narratives + metrics)..."
+	@python3 scripts/scan-references.py 2>&1 | tail -1 | sed 's/^/  /'
+	@echo "  Generating AI narratives (this takes a few minutes)..."
+	@python3 scripts/generate-narratives.py 2>&1 | tail -3 | sed 's/^/  /'
+	@echo "  Computing universe metrics..."
+	@python3 scripts/compute-universe-metrics.py > /dev/null 2>&1
+	@bash scripts/push-diagrams.sh 2>/dev/null | sed 's/^/  /' || true
+	@bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
+	@echo ""
+	@echo "Phase 5/5: Blueprints..."
+	@python3 scripts/generate-blueprints.py --static docs/blueprints 2>&1 | tail -1 | sed 's/^/  /'
+	@echo ""
+	@echo "╔══════════════════════════════════════════════════════════════╗"
+	@echo "║  SUPER SESSION READY                                       ║"
+	@echo "║  Ran: build, scan, 14 integrity checks, calibration,       ║"
+	@echo "║       guards, references, narratives, universe metrics,    ║"
+	@echo "║       diagrams, dashboard sync, blueprints                 ║"
+	@echo "╚══════════════════════════════════════════════════════════════╝"
+
+end:
+	@bash scripts/end-session.sh "$(or $(MSG),session update)"
+
 parallel:
 	@bash scripts/start-parallel-session.sh $(or $(AGENTS),12)
+
+# ── Build & query ────────────────────────────────────────────
 
 build:
 	@bash scripts/lean-oracle.sh
@@ -73,19 +110,10 @@ endif
 
 scan:
 	@bash scripts/sorry-scan.sh
-
-scan-references:
 	@python3 scripts/scan-references.py
-
-narratives:
-	@echo "Generating AI narratives..."
-	@python3 scripts/generate-narratives.py
 
 targets: scan
 	@python3 scripts/next-target.py
-
-search-index:
-	@python3 scripts/build-search-index.py
 
 stats: scan
 	@echo ""
@@ -107,61 +135,47 @@ for k in ['total','done','ready','blocked','stuck','in_progress']: \
 " 2>/dev/null || echo "  (run make scan)"
 	@echo ""
 
-end:
-	@bash scripts/end-session.sh "$(or $(MSG),session update)"
-
-sorry-list:
+sorry:
+ifdef ALL
 	@python3 scripts/update-sorry.py --list
-
-sorry-ready:
+else
 	@python3 scripts/update-sorry.py --list-ready
+endif
 
-emit:
-	@bash scripts/emit-stats.sh
+# ── Integrity ────────────────────────────────────────────────
 
-monitor:
-	@echo "Starting system metrics monitor (Ctrl+C to stop)..."
-	@python3 scripts/emit-sysmetrics.py --interval 5
+integrity: audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable
+	@echo ""
+	@echo "Full integrity suite complete (13 standalone checks)."
 
-build-dashboard:
-	@cd dashboard && npm run build
+vacuous:
+ifdef UPDATE
+	@python3 scripts/detect-vacuous.py --update-db || true
+else
+	@python3 scripts/detect-vacuous.py || true
+endif
 
-deploy:
-	@bash scripts/deploy-dashboard.sh
+lint:
+	@lake env lean PhysProof/Linter.lean 2>&1 | tail -3
+	@bash scripts/run-lint.sh
 
-diagrams:
-	@bash scripts/push-diagrams.sh
-
-sync-srht:
-	@bash scripts/sync-sourcehut.sh
-
-blueprints:
-	@echo "Generating static HTML blueprints..."
-	@python3 scripts/generate-blueprints.py --static docs/blueprints
-	@echo "Done. Open docs/blueprints/index.html to browse."
-
-latex:
-	@echo "Generating LaTeX blueprints..."
-	@python3 scripts/generate-blueprints.py --latex docs/latex
-	@echo "Done. Compile with: cd docs/latex && pdflatex physproof-blueprint.tex"
-
+# Individual checks (usable standalone, not in help)
 audit:
 	@bash scripts/audit-scan.sh
 	@echo ""
 	@bash scripts/audit-scan.sh --stats
 
-vacuous:
-	@python3 scripts/detect-vacuous.py || true
+contagion:
+	@python3 scripts/axiom-contagion.py
 
-vacuous-update:
-	@python3 scripts/detect-vacuous.py --update-db || true
+deps:
+	@python3 scripts/validate-deps.py
 
-lint:
-	@bash scripts/run-lint.sh
+sig-drift:
+	@python3 scripts/signature-registry.py
 
-lint-compile:
-	@lake env lean PhysProof/Linter.lean 2>&1 | tail -5
-	@echo "Linter compiled OK."
+sorry-docs:
+	@python3 scripts/sorry-doc-audit.py
 
 csimp:
 	@bash scripts/csimp-scan.sh
@@ -178,37 +192,87 @@ envcheck:
 proof-metrics:
 	@bash scripts/proof-metrics.sh
 
-guard-check:
-	@python3 scripts/generate-guards.py --check
-
-guard-generate:
-	@python3 scripts/generate-guards.py
-
-contagion:
-	@python3 scripts/axiom-contagion.py
-
-deps:
-	@python3 scripts/validate-deps.py
-
-sig-drift:
-	@python3 scripts/signature-registry.py
-
-sorry-docs:
-	@python3 scripts/sorry-doc-audit.py
-
 noncomputable:
 	@python3 scripts/noncomputable-audit.py || true
 
-integrity: audit vacuous contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable
+# ── Continuous learning ──────────────────────────────────────
+
+calibrate:
+	@python3 scripts/attempt-log.py --deadends
 	@echo ""
-	@echo "Full integrity suite complete (14 checks)."
+	@python3 scripts/calibrate-difficulty.py --apply
 
-docs-fetch:
+guards:
+ifdef CHECK
+	@python3 scripts/generate-guards.py --check
+else
+	@python3 scripts/generate-guards.py
+endif
+
+# ── Dashboard & publishing ───────────────────────────────────
+
+regenerate:
+	@python3 scripts/scan-references.py
+	@echo "Generating AI narratives..."
+	@python3 scripts/generate-narratives.py
+	@echo "Computing universe metrics..."
+	@python3 scripts/compute-universe-metrics.py
+	@bash scripts/push-diagrams.sh 2>/dev/null || true
+	@echo "Syncing to dashboard..."
+	@bash scripts/push-dashboard.sh
+	@echo ""
+	@echo "Dashboard regenerated (references + narratives + metrics + diagrams + sync)."
+
+deploy:
+	@bash scripts/deploy-dashboard.sh
+
+blueprints:
+ifdef FORMAT
+	@echo "Generating LaTeX blueprints..."
+	@python3 scripts/generate-blueprints.py --latex docs/latex
+	@echo "Done. Compile with: cd docs/latex && pdflatex physproof-blueprint.tex"
+else
+	@echo "Generating static HTML blueprints..."
+	@python3 scripts/generate-blueprints.py --static docs/blueprints
+	@echo "Done. Open docs/blueprints/index.html to browse."
+endif
+
+docs:
 	@python3 scripts/fetch-hypothesis-docs.py
-
-docs-push:
 	@bash scripts/push-reports.sh
+
+emit:
+ifdef STREAM
+	@echo "Starting system metrics monitor (Ctrl+C to stop)..."
+	@python3 scripts/emit-sysmetrics.py --interval 5
+else
+	@bash scripts/emit-stats.sh
+endif
+
+sync-srht:
+	@bash scripts/sync-sourcehut.sh
+
+# ── Housekeeping ─────────────────────────────────────────────
 
 clean:
 	@lake clean 2>/dev/null || true
 	@rm -f .last-build-output .sorry-db.tmp .session-briefing.md
+
+# ── Backward-compat aliases ──────────────────────────────────
+
+sorry-list: ; @python3 scripts/update-sorry.py --list
+sorry-ready: ; @python3 scripts/update-sorry.py --list-ready
+scan-references: ; @python3 scripts/scan-references.py
+narratives: ; @echo "Generating AI narratives..." && python3 scripts/generate-narratives.py
+diagrams: ; @bash scripts/push-diagrams.sh
+latex: ; @python3 scripts/generate-blueprints.py --latex docs/latex
+vacuous-update: ; @python3 scripts/detect-vacuous.py --update-db || true
+lint-compile: ; @lake env lean PhysProof/Linter.lean 2>&1 | tail -5 && echo "Linter compiled OK."
+guard-check: ; @python3 scripts/generate-guards.py --check
+guard-generate: ; @python3 scripts/generate-guards.py
+docs-fetch: ; @python3 scripts/fetch-hypothesis-docs.py
+docs-push: ; @bash scripts/push-reports.sh
+deadends: ; @python3 scripts/attempt-log.py --deadends
+search-index: ; @python3 scripts/build-search-index.py
+monitor: ; @python3 scripts/emit-sysmetrics.py --interval 5
+build-dashboard: ; @cd dashboard && npm run build

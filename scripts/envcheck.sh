@@ -73,8 +73,8 @@ echo "Replaying PhysProof environment through lean4checker..." >&2
 
 # lean4checker checks all .olean files in the search path
 # We point it at PhysProof modules specifically
-REPLAY_OUT=$("$CHECKER_BIN" --search-path .lake/build/lib PhysProof 2>&1 || true)
-REPLAY_EXIT=$?
+REPLAY_EXIT=0
+REPLAY_OUT=$("$CHECKER_BIN" --search-path .lake/build/lib PhysProof 2>&1) || REPLAY_EXIT=$?
 
 # Parse results
 ERROR_COUNT=$(echo "$REPLAY_OUT" | grep -c 'error' 2>/dev/null || true)
