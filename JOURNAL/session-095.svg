@@ -126,17 +126,17 @@
   <!-- Landauer floor tick -->
   <line x1="22" y1="439" x2="36" y2="439"
         stroke="#2244aa" stroke-width="0.5" opacity="0.5"/>
-  <text x="40" y="443" font-family="monospace" font-size="6"
-        fill="#5577aa" opacity="0.4">10&#x207B;&#xB9;&#x2075; J</text>
+  <text x="40" y="443" font-family="monospace" font-size="7"
+        fill="#5577aa" opacity="0.5">10&#x207B;&#xB9;&#x2075; J</text>
   <!-- Thermometer label -->
   <text x="29" y="454" text-anchor="middle"
-        font-family="monospace" font-size="6" fill="#b72d5b" opacity="0.35"
+        font-family="monospace" font-size="9" fill="#b72d5b" opacity="0.6"
         writing-mode="lr">ENERGY</text>
   <text x="29" y="44" text-anchor="middle"
-        font-family="monospace" font-size="8" fill="#ed765e" opacity="0.7">2233 kJ</text>
+        font-family="monospace" font-size="10" fill="#ed765e" opacity="0.85">2233 kJ</text>
 
   <!-- Difficulty Spectrum -->
-  <text x="56" y="23" text-anchor="end" font-family="monospace" font-size="6" fill="#b72d5b" opacity="0.35">DIFFICULTY</text>
+  <text x="56" y="23" text-anchor="end" font-family="monospace" font-size="9" fill="#b72d5b" opacity="0.6">DIFFICULTY</text>
   <rect x="60" y="18" width="25" height="6" rx="3" fill="#66dd44" opacity="0.6"/>
   <rect x="85" y="18" width="43" height="6" rx="3" fill="#ddcc22" opacity="0.6"/>
   <rect x="128" y="18" width="43" height="6" rx="3" fill="#ddcc22" opacity="0.6"/>
@@ -154,15 +154,15 @@
   <rect x="669" y="18" width="43" height="6" rx="3" fill="#ddcc22" opacity="0.6"/>
   <rect x="712" y="18" width="43" height="6" rx="3" fill="#ddcc22" opacity="0.6"/>
   <rect x="755" y="18" width="43" height="6" rx="3" fill="#ddcc22" opacity="0.6"/>
-  <text x="60" y="32" font-family="monospace" font-size="5" fill="#44bb66" opacity="0.35">easy</text>
-  <text x="800" y="32" text-anchor="end" font-family="monospace" font-size="5" fill="#ff4444" opacity="0.35">hard</text>
+  <text x="60" y="32" font-family="monospace" font-size="7" fill="#44bb66" opacity="0.5">easy</text>
+  <text x="800" y="32" text-anchor="end" font-family="monospace" font-size="7" fill="#ff4444" opacity="0.5">hard</text>
 
   <!-- Proof Orbit Ring -->
   <circle cx="450" cy="255" r="147" fill="none"
           stroke="#b72d5b" stroke-width="0.8"
           style="animation: ringBreathe 5s ease-in-out infinite"/>
   <text x="605" y="251"
-        font-family="monospace" font-size="6" fill="#b72d5b" opacity="0.3"
+        font-family="monospace" font-size="8" fill="#b72d5b" opacity="0.5"
         transform="rotate(90, 605, 251)"
         >&#8730;379 PROOFS</text>
   <circle cx="597.0" cy="255.0" r="2.5" fill="#fb82ab" opacity="0.7" filter="url(#glow3)"/>
@@ -196,7 +196,7 @@
   <circle cx="315.0" cy="313.1" r="1.2" fill="#b72d5b" opacity="0.3"/>
 
   <!-- Proof Constellation -->
-  <text x="450" y="96" text-anchor="middle" font-family="monospace" font-size="8" fill="#f04b82" opacity="0.25" letter-spacing="0.15em">17 THEOREMS PROVED</text>
+  <text x="450" y="96" text-anchor="middle" font-family="monospace" font-size="10" fill="#f04b82" opacity="0.45" letter-spacing="0.15em">17 THEOREMS PROVED</text>
   <g opacity="0.12">
     <line x1="496.0" y1="255.0" x2="408.2" y2="293.3" stroke="#f04b82" stroke-width="0.6"/>
     <line x1="408.2" y1="293.3" x2="455.7" y2="190.3" stroke="#f04b82" stroke-width="0.6"/>
@@ -217,56 +217,56 @@
   </g>
   <circle cx="496.0" cy="255.0" r="11" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 4.1s ease-in-out infinite; animation-delay: -0.0s"/>
   <circle cx="496.0" cy="255.0" r="3.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="496.0" y="268.0" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">bells_theor.</text>
+  <text x="496.0" y="268.0" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">bells_theor.</text>
   <circle cx="408.2" cy="293.3" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 3.2s ease-in-out infinite; animation-delay: -1.3s"/>
   <circle cx="408.2" cy="293.3" r="4.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="408.2" y="307.3" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">chsh_inequa.</text>
+  <text x="408.2" y="307.3" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">chsh_inequa.</text>
   <circle cx="455.7" cy="190.3" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 3.2s ease-in-out infinite; animation-delay: -2.6s"/>
   <circle cx="455.7" cy="190.3" r="4.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="455.7" y="204.3" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">comp_pow</text>
+  <text x="455.7" y="204.3" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">comp_pow</text>
   <circle cx="493.7" cy="312.1" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 4.3s ease-in-out infinite; animation-delay: -3.9s"/>
   <circle cx="493.7" cy="312.1" r="4.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="493.7" y="326.1" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">Bloc_halt</text>
+  <text x="493.7" y="326.1" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">Bloc_halt</text>
   <circle cx="373.2" cy="241.4" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 3.5s ease-in-out infinite; animation-delay: -0.2s"/>
   <circle cx="373.2" cy="241.4" r="4.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="373.2" y="255.4" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">Bloc_inc</text>
+  <text x="373.2" y="255.4" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">Bloc_inc</text>
   <circle cx="520.5" cy="210.1" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 3.9s ease-in-out infinite; animation-delay: -1.5s"/>
   <circle cx="520.5" cy="210.1" r="4.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="520.5" y="224.1" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">Block_nonma.</text>
+  <text x="520.5" y="224.1" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">Block_nonma.</text>
   <circle cx="427.0" cy="340.6" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 3.7s ease-in-out infinite; animation-delay: -2.8s"/>
   <circle cx="427.0" cy="340.6" r="4.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="427.0" y="354.6" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">Blocks_nonm.</text>
+  <text x="427.0" y="354.6" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">Blocks_nonm.</text>
   <circle cx="407.0" cy="172.1" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 3.4s ease-in-out infinite; animation-delay: -4.1s"/>
   <circle cx="407.0" cy="172.1" r="4.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="407.0" y="186.1" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">Prefix_matc.</text>
+  <text x="407.0" y="186.1" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">Prefix_matc.</text>
   <circle cx="541.9" cy="288.6" r="13" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 5.0s ease-in-out infinite; animation-delay: -0.4s"/>
   <circle cx="541.9" cy="288.6" r="5.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="541.9" y="303.6" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">Prefix_nonm.</text>
+  <text x="541.9" y="303.6" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">Prefix_nonm.</text>
   <circle cx="355.7" cy="293.9" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 3.5s ease-in-out infinite; animation-delay: -1.7s"/>
   <circle cx="355.7" cy="293.9" r="4.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="355.7" y="307.9" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">dm2_correc</text>
+  <text x="355.7" y="307.9" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">dm2_correc</text>
   <circle cx="495.0" cy="158.9" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 3.7s ease-in-out infinite; animation-delay: -3.0s"/>
   <circle cx="495.0" cy="158.9" r="4.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="495.0" y="172.9" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">encodeBoolL.</text>
+  <text x="495.0" y="172.9" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">encodeBoolL.</text>
   <circle cx="482.9" cy="359.9" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 3.9s ease-in-out infinite; animation-delay: -4.3s"/>
   <circle cx="482.9" cy="359.9" r="4.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="482.9" y="373.9" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">eulerLagran.</text>
+  <text x="482.9" y="373.9" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">eulerLagran.</text>
   <circle cx="351.7" cy="198.1" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 3.1s ease-in-out infinite; animation-delay: -0.6s"/>
   <circle cx="351.7" cy="198.1" r="4.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="351.7" y="212.1" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">quan_chsh</text>
+  <text x="351.7" y="212.1" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">quan_chsh</text>
   <circle cx="564.4" cy="229.9" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 3.3s ease-in-out infinite; animation-delay: -1.9s"/>
   <circle cx="564.4" cy="229.9" r="4.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="564.4" y="243.9" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">tsirelson_b.</text>
+  <text x="564.4" y="243.9" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">tsirelson_b.</text>
   <circle cx="380.7" cy="353.6" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 3.9s ease-in-out infinite; animation-delay: -3.2s"/>
   <circle cx="380.7" cy="353.6" r="4.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="380.7" y="367.6" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">vacuum_norm</text>
+  <text x="380.7" y="367.6" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">vacuum_norm</text>
   <circle cx="434.1" cy="132.2" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 3.7s ease-in-out infinite; animation-delay: -4.5s"/>
   <circle cx="434.1" cy="132.2" r="4.0" fill="#fb82ab" opacity="0.9" filter="url(#glow3)"/>
-  <text x="434.1" y="146.2" text-anchor="middle" font-family="monospace" font-size="7" fill="#f04b82" opacity="0.45">whee_variab</text>
+  <text x="434.1" y="146.2" text-anchor="middle" font-family="monospace" font-size="9" fill="#f04b82" opacity="0.55">whee_variab</text>
 
   <!-- Agent Swarm: 10 agents -->
-  <text x="450" y="259" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6eb4" opacity="0.4">&#9650; orchestrator</text>
-  <text x="450" y="269" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6eb4" opacity="0.25">10 PARALLEL AGENTS</text>
+  <text x="450" y="259" text-anchor="middle" font-family="monospace" font-size="9" fill="#ff6eb4" opacity="0.55">&#9650; orchestrator</text>
+  <text x="450" y="269" text-anchor="middle" font-family="monospace" font-size="8" fill="#ff6eb4" opacity="0.45">10 PARALLEL AGENTS</text>
   <circle cx="450" cy="255" r="30" fill="none" stroke="#ea477d" stroke-width="0.3" opacity="0.1"/>
   <circle cx="450" cy="255" r="3" fill="#ea477d" opacity="0.85" filter="url(#glow3)" style="animation: orbit0 8.0s linear infinite"/>
   <circle cx="450" cy="255" r="38" fill="none" stroke="#ea7247" stroke-width="0.3" opacity="0.1"/>
@@ -289,7 +289,7 @@
   <circle cx="450" cy="255" r="3" fill="#ea47df" opacity="0.85" filter="url(#glow3)" style="animation: orbit9 21.5s linear infinite"/>
 
   <!-- File Tree: 9 new files -->
-  <text x="60" y="394" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6eb4" opacity="0.3">9 NEW FILES</text>
+  <text x="60" y="394" text-anchor="middle" font-family="monospace" font-size="9" fill="#ff6eb4" opacity="0.5">9 NEW FILES</text>
   <line x1="60" y1="380" x2="60" y2="150" stroke="#ff6eb4" stroke-width="1.5" opacity="0.3" stroke-dasharray="40" style="animation: treeGrow 3s ease-out forwards"/>
   <line x1="60" y1="355" x2="100" y2="347" stroke="#ff6eb4" stroke-width="1" opacity="0" stroke-dasharray="40" style="animation: treeGrow 2s ease-out 1.0s forwards"/>
   <circle cx="100" cy="347" r="2" fill="#ff6eb4" opacity="0" style="animation: treeGrow 1s ease-out 1.5s forwards"/>
@@ -309,31 +309,31 @@
   <circle cx="34" cy="168" r="2" fill="#ff6eb4" opacity="0" style="animation: treeGrow 1s ease-out 4.3s forwards"/>
 
   <!-- Token Rain -->
-  <text x="872" y="42" text-anchor="middle" font-family="monospace" font-size="6" fill="#b72d5b" opacity="0.25" writing-mode="lr">TOKENS</text>
-  <text x="890" y="0" font-family="monospace" font-size="8" fill="#f04b82" opacity="0" style="animation: tokenFall 6.9s linear 0.4s infinite">∀</text>
-  <text x="863" y="0" font-family="monospace" font-size="9" fill="#f04b82" opacity="0" style="animation: tokenFall 11.4s linear 1.9s infinite">∃</text>
-  <text x="867" y="0" font-family="monospace" font-size="7" fill="#f04b82" opacity="0" style="animation: tokenFall 8.1s linear 5.2s infinite">→</text>
-  <text x="871" y="0" font-family="monospace" font-size="8" fill="#f04b82" opacity="0" style="animation: tokenFall 9.5s linear 4.1s infinite">←</text>
-  <text x="856" y="0" font-family="monospace" font-size="9" fill="#f04b82" opacity="0" style="animation: tokenFall 8.7s linear 6.9s infinite">ℝ</text>
-  <text x="860" y="0" font-family="monospace" font-size="8" fill="#f04b82" opacity="0" style="animation: tokenFall 7.7s linear 1.4s infinite">ℂ</text>
-  <text x="870" y="0" font-family="monospace" font-size="9" fill="#f04b82" opacity="0" style="animation: tokenFall 14.0s linear 1.4s infinite">λ</text>
-  <text x="867" y="0" font-family="monospace" font-size="7" fill="#f04b82" opacity="0" style="animation: tokenFall 8.0s linear 8.1s infinite">σ</text>
-  <text x="875" y="0" font-family="monospace" font-size="7" fill="#f04b82" opacity="0" style="animation: tokenFall 8.9s linear 3.1s infinite">∫</text>
-  <text x="858" y="0" font-family="monospace" font-size="10" fill="#f04b82" opacity="0" style="animation: tokenFall 9.8s linear 5.2s infinite">∧</text>
-  <text x="858" y="0" font-family="monospace" font-size="8" fill="#f04b82" opacity="0" style="animation: tokenFall 6.3s linear 4.0s infinite">∨</text>
-  <text x="878" y="0" font-family="monospace" font-size="9" fill="#f04b82" opacity="0" style="animation: tokenFall 7.3s linear 2.5s infinite">¬</text>
-  <text x="864" y="0" font-family="monospace" font-size="8" fill="#f04b82" opacity="0" style="animation: tokenFall 9.5s linear 12.0s infinite">⊢</text>
-  <text x="870" y="0" font-family="monospace" font-size="8" fill="#f04b82" opacity="0" style="animation: tokenFall 8.8s linear 3.0s infinite">□</text>
-  <text x="866" y="0" font-family="monospace" font-size="11" fill="#f04b82" opacity="0" style="animation: tokenFall 10.6s linear 4.4s infinite">sorry</text>
-  <text x="862" y="0" font-family="monospace" font-size="8" fill="#f04b82" opacity="0" style="animation: tokenFall 6.9s linear 5.7s infinite">∀</text>
-  <text x="890" y="0" font-family="monospace" font-size="8" fill="#f04b82" opacity="0" style="animation: tokenFall 6.9s linear 0.4s infinite">∃</text>
-  <text x="863" y="0" font-family="monospace" font-size="9" fill="#f04b82" opacity="0" style="animation: tokenFall 11.4s linear 1.9s infinite">→</text>
-  <text x="867" y="0" font-family="monospace" font-size="7" fill="#f04b82" opacity="0" style="animation: tokenFall 8.1s linear 5.2s infinite">←</text>
-  <text x="871" y="0" font-family="monospace" font-size="8" fill="#f04b82" opacity="0" style="animation: tokenFall 9.5s linear 4.1s infinite">ℝ</text>
+  <text x="872" y="42" text-anchor="middle" font-family="monospace" font-size="9" fill="#b72d5b" opacity="0.5" writing-mode="lr">TOKEN STREAM</text>
+  <text x="890" y="0" font-family="monospace" font-size="11" fill="#f04b82" opacity="0" style="animation: tokenFall 6.9s linear 0.4s infinite">∀</text>
+  <text x="863" y="0" font-family="monospace" font-size="12" fill="#f04b82" opacity="0" style="animation: tokenFall 11.4s linear 1.9s infinite">∃</text>
+  <text x="867" y="0" font-family="monospace" font-size="10" fill="#f04b82" opacity="0" style="animation: tokenFall 8.1s linear 5.2s infinite">→</text>
+  <text x="871" y="0" font-family="monospace" font-size="11" fill="#f04b82" opacity="0" style="animation: tokenFall 9.5s linear 4.1s infinite">←</text>
+  <text x="856" y="0" font-family="monospace" font-size="12" fill="#f04b82" opacity="0" style="animation: tokenFall 8.7s linear 6.9s infinite">ℝ</text>
+  <text x="860" y="0" font-family="monospace" font-size="11" fill="#f04b82" opacity="0" style="animation: tokenFall 7.7s linear 1.4s infinite">ℂ</text>
+  <text x="870" y="0" font-family="monospace" font-size="12" fill="#f04b82" opacity="0" style="animation: tokenFall 14.0s linear 1.4s infinite">λ</text>
+  <text x="867" y="0" font-family="monospace" font-size="10" fill="#f04b82" opacity="0" style="animation: tokenFall 8.0s linear 8.1s infinite">σ</text>
+  <text x="875" y="0" font-family="monospace" font-size="10" fill="#f04b82" opacity="0" style="animation: tokenFall 8.9s linear 3.1s infinite">∫</text>
+  <text x="858" y="0" font-family="monospace" font-size="13" fill="#f04b82" opacity="0" style="animation: tokenFall 9.8s linear 5.2s infinite">∧</text>
+  <text x="858" y="0" font-family="monospace" font-size="11" fill="#f04b82" opacity="0" style="animation: tokenFall 6.3s linear 4.0s infinite">∨</text>
+  <text x="878" y="0" font-family="monospace" font-size="12" fill="#f04b82" opacity="0" style="animation: tokenFall 7.3s linear 2.5s infinite">¬</text>
+  <text x="864" y="0" font-family="monospace" font-size="11" fill="#f04b82" opacity="0" style="animation: tokenFall 9.5s linear 12.0s infinite">⊢</text>
+  <text x="870" y="0" font-family="monospace" font-size="11" fill="#f04b82" opacity="0" style="animation: tokenFall 8.8s linear 3.0s infinite">□</text>
+  <text x="866" y="0" font-family="monospace" font-size="14" fill="#f04b82" opacity="0" style="animation: tokenFall 10.6s linear 4.4s infinite">sorry</text>
+  <text x="862" y="0" font-family="monospace" font-size="11" fill="#f04b82" opacity="0" style="animation: tokenFall 6.9s linear 5.7s infinite">∀</text>
+  <text x="890" y="0" font-family="monospace" font-size="11" fill="#f04b82" opacity="0" style="animation: tokenFall 6.9s linear 0.4s infinite">∃</text>
+  <text x="863" y="0" font-family="monospace" font-size="12" fill="#f04b82" opacity="0" style="animation: tokenFall 11.4s linear 1.9s infinite">→</text>
+  <text x="867" y="0" font-family="monospace" font-size="10" fill="#f04b82" opacity="0" style="animation: tokenFall 8.1s linear 5.2s infinite">←</text>
+  <text x="871" y="0" font-family="monospace" font-size="11" fill="#f04b82" opacity="0" style="animation: tokenFall 9.5s linear 4.1s infinite">ℝ</text>
 
   <!-- Entropy Wave -->
   <text x="48" y="463" text-anchor="end"
-        font-family="monospace" font-size="6" fill="#b72d5b" opacity="0.25">ENTROPY</text>
+        font-family="monospace" font-size="9" fill="#b72d5b" opacity="0.5">ENTROPY</text>
   <polyline points="50,458.0 54,458.4 58,459.9 62,462.5 66,465.8 70,469.7 74,473.7 78,477.5 82,480.8 86,483.3 90,484.7 94,485.0 98,484.0 102,482.0 106,479.0 110,475.4 114,471.4 118,467.5 122,464.0 126,461.1 130,459.1 134,458.2 138,458.5 142,459.8 146,462.0 150,464.9 154,468.2 158,471.5 162,474.4 166,476.7 170,478.1 174,478.4 178,477.5 182,475.4 186,472.4 190,468.5 194,464.2 198,459.7 202,455.5 206,451.8 210,448.9 214,447.0 218,446.4 222,446.8 226,448.4 230,450.7 234,453.6 238,456.8 242,459.9 246,462.5 250,464.3 254,465.2 258,465.0 262,463.6 266,461.2 270,457.9 274,454.0 278,449.8 282,445.6 286,441.9 290,438.9 294,436.8 298,435.9 302,436.2 306,437.7 310,440.1 314,443.3 318,446.9 322,450.6 326,454.1 330,457.0 334,459.1 338,460.1 342,460.0 346,458.8 350,456.6 354,453.7 358,450.3 362,446.8 366,443.5 370,440.8 374,438.9 378,438.1 382,438.4 386,440.0 390,442.6 394,446.1 398,450.2 402,454.5 406,458.8 410,462.7 414,465.8 418,467.9 422,469.0 426,468.9 430,467.7 434,465.6 438,462.8 442,459.7 446,456.6 450,453.9 454,451.8 458,450.7 462,450.7 466,451.8 470,454.0 474,457.1 478,461.0 482,465.3 486,469.7 490,473.8 494,477.3 498,479.8 502,481.3 506,481.7 510,480.8 514,478.9 518,476.2 522,472.9 526,469.4 530,466.0 534,463.1 538,461.0 542,459.9 546,459.9 550,461.0 554,463.1 558,466.0 562,469.6 566,473.3 570,477.0 574,480.1 578,482.5 582,483.9 586,484.2 590,483.3 594,481.2 598,478.2 602,474.4 606,470.3 610,466.1 614,462.2 618,459.0 622,456.6 626,455.3 630,455.1 634,456.1 638,458.0 642,460.6 646,463.7 650,466.9 654,469.8 658,472.2 662,473.6 666,474.0 670,473.3 674,471.4 678,468.5 682,464.8 686,460.5 690,456.0 694,451.7 698,447.9 702,444.8 706,442.8 710,442.0 714,442.3 718,443.7 722,446.0 726,449.0 730,452.3 734,455.5 738,458.4 742,460.5 746,461.8 750,462.0 754,461.0 758,459.0 762,456.0 766,452.4 770,448.5 774,444.5 778,440.9 782,437.9 786,435.9 790,435.0 794,435.3 798,436.8 802,439.3 806,442.6 810,446.4 814,450.4 818,454.2 822,457.5 826,460.0 830,461.4 834,461.8 838,461.0 842,459.3 846,456.7 850,453.6 854,450.2 858,447.1" fill="none"
             stroke="#f04b82" stroke-width="1" opacity="0.15"
             style="animation: waveFloat 6s ease-in-out infinite"/>
@@ -341,27 +341,27 @@
 
   <!-- Context Window Gauge -->
   <text x="46" y="487" text-anchor="end"
-        font-family="monospace" font-size="6" fill="#b72d5b" opacity="0.3">CONTEXT</text>
+        font-family="monospace" font-size="9" fill="#b72d5b" opacity="0.5">CONTEXT</text>
   <rect x="50" y="482" width="740" height="6" rx="3"
         fill="#0e1028" stroke="#b72d5b" stroke-width="0.4" opacity="0.5"/>
   <rect x="50" y="482" width="703" height="6" rx="3"
         fill="url(#contextGrad)" opacity="0.6"
         style="animation: gaugeShine 4s ease-in-out infinite"/>
-  <text x="798" y="487" font-family="monospace" font-size="7"
-        fill="#b72d5b" opacity="0.4">~95% of 1M</text>
+  <text x="798" y="487" font-family="monospace" font-size="9"
+        fill="#b72d5b" opacity="0.55">~95% of 1M token context window</text>
 
   <!-- Session info -->
-  <text x="50" y="12" font-family="monospace" font-size="9" fill="#ff6eb4" opacity="0.3">
+  <text x="50" y="12" font-family="monospace" font-size="10" fill="#ff6eb4" opacity="0.4">
     SESSION 095 &#183; parallel &#183; 10 agents &#183; 17 proved &#183; 114 open &#183; 9 new files &#183; 1439 lines
   </text>
 
   <!-- Equation -->
-  <text x="450" y="475" text-anchor="middle" font-family="monospace" font-size="10"
-        fill="#f04b82" opacity="0.3" style="animation: textGlow 8s ease-in-out infinite">
+  <text x="450" y="475" text-anchor="middle" font-family="monospace" font-size="11"
+        fill="#f04b82" opacity="0.4" style="animation: textGlow 8s ease-in-out infinite">
     S = 2 - 2&#8730;2 &#8776; -0.83
   </text>
-  <text x="790" y="495" text-anchor="end" font-family="serif" font-size="7"
-        fill="#b72d5b" opacity="0.2" font-style="italic">
+  <text x="790" y="495" text-anchor="end" font-family="serif" font-size="8"
+        fill="#b72d5b" opacity="0.3" font-style="italic">
     "No elementary phenomenon is a phenomenon until it is a recorded phenomenon." &#8212; Wheeler
   </text>
 

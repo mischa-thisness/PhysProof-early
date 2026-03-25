@@ -81,30 +81,30 @@
   <!-- Landauer floor tick -->
   <line x1="22" y1="439" x2="36" y2="439"
         stroke="#2244aa" stroke-width="0.5" opacity="0.5"/>
-  <text x="40" y="443" font-family="monospace" font-size="6"
-        fill="#5577aa" opacity="0.4">10&#x207B;&#xB9;&#x2075; J</text>
+  <text x="40" y="443" font-family="monospace" font-size="7"
+        fill="#5577aa" opacity="0.5">10&#x207B;&#xB9;&#x2075; J</text>
   <!-- Thermometer label -->
   <text x="29" y="454" text-anchor="middle"
-        font-family="monospace" font-size="6" fill="#b7892d" opacity="0.35"
+        font-family="monospace" font-size="9" fill="#b7892d" opacity="0.6"
         writing-mode="lr">ENERGY</text>
   <text x="29" y="44" text-anchor="middle"
-        font-family="monospace" font-size="7" fill="#5577aa" opacity="0.5">0 kJ</text>
+        font-family="monospace" font-size="9" fill="#5577aa" opacity="0.6">0 kJ</text>
 
   <!-- Empty constellation (no proofs this session) -->
-  <text x="450" y="255" text-anchor="middle" font-family="serif" font-size="12"
-        fill="#b7892d" opacity="0.3" font-style="italic">no stars born this session</text>
+  <text x="450" y="255" text-anchor="middle" font-family="serif" font-size="14"
+        fill="#b7892d" opacity="0.4" font-style="italic">no stars born this session</text>
 
   <!-- Token Rain -->
-  <text x="872" y="42" text-anchor="middle" font-family="monospace" font-size="6" fill="#b7892d" opacity="0.25" writing-mode="lr">TOKENS</text>
-  <text x="888" y="0" font-family="monospace" font-size="7" fill="#f0b94b" opacity="0" style="animation: tokenFall 10.3s linear 2.4s infinite">∀</text>
-  <text x="874" y="0" font-family="monospace" font-size="11" fill="#f0b94b" opacity="0" style="animation: tokenFall 11.5s linear 5.7s infinite">∃</text>
-  <text x="855" y="0" font-family="monospace" font-size="8" fill="#f0b94b" opacity="0" style="animation: tokenFall 10.8s linear 8.0s infinite">→</text>
-  <text x="888" y="0" font-family="monospace" font-size="9" fill="#f0b94b" opacity="0" style="animation: tokenFall 7.9s linear 9.2s infinite">←</text>
-  <text x="862" y="0" font-family="monospace" font-size="10" fill="#f0b94b" opacity="0" style="animation: tokenFall 8.3s linear 9.0s infinite">ℝ</text>
+  <text x="872" y="42" text-anchor="middle" font-family="monospace" font-size="9" fill="#b7892d" opacity="0.5" writing-mode="lr">TOKEN STREAM</text>
+  <text x="888" y="0" font-family="monospace" font-size="10" fill="#f0b94b" opacity="0" style="animation: tokenFall 10.3s linear 2.4s infinite">∀</text>
+  <text x="874" y="0" font-family="monospace" font-size="14" fill="#f0b94b" opacity="0" style="animation: tokenFall 11.5s linear 5.7s infinite">∃</text>
+  <text x="855" y="0" font-family="monospace" font-size="11" fill="#f0b94b" opacity="0" style="animation: tokenFall 10.8s linear 8.0s infinite">→</text>
+  <text x="888" y="0" font-family="monospace" font-size="12" fill="#f0b94b" opacity="0" style="animation: tokenFall 7.9s linear 9.2s infinite">←</text>
+  <text x="862" y="0" font-family="monospace" font-size="13" fill="#f0b94b" opacity="0" style="animation: tokenFall 8.3s linear 9.0s infinite">ℝ</text>
 
   <!-- Entropy Wave -->
   <text x="48" y="463" text-anchor="end"
-        font-family="monospace" font-size="6" fill="#b7892d" opacity="0.25">ENTROPY</text>
+        font-family="monospace" font-size="9" fill="#b7892d" opacity="0.5">ENTROPY</text>
   <polyline points="50,463.9 54,464.4 58,464.7 62,464.8 66,464.5 70,464.0 74,463.3 78,462.4 82,461.5 86,460.6 90,459.8 94,459.2 98,458.9 102,458.9 106,459.1 110,459.5 114,460.1 118,460.8 122,461.5 126,462.0 130,462.4 134,462.6 138,462.5 142,462.1 146,461.5 150,460.7 154,459.8 158,458.8 162,457.9 166,457.1 170,456.6 174,456.3 178,456.3 182,456.5 186,457.0 190,457.6 194,458.3 198,459.1 202,459.7 206,460.1 210,460.3 214,460.2 218,459.9 222,459.3 226,458.6 230,457.8 234,456.9 238,456.1 242,455.5 246,455.1 250,455.0 254,455.2 258,455.6 262,456.3 266,457.1 270,457.9 274,458.8 278,459.5 282,460.1 286,460.4 290,460.5 294,460.3 298,459.8 302,459.2 306,458.5 310,457.8 314,457.2 318,456.7 322,456.5 326,456.6 330,456.9 334,457.5 338,458.3 342,459.2 346,460.2 350,461.1 354,461.9 358,462.5 362,462.8 366,462.9 370,462.7 374,462.3 378,461.7 382,461.0 386,460.3 390,459.7 394,459.3 398,459.1 402,459.2 406,459.5 410,460.1 414,460.9 418,461.7 422,462.6 426,463.5 430,464.2 434,464.7 438,464.9 442,464.8 446,464.5 450,463.9 454,463.2 458,462.3 462,461.5 466,460.8 470,460.3 474,460.0 478,459.9 482,460.2 486,460.6 490,461.2 494,462.0 498,462.7 502,463.4 506,463.9 510,464.2 514,464.2 518,464.0 522,463.5 526,462.7 530,461.8 534,460.9 538,459.9 542,459.1 546,458.5 550,458.1 554,458.0 558,458.2 562,458.5 566,459.1 570,459.8 574,460.5 578,461.1 582,461.5 586,461.7 590,461.6 594,461.3 598,460.7 602,460.0 606,459.1 610,458.1 614,457.2 618,456.4 622,455.9 626,455.6 630,455.6 634,455.8 638,456.3 642,457.0 646,457.7 650,458.5 654,459.2 658,459.7 662,460.0 666,460.0 670,459.8 674,459.3 678,458.6 682,457.8 686,457.0 690,456.3 694,455.7 698,455.3 702,455.2 706,455.4 710,455.8 714,456.5 718,457.4 722,458.3 726,459.2 730,460.0 734,460.6 738,461.0 742,461.1 746,461.0 750,460.6 754,460.1 758,459.4 762,458.7 766,458.1 770,457.6 774,457.4 778,457.4 782,457.7 786,458.3 790,459.0 794,460.0 798,460.9 802,461.9 806,462.7 810,463.3 814,463.7 818,463.8 822,463.6 826,463.2 830,462.6 834,461.9 838,461.1 842,460.5 846,460.0 850,459.7 854,459.7 858,460.0" fill="none"
             stroke="#f0b94b" stroke-width="1" opacity="0.15"
             style="animation: waveFloat 6s ease-in-out infinite"/>
@@ -112,27 +112,27 @@
 
   <!-- Context Window Gauge -->
   <text x="46" y="487" text-anchor="end"
-        font-family="monospace" font-size="6" fill="#b7892d" opacity="0.3">CONTEXT</text>
+        font-family="monospace" font-size="9" fill="#b7892d" opacity="0.5">CONTEXT</text>
   <rect x="50" y="482" width="740" height="6" rx="3"
         fill="#0e1028" stroke="#b7892d" stroke-width="0.4" opacity="0.5"/>
   <rect x="50" y="482" width="229" height="6" rx="3"
         fill="url(#contextGrad)" opacity="0.6"
         style="animation: gaugeShine 4s ease-in-out infinite"/>
-  <text x="798" y="487" font-family="monospace" font-size="7"
-        fill="#b7892d" opacity="0.4">~31% of 1M</text>
+  <text x="798" y="487" font-family="monospace" font-size="9"
+        fill="#b7892d" opacity="0.55">~31% of 1M token context window</text>
 
   <!-- Session info -->
-  <text x="50" y="12" font-family="monospace" font-size="9" fill="#44ff88" opacity="0.3">
+  <text x="50" y="12" font-family="monospace" font-size="10" fill="#44ff88" opacity="0.4">
     SESSION 097 &#183; analysis &#183; 1 agent &#183; 0 proved &#183; 124 open &#183; 323 lines
   </text>
 
   <!-- Equation -->
-  <text x="450" y="475" text-anchor="middle" font-family="monospace" font-size="10"
-        fill="#f0b94b" opacity="0.3" style="animation: textGlow 8s ease-in-out infinite">
+  <text x="450" y="475" text-anchor="middle" font-family="monospace" font-size="11"
+        fill="#f0b94b" opacity="0.4" style="animation: textGlow 8s ease-in-out infinite">
     K(x) = min{|p| : U(p)=x}
   </text>
-  <text x="790" y="495" text-anchor="end" font-family="serif" font-size="7"
-        fill="#b7892d" opacity="0.2" font-style="italic">
+  <text x="790" y="495" text-anchor="end" font-family="serif" font-size="8"
+        fill="#b7892d" opacity="0.3" font-style="italic">
     "The complexity of a string is the length of its shortest description." &#8212; Kolmogorov
   </text>
 
