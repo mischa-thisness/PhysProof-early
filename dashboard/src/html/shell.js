@@ -360,9 +360,9 @@ var STATUS_COLORS = {
   blocked: "var(--status-blocked)", stuck: "var(--status-stuck)", "in-progress": "var(--status-in-progress)",
   planned: "var(--status-planned)",
 };
-var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)" };
-var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Simulation" };
-var PHASE_DISPLAY = { 6: "PHASE X" }; // Override phase number display for Phase 6
+var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)", 7: "var(--phase-7)", 8: "var(--phase-8)" };
+var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Information", 7: "Computable Physics", 8: "Pregeometry" };
+var PHASE_DISPLAY = { 8: "PHASE X" }; // Override phase number display for Phase 8
 
 function relTime(iso) {
   if (!iso) return "never";
@@ -2093,11 +2093,12 @@ function renderGraph() {
     + '</filter>'
     + '<linearGradient id="rainbow-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="0" spreadMethod="repeat">'
     + '<stop offset="0%" stop-color="#FF4444"/>'
-    + '<stop offset="17%" stop-color="#FF8822"/>'
-    + '<stop offset="33%" stop-color="#FFCC00"/>'
-    + '<stop offset="50%" stop-color="#22DD77"/>'
-    + '<stop offset="67%" stop-color="#3399FF"/>'
-    + '<stop offset="83%" stop-color="#AA55FF"/>'
+    + '<stop offset="14%" stop-color="#FF8822"/>'
+    + '<stop offset="28%" stop-color="#FFCC00"/>'
+    + '<stop offset="42%" stop-color="#22DD77"/>'
+    + '<stop offset="57%" stop-color="#3399FF"/>'
+    + '<stop offset="71%" stop-color="#22BBBB"/>'
+    + '<stop offset="85%" stop-color="#AA55FF"/>'
     + '<stop offset="100%" stop-color="#FF4444"/>'
     + '</linearGradient>'
     + '</defs>';
@@ -2109,7 +2110,7 @@ function renderGraph() {
   // Phase tinted backgrounds (drawn first, behind everything)
   phaseBgs.forEach(function(b) {
     var phC = PHASE_COLORS[b.p];
-    var bandOpacity = b.p === 6 ? '0.85' : '0.12';
+    var bandOpacity = b.p === 8 ? '0.85' : '0.12';
     svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" style="fill:'+phC+';opacity:'+bandOpacity+'"/>';
   });
 
@@ -4323,6 +4324,18 @@ async function fetchData(retries) {
     if (restoredFeed) restoredFeed.scrollTop = feedScrollTop;
     var restoredEventList = document.getElementById('event-list');
     if (restoredEventList) restoredEventList.scrollTop = eventScrollTop;
+    // Wire up SVG popup buttons (onclick attrs don't fire on inline SVGs)
+    document.querySelectorAll('.journal-svg .svg-popup-btn').forEach(function(btn) {
+      btn.style.cursor = 'pointer';
+      btn.onclick = function(e) {
+        e.stopPropagation();
+        var popup = btn.closest('svg').querySelector('.svg-popup');
+        if (popup) popup.classList.toggle('show');
+      };
+    });
+    document.querySelectorAll('.journal-svg .svg-popup').forEach(function(popup) {
+      popup.onclick = function() { popup.classList.remove('show'); };
+    });
   } catch (err) {
     if (retries > 0) {
       await new Promise(function(r) { setTimeout(r, 1000); });
