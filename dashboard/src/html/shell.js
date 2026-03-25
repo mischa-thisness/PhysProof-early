@@ -4336,12 +4336,17 @@ async function fetchData(retries) {
             var svgEl = node; while (svgEl && svgEl.nodeName !== 'svg') svgEl = svgEl.parentNode;
             if (!svgEl) return;
             var popups = svgEl.querySelectorAll('g');
+            var container = svgEl.closest('.journal-svg');
             for (var i = 0; i < popups.length; i++) {
               var pc = popups[i].getAttribute('class') || '';
               if (pc.indexOf('svg-popup') >= 0 && pc.indexOf('svg-popup-btn') < 0) {
                 var vis = popups[i].style.opacity === '1';
                 popups[i].style.opacity = vis ? '0' : '1';
                 popups[i].style.pointerEvents = vis ? 'none' : 'auto';
+                if (container) {
+                  container.style.maxHeight = vis ? '280px' : 'none';
+                  container.style.overflow = vis ? 'hidden' : 'visible';
+                }
                 break;
               }
             }
@@ -4350,6 +4355,9 @@ async function fetchData(retries) {
           if (cls.indexOf('svg-popup') >= 0 && cls.indexOf('svg-popup-btn') < 0 && node.style && node.style.opacity === '1') {
             node.style.opacity = '0';
             node.style.pointerEvents = 'none';
+            var ctr = node.closest ? node.closest('.journal-svg') : null;
+            if (!ctr) { var p = node; while (p && !(p.className && typeof p.className === 'string' && p.className.indexOf('journal-svg') >= 0)) p = p.parentNode; ctr = p; }
+            if (ctr) { ctr.style.maxHeight = '280px'; ctr.style.overflow = 'hidden'; }
             return;
           }
           node = node.parentNode;
