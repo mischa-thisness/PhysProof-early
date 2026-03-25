@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-24T17:35:28.025601",
+  "generated": "2026-03-24T19:03:54.094179",
   "stats": {
-    "total": 136,
-    "total_sorry_tokens": 173,
-    "done": 336,
+    "total": 126,
+    "total_sorry_tokens": 162,
+    "done": 346,
     "vacuous": 0,
-    "ready": 136,
+    "ready": 126,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -47,10 +47,10 @@
         "done_tokens": 2
       },
       "6": {
-        "open": 35,
-        "done": 18,
-        "open_tokens": 36,
-        "done_tokens": 18
+        "open": 25,
+        "done": 28,
+        "open_tokens": 25,
+        "done_tokens": 28
       },
       "7": {
         "open": 0,
@@ -4955,9 +4955,9 @@
       "name": "def CertifiedApprox.mulRat",
       "kind": "def",
       "decl_name": "CertifiedApprox.mulRat",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Multiply a certified approximation by a known rational constant.  If |a - x| \u2264 r, then |qa - qx| = |q| \u00b7 |a - x| \u2264 |q| \u00b7 r.",
       "strategy": "Factor out |q| using abs_mul, then mul_le_mul_of_nonneg_left.",
       "reference": "",
@@ -4971,7 +4971,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T19:03:54.055578",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4986,13 +4986,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
-      "line": 137,
+      "line": 140,
       "name": "def CertifiedApprox.mul",
       "kind": "def",
       "decl_name": "CertifiedApprox.mul",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 2,
+      "sorry_count": 0,
       "description": "Multiply two certified approximations.  If |a - x| \u2264 r\u2081 and |b - y| \u2264 r\u2082, and we know bounds |a| \u2264 A, |b| \u2264 B, then |ab - xy| \u2264 A\u00b7r\u2082 + B\u00b7r\u2081 + r\u2081\u00b7r\u2082.",
       "strategy": "ab - xy = a(b-y) + y(a-x) + (a-x)(b-y).",
       "reference": "",
@@ -5006,7 +5006,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T19:03:54.055591",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5021,13 +5021,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
-      "line": 170,
+      "line": 212,
       "name": "theorem CertifiedApprox.positive_of_certifiesPositive",
       "kind": "theorem",
       "decl_name": "CertifiedApprox.positive_of_certifiesPositive",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "If a CertifiedApprox certifies positive, the true value is positive.  Proof: v \u2265 value - radius > 0 (since value > radius).",
       "strategy": "|v - value| \u2264 radius and value > radius imply v > 0",
       "reference": "",
@@ -5041,7 +5041,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T19:03:54.055598",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5056,13 +5056,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
-      "line": 199,
+      "line": 245,
       "name": "def ComputableReal.certify",
       "kind": "def",
       "decl_name": "ComputableReal.certify",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Extract a CertifiedApprox from a ComputableReal at precision n.  The n-th approximation has error \u2264 1/(n+1). This converts the infinite stream of approximations into a single certified value at a chos",
       "strategy": "Follows immediately from ComputableReal.error_bound",
       "reference": "",
@@ -5076,7 +5076,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T19:03:54.055605",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5095,9 +5095,9 @@
       "name": "def ComputableReal.add",
       "kind": "def",
       "decl_name": "ComputableReal.add",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Computable addition: (x + y).approx n = x.approx (2n+1) + y.approx (2n+1).  We evaluate both arguments at doubled precision so that the combined error stays within 1/(n+1): |x.approx(2n+1) - x_true| \u2264",
       "strategy": "|x(2m+1) + y(2m+1) - x(2n+1) - y(2n+1)|",
       "reference": "",
@@ -5111,7 +5111,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T19:03:54.055612",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5126,7 +5126,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 174,
+      "line": 191,
       "name": "def ComputableReal.mul",
       "kind": "def",
       "decl_name": "ComputableReal.mul",
@@ -5161,13 +5161,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 221,
+      "line": 238,
       "name": "def ComputableReal.toReal",
       "kind": "def",
       "decl_name": "ComputableReal.toReal",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Build IsCauSeq abs (fun n => (x.approx n : \u211d)) from cauchy_rate",
       "reference": "Mathlib.Data.Real.Basic (Real.ofCauchy)",
@@ -5181,7 +5181,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T19:03:54.055620",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5196,13 +5196,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 240,
+      "line": 263,
       "name": "theorem ComputableReal.error_bound",
       "kind": "theorem",
       "decl_name": "ComputableReal.error_bound",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The error bound: each rational approximation is within 1/(n+1) of the true real value.  This is the key computational guarantee: to get N digits of precision, evaluate `approx` at index `10^N`. The er",
       "strategy": "toReal is the limit of (approx k : \u211d) as k \u2192 \u221e.",
       "reference": "Weihrauch, Computable Analysis, Proposition 4.1.4",
@@ -5216,7 +5216,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T19:03:54.055627",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5231,7 +5231,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 255,
+      "line": 284,
       "name": "theorem ComputableReal.toReal_add",
       "kind": "theorem",
       "decl_name": "ComputableReal.toReal_add",
@@ -5266,13 +5266,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 269,
+      "line": 298,
       "name": "theorem ComputableReal.toReal_neg",
       "kind": "theorem",
       "decl_name": "ComputableReal.toReal_neg",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "toReal preserves negation.",
       "strategy": "neg.approx n = -(x.approx n). Limit of negation = negation of limit.",
       "reference": "",
@@ -5286,7 +5286,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T19:03:54.055636",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5301,13 +5301,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 278,
+      "line": 308,
       "name": "theorem ComputableReal.toReal_fromRat",
       "kind": "theorem",
       "decl_name": "ComputableReal.toReal_fromRat",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "toReal preserves negation.",
       "strategy": "Constant sequence (q, q, q, ...) converges to q.",
       "reference": "",
@@ -5321,7 +5321,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T19:03:54.055643",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5336,13 +5336,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 288,
+      "line": 318,
       "name": "theorem ComputableReal.toReal_zero",
       "kind": "theorem",
       "decl_name": "ComputableReal.toReal_zero",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "toReal sends computableZero to 0.",
       "strategy": "computableZero = computableFromRat 0, then toReal_fromRat 0",
       "reference": "",
@@ -5356,7 +5356,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-24T19:03:54.055650",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5371,7 +5371,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
-      "line": 309,
+      "line": 338,
       "name": "theorem ComputableReal.toReal_pos_of_eventually_positive",
       "kind": "theorem",
       "decl_name": "ComputableReal.toReal_pos_of_eventually_positive",
@@ -5406,7 +5406,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 76,
+      "line": 77,
       "name": "theorem RatHermitian.isHermitian",
       "kind": "theorem",
       "decl_name": "RatHermitian.isHermitian",
@@ -5440,7 +5440,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 104,
+      "line": 105,
       "name": "def RatHermitian.computableEigenvalues",
       "kind": "def",
       "decl_name": "RatHermitian.computableEigenvalues",
@@ -5474,7 +5474,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 123,
+      "line": 124,
       "name": "theorem RatHermitian.computableEigenvalues_agree",
       "kind": "theorem",
       "decl_name": "RatHermitian.computableEigenvalues_agree",
@@ -5508,7 +5508,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 145,
+      "line": 146,
       "name": "def RatHermitian.computableSpectralGap",
       "kind": "def",
       "decl_name": "RatHermitian.computableSpectralGap",
@@ -5542,7 +5542,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 185,
+      "line": 187,
       "name": "theorem RatHermitian.gapDetector_agrees",
       "kind": "theorem",
       "decl_name": "RatHermitian.gapDetector_agrees",
@@ -17827,8 +17827,8 @@
       "contagion": "0",
       "auditDate": "2026-03-24",
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 5
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
@@ -17856,7 +17856,7 @@
       "auditDate": "2026-03-24",
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 9
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
@@ -22660,6 +22660,6 @@
     }
   ],
   "meta": {
-    "vacuous_count": 80
+    "vacuous_count": 70
   }
 }

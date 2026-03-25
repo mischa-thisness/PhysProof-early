@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-24T10:10:36.780145",
+  "generated": "2026-03-24T17:38:31.831803",
   "stats": {
     "total_findings": 18,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 6,
     "weak": 0,
     "low": 0,
-    "files_audited": 85,
+    "files_audited": 90,
     "files_with_findings": 13,
-    "files_clean": 72,
+    "files_clean": 77,
     "integrity_avg": 88
   },
   "findings": [
@@ -28,7 +28,7 @@
       "type": "true-placeholder",
       "fix": "add_smooth_rep_condition",
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 105,
+      "line": 106,
       "declaration": "LieGroupRep"
     },
     {
@@ -44,7 +44,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1143,
+      "line": 1246,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -364,6 +364,56 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean",
+      "id": "certified_approx",
+      "label": "Certified Approximation",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-24"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+      "id": "computable_real",
+      "label": "Computable Reals",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-24"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "id": "finite_dim_spectral",
+      "label": "Computable Spectral Theory",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-24"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "id": "neural_approx",
+      "label": "Neural Approximation",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-24"
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+      "id": "prediction_equiv",
+      "label": "Prediction Equivalence",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-24"
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",

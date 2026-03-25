@@ -857,7 +857,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When time and insight allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-24T17:35:28-06:00 -->
+<!-- Last updated: 2026-03-24T19:03:54-06:00 -->
 
 ## Current Project State
 
@@ -865,33 +865,33 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 136
-- Done: 336 (genuine proofs)
+- Open: 126
+- Done: 346 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 136
+- Ready: 126
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `ComputableReal.toReal` — session 091
+- `ComputableReal.error_bound` — session 091
+- `ComputableReal.toReal_fromRat` — session 091
+- `ComputableReal.toReal_zero` — session 091
+- `ComputableReal.toReal_neg` — session 091
+- `ComputableReal.add` — session 091
+- `CertifiedApprox.positive_of_certifiesPositive` — session 091
+- `CertifiedApprox.mulRat` — session 091
+- `CertifiedApprox.mul` — session 091
+- `ComputableReal.certify` — session 091
 - `annihilationOnPiTensor_respects` — session 088
 - `exists_maximizing_seq` — session 088
-- `eigenvector_from_maximizing_seq` — session 088
-- `pointer_states_minimize_entropy` — session 088
-- `predictabilitySieveEntropy` — session 088
-- `born_rule_from_algorithmic_probability` — session 088
-- `continuousKernel_hilbertSchmidtNorm_finite` — session 087
-- `hilbertSchmidt_isCompact` — session 087
-- `asymptotic_freedom_SUN` — session 087
-- `schwinger_two_point_decay` — session 087
-- `cluster_expansion_convergence` — session 087
-- `cluster_expansion_exponentialDecay` — session 087
 
 ### Sessions Completed
-       90 sessions
+       91 sessions
 
 ### Next Priority
-1. **Prove ComputableReal.add cauchy_rate** — the index arithmetic `min(2m+1,2n+1) ≥ 2·min(m,n)+1` with ℚ division bound
-2. **Prove CertifiedApprox.positive_of_certifiesPositive** — abs_le decomposition, ~10 lines
-3. **Prove ComputableReal.toReal** — CauSeq construction via exists_nat_gt, ~30 lines
-4. **Add ComputableAnalysis to noncomputable-audit.py** LAYER2_PATHS
-5. **Computable eigenvalue infrastructure** — polynomial root isolation is the big missing piece
+1. Prove `toReal_pos_of_eventually_positive` (unblocked by error_bound, ~15 lines)
+2. Prove `ComputableReal.mul` cauchy_rate (~50 lines)
+3. Add ComputableAnalysis/ to LAYER2_PATHS in noncomputable-audit.py
+4. Attack FiniteDimSpectral eigenvalue infrastructure (hard — root isolation)
+5. Return to main project sorrys: simultaneous_diag, spectral_theorem
