@@ -543,8 +543,23 @@ var NODE_LAYOUT = {
   constructor_task:{x:0,y:1}, constructor_info_medium:{x:1,y:1},
   mass_gap_impossible:{x:2,y:1},
   martin_lof_randomness:{x:3,y:1}, born_rule_from_bits:{x:4,y:1},
-  // Row 2: Self-reference & neural verification (6D)
-  digital_physics:{x:1,y:2}, neural_verification:{x:3,y:2}
+  // Row 2: Quantum Darwinism (6D)
+  qd_einselection:{x:5,y:1}, qd_envariance:{x:6,y:1},
+  qd_redundancy:{x:7,y:1}, qd_spectrum_broadcast:{x:7,y:0},
+  nonlocal_realism:{x:6,y:0}, bell_theorem:{x:5,y:2},
+  // Row 3: Self-reference (6E)
+  digital_physics:{x:1,y:3},
+  // Phase 7: Computable Physics + Neural Verification
+  computable_real:{x:0,y:0}, certified_approx:{x:1,y:0},
+  finite_dim_spectral:{x:2,y:0}, neural_approx:{x:3,y:0},
+  prediction_equiv:{x:4,y:0}, neural_verification:{x:5,y:0},
+  // Phase 8: Pregeometry (spacetime from information)
+  causal_set:{x:0,y:0}, causal_embedding:{x:1,y:0},
+  regge_calculus:{x:2,y:0}, tensor_network:{x:3,y:0},
+  dimensional_emergence:{x:4,y:0},
+  lcqft:{x:0,y:1}, jacobson_derivation:{x:1,y:1},
+  wheeler_dewitt:{x:2,y:1}, holographic_entropy:{x:3,y:1},
+  pregeometry_target:{x:4,y:1}
 };
 
 // Fallback nodes for planned files not yet in source.
@@ -1873,6 +1888,12 @@ function initMascotInteractions(container) {
 function renderGraph() {
   var graphEl = document.getElementById("graph-svg");
   if (!graphEl) return;
+  try { return _renderGraphInner(graphEl); } catch(err) {
+    console.error('renderGraph crashed:', err);
+    graphEl.innerHTML = '<div style="color:#f66;padding:20px;font-family:monospace">Graph render error: ' + err.message + '</div>';
+  }
+}
+function _renderGraphInner(graphEl) {
 
   // Responsive sizing based on container width
   var containerW = graphEl.parentElement ? graphEl.parentElement.clientWidth : window.innerWidth;
@@ -1904,27 +1925,25 @@ function renderGraph() {
   var origMaxX = 0;
   NODES.forEach(function(n) { if (typeof n.x === 'number' && n.x > origMaxX) origMaxX = n.x; });
 
-  // Always re-flow phases that have no grid coordinates (all nodes at 0,0)
-  // Also re-flow if viewport is narrower than the original grid
-  {
-    // Group nodes by phase
-    var phaseNodes = {};
-    layoutNodes.forEach(function(ln) {
-      if (!phaseNodes[ln.phase]) phaseNodes[ln.phase] = [];
-      phaseNodes[ln.phase].push(ln);
+  // Group nodes by phase (needed for re-flow and for phases without coords)
+  var phaseNodes = {};
+  layoutNodes.forEach(function(ln) {
+    if (!phaseNodes[ln.phase]) phaseNodes[ln.phase] = [];
+    phaseNodes[ln.phase].push(ln);
+  });
+
+  // Re-flow phases whose nodes lack grid coordinates (all at 0,0)
+  [0,1,2,3,4,5,6,7,8].forEach(function(p) {
+    var pn = phaseNodes[p];
+    if (!pn) return;
+    var needsReflow = (maxCols < origMaxX + 1) || pn.every(function(ln) { return ln.ox === 0 && ln.oy === 0; });
+    if (!needsReflow) return;
+    pn.sort(function(a, b) { return a.oy - b.oy || a.ox - b.ox; });
+    pn.forEach(function(ln, i) {
+      ln.lx = i % maxCols;
+      ln.ly = Math.floor(i / maxCols);
     });
-    [0,1,2,3,4,5,6,7,8].forEach(function(p) {
-      var pn = phaseNodes[p];
-      if (!pn) return;
-      // Sort by original y then x to preserve reading order
-      pn.sort(function(a, b) { return a.oy - b.oy || a.ox - b.ox; });
-      // Assign to rows of maxCols width
-      pn.forEach(function(ln, i) {
-        ln.lx = i % maxCols;
-        ln.ly = Math.floor(i / maxCols);
-      });
-    });
-  }
+  });
 
   // Resolve overlapping nodes: ensure minimum vertical spacing per column
   // Minimum ly gap = nodeH / rowH (so center-to-center >= nodeH pixels)
