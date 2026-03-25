@@ -561,10 +561,10 @@ def generate_svg(info: dict) -> str:
         parts.append(f'    <circle cx="{sx}" cy="{sy}" r="{sr:.1f}" fill="#fff"/>')
     parts.append('  </g>')
 
-    # ---- 1. Energy Thermometer (left edge, always) ----
-    thermo_x = 22
-    thermo_top = 50
-    thermo_bot = 440
+    # ---- 1. Energy Thermometer (left column 1) ----
+    thermo_x = 16
+    thermo_top = 70
+    thermo_bot = 420
     thermo_h = thermo_bot - thermo_top
     max_energy_kj = 2000  # cap for display
     fill_frac = min(1.0, energy_kj / max_energy_kj) if energy_kj > 0 else 0.02
@@ -584,23 +584,23 @@ def generate_svg(info: dict) -> str:
   <text x="{thermo_x+18}" y="{thermo_bot+3}" font-family="monospace" font-size="7"
         fill="#5577aa" opacity="0.5">10&#x207B;&#xB9;&#x2075; J</text>
   <!-- Thermometer label -->
-  <text x="{thermo_x+7}" y="{thermo_bot+14}" text-anchor="middle"
-        font-family="monospace" font-size="9" fill="{primary_dim}" opacity="0.6"
-        writing-mode="lr">ENERGY</text>''')
+  <text x="{thermo_x+7}" y="{thermo_top-18}" text-anchor="middle"
+        font-family="monospace" font-size="8" fill="{primary_dim}" opacity="0.6"
+        letter-spacing="0.1em">ENERGY</text>''')
 
     # Energy label
     if energy_kj >= 1:
-        parts.append(f'''  <text x="{thermo_x+7}" y="{thermo_top-6}" text-anchor="middle"
-        font-family="monospace" font-size="10" fill="{warm}" opacity="0.85">{energy_kj:.0f} kJ</text>''')
+        parts.append(f'''  <text x="{thermo_x+7}" y="{thermo_top-8}" text-anchor="middle"
+        font-family="monospace" font-size="9" fill="{warm}" opacity="0.85">{energy_kj:.0f} kJ</text>''')
     else:
-        parts.append(f'''  <text x="{thermo_x+7}" y="{thermo_top-6}" text-anchor="middle"
-        font-family="monospace" font-size="9" fill="#5577aa" opacity="0.6">0 kJ</text>''')
+        parts.append(f'''  <text x="{thermo_x+7}" y="{thermo_top-8}" text-anchor="middle"
+        font-family="monospace" font-size="8" fill="#5577aa" opacity="0.6">0 kJ</text>''')
 
-    # ---- 10. Difficulty Spectrum Bar (vertical, left side, if proofs > 0) ----
+    # ---- 10. Difficulty Spectrum Bar (vertical, left column 2) ----
     if has_proofs:
-        spec_x = 44
-        spec_top = 50
-        spec_h = 390
+        spec_x = 48
+        spec_top = 70
+        spec_h = 350
         # Compute segment heights
         segments = []
         for name in info['proved_names'][:20]:
@@ -611,20 +611,20 @@ def generate_svg(info: dict) -> str:
         if segments:
             total_weight = sum(w for _, _, w in segments)
             parts.append(f'\n  <!-- Difficulty Spectrum (vertical) -->')
-            parts.append(f'  <text x="{spec_x + 4}" y="{spec_top - 6}"'
-                         f' font-family="monospace" font-size="9" fill="{primary_dim}" opacity="0.6">DIFFICULTY</text>')
+            parts.append(f'  <text x="{spec_x + 5}" y="{spec_top - 18}"'
+                         f' font-family="monospace" font-size="7" fill="{primary_dim}" opacity="0.6">DIFF.</text>')
             cy = spec_top
             for name, diff, weight in segments:
                 seg_h = max(4, int(spec_h * weight / total_weight))
                 color = difficulty_color(diff)
-                parts.append(f'  <rect x="{spec_x}" y="{cy}" width="8" height="{seg_h}" rx="3"'
+                parts.append(f'  <rect x="{spec_x}" y="{cy}" width="12" height="{seg_h}" rx="3"'
                              f' fill="{color}" opacity="0.6"/>')
                 cy += seg_h
             # Legend: easy at top, hard at bottom
-            parts.append(f'  <text x="{spec_x + 12}" y="{spec_top + 8}" font-family="monospace" font-size="7"'
+            parts.append(f'  <text x="{spec_x + 6}" y="{spec_top - 8}" font-family="monospace" font-size="6"'
                          f' fill="#44bb66" opacity="0.5">easy</text>')
-            parts.append(f'  <text x="{spec_x + 12}" y="{spec_top + spec_h - 2}"'
-                         f' font-family="monospace" font-size="7" fill="#ff4444" opacity="0.5">hard</text>')
+            parts.append(f'  <text x="{spec_x + 6}" y="{spec_top + spec_h + 12}"'
+                         f' font-family="monospace" font-size="6" fill="#ff4444" opacity="0.5">hard</text>')
 
     # ---- 6. Proof Orbit Ring (center, if proofs > 0) ----
     total_proofs = info['done_count'] or 1
@@ -831,20 +831,20 @@ def generate_svg(info: dict) -> str:
                  f' stroke="{accent}" stroke-width="0.6" opacity="0.08"'
                  f' style="animation: waveFloat 8s ease-in-out infinite; animation-delay: -2s"/>')
 
-    # ---- 5. Context Window Gauge (vertical, left side, always) ----
-    ctx_x = 56 if has_proofs else 42  # shift left if no difficulty bar
-    ctx_top = 50
-    ctx_h = 390
+    # ---- 5. Context Window Gauge (vertical, left column 3) ----
+    ctx_x = 74 if has_proofs else 48  # shift left if no difficulty bar
+    ctx_top = 70
+    ctx_h = 350
     ctx_fill_h = int(ctx_h * info['context_pct'] / 100)
     ctx_fill_top = ctx_top + ctx_h - ctx_fill_h
 
     parts.append(f'''
   <!-- Context Window Gauge (vertical) -->
-  <text x="{ctx_x + 4}" y="{ctx_top - 6}"
-        font-family="monospace" font-size="9" fill="{primary_dim}" opacity="0.6">CONTEXT</text>
-  <rect x="{ctx_x}" y="{ctx_top}" width="8" height="{ctx_h}" rx="3"
+  <text x="{ctx_x + 5}" y="{ctx_top - 18}"
+        font-family="monospace" font-size="7" fill="{primary_dim}" opacity="0.6">CTX</text>
+  <rect x="{ctx_x}" y="{ctx_top}" width="12" height="{ctx_h}" rx="3"
         fill="#0e1028" stroke="{primary_dim}" stroke-width="0.4" opacity="0.5"/>
-  <rect x="{ctx_x}" y="{ctx_fill_top}" width="8" height="{ctx_fill_h}" rx="3"
+  <rect x="{ctx_x}" y="{ctx_fill_top}" width="12" height="{ctx_fill_h}" rx="3"
         fill="url(#contextGrad)" opacity="0.6"
         style="animation: gaugeShine 4s ease-in-out infinite"/>
   <text x="{ctx_x + 12}" y="{ctx_top + ctx_h + 12}" font-family="monospace" font-size="8"
