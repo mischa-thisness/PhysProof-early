@@ -65,7 +65,7 @@ export const THEME_CSS = `
   --node-fill-axiom: light-dark(#fef3c7, #1f1a0f);
   --node-fill-audit: light-dark(#fef9ee, #15120d);
   --node-fill-planned: light-dark(#f0f0f8, #131318);
-  --node-fill-simulation: light-dark(#111111, #f0f0f0);
+  --node-fill-simulation: light-dark(#111111, #000000);
 
   /* Graph node strokes (darken for light bg contrast) */
   --node-stroke-default: light-dark(#adb5bd, #4a4a4a);
@@ -74,11 +74,11 @@ export const THEME_CSS = `
   --node-stroke-audit: light-dark(#b86406, #D97706);
   --node-stroke-planned: light-dark(#adb5bd, #3a3a50);
   --node-stroke-critical: light-dark(#2563eb, #3B82F6);
-  --node-stroke-simulation: light-dark(#333333, #cccccc);
+  --node-stroke-simulation: light-dark(#333333, #000000);
 
   /* Phase X text colors (inverted: black on white in dark, white on black in light) */
-  --simulation-text: light-dark(#ffffff, #111111);
-  --simulation-text-muted: light-dark(#cccccc, #444444);
+  --simulation-text: light-dark(#ffffff, #ffffff);
+  --simulation-text-muted: light-dark(#cccccc, #aaaaaa);
 
   /* Edges and decorations */
   --edge-default: light-dark(#ccc, #333);
