@@ -196,15 +196,90 @@ def ComputableReal.mul (x y : ComputableReal) : ComputableReal where
     x.approx k * y.approx k
   cauchy_rate := by
     intro m n
-    sorry
-    -- SORRY STATUS: Cauchy rate for computable multiplication
-    -- DIFFICULTY: Medium (product error bound calculation)
-    -- STRATEGY: |x_m y_m - x_n y_n| = |x_m(y_m - y_n) + y_n(x_m - x_n)|
-    --   ≤ |x_m||y_m - y_n| + |y_n||x_m - x_n|
-    --   ≤ (B)(1/k_min) + (B)(1/k_min)  where k_min = min(k_m, k_n)
-    --   ≤ 2B/k_min ≤ 1/(min(m,n)+1) by choice of k
-    -- REFERENCE: Weihrauch, Computable Analysis, Theorem 4.3.1
-    -- ESTIMATED EFFORT: ~50 lines of ℚ arithmetic
+    -- Unfold the let-bound definitions in the goal
+    simp only []
+    -- Let B, k_m, k_n be aliases for the definitions
+    set B := max (|x.approx 0|) (|y.approx 0|) + 2 with hB_def
+    set k_m := (2 * B * (↑m + 1)).ceil.toNat with hk_m_def
+    set k_n := (2 * B * (↑n + 1)).ceil.toNat with hk_n_def
+    -- Step 1: B > 0
+    have hB_pos : (0 : ℚ) < B := by
+      simp only [hB_def]
+      linarith [le_max_left (|x.approx 0|) (|y.approx 0|), abs_nonneg (x.approx 0)]
+    -- Step 2: Bilinear decomposition a*b - c*d = a*(b - d) + d*(a - c)
+    have hrw : x.approx k_m * y.approx k_m - x.approx k_n * y.approx k_n =
+               x.approx k_m * (y.approx k_m - y.approx k_n) +
+               y.approx k_n * (x.approx k_m - x.approx k_n) := by ring
+    rw [hrw]
+    -- Step 3: Bounds on |x.approx k| and |y.approx k|
+    have hxb : ∀ k, |x.approx k| ≤ B - 1 := fun k => by
+      have h1 := x.approx_bound k; simp only [hB_def]
+      linarith [le_max_left (|x.approx 0|) (|y.approx 0|)]
+    have hyb : ∀ k, |y.approx k| ≤ B - 1 := fun k => by
+      have h1 := y.approx_bound k; simp only [hB_def]
+      linarith [le_max_right (|x.approx 0|) (|y.approx 0|)]
+    -- Step 4: k_m and k_n are large enough: 2*B*(m+1) ≤ k_m and 2*B*(n+1) ≤ k_n
+    have hBm_pos : (0 : ℚ) < 2 * B * (↑m + 1) := by positivity
+    have hBn_pos : (0 : ℚ) < 2 * B * (↑n + 1) := by positivity
+    -- a ≤ (a.ceil.toNat : ℚ) when a > 0
+    -- Uses Rat.le_ceil (core Lean4: x ≤ x.ceil) since .ceil on ℚ is Rat.ceil
+    have le_ceil_toNat : ∀ (a : ℚ), 0 < a → a ≤ ↑(a.ceil.toNat) := by
+      intro a ha
+      have hle : a ≤ a.ceil := Rat.le_ceil
+      have hnn : (0 : ℤ) ≤ a.ceil := by
+        have h0a : (0 : ℚ) ≤ a := le_of_lt ha
+        have h0c : (0 : ℚ) ≤ (a.ceil : ℚ) := le_trans h0a hle
+        exact_mod_cast h0c
+      calc a ≤ ↑(a.ceil) := hle
+        _ = ↑((a.ceil.toNat : ℕ) : ℤ) := by rw [Int.toNat_of_nonneg hnn]
+        _ = ↑(a.ceil.toNat) := by push_cast; ring
+    have hceil_m : 2 * B * (↑m + 1) ≤ (k_m : ℚ) := le_ceil_toNat _ hBm_pos
+    have hceil_n : 2 * B * (↑n + 1) ≤ (k_n : ℚ) := le_ceil_toNat _ hBn_pos
+    -- Step 5: 2*B*(min(m,n)+1) ≤ min(k_m, k_n)
+    have hmin_k : 2 * B * (↑(min m n) + 1) ≤ (↑(min k_m k_n) : ℚ) := by
+      push_cast [Nat.cast_min]
+      -- min(k_m, k_n) ≥ min(2B(m+1), 2B(n+1)) = 2B*min(m+1,n+1) = 2B*(min(m,n)+1)
+      calc 2 * B * (min (↑m : ℚ) ↑n + 1)
+          = min (2 * B * (↑m + 1)) (2 * B * (↑n + 1)) := by
+            rw [show min (↑m : ℚ) ↑n + 1 = min (↑m + 1) (↑n + 1) from by
+              simp [min_add_add_right]]
+            rw [mul_min_of_nonneg _ _ (by linarith : (0 : ℚ) ≤ 2 * B)]
+        _ ≤ min (↑k_m : ℚ) ↑k_n := min_le_min hceil_m hceil_n
+    have hmin_pos : (0 : ℚ) < ↑(min k_m k_n) + 1 := by positivity
+    -- Step 6: Cauchy rate gives difference bounds
+    have hx_diff := x.cauchy_rate k_m k_n
+    have hy_diff := y.cauchy_rate k_m k_n
+    -- Step 7: Triangle inequality
+    have htri := abs_add_le (x.approx k_m * (y.approx k_m - y.approx k_n))
+                            (y.approx k_n * (x.approx k_m - x.approx k_n))
+    -- Step 8: Bound each term: |a*b| = |a|*|b| ≤ (B-1) * rate
+    have hterm1 : |x.approx k_m * (y.approx k_m - y.approx k_n)|
+        ≤ (B - 1) * (1 / (↑(min k_m k_n) + 1)) := by
+      rw [abs_mul]
+      exact mul_le_mul (hxb k_m) hy_diff (abs_nonneg _)
+        (by linarith [hxb k_m, abs_nonneg (x.approx k_m)])
+    have hterm2 : |y.approx k_n * (x.approx k_m - x.approx k_n)|
+        ≤ (B - 1) * (1 / (↑(min k_m k_n) + 1)) := by
+      rw [abs_mul]
+      exact mul_le_mul (hyb k_n) hx_diff (abs_nonneg _)
+        (by linarith [hyb k_n, abs_nonneg (y.approx k_n)])
+    -- Step 9: Combine: total ≤ 2*(B-1)/(min(k_m,k_n)+1) ≤ 2B/(2B*(min(m,n)+1))
+    have hmin_mn_pos : (0 : ℚ) < ↑(min m n) + 1 := by positivity
+    calc |x.approx k_m * (y.approx k_m - y.approx k_n) +
+          y.approx k_n * (x.approx k_m - x.approx k_n)|
+        ≤ |x.approx k_m * (y.approx k_m - y.approx k_n)| +
+          |y.approx k_n * (x.approx k_m - x.approx k_n)| := htri
+      _ ≤ (B - 1) * (1 / (↑(min k_m k_n) + 1)) +
+          (B - 1) * (1 / (↑(min k_m k_n) + 1)) := by linarith
+      _ = 2 * (B - 1) / (↑(min k_m k_n) + 1) := by ring
+      _ ≤ 2 * B / (↑(min k_m k_n) + 1) := by
+            apply div_le_div_of_nonneg_right (by linarith) (le_of_lt hmin_pos)
+      _ ≤ 2 * B / (2 * B * (↑(min m n) + 1)) := by
+            apply div_le_div_of_nonneg_left (by positivity) (by positivity)
+            linarith
+      _ = 1 / (↑(min m n) + 1) := by
+            have hB2 : (2 * B : ℚ) ≠ 0 := by positivity
+            rw [div_mul_eq_div_div, div_self hB2, one_div]
 
 instance : Add ComputableReal := ⟨ComputableReal.add⟩
 instance : Neg ComputableReal := ⟨ComputableReal.neg⟩
@@ -284,16 +359,50 @@ theorem ComputableReal.error_bound (x : ComputableReal) (n : ℕ) :
 /-- toReal preserves addition. -/
 theorem ComputableReal.toReal_add (x y : ComputableReal) :
     (x.add y).toReal = x.toReal + y.toReal := by
-  sorry
-  -- SORRY STATUS: toReal preserves addition
-  -- DIFFICULTY: Hard (CauSeq equivalence class reasoning)
-  -- STRATEGY: Both sides are limits of Cauchy sequences.
-  --   LHS: lim (x.approx(2n+1) + y.approx(2n+1))
-  --   RHS: lim x.approx(n) + lim y.approx(n)
-  --   Show subsequence (2n+1) converges to same limit as (n).
-  --   Then limits of sums = sums of limits.
-  -- REFERENCE: Standard real analysis (Rudin, PMA, Thm 3.3)
-  -- ESTIMATED EFFORT: ~50 lines
+  -- Strategy: Real.mk_add + Real.mk_eq to reduce to CauSeq equivalence
+  -- RHS = mk(x.approx) + mk(y.approx) = mk(x.approx + y.approx) by mk_add
+  -- LHS = mk(fun n => x.approx(2n+1) + y.approx(2n+1))
+  -- Show these CauSeqs are equivalent (difference → 0)
+  unfold ComputableReal.toReal ComputableReal.add
+  simp only
+  rw [← Real.mk_add]
+  rw [Real.mk_eq]
+  -- Goal: CauSeq equivalence: the sum-of-subsequences ≈ the componentwise sum
+  -- f ≈ g ↔ ∀ ε > 0, ∃ i, ∀ j ≥ i, |f j - g j| < ε
+  intro ε hε
+  -- |(x.approx(2j+1) + y.approx(2j+1)) - (x.approx j + y.approx j)|
+  -- = |(x.approx(2j+1) - x.approx j) + (y.approx(2j+1) - y.approx j)|
+  -- ≤ |x.approx(2j+1) - x.approx j| + |y.approx(2j+1) - y.approx j|
+  -- ≤ 1/(j+1) + 1/(j+1) = 2/(j+1)
+  -- Choose j such that 2/(j+1) < ε, i.e. j+1 > 2/ε
+  obtain ⟨N, hN⟩ := exists_nat_gt (2 / ε)
+  refine ⟨N, fun j hj => ?_⟩
+  -- Simplify the CauSeq expression to raw function application
+  change |x.approx (2 * j + 1) + y.approx (2 * j + 1) -
+       (x.approx j + y.approx j)| < ε
+  -- The difference
+  have hrw : (x.approx (2 * j + 1) + y.approx (2 * j + 1)) -
+             (x.approx j + y.approx j) =
+             (x.approx (2 * j + 1) - x.approx j) +
+             (y.approx (2 * j + 1) - y.approx j) := by ring
+  rw [hrw]
+  have htri := abs_add_le (x.approx (2 * j + 1) - x.approx j)
+                          (y.approx (2 * j + 1) - y.approx j)
+  have hx := x.cauchy_rate (2 * j + 1) j
+  have hy := y.cauchy_rate (2 * j + 1) j
+  have hmin : min (2 * j + 1) j = j := by omega
+  rw [hmin] at hx hy
+  calc |_ + _|
+      ≤ |x.approx (2 * j + 1) - x.approx j| +
+        |y.approx (2 * j + 1) - y.approx j| := htri
+    _ ≤ 1 / (↑j + 1) + 1 / (↑j + 1) := by linarith
+    _ = 2 / (↑j + 1) := by ring
+    _ < ε := by
+        have hj1 : (0 : ℚ) < ↑j + 1 := by positivity
+        rw [div_lt_comm₀ hj1 hε]
+        calc 2 / ε < ↑N := hN
+          _ ≤ ↑j := by exact_mod_cast hj
+          _ < ↑j + 1 := by linarith
 
 /-- toReal preserves negation. -/
 theorem ComputableReal.toReal_neg (x : ComputableReal) :
@@ -338,13 +447,21 @@ def ComputableReal.isEventuallyPositive (x : ComputableReal) : Prop :=
 /-- If a ComputableReal is eventually positive, its real value is positive. -/
 theorem ComputableReal.toReal_pos_of_eventually_positive (x : ComputableReal)
     (h : x.isEventuallyPositive) : 0 < x.toReal := by
-  sorry
-  -- SORRY STATUS: Eventually positive implies toReal positive
-  -- DIFFICULTY: Medium
-  -- STRATEGY: ∃ n, approx n - 1/(n+1) > 0. By error_bound,
-  --   toReal ≥ approx n - 1/(n+1) > 0.
-  -- DEPENDS ON: error_bound
-  -- ESTIMATED EFFORT: ~15 lines
+  -- h : ∃ n, x.approx n - 1/(↑n + 1) > 0
+  obtain ⟨n, hn⟩ := h
+  -- error_bound: |x.toReal - (x.approx n : ℝ)| ≤ 1/((n : ℝ) + 1)
+  have heb := x.error_bound n
+  -- From |a| ≤ b we get -b ≤ a, so -(1/(n+1)) ≤ toReal - approx n
+  -- i.e. toReal ≥ approx n - 1/(n+1)
+  have hlb : (x.approx n : ℝ) - 1 / ((n : ℝ) + 1) ≤ x.toReal := by
+    linarith [neg_abs_le (x.toReal - (x.approx n : ℝ))]
+  -- Cast the ℚ hypothesis to ℝ: approx n - 1/(n+1) > 0
+  have hpos : (0 : ℝ) < (x.approx n : ℝ) - 1 / ((n : ℝ) + 1) := by
+    have hq : (0 : ℚ) < x.approx n - 1 / (↑n + 1) := hn
+    have hcast : ((x.approx n - 1 / (↑n + 1) : ℚ) : ℝ) =
+        (x.approx n : ℝ) - 1 / ((n : ℝ) + 1) := by push_cast; ring
+    rw [← hcast]; exact_mod_cast hq
+  linarith
 
 /-! ### Type checks -/
 
