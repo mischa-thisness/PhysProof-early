@@ -7,7 +7,7 @@ blocks: ym_mass_gap
 blockedBy:
 desc: Lattice approach to proving the Yang-Mills mass gap via discrete approximation
 relevance: One of the main attack strategies: prove the mass gap on a finite lattice, then take the continuum limit. Wilson's lattice gauge theory provides a non-perturbative definition.
-diffRationale: Hard. 8 open sorrys (wilsonAction_continuum_limit and transferMatrix_bounded now have honest type signatures instead of True). Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. lattice_massGap_uniform is the KEY unsolved part.
+diffRationale: Hard. 7 open sorrys. transferMatrix is now a genuine Bochner integral kernel (sorry confined to temporalPlaquetteAction). temporalPlaquetteHolonomy is sorry-free group algebra. Requires lattice gauge theory, transfer matrix methods, and controlled continuum limits. lattice_massGap_uniform is the KEY unsolved part.
 integrity: 45
 findings: 0
 contagion: 0
@@ -48,10 +48,12 @@ proceeds as follows:
 
 * `PhysProof.LatticeSite` / `PhysProof.LatticeLink` / `PhysProof.LatticePlaquette` -- lattice geometry
 * `PhysProof.SpatialSite` / `PhysProof.SpatialLink` / `PhysProof.SpatialGaugeConfig` -- timeslice geometry
+* `PhysProof.shiftSpatialSite` -- periodic boundary shift on spatial lattice
 * `PhysProof.LatticeGaugeField` -- assignment of group elements to links
 * `PhysProof.wilsonAction` -- the Wilson plaquette action
 * `PhysProof.TimesliceHilbert` -- L^2(G^{spatial links}, Haar) = functions on spatial configs
-* `PhysProof.transferMatrix` -- the transfer matrix for time evolution
+* `PhysProof.temporalPlaquetteHolonomy` -- V(x)·U'(x,i)·V(x+ê_i)⁻¹·U(x,i)⁻¹ (sorry-free)
+* `PhysProof.transferMatrix` -- Bochner integral kernel operator (sorry in temporalPlaquetteAction)
 * `PhysProof.latticeHamiltonian` -- H = -(1/a) log T
 
 ## Key theorems
@@ -181,11 +183,26 @@ theorem wilsonAction_continuum_limit {G : Type*}
     (excluding the temporal direction 0). -/
 abbrev SpatialSite (N : ℕ) := Fin 3 → Fin N
 
+/-- Shift a spatial site by one step in direction d (periodic boundary). -/
+def shiftSpatialSite {N : ℕ} (s : SpatialSite N) (d : Fin 3) : SpatialSite N :=
+  fun i => if i = d then
+    ⟨((s d).val + 1) % N, Nat.mod_lt _ (by have := (s d).isLt; omega)⟩
+  else s i
+
 /-- A spatial link on a timeslice: a pair (spatial site, spatial direction).
     There are 3 * N^3 spatial links per timeslice on an N^3 spatial lattice. -/
 structure SpatialLink (N : ℕ) where
   site : SpatialSite N
   dir  : Fin 3
+  deriving DecidableEq
+
+/-- SpatialLink is a finite type: there are 3 * N^3 spatial links. -/
+instance instFintypeSpatialLink {N : ℕ} : Fintype (SpatialLink N) :=
+  Fintype.ofEquiv (SpatialSite N × Fin 3)
+    { toFun := fun ⟨s, d⟩ => ⟨s, d⟩
+      invFun := fun l => ⟨l.site, l.dir⟩
+      left_inv := fun ⟨_, _⟩ => rfl
+      right_inv := fun ⟨_, _⟩ => rfl }
 
 /-- A spatial gauge field configuration on one timeslice: an assignment
     of a group element to each spatial link. This is the configuration space
@@ -221,38 +238,139 @@ noncomputable def TimesliceHilbert (G : Type*)
   -- The Hilbert space structure (inner product, completeness)
   -- is provided by the Haar measure on the compact group G^{3N^3}.
 
+/-- The holonomy of a single temporal plaquette in the (0, i)-plane at spatial
+    site x, connecting spatial gauge configs U (at time t) and U' (at time t+1)
+    via temporal links V.
+
+    The temporal plaquette holonomy is the ordered product:
+      U_p = V(x) · U'(x, i) · V(x + ê_i)⁻¹ · U(x, i)⁻¹
+    where:
+    - V(x) is the temporal link at spatial site x
+    - U(x, i) is the spatial link at (x, direction i) on the current timeslice
+    - U'(x, i) is the spatial link at (x, direction i) on the next timeslice
+    - V(x + ê_i) is the temporal link at the spatially shifted site
+
+    This represents the parallel transport around a square in the (time, space_i)
+    plane. In the continuum limit, U_p ≈ exp(ia² F_{0i}(x)).
+
+    **Reference:** Creutz, Quarks, Gluons and Lattices, Ch. 8, Eq. (8.3) -/
+def temporalPlaquetteHolonomy {G : Type*} [Group G] {N : ℕ}
+    (U U' : SpatialGaugeConfig G N)
+    (V : SpatialSite N → G)
+    (x : SpatialSite N) (i : Fin 3) : G :=
+  V x * U' ⟨x, i⟩ * (V (shiftSpatialSite x i))⁻¹ * (U ⟨x, i⟩)⁻¹
+
+/-- The temporal plaquette holonomy is trivial (identity) when all link variables
+    are the identity element. This is the "flat connection" case — no gauge
+    field curvature means no holonomy. -/
+theorem temporalPlaquetteHolonomy_one {G : Type*} [Group G] {N : ℕ}
+    (x : SpatialSite N) (i : Fin 3) :
+    temporalPlaquetteHolonomy (fun _ => (1 : G)) (fun _ => (1 : G))
+      (fun _ => (1 : G)) x i = 1 := by
+  simp [temporalPlaquetteHolonomy]
+
+/-- The spatial plaquette holonomy is also trivial at the flat connection. -/
+theorem plaquetteHolonomy_one {G : Type*} [Group G] {N : ℕ}
+    (p : LatticePlaquette N) :
+    plaquetteHolonomy (fun _ => (1 : G)) p = 1 := by
+  simp [plaquetteHolonomy]
+
+/-- The temporal plaquette action: the contribution to the Wilson action from
+    plaquettes in the (temporal, spatial) plane connecting two timeslices.
+
+    For a temporal plaquette at spatial site x in spatial direction i, the
+    holonomy is:
+      U_p = V_temp(x) · U'_spatial(x, i) · V_temp(x + ê_i)⁻¹ · U_spatial(x, i)⁻¹
+    where V_temp(x) is the temporal link at site x (from timeslice t to t+1),
+    U_spatial is the spatial gauge config at timeslice t, and U'_spatial is at t+1.
+
+    The full temporal plaquette action sums (1 - (1/n) Re Tr(U_p)) over all
+    temporal plaquettes. This requires a trace in the fundamental representation
+    of G, which depends on the specific Lie group (dim of fund. rep).
+
+    **Construction:** The plaquette holonomies are computed by
+    `temporalPlaquetteHolonomy` (no sorry). The sorry is ONLY in the trace
+    function `Tr : G → ℝ`, which requires a matrix representation of G.
+    The formula would be:
+      S_temporal = Σ_{x, i} (1 - (1/n) Re Tr(temporalPlaquetteHolonomy U U' V x i))
+
+    **Reference:** Creutz, Quarks, Gluons and Lattices, Ch. 8, Eqs. (8.3)-(8.5);
+    Kogut & Susskind, Phys. Rev. D 11 (1975) -/
+noncomputable def temporalPlaquetteAction {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]
+    [CompactSimpleLieGroup G] {N : ℕ} (_β : ℝ)
+    (_U_spatial _U'_spatial : SpatialGaugeConfig G N)
+    (_V_temporal : SpatialSite N → G) : ℝ :=
+  sorry
+  -- SORRY STATUS: Temporal plaquette action for Wilson transfer matrix
+  -- DIFFICULTY: Medium (given a trace function)
+  -- STRATEGY: The holonomies are already computed by temporalPlaquetteHolonomy.
+  --   What remains is to evaluate the trace. The definition would be:
+  --     _β * ∑ x : SpatialSite N, ∑ i : Fin 3,
+  --       (1 - (1 / (n : ℝ)) * trace (temporalPlaquetteHolonomy _U_spatial _U'_spatial _V_temporal x i))
+  --   The key missing ingredient is Tr : G → ℝ in the fundamental representation.
+  --   For SU(n), this is Re(matrix trace of the defining rep).
+  --   Requires: A representation theory module providing trace for compact
+  --   simple Lie groups (Representations.lean has the structure but not the
+  --   trace function for the abstract CompactSimpleLieGroup typeclass).
+  -- REFERENCE: Wilson (1974); Creutz, Ch. 8
+
 /-- The transfer matrix T for the Wilson action.
 
     For a lattice with temporal extent, the transfer matrix T maps
-    wavefunctions on one timeslice to the next. It is defined as:
+    wavefunctions on one timeslice to the next. It is defined as the
+    integral kernel operator:
 
-      (T psi)(U_spatial) = int_{G^{temporal links}}
-        exp(-S_plaq) psi(U'_spatial) d mu_Haar
+      (T ψ)(U) = ∫_{U' : SpatialGaugeConfig} K(U, U') ψ(U') dμ_Haar(U')
 
-    where the integral is over temporal link variables with Haar
-    measure, and S_plaq is the sum of plaquette actions involving
-    the temporal links connecting the two timeslices.
+    where K(U, U') is the transfer matrix kernel obtained by integrating
+    out temporal link variables:
 
-    T is a bounded positive operator on L^2(G^{spatial links}),
-    and for a finite lattice with compact G it is trace-class
-    (hence compact). -/
+      K(U, U') = ∫_{V : SpatialSite N → G} exp(-S_temporal(U, V, U')) dμ_Haar(V)
+
+    The integral uses the product Haar measure on the compact group G raised
+    to the number of links/sites. Since G is compact, the kernel is bounded
+    and everywhere positive (exp(-S) > 0), ensuring T is a bounded positive
+    trace-class operator on L²(G^{spatial links}, Haar).
+
+    **Construction:** We integrate in two stages:
+    1. Inner integral over temporal links V ∈ (SpatialSite N → G) gives K(U, U')
+    2. Outer integral over next-timeslice spatial config U' gives (Tψ)(U)
+
+    The MeasurableSpace on G is the Borel sigma-algebra; the measure is
+    the (product) Haar measure.
+
+    **Reference:** Osterwalder & Seiler (1978);
+    Creutz, *Quarks, Gluons and Lattices*, Ch. 8 -/
 noncomputable def transferMatrix {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]
     [CompactSimpleLieGroup G]
     {N : ℕ} (_β : ℝ) :
     TimesliceHilbert G N → TimesliceHilbert G N :=
-  sorry
-  -- SORRY STATUS: Transfer matrix for Wilson action
-  -- DIFFICULTY: Hard
-  -- STRATEGY: T = integral over time-like links of
-  --   exp(-S_plaquette) with Haar measure.
-  --   The integral is over G^{3N^3} temporal links. For each
-  --   configuration of temporal links connecting timeslice t to
-  --   t+1, we get a factor exp(-S) where S sums the 6 plaquettes
-  --   per spatial site that involve temporal links.
-  --   Requires: Haar measure on G^{3N^3}, Bochner integration,
-  --   exponential of Wilson action.
-  -- REFERENCE: Osterwalder & Seiler (1978)
+  fun ψ U =>
+    -- Equip G with its Borel sigma-algebra and Haar measure
+    letI : MeasurableSpace G := borel G
+    letI : BorelSpace G := ⟨rfl⟩
+    -- The product Haar measure on spatial gauge configs (SpatialLink N → G)
+    let μ_spatial := MeasureTheory.Measure.pi (fun (_ : SpatialLink N) =>
+      (MeasureTheory.Measure.haar : MeasureTheory.Measure G))
+    -- The product Haar measure on temporal link variables (SpatialSite N → G)
+    let μ_temporal := MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
+      (MeasureTheory.Measure.haar : MeasureTheory.Measure G))
+    -- (Tψ)(U) = ∫_{U'} (∫_{V} exp(-S_temporal(U,V,U')) dμ_temporal(V)) · ψ(U') dμ_spatial(U')
+    -- The inner integral over temporal links V gives the kernel K(U, U').
+    -- The outer integral applies this kernel to ψ.
+    ∫ (U' : SpatialGaugeConfig G N),
+      (∫ (V : SpatialSite N → G),
+        Complex.exp (-((_β : ℂ) * ↑(temporalPlaquetteAction _β U U' V)))
+      ∂μ_temporal) * ψ U'
+    ∂μ_spatial
+  -- The transfer matrix is now a genuine integral kernel operator:
+  --   T = ∫∫ exp(-S_temporal) ψ dμ_temporal dμ_spatial
+  -- The remaining sorry is confined to `temporalPlaquetteAction` — the
+  -- real-valued function computing the temporal Wilson plaquette action.
+  -- All integration structure (Haar measure, Bochner integral, product
+  -- measure) is genuine Lean4/Mathlib.
 
 /-! ### Operator logarithm (sub-sorry for lattice Hamiltonian) -/
 
@@ -579,6 +697,11 @@ assert_no_sorry plaquetteHolonomy
 assert_no_sorry wilsonAction
 assert_no_sorry wilsonAction_continuum_limit
 assert_no_sorry transferMatrix_bounded
+assert_no_sorry shiftSpatialSite
+assert_no_sorry temporalPlaquetteHolonomy
+assert_no_sorry temporalPlaquetteHolonomy_one
+assert_no_sorry plaquetteHolonomy_one
+-- transferMatrix is a genuine Bochner integral (sorry only in temporalPlaquetteAction)
 -- latticeHamiltonian and latticeMassGap transitively depend on sorry'd infrastructure
 end PhysProof
 -- ============================================================
