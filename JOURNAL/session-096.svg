@@ -197,7 +197,7 @@
   </g>
 
   <!-- Popup box (hidden by default, toggled by ? button) -->
-  <g class="svg-popup" transform="translate(450, 170)" onclick="this.classList.remove('show')">
+  <g class="svg-popup" transform="translate(450, 170)" style="opacity:0;pointer-events:none;transition:opacity 0.3s ease">
     <rect x="-210" y="-120" width="420" height="240" rx="12" fill="#0c0e1e" stroke="#3355aa" stroke-width="1.5" opacity="0.97"/>
     <!-- Inner glow border -->
     <rect x="-206" y="-116" width="412" height="232" rx="10" fill="none" stroke="#4488ff" stroke-width="0.5" opacity="0.3"/>

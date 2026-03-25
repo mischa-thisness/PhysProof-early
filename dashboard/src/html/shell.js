@@ -4324,21 +4324,32 @@ async function fetchData(retries) {
     if (restoredFeed) restoredFeed.scrollTop = feedScrollTop;
     var restoredEventList = document.getElementById('event-list');
     if (restoredEventList) restoredEventList.scrollTop = eventScrollTop;
-    // SVG popup: event delegation (inline SVG onclick attrs don't fire, classList unreliable on SVG)
+    // SVG popup: toggle visibility via inline style (CSS classes unreliable on inline SVGs)
     if (!window._svgPopupWired) {
       window._svgPopupWired = true;
-      function hasCls(el, c) { var a = el && el.getAttribute && el.getAttribute('class'); return a && a.indexOf(c) >= 0; }
       document.addEventListener('click', function(e) {
-        var node = e.target, d = 10;
+        var node = e.target, d = 12;
         while (node && d-- > 0) {
-          if (hasCls(node, 'svg-popup-btn')) {
+          var cls = node.getAttribute ? (node.getAttribute('class') || '') : '';
+          if (cls.indexOf('svg-popup-btn') >= 0) {
             e.stopPropagation();
-            var s = node; while (s && s.nodeName !== 'svg') s = s.parentNode;
-            if (s) { var p = s.querySelector('[class*="svg-popup"]'); if (p && !hasCls(p, 'svg-popup-btn')) { var c = (p.getAttribute('class')||''); p.setAttribute('class', c.indexOf('show')>=0 ? c.replace(' show','') : c+' show'); } }
+            var svgEl = node; while (svgEl && svgEl.nodeName !== 'svg') svgEl = svgEl.parentNode;
+            if (!svgEl) return;
+            var popups = svgEl.querySelectorAll('g');
+            for (var i = 0; i < popups.length; i++) {
+              var pc = popups[i].getAttribute('class') || '';
+              if (pc.indexOf('svg-popup') >= 0 && pc.indexOf('svg-popup-btn') < 0) {
+                var vis = popups[i].style.opacity === '1';
+                popups[i].style.opacity = vis ? '0' : '1';
+                popups[i].style.pointerEvents = vis ? 'none' : 'auto';
+                break;
+              }
+            }
             return;
           }
-          if (hasCls(node, 'svg-popup') && hasCls(node, 'show')) {
-            node.setAttribute('class', (node.getAttribute('class')||'').replace(' show',''));
+          if (cls.indexOf('svg-popup') >= 0 && cls.indexOf('svg-popup-btn') < 0 && node.style && node.style.opacity === '1') {
+            node.style.opacity = '0';
+            node.style.pointerEvents = 'none';
             return;
           }
           node = node.parentNode;
