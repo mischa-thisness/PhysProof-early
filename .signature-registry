@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-25T10:55:26.451237",
+  "generated": "2026-03-25T14:50:19.336103",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -5741,6 +5741,391 @@
       "signature": "class PlanckUnits extends NaturalUnits where /",
       "hash": "2f2fbfe701c2ffee"
     },
+    "CausalSet": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 86,
+      "kind": "class",
+      "signature": "class CausalSet (C : Type*) extends PartialOrder C, LocallyFiniteOrder C where [countable : Countable C] attribute [instance] CausalSet.countable /",
+      "hash": "0497986203d0e442"
+    },
+    "causalInterval": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 99,
+      "kind": "def",
+      "signature": "def causalInterval {C : Type*} [CausalSet C] (x y : C) : Finset C := Finset.Icc x y /",
+      "hash": "43e0d0e2c9bcc4b8"
+    },
+    "causalVolume": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 109,
+      "kind": "def",
+      "signature": "def causalVolume {C : Type*} [CausalSet C] (x y : C) : \u2115 := (causalInterval x y).card /",
+      "hash": "48245e5430416e13"
+    },
+    "IsLink": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 117,
+      "kind": "def",
+      "signature": "def IsLink {C : Type*} [CausalSet C] (x y : C) : Prop := x < y \u2227 (causalInterval x y).card = 2 /",
+      "hash": "e66d00e9c94c8dd9"
+    },
+    "IsChain": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 125,
+      "kind": "def",
+      "signature": "def IsChain {C : Type*} [CausalSet C] (S : Finset C) : Prop := \u2200 x \u2208 S, \u2200 y \u2208 S, x \u2264 y \u2228 y \u2264 x /",
+      "hash": "67b3daba4b5bcef1"
+    },
+    "IsAntichain": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 132,
+      "kind": "def",
+      "signature": "def IsAntichain {C : Type*} [CausalSet C] (S : Finset C) : Prop := \u2200 x \u2208 S, \u2200 y \u2208 S, x \u2260 y \u2192 \u00ac(x \u2264 y) \u2227 \u00ac(y \u2264 x) /",
+      "hash": "e6fef4a8e731151e"
+    },
+    "causalPast": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 136,
+      "kind": "def",
+      "signature": "def causalPast {C : Type*} [CausalSet C] [Fintype C] [DecidableLE C] (x : C) : Finset C := Finset.univ.filter (\u00b7 \u2264 x) /",
+      "hash": "ae4b72e049d5d445"
+    },
+    "causalFuture": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 140,
+      "kind": "def",
+      "signature": "def causalFuture {C : Type*} [CausalSet C] [Fintype C] [DecidableLE C] (x : C) : Finset C := Finset.univ.filter (x \u2264 \u00b7)",
+      "hash": "fb9d36e456b3b02c"
+    },
+    "isChain_empty": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 148,
+      "kind": "theorem",
+      "signature": "theorem isChain_empty {C : Type*} [CausalSet C] : IsChain (\u2205 : Finset C) := by intro x hx; exact absurd hx (Finset.notMem_empty x) /",
+      "hash": "475a7b8a3a1691bf"
+    },
+    "isAntichain_empty": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 152,
+      "kind": "theorem",
+      "signature": "theorem isAntichain_empty {C : Type*} [CausalSet C] : IsAntichain (\u2205 : Finset C) := by intro x hx; exact absurd hx (Finset.notMem_empty x) /",
+      "hash": "e65c128b37e06821"
+    },
+    "isChain_singleton": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 156,
+      "kind": "theorem",
+      "signature": "theorem isChain_singleton {C : Type*} [CausalSet C] (x : C) : IsChain ({x} : Finset C)",
+      "hash": "b64e104da5d61f9d"
+    },
+    "isAntichain_singleton": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 163,
+      "kind": "theorem",
+      "signature": "theorem isAntichain_singleton {C : Type*} [CausalSet C] (x : C) : IsAntichain ({x} : Finset C)",
+      "hash": "1bb75142ef211b42"
+    },
+    "isLink_interval_card": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 170,
+      "kind": "theorem",
+      "signature": "theorem isLink_interval_card {C : Type*} [CausalSet C] {x y : C} (h : IsLink x y) : (causalInterval x y).card = 2",
+      "hash": "a953888affd243e6"
+    },
+    "causalVolume_mono": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 175,
+      "kind": "theorem",
+      "signature": "theorem causalVolume_mono {C : Type*} [CausalSet C] {x x' y y' : C} (hx : x' \u2264 x) (hy : y \u2264 y') : causalVolume x y \u2264 causalVolume x' y'",
+      "hash": "5f7711fd0fd9e861"
+    },
+    "causalVolume_self": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 185,
+      "kind": "theorem",
+      "signature": "theorem causalVolume_self {C : Type*} [CausalSet C] (x : C) : causalVolume x x = 1",
+      "hash": "d12fefc8656b30f8"
+    },
+    "mem_causalPast_self": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 192,
+      "kind": "theorem",
+      "signature": "theorem mem_causalPast_self {C : Type*} [CausalSet C] [Fintype C] [DecidableLE C] (x : C) : x \u2208 causalPast x",
+      "hash": "d1b2c7bb3cd80c69"
+    },
+    "mem_causalFuture_self": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 197,
+      "kind": "theorem",
+      "signature": "theorem mem_causalFuture_self {C : Type*} [CausalSet C] [Fintype C] [DecidableLE C] (x : C) : x \u2208 causalFuture x",
+      "hash": "94a4471a18e2144d"
+    },
+    "bekenstein_constrains_causet_size": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 230,
+      "kind": "theorem",
+      "signature": "theorem bekenstein_constrains_causet_size : \u2200 (R E : \u211d), 0 < R \u2192 0 < E \u2192",
+      "hash": "c947a88619858736"
+    },
+    "dilworth_statement": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 246,
+      "kind": "theorem",
+      "signature": "theorem dilworth_statement {C : Type*} [CausalSet C] [Fintype C] :",
+      "hash": "91344e7a7c901851"
+    },
+    "graphBallSize": {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 68,
+      "kind": "def",
+      "signature": "noncomputable def graphBallSize {C : Type*} [CausalSet C] [Fintype C] [DecidableEq C] (x : C) (r : \u2115) : \u2115",
+      "hash": "76a9d4f6f281a53f"
+    },
+    "volumeScalingDimension": {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 79,
+      "kind": "def",
+      "signature": "noncomputable def volumeScalingDimension {C : Type*} [CausalSet C] [Fintype C] [DecidableEq C] (x : C) (r : \u2115) (hr : 1 < r) : \u211d",
+      "hash": "02593cbde27d0420"
+    },
+    "graphBallSize_pos": {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 84,
+      "kind": "theorem",
+      "signature": "theorem graphBallSize_pos {C : Type*} [CausalSet C] [Fintype C] [DecidableEq C] (x : C) (r : \u2115) (hr : 0 < r) : 0 < graphBallSize x r",
+      "hash": "b925999a74765531"
+    },
+    "spectralDimension": {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 107,
+      "kind": "def",
+      "signature": "noncomputable def spectralDimension (_returnProbability : \u2115 \u2192 \u211d) (_t : \u2115) : \u211d",
+      "hash": "051aa1bfb2d9fe1f"
+    },
+    "spontaneous_dimensional_reduction": {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 120,
+      "kind": "theorem",
+      "signature": "theorem spontaneous_dimensional_reduction :",
+      "hash": "5de9814df80d7acd"
+    },
+    "NegativeTwentyQuestions": {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 144,
+      "kind": "structure",
+      "signature": "structure NegativeTwentyQuestions where /",
+      "hash": "82a90bde39034d3f"
+    },
+    "n20q_entropy_bound": {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 156,
+      "kind": "theorem",
+      "signature": "theorem n20q_entropy_bound (game : NegativeTwentyQuestions) :",
+      "hash": "010832165a625c8d"
+    },
+    "law_without_law": {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 169,
+      "kind": "theorem",
+      "signature": "theorem law_without_law :",
+      "hash": "effe6a68e68fa1d0"
+    },
+    "bit_count_determines_dimension": {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 184,
+      "kind": "theorem",
+      "signature": "theorem bit_count_determines_dimension :",
+      "hash": "d933cece08ec8f4a"
+    },
+    "LorentzianManifold": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 58,
+      "kind": "structure",
+      "signature": "structure LorentzianManifold where /",
+      "hash": "dc7ef5bca8fa3285"
+    },
+    "FaithfulEmbedding": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 82,
+      "kind": "structure",
+      "signature": "structure FaithfulEmbedding (C : Type*) [CausalSet C] (M : LorentzianManifold) where /",
+      "hash": "958635ee958b4374"
+    },
+    "hauptvermutung": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 102,
+      "kind": "theorem",
+      "signature": "theorem hauptvermutung (C : Type*) [CausalSet C] (M\u2081 M\u2082 : LorentzianManifold) (_e\u2081 : FaithfulEmbedding C M\u2081) (_e\u2082 : FaithfulEmbedding C M\u2082) :",
+      "hash": "ab030ffdf456a46b"
+    },
+    "malament_theorem": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 125,
+      "kind": "theorem",
+      "signature": "theorem malament_theorem (M\u2081 M\u2082 : LorentzianManifold) (f : M\u2081.carrier \u2192 M\u2082.carrier) (_hbij : Function.Bijective f) (_hord : \u2200 x y, M\u2081.causalOrder x y \u2194 M\u2082.causalOrder (f x) (f y)) :",
+      "hash": "c330b8eef815945d"
+    },
+    "kleitman_rothschild_statement": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 148,
+      "kind": "theorem",
+      "signature": "theorem kleitman_rothschild_statement {n : \u2115} (_hn : 0 < n) :",
+      "hash": "3497ebb1959119bb"
+    },
+    "faithful_order_preserving": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 158,
+      "kind": "theorem",
+      "signature": "theorem faithful_order_preserving {C : Type*} [CausalSet C] {M : LorentzianManifold} (e : FaithfulEmbedding C M) {x y : C} (h : x \u2264 y) : M.causalOrder (e.map x) (e.map y)",
+      "hash": "1dc68679e3ea9bda"
+    },
+    "faithful_order_reflecting": {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 164,
+      "kind": "theorem",
+      "signature": "theorem faithful_order_reflecting {C : Type*} [CausalSet C] {M : LorentzianManifold} (e : FaithfulEmbedding C M) {x y : C} (h : M.causalOrder (e.map x) (e.map y)) : x \u2264 y",
+      "hash": "2af72dc20025d0af"
+    },
+    "SimplicialMesh": {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 69,
+      "kind": "structure",
+      "signature": "structure SimplicialMesh (d : \u2115) where /",
+      "hash": "e5bc000e8e30743b"
+    },
+    "Hinge": {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 93,
+      "kind": "structure",
+      "signature": "structure Hinge (d : \u2115) (mesh : SimplicialMesh d) where /",
+      "hash": "aa30b37d5d6cd3ce"
+    },
+    "deficitAngle": {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 105,
+      "kind": "def",
+      "signature": "noncomputable def deficitAngle {d : \u2115} {mesh : SimplicialMesh d} (_h : Hinge d mesh) : \u211d",
+      "hash": "8251bacf8a8d38b6"
+    },
+    "hingeArea": {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 119,
+      "kind": "def",
+      "signature": "noncomputable def hingeArea {d : \u2115} {mesh : SimplicialMesh d} (_h : Hinge d mesh) : \u211d",
+      "hash": "0ca303fba1d292ee"
+    },
+    "reggeAction": {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 138,
+      "kind": "def",
+      "signature": "noncomputable def reggeAction {d : \u2115} (mesh : SimplicialMesh d) (hinges : Finset (Hinge d mesh)) : \u211d",
+      "hash": "73e584c8e510ab1a"
+    },
+    "reggeAction_of_flat": {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 151,
+      "kind": "theorem",
+      "signature": "theorem reggeAction_of_flat {d : \u2115} (mesh : SimplicialMesh d) (hinges : Finset (Hinge d mesh)) (hflat : \u2200 h \u2208 hinges, deficitAngle h = 0) : reggeAction mesh hinges = 0",
+      "hash": "ede8730b41c23916"
+    },
+    "cheeger_muller_schrader": {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 167,
+      "kind": "theorem",
+      "signature": "theorem cheeger_muller_schrader :",
+      "hash": "4a55815871e725ef"
+    },
+    "regge_parallels_wilson": {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 190,
+      "kind": "theorem",
+      "signature": "theorem regge_parallels_wilson :",
+      "hash": "ee5ac24d40623194"
+    },
+    "edgeLengthSq_symm": {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 197,
+      "kind": "theorem",
+      "signature": "theorem edgeLengthSq_symm {d : \u2115} (mesh : SimplicialMesh d) (v w : mesh.vertices) : mesh.edgeLengthSq v w = mesh.edgeLengthSq w v",
+      "hash": "d10ac730371a1860"
+    },
+    "TensorNetwork": {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 66,
+      "kind": "structure",
+      "signature": "structure TensorNetwork (V : Type*) [Fintype V] [DecidableEq V] where /",
+      "hash": "e290842b3541b721"
+    },
+    "TensorNetwork.totalBondDim": {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 78,
+      "kind": "def",
+      "signature": "noncomputable def TensorNetwork.totalBondDim {V : Type*} [Fintype V] [DecidableEq V] (tn : TensorNetwork V) : \u2115",
+      "hash": "2e1a6deeb0b9bbf6"
+    },
+    "MERA": {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 99,
+      "kind": "structure",
+      "signature": "structure MERA where /",
+      "hash": "0ed2f4d0088efddd"
+    },
+    "MERA.totalTensors": {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 112,
+      "kind": "def",
+      "signature": "def MERA.totalTensors (m : MERA) : \u2115 :=",
+      "hash": "9378e632a957baeb"
+    },
+    "HaPPYCode": {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 130,
+      "kind": "structure",
+      "signature": "structure HaPPYCode where /",
+      "hash": "9fa927dedb6aeda0"
+    },
+    "HaPPYCode.holographicEntropy": {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 149,
+      "kind": "def",
+      "signature": "noncomputable def HaPPYCode.holographicEntropy (code : HaPPYCode) (_minimalCutSize : \u2115) : \u211d",
+      "hash": "63cf0f4c8c1b1f96"
+    },
+    "mera_entanglement_area_law": {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 165,
+      "kind": "theorem",
+      "signature": "theorem mera_entanglement_area_law :",
+      "hash": "75c2ae3e7cd85e79"
+    },
+    "happy_ryu_takayanagi": {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 181,
+      "kind": "theorem",
+      "signature": "theorem happy_ryu_takayanagi (code : HaPPYCode) (minCut : \u2115) (_hperfect : code.isPerfect) :",
+      "hash": "87f8c21395815b4e"
+    },
+    "bond_dimension_is_bekenstein": {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 197,
+      "kind": "theorem",
+      "signature": "theorem bond_dimension_is_bekenstein :",
+      "hash": "d715de5e24e13451"
+    },
+    "bondDim_symm_apply": {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 206,
+      "kind": "theorem",
+      "signature": "theorem bondDim_symm_apply {V : Type*} [Fintype V] [DecidableEq V] (tn : TensorNetwork V) (v w : V) : tn.bondDim v w = tn.bondDim w v",
+      "hash": "c13872e077affb1e"
+    },
+    "bondDim_of_not_adj": {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 212,
+      "kind": "theorem",
+      "signature": "theorem bondDim_of_not_adj {V : Type*} [Fintype V] [DecidableEq V] (tn : TensorNetwork V) {v w : V} (h : \u00actn.graph.Adj v w) : tn.bondDim v w = 0",
+      "hash": "e051c7f78c3be15e"
+    },
     "bornProbability": {
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
       "line": 139,
@@ -8730,6 +9115,83 @@
       "signature": "theorem wightman_to_haagKastler {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : \u2203 hk : HKTheory, \u2200 \u0394 : \u211d, qft.hasMassGap \u0394 \u2192 hk.hasMassGap \u0394",
       "hash": "aa9aba76336ce627"
     },
+    "GlobHypSpacetime": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 74,
+      "kind": "structure",
+      "signature": "structure GlobHypSpacetime where /",
+      "hash": "9c70a25d163ea8dd"
+    },
+    "LocMorphism": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 90,
+      "kind": "structure",
+      "signature": "structure LocMorphism (M N : GlobHypSpacetime) where /",
+      "hash": "8e6a136b4e4a650a"
+    },
+    "LocMorphism.id": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 101,
+      "kind": "def",
+      "signature": "def LocMorphism.id (M : GlobHypSpacetime) : LocMorphism M M where map",
+      "hash": "24b8eefed9c2a558"
+    },
+    "LocMorphism.comp": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 108,
+      "kind": "def",
+      "signature": "def LocMorphism.comp {M N P : GlobHypSpacetime} (f : LocMorphism N P) (g : LocMorphism M N) : LocMorphism M P where map",
+      "hash": "61b101743608d13c"
+    },
+    "LocCovQFT": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 130,
+      "kind": "structure",
+      "signature": "structure LocCovQFT where /",
+      "hash": "5b265357edfd4240"
+    },
+    "LocCovQFTTheory": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 146,
+      "kind": "structure",
+      "signature": "structure LocCovQFTTheory extends LocCovQFT where /",
+      "hash": "cb89e00e28fd248b"
+    },
+    "push_id_eq": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 165,
+      "kind": "theorem",
+      "signature": "theorem push_id_eq {A : LocCovQFT} {M : GlobHypSpacetime} (a : A.algebra M) : A.push (LocMorphism.id M) a = a",
+      "hash": "c9140295de1032e2"
+    },
+    "push_comp_eq": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 170,
+      "kind": "theorem",
+      "signature": "theorem push_comp_eq {A : LocCovQFT} {M N P : GlobHypSpacetime} (f : LocMorphism N P) (g : LocMorphism M N) (a : A.algebra M) : A.push (LocMorphism.comp f g) a = A.push f (A.push g a)",
+      "hash": "a8ae995343e04568"
+    },
+    "haagKastler_is_lcqft_on_minkowski": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 180,
+      "kind": "theorem",
+      "signature": "theorem haagKastler_is_lcqft_on_minkowski :",
+      "hash": "7b294de0cc1ff127"
+    },
+    "relative_cauchy_evolution": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 203,
+      "kind": "theorem",
+      "signature": "theorem relative_cauchy_evolution (A : LocCovQFTTheory) (M : GlobHypSpacetime) :",
+      "hash": "f6207746a9680d93"
+    },
+    "minkowski_recovers_poincare": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 219,
+      "kind": "theorem",
+      "signature": "theorem minkowski_recovers_poincare (A : LocCovQFTTheory) (M : GlobHypSpacetime) (f : LocMorphism M M) :",
+      "hash": "d7cdff1195141eba"
+    },
     "EuclideanSpace4": {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
       "line": 117,
@@ -11439,6 +11901,62 @@
       "signature": "theorem ehrenfest (A H_op : Observable H) (\u03c8 : QuantumState H) (hevo : \u2200 t, \u2016timeEvolution H_op t \u03c8.1\u2016 = 1) (hcomm : IsSelfAdjoint (commutator A.op H_op.op)) : HasDerivAt (fun t => expectationValue A \u27e8timeEvolution H_op t \u03c8.1, hevo t\u27e9) 0 0 \u2194 expectationValue \u27e8commutator A.op H_op.op, hcomm\u27e9 \u03c8 = 0",
       "hash": "ac40dfaf618ec7ca"
     },
+    "JacobsonAxioms": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 67,
+      "kind": "structure",
+      "signature": "structure JacobsonAxioms where /",
+      "hash": "5b54143c1a85e7af"
+    },
+    "EinsteinTensor": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 92,
+      "kind": "structure",
+      "signature": "structure EinsteinTensor where /",
+      "hash": "fabcf7dad42fe892"
+    },
+    "StressEnergyTensor": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 104,
+      "kind": "structure",
+      "signature": "structure StressEnergyTensor where /",
+      "hash": "14d987102620c2db"
+    },
+    "jacobson_einstein_from_thermodynamics": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 127,
+      "kind": "theorem",
+      "signature": "theorem jacobson_einstein_from_thermodynamics (axioms : JacobsonAxioms) (_h_clausius : axioms.clausius) (_h_bekenstein : axioms.bekenstein_entropy_area) (_h_unruh : axioms.unruh_temperature) (_h_raychaudhuri : axioms.raychaudhuri) : \u2203 (G_tensor : EinsteinTensor) (T_tensor : StressEnergyTensor) (\u039b G_newton : \u211d), \u2200 \u03bc \u03bd, G_tensor.G \u03bc \u03bd + \u039b * 1 = 8 * Real.pi * G_newton * T_tensor.T \u03bc \u03bd",
+      "hash": "9d7640fbcf617d95"
+    },
+    "gravity_is_equation_of_state": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 167,
+      "kind": "theorem",
+      "signature": "theorem gravity_is_equation_of_state :",
+      "hash": "69b78a8acfd6bffc"
+    },
+    "einstein_symmetric": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 174,
+      "kind": "theorem",
+      "signature": "theorem einstein_symmetric (G : EinsteinTensor) (\u03bc \u03bd : Fin 4 \u2192 \u211d) : G.G \u03bc \u03bd = G.G \u03bd \u03bc",
+      "hash": "9fef151e29eda430"
+    },
+    "stress_energy_symmetric": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 179,
+      "kind": "theorem",
+      "signature": "theorem stress_energy_symmetric (T : StressEnergyTensor) (\u03bc \u03bd : Fin 4 \u2192 \u211d) : T.T \u03bc \u03bd = T.T \u03bd \u03bc",
+      "hash": "ef6ddb557b61b15f"
+    },
+    "verlinde_entropic_gravity": {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 189,
+      "kind": "theorem",
+      "signature": "theorem verlinde_entropic_gravity :",
+      "hash": "846dccd8f15adaaf"
+    },
     "hasDerivAt_clm_apply_const": {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
       "line": 101,
@@ -11523,6 +12041,76 @@
       "signature": "theorem hydrogen_hamiltonian_selfadjoint (e_sq : \u211d) (he : 0 < e_sq) : \u2203 (H_hilb : Type) (_ : NormedAddCommGroup H_hilb) (_ : InnerProductSpace \u2102 H_hilb) (_ : CompleteSpace H_hilb) (T : UnboundedOperator H_hilb), T.IsSelfAdjoint",
       "hash": "d6fe866302c9c338"
     },
+    "WheelerDeWittEquation": {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 75,
+      "kind": "structure",
+      "signature": "structure WheelerDeWittEquation where /",
+      "hash": "454eb947cdbe3e99"
+    },
+    "MinisuperspaceWDW": {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 94,
+      "kind": "structure",
+      "signature": "structure MinisuperspaceWDW where /",
+      "hash": "66752efca07d08ae"
+    },
+    "MinisuperspaceWDW.potential": {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 101,
+      "kind": "def",
+      "signature": "noncomputable def MinisuperspaceWDW.potential (m : MinisuperspaceWDW) (a : \u211d) : \u211d := m.spatialCurvature * a ^ 2 - (m.cosmologicalConstant / 3) * a ^ 4 /",
+      "hash": "e65003fe79ee8cb9"
+    },
+    "deSitterPotential": {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 105,
+      "kind": "def",
+      "signature": "noncomputable def deSitterPotential (\u039b : \u211d) (a : \u211d) : \u211d := a ^ 2 - (\u039b / 3) * a ^ 4",
+      "hash": "9945f02f270123d0"
+    },
+    "wdw_vs_stone": {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 127,
+      "kind": "theorem",
+      "signature": "theorem wdw_vs_stone :",
+      "hash": "37bf34d4b4875071"
+    },
+    "page_wootters_mechanism": {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 149,
+      "kind": "theorem",
+      "signature": "theorem page_wootters_mechanism :",
+      "hash": "49db40caaee05e3f"
+    },
+    "hartle_hawking_no_boundary": {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 171,
+      "kind": "theorem",
+      "signature": "theorem hartle_hawking_no_boundary :",
+      "hash": "c8e391d34906e630"
+    },
+    "flat_potential_eq": {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 184,
+      "kind": "theorem",
+      "signature": "theorem flat_potential_eq (m : MinisuperspaceWDW) (hk : m.spatialCurvature = 0) (a : \u211d) : m.potential a = -(m.cosmologicalConstant / 3) * a ^ 4",
+      "hash": "9ca5d8bacb9c2002"
+    },
+    "potential_at_zero": {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 189,
+      "kind": "theorem",
+      "signature": "theorem potential_at_zero (m : MinisuperspaceWDW) : m.potential 0 = 0",
+      "hash": "7a133019aa6ed604"
+    },
+    "deSitter_turning_point": {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 194,
+      "kind": "theorem",
+      "signature": "theorem deSitter_turning_point (\u039b : \u211d) (h\u039b : 0 < \u039b) : deSitterPotential \u039b (Real.sqrt (3 / \u039b)) = 0",
+      "hash": "d454ecae05dbcd4b"
+    },
     "KernelComputation": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
       "line": 268,
@@ -11606,6 +12194,62 @@
       "kind": "structure",
       "signature": "structure DigitalPhysicsDefense where /",
       "hash": "05cb74adc2b1804d"
+    },
+    "RTSetup": {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 71,
+      "kind": "structure",
+      "signature": "structure RTSetup where /",
+      "hash": "a09320c0c9e6e0ee"
+    },
+    "ryuTakayanagiEntropy": {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 86,
+      "kind": "def",
+      "signature": "noncomputable def ryuTakayanagiEntropy (setup : RTSetup) (minimalSurfaceArea : \u211d) : \u211d",
+      "hash": "abe8aa9e44179c4d"
+    },
+    "ryuTakayanagi_nonneg": {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 92,
+      "kind": "theorem",
+      "signature": "theorem ryuTakayanagi_nonneg (setup : RTSetup) {area : \u211d} (harea : 0 \u2264 area) : 0 \u2264 ryuTakayanagiEntropy setup area",
+      "hash": "ed177b7a798784a7"
+    },
+    "bousso_covariant_entropy_bound": {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 116,
+      "kind": "theorem",
+      "signature": "theorem bousso_covariant_entropy_bound :",
+      "hash": "5e1c2c072b37a22c"
+    },
+    "casini_bekenstein_from_relative_entropy": {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 142,
+      "kind": "theorem",
+      "signature": "theorem casini_bekenstein_from_relative_entropy :",
+      "hash": "24d75aea3c9aa062"
+    },
+    "holographic_principle": {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 165,
+      "kind": "theorem",
+      "signature": "theorem holographic_principle :",
+      "hash": "7b860eeed6c0b580"
+    },
+    "entanglement_is_geometry": {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 180,
+      "kind": "theorem",
+      "signature": "theorem entanglement_is_geometry :",
+      "hash": "3e1c873b8dddcdd8"
+    },
+    "rt_subadditivity": {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 195,
+      "kind": "theorem",
+      "signature": "theorem rt_subadditivity (setup : RTSetup) {areaA areaB areaAB : \u211d} (hmin : areaAB \u2264 areaA + areaB) (haA : 0 \u2264 areaA) (haB : 0 \u2264 areaB) : ryuTakayanagiEntropy setup areaAB \u2264 ryuTakayanagiEntropy setup areaA + ryuTakayanagiEntropy setup areaB",
+      "hash": "cf056f7ecea4adf4"
     },
     "FiniteSpectrumEmbedsInSpectrum": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
@@ -12075,6 +12719,48 @@
       "kind": "theorem",
       "signature": "theorem neural_yangmills_gap_bound {H_hilb : Type*} [NormedAddCommGroup H_hilb] [InnerProductSpace \u2102 H_hilb] [CompleteSpace H_hilb] (Ham : UnboundedOperator H_hilb) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa)",
       "hash": "ad12416a33b99fd9"
+    },
+    "pregeometry_thesis": {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 98,
+      "kind": "theorem",
+      "signature": "theorem pregeometry_thesis :",
+      "hash": "7efe85c996f5a70b"
+    },
+    "bits_to_geometry": {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 123,
+      "kind": "theorem",
+      "signature": "theorem bits_to_geometry :",
+      "hash": "847093e3bc409dce"
+    },
+    "geometry_to_gravity": {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 135,
+      "kind": "theorem",
+      "signature": "theorem geometry_to_gravity :",
+      "hash": "bb59b1e9e9f755fc"
+    },
+    "gravity_to_matter": {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 147,
+      "kind": "theorem",
+      "signature": "theorem gravity_to_matter :",
+      "hash": "e1a3f20ad99a4a2c"
+    },
+    "the_bootstrap": {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 165,
+      "kind": "theorem",
+      "signature": "theorem the_bootstrap :",
+      "hash": "1190695b7800f45c"
+    },
+    "universe_bit_count_bound": {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 186,
+      "kind": "theorem",
+      "signature": "theorem universe_bit_count_bound :",
+      "hash": "94ebcd00aed23a72"
     },
     "confinement_implies_stable_hadrons": {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",

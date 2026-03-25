@@ -127,6 +127,18 @@ import PhysProof.Foundations.QuantumDarwinism.NonlocalRealism
 
 -- Physics: Quantum — Information Bounds
 import PhysProof.Physics.Quantum.BekensteinBound
+import PhysProof.Physics.Quantum.JacobsonDerivation
+import PhysProof.Physics.Quantum.WheelerDeWitt
+
+-- Physics: QFT — Locally Covariant QFT (background-independent)
+import PhysProof.Physics.QFT.Axioms.LCQFT
+
+-- Foundations: Pregeometry (Phase 6F-6K — spacetime from information)
+import PhysProof.Foundations.Pregeometry.CausalSet
+import PhysProof.Foundations.Pregeometry.FaithfulEmbedding
+import PhysProof.Foundations.Pregeometry.ReggeCalculus
+import PhysProof.Foundations.Pregeometry.TensorNetwork
+import PhysProof.Foundations.Pregeometry.DimensionalEmergence
 
 -- Targets: Millennium Problem & Ultimate Theorems
 import PhysProof.Targets.YangMillsMassGap
@@ -137,6 +149,8 @@ import PhysProof.Targets.SpectralGapUndecidability
 import PhysProof.Targets.SpectralGapHierarchy
 import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Targets.NeuralVerification
+import PhysProof.Targets.HolographicEntropy
+import PhysProof.Targets.PregeometryTarget
 
 -- Run PhysProof vacuous declaration linter across all imported modules.
 -- This catches True conclusions, exists-True bodies, and True structure fields.

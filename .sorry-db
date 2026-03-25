@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-25T10:55:26.729996",
+  "generated": "2026-03-25T14:50:19.651444",
   "stats": {
-    "total": 114,
-    "total_sorry_tokens": 149,
+    "total": 124,
+    "total_sorry_tokens": 160,
     "done": 379,
     "vacuous": 0,
-    "ready": 114,
+    "ready": 124,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -47,9 +47,9 @@
         "done_tokens": 2
       },
       "6": {
-        "open": 17,
+        "open": 27,
         "done": 39,
-        "open_tokens": 17,
+        "open_tokens": 28,
         "done_tokens": 39
       },
       "7": {
@@ -6995,6 +6995,137 @@
       "statement_typechecks": true
     },
     {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 107,
+      "name": "def spectralDimension",
+      "kind": "def",
+      "decl_name": "spectralDimension",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "**Spectral dimension** of a graph.  The spectral dimension is defined from the return probability P(t) of a random walk: P(t) ~ t^{-d_s/2} gives d_s = -2 d(log P)/d(log t).  In CDT simulations, d_s \u2248 ",
+      "strategy": "",
+      "reference": "Ambjorn, Jurkiewicz, Loll, Phys. Rev. Lett. 95 (2005) 171301",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_set"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 105,
+      "name": "def deficitAngle",
+      "kind": "def",
+      "decl_name": "deficitAngle",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "A hinge has d-1 vertices (codimension 2)",
+      "strategy": "For each simplex meeting at the hinge, compute the dihedral",
+      "reference": "Regge, Nuovo Cimento 19 (1961) 558-571",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "cdt",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 119,
+      "name": "def hingeArea",
+      "kind": "def",
+      "decl_name": "hingeArea",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "The area of a hinge.  In 2D, hinges are vertices (area = 1 by convention). In 3D, hinges are edges (area = edge length). In 4D, hinges are triangles (area from Heron's formula).",
+      "strategy": "",
+      "reference": "Standard computational geometry",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "cdt",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 78,
+      "name": "def TensorNetwork.totalBondDim",
+      "kind": "def",
+      "decl_name": "TensorNetwork.totalBondDim",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "Bond dimension on each edge",
+      "strategy": "Sum log(bondDim) over edges, or product over edge set",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "qd_density_operator"
+      ],
+      "blocks": [
+        "holographic_entropy",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
       "line": 231,
       "name": "theorem born_rule_from_algorithmic_probability",
@@ -11337,6 +11468,142 @@
       "statement_typechecks": true
     },
     {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 108,
+      "name": "def LocMorphism.comp",
+      "kind": "def",
+      "decl_name": "LocMorphism.comp",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 2,
+      "description": "Identity morphism in Loc.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "haag_kastler"
+      ],
+      "blocks": [
+        "jacobson_derivation",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 180,
+      "name": "theorem haagKastler_is_lcqft_on_minkowski",
+      "kind": "theorem",
+      "decl_name": "haagKastler_is_lcqft_on_minkowski",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "**Haag-Kastler is LCQFT on Minkowski**: when we evaluate an LCQFT on Minkowski spacetime, we recover the Haag-Kastler framework.  This is the consistency check: the new framework must reproduce the ol",
+      "strategy": "Evaluate the LCQFT functor on Minkowski spacetime.",
+      "reference": "Brunetti-Fredenhagen-Verch, \u00a75.1",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "haag_kastler"
+      ],
+      "blocks": [
+        "jacobson_derivation",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 203,
+      "name": "theorem relative_cauchy_evolution",
+      "kind": "theorem",
+      "decl_name": "relative_cauchy_evolution",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "**Relative Cauchy evolution** (Brunetti-Fredenhagen-Verch 2003): a compactly supported metric perturbation induces an automorphism of the observable algebra, whose derivative is the stress-energy tens",
+      "strategy": "Define compactly supported metric perturbation as a pair of",
+      "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a76",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "haag_kastler"
+      ],
+      "blocks": [
+        "jacobson_derivation",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 219,
+      "name": "theorem minkowski_recovers_poincare",
+      "kind": "theorem",
+      "decl_name": "minkowski_recovers_poincare",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "**Minkowski recovers Poincare**: an LCQFT on Minkowski spacetime automatically has Poincare covariance (from the functorial action on the Poincare group acting as automorphisms of Minkowski).",
+      "strategy": "Minkowski spacetime has Poincare group as automorphism group.",
+      "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a73",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "haag_kastler"
+      ],
+      "blocks": [
+        "jacobson_derivation",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
       "line": 131,
       "name": "def timeReflection",
@@ -14936,6 +15203,40 @@
       "statement_typechecks": true
     },
     {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 127,
+      "name": "theorem jacobson_einstein_from_thermodynamics",
+      "kind": "theorem",
+      "decl_name": "jacobson_einstein_from_thermodynamics",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "The logical chain is:",
+      "reference": "Jacobson, Phys. Rev. Lett. 75 (1995) 1260",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bekenstein_bound",
+        "lcqft"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
       "line": 144,
       "name": "theorem schrodinger_equation",
@@ -15090,6 +15391,39 @@
       ],
       "blocks": [
         "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 194,
+      "name": "theorem deSitter_turning_point",
+      "kind": "theorem",
+      "decl_name": "deSitter_turning_point",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "The minisuperspace potential vanishes at a = 0.",
+      "strategy": "Expand deSitterPotential, substitute a\u00b2 = 3/\u039b",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "schrodinger"
+      ],
+      "blocks": [
+        "pregeometry_target"
       ],
       "attempts": 0,
       "last_attempt": null,
@@ -19337,6 +19671,226 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "id": "causal_set",
+      "label": "Causal Sets",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "causal_embedding",
+        "dimensional_emergence",
+        "pregeometry_target"
+      ],
+      "blockedBy": [],
+      "desc": "Causal sets as locally finite partial orders \u2014 the simplest discrete spacetime",
+      "relevance": "Wheeler's pregeometry made precise. A causal set is a countable set of events with a partial order (causality) and local finiteness (discreteness). The Hauptvermutung conjectures this determines the continuum spacetime. Connects to It from Bit: each causal relation is a binary choice (bit), and the spacetime (it) emerges from their totality.",
+      "diffRationale": "Medium. Mathlib has LocallyFiniteOrder, PartialOrder, Finset. The definitions are clean. The interesting theorems (Kleitman-Rothschild, Hauptvermutung) are harder.",
+      "ref": "Bombelli-Lee-Meyer-Sorkin (1987)",
+      "url": "https://en.wikipedia.org/wiki/Causal_sets",
+      "links": [
+        {
+          "title": "Causal sets (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Causal_sets",
+          "type": "wiki"
+        },
+        {
+          "title": "Bombelli et al. 1987",
+          "url": "https://doi.org/10.1103/PhysRevLett.59.521",
+          "type": "paper"
+        },
+        {
+          "title": "Surya, The causal set approach (2019)",
+          "url": "https://doi.org/10.1007/s41114-019-0023-1",
+          "type": "paper"
+        },
+        {
+          "title": "Sorkin, Causal sets: Discrete gravity (2005)",
+          "url": "https://arxiv.org/abs/gr-qc/0309009",
+          "type": "paper"
+        },
+        {
+          "title": "Malament's theorem 1977",
+          "url": "https://doi.org/10.1063/1.523436",
+          "type": "paper"
+        },
+        {
+          "title": "Mathlib LocallyFiniteOrder",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Defs.html",
+          "type": "mathlib"
+        }
+      ],
+      "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "id": "dimensional_emergence",
+      "label": "Dimensional Emergence",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "blockedBy": [
+        "causal_set"
+      ],
+      "desc": "Dimension from graph structure \u2014 Wheeler's \"law without law\" and the emergence of 4D from bits",
+      "relevance": "Wheeler's deepest question: why 4 dimensions? If spacetime emerges from bits (causal sets), then dimension must also emerge. The spectral dimension from the graph Laplacian and the Hausdorff dimension from volume scaling provide two measures. Random graphs generically give low effective dimension \u2014 selection of d=4 is a dynamical question.",
+      "diffRationale": "Medium. Graph Laplacian and volume scaling are well-defined. The deep results (why d=4, random graph dimension) are open physics.",
+      "ref": "Wheeler (1980), Carlip (2017), Ambjorn et al. (2005)",
+      "url": "https://en.wikipedia.org/wiki/Causal_dynamical_triangulation",
+      "links": [
+        {
+          "title": "Spontaneous dimensional reduction (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Causal_dynamical_triangulation#Spectral_dimension",
+          "type": "wiki"
+        },
+        {
+          "title": "Carlip, Dimension and dimensional reduction (2017)",
+          "url": "https://arxiv.org/abs/1705.05417",
+          "type": "paper"
+        },
+        {
+          "title": "Wheeler, Pregeometry: Motivations and prospects (1980)",
+          "url": "link",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "id": "causal_embedding",
+      "label": "Faithful Embedding",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "blockedBy": [
+        "causal_set"
+      ],
+      "desc": "Embedding causal sets in Lorentzian manifolds \u2014 Hauptvermutung statement",
+      "relevance": "A causal set is physically meaningful only if it can faithfully embed in a Lorentzian manifold \u2014 order-preserving, with element density matching spacetime volume. The Hauptvermutung (main conjecture) says this embedding is essentially unique, meaning the causet determines the spacetime. Malament's theorem (1977) shows causal isomorphism implies conformal isometry.",
+      "diffRationale": "Hard. Requires axiomatized Lorentzian manifold (no Mathlib support). Definitions are clean but theorems need Lorentzian causality theory.",
+      "ref": "Malament (1977), Bombelli-Meyer (2004)",
+      "url": "https://en.wikipedia.org/wiki/Causal_sets",
+      "links": [
+        {
+          "title": "Malament's theorem 1977",
+          "url": "https://doi.org/10.1063/1.523436",
+          "type": "paper"
+        },
+        {
+          "title": "Bombelli & Meyer, Origin of Lorentzian geometry (2004)",
+          "url": "https://arxiv.org/abs/gr-qc/0405044",
+          "type": "paper"
+        },
+        {
+          "title": "Hauptvermutung (causal sets)",
+          "url": "https://en.wikipedia.org/wiki/Causal_sets#The_Hauptvermutung",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "id": "regge_calculus",
+      "label": "Regge Calculus",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [
+        "cdt",
+        "pregeometry_target"
+      ],
+      "blockedBy": [],
+      "desc": "Discrete general relativity on simplicial complexes \u2014 deficit angles encode curvature",
+      "relevance": "If spacetime is fundamentally discrete (It from Bit), Regge calculus is GR on that discrete substrate. Deficit angles at hinges = curvature. The Regge action S = \u03a3 A_h \u03b5_h approximates the Einstein-Hilbert action. Cheeger-Muller-Schrader (1984) proved convergence. This parallels the lattice gauge theory \u2192 continuum YM pipeline.",
+      "diffRationale": "Hard. Need simplicial complex data structures. Dihedral angle computation is non-trivial. Convergence theorem is a major result.",
+      "ref": "Regge (1961), Cheeger-Muller-Schrader (1984)",
+      "url": "https://en.wikipedia.org/wiki/Regge_calculus",
+      "links": [
+        {
+          "title": "Regge calculus (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Regge_calculus",
+          "type": "wiki"
+        },
+        {
+          "title": "Regge (1961)",
+          "url": "https://doi.org/10.1007/BF02733251",
+          "type": "paper"
+        },
+        {
+          "title": "Cheeger-Muller-Schrader (1984)",
+          "url": "https://doi.org/10.1007/BF01210832",
+          "type": "paper"
+        },
+        {
+          "title": "CDT (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Causal_dynamical_triangulation",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 2
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "id": "tensor_network",
+      "label": "Tensor Networks",
+      "phase": 6,
+      "difficulty": "medium-hard",
+      "blocks": [
+        "holographic_entropy",
+        "pregeometry_target"
+      ],
+      "blockedBy": [
+        "qd_density_operator"
+      ],
+      "desc": "MERA tensor networks, bond dimension, entanglement structure \u2014 the discrete holographic dictionary",
+      "relevance": "Swingle (2012) showed MERA tensor networks look like discrete AdS spacetime. The HaPPY code (Pastawski et al. 2015) proved a discrete Ryu-Takayanagi formula exactly. Tensor networks are the bridge between quantum information (It from Bit) and holographic spacetime (pregeometry). Bond dimension = information capacity per edge = discrete Bekenstein bound.",
+      "diffRationale": "Medium-hard. Graph theory is well-supported in Mathlib. The tensor contractions and entanglement entropy definitions need careful formalization.",
+      "ref": "Swingle (2012), Pastawski-Yoshida-Harlow-Preskill (2015)",
+      "url": "https://en.wikipedia.org/wiki/Tensor_network",
+      "links": [
+        {
+          "title": "Tensor network (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tensor_network",
+          "type": "wiki"
+        },
+        {
+          "title": "MERA (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Multiscale_entanglement_renormalization_ansatz",
+          "type": "wiki"
+        },
+        {
+          "title": "Swingle, Entanglement renormalization and holography (2012)",
+          "url": "https://arxiv.org/abs/0905.1317",
+          "type": "paper"
+        },
+        {
+          "title": "Pastawski et al., Holographic quantum error-correcting codes (2015)",
+          "url": "https://arxiv.org/abs/1503.06237",
+          "type": "paper"
+        },
+        {
+          "title": "Ryu-Takayanagi formula (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ryu%E2%80%93Takayanagi_conjecture",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 1
+    },
+    {
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
       "body": "# Born Rule from Bits\n\n> \"The Born rule is not a separate postulate \u2014 it is a consequence\n>  of the structure of quantum mechanics and the nature of probability.\"\n> \u2014 Wojciech Zurek (2005)\n\n## The Problem\n\nThe Born rule states: the probability of measuring outcome |\u03c6\u27e9 when\nthe system is in state |\u03c8\u27e9 is p = |\u27e8\u03c6|\u03c8\u27e9|\u00b2. This is usually taken\nas a POSTULATE of quantum mechanics.\n\nBut in the \"It from Bit\" framework, we want to DERIVE everything from\ncomputation. If probability is postulated, it's not \"from bit.\"\n\n## Three Approaches\n\n1. **Zurek's envariance** (2005): Environment-assisted invariance of\n   entangled states implies the Born rule through a symmetry argument.\n   The most constructive approach.\n\n2. **Deutsch-Wallace decision theory** (1999/2012): In many-worlds,\n   a rational agent must weight branches by |amplitude|\u00b2 to make\n   optimal decisions. Controversial (accused of circularity).\n\n3. **Algorithmic probability** (Solomonoff 1964 + this file): The\n   probability of measurement outcome x is proportional to the number\n   of short programs producing x. The Born rule MUST be consistent\n   with this algorithmic weighting (by Solomonoff dominance).\n\n## Main definitions\n\n* `bornProbability` \u2014 p = |\u27e8\u03c6|\u03c8\u27e9|\u00b2 (the standard Born rule)\n* `born_rule_from_algorithmic_probability` \u2014 Born rule is consistent\n  with Solomonoff prior\n\n## Connection to \"It from Bit\"\n\nThis is the DEEPEST level of \"It from Bit\":\n- Layer 1: Physics \u2192 Computation (BF gap detector)\n- Layer 2: Thermodynamics \u2192 Information (Landauer, Bekenstein)\n- Layer 3: PROBABILITY \u2192 Computation (Born rule from bits)\n\nIf the Born rule is derived from algorithmic probability, then\nALL of quantum mechanics \u2014 not just observables, but their\nPROBABILITIES \u2014 emerges from computation.\n\n## References\n\n- Zurek, W.H. (2005). \"Probabilities from Entanglement, Born's Rule\n  from Envariance.\" Phys. Rev. A 71: 052105.\n- Deutsch, D. (1999). \"Quantum Theory of Probability and Decisions.\"\n  Proc. R. Soc. A 455: 3129-3137.\n- Wallace, D. (2012). The Emergent Multiverse. OUP.\n- Carroll, S. & Sebens, C. (2014). \"Many Worlds, the Born Rule, and\n  Self-Locating Uncertainty.\" arXiv:1405.7907.\n- Gleason, A. (1957). \"Measures on the Closed Subspaces of a Hilbert\n  Space.\" Journal of Mathematics and Mechanics 6(6): 885-893.",
       "id": "born_rule_from_bits",
@@ -21166,6 +21720,45 @@
       "sorry_count": 1
     },
     {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "id": "lcqft",
+      "label": "Locally Covariant QFT",
+      "phase": 6,
+      "difficulty": "medium-hard",
+      "blocks": [
+        "pregeometry_target",
+        "jacobson_derivation"
+      ],
+      "blockedBy": [
+        "haag_kastler"
+      ],
+      "desc": "Background-independent QFT via functor Loc \u2192 Obs (Brunetti-Fredenhagen-Verch 2003)",
+      "relevance": "Haag-Kastler assumes fixed Minkowski spacetime. LCQFT replaces this with a FUNCTOR from spacetimes to algebras \u2014 the same QFT on ANY globally hyperbolic spacetime. This is the bridge between QFT (Wightman/HK) and quantum gravity (pregeometry). Recovers Haag-Kastler when the spacetime is Minkowski. Mathlib's category theory is perfect for this.",
+      "diffRationale": "Medium-hard. Mathlib has Functor, NatTrans, Category. The categorical framework is clean. The physics-specific axioms (Einstein causality, time-slice) need care.",
+      "ref": "Brunetti-Fredenhagen-Verch (2003), Fewster-Verch (2012)",
+      "url": "https://en.wikipedia.org/wiki/Local_quantum_field_theory",
+      "links": [
+        {
+          "title": "Brunetti-Fredenhagen-Verch (2003)",
+          "url": "https://arxiv.org/abs/math-ph/0112041",
+          "type": "paper"
+        },
+        {
+          "title": "Fewster-Verch, Dynamical locality (2012)",
+          "url": "https://arxiv.org/abs/1106.4785",
+          "type": "paper"
+        },
+        {
+          "title": "AQFT on curved spacetimes (nLab)",
+          "url": "https://ncatlab.org/nlab/show/AQFT+on+curved+spacetimes",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 5
+    },
+    {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
       "body": "# Osterwalder-Schrader Axioms\n\n## Research by Gemini\n\n**What it is:** The \"Euclidean\" equivalent of the Wightman axioms. By executing a Wick rotation (transforming real time $t$ to imaginary time $i\\tau$), the Minkowski spacetime becomes Euclidean. Path integrals become mathematically well-defined Gaussian measures modulo interacting parts.\n\n**Role in PhysProof:** A critical step. Establishing Yang-Mills on a lattice, taking the continuum limit, and then using the OS Reconstruction Theorem (specifically Reflection Positivity) is the standard rigorous mathematical path to defining a QFT.\n\nThe Osterwalder-Schrader (OS) axioms reformulate quantum field theory in\nEuclidean signature, replacing Minkowski time t with imaginary time tau = it.\nThis \"Wick rotation\" transforms the oscillatory unitary group e^{-iHt} into\nthe decaying contraction semigroup e^{-H*tau}, which is far better behaved\nanalytically. Nearly all rigorous constructions of interacting QFTs (phi^4 in\n2D and 3D, Gross-Neveu, etc.) work in the Euclidean framework first.\n\nThe key insight is **reflection positivity** (OS2): the Euclidean time\nreflection tau -> -tau induces a positive-semidefinite inner product on\nobservables localized in the future half-space {tau > 0}. This is the\nEuclidean substitute for Hilbert-space unitarity, and it is what makes\nthe OS reconstruction theorem possible.\n\nFor the Yang-Mills mass gap problem, the OS axioms are central: the most\npromising attack strategy is to construct the Euclidean theory via lattice\ngauge theory, prove exponential decay of correlations (the Euclidean mass\ngap), and then invoke OS reconstruction to obtain the physical Minkowski\ntheory.\n\n## The OS axioms (Osterwalder-Schrader 1973/1975)\n\n**OS0 -- Schwinger functions:** There exists a sequence of tempered\n    distributions S_n in S'(R^{4n}) (the Schwinger functions / Euclidean\n    n-point functions).\n\n**OS1 -- Euclidean covariance:** The Schwinger functions are covariant\n    under the Euclidean group E(4) = O(4) x| R^4.\n\n**OS2 -- Reflection positivity:** For test functions supported in\n    the positive-time half-space {tau > 0}, the Euclidean inner product\n    defined by the Schwinger functions is positive semi-definite.\n\n**OS3 -- Permutation symmetry:** For bosons (resp. fermions), the\n    Schwinger functions are symmetric (resp. antisymmetric) under\n    permutation of arguments.\n\n**OS4 -- Cluster decomposition:** S_n(x_1,...,x_n) -> S_k(...) S_{n-k}(...)\n    as any group of arguments is translated to spatial infinity.\n\n## Main definitions\n\n- `SchwingerFunction`    : the n-point Schwinger function S_n\n- `OSTheory`             : structure packaging the OS axioms\n- `isReflectionPositive` : the key OS2 axiom for a measure\n- `OSTheory.hasMassGap`  : mass gap as exponential decay of S_2\n\n## Sorry status\n\n`isReflectionPositive` (standalone definition) has a placeholder support condition.\nThe `OSTheory` fields all carry real mathematical content (no `True` placeholders).",
       "id": "os_axioms",
@@ -22813,6 +23406,55 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "id": "jacobson_derivation",
+      "label": "Jacobson Derivation",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "blockedBy": [
+        "bekenstein_bound",
+        "lcqft"
+      ],
+      "desc": "Einstein's field equations derived from thermodynamics \u2014 Clausius + Bekenstein + Raychaudhuri \u2192 G_\u03bc\u03bd = 8\u03c0G T_\u03bc\u03bd",
+      "relevance": "Jacobson (1995) showed Einstein's equations are an EQUATION OF STATE \u2014 they follow from applying dQ = TdS to every local Rindler horizon with the Bekenstein entropy-area law. This is the most stunning \"It from Bit\" result in gravity: GR emerges from information-theoretic assumptions. PhysProof already has the Bekenstein bound (BekensteinBound.lean) and Landauer's principle (DigitalPhysicsBootstrap.lean) \u2014 Jacobson's derivation is the missing link connecting them to gravity.",
+      "diffRationale": "Hard. The logical chain (Clausius + Unruh + Bekenstein + Raychaudhuri \u2192 Einstein) is beautiful but requires Lorentzian geometry objects not in Mathlib.",
+      "ref": "Jacobson, Phys. Rev. Lett. 75 (1995) 1260",
+      "url": "https://en.wikipedia.org/wiki/Jacobson%27s_thermodynamic_derivation",
+      "links": [
+        {
+          "title": "Jacobson (1995)",
+          "url": "https://doi.org/10.1103/PhysRevLett.75.1260",
+          "type": "paper"
+        },
+        {
+          "title": "Padmanabhan, Thermodynamical aspects of gravity (2010)",
+          "url": "https://arxiv.org/abs/0911.5004",
+          "type": "paper"
+        },
+        {
+          "title": "Verlinde, On the origin of gravity (2011)",
+          "url": "https://arxiv.org/abs/1001.0785",
+          "type": "paper"
+        },
+        {
+          "title": "Unruh effect (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Unruh_effect",
+          "type": "wiki"
+        },
+        {
+          "title": "Raychaudhuri equation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Raychaudhuri_equation",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 1
+    },
+    {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
       "body": "# Schrodinger Equation\n\nThe Schrodinger equation governs the time evolution of a quantum state:\n\n    i hbar d psi/dt = H psi\n\nwhere H is the Hamiltonian operator (self-adjoint, possibly unbounded).\n\n## Main definitions\n\n- `SchrodingerSolution` : a path psi : R -> H satisfying i hbar d psi/dt = H psi\n- `isStationaryState`   : psi(t) = e^{-iEt/hbar} phi for some energy E\n- `energyEigenvalue`    : H phi = E phi\n- `schrodinger_wavefunction` : special case for L^2(R^3) with H psi = -(hbar^2/2m) Delta psi + V psi\n\n## Sorry status\n\n`schrodinger_unitarity`, `stationary_states_orthogonal`, and `schrodinger_equation`\nare fully proven. `schrodingerWavefunction` now uses Mathlib's Laplacian\n(no more sorry). Remaining proofs (`born_rule_preserved`,\n`hydrogen_hamiltonian_selfadjoint`) are `sorry`-filled with real type signatures.",
       "id": "schrodinger",
@@ -22878,6 +23520,49 @@
           "title": "Mathlib: NormedSpace.exp",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/NormedSpace/Exponential.html",
           "type": "mathlib"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "id": "wheeler_dewitt",
+      "label": "Wheeler-DeWitt",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "blockedBy": [
+        "schrodinger"
+      ],
+      "desc": "The timeless Schr\u00f6dinger equation H\u03a8 = 0 \u2014 quantum cosmology and the problem of time",
+      "relevance": "The Wheeler-DeWitt equation H\u03a8[h_ij] = 0 is the \"Schr\u00f6dinger equation of the universe\" \u2014 but with a crucial difference: the Hamiltonian constraint H = 0 means there is NO external time evolution. Time must emerge from within. This is the quantum version of \"It from Bit\" applied to cosmology: the universe as a whole has no external clock, so time itself must be a derived (bit-emergent) concept.",
+      "diffRationale": "Hard. The equation on full superspace is infinite-dimensional. Minisuperspace reduction to FLRW gives a PDE. The problem of time is deep.",
+      "ref": "DeWitt (1967), Wheeler (1968), Hartle-Hawking (1983)",
+      "url": "https://en.wikipedia.org/wiki/Wheeler%E2%80%93DeWitt_equation",
+      "links": [
+        {
+          "title": "Wheeler-DeWitt equation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Wheeler%E2%80%93DeWitt_equation",
+          "type": "wiki"
+        },
+        {
+          "title": "Problem of time (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Problem_of_time",
+          "type": "wiki"
+        },
+        {
+          "title": "DeWitt (1967)",
+          "url": "https://doi.org/10.1103/PhysRev.160.1113",
+          "type": "paper"
+        },
+        {
+          "title": "Hartle-Hawking no-boundary proposal (1983)",
+          "url": "https://doi.org/10.1103/PhysRevD.28.2960",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -23015,6 +23700,56 @@
       "axiom_count": 2,
       "status": "blocked",
       "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "id": "holographic_entropy",
+      "label": "Holographic Entropy",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "blockedBy": [
+        "tensor_network",
+        "bekenstein_bound",
+        "qd_density_operator"
+      ],
+      "desc": "Ryu-Takayanagi formula, Bousso's covariant entropy bound, and Casini's proof from relative entropy",
+      "relevance": "The holographic principle \u2014 information scales with area, not volume \u2014 is the deepest constraint on the information content of spacetime. Ryu-Takayanagi S(A) = Area(\u03b3_A)/4G gives the entanglement entropy of a boundary region from the minimal bulk surface. Bousso's covariant bound generalizes Bekenstein to arbitrary light-sheets. Casini proved Bekenstein from relative entropy positivity. All three converge on: spacetime has FEWER bits than it appears to have.",
+      "diffRationale": "Hard. The Ryu-Takayanagi formula needs minimal surface theory. Bousso bound needs null geometry. Casini's proof is the most formalizable (uses relative entropy \u2265 0).",
+      "ref": "Ryu-Takayanagi (2006), Bousso (1999), Casini (2008)",
+      "url": "https://en.wikipedia.org/wiki/Ryu%E2%80%93Takayanagi_conjecture",
+      "links": [
+        {
+          "title": "Ryu-Takayanagi conjecture (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ryu%E2%80%93Takayanagi_conjecture",
+          "type": "wiki"
+        },
+        {
+          "title": "Bousso, Covariant entropy bound (1999)",
+          "url": "https://arxiv.org/abs/hep-th/9905177",
+          "type": "paper"
+        },
+        {
+          "title": "Casini, Relative entropy and the Bekenstein bound (2008)",
+          "url": "https://arxiv.org/abs/0903.0319",
+          "type": "paper"
+        },
+        {
+          "title": "Holographic principle (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Holographic_principle",
+          "type": "wiki"
+        },
+        {
+          "title": "AdS/CFT correspondence (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/AdS/CFT_correspondence",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
@@ -23292,6 +24027,52 @@
       "sorry_count": 3
     },
     {
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "id": "pregeometry_target",
+      "label": "Pregeometry Capstone",
+      "phase": 6,
+      "difficulty": "very-hard",
+      "blocks": [],
+      "blockedBy": [
+        "causal_set",
+        "causal_embedding",
+        "regge_calculus",
+        "tensor_network",
+        "lcqft",
+        "jacobson_derivation",
+        "wheeler_dewitt",
+        "holographic_entropy",
+        "dimensional_emergence",
+        "bell_theorem",
+        "digital_physics"
+      ],
+      "desc": "Wheeler's full program formalized: spacetime emerges from information via causal sets + holography + Jacobson thermodynamics",
+      "relevance": "The thesis of the entire pregeometry phase in one typed sorry. If It from Bit is true, then spacetime (GR) and quantum fields (QFT) are both derived from information. The Lean kernel type-checking this proof is a physical process IN the emergent spacetime WHOSE EMERGENCE the proof establishes. The deepest self-referential loop in PhysProof.",
+      "diffRationale": "Very hard. Requires connecting all pregeometry modules. The individual connections are each hard; the full thesis is beyond current physics.",
+      "ref": "Wheeler (1980, 1990), Jacobson (1995), Sorkin (2005)",
+      "url": "https://en.wikipedia.org/wiki/Pregeometry_(physics)",
+      "links": [
+        {
+          "title": "Pregeometry (physics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pregeometry_(physics)",
+          "type": "wiki"
+        },
+        {
+          "title": "Wheeler, It from Bit (1990)",
+          "url": "https://philpapers.org/rec/WHEIFB",
+          "type": "paper"
+        },
+        {
+          "title": "Digital physics (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Digital_physics",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
       "body": "# The Spectral Gap Hierarchy\n\nThis file traces the philosophical hierarchy that connects the\n[Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nto the computer verifying it:\n\n  QCD [mass gap](https://en.wikipedia.org/wiki/Mass_gap) -> stable hadrons ->\n  atoms -> crystals -> [band gap](https://en.wikipedia.org/wiki/Band_gap) ->\n  [transistors](https://en.wikipedia.org/wiki/Semiconductor) -> computation ->\n  this proof\n\nBoth the QCD mass gap and the semiconductor band gap are instances\nof `HasMassGap`. The [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))\nis the unifying concept, and its\n[undecidability](https://en.wikipedia.org/wiki/Undecidable_problem)\n([Cubitt-Perez-Garcia-Wolf](https://doi.org/10.1038/nature16059)) closes the loop.\n\n## Main results\n\n* `PhysProof.confinement_implies_stable_hadrons` -- mass gap implies stable bound states (no sorry)\n* `PhysProof.atoms_form_crystals` -- hadrons -> nuclei -> atoms -> crystals -> band gap (sorry)\n* `PhysProof.spectral_gap_hierarchy` -- the full chain from QCD to band gap\n* `PhysProof.hierarchy_meets_undecidability` -- the hierarchy exists AND the general problem is undecidable (no sorry!)\n\n## The nested self-reference\n\nThis file is verified by a computer that runs on transistors.\nTransistors work because of a [band gap](https://en.wikipedia.org/wiki/Band_gap)\n(= [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))).\nThis file proves properties about spectral gaps.\nWhether an arbitrary spectral gap exists is\n[undecidable](https://doi.org/10.1038/nature16059).\nYet this specific spectral gap (silicon's band gap) demonstrably exists\n-- the computer running this proof is evidence.\n\n## Connection to Yang-Mills\n\nThis is where the entire PhysProof architecture reveals its self-referential\nstructure. The [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\ncreates the stable matter that builds the computers that verify\n`HasMassGap`. [QCD confinement](https://en.wikipedia.org/wiki/Color_confinement)\n(mass gap ~200 MeV) produces hadrons; hadrons form nuclei; nuclei form\natoms; atoms form crystals; crystal band gaps (~1 eV) enable semiconductors;\nsemiconductors enable transistors; transistors enable Lean 4; Lean 4\nverifies `HasMassGap`. Both ends are the same predicate.",
       "id": "spectral_hierarchy",
@@ -23557,6 +24338,6 @@
     }
   ],
   "meta": {
-    "vacuous_count": 110
+    "vacuous_count": 380
   }
 }

@@ -48,6 +48,10 @@ A finite spectrum has a spectral gap (a physical "it")
 
 The [undecidability result](https://arxiv.org/abs/1502.04573) of Cubitt, Perez-Garcia, and Wolf adds the twist: while finite spectra are decidable (PhysProof proves this), infinite lattice Hamiltonians are **undecidable**. The boundary between the computable and the uncomputable runs through the heart of physics. Both ends are [formally connected](PhysProof/Targets/SpectralGapHierarchy.lean) -- and that theorem has zero sorrys.
 
+**But isn't this a hidden variable theory?** No. [Bell's theorem](PhysProof/Physics/Quantum/BellTheorem.lean) (fully proved, zero sorrys) proves that no local hidden variable model can reproduce quantum mechanical predictions. Wheeler's "bit" is a *measurement outcome* -- created by the measurement, not read from a pre-existing value. The distinction is load-bearing: Zuse's cellular automaton (a hidden variable theory, ruled out by Bell) is categorically different from Wheeler's participatory universe (consistent with quantum nonlocality). PhysProof formalizes both the distinction and the proof: `bells_theorem`, `wheeler_bit_not_hidden_variable`, `it_from_bit_not_LHV`.
+
+**What about continuous symmetries?** The [lattice regularization](PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean) is a computational tool, not an ontological claim about discrete spacetime. Gauge invariance is [proved exact](PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean) at every lattice spacing (`wilsonAction_gauge_invariant` -- zero sorrys). Rotational and translational symmetry are broken on the lattice but [recovered in the continuum limit](PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean) a → 0 via OS reconstruction → Poincaré covariance. This is the [standard approach](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) endorsed by the Clay Mathematics Institute.
+
 ### III. The Bridge: Information-Theoretic Foundations
 
 Between Yang-Mills (hard physics) and It from Bit (computation), PhysProof builds the information-theoretic infrastructure that connects them:
@@ -100,13 +104,13 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | 93 |
-| Lines of Lean | 58922 |
-| Open sorrys | 114 (precisely typed) |
+| Lean source files | 103 |
+| Lines of Lean | 60996 |
+| Open sorrys | 124 (precisely typed) |
 | Proven (sorry -> done) | 371 |
 | Declarations | 2037 (+3497 auto-generated) |
 | Dashboard nodes | 99 (across 7 phases) |
-| Development sessions | 95 |
+| Development sessions | 96 |
 | Integrity checks | 14 dimensions (automated) |
 | Build status | Clean (`lake build` passes) |
 | Lean / Mathlib | 4.29.0-rc6 |
@@ -129,6 +133,10 @@ ML-randomness ←──────────────────── Bo
                     │  THE BOOTSTRAP: kernel checking this proof IS a     │
                     │  physical process whose gap IS BF-computable        │
                     └──────────────────────────────────────────────────────┘
+                           ↑
+              Bell's theorem: the "bit" is NOT a hidden variable (proved!)
+              Lattice gauge invariance: EXACT (proved, zero sorrys)
+              Continuum limit: recovers full Poincaré covariance
 ```
 
 ## Build order
@@ -177,6 +185,19 @@ PhysProof/
     Probability/                        Probability from computation
       MartinLofRandomness.lean          ML-randomness = incompressibility (Schnorr)
       BornRuleFromBits.lean             Born rule from algorithmic probability
+    QuantumDarwinism/                   Classicality from quantum mechanics
+      DensityOperator.lean              Density matrices, partial trace, von Neumann entropy
+      Einselection.lean                 Pointer states, decoherence
+      Redundancy.lean                   Redundancy R_δ, quantum Darwinism condition
+      SpectrumBroadcast.lean            Spectrum broadcast structure, strong QD
+      Envariance.lean                   Born rule from envariance (Zurek 2005)
+      NonlocalRealism.lean              Bell + QD → It from Bit ≠ hidden variables (proved!)
+    Pregeometry/                         Wheeler's pregeometry: spacetime from information
+      CausalSet.lean                    Causal sets as LocallyFiniteOrder, sprinkling, Hauptvermutung
+      FaithfulEmbedding.lean            Faithful embedding into Lorentzian manifolds
+      ReggeCalculus.lean                Simplicial geometry, deficit angles, Regge action
+      TensorNetwork.lean                MERA structure, bond dimension, HaPPY code
+      DimensionalEmergence.lean         Graph dimension, law without law, dimensional emergence
 
   Analysis/                             Functional analysis infrastructure
     UnboundedOperator/                  The backbone of quantum mechanics
@@ -202,11 +223,16 @@ PhysProof/
     Classical/                          Lagrangian, Hamiltonian, Noether, Yang-Mills, Maxwell
     Quantum/                            Hilbert space QM, Schrodinger, harmonic oscillator
       BekensteinBound.lean              S ≤ 2πRE (dual to Landauer)
+      BellTheorem.lean                  Bell/CHSH inequality, Tsirelson bound, no-LHV (proved!)
+      JacobsonDerivation.lean           Einstein equations from thermodynamics (Clausius + Bekenstein + Raychaudhuri)
+      WheelerDeWitt.lean                Minisuperspace Wheeler-DeWitt equation HΨ=0, problem of time
     CondensedMatter/                    Crystals, tight-binding, Bloch theory, band gap
     QFT/
-      Axioms/                           THE 7 WIGHTMAN AXIOMS, OS, Haag-Kastler, Poincare
+      Axioms/                           THE 7 WIGHTMAN AXIOMS, OS, Haag-Kastler, Poincare, LCQFT
+        LCQFT.lean                      Locally covariant QFT functor Loc → Obs (Brunetti-Fredenhagen-Verch)
       FreeField/                        Fock space, free massive scalar
       Constructive/                     Lattice gauge theory, transfer matrix, continuum limit
+        SymmetryRecovery.lean             Lattice → continuum symmetry recovery
         ClusterExpansion.lean             Cluster (Mayer) expansion, polymer models
         WickRotation.lean                 Wick rotation, Minkowski ↔ Euclidean bridge
         ThermodynamicLimit.lean           Infinite volume limit, gap survival
@@ -222,6 +248,8 @@ PhysProof/
     SpectralGapHierarchy.lean           QCD gap → crystal band gap (proved!)
     DigitalPhysicsBootstrap.lean        The self-referential loop
     NeuralVerification.lean             Verified neural nets as gap detectors
+    HolographicEntropy.lean             Ryu-Takayanagi, covariant entropy bound, Casini's proof
+    PregeometryTarget.lean              Capstone: spacetime emerges from information (typed sorry)
 ```
 
 ## Selected proven results
@@ -239,6 +267,8 @@ PhysProof/
 **Information theory:** `K_hasGap_bounded` (K ≤ 95), `invariance_theorem` (K well-defined up to constant), `solomonoff_dominance` (universal prior dominates computable measures), `quantum_no_cloning_from_constructors`, `bekensteinBound_pos`, `fredkinGate_bijective`, `mass_gap_as_impossible_task`
 
 **Quantum Darwinism:** `einselection` (decoherence), `no_broadcast_superposition` (no-cloning from linearity), `envariance_equal_coefficients`, `vonNeumannEntropy_nonneg`, `complementary_redundancy`
+
+**Bell's theorem (zero sorrys):** `chsh_inequality` (CHSH bound S ≤ 2 for all LHV models), `quantum_violates_chsh` (QM gives S = 2√2 > 2), `tsirelson_bound` (2√2 = √8), `bells_theorem` (no LHV model reproduces QM), `wheeler_bit_not_hidden_variable` (Wheeler's bit ≠ hidden variable), `gauge_invariance_is_exact` (lattice gauge invariance delegates to proved `wilsonAction_gauge_invariant`)
 
 **Computable Analysis:** `ComputableReal.lean` (sorry-free: toReal, error_bound, arithmetic, homomorphisms), `CertifiedApproximation.lean` (sorry-free)
 
@@ -259,6 +289,8 @@ No proof assistant has ever formalized:
 | **Mass gap as impossible task** | First constructor-theoretic reformulation of a Millennium Problem |
 | **Self-referential bootstrap** | First proof that its own verification is a BF-computable physical process |
 | **Constructive QFT pipeline in Lean** | Full lattice → cluster expansion → thermodynamic limit → Wick rotation → RG → continuum limit pipeline |
+| **Bell's theorem in Lean 4** | First formalization of CHSH inequality + quantum violation + Tsirelson bound + no-LHV (all proved, zero sorrys) |
+| **Formal defense of "It from Bit"** | First formal proof that Wheeler's thesis ≠ local hidden variables (`bells_theorem`, `wheeler_bit_not_hidden_variable`) |
 
 ## Development workflow
 

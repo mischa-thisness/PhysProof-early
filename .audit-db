@@ -1,16 +1,16 @@
 {
-  "generated": "2026-03-25T09:30:09.116314",
+  "generated": "2026-03-25T11:05:09.752130",
   "stats": {
-    "total_findings": 18,
+    "total_findings": 23,
     "critical": 0,
     "high": 0,
     "medium": 6,
     "weak": 0,
     "low": 0,
-    "files_audited": 90,
-    "files_with_findings": 13,
-    "files_clean": 77,
-    "integrity_avg": 88
+    "files_audited": 93,
+    "files_with_findings": 15,
+    "files_clean": 78,
+    "integrity_avg": 89
   },
   "findings": [
     {
@@ -41,10 +41,17 @@
       "declaration": "GaussianMeasure"
     },
     {
+      "severity": "high",
+      "type": "statement-bug",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 206,
+      "declaration": "constructSpectralPVM"
+    },
+    {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1550,
+      "line": 1609,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -88,6 +95,21 @@
       "declaration": "LieAlgValued2Form"
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 180,
+      "declaration": "gauge_invariance_is_exact"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 213,
+      "declaration": "wilsonAction_classical_limit"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 250,
+      "declaration": "continuum_limit_implies_poincare"
+    },
+    {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -102,10 +124,15 @@
       "declaration": "freeScalarField_twoPoint"
     },
     {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 665,
+      "declaration": "it_from_bit_not_LHV"
+    },
+    {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 569,
+      "line": 687,
       "declaration": "lattice_to_wightman"
     },
     {
@@ -576,6 +603,15 @@
       "auditDate": "2026-03-20"
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
+      "id": "nonlocal_realism",
+      "label": "Nonlocal Realism",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
       "id": "qd_redundancy",
       "label": "QD Redundancy",
@@ -932,6 +968,16 @@
       "auditDate": "2026-03-21"
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "id": "symmetry_recovery",
+      "label": "Symmetry Recovery",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-25"
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
       "id": "thermo_limit",
       "label": "Thermodynamic Limit",
@@ -1000,6 +1046,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-20"
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/BellTheorem.lean",
+      "id": "bell_theorem",
+      "label": "Bell's Theorem",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
