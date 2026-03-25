@@ -242,50 +242,100 @@ theorem K_not_computable :
   simp only [List.length] at h0 h1
   omega
 
+/-- One interpreter can **simulate** another with constant overhead.
+
+`CanSimulate U V c` means: for every program `p` that `V` accepts
+(producing some output `x`), there exists a program `q ≤ p + c` that
+`U` accepts with the same output `x`.
+
+In the standard theory, this corresponds to the existence of a "compiler"
+from V-programs to U-programs whose overhead is bounded by a constant `c`
+independent of the program being compiled.
+
+Reference: Li & Vitanyi (2019), Theorem 2.1.1 (proof structure). -/
+def CanSimulate (U V : UniversalInterpreter) (c : ℕ) : Prop :=
+  ∀ (p : ℕ) (x : List UInt8), V.eval p = some x →
+    ∃ (q : ℕ), U.eval q = some x ∧ q ≤ p + c
+
+/-- If `U` can simulate `V` with overhead `c`, then `K_U(x) ≤ K_V(x) + c`
+for every string `x` that `V` can produce.
+
+This is the core one-directional lemma underlying the invariance theorem.
+Given any V-optimal program p* (with |p*| = K_V(x)), the simulation
+produces a U-program q with |q| ≤ |p*| + c = K_V(x) + c. Since K_U(x)
+is the *minimum* over all U-programs, K_U(x) ≤ q ≤ K_V(x) + c. -/
+theorem kolmogorov_simulate_le (U V : UniversalInterpreter) (c : ℕ)
+    (hsim : CanSimulate U V c) (x : List UInt8)
+    (hV : ∃ p, V.eval p = some x) :
+    kolmogorovComplexity U x ≤ kolmogorovComplexity V x + c := by
+  -- V can produce x, so K_V(x) is defined via Nat.find
+  unfold kolmogorovComplexity
+  rw [dif_pos hV]
+  -- Let p* = Nat.find hV be the optimal V-program for x
+  set pstar := Nat.find hV with hpstar_def
+  have hpstar_spec : V.eval pstar = some x := Nat.find_spec hV
+  -- By simulation, there exists q ≤ pstar + c with U(q) = x
+  obtain ⟨q, hq_eval, hq_le⟩ := hsim pstar x hpstar_spec
+  -- U can produce x (via q), so K_U(x) is also defined via Nat.find
+  have hU : ∃ p, U.eval p = some x := ⟨q, hq_eval⟩
+  rw [dif_pos hU]
+  -- K_U(x) = Nat.find hU ≤ q (since q is a valid U-program for x)
+  have hfind_le : Nat.find hU ≤ q := Nat.find_le hq_eval
+  -- Chain: K_U(x) ≤ q ≤ pstar + c = K_V(x) + c
+  omega
+
+/-! ### Note on the domain of the invariance theorem
+
+When `V` cannot produce `x`, `K_V(x) = 0` by definition (the else branch).
+Meanwhile `K_U(x)` could be large, so `K_U(x) - K_V(x)` is unbounded.
+The invariance theorem therefore requires that both interpreters can produce
+`x` — which is automatically satisfied when both are truly universal
+(every computable string is in their range). -/
+
 /-- **Theorem 7: Invariance theorem — K is machine-independent up to a constant.**
 
-For any two universal interpreters U₁ and U₂, the Kolmogorov complexities
-they assign differ by at most a constant:
+For any two interpreters U₁, U₂ that can mutually simulate each other
+(with constants c₁₂ and c₂₁ respectively), the Kolmogorov complexities
+they assign to any string `x` that *both* can produce differ by at most
+`max(c₁₂, c₂₁)`.
 
-  |K_{U₁}(x) - K_{U₂}(x)| ≤ c_{U₁,U₂}
-
-for all x, where c depends only on U₁ and U₂ (not on x).
+The mutual simulation hypothesis is what makes an interpreter "universal":
+a truly universal Turing machine can simulate any other with constant
+overhead. Given two such universal machines, their complexities agree
+up to that constant.
 
 This is the foundational theorem of Kolmogorov complexity: the choice
 of programming language doesn't matter (up to a constant). It justifies
 using BF as our reference machine.
 
+**Proof sketch (Li & Vitanyi, Theorem 2.1.1):**
+  1. `CanSimulate U₁ U₂ c₁₂` gives `K_{U₁}(x) ≤ K_{U₂}(x) + c₁₂`
+  2. `CanSimulate U₂ U₁ c₂₁` gives `K_{U₂}(x) ≤ K_{U₁}(x) + c₂₁`
+  3. Both directions bounded by `max(c₁₂, c₂₁)`, giving `|K_{U₁}(x) - K_{U₂}(x)| ≤ c`
+
 Reference: Kolmogorov (1965); Li & Vitanyi (2019), Theorem 2.1.1.
 Reference: Solomonoff (1964), independently. -/
-theorem invariance_theorem :
-    ∀ (U₁ U₂ : UniversalInterpreter),
+theorem invariance_theorem (U₁ U₂ : UniversalInterpreter)
+    (c₁₂ : ℕ) (c₂₁ : ℕ)
+    (hsim₁₂ : CanSimulate U₁ U₂ c₁₂)
+    (hsim₂₁ : CanSimulate U₂ U₁ c₂₁) :
     ∃ (c : ℕ), ∀ (x : List UInt8),
-      -- If both complexities are finite, they differ by at most c
+      -- If both can produce x, their complexities differ by at most c
+      (∃ p, U₁.eval p = some x) →
+      (∃ p, U₂.eval p = some x) →
       ((kolmogorovComplexity U₁ x : ℤ) - kolmogorovComplexity U₂ x ≤ c) ∧
       ((kolmogorovComplexity U₂ x : ℤ) - kolmogorovComplexity U₁ x ≤ c) := by
-  sorry
-  -- SORRY STATUS: Invariance theorem — requires universality condition on interpreters
-  -- DIFFICULTY: Hard (blocked by missing universality axiom on UniversalInterpreter)
-  -- STRATEGY:
-  --   The standard proof requires each interpreter to be truly "universal" —
-  --   able to simulate any other via a constant-overhead compiler:
-  --   1. Given U₁, U₂, construct a "compiler" program p₁₂ such that
-  --      U₁(p₁₂ ∘ p) = U₂(p) for all p
-  --   2. Then K_{U₁}(x) ≤ K_{U₂}(x) + |p₁₂|
-  --   3. Symmetrically, K_{U₂}(x) ≤ K_{U₁}(x) + |p₂₁|
-  --   4. Take c = max(|p₁₂|, |p₂₁|)
-  -- BLOCKER: The current `UniversalInterpreter` structure is just
-  --   `eval : ℕ → Option (List UInt8)` with no universality axiom.
-  --   Without a way to assert that one interpreter can simulate another
-  --   (plus constant overhead), the theorem is false for arbitrary interpreters.
-  --   Counter-example: U₁ that outputs `List.replicate (n+1) 0` for program n,
-  --   U₂ that outputs nothing. Then K_{U₁}(List.replicate (N+1) 0) = N
-  --   while K_{U₂}(List.replicate (N+1) 0) = 0, and the difference N is unbounded.
-  -- FIX: Add a universality field to `UniversalInterpreter`:
-  --   `simulate : (other : UniversalInterpreter) → ∃ c, ∀ p x,
-  --      other.eval p = some x → ∃ q, eval q = some x ∧ q ≤ p + c`
-  --   Then the proof follows directly from the compiler argument.
-  -- REFERENCE: Li & Vitanyi (2019), Theorem 2.1.1
+  -- Take c = max(c₁₂, c₂₁)
+  refine ⟨max c₁₂ c₂₁, fun x hU₁ hU₂ => ?_⟩
+  constructor
+  · -- Direction 1: K_{U₁}(x) - K_{U₂}(x) ≤ c
+    have h := kolmogorov_simulate_le U₁ U₂ c₁₂ hsim₁₂ x hU₂
+    have : (c₁₂ : ℤ) ≤ max c₁₂ c₂₁ := by exact_mod_cast Nat.le_max_left c₁₂ c₂₁
+    omega
+  · -- Direction 2: K_{U₂}(x) - K_{U₁}(x) ≤ c
+    have h := kolmogorov_simulate_le U₂ U₁ c₂₁ hsim₂₁ x hU₁
+    have : (c₂₁ : ℤ) ≤ max c₁₂ c₂₁ := by exact_mod_cast Nat.le_max_right c₁₂ c₂₁
+    omega
 
 /-! ## Part IV: Bridge to It from Bit -/
 
