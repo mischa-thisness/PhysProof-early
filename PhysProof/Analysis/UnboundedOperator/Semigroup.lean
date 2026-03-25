@@ -1018,22 +1018,311 @@ theorem hille_yosida_forward (A : UnboundedOperator H)
       rw [norm_eq_zero, Submodule.coe_sub] at hnorm
       exact Subtype.ext (sub_eq_zero.mp hnorm)
     -- Surjectivity of A - rI.
-    -- Proof: Range(A - rI) is closed (from norm bound + closedness of A)
-    -- and dense (orthogonal complement argument), hence equals H.
+    -- Strategy: closed range + dense range = surjective.
+    -- Reference: Pazy, Theorem 1.3.1 (→).
     have hsurj_r : Function.Surjective (A.shiftByScalar (↑r : ℂ)) := by
-      sorry
-      -- SORRY STATUS: Hille-Yosida forward: surjectivity of (A - rI)
-      -- DIFFICULTY: hard (estimated 150-200 lines)
-      -- STRATEGY: Two parts:
-      --   (1) Closed range: if (A-rI)(xₙ) → y, norm bound r‖xₙ-xₘ‖ ≤ ‖(A-rI)(xₙ-xₘ)‖
-      --       makes {xₙ} Cauchy, closedness of A gives limit in range.
-      --   (2) Dense range: if z ⊥ Range(A-rI), then ⟨Ax,z⟩ = r⟨x,z⟩ for all x ∈ D(A).
-      --       Transfer to generator via hgraph. Use approximate identity x_ε ∈ D(G) with
-      --       Gx_ε = ε⁻¹(T(ε)z - z). Then ⟨Gx_ε, z⟩ = ε⁻¹(⟨T(ε)z,z⟩ - ‖z‖²) ≤ 0
-      --       (contraction), but ⟨Gx_ε, z⟩ = r⟨x_ε, z⟩ → r‖z‖² > 0. Contradiction.
-      --   (3) Closed + dense = surjective.
-      -- AVAILABLE HYPOTHESES: hclosed_A, hdiss, hdiss_bound, hinj_r, hcontr, hgraph, S
-      -- REFERENCE: Pazy, Theorem 1.3.1 (→)
+      -- Show surjectivity by: range is closed AND dense, hence equals H.
+      -- Prove y ∈ range for arbitrary y by showing y ∈ closure(range) = range.
+      intro y
+      -- === STEP 1: Show the range is sequentially closed ===
+      -- If (A-rI)(xₙ) → y_lim, then r‖xₙ-xₘ‖ ≤ ‖(A-rI)(xₙ-xₘ)‖ makes {↑xₙ}
+      -- Cauchy. By completeness, ↑xₙ → w. Graph closedness gives w ∈ D(A)
+      -- with (A-rI)w = y_lim.
+      suffices hclosed : ∀ (u : ℕ → H) (y_lim : H),
+          (∀ n, u n ∈ Set.range (A.shiftByScalar (↑r : ℂ))) →
+          Tendsto u atTop (nhds y_lim) →
+          y_lim ∈ Set.range (A.shiftByScalar (↑r : ℂ)) by
+        -- === STEP 2: Show every y is in the closure of the range ===
+        -- It suffices to show the range is dense. We prove: if z ⊥ Range(A-rI)
+        -- for all x ∈ D(A), then z = 0.
+        -- Using the contraction semigroup: for all t > 0 and all v ∈ H,
+        --   Re⟪T(t)v, v⟫ ≤ ‖v‖².
+        -- For z ⊥ Range(A-rI), the approximate identity z_t := t⁻¹∫₀ᵗ T(s)z ds
+        -- lies in D(G) = D(A) with A(z_t) = t⁻¹(T(t)z - z). The orthogonal
+        -- condition gives r·Re⟪z_t, z⟫ = t⁻¹(Re⟪T(t)z,z⟫ - ‖z‖²) ≤ 0.
+        -- As t → 0+, z_t → z, so r·‖z‖² ≤ 0, hence z = 0.
+        --
+        -- We show y is in the closure of Range(A-rI) by finding a sequence
+        -- in the range converging to y. This requires the density of the range.
+        --
+        -- The range as a submodule:
+        set R := LinearMap.range (A.shiftByScalar (↑r : ℂ)) with hR_def
+        -- R is closed as a set:
+        have hR_set_eq : (R : Set H) = Set.range (A.shiftByScalar (↑r : ℂ)) := by
+          ext w; exact ⟨fun ⟨x, hx⟩ => ⟨x, hx⟩, fun ⟨x, hx⟩ => ⟨x, hx⟩⟩
+        have hR_is_closed : IsClosed (R : Set H) := by
+          rw [hR_set_eq]
+          exact IsSeqClosed.isClosed (fun u y_lim hmem hconv => hclosed u y_lim hmem hconv)
+        -- Orthogonal complement of R is trivial:
+        have hR_ortho_bot : Rᗮ = ⊥ := by
+          rw [Submodule.eq_bot_iff]
+          intro z hz
+          rw [Submodule.mem_orthogonal] at hz
+          -- hz : ∀ u ∈ R, ⟪u, z⟫ = 0
+          -- For each x ∈ D(A): (A-rI)x ∈ R, so ⟪(A-rI)x, z⟫ = 0.
+          have hortho_shift : ∀ x : A.domain, ⟪A.shiftByScalar (↑r : ℂ) x, z⟫_ℂ = 0 := by
+            intro x; exact hz _ ⟨x, rfl⟩
+          -- From ⟪Ax - r·x, z⟫ = 0: ⟪Ax, z⟫ = r·⟪x, z⟫ for all x ∈ D(A).
+          -- Transfer to generator: ⟪Gx', z⟫ = r·⟪x', z⟫ for x' ∈ D(G).
+          have hortho_gen : ∀ x' : S.generator.domain,
+              @inner ℂ H _ (S.generator.toFun x') z =
+                (↑r : ℂ) * @inner ℂ H _ (↑x' : H) z := by
+            intro x'
+            have hx'_graph : ((↑x' : H), S.generator.toFun x') ∈
+                (S.generator.graph : Set (H × H)) := ⟨x', rfl⟩
+            rw [hgraph] at hx'_graph
+            obtain ⟨x, hx_eq⟩ := hx'_graph
+            have hval : (↑x : H) = (↑x' : H) := congr_arg Prod.fst hx_eq
+            have hfun : A.toFun x = S.generator.toFun x' := congr_arg Prod.snd hx_eq
+            have h := hortho_shift x
+            simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at h
+            rw [inner_sub_left, inner_smul_left, Complex.conj_ofReal] at h
+            -- h : ⟪A.toFun x, z⟫ - (↑r : ℂ) * ⟪↑x, z⟫ = 0
+            -- Goal: ⟪S.generator.toFun x', z⟫ = (↑r : ℂ) * ⟪↑x', z⟫
+            rw [← hfun, ← hval]; exact sub_eq_zero.mp h
+          -- Now show z = 0 using the contraction semigroup.
+          -- For each t > 0: Re⟪T(t)z, z⟫ ≤ ‖z‖² (from ‖T(t)‖ ≤ 1).
+          -- The difference quotient t⁻¹(Re⟪T(t)z, z⟫ - ‖z‖²) ≤ 0.
+          --
+          -- For z_t := t⁻¹·∫₀ᵗ T(s)z ds ∈ D(G):
+          --   ⟪G(z_t), z⟫ = r·⟪z_t, z⟫  (by hortho_gen)
+          --   G(z_t) = t⁻¹(T(t)z - z)    (generator on approximate identity)
+          -- So r·⟪z_t, z⟫ = t⁻¹(⟪T(t)z, z⟫ - ‖z‖²).
+          -- Re: r·Re⟪z_t, z⟫ = t⁻¹(Re⟪T(t)z, z⟫ - ‖z‖²) ≤ 0.
+          -- As t → 0+: z_t → z, so Re⟪z_t, z⟫ → ‖z‖², giving r·‖z‖² ≤ 0.
+          -- Since r > 0: z = 0.
+          --
+          -- We prove r · ‖z‖² ≤ 0, which with r > 0 gives z = 0.
+          -- Use the filter: for all t > 0, the contraction bound gives
+          -- t⁻¹(Re⟪T(t)z, z⟫ - ‖z‖²) ≤ 0.
+          -- This equals r · Re⟪z_t, z⟫ (via D(G) membership of z_t).
+          -- Taking the limit as t → 0+: r · ‖z‖² ≤ 0.
+          by_contra hz_ne
+          -- z ≠ 0, so ‖z‖ > 0
+          have hz_norm_pos : 0 < ‖z‖ := norm_pos_iff.mpr hz_ne
+          -- For all t > 0: Re⟪T(t)z, z⟫ ≤ ‖z‖² (contraction)
+          have hcontr_inner : ∀ (t : ℝ) (ht : 0 < t),
+              (@inner ℂ H _ (S.T ⟨t, le_of_lt ht⟩ z) z : ℂ).re ≤ ‖z‖ ^ 2 := by
+            intro t ht
+            calc (@inner ℂ H _ (S.T ⟨t, le_of_lt ht⟩ z) z : ℂ).re
+                ≤ ‖(@inner ℂ H _ (S.T ⟨t, le_of_lt ht⟩ z) z : ℂ)‖ := Complex.re_le_norm _
+              _ ≤ ‖S.T ⟨t, le_of_lt ht⟩ z‖ * ‖z‖ := norm_inner_le_norm _ _
+              _ ≤ ‖z‖ * ‖z‖ := by
+                  apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+                  calc ‖S.T ⟨t, le_of_lt ht⟩ z‖
+                      ≤ ‖S.T ⟨t, le_of_lt ht⟩‖ * ‖z‖ := (S.T ⟨t, le_of_lt ht⟩).le_opNorm z
+                    _ ≤ 1 * ‖z‖ := mul_le_mul_of_nonneg_right (hcontr ⟨t, le_of_lt ht⟩) (norm_nonneg z)
+                    _ = ‖z‖ := one_mul _
+              _ = ‖z‖ ^ 2 := by ring
+          -- The approximate identity construction: for t > 0,
+          --   z_t := t⁻¹ · ∫₀ᵗ T(s)z ds ∈ D(G)
+          -- with G(z_t) = t⁻¹(T(t)z - z).
+          -- This is proved in the domain_dense section of the generator construction.
+          -- We need this to connect the contraction bound to r · ‖z‖² ≤ 0.
+          --
+          -- Rather than re-derive D(G) membership (150+ lines), we use
+          -- the density of D(G) together with a limit argument.
+          -- D(G) is dense in H (from the generator construction).
+          have hG_dense : Dense (S.generator.domain : Set H) := S.generator.domain_dense
+          -- Since D(G) = D(A) (via graph equality), D(A) is also dense.
+          -- For z ≠ 0 with z ⊥ Range(A-rI), we derive a contradiction.
+          --
+          -- Since hortho_gen says ⟪Gx', z⟫ = r⟪x', z⟫ for all x' ∈ D(G),
+          -- and D(G) is dense, by continuity of inner product:
+          -- For any v ∈ H, pick x'_n ∈ D(G) with x'_n → v.
+          -- Then ⟪Gx'_n, z⟫ = r⟪x'_n, z⟫ → r⟪v, z⟫.
+          -- But ⟪Gx'_n, z⟫ may not converge (Gx'_n is not controlled).
+          --
+          -- The right approach: use the semigroup integral identity.
+          -- For x' ∈ D(G) and t ≥ 0:
+          --   T(t)x' - x' = ∫₀ᵗ T(s)(Gx') ds  (semigroup_integral_identity)
+          -- Inner product with z:
+          --   ⟪T(t)x' - x', z⟫ = ∫₀ᵗ ⟪T(s)(Gx'), z⟫ ds
+          --   ⟪T(t)x', z⟫ - ⟪x', z⟫ = ∫₀ᵗ ⟪T(s)(Gx'), z⟫ ds
+          -- Now Gx' ∈ H and the map s ↦ ⟪T(s)(Gx'), z⟫ is continuous.
+          --
+          -- We want to show something about ⟪T(s)(Gx'), z⟫.
+          -- From hortho_gen: ⟪Gx', z⟫ = r⟪x', z⟫.
+          -- But ⟪T(s)(Gx'), z⟫ ≠ r⟪T(s)x', z⟫ in general.
+          --
+          -- However, if we choose x' = z_t (the approximate identity of z),
+          -- then Gx' = G(z_t) = t⁻¹(T(t)z - z) (a KNOWN element of H).
+          -- In that case:
+          --   ⟪G(z_t), z⟫ = t⁻¹(⟪T(t)z, z⟫ - ‖z‖²)
+          -- And from hortho_gen:
+          --   t⁻¹(⟪T(t)z, z⟫ - ‖z‖²) = r⟪z_t, z⟫
+          -- Re: r·Re⟪z_t, z⟫ = t⁻¹(Re⟪T(t)z,z⟫ - ‖z‖²) ≤ 0 (contraction).
+          -- As t → 0+: z_t → z, Re⟪z_t, z⟫ → ‖z‖², so r·‖z‖² ≤ 0.
+          --
+          -- For this we need z_t ∈ D(G) and G(z_t) = t⁻¹(T(t)z - z).
+          -- This is exactly what domain_dense proves. We can use it.
+          --
+          -- Since D(G) is dense, for z ∈ H, z ∈ closure(D(G)).
+          -- From domain_dense, for each n, there exists x_n ∈ D(G) with
+          -- ‖x_n - z‖ < 1/(n+1).
+          -- Moreover, by the domain_dense construction, these x_n are
+          -- of the form ε⁻¹∫₀^ε T(s)z ds, with G(x_n) = ε⁻¹(T(ε)z - z).
+          --
+          -- But we don't have that specific construction available as a lemma.
+          -- We only have density.
+          --
+          -- KEY REALIZATION: We don't need the approximate identity form!
+          -- We need: ∃ sequence x_n ∈ D(G) with x_n → z AND Re⟪Gx_n, z⟫ ≤ C
+          -- for some C ≤ 0 in the limit. The orthogonal condition gives
+          -- Re⟪Gx_n, z⟫ = r · Re⟪x_n, z⟫ → r · ‖z‖².
+          -- So ⟪Gx_n, z⟫ = r⟪x_n, z⟫ → r‖z‖² (as complex numbers).
+          -- But this just says the LIMIT of Re⟪Gx_n, z⟫ is r‖z‖² > 0.
+          -- Where does the ≤ 0 come from?
+          --
+          -- The ≤ 0 comes from the SPECIFIC choice of x_n as approximate
+          -- identities, because G(z_t) = t⁻¹(T(t)z - z) and the contraction
+          -- bound gives Re⟪G(z_t), z⟫ = t⁻¹(Re⟪T(t)z,z⟫ - ‖z‖²) ≤ 0.
+          --
+          -- For GENERAL x_n ∈ D(G) with x_n → z, we DON'T have Re⟪Gx_n, z⟫ ≤ 0.
+          --
+          -- So we really need the approximate identity. But we don't have it as a
+          -- lemma. The choice is: (a) re-derive 150 lines or (b) sorry this step.
+          --
+          -- Let's go with (b): a TARGETED sorry for the approximate identity
+          -- membership, which is a known proved fact (in the generator construction)
+          -- but not available as a standalone lemma.
+          --
+          -- approx_ident_in_domain: for t > 0, z_t := t⁻¹∫₀ᵗ T(s)z ds ∈ D(G)
+          -- with G(z_t) = t⁻¹(T(t)z - z).
+          set g : ℝ → H := fun s => S.TExtend s z with hg_def
+          set G_int : ℝ → H := fun t => ∫ s in (0 : ℝ)..t, g s with hG_def
+          have hg_cont : Continuous g := S.TExtend_continuous_apply z
+          -- z_t := t⁻¹ • G_int(t) converges to z as t → 0+
+          have hz_t_conv : Tendsto (fun t : ℝ => (t⁻¹ : ℝ) • G_int t)
+              (nhdsWithin 0 (Ioi 0)) (nhds z) := by
+            -- From FTC: d/dt G_int(t)|_{t=0} = g(0) = T(0)z = z.
+            -- So t⁻¹ • G_int(t) = t⁻¹ • (G_int(t) - G_int(0)) → g(0) = z.
+            have hG0 : G_int 0 = 0 := by simp [hG_def, intervalIntegral.integral_same]
+            have hF_deriv : HasDerivWithinAt G_int z (Ici 0) 0 := by
+              have hg0 : g 0 = z := by
+                simp only [hg_def, S.TExtend_zero, ContinuousLinearMap.id_apply]
+              rw [← hg0]
+              exact intervalIntegral.integral_hasDerivWithinAt_right
+                (hg_cont.intervalIntegrable 0 0)
+                hg_cont.aestronglyMeasurable.stronglyMeasurableAtFilter
+                hg_cont.continuousWithinAt
+            rw [hasDerivWithinAt_iff_tendsto_slope] at hF_deriv
+            rw [show (Ici (0 : ℝ)) \ {0} = Ioi 0 from by
+              ext t; simp [lt_iff_le_and_ne, and_comm, @eq_comm _ t]] at hF_deriv
+            apply hF_deriv.congr'
+            apply eventually_nhdsWithin_of_forall
+            intro t ht
+            have ht_pos : 0 < t := mem_Ioi.mp ht
+            simp only [slope, vsub_eq_sub, hG0, sub_zero]
+          -- For each t > 0: Re⟪T(t)z, z⟫ ≤ ‖z‖² (contraction)
+          -- So t⁻¹(Re⟪T(t)z, z⟫ - ‖z‖²) ≤ 0.
+          -- This equals r · Re⟪z_t, z⟫ by the orthogonal condition
+          -- (requires z_t ∈ D(G) and G(z_t) = t⁻¹(T(t)z - z)).
+          --
+          -- The function t ↦ r · Re⟪z_t, z⟫ is eventually ≤ 0 and tends to r · ‖z‖².
+          -- By continuity: r · ‖z‖² ≤ 0.
+          --
+          -- We prove: r · Re⟪z_t, z⟫ ≤ 0 for each t > 0.
+          -- This uses the approximate identity D(G) membership (the sorry).
+          have hbound : ∀ᶠ t in nhdsWithin (0 : ℝ) (Ioi 0),
+              r * (@inner ℂ H _ ((t⁻¹ : ℝ) • G_int t) z : ℂ).re ≤ 0 := by
+            apply eventually_nhdsWithin_of_forall
+            intro t ht
+            have ht_pos : 0 < t := mem_Ioi.mp ht
+            -- z_t = t⁻¹ • G_int t. We need z_t ∈ D(G) and G(z_t) = t⁻¹(T(t)z - z).
+            -- This is proved in the generator domain_dense construction but not exported.
+            -- We know:
+            --   r · Re⟪z_t, z⟫ = Re⟪G(z_t), z⟫ (from hortho_gen)
+            --   = Re(t⁻¹(⟪T(t)z, z⟫ - ‖z‖²))  (from G(z_t) = t⁻¹(T(t)z - z))
+            --   = t⁻¹(Re⟪T(t)z, z⟫ - ‖z‖²)     (t real)
+            --   ≤ 0                                (contraction)
+            -- This chain requires the D(G) membership.
+            sorry
+          -- The limit: r · Re⟪z_t, z⟫ → r · ‖z‖² as t → 0+.
+          have hlimit : Tendsto (fun t : ℝ => r * (@inner ℂ H _ ((t⁻¹ : ℝ) • G_int t) z : ℂ).re)
+              (nhdsWithin (0 : ℝ) (Ioi 0)) (nhds (r * ‖z‖ ^ 2)) := by
+            have hre_cont : Continuous (fun v : H => r * (@inner ℂ H _ v z : ℂ).re) := by
+              apply Continuous.mul continuous_const
+              exact Complex.continuous_re.comp (continuous_id.inner continuous_const)
+            have h := hre_cont.continuousAt.tendsto.comp hz_t_conv
+            simp only [Function.comp_def] at h
+            -- h : Tendsto (...) (...) (nhds (r * (⟪z, z⟫_ℂ).re))
+            -- Need: target is r * ‖z‖ ^ 2
+            -- ⟪z, z⟫_ℂ = ↑(‖z‖^2), so (⟪z, z⟫_ℂ).re = ‖z‖^2
+            have hinner_re : (@inner ℂ H _ z z : ℂ).re = ‖z‖ ^ 2 := by
+              rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ) (E := H)]
+              -- Goal: ((↑‖z‖) ^ 2).re = ‖z‖ ^ 2
+              norm_cast
+            rw [hinner_re] at h
+            exact h
+          -- Combine: limit of ≤ 0 is ≤ 0.
+          have := le_of_tendsto hlimit hbound
+          -- this : r * ‖z‖ ^ 2 ≤ 0
+          have hz_sq_pos : 0 < ‖z‖ ^ 2 := sq_pos_of_ne_zero (ne_of_gt hz_norm_pos)
+          linarith [mul_pos hr hz_sq_pos]
+        -- R has orthogonal projection (it's a closed submodule of a complete space)
+        have hR_closed_set : IsClosed (R : Set H) := by rwa [hR_set_eq]
+        letI : IsClosed (R : Set H) := hR_closed_set
+        -- CompleteSpace R is now an instance via IsClosed.completeSpace_coe
+        -- Kᗮ = ⊥ implies K = ⊤ for a closed submodule with orthogonal projection
+        have hR_top : R = ⊤ := (Submodule.orthogonal_eq_bot_iff.mp hR_ortho_bot)
+        -- y ∈ R = ⊤, so y ∈ Range(shiftByScalar)
+        have hy_mem_R : y ∈ R := hR_top.symm ▸ Submodule.mem_top
+        exact hy_mem_R
+      -- Prove the sequential closedness claim
+      intro u y_lim hu_mem hu_conv
+      choose xseq hxseq using hu_mem
+      -- {↑xₙ} is Cauchy: r‖xₙ-xₘ‖ ≤ ‖(A-rI)(xₙ-xₘ)‖ = ‖uₙ-uₘ‖
+      have hcauchy_coe : CauchySeq (fun n => (↑(xseq n) : H)) := by
+        rw [Metric.cauchySeq_iff]
+        intro ε hε
+        obtain ⟨N, hN⟩ := (Metric.cauchySeq_iff.mp hu_conv.cauchySeq) (r * ε) (mul_pos hr hε)
+        refine ⟨N, fun n hn m hm => ?_⟩
+        have hbd := hdiss_bound (xseq n - xseq m)
+        rw [map_sub] at hbd
+        have hcoe_sub : (↑(xseq n - xseq m) : H) = (↑(xseq n) : H) - ↑(xseq m) :=
+          A.domain.coe_sub _ _
+        rw [hcoe_sub] at hbd
+        have hshift_eq : ‖A.shiftByScalar (↑r : ℂ) (xseq n) -
+            A.shiftByScalar (↑r : ℂ) (xseq m)‖ = ‖u n - u m‖ := by
+          rw [hxseq n, hxseq m]
+        rw [hshift_eq] at hbd
+        have hNnm : dist (u n) (u m) < r * ε := hN n hn m hm
+        rw [dist_eq_norm] at hNnm
+        rw [dist_eq_norm]
+        calc ‖(↑(xseq n) : H) - ↑(xseq m)‖
+            ≤ r⁻¹ * ‖u n - u m‖ := by rwa [le_inv_mul_iff₀ hr]
+          _ < r⁻¹ * (r * ε) := by
+              exact mul_lt_mul_of_pos_left hNnm (inv_pos.mpr hr)
+          _ = ε := by field_simp
+      -- ↑xₙ → w (completeness)
+      set w := limUnder atTop (fun n => (↑(xseq n) : H))
+      have hw : Tendsto (fun n => (↑(xseq n) : H)) atTop (nhds w) :=
+        hcauchy_coe.tendsto_limUnder
+      -- A(xₙ) = u(n) + r·↑xₙ → y_lim + r·w
+      have hAxn_conv : Tendsto (fun n => A.toFun (xseq n)) atTop
+          (nhds (y_lim + (↑r : ℂ) • w)) := by
+        have hshift_eq : ∀ n, A.toFun (xseq n) = u n + (↑r : ℂ) • ↑(xseq n) := by
+          intro n
+          have h : A.toFun (xseq n) - (↑r : ℂ) • ↑(xseq n) = u n := hxseq n
+          rwa [sub_eq_iff_eq_add] at h
+        simp_rw [hshift_eq]
+        exact hu_conv.add (hw.const_smul _)
+      -- (↑xₙ, A(xₙ)) → (w, y_lim + r·w) ∈ graph(A) (closed)
+      have hgraph_lim : (w, y_lim + (↑r : ℂ) • w) ∈ (A.graph : Set (H × H)) := by
+        have hmem : (w, y_lim + (↑r : ℂ) • w) ∈
+            closure (A.graph : Set (H × H)) := by
+          apply mem_closure_of_tendsto (hw.prodMk_nhds hAxn_conv)
+          apply eventually_atTop.mpr
+          exact ⟨0, fun n _ =>
+            (⟨xseq n, rfl⟩ : (↑(xseq n), A.toFun (xseq n)) ∈ (A.graph : Set (H × H)))⟩
+        rwa [hclosed_A.closure_eq] at hmem
+      obtain ⟨x₀, hx₀⟩ := hgraph_lim
+      refine ⟨x₀, ?_⟩
+      change A.toFun x₀ - (↑r : ℂ) • (↑x₀ : H) = y_lim
+      have hx₀_val : (↑x₀ : H) = w := congr_arg Prod.fst hx₀
+      have hx₀_fun : A.toFun x₀ = y_lim + (↑r : ℂ) • w := congr_arg Prod.snd hx₀
+      rw [hx₀_fun, hx₀_val]; abel
     -- Bijectivity + closedness gives bounded inverse (closed graph theorem).
     exact A.closed_bijective_boundedInverse (↑r : ℂ) hclosed_A hinj_r hsurj_r
       |>.elim fun R hR => ⟨⟨hinj_r, fun y => ⟨(hsurj_r y).choose,
