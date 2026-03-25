@@ -94,30 +94,64 @@ if [ -f .sorry-db ] && [ -n "$SORRY_DECLS" ]; then
 import json
 with open('.sorry-db') as f:
     db = json.load(f)
-# Group DB entries by decl_name
+# Build two indexes:
+#   by_full: keyed by full decl_name as stored in sorry-db
+#   by_short: keyed by last component of decl_name
 from collections import defaultdict
-by_name = defaultdict(list)
+by_full = defaultdict(list)
+by_short = defaultdict(list)
 for s in db.get('sorrys', []):
-    by_name[s.get('decl_name', '')].append(s)
+    dn = s.get('decl_name', '')
+    by_full[dn].append(s)
+    short = dn.rsplit('.', 1)[-1] if '.' in dn else dn
+    by_short[short].append(s)
 false_done = []
+seen = set()  # deduplicate
 with open('$SORRY_DECLS_FILE') as f:
     for line in f:
         d = line.strip()
         if not d: continue
+        # Strip 'PhysProof.' prefix to match sorry-db naming convention
+        qualified = d[len('PhysProof.'):] if d.startswith('PhysProof.') else d
         short = d.rsplit('.', 1)[-1] if '.' in d else d
-        # Find DB entries matching this short name
-        entries = by_name.get(short, [])
+        # Skip Lean auto-generated auxiliary declarations (_proof_N, _uniq, etc.)
+        if '._proof_' in d or '._uniq.' in d:
+            continue
+        # Strategy: try to find the EXACT sorry-db entry this kernel decl corresponds to.
+        # 1. Exact match on full qualified name (most reliable)
+        entries = by_full.get(qualified, [])
+        if entries:
+            done_entries = [e for e in entries if e.get('status') == 'done']
+            open_entries = [e for e in entries if e.get('status') == 'open']
+            # If same decl_name has both done AND open entries, the kernel sorry
+            # is from the open entry — not a false-done
+            if done_entries and not open_entries:
+                for e in done_entries:
+                    key = (e['decl_name'], e.get('file', ''))
+                    if key not in seen:
+                        seen.add(key)
+                        false_done.append(f'{e[\"decl_name\"]} ({e[\"file\"]})')
+            continue
+        # 2. Short name fallback: only if there's a UNIQUE done entry and NO open
+        #    entries with the same short name. This avoids false positives from
+        #    name collisions (e.g., BoseFockSpace.ccr vs HarmonicOscillator.ccr,
+        #    or BosonNParticleSpace.instInnerProductSpace vs BoseFockSpace.instInnerProductSpace).
+        entries = by_short.get(short, [])
         if not entries:
             continue
         done_entries = [e for e in entries if e.get('status') == 'done']
         open_entries = [e for e in entries if e.get('status') == 'open']
-        # If both done AND open entries share the same short name,
-        # the kernel sorry is from the open entry — not a false-done
-        if done_entries and open_entries:
+        # If ANY open entries share the same short name, the kernel sorry likely
+        # corresponds to one of the open entries — conservative skip
+        if open_entries:
             continue
-        # Only flag if there are done entries but NO open entries with same name
-        for e in done_entries:
-            false_done.append(f'{e[\"decl_name\"]} ({e[\"file\"]})')
+        # Only flag if there's exactly one done entry (unambiguous)
+        if len(done_entries) == 1:
+            e = done_entries[0]
+            key = (e['decl_name'], e.get('file', ''))
+            if key not in seen:
+                seen.add(key)
+                false_done.append(f'{e[\"decl_name\"]} ({e[\"file\"]})')
 if false_done:
     print(f'CRITICAL: {len(false_done)} false-done (DB=done, kernel=sorry): {false_done[:5]}')
 else:
