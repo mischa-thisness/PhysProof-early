@@ -617,11 +617,7 @@ def generate_svg(info: dict) -> str:
   <!-- Proof Orbit Ring -->
   <circle cx="{ring_cx}" cy="{ring_cy}" r="{ring_r}" fill="none"
           stroke="{primary_dim}" stroke-width="0.8"
-          style="animation: ringBreathe 5s ease-in-out infinite"/>
-  <text x="{ring_cx + ring_r + 8}" y="{ring_cy - 4}"
-        font-family="monospace" font-size="8" fill="{primary_dim}" opacity="0.5"
-        transform="rotate(90, {ring_cx + ring_r + 8}, {ring_cy - 4})"
-        >&#8730;{total_proofs} PROOFS</text>''')
+          style="animation: ringBreathe 5s ease-in-out infinite"/>''')
         # This-session dots on the ring (brighter)
         for i in range(min(proved, 20)):
             angle = (i * 360.0 / max(proved, 1)) * math.pi / 180
@@ -639,9 +635,12 @@ def generate_svg(info: dict) -> str:
     # ---- 2. Proof Constellation (center, if proofs > 0) ----
     if has_proofs:
         parts.append(f'\n  <!-- Proof Constellation -->')
-        parts.append(f'  <text x="{ring_cx}" y="{ring_cy - ring_r - 12}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="10" fill="{primary}" opacity="0.45"'
-                     f' letter-spacing="0.15em">{proved} THEOREM{"S" if proved != 1 else ""} PROVED</text>')
+        parts.append(f'  <text x="{ring_cx}" y="{ring_cy - ring_r - 18}" text-anchor="middle"'
+                     f' font-family="monospace" font-size="13" fill="{primary_bright}" opacity="0.65"'
+                     f' font-weight="600" letter-spacing="0.2em">{proved} THEOREM{"S" if proved != 1 else ""} PROVED</text>')
+        parts.append(f'  <text x="{ring_cx}" y="{ring_cy + ring_r + 18}" text-anchor="middle"'
+                     f' font-family="monospace" font-size="9" fill="{primary_dim}" opacity="0.4">'
+                     f'{total_proofs} total proofs across {info["session_num"]} sessions</text>')
         star_positions = []
         n_stars = min(proved, 16)
         # Spiral placement within the orbit ring
@@ -655,18 +654,17 @@ def generate_svg(info: dict) -> str:
 
         # Constellation lines (connect adjacent stars)
         if len(star_positions) >= 2:
-            parts.append('  <g opacity="0.12">')
+            parts.append('  <g opacity="0.2">')
             for i in range(len(star_positions) - 1):
                 x1, y1, _ = star_positions[i]
                 x2, y2, _ = star_positions[i + 1]
                 parts.append(f'    <line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"'
-                             f' stroke="{primary}" stroke-width="0.6"/>')
-            # Close the loop if 4+ stars
+                             f' stroke="{primary}" stroke-width="0.8"/>')
             if len(star_positions) >= 4:
                 x1, y1, _ = star_positions[-1]
                 x2, y2, _ = star_positions[0]
                 parts.append(f'    <line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"'
-                             f' stroke="{primary}" stroke-width="0.4"/>')
+                             f' stroke="{primary}" stroke-width="0.6"/>')
             parts.append('  </g>')
 
         # Stars
@@ -682,16 +680,17 @@ def generate_svg(info: dict) -> str:
                          f' animation-delay: -{delay:.1f}s"/>')
             parts.append(f'  <circle cx="{sx:.1f}" cy="{sy:.1f}" r="{star_r:.1f}" fill="{primary_bright}"'
                          f' opacity="0.9" filter="url(#glow3)"/>')
-            # Label (abbreviated name)
+            # Label (abbreviated name) — offset below star, alternating sides for density
             label = abbrev_name(name)
-            label_y = sy + star_r + 10
-            # Adjust label position to stay within bounds
-            label_x = max(50, min(sx, 850))
-            if label_y > 440:
-                label_y = sy - star_r - 4
-            parts.append(f'  <text x="{label_x:.1f}" y="{label_y:.1f}" text-anchor="middle"'
-                         f' font-family="monospace" font-size="9" fill="{primary}" opacity="0.55">'
-                         f'{label}</text>')
+            label_y = sy + star_r + 14
+            label_x = max(100, min(sx, 820))
+            if label_y > 430:
+                label_y = sy - star_r - 6
+            # Only label first 8 stars to avoid clutter
+            if i < 8:
+                parts.append(f'  <text x="{label_x:.1f}" y="{label_y:.1f}" text-anchor="middle"'
+                             f' font-family="monospace" font-size="10" fill="{primary_bright}" opacity="0.6"'
+                             f' font-weight="500">{label}</text>')
     else:
         # Empty sky
         parts.append(f'''
@@ -704,11 +703,9 @@ def generate_svg(info: dict) -> str:
         n_agents = min(info['agent_count'], 12)
         # Agent colors — spread around hue wheel
         parts.append(f'\n  <!-- Agent Swarm: {n_agents} agents -->')
-        parts.append(f'  <text x="{ring_cx}" y="{ring_cy + 4}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="9" fill="{accent}" opacity="0.55">&#9650; orchestrator</text>')
-        parts.append(f'  <text x="{ring_cx}" y="{ring_cy + 14}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="8" fill="{accent}" opacity="0.45">'
-                     f'{n_agents} PARALLEL AGENTS</text>')
+        parts.append(f'  <text x="{ring_cx}" y="{ring_cy + ring_r + 32}" text-anchor="middle"'
+                     f' font-family="monospace" font-size="11" fill="{accent}" opacity="0.6"'
+                     f' font-weight="600">{n_agents} PARALLEL AGENTS</text>')
 
         for i in range(n_agents):
             agent_hue = (base_hue + i * (360 / n_agents)) % 360
@@ -722,9 +719,9 @@ def generate_svg(info: dict) -> str:
             ix = ring_cx + orbit_r * math.cos(rad)
             iy = ring_cy + orbit_r * math.sin(rad)
 
-            # Trail (faint circle suggesting orbit path)
+            # Trail (orbit path)
             parts.append(f'  <circle cx="{ring_cx}" cy="{ring_cy}" r="{orbit_r}" fill="none"'
-                         f' stroke="{agent_color}" stroke-width="0.3" opacity="0.1"/>')
+                         f' stroke="{agent_color}" stroke-width="0.5" opacity="0.15" stroke-dasharray="4 4"/>')
             # Orbiting dot
             parts.append(f'  <circle cx="{ring_cx}" cy="{ring_cy}" r="3" fill="{agent_color}"'
                          f' opacity="0.85" filter="url(#glow3)"'

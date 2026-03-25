@@ -117,10 +117,6 @@
   <circle cx="470" cy="260" r="147" fill="none"
           stroke="#b7a02d" stroke-width="0.8"
           style="animation: ringBreathe 5s ease-in-out infinite"/>
-  <text x="625" y="256"
-        font-family="monospace" font-size="8" fill="#b7a02d" opacity="0.5"
-        transform="rotate(90, 625, 256)"
-        >&#8730;383 PROOFS</text>
   <circle cx="617.0" cy="260.0" r="2.5" fill="#fbe782" opacity="0.7" filter="url(#glow3)"/>
   <circle cx="323.0" cy="260.0" r="2.5" fill="#fbe782" opacity="0.7" filter="url(#glow3)"/>
   <circle cx="573.6" cy="155.7" r="1.2" fill="#b7a02d" opacity="0.3"/>
@@ -137,31 +133,31 @@
   <circle cx="590.0" cy="175.1" r="1.2" fill="#b7a02d" opacity="0.3"/>
 
   <!-- Proof Constellation -->
-  <text x="470" y="101" text-anchor="middle" font-family="monospace" font-size="10" fill="#f0d54b" opacity="0.45" letter-spacing="0.15em">2 THEOREMS PROVED</text>
-  <g opacity="0.12">
-    <line x1="551.8" y1="260.0" x2="390.8" y2="332.5" stroke="#f0d54b" stroke-width="0.6"/>
+  <text x="470" y="95" text-anchor="middle" font-family="monospace" font-size="13" fill="#fbe782" opacity="0.65" font-weight="600" letter-spacing="0.2em">2 THEOREMS PROVED</text>
+  <text x="470" y="425" text-anchor="middle" font-family="monospace" font-size="9" fill="#b7a02d" opacity="0.4">383 total proofs across 98 sessions</text>
+  <g opacity="0.2">
+    <line x1="551.8" y1="260.0" x2="390.8" y2="332.5" stroke="#f0d54b" stroke-width="0.8"/>
   </g>
   <circle cx="551.8" cy="260.0" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 4.9s ease-in-out infinite; animation-delay: -0.0s"/>
   <circle cx="551.8" cy="260.0" r="4.0" fill="#fbe782" opacity="0.9" filter="url(#glow3)"/>
-  <text x="551.8" y="274.0" text-anchor="middle" font-family="monospace" font-size="9" fill="#f0d54b" opacity="0.55">center_fini.</text>
+  <text x="551.8" y="278.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#fbe782" opacity="0.6" font-weight="500">center_fini.</text>
   <circle cx="390.8" cy="332.5" r="12" fill="url(#starGlow)" filter="url(#glow5)" style="animation: starPulse 4.6s ease-in-out infinite; animation-delay: -1.3s"/>
   <circle cx="390.8" cy="332.5" r="4.0" fill="#fbe782" opacity="0.9" filter="url(#glow3)"/>
-  <text x="390.8" y="346.5" text-anchor="middle" font-family="monospace" font-size="9" fill="#f0d54b" opacity="0.55">push_eq</text>
+  <text x="390.8" y="350.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#fbe782" opacity="0.6" font-weight="500">push_eq</text>
 
   <!-- Agent Swarm: 6 agents -->
-  <text x="470" y="264" text-anchor="middle" font-family="monospace" font-size="9" fill="#44ff88" opacity="0.55">&#9650; orchestrator</text>
-  <text x="470" y="274" text-anchor="middle" font-family="monospace" font-size="8" fill="#44ff88" opacity="0.45">6 PARALLEL AGENTS</text>
-  <circle cx="470" cy="260" r="30" fill="none" stroke="#eacf47" stroke-width="0.3" opacity="0.1"/>
+  <text x="470" y="439" text-anchor="middle" font-family="monospace" font-size="11" fill="#44ff88" opacity="0.6" font-weight="600">6 PARALLEL AGENTS</text>
+  <circle cx="470" cy="260" r="30" fill="none" stroke="#eacf47" stroke-width="0.5" opacity="0.15" stroke-dasharray="4 4"/>
   <circle cx="470" cy="260" r="3" fill="#eacf47" opacity="0.85" filter="url(#glow3)" style="animation: orbit0 8.0s linear infinite"/>
-  <circle cx="470" cy="260" r="38" fill="none" stroke="#62ea47" stroke-width="0.3" opacity="0.1"/>
+  <circle cx="470" cy="260" r="38" fill="none" stroke="#62ea47" stroke-width="0.5" opacity="0.15" stroke-dasharray="4 4"/>
   <circle cx="470" cy="260" r="3" fill="#62ea47" opacity="0.85" filter="url(#glow3)" style="animation: orbit1 9.5s linear infinite"/>
-  <circle cx="470" cy="260" r="46" fill="none" stroke="#47eacf" stroke-width="0.3" opacity="0.1"/>
+  <circle cx="470" cy="260" r="46" fill="none" stroke="#47eacf" stroke-width="0.5" opacity="0.15" stroke-dasharray="4 4"/>
   <circle cx="470" cy="260" r="3" fill="#47eacf" opacity="0.85" filter="url(#glow3)" style="animation: orbit2 11.0s linear infinite"/>
-  <circle cx="470" cy="260" r="54" fill="none" stroke="#4762ea" stroke-width="0.3" opacity="0.1"/>
+  <circle cx="470" cy="260" r="54" fill="none" stroke="#4762ea" stroke-width="0.5" opacity="0.15" stroke-dasharray="4 4"/>
   <circle cx="470" cy="260" r="3" fill="#4762ea" opacity="0.85" filter="url(#glow3)" style="animation: orbit3 12.5s linear infinite"/>
-  <circle cx="470" cy="260" r="62" fill="none" stroke="#cf47ea" stroke-width="0.3" opacity="0.1"/>
+  <circle cx="470" cy="260" r="62" fill="none" stroke="#cf47ea" stroke-width="0.5" opacity="0.15" stroke-dasharray="4 4"/>
   <circle cx="470" cy="260" r="3" fill="#cf47ea" opacity="0.85" filter="url(#glow3)" style="animation: orbit4 14.0s linear infinite"/>
-  <circle cx="470" cy="260" r="70" fill="none" stroke="#ea4762" stroke-width="0.3" opacity="0.1"/>
+  <circle cx="470" cy="260" r="70" fill="none" stroke="#ea4762" stroke-width="0.5" opacity="0.15" stroke-dasharray="4 4"/>
   <circle cx="470" cy="260" r="3" fill="#ea4762" opacity="0.85" filter="url(#glow3)" style="animation: orbit5 15.5s linear infinite"/>
 
   <!-- Token Rain -->
