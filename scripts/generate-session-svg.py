@@ -228,9 +228,9 @@ def generate_svg(info: dict) -> str:
       @keyframes textGlow {{ 0%,100% {{ opacity:0.55 }} 50% {{ opacity:0.3 }} }}
       @keyframes waveOsc {{ 0%,100% {{ transform:translateY(0) }} 25% {{ transform:translateY(-4px) }}
         75% {{ transform:translateY(3px) }} }}
-      .popup-trigger:hover + .popup-box {{ opacity: 1; pointer-events: auto; }}
-      .popup-box {{ opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }}
-      .popup-trigger {{ cursor: pointer; }}
+      .svg-popup {{ opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }}
+      .svg-popup.show {{ opacity: 1; pointer-events: auto; }}
+      .svg-popup-btn {{ cursor: pointer; }}
     </style>
   </defs>
 
@@ -358,12 +358,13 @@ def generate_svg(info: dict) -> str:
     {info['proved_count']} theorems this session
   </text>
 
-  <!-- Interactive popup explainer (hover "?" to show) -->
-  <g class="popup-trigger" transform="translate(862, 472)">
-    <circle cx="0" cy="0" r="12" fill="#10122a" stroke="{accent}" stroke-width="1.5" opacity="0.85"/>
-    <text x="0" y="5" text-anchor="middle" font-family="serif" font-size="14" fill="{accent}" font-weight="bold">?</text>
+  <!-- Interactive popup explainer (click "?" to show, click popup to dismiss) -->
+  <g class="svg-popup-btn" onclick="var p=this.parentNode.querySelector('.svg-popup');p.classList.toggle('show')" transform="translate(862, 472)">
+    <circle cx="0" cy="0" r="14" fill="#10122a" stroke="{accent}" stroke-width="1.5" opacity="0.85"/>
+    <circle cx="0" cy="0" r="14" fill="none" stroke="{accent}" stroke-width="4" opacity="0.15" filter="url(#glow5)"/>
+    <text x="0" y="5" text-anchor="middle" font-family="serif" font-size="15" fill="{accent}" font-weight="bold">?</text>
   </g>
-  <g class="popup-box" transform="translate(450, 250)">
+  <g class="svg-popup" transform="translate(450, 250)" onclick="this.classList.remove('show')">
     <rect x="-195" y="-115" width="390" height="230" rx="12" fill="#0a0c1e" stroke="{accent}" stroke-width="1" opacity="0.95"/>
     <rect x="-191" y="-111" width="382" height="222" rx="10" fill="none" stroke="{primary}" stroke-width="0.5" opacity="0.25"/>''')
 
