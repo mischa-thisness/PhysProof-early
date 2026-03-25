@@ -76,13 +76,16 @@ noncomputable def RatHermitian.toRealMatrix {n : ℕ} (H : RatHermitian n) :
     conjugation is trivial on ℝ). This follows from H.sym. -/
 theorem RatHermitian.isHermitian {n : ℕ} (H : RatHermitian n) :
     (Matrix.IsHermitian (H.toRealMatrix.map (fun r => (r : ℂ)))) := by
-  sorry
-  -- SORRY STATUS: RatHermitian → IsHermitian
-  -- DIFFICULTY: Easy (symmetry transfer through cast chain)
-  -- STRATEGY: H.sym gives entries i j = entries j i. Cast ℚ → ℝ → ℂ preserves equality.
-  --   IsHermitian means Aᴴ = A, i.e., (conjTranspose A) i j = A i j.
-  --   For real entries, conj is identity, so this reduces to symmetry.
-  -- ESTIMATED EFFORT: ~15 lines of cast management
+  ext i j
+  simp only [Matrix.conjTranspose_apply, Matrix.map_apply, RatHermitian.toRealMatrix]
+  -- Goal: star ↑↑(H.entries j i) = ↑↑(H.entries i j)
+  -- The outer ↑ is ℝ → ℂ (Complex.ofReal). star on ℂ fixes reals.
+  -- Use Complex.ofReal_re/im to show star fixes the value.
+  show starRingEnd ℂ (Complex.ofReal (Rat.cast (H.entries j i))) =
+       Complex.ofReal (Rat.cast (H.entries i j))
+  rw [Complex.conj_ofReal]
+  congr 1
+  exact_mod_cast H.sym j i
 
 /-- Embed a RatHermitian into a complex Hermitian matrix (for eigenvalue computation). -/
 noncomputable def RatHermitian.toComplexMatrix {n : ℕ} (H : RatHermitian n) :
@@ -144,17 +147,15 @@ theorem RatHermitian.computableEigenvalues_agree {n : ℕ}
     For a matrix with eigenvalues λ₁ ≤ λ₂ ≤ ... ≤ λₙ, the spectral gap
     is λ₂ - λ₁ (the difference between the two smallest eigenvalues). -/
 def RatHermitian.computableSpectralGap {n : ℕ} (H : RatHermitian n)
-    (hn : 2 ≤ n) : ComputableReal := by
-  sorry
-  -- SORRY STATUS: Computable spectral gap
-  -- DIFFICULTY: Medium (given computableEigenvalues)
-  -- STRATEGY: Sort the computableEigenvalues, subtract the first from the second.
-  --   Requires ComputableReal.sub (already defined).
-  --   The sorting step needs a computable comparison on ComputableReals,
-  --   which is semidecidable — but for finitely many algebraic numbers,
-  --   we can compare by isolating root intervals until they're disjoint.
-  -- DEPENDS ON: computableEigenvalues, ComputableReal.sub
-  -- ESTIMATED EFFORT: ~40 lines
+    (hn : 2 ≤ n) : ComputableReal :=
+  -- Assumes computableEigenvalues returns eigenvalues in sorted order
+  -- (smallest first), as is standard for Hermitian matrices.
+  -- The gap is λ₂ - λ₁ (second minus first eigenvalue).
+  -- NOTE: This definition is honest but inherits contagion from
+  -- computableEigenvalues (which is sorry'd). Once computableEigenvalues
+  -- is proved with sorted output, this definition is correct as-is.
+  let eigs := H.computableEigenvalues (by omega)
+  eigs ⟨1, by omega⟩ - eigs ⟨0, by omega⟩
 
 /-! ### Connection to BF gap detector -/
 
@@ -183,7 +184,7 @@ def RatHermitian.toFiniteSpectrum {n : ℕ} (H : RatHermitian n) (scale : ℕ) :
     If the RatHermitian has a spectral gap Δ and the scale is large
     enough (scale > 2/Δ), then `hasGap` returns true on the
     discretized spectrum. -/
-@[nolint vacuousDecl]  -- placeholder: True conclusion will be strengthened when computableEigenvalues is proved
+@[nolint vacuousDecl] -- placeholder: True conclusion will be strengthened when computableEigenvalues is proved
 theorem RatHermitian.gapDetector_agrees {n : ℕ} (H : RatHermitian n)
     (hn : 2 ≤ n) (Δ : ℚ) (_hΔ : 0 < Δ) (scale : ℕ) (_hscale : 2 / Δ < ↑scale) :
     -- If the true spectral gap is ≥ Δ, and the scale resolves the gap,
@@ -214,7 +215,7 @@ theorem RatHermitian.gapDetector_agrees {n : ℕ} (H : RatHermitian n)
 
     Truncating to an N-dimensional subspace restricts the minimization,
     so μ_k(T_N) ≥ λ_k(T) for all k ≤ N. -/
-@[nolint vacuousDecl]  -- placeholder: True conclusion will be replaced with Courant-Fischer min-max
+@[nolint vacuousDecl] -- placeholder: True conclusion will be replaced with Courant-Fischer min-max
 theorem truncation_eigenvalue_upper_bound
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (_T : H →L[ℂ] H) (_hsa : IsSelfAdjoint _T)
