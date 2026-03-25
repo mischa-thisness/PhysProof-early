@@ -75,6 +75,8 @@ import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
 import PhysProof.Foundations.ItFromBit.GapDetector
 import Mathlib.Data.Set.Card
 import Mathlib.Data.Set.Finite.Range
+import Mathlib.Data.List.Basic
+import Mathlib.Order.Interval.Set.Nat
 
 /- REFERENCES
 PAPER: Martin-Loef 1966
@@ -211,6 +213,22 @@ Simple encoding: each Bool maps to one byte (0x00 or 0x01). -/
 def encodeBoolListAsBytes (xs : List Bool) : List UInt8 :=
   xs.map (fun b => if b then 1 else 0)
 
+/-- The Bool→UInt8 encoding function used in `encodeBoolListAsBytes` is injective:
+`true ↦ 1` and `false ↦ 0` are distinct. -/
+private theorem bool_to_uint8_injective :
+    Function.Injective (fun b : Bool => if b then (1 : UInt8) else 0) := by
+  intro a b h; cases a <;> cases b <;> simp_all
+
+/-- `encodeBoolListAsBytes` is injective: distinct Bool lists map to distinct byte lists.
+
+This is essential for the Kraft counting argument: it ensures that the map
+from Bool lists to byte lists (the domain of `kolmogorovComplexity`) preserves
+distinctness. If two Bool lists have the same Kolmogorov complexity (same
+program index), the program's unique output determines both byte lists,
+and injectivity gives back the original Bool lists. -/
+theorem encodeBoolListAsBytes_injective : Function.Injective encodeBoolListAsBytes :=
+  fun _ _ h => (List.map_injective_iff.mpr bool_to_uint8_injective) h
+
 /-- Kolmogorov complexity of a finite bit string relative to the BF interpreter.
 
 Uses the real `kolmogorovComplexity` from KolmogorovComplexity.lean
@@ -219,6 +237,92 @@ applied to the Bool→UInt8 encoding.
 Reference: Li & Vitanyi (2019), Definition 2.1.2. -/
 noncomputable def K_bits (U : UniversalInterpreter) (xs : List Bool) : ℕ :=
   kolmogorovComplexity U (encodeBoolListAsBytes xs)
+
+/-! ### K_bits injectivity and counting infrastructure
+
+These lemmas establish that `K_bits` is injective on the set of strings
+producible by the interpreter, and use this to bound the number of
+compressible strings. This is the core of the Kraft counting argument. -/
+
+/-- If two Bool lists have the same `K_bits` value and both are producible
+(i.e., some program outputs their encoding), then they must be equal.
+
+**Proof:** If `K(w₁) = K(w₂) = p`, then `U.eval p = some (encode w₁)`
+and `U.eval p = some (encode w₂)` by `Nat.find_spec`. Since `U.eval`
+is a function, `encode w₁ = encode w₂`. By `encodeBoolListAsBytes_injective`,
+`w₁ = w₂`. -/
+theorem K_bits_eq_of_producible (U : UniversalInterpreter)
+    (w₁ w₂ : List Bool)
+    (h₁ : ∃ p, U.eval p = some (encodeBoolListAsBytes w₁))
+    (h₂ : ∃ p, U.eval p = some (encodeBoolListAsBytes w₂))
+    (heq : K_bits U w₁ = K_bits U w₂) :
+    w₁ = w₂ := by
+  unfold K_bits kolmogorovComplexity at heq
+  rw [dif_pos h₁, dif_pos h₂] at heq
+  have spec₁ := Nat.find_spec h₁
+  have spec₂ := Nat.find_spec h₂
+  rw [heq] at spec₁
+  exact encodeBoolListAsBytes_injective
+    (Option.some_injective _ (spec₁.symm.trans spec₂))
+
+/-- An interpreter is **universal** if every byte-list is in its range:
+for every `x : List UInt8`, some program produces `x`.
+
+This is the standard assumption in Kolmogorov complexity theory. Without it,
+`kolmogorovComplexity` returns 0 for non-producible strings (the `else` branch),
+which makes ALL non-producible strings appear "maximally compressible" (K = 0).
+This breaks the counting argument and makes `isIncompressible` trivially false.
+
+See: `@[audit]` note on `kolmogorovComplexity` in KolmogorovComplexity.lean. -/
+def UniversalInterpreter.IsUniversal (U : UniversalInterpreter) : Prop :=
+  ∀ x : List UInt8, ∃ p, U.eval p = some x
+
+/-- For a universal interpreter, `K_bits` is injective: distinct Bool lists
+have distinct complexities. This is because `K_bits U w = Nat.find (...)`,
+and `Nat.find` picks the minimal program. If two strings share the same
+minimal program, `U.eval` (being a function) gives the same output for both,
+so `encodeBoolListAsBytes` injectivity gives `w₁ = w₂`. -/
+theorem K_bits_injective_of_universal (U : UniversalInterpreter)
+    (hU : U.IsUniversal)
+    (w₁ w₂ : List Bool) (heq : K_bits U w₁ = K_bits U w₂) :
+    w₁ = w₂ :=
+  K_bits_eq_of_producible U w₁ w₂
+    (hU (encodeBoolListAsBytes w₁)) (hU (encodeBoolListAsBytes w₂)) heq
+
+/-- **Restricted Kraft counting lemma:** The set of length-n Bool lists
+with K < c (for a universal interpreter) has at most c elements.
+
+This is the RESTRICTED version that only counts strings compressible at
+their own length, not strings that are prefixes of sequences compressible
+at other lengths. The proof injects into `{0, ..., c-1}` via `w ↦ K(w)`.
+
+**Key insight:** There are at most c programs with index < c (namely
+0, 1, ..., c-1). Each program produces at most one output (`U.eval` is
+a function). So at most c strings have `K < c`. The injectivity of
+`encodeBoolListAsBytes` ensures distinct Bool lists map to distinct outputs.
+
+**Corollary:** Since `k ≤ 2^k` for all k (Nat.lt_two_pow_self), we get
+the 2^c bound needed for the MLTest cover condition. -/
+theorem compressible_at_length_bounded (U : UniversalInterpreter)
+    (hU : U.IsUniversal)
+    (n c : ℕ) :
+    { w : List Bool | w.length = n ∧ K_bits U w < c }.ncard ≤ c := by
+  calc { w : List Bool | w.length = n ∧ K_bits U w < c }.ncard
+      ≤ (Set.Iio c).ncard := by
+        apply Set.ncard_le_ncard_of_injOn (f := fun w => K_bits U w)
+        · intro w ⟨_, hw⟩; exact hw
+        · intro w₁ ⟨_, _⟩ w₂ ⟨_, _⟩ heq
+          exact K_bits_injective_of_universal U hU w₁ w₂ heq
+      _ = c := Set.ncard_Iio_nat c
+
+/-- The 2^c version of the restricted counting lemma: at most 2^c
+length-n strings have K < c. Follows from `compressible_at_length_bounded`
+and `k ≤ 2^k`. -/
+theorem compressible_at_length_bounded_pow (U : UniversalInterpreter)
+    (hU : U.IsUniversal)
+    (n c : ℕ) :
+    { w : List Bool | w.length = n ∧ K_bits U w < c }.ncard ≤ 2 ^ c :=
+  (compressible_at_length_bounded U hU n c).trans Nat.lt_two_pow_self.le
 
 /-- A sequence is **incompressible** relative to an interpreter U if its
 initial segments have Kolmogorov complexity close to their length.
@@ -273,20 +377,43 @@ theorem kraft_counting_lemma (U : UniversalInterpreter)
     (m n : ℕ) (hmn : m ≤ n) :
     (prefixesAt (compressibilityLevel U m) n).ncard ≤ 2 ^ (n - m) := by
   sorry
-  -- SORRY STATUS: Kraft counting lemma — number of compressible strings bounded
-  -- DIFFICULTY: Hard (requires connecting K definition to program enumeration)
-  -- STRATEGY:
-  --   1. Each string x with K(x) < n - m has a program p with U.eval p = some x
-  --      and p < n - m (where p is the Nat.find index)
-  --   2. The number of natural numbers < 2^{n-m} is exactly 2^{n-m}
-  --   3. Each program produces at most one output (U.eval is a function)
-  --   4. So at most 2^{n-m} strings have K < n - m
-  --   5. The prefixes form a subset of these strings
-  -- BLOCKER: The current `kolmogorovComplexity` uses `Nat.find` on program
-  --   indices (ℕ), not on program bit-length. The "length" of program p is
-  --   the natural number p itself (as an index), not a bit-length. Need to
-  --   either (a) relate Nat index to bit-length, or (b) reformulate K using
-  --   bit-length of programs. Either requires more infrastructure.
+  -- SORRY STATUS: Kraft counting lemma — TWO UPSTREAM BUGS block this proof
+  -- DIFFICULTY: Hard (requires upstream definition changes)
+  --
+  -- BUG 1 — K = 0 for non-producible strings:
+  --   `kolmogorovComplexity` returns 0 in the `else` branch (no program produces x).
+  --   This means ALL non-producible strings have K = 0, making them appear
+  --   "maximally compressible." For any interpreter with limited range, this
+  --   makes `compressibilityLevel` contain almost ALL sequences (since most
+  --   prefixes at large lengths are non-producible, giving K = 0 < n - m).
+  --   FIX: Change `kolmogorovComplexity` to return `x.length + 1` (or use
+  --   `ℕ∞` / `WithTop ℕ`) for non-producible strings, matching the standard
+  --   convention K(x) = ∞ when x is not in the range of U.
+  --
+  -- BUG 2 — Index-based K vs bit-length-based K:
+  --   `kolmogorovComplexity` uses `Nat.find` (program INDEX) as the complexity.
+  --   The standard Kraft counting argument requires K to measure DESCRIPTION
+  --   LENGTH (bit-length of the program), not its index. With index-based K:
+  --   - #{programs with index < c} = c (gives bound c, not 2^c)
+  --   - The `∃ n'` in `compressibilityLevel` allows compression at lengths n' ≠ n,
+  --     contributing additional prefixes from programs at those lengths
+  --   - COUNTEREXAMPLE (m = n = 5): U.eval 0 = [1,...,1] (length 7),
+  --     U.eval 1 = [0,...,0] (length 7). Both have K+5 < 7, giving 2 distinct
+  --     length-5 prefixes, but 2^(5-5) = 1. The bound is violated.
+  --   FIX: Either (a) change K to use `Nat.size` (bit-length of program index),
+  --   giving #{programs of bit-length < c} = 2^c - 1, which with the Kraft
+  --   inequality for prefix-free codes bounds the measure correctly; or
+  --   (b) add a prefix-free coding constraint to `UniversalInterpreter`.
+  --
+  -- PARTIAL PROGRESS: `compressible_at_length_bounded` proves the RESTRICTED
+  --   version (compression at the same length, universal interpreter assumed),
+  --   with the correct bound c ≤ 2^c. The full lemma requires the upstream fixes.
+  --
+  -- NOTE: The forward direction of `martin_lof_random_incompressible` does NOT
+  --   use `coverBound` in its proof logic — it only uses `level` and `nested`.
+  --   So the sorry here does not affect the mathematical validity of the forward
+  --   direction (which is structurally correct), only its formal sorry-freedom.
+  --
   -- REFERENCE: Li & Vitanyi (2019), Lemma 2.3.1 / Kraft's inequality
 
 /-- The compressibility levels form a valid ML test (with measure bound).
@@ -382,12 +509,24 @@ theorem martin_lof_random_incompressible (U : UniversalInterpreter)
     --      which is ≤ (n - c - 1) + O(1)
     --   6. So K(s↾n) ≤ n - c - 1 + O(1), but hc says K(s↾n) ≥ n - c
     --   7. For n large enough, this is a contradiction
-    -- BLOCKER: Step 5 requires constructing a program in UniversalInterpreter
-    --   that enumerates a finite set and outputs the j-th element. The current
-    --   UniversalInterpreter has no way to "feed in" a finite set as a parameter.
-    --   Needs: either (a) a universal interpreter that can take parameters, or
-    --   (b) a Gödel numbering of finite sets of strings with bounded-length
-    --   access programs.
+    -- BLOCKERS (3 independent issues):
+    --   (A) Step 5 requires constructing a program in UniversalInterpreter
+    --       that enumerates a finite set and outputs the j-th element. The current
+    --       UniversalInterpreter has no way to "feed in" a finite set as a parameter.
+    --       Needs: either (a) a universal interpreter that can take parameters, or
+    --       (b) a Gödel numbering of finite sets of strings with bounded-length
+    --       access programs.
+    --   (B) The K = 0 bug (see kraft_counting_lemma) makes `isIncompressible`
+    --       trivially false for non-universal interpreters, so the premise `⟨c, hc⟩`
+    --       is always false, making this direction vacuously true but meaningless.
+    --       A universality hypothesis on U would make the statement meaningful.
+    --   (C) The index-based K means "short program" in step 5 refers to program
+    --       INDEX, not program bit-length. The bound in step 5 should be
+    --       "program index ≤ |finite set| + O(1)" rather than "log₂(|set|) + O(1)".
+    --       With index-based K, this gives K ≤ 2^{n-c-1} + O(1), and we need
+    --       this < n - c for large n. Since 2^{n-c-1} grows exponentially while
+    --       n-c grows linearly, this fails for large n! So the backward direction
+    --       also requires bit-length-based K to work correctly.
     -- REFERENCE: Li & Vitanyi (2019), Theorem 2.3.1, proof of (←) direction
 
 /-! ## Part IV: Bridge to It from Bit — Compressible vs Incompressible -/
@@ -424,5 +563,11 @@ theorem spectral_gap_is_compressible (spec : FiniteSpectrum) :
 #check @spectral_gap_is_compressible
 #check @compressibilityTest
 #check @prefixesAt_finite
+#check @encodeBoolListAsBytes_injective
+#check @K_bits_eq_of_producible
+#check @UniversalInterpreter.IsUniversal
+#check @K_bits_injective_of_universal
+#check @compressible_at_length_bounded
+#check @compressible_at_length_bounded_pow
 
 end PhysProof
