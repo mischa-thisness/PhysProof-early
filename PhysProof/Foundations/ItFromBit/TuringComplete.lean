@@ -782,6 +782,83 @@ theorem bfMultiStep_bfLeft (n : Nat) (rest : List BFInstruction) (s : BFState) :
     · simp only [s₁] at hinp; exact hinp
     · simp only [s₁] at hout; exact hout
 
+/-- Execute `bfDec n`: decrements the current cell `n` times.
+Tape content at other cells is unchanged. Pointer is unchanged. -/
+theorem bfMultiStep_bfDec (n : Nat) (rest : List BFInstruction) (s : BFState) :
+    ∃ s', BFMultiStep n (bfDec n ++ rest, s) (rest, s') ∧
+    s'.tape s.pointer = s.tape s.pointer - UInt8.ofNat n ∧
+    s'.pointer = s.pointer ∧
+    (∀ i, i ≠ s.pointer → s'.tape i = s.tape i) ∧
+    s'.inputBuf = s.inputBuf ∧ s'.outputBuf = s.outputBuf := by
+  induction n generalizing s with
+  | zero =>
+    exact ⟨s, BFMultiStep.refl _, by simp, rfl, fun _ _ => rfl, rfl, rfl⟩
+  | succ k ih =>
+    simp only [bfDec, List.replicate_succ, List.cons_append]
+    let sDec : BFState := s.write (s.current - 1)
+    have hstep : BFStep (.decrement :: bfDec k ++ rest, s)
+        (bfDec k ++ rest, sDec) :=
+      BFStep.decrement (bfDec k ++ rest) s
+    have hptrDec : sDec.pointer = s.pointer := by simp [sDec, BFState.write]
+    have hinpDec : sDec.inputBuf = s.inputBuf := by simp [sDec, BFState.write]
+    have houtDec : sDec.outputBuf = s.outputBuf := by simp [sDec, BFState.write]
+    obtain ⟨s₂, hmulti, htape, hptr, hother, hinp, hout⟩ := ih sDec
+    refine ⟨s₂, BFMultiStep.step k _ _ _ hstep hmulti, ?_, ?_, ?_, ?_, ?_⟩
+    · -- s₂.tape(s.pointer) = s.tape(s.pointer) - UInt8.ofNat (k+1)
+      rw [hptrDec] at htape; rw [htape]
+      simp only [sDec, BFState.write, BFState.current, beq_self_eq_true, ↓reduceIte]
+      -- (s.tape s.pointer - 1) - UInt8.ofNat k = s.tape s.pointer - UInt8.ofNat (k+1)
+      cases (s.tape s.pointer) with | ofBitVec av =>
+      simp only [UInt8.sub_def, UInt8.ofNat]
+      show UInt8.ofBitVec _ = UInt8.ofBitVec _; congr 1
+      show av - 1#8 - BitVec.ofNat 8 k = av - BitVec.ofNat 8 (k + 1); bv_omega
+    · exact hptr.trans hptrDec
+    · intro i hi
+      rw [hother i (by rw [hptrDec]; exact hi)]
+      -- sDec.tape i = s.tape i since i ≠ s.pointer
+      simp only [sDec, BFState.write]
+      have : (i == s.pointer) = false := by simp [beq_eq_false_iff_ne, hi]
+      simp [this]
+    · exact hinp.trans hinpDec
+    · exact hout.trans houtDec
+
+/-- Execute `bfSet v` (assumes current cell is 0): sets current cell to v.
+Actually just increments the current cell `v` times. -/
+theorem bfMultiStep_bfSet (v : Nat) (rest : List BFInstruction) (s : BFState) :
+    ∃ s', BFMultiStep v (bfSet v ++ rest, s) (rest, s') ∧
+    s'.tape s.pointer = s.tape s.pointer + UInt8.ofNat v ∧
+    s'.pointer = s.pointer ∧
+    (∀ i, i ≠ s.pointer → s'.tape i = s.tape i) ∧
+    s'.inputBuf = s.inputBuf ∧ s'.outputBuf = s.outputBuf := by
+  induction v generalizing s with
+  | zero =>
+    exact ⟨s, BFMultiStep.refl _, by simp, rfl, fun _ _ => rfl, rfl, rfl⟩
+  | succ k ih =>
+    simp only [bfSet, List.replicate_succ, List.cons_append]
+    let sInc : BFState := s.write (s.current + 1)
+    have hstep : BFStep (.increment :: bfSet k ++ rest, s)
+        (bfSet k ++ rest, sInc) :=
+      BFStep.increment (bfSet k ++ rest) s
+    have hptrInc : sInc.pointer = s.pointer := by simp [sInc, BFState.write]
+    have hinpInc : sInc.inputBuf = s.inputBuf := by simp [sInc, BFState.write]
+    have houtInc : sInc.outputBuf = s.outputBuf := by simp [sInc, BFState.write]
+    obtain ⟨s₂, hmulti, htape, hptr, hother, hinp, hout⟩ := ih sInc
+    refine ⟨s₂, BFMultiStep.step k _ _ _ hstep hmulti, ?_, ?_, ?_, ?_, ?_⟩
+    · rw [hptrInc] at htape; rw [htape]
+      simp only [sInc, BFState.write, BFState.current, beq_self_eq_true, ↓reduceIte]
+      cases (s.tape s.pointer) with | ofBitVec av =>
+      simp only [UInt8.add_def, UInt8.ofNat]
+      show UInt8.ofBitVec _ = UInt8.ofBitVec _; congr 1
+      show av + 1#8 + BitVec.ofNat 8 k = av + BitVec.ofNat 8 (k + 1); bv_omega
+    · exact hptr.trans hptrInc
+    · intro i hi
+      rw [hother i (by rw [hptrInc]; exact hi)]
+      simp only [sInc, BFState.write]
+      have : (i == s.pointer) = false := by simp [beq_eq_false_iff_ne, hi]
+      simp [this]
+    · exact hinp.trans hinpInc
+    · exact hout.trans houtInc
+
 /-- Tape state predicate: "between dispatch blocks" invariant.
 The pointer is at cell 0, cells 2-3 are 0, cell 1 = pc, and
 cell 0 encodes "running" status. -/
@@ -1158,15 +1235,232 @@ theorem bfMultiStep_bfMoveL (d : Nat) (hd : d > 0)
       -- After bfRight d: pointer back at st.pointer
       -- After decrement: cell st.pointer -= 1
       -- Need to compose these into one BFMultiStep for the body
-      sorry
-  -- SORRY STATUS: bfMoveL execution lemma (inductive case)
-  -- DIFFICULTY: Hard (need to compose 4 sub-steps per iteration)
-  -- STRATEGY: Each loop iteration consists of:
-  --   bfLeft d (d steps, proved), increment (1 step),
-  --   bfRight d (d steps, proved), decrement (1 step).
-  --   After one iteration, source -= 1, dest += 1.
-  --   By IH on (source - 1).toNat, the remaining iterations complete.
-  --   The base case (source = 0) is proved above.
+      -- The body suffix after executing the body is [.loop body] ++ rest
+      let loopSuffix := [BFInstruction.loop body] ++ rest
+      -- Step A: bfLeft d (d steps)
+      -- body = bfLeft d ++ [.increment] ++ bfRight d ++ [.decrement]
+      -- body ++ loopSuffix = bfLeft d ++ ([.increment] ++ bfRight d ++ [.decrement] ++ loopSuffix)
+      have hbody_eq : body ++ loopSuffix =
+          bfLeft d ++ ([BFInstruction.increment] ++ bfRight d ++ [.decrement] ++ loopSuffix) := by
+        simp [body, List.append_assoc]
+      obtain ⟨stL, hL, hptrL, htapeL, hinpL, houtL⟩ :=
+        bfMultiStep_bfLeft d ([BFInstruction.increment] ++ bfRight d ++ [.decrement] ++ loopSuffix) st
+      -- Step B: increment (1 step)
+      -- After bfLeft d, pointer at st.pointer - d
+      -- increment writes (current + 1) at pointer position
+      let stInc : BFState := stL.write (stL.current + 1)
+      have hIncStep : BFStep
+          (BFInstruction.increment :: (bfRight d ++ [.decrement] ++ loopSuffix), stL)
+          (bfRight d ++ [.decrement] ++ loopSuffix, stInc) :=
+        BFStep.increment (bfRight d ++ [.decrement] ++ loopSuffix) stL
+      -- Step C: bfRight d (d steps)
+      obtain ⟨stR, hR, hptrR, htapeR, hinpR, houtR⟩ :=
+        bfMultiStep_bfRight d ([.decrement] ++ loopSuffix) stInc
+      -- Step D: decrement (1 step)
+      let stDec : BFState := stR.write (stR.current - 1)
+      have hDecStep : BFStep
+          (BFInstruction.decrement :: loopSuffix, stR)
+          (loopSuffix, stDec) :=
+        BFStep.decrement loopSuffix stR
+      -- Now compose: d steps (bfLeft) + 1 (inc) + d (bfRight) + 1 (dec)
+      -- Total body execution = d + 1 + d + 1 = 2*d + 2 steps, landing at loopSuffix
+      -- The post-body state stDec has:
+      --   pointer = st.pointer (went left d, then right d)
+      --   tape(st.pointer) = st.current - 1 (decremented)
+      --   tape(st.pointer - d) = st.tape(st.pointer - d) + st.current... wait
+      --   Actually we need to track carefully:
+      --     stL.pointer = st.pointer - d, stL.tape = st.tape
+      --     stInc.pointer = st.pointer - d, stInc.tape(st.pointer-d) = st.tape(st.pointer-d) + 1
+      --                                     stInc.tape(i) = st.tape(i) for i ≠ st.pointer-d
+      --     stR.pointer = st.pointer, stR.tape = stInc.tape
+      --     stDec.pointer = st.pointer, stDec.tape(st.pointer) = stInc.tape(st.pointer) - 1
+      --                                                        = st.tape(st.pointer) - 1
+      --                                                        = st.current - 1
+      --     stDec.tape(st.pointer-d) = stInc.tape(st.pointer-d) = st.tape(st.pointer-d) + 1
+      --                              but that +1 is UInt8 addition...
+      -- Actually stInc.current = stL.tape(stL.pointer) = st.tape(st.pointer - d)
+      -- stInc.tape(st.pointer - d) = stL.current + 1 = st.tape(st.pointer - d) + 1
+      -- And for stDec:
+      --   stR.pointer = stInc.pointer + d = (st.pointer - d) + d = st.pointer
+      --   stR.current = stR.tape(stR.pointer) = stInc.tape(st.pointer)
+      --               = st.tape(st.pointer) (since st.pointer ≠ st.pointer - d when d > 0... only if d > 0)
+      -- Wait, we also need st.pointer ≠ st.pointer - d. Since d > 0 and pointer is Int,
+      -- st.pointer - d ≠ st.pointer because d > 0.
+      -- stDec.tape(st.pointer) = stR.current - 1 = st.tape(st.pointer) - 1 = st.current - 1
+      -- Now stDec.current = stDec.tape(stDec.pointer) = stDec.tape(st.pointer) = st.current - 1
+
+      -- stDec is the state we apply IH to. We need:
+      --   stDec.current.toNat < n
+      -- Since stDec.current = st.current - 1, and st.current ≠ 0, this holds.
+
+      -- Key pointer facts
+      have hptrInc : stInc.pointer = st.pointer - ↑d := by
+        simp [stInc, BFState.write, hptrL]
+      have hptrR_eq : stR.pointer = st.pointer := by
+        rw [hptrR, hptrInc]; omega
+      have hptrDec : stDec.pointer = st.pointer := by
+        simp [stDec, BFState.write, hptrR_eq]
+
+      -- Key: pointer - d ≠ pointer when d > 0
+      have hne_ptr : st.pointer - ↑d ≠ st.pointer := by omega
+
+      -- Key tape facts for stInc
+      have htapeInc_at_dest : stInc.tape (st.pointer - ↑d) = st.tape (st.pointer - ↑d) + 1 := by
+        simp [stInc, BFState.write, BFState.current, hptrL, htapeL]
+      have htapeInc_other : ∀ i, i ≠ st.pointer - ↑d → stInc.tape i = st.tape i := by
+        intro i hi
+        show (if i == stL.pointer then stL.current + 1 else stL.tape i) = st.tape i
+        rw [hptrL]; simp [beq_iff_eq, hi, htapeL]
+
+      -- Key tape facts for stR (tape unchanged from stInc)
+      -- Key tape facts for stDec
+      -- stDec = stR.write (stR.current - 1)
+      -- stR.pointer = st.pointer (hptrR_eq), stR.tape = stInc.tape (htapeR)
+      have htapeDec_at_src : stDec.tape st.pointer = st.current - 1 := by
+        simp only [stDec, BFState.write]
+        simp only [hptrR_eq, beq_self_eq_true, ↓reduceIte]
+        -- Goal: stR.current - 1 = st.current - 1
+        -- stR.current = stR.tape stR.pointer = stInc.tape st.pointer
+        simp only [BFState.current, hptrR_eq, htapeR]
+        congr 1
+        -- stInc.tape st.pointer = st.tape st.pointer = st.current
+        rw [htapeInc_other st.pointer (Ne.symm hne_ptr)]
+      have htapeDec_at_dest : stDec.tape (st.pointer - ↑d) = st.tape (st.pointer - ↑d) + 1 := by
+        simp only [stDec, BFState.write]
+        have hbeq : (st.pointer - ↑d == stR.pointer) = false := by
+          rw [hptrR_eq]; simp only [beq_eq_false_iff_ne]; exact hne_ptr
+        simp only [hbeq]
+        rw [htapeR]; exact htapeInc_at_dest
+      have htapeDec_other : ∀ i, i ≠ st.pointer → i ≠ st.pointer - ↑d →
+          stDec.tape i = st.tape i := by
+        intro i hi1 hi2
+        simp only [stDec, BFState.write]
+        have hbeq : (i == stR.pointer) = false := by
+          rw [hptrR_eq]; simp only [beq_eq_false_iff_ne]; exact hi1
+        simp only [hbeq]
+        rw [htapeR]; exact htapeInc_other i hi2
+
+      -- stDec IO
+      have hinpDec : stDec.inputBuf = st.inputBuf := by
+        simp only [stDec, BFState.write, hinpR, stInc, hinpL]
+      have houtDec : stDec.outputBuf = st.outputBuf := by
+        simp only [stDec, BFState.write, houtR, stInc, houtL]
+
+      -- stDec.current
+      have hcurrDec : stDec.current = st.current - 1 := by
+        simp only [BFState.current, hptrDec, htapeDec_at_src]
+
+      -- Now need stDec.current.toNat < n for the IH
+      have uint8_zero : ∀ (u : UInt8), u.toNat = 0 → u = 0 := by
+        intro u hu; cases u with | ofBitVec bv =>
+        exact congrArg UInt8.ofBitVec (BitVec.eq_of_toNat_eq hu)
+      have hn_pos : 0 < n := by
+        rw [← hn]
+        exact Nat.pos_of_ne_zero (fun habs => hzero (uint8_zero _ habs))
+      have hlt : stDec.current.toNat < n := by
+        rw [hcurrDec, ← hn]
+        have hne : st.current.toNat ≠ 0 :=
+          fun habs => hzero (uint8_zero _ habs)
+        rw [UInt8.toNat_sub]
+        have h1 : (1 : UInt8).toNat = 1 := by native_decide
+        rw [h1]; omega
+
+      -- Apply IH to get remaining iterations
+      -- IH gives us: from ([.loop body] ++ rest, stDec) we reach (rest, s')
+      -- with s'.tape(stDec.pointer) = 0, s'.tape(stDec.pointer - d) = stDec.tape(stDec.pointer - d) + stDec.current
+      -- s'.pointer = stDec.pointer, other cells unchanged
+      have hloop_rest : [BFInstruction.loop body] ++ rest =
+          [BFInstruction.loop (bfLeft d ++ [.increment] ++ bfRight d ++ [.decrement])] ++ rest := by
+        simp [body]
+      obtain ⟨kIH, s'IH, hmultiIH, hzeroIH, hdestIH, hptrIH, hotherIH, hinpIH, houtIH⟩ :=
+        ih stDec.current.toNat hlt stDec rfl
+      -- Rewrite hmultiIH to use `body` instead of expanded form
+      have hmultiIH' : BFMultiStep kIH
+          ([BFInstruction.loop body] ++ rest, stDec) (rest, s'IH) := by
+        rw [hloop_rest] at hmultiIH; rw [← hloop_rest]; exact hmultiIH
+
+      -- Compose body execution: bfLeft d + inc + bfRight d + dec
+      have hBodyExec : BFMultiStep (d + 1 + d + 1) (body ++ loopSuffix, st) (loopSuffix, stDec) := by
+        rw [hbody_eq]
+        have hInc1 : BFMultiStep 1
+            (BFInstruction.increment :: (bfRight d ++ [.decrement] ++ loopSuffix), stL)
+            (bfRight d ++ [.decrement] ++ loopSuffix, stInc) :=
+          BFMultiStep.step 0 _ _ _ hIncStep (BFMultiStep.refl _)
+        have hDec1 : BFMultiStep 1
+            (BFInstruction.decrement :: loopSuffix, stR)
+            (loopSuffix, stDec) :=
+          BFMultiStep.step 0 _ _ _ hDecStep (BFMultiStep.refl _)
+        have hLInc : BFMultiStep (d + 1)
+            (bfLeft d ++ ([BFInstruction.increment] ++ bfRight d ++ [.decrement] ++ loopSuffix), st)
+            (bfRight d ++ [.decrement] ++ loopSuffix, stInc) :=
+          bfMultiStep_trans hL hInc1
+        have hR' : BFMultiStep d (bfRight d ++ [.decrement] ++ loopSuffix, stInc)
+            ([BFInstruction.decrement] ++ loopSuffix, stR) := by
+          have : bfRight d ++ ([BFInstruction.decrement] ++ loopSuffix) =
+                 bfRight d ++ [.decrement] ++ loopSuffix := by simp [List.append_assoc]
+          rw [← this]; exact hR
+        have hRDec : BFMultiStep (d + 1)
+            (bfRight d ++ [.decrement] ++ loopSuffix, stInc)
+            (loopSuffix, stDec) :=
+          bfMultiStep_trans hR' hDec1
+        have : d + 1 + (d + 1) = d + 1 + d + 1 := by omega
+        rw [← this]
+        exact bfMultiStep_trans hLInc hRDec
+
+      -- loopSuffix = [.loop body] ++ rest, so body ++ loopSuffix reaches [.loop body] ++ rest
+      -- Compose: 1 (loop entry) + (2d+2) (body) + kIH (remaining iterations)
+      have hEntry1 : BFMultiStep 1
+          ([BFInstruction.loop body] ++ rest, st)
+          (body ++ [BFInstruction.loop body] ++ rest, st) :=
+        BFMultiStep.step 0 _ _ _ hloopEntry (BFMultiStep.refl _)
+
+      -- hBodyExec goes from (body ++ loopSuffix) to (loopSuffix)
+      -- loopSuffix = [.loop body] ++ rest
+      -- So body ++ loopSuffix = body ++ [.loop body] ++ rest
+      have hbody_loop : body ++ loopSuffix = body ++ [BFInstruction.loop body] ++ rest := by
+        simp [loopSuffix, List.append_assoc]
+      have hBodyExec' : BFMultiStep (d + 1 + d + 1)
+          (body ++ [BFInstruction.loop body] ++ rest, st)
+          ([BFInstruction.loop body] ++ rest, stDec) := by
+        rw [← hbody_loop]; exact hBodyExec
+
+      have hFull : BFMultiStep (1 + (d + 1 + d + 1) + kIH)
+          ([BFInstruction.loop body] ++ rest, st) (rest, s'IH) := by
+        have : 1 + (d + 1 + d + 1) + kIH = 1 + ((d + 1 + d + 1) + kIH) := by omega
+        rw [this]
+        exact bfMultiStep_trans hEntry1 (bfMultiStep_trans hBodyExec' hmultiIH')
+
+      -- Rewrite IH conclusions from stDec to st
+      have hzeroIH' : s'IH.tape st.pointer = 0 := hptrDec ▸ hzeroIH
+      have hptrIH' : s'IH.pointer = st.pointer := hptrDec ▸ hptrIH
+      have hinpIH' : s'IH.inputBuf = st.inputBuf := hinpIH.trans hinpDec
+      have houtIH' : s'IH.outputBuf = st.outputBuf := houtIH.trans houtDec
+
+      refine ⟨1 + (d + 1 + d + 1) + kIH, s'IH, hFull, hzeroIH', ?_, hptrIH', ?_, hinpIH', houtIH'⟩
+      · -- dest: s'IH.tape(st.pointer - d) = st.tape(st.pointer - d) + st.current
+        -- IH: s'IH.tape(stDec.pointer - d) = stDec.tape(stDec.pointer - d) + stDec.current
+        -- = (st.tape(st.pointer - d) + 1) + (st.current - 1)
+        rw [hptrDec] at hdestIH
+        rw [hdestIH, htapeDec_at_dest, hcurrDec]
+        -- Goal: st.tape (st.pointer - ↑d) + 1 + (st.current - 1) = st.tape (st.pointer - ↑d) + st.current
+        -- UInt8: (a + 1) + (b - 1) = a + b when b ≠ 0
+        -- Use a helper lemma for UInt8 arithmetic
+        suffices harith : ∀ (a b : UInt8), b ≠ 0 → a + 1 + (b - 1) = a + b by
+          exact harith _ _ hzero
+        intro a b hb
+        cases a with | ofBitVec av =>
+        cases b with | ofBitVec bvv =>
+        simp only [UInt8.add_def, UInt8.sub_def]
+        show UInt8.ofBitVec _ = UInt8.ofBitVec _
+        congr 1
+        have : bvv ≠ 0 := by
+          intro h; apply hb; exact congrArg UInt8.ofBitVec h
+        bv_omega
+      · -- other cells
+        intro i hi1 hi2
+        rw [hptrDec] at hotherIH
+        rw [hotherIH i hi1 hi2]
+        exact htapeDec_other i hi1 hi2
 
 /-- The compile loop body decomposes into dispatch blocks + finalization. -/
 theorem compileLoopBody_eq (rm : RegisterMachine) :
@@ -1195,18 +1489,37 @@ theorem finalization_preserves_cell0
   obtain ⟨s₃, h₃, hptr₃, htape₃, hinp₃, hout₃⟩ :=
     bfMultiStep_bfRight 3 (bfMoveL 3 ++ bfLeft 4) s₂
   -- Step 4: bfMoveL 3 — move cell 4 value to cell 1 (pointer stays at 4)
-  -- This is a loop; we sorry the bfMoveL execution for now
-  sorry
-  -- SORRY STATUS: Finalization preserves cell 0 (bfMoveL step remaining)
-  -- DIFFICULTY: Medium (need bfMoveL execution lemma)
-  -- STRATEGY: After bfRight 1 + bfClear + bfRight 3, pointer is at 4.
-  --   bfMoveL 3 moves cell 4's value to cell 1 (3 positions left).
-  --   This loop only writes to cells 1 and 4. Cell 0 is never touched.
-  --   After bfMoveL, bfLeft 4 returns pointer to 0.
-  --   The key fact: all intermediate states have tape(0) = s.tape(0)
-  --   because pointer positions during writes are always 1 or 4, never 0.
-  -- PROGRESS: Steps 1-3 (bfRight, bfClear, bfRight) are fully decomposed
-  --   using proved primitive lemmas. Only bfMoveL + bfLeft remain.
+  obtain ⟨n₄, s₄, h₄, hzero₄, hdest₄, hptr₄, hother₄, hinp₄, hout₄⟩ :=
+    bfMultiStep_bfMoveL 3 (by omega : (3 : Nat) > 0) (bfLeft 4) s₃
+  -- Step 5: bfLeft 4 — pointer 4 → 0
+  obtain ⟨s₅, h₅, hptr₅, htape₅, hinp₅, hout₅⟩ :=
+    bfMultiStep_bfLeft 4 [] s₄
+  -- Compute pointer positions
+  have hptr₁_eq : s₁.pointer = 1 := by rw [hptr₁, hptr]; omega
+  have hptr₂_eq : s₂.pointer = 1 := by rw [hptr₂, hptr₁_eq]
+  have hptr₃_eq : s₃.pointer = 4 := by rw [hptr₃, hptr₂_eq]; omega
+  have hptr₄_eq : s₄.pointer = 4 := by rw [hptr₄, hptr₃_eq]
+  have hptr₅_eq : s₅.pointer = 0 := by rw [hptr₅, hptr₄_eq]; omega
+  -- Total steps: 1 + n₂ + 3 + n₄ + 4
+  refine ⟨1 + n₂ + 3 + n₄ + 4, s₅, ?_, ?_, hptr₅_eq⟩
+  · -- Multi-step composition
+    have : 1 + n₂ + 3 + n₄ + 4 = ((1 + n₂ + 3 + n₄) + 4) := by omega
+    rw [this]
+    exact bfMultiStep_trans
+      (bfMultiStep_trans (bfMultiStep_trans (bfMultiStep_trans h₁ h₂) h₃) h₄) h₅
+  · -- Cell 0 is preserved: s₅.tape 0 = s.tape 0
+    -- Chain: s₅.tape 0 = s₄.tape 0 = s₃.tape 0 = s₂.tape 0 = s₁.tape 0 = s.tape 0
+    -- s₅.tape = s₄.tape (bfLeft doesn't change tape)
+    rw [htape₅]
+    -- s₄ only modifies cells s₃.pointer (=4) and s₃.pointer - 3 (=1)
+    -- 0 ≠ 4 and 0 ≠ 1 (as Int), so s₄.tape 0 = s₃.tape 0
+    rw [hother₄ 0 (by rw [hptr₃_eq]; omega) (by rw [hptr₃_eq]; omega)]
+    -- s₃.tape = s₂.tape (bfRight doesn't change tape)
+    rw [htape₃]
+    -- s₂ only modifies cell s₁.pointer (=1), 0 ≠ 1 so s₂.tape 0 = s₁.tape 0
+    rw [hother₂ 0 (by rw [hptr₁_eq]; omega)]
+    -- s₁.tape = s.tape (bfRight doesn't change tape)
+    rw [htape₁]
 
 theorem haltSimulation_of_halt
     (rm : RegisterMachine)
