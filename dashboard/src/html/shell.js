@@ -1893,17 +1893,20 @@ function renderGraph() {
   var maxCols = Math.max(2, Math.floor((containerW - offX * 2) / colW));
 
   // Build responsive positions: re-flow nodes per phase if needed
+  // Default x/y to 0 for nodes without coordinates (phases 7+8)
   var layoutNodes = NODES.map(function(n) {
-    return { id: n.id, phase: n.phase, ox: n.x, oy: n.y, lx: n.x, ly: n.y };
+    var nx = typeof n.x === 'number' ? n.x : 0;
+    var ny = typeof n.y === 'number' ? n.y : 0;
+    return { id: n.id, phase: n.phase, ox: nx, oy: ny, lx: nx, ly: ny };
   });
 
   // Find the original max x across all nodes
   var origMaxX = 0;
-  NODES.forEach(function(n) { if (n.x > origMaxX) origMaxX = n.x; });
+  NODES.forEach(function(n) { if (typeof n.x === 'number' && n.x > origMaxX) origMaxX = n.x; });
 
-  // If viewport can fit all columns, use original positions
-  // Otherwise, re-flow each phase's nodes into maxCols columns
-  if (maxCols < origMaxX + 1) {
+  // Always re-flow phases that have no grid coordinates (all nodes at 0,0)
+  // Also re-flow if viewport is narrower than the original grid
+  {
     // Group nodes by phase
     var phaseNodes = {};
     layoutNodes.forEach(function(ln) {
