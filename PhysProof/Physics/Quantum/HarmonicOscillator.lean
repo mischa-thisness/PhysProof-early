@@ -712,15 +712,199 @@ private theorem hermiteFunction_gaussian_envelope (n : ℕ) :
     (∀ x : ℝ, ‖hermiteFunction n x‖ ≤ C * (1 + |x|) ^ n * Real.exp (-(1/4) * x ^ 2)) ∧
     (∀ x : ℝ, ‖deriv (hermiteFunction n) x‖ ≤
       C * (1 + |x|) ^ (n + 1) * Real.exp (-(1/4) * x ^ 2)) := by
-  sorry
-  -- SORRY STATUS: Gaussian envelope for Hermite functions
-  -- DIFFICULTY: Hard — requires induction on n with careful constant tracking
-  -- STRATEGY: Base n=0: ‖φ_0(x)‖ = π^{-1/4}·exp(-x²/2) ≤ π^{-1/4}·exp(-x²/4)
-  --   Derivative: ‖φ_0'(x)‖ = π^{-1/4}·|x|·exp(-x²/2) ≤ π^{-1/4}·(1+|x|)·exp(-x²/4)
-  --   Step: φ_{n+1} = (1/√(n+1)√2)(x·φ_n - φ_n') where φ_n' = √(2n)φ_{n-1} - xφ_n.
-  --   IH gives bounds on φ_n, φ_n', φ_{n-1}. Track constants through the recursion.
+  -- Proof by induction on n, bundling both function and derivative bounds.
+  -- Base: φ₀ is a Gaussian, with φ₀' = -x·φ₀.
+  -- Step: φ_{n+1} = (1/(√(n+1)·√2))·(x·φ_n - φ_n') [creation op expansion],
+  --       φ_{n+1}' = √2·√(n+1)·φ_n - x·φ_{n+1} [from a|n+1⟩ = √(n+1)|n⟩].
   -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Prop. 1.5.1
-  -- DEPENDENCIES: Purely analytical; no dependencies on other sorrys.
+  -- KEY INSIGHT: exp(-x²/2) ≤ exp(-x²/4) since -x²/2 ≤ -x²/4 (from x² ≥ 0)
+  have exp_half_le_quarter : ∀ x : ℝ,
+      Real.exp (-(1/2) * x ^ 2) ≤ Real.exp (-(1/4) * x ^ 2) := fun x =>
+    Real.exp_le_exp_of_le (by nlinarith [sq_nonneg x])
+  -- Norm helper for ‖↑r‖ = |r| when r : ℝ
+  have norm_ofReal_eq (r : ℝ) : ‖(↑r : ℂ)‖ = |r| := by
+    rw [Complex.norm_real, Real.norm_eq_abs]
+  induction n with
+  | zero =>
+    refine ⟨Real.pi ^ (-(1:ℝ)/4), by positivity, ?_, ?_⟩
+    · -- Function bound: ‖φ₀(x)‖ ≤ π^{-1/4} · exp(-x²/4)
+      intro x
+      rw [hermiteFunction_zero_ofReal, norm_ofReal_eq, pow_zero, mul_one,
+          abs_of_nonneg (by positivity)]
+      calc Real.pi ^ (-(1:ℝ)/4) * Real.exp (-x ^ 2 / 2)
+          = Real.pi ^ (-(1:ℝ)/4) * Real.exp (-(1/2) * x ^ 2) := by ring_nf
+        _ ≤ Real.pi ^ (-(1:ℝ)/4) * Real.exp (-(1/4) * x ^ 2) :=
+            mul_le_mul_of_nonneg_left (exp_half_le_quarter x) (by positivity)
+    · -- Derivative bound: ‖φ₀'(x)‖ ≤ π^{-1/4} · (1+|x|) · exp(-x²/4)
+      intro x
+      rw [hermiteFunction_zero_deriv]
+      -- ‖-↑x * φ₀(x)‖ = |x| * ‖φ₀(x)‖
+      have h1 : ‖(-(↑x : ℂ) * hermiteFunction 0 x)‖ =
+          |x| * ‖hermiteFunction 0 x‖ := by
+        rw [show (-(↑x : ℂ) * hermiteFunction 0 x) = -(↑x * hermiteFunction 0 x) from by ring,
+            norm_neg, norm_mul, norm_ofReal_eq]
+      rw [h1, hermiteFunction_zero_ofReal, norm_ofReal_eq,
+          abs_of_nonneg (mul_nonneg (by positivity) (Real.exp_pos _).le)]
+      -- Goal: |x| * (π^{-1/4} * exp(-x²/2)) ≤ π^{-1/4} * (1+|x|)^(0+1) * exp(-1/4 * x²)
+      -- Strategy: |x| ≤ 1+|x| and exp(-x²/2) ≤ exp(-x²/4)
+      have hexp : Real.pi ^ (-(1:ℝ)/4) * Real.exp (-x ^ 2 / 2) ≤
+          Real.pi ^ (-(1:ℝ)/4) * Real.exp (-(1/4) * x ^ 2) := by
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        convert exp_half_le_quarter x using 2; ring
+      calc |x| * (Real.pi ^ (-(1:ℝ)/4) * Real.exp (-x ^ 2 / 2))
+          ≤ (1 + |x|) * (Real.pi ^ (-(1:ℝ)/4) * Real.exp (-(1/4) * x ^ 2)) := by
+            apply mul_le_mul
+            · linarith [abs_nonneg x]
+            · exact hexp
+            · exact mul_nonneg (by positivity) (Real.exp_pos _).le
+            · positivity
+        _ = _ := by ring
+  | succ m ih =>
+    obtain ⟨Cm, hCm, hfm, hdm⟩ := ih
+    -- Constants
+    set s := Real.sqrt (↑(m + 1) : ℝ) with hs_def
+    set s2 := Real.sqrt 2 with hs2_def
+    have hs_pos : 0 < s := Real.sqrt_pos.mpr (by positivity)
+    have hs2_pos : 0 < s2 := Real.sqrt_pos.mpr (by norm_num)
+    -- Function bound constant: 2·Cm/(√(m+1)·√2)
+    set Cfun := 2 * Cm / (s * s2) with hCfun_def
+    -- Derivative bound constant: √2·√(m+1)·Cm + Cfun
+    set Cderiv := s2 * s * Cm + Cfun with hCderiv_def
+    set C := max Cfun Cderiv with hC_def
+    have hCfun_pos : 0 < Cfun := by positivity
+    -- Prove function bound as a standalone fact first (needed by derivative bound)
+    have hfun_bound : ∀ x : ℝ, ‖hermiteFunction (m + 1) x‖ ≤
+        Cfun * (1 + |x|) ^ (m + 1) * Real.exp (-(1/4) * x ^ 2) := by
+      intro x
+      show ‖hermiteFunction (m + 1) x‖ ≤ _
+      simp only [hermiteFunction]
+      unfold creationOp positionOp momentumOp
+      simp only [Complex.real_smul]
+      rw [I_neg_I_mul, norm_mul, norm_mul, norm_ofReal_eq, norm_ofReal_eq,
+          abs_of_nonneg (by positivity : (0:ℝ) ≤ 1 / s),
+          abs_of_nonneg (by positivity : (0:ℝ) ≤ 1 / s2)]
+      -- Key: |x|*(1+|x|)^m + (1+|x|)^{m+1} ≤ 2*(1+|x|)^{m+1}
+      have h_poly : |x| * (1 + |x|) ^ m + (1 + |x|) ^ (m + 1) ≤
+          2 * (1 + |x|) ^ (m + 1) := by
+        rw [pow_succ]
+        nlinarith [abs_nonneg x, pow_nonneg (show (0:ℝ) ≤ 1 + |x| from by positivity) m,
+          mul_le_mul_of_nonneg_right (show |x| ≤ 1 + |x| from le_add_of_nonneg_left one_pos.le)
+            (pow_nonneg (show (0:ℝ) ≤ 1 + |x| from by positivity) m)]
+      calc 1 / s * (1 / s2 * ‖(↑x : ℂ) * hermiteFunction m x -
+              deriv (hermiteFunction m) x‖)
+          ≤ 1 / s * (1 / s2 * (|x| * ‖hermiteFunction m x‖ +
+              ‖deriv (hermiteFunction m) x‖)) := by
+            gcongr
+            calc ‖(↑x : ℂ) * hermiteFunction m x - deriv (hermiteFunction m) x‖
+                ≤ ‖(↑x : ℂ) * hermiteFunction m x‖ + ‖deriv (hermiteFunction m) x‖ :=
+                  norm_sub_le _ _
+              _ = |x| * ‖hermiteFunction m x‖ + ‖deriv (hermiteFunction m) x‖ := by
+                  rw [norm_mul, norm_ofReal_eq]
+        _ ≤ 1 / s * (1 / s2 * (|x| * (Cm * (1 + |x|) ^ m * Real.exp (-(1/4) * x ^ 2)) +
+              Cm * (1 + |x|) ^ (m + 1) * Real.exp (-(1/4) * x ^ 2))) := by
+            gcongr
+            · exact hfm x
+            · exact hdm x
+        _ = 1 / (s * s2) * Cm * (|x| * (1 + |x|) ^ m + (1 + |x|) ^ (m + 1)) *
+              Real.exp (-(1/4) * x ^ 2) := by ring
+        _ ≤ 1 / (s * s2) * Cm * (2 * (1 + |x|) ^ (m + 1)) *
+              Real.exp (-(1/4) * x ^ 2) := by gcongr
+        _ = Cfun * (1 + |x|) ^ (m + 1) * Real.exp (-(1/4) * x ^ 2) := by
+            rw [hCfun_def]; ring
+    -- Derivative relation from a|m+1⟩ = √(m+1)|m⟩:
+    -- From annihilationOp(φ_{m+1}) = (1/√2)(x·φ_{m+1} + φ_{m+1}') = √(m+1)·φ_m
+    -- we get φ_{m+1}'(x) = √2·√(m+1)·φ_m(x) - x·φ_{m+1}(x)
+    have hderiv_rel : ∀ x : ℝ, deriv (hermiteFunction (m + 1)) x =
+        ↑(s2 * s) * hermiteFunction m x - (↑x : ℂ) * hermiteFunction (m + 1) x := by
+      intro x
+      have h_ann := annihilationOp_hermiteFunction_succ' m x
+      simp only [annihilationOp, positionOp, momentumOp, Complex.real_smul] at h_ann
+      rw [I_neg_I_mul] at h_ann
+      -- h_ann: ↑(1/s2) * (↑x * φ_{m+1} + φ_{m+1}') = ↑s * φ_m
+      -- Cancel ↑(1/s2): multiply by its inverse
+      have h12_ne : (↑(1 / s2) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (by positivity)
+      have h1 : (↑x : ℂ) * hermiteFunction (m + 1) x + deriv (hermiteFunction (m + 1)) x =
+          (↑(1 / s2) : ℂ)⁻¹ * (↑(Real.sqrt (↑(m + 1) : ℝ)) * hermiteFunction m x) := by
+        rw [← h_ann, ← mul_assoc, inv_mul_cancel₀ h12_ne, one_mul]
+      -- Simplify (1/s2)⁻¹ = s2
+      have h2 : (↑(1 / s2) : ℂ)⁻¹ = ↑s2 := by
+        rw [one_div, Complex.ofReal_inv, inv_inv]
+      rw [h2] at h1
+      -- h1: ↑x * φ_{m+1} + φ_{m+1}' = ↑s2 * (↑√(m+1) * φ_m)
+      -- Simplify RHS to ↑(s2 * s) * φ_m
+      have h3 : ↑s2 * (↑(Real.sqrt (↑(m + 1) : ℝ)) * hermiteFunction m x) =
+          ↑(s2 * s) * hermiteFunction m x := by
+        simp only [hs_def]; push_cast; ring
+      rw [h3] at h1
+      linear_combination h1
+    -- Now prove the actual bounds
+    refine ⟨C, lt_max_of_lt_left hCfun_pos, ?_, ?_⟩
+    · -- Function bound: ‖φ_{m+1}(x)‖ ≤ C*(1+|x|)^{m+1}*exp(-x²/4)
+      intro x
+      calc ‖hermiteFunction (m + 1) x‖
+          ≤ Cfun * (1 + |x|) ^ (m + 1) * Real.exp (-(1 / 4) * x ^ 2) := hfun_bound x
+        _ ≤ C * (1 + |x|) ^ (m + 1) * Real.exp (-(1 / 4) * x ^ 2) := by
+            gcongr; exact le_max_left _ _
+    · -- Derivative bound: ‖φ_{m+1}'(x)‖ ≤ C*(1+|x|)^{m+2}*exp(-x²/4)
+      intro x
+      rw [hderiv_rel]
+      calc ‖↑(s2 * s) * hermiteFunction m x - (↑x : ℂ) * hermiteFunction (m + 1) x‖
+          ≤ ‖↑(s2 * s) * hermiteFunction m x‖ + ‖(↑x : ℂ) * hermiteFunction (m + 1) x‖ :=
+            norm_sub_le _ _
+        _ = s2 * s * ‖hermiteFunction m x‖ + |x| * ‖hermiteFunction (m + 1) x‖ := by
+            rw [norm_mul, norm_mul, norm_ofReal_eq, norm_ofReal_eq,
+                abs_of_nonneg (by positivity : 0 ≤ s2 * s)]
+        _ ≤ s2 * s * (Cm * (1 + |x|) ^ m * Real.exp (-(1/4) * x ^ 2)) +
+              |x| * (Cfun * (1 + |x|) ^ (m + 1) * Real.exp (-(1/4) * x ^ 2)) := by
+            gcongr
+            · exact hfm x
+            · exact hfun_bound x
+        _ = (s2 * s * Cm * (1 + |x|) ^ m +
+              |x| * Cfun * (1 + |x|) ^ (m + 1)) * Real.exp (-(1/4) * x ^ 2) := by ring
+        _ ≤ (s2 * s * Cm + Cfun) * (1 + |x|) ^ (m + 1 + 1) * Real.exp (-(1/4) * x ^ 2) := by
+            apply mul_le_mul_of_nonneg_right _ (Real.exp_pos _).le
+            have h1x : 1 ≤ 1 + |x| := le_add_of_nonneg_right (abs_nonneg _)
+            have hax : |x| ≤ 1 + |x| := le_add_of_nonneg_left one_pos.le
+            have hpow_pos : 0 ≤ (1 + |x|) ^ m := by positivity
+            have hpow1_pos : 0 ≤ (1 + |x|) ^ (m + 1) := by positivity
+            -- Rewrite (m+1) power in LHS as pow_succ
+            have lhs_eq : s2 * s * Cm * (1 + |x|) ^ m +
+                |x| * Cfun * (1 + |x|) ^ (m + 1) =
+                s2 * s * Cm * (1 + |x|) ^ m +
+                |x| * Cfun * ((1 + |x|) ^ m * (1 + |x|)) := by
+              rw [pow_succ]
+            rw [lhs_eq]
+            -- Rewrite RHS power
+            have rhs_eq : (s2 * s * Cm + Cfun) * (1 + |x|) ^ (m + 1 + 1) =
+                (s2 * s * Cm + Cfun) * ((1 + |x|) ^ m * (1 + |x|) * (1 + |x|)) := by
+              rw [show m + 1 + 1 = m + 2 from by omega, pow_succ, pow_succ]
+            rw [rhs_eq]
+            -- Now both sides have (1+|x|)^m as the base power
+            -- LHS: s2*s*Cm*p^m + |x|*Cfun*p^m*(1+|x|)
+            -- RHS: (s2*s*Cm+Cfun)*p^m*(1+|x|)*(1+|x|)
+            --    = s2*s*Cm*p^m*(1+|x|)^2 + Cfun*p^m*(1+|x|)^2
+            -- Factor out p^m
+            have h_factor : (s2 * s * Cm + Cfun) * ((1 + |x|) ^ m * (1 + |x|) * (1 + |x|)) =
+                (1 + |x|) ^ m * ((s2 * s * Cm + Cfun) * ((1 + |x|) * (1 + |x|))) := by ring
+            rw [h_factor]
+            have l_factor : s2 * s * Cm * (1 + |x|) ^ m +
+                |x| * Cfun * ((1 + |x|) ^ m * (1 + |x|)) =
+                (1 + |x|) ^ m * (s2 * s * Cm + |x| * Cfun * (1 + |x|)) := by ring
+            rw [l_factor]
+            apply mul_le_mul_of_nonneg_left _ hpow_pos
+            -- s2*s*Cm + |x|*Cfun*(1+|x|) ≤ (s2*s*Cm+Cfun)*(1+|x|)*(1+|x|)
+            -- = (s2*s*Cm+Cfun)*(1+|x|)^2
+            -- Expand: s2*s*Cm*(1+|x|)^2 + Cfun*(1+|x|)^2
+            -- ≥ s2*s*Cm*1 + Cfun*|x|*(1+|x|)  [since (1+|x|)^2 ≥ 1 and ≥ |x|*(1+|x|)]
+            -- Hmm, this is getting complicated. Let me just use nlinarith with explicit products.
+            nlinarith [sq_nonneg (1 + |x|), sq_abs x,
+              mul_le_mul_of_nonneg_right hax (mul_nonneg hCfun_pos.le (by positivity : 0 ≤ 1 + |x|)),
+              mul_nonneg (mul_nonneg hs2_pos.le hs_pos.le) hCm.le,
+              mul_self_nonneg (1 + |x|)]
+        _ = Cderiv * (1 + |x|) ^ (m + 1 + 1) * Real.exp (-(1/4) * x ^ 2) := by
+            rw [hCderiv_def]
+        _ ≤ C * (1 + |x|) ^ (m + 1 + 1) * Real.exp (-(1/4) * x ^ 2) := by
+            gcongr; exact le_max_right _ _
 
 /-! ### Integrability of Hermite function products -/
 
