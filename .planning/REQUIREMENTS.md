@@ -7,11 +7,11 @@
 
 ### Rendering
 
-- [ ] **RENDER-01**: Clicking "Paper" link in node detail panel opens a wide modal with the mathematical paper rendered in KaTeX with academic typography
-- [ ] **RENDER-02**: Papers display theorem/definition/proof/lemma environments with CSS auto-numbering and proper visual styling (indentation, italic theorem body, tombstone for QED)
-- [ ] **RENDER-03**: Paper body text renders in Latin Modern Roman font for academic readability
+- [x] **RENDER-01**: Clicking "Paper" link in node detail panel opens a wide modal with the mathematical paper rendered in KaTeX with academic typography
+- [x] **RENDER-02**: Papers display theorem/definition/proof/lemma environments with CSS auto-numbering and proper visual styling (indentation, italic theorem body, tombstone for QED)
+- [x] **RENDER-03**: Paper body text renders in Latin Modern Roman font for academic readability
 - [ ] **RENDER-04**: Long proof blocks are collapsible — user can click to expand/collapse individual proofs
-- [ ] **RENDER-05**: KaTeX auto-render processes `$...$` (inline) and `$$...$$` (display) delimiters throughout the paper HTML
+- [x] **RENDER-05**: KaTeX auto-render processes `$...$` (inline) and `$$...$$` (display) delimiters throughout the paper HTML
 
 ### Generation
 
@@ -25,7 +25,7 @@
 ### Pipeline
 
 - [ ] **PIPE-01**: `make papers` is a standalone command independent of `make end` (API failures never block commits)
-- [ ] **PIPE-02**: Generated papers are stored in Cloudflare KV with `paper:<path>` keys, served via `/api/paper?path=...` endpoint
+- [x] **PIPE-02**: Generated papers are stored in Cloudflare KV with `paper:<path>` keys, served via `/api/paper?path=...` endpoint
 - [ ] **PIPE-03**: Content hash caching — papers are only regenerated when their source Lean file, references, or sorry-db status changes
 - [ ] **PIPE-04**: Incremental generation — `make papers` generates only papers whose source changed, not all 88+ every run
 
