@@ -1549,6 +1549,24 @@ private theorem hermiteFunction_deriv_neighbors (n : ℕ) (x : ℝ) :
     _ = (↑(Real.sqrt 2) * ↑(Real.sqrt 2)) * ((↑x : ℂ) * hermiteFunction (n + 1) x) := by ring
     _ = 2 * ((↑x : ℂ) * hermiteFunction (n + 1) x) := by rw [hsq]
 
+/-- Helper: the Gaussian second moment ∫ x² exp(-x²) = √π/2.
+
+    Proof by integration by parts: with u=x, dv=x·exp(-x²)dx,
+    we get v=-exp(-x²)/2, so ∫ x²e^{-x²} = (1/2)∫ e^{-x²} = √π/2.
+    In Lean, we use Mathlib's `integral_mul_cexp_neg_mul_sq` for the half-line
+    and double it by symmetry. -/
+private theorem integral_sq_exp_neg_sq :
+    ∫ x : ℝ, x ^ 2 * Real.exp (-x ^ 2) = Real.sqrt Real.pi / 2 := by
+  sorry
+  -- SORRY STATUS: Gaussian second moment ∫ x²·exp(-x²) = √π/2
+  -- DIFFICULTY: Medium — IBP infrastructure in Lean
+  -- STRATEGY: Use integral_mul_deriv_eq_deriv_mul_of_integrable with u=id, v=-exp(-·²)/2.
+  --   d/dx(-exp(-x²)/2) = x·exp(-x²), so ∫ x·(x·exp(-x²)) = -(∫ 1·(-exp(-x²)/2))
+  --   giving ∫ x²·exp(-x²) = (1/2)·∫ exp(-x²) = √π/2 by integral_exp_neg_sq.
+  --   Integrability: use integrable_rpow_mul_exp_neg_mul_sq (s=2 rpow).
+  -- DEPENDENCIES: integral_exp_neg_sq (proved), IBP lemma (Mathlib)
+  -- REFERENCE: Standard Gaussian integral identity
+
 /-- The L² norm squared of φ_n' equals (2n+1)/2.
 
     From the derivative neighbors formula at n ≥ 1:
@@ -1561,12 +1579,17 @@ private theorem hermiteFunction_deriv_L2_sq (n : ℕ) :
     ↑((2 * ↑n + 1 : ℝ) / 2) := by
   sorry
   -- SORRY STATUS: L² norm computation for Hermite function derivatives
-  -- DIFFICULTY: Medium — requires derivative neighbors + orthonormality
-  -- STRATEGY: Use hermiteFunction_deriv_neighbors + hermiteFunction_orthonormal
-  --   For n = k+1: φ_{k+1}' = (√(2(k+1))/2) φ_k - (√(2(k+2))/2) φ_{k+2}
-  --   ‖φ_{k+1}'‖² = (2(k+1)/4)·1 + (2(k+2)/4)·1 = (k+1)/2 + (k+2)/2 = (2k+3)/2
-  --   For n = 0: φ₀' = -x φ₀, ‖φ₀'‖² = ∫x²|φ₀|² = 1/2
-  -- DEPENDENCIES: hermiteFunction_deriv_neighbors (proved above), hermiteFunction_orthonormal
+  -- DIFFICULTY: Medium — ~120 lines of integral manipulation
+  -- STRATEGY:
+  --   Case n = 0: φ₀'=-xφ₀, so ∫|φ₀'|²=∫x²|φ₀|²=π^{-1/2}·∫x²exp(-x²)
+  --     = π^{-1/2}·√π/2 = 1/2 by integral_sq_exp_neg_sq.
+  --   Case n = k+1: from hermiteFunction_deriv_neighbors:
+  --     2φ_{k+1}' = c₁φ_k - c₂φ_{k+2} (c₁=√(2(k+1)), c₂=√(2(k+2)))
+  --     4·∫|φ'|² = c₁²·⟨φ_k,φ_k⟩ + c₂²·⟨φ_{k+2},φ_{k+2}⟩ - 2c₁c₂·⟨φ_k,φ_{k+2}⟩
+  --     = 2(k+1) + 2(k+2) - 0 = 4k+6 by hermiteFunction_orthonormal
+  --     ∫|φ'|² = (2k+3)/2 = (2(k+1)+1)/2.
+  -- DEPENDENCIES: hermiteFunction_deriv_neighbors, hermiteFunction_orthonormal,
+  --   integral_sq_exp_neg_sq (for n=0 case)
 
 /-- Agmon-type pointwise bound for Hermite functions:
     ‖φ_n(x)‖ ≤ C · (n+1)^{1/2} for all x, n, where C is a universal constant.
@@ -1629,14 +1652,37 @@ private theorem summable_rpow_div_sqrt_factorial (r : ℝ) (hr : 0 ≤ r) :
 /-- The series ∑ √(n+1) · r^n / √(n!) converges for any r ≥ 0.
 
     Bound: √(n+1) ≤ n+1 ≤ 2^n, so the series is bounded by (2r)^n/√(n!). -/
-private theorem summable_sqrt_rpow_div_sqrt_factorial (r : ℝ) (_ : 0 ≤ r) :
+private theorem summable_sqrt_rpow_div_sqrt_factorial (r : ℝ) (hr : 0 ≤ r) :
     Summable (fun (n : ℕ) => Real.sqrt (↑(n + 1) : ℝ) *
       (r ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ))) := by
-  sorry
-  -- SORRY STATUS: Summability of √(n+1) · r^n / √(n!)
-  -- DIFFICULTY: Easy — comparison with (2r)^n/√(n!) using √(n+1)≤2^n
-  -- STRATEGY: √(n+1) ≤ n+1 ≤ 2^n, then use summable_rpow_div_sqrt_factorial
-  -- DEPENDENCIES: summable_rpow_div_sqrt_factorial (proved)
+  -- Bound √(n+1) * r^n/√(n!) ≤ 2^n * r^n/√(n!) = (2r)^n/√(n!)
+  -- Then apply summable_rpow_div_sqrt_factorial at (2*r).
+  apply Summable.of_nonneg_of_le
+  -- Nonnegativity of our terms
+  · intro n
+    apply mul_nonneg (Real.sqrt_nonneg _)
+    exact div_nonneg (pow_nonneg hr _) (Real.sqrt_nonneg _)
+  -- Pointwise bound: √(n+1) * r^n/√(n!) ≤ (2*r)^n/√(n!)
+  · intro n
+    -- Key chain: √(n+1) ≤ n+1 ≤ 2^n
+    have h_sqrt_le : Real.sqrt (↑(n + 1) : ℝ) ≤ ↑(n + 1) := by
+      rw [Real.sqrt_le_left (Nat.cast_nonneg' (n + 1))]
+      have : (1 : ℝ) ≤ (↑(n + 1) : ℝ) := by exact_mod_cast Nat.succ_pos n
+      nlinarith [sq_abs (↑(n + 1) : ℝ)]
+    have h_succ_le_pow : (↑(n + 1) : ℝ) ≤ (2 : ℝ) ^ n := by
+      have := n.lt_two_pow_self  -- n < 2^n
+      exact_mod_cast this  -- n + 1 ≤ 2^n
+    -- Combine: √(n+1) ≤ 2^n
+    have h_sqrt_le_pow : Real.sqrt (↑(n + 1) : ℝ) ≤ (2 : ℝ) ^ n :=
+      h_sqrt_le.trans h_succ_le_pow
+    -- Multiply by r^n/√(n!)
+    calc Real.sqrt (↑(n + 1) : ℝ) * (r ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ))
+        ≤ (2 : ℝ) ^ n * (r ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ)) := by
+          gcongr
+      _ = (2 * r) ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ) := by
+          rw [mul_pow]; ring
+  -- Summability of (2r)^n/√(n!)
+  · exact summable_rpow_div_sqrt_factorial (2 * r) (by linarith)
 
 /-- The inner series is summable at every point x.
 
