@@ -1,68 +1,99 @@
-# Requirements: PhysProof Dashboard v3.0
+# Requirements: PhysProof Dashboard v4.0
 
-**Defined:** 2026-03-20
-**Core Value:** Fast, readable, and usable on any device -- linking formal proofs to their scientific foundations
+**Defined:** 2026-03-25
+**Core Value:** Fast, readable, usable on any device — the public face of PhysProof
 
-## v3.0 Requirements
+## v4.0 Requirements
 
-### Research Documentation
+### Rendering
 
-- [x] **REF-01**: Lean files use structured REFERENCES comment blocks with typed entries (PAPER, EXPERIMENT, TEXTBOOK, OPEN) and relevance text
-- [x] **REF-02**: Reference scanner script extracts REFERENCES from all lean files and outputs structured JSON
-- [x] **REF-03**: Scanner integrates with `make end` pipeline (runs after sorry-scan, before dashboard sync)
-- [x] **REF-04**: References stored in KV and served via existing `/api/references` endpoint
-- [x] **REF-05**: Node detail panel displays typed reference badges with clickable links and relevance text
-- [x] **REF-06**: AI-generated narrative (Claude Opus 4.6) connects each file's formalization to its research references
-- [x] **REF-07**: Narratives generated via separate `make narratives` command (not inside `make end`)
-- [x] **REF-08**: Generated narratives cached in KV and displayed in node detail panel
+- [ ] **RENDER-01**: Clicking "Paper" link in node detail panel opens a wide modal with the mathematical paper rendered in KaTeX with academic typography
+- [ ] **RENDER-02**: Papers display theorem/definition/proof/lemma environments with CSS auto-numbering and proper visual styling (indentation, italic theorem body, tombstone for QED)
+- [ ] **RENDER-03**: Paper body text renders in Latin Modern Roman font for academic readability
+- [ ] **RENDER-04**: Long proof blocks are collapsible — user can click to expand/collapse individual proofs
+- [ ] **RENDER-05**: KaTeX auto-render processes `$...$` (inline) and `$$...$$` (display) delimiters throughout the paper HTML
 
-### Polish
+### Generation
 
-- [x] **FIX-01**: Graph view has no blank space gap on the left side
-- [x] **OG-01**: OG preview image shows current proof stats
-- [x] **FONT-01**: Critical fonts self-hosted (no Google Fonts CDN dependency)
-- [x] **TOUCH-01**: SVG graph supports touch pan/zoom on mobile and tablet
+- [ ] **GEN-01**: Running `make papers` generates PhD-level mathematical papers for all graph nodes using Claude Opus API
+- [ ] **GEN-02**: Each paper has three-depth structure: physics intuition (expository) → theorem statements with proof sketches (survey) → full mathematical arguments (full proofs where proved, open problems where sorry)
+- [ ] **GEN-03**: A canonical notation table is injected into every generation prompt ensuring consistent mathematical notation across all 88+ papers
+- [ ] **GEN-04**: Sorry'd theorems are rendered as structured "Open Problem" sections with difficulty rating, attempt history, and suggested strategies from sorry-db
+- [ ] **GEN-05**: Papers include cross-references to related papers in the collection (clickable links to other node papers)
+- [ ] **GEN-06**: Papers include a bibliography section populated from REFERENCES blocks in the Lean source files
+
+### Pipeline
+
+- [ ] **PIPE-01**: `make papers` is a standalone command independent of `make end` (API failures never block commits)
+- [ ] **PIPE-02**: Generated papers are stored in Cloudflare KV with `paper:<path>` keys, served via `/api/paper?path=...` endpoint
+- [ ] **PIPE-03**: Content hash caching — papers are only regenerated when their source Lean file, references, or sorry-db status changes
+- [ ] **PIPE-04**: Incremental generation — `make papers` generates only papers whose source changed, not all 88+ every run
+
+## Previous Milestones
+
+<details>
+<summary>v3.0 Research Documentation (12 requirements — all complete)</summary>
+
+- [x] **REF-01**: Structured REFERENCES comment blocks in lean files
+- [x] **REF-02**: Reference scanner extracts JSON from lean files
+- [x] **REF-03**: Scanner integrated with `make end` pipeline
+- [x] **REF-04**: References stored in KV via `/api/references`
+- [x] **REF-05**: Node detail panel displays typed reference badges
+- [x] **REF-06**: AI-generated narratives via Claude Opus
+- [x] **REF-07**: `make narratives` standalone command
+- [x] **REF-08**: Narratives cached in KV and displayed in detail panel
+- [x] **FIX-01**: Graph blank space fix
+- [x] **OG-01**: Dynamic OG preview image
+- [x] **FONT-01**: Self-hosted fonts
+- [x] **TOUCH-01**: Touch pan/zoom on SVG graph
+
+</details>
 
 ## Future Requirements
 
-### Research Documentation (v3.1+)
-
-- **REF-09**: DOI metadata enrichment via CrossRef API (auto-fill author/year/title)
-- **REF-10**: Reference search/filter in dashboard (find all nodes citing a specific paper)
-- **REF-11**: Reference graph visualization (papers -> lean files bipartite graph)
+- Equation numbering with cross-references within papers
+- Notation index aggregated across all papers
+- Dependency mini-graphs embedded in papers
+- Sticky section navigation sidebar for long papers
+- PDF export via server-side rendering
+- DOI metadata enrichment via CrossRef API
+- Reference search/filter across all nodes
 
 ## Out of Scope
 
 | Feature | Reason |
 |---------|--------|
-| Runtime AI narrative generation in browser | Workers have 30s CPU limit; build-time caching is the correct pattern |
-| workers-og/satori for PNG OG images | 500KB+ bundle size increase for minimal benefit; SVG works on most platforms |
-| Framework migration (React, Svelte) | Vanilla JS Worker is simpler and working well |
-| New API endpoints for external integrations | Existing API surface is sufficient |
-| Inline base64 WOFF2 font embedding | Cloudflare Fonts is simpler if available; fallback only if CF Fonts doesn't work with Workers |
+| Server-side PDF generation | Papers are HTML+KaTeX only — keeps Worker simple |
+| Hand-authored papers | All content is AI-generated from Lean source |
+| Real-time generation in Worker | Pre-generated via `make papers` (30-60s per paper) |
+| MathJax or Typst | KaTeX already loaded for blueprints, no second engine |
+| Replacing blueprints/narratives | Papers complement both as a third content layer |
+| Framework migration | Vanilla JS Worker is working well |
 
 ## Traceability
 
-| Requirement | Phase | Status |
-|-------------|-------|--------|
-| REF-01 | Phase 09 | Complete |
-| REF-02 | Phase 09 | Complete |
-| REF-03 | Phase 09 | Complete |
-| REF-04 | Phase 09 | Complete |
-| REF-05 | Phase 10 | Complete |
-| REF-06 | Phase 11 | Complete |
-| REF-07 | Phase 11 | Complete |
-| REF-08 | Phase 11 | Complete |
-| FIX-01 | Phase 10 | Complete |
-| OG-01 | Phase 10 | Complete |
-| FONT-01 | Phase 10 | Complete |
-| TOUCH-01 | Phase 10 | Complete |
+| Requirement | Phase | Plan | Status |
+|-------------|-------|------|--------|
+| RENDER-01 | — | — | — |
+| RENDER-02 | — | — | — |
+| RENDER-03 | — | — | — |
+| RENDER-04 | — | — | — |
+| RENDER-05 | — | — | — |
+| GEN-01 | — | — | — |
+| GEN-02 | — | — | — |
+| GEN-03 | — | — | — |
+| GEN-04 | — | — | — |
+| GEN-05 | — | — | — |
+| GEN-06 | — | — | — |
+| PIPE-01 | — | — | — |
+| PIPE-02 | — | — | — |
+| PIPE-03 | — | — | — |
+| PIPE-04 | — | — | — |
 
 **Coverage:**
-- v3.0 requirements: 12 total
-- Mapped to phases: 12
-- Unmapped: 0
+- v4.0 requirements: 15 total
+- Mapped to phases: 0
+- Unmapped: 15
 
 ---
-*Requirements defined: 2026-03-20*
-*Last updated: 2026-03-20 after roadmap creation*
+*Requirements defined: 2026-03-25*
