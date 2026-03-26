@@ -977,18 +977,56 @@ theorem OS_contraction_iteration (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ)
       ReflPos.osForm os.toReflectionPositive
         (timeTranslateOnPositiveTime (2 ^ n * τ) (by positivity) f)
         (timeTranslateOnPositiveTime (2 ^ n * τ) (by positivity) f) := by
-  sorry
-  -- SORRY STATUS: Iterated contraction bound (N steps of Cauchy-Schwarz)
-  -- DIFFICULTY: Medium-hard
-  -- STRATEGY: Induction on n.
-  --   Base case n = 0: trivially osForm(T_τ f, T_τ f)^1 ≤ osForm(f,f)^0 * osForm(T_τ f, T_τ f)
-  --   Step n → n+1: use OS_contraction_sq_le applied to T_{2^n τ} f:
-  --     osForm(T_{2^n τ} f, T_{2^n τ} f)² ≤ osForm(f,f) * osForm(T_{2^{n+1} τ} f, T_{2^{n+1} τ} f)
-  --   Then substitute into the inductive hypothesis.
-  -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6
-  -- DEPENDENCIES: OS_contraction_sq_le (proved), OS_contraction_key_reduction (proved)
-  -- NOTE: The tricky part is matching the time parameters after composition:
-  --   timeTranslateOnPositiveTime uses the semigroup law to simplify T_{2^n τ}
+  -- Induction on n. The proof squares the inductive hypothesis and uses
+  -- OS_contraction_sq_le on the tail term to advance 2^n τ → 2^{n+1} τ.
+  induction n with
+  | zero =>
+    -- Goal: osForm(T_τ f, T_τ f) ^ 1 ≤ osForm(f,f) ^ 0 * osForm(T_τ f, T_τ f)
+    simp [pow_zero, pow_one, one_mul]
+  | succ n ih =>
+    -- Abbreviations for readability
+    set A := ReflPos.osForm os.toReflectionPositive
+      (timeTranslateOnPositiveTime τ hτ f) (timeTranslateOnPositiveTime τ hτ f)
+    set B := ReflPos.osForm os.toReflectionPositive f f
+    set C := ReflPos.osForm os.toReflectionPositive
+      (timeTranslateOnPositiveTime (2 ^ n * τ) (by positivity) f)
+      (timeTranslateOnPositiveTime (2 ^ n * τ) (by positivity) f)
+    set D := ReflPos.osForm os.toReflectionPositive
+      (timeTranslateOnPositiveTime (2 ^ (n + 1) * τ) (by positivity) f)
+      (timeTranslateOnPositiveTime (2 ^ (n + 1) * τ) (by positivity) f)
+    have hA : 0 ≤ A := ReflPos.osForm_nonneg _ _
+    have hB : 0 ≤ B := ReflPos.osForm_nonneg _ _
+    -- Step 1: C^2 ≤ B * D via OS_contraction_sq_le at time 2^n * τ
+    have htimeTP : timeTranslateOnPositiveTime (2 * (2 ^ n * τ)) (by positivity) f =
+        timeTranslateOnPositiveTime (2 ^ (n + 1) * τ) (by positivity) f := by
+      simp only [timeTranslateOnPositiveTime]; congr 1; ring_nf
+    have hCS := OS_contraction_sq_le os (2 ^ n * τ) (by positivity) f
+    have hC_sq_le : C ^ 2 ≤ B * D := by
+      calc C ^ 2 ≤ B * ReflPos.osForm os.toReflectionPositive
+            (timeTranslateOnPositiveTime (2 * (2 ^ n * τ)) (by positivity) f)
+            (timeTranslateOnPositiveTime (2 * (2 ^ n * τ)) (by positivity) f) := hCS
+        _ = B * D := by congr 1; exact congrArg₂ _ htimeTP htimeTP
+    -- Step 2: Derive the exponent identity
+    have hexp : (2 ^ n - 1) * 2 + 1 = 2 ^ (n + 1) - 1 := by
+      have h2n : 1 ≤ 2 ^ n := Nat.one_le_two_pow
+      rw [pow_succ 2 n]; omega
+    -- Step 3: The main calc chain
+    -- Square the IH
+    have ih_sq : (A ^ (2 ^ n)) ^ 2 ≤ (B ^ (2 ^ n - 1) * C) ^ 2 :=
+      sq_le_sq' (by linarith [pow_nonneg hA (2 ^ n)]) ih
+    -- Expand (B^{2^n-1} * C)^2 = (B^{2^n-1})^2 * C^2
+    rw [mul_pow] at ih_sq
+    -- Rewrite the goal to use (A^{2^n})^2 form
+    rw [show (2 : ℕ) ^ (n + 1) = 2 ^ n * 2 from pow_succ 2 n, pow_mul A]
+    rw [show (2 : ℕ) ^ n * 2 - 1 = (2 ^ n - 1) * 2 + 1 from hexp.symm]
+    calc (A ^ 2 ^ n) ^ 2
+        ≤ (B ^ (2 ^ n - 1)) ^ 2 * C ^ 2 := ih_sq
+      _ ≤ (B ^ (2 ^ n - 1)) ^ 2 * (B * D) :=
+          mul_le_mul_of_nonneg_left hC_sq_le (sq_nonneg _)
+      _ = B ^ ((2 ^ n - 1) * 2 + 1) * D := by
+          rw [← mul_assoc]; congr 1
+          rw [sq, ← pow_add, ← pow_succ]
+          congr 1; omega
 
 theorem OS_contraction_property (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ)
     (f : ReflPos.positiveTimeTestFunctions) :
