@@ -1132,9 +1132,8 @@ private theorem expMap_surjective (n : ℕ) :
     For any X ∈ su(n), the path t ↦ exp(tX) is a continuous path from I to exp(X).
     Since exp is surjective, every element of SU(n) is joined to I by a path.
 
-    **Note:** The only sorry in this proof is in `expMap_surjective`. The path
-    construction (`expPath`) and the conclusion (PathConnectedSpace → ConnectedSpace)
-    are fully proved. -/
+    This proof is sorry-free: `expMap_surjective`, `expPath`, and the conclusion
+    (PathConnectedSpace → ConnectedSpace) are all fully proved. -/
 theorem connected (n : ℕ) (_hn : 1 ≤ n) : ConnectedSpace (SpecialUnitaryGroup n) := by
   -- Show path-connected, which implies connected
   haveI : PathConnectedSpace (SpecialUnitaryGroup n) :=
@@ -1705,7 +1704,7 @@ private lemma adjointMatrix_det (U : SpecialUnitaryGroup 2) :
               SpecialUnitaryGroup.SU2.T₃, Matrix.one_apply] <;>
         norm_num [Complex.I_re, Complex.I_im]
     rw [h, Matrix.det_one]
-  -- Step 3: SU(2) is connected (depends on sorry for SU(n≥2))
+  -- Step 3: SU(2) is connected (sorry-free: uses expMap_surjective which is proved)
   haveI : ConnectedSpace (SpecialUnitaryGroup 2) :=
     SpecialUnitaryGroup.connected 2 (by omega)
   -- Step 4: det ∘ ρ is continuous
@@ -3461,12 +3460,10 @@ assert_no_sorry det_surjective_onto_U1
 assert_no_sorry SpecialUnitaryGroup.expMap
 assert_no_sorry SpecialUnitaryGroup.liealgebra_dim
 assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_orthogonal
--- assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_det  -- skip: transitive sorry (SU(n) connected)
--- assert_no_sorry SpecialOrthogonalGroup.ker_subset_pair  -- skip: transitive sorry
--- assert_no_sorry SpecialOrthogonalGroup.surj_of_trace_pos  -- skip: transitive sorry
--- assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3  -- skip: transitive sorry
--- assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective  -- skip: transitive sorry
--- assert_no_sorry SpecialUnitaryGroup.expMap_surjective  -- skip: transitive sorry (unitary_diag, adjust_angles)
+-- NOTE: adjointMatrix_det, ker_subset_pair, surj_of_trace_pos, SU2_to_SO3_surjective,
+-- and expMap_surjective are all sorry-free now (verified via #print axioms on
+-- SU2_double_covers_SO3), but they are private and cannot be referenced by assert_no_sorry.
+assert_no_sorry SpecialOrthogonalGroup.SU2_double_covers_SO3
 assert_no_sorry SpecialUnitaryGroup.adjust_angles
 assert_no_sorry SpecialUnitaryGroup.simultaneous_diag_commuting_hermitian
 assert_no_sorry SpecialUnitaryGroup.connected
