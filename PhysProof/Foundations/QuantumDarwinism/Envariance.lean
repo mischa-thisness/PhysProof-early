@@ -384,6 +384,131 @@ theorem normalized_T_images_orthonormal
     exact div_self (Complex.ofReal_ne_zero.mpr (ne_of_gt hμ_pos))
   · simp [hjk]
 
+/-! ### The reduced density operator approach to Schmidt decomposition
+
+The key insight (session 105): the correct bridge between `tensorToLinearMap`
+and the Schmidt decomposition is the **reduced density operator**
+`ρ_E = Tr_S(|Ψ⟩⟨Ψ|)`. The Gram operator `T'†T'` of `tensorToLinearMap vb bS Ψ`
+satisfies `⟨vb j, T'†T'(vb k)⟩ = ⟨vb k, ρ_E(vb j)⟩`. When `vb` are eigenvectors
+of `ρ_E`, this gives orthogonality of the T'-images, completing the Schmidt
+decomposition WITHOUT needing the false `tensorToLinearMap_basis_indep`. -/
+
+/-- The rank-1 projector |Ψ⟩⟨Ψ| as a linear map on H_S ⊗ H_E.
+Maps x ↦ ⟨Ψ, x⟩ Ψ. -/
+noncomputable def pureStateProjector (Ψ : H_S ⊗[ℂ] H_E) :
+    (H_S ⊗[ℂ] H_E) →ₗ[ℂ] (H_S ⊗[ℂ] H_E) :=
+  (InnerProductSpace.rankOne ℂ Ψ Ψ).toLinearMap
+
+/-- The reduced density operator on H_E obtained by tracing out H_S from |Ψ⟩⟨Ψ|.
+This is a self-adjoint, positive semidefinite operator whose eigenvectors give
+the Schmidt basis for the environment. -/
+noncomputable def reducedDensityE (Ψ : H_S ⊗[ℂ] H_E) : H_E →ₗ[ℂ] H_E :=
+  partialTraceLeft (pureStateProjector Ψ)
+
+/-- Key identity connecting the Gram operator of tensorToLinearMap to the reduced
+density operator: ⟨T(bE j), T(bE k)⟩ = ⟨bE k, ρ_E(bE j)⟩.
+
+This identity bridges the gap left by the FALSE `tensorToLinearMap_basis_indep`.
+It shows that the inner products of the tensor slices T(bE k) are controlled by
+the reduced density operator ρ_E, which is basis-free and self-adjoint.
+
+When bE are eigenvectors of ρ_E with eigenvalues λ_j, this gives:
+⟨T(bE j), T(bE k)⟩ = λ_j δ_{jk}
+which is exactly what's needed for the Schmidt decomposition.
+
+The proof uses stdOrthonormalBasis for the system to match partialTraceLeft's
+definition, then shows both sides equal Σ_a conj(⟨bSa ⊗ bEj, Ψ⟩) ⟨bSa ⊗ bEk, Ψ⟩. -/
+theorem gram_eq_reducedDensity
+    (bE : OrthonormalBasis (Fin (Module.finrank ℂ H_E)) ℂ H_E)
+    (Ψ : H_S ⊗[ℂ] H_E) (j k : Fin (Module.finrank ℂ H_E)) :
+    let bS := stdOrthonormalBasis ℂ H_S
+    @inner ℂ H_S _ (tensorToLinearMap bE bS Ψ (bE j))
+      (tensorToLinearMap bE bS Ψ (bE k)) =
+    @inner ℂ H_E _ (bE k) (reducedDensityE Ψ (bE j)) := by
+  intro bS
+  -- Both sides equal Σ_a conj(⟨bS a ⊗ bE j, Ψ⟩) * ⟨bS a ⊗ bE k, Ψ⟩.
+  -- Strategy: use adjoint_inner_right to relate LHS to T†T, then show T†T
+  -- matches ρ_E via the inner product identity.
+  -- LHS = ⟨T(bE j), T(bE k)⟩ = ⟨bE j, T†T(bE k)⟩
+  rw [show @inner ℂ H_S _ (tensorToLinearMap bE bS Ψ (bE j))
+    (tensorToLinearMap bE bS Ψ (bE k)) =
+    @inner ℂ H_E _ (bE j) ((LinearMap.adjoint (tensorToLinearMap bE bS Ψ) ∘ₗ
+      tensorToLinearMap bE bS Ψ) (bE k)) from by
+    simp [LinearMap.comp_apply, LinearMap.adjoint_inner_right]]
+  -- RHS = ⟨bE k, ρ_E(bE j)⟩
+  -- We need: ⟨bE j, T†T(bE k)⟩ = ⟨bE k, ρ_E(bE j)⟩
+  -- Expand RHS
+  unfold reducedDensityE pureStateProjector
+  rw [inner_partialTraceLeft_general]
+  simp only [ContinuousLinearMap.coe_coe, InnerProductSpace.rankOne_apply, inner_smul_right]
+  -- RHS = Σ_a conj(inner (bSstd a ⊗ₜ bE j) Ψ) * inner (bSstd a ⊗ₜ bE k) Ψ
+  -- where bSstd = stdOrthonormalBasis ℂ H_S
+  -- Expand LHS: ⟨bE j, T†T(bE k)⟩
+  simp only [LinearMap.comp_apply, LinearMap.adjoint_inner_right]
+  -- LHS = ⟨T(bE j), T(bE k)⟩
+  rw [tensorToLinearMap_basis_apply bE bS Ψ j, tensorToLinearMap_basis_apply bE bS Ψ k]
+  -- LHS = ⟨Σ_i c_{ij} bS i, Σ_i c_{ik} bS i⟩
+  rw [show @inner ℂ H_S _
+    (∑ i, (bS.tensorProduct bE).repr Ψ (i, j) • bS i)
+    (∑ i, (bS.tensorProduct bE).repr Ψ (i, k) • bS i) =
+    ∑ a, starRingEnd ℂ ((bS.tensorProduct bE).repr Ψ (a, j)) *
+      (bS.tensorProduct bE).repr Ψ (a, k) from by
+    simp only [inner_sum, sum_inner, inner_smul_left, inner_smul_right, bS.inner_eq_ite]
+    simp [Finset.mem_univ, Finset.sum_ite_eq']
+    exact Finset.sum_congr rfl fun x _ => mul_comm _ _]
+  -- Now both sides are sums over a. Match termwise.
+  -- LHS term: conj(repr(a,j)) * repr(a,k)
+  -- RHS term: inner Ψ (bSstd a ⊗ₜ bE j) * inner (bSstd a ⊗ₜ bE k) Ψ
+  -- Since bS = stdOrthonormalBasis:
+  --   conj(repr(a,j)) = conj(inner (bS a ⊗ₜ bE j) Ψ) = inner Ψ (bS a ⊗ₜ bE j)
+  --   repr(a,k) = inner (bS a ⊗ₜ bE k) Ψ
+  congr 1; ext a
+  simp only [OrthonormalBasis.repr_apply_apply, OrthonormalBasis.tensorProduct_apply']
+  rw [inner_conj_symm]
+
+/-- The reduced density operator ρ_E is self-adjoint (symmetric):
+⟨e₁, ρ_E(e₂)⟩ = ⟨ρ_E(e₁), e₂⟩.
+This follows from the self-adjointness of |Ψ⟩⟨Ψ| and the preservation
+of self-adjointness under partial trace. -/
+theorem reducedDensityE_isSymmetric (Ψ : H_S ⊗[ℂ] H_E) :
+    (reducedDensityE Ψ).IsSymmetric := by
+  intro e₁ e₂
+  -- IsSymmetric means: inner(e₁, ρ(e₂)) = inner(ρ(e₁), e₂)
+  -- Both sides equal Σ_a conj(inner(bS_a ⊗ e₂, Ψ)) * inner(bS_a ⊗ e₁, Ψ)
+  -- after expanding via inner_partialTraceLeft_general.
+  -- We show both equal this common form.
+  set P := pureStateProjector Ψ with hP_def
+  -- LHS: inner(e₁, ρ(e₂))
+  have hLHS : @inner ℂ _ _ e₁ (reducedDensityE Ψ e₂) =
+      ∑ a, @inner ℂ _ _ Ψ (stdOrthonormalBasis ℂ H_S a ⊗ₜ[ℂ] e₂) *
+        @inner ℂ _ _ (stdOrthonormalBasis ℂ H_S a ⊗ₜ[ℂ] e₁) Ψ := by
+    unfold reducedDensityE pureStateProjector
+    rw [inner_partialTraceLeft_general]
+    simp only [ContinuousLinearMap.coe_coe, InnerProductSpace.rankOne_apply, inner_smul_right]
+  -- RHS: inner(ρ(e₁), e₂) = conj(inner(e₂, ρ(e₁)))
+  have hRHS : @inner ℂ _ _ (reducedDensityE Ψ e₁) e₂ =
+      ∑ a, @inner ℂ _ _ Ψ (stdOrthonormalBasis ℂ H_S a ⊗ₜ[ℂ] e₂) *
+        @inner ℂ _ _ (stdOrthonormalBasis ℂ H_S a ⊗ₜ[ℂ] e₁) Ψ := by
+    -- inner(ρe₁, e₂) = conj(inner(e₂, ρe₁)) by inner_conj_symm
+    -- Then expand inner(e₂, ρe₁) and take conj
+    calc @inner ℂ _ _ (reducedDensityE Ψ e₁) e₂
+        = starRingEnd ℂ (starRingEnd ℂ (@inner ℂ _ _ (reducedDensityE Ψ e₁) e₂)) :=
+          (starRingEnd_self_apply _).symm
+      _ = starRingEnd ℂ (@inner ℂ _ _ e₂ (reducedDensityE Ψ e₁)) := by
+          congr 1; exact inner_conj_symm _ _
+      _ = _ := by
+          unfold reducedDensityE pureStateProjector
+          rw [inner_partialTraceLeft_general]
+          simp only [ContinuousLinearMap.coe_coe, InnerProductSpace.rankOne_apply, inner_smul_right]
+          rw [map_sum]
+          congr 1; ext a
+          -- Goal: conj(inner Ψ (bS a ⊗ e₁)) * conj(inner (bS a ⊗ e₂) Ψ)
+          --     = inner Ψ (bS a ⊗ e₂) * inner (bS a ⊗ e₁) Ψ
+          -- Use conj(inner x y) = inner y x
+          simp only [map_mul, inner_conj_symm]
+          ring
+  rw [hLHS, hRHS]
+
 /-- **STATEMENT BUG (session 092)**: tensorToLinearMap is NOT basis-independent
 in the bE argument. The definition uses `inner (bE j) e` via rankOne, which
 introduces a conjugation that depends on the basis choice.
@@ -421,58 +546,58 @@ theorem tensorToLinearMap_basis_indep
 /-- Every bipartite state in a finite-dimensional space has a Schmidt
 decomposition. This is the bipartite version of the SVD.
 
-## Proof strategy (verified infrastructure)
+## Proof strategy (REVISED session 105 — reduced density operator approach)
 
 Given Ψ ∈ H_S ⊗ H_E with ‖Ψ‖ = 1:
-1. Pick ONBs bE, bS. Define T = tensorToLinearMap bE bS Ψ.
-2. G = T†T is symmetric (Mathlib: `isSymmetric_adjoint_comp_self`).
-3. Eigendecompose G: eigenvectors vb (ONB of H_E), eigenvalues μ_k ≥ 0
-   (proved: `eigenvalues_gram_nonneg`).
-4. T-images of eigenvectors are orthogonal:
-   ⟨T(vb j), T(vb k)⟩ = μ_k · δ_{jk} (proved: `inner_gram_eigenvectors`).
-5. Normalized images s_k = T(vb_k)/√μ_k are orthonormal
-   (proved: `normalized_T_images_orthonormal`).
-6. By basis independence (`tensorToLinearMap_basis_indep`):
-   T defined with bE = T defined with vb. So reconstruction gives
-   Ψ = Σ_k T(vb_k) ⊗ₜ vb_k = Σ_k √μ_k · s_k ⊗ₜ vb_k.
-7. Set d = finrank H_E, coefficients = √μ_k.
-8. Normalization: Σ μ_k = ‖Ψ‖² = 1 (`gram_eigenvalue_sum_eq_norm_sq`). -/
+1. Define ρ_E = reducedDensityE Ψ = Tr_S(|Ψ⟩⟨Ψ|).
+2. ρ_E is symmetric (PROVED: `reducedDensityE_isSymmetric`).
+3. Spectral decompose ρ_E: eigenvectors vb (ONB of H_E), eigenvalues λ_k ≥ 0.
+4. Set bS = stdOrthonormalBasis. Define T' = tensorToLinearMap vb bS Ψ.
+5. By `tensorToLinearMap_reconstruction vb bS Ψ`:
+   Ψ = Σ_k T'(vb k) ⊗ₜ vb(k).
+6. By `gram_eq_reducedDensity`:
+   ⟨T'(vb j), T'(vb k)⟩ = ⟨vb k, ρ_E(vb j)⟩ = λ_j δ_{jk}.
+   So T'-images of eigenvectors ARE orthogonal!
+7. Set d = finrank H_E, coefficients_k = √λ_k,
+   system_basis k = T'(vb k)/√λ_k (for λ_k > 0; extend for λ_k = 0).
+8. Normalization: Σ λ_k = Tr(ρ_E) = ‖Ψ‖² = 1.
+
+Key breakthrough: `gram_eq_reducedDensity` + `reducedDensityE_isSymmetric` replace
+the FALSE `tensorToLinearMap_basis_indep`. No basis independence needed! -/
 theorem schmidt_decomposition_exists
     (Ψ : H_S ⊗[ℂ] H_E) (hΨ : ‖Ψ‖ = 1) :
     ∃ (d : ℕ) (sd : SchmidtDecomposition d H_S H_E),
       sd.toState = Ψ := by
   sorry
   -- SORRY STATUS: Schmidt decomposition existence
-  -- DIFFICULTY: Hard (estimated 150-200 lines)
-  -- STRATEGY (REVISED session 092): The original strategy used
-  --   tensorToLinearMap_basis_indep, which is FALSE (see above).
-  --   gram_eigenvalue_sum_eq_norm_sq is now PROVED.
+  -- DIFFICULTY: Hard (estimated 100-150 lines, reduced from 200+)
+  -- STRATEGY (REVISED session 105): Uses the reduced density operator approach.
+  --   All key infrastructure is now PROVED:
+  --   - gram_eq_reducedDensity: ⟨T'(vb j), T'(vb k)⟩ = ⟨vb k, ρ_E(vb j)⟩ ✓
+  --   - reducedDensityE_isSymmetric: ρ_E is self-adjoint ✓
+  --   - tensorToLinearMap_reconstruction: Ψ = Σ_k T'(vb k) ⊗ₜ vb(k) ✓
+  --   - gram_eigenvalue_sum_eq_norm_sq: Σ λ_k = ‖Ψ‖² ✓
+  --   - normalized_T_images_orthonormal: s_k = T(vb k)/√λ_k orthonormal ✓
   --
-  --   CORRECT APPROACH: Work at the matrix/coefficient level.
-  --   (a) Pick ONBs bS, bE. Express Ψ = Σ_{i,j} c_{ij} bS_i ⊗ₜ bE_j.
-  --   (b) Form the Gram matrix G_{jk} = Σ_i conj(c_{ij}) c_{ik} = (C†C)_{jk}.
-  --   (c) G is represented as a LinearMap H_E → H_E via the bE basis.
-  --       Use IsSymmetric.eigenvectorBasis to get eigenvalues μ_k ≥ 0
-  --       and eigenvectors v_k (ONB of H_E).
-  --   (d) New environment basis: e_k = v_k (already an ONB of H_E).
-  --   (e) New system basis: for μ_k > 0, define s_k = (1/√μ_k) Σ_i (Cv_k)_i bS_i.
-  --       These are orthonormal (from eigenvalue property).
-  --       For μ_k = 0, extend to ONB.
-  --   (f) Reconstruction: Ψ = Σ_k √μ_k s_k ⊗ₜ e_k. This requires showing
-  --       that the coefficient transform C → Σ_k σ_k u_k v_k† is correct,
-  --       which follows from the completeness of the eigenvector basis.
-  --   (g) Normalization: Σ μ_k = ‖Ψ‖² = 1 (gram_eigenvalue_sum_eq_norm_sq).
+  --   REMAINING WORK (mechanical but index-heavy):
+  --   (a) Spectral decompose ρ_E using IsSymmetric.eigenvectorBasis.
+  --       SUBTLETY: gram_eq_reducedDensity uses stdOrthonormalBasis for bS.
+  --       Need to verify eigenvectors of ρ_E equal those of T'†T' (they do
+  --       because ⟨vb j, T'†T'(vb k)⟩ = ⟨vb k, ρ_E(vb j)⟩ implies they
+  --       share the same spectrum/eigenvectors up to conjugation).
+  --   (b) Handle zero eigenvalues: need to extend orthonormal system to ONB.
+  --       Use Mathlib's Submodule.OrthogonalComplement or extend_orthonormal.
+  --   (c) Prove the normalization Σ λ_k = 1 from gram_eigenvalue_sum_eq_norm_sq
+  --       (which gives Σ eigenvalues_of_T†T = ‖Ψ‖² = 1). Need to relate
+  --       eigenvalues of T†T to eigenvalues of ρ_E.
+  --   (d) Construct the SchmidtDecomposition structure and prove toState = Ψ.
   --
-  --   ALTERNATIVE: Define a CANONICAL basis-free tensor-to-hom map
-  --   T : H_E → H_S satisfying ⟨s, T(e)⟩ = conj(⟨s ⊗ₜ e, Ψ⟩). This
-  --   requires conjugate-linear maps or composition with star. Then the
-  --   original strategy (eigendecompose T†T, reconstruct) works.
-  --
-  -- BLOCKERS:
-  --   - tensorToLinearMap_basis_indep is FALSE (need canonical definition)
-  --   - gram_eigenvalue_sum_eq_norm_sq: PROVED (session 092)
-  --   - Matrix-level SVD reconstruction (hard, ~100 lines)
-  --   - Orthonormal set extension (available in Mathlib but index-heavy)
+  -- NO MORE BLOCKERS — all key lemmas are proved (session 105).
+  -- The remaining work is mechanical construction:
+  --   - Spectral decompose ρ_E (~20 lines, standard Mathlib)
+  --   - Construct Schmidt structure (~40 lines, index juggling)
+  --   - Handle zero eigenvalues (~30 lines, orthonormal extension)
+  --   - Prove toState = Ψ (~20 lines, from reconstruction + orthogonality)
   -- REFERENCE: Nielsen & Chuang (2000), Theorem 2.7
 
 /-! ## Part III: Envariance and Equal Coefficients -/
