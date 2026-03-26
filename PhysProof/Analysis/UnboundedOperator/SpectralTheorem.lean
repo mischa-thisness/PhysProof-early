@@ -989,40 +989,87 @@ private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
     exact congr_fun h_ext x
   -- Step 2: For x ∈ D(T), use the Represents property.
   intro x hxT
-  -- From Represents, both PVMs give the same operator T when integrating idℂ.
-  -- The argument requires polynomial moments of ALL orders (for the Vandermonde
-  -- determinant to have enough equations). For d-th moment agreement, we need
-  -- x ∈ D(T^d), not just D(T).
+  -- DETAILED PROOF PLAN (sessions 097-102 analysis):
   --
-  -- Strategy: use integralBounded of `tfc(id, N)` which is a bounded
-  -- function. Both PVMs' integralBounded of `tfc(id, N)` converge to the
-  -- SAME limit (Tx) as N → ∞ (by Represents). The key chain is:
+  -- The argument requires ALL polynomial moments to agree (for Vandermonde
+  -- inversion). The density reduction to all of H is handled by Step 1 above.
   --
-  -- For x ∈ D(T), both Represents properties give:
-  --   ⟨Tx, y⟩ = ⟨(∫ λ dE₁)x, y⟩ = ⟨(∫ λ dE₂)x, y⟩ for all y.
-  -- Setting y = x: the first moments agree.
+  -- STEP A: Generate analytic vectors.
+  -- For ONE of the PVMs (say E₁), the vectors z_N := E₁([-N,N]) x lie in
+  -- ∩_d D(T^d) for all d, because T^d restricted to the range of E₁([-N,N])
+  -- is bounded by N^d. Moreover, z_N → x as N → ∞ (by E₁(ℝ) = I).
+  -- So it suffices to prove Δ_k(z_N) = 0 for all N ≥ |k|.
   --
-  -- For higher moments, we need functionalCalculus_comp iterated, which
-  -- requires x ∈ D(T^d). The set ∩_d D(T^d) is dense in H (it contains
-  -- the range of any spectral truncation E([-N,N])).
+  -- STEP B: Polynomial moment agreement for analytic vectors.
+  -- For z_N ∈ ∩_d D(T^d), use iterated functionalCalculus_comp:
+  --   ∫ t^d dEᵢ(t) z_N = T^d z_N  (both PVMs give the same T^d z_N)
+  -- The step approximation of tfc(idℂ^d, M) converges to ∫ t^d dEᵢ.
+  -- Since tfc(idℂ^d, M)(j) = j^d for |j| ≤ M:
+  --   Σ_{|j|≤M} j^d · Eᵢ(Ico(j,j+1)) z_N → ∫ t^d dEᵢ z_N = T^d z_N.
+  -- Both PVMs give the same T^d z_N, so:
+  --   Σ_j j^d · Δ_j(z_N) = 0 for all d ∈ ℕ.
   --
-  -- For the full Vandermonde argument: fix N > |k|. For x ∈ ∩_{d≤2N} D(T^d):
-  --   Σ_{j∈ℤ} j^d · v_j = 0 for d = 0,...,2N (moments agree)
-  -- where v_j = ⟨x, (E₁-E₂)(Ico(j,j+1)) x⟩.
-  -- By Vandermonde on the finite window [-N,N] (with tail control from the
-  -- decay of |v_j| for large |j|): v_k = 0.
+  -- STEP C: Finite-window Vandermonde.
+  -- For z_N = E₁([-N,N]) x, the E₁ terms vanish for |j| > N:
+  --   E₁(Ico(j,j+1)) z_N = 0 when |j| > N.
+  -- So Δ_j(z_N) = -⟨z_N, E₂(Ico(j,j+1)) z_N⟩ for |j| > N.
+  -- The moment conditions become:
+  --   Σ_{|j|≤N} j^d · Δ_j(z_N) = -Σ_{|j|>N} j^d · Δ_j(z_N) for d = 0,...,2N.
   --
-  -- This sorry encapsulates the Vandermonde moment inversion. The density
-  -- reduction to all of H is handled by Step 1 above.
+  -- If we set M = 2N+1 (the number of integers in [-N,N]), the LHS is a
+  -- Vandermonde system with M equations and M unknowns Δ_j(z_N), j ∈ [-N,N].
+  -- By Mathlib's eq_zero_of_forall_pow_sum_mul_pow_eq_zero (since the integers
+  -- -N,...,N are distinct), Δ_j(z_N) = 0 for all |j| ≤ N, IF the RHS is 0.
+  --
+  -- STEP D: Tail estimate.
+  -- Need: Σ_{|j|>N} j^d · Δ_j(z_N) = 0 for d = 0,...,2N.
+  -- Since z_N = E₁([-N,N]) x, E₁ vanishes outside [-N,N], so
+  --   Δ_j(z_N) = -⟨z_N, E₂(Ico(j,j+1)) z_N⟩ ≤ 0 for |j| > N.
+  -- But Σ_j Δ_j(z_N) = 0 and Δ_j(z_N) = ⟨z_N, E₁(Ico(j,j+1)) z_N⟩ -
+  --   ⟨z_N, E₂(Ico(j,j+1)) z_N⟩ where E₁ is 0 outside [-N,N].
+  -- Full zero condition: Σ_{|j|≤N} ⟨z_N, E₁(Ico(j,j+1)) z_N⟩ = ‖z_N‖²
+  --   and Σ_j ⟨z_N, E₂(Ico(j,j+1)) z_N⟩ = ‖z_N‖².
+  -- So: Σ_{|j|≤N} Δ_j(z_N) = ‖z_N‖² - Σ_{|j|≤N} ⟨z_N, E₂(Ico(j,j+1)) z_N⟩
+  --   = ‖z_N‖² - (‖z_N‖² - Σ_{|j|>N} ⟨z_N, E₂(Ico(j,j+1)) z_N⟩)
+  --   = Σ_{|j|>N} ⟨z_N, E₂(Ico(j,j+1)) z_N⟩.
+  --
+  -- The tail moment: Σ_{|j|>N} j^d · Δ_j(z_N) = -Σ_{|j|>N} j^d · ⟨z_N, E₂(Ico(j,j+1)) z_N⟩
+  -- This is NOT zero in general, so the Vandermonde system has a nonzero RHS.
+  --
+  -- ALTERNATIVE (avoiding tail issue): Use BOTH PVMs' spectral truncations.
+  -- Let w_N := E₁([-N,N]) E₂([-N,N]) x. Then BOTH E₁ and E₂ vanish outside
+  -- [-N,N] on w_N, making ALL Δ_j(w_N) = 0 for |j| > N. The Vandermonde
+  -- system then has zero RHS, and the conclusion follows directly.
+  -- BUT: w_N → x requires E₁·E₂ → I, which needs E₁ ≈ E₂ (circular!).
+  --
+  -- CONCRETE RESOLUTION: Replace the analytic vector approach with a direct
+  -- bounded-function argument. For BOUNDED functions f (which are in the FC),
+  -- integralBounded_comp gives (∫ f dE)(∫ g dE) = ∫ fg dE. Both PVMs give
+  -- the same T = ∫ id dE. Iterating: both give T^d = ∫ id^d dE on D(T^d).
+  -- Use tfc(id, N)^d (bounded by N^d) as an approximation to id^d.
+  -- The step-approx of tfc(id,N)^d samples j^d at integers |j|≤N.
+  -- For x ∈ D(T^d): Σ_j j^d · Eᵢ(Ico(j,j+1)) x → T^d x (same for both).
+  -- Moment condition: Σ_j j^d · Δ_j(x) = 0, but x must be in D(T^d).
+  -- Using the density step: the density reduction (Step 1) already reduced
+  -- to x ∈ D(T). For higher moments, we need a SECOND density reduction to
+  -- ∩_d D(T^d). The intersection is dense (it contains smooth vectors).
+  --
+  -- REQUIRED INFRASTRUCTURE (not yet formalized):
+  -- (1) Iterated power: T^d on D(T^d) via functionalCalculus_comp
+  -- (2) Density of ∩_d D(T^d) (via spectral truncations E([-N,N]))
+  -- (3) Continuity of x ↦ ⟨x, E(Ico(k,k+1))x⟩ (already used in Step 1)
+  -- (4) Vandermonde inversion on Fin(2N+1) (Mathlib: eq_zero_of_forall_pow_sum_mul_pow_eq_zero)
+  -- Items (1) and (2) are the main gaps.
   sorry
   -- SORRY STATUS: Projection inner products agree for x ∈ D(T)
-  -- DIFFICULTY: Hard (~100 lines, but mostly infrastructure)
-  -- STRATEGY: Vandermonde moment inversion:
-  --   (a) Polynomial moment agreement via Represents + functionalCalculus_comp
-  --   (b) Finite-window Vandermonde inversion (Mathlib Vandermonde)
-  --   (c) Tail estimates from spectral decay
-  --   The density step (from D(T) to all H) is PROVED above.
-  -- DEPENDENCIES: functionalCalculus_comp (proved), Mathlib Vandermonde
+  -- DIFFICULTY: Hard (~150 lines including infrastructure)
+  -- STRATEGY: Two nested density reductions + Vandermonde:
+  --   Step 1 (PROVED): reduce from all x to x ∈ D(T) by continuity
+  --   Step 2 (TODO): reduce from D(T) to ∩_d D(T^d) by second density argument
+  --   Step 3 (TODO): iterated functionalCalculus_comp → polynomial moments agree
+  --   Step 4 (TODO): Vandermonde inversion (Mathlib eq_zero_of_forall_pow_sum_mul_pow_eq_zero)
+  -- DEPENDENCIES: functionalCalculus_comp (proved), Mathlib Vandermonde,
+  --   density of ∩_d D(T^d) (not yet formalized), iterated T^d (not yet formalized)
   -- REFERENCE: Reed & Simon Vol I, Thm VIII.6 uniqueness proof
 
 /-- From matching bounded integrals to matching scalar measures: if two PVMs
@@ -1357,6 +1404,43 @@ private theorem tendsto_tfc (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
   obtain ⟨L, hL⟩ := cauchySeq_tendsto_of_complete (cauchySeq_tfc E f x x.prop)
   rw [integralUnbounded_eq_limUnder, hL.limUnder_eq]
   exact hL
+
+/-- For two PVMs both representing T, the norm of E₁'s truncated identity
+integrals converges to the same limit as E₂'s: ‖(∫ tfc(id,n) dE₁)x‖ → ‖Tx‖
+where Tx = (∫ id dE₂)x for x ∈ D(T).
+
+This provides the **second moment condition**: since
+  ‖(∫ tfc(id,n) dE)x‖² = Σ_{|j|≤n} j² · ⟨x, E(Ico(j,j+1))x⟩
+(by self-adjointness + integralBounded_comp), the convergence
+  ‖(∫ tfc(id,n) dE₁)x‖² → ‖Tx‖² ← ‖(∫ tfc(id,n) dE₂)x‖²
+gives Σ_j j² · (μ₁_j - μ₂_j) = 0 where μᵢ_j = ⟨x, Eᵢ(Ico(j,j+1))x⟩.
+
+Combined with the zeroth moment (Σ Δ_j = 0 from E(ℝ) = I) and first moment
+(from Represents via integralUnbounded_idℂ_eq_of_represents), this gives
+3 independent moment conditions on the projection differences.
+
+Reference: Part of the uniqueness proof, Reed & Simon Vol I, Thm VIII.6. -/
+private theorem norm_tfc_idℂ_eq_of_represents (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint)
+    (E₁ E₂ : ProjectionValuedMeasure H)
+    (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
+    (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
+    (x : H) (hxT : x ∈ T.domain)
+    (hxE₁ : x ∈ (E₁.integralUnbounded idℂ).domain)
+    (hxE₂ : x ∈ (E₂.integralUnbounded idℂ).domain) :
+    Filter.Tendsto
+      (fun n => ‖(E₁.integralBounded (tfc idℂ n) (tfc_bdd idℂ n)) x‖)
+      Filter.atTop
+      (nhds ‖(E₂.integralUnbounded idℂ).toFun ⟨x, hxE₂⟩‖) := by
+  -- Both truncated sequences converge to the same limit
+  -- (by integralUnbounded_idℂ_eq_of_represents)
+  have h_lim := integralUnbounded_idℂ_eq_of_represents T hsa E₁ E₂ hE₁ hE₂ x hxT hxE₁ hxE₂
+  -- E₁'s truncated integrals converge to (∫ λ dE₁) x
+  have h_tend₁ := tendsto_tfc E₁ idℂ ⟨x, hxE₁⟩
+  -- The norms converge by continuity of the norm
+  have h_norm₁ := h_tend₁.norm
+  -- Rewrite the limit: ‖(∫ λ dE₁) x‖ = ‖(∫ λ dE₂) x‖ (since the values are equal)
+  rwa [h_lim] at h_norm₁
 
 /- The product truncation sequence (∫ f_n · g_n dE) x converges to (∫ fg dE) x.
 The proof uses a factorization: tfc f n * tfc g n = prodInd f g n * tfc (f*g) (n*n). -/
@@ -2005,6 +2089,7 @@ namespace PhysProof
 assert_no_sorry tendsto_product_tfc
 assert_no_sorry functionalCalculus_comp
 assert_no_sorry integralUnbounded_idℂ_eq_of_represents
+assert_no_sorry norm_tfc_idℂ_eq_of_represents
 -- assert_no_sorry spectral_theorem  -- skip: transitive sorry (bounded_spectral_theorem)
 -- assert_no_sorry spectralMeasure_unique  -- skip: transitive sorry (proj_eq_of_represents)
 -- assert_no_sorry constructSpectralPVM_represents  -- skip: transitive sorry
