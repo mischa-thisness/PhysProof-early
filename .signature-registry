@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-25T17:46:11.957443",
+  "generated": "2026-03-25T18:28:26.879648",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -4756,7 +4756,7 @@
     },
     "foldl_min_le_init": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 113,
+      "line": 114,
       "kind": "theorem",
       "signature": "private theorem foldl_min_le_init (x : Nat) (xs : List Nat) : xs.foldl Nat.min x \u2264 x",
       "hash": "fd6cea339749457e"
@@ -4777,322 +4777,434 @@
     },
     "gapDetectorDirect": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 159,
+      "line": 160,
       "kind": "def",
       "signature": "def gapDetectorDirect (spec : FiniteSpectrum) : Bool := spec.contains 0 && !(spec.contains 1) && spec.any (\u00b7 \u2265 2) /-! ## 2. Direct Function Equals `hasGap` -/ /",
       "hash": "059b91f5383478d1"
     },
     "gapDetectorDirect_eq_hasGap": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 174,
+      "line": 175,
       "kind": "theorem",
       "signature": "theorem gapDetectorDirect_eq_hasGap (spec : FiniteSpectrum) : gapDetectorDirect spec = hasGap spec",
       "hash": "f633ccfb2e10a125"
     },
     "bfRun_fuel_mono": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 259,
+      "line": 260,
       "kind": "theorem",
       "signature": "theorem bfRun_fuel_mono (prog : List BFInstruction) (s : BFState) (fuel k : Nat) (result : BFState) (h : bfRun prog s fuel = some result) : bfRun prog s (fuel + k) = some result",
       "hash": "ebd8115dd1b58163"
     },
     "bfRunOnInput_fuel_mono": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 286,
+      "line": 287,
       "kind": "theorem",
       "signature": "theorem bfRunOnInput_fuel_mono (prog : List BFInstruction) (inp : List UInt8) (fuel k : Nat) (result : List UInt8) (h : bfRunOnInput prog inp fuel = some result) : bfRunOnInput prog inp (fuel + k) = some result",
       "hash": "4c6b11d611397b55"
     },
     "foldl_max_ge_init": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 297,
+      "line": 298,
       "kind": "theorem",
       "signature": "private theorem foldl_max_ge_init (x : Nat) (xs : List Nat) : x \u2264 xs.foldl Nat.max x",
       "hash": "ec422c0cf4686eda"
     },
     "foldl_max_ge_mem": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 304,
+      "line": 305,
       "kind": "theorem",
       "signature": "private theorem foldl_max_ge_mem (x : Nat) {y : Nat} {xs : List Nat} (hy : y \u2208 xs) : y \u2264 xs.foldl Nat.max x",
       "hash": "230384a7b91ba97a"
     },
     "encodeUnary_length'": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 316,
+      "line": 317,
       "kind": "theorem",
       "signature": "private theorem encodeUnary_length' (a : Nat) (as : List Nat) : (encodeUnary (a :: as)).length = as.foldl Nat.max a + 1",
       "hash": "32a7c2e506e9593b"
     },
     "spec_elem_lt_encodeLen": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 324,
+      "line": 325,
       "kind": "theorem",
       "signature": "theorem spec_elem_lt_encodeLen (spec : FiniteSpectrum) (x : Nat) (hx : x \u2208 spec) : x < (encodeUnary spec).length",
       "hash": "d835d1b1e73589f5"
     },
     "bfExecOne_append": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 346,
+      "line": 347,
       "kind": "theorem",
       "signature": "private theorem bfExecOne_append (i : BFInstruction) (is rest : List BFInstruction) (s : BFState) : bfExecOne ((i :: is) ++ rest) s = (bfExecOne (i :: is) s).map (fun \u27e8prog', s'\u27e9 => (prog' ++ rest, s'))",
       "hash": "b0cb52647f04914f"
     },
     "bfRun_append": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 370,
+      "line": 371,
       "kind": "theorem",
       "signature": "private theorem bfRun_append (prog rest : List BFInstruction) (s : BFState) (fuel : Nat) (s' : BFState) (h : bfRun prog s fuel = some s') : \u2203 fuel', fuel' \u2264 fuel \u2227 bfRun (prog ++ rest) s fuel = bfRun rest s' fuel'",
       "hash": "505d632cd22387e4"
     },
     "bfRunOnInput_fuel_ge": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 425,
+      "line": 426,
       "kind": "theorem",
       "signature": "private theorem bfRunOnInput_fuel_ge (prog : List BFInstruction) (inp : List UInt8) (f fuel : Nat) (result : List UInt8) (hf : f \u2264 fuel) (h : bfRunOnInput prog inp f = some result) : bfRunOnInput prog inp fuel = some result",
       "hash": "2c3acc42aed3dd51"
     },
     "scanBody": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 438,
+      "line": 439,
       "kind": "def",
       "signature": "private def scanBody : List BFInstruction := [.decrement, .loop [.loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .loop [.decrement], .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft], .input] /",
       "hash": "5dcca3d37cca9a33"
     },
     "phase4": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 447,
+      "line": 448,
       "kind": "def",
       "signature": "private def phase4 : List BFInstruction := [.moveRight, .moveRight, .moveRight, .loop [.moveRight, .loop [.moveRight, .loop [.moveRight, .increment, .moveLeft, .loop [.decrement]], .moveLeft, .loop [.decrement]], .moveLeft, .loop [.decrement]], .moveRight, .moveRight, .moveRight, .output] /",
       "hash": "e7da6e28c89da8ca"
     },
     "scan_iteration_cur1": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 471,
+      "line": 472,
       "kind": "theorem",
       "signature": "private theorem scan_iteration_cur1 (fA fB fC b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB fC 1 (b :: bs)) (fuel + 4) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB fC b bs) fuel",
       "hash": "35fdebe9ef2b6ce9"
     },
     "scan_iteration_cur2_fC0": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 478,
+      "line": 479,
       "kind": "theorem",
       "signature": "private theorem scan_iteration_cur2_fC0 (fA fB b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 0 2 (b :: bs)) (fuel + 20) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 1 b bs) fuel",
       "hash": "1cc15b3a6bce5470"
     },
     "scan_iteration_cur2_fC1": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 487,
+      "line": 488,
       "kind": "theorem",
       "signature": "private theorem scan_iteration_cur2_fC1 (fA fB b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 1 2 (b :: bs)) (fuel + 22) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 1 b bs) fuel",
       "hash": "026d2a0aeba08a52"
     },
     "bfRun_map_output_fuel_ge'": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 495,
+      "line": 496,
       "kind": "theorem",
       "signature": "private theorem bfRun_map_output_fuel_ge' (prog : List BFInstruction) (s : BFState) (f fuel : Nat) (result : List UInt8) (hf : f \u2264 fuel) (h : (bfRun prog s f).map BFState.outputBuf = some result) : (bfRun prog s fuel).map BFState.outputBuf = some result",
       "hash": "8df369cd26224d24"
     },
     "scanAndOutput_output": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 505,
+      "line": 506,
       "kind": "theorem",
       "signature": "private theorem scanAndOutput_output (flagA flagB flagC currentByte : UInt8) (remaining : List UInt8) (hcur : currentByte = 1 \u2228 currentByte = 2) (hrem : \u2200 v \u2208 remaining, v = 1 \u2228 v = 2) (hfA : flagA = 0 \u2228 flagA = 1) (hfB : flagB = 0 \u2228 flagB = 1) (hfC : flagC = 0 \u2228 flagC = 1) (fuel : Nat) (hfuel : (remaining.length + 1) * 25 + 35 \u2264 fuel) : (bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState flagA flagB flagC currentByte remaining) fuel).map BFState.outputBuf = some [if flagA != 0 && fl",
       "hash": "1f12f516686f0838"
     },
     "phase12": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 572,
+      "line": 573,
       "kind": "def",
       "signature": "private def phase12 : List BFInstruction := [ .input, .decrement, .loop [.loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft] ] ++ [ .moveRight, .input, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .decrement, .loop [.loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .decrement, .moveLeft, .mov",
       "hash": "ea09d67b329ae922"
     },
     "phase34": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 591,
+      "line": 592,
       "kind": "def",
       "signature": "private def phase34 : List BFInstruction := [ .moveRight, .input, .loop [.decrement, .loop [.loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .loop [.decrement], .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft], .input] ] ++ [ .moveRight, .moveRight, .moveRight, .loop [.moveRight, .loop [.moveRight, .loop [.moveRight, .increment, .moveLeft, .loop [.decrement]], .moveLeft, .loop [.decrement]], .moveLeft, .loop [.decrement]], .moveRight, .moveRight, ",
       "hash": "19cc6e72e308d457"
     },
     "phase12_enters_scan_b1_b1": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 621,
+      "line": 622,
       "kind": "theorem",
       "signature": "private theorem phase12_enters_scan_b1_b1 (b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun gapDetectorUnaryAST (BFState.initial (1 :: 1 :: b :: bs)) (fuel + 20) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 0 1 0 b bs) fuel",
       "hash": "71a72ac72312d00b"
     },
     "phase12_enters_scan_b1_b2": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 635,
+      "line": 636,
       "kind": "theorem",
       "signature": "private theorem phase12_enters_scan_b1_b2 (b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun gapDetectorUnaryAST (BFState.initial (1 :: 2 :: b :: bs)) (fuel + 35) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 0 0 0 b bs) fuel",
       "hash": "4e9385dd83b4ae1e"
     },
     "phase12_enters_scan_b2_b1": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 649,
+      "line": 650,
       "kind": "theorem",
       "signature": "private theorem phase12_enters_scan_b2_b1 (b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun gapDetectorUnaryAST (BFState.initial (2 :: 1 :: b :: bs)) (fuel + 35) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 1 1 0 b bs) fuel",
       "hash": "6a276b0b7c992b72"
     },
     "phase12_enters_scan_b2_b2": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 663,
+      "line": 664,
       "kind": "theorem",
       "signature": "private theorem phase12_enters_scan_b2_b2 (b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun gapDetectorUnaryAST (BFState.initial (2 :: 2 :: b :: bs)) (fuel + 50) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 1 0 0 b bs) fuel",
       "hash": "1f185dae1a005657"
     },
     "bfGap_on_bytes": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 677,
+      "line": 678,
       "kind": "theorem",
       "signature": "private theorem bfGap_on_bytes (b0 b1 : UInt8) (rest : List UInt8) (hb0 : b0 = 1 \u2228 b0 = 2) (hb1 : b1 = 1 \u2228 b1 = 2) (hrest : \u2200 v \u2208 rest, v = 1 \u2228 v = 2) (fuel : Nat) (hfuel : (rest.length + 2) * 25 + 1200 \u2264 fuel) : bfRunOnInput gapDetectorUnaryAST (b0 :: b1 :: rest) fuel = some [if (b0 == 2) && !(b1 == 2) && rest.any (\u00b7 == 2) then 1 else 0]",
       "hash": "38b1631b830e83b8"
     },
     "bfGap_empty": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 747,
+      "line": 748,
       "kind": "theorem",
       "signature": "private theorem bfGap_empty (fuel : Nat) (hfuel : 1200 \u2264 fuel) : bfRunOnInput gapDetectorUnaryAST [] fuel = some [0]",
       "hash": "b41b90ede978c4f1"
     },
     "bfGap_single": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 752,
+      "line": 753,
       "kind": "theorem",
       "signature": "private theorem bfGap_single (b : UInt8) (hb : b = 1 \u2228 b = 2) (fuel : Nat) (hfuel : 1220 \u2264 fuel) : bfRunOnInput gapDetectorUnaryAST [b] fuel = some [0]",
       "hash": "ca287512c832752e"
     },
     "gapDetectorUnary_correct": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 758,
+      "line": 759,
       "kind": "theorem",
       "signature": "theorem gapDetectorUnary_correct (spec : FiniteSpectrum) (fuel : Nat) (hfuel : (encodeUnary spec).length * 25 + 1200 \u2264 fuel) : bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [if hasGap spec then 1 else 0]",
       "hash": "21cc3be1105a2b67"
     },
     "bitmapDm2Body": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 903,
+      "line": 904,
       "kind": "def",
       "signature": "private def bitmapDm2Body : List BFInstruction := [.decrement, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .loop [.decrement], .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .loop [ .moveRight, .increment, .moveLeft, .loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .decrement, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft ], .moveRight, .moveRight, .moveRight, .mov",
       "hash": "3222c7d7abaa30c8"
     },
     "dm2_loop_exit": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 940,
+      "line": 941,
       "kind": "theorem",
       "signature": "private theorem dm2_loop_exit (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (t q : UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St 0 t q rest inp outp) (fuel + 1) = bfRun prog (mkDm2St 0 t q rest inp outp) fuel",
       "hash": "93738018b5540787"
     },
     "dm2_loop_enter": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 948,
+      "line": 949,
       "kind": "theorem",
       "signature": "private theorem dm2_loop_enter (v t q : UInt8) (hv : v \u2260 0) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v t q rest inp outp) (fuel + 1) = bfRun (bitmapDm2Body ++ [BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v t q rest inp outp) fuel",
       "hash": "d00b19e783f5c0fa"
     },
     "dm2_body_toggle0": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 963,
+      "line": 964,
       "kind": "theorem",
       "signature": "private theorem dm2_body_toggle0 (v q : UInt8) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun (bitmapDm2Body ++ [BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v 0 q rest inp outp) (fuel + 46) = bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St (v - 1) 1 q rest inp outp) fuel",
       "hash": "2d637ba9154e8680"
     },
     "dm2_body_toggle1": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 980,
+      "line": 981,
       "kind": "theorem",
       "signature": "private theorem dm2_body_toggle1 (v q : UInt8) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun (bitmapDm2Body ++ [BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v 1 q rest inp outp) (fuel + 51) = bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St (v - 1) 0 (q + 1) rest inp outp) fuel",
       "hash": "779ea78cd19fc267"
     },
     "dm2_step0": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 995,
+      "line": 996,
       "kind": "theorem",
       "signature": "private theorem dm2_step0 (v q : UInt8) (hv : v \u2260 0) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v 0 q rest inp outp) (fuel + 47) = bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St (v - 1) 1 q rest inp outp) fuel",
       "hash": "c1707647821db1c3"
     },
     "dm2_step1": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1008,
+      "line": 1009,
       "kind": "theorem",
       "signature": "private theorem dm2_step1 (v q : UInt8) (hv : v \u2260 0) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v 1 q rest inp outp) (fuel + 52) = bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St (v - 1) 0 (q + 1) rest inp outp) fuel",
       "hash": "de10161ddd3e4c32"
     },
     "dm2_loop_correct": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1035,
+      "line": 1036,
       "kind": "theorem",
       "signature": "private theorem dm2_loop_correct (n : Nat) (hn : n \u2264 255) (q : UInt8) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) (hfuel : 52 * n + 1 \u2264 fuel) : \u2203 fuel_rem, fuel_rem \u2264 fuel \u2227 bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St n.toUInt8 0 q rest inp outp) fuel = bfRun prog (mkDm2St 0 (n % 2).toUInt8 (q + (n / 2).toUInt8) rest inp outp) fuel_rem",
       "hash": "783757b30f9df431"
     },
+    "uint8_and_or_distrib": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1114,
+      "kind": "theorem",
+      "signature": "private theorem uint8_and_or_distrib (x y z : UInt8) : (x ||| y) &&& z = (x &&& z) ||| (y &&& z)",
+      "hash": "cd39df01c0a73e4b"
+    },
+    "uint8_shr_or": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1122,
+      "kind": "theorem",
+      "signature": "private theorem uint8_shr_or (x y n : UInt8) : (x ||| y) >>> n = (x >>> n) ||| (y >>> n)",
+      "hash": "fa92a3ea0c59b66e"
+    },
+    "uint8_or_zero'": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1131,
+      "kind": "theorem",
+      "signature": "private theorem uint8_or_zero' (x : UInt8) : x ||| 0 = x := by apply UInt8.eq_of_toBitVec_eq; rw [UInt8.toBitVec_or]; exact BitVec.or_zero /",
+      "hash": "bbaf3d0a62fc9157"
+    },
+    "uint8_or_one_and_one": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1135,
+      "kind": "theorem",
+      "signature": "private theorem uint8_or_one_and_one (x : UInt8) : (x ||| 1) &&& 1 = 1 := by apply UInt8.eq_of_toBitVec_eq rw [UInt8.toBitVec_and, UInt8.toBitVec_or] apply BitVec.eq_of_getLsbD_eq intro i hi simp only [BitVec.getLsbD_and, BitVec.getLsbD_or] cases (UInt8.toBitVec 1).getLsbD i <;> simp /",
+      "hash": "e9f3145070e7a7b8"
+    },
+    "uint8_and1_or_one": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1144,
+      "kind": "theorem",
+      "signature": "private theorem uint8_and1_or_one (x : UInt8) : (x &&& 1) ||| 1 = 1 := by apply UInt8.eq_of_toBitVec_eq rw [UInt8.toBitVec_or, UInt8.toBitVec_and] apply BitVec.eq_of_getLsbD_eq intro i hi simp [BitVec.getLsbD_or, BitVec.getLsbD_and] /",
+      "hash": "8ef75551ddd4a7dd"
+    },
+    "uint8_or_ne_zero_right": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1152,
+      "kind": "theorem",
+      "signature": "private theorem uint8_or_ne_zero_right (x y : UInt8) (hy : y \u2260 0) : x ||| y \u2260 0 := by intro h; apply hy; apply UInt8.eq_of_toBitVec_eq exact (BitVec.or_eq_zero_iff.mp (by rw [\u2190 UInt8.toBitVec_or]; exact congrArg _ h)).2 /",
+      "hash": "f9baae1a4686b09d"
+    },
+    "shift_shr1_and1_zero'": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1162,
+      "kind": "theorem",
+      "signature": "private theorem shift_shr1_and1_zero' (n : Nat) (hn : n < 8) (hn1 : n \u2260 1) : (((1 : UInt8) <<< n.toUInt8) >>> (1 : UInt8)) &&& 1 = 0",
+      "hash": "856588ad83213324"
+    },
+    "shift_shr2_zero'": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1167,
+      "kind": "theorem",
+      "signature": "private theorem shift_shr2_zero' (n : Nat) (hn : n < 2) : ((1 : UInt8) <<< n.toUInt8) >>> (2 : UInt8) = 0",
+      "hash": "55683f6f22cc948a"
+    },
+    "shift_shr2_ne_zero'": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1172,
+      "kind": "theorem",
+      "signature": "private theorem shift_shr2_ne_zero' (n : Nat) (hn2 : 2 \u2264 n) (hn8 : n < 8) : ((1 : UInt8) <<< n.toUInt8) >>> (2 : UInt8) \u2260 0",
+      "hash": "3ddff457edb66930"
+    },
+    "shift_one_ne_zero'": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1177,
+      "kind": "theorem",
+      "signature": "private theorem shift_one_ne_zero' (n : Nat) (hn : n < 8) : ((1 : UInt8) <<< n.toUInt8) \u2260 0",
+      "hash": "76113bc04131fd31"
+    },
+    "bitmap_foldl_and1": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1189,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_foldl_and1 (spec : List Nat) (acc : UInt8) : (spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) acc) &&& 1 = if spec.contains 0 then 1 else acc &&& 1",
+      "hash": "0625ed277cc07f7f"
+    },
+    "bitmap_foldl_shr1_and1": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1221,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_foldl_shr1_and1 (spec : List Nat) (acc : UInt8) : ((spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) acc) >>> (1 : UInt8)) &&& 1 = if spec.contains 1 then 1 else (acc >>> (1 : UInt8)) &&& 1",
+      "hash": "910ff2ba040a49aa"
+    },
+    "bitmap_foldl_shr2_ne_zero": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1257,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_foldl_shr2_ne_zero (spec : List Nat) (acc : UInt8) : ((spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) acc) >>> (2 : UInt8) \u2260 0) \u2194 (acc >>> (2 : UInt8) \u2260 0 \u2228 \u2203 e \u2208 spec, 2 \u2264 e \u2227 e < 8)",
+      "hash": "71c43b131be3dace"
+    },
+    "bitmap_byte_foldl_ne_zero": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1298,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_byte_foldl_ne_zero (j : Nat) (spec : List Nat) (acc : UInt8) : (spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == j then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) acc \u2260 0) \u2194 (acc \u2260 0 \u2228 \u2203 e \u2208 spec, e / 8 = j)",
+      "hash": "76aebb7940647a46"
+    },
+    "encodeBitmap_getElem": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1326,
+      "kind": "theorem",
+      "signature": "private theorem encodeBitmap_getElem (spec : FiniteSpectrum) (j : Nat) (hj : j < 32) : (encodeBitmap spec)[j]'(by rw [show (encodeBitmap spec).length = 32 from by simp [encodeBitmap, List.length_map, List.length_range]]; exact hj) = spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == j then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) 0",
+      "hash": "86d1841ae80279b2"
+    },
+    "encodeBitmap_byte_ne_zero": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 1334,
+      "kind": "theorem",
+      "signature": "private theorem encodeBitmap_byte_ne_zero (spec : FiniteSpectrum) (j : Nat) (hj : j < 32) : (encodeBitmap spec)[j]'(by rw [show (encodeBitmap spec).length = 32 from by simp [encodeBitmap, List.length_map, List.length_range]]; exact hj) \u2260 0 \u2194 \u2203 e \u2208 spec, e / 8 = j",
+      "hash": "7dcbf887ab5f9a3e"
+    },
     "encodeBitmap_length": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1113,
+      "line": 1343,
       "kind": "theorem",
       "signature": "private theorem encodeBitmap_length (spec : FiniteSpectrum) : (encodeBitmap spec).length = 32",
       "hash": "e1a69ebff79c9ee7"
     },
     "encodeBitmap_byte0_bit0": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1119,
+      "line": 1349,
       "kind": "theorem",
       "signature": "private theorem encodeBitmap_byte0_bit0 (spec : FiniteSpectrum) : (encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) &&& 1 = if spec.contains 0 then 1 else 0",
       "hash": "469459d13dc94f88"
     },
     "encodeBitmap_byte0_bit1": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1137,
+      "line": 1359,
       "kind": "theorem",
       "signature": "private theorem encodeBitmap_byte0_bit1 (spec : FiniteSpectrum) : ((encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) >>> 1) &&& 1 = if spec.contains 1 then 1 else 0",
       "hash": "2691550228f478c1"
     },
     "encodeBitmap_byte0_div4_pos": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1150,
+      "line": 1370,
       "kind": "theorem",
-      "signature": "private theorem encodeBitmap_byte0_div4_pos (spec : FiniteSpectrum) (hbound : \u2200 e \u2208 spec, e < 256) : ((encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) >>> 2 \u2260 0) \u2194 (\u2203 e \u2208 spec, 2 \u2264 e \u2227 e < 8)",
-      "hash": "248c107e505065ac"
+      "signature": "private theorem encodeBitmap_byte0_div4_pos (spec : FiniteSpectrum) (_hbound : \u2200 e \u2208 spec, e < 256) : ((encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) >>> 2 \u2260 0) \u2194 (\u2203 e \u2208 spec, 2 \u2264 e \u2227 e < 8)",
+      "hash": "4958701e571302e2"
     },
     "encodeBitmap_tail_nonzero": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1164,
+      "line": 1386,
       "kind": "theorem",
       "signature": "private theorem encodeBitmap_tail_nonzero (spec : FiniteSpectrum) (hbound : \u2200 e \u2208 spec, e < 256) : ((encodeBitmap spec).drop 1).any (\u00b7 != 0) = true \u2194 (\u2203 e \u2208 spec, 8 \u2264 e)",
       "hash": "14339bc18b53853f"
     },
     "bitmapCheckByte0": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1186,
+      "line": 1429,
       "kind": "def",
       "signature": "private def bitmapCheckByte0 (byte0 : UInt8) (tail : List UInt8) (fuel : Nat) : Bool := let flagA",
       "hash": "11aa60705cb2f38f"
     },
     "bitmap_correct_zero_tail": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1198,
+      "line": 1441,
       "kind": "theorem",
       "signature": "private theorem bitmap_correct_zero_tail : (List.range 256).all (fun n => bitmapCheckByte0 n.toUInt8 (List.replicate 31 0) 22000) = true",
       "hash": "2ce8bfa29732c76b"
     },
     "bitmap_correct_nonzero_tail": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1203,
+      "line": 1446,
       "kind": "theorem",
       "signature": "private theorem bitmap_correct_nonzero_tail : (List.range 256).all (fun n => bitmapCheckByte0 n.toUInt8 (1 :: List.replicate 30 0) 22000) = true",
       "hash": "9736a4bc6c80bb77"
     },
     "gapDetectorBitmap_correct": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1222,
+      "line": 1465,
       "kind": "theorem",
       "signature": "theorem gapDetectorBitmap_correct (spec : FiniteSpectrum) (hbound : \u2200 e \u2208 spec, e < 256) (fuel : Nat) (hfuel : 22000 \u2264 fuel) : bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel = some [if hasGap spec then 1 else 0]",
       "hash": "f5de67b957fbcc95"
     },
     "unary_bitmap_agree": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1260,
+      "line": 1503,
       "kind": "theorem",
       "signature": "theorem unary_bitmap_agree (spec : FiniteSpectrum) (hbound : \u2200 e \u2208 spec, e < 256) (fuel_u fuel_b : Nat) (hfu : (encodeUnary spec).length * 25 + 1200 \u2264 fuel_u) (hfb : 22000 \u2264 fuel_b) : (bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel_u).map decodeUnary = (bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel_b).map decodeBitmap",
       "hash": "8e36bc95950fd38b"
@@ -5580,170 +5692,191 @@
       "signature": "theorem bfMultiStep_bfSet (v : Nat) (rest : List BFInstruction) (s : BFState) : \u2203 s', BFMultiStep v (bfSet v ++ rest, s) (rest, s') \u2227 s'.tape s.pointer = s.tape s.pointer + UInt8.ofNat v \u2227 s'.pointer = s.pointer \u2227 (\u2200 i, i \u2260 s.pointer \u2192 s'.tape i = s.tape i) \u2227 s'.inputBuf = s.inputBuf \u2227 s'.outputBuf = s.outputBuf",
       "hash": "1664db07470c4ac6"
     },
-    "singleStepSimulation": {
-      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 882,
-      "kind": "theorem",
-      "signature": "theorem singleStepSimulation (rm : RegisterMachine) (s : RMState rm.numRegisters) (s' : RMState rm.numRegisters) (hstep : rmStep rm s = some s') : \u2203 (nSteps : Nat) (bfMid : BFState), BFMultiStep nSteps (compileLoopBody rm ++ [.loop (compileLoopBody rm)], mkBFState rm.numRegisters s) ([.loop (compileLoopBody rm)], mkBFState rm.numRegisters s')",
-      "hash": "8da53ba2a5591822"
-    },
     "haltSimulation": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 927,
+      "line": 883,
       "kind": "theorem",
       "signature": "theorem haltSimulation (rm : RegisterMachine) (s : RMState rm.numRegisters) (hhalt : rmStep rm s = none) : \u2203 (nSteps : Nat) (bfFinal : BFState), BFMultiStep nSteps (compileLoopBody rm ++ [.loop (compileLoopBody rm)], mkBFState rm.numRegisters s) ([], bfFinal)",
       "hash": "947bfc81068a42a6"
     },
     "finalizationCode": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 948,
+      "line": 904,
       "kind": "def",
       "signature": "private def finalizationCode : List BFInstruction := bfRight 1 ++ bfClear ++ bfRight 3 ++ bfMoveL 3 ++ bfLeft 4 /",
       "hash": "f7d4b158a272b5b0"
     },
     "bfMultiStep_bfClear": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 955,
+      "line": 911,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_bfClear (rest : List BFInstruction) (s : BFState) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (bfClear ++ rest, s) (rest, s') \u2227 s'.tape s.pointer = 0 \u2227 s'.pointer = s.pointer \u2227 (\u2200 i, i \u2260 s.pointer \u2192 s'.tape i = s.tape i) \u2227 s'.inputBuf = s.inputBuf \u2227 s'.outputBuf = s.outputBuf",
       "hash": "7e0b4cc6105425b4"
     },
     "bfMultiStep_bfMoveL": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1060,
+      "line": 1016,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_bfMoveL (d : Nat) (hd : d > 0) (rest : List BFInstruction) (s : BFState) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (bfMoveL d ++ rest, s) (rest, s') \u2227 s'.tape s.pointer = 0 \u2227 s'.tape (s.pointer - d) = s.tape (s.pointer - d) + s.current \u2227 s'.pointer = s.pointer \u2227 (\u2200 i, i \u2260 s.pointer \u2192 i \u2260 s.pointer - \u2191d \u2192 s'.tape i = s.tape i) \u2227 s'.inputBuf = s.inputBuf \u2227 s'.outputBuf = s.outputBuf",
       "hash": "d19fd83130d13e12"
     },
     "bfMultiStep_bfMoveR": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1341,
+      "line": 1297,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_bfMoveR (d : Nat) (hd : d > 0) (rest : List BFInstruction) (s : BFState) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (bfMoveR d ++ rest, s) (rest, s') \u2227 s'.tape s.pointer = 0 \u2227 s'.tape (s.pointer + d) = s.tape (s.pointer + d) + s.current \u2227 s'.pointer = s.pointer \u2227 (\u2200 i, i \u2260 s.pointer \u2192 i \u2260 s.pointer + \u2191d \u2192 s'.tape i = s.tape i) \u2227 s'.inputBuf = s.inputBuf \u2227 s'.outputBuf = s.outputBuf",
       "hash": "03910f8a86a323c6"
     },
     "bfMultiStep_bfSplitR": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1507,
+      "line": 1463,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_bfSplitR (d1 d2 : Nat) (hd1 : d1 > 0) (hd2 : d2 > 0) (hle : d1 \u2264 d2) (hne_d : d1 \u2260 d2) (rest : List BFInstruction) (s : BFState) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (bfSplitR d1 d2 ++ rest, s) (rest, s') \u2227 s'.tape s.pointer = 0 \u2227 s'.tape (s.pointer + d1) = s.tape (s.pointer + d1) + s.current \u2227 s'.tape (s.pointer + d2) = s.tape (s.pointer + d2) + s.current \u2227 s'.pointer = s.pointer \u2227 (\u2200 i, i \u2260 s.pointer \u2192 i \u2260 s.pointer + \u2191d1 \u2192 i \u2260 s.pointer + \u2191d2 \u2192 s'.tape i =",
       "hash": "f5663db704ff2153"
     },
     "bfMultiStep_bfCopyR": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1750,
+      "line": 1706,
       "kind": "theorem",
       "signature": "theorem bfMultiStep_bfCopyR (dst tmp : Nat) (hdst : dst > 0) (htmp : tmp > 0) (hne : dst \u2260 tmp) (hle : dst \u2264 tmp) (rest : List BFInstruction) (s : BFState) (hdst0 : s.tape (s.pointer + \u2191dst) = 0) (htmp0 : s.tape (s.pointer + \u2191tmp) = 0) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (bfCopyR dst tmp ++ rest, s) (rest, s') \u2227 s'.tape s.pointer = s.tape s.pointer \u2227 s'.tape (s.pointer + \u2191dst) = s.current \u2227 s'.tape (s.pointer + \u2191tmp) = 0 \u2227 s'.pointer = s.pointer \u2227 (\u2200 i, i \u2260 s.pointer \u2192 i \u2260 s.po",
       "hash": "5d88d50801a14b90"
     },
     "InterDispatchState": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1868,
+      "line": 1824,
       "kind": "def",
       "signature": "def InterDispatchState (nRegs : Nat) (running : UInt8) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) : Prop",
       "hash": "874c7392f88c8a7e"
     },
     "dispatchPrefix_nonmatching": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1882,
+      "line": 1838,
       "kind": "theorem",
       "signature": "theorem dispatchPrefix_nonmatching (idx nRegs : Nat) (running : UInt8) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (rest : List BFInstruction) (hstate : InterDispatchState nRegs running pc nextPc regs s) (hne : UInt8.ofNat idx \u2260 pc) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (compileDispatchPrefix idx ++ rest, s) (rest, s') \u2227 s'.pointer = 2 \u2227 s'.tape 0 = running \u2227 s'.tape 1 = pc \u2227 s'.tape 2 = 0 \u2227 s'.tape 3 = 0 \u2227 s'.tape 4 = nextPc \u2227 (\u2200 (i : Fin nRegs), s'.tape",
       "hash": "e98be2172456fd31"
     },
     "dispatchBlock_nonmatching": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2225,
+      "line": 2181,
       "kind": "theorem",
       "signature": "theorem dispatchBlock_nonmatching (idx : Nat) (instr : RMInstruction) (nRegs : Nat) (running : UInt8) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (hstate : InterDispatchState nRegs running pc nextPc regs s) (hne : UInt8.ofNat idx \u2260 pc) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (compileInstruction idx instr, s) ([], s') \u2227 InterDispatchState nRegs running pc nextPc regs s'",
       "hash": "86b357ec7e9dd658"
     },
     "dispatchPrefix_matching": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2307,
+      "line": 2263,
       "kind": "theorem",
       "signature": "theorem dispatchPrefix_matching (idx nRegs : Nat) (running : UInt8) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (rest : List BFInstruction) (hstate : InterDispatchState nRegs running pc nextPc regs s) (hpc_eq : UInt8.ofNat idx = pc) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (compileDispatchPrefix idx ++ rest, s) (rest, s') \u2227 s'.pointer = 2 \u2227 s'.tape 0 = running \u2227 s'.tape 1 = pc \u2227 s'.tape 2 = 1 \u2227 s'.tape 3 = 0 \u2227 s'.tape 4 = nextPc \u2227 (\u2200 (i : Fin nRegs), s'.tape",
       "hash": "7ad1784cb19ce124"
     },
     "dispatchBlock_matching_halt": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2506,
+      "line": 2462,
       "kind": "theorem",
       "signature": "theorem dispatchBlock_matching_halt (idx : Nat) (nRegs : Nat) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (hstate : InterDispatchState nRegs 1 pc nextPc regs s) (hpc_eq : UInt8.ofNat idx = pc) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (compileInstruction idx .halt, s) ([], s') \u2227 s'.pointer = 0 \u2227 s'.tape 0 = 0 \u2227 s'.tape 1 = 0 \u2227 s'.tape 2 = 0 \u2227 s'.tape 3 = 0 \u2227 s'.tape 4 = nextPc \u2227 (\u2200 (i : Fin nRegs), s'.tape (5 + i.val) = UInt8.ofNat (regs i)) \u2227 s'.inputBuf = [",
       "hash": "8080dc19adfa54d4"
     },
     "dispatchBlock_matching_inc": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2650,
+      "line": 2606,
       "kind": "theorem",
       "signature": "theorem dispatchBlock_matching_inc (idx r : Nat) (nRegs : Nat) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (hstate : InterDispatchState nRegs 1 pc nextPc regs s) (hpc_eq : UInt8.ofNat idx = pc) (hr : r < nRegs) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (compileInstruction idx (.inc r), s) ([], s') \u2227 s'.pointer = 0 \u2227 s'.tape 0 = 1 \u2227 s'.tape 1 = pc \u2227 s'.tape 2 = 0 \u2227 s'.tape 3 = 0 \u2227 s'.tape 4 = UInt8.ofNat (idx + 1) \u2227 s'.tape (5 + r) = UInt8.ofNat (regs \u27e8r, hr\u27e9 ",
       "hash": "6f5f0ebbc847983e"
     },
     "dispatchBlocks_nonmatching": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2834,
+      "line": 2790,
       "kind": "theorem",
       "signature": "theorem dispatchBlocks_nonmatching (blocks : List (Nat \u00d7 RMInstruction)) (nRegs : Nat) (running : UInt8) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (hstate : InterDispatchState nRegs running pc nextPc regs s) (hne : \u2200 p \u2208 blocks, UInt8.ofNat p.1 \u2260 pc) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps ((blocks.map fun p => compileInstruction p.1 p.2).flatten, s) ([], s') \u2227 InterDispatchState nRegs running pc nextPc regs s'",
       "hash": "006d323ec740a59d"
     },
+    "postIncBlocks": {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 2822,
+      "kind": "theorem",
+      "signature": "private theorem postIncBlocks (instrs : List RMInstruction) (base nRegs : Nat) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (rest : List BFInstruction) (hstate : InterDispatchState nRegs 1 pc nextPc regs s) (hne : \u2200 k, k < instrs.length \u2192 UInt8.ofNat (base + k) \u2260 pc) (hSmall : base + instrs.length \u2264 256) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps ((instrs.mapIdx (fun k instr => compileInstruction (base + k) instr)).flatten ++ rest, s) (rest, s') \u2227 InterDispatch",
+      "hash": "a00e89dd329a1fae"
+    },
+    "processAllDispatchBlocks_inc": {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 2870,
+      "kind": "theorem",
+      "signature": "private theorem processAllDispatchBlocks_inc (instrs : List RMInstruction) (startIdx incIdx r nRegs : Nat) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (rest : List BFInstruction) (hstate : InterDispatchState nRegs 1 pc nextPc regs s) (hIncPos : incIdx - startIdx < instrs.length) (hIncGe : incIdx \u2265 startIdx) (hIncInstr : instrs[incIdx - startIdx] = .inc r) (hpc_eq : UInt8.ofNat incIdx = pc) (hr : r < nRegs) (hSmall : startIdx + instrs.length \u2264 256) : \u2203 (nSteps : Nat) (s' ",
+      "hash": "9df123110edeecf5"
+    },
     "compileLoopBody_eq": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2864,
+      "line": 3001,
       "kind": "theorem",
       "signature": "theorem compileLoopBody_eq (rm : RegisterMachine) : compileLoopBody rm = (rm.instructions.mapIdx fun idx instr => compileInstruction idx instr).flatten ++ finalizationCode",
       "hash": "1ef85814aeb41ae3"
     },
     "finalization_preserves_cell0": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2873,
+      "line": 3010,
       "kind": "theorem",
       "signature": "theorem finalization_preserves_cell0 (s : BFState) (hptr : s.pointer = 0) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (finalizationCode, s) ([], s') \u2227 s'.tape 0 = s.tape 0 \u2227 s'.pointer = 0",
       "hash": "62caf1ce67fc5b73"
     },
+    "finalization_full": {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 3061,
+      "kind": "theorem",
+      "signature": "private theorem finalization_full (nRegs : Nat) (running : UInt8) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (hstate : InterDispatchState nRegs running pc nextPc regs s) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (finalizationCode, s) ([], s') \u2227 s'.pointer = 0 \u2227 s'.tape 0 = running \u2227 s'.tape 1 = nextPc \u2227 s'.tape 2 = 0 \u2227 s'.tape 3 = 0 \u2227 s'.tape 4 = 0 \u2227 (\u2200 (i : Fin nRegs), s'.tape (5 + i.val) = UInt8.ofNat (regs i)) \u2227 s'.inputBuf = [] \u2227 s'.outputBuf = []",
+      "hash": "e88269e13c3fee29"
+    },
     "mkBFState_isInterDispatchState": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2924,
+      "line": 3141,
       "kind": "theorem",
       "signature": "private theorem mkBFState_isInterDispatchState (nRegs : Nat) (rmSt : RMState nRegs) : InterDispatchState nRegs 1 (UInt8.ofNat rmSt.pc) 0 rmSt.regs (mkBFState nRegs rmSt)",
       "hash": "0cecb08acc440742"
     },
     "postHaltBlocks": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2957,
+      "line": 3174,
       "kind": "theorem",
       "signature": "private theorem postHaltBlocks (instrs : List RMInstruction) (base nRegs : Nat) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (rest : List BFInstruction) (hstate : InterDispatchState nRegs 0 0 nextPc regs s) (hbase : base \u2265 1) (hSmall : base + instrs.length \u2264 256) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps ((instrs.mapIdx (fun k instr => compileInstruction (base + k) instr)).flatten ++ rest, s) (rest, s') \u2227 s'.pointer = 0 \u2227 s'.tape 0 = 0",
       "hash": "7804cad38143c1f5"
     },
     "processAllDispatchBlocks": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3010,
+      "line": 3227,
       "kind": "theorem",
       "signature": "private theorem processAllDispatchBlocks (instrs : List RMInstruction) (startIdx haltIdx nRegs : Nat) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (rest : List BFInstruction) (hstate : InterDispatchState nRegs 1 pc nextPc regs s) (hHaltPos : haltIdx - startIdx < instrs.length) (hHaltGe : haltIdx \u2265 startIdx) (hHaltInstr : instrs[haltIdx - startIdx] = .halt) (hpc_eq : UInt8.ofNat haltIdx = pc) (hSmall : startIdx + instrs.length \u2264 256) : \u2203 (nSteps : Nat) (s' : BFState), BFMu",
       "hash": "83a4589d1640e79a"
     },
+    "singleStepSimulation": {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 3340,
+      "kind": "theorem",
+      "signature": "theorem singleStepSimulation (rm : RegisterMachine) (s : RMState rm.numRegisters) (s' : RMState rm.numRegisters) (hstep : rmStep rm s = some s') : \u2203 (nSteps : Nat) (bfMid : BFState), BFMultiStep nSteps (compileLoopBody rm ++ [.loop (compileLoopBody rm)], mkBFState rm.numRegisters s) ([.loop (compileLoopBody rm)], mkBFState rm.numRegisters s')",
+      "hash": "8da53ba2a5591822"
+    },
     "haltSimulation_of_halt": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3118,
+      "line": 3370,
       "kind": "theorem",
       "signature": "theorem haltSimulation_of_halt (rm : RegisterMachine) (s : RMState rm.numRegisters) (hpc : s.pc < rm.instructions.length) (hhalt_instr : rm.instructions[s.pc] = .halt) (hSmall : rm.instructions.length \u2264 256",
       "hash": "fce14342ea90e08c"
     },
     "multiStepSimulation": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3184,
+      "line": 3436,
       "kind": "theorem",
       "signature": "theorem multiStepSimulation (rm : RegisterMachine) (s\u2080 : RMState rm.numRegisters) (fuel : Nat) (s\u2099 : RMState rm.numRegisters) (hrun : rmRun rm s\u2080 fuel = some s\u2099) : \u2203 (nSteps : Nat) (bfFinal : BFState), BFMultiStep nSteps ([.loop (compileLoopBody rm)], mkBFState rm.numRegisters s\u2080) ([], bfFinal)",
       "hash": "3b138ade33dd1b2d"
     },
     "brainfuck_simulates_register_machine_from_zero": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3263,
+      "line": 3515,
       "kind": "theorem",
       "signature": "theorem brainfuck_simulates_register_machine_from_zero (rm : RegisterMachine) (fuel : Nat) (s\u2099 : RMState rm.numRegisters) (hrun : rmRun rm (rmInitialState rm.numRegisters) fuel = some s\u2099) : \u2203 (n : Nat) (bfFinal : BFState), BFMultiStep n (compile rm, BFState.initial []) ([], bfFinal)",
       "hash": "04542c5478524cc9"
     },
     "brainfuck_simulates_register_machine": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3301,
+      "line": 3553,
       "kind": "theorem",
       "signature": "theorem brainfuck_simulates_register_machine (rm : RegisterMachine) (s\u2080 : RMState rm.numRegisters) (fuel : Nat) (s\u2099 : RMState rm.numRegisters) (hrun : rmRun rm s\u2080 fuel = some s\u2099) : \u2203 (n : Nat) (bfFinal : BFState), BFMultiStep n (compile rm, BFState.initial []) ([], bfFinal)",
       "hash": "01f6fa191523e286"
@@ -6135,84 +6268,112 @@
     },
     "SimplicialMesh": {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 69,
+      "line": 70,
       "kind": "structure",
       "signature": "structure SimplicialMesh (d : \u2115) where /",
       "hash": "e5bc000e8e30743b"
     },
     "Hinge": {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 93,
+      "line": 99,
       "kind": "structure",
       "signature": "structure Hinge (d : \u2115) (mesh : SimplicialMesh d) where /",
       "hash": "aa30b37d5d6cd3ce"
     },
     "deficitAngle": {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 105,
+      "line": 116,
       "kind": "def",
-      "signature": "noncomputable def deficitAngle {d : \u2115} {mesh : SimplicialMesh d} (_h : Hinge d mesh) : \u211d",
-      "hash": "8251bacf8a8d38b6"
+      "signature": "noncomputable def deficitAngle {d : \u2115} {mesh : SimplicialMesh d} (h : Hinge d mesh) : \u211d",
+      "hash": "d1ce14324563a61b"
+    },
+    "simplexVolume": {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 126,
+      "kind": "def",
+      "signature": "noncomputable def simplexVolume {V : Type*} [DecidableEq V] (edgeLengthSq : V \u2192 V \u2192 \u211d) (verts : Finset V) : \u211d",
+      "hash": "4d9c023c4e43f9e6"
     },
     "hingeArea": {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 119,
+      "line": 168,
       "kind": "def",
-      "signature": "noncomputable def hingeArea {d : \u2115} {mesh : SimplicialMesh d} (_h : Hinge d mesh) : \u211d",
-      "hash": "0ca303fba1d292ee"
+      "signature": "noncomputable def hingeArea {d : \u2115} {mesh : SimplicialMesh d} (h : Hinge d mesh) : \u211d",
+      "hash": "3359ac59d25b739b"
+    },
+    "deficitAngle_eq_zero_iff": {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 174,
+      "kind": "theorem",
+      "signature": "theorem deficitAngle_eq_zero_iff {d : \u2115} {mesh : SimplicialMesh d} (h : Hinge d mesh) : deficitAngle h = 0 \u2194 h.dihedralAngles.sum = 2 * Real.pi",
+      "hash": "cac64a52a8c371cb"
+    },
+    "deficitAngle_of_flat": {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 183,
+      "kind": "theorem",
+      "signature": "theorem deficitAngle_of_flat {d : \u2115} {mesh : SimplicialMesh d} (h : Hinge d mesh) (hflat : h.dihedralAngles.sum = 2 * Real.pi) : deficitAngle h = 0",
+      "hash": "48781251d32034cc"
+    },
+    "hingeArea_vertex": {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 192,
+      "kind": "theorem",
+      "signature": "theorem hingeArea_vertex {mesh : SimplicialMesh 2} (h : Hinge 2 mesh) : hingeArea h = 1",
+      "hash": "572b5b76437d2585"
     },
     "reggeAction": {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 138,
+      "line": 215,
       "kind": "def",
       "signature": "noncomputable def reggeAction {d : \u2115} (mesh : SimplicialMesh d) (hinges : Finset (Hinge d mesh)) : \u211d",
       "hash": "73e584c8e510ab1a"
     },
     "reggeAction_of_flat": {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 151,
+      "line": 228,
       "kind": "theorem",
       "signature": "theorem reggeAction_of_flat {d : \u2115} (mesh : SimplicialMesh d) (hinges : Finset (Hinge d mesh)) (hflat : \u2200 h \u2208 hinges, deficitAngle h = 0) : reggeAction mesh hinges = 0",
       "hash": "ede8730b41c23916"
     },
     "cheeger_muller_schrader": {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 167,
+      "line": 244,
       "kind": "theorem",
       "signature": "theorem cheeger_muller_schrader :",
       "hash": "4a55815871e725ef"
     },
     "regge_parallels_wilson": {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 190,
+      "line": 267,
       "kind": "theorem",
       "signature": "theorem regge_parallels_wilson :",
       "hash": "ee5ac24d40623194"
     },
     "reggeAction_disjUnion": {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 201,
+      "line": 278,
       "kind": "theorem",
       "signature": "theorem reggeAction_disjUnion {d : \u2115} (mesh : SimplicialMesh d) (s\u2081 s\u2082 : Finset (Hinge d mesh)) (hdisj : Disjoint s\u2081 s\u2082) : reggeAction mesh (s\u2081.disjUnion s\u2082 hdisj) = reggeAction mesh s\u2081 + reggeAction mesh s\u2082",
       "hash": "8a4ab33453c338d9"
     },
     "reggeAction_empty": {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 209,
+      "line": 286,
       "kind": "theorem",
       "signature": "theorem reggeAction_empty {d : \u2115} (mesh : SimplicialMesh d) : reggeAction mesh \u2205 = 0",
       "hash": "6562386d426e94f6"
     },
     "edgeLengthSq_symm": {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 215,
+      "line": 292,
       "kind": "theorem",
       "signature": "theorem edgeLengthSq_symm {d : \u2115} (mesh : SimplicialMesh d) (v w : mesh.vertices) : mesh.edgeLengthSq v w = mesh.edgeLengthSq w v",
       "hash": "d10ac730371a1860"
     },
     "edgeLengthSq_self": {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 220,
+      "line": 297,
       "kind": "theorem",
       "signature": "theorem edgeLengthSq_self {d : \u2115} (mesh : SimplicialMesh d) (v : mesh.vertices) : mesh.edgeLengthSq v v = 0",
       "hash": "37403d8dedf83991"
@@ -10706,196 +10867,196 @@
     },
     "BosonNParticleSpace.instNormedAddCommGroup": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 364,
+      "line": 460,
       "kind": "instance",
       "signature": "noncomputable instance BosonNParticleSpace.instNormedAddCommGroup (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) : NormedAddCommGroup (BosonNParticleSpace h n)",
       "hash": "266471a1387c9e5f"
     },
     "BosonNParticleSpace.instInnerProductSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 410,
+      "line": 480,
       "kind": "instance",
       "signature": "noncomputable instance BosonNParticleSpace.instInnerProductSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) : InnerProductSpace \u2102 (BosonNParticleSpace h n)",
       "hash": "5c4dffee1128269b"
     },
     "BosonNParticleSpace.instCompleteSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 467,
+      "line": 537,
       "kind": "instance",
       "signature": "noncomputable instance BosonNParticleSpace.instCompleteSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] (n : \u2115) : CompleteSpace (BosonNParticleSpace h n)",
       "hash": "01d9ab44c9572f09"
     },
     "FermionNParticleSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 497,
+      "line": 567,
       "kind": "def",
       "signature": "def FermionNParticleSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) : Type u",
       "hash": "14827f3a9081b27f"
     },
     "FermionNParticleSpace.instNormedAddCommGroup": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 502,
+      "line": 572,
       "kind": "instance",
       "signature": "noncomputable instance FermionNParticleSpace.instNormedAddCommGroup (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) : NormedAddCommGroup (FermionNParticleSpace h n)",
       "hash": "5ec8b3c3482b35b8"
     },
     "FermionNParticleSpace.instInnerProductSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 561,
+      "line": 631,
       "kind": "instance",
       "signature": "noncomputable instance FermionNParticleSpace.instInnerProductSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) : InnerProductSpace \u2102 (FermionNParticleSpace h n)",
       "hash": "640ae61bcb925b16"
     },
     "FermionNParticleSpace.instCompleteSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 611,
+      "line": 681,
       "kind": "instance",
       "signature": "noncomputable instance FermionNParticleSpace.instCompleteSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] (n : \u2115) : CompleteSpace (FermionNParticleSpace h n)",
       "hash": "756ea015b401266f"
     },
     "BoseFockSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 642,
+      "line": 712,
       "kind": "def",
       "signature": "noncomputable def BoseFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] : Type u",
       "hash": "7a51bed17fe1499c"
     },
     "instNormedAddCommGroup": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1296,
+      "line": 1366,
       "kind": "instance",
       "signature": "noncomputable instance instNormedAddCommGroup : NormedAddCommGroup (FermiFockSpace h)",
       "hash": "9ba082eda53f211a"
     },
     "instInnerProductSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1304,
+      "line": 1374,
       "kind": "instance",
       "signature": "noncomputable instance instInnerProductSpace : InnerProductSpace \u2102 (FermiFockSpace h)",
       "hash": "9b8977fbc63ea5b0"
     },
     "instCompleteSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1309,
+      "line": 1379,
       "kind": "instance",
       "signature": "noncomputable instance instCompleteSpace : CompleteSpace (FermiFockSpace h)",
       "hash": "031b6d66da8587d7"
     },
     "vacuum": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 686,
+      "line": 756,
       "kind": "def",
       "signature": "noncomputable def vacuum : BoseFockSpace h :=",
       "hash": "81a8ef56f55603bf"
     },
     "vacuum_norm": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 699,
+      "line": 769,
       "kind": "theorem",
       "signature": "theorem vacuum_norm : \u2016BoseFockSpace.vacuum h\u2016 = 1 := by",
       "hash": "5a99986f6816ff01"
     },
     "fin_cons_comp_perm": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 731,
+      "line": 801,
       "kind": "lemma",
       "signature": "private lemma fin_cons_comp_perm {h : Type u} (f : h) {n : \u2115} (\u03c3 : Equiv.Perm (Fin n)) (g : Fin n \u2192 h) : Fin.cons f (g \u2218 \u21d1\u03c3) = (Fin.cons f g) \u2218 \u21d1(Equiv.Perm.decomposeFin.symm (0, \u03c3))",
       "hash": "f3ad5d13434e9109"
     },
     "creationOnPiTensor_respects": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 761,
+      "line": 831,
       "kind": "lemma",
       "signature": "private lemma creationOnPiTensor_respects (f : h) (n : \u2115) : addConGen (SymmetricPower.Rel \u2102 (Fin n) h) \u2264 AddCon.ker (creationOnPiTensor h f n).toAddMonoidHom",
       "hash": "2e8606a8b315d9a4"
     },
     "creationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 824,
+      "line": 894,
       "kind": "def",
       "signature": "noncomputable def creationComponent (f : h) (n : \u2115) : BosonNParticleSpace h n \u2192\u2097[\u2102] BosonNParticleSpace h (n + 1) where toFun",
       "hash": "4b76854fecf714eb"
     },
     "annihilationOnPiTensor_respects": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 940,
+      "line": 1010,
       "kind": "lemma",
       "signature": "private lemma annihilationOnPiTensor_respects (f : h) (n : \u2115) : addConGen (SymmetricPower.Rel \u2102 (Fin (n + 1)) h) \u2264 AddCon.ker (annihilationOnPiTensor h f n).toAddMonoidHom",
       "hash": "3fa4130e771a66d1"
     },
     "annihilationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1017,
+      "line": 1087,
       "kind": "def",
       "signature": "noncomputable def annihilationComponent (f : h) (n : \u2115) : BosonNParticleSpace h (n + 1) \u2192\u2097[\u2102] BosonNParticleSpace h n where toFun",
       "hash": "d58fd7dea0c98ea0"
     },
     "annihilationComponent_adjoint": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1037,
+      "line": 1107,
       "kind": "theorem",
       "signature": "theorem annihilationComponent_adjoint (f : h) (n : \u2115) (\u03c8 : BosonNParticleSpace h n) (\u03c6 : BosonNParticleSpace h (n + 1)) : @inner \u2102 _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner (creationComponent h f n \u03c8) \u03c6 = @inner \u2102 _ (BosonNParticleSpace.instInnerProductSpace h n).toInner \u03c8 (annihilationComponent h f n \u03c6)",
       "hash": "e0c6c24e5c10648f"
     },
     "creation": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1474,
+      "line": 1544,
       "kind": "def",
       "signature": "noncomputable def creation (f : h) : FermiFockSpace h \u2192 FermiFockSpace h",
       "hash": "a9e33041a1e3b83e"
     },
     "annihilation": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1498,
+      "line": 1568,
       "kind": "def",
       "signature": "noncomputable def annihilation (f : h) : FermiFockSpace h \u2192 FermiFockSpace h",
       "hash": "7fb57dd230d58634"
     },
     "vacuum_annihilation": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1116,
+      "line": 1186,
       "kind": "theorem",
       "signature": "theorem vacuum_annihilation (f : h) : annihilation h f (vacuum h) = 0",
       "hash": "10148baf24e206f3"
     },
     "creation_sector0": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1510,
+      "line": 1580,
       "kind": "theorem",
       "signature": "theorem creation_sector0 (f : h) (\u03a8 : FermiFockSpace h) : (creation h f \u03a8).1 0 = 0",
       "hash": "1e739363c0cc79fb"
     },
     "annihilation_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1516,
+      "line": 1586,
       "kind": "theorem",
       "signature": "theorem annihilation_zero (f : h) : annihilation h f (0 : FermiFockSpace h) = 0",
       "hash": "151068e77e755a36"
     },
     "creation_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1529,
+      "line": 1599,
       "kind": "theorem",
       "signature": "theorem creation_zero (f : h) : creation h f (0 : FermiFockSpace h) = 0",
       "hash": "b576214b4bd8cbd6"
     },
     "creation_component_eq": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1585,
+      "line": 1655,
       "kind": "lemma",
       "signature": "private lemma creation_component_eq (f : h) (\u03a6 : FermiFockSpace h) (n : \u2115) : (creation h f \u03a6).1 n = if _h_mem : Mem\u2113p (fun n => match n with | 0 => (0 : FermionNParticleSpace h 0) | n + 1 => fermionicCreationComponent h f n (\u03a6.1 n)) 2 then (match n with | 0 => (0 : FermionNParticleSpace h 0) | n + 1 => fermionicCreationComponent h f n (\u03a6.1 n)) else (0 : \u21a5(lp (fun n => FermionNParticleSpace h n) 2)).1 n",
       "hash": "76e985a20a061ff7"
     },
     "annihilation_component_eq": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1546,
+      "line": 1616,
       "kind": "theorem",
       "signature": "theorem annihilation_component_eq (f : h) (\u03a8 : FermiFockSpace h) (n : \u2115) : (annihilation h f \u03a8).1 n = 0 \u2228 (annihilation h f \u03a8).1 n = fermionicAnnihilationComponent h f n (\u03a8.1 (n + 1))",
       "hash": "f89363d54e0690d3"
     },
     "creation_adjoint": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1228,
+      "line": 1298,
       "kind": "theorem",
       "signature": "theorem creation_adjoint (f : h) (\u03a6 \u03a8 : BoseFockSpace h) : @inner \u2102 _ (instInnerProductSpace h).toInner (creation h f \u03a6) \u03a8 = @inner \u2102 _ (instInnerProductSpace h).toInner \u03a6 (annihilation h f \u03a8)",
       "hash": "2bb1ab62ddbde1f0"
@@ -10909,49 +11070,49 @@
     },
     "FermiFockSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1282,
+      "line": 1352,
       "kind": "def",
       "signature": "noncomputable def FermiFockSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] : Type u",
       "hash": "b76083055c8a2efa"
     },
     "\u03b9_mul_mem_exteriorPower": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1323,
+      "line": 1393,
       "kind": "lemma",
       "signature": "private lemma \u03b9_mul_mem_exteriorPower (f : h) (n : \u2115) (x : \u22c0[\u2102]^n h) : (ExteriorAlgebra.\u03b9 \u2102 (M",
       "hash": "5fd6d7767cc21524"
     },
     "fermionicCreationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1345,
+      "line": 1415,
       "kind": "def",
       "signature": "noncomputable def fermionicCreationComponent (f : h) (n : \u2115) : FermionNParticleSpace h n \u2192\u2097[\u2102] FermionNParticleSpace h (n + 1) where toFun x",
       "hash": "2e0e53202ff11523"
     },
     "contractLeft_mem_exteriorPower": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1369,
+      "line": 1439,
       "kind": "lemma",
       "signature": "private lemma contractLeft_mem_exteriorPower (d : Module.Dual \u2102 h) (n : \u2115) (x : FermionNParticleSpace h (n + 1)) : CliffordAlgebra.contractLeft d ((x : \u21a5(\u22c0[\u2102]^(n + 1) h)).val : ExteriorAlgebra \u2102 h) \u2208 (\u22c0[\u2102]^n h : Submodule \u2102 (ExteriorAlgebra \u2102 h))",
       "hash": "c116be589bb9157f"
     },
     "fermionicAnnihilationComponent": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1440,
+      "line": 1510,
       "kind": "def",
       "signature": "noncomputable def fermionicAnnihilationComponent (f : h) (n : \u2115) : FermionNParticleSpace h (n + 1) \u2192\u2097[\u2102] FermionNParticleSpace h n where toFun x",
       "hash": "57d0dd52390d592a"
     },
     "car": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1559,
+      "line": 1629,
       "kind": "theorem",
       "signature": "theorem car (f g : h) (\u03a8 : FermiFockSpace h) : annihilation h f (creation h g \u03a8) + creation h g (annihilation h f \u03a8) = (inner (\ud835\udd5c",
       "hash": "702ab8cd0a82c033"
     },
     "pauli_exclusion": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1597,
+      "line": 1667,
       "kind": "theorem",
       "signature": "theorem pauli_exclusion (f : h) (\u03a8 : FermiFockSpace h) : creation h f (creation h f \u03a8) = 0",
       "hash": "86368f608bd2e6d7"

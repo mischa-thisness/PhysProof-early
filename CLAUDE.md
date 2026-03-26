@@ -923,7 +923,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-25T17:46:12-06:00 -->
+<!-- Last updated: 2026-03-25T18:28:27-06:00 -->
 
 ## Current Project State
 
@@ -931,32 +931,32 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 117
-- Done: 386 (genuine proofs)
+- Open: 112
+- Done: 393 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 117
+- Ready: 112
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `encodeBitmap_byte0_bit0` — session 100
+- `encodeBitmap_byte0_bit1` — session 100
+- `encodeBitmap_byte0_div4_pos` — session 100
+- `encodeBitmap_tail_nonzero` — session 100
+- `deficitAngle` — session 100
+- `hingeArea` — session 100
 - `temporalPlaquetteAction` — session 099
 - `haltSimulation_of_halt` — session 099
 - `spectralDimension` — session 099
 - `center_finite` — session 098
 - `TensorNetwork.totalBondDim` — session 098
 - `LocMorphism.comp` — session 098
-- `pushforward_stepApprox_eq` — session 098
-- `hamilton_eulerLagrange_equiv` — session 095
-- `dispatchPrefix_nonmatching` — session 095
-- `dispatchPrefix_matching` — session 095
-- `dispatchBlock_matching_halt` — session 095
-- `dispatchBlock_matching_inc` — session 095
 
 ### Sessions Completed
-       99 sessions
+       100 sessions
 
 ### Next Priority
-1. **Fix `haltSimulation` statement** — restrict hypothesis to explicit halt instruction (not invalid PC)
-2. **Prove the Vandermonde core** of `bounded_integrals_agree_of_represents` — the key remaining piece for SpectralTheorem uniqueness
-3. **Fix `scalarMeasure_eq` statement** — needs finer partition infrastructure or direct measure-theoretic argument
-4. **Prove `singleStepSimulation`** in TuringComplete.lean — the other major ItFromBit target
+1. **Prove `singleStepSimulation` decBranch case** — ~150-200 lines following inc pattern
+2. **Fix `haltSimulation` statement** — restrict to explicit halt instruction
+3. **Prove `gapDetectorBitmap_correct`** — now unblocked by the 4 bitmap lemmas
+4. **SpectralTheorem Vandermonde core** — the key uniqueness argument

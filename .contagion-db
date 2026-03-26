@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-25T17:46:12.320798",
+  "generated": "2026-03-25T18:28:27.231391",
   "stats": {
-    "sorry_definitions": 31,
+    "sorry_definitions": 30,
     "total_downstream_poisoned": 51,
     "critical": 3,
     "high": 0,
-    "medium": 18,
+    "medium": 17,
     "low": 10
   },
   "chains": [
@@ -54,7 +54,7 @@
     {
       "name": "FermionNParticleSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 497,
+      "line": 567,
       "kind": "def",
       "direct_users": 11,
       "downstream_poisoned": 11,
@@ -114,22 +114,22 @@
       ]
     },
     {
-      "name": "deficitAngle",
+      "name": "simplexVolume",
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 105,
+      "line": 126,
       "kind": "def",
       "direct_users": 2,
       "downstream_poisoned": 2,
       "severity": "medium",
       "direct_user_names": [
-        "reggeAction",
-        "reggeAction_of_flat"
+        "hingeArea",
+        "hingeArea_vertex"
       ]
     },
     {
       "name": "BosonNParticleSpace.instNormedAddCommGroup",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 364,
+      "line": 460,
       "kind": "instance",
       "direct_users": 1,
       "downstream_poisoned": 2,
@@ -175,18 +175,6 @@
       ]
     },
     {
-      "name": "hingeArea",
-      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 119,
-      "kind": "def",
-      "direct_users": 1,
-      "downstream_poisoned": 1,
-      "severity": "medium",
-      "direct_user_names": [
-        "reggeAction"
-      ]
-    },
-    {
       "name": "gaugeTransform",
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
       "line": 227,
@@ -225,7 +213,7 @@
     {
       "name": "BosonNParticleSpace.instInnerProductSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 410,
+      "line": 480,
       "kind": "instance",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -237,7 +225,7 @@
     {
       "name": "FermionNParticleSpace.instNormedAddCommGroup",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 502,
+      "line": 572,
       "kind": "instance",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -347,7 +335,7 @@
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 467,
+      "line": 537,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -357,7 +345,7 @@
     {
       "name": "FermionNParticleSpace.instInnerProductSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 561,
+      "line": 631,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -367,7 +355,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 611,
+      "line": 681,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,

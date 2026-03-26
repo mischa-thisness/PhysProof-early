@@ -1,20 +1,20 @@
 {
-  "generated": "2026-03-25T17:46:12.267773",
+  "generated": "2026-03-25T18:28:27.202589",
   "stats": {
-    "total": 117,
-    "total_sorry_tokens": 154,
-    "done": 386,
+    "total": 112,
+    "total_sorry_tokens": 149,
+    "done": 393,
     "vacuous": 0,
-    "ready": 117,
+    "ready": 112,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 9,
-        "done": 23,
-        "open_tokens": 9,
-        "done_tokens": 23
+        "open": 5,
+        "done": 27,
+        "open_tokens": 5,
+        "done_tokens": 27
       },
       "1": {
         "open": 19,
@@ -30,9 +30,9 @@
       },
       "3": {
         "open": 33,
-        "done": 60,
+        "done": 61,
         "open_tokens": 63,
-        "done_tokens": 60
+        "done_tokens": 61
       },
       "4": {
         "open": 16,
@@ -47,10 +47,10 @@
         "done_tokens": 2
       },
       "6": {
-        "open": 7,
-        "done": 3,
-        "open_tokens": 7,
-        "done_tokens": 3
+        "open": 6,
+        "done": 5,
+        "open_tokens": 6,
+        "done_tokens": 5
       },
       "7": {
         "open": 8,
@@ -6025,7 +6025,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 174,
+      "line": 175,
       "name": "theorem gapDetectorDirect_eq_hasGap",
       "kind": "theorem",
       "decl_name": "gapDetectorDirect_eq_hasGap",
@@ -6059,7 +6059,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 505,
+      "line": 506,
       "name": "theorem scanAndOutput_output",
       "kind": "theorem",
       "decl_name": "scanAndOutput_output",
@@ -6093,7 +6093,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 677,
+      "line": 678,
       "name": "theorem bfGap_on_bytes",
       "kind": "theorem",
       "decl_name": "bfGap_on_bytes",
@@ -6127,7 +6127,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 758,
+      "line": 759,
       "name": "theorem gapDetectorUnary_correct",
       "kind": "theorem",
       "decl_name": "gapDetectorUnary_correct",
@@ -6161,7 +6161,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1035,
+      "line": 1036,
       "name": "theorem dm2_loop_correct",
       "kind": "theorem",
       "decl_name": "dm2_loop_correct",
@@ -6195,13 +6195,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1119,
+      "line": 1349,
       "name": "theorem encodeBitmap_byte0_bit0",
       "kind": "theorem",
       "decl_name": "encodeBitmap_byte0_bit0",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The bitmap encoding always has length 32.",
       "strategy": "Prove foldl invariant by induction on spec:",
       "reference": "",
@@ -6214,7 +6214,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T18:27:39.423168",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6229,13 +6229,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1137,
+      "line": 1359,
       "name": "theorem encodeBitmap_byte0_bit1",
       "kind": "theorem",
       "decl_name": "encodeBitmap_byte0_bit1",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Bit 1 of byte 0 corresponds to level 1 in the spectrum.",
       "strategy": "Similar foldl invariant as bit0 but for bit 1:",
       "reference": "",
@@ -6248,7 +6248,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T18:27:39.475463",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6263,13 +6263,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1150,
+      "line": 1370,
       "name": "theorem encodeBitmap_byte0_div4_pos",
       "kind": "theorem",
       "decl_name": "encodeBitmap_byte0_div4_pos",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "byte0 / 4 > 0 iff some level in {2,...,7} is in the spectrum.",
       "strategy": "Show byte0 >>> 2 \u2260 0 iff some bit in positions 2-7 is set.",
       "reference": "",
@@ -6282,7 +6282,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T18:27:39.529663",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6297,13 +6297,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1164,
+      "line": 1386,
       "name": "theorem encodeBitmap_tail_nonzero",
       "kind": "theorem",
       "decl_name": "encodeBitmap_tail_nonzero",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Some tail byte (bytes 1-31) is nonzero iff some level \u2265 8 is in the spectrum.",
       "strategy": "Show (encodeBitmap spec).drop 1 has a nonzero byte iff some level \u2265 8.",
       "reference": "",
@@ -6316,7 +6316,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T18:27:39.580403",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6331,7 +6331,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1222,
+      "line": 1465,
       "name": "theorem gapDetectorBitmap_correct",
       "kind": "theorem",
       "decl_name": "gapDetectorBitmap_correct",
@@ -6365,7 +6365,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1260,
+      "line": 1503,
       "name": "theorem unary_bitmap_agree",
       "kind": "theorem",
       "decl_name": "unary_bitmap_agree",
@@ -6611,42 +6611,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 882,
-      "name": "theorem singleStepSimulation",
-      "kind": "theorem",
-      "decl_name": "singleStepSimulation",
-      "status": "open",
-      "difficulty": "very-hard",
-      "sorry_count": 1,
-      "description": "",
-      "strategy": "Case split on the RM instruction at s.pc. For each case",
-      "reference": "Standard compiler correctness via simulation",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "bf_syntax"
-      ],
-      "blocks": [
-        "digital_physics",
-        "gap_undecidability",
-        "kolmogorov_complexity"
-      ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 927,
+      "line": 883,
       "name": "theorem haltSimulation",
       "kind": "theorem",
       "decl_name": "haltSimulation",
@@ -6681,7 +6646,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1060,
+      "line": 1016,
       "name": "theorem bfMultiStep_bfMoveL",
       "kind": "theorem",
       "decl_name": "bfMultiStep_bfMoveL",
@@ -6716,7 +6681,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1882,
+      "line": 1838,
       "name": "theorem dispatchPrefix_nonmatching",
       "kind": "theorem",
       "decl_name": "dispatchPrefix_nonmatching",
@@ -6751,7 +6716,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2225,
+      "line": 2181,
       "name": "theorem dispatchBlock_nonmatching",
       "kind": "theorem",
       "decl_name": "dispatchBlock_nonmatching",
@@ -6786,7 +6751,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2307,
+      "line": 2263,
       "name": "theorem dispatchPrefix_matching",
       "kind": "theorem",
       "decl_name": "dispatchPrefix_matching",
@@ -6821,7 +6786,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2506,
+      "line": 2462,
       "name": "theorem dispatchBlock_matching_halt",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_halt",
@@ -6856,7 +6821,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2650,
+      "line": 2606,
       "name": "theorem dispatchBlock_matching_inc",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_inc",
@@ -6891,7 +6856,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2873,
+      "line": 3010,
       "name": "theorem finalization_preserves_cell0",
       "kind": "theorem",
       "decl_name": "finalization_preserves_cell0",
@@ -6926,7 +6891,42 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3118,
+      "line": 3340,
+      "name": "theorem singleStepSimulation",
+      "kind": "theorem",
+      "decl_name": "singleStepSimulation",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "Key simulation lemma: one RM step corresponds to executing the main loop body once. Placed here (after helper lemmas) so it can reference `processAllDispatchBlocks_inc`, `finalization_full`, etc.",
+      "strategy": "Case split on the RM instruction at s.pc. For each case",
+      "reference": "Standard compiler correctness via simulation",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_syntax"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gap_undecidability",
+        "kolmogorov_complexity"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 3370,
       "name": "theorem haltSimulation_of_halt",
       "kind": "theorem",
       "decl_name": "haltSimulation_of_halt",
@@ -6961,7 +6961,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3301,
+      "line": 3553,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -7029,16 +7029,48 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 105,
+      "line": 116,
       "name": "def deficitAngle",
       "kind": "def",
       "decl_name": "deficitAngle",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "A hinge has d-1 vertices (codimension 2)",
       "strategy": "For each simplex meeting at the hinge, compute the dihedral",
       "reference": "Regge, Nuovo Cimento 19 (1961) 558-571",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "cdt",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-25T18:27:39.632743",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 126,
+      "name": "def simplexVolume",
+      "kind": "def",
+      "decl_name": "simplexVolume",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Volume of a k-simplex from its squared edge lengths (Cayley-Menger).  Given a Finset of (k+1) vertices with squared pairwise distances, computes the k-dimensional volume. For k=0 returns 1, for k=1 re",
+      "strategy": "Build the (k+2)\u00d7(k+2) Cayley-Menger matrix from edgeLengthSq,",
+      "reference": "Blumenthal, \"Theory and Applications of Distance Geometry\" (1953)",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [
@@ -7061,13 +7093,13 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 119,
+      "line": 168,
       "name": "def hingeArea",
       "kind": "def",
       "decl_name": "hingeArea",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The area of a hinge.  In 2D, hinges are vertices (area = 1 by convention). In 3D, hinges are edges (area = edge length). In 4D, hinges are triangles (area from Heron's formula).",
       "strategy": "",
       "reference": "Standard computational geometry",
@@ -7078,7 +7110,7 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T18:27:39.684676",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -13408,15 +13440,15 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 364,
-      "name": "instance BosonNParticleSpace.instNormedAddCommGroup",
-      "kind": "instance",
-      "decl_name": "BosonNParticleSpace.instNormedAddCommGroup",
+      "line": 416,
+      "name": "def bosonSectorCore",
+      "kind": "def",
+      "decl_name": "bosonSectorCore",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 5,
-      "description": "The n-particle bosonic space inherits a norm from the inner product on h.  The norm \u2016x\u2016 = \u221a\u27e8x,x\u27e9 on S^n(h) is induced from the inner product \u27e8f\u2081\u2297\u209b...\u2297\u209bf\u2099, g\u2081\u2297\u209b...\u2297\u209bg\u2099\u27e9 = (1/n!) \u2211_{\u03c3\u2208S\u2099} \u220f\u1d62 \u27e8f\u1d62,g_{\u03c3(i)",
-      "strategy": "The inner product on S^n(h) is induced from h. Define the norm",
+      "description": "The `InnerProductSpace.Core` for the n-particle bosonic sector. Built via `Nat.rec` so that: - `bosonSectorCore h 0` is `bosonZeroCore h` (SORRY-FREE) - `bosonSectorCore h (k+1)` uses sorry (Mathlib b",
+      "strategy": "",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
       "estimated_lines": 0,
       "blocked_by": [],
@@ -13440,7 +13472,39 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 410,
+      "line": 460,
+      "name": "instance BosonNParticleSpace.instNormedAddCommGroup",
+      "kind": "instance",
+      "decl_name": "BosonNParticleSpace.instNormedAddCommGroup",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "The n-particle bosonic space inherits a norm from the inner product on h.  The norm \u2016x\u2016 = \u221a\u27e8x,x\u27e9 on S^n(h) is induced from the inner product \u27e8f\u2081\u2297\u209b...\u2297\u209bf\u2099, g\u2081\u2297\u209b...\u2297\u209bg\u2099\u27e9 = (1/n!) \u2211_{\u03c3\u2208S\u2099} \u220f\u1d62 \u27e8f\u1d62,g_{\u03c3(i)",
+      "strategy": "The inner product on S^n(h) is induced from h. Define the norm",
+      "reference": "Reed & Simon Vol. II, Ch. X.7",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "free_field"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-25T18:28:27.151435",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 480,
       "name": "instance BosonNParticleSpace.instInnerProductSpace",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instInnerProductSpace",
@@ -13472,7 +13536,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 467,
+      "line": 537,
       "name": "instance BosonNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instCompleteSpace",
@@ -13504,7 +13568,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 502,
+      "line": 572,
       "name": "instance FermionNParticleSpace.instNormedAddCommGroup",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instNormedAddCommGroup",
@@ -13536,7 +13600,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 561,
+      "line": 631,
       "name": "instance FermionNParticleSpace.instInnerProductSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instInnerProductSpace",
@@ -13568,7 +13632,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 611,
+      "line": 681,
       "name": "instance FermionNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instCompleteSpace",
@@ -13600,7 +13664,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 642,
+      "line": 712,
       "name": "opaque BoseFockSpace",
       "kind": "opaque",
       "decl_name": "BoseFockSpace",
@@ -13632,7 +13696,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 658,
+      "line": 728,
       "name": "instance instNormedAddCommGroup",
       "kind": "instance",
       "decl_name": "instNormedAddCommGroup",
@@ -13664,7 +13728,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 667,
+      "line": 737,
       "name": "instance instInnerProductSpace",
       "kind": "instance",
       "decl_name": "instInnerProductSpace",
@@ -13696,7 +13760,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 675,
+      "line": 745,
       "name": "instance instCompleteSpace",
       "kind": "instance",
       "decl_name": "instCompleteSpace",
@@ -13728,7 +13792,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 686,
+      "line": 756,
       "name": "def vacuum",
       "kind": "def",
       "decl_name": "vacuum",
@@ -13760,7 +13824,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 699,
+      "line": 769,
       "name": "theorem vacuum_norm",
       "kind": "theorem",
       "decl_name": "vacuum_norm",
@@ -13792,7 +13856,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 824,
+      "line": 894,
       "name": "def creationComponent",
       "kind": "def",
       "decl_name": "creationComponent",
@@ -13824,7 +13888,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 940,
+      "line": 1010,
       "name": "lemma annihilationOnPiTensor_respects",
       "kind": "lemma",
       "decl_name": "annihilationOnPiTensor_respects",
@@ -13856,7 +13920,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1017,
+      "line": 1087,
       "name": "def annihilationComponent",
       "kind": "def",
       "decl_name": "annihilationComponent",
@@ -13888,7 +13952,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1037,
+      "line": 1107,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -13920,7 +13984,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1074,
+      "line": 1144,
       "name": "def creation",
       "kind": "def",
       "decl_name": "creation",
@@ -13952,7 +14016,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1098,
+      "line": 1168,
       "name": "def annihilation",
       "kind": "def",
       "decl_name": "annihilation",
@@ -13984,7 +14048,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1228,
+      "line": 1298,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -14016,7 +14080,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1250,
+      "line": 1320,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -14048,7 +14112,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1323,
+      "line": 1393,
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "\u03b9_mul_mem_exteriorPower",
@@ -14080,7 +14144,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1345,
+      "line": 1415,
       "name": "def fermionicCreationComponent",
       "kind": "def",
       "decl_name": "fermionicCreationComponent",
@@ -14112,7 +14176,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1369,
+      "line": 1439,
       "name": "lemma contractLeft_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "contractLeft_mem_exteriorPower",
@@ -14144,7 +14208,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1559,
+      "line": 1629,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -14176,7 +14240,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1597,
+      "line": 1667,
       "name": "theorem pauli_exclusion",
       "kind": "theorem",
       "decl_name": "pauli_exclusion",
@@ -19346,7 +19410,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 5
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
@@ -19839,7 +19903,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",

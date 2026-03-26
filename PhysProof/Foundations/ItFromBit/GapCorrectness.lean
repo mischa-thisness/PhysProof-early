@@ -1527,5 +1527,9 @@ assert_no_sorry bfGap_on_bytes
 assert_no_sorry gapDetectorUnary_correct
 -- assert_no_sorry unary_bitmap_agree  -- skip: transitive sorry (contains sorry)
 assert_no_sorry dm2_loop_correct
+assert_no_sorry encodeBitmap_byte0_bit0
+assert_no_sorry encodeBitmap_byte0_bit1
+assert_no_sorry encodeBitmap_byte0_div4_pos
+assert_no_sorry encodeBitmap_tail_nonzero
 end PhysProof
 -- ============================================================
