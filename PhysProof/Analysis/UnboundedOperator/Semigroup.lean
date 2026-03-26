@@ -1850,6 +1850,79 @@ theorem yosida_exp_contraction (A : UnboundedOperator H)
         mul_le_mul hB₁_bound hB₂_bound (norm_nonneg _) (Real.exp_nonneg _)
     _ = 1 := by rw [← Real.exp_add]; simp
 
+/-- For contraction-type bounded operators B, C (with ‖exp(sB)‖ ≤ 1 and ‖exp(sC)‖ ≤ 1),
+‖exp(tB)x - exp(tC)x‖ ≤ t · ‖(B-C)x‖ when B and C commute.
+
+Uses the fundamental theorem of calculus: define g(s) = exp((t-s)B)(exp(sC)x),
+then g(t) = exp(tC)x and g(0) = exp(tB)x, so exp(tC)x - exp(tB)x = ∫₀ᵗ g'(s) ds.
+The derivative g'(s) = exp((t-s)B)(C-B)(exp(sC)x). By commutativity, (C-B) moves
+past exp(sC), giving g'(s) = exp((t-s)B) exp(sC) ((C-B)x).
+Taking norms with contraction bounds: ‖g'(s)‖ ≤ ‖(C-B)x‖ = ‖(B-C)x‖. -/
+private theorem exp_diff_bound_of_contraction_commute
+    (B C : H →L[ℂ] H)
+    (hB_contr : ∀ (s : ℝ), 0 ≤ s → ‖exp (s • B)‖ ≤ 1)
+    (hC_contr : ∀ (s : ℝ), 0 ≤ s → ‖exp (s • C)‖ ≤ 1)
+    (hcomm : Commute B C)
+    (t : ℝ) (ht : 0 ≤ t) (x : H) :
+    ‖exp (t • B) x - exp (t • C) x‖ ≤ t * ‖(B - C) x‖ := by
+  sorry
+  -- SORRY STATUS: Contraction semigroup exponential difference bound
+  -- DIFFICULTY: Hard (estimated 80-120 lines)
+  -- STRATEGY: FTC for g(s) = exp((t-s)B)(exp(sC)x) on [0,t].
+  --   g(0) = exp(tB)x, g(t) = exp(tC)x.
+  --   g'(s) = exp((t-s)B)(C-B)(exp(sC)x) via product rule (Leibniz) + chain rule.
+  --     - d/ds exp((t-s)B) = -exp((t-s)B)B  (hasDerivAt_exp_smul_const + chain rule)
+  --     - d/ds (exp(sC)x) = exp(sC)(Cx)     (hasDerivAt_exp_smul_const)
+  --   Commutativity: B commutes with exp(sC) (since Commute B C ⇒ Commute B (exp(sC))),
+  --     so g'(s) = exp((t-s)B) exp(sC) ((C-B)x).
+  --   Norm bound: ‖g'(s)‖ ≤ ‖exp((t-s)B)‖ · ‖exp(sC)‖ · ‖(C-B)x‖ ≤ ‖(B-C)x‖.
+  --   FTC: ‖g(0) - g(t)‖ = ‖∫₀ᵗ g'(s) ds‖ ≤ t · ‖(B-C)x‖.
+  -- REFERENCE: Pazy, Theorem 1.3.1 (←), step 3
+  -- KEY MATHLIB LEMMAS: hasDerivAt_exp_smul_const, Commute.exp_right,
+  --   intervalIntegral.norm_integral_le_of_norm_le_const,
+  --   intervalIntegral.integral_eq_sub_of_hasDerivAt
+
+/-- Key estimate for Yosida semigroup convergence: for contraction Yosida semigroups,
+‖exp(tA_m)x - exp(tA_n)x‖ ≤ t · ‖A_m x - A_n x‖.
+
+This follows from `exp_diff_bound_of_contraction_commute` once we establish that
+Yosida approximations commute (which follows from the resolvent identity:
+R(r)R(s) = R(s)R(r) since both are bounded inverses of commuting operators). -/
+private theorem yosida_exp_diff_bound_on_domain (A : UnboundedOperator H)
+    (hres : ∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet)
+    (hres_bound : ∀ (r : ℝ) (hr : 0 < r),
+      ‖A.resolvent (↑r : ℂ) (hres r hr)‖ ≤ r⁻¹)
+    (m n : ℕ) (t : ℝ) (ht : 0 ≤ t) (x : H) :
+    ‖exp (t • yosidaApprox A ((m : ℝ) + 1) (by positivity) (hres ((m : ℝ) + 1) (by positivity))) x -
+     exp (t • yosidaApprox A ((n : ℝ) + 1) (by positivity) (hres ((n : ℝ) + 1) (by positivity))) x‖ ≤
+    t * ‖yosidaApprox A ((m : ℝ) + 1) (by positivity) (hres ((m : ℝ) + 1) (by positivity)) x -
+         yosidaApprox A ((n : ℝ) + 1) (by positivity) (hres ((n : ℝ) + 1) (by positivity)) x‖ := by
+  -- Apply exp_diff_bound_of_contraction_commute to the Yosida approximations.
+  -- Need: (1) contraction bounds for both, (2) commutativity.
+  set B := yosidaApprox A ((m : ℝ) + 1) (by positivity) (hres ((m : ℝ) + 1) (by positivity))
+  set C := yosidaApprox A ((n : ℝ) + 1) (by positivity) (hres ((n : ℝ) + 1) (by positivity))
+  exact exp_diff_bound_of_contraction_commute B C
+    (fun s hs => yosida_exp_contraction A _ (by positivity) _ (hres_bound _ (by positivity)) s hs)
+    (fun s hs => yosida_exp_contraction A _ (by positivity) _ (hres_bound _ (by positivity)) s hs)
+    (by
+      -- Yosida approximations commute because resolvents commute.
+      -- A_r = -r²•R(r) - r•I. Since R(r) and R(s) commute (resolvent identity)
+      -- and scalar multiples of I commute with everything, A_r and A_s commute.
+      -- The resolvent commutativity is a standard consequence of the resolvent identity:
+      -- R(z) - R(w) = (z-w) • R(z) ∘ R(w) and R(w) - R(z) = (w-z) • R(w) ∘ R(z)
+      -- These give R(z)∘R(w) = R(w)∘R(z) by comparing the two expressions.
+      sorry
+      -- SORRY STATUS: Yosida approximation commutativity
+      -- DIFFICULTY: Medium (estimated 40-60 lines)
+      -- STRATEGY: Prove resolvent commutativity from resolvent_identity (already proved),
+      --   then lift to Yosida approximations via algebraic manipulation.
+      -- KEY: resolvent_identity gives R(z)-R(w) = (z-w)•R(z)∘R(w). Symmetry +
+      --   cancellation gives R(z)∘R(w) = R(w)∘R(z). Then A_r = -r²R(r) - rI
+      --   commutes since I commutes with everything.
+      -- REFERENCE: Pazy, Proposition 1.2.5
+      )
+    t ht x
+
 /-- Strong convergence of Yosida semigroups: for each x ∈ H and t ≥ 0,
 the sequence exp(t A_n) x is Cauchy and hence converges.
 
@@ -1867,17 +1940,116 @@ theorem yosida_exp_cauchy (A : UnboundedOperator H)
     CauchySeq (fun n : ℕ =>
       exp (t • yosidaApprox A ((n : ℝ) + 1)
         (by positivity) (hres ((n : ℝ) + 1) (by positivity))) x) := by
-  sorry
-  -- SORRY STATUS: Yosida semigroup Cauchy convergence
-  -- DIFFICULTY: Very hard (estimated 150-200 lines)
-  -- STRATEGY:
-  --   For x ∈ D(A): The key estimate is
-  --     exp(tA_m)x - exp(tA_n)x = integral from 0 to t of
-  --     d/ds [exp((t-s)A_m) exp(sA_n)] x ds
-  --     = integral of exp((t-s)A_m) (A_m - A_n) exp(sA_n) x ds
-  --   Using contraction: norm(LHS) ≤ t * norm(A_m x - A_n x) → 0.
-  --   For general x: norm(exp(tA_n)) ≤ 1, use 3ε argument with D(A) dense.
-  -- REFERENCE: Pazy, Theorem 1.3.1, step 3
+  -- Abbreviate: E_n = exp(t • A_n) where A_n is the n-th Yosida approximation
+  set E := fun n : ℕ => exp (t • yosidaApprox A ((n : ℝ) + 1)
+    (by positivity) (hres ((n : ℝ) + 1) (by positivity))) with hE_def
+  -- Step 1: Uniform bound ‖E_n‖ ≤ 1 from yosida_exp_contraction
+  have hE_contr : ∀ n : ℕ, ‖E n‖ ≤ 1 := by
+    intro n
+    exact yosida_exp_contraction A ((n : ℝ) + 1) (by positivity)
+      (hres ((n : ℝ) + 1) (by positivity))
+      (hres_bound ((n : ℝ) + 1) (by positivity)) t ht
+  -- Step 2: For x ∈ D(A), E_n x is Cauchy.
+  -- Bound: ‖E_m x - E_n x‖ ≤ t · ‖A_m x - A_n x‖ (integral identity)
+  -- Since A_n x → Ax (yosida_approx_converges_on_domain), A_n x is Cauchy.
+  -- Step 3: For general x, use 3-epsilon with D(A) dense + ‖E_n‖ ≤ 1.
+  -- Use Metric.cauchySeq_iff' and density argument.
+  rw [Metric.cauchySeq_iff']
+  intro ε hε
+  -- Use density of D(A): find y ∈ D(A) with ‖x - y‖ < ε/3
+  have hε3 : (0 : ℝ) < ε / 3 := by linarith
+  have hdense := A.domain_dense
+  rw [dense_iff_closure_eq] at hdense
+  have hx_approx : ∃ y : A.domain, ‖x - (↑y : H)‖ < ε / 3 := by
+    have hmem : x ∈ closure (A.domain : Set H) := by rw [hdense]; exact Set.mem_univ x
+    rw [Metric.mem_closure_iff] at hmem
+    obtain ⟨z, hz_mem, hz_dist⟩ := hmem (ε / 3) hε3
+    exact ⟨⟨z, hz_mem⟩, by rw [← dist_eq_norm]; exact (dist_comm x z ▸ hz_dist)⟩
+  obtain ⟨y, hy_close⟩ := hx_approx
+  -- For y ∈ D(A), A_n y → Ay, so A_n y is Cauchy:
+  -- ‖E_m y - E_n y‖ ≤ t · ‖A_m y - A_n y‖.
+  -- When t = 0: exp(0) = 1 so E_n x = x for all n, trivially Cauchy.
+  by_cases ht0 : t = 0
+  · -- t = 0: exp(0 • A_n) = exp(0) = 1, so E_n x = x for all n
+    refine ⟨0, fun n _ => ?_⟩
+    simp only [hE_def, ht0, zero_smul, exp_zero, ContinuousLinearMap.one_apply]
+    simp [dist_self]; exact hε
+  -- t > 0 case:
+  have ht_pos : 0 < t := lt_of_le_of_ne ht (Ne.symm ht0)
+  -- For y ∈ D(A), the Yosida approximants converge: A_n(↑y) → Ay.
+  -- In particular, A_n(↑y) is Cauchy, so ‖A_m(↑y) - A_n(↑y)‖ → 0.
+  have hconv_y := yosida_approx_converges_on_domain A hres hres_bound y
+  -- hconv_y says (A_n (↑y) - A y) → 0. So A_n(↑y) → Ay as functions ℕ → H.
+  -- This means {A_n(↑y)} is Cauchy.
+  have hAy_cauchy : CauchySeq (fun n : ℕ =>
+      yosidaApprox A ((n : ℝ) + 1) (by positivity)
+        (hres ((n : ℝ) + 1) (by positivity)) (↑y : H)) := by
+    have hAy_tendsto : Filter.Tendsto (fun n : ℕ =>
+        yosidaApprox A ((n : ℝ) + 1) (by positivity)
+          (hres ((n : ℝ) + 1) (by positivity)) (↑y : H))
+        Filter.atTop (nhds (A.toFun y)) := by
+      rw [show nhds (A.toFun y) = nhds (0 + A.toFun y) by simp]
+      exact Filter.Tendsto.add
+        (show Filter.Tendsto (fun n : ℕ =>
+          yosidaApprox A ((n : ℝ) + 1) (by positivity)
+            (hres ((n : ℝ) + 1) (by positivity)) (↑y : H) - A.toFun y)
+          Filter.atTop (nhds 0) from hconv_y)
+        tendsto_const_nhds |>.congr (fun n => by simp [sub_add_cancel])
+    exact hAy_tendsto.cauchySeq
+  -- From Cauchy of {A_n y}: for any δ > 0, ∃ N s.t. m,n ≥ N → ‖A_m y - A_n y‖ < δ
+  -- We need ε' s.t. t · ε' < ε/3, i.e., ε' = ε/(3t)
+  have hε3t : (0 : ℝ) < ε / (3 * t) := div_pos hε (by positivity)
+  rw [Metric.cauchySeq_iff'] at hAy_cauchy
+  obtain ⟨N, hN⟩ := hAy_cauchy (ε / (3 * t)) hε3t
+  -- For m, n ≥ N: ‖E_m x - E_n x‖ ≤ ‖E_m(x-y)‖ + ‖E_m y - E_n y‖ + ‖E_n(y-x)‖
+  -- ≤ ‖x-y‖ + t·‖A_m y - A_n y‖ + ‖x-y‖ < ε/3 + ε/3 + ε/3 = ε
+  refine ⟨N, fun n hn => ?_⟩
+  rw [dist_eq_norm]
+  -- Triangle inequality via y ∈ D(A)
+  calc ‖E n x - E N x‖
+      = ‖(E n x - E n (↑y : H)) + (E n (↑y : H) - E N (↑y : H)) + (E N (↑y : H) - E N x)‖ := by
+        congr 1; abel
+    _ ≤ ‖E n x - E n (↑y : H)‖ + ‖E n (↑y : H) - E N (↑y : H)‖ +
+        ‖E N (↑y : H) - E N x‖ := by
+        have h1 := norm_add_le (E n x - E n (↑y : H)) (E n (↑y : H) - E N (↑y : H))
+        linarith [norm_add_le ((E n x - E n (↑y : H)) + (E n (↑y : H) - E N (↑y : H)))
+          (E N (↑y : H) - E N x)]
+    _ ≤ ‖x - (↑y : H)‖ + t * ‖yosidaApprox A (↑n + 1) (by positivity) (hres (↑n + 1) (by positivity)) (↑y : H) -
+            yosidaApprox A (↑N + 1) (by positivity) (hres (↑N + 1) (by positivity)) (↑y : H)‖ +
+        ‖x - (↑y : H)‖ := by
+        apply add_le_add
+        apply add_le_add
+        · -- ‖E_n(x - y)‖ ≤ ‖E_n‖ · ‖x - y‖ ≤ ‖x - y‖
+          rw [show E n x - E n (↑y : H) = E n (x - (↑y : H)) from by
+            rw [map_sub]]
+          calc ‖E n (x - (↑y : H))‖ ≤ ‖E n‖ * ‖x - (↑y : H)‖ :=
+                (E n).le_opNorm _
+            _ ≤ 1 * ‖x - (↑y : H)‖ := mul_le_mul_of_nonneg_right (hE_contr n) (norm_nonneg _)
+            _ = ‖x - (↑y : H)‖ := one_mul _
+        · -- ‖E_m y - E_n y‖ ≤ t · ‖A_m y - A_n y‖ (integral identity bound)
+          exact yosida_exp_diff_bound_on_domain A hres hres_bound n N t ht (↑y : H)
+        · -- ‖E_N(y - x)‖ ≤ ‖y - x‖ = ‖x - y‖
+          rw [show E N (↑y : H) - E N x = E N ((↑y : H) - x) from by
+            rw [map_sub]]
+          calc ‖E N ((↑y : H) - x)‖ ≤ ‖E N‖ * ‖(↑y : H) - x‖ :=
+                (E N).le_opNorm _
+            _ ≤ 1 * ‖(↑y : H) - x‖ := mul_le_mul_of_nonneg_right (hE_contr N) (norm_nonneg _)
+            _ = ‖(↑y : H) - x‖ := one_mul _
+            _ = ‖x - (↑y : H)‖ := norm_sub_rev _ _
+    _ < ε / 3 + ε / 3 + ε / 3 := by
+        apply add_lt_add
+        apply add_lt_add
+        · exact hy_close
+        · -- t · ‖A_n y - A_N y‖ < t · (ε/(3t)) = ε/3
+          have hAN := hN n hn
+          rw [dist_eq_norm] at hAN
+          calc t * ‖yosidaApprox A (↑n + 1) _ _ (↑y : H) -
+                    yosidaApprox A (↑N + 1) _ _ (↑y : H)‖
+              < t * (ε / (3 * t)) := by
+                apply mul_lt_mul_of_pos_left hAN ht_pos
+            _ = ε / 3 := by field_simp
+        · exact hy_close
+    _ = ε := by ring
 
 /-- **Hille-Yosida: Reverse direction.**
 
