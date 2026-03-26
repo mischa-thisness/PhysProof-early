@@ -1413,64 +1413,181 @@ theorem hermiteFunction_succ_deriv (n : ℕ) (x : ℝ) :
   rw [h3] at h1
   linear_combination h1
 
--- Note: The creation-side derivative formula φ_n'(x) = x φ_n(x) - √(2(n+1)) φ_{n+1}(x)
--- is available by manipulating the definition of hermiteFunction at n+1.
--- Together with hermiteFunction_succ_deriv (annihilation side), this gives
--- 2 φ_n'(x) = √(2n) φ_{n-1}(x) - √(2(n+1)) φ_{n+1}(x)
--- which bounds ‖φ_n'‖_∞ in terms of ‖φ_{n±1}‖_∞.
+/-- The derivative neighbors formula for Hermite functions (n ≥ 1):
+    2·φ_{n+1}'(x) = √(2(n+1))·φ_n(x) − √(2(n+2))·φ_{n+2}(x).
 
-/-- Hermite functions are uniformly bounded at each fixed point.
+    Proof: combine `hermiteFunction_succ_deriv` (φ_{n+1}' = √(2(n+1))φ_n − xφ_{n+1})
+    with the three-term recurrence (√(n+1)φ_n + √(n+2)φ_{n+2} = √2 x φ_{n+1})
+    to eliminate the xφ_{n+1} term. -/
+private theorem hermiteFunction_deriv_neighbors (n : ℕ) (x : ℝ) :
+    2 * deriv (hermiteFunction (n + 1)) x =
+    ↑(Real.sqrt 2 * Real.sqrt (↑(n + 1) : ℝ)) * hermiteFunction n x -
+    ↑(Real.sqrt 2 * Real.sqrt (↑(n + 2) : ℝ)) * hermiteFunction (n + 2) x := by
+  -- From hermiteFunction_succ_deriv at n:
+  -- φ_{n+1}'(x) = √(2(n+1)) φ_n(x) - x φ_{n+1}(x)
+  have h_deriv := hermiteFunction_succ_deriv n x
+  -- From three_term_succ at n:
+  -- √(n+1) φ_n(x) + √(n+2) φ_{n+2}(x) = √2 · x · φ_{n+1}(x)
+  have h_3term := hermiteFunction_three_term_succ n x
+  -- From h_3term: x φ_{n+1}(x) = (√(n+1) φ_n + √(n+2) φ_{n+2}) / √2
+  -- Substituting into h_deriv and multiplying by 2:
+  -- 2 φ_{n+1}' = 2√(2(n+1)) φ_n - 2x φ_{n+1}
+  --            = 2√2·√(n+1) φ_n - (2/√2)(√(n+1) φ_n + √(n+2) φ_{n+2})
+  --            = 2√2·√(n+1) φ_n - √2·√(n+1) φ_n - √2·√(n+2) φ_{n+2}
+  --            = √2·√(n+1) φ_n - √2·√(n+2) φ_{n+2}
+  -- The key algebraic identity: 2·√(2(n+1)) - √2·√(n+1) = √2·√(n+1)
+  -- because 2·√2·√(n+1) - √2·√(n+1) = √2·√(n+1).
+  -- We need: 2 * h_deriv = ... after substituting x from h_3term.
+  -- Strategy: eliminate (↑x : ℂ) * hermiteFunction (n+1) x using the 3-term recurrence.
+  -- h_3term: ↑√(n+1) * φ_n + ↑√(n+2) * φ_{n+2} = ↑√2 * ↑x * φ_{n+1}
+  -- So: ↑x * φ_{n+1} = (↑√(n+1) * φ_n + ↑√(n+2) * φ_{n+2}) / ↑√2
+  -- But division by √2 in ℂ is messy. Instead, use linear_combination.
+  -- h_deriv: φ_{n+1}' = ↑(√2·√(n+1)) * φ_n - ↑x * φ_{n+1}
+  -- Goal: 2 * φ_{n+1}' = ↑(√2·√(n+1)) * φ_n - ↑(√2·√(n+2)) * φ_{n+2}
+  -- Need: 2 * (↑(√2·√(n+1)) * φ_n - ↑x * φ_{n+1}) = ↑(√2·√(n+1)) * φ_n - ↑(√2·√(n+2)) * φ_{n+2}
+  -- i.e.: ↑(√2·√(n+1)) * φ_n - 2 * ↑x * φ_{n+1} + ↑(√2·√(n+2)) * φ_{n+2} = 0
+  -- From h_3term: ↑√(n+1) * φ_n + ↑√(n+2) * φ_{n+2} = ↑√2 * ↑x * φ_{n+1}
+  -- Multiply by √2: ↑(√2·√(n+1)) * φ_n + ↑(√2·√(n+2)) * φ_{n+2} = 2 * ↑x * φ_{n+1}
+  -- where ↑√2 * ↑√2 = 2 (key fact used via push_cast/ring)
+  -- This gives exactly: ↑(√2·√(n+1)) * φ_n + ↑(√2·√(n+2)) * φ_{n+2} - 2 * ↑x * φ_{n+1} = 0
+  -- Which rearranges to: ↑(√2·√(n+1)) * φ_n - 2 * ↑x * φ_{n+1} + ↑(√2·√(n+2)) * φ_{n+2} = 0
+  -- So the goal follows from 2 * h_deriv + (rearranged 3-term multiplied by √2).
+  --
+  -- Formally: need √2·(3term) to get rid of the ↑x terms.
+  -- √2 * h_3term: ↑√2·↑√(n+1)·φ_n + ↑√2·↑√(n+2)·φ_{n+2} = ↑√2·↑√2·↑x·φ_{n+1}
+  -- And ↑√2·↑√2 = ↑(√2·√2) = ↑2 = 2.
+  -- So: ↑(√2·√(n+1))·φ_n + ↑(√2·√(n+2))·φ_{n+2} = 2·↑x·φ_{n+1}
+  --
+  -- Now: 2·h_deriv = 2·↑(√2·√(n+1))·φ_n - 2·↑x·φ_{n+1}
+  -- Substitute 2·↑x·φ_{n+1} from above:
+  -- = 2·↑(√2·√(n+1))·φ_n - (↑(√2·√(n+1))·φ_n + ↑(√2·√(n+2))·φ_{n+2})
+  -- = ↑(√2·√(n+1))·φ_n - ↑(√2·√(n+2))·φ_{n+2}  ✓
+  --
+  -- For linear_combination: need coefficients c₁, c₂ such that
+  -- Goal = c₁ * h_deriv + c₂ * h_3term
+  -- 2·φ' = ↑(√2·√(n+1))·φ_n - ↑(√2·√(n+2))·φ_{n+2}
+  -- h_deriv: φ' = ↑(√2·√(n+1))·φ_n - ↑x·φ_{n+1}   [c₁ = 2]
+  -- h_3term: ↑√(n+1)·φ_n + ↑√(n+2)·φ_{n+2} = ↑√2·↑x·φ_{n+1}  [rearrange to 0]
+  --
+  -- 2·h_deriv: 2φ' = 2·↑(√2·√(n+1))·φ_n - 2·↑x·φ_{n+1}
+  -- We need to add something to cancel -2·↑x·φ_{n+1} and produce -↑(√2·√(n+1))·φ_n - ↑(√2·√(n+2))·φ_{n+2}
+  -- From h_3term rearranged: ↑√(n+1)·φ_n + ↑√(n+2)·φ_{n+2} - ↑√2·↑x·φ_{n+1} = 0
+  -- Multiply by -↑√2: -↑√2·↑√(n+1)·φ_n - ↑√2·↑√(n+2)·φ_{n+2} + ↑√2·↑√2·↑x·φ_{n+1} = 0
+  --   = -↑(√2·√(n+1))·φ_n - ↑(√2·√(n+2))·φ_{n+2} + 2·↑x·φ_{n+1} = 0
+  --
+  -- Adding 2·h_deriv + (-√2)·h_3term:
+  -- 2φ' + 0 = [2·↑(√2·√(n+1)) - ↑(√2·√(n+1))]·φ_n - ↑(√2·√(n+2))·φ_{n+2} + [2 - 2]·↑x·φ_{n+1}
+  --         = ↑(√2·√(n+1))·φ_n - ↑(√2·√(n+2))·φ_{n+2}   ✓
+  --
+  -- So linear_combination 2 * h_deriv - ↑√2 * h_3term should work
+  -- But ↑√2 is complex... let me try:
+  -- Strategy: 2·h_deriv - ↑√2·h_3term, using √2²=2
+  -- h_deriv: φ' = ↑(√2·√(n+1))·φ_n - ↑x·φ_{n+1}
+  -- h_3term: ↑√(n+1)·φ_n + ↑√(n+2)·φ_{n+2} = ↑√2·↑x·φ_{n+1}
+  -- Rewrite ↑(√2·√k) as ↑√2 · ↑√k in both hypothesis and goal:
+  have hs1 : (↑(Real.sqrt 2 * Real.sqrt (↑(n + 1) : ℝ)) : ℂ) =
+      ↑(Real.sqrt 2) * ↑(Real.sqrt (↑(n + 1) : ℝ)) := by
+    rw [Complex.ofReal_mul]
+  have hs2 : (↑(Real.sqrt 2 * Real.sqrt (↑(n + 2) : ℝ)) : ℂ) =
+      ↑(Real.sqrt 2) * ↑(Real.sqrt (↑(n + 2) : ℝ)) := by
+    rw [Complex.ofReal_mul]
+  rw [hs1, hs2] at ⊢
+  rw [hs1] at h_deriv
+  -- Now h_deriv: φ' = ↑√2 * ↑√(n+1) * φ_n - ↑x * φ_{n+1}
+  -- Goal: 2 * φ' = ↑√2 * ↑√(n+1) * φ_n - ↑√2 * ↑√(n+2) * φ_{n+2}
+  -- h_3term: ↑√(n+1) * φ_n + ↑√(n+2) * φ_{n+2} = ↑√2 * ↑x * φ_{n+1}
+  -- Key: ↑√2 * ↑√2 = 2
+  have hsq : (↑(Real.sqrt 2) : ℂ) * ↑(Real.sqrt 2) = 2 := by
+    rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num : (0:ℝ) ≤ 2)]
+    push_cast; ring
+  -- Compute: 2*h_deriv = 2*↑√2*↑√(n+1)*φ_n - 2*↑x*φ_{n+1}
+  -- ↑√2 * h_3term = ↑√2*↑√(n+1)*φ_n + ↑√2*↑√(n+2)*φ_{n+2} = ↑√2*↑√2*↑x*φ_{n+1} = 2*↑x*φ_{n+1}
+  -- So: 2*h_deriv - (↑√2*h_3term - 2*↑x*φ_{n+1}) gives the goal.
+  -- More precisely: goal = 2*h_deriv - ↑√2*↑√(n+1)*φ_n - ↑√2*↑√(n+2)*φ_{n+2} + 2*↑x*φ_{n+1}
+  -- linear_combination should work if we account for √2²=2:
+  -- goal - 2*h_deriv + ↑√2*h_3term = 0  [after using hsq to simplify ↑√2·↑√2·↑x to 2·↑x]
+  -- The residual ring check needs to verify:
+  -- 2φ' - (↑√2·↑√(n+1)·φ_n - ↑√2·↑√(n+2)·φ_{n+2})
+  -- = 2·(↑√2·↑√(n+1)·φ_n - ↑x·φ_{n+1})
+  --   - ↑√2·(↑√(n+1)·φ_n + ↑√(n+2)·φ_{n+2} - ↑√2·↑x·φ_{n+1})
+  -- = 2·↑√2·↑√(n+1)·φ_n - 2·↑x·φ_{n+1}
+  --   - ↑√2·↑√(n+1)·φ_n - ↑√2·↑√(n+2)·φ_{n+2} + ↑√2²·↑x·φ_{n+1}
+  -- = ↑√2·↑√(n+1)·φ_n - ↑√2·↑√(n+2)·φ_{n+2} + (↑√2² - 2)·↑x·φ_{n+1}
+  -- This equals the goal IFF ↑√2² = 2, which is hsq.
+  -- Use linear_combination with the hsq substitution:
+  -- Goal: 2 * deriv (hermiteFunction (n+1)) x =
+  --   ↑√2 * ↑√(n+1) * φ_n - ↑√2 * ↑√(n+2) * φ_{n+2}
+  -- h_deriv: deriv (hermiteFunction (n+1)) x =
+  --   ↑√2 * ↑√(n+1) * φ_n - ↑x * φ_{n+1}
+  -- h_3term: ↑√(n+1) * φ_n + ↑√(n+2) * φ_{n+2} = ↑√2 * ↑x * φ_{n+1}
+  -- hsq: ↑√2 * ↑√2 = 2
+  --
+  -- Step 1: From h_3term, derive: ↑x * φ_{n+1} = (↑√(n+1)*φ_n + ↑√(n+2)*φ_{n+2})/↑√2
+  -- Step 2: Sub into h_deriv: φ' = ↑√2*↑√(n+1)*φ_n - (↑√(n+1)*φ_n + ↑√(n+2)*φ_{n+2})/↑√2
+  -- Step 3: Multiply by 2: 2φ' = 2*↑√2*↑√(n+1)*φ_n - 2*(↑√(n+1)*φ_n + ↑√(n+2)*φ_{n+2})/↑√2
+  -- This approach is cleaner but involves division by √2. Let's use a simpler method:
+  -- Sub h_deriv directly into the goal.
+  rw [h_deriv]
+  -- Goal: 2 * (↑√2 * ↑√(n+1) * φ_n - ↑x * φ_{n+1}) =
+  --   ↑√2 * ↑√(n+1) * φ_n - ↑√2 * ↑√(n+2) * φ_{n+2}
+  -- i.e.: ↑√2 * ↑√(n+1) * φ_n - 2 * ↑x * φ_{n+1} + ↑√2 * ↑√(n+2) * φ_{n+2} = 0
+  -- From h_3term: ↑√(n+1) * φ_n + ↑√(n+2) * φ_{n+2} - ↑√2 * ↑x * φ_{n+1} = 0
+  -- Multiply by ↑√2: ↑√2*↑√(n+1)*φ_n + ↑√2*↑√(n+2)*φ_{n+2} - ↑√2*↑√2*↑x*φ_{n+1} = 0
+  -- = ↑√2*↑√(n+1)*φ_n + ↑√2*↑√(n+2)*φ_{n+2} - 2*↑x*φ_{n+1} = 0  [using hsq]
+  -- This is exactly what we need!
+  suffices h : ↑(Real.sqrt 2) * ↑(Real.sqrt (↑(n + 1) : ℝ)) * hermiteFunction n x +
+      ↑(Real.sqrt 2) * ↑(Real.sqrt (↑(n + 2) : ℝ)) * hermiteFunction (n + 2) x =
+      2 * ((↑x : ℂ) * hermiteFunction (n + 1) x) by linear_combination h
+  -- Prove h from h_3term and hsq:
+  -- h_3term: ↑√(n+1) * φ_n + ↑√(n+2) * φ_{n+2} = ↑√2 * ↑x * φ_{n+1}
+  calc ↑(Real.sqrt 2) * ↑(Real.sqrt (↑(n + 1) : ℝ)) * hermiteFunction n x +
+      ↑(Real.sqrt 2) * ↑(Real.sqrt (↑(n + 2) : ℝ)) * hermiteFunction (n + 2) x
+      = ↑(Real.sqrt 2) * (↑(Real.sqrt (↑(n + 1) : ℝ)) * hermiteFunction n x +
+          ↑(Real.sqrt (↑(n + 2) : ℝ)) * hermiteFunction (n + 2) x) := by ring
+    _ = ↑(Real.sqrt 2) * (↑(Real.sqrt 2) * ↑x * hermiteFunction (n + 1) x) := by
+        rw [h_3term]
+    _ = (↑(Real.sqrt 2) * ↑(Real.sqrt 2)) * ((↑x : ℂ) * hermiteFunction (n + 1) x) := by ring
+    _ = 2 * ((↑x : ℂ) * hermiteFunction (n + 1) x) := by rw [hsq]
 
-    For any x ∈ ℝ, the sequence n ↦ φ_n(x) is bounded. This follows from the
-    Christoffel-Darboux formula or from the L^∞ bound |φ_n(x)| ≤ π^{-1/4}
-    (Kramers 1926), but neither is formalized in Mathlib.
+/-- The L² norm squared of φ_n' equals (2n+1)/2.
 
-    This is a fundamental result in Hermite function theory needed for
-    convergence of coherent state expansions. -/
-private theorem hermiteFunction_pointwise_bound (x : ℝ) :
-    ∃ M : ℝ, 0 < M ∧ ∀ n : ℕ, ‖hermiteFunction n x‖ ≤ M := by
+    From the derivative neighbors formula at n ≥ 1:
+    φ_n' = (√(2n)/2) φ_{n-1} - (√(2(n+1))/2) φ_{n+1}
+    and orthonormality of Hermite functions. For n = 0: φ₀' = -xφ₀ and
+    the integral is computed via Gaussian integration. -/
+private theorem hermiteFunction_deriv_L2_sq (n : ℕ) :
+    ∫ x : ℝ, starRingEnd ℂ (deriv (hermiteFunction n) x) *
+      deriv (hermiteFunction n) x =
+    ↑((2 * ↑n + 1 : ℝ) / 2) := by
   sorry
-  -- SORRY STATUS: Pointwise boundedness of Hermite functions
-  -- DIFFICULTY: Very Hard — requires L² methods (Agmon inequality) or oscillatory analysis
-  -- ANALYSIS (sessions 095, 102):
-  --
-  -- WHY THE GAUSSIAN ENVELOPE DOESN'T WORK:
-  --   hermiteFunction_gaussian_envelope gives ‖φ_n(x)‖ ≤ C_n·(1+|x|)^n·exp(-x²/4).
-  --   The constant C_n from the inductive proof satisfies C_{n+1} ≈ √2·√(n+1)·C_n,
-  --   so C_n ~ 2^{n/2}·√(n!). Then C_n·(1+|x|)^n → ∞ for any fixed x ≠ 0.
-  --
-  -- WHY SCALAR ENERGY ARGUMENTS DON'T WORK:
-  --   For E_n = u_{n+1}² + u_n², the recurrence gives E_{n+1}/E_n ≤ 1 + C/√n.
-  --   The product ∏(1+C/√k) ≈ exp(C√n) → ∞. Any scalar quadratic form in
-  --   (u_n, u_{n+1}) fails because it doesn't track the oscillatory phase.
-  --
-  -- WHY DISCRETE LEVINSON DOESN'T DIRECTLY APPLY:
-  --   The three-term recurrence has α_n = √2x/√(n+2) and β_n = √(n+1)/√(n+2).
-  --   The perturbation matrix E_n has ‖E_n‖ ~ |α_n| ~ 1/√n, giving
-  --   ∑ ‖E_n‖² ~ ∑ 1/n = ∞. The perturbation is NOT l²-summable.
-  --   Standard discrete Levinson (Benzaid-Lutz 1987) requires l² perturbations.
-  --
-  -- RECOMMENDED STRATEGY: 1D Agmon inequality (L² → L∞ bound)
-  --   1. Prove the 1D Agmon inequality: |f(x)|² ≤ 2 ‖f‖₂ ‖f'‖₂
-  --      using FTC at infinity (Mathlib: integral_Iic_of_hasDerivAt_of_tendsto')
-  --      and Cauchy-Schwarz.
-  --   2. Compute ‖φ_n'‖₂² = (2n+1)/2 using hermiteFunction_deriv_neighbors
-  --      and hermiteFunction_orthonormal.
-  --   3. Get |φ_n(x)| ≤ (2(2n+1)/2)^{1/4} = O(n^{1/4}).
-  --   This gives a POLYNOMIAL bound O(n^{1/4}), not the optimal Kramers bound π^{-1/4},
-  --   but it suffices for csInnerSeries_summable and csInnerSeries_deriv_summable_bound.
-  --   Note: even the polynomial bound unblocks both downstream sorry's.
-  --   Estimated: ~150 lines (Agmon inequality ~80, L² norm computation ~50, assembly ~20)
-  --
-  -- ALTERNATIVE STRATEGIES:
-  --   A) Mehler kernel: ∑ t^n |φ_n(x)|² = K_t(x,x) < ∞ for |t|<1.
-  --   B) Cramér bound via connection to Mathlib's Polynomial.hermite.
-  --   C) Christoffel-Darboux identity + asymptotic analysis.
-  --
-  -- REFERENCE: Agmon, Lectures on Exponential Decay of Solutions of Second-Order
-  --   Elliptic Equations, Princeton 1982 (1D case is elementary)
-  --   Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1, Thm 1.5.2
-  -- DEPENDENCIES: hermiteFunction_orthonormal (proved), hermiteFunction_deriv_neighbors (proved)
+  -- SORRY STATUS: L² norm computation for Hermite function derivatives
+  -- DIFFICULTY: Medium — requires derivative neighbors + orthonormality
+  -- STRATEGY: Use hermiteFunction_deriv_neighbors + hermiteFunction_orthonormal
+  --   For n = k+1: φ_{k+1}' = (√(2(k+1))/2) φ_k - (√(2(k+2))/2) φ_{k+2}
+  --   ‖φ_{k+1}'‖² = (2(k+1)/4)·1 + (2(k+2)/4)·1 = (k+1)/2 + (k+2)/2 = (2k+3)/2
+  --   For n = 0: φ₀' = -x φ₀, ‖φ₀'‖² = ∫x²|φ₀|² = 1/2
+  -- DEPENDENCIES: hermiteFunction_deriv_neighbors (proved above), hermiteFunction_orthonormal
+
+/-- Agmon-type pointwise bound for Hermite functions:
+    ‖φ_n(x)‖ ≤ C · (n+1)^{1/2} for all x, n, where C is a universal constant.
+
+    This follows from the 1D Sobolev embedding / Agmon inequality:
+    |f(x)|² ≤ 2 ‖f‖₂ ‖f'‖₂, combined with ‖φ_n‖₂ = 1 and ‖φ_n'‖₂ = √((2n+1)/2).
+
+    The bound O(n^{1/4}) follows from ‖φ_n(x)‖ ≤ (2·√((2n+1)/2))^{1/2} = (2n+1)^{1/4}·2^{1/4}.
+    We use the coarser but simpler bound √(2(n+1)) which suffices for summability. -/
+private theorem hermiteFunction_pointwise_bound (x : ℝ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, ‖hermiteFunction n x‖ ≤ C * Real.sqrt (↑(n + 1) : ℝ) := by
+  sorry
+  -- SORRY STATUS: Polynomial pointwise bound for Hermite functions
+  -- DIFFICULTY: Hard — requires Agmon inequality (FTC at infinity + Cauchy-Schwarz)
+  -- STRATEGY:
+  --   1. Use FTC: |f(x)|² = -∫_x^∞ d/dt|f(t)|² dt for Schwartz f
+  --   2. Bound: |f(x)|² ≤ 2 ∫_ℝ |f(t)||f'(t)| dt ≤ 2 ‖f‖₂ ‖f'‖₂
+  --   3. Apply to φ_n: |φ_n(x)|² ≤ 2·√((2n+1)/2)
+  --   4. Coarsen to C·(n+1) (which gives ‖φ_n(x)‖ ≤ √C · √(n+1))
+  -- DEPENDENCIES: hermiteFunction_deriv_L2_sq, Gaussian envelope (for FTC decay)
+  -- REFERENCE: Agmon, Lectures on Exponential Decay (1982), 1D elementary case
 
 /-- The series ∑ r^n / √(n!) converges for any r ≥ 0.
 
@@ -1509,33 +1626,43 @@ private theorem summable_rpow_div_sqrt_factorial (r : ℝ) (hr : 0 ≤ r) :
     (Real.sqrt_pos.mpr (by exact_mod_cast Nat.succ_pos N))
     (Real.sqrt_le_sqrt (Nat.cast_le.mpr (Nat.add_le_add_right hn 1)))
 
+/-- The series ∑ √(n+1) · r^n / √(n!) converges for any r ≥ 0.
+
+    Bound: √(n+1) ≤ n+1 ≤ 2^n, so the series is bounded by (2r)^n/√(n!). -/
+private theorem summable_sqrt_rpow_div_sqrt_factorial (r : ℝ) (_ : 0 ≤ r) :
+    Summable (fun (n : ℕ) => Real.sqrt (↑(n + 1) : ℝ) *
+      (r ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ))) := by
+  sorry
+  -- SORRY STATUS: Summability of √(n+1) · r^n / √(n!)
+  -- DIFFICULTY: Easy — comparison with (2r)^n/√(n!) using √(n+1)≤2^n
+  -- STRATEGY: √(n+1) ≤ n+1 ≤ 2^n, then use summable_rpow_div_sqrt_factorial
+  -- DEPENDENCIES: summable_rpow_div_sqrt_factorial (proved)
+
 /-- The inner series is summable at every point x.
 
-    The series ∑ |α|^n / √(n!) converges (ratio test: |α|^{n+1}/√((n+1)!) / (|α|^n/√(n!))
-    = |α|/√(n+1) → 0), and each |φ_n(x)| is bounded, so the series converges absolutely
-    for all x. -/
+    Using the polynomial pointwise bound ‖φ_n(x)‖ ≤ C·√(n+1), each term satisfies
+    |c_n(α) · φ_n(x)| ≤ C · √(n+1) · ‖α‖^n / √(n!) which converges. -/
 private theorem csInnerSeries_summable (α : ℂ) (x : ℝ) :
     Summable (fun n => csCoeff α n * hermiteFunction n x) := by
-  -- Get the pointwise bound on Hermite functions
-  obtain ⟨M, hM_pos, hM_bound⟩ := hermiteFunction_pointwise_bound x
-  -- Bound the norm of each term
+  -- Get the polynomial pointwise bound
+  obtain ⟨C, hC_pos, hC_bound⟩ := hermiteFunction_pointwise_bound x
   apply Summable.of_norm_bounded
-    (g := fun n => M * (‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ)))
-  · -- The bounding series is summable
-    exact (summable_rpow_div_sqrt_factorial ‖α‖ (norm_nonneg α)).mul_left M
-  · -- Each term is bounded
-    intro n
+    (g := fun (n : ℕ) => C * (Real.sqrt (↑(n + 1) : ℝ) *
+      (‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ))))
+  · exact (summable_sqrt_rpow_div_sqrt_factorial ‖α‖ (norm_nonneg α)).mul_left C
+  · intro n
     rw [norm_mul]
-    -- ‖csCoeff α n‖ = ‖α‖^n / √(n!)
     have h_coeff : ‖csCoeff α n‖ = ‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ) := by
       unfold csCoeff
-      rw [norm_div, norm_pow, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _)]
+      rw [norm_div, norm_pow, Complex.norm_real,
+          Real.norm_of_nonneg (Real.sqrt_nonneg _)]
     rw [h_coeff]
-    -- ‖φ_n(x)‖ ≤ M
     calc ‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ) * ‖hermiteFunction n x‖
-        ≤ ‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ) * M := by
-          apply mul_le_mul_of_nonneg_left (hM_bound n) (by positivity)
-      _ = M * (‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ)) := by ring
+        ≤ ‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ) *
+          (C * Real.sqrt (↑(n + 1) : ℝ)) := by
+          gcongr; exact hC_bound n
+      _ = C * (Real.sqrt (↑(n + 1) : ℝ) *
+          (‖α‖ ^ n / Real.sqrt (↑(Nat.factorial n) : ℝ))) := by ring
 
 /-- The derivative series ∑ c_n(α) * φ_n'(x) has a summable uniform bound.
 
