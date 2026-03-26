@@ -90,6 +90,7 @@ PAPER: Stone, On one-parameter unitary groups in Hilbert space, Ann. Math. 33 (1
 
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import Mathlib.MeasureTheory.Integral.ExpDecay
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Util.AssertNoSorry
 
 noncomputable section
@@ -1214,18 +1215,15 @@ private theorem exp_diff_quot_norm_le (α : ℝ) (t : ℝ) (ht : t ≠ 0) :
   rw [h_denom]
   have h_abs_t : (0 : ℝ) < |t| := abs_pos.mpr ht
   rw [div_le_iff₀ h_abs_t]
-  -- Goal: ‖exp(I * t * α) - 1‖ ≤ |α| * ‖(t : ℂ)‖
-  -- exp(I * t * α) = exp(I * (t*α)), and |exp(iθ)-1| = 2|sin(θ/2)| ≤ |θ|
-  -- So ‖exp(I * t * α) - 1‖ ≤ |t * α| = |t| * |α| = |α| * |t|
-  -- Use: |e^{iθ} - 1| = 2|sin(θ/2)| ≤ 2|θ/2| = |θ| via Real.abs_sin_le_abs
-  -- Write exp(I * t * α) = cos(tα) + I·sin(tα), so exp(I*t*α) - 1 = (cos(tα)-1) + I·sin(tα)
-  -- ‖exp(I*t*α) - 1‖² = (cos(tα)-1)² + sin²(tα) = 2 - 2cos(tα) = 4sin²(tα/2)
-  -- So ‖exp(I*t*α) - 1‖ = 2|sin(tα/2)| ≤ 2|tα/2| = |tα|
-  sorry
-  -- SORRY STATUS: exp norm bound (|e^{iθ}-1| ≤ |θ|, applied here)
-  -- DIFFICULTY: medium (needs |e^{iθ}-1|=2|sin(θ/2)| and Real.abs_sin_le_abs)
-  -- STRATEGY: Euler's formula → norm computation → 2|sin(θ/2)| ≤ |θ|
-  -- REFERENCE: Standard
+  -- Rewrite I * ↑t * ↑α to I * ↑(t * α) to match Mathlib's norm bound
+  have h_eq : Complex.I * (t : ℂ) * (α : ℂ) = Complex.I * ((t * α : ℝ) : ℂ) := by
+    push_cast; ring
+  rw [h_eq]
+  -- Apply |e^{iθ} - 1| ≤ |θ| (Mathlib: 2|sin(θ/2)| ≤ |θ|) then |t*α| = |α|*|t|
+  calc ‖Complex.exp (Complex.I * ↑(t * α)) - 1‖
+      ≤ ‖(t * α : ℝ)‖ := Real.norm_exp_I_mul_ofReal_sub_one_le
+    _ = |t * α| := Real.norm_eq_abs _
+    _ = |α| * |t| := by rw [abs_mul]; ring
 
 /-- The generator of U(t) = ∫ e^{iλt} dE(λ) extends A.
 
