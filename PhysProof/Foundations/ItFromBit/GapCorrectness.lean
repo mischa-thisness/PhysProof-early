@@ -1909,5 +1909,6 @@ assert_no_sorry encodeBitmap_byte0_bit0
 assert_no_sorry encodeBitmap_byte0_bit1
 assert_no_sorry encodeBitmap_byte0_div4_pos
 assert_no_sorry encodeBitmap_tail_nonzero
+assert_no_sorry gapDetectorBitmap_correct
 end PhysProof
 -- ============================================================

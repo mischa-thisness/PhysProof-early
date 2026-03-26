@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-25T18:57:16.609790",
+  "generated": "2026-03-25T20:55:11.198617",
   "stats": {
-    "sorry_definitions": 30,
-    "total_downstream_poisoned": 51,
+    "sorry_definitions": 29,
+    "total_downstream_poisoned": 52,
     "critical": 3,
     "high": 0,
-    "medium": 17,
+    "medium": 16,
     "low": 10
   },
   "chains": [
@@ -31,33 +31,12 @@
       ]
     },
     {
-      "name": "BosonNParticleSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 272,
-      "kind": "def",
-      "direct_users": 11,
-      "downstream_poisoned": 11,
-      "severity": "critical",
-      "direct_user_names": [
-        "BosonNParticleSpace.instNormedAddCommGroup",
-        "BosonNParticleSpace.instInnerProductSpace",
-        "BosonNParticleSpace.instCompleteSpace",
-        "BoseFockSpace",
-        "creationComponent",
-        "annihilationComponent",
-        "annihilationComponent_adjoint",
-        "creation",
-        "annihilation",
-        "annihilation_zero"
-      ]
-    },
-    {
       "name": "FermionNParticleSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 567,
       "kind": "def",
-      "direct_users": 11,
-      "downstream_poisoned": 11,
+      "direct_users": 14,
+      "downstream_poisoned": 14,
       "severity": "critical",
       "direct_user_names": [
         "FermionNParticleSpace.instNormedAddCommGroup",
@@ -70,6 +49,27 @@
         "annihilation",
         "annihilation_zero",
         "creation_zero"
+      ]
+    },
+    {
+      "name": "BosonNParticleSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 272,
+      "kind": "def",
+      "direct_users": 13,
+      "downstream_poisoned": 13,
+      "severity": "critical",
+      "direct_user_names": [
+        "BosonNParticleSpace.instNormedAddCommGroup",
+        "BosonNParticleSpace.instInnerProductSpace",
+        "BosonNParticleSpace.instCompleteSpace",
+        "BoseFockSpace",
+        "creationComponent",
+        "annihilationComponent",
+        "annihilationComponent_adjoint",
+        "creation",
+        "annihilation",
+        "annihilation_zero"
       ]
     },
     {
@@ -111,19 +111,6 @@
       "direct_user_names": [
         "bounded_spectral_theorem",
         "for"
-      ]
-    },
-    {
-      "name": "simplexVolume",
-      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
-      "line": 126,
-      "kind": "def",
-      "direct_users": 2,
-      "downstream_poisoned": 2,
-      "severity": "medium",
-      "direct_user_names": [
-        "hingeArea",
-        "hingeArea_vertex"
       ]
     },
     {
@@ -175,15 +162,27 @@
       ]
     },
     {
-      "name": "gaugeTransform",
-      "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 227,
+      "name": "DensityOperator.traceRight",
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 433,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
       "severity": "medium",
       "direct_user_names": [
-        "yangMillsAction_gauge_invariant"
+        "strongSubadditivity"
+      ]
+    },
+    {
+      "name": "DensityOperator.traceLeft",
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 511,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "strongSubadditivity"
       ]
     },
     {
@@ -232,18 +231,6 @@
       "severity": "medium",
       "direct_user_names": [
         "FermionNParticleSpace.instInnerProductSpace"
-      ]
-    },
-    {
-      "name": "coherentState",
-      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1365,
-      "kind": "def",
-      "direct_users": 1,
-      "downstream_poisoned": 1,
-      "severity": "medium",
-      "direct_user_names": [
-        "coherentState_eigenstate"
       ]
     },
     {

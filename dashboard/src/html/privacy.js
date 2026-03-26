@@ -6,7 +6,7 @@ export const PRIVACY_HTML = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy \u2014 PhysProof</title>
 <style>
-  :root { --bg: #1a1a2e; --fg: #e0e0e0; --accent: #7ba2d8; --muted: #888; }
+  :root { --bg: #1a1a2e; --fg: #e0e0e0; --accent: #a28de8; --muted: #888; }
   body { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace; background: var(--bg); color: var(--fg); max-width: 640px; margin: 0 auto; padding: 2rem 1rem; line-height: 1.7; font-size: 13px; }
   h1 { font-size: 1.3rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem; }
   h2 { font-size: 1rem; margin-top: 1.5rem; color: var(--accent); }

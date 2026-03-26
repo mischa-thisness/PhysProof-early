@@ -3468,5 +3468,10 @@ assert_no_sorry SpecialUnitaryGroup.adjust_angles
 assert_no_sorry SpecialUnitaryGroup.simultaneous_diag_commuting_hermitian
 assert_no_sorry SpecialUnitaryGroup.connected
 assert_no_sorry SpecialUnitaryGroup.unitary_diag
+assert_no_sorry SpecialOrthogonalGroup.SU2_to_SO3_surjective
+assert_no_sorry SpecialOrthogonalGroup.adjointMatrix_det
+assert_no_sorry SpecialOrthogonalGroup.ker_subset_pair
+assert_no_sorry SpecialOrthogonalGroup.surj_of_trace_pos
+assert_no_sorry SpecialUnitaryGroup.expMap_surjective
 end PhysProof
 -- ============================================================

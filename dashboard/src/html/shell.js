@@ -1645,11 +1645,15 @@ function getNodeStyle(node, isSelected) {
   var isProven = !isAudit && !isPlanned && node.status === 'done' && node.sorry === 0 && !node.axiom_count;
   var isAxiom = !isAudit && !isPlanned && node.status === 'done' && node.sorry === 0 && node.axiom_count > 0;
   var isSimulation = node.phase === 8;
+  var provenFill = 'var(--node-fill-proven)';
+  if (isProven && typeof node.phase === 'number') {
+    provenFill = 'var(--node-fill-proven-' + node.phase + ', var(--node-fill-proven))';
+  }
   return {
     sc: isSimulation ? 'var(--phase-8)' : sc, isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom, isSimulation: isSimulation,
     stroke: isSimulation ? 'var(--node-stroke-simulation)' : isSelected ? sc : isProven ? 'var(--node-stroke-proven)' : isAxiom ? 'var(--node-stroke-axiom)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--node-stroke-planned)' : isCritical ? 'var(--node-stroke-critical)' : 'var(--node-stroke-default)',
     strokeW: isSimulation ? 2 : isSelected ? 1.5 : isProven ? 1.5 : isAxiom ? 1.2 : isAudit ? 1.2 : isCritical ? 1.5 : 1,
-    fill: isSimulation ? 'var(--node-fill-simulation)' : isSelected ? 'var(--node-fill-selected)' : isProven ? 'var(--node-fill-proven)' : isAxiom ? 'var(--node-fill-axiom)' : isAudit ? 'var(--node-fill-audit)' : isPlanned ? 'var(--node-fill-planned)' : 'var(--node-fill)',
+    fill: isSimulation ? 'var(--node-fill-simulation)' : isSelected ? 'var(--node-fill-selected)' : isProven ? provenFill : isAxiom ? 'var(--node-fill-axiom)' : isAudit ? 'var(--node-fill-audit)' : isPlanned ? 'var(--node-fill-planned)' : 'var(--node-fill)',
     dash: isAudit ? ' stroke-dasharray="5 2"' : isAxiom ? ' stroke-dasharray="3 1.5"' : isPlanned ? ' stroke-dasharray="4 2"' : '',
   };
 }
@@ -3520,7 +3524,7 @@ var TYPE_LABELS = {
   dependency:'dependency', difficulty_revision:'difficulty', axiom_alarm:'axiom alarm', pattern:'pattern'
 };
 var TYPE_COLORS = {
-  proved:'var(--green)', error:'var(--red)', insight:'var(--purple)',
+  proved:'var(--green)', error:'var(--red)', insight:'#a28de8',
   milestone:'var(--coral)', strategy:'var(--pink)', attempt:'var(--blue)',
   stuck:'var(--amber)', hypothesis:'var(--warning-text)', context:'var(--cyan)',
   sysmetrics:'var(--text3)', limits:'var(--cyan)',
@@ -3838,7 +3842,7 @@ function renderSysmetricsWidget() {
       var r, g, b;
       if (pct > 80)      { r = 226; g = 75;  b = 74; }   // red
       else if (pct > 50) { r = 186; g = 117; b = 23; }   // amber
-      else               { r = 30;  g = Math.round(80 + pct * 1.4); b = Math.round(100 + pct * 1.3); } // cyan scale
+      else               { r = Math.round(100 + pct * 0.6); g = Math.round(80 + pct * 0.6); b = Math.round(160 + pct * 0.7); } // purple scale (#a28de8)
       html += '<div class="sysmetrics-core" style="background:rgb(' + r + ',' + g + ',' + b + ')" title="' + pct + '%"></div>';
     });
   }
@@ -4968,7 +4972,7 @@ function drawAnalyticsChart(series) {
     window.matchMedia('(prefers-color-scheme: dark)').matches;
   var gridColor = isDark ? '#444' : (cs.getPropertyValue('--border').trim() || '#ddd');
   var labelColor = isDark ? '#999' : (cs.getPropertyValue('--text2').trim() || '#666');
-  var lineColor = cs.getPropertyValue('--ant-cargo').trim() || '#7ba2d8';
+  var lineColor = cs.getPropertyValue('--ant-cargo').trim() || '#a28de8';
   var visitColor = cs.getPropertyValue('--success-text').trim() || '#22DD77';
   var legendText = isDark ? '#aaa' : (cs.getPropertyValue('--text2').trim() || '#666');
   // Grid lines
@@ -5233,9 +5237,9 @@ window.addEventListener('resize', function() {
       externalContainerSelector: "#hypothesis-container",
       branding: {
         appBackgroundColor: "white",
-        ctaBackgroundColor: "#7ba2d8",
+        ctaBackgroundColor: "#a28de8",
         ctaTextColor: "#ffffff",
-        accentColor: "#7ba2d8",
+        accentColor: "#a28de8",
         selectionFontFamily: "'JetBrains Mono', 'SF Mono', 'Fira Code', monospace",
         annotationFontFamily: "'JetBrains Mono', 'SF Mono', 'Fira Code', monospace"
       }

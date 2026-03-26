@@ -2,7 +2,7 @@
 #
 # Usage: make help
 
-.PHONY: help session supersession parallel build check scan targets stats end sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives diagrams latex vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index build-dashboard
 
@@ -15,6 +15,7 @@ help:
 	@echo "  make session           Prepare new Claude Code session"
 	@echo "  make supersession      EVERYTHING: session + calibrate + guards + regenerate + blueprints"
 	@echo "  make end               Wrap up session (scan + commit + push)"
+	@echo "  make superend          EVERYTHING: end + full integrity + calibrate + regen + deploy"
 	@echo "  make parallel          Prepare parallel session (N sub-agents)"
 	@echo ""
 	@echo "  Build & query"
@@ -93,6 +94,9 @@ supersession:
 
 end:
 	@bash scripts/end-session.sh "$(or $(MSG),session update)"
+
+superend:
+	@bash scripts/superend-session.sh "$(or $(MSG),session update)"
 
 parallel:
 	@bash scripts/start-parallel-session.sh $(or $(AGENTS),12)

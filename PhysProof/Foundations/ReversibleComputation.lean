@@ -63,6 +63,7 @@ import Mathlib.Logic.Function.Basic
 import Mathlib.Data.Bool.Basic
 import Mathlib.Tactic
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 PAPER: Fredkin & Toffoli 1982
@@ -285,3 +286,10 @@ theorem unitary_is_reversible {H : Type*}
 #check @unitary_is_reversible
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry bennett_reversibility
+end PhysProof
+-- ============================================================

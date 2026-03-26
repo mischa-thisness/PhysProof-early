@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-25T18:31:15.867041",
+  "generated": "2026-03-25T19:29:16.056602",
   "stats": {
     "total_findings": 22,
     "critical": 0,
@@ -35,14 +35,14 @@
       "severity": "high",
       "type": "statement-bug",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 206,
+      "line": 207,
       "declaration": "constructSpectralPVM"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1898,
+      "line": 1995,
       "declaration": "functionalCalculus_polynomial"
     },
     {

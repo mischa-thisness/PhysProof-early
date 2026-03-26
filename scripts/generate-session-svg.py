@@ -8,12 +8,20 @@ Every visual element is a METAPHOR for something real:
   - Proof Constellation (center) = stars born this session (each proved theorem)
   - Agent Swarm (center, parallel only) = electrons orbiting the orchestrator
   - Token Rain (right) = the stream of consciousness (Lean symbols falling)
-  - Context Gauge (bottom) = working memory capacity
+  - Context Gauge (left) = working memory capacity
   - Proof Orbit Ring (center) = expanding frontier of knowledge
   - Entropy Wave (bottom edge) = Shannon entropy of the session
   - Session Heartbeat (background) = the computational organism's pulse
   - File Tree (left, scaffolding only) = code growing like a tree
-  - Difficulty Spectrum (top, if proofs) = resistance overcome
+  - Difficulty Spectrum (left, if proofs) = resistance overcome
+  - Dependency Fracture Lines (center) = knowledge propagating outward
+  - Phase Topology Ring (center, outer) = which project domains were touched
+  - Contagion Tendrils (edges) = axiom poison chains curling inward
+  - Strategy Fossils (bottom) = failed approaches as geological strata
+  - Moment of Surprise (bottom-right) = unique glyph from the session's insight
+  - Proof Depth Waveform (left) = EKG of the session's emotional arc
+  - Mathlib Reach (left) = roots into existing mathematical soil
+  - Sorry Horizon (bottom) = remaining work as a distant mountain range
 """
 
 import sys
@@ -95,19 +103,15 @@ def extract_session_info(journal_path: str) -> dict:
     # bullet lines with backtick names are proved UNLESS they say "sorry" or "blocked"
     if proved_section:
         psec = proved_section.group(1)
-        # Find all subsection headers with "proved" in them
-        # Then capture all bullet-backtick names until the next ### or ## header
         for block_m in re.finditer(r'###[^\n]*proved[^\n]*\n((?:(?!###|##)[^\n]*\n)*)', psec, re.I):
             block = block_m.group(1)
             for line_m in re.finditer(r'^\s*-\s+`(\w+)`', block, re.M):
                 name = line_m.group(1)
-                # Get the full line to check for exclusions
                 line_start = line_m.start()
                 line_end = block.find('\n', line_start)
                 if line_end == -1:
                     line_end = len(block)
                 full_line = block[line_start:line_end]
-                # Exclude lines that indicate NOT proved
                 if re.search(r"sorry'd|sorry|placeholder|blocked|stuck|remains sorry|upgraded.*sorry", full_line, re.I):
                     continue
                 proved.add(name)
@@ -116,7 +120,7 @@ def extract_session_info(journal_path: str) -> dict:
     for m in re.finditer(r'^\s*-\s+`(\w+)`.*?(?:PROVED|sorry.free|done)', text, re.M | re.I):
         proved.add(m.group(1))
 
-    # Pattern 7: comma-separated backtick names on a single line (e.g. `a`, `b` — description)
+    # Pattern 7: comma-separated backtick names on a single line
     if proved_section:
         psec = proved_section.group(1)
         for block_m in re.finditer(r'###[^\n]*proved[^\n]*\n((?:(?!###|##)[^\n]*\n)*)', psec, re.I):
@@ -126,7 +130,6 @@ def extract_session_info(journal_path: str) -> dict:
                     continue
                 if re.search(r"sorry|placeholder|blocked|stuck", line, re.I):
                     continue
-                # Find all backtick names on this line
                 names_on_line = re.findall(r'`(\w+)`', line)
                 for name in names_on_line:
                     proved.add(name)
@@ -140,56 +143,47 @@ def extract_session_info(journal_path: str) -> dict:
         info['open_count'] = int(m.group(1))
         info['done_count'] = int(m.group(2))
     else:
-        # "NNN open ... NNN done" anywhere in sorry status section
         sorry_changes = re.search(r'## Sorry status changes(.*?)(?:\n## |\Z)', text, re.S)
         if sorry_changes:
             m2 = re.search(r'(\d+)\s+open.*?(\d+)\s+done', sorry_changes.group(1))
             if m2:
                 info['open_count'] = int(m2.group(1))
                 info['done_count'] = int(m2.group(2))
-    # Fallback: "~NNN open" pattern
     if info['open_count'] == 0:
         m = re.search(r'~?(\d+)\s+open', text)
         if m:
             info['open_count'] = int(m.group(1))
 
-    # Files modified — count from table or bullet list
+    # Files modified
     info['files_modified'] = len(re.findall(r'`[^`]*\.lean`',
         re.search(r'## Files modified(.*?)(?:\n## |\Z)', text, re.S).group(1) if re.search(r'## Files modified', text) else ''))
     if info['files_modified'] == 0:
-        info['files_modified'] = len(re.findall(r'\.lean', text[:]))  # rough fallback
-        info['files_modified'] = min(info['files_modified'], 30)  # cap
+        info['files_modified'] = len(re.findall(r'\.lean', text[:]))
+        info['files_modified'] = min(info['files_modified'], 30)
 
     # New files
     info['files_new'] = len(re.findall(r'\bNEW\b', text))
 
-    # Lines added — try "+N/-M" format first (e.g. "+635/-421 lines"), then fallbacks
+    # Lines added
     files_section = re.search(r'## Files modified(.*?)(?:\n## |\Z)', text, re.S)
     fsec = files_section.group(1) if files_section else ''
     for m in re.finditer(r'\+(\d+)/-\d+', fsec):
         info['lines_added'] += int(m.group(1))
     if info['lines_added'] == 0:
-        # Try "N lines" or "N new lines" patterns
         for m in re.finditer(r'(\d{2,})\s+(?:new\s+)?lines', fsec):
             info['lines_added'] += int(m.group(1))
     if info['lines_added'] == 0:
-        # Try "(+N" patterns
         for m in re.finditer(r'\(\+(\d+)', fsec):
             info['lines_added'] += int(m.group(1))
     if info['lines_added'] == 0:
-        # Try table format: | `file.lean` | 256 | NEW |
         for m in re.finditer(r'\|\s*\+?(\d+)\s*\|\s*(?:NEW|new|modified)', fsec):
             info['lines_added'] += int(m.group(1))
     if info['lines_added'] == 0:
-        # Last resort: "Total: NNNN new"
         m = re.search(r'Total:?\s*(\d+)\s+new', fsec)
         if m:
             info['lines_added'] = int(m.group(1))
 
-    # FILE SORRY-FREE mentions
     info['sorry_free_files'] = len(re.findall(r'SORRY.FREE', text, re.I))
-
-    # Statement bugs
     info['statement_bugs'] = len(re.findall(r'STATEMENT\s+BUG|FALSE\b.*?as stated', text, re.I))
 
     # ---- Theme detection ----
@@ -239,7 +233,6 @@ def extract_session_info(journal_path: str) -> dict:
 
     # Difficulty hints from calibration table
     info['difficulties'] = {}
-    # Skip header rows (Target, Expected, Actual are column headers)
     skip_names = {'Target', 'File', 'Expected', 'Actual', 'Check', 'Result'}
     for m in re.finditer(r'\|\s*`?(\w+)`?\s*\|\s*(\w[\w-]*)\s*\|\s*(\w[\w-]*(?:\s*\([^)]*\))?)', text):
         name = m.group(1)
@@ -258,6 +251,130 @@ def extract_session_info(journal_path: str) -> dict:
             info['difficulties'][name] = 'trivial'
         else:
             info['difficulties'][name] = 'easy'
+
+    # ---- New extractions for v2 visual elements ----
+
+    # Failed strategies (for Strategy Fossils)
+    failed_strategies = []
+    didnt_work = re.search(r"\*\*Didn'?t work[:\*]*\*?\*?:?\n(.*?)(?:\n\*\*|\n## |\Z)", text, re.S)
+    if didnt_work:
+        for line in didnt_work.group(1).strip().split('\n'):
+            line = line.strip().lstrip('- ')
+            if len(line) > 10 and not line.startswith('**'):
+                failed_strategies.append(line[:80])
+    # Also catch "Strategy ... failed" or "Abandoned ..." lines
+    for m in re.finditer(r'(?:strategy|approach|attempt).*?(?:fail|didn.t|abandon|wrong)', text, re.I):
+        ctx = text[max(0, m.start()-10):m.end()+60].strip()
+        ctx = re.sub(r'\n', ' ', ctx)[:80]
+        if ctx not in failed_strategies and len(ctx) > 10:
+            failed_strategies.append(ctx)
+    info['failed_strategies'] = failed_strategies[:5]
+
+    # Domains touched (for Phase Topology Ring)
+    domains_touched = set()
+    domain_keywords = {
+        'Analysis': ['analysis/', 'unboundedoperator', 'spectrum', 'semigroup',
+                     'hilbertschmidt', 'perron', 'spectraltheory', 'pvmbridge',
+                     'spectraltheorem', 'stonestheorem'],
+        'Geometry': ['geometry/', 'fiberbundle', 'riemannian', 'hodgestar',
+                     'connection.lean', 'curvature.lean', 'gaugetransform'],
+        'QFT': ['qft/', 'wightman', 'fockspace', 'scalarfield', 'constructive/',
+                'renormalization', 'osterwalder', 'haagkastler', 'lattice gauge',
+                'transfermatrix', 'clusterexpansion'],
+        'Computation': ['itfrombit', 'brainfuck', 'turingcomplete', 'gapdetect',
+                        'gapcorrect', 'cellularautomata', 'reversiblecomputation',
+                        'interpreter.lean'],
+        'Information': ['algorithmicinfo', 'constructortheory', 'probability/',
+                        'quantumdarwinism', 'bekenstein', 'belltheorem', 'bornrule',
+                        'kolmogorov', 'solomonoff', 'martinlof', 'envariance'],
+        'Pregeometry': ['pregeometry/', 'causalset', 'reggecalculus', 'tensornetwork',
+                        'lcqft', 'jacobson', 'wheelerdewitt', 'dimensionalemergence',
+                        'faithfulembedding'],
+        'Targets': ['targets/', 'massgap', 'itfrombitbridge', 'spectralgap',
+                    'digitalphysics', 'neuralverification', 'holographic',
+                    'pregeometrytarget'],
+    }
+    combined_lower = text.lower()
+    for domain, keywords in domain_keywords.items():
+        for kw in keywords:
+            if kw in combined_lower:
+                domains_touched.add(domain)
+                break
+    info['domains_touched'] = sorted(domains_touched)
+
+    # Contagion info
+    contagion_depth = 0
+    contagion_chains = []
+    for m in re.finditer(r'(\d+)\s+(?:sorry.d\s+def|downstream|poisoned)', text, re.I):
+        contagion_depth = max(contagion_depth, int(m.group(1)))
+    for m in re.finditer(r'(?:contagion|poison).*?`(\w+)`|`(\w+)`.*?(?:poison|contagion)', text, re.I):
+        name = m.group(1) or m.group(2)
+        if name and name not in contagion_chains:
+            contagion_chains.append(name)
+    info['contagion_depth'] = contagion_depth
+    info['contagion_chains'] = contagion_chains[:6]
+
+    # Strange/interesting text (for Moment of Surprise)
+    strange = ''
+    strange_m = re.search(r'## What was strange or interesting\n(.*?)(?:\n## |\Z)', text, re.S)
+    if strange_m:
+        strange = strange_m.group(1).strip()
+    info['strange_text'] = strange
+
+    # Unblocks count (for Fracture Lines)
+    unblocks = 0
+    for m in re.finditer(r'unblock(?:s|ed|ing)\s+(\d+)', text, re.I):
+        unblocks += int(m.group(1))
+    for m in re.finditer(r'blocks\s+(\d+)', text, re.I):
+        unblocks = max(unblocks, int(m.group(1)))
+    info['unblocks_count'] = unblocks
+
+    # Mathlib discoveries (for Mathlib Reach)
+    mathlib_discoveries = []
+    seen_ml = set()
+    for m in re.finditer(r'Mathlib\.(\w+(?:\.\w+)*)', text):
+        name = m.group(0)
+        if name not in seen_ml:
+            seen_ml.add(name)
+            mathlib_discoveries.append(name)
+    for m in re.finditer(r'(?:Found|discovered|key lemma|using)[:\s]+`(\w+(?:\.\w+)*)`', text, re.I):
+        name = m.group(1)
+        if name not in seen_ml and '.' in name:
+            seen_ml.add(name)
+            mathlib_discoveries.append(name)
+    info['mathlib_discoveries'] = mathlib_discoveries[:10]
+
+    # Timeline events (for Proof Depth Waveform)
+    timeline = []
+    text_len = max(len(text), 1)
+    for m in re.finditer(
+            r'### Agent \d+|'
+            r'\b(?:PROVED|proved)\b|'
+            r'\b(?:STUCK|stuck)\b|'
+            r'\b(?:PIVOT|pivot|FALSE|false statement|STATEMENT BUG)\b|'
+            r'\b(?:discovery|discovered)\b|'
+            r'\b(?:advanced)\b',
+            text, re.I):
+        pos = m.start()
+        event_str = m.group(0).strip().lower()
+        if 'agent' in event_str:
+            timeline.append(('agent', pos / text_len))
+        elif any(w in event_str for w in ['proved', 'done']):
+            timeline.append(('proved', pos / text_len))
+        elif 'stuck' in event_str:
+            timeline.append(('stuck', pos / text_len))
+        elif any(w in event_str for w in ['pivot', 'false', 'bug']):
+            timeline.append(('pivot', pos / text_len))
+        elif 'discover' in event_str:
+            timeline.append(('discovery', pos / text_len))
+        elif 'advanced' in event_str:
+            timeline.append(('advanced', pos / text_len))
+    # Deduplicate close events
+    deduped = []
+    for evt in timeline:
+        if not deduped or abs(evt[1] - deduped[-1][1]) > 0.02:
+            deduped.append(evt)
+    info['timeline'] = deduped[:30]
 
     return info
 
@@ -306,22 +423,19 @@ def difficulty_width(diff):
     }.get(diff, 2)
 
 
-def abbrev_name(name, max_len=12):
+def abbrev_name(name, max_len=14):
     """Abbreviate a theorem name for labeling."""
     if len(name) <= max_len:
         return name
-    # Try to keep meaningful parts
-    # Remove common prefixes
     for prefix in ['hamilton_', 'dispatch', 'spectral', 'proof_', 'theorem_']:
         if name.startswith(prefix) and len(name) - len(prefix) >= 4:
             name = name[len(prefix):]
             break
     if len(name) <= max_len:
         return name
-    # Split on underscore, take first+last
     parts = name.split('_')
     if len(parts) >= 3:
-        result = parts[0][:4] + '_' + parts[-1][:6]
+        result = parts[0][:5] + '_' + parts[-1][:7]
         return result[:max_len]
     return name[:max_len-1] + '.'
 
@@ -329,19 +443,19 @@ def abbrev_name(name, max_len=12):
 def theme_equation(themes):
     """Return a physics equation relevant to the session's theme."""
     if 'quantum' in themes:
-        return 'S = 2 - 2&#8730;2 &#8776; -0.83'  # Bell/CHSH
+        return 'S = 2 - 2&#8730;2 &#8776; -0.83'
     if 'pregeometry' in themes:
-        return 'G&#x1D707;&#x1D708; = 8&#960;G T&#x1D707;&#x1D708;'  # Einstein
+        return 'G&#x1D707;&#x1D708; = 8&#960;G T&#x1D707;&#x1D708;'
     if 'computation' in themes:
-        return 'K(x) = min{|p| : U(p)=x}'  # Kolmogorov
+        return 'K(x) = min{|p| : U(p)=x}'
     if 'analysis' in themes:
-        return 'T = &#8747; &#955; dE(&#955;)'  # Spectral theorem
+        return 'T = &#8747; &#955; dE(&#955;)'
     if 'qft' in themes:
-        return 'S = &#8747; tr(F &#8743; &#8902;F)'  # Yang-Mills
+        return 'S = &#8747; tr(F &#8743; &#8902;F)'
     if 'darwinism' in themes:
         return '&#961; = &#8721; p&#x1D62; |&#x1D6F9;&#x1D62;&#10217;&#10216;&#x1D6F9;&#x1D62;|'
     if 'information' in themes:
-        return 'S &#8804; 2&#960;RE / &#8463;c'  # Bekenstein
+        return 'S &#8804; 2&#960;RE / &#8463;c'
     if 'scaffolding' in themes:
         return 'lake build &#10003;'
     if 'debugging' in themes:
@@ -355,7 +469,7 @@ def theme_quote(themes, sn):
     if 'quantum' in themes:
         quotes += [
             '"No elementary phenomenon is a phenomenon until it is a recorded phenomenon." &#8212; Wheeler',
-            '"God does not play dice." "Stop telling God what to do." &#8212; Einstein & Bohr',
+            '"God does not play dice." "Stop telling God what to do." &#8212; Einstein &amp; Bohr',
         ]
     if 'pregeometry' in themes:
         quotes += [
@@ -415,11 +529,36 @@ def generate_popup_text(info: dict) -> list:
 
     lines.append(f"* Token rain density = computation intensity")
     lines.append(f"* Context: ~{info['context_pct']}% of 1M window")
+
+    if info['domains_touched']:
+        lines.append(f"* Phase ring: {', '.join(info['domains_touched'][:4])}")
+    if info['unblocks_count'] > 0:
+        lines.append(f"* Fracture lines: {info['unblocks_count']} sorrys unblocked")
+    if info['failed_strategies']:
+        lines.append(f"* Fossils: {len(info['failed_strategies'])} failed strategies")
+    if info['strange_text']:
+        lines.append(f"* Glyph: unique fingerprint of the session's surprise")
+    if info['mathlib_discoveries']:
+        lines.append(f"* Roots: {len(info['mathlib_discoveries'])} Mathlib discoveries")
+
     lines.append(f"* Entropy wave = information content")
+    lines.append(f"* Mountains = {open_c} sorrys remaining")
     lines.append("")
     lines.append(f"Progress: {done} proved / {open_c} open")
 
     return lines
+
+
+def svg_arc_path(cx, cy, r, start_deg, end_deg):
+    """Generate SVG arc path data for a circular arc segment."""
+    start_rad = start_deg * math.pi / 180
+    end_rad = end_deg * math.pi / 180
+    x1 = cx + r * math.cos(start_rad)
+    y1 = cy + r * math.sin(start_rad)
+    x2 = cx + r * math.cos(end_rad)
+    y2 = cy + r * math.sin(end_rad)
+    large_arc = 1 if (end_deg - start_deg) > 180 else 0
+    return f"M {x1:.1f},{y1:.1f} A {r},{r} 0 {large_arc} 1 {x2:.1f},{y2:.1f}"
 
 
 def generate_svg(info: dict) -> str:
@@ -440,13 +579,16 @@ def generate_svg(info: dict) -> str:
     accent = hsl_to_rgb(accent_hue, 0.75, 0.60)
     warm = hsl_to_rgb(warm_hue, 0.8, 0.65)
 
+    # Warning color for contagion
+    warning = '#cc4422'
+
     # Theme-specific accent overrides
     if 'pregeometry' in info['themes']:
-        accent = '#00ffcc'  # cosmic teal
+        accent = '#00ffcc'
     elif 'quantum' in info['themes']:
-        accent = '#ff6eb4'  # quantum pink
+        accent = '#ff6eb4'
     elif 'computation' in info['themes']:
-        accent = '#44ff88'  # digital green
+        accent = '#44ff88'
 
     # Deterministic RNG from session number
     rng = hashlib.md5(f"physproof-{sn}".encode()).digest()
@@ -460,11 +602,24 @@ def generate_svg(info: dict) -> str:
     is_parallel = info['agent_count'] > 1
     is_scaffolding = 'scaffolding' in info['themes'] and info['files_new'] >= 3
     energy_kj = info['energy_joules'] / 1000.0
+    has_fossils = len(info['failed_strategies']) > 0
+    has_contagion = info['contagion_depth'] > 0 or len(info['contagion_chains']) > 0
+    has_strange = len(info['strange_text']) > 0
+    has_unblocks = info['unblocks_count'] > 0
+    has_mathlib = len(info['mathlib_discoveries']) > 0
+    has_timeline = len(info['timeline']) >= 3
+
+    # ---- Canvas dimensions (expanded for new elements) ----
+    canvas_w = 900
+    canvas_h = 650
+
+    # Center point (shifted down slightly for expanded canvas)
+    ring_cx, ring_cy = 460, 275
 
     # ---- Build SVG ----
     parts = []
 
-    # Agent swarm animation keyframes (per-agent, with hardcoded orbit radii)
+    # Agent swarm animation keyframes
     agent_keyframes = ''
     if is_parallel:
         for i in range(min(info['agent_count'], 12)):
@@ -477,13 +632,13 @@ def generate_svg(info: dict) -> str:
       }}'''
 
     # Token rain keyframes
-    token_keyframes = '''
-      @keyframes tokenFall {
-        0% { transform: translateY(-20px); opacity: 0; }
-        10% { opacity: 0.7; }
-        90% { opacity: 0.4; }
-        100% { transform: translateY(520px); opacity: 0; }
-      }'''
+    token_keyframes = f'''
+      @keyframes tokenFall {{
+        0% {{ transform: translateY(-20px); opacity: 0; }}
+        10% {{ opacity: 0.7; }}
+        90% {{ opacity: 0.4; }}
+        100% {{ transform: translateY({canvas_h + 20}px); opacity: 0; }}
+      }}'''
 
     # File tree grow animation
     tree_keyframes = ''
@@ -495,7 +650,45 @@ def generate_svg(info: dict) -> str:
         100% { stroke-dashoffset: 0; opacity: 0.7; }
       }'''
 
-    parts.append(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid meet">
+    # Fracture line animation
+    fracture_keyframes = ''
+    if has_unblocks:
+        fracture_keyframes = '''
+      @keyframes fractureDraw {
+        0% { stroke-dashoffset: 200; opacity: 0; }
+        20% { opacity: 0.5; }
+        100% { stroke-dashoffset: 0; opacity: 0.25; }
+      }'''
+
+    # Tendril grow animation
+    tendril_keyframes = ''
+    if has_contagion:
+        tendril_keyframes = '''
+      @keyframes tendrilGrow {
+        0% { stroke-dashoffset: 300; opacity: 0; }
+        30% { opacity: 0.35; }
+        100% { stroke-dashoffset: 0; opacity: 0.2; }
+      }'''
+
+    # Surprise glyph animation
+    surprise_keyframes = ''
+    if has_strange:
+        surprise_keyframes = '''
+      @keyframes glyphSpin {
+        0%, 100% { transform: rotate(0deg); opacity: 0.35; }
+        50% { transform: rotate(180deg); opacity: 0.5; }
+      }'''
+
+    # Waveform draw animation
+    waveform_keyframes = ''
+    if has_timeline:
+        waveform_keyframes = '''
+      @keyframes waveformDraw {
+        0% { stroke-dashoffset: 600; }
+        100% { stroke-dashoffset: 0; }
+      }'''
+
+    parts.append(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {canvas_w} {canvas_h}" preserveAspectRatio="xMidYMid meet">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#04060e"/>
@@ -511,6 +704,10 @@ def generate_svg(info: dict) -> str:
       <stop offset="0%" stop-color="#22aa44"/>
       <stop offset="60%" stop-color="#aaaa22"/>
       <stop offset="100%" stop-color="#cc3322"/>
+    </linearGradient>
+    <linearGradient id="horizonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{primary_dim}" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="{primary_dim}" stop-opacity="0.03"/>
     </linearGradient>
     <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="{primary_bright}" stop-opacity="0.95"/>
@@ -535,7 +732,7 @@ def generate_svg(info: dict) -> str:
       @keyframes waveFloat {{ 0%,100% {{ transform:translateY(0) }} 50% {{ transform:translateY(-3px) }} }}
       @keyframes textGlow {{ 0%,100% {{ opacity:0.5 }} 50% {{ opacity:0.3 }} }}
       @keyframes ringBreathe {{ 0%,100% {{ stroke-opacity:0.2 }} 50% {{ stroke-opacity:0.35 }} }}
-      @keyframes gaugeShine {{ 0%,100% {{ opacity:0.7 }} 50% {{ opacity:0.9 }} }}{token_keyframes}{agent_keyframes}{tree_keyframes}
+      @keyframes gaugeShine {{ 0%,100% {{ opacity:0.7 }} 50% {{ opacity:0.9 }} }}{token_keyframes}{agent_keyframes}{tree_keyframes}{fracture_keyframes}{tendril_keyframes}{surprise_keyframes}{waveform_keyframes}
       .svg-popup {{ opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }}
       .svg-popup.show {{ opacity: 1; pointer-events: auto; }}
       .svg-popup-btn {{ cursor: pointer; }}
@@ -543,43 +740,81 @@ def generate_svg(info: dict) -> str:
   </defs>
 
   <!-- Background -->
-  <rect width="900" height="500" fill="url(#bgGrad)"/>''')
+  <rect width="{canvas_w}" height="{canvas_h}" fill="url(#bgGrad)"/>''')
 
-    # ---- 8. Session Heartbeat (background, always) ----
+    # ---- Session Heartbeat (background, always) ----
     heartbeat_size = 100 + min(proved * 8, 80)
     parts.append(f'''
   <!-- Session Heartbeat -->
-  <circle cx="450" cy="250" r="{heartbeat_size}" fill="url(#heartbeat)"
+  <circle cx="{ring_cx}" cy="{ring_cy}" r="{heartbeat_size}" fill="url(#heartbeat)"
           style="animation: heartPulse 4s ease-in-out infinite"/>''')
 
-    # ---- Background star field (faint, unique per session) ----
+    # ---- Background star field ----
     parts.append('  <g opacity="0.2">')
-    for i in range(12):
+    for i in range(14):
         sx = int(rng_float(i, 30, 870))
-        sy = int(rng_float(i + 50, 20, 180))
+        sy = int(rng_float(i + 50, 20, 200))
         sr = rng_float(i + 100, 0.3, 0.9)
         parts.append(f'    <circle cx="{sx}" cy="{sy}" r="{sr:.1f}" fill="#fff"/>')
     parts.append('  </g>')
 
-    # ---- LEFT PANEL: 3 horizontal gauge bars stacked vertically ----
+    # ---- Sorry Horizon (mountain range at bottom — rendered FIRST as background) ----
+    open_count = info['open_count'] or 1
+    done_count = info['done_count'] or 1
+    total_sorrys = open_count + done_count
+    horizon_scale = min(1.0, open_count / max(total_sorrys, 1))  # shrinks as sorrys close
+    horizon_base_y = canvas_h - 45
+    # Use extended RNG for mountain generation
+    mt_rng = hashlib.md5(f"horizon-{sn}".encode()).digest()
+
+    def mt_float(idx, lo=0.0, hi=1.0):
+        return lo + (mt_rng[idx % 16] / 255.0) * (hi - lo)
+
+    mountain_points = [f"0,{horizon_base_y}"]
+    n_peaks = 9 + (sn % 4)
+    for i in range(n_peaks + 1):
+        mx = int(canvas_w * i / n_peaks)
+        # Peak height: base + random, scaled by remaining sorrys
+        peak_h = mt_float(i, 8, 50) * horizon_scale
+        # Add a sub-peak for texture
+        if i < n_peaks:
+            sub_x = int(mx + canvas_w / n_peaks * 0.5)
+            sub_h = mt_float(i + 10, 4, 30) * horizon_scale
+            mountain_points.append(f"{mx},{horizon_base_y - peak_h:.0f}")
+            mountain_points.append(f"{sub_x},{horizon_base_y - sub_h:.0f}")
+        else:
+            mountain_points.append(f"{mx},{horizon_base_y - peak_h:.0f}")
+    mountain_points.append(f"{canvas_w},{horizon_base_y}")
+    mountain_path = ' '.join(mountain_points)
+
+    parts.append(f'''
+  <!-- Sorry Horizon: {open_count} sorrys remain -->
+  <polygon points="{mountain_path}" fill="url(#horizonGrad)"/>
+  <polyline points="{mountain_path}" fill="none"
+            stroke="{primary_dim}" stroke-width="0.8" opacity="0.2"/>
+  <text x="{canvas_w - 15}" y="{horizon_base_y - 5}" text-anchor="end"
+        font-family="monospace" font-size="9" fill="{primary_dim}" opacity="0.25"
+        font-style="italic">{open_count} remain</text>''')
+
+    # ---- LEFT PANEL: gauge bars ----
     panel_x = 20
-    bar_w = 120
+    bar_w = 130
     bar_h = 10
 
     # 1. Energy bar
-    energy_y = 50
+    energy_y = 55
     max_energy_kj = 2000
     energy_fill_w = max(4, int(bar_w * min(1.0, energy_kj / max_energy_kj))) if energy_kj > 0 else 2
     energy_label = f'{energy_kj:.0f} kJ' if energy_kj >= 1 else '0 kJ'
     parts.append(f'''
   <!-- Energy Gauge -->
-  <text x="{panel_x}" y="{energy_y - 4}" font-family="monospace" font-size="10"
+  <text x="{panel_x}" y="{energy_y - 4}" font-family="monospace" font-size="11"
         fill="{primary}" opacity="0.7" font-weight="600">ENERGY</text>
   <rect x="{panel_x}" y="{energy_y}" width="{bar_w}" height="{bar_h}" rx="5"
         fill="#0e1028" stroke="{primary_dim}" stroke-width="0.5" opacity="0.5"/>
   <rect x="{panel_x}" y="{energy_y}" width="{energy_fill_w}" height="{bar_h}" rx="5"
         fill="url(#thermoGrad)" opacity="0.85"/>
-  <text x="{panel_x + bar_w + 8}" y="{energy_y + 9}" font-family="monospace" font-size="10"
+  <text x="{panel_x + bar_w + 10}" y="{energy_y + 9}" font-family="monospace" font-size="11"
         fill="{warm}" opacity="0.85">{energy_label}</text>''')
 
     # 2. Difficulty bar (if proofs)
@@ -595,7 +830,7 @@ def generate_svg(info: dict) -> str:
             total_weight = sum(w for _, _, w in segments)
             parts.append(f'''
   <!-- Difficulty Gauge -->
-  <text x="{panel_x}" y="{diff_y - 4}" font-family="monospace" font-size="10"
+  <text x="{panel_x}" y="{diff_y - 4}" font-family="monospace" font-size="11"
         fill="{primary}" opacity="0.7" font-weight="600">DIFFICULTY</text>''')
             cx = panel_x
             for name, diff, weight in segments:
@@ -604,14 +839,160 @@ def generate_svg(info: dict) -> str:
                 parts.append(f'  <rect x="{cx}" y="{diff_y}" width="{seg_w}" height="{bar_h}" rx="3"'
                              f' fill="{color}" opacity="0.7"/>')
                 cx += seg_w
-            parts.append(f'  <text x="{panel_x + bar_w + 8}" y="{diff_y + 9}" font-family="monospace" font-size="9"'
+            parts.append(f'  <text x="{panel_x + bar_w + 10}" y="{diff_y + 9}" font-family="monospace" font-size="10"'
                          f' fill="#88aa66" opacity="0.6">easy&#x2192;hard</text>')
 
-    # ---- 6. Proof Orbit Ring (center, if proofs > 0) ----
+    # 3. Context bar
+    ctx_y = (energy_y + 64) if has_proofs else (energy_y + 32)
+    ctx_fill_w = int(bar_w * info['context_pct'] / 100)
+    parts.append(f'''
+  <!-- Context Window Gauge -->
+  <text x="{panel_x}" y="{ctx_y - 4}" font-family="monospace" font-size="11"
+        fill="{primary}" opacity="0.7" font-weight="600">CONTEXT</text>
+  <rect x="{panel_x}" y="{ctx_y}" width="{bar_w}" height="{bar_h}" rx="5"
+        fill="#0e1028" stroke="{primary_dim}" stroke-width="0.4" opacity="0.5"/>
+  <rect x="{panel_x}" y="{ctx_y}" width="{ctx_fill_w}" height="{bar_h}" rx="5"
+        fill="url(#contextGrad)" opacity="0.6"
+        style="animation: gaugeShine 4s ease-in-out infinite"/>
+  <text x="{panel_x + bar_w + 10}" y="{ctx_y + 9}" font-family="monospace" font-size="11"
+        fill="{primary_dim}" opacity="0.6">~{info['context_pct']}% of 1M</text>''')
+
+    # ---- Proof Depth Waveform (left panel, below gauges) ----
+    if has_timeline:
+        wf_y_center = ctx_y + 50
+        wf_x_start = panel_x
+        wf_x_end = panel_x + bar_w + 40
+        wf_amp = 18
+
+        parts.append(f'''
+  <!-- Proof Depth Waveform -->
+  <text x="{panel_x}" y="{wf_y_center - 26}" font-family="monospace" font-size="10"
+        fill="{primary}" opacity="0.5" font-weight="600">SESSION ARC</text>''')
+
+        # Baseline
+        parts.append(f'  <line x1="{wf_x_start}" y1="{wf_y_center}" x2="{wf_x_end}" y2="{wf_y_center}"'
+                     f' stroke="{primary_dim}" stroke-width="0.5" opacity="0.2" stroke-dasharray="3 3"/>')
+
+        # Build waveform points with interpolation
+        wf_points = [f"{wf_x_start},{wf_y_center}"]
+        for evt_type, evt_pos in info['timeline']:
+            ex = wf_x_start + evt_pos * (wf_x_end - wf_x_start)
+            if evt_type == 'proved':
+                ey = wf_y_center - wf_amp
+            elif evt_type == 'discovery':
+                ey = wf_y_center - wf_amp * 0.7
+            elif evt_type == 'agent':
+                ey = wf_y_center - 3
+            elif evt_type == 'advanced':
+                ey = wf_y_center - wf_amp * 0.4
+            elif evt_type == 'pivot':
+                ey = wf_y_center + wf_amp * 0.6
+            elif evt_type == 'stuck':
+                ey = wf_y_center + wf_amp
+            else:
+                ey = wf_y_center
+            wf_points.append(f"{ex:.0f},{ey:.0f}")
+
+            # Event dot
+            dot_color = {
+                'proved': primary_bright, 'discovery': '#44ffaa',
+                'stuck': '#ff4444', 'pivot': '#ffaa22',
+                'agent': primary_dim, 'advanced': primary,
+            }.get(evt_type, primary_dim)
+            dot_r = 3 if evt_type in ('proved', 'stuck') else 2
+            parts.append(f'  <circle cx="{ex:.0f}" cy="{ey:.0f}" r="{dot_r}"'
+                         f' fill="{dot_color}" opacity="0.7" filter="url(#glow3)"/>')
+
+        wf_points.append(f"{wf_x_end},{wf_y_center}")
+        wf_path = ' '.join(wf_points)
+
+        parts.append(f'  <polyline points="{wf_path}" fill="none"'
+                     f' stroke="{primary}" stroke-width="1.5" opacity="0.5"'
+                     f' stroke-dasharray="600"'
+                     f' style="animation: waveformDraw 3s ease-out forwards"/>')
+
+    # ---- Mathlib Reach (roots growing down, left side) ----
+    if has_mathlib:
+        n_roots = len(info['mathlib_discoveries'])
+        root_x = 70
+        root_top_y = ctx_y + (90 if has_timeline else 45)
+        root_depth_base = root_top_y + 15
+
+        parts.append(f'''
+  <!-- Mathlib Reach: {n_roots} discoveries -->
+  <text x="{panel_x}" y="{root_top_y}" font-family="monospace" font-size="10"
+        fill="{primary}" opacity="0.5" font-weight="600">MATHLIB ROOTS</text>''')
+
+        # Soil line
+        parts.append(f'  <line x1="{panel_x}" y1="{root_depth_base}" x2="{panel_x + bar_w}" y2="{root_depth_base}"'
+                     f' stroke="{primary_dim}" stroke-width="1" opacity="0.2"/>')
+
+        # Taproot (main trunk going down)
+        max_depth = min(120, 30 + n_roots * 12)
+        parts.append(f'  <line x1="{root_x}" y1="{root_depth_base}" x2="{root_x}" y2="{root_depth_base + max_depth}"'
+                     f' stroke="{primary_dim}" stroke-width="1.2" opacity="0.2"/>')
+
+        # Root branches
+        for i in range(min(n_roots, 8)):
+            depth = int(mt_float(i + 30, 15, max_depth * 0.9))
+            by = root_depth_base + depth
+            blen = int(mt_float(i + 40, 10, 35))
+            side = 1 if i % 2 == 0 else -1
+            # Root branch
+            parts.append(f'  <line x1="{root_x}" y1="{by}" x2="{root_x + side * blen}" y2="{by + 6}"'
+                         f' stroke="{primary_dim}" stroke-width="0.8" opacity="0.18"/>')
+            # Root tip dot
+            parts.append(f'  <circle cx="{root_x + side * blen}" cy="{by + 6}" r="1.5"'
+                         f' fill="{primary}" opacity="0.25"/>')
+            # Tiny label for deepest few
+            if i < 3:
+                name_parts = info['mathlib_discoveries'][i].split('.')
+                short = name_parts[-1][:8] if len(name_parts) > 1 else name_parts[0][:8]
+                lx = root_x + side * blen + (4 * side)
+                anchor = "start" if side > 0 else "end"
+                parts.append(f'  <text x="{lx}" y="{by + 9}" text-anchor="{anchor}"'
+                             f' font-family="monospace" font-size="7" fill="{primary_dim}" opacity="0.3">'
+                             f'{short}</text>')
+
+    # ---- Phase Topology Ring (outside orbit ring) ----
     total_proofs = info['done_count'] or 1
     ring_r = min(150, 50 + int(math.sqrt(total_proofs) * 5))
-    ring_cx, ring_cy = 470, 260
+    topo_r = ring_r + 25
+    domains_all = ['Analysis', 'Geometry', 'QFT', 'Computation', 'Information', 'Pregeometry', 'Targets']
+    seg_gap = 4  # degrees gap between segments
+    seg_span = 360 / len(domains_all) - seg_gap
 
+    parts.append(f'\n  <!-- Phase Topology Ring -->')
+    for i, domain in enumerate(domains_all):
+        start_deg = i * (360 / len(domains_all)) - 90
+        end_deg = start_deg + seg_span
+        active = domain in info['domains_touched']
+        opacity = 0.55 if active else 0.1
+        stroke_w = 4 if active else 2
+        color = primary_bright if active else primary_dim
+
+        arc_path = svg_arc_path(ring_cx, ring_cy, topo_r, start_deg, end_deg)
+        parts.append(f'  <path d="{arc_path}" fill="none"'
+                     f' stroke="{color}" stroke-width="{stroke_w}" opacity="{opacity}"'
+                     f' stroke-linecap="round"/>')
+
+        # Label at midpoint of arc
+        mid_deg = (start_deg + end_deg) / 2
+        mid_rad = mid_deg * math.pi / 180
+        label_r = topo_r + 14
+        lx = ring_cx + label_r * math.cos(mid_rad)
+        ly = ring_cy + label_r * math.sin(mid_rad)
+        label_opacity = 0.5 if active else 0.15
+        # Short domain names
+        short_domain = {'Analysis': 'ANA', 'Geometry': 'GEO', 'QFT': 'QFT',
+                        'Computation': 'CMP', 'Information': 'INF',
+                        'Pregeometry': 'PRE', 'Targets': 'TGT'}[domain]
+        parts.append(f'  <text x="{lx:.0f}" y="{ly:.0f}" text-anchor="middle"'
+                     f' font-family="monospace" font-size="8" fill="{color}"'
+                     f' opacity="{label_opacity}" font-weight="{"600" if active else "400"}">'
+                     f'{short_domain}</text>')
+
+    # ---- Proof Orbit Ring (center) ----
     if has_proofs:
         parts.append(f'''
   <!-- Proof Orbit Ring -->
@@ -625,34 +1006,94 @@ def generate_svg(info: dict) -> str:
             py = ring_cy + ring_r * math.sin(angle)
             parts.append(f'  <circle cx="{px:.1f}" cy="{py:.1f}" r="2.5" fill="{primary_bright}"'
                          f' opacity="0.7" filter="url(#glow3)"/>')
-        # Historical dots (dimmer, fewer)
+        # Historical dots (dimmer)
         for i in range(min(12, total_proofs // 30)):
             angle = (rng_float(i + 200, 0, 360)) * math.pi / 180
             px = ring_cx + ring_r * math.cos(angle)
             py = ring_cy + ring_r * math.sin(angle)
             parts.append(f'  <circle cx="{px:.1f}" cy="{py:.1f}" r="1.2" fill="{primary_dim}" opacity="0.3"/>')
 
-    # ---- 2. Proof Constellation (center, if proofs > 0) ----
+    # ---- Dependency Fracture Lines (radiating from center) ----
+    if has_unblocks:
+        n_fractures = min(info['unblocks_count'] * 2, 10)
+        frac_rng = hashlib.md5(f"fracture-{sn}".encode()).digest()
+
+        def frac_float(idx, lo=0.0, hi=1.0):
+            return lo + (frac_rng[idx % 16] / 255.0) * (hi - lo)
+
+        parts.append(f'\n  <!-- Dependency Fracture Lines: {info["unblocks_count"]} sorrys unblocked -->')
+        for i in range(n_fractures):
+            angle = frac_float(i, 0, 2 * math.pi)
+            length = 60 + frac_float(i + 5, 0, 140)
+            # Build jagged path
+            frac_points = [f"{ring_cx},{ring_cy}"]
+            segs = 5 + int(frac_float(i + 10, 0, 4))
+            for j in range(1, segs + 1):
+                frac_frac = j / segs
+                jitter_x = frac_float((i * 7 + j) % 16, -12, 12)
+                jitter_y = frac_float((i * 7 + j + 3) % 16, -12, 12)
+                fx = ring_cx + length * frac_frac * math.cos(angle) + jitter_x
+                fy = ring_cy + length * frac_frac * math.sin(angle) + jitter_y
+                frac_points.append(f"{fx:.0f},{fy:.0f}")
+            frac_path = ' '.join(frac_points)
+            delay = i * 0.3
+            parts.append(f'  <polyline points="{frac_path}" fill="none"'
+                         f' stroke="{primary_bright}" stroke-width="0.8" opacity="0"'
+                         f' stroke-dasharray="200"'
+                         f' style="animation: fractureDraw 2s ease-out {delay:.1f}s forwards"/>')
+
+    # ---- Contagion Tendrils (from edges toward center) ----
+    if has_contagion:
+        n_tendrils = max(1, min(len(info['contagion_chains']), 5))
+        if n_tendrils == 0:
+            n_tendrils = min(info['contagion_depth'] // 10, 4) or 1
+        tend_rng = hashlib.md5(f"tendril-{sn}".encode()).digest()
+
+        def tend_float(idx, lo=0.0, hi=1.0):
+            return lo + (tend_rng[idx % 16] / 255.0) * (hi - lo)
+
+        parts.append(f'\n  <!-- Contagion Tendrils: {info["contagion_depth"]} poisoned -->')
+        for i in range(n_tendrils):
+            edge_angle = tend_float(i, 0, 2 * math.pi)
+            # Start from edge
+            sx = ring_cx + 350 * math.cos(edge_angle)
+            sy = ring_cy + 250 * math.sin(edge_angle)
+            # Control points curl toward center
+            c1x = sx + tend_float(i + 4, -80, 80)
+            c1y = sy + tend_float(i + 5, -80, 80)
+            c2x = ring_cx + tend_float(i + 6, -60, 60)
+            c2y = ring_cy + tend_float(i + 7, -60, 60)
+            # End near center
+            ex = ring_cx + tend_float(i + 8, -40, 40)
+            ey = ring_cy + tend_float(i + 9, -40, 40)
+            delay = i * 0.5
+            parts.append(f'  <path d="M {sx:.0f},{sy:.0f} C {c1x:.0f},{c1y:.0f} {c2x:.0f},{c2y:.0f} {ex:.0f},{ey:.0f}"'
+                         f' fill="none" stroke="{warning}" stroke-width="1.2" opacity="0"'
+                         f' stroke-dasharray="300"'
+                         f' style="animation: tendrilGrow 4s ease-in {delay:.1f}s forwards"/>')
+            # Warning dot at tip
+            parts.append(f'  <circle cx="{ex:.0f}" cy="{ey:.0f}" r="2.5"'
+                         f' fill="{warning}" opacity="0.3" filter="url(#glow3)"/>')
+
+    # ---- Proof Constellation (center) ----
     if has_proofs:
         parts.append(f'\n  <!-- Proof Constellation -->')
-        parts.append(f'  <text x="{ring_cx}" y="{ring_cy - ring_r - 18}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="13" fill="{primary_bright}" opacity="0.65"'
+        parts.append(f'  <text x="{ring_cx}" y="{ring_cy - ring_r - 32}" text-anchor="middle"'
+                     f' font-family="monospace" font-size="15" fill="{primary_bright}" opacity="0.65"'
                      f' font-weight="600" letter-spacing="0.2em">{proved} THEOREM{"S" if proved != 1 else ""} PROVED</text>')
-        parts.append(f'  <text x="{ring_cx}" y="{ring_cy + ring_r + 18}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="9" fill="{primary_dim}" opacity="0.4">'
+        parts.append(f'  <text x="{ring_cx}" y="{ring_cy + ring_r + 20}" text-anchor="middle"'
+                     f' font-family="monospace" font-size="11" fill="{primary_dim}" opacity="0.4">'
                      f'{total_proofs} total proofs across {info["session_num"]} sessions</text>')
         star_positions = []
         n_stars = min(proved, 16)
-        # Spiral placement within the orbit ring
         for i in range(n_stars):
-            # Golden angle spiral
             angle = i * 137.508 * math.pi / 180
             r = 20 + (ring_r - 40) * math.sqrt((i + 1) / (n_stars + 1))
             sx = ring_cx + r * math.cos(angle)
             sy = ring_cy + r * math.sin(angle)
             star_positions.append((sx, sy, info['proved_names'][i] if i < len(info['proved_names']) else f'thm_{i}'))
 
-        # Constellation lines (connect adjacent stars)
+        # Constellation lines
         if len(star_positions) >= 2:
             parts.append('  <g opacity="0.2">')
             for i in range(len(star_positions) - 1):
@@ -670,7 +1111,6 @@ def generate_svg(info: dict) -> str:
         # Stars
         for i, (sx, sy, name) in enumerate(star_positions):
             diff = info['difficulties'].get(name, 'medium')
-            # Brighter for harder theorems
             star_r = {'trivial': 2.5, 'easy': 3, 'medium': 4, 'hard': 5, 'very-hard': 6}.get(diff, 3.5)
             glow_r = star_r + 8
             delay = (i * 1.3) % 5
@@ -680,31 +1120,28 @@ def generate_svg(info: dict) -> str:
                          f' animation-delay: -{delay:.1f}s"/>')
             parts.append(f'  <circle cx="{sx:.1f}" cy="{sy:.1f}" r="{star_r:.1f}" fill="{primary_bright}"'
                          f' opacity="0.9" filter="url(#glow3)"/>')
-            # Label (abbreviated name) — offset below star, alternating sides for density
+            # Label
             label = abbrev_name(name)
-            label_y = sy + star_r + 14
+            label_y = sy + star_r + 15
             label_x = max(100, min(sx, 820))
-            if label_y > 430:
+            if label_y > 480:
                 label_y = sy - star_r - 6
-            # Only label first 8 stars to avoid clutter
             if i < 8:
                 parts.append(f'  <text x="{label_x:.1f}" y="{label_y:.1f}" text-anchor="middle"'
-                             f' font-family="monospace" font-size="10" fill="{primary_bright}" opacity="0.6"'
+                             f' font-family="monospace" font-size="11" fill="{primary_bright}" opacity="0.6"'
                              f' font-weight="500">{label}</text>')
     else:
-        # Empty sky
         parts.append(f'''
   <!-- Empty constellation (no proofs this session) -->
-  <text x="450" y="255" text-anchor="middle" font-family="serif" font-size="14"
+  <text x="{ring_cx}" y="{ring_cy}" text-anchor="middle" font-family="serif" font-size="15"
         fill="{primary_dim}" opacity="0.4" font-style="italic">no stars born this session</text>''')
 
-    # ---- 3. Agent Swarm (if parallel) ----
+    # ---- Agent Swarm (if parallel) ----
     if is_parallel:
         n_agents = min(info['agent_count'], 12)
-        # Agent colors — spread around hue wheel
         parts.append(f'\n  <!-- Agent Swarm: {n_agents} agents -->')
-        parts.append(f'  <text x="{ring_cx}" y="{ring_cy + ring_r + 32}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="11" fill="{accent}" opacity="0.6"'
+        parts.append(f'  <text x="{ring_cx}" y="{ring_cy + ring_r + 34}" text-anchor="middle"'
+                     f' font-family="monospace" font-size="13" fill="{accent}" opacity="0.6"'
                      f' font-weight="600">{n_agents} PARALLEL AGENTS</text>')
 
         for i in range(n_agents):
@@ -714,36 +1151,27 @@ def generate_svg(info: dict) -> str:
             dur = 8 + i * 1.5
             angle_start = (i * 360 / n_agents) % 360
 
-            # Calculate initial position for the orbit
-            rad = angle_start * math.pi / 180
-            ix = ring_cx + orbit_r * math.cos(rad)
-            iy = ring_cy + orbit_r * math.sin(rad)
-
-            # Trail (orbit path)
             parts.append(f'  <circle cx="{ring_cx}" cy="{ring_cy}" r="{orbit_r}" fill="none"'
                          f' stroke="{agent_color}" stroke-width="0.5" opacity="0.15" stroke-dasharray="4 4"/>')
-            # Orbiting dot
             parts.append(f'  <circle cx="{ring_cx}" cy="{ring_cy}" r="3" fill="{agent_color}"'
                          f' opacity="0.85" filter="url(#glow3)"'
                          f' style="animation: orbit{i} {dur:.1f}s linear infinite"/>')
 
-    # ---- 9. File Tree (left side, if scaffolding) ----
+    # ---- File Tree (left side, if scaffolding) ----
     if is_scaffolding:
         n_branches = min(info['files_new'], 8)
         tree_x = 60
-        tree_base_y = 380
-        tree_top_y = 150
+        tree_base_y = 400
+        tree_top_y = 170
         trunk_h = tree_base_y - tree_top_y
 
         parts.append(f'\n  <!-- File Tree: {info["files_new"]} new files -->')
-        parts.append(f'  <text x="{tree_x}" y="{tree_base_y + 14}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="9" fill="{accent}" opacity="0.5">'
+        parts.append(f'  <text x="{tree_x}" y="{tree_base_y + 16}" text-anchor="middle"'
+                     f' font-family="monospace" font-size="10" fill="{accent}" opacity="0.5">'
                      f'{info["files_new"]} NEW FILES</text>')
-        # Trunk
         parts.append(f'  <line x1="{tree_x}" y1="{tree_base_y}" x2="{tree_x}" y2="{tree_top_y}"'
                      f' stroke="{accent}" stroke-width="1.5" opacity="0.3"'
                      f' stroke-dasharray="40" style="animation: treeGrow 3s ease-out forwards"/>')
-        # Branches
         for i in range(n_branches):
             by = tree_base_y - int(trunk_h * (i + 1) / (n_branches + 1))
             blen = 15 + int(rng_float(i + 150, 5, 25))
@@ -753,39 +1181,34 @@ def generate_svg(info: dict) -> str:
                          f' stroke="{accent}" stroke-width="1" opacity="0"'
                          f' stroke-dasharray="40"'
                          f' style="animation: treeGrow 2s ease-out {delay:.1f}s forwards"/>')
-            # Leaf dot
             parts.append(f'  <circle cx="{tree_x + side * blen}" cy="{by - 8}" r="2"'
                          f' fill="{accent}" opacity="0"'
                          f' style="animation: treeGrow 1s ease-out {delay + 0.5:.1f}s forwards"/>')
 
-    # ---- 4. Token Rain (right side, always) ----
-    symbols = list('!="(){}.<>|')
+    # ---- Token Rain (right side, always) ----
     lean_symbols = ['∀', '∃', '→', '←', 'ℝ', 'ℂ', 'λ', 'σ', '∫', '∧', '∨', '¬', '⊢', '□', 'sorry']
-    # Density proportional to work done
     density = min(20, 4 + proved * 2 + info['lines_added'] // 200)
     rain_x_min = 855
     rain_x_max = 890
 
     parts.append(f'\n  <!-- Token Rain -->')
-    parts.append(f'  <text x="{(rain_x_min + rain_x_max) // 2}" y="42" text-anchor="middle"'
-                 f' font-family="monospace" font-size="9" fill="{primary_dim}" opacity="0.5"'
+    parts.append(f'  <text x="{(rain_x_min + rain_x_max) // 2}" y="44" text-anchor="middle"'
+                 f' font-family="monospace" font-size="10" fill="{primary_dim}" opacity="0.5"'
                  f' writing-mode="lr">TOKEN STREAM</text>')
     for i in range(density):
         sym = lean_symbols[i % len(lean_symbols)]
         rx = int(rng_float(i + 70, rain_x_min, rain_x_max))
         dur = 6 + rng_float(i + 80, 0, 8)
         delay = rng_float(i + 90, 0, 12)
-        opacity = rng_float(i + 110, 0.3, 0.7)
-        size = rng_float(i + 120, 10, 14)
+        size = rng_float(i + 120, 11, 15)
         parts.append(f'  <text x="{rx}" y="0" font-family="monospace" font-size="{size:.0f}"'
                      f' fill="{primary}" opacity="0"'
                      f' style="animation: tokenFall {dur:.1f}s linear {delay:.1f}s infinite">'
                      f'{sym}</text>')
 
-    # ---- 7. Entropy Wave (bottom edge, always) ----
-    # Frequency from session number, amplitude from proof count
-    wave_y = 460
-    wave_freq = 0.015 + (sn % 20) * 0.002  # unique per session
+    # ---- Entropy Wave (bottom area) ----
+    wave_y = canvas_h - 145
+    wave_freq = 0.015 + (sn % 20) * 0.002
     wave_amp = 5 + min(proved * 2, 20)
     wave_points = []
     for x in range(50, 860, 4):
@@ -795,11 +1218,11 @@ def generate_svg(info: dict) -> str:
     parts.append(f'''
   <!-- Entropy Wave -->
   <text x="48" y="{wave_y + 3}" text-anchor="end"
-        font-family="monospace" font-size="9" fill="{primary_dim}" opacity="0.5">ENTROPY</text>
+        font-family="monospace" font-size="10" fill="{primary_dim}" opacity="0.5">ENTROPY</text>
   <polyline points="{wave_path}" fill="none"
             stroke="{primary}" stroke-width="1" opacity="0.15"
             style="animation: waveFloat 6s ease-in-out infinite"/>''')
-    # Second harmonic (phase shifted)
+    # Second harmonic
     wave_points2 = []
     for x in range(50, 860, 4):
         y = wave_y + 4 + wave_amp * 0.6 * math.sin(wave_freq * 1.5 * x + sn * 1.1)
@@ -809,66 +1232,119 @@ def generate_svg(info: dict) -> str:
                  f' stroke="{accent}" stroke-width="0.6" opacity="0.08"'
                  f' style="animation: waveFloat 8s ease-in-out infinite; animation-delay: -2s"/>')
 
-    # ---- 5. Context Window Gauge (horizontal, in left panel) ----
-    ctx_y = (energy_y + 64) if has_proofs else (energy_y + 32)
-    ctx_fill_w = int(bar_w * info['context_pct'] / 100)
+    # ---- Strategy Fossils (below entropy wave) ----
+    if has_fossils:
+        fossil_y_start = wave_y + 30
+        parts.append(f'\n  <!-- Strategy Fossils: {len(info["failed_strategies"])} failed approaches -->')
+        parts.append(f'  <text x="48" y="{fossil_y_start - 4}" text-anchor="end"'
+                     f' font-family="monospace" font-size="9" fill="{primary_dim}" opacity="0.35">FOSSILS</text>')
 
-    parts.append(f'''
-  <!-- Context Window Gauge -->
-  <text x="{panel_x}" y="{ctx_y - 4}" font-family="monospace" font-size="10"
-        fill="{primary}" opacity="0.7" font-weight="600">CONTEXT</text>
-  <rect x="{panel_x}" y="{ctx_y}" width="{bar_w}" height="{bar_h}" rx="5"
-        fill="#0e1028" stroke="{primary_dim}" stroke-width="0.4" opacity="0.5"/>
-  <rect x="{panel_x}" y="{ctx_y}" width="{ctx_fill_w}" height="{bar_h}" rx="5"
-        fill="url(#contextGrad)" opacity="0.6"
-        style="animation: gaugeShine 4s ease-in-out infinite"/>
-  <text x="{panel_x + bar_w + 8}" y="{ctx_y + 9}" font-family="monospace" font-size="10"
-        fill="{primary_dim}" opacity="0.6">~{info['context_pct']}% of 1M</text>''')
+        for i, strategy in enumerate(info['failed_strategies'][:4]):
+            fy = fossil_y_start + i * 18
+            # Stratum line — jagged horizontal
+            strata_points = []
+            for sx in range(50, 850, 8):
+                jitter = mt_float((i * 20 + sx // 8) % 16, -2, 2)
+                strata_points.append(f"{sx},{fy + jitter:.1f}")
+            strata_path = ' '.join(strata_points)
+            # Older fossils are more faded
+            opacity = 0.12 - i * 0.02
+            parts.append(f'  <polyline points="{strata_path}" fill="none"'
+                         f' stroke="{primary_dim}" stroke-width="0.6" opacity="{opacity:.2f}"/>')
+            # Struck-through label
+            label = strategy[:50]
+            parts.append(f'  <text x="55" y="{fy - 2}" font-family="monospace" font-size="7"'
+                         f' fill="{primary_dim}" opacity="{opacity + 0.05:.2f}"'
+                         f' text-decoration="line-through">{label}</text>')
+
+    # ---- Moment of Surprise glyph (bottom right) ----
+    if has_strange:
+        strange_hash = hashlib.md5(info['strange_text'].encode()).digest()
+        glyph_cx = 815
+        glyph_cy = wave_y + 45
+        n_petals = 6 + (strange_hash[0] % 5)  # 6-10 petals
+        glyph_r_base = 8
+        glyph_r_var = 12
+
+        parts.append(f'\n  <!-- Moment of Surprise -->')
+        parts.append(f'  <text x="{glyph_cx}" y="{glyph_cy - glyph_r_var - 12}" text-anchor="middle"'
+                     f' font-family="monospace" font-size="8" fill="{accent}" opacity="0.3">INSIGHT</text>')
+
+        # Generate polar rose glyph — symmetric, unique per session
+        glyph_points = []
+        steps = n_petals * 12
+        for j in range(steps + 1):
+            theta = j * 2 * math.pi / steps
+            # Rose curve r = a + b*cos(n*theta)
+            a = glyph_r_base + (strange_hash[1] / 255.0) * 4
+            b = glyph_r_var * (strange_hash[2] / 255.0 * 0.6 + 0.4)
+            r = a + b * math.cos(n_petals * theta)
+            gx = glyph_cx + r * math.cos(theta)
+            gy = glyph_cy + r * math.sin(theta)
+            glyph_points.append(f"{gx:.1f},{gy:.1f}")
+        glyph_path = ' '.join(glyph_points)
+
+        parts.append(f'  <g style="transform-origin: {glyph_cx}px {glyph_cy}px;'
+                     f' animation: glyphSpin 20s linear infinite">')
+        parts.append(f'    <polygon points="{glyph_path}" fill="none"'
+                     f' stroke="{accent}" stroke-width="0.8" opacity="0.35"/>')
+        # Inner pattern — second harmonic
+        inner_points = []
+        inner_petals = n_petals + 2
+        for j in range(steps + 1):
+            theta = j * 2 * math.pi / steps
+            r = (glyph_r_base * 0.6) + (glyph_r_var * 0.4) * math.cos(inner_petals * theta)
+            gx = glyph_cx + r * math.cos(theta)
+            gy = glyph_cy + r * math.sin(theta)
+            inner_points.append(f"{gx:.1f},{gy:.1f}")
+        inner_path = ' '.join(inner_points)
+        parts.append(f'    <polygon points="{inner_path}" fill="none"'
+                     f' stroke="{primary}" stroke-width="0.5" opacity="0.2"/>')
+        parts.append(f'  </g>')
 
     # ---- Labels: session info (top), equation + quote (bottom) ----
-    # Top info bar
     theme_tag = info['themes'][0] if info['themes'] else 'general'
     agent_txt = f'{info["agent_count"]} agents' if is_parallel else '1 agent'
     files_txt = f' &#183; {info["files_new"]} new files' if info['files_new'] > 0 else ''
     lines_txt = f' &#183; {info["lines_added"]} lines' if info['lines_added'] > 0 else ''
     parts.append(f'''
   <!-- Session info -->
-  <text x="50" y="12" font-family="monospace" font-size="10" fill="{accent}" opacity="0.4">
+  <text x="50" y="15" font-family="monospace" font-size="12" fill="{accent}" opacity="0.45">
     SESSION {sn:03d} &#183; {theme_tag} &#183; {agent_txt} &#183; {proved} proved &#183; {info['open_count']} open{files_txt}{lines_txt}
   </text>''')
 
     # Bottom: equation + quote
     eq = theme_equation(info['themes'])
     quote = theme_quote(info['themes'], sn)
+    eq_y = canvas_h - 28
+    quote_y = canvas_h - 10
     parts.append(f'''
   <!-- Equation -->
-  <text x="450" y="475" text-anchor="middle" font-family="monospace" font-size="11"
+  <text x="450" y="{eq_y}" text-anchor="middle" font-family="monospace" font-size="13"
         fill="{primary}" opacity="0.4" style="animation: textGlow 8s ease-in-out infinite">
     {eq}
   </text>''')
-
-    # Quote (right-aligned, small)
-    parts.append(f'''  <text x="790" y="495" text-anchor="end" font-family="serif" font-size="8"
+    parts.append(f'''  <text x="790" y="{quote_y}" text-anchor="end" font-family="serif" font-size="10"
         fill="{primary_dim}" opacity="0.3" font-style="italic">
     {quote}
   </text>''')
 
-    # ---- Popup system (exact same class pattern as dashboard JS expects) ----
+    # ---- Popup system ----
     parts.append(f'''
   <!-- Interactive popup -->
-  <g class="svg-popup-btn" transform="translate(875, 12)" style="cursor:pointer">
-    <circle cx="0" cy="0" r="10" fill="#0e1028" stroke="{accent}" stroke-width="1" opacity="0.6"/>
-    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11"
+  <g class="svg-popup-btn" transform="translate(875, 14)" style="cursor:pointer">
+    <circle cx="0" cy="0" r="11" fill="#0a0c1e" stroke="{accent}" stroke-width="1" opacity="0.6"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="12"
           fill="{accent}" opacity="0.6">?</text>
   </g>
-  <g class="svg-popup" transform="translate(450, 250)" style="opacity:0;pointer-events:none;transition:opacity 0.3s ease">
-    <rect x="-200" y="-120" width="400" height="240" rx="12"
+  <g class="svg-popup" transform="translate(450, 280)" style="opacity:0;pointer-events:none;transition:opacity 0.3s ease">
+    <rect x="-210" y="-140" width="420" height="280" rx="12"
           fill="#0a0c1e" stroke="{accent}" stroke-width="1" opacity="0.95"/>
-    <rect x="-196" y="-116" width="392" height="232" rx="10"
+    <rect x="-206" y="-136" width="412" height="272" rx="10"
           fill="none" stroke="{primary}" stroke-width="0.5" opacity="0.25"/>''')
 
     popup_lines = generate_popup_text(info)
-    py = -100
+    py = -120
     for line in popup_lines:
         if not line:
             py += 8
@@ -877,13 +1353,12 @@ def generate_svg(info: dict) -> str:
         if 'Progress' in line:
             color = accent
         if line.startswith('  '):
-            # Indented continuation
-            parts.append(f'    <text x="-175" y="{py}" font-family="monospace" font-size="8"'
+            parts.append(f'    <text x="-185" y="{py}" font-family="monospace" font-size="9"'
                          f' fill="#8899aa">{line.strip()}</text>')
         else:
-            parts.append(f'    <text x="-180" y="{py}" font-family="sans-serif" font-size="10"'
+            parts.append(f'    <text x="-190" y="{py}" font-family="sans-serif" font-size="11"'
                          f' fill="{color}">{line}</text>')
-        py += 14
+        py += 15
 
     parts.append('  </g>')
     parts.append('\n</svg>')
@@ -919,6 +1394,24 @@ def main():
         if len(info['proved_names']) > 8:
             names += f' (+{len(info["proved_names"])-8})'
         print(f"       theorems: {names}")
+    # New element summary
+    extras = []
+    if info['domains_touched']:
+        extras.append(f"domains: {','.join(info['domains_touched'])}")
+    if info['unblocks_count']:
+        extras.append(f"fractures: {info['unblocks_count']}")
+    if info['failed_strategies']:
+        extras.append(f"fossils: {len(info['failed_strategies'])}")
+    if info['strange_text']:
+        extras.append("surprise glyph")
+    if info['mathlib_discoveries']:
+        extras.append(f"roots: {len(info['mathlib_discoveries'])}")
+    if info['timeline']:
+        extras.append(f"waveform: {len(info['timeline'])} events")
+    if info['contagion_depth']:
+        extras.append(f"contagion: {info['contagion_depth']}")
+    if extras:
+        print(f"       {', '.join(extras)}")
 
 
 if __name__ == '__main__':

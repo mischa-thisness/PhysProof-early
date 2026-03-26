@@ -593,5 +593,6 @@ assert_no_sorry ymLieAlgebra
 assert_no_sorry bianchi_identity
 assert_no_sorry gaugeTransform
 assert_no_sorry AdjointRep
+assert_no_sorry yangMillsAction_gauge_invariant
 end PhysProof
 -- ============================================================

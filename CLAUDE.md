@@ -6,6 +6,14 @@ You are building **PhysProof**, a Lean4 library that formalizes the relationship
 
 This is a real, long-term open-source research project. Every line of code must typecheck. Every definition must be mathematically correct. Every `sorry` must be intentional and documented.
 
+## General Principles
+
+Prioritize user intent over efficiency. If the user asks for integrity, documentation quality, or engagement — do NOT optimize for speed or token savings instead. When in doubt, ask.
+
+Before making any non-trivial changes, restate: (1) what you understand the goal to be, (2) your planned approach, (3) which files you'll touch. Wait for confirmation before proceeding.
+
+Before marking any task complete, show validation output: for HTML/JS, open the page in a browser or run syntax validation; for Lean, run `lake build` and confirm zero errors. Always show the validation output.
+
 ## Core Principles
 
 1. **Everything must typecheck.** Run `lake build <Target>` or `lean path/to/File.lean` for fast iteration after every meaningful change, followed by a full project `lake build` when done. A file that doesn't compile is worthless. If you can't make something typecheck, leave a `sorry` with a `-- TODO:` comment explaining exactly what's needed.
@@ -59,6 +67,7 @@ lake build PhysProof.Test
 # Session lifecycle
 make session               # prepare new Claude Code session (build + scan + integrity + briefing)
 make end                   # wrap up session (scan + commit + push)
+make superend              # EVERYTHING: end + full 14-dim integrity + calibrate + regen + deploy + verify
 make parallel              # parallel session (default: 12 agents; AGENTS=6 to override)
 
 # Build & query
@@ -109,6 +118,13 @@ python3 scripts/attempt-log.py <name> --suggest     # show what NOT to try
 5. **Lean source snapshot** — all `.lean` files captured for Claude's context
 6. **Briefing assembly** — comprehensive `.session-briefing.md` with integrity results, targets ranked by dependency-weighted score, batch targets, codebase audit, git diff, hypothesis annotations, full journal archive
 
+**Post-briefing protocol** — after `make session` completes and before work begins:
+
+- **Restate intent:** Before making any non-trivial changes, restate (1) the goal, (2) planned approach, (3) files to be touched. Wait for user confirmation before proceeding.
+- **Validate before done:** Before marking any task complete, show validation output. For Lean: `lake build` with zero errors. For HTML/JS: syntax validation or browser render check. Always show the output.
+- **CSS spec precision:** When the user provides exact CSS properties (color, opacity, z-index, position, size), apply them precisely and show the computed CSS to confirm the values match.
+- **Dashboard verification:** After any parallel agent session, explicitly run the sync pipeline and confirm dashboard is updated — never assume auto-update.
+
 **`make end MSG="session NNN: what was done"`** — Wraps up the session. Pipeline:
 
 - **Phase A (parallel scans):** sorry scan, reference scan, vacuous regression check, signature drift snapshot, axiom contagion check, journal bridge
@@ -122,6 +138,57 @@ Integrity gates in Phase A catch regressions BEFORE commit:
 - `!! SIGNATURE DRIFT DETECTED` — type signatures weakened
 - `!! NEW CONTAGION` — sorry'd definitions poisoning milestone theorems
 
+### Autonomous Close-Out Protocol
+
+The session close-out runs autonomously. For each step, **verify success before proceeding** and **retry up to 2 times on failure**. This protocol wraps around `make end` with additional pre- and post-checks.
+
+| Step | Command | Verify | On failure |
+|------|---------|--------|------------|
+| 1. Integrity audit | `make audit` | Exit 0, no CRITICAL findings | Fix issues found, re-run (2 retries) |
+| 2. Build verification | `lake build` | Zero errors | Read errors, fix, rebuild (2 retries) |
+| 3. Journal generation | Write `JOURNAL/session-NNN.md` from `git log --since='8 hours ago'` + narrative summary | File exists, all 12 required sections present | Regenerate missing sections |
+| 4. Run `make end` | `make end MSG="session NNN: ..."` | Exit 0 | Read error output, fix, retry (2 retries) |
+| 5. Dashboard stats | `bash scripts/emit-stats.sh` + `bash scripts/push-dashboard.sh` | HTTP 200 from sync. If payload >25KB, chunk it | Retry sync (2 retries) |
+| 6. Push origin | `git push origin main` | Exit 0 | Retry (2 retries) |
+| 7. Push sr.ht mirror | `make sync-srht` | Exit 0 | If SSH auth fails, **log and continue** — non-blocking |
+| 8. Deploy + verify | `make deploy` then `curl -sf https://physproof.thisness.us/` | HTTP 200 + non-empty body | Retry deploy (2 retries) |
+| 9. Final checklist | Print results | All steps accounted for | N/A |
+
+**Final checklist format** — always print at session end:
+```
+Session NNN Close-Out:
+  1. Integrity audit     ✅ (0 critical, 2 medium)
+  2. Build verification  ✅ (0 errors, 1571 declarations)
+  3. Session journal     ✅ (JOURNAL/session-NNN.md, 12/12 sections)
+  4. make end            ✅ (committed + pushed)
+  5. Dashboard stats     ✅ (synced, 18KB payload)
+  6. Push origin         ✅
+  7. Push sr.ht          ❌ (SSH auth failed — logged, non-blocking)
+  8. Deploy + verify     ✅ (HTTP 200, 42KB body)
+  Proofs: 5 merged | Sorrys: 107 open, 398 done | Build: clean
+```
+
+**Key rules:**
+- Steps 1-3 must complete BEFORE step 4 (`make end` expects journal to exist)
+- Step 7 (sr.ht) is non-blocking — SSH failures are logged but never halt the pipeline
+- Step 8 checks both HTTP status AND body content (empty body = broken deploy)
+- The checklist is the LAST thing printed — it's the user's at-a-glance session receipt
+
+**`make superend MSG="session NNN: what was done"`** — The comprehensive close-out. Does everything `make end` does plus full integrity, calibration, regeneration, and deployment. Use this for high-stakes sessions or end-of-milestone close-outs. Pipeline (9 phases):
+
+| Phase | What | Added over `make end` |
+|-------|------|----------------------|
+| 0. Build gate | `lake build` — hard gate, 2 retries | `make end` skips build verification |
+| A. Full integrity | All 14 dimensions (both waves) | `make end` only runs 6 |
+| B. Calibration | `calibrate-difficulty.py` + `attempt-log.py --deadends` + `validate-deps.py --fix` | Not in `make end` |
+| C. Documentation | Guards, CLAUDE.md, journal validation, sorry-docs, session SVG | Same as `make end` Phase B |
+| D. Cleanup | Worktree + branch cleanup, journal stub | Same as `make end` Phase C |
+| E. Commit + push | Origin + sr.ht (non-blocking) with retries | `make end` has no retry logic |
+| F. Full regeneration | AI narratives + blueprints + diagrams + search index + research reports | Not in `make end` |
+| G. Deploy + verify | `push-dashboard.sh` + `deploy-dashboard.sh` + curl health check | `make end` only syncs data |
+| H. Emit | session_end recap + proved events + universe metrics + stats | Same as `make end` Phase E |
+| I. Final checklist | `[PASS]/[FAIL]/[WARN]/[SKIP]` for every phase | Not in `make end` |
+
 **`make parallel`** — Like `make session` but lighter: sorry scan + build check + target assignment (`assign-targets.py` partitions ready sorrys by file for N agents). Requires clean build.
 
 ### Dashboard
@@ -130,6 +197,7 @@ Live at **https://physproof.thisness.us/** — 2 views: graph (`/`), live feed (
 Graph shows 88 nodes across 7 phases. Clicking a node shows its sorry details inline. Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
 
 - **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)
+- **Smoke test**: Before making any dashboard changes, ensure `tests/dashboard-smoke.js` exists (create it if not — see Dashboard Smoke Test below). After every dashboard edit, run the smoke test. If it fails, diagnose and fix before moving on. Never commit a failing state.
 - **Deploy**: `make deploy` — uses Cloudflare API via 1Password (NOT `wrangler deploy`)
 - **Live feed**: `/live` shows substantive events only by default (sysmetrics/limits/context filtered). Toggle "infra" checkbox to show infrastructure events. The feed is the primary way observers follow session progress — emit engaging events (see Live Feed Emit Protocol below).
 - **Data sync**: `push-dashboard.sh` syncs sorry-db (graph nodes with dependency-weighted scores) + session journals (full markdown) + build status. `emit.sh` pushes live events. Both run automatically via `make end`.
@@ -182,6 +250,38 @@ The live feed at `physproof.thisness.us/live` shows real-time session activity. 
 - Sub-agents in worktrees emit directly (`.env` is copied by `setup-worktree.sh`)
 - **Use `discovery`, `pivot`, `pattern`, `counterexample` liberally** — these are rare (only 1 `stuck`, 0 `pivot`, 0 `discovery` in 9000+ events!) but are the most engaging event types. Every session has moments of surprise or strategy change — emit them
 - The `session_end` message is auto-generated by `make end` from the journal's sorry status changes — write the journal BEFORE running `make end`
+
+### Dashboard & Deployment
+
+After any parallel agent session, always verify dashboard is updated and synced before reporting completion. Never assume dashboard auto-updates — explicitly run the sync pipeline and confirm.
+
+### Dashboard Smoke Test
+
+Before making any dashboard changes, ensure a smoke test exists at `tests/dashboard-smoke.js`. If it doesn't exist, create it first by installing Puppeteer and writing the test against the current dashboard. Run the smoke test **after every dashboard edit**. If it fails, diagnose and fix before moving on. Never commit a failing dashboard state.
+
+**Test requirements** (`tests/dashboard-smoke.js` using Puppeteer):
+1. Start `wrangler dev` in `dashboard/` (the dashboard is a Cloudflare Worker, not a static page)
+2. Load `http://localhost:8787/` (default wrangler dev port)
+3. Wait 3 seconds for client-side JS rendering and animations
+4. Screenshot the page to `tests/dashboard-screenshot.png`
+5. Assert `document.body.innerText.length > 100` (page is not blank)
+6. Assert key selectors are visible: `#app-shell`, `#header`, `#content` (these are the actual dashboard DOM structure — the Worker renders into these elements client-side)
+7. Tear down `wrangler dev`
+
+**Setup** (one-time, run from project root):
+```bash
+cd tests && npm init -y && npm install puppeteer
+```
+
+**Running:**
+```bash
+node tests/dashboard-smoke.js
+```
+
+**When to run:**
+- Before any dashboard edit (baseline — confirms current state works)
+- After every dashboard edit (regression check)
+- Before `make deploy` (pre-deploy gate)
 
 ## Directory Structure
 
@@ -575,6 +675,18 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
   sorry -- spectrum of 0 is {0}, no positive spectrum
 ```
 
+## JavaScript / HTML Editing
+
+When editing HTML/JS template literals, never use regex-based string replacement. Use AST-safe editing or write to separate files. Always test-render the page after edits to catch blank-page regressions.
+
+When the user specifies exact CSS properties for an element (color, opacity, z-index, position, size), apply them precisely. After making changes, show the computed CSS for the element to confirm the values match the spec.
+
+For dashboard changes specifically: run `node tests/dashboard-smoke.js` after every edit (see Dashboard Smoke Test section). If the smoke test doesn't exist yet, create it first before making any changes. Never commit a failing state.
+
+## SVG & Visual Assets
+
+Never overwrite hand-crafted SVG files with auto-generated ones. Always check if a file was manually created before writing to it. When adding SVGs to dashboards, verify visibility (opacity, z-index, contrast) in the first pass.
+
 ## Parallel Sessions
 
 PhysProof supports parallel proof sessions where one **orchestrator** Claude Code instance spawns multiple **sub-agents**, each working on independent proof targets in isolated git worktrees. This multiplies proof throughput without any of the concurrency hazards of running separate sessions.
@@ -625,7 +737,16 @@ PhysProof supports parallel proof sessions where one **orchestrator** Claude Cod
 
 6. **Orchestrator emits as each agent completes** — don't wait until all are done. When an agent notification arrives, IMMEDIATELY emit an `insight` event summarizing its results. The live dashboard should show a continuous stream of agent completions.
 
-7. **Orchestrator collects results**, merges worktree branches, runs `lake build` to verify, updates `.sorry-db`, writes one journal, runs `make end`
+7. **Orchestrator collects results and merges** — for each completed agent:
+   1. Run `lake build` in the agent's worktree to verify
+   2. If build fails, give the agent **2 retry attempts** with the error output
+   3. If it succeeds, rebase onto main and check for merge conflicts
+   4. If conflicts exist, attempt auto-resolution; if unresolvable, skip that agent's branch
+   5. After all agents complete, merge all successful branches sequentially into main
+   6. Run a full project `lake build` and fix any downstream type errors
+   7. Update `.sorry-db` for each proved sorry
+   8. Generate a summary table of results (agent, file, targets attempted, proved/failed/skipped)
+   9. Write one journal, run `make end`
 
 ### Sub-agent prompt template
 
@@ -707,6 +828,24 @@ Parallel proof session targeting N sorrys across M files
 - **One session, one journal.** The orchestrator writes a single journal compiling all agent results.
 - **Orchestrator runs `make end`.** Sub-agents never run `make end` or `git push`. Sub-agents MUST `git add` and `git commit` their changed `.lean` files in the worktree before finishing — this is how the orchestrator merges their work. Commit message: `"agent: <module> — <summary>"`.
 - **Emit from everywhere.** Sub-agents emit events via `emit.sh` — the dashboard shows all agents' work interleaved by timestamp.
+
+### Post-Parallel Session Checklist
+
+After all sub-agents return, the orchestrator runs this sequence:
+
+1. **Per-agent build verification:** For each agent's worktree, run `lake build`. If it fails, return the error to the agent for up to 2 retry attempts.
+2. **Rebase and conflict check:** For each agent that built successfully, rebase its branch onto current main. If merge conflicts arise, attempt auto-resolution (agents are file-disjoint so conflicts should be rare — typically only in auto-generated files). If unresolvable, skip that branch and note it in the journal.
+3. **Sequential merge:** Merge all successful branches into main one at a time. After each merge, verify the cumulative build still passes.
+4. **Full project build:** Run `lake build` on the fully merged main. Fix any downstream type errors (e.g., a proved sorry in file A changes a type that file B depends on).
+5. **Stale guard check:** If `assert_no_sorry` guards break the build (referencing sorrys that were just proved), regenerate with `python3 scripts/generate-guards.py`.
+6. **Summary table:** Generate a results table:
+
+   | Agent | File | Targets | Proved | Failed | Skipped |
+   |-------|------|---------|--------|--------|---------|
+   | 1 | SpectralTheorem.lean | 3 | 2 | 1 | 0 |
+   | 2 | FockSpace.lean | 2 | 2 | 0 | 0 |
+
+7. **Run the Autonomous Close-Out Protocol** (see Session Lifecycle section): integrity audit → build verify → journal → `make end` → dashboard stats → push origin → push sr.ht → deploy + curl verify → print ✅/❌ checklist. Each step retries up to 2 times on failure; sr.ht is non-blocking.
 
 ## Known Gotchas
 
@@ -923,7 +1062,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-25T18:57:16-06:00 -->
+<!-- Last updated: 2026-03-25T20:55:11-06:00 -->
 
 ## Current Project State
 
@@ -931,14 +1070,19 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 112
-- Done: 393 (genuine proofs)
+- Open: 116
+- Done: 398 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 112
+- Ready: 116
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `bennett_reversibility` — session 102
+- `simplexVolume` — session 102
+- `gaugeTransform` — session 102
+- `yangMillsAction_gauge_invariant` — session 102
+- `gapDetectorBitmap_correct` — session 102
 - `encodeBitmap_byte0_bit0` — session 100
 - `encodeBitmap_byte0_bit1` — session 100
 - `encodeBitmap_byte0_div4_pos` — session 100
@@ -946,16 +1090,12 @@ Build completed successfully.
 - `deficitAngle` — session 100
 - `hingeArea` — session 100
 - `temporalPlaquetteAction` — session 099
-- `haltSimulation_of_halt` — session 099
-- `spectralDimension` — session 099
-- `center_finite` — session 098
-- `TensorNetwork.totalBondDim` — session 098
-- `LocMorphism.comp` — session 098
 
 ### Sessions Completed
-       101 sessions
+       102 sessions
 
 ### Next Priority
-1. **Prove polynomial iteration** `integralUnbounded E (t^d) x = T^d x` — this connects `functionalCalculus_comp` to the moment structure
-2. **Finite-window Vandermonde** — use Mathlib's Vandermonde lemma on integer sampling points to extract individual projections from moments
-3. **Continue other targets** — gapDetectorBitmap_correct (now unblocked), singleStepSimulation decBranch case
+1. **Agmon inequality for hermiteFunction_pointwise_bound** — clear 130-line path identified. Prove |f(x)|² ≤ 2‖f‖₂‖f'‖₂, compute ‖φ_n'‖₂² = (2n+1)/2, both HarmonicOscillator sorrys follow.
+2. **SpectralTheorem bounded_integrals_agree** — the Vandermonde path: analytic vectors density → polynomial moments → Mathlib's eq_zero_of_forall_pow_sum_mul_pow_eq_zero. Must also fix/remove the 3 false sorrys.
+3. **bitmap_any_nonzero_tail_eq** — combinatorial induction using the 16,000+ verified cases
+4. *

@@ -568,15 +568,15 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .opalite-moon {
   position: absolute; border-radius: 50%; pointer-events: none;
   width: 3.5px; height: 3.5px; top: -1.75px; left: -1.75px;
-  background: radial-gradient(circle at 40% 35%, #fff 0%, #c0b8ff 50%, #7a6dd7 100%);
-  box-shadow: 0 0 5px 2px rgba(120,100,210,0.5), 0 0 10px 3px rgba(120,100,210,0.2);
+  background: radial-gradient(circle at 40% 35%, #fff 0%, #c4b3f0 50%, #a28de8 100%);
+  box-shadow: 0 0 5px 2px rgba(162,141,232,0.5), 0 0 10px 3px rgba(162,141,232,0.2);
 }
 .sysmetrics-dot-agents { background: var(--green); box-shadow: 0 0 4px color-mix(in srgb, var(--green) 53%, transparent); }
 .sysmetrics-dot-lean { background: var(--green); box-shadow: 0 0 3px color-mix(in srgb, var(--green) 40%, transparent); }
 .sysmetrics-dot-idle { background: var(--text3); opacity: 0.3; }
 @keyframes opalite-glow {
-  0%,100% { transform: scale(0.7); opacity: 0.45; box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 0 10px 4px rgba(6,182,212,0.35), 0 0 20px 8px rgba(6,182,212,0.15), 0 0 30px 12px rgba(6,182,212,0.05), inset 0 -2px 3px rgba(180,120,220,0.2), inset 0 1px 2px rgba(255,255,255,0.3); }
-  50% { transform: scale(1.2); opacity: 1; box-shadow: 0 3px 6px rgba(0,0,0,0.4), 0 0 28px 10px rgba(6,182,212,0.75), 0 0 55px 20px rgba(6,182,212,0.35), 0 0 80px 30px rgba(6,182,212,0.12), inset 0 -3px 5px rgba(200,140,240,0.4), inset 0 2px 3px rgba(255,255,255,0.6); }
+  0%,100% { transform: scale(0.7); opacity: 0.45; box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 0 10px 4px rgba(6,182,212,0.35), 0 0 20px 8px rgba(6,182,212,0.15), 0 0 30px 12px rgba(6,182,212,0.05), inset 0 -2px 3px rgba(162,141,232,0.2), inset 0 1px 2px rgba(255,255,255,0.3); }
+  50% { transform: scale(1.2); opacity: 1; box-shadow: 0 3px 6px rgba(0,0,0,0.4), 0 0 28px 10px rgba(6,182,212,0.75), 0 0 55px 20px rgba(6,182,212,0.35), 0 0 80px 30px rgba(6,182,212,0.12), inset 0 -3px 5px rgba(162,141,232,0.4), inset 0 2px 3px rgba(255,255,255,0.6); }
 }
 @keyframes opalite-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes opalite-orbit { from { transform: var(--orb-tilt) rotate(0deg) translateX(var(--orb-r)) rotate(0deg); } to { transform: var(--orb-tilt) rotate(360deg) translateX(var(--orb-r)) rotate(-360deg); } }
@@ -645,7 +645,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 
 .ev-attempt .event-icon { background: color-mix(in srgb, var(--blue) 12%, transparent); color: var(--blue); }
 .ev-error .event-icon { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
-.ev-insight .event-icon { background: color-mix(in srgb, var(--purple) 12%, transparent); color: var(--purple); }
+.ev-insight .event-icon { background: color-mix(in srgb, #a28de8 12%, transparent); color: #a28de8; }
 .ev-proved .event-icon { background: color-mix(in srgb, var(--green) 12%, transparent); color: var(--green); }
 .ev-stuck .event-icon { background: color-mix(in srgb, var(--amber) 12%, transparent); color: var(--amber); }
 .ev-code .event-icon { background: color-mix(in srgb, var(--cyan) 12%, transparent); color: var(--cyan); }

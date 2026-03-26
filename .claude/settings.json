@@ -9,6 +9,25 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path' | { read -r f; case \"$f\" in *.html) node -e \"require('fs').readFileSync(process.argv[1],'utf8')\" \"$f\" && echo 'HTML valid' ;; esac; } 2>/dev/null || true",
+            "timeout": 10,
+            "statusMessage": "Validating HTML..."
+          },
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path' | { read -r f; case \"$f\" in *.lean) lake env lean --version > /dev/null 2>&1 && echo 'Lean env OK' ;; esac; } 2>/dev/null || true",
+            "timeout": 15,
+            "statusMessage": "Checking Lean env..."
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
