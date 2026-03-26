@@ -908,10 +908,38 @@ private theorem resolventFun_bdd {z : ℂ} (hz : z.im ≠ 0) :
   -- ‖w⁻¹‖ = ‖w‖⁻¹ ≤ |Im(z)|⁻¹ when ‖w‖ ≥ |Im(z)| > 0
   exact inv_anti₀ him_pos h_im_le
 
-/-- Both PVMs' resolvent integrals agree when both represent the same operator.
+/-- Helper: for self-adjoint T and z with Im(z) ≠ 0, the bounded integral
+E.ib(resolventFun z) acts as a left inverse of (T-z) on D(T).
 
-The proof: both integralBounded(1/(·-z)) are left inverses of (T-z) on D(T),
-both give the same Tx, and (T-z) is surjective by spectrum_real. -/
+More precisely: for x ∈ D(T) with E representing T,
+  E.ib(resolventFun z)((T-z)x) = x
+
+The proof uses integralBounded_comp to show:
+  E.ib(rz)(E.ib(tfc(id,n))(x) - z·x) → x as n → ∞
+because at integer points, rz(k)·tfc(k,n) - z·rz(k) = 1 for |k| ≤ n. -/
+private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
+    (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (hE : (SpectralMeasure.mk E).Represents T hsa)
+    {z : ℂ} (hz : z.im ≠ 0)
+    (x : H) (hxT : x ∈ T.domain)
+    (hxE : x ∈ (E.integralUnbounded idℂ).domain) :
+    (E.integralBounded (resolventFun z) (resolventFun_bdd hz))
+      (T.toFun ⟨x, hxT⟩ - z • x) = x := by
+  sorry
+  -- SORRY STATUS: E.ib(rz) is left inverse of (T-z) on D(T)
+  -- DIFFICULTY: Hard (~80 lines)
+  -- STRATEGY (session 106):
+  --   1. Tx = lim_n E.ib(tfc(idℂ,n))(x) (from tendsto_tfc + Represents)
+  --   2. E.ib(rz)(Tx - z·x) = lim_n E.ib(rz)(E.ib(tfc(idℂ,n))(x)) - z·E.ib(rz)(x)
+  --      by continuity of E.ib(rz) and linearity
+  --   3. = lim_n E.ib(rz·tfc(idℂ,n))(x) - z·E.ib(rz)(x) by integralBounded_comp
+  --   4. At integer k: rz(k)·tfc(k,n) - z·rz(k) = (k-z)/(k-z) = 1 for |k|≤n
+  --   5. The step approximation equals stepApprox(E, 1, M) for M ≤ n
+  --   6. Taking the limit: E.ib(h_n)(x) = x + tail → x as n → ∞
+  -- DEPENDENCIES: integralBounded_comp (proved), tendsto_tfc (proved),
+  --   integralBounded_one (proved), ib_indep (proved)
+  -- REFERENCE: Reed & Simon Vol I, Thm VIII.6
+
 private theorem resolvent_integralBounded_agree (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint)
     (E₁ E₂ : ProjectionValuedMeasure H)
@@ -921,18 +949,44 @@ private theorem resolvent_integralBounded_agree (T : UnboundedOperator H)
     ∀ (x y : H),
       @inner ℂ H _ ((E₁.integralBounded (resolventFun z) (resolventFun_bdd hz)) x) y =
       @inner ℂ H _ ((E₂.integralBounded (resolventFun z) (resolventFun_bdd hz)) x) y := by
-  sorry
-  -- SORRY STATUS: Resolvent integrals agree for both PVMs
-  -- DIFFICULTY: Hard (~100 lines)
-  -- STRATEGY: Show E.ib(1/(·-z)) is a left inverse of (T-z) on D(T):
-  --   Use integralBounded_comp with f(t)=1/(t-z), g(t)=tfc(t-z,M)
-  --   → E.ib(f)∘E.ib(g) = E.ib(f·g) where f·g → 1 as M → ∞
-  --   → E.ib(1/(·-z))((∫ id dE)x - zx) = x for x ∈ D(T)
-  --   Both PVMs give same Tx → both ib(1/(·-z)) agree on range(T-z)
-  --   → T self-adjoint + Im(z)≠0 → (T-z) surjective (spectrum_real)
-  --   → agree on all of H
-  -- DEPENDENCIES: integralBounded_comp (proved), spectrum_real (proved),
-  --   tendsto_tfc (proved), integralBounded_one (proved)
+  -- Strategy: Show both E.ib(resolventFun z) equal the true resolvent R(z) = (T-z)⁻¹.
+  -- Since R(z) depends only on T (not on the PVM), both agree.
+  --
+  -- Step 1: z ∈ resolventSet(T) since T is self-adjoint and Im(z) ≠ 0.
+  -- From spectrum_real: σ(T) ⊆ ℝ, so z ∉ σ(T), so z ∈ ρ(T).
+  have hz_res : z ∈ T.resolventSet := by
+    by_contra h_not
+    -- h_not : z ∉ resolventSet, which is z ∈ spectrum by definition
+    exact hz (UnboundedOperator.spectrum_real hsa (show z ∈ T.spectrum from h_not))
+  -- Step 2: (T-z) is surjective (from resolvent set definition).
+  have h_surj : Function.Surjective (T.shiftByScalar z) := hz_res.1.2
+  -- Step 3: It suffices to show both ib(rz) agree on all x.
+  -- By inner product extensionality, this reduces to showing they agree as operators.
+  suffices h_op : ∀ (x : H),
+      (E₁.integralBounded (resolventFun z) (resolventFun_bdd hz)) x =
+      (E₂.integralBounded (resolventFun z) (resolventFun_bdd hz)) x by
+    intro x y; rw [h_op x]
+  intro x
+  -- Step 4: Write x = (T-z)w for some w ∈ D(T) (surjectivity).
+  obtain ⟨w, hw⟩ := h_surj x
+  -- hw : T.shiftByScalar z w = x, i.e., T.toFun w - z • ↑w = x
+  -- Step 5: Both E.ib(rz) are left inverses of (T-z) on D(T).
+  -- Get domain membership for ↑w
+  have hwE₁ : (↑w : H) ∈ (E₁.integralUnbounded idℂ).domain := by
+    change (↑w : H) ∈ ((E₁.integralUnbounded idℂ).domain : Set H)
+    rw [← hE₁.1]; exact w.prop
+  have hwE₂ : (↑w : H) ∈ (E₂.integralUnbounded idℂ).domain := by
+    change (↑w : H) ∈ ((E₂.integralUnbounded idℂ).domain : Set H)
+    rw [← hE₂.1]; exact w.prop
+  -- Apply ib_resolvent_left_inverse for each PVM
+  have h₁ := ib_resolvent_left_inverse E₁ T hsa hE₁ hz (↑w) w.prop hwE₁
+  have h₂ := ib_resolvent_left_inverse E₂ T hsa hE₂ hz (↑w) w.prop hwE₂
+  -- Both give ↑w, and x = (T-z)w = T.toFun w - z • ↑w = T.toFun ⟨↑w, w.prop⟩ - z • ↑w
+  -- Note: T.shiftByScalar z w = T.toFun w - z • ↑w by definition
+  -- So x = T.toFun ⟨↑w, w.prop⟩ - z • ↑w
+  have hx_eq : x = T.toFun ⟨(↑w : H), w.prop⟩ - z • (↑w : H) := by
+    rw [← hw]; rfl
+  rw [hx_eq, h₁, h₂]
 
 /-- Bounded integrals of any bounded function agree for two PVMs representing
 the same self-adjoint operator T.
