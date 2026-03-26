@@ -1,0 +1,32 @@
+<h2>Adjoint Operators in Hilbert Space</h2>
+<p>Let $\mathcal{H}$ be a separable Hilbert space over $\mathbb{C}$, and let
+$T : \mathcal{D}(T) \to \mathcal{H}$ be a densely defined linear operator.</p>
+
+<div class="thm-env thm-definition">
+  The <em>adjoint</em> of $T$, denoted $T^*$, is the unique operator with domain
+  $$\mathcal{D}(T^*) = \{ \psi \in \mathcal{H} \mid \exists \eta : \langle T\phi, \psi \rangle = \langle \phi, \eta \rangle \; \forall \phi \in \mathcal{D}(T) \}$$
+  satisfying $\langle T\phi, \psi \rangle = \langle \phi, T^*\psi \rangle$ for all $\phi \in \mathcal{D}(T)$.
+</div>
+
+<div class="thm-env thm-theorem">
+  If $T$ is self-adjoint (i.e., $T = T^*$ with $\mathcal{D}(T) = \mathcal{D}(T^*)$),
+  then $\sigma(T) \subseteq \mathbb{R}$.
+</div>
+
+<div class="thm-proof">
+  Suppose $\lambda = \alpha + i\beta$ with $\beta \neq 0$. For any $\psi \in \mathcal{D}(T)$,
+  $$\| (T - \lambda)\psi \|^2 = \| (T - \alpha)\psi \|^2 + \beta^2 \|\psi\|^2 \geq \beta^2 \|\psi\|^2$$
+  so $T - \lambda$ is bounded below, hence injective with closed range.
+</div>
+
+<div class="thm-env thm-lemma">
+  For a symmetric operator $T$, the deficiency indices $n_\pm = \dim \ker(T^* \mp i)$
+  determine whether $T$ has self-adjoint extensions.
+</div>
+
+<div class="thm-open-problem" data-difficulty="hard">
+  <span class="difficulty-badge">hard</span>
+  Prove that the spectral theorem holds for unbounded self-adjoint operators:
+  $$T = \int_{\sigma(T)} \lambda \, dE(\lambda)$$
+  where $E$ is the unique projection-valued measure associated with $T$.
+</div>
