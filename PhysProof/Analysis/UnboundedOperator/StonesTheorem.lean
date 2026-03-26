@@ -1135,6 +1135,95 @@ theorem StronglyContUnitaryGroup.generator_isSymmetric
   simp_rw [hkey] at h1
   exact tendsto_nhds_unique h1 h2
 
+/-- The exponential difference quotient (e^{iαt} - 1)/(it) converges to α as t → 0.
+
+This is the key pointwise convergence underlying Stone's theorem: the spectral
+integrand (e^{iλt}-1)/(it) converges to λ for each λ. Combined with the
+dominated bound |(e^{iλt}-1)/(it)| ≤ |λ|, this gives PVM convergence.
+
+The proof uses the derivative of t ↦ exp(iαt) at t=0, which is iα. -/
+private theorem exp_diff_quot_tendsto (α : ℝ) :
+    Filter.Tendsto (fun t : ℝ => (Complex.exp (Complex.I * (t : ℂ) * (α : ℂ)) - 1) /
+      (Complex.I * (t : ℂ)))
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds (α : ℂ)) := by
+  -- The derivative of f(t) = exp(iαt) at t=0 is iα
+  -- So the slope (f(t) - f(0))/t → iα, and dividing by i gives → α
+  set f : ℝ → ℂ := fun t => Complex.exp (Complex.I * (t : ℂ) * (α : ℂ))
+  have hf0 : f 0 = 1 := by simp [f, Complex.exp_zero]
+  -- Derivative: f'(t) = iα · exp(iαt), so f'(0) = iα · 1 = iα
+  have hderiv : HasDerivAt f (Complex.I * (α : ℂ)) 0 := by
+    -- g(t) = I * t * α has derivative I * α at any point
+    have h1 : HasDerivAt (fun t : ℝ => Complex.I * (t : ℂ) * (α : ℂ))
+        (Complex.I * 1 * (α : ℂ)) 0 := by
+      apply HasDerivAt.mul_const
+      exact (hasDerivAt_id (0 : ℝ)).ofReal_comp.const_mul Complex.I
+    rw [mul_one] at h1
+    -- exp(g(t)) has derivative exp(g(0)) * g'(0) = exp(0) * (I*α) = I*α
+    have h2 := (Complex.hasDerivAt_exp (Complex.I * (0 : ℝ) * (α : ℂ))).comp 0 h1
+    simp only [Complex.ofReal_zero, mul_zero, zero_mul, Complex.exp_zero, one_mul] at h2
+    exact h2
+  -- slope f 0 t = (f(t) - f(0))/(t - 0) = (f(t) - 1)/t → iα
+  have hslope : Filter.Tendsto (fun t : ℝ => (f t - 1) / ((t : ℂ)))
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds (Complex.I * (α : ℂ))) := by
+    have h := hasDerivAt_iff_tendsto_slope.mp hderiv
+    apply h.congr
+    intro t
+    simp only [slope, vsub_eq_sub, sub_zero, hf0]
+    -- Goal: t⁻¹ • (f t - 1) = (f t - 1) / ↑t
+    -- The LHS is ℝ-scalar action: (t⁻¹ : ℝ) • (v : ℂ)
+    -- The RHS is ℂ-division: (v : ℂ) / (↑t : ℂ)
+    change (t⁻¹ : ℝ) • (f t - 1) = (f t - 1) / ((t : ℝ) : ℂ)
+    simp only [Complex.real_smul, div_eq_mul_inv, Complex.ofReal_inv, mul_comm]
+  -- (f(t)-1)/(it) = (-I) · (f(t)-1)/t
+  -- So multiply hslope by (-I) to get Tendsto of (-I)·(f(t)-1)/t,
+  -- then use congr to switch to (f(t)-1)/(it).
+  have hfactor : ∀ t : ℝ, t ≠ 0 →
+      (f t - 1) / (Complex.I * (t : ℂ)) =
+      (-Complex.I) * ((f t - 1) / ((t : ℂ))) := by
+    intro t ht
+    rw [div_eq_mul_inv, mul_inv_rev, ← mul_assoc, Complex.inv_I, div_eq_mul_inv]
+    ring
+  -- Step 1: (-I) · hslope → (-I)(I·α) = α
+  have hscaled : Filter.Tendsto (fun t : ℝ => (-Complex.I) * ((f t - 1) / ((t : ℂ))))
+      (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds ((-Complex.I) * (Complex.I * (α : ℂ)))) :=
+    hslope.const_mul (-Complex.I)
+  -- Step 2: (-I)(I·α) = α
+  rw [show (-Complex.I) * (Complex.I * (α : ℂ)) = (α : ℂ) from by
+    rw [← mul_assoc]; simp [Complex.I_mul_I]] at hscaled
+  -- Step 3: Use congr' to switch from (-I)·(f(t)-1)/t to (f(t)-1)/(it)
+  exact hscaled.congr' (eventually_nhdsWithin_of_forall fun t ht =>
+    (hfactor t ht).symm)
+
+/-- The exponential difference quotient is bounded: |(e^{iαt}-1)/(it)| ≤ |α|.
+
+This is the domination bound for PVM convergence: each spectral integrand
+(e^{iλt}-1)/(it) is bounded by |λ|, uniformly in t. Together with
+pointwise convergence to λ, this gives dominated convergence for the
+PVM integral. -/
+private theorem exp_diff_quot_norm_le (α : ℝ) (t : ℝ) (ht : t ≠ 0) :
+    ‖(Complex.exp (Complex.I * (t : ℂ) * (α : ℂ)) - 1) /
+      (Complex.I * (t : ℂ))‖ ≤ |α| := by
+  -- |(e^{iαt}-1)/(it)| = |e^{iαt}-1|/|t| ≤ |αt|/|t| = |α|.
+  -- The key bound is |e^{iθ}-1| ≤ |θ| from |sin(θ/2)| ≤ |θ/2|.
+  rw [norm_div]
+  have h_denom : ‖Complex.I * (t : ℂ)‖ = |t| := by
+    rw [Complex.norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]
+  rw [h_denom]
+  have h_abs_t : (0 : ℝ) < |t| := abs_pos.mpr ht
+  rw [div_le_iff₀ h_abs_t]
+  -- Goal: ‖exp(I * t * α) - 1‖ ≤ |α| * ‖(t : ℂ)‖
+  -- exp(I * t * α) = exp(I * (t*α)), and |exp(iθ)-1| = 2|sin(θ/2)| ≤ |θ|
+  -- So ‖exp(I * t * α) - 1‖ ≤ |t * α| = |t| * |α| = |α| * |t|
+  -- Use: |e^{iθ} - 1| = 2|sin(θ/2)| ≤ 2|θ/2| = |θ| via Real.abs_sin_le_abs
+  -- Write exp(I * t * α) = cos(tα) + I·sin(tα), so exp(I*t*α) - 1 = (cos(tα)-1) + I·sin(tα)
+  -- ‖exp(I*t*α) - 1‖² = (cos(tα)-1)² + sin²(tα) = 2 - 2cos(tα) = 4sin²(tα/2)
+  -- So ‖exp(I*t*α) - 1‖ = 2|sin(tα/2)| ≤ 2|tα/2| = |tα|
+  sorry
+  -- SORRY STATUS: exp norm bound (|e^{iθ}-1| ≤ |θ|, applied here)
+  -- DIFFICULTY: medium (needs |e^{iθ}-1|=2|sin(θ/2)| and Real.abs_sin_le_abs)
+  -- STRATEGY: Euler's formula → norm computation → 2|sin(θ/2)| ≤ |θ|
+  -- REFERENCE: Standard
+
 /-- The generator of U(t) = ∫ e^{iλt} dE(λ) extends A.
 
 For x ∈ D(A), the difference quotient (U(t)x - x)/(it) converges to Ax:
