@@ -75,6 +75,7 @@ approach to Yang-Mills.
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.Normed.Algebra.Exponential
+import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 import Mathlib.Util.AssertNoSorry
@@ -108,6 +109,10 @@ open scoped InnerProductSpace NNReal
 open MeasureTheory Filter Set NormedSpace
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+/-- NormedAlgebra ℚ instance for the operator algebra, needed for exp_add_of_commute. -/
+noncomputable instance instNormedAlgebraRatCLM : NormedAlgebra ℚ (H →L[ℂ] H) :=
+  NormedAlgebra.restrictScalars ℚ ℂ (H →L[ℂ] H)
 
 /-- A strongly continuous one-parameter semigroup (C₀-semigroup) of bounded
 linear operators on a Hilbert space.
@@ -1742,6 +1747,44 @@ theorem yosida_approx_converges_on_domain (A : UnboundedOperator H)
   --   Follows from yosida_approx_identity applied to y = Ax.
   -- REFERENCE: Pazy, Theorem 1.3.1 (←), step 2
 
+/-- The operator norm of the identity is at most 1. -/
+private lemma norm_one_clm_le_one : ‖(1 : H →L[ℂ] H)‖ ≤ 1 := by
+  rw [ContinuousLinearMap.one_def]; exact ContinuousLinearMap.norm_id_le
+
+/-- Submultiplicative exponential bound for the operator algebra: ‖exp(B)‖ ≤ Real.exp(‖B‖).
+
+This is the standard bound for the exponential in a Banach algebra, using the
+power series definition exp B = ∑ (n!)⁻¹ B^n and the triangle inequality.
+Not in Mathlib as of v4.29. -/
+theorem norm_exp_le_exp_norm_clm (B : H →L[ℂ] H) :
+    ‖(exp B : H →L[ℂ] H)‖ ≤ Real.exp ‖B‖ := by
+  rw [show (exp B : H →L[ℂ] H) = ∑' n : ℕ, ((↑n.factorial)⁻¹ : ℂ) • B ^ n from
+    congr_fun (exp_eq_tsum ℂ) B]
+  apply tsum_of_norm_bounded (by rw [Real.exp_eq_exp_ℝ]; exact expSeries_div_hasSum_exp ‖B‖)
+  intro n
+  rw [norm_smul, norm_inv, Complex.norm_natCast, div_eq_mul_inv, mul_comm]
+  exact mul_le_mul_of_nonneg_right
+    (by cases n with
+      | zero => simp [norm_one_clm_le_one]
+      | succ n => exact norm_pow_le' B n.succ_pos)
+    (inv_nonneg.mpr (Nat.cast_nonneg _))
+
+/-- Norm of the exponential of a scalar multiple of the identity:
+‖exp(c • 1)‖ ≤ Real.exp(c) for c : ℝ.
+
+Uses algebraMap_exp_comm to compute exp(c • 1) = Real.exp(c) • 1,
+then bounds the norm by ‖Real.exp(c) • 1‖ = Real.exp(c) · ‖1‖ ≤ Real.exp(c). -/
+private lemma norm_exp_smul_one_le (c : ℝ) :
+    ‖(exp ((c : ℝ) • (1 : H →L[ℂ] H)) : H →L[ℂ] H)‖ ≤ Real.exp c := by
+  have halg : (c : ℝ) • (1 : H →L[ℂ] H) = algebraMap ℂ (H →L[ℂ] H) (↑c : ℂ) := by
+    ext x; show c • x = (↑c : ℂ) • x; exact (Complex.coe_smul c x).symm
+  rw [halg, ← algebraMap_exp_comm (𝔸 := H →L[ℂ] H) (↑c : ℂ)]
+  calc ‖algebraMap ℂ (H →L[ℂ] H) (exp (↑c : ℂ))‖
+      ≤ ‖exp (↑c : ℂ)‖ := by
+        apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+        intro x; rw [ContinuousLinearMap.algebraMap_apply]; exact norm_smul_le _ _
+    _ = Real.exp c := by rw [← Complex.exp_eq_exp_ℂ]; exact Complex.norm_exp_ofReal c
+
 /-- Contraction property of the Yosida semigroup: ‖exp(t · A_r)‖ ≤ 1.
 
 A_r = -r²R(r) - rI. Decompose as A_r = (-r²R(r)) + (-rI). Since
@@ -1761,18 +1804,51 @@ theorem yosida_exp_contraction (A : UnboundedOperator H)
     (hr_bound : ‖A.resolvent (↑r : ℂ) hr_res‖ ≤ r⁻¹)
     (t : ℝ) (ht : 0 ≤ t) :
     ‖exp (t • yosidaApprox A r hr hr_res)‖ ≤ 1 := by
-  sorry
-  -- SORRY STATUS: Yosida contraction bound
-  -- DIFFICULTY: Hard (estimated 100-150 lines)
-  -- STRATEGY: Decompose A_r = r²R(r) - rI. Since r²R(r) and -rI commute
-  --   (both are functions of R(r)), use exp_add_of_commute to factor:
-  --   exp(t A_r) = exp(t r² R(r)) * exp(-tr · I).
-  --   exp(-tr · I) = e^{-tr} · I (scalar exponential), so ‖exp(-tr · I)‖ = e^{-tr}.
-  --   ‖exp(t r² R(r))‖ ≤ exp(t r² ‖R(r)‖) ≤ exp(tr) by ‖R(r)‖ ≤ 1/r.
-  --   Product: ‖exp(t A_r)‖ ≤ exp(tr) · exp(-tr) = 1.
-  --   Key Mathlib: exp_add_of_commute, norm_exp_le_exp_norm (for CLM),
-  --     ContinuousLinearMap.opNorm_le_bound
-  -- REFERENCE: Pazy, Theorem 1.3.1 (←), step 1
+  -- Decompose t • A_r = B₁ + B₂ where:
+  --   B₁ = -(t*r²) • R(r)  (the "non-scalar" part)
+  --   B₂ = -(t*r) • 1      (the scalar part, commutes with everything)
+  -- Then exp(t A_r) = exp(B₁) · exp(B₂) by commutativity.
+  -- ‖exp(B₁)‖ ≤ exp(t*r²*‖R‖) ≤ exp(t*r) using ‖R(r)‖ ≤ 1/r.
+  -- ‖exp(B₂)‖ = exp(-t*r)  (exact, since B₂ is a scalar × identity).
+  -- Product: exp(t*r) · exp(-t*r) = 1.
+  set R := A.resolvent (↑r : ℂ) hr_res
+  set B₁ : H →L[ℂ] H := -(t * r ^ 2) • R
+  set B₂ : H →L[ℂ] H := -(t * r) • (1 : H →L[ℂ] H)
+  -- Step 1: Decomposition t • A_r = B₁ + B₂
+  have htAr : t • yosidaApprox A r hr hr_res = B₁ + B₂ := by
+    have hdef : yosidaApprox A r hr hr_res = -(r ^ 2 • R) - r • (1 : H →L[ℂ] H) := rfl
+    rw [hdef, smul_sub, smul_neg, smul_smul, smul_smul, sub_eq_add_neg]
+    simp only [neg_smul, B₁, B₂]
+  -- Step 2: B₁ and B₂ commute (B₂ is a scalar multiple of the identity)
+  have hcomm : Commute B₁ B₂ := by
+    show B₁ * B₂ = B₂ * B₁
+    ext x
+    simp only [B₁, B₂, ContinuousLinearMap.mul_apply]
+    change -(t * r ^ 2) • R (-(t * r) • x) = -(t * r) • (-(t * r ^ 2) • R x)
+    conv_lhs =>
+      rw [show (-(t * r) • x : H) = ((-(t * r) : ℝ) : ℂ) • x from (Complex.coe_smul _ _).symm]
+      rw [R.map_smul, show ((-(t * r) : ℝ) : ℂ) • R x = -(t * r) • R x from Complex.coe_smul _ _]
+    rw [smul_comm]
+  rw [htAr, exp_add_of_commute hcomm]
+  -- Step 3: Norm bounds for each factor
+  have hB₁_bound : ‖exp B₁‖ ≤ Real.exp (t * r) :=
+    calc ‖exp B₁‖ ≤ Real.exp ‖B₁‖ := norm_exp_le_exp_norm_clm B₁
+      _ ≤ Real.exp (t * r) := by
+          apply Real.exp_le_exp_of_le
+          show ‖-(t * r ^ 2) • R‖ ≤ t * r
+          rw [norm_smul, Real.norm_eq_abs, abs_neg,
+            abs_of_nonneg (mul_nonneg ht (sq_nonneg r))]
+          calc t * r ^ 2 * ‖R‖ ≤ t * r ^ 2 * r⁻¹ :=
+                mul_le_mul_of_nonneg_left hr_bound (mul_nonneg ht (sq_nonneg r))
+            _ = t * r := by field_simp
+  have hB₂_bound : ‖exp B₂‖ ≤ Real.exp (-(t * r)) :=
+    norm_exp_smul_one_le (-(t * r))
+  -- Step 4: Combine: ‖exp(B₁) · exp(B₂)‖ ≤ exp(tr) · exp(-tr) = 1
+  calc ‖exp B₁ * exp B₂‖
+      ≤ ‖exp B₁‖ * ‖exp B₂‖ := norm_mul_le _ _
+    _ ≤ Real.exp (t * r) * Real.exp (-(t * r)) :=
+        mul_le_mul hB₁_bound hB₂_bound (norm_nonneg _) (Real.exp_nonneg _)
+    _ = 1 := by rw [← Real.exp_add]; simp
 
 /-- Strong convergence of Yosida semigroups: for each x ∈ H and t ≥ 0,
 the sequence exp(t A_n) x is Cauchy and hence converges.
