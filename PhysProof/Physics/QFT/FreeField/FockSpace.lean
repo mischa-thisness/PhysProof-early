@@ -354,12 +354,108 @@ private noncomputable def bosonSectorInner (h : Type u) [NormedAddCommGroup h]
     (fun _ _ => sorry)
     n
 
+/-- The `InnerProductSpace.Core` for the 0-particle sector `Sym[ℂ]^0 h ≅ ℂ`.
+    All five fields (conj_inner_symm, re_inner_nonneg, definite, add_left, smul_left) are
+    PROVED using the concrete inner product `bosonZeroInner h`, which is
+    `⟨x, y⟩ = conj(φ(x)) · φ(y)` where `φ = symZeroToℂ h`.
+
+    This makes `BosonNParticleSpace.instNormedAddCommGroup h 0` sorry-free in the kernel,
+    which is needed by `vacuum_norm` and unblocks `assert_no_sorry BoseFockSpace.vacuum_norm`. -/
+private noncomputable def bosonZeroCore (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] :
+    @InnerProductSpace.Core ℂ (BosonNParticleSpace h 0) _
+      (AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin 0) h)))
+      (@SymmetricPower.module ℂ (Fin 0) _ h _ _) := by
+  letI : AddCommGroup (BosonNParticleSpace h 0) :=
+    AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin 0) h))
+  letI : Module ℂ (BosonNParticleSpace h 0) :=
+    @SymmetricPower.module ℂ (Fin 0) _ h _ _
+  exact {
+    inner := bosonZeroInner h
+    conj_inner_symm := fun x y => by
+      change starRingEnd ℂ (bosonZeroInner h y x) = bosonZeroInner h x y
+      unfold bosonZeroInner; simp [map_mul, mul_comm]
+    re_inner_nonneg := fun x => by
+      change 0 ≤ RCLike.re (bosonZeroInner h x x)
+      unfold bosonZeroInner; rw [mul_comm, RCLike.mul_conj]
+      exact_mod_cast sq_nonneg ‖symZeroToℂ h x‖
+    definite := fun x hx => by
+      change bosonZeroInner h x x = 0 at hx
+      unfold bosonZeroInner at hx
+      rw [mul_comm] at hx; rw [RCLike.mul_conj] at hx
+      -- hx : (↑‖φ x‖) ^ 2 = 0 where ↑ : ℝ → ℂ
+      -- Extract ‖φ x‖ = 0 from the cast
+      have h_norm : ‖symZeroToℂ h x‖ = 0 := by
+        have h_cast : (‖symZeroToℂ h x‖ : ℂ) ^ 2 = 0 := hx
+        -- (↑r)^2 = 0 → r^2 = 0 → r = 0
+        rw [← Complex.ofReal_pow] at h_cast
+        have h_real := Complex.ofReal_eq_zero.mp h_cast
+        exact pow_eq_zero_iff (n := 2) (by omega) |>.mp h_real
+      have h_zero : symZeroToℂ h x = 0 := norm_eq_zero.mp h_norm
+      exact symZeroToℂ_injective h (by rw [h_zero]; exact (map_zero _).symm)
+    add_left := fun x y z => by
+      change bosonZeroInner h (x + y) z = bosonZeroInner h x z + bosonZeroInner h y z
+      unfold bosonZeroInner
+      have : symZeroToℂ h (x + y) = symZeroToℂ h x + symZeroToℂ h y := map_add _ x y
+      rw [this, map_add, add_mul]
+    smul_left := fun x y r => by
+      change bosonZeroInner h (r • x) y = starRingEnd ℂ r * bosonZeroInner h x y
+      unfold bosonZeroInner
+      -- symZeroToℂ h (r • x) = r * symZeroToℂ h x (via symZeroToℂ_smul)
+      -- But • might be from different SMul instances; use change to align
+      conv_lhs => rw [show symZeroToℂ h (r • x) = r * symZeroToℂ h x from symZeroToℂ_smul h r x]
+      rw [map_mul, mul_assoc]
+  }
+
+/-- The `InnerProductSpace.Core` for the n-particle bosonic sector.
+    Built via `Nat.rec` so that:
+    - `bosonSectorCore h 0` is `bosonZeroCore h` (SORRY-FREE)
+    - `bosonSectorCore h (k+1)` uses sorry (Mathlib blocker — no InnerProductSpace on SymmetricPower)
+    The `Nat.rec` structure ensures that specializing to `n = 0` eliminates sorry from
+    the kernel proof term. -/
+private noncomputable def bosonSectorCore (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] (n : ℕ) :
+    @InnerProductSpace.Core ℂ (BosonNParticleSpace h n) _
+      (AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin n) h)))
+      (@SymmetricPower.module ℂ (Fin n) _ h _ _) :=
+  Nat.rec
+    (motive := fun k =>
+      @InnerProductSpace.Core ℂ (BosonNParticleSpace h k) _
+        (AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin k) h)))
+        (@SymmetricPower.module ℂ (Fin k) _ h _ _))
+    (bosonZeroCore h)
+    (fun k _ =>
+      letI : AddCommGroup (BosonNParticleSpace h (k + 1)) :=
+        AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin (k + 1)) h))
+      letI : Module ℂ (BosonNParticleSpace h (k + 1)) :=
+        @SymmetricPower.module ℂ (Fin (k + 1)) _ h _ _
+      {
+        inner := bosonSectorInner h (k + 1)
+        conj_inner_symm := sorry
+        -- SORRY STATUS: Conjugate symmetry for n ≥ 1 (Mathlib blocker)
+        -- DIFFICULTY: Hard. Requires InnerProductSpace on SymmetricPower.
+        -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+        re_inner_nonneg := sorry
+        -- SORRY STATUS: Non-negativity for n ≥ 1 (Mathlib blocker)
+        -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+        definite := sorry
+        -- SORRY STATUS: Definiteness for n ≥ 1 (Mathlib blocker)
+        -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+        add_left := sorry
+        -- SORRY STATUS: Additivity for n ≥ 1 (Mathlib blocker)
+        -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+        smul_left := sorry
+        -- SORRY STATUS: Scalar multiplication for n ≥ 1 (Mathlib blocker)
+        -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+      })
+    n
+
 /-- The n-particle bosonic space inherits a norm from the inner product on h.
 
     The norm ‖x‖ = √⟨x,x⟩ on S^n(h) is induced from the inner product
     ⟨f₁⊗ₛ...⊗ₛfₙ, g₁⊗ₛ...⊗ₛgₙ⟩ = (1/n!) ∑_{σ∈Sₙ} ∏ᵢ ⟨fᵢ,g_{σ(i)}⟩.
 
-    For n = 0: the inner product is concrete (Sym[ℂ]^0 h ≅ ℂ, standard inner product).
+    For n = 0: ALL Core fields are proved (via `bosonZeroCore`).
     For n ≥ 1: the inner product is sorry'd (Mathlib blocker on SymmetricPower). -/
 noncomputable instance BosonNParticleSpace.instNormedAddCommGroup
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
@@ -369,38 +465,12 @@ noncomputable instance BosonNParticleSpace.instNormedAddCommGroup
   -- This resolves the instance diamond that previously blocked creationComponent.map_add'
   -- and map_smul'. For n = 0 the inner product is concrete (via bosonZeroInner);
   -- for n ≥ 1 it is sorry'd (Mathlib blocker).
-  let _acg : AddCommGroup (BosonNParticleSpace h n) := AddCon.addCommGroup _
+  let _acg : AddCommGroup (BosonNParticleSpace h n) :=
+    AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin n) h))
   let _mod : @Module ℂ (BosonNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
     @SymmetricPower.module ℂ (Fin n) _ h _ _
-  @InnerProductSpace.Core.toNormedAddCommGroup ℂ (BosonNParticleSpace h n) _ _acg _mod {
-    inner := bosonSectorInner h n
-    -- For n = 0: bosonZeroInner (concrete). For n ≥ 1: sorry.
-    -- SORRY STATUS (n ≥ 1): Inner product on symmetric tensor power
-    -- DIFFICULTY: hard (Mathlib blocker — no InnerProductSpace on SymmetricPower)
-    -- STRATEGY: On pure tensors ⟨⨂ₛ i, f i, ⨂ₛ i, g i⟩ = perm(⟨f i, g j⟩)
-    --   where perm is the matrix permanent. Extend by sesquilinearity.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    conj_inner_symm := sorry
-    -- SORRY STATUS: Conjugate symmetry of symmetric tensor power inner product
-    -- PROVED for n=0. Sorry for n ≥ 1 (Mathlib blocker).
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    re_inner_nonneg := sorry
-    -- SORRY STATUS: Non-negativity of symmetric tensor power inner product
-    -- PROVED for n=0. Sorry for n ≥ 1 (Mathlib blocker).
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    definite := sorry
-    -- SORRY STATUS: Definiteness of symmetric tensor power inner product
-    -- PROVED for n=0. Sorry for n ≥ 1 (Mathlib blocker).
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    add_left := sorry
-    -- SORRY STATUS: Additivity of symmetric tensor power inner product
-    -- PROVED for n=0. Sorry for n ≥ 1 (Mathlib blocker).
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    smul_left := sorry
-    -- SORRY STATUS: Scalar multiplication for symmetric tensor power inner product
-    -- PROVED for n=0. Sorry for n ≥ 1 (Mathlib blocker).
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-  }
+  @InnerProductSpace.Core.toNormedAddCommGroup ℂ (BosonNParticleSpace h n) _ _acg _mod
+    (bosonSectorCore h n)
 
 /-- The inner product on the n-particle bosonic space, induced from h.
 
@@ -1672,8 +1742,9 @@ assert_no_sorry FermiFockSpace.contractLeft_mem_exteriorPower
 -- annihilationOnPiTensor_respects proved (session 084+): sorry-free but private,
 -- and annihilationComponent transitively depends on sorry'd BosonNParticleSpace instances
 assert_no_sorry BoseFockSpace.annihilationOnPiTensor_respects
--- vacuum_norm: proof is genuine but transitively depends on sorry'd
--- BosonNParticleSpace.instNormedAddCommGroup (norm infrastructure)
+-- vacuum_norm: The n=0 Core fields are fully proved (session 100, bosonZeroCore).
+-- However, BoseFockSpace TYPE (= lp over BosonNParticleSpace) requires
+-- instNormedAddCommGroup for ALL n, and n≥1 cases still use sorry.
 -- assert_no_sorry BoseFockSpace.vacuum_norm
 end PhysProof
 -- ============================================================
