@@ -1,442 +1,387 @@
-# Architecture: Research Documentation Integration (v3.0)
+# Architecture: AI-Generated Mathematical Papers (v4.0)
 
-**Domain:** Integrating structured references from Lean source files into the PhysProof dashboard
-**Researched:** 2026-03-20
-**Focus:** Data flow from `.lean` files through scanner pipeline to dashboard KV to detail panel rendering
+**Domain:** Adding PhD-level mathematical paper generation and rendering to an existing Cloudflare Worker dashboard
+**Researched:** 2026-03-25
+**Focus:** Data flow from Lean source through AI generation to KV storage to paper modal rendering
 
-## Current Architecture (Baseline)
+## Current Architecture (Baseline from v3.0)
 
-The v2.0 dashboard is 23 ES modules in `dashboard/src/` bundled by esbuild into a single Cloudflare Worker. The `make end` pipeline runs 11 steps sequentially (sorry-scan, vacuous check, guard generation, CLAUDE.md update, journal bridging, git commit, dashboard sync, SourceHut sync, event emission, context/limits reporting).
+The dashboard is 23 ES modules in `dashboard/src/` bundled by esbuild into a single Cloudflare Worker. Content follows a consistent pattern: Python scripts generate structured data, `push-dashboard.sh` syncs to KV, API routes serve from KV, client-side JS renders in modals or panels.
 
-### Existing Data Flow
+### Existing Content Pipeline (Blueprint Pattern)
 
 ```
-Lean source files
+Lean source files (.lean)
     |
     v
-sorry-scan.sh (Python inline)
-    |-- Parses /- @dashboard ... -/ blocks --> nodes[]
-    |-- Scans sorry tokens grouped by declaration --> sorrys[]
-    |-- Extracts -- REFERENCE: / -- STRATEGY: / -- DIFFICULTY: per sorry
-    |-- Merges with previous .sorry-db (preserves status, annotations)
-    |-- Derives node status from sorry data + dependency graph
-    |
-    v
-.sorry-db (JSON)
-    |-- stats: {total, done, ready, blocked, stuck}
-    |-- sorrys: [{file, name, status, reference, strategy, ...}]
-    |-- nodes: [{id, label, phase, links[], body, ref, url, ...}]
-    |-- meta: {vacuous_count}
+generate-blueprints.py
+    |-- Parses Lean declarations, docstrings, type signatures
+    |-- Converts Lean Unicode to LaTeX via lean_to_latex()
+    |-- Wraps in HTML with .bp-* CSS classes
+    |-- Outputs JSON: {files: {path: html_string}}
     |
     v
 push-dashboard.sh
-    |-- Reads .sorry-db, .audit-db, CLAUDE.md, README.md
-    |-- POSTs to /api/sync as JSON payload
-    |
-    v
-Worker /api/sync handler
-    |-- Stores in KV key "current-state"
+    |-- Reads blueprint JSON
+    |-- POSTs to /api/sync
+    |-- Worker stores as "blueprint:<path>" in KV
     |
     v
 Client JS (shell.js)
-    |-- Fetches /api/state?include=sessions,events
-    |-- Builds NODES[] from state.sorry_db.nodes
-    |-- renderDetail() reads node.ref, node.links[], node.body
-    |-- Also fetches /api/references for literature sources (refData)
-    |-- Matches refData.sources to node by file path
+    |-- openBlueprint(filePath) function
+    |-- Fetches /api/blueprint?path=...
+    |-- Injects HTML into #blueprint-body
+    |-- DOMPurify.sanitize() first, then renderBlueprintMath()
+    |-- renderBlueprintMath() finds .bp-math / .bp-math-block elements
+    |-- Reads data-tex attribute, calls katex.render() on each
+    |
+    v
+KaTeX (lazy-loaded from CDN)
+    |-- CSS: loaded in <head> always (katex@0.16.21/dist/katex.min.css)
+    |-- JS: loaded on first blueprint open (katex@0.16.21/dist/katex.min.js)
+    |-- Renders into .bp-math spans, replacing data-tex with visual math
 ```
 
-### What Already Exists for References
+### Existing Content Pipeline (Narrative Pattern)
 
-**In Lean files (159 occurrences across 47 files):**
-- `-- REFERENCE: <citation text>` comments near sorry blocks
-- Extracted by sorry-scan.sh into each sorry entry's `reference` field
-- Freeform text, inconsistent format (some have URLs, some have arXiv IDs, some are just author names)
+```
+.references-db + .sorry-db + Lean source
+    |
+    v
+generate-narratives.py
+    |-- Reads references and sorry status per file
+    |-- Calls Claude Opus via CLI (claude -p --model opus)
+    |-- System prompt: 150-250 word scientific narrative
+    |-- Caches in .narratives-db (SHA-256 hash of inputs)
+    |-- Max 1024 tokens per narrative
+    |
+    v
+push-dashboard.sh
+    |-- Reads .narratives-db
+    |-- Includes in sync payload as "narratives"
+    |-- Worker stores in KV key "narratives"
+    |
+    v
+Client JS (shell.js)
+    |-- Phase narrative modal + node detail panel
+    |-- Fetches /api/narratives
+    |-- Renders as plain text prose
+```
 
-**In @dashboard blocks (83 nodes, all 83 have `ref`, 77 have `links`):**
-- `ref: <primary citation>` -- single primary reference per node
-- `url: <link>` -- URL for primary reference
-- `links:` section with typed entries: `title | url | type`
-- 651 total link entries across types: wiki(304), mathlib(108), paper(97), wikipedia(37), textbook(35), nlab(22), book(18), edu(12), source(14), lean(3), code(1)
+## Paper Architecture (v4.0)
 
-**In /api/references endpoint:**
-- Already exists in routes.js (line 132-135)
-- Returns `references` KV key as JSON
-- Client fetches this in shell.js and matches to nodes by file path
-- Currently the KV key appears unpopulated (no script pushes to it)
+Papers combine both patterns: AI-generated content (like narratives) with structured HTML containing math (like blueprints). The key architectural decision is **which rendering happens where**.
 
-**In generate-research-report.py:**
-- Separate system for Hypothesis annotation-driven research reports
-- Runs scholarly searches (arXiv, Semantic Scholar, OpenAlex, Crossref)
-- Outputs to `docs/reports/*.json`, pushed via `push-reports.sh` to `/api/reports`
-- Rich structured data: papers with DOI, citation counts, authors, year
+### Rendering Strategy Decision
 
-## Recommended Architecture for v3.0
+**Chosen approach: Store LaTeX-delimited HTML, render KaTeX client-side.**
 
-### Design Principle: Two-Layer References
+Rationale:
+- Matches existing blueprint pattern (proven, understood)
+- Papers stored in KV are smaller (~15-30KB raw vs. ~80-200KB pre-rendered)
+- KaTeX JS is already lazy-loaded; no new server-side dependency needed
+- Post-generation validation can run KaTeX in Node.js during `make papers` to catch errors without storing the rendered output
 
-**Layer 1: Structured REFERENCES blocks in Lean files** (new)
-- Structured comment blocks parsed by a new scanner
-- Per-file (not per-sorry), placed near the top of each file
-- Machine-parseable format with typed entries
-
-**Layer 2: AI-generated narratives** (new)
-- Generated at build/sync time from structured references + sorry context
-- Cached in KV, not in source files
-- Explains WHY these references matter to PhysProof
+Alternative rejected: Server-side KaTeX pre-rendering in `make papers` would eliminate client-side rendering cost but triples KV storage, requires Node.js `katex` package in the build pipeline, and creates DOMPurify conflicts (pre-rendered KaTeX HTML contains `style` attributes that DOMPurify strips).
 
 ### Component Boundaries
 
 | Component | Location | Responsibility | New/Modified |
 |-----------|----------|---------------|--------------|
-| REFERENCES block parser | `scripts/scan-references.py` | Parse structured reference blocks from .lean files | **NEW** |
-| Reference scanner integration | `scripts/end-session.sh` | Run scanner in make end pipeline | **Modified** (add step) |
-| Reference data file | `.references-db` | Cache parsed references as JSON | **NEW** |
-| Reference sync | `scripts/push-dashboard.sh` | Include reference data in sync payload | **Modified** |
-| Worker sync handler | `dashboard/src/api/routes.js` | Store references in KV | **Modified** |
-| Worker state endpoint | `dashboard/src/api/routes.js` | Include references in /api/state response | **Modified** |
-| Detail panel renderer | `dashboard/src/html/shell.js` | Render structured references section | **Modified** |
-| Narrative generator | `scripts/generate-narratives.py` | Generate AI narratives from references | **NEW** (deferred) |
+| Notation table | `scripts/lib/notation.json` | Canonical notation for all papers | **NEW** |
+| Lean-to-LaTeX module | `scripts/lib/lean_latex.py` | Convert Lean Unicode to LaTeX (shared) | **NEW** (extracted from generate-blueprints.py) |
+| Paper generation script | `scripts/generate-papers.py` | Read inputs, call Claude, cache, output HTML | **NEW** |
+| Paper validation | Embedded in generate-papers.py | KaTeX parse check, citation cross-ref, notation grep | **NEW** |
+| Papers database | `.papers-db` | JSON cache of generated papers | **NEW** |
+| Push integration | `scripts/push-dashboard.sh` | Sync papers to KV as `paper:<path>` keys | **MODIFIED** |
+| API route | `dashboard/src/api/routes.js` | `/api/paper?path=...` serves from KV | **MODIFIED** (add route) |
+| Paper CSS | `dashboard/src/styles/paper.js` | Theorem environments, academic typography | **NEW** |
+| Paper modal HTML | `dashboard/src/html/shell.js` | `#paper-modal` div with wider layout | **MODIFIED** (add modal) |
+| Paper modal JS | `dashboard/src/html/shell.js` | `openPaper()`, auto-render KaTeX, bind links | **MODIFIED** (add functions) |
+| Detail panel link | `dashboard/src/html/shell.js` | "Paper" badge in renderDetail() | **MODIFIED** (add link) |
+| Makefile target | `Makefile` | `make papers` command | **MODIFIED** |
 
 ### Data Flow: End-to-End
 
 ```
-Step 1: Author writes REFERENCES block in .lean file
-=========================================================
+GENERATION (offline, during make papers)
+=============================================
 
-/- REFERENCES
-PAPER: Cubitt, Perez-Garcia & Wolf
-  arxiv: 1502.04573
-  doi: 10.1038/nature16059
-  year: 2015
-  relevance: Primary result formalized in this file
+Step 1: Read inputs
+  .sorry-db      --> sorry status, difficulty, strategy, blocks/blocked_by per declaration
+  .references-db --> curated references per file (DOIs, arXiv, textbooks)
+  .narratives-db --> existing AI narratives (expository hooks)
+  PhysProof/*.lean --> raw Lean source (declarations, docstrings, type signatures)
+  scripts/lib/notation.json --> canonical notation table
+  scripts/lib/lean_latex.py --> lean_to_latex() conversion
 
-TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. I
-  isbn: 978-0125850018
-  chapter: VIII.7
-  relevance: Stone's theorem proof strategy
+Step 2: Build prompt per file
+  System prompt:
+    - Three-depth structure instructions (intuition / survey / proofs)
+    - KaTeX-compatible LaTeX subset (explicit list of banned commands)
+    - Notation table (canonical symbols, no deviation)
+    - Sorry status rules (proved = green + claim verified; sorry = amber + honest gap)
+    - Translation guide (Lean conventions -> physics notation)
+    - Citation rules (ONLY cite from provided reference list)
+    - HTML output format (div.theorem, div.definition, div.proof, etc.)
 
-EXPERIMENT: ATLAS Collaboration, Observation of a new boson
-  doi: 10.1016/j.physletb.2012.08.020
-  year: 2012
-  relevance: Empirical evidence for Yang-Mills mass gap mechanism
+  User prompt:
+    - File path and module name
+    - Full Lean source code (declarations + docstrings)
+    - Sorry-db entries for this file (status, difficulty, strategy, reference)
+    - References-db entries for this file (bibliography)
+    - Existing narrative (expository hook)
+    - Type signatures converted to LaTeX via lean_to_latex()
 
-OPEN: Yang-Mills existence and mass gap
-  url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
-  relevance: The target problem this module contributes to
--/
-```
+Step 3: Call Claude Opus via CLI
+  claude -p --model opus --output-format json --no-session-persistence
+  Max tokens: 4096
+  Retry: 2 attempts with 5s/15s delays (same as narratives)
 
-Why this format:
-- Lean block comments `/- ... -/` are already used for @dashboard
-- Type-first (PAPER/TEXTBOOK/EXPERIMENT/OPEN) enables badge rendering
-- Key-value pairs under each entry are flexible and extensible
-- `relevance` field is the minimal narrative seed
+Step 4: Post-process and validate
+  - Parse output HTML
+  - Validate each $...$ and $$...$$ block through katex.renderToString() in Node.js
+  - Flag any KaTeX parse errors (store paper with [MATH ERROR] placeholders, log for review)
+  - Cross-reference citations against references-db (flag unknown citations)
+  - Grep for notation violations (bare H for Hilbert space, etc.)
+  - Compute sorry status overlay data (proved_count, total_count per declaration)
 
-```
-Step 2: Scanner runs during make end
-=========================================================
+Step 5: Cache
+  .papers-db = {
+    "generated": "2026-03-25T...",
+    "files": {
+      "PhysProof/Analysis/UnboundedOperator/Adjoint.lean": {
+        "html": "<article class='paper-body'>...</article>",
+        "input_hash": "abc123...",  // SHA-256 of Lean source + sorry-db + references
+        "generated_at": "2026-03-25T...",
+        "stats": {
+          "word_count": 2400,
+          "theorem_count": 8,
+          "proved_count": 5,
+          "math_blocks": 23,
+          "math_errors": 0
+        }
+      }
+    },
+    "notation": { ...canonical notation used... },
+    "stats": {
+      "total_papers": 75,
+      "total_words": 180000,
+      "avg_words": 2400,
+      "papers_with_errors": 2
+    }
+  }
 
-end-session.sh step 1.5 (between sorry-scan and vacuous check):
-  python3 scripts/scan-references.py
 
-scan-references.py:
-  - Walks PhysProof/**/*.lean
-  - Extracts /- REFERENCES ... -/ blocks
-  - Parses into structured JSON per file
-  - Merges with existing -- REFERENCE: data from .sorry-db sorrys
-  - Writes .references-db JSON
-```
-
-```
-Step 3: Push to dashboard
-=========================================================
+SYNC (during make end / make regenerate)
+=============================================
 
 push-dashboard.sh:
-  - Reads .references-db alongside .sorry-db
-  - Includes in sync payload: { sorry_db, audit, references, ... }
+  - Reads .papers-db
+  - For each file entry, POSTs paper HTML to KV as "paper:<path>"
+  - Also stores paper-index (lightweight: path, title, stats per paper)
 
-/api/sync handler:
-  - Stores references in KV key "references"
-  - OR embeds in "current-state" (see decision below)
-```
-
-```
-Step 4: Client renders in detail panel
-=========================================================
-
-/api/state response includes references data
-  OR client fetches /api/references separately (already wired)
-
-renderDetail():
-  - Existing "References" section already renders node.ref + node.links
-  - ADD: structured references from REFERENCES blocks
-  - Group by type with badges (paper/textbook/experiment/open)
-  - Render relevance text inline
-  - Auto-link DOIs, arXiv IDs, ISBNs
-```
-
-## Detailed Component Specifications
-
-### 1. REFERENCES Block Format
-
-```
-/- REFERENCES
-TYPE: Title or Author, Title
-  key: value
-  key: value
-
-TYPE: Another Reference
-  key: value
--/
-```
-
-**Types:** `PAPER`, `TEXTBOOK`, `EXPERIMENT`, `OPEN`
-
-**Common keys:**
-- `arxiv:` -- arXiv ID (e.g., `1502.04573`)
-- `doi:` -- DOI (e.g., `10.1038/nature16059`)
-- `url:` -- Direct URL
-- `isbn:` -- ISBN for textbooks
-- `year:` -- Publication year
-- `chapter:` -- Chapter/section reference
-- `relevance:` -- Why this reference matters to this file (required)
-
-**Why not reuse @dashboard format:** The @dashboard block is per-node metadata for the graph. REFERENCES blocks are per-file scientific documentation. They serve different purposes and should be independently parseable. A file can have both.
-
-**Backward compatibility:** The existing `-- REFERENCE:` comments in sorry blocks will continue to work. The scanner should merge both sources: structured REFERENCES blocks provide file-level references, while `-- REFERENCE:` comments on individual sorrys link references to specific proof obligations.
-
-### 2. Scanner Script: `scripts/scan-references.py`
-
-**Input:** All `.lean` files in `PhysProof/`
-**Output:** `.references-db` JSON
-
-```json
-{
-  "generated": "2026-03-20T12:00:00",
-  "files": {
-    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": {
-      "references": [
-        {
-          "type": "TEXTBOOK",
-          "title": "Reed & Simon, Methods of Modern Mathematical Physics, Vol. I",
-          "isbn": "978-0125850018",
-          "chapter": "VIII.7",
-          "relevance": "Stone's theorem proof strategy",
-          "urls": ["https://doi.org/..."]
-        }
-      ],
-      "sorry_references": [
-        {
-          "sorry_name": "theorem stones_theorem",
-          "reference": "Reed & Simon, Methods of Modern Mathematical Physics, Vol. I, Thm VIII.7",
-          "line": 145
-        }
-      ]
+Worker /api/sync handler:
+  if (body.papers) {
+    for (const [path, data] of Object.entries(body.papers)) {
+      await env.PHYSPROOF.put("paper:" + path, data.html);
     }
-  },
-  "stats": {
-    "files_with_references": 47,
-    "total_structured": 0,
-    "total_sorry_refs": 159,
-    "by_type": {"PAPER": 0, "TEXTBOOK": 0, "EXPERIMENT": 0, "OPEN": 0}
+    await env.PHYSPROOF.put("paper-index", JSON.stringify(paperIndex));
   }
-}
+
+
+SERVING (live, on user click)
+=============================================
+
+Client JS:
+  1. User clicks "Paper" link in node detail panel
+  2. openPaper(filePath) called
+  3. Opens #paper-modal (wider: max-width 900px)
+  4. Fetches /api/paper?path=<filePath>
+  5. Response is raw HTML with $...$ and $$...$$ LaTeX delimiters
+  6. DOMPurify.sanitize(html) -- safe because LaTeX delimiters are plain text
+  7. Inject into #paper-body
+  8. Load KaTeX auto-render extension (lazy, from CDN)
+  9. renderMathInElement(container, {
+       delimiters: [
+         {left: '$$', right: '$$', display: true},
+         {left: '$', right: '$', display: false}
+       ],
+       throwOnError: false
+     })
+  10. Apply sorry status overlay:
+      - Read current sorry-db for declarations in this file
+      - Add .theorem-proved / .theorem-open CSS classes to environments
+      - Update "Verified: X/Y" banner from live data (not cached)
+  11. Bind click handlers:
+      - Declaration names -> openLeanFile()
+      - Cross-paper links -> openPaper()
+      - Bibliography entries -> external links
 ```
 
-**Design decisions:**
-- Keyed by file path (matches how nodes map to files via `node.file`)
-- Separates structured REFERENCES from sorry-level references
-- Stats enable dashboard badges ("47 files with references, 159 inline citations")
-- Auto-generates URLs from arXiv IDs (`https://arxiv.org/abs/{id}`), DOIs (`https://doi.org/{doi}`)
+### Key Architectural Decisions
 
-### 3. Pipeline Integration Point
+**1. Auto-render vs. explicit data-tex spans**
 
-**Where in `end-session.sh`:** Between step 1 (sorry scan) and step 2 (vacuous check).
+Blueprints use explicit `<span class="bp-math" data-tex="...">` elements. Papers use KaTeX auto-render extension with `$...$` delimiters.
 
-Rationale: The reference scanner needs access to the lean files (same as sorry scan) but does NOT depend on sorry-scan output. Running it early means the data is available when push-dashboard.sh runs in step 7.
+Why: Papers are flowing prose with interleaved math. Having Claude generate explicit `data-tex` spans interrupts the natural writing flow and makes the prompt more complex. Auto-render scans the DOM for `$...$` delimiters after insertion, which is cleaner. The auto-render extension is 12KB from CDN and is the official KaTeX approach for document-level math.
 
-```bash
-# end-session.sh additions:
+Trade-off: Auto-render is slightly slower than explicit renders (must scan entire DOM). For 30-80 equations in a paper, this adds ~50-100ms. Acceptable.
 
-# ── 1.5. Reference scan ──
-echo "-> [1.5/11] Scanning references..."
-python3 scripts/scan-references.py 2>/dev/null && echo "  References updated" || echo "  (reference scan skipped)"
-```
+**2. Live sorry status overlay vs. baked-in status**
 
-**In `push-dashboard.sh`:** Add `.references-db` to the sync payload.
+Paper HTML is generated with sorry status at generation time. But sorry status changes frequently (5-10 proved per session). Rather than regenerating papers every session, the paper modal reads current sorry-db data and dynamically applies CSS classes to theorem environments.
 
-```python
-# In the Python payload builder:
-references = {}
-if os.path.isfile('.references-db'):
-    with open('.references-db') as f:
-        references = json.load(f)
+How: Each theorem/definition `<div>` in the paper HTML has a `data-decl="declaration_name"` attribute. The `openPaper()` function reads the current sorry-db, looks up each declaration name, and adds `.theorem-proved` or `.theorem-open` CSS class. The "Verified: X/Y" banner is computed live.
 
-payload = {
-    'sorry_db': sorry_db,
-    'audit': audit_db,
-    'references': references,  # NEW
-    # ... existing fields
-}
-```
+Why: This decouples expensive AI generation (~$0.10/paper, 30-60s) from cheap status updates (~0ms, pure client-side). Papers only need regeneration when the Lean source or references change, not when sorry status changes.
 
-**In Worker `/api/sync`:**
+**3. Individual KV keys per paper (not aggregated)**
 
-```javascript
-// Store references separately (already has endpoint)
-if (body.references) {
-  await env.PHYSPROOF.put("references", JSON.stringify(body.references));
-}
-```
+Each paper is stored as its own KV key: `paper:PhysProof/Analysis/UnboundedOperator/Adjoint.lean`.
 
-### 4. Dashboard Rendering Changes
+Why: Papers are 15-30KB each. With 88+ nodes, an aggregated key would be 1.3-2.6MB -- manageable for KV but wasteful to transfer on every `/api/state` call. Individual keys mean only the requested paper is fetched, on demand. This matches the `blueprint:<path>` pattern already in production.
 
-**In `shell.js` `renderDetail()`** -- the existing References section (lines 2525-2590) already renders `node.ref`, `node.links[]`, and `matchedSources` from `refData`. The modification adds a third source: structured REFERENCES from the new scanner.
+A separate `paper-index` key (~5-10KB) stores lightweight metadata for all papers, enabling the detail panel to show "Paper available" without fetching the full content.
+
+**4. DOMPurify before auto-render (safe ordering)**
+
+The rendering order is: sanitize HTML -> inject into DOM -> run auto-render.
+
+Why: Auto-render processes text nodes containing `$...$` delimiters. These are plain text, not HTML elements, so DOMPurify does not strip them. After auto-render runs, the KaTeX output (which contains `style` attributes) is already in the DOM and is not re-sanitized. This avoids the DOMPurify-strips-KaTeX-output pitfall entirely.
+
+Critical: `DOMPurify.sanitize()` must NOT be called after `renderMathInElement()`. The order matters.
+
+### CSS Architecture
+
+Paper CSS is a new module: `dashboard/src/styles/paper.js` exporting `PAPER_CSS`.
 
 ```
-Existing rendering order in detail panel:
-  1. Header (status, phase badge)
-  2. Status grid (status, difficulty, sorrys, file)
-  3. Integrity gauge
-  4. Description card
-  5. "Why this matters"
-  6. "Why <difficulty>"
-  7. Dependencies (blocked by / unblocks)
-  8. Open sorrys list
-  9. Audit findings
-  10. Documentation (body markdown)
-  11. References <-- MODIFY THIS SECTION
-  12. Millennium/special boxes
+Scope: All paper CSS is scoped under .paper-body to avoid leaking into the rest of the dashboard.
 
-Modified References section:
-  11a. Primary reference (existing: node.ref + node.url)
-  11b. Structured REFERENCES entries (NEW: from .references-db via refData)
-      - Grouped by type with colored badges
-      - Paper: blue badge, auto-linked DOI/arXiv
-      - Textbook: amber badge, chapter reference
-      - Experiment: green badge, DOI link
-      - Open: pink badge, problem link
-      - Each shows relevance text
-  11c. Additional links (existing: node.links[])
-  11d. Sorry-level references (existing: matchedSources from refData)
+Font stack:
+  .paper-body { font-family: 'Latin Modern Roman', ..., serif; }
+  .paper-body code, .paper-body .lean-sig { font-family: 'JetBrains Mono', monospace; }
+
+Theorem environments (CSS counters):
+  .paper-body { counter-reset: thm-counter; }
+  .thm-env { counter-increment: thm-counter; }
+
+  Each environment type has a ::before pseudo-element:
+    .theorem::before  { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; }
+    .lemma::before    { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; }
+    .definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+    .corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; }
+    .proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; }
+    .remark::before   { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+    .example::before  { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+
+  Proof environment:
+    .proof::before { content: "Proof. "; font-style: italic; }
+    .proof::after  { content: "\25A0"; float: right; color: var(--text); }
+      (or use a flex layout for more reliable QED placement)
+
+  Style differentiation (following amsthm conventions):
+    .theorem, .lemma, .proposition, .corollary { font-style: italic; }
+    .definition, .example, .remark, .proof { font-style: normal; }
+
+Status overlay:
+  .theorem-proved { border-left: 3px solid var(--green); }
+  .theorem-open   { border-left: 3px solid var(--amber); }
+
+Open problem callout:
+  .open-problem { background: color-mix(in srgb, var(--amber) 5%, transparent); ... }
+
+Bibliography:
+  .paper-bib { list-style: none; }
+  .paper-bib li::before { content: "[" counter(bib-counter) "]"; ... }
 ```
 
-### 5. KV Storage Strategy
+### Modal Architecture
 
-**Decision: Use existing `references` KV key** (not embedded in `current-state`).
+The paper modal follows the established pattern but is wider and has additional features:
 
-Rationale:
-- The `/api/references` endpoint already exists and is wired in the client
-- The client already fetches it lazily on first graph view load (shell.js line 3901)
-- Keeping it separate avoids bloating the main state payload (which has a 5MB guard)
-- The references data is read-only between syncs (no conflict with event writes)
-
-**KV keys after v3.0:**
-| Key | Size est. | Updated by | Read by |
-|-----|-----------|-----------|---------|
-| `current-state` | ~200KB | /api/sync | /api/state |
-| `references` | ~50-100KB | /api/sync | /api/references |
-| `sessions` | ~500KB | /api/session | /api/state |
-| `events` | ~100KB | /api/event | /api/state |
-| `report-index` | ~5KB | /api/reports | /api/reports |
-| `report:{id}` | ~20KB each | /api/reports | /api/report/:id |
-
-### 6. Client-Side Data Loading
-
-The client already has `refData` (shell.js line 405) fetched lazily from `/api/references`. The v3.0 change:
-
-```javascript
-// Currently (line 3901):
-refData ? Promise.resolve(null) : fetch('/api/references').catch(function() { return null; })
-
-// The structure changes from:
-//   { sources: [...] }  (currently empty/unpopulated)
-// To:
-//   { files: { "path": { references: [...], sorry_references: [...] } }, stats: {...} }
+```html
+<div id="paper-modal" class="modal-overlay" role="dialog" aria-modal="true"
+     onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="max-width:900px;position:relative">
+    <!-- Sticky header with title + close -->
+    <div class="paper-header" style="position:sticky;top:0;z-index:2;background:var(--bg1)">
+      <div id="paper-title" style="font-size:16px;color:var(--amber);font-weight:700"></div>
+      <div id="paper-status" style="font-size:11px;color:var(--text2);margin-top:4px"></div>
+      <button class="modal-close" aria-label="Close"
+              onclick="closeModal('paper-modal')">&times;</button>
+    </div>
+    <!-- Paper content -->
+    <div class="modal-body paper-body" id="paper-body"
+         style="font-size:13px;line-height:1.8;white-space:normal">
+      Loading...
+    </div>
+  </div>
+</div>
 ```
 
-The `renderDetail()` function matches by file path (already does this for `matchedSources`). The new code would:
+### Scalability Considerations
 
-```javascript
-// In renderDetail(), after existing matchedSources logic:
-var fileRefs = [];
-if (refData && refData.files && n.file) {
-  var fullPath = 'PhysProof/' + n.file;
-  var fileData = refData.files[fullPath];
-  if (fileData && fileData.references) {
-    fileRefs = fileData.references;
-  }
-}
-```
+| Concern | At 20 papers (now) | At 88 papers (full) | At 200 papers (future) |
+|---------|-------------------|--------------------|-----------------------|
+| Generation cost | ~$2, ~10 min | ~$9, ~45 min | ~$20, ~100 min |
+| KV storage (papers) | ~400KB | ~1.8MB | ~4MB |
+| KV storage (index) | ~2KB | ~8KB | ~18KB |
+| Client fetch (single paper) | ~15KB, <100ms | Same | Same |
+| Client fetch (index) | ~2KB, negligible | ~8KB, negligible | ~18KB, ~50ms |
+| KaTeX render time (per paper) | ~100ms | Same | Same |
+| Incremental regen | ~2 papers/session | ~5 papers/session | ~10 papers/session |
+
+No scalability concerns at any foreseeable scale. Individual KV keys keep per-request cost constant.
+
+## Patterns to Follow
+
+### Pattern 1: Content Pipeline (Generate -> Cache -> Sync -> Serve)
+**What:** Same pattern as blueprints and narratives.
+**When:** Any new content type that is expensive to generate but cheap to serve.
+**Key files:** generate-blueprints.py, generate-narratives.py, push-dashboard.sh, routes.js
+
+### Pattern 2: Lazy KaTeX Loading
+**What:** Load KaTeX JS only when first needed (blueprint or paper opens).
+**When:** Any client-side rendering that depends on a large library.
+**Key code:** shell.js lines 3378-3385 (load script, call render on onload)
+
+### Pattern 3: Data-Attribute Binding for Live Overlays
+**What:** HTML elements carry `data-*` attributes that client-side JS uses to apply dynamic state.
+**When:** Content is expensive to regenerate but state changes frequently.
+**Example:** `data-decl="spectral_theorem"` on a theorem div, JS reads sorry-db and adds `.theorem-proved` class.
 
 ## Anti-Patterns to Avoid
 
-### Anti-Pattern 1: Embedding Narrative Generation in the Scanner
-**What:** Running AI text generation during `make end`
-**Why bad:** `make end` should complete in < 60 seconds. AI generation is slow, flaky, and expensive. It blocks the session end pipeline.
-**Instead:** Generate narratives asynchronously. Either: (a) pre-generate and cache when REFERENCES blocks are first written, or (b) generate on the dashboard Worker when a node detail is first opened (with caching in KV). Prefer (a) as a separate `make narratives` command.
+### Anti-Pattern 1: Pre-rendering KaTeX in Papers
+**What:** Running `katex.renderToString()` during generation and storing the rendered HTML.
+**Why bad:** Pre-rendered KaTeX HTML contains `style` attributes and MathML that DOMPurify strips. Storage triples. Any KaTeX version upgrade requires re-rendering all papers.
+**Instead:** Store LaTeX delimiters as plain text, render client-side with auto-render.
 
-### Anti-Pattern 2: Storing References in sorry-db Nodes
-**What:** Adding reference data into the `nodes[]` array in `.sorry-db`
-**Why bad:** `.sorry-db` is already the largest payload (~200KB). Nodes already have `ref` + `links[]` + `body` from @dashboard blocks. Adding full reference data duplicates information and risks hitting the 5MB curl guard.
-**Instead:** Keep `.references-db` as a separate file with its own KV key. The client joins them by file path at render time.
+### Anti-Pattern 2: Running AI Generation in `make end`
+**What:** Generating papers as part of the session close-out pipeline.
+**Why bad:** `make end` must complete in < 60 seconds. Paper generation for all changed files could take 5-30 minutes and costs money. A Claude API failure would block the commit pipeline.
+**Instead:** `make papers` is a separate command. `make regenerate` includes it. `make end` does not.
 
-### Anti-Pattern 3: Complex Comment Block Parsing
-**What:** Inventing a DSL more complex than key-value pairs
-**Why bad:** Lean comments are fragile to parse. Complex grammars create maintenance burden and confuse contributors.
-**Instead:** Keep it simple: `TYPE: title`, then indented `key: value` lines. No nested structures. No inline markup. The `relevance:` field is plain text.
+### Anti-Pattern 3: Aggregated Paper KV Key
+**What:** Storing all papers in a single `papers` KV value.
+**Why bad:** 88 papers at 15-30KB each = 1.3-2.6MB. Every paper fetch loads the entire corpus. Any paper update rewrites the entire key.
+**Instead:** Individual keys: `paper:<path>` per paper, `paper-index` for lightweight metadata.
 
-### Anti-Pattern 4: Blocking Pipeline on Scanner Failure
-**What:** Failing `make end` if reference scanning hits an error
-**Why bad:** Reference scanning is nice-to-have, not critical. A parsing error in one file should never block sorry-scan, git commit, or dashboard sync.
-**Instead:** Wrap scanner in `|| true` (as shown in the pipeline integration). Log warnings but never exit nonzero.
-
-## Scalability Considerations
-
-| Concern | At 50 files (now) | At 200 files | At 500 files |
-|---------|-------------------|-------------|-------------|
-| Scanner time | < 1s | < 3s | < 5s (just regex + file I/O) |
-| .references-db size | ~30KB | ~100KB | ~250KB |
-| KV "references" key | ~30KB | ~100KB | ~250KB (well within 25MB KV limit) |
-| Client fetch time | Negligible | ~50ms | ~100ms |
-| Detail panel rendering | Instant | Instant | May need lazy render for 20+ refs |
-
-## Build Order (Suggested Phase Structure)
-
-Given dependencies between components:
-
-```
-Phase 1: Format + Scanner (no dashboard changes needed)
-  1. Define REFERENCES block format
-  2. Write scan-references.py
-  3. Add a few REFERENCES blocks to key files as examples
-  4. Integrate into end-session.sh
-
-Phase 2: Pipeline + KV (backend plumbing)
-  5. Modify push-dashboard.sh to include .references-db
-  6. Modify /api/sync to store references in KV
-  7. Verify /api/references returns correct data
-
-Phase 3: Dashboard Rendering (frontend)
-  8. Modify renderDetail() to show structured references
-  9. Add type badges and auto-linking
-  10. Style for mobile/responsive
-
-Phase 4: Narrative Generation (optional, deferred)
-  11. Write generate-narratives.py
-  12. Add narrative text to detail panel
-  13. Caching strategy for generated narratives
-```
-
-This order ensures each phase can be tested independently. Phase 1 can ship without any dashboard changes. Phase 2 needs Phase 1. Phase 3 needs Phase 2. Phase 4 is fully optional.
+### Anti-Pattern 4: Markdown Storage for Papers
+**What:** Storing papers as Markdown with embedded LaTeX, running through renderMd().
+**Why bad:** Markdown parsers mangle LaTeX delimiters (`_` for subscripts conflicts with `_` for emphasis). The existing `renderMd()` function would corrupt every equation.
+**Instead:** Store as HTML. The AI generates structured HTML directly. No Markdown involved.
 
 ## Sources
 
-- Existing codebase analysis: `dashboard/src/api/routes.js` (lines 132-135, /api/references endpoint)
-- Existing codebase analysis: `dashboard/src/html/shell.js` (lines 2525-2590, reference rendering in detail panel)
-- Existing codebase analysis: `scripts/sorry-scan.sh` (lines 306-309, REFERENCE extraction from sorry comments)
-- Existing codebase analysis: `scripts/end-session.sh` (11-step pipeline)
-- Existing codebase analysis: `scripts/push-dashboard.sh` (sync payload construction)
-- Existing data: 159 `-- REFERENCE:` comments across 47 files, 651 typed links in 83 @dashboard blocks
-- Confidence: **HIGH** -- all findings are from direct source code analysis, no external dependencies
+- PhysProof `dashboard/src/html/shell.js` -- blueprint/narrative rendering patterns, KaTeX integration (first-party)
+- PhysProof `dashboard/src/api/routes.js` -- API endpoint patterns, KV storage patterns (first-party)
+- PhysProof `scripts/generate-blueprints.py` -- Lean-to-LaTeX conversion, blueprint HTML generation (first-party)
+- PhysProof `scripts/generate-narratives.py` -- Claude CLI calling pattern, caching, retry logic (first-party)
+- PhysProof `dashboard/src/styles/base.js` -- existing .bp-* CSS classes (first-party)
+- [KaTeX auto-render extension](https://katex.org/docs/autorender.html) -- delimiter scanning approach (HIGH confidence)
+- [CSS Counters -- MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Counter_styles/Using_counters) -- theorem numbering (HIGH confidence)
+- [DOMPurify + KaTeX interaction](https://github.com/cure53/DOMPurify/issues/673) -- sanitization ordering (HIGH confidence)
