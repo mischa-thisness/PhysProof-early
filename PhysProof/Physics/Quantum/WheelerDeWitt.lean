@@ -193,10 +193,15 @@ theorem potential_at_zero (m : MinisuperspaceWDW) :
 /-- The de Sitter potential has a turning point at a² = 3/Λ (for Λ > 0). -/
 theorem deSitter_turning_point (Λ : ℝ) (hΛ : 0 < Λ) :
     deSitterPotential Λ (Real.sqrt (3 / Λ)) = 0 := by
-  sorry
-  -- SORRY STATUS: de Sitter turning point
-  -- DIFFICULTY: Medium (algebra + Real.sqrt properties)
-  -- STRATEGY: Expand deSitterPotential, substitute a² = 3/Λ
-  --   a² - (Λ/3) a⁴ = (3/Λ) - (Λ/3)(3/Λ)² = (3/Λ) - (3/Λ) = 0
+  have h3Λ : (0 : ℝ) ≤ 3 / Λ := div_nonneg (by norm_num) (le_of_lt hΛ)
+  simp only [deSitterPotential]
+  have hsq : Real.sqrt (3 / Λ) ^ 2 = 3 / Λ := Real.sq_sqrt h3Λ
+  have hpow4 : Real.sqrt (3 / Λ) ^ 4 = (3 / Λ) ^ 2 := by
+    calc Real.sqrt (3 / Λ) ^ 4
+        = (Real.sqrt (3 / Λ) ^ 2) ^ 2 := by ring
+      _ = (3 / Λ) ^ 2 := by rw [hsq]
+  rw [hsq, hpow4]
+  field_simp
+  ring
 
 end PhysProof.WheelerDeWitt
