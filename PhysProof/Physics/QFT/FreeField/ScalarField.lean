@@ -56,19 +56,23 @@ analysis of the free Hamiltonian.
 5. **Hamiltonian:** H = integral omega_p a^dagger(p) a(p) d^3p / (2 pi)^3.
    Spectrum: sigma(H) = {0} union [m, infinity). Mass gap = m.
 
-## Main theorems (all sorry'd)
+## Main theorems
 
-- `freeScalarField`           : WightmanTheory construction
-- `freeScalarField_massGap`   : the mass gap equals m
-- `freeScalarField_twoPoint`  : 2-point function = Pauli-Jordan propagator
+- `freeScalarField`           : WightmanTheory construction (sorry'd fields within)
+- `freeScalarField_isWightman` : PROVED (modulo massShellRestriction_nonzero)
+- `freeScalarField_massGap`   : the mass gap equals m (sorry'd)
+- `freeScalarField_twoPoint`  : 2-point function = Pauli-Jordan propagator (sorry'd)
 
 ## Sorry status
 
 One-particle space instances (NormedAddCommGroup, InnerProductSpace, CompleteSpace)
 are proved via Mathlib's L² instances. The freeScalarField structure has domain_dense,
-vacuum_in_domain, and locality proved. The remaining sorry'd fields
-(separable, poincareRep, vacuum_invariant, energyMomentumOp, spectralCondition)
-require Fock space and Poincare infrastructure not yet built.
+vacuum_in_domain, and vacuum_norm proved. The fieldMap is now the actual Segal field
+φ(f) = a(f̃) + a†(conj f̃) (with sorry'd linearity — map_add'/map_smul' — blocked by
+creation/annihilation linearity on full Fock space due to Classical.dec branching).
+The remaining sorry'd fields (separable, poincareRep, vacuum_invariant,
+energyMomentumOp, spectralCondition, covariance, locality) require Fock space and
+Poincare infrastructure not yet built.
 
 ### On-shell energy infrastructure (SORRY-FREE)
 
@@ -82,10 +86,17 @@ The on-shell energy ω_p = √(‖p‖² + m²) has comprehensive proved propert
 - `onShellEnergy_hasTemperateGrowth` — polynomial bounds on derivatives
 - `multiParticle_energy_bound` — ∑ω(pᵢ) ≥ nm (n-particle energy bound)
 
-### Segal field operator (defined, sorry-free)
+### Segal field operator (sorry-free function, used in fieldMap)
 
 - `segalFieldFn` — the Segal field φ(f)(Ψ) = a(f̃)+a†(star f̃) as a plain function
-  on Fock space. To be promoted to fieldMap once creation/annihilation linearity is proved.
+  on Fock space. Now used as the underlying function of fieldMap (with sorry'd linearity).
+- `segalFieldFn_vacuum` — PROVED: φ(f)|0⟩ = a†(conj f̃)|0⟩ (annihilation kills vacuum).
+
+### Nontriviality (PROVED modulo massShellRestriction_nonzero)
+
+- `massShellRestriction_nonzero` — ∃ f, massShellRestriction m hm f ≠ 0 (sorry'd)
+- `freeScalarField_isWightman` — PROVED: the free scalar field is nontrivial.
+  Uses sector decomposition + ccr_vacuum to show φ(f)Ω ≠ c·Ω for nonzero f̃.
 
 ### Mass shell measure infrastructure (SORRY-FREE)
 
@@ -534,6 +545,12 @@ noncomputable instance (m : ℝ) (hm : 0 < m) :
   unfold OneParticleSpace
   exact inferInstance
 
+noncomputable instance (m : ℝ) (hm : 0 < m) :
+    InvolutiveStar (OneParticleSpace m hm) := by
+  unfold OneParticleSpace
+  exact inferInstance
+
+
 /-! ### Free scalar Fock space -/
 
 /-- The Fock space for the free scalar field:
@@ -708,7 +725,25 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
     --   For n-particle states: p₀ = Σᵢ ω(pᵢ) ≥ nm ≥ 0 and
     --   p₀² - |p⃗|² = (Σω)² - |Σp⃗|² ≥ (nm)² ≥ 0 by Cauchy-Schwarz.
     -- REFERENCE: Streater & Wightman, PCT, Ch. 3
-  fieldMap := fun _ _ => LinearMap.id
+  fieldMap := fun _ f =>
+    { toFun := fun ⟨Ψ, _⟩ => ⟨segalFieldFn m hm f Ψ, Submodule.mem_top⟩
+      map_add' := sorry
+        -- SORRY STATUS: Linearity of Segal field operator (additive)
+        -- DIFFICULTY: Medium
+        -- STRATEGY: Follows from linearity of creation and annihilation on the
+        --   natural domain (finite-particle states). Blocked by the Classical.dec
+        --   branching in BoseFockSpace.creation/annihilation: these are total functions
+        --   defined via dite on Memℓp, and the 0-fallback branch breaks linearity.
+        --   On the natural domain (where Memℓp always holds), both maps are linear.
+        -- REFERENCE: Reed & Simon Vol. II, §X.7
+      map_smul' := sorry
+        -- SORRY STATUS: Linearity of Segal field operator (scalar multiplication)
+        -- DIFFICULTY: Medium (same blocker as map_add')
+        -- STRATEGY: Same approach as map_add'. On the natural domain, creation and
+        --   annihilation are ℂ-linear maps (creationComponent, annihilationComponent
+        --   are LinearMaps on each sector).
+        -- REFERENCE: Reed & Simon Vol. II, §X.7
+    }
   spinRep := fun _ _ _ => 1
     -- Scalar field: trivial spin representation S(A) = 1 for all A in SL(2,C).
     -- FieldIndex = Unit, so the "matrix" is 1x1 with entry 1.
@@ -722,11 +757,55 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
     --   as phi(f) = a(f~) + a^dagger(conj f~) and the Poincare
     --   representation on Fock space.
     -- REFERENCE: Streater & Wightman, PCT, Spin and Statistics, Ch. 3
-  locality := by intros; rfl  -- trivially true since fieldMap is LinearMap.id
+  locality := by sorry
+    -- SORRY STATUS: Locality (microcausality) of the free scalar field
+    -- DIFFICULTY: Medium
+    -- STRATEGY: For spacelike-separated test functions f, g, the smeared
+    --   field operators φ(f) and φ(g) commute. This follows from the CCR
+    --   and the vanishing of the Pauli-Jordan function D(x-y) for spacelike
+    --   separations: [φ(f), φ(g)] = i∫D(x-y)f(x)g(y)dxdy = 0.
+    -- BLOCKED BY: Full CCR (sorry in FockSpace.lean), Pauli-Jordan analysis
+    -- REFERENCE: Streater & Wightman, PCT, Ch. 3, §3.3
   -- SORRY STATUS: Full Wightman theory construction for free scalar
   -- DIFFICULTY: trivial (structure fields), hard (individual sorrys within)
   -- STRATEGY: Construct each axiom from Fock space infrastructure
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7; Glimm & Jaffe Ch. 3
+
+/-- There exists a Schwartz test function whose mass shell restriction is nonzero.
+
+    This is physically obvious: the Fourier transform of a Schwartz function can
+    be any Schwartz function, and the mass shell (a smooth hypersurface in ℝ⁴) has
+    positive measure in the coordinate chart on ℝ³, so the restriction cannot
+    vanish for all f. Formally, this requires exhibiting a specific f ∈ S(ℝ⁴)
+    whose Fourier transform is nonzero on the mass shell.
+
+    **Reference:** Reed & Simon Vol. II, §X.7 -/
+theorem massShellRestriction_nonzero (m : ℝ) (hm : 0 < m) :
+    ∃ f : SchwartzSpace4, massShellRestriction m hm f ≠ 0 := by
+  sorry
+  -- SORRY STATUS: Existence of nonzero mass shell restriction
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Choose f ∈ S(ℝ⁴) with Fourier transform equal to a bump function
+  --   supported in a ball around the point (m, 0, 0, 0) on the mass shell.
+  --   The restriction to the mass shell is then a nonzero bump function
+  --   in L²(ℝ³, dΩ_m), hence nonzero as an L² element.
+  -- BLOCKED BY: Need to construct a specific Schwartz function with prescribed
+  --   Fourier transform support. Alternatively, use density of the Fourier image
+  --   of S(ℝ⁴) restricted to the mass shell in L²(dΩ_m).
+  -- REFERENCE: Reed & Simon Vol. II, §X.7; Folland QFT §4.3
+
+/-- **The segalFieldFn applied to the vacuum equals creation of the
+    conjugate mass shell restriction applied to the vacuum.**
+
+    This follows from annihilation killing the vacuum. -/
+theorem segalFieldFn_vacuum (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+    segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm)) =
+    BoseFockSpace.creation (OneParticleSpace m hm)
+      (star (massShellRestriction m hm f))
+      (BoseFockSpace.vacuum (OneParticleSpace m hm)) := by
+  unfold segalFieldFn
+  rw [BoseFockSpace.vacuum_annihilation]
+  simp [zero_add]
 
 /-- **The free scalar field is a nontrivial Wightman theory.**
 
@@ -736,23 +815,140 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
     f such that φ(f)Ω is not proportional to Ω. Physically, this means the
     field creates genuine single-particle excitations from the vacuum.
 
-    The proof requires showing that `massShellRestriction` is nonzero for some
-    Schwartz function f (i.e., the Fourier transform of f has nonzero restriction
-    to the mass shell), so that φ(f)Ω has a nonzero one-particle component
-    orthogonal to the vacuum.
+    The proof uses the sector decomposition:
+    - φ(f)Ω = a†(conj f̃)Ω lives in sector 1 (one-particle space)
+    - c·Ω lives in sector 0 (vacuum sector)
+    Since these are in different sectors, φ(f)Ω = c·Ω forces c = 0 and
+    then φ(f)Ω = 0, which is false when f̃ ≠ 0 (by the CCR on vacuum:
+    a(g)(a†(g)Ω) = ‖g‖²Ω ≠ 0).
 
     **Reference:** Reed & Simon Vol. II, §X.7; Glimm & Jaffe Ch. 3 -/
 theorem freeScalarField_isWightman (m : ℝ) (hm : 0 < m) :
     (freeScalarField m hm).isNontrivial := by
-  sorry
-  -- SORRY STATUS: The free scalar field is a nontrivial Wightman theory
-  -- DIFFICULTY: Medium — requires showing massShellRestriction is nonzero for some f
-  -- STRATEGY:
-  --   1. Choose f ∈ S(ℝ⁴) with Fourier transform supported near the mass shell
-  --   2. Show massShellRestriction m hm f ≠ 0
-  --   3. Then φ(f)Ω has a nonzero one-particle component, hence ≠ c·Ω
-  -- ESTIMATED EFFORT: 2-4 weeks for experienced Lean4 developer
-  -- REFERENCE: Reed & Simon Vol. II, §X.7; Glimm & Jaffe Ch. 3
+  -- isNontrivial: ∃ alpha f, ¬ ∃ c, fieldMap alpha f vacD = c • vacD
+  obtain ⟨f, hf⟩ := massShellRestriction_nonzero m hm
+  refine ⟨(), f, ?_⟩
+  -- Goal: ¬ ∃ c, fieldMap () f vacD = ⟨c • vacuum, _⟩
+  -- Unfold the let and negation
+  show ¬ ∃ (c : ℂ), (freeScalarField m hm).fieldMap () f
+    ⟨(freeScalarField m hm).vacuum, (freeScalarField m hm).vacuum_in_domain⟩ =
+    ⟨c • (freeScalarField m hm).vacuum,
+      (freeScalarField m hm).commonDomain.smul_mem c (freeScalarField m hm).vacuum_in_domain⟩
+  intro ⟨c, hc⟩
+  -- Extract equality of underlying Fock space elements
+  have heq : segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm)) =
+      c • (BoseFockSpace.vacuum (OneParticleSpace m hm) : ScalarFockSpace m hm) := by
+    have h := Subtype.ext_iff.mp hc
+    exact h
+  -- segalFieldFn on vacuum = creation(star f̃)(vacuum)  (annihilation kills vacuum)
+  rw [segalFieldFn_vacuum] at heq
+  -- Now: creation(star f̃)(vacuum) = c • vacuum
+  set vac := BoseFockSpace.vacuum (OneParticleSpace m hm) with hvac_def
+  set g := star (massShellRestriction m hm f) with hg_def
+  -- Step 1: Show c = 0 by sector comparison.
+  -- Sector 0 of creation(g)(vac) = 0, but sector 0 of c • vac = c • vac₀.
+  -- Since vac₀ ≠ 0, we must have c = 0.
+  have hc_zero : c = 0 := by
+    by_contra hc_ne
+    have h0 : (BoseFockSpace.creation (OneParticleSpace m hm) g vac).1 0 = 0 :=
+      BoseFockSpace.creation_vacuum_component _ _ 0
+    have heq0 : (BoseFockSpace.creation (OneParticleSpace m hm) g vac).1 0 =
+        (c • vac : ScalarFockSpace m hm).1 0 := congr_arg (·.1 0) heq
+    rw [h0] at heq0
+    have hvac0_ne : vac.1 0 ≠ 0 := by
+      intro h_zero
+      have hvac_zero : vac = 0 := by
+        apply Subtype.ext; funext n
+        match n with
+        | 0 => exact h_zero
+        | n + 1 =>
+          change (BoseFockSpace.vacuum (OneParticleSpace m hm)).1 (n + 1) = 0
+          simp only [BoseFockSpace.vacuum]
+          exact lp.single_apply_ne 2 0 _ (by omega)
+      have : ‖vac‖ = 0 := by rw [hvac_zero, norm_zero]
+      linarith [BoseFockSpace.vacuum_norm (OneParticleSpace m hm)]
+    exact hvac0_ne (smul_eq_zero.mp heq0.symm |>.resolve_left hc_ne)
+  -- Step 2: c = 0 so creation(g)(vac) = 0
+  rw [hc_zero, zero_smul] at heq
+  -- Step 3: Use ccr_vacuum to derive g = 0.
+  -- ccr_vacuum: a(g)(a†(g)|0⟩) - a†(g)(a(g)|0⟩) = ⟨g,g⟩|0⟩
+  -- Since a†(g)|0⟩ = 0 (heq) and a(g)|0⟩ = 0 (vacuum_annihilation):
+  -- a(g)(0) - a†(g)(0) = ⟨g,g⟩|0⟩
+  -- 0 - 0 = ⟨g,g⟩|0⟩
+  -- ⟨g,g⟩|0⟩ = 0
+  have hccr := BoseFockSpace.ccr_vacuum (OneParticleSpace m hm) g g
+  rw [heq, BoseFockSpace.vacuum_annihilation, BoseFockSpace.creation_zero,
+      BoseFockSpace.annihilation_zero] at hccr
+  -- hccr : 0 - 0 = ⟨g,g⟩ • vac
+  simp only [sub_zero] at hccr
+  -- hccr : 0 = ⟨g,g⟩ • vac
+  have h_inner_zero : (inner (𝕜 := ℂ) g g : ℂ) = 0 := by
+    by_contra h_ne
+    have hvac_ne : vac ≠ 0 := by
+      intro h; have := congr_arg (‖·‖) h
+      simp only [norm_zero] at this
+      linarith [BoseFockSpace.vacuum_norm (OneParticleSpace m hm)]
+    exact hvac_ne (smul_eq_zero.mp hccr.symm |>.resolve_left h_ne)
+  have hg_zero : g = 0 := inner_self_eq_zero.mp h_inner_zero
+  -- g = star(massShellRestriction) = 0 implies massShellRestriction = 0
+  -- Key: star is injective (since star_star gives involutivity), so star x = 0 → x = 0
+  -- Proof: If star x = star y then star(star x) = star(star y), so x = y.
+  -- Therefore star x = 0 = star 0 implies x = 0... but we need star 0 = 0.
+  -- Alternative: use that massShellRestriction is a Subtype of AEEqFun,
+  -- and star on AEEqFun is involutive. If star x = 0, then x = star(star x) = star 0.
+  -- We just need star (0 : Lp) = 0. For Lp = subtype of AEEqFun:
+  -- 0 has underlying AEEqFun = 0 : α →ₘ[μ] R
+  -- star ⟨0, p⟩ = ⟨star 0, ...⟩. AEEqFun.star uses mk (star ∘ f).
+  -- star (0 : AEEqFun) has coeFn ≈ star ∘ 0 = 0 a.e.
+  -- So star 0 =ᵃᵉ 0, hence they're equal as AEEqFun elements.
+  -- In Lean: this should be provable via ext/MeasureTheory.AEEqFun.coeFn_mk
+  apply hf
+  have hstar_zero : star (massShellRestriction m hm f) = 0 := hg_def ▸ hg_zero
+  -- star is injective (involutive → injective): star x = star y → x = y
+  -- star (massShellRestriction) = 0 = star (star 0) (since star(star 0) = 0 by star_star)
+  -- Wait, we need star 0 = 0. Let's use a Subtype argument.
+  -- For Lp, star is defined via the star on the underlying AEEqFun.
+  -- star (0 : Lp) = ⟨star (0 : AEEqFun), _⟩
+  -- star (0 : AEEqFun) = star 0 in AEEqFun, which maps to the ae-class of star ∘ 0 = 0
+  -- Actually, the simplest: use Function.Involutive.injective from star_star
+  have star_inj : Function.Injective (star : OneParticleSpace m hm → OneParticleSpace m hm) :=
+    (InvolutiveStar.star_involutive (R := OneParticleSpace m hm)).injective
+  -- star (massShellRestriction) = 0. We need star 0 = 0.
+  -- Key trick: star(star(0)) = 0 (by star_star). So star is a fixed point
+  -- if star(0) = 0, which follows from: 0 = star(star(0)).
+  -- In other words, star(0) = star(star(star(0))) = star(0), which is a tautology.
+  -- But we need star(0) = 0, not star(0) = star(0).
+  -- Another approach: if massShellRestriction = star(star(massShellRestriction)) = star(0),
+  -- then either star(0) = 0 (and we're done) or star(0) ≠ 0 (but then
+  -- massShellRestriction = star(0) ≠ 0, contradiction with hf_zero conclusion).
+  -- But we're IN a proof by contradiction (apply hf) so we want to show
+  -- massShellRestriction = 0.
+  -- Let's just compute: x = star(star x) and star x = 0,
+  -- so x = star 0 = star(star(star 0)) = star 0... still circular.
+  --
+  -- The REAL solution: star on Lp is Subtype.map star on AEEqFun.
+  -- star on AEEqFun preserves 0 because AEEqFun.instStar uses map (starRingEnd R),
+  -- and (starRingEnd R) is an AddEquiv mapping 0 to 0.
+  -- Let's just unfold.
+  have h_star_zero : (star (0 : OneParticleSpace m hm)) = 0 := by
+    -- star 0 =ᵃᵉ star ∘ 0 =ᵃᵉ 0, hence star 0 = 0 in Lp
+    -- Use Lp.ext_iff: two Lp elements are equal iff their coeFn's are ae-equal
+    show star (0 : MeasureTheory.Lp ℂ 2 (massShellMeasure m hm)) = 0
+    rw [MeasureTheory.Lp.ext_iff]
+    have h1 := MeasureTheory.Lp.coeFn_star (0 : MeasureTheory.Lp ℂ 2 (massShellMeasure m hm))
+    have h2 := MeasureTheory.Lp.coeFn_zero ℂ 2 (massShellMeasure m hm)
+    -- h1: ⇑(star 0) =ᵃᵉ[μ] star ⇑0
+    -- h2: ⇑(0 : Lp ℂ 2 μ) =ᵃᵉ[μ] 0
+    exact h1.trans (h2.mono fun x hx => by
+      -- Goal: star (↑↑0) x = ↑↑0 x
+      -- i.e., (star (coeFn 0)) x = (coeFn 0) x
+      -- hx: (coeFn 0) x = 0
+      -- Use Pi.star_apply: star f x = star (f x)
+      simp only [Pi.star_apply, hx, star_zero, Pi.zero_apply])
+  calc massShellRestriction m hm f
+      = star (star (massShellRestriction m hm f)) := (star_star _).symm
+    _ = star (0 : OneParticleSpace m hm) := by rw [hstar_zero]
+    _ = 0 := h_star_zero
 
 /-- **The free scalar field has mass gap m.**
 
