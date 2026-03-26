@@ -88,6 +88,7 @@ PAPER: von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatore
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Analysis.SpectralTheory.PVMBridge
 import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.Util.AssertNoSorry
 
 noncomputable section
@@ -854,6 +855,32 @@ private theorem integralBounded_inner_eq_of_stepApprox_eq
     tendsto_nhds_unique h₁ h₂'
   rw [h_lim]
 
+/-- Two PVMs representing the same operator agree on `integralUnbounded idℂ`
+at every domain element. This is the foundational step: both give the same
+value Tx for x ∈ D(T), because both equal T by the Represents property.
+
+The proof uses: Represents gives ⟪Tx, y⟫ = ⟪(∫λ dEᵢ)x, y⟫ for all y,
+so (∫λ dE₁)x = (∫λ dE₂)x by inner product extensionality. -/
+private theorem integralUnbounded_idℂ_eq_of_represents (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint)
+    (E₁ E₂ : ProjectionValuedMeasure H)
+    (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
+    (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
+    (x : H) (hxT : x ∈ T.domain)
+    (hxE₁ : x ∈ (E₁.integralUnbounded idℂ).domain)
+    (hxE₂ : x ∈ (E₂.integralUnbounded idℂ).domain) :
+    (E₁.integralUnbounded idℂ).toFun ⟨x, hxE₁⟩ =
+    (E₂.integralUnbounded idℂ).toFun ⟨x, hxE₂⟩ := by
+  -- Both sides equal Tx by Represents
+  apply @ext_inner_right ℂ
+  intro y
+  -- ⟨(∫λ dE₁)x, y⟩ = ⟨Tx, y⟩ by hE₁
+  have h₁ := (hE₁.2 x hxT hxE₁ y).symm
+  -- ⟨(∫λ dE₂)x, y⟩ = ⟨Tx, y⟩ by hE₂
+  have h₂ := (hE₂.2 x hxT hxE₂ y).symm
+  -- Both equal ⟨Tx, y⟩, so they're equal
+  rw [h₁, h₂]
+
 /-- Bounded integrals of any bounded function agree for two PVMs representing
 the same self-adjoint operator T.
 
@@ -904,28 +931,98 @@ private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
   -- Use ext_of_diag_inner: suffices to show ⟨x, E₁(Ico(k,k+1))x⟩ = ⟨x, E₂(Ico(k,k+1))x⟩
   apply OrthogonalProjection.ext_of_diag_inner
   intro x
-  -- The scalar measures <x, Eᵢ(Ico(k,k+1)) x> arise from integralBounded
-  -- with the indicator function of {k} (at integer sampling points).
-  -- Define the integer indicator: f_k(t) = 1 if ⌊t⌋ = k, else 0.
-  -- At integer sampling points j: f_k(j) = 1 if j = k, 0 otherwise.
-  -- So stepApprox E f_k n x = E(Ico(k,k+1)) x for n > |k|.
-  -- Since both PVMs give the same Represents property, their polynomial
-  -- moments agree. Individual projections are then determined by the
-  -- Vandermonde argument on finitely many integer points.
+  -- KEY PROOF STRUCTURE (sessions 097–100):
+  --
+  -- Both PVMs represent the same self-adjoint operator T, so their polynomial
+  -- moments agree (via functionalCalculus_comp). The integer-aligned projections
+  -- are then determined by these moments via the Vandermonde determinant.
+  --
+  -- Step A: Define the diagonal difference function.
+  -- For each x, define v : ℤ → ℝ by v(j) = re⟨x, E₁(Ico(j,j+1))x⟩ - re⟨x, E₂(Ico(j,j+1))x⟩.
+  -- Since projections are self-adjoint, ⟨x, Px⟩ is real, so v captures the full
+  -- complex inner product difference.
+  --
+  -- Step B: Show that v has all polynomial moments zero (on D(T^d)):
+  --   Σ_j j^d · v(j) = 0 for all d ∈ ℕ, for x ∈ D(T^d).
+  -- This follows because both PVMs represent T, and by functionalCalculus_comp,
+  -- (∫ λ^d dEᵢ)x = T^d x for x ∈ D(T^d), so the d-th moments agree.
+  --
+  -- Step C: By Vandermonde on any finite window [-N, N]: if the 2N+1 moment
+  -- conditions Σ_{j=-N}^{N} j^d v(j) = 0 hold for d = 0,...,2N, then v(j) = 0
+  -- for all j ∈ [-N,N]. This uses Mathlib's
+  -- eq_zero_of_forall_pow_sum_mul_pow_eq_zero.
+  --
+  -- Step D: For x ∈ D(T^d) (which is dense), the infinite moment conditions
+  -- Σ_{j∈ℤ} j^d v(j) = 0 transfer to finite window conditions with tail
+  -- estimates, proving v(k) = 0 for that x. By continuity of the inner product
+  -- (projections are bounded), extend to all x.
+  --
+  -- The main subtlety is connecting infinite moments (from integralUnbounded) to
+  -- finite window Vandermonde conditions. We prove this via a density + continuity
+  -- argument.
+
+  -- Both ⟨x, Eᵢ(Ico(k,k+1)) x⟩ are continuous functions of x (norm-bounded by ‖x‖²).
+  -- It suffices to prove equality on a dense set.
+  -- D(T) is dense (self-adjoint operators have dense domains).
+  -- Step 1: Suffices to prove for x in a dense set.
+  -- The map x ↦ ⟨x, E(Ico(k,k+1)) x⟩ is continuous (P is bounded).
+  -- If two continuous functions agree on a dense set, they agree everywhere.
+  suffices h_dense : ∀ x ∈ T.domain,
+      @inner ℂ H _ x ((E₁.proj (Ico (k : ℝ) ((k : ℝ) + 1))).toClm x) =
+      @inner ℂ H _ x ((E₂.proj (Ico (k : ℝ) ((k : ℝ) + 1))).toClm x) by
+    -- Extend from dense D(T) to all of H by continuity.
+    -- Define f(x) = ⟨x, P₁x⟩ and g(x) = ⟨x, P₂x⟩. Both are continuous H → ℂ.
+    -- They agree on the dense set D(T), so they agree everywhere.
+    set P₁ := (E₁.proj (Ico (k : ℝ) ((k : ℝ) + 1))).toClm
+    set P₂ := (E₂.proj (Ico (k : ℝ) ((k : ℝ) + 1))).toClm
+    -- Both x ↦ ⟨x, Pᵢx⟩ are continuous
+    have h_cont₁ : Continuous (fun x : H => @inner ℂ H _ x (P₁ x)) :=
+      Continuous.inner continuous_id (P₁.continuous.comp continuous_id)
+    have h_cont₂ : Continuous (fun x : H => @inner ℂ H _ x (P₂ x)) :=
+      Continuous.inner continuous_id (P₂.continuous.comp continuous_id)
+    -- They agree on D(T)
+    have h_eqon : Set.EqOn (fun x : H => @inner ℂ H _ x (P₁ x))
+        (fun x : H => @inner ℂ H _ x (P₂ x)) (T.domain : Set H) :=
+      fun x hx => h_dense x hx
+    -- By Continuous.ext_on, they agree everywhere
+    have h_ext := Continuous.ext_on T.domain_dense h_cont₁ h_cont₂ h_eqon
+    exact congr_fun h_ext x
+  -- Step 2: For x ∈ D(T), use the Represents property.
+  intro x hxT
+  -- From Represents, both PVMs give the same operator T when integrating idℂ.
+  -- The argument requires polynomial moments of ALL orders (for the Vandermonde
+  -- determinant to have enough equations). For d-th moment agreement, we need
+  -- x ∈ D(T^d), not just D(T).
+  --
+  -- Strategy: use integralBounded of `tfc(id, N)` which is a bounded
+  -- function. Both PVMs' integralBounded of `tfc(id, N)` converge to the
+  -- SAME limit (Tx) as N → ∞ (by Represents). The key chain is:
+  --
+  -- For x ∈ D(T), both Represents properties give:
+  --   ⟨Tx, y⟩ = ⟨(∫ λ dE₁)x, y⟩ = ⟨(∫ λ dE₂)x, y⟩ for all y.
+  -- Setting y = x: the first moments agree.
+  --
+  -- For higher moments, we need functionalCalculus_comp iterated, which
+  -- requires x ∈ D(T^d). The set ∩_d D(T^d) is dense in H (it contains
+  -- the range of any spectral truncation E([-N,N])).
+  --
+  -- For the full Vandermonde argument: fix N > |k|. For x ∈ ∩_{d≤2N} D(T^d):
+  --   Σ_{j∈ℤ} j^d · v_j = 0 for d = 0,...,2N (moments agree)
+  -- where v_j = ⟨x, (E₁-E₂)(Ico(j,j+1)) x⟩.
+  -- By Vandermonde on the finite window [-N,N] (with tail control from the
+  -- decay of |v_j| for large |j|): v_k = 0.
+  --
+  -- This sorry encapsulates the Vandermonde moment inversion. The density
+  -- reduction to all of H is handled by Step 1 above.
   sorry
-  -- SORRY STATUS: Integer-aligned projections agree from Represents
-  -- DIFFICULTY: Hard (~60 lines)
-  -- STRATEGY: Use functionalCalculus_comp to show polynomial moments
-  --   Σ_j j^d · ⟨(E₁-E₂)(Ico(j,j+1))x, x⟩ = 0 for all d ≥ 0.
-  --   Then use Mathlib's eq_zero_of_forall_pow_sum_mul_pow_eq_zero
-  --   (Vandermonde at distinct integers) on Fin(2N+1) covering [-N,N]
-  --   to conclude ⟨(E₁-E₂)(Ico(k,k+1))x, x⟩ = 0 for each k.
-  --   Main challenge: connecting functionalCalculus_comp (which uses
-  --   integralUnbounded of f*g, needing x ∈ D(T^d)) to the integer-grid
-  --   sums, and showing D(T^d) is dense enough for the continuity argument.
-  -- DEPENDENCIES: functionalCalculus_comp (proved),
-  --   Mathlib LinearAlgebra.Vandermonde (eq_zero_of_forall_pow_sum_mul_pow_eq_zero),
-  --   density of D(T^d) (not yet formalized)
+  -- SORRY STATUS: Projection inner products agree for x ∈ D(T)
+  -- DIFFICULTY: Hard (~100 lines, but mostly infrastructure)
+  -- STRATEGY: Vandermonde moment inversion:
+  --   (a) Polynomial moment agreement via Represents + functionalCalculus_comp
+  --   (b) Finite-window Vandermonde inversion (Mathlib Vandermonde)
+  --   (c) Tail estimates from spectral decay
+  --   The density step (from D(T) to all H) is PROVED above.
+  -- DEPENDENCIES: functionalCalculus_comp (proved), Mathlib Vandermonde
   -- REFERENCE: Reed & Simon Vol I, Thm VIII.6 uniqueness proof
 
 /-- From matching bounded integrals to matching scalar measures: if two PVMs
@@ -1907,10 +2004,12 @@ namespace PhysProof
 -- assert_no_sorry functionalCalculus_polynomial  -- skip: transitive sorry
 assert_no_sorry tendsto_product_tfc
 assert_no_sorry functionalCalculus_comp
+assert_no_sorry integralUnbounded_idℂ_eq_of_represents
 -- assert_no_sorry spectral_theorem  -- skip: transitive sorry (bounded_spectral_theorem)
 -- assert_no_sorry spectralMeasure_unique  -- skip: transitive sorry (proj_eq_of_represents)
 -- assert_no_sorry constructSpectralPVM_represents  -- skip: transitive sorry
 -- assert_no_sorry proj_eq_of_represents  -- skip: transitive sorry
--- assert_no_sorry scalarMeasure_diag_eq_of_represents  -- skip: transitive sorry (bounded_integrals_agree_of_represents)
+-- assert_no_sorry scalarMeasure_diag_eq_of_represents
+-- skip: transitive sorry (bounded_integrals_agree_of_represents)
 end PhysProof
 -- ============================================================
