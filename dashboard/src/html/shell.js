@@ -7,6 +7,7 @@ import { LIVE_CSS } from '../styles/live.js';
 import { LEARN_CSS } from '../styles/learn.js';
 import { COMPONENT_CSS } from '../styles/components.js';
 import { ANIMATION_CSS } from '../styles/animations.js';
+import { PAPER_CSS } from '../styles/paper.js';
 import { LOGO_SVG, ALFFA_SVG } from '../lib/svg-assets.js';
 
 // HTML head section (before <style> tag)
@@ -32,6 +33,7 @@ const HTML_HEAD = `<!DOCTYPE html>
 <link rel="preload" href="/fonts/jetbrains-mono-v21-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman" media="print" onload="this.media='all'">
 `;
 
 // HTML body, modals, client-side JavaScript, and closing tags (lines 1550-5315 of original)
@@ -104,6 +106,14 @@ const HTML_BODY = `
     <button class="modal-close" aria-label="Close" onclick="closeModal('blueprint-modal')">&times;</button>
     <div id="blueprint-title" style="font-size:14px;color:var(--amber);font-weight:600;margin-bottom:12px"></div>
     <div class="modal-body" id="blueprint-body" style="font-size:12px;line-height:1.6">Loading...</div>
+  </div>
+</div>
+
+<div id="paper-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="max-width:900px;position:relative">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('paper-modal')">&times;</button>
+    <div id="paper-title" style="font-size:14px;color:var(--amber);font-weight:600;margin-bottom:12px"></div>
+    <div class="modal-body paper-body" id="paper-body" style="font-size:14px;line-height:1.8;white-space:normal">Loading...</div>
   </div>
 </div>
 
@@ -5283,6 +5293,7 @@ export function buildSpaHtml(opts) {
     + LIVE_CSS + '\n'
     + COMPONENT_CSS + '\n'
     + LEARN_CSS + '\n'
+    + PAPER_CSS + '\n'
     + '</style>\n'
     + '</head>\n'
     + HTML_BODY;
