@@ -89,6 +89,7 @@ merely empirical, not formal.
 
 import PhysProof.Foundations.ItFromBit.GapDetector
 import Mathlib.Util.AssertNoSorry
+import Mathlib.Tactic.IntervalCases
 
 /- REFERENCES
 TEXTBOOK: Hoare 1969 / Floyd-Hoare Logic
@@ -1107,6 +1108,235 @@ private theorem dm2_loop_correct (n : Nat) (hn : n ≤ 255) (q : UInt8)
         simp [UInt8.toNat_add, UInt8.toNat_ofNat]; omega
       rw [hmod, hadd]
 
+/-! ### 5.0. UInt8 bit manipulation helpers for bitmap proofs -/
+
+/-- AND distributes over OR for UInt8, via BitVec.and_or_distrib_right. -/
+private theorem uint8_and_or_distrib (x y z : UInt8) :
+    (x ||| y) &&& z = (x &&& z) ||| (y &&& z) := by
+  apply UInt8.eq_of_toBitVec_eq
+  rw [UInt8.toBitVec_and, UInt8.toBitVec_or, UInt8.toBitVec_or,
+      UInt8.toBitVec_and, UInt8.toBitVec_and]
+  exact BitVec.and_or_distrib_right
+
+/-- Shift-right distributes over OR for UInt8. -/
+private theorem uint8_shr_or (x y n : UInt8) :
+    (x ||| y) >>> n = (x >>> n) ||| (y >>> n) := by
+  apply UInt8.eq_of_toBitVec_eq
+  rw [UInt8.toBitVec_shiftRight, UInt8.toBitVec_or, UInt8.toBitVec_or,
+      UInt8.toBitVec_shiftRight, UInt8.toBitVec_shiftRight]
+  apply BitVec.eq_of_getLsbD_eq
+  intro i hi; simp [BitVec.getLsbD_ushiftRight, BitVec.getLsbD_or]
+
+/-- OR with zero is identity for UInt8. -/
+private theorem uint8_or_zero' (x : UInt8) : x ||| 0 = x := by
+  apply UInt8.eq_of_toBitVec_eq; rw [UInt8.toBitVec_or]; exact BitVec.or_zero
+
+/-- `(x ||| 1) &&& 1 = 1` — OR with 1 always sets bit 0 (absorption). -/
+private theorem uint8_or_one_and_one (x : UInt8) : (x ||| 1) &&& 1 = 1 := by
+  apply UInt8.eq_of_toBitVec_eq
+  rw [UInt8.toBitVec_and, UInt8.toBitVec_or]
+  apply BitVec.eq_of_getLsbD_eq
+  intro i hi
+  simp only [BitVec.getLsbD_and, BitVec.getLsbD_or]
+  cases (UInt8.toBitVec 1).getLsbD i <;> simp
+
+/-- `(x &&& 1) ||| 1 = 1` — bit 0 of x doesn't matter when OR'd with 1. -/
+private theorem uint8_and1_or_one (x : UInt8) : (x &&& 1) ||| 1 = 1 := by
+  apply UInt8.eq_of_toBitVec_eq
+  rw [UInt8.toBitVec_or, UInt8.toBitVec_and]
+  apply BitVec.eq_of_getLsbD_eq
+  intro i hi
+  simp [BitVec.getLsbD_or, BitVec.getLsbD_and]
+
+/-- If `y ≠ 0` then `x ||| y ≠ 0` (OR preserves nonzero-ness). -/
+private theorem uint8_or_ne_zero_right (x y : UInt8) (hy : y ≠ 0) : x ||| y ≠ 0 := by
+  intro h; apply hy; apply UInt8.eq_of_toBitVec_eq
+  exact (BitVec.or_eq_zero_iff.mp (by rw [← UInt8.toBitVec_or]; exact congrArg _ h)).2
+
+/-- For `0 < n < 8`: shifting 1 left by `n` then AND with 1 gives 0 (bit 0 is clear). -/
+private theorem shift_one_and_one_zero' (n : Nat) (hn : 0 < n) (hn8 : n < 8) :
+    ((1 : UInt8) <<< n.toUInt8) &&& 1 = 0 := by
+  interval_cases n <;> native_decide
+
+/-- For `n < 8` and `n ≠ 1`: `((1 <<< n) >>> 1) &&& 1 = 0` (bit 1 unaffected). -/
+private theorem shift_shr1_and1_zero' (n : Nat) (hn : n < 8) (hn1 : n ≠ 1) :
+    (((1 : UInt8) <<< n.toUInt8) >>> (1 : UInt8)) &&& 1 = 0 := by
+  interval_cases n <;> simp_all <;> native_decide
+
+/-- For `n < 2`: `(1 <<< n) >>> 2 = 0` (bits 0-1 vanish under right-shift by 2). -/
+private theorem shift_shr2_zero' (n : Nat) (hn : n < 2) :
+    ((1 : UInt8) <<< n.toUInt8) >>> (2 : UInt8) = 0 := by
+  interval_cases n <;> native_decide
+
+/-- For `2 ≤ n < 8`: `(1 <<< n) >>> 2 ≠ 0` (some bit survives right-shift by 2). -/
+private theorem shift_shr2_ne_zero' (n : Nat) (hn2 : 2 ≤ n) (hn8 : n < 8) :
+    ((1 : UInt8) <<< n.toUInt8) >>> (2 : UInt8) ≠ 0 := by
+  interval_cases n <;> native_decide
+
+/-- For `n < 8`: `1 <<< n ≠ 0` (a single set bit is always nonzero in UInt8). -/
+private theorem shift_one_ne_zero' (n : Nat) (hn : n < 8) :
+    ((1 : UInt8) <<< n.toUInt8) ≠ 0 := by
+  interval_cases n <;> native_decide
+
+/-! #### Foldl invariants for the bitmap byte computation
+
+The bitmap encoding computes each byte via `spec.foldl f 0` where
+`f acc level = if level / 8 == byteIdx then acc ||| (1 <<< (level % 8).toUInt8) else acc`.
+The following invariants extract bit-level information from the folded result. -/
+
+/-- **Foldl invariant for bit 0**: `(foldl f acc spec) &&& 1 = if 0 ∈ spec then 1 else acc &&& 1`.
+Only level 0 can set bit 0 (since `1 <<< 0 = 1`); all other levels set higher bits. -/
+private theorem bitmap_foldl_and1 (spec : List Nat) (acc : UInt8) :
+    (spec.foldl (fun (a : UInt8) (level : Nat) =>
+      if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8)
+      else a) acc) &&& 1 =
+    if spec.contains 0 then 1 else acc &&& 1 := by
+  induction spec generalizing acc with
+  | nil => simp
+  | cons hd tl ih =>
+    simp only [List.foldl]; rw [ih]
+    by_cases hd0 : hd = 0
+    · subst hd0
+      rw [show (0 / 8 == 0) = true from by decide, if_pos rfl,
+          show ((0 : Nat) % 8).toUInt8 = (0 : UInt8) from by decide,
+          show (1 : UInt8) <<< (0 : UInt8) = 1 from by decide,
+          show ((0 : Nat) :: tl).contains 0 = true from by
+            rw [List.contains_cons]; simp [BEq.beq],
+          if_pos rfl]
+      split <;> first | rfl | exact uint8_or_one_and_one acc
+    · rw [show (hd :: tl).contains 0 = tl.contains 0 from by
+        rw [List.contains_cons]; simp [BEq.beq, decide_eq_true_eq]; omega]
+      congr 1
+      by_cases hdiv : (hd / 8 == 0) = true
+      · rw [if_pos hdiv]
+        have hlt8 : hd < 8 := by rw [beq_iff_eq] at hdiv; omega
+        rw [uint8_and_or_distrib,
+            show hd % 8 = hd from Nat.mod_eq_of_lt hlt8,
+            shift_one_and_one_zero' hd (by omega) hlt8,
+            uint8_or_zero']
+      · rw [if_neg hdiv]
+
+/-- **Foldl invariant for bit 1**: `((foldl f acc spec) >>> 1) &&& 1 = if 1 ∈ spec then 1 else (acc >>> 1) &&& 1`.
+Only level 1 sets bit 1 (`1 <<< 1 = 2`); levels 0, 2-7 leave bit 1 unchanged. -/
+private theorem bitmap_foldl_shr1_and1 (spec : List Nat) (acc : UInt8) :
+    ((spec.foldl (fun (a : UInt8) (level : Nat) =>
+      if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8)
+      else a) acc) >>> (1 : UInt8)) &&& 1 =
+    if spec.contains 1 then 1 else (acc >>> (1 : UInt8)) &&& 1 := by
+  induction spec generalizing acc with
+  | nil => simp
+  | cons hd tl ih =>
+    simp only [List.foldl]; rw [ih]
+    by_cases hd1 : hd = 1
+    · subst hd1
+      rw [show (1 / 8 == 0) = true from by decide, if_pos rfl,
+          show ((1 : Nat) % 8).toUInt8 = (1 : UInt8) from by decide,
+          show ((1 : Nat) :: tl).contains 1 = true from by
+            rw [List.contains_cons]; simp [BEq.beq],
+          if_pos rfl]
+      split
+      · rfl
+      · rw [uint8_shr_or, uint8_and_or_distrib,
+            show (((1 : UInt8) <<< (1 : UInt8)) >>> (1 : UInt8)) &&& 1 = 1 from by native_decide]
+        exact uint8_and1_or_one (acc >>> 1)
+    · rw [show (hd :: tl).contains 1 = tl.contains 1 from by
+        rw [List.contains_cons]; simp [BEq.beq, decide_eq_true_eq]; omega]
+      congr 1
+      by_cases hdiv : (hd / 8 == 0) = true
+      · rw [if_pos hdiv]
+        have hlt8 : hd < 8 := by rw [beq_iff_eq] at hdiv; omega
+        rw [uint8_shr_or, uint8_and_or_distrib,
+            show hd % 8 = hd from Nat.mod_eq_of_lt hlt8,
+            shift_shr1_and1_zero' hd hlt8 (by omega),
+            uint8_or_zero']
+      · rw [if_neg hdiv]
+
+/-- **Foldl invariant for bits 2-7**: `(foldl f acc spec) >>> 2 ≠ 0` iff `acc >>> 2 ≠ 0` or some
+level in `{2,...,7}` is in `spec`. Levels 0-1 set bits below position 2 (cleared by `>>> 2`);
+levels 2-7 set bits that survive the shift. -/
+private theorem bitmap_foldl_shr2_ne_zero (spec : List Nat) (acc : UInt8) :
+    ((spec.foldl (fun (a : UInt8) (level : Nat) =>
+      if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8)
+      else a) acc) >>> (2 : UInt8) ≠ 0) ↔
+    (acc >>> (2 : UInt8) ≠ 0 ∨ ∃ e ∈ spec, 2 ≤ e ∧ e < 8) := by
+  induction spec generalizing acc with
+  | nil => simp only [List.foldl, List.not_mem_nil, false_and, exists_false, or_false]
+  | cons hd tl ih =>
+    simp only [List.foldl]; rw [ih]
+    by_cases hdiv : (hd / 8 == 0) = true
+    · rw [if_pos hdiv]
+      have hlt8 : hd < 8 := by rw [beq_iff_eq] at hdiv; omega
+      rw [uint8_shr_or, show hd % 8 = hd from Nat.mod_eq_of_lt hlt8]
+      by_cases h2 : 2 ≤ hd
+      · constructor
+        · intro _; right; exact ⟨hd, List.mem_cons_self, h2, hlt8⟩
+        · intro _; left; exact uint8_or_ne_zero_right _ _ (shift_shr2_ne_zero' hd h2 hlt8)
+      · rw [shift_shr2_zero' hd (by omega), uint8_or_zero']
+        constructor
+        · intro h; rcases h with h | ⟨e, he, h2e, h8e⟩
+          · left; exact h
+          · right; exact ⟨e, List.mem_cons_of_mem _ he, h2e, h8e⟩
+        · intro h; rcases h with h | ⟨e, he, h2e, h8e⟩
+          · left; exact h
+          · rcases List.mem_cons.mp he with rfl | hmem
+            · omega
+            · right; exact ⟨e, hmem, h2e, h8e⟩
+    · rw [if_neg hdiv]
+      constructor
+      · intro h; rcases h with h | ⟨e, he, h2e, h8e⟩
+        · left; exact h
+        · right; exact ⟨e, List.mem_cons_of_mem _ he, h2e, h8e⟩
+      · intro h; rcases h with h | ⟨e, he, h2e, h8e⟩
+        · left; exact h
+        · rcases List.mem_cons.mp he with rfl | hmem
+          · rw [beq_iff_eq] at hdiv; omega
+          · right; exact ⟨e, hmem, h2e, h8e⟩
+
+/-- **Foldl invariant for any byte**: `(foldl f acc spec) ≠ 0` for byte `j` iff `acc ≠ 0`
+or some level `e ∈ spec` has `e / 8 = j`. Each such level sets a nonzero bit (`1 <<< (e%8)`),
+guaranteeing the byte is nonzero. -/
+private theorem bitmap_byte_foldl_ne_zero (j : Nat) (spec : List Nat) (acc : UInt8) :
+    (spec.foldl (fun (a : UInt8) (level : Nat) =>
+      if level / 8 == j then a ||| ((1 : UInt8) <<< (level % 8).toUInt8)
+      else a) acc ≠ 0) ↔
+    (acc ≠ 0 ∨ ∃ e ∈ spec, e / 8 = j) := by
+  induction spec generalizing acc with
+  | nil => simp only [List.foldl, List.not_mem_nil, false_and, exists_false, or_false]
+  | cons hd tl ih =>
+    simp only [List.foldl]; rw [ih]
+    by_cases hdiv : (hd / 8 == j) = true
+    · rw [if_pos hdiv]
+      constructor
+      · intro _; right; exact ⟨hd, List.mem_cons_self, beq_iff_eq.mp hdiv⟩
+      · intro _
+        left; exact uint8_or_ne_zero_right acc _
+          (shift_one_ne_zero' (hd % 8) (Nat.mod_lt hd (by omega)))
+    · rw [if_neg hdiv]
+      constructor
+      · intro h; rcases h with h | ⟨e, he, hej⟩
+        · left; exact h
+        · right; exact ⟨e, List.mem_cons_of_mem _ he, hej⟩
+      · intro h; rcases h with h | ⟨e, he, hej⟩
+        · left; exact h
+        · rcases List.mem_cons.mp he with rfl | hmem
+          · rw [beq_iff_eq] at hdiv; exact absurd hej hdiv
+          · right; exact ⟨e, hmem, hej⟩
+
+/-- Byte `j` of `encodeBitmap spec` equals the foldl over spec for byte index `j`. -/
+private theorem encodeBitmap_getElem (spec : FiniteSpectrum) (j : Nat) (hj : j < 32) :
+    (encodeBitmap spec)[j]'(by rw [show (encodeBitmap spec).length = 32 from by
+        simp [encodeBitmap, List.length_map, List.length_range]]; exact hj) =
+    spec.foldl (fun (a : UInt8) (level : Nat) =>
+      if level / 8 == j then a ||| ((1 : UInt8) <<< (level % 8).toUInt8)
+      else a) 0 := by simp [encodeBitmap]
+
+/-- Byte `j` of `encodeBitmap spec` is nonzero iff some `e ∈ spec` has `e / 8 = j`. -/
+private theorem encodeBitmap_byte_ne_zero (spec : FiniteSpectrum) (j : Nat) (hj : j < 32) :
+    (encodeBitmap spec)[j]'(by rw [show (encodeBitmap spec).length = 32 from by
+        simp [encodeBitmap, List.length_map, List.length_range]]; exact hj) ≠ 0 ↔
+    ∃ e ∈ spec, e / 8 = j := by
+  rw [encodeBitmap_getElem spec j hj, bitmap_byte_foldl_ne_zero]; simp
+
 /-! ### 5.1. Bitmap encoding properties -/
 
 /-- The bitmap encoding always has length 32. -/
@@ -1119,60 +1349,73 @@ is set iff level i is in the spectrum, for i ∈ {0,...,7}. -/
 private theorem encodeBitmap_byte0_bit0 (spec : FiniteSpectrum) :
     (encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) &&& 1 =
     if spec.contains 0 then 1 else 0 := by
-  simp only [encodeBitmap, List.range, List.range.loop]
-  sorry
-  -- SORRY STATUS: Bitmap byte 0, bit 0 extraction
-  -- DIFFICULTY: Medium (estimated 80-120 lines)
-  -- STRATEGY: Prove foldl invariant by induction on spec:
-  --   (spec.foldl f acc) &&& 1 = (acc &&& 1) ||| (if 0 ∈ spec then 1 else 0)
-  --   where f acc level = if level/8 == 0 then acc ||| (1 <<< (level%8)) else acc
-  --   Key bit-level facts (proved in session 095):
-  --   - Nat.and_one_is_mod: n &&& 1 = n % 2
-  --   - Nat.testBit_or + testBit_zero: (a ||| 1) &&& 1 = 1
-  --   - For k > 0: (a ||| 2^k) &&& 1 = a &&& 1 (2^k is even, OR preserves bit 0)
-  --   - Helper: decide_eq_decide_iff for extracting iff from decide equality
-  -- DEPENDENCIES: None (self-contained bit manipulation)
+  have h : (encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) =
+    spec.foldl (fun (a : UInt8) (level : Nat) =>
+      if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8)
+      else a) 0 := by simp [encodeBitmap]
+  rw [h, bitmap_foldl_and1, show (0 : UInt8) &&& 1 = 0 from by native_decide]
 
 /-- Bit 1 of byte 0 corresponds to level 1 in the spectrum. -/
 private theorem encodeBitmap_byte0_bit1 (spec : FiniteSpectrum) :
     ((encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) >>> 1) &&& 1 =
     if spec.contains 1 then 1 else 0 := by
-  sorry
-  -- SORRY STATUS: Bitmap byte 0, bit 1 extraction
-  -- DIFFICULTY: Medium (estimated 80-120 lines, parallel to bit0)
-  -- STRATEGY: Similar foldl invariant as bit0 but for bit 1:
-  --   ((spec.foldl f acc) >>> 1) &&& 1 = ((acc >>> 1) &&& 1) ||| (if 1 ∈ spec then 1 else 0)
-  --   The shift-right commutes with the foldl because only level=1 affects bit 1.
-  --   Uses same Nat.testBit infrastructure as bit0 proof.
-  -- DEPENDENCIES: Same bit-level helpers as byte0_bit0
+  have h : (encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) =
+    spec.foldl (fun (a : UInt8) (level : Nat) =>
+      if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8)
+      else a) 0 := by simp [encodeBitmap]
+  rw [h, bitmap_foldl_shr1_and1,
+      show ((0 : UInt8) >>> (1 : UInt8)) &&& 1 = 0 from by native_decide]
 
 /-- byte0 / 4 > 0 iff some level in {2,...,7} is in the spectrum. -/
 private theorem encodeBitmap_byte0_div4_pos (spec : FiniteSpectrum)
-    (hbound : ∀ e ∈ spec, e < 256) :
+    (_hbound : ∀ e ∈ spec, e < 256) :
     ((encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) >>> 2 ≠ 0) ↔
     (∃ e ∈ spec, 2 ≤ e ∧ e < 8) := by
-  sorry
-  -- SORRY STATUS: Bitmap byte 0 upper bits extraction
-  -- DIFFICULTY: Medium-Hard (estimated 100-150 lines)
-  -- STRATEGY: Show byte0 >>> 2 ≠ 0 iff some bit in positions 2-7 is set.
-  --   Foldl invariant: byte0 >>> 2 = spec.foldl (fun acc level =>
-  --     if level < 8 ∧ 2 ≤ level then acc ||| (1 <<< (level - 2)) else acc) 0
-  --   Then: nonzero iff some element in the foldl set a bit.
-  -- DEPENDENCIES: Bit-level helpers, foldl invariant machinery
+  have h : (encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) =
+    spec.foldl (fun (a : UInt8) (level : Nat) =>
+      if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8)
+      else a) 0 := by simp [encodeBitmap]
+  rw [h, bitmap_foldl_shr2_ne_zero]
+  constructor
+  · intro h; rcases h with h | ⟨e, he, h2e, h8e⟩
+    · exact absurd rfl h
+    · exact ⟨e, he, h2e, h8e⟩
+  · intro ⟨e, he, h2e, h8e⟩; right; exact ⟨e, he, h2e, h8e⟩
 
 /-- Some tail byte (bytes 1-31) is nonzero iff some level ≥ 8 is in the spectrum. -/
 private theorem encodeBitmap_tail_nonzero (spec : FiniteSpectrum)
     (hbound : ∀ e ∈ spec, e < 256) :
     ((encodeBitmap spec).drop 1).any (· != 0) = true ↔
     (∃ e ∈ spec, 8 ≤ e) := by
-  sorry
-  -- SORRY STATUS: Bitmap tail bytes nonzero
-  -- DIFFICULTY: Medium (estimated 80-100 lines)
-  -- STRATEGY: Show (encodeBitmap spec).drop 1 has a nonzero byte iff some level ≥ 8.
-  --   Each tail byte j (1 ≤ j ≤ 31) encodes levels 8j to 8j+7.
-  --   Forward: if level ≥ 8 in spec, byte (level/8) has bit (level%8) set → nonzero.
-  --   Backward: if some tail byte nonzero, some bit is set → corresponding level ∈ spec.
-  -- DEPENDENCIES: encodeBitmap unfolding, List.any properties
+  have hlen : (encodeBitmap spec).length = 32 := by
+    simp [encodeBitmap, List.length_map, List.length_range]
+  rw [List.any_eq_true]
+  constructor
+  · -- Forward: some tail byte ≠ 0 → ∃ e ∈ spec, 8 ≤ e
+    intro ⟨b, hb_mem, hb_ne⟩
+    obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.mp hb_mem
+    have hi31 : i < 31 := by rw [List.length_drop, hlen] at hi; exact hi
+    rw [List.getElem_drop] at hb_ne
+    have hne : (encodeBitmap spec)[1 + i]'(by rw [hlen]; omega) ≠ 0 := by
+      intro h; simp [h] at hb_ne
+    rw [encodeBitmap_byte_ne_zero spec (1 + i) (by omega)] at hne
+    obtain ⟨e, he_mem, he_div⟩ := hne
+    exact ⟨e, he_mem, by omega⟩
+  · -- Backward: ∃ e ∈ spec, 8 ≤ e → some tail byte ≠ 0
+    intro ⟨e, he_mem, he_ge8⟩
+    have he_lt256 := hbound e he_mem
+    have hj : e / 8 < 32 := by omega
+    have hj1 : 1 ≤ e / 8 := by omega
+    have hne : (encodeBitmap spec)[e / 8]'(by rw [hlen]; exact hj) ≠ 0 := by
+      rw [encodeBitmap_byte_ne_zero spec (e / 8) hj]; exact ⟨e, he_mem, rfl⟩
+    set idx := e / 8 - 1 with hidx
+    have hidx_lt : idx < ((encodeBitmap spec).drop 1).length := by
+      rw [List.length_drop, hlen]; omega
+    refine ⟨((encodeBitmap spec).drop 1)[idx]'hidx_lt, List.getElem_mem _, ?_⟩
+    rw [List.getElem_drop]
+    have h1idx : 1 + idx = e / 8 := by omega
+    simp only [h1idx, bne_iff_ne]
+    exact hne
 
 /-! ### 5.2. Bitmap correctness via native_decide on canonical forms
 
