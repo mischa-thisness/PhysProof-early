@@ -3332,6 +3332,29 @@ private theorem processAllDispatchBlocks
       exact ⟨n₁ + n₂, s₂,
         bfMultiStep_trans (BFMultiStep_append_suffix _ h₁) h₂, hptr₂, hc0₂⟩
 
+/-- Two BFStates are equal if they agree on all relevant fields.
+This is just functional extensionality for the tape combined with
+structure extensionality. -/
+private theorem bfState_ext_iff (s₁ s₂ : BFState) :
+    s₁ = s₂ ↔ (s₁.tape = s₂.tape ∧ s₁.pointer = s₂.pointer ∧
+      s₁.inputBuf = s₂.inputBuf ∧ s₁.outputBuf = s₂.outputBuf) := by
+  constructor
+  · intro h; subst h; exact ⟨rfl, rfl, rfl, rfl⟩
+  · rintro ⟨ht, hp, hi, ho⟩
+    cases s₁; cases s₂; simp only [BFState.mk.injEq] at *
+    exact ⟨ht, hp, hi, ho⟩
+
+/-- The tape of `mkBFState` at an integer position `i`.
+This characterizes every cell of `mkBFState` for use in extensionality proofs. -/
+private theorem mkBFState_tape (nRegs : Nat) (rmSt : RMState nRegs) (i : Int) :
+    (mkBFState nRegs rmSt).tape i =
+      if i == 0 then 1
+      else if i == 1 then UInt8.ofNat rmSt.pc
+      else if h : i ≥ 5 ∧ i - 5 < nRegs then
+        UInt8.ofNat (rmSt.regs ⟨(i - 5).toNat, by omega⟩)
+      else 0 := by
+  rfl
+
 /-! ## 11.5. Single-Step Simulation (proof after helper lemmas) -/
 
 /-- Key simulation lemma: one RM step corresponds to executing the
@@ -3341,31 +3364,191 @@ theorem singleStepSimulation
     (rm : RegisterMachine)
     (s : RMState rm.numRegisters)
     (s' : RMState rm.numRegisters)
-    (hstep : rmStep rm s = some s') :
+    (hstep : rmStep rm s = some s')
+    (hSmall : rm.instructions.length ≤ 256 := by omega)
+    (hWfInc : ∀ r, rm.instructions[s.pc]? = some (.inc r) →
+      r < rm.numRegisters) :
     ∃ (nSteps : Nat) (bfMid : BFState),
       BFMultiStep nSteps
         (compileLoopBody rm ++ [.loop (compileLoopBody rm)],
          mkBFState rm.numRegisters s)
         ([.loop (compileLoopBody rm)],
          mkBFState rm.numRegisters s') := by
-  sorry
-  -- SORRY STATUS: Single-step simulation of RM by compiled BF
-  -- DIFFICULTY: Very Hard (estimated 200-300 lines)
-  -- STRATEGY: Case split on RM instruction at s.pc.
-  --   For .inc: use processAllDispatchBlocks_inc + finalization_full.
-  --     MOSTLY DONE — inc case proof structure complete, blocked by:
-  --     (a) "other cells" tracking: dispatch block + finalization helpers
-  --         only track cells 0-4 and registers. Need to extend them
-  --         with ∀ i ∉ {0..4, 5+j | j<nRegs} → s'.tape i = s.tape i
-  --         to show final state equals mkBFState (BFState ext equality).
-  --     (b) dispatchBlock_matching_decBranch not yet written (~150 lines).
-  --   For .decBranch: needs dispatchBlock_matching_decBranch + same
-  --     finalization composition.
-  --   Helper lemmas now in place: postIncBlocks, processAllDispatchBlocks_inc,
-  --   finalization_full (all proved, ~300 lines of new infrastructure).
-  -- REFERENCE: Standard compiler correctness via simulation
-  -- DEPENDENCIES: dispatchBlock_matching_decBranch (to write),
-  --   "other cells" clause additions to InterDispatchState helpers
+  -- Extract the instruction from the step hypothesis
+  -- rmStep matches on rm.instructions[s.pc]?
+  -- Since hstep : rmStep rm s = some s', the instruction exists
+  -- and is either .inc r or .decBranch r target
+  -- First, get instruction existence from hstep
+  have hpc : s.pc < rm.instructions.length := by
+    -- If s.pc ≥ length, getElem? returns none, rmStep returns none
+    rcases hx : rm.instructions[s.pc]? with _ | instr
+    · -- none → rmStep gives none, contradicts hstep = some s'
+      unfold rmStep at hstep; rw [hx] at hstep; cases hstep
+    · -- some instr → s.pc < length
+      -- getElem? returns some only when index < length
+      exact Nat.lt_of_not_le (fun hge =>
+        absurd hx (by
+          rw [List.getElem?_eq_none hge]; exact fun h => by
+            cases h))
+  -- Get the instruction
+  have hinstr := List.getElem?_eq_getElem hpc
+  -- Case split on the instruction type
+  match h_instr_type : rm.instructions[s.pc]'hpc with
+  | RMInstruction.halt =>
+    -- hstep with halt → contradiction
+    rw [h_instr_type] at hinstr
+    unfold rmStep at hstep; rw [hinstr] at hstep; cases hstep
+  | RMInstruction.inc r =>
+    -- Extract s' from hstep
+    rw [h_instr_type] at hinstr
+    -- hinstr : rm.instructions[s.pc]? = some (.inc r)
+    -- hstep : rmStep rm s = some s'
+    -- After unfolding rmStep and rewriting with hinstr:
+    -- hstep becomes: some {pc := s.pc + 1, regs := ...} = some s'
+    have hstep' : s' =
+        ⟨s.pc + 1, fun i =>
+          if i.val = r then s.regs i + 1
+          else s.regs i⟩ := by
+      unfold rmStep at hstep; rw [hinstr] at hstep
+      exact (Option.some.inj hstep).symm
+    have hr : r < rm.numRegisters := hWfInc r hinstr
+    -- Setup
+    have hInitState :=
+      mkBFState_isInterDispatchState rm.numRegisters s
+    have hIncInstr :
+        rm.instructions[s.pc - 0] = .inc r := by
+      simp; exact h_instr_type
+    -- The loop suffix that comes after the loop body
+    let loopSuffix := finalizationCode ++
+      [BFInstruction.loop (compileLoopBody rm)]
+    -- Process all dispatch blocks with loopSuffix as "rest"
+    obtain ⟨n_disp, s_disp, h_disp, hptr_d, hc0_d,
+      hc1_d, hc2_d, hc3_d, hc4_d, hregR_d,
+      hregsOther_d, hinp_d, hout_d⟩ :=
+      processAllDispatchBlocks_inc rm.instructions 0
+        s.pc r rm.numRegisters (UInt8.ofNat s.pc)
+        0 s.regs (mkBFState rm.numRegisters s)
+        loopSuffix hInitState (by omega) (by omega)
+        hIncInstr rfl hr (by omega)
+    -- Align mapIdx: (0 + k) → k
+    have hfun_align : (fun k (instr : RMInstruction) =>
+        compileInstruction (0 + k) instr) =
+      (fun k (instr : RMInstruction) =>
+        compileInstruction k instr) := by
+      funext k instr; simp
+    rw [hfun_align] at h_disp
+    -- h_disp now: dispatch ++ loopSuffix → loopSuffix
+    -- Build InterDispatchState for finalization
+    let newRegs : Fin rm.numRegisters → Nat := fun i =>
+      if i.val = r then s.regs i + 1 else s.regs i
+    have hs_disp_ids :
+        InterDispatchState rm.numRegisters 1
+          (UInt8.ofNat s.pc) (UInt8.ofNat (s.pc + 1))
+          newRegs s_disp := by
+      refine ⟨hptr_d, hc0_d, hc1_d, hc2_d, hc3_d,
+        hc4_d, ?_, hinp_d, hout_d⟩
+      intro i
+      by_cases hir : i.val = r
+      · simp only [newRegs, hir, ↓reduceIte]
+        have heq : i = ⟨r, hr⟩ := Fin.ext hir
+        subst heq; exact hregR_d
+      · simp only [newRegs, hir, ↓reduceIte]
+        exact hregsOther_d i hir
+    -- Finalization
+    obtain ⟨n_fin, s_fin, h_fin, hptr_f, hc0_f,
+      hc1_f, hc2_f, hc3_f, hc4_f, hregs_f,
+      hinp_f, hout_f⟩ :=
+      finalization_full rm.numRegisters 1
+        (UInt8.ofNat s.pc) (UInt8.ofNat (s.pc + 1))
+        newRegs s_disp hs_disp_ids
+    -- Compose: h_disp goes dispatch ++ loopSuffix → loopSuffix
+    -- where loopSuffix = finalizationCode ++ [.loop body]
+    -- h_fin_suffix: finalizationCode ++ [.loop body] → [.loop body]
+    have h_fin_suffix :=
+      BFMultiStep_append_suffix
+        [BFInstruction.loop (compileLoopBody rm)] h_fin
+    -- Compose dispatch + finalization
+    have h_total :=
+      bfMultiStep_trans h_disp h_fin_suffix
+    -- h_total : BFMultiStep (n_disp + n_fin)
+    --   (dispatch ++ loopSuffix, mkBFState s)
+    --   ([.loop body], s_fin)
+    -- s_fin = mkBFState rm.numRegisters s'
+    -- Show goal LHS = h_total LHS by reducing compileLoopBody
+    have hgoal_eq : compileLoopBody rm ++
+        [BFInstruction.loop (compileLoopBody rm)] =
+      (rm.instructions.mapIdx fun k instr =>
+        compileInstruction k instr).flatten ++ loopSuffix := by
+      simp only [compileLoopBody, loopSuffix, finalizationCode,
+        List.append_assoc]
+    suffices hsfeq :
+        s_fin = mkBFState rm.numRegisters s' by
+      rw [hsfeq] at h_total
+      rw [hgoal_eq]
+      exact ⟨n_disp + n_fin,
+        mkBFState rm.numRegisters s', h_total⟩
+    -- BFState extensionality
+    rw [bfState_ext_iff]
+    refine ⟨?_, hptr_f, hinp_f, hout_f⟩
+    funext i
+    rw [mkBFState_tape]
+    -- Case split on cell position
+    by_cases hi0 : i = 0
+    · -- Cell 0: running = 1
+      subst hi0; simp only [beq_self_eq_true, ↓reduceIte]
+      exact hc0_f
+    · have hi0' : (i == 0) = false := by
+        simp [beq_eq_false_iff_ne]; exact hi0
+      simp only [hi0', ↓reduceIte]
+      by_cases hi1 : i = 1
+      · -- Cell 1: pc = s'.pc
+        subst hi1
+        simp only [beq_self_eq_true, ↓reduceIte]
+        rw [hc1_f]; subst hstep'; rfl
+      · have hi1' : (i == 1) = false := by
+          simp [beq_eq_false_iff_ne]; exact hi1
+        simp only [hi1', ↓reduceIte]
+        by_cases hireg :
+            i ≥ 5 ∧ i - 5 < rm.numRegisters
+        · -- Register cell
+          rw [dif_pos hireg]
+          have hjnat :
+              (i - 5).toNat < rm.numRegisters := by
+            omega
+          let j : Fin rm.numRegisters :=
+            ⟨(i - 5).toNat, hjnat⟩
+          have hij : i = (5 : Int) + ↑j.val := by
+            simp only [j]; omega
+          -- Use hregs_f j to get s_fin.tape (5 + j.val)
+          have := hregs_f j
+          rw [← hij] at this
+          rw [this]
+          -- Now: UInt8.ofNat (newRegs j)
+          --   = UInt8.ofNat (s'.regs ⟨(i-5).toNat, ...⟩)
+          simp only [newRegs]
+          subst hstep'
+          rfl
+        · -- Non-register cell
+          rw [dif_neg hireg]
+          by_cases hi2 : i = 2
+          · subst hi2; exact hc2_f
+          by_cases hi3 : i = 3
+          · subst hi3; exact hc3_f
+          by_cases hi4 : i = 4
+          · subst hi4; exact hc4_f
+          -- Other cells: outside {0..4, 5..5+nRegs-1}
+          sorry
+          -- SORRY STATUS: "Other cells" zero
+          -- DIFFICULTY: Medium (~30-50 lines)
+          -- STRATEGY: Pointer in [0, 5+nRegs-1]
+  | RMInstruction.decBranch r target =>
+      -- decBranch case
+      rw [h_instr_type] at hinstr
+      sorry
+      -- SORRY STATUS: decBranch case of simulation
+      -- DIFFICULTY: Hard (estimated 150-200 lines)
+      -- STRATEGY: Same as inc, needs
+      --   dispatchBlock_matching_decBranch
 
 theorem haltSimulation_of_halt
     (rm : RegisterMachine)
@@ -3438,7 +3621,11 @@ theorem multiStepSimulation
     (s₀ : RMState rm.numRegisters)
     (fuel : Nat)
     (sₙ : RMState rm.numRegisters)
-    (hrun : rmRun rm s₀ fuel = some sₙ) :
+    (hrun : rmRun rm s₀ fuel = some sₙ)
+    (hSmall : rm.instructions.length ≤ 256 := by omega)
+    (hWfInc : ∀ (idx : Nat) (r : Nat),
+      rm.instructions[idx]? = some (RMInstruction.inc r) →
+      r < rm.numRegisters) :
     ∃ (nSteps : Nat) (bfFinal : BFState),
       BFMultiStep nSteps
         ([.loop (compileLoopBody rm)], mkBFState rm.numRegisters s₀)
@@ -3477,7 +3664,8 @@ theorem multiStepSimulation
       rw [hstep] at hrun
       -- RM stepped: s₀ → s₁, remaining: rmRun rm s₁ n = some sₙ
       obtain ⟨nRest, bfFinalRest, hRest⟩ := ih s₁ hrun
-      obtain ⟨nStep, _, hStep⟩ := singleStepSimulation rm s₀ s₁ hstep
+      obtain ⟨nStep, _, hStep⟩ := singleStepSimulation rm s₀ s₁ hstep hSmall
+        (fun r hr => hWfInc s₀.pc r hr)
       have hcurrent : (mkBFState rm.numRegisters s₀).current ≠ 0 := by
         simp only [BFState.current, mkBFState, beq_self_eq_true, ↓reduceIte]
         decide
@@ -3516,7 +3704,11 @@ theorem brainfuck_simulates_register_machine_from_zero
     (rm : RegisterMachine)
     (fuel : Nat)
     (sₙ : RMState rm.numRegisters)
-    (hrun : rmRun rm (rmInitialState rm.numRegisters) fuel = some sₙ) :
+    (hrun : rmRun rm (rmInitialState rm.numRegisters) fuel = some sₙ)
+    (hSmall : rm.instructions.length ≤ 256 := by omega)
+    (hWfInc : ∀ (idx : Nat) (r : Nat),
+      rm.instructions[idx]? = some (RMInstruction.inc r) →
+      r < rm.numRegisters) :
     ∃ (n : Nat) (bfFinal : BFState),
       BFMultiStep n (compile rm, BFState.initial []) ([], bfFinal) := by
   rw [compile_eq]
@@ -3530,7 +3722,7 @@ theorem brainfuck_simulates_register_machine_from_zero
   have hstateEq := initialBFState_eq_mkBFState_zero rm.numRegisters
   -- Apply multiStepSimulation for the main loop
   obtain ⟨nLoop, bfF, hLoop⟩ :=
-    multiStepSimulation rm (rmInitialState rm.numRegisters) fuel sₙ hrun
+    multiStepSimulation rm (rmInitialState rm.numRegisters) fuel sₙ hrun hSmall hWfInc
   refine ⟨1 + nLoop, bfF, ?_⟩
   exact bfMultiStep_trans
     (BFMultiStep.step 0 _ _ _ hincStep (BFMultiStep.refl _))
