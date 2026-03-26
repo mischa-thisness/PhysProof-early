@@ -2,7 +2,7 @@
 
 ## v4.0 Mathematical Papers (In Progress)
 
-**Phases:** TBD
+**Phases:** 3 (Phases 12-14)
 **Goal:** AI-generated PhD-level mathematical papers for every graph node, rendered with KaTeX in the dashboard
 
 ---

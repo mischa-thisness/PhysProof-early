@@ -74,26 +74,26 @@
 
 | Requirement | Phase | Plan | Status |
 |-------------|-------|------|--------|
-| RENDER-01 | — | — | — |
-| RENDER-02 | — | — | — |
-| RENDER-03 | — | — | — |
-| RENDER-04 | — | — | — |
-| RENDER-05 | — | — | — |
-| GEN-01 | — | — | — |
-| GEN-02 | — | — | — |
-| GEN-03 | — | — | — |
-| GEN-04 | — | — | — |
-| GEN-05 | — | — | — |
-| GEN-06 | — | — | — |
-| PIPE-01 | — | — | — |
-| PIPE-02 | — | — | — |
-| PIPE-03 | — | — | — |
-| PIPE-04 | — | — | — |
+| RENDER-01 | Phase 12 | — | Pending |
+| RENDER-02 | Phase 12 | — | Pending |
+| RENDER-03 | Phase 12 | — | Pending |
+| RENDER-04 | Phase 14 | — | Pending |
+| RENDER-05 | Phase 12 | — | Pending |
+| GEN-01 | Phase 13 | — | Pending |
+| GEN-02 | Phase 13 | — | Pending |
+| GEN-03 | Phase 13 | — | Pending |
+| GEN-04 | Phase 13 | — | Pending |
+| GEN-05 | Phase 14 | — | Pending |
+| GEN-06 | Phase 13 | — | Pending |
+| PIPE-01 | Phase 13 | — | Pending |
+| PIPE-02 | Phase 12 | — | Pending |
+| PIPE-03 | Phase 13 | — | Pending |
+| PIPE-04 | Phase 13 | — | Pending |
 
 **Coverage:**
 - v4.0 requirements: 15 total
-- Mapped to phases: 0
-- Unmapped: 15
+- Mapped to phases: 15
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-25*
