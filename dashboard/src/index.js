@@ -86,6 +86,46 @@ export default {
         return new Response(PRIVACY_HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" } });
       }
 
+      // Standalone paper view (full-page rendering with KaTeX)
+      if (path === "/paper") {
+        const filePath = url.searchParams.get("path");
+        if (!filePath) return new Response("Missing path parameter", { status: 400 });
+        const content = await env.PHYSPROOF.get("paper:" + filePath);
+        if (!content) return new Response("Paper not found", { status: 404 });
+        const shortName = filePath.split("/").pop().replace(".lean", "");
+        const paperHtml = `<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${shortName} \u2014 PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root{--text:#e6e6e6;--text3:#888;--heading-color:#ccc;--bg2:#1a1a1a;--border3:#6366f1;--amber:#f59e0b;--red:#ef4444}
+body{background:#0a0a0f;margin:0;padding:40px 20px;display:flex;justify-content:center}
+.paper-body{font-family:'Latin Modern Roman',Georgia,'Times New Roman',serif;font-size:16px;line-height:1.9;color:var(--text);counter-reset:thm-counter;max-width:800px;width:100%}
+.paper-body h2{font-size:22px;margin:28px 0 10px;color:var(--heading-color)}
+.paper-body p{margin:10px 0}
+.paper-body .katex-display{overflow-x:auto;padding:6px 0}
+.thm-env{counter-increment:thm-counter;margin:20px 0;padding:14px 18px;border-left:3px solid var(--border3);background:color-mix(in srgb,var(--bg2) 50%,transparent)}
+.thm-theorem,.thm-lemma,.thm-proposition,.thm-corollary{font-style:italic}
+.thm-theorem::before{content:"Theorem " counter(thm-counter) ". ";font-weight:bold;font-style:normal}
+.thm-lemma::before{content:"Lemma " counter(thm-counter) ". ";font-weight:bold;font-style:normal}
+.thm-definition::before{content:"Definition " counter(thm-counter) ". ";font-weight:bold}
+.thm-proof{margin:20px 0;padding:14px 18px}
+.thm-proof::before{content:"Proof. ";font-style:italic}
+.thm-proof::after{content:"\\25A0";float:right;color:var(--text3)}
+.thm-open-problem{margin:20px 0;padding:14px 18px;border:2px solid var(--amber);border-radius:4px;background:color-mix(in srgb,var(--amber) 5%,transparent)}
+.thm-open-problem::before{content:"OPEN PROBLEM";display:block;font-weight:700;font-size:11px;letter-spacing:0.08em;color:var(--amber);margin-bottom:6px}
+.difficulty-badge{float:right;font-size:10px;padding:2px 8px;border-radius:3px;background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
+</style></head><body>
+<div class="paper-body">${content}</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"><\/script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"><\/script>
+<script>document.addEventListener("DOMContentLoaded",function(){renderMathInElement(document.querySelector(".paper-body"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})});<\/script>
+</body></html>`;
+        return new Response(paperHtml, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+      }
+
       // SPA — serve for all dashboard routes
       if (path === "/" || path === "/index.html" || path === "/live" || path === "/learn") {
         var ogDesc = 'Formalizing Yang-Mills from first principles in Lean4.';

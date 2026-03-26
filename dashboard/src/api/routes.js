@@ -303,6 +303,7 @@ export async function handleApiRequest(request, env, path, url) {
         return new Response(content, { headers: { ...apiHeaders, "Content-Type": "text/html; charset=utf-8" } });
       }
 
+
       // === Analytics ===
 
       if (path === "/api/analytics") {

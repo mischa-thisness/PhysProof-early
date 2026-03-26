@@ -1116,7 +1116,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-25T22:07:00-06:00 -->
+<!-- Last updated: 2026-03-26T01:21:58-06:00 -->
 
 ## Current Project State
 
@@ -1132,6 +1132,10 @@ Build completed successfully.
 - Stuck: 0
 
 ### Recently Proven
+- `yosida_approx_identity` — session 104
+- `yosida_approx_converges_on_domain` — session 104
+- `transferMatrix_largestEigenvalue` — session 104
+- `transferMatrix_secondEigenvalue` — session 104
 - `yosidaApprox_on_domain` — session 103
 - `DensityOperator.traceRight` — session 103
 - `DensityOperator.traceLeft` — session 103
@@ -1140,15 +1144,13 @@ Build completed successfully.
 - `gaugeTransform` — session 102
 - `yangMillsAction_gauge_invariant` — session 102
 - `gapDetectorBitmap_correct` — session 102
-- `encodeBitmap_byte0_bit0` — session 100
-- `encodeBitmap_byte0_bit1` — session 100
-- `encodeBitmap_byte0_div4_pos` — session 100
-- `encodeBitmap_tail_nonzero` — session 100
 
 ### Sessions Completed
-       103 sessions
+       104 sessions
 
 ### Next Priority
-1. **strongSubadditivity** (DensityOperator.lean) — now fully unblocked with traceRight/traceLeft proved. Needs Lieb-Ruskai theorem (operator concavity of log). Hard, ~200 lines.
-2. **hermiteFunction_pointwise_bound** (HarmonicOscillator.lean) — Agmon inequality path: |f(x)|² ≤ 2‖f‖₂‖f'‖₂. Clear 130-line path. Unblocks coherent state convergence.
-3. **bounded_integrals_agree_of_represents** (SpectralTheorem.lean) — Vandermonde moment inversion. The density reduction is done (session 101). Hard c
+1. **hermiteFunction_deriv_L2_sq_le + pointwise_sq_le** — 140 lines total, completes the Agmon bound, unblocks coherent state convergence
+2. **singleStepSimulation dec case** — template exists from inc case, ~150-200 lines
+3. **su_noSmallSubgroups completion** — 80 lines of matrix power + trace cyclicity
+4. **bounded_integrals_agree Δ_k(z_N)=0** — resolvent approach (Strategy B) recommended, ~150 lines
+5. **PVM dominated convergence** in StonesTheorem — ~200 lines
