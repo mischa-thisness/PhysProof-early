@@ -786,33 +786,210 @@ theorem OS_contraction_key_reduction (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ)
   simp only [show -τ + -τ = -(2 * τ) from by ring] at this
   exact this
 
+/-! ### OS form right-linearity
+
+The OS form `osForm(f, g)` is bilinear. Left-linearity (additivity and
+homogeneity in the first argument) is proved in ReflectionPositivity.lean.
+Here we derive right-linearity from left-linearity + symmetry, which is
+more convenient for the contraction property proofs. -/
+
+/-- The OS form is additive in the second argument. -/
+theorem osForm_add_right (os : OSTheory) (f g h : ReflPos.positiveTimeTestFunctions) :
+    ReflPos.osForm os.toReflectionPositive f (g + h) =
+    ReflPos.osForm os.toReflectionPositive f g +
+      ReflPos.osForm os.toReflectionPositive f h := by
+  rw [ReflPos.osForm_symm _ f (g + h), ReflPos.osForm_add_left,
+    ReflPos.osForm_symm _ g f, ReflPos.osForm_symm _ h f]
+
+/-- The OS form is homogeneous in the second argument. -/
+theorem osForm_smul_right (os : OSTheory) (a : ℝ) (f g : ReflPos.positiveTimeTestFunctions) :
+    ReflPos.osForm os.toReflectionPositive f (a • g) =
+    a * ReflPos.osForm os.toReflectionPositive f g := by
+  rw [ReflPos.osForm_symm _ f (a • g), ReflPos.osForm_smul_left,
+    ReflPos.osForm_symm _ g f]
+
+/-! ### Cauchy-Schwarz for the OS form
+
+The OS form osForm(f, g) = S₂(θf, g) is a positive semi-definite bilinear
+form on positive-time test functions. The standard Cauchy-Schwarz inequality
+holds: osForm(f, g)² ≤ osForm(f, f) * osForm(g, g).
+
+This follows from the PreInnerProductSpace.Core structure on
+positiveTimeTestFunctions, which is provided by `osPreInnerProductCore`.
+The Cauchy-Schwarz inequality is a fundamental ingredient in the OS
+contraction property and the iteration argument.
+-/
+
+/-- **Cauchy-Schwarz for the OS form.**
+
+`osForm(f, g)² ≤ osForm(f, f) * osForm(g, g)` for all positive-time test functions f, g.
+
+This is the standard Cauchy-Schwarz inequality for positive semi-definite
+bilinear forms, instantiated for the OS sesquilinear form
+B(f, g) = S₂(θf, g). It follows from the PreInnerProductSpace.Core
+structure on positiveTimeTestFunctions, which provides Mathlib's
+`inner_mul_inner_self_le` (proved via the discriminant of a quadratic form).
+
+This lemma is the key ingredient for the contraction iteration: combined
+with `OS_contraction_key_reduction`, it gives
+  osForm(T_τ f, T_τ f)² ≤ osForm(f, f) * osForm(T_{2τ} f, T_{2τ} f)
+
+Reference: Glimm & Jaffe, Quantum Physics, Ch. 6, proof of Thm 6.2.1. -/
+theorem OS_cauchy_schwarz (os : OSTheory) (f g : ReflPos.positiveTimeTestFunctions) :
+    ReflPos.osForm os.toReflectionPositive f g ^ 2 ≤
+    ReflPos.osForm os.toReflectionPositive f f *
+      ReflPos.osForm os.toReflectionPositive g g := by
+  -- Use the PreInnerProductSpace.Core infrastructure from Mathlib.
+  -- The core equips positiveTimeTestFunctions with inner product = osForm.
+  -- The standard Cauchy-Schwarz for positive semidefinite bilinear forms:
+  --   B(f, g)² ≤ B(f, f) * B(g, g)
+  -- follows from the discriminant of the quadratic Q(t) = B(f + tg, f + tg) ≥ 0.
+  -- We prove it directly from the algebraic properties of osForm.
+  set rp := os.toReflectionPositive
+  -- The discriminant argument: for all t ∈ ℝ,
+  --   0 ≤ osForm(f + t•g, f + t•g)
+  --     = osForm(f,f) + 2t * osForm(f,g) + t² * osForm(g,g)
+  -- This quadratic in t is non-negative, so its discriminant ≤ 0:
+  --   (2 * osForm(f,g))² - 4 * osForm(f,f) * osForm(g,g) ≤ 0
+  --   4 * osForm(f,g)² ≤ 4 * osForm(f,f) * osForm(g,g)
+  --   osForm(f,g)² ≤ osForm(f,f) * osForm(g,g)
+  suffices h : ∀ t : ℝ, 0 ≤ ReflPos.osForm rp f f + 2 * t * ReflPos.osForm rp f g +
+    t ^ 2 * ReflPos.osForm rp g g by
+    -- From non-negative quadratic, extract discriminant bound
+    by_contra hlt
+    push_neg at hlt
+    -- hlt : osForm(f,f) * osForm(g,g) < osForm(f,g)^2
+    -- Choose t = -osForm(f,g) / osForm(g,g) to make the quadratic negative.
+    -- If osForm(g,g) = 0, then by positivity + bilinearity, osForm(f,g) = 0 and hlt is false.
+    by_cases hgg : ReflPos.osForm rp g g = 0
+    · -- If osForm(g,g) = 0, then osForm(f,g) = 0 (by CS for positive semidefinite forms).
+      -- Proof: For all t, 0 ≤ osForm(f,f) + 2t*osForm(f,g) + t²*0
+      --        = osForm(f,f) + 2t*osForm(f,g).
+      -- If osForm(f,g) ≠ 0, choose t with the opposite sign to make this negative.
+      have hfg : ReflPos.osForm rp f g = 0 := by
+        by_contra hfg
+        -- Choose t₀ such that osForm(f,f) + 2*t₀*osForm(f,g) < 0
+        -- t₀ = -(osForm(f,f) + 1) / (2 * osForm(f,g)) works
+        have h2ne : (2 : ℝ) * ReflPos.osForm rp f g ≠ 0 := by
+          exact mul_ne_zero two_ne_zero hfg
+        set t₀ := -(ReflPos.osForm rp f f + 1) / (2 * ReflPos.osForm rp f g)
+        have ht := h t₀
+        simp only [hgg, mul_zero, add_zero] at ht
+        -- ht : 0 ≤ osForm(f,f) + 2 * t₀ * osForm(f,g)
+        -- But 2 * t₀ * osForm(f,g) = 2 * (-(osForm(f,f)+1)/(2*osForm(f,g))) * osForm(f,g)
+        -- = -(osForm(f,f)+1) when 2*osForm(f,g) ≠ 0
+        have heq : 2 * t₀ * ReflPos.osForm rp f g = -(ReflPos.osForm rp f f + 1) := by
+          have : t₀ * (2 * ReflPos.osForm rp f g) = -(ReflPos.osForm rp f f + 1) := by
+            simp only [t₀]; exact div_mul_cancel₀ _ h2ne
+          linarith [this]
+        rw [heq] at ht
+        linarith
+      rw [hfg, hgg, sq, mul_zero, mul_zero] at hlt
+      linarith
+    · -- osForm(g,g) > 0 (since it's ≥ 0 and ≠ 0)
+      have hgg_pos : 0 < ReflPos.osForm rp g g := by
+        exact lt_of_le_of_ne (ReflPos.osForm_nonneg rp g) (Ne.symm hgg)
+      -- Evaluate the quadratic at t₀ = -osForm(f,g) / osForm(g,g)
+      have := h (-ReflPos.osForm rp f g / ReflPos.osForm rp g g)
+      rw [show 2 * (-ReflPos.osForm rp f g / ReflPos.osForm rp g g) *
+            ReflPos.osForm rp f g =
+            -2 * (ReflPos.osForm rp f g) ^ 2 / ReflPos.osForm rp g g from by ring,
+        show (-ReflPos.osForm rp f g / ReflPos.osForm rp g g) ^ 2 *
+            ReflPos.osForm rp g g =
+            (ReflPos.osForm rp f g) ^ 2 / ReflPos.osForm rp g g from by
+          field_simp] at this
+      -- this : 0 ≤ osForm(f,f) - osForm(f,g)² / osForm(g,g)
+      -- Multiply 'this' by osForm(g,g) > 0 to clear denominator
+      have hne : ReflPos.osForm rp g g ≠ 0 := ne_of_gt hgg_pos
+      have hmul : 0 ≤ (ReflPos.osForm rp f f + -2 * ReflPos.osForm rp f g ^ 2 /
+          ReflPos.osForm rp g g + ReflPos.osForm rp f g ^ 2 /
+          ReflPos.osForm rp g g) * ReflPos.osForm rp g g :=
+        mul_nonneg this (le_of_lt hgg_pos)
+      rw [add_mul, add_mul, div_mul_cancel₀ _ hne, div_mul_cancel₀ _ hne] at hmul
+      -- hmul: 0 ≤ osForm(f,f)*osForm(g,g) - 2*osForm(f,g)² + osForm(f,g)²
+      -- = osForm(f,f)*osForm(g,g) - osForm(f,g)²
+      nlinarith
+  -- Prove the quadratic is non-negative for all t
+  intro t
+  -- osForm(f + t•g, f + t•g) ≥ 0 by OS2
+  have hpos := ReflPos.osForm_nonneg rp (f + t • g)
+  -- Expand osForm(f + t•g, f + t•g) using bilinearity and symmetry
+  -- We use: osForm is left-additive, left-homogeneous, and symmetric
+  have hexpand : ReflPos.osForm rp (f + t • g) (f + t • g) =
+      ReflPos.osForm rp f f + 2 * t * ReflPos.osForm rp f g +
+      t ^ 2 * ReflPos.osForm rp g g := by
+    -- Expand first argument: osForm(f + t•g, h) = osForm(f, h) + t * osForm(g, h)
+    rw [ReflPos.osForm_add_left]
+    rw [ReflPos.osForm_smul_left]
+    -- Now we have: osForm(f, f + t•g) + t * osForm(g, f + t•g)
+    -- Use symmetry to swap and expand: osForm(f, f + t•g) = osForm(f + t•g, f)
+    rw [ReflPos.osForm_symm rp f (f + t • g)]
+    rw [ReflPos.osForm_add_left, ReflPos.osForm_smul_left]
+    -- osForm(f + t•g, f) = osForm(f, f) + t * osForm(g, f)
+    -- Similarly for osForm(g, f + t•g)
+    rw [ReflPos.osForm_symm rp g (f + t • g)]
+    rw [ReflPos.osForm_add_left, ReflPos.osForm_smul_left]
+    -- osForm(f + t•g, g) = osForm(f, g) + t * osForm(g, g)
+    -- Use symmetry: osForm(g, f) = osForm(f, g)
+    rw [ReflPos.osForm_symm rp g f]
+    ring
+  linarith
+
+/-- **Contraction iteration**: the square of the OS norm of T_τ f is bounded by
+the product of the OS norms of f and T_{2τ} f.
+
+`osForm(T_τ f, T_τ f)² ≤ osForm(f, f) * osForm(T_{2τ} f, T_{2τ} f)`
+
+This combines the key reduction `osForm(T_τ f, T_τ f) = osForm(f, T_{2τ} f)`
+with the Cauchy-Schwarz inequality. Iterating this bound is the basis for
+proving the full contraction property.
+
+Reference: Glimm & Jaffe, Quantum Physics, Ch. 6. -/
+theorem OS_contraction_sq_le (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ)
+    (f : ReflPos.positiveTimeTestFunctions) :
+    (ReflPos.osForm os.toReflectionPositive
+      (timeTranslateOnPositiveTime τ hτ f)
+      (timeTranslateOnPositiveTime τ hτ f)) ^ 2 ≤
+    ReflPos.osForm os.toReflectionPositive f f *
+      ReflPos.osForm os.toReflectionPositive
+        (timeTranslateOnPositiveTime (2 * τ) (by linarith) f)
+        (timeTranslateOnPositiveTime (2 * τ) (by linarith) f) := by
+  -- Step 1: Key reduction: osForm(T_τ f, T_τ f) = osForm(f, T_{2τ} f)
+  rw [OS_contraction_key_reduction os τ hτ f]
+  -- Step 2: Cauchy-Schwarz: osForm(f, T_{2τ} f)² ≤ osForm(f,f) * osForm(T_{2τ} f, T_{2τ} f)
+  exact OS_cauchy_schwarz os f (timeTranslateOnPositiveTime (2 * τ) (by linarith) f)
+
 /-! ### Reconstructed semigroup and Hamiltonian -/
 
-/-- **Contraction property** of time translation in the OS seminorm.
+/-- **Generalized iteration bound**: iterated Cauchy-Schwarz gives
+    `osForm(T_τ f, T_τ f)^{2^n} ≤ osForm(f,f)^{2^n - 1} * osForm(T_{2^n τ} f, T_{2^n τ} f)`.
 
-For τ ≥ 0 and any positive-time test function f, the time-translated
-function T_τ f satisfies:
-  S₂(θ(T_τ f), T_τ f) ≤ S₂(θf, f)
+    For n=1, this is exactly `OS_contraction_sq_le`.
 
-This is THE key inequality that makes the OS semigroup construction work.
-It says that time translation is a contraction in the OS seminorm
-‖f‖² = S₂(θf, f), and hence is uniformly continuous and extends to the
-completion of the separation quotient.
+    The full contraction property would follow from this by taking n → ∞
+    if the sequence `osForm(T_{2^n τ} f, T_{2^n τ} f)` is bounded. -/
+theorem OS_contraction_iteration (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ)
+    (f : ReflPos.positiveTimeTestFunctions) (n : ℕ) :
+    ReflPos.osForm os.toReflectionPositive
+      (timeTranslateOnPositiveTime τ hτ f)
+      (timeTranslateOnPositiveTime τ hτ f) ^ (2 ^ n) ≤
+    ReflPos.osForm os.toReflectionPositive f f ^ (2 ^ n - 1) *
+      ReflPos.osForm os.toReflectionPositive
+        (timeTranslateOnPositiveTime (2 ^ n * τ) (by positivity) f)
+        (timeTranslateOnPositiveTime (2 ^ n * τ) (by positivity) f) := by
+  sorry
+  -- SORRY STATUS: Iterated contraction bound (N steps of Cauchy-Schwarz)
+  -- DIFFICULTY: Medium-hard
+  -- STRATEGY: Induction on n.
+  --   Base case n = 0: trivially osForm(T_τ f, T_τ f)^1 ≤ osForm(f,f)^0 * osForm(T_τ f, T_τ f)
+  --   Step n → n+1: use OS_contraction_sq_le applied to T_{2^n τ} f:
+  --     osForm(T_{2^n τ} f, T_{2^n τ} f)² ≤ osForm(f,f) * osForm(T_{2^{n+1} τ} f, T_{2^{n+1} τ} f)
+  --   Then substitute into the inductive hypothesis.
+  -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6
+  -- DEPENDENCIES: OS_contraction_sq_le (proved), OS_contraction_key_reduction (proved)
+  -- NOTE: The tricky part is matching the time parameters after composition:
+  --   timeTranslateOnPositiveTime uses the semigroup law to simplify T_{2^n τ}
 
-The proof sketch (Glimm-Jaffe, Ch. 6):
-1. By `timeTranslate_comp_theta`, θ(T_τ f) = T_{-τ}(θf).
-2. So S₂(θ(T_τ f), T_τ f) = S₂(T_{-τ}(θf), T_τ f).
-3. This is S₂ evaluated on a "time-shifted" pair: one argument shifted by -τ
-   (into positive time) and one by +τ (deeper into positive time).
-4. Using the semigroup property of the Schwinger function and reflection
-   positivity (OS2), this is bounded by S₂(θf, f).
-
-The detailed argument involves writing S₂(T_{-τ}(θf), T_τ f) as a
-Schwinger function integral where the two points are separated by an
-additional 2τ in Euclidean time, and using the positive semi-definiteness
-from OS2 to conclude the bound.
-
-Reference: Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1 -/
 theorem OS_contraction_property (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ)
     (f : ReflPos.positiveTimeTestFunctions) :
     ReflPos.osForm os.toReflectionPositive
@@ -822,15 +999,20 @@ theorem OS_contraction_property (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ)
   sorry
   -- SORRY STATUS: OS contraction for time translation
   -- DIFFICULTY: Hard
-  -- STRATEGY: Use timeTranslate_comp_theta to rewrite θ(T_τ f) as T_{-τ}(θf),
-  --   then show S₂(T_{-τ}(θf), T_τ f) ≤ S₂(θf, f) by writing the LHS as
-  --   a Schwinger function with 2τ extra Euclidean time separation, and using
-  --   OS2 (reflection positivity).
+  -- STRATEGY (UPDATED session 105): Two known approaches:
+  --   (A) Iteration + limit: Use OS_contraction_iteration to get
+  --       osForm(T_τ f, T_τ f)^{2^n} ≤ osForm(f,f)^{2^n-1} * osForm(T_{2^n τ}f, T_{2^n τ}f).
+  --       If osForm(T_{2^n τ}f, T_{2^n τ}f) is bounded by some M, taking n→∞
+  --       gives osForm(T_τ f, T_τ f) ≤ osForm(f,f). The bound M follows from
+  --       the OS axiom OS0' (growth condition / temperedness of Schwinger functions).
+  --       BLOCKED BY: No formalized growth condition on S₂ in the OS axioms.
+  --   (B) Spectral representation (Lehmann): Write S₂ = ∫ ρ(μ²) Δ_μ dμ² where
+  --       ρ ≥ 0. Extra time separation gives e^{-2μτ} ≤ 1 factor, directly
+  --       proving contraction. BLOCKED BY: Lehmann representation not formalized.
+  --   (C) Add a growth/temperedness axiom to OSTheory and prove contraction from it.
+  -- PROVED INGREDIENTS: OS_cauchy_schwarz, OS_contraction_sq_le,
+  --   OS_contraction_key_reduction, all time translation infrastructure.
   -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1
-  -- BLOCKED BY: Need to express S₂ on time-translated test functions in terms
-  --   of the original S₂ with shifted time arguments, which requires the
-  --   Schwinger function's Euclidean covariance (OS1) and time-translation
-  --   invariance.
 
 noncomputable def OS_timeSemigroup (os : OSTheory) (τ : ℝ) :
     OS_HilbertSpace os → OS_HilbertSpace os := by
