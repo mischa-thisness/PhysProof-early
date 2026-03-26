@@ -1966,6 +1966,111 @@ theorem car_sector_graded (f g : h) (n : ℕ) (x : FermionNParticleSpace h n) :
   rw [h_ann, h_create]
   exact car_sector_level h f g (x : ↥(⋀[ℂ]^n h)).val
 
+/-- **CAR on the vacuum (special case):**
+    c(f)c†(g)|0⟩ + c†(g)c(f)|0⟩ = ⟨f, g⟩|0⟩.
+
+    This is the CAR identity restricted to the vacuum state. Since c(f)|0⟩ = 0
+    (vacuum_annihilation), the second term vanishes and we get:
+      c(f)c†(g)|0⟩ = ⟨f, g⟩|0⟩.
+
+    The proof resolves the `dite (Memℓp ...)` branching by showing finite support
+    of the component functions, then chases through the algebraic definitions:
+    - Creation maps vacuum to one-particle state at sector 1 (ι g * 1 in exterior algebra)
+    - Annihilation contracts with ⟨f, •⟩ via `contractLeft_ι_mul`
+    - The sector-0 result is ⟨f,g⟩ · 1 = ⟨f,g⟩ · vac₀
+
+    This mirrors `BoseFockSpace.ccr_vacuum` and demonstrates the fermionic algebraic
+    mechanism without needing sorry'd inner products. -/
+theorem car_vacuum (f g : h) :
+    annihilation h f (creation h g (vacuum h)) +
+    creation h g (annihilation h f (vacuum h)) =
+    (inner (𝕜 := ℂ) f g : ℂ) • (vacuum h) := by
+  -- Since c(f)|0⟩ = 0, c†(g)(0) = 0, the second term is 0
+  rw [vacuum_annihilation, creation_zero]
+  simp only [add_zero]
+  -- Reduce to component-wise equality
+  apply Subtype.ext; funext n
+  -- First resolve the creation's Memℓp branching
+  have hcv := creation_vacuum_component h g
+  -- Set up the creation result
+  set Ψ := creation h g (vacuum h) with hΨ_def
+  -- Annihilation component reads sector k+1 of creation-on-vacuum.
+  -- At k=0: nontrivial. At k>=1: zero (sector k+1 >= 2 is 0).
+  set ann_comp : (k : ℕ) → FermionNParticleSpace h k := fun k =>
+    fermionicAnnihilationComponent h f k (Ψ.1 (k + 1)) with hann_def
+  have hann_zero : ∀ k, k ≥ 1 → ann_comp k = 0 := by
+    intro k hk
+    change fermionicAnnihilationComponent h f k (Ψ.1 (k + 1)) = 0
+    have : Ψ.1 (k + 1) = 0 := by
+      have h2 : k + 1 ≥ 2 := by omega
+      obtain ⟨m, hm⟩ : ∃ m, k + 1 = m + 2 := ⟨k - 1, by omega⟩
+      rw [hm]; exact hcv (m + 2) ▸ rfl
+    rw [this, map_zero]
+  have hmem : Memℓp ann_comp 2 := by
+    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+    apply (Set.finite_singleton 0).subset
+    intro k hk
+    simp only [Set.mem_setOf_eq, Ne] at hk
+    exact Set.mem_singleton_iff.mpr (by
+      by_contra h_ne
+      have : k ≥ 1 := Nat.one_le_iff_ne_zero.mpr h_ne
+      exact hk (hann_zero k this))
+  match n with
+  | 0 =>
+    -- LHS: fermionicAnnihilationComponent f 0 (fermionicCreationComponent g 0 (vacuum.1 0))
+    -- RHS: ⟨f,g⟩ • (vacuum h).1 0
+    change (annihilation h f Ψ).1 0 = _
+    simp only [annihilation]
+    rw [dif_pos hmem]
+    change fermionicAnnihilationComponent h f 0 (Ψ.1 1) = _
+    rw [show Ψ.1 1 = fermionicCreationComponent h g 0 ((vacuum h).1 0) from hcv 1]
+    -- Need: fermionicAnnihilationComponent f 0 (fermionicCreationComponent g 0 vac₀) = ⟨f,g⟩ • vac₀
+    set vac₀ := (vacuum h).1 0 with hvac₀_def
+    have hvac₀_val : (vac₀ : ↥(⋀[ℂ]^0 h)).val = (1 : ExteriorAlgebra ℂ h) := by
+      simp only [hvac₀_def, vacuum, lp.single_apply_self]
+    -- Creation: fermionicCreationComponent g 0 vac₀ = ⟨ι g * 1, ...⟩
+    have h_create_val :
+        (fermionicCreationComponent h g 0 vac₀ : ↥(⋀[ℂ]^1 h)).val =
+        (ExteriorAlgebra.ι ℂ (M := h)) g * (1 : ExteriorAlgebra ℂ h) := by
+      change (ExteriorAlgebra.ι ℂ (M := h)) g * (vac₀ : ↥(⋀[ℂ]^0 h)).val = _
+      rw [hvac₀_val]
+    -- Use car_sector_level with x = 1:
+    --   contractLeft d (ι g * 1) + ι g * contractLeft d 1 = ⟨f,g⟩ • 1
+    --   contractLeft d 1 = 0, so contractLeft d (ι g * 1) = ⟨f,g⟩ • 1
+    apply Subtype.ext
+    change CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
+        ((fermionicCreationComponent h g 0 vac₀ : ↥(⋀[ℂ]^1 h)).val) = _
+    rw [h_create_val]
+    have h_car := car_sector_level h f g (1 : ExteriorAlgebra ℂ h)
+    rw [CliffordAlgebra.contractLeft_one, mul_zero, add_zero] at h_car
+    rw [h_car]
+    -- RHS after Subtype.ext: the .val of ((⟨f,g⟩ • vacuum h).1 0)
+    -- We need: ⟨f,g⟩ • (1 : ExteriorAlgebra) = RHS.val
+    -- The RHS is the val of the n=0 component of ⟨f,g⟩ • vacuum h
+    -- ⟨f,g⟩ • vacuum h = ⟨f,g⟩ • lp.single 2 0 vac₀
+    -- (⟨f,g⟩ • lp.single 2 0 vac₀).1 0 = ⟨f,g⟩ • vac₀ (by lp.smul_apply)
+    -- vac₀.val = 1, so (⟨f,g⟩ • vac₀).val = ⟨f,g⟩ • 1
+    -- RHS: .val of ((⟨f,g⟩ • vacuum h).1 0)
+    -- = .val of (⟨f,g⟩ • vac₀)    (smul distributes over lp components)
+    -- = ⟨f,g⟩ • vac₀.val           (Submodule smul is smul on val)
+    -- = ⟨f,g⟩ • 1                  (by hvac₀_val)
+    -- = ⟨f,g⟩ * 1                  (smul = mul in algebra)
+    -- LHS is also ⟨f,g⟩ • 1 from h_car, QED.
+    rfl
+  | n + 1 =>
+    -- Both sides are 0 at sector n+1
+    change (annihilation h f Ψ).1 (n + 1) = _
+    simp only [annihilation]
+    rw [dif_pos hmem]
+    change fermionicAnnihilationComponent h f (n + 1) (Ψ.1 (n + 2)) = _
+    have : Ψ.1 (n + 2) = 0 := by
+      rw [show n + 2 = (n) + 2 from rfl]; exact hcv (n + 2) ▸ rfl
+    rw [this, map_zero]
+    symm; change (inner (𝕜 := ℂ) f g) • (vacuum h).1 (n + 1) = 0
+    rw [show (vacuum h).1 (n + 1) = (0 : FermionNParticleSpace h (n + 1)) from by
+      simp [vacuum]]
+    exact smul_zero _
+
 /-- **Canonical Anti-Commutation Relations (CAR):**
     {c(f), c†(g)} = ⟨f, g⟩ · I   for f, g ∈ h.
 
@@ -2070,6 +2175,61 @@ theorem pauli_exclusion (f : h) (Ψ : FermiFockSpace h) :
         simp only [fermionicCreationComponent, LinearMap.coe_mk, AddHom.coe_mk]
         rw [← mul_assoc, ExteriorAlgebra.ι_sq_zero, zero_mul]
         rfl
+
+/-- **Annihilation squared is zero:** c(f)² = 0 for fermionic annihilation.
+
+    This is the dual of `pauli_exclusion` (c†(f)² = 0). It follows from
+    `CliffordAlgebra.contractLeft_contractLeft`: the square of the interior
+    product is zero, d⌋(d⌋x) = 0.
+
+    Physically: you cannot annihilate the same fermion state twice.
+    Together with `pauli_exclusion`, this shows that fermionic creation and
+    annihilation operators are nilpotent of order 2.
+
+    The proof handles the nested `dite (Memℓp ...)` branching in the same
+    way as `pauli_exclusion`: either a branch returns 0 (trivial), or we
+    reach the core algebraic identity. -/
+theorem annihilation_sq (f : h) (Ψ : FermiFockSpace h) :
+    annihilation h f (annihilation h f Ψ) = 0 := by
+  -- The key identity is d⌋(d⌋x) = 0 (CliffordAlgebra.contractLeft_contractLeft)
+  -- where d = (innerSL ℂ f).toLinearMap.
+  -- The annihilation definition uses dite on Memℓp; we handle both branches.
+  suffices h_comp : ∀ n, (annihilation h f (annihilation h f Ψ)).1 n = 0 by
+    apply Subtype.ext; funext m
+    change (annihilation h f (annihilation h f Ψ)).1 m = (0 : FermiFockSpace h).1 m
+    rw [h_comp m]; rfl
+  intro n
+  -- Helper: for any Φ, annihilation at sector n is either 0 or the sector map applied
+  have key : ∀ (Φ : FermiFockSpace h) (k : ℕ),
+      (annihilation h f Φ).1 k = 0 ∨
+      (annihilation h f Φ).1 k = fermionicAnnihilationComponent h f k (Φ.1 (k + 1)) := by
+    intro Φ k
+    simp only [annihilation]
+    split
+    · right; rfl
+    · left; rfl
+  -- For annihilation f X at sector n:
+  -- either 0, or fermionicAnnihilationComponent f n (X.1 (n+1))
+  -- For X = annihilation f Ψ:
+  --   X.1 (n+1) is either 0 or fermionicAnnihilationComponent f (n+1) (Ψ.1 (n+2))
+  --   In the 0 case: map_zero gives 0
+  --   In the nonzero case: the composition is contractLeft d (contractLeft d (Ψ.val))
+  --   which is 0 by contractLeft_contractLeft.
+  rcases key (annihilation h f Ψ) n with h1 | h1
+  · exact h1
+  · rw [h1]
+    rcases key Ψ (n + 1) with h2 | h2
+    · rw [h2]; exact map_zero _
+    · rw [h2]
+      -- Core: fermionicAnnihilationComponent f n (fermionicAnnihilationComponent f (n+1) (Ψ.1 (n+2)))
+      -- = ⟨contractLeft d (contractLeft d x), ...⟩ = ⟨0, ...⟩ = 0
+      apply Subtype.ext
+      simp only [fermionicAnnihilationComponent, LinearMap.coe_mk, AddHom.coe_mk]
+      -- Goal: contractLeft d (contractLeft d x.val) = (0 : ↥(⋀[ℂ]^n h)).val
+      change CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
+        (CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap) _) = _
+      rw [CliffordAlgebra.contractLeft_contractLeft]
+      rfl
 
 end FermiFockSpace
 
