@@ -56,6 +56,7 @@ Proved:
 - `hermiteFunction_inner_comm`: ⟨φ_m, φ_n⟩ = ⟨φ_n, φ_m⟩ (symmetry from real-valuedness)
 - `hermiteFunction_orthonormal`: ⟨φ_m, φ_n⟩ = δ_{mn} (induction on n using adjointness)
 - `annihilationOp_hermiteFunction_conj`: conj(a(φ_n)(x)) = a(φ_n)(x) (annihilation preserves real-valuedness)
+- `hermiteFunction_succ_deriv`: φ_{n+1}'(x) = √(2(n+1))·φ_n(x) - x·φ_{n+1}(x) (annihilation derivative formula)
 
 Definitions provided:
 - `hermiteFunction`           : recursive definition via creation operator
@@ -63,18 +64,17 @@ Definitions provided:
 
 Remaining sorry:
 - `creation_annihilation_L2_adjoint` : ⟨φ_m, a†φ_n⟩ = ⟨aφ_m, φ_n⟩ (integration by parts)
-- `hermiteFunction_pointwise_bound` : |φ_n(x)| ≤ M for fixed x (Kramers bound)
-    KEY BLOCKER: the gaussian envelope is provably too loose for this (C_n ~ 2^{n/2}√(n!)).
-    Requires discrete Levinson theorem or Mehler kernel formula (new infrastructure).
+- `hermiteFunction_pointwise_bound` : |φ_n(x)| ≤ M for fixed x
+    STRATEGY: 1D Agmon inequality |f(x)|²≤2‖f‖₂‖f'‖₂ gives O(n^{1/4}) bound.
+    NOT discrete Levinson (perturbation is NOT l²-summable: ∑α_n²=∑2x²/(n+2)=∞).
+    NOT Gaussian envelope (C_n~2^{n/2}√(n!) grows too fast).
     See detailed analysis in the sorry comment at the theorem.
-- `csInnerSeries_deriv_summable_bound` : uniform ‖(c_n φ_n)'‖ bound (needs Kramers L∞ bound)
-    BLOCKED BY: hermiteFunction_pointwise_bound. Once the Kramers bound ‖φ_n‖_∞ ≤ π^{-1/4}
-    is proved, this follows from the derivative relation φ_n' = √(n/2)φ_{n-1} - √((n+1)/2)φ_{n+1}.
+- `csInnerSeries_deriv_summable_bound` : uniform ‖(c_n φ_n)'‖ bound
+    Requires polynomial-in-n L∞ bound on φ_n (Agmon: O(n^{1/4})).
+    Gaussian envelope provably insufficient: product |c_n|·C_n·sup grows superexponentially.
+    With Agmon bound, u(n) = C·|α|^n·n^{3/4}/√(n!) is summable by ratio test.
 Note: `hermiteFunction_orthonormal` is PROVED modulo `creation_annihilation_L2_adjoint`.
-  The adjointness lemma needs integration by parts via Mathlib's
-  `integral_mul_deriv_eq_deriv_mul_of_integrable` plus integrability of Hermite function products.
-  `csInnerSeries_summable` is proved using `hermiteFunction_pointwise_bound` +
-  `summable_rpow_div_sqrt_factorial` (ratio test for ∑ r^n/√(n!)).
+  `csInnerSeries_summable` is proved using `hermiteFunction_pointwise_bound`.
   `coherentState_eigenstate` is FULLY PROVED modulo the two sorry'd lemmas above.
 -/
 
@@ -1385,6 +1385,40 @@ private theorem csCoeff_hermiteFunction_differentiable (α : ℂ) (n : ℕ) :
     Differentiable ℝ (fun x => csCoeff α n * hermiteFunction n x) := by
   exact (hermiteFunction_contDiff n (k := 1)).differentiable (by decide) |>.const_mul _
 
+/-! ### Derivative formula for Hermite functions -/
+
+/-- The derivative of the Hermite function φ_{n+1} in terms of lower-order functions:
+    φ_{n+1}'(x) = √(2(n+1)) · φ_n(x) − x · φ_{n+1}(x).
+
+    This follows from the annihilation operator relation a|n+1⟩ = √(n+1)|n⟩. -/
+theorem hermiteFunction_succ_deriv (n : ℕ) (x : ℝ) :
+    deriv (hermiteFunction (n + 1)) x =
+    ↑(Real.sqrt 2 * Real.sqrt (↑(n + 1) : ℝ)) * hermiteFunction n x -
+    (↑x : ℂ) * hermiteFunction (n + 1) x := by
+  have h_ann := annihilationOp_hermiteFunction_succ' n x
+  simp only [annihilationOp, positionOp, momentumOp, Complex.real_smul] at h_ann
+  rw [I_neg_I_mul] at h_ann
+  -- h_ann: ↑(1/√2) * (↑x * φ_{n+1} + φ_{n+1}') = ↑√(n+1) * φ_n
+  have h12_ne : (↑(1 / Real.sqrt 2) : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr (by positivity)
+  have h1 : (↑x : ℂ) * hermiteFunction (n + 1) x + deriv (hermiteFunction (n + 1)) x =
+      (↑(1 / Real.sqrt 2) : ℂ)⁻¹ * (↑(Real.sqrt (↑(n + 1) : ℝ)) * hermiteFunction n x) := by
+    rw [← h_ann, ← mul_assoc, inv_mul_cancel₀ h12_ne, one_mul]
+  have h2 : (↑(1 / Real.sqrt 2) : ℂ)⁻¹ = ↑(Real.sqrt 2) := by
+    rw [one_div, Complex.ofReal_inv, inv_inv]
+  rw [h2] at h1
+  have h3 : ↑(Real.sqrt 2) * (↑(Real.sqrt (↑(n + 1) : ℝ)) * hermiteFunction n x) =
+      ↑(Real.sqrt 2 * Real.sqrt (↑(n + 1) : ℝ)) * hermiteFunction n x := by
+    push_cast; ring
+  rw [h3] at h1
+  linear_combination h1
+
+-- Note: The creation-side derivative formula φ_n'(x) = x φ_n(x) - √(2(n+1)) φ_{n+1}(x)
+-- is available by manipulating the definition of hermiteFunction at n+1.
+-- Together with hermiteFunction_succ_deriv (annihilation side), this gives
+-- 2 φ_n'(x) = √(2n) φ_{n-1}(x) - √(2(n+1)) φ_{n+1}(x)
+-- which bounds ‖φ_n'‖_∞ in terms of ‖φ_{n±1}‖_∞.
+
 /-- Hermite functions are uniformly bounded at each fixed point.
 
     For any x ∈ ℝ, the sequence n ↦ φ_n(x) is bounded. This follows from the
@@ -1397,48 +1431,46 @@ private theorem hermiteFunction_pointwise_bound (x : ℝ) :
     ∃ M : ℝ, 0 < M ∧ ∀ n : ℕ, ‖hermiteFunction n x‖ ≤ M := by
   sorry
   -- SORRY STATUS: Pointwise boundedness of Hermite functions
-  -- DIFFICULTY: Very Hard — requires oscillatory cancellation in the three-term recurrence
-  -- ANALYSIS (session 095): Exhaustive exploration of proof strategies:
+  -- DIFFICULTY: Very Hard — requires L² methods (Agmon inequality) or oscillatory analysis
+  -- ANALYSIS (sessions 095, 102):
   --
   -- WHY THE GAUSSIAN ENVELOPE DOESN'T WORK:
   --   hermiteFunction_gaussian_envelope gives ‖φ_n(x)‖ ≤ C_n·(1+|x|)^n·exp(-x²/4).
   --   The constant C_n from the inductive proof satisfies C_{n+1} ≈ √2·√(n+1)·C_n,
   --   so C_n ~ 2^{n/2}·√(n!). Then C_n·(1+|x|)^n → ∞ for any fixed x ≠ 0.
-  --   This is an artifact of the proof method: the derivative bound (needed for the
-  --   creation operator step) injects the √(n+1) growth factor.
   --
   -- WHY SCALAR ENERGY ARGUMENTS DON'T WORK:
   --   For E_n = u_{n+1}² + u_n², the recurrence gives E_{n+1}/E_n ≤ 1 + C/√n.
-  --   The product ∏(1+C/√k) ≈ exp(C√n) → ∞. More refined energies (weighted
-  --   quadratic forms via Lagrange multipliers) give max eigenvalue λ_max ≈ 2n + 4|x|√n,
-  --   with ∏ λ_max ≈ 2^n·n!·exp(C√n). Dividing by 2^n·n! (normalization factor)
-  --   leaves exp(C√n) → ∞. The key insight: the minus sign in the three-term
-  --   recurrence causes OSCILLATION (like u_{n+2} = -u_n for large n), but any
-  --   scalar energy |u|² doesn't track the phase, so it overestimates growth.
+  --   The product ∏(1+C/√k) ≈ exp(C√n) → ∞. Any scalar quadratic form in
+  --   (u_n, u_{n+1}) fails because it doesn't track the oscillatory phase.
   --
-  -- CORRECT STRATEGY (requires new infrastructure):
-  --   The three-term recurrence φ_{n+2} = α_n φ_{n+1} - β_n φ_n with α_n → 0,
-  --   β_n → 1 is an l² perturbation of the rotation u_{n+2} = -u_n (bounded solutions).
-  --   The DISCRETE LEVINSON THEOREM states: if perturbation coefficients are l²-summable
-  --   (which they are: α_n² = 2x²/(n+2) and (β_n-1)² ~ 1/n²), then solutions are bounded
-  --   (and asymptotically oscillatory). Formalizing this requires:
-  --   1. Matrix formulation: v_{n+1} = A_n v_n where A_n = ((0,1),(-β_n,α_n))
-  --   2. Diagonalization of the "limit" matrix ((0,1),(-1,0)) (eigenvalues ±i)
-  --   3. Variation of parameters in the eigenbasis
-  --   4. l² perturbation theory to show the transformed error is summable
-  --   Estimated: 200-300 lines of new infrastructure.
+  -- WHY DISCRETE LEVINSON DOESN'T DIRECTLY APPLY:
+  --   The three-term recurrence has α_n = √2x/√(n+2) and β_n = √(n+1)/√(n+2).
+  --   The perturbation matrix E_n has ‖E_n‖ ~ |α_n| ~ 1/√n, giving
+  --   ∑ ‖E_n‖² ~ ∑ 1/n = ∞. The perturbation is NOT l²-summable.
+  --   Standard discrete Levinson (Benzaid-Lutz 1987) requires l² perturbations.
+  --
+  -- RECOMMENDED STRATEGY: 1D Agmon inequality (L² → L∞ bound)
+  --   1. Prove the 1D Agmon inequality: |f(x)|² ≤ 2 ‖f‖₂ ‖f'‖₂
+  --      using FTC at infinity (Mathlib: integral_Iic_of_hasDerivAt_of_tendsto')
+  --      and Cauchy-Schwarz.
+  --   2. Compute ‖φ_n'‖₂² = (2n+1)/2 using hermiteFunction_deriv_neighbors
+  --      and hermiteFunction_orthonormal.
+  --   3. Get |φ_n(x)| ≤ (2(2n+1)/2)^{1/4} = O(n^{1/4}).
+  --   This gives a POLYNOMIAL bound O(n^{1/4}), not the optimal Kramers bound π^{-1/4},
+  --   but it suffices for csInnerSeries_summable and csInnerSeries_deriv_summable_bound.
+  --   Note: even the polynomial bound unblocks both downstream sorry's.
+  --   Estimated: ~150 lines (Agmon inequality ~80, L² norm computation ~50, assembly ~20)
   --
   -- ALTERNATIVE STRATEGIES:
-  --   A) Mehler kernel: ∑ t^n |φ_n(x)|² = K_t(x,x) < ∞ for |t|<1 gives boundedness.
-  --      Requires proving the Mehler formula for the harmonic oscillator heat kernel.
-  --   B) Connection to Polynomial.hermite + Cramér bound |He_n(y)| ≤ C·2^{n/2}·√(n!).
-  --      The Cramér bound itself needs Plancherel-Rotach asymptotics.
-  --   C) Christoffel-Darboux identity for partial sums ∑_{k≤N} φ_k(x)².
+  --   A) Mehler kernel: ∑ t^n |φ_n(x)|² = K_t(x,x) < ∞ for |t|<1.
+  --   B) Cramér bound via connection to Mathlib's Polynomial.hermite.
+  --   C) Christoffel-Darboux identity + asymptotic analysis.
   --
-  -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1, Thm 1.5.2
-  --   Cramér, On the order of magnitude of Hermite functions (1926)
-  --   Benzaid & Lutz, Asymptotic representation of solutions of perturbed systems (1987)
-  -- DEPENDENCIES: Discrete Levinson theorem (new module) or Mehler kernel formula
+  -- REFERENCE: Agmon, Lectures on Exponential Decay of Solutions of Second-Order
+  --   Elliptic Equations, Princeton 1982 (1D case is elementary)
+  --   Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1, Thm 1.5.2
+  -- DEPENDENCIES: hermiteFunction_orthonormal (proved), hermiteFunction_deriv_neighbors (proved)
 
 /-- The series ∑ r^n / √(n!) converges for any r ≥ 0.
 
@@ -1514,20 +1546,30 @@ private theorem csInnerSeries_deriv_summable_bound (α : ℂ) :
       ∀ n y, ‖deriv (fun x => csCoeff α n * hermiteFunction n x) y‖ ≤ u n := by
   sorry
   -- SORRY STATUS: Uniform summability bound for derivative series
-  -- DIFFICULTY: Hard — needs the Kramers L∞ bound (uniform in both n and y)
-  -- ANALYSIS (session 095):
+  -- DIFFICULTY: Hard — needs a polynomial-in-n L∞ bound on Hermite functions
+  -- ANALYSIS (sessions 095, 102):
   --   This theorem requires a UNIFORM (in y) bound: ∀ n y, ‖c_n · φ_n'(y)‖ ≤ u(n).
-  --   The gaussian envelope gives ‖φ_n'(y)‖ ≤ C_n·(1+|y|)^{n+1}·exp(-y²/4), but
-  --   max_y of this expression grows like C_n·(2n)^{(n+1)/2}·e^{-n/2} which combined
-  --   with C_n ~ 2^{n/2}·√(n!) gives a bound that diverges when summed.
-  -- STRATEGY (once hermiteFunction_pointwise_bound is proved):
-  --   The derivative relation φ_n'(x) = √(n/2)·φ_{n-1}(x) - √((n+1)/2)·φ_{n+1}(x)
-  --   (from the three-term recurrence and annihilation relation) gives:
-  --   ‖φ_n'‖_∞ ≤ (√(n/2) + √((n+1)/2)) · ‖φ‖_∞ ≤ C√(n+1) · π^{-1/4}
-  --   once the Kramers bound ‖φ_k‖_∞ ≤ π^{-1/4} is established.
-  --   Then u(n) = C·‖α‖^n·√(n+1)/√(n!) is summable by ratio test.
-  -- DEPENDENCIES: hermiteFunction_pointwise_bound (or direct Kramers L∞ bound)
-  -- REFERENCE: Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1
+  --
+  -- WHY THE GAUSSIAN ENVELOPE CANNOT WORK:
+  --   The envelope gives ‖φ_n'(y)‖ ≤ C_n·(1+|y|)^{n+1}·exp(-y²/4).
+  --   sup_y of this is C_n · O((n/e)^{n/2}). With C_n ~ 2^{n/2}·√(n!),
+  --   the product |c_n| · C_n · sup ≈ |α|^n · (2c)^{n/2} · √(n!) which grows
+  --   SUPEREXPONENTIALLY. The Gaussian envelope is fundamentally unable to give
+  --   summable bounds because its constant C_n compensates the factorial decay in c_n.
+  --
+  -- CORRECT STRATEGY (requires polynomial L∞ bound):
+  --   1. Prove the 1D Agmon inequality: |f(x)|² ≤ 2 ‖f‖₂ ‖f'‖₂ (see note
+  --      on hermiteFunction_pointwise_bound).
+  --   2. This gives ‖φ_k‖_∞ ≤ (2(2k+1)/2)^{1/4} = O(k^{1/4}).
+  --   3. Use hermiteFunction_deriv_neighbors (PROVED):
+  --      2 φ_n'(y) = √(2n) φ_{n-1}(y) - √(2(n+1)) φ_{n+1}(y)
+  --      giving ‖φ_n'‖_∞ ≤ O(n^{1/2}) · O(n^{1/4}) = O(n^{3/4}).
+  --   4. Set u(n) = C · ‖α‖^n · (n+1)^{3/4} / √(n!).
+  --      Ratio test: u(n+1)/u(n) = ‖α‖ · ((n+2)/(n+1))^{3/4} / √(n+1) → 0.
+  --      So ∑ u(n) < ∞.
+  --
+  -- DEPENDENCIES: Agmon inequality (new, ~80 lines) + L² norm computation (~50 lines)
+  -- REFERENCE: Agmon, Lectures on Exponential Decay (1982); Thangavelu, Ch. 1
 
 /-- The derivative of the inner series can be computed term-by-term:
     (∑' n, c_n * φ_n)' = ∑' n, c_n * φ_n'. -/
@@ -1720,5 +1762,6 @@ assert_no_sorry hermiteFunction_contDiff
 -- assert_no_sorry hermiteFunction_product_integrable  -- skip: transitive sorry (gaussian_envelope)
 -- assert_no_sorry hermiteFunction_x_product_integrable  -- skip: transitive sorry (gaussian_envelope)
 assert_no_sorry hermiteFunction_gaussian_envelope
+assert_no_sorry hermiteFunction_succ_deriv
 end PhysProof
 -- ============================================================
