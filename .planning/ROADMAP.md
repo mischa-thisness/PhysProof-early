@@ -62,7 +62,7 @@ Phases 01-04 completed. 4 phases, 11 plans.
 **Plans**: 2 plans
 
 Plans:
-- [ ] 12-01-PLAN.md — Paper CSS, API route, modal HTML, openPaper pipeline, detail link swap
+- [x] 12-01-PLAN.md — Paper CSS, API route, modal HTML, openPaper pipeline, detail link swap
 - [ ] 12-02-PLAN.md — Static test content, Puppeteer validation, visual verification checkpoint
 
 ### Phase 13: Generation Pipeline
@@ -96,7 +96,7 @@ Phases execute in numeric order: 12 -> 13 -> 14
 | 01-04 | v1.0 | 11/11 | Complete | 2026-03-18 |
 | 05-08 | v2.0 | 8/8 | Complete | 2026-03-20 |
 | 09-11 | v3.0 | 6/6 | Complete | 2026-03-21 |
-| 12. Paper Rendering Infrastructure | v4.0 | 0/2 | Planned | - |
+| 12. Paper Rendering Infrastructure | v4.0 | 1/2 | In Progress|  |
 | 13. Generation Pipeline | v4.0 | 0/TBD | Not started | - |
 | 14. Cross-References and Polish | v4.0 | 0/TBD | Not started | - |
 

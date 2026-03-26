@@ -295,6 +295,14 @@ export async function handleApiRequest(request, env, path, url) {
         return new Response(content, { headers: { ...apiHeaders, "Content-Type": "text/html; charset=utf-8" } });
       }
 
+      if (path === "/api/paper") {
+        const filePath = url.searchParams.get("path");
+        if (!filePath) return new Response("Missing path", { status: 400, headers: apiHeaders });
+        const content = await env.PHYSPROOF.get("paper:" + filePath);
+        if (!content) return new Response("Paper not found", { status: 404, headers: apiHeaders });
+        return new Response(content, { headers: { ...apiHeaders, "Content-Type": "text/html; charset=utf-8" } });
+      }
+
       // === Analytics ===
 
       if (path === "/api/analytics") {

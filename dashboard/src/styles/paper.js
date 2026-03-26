@@ -1,0 +1,73 @@
+// Paper rendering CSS — theorem environments, Latin Modern font, open problems
+// Used by the paper modal for PhD-level mathematical document rendering
+
+export const PAPER_CSS = `
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: normal;
+  color: var(--text);
+  counter-reset: thm-counter;
+}
+.paper-body h2 { font-size: 18px; margin: 24px 0 8px; color: var(--heading-color); }
+.paper-body h3 { font-size: 15px; margin: 18px 0 6px; color: var(--heading-color); }
+.paper-body p { margin: 8px 0; }
+.paper-body code, .paper-body pre {
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+}
+.paper-body .katex-display { overflow-x: auto; padding: 4px 0; }
+
+.thm-env {
+  counter-increment: thm-counter;
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+
+.thm-proof { margin: 16px 0; padding: 12px 16px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\\25A0"; float: right; color: var(--text3); }
+
+.thm-open-problem {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 2px solid var(--amber);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM";
+  display: block;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right;
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent);
+  color: var(--red);
+}
+
+#paper-modal .modal-content { max-width: 900px; }
+
+@media (max-width: 600px) {
+  .paper-body { font-size: 13px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+`;
