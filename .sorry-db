@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-25T21:10:05.340177",
+  "generated": "2026-03-25T22:06:35.115508",
   "stats": {
-    "total": 116,
-    "total_sorry_tokens": 156,
-    "done": 398,
+    "total": 113,
+    "total_sorry_tokens": 150,
+    "done": 401,
     "vacuous": 0,
-    "ready": 116,
+    "ready": 113,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 28
       },
       "1": {
-        "open": 24,
-        "done": 97,
-        "open_tokens": 25,
-        "done_tokens": 97
+        "open": 23,
+        "done": 98,
+        "open_tokens": 24,
+        "done_tokens": 98
       },
       "2": {
         "open": 11,
@@ -29,10 +29,10 @@
         "done_tokens": 119
       },
       "3": {
-        "open": 35,
-        "done": 61,
-        "open_tokens": 68,
-        "done_tokens": 61
+        "open": 33,
+        "done": 63,
+        "open_tokens": 63,
+        "done_tokens": 63
       },
       "4": {
         "open": 16,
@@ -3725,9 +3725,9 @@
       "name": "theorem yosidaApprox_on_domain",
       "kind": "theorem",
       "decl_name": "yosidaApprox_on_domain",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The Yosida approximation acts on D(A) by A_r x = -r R(r)(Ax).  This algebraic identity is fundamental for proving A_r x \u2192 Ax.",
       "strategy": "Unfold yosidaApprox, use resolvent_on_domain_identity,",
       "reference": "",
@@ -3739,7 +3739,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T21:29:27.107722",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -3754,7 +3754,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1701,
+      "line": 1697,
       "name": "theorem yosida_approx_identity",
       "kind": "theorem",
       "decl_name": "yosida_approx_identity",
@@ -3787,7 +3787,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1731,
+      "line": 1727,
       "name": "theorem yosida_approx_converges_on_domain",
       "kind": "theorem",
       "decl_name": "yosida_approx_converges_on_domain",
@@ -3820,7 +3820,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1762,
+      "line": 1758,
       "name": "theorem yosida_exp_contraction",
       "kind": "theorem",
       "decl_name": "yosida_exp_contraction",
@@ -3853,7 +3853,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1790,
+      "line": 1786,
       "name": "theorem yosida_exp_cauchy",
       "kind": "theorem",
       "decl_name": "yosida_exp_cauchy",
@@ -3886,7 +3886,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1823,
+      "line": 1819,
       "name": "theorem hille_yosida_reverse",
       "kind": "theorem",
       "decl_name": "hille_yosida_reverse",
@@ -3919,7 +3919,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1870,
+      "line": 1866,
       "name": "theorem hille_yosida",
       "kind": "theorem",
       "decl_name": "hille_yosida",
@@ -3952,7 +3952,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2145,
+      "line": 2141,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
@@ -8971,13 +8971,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 433,
+      "line": 470,
       "name": "def DensityOperator.traceRight",
       "kind": "def",
       "decl_name": "DensityOperator.traceRight",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 2,
+      "sorry_count": 0,
       "description": "The partial trace of a density operator yields a density operator.  If \u03c1_AB is a valid density operator on H_A \u2297 H_B, then Tr_B(\u03c1_AB) is a valid density operator on H_A: it is self-adjoint, positive s",
       "strategy": "From \u03c1 hermitian + bilinearity of inner product",
       "reference": "Nielsen & Chuang (2000), \u00a72.4.3",
@@ -8993,7 +8993,7 @@
         "tensor_network"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T21:51:12.113829",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9008,13 +9008,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 511,
+      "line": 640,
       "name": "def DensityOperator.traceLeft",
       "kind": "def",
       "decl_name": "DensityOperator.traceLeft",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 3,
+      "sorry_count": 0,
       "description": "The left partial trace of a density operator yields a density operator.  If \u03c1_AB is a valid density operator on H_A \u2297 H_B, then Tr_A(\u03c1_AB) is a valid density operator on H_B.  Reference: Nielsen & Chu",
       "strategy": "Analogous to traceRight.hermitian",
       "reference": "Nielsen & Chuang (2000), \u00a72.4.3",
@@ -9030,7 +9030,7 @@
         "tensor_network"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-25T21:51:12.172467",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9045,7 +9045,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 620,
+      "line": 772,
       "name": "theorem strongSubadditivity",
       "kind": "theorem",
       "decl_name": "strongSubadditivity",
@@ -20241,8 +20241,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "calibration_source": "session 67"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -21464,7 +21463,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 6
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -23170,7 +23169,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 6
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",

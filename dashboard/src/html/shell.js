@@ -3825,7 +3825,9 @@ function renderSysmetricsWidget() {
   }
 
   // Row accent colors — one hue family per row for visual cohesion
-  var C = 'var(--blue)';   // CPU row
+  // Hardcode #a28de8 instead of var(--blue) because inline SVG stroke
+  // attributes don't always resolve CSS custom properties
+  var C = '#a28de8';   // CPU row
   var M = 'var(--green)';  // Memory row
   var IO = 'var(--text3)'; // I/O row
 

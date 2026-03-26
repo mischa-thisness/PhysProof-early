@@ -524,8 +524,8 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .sysmetrics-row > .sysm-group + .sysm-group { border-left: 1px solid var(--border); padding-left: 12px; }
 .sysmetrics-cell { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1 1 0; }
 .sysmetrics-cell svg { flex: 1 1 0; min-width: 40px; }
-.sysmetrics-label { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text3); min-width: 30px; flex-shrink: 0; }
-.sysmetrics-val { font-size: 9px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.sysmetrics-label { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #a28de8; min-width: 30px; flex-shrink: 0; }
+.sysmetrics-val { font-size: 9px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; color: #a28de8; }
 .sysmetrics-bar { flex: 1 1 0; min-width: 40px; height: 4px; background: var(--bg); border-radius: 2px; overflow: hidden; border: 1px solid var(--border); display: flex; }
 .sysmetrics-core { flex: 0 0 auto; width: 3px; height: 10px; border-radius: 1px; }
 .sysmetrics-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }

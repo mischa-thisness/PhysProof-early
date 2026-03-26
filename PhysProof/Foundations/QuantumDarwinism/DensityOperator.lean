@@ -423,6 +423,43 @@ theorem inner_partialTraceRight
   simp_rw [TensorProduct.smul_tmul']
   rw [← TensorProduct.sum_tmul, bA.sum_repr']
 
+/-- Off-diagonal inner product identity for partial trace:
+⟨φ, (Tr_B T)(ψ)⟩ = Σⱼ ⟨φ ⊗ fⱼ, T(ψ ⊗ fⱼ)⟩.
+
+Generalizes `inner_partialTraceRight` to distinct vectors φ, ψ. -/
+theorem inner_partialTraceRight_general
+    (T : (H_A ⊗[ℂ] H_B) →ₗ[ℂ] (H_A ⊗[ℂ] H_B)) (φ ψ : H_A) :
+    @inner ℂ H_A _ φ (partialTraceRight T ψ) =
+    ∑ j : Fin (Module.finrank ℂ H_B),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _ (φ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j)
+        (T (ψ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j)) := by
+  set bA := stdOrthonormalBasis ℂ H_A
+  set bB := stdOrthonormalBasis ℂ H_B
+  unfold partialTraceRight
+  simp only [LinearMap.sum_apply, LinearMap.coe_mk, AddHom.coe_mk,
+    inner_sum, inner_smul_right]
+  congr 1; ext j
+  have key : ∀ (a : Fin (Module.finrank ℂ H_A)),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _ (bA a ⊗ₜ[ℂ] bB j)
+        (T (ψ ⊗ₜ[ℂ] bB j)) * @inner ℂ H_A _ φ (bA a) =
+      @inner ℂ (H_A ⊗[ℂ] H_B) _
+        (@inner ℂ H_A _ (bA a) φ • (bA a ⊗ₜ[ℂ] bB j))
+        (T (ψ ⊗ₜ[ℂ] bB j)) := by
+    intro a
+    rw [inner_smul_left, mul_comm]
+    congr 1
+    exact (inner_conj_symm (𝕜 := ℂ) φ (bA a)).symm
+  rw [show (∑ a : Fin (Module.finrank ℂ H_A),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _ (bA a ⊗ₜ[ℂ] bB j)
+        (T (ψ ⊗ₜ[ℂ] bB j)) * @inner ℂ H_A _ φ (bA a)) =
+    ∑ a : Fin (Module.finrank ℂ H_A),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _
+        (@inner ℂ H_A _ (bA a) φ • (bA a ⊗ₜ[ℂ] bB j))
+        (T (ψ ⊗ₜ[ℂ] bB j)) from Finset.sum_congr rfl (fun a _ => key a)]
+  rw [← sum_inner (𝕜 := ℂ)]
+  simp_rw [TensorProduct.smul_tmul']
+  rw [← TensorProduct.sum_tmul, bA.sum_repr']
+
 /-- The partial trace of a density operator yields a density operator.
 
 If ρ_AB is a valid density operator on H_A ⊗ H_B, then Tr_B(ρ_AB) is
@@ -434,11 +471,30 @@ noncomputable def DensityOperator.traceRight
     (ρ : DensityOperator (H_A ⊗[ℂ] H_B)) : DensityOperator H_A where
   op := partialTraceRight ρ.op
   hermitian := by
-    sorry
-    -- SORRY STATUS: Partial trace preserves hermiticity
-    -- DIFFICULTY: Medium
-    -- STRATEGY: From ρ hermitian + bilinearity of inner product
-    -- REFERENCE: Nielsen & Chuang (2000), §2.4.3
+    intro φ ψ
+    -- Both sides equal Σ_j inner(ρ(φ⊗eⱼ), ψ⊗eⱼ) where eⱼ = stdOrthonormalBasis
+    trans (∑ j, @inner ℂ (H_A ⊗[ℂ] H_B) _
+        (ρ.op (φ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j))
+        (ψ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j))
+    · rw [inner_partialTraceRight_general]
+      congr 1; ext j; exact ρ.hermitian _ _
+    · symm
+      calc @inner ℂ H_A _ (partialTraceRight ρ.op φ) ψ
+          = starRingEnd ℂ (@inner ℂ H_A _ ψ (partialTraceRight ρ.op φ)) :=
+            (inner_conj_symm (𝕜 := ℂ) (partialTraceRight ρ.op φ) ψ).symm
+        _ = starRingEnd ℂ (∑ j, @inner ℂ (H_A ⊗[ℂ] H_B) _
+              (ψ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j)
+              (ρ.op (φ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j))) := by
+            congr 1; exact inner_partialTraceRight_general ρ.op ψ φ
+        _ = ∑ j, starRingEnd ℂ (@inner ℂ (H_A ⊗[ℂ] H_B) _
+              (ψ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j)
+              (ρ.op (φ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j))) :=
+            map_sum (starRingEnd ℂ) _ _
+        _ = ∑ j, @inner ℂ (H_A ⊗[ℂ] H_B) _
+              (ρ.op (φ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j))
+              (ψ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j) := by
+            congr 1; ext j
+            exact inner_conj_symm (𝕜 := ℂ) _ _
   pos := by
     intro ψ
     -- Re⟨ψ, (Tr_B ρ)(ψ)⟩ = Re(Σⱼ ⟨ψ ⊗ fⱼ, ρ(ψ ⊗ fⱼ)⟩) ≥ 0 by positivity of ρ
@@ -458,11 +514,14 @@ noncomputable def DensityOperator.traceRight
     intro j _
     exact ρ.pos (ψ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j)
   trace_one := by
-    sorry
-    -- SORRY STATUS: Partial trace preserves unit trace
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Tr(Tr_B ρ) = Tr(ρ) = 1, using orthonormal basis expansion
-    -- REFERENCE: Nielsen & Chuang (2000), §2.4.3
+    -- Tr_A(Tr_B ρ) = Σ_i ⟨bA i, (Tr_B ρ)(bA i)⟩ = Σ_i Σ_j ⟨bA i⊗bB j, ρ(bA i⊗bB j)⟩ = Tr(ρ) = 1
+    rw [LinearMap.trace_eq_sum_inner (partialTraceRight ρ.op)
+        (stdOrthonormalBasis ℂ H_A)]
+    simp_rw [inner_partialTraceRight]
+    rw [← Fintype.sum_prod_type']
+    simp_rw [← OrthonormalBasis.tensorProduct_apply]
+    rw [← LinearMap.trace_eq_sum_inner]
+    exact ρ.trace_one
 
 /-- Partial trace over the left (first) factor: Tr_A : L(H_A ⊗ H_B) → L(H_B).
 
@@ -502,6 +561,76 @@ noncomputable def partialTraceLeft
       simp_rw [hrew, ← Finset.smul_sum]
   }
 
+/-- Diagonal inner product identity for left partial trace:
+⟨χ, (Tr_A T)(χ)⟩ = Σₐ ⟨eₐ ⊗ χ, T(eₐ ⊗ χ)⟩. -/
+theorem inner_partialTraceLeft
+    (T : (H_A ⊗[ℂ] H_B) →ₗ[ℂ] (H_A ⊗[ℂ] H_B)) (χ : H_B) :
+    @inner ℂ H_B _ χ (partialTraceLeft T χ) =
+    ∑ a : Fin (Module.finrank ℂ H_A),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _ (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] χ)
+        (T (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] χ)) := by
+  set bA := stdOrthonormalBasis ℂ H_A
+  set bB := stdOrthonormalBasis ℂ H_B
+  unfold partialTraceLeft
+  simp only [LinearMap.sum_apply, LinearMap.coe_mk, AddHom.coe_mk,
+    inner_sum, inner_smul_right]
+  congr 1; ext a
+  have key : ∀ (j : Fin (Module.finrank ℂ H_B)),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _ (bA a ⊗ₜ[ℂ] bB j)
+        (T (bA a ⊗ₜ[ℂ] χ)) * @inner ℂ H_B _ χ (bB j) =
+      @inner ℂ (H_A ⊗[ℂ] H_B) _
+        (@inner ℂ H_B _ (bB j) χ • (bA a ⊗ₜ[ℂ] bB j))
+        (T (bA a ⊗ₜ[ℂ] χ)) := by
+    intro j
+    rw [inner_smul_left, mul_comm]
+    congr 1
+    exact (inner_conj_symm (𝕜 := ℂ) χ (bB j)).symm
+  rw [show (∑ j : Fin (Module.finrank ℂ H_B),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _ (bA a ⊗ₜ[ℂ] bB j)
+        (T (bA a ⊗ₜ[ℂ] χ)) * @inner ℂ H_B _ χ (bB j)) =
+    ∑ j : Fin (Module.finrank ℂ H_B),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _
+        (@inner ℂ H_B _ (bB j) χ • (bA a ⊗ₜ[ℂ] bB j))
+        (T (bA a ⊗ₜ[ℂ] χ)) from Finset.sum_congr rfl (fun j _ => key j)]
+  rw [← sum_inner (𝕜 := ℂ)]
+  simp_rw [← TensorProduct.tmul_smul]
+  rw [← TensorProduct.tmul_sum, bB.sum_repr']
+
+/-- Off-diagonal inner product identity for left partial trace:
+⟨χ, (Tr_A T)(ψ)⟩ = Σₐ ⟨eₐ ⊗ χ, T(eₐ ⊗ ψ)⟩. -/
+theorem inner_partialTraceLeft_general
+    (T : (H_A ⊗[ℂ] H_B) →ₗ[ℂ] (H_A ⊗[ℂ] H_B)) (χ ψ : H_B) :
+    @inner ℂ H_B _ χ (partialTraceLeft T ψ) =
+    ∑ a : Fin (Module.finrank ℂ H_A),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _ (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] χ)
+        (T (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] ψ)) := by
+  set bA := stdOrthonormalBasis ℂ H_A
+  set bB := stdOrthonormalBasis ℂ H_B
+  unfold partialTraceLeft
+  simp only [LinearMap.sum_apply, LinearMap.coe_mk, AddHom.coe_mk,
+    inner_sum, inner_smul_right]
+  congr 1; ext a
+  have key : ∀ (j : Fin (Module.finrank ℂ H_B)),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _ (bA a ⊗ₜ[ℂ] bB j)
+        (T (bA a ⊗ₜ[ℂ] ψ)) * @inner ℂ H_B _ χ (bB j) =
+      @inner ℂ (H_A ⊗[ℂ] H_B) _
+        (@inner ℂ H_B _ (bB j) χ • (bA a ⊗ₜ[ℂ] bB j))
+        (T (bA a ⊗ₜ[ℂ] ψ)) := by
+    intro j
+    rw [inner_smul_left, mul_comm]
+    congr 1
+    exact (inner_conj_symm (𝕜 := ℂ) χ (bB j)).symm
+  rw [show (∑ j : Fin (Module.finrank ℂ H_B),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _ (bA a ⊗ₜ[ℂ] bB j)
+        (T (bA a ⊗ₜ[ℂ] ψ)) * @inner ℂ H_B _ χ (bB j)) =
+    ∑ j : Fin (Module.finrank ℂ H_B),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _
+        (@inner ℂ H_B _ (bB j) χ • (bA a ⊗ₜ[ℂ] bB j))
+        (T (bA a ⊗ₜ[ℂ] ψ)) from Finset.sum_congr rfl (fun j _ => key j)]
+  rw [← sum_inner (𝕜 := ℂ)]
+  simp_rw [← TensorProduct.tmul_smul]
+  rw [← TensorProduct.tmul_sum, bB.sum_repr']
+
 /-- The left partial trace of a density operator yields a density operator.
 
 If ρ_AB is a valid density operator on H_A ⊗ H_B, then Tr_A(ρ_AB) is
@@ -512,23 +641,46 @@ noncomputable def DensityOperator.traceLeft
     (ρ : DensityOperator (H_A ⊗[ℂ] H_B)) : DensityOperator H_B where
   op := partialTraceLeft ρ.op
   hermitian := by
-    sorry
-    -- SORRY STATUS: Left partial trace preserves hermiticity
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Analogous to traceRight.hermitian
-    -- REFERENCE: Nielsen & Chuang (2000), §2.4.3
+    intro χ ψ
+    trans (∑ a, @inner ℂ (H_A ⊗[ℂ] H_B) _
+        (ρ.op (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] χ))
+        (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] ψ))
+    · rw [inner_partialTraceLeft_general]
+      congr 1; ext a; exact ρ.hermitian _ _
+    · symm
+      calc @inner ℂ H_B _ (partialTraceLeft ρ.op χ) ψ
+          = starRingEnd ℂ (@inner ℂ H_B _ ψ (partialTraceLeft ρ.op χ)) :=
+            (inner_conj_symm (𝕜 := ℂ) (partialTraceLeft ρ.op χ) ψ).symm
+        _ = starRingEnd ℂ (∑ a, @inner ℂ (H_A ⊗[ℂ] H_B) _
+              (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] ψ)
+              (ρ.op (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] χ))) := by
+            congr 1; exact inner_partialTraceLeft_general ρ.op ψ χ
+        _ = ∑ a, starRingEnd ℂ (@inner ℂ (H_A ⊗[ℂ] H_B) _
+              (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] ψ)
+              (ρ.op (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] χ))) :=
+            map_sum (starRingEnd ℂ) _ _
+        _ = ∑ a, @inner ℂ (H_A ⊗[ℂ] H_B) _
+              (ρ.op (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] χ))
+              (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] ψ) := by
+            congr 1; ext a
+            exact inner_conj_symm (𝕜 := ℂ) _ _
   pos := by
-    sorry
-    -- SORRY STATUS: Left partial trace preserves positivity
-    -- DIFFICULTY: Medium
-    -- STRATEGY: ⟨χ, (Tr_A ρ) χ⟩ = Σₐ ⟨eₐ⊗χ, ρ(eₐ⊗χ)⟩ ≥ 0 by positivity of ρ
-    -- REFERENCE: Nielsen & Chuang (2000), §2.4.3
+    intro χ
+    show 0 ≤ (@inner ℂ H_B _ χ (partialTraceLeft ρ.op χ)).re
+    rw [inner_partialTraceLeft]
+    rw [Complex.re_sum]
+    apply Finset.sum_nonneg
+    intro a _
+    exact ρ.pos (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] χ)
   trace_one := by
-    sorry
-    -- SORRY STATUS: Left partial trace preserves unit trace
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Tr(Tr_A ρ) = Tr(ρ) = 1
-    -- REFERENCE: Nielsen & Chuang (2000), §2.4.3
+    rw [LinearMap.trace_eq_sum_inner (partialTraceLeft ρ.op)
+        (stdOrthonormalBasis ℂ H_B)]
+    simp_rw [inner_partialTraceLeft]
+    rw [Finset.sum_comm]
+    rw [← Fintype.sum_prod_type']
+    simp_rw [← OrthonormalBasis.tensorProduct_apply]
+    rw [← LinearMap.trace_eq_sum_inner]
+    exact ρ.trace_one
 
 /-! ## Part IV: Quantum Mutual Information
 

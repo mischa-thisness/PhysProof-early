@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-25T21:10:05.004427",
+  "generated": "2026-03-25T22:06:34.784495",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -2803,91 +2803,91 @@
     },
     "yosida_approx_identity": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1701,
+      "line": 1697,
       "kind": "theorem",
       "signature": "theorem yosida_approx_identity (A : UnboundedOperator H) (hres : \u2200 (r : \u211d), 0 < r \u2192 (r : \u2102) \u2208 A.resolventSet) (hres_bound : \u2200 (r : \u211d) (hr : 0 < r), \u2016A.resolvent (\u2191r : \u2102) (hres r hr)\u2016 \u2264 r\u207b\u00b9) (y : H) : Filter.Tendsto (fun n : \u2115 => -((n : \u211d) + 1) \u2022 A.resolvent (\u2191((n : \u211d) + 1) : \u2102) (hres ((n : \u211d) + 1) (by positivity)) y - y) Filter.atTop (nhds 0)",
       "hash": "6874f2d5a2226b9c"
     },
     "yosida_approx_converges_on_domain": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1731,
+      "line": 1727,
       "kind": "theorem",
       "signature": "theorem yosida_approx_converges_on_domain (A : UnboundedOperator H) (hres : \u2200 (r : \u211d), 0 < r \u2192 (r : \u2102) \u2208 A.resolventSet) (hres_bound : \u2200 (r : \u211d) (hr : 0 < r), \u2016A.resolvent (\u2191r : \u2102) (hres r hr)\u2016 \u2264 r\u207b\u00b9) (x : A.domain) : Filter.Tendsto (fun n : \u2115 => yosidaApprox A ((n : \u211d) + 1) (by positivity) (hres ((n : \u211d) + 1) (by positivity)) (\u2191x : H) - A.toFun x) Filter.atTop (nhds 0)",
       "hash": "34cfa725e2894163"
     },
     "yosida_exp_contraction": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1762,
+      "line": 1758,
       "kind": "theorem",
       "signature": "theorem yosida_exp_contraction (A : UnboundedOperator H) (r : \u211d) (hr : 0 < r) (hr_res : (\u2191r : \u2102) \u2208 A.resolventSet) (hr_bound : \u2016A.resolvent (\u2191r : \u2102) hr_res\u2016 \u2264 r\u207b\u00b9) (t : \u211d) (ht : 0 \u2264 t) : \u2016exp (t \u2022 yosidaApprox A r hr hr_res)\u2016 \u2264 1",
       "hash": "8322cfa3763cf09e"
     },
     "yosida_exp_cauchy": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1790,
+      "line": 1786,
       "kind": "theorem",
       "signature": "theorem yosida_exp_cauchy (A : UnboundedOperator H) (hres : \u2200 (r : \u211d), 0 < r \u2192 (r : \u2102) \u2208 A.resolventSet) (hres_bound : \u2200 (r : \u211d) (hr : 0 < r), \u2016A.resolvent (\u2191r : \u2102) (hres r hr)\u2016 \u2264 r\u207b\u00b9) (t : \u211d) (ht : 0 \u2264 t) (x : H) : CauchySeq (fun n : \u2115 => exp (t \u2022 yosidaApprox A ((n : \u211d) + 1) (by positivity) (hres ((n : \u211d) + 1) (by positivity))) x)",
       "hash": "a1d4307813173db4"
     },
     "hille_yosida_reverse": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1823,
+      "line": 1819,
       "kind": "theorem",
       "signature": "theorem hille_yosida_reverse (A : UnboundedOperator H) (hclosed : A.IsClosed) (hres : \u2200 (r : \u211d), 0 < r \u2192 (r : \u2102) \u2208 A.resolventSet) : \u2203 (S : C0Semigroup H), S.IsContraction \u2227 (S.generator.graph : Set (H \u00d7 H)) = (A.graph : Set (H \u00d7 H))",
       "hash": "8d86ecc8e60c00b7"
     },
     "hille_yosida": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1870,
+      "line": 1866,
       "kind": "theorem",
       "signature": "theorem hille_yosida : \u2200 (A : UnboundedOperator H), (\u2203 (S : C0Semigroup H), S.IsContraction \u2227 (S.generator.graph : Set (H \u00d7 H)) = (A.graph : Set (H \u00d7 H))) \u2194 (A.IsClosed \u2227 \u2200 (r : \u211d), 0 < r \u2192 (r : \u2102) \u2208 A.resolventSet)",
       "hash": "bcc5500fe4e19504"
     },
     "dissipative_shiftByScalar_norm_bound": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1889,
+      "line": 1885,
       "kind": "theorem",
       "signature": "theorem dissipative_shiftByScalar_norm_bound (A : UnboundedOperator H) (hdiss : \u2200 (x : A.domain), ((@inner \u2102 H _ (A.toFun x) (\u2191x : H)) : \u2102).re \u2264 0) (r : \u211d) (hr : 0 < r) (x : A.domain) : r * \u2016(\u2191x : H)\u2016 \u2264 \u2016A.shiftByScalar (\u2191r : \u2102) x\u2016",
       "hash": "4403ea75c779608e"
     },
     "dissipative_shiftByScalar_injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1956,
+      "line": 1952,
       "kind": "theorem",
       "signature": "theorem dissipative_shiftByScalar_injective (A : UnboundedOperator H) (hdiss : \u2200 (x : A.domain), ((@inner \u2102 H _ (A.toFun x) (\u2191x : H)) : \u2102).re \u2264 0) (r : \u211d) (hr : 0 < r) : Function.Injective (A.shiftByScalar (\u2191r : \u2102))",
       "hash": "d5d6cbf352044f40"
     },
     "dissipative_surjective_resolvent": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1983,
+      "line": 1979,
       "kind": "theorem",
       "signature": "theorem dissipative_surjective_resolvent (A : UnboundedOperator H) (hclosed : A.IsClosed) (hdiss : \u2200 (x : A.domain), ((@inner \u2102 H _ (A.toFun x) (\u2191x : H)) : \u2102).re \u2264 0) (r : \u211d) (hr : 0 < r) (hsurj : Function.Surjective (A.shiftByScalar (\u2191r : \u2102))) : (\u2191r : \u2102) \u2208 A.resolventSet",
       "hash": "71c6b2049289c9b2"
     },
     "dissipative_resolvent_norm_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2004,
+      "line": 2000,
       "kind": "theorem",
       "signature": "theorem dissipative_resolvent_norm_le (A : UnboundedOperator H) (hdiss : \u2200 (x : A.domain), ((@inner \u2102 H _ (A.toFun x) (\u2191x : H)) : \u2102).re \u2264 0) (r : \u211d) (hr : 0 < r) (hr_res : (\u2191r : \u2102) \u2208 A.resolventSet) : \u2016A.resolvent (\u2191r : \u2102) hr_res\u2016 \u2264 r\u207b\u00b9",
       "hash": "50cacb6c0a519001"
     },
     "resolventSet_mem_of_dist_lt": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2031,
+      "line": 2027,
       "kind": "theorem",
       "signature": "theorem resolventSet_mem_of_dist_lt (A : UnboundedOperator H) (z\u2080 : \u2102) (hz\u2080 : z\u2080 \u2208 A.resolventSet) (w : \u2102) (hw : \u2016w - z\u2080\u2016 * \u2016A.resolvent z\u2080 hz\u2080\u2016 < 1) : w \u2208 A.resolventSet",
       "hash": "0d4302751995c2a3"
     },
     "dissipative_resolvent_doubling": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2111,
+      "line": 2107,
       "kind": "theorem",
       "signature": "theorem dissipative_resolvent_doubling (A : UnboundedOperator H) (hdiss : \u2200 (x : A.domain), ((@inner \u2102 H _ (A.toFun x) (\u2191x : H)) : \u2102).re \u2264 0) (s : \u211d) (hs : 0 < s) (hs_res : (\u2191s : \u2102) \u2208 A.resolventSet) (s' : \u211d) (hs' : 0 < s') (hs'_lt : s' < 2 * s) : (\u2191s' : \u2102) \u2208 A.resolventSet",
       "hash": "7c997fa55bb9fabe"
     },
     "lumer_phillips": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2145,
+      "line": 2141,
       "kind": "theorem",
       "signature": "theorem lumer_phillips : \u2200 (A : UnboundedOperator H), (\u2203 (S : C0Semigroup H), S.IsContraction \u2227 (S.generator.graph : Set (H \u00d7 H)) = (A.graph : Set (H \u00d7 H))) \u2194 (A.IsClosed \u2227 (\u2200 (x : A.domain), ((@inner \u2102 H _ (A.toFun x) (\u2191x : H)) : \u2102).re \u2264 0) \u2227 \u2203 (r : \u211d), 0 < r \u2227 Function.Surjective (A.shiftByScalar (\u2191r : \u2102)))",
       "hash": "9ea4a8d3e0c9bf09"
@@ -7029,51 +7029,72 @@
       "signature": "theorem inner_partialTraceRight (T : (H_A \u2297[\u2102] H_B) \u2192\u2097[\u2102] (H_A \u2297[\u2102] H_B)) (\u03c8 : H_A) : @inner \u2102 H_A _ \u03c8 (partialTraceRight T \u03c8) = \u2211 j : Fin (Module.finrank \u2102 H_B), @inner \u2102 (H_A \u2297[\u2102] H_B) _ (\u03c8 \u2297\u209c[\u2102] stdOrthonormalBasis \u2102 H_B j) (T (\u03c8 \u2297\u209c[\u2102] stdOrthonormalBasis \u2102 H_B j))",
       "hash": "906e652dcb1e813d"
     },
+    "inner_partialTraceRight_general": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 430,
+      "kind": "theorem",
+      "signature": "theorem inner_partialTraceRight_general (T : (H_A \u2297[\u2102] H_B) \u2192\u2097[\u2102] (H_A \u2297[\u2102] H_B)) (\u03c6 \u03c8 : H_A) : @inner \u2102 H_A _ \u03c6 (partialTraceRight T \u03c8) = \u2211 j : Fin (Module.finrank \u2102 H_B), @inner \u2102 (H_A \u2297[\u2102] H_B) _ (\u03c6 \u2297\u209c[\u2102] stdOrthonormalBasis \u2102 H_B j) (T (\u03c8 \u2297\u209c[\u2102] stdOrthonormalBasis \u2102 H_B j))",
+      "hash": "c8cc0b0088121cf8"
+    },
     "DensityOperator.traceRight": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 433,
+      "line": 470,
       "kind": "def",
       "signature": "noncomputable def DensityOperator.traceRight (\u03c1 : DensityOperator (H_A \u2297[\u2102] H_B)) : DensityOperator H_A where op",
       "hash": "75078798288cdb90"
     },
     "partialTraceLeft": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 476,
+      "line": 535,
       "kind": "def",
       "signature": "noncomputable def partialTraceLeft (T : (H_A \u2297[\u2102] H_B) \u2192\u2097[\u2102] (H_A \u2297[\u2102] H_B)) : H_B \u2192\u2097[\u2102] H_B",
       "hash": "a2460625d80ce18e"
     },
+    "inner_partialTraceLeft": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 566,
+      "kind": "theorem",
+      "signature": "theorem inner_partialTraceLeft (T : (H_A \u2297[\u2102] H_B) \u2192\u2097[\u2102] (H_A \u2297[\u2102] H_B)) (\u03c7 : H_B) : @inner \u2102 H_B _ \u03c7 (partialTraceLeft T \u03c7) = \u2211 a : Fin (Module.finrank \u2102 H_A), @inner \u2102 (H_A \u2297[\u2102] H_B) _ (stdOrthonormalBasis \u2102 H_A a \u2297\u209c[\u2102] \u03c7) (T (stdOrthonormalBasis \u2102 H_A a \u2297\u209c[\u2102] \u03c7))",
+      "hash": "917020ea2e2664a0"
+    },
+    "inner_partialTraceLeft_general": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 601,
+      "kind": "theorem",
+      "signature": "theorem inner_partialTraceLeft_general (T : (H_A \u2297[\u2102] H_B) \u2192\u2097[\u2102] (H_A \u2297[\u2102] H_B)) (\u03c7 \u03c8 : H_B) : @inner \u2102 H_B _ \u03c7 (partialTraceLeft T \u03c8) = \u2211 a : Fin (Module.finrank \u2102 H_A), @inner \u2102 (H_A \u2297[\u2102] H_B) _ (stdOrthonormalBasis \u2102 H_A a \u2297\u209c[\u2102] \u03c7) (T (stdOrthonormalBasis \u2102 H_A a \u2297\u209c[\u2102] \u03c8))",
+      "hash": "a3ffd637ebd30b19"
+    },
     "DensityOperator.traceLeft": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 511,
+      "line": 640,
       "kind": "def",
       "signature": "noncomputable def DensityOperator.traceLeft (\u03c1 : DensityOperator (H_A \u2297[\u2102] H_B)) : DensityOperator H_B where op",
       "hash": "98154c8b506cea48"
     },
     "quantumMutualInfo": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 544,
+      "line": 696,
       "kind": "def",
       "signature": "def quantumMutualInfo (S_A S_B S_AB : \u211d) : \u211d := S_A + S_B - S_AB /",
       "hash": "5e7abc4e3413b844"
     },
     "quantumMutualInfo_nonneg": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 548,
+      "line": 700,
       "kind": "theorem",
       "signature": "theorem quantumMutualInfo_nonneg (S_A S_B S_AB : \u211d) (h_subadditive : S_AB \u2264 S_A + S_B) : 0 \u2264 quantumMutualInfo S_A S_B S_AB",
       "hash": "bab93612db95803a"
     },
     "TripartiteEntropy": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 585,
+      "line": 737,
       "kind": "structure",
       "signature": "structure TripartiteEntropy (H_A H_B H_C : Type*) [NormedAddCommGroup H_A] [InnerProductSpace \u2102 H_A] [FiniteDimensional \u2102 H_A] [NormedAddCommGroup H_B] [InnerProductSpace \u2102 H_B] [FiniteDimensional \u2102 H_B] [NormedAddCommGroup H_C] [InnerProductSpace \u2102 H_C] [FiniteDimensional \u2102 H_C] where",
       "hash": "5a832d87b9a33431"
     },
     "strongSubadditivity": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 620,
+      "line": 772,
       "kind": "theorem",
       "signature": "theorem strongSubadditivity (t : TripartiteEntropy H_A H_B H_C) : vonNeumannEntropy t.\u03c1_ABC + vonNeumannEntropy t.\u03c1_B \u2264 vonNeumannEntropy t.\u03c1_AB + vonNeumannEntropy t.\u03c1_BC",
       "hash": "df672372d32fe3ec"

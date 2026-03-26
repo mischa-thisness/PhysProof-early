@@ -1679,12 +1679,8 @@ theorem yosidaApprox_on_domain (A : UnboundedOperator H)
     rw [← Complex.coe_smul]; congr 1; push_cast; ring
   have h2 : (r : ℝ) • (↑x : H) = (↑r : ℂ) • (↑x : H) :=
     (Complex.coe_smul r _).symm
-  sorry
-  -- SORRY STATUS: Pure algebraic identity (ℝ/ℂ scalar conversion)
-  -- DIFFICULTY: Easy (the identity A_r x = -r R(r)(Ax) is correct)
-  -- STRATEGY: Unfold yosidaApprox, use resolvent_on_domain_identity,
-  --   convert ℝ-smul to ℂ-smul via Complex.coe_smul, then abel.
-  --   The challenge is purely syntactic (ℝ vs ℂ scalar dance).
+  rw [sub_eq_add_neg]
+  congr 1 <;> exact congrArg Neg.neg ‹_›
 
 /-- The approximate identity J_r := -r R(r, A) converges strongly to I.
 
@@ -2321,5 +2317,6 @@ assert_no_sorry C0Semigroup.semigroup_integral_identity
 -- assert_no_sorry lumer_phillips  -- skip: proved from hille_yosida, transitively sorry'd
 -- Remaining sorrys: hille_yosida_forward (resolvent via Laplace), hille_yosida_reverse (Yosida approx)
 assert_no_sorry hille_yosida_forward
+assert_no_sorry yosidaApprox_on_domain
 end PhysProof
 -- ============================================================
