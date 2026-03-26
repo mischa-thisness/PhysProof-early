@@ -103,7 +103,7 @@ set_option autoImplicit false
 
 namespace PhysProof
 
-open Real
+open Real InnerProductSpace
 
 /-- A Hamiltonian has a ground state Ω if Ω is a normalized eigenvector
 with eigenvalue 0: HΩ = 0 and ‖Ω‖ = 1.
@@ -124,6 +124,13 @@ def UnboundedOperator.IsGroundState {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
     (Ham : UnboundedOperator H) (Omega : H) : Prop :=
   ∃ (hd : Omega ∈ Ham.domain), Ham.toFun ⟨Omega, hd⟩ = 0 ∧ ‖Omega‖ = 1
+
+/-- Extract the normalization ‖Ω‖ = 1 from a ground state hypothesis. -/
+theorem UnboundedOperator.IsGroundState.norm_eq {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {Ham : UnboundedOperator H} {Omega : H}
+    (hΩ : Ham.IsGroundState Omega) : ‖Omega‖ = 1 :=
+  hΩ.choose_spec.2
 
 /-- The connected (or truncated) correlation function between two
 bounded observables A and B in a state Ω:
@@ -257,6 +264,131 @@ theorem connectedCorrelation_smul_right {H : Type*} [NormedAddCommGroup H]
   simp only [ContinuousLinearMap.smul_comp, ContinuousLinearMap.smul_apply,
              inner_smul_right]
   ring
+
+/-! ## Ground state projector and excited subspace decomposition
+
+The connected correlation C(A, B) depends only on the excited component
+of AΩ — the part orthogonal to the ground state Ω. Writing
+P_Ω = |Ω⟩⟨Ω| (the rank-one projector onto span{Ω}), we have:
+
+  C(A, B) = ⟨Ω, B · (I - P_Ω)(AΩ)⟩
+
+This decomposition is the algebraic core of the exponential clustering
+theorem: the spectral gap controls the excited component (I - P_Ω)(AΩ)
+through the spectral measure, while the disconnected part P_Ω(AΩ)
+cancels exactly. -/
+
+/-- **Excited subspace decomposition of the connected correlation.**
+
+The connected correlation equals the inner product of Ω with B applied
+to the excited component of AΩ:
+
+  C(A, B) = ⟨Ω, B(AΩ - ⟨Ω, AΩ⟩Ω)⟩
+
+The vector AΩ - ⟨Ω, AΩ⟩Ω is the projection of AΩ onto the orthogonal
+complement of span{Ω}. When Ω is the ground state and H has a spectral
+gap, this excited component lives in the spectral subspace [Δ, ∞) and
+is suppressed by the gap.
+
+This identity follows from the algebra of inner products and the
+normalization ‖Ω‖ = 1 (which cancels the ⟨Ω, Ω⟩ factor). -/
+theorem connectedCorrelation_excited_subspace {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A B : H →L[ℂ] H) (Omega : H) (_hΩ : ‖Omega‖ = 1) :
+    connectedCorrelation A B Omega =
+    @inner ℂ H _ Omega (B (A Omega - (@inner ℂ H _ Omega (A Omega)) • Omega)) := by
+  unfold connectedCorrelation
+  simp only [map_sub, ContinuousLinearMap.map_smul,
+             inner_sub_right, inner_smul_right, ContinuousLinearMap.comp_apply]
+
+/-- The excited component AΩ - ⟨Ω, AΩ⟩Ω is orthogonal to the ground state Ω.
+
+This is the fundamental orthogonality that separates the connected from
+the disconnected correlation. The disconnected part ⟨Ω, AΩ⟩Ω is the
+projection onto span{Ω}, and the residual is by definition orthogonal. -/
+theorem excited_component_orthogonal {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (A : H →L[ℂ] H) (Omega : H) (hΩ : ‖Omega‖ = 1) :
+    @inner ℂ H _ Omega (A Omega - (@inner ℂ H _ Omega (A Omega)) • Omega) = 0 := by
+  rw [inner_sub_right, inner_smul_right]
+  have h1 : @inner ℂ H _ Omega Omega = (1 : ℂ) := by
+    rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ), hΩ]; norm_num
+  rw [h1, mul_one, sub_self]
+
+/-- **The excited component has norm at most ‖A‖.**
+
+For a normalized state Ω, the vector AΩ - ⟨Ω, AΩ⟩Ω (the component of
+AΩ orthogonal to Ω) satisfies:
+
+  ‖AΩ - ⟨Ω, AΩ⟩Ω‖ ≤ ‖A‖
+
+This follows from the Pythagorean theorem: AΩ = (excited part) + ⟨Ω, AΩ⟩Ω,
+the two parts are orthogonal, so ‖AΩ‖² = ‖excited‖² + |⟨Ω, AΩ⟩|².
+Thus ‖excited‖ ≤ ‖AΩ‖ ≤ ‖A‖ · ‖Ω‖ = ‖A‖.
+
+This bound is the key ingredient for the improved correlation bound
+(factor 1 instead of 2). -/
+theorem excited_component_norm_le {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (A : H →L[ℂ] H) (Omega : H) (hΩ : ‖Omega‖ = 1) :
+    ‖A Omega - (@inner ℂ H _ Omega (A Omega)) • Omega‖ ≤
+    ContinuousLinearMap.opNorm A := by
+  set v := A Omega; set c := @inner ℂ H _ Omega v
+  -- (v - cΩ) ⊥ (cΩ)
+  have h_ortho : @inner ℂ H _ (v - c • Omega) (c • Omega) = 0 := by
+    rw [inner_sub_left, inner_smul_left, inner_smul_right, inner_smul_right]
+    have h1 : @inner ℂ H _ Omega Omega = (1 : ℂ) := by
+      rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ), hΩ]; norm_num
+    rw [h1, show @inner ℂ H _ v Omega = starRingEnd ℂ c
+      from (inner_conj_symm (𝕜 := ℂ) v Omega).symm]
+    ring
+  -- Pythagorean: ‖v‖² = ‖v - cΩ‖² + ‖cΩ‖²
+  have h_pyth : ‖v‖ * ‖v‖ =
+      ‖v - c • Omega‖ * ‖v - c • Omega‖ +
+      ‖c • Omega‖ * ‖c • Omega‖ := by
+    have h := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
+      (v - c • Omega) (c • Omega) h_ortho
+    have hv : v - c • Omega + c • Omega = v := by abel
+    rwa [hv] at h
+  -- ‖v - cΩ‖ ≤ ‖v‖ ≤ ‖A‖
+  calc ‖v - c • Omega‖
+      ≤ ‖v‖ := by
+        nlinarith [sq_nonneg ‖c • Omega‖,
+                   norm_nonneg (v - c • Omega), norm_nonneg v]
+    _ ≤ ContinuousLinearMap.opNorm A * ‖Omega‖ :=
+        ContinuousLinearMap.le_opNorm _ _
+    _ = ContinuousLinearMap.opNorm A := by rw [hΩ, mul_one]
+
+/-- **Improved correlation bound: |C(A, B)| ≤ ‖A‖ · ‖B‖.**
+
+This is sharper than `connectedCorrelation_norm_le` which gives the
+bound 2‖A‖‖B‖. The improvement comes from the excited subspace
+decomposition: C(A, B) = ⟨Ω, B(excited AΩ)⟩ where the excited
+component has norm at most ‖A‖ (by the Pythagorean theorem), so:
+
+  |C(A,B)| ≤ ‖Ω‖ · ‖B‖ · ‖excited AΩ‖ ≤ 1 · ‖B‖ · ‖A‖
+
+The factor 2 in the original bound came from the triangle inequality
+applied to ⟨Ω, BAΩ⟩ - ⟨Ω, AΩ⟩⟨Ω, BΩ⟩; this decomposition avoids it
+by combining the two terms algebraically before estimating. -/
+theorem connectedCorrelation_norm_le_improved {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A B : H →L[ℂ] H) (Omega : H) (hΩ : ‖Omega‖ = 1) :
+    ‖connectedCorrelation A B Omega‖ ≤
+      ContinuousLinearMap.opNorm A * ContinuousLinearMap.opNorm B := by
+  rw [connectedCorrelation_excited_subspace A B Omega hΩ]
+  set u := A Omega - (@inner ℂ H _ Omega (A Omega)) • Omega
+  have hu : ‖u‖ ≤ ContinuousLinearMap.opNorm A :=
+    excited_component_norm_le A Omega hΩ
+  calc ‖@inner ℂ H _ Omega (B u)‖
+      ≤ ‖Omega‖ * ‖B u‖ := norm_inner_le_norm _ _
+    _ ≤ 1 * (ContinuousLinearMap.opNorm B * ‖u‖) := by
+        rw [hΩ]; gcongr; exact ContinuousLinearMap.le_opNorm _ _
+    _ ≤ 1 * (ContinuousLinearMap.opNorm B *
+        ContinuousLinearMap.opNorm A) := by
+        gcongr; exact ContinuousLinearMap.opNorm_nonneg _
+    _ = ContinuousLinearMap.opNorm A *
+        ContinuousLinearMap.opNorm B := by ring
 
 /-- The exponential decay bound is monotone in the gap: a larger spectral
 gap gives a tighter bound. If Δ₁ ≤ Δ₂ and d > 0, then
@@ -483,18 +615,25 @@ theorem spectral_gap_implies_exponential_decay
   -- SORRY STATUS: Exponential clustering theorem
   -- DIFFICULTY: Very hard (~500 lines in full generality)
   -- STRATEGY: Use the spectral decomposition of H. The connected
-  --   correlation can be written as:
-  --   C(A,B) = integral_{Delta}^{infty} e^{-lambda*d} d<Omega, A E(lambda) B Omega>
-  --   The exponential suppression comes from the gap: the integral
-  --   starts at lambda = Delta, not lambda = 0.
-  --   For lattice systems, this is the Hastings-Koma / Nachtergaele-Sims
-  --   bound using Lieb-Robinson bounds.
+  --   correlation can be written as (proved in this file):
+  --   C(A,B) = <Ω, B(AΩ - <Ω,AΩ>Ω)>  (connectedCorrelation_excited_subspace)
+  --   The excited component AΩ - <Ω,AΩ>Ω lives in the spectral subspace [Δ,∞).
+  --   Currently ||excited|| ≤ ||A|| (excited_component_norm_le), giving
+  --   |C(A,B)| ≤ ||A|| ||B|| (connectedCorrelation_norm_le_improved).
+  --   The missing step: use the spectral gap + Lieb-Robinson bounds to get
+  --   the exponential suppression factor exp(-Δd), replacing the universal
+  --   bound with the distance-dependent one.
   -- REFERENCE: Nachtergaele & Sims, Commun. Math. Phys. 265 (2006)
   --   https://arxiv.org/abs/math-ph/0506030
   -- DEPENDENCIES:
   --   1. SpectralMeasure.integralBounded / integralUnbounded (PVM integration)
   --   2. Lieb-Robinson bounds (not yet formalized -- need lattice structure)
   --   3. SpatialSeparation needs lattice metric, support sets, not just 0 < d
+  -- AVAILABLE INFRASTRUCTURE:
+  --   * connectedCorrelation_excited_subspace (algebraic decomposition)
+  --   * excited_component_orthogonal (orthogonality to ground state)
+  --   * excited_component_norm_le (Pythagorean norm bound)
+  --   * connectedCorrelation_norm_le_improved (improved ||A||||B|| bound)
 
 /-- **Exponential decay implies spectral gap** (converse direction).
 
@@ -585,5 +724,10 @@ assert_no_sorry expectation_norm_le
 assert_no_sorry connectedCorrelation_norm_le
 assert_no_sorry exp_neg_gap_le_one
 assert_no_sorry exp_neg_gap_pos
+assert_no_sorry UnboundedOperator.IsGroundState.norm_eq
+assert_no_sorry connectedCorrelation_excited_subspace
+assert_no_sorry excited_component_orthogonal
+assert_no_sorry excited_component_norm_le
+assert_no_sorry connectedCorrelation_norm_le_improved
 end PhysProof
 -- ============================================================
