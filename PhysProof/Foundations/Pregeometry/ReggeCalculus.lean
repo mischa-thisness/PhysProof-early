@@ -20,6 +20,7 @@ import PhysProof.Linter
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Real.Sqrt
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 /-!
 # Regge Calculus: Discrete General Relativity
 
@@ -117,6 +118,46 @@ noncomputable def deficitAngle {d : ℕ} {mesh : SimplicialMesh d}
     (h : Hinge d mesh) : ℝ :=
   2 * Real.pi - h.dihedralAngles.sum
 
+/-- The Cayley-Menger matrix for n vertices with squared pairwise distances.
+
+This is an (n+1) × (n+1) matrix (bordered distance matrix):
+```
+     [ 0   1       1       ...  1      ]
+     [ 1   d₀₀     d₀₁     ...  d₀(n-1)]
+CM = [ 1   d₁₀     d₁₁     ...  d₁(n-1)]
+     [ ... ...     ...     ...  ...    ]
+     [ 1   d(n-1)0 d(n-1)1 ...  d(n-1)(n-1)]
+```
+where `dᵢⱼ = edgeLengthSq(vᵢ, vⱼ)` and the vertices are given as a list. -/
+noncomputable def cayleyMengerMatrix (dists : List (List ℝ)) :
+    Matrix (Fin (dists.length + 1)) (Fin (dists.length + 1)) ℝ :=
+  fun i j =>
+    if i.val = 0 ∧ j.val = 0 then 0
+    else if i.val = 0 then 1
+    else if j.val = 0 then 1
+    else
+      let row := (dists.getD (i.val - 1) [])
+      row.getD (j.val - 1) 0
+
+/-- Volume of an n-simplex from the Cayley-Menger determinant.
+
+Given n+1 vertices with a squared distance matrix (as a list of lists),
+computes the n-dimensional volume via:
+  V² = (-1)^(n+1) / (2ⁿ · (n!)²) · det(CM)
+where CM is the (n+2)×(n+2) Cayley-Menger matrix.
+
+Since we take the absolute value and then square root, the sign factor
+(-1)^(n+1) is absorbed, giving:
+  V = √(|det(CM)| / (2ⁿ · (n!)²))
+
+Here n = numVerts - 1 is the dimension of the simplex. -/
+noncomputable def cayleyMengerVolume (dists : List (List ℝ)) : ℝ :=
+  let n := dists.length  -- number of vertices
+  let k := n - 1         -- dimension of simplex (n-1)
+  let cm := cayleyMengerMatrix dists
+  let d := Matrix.det cm
+  Real.sqrt (|d| / ((2 : ℝ) ^ k * ((Nat.factorial k : ℝ)) ^ 2))
+
 /-- Volume of a k-simplex from its squared edge lengths (Cayley-Menger).
 
 Given a Finset of (k+1) vertices with squared pairwise distances,
@@ -146,12 +187,11 @@ noncomputable def simplexVolume {V : Type*} [DecidableEq V]
     | _ => 0  -- impossible branch
   | _ =>
     -- General case: Cayley-Menger determinant for k ≥ 3
-    sorry
-    -- SORRY STATUS: General Cayley-Menger volume for k-simplices (k ≥ 3)
-    -- DIFFICULTY: Medium (requires Matrix.det from Mathlib)
-    -- STRATEGY: Build the (k+2)×(k+2) Cayley-Menger matrix from edgeLengthSq,
-    --   then V² = (-1)^(k+1) / (2^k (k!)²) det(CM)
-    -- REFERENCE: Blumenthal, "Theory and Applications of Distance Geometry" (1953)
+    -- Build the squared-distance matrix from the vertex list, then apply
+    -- the Cayley-Menger volume formula.
+    let vs := verts.toList
+    let dists : List (List ℝ) := vs.map (fun v => vs.map (fun w => edgeLengthSq v w))
+    cayleyMengerVolume dists
 
 /-- The (d−2)-dimensional volume (area) of a hinge.
 
@@ -194,8 +234,7 @@ theorem hingeArea_vertex {mesh : SimplicialMesh 2}
     hingeArea h = 1 := by
   have hc : h.hingeVertices.card = 1 := h.card_eq
   -- simplexVolume matches on verts.card; since card = 1, the second branch
-  -- fires and returns 1. (Warning: transitively references sorry in the
-  -- general Cayley-Menger branch, but that branch is unreachable here.)
+  -- fires and returns 1.
   change hingeArea h = 1
   unfold hingeArea simplexVolume
   conv_lhs => rw [show h.hingeVertices.card = 1 from hc]
