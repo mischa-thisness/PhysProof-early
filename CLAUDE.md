@@ -923,7 +923,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-25T18:28:27-06:00 -->
+<!-- Last updated: 2026-03-25T18:57:16-06:00 -->
 
 ## Current Project State
 
@@ -953,10 +953,9 @@ Build completed successfully.
 - `LocMorphism.comp` — session 098
 
 ### Sessions Completed
-       100 sessions
+       101 sessions
 
 ### Next Priority
-1. **Prove `singleStepSimulation` decBranch case** — ~150-200 lines following inc pattern
-2. **Fix `haltSimulation` statement** — restrict to explicit halt instruction
-3. **Prove `gapDetectorBitmap_correct`** — now unblocked by the 4 bitmap lemmas
-4. **SpectralTheorem Vandermonde core** — the key uniqueness argument
+1. **Prove polynomial iteration** `integralUnbounded E (t^d) x = T^d x` — this connects `functionalCalculus_comp` to the moment structure
+2. **Finite-window Vandermonde** — use Mathlib's Vandermonde lemma on integer sampling points to extract individual projections from moments
+3. **Continue other targets** — gapDetectorBitmap_correct (now unblocked), singleStepSimulation decBranch case
