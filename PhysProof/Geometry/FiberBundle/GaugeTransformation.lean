@@ -27,6 +27,9 @@ auditDate: 2026-03-18
 ---
 # Gauge Transformations: Group Structure and Action on Connections
 
+-- gemini-suggest: Propose formalizing the gauge group as the space of sections of the adjoint bundle `Ad(P) = P ×_G G` where `G` acts on itself by conjugation, using `Mathlib.Topology.FiberBundle.Basic`.
+-- STATUS: ACCEPTED — correct mathematical formulation. Gauge group = Gamma(Ad(P)) where Ad(P) = P x_G G with conjugation action.
+
 This file extends the GaugeTransformation defined in PrincipalBundle.lean
 with group structure, action on connections, gauge orbits, and the Gribov problem.
 

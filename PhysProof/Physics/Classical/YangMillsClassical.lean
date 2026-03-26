@@ -206,7 +206,13 @@ theorem fieldStrength_antisymm {gAlg : Type*} [NormedAddCommGroup gAlg]
     integration over ℝ⁴; for Schwartz-class gauge fields, this is finite.
 
     Reference: Peskin & Schroeder, QFT, Eq. (15.81);
-    Bleecker, Gauge Theory and Variational Principles, Ch. 8. -/
+    Bleecker, Gauge Theory and Variational Principles, Ch. 8.
+
+-- gemini-suggest: Rigorously link the classical Yang-Mills action to the quantum
+-- field theory's classical limit by formalizing the stationary phase approximation
+-- for the path integral as hbar -> 0.
+-- STATUS: DEFERRED — This IS the mass gap problem. Requires Phases 3-5 completion.
+-/
 noncomputable def yangMillsAction {gAlg : Type*} [NormedAddCommGroup gAlg]
     [NormedSpace ℝ gAlg]
     (bracket : gAlg → gAlg → gAlg)

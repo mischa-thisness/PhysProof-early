@@ -756,7 +756,12 @@ same `HasMassGap` predicate applied to a different operator.
 - In a crystal: T = the crystal Hamiltonian, Delta ~ 1 eV (silicon)
 - For a free field: T = the free Hamiltonian, Delta = particle mass m
 
-All four are `HasMassGap T hsa E Delta` with `Delta > 0`. -/
+All four are `HasMassGap T hsa E Delta` with `Delta > 0`.
+
+-- gemini-suggest: Formalize the density of states (DOS) rho(E) = sum_n integral dk delta(E - En(k))
+-- and prove that a band gap corresponds to a region where rho(E) = 0.
+-- STATUS: DEFERRED — DOS is useful but not on critical path.
+-/
 abbrev HasBandGap {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (Δ : ℝ) : Prop :=

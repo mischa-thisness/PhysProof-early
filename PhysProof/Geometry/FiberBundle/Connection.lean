@@ -129,6 +129,8 @@ structure LieAlgValued1Form
   -- fix:add_smooth_1form_condition
   -- reason:smooth field is True -- smoothness of 1-form not enforced
   -- (placeholder TangentData lacks manifold structure)
+  -- gemini-suggest: Replace 'True' with a rigorous `Smooth` condition using `Mathlib.Geometry.Manifold.ContMDiff` and `TangentBundle`.
+  -- STATUS: ACCEPTED — needs sorry'd real smoothness type, not True. Mathlib path: Mathlib.Geometry.Manifold.ContMDiff
   smooth : True := trivial
 
 /-- The adjoint action Ad : G → Aut(𝔤) as a placeholder function.
@@ -441,6 +443,8 @@ structure HorizontalPath
   -- reason:is_horizontal is True -- path velocity condition not
   -- enforceable (placeholder TangentData lacks path
   -- differentiation)
+  -- gemini-suggest: Replace 'True' with a rigorous `Prop` type enforcing that the path's velocity vector `(TangentSpace P (lift t))` is in the horizontal distribution `ker(ω)`.
+  -- STATUS: ACCEPTED — needs sorry'd kernel condition, not True. Replace with horizontal velocity condition once TangentBundle/path differentiation infrastructure is available.
   is_horizontal : True := trivial
 
 /-- Existence of horizontal lifts: given a connection ω, a path γ in M, and a starting

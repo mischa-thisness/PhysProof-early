@@ -1116,7 +1116,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-26T15:06:40-06:00 -->
+<!-- Last updated: 2026-03-26T16:28:52-06:00 -->
 
 ## Current Project State
 
@@ -1146,10 +1146,11 @@ Build completed successfully.
 - `yosidaApprox_on_domain` — session 103
 
 ### Sessions Completed
-       106 sessions
+       107 sessions
 
 ### Next Priority
-1. **`ib_resolvent_left_inverse`** (SpectralTheorem) — functional calculus left-inverse, ~100 lines mechanical. Then `bounded_integrals_agree_of_represents` follows.
-2. **Fix `hille_yosida` iff statement** — add ‖R(r)‖≤1/r to RHS, then `hille_yosida_reverse` becomes provable.
-3. **`integral_sq_exp_neg_sq`** (HarmonicOscillator) — Gaussian moment ∫x²e^{-x²}=√π/2 via IBP. Unblocks entire chain.
-4. **`dispatchBlock_matching_decBranch`** (TuringComplete) — mechanical tape tracing following inc patte
+1. **GaussianMeasure.charFunction upgrade**: Replace True with actual characteristic function formula — the one concrete True→real-type fix that's feasible now.
+2. **`ib_resolvent_left_inverse`** (SpectralTheorem): ~100 lines mechanical, unblocks PVM bridge.
+3. **Fix `hille_yosida` iff statement**: Add ‖R(r)‖≤1/r to RHS.
+4. **FockSpace BosonNParticleSpace concrete construction**: Resolve the toxic core. Use `(⨂[ℂ]^n H₁) ⧸ symmetrization` as concrete type.
+5. **CompactSimple.lean**: Use Gemini-va

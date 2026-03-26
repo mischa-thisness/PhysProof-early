@@ -74,6 +74,8 @@ For the transfer matrix, this follows from K(U,V) = exp(-βS) > 0.
 Reference: Reed & Simon, Vol IV, Def. XIII.43. -/
 def IsPositivityImproving
     (T : MeasureTheory.Lp (α := X) ℝ 2 μ → MeasureTheory.Lp (α := X) ℝ 2 μ) : Prop :=
+  -- gemini-suggest: ensure this definition is linked to the lattice transfer matrix construction in later phases to prove the uniqueness of the vacuum state and the existence of a spectral gap.
+  -- STATUS: ACCEPTED — correct connection to Phase 4.
   ∀ f : MeasureTheory.Lp (α := X) ℝ 2 μ,
     (∀ᵐ x ∂μ, (f : X → ℝ) x ≥ 0) →
     ¬(f = 0) →

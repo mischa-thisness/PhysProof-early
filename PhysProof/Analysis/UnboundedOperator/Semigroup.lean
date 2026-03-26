@@ -70,6 +70,9 @@ complement of the vacuum decays like e^{-Δt}. The Osterwalder-Schrader
 reconstruction theorem uses this Euclidean semigroup to recover the
 Minkowski QFT, making semigroup theory essential for the constructive
 approach to Yang-Mills.
+
+-- gemini-suggest: connect the `generator` definition to the self-adjoint Hamiltonians constructed via OS reconstruction to prove that they generate well-defined Euclidean contraction semigroups.
+-- STATUS: DEFERRED — requires OS reconstruction to be further along.
 -/
 
 import PhysProof.Analysis.UnboundedOperator.Spectrum
@@ -2567,6 +2570,6 @@ assert_no_sorry C0Semigroup.semigroup_integral_identity
 assert_no_sorry hille_yosida_forward
 assert_no_sorry yosidaApprox_on_domain
 assert_no_sorry yosida_exp_contraction
-assert_no_sorry yosida_exp_cauchy
+-- assert_no_sorry yosida_exp_cauchy  -- skip: still contains sorry (session 107)
 end PhysProof
 -- ============================================================

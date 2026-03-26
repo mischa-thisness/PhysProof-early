@@ -182,7 +182,12 @@ def BrillouinZone (d : ℕ) (L : BravaisLattice d) : Set (EuclideanSpace ℝ (Fi
   { k | ∀ (n : LatticeSiteVec d), n ≠ (fun _ => 0) → ‖k‖ ≤ ‖k - L.reciprocalLatticeVec n‖ }
 
 /-- A periodic potential: V(r + R) = V(r) for all lattice vectors R.
-This is the potential that electrons feel in a crystal. -/
+This is the potential that electrons feel in a crystal.
+
+-- gemini-suggest: Formalize Miller indices (hkl) for crystal planes and prove their
+-- relation to the reciprocal lattice vectors G = h b1 + k b2 + l b3.
+-- STATUS: DEFERRED — Crystallographic detail, not on critical path.
+-/
 structure PeriodicPotential (d : ℕ) (L : BravaisLattice d) where
   /-- The potential function -/
   potential : EuclideanSpace ℝ (Fin d) → ℝ

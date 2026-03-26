@@ -95,6 +95,10 @@ import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Util.AssertNoSorry
 
+-- gemini-suggest: Formalize the Peierls substitution t_ij -> t_ij exp(i q/hbar integral_i^j A . dl)
+-- to include the effects of an external magnetic field in the tight-binding model.
+-- STATUS: DEFERRED — requires gauge field infrastructure from Phase 2 (Connection.lean)
+
 set_option autoImplicit false
 
 namespace PhysProof

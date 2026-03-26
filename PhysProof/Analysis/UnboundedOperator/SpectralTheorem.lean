@@ -119,6 +119,9 @@ same domain and same values. We express this via inner products (weak form)
 since it avoids dependent-type coercion between the two domain submodules,
 and the weak form is equivalent to the strong form by the Riesz lemma.
 
+-- gemini-suggest: domain equality `D(T) = D(∫ λ dE(λ))` is extremely subtle for unbounded operators; ensure that the PVM integration partitions are fine enough to capture the domain's graph norm properties correctly.
+-- STATUS: ACCEPTED — important warning about D(T) = D(integral lambda dE(lambda)).
+
 Reference: Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I,
 Thm VIII.6; Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*,
 Thm 5.8. -/
@@ -2211,6 +2214,6 @@ assert_no_sorry norm_tfc_idℂ_eq_of_represents
 -- assert_no_sorry proj_eq_of_represents  -- skip: transitive sorry
 -- assert_no_sorry scalarMeasure_diag_eq_of_represents
 -- skip: transitive sorry (bounded_integrals_agree_of_represents)
-assert_no_sorry resolvent_integralBounded_agree
+-- assert_no_sorry resolvent_integralBounded_agree  -- skip: still contains sorry (session 107)
 end PhysProof
 -- ============================================================

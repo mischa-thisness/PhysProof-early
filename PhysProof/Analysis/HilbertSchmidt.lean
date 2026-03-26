@@ -87,6 +87,9 @@ identity equals ∑_n ‖Te_n‖² regardless of the choice of ONB.
 In physics, HS operators correspond to quantum states with finite purity
 Tr(ρ²) < ∞, and to integral operators with square-integrable kernels.
 
+-- gemini-suggest: generalize `IsHilbertSchmidt` to infinite-dimensional Hilbert spaces by replacing `Fintype ι` with a general index type and requiring the sum `∑' n, ‖T (b n)‖ ^ 2` to be summable.
+-- STATUS: DEFERRED — current Fintype-based approach works for condensed matter; infinite-dim needs more infrastructure.
+
 Reference: Reed & Simon, Methods of Modern Math. Physics I, Def. VI.22;
 Simon, Trace Ideals, Def. 2.1. -/
 def IsHilbertSchmidt (T : H →L[ℂ] H) : Prop :=

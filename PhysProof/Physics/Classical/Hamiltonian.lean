@@ -55,9 +55,13 @@ Also proved: `legendreTransform_involutive` (Fenchel-Moreau),
 The Yang-Mills Hamiltonian H_YM generates time evolution of gauge fields
 on a spatial slice. Its spectrum sigma(H_YM) = {0} union [Delta, infinity)
 defines the mass gap Delta -- the central quantity in the Clay Millennium
-Problem. Canonical quantization of Yang-Mills theory begins by passing
+canonical quantization of Yang-Mills theory begins by passing
 from the Lagrangian to the Hamiltonian via the Legendre transform defined
 here, then promoting Poisson brackets to commutators.
+
+-- gemini-suggest: Formalize Poisson brackets {f, g} = sum (df/dqi dg/dpi - df/dpi dg/dqi) and
+-- prove their relation to the commutator in canonical quantization [q^, p^] = ihbar {q, p}.
+-- STATUS: DEFERRED — Hamiltonian.lean is SORRY-FREE. Poisson brackets are a separate feature, not a fix.
 -/
 
 /- REFERENCES

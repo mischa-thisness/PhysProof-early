@@ -381,7 +381,10 @@ theorem sum_norm_sq_proj_le (E : ProjectionValuedMeasure H) (n : ℕ) (x : H) :
     T_n = Σ_{k=0}^{2n-1} f(-n+k) · E([-n+k, -n+k+1)).
 
     This uses unit-width intervals for simplicity. As n → ∞, [-n, n) expands
-    to cover ℝ and the step approximations converge pointwise. -/
+    to cover ℝ and the step approximations converge pointwise.
+
+    -- gemini-suggest: refine `stepApprox` to use 1/m-width intervals (sampling at `k/m`) to correctly support the change-of-variables needed for the unbounded spectral theorem's bounded transform.
+    -- STATUS: ACCEPTED — technically correct about 1/m-width intervals. -/
 def stepApprox (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (n : ℕ) : H →L[ℂ] H :=
   Finset.sum (Finset.range (2 * n)) (fun k =>

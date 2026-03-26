@@ -57,6 +57,11 @@ Energy-momentum conservation comes from spacetime translation invariance.
 The quantum version of Noether's theorem -- Ward identities -- constrains
 the structure of the quantum theory and plays a key role in proving
 renormalizability.
+
+-- gemini-suggest: Formalize the Ward-Takahashi identities in QED as the quantum
+-- generalization of Noether's theorem, linking current conservation to the
+-- properties of n-point correlation functions.
+-- STATUS: DEFERRED — Requires QFT path integral formalism (Phase 4/5).
 -/
 
 /- REFERENCES

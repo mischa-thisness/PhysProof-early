@@ -107,7 +107,10 @@ Unlike bounded (continuous) operators, T is not defined on all of H
 and is not required to be continuous. Examples from physics:
 - Position operator: (x̂ψ)(x) = xψ(x), domain = {ψ ∈ L² | xψ ∈ L²}
 - Momentum operator: (p̂ψ)(x) = -iℏψ'(x), domain = {ψ ∈ L² | ψ' ∈ L²}
-- Hamiltonians: H = -Δ + V, domain depends on V -/
+- Hamiltonians: H = -Δ + V, domain depends on V
+
+-- gemini-suggest: domain mismatches are a frequent source of errors in formalizing unbounded operators; consider using a unified "domain-safe" composition or addition helper to manage the intersecting submodules.
+-- STATUS: DEFERRED — good idea but premature abstraction. Domain tracking is done correctly case-by-case already. -/
 structure UnboundedOperator (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] where
   /-- The domain of the operator, a ℂ-submodule of H -/

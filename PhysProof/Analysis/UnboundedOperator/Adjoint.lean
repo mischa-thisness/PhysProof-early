@@ -146,6 +146,10 @@ is dense if and only if T is closable (Reed & Simon Vol I, Theorem VIII.1).
 Without closability, D(T*) may fail to be dense, so T* would not be a
 well-defined unbounded operator in our formalization (which requires
 dense domain). -/
+
+-- gemini-suggest: exercise extreme caution when proving equalities involving `adjointDomain` (D(T*)); subtle differences in how the domain is specified can lead to difficult-to-resolve type mismatches in downstream spectral proofs.
+-- STATUS: ACCEPTED — good warning, keep as documentation.
+
 def adjoint (hclosable : T.IsClosable) : UnboundedOperator H where
   domain := T.adjointDomain
   domain_dense := by

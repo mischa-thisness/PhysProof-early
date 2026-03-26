@@ -104,6 +104,9 @@ distribution φ and domain vectors x, y, the map f ↦ ⟨x, φ(f)y⟩ is a
 complex-valued tempered distribution. The Wightman n-point functions
 W_n(f₁, ..., fₙ) = ⟨Ω, φ(f₁)...φ(fₙ)Ω⟩ are built from these.
 
+-- gemini-suggest: investigate using `SchwartzMap.TemperedDistribution` directly if it provides more robust support for complex distributions and Fourier transforms, avoiding the need for the `MathTemperedDistributionC` alias.
+-- STATUS: ACCEPTED — Mathlib path confirmed: Mathlib.Analysis.Distribution.TemperedDistribution.
+
 Note: This is ℝ-linear (not ℂ-linear) because our Schwartz space is
 real-valued. For the fully complex theory with Fourier transform support,
 use Mathlib's `TemperedDistribution E F` which maps 𝓢(E, ℂ) →Lₚₜ[ℂ] F.

@@ -579,6 +579,9 @@ exponentially in their separation distance:
 
   |C(A, B)| <= ‖A‖ ‖B‖ exp(-Delta * d)
 
+-- gemini-suggest: use the `SpectralMeasure` associated with the `UnboundedOperator` to express the connected correlation as an integral over the spectrum, facilitating the proof of the exponential clustering theorem.
+-- STATUS: ACCEPTED — correct mathematical approach.
+
 This is the exponential clustering theorem.
 
 ### Physics meaning

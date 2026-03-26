@@ -371,6 +371,8 @@ def timeTranslateTestFn (t : ℝ) (f : EuclideanSpace ℝ (Fin 4) → ℝ) :
       https://doi.org/10.1007/978-1-4612-4728-9 -/
 noncomputable def OSHamiltonian (rp : ReflectionPositive) :
     OSHilbertSpace rp → OSHilbertSpace rp := by
+  -- gemini-suggest: use the `infinitesimalGenerator` from `PhysProof.Analysis.UnboundedOperator.Semigroup` to define the Hamiltonian as the generator of the time-translation contraction semigroup on the OS Hilbert space.
+  -- STATUS: ACCEPTED — correct strategy for OS Hamiltonian.
   sorry
   -- SORRY STATUS: OS Hamiltonian as generator of time translations
   -- DIFFICULTY: Very hard

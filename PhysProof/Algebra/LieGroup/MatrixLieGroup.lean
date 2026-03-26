@@ -27,6 +27,9 @@ auditDate: 2026-03-17
 ---
 # Matrix Lie Groups: SU(n) and SO(n)
 
+-- gemini-suggest: Propose aligning `SpecialUnitaryGroup` and `SpecialOrthogonalGroup` with `Mathlib.LinearAlgebra.UnitaryGroup` and `Mathlib.LinearAlgebra.OrthogonalGroup` while adding the `LieGroup` structure using `Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra`.
+-- STATUS: ACCEPTED — all Mathlib paths confirmed. Mathlib paths: Mathlib.LinearAlgebra.UnitaryGroup, Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
+
 This file defines the classical matrix Lie groups that appear in gauge theories
 and studies their basic properties as Lie groups, including the Lie algebra,
 exponential map, and key structural results.

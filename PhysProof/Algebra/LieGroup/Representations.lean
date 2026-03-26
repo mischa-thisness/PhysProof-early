@@ -104,6 +104,10 @@ structure LieGroupRep (G V : Type*)
   ρ : G →* (V →ₗ[ℂ] V)
   /-- Smoothness placeholder -/
   -- @audit severity:MEDIUM type:true-placeholder fix:add_smooth_rep_condition reason:smooth field is True -- smoothness of representation map not enforced
+  -- gemini-suggest: Replace 'True' with a rigorous smoothness condition such as `Smooth G (V →L[ℂ] V) ρ` using `Mathlib.Geometry.Manifold.ContMDiff`.
+  -- STATUS: ACCEPTED — replace True with sorry'd real smoothness type, not True. Mathlib path: Mathlib.Geometry.Manifold.ContMDiff
+  -- gemini-suggest: Use `Mathlib.RepresentationTheory.Basic` for Lie group representations to leverage standard Mathlib results on irreducibility and Schur's Lemma.
+  -- STATUS: ACCEPTED — Mathlib.RepresentationTheory.Basic confirmed. Mathlib path: Mathlib.RepresentationTheory.Basic
   smooth : True := trivial -- TODO: The representation ρ is a smooth map G → GL(V)
 
 /-- A representation of a Lie algebra g on a real vector space V.

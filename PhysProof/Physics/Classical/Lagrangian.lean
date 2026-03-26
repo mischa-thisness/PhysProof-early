@@ -53,6 +53,11 @@ Lagrangian with the gauge connection A as the dynamical variable and the
 field strength F as a generalised velocity. The Yang-Mills equations are
 precisely the Euler-Lagrange equations for this action. Every concept
 here -- action, stationarity, Euler-Lagrange -- carries over directly.
+
+-- gemini-suggest: Formalize the relation between the classical action S and the quantum
+-- path integral weight exp(iS/hbar), showing how the stationary action principle
+-- emerges as the hbar -> 0 limit (stationary phase).
+-- STATUS: DEFERRED — Requires WickRotation.lean and FunctionalIntegral infrastructure (Phase 4).
 -/
 
 /- REFERENCES

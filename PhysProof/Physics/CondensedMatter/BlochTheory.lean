@@ -166,6 +166,10 @@ semiconductor: there are no electronic states in the energy interval
 between the top of the valence band and the bottom of the conduction band.
 This is the condensed-matter analogue of the mass gap in QFT.
 
+-- gemini-suggest: Formalize the Berry connection A_n(k) = i <u_nk | grad_k | u_nk> and
+-- the Chern number as a topological invariant of the band structure.
+-- STATUS: DEFERRED — Requires differential geometry on Brillouin zone (Phase 2 infrastructure).
+
 Reference: Ashcroft & Mermin, Solid State Physics, Ch. 12. -/
 def hasIndirectBandGap {d : ℕ} {L : BravaisLattice d}
     (bs : BandStructure d L) (n : ℕ) (Δ : ℝ) : Prop :=

@@ -282,6 +282,8 @@ end BoundedSelfAdjoint
     supported on σ(T) ⊆ [-‖T‖, ‖T‖] such that T = ∫ λ dE(λ). -/
 def spectralPVM (T : BoundedSelfAdjoint H) :
     ProjectionValuedMeasure H := by
+  -- gemini-suggest: construct this PVM by applying the Continuous Functional Calculus to indicator functions of Borel sets (extended via the Riesz-Markov-Kakutani representation theorem) to bridge Mathlib's CFC with PVMs.
+  -- STATUS: ACCEPTED — this is the right approach. Mathlib path: Riesz-Markov-Kakutani.
   sorry
   -- SORRY STATUS: PVM for bounded self-adjoint operator
   -- DIFFICULTY: Very hard (500+ lines in textbooks)

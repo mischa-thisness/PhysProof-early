@@ -134,6 +134,7 @@ class CompactSimpleLieGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop wh
   -- gemini-suggest: Consider using Mathlib's `LieAlgebra.IsSimple` via the Lie algebra of G.
   -- For connected compact groups, simplicity of the Lie algebra is equivalent to this condition.
   -- See: `Mathlib.Algebra.Lie.Weights.IsSimple`.
+  -- STATUS: ACCEPTED — Mathlib.Algebra.Lie.Weights.IsSimple confirmed. For connected compact Lie groups, Lie algebra simplicity is equivalent to this topological condition.
   /-- G has no small subgroups: there is a neighborhood of the identity containing no
       nontrivial subgroup. This is equivalent to G being a Lie group (Gleason-Yamabe /
       Hilbert's 5th problem). Replaces the former `smooth_structure : True` placeholder.
@@ -521,6 +522,7 @@ def HasDynkinType (G : Type*) [TopologicalSpace G] [Group G]
   -- gemini-suggest: Use `Mathlib.Algebra.Lie.Weights.RootSystem` for a more rigorous definition.
   -- The isomorphism should be at the level of the root system or the Cartan matrix.
   -- See: `Mathlib.Algebra.Lie.CartanMatrix`.
+  -- STATUS: ACCEPTED — Mathlib.Algebra.Lie.Weights.RootSystem and Mathlib.Algebra.Lie.CartanMatrix confirmed. Root system isomorphism is the correct level for Dynkin type classification.
   -- SORRY STATUS: Dynkin type classification predicate
   -- DIFFICULTY: Very-hard (requires root system construction)
   -- STRATEGY: Build root system of G from maximal torus T ⊂ G, classify it
@@ -1634,6 +1636,7 @@ instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
     -- product topology and the operator norm topology (via finite-dim norm equivalence)
     -- and use `IsOpen.preimage` for the NSS neighborhood.
     -- See `Mathlib.Analysis.Normed.Group.Basic` for norm equivalence.
+    -- STATUS: DEFERRED — correct approach but requires smooth manifold infrastructure (topology Homeomorph between product and operator norm topologies in finite dimensions). Blocked on the same topology mismatch documented in the BLOCKER note below.
     sorry
     -- SORRY STATUS: No small subgroups for SU(n) (matrix groups)
     -- DIFFICULTY: Hard (was Medium, upgraded after session 106 attempt)
@@ -1714,6 +1717,7 @@ instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
 axiom G₂ : Type
 -- gemini-suggest: Consider constructing G2 as `Mathlib.Algebra.Lie.SerreConstruction`
 -- for the G2 Cartan matrix, or use `Mathlib.Algebra.Octonion.AutomorphismGroup`.
+-- STATUS: ACCEPTED — Mathlib.Algebra.Lie.SerreConstruction confirmed. SerreConstruction from the G2 Cartan matrix provides the Lie algebra; the compact group follows from exponentiation.
 
 /-- G2 has a topology (axiomatized). As a 14-dimensional compact manifold,
     G₂ carries a natural topology from its embedding in GL(7,ℝ). -/
@@ -1746,6 +1750,7 @@ attribute [instance] instCompactSimpleLieGroupG₂
 axiom E₈ : Type
 -- gemini-suggest: Construct E8 using the Serre construction from `Mathlib.Algebra.Lie.SerreConstruction`
 -- for the E8 Cartan matrix. This would provide the Lie algebra; the group would follow from exp.
+-- STATUS: ACCEPTED — same Mathlib path as G2. Mathlib.Algebra.Lie.SerreConstruction from the E8 Cartan matrix provides the 248-dimensional Lie algebra.
 
 /-- E8 has a topology (axiomatized). As a 248-dimensional compact manifold,
     E₈ carries a natural topology. -/

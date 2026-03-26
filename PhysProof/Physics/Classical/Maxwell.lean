@@ -55,6 +55,12 @@ self-interaction term [A, A] vanishes -- this is why electromagnetism is
 linear while the strong and weak forces (SU(3), SU(2)) are not. Yang and
 Mills (1954) discovered their theory by asking: what if we replace U(1)
 with a non-abelian group?
+
+-- gemini-suggest: Formalize the Aharonov-Bohm effect to demonstrate that the gauge
+-- potential A is more than a mathematical convenience, by showing that the
+-- phase factor exp(iq/hbar integral A . dx) has physical consequences in regions
+-- where F = 0.
+-- STATUS: DEFERRED — Requires fiber bundle holonomy from Connection.lean (Phase 2).
 -/
 
 /- REFERENCES

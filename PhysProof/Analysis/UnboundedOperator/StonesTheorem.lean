@@ -67,6 +67,9 @@ The theorem also underlies:
 - Noether's theorem in the quantum setting
 - The relationship between observables and symmetry generators
 
+-- gemini-suggest: use the uniqueness part of the `spectral_theorem` to prove that the generator of a unitary group is uniquely determined, which is essential for the bijective correspondence in Stone's theorem.
+-- STATUS: ACCEPTED — correct strategy pointer.
+
 ## Connection to Yang-Mills
 
 Stone's theorem connects the Yang-Mills Hamiltonian (a self-adjoint operator

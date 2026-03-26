@@ -179,6 +179,8 @@ structure LieAlgValued2Form
       This is a known limitation of the placeholder infrastructure,
       not a fake proof. -/
   -- @audit severity:MEDIUM type:true-placeholder fix:add_smooth_2form_condition reason:smooth field is True -- smoothness of 2-form not enforced (placeholder TangentData lacks manifold structure)
+  -- gemini-suggest: Replace 'True' with a rigorous `Smooth` condition on the 2-form section using `Mathlib.Geometry.Manifold.ContMDiff`.
+  -- STATUS: ACCEPTED — needs sorry'd real smoothness type, not True. Mathlib path: Mathlib.Geometry.Manifold.ContMDiff
   smooth : True
 
 /-- Placeholder Lie bracket on 𝔤.

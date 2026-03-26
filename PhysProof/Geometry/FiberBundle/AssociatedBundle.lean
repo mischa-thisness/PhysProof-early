@@ -26,6 +26,9 @@ auditDate: 2026-03-17
 ---
 # Associated Vector Bundles
 
+-- gemini-suggest: Propose formalizing `AssociatedBundle` using `Mathlib.Topology.FiberBundle.Basic` by defining it as the quotient of `P × F` by the diagonal `G`-action, leveraging Mathlib's quotient type infrastructure for topological spaces.
+-- STATUS: ACCEPTED — Mathlib.Topology.FiberBundle.Basic confirmed. Quotient of P x F by diagonal G-action is the standard construction.
+
 Given a principal G-bundle P -> M and a representation rho : G -> GL(V) of G on
 a vector space V, the associated bundle P x_G V is a vector bundle over M with
 fiber V. This is the construction that turns gauge fields into matter fields.

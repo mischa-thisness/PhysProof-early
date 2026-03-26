@@ -618,6 +618,16 @@ noncomputable def massShellRestriction (m : ℝ) (hm : 0 < m)
     states. To be promoted to a proper `fieldMap` (linear map on the common
     domain), linearity of creation/annihilation must be proved.
 
+    -- gemini-suggest: To rigorously define the `fieldMap`, prove that `segalFieldFn`
+    -- is linear by showing that the `Memℓp` condition in `creation` and `annihilation`
+    -- is always satisfied on the "finite particle" subspace $\bigoplus_{n=0}^\infty S^n(h)$.
+    -- Promoted `fieldMap` to a `LinearMap` on this dense subspace. For commutation
+    -- relations, prove that $[\phi(f), \phi(g)] = i \Delta_m(f, g) I$ by expanding
+    -- $\phi(f) = a(f_{on}) + a^\dagger(\bar{f}_{on})$ and using the Fock space CCR:
+    -- $[a(f), a^\dagger(g)] = \langle f, g \rangle_{L^2(d\Omega_m)}$. Verify that the
+    -- imaginary part of the inner product corresponds to the Pauli-Jordan propagator.
+    -- STATUS: ACCEPTED — Correct, this is the path to making fieldMap work.
+
     **Physics:** φ(f) creates a particle with wave packet f̃_m and
     annihilates a particle with wave packet conj(f̃_m). The sum ensures
     the field operator is self-adjoint (Hermitian) when f is real-valued.

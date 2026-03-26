@@ -119,6 +119,9 @@ structure OperatorValuedDistribution (n : ℕ)
     ∃ (T : TemperedDistributionC n),
       ∀ (f : SchwartzSpace n), T f = @inner ℂ H _ (x : H) (fieldMap f y)
 
+-- gemini-suggest: consider defining `OperatorValuedDistribution` as a `ContinuousLinearMap` from `SchwartzSpace n` to a space of (potentially unbounded) operators equipped with the weak operator topology to better align with Mathlib's functional analysis patterns.
+-- STATUS: ACCEPTED — aligns with Mathlib functional analysis patterns.
+
 namespace OperatorValuedDistribution
 
 variable {n : ℕ} {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]

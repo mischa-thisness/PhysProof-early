@@ -75,6 +75,9 @@ namespace PhysProof
 abbrev SchwartzSpace (n : ℕ) : Type :=
   SchwartzMap (EuclideanSpace ℝ (Fin n)) ℝ
 
+-- gemini-suggest: since Wightman QFT and operator-valued distributions typically require complex-valued test functions for Fourier analysis, consider making `SchwartzSpaceC` the primary type or providing more seamless conversions between the real and complex versions.
+-- STATUS: ACCEPTED — correct for Wightman QFT.
+
 /-- The complex-valued Schwartz space S(ℝⁿ, ℂ). -/
 abbrev SchwartzSpaceC (n : ℕ) : Type :=
   SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ

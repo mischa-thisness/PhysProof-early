@@ -103,6 +103,8 @@ variable {M : Type*} [TopologicalSpace M]
     We define this as a structure with an explicit projection map and Mathlib's
     `MulAction` for the G-action, rather than extending Mathlib's `FiberBundle`
     (which uses type families). -/
+-- gemini-suggest: Propose better formalization of principal bundles by leveraging `Mathlib.Geometry.Manifold.FiberBundle.Basic`, treating the bundle as a `FiberBundle` where the fiber is the group `G` itself and the action is equivariant.
+-- STATUS: ACCEPTED — Mathlib.Topology.FiberBundle.Basic confirmed. Future refactor should connect PrincipalBundle to Mathlib's FiberBundle via fiber family `fun x => proj ⁻¹' {x}` with G as fiber type.
 structure PrincipalBundle (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (P : Type*) [TopologicalSpace P] [MulAction G P]
     (M : Type*) [TopologicalSpace M] where

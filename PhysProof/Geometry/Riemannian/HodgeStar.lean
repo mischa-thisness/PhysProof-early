@@ -27,6 +27,11 @@ auditDate: 2026-03-17
 ---
 # The Hodge Star Operator
 
+-- gemini-suggest: Provide a specific suggestion for the Hodge star operator: leverage `Mathlib.LinearAlgebra.ExteriorAlgebra.Basic` and `Mathlib.Analysis.InnerProductSpace.Basic` to define the operator as the unique isomorphism `* : Λᵏ V → Λⁿ⁻ᵏ V` such that `α ∧ *β = ⟨α, β⟩ vol`.
+-- STATUS: ACCEPTED — Mathlib.LinearAlgebra.ExteriorAlgebra.Basic confirmed. Defining via the characterizing property alpha wedge *beta = <alpha, beta> vol is the correct approach.
+-- gemini-suggest: Suggest formalizing the Hodge star for sections of the cotangent bundle on Riemannian manifolds using `Mathlib.Geometry.Manifold.VectorBundle.Hom`.
+-- STATUS: DEFERRED — Mathlib.Geometry.Manifold.VectorBundle.Hom confirmed to exist, but requires smooth manifold + vector bundle infrastructure not yet available in PhysProof.
+
 The Hodge star operator * on an oriented n-dimensional inner product space
 maps k-forms to (n-k)-forms: * : Lambda^k(V*) -> Lambda^{n-k}(V*).
 
