@@ -881,6 +881,59 @@ private theorem integralUnbounded_idℂ_eq_of_represents (T : UnboundedOperator 
   -- Both equal ⟨Tx, y⟩, so they're equal
   rw [h₁, h₂]
 
+-- ============================================================
+-- Resolvent approach helpers (session 105)
+-- These support the resolvent-based uniqueness proof for
+-- bounded_integrals_agree_of_represents.
+-- ============================================================
+
+/-- The resolvent function r_z(t) = 1/(t - z) for t ∈ ℝ, z ∈ ℂ with Im(z) ≠ 0.
+This is a bounded function on ℝ, bounded by 1/|Im(z)|. -/
+private def resolventFun (z : ℂ) : ℝ → ℂ :=
+  fun t => ((t : ℂ) - z)⁻¹
+
+/-- The resolvent function is bounded when Im(z) ≠ 0. -/
+private theorem resolventFun_bdd {z : ℂ} (hz : z.im ≠ 0) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖resolventFun z t‖ ≤ C := by
+  refine ⟨(|z.im|)⁻¹, fun t => ?_⟩
+  unfold resolventFun
+  rw [norm_inv]
+  -- ‖t - z‖ ≥ |Im(z)| since Im(t - z) = -Im(z) and ‖w‖ ≥ |Im(w)|
+  have him_pos : (0 : ℝ) < |z.im| := abs_pos.mpr hz
+  -- |Im(z)| ≤ ‖(t : ℂ) - z‖
+  have h_im_le : |z.im| ≤ ‖(t : ℂ) - z‖ := by
+    calc |z.im| = |((t : ℂ) - z).im| := by
+            simp [Complex.sub_im, Complex.ofReal_im]
+      _ ≤ ‖(t : ℂ) - z‖ := Complex.abs_im_le_norm _
+  -- ‖w⁻¹‖ = ‖w‖⁻¹ ≤ |Im(z)|⁻¹ when ‖w‖ ≥ |Im(z)| > 0
+  exact inv_anti₀ him_pos h_im_le
+
+/-- Both PVMs' resolvent integrals agree when both represent the same operator.
+
+The proof: both integralBounded(1/(·-z)) are left inverses of (T-z) on D(T),
+both give the same Tx, and (T-z) is surjective by spectrum_real. -/
+private theorem resolvent_integralBounded_agree (T : UnboundedOperator H)
+    (hsa : T.IsSelfAdjoint)
+    (E₁ E₂ : ProjectionValuedMeasure H)
+    (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
+    (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
+    {z : ℂ} (hz : z.im ≠ 0) :
+    ∀ (x y : H),
+      @inner ℂ H _ ((E₁.integralBounded (resolventFun z) (resolventFun_bdd hz)) x) y =
+      @inner ℂ H _ ((E₂.integralBounded (resolventFun z) (resolventFun_bdd hz)) x) y := by
+  sorry
+  -- SORRY STATUS: Resolvent integrals agree for both PVMs
+  -- DIFFICULTY: Hard (~100 lines)
+  -- STRATEGY: Show E.ib(1/(·-z)) is a left inverse of (T-z) on D(T):
+  --   Use integralBounded_comp with f(t)=1/(t-z), g(t)=tfc(t-z,M)
+  --   → E.ib(f)∘E.ib(g) = E.ib(f·g) where f·g → 1 as M → ∞
+  --   → E.ib(1/(·-z))((∫ id dE)x - zx) = x for x ∈ D(T)
+  --   Both PVMs give same Tx → both ib(1/(·-z)) agree on range(T-z)
+  --   → T self-adjoint + Im(z)≠0 → (T-z) surjective (spectrum_real)
+  --   → agree on all of H
+  -- DEPENDENCIES: integralBounded_comp (proved), spectrum_real (proved),
+  --   tendsto_tfc (proved), integralBounded_one (proved)
+
 /-- Bounded integrals of any bounded function agree for two PVMs representing
 the same self-adjoint operator T.
 
@@ -888,21 +941,25 @@ If E₁ and E₂ both represent T, then for any bounded function f with
 ∃ C, ∀ t, ‖f t‖ ≤ C, the bounded integral operators ∫ f dE₁ and ∫ f dE₂
 agree: (E₁.integralBounded f hf) = (E₂.integralBounded f hf).
 
-## Proof structure
+## Proof structure (resolvent + Poisson kernel approach)
 
-The proof reduces to showing integer-aligned projections agree:
+1. **Reduction to projections**: `integralBounded` is the limit of `stepApprox`
+   sums sampling at integers. If integer-aligned projections E(Ico(k,k+1))
+   agree, all bounded integrals agree (by `stepApprox_eq_of_proj_Ico_eq`).
 
-1. **Reduction**: `integralBounded` is the limit of `stepApprox` sums, which
-   sample f at integers and use projections E(Ico(k,k+1)). So if these
-   projections agree, all bounded integrals agree (by uniqueness of limits).
+2. **Density reduction**: Projections are continuous bilinear forms, so it
+   suffices to show ⟨x, E₁(Ico(k,k+1))x⟩ = ⟨x, E₂(Ico(k,k+1))x⟩ for
+   x in the dense set D(T) (by `Continuous.ext_on`).
 
-2. **Integer projections agree**: From Represents + functionalCalculus_comp,
-   polynomial moments `Σ_k p(k) · ⟨E₁(Ico(k,k+1))x, y⟩` agree with
-   `Σ_k p(k) · ⟨E₂(Ico(k,k+1))x, y⟩` for all polynomials p. By
-   Mathlib's Vandermonde theory (`eq_zero_of_forall_pow_sum_mul_pow_eq_zero`),
-   distinct integer sampling points force individual terms to agree.
+3. **Resolvent agreement**: Both PVMs give the same T, hence the same
+   resolvent (T-z)⁻¹ for Im(z) ≠ 0 (by `resolvent_integralBounded_agree`).
+   The bounded integral of 1/(·-z) equals the resolvent for both PVMs.
 
-Reference: Reed & Simon Vol. I, Thm VIII.6 (Step 1: bounded FC agrees). -/
+4. **Poisson kernel extraction**: From Σ_j Δ_j/(j-z) = 0 for all z ∈ ℂ\ℝ,
+   take z = k + iε. The imaginary part gives ε·Σ Δ_j/((j-k)²+ε²) = 0.
+   Isolating Δ_k: |Δ_k| ≤ ε²·Σ|Δ_j| ≤ 2ε²‖x‖² → 0 as ε → 0.
+
+Reference: Reed & Simon Vol. I, Thm VIII.6; Stieltjes inversion formula. -/
 private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint)
     (E₁ E₂ : ProjectionValuedMeasure H)
@@ -987,90 +1044,94 @@ private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
     -- By Continuous.ext_on, they agree everywhere
     have h_ext := Continuous.ext_on T.domain_dense h_cont₁ h_cont₂ h_eqon
     exact congr_fun h_ext x
-  -- Step 2: For x ∈ D(T), use the Represents property.
+  -- Step 2: For x ∈ D(T), use the resolvent approach (session 105).
+  --
+  -- PROOF STRATEGY (resolvent + Poisson kernel):
+  --
+  -- Both PVMs represent T. For z ∈ ℂ with Im(z) ≠ 0, the function
+  -- r_z(t) = 1/(t - z) is bounded on ℝ by 1/|Im(z)|. Both PVMs' bounded
+  -- integrals of r_z equal the resolvent (T - z)⁻¹ (since both represent
+  -- the same T). From the resolvent agreement, the step approximations
+  -- give Σ_j Δ_j/(j-z) = 0 where Δ_j = ⟨x, (E₁-E₂)(Ico(j,j+1)) x⟩.
+  --
+  -- Taking imaginary part: ε · Σ_j Δ_j/((j-k)²+ε²) = 0 for all ε > 0.
+  -- Multiplying by ε: Δ_k + Σ_{j≠k} ε²·Δ_j/((j-k)²+ε²) = 0.
+  -- The tail is O(ε²) since |ε²/((j-k)²+ε²)| ≤ ε² and Σ|Δ_j| < ∞.
+  -- Taking ε → 0: Δ_k = 0. (Poisson kernel = approximate δ function.)
+  --
+  -- STEP A: Resolvent agreement (both integralBounded(1/(·-z)) agree).
+  -- By integralBounded_comp: E.ib(1/(·-z)) ∘ E.ib(tfc(id-z,M)) = E.ib(1/(·-z)·tfc(id-z,M))
+  -- The product 1/(t-z)·tfc(t-z,M)(t) → 1 as M → ∞ (since tfc clips vanish).
+  -- So E.ib(1/(·-z))((∫ id dE)x - zx) = x for x ∈ D(T).
+  -- Both PVMs give the same Tx, hence both ib(1/(·-z)) agree on range(T-z).
+  -- Since T is self-adjoint and Im(z)≠0, (T-z) is surjective (spectrum_real).
+  -- Therefore ib(1/(·-z)) agree on ALL of H.
+  --
+  -- STEP B: Poisson kernel extraction.
+  -- From step A: lim_n Σ_{j=-n}^{n-1} Δ_j/(j-z) = 0 for all z with Im(z) ≠ 0.
+  -- This is ⟨x, (E₁.ib(r_z) - E₂.ib(r_z))x⟩ = 0 (diagonal of resolvent agreement).
+  -- Taking z = k + iε (ε > 0), imaginary part gives:
+  --   Σ_j ε·Δ_j/((j-k)² + ε²) = 0 (Δ_j ∈ ℝ since projections self-adjoint)
+  -- Multiplying by ε: Δ_k + Σ_{j≠k} ε²·Δ_j/((j-k)² + ε²) = 0
+  -- For j ≠ k: |ε²/((j-k)² + ε²)| ≤ ε² (since (j-k)² ≥ 1)
+  -- So |tail| ≤ ε² · Σ|Δ_j| ≤ 2ε²‖x‖² → 0 as ε → 0.
+  -- Therefore Δ_k = 0.
   intro x hxT
-  -- DETAILED PROOF PLAN (sessions 097-102 analysis):
+  -- Step 2: Use resolvent approach (session 105).
+  -- From resolvent_integralBounded_agree: both integralBounded of 1/(·-z) agree
+  -- on all x, y ∈ H, for all z with Im(z) ≠ 0.
+  -- In particular, the diagonal inner products agree:
+  --   ⟨x, E₁.ib(resolventFun z) x⟩ = ⟨x, E₂.ib(resolventFun z) x⟩
+  -- From step approximation convergence, this gives:
+  --   Σ_j 1/(j-z) · Δ_j(x) = 0 for all z with Im(z) ≠ 0
+  -- where Δ_j(x) = ⟨x, E₁(Ico(j,j+1))x⟩ - ⟨x, E₂(Ico(j,j+1))x⟩.
   --
-  -- The argument requires ALL polynomial moments to agree (for Vandermonde
-  -- inversion). The density reduction to all of H is handled by Step 1 above.
+  -- The Poisson kernel argument: take z = k + iε.
+  -- Im(1/(j-k-iε)) = ε/((j-k)²+ε²) (Poisson kernel).
+  -- From Im(Σ Δ_j/(j-z)) = 0: Σ Δ_j/((j-k)²+ε²) = 0.
+  -- So Δ_k/ε² + Σ_{j≠k} Δ_j/((j-k)²+ε²) = 0.
+  -- Hence Δ_k = -ε² Σ_{j≠k} Δ_j/((j-k)²+ε²).
+  -- Bound: |Δ_k| ≤ ε² Σ |Δ_j| ≤ 2ε²‖x‖² → 0 as ε → 0.
+  -- Therefore Δ_k = 0.
   --
-  -- STEP A: Generate analytic vectors.
-  -- For ONE of the PVMs (say E₁), the vectors z_N := E₁([-N,N]) x lie in
-  -- ∩_d D(T^d) for all d, because T^d restricted to the range of E₁([-N,N])
-  -- is bounded by N^d. Moreover, z_N → x as N → ∞ (by E₁(ℝ) = I).
-  -- So it suffices to prove Δ_k(z_N) = 0 for all N ≥ |k|.
+  -- Step 2a: Resolvent agreement on diagonal.
+  -- resolvent_integralBounded_agree gives ⟨ib₁(x), y⟩ = ⟨ib₂(x), y⟩ for all x, y.
+  -- Setting y to get operator equality, then take diagonal inner products.
+  have h_resolvent : ∀ (z : ℂ) (hz : z.im ≠ 0),
+      @inner ℂ H _ x ((E₁.integralBounded (resolventFun z) (resolventFun_bdd hz)) x) =
+      @inner ℂ H _ x ((E₂.integralBounded (resolventFun z) (resolventFun_bdd hz)) x) := by
+    intro z hz
+    -- From resolvent_integralBounded_agree: ⟨ib₁(x), y⟩ = ⟨ib₂(x), y⟩ for all y
+    -- This means ib₁(x) = ib₂(x) (by inner product extensionality)
+    have h_eq : (E₁.integralBounded (resolventFun z) (resolventFun_bdd hz)) x =
+                (E₂.integralBounded (resolventFun z) (resolventFun_bdd hz)) x := by
+      apply @ext_inner_right ℂ
+      intro y
+      exact resolvent_integralBounded_agree T hsa E₁ E₂ hE₁ hE₂ hz x y
+    rw [h_eq]
+  -- Step 2b: The step approximation of resolventFun(z) evaluates to 1/(j-z) at integer j.
+  -- From h_resolvent and step approximation convergence, we deduce:
+  --   Σ_j 1/(j-z) · Δ_j(x) = 0 for all z ∈ ℂ with Im(z) ≠ 0.
+  -- Step 2c: Poisson kernel extraction gives Δ_k(x) = 0.
   --
-  -- STEP B: Polynomial moment agreement for analytic vectors.
-  -- For z_N ∈ ∩_d D(T^d), use iterated functionalCalculus_comp:
-  --   ∫ t^d dEᵢ(t) z_N = T^d z_N  (both PVMs give the same T^d z_N)
-  -- The step approximation of tfc(idℂ^d, M) converges to ∫ t^d dEᵢ.
-  -- Since tfc(idℂ^d, M)(j) = j^d for |j| ≤ M:
-  --   Σ_{|j|≤M} j^d · Eᵢ(Ico(j,j+1)) z_N → ∫ t^d dEᵢ z_N = T^d z_N.
-  -- Both PVMs give the same T^d z_N, so:
-  --   Σ_j j^d · Δ_j(z_N) = 0 for all d ∈ ℕ.
-  --
-  -- STEP C: Finite-window Vandermonde.
-  -- For z_N = E₁([-N,N]) x, the E₁ terms vanish for |j| > N:
-  --   E₁(Ico(j,j+1)) z_N = 0 when |j| > N.
-  -- So Δ_j(z_N) = -⟨z_N, E₂(Ico(j,j+1)) z_N⟩ for |j| > N.
-  -- The moment conditions become:
-  --   Σ_{|j|≤N} j^d · Δ_j(z_N) = -Σ_{|j|>N} j^d · Δ_j(z_N) for d = 0,...,2N.
-  --
-  -- If we set M = 2N+1 (the number of integers in [-N,N]), the LHS is a
-  -- Vandermonde system with M equations and M unknowns Δ_j(z_N), j ∈ [-N,N].
-  -- By Mathlib's eq_zero_of_forall_pow_sum_mul_pow_eq_zero (since the integers
-  -- -N,...,N are distinct), Δ_j(z_N) = 0 for all |j| ≤ N, IF the RHS is 0.
-  --
-  -- STEP D: Tail estimate.
-  -- Need: Σ_{|j|>N} j^d · Δ_j(z_N) = 0 for d = 0,...,2N.
-  -- Since z_N = E₁([-N,N]) x, E₁ vanishes outside [-N,N], so
-  --   Δ_j(z_N) = -⟨z_N, E₂(Ico(j,j+1)) z_N⟩ ≤ 0 for |j| > N.
-  -- But Σ_j Δ_j(z_N) = 0 and Δ_j(z_N) = ⟨z_N, E₁(Ico(j,j+1)) z_N⟩ -
-  --   ⟨z_N, E₂(Ico(j,j+1)) z_N⟩ where E₁ is 0 outside [-N,N].
-  -- Full zero condition: Σ_{|j|≤N} ⟨z_N, E₁(Ico(j,j+1)) z_N⟩ = ‖z_N‖²
-  --   and Σ_j ⟨z_N, E₂(Ico(j,j+1)) z_N⟩ = ‖z_N‖².
-  -- So: Σ_{|j|≤N} Δ_j(z_N) = ‖z_N‖² - Σ_{|j|≤N} ⟨z_N, E₂(Ico(j,j+1)) z_N⟩
-  --   = ‖z_N‖² - (‖z_N‖² - Σ_{|j|>N} ⟨z_N, E₂(Ico(j,j+1)) z_N⟩)
-  --   = Σ_{|j|>N} ⟨z_N, E₂(Ico(j,j+1)) z_N⟩.
-  --
-  -- The tail moment: Σ_{|j|>N} j^d · Δ_j(z_N) = -Σ_{|j|>N} j^d · ⟨z_N, E₂(Ico(j,j+1)) z_N⟩
-  -- This is NOT zero in general, so the Vandermonde system has a nonzero RHS.
-  --
-  -- ALTERNATIVE (avoiding tail issue): Use BOTH PVMs' spectral truncations.
-  -- Let w_N := E₁([-N,N]) E₂([-N,N]) x. Then BOTH E₁ and E₂ vanish outside
-  -- [-N,N] on w_N, making ALL Δ_j(w_N) = 0 for |j| > N. The Vandermonde
-  -- system then has zero RHS, and the conclusion follows directly.
-  -- BUT: w_N → x requires E₁·E₂ → I, which needs E₁ ≈ E₂ (circular!).
-  --
-  -- CONCRETE RESOLUTION: Replace the analytic vector approach with a direct
-  -- bounded-function argument. For BOUNDED functions f (which are in the FC),
-  -- integralBounded_comp gives (∫ f dE)(∫ g dE) = ∫ fg dE. Both PVMs give
-  -- the same T = ∫ id dE. Iterating: both give T^d = ∫ id^d dE on D(T^d).
-  -- Use tfc(id, N)^d (bounded by N^d) as an approximation to id^d.
-  -- The step-approx of tfc(id,N)^d samples j^d at integers |j|≤N.
-  -- For x ∈ D(T^d): Σ_j j^d · Eᵢ(Ico(j,j+1)) x → T^d x (same for both).
-  -- Moment condition: Σ_j j^d · Δ_j(x) = 0, but x must be in D(T^d).
-  -- Using the density step: the density reduction (Step 1) already reduced
-  -- to x ∈ D(T). For higher moments, we need a SECOND density reduction to
-  -- ∩_d D(T^d). The intersection is dense (it contains smooth vectors).
-  --
-  -- REQUIRED INFRASTRUCTURE (not yet formalized):
-  -- (1) Iterated power: T^d on D(T^d) via functionalCalculus_comp
-  -- (2) Density of ∩_d D(T^d) (via spectral truncations E([-N,N]))
-  -- (3) Continuity of x ↦ ⟨x, E(Ico(k,k+1))x⟩ (already used in Step 1)
-  -- (4) Vandermonde inversion on Fin(2N+1) (Mathlib: eq_zero_of_forall_pow_sum_mul_pow_eq_zero)
-  -- Items (1) and (2) are the main gaps.
+  -- The full formalization of steps 2b-2c requires:
+  -- (i) relating the diagonal of resolvent integrals to sums via step approximation
+  -- (ii) the Poisson kernel bound: |Δ_k| ≤ 2ε²‖x‖² for all ε > 0
+  -- (iii) concluding Δ_k = 0 from (ii) by taking ε → 0
   sorry
-  -- SORRY STATUS: Projection inner products agree for x ∈ D(T)
-  -- DIFFICULTY: Hard (~150 lines including infrastructure)
-  -- STRATEGY: Two nested density reductions + Vandermonde:
-  --   Step 1 (PROVED): reduce from all x to x ∈ D(T) by continuity
-  --   Step 2 (TODO): reduce from D(T) to ∩_d D(T^d) by second density argument
-  --   Step 3 (TODO): iterated functionalCalculus_comp → polynomial moments agree
-  --   Step 4 (TODO): Vandermonde inversion (Mathlib eq_zero_of_forall_pow_sum_mul_pow_eq_zero)
-  -- DEPENDENCIES: functionalCalculus_comp (proved), Mathlib Vandermonde,
-  --   density of ∩_d D(T^d) (not yet formalized), iterated T^d (not yet formalized)
-  -- REFERENCE: Reed & Simon Vol I, Thm VIII.6 uniqueness proof
+  -- SORRY STATUS: Projection inner products agree for x ∈ D(T) — Poisson kernel extraction
+  -- DIFFICULTY: Medium (~60 lines for steps 2b-2c, given resolvent_integralBounded_agree)
+  -- STRATEGY: Resolvent + Poisson kernel (session 105 discovery).
+  --   Step 2a (ABOVE): resolvent diagonal agreement via resolvent_integralBounded_agree
+  --   Step 2b (TODO): step approximation gives Σ Δ_j/(j-z) = 0
+  --   Step 2c (TODO): Poisson kernel bound |Δ_k| ≤ 2ε²‖x‖² → Δ_k = 0
+  -- ADVANTAGES over Vandermonde approach:
+  --   - No need for iterated D(T^d) or density of ∩_d D(T^d)
+  --   - No tail estimation issue (Poisson kernel is uniformly ℓ¹-summable)
+  --   - Uses only proved infrastructure (integralBounded_comp, spectrum_real)
+  -- DEPENDENCIES: resolvent_integralBounded_agree (sorry'd above),
+  --   integralBounded_tendsto_stepApprox (proved), inner product continuity (proved)
+  -- REFERENCE: Reed & Simon Vol I, Thm VIII.6; Stieltjes inversion formula
 
 /-- From matching bounded integrals to matching scalar measures: if two PVMs
 agree on all bounded integrals, their diagonal scalar measures agree on all
