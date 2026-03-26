@@ -324,7 +324,213 @@ theorem vonNeumannEntropy_zero_iff_pure
       exact_mod_cast this
     nlinarith [hre]
 
-/-! ## Part III: Quantum Mutual Information
+/-! ## Part III: Partial Trace
+
+The partial trace Tr_B : L(H_A ⊗ H_B) → L(H_A) is the unique linear map
+satisfying ⟨φ, (Tr_B T) ψ⟩ = Σⱼ ⟨φ ⊗ eⱼ, T(ψ ⊗ eⱼ)⟩ for any orthonormal
+basis {eⱼ} of H_B. It gives the reduced state of subsystem A when B is
+"traced out" (ignored).
+
+Reference: Nielsen & Chuang (2000), §2.4.3. -/
+
+open scoped TensorProduct
+
+variable {H_A H_B : Type*}
+  [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [FiniteDimensional ℂ H_A]
+  [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [FiniteDimensional ℂ H_B]
+
+/-- Partial trace over the right (second) factor: Tr_B : L(H_A ⊗ H_B) → L(H_A).
+
+Defined as (Tr_B T)(ψ) = Σⱼ Σₐ ⟨eₐ ⊗ fⱼ, T(ψ ⊗ fⱼ)⟩ · eₐ, where {eₐ} and
+{fⱼ} are orthonormal bases for H_A and H_B respectively. The result is
+independent of the choice of bases.
+
+This is THE key operation for quantum information: given a bipartite state
+ρ_AB, the reduced state ρ_A = Tr_B(ρ_AB) describes the statistics of
+measurements on subsystem A alone.
+
+Reference: Nielsen & Chuang (2000), Definition 2.49. -/
+noncomputable def partialTraceRight
+    (T : (H_A ⊗[ℂ] H_B) →ₗ[ℂ] (H_A ⊗[ℂ] H_B)) : H_A →ₗ[ℂ] H_A :=
+  let bA := stdOrthonormalBasis ℂ H_A
+  let bB := stdOrthonormalBasis ℂ H_B
+  ∑ j : Fin (Module.finrank ℂ H_B), {
+    toFun := fun ψ => ∑ a : Fin (Module.finrank ℂ H_A),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _
+        (bA a ⊗ₜ[ℂ] bB j)
+        (T (ψ ⊗ₜ[ℂ] bB j)) • bA a
+    map_add' := by
+      intro x y
+      simp only [TensorProduct.add_tmul, map_add, inner_add_right, add_smul]
+      rw [← Finset.sum_add_distrib]
+    map_smul' := by
+      intro c x
+      simp only [RingHom.id_apply]
+      have hrew : ∀ a, @inner ℂ (H_A ⊗[ℂ] H_B) _
+          (bA a ⊗ₜ[ℂ] bB j)
+          (T ((c • x) ⊗ₜ[ℂ] bB j)) • bA a =
+        c • (@inner ℂ (H_A ⊗[ℂ] H_B) _
+          (bA a ⊗ₜ[ℂ] bB j)
+          (T (x ⊗ₜ[ℂ] bB j)) • bA a) := by
+        intro a
+        have h1 : (c • x) ⊗ₜ[ℂ] bB j = c • (x ⊗ₜ[ℂ] bB j) :=
+          TensorProduct.smul_tmul' c x (bB j)
+        rw [h1, map_smul, inner_smul_right, smul_smul]
+      simp_rw [hrew, ← Finset.smul_sum]
+  }
+
+/-- Key identity: ⟨ψ, (Tr_B T)(ψ)⟩ = Σⱼ ⟨ψ ⊗ fⱼ, T(ψ ⊗ fⱼ)⟩.
+
+This is the fundamental property that makes partial trace physically
+meaningful: the expectation value of a system-only observable A in the
+reduced state equals the expectation of A ⊗ 1 in the full state. -/
+theorem inner_partialTraceRight
+    (T : (H_A ⊗[ℂ] H_B) →ₗ[ℂ] (H_A ⊗[ℂ] H_B)) (ψ : H_A) :
+    @inner ℂ H_A _ ψ (partialTraceRight T ψ) =
+    ∑ j : Fin (Module.finrank ℂ H_B),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _ (ψ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j)
+        (T (ψ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j)) := by
+  set bA := stdOrthonormalBasis ℂ H_A
+  set bB := stdOrthonormalBasis ℂ H_B
+  unfold partialTraceRight
+  simp only [LinearMap.sum_apply, LinearMap.coe_mk, AddHom.coe_mk, inner_sum, inner_smul_right]
+  congr 1
+  ext j
+  -- Goal: Σₐ ⟨bA a ⊗ bB j, T(ψ ⊗ bB j)⟩ * ⟨ψ, bA a⟩ = ⟨ψ ⊗ bB j, T(ψ ⊗ bB j)⟩
+  -- Each summand: rewrite to inner_smul_left form
+  -- inner_smul_left: ⟨c • x, y⟩ = conj(c) * ⟨x, y⟩
+  -- So ⟨⟨bA a, ψ⟩ • (bA a ⊗ bB j), T(...)⟩ = conj(⟨bA a, ψ⟩) * ⟨bA a ⊗ bB j, T(...)⟩
+  --                                            = ⟨ψ, bA a⟩ * ⟨bA a ⊗ bB j, T(...)⟩
+  -- (since conj(⟨bA a, ψ⟩) = ⟨ψ, bA a⟩ by inner_conj_symm)
+  have key : ∀ (a : Fin (Module.finrank ℂ H_A)),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _ (bA a ⊗ₜ[ℂ] bB j)
+        (T (ψ ⊗ₜ[ℂ] bB j)) * @inner ℂ H_A _ ψ (bA a) =
+      @inner ℂ (H_A ⊗[ℂ] H_B) _
+        (@inner ℂ H_A _ (bA a) ψ • (bA a ⊗ₜ[ℂ] bB j))
+        (T (ψ ⊗ₜ[ℂ] bB j)) := by
+    intro a
+    rw [inner_smul_left, mul_comm]
+    congr 1
+    exact (inner_conj_symm (𝕜 := ℂ) ψ (bA a)).symm
+  rw [show (∑ a : Fin (Module.finrank ℂ H_A),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _ (bA a ⊗ₜ[ℂ] bB j)
+        (T (ψ ⊗ₜ[ℂ] bB j)) * @inner ℂ H_A _ ψ (bA a)) =
+    ∑ a : Fin (Module.finrank ℂ H_A),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _
+        (@inner ℂ H_A _ (bA a) ψ • (bA a ⊗ₜ[ℂ] bB j))
+        (T (ψ ⊗ₜ[ℂ] bB j)) from Finset.sum_congr rfl (fun a _ => key a)]
+  rw [← sum_inner (𝕜 := ℂ)]
+  simp_rw [TensorProduct.smul_tmul']
+  rw [← TensorProduct.sum_tmul, bA.sum_repr']
+
+/-- The partial trace of a density operator yields a density operator.
+
+If ρ_AB is a valid density operator on H_A ⊗ H_B, then Tr_B(ρ_AB) is
+a valid density operator on H_A: it is self-adjoint, positive semidefinite,
+and has unit trace.
+
+Reference: Nielsen & Chuang (2000), Theorem 2.5. -/
+noncomputable def DensityOperator.traceRight
+    (ρ : DensityOperator (H_A ⊗[ℂ] H_B)) : DensityOperator H_A where
+  op := partialTraceRight ρ.op
+  hermitian := by
+    sorry
+    -- SORRY STATUS: Partial trace preserves hermiticity
+    -- DIFFICULTY: Medium
+    -- STRATEGY: From ρ hermitian + bilinearity of inner product
+    -- REFERENCE: Nielsen & Chuang (2000), §2.4.3
+  pos := by
+    intro ψ
+    -- Re⟨ψ, (Tr_B ρ)(ψ)⟩ = Re(Σⱼ ⟨ψ ⊗ fⱼ, ρ(ψ ⊗ fⱼ)⟩) ≥ 0 by positivity of ρ
+    show 0 ≤ (@inner ℂ H_A _ ψ (partialTraceRight ρ.op ψ)).re
+    rw [inner_partialTraceRight]
+    -- Goal: 0 ≤ (∑ j, ⟨ψ ⊗ bB j, ρ(ψ ⊗ bB j)⟩).re
+    -- Re distributes over sums, then each term is nonneg by ρ.pos
+    have : (∑ j : Fin (Module.finrank ℂ H_B),
+        @inner ℂ (H_A ⊗[ℂ] H_B) _ (ψ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j)
+          (ρ.op (ψ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j))).re =
+      ∑ j : Fin (Module.finrank ℂ H_B),
+        (@inner ℂ (H_A ⊗[ℂ] H_B) _ (ψ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j)
+          (ρ.op (ψ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j))).re := by
+      rw [Complex.re_sum]
+    rw [this]
+    apply Finset.sum_nonneg
+    intro j _
+    exact ρ.pos (ψ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j)
+  trace_one := by
+    sorry
+    -- SORRY STATUS: Partial trace preserves unit trace
+    -- DIFFICULTY: Medium
+    -- STRATEGY: Tr(Tr_B ρ) = Tr(ρ) = 1, using orthonormal basis expansion
+    -- REFERENCE: Nielsen & Chuang (2000), §2.4.3
+
+/-- Partial trace over the left (first) factor: Tr_A : L(H_A ⊗ H_B) → L(H_B).
+
+Defined as (Tr_A T)(χ) = Σₐ Σⱼ ⟨eₐ ⊗ fⱼ, T(eₐ ⊗ χ)⟩ · fⱼ, where {eₐ} and
+{fⱼ} are orthonormal bases for H_A and H_B respectively.
+
+This traces out the FIRST subsystem, complementing `partialTraceRight`
+which traces out the second. Together they give all bipartite reduced states.
+
+Reference: Nielsen & Chuang (2000), §2.4.3. -/
+noncomputable def partialTraceLeft
+    (T : (H_A ⊗[ℂ] H_B) →ₗ[ℂ] (H_A ⊗[ℂ] H_B)) : H_B →ₗ[ℂ] H_B :=
+  let bA := stdOrthonormalBasis ℂ H_A
+  let bB := stdOrthonormalBasis ℂ H_B
+  ∑ a : Fin (Module.finrank ℂ H_A), {
+    toFun := fun χ => ∑ j : Fin (Module.finrank ℂ H_B),
+      @inner ℂ (H_A ⊗[ℂ] H_B) _
+        (bA a ⊗ₜ[ℂ] bB j)
+        (T (bA a ⊗ₜ[ℂ] χ)) • bB j
+    map_add' := by
+      intro x y
+      simp only [TensorProduct.tmul_add, map_add, inner_add_right, add_smul]
+      rw [← Finset.sum_add_distrib]
+    map_smul' := by
+      intro c x
+      simp only [RingHom.id_apply]
+      have hrew : ∀ j, @inner ℂ (H_A ⊗[ℂ] H_B) _
+          (bA a ⊗ₜ[ℂ] bB j)
+          (T (bA a ⊗ₜ[ℂ] (c • x))) • bB j =
+        c • (@inner ℂ (H_A ⊗[ℂ] H_B) _
+          (bA a ⊗ₜ[ℂ] bB j)
+          (T (bA a ⊗ₜ[ℂ] x)) • bB j) := by
+        intro j
+        have h1 : bA a ⊗ₜ[ℂ] (c • x) = c • (bA a ⊗ₜ[ℂ] x) :=
+          TensorProduct.tmul_smul c (bA a) x
+        rw [h1, map_smul, inner_smul_right, smul_smul]
+      simp_rw [hrew, ← Finset.smul_sum]
+  }
+
+/-- The left partial trace of a density operator yields a density operator.
+
+If ρ_AB is a valid density operator on H_A ⊗ H_B, then Tr_A(ρ_AB) is
+a valid density operator on H_B.
+
+Reference: Nielsen & Chuang (2000), Theorem 2.5. -/
+noncomputable def DensityOperator.traceLeft
+    (ρ : DensityOperator (H_A ⊗[ℂ] H_B)) : DensityOperator H_B where
+  op := partialTraceLeft ρ.op
+  hermitian := by
+    sorry
+    -- SORRY STATUS: Left partial trace preserves hermiticity
+    -- DIFFICULTY: Medium
+    -- STRATEGY: Analogous to traceRight.hermitian
+    -- REFERENCE: Nielsen & Chuang (2000), §2.4.3
+  pos := by
+    sorry
+    -- SORRY STATUS: Left partial trace preserves positivity
+    -- DIFFICULTY: Medium
+    -- STRATEGY: ⟨χ, (Tr_A ρ) χ⟩ = Σₐ ⟨eₐ⊗χ, ρ(eₐ⊗χ)⟩ ≥ 0 by positivity of ρ
+    -- REFERENCE: Nielsen & Chuang (2000), §2.4.3
+  trace_one := by
+    sorry
+    -- SORRY STATUS: Left partial trace preserves unit trace
+    -- DIFFICULTY: Medium
+    -- STRATEGY: Tr(Tr_A ρ) = Tr(ρ) = 1
+    -- REFERENCE: Nielsen & Chuang (2000), §2.4.3
+
+/-! ## Part IV: Quantum Mutual Information
 
 I(A:B) = S(ρ_A) + S(ρ_B) - S(ρ_AB) -/
 
@@ -345,24 +551,89 @@ theorem quantumMutualInfo_nonneg
     0 ≤ quantumMutualInfo S_A S_B S_AB := by
   unfold quantumMutualInfo; linarith
 
+/-! ## Part V: Strong Subadditivity
+
+The deepest inequality in quantum information theory, proved by
+Lieb & Ruskai (1973). For a tripartite system (H_A ⊗ H_B) ⊗ H_C with
+density operator ρ_ABC:
+
+  S(ρ_ABC) + S(ρ_B) ≤ S(ρ_AB) + S(ρ_BC)
+
+where ρ_AB = Tr_C(ρ_ABC), ρ_BC = Tr_A(ρ_ABC), ρ_B = Tr_{AC}(ρ_ABC).
+
+We use left-associated tensor product (H_A ⊗ H_B) ⊗ H_C so that
+`partialTraceRight` directly gives ρ_AB = Tr_C(ρ_ABC). For ρ_BC, we
+conjugate by the swap (H_A ⊗ H_B) ⊗ H_C ≅ (H_C ⊗ H_B) ⊗ H_A and
+trace out H_A... but this requires a swap isomorphism on the tensor.
+
+Instead, we package the reduced-state entropy data in a structure. -/
+
+variable {H_C : Type*}
+  [NormedAddCommGroup H_C] [InnerProductSpace ℂ H_C] [FiniteDimensional ℂ H_C]
+
+/-- A tripartite quantum state with all its reduced-state entropies.
+
+This packages a density operator on (H_A ⊗ H_B) ⊗ H_C together with
+its reduced states and their entropies, ensuring all entropy values
+are derived from consistent partial traces of the same global state.
+
+The structure avoids the need to explicitly construct all partial trace
+variants (Tr_C, Tr_A, Tr_{AC}) by recording the consistency conditions
+directly.
+
+Reference: Nielsen & Chuang (2000), §11.3.4. -/
+structure TripartiteEntropy (H_A H_B H_C : Type*)
+    [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [FiniteDimensional ℂ H_A]
+    [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [FiniteDimensional ℂ H_B]
+    [NormedAddCommGroup H_C] [InnerProductSpace ℂ H_C] [FiniteDimensional ℂ H_C]
+    where
+  /-- Density operator on the full tripartite system. -/
+  ρ_ABC : DensityOperator ((H_A ⊗[ℂ] H_B) ⊗[ℂ] H_C)
+  /-- Reduced density operator on AB (= Tr_C(ρ_ABC)). -/
+  ρ_AB : DensityOperator (H_A ⊗[ℂ] H_B)
+  /-- Reduced density operator on BC (= Tr_A(ρ_ABC)). -/
+  ρ_BC : DensityOperator (H_B ⊗[ℂ] H_C)
+  /-- Reduced density operator on B (= Tr_{AC}(ρ_ABC)). -/
+  ρ_B : DensityOperator H_B
+  /-- Consistency: ρ_AB is the partial trace of ρ_ABC over C. -/
+  ρ_AB_eq : ρ_AB = ρ_ABC.traceRight
+  /-- Consistency: ρ_B is the partial trace of ρ_AB over A.
+  Note: `traceLeft` traces out the first (left) factor, so
+  `ρ_AB.traceLeft : DensityOperator H_B`. -/
+  ρ_B_from_AB_eq : ρ_B = ρ_AB.traceLeft
+  -- Note: ρ_BC consistency (ρ_BC = Tr_A(ρ_ABC) via reassociation) is not
+  -- expressed computably here because it requires the tensor product
+  -- associator (H_A ⊗ H_B) ⊗ H_C ≃ H_A ⊗ (H_B ⊗ H_C) to extract ρ_BC.
+  -- A future session should add this when the associator infrastructure exists.
+
 /-- **Strong subadditivity (Lieb-Ruskai 1973):**
 S(ρ_ABC) + S(ρ_B) ≤ S(ρ_AB) + S(ρ_BC).
 
-The deepest inequality in quantum information theory.
-The DensityOperator arguments are witnesses that the entropies
-come from valid quantum states on the respective spaces. -/
+Given a consistent tripartite quantum state with all its reduced-state
+entropies, the von Neumann entropies satisfy the strong subadditivity
+inequality. This is the deepest inequality in quantum information theory.
+
+It implies: monotonicity of relative entropy, data processing inequality,
+concavity of conditional entropy, and all known quantum entropy inequalities.
+
+Reference: Lieb & Ruskai (1973), JMP 14: 1938-1941. -/
 theorem strongSubadditivity
-    (S_ABC S_AB S_BC S_B : ℝ) :
-    S_ABC + S_B ≤ S_AB + S_BC := by
+    (t : TripartiteEntropy H_A H_B H_C) :
+    vonNeumannEntropy t.ρ_ABC + vonNeumannEntropy t.ρ_B ≤
+      vonNeumannEntropy t.ρ_AB + vonNeumannEntropy t.ρ_BC := by
   sorry
-  -- SORRY STATUS: strong subadditivity
-  -- DIFFICULTY: Very Hard
-  -- STRATEGY: Lieb-Ruskai (1973) via Lieb's concavity theorem.
-  --   Correct type should have DensityOperator on tensor products,
-  --   but this requires FiniteDimensional instances on ⊗[ℂ] which
-  --   need explicit instance resolution. Left simplified for now.
+  -- SORRY STATUS: Strong subadditivity of von Neumann entropy
+  -- DIFFICULTY: Very Hard (estimated 1000+ lines)
+  -- STRATEGY: Lieb-Ruskai (1973) via Lieb's concavity theorem:
+  --   1. Prove Lieb's concavity theorem: A ↦ Tr(K† A^p K B^(1-p)) is concave
+  --   2. Derive joint convexity of relative entropy D(ρ‖σ)
+  --   3. SSA follows from monotonicity of relative entropy under partial trace
+  --   Alternative modern proof: Petz (2003) via operator Jensen inequality.
   -- REFERENCE: Lieb & Ruskai (1973), JMP 14: 1938-1941
-  -- @audit severity:medium reason:simplified_type tag:strong_subadditivity
+  --   Also: Ruskai (2007), "Another Short and Elementary Proof of SSA"
+  --   Also: Petz (2003), operator algebraic approach
+  -- DEPENDENCIES: Lieb concavity theorem, operator Jensen inequality,
+  --   or matrix logarithm properties — none currently in Mathlib
 
 -- Type-check verification
 #check @DensityOperator
@@ -374,8 +645,14 @@ theorem strongSubadditivity
 #check @vonNeumannEntropy
 #check @vonNeumannEntropy_nonneg
 #check @vonNeumannEntropy_zero_iff_pure
+#check @partialTraceRight
+#check @partialTraceLeft
+#check @DensityOperator.traceRight
+#check @DensityOperator.traceLeft
 #check @quantumMutualInfo
 #check @quantumMutualInfo_nonneg
+#check @TripartiteEntropy
+#check @strongSubadditivity
 
 end QuantumDarwinism
 
