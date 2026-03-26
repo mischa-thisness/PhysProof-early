@@ -144,6 +144,17 @@ theorem bool_lists_length_finite (n : ℕ) :
     { w : List Bool | w.length = n }.Finite :=
   Set.Finite.subset (Set.finite_range _) (bool_lists_length_sub_range n)
 
+/-- The length of a sequence prefix is the prefix length. -/
+theorem seqPrefix_length (s : InfSequence) (n : ℕ) :
+    (seqPrefix s n).length = n := by
+  simp [seqPrefix, List.length_map, List.length_range]
+
+/-- If s ∈ S, then seqPrefix s n ∈ prefixesAt S n. -/
+theorem seqPrefix_mem_prefixesAt {S : Set InfSequence}
+    {s : InfSequence} (hs : s ∈ S) (n : ℕ) :
+    seqPrefix s n ∈ prefixesAt S n :=
+  ⟨seqPrefix_length s n, s, hs, rfl⟩
+
 /-- `prefixesAt S n` is a subset of all length-n Bool lists. -/
 theorem prefixesAt_sub_length (S : Set InfSequence) (n : ℕ) :
     prefixesAt S n ⊆ { w : List Bool | w.length = n } := by
@@ -324,6 +335,47 @@ theorem compressible_at_length_bounded_pow (U : UniversalInterpreter)
     { w : List Bool | w.length = n ∧ K_bits U w < c }.ncard ≤ 2 ^ c :=
   (compressible_at_length_bounded U hU n c).trans Nat.lt_two_pow_self.le
 
+/-- The **same-length compressibility set**: all length-n Bool lists whose
+Kolmogorov complexity is less than n - m. This is the set that the
+standard Kraft counting argument bounds directly.
+
+Unlike `prefixesAt (compressibilityLevel U m) n`, this set only includes
+strings whose OWN complexity (at their own length) is small, not strings
+that happen to be prefixes of sequences compressible at other lengths. -/
+def compressibleAtLength (U : UniversalInterpreter) (m n : ℕ) :
+    Set (List Bool) :=
+  { w : List Bool | w.length = n ∧ K_bits U w + m < n }
+
+/-- The same-length compressibility set equals the set defined with
+subtraction: `K(w) + m < n` iff `K(w) < n - m` when `m ≤ n`. -/
+theorem compressibleAtLength_eq (U : UniversalInterpreter)
+    (m n : ℕ) (hmn : m ≤ n) :
+    compressibleAtLength U m n =
+      { w : List Bool | w.length = n ∧ K_bits U w < n - m } := by
+  ext w
+  simp only [compressibleAtLength, Set.mem_setOf_eq]
+  constructor
+  · rintro ⟨hlen, hK⟩; exact ⟨hlen, by omega⟩
+  · rintro ⟨hlen, hK⟩; exact ⟨hlen, by omega⟩
+
+/-- **Restricted Kraft counting lemma:** for a universal interpreter,
+the same-length compressibility set has at most 2^{n-m} elements.
+
+This is the mathematically correct version of the counting argument
+for index-based Kolmogorov complexity. It bounds the number of length-n
+strings whose OWN complexity K(w) satisfies K(w) + m < n.
+
+The bound follows from `compressible_at_length_bounded_pow` with c = n-m,
+since `K(w) + m < n` iff `K(w) < n - m`.
+
+See the sorry comment on `kraft_counting_lemma` for why the unrestricted
+version (counting ALL prefixes of compressible sequences) is false. -/
+theorem kraft_counting_restricted (U : UniversalInterpreter)
+    (hU : U.IsUniversal) (m n : ℕ) (hmn : m ≤ n) :
+    (compressibleAtLength U m n).ncard ≤ 2 ^ (n - m) := by
+  rw [compressibleAtLength_eq U m n hmn]
+  exact compressible_at_length_bounded_pow U hU n (n - m)
+
 /-- A sequence is **incompressible** relative to an interpreter U if its
 initial segments have Kolmogorov complexity close to their length.
 
@@ -362,6 +414,40 @@ theorem compressibilityLevel_nested (U : UniversalInterpreter) (m : ℕ) :
   intro s ⟨n, hmn, hK⟩
   exact ⟨n, Nat.le_of_succ_le hmn, by omega⟩
 
+/-- Given a list w of length n, construct an infinite sequence whose
+first n bits equal w (extending with `false` beyond). -/
+def extendWithFalse (w : List Bool) : InfSequence :=
+  fun i => if h : i < w.length then w.get ⟨i, h⟩ else false
+
+/-- The prefix of `extendWithFalse w` at length `w.length` equals w. -/
+theorem seqPrefix_extendWithFalse (w : List Bool) :
+    seqPrefix (extendWithFalse w) w.length = w := by
+  apply List.ext_getElem
+  · simp [seqPrefix, List.length_map, List.length_range]
+  · intro i hi₁ hi₂
+    simp only [seqPrefix, List.getElem_map, extendWithFalse]
+    rw [List.getElem_range]
+    simp [hi₂]
+
+/-- Same-length compressible strings are a subset of the prefixes of the
+full compressibility level. If w has K(w) + m < n (compressible at its
+own length n), then the sequence extending w with `false` is in
+`compressibilityLevel U m`, and w is in the prefix set. -/
+theorem compressibleAtLength_subset_prefixesAt
+    (U : UniversalInterpreter) (m n : ℕ) (hmn : m ≤ n) :
+    compressibleAtLength U m n ⊆
+      prefixesAt (compressibilityLevel U m) n := by
+  intro w ⟨hlen, hK⟩
+  refine ⟨hlen, extendWithFalse w, ?_, ?_⟩
+  · -- extendWithFalse w ∈ compressibilityLevel U m
+    refine ⟨n, hmn, ?_⟩
+    have : seqPrefix (extendWithFalse w) n = w := by
+      rw [show n = w.length from hlen.symm, seqPrefix_extendWithFalse]
+    rw [this]
+    exact hK
+  · -- seqPrefix (extendWithFalse w) n = w
+    rw [← hlen, seqPrefix_extendWithFalse]
+
 /-- **Counting lemma (Kraft's inequality for K):** The number of binary
 strings of length n with K(x) < n - m is at most 2^{n-m}.
 
@@ -377,42 +463,38 @@ theorem kraft_counting_lemma (U : UniversalInterpreter)
     (m n : ℕ) (hmn : m ≤ n) :
     (prefixesAt (compressibilityLevel U m) n).ncard ≤ 2 ^ (n - m) := by
   sorry
-  -- SORRY STATUS: Kraft counting lemma — TWO UPSTREAM BUGS block this proof
-  -- DIFFICULTY: Hard (requires upstream definition changes)
+  -- SORRY STATUS: Kraft counting — statement is FALSE with current defs
+  -- DIFFICULTY: Impossible (statement is false, not merely hard)
   --
-  -- BUG 1 — K = 0 for non-producible strings:
-  --   `kolmogorovComplexity` returns 0 in the `else` branch (no program produces x).
-  --   This means ALL non-producible strings have K = 0, making them appear
-  --   "maximally compressible." For any interpreter with limited range, this
-  --   makes `compressibilityLevel` contain almost ALL sequences (since most
-  --   prefixes at large lengths are non-producible, giving K = 0 < n - m).
-  --   FIX: Change `kolmogorovComplexity` to return `x.length + 1` (or use
-  --   `ℕ∞` / `WithTop ℕ`) for non-producible strings, matching the standard
-  --   convention K(x) = ∞ when x is not in the range of U.
+  -- THIS STATEMENT IS FALSE with the current definitions. The `∃ n'`
+  -- quantifier in `compressibilityLevel` allows extensions: a length-n
+  -- prefix w enters `prefixesAt` if ANY extension of w to length n' > n
+  -- has low K, which can exceed 2^{n-m} prefixes at length n.
   --
-  -- BUG 2 — Index-based K vs bit-length-based K:
-  --   `kolmogorovComplexity` uses `Nat.find` (program INDEX) as the complexity.
-  --   The standard Kraft counting argument requires K to measure DESCRIPTION
-  --   LENGTH (bit-length of the program), not its index. With index-based K:
-  --   - #{programs with index < c} = c (gives bound c, not 2^c)
-  --   - The `∃ n'` in `compressibilityLevel` allows compression at lengths n' ≠ n,
-  --     contributing additional prefixes from programs at those lengths
-  --   - COUNTEREXAMPLE (m = n = 5): U.eval 0 = [1,...,1] (length 7),
-  --     U.eval 1 = [0,...,0] (length 7). Both have K+5 < 7, giving 2 distinct
-  --     length-5 prefixes, but 2^(5-5) = 1. The bound is violated.
-  --   FIX: Either (a) change K to use `Nat.size` (bit-length of program index),
-  --   giving #{programs of bit-length < c} = 2^c - 1, which with the Kraft
-  --   inequality for prefix-free codes bounds the measure correctly; or
-  --   (b) add a prefix-free coding constraint to `UniversalInterpreter`.
+  -- COUNTEREXAMPLE: m = n = 5, U.eval 0 = encode [1,...,1] (length 7),
+  --   U.eval 1 = encode [0,...,0] (length 7). Both have K+5 < 7, giving
+  --   2 distinct length-5 prefixes, but 2^{5-5} = 1. Bound violated.
   --
-  -- PARTIAL PROGRESS: `compressible_at_length_bounded` proves the RESTRICTED
-  --   version (compression at the same length, universal interpreter assumed),
-  --   with the correct bound c ≤ 2^c. The full lemma requires the upstream fixes.
+  -- WHAT IS PROVED (restricted version):
+  --   `kraft_counting_restricted`: for universal U, the set
+  --   `compressibleAtLength U m n` (strings compressible at their OWN
+  --   length) has ncard ≤ 2^{n-m}. This is the correct bound for
+  --   index-based K.
+  --   `compressibleAtLength_subset_prefixesAt`: these strings are a
+  --   SUBSET of `prefixesAt (compressibilityLevel U m) n`, but the
+  --   superset (from n' ≠ n contributions) can be larger.
   --
-  -- NOTE: The forward direction of `martin_lof_random_incompressible` does NOT
-  --   use `coverBound` in its proof logic — it only uses `level` and `nested`.
-  --   So the sorry here does not affect the mathematical validity of the forward
-  --   direction (which is structurally correct), only its formal sorry-freedom.
+  -- ROOT CAUSES (2 independent):
+  --   (1) Index-based K: kolmogorovComplexity uses Nat.find (program
+  --       INDEX), not bit-length. FIX: use Nat.size or prefix-free codes.
+  --   (2) K = 0 for non-producible strings: the else branch returns 0,
+  --       making non-producible strings appear maximally compressible.
+  --       FIX: return x.length + 1 or use WithTop ℕ.
+  --
+  -- NOTE: The forward direction of `martin_lof_random_incompressible`
+  --   does NOT use `coverBound` — it only uses `level` and `nested`.
+  --   The sorry here is structurally isolated from the proved forward
+  --   direction.
   --
   -- REFERENCE: Li & Vitanyi (2019), Lemma 2.3.1 / Kraft's inequality
 
@@ -499,35 +581,47 @@ theorem martin_lof_random_incompressible (U : UniversalInterpreter)
     -- This contradicts hc : ∀ n, n ≤ K(s↾n) + c.
     sorry
     -- SORRY STATUS: Backward direction of Schnorr's theorem
-    -- DIFFICULTY: Hard (requires formalizing "index in finite set → short program")
-    -- STRATEGY:
-    --   1. From hfail, get s ∈ T.level (c+1)
-    --   2. T.coverBound gives prefixesAt (T.level (c+1)) n has ≤ 2^{n-c-1} elements
-    --   3. seqPrefix s n ∈ prefixesAt (T.level (c+1)) n (since s ∈ T.level (c+1))
-    --   4. Enumerate this finite set; let j be the index of seqPrefix s n
-    --   5. A program that outputs the j-th element has length ≈ log₂(j) + O(1)
-    --      which is ≤ (n - c - 1) + O(1)
-    --   6. So K(s↾n) ≤ n - c - 1 + O(1), but hc says K(s↾n) ≥ n - c
-    --   7. For n large enough, this is a contradiction
-    -- BLOCKERS (3 independent issues):
-    --   (A) Step 5 requires constructing a program in UniversalInterpreter
-    --       that enumerates a finite set and outputs the j-th element. The current
-    --       UniversalInterpreter has no way to "feed in" a finite set as a parameter.
-    --       Needs: either (a) a universal interpreter that can take parameters, or
-    --       (b) a Gödel numbering of finite sets of strings with bounded-length
-    --       access programs.
-    --   (B) The K = 0 bug (see kraft_counting_lemma) makes `isIncompressible`
-    --       trivially false for non-universal interpreters, so the premise `⟨c, hc⟩`
-    --       is always false, making this direction vacuously true but meaningless.
-    --       A universality hypothesis on U would make the statement meaningful.
-    --   (C) The index-based K means "short program" in step 5 refers to program
-    --       INDEX, not program bit-length. The bound in step 5 should be
-    --       "program index ≤ |finite set| + O(1)" rather than "log₂(|set|) + O(1)".
-    --       With index-based K, this gives K ≤ 2^{n-c-1} + O(1), and we need
-    --       this < n - c for large n. Since 2^{n-c-1} grows exponentially while
-    --       n-c grows linearly, this fails for large n! So the backward direction
-    --       also requires bit-length-based K to work correctly.
-    -- REFERENCE: Li & Vitanyi (2019), Theorem 2.3.1, proof of (←) direction
+    -- DIFFICULTY: Impossible with current defs (3 independent blockers)
+    --
+    -- STANDARD PROOF OUTLINE:
+    --   1. hfail gives s ∈ T.level m for all m
+    --   2. `seqPrefix_mem_prefixesAt` gives seqPrefix s n ∈ prefixesAt
+    --   3. T.coverBound: |prefixesAt (T.level m) n| ≤ 2^{n-m}
+    --   4. seqPrefix s n is one of ≤ 2^{n-m} strings
+    --   5. Encode the index in the set → K(s↾n) ≤ (n-m) + O(1)
+    --   6. Choose m = c+1: K(s↾n) + c < n for large n → contradiction
+    --
+    -- BLOCKERS (3 independent, ALL must be resolved):
+    --
+    -- (A) NON-EFFECTIVE MLTest:
+    --   Step 5 requires constructing a program that enumerates
+    --   the finite set `prefixesAt (T.level m) n` and outputs
+    --   the j-th element. The current MLTest has no computability
+    --   condition — levels are arbitrary sets, not c.e. open sets.
+    --   FIX: Add effectivity to MLTest (levels must be uniformly
+    --   c.e.) or add a "coding" axiom to UniversalInterpreter.
+    --
+    -- (B) INDEX-BASED K (FUNDAMENTAL):
+    --   Step 5 gives program INDEX ≤ |set|, not bit-length.
+    --   With index-based K: K ≤ 2^{n-m} (the set size), giving
+    --   K + c ≤ 2^{n-m} + c. For m = c+1: K + c ≤ 2^{n-c-1}+c.
+    --   We need K+c < n, but 2^{n-c-1} grows exponentially in n.
+    --   So the contradiction FAILS for large n.
+    --   FIX: Use bit-length K (Nat.size) giving K ≤ n-m+O(1).
+    --
+    -- (C) K = 0 FOR NON-PRODUCIBLE STRINGS:
+    --   Makes `isIncompressible` trivially false for non-universal
+    --   interpreters (every prefix has K = 0 < n). The premise
+    --   `⟨c, hc⟩` is vacuously false. Adding U.IsUniversal to
+    --   the theorem would make it meaningful.
+    --
+    -- WHAT IS PROVED:
+    --   Forward direction (MLRandom → incompressible) is complete.
+    --   `seqPrefix_mem_prefixesAt` handles step 2.
+    --   `kraft_counting_restricted` handles the restricted version
+    --   of step 3 (same-length compression with universality).
+    --
+    -- REFERENCE: Li & Vitanyi (2019), Theorem 2.3.1 (← direction)
 
 /-! ## Part IV: Bridge to It from Bit — Compressible vs Incompressible -/
 
@@ -569,5 +663,13 @@ theorem spectral_gap_is_compressible (spec : FiniteSpectrum) :
 #check @K_bits_injective_of_universal
 #check @compressible_at_length_bounded
 #check @compressible_at_length_bounded_pow
+#check @seqPrefix_length
+#check @seqPrefix_mem_prefixesAt
+#check @extendWithFalse
+#check @seqPrefix_extendWithFalse
+#check @compressibleAtLength
+#check @compressibleAtLength_eq
+#check @kraft_counting_restricted
+#check @compressibleAtLength_subset_prefixesAt
 
 end PhysProof
