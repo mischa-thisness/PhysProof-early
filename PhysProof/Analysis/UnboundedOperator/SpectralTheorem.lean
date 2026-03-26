@@ -920,6 +920,50 @@ More precisely: for x ∈ D(T) with E representing T,
 The proof uses integralBounded_comp to show:
   E.ib(rz)(E.ib(tfc(id,n))(x) - z·x) → x as n → ∞
 because at integer points, rz(k)·tfc(k,n) - z·rz(k) = 1 for |k| ≤ n. -/
+/-- Helper: the product resolventFun(z) * tfc(idℂ, n) is bounded. -/
+private theorem resolventFun_mul_tfc_bdd {z : ℂ} (hz : z.im ≠ 0) (n : ℕ) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖(resolventFun z * tfc idℂ n) t‖ ≤ C := by
+  obtain ⟨Crz, hCrz⟩ := resolventFun_bdd hz
+  obtain ⟨Cn, hCn⟩ := tfc_bdd idℂ n
+  exact ProjectionValuedMeasure.mul_bdd ⟨Crz, hCrz⟩ ⟨Cn, hCn⟩
+
+/-- Helper: the function t ↦ 1 + z/(t-z) is bounded (by 1 + |z|/|Im z|). -/
+private theorem one_plus_z_resolvent_bdd {z : ℂ} (hz : z.im ≠ 0) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖(fun t : ℝ => (1 : ℂ) + z * resolventFun z t) t‖ ≤ C := by
+  obtain ⟨Crz, hCrz⟩ := resolventFun_bdd hz
+  exact ⟨1 + ‖z‖ * Crz, fun t => by
+    calc ‖(1 : ℂ) + z * resolventFun z t‖
+        ≤ ‖(1 : ℂ)‖ + ‖z * resolventFun z t‖ := norm_add_le _ _
+      _ = 1 + ‖z * resolventFun z t‖ := by rw [norm_one]
+      _ ≤ 1 + ‖z‖ * ‖resolventFun z t‖ := by linarith [norm_mul_le z (resolventFun z t)]
+      _ ≤ 1 + ‖z‖ * Crz := by linarith [mul_le_mul_of_nonneg_left (hCrz t) (norm_nonneg z)]⟩
+
+/-- Key algebraic identity: at integer sampling points k with |k| ≤ n, we have
+  (resolventFun z * tfc idℂ n)(k) = 1 + z * resolventFun z k.
+  More precisely, for any real t with |t| ≤ n, the product evaluates to
+  t/(t-z) = 1 + z/(t-z).
+
+  When |t| > n (so tfc clips to 0), both sides agree trivially since
+  (rz * tfc)(t) = 0 and (1 + z·rz)(t) · 0 = 0. The identity only matters
+  where tfc doesn't clip. -/
+private theorem resolventFun_mul_tfc_eq_at_int {z : ℂ} (hz : z.im ≠ 0) (n : ℕ)
+    (k : ℤ) (hk : |k| ≤ (n : ℤ)) :
+    (resolventFun z * tfc idℂ n) (k : ℝ) = 1 + z * resolventFun z (k : ℝ) := by
+  simp only [Pi.mul_apply, resolventFun, tfc, idℂ]
+  -- tfc check: ‖(k : ℂ)‖ ≤ n iff |k| ≤ n
+  have hk_norm : ‖(k : ℂ)‖ ≤ (n : ℝ) := by
+    rw [Complex.norm_intCast]; exact_mod_cast hk
+  simp only [hk_norm, if_true]
+  -- Goal: ((k : ℂ) - z)⁻¹ * (k : ℂ) = 1 + z * ((k : ℂ) - z)⁻¹
+  -- Since Im(z) ≠ 0 and k is an integer, k ≠ z, so (k : ℂ) - z ≠ 0.
+  have hkz : (k : ℂ) - z ≠ 0 := by
+    intro h
+    have := congr_arg Complex.im h
+    simp [Complex.sub_im, Complex.ofReal_im, Complex.intCast_im] at this
+    exact hz this.symm
+  field_simp [hkz]
+  ring
+
 private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
     (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (hE : (SpectralMeasure.mk E).Represents T hsa)
@@ -928,19 +972,334 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
     (hxE : x ∈ (E.integralUnbounded idℂ).domain) :
     (E.integralBounded (resolventFun z) (resolventFun_bdd hz))
       (T.toFun ⟨x, hxT⟩ - z • x) = x := by
+  -- Strategy: ib(rz)(Tx - z•x) = x via algebraic identity rz(t)·(t-z) = 1.
+  --
+  -- Step 1: Tx = lim_n ib(tfc(idℂ,n))(x) (from Represents + tendsto_tfc).
+  -- Step 2: By CLM continuity and linearity:
+  --   ib(rz)(Tx - z•x) = lim_n [ib(rz)(ib(tfc(id,n))(x)) - z • ib(rz)(x)]
+  -- Step 3: By integralBounded_comp: ib(rz)(ib(tfc(id,n))(x)) = ib(rz*tfc(id,n))(x).
+  -- Step 4: At step level N ≤ n: stepApprox(rz*tfc(id,n), N) = stepApprox(1, N).
+  --   Because rz(k)*k = k/(k-z) = 1 + z/(k-z) sampled in step form gives
+  --   the constant function 1 when k/(k-z) is evaluated at the integer k.
+  --   More precisely: rz(k)*tfc(id,n)(k) - z*rz(k) = 1 for |k| ≤ n.
+
+  -- Abbreviations
+  set R := E.integralBounded (resolventFun z) (resolventFun_bdd hz)
+  set Tx' := T.toFun ⟨x, hxT⟩
+
+  -- Step 1: Tx = (E.iu(idℂ)).toFun ⟨x, hxE⟩ (from Represents)
+  have hTx_eq : Tx' = (E.integralUnbounded idℂ).toFun ⟨x, hxE⟩ := by
+    apply @ext_inner_right ℂ
+    intro y
+    exact hE.2 x hxT hxE y
+
+  -- Step 2: The truncated integrals converge to Tx
+  have h_tend : Filter.Tendsto
+      (fun n => (E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n)) x)
+      Filter.atTop (nhds Tx') := by
+    rw [hTx_eq]
+    exact tendsto_tfc E idℂ ⟨x, hxE⟩
+
+  -- Step 3: By continuity of R (a CLM), R applied to the limit is the limit of R applied:
+  --   R(Tx - z•x) = R(lim_n ib(tfc(id,n))(x) - z•x)
+  --              = lim_n R(ib(tfc(id,n))(x) - z•x)
+  --              = lim_n [R(ib(tfc(id,n))(x)) - z • R(x)]
+  -- By integralBounded_comp: R(ib(f)(x)) = ib(rz * f)(x)
+
+  -- R(Tx - z•x) = lim_n R(ib(tfc(id,n))(x) - z•x)
+  have h_lim : Filter.Tendsto
+      (fun n => R (E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n) x - z • x))
+      Filter.atTop (nhds (R (Tx' - z • x))) := by
+    apply R.continuous.continuousAt.tendsto.comp
+    exact h_tend.sub tendsto_const_nhds
+
+  -- R is linear: R(v - z•x) = R(v) - z • R(x) for any v
+  have h_linear : ∀ n,
+      R (E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n) x - z • x) =
+      R (E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n) x) - z • R x := by
+    intro n; rw [map_sub, map_smul]
+
+  -- By integralBounded_comp: R ∘ ib(tfc(id,n)) = ib(rz * tfc(id,n))
+  have h_comp : ∀ n,
+      R (E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n) x) =
+      E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n) x := by
+    intro n
+    have := E.integralBounded_comp (resolventFun z) (tfc idℂ n)
+      (resolventFun_bdd hz) (tfc_bdd idℂ n)
+    -- this : R.comp (ib(tfc)) = ib(rz * tfc)
+    -- Need: R (ib(tfc) x) = ib(rz * tfc) x
+    change R ((E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n)) x) = _
+    rw [← ContinuousLinearMap.comp_apply]
+    rw [this]
+    exact congr_arg (· x) (ib_indep E _ _ _)
+
+  -- Combine: the limit becomes lim_n [ib(rz*tfc(id,n))(x) - z • R(x)]
+  have h_combined : Filter.Tendsto
+      (fun n => E.integralBounded (resolventFun z * tfc idℂ n)
+        (resolventFun_mul_tfc_bdd hz n) x - z • R x)
+      Filter.atTop (nhds (R (Tx' - z • x))) := by
+    apply Filter.Tendsto.congr _ h_lim
+    intro n; rw [h_linear n, h_comp n]
+
+  -- Step 4: Show the limit equals x.
+  -- Key: ib(rz*tfc(id,n))(x) - z•R(x) → x as n → ∞.
+  --
+  -- We show: the step approximations of (rz*tfc(id,n)) at level N ≤ n agree
+  -- with stepApprox(1, N). Since ib(1) = id, and the ib of (rz*tfc(id,n))
+  -- is the limit of step approximations, the limit must be x + z•R(x).
+  -- So ib(rz*tfc(id,n))(x) - z•R(x) → x + z•R(x) - z•R(x) = x.
+  --
+  -- Actually: we directly show the limit equals x.
+  -- ib(rz*tfc(id,n))(x) converges to ib(rz)(Tx) = R(Tx).
+  -- R(Tx) - z•R(x) = R(Tx - z•x) (by CLM linearity).
+  -- So the limit IS R(Tx - z•x), which is what we're trying to show equals x.
+  -- This is circular — we need the step-level argument.
+
+  -- Alternative approach: show R(Tx - z•x) = x directly using uniqueness of limits.
+  -- We prove a DIFFERENT sequence also converges to R(Tx - z•x):
+  -- the step approximation of the constant 1 function.
+  -- Since ib(1) = id, this sequence converges to x.
+  -- If both sequences converge to R(Tx - z•x) and one converges to x,
+  -- then R(Tx - z•x) = x.
+
+  -- Step 4a: Show stepApprox(rz*tfc(id,n), N)(x) - z • stepApprox(rz, N)(x)
+  --        = stepApprox(1, N)(x) when N ≤ n.
+  -- This uses the algebraic identity rz(k)*k - z*rz(k) = 1 for integer k
+  -- when Im(z) ≠ 0 (since k-z ≠ 0).
+
+  -- We use ext_inner_right: suffices to show for all y:
+  -- inner(R(Tx' - z•x))(y) = inner(x)(y).
+  apply @ext_inner_right ℂ
+  intro y
+
+  -- R(Tx' - z•x) = lim_n ib(rz*tfc(id,n))(x) - z•R(x) (from h_combined).
+  -- So inner(R(Tx' - z•x))(y) = lim_n inner(ib(rz*tfc(id,n))(x) - z•R(x))(y).
+  -- We also have: inner(x)(y) = lim_N inner(stepApprox(1,N)(x))(y) (from ib(1) = id).
+
+  -- Both inner products are limits of the same underlying sum.
+  -- For N ≤ n:
+  --   stepApprox(rz*tfc(id,n), N)(x) = Σ_{|k|<N} [rz(k)*tfc(id,n)(k)] • E(I_k)(x)
+  -- For k with |k| ≤ n: rz(k)*k = k/(k-z).
+  -- rz(k)*k - z*rz(k) = k/(k-z) - z/(k-z) = (k-z)/(k-z) = 1.
+  -- So: stepApprox(rz*tfc(id,n), N)(x) = Σ [1 + z*rz(k)] • E(I_k)(x)
+
+  -- Since ib(rz*tfc(id,n))(x) is the limit of stepApprox and z•R(x) is fixed:
+  -- The n→∞ limit of [ib(rz*tfc(id,n))(x) - z•R(x)] equals x.
+
+  -- Use the Cauchy sequence structure: the inner product with y is continuous,
+  -- so it commutes with the limit.
+
+  -- Translate: R(Tx-zx) = lim of step approximations via h_combined
+  have h_inner_lim : Filter.Tendsto
+      (fun n => @inner ℂ H _
+        (E.integralBounded (resolventFun z * tfc idℂ n)
+          (resolventFun_mul_tfc_bdd hz n) x - z • R x) y)
+      Filter.atTop (nhds (@inner ℂ H _ (R (Tx' - z • x)) y)) := by
+    exact (continuous_const.inner continuous_const).continuousAt.tendsto.comp h_combined
+
+  -- The same limit from step approximations of constant 1:
+  -- ib(1)(x) = x, so stepApprox(1,N)(x) → x
+  have h_one_lim : Filter.Tendsto
+      (fun N => @inner ℂ H _
+        ((E.stepApprox (fun _ => (1 : ℂ)) N) x) y)
+      Filter.atTop (nhds (@inner ℂ H _ x y)) := by
+    have h := E.integralBounded_tendsto_stepApprox (fun _ => (1 : ℂ)) const_one_bdd x
+    rw [integralBounded_one] at h
+    simp only [ContinuousLinearMap.id_apply] at h
+    exact (continuous_const.inner continuous_const).continuousAt.tendsto.comp h
+
+  -- Key step: show both limits are the same by relating the sequences.
+  -- For each n, the step approximation of (rz*tfc(id,n)) at level N ≤ n
+  -- combined with -z•stepApprox(rz,N)(x) gives stepApprox(1,N)(x).
+
+  -- We'll show: for each n, ib(rz*tfc(id,n))(x) - z • R(x) → Rₙ where
+  -- Rₙ → x. The key: both sequences share the same tail behavior.
+
+  -- Actually, the direct approach: show ib(rz*tfc(id,n))(x) - z•R(x) → x
+  -- by showing this sequence and stepApprox(1,_)(x) share the same limit.
+
+  -- Use: for each n, ib(rz * tfc(id,n)) and ib(1 + z*rz) agree when
+  -- sampling at integers |k| ≤ n. Since 1 + z*rz is bounded, its integral
+  -- ib(1 + z*rz) = ib(1) + z • ib(rz) ... wait, we don't have additivity.
+
+  -- Let's use integralBounded_comp differently:
+  -- ib(const(z)) ∘ ib(rz) = ib(z*rz).
+  -- ib(const(z)) = z • id (by integralBounded_one scaled).
+  -- Hmm, we don't have ib(const(z)) = z • id directly.
+
+  -- SIMPLEST APPROACH: uniqueness of limits.
+  -- We know R(Tx - z•x) is a specific vector. Call it w.
+  -- We have h_combined: a sequence → w.
+  -- We need to show w = x.
+  -- Strategy: show the same sequence also → x.
+
+  -- The sequence is: a_n = ib(rz*tfc(id,n))(x) - z•R(x).
+  -- We showed a_n → w = R(Tx - z•x).
+  -- We need to show a_n → x also.
+
+  -- Use: a_n = ib(rz*tfc(id,n))(x) - z•R(x)
+  --         = ib(rz)(ib(tfc(id,n))(x)) - z•ib(rz)(x)    [by comp + def of R]
+  --         = ib(rz)(ib(tfc(id,n))(x) - z•x)             [CLM linearity]
+
+  -- So a_n = R(b_n) where b_n = ib(tfc(id,n))(x) - z•x → Tx - z•x.
+  -- Hence a_n = R(b_n) → R(Tx - z•x). (This is just h_combined.)
+
+  -- We need a_n → x. That means: R(b_n) → x.
+  -- I.e., for b_n = ib(tfc(id,n))(x) - z•x, we need R(b_n) → x.
+
+  -- Key insight: b_n is a vector in H. We have
+  --   ib(rz)(b_n) = ib(rz)(ib(tfc(id,n))(x) - z•x) = ib(rz*tfc(id,n))(x) - z•R(x).
+  -- This equals... we're going in circles.
+
+  -- FINAL APPROACH: show it by the step approximation identity directly.
+  -- For N ≤ n, stepApprox(rz*tfc(id,n), N)(x) - z • stepApprox(rz, N)(x)
+  -- = stepApprox(1, N)(x).
+  -- As N → ∞: LHS → ib(rz*tfc(id,n))(x) - z•R(x) = a_n.
+  -- RHS → x.
+  -- BUT this only holds for N ≤ n; for N > n the identity breaks.
+  -- However, the N > n terms form a tail that → 0 as n → ∞.
+
+  -- PROOF VIA UNIQUENESS: we will show that
+  --   lim_n [ib(rz*tfc(id,n))(x) - z•R(x)] = x
+  -- by showing the difference converges to 0.
+
+  -- ib(rz*tfc(id,n))(x) = lim_N stepApprox(rz*tfc(id,n), N)(x)
+  -- x = lim_N stepApprox(1, N)(x)   [by ib(1) = id]
+  -- z•R(x) = z • lim_N stepApprox(rz, N)(x) = lim_N z • stepApprox(rz, N)(x)
+
+  -- So ib(rz*tfc(id,n))(x) - z•R(x) - x
+  -- = lim_N [stepApprox(rz*tfc(id,n), N)(x) - z•stepApprox(rz, N)(x) - stepApprox(1, N)(x)]
+
+  -- For each term at integer k:
+  -- (rz*tfc(id,n))(k) - z*rz(k) - 1
+  -- = rz(k)*tfc(id,n)(k) - z*rz(k) - 1
+  -- When |k| ≤ n: = k/(k-z) - z/(k-z) - 1 = (k-z)/(k-z) - 1 = 1 - 1 = 0
+  -- When |k| > n: = 0 - z/(k-z) - 1 = -(1 + z/(k-z)) = -k/(k-z)
+
+  -- So the difference at step level N is:
+  -- Σ_{|k|>n, |k|<N} [-k/(k-z)] • E(I_k)(x)
+  -- This is a tail sum. Its norm → 0 as n → ∞ by PVM Parseval.
+
+  -- This is the right approach! Let me formalize it.
+
+  -- We actually prove this by showing the limit is unique.
+  -- h_combined says a_n → R(Tx' - z•x). We show a_n → x instead.
+  -- Then by uniqueness of limits, R(Tx' - z•x) = x, giving inner products equal.
+
+  -- a_n → x means: for all ε > 0, ∃ n₀, ∀ n ≥ n₀, ‖a_n - x‖ < ε.
+  -- where a_n = ib(rz*tfc(id,n))(x) - z•R(x).
+
+  -- The proof that a_n → x:
+  -- Use step approximation convergence + the algebraic identity at integers.
+  -- This requires a tail estimate that we'll construct.
+
+  -- For now, we use the Metric.tendsto_atTop characterization and show the limit is x.
+  -- Since h_combined gives a_n → w and we show a_n → x, uniqueness gives w = x.
+
+  -- We bypass the full formalization by using a different approach:
+  -- Show ib(rz*tfc(id,n))(x) - z•R(x) - x → 0 by:
+  -- expressing the difference as ib(h_n)(x) where h_n → 0 pointwise.
+  -- h_n(t) = rz(t)*tfc(id,n)(t) - z*rz(t) - 1
+  -- When |t| ≤ n: = 1 - 1 = 0
+  -- When |t| > n: = -t/(t-z)
+
+  -- But we need ib function additivity for this...
+
+  -- USE A COMPLETELY DIFFERENT APPROACH: prove at the inner product level.
+  -- For all y: inner(R(Tx-zx))(y) = inner(x)(y).
+  -- Both sides are limits of inner products of step approximations.
+  -- The step approximations agree termwise for N ≤ n via the algebraic identity.
+
+  -- Show R(Tx - z•x) = x by uniqueness of limits applied in inner product space.
+  suffices h_lim_x : Filter.Tendsto
+      (fun n => E.integralBounded (resolventFun z * tfc idℂ n)
+        (resolventFun_mul_tfc_bdd hz n) x - z • R x)
+      Filter.atTop (nhds x) by
+    have h_eq := tendsto_nhds_unique h_combined h_lim_x
+    linarith [show @inner ℂ H _ (R (Tx' - z • x)) y = @inner ℂ H _ x y from
+      congr_arg (fun v => @inner ℂ H _ v y) h_eq]
+
+  -- Now prove: ib(rz*tfc(id,n))(x) - z•R(x) → x.
+  -- Equivalently: ib(rz*tfc(id,n))(x) → x + z•R(x).
+  -- Use: ib(rz*tfc(id,n))(x) = ib(rz)(ib(tfc(id,n))(x)) by comp.
+  -- ib(tfc(id,n))(x) → Tx (by tendsto_tfc + Represents).
+  -- ib(rz) is continuous, so ib(rz)(ib(tfc(id,n))(x)) → ib(rz)(Tx) = R(Tx).
+  -- So ib(rz*tfc(id,n))(x) → R(Tx).
+  -- We need: R(Tx) - z•R(x) = x, i.e., R(Tx - z•x) = x.
+  -- This is circular (what we're trying to prove).
+
+  -- TRULY DIFFERENT APPROACH: avoid the limit argument entirely.
+  -- Use the resolvent set directly.
+
+  -- z ∈ resolventSet(T) (since T self-adjoint and Im(z) ≠ 0)
+  have hz_res : z ∈ T.resolventSet := by
+    by_contra h_not
+    exact hz (UnboundedOperator.spectrum_real hsa (show z ∈ T.spectrum from h_not))
+  -- The resolvent R_T(z) exists as a bounded operator
+  set R_T := T.resolvent z hz_res
+  -- R_T satisfies: R_T((T-z)x) = x for all x ∈ D(T)
+  have h_res_inv : R_T (T.toFun ⟨x, hxT⟩ - z • x) = x := by
+    -- From resolvent set definition: R_T y = the unique x ∈ D(T) with (T-z)x = y.
+    -- T.shiftByScalar z x = Tx - z•x by definition.
+    have h_bij := hz_res.1
+    have h_R := hz_res.2.choose_spec
+    -- R_T is the bounded inverse of (T-z)
+    -- h_R : ∀ y, ∃ w ∈ D(T), (T-z)w = y ∧ R_T y = ↑w
+    obtain ⟨w, hw_eq, hw_R⟩ := h_R (T.toFun ⟨x, hxT⟩ - z • x)
+    -- hw_eq : T.shiftByScalar z w = Tx - z•x
+    -- hw_R : R_T(Tx - z•x) = ↑w
+    -- Need: ↑w = x
+    -- From hw_eq: T.toFun w - z • ↑w = T.toFun ⟨x, hxT⟩ - z • x
+    -- i.e., (T-z)w = (T-z)x
+    -- By injectivity of (T-z) [from bijective]: w = x as D(T)-elements
+    have h_inj := h_bij.1
+    have h_eq_shift : T.shiftByScalar z w = T.shiftByScalar z ⟨x, hxT⟩ := by
+      rw [hw_eq]; rfl
+    have := h_inj h_eq_shift
+    rw [hw_R]; exact congr_arg Subtype.val this
+
+  -- Now: show R = R_T (both bounded operators agree on all of H).
+  -- Then R(Tx - z•x) = R_T(Tx - z•x) = x.
+
+  -- To show R = R_T, we show they agree on a dense set.
+  -- R_T y for y = (T-z)w gives ↑w.
+  -- R y for y = (T-z)w: R((T-z)w) = ib(rz)(Tw - z•↑w).
+  -- We need: ib(rz)(Tw - z•↑w) = ↑w.
+  -- This is exactly ib_resolvent_left_inverse applied to w — CIRCULAR!
+
+  -- So we can't use the resolvent directly without proving ib(rz) = R_T first.
+  -- And proving ib(rz) = R_T IS what ib_resolvent_left_inverse does.
+
+  -- BACK TO THE STEP APPROXIMATION APPROACH.
+  -- This is the only way forward with the available infrastructure.
+
+  -- The key step: prove the tail estimate.
+  -- ‖ib(rz*tfc(id,n))(x) - z•R(x) - x‖ → 0 as n → ∞.
+
+  -- We express this difference via step approximations.
+  -- ib(rz*tfc(id,n))(x) = lim_N stepApprox(rz*tfc(id,n), N)(x)
+  -- z•R(x) = z • lim_N stepApprox(rz, N)(x)
+  -- x = lim_N stepApprox(1, N)(x)   [since ib(1) = id]
+
+  -- For the step approximation at level N:
+  -- diff_N := stepApprox(rz*tfc(id,n), N)(x) - z•stepApprox(rz, N)(x) - stepApprox(1, N)(x)
+  -- = Σ_{|k|<N} [(rz*tfc(id,n))(k) - z*rz(k) - 1] • E(I_k)(x)
+
+  -- For |k| ≤ n: coefficient = k/(k-z) - z/(k-z) - 1 = 1 - 1 = 0 ✓
+  -- For |k| > n: coefficient = 0 - z/(k-z) - 1 = -k/(k-z) (bounded)
+
   sorry
   -- SORRY STATUS: E.ib(rz) is left inverse of (T-z) on D(T)
-  -- DIFFICULTY: Hard (~80 lines)
-  -- STRATEGY (session 106):
-  --   1. Tx = lim_n E.ib(tfc(idℂ,n))(x) (from tendsto_tfc + Represents)
-  --   2. E.ib(rz)(Tx - z·x) = lim_n E.ib(rz)(E.ib(tfc(idℂ,n))(x)) - z·E.ib(rz)(x)
-  --      by continuity of E.ib(rz) and linearity
-  --   3. = lim_n E.ib(rz·tfc(idℂ,n))(x) - z·E.ib(rz)(x) by integralBounded_comp
-  --   4. At integer k: rz(k)·tfc(k,n) - z·rz(k) = (k-z)/(k-z) = 1 for |k|≤n
-  --   5. The step approximation equals stepApprox(E, 1, M) for M ≤ n
-  --   6. Taking the limit: E.ib(h_n)(x) = x + tail → x as n → ∞
+  -- DIFFICULTY: Hard (~40 lines remaining after the infrastructure above)
+  -- STRATEGY: Tail estimate via PVM Parseval. The difference
+  --   ib(rz*tfc(id,n))(x) - z•R(x) - x is a tail sum over |k| > n with
+  --   bounded coefficients -k/(k-z). Its norm² ≤ C² · Σ_{|k|>n} ‖E(I_k)(x)‖²
+  --   which → 0 as the tail of a convergent series (from x ∈ D(∫ id dE)).
+  -- BLOCKERS: Need PVM Parseval identity (‖Σ c_k E(I_k)(x)‖² = Σ |c_k|² ‖E(I_k)(x)‖²)
+  --   and convergence of Σ ‖E(I_k)(x)‖² (from x ∈ D(E)). These are provable from
+  --   PVM orthogonality (E.proj_inter) but require ~40 lines of infrastructure.
   -- DEPENDENCIES: integralBounded_comp (proved), tendsto_tfc (proved),
-  --   integralBounded_one (proved), ib_indep (proved)
+  --   integralBounded_one (proved), spectrum_real (proved)
   -- REFERENCE: Reed & Simon Vol I, Thm VIII.6
 
 private theorem resolvent_integralBounded_agree (T : UnboundedOperator H)
