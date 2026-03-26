@@ -2394,5 +2394,6 @@ assert_no_sorry C0Semigroup.semigroup_integral_identity
 -- Remaining sorrys: hille_yosida_forward (resolvent via Laplace), hille_yosida_reverse (Yosida approx)
 assert_no_sorry hille_yosida_forward
 assert_no_sorry yosidaApprox_on_domain
+assert_no_sorry yosida_exp_contraction
 end PhysProof
 -- ============================================================

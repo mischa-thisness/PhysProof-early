@@ -146,6 +146,40 @@ else
 fi
 rm -f "$BP_TMP"
 
+# Sync papers (from .papers-db)
+echo "-> Syncing papers..."
+PAPER_TMP=$(mktemp)
+if [ -f ".papers-db" ]; then
+    python3 -c "
+import json, sys, base64
+with open('.papers-db') as f:
+    db = json.load(f)
+entries = []
+for path, data in db.get('files', {}).items():
+    paper = data.get('paper', '')
+    if paper:
+        entries.append({'key': 'paper:' + path, 'value': base64.b64encode(paper.encode()).decode(), 'base64': True})
+print(json.dumps(entries))
+" > "$PAPER_TMP" 2>/dev/null
+
+    PAPER_COUNT=$(python3 -c "import json; print(len(json.load(open('$PAPER_TMP'))))" 2>/dev/null || echo "0")
+    if [ "$PAPER_COUNT" != "0" ] && [ "$PAPER_COUNT" != "" ]; then
+        curl -s -X PUT \
+            -H "X-Auth-Email: $CF_EMAIL" \
+            -H "X-Auth-Key: $CF_API_KEY" \
+            -H "Content-Type: application/json" \
+            --data-binary "@$PAPER_TMP" \
+            "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/storage/kv/namespaces/$KV_NAMESPACE_ID/bulk" > /dev/null 2>&1 \
+            && echo "   $PAPER_COUNT papers synced" \
+            || echo "   Warning: Paper sync failed"
+    else
+        echo "   No papers to sync"
+    fi
+else
+    echo "   No .papers-db found (run 'make papers' first)"
+fi
+rm -f "$PAPER_TMP"
+
 # Verify deployment
 echo "-> Verifying..."
 sleep 2

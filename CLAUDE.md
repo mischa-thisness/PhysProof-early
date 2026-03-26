@@ -1116,7 +1116,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-26T01:21:58-06:00 -->
+<!-- Last updated: 2026-03-26T14:08:11-06:00 -->
 
 ## Current Project State
 
@@ -1124,14 +1124,18 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 113
-- Done: 401 (genuine proofs)
+- Open: 112
+- Done: 405 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 113
+- Ready: 112
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `minkowski_recovers_poincare` — session 105
+- `relative_cauchy_evolution` — session 105
+- `redundancy_scales_linearly` — session 105
+- `yosida_exp_contraction` — session 105
 - `yosida_approx_identity` — session 104
 - `yosida_approx_converges_on_domain` — session 104
 - `transferMatrix_largestEigenvalue` — session 104
@@ -1140,17 +1144,13 @@ Build completed successfully.
 - `DensityOperator.traceRight` — session 103
 - `DensityOperator.traceLeft` — session 103
 - `bennett_reversibility` — session 102
-- `simplexVolume` — session 102
-- `gaugeTransform` — session 102
-- `yangMillsAction_gauge_invariant` — session 102
-- `gapDetectorBitmap_correct` — session 102
 
 ### Sessions Completed
-       104 sessions
+       105 sessions
 
 ### Next Priority
-1. **hermiteFunction_deriv_L2_sq_le + pointwise_sq_le** — 140 lines total, completes the Agmon bound, unblocks coherent state convergence
-2. **singleStepSimulation dec case** — template exists from inc case, ~150-200 lines
-3. **su_noSmallSubgroups completion** — 80 lines of matrix power + trace cyclicity
-4. **bounded_integrals_agree Δ_k(z_N)=0** — resolvent approach (Strategy B) recommended, ~150 lines
-5. **PVM dominated convergence** in StonesTheorem — ~200 lines
+1. **SpectralTheorem `resolvent_integralBounded_agree`** — resolvent approach ready, ~100 lines mechanical formalization
+2. **Envariance `schmidt_decomposition_exists`** — all key lemmas proved, ~100-150 lines construction
+3. **Semigroup `yosida_exp_cauchy` + `hille_yosida_reverse`** — exp_contraction proved, Cauchy is next
+4. **TuringComplete `singleStepSimulation` dec case** — template exists, agents hit limits
+5. **HarmonicOscillator leaf sorrys** — `hermiteFunction_deriv_L2_sq` needs IBP + e

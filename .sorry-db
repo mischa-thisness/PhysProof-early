@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-26T01:21:33.994553",
+  "generated": "2026-03-26T14:08:10.894930",
   "stats": {
-    "total": 113,
-    "total_sorry_tokens": 150,
-    "done": 401,
+    "total": 112,
+    "total_sorry_tokens": 149,
+    "done": 405,
     "vacuous": 0,
-    "ready": 113,
+    "ready": 112,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -29,9 +29,9 @@
         "done_tokens": 119
       },
       "3": {
-        "open": 33,
+        "open": 36,
         "done": 63,
-        "open_tokens": 63,
+        "open_tokens": 66,
         "done_tokens": 63
       },
       "4": {
@@ -47,10 +47,10 @@
         "done_tokens": 2
       },
       "6": {
-        "open": 5,
-        "done": 6,
-        "open_tokens": 5,
-        "done_tokens": 6
+        "open": 2,
+        "done": 9,
+        "open_tokens": 2,
+        "done_tokens": 9
       },
       "7": {
         "open": 8,
@@ -59,10 +59,10 @@
         "done_tokens": 18
       },
       "8": {
-        "open": 8,
-        "done": 22,
-        "open_tokens": 8,
-        "done_tokens": 22
+        "open": 7,
+        "done": 23,
+        "open_tokens": 7,
+        "done_tokens": 23
       },
       "9": {
         "open": 0,
@@ -3543,7 +3543,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 230,
+      "line": 235,
       "name": "def generator",
       "kind": "def",
       "decl_name": "generator",
@@ -3576,7 +3576,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 539,
+      "line": 544,
       "name": "theorem semigroup_integral_identity",
       "kind": "theorem",
       "decl_name": "semigroup_integral_identity",
@@ -3619,7 +3619,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 680,
+      "line": 685,
       "name": "theorem generator_isClosed",
       "kind": "theorem",
       "decl_name": "generator_isClosed",
@@ -3662,7 +3662,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1046,
+      "line": 1051,
       "name": "theorem hille_yosida_forward",
       "kind": "theorem",
       "decl_name": "hille_yosida_forward",
@@ -3721,7 +3721,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1648,
+      "line": 1653,
       "name": "theorem yosidaApprox_on_domain",
       "kind": "theorem",
       "decl_name": "yosidaApprox_on_domain",
@@ -3754,7 +3754,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1697,
+      "line": 1702,
       "name": "theorem yosida_approx_identity",
       "kind": "theorem",
       "decl_name": "yosida_approx_identity",
@@ -3787,7 +3787,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1727,
+      "line": 1732,
       "name": "theorem yosida_approx_converges_on_domain",
       "kind": "theorem",
       "decl_name": "yosida_approx_converges_on_domain",
@@ -3820,13 +3820,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1758,
+      "line": 1801,
       "name": "theorem yosida_exp_contraction",
       "kind": "theorem",
       "decl_name": "yosida_exp_contraction",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Decompose A_r = r\u00b2R(r) - rI. Since r\u00b2R(r) and -rI commute",
       "reference": "Pazy, Theorem 1.3.1 (\u2190), step 1",
@@ -3838,8 +3838,8 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-03-26T14:06:43.765773",
+      "last_attempt_notes": "session 105: dissipative bound on A_r, contraction via exp norm",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -3853,7 +3853,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1786,
+      "line": 1862,
       "name": "theorem yosida_exp_cauchy",
       "kind": "theorem",
       "decl_name": "yosida_exp_cauchy",
@@ -3886,7 +3886,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1819,
+      "line": 1895,
       "name": "theorem hille_yosida_reverse",
       "kind": "theorem",
       "decl_name": "hille_yosida_reverse",
@@ -3919,7 +3919,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1866,
+      "line": 1942,
       "name": "theorem hille_yosida",
       "kind": "theorem",
       "decl_name": "hille_yosida",
@@ -3952,7 +3952,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2141,
+      "line": 2217,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
@@ -4738,7 +4738,43 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 906,
+      "line": 915,
+      "name": "theorem resolvent_integralBounded_agree",
+      "kind": "theorem",
+      "decl_name": "resolvent_integralBounded_agree",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Both PVMs' resolvent integrals agree when both represent the same operator.  The proof: both integralBounded(1/(\u00b7-z)) are left inverses of (T-z) on D(T), both give the same Tx, and (T-z) is surjective",
+      "strategy": "Show E.ib(1/(\u00b7-z)) is a left inverse of (T-z) on D(T):",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 963,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -4774,7 +4810,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1105,
+      "line": 1166,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -4810,7 +4846,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1142,
+      "line": 1203,
       "name": "theorem scalarMeasure_diag_eq_of_represents",
       "kind": "theorem",
       "decl_name": "scalarMeasure_diag_eq_of_represents",
@@ -4846,42 +4882,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1166,
-      "name": "theorem proj_eq_of_represents",
-      "kind": "theorem",
-      "decl_name": "proj_eq_of_represents",
-      "status": "done",
-      "difficulty": "very-hard",
-      "sorry_count": 0,
-      "description": "",
-      "strategy": "Steps 1-5 as described in the docstring.",
-      "reference": "Reed & Simon Vol I, proof of Theorem VIII.6",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "spectral_measure"
-      ],
-      "blocks": [
-        "digital_physics",
-        "mass_gap_def",
-        "stones_thm"
-      ],
-      "attempts": 0,
-      "last_attempt": "2026-03-24T13:31:01.879902",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1186,
+      "line": 1247,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -4926,7 +4927,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1228,
+      "line": 1289,
       "name": "theorem spectral_theorem",
       "kind": "theorem",
       "decl_name": "spectral_theorem",
@@ -4979,7 +4980,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1526,
+      "line": 1587,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -5024,7 +5025,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1717,
+      "line": 1778,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -5085,7 +5086,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2063,
+      "line": 2124,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -8637,7 +8638,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 205,
+      "line": 216,
       "name": "def MLRandom",
       "kind": "def",
       "decl_name": "MLRandom",
@@ -8680,7 +8681,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 376,
+      "line": 462,
       "name": "theorem kraft_counting_lemma",
       "kind": "theorem",
       "decl_name": "kraft_counting_lemma",
@@ -8713,7 +8714,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 461,
+      "line": 543,
       "name": "theorem martin_lof_random_incompressible",
       "kind": "theorem",
       "decl_name": "martin_lof_random_incompressible",
@@ -9299,7 +9300,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 407,
+      "line": 532,
       "name": "theorem tensorToLinearMap_basis_indep",
       "kind": "theorem",
       "decl_name": "tensorToLinearMap_basis_indep",
@@ -9332,7 +9333,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 440,
+      "line": 567,
       "name": "theorem schmidt_decomposition_exists",
       "kind": "theorem",
       "decl_name": "schmidt_decomposition_exists",
@@ -9365,7 +9366,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 509,
+      "line": 634,
       "name": "theorem envariance_equal_coefficients",
       "kind": "theorem",
       "decl_name": "envariance_equal_coefficients",
@@ -9408,7 +9409,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 592,
+      "line": 717,
       "name": "theorem born_rule_from_envariance",
       "kind": "theorem",
       "decl_name": "born_rule_from_envariance",
@@ -9441,7 +9442,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 654,
+      "line": 779,
       "name": "theorem quantum_darwinism_implies_born_rule",
       "kind": "theorem",
       "decl_name": "quantum_darwinism_implies_born_rule",
@@ -9528,13 +9529,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 242,
+      "line": 248,
       "name": "theorem redundancy_scales_linearly",
       "kind": "theorem",
       "decl_name": "redundancy_scales_linearly",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Each fragment provides \u03b7 bits of distinguishability.",
       "reference": "Blume-Kohout & Zurek (2006), Theorem 1",
@@ -9547,8 +9548,8 @@
         "qd_spectrum_broadcast"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-03-26T14:06:43.713628",
+      "last_attempt_notes": "session 105: sInf bounds + 3 physical hypotheses, ~60 lines",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -9562,7 +9563,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 269,
+      "line": 347,
       "name": "theorem generic_quantum_darwinism",
       "kind": "theorem",
       "decl_name": "generic_quantum_darwinism",
@@ -9596,7 +9597,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 334,
+      "line": 421,
       "name": "theorem complementary_redundancy",
       "kind": "theorem",
       "decl_name": "complementary_redundancy",
@@ -13833,13 +13834,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 176,
+      "line": 183,
       "name": "theorem haagKastler_is_lcqft_on_minkowski",
       "kind": "theorem",
       "decl_name": "haagKastler_is_lcqft_on_minkowski",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Haag-Kastler is LCQFT on Minkowski**: when we evaluate an LCQFT on Minkowski spacetime, we recover the Haag-Kastler framework.  This is the consistency check: the new framework must reproduce the ol",
       "strategy": "Evaluate the LCQFT functor on Minkowski spacetime.",
       "reference": "Brunetti-Fredenhagen-Verch, \u00a75.1",
@@ -13852,8 +13853,8 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-03-26T14:06:43.557118",
+      "last_attempt_notes": "session 105: True\u2192real composition law A(f\u2218g)=A(f)\u2218A(g), proved via push_comp",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -13867,13 +13868,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 199,
+      "line": 206,
       "name": "theorem relative_cauchy_evolution",
       "kind": "theorem",
       "decl_name": "relative_cauchy_evolution",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Relative Cauchy evolution** (Brunetti-Fredenhagen-Verch 2003): a compactly supported metric perturbation induces an automorphism of the observable algebra, whose derivative is the stress-energy tens",
       "strategy": "Define compactly supported metric perturbation as a pair of",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a76",
@@ -13886,8 +13887,8 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-03-26T14:06:43.662208",
+      "last_attempt_notes": "session 105: push_id axiom, 2 lines",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -13901,13 +13902,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 215,
+      "line": 222,
       "name": "theorem minkowski_recovers_poincare",
       "kind": "theorem",
       "decl_name": "minkowski_recovers_poincare",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Minkowski recovers Poincare**: an LCQFT on Minkowski spacetime automatically has Poincare covariance (from the functorial action on the Poincare group acting as automorphisms of Minkowski).",
       "strategy": "Minkowski spacetime has Poincare group as automorphism group.",
       "reference": "Brunetti-Fredenhagen-Verch (2003), \u00a73",
@@ -13920,8 +13921,8 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-03-26T14:06:43.611144",
+      "last_attempt_notes": "session 105: functoriality, 2 lines",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -14419,7 +14420,42 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 816,
+      "line": 971,
+      "name": "theorem OS_contraction_iteration",
+      "kind": "theorem",
+      "decl_name": "OS_contraction_iteration",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "**Generalized iteration bound**: iterated Cauchy-Schwarz gives `osForm(T_\u03c4 f, T_\u03c4 f)^{2^n} \u2264 osForm(f,f)^{2^n - 1} * osForm(T_{2^n \u03c4} f, T_{2^n \u03c4} f)`.  For n=1, this is exactly `OS_contraction_sq_le`",
+      "strategy": "Induction on n.",
+      "reference": "Glimm & Jaffe, Quantum Physics, Ch. 6",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "os_axioms",
+        "wightman"
+      ],
+      "blocks": [
+        "continuum",
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 993,
       "name": "theorem OS_contraction_property",
       "kind": "theorem",
       "decl_name": "OS_contraction_property",
@@ -14454,7 +14490,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 835,
+      "line": 1017,
       "name": "def OS_timeSemigroup",
       "kind": "def",
       "decl_name": "OS_timeSemigroup",
@@ -14489,7 +14525,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 870,
+      "line": 1052,
       "name": "theorem OS_timeSemigroup_c0",
       "kind": "theorem",
       "decl_name": "OS_timeSemigroup_c0",
@@ -14524,7 +14560,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 900,
+      "line": 1082,
       "name": "def OS_Hamiltonian",
       "kind": "def",
       "decl_name": "OS_Hamiltonian",
@@ -14569,7 +14605,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 933,
+      "line": 1115,
       "name": "theorem OS_reconstruction",
       "kind": "theorem",
       "decl_name": "OS_reconstruction",
@@ -14604,7 +14640,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 973,
+      "line": 1155,
       "name": "theorem OS_massGap_implies_Wightman_massGap",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap",
@@ -14639,7 +14675,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 995,
+      "line": 1177,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -14674,7 +14710,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1028,
+      "line": 1210,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -17825,14 +17861,47 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1430,
+      "line": 1558,
+      "name": "theorem hermiteFunction_deriv_L2_sq",
+      "kind": "theorem",
+      "decl_name": "hermiteFunction_deriv_L2_sq",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "The L\u00b2 norm squared of \u03c6_n' equals (2n+1)/2.  From the derivative neighbors formula at n \u2265 1: \u03c6_n' = (\u221a(2n)/2) \u03c6_{n-1} - (\u221a(2(n+1))/2) \u03c6_{n+1} and orthonormality of Hermite functions. For n = 0: \u03c6\u2080' =",
+      "strategy": "Use hermiteFunction_deriv_neighbors + hermiteFunction_orthonormal",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "hilbert_qm"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 1579,
       "name": "theorem hermiteFunction_pointwise_bound",
       "kind": "theorem",
       "decl_name": "hermiteFunction_pointwise_bound",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "Hermite functions are uniformly bounded at each fixed point.  For any x \u2208 \u211d, the sequence n \u21a6 \u03c6_n(x) is bounded. This follows from the Christoffel-Darboux formula or from the L^\u221e bound |\u03c6_n(x)| \u2264 \u03c0^{-",
+      "description": "Agmon-type pointwise bound for Hermite functions: \u2016\u03c6_n(x)\u2016 \u2264 C \u00b7 (n+1)^{1/2} for all x, n, where C is a universal constant.  This follows from the 1D Sobolev embedding / Agmon inequality: |f(x)|\u00b2 \u2264 2 ",
       "strategy": "Prove |\u03c6_n(x)| \u2264 \u03c0^{-1/4} using the Christoffel-Darboux identity",
       "reference": "Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1, Thm 1.5.2",
       "estimated_lines": 0,
@@ -17858,7 +17927,40 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1544,
+      "line": 1632,
+      "name": "theorem summable_sqrt_rpow_div_sqrt_factorial",
+      "kind": "theorem",
+      "decl_name": "summable_sqrt_rpow_div_sqrt_factorial",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "The series \u2211 \u221a(n+1) \u00b7 r^n / \u221a(n!) converges for any r \u2265 0.  Bound: \u221a(n+1) \u2264 n+1 \u2264 2^n, so the series is bounded by (2r)^n/\u221a(n!).",
+      "strategy": "\u221a(n+1) \u2264 n+1 \u2264 2^n, then use summable_rpow_div_sqrt_factorial",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "hilbert_qm"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 1671,
       "name": "theorem csInnerSeries_deriv_summable_bound",
       "kind": "theorem",
       "decl_name": "csInnerSeries_deriv_summable_bound",
@@ -17891,7 +17993,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1727,
+      "line": 1854,
       "name": "theorem coherentState_eigenstate",
       "kind": "theorem",
       "decl_name": "coherentState_eigenstate",
@@ -21463,7 +21565,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 5
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -21616,7 +21718,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 6
+      "sorry_count": 7
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
@@ -23408,7 +23510,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
@@ -24853,8 +24955,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 3
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
@@ -25073,7 +25175,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 7
+      "sorry_count": 8
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -26419,7 +26521,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
@@ -26549,7 +26651,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 1
     },
     {
@@ -27436,6 +27538,6 @@
     }
   ],
   "meta": {
-    "vacuous_count": 380
+    "vacuous_count": 370
   }
 }

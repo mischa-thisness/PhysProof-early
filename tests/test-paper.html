@@ -1,32 +1,87 @@
 <h2>Adjoint Operators in Hilbert Space</h2>
-<p>Let $\mathcal{H}$ be a separable Hilbert space over $\mathbb{C}$, and let
-$T : \mathcal{D}(T) \to \mathcal{H}$ be a densely defined linear operator.</p>
+
+<p>The adjoint of an operator is one of the most fundamental constructions in functional analysis, and its correct handling is the single greatest source of difficulty in the rigorous formulation of quantum mechanics. In finite dimensions, every linear operator on $\mathbb{C}^n$ has an adjoint given by the conjugate transpose — a fact so elementary it barely deserves mention. The passage to infinite dimensions, however, introduces subtleties that have tripped up generations of physicists and mathematicians alike.</p>
+
+<p>The central issue is <em>domains</em>. An unbounded operator $T$ on a Hilbert space $\mathcal{H}$ is not defined on all of $\mathcal{H}$, but only on a dense subspace $\mathcal{D}(T) \subset \mathcal{H}$. The adjoint $T^*$ may have a different domain — and crucially, $T^* = T$ (self-adjointness) is a far stronger condition than $\langle T\phi, \psi \rangle = \langle \phi, T\psi \rangle$ for all $\phi, \psi \in \mathcal{D}(T)$ (symmetry). This distinction — invisible in finite dimensions — is the reason the spectral theorem requires self-adjointness, not mere symmetry.</p>
+
+<h2>1. The Adjoint Operator</h2>
+
+<p>We work throughout with a separable Hilbert space $\mathcal{H}$ over $\mathbb{C}$, equipped with inner product $\langle \cdot, \cdot \rangle$ linear in the second argument (the Mathlib convention, not the physicist's convention).</p>
 
 <div class="thm-env thm-definition">
-  The <em>adjoint</em> of $T$, denoted $T^*$, is the unique operator with domain
-  $$\mathcal{D}(T^*) = \{ \psi \in \mathcal{H} \mid \exists \eta : \langle T\phi, \psi \rangle = \langle \phi, \eta \rangle \; \forall \phi \in \mathcal{D}(T) \}$$
-  satisfying $\langle T\phi, \psi \rangle = \langle \phi, T^*\psi \rangle$ for all $\phi \in \mathcal{D}(T)$.
+  Let $T : \mathcal{D}(T) \to \mathcal{H}$ be a densely defined linear operator. The <em>adjoint</em> of $T$, denoted $T^*$, is the operator with domain
+  $$\mathcal{D}(T^*) = \bigl\{ \psi \in \mathcal{H} \;\big|\; \exists\, \eta \in \mathcal{H} : \langle T\phi, \psi \rangle = \langle \phi, \eta \rangle \;\; \forall \phi \in \mathcal{D}(T) \bigr\}$$
+  and action $T^*\psi = \eta$, where $\eta$ is the unique vector guaranteed by the Riesz representation theorem.
 </div>
 
+<p>The uniqueness of $\eta$ follows from the density of $\mathcal{D}(T)$: if $\langle \phi, \eta_1 \rangle = \langle \phi, \eta_2 \rangle$ for all $\phi$ in a dense subspace, then $\eta_1 = \eta_2$. Without the density hypothesis, $T^*$ would not be well-defined. This is why we insist that all operators in our formalization carry a proof of dense domain.</p>
+
+<p>In the Lean formalization, the adjoint is constructed via <code>UnboundedOperator.adjoint</code>, which packages the Riesz representation argument into a noncomputable definition. The domain $\mathcal{D}(T^*)$ is characterized as a subspace of $\mathcal{H}$ — not as an abstract set — which lets us compose adjoints and reason about domain inclusions within Mathlib's <code>Submodule</code> framework.</p>
+
+<h2>2. Symmetry versus Self-Adjointness</h2>
+
+<p>This is the single most important distinction in the theory of unbounded operators, and the one most frequently conflated in physics textbooks. We spell it out carefully.</p>
+
+<div class="thm-env thm-definition">
+  An operator $T$ is <em>symmetric</em> (or <em>Hermitian</em>) if $\mathcal{D}(T) \subseteq \mathcal{D}(T^*)$ and $T^*\phi = T\phi$ for all $\phi \in \mathcal{D}(T)$. Equivalently, $\langle T\phi, \psi \rangle = \langle \phi, T\psi \rangle$ for all $\phi, \psi \in \mathcal{D}(T)$.
+</div>
+
+<div class="thm-env thm-definition">
+  An operator $T$ is <em>self-adjoint</em> if $T = T^*$, meaning both $\mathcal{D}(T) = \mathcal{D}(T^*)$ and $T\phi = T^*\phi$ for all $\phi$ in this common domain.
+</div>
+
+<p>Every self-adjoint operator is symmetric, but the converse fails spectacularly. The difference is entirely in the domains: a symmetric operator satisfies $T \subseteq T^*$ (as a graph inclusion), while a self-adjoint operator satisfies $T = T^*$. The domain of $T^*$ can be strictly larger than the domain of $T$.</p>
+
+<p><strong>Why this matters for physics:</strong> The spectral theorem — and therefore the entire measurement formalism of quantum mechanics — requires self-adjointness, not symmetry. A symmetric operator on a Hilbert space need not have a spectral decomposition. The momentum operator $-i\frac{d}{dx}$ on $L^2[0,1]$ with Dirichlet boundary conditions is symmetric but not self-adjoint; its spectral properties depend on which self-adjoint extension we choose (corresponding to different boundary conditions, which in turn correspond to different physical setups).</p>
+
+<h2>3. The Spectrum of Self-Adjoint Operators</h2>
+
 <div class="thm-env thm-theorem">
-  If $T$ is self-adjoint (i.e., $T = T^*$ with $\mathcal{D}(T) = \mathcal{D}(T^*)$),
-  then $\sigma(T) \subseteq \mathbb{R}$.
+  Let $T$ be a self-adjoint operator on $\mathcal{H}$. Then $\sigma(T) \subseteq \mathbb{R}$.
 </div>
 
 <div class="thm-proof">
   Suppose $\lambda = \alpha + i\beta$ with $\beta \neq 0$. For any $\psi \in \mathcal{D}(T)$,
-  $$\| (T - \lambda)\psi \|^2 = \| (T - \alpha)\psi \|^2 + \beta^2 \|\psi\|^2 \geq \beta^2 \|\psi\|^2$$
-  so $T - \lambda$ is bounded below, hence injective with closed range.
+  $$\| (T - \lambda)\psi \|^2 = \| (T - \alpha)\psi \|^2 + \beta^2 \|\psi\|^2 \geq \beta^2 \|\psi\|^2.$$
+  This shows $T - \lambda$ is bounded below with bound $|\beta| > 0$, hence injective. To show surjectivity, note that $\operatorname{ran}(T - \lambda)^\perp = \ker(T^* - \bar{\lambda}) = \ker(T - \bar{\lambda})$, and the same argument with $\bar{\lambda}$ shows this kernel is trivial. Since $T - \lambda$ is injective with dense range and is bounded below, it has a bounded inverse, so $\lambda \in \rho(T)$.
 </div>
 
+<p>This is the foundational result that makes quantum mechanics work: observables (self-adjoint operators) have real spectra, and the spectral values are the possible measurement outcomes. The proof above is formalized in <code>UnboundedOperator.spectrum_real</code>.</p>
+
+<h2>4. Deficiency Indices and Extensions</h2>
+
+<p>When a symmetric operator is <em>not</em> self-adjoint, the natural question is whether it admits self-adjoint extensions — and if so, how many. The answer is governed by the deficiency indices, one of the most elegant constructions in operator theory.</p>
+
 <div class="thm-env thm-lemma">
-  For a symmetric operator $T$, the deficiency indices $n_\pm = \dim \ker(T^* \mp i)$
-  determine whether $T$ has self-adjoint extensions.
+  For a closed symmetric operator $T$, define the <em>deficiency subspaces</em>
+  $$\mathcal{N}_\pm = \ker(T^* \mp i) = \{ \psi \in \mathcal{D}(T^*) : T^*\psi = \pm i\psi \}$$
+  and the <em>deficiency indices</em> $n_\pm = \dim \mathcal{N}_\pm$. Then:
+  <br>(a) $T$ is self-adjoint if and only if $n_+ = n_- = 0$.
+  <br>(b) $T$ has self-adjoint extensions if and only if $n_+ = n_-$.
+  <br>(c) When $n_+ = n_- = n$, the self-adjoint extensions are parametrized by the unitary group $U(n)$.
 </div>
+
+<p>The physical interpretation is remarkable: the deficiency indices count the "missing boundary conditions." A particle on $[0, \infty)$ has deficiency indices $(1,1)$, giving a one-parameter family of self-adjoint extensions (corresponding to different reflection phases at the origin). A particle on $[0,1]$ has indices $(2,2)$, giving a $U(2)$ family corresponding to all possible boundary conditions relating the values and derivatives at the endpoints.</p>
+
+<h2>5. The Spectral Theorem</h2>
 
 <div class="thm-open-problem" data-difficulty="hard">
   <span class="difficulty-badge">hard</span>
-  Prove that the spectral theorem holds for unbounded self-adjoint operators:
+  <strong>Spectral Theorem for Unbounded Self-Adjoint Operators.</strong> For every self-adjoint operator $T$ on a separable Hilbert space $\mathcal{H}$, there exists a unique projection-valued measure $E : \mathcal{B}(\mathbb{R}) \to B(\mathcal{H})$ such that
   $$T = \int_{\sigma(T)} \lambda \, dE(\lambda)$$
-  where $E$ is the unique projection-valued measure associated with $T$.
+  in the sense that $\langle \phi, T\psi \rangle = \int_\mathbb{R} \lambda \, d\langle \phi, E(\lambda)\psi \rangle$ for all $\phi \in \mathcal{H}$ and $\psi \in \mathcal{D}(T)$.
+  <br><br>
+  <em>Strategy:</em> Use the bounded transform $B = T(1 + T^2)^{-1/2}$ to reduce to the bounded case, then apply Mathlib's existing spectral theorem for bounded self-adjoint operators. The key difficulty is showing that the bounded transform maps the spectral measure back correctly.
+  <br><br>
+  <em>Attempt history:</em> 3 attempts across sessions 080-095. The Cayley transform approach failed because it requires the operator to be injective. The bounded transform approach is viable but requires proving that $(1 + T^2)^{-1/2}$ maps $\mathcal{D}(T)$ into itself.
 </div>
+
+<p>The spectral theorem is the mathematical heart of quantum mechanics. It tells us that every observable (self-adjoint operator) can be decomposed into a "weighted sum" of projections, where the weights are the possible measurement outcomes and the projections determine the post-measurement state. Without it, the Born rule — the bridge between the mathematical formalism and experimental predictions — has no foundation.</p>
+
+<h2>References</h2>
+
+<ol>
+  <li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1980. Chapters VII–VIII.</li>
+  <li>K. Schm&uuml;dgen, <em>Unbounded Self-adjoint Operators on Hilbert Space</em>, Springer GTM 265, 2012.</li>
+  <li>J. Weidmann, <em>Linear Operators in Hilbert Spaces</em>, Springer GTM 68, 1980.</li>
+</ol>

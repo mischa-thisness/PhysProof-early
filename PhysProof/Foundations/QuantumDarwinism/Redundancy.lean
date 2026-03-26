@@ -449,5 +449,6 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry QuantumDarwinism.complementary_redundancy
+assert_no_sorry QuantumDarwinism.redundancy_scales_linearly
 end PhysProof
 -- ============================================================

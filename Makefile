@@ -287,6 +287,7 @@ sorry-list: ; @python3 scripts/update-sorry.py --list
 sorry-ready: ; @python3 scripts/update-sorry.py --list-ready
 scan-references: ; @python3 scripts/scan-references.py
 narratives: ; @echo "Generating AI narratives..." && python3 scripts/generate-narratives.py
+papers: ; @echo "Generating mathematical papers..." && python3 scripts/generate-papers.py
 diagrams: ; @bash scripts/push-diagrams.sh
 latex: ; @python3 scripts/generate-blueprints.py --latex docs/latex
 vacuous-update: ; @python3 scripts/detect-vacuous.py --update-db || true
