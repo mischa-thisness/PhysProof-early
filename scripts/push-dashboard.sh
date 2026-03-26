@@ -245,37 +245,48 @@ for path in files:
     })
 
 entries.sort(key=lambda e: e['session_id'])
-payload = json.dumps({'sessions': entries})
 
-# Write payload to temp file to avoid ARG_MAX limit on curl -d
-import tempfile
-payload_file = tempfile.NamedTemporaryFile(
-    mode='w', suffix='.json', prefix='physproof-journals-', delete=False)
-payload_file.write(payload)
-payload_file.close()
-
+# Push in chunks to avoid 2MB request limit (102 sessions + SVGs > 2MB)
+import tempfile, math
+CHUNK_SIZE = 15  # ~15 sessions per chunk keeps well under 2MB
+chunks = [entries[i:i+CHUNK_SIZE] for i in range(0, len(entries), CHUNK_SIZE)]
 resolve_opt = os.environ.get('_RESOLVE_OPT', '')
-cmd = ['curl', '-s', '-w', '\n%{http_code}']
-if resolve_opt:
-    cmd += resolve_opt.split()
-cmd += ['-X', 'POST',
-       dash_url + '/api/session',
-       '-H', 'Content-Type: application/json',
-       '-H', 'X-Sync-Key: ' + sync_key,
-       '-d', '@' + payload_file.name]
-try:
-    r = subprocess.run(cmd, capture_output=True, timeout=30, text=True)
-    lines = r.stdout.strip().split('\n')
-    code = lines[-1] if lines else '?'
-    if code == '200':
-        print(f'  ✅ Pushed {len(entries)} session journals')
-    else:
-        print(f'  ❌ Journal push failed (HTTP {code})')
-        if r.stderr:
-            print(f'     {r.stderr[:200]}')
-except Exception as e:
-    print(f'  ❌ Journal push error: {e}')
-finally:
-    os.unlink(payload_file.name)
+total_pushed = 0
+total_failed = 0
+
+for ci, chunk in enumerate(chunks):
+    payload = json.dumps({'sessions': chunk})
+    payload_file = tempfile.NamedTemporaryFile(
+        mode='w', suffix='.json', prefix='physproof-journals-', delete=False)
+    payload_file.write(payload)
+    payload_file.close()
+
+    cmd = ['curl', '-s', '-w', '\n%{http_code}']
+    if resolve_opt:
+        cmd += resolve_opt.split()
+    cmd += ['-X', 'POST',
+           dash_url + '/api/session',
+           '-H', 'Content-Type: application/json',
+           '-H', 'X-Sync-Key: ' + sync_key,
+           '-d', '@' + payload_file.name]
+    try:
+        r = subprocess.run(cmd, capture_output=True, timeout=30, text=True)
+        lines = r.stdout.strip().split('\n')
+        code = lines[-1] if lines else '?'
+        if code == '200':
+            total_pushed += len(chunk)
+        else:
+            total_failed += len(chunk)
+            print(f'  ⚠ Chunk {ci+1}/{len(chunks)} failed (HTTP {code})')
+    except Exception as e:
+        total_failed += len(chunk)
+        print(f'  ⚠ Chunk {ci+1}/{len(chunks)} error: {e}')
+    finally:
+        os.unlink(payload_file.name)
+
+if total_failed == 0:
+    print(f'  ✅ Pushed {total_pushed} session journals ({len(chunks)} chunks)')
+else:
+    print(f'  ⚠ Pushed {total_pushed}/{total_pushed+total_failed} journals ({total_failed} failed)')
 PUSH_PY
 python3 "$PUSH_SCRIPT" || echo "  Session journal push failed"
