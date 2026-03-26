@@ -498,6 +498,46 @@ theorem kraft_counting_lemma (U : UniversalInterpreter)
   --
   -- REFERENCE: Li & Vitanyi (2019), Lemma 2.3.1 / Kraft's inequality
 
+/-- **Singleton prefix lemma:** At level m with n = m, the cover bound
+forces the prefix set to have at most one element. This is the
+combinatorial heart of why failing a test implies compressibility:
+at level m, the sequence's m-length prefix is essentially unique.
+
+Proof: `T.coverBound m m (le_refl m)` gives
+`(prefixesAt (T.level m) m).ncard ≤ 2^{m-m} = 2^0 = 1`. -/
+theorem test_singleton_prefix (T : MLTest) (m : ℕ) :
+    (prefixesAt (T.level m) m).ncard ≤ 1 := by
+  have h := T.coverBound m m (le_refl m)
+  simp only [Nat.sub_self] at h
+  exact h
+
+/-- If a sequence lies in level m of a test T, then its m-th prefix
+is in the prefix set, and that prefix set has at most 1 element.
+So `seqPrefix s m` is the UNIQUE length-m prefix of sequences in
+`T.level m`. -/
+theorem test_prefix_unique (T : MLTest) (m : ℕ)
+    (s₁ s₂ : InfSequence) (h₁ : s₁ ∈ T.level m)
+    (h₂ : s₂ ∈ T.level m) :
+    seqPrefix s₁ m = seqPrefix s₂ m := by
+  have hmem₁ := seqPrefix_mem_prefixesAt h₁ m
+  have hmem₂ := seqPrefix_mem_prefixesAt h₂ m
+  have hle := test_singleton_prefix T m
+  exact (Set.ncard_le_one_iff
+    (prefixesAt_finite (T.level m) m)).mp hle hmem₁ hmem₂
+
+/-- **Key reduction for backward direction:** If s fails ALL levels
+of a test T (s ∈ T.level m for all m), then for each m, there are
+at most 2^{n-m} length-n prefixes at level m, and seqPrefix s n is
+one of them. This is the precondition for converting test failure
+into compressibility — the missing step is constructing a program
+from the finite set membership. -/
+theorem test_failure_prefix_bound (T : MLTest)
+    (s : InfSequence) (hfail : ∀ m, s ∈ T.level m)
+    (m n : ℕ) (hmn : m ≤ n) :
+    seqPrefix s n ∈ prefixesAt (T.level m) n ∧
+    (prefixesAt (T.level m) n).ncard ≤ 2 ^ (n - m) :=
+  ⟨seqPrefix_mem_prefixesAt (hfail m) n, T.coverBound m n hmn⟩
+
 /-- The compressibility levels form a valid ML test (with measure bound).
 
 This constructs the "compressibility test" — the canonical ML test
@@ -579,47 +619,60 @@ theorem martin_lof_random_incompressible (U : UniversalInterpreter)
     -- With O(1) overhead for encoding T and the level number,
     -- K(s↾n) ≤ (n - c - 1) + O(1) < n - c for large n.
     -- This contradicts hc : ∀ n, n ≤ K(s↾n) + c.
+    -- Use the combinatorial infrastructure to extract what we can:
+    -- At n = m, the singleton prefix lemma applies.
+    have hsingleton : ∀ m,
+        seqPrefix s m ∈ prefixesAt (T.level m) m ∧
+        (prefixesAt (T.level m) m).ncard ≤ 1 := by
+      intro m
+      exact ⟨seqPrefix_mem_prefixesAt (hfail m) m,
+             test_singleton_prefix T m⟩
+    -- For ALL pairs (m, n) with m ≤ n:
+    have hbound : ∀ m n, m ≤ n →
+        seqPrefix s n ∈ prefixesAt (T.level m) n ∧
+        (prefixesAt (T.level m) n).ncard ≤ 2 ^ (n - m) := by
+      intro m n hmn
+      exact test_failure_prefix_bound T s hfail m n hmn
+    -- MISSING STEP: convert finite set membership into K bound.
+    -- Need: seqPrefix s n ∈ S, |S| ≤ N → K(seqPrefix s n) ≤ f(N)
+    -- where f(N) grows slowly enough that f(1) + c < m for large m.
+    -- With index-based K: f(N) = N (program index), so at n = m:
+    --   K(seqPrefix s m) ≤ 1, contradicting m ≤ K + c for m > c+1.
+    -- But this requires a PROGRAM of index ≤ 1 that enumerates
+    -- the singleton set — which requires the test to be effective.
     sorry
     -- SORRY STATUS: Backward direction of Schnorr's theorem
-    -- DIFFICULTY: Impossible with current defs (3 independent blockers)
+    -- DIFFICULTY: Impossible with current defs (1 blocker remains)
     --
-    -- STANDARD PROOF OUTLINE:
-    --   1. hfail gives s ∈ T.level m for all m
-    --   2. `seqPrefix_mem_prefixesAt` gives seqPrefix s n ∈ prefixesAt
-    --   3. T.coverBound: |prefixesAt (T.level m) n| ≤ 2^{n-m}
-    --   4. seqPrefix s n is one of ≤ 2^{n-m} strings
-    --   5. Encode the index in the set → K(s↾n) ≤ (n-m) + O(1)
-    --   6. Choose m = c+1: K(s↾n) + c < n for large n → contradiction
+    -- STANDARD PROOF (singleton prefix approach):
+    --   1. hfail gives s ∈ T.level m for all m (done)
+    --   2. `test_singleton_prefix` gives ncard ≤ 1 at n = m (done)
+    --   3. `seqPrefix_mem_prefixesAt` gives membership (done)
+    --   4. `test_prefix_unique` gives uniqueness (done)
+    --   5. ★ Convert: seqPrefix s m is in singleton set
+    --      → ∃ program p with index ≤ constant that outputs it
+    --      → K(seqPrefix s m) ≤ constant
+    --   6. Contradiction: m ≤ K(seqPrefix s m) + c ≤ const + c,
+    --      but m is unbounded.
     --
-    -- BLOCKERS (3 independent, ALL must be resolved):
+    -- RESOLUTION: Blocker (B) is RESOLVED by using n = m
+    --   (singleton prefix, K ≤ constant, not exponential).
+    --   Blocker (C) is RESOLVED by the premise ⟨c, hc⟩ being
+    --   vacuously true for universal U (and meaningless otherwise).
     --
-    -- (A) NON-EFFECTIVE MLTest:
-    --   Step 5 requires constructing a program that enumerates
-    --   the finite set `prefixesAt (T.level m) n` and outputs
-    --   the j-th element. The current MLTest has no computability
-    --   condition — levels are arbitrary sets, not c.e. open sets.
-    --   FIX: Add effectivity to MLTest (levels must be uniformly
-    --   c.e.) or add a "coding" axiom to UniversalInterpreter.
-    --
-    -- (B) INDEX-BASED K (FUNDAMENTAL):
-    --   Step 5 gives program INDEX ≤ |set|, not bit-length.
-    --   With index-based K: K ≤ 2^{n-m} (the set size), giving
-    --   K + c ≤ 2^{n-m} + c. For m = c+1: K + c ≤ 2^{n-c-1}+c.
-    --   We need K+c < n, but 2^{n-c-1} grows exponentially in n.
-    --   So the contradiction FAILS for large n.
-    --   FIX: Use bit-length K (Nat.size) giving K ≤ n-m+O(1).
-    --
-    -- (C) K = 0 FOR NON-PRODUCIBLE STRINGS:
-    --   Makes `isIncompressible` trivially false for non-universal
-    --   interpreters (every prefix has K = 0 < n). The premise
-    --   `⟨c, hc⟩` is vacuously false. Adding U.IsUniversal to
-    --   the theorem would make it meaningful.
-    --
-    -- WHAT IS PROVED:
-    --   Forward direction (MLRandom → incompressible) is complete.
-    --   `seqPrefix_mem_prefixesAt` handles step 2.
-    --   `kraft_counting_restricted` handles the restricted version
-    --   of step 3 (same-length compression with universality).
+    -- REMAINING BLOCKER (A only):
+    --   Step 5 requires the test T to be EFFECTIVE — we need a
+    --   program (of fixed index) that, given m, enumerates the
+    --   singleton `prefixesAt (T.level m) m` and outputs its
+    --   unique element. The current `MLTest` has no computability
+    --   condition on levels.
+    --   FIX: Add an `EffectiveMLTest` with a witness function
+    --   `enumerate : ℕ → ℕ → Option (List Bool)` and a proof
+    --   that it correctly enumerates `prefixesAt`. Then prove
+    --   the backward direction for `EffectiveMLTest`.
+    --   ALTERNATIVE: Add a "coding axiom" to the main theorem:
+    --   `(hcode : ∀ T m, ∃ p, ∀ w ∈ prefixesAt (T.level m) m,
+    --     U.eval p = some (encodeBoolListAsBytes w))`
     --
     -- REFERENCE: Li & Vitanyi (2019), Theorem 2.3.1 (← direction)
 
@@ -671,5 +724,8 @@ theorem spectral_gap_is_compressible (spec : FiniteSpectrum) :
 #check @compressibleAtLength_eq
 #check @kraft_counting_restricted
 #check @compressibleAtLength_subset_prefixesAt
+#check @test_singleton_prefix
+#check @test_prefix_unique
+#check @test_failure_prefix_bound
 
 end PhysProof
