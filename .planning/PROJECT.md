@@ -28,23 +28,26 @@ Fast, readable, and usable on any device — it's the public face of PhysProof a
 - ✓ Mobile-responsive layout across all views (graph, live, learn) — v2.0
 - ✓ Accessibility: ARIA labels, keyboard navigation, focus trapping, skip-nav — v2.0
 - ✓ SEO: OpenGraph meta tags with dynamic stats, Cache-Control headers — v2.0
+- ✓ Structured REFERENCES blocks in lean files, parsed and displayed in node detail panel — v3.0
+- ✓ AI-generated narratives connecting formalizations to empirical research — v3.0
+- ✓ Reference scanner integrated into `make end` pipeline — v3.0
+- ✓ Graph blank space fix, dynamic OG image, self-hosted fonts, touch pan/zoom — v3.0
 
 ### Active
 
-- [ ] Research documentation: structured REFERENCES blocks in lean files, parsed and displayed in node detail panel
-- [ ] AI-generated narratives connecting formalizations to empirical research (generated at build/sync time, cached)
-- [ ] Reference scanner script integrated into `make end` pipeline
-- [ ] Fix layout blank space on left side of graph view
-- [ ] Dynamic OG image showing current proof stats
-- [ ] Self-host critical fonts (eliminate Google Fonts CDN dependency)
-- [ ] Touch pan/zoom on SVG graph
+- [ ] AI-generated PhD-level mathematical papers for every graph node, rendered with KaTeX in modal
+- [ ] Paper generation script (`make papers`) using Claude Opus to produce three-depth mathematical exposition
+- [ ] Paper KV storage + `/api/paper` endpoint following blueprint/narrative pattern
+- [ ] Paper link in node detail panel opening in wide modal with academic typesetting
+- [ ] Theorem/definition/proof CSS environments for beautiful mathematical document rendering
 
 ### Out of Scope
 
 - Rewriting the dashboard in a framework (React, Svelte, etc.) — vanilla JS Worker is simpler
-- Adding new data sources or API endpoints beyond what exists
 - Changing the Lean codebase or proof pipeline
 - Redesigning the visual identity — refine, don't reinvent
+- Server-side PDF generation — papers are HTML+KaTeX only
+- Hand-authoring papers — all content is AI-generated from Lean source
 
 ## Context
 
@@ -82,16 +85,34 @@ Fast, readable, and usable on any device — it's the public face of PhysProof a
 | Bottom tab bar on phone | Thumb-friendly navigation, standard mobile pattern | ✓ Good — replaces hidden nav links |
 | WAI-ARIA listbox pattern for graph keyboard nav | Composite widget avoids 55 tab stops | ✓ Good — clean keyboard UX |
 
----
-## Current Milestone: v3.0 Research Documentation
+## Evolution
 
-**Goal:** Link formal Lean proofs to their scientific foundations — papers, experiments, textbooks, and open problems — with AI-generated narratives explaining the connection.
+This document evolves at phase transitions and milestone boundaries.
+
+**After each phase transition** (via `/gsd:transition`):
+1. Requirements invalidated? → Move to Out of Scope with reason
+2. Requirements validated? → Move to Validated with phase reference
+3. New requirements emerged? → Add to Active
+4. Decisions to log? → Add to Key Decisions
+5. "What This Is" still accurate? → Update if drifted
+
+**After each milestone** (via `/gsd:complete-milestone`):
+1. Full review of all sections
+2. Core Value check — still the right priority?
+3. Audit Out of Scope — reasons still valid?
+4. Update Context with current state
+
+---
+## Current Milestone: v4.0 Mathematical Papers
+
+**Goal:** Every node in the PhysProof graph gets an AI-generated, PhD-level mathematical paper — beautifully rendered with KaTeX in the existing modal pattern — combining expository intuition, survey-style theorem statements, and full mathematical proofs.
 
 **Target features:**
-- Structured REFERENCES comment blocks in lean files (PAPER, EXPERIMENT, TEXTBOOK, OPEN)
-- Reference scanner extracts and caches references during `make end`
-- Node detail panel displays references with one-click links and AI-generated narrative
-- Carryover polish: graph blank space fix, dynamic OG image, self-host fonts, touch pan/zoom
+- Paper generation script (`make papers`) — Claude Opus reads Lean source + references + narratives, produces comprehensive mathematical papers
+- Three-depth structure per paper: physics intuition (expository) → theorem statements with proof sketches (survey) → full mathematical arguments (proofs where they exist), open problems where sorry
+- KV storage + `/api/paper` API endpoint following the blueprint/narrative pattern
+- "Paper" link in node detail panel opens paper in wide modal (same UX as blueprint click)
+- Beautiful academic typesetting: KaTeX math, theorem/definition/proof environments, bibliography, CSS styling
 
 ---
-*Last updated: 2026-03-20 after v3.0 milestone start*
+*Last updated: 2026-03-25 after v4.0 milestone start*

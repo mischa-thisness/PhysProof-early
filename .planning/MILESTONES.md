@@ -1,9 +1,22 @@
 # Milestones
 
-## v3.0 Research Documentation (In Progress)
+## v4.0 Mathematical Papers (In Progress)
 
-**Phases:** 09-11 (3 phases, 6 plans)
+**Phases:** TBD
+**Goal:** AI-generated PhD-level mathematical papers for every graph node, rendered with KaTeX in the dashboard
+
+---
+
+## v3.0 Research Documentation (Shipped: 2026-03-21)
+
+**Phases completed:** 3 phases, 6 plans
 **Goal:** Link formal proofs to scientific foundations with AI-generated narratives
+
+**Key accomplishments:**
+- Structured REFERENCES blocks in lean files with scanner pipeline
+- Reference badges in node detail panel with clickable links
+- AI-generated narratives via Claude Opus (`make narratives`)
+- Self-hosted fonts, graph blank space fix, dynamic OG image, touch pan/zoom
 
 ---
 
