@@ -703,6 +703,65 @@ theorem quantumMutualInfo_nonneg
     0 ≤ quantumMutualInfo S_A S_B S_AB := by
   unfold quantumMutualInfo; linarith
 
+/-- Von Neumann entropy is bounded above by log(dim H).
+
+The maximally mixed state ρ = I/n (uniform eigenvalues 1/n) achieves
+this maximum. The proof uses Jensen's inequality with the concavity
+of negMulLog on [0,∞).
+
+## Physics context
+This is the finite-dimensional version of the fact that among all
+density operators on an n-dimensional Hilbert space, the maximally
+mixed state has the highest entropy. The entropy measures "how
+mixed" a state is, and the maximally mixed state is the most mixed.
+
+Reference: Nielsen & Chuang (2000), Theorem 11.1. -/
+theorem vonNeumannEntropy_le_log_finrank
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [FiniteDimensional ℂ H] (ρ : DensityOperator H)
+    (hdim : 0 < Module.finrank ℂ H) :
+    vonNeumannEntropy ρ ≤ Real.log (Module.finrank ℂ H) := by
+  set n := Module.finrank ℂ H
+  set hn : Module.finrank ℂ H = n := rfl
+  set eigs := ρ.isSymmetric.eigenvalues hn
+  -- Eigenvalue facts
+  have hnn : ∀ i, (0 : ℝ) ≤ eigs i := fun i => ρ.isPositive.nonneg_eigenvalues rfl i
+  have htrace : ∑ i, eigs i = 1 := by
+    have h := ρ.isSymmetric.re_trace_eq_sum_eigenvalues (n := n) rfl
+    rw [ρ.trace_one] at h; simpa using h.symm
+  have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hdim
+  -- Apply Jensen's inequality for concaveOn_negMulLog with uniform weights w_i = 1/n
+  -- Jensen: Σ (1/n) • negMulLog(λ_i) ≤ negMulLog(Σ (1/n) • λ_i)
+  have hJ := Real.concaveOn_negMulLog.le_map_sum
+    (t := Finset.univ)
+    (w := fun _ : Fin n => (1 : ℝ) / n)
+    (p := eigs)
+    (fun _ _ => div_nonneg zero_le_one (Nat.cast_nonneg' n))
+    (by simp; exact div_self (ne_of_gt hn_pos))
+    (fun i _ => Set.mem_Ici.mpr (hnn i))
+  -- Simplify RHS: Σ (1/n) * eigs i = 1/n (since eigenvalues sum to 1)
+  have hRHS : ∑ i : Fin n, (1 / (n : ℝ)) • eigs i = 1 / n := by
+    simp only [smul_eq_mul, ← Finset.mul_sum, htrace, mul_one]
+  rw [hRHS] at hJ
+  -- Simplify LHS: Σ (1/n) • negMulLog(λ_i) = (1/n) * S(ρ)
+  have hLHS : ∑ i : Fin n, (1 / (n : ℝ)) • Real.negMulLog (eigs i) =
+      (1 / ↑n) * vonNeumannEntropy ρ := by
+    show _ = (1 / ↑n) * ∑ i : Fin n, Real.negMulLog (eigs i)
+    simp only [smul_eq_mul, ← Finset.mul_sum]
+  rw [hLHS] at hJ
+  -- Now hJ: (1/n) * S(ρ) ≤ negMulLog(1/n)
+  -- Multiply both sides by n: S(ρ) ≤ n * negMulLog(1/n)
+  have h1 : vonNeumannEntropy ρ ≤ ↑n * Real.negMulLog (1 / ↑n) := by
+    have := mul_le_mul_of_nonneg_left hJ (le_of_lt hn_pos)
+    rwa [← mul_assoc, mul_div_cancel₀ _ (ne_of_gt hn_pos), one_mul] at this
+  -- Compute: n * negMulLog(1/n) = log(n)
+  -- negMulLog(x) = -x * log(x), so negMulLog(1/n) = -(1/n)*log(1/n)
+  -- n * (-(1/n)*log(1/n)) = -log(1/n) = log(n)
+  suffices hsuff : ↑n * Real.negMulLog (1 / ↑n) = Real.log ↑n by linarith
+  unfold Real.negMulLog
+  rw [Real.log_div one_ne_zero (ne_of_gt hn_pos), Real.log_one, zero_sub]
+  field_simp
+
 /-! ## Part V: Strong Subadditivity
 
 The deepest inequality in quantum information theory, proved by
@@ -776,16 +835,36 @@ theorem strongSubadditivity
   sorry
   -- SORRY STATUS: Strong subadditivity of von Neumann entropy
   -- DIFFICULTY: Very Hard (estimated 1000+ lines)
-  -- STRATEGY: Lieb-Ruskai (1973) via Lieb's concavity theorem:
-  --   1. Prove Lieb's concavity theorem: A ↦ Tr(K† A^p K B^(1-p)) is concave
-  --   2. Derive joint convexity of relative entropy D(ρ‖σ)
-  --   3. SSA follows from monotonicity of relative entropy under partial trace
-  --   Alternative modern proof: Petz (2003) via operator Jensen inequality.
+  -- STRATEGY: Three possible routes (all require missing infrastructure):
+  --   Route A — Lieb-Ruskai (1973) via Lieb's concavity theorem:
+  --     1. Prove Lieb's concavity: A ↦ Tr(K† A^p K B^{1-p}) is concave for p∈[0,1]
+  --     2. Derive joint convexity of relative entropy D(ρ‖σ) = Tr(ρ log ρ - ρ log σ)
+  --     3. SSA follows from monotonicity of D under partial trace
+  --   Route B — Carlen/Lieb approach via operator concavity:
+  --     1. Prove operator concavity of a^p for p∈[0,1]
+  --        (Mathlib CFC.Rpow.Order has monotonicity but NOT concavity — explicit TODO)
+  --     2. Prove operator concavity of log
+  --        (Mathlib ExpLog/Order has monotonicity but NOT concavity — explicit TODO)
+  --     3. These yield Klein's inequality Tr(ρ(log ρ - log σ)) ≥ 0
+  --     4. Klein + partial trace monotonicity → SSA
+  --   Route C — Ruskai (2007) "short elementary proof":
+  --     1. Golden-Thompson inequality: Tr(e^{A+B}) ≤ Tr(e^A e^B) (not in Mathlib)
+  --     2. Peierls-Bogoliubov inequality: log Tr(e^{A+B}) ≥ Tr(A) + log Tr(e^B) (not in Mathlib)
+  --     3. These give Klein's inequality, then proceed as Route B step 4
   -- REFERENCE: Lieb & Ruskai (1973), JMP 14: 1938-1941
   --   Also: Ruskai (2007), "Another Short and Elementary Proof of SSA"
+  --   Also: Carlen (2010), "Trace inequalities and quantum entropies" (Lemma 2.8)
   --   Also: Petz (2003), operator algebraic approach
-  -- DEPENDENCIES: Lieb concavity theorem, operator Jensen inequality,
-  --   or matrix logarithm properties — none currently in Mathlib
+  -- MATHLIB STATUS (checked session 106):
+  --   ✅ CFC.monotone_rpow: a^p monotone for p∈[0,1] (Loewner-Heinz)
+  --   ✅ CFC.log_monotoneOn: log is operator monotone
+  --   ✅ concaveOn_negMulLog: scalar negMulLog is concave on [0,∞)
+  --   ❌ Operator concavity of rpow (explicit TODO in Rpow/Order.lean)
+  --   ❌ Operator concavity of log (explicit TODO in ExpLog/Order.lean)
+  --   ❌ Klein's inequality, relative entropy, Golden-Thompson, Peierls-Bogoliubov
+  -- DEPENDENCIES: Any of the three routes requires building ~500 lines of new
+  --   operator inequality infrastructure before the SSA proof itself (~200 lines)
+  -- ESTIMATED EFFORT: 3-6 weeks for experienced Lean4/Mathlib developer
 
 -- Type-check verification
 #check @DensityOperator
@@ -801,6 +880,7 @@ theorem strongSubadditivity
 #check @partialTraceLeft
 #check @DensityOperator.traceRight
 #check @DensityOperator.traceLeft
+#check @vonNeumannEntropy_le_log_finrank
 #check @quantumMutualInfo
 #check @quantumMutualInfo_nonneg
 #check @TripartiteEntropy
@@ -816,5 +896,6 @@ namespace PhysProof
 assert_no_sorry QuantumDarwinism.pureStateDensity_isPure
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_nonneg
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_zero_iff_pure
+assert_no_sorry QuantumDarwinism.vonNeumannEntropy_le_log_finrank
 end PhysProof
 -- ============================================================
