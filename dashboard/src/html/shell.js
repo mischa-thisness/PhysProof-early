@@ -2964,7 +2964,7 @@ function renderDetail() {
   // 1. Header: status icon + name + phase badge (one line)
   html += '<div class="detail-header">';
   html += '<span class="detail-header-icon" style="color:'+sc+'">'+(STATUS_ICONS[n.status] || '\u25CF')+'</span>';
-  html += '<a href="#" class="detail-name blueprint-link" data-file="PhysProof/'+esc(n.file || '')+'" title="View proof blueprint">'+esc(n.label)+'</a>';
+  html += '<a href="#" class="detail-name paper-link" data-file="PhysProof/'+esc(n.file || '')+'" title="View mathematical paper">'+esc(n.label)+'</a>';
   html += '<span class="detail-badge" style="background:color-mix(in srgb, '+PHASE_COLORS[n.phase]+' 13%, transparent);color:'+PHASE_COLORS[n.phase]+'">Phase '+n.phase+'</span>';
   html += '</div>';
 
@@ -2986,6 +2986,13 @@ function renderDetail() {
     html += '<a href="#" class="lean-file-link" data-file="PhysProof/'+esc(n.file)+'" title="View Lean source">'+esc((n.file||"").split("/").pop())+'</a>';
   }
   html += '</div>';
+
+  // Secondary links row (blueprint + lean source available from meta)
+  if (n.file) {
+    html += '<div style="margin-top:2px">';
+    html += '<a href="#" class="blueprint-secondary-link" data-file="PhysProof/'+esc(n.file)+'" style="font-size:9px;color:var(--text3);text-decoration:underline;cursor:pointer" title="View proof blueprint">blueprint</a>';
+    html += '</div>';
+  }
 
   // 3. Kolmogorov density (top, right below meta)
   if (n.file && appData && appData.universeMetrics && appData.universeMetrics.kolmogorov) {
@@ -3215,8 +3222,16 @@ function renderDetail() {
     });
   });
 
-  // Bind blueprint links (node title)
-  panel.querySelectorAll('.blueprint-link').forEach(function(el) {
+  // Bind paper links (node title)
+  panel.querySelectorAll('.paper-link').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      openPaper(el.getAttribute('data-file'));
+    });
+  });
+
+  // Bind blueprint secondary links
+  panel.querySelectorAll('.blueprint-secondary-link').forEach(function(el) {
     el.addEventListener('click', function(e) {
       e.preventDefault();
       openBlueprint(el.getAttribute('data-file'));
@@ -3414,6 +3429,69 @@ function renderBlueprintMath(container) {
       catch(e) { /* keep text fallback */ }
     }
   });
+}
+
+function openPaper(filePath) {
+  var body = document.getElementById('paper-body');
+  var title = document.getElementById('paper-title');
+  var shortName = filePath.split('/').pop().replace('.lean', '');
+  title.textContent = shortName + ' — Paper';
+  body.innerHTML = '<span style="color:var(--text3)">Loading paper...</span>';
+  openModal('paper-modal');
+
+  fetch('/api/paper?path=' + encodeURIComponent(filePath))
+    .then(function(r) {
+      if (!r.ok) {
+        if (r.status === 404) throw new Error('Paper not yet generated');
+        throw new Error('Failed to load paper');
+      }
+      return r.text();
+    })
+    .then(function(paperHtml) {
+      // CRITICAL: sanitize BEFORE KaTeX auto-render (D-07)
+      body.innerHTML = (typeof DOMPurify !== 'undefined')
+        ? DOMPurify.sanitize(paperHtml)
+        : paperHtml;
+      // Load KaTeX + auto-render extension, then render math
+      ensureKatexAutoRender(function() {
+        window.renderMathInElement(body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false,
+          macros: {
+            '\\\\Hilb': '\\\\mathcal{H}',
+            '\\\\R': '\\\\mathbb{R}',
+            '\\\\C': '\\\\mathbb{C}',
+            '\\\\N': '\\\\mathbb{N}',
+            '\\\\Z': '\\\\mathbb{Z}'
+          }
+        });
+      });
+    })
+    .catch(function(err) {
+      body.innerHTML = '<span style="color:var(--text3)">' + esc(err.message) + '</span>';
+    });
+}
+
+function ensureKatexAutoRender(cb) {
+  if (window.renderMathInElement) { cb(); return; }
+  if (!window.katex) {
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js';
+    s.onload = function() { loadAutoRender(cb); };
+    document.head.appendChild(s);
+  } else {
+    loadAutoRender(cb);
+  }
+}
+
+function loadAutoRender(cb) {
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js';
+  s.onload = cb;
+  document.head.appendChild(s);
 }
 
 var shikiHighlighter = null;
