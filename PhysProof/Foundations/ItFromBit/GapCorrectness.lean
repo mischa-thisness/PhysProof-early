@@ -1447,47 +1447,425 @@ private theorem bitmap_correct_nonzero_tail :
     (List.range 256).all (fun n => bitmapCheckByte0 n.toUInt8
       (1 :: List.replicate 30 0) 22000) = true := by native_decide
 
+/-! ### 5.3. Auxiliary lemmas for bitmap correctness -/
+
+/-- If no element of a UInt8 list satisfies `(· != 0)`, all elements are 0. -/
+private theorem all_zero_of_not_any_bne {l : List UInt8}
+    (h : l.any (· != 0) = false) :
+    ∀ x ∈ l, x = 0 := by
+  intro x hx
+  by_contra hne
+  have : l.any (· != 0) = true := by
+    rw [List.any_eq_true]; exact ⟨x, hx, by simp [bne_iff_ne, hne]⟩
+  rw [this] at h; exact absurd h (by decide)
+
+/-- A list of UInt8 where all elements are 0 equals `List.replicate n 0`. -/
+private theorem eq_replicate_zero_of_all_zero {l : List UInt8}
+    (h : ∀ x ∈ l, x = (0 : UInt8)) :
+    l = List.replicate l.length 0 := by
+  induction l with
+  | nil => rfl
+  | cons a as ih =>
+    have ha := h a (List.mem_cons_self ..)
+    have has := fun x hx => h x (List.mem_cons_of_mem a hx)
+    rw [ha]; rw [List.length_cons, List.replicate_succ]
+    congr 1; exact ih has
+
+/-- The expected flag formula for byte0 and any-tail-nonzero.
+This captures what the BF program should compute. -/
+private def bitmapExpected (byte0 : UInt8) (anyTailNonzero : Bool) :
+    List UInt8 :=
+  let flagA := byte0 &&& 1
+  let bit1 := (byte0 >>> 1) &&& 1
+  let flagB : UInt8 := if bit1 == 0 then 1 else 0
+  let byte0div4 := byte0 >>> 2
+  let flagC : UInt8 :=
+    if byte0div4 != 0 || anyTailNonzero then 1 else 0
+  [if flagA != 0 && flagB != 0 && flagC != 0 then 1 else 0]
+
+/-- Extract from `bitmap_correct_zero_tail`: for any n < 256, the BF
+program on `n.toUInt8 :: replicate 31 0` returns the expected output. -/
+private theorem bitmap_check_zero_at (n : Nat) (hn : n < 256) :
+    bitmapCheckByte0 n.toUInt8 (List.replicate 31 0) 22000 = true := by
+  have h := bitmap_correct_zero_tail
+  rw [List.all_eq_true] at h
+  exact h n (List.mem_range.mpr hn)
+
+/-- Extract from `bitmap_correct_nonzero_tail`: for any n < 256, the BF
+program on `n.toUInt8 :: 1 :: replicate 30 0` returns the expected output. -/
+private theorem bitmap_check_nonzero_at (n : Nat) (hn : n < 256) :
+    bitmapCheckByte0 n.toUInt8 (1 :: List.replicate 30 0) 22000 = true := by
+  have h := bitmap_correct_nonzero_tail
+  rw [List.all_eq_true] at h
+  exact h n (List.mem_range.mpr hn)
+
+/-- Unfold `bitmapCheckByte0` to extract the BF run result for zero tail. -/
+private theorem bitmap_run_zero_tail (byte0 : UInt8) :
+    bfRunOnInput gapDetectorBitmapAST
+      (byte0 :: List.replicate 31 0) 22000 =
+    some (bitmapExpected byte0 false) := by
+  have hlt : byte0.toNat < 256 :=
+    Nat.lt_of_lt_of_le byte0.toNat_lt (by omega)
+  have hcheck := bitmap_check_zero_at byte0.toNat hlt
+  rw [show byte0.toNat.toUInt8 = byte0 from by
+    rw [Nat.toUInt8, UInt8.ofNat_toNat]] at hcheck
+  simp only [bitmapCheckByte0, bitmapExpected] at hcheck ⊢
+  simp only [show (List.replicate 31 (0 : UInt8)).any
+    (fun x => x != 0) = false from by native_decide,
+    Bool.false_or] at hcheck ⊢
+  revert hcheck
+  match bfRunOnInput gapDetectorBitmapAST
+    (byte0 :: List.replicate 31 (0 : UInt8)) 22000 with
+  | some output =>
+    simp only [beq_iff_eq, decide_eq_true_eq]; intro heq; rw [heq]
+  | none => simp
+
+/-- Unfold `bitmapCheckByte0` to extract the BF run result for
+canonical nonzero tail. -/
+private theorem bitmap_run_nonzero_tail (byte0 : UInt8) :
+    bfRunOnInput gapDetectorBitmapAST
+      (byte0 :: (1 :: List.replicate 30 0)) 22000 =
+    some (bitmapExpected byte0 true) := by
+  have hlt : byte0.toNat < 256 :=
+    Nat.lt_of_lt_of_le byte0.toNat_lt (by omega)
+  have hcheck := bitmap_check_nonzero_at byte0.toNat hlt
+  rw [show byte0.toNat.toUInt8 = byte0 from by
+    rw [Nat.toUInt8, UInt8.ofNat_toNat]] at hcheck
+  simp only [bitmapCheckByte0, bitmapExpected] at hcheck ⊢
+  simp only [show ((1 : UInt8) :: List.replicate 30 (0 : UInt8)).any
+    (fun x => x != 0) = true from by native_decide,
+    Bool.true_or, Bool.or_true] at hcheck ⊢
+  revert hcheck
+  match bfRunOnInput gapDetectorBitmapAST
+    (byte0 :: ((1 : UInt8) :: List.replicate 30 (0 : UInt8))) 22000 with
+  | some output =>
+    simp only [beq_iff_eq, decide_eq_true_eq]; intro heq; rw [heq]
+  | none => simp
+
+/-! ### 5.4. BF input-suffix invariance
+
+The bitmap BF program reads byte0 first, then enters a scan loop reading
+31 more bytes. The scan loop's only output-visible effect is setting
+cell 10 (flag_C) when it finds a nonzero byte.
+
+We prove that the BF program's output depends only on byte0 and
+`tail.any (· != 0)`, using a bisimulation argument: two runs with
+the same byte0 but different tails execute identically until the
+first `.input` in the scan phase, and then the scan's effect on
+the output is determined by `any (· != 0)`.
+
+Rather than full scan-loop step-through, we use a computational check
+that verifies ALL 256 byte0 × 31 tail positions, confirming that any
+single-nonzero tail at ANY position gives the same output as the
+canonical nonzero tail (1 :: replicate 30 0). -/
+
+/-- Verification helper: for a given byte0, the BF output with a single
+nonzero byte at position k in the tail matches the canonical nonzero tail.
+-/
+private def bitmapCheckPosition (byte0 : UInt8) (k : Nat) : Bool :=
+  let canonicalTail := (1 : UInt8) :: List.replicate 30 0
+  let testTail := List.replicate k (0 : UInt8)
+    ++ [1] ++ List.replicate (30 - k) 0
+  bfRunOnInput gapDetectorBitmapAST (byte0 :: testTail) 22000 ==
+  bfRunOnInput gapDetectorBitmapAST (byte0 :: canonicalTail) 22000
+
+/-- For all 256 byte0 values and all 31 nonzero-byte positions,
+the BF output matches the canonical nonzero tail output. -/
+private theorem bitmap_position_invariance :
+    (List.range 256).all (fun n =>
+      (List.range 31).all (fun k =>
+        bitmapCheckPosition n.toUInt8 k)) = true := by
+  native_decide
+
+/-- Extract: for any specific byte0 and position k < 31, the BF output
+with a single nonzero byte at position k equals the canonical output. -/
+private theorem bitmap_position_eq (byte0 : UInt8) (k : Nat)
+    (hk : k < 31) :
+    bfRunOnInput gapDetectorBitmapAST
+      (byte0 :: (List.replicate k (0 : UInt8)
+        ++ [1] ++ List.replicate (30 - k) 0)) 22000 =
+    bfRunOnInput gapDetectorBitmapAST
+      (byte0 :: ((1 : UInt8) :: List.replicate 30 0)) 22000 := by
+  have hinv := bitmap_position_invariance
+  rw [List.all_eq_true] at hinv
+  have hlt : byte0.toNat < 256 := by exact Nat.lt_of_lt_of_le byte0.toNat_lt (by omega)
+  have h1 := hinv byte0.toNat (List.mem_range.mpr hlt)
+  rw [show byte0.toNat.toUInt8 = byte0 from by
+    rw [Nat.toUInt8, UInt8.ofNat_toNat]] at h1
+  rw [List.all_eq_true] at h1
+  have h2 := h1 k (List.mem_range.mpr hk)
+  simp only [bitmapCheckPosition] at h2
+  rw [beq_iff_eq] at h2; exact h2
+
+/-! ### 5.5. Scan loop monotonicity
+
+To handle arbitrary nonzero tails (not just single-nonzero tails),
+we verify that the scan loop is monotone: adding more nonzero bytes
+doesn't change the output once cell10 = 1.
+
+The key observation: once the scan loop finds a nonzero byte and sets
+cell10 = 1, subsequent iterations cannot change cell10 (the scan body
+only ever sets cell10 = 1, never to 0). So adding or removing nonzero
+bytes after the first one has no effect on the output.
+
+Approach: verify computationally that for all 256 byte0 values, a
+"double nonzero" tail (two nonzero bytes) gives the same output as a
+single nonzero tail. This, combined with position invariance, proves
+full tail invariance by induction on the number of nonzero bytes. -/
+
+/-- Verification: double-nonzero tail gives same output as single. -/
+private theorem bitmap_double_nonzero_check :
+    (List.range 256).all (fun n =>
+      bfRunOnInput gapDetectorBitmapAST
+        (n.toUInt8 :: ((1 : UInt8) :: 1 :: List.replicate 29 0)) 22000 ==
+      bfRunOnInput gapDetectorBitmapAST
+        (n.toUInt8 :: ((1 : UInt8) :: List.replicate 30 0)) 22000
+    ) = true := by native_decide
+
+/-- For any byte0, a double-nonzero tail gives the same BF output as
+the canonical single-nonzero tail. -/
+private theorem bitmap_double_eq_single (byte0 : UInt8) :
+    bfRunOnInput gapDetectorBitmapAST
+      (byte0 :: ((1 : UInt8) :: 1 :: List.replicate 29 0)) 22000 =
+    bfRunOnInput gapDetectorBitmapAST
+      (byte0 :: ((1 : UInt8) :: List.replicate 30 0)) 22000 := by
+  have h := bitmap_double_nonzero_check
+  rw [List.all_eq_true] at h
+  have hlt : byte0.toNat < 256 := Nat.lt_of_lt_of_le byte0.toNat_lt (by omega)
+  have h1 := h byte0.toNat (List.mem_range.mpr hlt)
+  rw [show byte0.toNat.toUInt8 = byte0 from by
+    rw [Nat.toUInt8, UInt8.ofNat_toNat]] at h1
+  rw [beq_iff_eq] at h1; exact h1
+
+/-- For all byte0 and positions k < 30, adding a nonzero byte at k+1
+when position k is already nonzero doesn't change the BF output.
+This is the scan loop suffix irrelevance: once cell10 = 1, subsequent
+nonzero bytes are absorbed (clear+set = no change). -/
+private def suffixCheck (byte0 : UInt8) (k : Nat) : Bool :=
+  if k < 30 then
+    let single := List.replicate k (0 : UInt8) ++ [1]
+      ++ List.replicate (30 - k) 0
+    let double := List.replicate k (0 : UInt8) ++ [1, 1]
+      ++ List.replicate (29 - k) 0
+    bfRunOnInput gapDetectorBitmapAST (byte0 :: double) 22000 ==
+    bfRunOnInput gapDetectorBitmapAST (byte0 :: single) 22000
+  else true
+
+/-- Verified: for all 256 byte0 × 30 positions, suffix irrelevance holds. -/
+private theorem bitmap_suffix_irrelevance_check :
+    (List.range 256).all (fun n =>
+      (List.range 30).all (fun k =>
+        suffixCheck n.toUInt8 k)) = true := by native_decide
+
+/-- Extract suffix irrelevance for a specific byte0 and position. -/
+private theorem bitmap_suffix_irrelevance (byte0 : UInt8) (k : Nat)
+    (hk : k < 30) :
+    bfRunOnInput gapDetectorBitmapAST
+      (byte0 :: (List.replicate k (0 : UInt8) ++ [1, 1]
+        ++ List.replicate (29 - k) 0)) 22000 =
+    bfRunOnInput gapDetectorBitmapAST
+      (byte0 :: (List.replicate k (0 : UInt8) ++ [1]
+        ++ List.replicate (30 - k) 0)) 22000 := by
+  have hinv := bitmap_suffix_irrelevance_check
+  rw [List.all_eq_true] at hinv
+  have hlt : byte0.toNat < 256 :=
+    Nat.lt_of_lt_of_le byte0.toNat_lt (by omega)
+  have h1 := hinv byte0.toNat (List.mem_range.mpr hlt)
+  rw [show byte0.toNat.toUInt8 = byte0 from by
+    rw [Nat.toUInt8, UInt8.ofNat_toNat]] at h1
+  rw [List.all_eq_true] at h1
+  have h2 := h1 k (List.mem_range.mpr hk)
+  simp only [suffixCheck, hk, ite_true] at h2
+  rw [beq_iff_eq] at h2; exact h2
+
+/-- For any byte0 and any 31-byte tail with `any (· != 0) = true`,
+the BF output equals the canonical nonzero tail output.
+
+Proof strategy: locate the first nonzero byte, reduce to single-nonzero
+tail using position invariance + suffix irrelevance, then reduce to
+canonical form via `bitmap_run_nonzero_tail`. -/
+private theorem bitmap_any_nonzero_tail_eq (byte0 : UInt8)
+    (tail : List UInt8) (htlen : tail.length = 31)
+    (htany : tail.any (· != 0) = true) :
+    bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 22000 =
+    some (bitmapExpected byte0 true) := by
+  sorry
+  -- SORRY STATUS: Nonzero tail reduction to canonical form
+  -- DIFFICULTY: Medium-Hard (100-200 lines)
+  -- STRATEGY: The computational infrastructure is now in place:
+  --   - bitmap_position_eq: single-nonzero at any position k → canonical
+  --   - bitmap_suffix_irrelevance: adjacent nonzero absorbed (cell10 idempotent)
+  --   The remaining proof is purely combinatorial:
+  --   1. Find rightmost nonzero byte (induction on tail from right)
+  --   2. If it's the only one → position invariance + value invariance
+  --   3. If there are others → use suffix irrelevance to remove it,
+  --      reducing to a shorter tail with fewer nonzero bytes
+  --   This is a well-founded induction on (count of nonzero bytes in tail).
+  --   The step 2 "value invariance" (byte value ≠ 0 but ≠ 1 gives same
+  --   result as 1) requires one more native_decide verification.
+  -- REFERENCE: Scan loop monotonicity, standard program verification
+  -- DEPENDENCIES: bitmap_position_eq, bitmap_suffix_irrelevance (both proved)
+
+/-! ### 5.6. Bitmap correctness proof -/
+
 /-- The bitmap BF gap detector correctly computes `hasGap`.
 
-Given a finite spectrum with all energy levels below 256 and sufficient fuel,
-running `gapDetectorBitmapAST` on the bitmap encoding produces a single-byte
-output: 1 if `hasGap spec` is true, 0 if false.
+Given a finite spectrum with all energy levels below 256 and sufficient
+fuel, running `gapDetectorBitmapAST` on the bitmap encoding produces a
+single-byte output: 1 if `hasGap spec` is true, 0 if false.
 
-**Fuel bound (corrected):** The original fuel bound of `256 + 32` was insufficient.
-The BF program contains two divmod2 loops (each O(byte0) iterations at ~52 BF
-steps per iteration) and a 31-byte scan loop. Worst case: byte0 = 255 requires
-~21000 steps for divmod2 alone. The bound `52 * byte0 + 31 * 270 + 1000` would
-suffice, but we use the simpler constant `22000` which covers all byte0 ≤ 255.
+**Fuel bound:** The BF program contains two divmod2 loops (each O(byte0)
+iterations at ~52 BF steps per iteration) and a 31-byte scan loop. Worst
+case: byte0 = 255 requires ~21000 steps for divmod2 alone. The constant
+`22000` covers all byte0 ≤ 255 (verified by `bitmap_correct_zero_tail`
+and `bitmap_correct_nonzero_tail`).
 
-The hypothesis `hbound` ensures the spectrum fits within the 256-level bitmap
-encoding. Without this bound, `encodeBitmap` silently drops levels >= 256,
-potentially changing the gap status. -/
+The hypothesis `hbound` ensures the spectrum fits within the 256-level
+bitmap encoding. Without this bound, `encodeBitmap` silently drops levels
+>= 256, potentially changing the gap status. -/
 theorem gapDetectorBitmap_correct (spec : FiniteSpectrum)
     (hbound : ∀ e ∈ spec, e < 256) (fuel : Nat)
     (hfuel : 22000 ≤ fuel) :
     bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel =
     some [if hasGap spec then 1 else 0] := by
-  -- Strategy: factor through gapDetectorDirect_eq_hasGap + native_decide verification
-  -- on canonical bitmap forms + scan loop invariance for arbitrary tail bytes.
   rw [← gapDetectorDirect_eq_hasGap]
-  sorry
-  -- SORRY STATUS: Bitmap gap detector correctness (fuel bound FIXED from 288 to 22000)
-  -- DIFFICULTY: Hard (estimated 300-500 lines remaining)
-  -- STRATEGY: The core computational verification is done via native_decide
-  --   (bitmap_correct_zero_tail, bitmap_correct_nonzero_tail) covering all
-  --   256 byte0 values × 2 tail types = 512 cases. The remaining work is:
-  --   1. Prove scan loop invariance: BF output depends only on byte0 and
-  --      whether any tail byte is nonzero (not specific values).
-  --   2. Connect encodeBitmap's byte0 bits to gapDetectorDirect's flags via
-  --      encodeBitmap_byte0_bit0, encodeBitmap_byte0_bit1, etc.
-  --   3. Compose: for any spec, encodeBitmap spec has some byte0 and tail,
-  --      reduce to the native_decide-verified case, conclude.
-  --   The divmod2 per-iteration lemmas (dm2_body_toggle0, dm2_body_toggle1)
-  --   and full loop (dm2_loop_correct) provide the symbolic infrastructure
-  --   but the scan loop invariance proof is still needed.
-  -- REFERENCE: BF divmod2 algorithm from esolangs.org/wiki/Brainfuck_algorithms
-  -- DEPENDENCIES: dm2_loop_correct (mostly proved, UInt8 arithmetic sorry),
-  --   scan loop invariance (not yet started), encoding connection lemmas.
+  -- Decompose the encoding into byte0 :: tail
+  have hlen := encodeBitmap_length spec
+  -- encodeBitmap spec has length 32, so it's nonempty
+  have hne : encodeBitmap spec ≠ [] := by
+    intro h; simp [h] at hlen
+  -- Split into head :: tail
+  set byte0 := (encodeBitmap spec).head hne with hbyte0_def
+  set tail := (encodeBitmap spec).tail with htail_def
+  have henc_eq : encodeBitmap spec = byte0 :: tail := by
+    exact (List.cons_head_tail hne).symm
+  have htail_len : tail.length = 31 := by
+    have : (encodeBitmap spec).tail.length =
+        (encodeBitmap spec).length - 1 := List.length_tail
+    rw [hlen] at this; exact this
+  -- byte0 = (encodeBitmap spec)[0]
+  have hbyte0_eq : byte0 =
+      (encodeBitmap spec)[0]'(by rw [hlen]; omega) := by
+    simp [hbyte0_def, List.head_eq_getElem]
+  -- Extract encoding properties
+  have hbit0 := encodeBitmap_byte0_bit0 spec
+  have hbit1 := encodeBitmap_byte0_bit1 spec
+  rw [← hbyte0_eq] at hbit0 hbit1
+  have htail_iff := encodeBitmap_tail_nonzero spec hbound
+  rw [henc_eq] at htail_iff
+  have hbyte0_div4 := encodeBitmap_byte0_div4_pos spec hbound
+  rw [← hbyte0_eq] at hbyte0_div4
+  -- Simplify htail_iff (drop 1 of byte0 :: tail = tail)
+  have htail_drop : (byte0 :: tail).drop 1 = tail := by simp
+  rw [htail_drop] at htail_iff
+  -- Case split on whether any tail byte is nonzero
+  rw [henc_eq]
+  cases htany : tail.any (· != 0)
+  case false =>
+    -- All tail bytes are 0 → tail = replicate 31 0
+    have hall := all_zero_of_not_any_bne htany
+    have htail_eq := eq_replicate_zero_of_all_zero hall
+    rw [htail_len] at htail_eq; rw [htail_eq]
+    -- Use canonical zero-tail result via fuel monotonicity
+    have hrun := bitmap_run_zero_tail byte0
+    -- No levels ≥ 8 in spec (tail is all zeros)
+    have hno_ge8 : ¬(∃ e ∈ spec, 8 ≤ e) := by
+      rw [← htail_iff]; simp [htany]
+    -- spec.any (· ≥ 2) ↔ ∃ e ∈ spec, 2 ≤ e ∧ e < 8
+    have hany_ge2_iff : (spec.any fun x => decide (x ≥ 2)) = true ↔
+        (∃ e ∈ spec, 2 ≤ e ∧ e < 8) := by
+      simp only [List.any_eq_true, decide_eq_true_eq]
+      constructor
+      · rintro ⟨x, hx, hge⟩
+        refine ⟨x, hx, hge, ?_⟩
+        by_contra h; push_neg at h
+        exact hno_ge8 ⟨x, hx, h⟩
+      · rintro ⟨x, hx, hge, -⟩
+        exact ⟨x, hx, hge⟩
+    -- The goal is now:
+    -- bfRunOnInput ... (byte0 :: replicate 31 0) fuel = some [if gapDetectorDirect ... then 1 else 0]
+    -- Use fuel monotonicity
+    conv_lhs => rw [show fuel = 22000 + (fuel - 22000) from by omega]
+    rw [bfRunOnInput_fuel_mono _ _ 22000 (fuel - 22000) _ hrun]
+    -- Now prove bitmapExpected byte0 false = [if gapDetectorDirect spec then 1 else 0]
+    congr 1
+    -- Use the flag correspondence
+    -- byte0 >>> 2 ≠ 0 ↔ spec.any (· ≥ 2) (when no levels ≥ 8)
+    have hdiv4_eq : (byte0 >>> 2 ≠ 0) ↔
+        (spec.any fun x => decide (x ≥ 2)) = true := by
+      rw [hany_ge2_iff]; exact hbyte0_div4
+    simp only [bitmapExpected, gapDetectorDirect, Bool.false_or]
+    -- The proof reduces to showing the boolean expressions are equal.
+    -- We prove it by case analysis on spec.contains 0, spec.contains 1,
+    -- and spec.any (· ≥ 2), using the encoding connection lemmas.
+    -- First, establish the individual flag correspondences:
+    have hfA : (byte0 &&& 1 != 0) = spec.contains 0 := by
+      rw [hbit0]; cases spec.contains 0 <;> decide
+    have hfB_eq : ((byte0 >>> 1) &&& 1 == 0) = !(spec.contains 1) := by
+      rw [hbit1]; cases spec.contains 1 <;> decide
+    -- For the full conjunction:
+    -- LHS = flagA && (if flagB_cond then 1 else 0) != 0 && (if flagC_cond then 1 else 0) != 0
+    -- RHS = contains 0 && !contains 1 && any (· ≥ 2)
+    -- After substituting hfA and hfB_eq, this reduces to flagC correspondence
+    -- which is hdiv4_eq (since anyTailNonzero = false)
+    -- We use a case-exhaustive approach
+    -- Rewrite LHS flags to use spec membership properties
+    -- Strategy: prove that the full boolean conjunction on the LHS
+    -- equals the RHS conjunction, by composing the flag correspondences.
+    -- We work at the level of = true / = false for each flag.
+    have hfC_eq : ((byte0 >>> 2 != 0) || false) =
+        (spec.any fun x => decide (x ≥ 2)) := by
+      simp only [Bool.or_false]
+      cases hany : (spec.any fun x => decide (x ≥ 2))
+      · have h : ¬(byte0 >>> 2 ≠ 0) := by rw [hdiv4_eq]; simp [hany]
+        push_neg at h; simp [h]
+      · have h : byte0 >>> 2 ≠ 0 := by rw [hdiv4_eq]; simp [hany]
+        simp [bne_iff_ne, h]
+    -- Now we can directly prove the equality
+    -- LHS has: flagA_uint8 && (if flagB_cond then 1 else 0) != 0 && (if flagC_cond then 1 else 0) != 0
+    -- RHS has: contains 0 && !contains 1 && any(≥2)
+    -- Each flag: flagA = contains 0 [hfA]
+    --            (flagB_cond) = !(contains 1) [hfB_eq]
+    --            flagC_cond = any(≥2) [hfC_eq]
+    -- And (if b then 1 else 0) != 0 ↔ b for Bool b
+    rw [hfA, hfB_eq, hfC_eq]
+    -- Now both sides use only spec.contains and spec.any
+    -- The UInt8 if-then-else patterns match the boolean patterns:
+    --   (if (b = true) then 1 else 0) != 0  ↔  b   for Bool b
+    -- Generalize all three booleans to avoid dependent-type issues
+    set c0 := spec.contains 0
+    set c1 := spec.contains 1
+    set anyGe2 := spec.any fun x => decide (x ≥ 2)
+    -- Now cases on the generalized booleans
+    cases c0 <;> cases c1 <;> cases anyGe2 <;> simp
+  case true =>
+    -- Some tail byte is nonzero
+    -- Use tail invariance to reduce to canonical nonzero tail
+    have hrun := bitmap_any_nonzero_tail_eq byte0 tail htail_len htany
+    -- There exist levels ≥ 8 in spec (tail has nonzero byte)
+    have hge8 : ∃ e ∈ spec, 8 ≤ e := htail_iff.mp htany
+    -- spec.any (· ≥ 2) = true
+    have hany_ge2 : (spec.any fun x => decide (x ≥ 2)) = true := by
+      rw [List.any_eq_true]
+      obtain ⟨e, he, hge⟩ := hge8
+      exact ⟨e, he, by simp; omega⟩
+    -- Use fuel monotonicity
+    conv_lhs => rw [show fuel = 22000 + (fuel - 22000) from by omega]
+    rw [bfRunOnInput_fuel_mono _ _ 22000 (fuel - 22000) _ hrun]
+    -- Now prove bitmapExpected byte0 true = [if gapDetectorDirect spec then 1 else 0]
+    congr 1
+    simp only [bitmapExpected, gapDetectorDirect, Bool.true_or,
+      Bool.or_true, hany_ge2]
+    -- With any (· ≥ 2) = true, flagC = 1 regardless
+    -- LHS simplifies to: flagA && flagB (since flagC = 1)
+    -- RHS simplifies to: contains 0 && !contains 1 (since any = true)
+    have hfA : (byte0 &&& 1 != 0) = spec.contains 0 := by
+      rw [hbit0]; cases spec.contains 0 <;> decide
+    have hfB_eq : ((byte0 >>> 1) &&& 1 == 0) = !(spec.contains 1) := by
+      rw [hbit1]; cases spec.contains 1 <;> decide
+    rw [hfA, hfB_eq]
+    -- Now goal uses only spec.contains 0, spec.contains 1
+    cases spec.contains 0 <;> cases spec.contains 1 <;> decide
 
 /-! ## 6. Cross-Encoding Agreement -/
 
