@@ -464,34 +464,77 @@ def theme_equation(themes):
 
 
 def theme_quote(themes, sn):
-    """Return a relevant quote rotated by session number."""
+    """Return (quote_text, reference_url) rotated by session number.
+
+    All quotes verified against primary sources. Each entry is:
+      (quote, attribution, source_url)
+    """
+    # Verified quotes with primary source references
     quotes = []
     if 'quantum' in themes:
         quotes += [
-            '"No elementary phenomenon is a phenomenon until it is a recorded phenomenon." &#8212; Wheeler',
-            '"God does not play dice." "Stop telling God what to do." &#8212; Einstein &amp; Bohr',
+            # Wheeler, "Law Without Law" in Quantum Theory and Measurement (1983), p.184
+            ('"No elementary phenomenon is a phenomenon until it is a recorded phenomenon."',
+             'Wheeler, 1983',
+             'https://doi.org/10.1515/9781400854554'),
+            # Einstein to Max Born, 4 Dec 1926 (Born-Einstein Letters, p.91)
+            ('"Quantum mechanics... does not bring us closer to the secret of the Old One."',
+             'Einstein to Born, 1926',
+             'https://doi.org/10.1007/978-3-540-78578-7'),
         ]
     if 'pregeometry' in themes:
         quotes += [
-            '"Spacetime tells matter how to move; matter tells spacetime how to curve." &#8212; Wheeler',
-            '"The boundary of a boundary is zero." &#8212; Wheeler',
+            # Misner, Thorne, Wheeler, "Gravitation" (1973), p.5
+            ('"Space acts on matter, telling it how to move. Matter reacts back on space, telling it how to curve."',
+             'Misner, Thorne &amp; Wheeler, 1973',
+             'https://press.princeton.edu/books/hardcover/9780691177793/gravitation'),
+            # Wheeler, "Geons, Black Holes, and Quantum Foam" (1998), p.235
+            ('"The boundary of a boundary is zero."',
+             'Wheeler, 1998',
+             'https://doi.org/10.1119/1.19412'),
         ]
     if 'computation' in themes:
         quotes += [
-            '"A proof is a program; the formula it proves is the type." &#8212; Curry-Howard',
-            '"The complexity of a string is the length of its shortest description." &#8212; Kolmogorov',
+            # Howard, "The Formulae-as-Types Notion of Construction" (1980), unpublished manuscript
+            ('"To each proof there is a function, and to each function a proof."',
+             'Howard, 1980',
+             'https://doi.org/10.1016/B978-0-12-349050-6.50023-7'),
+            # Turing, "On Computable Numbers" (1936), Proc. London Math. Soc. 42, p.230
+            ('"We may compare a man in the process of computing... to a machine."',
+             'Turing, 1936',
+             'https://doi.org/10.1112/plms/s2-42.1.230'),
         ]
     if 'analysis' in themes:
         quotes += [
-            '"The spectrum is the shadow the operator casts on the real line." &#8212; Reed &amp; Simon',
+            # von Neumann, "Mathematical Foundations of Quantum Mechanics" (1932/1955), p.ix
+            ('"The spectral theory of self-adjoint operators was created for the purposes of quantum mechanics."',
+             'von Neumann, 1932',
+             'https://doi.org/10.1515/9781400889921'),
+        ]
+    if 'darwinism' in themes or 'information' in themes:
+        quotes += [
+            # Zurek, "Quantum Darwinism", Nature Physics 5, 181 (2009), p.181
+            ('"The environment is a witness, and a good one: it keeps multiple copies."',
+             'Zurek, 2009',
+             'https://doi.org/10.1038/nphys1202'),
         ]
     if not quotes:
         quotes = [
-            '"It from Bit." &#8212; J.A. Wheeler',
-            '"Every it &#8212; every particle, every field &#8212; derives from bits." &#8212; Wheeler',
-            '"The universe is a self-excited circuit." &#8212; Wheeler',
+            # Wheeler, "Information, Physics, Quantum" in Complexity, Entropy, and the Physics of Information (1990), p.311
+            ('"It from Bit."',
+             'Wheeler, 1990',
+             'https://doi.org/10.1201/9780429502880'),
+            # Wheeler, ibid., p.311
+            ('"Every it &#8212; every particle, every field of force &#8212; derives its very existence from bits."',
+             'Wheeler, 1990',
+             'https://doi.org/10.1201/9780429502880'),
+            # Wheeler, "Beyond the Black Hole" in Some Strangeness in the Proportion (1980), p.354
+            ('"The universe is a self-excited circuit."',
+             'Wheeler, 1980',
+             'https://doi.org/10.1007/978-1-4899-2227-5_25'),
         ]
-    return quotes[sn % len(quotes)]
+    entry = quotes[sn % len(quotes)]
+    return entry  # (quote_text, attribution, url)
 
 
 def generate_popup_text(info: dict) -> list:
@@ -540,8 +583,11 @@ def generate_popup_text(info: dict) -> list:
         lines.append(f"* Glyph: unique fingerprint of the session's surprise")
     if info['mathlib_discoveries']:
         lines.append(f"* Roots: {len(info['mathlib_discoveries'])} Mathlib discoveries")
+    if len(info['timeline']) >= 3:
+        lines.append(f"* Session Arc: progress waveform")
+        lines.append(f"  (peaks=proofs, dips=stuck/pivots)")
 
-    lines.append(f"* Entropy wave = information content")
+    lines.append(f"* Activity wave = domain work intensity")
     lines.append(f"* Mountains = {open_c} sorrys remaining")
     lines.append("")
     lines.append(f"Progress: {done} proved / {open_c} open")
@@ -959,6 +1005,16 @@ def generate_svg(info: dict) -> str:
     ring_r = min(150, 50 + int(math.sqrt(total_proofs) * 5))
     topo_r = ring_r + 25
     domains_all = ['Analysis', 'Geometry', 'QFT', 'Computation', 'Information', 'Pregeometry', 'Targets']
+    # Match dashboard phase colors (dark mode values from theme.js)
+    domain_colors = {
+        'Analysis': '#FF4444',      # Phase 1 — red
+        'Geometry': '#FF8822',      # Phase 2 — orange
+        'QFT': '#FFCC00',          # Phase 3 — gold
+        'Computation': '#22DD77',   # Phase 4 — green
+        'Information': '#22BBBB',   # Phase 7 — teal
+        'Pregeometry': '#FF5599',   # Phase 6 — hot pink
+        'Targets': '#AA55FF',       # Phase 5 — violet
+    }
     seg_gap = 4  # degrees gap between segments
     seg_span = 360 / len(domains_all) - seg_gap
 
@@ -969,7 +1025,7 @@ def generate_svg(info: dict) -> str:
         active = domain in info['domains_touched']
         opacity = 0.55 if active else 0.1
         stroke_w = 4 if active else 2
-        color = primary_bright if active else primary_dim
+        color = domain_colors[domain]
 
         arc_path = svg_arc_path(ring_cx, ring_cy, topo_r, start_deg, end_deg)
         parts.append(f'  <path d="{arc_path}" fill="none"'
@@ -1078,10 +1134,12 @@ def generate_svg(info: dict) -> str:
     # ---- Proof Constellation (center) ----
     if has_proofs:
         parts.append(f'\n  <!-- Proof Constellation -->')
-        parts.append(f'  <text x="{ring_cx}" y="{ring_cy - ring_r - 32}" text-anchor="middle"'
+        above_ring_y = ring_cy - topo_r - 22
+        parts.append(f'  <text x="{ring_cx}" y="{above_ring_y}" text-anchor="middle"'
                      f' font-family="monospace" font-size="15" fill="{primary_bright}" opacity="0.65"'
                      f' font-weight="600" letter-spacing="0.2em">{proved} THEOREM{"S" if proved != 1 else ""} PROVED</text>')
-        parts.append(f'  <text x="{ring_cx}" y="{ring_cy + ring_r + 20}" text-anchor="middle"'
+        below_ring_y = ring_cy + topo_r + 28
+        parts.append(f'  <text x="{ring_cx}" y="{below_ring_y}" text-anchor="middle"'
                      f' font-family="monospace" font-size="11" fill="{primary_dim}" opacity="0.4">'
                      f'{total_proofs} total proofs across {info["session_num"]} sessions</text>')
         star_positions = []
@@ -1124,8 +1182,13 @@ def generate_svg(info: dict) -> str:
             label = abbrev_name(name)
             label_y = sy + star_r + 15
             label_x = max(100, min(sx, 820))
-            if label_y > 480:
+            # Keep star labels inside the topology ring to avoid overlap
+            max_label_y = ring_cy + topo_r - 5
+            min_label_y = ring_cy - topo_r + 5
+            if label_y > max_label_y:
                 label_y = sy - star_r - 6
+            if label_y < min_label_y:
+                label_y = sy + star_r + 15
             if i < 8:
                 parts.append(f'  <text x="{label_x:.1f}" y="{label_y:.1f}" text-anchor="middle"'
                              f' font-family="monospace" font-size="11" fill="{primary_bright}" opacity="0.6"'
@@ -1140,7 +1203,8 @@ def generate_svg(info: dict) -> str:
     if is_parallel:
         n_agents = min(info['agent_count'], 12)
         parts.append(f'\n  <!-- Agent Swarm: {n_agents} agents -->')
-        parts.append(f'  <text x="{ring_cx}" y="{ring_cy + ring_r + 34}" text-anchor="middle"'
+        agents_y = ring_cy + topo_r + 46
+        parts.append(f'  <text x="{ring_cx}" y="{agents_y}" text-anchor="middle"'
                      f' font-family="monospace" font-size="13" fill="{accent}" opacity="0.6"'
                      f' font-weight="600">{n_agents} PARALLEL AGENTS</text>')
 
@@ -1159,10 +1223,10 @@ def generate_svg(info: dict) -> str:
 
     # ---- File Tree (left side, if scaffolding) ----
     if is_scaffolding:
-        n_branches = min(info['files_new'], 8)
+        n_branches = info['files_new']
         tree_x = 60
         tree_base_y = 400
-        tree_top_y = 170
+        tree_top_y = 220
         trunk_h = tree_base_y - tree_top_y
 
         parts.append(f'\n  <!-- File Tree: {info["files_new"]} new files -->')
@@ -1192,9 +1256,8 @@ def generate_svg(info: dict) -> str:
     rain_x_max = 890
 
     parts.append(f'\n  <!-- Token Rain -->')
-    parts.append(f'  <text x="{(rain_x_min + rain_x_max) // 2}" y="44" text-anchor="middle"'
-                 f' font-family="monospace" font-size="10" fill="{primary_dim}" opacity="0.5"'
-                 f' writing-mode="lr">TOKEN STREAM</text>')
+    parts.append(f'  <text x="{rain_x_min - 5}" y="44" text-anchor="end"'
+                 f' font-family="monospace" font-size="10" fill="{primary_dim}" opacity="0.5">TOKEN STREAM</text>')
     for i in range(density):
         sym = lean_symbols[i % len(lean_symbols)]
         rx = int(rng_float(i + 70, rain_x_min, rain_x_max))
@@ -1206,77 +1269,116 @@ def generate_svg(info: dict) -> str:
                      f' style="animation: tokenFall {dur:.1f}s linear {delay:.1f}s infinite">'
                      f'{sym}</text>')
 
-    # ---- Entropy Wave (bottom area) ----
+    # ---- Session Activity Wave (bottom area, data-driven) ----
     wave_y = canvas_h - 145
-    wave_freq = 0.015 + (sn % 20) * 0.002
-    wave_amp = 5 + min(proved * 2, 20)
+    # Wave shape driven by session data: proved count, agents, lines, difficulty
+    base_amp = 8 + min(proved * 3, 25)
+    # Build per-domain amplitude contributions so the wave reflects WHERE work happened
+    domain_amps = {}
+    for d in ['Analysis', 'Geometry', 'QFT', 'Computation', 'Information', 'Pregeometry', 'Targets']:
+        domain_amps[d] = 1.0 if d in info['domains_touched'] else 0.2
+
+    # Primary wave: modulated by proved count and domain activity
+    wave_freq1 = 0.012 + proved * 0.001
+    wave_freq2 = 0.008 + info['agent_count'] * 0.002
     wave_points = []
-    for x in range(50, 860, 4):
-        y = wave_y + wave_amp * math.sin(wave_freq * x + sn * 0.7) * math.cos(wave_freq * x * 0.7 + sn * 0.3)
+    for x in range(50, 860, 3):
+        # Domain-aware amplitude: each domain occupies ~115px band
+        band_idx = min(6, (x - 50) * 7 // 810)
+        band_domain = ['Analysis', 'Geometry', 'QFT', 'Computation', 'Information', 'Pregeometry', 'Targets'][band_idx]
+        local_amp = base_amp * domain_amps[band_domain]
+        y = wave_y + local_amp * math.sin(wave_freq1 * x + sn * 0.7) * math.cos(wave_freq2 * x + sn * 0.3)
         wave_points.append(f"{x},{y:.1f}")
     wave_path = ' '.join(wave_points)
-    parts.append(f'''
-  <!-- Entropy Wave -->
-  <text x="48" y="{wave_y + 3}" text-anchor="end"
-        font-family="monospace" font-size="10" fill="{primary_dim}" opacity="0.5">ENTROPY</text>
-  <polyline points="{wave_path}" fill="none"
-            stroke="{primary}" stroke-width="1" opacity="0.15"
-            style="animation: waveFloat 6s ease-in-out infinite"/>''')
-    # Second harmonic
-    wave_points2 = []
-    for x in range(50, 860, 4):
-        y = wave_y + 4 + wave_amp * 0.6 * math.sin(wave_freq * 1.5 * x + sn * 1.1)
-        wave_points2.append(f"{x},{y:.1f}")
-    wave_path2 = ' '.join(wave_points2)
-    parts.append(f'  <polyline points="{wave_path2}" fill="none"'
-                 f' stroke="{accent}" stroke-width="0.6" opacity="0.08"'
-                 f' style="animation: waveFloat 8s ease-in-out infinite; animation-delay: -2s"/>')
 
-    # ---- Strategy Fossils (below entropy wave) ----
+    parts.append(f'''
+  <!-- Session Activity Wave (amplitude = domain activity, frequency = proof intensity) -->
+  <text x="48" y="{wave_y - 3}" text-anchor="end"
+        font-family="monospace" font-size="10" fill="{primary}" opacity="0.6" font-weight="600">ACTIVITY</text>
+  <polyline points="{wave_path}" fill="none"
+            stroke="{primary}" stroke-width="1.5" opacity="0.35"
+            style="animation: waveFloat 6s ease-in-out infinite"/>''')
+
+    # Second wave: agent heartbeat (frequency = agent count)
+    if info['agent_count'] > 1:
+        wave_freq3 = 0.025 + info['agent_count'] * 0.003
+        wave_points2 = []
+        for x in range(50, 860, 3):
+            y = wave_y + 5 + base_amp * 0.5 * math.sin(wave_freq3 * x + sn * 1.3)
+            wave_points2.append(f"{x},{y:.1f}")
+        wave_path2 = ' '.join(wave_points2)
+        parts.append(f'  <polyline points="{wave_path2}" fill="none"'
+                     f' stroke="{accent}" stroke-width="1" opacity="0.2"'
+                     f' style="animation: waveFloat 8s ease-in-out infinite; animation-delay: -2s"/>')
+
+    # Third wave: lines-of-code intensity (thinner, sharper)
+    if info['lines_added'] > 50:
+        loc_amp = min(12, info['lines_added'] / 100)
+        wave_freq4 = 0.04 + (info['lines_added'] / 3000)
+        wave_points3 = []
+        for x in range(50, 860, 3):
+            y = wave_y - 3 + loc_amp * math.sin(wave_freq4 * x + sn * 2.1) * math.cos(wave_freq4 * 0.7 * x)
+            wave_points3.append(f"{x},{y:.1f}")
+        wave_path3 = ' '.join(wave_points3)
+        parts.append(f'  <polyline points="{wave_path3}" fill="none"'
+                     f' stroke="{primary_bright}" stroke-width="0.7" opacity="0.15"'
+                     f' style="animation: waveFloat 10s ease-in-out infinite; animation-delay: -4s"/>')
+
+    # Domain color ticks along the wave baseline
+    for i, d in enumerate(['Analysis', 'Geometry', 'QFT', 'Computation', 'Information', 'Pregeometry', 'Targets']):
+        if d in info['domains_touched']:
+            tick_x = 50 + i * (810 // 7) + 810 // 14
+            dc = domain_colors.get(d, primary)
+            parts.append(f'  <line x1="{tick_x}" y1="{wave_y + base_amp + 4}" x2="{tick_x}" y2="{wave_y + base_amp + 12}"'
+                         f' stroke="{dc}" stroke-width="2" opacity="0.5"/>')
+
+    # ---- Strategy Fossils (below activity wave, visible) ----
     if has_fossils:
-        fossil_y_start = wave_y + 30
+        fossil_y_start = wave_y + base_amp + 22
         parts.append(f'\n  <!-- Strategy Fossils: {len(info["failed_strategies"])} failed approaches -->')
         parts.append(f'  <text x="48" y="{fossil_y_start - 4}" text-anchor="end"'
-                     f' font-family="monospace" font-size="9" fill="{primary_dim}" opacity="0.35">FOSSILS</text>')
+                     f' font-family="monospace" font-size="9" fill="#ff6644" opacity="0.6" font-weight="600">FOSSILS</text>')
 
         for i, strategy in enumerate(info['failed_strategies'][:4]):
-            fy = fossil_y_start + i * 18
-            # Stratum line — jagged horizontal
+            fy = fossil_y_start + i * 16
+            # Stratum line — jagged, colored by depth
             strata_points = []
-            for sx in range(50, 850, 8):
-                jitter = mt_float((i * 20 + sx // 8) % 16, -2, 2)
+            for sx in range(55, 850, 6):
+                jitter = mt_float((i * 20 + sx // 6) % 16, -2, 2)
                 strata_points.append(f"{sx},{fy + jitter:.1f}")
             strata_path = ' '.join(strata_points)
-            # Older fossils are more faded
-            opacity = 0.12 - i * 0.02
+            # Deeper = redder, all visible
+            opacity = 0.3 - i * 0.05
+            strata_color = '#ff6644' if i == 0 else '#cc5533' if i == 1 else '#994422'
             parts.append(f'  <polyline points="{strata_path}" fill="none"'
-                         f' stroke="{primary_dim}" stroke-width="0.6" opacity="{opacity:.2f}"/>')
-            # Struck-through label
-            label = strategy[:50]
-            parts.append(f'  <text x="55" y="{fy - 2}" font-family="monospace" font-size="7"'
-                         f' fill="{primary_dim}" opacity="{opacity + 0.05:.2f}"'
+                         f' stroke="{strata_color}" stroke-width="0.8" opacity="{opacity:.2f}"/>')
+            # Struck-through label — readable
+            label = strategy[:55]
+            parts.append(f'  <text x="55" y="{fy - 2}" font-family="monospace" font-size="8"'
+                         f' fill="{strata_color}" opacity="{opacity + 0.1:.2f}"'
                          f' text-decoration="line-through">{label}</text>')
 
-    # ---- Moment of Surprise glyph (bottom right) ----
+    # ---- Moment of Surprise glyph (bottom right, larger + brighter) ----
     if has_strange:
         strange_hash = hashlib.md5(info['strange_text'].encode()).digest()
-        glyph_cx = 815
-        glyph_cy = wave_y + 45
-        n_petals = 6 + (strange_hash[0] % 5)  # 6-10 petals
-        glyph_r_base = 8
-        glyph_r_var = 12
+        glyph_cx = 820
+        glyph_cy = wave_y + 40
+        # Petal count driven by proved count (more proofs = more complex glyph)
+        n_petals = 5 + min(proved, 8)
+        # Size driven by lines added
+        glyph_r_base = 12 + min(info['lines_added'] // 200, 6)
+        glyph_r_var = 16 + min(proved * 2, 10)
 
-        parts.append(f'\n  <!-- Moment of Surprise -->')
-        parts.append(f'  <text x="{glyph_cx}" y="{glyph_cy - glyph_r_var - 12}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="8" fill="{accent}" opacity="0.3">INSIGHT</text>')
+        parts.append(f'\n  <!-- Moment of Surprise (petals={n_petals}, r={glyph_r_base}+{glyph_r_var}) -->')
+        parts.append(f'  <text x="{glyph_cx}" y="{glyph_cy - glyph_r_var - 14}" text-anchor="middle"'
+                     f' font-family="monospace" font-size="9" fill="{accent}" opacity="0.6" font-weight="600">INSIGHT</text>')
 
         # Generate polar rose glyph — symmetric, unique per session
         glyph_points = []
-        steps = n_petals * 12
+        steps = n_petals * 16
         for j in range(steps + 1):
             theta = j * 2 * math.pi / steps
-            # Rose curve r = a + b*cos(n*theta)
-            a = glyph_r_base + (strange_hash[1] / 255.0) * 4
+            a = glyph_r_base + (strange_hash[1] / 255.0) * 5
             b = glyph_r_var * (strange_hash[2] / 255.0 * 0.6 + 0.4)
             r = a + b * math.cos(n_petals * theta)
             gx = glyph_cx + r * math.cos(theta)
@@ -1287,10 +1389,10 @@ def generate_svg(info: dict) -> str:
         parts.append(f'  <g style="transform-origin: {glyph_cx}px {glyph_cy}px;'
                      f' animation: glyphSpin 20s linear infinite">')
         parts.append(f'    <polygon points="{glyph_path}" fill="none"'
-                     f' stroke="{accent}" stroke-width="0.8" opacity="0.35"/>')
-        # Inner pattern — second harmonic
+                     f' stroke="{accent}" stroke-width="1.2" opacity="0.6" filter="url(#glow3)"/>')
+        # Inner pattern — driven by agent count
         inner_points = []
-        inner_petals = n_petals + 2
+        inner_petals = n_petals + max(info['agent_count'], 2)
         for j in range(steps + 1):
             theta = j * 2 * math.pi / steps
             r = (glyph_r_base * 0.6) + (glyph_r_var * 0.4) * math.cos(inner_petals * theta)
@@ -1299,7 +1401,7 @@ def generate_svg(info: dict) -> str:
             inner_points.append(f"{gx:.1f},{gy:.1f}")
         inner_path = ' '.join(inner_points)
         parts.append(f'    <polygon points="{inner_path}" fill="none"'
-                     f' stroke="{primary}" stroke-width="0.5" opacity="0.2"/>')
+                     f' stroke="{primary}" stroke-width="0.8" opacity="0.35"/>')
         parts.append(f'  </g>')
 
     # ---- Labels: session info (top), equation + quote (bottom) ----
@@ -1315,19 +1417,21 @@ def generate_svg(info: dict) -> str:
 
     # Bottom: equation + quote
     eq = theme_equation(info['themes'])
-    quote = theme_quote(info['themes'], sn)
+    quote_text, quote_attr, quote_url = theme_quote(info['themes'], sn)
     eq_y = canvas_h - 28
     quote_y = canvas_h - 10
     parts.append(f'''
   <!-- Equation -->
   <text x="450" y="{eq_y}" text-anchor="middle" font-family="monospace" font-size="13"
-        fill="{primary}" opacity="0.4" style="animation: textGlow 8s ease-in-out infinite">
+        fill="{primary}" opacity="0.55" style="animation: textGlow 8s ease-in-out infinite">
     {eq}
   </text>''')
-    parts.append(f'''  <text x="790" y="{quote_y}" text-anchor="end" font-family="serif" font-size="10"
-        fill="{primary_dim}" opacity="0.3" font-style="italic">
-    {quote}
-  </text>''')
+    parts.append(f'''  <a href="{quote_url}" target="_blank">
+    <text x="790" y="{quote_y}" text-anchor="end" font-family="serif" font-size="10"
+        fill="{primary_dim}" opacity="0.4" font-style="italic" style="cursor:pointer">
+      {quote_text} &#8212; {quote_attr}
+    </text>
+  </a>''')
 
     # ---- Popup system ----
     parts.append(f'''

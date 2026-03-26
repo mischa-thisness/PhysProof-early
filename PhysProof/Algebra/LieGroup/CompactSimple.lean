@@ -131,6 +131,9 @@ class CompactSimpleLieGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop wh
       finite (discrete) normal subgroups like the center. -/
   simple : ∀ (N : Subgroup G), N.Normal → IsClosed (N : Set G) →
     ConnectedSpace N → N = ⊥ ∨ N = ⊤
+  -- gemini-suggest: Consider using Mathlib's `LieAlgebra.IsSimple` via the Lie algebra of G.
+  -- For connected compact groups, simplicity of the Lie algebra is equivalent to this condition.
+  -- See: `Mathlib.Algebra.Lie.Weights.IsSimple`.
   /-- G has no small subgroups: there is a neighborhood of the identity containing no
       nontrivial subgroup. This is equivalent to G being a Lie group (Gleason-Yamabe /
       Hilbert's 5th problem). Replaces the former `smooth_structure : True` placeholder.
@@ -515,6 +518,9 @@ theorem DynkinType.dim_pos : ∀ τ : DynkinType, 0 < τ.dim := by
     is the content, not its definition. -/
 def HasDynkinType (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] (τ : DynkinType) : Prop := sorry
+  -- gemini-suggest: Use `Mathlib.Algebra.Lie.Weights.RootSystem` for a more rigorous definition.
+  -- The isomorphism should be at the level of the root system or the Cartan matrix.
+  -- See: `Mathlib.Algebra.Lie.CartanMatrix`.
   -- SORRY STATUS: Dynkin type classification predicate
   -- DIFFICULTY: Very-hard (requires root system construction)
   -- STRATEGY: Build root system of G from maximal torus T ⊂ G, classify it
@@ -1624,6 +1630,10 @@ instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
   -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Cor. 3.47
   --   (https://doi.org/10.1007/978-3-319-13467-3)
   noSmallSubgroups := by
+    -- gemini-suggest: To resolve the topology mismatch, define a Homeomorph between the
+    -- product topology and the operator norm topology (via finite-dim norm equivalence)
+    -- and use `IsOpen.preimage` for the NSS neighborhood.
+    -- See `Mathlib.Analysis.Normed.Group.Basic` for norm equivalence.
     sorry
     -- SORRY STATUS: No small subgroups for SU(n) (matrix groups)
     -- DIFFICULTY: Hard (was Medium, upgraded after session 106 attempt)
@@ -1702,6 +1712,8 @@ instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
     Axiomatized as an opaque type with postulated structure. The 14-dimensional
     compact simple Lie group corresponding to the Dynkin diagram G₂. -/
 axiom G₂ : Type
+-- gemini-suggest: Consider constructing G2 as `Mathlib.Algebra.Lie.SerreConstruction`
+-- for the G2 Cartan matrix, or use `Mathlib.Algebra.Octonion.AutomorphismGroup`.
 
 /-- G2 has a topology (axiomatized). As a 14-dimensional compact manifold,
     G₂ carries a natural topology from its embedding in GL(7,ℝ). -/
@@ -1732,6 +1744,8 @@ attribute [instance] instCompactSimpleLieGroupG₂
     Axiomatized as an opaque type with postulated structure. The 248-dimensional
     compact simple Lie group corresponding to the Dynkin diagram E₈. -/
 axiom E₈ : Type
+-- gemini-suggest: Construct E8 using the Serre construction from `Mathlib.Algebra.Lie.SerreConstruction`
+-- for the E8 Cartan matrix. This would provide the Lie algebra; the group would follow from exp.
 
 /-- E8 has a topology (axiomatized). As a 248-dimensional compact manifold,
     E₈ carries a natural topology. -/

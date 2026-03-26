@@ -3922,7 +3922,7 @@ function renderSysmetricsWidget() {
   // Row accent colors — one hue family per row for visual cohesion
   // Hardcode #a28de8 instead of var(--blue) because inline SVG stroke
   // attributes don't always resolve CSS custom properties
-  var C = '#a28de8';   // CPU row
+  var C = '#9f87e7';   // CPU row
   var M = 'var(--green)';  // Memory row
   var IO = 'var(--text3)'; // I/O row
 
@@ -3939,7 +3939,7 @@ function renderSysmetricsWidget() {
       var r, g, b;
       if (pct > 80)      { r = 226; g = 75;  b = 74; }   // red
       else if (pct > 50) { r = 186; g = 117; b = 23; }   // amber
-      else               { r = Math.round(100 + pct * 0.6); g = Math.round(80 + pct * 0.6); b = Math.round(160 + pct * 0.7); } // purple scale (#a28de8)
+      else               { r = Math.round(99 + pct * 0.6); g = Math.round(79 + pct * 0.56); b = Math.round(159 + pct * 0.72); } // purple scale (#9f87e7)
       html += '<div class="sysmetrics-core" style="background:rgb(' + r + ',' + g + ',' + b + ')" title="' + pct + '%"></div>';
     });
   }

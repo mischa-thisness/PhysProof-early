@@ -1,8 +1,8 @@
 {
-  "generated": "2026-03-26T14:08:10.908174",
+  "generated": "2026-03-26T15:06:40.068981",
   "stats": {
     "sorry_definitions": 27,
-    "total_downstream_poisoned": 52,
+    "total_downstream_poisoned": 53,
     "critical": 3,
     "high": 0,
     "medium": 14,
@@ -35,8 +35,8 @@
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 567,
       "kind": "def",
-      "direct_users": 14,
-      "downstream_poisoned": 14,
+      "direct_users": 15,
+      "downstream_poisoned": 15,
       "severity": "critical",
       "direct_user_names": [
         "FermionNParticleSpace.instNormedAddCommGroup",
@@ -75,7 +75,7 @@
     {
       "name": "freeScalarField",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 620,
+      "line": 637,
       "kind": "def",
       "direct_users": 4,
       "downstream_poisoned": 4,
@@ -90,7 +90,7 @@
     {
       "name": "instCompactSimpleLieGroupSU",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1592,
+      "line": 1598,
       "kind": "instance",
       "direct_users": 2,
       "downstream_poisoned": 2,
@@ -128,7 +128,7 @@
     {
       "name": "HasDynkinType",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 516,
+      "line": 519,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -248,7 +248,7 @@
     {
       "name": "SOSimple",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1646,
+      "line": 1671,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -278,7 +278,7 @@
     {
       "name": "OS_timeSemigroup",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1016,
+      "line": 1054,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,

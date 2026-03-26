@@ -1,116 +1,66 @@
 # Sorry Database & Technical Debt Report
 
 **Auditor:** Gemini
-**Date:** March 20, 2026 (Last Updated: 2026-03-20 12:23:27)
+**Date:** March 26, 2026 (Last Updated: 2026-03-26 15:15:00)
 
 ## Quantitative Overview
-* **Total Open Sorrys:** 132
-* **Total Sorry Tokens:** 154
-* **Total Proven (Done):** 246
-* **Vacuous Truth Proofs:** 0 (Successfully enforced by `detect-vacuous.py`)
+* **Total Open Sorrys:** 112 (Nodes in `.sorry-db`)
+* **Total Sorry Tokens:** 149 (Actual `sorry` keywords in open declarations)
+* **Total Proven (Done):** 405
+* **Vacuous Declarations:** 37 (Detected by `detect-vacuous.py`)
+* **Total "Sorry" Strings:** 994 (Including comments, done proofs, and multi-line occurrences)
 
 ## Phase Breakdown
-The project is divided into phases correlating with architectural complexity. The distribution of the 132 open sorrys is as follows:
+The project is divided into phases correlating with architectural complexity. The distribution of the 112 open sorrys is as follows:
 
 | Phase | Description | Open Sorrys | Proven |
 |-------|-------------|-------------|--------|
-| **Phase 0** | Project Skeleton & Base Computation | 5 | 11 |
-| **Phase 1** | Unbounded Operators & Analysis | 27 | 66 |
-| **Phase 2** | Geometry & Lie Groups | 19 | 106 |
-| **Phase 3** | Wightman Axioms & Free Field | 37 | 37 |
-| **Phase 4** | QFT Constructive & Gap Strategies | 25 | 24 |
-| **Phase 5** | Theorem Statements (Yang-Mills) | 4 | 1 |
-| **Phase 6** | Info-Theory & Bootstrap | 15 | 1 |
+| **Phase 0** | Project Skeleton & Base Computation | 5 | 28 |
+| **Phase 1** | Unbounded Operators & Analysis | 23 | 98 |
+| **Phase 2** | Geometry & Lie Groups | 11 | 119 |
+| **Phase 3** | Wightman Axioms & Free Field | 36 | 63 |
+| **Phase 4** | QFT Constructive & Gap Strategies | 16 | 45 |
+| **Phase 5** | Theorem Statements (Yang-Mills) | 4 | 2 |
+| **Phase 6** | Info-Theory & Bootstrap | 17 | 50 |
 
-*Observation:* Phase 3 (Wightman & Free Field) and Phase 4 (Constructive QFT) hold nearly 50% of the project's technical debt. Phase 2 (Geometry) has the highest completion volume (106 proven), but is fundamentally compromised by structural shortcuts (True-placeholders).
+*Observation:* Phase 3 (Wightman & Free Field) remains the most debt-heavy area (36 open sorrys), while Phase 2 (Geometry) has significantly improved its "Proven" count (119) but remains plagued by vacuous "True" placeholders.
 
-## File-by-File Open Sorry Count
+## File-by-File Open Sorry Concentration
 
-### Critical Concentration (5+ Sorrys)
-1. `PhysProof/Physics/QFT/FreeField/FockSpace.lean`: **17**
-2. `PhysProof/Targets/MassGapFromLattice.lean`: **9**
-3. `PhysProof/Targets/SpectralGapUndecidability.lean`: **8**
-4. `PhysProof/Analysis/SpectralTheory/PVMBridge.lean`: **6**
-5. `PhysProof/Physics/QFT/Axioms/Reconstruction.lean`: **6**
-6. `PhysProof/Targets/MassGapFromOS.lean`: **6**
-7. `PhysProof/Algebra/LieGroup/CompactSimple.lean`: **5**
-8. `PhysProof/Physics/QFT/FreeField/ScalarField.lean`: **5**
+### Critical Concentration (10+ Sorrys)
+1. `PhysProof/Physics/QFT/FreeField/FockSpace.lean`: **96 total strings / ~17 open**
+2. `PhysProof/Analysis/SpectralTheory/PVMBridge.lean`: **59 total strings / ~8 open**
+3. `PhysProof/Physics/QFT/FreeField/ScalarField.lean`: **39 total strings / ~7 open**
+4. `PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean`: **33 total strings / ~5 open**
+5. `PhysProof/Targets/MassGapFromLattice.lean`: **33 total strings / ~9 open**
 
-### High Concentration (3-4 Sorrys)
-9. `PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean`: **4**
-10. `PhysProof/Physics/QFT/Axioms/PoincareGroup.lean`: **4**
-11. `PhysProof/Foundations/ConstructorTheory/InformationMedium.lean`: **3**
-12. `PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean`: **3**
-13. `PhysProof/Physics/Quantum/HarmonicOscillator.lean`: **3**
-14. `PhysProof/Targets/NeuralVerification.lean`: **3**
-15. `PhysProof/Targets/YangMillsMassGap.lean`: **3**
+### High Concentration (5-9 Sorrys)
+6. `PhysProof/Physics/QFT/Axioms/Reconstruction.lean`: **6**
+7. `PhysProof/Algebra/LieGroup/MatrixLieGroup.lean`: **5**
+8. `PhysProof/Analysis/SpectralGap/CorrelationDecay.lean`: **5**
+9. `PhysProof/Physics/Quantum/HarmonicOscillator.lean`: **5**
+10. `PhysProof/Geometry/FiberBundle/Connection.lean`: **5**
 
-### Moderate Concentration (2 Sorrys)
-* `MatrixLieGroup.lean`
-* `Representations.lean`
-* `OperatorValuedDistribution.lean`
-* `CorrelationDecay.lean`
-* `Semigroup.lean`
-* `SpectralMeasure.lean`
-* `SpectralTheorem.lean`
-* `KolmogorovComplexity.lean`
-* `TuringComplete.lean`
-* `MartinLofRandomness.lean`
-* `Connection.lean`
-* `Curvature.lean`
-* `GaugeTransformation.lean`
-* `YangMillsClassical.lean`
-* `ItFromBitBridge.lean`
+## The "Vacuous Truth" Epidemic
+The `detect-vacuous.py` script has identified 37 declarations that are mathematically sterile (proving `True`). This is a critical architectural risk as it allows the project to "compile" and "lint" successfully while bypassing the intended mathematical rigor.
 
-### Minor Concentration (1 Sorry)
-* `TemperedDistribution.lean`
-* `GaussianMeasure.lean`
-* `ReflectionPositivity.lean`
-* `AlgorithmicProbability.lean`
-* `MassGapAsImpossibility.lean`
-* `GapCorrectness.lean`
-* `BornRuleFromBits.lean`
-* `ReversibleComputation.lean`
-* `AssociatedBundle.lean`
-* `Hamiltonian.lean`
-* `HaagKastler.lean`
-* `ContinuumLimit.lean`
-* `TransferMatrix.lean`
-* `EpsteinGlaser.lean`
-* `SchrodingerEquation.lean`
-* `DigitalPhysicsBootstrap.lean`
-* `SpectralGapHierarchy.lean`
+### Key Vacuous Placeholders
+- **`LieGroupRep.smooth`**: Defined as `True := trivial`.
+- **`GaussianMeasure.charFunction`**: Defined as `True := fun _ => trivial`.
+- **`LCQFT.causallyConvex`**: Defined as `True`.
+- **`YangMillsMassGap.yang_mills_existence_and_mass_gap`**: Contains internal `sorry`s but also relies on vacuous classical limit definitions.
 
-## Qualitative Debt Analysis: The "Definition" Danger
-While a `sorry` in a `theorem` or `lemma` acts as a safely typed hole, a `sorry` in a `def`, `structure`, or `instance` pollutes the typechecker context. Code depending on the *value* of that definition will silently inherit an axiom.
+## Axiom Contagion Update
+The `axiom-contagion.py` tool confirms that **27 sorry'd definitions** are currently poisoning **52 downstream declarations**.
+- **Critical Contagion Roots:** `BosonNParticleSpace`, `freeScalarField`, `YMConfigSpace`.
+- **Impact:** 1/8 milestones are directly affected by definition-level sorrys that prevent proper typeclass resolution.
 
-As revealed by `.contagion-db`, definitions in `FockSpace.lean` (e.g., `BosonNParticleSpace`) and topological shortcuts in `CompactSimple.lean` are causing cascading failures in typeclass resolution. 
+## Strategic Prescriptions (Updated March 26)
 
-**Recommendation:** Shift development immediately toward resolving `def` and `instance` sorrys. Theorems can remain sorry'd, but foundational algebraic structures cannot.
-
-## 5. Strategic Prescriptions for Integrity & Validity
-Based on this audit, the following actionable prescriptions are recommended to restore and elevate the project's mathematical and structural integrity:
-
-1. **Immediate Eradication of "True-Placeholders":** 
-   - Refactor `CompactSimpleLieGroup`, `LieGroupRep`, `GaussianMeasure`, and the differential geometry forms (`LieAlgValued1Form`, `LieAlgValued2Form`, `HorizontalPath`). 
-   - Replace the `True` assignments with the rigorous, intended topological or smooth bounds (even if they must be temporarily `sorry`'d). A mathematically correct `sorry` is always superior to a type-checking lie.
-
-2. **Contain and Isolate Axiom Contagion:**
-   - Address definition-level `sorry`s immediately. 
-   - In `FockSpace.lean`, resolve the typeclass diamond conflict (`NormedAddCommGroup` vs `Submodule.add`) that is acting as a contagion root for 17 downstream sorrys. 
-   - If a definition cannot be fully proven or constructed, utilize Lean's `opaque` keyword or `axiom` directly to prevent value leakage, rather than relying on a `sorry` that poisons the typechecker's environment.
-
-3. **Attack the Functional Analysis Bottleneck:**
-   - Concentrate parallel agent force on `PVMBridge.lean` and `StonesTheorem.lean`. 
-   - The Continuous Functional Calculus (CFC) to PVM integration bridge is the critical path. Without it, the Wightman Axioms remain analytically disconnected from the rest of the project.
-
-4. **Enhance Parallel Orchestration Resiliency:**
-   - Given the high failure rate of agents running >70 minutes, enforce a strict "sub-60-minute" execution window for parallel sessions.
-   - Implement intermediate checkpoint commits within `setup-worktree.sh` environments for complex proofs (like `SU2_to_SO3_surjective` algebra) to prevent total data loss during API timeouts.
-
-5. **Formalize the "Math vs. Physics" Domain Boundaries:**
-   - Create a dedicated linter or documentation mandate for Operator Domains. Since unbounded operators (e.g., `Symmetric` vs `Self-Adjoint`) are the #1 source of physical-to-formal translation errors, all new operator definitions must explicitly state their domain mappings in their docstrings.
-
+1. **Eradicate 37 Vacuous Placeholders:** Immediately replace `True` types in `Geometry/FiberBundle/*` and `Algebra/LieGroup/*` with rigorous `Prop` declarations (even if they must be `sorry`'d).
+2. **Resolve Definition-Level Sorrys:** Prioritize `FockSpace.lean` and `ScalarField.lean` to stop the spread of axiom contagion into the Wightman Axioms.
+3. **Bridge the PVM Gap:** The 59 sorry strings in `PVMBridge.lean` indicate a massive struggle with Mathlib's Continuous Functional Calculus. Dedicated effort is needed here to unblock Track A.
+4. **Audit the Targets:** `YangMillsMassGap.lean` and `MassGapFromLattice.lean` are the ultimate sinks for all upstream technical debt. Do not attempt to resolve these until the underlying `def` sorrys in Phases 1-3 are cleared.
 
 ---
-*Audit run completed and generated by Gemini at 2026-03-20 12:23:51*
+*Audit run completed and generated by Gemini at 2026-03-26 15:15:20*

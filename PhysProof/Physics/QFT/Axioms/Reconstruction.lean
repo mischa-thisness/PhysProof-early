@@ -1280,5 +1280,6 @@ assert_no_sorry timeTranslateOnPositiveTime_zero
 assert_no_sorry timeTranslate_comp_theta
 assert_no_sorry OS_S2_timeTranslation_invariance
 assert_no_sorry OS_contraction_key_reduction
+assert_no_sorry OS_contraction_iteration
 end PhysProof
 -- ============================================================

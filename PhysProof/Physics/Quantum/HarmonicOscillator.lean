@@ -1936,5 +1936,6 @@ assert_no_sorry hermiteFunction_contDiff
 -- assert_no_sorry hermiteFunction_x_product_integrable  -- skip: transitive sorry (gaussian_envelope)
 assert_no_sorry hermiteFunction_gaussian_envelope
 assert_no_sorry hermiteFunction_succ_deriv
+assert_no_sorry summable_sqrt_rpow_div_sqrt_factorial
 end PhysProof
 -- ============================================================

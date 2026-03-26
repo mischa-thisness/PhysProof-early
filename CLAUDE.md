@@ -1116,7 +1116,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-26T14:08:11-06:00 -->
+<!-- Last updated: 2026-03-26T15:06:40-06:00 -->
 
 ## Current Project State
 
@@ -1124,14 +1124,17 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 112
-- Done: 405 (genuine proofs)
+- Open: 114
+- Done: 410 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 112
+- Ready: 114
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `OS_contraction_iteration` — session 106
+- `summable_sqrt_rpow_div_sqrt_factorial` — session 106
+- `yosida_exp_cauchy` — session 106
 - `minkowski_recovers_poincare` — session 105
 - `relative_cauchy_evolution` — session 105
 - `redundancy_scales_linearly` — session 105
@@ -1141,16 +1144,12 @@ Build completed successfully.
 - `transferMatrix_largestEigenvalue` — session 104
 - `transferMatrix_secondEigenvalue` — session 104
 - `yosidaApprox_on_domain` — session 103
-- `DensityOperator.traceRight` — session 103
-- `DensityOperator.traceLeft` — session 103
-- `bennett_reversibility` — session 102
 
 ### Sessions Completed
-       105 sessions
+       106 sessions
 
 ### Next Priority
-1. **SpectralTheorem `resolvent_integralBounded_agree`** — resolvent approach ready, ~100 lines mechanical formalization
-2. **Envariance `schmidt_decomposition_exists`** — all key lemmas proved, ~100-150 lines construction
-3. **Semigroup `yosida_exp_cauchy` + `hille_yosida_reverse`** — exp_contraction proved, Cauchy is next
-4. **TuringComplete `singleStepSimulation` dec case** — template exists, agents hit limits
-5. **HarmonicOscillator leaf sorrys** — `hermiteFunction_deriv_L2_sq` needs IBP + e
+1. **`ib_resolvent_left_inverse`** (SpectralTheorem) — functional calculus left-inverse, ~100 lines mechanical. Then `bounded_integrals_agree_of_represents` follows.
+2. **Fix `hille_yosida` iff statement** — add ‖R(r)‖≤1/r to RHS, then `hille_yosida_reverse` becomes provable.
+3. **`integral_sq_exp_neg_sq`** (HarmonicOscillator) — Gaussian moment ∫x²e^{-x²}=√π/2 via IBP. Unblocks entire chain.
+4. **`dispatchBlock_matching_decBranch`** (TuringComplete) — mechanical tape tracing following inc patte

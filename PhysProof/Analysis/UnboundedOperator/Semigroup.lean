@@ -2567,5 +2567,6 @@ assert_no_sorry C0Semigroup.semigroup_integral_identity
 assert_no_sorry hille_yosida_forward
 assert_no_sorry yosidaApprox_on_domain
 assert_no_sorry yosida_exp_contraction
+assert_no_sorry yosida_exp_cauchy
 end PhysProof
 -- ============================================================

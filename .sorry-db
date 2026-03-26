@@ -1,26 +1,26 @@
 {
-  "generated": "2026-03-26T14:08:10.894930",
+  "generated": "2026-03-26T15:06:40.044742",
   "stats": {
-    "total": 112,
-    "total_sorry_tokens": 149,
-    "done": 405,
+    "total": 114,
+    "total_sorry_tokens": 156,
+    "done": 410,
     "vacuous": 0,
-    "ready": 112,
+    "ready": 114,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 5,
+        "open": 6,
         "done": 28,
-        "open_tokens": 6,
+        "open_tokens": 7,
         "done_tokens": 28
       },
       "1": {
-        "open": 23,
-        "done": 98,
-        "open_tokens": 24,
-        "done_tokens": 98
+        "open": 25,
+        "done": 100,
+        "open_tokens": 26,
+        "done_tokens": 100
       },
       "2": {
         "open": 11,
@@ -29,10 +29,10 @@
         "done_tokens": 119
       },
       "3": {
-        "open": 36,
-        "done": 63,
-        "open_tokens": 66,
-        "done_tokens": 63
+        "open": 35,
+        "done": 66,
+        "open_tokens": 68,
+        "done_tokens": 66
       },
       "4": {
         "open": 16,
@@ -61,7 +61,7 @@
       "8": {
         "open": 7,
         "done": 23,
-        "open_tokens": 7,
+        "open_tokens": 9,
         "done_tokens": 23
       },
       "9": {
@@ -120,7 +120,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 157,
+      "line": 160,
       "name": "theorem liealgebra_simple",
       "kind": "theorem",
       "decl_name": "liealgebra_simple",
@@ -165,7 +165,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 177,
+      "line": 180,
       "name": "theorem killingForm_negative_definite",
       "kind": "theorem",
       "decl_name": "killingForm_negative_definite",
@@ -200,7 +200,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 349,
+      "line": 352,
       "name": "theorem center_finite",
       "kind": "theorem",
       "decl_name": "center_finite",
@@ -269,7 +269,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 516,
+      "line": 519,
       "name": "def HasDynkinType",
       "kind": "def",
       "decl_name": "HasDynkinType",
@@ -304,7 +304,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 529,
+      "line": 535,
       "name": "theorem compact_simple_classification",
       "kind": "theorem",
       "decl_name": "compact_simple_classification",
@@ -339,7 +339,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 570,
+      "line": 576,
       "name": "theorem lieDim_pos",
       "kind": "theorem",
       "decl_name": "lieDim_pos",
@@ -374,7 +374,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 860,
+      "line": 866,
       "name": "theorem givensRotation_orthogonal",
       "kind": "theorem",
       "decl_name": "givensRotation_orthogonal",
@@ -419,7 +419,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 903,
+      "line": 909,
       "name": "theorem givensRotation_det",
       "kind": "theorem",
       "decl_name": "givensRotation_det",
@@ -464,7 +464,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1361,
+      "line": 1367,
       "name": "lemma so_joined_all",
       "kind": "lemma",
       "decl_name": "so_joined_all",
@@ -499,7 +499,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1592,
+      "line": 1598,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -534,7 +534,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1646,
+      "line": 1671,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -569,7 +569,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1744,
+      "line": 1776,
       "name": "theorem SU2_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU2_is_compact_simple",
@@ -604,7 +604,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1747,
+      "line": 1779,
       "name": "theorem SU3_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU3_is_compact_simple",
@@ -3853,16 +3853,16 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1862,
-      "name": "theorem yosida_exp_cauchy",
+      "line": 1861,
+      "name": "theorem exp_diff_bound_of_contraction_commute",
       "kind": "theorem",
-      "decl_name": "yosida_exp_cauchy",
+      "decl_name": "exp_diff_bound_of_contraction_commute",
       "status": "open",
-      "difficulty": "very-hard",
+      "difficulty": "hard",
       "sorry_count": 1,
-      "description": "Strong convergence of Yosida semigroups: for each x \u2208 H and t \u2265 0, the sequence exp(t A_n) x is Cauchy and hence converges.  The proof works in two stages: 1. For x \u2208 D(A): \u2016exp(tA_m)x - exp(tA_n)x\u2016 \u2264",
-      "strategy": "--   For x \u2208 D(A): The key estimate is",
-      "reference": "Pazy, Theorem 1.3.1, step 3",
+      "description": "For contraction-type bounded operators B, C (with \u2016exp(sB)\u2016 \u2264 1 and \u2016exp(sC)\u2016 \u2264 1), \u2016exp(tB)x - exp(tC)x\u2016 \u2264 t \u00b7 \u2016(B-C)x\u2016 when B and C commute.  Uses the fundamental theorem of calculus: define g(s) = ",
+      "strategy": "FTC for g(s) = exp((t-s)B)(exp(sC)x) on [0,t].",
+      "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
         "unbounded_basic"
@@ -3886,7 +3886,73 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1895,
+      "line": 1891,
+      "name": "theorem yosida_exp_diff_bound_on_domain",
+      "kind": "theorem",
+      "decl_name": "yosida_exp_diff_bound_on_domain",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Key estimate for Yosida semigroup convergence: for contraction Yosida semigroups, \u2016exp(tA_m)x - exp(tA_n)x\u2016 \u2264 t \u00b7 \u2016A_m x - A_n x\u2016.  This follows from `exp_diff_bound_of_contraction_commute` once we es",
+      "strategy": "Prove resolvent commutativity from resolvent_identity (already proved),",
+      "reference": "Pazy, Proposition 1.2.5",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "unbounded_basic"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
+      "line": 1935,
+      "name": "theorem yosida_exp_cauchy",
+      "kind": "theorem",
+      "decl_name": "yosida_exp_cauchy",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
+      "description": "Strong convergence of Yosida semigroups: for each x \u2208 H and t \u2265 0, the sequence exp(t A_n) x is Cauchy and hence converges.  The proof works in two stages: 1. For x \u2208 D(A): \u2016exp(tA_m)x - exp(tA_n)x\u2016 \u2264",
+      "strategy": "--   For x \u2208 D(A): The key estimate is",
+      "reference": "Pazy, Theorem 1.3.1, step 3",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "unbounded_basic"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-26T15:04:06.136248",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
+      "line": 2067,
       "name": "theorem hille_yosida_reverse",
       "kind": "theorem",
       "decl_name": "hille_yosida_reverse",
@@ -3919,7 +3985,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1942,
+      "line": 2114,
       "name": "theorem hille_yosida",
       "kind": "theorem",
       "decl_name": "hille_yosida",
@@ -3952,7 +4018,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2217,
+      "line": 2389,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
@@ -4738,15 +4804,15 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 915,
-      "name": "theorem resolvent_integralBounded_agree",
+      "line": 920,
+      "name": "theorem ib_resolvent_left_inverse",
       "kind": "theorem",
-      "decl_name": "resolvent_integralBounded_agree",
+      "decl_name": "ib_resolvent_left_inverse",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "Both PVMs' resolvent integrals agree when both represent the same operator.  The proof: both integralBounded(1/(\u00b7-z)) are left inverses of (T-z) on D(T), both give the same Tx, and (T-z) is surjective",
-      "strategy": "Show E.ib(1/(\u00b7-z)) is a left inverse of (T-z) on D(T):",
+      "description": "Helper: for self-adjoint T and z with Im(z) \u2260 0, the bounded integral E.ib(resolventFun z) acts as a left inverse of (T-z) on D(T).  More precisely: for x \u2208 D(T) with E representing T, E.ib(resolventF",
+      "strategy": "",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -4774,7 +4840,43 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 963,
+      "line": 943,
+      "name": "theorem resolvent_integralBounded_agree",
+      "kind": "theorem",
+      "decl_name": "resolvent_integralBounded_agree",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "Both PVMs' resolvent integrals agree when both represent the same operator.  The proof: both integralBounded(1/(\u00b7-z)) are left inverses of (T-z) on D(T), both give the same Tx, and (T-z) is surjective",
+      "strategy": "Show E.ib(1/(\u00b7-z)) is a left inverse of (T-z) on D(T):",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-26T15:04:06.136340",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1017,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -4810,7 +4912,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1166,
+      "line": 1220,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -4846,7 +4948,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1203,
+      "line": 1257,
       "name": "theorem scalarMeasure_diag_eq_of_represents",
       "kind": "theorem",
       "decl_name": "scalarMeasure_diag_eq_of_represents",
@@ -4882,7 +4984,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1247,
+      "line": 1301,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -4927,7 +5029,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1289,
+      "line": 1343,
       "name": "theorem spectral_theorem",
       "kind": "theorem",
       "decl_name": "spectral_theorem",
@@ -4980,7 +5082,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1587,
+      "line": 1641,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -5025,7 +5127,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1778,
+      "line": 1832,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -5086,7 +5188,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2124,
+      "line": 2178,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -5646,7 +5748,42 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1146,
+      "line": 1203,
+      "name": "theorem exp_diff_quot_norm_le",
+      "kind": "theorem",
+      "decl_name": "exp_diff_quot_norm_le",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "The exponential difference quotient is bounded: |(e^{i\u03b1t}-1)/(it)| \u2264 |\u03b1|.  This is the domination bound for PVM convergence: each spectral integrand (e^{i\u03bbt}-1)/(it) is bounded by |\u03bb|, uniformly in t.",
+      "strategy": "Euler's formula \u2192 norm computation \u2192 2|sin(\u03b8/2)| \u2264 |\u03b8|",
+      "reference": "Standard",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_thm"
+      ],
+      "blocks": [
+        "digital_physics",
+        "ovd",
+        "schrodinger"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1235,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -5681,7 +5818,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1260,
+      "line": 1349,
       "name": "theorem spectralGenerator_restriction",
       "kind": "theorem",
       "decl_name": "spectralGenerator_restriction",
@@ -5716,7 +5853,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1360,
+      "line": 1449,
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
@@ -5751,7 +5888,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1387,
+      "line": 1476,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
@@ -5786,7 +5923,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1605,
+      "line": 1694,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
@@ -5831,7 +5968,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1832,
+      "line": 1921,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -8220,7 +8357,42 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3010,
+      "line": 2792,
+      "name": "theorem dispatchBlock_matching_decBranch",
+      "kind": "theorem",
+      "decl_name": "dispatchBlock_matching_decBranch",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "Executing a matching decBranch dispatch block correctly modifies the tape. The result depends on whether the register is nonzero: - If `regs[r] > 0`: `next_pc = idx + 1`, register `r` decremented - If",
+      "strategy": "Same pattern as dispatchBlock_matching_inc: trace through",
+      "reference": "Follows dispatchBlock_matching_inc proof pattern",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_syntax"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gap_undecidability",
+        "kolmogorov_complexity"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 3211,
       "name": "theorem finalization_preserves_cell0",
       "kind": "theorem",
       "decl_name": "finalization_preserves_cell0",
@@ -8265,7 +8437,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3363,
+      "line": 3564,
       "name": "theorem singleStepSimulation",
       "kind": "theorem",
       "decl_name": "singleStepSimulation",
@@ -8300,7 +8472,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3553,
+      "line": 3908,
       "name": "theorem haltSimulation_of_halt",
       "kind": "theorem",
       "decl_name": "haltSimulation_of_halt",
@@ -8345,7 +8517,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3745,
+      "line": 4100,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -8714,7 +8886,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 543,
+      "line": 583,
       "name": "theorem martin_lof_random_incompressible",
       "kind": "theorem",
       "decl_name": "martin_lof_random_incompressible",
@@ -9046,7 +9218,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 772,
+      "line": 831,
       "name": "theorem strongSubadditivity",
       "kind": "theorem",
       "decl_name": "strongSubadditivity",
@@ -9333,13 +9505,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 567,
+      "line": 640,
       "name": "theorem schmidt_decomposition_exists",
       "kind": "theorem",
       "decl_name": "schmidt_decomposition_exists",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 3,
       "description": "",
       "strategy": "Use the singular value decomposition (SVD).",
       "reference": "Nielsen & Chuang (2000), Theorem 2.7",
@@ -9366,7 +9538,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 634,
+      "line": 725,
       "name": "theorem envariance_equal_coefficients",
       "kind": "theorem",
       "decl_name": "envariance_equal_coefficients",
@@ -9409,7 +9581,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 717,
+      "line": 808,
       "name": "theorem born_rule_from_envariance",
       "kind": "theorem",
       "decl_name": "born_rule_from_envariance",
@@ -9442,7 +9614,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 779,
+      "line": 870,
       "name": "theorem quantum_darwinism_implies_born_rule",
       "kind": "theorem",
       "decl_name": "quantum_darwinism_implies_born_rule",
@@ -13790,7 +13962,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 108,
+      "line": 109,
       "name": "def LocMorphism.comp",
       "kind": "def",
       "decl_name": "LocMorphism.comp",
@@ -13834,7 +14006,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 183,
+      "line": 184,
       "name": "theorem haagKastler_is_lcqft_on_minkowski",
       "kind": "theorem",
       "decl_name": "haagKastler_is_lcqft_on_minkowski",
@@ -13868,7 +14040,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 206,
+      "line": 207,
       "name": "theorem relative_cauchy_evolution",
       "kind": "theorem",
       "decl_name": "relative_cauchy_evolution",
@@ -13902,7 +14074,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 222,
+      "line": 223,
       "name": "theorem minkowski_recovers_poincare",
       "kind": "theorem",
       "decl_name": "minkowski_recovers_poincare",
@@ -14424,9 +14596,9 @@
       "name": "theorem OS_contraction_iteration",
       "kind": "theorem",
       "decl_name": "OS_contraction_iteration",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**Generalized iteration bound**: iterated Cauchy-Schwarz gives `osForm(T_\u03c4 f, T_\u03c4 f)^{2^n} \u2264 osForm(f,f)^{2^n - 1} * osForm(T_{2^n \u03c4} f, T_{2^n \u03c4} f)`.  For n=1, this is exactly `OS_contraction_sq_le`",
       "strategy": "Induction on n.",
       "reference": "Glimm & Jaffe, Quantum Physics, Ch. 6",
@@ -14440,7 +14612,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-26T15:04:06.137733",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -14455,7 +14627,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 993,
+      "line": 1031,
       "name": "theorem OS_contraction_property",
       "kind": "theorem",
       "decl_name": "OS_contraction_property",
@@ -14490,7 +14662,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1017,
+      "line": 1055,
       "name": "def OS_timeSemigroup",
       "kind": "def",
       "decl_name": "OS_timeSemigroup",
@@ -14525,7 +14697,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1052,
+      "line": 1090,
       "name": "theorem OS_timeSemigroup_c0",
       "kind": "theorem",
       "decl_name": "OS_timeSemigroup_c0",
@@ -14560,7 +14732,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1082,
+      "line": 1120,
       "name": "def OS_Hamiltonian",
       "kind": "def",
       "decl_name": "OS_Hamiltonian",
@@ -14605,7 +14777,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1115,
+      "line": 1153,
       "name": "theorem OS_reconstruction",
       "kind": "theorem",
       "decl_name": "OS_reconstruction",
@@ -14640,7 +14812,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1155,
+      "line": 1193,
       "name": "theorem OS_massGap_implies_Wightman_massGap",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap",
@@ -14675,7 +14847,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1177,
+      "line": 1215,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -14710,7 +14882,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1210,
+      "line": 1248,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -16872,7 +17044,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1974,
+      "line": 2079,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -16904,7 +17076,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2012,
+      "line": 2117,
       "name": "theorem pauli_exclusion",
       "kind": "theorem",
       "decl_name": "pauli_exclusion",
@@ -16946,7 +17118,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 242,
+      "line": 253,
       "name": "def massShellMeasure",
       "kind": "def",
       "decl_name": "massShellMeasure",
@@ -16980,7 +17152,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 441,
+      "line": 452,
       "name": "theorem massShellEmbed_hasTemperateGrowth",
       "kind": "theorem",
       "decl_name": "massShellEmbed_hasTemperateGrowth",
@@ -17024,7 +17196,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 514,
+      "line": 525,
       "name": "def OneParticleSpace",
       "kind": "def",
       "decl_name": "OneParticleSpace",
@@ -17068,7 +17240,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 568,
+      "line": 585,
       "name": "theorem massShellRestrictionFn_memLp",
       "kind": "theorem",
       "decl_name": "massShellRestrictionFn_memLp",
@@ -17102,7 +17274,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 587,
+      "line": 604,
       "name": "def massShellRestriction",
       "kind": "def",
       "decl_name": "massShellRestriction",
@@ -17146,13 +17318,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 620,
+      "line": 637,
       "name": "def freeScalarField",
       "kind": "def",
       "decl_name": "freeScalarField",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 11,
+      "sorry_count": 14,
       "description": "The free scalar field operator \u03c6(f) = a(f\u0303) + a\u2020(conj f\u0303).  \u03c6(f) maps n-particle states to superpositions of (n\u22121)- and (n+1)-particle states.",
       "strategy": "Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS construction for state representations or OS reconstruction for Euclidean fields.",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -17180,13 +17352,47 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 745,
+      "line": 783,
+      "name": "theorem massShellRestriction_nonzero",
+      "kind": "theorem",
+      "decl_name": "massShellRestriction_nonzero",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "There exists a Schwartz test function whose mass shell restriction is nonzero.  This is physically obvious: the Fourier transform of a Schwartz function can be any Schwartz function, and the mass shel",
+      "strategy": "Choose f \u2208 S(\u211d\u2074) with Fourier transform equal to a bump function",
+      "reference": "Reed & Simon Vol. II, \u00a7X.7; Folland QFT \u00a74.3",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "fock",
+        "wightman"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 826,
       "name": "theorem freeScalarField_isWightman",
       "kind": "theorem",
       "decl_name": "freeScalarField_isWightman",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "--   1. Choose f \u2208 S(\u211d\u2074) with Fourier transform supported near the mass shell",
       "reference": "Reed & Simon Vol. II, \u00a7X.7; Glimm & Jaffe Ch. 3",
@@ -17199,7 +17405,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-26T15:04:06.138172",
       "last_attempt_notes": "Recalibrated: trivial \u2192 very-hard. Must verify all 7 Wightman axioms",
       "tags": [],
       "dummy_model_candidate": null,
@@ -17214,7 +17420,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 760,
+      "line": 956,
       "name": "theorem freeScalarField_massGap",
       "kind": "theorem",
       "decl_name": "freeScalarField_massGap",
@@ -17248,7 +17454,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 796,
+      "line": 992,
       "name": "theorem freeScalarField_twoPoint",
       "kind": "theorem",
       "decl_name": "freeScalarField_twoPoint",
@@ -17862,6 +18068,39 @@
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
       "line": 1558,
+      "name": "theorem integral_sq_exp_neg_sq",
+      "kind": "theorem",
+      "decl_name": "integral_sq_exp_neg_sq",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Helper: the Gaussian second moment \u222b x\u00b2 exp(-x\u00b2) = \u221a\u03c0/2.  Proof by integration by parts: with u=x, dv=x\u00b7exp(-x\u00b2)dx, we get v=-exp(-x\u00b2)/2, so \u222b x\u00b2e^{-x\u00b2} = (1/2)\u222b e^{-x\u00b2} = \u221a\u03c0/2. In Lean, we use Mathli",
+      "strategy": "Use integral_mul_deriv_eq_deriv_mul_of_integrable with u=id, v=-exp(-\u00b7\u00b2)/2.",
+      "reference": "Standard Gaussian integral identity",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "hilbert_qm"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 1576,
       "name": "theorem hermiteFunction_deriv_L2_sq",
       "kind": "theorem",
       "decl_name": "hermiteFunction_deriv_L2_sq",
@@ -17894,7 +18133,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1579,
+      "line": 1602,
       "name": "theorem hermiteFunction_pointwise_bound",
       "kind": "theorem",
       "decl_name": "hermiteFunction_pointwise_bound",
@@ -17927,13 +18166,13 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1632,
+      "line": 1655,
       "name": "theorem summable_sqrt_rpow_div_sqrt_factorial",
       "kind": "theorem",
       "decl_name": "summable_sqrt_rpow_div_sqrt_factorial",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The series \u2211 \u221a(n+1) \u00b7 r^n / \u221a(n!) converges for any r \u2265 0.  Bound: \u221a(n+1) \u2264 n+1 \u2264 2^n, so the series is bounded by (2r)^n/\u221a(n!).",
       "strategy": "\u221a(n+1) \u2264 n+1 \u2264 2^n, then use summable_rpow_div_sqrt_factorial",
       "reference": "",
@@ -17945,7 +18184,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-26T15:04:06.138324",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -17960,7 +18199,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1671,
+      "line": 1717,
       "name": "theorem csInnerSeries_deriv_summable_bound",
       "kind": "theorem",
       "decl_name": "csInnerSeries_deriv_summable_bound",
@@ -17993,7 +18232,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1854,
+      "line": 1900,
       "name": "theorem coherentState_eigenstate",
       "kind": "theorem",
       "decl_name": "coherentState_eigenstate",
@@ -21565,7 +21804,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 4
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -21866,7 +22105,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
@@ -22797,7 +23036,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 4
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
@@ -23403,7 +23642,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
@@ -25175,7 +25414,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 8
+      "sorry_count": 7
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -26176,7 +26415,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "body": "# Free Massive Scalar Field\n\nThe free massive scalar field of mass m > 0 is the simplest non-trivial\nexample of a Wightman quantum field theory. It describes a single species\nof spinless, non-interacting relativistic particle satisfying the\nKlein-Gordon equation (square + m^2) phi = 0.\n\nThis is the first complete QFT construction target: proving it satisfies\nall 7 Wightman axioms would be the first complete Wightman axiom\nverification in any proof assistant. While the result is standard in\ntextbooks, the formalization requires substantial infrastructure: Fock\nspace, mass shell measures, operator-valued distributions, and spectral\nanalysis of the free Hamiltonian.\n\n## Construction pipeline\n\n1. **Mass shell:** Omega_m = {p in R^4 : p_0 = sqrt(|p|^2 + m^2), p_0 > 0}\n   with Lorentz-invariant measure d Omega_m = d^3 p / (2 omega_p).\n\n2. **One-particle space:** h = L^2(Omega_m, d Omega_m) -- square-integrable\n   functions on the mass shell.\n\n3. **Fock space:** F_+(h) = bosonic Fock space over h.\n\n4. **Field operator:** phi(f) = a(f_tilde) + a^dagger(f_tilde) where\n   f_tilde is the Fourier transform of f restricted to the mass shell.\n   This is the Segal quantization of the classical field.\n\n5. **Hamiltonian:** H = integral omega_p a^dagger(p) a(p) d^3p / (2 pi)^3.\n   Spectrum: sigma(H) = {0} union [m, infinity). Mass gap = m.\n\n## Main theorems (all sorry'd)\n\n- `freeScalarField`           : WightmanTheory construction\n- `freeScalarField_massGap`   : the mass gap equals m\n- `freeScalarField_twoPoint`  : 2-point function = Pauli-Jordan propagator\n\n## Sorry status\n\nOne-particle space instances (NormedAddCommGroup, InnerProductSpace, CompleteSpace)\nare proved via Mathlib's L\u00b2 instances. The freeScalarField structure has domain_dense,\nvacuum_in_domain, and locality proved. The remaining sorry'd fields\n(separable, poincareRep, vacuum_invariant, energyMomentumOp, spectralCondition)\nrequire Fock space and Poincare infrastructure not yet built.\n\n### On-shell energy infrastructure (SORRY-FREE)\n\nThe on-shell energy \u03c9_p = \u221a(\u2016p\u2016\u00b2 + m\u00b2) has comprehensive proved properties:\n- `onShellEnergy_pos` \u2014 \u03c9_p > 0 for all p\n- `onShellEnergy_sq` \u2014 \u03c9_p\u00b2 = \u2016p\u2016\u00b2 + m\u00b2 (mass shell relation)\n- `onShellEnergy_ge_mass` \u2014 \u03c9_p \u2265 m (key for mass gap)\n- `onShellEnergy_zero` \u2014 \u03c9_0 = m (rest mass)\n- `onShellEnergy_eq_mass_iff` \u2014 \u03c9_p = m \u2194 p = 0 (characterizes rest frame)\n- `onShellEnergy_contDiff` \u2014 C^\u221e smoothness\n- `onShellEnergy_hasTemperateGrowth` \u2014 polynomial bounds on derivatives\n- `multiParticle_energy_bound` \u2014 \u2211\u03c9(p\u1d62) \u2265 nm (n-particle energy bound)\n\n### Segal field operator (defined, sorry-free)\n\n- `segalFieldFn` \u2014 the Segal field \u03c6(f)(\u03a8) = a(f\u0303)+a\u2020(star f\u0303) as a plain function\n  on Fock space. To be promoted to fieldMap once creation/annihilation linearity is proved.\n\n### Mass shell measure infrastructure (SORRY-FREE)\n\n- `massShellMeasure` \u2014 d\u03a9_m = d\u00b3p / (2\u03c9_p)\n- `massShellDensity_pos` \u2014 1/(2\u03c9_p) > 0\n- `massShellDensity_le` \u2014 1/(2\u03c9_p) \u2264 1/(2m)\n- `massShellMeasure_le_smul_volume` \u2014 d\u03a9_m \u2264 (1/(2m)) \u00b7 d\u00b3p\n- `massShellMeasure_sigmaFinite` \u2014 sigma-finiteness\n- `massShellMeasure_hasTemperateGrowth` \u2014 temperate growth\n\n### Mass shell restriction infrastructure (SORRY-FREE)\n\n- `toComplexSchwartz` \u2014 embeds real Schwartz S(R^4,R) into complex S(R^4,C)\n- `massShellEmbed` \u2014 the mass shell embedding p -> (omega_p, p1, p2, p3)\n- `massShellEmbed_continuous` \u2014 continuity of the embedding\n- `massShellEmbed_contDiff` \u2014 smoothness (C^inf) of the embedding\n- `massShellEmbed_norm_le` \u2014 upper bound: \u2016embed(p)\u2016 \u2264 m + 2\u2016p\u2016\n- `massShellEmbed_norm_ge` \u2014 lower bound: \u2016p\u2016 \u2264 \u2016embed(p)\u2016\n- `massShellEmbed_polynomialBound` \u2014 \u2016p\u2016 \u2264 (1+\u2016embed(p)\u2016)^1\n- `massShellEmbed_hasTemperateGrowth` \u2014 temperate growth\n- `massShellRestrictionFn` \u2014 the concrete function (Fourier transform on mass shell)\n- `massShellRestrictionFn_continuous` \u2014 continuity\n- `massShellRestrictionSchwartz` \u2014 the restriction as a Schwartz map on R^3 (via compCLM)\n- `massShellRestrictionSchwartz_eq` \u2014 agrees with massShellRestrictionFn\n- `massShellRestrictionFn_memLp` \u2014 L\u00b2 membership\n- `massShellRestriction` \u2014 the mass shell restriction as an L\u00b2 element",
+      "body": "# Free Massive Scalar Field\n\nThe free massive scalar field of mass m > 0 is the simplest non-trivial\nexample of a Wightman quantum field theory. It describes a single species\nof spinless, non-interacting relativistic particle satisfying the\nKlein-Gordon equation (square + m^2) phi = 0.\n\nThis is the first complete QFT construction target: proving it satisfies\nall 7 Wightman axioms would be the first complete Wightman axiom\nverification in any proof assistant. While the result is standard in\ntextbooks, the formalization requires substantial infrastructure: Fock\nspace, mass shell measures, operator-valued distributions, and spectral\nanalysis of the free Hamiltonian.\n\n## Construction pipeline\n\n1. **Mass shell:** Omega_m = {p in R^4 : p_0 = sqrt(|p|^2 + m^2), p_0 > 0}\n   with Lorentz-invariant measure d Omega_m = d^3 p / (2 omega_p).\n\n2. **One-particle space:** h = L^2(Omega_m, d Omega_m) -- square-integrable\n   functions on the mass shell.\n\n3. **Fock space:** F_+(h) = bosonic Fock space over h.\n\n4. **Field operator:** phi(f) = a(f_tilde) + a^dagger(f_tilde) where\n   f_tilde is the Fourier transform of f restricted to the mass shell.\n   This is the Segal quantization of the classical field.\n\n5. **Hamiltonian:** H = integral omega_p a^dagger(p) a(p) d^3p / (2 pi)^3.\n   Spectrum: sigma(H) = {0} union [m, infinity). Mass gap = m.\n\n## Main theorems\n\n- `freeScalarField`           : WightmanTheory construction (sorry'd fields within)\n- `freeScalarField_isWightman` : PROVED (modulo massShellRestriction_nonzero)\n- `freeScalarField_massGap`   : the mass gap equals m (sorry'd)\n- `freeScalarField_twoPoint`  : 2-point function = Pauli-Jordan propagator (sorry'd)\n\n## Sorry status\n\nOne-particle space instances (NormedAddCommGroup, InnerProductSpace, CompleteSpace)\nare proved via Mathlib's L\u00b2 instances. The freeScalarField structure has domain_dense,\nvacuum_in_domain, and vacuum_norm proved. The fieldMap is now the actual Segal field\n\u03c6(f) = a(f\u0303) + a\u2020(conj f\u0303) (with sorry'd linearity \u2014 map_add'/map_smul' \u2014 blocked by\ncreation/annihilation linearity on full Fock space due to Classical.dec branching).\nThe remaining sorry'd fields (separable, poincareRep, vacuum_invariant,\nenergyMomentumOp, spectralCondition, covariance, locality) require Fock space and\nPoincare infrastructure not yet built.\n\n### On-shell energy infrastructure (SORRY-FREE)\n\nThe on-shell energy \u03c9_p = \u221a(\u2016p\u2016\u00b2 + m\u00b2) has comprehensive proved properties:\n- `onShellEnergy_pos` \u2014 \u03c9_p > 0 for all p\n- `onShellEnergy_sq` \u2014 \u03c9_p\u00b2 = \u2016p\u2016\u00b2 + m\u00b2 (mass shell relation)\n- `onShellEnergy_ge_mass` \u2014 \u03c9_p \u2265 m (key for mass gap)\n- `onShellEnergy_zero` \u2014 \u03c9_0 = m (rest mass)\n- `onShellEnergy_eq_mass_iff` \u2014 \u03c9_p = m \u2194 p = 0 (characterizes rest frame)\n- `onShellEnergy_contDiff` \u2014 C^\u221e smoothness\n- `onShellEnergy_hasTemperateGrowth` \u2014 polynomial bounds on derivatives\n- `multiParticle_energy_bound` \u2014 \u2211\u03c9(p\u1d62) \u2265 nm (n-particle energy bound)\n\n### Segal field operator (sorry-free function, used in fieldMap)\n\n- `segalFieldFn` \u2014 the Segal field \u03c6(f)(\u03a8) = a(f\u0303)+a\u2020(star f\u0303) as a plain function\n  on Fock space. Now used as the underlying function of fieldMap (with sorry'd linearity).\n- `segalFieldFn_vacuum` \u2014 PROVED: \u03c6(f)|0\u27e9 = a\u2020(conj f\u0303)|0\u27e9 (annihilation kills vacuum).\n\n### Nontriviality (PROVED modulo massShellRestriction_nonzero)\n\n- `massShellRestriction_nonzero` \u2014 \u2203 f, massShellRestriction m hm f \u2260 0 (sorry'd)\n- `freeScalarField_isWightman` \u2014 PROVED: the free scalar field is nontrivial.\n  Uses sector decomposition + ccr_vacuum to show \u03c6(f)\u03a9 \u2260 c\u00b7\u03a9 for nonzero f\u0303.\n\n### Mass shell measure infrastructure (SORRY-FREE)\n\n- `massShellMeasure` \u2014 d\u03a9_m = d\u00b3p / (2\u03c9_p)\n- `massShellDensity_pos` \u2014 1/(2\u03c9_p) > 0\n- `massShellDensity_le` \u2014 1/(2\u03c9_p) \u2264 1/(2m)\n- `massShellMeasure_le_smul_volume` \u2014 d\u03a9_m \u2264 (1/(2m)) \u00b7 d\u00b3p\n- `massShellMeasure_sigmaFinite` \u2014 sigma-finiteness\n- `massShellMeasure_hasTemperateGrowth` \u2014 temperate growth\n\n### Mass shell restriction infrastructure (SORRY-FREE)\n\n- `toComplexSchwartz` \u2014 embeds real Schwartz S(R^4,R) into complex S(R^4,C)\n- `massShellEmbed` \u2014 the mass shell embedding p -> (omega_p, p1, p2, p3)\n- `massShellEmbed_continuous` \u2014 continuity of the embedding\n- `massShellEmbed_contDiff` \u2014 smoothness (C^inf) of the embedding\n- `massShellEmbed_norm_le` \u2014 upper bound: \u2016embed(p)\u2016 \u2264 m + 2\u2016p\u2016\n- `massShellEmbed_norm_ge` \u2014 lower bound: \u2016p\u2016 \u2264 \u2016embed(p)\u2016\n- `massShellEmbed_polynomialBound` \u2014 \u2016p\u2016 \u2264 (1+\u2016embed(p)\u2016)^1\n- `massShellEmbed_hasTemperateGrowth` \u2014 temperate growth\n- `massShellRestrictionFn` \u2014 the concrete function (Fourier transform on mass shell)\n- `massShellRestrictionFn_continuous` \u2014 continuity\n- `massShellRestrictionSchwartz` \u2014 the restriction as a Schwartz map on R^3 (via compCLM)\n- `massShellRestrictionSchwartz_eq` \u2014 agrees with massShellRestrictionFn\n- `massShellRestrictionFn_memLp` \u2014 L\u00b2 membership\n- `massShellRestriction` \u2014 the mass shell restriction as an L\u00b2 element",
       "id": "free_field",
       "label": "Free Scalar Field",
       "phase": 3,
@@ -26244,7 +26483,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 14
+      "sorry_count": 17
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",

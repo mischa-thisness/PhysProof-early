@@ -2211,5 +2211,6 @@ assert_no_sorry norm_tfc_idℂ_eq_of_represents
 -- assert_no_sorry proj_eq_of_represents  -- skip: transitive sorry
 -- assert_no_sorry scalarMeasure_diag_eq_of_represents
 -- skip: transitive sorry (bounded_integrals_agree_of_represents)
+assert_no_sorry resolvent_integralBounded_agree
 end PhysProof
 -- ============================================================
