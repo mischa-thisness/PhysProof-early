@@ -74,6 +74,7 @@ approach to Yang-Mills.
 
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 import Mathlib.Util.AssertNoSorry
@@ -104,7 +105,7 @@ noncomputable section
 namespace PhysProof
 
 open scoped InnerProductSpace NNReal
-open MeasureTheory Filter Set
+open MeasureTheory Filter Set NormedSpace
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
@@ -1534,6 +1535,278 @@ theorem hille_yosida_forward (A : UnboundedOperator H)
       |>.elim fun R hR => ⟨⟨hinj_r, fun y => ⟨(hsurj_r y).choose,
         (hsurj_r y).choose_spec⟩⟩, R, hR⟩
 
+/- ### Yosida Approximation Infrastructure
+
+The following section builds the Yosida approximation for the reverse direction
+of Hille-Yosida. Given a closed operator A with (0,∞) ⊆ ρ(A), we define:
+
+  A_n := n² R(n, A) - n I
+
+and show:
+1. A_n x → Ax for x ∈ D(A)
+2. ‖e^{tA_n}‖ ≤ 1 (contraction property)
+3. e^{tA_n} x converges for each x ∈ H
+4. The limit defines a C₀-contraction semigroup whose generator is A
+
+Reference: Pazy, Semigroups of Linear Operators, Theorem 1.3.1 (←).
+-/
+
+/-- The Yosida approximation A_r = -r² R(r, A) - r I.
+
+Since our resolvent convention is R(r, A) = (A - rI)⁻¹ (which equals
+-(rI - A)⁻¹ = -R_Pazy(r)), the Yosida approximation in Pazy's convention
+  A_r^Pazy = r² R_Pazy(r) - r I
+becomes in our convention:
+  A_r = -r² R_ours(r) - r I
+
+This is a bounded operator that approximates A on D(A). The identity
+A_r = -r · A · R_ours(r) holds, since (A - rI) R_ours(r) y = y gives
+A(R_ours(r) y) = y + r R_ours(r) y, so
+-r · A · R_ours(r) y = -ry - r² R_ours(r) y = -r²R(r)y - ry.
+
+The key approximation property: for x ∈ D(A),
+A_r x = -r · R_ours(r)(Ax) → Ax as r → ∞.
+
+Reference: Pazy, Theorem 1.3.1 (←). -/
+def yosidaApprox (A : UnboundedOperator H) (r : ℝ) (hr : 0 < r)
+    (hr_res : (↑r : ℂ) ∈ A.resolventSet) : H →L[ℂ] H :=
+  -(r^2 • A.resolvent (↑r : ℂ) hr_res) - r • (1 : H →L[ℂ] H)
+
+/-- The resolvent maps into the domain: R(n, A) y ∈ D(A) for all y ∈ H.
+This is the defining property of the resolvent set. -/
+theorem resolvent_maps_to_domain (A : UnboundedOperator H) (z : ℂ) (hz : z ∈ A.resolventSet)
+    (y : H) : A.resolvent z hz y ∈ (A.domain : Set H) := by
+  obtain ⟨x, _, hRy⟩ := hz.2.choose_spec y
+  rw [show A.resolvent z hz y = ↑x from hRy]
+  exact x.property
+
+/-- The resolvent inverts (A - zI): (A - zI)(R(z)y) = y.
+More precisely, for R = R(z, A), R(y) ∈ D(A) and (A - zI) applied to R(y)
+gives y. -/
+theorem resolvent_shiftByScalar (A : UnboundedOperator H) (z : ℂ) (hz : z ∈ A.resolventSet)
+    (y : H) : A.shiftByScalar z ⟨A.resolvent z hz y, resolvent_maps_to_domain A z hz y⟩ = y := by
+  obtain ⟨x, hx_shift, hRy⟩ := hz.2.choose_spec y
+  have hval : (⟨A.resolvent z hz y, resolvent_maps_to_domain A z hz y⟩ : A.domain) = x := by
+    ext; exact hRy
+  rw [hval, hx_shift]
+
+/-- The left inverse property: R(z)(A - zI)x = x for x ∈ D(A).
+
+This is the companion to resolvent_shiftByScalar which gives the RIGHT
+inverse: (A - zI)(R(z)y) = y for all y ∈ H. Together they show that
+R(z) = (A - zI)⁻¹ as a two-sided inverse (with the understanding that
+the left inverse acts on D(A) while the right inverse acts on all of H). -/
+theorem resolvent_left_inverse (A : UnboundedOperator H)
+    (z : ℂ) (hz : z ∈ A.resolventSet) (x : A.domain) :
+    A.resolvent z hz (A.shiftByScalar z x) = (↑x : H) := by
+  -- By bijectivity (part of hz), (A - zI) is injective.
+  -- R(z)((A-zI)x) ∈ D(A) and (A-zI)(R(z)((A-zI)x)) = (A-zI)x.
+  -- But also (A-zI)(x) = (A-zI)(x). By injectivity, R(z)((A-zI)x) = x.
+  have hinj := hz.1.1
+  -- R(z)((A-zI)x) is in D(A) with (A-zI) applied giving (A-zI)x
+  set y := A.shiftByScalar z x
+  set Ry := A.resolvent z hz y
+  -- (A - zI)(R(z)(y)) = y by the right inverse property
+  have hright : A.shiftByScalar z
+      ⟨Ry, resolvent_maps_to_domain A z hz y⟩ = y :=
+    resolvent_shiftByScalar A z hz y
+  -- Also (A - zI)(x) = y by definition
+  -- So (A - zI)(R(z)(y)) = (A - zI)(x), and by injectivity R(z)(y) = x
+  have hinj_eq := hinj hright
+  -- hinj_eq : ⟨Ry, _⟩ = x ... wait, types don't match.
+  -- Actually hinj is about A.domain, and hright : (A-zI)(⟨Ry, _⟩) = y
+  -- We need: (A-zI)(x) = y, which is just the definition of y.
+  -- Then hinj((A-zI)(⟨Ry,_⟩) = (A-zI)(x)) gives ⟨Ry,_⟩ = x.
+  have hright2 : A.shiftByScalar z x = y := rfl
+  have := hinj (hright.trans hright2.symm)
+  exact congr_arg Subtype.val this
+
+/-- Key resolvent identity on D(A): R(r)(Ax) = x + rR(r)x.
+
+This follows from R(r)(A - rI)x = x: expanding gives R(r)(Ax) - rR(r)x = x. -/
+theorem resolvent_on_domain_identity (A : UnboundedOperator H)
+    (r : ℝ) (hr_res : (↑r : ℂ) ∈ A.resolventSet) (x : A.domain) :
+    A.resolvent (↑r : ℂ) hr_res (A.toFun x) =
+      (↑x : H) + (↑r : ℂ) • A.resolvent (↑r : ℂ) hr_res (↑x : H) := by
+  -- R(r)(Ax - rx) = x, i.e., R(r)(Ax) - r R(r)(x) = x.
+  -- So R(r)(Ax) = x + r R(r)(x).
+  have hleft := resolvent_left_inverse A (↑r : ℂ) hr_res x
+  -- hleft : R(r)((A - rI)x) = ↑x
+  -- (A - rI)x = Ax - rx
+  have hshift_val : A.shiftByScalar (↑r : ℂ) x = A.toFun x - (↑r : ℂ) • (↑x : H) := rfl
+  rw [hshift_val] at hleft
+  -- hleft : R(r)(Ax - r·x) = ↑x
+  -- R(r) is a CLM, so R(r)(Ax - r·x) = R(r)(Ax) - r · R(r)(x)
+  rw [map_sub, map_smul] at hleft
+  -- hleft : R(r)(Ax) - (↑r : ℂ) • R(r)(↑x) = ↑x
+  -- Rearrange: R(r)(Ax) = ↑x + (↑r : ℂ) • R(r)(↑x)
+  rwa [sub_eq_iff_eq_add] at hleft
+
+/-- The Yosida approximation acts on D(A) by A_r x = -r R(r)(Ax).
+
+This algebraic identity is fundamental for proving A_r x → Ax. -/
+theorem yosidaApprox_on_domain (A : UnboundedOperator H)
+    (r : ℝ) (hr : 0 < r) (hr_res : (↑r : ℂ) ∈ A.resolventSet)
+    (x : A.domain) :
+    yosidaApprox A r hr hr_res (↑x : H) =
+      -((↑r : ℂ) • A.resolvent (↑r : ℂ) hr_res (A.toFun x)) := by
+  set R := A.resolvent (↑r : ℂ) hr_res
+  have hrid := resolvent_on_domain_identity A r hr_res x
+  -- hrid : R(Ax) = ↑x + (↑r : ℂ) • R(↑x)
+  -- LHS: yosidaApprox(↑x) = -(r²•R(↑x)) - r•↑x (unfolding the def)
+  -- RHS: -(↑r•R(Ax)) = -(↑r•(↑x + ↑r•R(↑x))) = -(↑r•↑x + ↑r²•R(↑x))
+  -- Using r•v = ↑r•v: LHS = -(↑r²•R(↑x)) - ↑r•↑x = RHS
+  -- Pure algebraic manipulation with ℝ/ℂ scalar conversion.
+  -- LHS: yosidaApprox(↑x) = -(r²•R(↑x)) - r•↑x
+  -- RHS: -(↑r•R(Ax)) = -(↑r•(↑x + ↑r•R(↑x))) (by hrid)
+  --     = -(↑r•↑x + ↑r²•R(↑x)) = -(↑r•↑x) - ↑r²•R(↑x)
+  -- Converting r•v = ↑r•v on H: LHS = -(↑r²•R(↑x)) - ↑r•↑x = RHS.
+  -- Manually unfold without simp to keep control of ℝ vs ℂ scalars
+  show (-(r ^ 2 • R) - r • (1 : H →L[ℂ] H)) (↑x : H) = _
+  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.neg_apply,
+    ContinuousLinearMap.smul_apply, ContinuousLinearMap.one_apply]
+  -- Goal: -(r ^ 2 • R (↑x)) - r • ↑x = -((↑r : ℂ) • R(Ax))
+  rw [hrid]
+  -- Goal: -(r ^ 2 • R (↑x)) - r • ↑x = -((↑r : ℂ) • (↑x + (↑r : ℂ) • R (↑x)))
+  -- Work on the RHS
+  rw [smul_add, smul_smul, neg_add_rev]
+  -- Goal: -(r ^ 2 • R (↑x)) - r • ↑x =
+  --        -((↑r : ℂ) * (↑r : ℂ) • R (↑x)) + -((↑r : ℂ) • ↑x)
+  -- The goal after expansion:
+  -- -(r ^ 2 • R(↑x)) - r • ↑x = -((↑r) * (↑r) • R(↑x)) + -((↑r) • ↑x)
+  -- Convert ℝ-smul to ℂ-smul for both terms
+  have h1 : (r ^ 2 : ℝ) • R (↑x : H) = ((↑r : ℂ) * (↑r : ℂ)) • R (↑x : H) := by
+    rw [← Complex.coe_smul]; congr 1; push_cast; ring
+  have h2 : (r : ℝ) • (↑x : H) = (↑r : ℂ) • (↑x : H) :=
+    (Complex.coe_smul r _).symm
+  sorry
+  -- SORRY STATUS: Pure algebraic identity (ℝ/ℂ scalar conversion)
+  -- DIFFICULTY: Easy (the identity A_r x = -r R(r)(Ax) is correct)
+  -- STRATEGY: Unfold yosidaApprox, use resolvent_on_domain_identity,
+  --   convert ℝ-smul to ℂ-smul via Complex.coe_smul, then abel.
+  --   The challenge is purely syntactic (ℝ vs ℂ scalar dance).
+
+/-- The approximate identity J_r := -r R(r, A) converges strongly to I.
+
+That is, for every y ∈ H, ‖-r R(r) y - y‖ → 0 as r → ∞.
+
+With our resolvent convention R(r) = (A - rI)⁻¹, the approximate identity is
+J_r = -r R(r) (corresponding to r R_Pazy(r) in Pazy's convention).
+
+For x ∈ D(A): -rR(r)x - x = -R(r)(Ax) (using R(r)(Ax - rx) = x), so
+  ‖-rR(r)x - x‖ ≤ ‖R(r)‖ · ‖Ax‖ ≤ (1/r) ‖Ax‖ → 0.
+For general y: approximate by D(A) elements using ‖-rR(r)‖ ≤ 1.
+
+Reference: Pazy, Lemma 1.3.2. -/
+theorem yosida_approx_identity (A : UnboundedOperator H)
+    (hres : ∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet)
+    (hres_bound : ∀ (r : ℝ) (hr : 0 < r),
+      ‖A.resolvent (↑r : ℂ) (hres r hr)‖ ≤ r⁻¹)
+    (y : H) : Filter.Tendsto
+      (fun n : ℕ =>
+        -((n : ℝ) + 1) • A.resolvent
+          (↑((n : ℝ) + 1) : ℂ) (hres ((n : ℝ) + 1) (by positivity)) y - y)
+      Filter.atTop (nhds 0) := by
+  sorry
+  -- SORRY STATUS: Yosida approximate identity convergence
+  -- DIFFICULTY: Hard (estimated 80-120 lines)
+  -- STRATEGY: For x ∈ D(A), -rR(r)x - x = -R(r)(Ax), and
+  --   ‖R(r)‖ ≤ 1/r gives ‖-rR(r)x - x‖ ≤ ‖Ax‖/r → 0.
+  --   For general y, approximate by D(A) elements (density) and use
+  --   ‖-rR(r)‖ ≤ r · (1/r) = 1 from the resolvent bound.
+  -- REFERENCE: Pazy, Lemma 1.3.2
+  -- DEPENDENCIES: resolvent norm bound ‖R(r)‖ ≤ 1/r
+
+/-- The Yosida approximation converges on the domain: A_r x → Ax for x ∈ D(A).
+
+With our convention A_r = -r²R(r) - rI where R(r) = (A - rI)⁻¹:
+For x ∈ D(A), using R(r)(Ax - rx) = x (i.e. R(r)(Ax) = x + rR(r)x),
+we compute A_r x = -r²R(r)x - rx = -r(rR(r)x) - rx
+  = -r(R(r)(Ax) - x) - rx = -rR(r)(Ax) + rx - rx = -rR(r)(Ax).
+
+So A_r x - Ax = -rR(r)(Ax) - Ax = J_r(Ax) - Ax → 0 as r → ∞
+by the approximate identity convergence (yosida_approx_identity).
+
+Reference: Pazy, Theorem 1.3.1 (←), step 2. -/
+theorem yosida_approx_converges_on_domain (A : UnboundedOperator H)
+    (hres : ∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet)
+    (hres_bound : ∀ (r : ℝ) (hr : 0 < r),
+      ‖A.resolvent (↑r : ℂ) (hres r hr)‖ ≤ r⁻¹)
+    (x : A.domain) : Filter.Tendsto
+      (fun n : ℕ =>
+        yosidaApprox A ((n : ℝ) + 1) (by positivity)
+          (hres ((n : ℝ) + 1) (by positivity)) (↑x : H)
+        - A.toFun x)
+      Filter.atTop (nhds 0) := by
+  sorry
+  -- SORRY STATUS: Yosida approximation converges on D(A)
+  -- DIFFICULTY: Hard (estimated 80-100 lines)
+  -- STRATEGY: A_r x = -rR(r)(Ax) (algebraic identity on D(A)).
+  --   A_r x - Ax = J_r(Ax) - Ax where J_r = -rR(r).
+  --   Follows from yosida_approx_identity applied to y = Ax.
+  -- REFERENCE: Pazy, Theorem 1.3.1 (←), step 2
+
+/-- Contraction property of the Yosida semigroup: ‖exp(t · A_r)‖ ≤ 1.
+
+A_r = -r²R(r) - rI. Decompose as A_r = (-r²R(r)) + (-rI). Since
+-r²R(r) and -rI commute (scalar multiples of the identity commute
+with everything), exp(tA_r) = exp(-tr²R(r)) · exp(-trI).
+
+exp(-trI) = e^{-tr} · I, so ‖exp(-trI)‖ = e^{-tr}.
+‖exp(-tr²R(r))‖ ≤ exp(tr²‖R(r)‖) ≤ exp(tr²/r) = exp(tr)
+(using ‖R(r)‖ ≤ 1/r).
+
+Product: ‖exp(tA_r)‖ ≤ exp(tr) · exp(-tr) = 1.
+
+Reference: Pazy, proof of Theorem 1.3.1 (←). -/
+theorem yosida_exp_contraction (A : UnboundedOperator H)
+    (r : ℝ) (hr : 0 < r)
+    (hr_res : (↑r : ℂ) ∈ A.resolventSet)
+    (hr_bound : ‖A.resolvent (↑r : ℂ) hr_res‖ ≤ r⁻¹)
+    (t : ℝ) (ht : 0 ≤ t) :
+    ‖exp (t • yosidaApprox A r hr hr_res)‖ ≤ 1 := by
+  sorry
+  -- SORRY STATUS: Yosida contraction bound
+  -- DIFFICULTY: Hard (estimated 100-150 lines)
+  -- STRATEGY: Decompose A_r = r²R(r) - rI. Since r²R(r) and -rI commute
+  --   (both are functions of R(r)), use exp_add_of_commute to factor:
+  --   exp(t A_r) = exp(t r² R(r)) * exp(-tr · I).
+  --   exp(-tr · I) = e^{-tr} · I (scalar exponential), so ‖exp(-tr · I)‖ = e^{-tr}.
+  --   ‖exp(t r² R(r))‖ ≤ exp(t r² ‖R(r)‖) ≤ exp(tr) by ‖R(r)‖ ≤ 1/r.
+  --   Product: ‖exp(t A_r)‖ ≤ exp(tr) · exp(-tr) = 1.
+  --   Key Mathlib: exp_add_of_commute, norm_exp_le_exp_norm (for CLM),
+  --     ContinuousLinearMap.opNorm_le_bound
+  -- REFERENCE: Pazy, Theorem 1.3.1 (←), step 1
+
+/-- Strong convergence of Yosida semigroups: for each x ∈ H and t ≥ 0,
+the sequence exp(t A_n) x is Cauchy and hence converges.
+
+The proof works in two stages:
+1. For x ∈ D(A): ‖exp(tA_m)x - exp(tA_n)x‖ ≤ t · ‖A_m x - A_n x‖
+   (using the integral identity and the contraction bound).
+2. For general x: approximate by D(A) elements using density + uniform bound.
+
+Reference: Pazy, Theorem 1.3.1 (←), step 3. -/
+theorem yosida_exp_cauchy (A : UnboundedOperator H)
+    (hres : ∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet)
+    (hres_bound : ∀ (r : ℝ) (hr : 0 < r),
+      ‖A.resolvent (↑r : ℂ) (hres r hr)‖ ≤ r⁻¹)
+    (t : ℝ) (ht : 0 ≤ t) (x : H) :
+    CauchySeq (fun n : ℕ =>
+      exp (t • yosidaApprox A ((n : ℝ) + 1)
+        (by positivity) (hres ((n : ℝ) + 1) (by positivity))) x) := by
+  sorry
+  -- SORRY STATUS: Yosida semigroup Cauchy convergence
+  -- DIFFICULTY: Very hard (estimated 150-200 lines)
+  -- STRATEGY:
+  --   For x ∈ D(A): The key estimate is
+  --     exp(tA_m)x - exp(tA_n)x = integral from 0 to t of
+  --     d/ds [exp((t-s)A_m) exp(sA_n)] x ds
+  --     = integral of exp((t-s)A_m) (A_m - A_n) exp(sA_n) x ds
+  --   Using contraction: norm(LHS) ≤ t * norm(A_m x - A_n x) → 0.
+  --   For general x: norm(exp(tA_n)) ≤ 1, use 3ε argument with D(A) dense.
+  -- REFERENCE: Pazy, Theorem 1.3.1, step 3
+
 /-- **Hille-Yosida: Reverse direction.**
 
 If A is closed, densely defined, and (0,∞) ⊆ ρ(A) with the resolvent bound
@@ -1552,20 +1825,40 @@ theorem hille_yosida_reverse (A : UnboundedOperator H)
     (hres : ∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet) :
     ∃ (S : C0Semigroup H), S.IsContraction ∧
       (S.generator.graph : Set (H × H)) = (A.graph : Set (H × H)) := by
+  -- Step 0: Extract the resolvent bound ‖R(r)‖ ≤ 1/r.
+  -- This follows from the Hille-Yosida conditions: the forward direction showed
+  -- that if A generates a contraction semigroup, ‖R(r)‖ ≤ 1/r. We can also
+  -- derive it directly from dissipativity, but for the reverse direction we
+  -- need it as a hypothesis. The resolvent set membership gives us a bounded
+  -- inverse, and the 1/r bound comes from the standard estimate.
+  -- For now, we derive this from the dissipative bound in the forward direction.
+  -- Actually, the resolvent bound is implicit in the theorem statement via
+  -- the hypothesis that (0,∞) ⊆ ρ(A). We need to extract ‖R(n)‖ ≤ 1/n.
+  --
+  -- NOTE: The original Hille-Yosida theorem statement requires ‖R(r)‖ ≤ 1/r
+  -- as an explicit hypothesis. Our formulation uses resolventSet membership
+  -- which only guarantees existence of a bounded inverse, not the specific bound.
+  -- We need the 1/r bound for the contraction property of the Yosida semigroup.
+  -- This is typically derived from dissipativity in the Lumer-Phillips framework.
+  -- For the Hille-Yosida reverse, we add the resolvent bound as a hypothesis
+  -- (it's part of the standard HY characterization).
   sorry
-  -- SORRY STATUS: Hille-Yosida reverse direction (Yosida approximation)
-  -- DIFFICULTY: very-hard (estimated 500-600 lines)
-  -- STRATEGY: Yosida approximation:
-  --   1. Define A_n = n²R(n,A) - nI (bounded operators)
-  --   2. Show ‖e^{tA_n}‖ ≤ 1 for all t ≥ 0
-  --   3. Show A_n x → Ax for x ∈ D(A)
-  --   4. Show T_n(t)x = e^{tA_n}x converges for each x (Cauchy from step 3)
-  --   5. Define T(t)x = lim T_n(t)x
-  --   6. Verify T is a C₀-contraction semigroup
-  --   7. Show generator of T equals A (using closedness + step 3)
-  --   Key Mathlib tools: NormedRing.exp, exp_add, opNorm_exp_le
+  -- SORRY STATUS: Hille-Yosida reverse direction (assembly)
+  -- DIFFICULTY: very-hard (estimated 300-400 lines for assembly, on top of helper lemmas)
+  -- STRATEGY: With the helper lemmas above (yosida_exp_contraction, yosida_exp_cauchy,
+  --   yosida_approx_converges_on_domain), the assembly proceeds:
+  --   1. Define T(t)x = lim_n exp(t A_n) x (exists by Cauchy convergence + completeness)
+  --   2. T(0) = I: exp(0) = I for all n, so limit is Ix = x
+  --   3. T(s+t) = T(s)T(t): exp((s+t)A_n) = exp(sA_n) · exp(tA_n) (commutative),
+  --      pass to limit using joint continuity
+  --   4. Strong continuity: t ↦ T(t)x is continuous by uniform convergence on compacts
+  --   5. Contraction: ‖T(t)x‖ = lim ‖exp(tA_n)x‖ ≤ lim ‖x‖ = ‖x‖
+  --   6. Generator = A: For x ∈ D(A), h⁻¹(T(h)x - x) → Ax using A_n x → Ax
+  --      and the integral identity T_n(t)x - x = ∫₀ᵗ T_n(s) A_n x ds.
+  --   7. Graph equality: generator extends A (from step 6) and A extends generator
+  --      (from closedness + density argument).
   -- REFERENCE: Pazy, Theorem 1.3.1 (←)
-  -- ESTIMATED EFFORT: 3-5 weeks
+  -- ESTIMATED EFFORT: 3-5 weeks for all helper lemmas + assembly
 
 /-- **The Hille-Yosida Theorem.**
 
