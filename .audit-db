@@ -1,15 +1,15 @@
 {
-  "generated": "2026-03-25T19:29:16.056602",
+  "generated": "2026-03-25T21:10:05.240718",
   "stats": {
-    "total_findings": 22,
+    "total_findings": 21,
     "critical": 0,
     "high": 0,
     "medium": 5,
     "weak": 0,
     "low": 0,
     "files_audited": 103,
-    "files_with_findings": 14,
-    "files_clean": 89,
+    "files_with_findings": 13,
+    "files_clean": 90,
     "integrity_avg": 90
   },
   "findings": [
@@ -42,7 +42,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1995,
+      "line": 2079,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -54,13 +54,6 @@
       "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
       "line": 208,
       "declaration": "Constructor"
-    },
-    {
-      "reason": "simplified_type",
-      "severity": "medium",
-      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 365,
-      "declaration": "strongSubadditivity"
     },
     {
       "severity": "MEDIUM",

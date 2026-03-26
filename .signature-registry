@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-25T20:55:10.830640",
+  "generated": "2026-03-25T21:10:05.004427",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -7493,70 +7493,70 @@
     },
     "fredkinGate": {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
-      "line": 112,
+      "line": 113,
       "kind": "def",
       "signature": "def fredkinGate : Bool \u00d7 Bool \u00d7 Bool \u2192 Bool \u00d7 Bool \u00d7 Bool | (c, a, b) => if c then (c, b, a) else (c, a, b) /",
       "hash": "d3215b4f9a4fe77c"
     },
     "fredkinGate_bijective": {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
-      "line": 128,
+      "line": 129,
       "kind": "theorem",
       "signature": "theorem fredkinGate_bijective : Function.Bijective fredkinGate := by constructor \u00b7",
       "hash": "497ad265f29d1a75"
     },
     "fredkinGate_involutive": {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
-      "line": 141,
+      "line": 142,
       "kind": "theorem",
       "signature": "theorem fredkinGate_involutive : Function.Involutive fredkinGate := by intro \u27e8c, a, b\u27e9 cases c <;> simp [fredkinGate] /",
       "hash": "3fae33ca014be256"
     },
     "fredkinGate_conservative": {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
-      "line": 151,
+      "line": 152,
       "kind": "theorem",
       "signature": "theorem fredkinGate_conservative (c a b : Bool) : let (c', a', b')",
       "hash": "14aa099aed7e8b60"
     },
     "toffoliGate": {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
-      "line": 171,
+      "line": 172,
       "kind": "def",
       "signature": "def toffoliGate : Bool \u00d7 Bool \u00d7 Bool \u2192 Bool \u00d7 Bool \u00d7 Bool | (a, b, c) => (a, b, xor c (a && b)) /",
       "hash": "fbb58227198a2427"
     },
     "toffoliGate_bijective": {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
-      "line": 175,
+      "line": 176,
       "kind": "theorem",
       "signature": "theorem toffoliGate_bijective : Function.Bijective toffoliGate := by refine \u27e8fun \u27e8a\u2081, b\u2081, c\u2081\u27e9 \u27e8a\u2082, b\u2082, c\u2082\u27e9 h => ?_, fun \u27e8a, b, c\u27e9 => ?_\u27e9 \u00b7 simp only [toffoliGate] at h cases a\u2081 <;> cases a\u2082 <;> cases b\u2081 <;> cases b\u2082 <;> cases c\u2081 <;> cases c\u2082 <;> simp_all \u00b7 exact \u27e8(a, b, xor c (a && b)), by cases a <;> cases b <;> cases c <;> rfl\u27e9 /",
       "hash": "1dfc7b0f49996af6"
     },
     "toffoliGate_involutive": {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
-      "line": 183,
+      "line": 184,
       "kind": "theorem",
       "signature": "theorem toffoliGate_involutive : Function.Involutive toffoliGate := by intro \u27e8a, b, c\u27e9 simp only [toffoliGate] cases a <;> cases b <;> cases c <;> rfl /-! ## Part III: Bennett's Reversibility Theorem Bennett proved in 1973 that any computation can be made reversible: given a Turing machine M computing f(x), there exists a reversible Turing machine M' that also computes f(x), using extra \"history\" tape to record intermediate states. The key construction: 1. Run M forward, recording each step on a",
       "hash": "12151beeb6a69c82"
     },
     "ReversibleMachine": {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
-      "line": 207,
+      "line": 208,
       "kind": "structure",
       "signature": "structure ReversibleMachine (State : Type*) where step : State \u2192 State step_bijective : Function.Bijective step /",
       "hash": "93878802074c5231"
     },
     "bennett_reversibility": {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
-      "line": 237,
+      "line": 238,
       "kind": "theorem",
       "signature": "theorem bennett_reversibility :",
       "hash": "950b1d00a5649f63"
     },
     "unitary_is_reversible": {
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
-      "line": 274,
+      "line": 275,
       "kind": "theorem",
       "signature": "theorem unitary_is_reversible {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (U : H \u2243\u2097\u1d62[\u2102] H) : Function.Bijective U",
       "hash": "8fe9e2c7dd324af9"
