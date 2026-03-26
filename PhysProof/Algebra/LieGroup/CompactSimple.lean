@@ -1626,11 +1626,26 @@ instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
   noSmallSubgroups := by
     sorry
     -- SORRY STATUS: No small subgroups for SU(n) (matrix groups)
-    -- DIFFICULTY: Medium (eigenvalue argument)
-    -- STRATEGY: Show that for ε small enough, if A ∈ SU(n) with ‖A - I‖ < ε, and A^k = I
-    --   for some k, then A = I. Key: eigenvalues of A are on the unit circle, and if close
-    --   to 1, iterating them can't return to 1 unless they ARE 1.
+    -- DIFFICULTY: Hard (was Medium, upgraded after session 106 attempt)
+    -- STRATEGY: IFT on matrix exponential — fully proved in operator norm topology
+    --   (see session 106 journal for complete proof that compiles in standalone file).
+    --   exp has strict derivative Id at 0 (hasStrictFDerivAt_exp_zero), giving a local
+    --   homeomorphism via toOpenPartialHomeomorph. For X ≠ 0 in the source, the
+    --   integer multiples k•X eventually leave the source (‖k•X‖ → ∞), but exp is
+    --   injective on the source, giving a contradiction.
+    -- BLOCKER: SU(n) uses the product topology on Matrix (Fin n) (Fin n) ℂ, but
+    --   the IFT proof needs the operator norm topology (scoped Matrix.Norms.Operator),
+    --   which provides NormedRing. The two topologies agree in finite dimensions but
+    --   Lean treats them as distinct instances. Resolution paths:
+    --   1. Prove NSS directly in the product topology (needs custom arguments since
+    --      the product topology has no NormedRing instance)
+    --   2. Show topology equivalence via finite-dim norm equivalence
+    --      (Mathlib has the abstract statement but transferring instances is nontrivial)
+    --   3. Work entirely in the operator norm scope and prove CompactSimpleLieGroup
+    --      with that topology (but CompactSpace and ConnectedSpace instances differ)
     -- REFERENCE: Montgomery-Zippin, Topological Transformation Groups, Ch. 4
+    -- ATTEMPTS: Session 106 — IFT proof compiles in standalone file with
+    --   `open scoped Matrix.Norms.Operator`, blocked by topology transfer to SU(n)
 
 /-- SO(n) is a topological group: matrix multiplication and transpose
     inversion are continuous in the subspace topology. -/
@@ -1671,10 +1686,13 @@ instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
   noSmallSubgroups := by
     sorry
     -- SORRY STATUS: No small subgroups for SO(n) (matrix groups)
-    -- DIFFICULTY: Medium (same eigenvalue argument as SU(n))
-    -- STRATEGY: Same as SU(n): eigenvalues near 1 on the unit circle can't generate
-    --   nontrivial cyclic subgroups. For SO(n), eigenvalues come in conjugate pairs.
+    -- DIFFICULTY: Hard (was Medium, upgraded after session 106 attempt)
+    -- STRATEGY: Same IFT argument as SU(n), but over ℝ instead of ℂ.
+    --   hasStrictFDerivAt_exp_zero works for NormedAlgebra ℝ (Matrix (Fin n) (Fin n) ℝ).
+    -- BLOCKER: Same topology mismatch as SU(n) — SO(n) uses product topology,
+    --   IFT needs operator norm topology. See SU(n) sorry for resolution paths.
     -- REFERENCE: Montgomery-Zippin, Topological Transformation Groups, Ch. 4
+    -- ATTEMPTS: Session 106 — blocked by same topology issue as SU(n)
 
 /-!
 ### The exceptional groups
