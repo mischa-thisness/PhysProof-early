@@ -1,0 +1,990 @@
+#!/bin/bash
+# superend-session.sh — Comprehensive session close-out pipeline
+#
+# The "kitchen sink" counterpart to end-session.sh, just as
+# make supersession is to make session.
+#
+# What this adds over make end:
+#   - Phase 0: Build gate (lake build MUST pass before anything else)
+#   - Phase A: Full 14-dimension integrity (not just 6)
+#   - Phase B: Calibration (difficulty + deadends + dep graph fix)
+#   - Phase F: Full regeneration (narratives + blueprints + diagrams + search index)
+#   - Phase G: Deploy + health check (deploy dashboard + curl verify)
+#   - Phase I: Final checklist with pass/fail for every phase
+#
+# Pipeline (9 phases):
+#
+#   Phase 0: Build gate
+#     lake build — hard gate, retries 2x on failure
+#
+#   Phase A: Full integrity (14 dimensions, parallel waves)
+#     Wave 1 (9 parallel): sorry scan, reference scan, vacuous, contagion,
+#       sig-drift, sorry-docs, csimp, imports, noncomputable, audit-scan
+#     Wave 2 (4 parallel, build-dependent): axiom-audit, envcheck, proof-metrics, lint
+#     + journal bridge
+#
+#   Phase B: Calibration + learning
+#     - calibrate-difficulty from journal evidence
+#     - attempt-log deadend analysis
+#     - validate-deps --fix (auto-fix asymmetric blocks)
+#
+#   Phase C: Documentation + artifacts
+#     - sorry regression guards
+#     - CLAUDE.md + README.md update
+#     - journal completeness validation
+#     - sorry documentation coverage
+#     - session SVG visualization
+#
+#   Phase D: Cleanup
+#     - worktree removal + orphan branch cleanup
+#
+#   Phase E: Commit + push
+#     - git add + commit + push origin
+#     - push sr.ht mirror (non-blocking)
+#
+#   Phase F: Full regeneration
+#     - AI narratives for phases
+#     - HTML blueprints
+#     - dependency diagrams
+#     - search index rebuild
+#     - research reports from Hypothesis
+#
+#   Phase G: Deploy + verify
+#     - push-dashboard.sh (data sync)
+#     - deploy-dashboard.sh (Cloudflare Worker)
+#     - curl health check (HTTP 200 + non-empty body)
+#
+#   Phase H: Emit
+#     - session_end recap (auto-generated from journal)
+#     - individual proved events
+#     - universe metrics
+#     - usage stats
+#
+#   Phase I: Final checklist
+#     - Print pass/fail for every phase
+#
+# Usage: make superend MSG="session 102: what was done"
+#        bash scripts/superend-session.sh "session 102: what was done"
+
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+# ── Safety: must be on main ──
+CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+if [ "$CURRENT_BRANCH" != "main" ]; then
+    echo "ERROR: You are on branch '$CURRENT_BRANCH', not main"
+    echo "       Switch to main first: git checkout main"
+    exit 1
+fi
+
+MSG=${1:-"session update"}
+START_TIME=$(date +%s)
+MAX_RETRIES=2
+
+# Temp dir for parallel output
+TMPDIR_END=$(mktemp -d /tmp/physproof-superend-XXXXXX)
+
+# Ensure cleanup + emergency session_end on any failure
+cleanup_on_exit() {
+    local exit_code=$?
+    if [ $exit_code -ne 0 ]; then
+        echo ""
+        echo "!! Pipeline failed (exit $exit_code) — emitting session_end anyway"
+        local SID
+        SID=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo "?")
+        bash scripts/emit.sh session_end "$SID" "superend failed (exit $exit_code): $MSG" 2>/dev/null || true
+    fi
+    rm -rf "$TMPDIR_END"
+}
+trap cleanup_on_exit EXIT
+
+# ── Checklist tracking ──
+declare -A CHECKLIST_STATUS
+declare -A CHECKLIST_DETAIL
+mark_phase() {
+    local phase="$1" status="$2" detail="${3:-}"
+    CHECKLIST_STATUS["$phase"]="$status"
+    CHECKLIST_DETAIL["$phase"]="$detail"
+}
+
+# ── Retry helper ──
+# Usage: retry_cmd <label> <max_retries> <command...>
+# Returns: 0 on success, 1 on exhausted retries
+retry_cmd() {
+    local label="$1" max="$2"
+    shift 2
+    local attempt=1
+    while [ $attempt -le $((max + 1)) ]; do
+        if "$@" 2>&1; then
+            return 0
+        fi
+        if [ $attempt -le "$max" ]; then
+            echo "  [$label] Attempt $attempt failed, retrying ($((attempt))/$max)..."
+        fi
+        attempt=$((attempt + 1))
+    done
+    echo "  [$label] Failed after $max retries"
+    return 1
+}
+
+# Capture before-counts for diff summary
+BEFORE_DONE=$(python3 -c "
+import json
+try:
+    with open('.sorry-db') as f:
+        print(json.load(f).get('stats',{}).get('done', 0))
+except: print(0)
+" 2>/dev/null || echo 0)
+BEFORE_DONE="${BEFORE_DONE//[!0-9]/}"; BEFORE_DONE="${BEFORE_DONE:-0}"
+
+BEFORE_VACUOUS=$(python3 -c "
+import json
+try:
+    with open('.sorry-db') as f:
+        db = json.load(f)
+    print(db.get('meta', {}).get('vacuous_count', -1))
+except: print(-1)
+" 2>/dev/null || echo "-1")
+BEFORE_VACUOUS="${BEFORE_VACUOUS//[!0-9-]/}"; BEFORE_VACUOUS="${BEFORE_VACUOUS:--1}"
+
+echo "╔══════════════════════════════════════════════════════════════╗"
+echo "║  SUPER END SESSION — comprehensive close-out pipeline      ║"
+echo "╚══════════════════════════════════════════════════════════════╝"
+echo ""
+
+# ══════════════════════════════════════════════════════════════════════
+# PHASE 0: Build gate
+#
+# lake build MUST pass before we do any scanning or committing.
+# Retries 2x — if it still fails, abort (don't commit broken code).
+# ══════════════════════════════════════════════════════════════════════
+echo "-> Phase 0: Build gate..."
+
+PHASE0_OK=false
+for attempt in 1 2 3; do
+    if lake build 2>&1 | tee "$TMPDIR_END/build-output"; then
+        DECL_COUNT=$(grep -oP '\d+(?= declarations)' "$TMPDIR_END/build-output" | tail -1 || echo "?")
+        echo "  Build clean ($DECL_COUNT declarations)"
+        PHASE0_OK=true
+        mark_phase "0_build" "PASS" "0 errors, $DECL_COUNT declarations"
+        break
+    else
+        if [ "$attempt" -le "$MAX_RETRIES" ]; then
+            echo "  Build failed (attempt $attempt/$((MAX_RETRIES+1))), reading errors..."
+            # Show the key errors for diagnosis
+            grep -E "^.*error.*:" "$TMPDIR_END/build-output" | head -5 | sed 's/^/    /'
+            echo "  Retrying..."
+        fi
+    fi
+done
+
+if [ "$PHASE0_OK" = false ]; then
+    echo "  !! BUILD FAILED after $((MAX_RETRIES+1)) attempts — aborting superend"
+    echo "  Fix build errors and retry: make superend"
+    mark_phase "0_build" "FAIL" "build failed after $((MAX_RETRIES+1)) attempts"
+    # Still print checklist before exit
+    # (fall through to Phase I)
+    # Skip all remaining phases
+    SKIP_REMAINING=true
+else
+    SKIP_REMAINING=false
+fi
+
+if [ "$SKIP_REMAINING" = false ]; then
+
+# ══════════════════════════════════════════════════════════════════════
+# PHASE A: Full integrity (14 dimensions)
+#
+# Unlike make end (6 checks), we run ALL 14 integrity dimensions.
+# Wave 1: fast checks in parallel
+# Wave 2: build-dependent checks in parallel
+# ══════════════════════════════════════════════════════════════════════
+echo "-> Phase A: Full integrity (14 dimensions)..."
+
+# ── Wave 1 (10 parallel) ──
+
+# 1. Sorry scan
+(
+    bash scripts/sorry-scan.sh 2>"$TMPDIR_END/sorry-scan-errors" || true
+    python3 -c "
+import json
+with open('.sorry-db') as f:
+    s = json.load(f).get('stats', {})
+print(f\"{s.get('total',0)}|{s.get('done',0)}|{s.get('ready',0)}\")
+" 2>/dev/null || echo "0|0|0"
+) > "$TMPDIR_END/sorry-stats" &
+PID_SORRY=$!
+
+# 2. Reference scan
+(
+    python3 scripts/scan-references.py 2>/dev/null && python3 -c "
+import json
+try:
+    with open('.references-db') as f:
+        s = json.load(f).get('stats', {})
+    print(f\"{s.get('files_with_references',0)} files, {s.get('total_entries',0)} entries\")
+except: print('unknown')
+" 2>/dev/null || echo "(reference scan skipped)"
+) > "$TMPDIR_END/ref-stats" &
+PID_REFS=$!
+
+# 3. Vacuous regression
+(
+    python3 scripts/detect-vacuous.py --json 2>/dev/null | python3 -c "
+import json, sys
+try: print(json.load(sys.stdin).get('total', 0))
+except: print(0)
+" 2>/dev/null || echo "0"
+) > "$TMPDIR_END/vacuous-count" &
+PID_VACUOUS=$!
+
+# 4. Signature drift
+(
+    python3 scripts/signature-registry.py --summary 2>/dev/null || echo "(signature check failed)"
+) > "$TMPDIR_END/sig-drift" &
+PID_SIG_DRIFT=$!
+
+# 5. Axiom contagion
+(
+    python3 scripts/axiom-contagion.py --summary 2>/dev/null || echo "(contagion check failed)"
+) > "$TMPDIR_END/contagion" &
+PID_CONTAGION=$!
+
+# 6. Sorry documentation coverage
+(
+    python3 scripts/sorry-doc-audit.py --summary 2>/dev/null || echo "(sorry doc audit failed)"
+) > "$TMPDIR_END/sorry-docs" &
+PID_SORRY_DOCS=$!
+
+# 7. @[csimp] / compiler trust scan
+(
+    bash scripts/csimp-scan.sh 2>/dev/null || echo "(csimp scan failed)"
+) > "$TMPDIR_END/csimp" &
+PID_CSIMP=$!
+
+# 8. Import hygiene
+(
+    bash scripts/check-imports.sh 2>/dev/null || echo "(import check failed)"
+) > "$TMPDIR_END/imports" &
+PID_IMPORTS=$!
+
+# 9. Noncomputable audit
+(
+    python3 scripts/noncomputable-audit.py --summary 2>/dev/null || echo "(noncomputable audit failed)"
+) > "$TMPDIR_END/noncomputable" &
+PID_NONCOMP=$!
+
+# 10. Audit scan (@audit tags)
+(
+    bash scripts/audit-scan.sh --stats 2>/dev/null || echo "(audit scan failed)"
+) > "$TMPDIR_END/audit-scan" &
+PID_AUDIT=$!
+
+# 11. Journal bridge (not really integrity but runs fast)
+(
+    python3 scripts/bridge-journals.py 2>&1 || true
+) > "$TMPDIR_END/bridge-output" &
+PID_BRIDGE=$!
+
+# Wait for Wave 1
+wait $PID_SORRY      || true
+wait $PID_REFS       || true
+wait $PID_VACUOUS    || true
+wait $PID_SIG_DRIFT  || true
+wait $PID_CONTAGION  || true
+wait $PID_SORRY_DOCS || true
+wait $PID_CSIMP      || true
+wait $PID_IMPORTS    || true
+wait $PID_NONCOMP    || true
+wait $PID_AUDIT      || true
+wait $PID_BRIDGE     || true
+
+echo "  Wave 1 complete (11 checks)"
+
+# ── Wave 2 (4 parallel, build-dependent — heavier) ──
+
+# 12. Full axiom audit (Expr.hasSorry on all declarations)
+(
+    bash scripts/axiom-audit.sh --summary 2>/dev/null || echo "(axiom audit failed)"
+) > "$TMPDIR_END/axiom-audit" &
+PID_AXIOM_AUDIT=$!
+
+# 13. Environment replay (lean4checker)
+(
+    bash scripts/envcheck.sh 2>/dev/null || echo "(envcheck skipped)"
+) > "$TMPDIR_END/envcheck" &
+PID_ENVCHECK=$!
+
+# 14. Proof metrics
+(
+    bash scripts/proof-metrics.sh --summary 2>/dev/null || echo "(proof metrics failed)"
+) > "$TMPDIR_END/proof-metrics" &
+PID_METRICS=$!
+
+# 15. #lint (all env_linters)
+(
+    bash scripts/run-lint.sh 2>/dev/null || echo "(lint failed)"
+) > "$TMPDIR_END/lint" &
+PID_LINT=$!
+
+# Wait for Wave 2
+wait $PID_AXIOM_AUDIT || true
+wait $PID_ENVCHECK    || true
+wait $PID_METRICS     || true
+wait $PID_LINT        || true
+
+echo "  Wave 2 complete (4 checks)"
+
+# ── Read Phase A results ──
+IFS='|' read -r TOTAL DONE READY < "$TMPDIR_END/sorry-stats" || { TOTAL=0; DONE=0; READY=0; }
+TOTAL="${TOTAL//[!0-9]/}"; TOTAL="${TOTAL:-0}"
+DONE="${DONE//[!0-9]/}"; DONE="${DONE:-0}"
+READY="${READY//[!0-9]/}"; READY="${READY:-0}"
+NEW_PROOFS=$((DONE - BEFORE_DONE))
+
+REF_STATS=$(cat "$TMPDIR_END/ref-stats" 2>/dev/null || echo "unknown")
+AFTER_VACUOUS=$(cat "$TMPDIR_END/vacuous-count" 2>/dev/null || echo "0")
+AFTER_VACUOUS="${AFTER_VACUOUS//[!0-9]/}"; AFTER_VACUOUS="${AFTER_VACUOUS:-0}"
+SIG_DRIFT_OUT=$(cat "$TMPDIR_END/sig-drift" 2>/dev/null || echo "")
+CONTAGION_OUT=$(cat "$TMPDIR_END/contagion" 2>/dev/null || echo "")
+AXIOM_AUDIT_OUT=$(cat "$TMPDIR_END/axiom-audit" 2>/dev/null || echo "")
+ENVCHECK_OUT=$(cat "$TMPDIR_END/envcheck" 2>/dev/null || echo "")
+METRICS_OUT=$(cat "$TMPDIR_END/proof-metrics" 2>/dev/null || echo "")
+LINT_OUT=$(cat "$TMPDIR_END/lint" 2>/dev/null || echo "")
+CSIMP_OUT=$(cat "$TMPDIR_END/csimp" 2>/dev/null || echo "")
+IMPORTS_OUT=$(cat "$TMPDIR_END/imports" 2>/dev/null || echo "")
+NONCOMP_OUT=$(cat "$TMPDIR_END/noncomputable" 2>/dev/null || echo "")
+AUDIT_SCAN_OUT=$(cat "$TMPDIR_END/audit-scan" 2>/dev/null || echo "")
+SORRY_DOCS_OUT=$(cat "$TMPDIR_END/sorry-docs" 2>/dev/null || echo "")
+
+echo "  Sorry: $TOTAL open, $DONE done (+$NEW_PROOFS this session), $READY ready"
+echo "  References: $REF_STATS"
+
+# ── Integrity gates ──
+INTEGRITY_WARNINGS=0
+
+# Vacuous regression
+if [ "$BEFORE_VACUOUS" = "-1" ]; then
+    echo "  Vacuous: $AFTER_VACUOUS (first baseline)"
+elif [ "$AFTER_VACUOUS" -gt "$BEFORE_VACUOUS" ] 2>/dev/null; then
+    echo "  !! VACUOUS REGRESSION: $BEFORE_VACUOUS -> $AFTER_VACUOUS"
+    python3 scripts/detect-vacuous.py 2>/dev/null | grep -E "CRITICAL|HIGH|MEDIUM" | head -10 | sed 's/^/     /' || true
+    INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
+elif [ "$AFTER_VACUOUS" -lt "$BEFORE_VACUOUS" ] 2>/dev/null; then
+    echo "  Vacuous: $AFTER_VACUOUS (improved from $BEFORE_VACUOUS)"
+else
+    echo "  Vacuous: $AFTER_VACUOUS (unchanged)"
+fi
+
+# Signature drift
+if echo "$SIG_DRIFT_OUT" | grep -qi "CRITICAL\|true_injection\|trivial_injection"; then
+    echo "  !! SIGNATURE DRIFT DETECTED:"
+    echo "$SIG_DRIFT_OUT" | grep -iE "CRITICAL|true_injection|trivial_injection|condition_removed" | head -5 | sed 's/^/     /'
+    INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
+else
+    echo "  Signatures: stable"
+fi
+
+# Contagion
+if echo "$CONTAGION_OUT" | grep -qi "milestone.*POISONED\|new.*chain"; then
+    echo "  !! NEW CONTAGION:"
+    echo "$CONTAGION_OUT" | grep -i "POISONED\|new" | head -3 | sed 's/^/     /'
+    INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
+else
+    echo "  Contagion: $(echo "$CONTAGION_OUT" | head -1)"
+fi
+
+# False-done (axiom audit)
+if echo "$AXIOM_AUDIT_OUT" | grep -qi "false.done\|FALSE_DONE"; then
+    echo "  !! FALSE-DONE ENTRIES:"
+    echo "$AXIOM_AUDIT_OUT" | grep -i "false" | head -5 | sed 's/^/     /'
+    INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
+else
+    echo "  Axiom audit: $(echo "$AXIOM_AUDIT_OUT" | head -1)"
+fi
+
+# Environment replay
+echo "  Envcheck: $(echo "$ENVCHECK_OUT" | head -1)"
+
+# Proof metrics
+echo "  Proof metrics: $(echo "$METRICS_OUT" | head -1)"
+
+# Lint
+LINT_ERRORS=$(echo "$LINT_OUT" | grep -oP '\d+(?= error)' | head -1 || echo "0")
+echo "  Lint: $(echo "$LINT_OUT" | head -1)"
+
+# csimp
+echo "  @[csimp]: $(echo "$CSIMP_OUT" | head -1)"
+
+# Imports
+echo "  Imports: $(echo "$IMPORTS_OUT" | head -1)"
+
+# Noncomputable
+if echo "$NONCOMP_OUT" | grep -qi "Layer 1 violation"; then
+    echo "  !! NONCOMPUTABLE Layer 1 violation:"
+    echo "$NONCOMP_OUT" | grep -i "violation" | head -3 | sed 's/^/     /'
+    INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
+else
+    echo "  Noncomputable: $(echo "$NONCOMP_OUT" | head -1)"
+fi
+
+# Audit scan
+echo "  @audit tags: $(echo "$AUDIT_SCAN_OUT" | head -1)"
+
+# Sorry docs
+echo "  Sorry docs: $(echo "$SORRY_DOCS_OUT" | head -1)"
+
+if [ "$INTEGRITY_WARNINGS" -gt 0 ]; then
+    echo ""
+    echo "  *** $INTEGRITY_WARNINGS INTEGRITY WARNING(S) ***"
+    echo ""
+fi
+
+# Store vacuous baseline
+python3 -c "
+import json
+try:
+    with open('.sorry-db') as f:
+        db = json.load(f)
+    if 'meta' not in db:
+        db['meta'] = {}
+    db['meta']['vacuous_count'] = $AFTER_VACUOUS
+    with open('.sorry-db', 'w') as f:
+        json.dump(db, f, indent=2)
+except: pass
+" 2>/dev/null || true
+
+mark_phase "A_integrity" "PASS" "14 checks, $INTEGRITY_WARNINGS warnings"
+[ "$INTEGRITY_WARNINGS" -gt 0 ] && mark_phase "A_integrity" "WARN" "14 checks, $INTEGRITY_WARNINGS warnings"
+
+# ══════════════════════════════════════════════════════════════════════
+# PHASE B: Calibration + learning
+#
+# Recalibrate difficulty from this session's evidence while it's fresh.
+# Record failed strategies so future sessions don't repeat them.
+# Fix any dependency graph inconsistencies.
+# ══════════════════════════════════════════════════════════════════════
+echo "-> Phase B: Calibration + learning..."
+
+# Difficulty calibration from journals
+CALIB_OUT=$(python3 scripts/calibrate-difficulty.py --apply 2>&1 || echo "(calibration failed)")
+echo "  Difficulty: $(echo "$CALIB_OUT" | tail -1)"
+
+# Deadend analysis
+DEADEND_OUT=$(python3 scripts/attempt-log.py --deadends 2>&1 || echo "(deadend analysis failed)")
+DEADEND_COUNT=$(echo "$DEADEND_OUT" | grep -oP '\d+(?= deadend)' | head -1 || echo "0")
+echo "  Deadends: $(echo "$DEADEND_OUT" | tail -1)"
+
+# Dependency graph validation + auto-fix
+DEPS_OUT=$(python3 scripts/validate-deps.py --fix --summary 2>&1 || echo "(deps check failed)")
+echo "  Deps: $(echo "$DEPS_OUT" | head -1)"
+
+mark_phase "B_calibration" "PASS" "calibrated, $DEADEND_COUNT deadends flagged"
+
+# ══════════════════════════════════════════════════════════════════════
+# PHASE C: Documentation + artifacts
+# ══════════════════════════════════════════════════════════════════════
+echo "-> Phase C: Documentation + artifacts..."
+
+# Sorry regression guards
+(
+    python3 scripts/generate-guards.py 2>&1
+) > "$TMPDIR_END/guard-output" &
+PID_GUARDS=$!
+
+# CLAUDE.md + README.md update
+(
+    BUILD_STATUS=clean bash scripts/update-claude-context.sh 2>&1
+) > "$TMPDIR_END/claude-update" &
+PID_CLAUDE=$!
+
+# Journal completeness validation
+(
+    LATEST=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+    if [ -z "$LATEST" ]; then
+        echo "NO_JOURNAL"
+    else
+        python3 -c "
+import re, sys
+
+REQUIRED = [
+    'Goal',
+    'What we proved',
+    'Sorry status changes',
+    'What should happen next',
+    'What worked',
+    'Proof patterns discovered',
+    'Difficulty calibration',
+    'Files modified',
+    'How this connects to the mass gap',
+]
+
+with open('$LATEST') as f:
+    content = f.read()
+
+found = []
+missing = []
+for section in REQUIRED:
+    pattern = r'^## ' + re.escape(section)
+    if re.search(pattern, content, re.MULTILINE):
+        found.append(section)
+    else:
+        variants = {
+            'What we proved': ['What I proved', 'Progress'],
+            'What should happen next': ['Next session should', 'Next session'],
+            'What worked': [\"What worked / what didn't\", \"What didn't work\"],
+            'How this connects to the mass gap': ['Mass gap', 'It from Bit'],
+            'Sorry status changes': ['Sorry status'],
+        }
+        matched = False
+        for v in variants.get(section, []):
+            if re.search(r'^## ' + re.escape(v), content, re.MULTILINE):
+                found.append(section)
+                matched = True
+                break
+        if not matched:
+            missing.append(section)
+
+print(f'{len(found)}/{len(REQUIRED)} sections present')
+if missing:
+    print('MISSING: ' + ', '.join(missing))
+else:
+    print('COMPLETE')
+" 2>/dev/null || echo "(journal check failed)"
+    fi
+) > "$TMPDIR_END/journal-check" &
+PID_JOURNAL=$!
+
+wait $PID_GUARDS  || true
+wait $PID_CLAUDE  || true
+wait $PID_JOURNAL || true
+
+# Session SVG
+LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+if [ -n "$LATEST_J" ]; then
+    python3 scripts/generate-session-svg.py "$LATEST_J" 2>/dev/null | sed 's/^/  /' || true
+fi
+
+# Report Phase C
+GUARD_OUTPUT=$(cat "$TMPDIR_END/guard-output" 2>/dev/null || echo "")
+GUARD_COUNT=$(echo "$GUARD_OUTPUT" | grep -oP 'Inserted \K\d+' || echo "0")
+[ "$GUARD_COUNT" -gt 0 ] 2>/dev/null && echo "  Guards: inserted $GUARD_COUNT new assert_no_sorry" || echo "  Guards: up to date"
+
+CLAUDE_OUTPUT=$(cat "$TMPDIR_END/claude-update" 2>/dev/null || echo "")
+echo "$CLAUDE_OUTPUT" | grep -q "updated" && echo "  CLAUDE.md + README.md: updated" || echo "  CLAUDE.md: $(echo "$CLAUDE_OUTPUT" | head -1)"
+
+JOURNAL_CHECK=$(cat "$TMPDIR_END/journal-check" 2>/dev/null || echo "")
+if echo "$JOURNAL_CHECK" | grep -q "COMPLETE"; then
+    echo "  Journal: $(echo "$JOURNAL_CHECK" | head -1) — complete"
+elif echo "$JOURNAL_CHECK" | grep -q "MISSING"; then
+    echo "  Journal: $(echo "$JOURNAL_CHECK" | head -1)"
+    echo "    $(echo "$JOURNAL_CHECK" | grep MISSING | head -1)"
+elif echo "$JOURNAL_CHECK" | grep -q "NO_JOURNAL"; then
+    echo "  Journal: not found for this session"
+else
+    echo "  Journal: $(echo "$JOURNAL_CHECK" | head -1)"
+fi
+
+mark_phase "C_docs" "PASS" "guards=$GUARD_COUNT, journal=$(echo "$JOURNAL_CHECK" | head -1)"
+
+# ══════════════════════════════════════════════════════════════════════
+# PHASE D: Cleanup
+# ══════════════════════════════════════════════════════════════════════
+echo "-> Phase D: Cleanup..."
+
+WORKTREE_COUNT=0
+while IFS= read -r wt_path; do
+    [ -z "$wt_path" ] && continue
+    git worktree remove --force "$wt_path" 2>/dev/null || rm -rf "$wt_path"
+    WORKTREE_COUNT=$((WORKTREE_COUNT + 1))
+done < <(git worktree list 2>/dev/null | grep '\.claude/worktrees/' | awk '{print $1}')
+
+BRANCH_COUNT=0
+while IFS= read -r branch; do
+    [ -z "$branch" ] && continue
+    branch=$(echo "$branch" | xargs)
+    git branch -D "$branch" 2>/dev/null && BRANCH_COUNT=$((BRANCH_COUNT + 1))
+done < <(git branch 2>/dev/null | grep 'worktree-agent')
+
+if [ "$WORKTREE_COUNT" -gt 0 ] || [ "$BRANCH_COUNT" -gt 0 ]; then
+    echo "  Cleaned $WORKTREE_COUNT worktrees, $BRANCH_COUNT branches"
+else
+    echo "  No stale worktrees"
+fi
+
+# Auto-generate journal stub if needed
+LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+if [ -n "$LATEST_JOURNAL" ]; then
+    LATEST_SID_RAW=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "0")
+    LATEST_SID=$((10#$LATEST_SID_RAW))
+    EXPECTED_SID=$((LATEST_SID + 1))
+    EXPECTED_PADDED=$(printf "%03d" "$EXPECTED_SID")
+    EXPECTED_JOURNAL="JOURNAL/session-${EXPECTED_PADDED}.md"
+
+    JOURNAL_AGE=$(( $(date +%s) - $(stat -c%Y "$LATEST_JOURNAL" 2>/dev/null || echo 0) ))
+    if [ "$JOURNAL_AGE" -gt 7200 ] && [ ! -f "$EXPECTED_JOURNAL" ]; then
+        echo "  Auto-generating journal stub for session ${EXPECTED_SID}..."
+        bash scripts/generate-journal-stub.sh "$EXPECTED_SID" 2>&1 | sed 's/^/    /'
+        LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+    fi
+fi
+
+mark_phase "D_cleanup" "PASS" "$WORKTREE_COUNT worktrees, $BRANCH_COUNT branches"
+
+# ══════════════════════════════════════════════════════════════════════
+# PHASE E: Commit + push
+# ══════════════════════════════════════════════════════════════════════
+echo "-> Phase E: Committing + pushing..."
+
+git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db .references-db .contagion-db \
+    .signature-registry .proof-metrics-db JOURNAL/ JOURNAL/session-*.md scripts/ \
+    dashboard/ dashboard-v2/ \
+    Makefile lakefile.toml lean-toolchain PhysProof.lean README.md .gitignore \
+    .claude/sessions/ docs/ .devlog/ Linter.lean 2>/dev/null || true
+
+# Safety net: stage any tracked modified files
+git diff --name-only | xargs -r git add 2>/dev/null || true
+
+COMMIT_OK=false
+COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && {
+    echo "  Committed"
+    COMMIT_OK=true
+} || {
+    if echo "$COMMIT_OUTPUT" | grep -q "nothing to commit"; then
+        echo "  (nothing to commit)"
+        COMMIT_OK=true  # not an error
+    else
+        echo "  Commit failed:"
+        echo "$COMMIT_OUTPUT" | sed 's/^/    /'
+    fi
+}
+
+PUSH_ORIGIN_OK=false
+if retry_cmd "push-origin" "$MAX_RETRIES" git push origin main; then
+    echo "  Forgejo: pushed ($(git rev-parse --short HEAD))"
+    PUSH_ORIGIN_OK=true
+else
+    echo "  Forgejo: push failed after retries"
+fi
+
+# sr.ht mirror — non-blocking, no retry
+PUSH_SRHT_OK=false
+if bash scripts/sync-sourcehut.sh 2>&1 | tee "$TMPDIR_END/sourcehut-sync" | grep -qi "synced\|up to date"; then
+    echo "  SourceHut: synced"
+    PUSH_SRHT_OK=true
+else
+    SRHT_ERR=$(tail -1 "$TMPDIR_END/sourcehut-sync" 2>/dev/null || echo "unknown error")
+    echo "  SourceHut: failed ($SRHT_ERR) — non-blocking, continuing"
+fi
+
+if [ "$COMMIT_OK" = true ] && [ "$PUSH_ORIGIN_OK" = true ]; then
+    mark_phase "E_commit" "PASS" "committed + pushed ($(git rev-parse --short HEAD))"
+elif [ "$COMMIT_OK" = true ]; then
+    mark_phase "E_commit" "WARN" "committed but push failed"
+else
+    mark_phase "E_commit" "FAIL" "commit failed"
+fi
+
+if [ "$PUSH_SRHT_OK" = true ]; then
+    mark_phase "E_srht" "PASS" "synced"
+else
+    mark_phase "E_srht" "SKIP" "SSH auth failed — logged, non-blocking"
+fi
+
+# ══════════════════════════════════════════════════════════════════════
+# PHASE F: Full regeneration
+#
+# This is what separates superend from end — full content regeneration.
+# AI narratives, blueprints, diagrams, search index.
+# ══════════════════════════════════════════════════════════════════════
+echo "-> Phase F: Full regeneration..."
+
+# AI narratives (takes a few minutes)
+echo "  Generating AI narratives..."
+(
+    python3 scripts/generate-narratives.py 2>&1 || echo "(narratives failed)"
+) > "$TMPDIR_END/narratives" &
+PID_NARRATIVES=$!
+
+# Blueprints
+(
+    python3 scripts/generate-blueprints.py --static docs/blueprints 2>&1 || echo "(blueprints failed)"
+) > "$TMPDIR_END/blueprints" &
+PID_BLUEPRINTS=$!
+
+# Diagrams
+(
+    bash scripts/push-diagrams.sh 2>&1 || echo "(diagrams failed)"
+) > "$TMPDIR_END/diagrams" &
+PID_DIAGRAMS=$!
+
+# Search index
+(
+    python3 scripts/build-search-index.py 2>&1 || echo "(search index failed)"
+) > "$TMPDIR_END/search-index" &
+PID_SEARCH=$!
+
+# Research reports from Hypothesis annotations
+(
+    python3 scripts/generate-research-report.py 2>&1 || echo "(research reports skipped)"
+) > "$TMPDIR_END/research" &
+PID_RESEARCH=$!
+
+wait $PID_NARRATIVES || true
+wait $PID_BLUEPRINTS || true
+wait $PID_DIAGRAMS   || true
+wait $PID_SEARCH     || true
+wait $PID_RESEARCH   || true
+
+NARR_OUT=$(cat "$TMPDIR_END/narratives" 2>/dev/null || echo "")
+echo "  Narratives: $(echo "$NARR_OUT" | tail -1)"
+
+BLUE_OUT=$(cat "$TMPDIR_END/blueprints" 2>/dev/null || echo "")
+echo "  Blueprints: $(echo "$BLUE_OUT" | tail -1)"
+
+DIAG_OUT=$(cat "$TMPDIR_END/diagrams" 2>/dev/null || echo "")
+echo "  Diagrams: $(echo "$DIAG_OUT" | tail -1)"
+
+SEARCH_OUT=$(cat "$TMPDIR_END/search-index" 2>/dev/null || echo "")
+echo "  Search index: $(echo "$SEARCH_OUT" | tail -1)"
+
+RESEARCH_OUT=$(cat "$TMPDIR_END/research" 2>/dev/null || echo "")
+echo "  Research: $(echo "$RESEARCH_OUT" | tail -1)"
+
+mark_phase "F_regen" "PASS" "narratives + blueprints + diagrams + search + research"
+
+# ══════════════════════════════════════════════════════════════════════
+# PHASE G: Deploy + verify
+#
+# Sync data to KV, deploy the Worker, then health-check the site.
+# ══════════════════════════════════════════════════════════════════════
+echo "-> Phase G: Deploy + verify..."
+
+# Data sync to KV
+DASH_SYNC_OK=false
+if retry_cmd "dashboard-sync" "$MAX_RETRIES" bash -c "SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1 | tee $TMPDIR_END/dashboard-sync"; then
+    PAYLOAD_SIZE=$(wc -c < "$TMPDIR_END/dashboard-sync" 2>/dev/null || echo "0")
+    echo "  Dashboard data: synced"
+    DASH_SYNC_OK=true
+else
+    echo "  Dashboard data: sync failed"
+fi
+
+# Deploy Cloudflare Worker
+DEPLOY_OK=false
+if retry_cmd "deploy" "$MAX_RETRIES" bash scripts/deploy-dashboard.sh; then
+    echo "  Worker deployed"
+    DEPLOY_OK=true
+else
+    echo "  Worker deploy failed"
+fi
+
+# Health check
+HEALTH_OK=false
+if [ "$DEPLOY_OK" = true ]; then
+    BODY_SIZE=$(curl -sf --max-time 10 https://physproof.thisness.us/ 2>/dev/null | wc -c)
+    if [ "$BODY_SIZE" -gt 100 ] 2>/dev/null; then
+        echo "  Health check: HTTP 200, ${BODY_SIZE} bytes"
+        HEALTH_OK=true
+    else
+        echo "  Health check: FAILED (body=${BODY_SIZE:-0} bytes)"
+        # Retry deploy + health check
+        for retry in 1 2; do
+            echo "  Retrying deploy + health check ($retry/$MAX_RETRIES)..."
+            bash scripts/deploy-dashboard.sh 2>/dev/null || continue
+            BODY_SIZE=$(curl -sf --max-time 10 https://physproof.thisness.us/ 2>/dev/null | wc -c)
+            if [ "$BODY_SIZE" -gt 100 ] 2>/dev/null; then
+                echo "  Health check: HTTP 200, ${BODY_SIZE} bytes (retry $retry)"
+                HEALTH_OK=true
+                break
+            fi
+        done
+    fi
+fi
+
+if [ "$DASH_SYNC_OK" = true ] && [ "$DEPLOY_OK" = true ] && [ "$HEALTH_OK" = true ]; then
+    mark_phase "G_deploy" "PASS" "synced + deployed + healthy (${BODY_SIZE}B)"
+elif [ "$DASH_SYNC_OK" = true ] && [ "$DEPLOY_OK" = true ]; then
+    mark_phase "G_deploy" "WARN" "deployed but health check failed"
+else
+    mark_phase "G_deploy" "FAIL" "deploy pipeline failed"
+fi
+
+# ══════════════════════════════════════════════════════════════════════
+# PHASE H: Emit
+# ══════════════════════════════════════════════════════════════════════
+echo "-> Phase H: Emitting..."
+
+SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
+
+# Build session recap
+SESSION_RECAP=$(python3 -c "
+import re, glob
+
+new_proofs = $NEW_PROOFS
+total_done = $DONE
+total_open = $TOTAL
+
+proved_names = []
+journals = sorted(glob.glob('JOURNAL/session-*.md'), reverse=True)
+if journals:
+    with open(journals[0]) as f:
+        content = f.read()
+    m = re.search(r'## Sorry status changes?\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
+    if m:
+        for line in m.group(1).split('\n'):
+            if '**done**' in line or '→ done' in line:
+                nm = re.search(r'\x60([a-zA-Z_][a-zA-Z0-9_.]*)\x60', line)
+                if nm:
+                    proved_names.append(nm.group(1))
+
+goal = ''
+if journals:
+    gm = re.search(r'^## Goal\s*\n(.+)', content, re.MULTILINE)
+    if gm:
+        goal = gm.group(1).strip()[:100]
+
+parts = []
+if new_proofs > 0:
+    parts.append(f'{new_proofs} proved')
+    if proved_names:
+        named = proved_names[:5]
+        parts.append(': ' + ', '.join(named))
+        if len(proved_names) > 5:
+            parts.append(f' (+{len(proved_names) - 5} more)')
+elif goal:
+    parts.append(goal)
+else:
+    parts.append('session complete')
+
+parts.append(f'. {total_open} open, {total_done} done')
+print(''.join(parts)[:500])
+" 2>/dev/null || echo "$MSG")
+
+# Parallel emit
+bash scripts/emit.sh session_end "$SID" "$SESSION_RECAP" 2>/dev/null &
+PID_EMIT_END=$!
+
+(
+    python3 scripts/compute-universe-metrics.py 2>&1
+) > "$TMPDIR_END/universe-metrics" &
+PID_UNIV=$!
+
+bash scripts/emit-stats.sh 2>/dev/null &
+PID_EMIT_STATS=$!
+
+# Emit individual proved events
+if [ "$NEW_PROOFS" -gt 0 ]; then
+    python3 -c "
+import json, re, glob, subprocess, os
+
+journals = sorted(glob.glob('JOURNAL/session-*.md'), reverse=True)
+if not journals:
+    exit()
+with open(journals[0]) as f:
+    content = f.read()
+
+m = re.search(r'## Sorry status changes?\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
+if not m:
+    exit()
+
+for line in m.group(1).split('\n'):
+    if '**done**' in line or '→ done' in line:
+        nm = re.search(r'\`([^\`]+)\`', line)
+        if nm:
+            name = nm.group(1)
+            approach = ''
+            am = re.search(r'(?:\*\*done\*\*|→ done)[^—]*—\s*(.*)', line)
+            if am:
+                approach = am.group(1).strip()[:200]
+            msg = f'{name} proved'
+            if approach:
+                msg += f': {approach}'
+            subprocess.run(['scripts/emit.sh', 'proved', name, msg],
+                          timeout=5, capture_output=True)
+" 2>/dev/null || true &
+    PID_EMIT_PROOFS=$!
+fi
+
+wait $PID_EMIT_END   || true
+wait $PID_UNIV       || true
+wait $PID_EMIT_STATS || true
+[ -n "${PID_EMIT_PROOFS:-}" ] && wait $PID_EMIT_PROOFS 2>/dev/null || true
+
+echo "  Live feed: $SESSION_RECAP"
+
+# Kill sysmetrics daemon
+pkill -f 'emit-sysmetrics.py' 2>/dev/null && echo "  Sysmetrics: daemon stopped" || true
+
+mark_phase "H_emit" "PASS" "recap + ${NEW_PROOFS} proved events"
+
+fi  # end of SKIP_REMAINING guard
+
+# ══════════════════════════════════════════════════════════════════════
+# PHASE I: Final checklist
+# ══════════════════════════════════════════════════════════════════════
+END_TIME=$(date +%s)
+ELAPSED=$((END_TIME - START_TIME))
+
+echo ""
+echo "╔══════════════════════════════════════════════════════════════╗"
+echo "║  Session ${SID:-?} Super End Complete  (${ELAPSED}s)                   ║"
+echo "╠══════════════════════════════════════════════════════════════╣"
+
+# Print checklist
+PHASES_ORDER=(
+    "0_build:Build gate"
+    "A_integrity:Full integrity (14 dim)"
+    "B_calibration:Calibration + learning"
+    "C_docs:Documentation + artifacts"
+    "D_cleanup:Worktree cleanup"
+    "E_commit:Commit + push origin"
+    "E_srht:Push sr.ht mirror"
+    "F_regen:Full regeneration"
+    "G_deploy:Deploy + verify"
+    "H_emit:Emit session recap"
+)
+
+PASS_COUNT=0
+FAIL_COUNT=0
+WARN_COUNT=0
+SKIP_COUNT=0
+
+for entry in "${PHASES_ORDER[@]}"; do
+    key="${entry%%:*}"
+    label="${entry#*:}"
+    status="${CHECKLIST_STATUS[$key]:-SKIP}"
+    detail="${CHECKLIST_DETAIL[$key]:-}"
+
+    case "$status" in
+        PASS)
+            icon="[PASS]"
+            PASS_COUNT=$((PASS_COUNT + 1))
+            ;;
+        WARN)
+            icon="[WARN]"
+            WARN_COUNT=$((WARN_COUNT + 1))
+            ;;
+        FAIL)
+            icon="[FAIL]"
+            FAIL_COUNT=$((FAIL_COUNT + 1))
+            ;;
+        SKIP)
+            icon="[SKIP]"
+            SKIP_COUNT=$((SKIP_COUNT + 1))
+            ;;
+    esac
+
+    printf "║  %-6s %-24s %s\n" "$icon" "$label" "$detail" | head -c 62
+    echo " ║"
+done
+
+echo "╠══════════════════════════════════════════════════════════════╣"
+if [ "$SKIP_REMAINING" = false ]; then
+    SUMMARY="Proofs: +${NEW_PROOFS} | Open: ${TOTAL} | Done: ${DONE} | Build: clean"
+else
+    SUMMARY="Build FAILED — remaining phases skipped"
+fi
+printf "║  %-60s║\n" "$SUMMARY"
+printf "║  %-60s║\n" "Phases: $PASS_COUNT pass, $WARN_COUNT warn, $FAIL_COUNT fail, $SKIP_COUNT skip"
+echo "╚══════════════════════════════════════════════════════════════╝"

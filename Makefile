@@ -2,7 +2,7 @@
 #
 # Usage: make help
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives diagrams latex vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index build-dashboard
 
@@ -17,6 +17,9 @@ help:
 	@echo "  make end               Wrap up session (scan + commit + push)"
 	@echo "  make superend          EVERYTHING: end + full integrity + calibrate + regen + deploy"
 	@echo "  make parallel          Prepare parallel session (N sub-agents)"
+	@echo "  make quick             Quick session: build + prove + commit (no full scan)"
+	@echo "  make status            Project status at a glance (2s)"
+	@echo "  make backfill          Backfill sorry-db from journal history"
 	@echo ""
 	@echo "  Build & query"
 	@echo "  ─────────────────────────────────────────────────────────────"
@@ -100,6 +103,22 @@ superend:
 
 parallel:
 	@bash scripts/start-parallel-session.sh $(or $(AGENTS),12)
+
+quick:
+	@echo "Quick session: build → scan → commit"
+	@lake build
+	@bash scripts/sorry-scan.sh 2>/dev/null
+	@python3 -c "import json; s=json.load(open('.sorry-db')).get('stats',{}); print(f\"  Sorrys: {s.get('total',0)} open, {s.get('done',0)} done\")"
+	@git add PhysProof/ .sorry-db JOURNAL/ 2>/dev/null || true
+	@git diff --name-only | xargs -r git add 2>/dev/null || true
+	@git commit -m "$(or $(MSG),quick session update)" 2>/dev/null && echo "  Committed" || echo "  (nothing to commit)"
+	@git push origin main 2>/dev/null && echo "  Pushed" || echo "  (push failed)"
+
+status:
+	@bash scripts/status.sh
+
+backfill:
+	@python3 scripts/backfill-sorry-from-journals.py
 
 # ── Build & query ────────────────────────────────────────────
 

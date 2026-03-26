@@ -6,6 +6,18 @@
           {
             "type": "command",
             "command": "node .claude/hooks/gsd-check-update.js"
+          },
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/prune-worktrees.sh",
+            "timeout": 15,
+            "statusMessage": "Pruning stale worktrees..."
+          },
+          {
+            "type": "command",
+            "command": "node .claude/hooks/enforce-briefing-ingestion.js",
+            "timeout": 5,
+            "statusMessage": "Checking briefing status..."
           }
         ]
       }
@@ -25,6 +37,51 @@
             "command": "jq -r '.tool_input.file_path' | { read -r f; case \"$f\" in *.lean) lake env lean --version > /dev/null 2>&1 && echo 'Lean env OK' ;; esac; } 2>/dev/null || true",
             "timeout": 15,
             "statusMessage": "Checking Lean env..."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/gsd-context-monitor.js",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/sorry-db-guard.sh",
+            "timeout": 5,
+            "statusMessage": "Checking sorry-db guard..."
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/gsd-prompt-guard.js",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/mid-session-checkpoint.sh",
+            "timeout": 10,
+            "statusMessage": "Session checkpoint..."
           }
         ]
       }

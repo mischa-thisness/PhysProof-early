@@ -69,6 +69,9 @@ make session               # prepare new Claude Code session (build + scan + int
 make end                   # wrap up session (scan + commit + push)
 make superend              # EVERYTHING: end + full 14-dim integrity + calibrate + regen + deploy + verify
 make parallel              # parallel session (default: 12 agents; AGENTS=6 to override)
+make quick                 # quick session: build + scan + commit + push (no full audit)
+make status                # project status at a glance (~2 seconds)
+make backfill              # backfill sorry-db strategy/attempts from journal history
 
 # Build & query
 make build                 # build + error analysis
@@ -772,17 +775,21 @@ WORKFLOW:
    - Write the proof replacing the sorry
    - Build: lake build PhysProof.Path.To.File
    - If it fails, read the error, adjust, rebuild
-4. Emit events throughout — aim for 3-5 events per agent:
+4. Emit events with TIMESTAMPS for proof-time tracking:
+   START=$(date +%s)
    ./scripts/emit.sh strategy "{target}" "your planned approach"
+   # ... work on the proof ...
+   ELAPSED=$(( $(date +%s) - START ))
+   ./scripts/emit.sh proved "{target}" "${ELAPSED}s — N lines, approach + key insight"
+   ./scripts/emit.sh stuck "{target}" "${ELAPSED}s — specific blocker: what failed and why"
+   Other event types (emit as they happen):
    ./scripts/emit.sh discovery "{target}" "found key Mathlib lemma: Name"
-   ./scripts/emit.sh proved "{target}" "N lines, approach + key insight"
-   ./scripts/emit.sh stuck "{target}" "specific blocker: what failed and why"
    ./scripts/emit.sh pivot "{target}" "strategy A failed because X, switching to Y"
    ./scripts/emit.sh insight "{target}" "unexpected finding or physics insight"
 5. Commit your changes in the worktree:
    git add PhysProof/Path/To/File.lean
    git commit -m "agent: Module.Name — summary of what was proved"
-6. Report what you proved and what you couldn't
+6. Report what you proved and what you couldn't, including time spent per target
 ```
 
 ### Parallel session journal format
@@ -871,6 +878,53 @@ After all sub-agents return, the orchestrator runs this sequence:
 
 4. **Physicist's bra-ket vs. Lean types:** |ψ⟩ is a vector in H. ⟨φ| is a continuous linear functional H → ℂ. ⟨φ|A|ψ⟩ is the inner product ⟨φ, Aψ⟩. Don't try to formalize bra-ket notation directly — work with Mathlib's inner product and dual spaces.
 
+
+## Workflow Automation
+
+### Hooks (`.claude/settings.json`)
+
+| Event | Hook | What it does |
+|-------|------|-------------|
+| `SessionStart` | `gsd-check-update.js` | Check for GSD framework updates |
+| `SessionStart` | `prune-worktrees.sh` | Remove worktrees >24h old, clean orphan branches |
+| `SessionStart` | `enforce-briefing-ingestion.js` | Verify session briefing was read |
+| `PostToolUse` (Write\|Edit) | HTML validator | Validate `.html` files aren't corrupted |
+| `PostToolUse` (Write\|Edit) | Lean env check | Verify Lean toolchain is accessible after `.lean` edits |
+| `PreToolUse` (Bash) | `sorry-db-guard.sh` | Block `update-sorry.py --status done` if no recent `lake build` (>10m) |
+| `Stop` | `mid-session-checkpoint.sh` | Warn if 2+ hours elapsed with 0 commits/0 emits — suggests pivoting |
+
+### Quick Commands
+
+- **`make status`** — 2-second project overview: branch, build freshness, sorry counts, last journal age, stale worktrees, dashboard sync age, integrity warnings.
+- **`make quick MSG="..."`** — Minimal session cycle for small fixes: `lake build` → sorry scan → commit → push. No full integrity audit, no dashboard regen. ~30 seconds.
+- **`make backfill`** — Parse all session journals and backfill `.sorry-db` with strategy descriptions, attempt counts, and outcome notes. Idempotent — safe to run repeatedly.
+
+### Proof-Time Tracking
+
+Sub-agents emit timestamps with `strategy` and `proved`/`stuck` events (see Sub-agent prompt template). Format: `"${ELAPSED}s — N lines, approach + key insight"`. The orchestrator can parse these to calculate time-per-proof and correlate with difficulty ratings for better calibration.
+
+### Sorry-db Enrichment Pipeline
+
+Journal history contains rich strategy/outcome data that should flow back into `.sorry-db`:
+
+```
+make backfill                    # parse journals → enrich .sorry-db
+make calibrate                   # adjust difficulty ratings from evidence
+python3 scripts/attempt-log.py --deadends  # flag repeatedly-failed strategies
+```
+
+This pipeline runs automatically in `make supersession` (Phase 1) and `make superend` (Phase B).
+
+### Dashboard Smoke Test
+
+Before any dashboard changes, run `node tests/dashboard-smoke.js` (see Dashboard Smoke Test section above). The test:
+1. Starts `wrangler dev`
+2. Loads the page in headless Puppeteer
+3. Waits 3s for rendering
+4. Screenshots to `tests/dashboard-screenshot.png`
+5. Asserts: non-blank body, `#app-shell`/`#header`/`#content` visible
+
+Setup: `cd tests && npm install`
 
 ## Session Audit Protocol
 

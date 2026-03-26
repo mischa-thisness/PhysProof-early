@@ -330,7 +330,17 @@ PhysProof is developed through [Claude Code](https://claude.com/claude-code) ses
 
 The [live dashboard](https://physproof.thisness.us/live) shows real-time activity — proof attempts, Mathlib discoveries, strategy pivots, and milestone completions. Infrastructure events (CPU/memory metrics) are filtered by default.
 
-94 sessions have been completed, producing 94 detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap.
+101 sessions have been completed, producing 101 detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap.
+
+**Additional workflow commands:**
+
+- **`make superend MSG="..."`** — comprehensive close-out: full 14-dimension integrity audit, difficulty recalibration from journal evidence, AI narrative regeneration, blueprint refresh, dashboard deploy + health check, final pass/fail checklist.
+- **`make supersession`** — comprehensive session start: full session + difficulty calibration + guard generation + dashboard regeneration (narratives, diagrams, metrics) + blueprint rebuild.
+- **`make status`** — 2-second project overview: branch, build freshness, sorry counts, journal age, worktree count, dashboard sync age.
+- **`make quick MSG="..."`** — minimal cycle for small fixes: build + scan + commit + push (~30s).
+- **`make backfill`** — parse journal history and enrich `.sorry-db` with strategy descriptions, attempt counts, and outcome notes.
+
+**Automated hooks** run at key lifecycle points: stale worktree pruning on session start, HTML/Lean validation after edits, sorry-db integrity guard (blocks marking sorrys done without a recent `lake build`), and mid-session checkpoint warnings when 2+ hours pass with no progress.
 
 ## Proof integrity
 

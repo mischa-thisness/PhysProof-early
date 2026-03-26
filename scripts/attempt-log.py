@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""
+attempt-log.py — Structured failed attempt history per sorry
+
+Records what strategies were tried, why they failed, and by which session.
+Prevents re-trying dead-end approaches across sessions.
+
+Usage:
+  python3 scripts/attempt-log.py <name> --session 97 --strategy "bounded transform" --result fail --reason "T not densely defined"
+  python3 scripts/attempt-log.py <name> --session 97 --strategy "Cayley transform" --result partial --reason "needs Mathlib PR"
+  python3 scripts/attempt-log.py <name> --show          # show attempt history for a sorry
+  python3 scripts/attempt-log.py --deadends             # list all sorrys with 2+ failed attempts
+  python3 scripts/attempt-log.py --suggest <name>       # suggest what NOT to try based on history
+"""
+
+import json
+import os
+import sys
+import argparse
+from datetime import datetime
+
+
+def load_db():
+    with open('.sorry-db') as f:
+        return json.load(f)
+
+
+def save_db(db):
+    import tempfile
+    with tempfile.NamedTemporaryFile('w', dir='.', suffix='.sorry-db.tmp', delete=False) as tmp:
+        json.dump(db, tmp, indent=2)
+        tmp_path = tmp.name
+    os.replace(tmp_path, '.sorry-db')
+
+
+def find_sorry(db, name):
+    """Find sorry by name (exact or substring match)."""
+    sorrys = db.get('sorrys', [])
+    for i, s in enumerate(sorrys):
+        if s['name'] == name:
+            return i, s
+    matches = [(i, s) for i, s in enumerate(sorrys) if name.lower() in s['name'].lower()]
+    if len(matches) == 1:
+        return matches[0]
+    if len(matches) > 1:
+        print(f"Ambiguous name '{name}'. Matches:")
+        for i, s in matches:
+            print(f"  [{i}] {s['name']} ({s['file']}:{s['line']})")
+        sys.exit(1)
+    print(f"No sorry found matching '{name}'")
+    sys.exit(1)
+
+
+def show_attempts(sorry):
+    """Display attempt history for a sorry."""
+    attempts = sorry.get('attempt_history', [])
+    name = sorry['name']
+    if not attempts:
+        print(f"  {name}: no recorded attempts")
+        if sorry.get('last_attempt_notes'):
+            print(f"    (legacy notes: {sorry['last_attempt_notes']})")
+        return
+
+    print(f"  {name} — {len(attempts)} attempt(s):")
+    for i, a in enumerate(attempts):
+        result_icon = {'fail': '✗', 'partial': '◐', 'success': '✓'}.get(a['result'], '?')
+        print(f"    [{i+1}] {result_icon} session {a.get('session', '?'):>3}  {a['strategy']}")
+        print(f"        → {a['result']}: {a.get('reason', 'no reason recorded')}")
+        if a.get('lines_written'):
+            print(f"        ({a['lines_written']} lines written)")
+        if a.get('key_error'):
+            print(f"        key error: {a['key_error']}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Structured attempt history for sorry entries')
+    parser.add_argument('name', nargs='?', help='Sorry name (exact or substring)')
+    parser.add_argument('--session', type=int, help='Session number')
+    parser.add_argument('--strategy', help='Strategy attempted')
+    parser.add_argument('--result', choices=['fail', 'partial', 'success'], help='Outcome')
+    parser.add_argument('--reason', help='Why it failed/succeeded')
+    parser.add_argument('--lines-written', type=int, help='Lines of proof written (even if reverted)')
+    parser.add_argument('--key-error', help='Key Lean error message encountered')
+    parser.add_argument('--show', action='store_true', help='Show attempt history for a sorry')
+    parser.add_argument('--deadends', action='store_true', help='List sorrys with 2+ failed attempts')
+    parser.add_argument('--suggest', action='store_true', help='Show what NOT to try for a sorry')
+    parser.add_argument('--summary', action='store_true', help='One-line summary for session briefing')
+    args = parser.parse_args()
+
+    db = load_db()
+
+    if args.deadends:
+        sorrys = db.get('sorrys', [])
+        deadends = []
+        for s in sorrys:
+            if s.get('status') == 'done':
+                continue
+            attempts = s.get('attempt_history', [])
+            fails = [a for a in attempts if a['result'] == 'fail']
+            if len(fails) >= 2:
+                deadends.append((s, fails))
+
+        if not deadends:
+            print("  No sorrys with 2+ failed attempts.")
+            return
+
+        print(f"  {len(deadends)} sorrys with repeated failures:")
+        for s, fails in sorted(deadends, key=lambda x: -len(x[1])):
+            print(f"    {s['name']} — {len(fails)} failures:")
+            for f in fails:
+                print(f"      session {f.get('session', '?')}: {f['strategy']} → {f.get('reason', '?')}")
+        return
+
+    if args.summary:
+        sorrys = db.get('sorrys', [])
+        total_with_history = 0
+        total_attempts = 0
+        total_fails = 0
+        for s in sorrys:
+            history = s.get('attempt_history', [])
+            if history:
+                total_with_history += 1
+                total_attempts += len(history)
+                total_fails += sum(1 for a in history if a['result'] == 'fail')
+        print(f"Attempt history: {total_with_history} sorrys tracked, {total_attempts} attempts ({total_fails} failed)")
+        return
+
+    if not args.name:
+        parser.print_help()
+        return
+
+    idx, sorry = find_sorry(db, args.name)
+
+    if args.show or args.suggest:
+        show_attempts(sorry)
+        if args.suggest:
+            attempts = sorry.get('attempt_history', [])
+            failed_strategies = [a['strategy'] for a in attempts if a['result'] == 'fail']
+            if failed_strategies:
+                print(f"\n  ⚠ Avoid these strategies (previously failed):")
+                for s in failed_strategies:
+                    matching = [a for a in attempts if a['strategy'] == s and a['result'] == 'fail']
+                    reasons = [a.get('reason', '?') for a in matching]
+                    print(f"    ✗ {s}")
+                    for r in reasons:
+                        print(f"      reason: {r}")
+        return
+
+    # Record a new attempt
+    if not args.strategy or not args.result:
+        print("Error: --strategy and --result are required to log an attempt")
+        sys.exit(1)
+
+    attempt = {
+        'session': args.session or 0,
+        'strategy': args.strategy,
+        'result': args.result,
+        'reason': args.reason or '',
+        'timestamp': datetime.now().isoformat(),
+    }
+    if args.lines_written is not None:
+        attempt['lines_written'] = args.lines_written
+    if args.key_error:
+        attempt['key_error'] = args.key_error
+
+    if 'attempt_history' not in sorry:
+        sorry['attempt_history'] = []
+    sorry['attempt_history'].append(attempt)
+
+    # Also update legacy fields for backward compat
+    sorry['attempts'] = len(sorry['attempt_history'])
+    sorry['last_attempt'] = attempt['timestamp']
+    sorry['last_attempt_notes'] = f"[{args.result}] {args.strategy}: {args.reason or 'no reason'}"
+
+    db['sorrys'][idx] = sorry
+    save_db(db)
+
+    icon = {'fail': '✗', 'partial': '◐', 'success': '✓'}[args.result]
+    print(f"  {icon} Logged attempt #{len(sorry['attempt_history'])} for {sorry['name']}")
+    print(f"    strategy: {args.strategy}")
+    print(f"    result: {args.result}")
+    if args.reason:
+        print(f"    reason: {args.reason}")
+
+
+if __name__ == '__main__':
+    main()
