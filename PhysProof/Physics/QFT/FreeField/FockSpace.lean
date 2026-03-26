@@ -1264,6 +1264,52 @@ theorem creation_zero (f : h) :
   · -- Memℓp fails: result is 0
     rfl
 
+/-- Applying bosonic creation to the vacuum produces a one-particle state.
+    Each component of a†(g)|0⟩ is determined:
+    - Sector 0: always 0 (creation never contributes to sector 0)
+    - Sector 1: creationComponent g 0 applied to the vacuum's sector-0 element
+    - Sector n+2: 0 (because the vacuum is 0 in sectors ≥ 1)
+
+    This resolves the `dite (Memℓp ...)` branching: the component function has finite
+    support (at most {1}), so `Memℓp` holds and the positive branch is taken. -/
+theorem creation_vacuum_component (g : h) (n : ℕ) :
+    (creation h g (vacuum h)).1 n =
+    match n with
+    | 0 => 0
+    | 1 => creationComponent h g 0 ((vacuum h).1 0)
+    | _ + 2 => 0 := by
+  have hvac_succ : ∀ m, (vacuum h).1 (m + 1) = 0 := fun m => by
+    simp only [vacuum]
+    exact lp.single_apply_ne 2 0 _ (by omega : m + 1 ≠ 0)
+  set component : (k : ℕ) → BosonNParticleSpace h k := fun k =>
+    match k with
+    | 0 => 0
+    | k + 1 => creationComponent h g k ((vacuum h).1 k) with hcomp
+  have hcomp_eq : ∀ k, k ≠ 1 → component k = 0 := by
+    intro k hk
+    match k with
+    | 0 => rfl
+    | 1 => omega
+    | k + 2 =>
+      change creationComponent h g (k + 1) ((vacuum h).1 (k + 1)) = 0
+      rw [hvac_succ]; exact map_zero _
+  have hmem : Memℓp component 2 := by
+    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+    apply (Set.finite_singleton 1).subset
+    intro k hk
+    simp only [Set.mem_setOf_eq, Ne] at hk
+    exact Set.mem_singleton_iff.mpr (by
+      by_contra h_ne
+      exact hk (hcomp_eq k h_ne))
+  simp only [creation]
+  rw [dif_pos hmem]
+  match n with
+  | 0 => rfl
+  | 1 => rfl
+  | n + 2 =>
+    change creationComponent h g (n + 1) ((vacuum h).1 (n + 1)) = 0
+    rw [hvac_succ]; exact map_zero _
+
 /-- Helper: each component of bosonic `creation h f Ψ` at sector n+1 is either 0
 (when the output is not square-summable) or `creationComponent h f n (Ψ.1 n)`.
 At sector 0, it is always 0. This factorizes the dite branching. -/
@@ -1306,6 +1352,157 @@ theorem creation_adjoint (f : h) (Φ Ψ : BoseFockSpace h) :
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
   -- DEPENDENCIES: annihilationComponent_adjoint (sorry'd in this file),
   --   BosonNParticleSpace.instInnerProductSpace (sorry'd — Mathlib blocker)
+
+/-- **CCR on the vacuum (special case):**
+    a(f)a†(g)|0⟩ - a†(g)a(f)|0⟩ = ⟨f, g⟩|0⟩.
+
+    This is the CCR identity restricted to the vacuum state. Since a(f)|0⟩ = 0
+    (vacuum_annihilation), the second term vanishes and we get:
+      a(f)a†(g)|0⟩ = ⟨f, g⟩|0⟩.
+
+    The proof resolves the `dite (Memℓp ...)` branching by showing finite support
+    of the component functions, then chases through the algebraic definitions:
+    - Creation maps vacuum to one-particle state at sector 1
+    - Annihilation contracts with ⟨f, k_j⟩ over Fin 1
+    - Since Fin 1 has one element, gives ⟨f,g⟩ · vacuum
+    - All higher sectors contribute 0.
+
+    This is a model for the full CCR proof: it demonstrates the algebraic mechanism
+    without needing sorry'd inner products (only finite-support Memℓp resolution). -/
+theorem ccr_vacuum (f g : h) :
+    annihilation h f (creation h g (vacuum h)) -
+    creation h g (annihilation h f (vacuum h)) =
+    (inner (𝕜 := ℂ) f g : ℂ) • (vacuum h) := by
+  -- Since a(f)|0⟩ = 0, a†(g)(0) = 0, the second term is 0
+  rw [vacuum_annihilation, creation_zero]
+  simp only [sub_zero]
+  -- Reduce to component-wise equality
+  apply Subtype.ext; funext n
+  -- We need: (annihilation h f (creation h g (vacuum h))).1 n = (⟨f,g⟩ • vacuum h).1 n
+  -- First resolve the annihilation's Memℓp branching.
+  -- The input (creation h g (vacuum h)) has components nonzero only at sector 1
+  -- (by creation_vacuum_component), so annihilation's output has finite support.
+  -- Set up the creation result first.
+  have hcv := creation_vacuum_component h g
+  -- Annihilation component reads sector k+1 of creation-on-vacuum.
+  -- At k=0: nontrivial. At k>=1: zero (sector k+1 >= 2 is 0).
+  set Ψ := creation h g (vacuum h) with hΨ_def
+  set ann_comp : (k : ℕ) → BosonNParticleSpace h k := fun k =>
+    annihilationComponent h f k (Ψ.1 (k + 1)) with hann_def
+  have hann_zero : ∀ k, k ≥ 1 → ann_comp k = 0 := by
+    intro k hk
+    change annihilationComponent h f k (Ψ.1 (k + 1)) = 0
+    have : Ψ.1 (k + 1) = 0 := by
+      have h2 : k + 1 ≥ 2 := by omega
+      obtain ⟨m, hm⟩ : ∃ m, k + 1 = m + 2 := ⟨k - 1, by omega⟩
+      rw [hm]; exact hcv (m + 2) ▸ rfl
+    rw [this, map_zero]
+  have hmem : Memℓp ann_comp 2 := by
+    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+    apply (Set.finite_singleton 0).subset
+    intro k hk
+    simp only [Set.mem_setOf_eq, Ne] at hk
+    exact Set.mem_singleton_iff.mpr (by
+      by_contra h_ne
+      have : k ≥ 1 := Nat.one_le_iff_ne_zero.mpr h_ne
+      exact hk (hann_zero k this))
+  -- Now unfold annihilation and show it takes the positive branch
+  match n with
+  | 0 =>
+    -- LHS: annihilationComponent f 0 (creationComponent g 0 (vacuum.1 0))
+    -- RHS: ⟨f,g⟩ • (vacuum h).1 0
+    -- Show annihilation takes the positive branch
+    change (annihilation h f Ψ).1 0 = _
+    simp only [annihilation]
+    rw [dif_pos hmem]
+    -- Now ann_comp 0 = annihilationComponent f 0 (Ψ.1 1)
+    -- = annihilationComponent f 0 (creationComponent g 0 ((vacuum h).1 0))
+    -- Chase through the definitions...
+    change annihilationComponent h f 0 (Ψ.1 1) = _
+    rw [show Ψ.1 1 = creationComponent h g 0 ((vacuum h).1 0) from hcv 1]
+    -- Now we need: annihilationComponent f 0 (creationComponent g 0 (vac₀)) = ⟨f,g⟩ • vac₀
+    -- Unfold both sides through AddCon.lift
+    set vac₀ := (vacuum h).1 0 with hvac₀_def
+    -- vac₀ = SymmetricPower.tprod ℂ Fin.elim0
+    have hvac₀ : vac₀ = SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0 := by
+      simp only [hvac₀_def, vacuum, lp.single_apply_self]
+    rw [hvac₀]
+    -- Creation on tprod Fin.elim0: lifts through AddCon + PiTensorProduct
+    have h_create :
+        creationComponent h g 0
+          (SymmetricPower.tprod ℂ (ι := Fin 0) (M := h)
+            Fin.elim0) =
+        SymmetricPower.tprod ℂ (ι := Fin 1) (M := h) (Fin.cons g Fin.elim0) := by
+      -- creationComponent = { toFun := creationFun ... }
+      -- creationFun = AddCon.lift _ (creationOnPiTensor).toAddMonoidHom _
+      -- tprod Fin.elim0 = (addConGen Rel).mk' (PiTensorProduct.tprod ℂ Fin.elim0)
+      change creationFun h g 0 (SymmetricPower.tprod ℂ Fin.elim0) =
+             SymmetricPower.tprod ℂ (Fin.cons g Fin.elim0)
+      -- Unfold creationFun = AddCon.lift ... (creationOnPiTensor)
+      change AddCon.lift _
+        (creationOnPiTensor h g 0).toAddMonoidHom
+        (creationOnPiTensor_respects h g 0)
+        ((addConGen (SymmetricPower.Rel ℂ (Fin 0) h)).mk'
+          (PiTensorProduct.tprod ℂ Fin.elim0)) =
+        (addConGen (SymmetricPower.Rel ℂ (Fin 1) h)).mk'
+          (PiTensorProduct.tprod ℂ (Fin.cons g Fin.elim0))
+      rw [AddCon.lift_mk']
+      -- Reduce creationOnPiTensor via PiTensorProduct.lift.tprod
+      change (creationOnPiTensor h g 0)
+        (PiTensorProduct.tprod ℂ Fin.elim0) =
+        (addConGen (SymmetricPower.Rel ℂ (Fin 1) h)).mk'
+          (PiTensorProduct.tprod ℂ (Fin.cons g Fin.elim0))
+      simp only [creationOnPiTensor, PiTensorProduct.lift.tprod,
+        creationMultilinear, MultilinearMap.curryLeft_apply]
+      rfl
+    rw [h_create]
+    -- Annihilation on tprod(Fin.cons g Fin.elim0):
+    -- lifts through AddCon, evaluates sum over Fin 1,
+    -- contracts to ⟨f, g⟩ • tprod Fin.elim0
+    have h_annihilate : annihilationComponent h f 0
+        (SymmetricPower.tprod ℂ (ι := Fin 1) (M := h) (Fin.cons g Fin.elim0)) =
+        (inner (𝕜 := ℂ) f g) • SymmetricPower.tprod ℂ (ι := Fin 0) (M := h) Fin.elim0 := by
+      -- Chase through AddCon.lift, PiTensorProduct.lift
+      change annihilationFun h f 0
+        (SymmetricPower.tprod ℂ (Fin.cons g Fin.elim0)) =
+        (inner (𝕜 := ℂ) f g) • SymmetricPower.tprod ℂ Fin.elim0
+      -- annihilationFun lifts through AddCon quotient
+      change AddCon.lift _
+        (annihilationOnPiTensor h f 0).toAddMonoidHom
+        (annihilationOnPiTensor_respects h f 0)
+        ((addConGen (SymmetricPower.Rel ℂ (Fin 1) h)).mk'
+          (PiTensorProduct.tprod ℂ
+            (Fin.cons g Fin.elim0))) =
+        (inner (𝕜 := ℂ) f g) •
+          SymmetricPower.tprod ℂ Fin.elim0
+      rw [AddCon.lift_mk']
+      change (annihilationOnPiTensor h f 0)
+        (PiTensorProduct.tprod ℂ (Fin.cons g Fin.elim0)) =
+        (inner (𝕜 := ℂ) f g) •
+          SymmetricPower.tprod ℂ Fin.elim0
+      simp only [annihilationOnPiTensor, PiTensorProduct.lift.tprod,
+                  annihilationMultilinear, MultilinearMap.sum_apply]
+      -- Sum over Fin 1 = just the single element 0
+      rw [Fin.sum_univ_one]
+      simp only [contractionAtJ, MultilinearMap.coe_mk, Fin.cons_zero]
+      rfl
+    exact h_annihilate
+  | n + 1 =>
+    -- Both sides are 0 at sector n+1
+    -- LHS: annihilation component reads from sector n+2, which is 0 for the creation-on-vacuum
+    -- RHS: ⟨f,g⟩ • (vacuum h).1 (n+1) = 0 since vacuum is 0 at sector ≥ 1
+    change (annihilation h f Ψ).1 (n + 1) = _
+    simp only [annihilation]
+    rw [dif_pos hmem]
+    change annihilationComponent h f (n + 1) (Ψ.1 (n + 2)) = _
+    have : Ψ.1 (n + 2) = 0 := by
+      rw [show n + 2 = (n) + 2 from rfl]; exact hcv (n + 2) ▸ rfl
+    rw [this, map_zero]
+    -- RHS: smul on vacuum at sector n+1
+    symm; change (inner (𝕜 := ℂ) f g) • (vacuum h).1 (n + 1) = 0
+    rw [show (vacuum h).1 (n + 1) = (0 : BosonNParticleSpace h (n + 1)) from by
+      simp [vacuum]]
+    exact smul_zero _
 
 /-- **Canonical Commutation Relations (CCR):**
     [a(f), a†(g)] = ⟨f, g⟩ · I   for f, g ∈ h.
@@ -1621,6 +1818,154 @@ theorem annihilation_component_eq (f : h) (Ψ : FermiFockSpace h) (n : ℕ) :
   · right; rfl
   · left; rfl
 
+/-- The fermionic Fock vacuum |0⟩: the state with zero particles in every sector.
+
+    Ω = (1, 0, 0, ...) where the n=0 component is 1 ∈ ℂ ≅ Λ⁰(h)
+    and all higher components are 0 ∈ Λ^n(h).
+
+    The vacuum is the unique (up to phase) unit vector in F_-(h) that is
+    annihilated by all annihilation operators: c(f)|0⟩ = 0 for all f ∈ h. -/
+noncomputable def vacuum : FermiFockSpace h :=
+  -- The n=0 sector element: 1 ∈ ⋀^0 h = (ExteriorAlgebra.ι ℂ).range ^ 0 = ⊤.
+  -- The identity 1 in the exterior algebra lives in degree 0.
+  lp.single 2 0
+    (⟨1,
+      set_option backward.isDefEq.respectTransparency false in by
+        simpa only [pow_zero, Submodule.one_eq_span, SetLike.mem_coe] using
+          Submodule.mem_span_singleton_self (1 : ExteriorAlgebra ℂ h)⟩ : FermionNParticleSpace h 0)
+
+/-- Fermionic annihilation of the vacuum is zero: c(f)|0⟩ = 0.
+
+    The vacuum has all components zero except at sector 0. The annihilation operator
+    maps sector n+1 to sector n, so it reads from sectors 1, 2, ... of the vacuum,
+    which are all zero. Since the annihilation component maps are linear (map 0 to 0),
+    all output components are zero. -/
+theorem vacuum_annihilation (f : h) :
+    annihilation h f (vacuum h) = 0 := by
+  suffices h_comp : ∀ n, (annihilation h f (vacuum h)).1 n = 0 by
+    apply Subtype.ext; funext n; exact h_comp n
+  intro n
+  have hvac : ∀ m, (vacuum h).1 (m + 1) = 0 := fun m => by
+    simp only [vacuum]
+    exact lp.single_apply_ne 2 0 _ (by omega : m + 1 ≠ 0)
+  change (annihilation h f (vacuum h)).1 n = 0
+  simp only [annihilation]
+  split
+  · simp only [hvac n, map_zero]
+  · rfl
+
+/-- Applying creation to the vacuum produces a one-particle state at sector 1.
+    More precisely, each component of c†(g)|0⟩ is determined:
+    - Sector 0: always 0 (creation never contributes to sector 0)
+    - Sector 1: fermionicCreationComponent g 0 applied to the vacuum's sector-0 element
+    - Sector n+2: 0 (because the vacuum is 0 in sectors ≥ 1)
+
+    This is the foundational fact that creation operators build multi-particle states
+    from the vacuum: c†(g)|0⟩ is a single-particle state with wavefunction g. -/
+theorem creation_vacuum_component (g : h) (n : ℕ) :
+    (creation h g (vacuum h)).1 n =
+    match n with
+    | 0 => 0
+    | 1 => fermionicCreationComponent h g 0 ((vacuum h).1 0)
+    | _ + 2 => 0 := by
+  -- The creation component function on the vacuum has finite support (at most {1}).
+  -- So Memℓp holds and the dite takes the positive branch.
+  have hvac_succ : ∀ m, (vacuum h).1 (m + 1) = 0 := fun m => by
+    simp only [vacuum]
+    exact lp.single_apply_ne 2 0 _ (by omega : m + 1 ≠ 0)
+  -- Define the component function
+  set component : (k : ℕ) → FermionNParticleSpace h k := fun k =>
+    match k with
+    | 0 => 0
+    | k + 1 => fermionicCreationComponent h g k ((vacuum h).1 k) with hcomp
+  -- Show component k = 0 for k ≠ 1
+  have hcomp_eq : ∀ k, k ≠ 1 → component k = 0 := by
+    intro k hk
+    match k with
+    | 0 => rfl
+    | 1 => omega
+    | k + 2 =>
+      change fermionicCreationComponent h g (k + 1) ((vacuum h).1 (k + 1)) = 0
+      rw [hvac_succ]; exact map_zero _
+  -- Show Memℓp
+  have hmem : Memℓp component 2 := by
+    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+    apply (Set.finite_singleton 1).subset
+    intro k hk
+    simp only [Set.mem_setOf_eq, Ne] at hk
+    exact Set.mem_singleton_iff.mpr (by
+      by_contra h_ne
+      exact hk (hcomp_eq k h_ne))
+  -- Now unfold creation and show it takes the positive branch
+  simp only [creation]
+  -- The Classical.dec decides Memℓp; since hmem holds, dite takes the positive branch
+  rw [dif_pos hmem]
+  match n with
+  | 0 => rfl
+  | 1 => rfl
+  | n + 2 =>
+    change fermionicCreationComponent h g (n + 1) ((vacuum h).1 (n + 1)) = 0
+    rw [hvac_succ]; exact map_zero _
+
+omit [CompleteSpace h] in
+/-- **Sector-level CAR identity (algebraic core of CAR).**
+
+    For x ∈ Λ^n(h), the anti-commutator of annihilation and creation at the exterior
+    algebra level equals the inner product:
+
+      d⌋(ι g · x) + ι g · (d⌋x) = ⟨f, g⟩ · x
+
+    where d = (innerSL ℂ f).toLinearMap is the dual vector associated to f.
+
+    This is the purely algebraic core of the CAR — it holds without any inner product
+    on the exterior power. It follows directly from Mathlib's `contractLeft_ι_mul`:
+      d⌋(ι a · b) = d(a) · b − ι a · (d⌋b)
+    rearranged to d⌋(ι a · b) + ι a · (d⌋b) = d(a) · b.
+
+    The full Fock-space CAR (`car`) lifts this sector-level identity through the
+    `dite (Memℓp ...)` branching, which requires the sorry'd norms. -/
+theorem car_sector_level (f g : h) (x : ExteriorAlgebra ℂ h) :
+    CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
+      ((ExteriorAlgebra.ι ℂ (M := h)) g * x) +
+    (ExteriorAlgebra.ι ℂ (M := h)) g *
+      (CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap) x) =
+    ((inner (𝕜 := ℂ) f g : ℂ) • x : ExteriorAlgebra ℂ h) := by
+  -- contractLeft_ι_mul: d⌋(ι a * b) = d(a) • b - ι a * (d⌋b)
+  have h1 := CliffordAlgebra.contractLeft_ι_mul ((innerSL ℂ f).toLinearMap) g x
+  -- h1 : d⌋(ι g * x) = d(g) • x - ι g * (d⌋x)
+  -- Rearrange: d⌋(ι g * x) + ι g * (d⌋x) = d(g) • x
+  rw [h1, sub_add_cancel]
+  -- d(g) = (innerSL ℂ f).toLinearMap g = innerSL ℂ f g = ⟨f, g⟩
+  simp only [ContinuousLinearMap.coe_coe, innerSL_apply_apply]
+
+/-- Specialization of `car_sector_level` to graded components: for x ∈ Λ^n(h),
+    the annihilation-creation composition plus creation-annihilation composition
+    equals ⟨f, g⟩ • x, stated in terms of the fermionic sector maps.
+
+    This holds at the subtype level (FermionNParticleSpace), not just at the
+    exterior algebra level. The proof coerces to the exterior algebra,
+    applies `car_sector_level`, and lifts back. -/
+theorem car_sector_graded (f g : h) (n : ℕ) (x : FermionNParticleSpace h n) :
+    (fermionicAnnihilationComponent h f n
+      (fermionicCreationComponent h g n x) : ↥(⋀[ℂ]^n h)).val +
+    (ExteriorAlgebra.ι ℂ (M := h)) g *
+      (CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
+        ((x : ↥(⋀[ℂ]^n h)).val : ExteriorAlgebra ℂ h)) =
+    (inner (𝕜 := ℂ) f g : ℂ) • ((x : ↥(⋀[ℂ]^n h)).val : ExteriorAlgebra ℂ h) := by
+  -- Unfold the sector maps to their exterior algebra definitions
+  -- fermionicCreationComponent g n x = ⟨ι g * x.val, _⟩
+  -- fermionicAnnihilationComponent f n (ι g * x.val) = ⟨d⌋(ι g * x.val), _⟩
+  -- The first term is d⌋(ι g * x.val) as an element of the exterior algebra.
+  -- Apply car_sector_level.
+  have h_create : (fermionicCreationComponent h g n x : ↥(⋀[ℂ]^(n + 1) h)).val =
+      (ExteriorAlgebra.ι ℂ (M := h)) g * (x : ↥(⋀[ℂ]^n h)).val := rfl
+  have h_ann : (fermionicAnnihilationComponent h f n
+      (fermionicCreationComponent h g n x) : ↥(⋀[ℂ]^n h)).val =
+      CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
+        ((fermionicCreationComponent h g n x : ↥(⋀[ℂ]^(n + 1) h)).val) := rfl
+  rw [h_ann, h_create]
+  exact car_sector_level h f g (x : ↥(⋀[ℂ]^n h)).val
+
 /-- **Canonical Anti-Commutation Relations (CAR):**
     {c(f), c†(g)} = ⟨f, g⟩ · I   for f, g ∈ h.
 
@@ -1742,6 +2087,14 @@ assert_no_sorry FermiFockSpace.contractLeft_mem_exteriorPower
 -- annihilationOnPiTensor_respects proved (session 084+): sorry-free but private,
 -- and annihilationComponent transitively depends on sorry'd BosonNParticleSpace instances
 assert_no_sorry BoseFockSpace.annihilationOnPiTensor_respects
+-- Sector-level CAR identity: purely algebraic, no sorry in proof term
+assert_no_sorry FermiFockSpace.car_sector_level
+-- car_sector_graded: references fermionicCreation/AnnihilationComponent which are →ₗ[ℂ] maps;
+-- these transitively reference the sorry'd NormedAddCommGroup (via type of FermionNParticleSpace).
+-- assert_no_sorry FermiFockSpace.car_sector_graded
+-- Fermionic vacuum annihilation: c(f)|0⟩ = 0
+-- Note: vacuum depends on sorry'd FermionNParticleSpace.instNormedAddCommGroup
+-- but vacuum_annihilation only needs linearity of annihilationComponent (sorry-free)
 -- vacuum_norm: The n=0 Core fields are fully proved (session 100, bosonZeroCore).
 -- However, BoseFockSpace TYPE (= lp over BosonNParticleSpace) requires
 -- instNormedAddCommGroup for ALL n, and n≥1 cases still use sorry.
