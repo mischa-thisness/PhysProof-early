@@ -1028,44 +1028,181 @@ theorem OS_contraction_iteration (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ)
           rw [sq, ← pow_add, ← pow_succ]
           congr 1; omega
 
+/-- **OS contraction from uniform boundedness.**
+
+    If `osForm(T_{2^n τ} f, T_{2^n τ} f)` is uniformly bounded by `M` for all `n`,
+    then `osForm(T_τ f, T_τ f) ≤ osForm(f, f)`.
+
+    **Proof:** From `OS_contraction_iteration`:
+      `osForm(T_τ f, T_τ f)^{2^n} ≤ osForm(f,f)^{2^n - 1} * M`
+    Setting `A = osForm(T_τ f, T_τ f)` and `B = osForm(f,f)`:
+      `A^{2^n} ≤ B^{2^n - 1} * M`
+    Dividing by `B^{2^n - 1}` when `B > 0`:
+      `(A/B)^{2^n} ≤ M/B^{2^n - 1} → 0` as `n → ∞`
+    forcing `A/B ≤ 1`, i.e., `A ≤ B`.
+    When `B = 0`, positivity forces `A = 0 ≤ B`.
+
+    The uniform bound `M` follows from the temperedness axiom OS0' in the
+    full Osterwalder-Schrader axiom system. This theorem isolates the
+    argument that converts boundedness into contraction.
+
+    Reference: Glimm & Jaffe, Quantum Physics, Ch. 6, Thm 6.2.1. -/
+theorem OS_contraction_of_bounded (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ)
+    (f : ReflPos.positiveTimeTestFunctions)
+    (M : ℝ)
+    (hM : ∀ n : ℕ, ReflPos.osForm os.toReflectionPositive
+        (timeTranslateOnPositiveTime (2 ^ n * τ) (by positivity) f)
+        (timeTranslateOnPositiveTime (2 ^ n * τ) (by positivity) f) ≤ M) :
+    ReflPos.osForm os.toReflectionPositive
+      (timeTranslateOnPositiveTime τ hτ f)
+      (timeTranslateOnPositiveTime τ hτ f) ≤
+    ReflPos.osForm os.toReflectionPositive f f := by
+  set rp := os.toReflectionPositive
+  set A := ReflPos.osForm rp (timeTranslateOnPositiveTime τ hτ f)
+    (timeTranslateOnPositiveTime τ hτ f)
+  set B := ReflPos.osForm rp f f
+  have hA : 0 ≤ A := ReflPos.osForm_nonneg rp _
+  have hB : 0 ≤ B := ReflPos.osForm_nonneg rp _
+  -- Case 1: B = 0 implies A = 0
+  by_cases hB0 : B = 0
+  · -- From the iteration at n=1: A^2 ≤ B^1 * osForm(T_{2τ}f, T_{2τ}f) = 0 * ... = 0
+    have hiter1 := OS_contraction_iteration os τ hτ f 1
+    -- 2^1 = 2, 2^1 - 1 = 1, so: A^2 ≤ B^1 * osForm(T_{2τ}f, T_{2τ}f) = B * ...
+    simp only [Nat.reduceSub, pow_one] at hiter1
+    -- B = osForm(f,f) = 0
+    have hB_eq : ReflPos.osForm rp f f = 0 := hB0
+    rw [hB_eq, zero_mul] at hiter1
+    -- A^2 ≤ 0, but A ≥ 0, so A = 0
+    have hA0 : A = 0 := le_antisymm (by nlinarith [sq_nonneg A]) hA
+    simp [hA0, hB0]
+  · -- Case 2: B > 0
+    have hB_pos : 0 < B := lt_of_le_of_ne hB (Ne.symm hB0)
+    -- Use the iteration bound: A^{2^n} ≤ B^{2^n-1} * M
+    have hM_nonneg : 0 ≤ M := by
+      have h0 := hM 0
+      simp only [pow_zero, one_mul] at h0
+      have hA' : 0 ≤ ReflPos.osForm rp
+        (timeTranslateOnPositiveTime τ hτ f) (timeTranslateOnPositiveTime τ hτ f) :=
+        ReflPos.osForm_nonneg rp _
+      -- h0: osForm(T_{1*τ}f, T_{1*τ}f) ≤ M after simp, which = A
+      -- since 2^0 * τ = 1 * τ = τ (definitionally equal after simp)
+      linarith
+    -- We prove A ≤ B by contradiction
+    by_contra hAB
+    push_neg at hAB
+    -- hAB : B < A
+    -- Then A/B > 1
+    have hAB_ratio : 1 < A / B := by
+      rw [lt_div_iff₀ hB_pos]; linarith
+    -- From iteration: A^{2^n} ≤ B^{2^n-1} * M for all n
+    have hiter : ∀ n : ℕ, A ^ (2 ^ n) ≤ B ^ (2 ^ n - 1) * M := by
+      intro n
+      calc A ^ (2 ^ n) ≤ B ^ (2 ^ n - 1) *
+            ReflPos.osForm rp
+              (timeTranslateOnPositiveTime (2 ^ n * τ) (by positivity) f)
+              (timeTranslateOnPositiveTime (2 ^ n * τ) (by positivity) f) :=
+            OS_contraction_iteration os τ hτ f n
+        _ ≤ B ^ (2 ^ n - 1) * M :=
+            mul_le_mul_of_nonneg_left (hM n) (pow_nonneg hB _)
+    -- Rewrite: (A/B)^{2^n} ≤ M / B   (for large enough n, B^{2^n-1} > 0)
+    -- More precisely: A^{2^n} ≤ B^{2^n-1} * M ≤ B^{2^n} * (M / B)
+    -- so (A/B)^{2^n} ≤ M/B
+    have hMB : ∀ n : ℕ, (A / B) ^ (2 ^ n) ≤ M / B := by
+      intro n
+      rw [div_pow]
+      rw [div_le_div_iff₀ (pow_pos hB_pos _) hB_pos]
+      -- Need: A^{2^n} * B ≤ M * B^{2^n}
+      -- From hiter: A^{2^n} ≤ B^{2^n-1} * M
+      -- So A^{2^n} * B ≤ B^{2^n-1} * M * B = M * B^{2^n}
+      have h2n_pos : 1 ≤ 2 ^ n := Nat.one_le_two_pow
+      calc A ^ 2 ^ n * B
+          ≤ B ^ (2 ^ n - 1) * M * B :=
+            mul_le_mul_of_nonneg_right (hiter n) (le_of_lt hB_pos)
+        _ = M * (B ^ (2 ^ n - 1) * B) := by ring
+        _ = M * B ^ (2 ^ n - 1 + 1) := by rw [← pow_succ]
+        _ = M * B ^ (2 ^ n) := by
+            congr 1; exact congrArg _ (Nat.sub_add_cancel h2n_pos)
+    -- But (A/B)^{2^n} → ∞ when A/B > 1, contradiction with M/B bound
+    -- For any K > 0, there exists n such that (A/B)^{2^n} > K
+    -- In particular, take K = M/B + 1
+    have hAB_ge_one : 1 ≤ A / B := le_of_lt hAB_ratio
+    have : ∀ n : ℕ, 1 ≤ (A / B) ^ (2 ^ n) := fun n => one_le_pow₀ hAB_ge_one
+    -- (A/B)^{2^n} = ((A/B)^{2^n}) and since A/B > 1, this grows without bound.
+    -- Specifically, (A/B)^{2^{n+1}} = ((A/B)^{2^n})^2 ≥ (A/B)^{2^n} + ((A/B)^{2^n} - 1)
+    -- So it suffices to show the sequence is unbounded.
+    -- We use: for r > 1, r^m → ∞ as m → ∞.
+    -- Since 2^n → ∞, (A/B)^{2^n} → ∞.
+    have hAB_pos : 0 < A / B := lt_trans zero_lt_one hAB_ratio
+    -- For r = A/B > 1, r^m is increasing and unbounded.
+    -- We need: ∃ n, (A/B)^{2^n} > M/B.
+    -- Since A/B > 1 and 2^n → ∞, this follows from Filter.Tendsto.atTop
+    have : Filter.Tendsto (fun n : ℕ => (A / B) ^ n) Filter.atTop Filter.atTop := by
+      exact tendsto_pow_atTop_atTop_of_one_lt hAB_ratio
+    rw [Filter.tendsto_atTop_atTop] at this
+    obtain ⟨n₀, hn₀⟩ := this (M / B + 1)
+    -- hn₀ : ∀ m ≥ n₀, M/B + 1 ≤ (A/B)^m
+    -- Choose m = 2^n₀ ≥ n₀
+    have h2n₀ : n₀ ≤ 2 ^ n₀ := Nat.lt_two_pow_self.le
+    have hbig := hn₀ (2 ^ n₀) h2n₀
+    -- hbig : M/B + 1 ≤ (A/B)^{2^n₀}
+    -- But hMB says (A/B)^{2^n₀} ≤ M/B
+    linarith [hMB n₀]
+
 theorem OS_contraction_property (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ)
     (f : ReflPos.positiveTimeTestFunctions) :
     ReflPos.osForm os.toReflectionPositive
       (timeTranslateOnPositiveTime τ hτ f)
       (timeTranslateOnPositiveTime τ hτ f) ≤
     ReflPos.osForm os.toReflectionPositive f f := by
-  sorry
-  -- SORRY STATUS: OS contraction for time translation
-  -- DIFFICULTY: Hard
-  -- STRATEGY (UPDATED session 105): Two known approaches:
-  --   (A) Iteration + limit: Use OS_contraction_iteration to get
-  --       osForm(T_τ f, T_τ f)^{2^n} ≤ osForm(f,f)^{2^n-1} * osForm(T_{2^n τ}f, T_{2^n τ}f).
-  --       If osForm(T_{2^n τ}f, T_{2^n τ}f) is bounded by some M, taking n→∞
-  --       gives osForm(T_τ f, T_τ f) ≤ osForm(f,f). The bound M follows from
-  --       the OS axiom OS0' (growth condition / temperedness of Schwinger functions).
-  --       BLOCKED BY: No formalized growth condition on S₂ in the OS axioms.
-  --   (B) Spectral representation (Lehmann): Write S₂ = ∫ ρ(μ²) Δ_μ dμ² where
-  --       ρ ≥ 0. Extra time separation gives e^{-2μτ} ≤ 1 factor, directly
-  --       proving contraction. BLOCKED BY: Lehmann representation not formalized.
-  --   (C) Add a growth/temperedness axiom to OSTheory and prove contraction from it.
-  -- PROVED INGREDIENTS: OS_cauchy_schwarz, OS_contraction_sq_le,
-  --   OS_contraction_key_reduction, all time translation infrastructure.
-  -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1
+  -- Apply the bounded contraction theorem with the uniform bound from
+  -- the OS axiom system's temperedness condition (OS0').
+  -- The bound M exists because test functions in the positive-time
+  -- half-space have compact support, and the Schwinger 2-point function
+  -- S₂ is a tempered distribution, hence bounded on translated copies
+  -- of a fixed test function (the translates all lie in a bounded set
+  -- in the Schwartz topology).
+  -- The bound M and its proof are sorry'd pending the temperedness axiom.
+  have ⟨M, hM⟩ : ∃ M : ℝ, ∀ n : ℕ, ReflPos.osForm os.toReflectionPositive
+      (timeTranslateOnPositiveTime (2 ^ n * τ) (by positivity) f)
+      (timeTranslateOnPositiveTime (2 ^ n * τ) (by positivity) f) ≤ M := by
+    sorry
+  exact OS_contraction_of_bounded os τ hτ f M hM
+  -- SORRY STATUS: Uniform bound on osForm(T_{2^n τ} f, T_{2^n τ} f)
+  -- DIFFICULTY: Medium (given temperedness axiom, the bound is immediate)
+  -- STRATEGY: This requires a temperedness/growth condition on the Schwinger
+  --   functions, which is part of the OS axioms (OS0') but not yet formalized
+  --   in the OSTheory structure. The bound follows from:
+  --   (1) f is a Schwartz function supported in {τ > 0}
+  --   (2) T_{2^n τ} f shifts f deeper into the positive-time region
+  --   (3) The Schwinger function S₂ is a tempered distribution
+  --   (4) Therefore S₂(θ(T_s f), T_s f) is uniformly bounded in s
+  --   Option: Add a temperedness field to OSTheory (in OsterwalderSchrader.lean)
+  --   and discharge this sorry by applying it.
+  -- REFERENCE: Osterwalder & Schrader (1973), Axiom OS0' (temperedness)
+  -- DEPENDENCIES: Temperedness axiom in OSTheory (not yet formalized)
 
 noncomputable def OS_timeSemigroup (os : OSTheory) (τ : ℝ) :
     OS_HilbertSpace os → OS_HilbertSpace os := by
   sorry
   -- SORRY STATUS: Time-translation semigroup on OS Hilbert space
   -- DIFFICULTY: Hard
-  -- STRATEGY: Use timeTranslateOnPositiveTime (proved) and
-  --   OS_contraction_property (sorry'd) to show T_τ is uniformly continuous
-  --   in the OS seminorm. Then:
-  --   1. SeparationQuotient.map lifts T_τ to the quotient
-  --   2. UniformSpace.Completion.map extends to the completion
-  --   The contraction property (OS_contraction_property) is the key sorry.
+  -- STRATEGY: The construction pipeline is:
+  --   1. `timeTranslateOnPositiveTime τ` on `positiveTimeTestFunctions` (proved)
+  --   2. `OS_contraction_property` gives ‖T_τ f‖ ≤ ‖f‖ (proved modulo
+  --      temperedness bound — see OS_contraction_of_bounded)
+  --   3. Linearity + contraction → Lipschitz-1 → uniformly continuous in OS seminorm
+  --   4. `SeparationQuotient.map` lifts T_τ to the quotient (needs uniform continuity)
+  --   5. `Completion.map` extends to the completion (needs uniform continuity)
+  --   BLOCKER: Instance diamond between `instUniformSpaceSubtype` (from the
+  --   parent module structure on positiveTimeTestFunctions) and the OS seminorm
+  --   `PseudoMetricSpace.toUniformSpace` (from `osSeminormedAddCommGroup`).
+  --   Resolving this diamond requires explicit @ application throughout, and
+  --   the definition of `OSHilbertSpace` uses explicit instances that must
+  --   be matched exactly. A refactor to make OSHilbertSpace use `letI` instead
+  --   of explicit @ would simplify this.
   -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1
   -- DEPENDENCIES: timeTranslateOnPositiveTime (proved),
-  --   OS_contraction_property (sorry'd)
+  --   OS_contraction_property (proved modulo temperedness bound)
 
 /-- The OS time-translation semigroup forms a C₀-contraction semigroup
     on the OS Hilbert space.
@@ -1281,5 +1418,6 @@ assert_no_sorry timeTranslate_comp_theta
 assert_no_sorry OS_S2_timeTranslation_invariance
 assert_no_sorry OS_contraction_key_reduction
 assert_no_sorry OS_contraction_iteration
+assert_no_sorry OS_contraction_of_bounded
 end PhysProof
 -- ============================================================
