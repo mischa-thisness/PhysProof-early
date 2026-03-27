@@ -43,7 +43,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans:** 2 plans
 Plans:
 - [x] 01-01-PLAN.md -- Measurement structure with interval construction and uncertainty propagation (LEAN-01, LEAN-03)
-- [ ] 01-02-PLAN.md -- Consistency predicate, falsifiability pattern, and file registration (LEAN-02, LEAN-04)
+- [x] 01-02-PLAN.md -- Consistency predicate, falsifiability pattern, and file registration (LEAN-02, LEAN-04)
 
 ### Phase 2: Bell Test Showcase
 **Goal**: The first dramatic demonstration -- four real Bell test experiments are encoded in Lean and formally proved consistent with quantum mechanics while violating local hidden variables
