@@ -82,7 +82,9 @@ Plans:
   1. `TestablePrediction` typeclass exists with `theoreticalBound`, `measurement`, and `isConsistent` fields
   2. Both `BellTest` and `BekensteinTest` instantiate `TestablePrediction` and the instances compile
   3. A generic `falsify` theorem works across all `TestablePrediction` instances (proved once, used everywhere)
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 04-01-PLAN.md -- TestablePrediction typeclass, generic falsify, instances in BellTest/BekensteinTest/SpectralTest (LEAN-10)
 
 ### Phase 5: Data Pipeline
 **Goal**: The Cloudflare Worker can fetch live physics data from external APIs, cache it in KV with tiered TTLs, and serve structured JSON to the dashboard client
@@ -205,7 +207,7 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 | 1. Lean Core Infrastructure | 0/2 | Planning complete | - |
 | 2. Bell Test Showcase | 0/1 | Planning complete | - |
 | 3. Bekenstein & Spectral Validation | 0/2 | Planning complete | - |
-| 4. TestablePrediction Generalization | 0/0 | Not started | - |
+| 4. TestablePrediction Generalization | 0/1 | Planning complete | - |
 | 5. Data Pipeline | 0/0 | Not started | - |
 | 6. Narrative Journey | 0/0 | Not started | - |
 | 7. Core Scientific Visualizations | 0/0 | Not started | - |
