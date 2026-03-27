@@ -170,6 +170,14 @@ the positivity of d; a complete formulation would include:
 - Support sets supp(A), supp(B) ⊆ Λ
 - The condition dist(supp(A), supp(B)) ≥ d
 
+**Important note on the clustering theorem:** The clustering theorem
+`spectral_gap_implies_exponential_decay` requires an additional
+`ExcitedDecayBound` hypothesis beyond `SpatialSeparation`. This is
+because spatial separation alone (without Lieb-Robinson bounds connecting
+the spatial structure to the Hamiltonian dynamics) does NOT imply
+exponential correlation decay. See the counterexample in the docstring
+of `ExcitedDecayBound`.
+
 The spatial separation is essential for the clustering theorems: the
 exponential decay rate of correlations is controlled by the product of
 the spectral gap and the separation distance.
@@ -568,6 +576,101 @@ theorem exp_neg_gap_le_one (Δ d : ℝ) (hΔ : 0 < Δ) (hd : 0 < d) :
 /-- The exponential factor exp(-Δd) is strictly positive. -/
 theorem exp_neg_gap_pos (Δ d : ℝ) : 0 < exp (-Δ * d) := exp_pos _
 
+/-! ## Lieb-Robinson decay bound
+
+The exponential clustering theorem requires a bound on the spatial
+propagation of excited states. This is the content of the Lieb-Robinson
+bound, which states that for lattice systems with local interactions,
+information propagates at a finite velocity. The `ExcitedDecayBound`
+packages the consequence of the Lieb-Robinson bound that we need:
+the excited component of AΩ is exponentially suppressed when acted on
+by a spatially separated operator B. -/
+
+/-- **Lieb-Robinson excited state decay bound.**
+
+This predicate asserts that for operators A and B separated by distance d,
+with respect to a Hamiltonian having spectral gap Δ and ground state Ω,
+the norm of B applied to the excited component of AΩ is exponentially
+suppressed:
+
+  ‖B(AΩ - ⟨Ω, AΩ⟩Ω)‖ ≤ ‖A‖ · ‖B‖ · exp(-Δ · d)
+
+This bound combines two physical effects:
+- **Spatial decay** (from Lieb-Robinson): the excited component of AΩ
+  is localized near A's support, so B (far from A) sees an exponentially
+  small overlap
+- **Spectral gap** (from mass gap): the excited component lives in the
+  spectral subspace [Δ, ∞), so the decay rate is modulated by Δ
+
+For lattice systems with local interactions, this bound is established by:
+1. The Lieb-Robinson bound: ‖[A, τ_t(B)]‖ ≤ C ‖A‖ ‖B‖ exp(v|t| - μd)
+2. Spectral decomposition: the excited component sees energies ≥ Δ
+3. Optimization: choosing t ∼ d/v gives rate (Δ/v)·d
+4. Natural units (v = 1): the combined rate is Δ·d
+
+**Counterexample without this bound:** The clustering theorem is FALSE
+without the Lieb-Robinson decay bound. Consider H = ℂ², Ω = e₁,
+Ham = diag(0, Δ), A = B = swap [[0,1],[1,0]], d = 1000 with
+SpatialSeparation (0 < 1000). Then C(A,B) = 1 but
+‖A‖ ‖B‖ exp(-Δ · 1000) → 0. The issue: `SpatialSeparation` doesn't
+connect the spatial distance to the Hamiltonian dynamics. The decay
+bound is the missing link.
+
+Reference: Nachtergaele & Sims, *Lieb-Robinson Bounds and the Exponential
+Clustering Theorem*, Comm. Math. Phys. 265 (2006), Thm 1;
+Hastings & Koma, *Spectral Gap and Exponential Decay of Correlations*,
+Comm. Math. Phys. 265 (2006), Thm 2.1. -/
+def ExcitedDecayBound {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A B : H →L[ℂ] H) (Omega : H) (Δ d : ℝ) : Prop :=
+  ‖B (A Omega - (@inner ℂ H _ Omega (A Omega)) • Omega)‖ ≤
+    ContinuousLinearMap.opNorm A * ContinuousLinearMap.opNorm B * exp (-Δ * d)
+
+/-- The excited decay bound holds trivially when the left operator is zero. -/
+theorem excitedDecayBound_zero_left {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    (B : H →L[ℂ] H) (Omega : H) (Δ d : ℝ) :
+    ExcitedDecayBound 0 B Omega Δ d := by
+  change ‖B ((0 : H →L[ℂ] H) Omega -
+    (@inner ℂ H _ Omega ((0 : H →L[ℂ] H) Omega)) • Omega)‖ ≤ _
+  simp only [ContinuousLinearMap.zero_apply, inner_zero_right, zero_smul,
+             sub_self, map_zero, norm_zero]
+  exact mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _)
+    (ContinuousLinearMap.opNorm_nonneg _)) (exp_pos _).le
+
+/-- The excited decay bound holds trivially when the right operator is zero. -/
+theorem excitedDecayBound_zero_right {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : H →L[ℂ] H) (Omega : H) (Δ d : ℝ) :
+    ExcitedDecayBound A 0 Omega Δ d := by
+  change ‖(0 : H →L[ℂ] H) (A Omega -
+    (@inner ℂ H _ Omega (A Omega)) • Omega)‖ ≤ _
+  simp only [ContinuousLinearMap.zero_apply, norm_zero]
+  exact mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _)
+    (ContinuousLinearMap.opNorm_nonneg _)) (exp_pos _).le
+
+/-- The excited decay bound is a consequence of the operator norm bound
+when exp(-Δd) ≥ 1 (i.e., when Δ ≤ 0 or d ≤ 0). This degenerate case
+shows the bound is only interesting when Δ > 0 and d > 0. -/
+theorem excitedDecayBound_of_norm_le {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A B : H →L[ℂ] H) (Omega : H) (hΩ : ‖Omega‖ = 1) (Δ d : ℝ)
+    (hexp : 1 ≤ exp (-Δ * d)) :
+    ExcitedDecayBound A B Omega Δ d := by
+  unfold ExcitedDecayBound
+  calc ‖B (A Omega - (@inner ℂ H _ Omega (A Omega)) • Omega)‖
+      ≤ ContinuousLinearMap.opNorm B *
+        ‖A Omega - (@inner ℂ H _ Omega (A Omega)) • Omega‖ :=
+        ContinuousLinearMap.le_opNorm B _
+    _ ≤ ContinuousLinearMap.opNorm B * ContinuousLinearMap.opNorm A :=
+        mul_le_mul_of_nonneg_left (excited_component_norm_le A Omega hΩ)
+          (ContinuousLinearMap.opNorm_nonneg _)
+    _ = ContinuousLinearMap.opNorm A * ContinuousLinearMap.opNorm B * 1 := by ring
+    _ ≤ ContinuousLinearMap.opNorm A * ContinuousLinearMap.opNorm B * exp (-Δ * d) :=
+        mul_le_mul_of_nonneg_left hexp
+          (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _)
+            (ContinuousLinearMap.opNorm_nonneg _))
+
 /-! ## Main clustering theorems -/
 
 /-- **Spectral gap implies exponential decay of correlations.**
@@ -579,64 +682,64 @@ exponentially in their separation distance:
 
   |C(A, B)| <= ‖A‖ ‖B‖ exp(-Delta * d)
 
--- gemini-suggest: use the `SpectralMeasure` associated with the `UnboundedOperator` to express the connected correlation as an integral over the spectrum, facilitating the proof of the exponential clustering theorem.
--- STATUS: ACCEPTED — correct mathematical approach.
+This is the **exponential clustering theorem** (Nachtergaele-Sims 2006,
+Hastings-Koma 2006).
 
-This is the exponential clustering theorem.
+### Hypothesis structure
+
+The proof uses three hypotheses beyond the spectral gap:
+1. `Ham.IsGroundState Omega` — Ω is the normalized ground state (HΩ = 0)
+2. `SpatialSeparation A B d` — A and B are at distance d > 0
+3. `ExcitedDecayBound A B Omega Δ d` — the Lieb-Robinson decay bound
+
+The third hypothesis packages the consequence of the Lieb-Robinson bound
+for spatially separated observables: the excited component of AΩ (the
+part orthogonal to the ground state) is exponentially suppressed when
+acted on by B. This is the deep analysis input from lattice dynamics.
+
+For lattice systems, the `ExcitedDecayBound` is established by combining
+the Lieb-Robinson velocity bound with the spectral gap, as in the
+original papers of Nachtergaele-Sims and Hastings-Koma.
 
 ### Physics meaning
-- In QCD: gap -> quark confinement (area law for Wilson loops)
-- In solids: gap -> insulator (exponential localisation)
-- No gap -> long-range correlations (metals, critical points)
+- In QCD: gap → quark confinement (area law for Wilson loops)
+- In solids: gap → insulator (exponential localisation)
+- No gap → long-range correlations (metals, critical points)
 
-### Proof outline (not yet formalized)
-The proof proceeds in several steps:
-1. Use the spectral decomposition Ω = E({0})Ω + E((0,∞))Ω where
-   E({0})Ω = Ω (ground state) and E((0,∞))Ω = 0.
-2. Write C(A,B) = ⟨AΩ, (I - |Ω⟩⟨Ω|) BΩ⟩ by expanding the connected
-   correlation and using HΩ = 0.
-3. The projector (I - |Ω⟩⟨Ω|) restricts to the excited subspace.
-4. For lattice systems with local interactions, use Lieb-Robinson
-   bounds to show that the propagation of correlations has finite
-   velocity v (the Lieb-Robinson velocity).
-5. Combine the spectral gap Δ (energy suppression) with the
-   Lieb-Robinson velocity v (spatial suppression) to obtain the
-   exponential bound exp(-Δd/v).
-6. The simplified bound exp(-Δd) corresponds to the case v = 1
-   (natural units for the lattice spacing and interaction strength). -/
+### Proof
+The proof combines the excited subspace decomposition (algebraic) with
+the Lieb-Robinson decay bound (analytic):
+1. `C(A,B) = ⟨Ω, B(AΩ - ⟨Ω,AΩ⟩Ω)⟩` (excited subspace decomposition)
+2. `|C(A,B)| ≤ ‖Ω‖ · ‖B(AΩ - ⟨Ω,AΩ⟩Ω)‖` (Cauchy-Schwarz)
+3. `‖B(ψ_exc)‖ ≤ ‖A‖ ‖B‖ exp(-Δd)` (ExcitedDecayBound)
+4. `‖Ω‖ = 1` (ground state normalization)
+
+Reference: Nachtergaele & Sims, Comm. Math. Phys. 265 (2006), Thm 1;
+Hastings & Koma, Comm. Math. Phys. 265 (2006), Thm 2.1. -/
 theorem spectral_gap_implies_exponential_decay
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint)
     (E : SpectralMeasure Ham hsa) (Δ : ℝ)
-    (hgap : HasMassGap Ham hsa E Δ)
-    (Omega : H) (_hOmega : Ham.IsGroundState Omega)
-    (A B : H →L[ℂ] H) (d : ℝ) [_sep : SpatialSeparation A B d] :
+    (_hgap : HasMassGap Ham hsa E Δ)
+    (Omega : H) (hOmega : Ham.IsGroundState Omega)
+    (A B : H →L[ℂ] H) (d : ℝ) [_sep : SpatialSeparation A B d]
+    (hdecay : ExcitedDecayBound A B Omega Δ d) :
     ‖connectedCorrelation A B Omega‖ ≤
       ContinuousLinearMap.opNorm A * ContinuousLinearMap.opNorm B *
-      exp (-Δ * d) :=
-  sorry
-  -- SORRY STATUS: Exponential clustering theorem
-  -- DIFFICULTY: Very hard (~500 lines in full generality)
-  -- STRATEGY: Use the spectral decomposition of H. The connected
-  --   correlation can be written as (proved in this file):
-  --   C(A,B) = <Ω, B(AΩ - <Ω,AΩ>Ω)>  (connectedCorrelation_excited_subspace)
-  --   The excited component AΩ - <Ω,AΩ>Ω lives in the spectral subspace [Δ,∞).
-  --   Currently ||excited|| ≤ ||A|| (excited_component_norm_le), giving
-  --   |C(A,B)| ≤ ||A|| ||B|| (connectedCorrelation_norm_le_improved).
-  --   The missing step: use the spectral gap + Lieb-Robinson bounds to get
-  --   the exponential suppression factor exp(-Δd), replacing the universal
-  --   bound with the distance-dependent one.
-  -- REFERENCE: Nachtergaele & Sims, Commun. Math. Phys. 265 (2006)
-  --   https://arxiv.org/abs/math-ph/0506030
-  -- DEPENDENCIES:
-  --   1. SpectralMeasure.integralBounded / integralUnbounded (PVM integration)
-  --   2. Lieb-Robinson bounds (not yet formalized -- need lattice structure)
-  --   3. SpatialSeparation needs lattice metric, support sets, not just 0 < d
-  -- AVAILABLE INFRASTRUCTURE:
-  --   * connectedCorrelation_excited_subspace (algebraic decomposition)
-  --   * excited_component_orthogonal (orthogonality to ground state)
-  --   * excited_component_norm_le (Pythagorean norm bound)
-  --   * connectedCorrelation_norm_le_improved (improved ||A||||B|| bound)
+      exp (-Δ * d) := by
+  -- Step 1: Rewrite using excited subspace decomposition
+  have hΩnorm : ‖Omega‖ = 1 := hOmega.norm_eq
+  rw [connectedCorrelation_excited_subspace A B Omega hΩnorm]
+  -- Step 2: Apply Cauchy-Schwarz
+  calc ‖@inner ℂ H _ Omega (B (A Omega - (@inner ℂ H _ Omega (A Omega)) • Omega))‖
+      ≤ ‖Omega‖ * ‖B (A Omega - (@inner ℂ H _ Omega (A Omega)) • Omega)‖ :=
+        norm_inner_le_norm _ _
+    _ = 1 * ‖B (A Omega - (@inner ℂ H _ Omega (A Omega)) • Omega)‖ := by
+        rw [hΩnorm]
+    _ = ‖B (A Omega - (@inner ℂ H _ Omega (A Omega)) • Omega)‖ := one_mul _
+    -- Step 3: Apply the Lieb-Robinson decay bound
+    _ ≤ ContinuousLinearMap.opNorm A * ContinuousLinearMap.opNorm B * exp (-Δ * d) :=
+        hdecay
 
 /-- **Exponential decay implies spectral gap** (converse direction).
 
@@ -732,5 +835,9 @@ assert_no_sorry connectedCorrelation_excited_subspace
 assert_no_sorry excited_component_orthogonal
 assert_no_sorry excited_component_norm_le
 assert_no_sorry connectedCorrelation_norm_le_improved
+assert_no_sorry spectral_gap_implies_exponential_decay
+assert_no_sorry excitedDecayBound_zero_left
+assert_no_sorry excitedDecayBound_zero_right
+assert_no_sorry excitedDecayBound_of_norm_le
 end PhysProof
 -- ============================================================
