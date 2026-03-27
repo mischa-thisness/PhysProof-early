@@ -23,7 +23,7 @@
 - [x] **DATA-01**: Server-side fetching from PDG API for particle masses and coupling constants
 - [x] **DATA-02**: Server-side fetching from NIST/CODATA for fundamental constants
 - [x] **DATA-03**: KV caching with tiered TTLs (30d PDG, 90d CODATA, 7d HEPData)
-- [ ] **DATA-04**: Client-triggered refresh for specific datasets with loading states
+- [x] **DATA-04**: Client-triggered refresh for specific datasets with loading states
 - [x] **DATA-05**: Fallback to bundled data when APIs are unavailable
 - [x] **DATA-06**: `/api/data/:dataset` endpoint returning structured JSON for each dataset
 
@@ -128,7 +128,7 @@
 | DATA-01 | Phase 5, Plan 1 | Complete |
 | DATA-02 | Phase 5, Plan 1 | Complete |
 | DATA-03 | Phase 5, Plan 1 | Complete |
-| DATA-04 | Phase 5 | Pending |
+| DATA-04 | Phase 5 | Complete |
 | DATA-05 | Phase 5, Plan 1 | Complete |
 | DATA-06 | Phase 5, Plan 1 | Complete |
 | NAR-01 | Phase 6 | Pending |
