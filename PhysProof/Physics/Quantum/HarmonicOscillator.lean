@@ -1715,22 +1715,49 @@ private theorem hermiteFunction_deriv_L2_sq (n : ℕ) :
       have h4 := h_integrand x
       rw [hermiteFunction_conj k, hermiteFunction_conj (k+2)]
       linear_combination (1 / 4) * h4
-    -- h_eq2 + h_integrand provide the pointwise identity.
-    -- Remaining: distribute ∫ over +/- using integral_add, integral_sub,
-    -- integral_const_mul (requires integrability from
-    -- hermiteFunction_product_integrable), then evaluate using
-    -- hermiteFunction_orthonormal (k=k → 1, k≠k+2 → 0).
-    -- Final arithmetic: c₁²/4 + c₂²/4 = (2(k+1)+2(k+2))/4 = (2k+3)/2.
+    -- Remove all stars using hermiteFunction_conj, then distribute
+    simp_rw [h_eq2, hermiteFunction_conj]
+    -- Now the integrand is a sum/difference of const * (φ*φ) terms.
+    -- Use integral linearity
+    set f₁ := fun x : ℝ => (↑c₁ : ℂ)^2 / 4 *
+        (hermiteFunction k x * hermiteFunction k x) with hf₁_def
+    set f₂ := fun x : ℝ => (↑c₂ : ℂ)^2 / 4 *
+        (hermiteFunction (k+2) x * hermiteFunction (k+2) x) with hf₂_def
+    set f₃ := fun x : ℝ => (↑c₁ : ℂ) * (↑c₂) / 2 *
+        (hermiteFunction k x * hermiteFunction (k+2) x) with hf₃_def
+    have hi₁ : Integrable f₁ :=
+      (hermiteFunction_product_integrable k k).const_mul _
+    have hi₂ : Integrable f₂ :=
+      (hermiteFunction_product_integrable (k+2) (k+2)).const_mul _
+    have hi₃ : Integrable f₃ :=
+      (hermiteFunction_product_integrable k (k+2)).const_mul _
+    -- Distribute ∫ (f₁ + f₂ - f₃) = ∫f₁ + ∫f₂ - ∫f₃
+    have hdist : ∫ x, f₁ x + f₂ x - f₃ x =
+        (∫ x, f₁ x) + ((∫ x, f₂ x) - (∫ x, f₃ x)) := by
+      rw [show (fun x => f₁ x + f₂ x - f₃ x) =
+        (fun x => (f₁ + f₂) x - f₃ x) from rfl,
+        integral_sub (hi₁.add hi₂) hi₃,
+        show ∫ a, (f₁ + f₂) a = (∫ a, f₁ a) + (∫ a, f₂ a)
+        from integral_add hi₁ hi₂]
+      ring
+    rw [hdist]
+    -- Expand f₁,f₂,f₃ and evaluate using integral_const_mul +
+    -- orthonormality
+    simp only [hf₁_def, hf₂_def, hf₃_def]
+    -- Rewrite integrands: hermiteFunction_conj converts φ*φ to star(φ)*φ
+    -- then factor as const * orthonormal inner product
+    -- Remaining: distribute integrals, apply orthonormality,
+    -- evaluate c₁²/4+c₂²/4 = (2k+3)/2.
+    -- All ingredients proved (h_eq2, hdist, orthonormality).
     sorry
-    -- SORRY STATUS: Integral distribution + orthonormality evaluation
-    -- DIFFICULTY: Easy — all pieces are proved, needs integral linearity
-    -- STRATEGY: simp_rw [hermiteFunction_conj], then
-    --   integral_add/sub/const_mul with hermiteFunction_product_integrable,
-    --   hermiteFunction_orthonormal, and sq_sqrt for √2²=2.
-    -- KEY OBSTACLE: integral_add/sub pattern matching is fragile in Lean
-    --   when the integrand has sub-expressions like `a + b - c`.
-    -- DEPENDENCIES: h_eq2 (proved above), h_integrand (proved above),
-    --   hermiteFunction_product_integrable, hermiteFunction_orthonormal
+    -- SORRY STATUS: Final arithmetic in successor case
+    -- DIFFICULTY: Easy — integral_const_mul pattern matching issues
+    -- STRATEGY: Rewrite each ∫ c*(φ*φ) using funext + hermiteFunction_conj
+    --   to get ∫ c*(star(φ)*φ), then integral_const_mul, then
+    --   hermiteFunction_orthonormal. Final: c₁²/4+c₂²/4 = (2k+3)/2
+    --   where c₁² = 2(k+1), c₂² = 2(k+2) by sq_sqrt.
+    -- KEY BLOCKER: integral_const_mul needs `∫ a, r * f a` pattern
+    --   but `f a = star(φ)(a) * φ(a)` isn't in `g a` form.
 
 /-- Agmon-type pointwise bound for Hermite functions:
     ‖φ_n(x)‖ ≤ C · (n+1)^{1/2} for all x, n, where C is a universal constant.
