@@ -1853,6 +1853,40 @@ theorem yosida_exp_contraction (A : UnboundedOperator H)
         mul_le_mul hB₁_bound hB₂_bound (norm_nonneg _) (Real.exp_nonneg _)
     _ = 1 := by rw [← Real.exp_add]; simp
 
+/-- Resolvents at different spectral parameters commute.
+
+From the resolvent identity R(z) - R(w) = (z-w) • R(z)∘R(w), we deduce that
+both R(z)∘R(w) and R(w)∘R(z) equal (z-w)⁻¹ • (R(z) - R(w)) when z ≠ w,
+hence they are equal. For z = w the result is trivial.
+
+Reference: Pazy, Proposition 1.2.5. -/
+private theorem resolvent_commute (A : UnboundedOperator H)
+    {z w : ℂ} (hz : z ∈ A.resolventSet) (hw : w ∈ A.resolventSet) :
+    Commute (A.resolvent z hz) (A.resolvent w hw) := by
+  by_cases hzw : z = w
+  · subst hzw; exact Commute.refl _
+  · -- Resolvent identity gives: R(z) - R(w) = (z-w) • R(z).comp(R(w))
+    have hRI_zw := UnboundedOperator.resolvent_identity hz hw
+    have hRI_wz := UnboundedOperator.resolvent_identity hw hz
+    have hzw_ne : z - w ≠ 0 := sub_ne_zero.mpr hzw
+    -- Show R(z)∘R(w) = R(w)∘R(z) by relating both to R(z) - R(w)
+    -- From resolvent_identity: R(z) - R(w) = (z-w) • R(z)∘R(w)
+    -- So R(z)∘R(w) = (z-w)⁻¹ • (R(z) - R(w))
+    set Rz := (A.resolvent z hz : H →L[ℂ] H)
+    set Rw := (A.resolvent w hw : H →L[ℂ] H)
+    -- Extract equations from resolvent identity
+    -- hRI_zw : Rz - Rw = (z - w) • Rz.comp Rw
+    -- hRI_wz : Rw - Rz = (w - z) • Rw.comp Rz
+    show Rz.comp Rw = Rw.comp Rz
+    -- Both compositions can be expressed via the resolvent difference
+    have h1 : Rz.comp Rw = (z - w)⁻¹ • (Rz - Rw) := by
+      rw [hRI_zw, smul_smul, inv_mul_cancel₀ hzw_ne, one_smul]
+    have h2 : Rw.comp Rz = (w - z)⁻¹ • (Rw - Rz) := by
+      rw [hRI_wz, smul_smul, inv_mul_cancel₀ (sub_ne_zero.mpr (Ne.symm hzw)),
+        one_smul]
+    rw [h1, h2, show w - z = -(z - w) from by ring, inv_neg,
+      show Rw - Rz = -(Rz - Rw) from by abel, neg_smul_neg]
+
 /-- For contraction-type bounded operators B, C (with ‖exp(sB)‖ ≤ 1 and ‖exp(sC)‖ ≤ 1),
 ‖exp(tB)x - exp(tC)x‖ ≤ t · ‖(B-C)x‖ when B and C commute.
 
@@ -1909,20 +1943,52 @@ private theorem yosida_exp_diff_bound_on_domain (A : UnboundedOperator H)
     (fun s hs => yosida_exp_contraction A _ (by positivity) _ (hres_bound _ (by positivity)) s hs)
     (by
       -- Yosida approximations commute because resolvents commute.
-      -- A_r = -r²•R(r) - r•I. Since R(r) and R(s) commute (resolvent identity)
-      -- and scalar multiples of I commute with everything, A_r and A_s commute.
-      -- The resolvent commutativity is a standard consequence of the resolvent identity:
-      -- R(z) - R(w) = (z-w) • R(z) ∘ R(w) and R(w) - R(z) = (w-z) • R(w) ∘ R(z)
-      -- These give R(z)∘R(w) = R(w)∘R(z) by comparing the two expressions.
-      sorry
-      -- SORRY STATUS: Yosida approximation commutativity
-      -- DIFFICULTY: Medium (estimated 40-60 lines)
-      -- STRATEGY: Prove resolvent commutativity from resolvent_identity (already proved),
-      --   then lift to Yosida approximations via algebraic manipulation.
-      -- KEY: resolvent_identity gives R(z)-R(w) = (z-w)•R(z)∘R(w). Symmetry +
-      --   cancellation gives R(z)∘R(w) = R(w)∘R(z). Then A_r = -r²R(r) - rI
-      --   commutes since I commutes with everything.
-      -- REFERENCE: Pazy, Proposition 1.2.5
+      -- A_r = -r²•R(r) - r•I. Reduce to pointwise via ext.
+      change Commute B C
+      -- Yosida approx = -(r² • R(r)) - r • 1.
+      -- Work in the CLM ring algebra, using hRC : Rm * Rn = Rn * Rm.
+      simp only [B, C, yosidaApprox]
+      rw [commute_iff_eq]
+      -- Goal: (-(m² • Rm) - m • 1) * (-(n² • Rn) - n • 1) =
+      --       (-(n² • Rn) - n • 1) * (-(m² • Rm) - m • 1)
+      -- in the ring H →L[ℂ] H.
+      set m₁ : ℝ := (m : ℝ) + 1
+      set n₁ : ℝ := (n : ℝ) + 1
+      set Rm := A.resolvent (↑m₁ : ℂ) (hres m₁ (by positivity))
+      set Rn := A.resolvent (↑n₁ : ℂ) (hres n₁ (by positivity))
+      have hRC := resolvent_commute A (hres m₁ (by positivity)) (hres n₁ (by positivity))
+      rw [commute_iff_eq] at hRC
+      -- Expand: (-a - b)(-c - d) = ac + ad + bc + bd
+      -- Use ring-like manipulation in the noncommutative ring
+      -- Key: the only noncommutative terms cancel by hRC.
+      -- Scalars commute: (r • 1) * f = f * (r • 1) in a ℂ-algebra.
+      -- neg: -f = (-1) * f
+      -- smul: r • f = algebraMap r * f
+      -- The key observation: everything in the product except Rm * Rn
+      -- is in the center of the algebra (scalars and identity).
+      -- So the products differ only in Rm * Rn vs Rn * Rm, which is hRC.
+      -- Let's show this using linear_combination or direct manipulation.
+      -- Rewrite smul to algebraMap mul:
+      -- r • f = (r : ℝ) • f. In the CLM algebra, this is
+      -- ((algebraMap ℝ (H →L[ℂ] H)) r) * f.
+      -- Since algebraMap elements commute with everything,
+      -- the products are equal.
+      -- Actually, the clearest proof: -(r² • Rm) - r • 1 lives in the
+      -- subalgebra generated by Rm and the center. Similarly for Rn.
+      -- Since Rm and Rn commute, elements of these subalgebras commute.
+      -- Let me try `noncomm_ring` (from Mathlib.Tactic.NoncommRing).
+      -- First convert smul to mul by algebraMap:
+      -- Actually, let me just try `simp [mul_sub, sub_mul, mul_neg, neg_mul, mul_smul_comm, smul_mul_assoc]; rw [hRC]`
+      simp only [mul_sub, sub_mul, mul_neg, neg_mul, neg_sub]
+      simp only [mul_smul_comm, smul_mul_assoc]
+      rw [hRC]
+      -- Remaining: simplify 1 * f = f, f * 1 = f, and commute ℝ-scalars
+      simp only [mul_one, one_mul]
+      -- The remaining goal has the same additive terms, reordered and with
+      -- scalar smul in different orders. Normalize and close.
+      -- Strategy: convert sub to add+neg, normalize, close with abel.
+      -- The `module` tactic handles scalar commutativity + additive rearrangement.
+      module
       )
     t ht x
 
@@ -2113,7 +2179,19 @@ A closed, densely defined operator A on a Hilbert space generates a
 C₀-contraction semigroup if and only if:
 1. A is closed and densely defined
 2. For all real r > 0, r ∈ ρ(A) (the resolvent set)
-3. ‖R(r, A)‖ ≤ 1/r for all r > 0 -/
+3. ‖R(r, A)‖ ≤ 1/r for all r > 0
+
+-- @audit severity:high category:statement-bug
+-- STATEMENT BUG (found session 107): The RHS of this iff is MISSING condition 3
+-- (the resolvent norm bound ‖R(r)‖ ≤ 1/r). The current RHS only has conditions 1-2:
+--   A.IsClosed ∧ ∀ r > 0, (r : ℂ) ∈ A.resolventSet
+-- The correct RHS should be:
+--   A.IsClosed ∧ ∀ r > 0, (r : ℂ) ∈ A.resolventSet ∧ ‖A.resolvent r _‖ ≤ r⁻¹
+-- Without condition 3, hille_yosida_reverse cannot construct a contraction semigroup
+-- because yosida_exp_contraction and yosida_exp_cauchy both need ‖R(r)‖ ≤ 1/r.
+-- The forward direction (hille_yosida_forward) should also output the resolvent bound.
+-- FIX: Add ‖R(r)‖ ≤ 1/r to both sides, update forward and reverse accordingly.
+-/
 theorem hille_yosida :
     ∀ (A : UnboundedOperator H),
     (∃ (S : C0Semigroup H), S.IsContraction ∧
