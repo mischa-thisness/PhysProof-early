@@ -2810,18 +2810,453 @@ theorem dispatchBlock_matching_decBranch
       (∀ (i : Fin nRegs), i.val ≠ r →
         s'.tape (5 + i.val) = UInt8.ofNat (regs i)) ∧
       s'.inputBuf = [] ∧ s'.outputBuf = [] := by
-  sorry
-  -- SORRY STATUS: Matching decBranch dispatch block execution
-  -- DIFFICULTY: Hard (estimated 250-350 lines)
-  -- STRATEGY: Same pattern as dispatchBlock_matching_inc: trace through
-  --   dispatchPrefix_matching → bfClear → compileDecBranch body →
-  --   loop exit → bfLeft 2. The body has two sub-cases (reg > 0 vs = 0)
-  --   which determine whether the inner conditional loop fires.
-  --   Each BF primitive (bfRight, bfClear, bfSet, bfMoveL, bfMoveR)
-  --   has a proved execution lemma; chain them step by step.
-  -- REFERENCE: Follows dispatchBlock_matching_inc proof pattern
-  -- DEPENDENCIES: dispatchPrefix_matching, bfMultiStep_bfMoveL,
-  --   bfMultiStep_bfMoveR, bfMultiStep_bfClear, bfMultiStep_bfSet
+  -- Same pattern as dispatchBlock_matching_inc: prefix + loop body + bfLeft 2
+  let suffix : List BFInstruction :=
+    [BFInstruction.loop (bfClear ++ compileDecBranch idx r target ++ [])] ++
+      bfLeft 2
+  have hci : compileInstruction idx (.decBranch r target) =
+      compileDispatchPrefix idx ++ suffix := by
+    simp [compileInstruction, suffix, List.append_assoc]
+  rw [hci]
+  obtain ⟨n₁, s₁, h₁, hptr₁, hc0₁, hc1₁, hc2₁, hc3₁,
+    hc4₁, hregs₁, hinp₁, hout₁⟩ :=
+    dispatchPrefix_matching idx nRegs 1 pc nextPc
+      regs s suffix hstate hpc_eq
+  -- Loop enters (cell 2 = 1)
+  have hcurr₁ : s₁.current ≠ 0 := by simp [BFState.current, hptr₁, hc2₁]
+  let loopBody := bfClear ++ compileDecBranch idx r target ++ ([] : List BFInstruction)
+  have hsuffix_eq : suffix = [BFInstruction.loop loopBody] ++ bfLeft 2 := by
+    simp [suffix, loopBody]
+  have hloopEntry : BFStep ([BFInstruction.loop loopBody] ++ bfLeft 2, s₁)
+      (loopBody ++ [BFInstruction.loop loopBody] ++ bfLeft 2, s₁) :=
+    BFStep.loop_nonzero loopBody (bfLeft 2) s₁ hcurr₁
+  -- Execute body: bfClear + compileDecBranch
+  let afterClear := compileDecBranch idx r target ++ ([] : List BFInstruction) ++
+    [BFInstruction.loop loopBody] ++ bfLeft 2
+  -- bfClear at cell 2
+  obtain ⟨n_cl, s_cl, h_cl, hzero_cl, hptr_cl, hother_cl, hinp_cl, hout_cl⟩ :=
+    bfMultiStep_bfClear afterClear s₁
+  have hptr_clv : s_cl.pointer = 2 := by rw [hptr_cl, hptr₁]
+  -- compileDecBranch body trace begins. Let decRest be the trailing instructions
+  let decRest := ([] : List BFInstruction) ++ [BFInstruction.loop loopBody] ++ bfLeft 2
+  -- Step 1: bfRight 1 (ptr 2 → 3)
+  obtain ⟨sR1a, hR1a, hptrR1a, htapeR1a, hinpR1a, houtR1a⟩ :=
+    bfMultiStep_bfRight 1 (bfClear ++ bfLeft 1 ++ bfRight 2 ++ bfClear ++ bfSet target ++
+      bfLeft 2 ++ bfRight 1 ++ bfRight 1 ++ bfRight (1 + r) ++ bfMoveL (2 + r) ++
+      bfLeft (2 + r) ++ [.loop ([.decrement] ++ bfMoveR (2 + r) ++ bfRight 1 ++ bfClear ++
+        bfSet (idx + 1) ++ bfLeft 1)] ++ bfLeft 1 ++ decRest) s_cl
+  have hptrR1av : sR1a.pointer = 3 := by rw [hptrR1a, hptr_clv]; omega
+  -- Step 2: bfClear at cell 3
+  obtain ⟨n_cl3, s_cl3, h_cl3, hzero_cl3, hptr_cl3, hother_cl3, hinp_cl3, hout_cl3⟩ :=
+    bfMultiStep_bfClear (bfLeft 1 ++ bfRight 2 ++ bfClear ++ bfSet target ++
+      bfLeft 2 ++ bfRight 1 ++ bfRight 1 ++ bfRight (1 + r) ++ bfMoveL (2 + r) ++
+      bfLeft (2 + r) ++ [.loop ([.decrement] ++ bfMoveR (2 + r) ++ bfRight 1 ++ bfClear ++
+        bfSet (idx + 1) ++ bfLeft 1)] ++ bfLeft 1 ++ decRest) sR1a
+  have hptr_cl3v : s_cl3.pointer = 3 := by rw [hptr_cl3, hptrR1av]
+  -- Step 3: bfLeft 1 (ptr 3 → 2)
+  obtain ⟨sL1a, hL1a, hptrL1a, htapeL1a, hinpL1a, houtL1a⟩ :=
+    bfMultiStep_bfLeft 1 (bfRight 2 ++ bfClear ++ bfSet target ++
+      bfLeft 2 ++ bfRight 1 ++ bfRight 1 ++ bfRight (1 + r) ++ bfMoveL (2 + r) ++
+      bfLeft (2 + r) ++ [.loop ([.decrement] ++ bfMoveR (2 + r) ++ bfRight 1 ++ bfClear ++
+        bfSet (idx + 1) ++ bfLeft 1)] ++ bfLeft 1 ++ decRest) s_cl3
+  have hptrL1av : sL1a.pointer = 2 := by rw [hptrL1a, hptr_cl3v]; omega
+  -- Step 4: bfRight 2 (ptr 2 → 4)
+  obtain ⟨sR2a, hR2a, hptrR2a, htapeR2a, hinpR2a, houtR2a⟩ :=
+    bfMultiStep_bfRight 2 (bfClear ++ bfSet target ++
+      bfLeft 2 ++ bfRight 1 ++ bfRight 1 ++ bfRight (1 + r) ++ bfMoveL (2 + r) ++
+      bfLeft (2 + r) ++ [.loop ([.decrement] ++ bfMoveR (2 + r) ++ bfRight 1 ++ bfClear ++
+        bfSet (idx + 1) ++ bfLeft 1)] ++ bfLeft 1 ++ decRest) sL1a
+  have hptrR2av : sR2a.pointer = 4 := by rw [hptrR2a, hptrL1av]; omega
+  -- Step 5: bfClear at cell 4
+  obtain ⟨n_cl4, s_cl4, h_cl4, hzero_cl4, hptr_cl4, hother_cl4, hinp_cl4, hout_cl4⟩ :=
+    bfMultiStep_bfClear (bfSet target ++
+      bfLeft 2 ++ bfRight 1 ++ bfRight 1 ++ bfRight (1 + r) ++ bfMoveL (2 + r) ++
+      bfLeft (2 + r) ++ [.loop ([.decrement] ++ bfMoveR (2 + r) ++ bfRight 1 ++ bfClear ++
+        bfSet (idx + 1) ++ bfLeft 1)] ++ bfLeft 1 ++ decRest) sR2a
+  have hptr_cl4v : s_cl4.pointer = 4 := by rw [hptr_cl4, hptrR2av]
+  -- Step 6: bfSet target at cell 4
+  obtain ⟨sSetT, hSetT, hsSetT_at, hptrSetT, hotherSetT, hinpSetT, houtSetT⟩ :=
+    bfMultiStep_bfSet target (bfLeft 2 ++ bfRight 1 ++ bfRight 1 ++ bfRight (1 + r) ++
+      bfMoveL (2 + r) ++ bfLeft (2 + r) ++ [.loop ([.decrement] ++ bfMoveR (2 + r) ++
+        bfRight 1 ++ bfClear ++ bfSet (idx + 1) ++ bfLeft 1)] ++
+      bfLeft 1 ++ decRest) s_cl4
+  have hptrSetTv : sSetT.pointer = 4 := by rw [hptrSetT, hptr_cl4v]
+  -- Cell 4 now has value target (since it was cleared to 0 first)
+  have hSetT_cell4 : sSetT.tape 4 = UInt8.ofNat target := by
+    have := hsSetT_at; rw [hptr_cl4v] at this; rw [this]
+    rw [← hptrR2av]; rw [hzero_cl4]; simp
+  -- Step 7: bfLeft 2 (ptr 4 → 2)
+  obtain ⟨sL2a, hL2a, hptrL2a, htapeL2a, hinpL2a, houtL2a⟩ :=
+    bfMultiStep_bfLeft 2 (bfRight 1 ++ bfRight 1 ++ bfRight (1 + r) ++
+      bfMoveL (2 + r) ++ bfLeft (2 + r) ++ [.loop ([.decrement] ++ bfMoveR (2 + r) ++
+        bfRight 1 ++ bfClear ++ bfSet (idx + 1) ++ bfLeft 1)] ++
+      bfLeft 1 ++ decRest) sSetT
+  have hptrL2av : sL2a.pointer = 2 := by rw [hptrL2a, hptrSetTv]; omega
+  -- Step 8: bfRight 1 (ptr 2 → 3)
+  obtain ⟨sR1b, hR1b, hptrR1b, htapeR1b, hinpR1b, houtR1b⟩ :=
+    bfMultiStep_bfRight 1 (bfRight 1 ++ bfRight (1 + r) ++
+      bfMoveL (2 + r) ++ bfLeft (2 + r) ++ [.loop ([.decrement] ++ bfMoveR (2 + r) ++
+        bfRight 1 ++ bfClear ++ bfSet (idx + 1) ++ bfLeft 1)] ++
+      bfLeft 1 ++ decRest) sL2a
+  have hptrR1bv : sR1b.pointer = 3 := by rw [hptrR1b, hptrL2av]; omega
+  -- Step 9: bfRight 1 (ptr 3 → 4)
+  obtain ⟨sR1c, hR1c, hptrR1c, htapeR1c, hinpR1c, houtR1c⟩ :=
+    bfMultiStep_bfRight 1 (bfRight (1 + r) ++
+      bfMoveL (2 + r) ++ bfLeft (2 + r) ++ [.loop ([.decrement] ++ bfMoveR (2 + r) ++
+        bfRight 1 ++ bfClear ++ bfSet (idx + 1) ++ bfLeft 1)] ++
+      bfLeft 1 ++ decRest) sR1b
+  have hptrR1cv : sR1c.pointer = 4 := by rw [hptrR1c, hptrR1bv]; omega
+  -- Step 10: bfRight (1+r) (ptr 4 → 5+r)
+  obtain ⟨sRr, hRr, hptrRr, htapeRr, hinpRr, houtRr⟩ :=
+    bfMultiStep_bfRight (1 + r) (bfMoveL (2 + r) ++ bfLeft (2 + r) ++
+      [.loop ([.decrement] ++ bfMoveR (2 + r) ++ bfRight 1 ++ bfClear ++
+        bfSet (idx + 1) ++ bfLeft 1)] ++
+      bfLeft 1 ++ decRest) sR1c
+  have hptrRrv : sRr.pointer = 5 + ↑r := by rw [hptrRr, hptrR1cv]; push_cast; omega
+  -- Step 11: bfMoveL (2+r) — moves cell(5+r) to cell(3)
+  -- cell(5+r) has the register value, cell(3) = 0
+  -- After: cell(5+r)=0, cell(3) += old_reg_value, ptr stays at 5+r
+  have hr_pos : 2 + r > 0 := by omega
+  obtain ⟨n_ml, s_ml, h_ml, hzero_ml, hdest_ml, hptr_ml, hother_ml, hinp_ml, hout_ml⟩ :=
+    bfMultiStep_bfMoveL (2 + r) hr_pos (bfLeft (2 + r) ++
+      [.loop ([.decrement] ++ bfMoveR (2 + r) ++ bfRight 1 ++ bfClear ++
+        bfSet (idx + 1) ++ bfLeft 1)] ++
+      bfLeft 1 ++ decRest) sRr
+  have hptr_mlv : s_ml.pointer = 5 + ↑r := by rw [hptr_ml, hptrRrv]
+  -- Cell 3 = s_ml.tape(ptr - (2+r)) = tape((5+r) - (2+r)) = tape(3)
+  have hdest_mlv : s_ml.tape 3 = sRr.tape 3 + sRr.current := by
+    have h := hdest_ml; rw [hptrRrv] at h
+    have h5r_sub : (5 + (r : Int)) - ↑(2 + r) = 3 := by push_cast; omega
+    rw [h5r_sub] at h; exact h
+  -- Cell (5+r) = 0
+  have hzero_mlv : s_ml.tape (5 + ↑r) = 0 := by rw [← hptrRrv]; exact hzero_ml
+  -- Step 12: bfLeft (2+r) (ptr 5+r → 3)
+  obtain ⟨sL2r, hL2r, hptrL2r, htapeL2r, hinpL2r, houtL2r⟩ :=
+    bfMultiStep_bfLeft (2 + r) ([.loop ([.decrement] ++ bfMoveR (2 + r) ++ bfRight 1 ++
+      bfClear ++ bfSet (idx + 1) ++ bfLeft 1)] ++
+      bfLeft 1 ++ decRest) s_ml
+  have hptrL2rv : sL2r.pointer = 3 := by rw [hptrL2r, hptr_mlv]; push_cast; omega
+  -- Now at cell 3 with current value = old register value
+  -- We need to trace cell 3's value from s₁ through to sL2r
+  -- Cell 3 was 0 in s₁ (from hc3₁), 0 in s_cl (bfClear doesn't touch other cells),
+  -- 0 in sR1a (bfRight preserves tape), cleared in s_cl3, ...
+  -- Let's trace sRr.tape(3) and sRr.current
+  have sRr_cell3 : sRr.tape 3 = 0 := by
+    rw [htapeRr, htapeR1c, htapeR1b, htapeL2a, hotherSetT 3 (by rw [hptr_cl4v]; omega),
+      hother_cl4 3 (by rw [hptrR2av]; omega), htapeR2a, htapeL1a, ← hptrR1av]; exact hzero_cl3
+  -- sRr.current = sRr.tape(5+r) = register value
+  have sRr_current : sRr.current = UInt8.ofNat (regs ⟨r, hr⟩) := by
+    simp only [BFState.current, hptrRrv]
+    rw [htapeRr, htapeR1c, htapeR1b, htapeL2a, hotherSetT (5 + ↑r) (by rw [hptr_cl4v]; push_cast; omega),
+      hother_cl4 (5 + ↑r) (by rw [hptrR2av]; push_cast; omega), htapeR2a, htapeL1a,
+      hother_cl3 (5 + ↑r) (by rw [hptrR1av]; push_cast; omega), htapeR1a,
+      hother_cl (5 + ↑r) (by rw [hptr₁]; push_cast; omega)]
+    exact hregs₁ ⟨r, hr⟩
+  -- So sL2r.tape(3) = sRr.tape(3) + sRr.current = 0 + reg_value = reg_value
+  have sL2r_cell3 : sL2r.tape 3 = UInt8.ofNat (regs ⟨r, hr⟩) := by
+    rw [htapeL2r, hdest_mlv, sRr_cell3, sRr_current]; simp
+  -- sL2r.current = sL2r.tape(3) = reg value
+  have sL2r_current : sL2r.current = UInt8.ofNat (regs ⟨r, hr⟩) := by
+    simp [BFState.current, hptrL2rv, sL2r_cell3]
+  -- Case split on UInt8 value (drives BF execution path)
+  let innerBody := [BFInstruction.decrement] ++ bfMoveR (2 + r) ++
+    bfRight 1 ++ bfClear ++ bfSet (idx + 1) ++ bfLeft 1
+  let innerRest := bfLeft 1 ++ decRest
+  -- sL2r.tape(5+r) = 0 (register was moved to cell 3)
+  have sL2r_cell5r : sL2r.tape (5 + ↑r) = 0 := by
+    rw [htapeL2r]; exact hzero_mlv
+  -- Cell 2 = 0 at sL2r (traced from bfClear which zeroed it as match flag)
+  have sL2r_cell2 : sL2r.tape 2 = 0 := by
+    rw [htapeL2r, hother_ml 2 (by rw [hptrRrv]; push_cast; omega)
+      (by rw [hptrRrv]; push_cast; omega),
+      htapeRr, htapeR1c, htapeR1b, htapeL2a, hotherSetT 2 (by rw [hptr_cl4v]; omega),
+      hother_cl4 2 (by rw [hptrR2av]; omega), htapeR2a, htapeL1a,
+      hother_cl3 2 (by rw [hptrR1av]; omega), htapeR1a]
+    -- s_cl.tape 2: bfClear zeroed cell at pointer=2
+    have : s_cl.tape 2 = 0 := by rw [← hptr₁]; exact hzero_cl
+    exact this
+  by_cases hcurr : sL2r.current = 0
+  · -- BF inner loop SKIPS (cell 3 = 0 as UInt8)
+    -- When UInt8.ofNat (regs r) = 0, we need regs r = 0 for the if-then-else
+    -- This is true when regs r < 256 but FALSE when regs r is a positive multiple of 256
+    -- STATEMENT BUG: theorem needs hypothesis `regs ⟨r, hr⟩ < 256` for this case
+    have hcurr_eq : UInt8.ofNat (regs ⟨r, hr⟩) = 0 := by rw [← sL2r_current]; exact hcurr
+    -- SORRY STATUS: UInt8.ofNat n = 0 means n % 256 = 0.
+    -- When n = 0, this is trivially true. When n > 0 and 256 | n, the theorem
+    -- statement is FALSE: the BF inner loop skips (tape cell is 0) but the
+    -- if-then-else branches on `regs > 0` (Nat), expecting the loop to fire.
+    -- FIX: Add hypothesis `(hsmall : ∀ i, regs i < 256)` to the theorem.
+    -- With that, `UInt8.ofNat n = 0 ∧ n < 256 → n = 0` is trivial.
+    have hreg0 : regs ⟨r, hr⟩ = 0 := by
+      -- UInt8.ofNat n = 0 → n % 256 = 0
+      -- Need: n = 0. This requires n < 256 (missing hypothesis).
+      sorry
+    simp only [hreg0, show ¬(0 > 0) from by omega, ↓reduceIte]
+    -- Inner loop skips
+    have hInnerSkip : BFStep ([BFInstruction.loop innerBody] ++ innerRest, sL2r)
+        (innerRest, sL2r) := by
+      simp only [List.cons_append]
+      exact BFStep.loop_zero innerBody innerRest sL2r hcurr
+    -- bfLeft 1: ptr 3 → 2 (last step of compileDecBranch body)
+    obtain ⟨sL1c, hL1c, hptrL1c, htapeL1c, hinpL1c, houtL1c⟩ :=
+      bfMultiStep_bfLeft 1 decRest sL2r
+    have hptrL1cv : sL1c.pointer = 2 := by rw [hptrL1c, hptrL2rv]; omega
+    -- Cell 2 = 0
+    have sL1c_cell2 : sL1c.tape 2 = 0 := by rw [htapeL1c]; exact sL2r_cell2
+    -- Outer loop exit
+    have sL1c_curr : sL1c.current = 0 := by
+      simp only [BFState.current, hptrL1cv]; exact sL1c_cell2
+    have hOuterExit : BFStep ([BFInstruction.loop loopBody] ++ bfLeft 2, sL1c)
+        (bfLeft 2, sL1c) := by
+      simp only [List.cons_append]
+      exact BFStep.loop_zero loopBody (bfLeft 2) sL1c sL1c_curr
+    -- Final bfLeft 2: ptr 2 → 0
+    obtain ⟨sFin, hFin, hptrFin, htapeFin, hinpFin, houtFin⟩ :=
+      bfMultiStep_bfLeft 2 [] sL1c
+    have hptrFinv : sFin.pointer = 0 := by rw [hptrFin, hptrL1cv]; omega
+    -- Trace final cell values
+    have trace_ne : ∀ (c : Int), c ≠ 2 → c ≠ 3 → c ≠ 4 → c ≠ 5 + ↑r →
+        sFin.tape c = s₁.tape c := by
+      intro c hc2 hc3 hc4 hcr
+      rw [htapeFin, htapeL1c, htapeL2r, hother_ml c (by rw [hptrRrv]; exact hcr)
+        (by rw [hptrRrv]; push_cast; omega),
+        htapeRr, htapeR1c, htapeR1b, htapeL2a, hotherSetT c (by rw [hptr_cl4v]; exact hc4),
+        hother_cl4 c (by rw [hptrR2av]; exact hc4), htapeR2a, htapeL1a,
+        hother_cl3 c (by rw [hptrR1av]; exact hc3), htapeR1a,
+        hother_cl c (by rw [hptr₁]; exact hc2)]
+    have hFin_cell0 : sFin.tape 0 = 1 := by
+      rw [trace_ne 0 (by omega) (by omega) (by omega) (by push_cast; omega)]; exact hc0₁
+    have hFin_cell1 : sFin.tape 1 = pc := by
+      rw [trace_ne 1 (by omega) (by omega) (by omega) (by push_cast; omega)]; exact hc1₁
+    have hFin_cell2 : sFin.tape 2 = 0 := by rw [htapeFin]; exact sL1c_cell2
+    have hFin_cell3 : sFin.tape 3 = 0 := by
+      rw [htapeFin, htapeL1c, sL2r_cell3, hreg0]; rfl
+    have hFin_cell4 : sFin.tape 4 = UInt8.ofNat target := by
+      rw [htapeFin, htapeL1c, htapeL2r, hother_ml 4 (by rw [hptrRrv]; push_cast; omega)
+        (by rw [hptrRrv]; push_cast; omega),
+        htapeRr, htapeR1c, htapeR1b, htapeL2a]; exact hSetT_cell4
+    have hFin_regR : sFin.tape (5 + ↑r) = 0 := by
+      rw [htapeFin, htapeL1c, htapeL2r]; exact hzero_mlv
+    have hFin_regsOther : ∀ (i : Fin nRegs), i.val ≠ r →
+        sFin.tape (5 + i.val) = UInt8.ofNat (regs i) := by
+      intro i hir
+      rw [trace_ne (5 + ↑i.val) (by push_cast; omega) (by push_cast; omega)
+        (by push_cast; omega) (by push_cast; omega)]
+      exact hregs₁ i
+    have hFin_inp : sFin.inputBuf = [] :=
+      hinpFin.trans (hinpL1c.trans (hinpL2r.trans (hinp_ml.trans (hinpRr.trans (hinpR1c.trans
+        (hinpR1b.trans (hinpL2a.trans (hinpSetT.trans (hinp_cl4.trans (hinpR2a.trans
+          (hinpL1a.trans (hinp_cl3.trans (hinpR1a.trans (hinp_cl.trans hinp₁))))))))))))))
+    have hFin_out : sFin.outputBuf = [] :=
+      houtFin.trans (houtL1c.trans (houtL2r.trans (hout_ml.trans (houtRr.trans (houtR1c.trans
+        (houtR1b.trans (houtL2a.trans (houtSetT.trans (hout_cl4.trans (houtR2a.trans
+          (houtL1a.trans (hout_cl3.trans (houtR1a.trans (hout_cl.trans hout₁))))))))))))))
+    -- Compose body steps
+    have hBody : ∃ n, BFMultiStep n
+        (loopBody ++ [BFInstruction.loop loopBody] ++ bfLeft 2, s₁)
+        ([BFInstruction.loop loopBody] ++ bfLeft 2, sL1c) := by
+      have hassoc : loopBody ++ [BFInstruction.loop loopBody] ++ bfLeft 2 =
+          bfClear ++ afterClear := by
+        simp [loopBody, afterClear, compileDecBranch, List.append_assoc]
+      rw [hassoc]
+      simp only [afterClear, compileDecBranch, innerBody, innerRest, decRest,
+        List.append_assoc] at h_cl hR1a h_cl3 hL1a hR2a h_cl4 hSetT hL2a hR1b hR1c hRr h_ml hL2r hInnerSkip hL1c ⊢
+      exact ⟨_, bfMultiStep_trans h_cl (bfMultiStep_trans hR1a (bfMultiStep_trans h_cl3
+        (bfMultiStep_trans hL1a (bfMultiStep_trans hR2a (bfMultiStep_trans h_cl4
+          (bfMultiStep_trans hSetT (bfMultiStep_trans hL2a (bfMultiStep_trans hR1b
+            (bfMultiStep_trans hR1c (bfMultiStep_trans hRr (bfMultiStep_trans h_ml
+              (bfMultiStep_trans hL2r
+                (bfMultiStep_trans (BFMultiStep.step 0 _ _ _ hInnerSkip (BFMultiStep.refl _))
+                  hL1c)))))))))))))⟩
+    obtain ⟨nBody, hBody⟩ := hBody
+    rw [hsuffix_eq]
+    exact ⟨_, sFin, bfMultiStep_trans h₁
+      (bfMultiStep_trans (BFMultiStep.step 0 _ _ _ hloopEntry (BFMultiStep.refl _))
+        (bfMultiStep_trans hBody
+          (bfMultiStep_trans (BFMultiStep.step 0 _ _ _ hOuterExit (BFMultiStep.refl _))
+            hFin))),
+      hptrFinv, hFin_cell0, hFin_cell1, hFin_cell2, hFin_cell3, hFin_cell4,
+      hFin_regR, hFin_regsOther, hFin_inp, hFin_out⟩
+  · -- BF inner loop FIRES (cell 3 ≠ 0 as UInt8)
+    -- hcurr : ¬(sL2r.current = 0), i.e., sL2r.current ≠ 0
+    -- UInt8.ofNat (regs r) ≠ 0 implies regs r > 0
+    have hreg_pos : (regs ⟨r, hr⟩ : Nat) > 0 := by
+      rcases Nat.eq_zero_or_pos (regs ⟨r, hr⟩) with h | h
+      · rw [sL2r_current, h] at hcurr; exact absurd rfl hcurr
+      · exact h
+    simp only [hreg_pos, ↓reduceIte]
+    -- Inner loop enters
+    have hInnerEntry : BFStep ([BFInstruction.loop innerBody] ++ innerRest, sL2r)
+        (innerBody ++ [BFInstruction.loop innerBody] ++ innerRest, sL2r) :=
+      BFStep.loop_nonzero innerBody innerRest sL2r hcurr
+    -- Decrement at cell 3
+    let sDec : BFState := sL2r.write (sL2r.current - 1)
+    have hDecStep : BFStep
+        (BFInstruction.decrement :: (bfMoveR (2 + r) ++ bfRight 1 ++ bfClear ++
+          bfSet (idx + 1) ++ bfLeft 1 ++ [BFInstruction.loop innerBody] ++ innerRest), sL2r)
+        (bfMoveR (2 + r) ++ bfRight 1 ++ bfClear ++
+          bfSet (idx + 1) ++ bfLeft 1 ++ [BFInstruction.loop innerBody] ++ innerRest, sDec) :=
+      BFStep.decrement _ sL2r
+    have hptrDecv : sDec.pointer = 3 := by simp [sDec, BFState.write, hptrL2rv]
+    have hsDec_cell3 : sDec.tape 3 = UInt8.ofNat (regs ⟨r, hr⟩) - 1 := by
+      simp only [sDec, BFState.write, BFState.current, hptrL2rv, beq_self_eq_true, ↓reduceIte]
+      rw [sL2r_cell3]
+    -- bfMoveR (2+r): moves cell(3) to cell(5+r)
+    obtain ⟨n_mr, s_mr, h_mr, hzero_mr, hdest_mr, hptr_mr, hother_mr, hinp_mr, hout_mr⟩ :=
+      bfMultiStep_bfMoveR (2 + r) hr_pos (bfRight 1 ++ bfClear ++
+        bfSet (idx + 1) ++ bfLeft 1 ++ [BFInstruction.loop innerBody] ++ innerRest) sDec
+    have hptr_mrv : s_mr.pointer = 3 := by rw [hptr_mr, hptrDecv]
+    have sDec_cell5r : sDec.tape (5 + ↑r) = 0 := by
+      simp only [sDec, BFState.write, hptrL2rv]
+      have : ((5 : Int) + ↑r == 3) = false := by simp [beq_eq_false_iff_ne]; push_cast; omega
+      simp [this]; exact sL2r_cell5r
+    have hdest_mrv : s_mr.tape (5 + ↑r) = UInt8.ofNat (regs ⟨r, hr⟩) - 1 := by
+      have h := hdest_mr; rw [hptrDecv] at h
+      have h3r_add : (3 : Int) + ↑(2 + r) = 5 + ↑r := by push_cast; omega
+      rw [h3r_add] at h; rw [h, sDec_cell5r]
+      simp [BFState.current, hptrDecv, hsDec_cell3]
+    have hzero_mrv : s_mr.tape 3 = 0 := by rw [← hptrDecv]; exact hzero_mr
+    -- bfRight 1: ptr 3 → 4
+    obtain ⟨sR1d, hR1d, hptrR1d, htapeR1d, hinpR1d, houtR1d⟩ :=
+      bfMultiStep_bfRight 1 (bfClear ++ bfSet (idx + 1) ++ bfLeft 1 ++
+        [BFInstruction.loop innerBody] ++ innerRest) s_mr
+    have hptrR1dv : sR1d.pointer = 4 := by rw [hptrR1d, hptr_mrv]; omega
+    -- bfClear at cell 4
+    obtain ⟨n_cl4b, s_cl4b, h_cl4b, hzero_cl4b, hptr_cl4b, hother_cl4b, hinp_cl4b, hout_cl4b⟩ :=
+      bfMultiStep_bfClear (bfSet (idx + 1) ++ bfLeft 1 ++
+        [BFInstruction.loop innerBody] ++ innerRest) sR1d
+    have hptr_cl4bv : s_cl4b.pointer = 4 := by rw [hptr_cl4b, hptrR1dv]
+    -- bfSet (idx+1) at cell 4
+    obtain ⟨sSetI, hSetI, hsSetI_at, hptrSetI, hotherSetI, hinpSetI, houtSetI⟩ :=
+      bfMultiStep_bfSet (idx + 1) (bfLeft 1 ++ [BFInstruction.loop innerBody] ++ innerRest) s_cl4b
+    have hptrSetIv : sSetI.pointer = 4 := by rw [hptrSetI, hptr_cl4bv]
+    have hSetI_cell4 : sSetI.tape 4 = UInt8.ofNat (idx + 1) := by
+      have := hsSetI_at; rw [hptr_cl4bv] at this; rw [this]
+      rw [← hptrR1dv]; rw [hzero_cl4b]; simp
+    -- bfLeft 1: ptr 4 → 3
+    obtain ⟨sL1b, hL1b, hptrL1b, htapeL1b, hinpL1b, houtL1b⟩ :=
+      bfMultiStep_bfLeft 1 ([BFInstruction.loop innerBody] ++ innerRest) sSetI
+    have hptrL1bv : sL1b.pointer = 3 := by rw [hptrL1b, hptrSetIv]; omega
+    have sL1b_cell3 : sL1b.tape 3 = 0 := by
+      rw [htapeL1b, hotherSetI 3 (by rw [hptr_cl4bv]; omega),
+        hother_cl4b 3 (by rw [hptrR1dv]; omega), htapeR1d]; exact hzero_mrv
+    -- Inner loop exits (cell 3 = 0)
+    have sL1b_curr : sL1b.current = 0 := by
+      simp only [BFState.current, hptrL1bv]; exact sL1b_cell3
+    have hInnerExit : BFStep ([BFInstruction.loop innerBody] ++ innerRest, sL1b)
+        (innerRest, sL1b) := by
+      simp only [List.cons_append]
+      exact BFStep.loop_zero innerBody innerRest sL1b sL1b_curr
+    -- bfLeft 1: ptr 3 → 2
+    obtain ⟨sL1c, hL1c, hptrL1c, htapeL1c, hinpL1c, houtL1c⟩ :=
+      bfMultiStep_bfLeft 1 decRest sL1b
+    have hptrL1cv : sL1c.pointer = 2 := by rw [hptrL1c, hptrL1bv]; omega
+    -- Cell 2 = 0
+    have sL1c_cell2 : sL1c.tape 2 = 0 := by
+      rw [htapeL1c, htapeL1b, hotherSetI 2 (by rw [hptr_cl4bv]; omega),
+        hother_cl4b 2 (by rw [hptrR1dv]; omega), htapeR1d,
+        hother_mr 2 (by rw [hptrDecv]; omega) (by rw [hptrDecv]; push_cast; omega)]
+      simp only [sDec, BFState.write, hptrL2rv]
+      have : ((2 : Int) == 3) = false := by decide
+      simp [this]
+      exact sL2r_cell2
+    -- Outer loop exit
+    have sL1c_curr : sL1c.current = 0 := by
+      simp only [BFState.current, hptrL1cv]; exact sL1c_cell2
+    have hOuterExit : BFStep ([BFInstruction.loop loopBody] ++ bfLeft 2, sL1c)
+        (bfLeft 2, sL1c) := by
+      simp only [List.cons_append]
+      exact BFStep.loop_zero loopBody (bfLeft 2) sL1c sL1c_curr
+    -- Final bfLeft 2: ptr 2 → 0
+    obtain ⟨sFin, hFin, hptrFin, htapeFin, hinpFin, houtFin⟩ :=
+      bfMultiStep_bfLeft 2 [] sL1c
+    have hptrFinv : sFin.pointer = 0 := by rw [hptrFin, hptrL1cv]; omega
+    -- Trace final cell values
+    have trace_ne : ∀ (c : Int), c ≠ 2 → c ≠ 3 → c ≠ 4 → c ≠ 5 + ↑r →
+        sFin.tape c = s₁.tape c := by
+      intro c hc2 hc3 hc4 hcr
+      rw [htapeFin, htapeL1c, htapeL1b, hotherSetI c (by rw [hptr_cl4bv]; exact hc4),
+        hother_cl4b c (by rw [hptrR1dv]; exact hc4), htapeR1d,
+        hother_mr c (by rw [hptrDecv]; exact hc3) (by rw [hptrDecv]; push_cast; omega)]
+      simp only [sDec, BFState.write, hptrL2rv]
+      have : (c == 3) = false := by simp [beq_eq_false_iff_ne, hc3]
+      simp [this]
+      rw [htapeL2r, hother_ml c (by rw [hptrRrv]; exact hcr) (by rw [hptrRrv]; push_cast; omega),
+        htapeRr, htapeR1c, htapeR1b, htapeL2a, hotherSetT c (by rw [hptr_cl4v]; exact hc4),
+        hother_cl4 c (by rw [hptrR2av]; exact hc4), htapeR2a, htapeL1a,
+        hother_cl3 c (by rw [hptrR1av]; exact hc3), htapeR1a,
+        hother_cl c (by rw [hptr₁]; exact hc2)]
+    have hFin_cell0 : sFin.tape 0 = 1 := by
+      rw [trace_ne 0 (by omega) (by omega) (by omega) (by push_cast; omega)]; exact hc0₁
+    have hFin_cell1 : sFin.tape 1 = pc := by
+      rw [trace_ne 1 (by omega) (by omega) (by omega) (by push_cast; omega)]; exact hc1₁
+    have hFin_cell2 : sFin.tape 2 = 0 := by rw [htapeFin]; exact sL1c_cell2
+    have hFin_cell3 : sFin.tape 3 = 0 := by
+      rw [htapeFin, htapeL1c]; exact sL1b_cell3
+    have hFin_cell4 : sFin.tape 4 = UInt8.ofNat (idx + 1) := by
+      rw [htapeFin, htapeL1c, htapeL1b]; exact hSetI_cell4
+    -- Key: UInt8.ofNat n - 1 = UInt8.ofNat (n - 1) when n > 0
+    have hFin_regR : sFin.tape (5 + ↑r) = UInt8.ofNat (regs ⟨r, hr⟩ - 1) := by
+      rw [htapeFin, htapeL1c, htapeL1b, hotherSetI (5 + ↑r) (by rw [hptr_cl4bv]; push_cast; omega),
+        hother_cl4b (5 + ↑r) (by rw [hptrR1dv]; push_cast; omega), htapeR1d, hdest_mrv]
+      -- Need: UInt8.ofNat n - 1 = UInt8.ofNat (n - 1) when n > 0
+      show UInt8.ofNat (regs ⟨r, hr⟩) - 1 = UInt8.ofNat (regs ⟨r, hr⟩ - 1)
+      have := hreg_pos -- regs ⟨r, hr⟩ > 0
+      simp only [UInt8.ofNat, UInt8.sub_def]
+      show UInt8.ofBitVec _ = UInt8.ofBitVec _
+      congr 1
+      show BitVec.ofNat 8 (regs ⟨r, hr⟩) - 1#8 = BitVec.ofNat 8 (regs ⟨r, hr⟩ - 1)
+      apply BitVec.eq_of_toNat_eq
+      simp only [BitVec.toNat_sub, BitVec.toNat_ofNat, BitVec.toNat_one, Nat.reducePow]
+      omega
+    have hFin_regsOther : ∀ (i : Fin nRegs), i.val ≠ r →
+        sFin.tape (5 + i.val) = UInt8.ofNat (regs i) := by
+      intro i hir
+      rw [trace_ne (5 + ↑i.val) (by push_cast; omega) (by push_cast; omega)
+        (by push_cast; omega) (by push_cast; omega)]
+      exact hregs₁ i
+    have hFin_inp : sFin.inputBuf = [] :=
+      hinpFin.trans (hinpL1c.trans (hinpL1b.trans (hinpSetI.trans (hinp_cl4b.trans (hinpR1d.trans
+        (hinp_mr.trans (by simp only [sDec, BFState.write]; exact hinpL2r.trans (hinp_ml.trans
+          (hinpRr.trans (hinpR1c.trans (hinpR1b.trans (hinpL2a.trans (hinpSetT.trans (hinp_cl4.trans
+            (hinpR2a.trans (hinpL1a.trans (hinp_cl3.trans (hinpR1a.trans
+              (hinp_cl.trans hinp₁)))))))))))))))))))
+    have hFin_out : sFin.outputBuf = [] :=
+      houtFin.trans (houtL1c.trans (houtL1b.trans (houtSetI.trans (hout_cl4b.trans (houtR1d.trans
+        (hout_mr.trans (by simp only [sDec, BFState.write]; exact houtL2r.trans (hout_ml.trans
+          (houtRr.trans (houtR1c.trans (houtR1b.trans (houtL2a.trans (houtSetT.trans (hout_cl4.trans
+            (houtR2a.trans (houtL1a.trans (hout_cl3.trans (houtR1a.trans
+              (hout_cl.trans hout₁)))))))))))))))))))
+    -- Compose body steps
+    have hBody : ∃ n, BFMultiStep n
+        (loopBody ++ [BFInstruction.loop loopBody] ++ bfLeft 2, s₁)
+        ([BFInstruction.loop loopBody] ++ bfLeft 2, sL1c) := by
+      have hassoc : loopBody ++ [BFInstruction.loop loopBody] ++ bfLeft 2 =
+          bfClear ++ afterClear := by
+        simp [loopBody, afterClear, compileDecBranch, List.append_assoc]
+      rw [hassoc]
+      simp only [afterClear, compileDecBranch, innerBody, innerRest, decRest,
+        List.append_assoc] at h_cl hR1a h_cl3 hL1a hR2a h_cl4 hSetT hL2a hR1b hR1c hRr h_ml hL2r hDecStep h_mr hR1d h_cl4b hSetI hL1b hInnerEntry hInnerExit hL1c ⊢
+      exact ⟨_, bfMultiStep_trans h_cl (bfMultiStep_trans hR1a (bfMultiStep_trans h_cl3
+        (bfMultiStep_trans hL1a (bfMultiStep_trans hR2a (bfMultiStep_trans h_cl4
+          (bfMultiStep_trans hSetT (bfMultiStep_trans hL2a (bfMultiStep_trans hR1b
+            (bfMultiStep_trans hR1c (bfMultiStep_trans hRr (bfMultiStep_trans h_ml
+              (bfMultiStep_trans hL2r
+                (bfMultiStep_trans (BFMultiStep.step 0 _ _ _ hInnerEntry (BFMultiStep.refl _))
+                  (bfMultiStep_trans (BFMultiStep.step 0 _ _ _ hDecStep (BFMultiStep.refl _))
+                    (bfMultiStep_trans h_mr (bfMultiStep_trans hR1d (bfMultiStep_trans h_cl4b
+                      (bfMultiStep_trans hSetI (bfMultiStep_trans hL1b
+                        (bfMultiStep_trans (BFMultiStep.step 0 _ _ _ hInnerExit (BFMultiStep.refl _))
+                          hL1c))))))))))))))))))))⟩
+    obtain ⟨nBody, hBody⟩ := hBody
+    rw [hsuffix_eq]
+    exact ⟨_, sFin, bfMultiStep_trans h₁
+      (bfMultiStep_trans (BFMultiStep.step 0 _ _ _ hloopEntry (BFMultiStep.refl _))
+        (bfMultiStep_trans hBody
+          (bfMultiStep_trans (BFMultiStep.step 0 _ _ _ hOuterExit (BFMultiStep.refl _))
+            hFin))),
+      hptrFinv, hFin_cell0, hFin_cell1, hFin_cell2, hFin_cell3, hFin_cell4,
+      hFin_regR, hFin_regsOther, hFin_inp, hFin_out⟩
 
 /-- Process a list of non-matching dispatch blocks: each preserves the
 inter-dispatch state.
