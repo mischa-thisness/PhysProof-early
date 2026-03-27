@@ -109,7 +109,10 @@ Plans:
   3. Lean proof snippets expand on click and render math with KaTeX
   4. Experimental data points appear with animated transitions as the user scrolls into the experiment section
   5. Each verdict displays a clear pass/fail indicator with a plain-language explanation accessible to non-physicists
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 06-01-PLAN.md -- Narrative CSS + HTML structure + Scrollama init + interactive behavior (NAR-01, NAR-02, NAR-03, NAR-04, NAR-05, NAR-06)
+- [ ] 06-02-PLAN.md -- Smoke test extension + visual verification checkpoint (NAR-01, NAR-02, NAR-03, NAR-04, NAR-05, NAR-06)
 **UI hint**: yes
 
 ### Phase 7: Core Scientific Visualizations
@@ -209,7 +212,7 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 | 3. Bekenstein & Spectral Validation | 0/2 | Planning complete | - |
 | 4. TestablePrediction Generalization | 0/0 | Not started | - |
 | 5. Data Pipeline | 0/0 | Not started | - |
-| 6. Narrative Journey | 0/0 | Not started | - |
+| 6. Narrative Journey | 0/2 | Planning complete | - |
 | 7. Core Scientific Visualizations | 0/0 | Not started | - |
 | 8. Data Explorer | 0/0 | Not started | - |
 | 9. Live Computation | 0/0 | Not started | - |
