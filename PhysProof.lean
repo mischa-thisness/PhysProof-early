@@ -9,6 +9,9 @@ import PhysProof.Foundations.Units
 import PhysProof.Foundations.PhysicalConstants
 import PhysProof.Foundations.Convention
 
+-- Validation: Experimental Physics Data
+import PhysProof.Validation.Measurement
+
 -- Algebra: Lie Groups & Representation Theory
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Algebra.LieGroup.CompactSimple
