@@ -92,9 +92,12 @@ The on-shell energy ω_p = √(‖p‖² + m²) has comprehensive proved propert
   on Fock space. Now used as the underlying function of fieldMap (with sorry'd linearity).
 - `segalFieldFn_vacuum` — PROVED: φ(f)|0⟩ = a†(conj f̃)|0⟩ (annihilation kills vacuum).
 
-### Nontriviality (PROVED modulo massShellRestriction_nonzero)
+### Nontriviality (SORRY-FREE)
 
-- `massShellRestriction_nonzero` — ∃ f, massShellRestriction m hm f ≠ 0 (sorry'd)
+- `massShellRestriction_nonzero` — PROVED: ∃ f, massShellRestriction m hm f ≠ 0.
+  Uses Fourier CLE surjectivity + real/imaginary decomposition to find a test function
+  whose mass shell restriction is nonzero. Key new infrastructure:
+  `massShellMeasure_isOpenPosMeasure` (positive density → charges all open sets).
 - `freeScalarField_isWightman` — PROVED: the free scalar field is nontrivial.
   Uses sector decomposition + ccr_vacuum to show φ(f)Ω ≠ c·Ω for nonzero f̃.
 
@@ -292,6 +295,26 @@ noncomputable instance massShellMeasure_hasTemperateGrowth (m : ℝ) (hm : 0 < m
     MeasureTheory.Measure (EuclideanSpace ℝ (Fin 3))).HasTemperateGrowth).exists_integrable
   exact ⟨n, hn.of_measure_le_smul ENNReal.ofReal_ne_top
     (massShellMeasure_le_smul_volume m hm)⟩
+
+/-- The mass shell measure charges every nonempty open set. This follows from the
+    positive density: 1/(2ω_p) > 0 everywhere, so the support of the density function
+    is all of ℝ³, and the lintegral over any open nonempty set is positive. -/
+noncomputable instance massShellMeasure_isOpenPosMeasure (m : ℝ) (hm : 0 < m) :
+    (massShellMeasure m hm).IsOpenPosMeasure := by
+  constructor
+  intro U hU ⟨x₀, hx₀⟩
+  unfold massShellMeasure
+  rw [MeasureTheory.withDensity_apply _ hU.measurableSet]
+  apply ne_of_gt
+  set f := fun p => ENNReal.ofReal (1 / (2 * onShellEnergy m hm p))
+  have hf_meas : Measurable f :=
+    Measurable.ennreal_ofReal (measurable_const.div (measurable_const.mul
+      (onShellEnergy_contDiff m hm).continuous.measurable))
+  have hf_support : Function.support f = Set.univ := by
+    ext p; simp only [Function.mem_support, Set.mem_univ, iff_true]
+    exact ne_of_gt (ENNReal.ofReal_pos.mpr (massShellDensity_pos m hm p))
+  rw [MeasureTheory.setLIntegral_pos_iff hf_meas, hf_support, Set.univ_inter]
+  exact hU.measure_pos MeasureTheory.volume ⟨x₀, hx₀⟩
 
 /-! ### Mass shell embedding and Fourier restriction -/
 
@@ -781,28 +804,81 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
   -- STRATEGY: Construct each axiom from Fock space infrastructure
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7; Glimm & Jaffe Ch. 3
 
+/-- There exists a nonzero complex Schwartz function at any given point.
+    Uses `exists_contDiff_tsupport_subset` to get a smooth bump function with value 1
+    at the point, then embeds it into ℂ via `Complex.ofRealCLM`. -/
+private lemma exists_schwartz_ne_zero_at (x₀ : EuclideanSpace ℝ (Fin 4)) :
+    ∃ h : SchwartzMap (EuclideanSpace ℝ (Fin 4)) ℂ, h x₀ ≠ 0 := by
+  obtain ⟨g, _, hg_compact, hg_smooth, _, hg_one⟩ :=
+    exists_contDiff_tsupport_subset (s := Set.univ) (x := x₀) (n := ⊤) (by exact Filter.univ_mem)
+  refine ⟨(hg_compact.toSchwartzMap hg_smooth).postcompCLM Complex.ofRealCLM, ?_⟩
+  simp only [SchwartzMap.postcompCLM_apply, Complex.ofRealCLM_apply]
+  change ¬(Complex.ofReal (g x₀) = 0); rw [hg_one]
+  exact Complex.ofReal_ne_zero.mpr one_ne_zero
+
+/-- If `massShellRestrictionFn` is nonzero at some point, then the L² element
+    `massShellRestriction` is nonzero. Uses `Continuous.ae_eq_iff_eq` with
+    `massShellMeasure_isOpenPosMeasure` to turn ae equality into pointwise equality. -/
+private lemma massShellRestriction_ne_zero_of_fn_ne_zero (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4)
+    (p₀ : EuclideanSpace ℝ (Fin 3)) (hp₀ : massShellRestrictionFn m hm f p₀ ≠ 0) :
+    massShellRestriction m hm f ≠ 0 := by
+  intro heq; apply hp₀
+  have hcont := massShellRestrictionFn_continuous m hm f
+  have hae : massShellRestrictionFn m hm f =ᵐ[massShellMeasure m hm] 0 := by
+    have h1 := MeasureTheory.MemLp.coeFn_toLp (massShellRestrictionFn_memLp m hm f)
+    have h2 : (massShellRestriction m hm f : MeasureTheory.Lp ℂ 2 (massShellMeasure m hm)) = 0 := heq
+    change (MeasureTheory.MemLp.toLp _ _) = 0 at h2
+    rw [h2] at h1
+    exact h1.symm.trans (MeasureTheory.Lp.coeFn_zero _ _ _)
+  exact congr_fun
+    ((Continuous.ae_eq_iff_eq (massShellMeasure m hm) hcont continuous_const).mp hae) p₀
+
 /-- There exists a Schwartz test function whose mass shell restriction is nonzero.
 
-    This is physically obvious: the Fourier transform of a Schwartz function can
-    be any Schwartz function, and the mass shell (a smooth hypersurface in ℝ⁴) has
-    positive measure in the coordinate chart on ℝ³, so the restriction cannot
-    vanish for all f. Formally, this requires exhibiting a specific f ∈ S(ℝ⁴)
-    whose Fourier transform is nonzero on the mass shell.
+    **Proof strategy:** The Fourier transform is a bijection on Schwartz space (CLE).
+    Pick any nonzero complex Schwartz function h at the mass shell point (m,0,0,0).
+    Take g = 𝓕⁻¹ h, decompose g into real + i·imaginary parts (both real Schwartz
+    functions). By Fourier linearity, 𝓕(toComplexSchwartz(Re g)) + i·𝓕(toComplexSchwartz(Im g))
+    evaluates to h at the mass shell point, which is nonzero. So at least one of the
+    two real Schwartz functions has a nonzero mass shell restriction.
 
     **Reference:** Reed & Simon Vol. II, §X.7 -/
 theorem massShellRestriction_nonzero (m : ℝ) (hm : 0 < m) :
     ∃ f : SchwartzSpace4, massShellRestriction m hm f ≠ 0 := by
-  sorry
-  -- SORRY STATUS: Existence of nonzero mass shell restriction
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Choose f ∈ S(ℝ⁴) with Fourier transform equal to a bump function
-  --   supported in a ball around the point (m, 0, 0, 0) on the mass shell.
-  --   The restriction to the mass shell is then a nonzero bump function
-  --   in L²(ℝ³, dΩ_m), hence nonzero as an L² element.
-  -- BLOCKED BY: Need to construct a specific Schwartz function with prescribed
-  --   Fourier transform support. Alternatively, use density of the Fourier image
-  --   of S(ℝ⁴) restricted to the mass shell in L²(dΩ_m).
-  -- REFERENCE: Reed & Simon Vol. II, §X.7; Folland QFT §4.3
+  -- Step 1: Pick h nonzero at mass shell point x₀ = (m, 0, 0, 0)
+  obtain ⟨h, hh⟩ := exists_schwartz_ne_zero_at (massShellEmbed m hm 0)
+  -- Step 2: g = 𝓕⁻¹ h, so 𝓕 g = h
+  set g := FourierTransform.fourierInv h
+  -- Step 3: Decompose into real/imaginary Schwartz parts
+  set g_re : SchwartzSpace4 := SchwartzMap.postcompCLM Complex.reCLM g
+  set g_im : SchwartzSpace4 := SchwartzMap.postcompCLM Complex.imCLM g
+  set a := toComplexSchwartz g_re
+  set b := toComplexSchwartz g_im
+  -- Decomposition: g = a + I • b  (since z = ofReal(re z) + I * ofReal(im z))
+  have hdecomp : g = a + Complex.I • b := by
+    show g = g_re.postcompCLM Complex.ofRealCLM + Complex.I • g_im.postcompCLM Complex.ofRealCLM
+    ext x; simp [SchwartzMap.postcompCLM_apply, Complex.ofRealCLM_apply]
+    rw [mul_comm]; exact (Complex.re_add_im (g x)).symm
+  -- Step 4: By Fourier linearity, 𝓕 a + I • 𝓕 b = h
+  have hFg : FourierTransform.fourier a + Complex.I • FourierTransform.fourier b = h := by
+    have h1 : FourierTransform.fourier g = h := FourierTransform.fourier_fourierInv_eq h
+    have h2 : FourierTransform.fourier g =
+        FourierTransform.fourier a + Complex.I • FourierTransform.fourier b := by
+      conv_lhs => rw [hdecomp]
+      rw [FourierTransform.fourier_add, FourierTransform.fourier_smul]
+    rw [← h1, h2]
+  -- Step 5: Evaluate at mass shell point — at least one summand is nonzero
+  have heval : (FourierTransform.fourier a) (massShellEmbed m hm 0) +
+      Complex.I * (FourierTransform.fourier b) (massShellEmbed m hm 0) =
+      h (massShellEmbed m hm 0) := by
+    have := congr_fun (congr_arg SchwartzMap.toFun hFg) (massShellEmbed m hm 0)
+    simpa [smul_eq_mul] using this
+  by_cases hre : (FourierTransform.fourier a) (massShellEmbed m hm 0) ≠ 0
+  · exact ⟨g_re, massShellRestriction_ne_zero_of_fn_ne_zero m hm g_re 0 hre⟩
+  · push_neg at hre
+    have him : (FourierTransform.fourier b) (massShellEmbed m hm 0) ≠ 0 := fun h0 =>
+      hh (by rw [← heval, hre, h0, mul_zero, zero_add])
+    exact ⟨g_im, massShellRestriction_ne_zero_of_fn_ne_zero m hm g_im 0 him⟩
 
 /-- **The segalFieldFn applied to the vacuum equals creation of the
     conjugate mass shell restriction applied to the vacuum.**
@@ -1049,5 +1125,7 @@ assert_no_sorry onShellEnergy_eq_mass_iff
 assert_no_sorry multiParticle_energy_bound
 assert_no_sorry massShellDensity_pos
 assert_no_sorry massShellMeasure_sigmaFinite
+assert_no_sorry massShellMeasure_isOpenPosMeasure
+assert_no_sorry massShellRestriction_nonzero
 end PhysProof
 -- ============================================================
