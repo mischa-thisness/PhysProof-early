@@ -14,6 +14,8 @@ import PhysProof.Validation.Measurement
 import PhysProof.Validation.Consistency
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.BellTest
+import PhysProof.Validation.BekensteinTest
+import PhysProof.Validation.SpectralTest
 
 -- Algebra: Lie Groups & Representation Theory
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
@@ -146,6 +148,15 @@ import PhysProof.Foundations.Pregeometry.ReggeCalculus
 import PhysProof.Foundations.Pregeometry.TensorNetwork
 import PhysProof.Foundations.Pregeometry.DimensionalEmergence
 
+-- Physics: Grand Unified Theory (Phase 9)
+import PhysProof.Physics.GUT.StandardModelGroup
+import PhysProof.Physics.GUT.GeorgiGlashow
+import PhysProof.Physics.GUT.PatiSalam
+import PhysProof.Physics.GUT.Spin10Model
+import PhysProof.Physics.GUT.AnomalyCancellation
+import PhysProof.Physics.GUT.SymmetryBreaking
+import PhysProof.Physics.GUT.CouplingUnification
+
 -- Targets: Millennium Problem & Ultimate Theorems
 import PhysProof.Targets.YangMillsMassGap
 import PhysProof.Targets.MassGapFromLattice
@@ -157,6 +168,7 @@ import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Targets.NeuralVerification
 import PhysProof.Targets.HolographicEntropy
 import PhysProof.Targets.PregeometryTarget
+import PhysProof.Targets.GrandUnification
 
 -- Run PhysProof vacuous declaration linter across all imported modules.
 -- This catches True conclusions, exists-True bodies, and True structure fields.

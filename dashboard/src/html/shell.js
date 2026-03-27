@@ -385,9 +385,9 @@ var STATUS_COLORS = {
   blocked: "var(--status-blocked)", stuck: "var(--status-stuck)", "in-progress": "var(--status-in-progress)",
   planned: "var(--status-planned)",
 };
-var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)", 7: "var(--phase-7)", 8: "var(--phase-8)" };
-var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Pregeometry", 7: "Computable Physics", 8: "Simulation" };
-var PHASE_DISPLAY = { 8: "PHASE X" }; // Override phase number display for Phase 8
+var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)", 7: "var(--phase-7)", 8: "var(--phase-8)", 9: "var(--phase-9)" };
+var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Pregeometry", 7: "Computable Physics", 8: "Grand Unified Proof", 9: "Simulation" };
+var PHASE_DISPLAY = { 9: "PHASE X" }; // Override phase number display for Phase 9 (Simulation)
 var PHASE_NARRATIVES = {
   0: {
     title: "Primordial Computation",
@@ -454,6 +454,14 @@ var PHASE_NARRATIVES = {
     simulation: "This phase makes simulation rigorous. Not just 'we ran a Monte Carlo and got a number' but 'we can PROVE the simulation is correct to within \\u03b5.' Verified neural networks are universal gap detectors \\u2014 the computational telescope for peering at the mass gap."
   },
   8: {
+    title: "Grand Unified Proof",
+    subtitle: "All forces, one theorem",
+    body: "The Standard Model gauge group SU(3) \u00d7 SU(2) \u00d7 U(1) embeds into a single compact simple Lie group: SU(5) (Georgi-Glashow 1974), Spin(10) (Georgi 1974, Fritzsch-Minkowski 1975), or larger. One generation of fermions fits into a single 16-dimensional spinor of Spin(10). Anomaly cancellation is automatic: A(5\u0305) + A(10) = 0. The Baez-Huerta commutative diagram (Levi Conant Prize 2013) shows all GUT embeddings form a coherent algebraic structure.\\n\\nThe Yang-Mills mass gap theorem is quantified over ALL compact simple Lie groups G. This means the SAME theorem that proves confinement for QCD (SU(3)) simultaneously proves the mass gap for every GUT gauge group. Physical unification (one force), methodological unification (one theorem), and philosophical unification (one bootstrap) converge here.\\n\\nThe Higgs mechanism breaks SU(5) \u2192 SU(3) \u00d7 SU(2) \u00d7 U(1) via a VEV in the adjoint representation. The stabilizer of diag(-1/3, -1/3, -1/3, 1/2, 1/2) is precisely the SM gauge group. Running coupling constants nearly converge at M_GUT \u2248 10\u00b9\u2076 GeV, predicting sin\u00b2\u03b8_W = 3/8 at the unification scale.",
+    massGap: "The mass gap theorem statement yang_mills_existence_and_mass_gap quantifies over CompactSimpleLieGroup G. SU(5) and Spin(10) satisfy this typeclass. Proving the mass gap for ANY compact simple G proves it for ALL GUT groups simultaneously \u2014 this universality is built into the type signature, not an additional assumption.",
+    itFromBit: "The Grand Unified Bootstrap: the Lean kernel checking this proof is made of hadrons (QCD confinement from SU(3) mass gap), in a universe governed by electroweak + strong forces (SM gauge group), which embeds into SU(5)/Spin(10) (GUT), whose mass gap IS what the proof establishes. The computation verifying physics IS the physics being verified.",
+    simulation: "In a GUT, all forces were unified in the first 10\u207b\u00b3\u2076 seconds after the Big Bang. As the universe cooled, SU(5) broke to the Standard Model. The simulation running PhysProof uses electromagnetic forces (broken U(1)_EM) to flip bits that prove the unification of all forces \u2014 including electromagnetism itself."
+  },
+  9: {
     title: "Simulation (Phase X)",
     subtitle: "The self-referential loop closes",
     body: "The final phase. The bootstrap. The Lean kernel that checks all preceding phases IS a physical computation. Its energy cost is bounded by Landauer's principle. Its information content is bounded by the Bekenstein bound. The proof that the proof-checker works IS a statement about physical reality.\\n\\nDigitalPhysicsBootstrap.lean formalizes the self-referential closure: the formal system verifying physics IS physics. The Kolmogorov complexity of the entire PhysProof library is the minimum description length of our understanding of existence.\\n\\nZuse's thesis (1969): the universe is a cellular automaton. Wheeler's thesis (1989): every it \\u2014 every particle, every field, every spacetime event \\u2014 derives its existence from bits. Fredkin's thesis: physics is reversible computation. This phase unifies them all.",
@@ -645,7 +653,7 @@ var NODE_LAYOUT = {
   computable_real:{x:0,y:0}, certified_approx:{x:1,y:0},
   finite_dim_spectral:{x:2,y:0}, neural_approx:{x:3,y:0},
   prediction_equiv:{x:4,y:0}, neural_verification:{x:5,y:0},
-  // Phase 8 (PHASE X): Simulation — Digital Physics & Information Theory
+  // Phase 9 (PHASE X): Simulation — Digital Physics & Information Theory
   // Row 0: Information-theoretic foundations
   cellular_automata:{x:0,y:0}, reversible_computation:{x:1,y:0},
   kolmogorov_complexity:{x:2,y:0}, algorithmic_probability:{x:3,y:0},
@@ -659,7 +667,15 @@ var NODE_LAYOUT = {
   qd_redundancy:{x:7,y:1}, qd_spectrum_broadcast:{x:7,y:0},
   nonlocal_realism:{x:6,y:0}, bell_theorem:{x:5,y:2},
   // Row 3: Self-reference
-  digital_physics:{x:1,y:3}
+  digital_physics:{x:1,y:3},
+  // Phase 9: Grand Unified Proof
+  // Row 0: Standard Model + GUT groups
+  sm_gauge_group:{x:0,y:0}, gut_georgi_glashow:{x:1,y:0}, gut_pati_salam:{x:2,y:0},
+  gut_spin10:{x:3,y:0},
+  // Row 1: Consistency conditions
+  gut_anomaly:{x:1,y:1}, gut_symmetry_breaking:{x:2,y:1}, gut_coupling:{x:3,y:1},
+  // Row 2: Capstone
+  grand_unification:{x:2,y:2}
 };
 
 // Fallback nodes for planned files not yet in source.
@@ -685,7 +701,7 @@ var FALLBACK_NODES = [
   { id:"short_distance", label:"Short-Distance Agreement", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Match perturbative predictions", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
   { id:"ope", label:"Operator Product Expansion", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"OPE with finite coefficients", ref:"Wilson (1969)", url:"https://en.wikipedia.org/wiki/Operator_product_expansion" },
   { id:"finite_mass", label:"Finite Mass (m < \u221e)", phase:5, status:"planned", difficulty:"easy", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Targets/YangMillsMassGap.lean", audit:true, desc:"Mass gap is finite", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
-  // Phase 6: Simulation
+  // Phase 9 (PHASE X): Simulation
   { id:"digital_physics", label:"Digital Physics Bootstrap", phase:6, status:"open", difficulty:"very-hard", blocks:["neural_verification"], blockedBy:["adjoint","associated_bundle","band_gap","bf_bridge","bf_gap_correctness","bf_gap_detector","bf_interpreter","bf_it_from_bit","bf_syntax","bf_turing_complete","bloch_theory","compact_simple","connection","continuum","convention","corr_decay","crystal_lattice","curvature","epstein_glaser","fock","free_field","gap_undecidability","gauge_transform","gaussian","haag_kastler","hamiltonian","harmonic_osc","hilbert_qm","hodge","lagrangian","lattice","lattice_gap","mass_gap_def","mass_gap_lattice","mass_gap_os","matrix_lie","maxwell","noether","os_axioms","os_recon","ovd","phys_constants","poincare","principal_bundle","pvm_bridge","refl_pos","representations","schrodinger","schwartz","semigroup","spectral_hierarchy","spectral_measure","spectral_thm","spectrum","stones_thm","tempered_dist","tight_binding","transfer","unbounded_basic","units","wightman","wilson","ym_action","ym_equations","ym_mass_gap"], blocks:["neural_verification"], sorry:1, file:"Targets/DigitalPhysicsBootstrap.lean", milestone:true, desc:"The universe is a type checker \u2014 self-referential bridge between Lean kernel reduction and physical law", relevance:"Wheeler\u2019s \u201CIt from Bit\u201D made literal. The 5 kernel reduction rules (\u03B2,\u03B4,\u03B9,\u03B6,\u03B7) ARE the machine code of physical law.", diffRationale:"Requires It from Bit + spectral theory + novel self-referential fixed-point construction.", ref:"Wheeler (1990), Landauer (1961), Curry-Howard-Lambek", url:"https://en.wikipedia.org/wiki/Digital_physics" },
   { id:"neural_verification", label:"Neural Verification Bridge", phase:6, status:"open", difficulty:"very-hard", blocks:[], blockedBy:["digital_physics","bf_it_from_bit","spectral_measure"], sorry:4, file:"Targets/NeuralVerification.lean", desc:"Verified neural networks as universal gap detectors \u2014 TorchLean-style SSA/DAG semantics extend BF gap detection to continuous certified approximation", relevance:"TorchLean (George et al. 2026) + UAT + IBP = verified neural spectral gap detection. The mass gap becomes a verified neural network output.", diffRationale:"Requires UAT formalization, IBP soundness, connection to spectral theory.", ref:"George et al. (2026), arXiv:2602.22631", url:"https://arxiv.org/abs/2602.22631" }
 ];
@@ -1666,16 +1682,18 @@ function getNodeStyle(node, isSelected) {
   var isAudit = !!node.audit;
   var isProven = !isAudit && !isPlanned && node.status === 'done' && node.sorry === 0 && !node.axiom_count;
   var isAxiom = !isAudit && !isPlanned && node.status === 'done' && node.sorry === 0 && node.axiom_count > 0;
-  var isSimulation = node.phase === 8;
+  var isSimulation = node.phase === 9;
+  var isGUT = node.phase === 8;
   var provenFill = 'var(--node-fill-proven)';
   if (isProven && typeof node.phase === 'number') {
     provenFill = 'var(--node-fill-proven-' + node.phase + ', var(--node-fill-proven))';
   }
+  var gutFill = isProven ? provenFill : 'var(--node-fill-gut)';
   return {
-    sc: isSimulation ? 'var(--phase-8)' : sc, isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom, isSimulation: isSimulation,
+    sc: isSimulation ? 'var(--phase-9)' : sc, isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom, isSimulation: isSimulation, isGUT: isGUT,
     stroke: isSimulation ? 'var(--node-stroke-simulation)' : isSelected ? sc : isProven ? 'var(--node-stroke-proven)' : isAxiom ? 'var(--node-stroke-axiom)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--node-stroke-planned)' : isCritical ? 'var(--node-stroke-critical)' : 'var(--node-stroke-default)',
     strokeW: isSimulation ? 2 : isSelected ? 1.5 : isProven ? 1.5 : isAxiom ? 1.2 : isAudit ? 1.2 : isCritical ? 1.5 : 1,
-    fill: isSimulation ? 'var(--node-fill-simulation)' : isSelected ? 'var(--node-fill-selected)' : isProven ? provenFill : isAxiom ? 'var(--node-fill-axiom)' : isAudit ? 'var(--node-fill-audit)' : isPlanned ? 'var(--node-fill-planned)' : 'var(--node-fill)',
+    fill: isSimulation ? 'var(--node-fill-simulation)' : isGUT ? gutFill : isSelected ? 'var(--node-fill-selected)' : isProven ? provenFill : isAxiom ? 'var(--node-fill-axiom)' : isAudit ? 'var(--node-fill-audit)' : isPlanned ? 'var(--node-fill-planned)' : 'var(--node-fill)',
     dash: isAudit ? ' stroke-dasharray="5 2"' : isAxiom ? ' stroke-dasharray="3 1.5"' : isPlanned ? ' stroke-dasharray="4 2"' : '',
   };
 }
@@ -2040,7 +2058,7 @@ function _renderGraphInner(graphEl) {
   });
 
   // Re-flow phases whose nodes lack grid coordinates (all at 0,0)
-  [0,1,2,3,4,5,6,7,8].forEach(function(p) {
+  [0,1,2,3,4,5,6,7,8,9].forEach(function(p) {
     var pn = phaseNodes[p];
     if (!pn) return;
     var needsReflow = (maxCols < origMaxX + 1) || pn.every(function(ln) { return ln.ox === 0 && ln.oy === 0; });
@@ -2088,7 +2106,7 @@ function _renderGraphInner(graphEl) {
   var phaseGap = compact ? 16 : 24;
   var phaseYStart = {};
   var cumY = 0;
-  [0,1,2,3,4,5,6,7,8].forEach(function(p) {
+  [0,1,2,3,4,5,6,7,8,9].forEach(function(p) {
     var m = phaseMeta[p];
     if (!m) return;
     phaseYStart[p] = cumY;
@@ -2111,7 +2129,7 @@ function _renderGraphInner(graphEl) {
   var W = offX * 2 + (maxLX + 1) * colW;
   var svgH = cumY - phaseGap + 10;
 
-  var phaseBgs = [0,1,2,3,4,5,6,7,8].map(function(p) {
+  var phaseBgs = [0,1,2,3,4,5,6,7,8,9].map(function(p) {
     var m = phaseMeta[p];
     if (!m) return null;
     var rows = m.maxY - m.minY;
@@ -2120,11 +2138,11 @@ function _renderGraphInner(graphEl) {
 
   // Phase progress: read from sorry_db.stats.phases (authoritative, computed by sorry-scan.sh)
   var phaseStats = {};
-  for (var pp = 0; pp <= 8; pp++) phaseStats[pp] = { total: 0, done: 0 };
+  for (var pp = 0; pp <= 9; pp++) phaseStats[pp] = { total: 0, done: 0 };
   var _db = (appData && appData.state && appData.state.sorry_db) || {};
   var apiPhases = ((_db.stats || {}).phases) || {};
   if (Object.keys(apiPhases).length > 0) {
-    for (var pp = 0; pp <= 8; pp++) {
+    for (var pp = 0; pp <= 9; pp++) {
       var ap = apiPhases[String(pp)] || {};
       phaseStats[pp].done = ap.done_tokens || 0;
       phaseStats[pp].total = (ap.open_tokens || 0) + (ap.done_tokens || 0);
@@ -2291,8 +2309,18 @@ function _renderGraphInner(graphEl) {
     + '<path d="M15 25 L30 25 L30 15" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>'
     + '<circle cx="45" cy="15" r="2" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.35"/>'
     + '</pattern>'
-    // Phase 8 - Simulation/Phase X: Matrix-style falling characters
-    + '<pattern id="phase-bg-8" patternUnits="userSpaceOnUse" width="30" height="60">'
+    // Phase 8 - Grand Unified Proof: gauge field / unification symmetry
+    + '<pattern id="phase-bg-8" patternUnits="userSpaceOnUse" width="50" height="50">'
+    + '<circle cx="25" cy="25" r="18" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.25"/>'
+    + '<circle cx="25" cy="25" r="10" fill="none" stroke="currentColor" stroke-width="0.4" opacity="0.2"/>'
+    + '<circle cx="25" cy="25" r="3" fill="currentColor" opacity="0.15"/>'
+    + '<line x1="25" y1="7" x2="25" y2="43" stroke="currentColor" stroke-width="0.3" opacity="0.15"/>'
+    + '<line x1="7" y1="25" x2="43" y2="25" stroke="currentColor" stroke-width="0.3" opacity="0.15"/>'
+    + '<line x1="12" y1="12" x2="38" y2="38" stroke="currentColor" stroke-width="0.3" opacity="0.12"/>'
+    + '<line x1="38" y1="12" x2="12" y2="38" stroke="currentColor" stroke-width="0.3" opacity="0.12"/>'
+    + '</pattern>'
+    // Phase 9 - Simulation/Phase X: Matrix-style falling characters
+    + '<pattern id="phase-bg-9" patternUnits="userSpaceOnUse" width="30" height="60">'
     + '<line x1="5" y1="0" x2="5" y2="60" stroke="currentColor" stroke-width="0.3" opacity="0.15"/>'
     + '<line x1="15" y1="0" x2="15" y2="60" stroke="currentColor" stroke-width="0.3" opacity="0.1"/>'
     + '<line x1="25" y1="0" x2="25" y2="60" stroke="currentColor" stroke-width="0.3" opacity="0.12"/>'
@@ -2318,21 +2346,21 @@ function _renderGraphInner(graphEl) {
   // Phase tinted backgrounds (drawn first, behind everything)
   phaseBgs.forEach(function(b) {
     var phC = PHASE_COLORS[b.p];
-    var bandOpacity = b.p === 8 ? '0.92' : '0.12';
+    var bandOpacity = b.p === 9 ? '0.92' : b.p === 8 ? '0.25' : '0.12';
     svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" style="fill:'+phC+';opacity:'+bandOpacity+'"/>';
   });
 
   // Physics motif overlays on each phase band
   phaseBgs.forEach(function(b) {
-    if (b.p === 8) return; // Phase X has its own styling
-    var motifOpacity = b.p === 8 ? '0.04' : '0.06';
+    if (b.p === 9) return; // Phase X has its own styling
+    var motifOpacity = b.p === 9 ? '0.04' : '0.06';
     var phC = PHASE_COLORS[b.p];
     svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="url(#phase-bg-'+b.p+')" style="color:'+phC+';opacity:'+motifOpacity+'"/>';
   });
-  // Phase 8 motif with different opacity
+  // Phase 9 (Simulation/PHASE X) motif with different opacity
   phaseBgs.forEach(function(b) {
-    if (b.p !== 8) return;
-    svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="url(#phase-bg-8)" style="color:var(--simulation-text);opacity:0.08"/>';
+    if (b.p !== 9) return;
+    svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" fill="url(#phase-bg-9)" style="color:var(--simulation-text);opacity:0.08"/>';
   });
 
   // Phase divider lines between adjacent phase bands (gradient fade: transparent -> color -> transparent)
@@ -2364,8 +2392,8 @@ function _renderGraphInner(graphEl) {
     var lblCharW = compact ? 6.5 : 8.5;
     var lblW = phLabel.length * lblCharW + 16;
     var lblH = compact ? 20 : 26;
-    var titleBgFill = b.p === 8 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
-    var titleColor = b.p === 8 ? 'var(--simulation-text)' : phC;
+    var titleBgFill = b.p === 9 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
+    var titleColor = b.p === 9 ? 'var(--simulation-text)' : phC;
     phaseLabelsHtml += '<g class="phase-title-link" data-phase="'+b.p+'" style="cursor:pointer">';
     phaseLabelsHtml += '<rect x="0" y="'+(b.y)+'" width="'+lblW+'" height="'+lblH+'" style="fill:'+titleBgFill+';opacity:0.9"/>';
     phaseLabelsHtml += '<text x="8" y="'+(b.y + lblH - 6)+'" font-size="'+phLabelFontSize+'" style="fill:'+titleColor+'"'
@@ -2375,16 +2403,16 @@ function _renderGraphInner(graphEl) {
     phaseLabelsHtml += '</g>';
     var barW = compact ? 80 : 140, barH = compact ? 6 : 8, barX = W - barW - 8, barY = b.y + (compact ? 5 : 7);
     var statsFontSize = compact ? 10 : 14;
-    var barBgFill = b.p === 8 ? 'var(--text-muted)' : 'var(--bg2)';
-    var barFillOpacity = b.p === 8 ? '1' : '0.7';
-    var labelBgFill = b.p === 8 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
+    var barBgFill = b.p === 9 ? 'var(--text-muted)' : 'var(--bg2)';
+    var barFillOpacity = b.p === 9 ? '1' : '0.7';
+    var labelBgFill = b.p === 9 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
     phaseLabelsHtml += '<rect x="'+(barX-6)+'" y="'+(b.y)+'" width="'+(barW+20)+'" height="'+lblH+'" style="fill:'+labelBgFill+';opacity:0.9"/>';
     phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+barW+'" height="'+barH+'" rx="3" style="fill:'+barBgFill+'"/>';
     if (pctW > 0) {
       phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+(barW * pctW / 100)+'" height="'+barH+'" rx="3" style="fill:'+phC+';opacity:'+barFillOpacity+'"/>';
     }
     var statsText = compact ? ps.done+'/'+ps.total : ps.done+'/'+ps.total+' \u00b7 '+pct+'%';
-    var statsColor = b.p === 8 ? 'var(--simulation-text-muted)' : phC;
+    var statsColor = b.p === 9 ? 'var(--simulation-text-muted)' : phC;
     phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="'+statsFontSize+'" style="fill:'+statsColor+';opacity:0.9"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="400">'
       + statsText+'</text>';
@@ -2544,7 +2572,7 @@ function _renderGraphInner(graphEl) {
     }
 
     // Session heat overlay: amber glow for nodes modified in current session
-    if (isActive && n.phase !== 8) {
+    if (isActive && n.phase !== 9) {
       svg += '<rect x="'+(px-nodeW/2-3)+'" y="'+(py-nodeH/2-3)+'" width="'+(nodeW+6)+'" height="'+(nodeH+6)+'" rx="7"'
         + ' fill="none" stroke="var(--heat-glow)" stroke-width="2" filter="url(#proven-glow-filter)"'
         + ' style="opacity:0.6;animation:heatPulse 3s ease-in-out infinite"/>';
@@ -2561,7 +2589,7 @@ function _renderGraphInner(graphEl) {
       + ns.dash +'/>';
 
     // Sorry progress fill: colored rect from bottom showing completion ratio
-    if (n.phase !== 8 && !isPlanned) {
+    if (n.phase !== 9 && !isPlanned) {
       var fillRatio = 0;
       if (n.status === 'done' && n.sorry === 0) {
         fillRatio = 1.0;

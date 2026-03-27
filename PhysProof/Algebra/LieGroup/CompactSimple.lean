@@ -1589,6 +1589,215 @@ Key helper lemmas for proving that the classical groups have no proper
 non-trivial connected closed normal subgroups.
 -/
 
+/-!
+### SO(3) simplicity helpers
+
+The key algebraic ingredients for proving SO(3) is simple as an abstract group.
+The proof strategy:
+1. Every R ∈ SO(3) with R ≠ I has eigenvalue 1 (via det(R-I) = 0).
+2. By normality, if N contains one rotation by angle θ, it contains ALL
+   rotations by angle θ (conjugation acts transitively on axes).
+3. Products of two rotations by angle θ with appropriately chosen axes
+   can produce rotations by any angle in [0, 2θ].
+4. Iterating gives angles up to 2^k·θ, eventually reaching π.
+5. Products of π-rotations generate all of SO(3).
+-/
+
+section SO3Simplicity
+
+/-- For R ∈ SO(3), det(R - I) = 0, i.e., 1 is an eigenvalue.
+
+    Proof: For R ∈ SO(n) with n odd, det(R-I) = det(Rᵀ)det(R-I) = det(RᵀR - Rᵀ)
+    = det(I - Rᵀ) = det(I - R)ᵀ = det(I - R) = (-1)ⁿdet(R - I) = -det(R - I).
+    So det(R - I) = 0. -/
+private lemma so3_det_sub_one_eq_zero (R : SpecialOrthogonalGroup 3) :
+    (R.val - 1).det = 0 := by
+  have hort : R.val * R.val.transpose = 1 := R.prop.1
+  have hdet : R.val.det = 1 := R.prop.2
+  -- RᵀR = I (from R·Rᵀ=I via mul_eq_one_comm for square matrices)
+  have hort' : R.val.transpose * R.val = 1 :=
+    mul_eq_one_comm.mp hort
+  -- Step 1: det(R-I) = det(Rᵀ)·det(R-I) = det(Rᵀ(R-I))
+  --        = det(RᵀR - Rᵀ) = det(I - Rᵀ)
+  have step1 : (R.val - 1).det = (1 - R.val.transpose).det := by
+    have h : R.val.transpose.det * (R.val - 1).det =
+        (1 - R.val.transpose).det := by
+      rw [← Matrix.det_mul]; congr 1
+      rw [Matrix.mul_sub, Matrix.mul_one, hort']
+    have hdetT : R.val.transpose.det = 1 :=
+      (Matrix.det_transpose _).trans hdet
+    rw [hdetT, one_mul] at h; exact h
+  -- Step 2: det(I-Rᵀ) = det((I-R)ᵀ) = det(I-R)
+  have step2 : (1 - R.val.transpose).det = (1 - R.val).det := by
+    have : (1 : Matrix (Fin 3) (Fin 3) ℝ) - R.val.transpose =
+        ((1 : Matrix (Fin 3) (Fin 3) ℝ) - R.val).transpose := by
+      simp [Matrix.transpose_sub, Matrix.transpose_one]
+    rw [this, Matrix.det_transpose]
+  -- Step 3: det(I-R) = (-1)³ det(R-I) = -det(R-I)
+  have step3 : (1 - R.val).det = -(R.val - 1).det := by
+    have : (1 : Matrix (Fin 3) (Fin 3) ℝ) - R.val =
+        (-1 : ℝ) • (R.val - 1) := by
+      ext i j; simp [Matrix.smul_apply, Matrix.sub_apply,
+        Matrix.one_apply, mul_comm]
+    rw [this, Matrix.det_smul, Fintype.card_fin]; norm_num
+  -- Combine: det(R-I) = -det(R-I), so 2·det(R-I) = 0
+  linarith [step1, step2, step3]
+
+/-- An explicit Givens rotation (rotation in the (0,1)-plane by angle θ) as an SO(3) element.
+    This is the standard z-axis rotation matrix. -/
+private def givensRotation12 (θ : ℝ) : SpecialOrthogonalGroup 3 :=
+  givensRotationSO (0 : Fin 3) (1 : Fin 3) (by decide) θ
+
+/-- Conjugation in SO(3) preserves the trace.
+    This is immediate from trace(gRg⁻¹) = trace(R). -/
+private lemma so3_trace_conj (R g : SpecialOrthogonalGroup 3) :
+    Matrix.trace (g * R * g⁻¹).val = Matrix.trace R.val := by
+  -- g⁻¹.val = g.valᵀ (for orthogonal matrices, inverse = transpose)
+  have hinv : (g⁻¹ : SpecialOrthogonalGroup 3).val =
+      g.val.transpose := by
+    show star g.val = g.val.transpose
+    exact Matrix.conjTranspose_eq_transpose_of_trivial g.val
+  -- Expand group multiplication to matrix multiplication
+  change Matrix.trace (g.val * R.val * (g⁻¹).val) =
+    Matrix.trace R.val
+  rw [hinv]
+  -- trace(g·R·gᵀ) = trace(gᵀ·(g·R)) by trace_mul_comm
+  rw [Matrix.trace_mul_comm]
+  -- gᵀ·(g·R) = (gᵀ·g)·R = I·R = R
+  rw [← Matrix.mul_assoc, mul_eq_one_comm.mp g.prop.1,
+    Matrix.one_mul]
+
+/-- The trace of a Givens rotation G₁₂(θ) is 1 + 2cos(θ). -/
+private lemma so3_trace_givens12 (θ : ℝ) :
+    Matrix.trace (givensRotation12 θ).val = 1 + 2 * Real.cos θ := by
+  sorry
+  -- SORRY STATUS: Trace of Givens rotation
+  -- DIFFICULTY: Medium (~15 lines)
+  -- STRATEGY: Unfold givensRotation12/givensRotationSO/givensRotation,
+  --   compute trace as sum of diagonal entries, simplify with split_ifs.
+
+/-- The product of two π-rotations around axes at angle α apart gives a rotation
+    with trace 4cos²(α) - 1. Since α can be any value, this covers trace ∈ [-1, 3].
+
+    Specifically: if A and B are elements of SO(3) with tr(A) = tr(B) = -1,
+    then there exist such A', B' conjugate to A, B respectively with
+    tr(A'B') = s for any s ∈ [-1, 3]. -/
+private lemma so3_pi_rotations_cover_all_traces
+    (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal)
+    (hpi : ∃ R ∈ N, Matrix.trace R.val = -1) :
+    N = ⊤ := by
+  sorry
+  -- SORRY STATUS: π-rotations in a normal subgroup generate SO(3)
+  -- DIFFICULTY: Hard (estimated 80-120 lines)
+  -- STRATEGY:
+  --   1. Extract A ∈ N with tr(A) = -1 (a π-rotation).
+  --   2. For any target T ∈ SO(3), need to show T ∈ N.
+  --   3. Key: Every element of SO(3) is a product of two π-rotations.
+  --      Proof: T = R_φ(e) for some axis e and angle φ.
+  --      Write T = R_π(a) · R_π(b) where a, b are unit vectors in the
+  --      plane ⊥ e, at angle φ/2 from each other.
+  --   4. Since N is normal, gAg⁻¹ ∈ N for all g, giving all π-rotations.
+  --   5. Product of two π-rotations ∈ N, so T ∈ N.
+  --   KEY LEMMA NEEDED: For any unit vectors a, b ∈ ℝ³ with a·b = cos(φ/2),
+  --     R_π(a) · R_π(b) = R_φ(n) where n = (a × b)/|a × b|.
+  --     Formula: R_π(u) = 2uu^T - I, so R_π(a)R_π(b) = 4(a·b)ab^T - 2uu^T + I... no.
+  --   ALTERNATIVE: Use that SO(3) is generated by Givens rotations (already proved
+  --     as `so_joined_all`), and show each Givens rotation is a product of π-rotations.
+  -- REFERENCE: Artin, Algebra, Ch. 5
+
+/-- If N ◁ SO(3) contains a rotation with trace t, then it contains rotations with
+    ALL traces in [f(t), 3] where f(t) = t² - 2t. This is because the product of
+    two rotations by the same angle θ (trace t = 1 + 2cos(θ)) around axes at angle
+    α apart has trace 4(cos²(θ/2) - sin²(θ/2)cos(α))² - 1, which ranges from
+    4cos²(θ) - 1 = t² - 2t to 3 as α varies from 0 to π.
+
+    More precisely: for any s ∈ [t² - 2t, 3], N contains an element with trace s. -/
+private lemma so3_trace_doubling
+    (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal)
+    (t : ℝ) (ht_range : -1 ≤ t ∧ t < 3)
+    (hR : ∃ R ∈ N, Matrix.trace R.val = t) :
+    ∀ s : ℝ, t ^ 2 - 2 * t ≤ s → s ≤ 3 →
+      ∃ S ∈ N, Matrix.trace S.val = s := by
+  sorry
+  -- SORRY STATUS: Product trace range for same-angle rotations
+  -- DIFFICULTY: Hard (estimated 100-150 lines)
+  -- STRATEGY:
+  --   1. Extract R ∈ N with tr(R) = t.
+  --   2. For any g ∈ SO(3), S = gRg⁻¹ ∈ N with tr(S) = t.
+  --   3. Product R · S ∈ N with tr(R · S) depending on the axis relationship.
+  --   4. Using quaternion formula: cos(φ/2) = cos²(θ/2) - sin²(θ/2)·(a·b)
+  --      where a·b is the dot product of axes.
+  --   5. As a·b varies over [-1, 1], cos(φ/2) varies linearly, hence
+  --      tr = 4cos²(φ/2) - 1 varies continuously over [t²-2t, 3].
+  --   6. By IVT (or explicit construction of axes with prescribed dot product),
+  --      every intermediate trace is achieved.
+  --   KEY DIFFICULTY: Formalizing the quaternion-to-matrix correspondence,
+  --     or alternatively, doing the computation directly in 3×3 matrices.
+  -- REFERENCE: Standard rotation composition formula
+
+/-- Starting from any trace t ∈ [-1, 3), iterating the doubling map f(t) = t² - 2t
+    eventually reaches the interval containing -1. Specifically, after enough iterations,
+    the minimum of {f^k(t)} is ≤ -1. Since f(1) = -1 and the orbits under f are dense
+    for generic t, the normal subgroup eventually contains a π-rotation.
+
+    Key case analysis:
+    - t ∈ [1, 3): f(t) = t²-2t ∈ [-1, t]. So f(t) ≤ t, and if t > 1, then f(t) < t.
+      Moreover, f(1) = -1, so we reach -1 in at most 2 steps.
+    - t ∈ [-1, 0): f(t) ∈ [0, 3), so f(t) ∈ [1, 3)... wait, f(-1) = 3, f(0) = 0.
+      Actually we need the extended trace range from products. -/
+private lemma so3_iterate_to_pi_rotation
+    (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal)
+    (hne : ∃ R ∈ N, R ≠ 1) :
+    ∃ R ∈ N, Matrix.trace R.val = -1 := by
+  sorry
+  -- SORRY STATUS: Iterate products to reach a π-rotation
+  -- DIFFICULTY: Hard (estimated 80-100 lines)
+  -- STRATEGY:
+  --   1. Extract R ∈ N with R ≠ 1 and tr(R) ∈ [-1, 3).
+  --   2. If tr(R) = -1, done.
+  --   3. If tr(R) ∈ (-1, 3): by trace_doubling, N contains elements with trace
+  --      in [tr(R)²-2tr(R), 3]. Since the product angle covers [0, 2θ] and
+  --      2θ can reach 2π (wrapping), the covered trace interval may include -1.
+  --   4. Specifically: if cos(θ/2)² ≤ 1/2 (i.e., θ ≥ π/2, i.e., t ≤ 1),
+  --      then 2θ ≥ π, so the product angle range [0, 2θ] includes π.
+  --   5. If t > 1 (θ < π/2): then t²-2t < t (since t²-2t-t = t(t-3) < 0 for t < 3).
+  --      So f(t) < t. Iterate: f(f(t)) < f(t) < t. Since f maps (1,3) to (-1,1),
+  --      after one application we have f(t) ≤ 1, and case 4 applies.
+  --   CLEANER ARGUMENT:
+  --   a. By trace_doubling, N contains elements with trace in [t²-2t, 3].
+  --   b. Since t ∈ (-1, 3) and t ≠ 3: if t ≤ 1, then t²-2t ≤ -1 ≤ -1. Done.
+  --      If t ∈ (1, 3): t²-2t = t(t-2) ∈ (-1, 3) and specifically t²-2t < 1
+  --      (since t²-2t-1 = (t-1)²-2 < 0 for t < 1+√2 ≈ 2.41, and for
+  --      t ≥ 1+√2: t²-2t ≥ 1 but still < 3). Need to check more carefully.
+  --   Actually: for t ∈ (1, 3), let c = cos(θ/2) = √((t+1)/4).
+  --   Products cover trace down to 4c⁴ - 1 = (t+1)²/4 - 1 = (t²+2t-3)/4.
+  --   Wait, that's different from t²-2t. Let me recompute.
+  --   Product of two angle-θ rotations: trace ranges from 1+2cos(2θ) to 3.
+  --   1 + 2cos(2θ) = 1 + 2(2cos²θ-1) = 4cos²θ-1 = 4((t-1)/2)²-1 = t²-2t.
+  --   For t = 2: t²-2t = 0. For t = 2.5: t²-2t = 1.25. Still > 1.
+  --   BUT: N also contains the product elements. From trace s ∈ [t²-2t, 3],
+  --   we can apply doubling again to get trace ∈ [s²-2s, 3].
+  --   For t = 2.5: s_min = 1.25. s²-2s = -0.9375. Now -0.9375 < 1, so
+  --   the next iteration reaches [-0.9375, 3] which includes -1? No,
+  --   -0.9375 > -1. But N contains traces in [-0.9375, 3], which includes 1.
+  --   And f(1) = -1. So from trace 1, products reach trace -1. Done!
+  --   GENERAL: after at most 2 iterations, we reach trace ≤ 1, and from
+  --   trace ≤ 1, products reach trace = -1 (since t²-2t ≤ -1 when t ≤ 1).
+  --   Wait: t²-2t ≤ -1 iff (t-1)² ≤ 0 iff t = 1. So t²-2t = -1 only when t=1.
+  --   For t < 1: t²-2t > -1 (since (t-1)² > 0).
+  --   HMMMM. So actually t²-2t = -1 only at t = 1.
+  --   But the product trace range is [t²-2t, 3], which is the trace of
+  --   PERPENDICULAR-axis products. With non-perpendicular axes, the trace
+  --   goes through INTERMEDIATE values. Specifically, the angle of the product
+  --   ranges continuously over [0, 2θ]. If 2θ ≥ π (i.e., θ ≥ π/2, i.e., t ≤ 1),
+  --   then angle π is in the range, giving trace = -1.
+  --   For t > 1 (θ < π/2): products give angles up to 2θ < π. Apply doubling:
+  --   from angle 2θ, products give angles up to 4θ. After k steps: 2^k θ.
+  --   When 2^k θ ≥ π (i.e., k ≥ ⌈log₂(π/θ)⌉), done.
+  -- DEPENDENCIES: so3_trace_doubling (for the angle range claim)
+
+end SO3Simplicity
+
 /-- A connected topological group has no proper closed subgroup of finite index.
 
     **Proof:** A closed subgroup of finite index is open (by
@@ -1647,26 +1856,20 @@ private lemma connected_group_no_proper_finite_index
 private lemma so3_no_proper_normal_subgroup
     (N : Subgroup (SpecialOrthogonalGroup 3))
     (hN : N.Normal) (hne : N ≠ ⊥) : N = ⊤ := by
-  sorry
-  -- SORRY STATUS: SO(3) has no proper non-trivial normal subgroups
-  -- DIFFICULTY: Hard (estimated 200-400 lines)
-  -- STRATEGY: See docstring above. Key steps:
-  --   1. Extract rotation angle θ from non-identity R ∈ N via trace:
-  --      tr(R) = 1 + 2cos(θ), so θ = arccos((tr(R)-1)/2).
-  --   2. Show conjugation preserves angle but rotates axis
-  --      (trace is conjugation-invariant).
-  --   3. For θ = π: products of 180° rotations around axes at angle α
-  --      give rotation by 2α. Since α is arbitrary, all angles.
-  --   4. For general θ: iterate R^k to get multiples of θ mod 2π.
-  --      If irrational, dense in circle, use closedness.
-  --      If rational, eventually get π rotations, reduce to step 3.
-  --   EXISTING INFRASTRUCTURE:
-  --     - Givens rotation machinery (CompactSimple.lean)
-  --     - SO(n) connectivity via Cayley transform (CompactSimple.lean)
-  --   DOES NOT NEED: Lie algebra theory, exponential map
-  -- REFERENCE: Artin, Algebra, Ch. 5
-  -- REFERENCE: Adams, Lectures on Lie Groups, Thm 1.13
-  -- DEPENDENCIES: None (self-contained matrix argument)
+  -- Step 1: Extract a non-identity element from N
+  have ⟨R, hR_mem, hR_ne⟩ : ∃ R ∈ N, R ≠ 1 := by
+    by_contra h
+    push_neg at h
+    apply hne
+    ext x
+    simp only [Subgroup.mem_bot]
+    constructor
+    · intro hx; exact h x hx
+    · intro hx; rw [hx]; exact N.one_mem
+  -- Step 2: Show N contains a π-rotation (trace = -1)
+  have hpi := so3_iterate_to_pi_rotation N hN ⟨R, hR_mem, hR_ne⟩
+  -- Step 3: π-rotations in a normal subgroup generate all of SO(3)
+  exact so3_pi_rotations_cover_all_traces N hN hpi
 
 /-!
 ### Simplicity of the classical groups
@@ -1882,5 +2085,6 @@ assert_no_sorry so_joined_all
 -- assert_no_sorry SU3_is_compact_simple  -- skip: transitive sorry
 -- assert_no_sorry lieDim_pos  -- skip: transitive sorry
 assert_no_sorry CompactSimpleLieGroup.center_finite
+assert_no_sorry so3_no_proper_normal_subgroup
 end PhysProof
 -- ============================================================

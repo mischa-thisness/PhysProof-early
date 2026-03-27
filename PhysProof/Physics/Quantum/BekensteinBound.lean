@@ -1,7 +1,7 @@
 /- @dashboard
 id: bekenstein_bound
 label: Bekenstein Bound
-phase: 8
+phase: 9
 difficulty: medium
 blocks: digital_physics
 blockedBy: phys_constants, bf_it_from_bit

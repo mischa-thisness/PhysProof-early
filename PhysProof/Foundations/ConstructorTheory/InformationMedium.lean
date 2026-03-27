@@ -1,7 +1,7 @@
 /- @dashboard
 id: constructor_info_medium
 label: Information Medium
-phase: 8
+phase: 9
 difficulty: medium
 blocks: mass_gap_impossible
 blockedBy: constructor_task

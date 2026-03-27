@@ -1,7 +1,7 @@
 /- @dashboard
 id: born_rule_from_bits
 label: Born Rule from Bits
-phase: 8
+phase: 9
 difficulty: very-hard
 blocks: digital_physics
 blockedBy: algorithmic_probability, martin_lof_randomness, hilbert_qm

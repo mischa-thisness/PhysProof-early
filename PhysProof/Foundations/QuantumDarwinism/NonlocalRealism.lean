@@ -5,7 +5,7 @@ import PhysProof.Foundations.QuantumDarwinism.Envariance
 /- @dashboard
 id: nonlocal_realism
 label: Nonlocal Realism
-phase: 8
+phase: 9
 difficulty: medium
 blocks: digital_physics
 blockedBy: bell_theorem, qd_einselection, qd_envariance

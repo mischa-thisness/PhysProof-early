@@ -1,7 +1,7 @@
 /- @dashboard
 id: kolmogorov_complexity
 label: Kolmogorov Complexity
-phase: 8
+phase: 9
 difficulty: medium
 blocks: algorithmic_probability, martin_lof_randomness
 blockedBy: bf_it_from_bit, bf_turing_complete

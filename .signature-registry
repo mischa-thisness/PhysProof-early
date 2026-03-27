@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-27T03:01:45.135009",
+  "generated": "2026-03-27T12:11:16.741383",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -505,58 +505,100 @@
       "signature": "private theorem so_connected (n : \u2115) (_hn : 1 \u2264 n) : ConnectedSpace (SpecialOrthogonalGroup n)",
       "hash": "2e20382e3b5ef51d"
     },
+    "so3_det_sub_one_eq_zero": {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 1613,
+      "kind": "lemma",
+      "signature": "private lemma so3_det_sub_one_eq_zero (R : SpecialOrthogonalGroup 3) : (R.val - 1).det = 0",
+      "hash": "5a7509a15c299bf7"
+    },
+    "givensRotation12": {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 1648,
+      "kind": "def",
+      "signature": "private def givensRotation12 (\u03b8 : \u211d) : SpecialOrthogonalGroup 3 := givensRotationSO (0 : Fin 3) (1 : Fin 3) (by decide) \u03b8 /",
+      "hash": "6bc5fe77e7b9af09"
+    },
+    "so3_trace_givens12": {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 1671,
+      "kind": "lemma",
+      "signature": "private lemma so3_trace_givens12 (\u03b8 : \u211d) : Matrix.trace (givensRotation12 \u03b8).val = 1 + 2 * Real.cos \u03b8",
+      "hash": "188b615c69ee58c2"
+    },
+    "so3_pi_rotations_cover_all_traces": {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 1685,
+      "kind": "lemma",
+      "signature": "private lemma so3_pi_rotations_cover_all_traces (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal) (hpi : \u2203 R \u2208 N, Matrix.trace R.val = -1) : N = \u22a4",
+      "hash": "1944e7d15b751889"
+    },
+    "so3_trace_doubling": {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 1715,
+      "kind": "lemma",
+      "signature": "private lemma so3_trace_doubling (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal) (t : \u211d) (ht_range : -1 \u2264 t \u2227 t < 3) (hR : \u2203 R \u2208 N, Matrix.trace R.val = t) : \u2200 s : \u211d, t ^ 2 - 2 * t \u2264 s \u2192 s \u2264 3 \u2192 \u2203 S \u2208 N, Matrix.trace S.val = s",
+      "hash": "bc04bda80f56af08"
+    },
+    "so3_iterate_to_pi_rotation": {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 1748,
+      "kind": "lemma",
+      "signature": "private lemma so3_iterate_to_pi_rotation (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal) (hne : \u2203 R \u2208 N, R \u2260 1) : \u2203 R \u2208 N, Matrix.trace R.val = -1",
+      "hash": "491494e26bef5a27"
+    },
     "connected_group_no_proper_finite_index": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1604,
+      "line": 1813,
       "kind": "lemma",
       "signature": "private lemma connected_group_no_proper_finite_index {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [ConnectedSpace G] (H : Subgroup G) [H.FiniteIndex] (hclosed : IsClosed (H : Set G)) : H = \u22a4",
       "hash": "3bbe8352069f92c0"
     },
     "so3_no_proper_normal_subgroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1647,
+      "line": 1856,
       "kind": "lemma",
       "signature": "private lemma so3_no_proper_normal_subgroup (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal) (hne : N \u2260 \u22a5) : N = \u22a4",
       "hash": "840157865535bda0"
     },
     "instIsTopologicalGroupSU": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1677,
+      "line": 1880,
       "kind": "instance",
       "signature": "instance instIsTopologicalGroupSU (n : \u2115) : IsTopologicalGroup (SpecialUnitaryGroup n) where continuous_mul",
       "hash": "534b7a40f7cdf83e"
     },
     "instCompactSimpleLieGroupSU": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1686,
+      "line": 1889,
       "kind": "instance",
       "signature": "instance instCompactSimpleLieGroupSU (n : \u2115) (hn : 2 \u2264 n) : CompactSimpleLieGroup (SpecialUnitaryGroup n) where topGroup",
       "hash": "7a3cf59d1527d159"
     },
     "instIsTopologicalGroupSO": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1746,
+      "line": 1949,
       "kind": "instance",
       "signature": "instance instIsTopologicalGroupSO (n : \u2115) : IsTopologicalGroup (SpecialOrthogonalGroup n) where continuous_mul",
       "hash": "10ead8092d8e9031"
     },
     "SOSimple": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1755,
+      "line": 1958,
       "kind": "instance",
       "signature": "instance SOSimple (n : \u2115) (hn : 3 \u2264 n) (h4 : n \u2260 4) : CompactSimpleLieGroup (SpecialOrthogonalGroup n) where topGroup",
       "hash": "6beac9c932f6bcc5"
     },
     "SU2_is_compact_simple": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1862,
+      "line": 2065,
       "kind": "theorem",
       "signature": "theorem SU2_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 2) := instCompactSimpleLieGroupSU 2 (by omega) theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3)",
       "hash": "f734b4c36f680c11"
     },
     "SU3_is_compact_simple": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1865,
+      "line": 2068,
       "kind": "theorem",
       "signature": "theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3) := instCompactSimpleLieGroupSU 3 (by omega)",
       "hash": "6c964f88d48e6109"
@@ -10151,6 +10193,559 @@
       "signature": "theorem TightBindingHamiltonian.spectrum_eq_eigenvalues {N : \u2115} (H : TightBindingHamiltonian N) [Fact (0 < N)] : H.toUnboundedOperator.spectrum = { z : \u2102 | \u2203 (v : EuclideanSpace \u2102 (Fin N)), v \u2260 0 \u2227 H.toCLM v = z \u2022 v }",
       "hash": "950f1c59539c080b"
     },
+    "AnomalyCoefficient": {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 115,
+      "kind": "structure",
+      "signature": "structure AnomalyCoefficient where /",
+      "hash": "b74ce78aae46b80f"
+    },
+    "anomaly_fundamental": {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 120,
+      "kind": "def",
+      "signature": "def anomaly_fundamental : AnomalyCoefficient := \u27e81\u27e9 /",
+      "hash": "ed12a3d84cb9eced"
+    },
+    "anomaly_antifundamental": {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 126,
+      "kind": "def",
+      "signature": "def anomaly_antifundamental : AnomalyCoefficient := \u27e8-1\u27e9 /",
+      "hash": "46c26bd33916abeb"
+    },
+    "anomaly_antisymmetric": {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 133,
+      "kind": "def",
+      "signature": "def anomaly_antisymmetric (N : \u2115) : AnomalyCoefficient := \u27e8(N : \u2124) - 4\u27e9 /",
+      "hash": "6541f381f5307f7f"
+    },
+    "anomaly_adjoint": {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 145,
+      "kind": "def",
+      "signature": "def anomaly_adjoint (N : \u2115) : AnomalyCoefficient := \u27e82 * (N : \u2124)\u27e9 /-!",
+      "hash": "f319356dc4db8f80"
+    },
+    "anomaly_cancels_su5": {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 166,
+      "kind": "theorem",
+      "signature": "theorem anomaly_cancels_su5 : anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0",
+      "hash": "29bef155993b5dd2"
+    },
+    "anomaly_cancels_su5'": {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 172,
+      "kind": "theorem",
+      "signature": "theorem anomaly_cancels_su5' : (-1 : \u2124) + 1 = 0 := by norm_num /-!",
+      "hash": "9fe375ec261f0089"
+    },
+    "gravitational_anomaly_cancels": {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 202,
+      "kind": "theorem",
+      "signature": "theorem gravitational_anomaly_cancels : (3 * 2 * (1 : \u211a) / 6) + (3 * 1 * (2 : \u211a) / 3) + (3 * 1 * (-(1 : \u211a) / 3)) + (1 * 2 * (-(1 : \u211a) / 2)) + (1 * 1 * (-(1 : \u211a))) + (1 * 1 * (0 : \u211a)) = 0",
+      "hash": "27c334c5cb5bbfc0"
+    },
+    "gravitational_anomaly_cancels'": {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 213,
+      "kind": "theorem",
+      "signature": "theorem gravitational_anomaly_cancels' : (\u2191(colorDim .quarkDoubletL) * \u2191(weakIsospinDim .quarkDoubletL) * hypercharge .quarkDoubletL) + (\u2191(colorDim .upQuarkR) * \u2191(weakIsospinDim .upQuarkR) * hypercharge .upQuarkR) + (\u2191(colorDim .downQuarkR) * \u2191(weakIsospinDim .downQuarkR) * hypercharge .downQuarkR) + (\u2191(colorDim .leptonDoubletL) * \u2191(weakIsospinDim .leptonDoubletL) * hypercharge .leptonDoubletL) + (\u2191(colorDim .electronR) * \u2191(weakIsospinDim .electronR) * hypercharge .electronR) + (\u2191(colorDim .neut",
+      "hash": "eee2eae142c7b4fb"
+    },
+    "anomaly_cancels_spin10_spinor": {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 245,
+      "kind": "theorem",
+      "signature": "theorem anomaly_cancels_spin10_spinor : \u2203 (A_16 : \u2124), A_16 = 0",
+      "hash": "f2ece7fd375b5b21"
+    },
+    "three_gen_fermion_count": {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 253,
+      "kind": "theorem",
+      "signature": "theorem three_gen_fermion_count : 3 * 16 = 48 := by norm_num",
+      "hash": "4925f53d3c3f0d7b"
+    },
+    "BetaCoefficients": {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 102,
+      "kind": "structure",
+      "signature": "structure BetaCoefficients where b1 : \u211a",
+      "hash": "30d96d5b9c65fd42"
+    },
+    "betaCoeff_SM": {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 116,
+      "kind": "def",
+      "signature": "def betaCoeff_SM : BetaCoefficients where b1",
+      "hash": "a8cb5e5b303d3f8f"
+    },
+    "su3_asymptotically_free": {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 122,
+      "kind": "theorem",
+      "signature": "theorem su3_asymptotically_free : betaCoeff_SM.b3 > 0 := by simp [betaCoeff_SM]; norm_num /",
+      "hash": "9786eb216d8c853b"
+    },
+    "su2_asymptotically_free": {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 126,
+      "kind": "theorem",
+      "signature": "theorem su2_asymptotically_free : betaCoeff_SM.b2 > 0 := by simp [betaCoeff_SM]; norm_num /",
+      "hash": "61cf4348176b2de3"
+    },
+    "u1_not_asymptotically_free": {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 130,
+      "kind": "theorem",
+      "signature": "theorem u1_not_asymptotically_free : betaCoeff_SM.b1 < 0 := by simp [betaCoeff_SM]; norm_num /-!",
+      "hash": "d0f83765c8d490fc"
+    },
+    "betaCoeff_MSSM": {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 153,
+      "kind": "def",
+      "signature": "def betaCoeff_MSSM : BetaCoefficients where b1",
+      "hash": "0ab3fd4eb27d5886"
+    },
+    "runningCouplingInverse": {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 176,
+      "kind": "def",
+      "signature": "def runningCouplingInverse (\u03b1_inv_0 : \u211d) (b : \u211d) (\u03bc \u03bc\u2080 : \u211d) : \u211d := \u03b1_inv_0 + b / (2 * Real.pi) * Real.log (\u03bc / \u03bc\u2080) /",
+      "hash": "d1250d2c30121724"
+    },
+    "MeasuredCouplings": {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 185,
+      "kind": "structure",
+      "signature": "structure MeasuredCouplings where \u03b11_inv : \u211d",
+      "hash": "09f8279966a98d9f"
+    },
+    "measuredCouplings": {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 192,
+      "kind": "def",
+      "signature": "def measuredCouplings : MeasuredCouplings where \u03b11_inv",
+      "hash": "35e9b8b8e8d47b70"
+    },
+    "unification_condition": {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 209,
+      "kind": "def",
+      "signature": "def unification_condition (betas : BetaCoefficients) (mc : MeasuredCouplings) (M_GUT : \u211d) : Prop := let \u03b11_inv_GUT",
+      "hash": "e83839ca2132c7cf"
+    },
+    "weinbergAngle_running": {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 223,
+      "kind": "def",
+      "signature": "def weinbergAngle_running (\u03b11_inv \u03b12_inv : \u211d) : \u211d := (3 / 8) * (\u03b12_inv / \u03b11_inv) /",
+      "hash": "8054c138f1dc9d24"
+    },
+    "weinbergAngle_at_GUT": {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 227,
+      "kind": "theorem",
+      "signature": "theorem weinbergAngle_at_GUT (\u03b1_inv : \u211d) (h\u03b1 : \u03b1_inv > 0) : weinbergAngle_running \u03b1_inv \u03b1_inv = 3 / 8",
+      "hash": "5caaec2e797b798b"
+    },
+    "gutScale_estimate": {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 250,
+      "kind": "def",
+      "signature": "def gutScale_estimate : \u211d := 2e16",
+      "hash": "1d9b0757450fc5dd"
+    },
+    "protonLifetime_from_gut": {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "line": 263,
+      "kind": "def",
+      "signature": "def protonLifetime_from_gut (M_GUT \u03b1_GUT m_p : \u211d) : \u211d := M_GUT ^ 4 / (\u03b1_GUT ^ 2 * m_p ^ 5)",
+      "hash": "1b86c1ddab5e7917"
+    },
+    "SU5": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 87,
+      "kind": "abbrev",
+      "signature": "abbrev SU5 : Type := Matrix.specialUnitaryGroup (Fin 5) \u2102 /",
+      "hash": "99bbb4d9d12cd699"
+    },
+    "su5_dim": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 96,
+      "kind": "theorem",
+      "signature": "theorem su5_dim : (5 : \u2115) ^ 2 - 1 = 24 := by norm_num /-!",
+      "hash": "85a0998000236348"
+    },
+    "inclSM_SU5": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 124,
+      "kind": "def",
+      "signature": "def inclSM_SU5 (h : Matrix.specialUnitaryGroup (Fin 3) \u2102) (g : Matrix.specialUnitaryGroup (Fin 2) \u2102) (\u03b1 : { z : \u2102 // Complex.abs z = 1 }) : Matrix (Fin 5) (Fin 5) \u2102",
+      "hash": "5d3c1e8289ccfd91"
+    },
+    "inclSM_SU5_mem": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 135,
+      "kind": "theorem",
+      "signature": "theorem inclSM_SU5_mem (h : Matrix.specialUnitaryGroup (Fin 3) \u2102) (g : Matrix.specialUnitaryGroup (Fin 2) \u2102) (\u03b1 : { z : \u2102 // Complex.abs z = 1 }) : inclSM_SU5 h g \u03b1 \u2208 Matrix.specialUnitaryGroup (Fin 5) \u2102",
+      "hash": "f143a59e0e5bd995"
+    },
+    "inclSM": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 151,
+      "kind": "def",
+      "signature": "def inclSM : StandardModelGroup \u2192* SU5 where toFun",
+      "hash": "a4d52ea7894d3272"
+    },
+    "inclSM_kernel_isZ6": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 179,
+      "kind": "theorem",
+      "signature": "theorem inclSM_kernel_isZ6 : \u2203 (f : ZMod 6 \u2243* (inclSM.ker : Subgroup StandardModelGroup)), True",
+      "hash": "b59bfaf77bcf62ae"
+    },
+    "inclSM_quotient_injective": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 193,
+      "kind": "theorem",
+      "signature": "theorem inclSM_quotient_injective : Function.Injective (QuotientGroup.lift SMKernel inclSM (by sorry",
+      "hash": "7396d8accd00810d"
+    },
+    "fiveBarRep": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 221,
+      "kind": "def",
+      "signature": "def fiveBarRep : LieGroupRep SU5 (Fin 5 \u2192 \u2102) where \u03c1",
+      "hash": "ad97c9077bbaee88"
+    },
+    "tenRep_dim": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 251,
+      "kind": "def",
+      "signature": "def tenRep_dim : Nat.choose 5 2 = 10 := by native_decide /-!",
+      "hash": "c47d163c31adb13c"
+    },
+    "su5_adjointDim": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 276,
+      "kind": "theorem",
+      "signature": "theorem su5_adjointDim : (5 : \u2115) ^ 2 - 1 = 24 := by norm_num /",
+      "hash": "09655e4ca58b8c59"
+    },
+    "adjoint_decomposition_dim": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 283,
+      "kind": "theorem",
+      "signature": "theorem adjoint_decomposition_dim : 8 + 3 + 1 + 3 * 2 + 3 * 2 = 24 := by norm_num /",
+      "hash": "34b6e1253aa556d1"
+    },
+    "num_leptoquark_bosons": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 290,
+      "kind": "theorem",
+      "signature": "theorem num_leptoquark_bosons : 3 * 2 + 3 * 2 = 12 := by norm_num /-!",
+      "hash": "05bdfe00e6586d53"
+    },
+    "proton_decay_dimension6_operator": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 317,
+      "kind": "theorem",
+      "signature": "theorem proton_decay_dimension6_operator : \u2203 (d : \u2115), d = 6 \u2227 d > 4",
+      "hash": "d66222f6bafac0e1"
+    },
+    "protonLifetime_scaling": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 322,
+      "kind": "def",
+      "signature": "def protonLifetime_scaling (M_X : \u211d) (\u03b1_GUT : \u211d) (m_p : \u211d) (hM : 0 < M_X) (h\u03b1 : 0 < \u03b1_GUT) (hm : 0 < m_p) : \u211d",
+      "hash": "fa4ee34b0bb7461d"
+    },
+    "SU4": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 85,
+      "kind": "abbrev",
+      "signature": "abbrev SU4 : Type := Matrix.specialUnitaryGroup (Fin 4) \u2102 /",
+      "hash": "5b07807aa73ad101"
+    },
+    "SU2R": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 96,
+      "kind": "abbrev",
+      "signature": "abbrev SU2R : Type := Matrix.specialUnitaryGroup (Fin 2) \u2102 /",
+      "hash": "e7a6fe7baf1e1de0"
+    },
+    "PatiSalamGroup": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 105,
+      "kind": "def",
+      "signature": "def PatiSalamGroup : Type := SU4 \u00d7 Matrix.specialUnitaryGroup (Fin 2) \u2102 \u00d7 SU2R instance : Group PatiSalamGroup",
+      "hash": "546f61f218e3c8aa"
+    },
+    "patiSalam_dim": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 113,
+      "kind": "theorem",
+      "signature": "theorem patiSalam_dim : (4 ^ 2 - 1) + (2 ^ 2 - 1) + (2 ^ 2 - 1) = 21 := by norm_num /-!",
+      "hash": "d2b1e98e694331ab"
+    },
+    "inclSM_PS": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 130,
+      "kind": "def",
+      "signature": "def inclSM_PS : StandardModelGroup \u2192* PatiSalamGroup where toFun",
+      "hash": "7db6e6cda372029a"
+    },
+    "inclSM_PS_kernel_isZ3": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 149,
+      "kind": "theorem",
+      "signature": "theorem inclSM_PS_kernel_isZ3 : \u2203 (f : ZMod 3 \u2243* (inclSM_PS.ker : Subgroup StandardModelGroup)), True",
+      "hash": "83a13a6cba02a6e0"
+    },
+    "patiSalam_spin_isomorphism": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 176,
+      "kind": "theorem",
+      "signature": "theorem patiSalam_spin_isomorphism : True",
+      "hash": "5592f560b13b7c8b"
+    },
+    "patiSalam_fermion_dim": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 207,
+      "kind": "theorem",
+      "signature": "theorem patiSalam_fermion_dim : 4 * 2 * 1 + 4 * 1 * 2 = 16 := by norm_num /",
+      "hash": "2896fd18df841843"
+    },
+    "patiSalam_new_bosons": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 214,
+      "kind": "theorem",
+      "signature": "theorem patiSalam_new_bosons : 21 - 12 = 9 := by norm_num",
+      "hash": "753769ac048f3771"
+    },
+    "spin10_dim": {
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 121,
+      "kind": "theorem",
+      "signature": "theorem spin10_dim : 10 * 9 / 2 = 45 := by norm_num /-!",
+      "hash": "3b885e65d4affbc5"
+    },
+    "SpinorSpace16": {
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 146,
+      "kind": "abbrev",
+      "signature": "abbrev SpinorSpace16 : Type := Fin 16 \u2192 \u2102 /",
+      "hash": "b0afb8f515cbd658"
+    },
+    "spinor_dim_formula": {
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 149,
+      "kind": "theorem",
+      "signature": "theorem spinor_dim_formula : 2 ^ (10 / 2 - 1) = 16 := by norm_num /",
+      "hash": "5591f5532bff7f6a"
+    },
+    "spinor_su5_decomposition": {
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 158,
+      "kind": "theorem",
+      "signature": "theorem spinor_su5_decomposition : 10 + 5 + 1 = 16 := by norm_num /",
+      "hash": "74cef0c32d80374a"
+    },
+    "spinor_ps_decomposition": {
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 163,
+      "kind": "theorem",
+      "signature": "theorem spinor_ps_decomposition : 4 * 2 + 4 * 2 = 16 := by norm_num /-!",
+      "hash": "01e07334ac8d3373"
+    },
+    "baez_huerta_commutative": {
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 222,
+      "kind": "theorem",
+      "signature": "theorem baez_huerta_commutative : inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS",
+      "hash": "3f08963ba1869809"
+    },
+    "applies": {
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 238,
+      "kind": "theorem",
+      "signature": "theorem applies directly: yang_mills_existence_and_mass_gap Spin10 This is one of the deepest consequences of PhysProof's architecture: the SAME theorem that proves the mass gap for QCD (SU(3)) also proves it for the GUT gauge group. -/ /",
+      "hash": "f4973d69d435d7a0"
+    },
+    "SMNaiveGroup": {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 82,
+      "kind": "abbrev",
+      "signature": "abbrev SMNaiveGroup : Type := Matrix.specialUnitaryGroup (Fin 3) \u2102 \u00d7 Matrix.specialUnitaryGroup (Fin 2) \u2102 \u00d7 \u21a5(Subgroup.zpowers (Complex.exp (2 * Real.pi * Complex.I / 6) : \u2102\u02e3)) /",
+      "hash": "652e62db9126752f"
+    },
+    "StandardModelGroup": {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 93,
+      "kind": "def",
+      "signature": "def StandardModelGroup : Type := Matrix.specialUnitaryGroup (Fin 3) \u2102 \u00d7 Matrix.specialUnitaryGroup (Fin 2) \u2102 \u00d7 { z : \u2102 // Complex.abs z = 1 } instance : Group (StandardModelGroup)",
+      "hash": "f06eb572527de657"
+    },
+    "smKernelGenerator": {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 132,
+      "kind": "def",
+      "signature": "def smKernelGenerator : StandardModelGroup := by refine (\u27e8?_, ?_\u27e9, \u27e8?_, ?_\u27e9, \u27e8Complex.exp (-(Real.pi * Complex.I / 3)), ?_\u27e9) \u00b7",
+      "hash": "e475b3f64ed0c5a8"
+    },
+    "SMKernel": {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 162,
+      "kind": "def",
+      "signature": "def SMKernel : Subgroup StandardModelGroup := Subgroup.zpowers smKernelGenerator /",
+      "hash": "61055c42aa83bcf3"
+    },
+    "smKernel_order": {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 174,
+      "kind": "theorem",
+      "signature": "theorem smKernel_order : Nat.card SMKernel = 6 := by sorry",
+      "hash": "24b76f042ce24296"
+    },
+    "StandardModelGaugeGroup": {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 193,
+      "kind": "def",
+      "signature": "def StandardModelGaugeGroup : Type := StandardModelGroup \u29f8 SMKernel instance : Group StandardModelGaugeGroup",
+      "hash": "58e36f83d5027fd2"
+    },
+    "hypercharge": {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 238,
+      "kind": "def",
+      "signature": "def hypercharge : SMFieldType \u2192 \u211a | .quarkDoubletL => 1/6 | .upQuarkR => 2/3 | .downQuarkR => -1/3 | .leptonDoubletL => -1/2 | .electronR => -1 | .neutrinoR => 0 /",
+      "hash": "1e35194ba1d4238f"
+    },
+    "colorDim": {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 250,
+      "kind": "def",
+      "signature": "def colorDim : SMFieldType \u2192 \u2115 | .quarkDoubletL => 3 | .upQuarkR => 3 | .downQuarkR => 3 | .leptonDoubletL => 1 | .electronR => 1 | .neutrinoR => 1 /",
+      "hash": "16558d3902ee01b9"
+    },
+    "weakIsospinDim": {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 262,
+      "kind": "def",
+      "signature": "def weakIsospinDim : SMFieldType \u2192 \u2115 | .quarkDoubletL => 2 | .upQuarkR => 1 | .downQuarkR => 1 | .leptonDoubletL => 2 | .electronR => 1 | .neutrinoR => 1 /",
+      "hash": "96eff08f5220cf23"
+    },
+    "electricCharge": {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 278,
+      "kind": "def",
+      "signature": "def electricCharge (f : SMFieldType) (t3 : \u211a) : \u211a := t3 + hypercharge f /",
+      "hash": "8a4695ec23082866"
+    },
+    "weinbergAngle_GUT": {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 311,
+      "kind": "def",
+      "signature": "def weinbergAngle_GUT : \u211a := 3 / 8 /",
+      "hash": "6e100318a5d4ce9a"
+    },
+    "weinbergAngle_GUT_value": {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 314,
+      "kind": "theorem",
+      "signature": "theorem weinbergAngle_GUT_value : weinbergAngle_GUT = 3 / 8 := rfl",
+      "hash": "f5587a420fc4092e"
+    },
+    "ScalarField": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 99,
+      "kind": "structure",
+      "signature": "structure ScalarField (G V : Type*) [Group G] [AddCommGroup V] [Module \u2102 V] where /",
+      "hash": "625973d628d91a66"
+    },
+    "adjointHiggsPotential": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 115,
+      "kind": "def",
+      "signature": "def adjointHiggsPotential (\u03bc_sq \u03bb\u2081 \u03bb\u2082 : \u211d) (\u03a6 : Matrix (Fin 5) (Fin 5) \u2102) : \u211d",
+      "hash": "c120304b5bb650db"
+    },
+    "gutBreakingVEV": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 139,
+      "kind": "def",
+      "signature": "def gutBreakingVEV (v : \u211d) : Matrix (Fin 5) (Fin 5) \u2102 := Matrix.diagonal (fun i => if i.val < 3 then ((-1 : \u211d) / 3 : \u211d) * v else ((1 : \u211d) / 2 : \u211d) * v) /",
+      "hash": "d6e7ac5e5da7861a"
+    },
+    "gutBreakingVEV_traceless": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 145,
+      "kind": "theorem",
+      "signature": "theorem gutBreakingVEV_traceless (v : \u211d) : Matrix.trace (gutBreakingVEV v) = 0",
+      "hash": "1edb23f64af5e870"
+    },
+    "gutBreakingVEV_hermitian": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 155,
+      "kind": "theorem",
+      "signature": "theorem gutBreakingVEV_hermitian (v : \u211d) : (gutBreakingVEV v).conjTranspose = gutBreakingVEV v",
+      "hash": "e39c52d1d1c0fda4"
+    },
+    "vevStabilizer": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 181,
+      "kind": "def",
+      "signature": "def vevStabilizer (v : \u211d) (hv : v \u2260 0) : Subgroup SU5 where carrier",
+      "hash": "2ebf1ff634205c3a"
+    },
+    "stabilizer_is_standard_model": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 205,
+      "kind": "theorem",
+      "signature": "theorem stabilizer_is_standard_model (v : \u211d) (hv : v \u2260 0) : \u2203 (f : StandardModelGaugeGroup \u2243* (vevStabilizer v hv)), True",
+      "hash": "e98c1a9785df8e81"
+    },
+    "massive_boson_count": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 233,
+      "kind": "theorem",
+      "signature": "theorem massive_boson_count : (5 ^ 2 - 1) - (3 ^ 2 - 1 + (2 ^ 2 - 1) + 1) = 12 := by norm_num /",
+      "hash": "cf7bd6771c630625"
+    },
+    "goldstone_count": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 242,
+      "kind": "theorem",
+      "signature": "theorem goldstone_count : (5 ^ 2 - 1) - (3 ^ 2 - 1 + (2 ^ 2 - 1) + 1) = 12 := by norm_num /-!",
+      "hash": "cbd5a683cecb5fab"
+    },
+    "elitzur_theorem_statement": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 263,
+      "kind": "theorem",
+      "signature": "theorem elitzur_theorem_statement : True",
+      "hash": "4667af51db8addd2"
+    },
+    "fms_mechanism_statement": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 287,
+      "kind": "theorem",
+      "signature": "theorem fms_mechanism_statement : True",
+      "hash": "ce05a5fd4df7da2a"
+    },
+    "hierarchy_ratio": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 319,
+      "kind": "theorem",
+      "signature": "theorem hierarchy_ratio : (16 : \u2115) - 2 = 14 := by norm_num",
+      "hash": "0c5a662247f765e1"
+    },
     "and": {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
       "line": 41,
@@ -13490,6 +14085,34 @@
       "signature": "structure DigitalPhysicsDefense where /",
       "hash": "05cb74adc2b1804d"
     },
+    "grand_unified_proof_su5": {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 111,
+      "kind": "theorem",
+      "signature": "theorem grand_unified_proof_su5 : /- 1. Embedding -/ (\u2203 (\u03b9 : StandardModelGroup \u2192* SU5), Function.Injective (QuotientGroup.lift SMKernel \u03b9 (by sorry))) \u2227 /- 2. Anomaly cancellation -/ (anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0) \u2227 /- 3. Mass gap (THE Millennium Prize Problem) -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent SU5) H_space), qft.isNontrivial \u2227 \u2203",
+      "hash": "95ac66b80babf65b"
+    },
+    "grand_unified_proof_spin10": {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 171,
+      "kind": "theorem",
+      "signature": "theorem grand_unified_proof_spin10 : /- 1. Baez-Huerta commutative diagram -/ (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) \u2227 /- 2. Spinor dimension -/ (2 ^ (10 / 2 - 1) = 16) \u2227 /- 3. Anomaly cancellation (automatic for Spin(10) spinor) -/ (\u2203 (A_16 : \u2124), A_16 = 0) \u2227 /- 4. Mass gap (Millennium Prize Problem for Spin(10)) -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent S",
+      "hash": "de83611d50e7fd0b"
+    },
+    "mass_gap_universality": {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 216,
+      "kind": "theorem",
+      "signature": "theorem mass_gap_universality : (\u2200 G : Type*, \u2200 [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G], \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2192 /- Then all of these hold: -/ /- QCD mass gap -/ (\u2203 (H3 : Type) (_ : NormedAddCommGroup H3) (_ : InnerProductSpace \u2102 H3) (_ : CompleteSpace H3) (qft3 : WightmanTheory",
+      "hash": "b82463e4e7ddc628"
+    },
+    "grand_unified_bootstrap": {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 279,
+      "kind": "theorem",
+      "signature": "theorem grand_unified_bootstrap : /- If the mass gap exists for all compact simple G... -/ (\u2200 G : Type*, \u2200 [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G], \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2192 /- ...then the grand unified framework holds -/ /- 1. QCD confinement (the Lean kernel's chip is made of ha",
+      "hash": "65710c8333b7cc21"
+    },
     "RTSetup": {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
       "line": 71,
@@ -14274,6 +14897,125 @@
       "signature": "theorem yang_mills_it_from_bit (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (Ham : UnboundedOperator H_space) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u0394 : \u211d) (hgap : HasMassGap Ham hsa E \u0394) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec Ham) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203",
       "hash": "3e08bece4ada0010"
     },
+    "bekensteinHawkingEntropy": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 89,
+      "kind": "def",
+      "signature": "noncomputable def bekensteinHawkingEntropy (M : \u211d) : \u211d := 4 * Real.pi * M ^ 2 /",
+      "hash": "53e1577fc78853a3"
+    },
+    "schwarzschildRadius": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 97,
+      "kind": "def",
+      "signature": "noncomputable def schwarzschildRadius (M : \u211d) : \u211d := 2 * M /-! ## Generic reusable lemmas: Bekenstein saturation -/ /",
+      "hash": "8573fd3f86d57bb9"
+    },
+    "bekenstein_saturation": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 109,
+      "kind": "theorem",
+      "signature": "theorem bekenstein_saturation (M : \u211d) : bekensteinBound (2 * M) M = 4 * Real.pi * M ^ 2",
+      "hash": "e361c341cc185267"
+    },
+    "bh_entropy_le_bekenstein": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 117,
+      "kind": "theorem",
+      "signature": "theorem bh_entropy_le_bekenstein (M : \u211d) : bekensteinHawkingEntropy M \u2264 bekensteinBound (2 * M) M",
+      "hash": "2896333489669e84"
+    },
+    "bh_entropy_saturates_bekenstein": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 129,
+      "kind": "theorem",
+      "signature": "theorem bh_entropy_saturates_bekenstein (M : \u211d) : bekensteinHawkingEntropy M = bekensteinBound (schwarzschildRadius M) M",
+      "hash": "255880f0d686ac42"
+    },
+    "bekensteinHawkingEntropy_nonneg": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 134,
+      "kind": "theorem",
+      "signature": "theorem bekensteinHawkingEntropy_nonneg (M : \u211d) : 0 \u2264 bekensteinHawkingEntropy M",
+      "hash": "236fe43b430c2ecb"
+    },
+    "bekensteinHawkingEntropy_pos": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 144,
+      "kind": "theorem",
+      "signature": "theorem bekensteinHawkingEntropy_pos (M : \u211d) (hM : 0 < M) : 0 < bekensteinHawkingEntropy M",
+      "hash": "ca0d24bc5c884406"
+    },
+    "sgrA_mass": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 161,
+      "kind": "def",
+      "signature": "def sgrA_mass : Measurement where experimentName",
+      "hash": "200805a5ffe172d7"
+    },
+    "m87_mass": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 179,
+      "kind": "def",
+      "signature": "def m87_mass : Measurement where experimentName",
+      "hash": "20d6f0cf8196b499"
+    },
+    "sgrA_mass_positive": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 193,
+      "kind": "theorem",
+      "signature": "theorem sgrA_mass_positive : (0 : \u211d) < (sgrA_mass.value : \u211d) - sgrA_mass.uncertainty := by simp [sgrA_mass]; norm_num /",
+      "hash": "6b69706354ee7399"
+    },
+    "m87_mass_positive": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 198,
+      "kind": "theorem",
+      "signature": "theorem m87_mass_positive : (0 : \u211d) < (m87_mass.value : \u211d) - m87_mass.uncertainty := by simp [m87_mass]; norm_num /",
+      "hash": "198c52ce490c0137"
+    },
+    "sgrA_entropy_saturates": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 206,
+      "kind": "theorem",
+      "signature": "theorem sgrA_entropy_saturates : bekensteinHawkingEntropy (sgrA_mass.value : \u211d) = bekensteinBound (schwarzschildRadius (sgrA_mass.value : \u211d)) (sgrA_mass.value : \u211d)",
+      "hash": "f1a9de5c1e664b35"
+    },
+    "m87_entropy_saturates": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 216,
+      "kind": "theorem",
+      "signature": "theorem m87_entropy_saturates : bekensteinHawkingEntropy (m87_mass.value : \u211d) = bekensteinBound (schwarzschildRadius (m87_mass.value : \u211d)) (m87_mass.value : \u211d)",
+      "hash": "8b4fd1e065686c04"
+    },
+    "sgrA_bekenstein_pos": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 222,
+      "kind": "theorem",
+      "signature": "theorem sgrA_bekenstein_pos : 0 < bekensteinBound (schwarzschildRadius (sgrA_mass.value : \u211d)) (sgrA_mass.value : \u211d)",
+      "hash": "adb147ff9527be30"
+    },
+    "m87_bekenstein_pos": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 228,
+      "kind": "theorem",
+      "signature": "theorem m87_bekenstein_pos : 0 < bekensteinBound (schwarzschildRadius (m87_mass.value : \u211d)) (m87_mass.value : \u211d)",
+      "hash": "feb8bf4a82e2ce98"
+    },
+    "bekenstein_falsifies_supersaturation": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 243,
+      "kind": "theorem",
+      "signature": "theorem bekenstein_falsifies_supersaturation (T : Prop) (M : \u211d) (hT : T \u2192 bekensteinBound (schwarzschildRadius M) M < bekensteinHawkingEntropy M) : \u00ac T",
+      "hash": "65fde0d336f4c66b"
+    },
+    "bekenstein_falsifies_excess_entropy": {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "line": 255,
+      "kind": "theorem",
+      "signature": "theorem bekenstein_falsifies_excess_entropy (T : Prop) (M : \u211d) (hT : T \u2192 bekensteinBound (2 * M) M < 4 * Real.pi * M ^ 2) : \u00ac T",
+      "hash": "f0623e12ec5b9bee"
+    },
     "violates_lhv_of_lower_gt_two": {
       "file": "PhysProof/Validation/BellTest.lean",
       "line": 76,
@@ -14518,6 +15260,118 @@
       "kind": "theorem",
       "signature": "theorem Measurement.subValues_interval_contains (m1 m2 : Measurement) (x : \u211d) (y : \u211d) (hx : x \u2208 m1.interval) (hy : y \u2208 m2.interval) : x - y \u2208 (m1.subValues m2).interval",
       "hash": "e127019e2a857b74"
+    },
+    "rydbergFrequency": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 87,
+      "kind": "def",
+      "signature": "def rydbergFrequency : Measurement where experimentName",
+      "hash": "b47a81c8cbf6b0bb"
+    },
+    "hydrogen_1s_2s": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 108,
+      "kind": "def",
+      "signature": "def hydrogen_1s_2s : Measurement where experimentName",
+      "hash": "06dfba6fed845f13"
+    },
+    "rydbergTransition": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 127,
+      "kind": "def",
+      "signature": "def rydbergTransition (R_inf_freq : \u211a) (n1 n2 : \u2115) (_hn1 : 0 < n1) (_hn2 : 0 < n2) : \u211a := R_inf_freq * ((1 : \u211a) / (n1 : \u211a) ^ 2 - (1 : \u211a) / (n2 : \u211a) ^ 2) /-! ## Structural predictions -/ /",
+      "hash": "79dc6a1528eb1028"
+    },
+    "energy_ratio": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 140,
+      "kind": "theorem",
+      "signature": "theorem energy_ratio (n1 n2 : \u2115) (hn1 : (n1 : \u211a) \u2260 0) (hn2 : (n2 : \u211a) \u2260 0) (R_inf : \u211a) (hR : R_inf \u2260 0) : (-R_inf / (n2 : \u211a) ^ 2) / (-R_inf / (n1 : \u211a) ^ 2) = ((n1 : \u211a) / n2) ^ 2",
+      "hash": "ab931551caefac18"
+    },
+    "energy_ratio_1s_2s": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 153,
+      "kind": "theorem",
+      "signature": "theorem energy_ratio_1s_2s : ((1 : \u211a) / 2) ^ 2 = 1 / 4 := by norm_num /",
+      "hash": "8c9e7d3f74fb9aaf"
+    },
+    "transition_1s_2s_fraction": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 163,
+      "kind": "theorem",
+      "signature": "theorem transition_1s_2s_fraction (R_inf_freq : \u211a) : R_inf_freq * ((1 : \u211a) / 1 ^ 2 - (1 : \u211a) / 2 ^ 2) = R_inf_freq * 3 / 4",
+      "hash": "ab119d17e2a8db94"
+    },
+    "rydbergTransition_1s_2s": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 171,
+      "kind": "theorem",
+      "signature": "theorem rydbergTransition_1s_2s (R_inf_freq : \u211a) : rydbergTransition R_inf_freq 1 2 (by norm_num) (by norm_num) = R_inf_freq * 3 / 4",
+      "hash": "f747294cc92310ef"
+    },
+    "rydbergPrediction_1s_2s": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 187,
+      "kind": "def",
+      "signature": "def rydbergPrediction_1s_2s : \u211a := rydbergFrequency.value * 3 / 4 /",
+      "hash": "820ebcf544932db8"
+    },
+    "rydbergPrediction_1s_2s_val": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 190,
+      "kind": "theorem",
+      "signature": "theorem rydbergPrediction_1s_2s_val : rydbergPrediction_1s_2s = 2467381470188100",
+      "hash": "b7d5661b817f7f22"
+    },
+    "hydrogen_1s_2s_consistent_with_rydberg": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 211,
+      "kind": "theorem",
+      "signature": "theorem hydrogen_1s_2s_consistent_with_rydberg : hydrogen_1s_2s.consistentWith (Set.Icc (2465000000000000 : \u211d) 2468000000000000)",
+      "hash": "47b99c18f26108d7"
+    },
+    "rydbergPrediction_in_interval": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 222,
+      "kind": "theorem",
+      "signature": "theorem rydbergPrediction_in_interval : (rydbergPrediction_1s_2s : \u211d) \u2208 Set.Icc (2465000000000000 : \u211d) 2468000000000000",
+      "hash": "86e770711c57b3be"
+    },
+    "measured_to_predicted_ratio": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 235,
+      "kind": "theorem",
+      "signature": "theorem measured_to_predicted_ratio : (hydrogen_1s_2s.value : \u211a) / rydbergPrediction_1s_2s = 2466061413187018 / 2467381470188100",
+      "hash": "cc42d1b8be443e08"
+    },
+    "measured_to_predicted_ratio_bounds": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 246,
+      "kind": "theorem",
+      "signature": "theorem measured_to_predicted_ratio_bounds : (999 : \u211a) / 1000 < hydrogen_1s_2s.value / rydbergPrediction_1s_2s \u2227 hydrogen_1s_2s.value / rydbergPrediction_1s_2s < 1",
+      "hash": "d7dba517923a789a"
+    },
+    "wrong_ratio_falsified": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 257,
+      "kind": "theorem",
+      "signature": "theorem wrong_ratio_falsified (T : Prop) (hT : T \u2192 ((1 : \u211a) / 2) ^ 2 \u2260 1 / 4) : \u00ac T",
+      "hash": "36261eeb35460ffd"
+    },
+    "rydberg_inconsistent_theory_falsified": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 264,
+      "kind": "theorem",
+      "signature": "theorem rydberg_inconsistent_theory_falsified (T : Prop) (hT : T \u2192 hydrogen_1s_2s.consistentWith (Set.Icc (2465000000000000 : \u211d) 2468000000000000)) : T \u2192 hydrogen_1s_2s.consistentWith (Set.Icc (2465000000000000 : \u211d) 2468000000000000)",
+      "hash": "7a2ce34b5ac4fc09"
+    },
+    "high_frequency_theory_falsified": {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "line": 274,
+      "kind": "theorem",
+      "signature": "theorem high_frequency_theory_falsified (T : Prop) (hT : T \u2192 \u00ac hydrogen_1s_2s.consistentWith (Set.Icc (0 : \u211d) 2470000000000000)) : \u00ac hydrogen_1s_2s.consistentWith (Set.Icc (0 : \u211d) 2470000000000000) \u2192 \u00ac T",
+      "hash": "5015d3ed64635bac"
     }
   }
 }

@@ -56,7 +56,8 @@ export const THEME_CSS = `
   --phase-5: light-dark(#8844cc, #AA55FF);   /* violet — the prize */
   --phase-6: light-dark(#cc4488, #FF5599);   /* hot pink — pregeometry */
   --phase-7: light-dark(#11998B, #22BBBB);   /* teal — computable physics */
-  --phase-8: light-dark(#222222, #FFFFFF);   /* white/black — simulation (PHASE X) */
+  --phase-8: light-dark(#DAA520, #FFD700);   /* gold — grand unified proof */
+  --phase-9: light-dark(#222222, #FFFFFF);   /* white/black — simulation (PHASE X) */
 
   /* Graph node fills */
   --node-fill: light-dark(#ffffff, #191919);
@@ -65,6 +66,7 @@ export const THEME_CSS = `
   --node-fill-axiom: light-dark(#fef3c7, #1f1a0f);
   --node-fill-audit: light-dark(#fef9ee, #15120d);
   --node-fill-planned: light-dark(#f0f0f8, #131318);
+  --node-fill-gut: light-dark(#fdf6e3, #1a1608);
   --node-fill-simulation: light-dark(#111111, #000000);
 
   /* Per-phase proven fills (mostly phase color, dimmed) */

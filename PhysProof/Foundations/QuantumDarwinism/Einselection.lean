@@ -1,7 +1,7 @@
 /- @dashboard
 id: qd_einselection
 label: Einselection
-phase: 8
+phase: 9
 difficulty: hard
 blocks: qd_redundancy, qd_spectrum_broadcast
 blockedBy: qd_density_operator

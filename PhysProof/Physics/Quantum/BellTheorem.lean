@@ -1,7 +1,7 @@
 /- @dashboard
 id: bell_theorem
 label: Bell's Theorem
-phase: 8
+phase: 9
 difficulty: medium
 blocks: nonlocal_realism, born_rule_from_bits
 blockedBy: hilbert_qm

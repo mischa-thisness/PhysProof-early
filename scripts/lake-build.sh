@@ -6,6 +6,11 @@
 # After build completes, emits chunked raw logs and an interpreted summary
 # to the live dashboard via emit.sh.
 #
+# Concurrent build protection: uses a lockfile (.lake-build.lock) so that
+# only one `lake build` runs at a time. If another build is already running,
+# this script waits for it to finish and reuses its exit code + log output,
+# avoiding redundant CPU/RAM usage from duplicate compilations.
+#
 # Usage:
 #   bash scripts/lake-build.sh                          # full project build
 #   bash scripts/lake-build.sh PhysProof.Module.Name    # single module
@@ -15,20 +20,74 @@
 #   LAKE_BUILD_LOG  — override log path (default: .last-build-output)
 #   LAKE_QUIET=1    — suppress verbose flag (still saves log)
 #   LAKE_NO_EMIT=1  — skip dashboard emission (useful for nested calls)
+#   LAKE_NO_LOCK=1  — skip lockfile (for nested calls that already hold the lock)
 
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 LOG_FILE="${LAKE_BUILD_LOG:-.last-build-output}"
+LOCK_FILE="$PROJECT_ROOT/.lake-build.lock"
 
 VERBOSE_FLAG="-v"
 if [ "${LAKE_QUIET:-}" = "1" ]; then
     VERBOSE_FLAG=""
 fi
 
-# Run lake build with verbose output, tee to log file, preserve exit code
-lake build $VERBOSE_FLAG "$@" 2>&1 | tee "$LOG_FILE"
-BUILD_EXIT=${PIPESTATUS[0]}
+# ── Concurrent build protection ──────────────────────────────────────
+# Uses flock(1) to serialize lake build invocations. If another build is
+# already running, we wait (with periodic status messages) then reuse its
+# output if the build artifacts are fresh enough.
+
+if [ "${LAKE_NO_LOCK:-}" != "1" ]; then
+    exec 9>"$LOCK_FILE"
+
+    if ! flock -n 9 2>/dev/null; then
+        # Another build is running — find its PID and wait
+        OTHER_PID=$(flock -n 9 echo "free" 2>/dev/null || lsof -t "$LOCK_FILE" 2>/dev/null | head -1 || echo "?")
+        echo "lake-build.sh: another build is running (lock held). Waiting..." >&2
+
+        # Wait for the lock with a timeout (10 minutes max, matching lake's typical build time)
+        WAIT_START=$(date +%s)
+        if ! flock -w 600 9 2>/dev/null; then
+            echo "lake-build.sh: timed out waiting for lock after 600s. Proceeding anyway." >&2
+            # Fall through — run the build even without the lock
+        else
+            # Lock acquired — the other build finished
+            WAIT_ELAPSED=$(( $(date +%s) - WAIT_START ))
+            echo "lake-build.sh: lock acquired after ${WAIT_ELAPSED}s wait." >&2
+
+            # If the log file was updated recently (within last 30s), the previous
+            # build just finished — reuse its result instead of rebuilding
+            if [ -f "$LOG_FILE" ]; then
+                LOG_AGE=$(( $(date +%s) - $(stat -c %Y "$LOG_FILE" 2>/dev/null || echo 0) ))
+                if [ "$LOG_AGE" -lt 30 ]; then
+                    echo "lake-build.sh: reusing output from build that just finished (${LOG_AGE}s ago)." >&2
+                    cat "$LOG_FILE"
+                    # Infer exit code from log content
+                    if grep -q "error:" "$LOG_FILE" 2>/dev/null; then
+                        BUILD_EXIT=1
+                    else
+                        BUILD_EXIT=0
+                    fi
+                    # Release lock and skip to emit
+                    exec 9>&-
+                    # Jump past the build step
+                    SKIP_BUILD=true
+                fi
+            fi
+        fi
+    fi
+fi
+
+# Run lake build (unless we're reusing a previous result)
+if [ "${SKIP_BUILD:-}" != "true" ]; then
+    lake build ${VERBOSE_FLAG:+"$VERBOSE_FLAG"} "$@" 2>&1 | tee "$LOG_FILE"
+    BUILD_EXIT=${PIPESTATUS[0]}
+
+    # Release lock
+    [ "${LAKE_NO_LOCK:-}" != "1" ] && exec 9>&- || true
+fi
 
 # --- Emit to live dashboard ---
 if [ "${LAKE_NO_EMIT:-}" = "1" ]; then

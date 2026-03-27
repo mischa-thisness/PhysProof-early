@@ -1,7 +1,7 @@
 /- @dashboard
 id: algorithmic_probability
 label: Algorithmic Probability
-phase: 8
+phase: 9
 difficulty: hard
 blocks: born_rule_from_bits
 blockedBy: kolmogorov_complexity

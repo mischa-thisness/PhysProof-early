@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-26T23:30:17.703744",
+  "generated": "2026-03-27T09:23:52.851902",
   "stats": {
     "total_findings": 23,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 5,
     "weak": 0,
     "low": 0,
-    "files_audited": 107,
+    "files_audited": 108,
     "files_with_findings": 14,
-    "files_clean": 93,
+    "files_clean": 94,
     "integrity_avg": 90
   },
   "findings": [
@@ -49,7 +49,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2527,
+      "line": 2731,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -1241,7 +1241,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-03-26"
+      "auditDate": "2026-03-27"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -1252,6 +1252,15 @@
       "findings": 1,
       "contagion": 3,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Validation/BekensteinTest.lean",
+      "id": "bekenstein_test",
+      "label": "Bekenstein Test",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Validation/BellTest.lean",
