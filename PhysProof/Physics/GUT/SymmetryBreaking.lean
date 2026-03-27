@@ -144,20 +144,25 @@ def gutBreakingVEV (v : ℝ) : Matrix (Fin 5) (Fin 5) ℂ :=
 /-- The GUT-breaking VEV is traceless. -/
 theorem gutBreakingVEV_traceless (v : ℝ) :
     Matrix.trace (gutBreakingVEV v) = 0 := by
-  sorry
-  -- SORRY STATUS: VEV is traceless
-  -- DIFFICULTY: Easy
-  -- STRATEGY: trace = v · ((-1/3) + (-1/3) + (-1/3) + (1/2) + (1/2))
-  --         = v · (-1 + 1) = 0
-  -- Requires summing 5 diagonal entries.
+  unfold gutBreakingVEV
+  simp [Matrix.trace_diagonal, Fin.sum_univ_five]
+  ring
 
 /-- The GUT-breaking VEV is Hermitian (it's a real diagonal matrix). -/
 theorem gutBreakingVEV_hermitian (v : ℝ) :
     (gutBreakingVEV v).conjTranspose = gutBreakingVEV v := by
-  sorry
-  -- SORRY STATUS: VEV is Hermitian
-  -- DIFFICULTY: Trivial
-  -- STRATEGY: Real diagonal matrix is automatically Hermitian: conj of real = real.
+  ext i j
+  simp only [gutBreakingVEV, Matrix.conjTranspose_apply, Matrix.diagonal_apply]
+  -- After simp: goal has star (if j = i then ... else 0) = if i = j then ... else 0
+  split
+  · -- i = j case
+    subst_vars
+    simp only [ite_true]
+    split <;> simp [star_mul', RCLike.star_def]
+  · -- i ≠ j case: j ≠ i implies i ≠ j
+    rename_i h
+    have hij : i ≠ j := fun heq => h (heq.symm)
+    simp only [hij, ite_false, star_zero]
 
 /-!
 ### Stabilizer analysis
@@ -192,10 +197,35 @@ def vevStabilizer (v : ℝ) (hv : v ≠ 0) : Subgroup SU5 where
   inv_mem' := by
     intro a ha
     simp only [Set.mem_setOf_eq] at *
-    sorry
-    -- SORRY STATUS: Stabilizer is closed under inverses
-    -- DIFFICULTY: Easy
-    -- STRATEGY: If gΦ = Φg then g⁻¹Φ = Φg⁻¹ (multiply both sides by g⁻¹ on left and right)
+    -- If a * Φ = Φ * a, then a⁻¹ * Φ = Φ * a⁻¹
+    -- For SU(5), a⁻¹ = star a = aᴴ.
+    set A := (a : Matrix (Fin 5) (Fin 5) ℂ) with hA_def
+    set Φ := gutBreakingVEV v
+    -- a is unitary: star(A) * A = 1 and A * star(A) = 1
+    have hmem : A ∈ Matrix.unitaryGroup (Fin 5) ℂ :=
+      Matrix.specialUnitaryGroup_le_unitaryGroup a.2
+    have hAu : star A * A = 1 := (Matrix.mem_unitaryGroup_iff'.mp hmem)
+    have hAu' : A * star A = 1 := (Matrix.mem_unitaryGroup_iff.mp hmem)
+    -- ↑(a⁻¹) = star A
+    have hinv : (↑(a⁻¹ : SU5) : Matrix (Fin 5) (Fin 5) ℂ) = star A := by
+      show (a⁻¹ : SU5).1 = star A
+      rw [show (a⁻¹ : SU5) = star a from rfl]
+      exact Matrix.specialUnitaryGroup.coe_star a
+    rw [hinv]
+    -- From ha : A * Φ = Φ * A, prove star(A) * Φ = Φ * star(A)
+    -- Multiply ha on left by star(A): star(A) * A * Φ = star(A) * Φ * A
+    -- i.e., Φ = star(A) * Φ * A (using hAu)
+    -- Multiply on right by star(A): Φ * star(A) = star(A) * Φ * A * star(A) = star(A) * Φ
+    have step1 : star A * (A * Φ) = Φ := by
+      rw [← mul_assoc, hAu, one_mul]
+    have step2 : star A * (Φ * A) = star A * Φ * A := by
+      rw [mul_assoc]
+    have step3 : star A * Φ * A = Φ := by
+      rw [← step2, ← ha, step1]
+    -- Now multiply step3 on right by star(A)
+    have step4 : star A * Φ * (A * star A) = Φ * star A := by
+      rw [← mul_assoc, step3]
+    rw [← step4, hAu', mul_one]
 
 /-- The stabilizer of the GUT-breaking VEV is isomorphic to the SM gauge group.
 
